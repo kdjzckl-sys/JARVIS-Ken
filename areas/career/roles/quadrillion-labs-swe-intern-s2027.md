@@ -168,7 +168,7 @@ below. **Read this version only.**
   small-business owners **from 61 to 1,100+**, each record carrying a named owner, a direct line
   and a sourced hook; wrote 1,100+ individually researched outreach packets.
   *(This is the zero-to-one evidence. The first draft omitted it entirely.)*
-- **Equity Research Analyst & Portfolio Manager, Hall Street Fund** — healthcare equity research
+- **Co-Vice President, Hall Street Fund** — healthcare equity research
   pitched to the investment committee; authored the thesis behind a 200-share allocation to
   Merck & Co.
 - **BS Mathematical Finance, Seton Hall University**, GPA **3.9/4.0**, expected May 2029 —

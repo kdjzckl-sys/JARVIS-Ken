@@ -1,0 +1,21 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "Your client posted bail. The premium wasn't reconciled.",
+  "stat": {
+    "value": "Posted ≠ Reconciled",
+    "label": "Bond posting and premium collection matched per client",
+    "imagePrompt": "dark cinematic bail bonds office storefront at night, neon sign glow, moody low light, no faces, minimal"
+  },
+  "outro": "Comment the last bond that posted before the premium was collected. I'll send the match rule, the posting-to-collection trigger, and the agent that runs it. (//bondgap)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought they had a collections problem. They had a posting seam.\nThe bond posts the moment the client's out. Premium collection runs back at the office, in a weekly batch — not when the paperwork clears.\n→ @auctussystemsandops (//bondgap)",
+  "hashtags": [
+    "#bailbonds",
+    "#legalservices",
+    "#opsautomation",
+    "#agenticAI",
+    "#smallbusiness"
+  ]
+}

@@ -1069,4 +1069,5 @@ date,company,event,from_stage,to_stage,acv,source,notes
 2026-09-01,EFK Group,stage-change,proposal,meeting,,bmw:2026-08-27-njny-ai-investment-signal,via /pipeline board
 
 2026-09-02,North Star Title Agency LLC,drafted,,cruise,,cruise,areas/auctus/cruise/2026-09-02-nj-title-settlement-sequences/north-star-title-agency-llc.md
-2026-09-02,Mega Title LLC,drafted,,cruise,,cruise,areas/auctus/cruise/2026-09-02-nj-title-settlement-sequences/mega-title-llc.md
+2026-09-02,Mega Title LLC,drafted,,cruise,,cruise,areas/auctus/cruise/2026-09-02-nj-title-settlement-sequences/mega-title-llc.md2026-09-03,EFK Group,note,,,,lambo,09-02 1pm meeting with Randy (Head of AI) outcome NOT LOGGED — next_touch reset to 09-03; call to confirm if meeting happened and get next step
+2026-09-03,Brown Harris Stevens NJ - Hoboken,note,,,,lambo,BHS Woodhold (Richard Woodhold 551-655-4130) — 14d since warm convo 2026-08-20; proposal ready; no standalone deal in deals.json; flag as FIRST DIAL today; intent: wants lead gen; uses ChatGPT now

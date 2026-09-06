@@ -1,0 +1,28 @@
+{
+  "brand": "altego",
+  "template": "points",
+  "hook": "Your old self doesn't leave. It nests.",
+  "cards": [
+    {
+      "text": "Stage development isn't replacement. It's transcend-and-include. Earlier stages become part of how you operate — but they stop running the show.",
+      "imagePrompt": "dark cinematic macro shot of Russian nesting dolls partially open, revealing inner figures, desaturated with electric violet highlights"
+    },
+    {
+      "text": "The Conformist doesn't disappear when you become an Achiever. The Achiever doesn't vanish when you reach Postconventional. They nest inside.",
+      "imagePrompt": "dark abstract layered concentric circles expanding outward, each ring slightly lighter than the last, deep black background"
+    },
+    {
+      "text": "This is why real development feels like loss before it feels like gain. You're watching the frame change — not the content. The frame.",
+      "imagePrompt": "dark cinematic empty picture frame against a black wall, single light source casting a sharp edge-shadow, minimal"
+    }
+  ],
+  "outro": "Save this · read it again. Waitlist in bio.",
+  "secondsPerCard": 3.2,
+  "caption": "Your old self doesn't leave. It nests.\nEvery stage transcends and includes the one before. Achiever nests Conformist. Postconventional nests both. This is why real growth feels like loss first.\n→ Waitlist in bio.",
+  "hashtags": [
+    "#altego",
+    "#egodevelopment",
+    "#verticaldev",
+    "#identityintelligence"
+  ]
+}

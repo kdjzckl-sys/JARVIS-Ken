@@ -1,0 +1,100 @@
+---
+employer: Tulane University — Investment Management Office
+role: Summer Investment Analyst - Investment Management Office
+lane: pe-vc
+status: unverified
+term: Summer 2027 (June–August 2027, 10-week rotational)
+class_years: "stated: none — \"We encourage all students regardless of major or specialization to apply.\" Portal field: \"Type of Student Employment: Any student may apply\""
+eligible: unclear
+location: White Plains, NY (on-site)
+opens: 2026-09-02
+closes: ""
+date_confidence: stated
+score: 74
+score_note: Allocator seat at a $2.7B endowment, a train ride from NYC, no class-year gate, and the job is literally "recommend an investment to the team" — the Hall Street Fund loop. Capped at unverified because the posting lives on Tulane's STUDENT careers portal (Oracle site CX_2, "Any student may apply") and nothing on the page says whether a non-Tulane student can; and because it requires an unofficial transcript, which is ASK_KENNETH in profile.yml.
+apply_url: https://tulane-ibqejb.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2/job/1838
+source_urls:
+  - https://tulane-ibqejb.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2/job/1838
+lead_urls:
+  - https://www.linkedin.com/jobs/view/4461332739/
+crm_link: ""
+packet: drafted
+cv_variant: "FINANCE"
+sourced: 2026-09-03
+applied: ""
+revisit: 2026-09-10
+---
+
+# Tulane University — Summer Investment Analyst, Investment Management Office (Summer 2027)
+
+## Why this fits (or doesn't)
+
+The Investment Management Office invests Tulane's **$2.7 billion endowment** — an 11-person team
+under CIO Richard Chau, based in **White Plains, NY** *"to maximize access to groups"*. The
+summer seat is a **10-week rotation through the asset classes** (public and private equity,
+venture, hedge funds) and the analyst *"attends diligence meetings, compiles and analyzes data,
+assists with investment memos, develops and maintains databases, and recommends an investment
+to the team."*
+
+That last clause is the Hall Street Fund job description. The manager-diligence work is the
+Acquisition Network screen with a fund instead of a company in the CIM. The
+"develop and maintain databases" line is the Auctus pipeline. Lane is `pe-vc` because it is an
+allocator seat — the closest thing on this board to the asset-management half of the career
+target.
+
+**Posted 2026-09-02, 12:50 PM. Hiring manager: Janine Jandrositz, jjandros@tulane.edu.**
+
+## Eligibility check
+
+| Field | Posting says | Kenneth | Verdict |
+|---|---|---|---|
+| Student status | "all students regardless of major"; portal: "Any student may apply" | Seton Hall sophomore | **unclear — is "any student" any Tulane student?** |
+| Class year | *stated: none* | 2029 | not gated |
+| Documents | resume, **cover letter, unofficial transcript** | transcript = ASK_KENNETH (not in repo) | **blocked until he pulls one from PirateNet** |
+| Location | White Plains, NY | Hoboken (Metro-North from Grand Central, ~35 min) | yes |
+
+**The one question that decides this file:** the requisition sits on *Tulane Student Careers*
+(Oracle site `CX_2`), not the staff portal. That may be portal housekeeping or it may be a
+Tulane-only hire. The page does not say. Do not infer either way — ask.
+
+## Referral path
+
+CRM grep 2026-09-03 for "tulane": **none.** The hiring manager's email is on the posting, which
+is the cleanest verification path on this board.
+
+## Packet
+
+**Step 0 — the eligibility email (Kenneth sends; draft below).** One line, to the address on
+the posting. If the answer is "Tulane students only," this file goes to `killed` and nothing
+below is used.
+
+> **To:** jjandros@tulane.edu · **Subject:** Summer Investment Analyst (Req. 1838) — open to non-Tulane students?
+>
+> Ms. Jandrositz —
+>
+> I'm a sophomore in Mathematical Finance at Seton Hall and would like to apply for the Investment Management Office's Summer 2027 Investment Analyst role (requisition 1838). The posting is on Tulane's student careers site, so before I submit: is the position open to students from other universities?
+>
+> Thank you,
+> Kenneth Lionel
+> 917-703-1115 · linkedin.com/in/kenneth-lionel73
+
+**Step 1 — documents.** `Lionel, Kenneth Resume - FINANCE.pdf` · unofficial transcript
+(Banner/PirateNet PDF — **Kenneth pulls it; nothing in the repo**) · cover letter below.
+
+### Cover letter — paste
+
+> The job is to recommend an investment to a team that can say no. That is the part of investing I've actually done, and I'd like to do it where the pool is a $2.7 billion endowment instead of a student fund.
+>
+> I'm a Mathematical Finance sophomore at Seton Hall with a 3.9. On the Hall Street Fund, our student-managed fund, I'm Co-Vice President: I oversee the pitch process, cover healthcare, and wrote the thesis behind our 200-share position in Merck, then defended it in committee. At Acquisition Network I screened 300+ lower middle-market companies through CIMs, P&Ls and full financial statements and moved 100+ to the pre-LOI stage — diligence at volume, on a clock, on businesses rather than managers, which is the half of your process I haven't seen yet.
+>
+> On the data side of the role: I run an AI implementation consultancy and built its pipeline myself — 970+ verified targets on a Node, Python and Postgres backend, with an evidence gate that scores every record before it moves. Maintaining an investment database and pulling what the team needs out of it is work I already do daily.
+>
+> What draws me to an endowment specifically is the rotation. A summer across public equity, private equity, venture and hedge fund managers is the only seat I know of where a sophomore gets to see how the same capital gets underwritten four different ways. I'd come in to learn how the office decides, and to leave one recommendation behind that was worth the team's time.
+
+## Log
+
+- 2026-09-03 — Sourced from the LinkedIn "Finance Intern" alert (job 4461332739). LinkedIn
+  "Apply on company website" resolves to Oracle HCM req. 1838; page rendered live in the browser
+  (site CX_2, "Tulane Student Careers", posted 09/02/2026 12:50 PM, June–August 2027, hiring
+  manager + email on the page). Eligibility for a non-Tulane student is NOT stated → `unverified`,
+  with the email that resolves it drafted above. Revisit 2026-09-10 or on reply, whichever first.

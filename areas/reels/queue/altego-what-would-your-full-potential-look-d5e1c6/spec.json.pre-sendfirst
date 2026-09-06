@@ -1,0 +1,26 @@
+{
+  "brand": "altego",
+  "hook": "What if you could see your full potential?",
+  "cards": [
+    {
+      "text": "Higher-Self tracks six dimensions.",
+      "sub": "Career. Mind. Body. Relationships. Craft. Mission.",
+      "imagePrompt": "hexagon wireframe glowing violet dark cinematic minimal abstract"
+    },
+    {
+      "text": "Your profile reveals the gaps.",
+      "sub": "Then it builds you a plan to close them.",
+      "imagePrompt": "two overlapping hexagons current vs potential dark minimal cinematic"
+    }
+  ],
+  "outro": "Save this · map yours. Waitlist in bio.",
+  "secondsPerCard": 3.2,
+  "caption": "You're not behind. You just don't have the map yet. Higher-Self tracks six dimensions — career, mind, body, relationships, craft, mission. → Alt. Ego",
+  "hashtags": [
+    "#altego",
+    "#buildyourself",
+    "#higherself",
+    "#fullpotential",
+    "#identityintelligence"
+  ]
+}

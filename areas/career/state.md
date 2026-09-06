@@ -1,10 +1,10 @@
 ---
 area: career
 owner: hunter
-last_pass: 2026-08-31
-next_pass: 2026-09-02
+last_pass: 2026-09-03
+next_pass: 2026-09-04
 board_status: live
-roles_total: 61
+roles_total: 76
 queue_live: 5
 ---
 
@@ -153,15 +153,39 @@ and a recruiting touch must not cut across an institutional speaker ask.
 
 ---
 
-## Board — 61 roles
+## 2026-09-03 — Tier-1 gap close (seven LinkedIn saves → seven role files)
+
+The 09-01 triage found **7 of the 10 highest-fit LinkedIn saves had no role file.** Closed today,
+every posting retrieved first-party (LinkedIn was the lead on all seven and the source on none):
+
+| Employer | Eligibility, verbatim | Score | Status | Closes |
+|---|---|---|---|---|
+| **Verition** — 2027 Investment Internship | *"Pursuing a Bachelor's … in finance, economics, applied mathematics …"* — no class-year gate | **82** | open | none stated |
+| **Flow Traders** — QT Intern S27 | *"Class of 2028, preferred"* — a preference, not a gate | **75** | open | rolling until filled |
+| **Tower Research** — QT/QR Intern S27 | *"Bachelor's, Master's, or PhD student"* — C++/Linux preferred | 68 | watch | none stated |
+| **Verisk** — AI Intern, JC | *"Must be graduating in December 2027 or May/June 2028"* | 52 | open (override) | **2026-10-02** |
+| **Anthelion** — Quant Dev/Research Intern | *"graduating December 2026 through Summer 2028"* | 48 | open (override) | none stated |
+| **Citi** — Markets S&T SA 2027 | *"graduating in Fall 2027 or Spring 2028"* | 46 | open (override) | none — Workday `canApply: true`, page prints a Dec-2025 "anticipated close" that is an artifact |
+| **Munich Re** — SLDP Underwriting | *"only open to students who are in their junior year"* | 28 | open (override) | none stated (recruiting Aug–Nov) |
+
+**The headline the triage wanted — Citi Markets S&T — is class of 2028.** His Citi door this cycle
+is Early ID (`citi-early-identification.md`, 79, ~Nov). **The two that are genuinely his are
+Verition (82) and Flow Traders (75)**: no class-year wall, $140–160K and $150K prorated, both New
+York, both first-party Greenhouse forms read field-by-field. Neither has a deadline, so neither
+displaces a capped queue item today; both are the first promotion candidates when DRF frees a
+slot on 09-17. **All seven packets went through the cold reviewer; two were blocked on unsupported
+claims (Anthelion's "what went wrong" story, Verisk's "for a living") and revised once.** No
+queue slot taken: none of the seven is both eligible and inside 45 days.
+
+## Board — 76 roles
 
 | Status | Count |
 |---|---|
-| `open` | **16** |
-| `watch` | 35 |
+| `open` | **28** |
+| `watch` | 37 |
 | `killed` | 7 |
 | `closed` | 2 |
-| `unverified` | 1 |
+| `unverified` | 2 |
 | **Queue live** | **5** |
 
 ### By lane

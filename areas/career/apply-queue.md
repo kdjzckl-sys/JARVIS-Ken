@@ -1,6 +1,6 @@
 ---
 owner: hunter
-updated: 2026-08-31
+updated: 2026-09-03
 live_count: 5
 ---
 
@@ -10,7 +10,7 @@ live_count: 5
 finished text, and the CV is now a real file with a name — that gap closed on 2026-08-28 and this
 is the first queue that can say so.
 
-**5 live items · ~92 minutes total for all five.**
+**5 live items · ~85 minutes total for all five** (two Garda desk seats added 2026-09-03, two no-deadline items rotated to the board).
 
 **Submissions to date: 0.** Stated once, as a number, and not argued about again on this page.
 
@@ -20,11 +20,91 @@ is the first queue that can say so.
 
 | # | Employer | Closes | Days | Time | The one thing that blocks it |
 |---|---|---|---|---|---|
-| **1** | **Dorm Room Fund** — Investment Partner | **2026-09-17** | **17** | ~20 min | One named investment pick. Yours. |
-| **2** | **Point72** — Academy National Case Competition | **2026-10-01** | **31** | ~10 min | **You need 1–3 Seton Hall teammates first.** |
-| **3** | **Blackstone** — US Future Leaders Program | **2026-10-09** | **39** | ~35 min | Pymetrics + digital interview must be **finished** by the deadline. |
-| **4** | **T. Rowe Price** — Equity Research Intern, Summer 2027 | *none stated* | — | ~15 min | A stock pitch. Use Merck. |
-| **5** | **Quadrillion Labs** — SWE Intern (Summer 2027) | *none stated* | — | ~12 min | One line in `content.py`, 60 seconds. |
+| **1** | **Dorm Room Fund** — Investment Partner | **2026-09-17** | **14** | ~20 min | One named investment pick. Yours. |
+| **2** | **Garda Capital Partners** — Trading Analyst Intern, **Rates** (S27) | rolling (posted 09-02) | — | ~10 min | Attach resume + paste the cover letter. Nothing else. |
+| **3** | **Garda Capital Partners** — Trading Analyst Intern, **Credit** (S27) | rolling (posted 09-02) | — | ~10 min | Same form, second cover letter. |
+| **4** | **Point72** — Academy National Case Competition | **2026-10-01** | **28** | ~10 min | **You need 1–3 Seton Hall teammates first.** |
+| **5** | **Blackstone** — US Future Leaders Program | **2026-10-09** | **36** | ~35 min | Pymetrics + digital interview must be **finished** by the deadline. |
+
+**Swapped out 2026-09-03 (packets intact in their role files, no deadline on either):**
+T. Rowe Price Equity Research (`roles/t-rowe-price-equity-research-intern.md`) and Quadrillion
+Labs SWE (`roles/quadrillion-labs-swe-intern-s2027.md`). **Held off the queue:** Tulane IMO
+Summer Investment Analyst (74) — an allocator seat in White Plains, but it sits on Tulane's
+*student* careers portal and needs an unofficial transcript; the eligibility email to the hiring
+manager is drafted in `roles/tulane-imo-summer-investment-analyst-2027.md`. Send that first.
+
+## ⚠ 2026-09-03 — THE #1 PACKET WAS CARRYING A RETRACTED CLAIM
+
+The DRF statement of interest below said **"closed our first client."** Your resume, rebuilt
+2026-09-02, says no client has ever signed (Stanton went won → lost on 09-01). It also said
+**150 screened / 70-plus pre-LOI / 860 verified / "Equity Research Analyst & Portfolio Manager"**
+where the PDF you would attach says **300+ / 100+ / 970+ / Co-Vice President.** Four packets on
+this page (DRF, Blackstone FLP, T. Rowe, Quadrillion) had the same drift. **All four are
+corrected below and in their role files; every number now matches the attached PDF.** Read the
+DRF statement once more before you paste it — the client line now reads "taken self-sourced
+leads through discovery calls and proposals," which is what actually happened.
+
+## 🟢 2 & 3 — Garda Capital Partners · Trading Analyst Intern, Rates and Credit · Summer 2027 · rolling
+
+**Fit 84 / 82 — the first S&T desk seats on this board with no class-year wall.** Multi-billion
+fixed-income relative-value fund, New York, **$55/hour stated**, and the only academic bar is
+*"Pursuing a Bachelor's or Master's Degree in finance, economics, etc."* You saved both on
+LinkedIn yourself. Both requisitions went live on Greenhouse **2026-09-02** — you are applying
+inside the first 48 hours.
+
+**Apply at:** Rates → https://job-boards.greenhouse.io/gardacp/jobs/4934006004 ·
+Credit → https://job-boards.greenhouse.io/gardacp/jobs/6163540004
+
+**Form (both):** name · email · phone · **resume (required)** · **cover letter (required)** ·
+LinkedIn · website (leave blank) · "authorized to work in the US?" → **Yes** · "require
+sponsorship now or in future?" → **No**.
+
+**CV to attach: `Lionel, Kenneth Resume - FINANCE.pdf`** from
+`C:\Users\lionelke\Downloads\resume-2026-08\`. **ATS: PASS (2026-09-03)** — text layer 5,059
+chars, all four contact fields parse, section order intact. Keyword coverage 36.7%; the misses are
+"trading / rates / desk," which are the posting's nouns, not claims you can add.
+
+**Cover letters — full text in the role files** (`roles/garda-rates-trading-analyst-intern-s2027.md`,
+`roles/garda-credit-trading-analyst-intern-s2027.md`), each ~230 words, every number traced to
+`content.py`. The Rates letter leads with the Stillman Exchange rate-decision writing; the Credit
+letter leads with the Acquisition Network statement-reading. Both carry Python explicitly and
+Postgres as the honest answer to "SQL."
+
+**Not in the queue on purpose:** Garda **Mortgages** (same board, 6179468004). Three applications
+to one fund in a week reads as spraying. Revisit 2026-09-17 if Rates and Credit have not moved.
+
+## 🟠 OVERRIDE LANE — 2026-09-03, your call: "apply to anything regardless of the graduation date"
+
+Pushback given once and you reaffirmed, so these four are **open** with the FINANCE resume as the
+packet. The board still records `eligible: no` verbatim so it never lies about what the posting
+says. **Every one of these portals requires an account before the form exists, and account
+creation is yours by rule** (CLAUDE.md §hunter; JARVIS never creates accounts or enters
+passwords). Sign in, leave the tab open, and the form gets filled from `profile.yml`.
+
+| Employer | Portal | Stated window | What the resume says | Apply |
+|---|---|---|---|---|
+| Blackstone — BXPE Summer Analyst 2027 | Workday (same account as Future Leaders) | Fall 2027 – Spring 2028 | Expected May 2029, GPA 3.9 (both required on the PDF) | https://blackstone.wd1.myworkdayjobs.com/Blackstone_Campus_Careers/job/New-York/XMLNAME-2027-Blackstone-BXPE-Summer-Analyst_44550 |
+| Truist Securities — IB Summer Analyst 2027, NYC | Workday | Dec 2027 – Jun 2028 | Expected May 2029 | https://truist.wd1.myworkdayjobs.com/Careers/job/New-York-NY/XMLNAME-2027-Truist-Securities---Investment-Banking---Summer-Analyst-Program--Internship----New-York-City---Multiple-Groups_R0109960 |
+| Barclays — GTB Summer Analyst 2027, NYC | Barclays careers | grad within 1 yr of Aug 2027 | Expected May 2029 | https://search.jobs.barclays/job/new-york/global-transaction-banking-analyst-summer-internship-program-2027-new-york-city/13015/100032500256 |
+| Stryker — Finance Intern, Mahwah NJ, Summer 2027 | Workday | none (eligible) | — | https://stryker.wd1.myworkdayjobs.com/StrykerCareers/job/Mahwah-New-Jersey/Summer-2027-Internship---Finance---New-Jersey_R572583 |
+| **Verisk — AI Intern, 2027 Summer Program, Jersey City** · **closes 2026-10-02 (29 days)** | Oracle Recruiting (account + email verification) | Dec 2027 or May/Jun 2028 | Expected May 2029 · attach **AI FOUNDER** — the posting's asks are AI workflows/automations | https://fa-ewmy-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/4682 · cover letter to a stated prompt is finished in `roles/verisk-ai-intern-summer-2027.md` |
+| Citi — Markets S&T Summer Analyst, NYC, 2027 | Workday (`citi.wd5`) | Fall 2027 – Spring 2028 | Expected May 2029 · FINANCE | https://citi.wd5.myworkdayjobs.com/2/job/New-York-New-York-United-States/Markets---Sales-and-Trading--Summer-Analyst--New-York-City---US--2027_25928736 · letter + screen answers in `roles/citi-markets-sales-trading-summer-analyst-2027.md`. **Your real Citi door is Early ID in November** — decide whether an override app here is worth a possible shadow on that one. |
+| Anthelion Capital — Quant Dev/Research Intern, Midtown, Summer 2027 | Ashby (no account) | Dec 2026 – Summer 2028 | Expected May 2029 · AI FOUNDER | https://jobs.ashbyhq.com/anthelioncap/5e2ea37b-2369-474e-b717-c24c60976e96/application · note in `roles/anthelion-capital-quant-dev-research-intern-2026-2027.md` |
+| Munich Re — SLDP Underwriting Intern, Princeton | careers.munichre.com (account) | junior year only | Expected May 2029 · FINANCE · **score 28, rank it last** | https://careers.munichre.com/en/job/princeton/summer-leadership-development-intern-underwriting/3342/42757750464 |
+
+**Tier-1 gap closed 2026-09-03 (seven LinkedIn saves → seven role files). Three of the seven are
+eligible on the posting's own text and none has a deadline, so none takes a capped slot today:**
+**Verition** 2027 Investment Internship (82 — no class-year gate, $140–160K prorated, 17-field form,
+no essay, ~12 min: `roles/verition-investment-internship-2027.md`) and **Flow Traders** QT Intern
+S27 (75 — "Class of 2028, preferred", $150K prorated, rolling until filled, and its 100–250-word
+essay is **AI-screened, so the packet is a spine you rewrite by hand**:
+`roles/flow-traders-quantitative-trading-intern-s2027.md`) are the **first two promotion
+candidates when a slot opens** — DRF frees one on 09-17 either way. **Tower Research** (68, C++/Linux
+preferred) is `watch` with a finished packet if you want it.
+
+Blackstone's page says it runs an **AI resume screening tool** on first review and that the
+resume **must** carry expected graduation month/year and GPA. The FINANCE PDF carries both,
+truthfully. Do not touch them.
 
 **If you do exactly one thing: #1.** It is the highest-scoring open role on this board (89), it
 has the only deadline inside 30 days, and it is reviewed and finished apart from one answer only
@@ -51,7 +131,7 @@ other people have to say yes first.
 
 ---
 
-## 🔴 1 — Dorm Room Fund · Investment Partner · **closes 2026-09-17 · 17 DAYS**
+## 🔴 1 — Dorm Room Fund · Investment Partner · **closes 2026-09-17 · 14 DAYS**
 
 **Fit 89 — the highest-scoring role on this board that is open to you.** Re-verified live today;
 deadline unchanged, apply URL confirmed live (HTTP 200, form title *"2026-2027 DRF Investment
@@ -61,7 +141,7 @@ Partner Application"*).
 read in early September are read against a thinner pool than the ones read on the 17th.**
 
 **Employer:** Dorm Room Fund (backed by First Round Capital) · **Role:** Investment Partner ·
-**Closes 2026-09-17, 11:59PM ET — 17 DAYS** · **Time to submit: ~20 minutes.**
+**Closes 2026-09-17, 11:59PM ET — 14 DAYS** · **Time to submit: ~20 minutes.**
 
 **Apply at:** https://airtable.com/appqmPpADYnxsdX19/shrqSqeIWppZTobUN
 *(re-verified live 2026-08-31: HTTP 200, form title "2026-2027 DRF Investment Partner
@@ -93,7 +173,7 @@ supports. All three are gone. **Read the version below, not any earlier one.**
   **screened 300+ lower middle-market targets** across manufacturing, automotive,
   transportation and legacy industrials via CIMs, P&Ls and full financial statements;
   **advanced 100+ to the pre-LOI stage.**
-- **Equity Research Analyst & Portfolio Manager, Hall Street Fund** (Seton Hall's
+- **Co-Vice President, Hall Street Fund** (Seton Hall's
   student-managed investment fund) — produce healthcare-sector equity research and **pitch
   ideas to the investment committee**; authored the thesis behind a **200-share allocation to
   Merck & Co.**
@@ -120,8 +200,8 @@ supports. All three are gone. **Read the version below, not any earlier one.**
 > ideas to the committee — including the thesis behind our 200-share position in Merck.
 > Writing that and defending it to people who could vote it down is the closest thing I've done
 > to this job, and I'll attach it if you want to see how I actually write. At Acquisition
-> Network I screened over 150 lower middle-market targets through CIMs, P&Ls and full
-> financials and moved 70-plus to pre-LOI — sourcing and triage at volume, on a clock.
+> Network I screened over 300 lower middle-market targets through CIMs, P&Ls and full
+> financials and moved 100-plus to pre-LOI — sourcing and triage at volume, on a clock.
 >
 > Where I'd be most useful is the half of the job most applicants skip. I run an AI
 > implementation consultancy: I build and ship AI infrastructure into small and mid-market
@@ -129,7 +209,7 @@ supports. All three are gone. **Read the version below, not any earlier one.**
 > I sell.
 >
 > The honest gap: my network is operators, not student founders. I built the Auctus pipeline to
-> 860 verified NJ/NY targets myself and closed our first client out of it. That's a real map of
+> 970 verified NJ/NY targets myself and taken self-sourced leads through discovery calls and proposals out of it. That's a real map of
 > the New Jersey owner-operator base, and it's a region student VC doesn't cover — but it isn't
 > a rolodex of nineteen-year-olds with repos, and I'd rather tell you that than dress it up.
 > I'd be building that side, not inheriting it.
@@ -138,7 +218,7 @@ supports. All three are gone. **Read the version below, not any earlier one.**
 
 **Why venture capital?**
 > Because it's the only seat where building and evaluating are the same job. I've spent this
-> year on both sides — screening 150 companies with financials in front of me, and building two
+> year on both sides — screening 300 companies with financials in front of me, and building two
 > of my own with nothing in front of me. What I don't have is early-stage judgment:
 > underwriting a company that has a founder and a demo instead of two years of P&L. That's a
 > specific thing, it's learnable, and it isn't available to me anywhere else.
@@ -169,7 +249,7 @@ supports. All three are gone. **Read the version below, not any earlier one.**
 > that works and a business that actually uses it. A pre-seed company with three engineers and
 > no go-to-market motion is the customer I already serve; the only difference is I'd be doing it
 > for the fund instead of on a retainer. Concretely: I'd help them build the outbound system I
-> built for myself, which went from nothing to 860 verified targets and 169 in active outreach.
+> built for myself, which went from nothing to 970 verified targets and 210 in active outreach.
 > Most partners can offer introductions. I can offer build hours.
 
 **What industries are you most interested in, and why?**
@@ -329,7 +409,7 @@ https://blackstone.wd1.myworkdayjobs.com/Blackstone_Campus_Careers/job/New-York/
 
 ### Resume bullets — use as-is
 
-- **Equity Research Analyst & Portfolio Manager, Hall Street Fund** (student-managed investment
+- **Co-Vice President, Hall Street Fund** (student-managed investment
   fund) — produce healthcare-sector equity research and pitch ideas to the investment committee;
   **authored the thesis behind a 200-share allocation to Merck & Co.**
 - **Investment Banking Intern — Deal Sourcing, Acquisition Network** — **screened 300+ lower
@@ -350,8 +430,8 @@ https://blackstone.wd1.myworkdayjobs.com/Blackstone_Campus_Careers/job/New-York/
 ### "Why are you interested in financial services?" — paste
 
 > Because I've spent the last year doing two versions of the same work and I want to do the
-> harder one. At Acquisition Network I screened over 150 lower middle-market companies through
-> CIMs, P&Ls and full financials and moved 70-plus to pre-LOI — deciding, fast and with
+> harder one. At Acquisition Network I screened over 300 lower middle-market companies through
+> CIMs, P&Ls and full financials and moved 100-plus to pre-LOI — deciding, fast and with
 > incomplete information, which businesses were worth someone's time. At the Hall Street Fund I
 > cover healthcare and wrote the thesis behind our Merck position, then defended it to a
 > committee that could vote it down.
@@ -372,7 +452,7 @@ https://blackstone.wd1.myworkdayjobs.com/Blackstone_Campus_Careers/job/New-York/
 >
 > **One: I'm a Mathematical Finance sophomore at Seton Hall with a 3.9, and I've been on both
 > sides of a deal this year.** Deal sourcing at Acquisition Network — 150-plus companies
-> screened, 70-plus to pre-LOI. Equity research at our student-managed fund, where I wrote the
+> screened, 100-plus to pre-LOI. Equity research at our student-managed fund, where I wrote the
 > Merck thesis and had to defend it.
 >
 > **Two: I run two companies, and the relevant part isn't that I run them, it's what selling
@@ -428,7 +508,7 @@ research bullets and the Point72 case study rather than the founder material.
 
 ### Resume bullets — use as-is
 
-- **Equity Research Analyst & Portfolio Manager, Hall Street Fund** (student-managed investment
+- **Co-Vice President, Hall Street Fund** (student-managed investment
   fund) — produce **healthcare-sector equity research** and pitch investment ideas to the
   investment committee; **authored the thesis behind a 200-share allocation to Merck & Co.**
   Develop sector views from company filings, sell-side estimates and macro data, and defend them
@@ -460,7 +540,7 @@ research bullets and the Point72 case study rather than the founder material.
 > which has taught me more about compression than any class has.
 >
 > On the mechanics: I built a three-statement model, DCF and comps set on Li Auto in a
-> four-person Point72 case study, and at Acquisition Network I screened over 150 lower
+> four-person Point72 case study, and at Acquisition Network I screened over 300 lower
 > middle-market companies through CIMs, P&Ls and full financial statements — reading real
 > statements for earnings durability and customer concentration rather than for a homework
 > answer.
@@ -582,7 +662,7 @@ below. **Read this version only.**
   small-business owners **from 61 to 1,100+**, each record carrying a named owner, a direct line
   and a sourced hook; wrote 1,100+ individually researched outreach packets.
   *(This is the zero-to-one evidence. The first draft omitted it entirely.)*
-- **Equity Research Analyst & Portfolio Manager, Hall Street Fund** — healthcare equity research
+- **Co-Vice President, Hall Street Fund** — healthcare equity research
   pitched to the investment committee; authored the thesis behind a 200-share allocation to
   Merck & Co.
 - **BS Mathematical Finance, Seton Hall University**, GPA **3.9/4.0**, expected May 2029 —

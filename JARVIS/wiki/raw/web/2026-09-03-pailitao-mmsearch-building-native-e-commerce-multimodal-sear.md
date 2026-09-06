@@ -1,0 +1,18 @@
+---
+title: "Pailitao-MMSearch: Building Native E-Commerce Multimodal Search Foundation"
+source: "https://arxiv.org/abs/2607.17499"
+author:
+published:
+created: 2026-09-03
+description:
+tags:
+  - "clippings"
+  - "auto-feed"
+---
+
+## Pailitao-MMSearch: Building Native E-Commerce Multimodal Search Foundation
+
+_Auto-clipped from arXiv cs.AI (ai-research). Source: https://arxiv.org/abs/2607.17499_
+
+arXiv:2607.17499v2 Announce Type: replace 
+Abstract: The evolution of e-commerce has fundamentally transformed how users search for products, shifting from simple text-based keyword queries to complex multimodal interactions that seamlessly combine product images, natural language descriptions, and mixed-intent instructions. However, existing approaches face a critical dilemma: single-modal specialist models, deployed independently for text retrieval, visual search, and voice recognition, operate in isolation and cannot handle cross-modal queries, while general-purpose vision-language models lack the domain-specific knowledge necessary for fine-grained product understanding, user behavior modeling, and commercial intent reasoning. In this work, we present Pailitao-MMSearch, one native e-commerce multimodal search foundation model designed to bridge this gap. Our approach introduces three key innovations: (1)HybSID (Hybrid Semantic ID);(2)a two-stage continual pre-training strategy; and (3)a hybrid reasoning post-training pipeline. Built upon Qwen and deployed on Taobao's Pailitao multimodal search platform, Pailitao-MMSearch achieves substantial improvements in online A/B testing, including up to +13.61\% in Gross Merchandise Volume (GMV) and +8.21\% in transaction volume compared to traditional multi-modal search pipeline, demonstrating the effectiveness of our native e-commerce multimodal search large language models.

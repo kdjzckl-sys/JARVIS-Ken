@@ -1,0 +1,28 @@
+{
+  "brand": "altego",
+  "template": "points",
+  "hook": "Your identity isn't guessed. It's computed.",
+  "cards": [
+    {
+      "text": "Every identity tool runs the same loop: AI asks questions, AI generates your type. The output is a language model's best guess.",
+      "imagePrompt": "dark cinematic phone screen showing a generic chatbot conversation — thin client UI, flat white background, AI avatar icon, antiseptic, cold contrast light"
+    },
+    {
+      "text": "Alt. Ego runs a deterministic identity engine. Four graphs — Identity, Capability, Commitment, Social — computing who you are from real signals.",
+      "imagePrompt": "dark cinematic close-up of an elegant mobile app screen showing a network graph of identity nodes on deep black, electric violet connections, minimal sans-serif labels"
+    },
+    {
+      "text": "The LLM doesn't decide. It narrates what the system already found. System computes. LLM explains.",
+      "imagePrompt": "dark cinematic phone screen showing a clean reveal card — archetype name in large white type on black, subtle geometric icon above, no chatbot interface visible, dramatic light"
+    }
+  ],
+  "outro": "Save this · think. Waitlist in bio.",
+  "secondsPerCard": 3,
+  "caption": "Your identity isn't guessed. It's computed.\nEvery identity app is an AI guessing game. Alt. Ego runs a 4-graph deterministic engine — the LLM just narrates what it already found.\n→ Waitlist in bio.",
+  "hashtags": [
+    "#altego",
+    "#egodevelopment",
+    "#identityintelligence",
+    "#verticaldev"
+  ]
+}

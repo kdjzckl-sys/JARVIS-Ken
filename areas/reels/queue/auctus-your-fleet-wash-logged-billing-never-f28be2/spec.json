@@ -1,0 +1,21 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "Your fleet wash logged. Billing never closed.",
+  "stat": {
+    "value": "Washed ≠ Invoiced",
+    "label": "Truck count and invoice matched per route",
+    "imagePrompt": "dark cinematic commercial truck wash bay at dusk, fleet trucks lined up, wet concrete reflections, moody low light, no faces, minimal"
+  },
+  "outro": "Comment the last wash ticket that didn't match the invoice. I'll send the match rule, the bay-to-invoice trigger, and the agent that runs it. (//washlog)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought they had a billing-delay problem. They had a bay seam.\nThe wash ticket is written at the bay. The invoice closes back at the office, in a weekly batch — not when the truck rolls out.\n→ @auctussystemsandops (//washlog)",
+  "hashtags": [
+    "#fleetmaintenance",
+    "#carwash",
+    "#opsautomation",
+    "#agenticAI",
+    "#fleetops"
+  ]
+}

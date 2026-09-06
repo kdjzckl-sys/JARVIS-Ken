@@ -1,0 +1,28 @@
+{
+  "brand": "altego",
+  "template": "points",
+  "hook": "Three worlds. One brain. Four graphs.",
+  "cards": [
+    {
+      "text": "Astra, Higher-Self, and Brotherhood aren't three separate apps. They run on one substrate — an Identity Graph, Capability Graph, Commitment Graph, and Social Graph.",
+      "imagePrompt": "dark cinematic high-fidelity UI visualization of four interconnected graph nodes labeled IDENTITY / CAPABILITY / COMMITMENT / SOCIAL with electric violet connection lines on deep black background, minimal architecture diagram, product reveal"
+    },
+    {
+      "text": "Your archetype from Astra shapes your curriculum in Higher-Self. Your growth in Higher-Self feeds your Brotherhood score. What you know becomes what you prove.",
+      "imagePrompt": "dark cinematic high-fidelity mobile app architecture diagram showing three world tabs (ASTRA / HIGHER-SELF / BROTHERHOOD) as surfaces sharing one four-graph backbone, dark mode, violet connector lines between world labels, product UI"
+    },
+    {
+      "text": "One profile. Three surfaces. No profile-switching. This is what 'one brain, three surfaces' actually looks like inside an app.",
+      "imagePrompt": "dark cinematic high-fidelity mobile app navigation transition frame showing three-world tab bar with persistent profile card visible across all tabs, deep black UI, electric violet active tab indicator, Apple-style product reveal"
+    }
+  ],
+  "outro": "Save this · think about it. Waitlist in bio.",
+  "secondsPerCard": 3.2,
+  "caption": "Three worlds. One brain. Four graphs.\nAstra, Higher-Self, and Brotherhood share one identity substrate — your data flows between them. What you know becomes what you build. What you build becomes what you prove.\n→ Waitlist in bio.",
+  "hashtags": [
+    "#altego",
+    "#identityintelligence",
+    "#egodevelopment",
+    "#verticaldev"
+  ]
+}

@@ -18,7 +18,7 @@ lead_urls:
   - https://nomuracampus.tal.net/candidate/postings/249
 crm_link: ""
 packet: none
-cv_variant: ""
+cv_variant: "FINANCE"
 ats: ""
 reviewed: ""
 sourced: 2026-08-31

@@ -118,7 +118,7 @@ supports. All three are gone. **Read the version below, not any earlier one.**
   **screened 300+ lower middle-market targets** across manufacturing, automotive,
   transportation and legacy industrials via CIMs, P&Ls and full financial statements;
   **advanced 100+ to the pre-LOI stage.**
-- **Equity Research Analyst & Portfolio Manager, Hall Street Fund** (Seton Hall's
+- **Co-Vice President, Hall Street Fund** (Seton Hall's
   student-managed investment fund) — produce healthcare-sector equity research and **pitch
   ideas to the investment committee**; authored the thesis behind a **200-share allocation to
   Merck & Co.**
@@ -145,8 +145,8 @@ supports. All three are gone. **Read the version below, not any earlier one.**
 > ideas to the committee — including the thesis behind our 200-share position in Merck.
 > Writing that and defending it to people who could vote it down is the closest thing I've done
 > to this job, and I'll attach it if you want to see how I actually write. At Acquisition
-> Network I screened over 150 lower middle-market targets through CIMs, P&Ls and full
-> financials and moved 70-plus to pre-LOI — sourcing and triage at volume, on a clock.
+> Network I screened over 300 lower middle-market targets through CIMs, P&Ls and full
+> financials and moved 100-plus to pre-LOI — sourcing and triage at volume, on a clock.
 >
 > Where I'd be most useful is the half of the job most applicants skip. I run an AI
 > implementation consultancy: I build and ship AI infrastructure into small and mid-market
@@ -154,7 +154,7 @@ supports. All three are gone. **Read the version below, not any earlier one.**
 > I sell.
 >
 > The honest gap: my network is operators, not student founders. I built the Auctus pipeline to
-> 860 verified NJ/NY targets myself and closed our first client out of it. That's a real map of
+> 970 verified NJ/NY targets myself and taken self-sourced leads through discovery calls and proposals out of it. That's a real map of
 > the New Jersey owner-operator base, and it's a region student VC doesn't cover — but it isn't
 > a rolodex of nineteen-year-olds with repos, and I'd rather tell you that than dress it up.
 > I'd be building that side, not inheriting it.
@@ -163,7 +163,7 @@ supports. All three are gone. **Read the version below, not any earlier one.**
 
 **Why venture capital?**
 > Because it's the only seat where building and evaluating are the same job. I've spent this
-> year on both sides — screening 150 companies with financials in front of me, and building two
+> year on both sides — screening 300 companies with financials in front of me, and building two
 > of my own with nothing in front of me. What I don't have is early-stage judgment:
 > underwriting a company that has a founder and a demo instead of two years of P&L. That's a
 > specific thing, it's learnable, and it isn't available to me anywhere else.
@@ -194,7 +194,7 @@ supports. All three are gone. **Read the version below, not any earlier one.**
 > that works and a business that actually uses it. A pre-seed company with three engineers and
 > no go-to-market motion is the customer I already serve; the only difference is I'd be doing it
 > for the fund instead of on a retainer. Concretely: I'd help them build the outbound system I
-> built for myself, which went from nothing to 860 verified targets and 169 in active outreach.
+> built for myself, which went from nothing to 970 verified targets and 210 in active outreach.
 > Most partners can offer introductions. I can offer build hours.
 
 **What industries are you most interested in, and why?**

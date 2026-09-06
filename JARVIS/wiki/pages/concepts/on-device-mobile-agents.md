@@ -2,8 +2,8 @@
 title: On-Device Mobile Agents
 type: concept
 created: 2026-07-15
-last_updated: 2026-07-15
-sources: [2026-07-15-palmclaw-a-native-on-device-agent-framework-for-mobile-phone]
+last_updated: 2026-09-03
+sources: [2026-07-15-palmclaw-a-native-on-device-agent-framework-for-mobile-phone, 2026-09-03-seerguard-a-safety-framework-for-mobile-gui-agents-via-world]
 tags: [mobile, on-device, agent-framework, deployment]
 status: stub
 ---
@@ -31,9 +31,16 @@ The execution-boundary construct in PalmClaw (explicit action scope, typed resul
 - **JARVIS**: on-device execution is a realistic deployment extension for JARVIS mobile access (currently relying on server-side Claude Code CLI); the native device-tool pattern would move agent capability closer to the user's context and sensors.
 - **Auctus**: any client deliverable requiring field-side mobile interaction (property visit assistants, mobile intake workflows, field-sales tools) should evaluate native device-tool APIs over GUI-action chains.
 
+## Safety dimension (second source)
+
+SeerGuard (arXiv:2607.15550v3, paper #125 — [[2026-09-03-seerguard-a-safety-framework-for-mobile-gui-agents-via-world]]) provides the safety complement missing from PalmClaw's execution-boundary model. PalmClaw clarifies *what* an agent can do (typed tool scope); SeerGuard addresses *whether* a proposed action is safe to execute, by predicting anticipated GUI state consequences before execution.
+
+Founding source for [[mobile-gui-agent-safety]]. The key structural insight: mobile GUI actions carry higher irreversibility risk than server-side tool calls (sent messages, purchases, deleted data). SeerGuard's SAWM (Safety-Augmented World Model) runs at the instruction and action-proposal stage — before the framework boundary is reached — making it upstream of all enforcement layers in [[containment-verification]].
+
 ## TODO: source needed
 
 Full paper (arXiv:2607.13027v1) — task dataset, baseline names, evaluation methodology, on-device model identity.
+Full paper (arXiv:2607.15550v3) — benchmark dataset, task categories, SAWM architecture, ablation breakdown.
 
 ## Related
 
@@ -41,3 +48,4 @@ Full paper (arXiv:2607.13027v1) — task dataset, baseline names, evaluation met
 - [[auctus-systems-and-ops]] — venture entity; mobile deployment surface for Auctus client builds
 - [[containment-verification]] — formal safety paradigm sharing the execution-boundary construct
 - [[gui-agent-domain-bias]] — complementary failure mode for GUI-action-based agents (domain bias from interface unfamiliarity)
+- [[mobile-gui-agent-safety]] — the safety concept founded by SeerGuard; pre-execution world-model risk prediction as the upstream prevention layer

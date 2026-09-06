@@ -1,0 +1,527 @@
+{
+  "generated": "2026-09-05",
+  "_doc": "Measured distribution of every slop feature over this repo's own corpora. Written by bin/slop/calibrate.py. score.py reads function_word_profile from here to activate fleet_delta.",
+  "min_words": 80,
+  "corpora": {
+    "agents": {
+      "docs": 918,
+      "words": 1281403,
+      "_doc": "Prose written by the JARVIS agent fleet. The reference for machine-drafted style in this repo.",
+      "score": {
+        "n": 918,
+        "p5": 47.37,
+        "p25": 61.025,
+        "p50": 71.95,
+        "p75": 81.7,
+        "p90": 100.0,
+        "p95": 100.0
+      },
+      "structural": {
+        "em_dash_rate": {
+          "n": 918,
+          "p5": 0.0,
+          "p25": 19.763,
+          "p50": 25.9485,
+          "p75": 34.3818,
+          "p90": 47.3391,
+          "p95": 56.5506
+        },
+        "sentence_length_cv": {
+          "n": 917,
+          "p5": 0.5056,
+          "p25": 0.6435,
+          "p50": 0.7225,
+          "p75": 0.8199,
+          "p90": 0.9645,
+          "p95": 1.1326
+        },
+        "paragraph_length_cv": {
+          "n": 916,
+          "p5": 0.6945,
+          "p25": 0.9008,
+          "p50": 1.089,
+          "p75": 1.3107,
+          "p90": 1.4634,
+          "p95": 1.6801
+        },
+        "mattr": {
+          "n": 918,
+          "p5": 0.819,
+          "p25": 0.8441,
+          "p50": 0.8589,
+          "p75": 0.876,
+          "p90": 0.8899,
+          "p95": 0.8978
+        },
+        "tricolon": {
+          "n": 918,
+          "p5": 0.0,
+          "p25": 0.0,
+          "p50": 0.0,
+          "p75": 0.9283,
+          "p90": 1.7124,
+          "p95": 2.3805
+        },
+        "anaphora": {
+          "n": 918,
+          "p5": 0.0,
+          "p25": 0.0,
+          "p50": 0.0,
+          "p75": 0.0848,
+          "p90": 0.8237,
+          "p95": 1.1782
+        },
+        "title_case_header": {
+          "n": 918,
+          "p5": 0.0,
+          "p25": 0.0,
+          "p50": 0.0,
+          "p75": 0.125,
+          "p90": 0.25,
+          "p95": 0.3333
+        },
+        "smart_punct_signature": {
+          "n": 918,
+          "p5": 1.0,
+          "p25": 1.0,
+          "p50": 2.0,
+          "p75": 2.0,
+          "p90": 3.0,
+          "p95": 3.0
+        },
+        "hashtag_stuff": {
+          "n": 918,
+          "p5": 0.0,
+          "p25": 0.0,
+          "p50": 0.0,
+          "p75": 0.0,
+          "p90": 0.0,
+          "p95": 1.0
+        },
+        "emoji_bullets": {
+          "n": 918,
+          "p5": 0.0,
+          "p25": 0.0,
+          "p50": 0.0,
+          "p75": 0.0,
+          "p90": 0.0,
+          "p95": 0.0
+        },
+        "fleet_delta": {
+          "n": 906,
+          "p5": 0.4652,
+          "p25": 0.5678,
+          "p50": 0.6442,
+          "p75": 0.7788,
+          "p90": 0.9854,
+          "p95": 1.0966
+        }
+      },
+      "family_doc_rate": {
+        "intensifiers": 0.1852,
+        "filler_adverbs": 0.341,
+        "weakwords": 0.7298,
+        "wordiness": 0.549,
+        "vocabulary": 0.3508,
+        "verb_intensifiers": 0.1983,
+        "transitions": 0.0566,
+        "bannedwords": 0.037,
+        "jarvis_voice": 0.0436,
+        "performed_insight": 0.049,
+        "hollow_intensifiers": 0.256,
+        "noaislop-phrase": 0.1089,
+        "metaphor_crutches": 0.0381,
+        "real_actual_inflation": 0.0218,
+        "hedge_words": 0.0654,
+        "connector_words": 0.1373,
+        "unnecessary_contrast_phrases": 0.0414,
+        "unnecessary_hyphenation": 0.0806,
+        "confidence_calibration": 0.0447,
+        "ai_placeholders": 0.0556,
+        "elevated_register": 0.0283,
+        "emotional_flatline": 0.0022,
+        "vague_attributions": 0.0011,
+        "openers": 0.0022,
+        "fillers": 0.0054,
+        "comma_qualifiers": 0.0076,
+        "intensifier_phrases": 0.0033,
+        "false_conclusion_phrases": 0.0044,
+        "hedge_stack": 0.0011,
+        "acknowledgment_loops": 0.0011,
+        "novelty_inflation": 0.0011,
+        "dev_blog_boilerplate": 0.0022
+      }
+    },
+    "posted": {
+      "docs": 2,
+      "words": 321,
+      "_doc": "Pieces Kenneth actually published. Agent-DRAFTED, human-selected -- a publication signal, not an authorship one.",
+      "score": {
+        "n": 2,
+        "p5": 91.165,
+        "p25": 93.025,
+        "p50": 95.35,
+        "p75": 97.675,
+        "p90": 99.07,
+        "p95": 99.535
+      },
+      "structural": {
+        "em_dash_rate": {
+          "n": 2,
+          "p5": 5.963,
+          "p25": 7.7153,
+          "p50": 9.9055,
+          "p75": 12.0957,
+          "p90": 13.4099,
+          "p95": 13.8479
+        },
+        "sentence_length_cv": {
+          "n": 2,
+          "p5": 0.66,
+          "p25": 0.6945,
+          "p50": 0.7375,
+          "p75": 0.7806,
+          "p90": 0.8065,
+          "p95": 0.8151
+        },
+        "paragraph_length_cv": {
+          "n": 2,
+          "p5": 0.484,
+          "p25": 0.5169,
+          "p50": 0.5579,
+          "p75": 0.5989,
+          "p90": 0.6236,
+          "p95": 0.6318
+        },
+        "mattr": {
+          "n": 2,
+          "p5": 0.8254,
+          "p25": 0.8339,
+          "p50": 0.8445,
+          "p75": 0.8551,
+          "p90": 0.8615,
+          "p95": 0.8636
+        },
+        "tricolon": {
+          "n": 2,
+          "p5": 0.0,
+          "p25": 0.0,
+          "p50": 0.0,
+          "p75": 0.0,
+          "p90": 0.0,
+          "p95": 0.0
+        },
+        "anaphora": {
+          "n": 2,
+          "p5": 0.0,
+          "p25": 0.0,
+          "p50": 0.0,
+          "p75": 0.0,
+          "p90": 0.0,
+          "p95": 0.0
+        },
+        "smart_punct_signature": {
+          "n": 2,
+          "p5": 1.0,
+          "p25": 1.0,
+          "p50": 1.0,
+          "p75": 1.0,
+          "p90": 1.0,
+          "p95": 1.0
+        },
+        "hashtag_stuff": {
+          "n": 2,
+          "p5": 0.0,
+          "p25": 0.0,
+          "p50": 0.0,
+          "p75": 0.0,
+          "p90": 0.0,
+          "p95": 0.0
+        },
+        "emoji_bullets": {
+          "n": 2,
+          "p5": 0.0,
+          "p25": 0.0,
+          "p50": 0.0,
+          "p75": 0.0,
+          "p90": 0.0,
+          "p95": 0.0
+        },
+        "fleet_delta": {
+          "n": 2,
+          "p5": 1.347,
+          "p25": 1.3553,
+          "p50": 1.3656,
+          "p75": 1.376,
+          "p90": 1.3822,
+          "p95": 1.3842
+        }
+      },
+      "family_doc_rate": {
+        "weakwords": 0.5
+      }
+    },
+    "human": {
+      "docs": 0,
+      "words": 0,
+      "_doc": "Prose Kenneth wrote himself, unaided. Drop files in bin/slop/corpus/human/ to populate. EMPTY IS THE HONEST STATE -- do not backfill it with agent output to make the numbers look better; that would poison every comparison this layer ever makes.",
+      "score": {
+        "n": 0,
+        "p5": null,
+        "p25": null,
+        "p50": null,
+        "p75": null,
+        "p90": null,
+        "p95": null
+      },
+      "structural": {},
+      "family_doc_rate": {}
+    }
+  },
+  "function_word_profile": {
+    "n_docs": 918,
+    "words": {
+      "the": {
+        "mean": 52.5562,
+        "sd": 16.5752
+      },
+      "of": {
+        "mean": 7.2019,
+        "sd": 4.6308
+      },
+      "and": {
+        "mean": 16.1705,
+        "sd": 8.0133
+      },
+      "to": {
+        "mean": 12.4232,
+        "sd": 6.6938
+      },
+      "a": {
+        "mean": 21.3145,
+        "sd": 9.6857
+      },
+      "in": {
+        "mean": 9.4897,
+        "sd": 4.8365
+      },
+      "that": {
+        "mean": 6.5511,
+        "sd": 4.8111
+      },
+      "is": {
+        "mean": 19.1584,
+        "sd": 8.8808
+      },
+      "was": {
+        "mean": 1.787,
+        "sd": 2.3297
+      },
+      "it": {
+        "mean": 6.3149,
+        "sd": 5.0856
+      },
+      "for": {
+        "mean": 7.044,
+        "sd": 4.3433
+      },
+      "as": {
+        "mean": 4.0288,
+        "sd": 2.8145
+      },
+      "with": {
+        "mean": 4.1404,
+        "sd": 2.6373
+      },
+      "but": {
+        "mean": 2.3511,
+        "sd": 2.0213
+      },
+      "on": {
+        "mean": 9.3019,
+        "sd": 4.6908
+      },
+      "be": {
+        "mean": 1.1373,
+        "sd": 1.4809
+      },
+      "at": {
+        "mean": 5.7069,
+        "sd": 4.1009
+      },
+      "by": {
+        "mean": 2.424,
+        "sd": 2.2105
+      },
+      "this": {
+        "mean": 5.8211,
+        "sd": 3.8414
+      },
+      "not": {
+        "mean": 8.9149,
+        "sd": 4.7621
+      },
+      "are": {
+        "mean": 3.3638,
+        "sd": 2.6427
+      },
+      "or": {
+        "mean": 3.2695,
+        "sd": 2.9108
+      },
+      "from": {
+        "mean": 4.4613,
+        "sd": 3.2623
+      },
+      "an": {
+        "mean": 2.2744,
+        "sd": 2.4174
+      },
+      "they": {
+        "mean": 0.9419,
+        "sd": 2.0503
+      },
+      "which": {
+        "mean": 1.3021,
+        "sd": 1.7858
+      },
+      "you": {
+        "mean": 2.5943,
+        "sd": 4.1622
+      },
+      "were": {
+        "mean": 0.4039,
+        "sd": 0.8643
+      },
+      "we": {
+        "mean": 0.4039,
+        "sd": 1.2178
+      },
+      "there": {
+        "mean": 0.4214,
+        "sd": 0.918
+      },
+      "been": {
+        "mean": 0.5169,
+        "sd": 1.0588
+      },
+      "their": {
+        "mean": 0.5075,
+        "sd": 1.4585
+      },
+      "has": {
+        "mean": 2.1504,
+        "sd": 2.2756
+      },
+      "would": {
+        "mean": 0.6014,
+        "sd": 1.0453
+      },
+      "will": {
+        "mean": 0.5165,
+        "sd": 1.0605
+      },
+      "what": {
+        "mean": 1.943,
+        "sd": 2.2926
+      },
+      "so": {
+        "mean": 1.4812,
+        "sd": 1.9483
+      },
+      "up": {
+        "mean": 0.8224,
+        "sd": 1.4249
+      },
+      "out": {
+        "mean": 0.917,
+        "sd": 1.2597
+      },
+      "if": {
+        "mean": 2.3214,
+        "sd": 2.3195
+      },
+      "about": {
+        "mean": 0.4605,
+        "sd": 1.0187
+      },
+      "who": {
+        "mean": 0.616,
+        "sd": 1.2828
+      },
+      "them": {
+        "mean": 0.7209,
+        "sd": 1.1812
+      },
+      "then": {
+        "mean": 0.7017,
+        "sd": 1.3254
+      },
+      "these": {
+        "mean": 0.6559,
+        "sd": 1.3262
+      },
+      "into": {
+        "mean": 1.8823,
+        "sd": 2.0721
+      },
+      "than": {
+        "mean": 1.1653,
+        "sd": 1.3907
+      },
+      "its": {
+        "mean": 0.9907,
+        "sd": 1.3601
+      },
+      "also": {
+        "mean": 0.4401,
+        "sd": 0.8052
+      },
+      "when": {
+        "mean": 0.7756,
+        "sd": 1.3129
+      },
+      "more": {
+        "mean": 0.6453,
+        "sd": 1.1563
+      },
+      "no": {
+        "mean": 6.6848,
+        "sd": 5.5227
+      },
+      "just": {
+        "mean": 0.6499,
+        "sd": 1.2276
+      },
+      "only": {
+        "mean": 2.1013,
+        "sd": 2.2548
+      },
+      "over": {
+        "mean": 0.4829,
+        "sd": 0.8713
+      },
+      "such": {
+        "mean": 0.043,
+        "sd": 0.2851
+      },
+      "how": {
+        "mean": 0.6645,
+        "sd": 1.2708
+      },
+      "any": {
+        "mean": 1.3808,
+        "sd": 1.7924
+      },
+      "our": {
+        "mean": 0.1071,
+        "sd": 0.4821
+      },
+      "may": {
+        "mean": 0.5386,
+        "sd": 1.1251
+      }
+    }
+  },
+  "function_word_profile_note": "Reference is the AGENT corpus, so fleet_delta answers 'how much does this read like the fleet' -- NOT 'was this written by a human'. Those are different questions and only the first one has data behind it here."
+}

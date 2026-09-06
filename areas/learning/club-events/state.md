@@ -181,3 +181,55 @@ SHU allocation moved: accept **36** (1.2x), access-code limit 36, specific-cost 
 `run-of-show.md`, `journey-instruments.md`, `eventbrite-build.md`, the print HTML and
 its PDF. Also fixed SMS #1 to Thu 09-10 (09-11 is a Friday). Still open: student/guest
 split inside the 60, the guest roster, and the 36-vs-30 sign-off from Gaiters.
+## 2026-09-03 — Flyer carries the club lockup. Route 03 (THE SET), reversed cut, top-right.
+
+Kenneth asked for the 3rd logo from the brand mockups on the Sept 14 flyer. That is
+route 03 THE SET (Anton `UNITY` + gold dot, Kaushan `Trendsetters`) — the mockup
+sheets in `Downloads/unity-trendsetters-brand/mockups/` run 01 Ascent, 02 Orbit,
+03 The Set, 04 Current. The flyer ground is `#0E1526`, so the `-reversed` SVG is
+inlined into `journey-flyer.html` (fonts embedded, no external asset) with its opaque
+ink background rect stripped; a copy of the source sits in `assets/`. Placed top-right
+beside "The" at 54mm wide, right edge on the 190mm text margin, above route 03's
+1.75in floor; the display width was cut 170→112mm so "Journey" cannot run under it.
+Rendered at 2x (1588×2246) and copied to `Downloads/the-journey-flyer-a4.png`.
+
+Two things to know. The lockup keeps its own Signal gold `#FFC426` next to the flyer's
+brass `#C2A05A` (BRAND.md rule 5 forbids recolouring the mark). And BRAND.md records
+Kenneth's 1 Sep selection as route 04, so this flyer is the first surface carrying
+route 03 — one brand decision, not two. `journey-square.html` still has no logo.
+
+**Alt design, same day — `journey-flyer-ludlow.html` / `.png`.** Kenneth asked for a
+version that matches Ludlow House. Palette read off the two room photos in Downloads
+(`LudlowProofs_005`, `images (4)`): cream plaster `#F1E6D2`, rust velvet `#B9532E`,
+sage `#6F7A60`, walnut `#2A1E17`, amber `#E0A400`. Walnut header band carries the
+reversed 03 lockup; rust block holds the pitch; double hairline + dotted leaders for the
+details (menu-card); rust/cream checkerboard strip at the foot for the floor. Type:
+Fraunces (display, opsz) + Archivo (matches the brand's own secondary face). Render note:
+Chrome screenshots fire before the variable font arrives — pass `--virtual-time-budget`
+or the display falls back to Georgia. Neither flyer is chosen yet.
+
+**PDFs, same night.** Both flyers printed to single-page A4 vector PDFs via headless
+Chrome (`@page` 210×297 margin 0, color-adjust exact, `--virtual-time-budget` so the
+fonts land): `The-Journey-Flyer-Navy.pdf` and `The-Journey-Flyer-Ludlow.pdf`, here
+and in `Downloads/`. Kenneth is handing the choice to his eboard co-lead — no version
+is picked. Whichever wins, the Instagram square has to follow it.
+
+**I-dot, same night.** Kenneth wants the `I` in UNITY to carry a gold dot like the
+lowercase `unity.` mark. Added to the flyer copy of the route 03 reversed lockup
+(`assets/03-theset-lockup-reversed.svg`): circle r=14 at the I's ink centre (x 362.3,
+measured via getExtentOfChar + canvas ink bounds, not eyeballed), 9 units above the
+cap line; viewBox grew 320→350 for headroom and both `.logo` containers went to 568:350.
+Both PNGs and both PDFs regenerated and copied to Downloads. The brand master in
+`Downloads/unity-trendsetters-brand/` is NOT changed — route 03 there still has one dot.
+If the two-dot version is the club's, it has to go into the brand system too, or the
+next `render-04.sh` run ships a flyer that disagrees with the logo sheet.
+
+**Brand master updated, same night.** The two-dot route 03 is now the brand's, not just
+the flyer's: `Downloads/unity-trendsetters-brand/` — all three `03-theset-*` SVGs
+(canvas 568×350, group at translate(-90,34)), the `g-lock-theset` symbols in
+`mockups.html` and `build-pdf.js` (coords unchanged, viewports `0 -30 568 350` for
+headroom), the three route-03 previews in `board.html`, and a dated paragraph in
+BRAND.md. `render-04.sh` rebuilt everything: 4-page sheet PDF, 4 fonts, 0 raster.
+Verified on the page-03 sheet, the tee mockup and the mono cut. The brand folder is
+NOT a git repo — no history, no rollback but the `tracer/` backups pattern. The route 03
+sheet still carried `REV. 31 AUG 2026`; bumped to 3 Sep.

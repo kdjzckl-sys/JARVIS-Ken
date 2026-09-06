@@ -1,7 +1,7 @@
 {
   "_comment": [
     "Verified job-board API tokens. EVERY token here returned HTTP 200 with a jobs array",
-    "when probed on 2026-08-28 — none is guessed. Re-probe with `boards.py probe` before",
+    "when probed on 2026-08-28 \u2014 none is guessed. Re-probe with `boards.py probe` before",
     "adding one; a wrong token 404s silently and looks like 'no openings'.",
     "",
     "These are FIRST-PARTY sources. boards-api.greenhouse.io/v1/boards/janestreet IS Jane",
@@ -10,7 +10,8 @@
     "",
     "NOT reachable this way, confirmed by probe: Citadel, Citadel Securities, Two Sigma,",
     "Bridgewater, SIG, Optiver (token resolves but returns 0 jobs). Those run their own",
-    "portals and still need a manual check — Two Sigma's 10-01 date is on the fall calendar."
+    "portals and still need a manual check \u2014 Two Sigma's 10-01 date is on the fall calendar.",
+    "2026-09-03: gardacp (16 jobs) and flowtraders (43 jobs) probed OK and added. Verition, Tower Research, Two Sigma, Anthelion, Verisk, Munich Re, Citi: 404 on all three hosts - own portals."
   ],
   "greenhouse": {
     "hrttalentcommunity": "Hudson River Trading (talent community)",
@@ -27,7 +28,9 @@
     "discord": "Discord",
     "brex": "Brex",
     "affirm": "Affirm",
-    "robinhood": "Robinhood"
+    "robinhood": "Robinhood",
+    "gardacp": "Garda Capital Partners",
+    "flowtraders": "Flow Traders"
   },
   "ashby": {
     "openai": "OpenAI",

@@ -1,0 +1,254 @@
+{
+  "sop_id": "outreach-to-booked-appointment",
+  "title": "Auctus outreach to a held appointment",
+  "doc": "docs/outreach-sop.md",
+  "command": ".claude/commands/outreach.md",
+  "stall_days": 7,
+  "_note": "Stages are declared in execution order. Each one names the store that proves it ran. A stage with no store is a stage nobody can verify, and this manifest refuses to carry one -- if a step matters, it emits an artifact.",
+  "preconditions": [
+    {
+      "id": "gate.physical_address",
+      "kind": "json_field_set",
+      "path": "bin/outbound/gate.config.json",
+      "field": "physical_address",
+      "why": "null in gate.config.json. CAN-SPAM (15 U.S.C. 7704) requires a real postal address in every commercial email, so send_gate.py denies every batch until it is set. This is the single hard blocker on the whole lane.",
+      "unblock": "Set a PO box or registered-agent address in bin/outbound/gate.config.json. Not the dorm address."
+    },
+    {
+      "id": "gate.allow_send",
+      "kind": "env_set",
+      "var": "AUCTUS_ALLOW_SEND",
+      "why": "unset, so the gate forces dry-run regardless of --live.",
+      "unblock": "setx AUCTUS_ALLOW_SEND 1   (open a new shell; do this LAST, after the Ultron audit)"
+    },
+    {
+      "id": "smtp.app_password",
+      "kind": "env_set",
+      "var": "AUCTUS_GMAIL_APP_PASSWORD",
+      "why": "unset. send_gmail.py cannot authenticate to Gmail SMTP. This one credential also unlocks IMAP reply capture on the same mailbox -- it is the highest-leverage unblock in the stack.",
+      "unblock": "myaccount.google.com > Security > 2-Step Verification > App passwords, then: setx AUCTUS_GMAIL_APP_PASSWORD \"<16 chars>\""
+    },
+    {
+      "id": "gate.killswitch_clear",
+      "kind": "file_absent",
+      "path": "bin/outbound/KILLSWITCH",
+      "why": "KILLSWITCH present -- every authorization drops to dry-run until it is removed.",
+      "unblock": "rm bin/outbound/KILLSWITCH  (only when you actually intend to resume)"
+    },
+    {
+      "id": "gate.suppression_list",
+      "kind": "file_present",
+      "path": "areas/auctus/cruise/suppression.txt",
+      "why": "missing. The gate cannot prove a recipient has not opted out, so it denies the whole batch.",
+      "unblock": "touch areas/auctus/cruise/suppression.txt"
+    },
+    {
+      "id": "stores.agree",
+      "kind": "stores_agree",
+      "log_path": "areas/auctus/lambo/log.csv",
+      "store_path": "areas/auctus/lambo/deals.json",
+      "stage_column": "to_stage",
+      "key_column": "company",
+      "title_field": "title",
+      "tracked_stages": [
+        "sourced",
+        "contacted",
+        "replied",
+        "meeting",
+        "proposal",
+        "won",
+        "lost"
+      ],
+      "only_stages": [
+        "meeting",
+        "proposal",
+        "won",
+        "lost"
+      ],
+      "unblock": "Replay the append-only log onto deals.json for the disagreeing entities. The log is the durable record; deals.json is a mutable projection and has been silently rewritten by the board write-rename bug before (project_deals_write_rename_drop)."
+    },
+    {
+      "id": "records.self_consistent",
+      "kind": "no_contradiction",
+      "path": "areas/auctus/lambo/deals.json",
+      "label_field": "title",
+      "rules": [
+        {
+          "name": "a lost deal must not carry revenue",
+          "when": {
+            "field": "stage",
+            "values": [
+              "lost"
+            ]
+          },
+          "forbid": {
+            "field": "acv",
+            "mode": "non_empty"
+          }
+        },
+        {
+          "name": "a lost deal must not have a forward next_action",
+          "when": {
+            "field": "stage",
+            "values": [
+              "lost"
+            ]
+          },
+          "forbid": {
+            "field": "next_action",
+            "mode": "in",
+            "values": [
+              "Onboard",
+              "onboard",
+              "Onboarding",
+              "Send proposal",
+              "Close"
+            ]
+          }
+        },
+        {
+          "name": "a won deal must carry an ACV",
+          "when": {
+            "field": "stage",
+            "values": [
+              "won"
+            ]
+          },
+          "forbid": {
+            "field": "acv",
+            "mode": "in",
+            "values": [
+              null,
+              0
+            ]
+          }
+        }
+      ],
+      "unblock": "Resolve the record by hand and log the correction as a new event -- never edit history. If the deal is genuinely won, restore stage=won; if genuinely lost, clear acv and next_action."
+    }
+  ],
+  "stages": [
+    {
+      "id": "sourced",
+      "name": "Sourced (whole book)",
+      "owner": "bmw",
+      "evidence": {
+        "kind": "deal_stage",
+        "path": "areas/auctus/lambo/deals.json",
+        "values": [
+          "sourced",
+          "contacted",
+          "replied",
+          "meeting",
+          "proposal",
+          "won",
+          "lost"
+        ]
+      }
+    },
+    {
+      "id": "email_reachable",
+      "name": "Email-reachable",
+      "owner": "bosch",
+      "evidence": {
+        "kind": "deal_field",
+        "path": "areas/auctus/lambo/deals.json",
+        "field": "channels.email"
+      }
+    },
+    {
+      "id": "drafted",
+      "name": "Drafted (email)",
+      "owner": "cruise",
+      "evidence": {
+        "kind": "file_glob",
+        "patterns": [
+          "areas/auctus/cruise/drafts/**/*.md"
+        ]
+      }
+    },
+    {
+      "id": "gate_authorized",
+      "name": "Gate-authorized (live)",
+      "owner": "send_gate",
+      "evidence": {
+        "kind": "jsonl_field",
+        "path": "bin/outbound/audit.jsonl",
+        "field": "decision",
+        "values": [
+          "ALLOW"
+        ],
+        "require_live": true
+      }
+    },
+    {
+      "id": "sent",
+      "name": "Sent",
+      "owner": "send_gmail",
+      "evidence": {
+        "kind": "file_glob",
+        "patterns": [
+          "bin/outbound/*.sent.json",
+          "areas/auctus/cruise/**/*.sent.json"
+        ]
+      }
+    },
+    {
+      "id": "replied",
+      "name": "Replied",
+      "owner": "lambo",
+      "evidence": {
+        "kind": "csv_distinct",
+        "path": "areas/auctus/lambo/log.csv",
+        "column": "to_stage",
+        "values": [
+          "replied"
+        ],
+        "key_column": "company"
+      }
+    },
+    {
+      "id": "booked",
+      "name": "Appointment booked",
+      "owner": "lambo",
+      "evidence": {
+        "kind": "csv_distinct",
+        "path": "areas/auctus/lambo/log.csv",
+        "column": "to_stage",
+        "values": [
+          "meeting"
+        ],
+        "key_column": "company"
+      }
+    },
+    {
+      "id": "presentation_chosen",
+      "name": "Presentation chosen",
+      "owner": "Kenneth",
+      "manual": true,
+      "evidence": {
+        "kind": "jsonl_field",
+        "path": "areas/auctus/lambo/presentations.jsonl",
+        "field": "decision",
+        "values": [
+          "chosen",
+          "overridden"
+        ]
+      }
+    },
+    {
+      "id": "held",
+      "name": "Held (the real exit)",
+      "owner": "Kenneth",
+      "manual": true,
+      "evidence": {
+        "kind": "jsonl_field",
+        "path": "areas/auctus/lambo/appointments.jsonl",
+        "field": "outcome",
+        "values": [
+          "held"
+        ]
+      }
+    }
+  ]
+}

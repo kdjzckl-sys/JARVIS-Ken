@@ -76,6 +76,36 @@ try {
 if (-not $rb.criteria -or @($rb.criteria).Count -eq 0) { Fail "rubric has no criteria[]" }
 $thr = if ($Threshold -gt 0) { $Threshold } elseif ($rb.threshold) { [int]$rb.threshold } else { 80 }
 
+# --- 2b. Class C pre-pass: the slop gate ------------------------------------
+# Runs BEFORE the judge, costs nothing, and can fail the artifact outright.
+#
+# Why here: the `voice` criterion in aston-content.rubric.json reads
+# "30=reads AI-generated", and roughly half of that judgment -- delve, an em-dash
+# pile-up, a "not just X, but Y" antithesis, an unfilled [INSERT COMPANY]
+# placeholder -- is a lookup, not a judgment. docs/token-optimization.md's
+# routing law says to ask "does this need an LLM at all" FIRST. When the answer
+# is no and the artifact fails anyway, this saves the whole judge call.
+#
+# OPT-IN. A rubric without `slop_max` behaves exactly as before, so no existing
+# loop changes behaviour. See docs/slop-layer.md.
+if ($rb.slop_max) {
+  $slopScript = Join-Path (Split-Path -Parent (Split-Path -Parent $PSScriptRoot)) "slop\score.py"
+  if (Test-Path -LiteralPath $slopScript) {
+    $slopOut = & python $slopScript $Artifact --max ([double]$rb.slop_max) --no-limits 2>&1
+    if ($LASTEXITCODE -ne 0) {
+      Write-Output ($slopOut | Out-String)
+      Fail ("slop pre-pass over rubric slop_max={0} - judge not called (saved one model call)" -f $rb.slop_max)
+    }
+    Write-Output ("eval-gate: slop pre-pass OK (<= {0})" -f $rb.slop_max)
+  } else {
+    # Do NOT silently skip a declared gate. A rubric that asks for a slop check
+    # and does not get one must say so, or "no signal" and "signal absent"
+    # become indistinguishable -- the exact failure docs/learning-layers-audit.md
+    # is about.
+    Write-Output "eval-gate: WARNING - rubric declares slop_max but bin/slop/score.py is missing; pre-pass SKIPPED"
+  }
+}
+
 $critLines = foreach ($c in $rb.criteria) {
   $w = if ($c.weight) { $c.weight } else { 1 }
   "- {0} (weight {1}): {2}" -f $c.name, $w, $c.guide

@@ -24,6 +24,10 @@ Never guess an email. Never invent a class year.
 > the **2026-08-31** block: Potter, Kruse and Ferraro are converted to **judged-pitch-round** asks
 > (Drafts **BB**, **BC**, **BD**); Belfatto and Grier are **held, not re-dated, and not re-written**.
 > Nov 4 is revivable on one Kenneth action - book Bethany Hall 118 - and not before.
+>
+> **ADDENDUM 2026-09-03.** BB's Wed Sep 2 send date lapsed unsent — the first lapse inside the judge lane. It is
+> re-dated ONCE to **Wed 2026-09-09** with the rest of that batch (AE, AU, AP); the Sep 9 wave (BC, BD) moves to
+> **Wed 2026-09-16** to keep the one-week stagger. **No second re-dating of BB is permitted** — see the 2026-09-03 block.
 
 | Name | Firm | Seat | SHU tie | Status | Last touch | Next touch | Source |
 |---|---|---|---|---|---|---|---|
@@ -91,7 +95,222 @@ Never guess an email. Never invent a class year.
 | **Brian C. Joho, M.B.A. '98** | **Pershing LLC** (BNY's clearing, custody and institutional securities-services business) — FINRA CRD 3161922, `bc_scope` **Active**, current employment **PERSHING LLC, JERSEY CITY, NJ** | **Exact current title is not published on any acceptable source — do not assert one** (Nzei handling). Seat band: institutional clearing, custody and settlement — **tier 5, market structure / post-trade**, the second post-trade name in this CRM after Roche. **Jersey City, ~25 minutes from South Orange** | **M.B.A. '98** — Seton Hall Magazine prints "**Brian C. Joho, M.B.A. '98**" in Fall 2010 and "Brian C. Joho, M.B.A. '98, of Kenilworth, N.J." in Winter/Spring 2008. **NAME-MATCHED with middle-initial and state corroboration — say so before sending; it is one notch below Ferraro's firm-matched merge.** Seton Hall never printed a firm for him (both notes are non-professional). FINRA's **BRIAN CRAIG JOHO** matches the printed middle initial, the state, and a first registration that fits a 1998 M.B.A.; "Joho" is a rare surname. **Degree subject not printed** | drafted | — | Kenneth to send (**Draft BA** — judge one pitch round, 30 min, Zoom) | https://web.archive.org/web/20220303074218id_/https://blogs.shu.edu/magazine/files/2010/11/fall2010magazineAllPagesRev.pdf · https://web.archive.org/web/20230928054302id_/https://blogs.shu.edu/magazine/files/2008/03/winter-spring2008.pdf · https://api.brokercheck.finra.org/search/individual?query=Brian%20Joho&wt=json |
 | Robert Torcivia '94 | **Morgan Stanley** — FINRA CRD 2505648, `bc_scope` **Active**, current branch **Morristown, NJ** | **Exact title not published — do not assert one** (Nzei handling). **Seat honesty: this is private-client wealth, not a markets seat** — the Barakat / McKenna / Roselle band, logged with the seat stated honestly and deliberately not drafted to. Seton Hall Magazine, W/S 2008: "Robert Torcivia '94, of Rockaway, N.J., is part of a **financial advisory team at Smith Barney** that was included in *Research* magazine's national survey, 'The Winner's Circle, Winning Teams'… ranked #19 of the 75 top family teams in the country" | **'94** — Seton Hall Magazine, Winter/Spring 2008. **Merged on the documented Smith Barney → Morgan Stanley Smith Barney (2009) → Morgan Stanley corporate lineage plus geography** (Rockaway NJ → Morristown NJ, 15 minutes) — the same merge shape this file accepted for D'Andrea. Degree subject not printed | sourced | — | **NOT drafted** — Barakat handling. A spring general-careers body at most | https://web.archive.org/web/20230928054302id_/https://blogs.shu.edu/magazine/files/2008/03/winter-spring2008.pdf · https://api.brokercheck.finra.org/search/individual?query=Robert%20Torcivia&wt=json |
 | Alonso B. Tangarife '05 | **Charles Schwab & Co., Inc.** — FINRA CRD 5802761, `bc_scope` **Active**, branch **Atlanta, GA** | **Exact title not published — do not assert one.** **Seat honesty: retail wealth, the Barakat band.** Career as printed by Seton Hall: private client financial adviser, **JPMorgan Chase**, Woodland Park NJ (2014); then an M.B.A. from Florida State and **associate director for UBS Wealth Management** (2017). **PROMOTED FROM `unverified.md` THIS RUN** — the blocker was a current firm, and BrokerCheck supplies one against an exact, unique full-name match | **'05** — Seton Hall Magazine, Spring 2014 and Fall 2017, both printing "Alonso B. Tangarife '05" / "Alonso Tangarife '05". Degree subject not printed | sourced | — | **NOT drafted.** Atlanta, and the wrong seat band. Logged so the name is not re-derived | https://web.archive.org/web/20240511id_/https://blogs.shu.edu/magazine/files/2017/11/SetonHallMagazineFall2017.pdf · https://api.brokercheck.finra.org/search/individual?query=Alonso%20Tangarife&wt=json |
+| **Eric Guevara** | **Seix Investment Advisors** (a division of Virtus Fixed Income Advisers, LLC) — **One Maynard Drive, Park Ridge, NJ**, roughly 35 minutes from South Orange; a leveraged-finance and investment-grade fixed-income manager | **Portfolio Manager and Head of Leveraged Loan Trading** (the firm's own team page) — the firm-published **Form ADV Part 2B dated 30 March 2026** prints "Portfolio Manager and Senior Leveraged Loan Trader": *"Mr. Guevara joined Seix Investment Advisors as a trade flow administrator in 2000 and gained experience as a junior trader on the investment grade team from 2001 to 2006 before moving to the leveraged loan team."* Co-portfolio manager of the Leveraged Loan strategies; supervised by George Goudelias, CIO – Leveraged Finance. **Tier 1 — a buy-side trading-desk head in New Jersey, and the first loan-trading seat in this CRM.** Not in FINRA BrokerCheck (consistent with a buy-side trader holding no BD registration) | **B.S. Computer Operations, Seton Hall University** — printed in the Part 2B. **Approximate class year ~1996 — DERIVED, NOT PRINTED:** the 2B prints *"He was born in 1974"* and the industry start is 2000. **Saltaformaggio handling — no draft asserts a year.** Two firm-side sources, one regulatory and self-dating; no merge across sources was needed | drafted | — | Kenneth to send (**Draft BE** — judge one pitch round, 30 min, Zoom; LinkedIn note, **270 chars**). **Send Wed 2026-09-23** — a week behind the second judge wave, deliberately, so the lane stays a funnel and not a batch | https://www.seixadvisors.com/assets/files/1w/bl-2b-supplement-may-2025-update-clean.pdf · https://www.seixadvisors.com/about |
+| **Charlie E. Harkin, CPM '90** | **Hamlin Capital Management, LLC** (New York, NY — a 100% employee-owned equity-income and municipal-bond manager) | **Associate; Trading and Operations Manager** — joined Hamlin June 2004; *"His responsibilities include management of the Hamlin Portfolio Administration Team, fixed income trade execution and allocation, and portfolio monitoring."* Prior: TIAA-CREF (pension-plan installation). CPM designation, Academy of Certified Portfolio Managers at Columbia. **Seat honesty: trading and operations, tier 5 — the execution-and-allocation seat, not a PM seat**, logged because the fund has never had a judge who asks how a position actually gets put on. The firm page prints a mailbox (`charkin@hamlincm.com`) — a **published** address, not a constructed one | **B.A. Marketing, Seton Hall University, 1990** (+ M.B.A. Finance, Fordham, 1997) — school, degree and year printed in one line on the firm's own team page. **Full gate met on a single firm-side source; no merge** | drafted | — | Kenneth to send (**Draft BF** — judge one pitch round, 30 min, Zoom; **email to the published address**). **Send Wed 2026-09-30** | https://hamlincm.com/about/team/ |
 
+
+## 2026-09-03: THE JUDGE LANE HAD ITS FIRST LAPSE, AND A NEW VEIN OPENED — THE WIREHOUSE ADV REPOSITORIES
+
+**Net-new verified: 2 (Guevara, Harkin). Net-new unverified: 8 (six of them on one PGIM desk). Tie upgrades on
+existing rows: 1 (Cullen). Promotion attempts on `unverified.md` near-misses: 4, all failed with evidence.
+Drafts: 2 new primaries (BE, BF) + 2 follow-ups. Re-datings: 1 batch, once, with a stop rule. Surfaces opened: 3.
+Veins closed by enumeration: 14.** Priority first, because the calendar set it.
+
+### 1. BB's send date lapsed. It is re-dated ONCE, and the rule for the next lapse is written now
+
+**Wed 2026-09-02 passed with nothing sent** — BB (Potter), AE (Scherreik, internal), AU (Finance dept, internal) and
+AP (Redhead) all carried that date. The status grep on 2026-09-03 returns **43 `drafted`, 22 `sourced`, 0 `sent`** (41
++ the two rows added this run). **This is the first lapse inside the judge lane**, which was moved to precisely because
+it "has no date to miss." It does not have a *event* date to miss. It has send dates, and the first one was missed.
+
+The 2026-08-31 block wrote that re-dating the panel batch five times "was the file managing its own failure mode."
+The judge lane has now been re-dated **zero** times, so one re-dating is not that pattern — but a second one would be.
+**Re-dated to the next Wednesday, per the file's convention, and the stagger is preserved by moving the wave behind it:**
+
+| Draft | Was | Now | Follow-up |
+|---|---|---|---|
+| **BB — Potter** (LinkedIn, 287) | Wed 2026-09-02 (lapsed) | **Wed 2026-09-09** | BB2 → no reply by **Wed 2026-09-23**; `quiet` at **Wed 2026-10-07** |
+| **AE — Scherreik** (internal, email) | Wed 2026-09-02 (lapsed) | **Wed 2026-09-09**, same day as BB, as designed | — |
+| **AU — Finance dept** (internal, email) | Wed 2026-09-02 (lapsed) | **Wed 2026-09-09** | — |
+| **AP — Redhead** (re-engage) | Wed 2026-09-02 (lapsed) | **Wed 2026-09-09.** FINRA re-check the morning of the send stands | — |
+| **BC — Kruse** (LinkedIn, 298) | Wed 2026-09-09 | **Wed 2026-09-16** — one week behind Potter, as the 08-31 block required | BC2 → **Wed 2026-09-30**; `quiet` at **Wed 2026-10-14** |
+| **BD — Ferraro** (email) | Wed 2026-09-09 | **Wed 2026-09-16**, same day as BC, different channel and lane | one follow-up → **Wed 2026-10-07** |
+| AW · AX · AA · S · X · BA | Wed 2026-09-16 | **unchanged** — three cold asks and two internal ones on one Wednesday is already the ceiling | — |
+| AI · AF · AJ (conditional on AE) | Wed 2026-09-16 | **Wed 2026-09-23** — they need two weeks of AE silence, and AE now goes Sep 9 | — |
+| **BE — Guevara** (new, LinkedIn, 270) | — | **Wed 2026-09-23** | BE2 → **Wed 2026-10-07**; `quiet` at **Wed 2026-10-21** |
+| **BF — Harkin** (new, email) | — | **Wed 2026-09-30** | BF2 → **Wed 2026-10-14**; `quiet` at **Wed 2026-10-28** |
+
+**THE STOP RULE, written once so the next run does not have to decide it.** If **Wed 2026-09-09 passes with BB and AE
+unsent, this file does not re-date them a second time.** The next run logs the lapse, leaves every date as written, and
+writes one thing only: a two-line note to Kenneth in `events.md` stating that the judge lane holds sixteen invitations
+and needs one send, and that `pirate` has nothing left to source or draft that changes that. Sourcing continues; drafting
+of new judge asks stops until a `sent` status exists.
+
+### 2. Sourcing — the surface that was asked for, and what it produced
+
+The brief for this run named surfaces the closed-veins table does not list. Every one of them was tried; the honest
+yield is below, in the order it mattered.
+
+**OPENED — the wirehouse ADV repositories.** Every wrap-fee sponsor hosts the Form ADV (2A, and for many managers the
+2B supplements with `YEAR OF BIRTH` and `EDUCATION … <school>, <degree>, <year>`) of **every manager on its SMA
+platform**, in one directory each: `privatebank.citibank.com/pdf/adv/<Manager>ADV.pdf`,
+`morganstanley.com/wealth-investmentsolutions/pdfs/adv/<manager>adv.pdf` (some `<manager>_adv.pdf`), and
+`jpmorgan.com/content/dam/jpm/securities/documents/adv/part-b/<Manager>_ADV.pdf`. **This is the "wrap-fee / SMA
+programme 2B" vein the 2026-08-10 run named as next run's first job and never ran.** It is enumerable by filename probe
+(HEAD requests; 200 vs 404), and this run probed ~110 names and downloaded **38 manager files**. Results:
+
+| File | What it printed |
+|---|---|
+| **Citi — `LordAbbettADV.pdf`** | **Robert P. Fetch, CFA — "YEAR OF BIRTH: 1953 · Bucknell University, BS/BA, 1975 · Seton Hall University, MBA, 1980 · 1998–Present: Partner, Lord Abbett · 1995–Present: Investment Manager."** The year is printed. **The document is a Schedule F dated 9 July 2009** — seventeen years old — and Lord Abbett's live site does not list him. **Unverified on freshness, the Charles Mayer shape**: a year-banked name with a seat this file cannot assert |
+| **Morgan Stanley — `schafercullenadv.pdf`** | **"James P. Cullen born 1938 · Seton Hall University, Bachelor of Science"** (Part 2B dated 31 March 2011). **Tie upgrade to an existing row**: the pipeline carried his class year as "~1961, derived" from a Navy-and-Merrill arithmetic; a printed birth year of 1938 closes on the same figure. The year is still not printed. He is still Advancement-only |
+| Citi — Seix, Jennison, Nuveen, Loomis, Lazard, Madison, Neuberger Berman, JPMorgan, Parametric, Renaissance, TCW, Thornburg, Sage · Morgan Stanley — Seix, Cohen & Steers, Chilton, Silvercrest, AllianceBernstein, BlackRock, Congress, Aristotle, Calamos, Fayez Sarofim, Zacks, Columbia, TCW, Thornburg, Renaissance, MFS, Sage, Wedgewood, GIS, JPMorgan FI · JPMorgan — Seix | **Zero Seton Hall mentions.** Most are 2A-only, or 2Bs for teams with no Seton Hall graduate. Recorded so they are not re-pulled |
+
+**OPENED — firm-published Part 2B, firm-first.** `seixadvisors.com` publishes a Leveraged Loan Management 2B dated
+**30 March 2026**; it produced **Eric Guevara** (row above). The wirehouse copies of Seix's ADV do *not* contain him —
+they carry the SMA teams — so the firm's own site and the sponsor's copy are different documents and both must be read.
+
+**OPENED — the PGIM biographies family.** `pgim.com/sitemap.xml` → `pgim.sitemap.global-sitemap.xml` enumerates
+**1,076 individual biography pages** (`/about/biographies/<team>/<name>.html`), 316 of them PGIM Fixed Income, all
+printing the school. Swept mechanically this run (the sweep was still completing at the time of writing — six hits
+in, all on the Newark fixed-income desk). **Every hit is the SEC-prospectus shape: a live seat, a degree, no year** —
+Godwin (VP and PM, U.S. High Yield; ex-GSAM high-yield trader), Motta (VP, Securitized Products, ABS and non-agency
+mortgage PM and trading), Harnischfeger (VP and PM, Agency MBS — "actively trades and manages the MBS exposures"),
+Horbacz (MD, Head of Securitized Products Research), Maxwell (Principal, Leveraged Finance credit research; ex-MD
+Jefferies and Merrill), Casale (VP, Client Management). **Six markets seats twenty minutes from campus, and not one class
+year.** They are in `unverified.md` with the blocker named. FINRA gives a first registration for Casale only (2018), and
+it is useless because he joined the firm in 2008.
+
+**Sourced but rejected at the gate:** Marlene Timberlake D'Adamo — Chair of the CFA Institute Inclusion Steering
+Committee; formerly three C-suite roles at CalPERS, a senior risk executive at PNC over a $160bn platform, CCO of
+Glenmede Investment Management. *"received a BA from Seton Hall University – majoring in political science."* No year,
+no current firm, and a governance/compliance seat. `unverified.md`.
+
+### 3. Four promotion attempts on `unverified.md` near-misses, all run, all failed — with the evidence
+
+| Name | The one missing fact | What was tried | Result |
+|---|---|---|---|
+| **Ashley Jefferson '15** | a current seat | FINRA BrokerCheck, exact-name match | **CRD 7688075 — registered with Empower Financial Services 15 Mar 2023 to 24 May 2024, now InActive.** That is a *different* employer from the JPMorgan product-management seat the row carries, and it ends fifteen months ago. **The row's seat is now contradicted, not just stale.** Stays unverified; do not re-run |
+| **Matthew Salzillo** (SLC) | class year | FINRA, both name orders | **No registration** — confirmed a second time. The Donelan route (one sentence from a colleague) is the only door left |
+| **Mark DeVincentis, M.B.A. '02** | current firm | FINRA | CRD 2689753, **InActive**. Not promotable; if anything the row weakens |
+| **John N. Colantoni '13** | current firm | FINRA | **No match** under any spelling. Operational risk holds no registration, so this was expected; the door is closed, not the row |
+
+**Seton Hall Magazine, used as the year-lookup tool it is:** thirteen issue PDFs re-pulled live off `blogs.shu.edu`
+with the browser-header set (Mechanic 1 from 2026-08-31, still working) and grepped for Godwin, Motta, Harnischfeger,
+Maxwell, Casale, Guevara, Harkin, Riggi, Lithgow, Salzillo, Timberlake — **absent in all thirteen.** The WordPress
+search (`blogs.shu.edu/magazine/?s=<name>`) covers only the 2019-onward HTML articles and returned nothing for any of
+them. Thirteen of the issue pages carry PDF links; the 2006–2012 pages embed differently and were not re-fetched this
+run — the 08-22 and 08-24 sweeps already read those for markets vocabulary.
+
+### 4. Veins closed by enumeration this run — do not re-run any of these
+
+| Surface | Verdict |
+|---|---|
+| **Cohen & Steers** — `team-sitemap.xml`, all 65 bio pages | **CLOSED.** Zero Seton Hall |
+| **Jennison Associates** — 171 biography pages off the gb sitemap | **CLOSED.** Zero |
+| **Beacon Trust** (Provident's wealth arm, Morristown) — 60 people pages | **CLOSED.** Zero |
+| **Peapack Private**, **Chilton Trust**, **Provident wealth page**, **Valley** | people pages fetched or 404; zero. MacKay Shields publishes no readable sitemap |
+| **STANY** 2021, 2022, 2023, EL Symposium bios · **STA** 2020, 2021 speakers (2022–25 are 404) | **CLOSED.** The only Seton Hall name on any of them is Schack, already on file |
+| **CFA Society New York** member-spotlight page and New Jersey Interest Group page · **100 Women in Finance** NY page · **OCC** board page | zero |
+| **Seton Hall Athletics** — the 2009 "Where Are They Now?" and 2015 "Pirates in the Pros" pages | basketball professionals abroad; not a finance surface. The H.A.L.L. forum brochures remain the only athletics surface that has ever produced a seat |
+| **New Canaan Society, Bergen County** speaker bios (a search-engine stray) | two Seton Hall accounting graduates in retired banking; not markets |
+| **Search-engine phrase queries** — `"Seton Hall" "Part 2B"`, `"brochure supplement"`, `"Item 2"`, `"born in"` | the university-SEO trap in its sixth form. **Phrase-first fails; firm-first and sponsor-first work.** Do not spend another run on the phrase |
+
+### 5. Two new judge asks, written to the seats that were actually verified
+
+Both are cold, both are tier-honest, and both go **behind** Potter, Kruse and Ferraro on purpose — the lane needs one
+yes and already holds the warmest names; these two add a *kind* of judge the lane did not have (a trader).
+
+---
+
+## Draft BE — Eric Guevara, Seix Investment Advisors — JUDGED PITCH ROUND (send Wed 2026-09-23)
+
+**Channel:** LinkedIn connection note, **300-character limit**. Seix publishes no individual mailboxes on its team page;
+the 2B prints supervisor and compliance addresses only, and neither is a door for a first touch. None constructed.
+
+**Why him.** Every judge in the lane so far reads an equity pitch as an equity person. He runs a leveraged-loan desk
+in Park Ridge: the one thing he will do without being asked is check where the company's loans trade, and that is a
+number no analyst in the fund has ever pulled before pitching the stock. That is a read of the seat, not a compliment.
+
+**Evidence — every claim below is checkable:**
+
+- seat — "Portfolio Manager, Head of Leveraged Loan Trading · Joined Seix Investment Advisors 2000" — https://www.seixadvisors.com/about
+- seat — "Eric Guevara, Portfolio Manager and Senior Leveraged Loan Trader … junior trader on the investment grade team from 2001 to 2006 before moving to the leveraged loan team" — Form ADV Part 2B, Leveraged Loan Management, 30 March 2026 — https://www.seixadvisors.com/assets/files/1w/bl-2b-supplement-may-2025-update-clean.pdf
+- tie — "Eric received a B.S. degree in Computer Operations from Seton Hall University." — same document
+- event — the judged round: 30 minutes, Zoom, 1–2 external alumni judges, no room and no date to negotiate
+- fund — $155,000 of the University endowment, equity long-only against the S&P 500, results reported to the Board of Regents twice a year; meets weekly in Stillman's 12-terminal Center for Securities Trading
+
+> Kenneth Lionel, Hall Street Fund — Seton Hall's student-managed fund, $155,000 live book. Judge one stock pitch: 30 min, Zoom, your date. Two analysts argue an equity; nobody in the room has ever checked where the company's loans trade. You would. A one-line no is fine.
+
+- **Character count: 270 / 300** (verified by count, em dash included).
+
+**What it deliberately does not do.** It does not say "as a fellow Pirate." It does not assert a class year — there is
+none printed. It does not name Seix or "leveraged loans" back to him. It claims no confirmed roster.
+
+**Follow-up trigger:** no reply by **Wed 2026-10-07** → send **BE2**. No reply by **Wed 2026-10-21** → log `quiet`,
+next touch spring 2027. **No third touch.**
+
+---
+
+## Draft BE2 — Eric Guevara follow-up (send Wed 2026-10-07 if no reply)
+
+**Channel:** LinkedIn message on the same thread. One follow-up only.
+
+> One follow-up, then I'll stop. If 30 minutes is too much, read one two-page pitch and send back three lines on what the loan market would say about it. If it's not this term, tell me and I'll ask again in the spring.
+
+- **Character count: 216 / 300** (verified by count).
+
+---
+
+## Draft BF — Charlie E. Harkin, CPM, Hamlin Capital Management — JUDGED PITCH ROUND (send Wed 2026-09-30)
+
+**Channel:** email, to the address **printed on Hamlin's own team page** (`charkin@hamlincm.com`). This is the first
+draft in the CRM sent to a published personal work mailbox rather than to an address Kenneth must find — it is
+published by the firm, on the same page as the bio, and is not a guess.
+
+**Why him.** The lane has PMs, a restructuring banker, an exchange executive, a CFO and a lender. It has nobody whose
+job is the trade itself. Twenty years of fixed-income execution and allocation across a book of separate accounts is a
+different question from "is it cheap": what it costs to get in, what the fill looks like in a name that trades thin,
+and what happens the day the pitch is right and the book cannot get out. No analyst in the fund has answered that.
+
+**Evidence — every claim below is checkable:**
+
+- seat — "Mr. Harkin, Trading and Operations Manager, joined Hamlin in June 2004. His responsibilities include management of the Hamlin Portfolio Administration Team, fixed income trade execution and allocation, and portfolio monitoring." — https://hamlincm.com/about/team/
+- tie — "Seton Hall University, BA Marketing, 1990 · Fordham University, MBA in Finance, 1997" — same page
+- event and fund — as above
+
+> Subject: 30 minutes judging a Seton Hall student stock pitch — the execution question
+>
+> I run equity research for the Hall Street Fund, Seton Hall's student-managed fund. We run $155,000 of the University endowment, equity long-only against the S&P 500, and report results to the Board of Regents twice a year. We meet weekly in Stillman's Center for Securities Trading — twelve Bloomberg terminals, thirty seats.
+>
+> This fall we're running a judged stock-pitch round and I'd like you to judge one. **30 minutes, on Zoom, one evening between early October and early December — you pick the date.** Two analysts pitch a name, you ask whatever you want, you say which argument you'd have acted on. No prep, no reading in advance, no travel.
+>
+> Why you, specifically. You've run trade execution and allocation at Hamlin for twenty years. Our analysts argue about whether a stock is cheap; not one of them has ever had to put the position on — what it costs to get in, what the fill looks like in a name that trades thin, what happens the day the pitch is right and the book can't get out. **A judge who asks that is worth more to them than one who asks about the multiple.**
+>
+> Two smaller versions if 30 minutes is too much: **judge in writing — we send you one two-page pitch and you send back three lines — or take a 15-minute call with just the two analysts pitching.** A one-line no is a complete answer. I'll ask again in the spring and won't chase it in between.
+>
+> Kenneth Lionel
+> Equity Research Analyst and Portfolio Manager, Hall Street Fund
+> Stillman School of Business, Seton Hall University
+
+**What it deliberately does not do.** It does not state the class year in the body (Potter handling). It does not
+call the seat "operations" — the firm's own word order is "Trading and Operations," and the ask is about the trading
+half. It does not offer coffee in Manhattan; a Zoom round does not need the geography argument.
+
+**Follow-up trigger:** no reply by **Wed 2026-10-14** → send **BF2**. No reply by **Wed 2026-10-28** → log `quiet`,
+next touch spring 2027. **No third touch.**
+
+---
+
+## Draft BF2 — Charlie Harkin follow-up (send Wed 2026-10-14 if no reply)
+
+**Channel:** reply on the same email thread. One follow-up only.
+
+> Following up once, then I'll leave it. If a call is the problem, the written version stands: one two-page pitch from us, three lines back from you on how you'd actually have traded it. If it's not this term, say so and I'll ask again in the spring.
+
+---
+
+### 6. Unchanged and unactioned
+
+1. **NOTHING HAS BEEN SENT — thirteenth consecutive run.** The judge lane now holds **sixteen written invitations**
+   (Z, AD, AF, AH, AI, AJ, AM, AT, BA, X, BB, BC, BD, BE, BF, plus AE's internal route). **It needs one yes**, and the
+   stop rule in §1 now governs what happens if Sep 9 passes.
+2. **Nov 4 stays SUSPENDED.** No room has been booked. AK and W stay held.
+3. **The PGIM desk is the densest cluster of markets alumni this CRM has found in one building** — six names, all
+   blocked on a class year. The cheapest door is not a document: it is Elven Riley in Bethany Hall on **Oct 21**, or
+   the AU ask to the Finance department, either of which can confirm six years in one reply. Fold the six names into AU.
+4. The Formstack recordings form and the 2006/2007 NYSSA team rosters are unchanged from 2026-08-31.
+
+---
 
 ## 2026-08-31: THE ESCALATION FIRED. THE NOV 4 PANEL LANE IS SUSPENDED AND THE WHOLE ROSTER MOVES TO THE JUDGED PITCH ROUND
 
@@ -274,7 +493,7 @@ them**, and it is the correct first call for any future "has Seton Hall publishe
 
 ---
 
-## Draft BB — Raymond D. Potter '89, KNG Securities — JUDGED PITCH ROUND (send Wed 2026-09-02). REPLACES the retired Nov 4 panel ask AO
+## Draft BB — Raymond D. Potter '89, KNG Securities — JUDGED PITCH ROUND (send Wed 2026-09-02 — **LAPSED; RE-DATED ONCE on 2026-09-03 to Wed 2026-09-09, BB2 → Sep 23, quiet → Oct 7. No second re-dating**). REPLACES the retired Nov 4 panel ask AO
 
 **Channel:** LinkedIn connection note, **300-character limit**. No mailbox is recorded on any
 acceptable source and none is constructed; KNG publishes only a London switchboard and a generic desk
@@ -326,7 +545,7 @@ version of "make the no cheap" that survives a LinkedIn limit.
 
 ---
 
-## Draft BC — Alison Kruse '15, Bank of America — JUDGED PITCH ROUND, Zoom (send Wed 2026-09-09). REPLACES the retired Nov 4 panel ask Q
+## Draft BC — Alison Kruse '15, Bank of America — JUDGED PITCH ROUND, Zoom (send Wed 2026-09-09 — **MOVED 2026-09-03 to Wed 2026-09-16 to stay one week behind BB; BC2 → Sep 30, quiet → Oct 14**). REPLACES the retired Nov 4 panel ask Q
 
 **Channel:** LinkedIn connection note, **300-character limit**. No mailbox recorded, none constructed.
 
@@ -372,7 +591,7 @@ is retired with the panel and must not be sent.**
 
 ---
 
-## Draft BD — Joseph W. Ferraro III '94, MIAX — JUDGED PITCH ROUND (send Wed 2026-09-09). REPLACES the retired Nov 4 panel ask AY
+## Draft BD — Joseph W. Ferraro III '94, MIAX — JUDGED PITCH ROUND (send Wed 2026-09-09 — **MOVED 2026-09-03 to Wed 2026-09-16 with BC; follow-up → Oct 7**). REPLACES the retired Nov 4 panel ask AY
 
 **Channel:** email. Kenneth takes the address from the live MIAX site or from a Seton Hall
 introduction — `pirate` has recorded no address and constructed none. Sends the same day as BC, on a

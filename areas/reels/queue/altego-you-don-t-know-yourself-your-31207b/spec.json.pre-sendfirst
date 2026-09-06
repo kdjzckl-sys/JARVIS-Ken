@@ -1,0 +1,31 @@
+{
+  "brand": "altego",
+  "hook": "You don't know yourself. Your calendar does.",
+  "cards": [
+    {
+      "text": "Your schedule reveals your real priorities.",
+      "sub": "Not your intentions.",
+      "imagePrompt": "blurred neon city bokeh dark minimal cinematic vertical"
+    },
+    {
+      "text": "Your meetings show who owns your time.",
+      "sub": "Not you.",
+      "imagePrompt": "empty dark conference room single light dramatic shadow cinematic"
+    },
+    {
+      "text": "Your screen time shows what actually pulls you.",
+      "sub": "Not what you say matters.",
+      "imagePrompt": "phone screen faint glow dark room abstract minimal cinematic"
+    }
+  ],
+  "outro": "Save this · check your calendar. Waitlist in bio.",
+  "secondsPerCard": 2.8,
+  "caption": "Most people think self-knowledge is about reflection. It's about data. → Alt. Ego",
+  "hashtags": [
+    "#selfawareness",
+    "#identityintelligence",
+    "#altego",
+    "#knowyourself",
+    "#personaldev"
+  ]
+}

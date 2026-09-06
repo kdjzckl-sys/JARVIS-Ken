@@ -199,3 +199,139 @@ Interpretation: content operations paused until Hermes is fixed (Midas/Pagani/BM
 - Kenneth confirms TikTok/X/Reddit handles + converts @altdotego to Business/Creator
 
 **Compass note:** 3 consecutive ramp misses (Jul-15, Jul-22, Aug-24) with 0 posts. Compass refresh needed once the halt lifts — existing Alt. Ego milestones are fiction.
+
+---
+_reels resumed 2026-09-05 (brand-conformance pass + two learning layers)_
+
+## Reels — the factory is unblocked, and the blocker was not what the shortlist said
+
+The reel lane was resumed after ~10 days idle. Standing position was: 41 Alt. Ego reels produced,
+0 posted, and `areas/learning/reels/ship-shortlist.md` naming 37 of them "copy-ready".
+
+**That shortlist was a readability gate, not a ship gate.** Measured against this area's own
+`ig-format-spec.md`, those same 37 reels scored **0/37** on the brand rules:
+
+- **37/37 used the save-first outro the spec retains as a marked DEAD RULE.** The spec switched to
+  the send-first two-verb CTA on 2026-08-06; the generators never followed.
+- **37/37 carried two branded hashtags** (`#altego` + `#identityintelligence`) where the ladder
+  allows exactly one, and the spec names `#identityintelligence` as the one to drop.
+- **16/37 captions were a single unbroken line**, ignoring the caption template.
+
+**The mandated CTA was physically unrenderable.** `OUTRO_SECONDS` was a fixed 2.4s — about a
+7-word budget at the project's own 250 wpm ceiling. The spec's send-first CTA is ~21 words and
+needs ~5.7s, roughly **2.6x** the time the scene had. Any author who complied produced a reel that
+could not display its own required text. Fixed 2026-09-05: the outro is now floored by
+`readableSeconds()` like every body scene (`schema.ts`, `Reel.tsx`, mirrored in `bin/reels/audit.py`).
+Typecheck clean, non-incremental.
+
+**Now 41/41 pass every brand rule** — send-first outro naming a relationship, 4-tag ladder with one
+branded tag, above-fold caption, faceless, no rejected register. Captions were *restructured*, not
+rewritten: `bin/reels/caption-restructure.py` moves whole sentences across a line break and asserts
+word-for-word equality before writing. Zero words changed across 41 files. Backups: `*.pre-sendfirst`.
+
+**Every mp4 was stale** — the outro is burned into the video, so all 41 need a re-render.
+
+**STANDING STATE 2026-09-05: 12 of 41 postable, 29 queued to a nightly scheduled render.**
+7 reels are verified correct end to end (video length matches the current spec, send-first outro,
+4-tag ladder, cover exported). At 4-5 posts/week that is a week and a half of runway.
+
+**The memory exhaustion was self-inflicted, and the diagnosis was wrong twice before it was
+right.** Free commit sat at ~1.0 GB and the harness killed the batch twice, which read as "the box
+is too loaded to render." It was not. `TaskStop` and the harness's own low-memory kill both
+terminated only the *tracked wrapper* — the shell script and its `node`/`remotion`/headless-Chrome
+tree survived and kept rendering. One batch ran for **50 minutes after being reported killed**.
+Reaping the whole tree took free commit from **1.0 GB to 5.2 GB**. A single render then completed
+in 3.7 minutes with under 1 GB free. The box was never the constraint; orphaned concurrent renders
+were.
+
+Two second-order errors fell out of that: reels were labelled "stale" when they were actually
+**partially-written files from in-flight renders** (a short duration reads the same either way),
+and the ledger recorded a render against the OLD spec as `DONE`.
+
+**Now on a schedule.** `JARVIS-Reels-Rerender`, daily **21:30** and **03:45** — the only two gaps
+the fleet leaves (after the 20:00 EOD loop / before the 00:00 cluster, and after 03:30 Reflect-All
+/ before the 05:00 Chairman cluster). Runner: `bin/reels/rerender-nightly.ps1`. Renders and exports
+covers only; it never posts. Log: `runtime/reels-rerender/nightly.log`. It notes to `inbox.md` only
+when it finishes everything or makes no progress at all.
+
+The bash path is **RETIRED** — it and the PS runner used different locks, which is what allowed two
+renderers at once. One renderer, one mutex, plus `MultipleInstances=IgnoreNew` on the task.
+
+**Two guards were added to that script after a real incident**, both of which had already failed:
+(1) a **PID lockfile** — stopping the tracked background task did NOT kill the shell script or its
+node child, so three copies ran concurrently, two rendering the same reel, which is what exhausted
+memory; (2) **completion is decided by probing the mp4's duration against the expected duration**,
+never by reading the ledger — because the racing copies shared one ledger, a reel rendered against
+the OLD spec was logged `DONE`. A ledger written by a job that can run twice records attempts, not
+outcomes.
+
+**The grid cover now exists.** `ig-format-spec.md` has asked since 2026-08-06 for the hook card to
+double as each reel's custom cover — "the whole trick, and it costs nothing". Nothing had ever
+produced one; no `.jpg` existed anywhere in the queue. Built as `bin/reels/cover.py` (samples the
+settled hook frame at 1.40s, `--bake` overlays it as frame 0). Run it after the batch:
+`python bin/reels/cover.py --brand altego --force`
+
+## Two content decisions this surfaced — Kenneth's call
+
+1. **44% of Alt. Ego reels (18/41) name none of the three worlds**, and **Brotherhood — the
+   load-bearing differentiator per the 07-28/07-29 positioning work — is the least covered at
+   9/41 (22%)**. Astra 21/41, Higher-Self 14/41. The corpus under-weights the thing the
+   positioning says wins. Fixing it is a generator-queue change, not a code change.
+2. **0/41 reels use a video clip, a hard cut, or a scrim override** — all three shipped in the
+   renderer on 2026-08-25. The corpus is text cards over generated abstract stills. Two independent
+   analyses now say the same thing (`areas/learning/video-craft/` on 08-25, the `brag` decode on
+   09-05): **the next unit of work is one screen recording, not more code.**
+
+## New learning layers
+
+- `areas/learning/brand-reels/` — does a reel carry the brand? Class C, `bin/reels/brand-audit.py`.
+- `areas/learning/brag/` — decode of `latent-spaces/brag` (repo → 20s launch video). **Verdict: do
+  not adopt** — it is a planning layer over a Remotion competitor, its register is comedy (5 of 7
+  tones), and it assumes the story lives in the repo. **Do port** ~4 mechanics; #1 (the cover
+  frame) shipped the same day.
+
+**Still 0 posted.** Every rule above is conformance to a written spec reasoned from published
+platform behaviour. None of it has met a viewer.
+
+---
+_product: beta readiness measured 2026-09-05_
+
+## The backend works. It has never had a user.
+
+Full readout: `areas/alt-ego/beta-readiness.md`.
+
+Verified today by running the real server against the real Neon project: signup →
+magic link → session → authed profile read is **green**, and the repo's own deploy
+gate `npm run smoke:auth` passes **18/18** — including no-enumeration, single-use
+links, tamper rejection, and five concurrent exchanges of one link yielding exactly
+one session.
+
+And the production database has **zero users, zero profiles, zero magic links ever
+requested**. Six courses from the seed, nothing else. `compute_last_active_at` was
+**2026-08-18** — idle 18 days.
+
+**Cause is one file.** `server/.env` is dated Aug 11; the migration landed Aug 17.
+It still says `AUTH_MODE=supabase` and is missing `DATABASE_URL`,
+`AUTH_SESSION_SECRET`, `RESEND_API_KEY`, `AUTH_MAIL_FROM`, `APP_BASE_URL` and the
+Google pair. With no `DATABASE_URL`, `dbEnabled` is false and **every auth route
+returns 503** — courses and credentials fall back to flat files so the app looks
+alive, but auth cannot fall back. The front door has been bolted shut on the only
+machine that could open it.
+
+**One real bug, found and fixed.** A production deploy with no mail transport
+reported `ready:true` while 100% of sign-ins failed silently: `/magic/request`
+swallows send errors deliberately (anti-enumeration), so the visitor gets
+`{ok:true}` and is told to check an inbox that will never receive anything.
+`ready` was `secretOk && dbEnabled` — mail was not part of readiness — and the
+client never fetches that endpoint anyway. `ready` now also requires a usable
+sign-in method, and production boots with a loud `✖ NO SIGN-IN METHOD IS USABLE`
+naming the exact variables. Gate still 18/18 after the change.
+
+**Everything blocking the beta is secrets, not code** — Resend key + mail-from,
+DATABASE_URL, AUTH_SESSION_SECRET, APP_BASE_URL, and deleting the stale
+`AUTH_MODE=supabase`. Then `smoke:auth` against prod must exit 0.
+
+Also standing: the Neon migration is **uncommitted** (14 files, `_supabase.js`
+deleted) and deploys ship the working dir; 49 stale Supabase comments describe
+storage that moved; the client never fetches `/api/auth/config` so it still cannot
+render a truthful sign-in screen.

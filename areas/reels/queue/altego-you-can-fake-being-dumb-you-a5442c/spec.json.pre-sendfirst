@@ -1,0 +1,41 @@
+{
+  "brand": "altego",
+  "hook": "You can fake dumb. You can't fake developed.",
+  "cards": [
+    {
+      "text": "The ego-development research instrument has one remarkable property.",
+      "sub": "Used in 14,000+ scored protocols by Susanne Cook-Greuter.",
+      "imagePrompt": "dark cinematic research terminal data protocols minimal abstract black white"
+    },
+    {
+      "text": "Faking down:",
+      "sub": "Easy. Produce simpler responses. Anyone can do it.",
+      "imagePrompt": "dark cinematic downward geometry simplified structure minimal dark monochrome"
+    },
+    {
+      "text": "Faking up:",
+      "sub": "Essentially impossible. You cannot generate sentence completions at a stage you haven't reached.",
+      "imagePrompt": "dark cinematic wall ceiling blocked ascent minimal abstract architectural dark"
+    },
+    {
+      "text": "Why:",
+      "sub": "Stage reflects how you make meaning. You can't produce structure you don't yet operate from.",
+      "imagePrompt": "dark cinematic nested layers Russian-doll structure minimal identity black geometry"
+    },
+    {
+      "text": "Alt. Ego reads how you think.",
+      "sub": "Not what you claim to think. That's the real signal.",
+      "imagePrompt": "dark cinematic depth scan profile identity architecture minimal black light"
+    }
+  ],
+  "outro": "Save this · sit with this. Waitlist in bio.",
+  "secondsPerCard": 3,
+  "caption": "The most interesting property in developmental psychology — and what it tells you about real self-knowledge. → Alt. Ego",
+  "hashtags": [
+    "#altego",
+    "#egodevelopment",
+    "#selfawareness",
+    "#knowyourself",
+    "#identityintelligence"
+  ]
+}

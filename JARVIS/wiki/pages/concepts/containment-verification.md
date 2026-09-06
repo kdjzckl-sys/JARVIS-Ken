@@ -3,10 +3,10 @@ title: Containment Verification
 type: concept
 created: 2026-07-01
 last_updated: 2026-08-24
-sources: [2026-07-01-containment-verification-ai-safety-guarantees-independent-of, 2026-08-04-labguard-grounding-natural-language-laboratory-rules-into-ru, 2026-08-19-efficient-dynamic-shielding-for-parametric-safety-specificat, 2026-08-24-aid-guard-stateful-authorization-for-delegated-agent-effects, 2026-08-28-persona-execution-separation-an-architecture-pattern-for-evo, 2026-09-01-mnemosyne-agentic-transaction-processing-for-validating-and]
+sources: [2026-07-01-containment-verification-ai-safety-guarantees-independent-of, 2026-08-04-labguard-grounding-natural-language-laboratory-rules-into-ru, 2026-08-19-efficient-dynamic-shielding-for-parametric-safety-specificat, 2026-08-24-aid-guard-stateful-authorization-for-delegated-agent-effects, 2026-08-28-persona-execution-separation-an-architecture-pattern-for-evo, 2026-09-01-mnemosyne-agentic-transaction-processing-for-validating-and, 2026-09-03-isolation-as-a-first-class-principle-for-llm-agent-system-sa, 2026-09-03-seerguard-a-safety-framework-for-mobile-gui-agents-via-world]
 tags: [ai-safety, formal-verification, agentic-frameworks]
 status: stub
-last_updated: 2026-09-01
+last_updated: 2026-09-03
 ---
 
 # Containment Verification
@@ -74,14 +74,46 @@ ATP closes this gap: all LLM-generated actions are treated as **untrusted propos
 | Delivery idempotency | [[stateful-authorization-effects]] (paper #92) | Retry produces duplicate real-world effects |
 | Trust-domain isolation | [[persona-execution-separation]] (paper #108) | Instructions leak across trust domains |
 | Admission gating | [[agentic-transaction-processing]] (paper #119) | LLM proposal is well-formed but stale/infeasible/conflicting |
+| Pre-execution prevention | [[mobile-gui-agent-safety]] / SeerGuard (paper #125) | Irreversible action risks not flagged before execution begins |
 
 Auctus delivery checklist surface #45: any multi-agent Auctus deliverable that executes real-world actions should gate LLM-generated steps through an ATP-style admission layer before execution reaches the framework boundary.
 
+## Cross-boundary taxonomy layer (seventh source)
+
+[[llm-agent-isolation-taxonomy]] (arXiv:2607.12406v2, paper #124 in the JARVIS cluster) provides the cross-boundary audit vocabulary that the six-layer stack above was missing. It proposes that prompt injection, tool misuse, and memory poisoning share one structural root — isolation loss at a specific boundary — and names five boundaries: user-agent, agent-tool, agent-execution, agent-agent, and system-environment.
+
+Mapped to the safety stack:
+
+| Stack layer | Primary boundary |
+|---|---|
+| Containment verification (paper #18) | Agent-tool + agent-execution |
+| NL spec compilation (paper #57) | Agent-tool |
+| Dynamic shielding (paper #87) | Agent-execution |
+| Effect-lifecycle binding (paper #92) | Agent-execution |
+| Trust-domain isolation (paper #108) | User-agent + agent-execution |
+| Admission gating (paper #119) | Agent-tool + agent-execution |
+
+**Open gaps the taxonomy makes explicit**: the six-layer stack has no dedicated coverage for the **agent-agent** boundary (cross-agent poisoning / semantic hijacking) or the **system-environment** boundary (memory poisoning as an environmental attack). Those are the next two axes to source.
+
+## Pre-execution prevention layer (eighth source)
+
+[[mobile-gui-agent-safety]] (SeerGuard, arXiv:2607.15550v3, paper #125 in the JARVIS cluster) introduces the first prevention-before-enforcement layer in the safety stack. All seven prior sources in this concept page address risks at or after the framework boundary — they enforce, admit, bind, or isolate once an action is emitted. SeerGuard identifies risk *before* the model generates an action.
+
+The Safety-Augmented World Model (SAWM) predicts the likely next GUI state from a proposed action and scores its safety risk against that anticipated outcome — consequence-aware screening at the instruction and action-proposal stage, not the boundary-crossing stage. Validated on diverse mobile GUI agents; safety-utility score 0.191→0.596, risk-cost score 0.347→0.135 on Qwen3-VL-8B-Instruct.
+
+The pre-execution layer matters most in the **mobile GUI domain** specifically because mobile GUI actions are structurally more irreversible than server-side tool calls: form submissions, purchases, sent messages, and deleted records cannot be reverted by the agent. This domain characteristic makes upstream prevention more valuable than in server-side agent contexts, where the enforcement stack alone may be sufficient.
+
+**Position**: SeerGuard sits upstream of the entire six-layer enforcement stack. When both are present, SeerGuard screens before the framework boundary is reached; the enforcement layers catch any risks that pass the screen. They are complementary, not alternatives.
+
+**JARVIS implications**: the playwright MCP browser-automation agent (and any future JARVIS mobile agent) issues GUI actions that are subject to the same irreversibility risk. SeerGuard's SAWM paradigm is the design pattern for adding pre-execution risk screening to JARVIS's browser-automation surface. Auctus delivery surface #51.
+
 ## Connections
 
-- [[jarvis]] — direct application: JARVIS dispatch layer and action-boundary enforcement; MCP tool calls with retry logic are in scope for effect-lifecycle binding; ATP admission pattern applies to all JARVIS agent-generated actions
-- [[auctus-systems-and-ops]] — tenth surface on Auctus multi-agent delivery checklist (formal proof); surface #23 (effect-lifecycle binding for Stripe/Resend provider calls); surface #45 (ATP admission gating for real-world action execution)
+- [[jarvis]] — direct application: JARVIS dispatch layer and action-boundary enforcement; MCP tool calls with retry logic are in scope for effect-lifecycle binding; ATP admission pattern applies to all JARVIS agent-generated actions; isolation taxonomy is the audit vocabulary for JARVIS multi-agent architecture reviews
+- [[auctus-systems-and-ops]] — tenth surface on Auctus multi-agent delivery checklist (formal proof); surface #23 (effect-lifecycle binding for Stripe/Resend provider calls); surface #45 (ATP admission gating for real-world action execution); surface #50 (isolation taxonomy — audit all five boundary axes on every multi-agent Auctus deliverable)
 - [[pocketflow]] — the minimalist agentic LLM framework instantiated and verified in the founding source
 - [[nl-runtime-safety-compilation]] — the upstream NL specification input layer that feeds this verification paradigm
 - [[stateful-authorization-effects]] — the concept page for the effect-lifecycle binding layer added by AID-Guard
 - [[agentic-transaction-processing]] — the execution-layer admission paradigm; composable with containment verification
+- [[llm-agent-isolation-taxonomy]] — the cross-boundary framing layer; maps each stack layer to its boundary axis and surfaces the agent-agent and system-environment gaps
+- [[mobile-gui-agent-safety]] — the pre-execution prevention layer (SeerGuard, paper #125); upstream complement to the entire enforcement stack; highest marginal value in the mobile GUI domain

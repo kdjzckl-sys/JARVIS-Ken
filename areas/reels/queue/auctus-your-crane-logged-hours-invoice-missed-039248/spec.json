@@ -1,0 +1,21 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "Your crane logged hours. Invoice missed them.",
+  "stat": {
+    "value": "Logged ≠ Billed",
+    "label": "Site hours and invoice matched per lift",
+    "imagePrompt": "dark cinematic construction site at dusk, tower crane silhouette, moody low light, no faces, minimal, industrial"
+  },
+  "outro": "Comment the last lift ticket that didn't match the invoice. I'll send the match rule, the site-to-invoice trigger, and the agent that runs it. (//liftlog)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought they had a billing-delay problem. They had a jobsite seam.\nThe lift ticket is written on-site. The invoice closes back at the yard, in a weekly batch — not when the crane comes down.\n→ @auctussystemsandops (//liftlog)",
+  "hashtags": [
+    "#craneservice",
+    "#rigging",
+    "#opsautomation",
+    "#agenticAI",
+    "#construction"
+  ]
+}

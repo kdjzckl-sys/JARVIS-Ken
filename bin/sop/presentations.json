@@ -1,0 +1,95 @@
+{
+  "_source": "Every symptom line, engagement mode, and price below is lifted verbatim from the live copy at auctussystemsops.com (Downloads/Auctus Website New/index.html, read 2026-09-05). Nothing here is invented. If the site changes, this file is stale and fit.py is quoting a page that no longer exists -- re-read it.",
+
+  "entry_offer": {
+    "name": "Diagnostic",
+    "price": 2500,
+    "terms": "One week - fixed fee - credited to the build",
+    "site_line": "Most engagements begin with a diagnostic.",
+    "why_public": "The number is on the page instead of behind a call. Do not re-quote it upward on a call; the prospect can read it."
+  },
+
+  "mode_ladder": ["Advisory", "Build", "Managed"],
+  "mode_note": "Most engagements begin in Advisory -- a paid diagnostic that identifies where the leverage lives -- and progress into Build and Managed once the architecture is clear. Each mode stands alone; together they compound.",
+
+  "proof": {
+    "_rule": "A proof block may only cite something that actually happened. Auctus has one closed deal and it is currently contested in the store, so almost every cell resolves to `mechanism`. That is not a weakness to hide -- the site already leads with it: 'No client list yet. So here's the machine.'",
+    "mechanism": {
+      "id": "mechanism",
+      "label": "The book I run on myself",
+      "body": "Walk the live pipeline: records not lists, the five-field verification gate, what the gate throws away, and the fail-closed send gate. The site publishes this already, so it is verifiable while you talk.",
+      "available": true
+    },
+    "closed_re_brokerage": {
+      "id": "closed_re_brokerage",
+      "label": "NJ residential brokerage, $3,000",
+      "body": "One closed engagement with a Montclair NJ brokerage, ACV $3,000.",
+      "available": false,
+      "blocked_why": "CONTESTED. deals.json records Stanton Company REALTORS as stage=lost while carrying acv=3000 and next_action='Onboard'; the log shows won on 2026-08-24 flipped three times by the board write-rename bug. Do not cite this on a call until Kenneth resolves the record. An unresolved win is a fabrication risk, not a proof point."
+    }
+  },
+
+  "presentations": [
+    {
+      "id": "response-time",
+      "name": "Response time",
+      "symptom": "ii. Leads cool faster than they can be called back.",
+      "site_line": "Response time is the single largest controllable variable in close rate, and yours lives in someone's inbox.",
+      "lead_mode": "Build",
+      "internal_name": "FrontDesk",
+      "triggers": ["leasing", "lead", "inbound", "showing", "screening", "front desk", "rental", "advertising", "property management", "24/7", "response"],
+      "segments": ["property management", "brokerage", "local service"],
+      "qual_boost": {"need": 2},
+      "opens_with": "Ask what happens to an inquiry that arrives at 7pm on a Saturday. Let them answer before you say anything about AI.",
+      "proof": "mechanism",
+      "disqualify_if": ["no inbound volume", "appointment-only practice"]
+    },
+    {
+      "id": "compliance-overhead",
+      "name": "Compliance overhead",
+      "symptom": "i. The work that fills the day isn't the work that grows the firm.",
+      "site_line": "Manual tasks consume the capacity that should be spent on revenue activity. The team is busy and the pipeline is empty.",
+      "lead_mode": "Advisory",
+      "internal_name": "Deal Desk",
+      "triggers": ["title", "settlement", "compliance", "fincen", "glba", "regulatory", "escrow", "closing", "licensure", "c.19", "certificate", "audit", "filing", "attorney"],
+      "segments": ["title", "settlement", "legal", "brokerage"],
+      "qual_boost": {"timeline": 2},
+      "opens_with": "Name the dated regulatory trigger that sourced them. A deadline you did not invent is the only urgency that survives the call.",
+      "proof": "mechanism",
+      "disqualify_if": ["no regulated workflow"]
+    },
+    {
+      "id": "single-view",
+      "name": "Single view",
+      "symptom": "iii. Data exists in seven systems that don't talk.",
+      "site_line": "The CRM, the spreadsheet, the calendar, the email tool, the project tracker -- and no one in the firm has a single trustworthy view.",
+      "lead_mode": "Build",
+      "internal_name": "Deal Desk / integration layer",
+      "triggers": ["multi-office", "second office", "expansion", "offices", "crm", "spreadsheet", "systems", "integration", "acquisition", "merged", "counties", "multi-county", "platform"],
+      "segments": ["brokerage", "professional services", "multi-office"],
+      "qual_boost": {"authority": 1},
+      "opens_with": "Ask which number they would bet payroll on, and which system it lives in. There is usually a pause.",
+      "proof": "mechanism",
+      "disqualify_if": ["single system of record already"]
+    },
+    {
+      "id": "founder-bottleneck",
+      "name": "Founder bottleneck",
+      "symptom": "iv. Every important workflow runs through the founder's calendar.",
+      "site_line": "The firm grows in direct proportion to your availability. Real scale requires that ceiling to come off.",
+      "lead_mode": "Managed",
+      "internal_name": "Keel",
+      "external_use": {
+        "blocked": true,
+        "why": "Do not say the word 'Keel' to a prospect, and do not describe it as a thing that exists. projects/keel.md:56 -- \"'Keel' is a recommendation, not a decision. Trademark and domain are UNVERIFIED -- clear both before any external use.\" projects/keel.md:48 -- \"Research complete, nothing built... no code written and no operator contacted.\" Paid installs are Phase 3 of 4 at $1,750-2,500/mo; Phase 0 is unticked. The Chairman escalated \"be prepped on Keel pitch\" for the EFK meeting on 2026-09-02, which is how an unbuilt product with an unverified name reached the only live opportunity in the business.",
+        "say_instead": "Sell the SYMPTOM and the Diagnostic. The founder-bottleneck conversation is real and Kenneth can have it honestly; the productized install behind it is not ready to name or price. If they want the build, that is the $2,500 Diagnostic, scoped after."
+      },
+      "triggers": ["owner-operated", "owner-led", "founder", "one man", "solo", "principal", "ceo", "president", "small team", "wears every hat"],
+      "segments": ["founder-led firms", "local service", "boutique"],
+      "qual_boost": {"authority": 2},
+      "opens_with": "Ask what breaks first if they take two weeks off. Do not pitch until they have described it.",
+      "proof": "mechanism",
+      "disqualify_if": ["professional management already in seat"]
+    }
+  ]
+}

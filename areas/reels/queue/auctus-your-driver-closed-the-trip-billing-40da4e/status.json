@@ -1,0 +1,22 @@
+{
+  "id": "auctus-your-driver-closed-the-trip-billing-40da4e",
+  "slug": "your-driver-closed-the-trip-billing",
+  "title": "Your driver closed the trip. Billing didn't.",
+  "brand": "auctus",
+  "template": "stat",
+  "platforms": [
+    "linkedin",
+    "instagram"
+  ],
+  "status": "rendered",
+  "caption": "They thought they had a billing-lag problem. They had a dispatch seam.\nThe trip closes in the driver app. Invoicing runs back at the office, in a weekly batch — not when the client steps out.\n→ @auctussystemsandops (//tripclose)",
+  "hashtags": [
+    "#groundtransportation",
+    "#limoservice",
+    "#opsautomation",
+    "#agenticAI",
+    "#fleetops"
+  ],
+  "createdAt": "2026-09-05T14:53:37.078Z",
+  "updatedAt": "2026-09-05T14:53:37.078Z"
+}

@@ -1,0 +1,41 @@
+
+
+
+Bundling 6%
+Bundling 12%
+Bundling 50%
+Bundling 65%
+Bundling 71%
+Bundling 76%
+Bundling 81%
+Bundling 86%
+Bundling 91%
+Bundling 98%
+Bundling 100%
+Getting composition
+[90mComposition          PointsReel[39m
+[90mCodec                h264[39m
+[90mOutput               C:\Users\lionelke\Downloads\JARVIS\areas\reels\queue\altego-your-reading-list-has-no-architecture-4aa157\reel.mp4[39m
+[90mConcurrency          1x[39m
+Rendered 0/782
+Rendered 1/782, time remaining: 12m 50s
+Rendered 2/782, time remaining: 7m 48s
+Rendered 3/782, time remaining: 5m 54s
+Rendered 4/782, time remaining: 4m 49s
+Rendered 5/782, time remaining: 4m 11s
+Rendered 6/782, time remaining: 3m 51s
+Rendered 7/782, time remaining: 3m 32s
+Rendered 8/782, time remaining: 3m 22s
+Rendered 9/782, time remaining: 3m 12s
+Rendered 10/782, time remaining: 3m 6s
+Rendered 11/782, time remaining: 3m 0s
+Rendered 12/782, time remaining: 2m 54s
+Rendered 13/782, time remaining: 2m 50s
+Rendered 14/782, time remaining: 2m 48s
+Rendered 15/782, time remaining: 2m 44s
+Rendered 16/782, time remaining: 2m 42s
+Rendered 17/782, time remaining: 2m 38s
+Rendered 18/782, time remaining: 2m 37s
+Rendered 19/782, time remaining: 2m 34s
+Rendered 20/782, time remaining: 2m 32s
+

@@ -1,0 +1,28 @@
+{
+  "brand": "altego",
+  "template": "points",
+  "hook": "This isn't onboarding. It's an initiation.",
+  "cards": [
+    {
+      "text": "Most apps collect your preferences in five minutes and call it self-knowledge. That's onboarding. Not revelation.",
+      "imagePrompt": "dark cinematic phone screen showing a generic app permission flow — five circles with checkmarks, flat corporate UI, cold clinical white on grey, antiseptic"
+    },
+    {
+      "text": "Alt. Ego's entry is a layered uncovering. Phase 1 extracts origin signals. Phase 2 runs archetype and pathway analysis. The system builds your profile before you see it.",
+      "imagePrompt": "dark cinematic phone screen showing an elegant loading sequence — three concentric rings pulsing outward in deep violet on black, minimal status label below, cinematic"
+    },
+    {
+      "text": "When the reveal lands, it shows you how the engine sees you. Cinematic at reveal moments. Quiet in daily use. Not a test.",
+      "imagePrompt": "dark cinematic close-up of a phone displaying an archetype reveal screen — large geometric icon centered on deep black, name in clean white serif below, single dramatic light source"
+    }
+  ],
+  "outro": "Save this · remember. Waitlist in bio.",
+  "secondsPerCard": 3.5,
+  "caption": "This isn't onboarding. It's an initiation.\nPhase 1 extracts origin signals. Phase 2 runs archetype analysis. The reveal shows you how the system sees you — not how you described yourself.\n→ Waitlist in bio.",
+  "hashtags": [
+    "#altego",
+    "#identityintelligence",
+    "#egodevelopment",
+    "#knowyourself"
+  ]
+}

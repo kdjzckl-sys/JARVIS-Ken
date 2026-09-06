@@ -1,0 +1,106 @@
+---
+employer: Garda Capital Partners
+role: Trading Analyst Intern, Rates
+lane: s-and-t
+status: open
+term: Summer 2027
+class_years: "stated: none — \"Pursuing a Bachelor's or Master's Degree in finance, economics, etc.\""
+eligible: yes
+location: New York (on-site)
+opens: 2026-09-02
+closes: rolling
+date_confidence: stated
+score: 84
+score_note: Sales-and-trading seat, New York, no class-year gate in the posting, first-party Greenhouse form re-verified live 2026-09-03. Capped because the posting is silent on class year (juniors will be in the pool), the form REQUIRES a cover letter, and it asks for SQL which is not on the resume (Postgres is).
+apply_url: https://job-boards.greenhouse.io/gardacp/jobs/4934006004
+source_urls:
+  - https://job-boards.greenhouse.io/gardacp/jobs/4934006004
+  - https://boards-api.greenhouse.io/v1/boards/gardacp/jobs/4934006004?questions=true
+lead_urls:
+  - https://www.linkedin.com/jobs/view/4462721993/
+crm_link: ""
+packet: drafted
+cv_variant: "FINANCE"
+ats: "pass (2026-09-03) — hard checks pass; 36.7% keyword coverage, misses are 'trading / rates / desk' which are the posting's nouns, not his claims"
+reviewed: ""
+sourced: 2026-09-03
+applied: ""
+revisit: ""
+---
+
+# Garda Capital Partners — Trading Analyst Intern, Rates (Summer 2027)
+
+## Why this fits (or doesn't)
+
+**This is the s-and-t lane with the class-year wall removed.** Garda is a multi-billion-dollar
+fixed-income relative-value fund (Wayzata / New York / West Palm Beach / Geneva / Zug /
+Copenhagen / Singapore / Scottsdale). The posting hires **"an Intern to join the Rates Trading
+Desk in New York for Summer 2027"** and the only academic bar is *"Pursuing a Bachelor's or
+Master's Degree in finance, economics, etc."* No graduation window, no "penultimate year," no
+"sophomore" — nothing to argue about in either direction. **$55/hour, stated.**
+
+Responsibilities map onto what he already does: *"Complete projects for the desk including trade
+ideas with presentation to the investment team"* is the Hall Street Fund pitch loop;
+*"back testing, and performance monitoring"* is the evidence-gate / intent-layer work in the
+Auctus pipeline with a different dataset. *"Prior experience in rates markets is not necessary."*
+
+**Kenneth saved this on LinkedIn himself** (the job page reads "Saved" on 2026-09-03) and it
+arrived through the LinkedIn "Finance Intern — Hoboken / South Orange" alert. First published to
+Greenhouse 2023-07-17, **updated 2026-09-02** — the requisition was refreshed for the 2027 cycle
+the day before this pass.
+
+Sibling postings on the same board: **Credit** (6163540004, own role file) and **Mortgages**
+(6179468004, held — see `garda-mortgages-trading-analyst-intern-s2027.md`).
+
+## Eligibility check
+
+| Field | Posting says | Kenneth | Verdict |
+|---|---|---|---|
+| Degree | Pursuing a Bachelor's or Master's in finance, economics, etc. | BS Mathematical Finance, exp. May 2029 | **yes** |
+| Class year | *stated: none* | Class of 2029, sophomore Fall 2026 | **not gated** |
+| Skills | Quantitative & programming (Python & SQL) | Python on resume (140 commits in-repo); Postgres on the build variant; the word SQL is **not** on the FINANCE PDF | partial — cover letter carries it |
+| Work auth | Authorized? / Sponsorship now or future? | Yes / No (profile.yml, confirmed 2026-08-28) | **yes** |
+| Location | New York, on-site | Hoboken | **yes** |
+
+## Referral path
+
+CRM grep for "garda" in `areas/network/contacts/` on 2026-09-03: **no hits.** No known Seton
+Hall alumni at Garda in `areas/network/alumni/`. Cold application; the referral line is empty
+and this file does not invent one.
+
+## Packet
+
+**Form (Greenhouse, read via boards API 2026-09-03):** First Name · Last Name · Email · Phone ·
+**Resume/CV (required, file or paste)** · **Cover Letter (required, file or paste)** · LinkedIn
+(opt) · Website (opt) · "Are you authorized to work in the United States?" (text) · "Do you now,
+or will you in the future, require sponsorship…?" (text).
+
+**Answers (from `profile.yml`, verified):** Kenneth · Lionel · lionelke@shu.edu · 917-703-1115 ·
+https://linkedin.com/in/kenneth-lionel73 · Website: leave blank (ASK_KENNETH) · Authorized:
+**Yes** · Sponsorship: **No**.
+
+**CV to attach:** `Lionel, Kenneth Resume - FINANCE.pdf` from
+`C:\Users\lionelke\Downloads\resume-2026-08\` (built 2026-09-02 23:08). ATS: hard checks PASS
+2026-09-03 (text layer 5,059 chars; name, email, phone, LinkedIn all parse; section order intact).
+
+### Cover letter — paste
+
+> I write about rate decisions on a weekly deadline. I'd like to spend a summer on the desk that trades them.
+>
+> I'm a Mathematical Finance sophomore at Seton Hall with a 3.9. At the Stillman Exchange I publish equity and macro research on market-moving events — rate decisions, earnings, policy — translated into a thesis on a weekly deadline. On the Hall Street Fund, our student-managed fund, I'm Co-Vice President: I oversee the pitch process, cover healthcare, and wrote the thesis behind our 200-share position in Merck, then defended it against a committee whose job was to find the hole. At Acquisition Network I screened 300+ lower middle-market companies through CIMs, P&Ls and full financial statements and moved 100+ to the pre-LOI stage.
+>
+> The posting asks for Python and SQL. Python is my working language, not a course. I run an AI implementation consultancy and have shipped eight working systems on Node, Python and Postgres backends, including a deterministic evidence gate that scores every lead before it can be contacted and an intent layer that ranks a pipeline on observed signals rather than static attributes. Backtesting a trade idea and monitoring how it performs is the same loop with a different dataset, and I'd rather be running it on rates.
+>
+> What I don't have is rates experience, which the posting says isn't required. What I bring is the habit of forming a view, writing it down, and finding out whether it was right.
+
+**Time to submit: ~10 minutes** once the two files are attached.
+
+## Log
+
+- 2026-09-03 — Sourced from the LinkedIn "Finance Intern" job alert (Hoboken + South Orange, both
+  carried job 4462721993). Description pulled first-party from Greenhouse `gardacp`
+  (4934006004, updated 2026-09-02). Form questions read from the boards API. LinkedIn "Apply on
+  company website" resolves to a grnh.se short link → the same Greenhouse board. Packet drafted
+  against `bin/resume/content.py` as of 2026-09-02 (300+/100+ Acquisition Network numbers,
+  Co-Vice President HSF title). ATS check run on the FINANCE PDF against this posting: PASS.
+  Not submitted.

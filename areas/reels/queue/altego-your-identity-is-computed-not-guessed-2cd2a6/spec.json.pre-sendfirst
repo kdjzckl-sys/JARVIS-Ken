@@ -1,0 +1,31 @@
+{
+  "brand": "altego",
+  "hook": "Your identity is computed. Not guessed.",
+  "cards": [
+    {
+      "text": "Every quiz gives you a label.",
+      "sub": "Alt. Ego gives you an engine.",
+      "imagePrompt": "glowing abstract data structure dark cinematic minimal"
+    },
+    {
+      "text": "Phase 1: origin-signal extraction.",
+      "sub": "Birth data. Behavioral inputs. Pattern isolation.",
+      "imagePrompt": "data flowing into dark architecture abstract minimal cinematic"
+    },
+    {
+      "text": "Phase 2: archetype and pathway analysis.",
+      "sub": "Your name. Your icon. Your path.",
+      "imagePrompt": "glowing sigil symbol dark minimal cinematic reveal archetype"
+    }
+  ],
+  "outro": "Save this · understand this. Waitlist in bio.",
+  "secondsPerCard": 2.8,
+  "caption": "We don't guess who you are. We derive it from behavioral signals and origin data. The result isn't a label — it's an architecture. → Alt. Ego",
+  "hashtags": [
+    "#identityintelligence",
+    "#altego",
+    "#knowyourself",
+    "#archetypes",
+    "#selfawareness"
+  ]
+}

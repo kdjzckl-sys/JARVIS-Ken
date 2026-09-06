@@ -1,0 +1,21 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "Your driver closed the trip. Billing didn't.",
+  "stat": {
+    "value": "Closed ≠ Billed",
+    "label": "Trip log and client invoice matched per ride",
+    "imagePrompt": "dark cinematic black luxury sedan at night, city street reflections, moody low light, no faces, minimal"
+  },
+  "outro": "Comment the last trip log that never made it to an invoice. I'll send the match rule, the trip-to-invoice trigger, and the agent that runs it. (//tripclose)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought they had a billing-lag problem. They had a dispatch seam.\nThe trip closes in the driver app. Invoicing runs back at the office, in a weekly batch — not when the client steps out.\n→ @auctussystemsandops (//tripclose)",
+  "hashtags": [
+    "#groundtransportation",
+    "#limoservice",
+    "#opsautomation",
+    "#agenticAI",
+    "#fleetops"
+  ]
+}

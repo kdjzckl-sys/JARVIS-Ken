@@ -1,0 +1,21 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "Your diver logged the inspection. Invoicing waited.",
+  "stat": {
+    "value": "Dive Logged ≠ Invoiced",
+    "label": "Dive log and client invoice matched per job",
+    "imagePrompt": "dark cinematic underwater diver inspecting industrial pier pilings, murky blue-green light, moody, no faces visible, minimal"
+  },
+  "outro": "Comment the last dive log that sat unbilled past the week. I'll send the match rule, the log-to-invoice trigger, and the agent that runs it. (//divelog)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought they had a billing-delay problem. They had a topside seam.\nThe dive log closes underwater. The invoice runs back at the office, in a weekly batch — not when the diver surfaces.\n→ @auctussystemsandops (//divelog)",
+  "hashtags": [
+    "#commercialdiving",
+    "#marineservices",
+    "#opsautomation",
+    "#agenticAI",
+    "#underwaterinspection"
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "brand": "altego",
+  "hook": "What you think you are. The data disagrees.",
+  "cards": [
+    {
+      "text": "Self-report: productive and focused.",
+      "sub": "Calendar data: 82% of meetings produce no decision.",
+      "imagePrompt": "dark cinematic split mirror contrast left-right minimal black data lines"
+    },
+    {
+      "text": "Self-report: intentional about who you spend time with.",
+      "sub": "Call data: most conversations stay surface-level, every time.",
+      "imagePrompt": "dark cinematic sparse network graph minimal black connections isolated"
+    },
+    {
+      "text": "Self-report: building toward something real.",
+      "sub": "Screen time: hours of consumption for every minutes of creation.",
+      "imagePrompt": "dark cinematic imbalanced ratio bar graph minimal abstract dark architectural"
+    },
+    {
+      "text": "Astra reads what you actually do.",
+      "sub": "Not what you remember doing. Behavioral truth.",
+      "imagePrompt": "dark cinematic data stream trace behavioral pattern minimal black abstract"
+    },
+    {
+      "text": "Know yourself from evidence.",
+      "sub": "Not narrative.",
+      "imagePrompt": "dark cinematic identity graph evidence nodes minimal architectural black"
+    }
+  ],
+  "outro": "Save this · check your data. Waitlist in bio.",
+  "secondsPerCard": 3.2,
+  "caption": "Self-knowledge built on behavior, not self-report. → Alt. Ego / Astra",
+  "hashtags": [
+    "#altego",
+    "#selfawareness",
+    "#knowyourself",
+    "#astra",
+    "#identityintelligence"
+  ]
+}

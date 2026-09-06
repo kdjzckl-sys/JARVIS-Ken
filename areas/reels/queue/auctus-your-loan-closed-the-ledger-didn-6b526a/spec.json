@@ -1,0 +1,21 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "Your loan closed. The ledger didn't.",
+  "stat": {
+    "value": "Closed ≠ Reconciled",
+    "label": "Collateral log and cash drawer matched per branch",
+    "imagePrompt": "dark cinematic pawn shop counter at dusk, glass display cases, moody low light, no faces, minimal, upscale"
+  },
+  "outro": "Comment the last loan payoff that didn't match the drawer. I'll send the match rule, the collateral-to-ledger trigger, and the agent that runs it. (//loanclose)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought they had a shrinkage problem. They had a ledger seam.\nThe loan closes at the counter. The ledger reconciles back at the office, at month-end — not when the collateral moves.\n→ @auctussystemsandops (//loanclose)",
+  "hashtags": [
+    "#pawnshop",
+    "#retailops",
+    "#opsautomation",
+    "#agenticAI",
+    "#smallbusiness"
+  ]
+}

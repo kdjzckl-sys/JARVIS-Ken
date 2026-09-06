@@ -1,0 +1,28 @@
+{
+  "brand": "altego",
+  "template": "points",
+  "hook": "This is what your identity reveal shows.",
+  "cards": [
+    {
+      "text": "You answer 12 questions. The system extracts your origin signals — the raw pattern behind your behavior, not what you call yourself.",
+      "imagePrompt": "dark cinematic high-fidelity mobile app screen showing a minimal questionnaire interface with phase progress indicators, deep black UI, electric violet progress bar, no face visible, Apple-style product reveal"
+    },
+    {
+      "text": "Phase 2 maps your archetype. Achiever. Individualist. Investigator. Scored against your responses — not a quiz guess. Deterministic.",
+      "imagePrompt": "dark cinematic high-fidelity mobile app screen displaying archetype score cards with percentage readouts and radar chart, minimal dark UI, electric violet data visualization accents, product-reveal framing"
+    },
+    {
+      "text": "The reveal: your pathway name, your icon, your persistent profile. The system computed it. The LLM only explains.",
+      "imagePrompt": "dark cinematic high-fidelity mobile app identity reveal screen with centered glowing archetype icon, pathway name in clean serif type, deep black background, atmospheric electric violet light bloom, cinematic product reveal"
+    }
+  ],
+  "outro": "Save this · and decide. Waitlist in bio.",
+  "secondsPerCard": 3,
+  "caption": "This is what your identity reveal shows.\nA deterministic system extracts your origin signals. Scores your archetypes. Names your pathway. System computes. LLM explains.\n→ Waitlist in bio.",
+  "hashtags": [
+    "#altego",
+    "#identityintelligence",
+    "#egodevelopment",
+    "#verticaldev"
+  ]
+}

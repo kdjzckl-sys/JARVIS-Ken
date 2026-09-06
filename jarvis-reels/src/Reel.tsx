@@ -3,7 +3,7 @@ import { AbsoluteFill, Sequence, useCurrentFrame, useVideoConfig } from "remotio
 import {
   FPS,
   INTRO_SECONDS,
-  OUTRO_SECONDS,
+  outroSeconds,
   STAT_SECONDS,
   QUOTE_SECONDS,
   cardSeconds,
@@ -73,7 +73,7 @@ export const Reel: React.FC<ReelSpec> = (spec) => {
 
   const bodyF = body.reduce((n, s) => n + s.d, 0);
   // Absorb rounding into the outro so the scene track fills the composition exactly.
-  const outroF = Math.max(Math.round(OUTRO_SECONDS * FPS), durationInFrames - introF - bodyF);
+  const outroF = Math.max(Math.round(outroSeconds(spec) * FPS), durationInFrames - introF - bodyF);
 
   const scenes: Scene[] = [
     { d: introF, node: <Intro spec={spec} durationInFrames={introF} hardOut={firstHardIn} /> },

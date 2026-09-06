@@ -1,0 +1,36 @@
+{
+  "brand": "altego",
+  "hook": "The first thing Alt. Ego does: it initiates you.",
+  "cards": [
+    {
+      "text": "Not a quiz.",
+      "sub": "An initiation. A layered uncovering.",
+      "imagePrompt": "door opening to single beam of light dark hallway cinematic minimal"
+    },
+    {
+      "text": "Phase 1: origin-signal extraction.",
+      "sub": "Birth data. Behavioral inputs. Pattern isolation.",
+      "imagePrompt": "data streams converging into single node dark cinematic minimal abstract"
+    },
+    {
+      "text": "Phase 2: archetype and pathway.",
+      "sub": "The system derives. Not guesses.",
+      "imagePrompt": "sigil symbol emerging from darkness cinematic minimal archetype reveal"
+    },
+    {
+      "text": "Phase 3: your path opens.",
+      "sub": "Your icon. Your name. Your three worlds.",
+      "imagePrompt": "three glowing portals dark minimal cinematic dramatic reveal"
+    }
+  ],
+  "outro": "Save this · remember this. Waitlist in bio.",
+  "secondsPerCard": 2.4,
+  "caption": "Most apps onboard you in 30 seconds. Alt. Ego initiates you — origin extraction, archetype derivation, path reveal. It opens, not onboards. → Alt. Ego",
+  "hashtags": [
+    "#altego",
+    "#knowyourself",
+    "#identityintelligence",
+    "#selfawareness",
+    "#archetypes"
+  ]
+}

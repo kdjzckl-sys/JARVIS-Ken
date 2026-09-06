@@ -1,0 +1,41 @@
+{
+  "brand": "altego",
+  "hook": "80% of adults stop developing. The research is clear.",
+  "cards": [
+    {
+      "text": "50 years of ego-development research.",
+      "sub": "Jane Loevinger (1970) mapped how meaning-making changes across a lifetime.",
+      "imagePrompt": "dark cinematic timeline research minimal abstract black white horizontal line light"
+    },
+    {
+      "text": "The finding:",
+      "sub": "~80% of adults plateau at the Conventional tier — Expert, Achiever. The system selects them to stop there.",
+      "imagePrompt": "dark cinematic population distribution curve peak plateau minimal abstract black data"
+    },
+    {
+      "text": "The Achiever is the ceiling.",
+      "sub": "Highly functional. Goal-oriented. Optimized. And completely stuck at the same meaning-making stage.",
+      "imagePrompt": "dark cinematic high-rise structure glass top ceiling minimal abstract architectural black"
+    },
+    {
+      "text": "Postconventional: the 10%.",
+      "sub": "A different way of making meaning entirely. Not more content — a different frame.",
+      "imagePrompt": "dark cinematic isolated peak above cloud layer minimal abstract identity black light"
+    },
+    {
+      "text": "Alt. Ego is built for the 10%.",
+      "sub": "Identify your stage. Move past it.",
+      "imagePrompt": "dark cinematic ascending architecture identity graph minimal black geometric precision"
+    }
+  ],
+  "outro": "Save this · find your stage. Waitlist in bio.",
+  "secondsPerCard": 3,
+  "caption": "80% of adults plateau at the same development stage they hit in their 20s. Loevinger's research confirmed it over 50 years. → Alt. Ego",
+  "hashtags": [
+    "#altego",
+    "#egodevelopment",
+    "#verticaldev",
+    "#knowyourself",
+    "#identityintelligence"
+  ]
+}

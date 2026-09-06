@@ -72,3 +72,7 @@ CRM lives at `areas/network/alumni/`. Briefs at `JARVIS/wiki/raw/agents/pirate/`
 - 2026-08-31 11:52 | sourced 0 verified + 8 unverified + 2 exclusions + 4 seat re-verifications / drafted 5 (3 primaries BB/BC/BD + 2 follow-ups) | slug: pirate-alumni
 
 <!-- draft-count: 5 -->
+
+- 2026-09-03 12:40 | sourced 2 verified (Guevara/Seix loan-trading head; Harkin/Hamlin trading ops, BA 1990) + 8 unverified (six on the PGIM Newark desk, all no-year; Fetch/Lord Abbett MBA 1980 on a 2009 doc; Timberlake D'Adamo) + 1 tie upgrade (Cullen born 1938) + 4 failed promotions with evidence / drafted 4 (BE Guevara, BF Harkin + 2 follow-ups) / BB lapsed Sep 2 -> re-dated ONCE to Sep 9, BC/BD -> Sep 16, stop rule written; wirehouse ADV repositories (Citi/MS/JPM) opened as a vein, 38 files; 14 surfaces closed | slug: pirate-alumni
+
+<!-- draft-count: 4 -->

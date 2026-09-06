@@ -1,0 +1,28 @@
+{
+  "brand": "altego",
+  "template": "points",
+  "hook": "AI made effort cheap. Development isn't.",
+  "cards": [
+    {
+      "text": "A 2,000-word email used to signal care — it took hours. That cost was the proof. Now it costs seconds. The proof is gone.",
+      "imagePrompt": "dark cinematic overhead shot of a phone screen with a professional email composed in seconds — AI writing cursor visible, unsettling speed, cold stark light overhead"
+    },
+    {
+      "text": "Any output AI can produce instantly is no longer a credible signal of who you are. The effort-based trust signal has collapsed.",
+      "imagePrompt": "dark cinematic abstract — cascading identical white text streams falling into black void, representing mass AI-generated content, no origin, no signal, vertical motion blur"
+    },
+    {
+      "text": "Real development — the kind that shows up in how you think, not just what you produce — can't be outsourced. Alt. Ego builds the person.",
+      "imagePrompt": "dark cinematic phone screen showing Alt. Ego's Astra world — personal development dashboard, clean dark UI, real trajectory data and progress markers, warm amber accent light"
+    }
+  ],
+  "outro": "Save this · and build. Waitlist in bio.",
+  "secondsPerCard": 2.5,
+  "caption": "AI made effort cheap. Development isn't.\nA long email used to prove care — it cost hours. Now it costs seconds. The signal collapsed. Real growth can't be faked or outsourced.\n→ Waitlist in bio.",
+  "hashtags": [
+    "#altego",
+    "#egodevelopment",
+    "#verticaldev",
+    "#identityintelligence"
+  ]
+}

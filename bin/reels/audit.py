@@ -243,7 +243,12 @@ def analyze(rid, spec, status, path):
         body = QUOTE_SECONDS
     else:
         body = (spc or DEFAULT_SPC) * max(len(cards), 1)
-    total = round(INTRO_SECONDS + body + OUTRO_SECONDS, 1)
+    # The outro grows to fit its own text too, as of 2026-09-05. It was the last
+    # fixed scene: at 2.4s it carried 7 words, and the IG spec mandated
+    # send-first CTA is ~21. Mirror schema.ts outroSeconds() or the audit reports
+    # a duration the renderer does not produce.
+    outro_secs = readable_seconds(outro, OUTRO_SECONDS)
+    total = round(INTRO_SECONDS + body + outro_secs, 1)
     # a scene pinned at the cap is one whose text needs cutting, not more time
     capped = sum(1 for _, s in scenes if s >= MAX_CARD_SECONDS - 1e-6)
     # the hook is a scene too, and the most important one
@@ -277,7 +282,10 @@ def analyze(rid, spec, status, path):
         "hook_last_word_frame": last_word_frame,
         "hook_resolve_seconds": round(last_word_frame / float(FPS), 2),
         "outro_words": ow,
-        "outro_truncated": ow > MAX_OUTRO_WORDS,
+        "outro_seconds": round(outro_secs, 2),
+        "outro_budget": word_budget(OUTRO_SECONDS),
+        "outro_grew": outro_secs > OUTRO_SECONDS + 1e-6,
+        "outro_truncated": outro_secs >= MAX_CARD_SECONDS - 1e-6,
         "hook_wpm": round(hook_wpm),
         "hook_budget": word_budget(INTRO_SECONDS),
         "hook_over_budget": nw > word_budget(INTRO_SECONDS),

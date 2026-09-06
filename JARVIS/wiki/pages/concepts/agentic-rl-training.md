@@ -2,8 +2,8 @@
 title: Agentic RL Training
 type: concept
 created: 2026-07-01
-last_updated: 2026-08-25
-sources: [2026-07-01-literesearcher-a-scalable-agentic-rl-training-framework-for, 2026-08-03-role-agent-bootstrapping-llm-agents-via-dual-role-evolution, 2026-08-11-acevo-adversarial-co-evolution-of-problem-distributions-and, 2026-08-12-cusearch-curriculum-rollout-sampling-via-search-depth-for-ag, 2026-08-12-memory-augmented-reinforcement-learning-agent-for-cad-genera, 2026-08-18-listen-reason-and-segment-aligning-lalms-with-editorial-judg, 2026-08-25-reinforcing-the-worlds-edge-a-continual-learning-problem-in]
+last_updated: 2026-09-04
+sources: [2026-07-01-literesearcher-a-scalable-agentic-rl-training-framework-for, 2026-08-03-role-agent-bootstrapping-llm-agents-via-dual-role-evolution, 2026-08-11-acevo-adversarial-co-evolution-of-problem-distributions-and, 2026-08-12-cusearch-curriculum-rollout-sampling-via-search-depth-for-ag, 2026-08-12-memory-augmented-reinforcement-learning-agent-for-cad-genera, 2026-08-18-listen-reason-and-segment-aligning-lalms-with-editorial-judg, 2026-08-25-reinforcing-the-worlds-edge-a-continual-learning-problem-in, 2026-09-04-coral-towards-autonomous-multi-agent-evolution-for-open-ende]
 tags: [reinforcement-learning, llm-agents, deep-research, training-paradigm]
 status: stub
 ---
@@ -112,6 +112,25 @@ Abstract only. See [[invariant-core]] and [[continual-rl-multi-agent]] for conce
 - [[2026-08-12-memory-augmented-reinforcement-learning-agent-for-cad-genera]] — memory-augmented RL for CAD generation; dual-track memory + RL retrieval policy + retrieval-trap failure mode; abstract only
 - [[2026-08-18-listen-reason-and-segment-aligning-lalms-with-editorial-judg]] — AudioChaps; GRPO + CoT for LALM audio chapterization; +49 F1 points over SOTA; first audio-modality GRPO instance; abstract only
 - [[2026-08-25-reinforcing-the-worlds-edge-a-continual-learning-problem-in]] — invariant core + survival horizon; formal degradation theory for RL structures in decentralized Markov games; conditioning theorem (sharp bound ε/p₀); two registered 64-stream studies; abstract only
+- [[2026-09-04-coral-towards-autonomous-multi-agent-evolution-for-open-ende]] — CORAL autonomous multi-agent evolution; NOT gradient-based RL — pure LLM-based inference-time evolution with shared persistent memory; SOTA on 10 tasks; 3-10× improvement over fixed evolutionary baselines; 1363→1103 on Anthropic kernel task; the cluster's strongest positive result for persistent-memory multi-agent coordination; abstract only
+
+## Eighth axis: CORAL — Autonomous Multi-Agent Evolution (2026-09-04)
+
+CORAL diverges from every prior axis in this cluster: it is not reinforcement learning in any gradient sense. No reward model, no policy gradient, no training loop. It is inference-time evolutionary search where LLM agents are both the generators and the explorers, coordinated entirely through shared persistent memory.
+
+**What CORAL adds to this cluster**: all seven prior axes involve either a training-time feedback loop (RL, GRPO, curriculum learning) or a formal degradation theory. CORAL is the first axis grounded in inference-time evolution without any training signal — the improvement mechanism is knowledge reuse across agents, not gradient-informed policy updates.
+
+**The four CORAL mechanisms** (structural, not hyperparameters):
+1. Shared persistent memory — prior discoveries are accumulated and retrievable by all co-evolving agents; this is the primary improvement driver (per mechanistic analyses)
+2. Asynchronous multi-agent execution — no synchronization bottleneck; agents explore in parallel
+3. Heartbeat-based interventions — stalled-agent detection and recovery without halting the search
+4. Evaluator separation — independent evaluator, not the evolving agents, scores candidates
+
+**Results**: SOTA on 10 mathematical, algorithmic, and systems optimization tasks; 3-10× higher improvement rates vs. fixed baselines; 1363→1103 cycles on Anthropic's kernel engineering task (four co-evolving agents, 18% improvement on the best known result).
+
+**Implication for this cluster**: the distinction between training-time RL and inference-time evolutionary search may matter less than the distinction between *fixed heuristics* and *adaptive knowledge reuse*. CORAL's result suggests that shared persistent memory at inference time can achieve the kind of compounding improvement that RL training achieves at training time — at least for open-ended discovery tasks. This is the strongest positive result in this cluster for persistent-memory multi-agent coordination.
+
+Abstract only — treat quantitative results as preliminary pending full paper. See [[autonomous-multi-agent-evolution]] for the concept hub and [[open-ended-discovery]] for the problem class.
 
 ## Related
 
@@ -127,4 +146,6 @@ Abstract only. See [[invariant-core]] and [[continual-rl-multi-agent]] for conce
 - [[anchored-supervised-fine-tuning]] — non-RL contrast paradigm; ASFT achieves BFCL Core SOTA (0.785) with 626 verified synthetic trajectories and KL anchor — no RL infrastructure required; founding model [[palmyra-x6]]; see [[writer]]
 - [[invariant-core]] — the reusable-structure object the seventh axis formalizes; survival bound is the degradation criterion
 - [[continual-rl-multi-agent]] — the problem framing: stationary Markov game → focal-agent continual RL problem
+- [[autonomous-multi-agent-evolution]] — concept hub for the CORAL eighth axis; founding source arXiv:2604.01658
+- [[open-ended-discovery]] — problem class for the CORAL eighth axis; best-known score as target; knowledge accumulation as structural requirement
 - [[library-drift-governance]] — governance-side failure mode that the invariant-core expiry bound explains from first principles

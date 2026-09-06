@@ -22,6 +22,9 @@ at risk: <what breaks this>
 > must not be worked as live. The full reasoning, the send order, and the one-line revive condition are
 > in the **2026-08-31** block. One field is still Kenneth's and it is now the *only* thing standing
 > between this file and a real event: **book Bethany Hall 118, Wed Nov 4, 6:00–7:00 p.m.**
+>
+> **2026-09-03:** the Sep 2 judge-lane sends lapsed and were re-dated **once** to Wed Sep 9 (BC/BD to Sep 16); two
+> new judge asks (BE Guevara, BF Harkin) were added behind them. **No second re-dating** — see the 2026-09-03 block.
 
 _(still no Hall Street Fund event with a real name and date — `pirate` has not
 invented one and will not. **But the second half of the constraint broke on
@@ -270,6 +273,47 @@ the missing date; it is the correct ask until the date exists.
 
 **The unblocking action is unchanged and is Kenneth's: confirm one Wednesday and the room, and give
 one headcount.** Until then no draft in this lane may harden.
+
+## 2026-09-03 — THE BINDING CONSTRAINT, in one line
+
+**The judge lane — the format chosen on 2026-08-31 because it "has no date to miss" — missed its first send date: BB,
+AE, AU and AP all carried Wed Sep 2 and none went. Sixteen written invitations, zero sent, one yes needed.**
+
+### What changed, and what did not
+
+- **Re-dated once, with a stop rule.** The Sep 2 batch moves to **Wed 2026-09-09**; the Sep 9 wave (BC, BD) moves to
+  **Wed 2026-09-16** to keep the one-week stagger the 08-31 block required; AI/AF/AJ (conditional on AE) move to
+  **Wed 2026-09-23**. **If Sep 9 passes with BB and AE unsent there is no second re-dating** — the next run logs it,
+  leaves every date as written, and stops writing new judge asks until a `sent` status exists. Full table in the
+  2026-09-03 block of `pipeline.md`.
+- **Two invitations added, both to a kind of judge the lane did not have — a trader.** Draft **BE** (Eric Guevara,
+  Portfolio Manager and Head of Leveraged Loan Trading, Seix Investment Advisors, Park Ridge NJ; LinkedIn, 270 chars;
+  **Wed 2026-09-23**) and Draft **BF** (Charlie E. Harkin '90, Trading and Operations Manager, Hamlin Capital
+  Management, NYC; email to the address printed on the firm's page; **Wed 2026-09-30**). Both sit behind Potter,
+  Kruse and Ferraro deliberately.
+- **The event block itself is unchanged**: pitch-judging, 30 minutes, Zoom, 1–2 external alumni judges, no room, no
+  date, results reported to the Board of Regents twice a year, $155,000 of the endowment, equity long-only against the
+  S&P 500, the 12-terminal / 30-seat Center for Securities Trading. Need: 1 judge. Confirmed: none.
+- **Nov 4 stays SUSPENDED.** No room has been booked. Revive condition unchanged.
+
+### The send order, restated in full (supersedes the 2026-08-31 list)
+
+```
+Wed 2026-09-09  BB Potter (LinkedIn 287) · AE Scherreik (internal) · AU Finance dept (internal) · AP Redhead
+Wed 2026-09-16  BC Kruse (LinkedIn 298) · BD Ferraro (email) · AW Saltaformaggio · AX Donelan · AA Advancement · S Schild · X Kelly · BA Joho
+Wed 2026-09-23  BE Guevara (LinkedIn 270) · AI Raghavan · AF Roche · AJ Catalano (the last three ONLY if AE produced nothing)
+Wed 2026-09-30  BF Harkin (email, published address)
+HELD            AK Belfatto · W Grier (until Nov 4 is revived or BB and AE go quiet)
+```
+
+### One new fact for the internal asks — fold into AU
+
+**PGIM Fixed Income's own biography pages name six Seton Hall graduates on the Newark desk** — Derek Godwin (VP and PM,
+U.S. High Yield), Scott Motta (VP, Securitized Products PM and trading), Andrew Harnischfeger (VP and PM, Agency MBS),
+Gary Horbacz (MD, Head of Securitized Products Research), John Maxwell (Principal, Leveraged Finance credit research),
+Antonio Casale (VP, Client Management) — **and not one page prints a class year.** Twenty minutes from campus, six
+markets seats, one missing fact each. The Finance department (AU) or Elven Riley in Bethany Hall on **Oct 21** can
+confirm six years in one reply. Detail in `unverified.md`, 2026-09-03 block.
 
 ## 2026-08-31 — THE BINDING CONSTRAINT, in one line
 

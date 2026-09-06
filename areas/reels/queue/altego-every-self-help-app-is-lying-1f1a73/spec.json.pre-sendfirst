@@ -1,0 +1,41 @@
+{
+  "brand": "altego",
+  "hook": "Every self-help app is lying to you.",
+  "cards": [
+    {
+      "text": "They promise transformation.",
+      "sub": "They deliver optimization.",
+      "imagePrompt": "dark cinematic split path minimal abstract gradient black two roads"
+    },
+    {
+      "text": "Horizontal development:",
+      "sub": "More skills. More habits. More content. Same stage.",
+      "imagePrompt": "dark cinematic flat road stretching into horizon minimal abstract black"
+    },
+    {
+      "text": "Vertical development:",
+      "sub": "A different way of making meaning. Rare. Disequilibrating. Real.",
+      "imagePrompt": "dark cinematic ascending staircase light shaft minimal abstract black geometry"
+    },
+    {
+      "text": "The research:",
+      "sub": "Sub-20h of structured engagement produces zero stage advancement.",
+      "imagePrompt": "dark cinematic research data terminal minimal abstract numbers black"
+    },
+    {
+      "text": "Most apps aren't built for who you could become.",
+      "sub": "Alt. Ego is.",
+      "imagePrompt": "dark cinematic architectural blueprint lines minimal identity graph black light"
+    }
+  ],
+  "outro": "Save this · audit your apps. Waitlist in bio.",
+  "secondsPerCard": 2.8,
+  "caption": "Most self-help is optimizing the wrong thing. The structure of how you make meaning — that's what actually changes you. → Alt. Ego",
+  "hashtags": [
+    "#verticaldev",
+    "#altego",
+    "#identityintelligence",
+    "#selfdev",
+    "#egodevelopment"
+  ]
+}

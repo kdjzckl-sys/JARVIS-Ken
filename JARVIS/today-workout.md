@@ -1,45 +1,35 @@
 ﻿# Today's Workout
 
-JARVIS -- Training for Wednesday, 2026-09-02  (cut phase)
+JARVIS -- Training for Saturday, 2026-09-05  (cut phase)
 Planned CNS: LOW
 
 TODAY -- do this:
 
-- **Movement Block -- EXTENDED, the lower-body joint session (20-25 min). This is the day the knees and ankles get built:**
-  - **ATG / deep split squat** 3×8/side, bodyweight or light DBs, knee travelling past the toe under control, 3 s down. *Knee tolerance through deep flexion -- the single highest-yield movement for knees that feel good.*
-  - **Spanish squat isometric** 3×40 s -- band looped behind the knees, anchored round a Smith upright.
-  - **Tibialis raises** 3×25 (heels on a plate, toes up against a wall or the cable stack). *Braking capacity -- the shin muscle nobody trains.*
-  - **Seated (knee-bent) calf raise** 3×15, full stretch, 3 s eccentric. *Soleus -- the ankle's real workhorse under landing load.*
-  - **Backward incline treadmill walk** 6-8 min @ 1.5-2.5 mph, 5-10% grade, hands light on the rails.
-  - **Copenhagen plank** 2×25 s/side · **hip abduction machine** 3×15 · **90/90 transitions** 2×6/side.
-- **Tempo runs -- recovery work, NOT sprinting.** 6×100 m at **65-70% effort**, walk-back rest (~45 s), **600 m total**. Cue: relaxed jaw, relaxed hands, tall posture. If a rep feels like effort, you're running it too fast.
-- **Extensive lower -- RPE 6 ceiling, every set:** leg press 2×15 @ RPE 6 (3 s lowering), seated leg curl 2×15 @ RPE 6, standing calf raise 2×15 @ RPE 6. Six working sets. It's supposed to feel unfinished.
-- **Core (anti-extension + anti-rotation -- no loaded side bends, they widen the waist):** hanging leg raise 3×12 · dead-bug 2×10/side · side plank 2×30 s/side.
-- **Court -- finishing & P&R block (~40 min), conversational intensity:**
-  - **Weak-Hand 2-Ball Series 10 min, first** -- 2-ball pound 3×30 s · alternating 3×30 s · crossover 3×20 · in-and-out 3×20 · weak-hand-only low pound / figure-8 / front-V 2×30 s each. *Criterion: 30 s continuous, no eye-drop.*
-  - **Rip-Through Chair** 4×6/side -- *criterion: 5/6 with the rip staying below the shoulders, ≥4/6 makes.*
-  - **Floater Ladder** 4×8 each hand -- *criterion: 6/8 each hand off the inside foot before adding the outside-foot version.* (Your most important finish at 5'9".)
-  - **Euro Traffic** 3×6 each way -- *criterion: 5/6 finishes, no travel, gather on the correct foot.*
-  - **P&R Four Reads** -- 4 reads × 5 (reject / split / snake / pocket). *Criterion: name the coverage out loud before you read it; 18/20 correct.*
-- **The rule:** if any of this hits RPE 7, you've run it wrong. Stop the set.
+- **The athletic-movement thread (12 min, before you play) -- this is the "move like an athlete" work, and it lives here because it costs nothing on a low day:**
+  - **Skater bounds** 3×6/side (**18 contacts** -- lateral plane, counts toward the weekly tally).
+  - **Single-leg landing sticks** 3×5/side -- hop, land, **hold 2 s** silent. *Deceleration control; the quality that protects knees in live play.*
+  - **Cut mechanics off a cone** 3×6 each direction -- plant on the outside foot, drop the hips, push off. Walk it, then jog it, then game speed.
+  - Carioca + A-skips 2×20 m each.
+- **Live 5v5** -- where the arsenal gets proven. **One-Move Rule:** across the run's games, generate **≥2 shots per game** off a named arsenal move (stepback 3 or hesi pull-up). Criterion: the move is recognizable on film, not a hope.
+- **Film 15 min:** one Anthony Edwards live-dribble creation reel + your own reps. Criterion: write down **3 specific reads you missed** -- not "played bad."
+- **Optional light upper pump, only if genuinely fresh:** lateral raise 3×15-20 + one curl + one triceps, 10 min. Third weekly delt exposure. **First thing to drop, any week, any reason.**
 
 ------------------------------------------------------------
 SCALED OPTIONS -- take one only if you're actually beat.
 
 [MODERATE]
-- **Movement Block -- the extended lower-body joint session, in full (20-25 min). It is the point of this day:** ATG / deep split squat 3×8/side (3 s down, knee past the toe under control) · Spanish squat isometric 3×40 s · tibialis raises 3×25 · seated calf raise 3×15 (full stretch, 3 s eccentric) · backward incline treadmill walk 6-8 min @ 1.5-2.5 mph, 5-10% grade · Copenhagen plank 2×25 s/side · hip abduction machine 3×15 · 90/90 transitions 2×6/side.
-- **Tempo runs -- recovery work, NOT sprinting:** 4×100 m @ 65-70% effort, walk-back rest (~45 s), **400 m total**. Cue: relaxed jaw, relaxed hands, tall posture.
-- **Extensive lower -- RPE 6 ceiling:** leg press 2×15 @ RPE 6 (3 s lowering) · seated leg curl 2×15 @ RPE 6. *No standing calf raise -- the seated ones are already in the Movement Block.*
-- **Core:** hanging leg raise 3×12 · dead-bug 2×10/side.
-- **Court (~25 min):** Weak-Hand 2-Ball Series 10 min (*criterion: 30 s continuous, no eye-drop*), then **Floater Ladder** 4×8 each hand (*6/8 each hand off the inside foot*) and **P&R Four Reads** 4×5 (*name the coverage out loud; 18/20 correct*).
+- **Athletic-movement thread (7 min, before you play):** skater bounds 2×6/side (**12 contacts**) · single-leg landing sticks 2×5/side (hop, land, hold 2 s silent) · cut mechanics off a cone 2×6 each direction · carioca + A-skips 2×20 m each.
+- **Live 5v5 or 3v3**, lighter total load. **One-Move Rule still applies:** ≥2 shots per game off a named arsenal move (stepback 3 or hesi pull-up). *Criterion: the move is recognizable on film, not a hope.*
+- **Film 10 min** -- *criterion: write down 3 specific reads you missed.*
+- *No optional upper pump today.*
 
 [LOW]
-- **Movement Block -- the extended lower-body joint session, in full, at an easy pace:** ATG / deep split squat 3×8/side (bodyweight, 3 s down) · Spanish squat isometric 3×40 s · tibialis raises 3×25 · seated calf raise 3×15 (full stretch, 3 s eccentric) · backward incline treadmill walk 6-8 min @ 1.5-2.5 mph, 5-10% grade · Copenhagen plank 2×25 s/side · hip abduction machine 3×15 · 90/90 transitions 2×6/side.
-- **No running, no leg press.**
-- **Core, unloaded only:** dead-bug 2×10/side · side plank 2×30 s/side.
-- **Court:** Weak-Hand 2-Ball Series 15 min -- 2-ball pound 3×30 s · alternating 3×30 s · crossover 3×20 · in-and-out 3×20 · weak-hand-only low pound / figure-8 / front-V 2×30 s each. *Criterion: 30 s continuous, no eye-drop.*
-- **P&R Four Reads walked through** at walking pace -- 4 reads × 5, *criterion: name the coverage out loud before you read it.*
-- **Keep this a genuine valve.** Do not escalate a good-feeling Wednesday into a second leg day.
+- **No live 5v5, no skater bounds.**
+- **Single-leg landing sticks 2×5/side** and **cut mechanics off a cone 2×6 each direction**, walked through at controlled pace only. Deceleration quality, no impact volume.
+- **Solo arsenal reps at controlled pace** -- stepback and hesi pull-up, unguarded, no live defender.
+- **Weak-Hand 2-Ball Series 15 min** -- 2-ball pound 3×30 s · alternating 3×30 s · crossover 3×20 · in-and-out 3×20 · weak-hand-only low pound / figure-8 / front-V 2×30 s each. *Criterion: 30 s continuous, no eye-drop.*
+- **Film 15-20 min** -- the low-cost, high-IQ option when the body's beat. *Criterion: 3 specific reads you missed.*
+- **Full-body mobility 15 min.**
 
 --
 Daily non-negotiable: weak-hand 2-ball series FIRST on every court day.

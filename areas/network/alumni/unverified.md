@@ -7,6 +7,61 @@ source — they never enter `pipeline.md` and are never drafted to.
 **Gate:** full name + current firm + current title/seat + Seton Hall tie (degree +
 approx. class year) + public source URL. All five, or it stays here.
 
+**2026-09-03 — EIGHT ROWS ADDED, and four promotion attempts that failed with evidence. Read this before working any of them.**
+Six of the eight sit on **one desk — PGIM Fixed Income, Prudential Tower, Newark** — found by enumerating PGIM's 1,076
+biography pages off its sitemap (the sweep was still completing when this was written; the enumerator is deterministic
+and re-runnable). Every one prints the school and no year — the SEC-prospectus shape. **The cheapest door for all six
+is a single internal reply**: the AU ask to the Finance department, or Elven Riley in Bethany Hall on Oct 21. Do not
+spend another run on documents for these six; FINRA holds nothing for buy-side PMs, and the thirteen magazine issues
+re-pulled live this run return *absent* for every name below. **Promotion attempts this run:** Jefferson — FINRA now
+**contradicts** her seat (Empower, Mar 2023–May 2024, InActive); Salzillo — no registration, second confirmation;
+DeVincentis — CRD 2689753 InActive; Colantoni — no match. None promoted. **Two seat upgrades to rows already on this
+page, off the same PGIM sweep:** Edward J. Lithgow, CFA is now printed as **Executive Director and Portfolio Manager,
+Quantitative Solutions** (was Principal), and Johnny Mak as **Executive Director and Portfolio Manager, PGIM Credit
+Emerging Markets Debt** (joined 1997) — `pgim.com/global/en/institutional/about/biographies/investments/edward-j-lithgow-cfa.html`
+and `.../investments/johnny-mak.html`. Still no year on either.
+
+| Name | What's known | Missing field(s) | Source |
+|---|---|---|---|
+| **Derek Godwin, CPA** | **Vice President and Portfolio Manager, U.S. High Yield Bond Team, PGIM Fixed Income** (Newark); also manages high yield across multi-sector portfolios. Prior: **Vice President and high-yield trader, Goldman Sachs Asset Management**; **head trader, W.R. Huff Asset Management** (after analyst and trading-desk assistant); senior auditor, Deloitte & Touche. Joined PGIM 2014. *"He earned both a BSBA and MS in Accounting from Seton Hall University."* **Tier 1 buy-side PM with a trading-desk history — the best-matched seat on this page** | **SHU class year.** Not in FINRA under any spelling (Goodwin/Giddings/Botwinick are the only near-hits). Absent from the thirteen magazine PDFs re-pulled this run and from the magazine's WordPress search | https://www.pgim.com/global/en/institutional/about/biographies/fixed-income/derek-godwin-cpa.html |
+| **Scott J. Motta, CFA, FRM** | **Vice President, Securitized Products Team, PGIM Fixed Income** — *"responsible for Asset Backed Securities (ABS) and non-agency mortgage portfolio management and trading."* Prior: student-loan ABS credit research; joined the team in 2007 after six years in other Fixed Income and Firm roles (~2001 start). *"participated in the BA/MBA joint-degree program at Seton Hall University, earning a BA in Political Science and an MBA in Finance, both with honors."* **Double alumnus, tier 1–2 securitized-products PM and trader** | **SHU class year** (approx. ~2001 from the career arc — NOT printed, NOT asserted). No FINRA record. Magazine: absent | https://www.pgim.com/global/en/institutional/about/biographies/fixed-income/scott-motta-cfa-frm.html |
+| **Andrew Harnischfeger, CFA** | **Vice President and Portfolio Manager, Agency MBS Team, PGIM Fixed Income** — *"actively trades and manages the MBS exposures across our client portfolios."* Prior: Associate, Portfolio Analysis Group (ran a four-analyst team supporting U.S. Rates and Securitized Products; supported the relative-value hedge funds). Joined the Firm **2007**. *"received a BS in Finance from Seton Hall University."* **Tier 1 — a Stillman finance graduate trading agency MBS twenty minutes from campus** | **SHU class year** (a 2007 join with a BS suggests ~2007 — NOT printed, NOT asserted). No FINRA record (total 0). Magazine: absent | https://www.pgim.com/global/en/institutional/about/biographies/fixed-income/andrew-harnischfeger-cfa.html |
+| **Gary Horbacz, CFA** | **Managing Director and Head of Securitized Products Research, PGIM Fixed Income.** Formerly a CMBS credit research analyst; joined the team in 2000 after five years in the Firm's Portfolio Management Group (~1995 start). **Member of the Federal Reserve's Alternative Reference Rates Committee**; former board member, Structured Finance Industry Group. *"earned a BS in Management Information Systems and an MBA in Finance from Seton Hall University."* **Double alumnus; the most senior of the six** | **SHU class year(s).** No FINRA record. Magazine: absent | https://www.pgim.com/global/en/institutional/about/biographies/fixed-income/gary-horbacz-cfa.html |
+| **John Maxwell** | **Principal and credit analyst, U.S. Leveraged Finance Credit Research, PGIM Fixed Income** — covers gaming, homebuilders, leisure/lodging/theatres and real estate. Prior: **Managing Director, Jefferies LLC, 2009–2015; Managing Director, Merrill Lynch.** B.S. Commerce, Rider; *"an MBA from Seton Hall University."* Tier 2 (credit research) with a sell-side MD history | **SHU class year.** FINRA returns 80 John Maxwells and none at Jefferies or Merrill in New York with a matching arc — unusable. Magazine: absent | https://www.pgim.com/global/en/institutional/about/biographies/fixed-income/john-maxwell.html |
+| **Antonio Casale, CFA** | **Vice President, Client Management, PGIM Fixed Income** — institutional client support. Joined the Firm 2008. B.S. International Business, The College of New Jersey; *"an MBA from the Stillman School of Business, Seton Hall University."* **Seat honesty: client service, not an investing seat.** FINRA CRD 6940758, `bc_scope` Active, Prudential Investment Management Services LLC, Newark, registered **24 Sep 2018** — ten years after he joined, so the regulator door bounds nothing | **SHU class year** | https://www.pgim.com/global/en/institutional/about/biographies/fixed-income/antonio-casale-cfa.html · https://api.brokercheck.finra.org/search/individual/6940758?wt=json |
+| **Robert P. Fetch, CFA — M.B.A. '80** | **READ THIS ROW BEFORE RE-DERIVING IT — the year is printed and the seat is seventeen years old.** Citi Private Bank's hosted copy of Lord Abbett's Form ADV, **Schedule F dated 9 July 2009**, prints: *"ROBERT P. FETCH, CFA · YEAR OF BIRTH: 1953 · EDUCATION: Bucknell University, BS/BA, 1975 · Seton Hall University, MBA, 1980 · BACKGROUND: 1998–Present: Partner, Lord Abbett · 1995–Present: Investment Manager, Lord Abbett."* Lord Abbett is in Jersey City. **The Charles Mayer shape**: a fully-printed tie attached to a seat this file cannot assert as current — Lord Abbett's live site does not list him and he would be 73 | **Current firm and current title** (freshness). A firm-side or regulatory source dated inside three years promotes him; absent that, he is a retired-PM name for a spring general-careers body at most | https://www.privatebank.citibank.com/pdf/adv/LordAbbettADV.pdf |
+| **Marlene Timberlake D'Adamo** | **Chair, CFA Institute Inclusion Steering Committee; Chair, Advisory Board, Legal Momentum.** Career: **three C-suite roles on the executive leadership team at CalPERS**; senior risk-management executive at PNC over a **$160 billion** investment platform across four business lines; **Chief Compliance Officer, Glenmede Investment Management** ($20bn RIA) and BSA Officer, Glenmede Trust. *"received a BA from Seton Hall University – majoring in political science and a JD degree from Temple University."* **Seat honesty: governance, risk and compliance — the Rosta/Kitaigorovski band, and the seat is a committee chair, not a firm** | **SHU class year; a named current firm.** A CFA Institute governance page is an acceptable source for the tie but not a seat | https://www.cfainstitute.org/about/governance/committees/inclusion-committee |
+
+### Surfaces opened this run — the sponsor-side ADV repositories, and how to work them
+
+- **Wirehouse ADV repositories.** `privatebank.citibank.com/pdf/adv/<Manager>ADV.pdf` ·
+  `morganstanley.com/wealth-investmentsolutions/pdfs/adv/<manager>adv.pdf` (or `<manager>_adv.pdf`) ·
+  `jpmorgan.com/content/dam/jpm/securities/documents/adv/part-b/<Manager>_ADV.pdf`. **Enumerate by filename probe**
+  (`curl -sI … -w "%{http_code}"`; 200 exists, 404 does not), download, `pdftotext -raw`, `grep -i "seton hall"`.
+  Thirty-eight files pulled this run; the hits were Lord Abbett (Fetch) and Schafer Cullen (Cullen's birth year).
+  **The Citi and JPMorgan copies of Seix's ADV do not contain Guevara** — sponsors host the SMA-team 2Bs, not every
+  team — so read the firm's own site *and* the sponsor's copy. Probed and 404 at both Citi and Morgan Stanley:
+  PGIM, Jennison (MS only; Citi 200 but zero), Hamlin, MacKay Shields, Breckinridge, Federated, Eaton Vance, Invesco,
+  Franklin, ClearBridge, Wellington, PIMCO, Goldman/GSAM, Brown Advisory, Polen, Boston Partners, Glenmede, Kayne,
+  Logan, Mesirow, Oppenheimer, Pzena, Siebert, Sound Point, Victory, Voya, Western Asset, Winslow, Angelo Gordon,
+  Ares, Blackstone. **Unprobed and worth one pass next run: the UBS, Wells Fargo Advisors and Merrill ADV directories,
+  if they exist in the same shape.**
+- **Firm-published Part 2B, firm-first** — `seixadvisors.com` (Leveraged Loan Management, 30 March 2026) produced
+  Guevara. Hamlin publishes a 2B too (`hamlincm.com/wp-content/uploads/Hamlin-Form-ADV-Part-2B-v05052022.pdf`); not
+  needed for Harkin, whose year is on the team page.
+- **PGIM biographies** — `pgim.com/content/pgim.sitemap.global-sitemap.xml`, filter `/biographies/`, 1,076 pages.
+  Deterministic; six hits so far, all above. Re-run to completion next run only to confirm the count — it cannot
+  produce a class year.
+
+### Surfaces closed this run — do not re-work them
+
+Cohen & Steers (65 team pages) · Jennison (171 biographies) · Beacon Trust (60 people pages) · Peapack Private ·
+Chilton Trust · Provident wealth · Valley · STANY 2021/2022/2023/EL-Symposium bios · STA 2020/2021 speakers · CFA
+Society New York member spotlight and NJ Interest Group · 100 Women in Finance NY · OCC board · Seton Hall Athletics
+"Where Are They Now?" (2009) and "Pirates in the Pros" (2015) · New Canaan Society Bergen speaker bios · every
+search-engine phrase form of `"Seton Hall" + "Part 2B" / "brochure supplement" / "Item 2" / "born in"`. All zero, or
+Schack only.
+
 **2026-08-31 — TEN ROWS ADDED (8 blocked, 2 EXCLUDED). Read this before working any of them.**
 Every one of the eight blocked rows carries a firm, a title and a degree-specific Seton Hall tie printed
 in a primary SEC filing dated 2022–2026, and **not one has a class year in any acceptable source.** Both

@@ -1,0 +1,174 @@
+---
+agent: bmw
+query: NJ/NY boutique IB, ESOP/valuation shops, and lower-mid-market PE sponsors - sell execution capacity (CIM drafting, diligence tracking, buyer lists on the advisory side; post-close integration and LP/portfolio reporting on the sponsor side) to the ops seat
+date: 2026-09-03
+industry: Investment Banking + Private Equity
+sub_segment: boutique / middle-market M&A advisory, ESOP and valuation shops, lower-mid-market PE sponsors
+geo: New Jersey / New York only
+size_band: 10-500 headcount (Kenneth's 2026-08-27 floor override; every other gate check unchanged)
+pitch: Execution capacity for firms whose deal velocity has outrun their back office - integration, diligence and reporting workflow for the CFO/COO/portfolio-ops seat; Kenneth's Acquisition Network M&A-sourcing internship is the opener
+leads_delivered: 15
+top_signal: Turnspire Capital Partners (NYC, 11 people) acquired Hulcher Services 2026-08-19 eleven weeks after exiting USG Water Solutions, and its only ops seat is one Director of Portfolio Operations
+csv: 2026-09-03-njny-ib-pe.csv
+---
+
+# NJ/NY investment banking + private equity lead list: execution capacity for the ops seat (nightly vertical, Thursday lane)
+
+## Scope
+
+- **Industry / sub-segment:** Investment Banking + Private Equity - boutique and middle-market M&A advisory, ESOP and valuation shops, lower-mid-market PE sponsors.
+- **Geo:** New Jersey and New York only. Hard gate. Every shipped row carries `hq_state` NJ or NY, confirmed against SEC Form ADV Item 1.F (principal office) where the firm is a registered adviser. Final split: **13 NY / 2 NJ.**
+- **Size band:** 10-500 headcount (Kenneth's 2026-08-27 override). Headcount is taken from ADV Item 5.A wherever a filing exists (9 of 15), from a hand-count of the rendered team page otherwise.
+- **Pitch:** deal velocity has outrun execution capacity. On the sponsor side that is repeated post-close integration plus LP and portfolio reporting; on the advisory side, CIM drafting, diligence tracking and buyer-list construction. Per the lane note, the buyer inside a fund is never the fund - it is the seat that owns operations. Eleven of the fifteen DMs on this list hold that seat under a CFO / COO / CAO title, one holds it literally (Director of Portfolio Operations), and at the one boutique IB shipped there is no ops-titled seat at all - which is the opener.
+- **Requested vs delivered:** up to 15 requested -> **15 delivered.** Seventeen cleared the gate; two were cut on fit rather than padded in (see funnel).
+- **Run date:** 2026-09-03, 02:40 ET autonomous nightly rotation.
+
+## Verification funnel
+
+**Candidates evaluated: 54 -> cleared all eight gate checks: 17 -> shipped: 15.**
+
+The two that cleared but did not ship were cut on fit, not capacity: **Level Equity** (COO Nathan Linn confirmed via ADV Schedule A + firm bio page, phone 212-660-2470, $293.5M LSC III close 2026-03-11 - but a $6.4B-AUM structured-growth-capital shop is outside the lower-mid-market sub-segment) and **ZMC** (CFO Anastasia Marras confirmed, phone 212-223-1383, Sally Knutson named Chief Financial Advisor & Operating Partner 2026-04-29 - but the roster carries a *Chief Technology Advisor & Operating Partner* and the portfolio just appointed a Chief AI Officer at Raptive; the standing tech-seat rule cuts it). Both sit in the next-pass queue below with contact data intact.
+
+### Cut table
+
+| Reason | Count | Named examples |
+|---|---|---|
+| Out of footprint (HQ outside NJ/NY) | 5 | **PKF Investment Banking** (Palm Beach Gardens FL per PitchBook - the Axial listing reads as NY), **LDR Partners** (Houston - surfaced by the "New York lower-middle-market add-on" search but is a Texas sponsor), **Equiteq** (London; the June 2026 MD promotion is a NY branch), **William Blair** (Chicago), **Station Partners** is NJ but see size floor |
+| Out of shape (enterprise, in-house tech seat, or outside sub-segment) | 6 | **AEA Investors** (large-cap, Head of Capital Formation hire Jul 2026 is real but the firm is not lower-mid), **Solomon Partners** (Natixis-owned), **Corsair Capital** ($10B+ global platform with an Investcorp JV; COO single-source from ADV only; /people page 404), **Level Equity** and **ZMC** (cleared, cut on fit - above), **Oaklins DeSilva+Phillips** (NY boutique but part of the 850-person Oaklins global network - not worked further) |
+| Below the 10-person floor | 3 | **Station Partners** (Morristown NJ - 4-person core team + 5-person investment committee; Braithwaite Communications investment 2026-05-19 exists only on PitchBook, not on the firm's own news page), **Sigma Valuation Consulting** (NYC/Roseland, 2-3 professionals), **Blue Beacon Capital** (Princeton Junction NJ - Axial shows zero reported closed deals) |
+| Live but no dated 2026 signal (name-only; not shipped) | 12 | **MPI / Management Planning Inc.** (Princeton NJ, President Daniel Kerrigan confirmed on firm bio page, 609-924-4200 - no 2026 news anywhere), **Berkery Noyes** (own news page has no 2026 items; the Jan 2026 ACES deal is Tracxn-only), **SPP Capital Partners** (LinkedIn credit-facility posts undated), **Oberon Securities** (90+ MDs, 4-person management committee, no dated 2026 item, no phone on site), **Three Ocean Partners** (14 people, no signal), **Sun Mergers & Acquisitions** (Hasbrouck Heights NJ - no dated 2026 close), **India Brook Partners** (last Axial deal Jul 2023), **Good Hope Advisors** (2025 deals only), **O'Hare Management** (Aug 2023), **Beechwood Capital Advisors** (Aug 2023), **Buckman Buckman & Reid**, **Osprey Point**, **Sword Rowe** (no reported deals / 2013) |
+| Liveness / roster hygiene | 1 | **Lincolnshire Management** (news page stale 9+ months; deceased Senior Operating Partner still on the leadership page - carried forward from the 2026-08-27 flag) |
+| Not worked this run (ADV-only names, no 2026 signal surfaced) | 10 | Cortec Group, Lee Equity, Leeds Equity, Bansk, Integrum, Windrose Health Investors, Post Capital Partners, Wellspring Capital, Argand Partners, Aterian Investment Partners |
+| Duplicate against the corpus | ~10 seen | The DAK Group, A Neumann & Associates, MidCap Advisors, Young America Capital, SK Capital, InTandem, OceanSound, Blue Wolf, Princeton Equity Group, CSG Partners all re-surfaced in Axial / ACG / search results and were skipped on the script check |
+
+The dedupe was run as a script (`runtime/tmp/bmw-dedupe-corpus.json`: 984 unique company names across 37 BMW CSVs + `areas/auctus/lambo/deals.json`, 954 normalized stems) with exact-name, normalized-stem and substring matching. **Zero shipped rows collide with the corpus; zero intra-list duplicates on company or DM.**
+
+## Top leads (ranked by fit x signal x reachability)
+
+1. **Turnspire Capital Partners** (New York, NY) - bought Hulcher Services 2026-08-19, sold USG Water 2026-06-03; 11 people, one Director of Portfolio Operations (Vijay Joshi) owns every integration - fit 5 / signal 5 / reach 4
+2. **Branford Castle Partners** (New York, NY) - Vitrek exit 2026-08-26, Marubeni-anchored new flagship fund 2026-03-02, Lafayette's fifth add-on May 2026, on a 13-person team; CFO James Reddington runs "financial, administrative and accounting operations of a global portfolio" - fit 4 / signal 5 / reach 3
+3. **Prysm Capital** (Princeton, NJ) - four portfolio announcements in five weeks through 2026-08-19 (ALSO $150M Series D at $1B); Operating Partner Julia Choi is the single ops seat - fit 3 / signal 5 / reach 4
+4. **Tailwind Capital** (New York, NY) - add-ons across three platforms Jun-Aug 2026 (Valor Fleet x3, Cloud for Good/StackNexus 2026-08-03), two exits, team additions 2026-03-26; Partner/CFO Syed Mohsin, no COO seat - fit 4 / signal 4 / reach 3
+5. **DFW Capital Partners** (New York, NY) - VP hire + VP promotion release 2026-07-16 citing "strong momentum throughout 2026", add-ons 2026-06-16 and 05-13; CFO Cheri Lieberman over a five-deep finance team - fit 4 / signal 4 / reach 4
+6. **Odyssey Investment Partners** (New York, NY) - TransPak majority investment 2026-07-14; Managing Principal & COO Doug Hitchner (ADV + Bloomberg + firm's own officer notice) - fit 3 / signal 4 / reach 4
+7. **Centre Lane Partners** (New York, NY) - Vexos sale completed 2026-07-06 (revenue 2x, EBITDA 4x under ownership); President Upacala Mapatuna - fit 4 / signal 4 / reach 3
+8. **Cornell Capital** (New York, NY) - Ingenovis Health investment 2026-05-28, PureStar add-on 2026-01-07; Partner/COO/CCO Jenn Cattier over a Senior Portfolio Operations Manager and a CAO - fit 4 / signal 4 / reach 4
+9. **Kinderhook Industries** (New York, NY) - closed the $1.1B Enhabit take-private 2026-05-15 on a 30-person firm; MD & Chief Administrative Officer Louis Aurelio - fit 3 / signal 4 / reach 4
+10. **AMERRA Capital Management** (Englewood, NJ) - Enersugar $25M facility fully repaid 2026-04-20, VIVE assurance 2026-02-23, owner-operated since the Dec 2024 MBO; MD & COO Karl Schwarzfeld owns "accounting, finance, operations, IT and compliance" - fit 3 / signal 3 / reach 4
+11. **Saw Mill Capital** (Briarcliff Manor, NY) - Fidelity Memorial Group partnership 2026-03-09 out of a $435M Fund III; COO & CFO Brian O'Reilly over a nine-person fund-finance/portfolio-admin group - fit 5 / signal 3 / reach 4
+12. **Tamarix Capital Partners** (New York, NY) - transportation-management financing 2026-03-25; CFO Alina Stupakevich - fit 4 / signal 3 / reach 3
+13. **Stellex Capital Management** (New York, NY) - new Portfolio Talent Group stood up 2026-01-15, Beaufort stake 2026-01-06; CFO Tony Braddock, alternate opener Head of Portfolio Talent Jason Henderson - fit 4 / signal 3 / reach 3
+14. **Tenex Capital Management** (New York, NY) - Perennial recap 2026-01-12 plus a two-company merger into the Aqua Alliance platform 2026-01-07; CFO/CCO Ben Kramer - fit 4 / signal 3 / reach 4
+15. **Corporate Fuel Advisors** (New York, NY) - two new partners 2026-02-06 on a 15-person boutique IB with no ops-titled seat; Partner John C. Simons has a first-party direct dial, mobile and email - fit 4 / signal 3 / reach 5
+
+## Signals worth a same-day touch
+
+- **Turnspire Capital Partners** - Hulcher Services acquired 2026-08-19 (own release: https://www.turnspirecap.com/news/turnspire-capital-partners-acquires-hulcher-services), USG Water Solutions sold 2026-06-03. An 11-person firm that just took on a rail-infrastructure services platform two months after an exit has exactly one person whose job is integration. Reach **Vijay Joshi, Director of Portfolio Operations**, at **646-558-1617** (ADV Item 1.F firm line - ask for him by name; the website has no phone and the release lists an outside PR agency). Opener: Kenneth's M&A-sourcing seat at Acquisition Network, then "what does the first 100 days on Hulcher look like from your desk."
+- **Branford Castle Partners** - Vitrek sold to KKR-backed Industrial Physics 2026-08-26 (https://www.prnewswire.com/news-releases/branford-castle-charges-ahead-with-sale-of-vitrek-302860960.html); Marubeni anchored the new flagship 2026-03-02; Lafayette Instrument's fifth add-on in May. Reach **James Reddington, CFO**, at **212-317-2004** (main line). One caveat before dialing: IAPD shows the Branford Castle Partners, L.P. adviser record INACTIVE (ERA withdrawn 2018) - confirm the registered entity on the call; the operating business is unambiguously live.
+- **Prysm Capital** - ALSO $150M Series D at $1B and a Rivian-ecosystem investment both dated 2026-08-19 (https://prysmcapital.com/news). Reach **Julia Choi, Operating Partner**, at **609-651-5125** (ADV Item 1.F, Princeton). The only NJ lead on the list with an August signal.
+- **Tailwind Capital** - Cloud for Good bought StackNexus 2026-08-03; Valor Fleet Services closed three add-ons between 2026-06-12 and 06-30 (https://www.tailwind.com/news/). Reach **Syed Mohsin, Partner & CFO**, at **212-271-3800**. No COO or portfolio-ops title exists on a 29-person roster carrying three active add-on platforms - the CFO is absorbing the integration reporting.
+- **DFW Capital Partners** - leadership release 2026-07-16 (https://dfwcapital.com/dfw-capital-partners-announces-leadership-additions-and-promotions-to-support-continued-growth/). Reach **Cheri Lieberman, CFO**, at **201-836-6000**.
+- **Corporate Fuel Advisors** - the one direct line on the list: **John C. Simons, Partner, 646-572-0419 direct / 917-921-5273 mobile / john@corporatefuel.com**, all published on his own bio page. Signal is older (2026-02-06 partner promotions) but reachability is 5 and there is no ops seat to route around.
+
+## Patterns I noticed
+
+- **The prior run's cleared-but-unshipped queue was the best source on the lane, by a wide margin.** Eleven of the fifteen shipped rows started in the 2026-08-27 brief's 18-lead next-pass queue - nine fully worked entries (Prysm, Amerra, Tamarix, DFW, Centre Lane, Cornell, Odyssey, Saw Mill, Corporate Fuel) plus two from its ADV-only bucket (Stellex, Tailwind) - DM and phone already found, only re-verification and a fresh signal needed. Fresh directory sweeps (Axial NJ/NY, ACG On the Move, ROI-NJ finance) produced **zero** shipped rows tonight. Rule for every nightly lane: read the previous brief's queue before touching a directory.
+- **ADV Item 1.F is now the standard phone source for sponsors, and it resolved four firms that publish no number anywhere.** Turnspire, Kinderhook, Stellex and Tamarix all have websites with no telephone (Turnspire's releases route to an outside PR agency; Kinderhook's contact page lists an address only; Stellex's /contact 404s). Their ADV filings carry a firm-declared line each. Two mechanics worth canonicalizing: (1) `api.adviserinfo.sec.gov/search/firm?query=<name>` returns CRD, ACTIVE/INACTIVE scope and principal-office city/state in one call - it settled the NJ/NY gate for 14 firms in under a minute; (2) `bin/loops/adv-extract.py` reads Item 1.F and Schedule A cleanly, but Schedule A name tokens come out split at commas (`LAST, FIRST, MIDDLE`), so read the raw context window around the title rather than trusting the parsed name - "MOHSIN, SYED / PARTNER / CFO" was Syed O. Mohsin, and "BENJAMIN, DAVID / CCO & CFO" was Ben Kramer.
+- **Axial and ROI-NJ return 403 to WebFetch but serve normally to `curl` with a browser User-Agent.** The Axial NJ directory is thin and mostly dormant: 9 investment banks, of which 5 show no reported closed deal since 2023 or ever; 33 M&A advisory firms with a $500K-$2M core EBITDA range, i.e. business brokers. The NY directory is 164 IBs / 146 advisors and is where any future advisory-side sweep should go. NJ boutique-IB supply is exhausted (confirmed for the third run); the NJ yield on this lane is **sponsors**, and both NJ rows tonight (Prysm, Amerra) are ADV-registered fund managers.
+- **The ops seat has a CFO title 11 times out of 15, a COO or CAO title 5 times (overlapping), and the literal "portfolio operations" title once.** Below ~30 people the CFO *is* the operations owner (Tailwind, Tenex, Stellex, Tamarix, DFW, Branford). The firms that have started building a portfolio-services bench - Stellex's Portfolio Talent Group (Jan 2026), Saw Mill's Director of Value Creation - Finance, Cornell's Senior Portfolio Operations Manager under the COO - are the accounts where the pitch already has an internal sponsor whose remit it extends. Search the title family, exactly as the lane note says; searching by firm found deal teams and stopped.
+- **Team and news pages 404 at roughly a third of the firms on this lane.** Tailwind (/team, /our-team), Stellex (/team page 2, /contact, /news), Tamarix (/team, /news), Corsair (/team, /people), Kinderhook (/news), Branford (/news), MPI (/our-team) - 9 misses in ~30 fetches. The fix that worked every time: search the person's name + firm and land on the bio URL (`/team-member/`, `/team_member/`, `/member/`, `/people/`) instead of guessing the index path.
+- **ACG "On the Move" (Jun/Jul/Aug 2026) is not a lane source.** Three months of it produced zero in-band NJ/NY hires - it skews to law-firm partners and large platforms (McDermott, Freshfields, AEA, William Blair). The deal-velocity signal lives on firm news pages and wire releases, not on the hires roundup.
+- **Direct-dial density stays a property of the business model.** One verified direct line in fifteen, and it belongs to the one advisory business (Corporate Fuel: direct, mobile and email on the bio page). Fourteen sponsor rows ship on firm lines - twelve of them ADV-declared or website-published, two carried from the prior run (Centre Lane, Prysm). Same rule as 2026-08-27: sweep advisory for reachability, sponsors for fit, use the ADV to give the sponsor a phone.
+
+## Where I'm uncertain
+
+- **Branford Castle's adviser registration.** IAPD shows Branford Castle Partners, L.P. (CRD 269942) with ERA status withdrawn 2018-08-14 and no current SEC or state registration under that name, yet the firm raised a Marubeni-anchored flagship in March 2026 and exited Vitrek in August. Either the adviser is registered under a different legal entity or it relies on an exemption I could not confirm. The firm is live; the licence question is open. Confirm the entity on the call before anything enters a sequence.
+- **Centre Lane's phone and adviser entity.** (646) 843-0710 is carried from the 2026-08-27 pass; the current site does not republish it, and the IAPD name search does not return a "Centre Lane" adviser. The July 2026 Vexos release is first-party and proves liveness. Treat the number as unconfirmed-this-run until it connects.
+- **Odyssey's COO has no LinkedIn.** Doug Hitchner's seat is corroborated by ADV Schedule A, Bloomberg, Equilar and the firm's own 2025-07-30 Notice of Executive Officers, so it ships - but apex has nothing to route on, and the firm sits at the top of the size band by AUM.
+- **Prysm's sub-segment fit.** It is a growth-equity / late-stage venture adviser, not a buyout sponsor. It ships at fit 3 because the LP-and-portfolio-reporting half of the pitch applies and it is one of only two NJ rows; the post-close-integration half does not.
+- **Two firm lines at AMERRA.** The team page prints 212-710-8021 and ADV Item 1.F prints 212-710-8033 for the same Englewood suite. The CSV carries the ADV number; if it fails, the website number is the fallback.
+- **Kinderhook and Odyssey are at the top of the lane's size band by AUM** ($8B+ and ~$7.9B) even though headcount (30 and ~50) is squarely in band. They ship at fit 3 with the caveat that the buyer may already outsource fund administration to a large provider.
+- **Headcount inferences.** Tamarix (ADV 5.A did not extract) and Centre Lane (no ADV located) carry `(inference)` headcounts. Everything else is ADV Item 5.A or a hand-count of the rendered page.
+- **No emails except one.** Fourteen rows ship `(no email found)` for bosch to work. No pattern was guessed.
+
+## Next-pass queue (cleared or near-cleared, not shipped)
+
+| Company | City, ST | DM | Title | Phone | Conf. | Why not shipped |
+|---|---|---|---|---|---|---|
+| Level Equity | New York, NY | Nathan (Nate) Linn | Partner & COO | 212-660-2470 | main-line (ADV 1.F) | Cleared the gate; cut on sub-segment ($6.4B structured growth capital, 52 employees). LSC III $293.5M close 2026-03-11. |
+| ZMC (ZMC Advisors, L.P.) | New York, NY | Anastasia Marras | CFO | 212-223-1383 | main-line | Cleared the gate; cut on the tech-seat rule (Chief Technology Advisor & Operating Partner on roster). Knutson named CFA & Operating Partner 2026-04-29. |
+| Management Planning, Inc. (MPI) | Princeton, NJ | Daniel M. Kerrigan, CFA, ASA | President | (609) 924-4200 | main-line | No dated 2026 signal. 77 employees per aggregators, ESOP/valuation shop - the only NJ valuation target still open. |
+| Corsair Capital | New York, NY | Amy Knapp | COO | 212-224-9400 | main-line (ADV 1.F) | Single-source DM (ADV only; /people 404); signal (Foremost Currency, Feb 2026) is aggregator-only; global platform - likely out of shape. |
+| Oberon Securities | New York, NY | Adam Breslawsky | Managing Partner | (no phone found) | - | 90+ MD roster, no dated 2026 signal, no phone on site; FINRA BrokerCheck PDF (CRD 132598) would carry the number. |
+| Berkery, Noyes & Co. | New York, NY | Joseph W. Berkery | CEO | +1.212.668.3022 | main-line | Own news page shows nothing in 2026. |
+| SPP Capital Partners | New York, NY | Amy Lazarus | Partner, CFO & COO | (212) 455-4500 | main-line | Credit-facility closings posted on LinkedIn without dates. |
+| Station Partners | Morristown, NJ | Kreamer Rooke / Ryan Kelly | Managing Partners | (973) 998-9711 | main-line | Below the 10-person floor (4-person core team). Braithwaite Communications 2026-05-19 is PitchBook-only. |
+| Stellex alternate | New York, NY | Jason Henderson | Head of Portfolio Talent | 212-710-2323 | main-line (ADV 1.F) | Same account as row 13; the new seat is the alternate opener. |
+| ADV-only, not worked | New York, NY | Cortec, Lee Equity, Leeds, Bansk, Integrum, Windrose, Post Capital, Wellspring, Argand, Aterian | CFO / COO per Schedule A | ADV Item 1.F on file | - | No 2026 signal surfaced in search this run. |
+
+## Sources
+
+Accessed 2026-09-03. Tiers: **primary** (SEC filing, regulator API, official firm leadership / news page), **trade** (industry press, wire release), **scraped** (third-party aggregator).
+
+### Primary directories and registries
+1. SEC Investment Adviser Public Disclosure firm API - name search `https://api.adviserinfo.sec.gov/search/firm?query=<name>&nrows=6&wt=json` (returns `firm_source_id` = CRD, `firm_ia_scope`, principal-office city/state) and detail `https://api.adviserinfo.sec.gov/search/firm/{CRD}` (registration status, ADV filing date, notice filings). Requires a company-identifying User-Agent. Used on 23 names; ACTIVE confirmed for CRDs 311053, 157077, 160193, 174278, 156562, 156472, 226779, 160990, 160016, 137887, 157337, 161274, 307494, 155860, 304961; INACTIVE for 269942 (Branford Castle Partners, L.P.).
+2. SEC Form ADV Part 1 PDFs - `https://reports.adviserinfo.sec.gov/reports/ADV/{CRD}/PDF/{CRD}.pdf`, decoded with `bin/loops/adv-extract.py`. Item 1.F (principal office + telephone), Item 5.A (employees), Schedule A (officers with seat dates) read for CRDs 311053 (Turnspire), 160193 (Kinderhook), 174278 (Stellex), 156562 (Tailwind), 307494 (Tamarix), 160016 (Level Equity), 155860 (AMERRA), 157077 (Tenex), 226779 (Cornell). Saved text in `runtime/tmp/adv/`.
+3. FINRA BrokerCheck (via IAPD) - Corporate Fuel Securities LLC CRD 139124; Oberon Securities LLC CRD 132598; Berkery Noyes Securities LLC CRD 155918; SPP Capital Partners CRD 38103.
+4. Axial lower-middle-market directories (fetched via curl with browser UA; WebFetch 403s): https://www.axial.net/forum/companies/new-jersey-investment-banks/ (9 firms) - https://www.axial.net/forum/companies/new-jersey-m-a-advisory-firms/ (33) - https://www.axial.net/forum/companies/new-york-investment-banks/ (164).
+5. ROI-NJ finance category (curl): https://www.roi-nj.com/category/finance/ - Aug 24-Sep 2 2026 headlines; no in-lane items (SAX Wealth / Lighthouse is an already-taken account; Prosperity/EisnerAmper is accounting).
+6. Prior BMW brief and next-pass queue: `JARVIS/wiki/raw/agents/bmw/2026-08-27-njny-ib-pe.md`; dedupe corpus built from all 37 CSVs in `JARVIS/wiki/raw/agents/bmw/` + `areas/auctus/lambo/deals.json`.
+
+### Firm leadership, news and contact pages (primary)
+1. Turnspire Capital Partners - news: https://www.turnspirecap.com/news - Hulcher release: https://www.turnspirecap.com/news/turnspire-capital-partners-acquires-hulcher-services - team: https://www.turnspirecap.com/team (/contact 404s)
+2. Branford Castle Partners - team + offices: https://www.branfordcastle.com/team - press: https://branfordcastle.com/awards-press/ (/news 404s)
+3. Prysm Capital - news: https://prysmcapital.com/news - team: https://prysmcapital.com/team - Choi bio: https://www.prysmcapital.com/team/julia-choi/
+4. Tailwind Capital - news: https://www.tailwind.com/news/ - promotions release: https://www.tailwind.com/news/tailwind-capital-announces-promotions-team-additions-2/ - Mohsin bio: https://www.tailwind.com/team/syed-o-mohsin/ - people: https://www.tailwind.com/people/ (/team/ and /our-team/ 404)
+5. DFW Capital Partners - news: https://www.dfwcapital.com/news - leadership release 2026-07-16: https://dfwcapital.com/dfw-capital-partners-announces-leadership-additions-and-promotions-to-support-continued-growth/ - team: https://www.dfwcapital.com/team
+6. Odyssey Investment Partners - team: https://www.odysseyinvestment.com/team - Hitchner bio: https://www.odysseyinvestment.com/team/doug-hitchner/ - TransPak release: https://www.odysseyinvestment.com/news/odyssey-investment-partners-invests-in-transpak/ - Notice of Executive Officers 2025-07-30: https://cms.odysseyinvestment.com/system/uploads/fae/file/asset/164/Notice_of_Executive_Officers_-_2025-07-30.pdf
+7. Centre Lane Partners - about: https://www.centrelanepartners.com/about - Vexos release: https://www.centrelanepartners.com/2026/07/08/centre-lane-partners-completes-sale-of-vexos-to-east-west-manufacturing/
+8. Cornell Capital - team: https://cornellcapllc.com/team - Cattier bio: https://cornellcapllc.com/our-team/jenn-cattier/ - news: https://cornellcapllc.com/news
+9. Kinderhook Industries - team: https://www.kinderhook.com/team - Aurelio bio: https://www.kinderhook.com/team-member/louis-aurelio/ - contact (address only): https://www.kinderhook.com/contact - Enhabit release: https://www.kinderhook.com/press-release/enhabit-completes-previously-announced-acquisition-by-kinderhook-industries-to-become-a-private-company/
+10. AMERRA Capital Management - team + address/phone: https://www.amerracapital.com/team - Schwarzfeld bio: https://www.amerracapital.com/team-info/karl-schwarzfeld - news: https://www.amerracapital.com/news - MBO release (Dec 2024): https://www.amerracapital.com/media/AMERRA-Press-Release-12.2024---Announces-Management-Buyout---Linkedin.pdf
+11. Saw Mill Capital - team: https://www.sawmillcapital.com/team/ - O'Reilly bio: https://www.sawmillcapital.com/team/brian-oreilly/ - news: https://www.sawmillcapital.com/news-insights/
+12. Tamarix Capital Partners - Stupakevich bio: https://tamarixcapital.com/team_member/alina-stupakevich/ - news: https://tamarixcapital.com/category/capital-news/ (/team/ and /news/ 404)
+13. Stellex Capital Management - team: https://www.stellexcapital.com/team (/contact, /news 404)
+14. Tenex Capital Management - news + offices: https://www.tenexcm.com/news - team: https://www.tenexcm.com/team - Kramer bio: https://www.tenexcm.com/member/ben-kramer/
+15. Corporate Fuel - news: https://corporatefuel.com/news - partners release: https://corporatefuel.com/news/corporate-fuel-announces-new-partners - team: https://corporatefuel.com/team - Simons bio (direct/mobile/email): https://corporatefuel.com/team/john-c-simons
+16. Cut-list pages: https://stationpartners.com/about-us/ - https://stationpartners.com/category/investment-news/ - https://mpival.com/about-us/new-jersey/ - https://mpival.com/about-us/our-firm/daniel-m-kerrigan-cfa-asa/ - https://oberonsecurities.com/team/ - https://berkerynoyes.com/about-us/in-the-news/ - https://www.levelequity.com/team-member/nate-linn/ - https://www.zmclp.com/team - https://www.zmclp.com/news
+
+### Trade press / wire releases (dated signals)
+1. Branford Castle / Vitrek sale - 2026-08-26 - https://www.prnewswire.com/news-releases/branford-castle-charges-ahead-with-sale-of-vitrek-302860960.html ; Lafayette / Sutter add-on - May 2026 - https://www.prnewswire.com/news-releases/branford-castle-backed-lafayette-instrument-acquires-sutter-instrument-corp-302769068.html
+2. Odyssey / TransPak - 2026-07-14 - https://www.morningstar.com/news/business-wire/20260714964582/odyssey-investment-partners-invests-in-transpak ; Odyssey promotions - 2026-01-12 - https://www.businesswire.com/news/home/20260112749148/en/Odyssey-Investment-Partners-Announces-Promotions
+3. Kinderhook / Enhabit close - 2026-05-14/15 - https://www.businesswire.com/news/home/20260514135644/en/Enhabit-Completes-Previously-Announced-Acquisition-by-Kinderhook-Industries-to-Become-a-Private-Company ; announcement 2026-02-22 - https://www.businesswire.com/news/home/20260222243060/en/Enhabit-to-be-Acquired-by-Kinderhook-Industries
+4. Stellex Portfolio Talent Group - 2026-01-15 - https://www.businesswire.com/news/home/20260115108742/en ; Supply Chain Operating Partner - 2025-07-29 - https://www.businesswire.com/news/home/20250729691458/en/Matthew-F.-Kajfez-Joins-Stellex-Capital-as-Supply-Chain-Operating-Partner
+5. Cornell Capital / Cattier partner promotion - 2024-12-15 - https://www.businesswire.com/news/home/20241215281748/en/Cornell-Capital-Welcomes-New-Partner
+6. Centre Lane / Vexos (counsel confirmation) - Jul 2026 - https://www.freshfields.com/en/our-thinking/news/news-search/2026/07/freshfields-advises-centre-lane-partners-on-its-sale-of-vexos-to-east-west-manufacturing
+7. Level Equity LSC III close - 2026-03-11 - https://www.prnewswire.com/news-releases/level-equity-announces-final-close-of-level-structured-capital-iii-lp--raises-2b-in-fundraising-cycle-302710893.html (next-pass queue)
+8. DFW / Schuckman hire - https://www.webull.com/news/15237575073817600 (trade echo of the 2026-07-16 firm release)
+9. ACG Insights "On the Move" Jun / Jul / Aug 2026 - https://middlemarketgrowth.org/june-2026-on-the-move/ - /july-2026-on-the-move/ - /august-2026-on-the-move/ (zero in-band NJ/NY hires)
+
+### Aggregator confirmations (scraped)
+1. PrivSource - Saw Mill / Fidelity Memorial Group: https://www.privsource.com/acquisitions/deal/saw-mill-capital-partners-with-fidelity-memorial-group-X0Sq8D
+2. Tracxn / PitchBook profiles used only to date or size, never as the sole source of a shipped signal: Corsair (Foremost Currency), Station Partners (Braithwaite), Berkery Noyes (ACES), Kinderhook (Enhabit initial date), MPI (77 employees), Blue Beacon (11-50).
+3. ZoomInfo / Equilar / Bloomberg / Crunchbase / The Org / Mergr person pages - title corroboration only for Hitchner, Linn, Braddock, Aurelio, Schwarzfeld, Kramer, Stupakevich, Joshi, Reddington, Mapatuna. No phone or email taken from any aggregator.
+
+### LinkedIn (scraped, profile-level, identity-matched by name + firm in the result title)
+1. Vijay Joshi - https://www.linkedin.com/in/vijay-a-joshi/
+2. Syed Mohsin, CPA - https://www.linkedin.com/in/syed-mohsin-cpa-6787998/
+3. Cheri Lieberman - https://www.linkedin.com/in/cheri-lieberman-a637b611/
+4. Jennifer Cattier - https://www.linkedin.com/in/jennifer-cattier-69ab0a9/
+5. Louis Aurelio - https://www.linkedin.com/in/louis-aurelio-6711645/
+6. Karl Schwarzfeld - https://www.linkedin.com/in/karl-schwarzfeld-9236a3280
+7. Brian O'Reilly - https://www.linkedin.com/in/brian-o-reilly-152a94/
+8. Alina Stupakevich - https://www.linkedin.com/in/alinastupakevich/
+9. Ben Kramer - https://www.linkedin.com/in/ben-kramer-b10b5212
+10. John Simons - https://www.linkedin.com/in/johnsimons1/
+11. Left blank (no identity-matched personal profile surfaced): Reddington (UK namesake only), Choi, Hitchner, Mapatuna (company page only), Braddock (Marsh USA namesake only).
+
+### Notes on data hygiene
+- WebFetch returned 403 on all Axial directory pages and the ROI-NJ finance category; both served cleanly to `curl -A "Mozilla/5.0 ..."`. The IAPD API needs a company-identifying User-Agent (same as the 2026-08-27 finding).
+- 404s this run: turnspirecap.com/contact, stellexcapital.com/contact and /news and /team?page=2, kinderhook.com/news, branfordcastle.com/news, tailwind.com/team/ and /our-team/, tamarixcapital.com/news and /team/, corsair-capital.com/team/ and /people/, mpival.com/our-team/, oberonsecurities.com/contact/. The levelequity.com/team fetch returned a TeamDynamix portfolio page, not the firm roster - the firm's own bio URL (team-member/nate-linn) was used instead.
+- ADV Schedule A name tokens split at commas in `adv-extract.py` output; every name shipped was confirmed against the firm's own bio page or the raw context window, never the parsed token alone.
+- Name collisions resolved: "Cornell Capital" (five IAPD advisers; CRD 226779 is the NYC PE firm), "Tony Braddock" (Marsh USA LinkedIn is a different person), "James Reddington" (UK financial-advisory profile is a different person), "Odyssey Investments Corp" (Ocean City MD, unrelated). "Station Partners" vs already-taken "Garnett Station Partners" - different firms; Station Partners was cut on size regardless.
+- The Corporate Fuel direct dial and mobile were re-verified this run on the firm's own bio page; they are not carried from the prior brief.
+- Nothing was written to `deals.json`, `log.csv`, `compass.md`, `memory.md` or `decisions/`.

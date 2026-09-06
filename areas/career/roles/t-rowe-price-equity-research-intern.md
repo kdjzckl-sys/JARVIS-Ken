@@ -89,7 +89,7 @@ research bullets and the Point72 case study rather than the founder material.
 
 ### Resume bullets — use as-is
 
-- **Equity Research Analyst & Portfolio Manager, Hall Street Fund** (student-managed investment
+- **Co-Vice President, Hall Street Fund** (student-managed investment
   fund) — produce **healthcare-sector equity research** and pitch investment ideas to the
   investment committee; **authored the thesis behind a 200-share allocation to Merck & Co.**
   Develop sector views from company filings, sell-side estimates and macro data, and defend them
@@ -121,7 +121,7 @@ research bullets and the Point72 case study rather than the founder material.
 > which has taught me more about compression than any class has.
 >
 > On the mechanics: I built a three-statement model, DCF and comps set on Li Auto in a
-> four-person Point72 case study, and at Acquisition Network I screened over 150 lower
+> four-person Point72 case study, and at Acquisition Network I screened over 300 lower
 > middle-market companies through CIMs, P&Ls and full financial statements — reading real
 > statements for earnings durability and customer concentration rather than for a homework
 > answer.

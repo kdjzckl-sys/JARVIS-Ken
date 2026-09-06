@@ -1,0 +1,29 @@
+{
+  "brand": "altego",
+  "template": "points",
+  "hook": "Most people never find their matched peers",
+  "cards": [
+    {
+      "text": "Not because they don't network. Because proximity isn't compatibility. You need people matched by archetype, growth trajectory, and mission.",
+      "imagePrompt": "dark cinematic wide shot of a city street at night, figures passing as silhouettes without eye contact, minimal"
+    },
+    {
+      "text": "Brotherhood runs AI matchmaking on your primary, secondary, and shadow archetypes — then scores compatibility on friction, growth alignment, and mission.",
+      "imagePrompt": "dark abstract network of nodes and connecting lines in electric violet on deep black, minimal geometric composition"
+    },
+    {
+      "text": "Inner Circle. Council. Feed. Not a group chat — a social-intelligence layer built around your actual development path.",
+      "sub": "Social accountability with a score.",
+      "imagePrompt": "dark cinematic low-angle shot of three human silhouettes against a violet-lit skyline, no faces visible, atmospheric fog"
+    }
+  ],
+  "outro": "Save this · share it. Waitlist in bio.",
+  "secondsPerCard": 3,
+  "caption": "Most people never find their matched peers.\nNetworking by proximity is random. Brotherhood matches by archetype, trajectory, and mission — then scores the relationship for real growth friction.\n→ Waitlist in bio.",
+  "hashtags": [
+    "#altego",
+    "#identityintelligence",
+    "#egodevelopment",
+    "#knowyourself"
+  ]
+}

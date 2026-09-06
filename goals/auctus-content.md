@@ -452,3 +452,37 @@ Rendered queue entries (all status: rendered, first-attempt success on all 5, no
 Industries mix: FBO/general aviation, portable sanitation, medical courier/lab logistics, outdoor advertising, pet grooming — all fresh verticals, no repeats across the full 08-04 through 09-01 history (cross-checked against every prior queue-entry slug). Format: all 5 stat (agent-session safe, per les-00002). All 5 hooks use the second-person mechanism-claim pattern (HARD CONSTRAINT #1 fallback) — zero fabricated dollar/hour figures, none had a citable `stat.source`. Each carries a unique CTA keyword present in both outro and caption (HARD CONSTRAINT #2 / les-00009, all distinct from every keyword used in prior batches), an itemized deliverable list in the outro (les-00008), and les-00010's event-time-vs-batch-time reframe in the caption's second line. Every stat card carries an `imagePrompt` (HARD CONSTRAINT #3); reel A's Pollinations call failed and fell back to gradient (accepted outcome per 08-30 precedent, not a constraint violation) — B-E succeeded or failed silently within enqueue with no separate error surfaced. Hook lengths checked by hand: all ≤9 words; stat value+label combined ≤12 words (HARD CONSTRAINT #4, budget ≤13/≤9-per-card). Toolchain prerequisites applied before every render: `REMOTION_CHROME_EXECUTABLE_PATH` set, port 3002 cleared before each of the 5 (per les-00001). Deleted the tmp-spec files after successful enqueue.
 
 Checklist re-verified against this batch, no changes needed — all 6 boxes already checked and this run's 5 reels comply with every one of them.
+
+## 2026-09-05
+
+Gate at start of run: `content-drop[auctus]: 0 reels (<= 1d) / min 5 [SHORT]` — FAIL, window rolled, nothing queued today yet.
+
+Gate result (verified 2026-09-05): `content-drop[auctus]: 5 reels (<= 1d) / min 5 [OK]`
+
+Rendered queue entries (all status: rendered):
+- `auctus-your-grain-weighed-in-the-settlement-e1773b` — Grain elevator/commodity co-op, scale-ticket-to-settlement reconciliation (//grainscale) — first attempt hit a mid-render `render_failed` (Chrome target crash after 316/441 frames, host had a stale port-3002 listener before this run started); retried clean, succeeded
+- `auctus-your-driver-closed-the-trip-billing-40da4e` — Limousine/black car service, trip-log-to-invoice reconciliation (//tripclose) — first-attempt success
+- `auctus-your-uptime-slipped-the-credit-didn-70838f` — Data center colocation, SLA-breach-to-credit reconciliation (//slagap) — first-attempt success
+- `auctus-your-diver-logged-the-inspection-invoicing-6d6650` — Commercial diving/underwater inspection, dive-log-to-invoice reconciliation (//divelog) — first-attempt success
+- `auctus-your-client-posted-bail-the-premium-9f31e4` — Bail bonds agency, bond-posting-to-premium-collection reconciliation (//bondgap) — first attempt hit `Page crashed!` at 16/441 frames (RAM was thin: ~2GB free of 16GB) with no stale port; retried clean, succeeded
+
+Industries mix: grain elevator/agribusiness, limousine/black car service, data center colocation, commercial diving, bail bonds — all fresh verticals, cross-checked against the full 08-04 through 09-04 queue-folder history (160+ prior entries) with no repeats. Format: all 5 stat (agent-session safe, per les-00002). All 5 hooks use the second-person mechanism-claim pattern (HARD CONSTRAINT #1 fallback) — zero fabricated dollar/hour figures, none had a citable `stat.source`. Each carries a unique CTA keyword present in both outro and caption (HARD CONSTRAINT #2 / les-00009, all distinct from every keyword used in prior batches — checked `//scale` was already taken by the 08-28 scrap-metal reel, so the grain reel used `//grainscale` instead), an itemized deliverable list in the outro (les-00008), and les-00010's event-time-vs-batch-time reframe in the caption's second line. Every stat card carries an `imagePrompt` (HARD CONSTRAINT #3; reel A's Pollinations call failed and fell back to gradient, accepted per 08-30 precedent). Hook lengths checked by hand: all ≤8 words (budget ≤9); stat value+label combined ≤11 words (budget ≤13) (HARD CONSTRAINT #4). Toolchain prerequisites applied before every render: `REMOTION_CHROME_EXECUTABLE_PATH` set, port 3002 checked/cleared before each render once a stale listener was found (per les-00001) — one render (reel E, second attempt) still hit a page-crash despite a clear port, consistent with thin host RAM rather than a stale-port cause; a clean third attempt succeeded. Deleted the tmp-spec files after successful enqueue.
+
+Checklist re-verified against this batch, no changes needed — all 6 boxes already checked and this run's 5 reels comply with every one of them.
+
+## 2026-09-04
+
+Gate at start of run: `content-drop[auctus]: 0 reels (<= 1d) / min 5 [SHORT]` — FAIL, window rolled, nothing queued 09-03 or 09-04 yet.
+
+Gate result (verified 2026-09-04): `content-drop[auctus]: 5 reels (<= 1d) / min 5 [OK]`
+
+Rendered queue entries (all status: rendered):
+- `auctus-your-fleet-wash-logged-billing-never-f28be2` — Commercial fleet car wash chain, wash-ticket-to-invoice reconciliation (//washlog) — first-attempt success
+- `auctus-your-loan-closed-the-ledger-didn-6b526a` — Pawn/check-cashing shop chain, loan-payoff-to-drawer reconciliation (//loanclose) — first attempt hit `TimeoutError: Timed out after 25000ms while trying to connect to the browser` (RAM was thin: 711MB free of 15.8GB after the first render); cleared port 3002 and retried once, succeeded
+- `auctus-your-crane-logged-hours-invoice-missed-039248` — Crane & rigging rental company, lift-log-to-invoice reconciliation (//liftlog) — first-attempt success
+- `auctus-your-crew-flagged-the-job-billing-b482fb` — Traffic control/flagging service (construction sites), job-site-to-invoice reconciliation (//flagclose) — first-attempt success
+- `auctus-your-inspection-passed-the-invoice-waited-5c8694` — Chimney & duct cleaning service chain, inspection-to-invoice reconciliation (//sootgap) — first-attempt success
+
+Industries mix: commercial fleet car wash, pawn/check-cashing, crane & rigging rental, highway traffic control, chimney/duct cleaning — all fresh verticals, cross-checked against the full 08-04 through 09-02 queue-folder history (155+ prior entries) with no repeats. Format: all 5 stat (agent-session safe, per les-00002). All 5 hooks use the second-person mechanism-claim pattern (HARD CONSTRAINT #1 fallback) — zero fabricated dollar/hour figures, none had a citable `stat.source`. Each carries a unique CTA keyword present in both outro and caption (HARD CONSTRAINT #2 / les-00009, all distinct from every keyword used in prior batches), an itemized deliverable list in the outro (les-00008), and les-00010's event-time-vs-batch-time reframe in the caption's second line. Every stat card carries an `imagePrompt` (HARD CONSTRAINT #3). Hook lengths checked by hand: all ≤7 words (budget ≤9); stat value+label combined ≤10 words (budget ≤13) (HARD CONSTRAINT #4). Toolchain prerequisites applied before every render: `REMOTION_CHROME_EXECUTABLE_PATH` set, port 3002 cleared before each of the 5 (per les-00001). Deleted the tmp-spec files after successful enqueue.
+
+Checklist re-verified against this batch, no changes needed — all 6 boxes already checked and this run's 5 reels comply with every one of them.

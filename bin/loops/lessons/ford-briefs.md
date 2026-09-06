@@ -1,6 +1,6 @@
 # Lessons
 
-<!-- reflect-artifact: 2026-09-02-event-feedback-survey-design-science.md|53693|20260902121241 -->
+<!-- reflect-artifact: 2026-09-05-cash-equities-desk-anatomy-and-screens.md|54541|20260905161228 -->
 ## Lessons (newest first)
 - [les-00003] helpful=0 harmful=0 seen=2026-09-02 [2026-09-02] Loop-briefs targeting an in-person NPS/satisfaction-style metric should check whether the metric's validity depends on a scale-relevant outcome the event doesn't have (e.g. firm revenue growth) before recommending it, rather than defaulting to the industry-standard question - evidenced by Pattern 7, where NPS is dropped not because it's "wrong" but because Keiningham et al.'s (2007, 21 firms/15,500+ interviews) validation is entirely tied to predicting revenue growth, which a 60-person student breakfast has none of, so a first-person behavioral item ("will you apply for the next one") is substituted instead.
 - [les-00002] helpful=0 harmful=0 seen=2026-09-02 [2026-09-02] Loop-briefs targeting an in-person event should identify the single missing integer that blocks the highest-leverage copy line (e.g. "N seats remain") as an explicit open item rather than letting the brief ship with placeholder/general framing - evidenced by ce-0026, where NHS no-show reminders using a specific stated cost hit 8.4% DNA vs 9.9% for the same message phrased generally (two RCTs, n20k), and the artifact flags that Kenneth's own seat-count integer is still missing from ce-0008.

@@ -1,0 +1,5074 @@
+{
+ "rules": [
+  {
+   "family": "vocabulary",
+   "id": "delve",
+   "kind": "regex",
+   "pattern": "\\bdelve\\b",
+   "source": "hwajongpark/slop-gate",
+   "hint": "Use 'look at', 'go into', or 'cover'."
+  },
+  {
+   "family": "vocabulary",
+   "id": "leverage",
+   "kind": "regex",
+   "pattern": "\\bleverage\\b",
+   "source": "hwajongpark/slop-gate",
+   "hint": "Use 'use' or 'take advantage of'."
+  },
+  {
+   "family": "vocabulary",
+   "id": "navigate-complexities",
+   "kind": "regex",
+   "pattern": "\\bnavigat(e|ing) the complexit(y|ies)\\b",
+   "source": "hwajongpark/slop-gate",
+   "hint": "Name the actual task: 'handle', 'work through'."
+  },
+  {
+   "family": "vocabulary",
+   "id": "fast-paced-world",
+   "kind": "regex",
+   "pattern": "\\bin today['’]?s (fast-paced|digital|modern|ever-changing) (world|age|landscape|era)\\b",
+   "source": "hwajongpark/slop-gate",
+   "hint": "Delete it. Start with the subject."
+  },
+  {
+   "family": "vocabulary",
+   "id": "comprehensive-guide",
+   "kind": "regex",
+   "pattern": "\\b(comprehensive|complete|ultimate|definitive) guide\\b",
+   "source": "hwajongpark/slop-gate",
+   "hint": "Drop it. A good guide proves itself."
+  },
+  {
+   "family": "vocabulary",
+   "id": "robust",
+   "kind": "regex",
+   "pattern": "\\brobust\\b",
+   "source": "hwajongpark/slop-gate",
+   "hint": "Name the specific strength."
+  },
+  {
+   "family": "vocabulary",
+   "id": "seamless",
+   "kind": "regex",
+   "pattern": "\\bseamless(ly)?\\b",
+   "source": "hwajongpark/slop-gate",
+   "hint": "Describe what actually works without friction."
+  },
+  {
+   "family": "vocabulary",
+   "id": "transformative",
+   "kind": "regex",
+   "pattern": "\\btransformative\\b",
+   "source": "hwajongpark/slop-gate",
+   "hint": "Show the change concretely."
+  },
+  {
+   "family": "vocabulary",
+   "id": "cutting-edge",
+   "kind": "regex",
+   "pattern": "\\bcutting[- ]edge\\b",
+   "source": "hwajongpark/slop-gate",
+   "hint": "Say what is actually new."
+  },
+  {
+   "family": "vocabulary",
+   "id": "elevate",
+   "kind": "regex",
+   "pattern": "\\belevate(s|d)?\\b",
+   "source": "hwajongpark/slop-gate",
+   "hint": "Describe the gain."
+  },
+  {
+   "family": "vocabulary",
+   "id": "empower",
+   "kind": "regex",
+   "pattern": "\\bempower(s|ed|ing)?\\b",
+   "source": "hwajongpark/slop-gate",
+   "hint": "Say what the reader can now do."
+  },
+  {
+   "family": "vocabulary",
+   "id": "unlock",
+   "kind": "regex",
+   "pattern": "\\bunlock(s|ed|ing)?\\b",
+   "source": "hwajongpark/slop-gate",
+   "hint": "Say what becomes available."
+  },
+  {
+   "family": "vocabulary",
+   "id": "harness",
+   "kind": "regex",
+   "pattern": "\\bharness(es|ed|ing)?\\b",
+   "source": "hwajongpark/slop-gate",
+   "hint": "Use 'use'."
+  },
+  {
+   "family": "vocabulary",
+   "id": "streamline",
+   "kind": "regex",
+   "pattern": "\\bstreamlin(e|es|ed|ing)\\b",
+   "source": "hwajongpark/slop-gate",
+   "hint": "Say what gets faster or simpler."
+  },
+  {
+   "family": "vocabulary",
+   "id": "proactive",
+   "kind": "regex",
+   "pattern": "\\bproactive(ly)?\\b",
+   "source": "hwajongpark/slop-gate",
+   "hint": "Say the specific action taken in advance."
+  },
+  {
+   "family": "vocabulary",
+   "id": "worth-noting",
+   "kind": "regex",
+   "pattern": "\\bit['’]?s (worth|important) (noting|to note)\\b",
+   "source": "hwajongpark/slop-gate",
+   "hint": "Delete it. Lead with the fact."
+  },
+  {
+   "family": "vocabulary",
+   "id": "feel-free",
+   "kind": "regex",
+   "pattern": "\\b(feel free to|don['’]?t hesitate to)\\b",
+   "source": "hwajongpark/slop-gate",
+   "hint": "State the action directly."
+  },
+  {
+   "family": "vocabulary",
+   "id": "end-of-the-day",
+   "kind": "regex",
+   "pattern": "\\bat the end of the day\\b",
+   "source": "hwajongpark/slop-gate",
+   "hint": "Cut it. State the point."
+  },
+  {
+   "family": "vocabulary",
+   "id": "in-conclusion",
+   "kind": "regex",
+   "pattern": "\\bin conclusion\\b",
+   "source": "hwajongpark/slop-gate",
+   "hint": "Cut it. State the conclusion."
+  },
+  {
+   "family": "vocabulary",
+   "id": "dive-in",
+   "kind": "regex",
+   "pattern": "\\blet['’]?s dive (in|into)\\b",
+   "source": "hwajongpark/slop-gate",
+   "hint": "Cut it. Start the section."
+  },
+  {
+   "family": "vocabulary",
+   "id": "tapestry",
+   "kind": "regex",
+   "pattern": "\\b(rich )?tapestry\\b",
+   "source": "hwajongpark/slop-gate",
+   "hint": "A classic AI tell. Be literal about what is there."
+  },
+  {
+   "family": "vocabulary",
+   "id": "testament",
+   "kind": "regex",
+   "pattern": "\\b(a )?testament to\\b",
+   "source": "hwajongpark/slop-gate",
+   "hint": "Say what it proves, plainly."
+  },
+  {
+   "family": "vocabulary",
+   "id": "in-the-realm",
+   "kind": "regex",
+   "pattern": "\\bin the realm of\\b",
+   "source": "hwajongpark/slop-gate",
+   "hint": "Use 'in', or name the field."
+  },
+  {
+   "family": "vocabulary",
+   "id": "realm",
+   "kind": "regex",
+   "pattern": "\\brealm\\b",
+   "source": "hwajongpark/slop-gate",
+   "hint": "Use 'area' or 'field'."
+  },
+  {
+   "family": "vocabulary",
+   "id": "when-it-comes-to",
+   "kind": "regex",
+   "pattern": "\\bwhen it comes to\\b",
+   "source": "hwajongpark/slop-gate",
+   "hint": "Often deletable. Name the subject."
+  },
+  {
+   "family": "vocabulary",
+   "id": "game-changer",
+   "kind": "regex",
+   "pattern": "\\bgame[- ]chang(er|ing)\\b",
+   "source": "hwajongpark/slop-gate",
+   "hint": "Say what specifically changes."
+  },
+  {
+   "family": "vocabulary",
+   "id": "top-notch",
+   "kind": "regex",
+   "pattern": "\\btop[- ]notch\\b",
+   "source": "hwajongpark/slop-gate",
+   "hint": "Say why it is good."
+  },
+  {
+   "family": "vocabulary",
+   "id": "bustling",
+   "kind": "regex",
+   "pattern": "\\bbustling\\b",
+   "source": "hwajongpark/slop-gate",
+   "hint": "A travel-AI tell. Be specific."
+  },
+  {
+   "family": "vocabulary",
+   "id": "nestled",
+   "kind": "regex",
+   "pattern": "\\bnestled\\b",
+   "source": "hwajongpark/slop-gate",
+   "hint": "A travel-AI tell. Say where, plainly."
+  },
+  {
+   "family": "vocabulary",
+   "id": "treasure-trove",
+   "kind": "regex",
+   "pattern": "\\btreasure trove\\b",
+   "source": "hwajongpark/slop-gate",
+   "hint": "Say what is actually there."
+  },
+  {
+   "family": "vocabulary",
+   "id": "embark",
+   "kind": "regex",
+   "pattern": "\\bembark(ing)? on\\b",
+   "source": "hwajongpark/slop-gate",
+   "hint": "Use 'start'."
+  },
+  {
+   "family": "vocabulary",
+   "id": "foster",
+   "kind": "regex",
+   "pattern": "\\bfoster(s|ed|ing)? a (sense|culture|environment|spirit)\\b",
+   "source": "hwajongpark/slop-gate",
+   "hint": "Say what is built."
+  },
+  {
+   "family": "vocabulary",
+   "id": "meticulous",
+   "kind": "regex",
+   "pattern": "\\bmeticulous(ly)?\\b",
+   "source": "hwajongpark/slop-gate",
+   "hint": "Show the care concretely."
+  },
+  {
+   "family": "vocabulary",
+   "id": "underscore",
+   "kind": "regex",
+   "pattern": "\\bunderscore(s|d)? the (importance|need|value|significance)\\b",
+   "source": "hwajongpark/slop-gate",
+   "hint": "Say why it matters, plainly."
+  },
+  {
+   "family": "vocabulary",
+   "id": "moreover",
+   "kind": "regex",
+   "pattern": "\\bmoreover\\b",
+   "source": "hwajongpark/slop-gate",
+   "hint": "Often deletable. Start a new sentence."
+  },
+  {
+   "family": "vocabulary",
+   "id": "furthermore",
+   "kind": "regex",
+   "pattern": "\\bfurthermore\\b",
+   "source": "hwajongpark/slop-gate",
+   "hint": "Often deletable. Start a new sentence."
+  },
+  {
+   "family": "vocabulary",
+   "id": "crucial",
+   "kind": "regex",
+   "pattern": "\\bcrucial\\b",
+   "source": "hwajongpark/slop-gate",
+   "hint": "Use 'important', or say why it matters."
+  },
+  {
+   "family": "vocabulary",
+   "id": "pivotal",
+   "kind": "regex",
+   "pattern": "\\bpivotal\\b",
+   "source": "hwajongpark/slop-gate",
+   "hint": "Say what it determines."
+  },
+  {
+   "family": "vocabulary",
+   "id": "vibrant",
+   "kind": "regex",
+   "pattern": "\\bvibrant\\b",
+   "source": "hwajongpark/slop-gate",
+   "hint": "Be specific about what you see."
+  },
+  {
+   "family": "intensifiers",
+   "id": "crucial",
+   "kind": "phrase",
+   "pattern": "crucial",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "intensifiers",
+   "id": "vital",
+   "kind": "phrase",
+   "pattern": "vital",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "intensifiers",
+   "id": "robust",
+   "kind": "phrase",
+   "pattern": "robust",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "intensifiers",
+   "id": "comprehensive",
+   "kind": "phrase",
+   "pattern": "comprehensive",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "intensifiers",
+   "id": "fundamental",
+   "kind": "phrase",
+   "pattern": "fundamental",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "intensifiers",
+   "id": "arguably",
+   "kind": "phrase",
+   "pattern": "arguably",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "intensifiers",
+   "id": "straightforward",
+   "kind": "phrase",
+   "pattern": "straightforward",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "intensifiers",
+   "id": "noteworthy",
+   "kind": "phrase",
+   "pattern": "noteworthy",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "intensifiers",
+   "id": "realm",
+   "kind": "phrase",
+   "pattern": "realm",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "intensifiers",
+   "id": "landscape",
+   "kind": "phrase",
+   "pattern": "landscape",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "intensifiers",
+   "id": "tapestry",
+   "kind": "phrase",
+   "pattern": "tapestry",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "intensifiers",
+   "id": "multifaceted",
+   "kind": "phrase",
+   "pattern": "multifaceted",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "intensifiers",
+   "id": "nuanced",
+   "kind": "phrase",
+   "pattern": "nuanced",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "intensifiers",
+   "id": "pivotal",
+   "kind": "phrase",
+   "pattern": "pivotal",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "intensifiers",
+   "id": "unprecedented",
+   "kind": "phrase",
+   "pattern": "unprecedented",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "intensifiers",
+   "id": "paradigm",
+   "kind": "phrase",
+   "pattern": "paradigm",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "intensifiers",
+   "id": "synergy",
+   "kind": "phrase",
+   "pattern": "synergy",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "intensifiers",
+   "id": "holistic",
+   "kind": "phrase",
+   "pattern": "holistic",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "intensifiers",
+   "id": "transformative",
+   "kind": "phrase",
+   "pattern": "transformative",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "intensifiers",
+   "id": "cutting-edge",
+   "kind": "phrase",
+   "pattern": "cutting-edge",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "intensifiers",
+   "id": "innovative",
+   "kind": "phrase",
+   "pattern": "innovative",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "intensifiers",
+   "id": "dynamic",
+   "kind": "phrase",
+   "pattern": "dynamic",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "intensifiers",
+   "id": "enduring",
+   "kind": "phrase",
+   "pattern": "enduring",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "intensifiers",
+   "id": "interplay",
+   "kind": "phrase",
+   "pattern": "interplay",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "intensifiers",
+   "id": "intricate",
+   "kind": "phrase",
+   "pattern": "intricate",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "intensifiers",
+   "id": "intricacies",
+   "kind": "phrase",
+   "pattern": "intricacies",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "intensifiers",
+   "id": "meticulous",
+   "kind": "phrase",
+   "pattern": "meticulous",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "intensifiers",
+   "id": "meticulously",
+   "kind": "phrase",
+   "pattern": "meticulously",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "intensifiers",
+   "id": "valuable",
+   "kind": "phrase",
+   "pattern": "valuable",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "intensifiers",
+   "id": "vibrant",
+   "kind": "phrase",
+   "pattern": "vibrant",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "intensifier_phrases",
+   "id": "align-with",
+   "kind": "phrase",
+   "pattern": "align with",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "intensifier_phrases",
+   "id": "testament-to",
+   "kind": "phrase",
+   "pattern": "testament to",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "verb_intensifiers",
+   "id": "leverage",
+   "kind": "phrase",
+   "pattern": "leverage",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "verb_intensifiers",
+   "id": "delve",
+   "kind": "phrase",
+   "pattern": "delve",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "verb_intensifiers",
+   "id": "navigate",
+   "kind": "phrase",
+   "pattern": "navigate",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "verb_intensifiers",
+   "id": "foster",
+   "kind": "phrase",
+   "pattern": "foster",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "verb_intensifiers",
+   "id": "underscore",
+   "kind": "phrase",
+   "pattern": "underscore",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "verb_intensifiers",
+   "id": "resonate",
+   "kind": "phrase",
+   "pattern": "resonate",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "verb_intensifiers",
+   "id": "embark",
+   "kind": "phrase",
+   "pattern": "embark",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "verb_intensifiers",
+   "id": "streamline",
+   "kind": "phrase",
+   "pattern": "streamline",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "verb_intensifiers",
+   "id": "spearhead",
+   "kind": "phrase",
+   "pattern": "spearhead",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "verb_intensifiers",
+   "id": "harness",
+   "kind": "phrase",
+   "pattern": "harness",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "verb_intensifiers",
+   "id": "bolster",
+   "kind": "phrase",
+   "pattern": "bolster",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "verb_intensifiers",
+   "id": "emphasize",
+   "kind": "phrase",
+   "pattern": "emphasize",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "verb_intensifiers",
+   "id": "enhance",
+   "kind": "phrase",
+   "pattern": "enhance",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "verb_intensifiers",
+   "id": "garner",
+   "kind": "phrase",
+   "pattern": "garner",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "elevated_register",
+   "id": "utilize",
+   "kind": "phrase",
+   "pattern": "utilize",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "elevated_register",
+   "id": "utilise",
+   "kind": "phrase",
+   "pattern": "utilise",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "elevated_register",
+   "id": "utilization",
+   "kind": "phrase",
+   "pattern": "utilization",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "elevated_register",
+   "id": "commence",
+   "kind": "phrase",
+   "pattern": "commence",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "elevated_register",
+   "id": "commencement",
+   "kind": "phrase",
+   "pattern": "commencement",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "elevated_register",
+   "id": "facilitate",
+   "kind": "phrase",
+   "pattern": "facilitate",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "elevated_register",
+   "id": "endeavor",
+   "kind": "phrase",
+   "pattern": "endeavor",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "elevated_register",
+   "id": "endeavour",
+   "kind": "phrase",
+   "pattern": "endeavour",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "elevated_register",
+   "id": "demonstrate",
+   "kind": "phrase",
+   "pattern": "demonstrate",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "elevated_register",
+   "id": "ascertain",
+   "kind": "phrase",
+   "pattern": "ascertain",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "elevated_register",
+   "id": "ameliorate",
+   "kind": "phrase",
+   "pattern": "ameliorate",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "elevated_register",
+   "id": "elucidate",
+   "kind": "phrase",
+   "pattern": "elucidate",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "elevated_register",
+   "id": "promulgate",
+   "kind": "phrase",
+   "pattern": "promulgate",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "elevated_register",
+   "id": "cognizant",
+   "kind": "phrase",
+   "pattern": "cognizant",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "elevated_register",
+   "id": "pertaining-to",
+   "kind": "phrase",
+   "pattern": "pertaining to",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "elevated_register",
+   "id": "in-regards-to",
+   "kind": "phrase",
+   "pattern": "in regards to",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "elevated_register",
+   "id": "with-regards-to",
+   "kind": "phrase",
+   "pattern": "with regards to",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "elevated_register",
+   "id": "in-the-context-of",
+   "kind": "phrase",
+   "pattern": "in the context of",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "elevated_register",
+   "id": "at-this-juncture",
+   "kind": "phrase",
+   "pattern": "at this juncture",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "elevated_register",
+   "id": "going-forward",
+   "kind": "phrase",
+   "pattern": "going forward",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "elevated_register",
+   "id": "moving-forward",
+   "kind": "phrase",
+   "pattern": "moving forward",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "elevated_register",
+   "id": "in-terms-of",
+   "kind": "phrase",
+   "pattern": "in terms of",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "elevated_register",
+   "id": "it-is-worth-noting",
+   "kind": "phrase",
+   "pattern": "it is worth noting",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "elevated_register",
+   "id": "it-should-be-noted",
+   "kind": "phrase",
+   "pattern": "it should be noted",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "elevated_register",
+   "id": "one-must-consider",
+   "kind": "phrase",
+   "pattern": "one must consider",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "elevated_register",
+   "id": "in-light-of",
+   "kind": "phrase",
+   "pattern": "in light of",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "elevated_register",
+   "id": "in-the-realm-of",
+   "kind": "phrase",
+   "pattern": "in the realm of",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "filler_adverbs",
+   "id": "importantly",
+   "kind": "phrase",
+   "pattern": "importantly",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "filler_adverbs",
+   "id": "essentially",
+   "kind": "phrase",
+   "pattern": "essentially",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "filler_adverbs",
+   "id": "fundamentally",
+   "kind": "phrase",
+   "pattern": "fundamentally",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "filler_adverbs",
+   "id": "ultimately",
+   "kind": "phrase",
+   "pattern": "ultimately",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "filler_adverbs",
+   "id": "inherently",
+   "kind": "phrase",
+   "pattern": "inherently",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "filler_adverbs",
+   "id": "particularly",
+   "kind": "phrase",
+   "pattern": "particularly",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "filler_adverbs",
+   "id": "increasingly",
+   "kind": "phrase",
+   "pattern": "increasingly",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "filler_adverbs",
+   "id": "certainly",
+   "kind": "phrase",
+   "pattern": "certainly",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "filler_adverbs",
+   "id": "undoubtedly",
+   "kind": "phrase",
+   "pattern": "undoubtedly",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "filler_adverbs",
+   "id": "obviously",
+   "kind": "phrase",
+   "pattern": "obviously",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "filler_adverbs",
+   "id": "clearly",
+   "kind": "phrase",
+   "pattern": "clearly",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "filler_adverbs",
+   "id": "simply",
+   "kind": "phrase",
+   "pattern": "simply",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "filler_adverbs",
+   "id": "basically",
+   "kind": "phrase",
+   "pattern": "basically",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "filler_adverbs",
+   "id": "quite",
+   "kind": "phrase",
+   "pattern": "quite",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "filler_adverbs",
+   "id": "very",
+   "kind": "phrase",
+   "pattern": "very",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "filler_adverbs",
+   "id": "really",
+   "kind": "phrase",
+   "pattern": "really",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "filler_adverbs",
+   "id": "truly",
+   "kind": "phrase",
+   "pattern": "truly",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "filler_adverbs",
+   "id": "genuinely",
+   "kind": "phrase",
+   "pattern": "genuinely",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "filler_adverbs",
+   "id": "quietly",
+   "kind": "phrase",
+   "pattern": "quietly",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "filler_adverbs",
+   "id": "deeply",
+   "kind": "phrase",
+   "pattern": "deeply",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "filler_adverbs",
+   "id": "remarkably",
+   "kind": "phrase",
+   "pattern": "remarkably",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "metaphor_crutches",
+   "id": "double-edged-sword",
+   "kind": "phrase",
+   "pattern": "double-edged sword",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "metaphor_crutches",
+   "id": "tip-of-the-iceberg",
+   "kind": "phrase",
+   "pattern": "tip of the iceberg",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "metaphor_crutches",
+   "id": "north-star",
+   "kind": "phrase",
+   "pattern": "north star",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "metaphor_crutches",
+   "id": "building-blocks",
+   "kind": "phrase",
+   "pattern": "building blocks",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "metaphor_crutches",
+   "id": "elephant-in-the-room",
+   "kind": "phrase",
+   "pattern": "elephant in the room",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "metaphor_crutches",
+   "id": "perfect-storm",
+   "kind": "phrase",
+   "pattern": "perfect storm",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "metaphor_crutches",
+   "id": "game-changer",
+   "kind": "phrase",
+   "pattern": "game.changer",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "metaphor_crutches",
+   "id": "game-changer",
+   "kind": "phrase",
+   "pattern": "game changer",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "metaphor_crutches",
+   "id": "low-hanging-fruit",
+   "kind": "phrase",
+   "pattern": "low.hanging fruit",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "metaphor_crutches",
+   "id": "low-hanging-fruit",
+   "kind": "phrase",
+   "pattern": "low hanging fruit",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "metaphor_crutches",
+   "id": "move-the-needle",
+   "kind": "phrase",
+   "pattern": "move the needle",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "metaphor_crutches",
+   "id": "think-outside-the-box",
+   "kind": "phrase",
+   "pattern": "think outside the box",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "metaphor_crutches",
+   "id": "at-the-end-of-the-day",
+   "kind": "phrase",
+   "pattern": "at the end of the day",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "metaphor_crutches",
+   "id": "paradigm-shift",
+   "kind": "phrase",
+   "pattern": "paradigm shift",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "metaphor_crutches",
+   "id": "silver-bullet",
+   "kind": "phrase",
+   "pattern": "silver bullet",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "metaphor_crutches",
+   "id": "boiling-the-ocean",
+   "kind": "phrase",
+   "pattern": "boiling the ocean",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "metaphor_crutches",
+   "id": "drinking-the-kool-aid",
+   "kind": "phrase",
+   "pattern": "drinking the kool.aid",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "metaphor_crutches",
+   "id": "drinking-the-kool-aid",
+   "kind": "phrase",
+   "pattern": "drinking the kool aid",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "metaphor_crutches",
+   "id": "put-it-on-the-back-burner",
+   "kind": "phrase",
+   "pattern": "put it on the back burner",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "metaphor_crutches",
+   "id": "circle-back",
+   "kind": "phrase",
+   "pattern": "circle back",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "metaphor_crutches",
+   "id": "deep-dive",
+   "kind": "phrase",
+   "pattern": "deep dive",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "metaphor_crutches",
+   "id": "level-up",
+   "kind": "phrase",
+   "pattern": "level up",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "metaphor_crutches",
+   "id": "hit-the-ground-running",
+   "kind": "phrase",
+   "pattern": "hit the ground running",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "metaphor_crutches",
+   "id": "move-fast-and-break-things",
+   "kind": "phrase",
+   "pattern": "move fast and break things",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "metaphor_crutches",
+   "id": "the-devil-is-in-the-details",
+   "kind": "phrase",
+   "pattern": "the devil is in the details",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "metaphor_crutches",
+   "id": "on-the-same-page",
+   "kind": "phrase",
+   "pattern": "on the same page",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "metaphor_crutches",
+   "id": "reinvent-the-wheel",
+   "kind": "phrase",
+   "pattern": "reinvent the wheel",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "metaphor_crutches",
+   "id": "touch-base",
+   "kind": "phrase",
+   "pattern": "touch base",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "metaphor_crutches",
+   "id": "bandwidth",
+   "kind": "phrase",
+   "pattern": "bandwidth",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "metaphor_crutches",
+   "id": "bleeding-edge",
+   "kind": "phrase",
+   "pattern": "bleeding edge",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "metaphor_crutches",
+   "id": "best-of-breed",
+   "kind": "phrase",
+   "pattern": "best of breed",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "metaphor_crutches",
+   "id": "boil-down",
+   "kind": "phrase",
+   "pattern": "boil down",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "false_conclusion_phrases",
+   "id": "in-conclusion",
+   "kind": "phrase",
+   "pattern": "in conclusion",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "false_conclusion_phrases",
+   "id": "to-conclude",
+   "kind": "phrase",
+   "pattern": "to conclude",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "false_conclusion_phrases",
+   "id": "in-summary",
+   "kind": "phrase",
+   "pattern": "in summary",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "false_conclusion_phrases",
+   "id": "to-summarize",
+   "kind": "phrase",
+   "pattern": "to summarize",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "false_conclusion_phrases",
+   "id": "to-sum-up",
+   "kind": "phrase",
+   "pattern": "to sum up",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "false_conclusion_phrases",
+   "id": "in-closing",
+   "kind": "phrase",
+   "pattern": "in closing",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "false_conclusion_phrases",
+   "id": "overall",
+   "kind": "phrase",
+   "pattern": "overall,",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "false_conclusion_phrases",
+   "id": "all-in-all",
+   "kind": "phrase",
+   "pattern": "all in all",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "false_conclusion_phrases",
+   "id": "when-all-is-said-and-done",
+   "kind": "phrase",
+   "pattern": "when all is said and done",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "false_conclusion_phrases",
+   "id": "taking-everything-into-account",
+   "kind": "phrase",
+   "pattern": "taking everything into account",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "false_conclusion_phrases",
+   "id": "taking-everything-into-consideration",
+   "kind": "phrase",
+   "pattern": "taking everything into consideration",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "false_conclusion_phrases",
+   "id": "all-things-considered",
+   "kind": "phrase",
+   "pattern": "all things considered",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "connector_words",
+   "id": "furthermore",
+   "kind": "phrase",
+   "pattern": "furthermore",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "connector_words",
+   "id": "moreover",
+   "kind": "phrase",
+   "pattern": "moreover",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "connector_words",
+   "id": "additionally",
+   "kind": "phrase",
+   "pattern": "additionally",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "connector_words",
+   "id": "however",
+   "kind": "phrase",
+   "pattern": "however",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "connector_words",
+   "id": "nevertheless",
+   "kind": "phrase",
+   "pattern": "nevertheless",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "connector_words",
+   "id": "nonetheless",
+   "kind": "phrase",
+   "pattern": "nonetheless",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "connector_words",
+   "id": "consequently",
+   "kind": "phrase",
+   "pattern": "consequently",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "connector_words",
+   "id": "therefore",
+   "kind": "phrase",
+   "pattern": "therefore",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "connector_words",
+   "id": "thus",
+   "kind": "phrase",
+   "pattern": "thus",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "connector_words",
+   "id": "hence",
+   "kind": "phrase",
+   "pattern": "hence",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "connector_words",
+   "id": "in-addition",
+   "kind": "phrase",
+   "pattern": "in addition",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "connector_words",
+   "id": "as-a-result",
+   "kind": "phrase",
+   "pattern": "as a result",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "connector_words",
+   "id": "for-instance",
+   "kind": "phrase",
+   "pattern": "for instance",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "connector_words",
+   "id": "for-example",
+   "kind": "phrase",
+   "pattern": "for example",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "connector_words",
+   "id": "in-contrast",
+   "kind": "phrase",
+   "pattern": "in contrast",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "connector_words",
+   "id": "on-the-other-hand",
+   "kind": "phrase",
+   "pattern": "on the other hand",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "connector_words",
+   "id": "on-the-contrary",
+   "kind": "phrase",
+   "pattern": "on the contrary",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "connector_words",
+   "id": "that-said",
+   "kind": "phrase",
+   "pattern": "that said",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "connector_words",
+   "id": "having-said-that",
+   "kind": "phrase",
+   "pattern": "having said that",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "connector_words",
+   "id": "with-that-in-mind",
+   "kind": "phrase",
+   "pattern": "with that in mind",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "connector_words",
+   "id": "it-follows-that",
+   "kind": "phrase",
+   "pattern": "it follows that",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "connector_words",
+   "id": "interestingly",
+   "kind": "phrase",
+   "pattern": "interestingly",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "connector_words",
+   "id": "notably",
+   "kind": "phrase",
+   "pattern": "notably",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "connector_words",
+   "id": "significantly",
+   "kind": "phrase",
+   "pattern": "significantly",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "unnecessary_contrast_phrases",
+   "id": "whereas",
+   "kind": "phrase",
+   "pattern": "whereas",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "unnecessary_contrast_phrases",
+   "id": "as-opposed-to",
+   "kind": "phrase",
+   "pattern": "as opposed to",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "unnecessary_contrast_phrases",
+   "id": "unlike",
+   "kind": "phrase",
+   "pattern": "unlike",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "unnecessary_contrast_phrases",
+   "id": "in-contrast-to",
+   "kind": "phrase",
+   "pattern": "in contrast to",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "unnecessary_contrast_phrases",
+   "id": "contrary-to",
+   "kind": "phrase",
+   "pattern": "contrary to",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "unnecessary_contrast_phrases",
+   "id": "conversely",
+   "kind": "phrase",
+   "pattern": "conversely",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "hedge_words",
+   "id": "perhaps",
+   "kind": "phrase",
+   "pattern": "perhaps",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "hedge_words",
+   "id": "seemingly",
+   "kind": "phrase",
+   "pattern": "seemingly",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "hedge_words",
+   "id": "apparently",
+   "kind": "phrase",
+   "pattern": "apparently",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "hedge_words",
+   "id": "ostensibly",
+   "kind": "phrase",
+   "pattern": "ostensibly",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "hedge_words",
+   "id": "possibly",
+   "kind": "phrase",
+   "pattern": "possibly",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "hedge_words",
+   "id": "potentially",
+   "kind": "phrase",
+   "pattern": "potentially",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "hedge_words",
+   "id": "conceivably",
+   "kind": "phrase",
+   "pattern": "conceivably",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "hedge_words",
+   "id": "presumably",
+   "kind": "phrase",
+   "pattern": "presumably",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "hedge_words",
+   "id": "supposedly",
+   "kind": "phrase",
+   "pattern": "supposedly",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "hedge_words",
+   "id": "it-could-be-argued",
+   "kind": "phrase",
+   "pattern": "it could be argued",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "hedge_words",
+   "id": "it-might-be",
+   "kind": "phrase",
+   "pattern": "it might be",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "hedge_words",
+   "id": "it-may-be",
+   "kind": "phrase",
+   "pattern": "it may be",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "hedge_words",
+   "id": "it-seems",
+   "kind": "phrase",
+   "pattern": "it seems",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "hedge_words",
+   "id": "it-appears",
+   "kind": "phrase",
+   "pattern": "it appears",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "hedge_words",
+   "id": "one-might",
+   "kind": "phrase",
+   "pattern": "one might",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "hedge_words",
+   "id": "some-would-say",
+   "kind": "phrase",
+   "pattern": "some would say",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "hedge_words",
+   "id": "in-some-ways",
+   "kind": "phrase",
+   "pattern": "in some ways",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "hedge_words",
+   "id": "to-some-extent",
+   "kind": "phrase",
+   "pattern": "to some extent",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "hedge_words",
+   "id": "in-a-sense",
+   "kind": "phrase",
+   "pattern": "in a sense",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "hedge_words",
+   "id": "sort-of",
+   "kind": "phrase",
+   "pattern": "sort of",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "hedge_words",
+   "id": "is-kind-of",
+   "kind": "phrase",
+   "pattern": "is kind of",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "hedge_words",
+   "id": "are-kind-of",
+   "kind": "phrase",
+   "pattern": "are kind of",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "hedge_words",
+   "id": "was-kind-of",
+   "kind": "phrase",
+   "pattern": "was kind of",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "hedge_words",
+   "id": "were-kind-of",
+   "kind": "phrase",
+   "pattern": "were kind of",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "hedge_words",
+   "id": "feels-kind-of",
+   "kind": "phrase",
+   "pattern": "feels kind of",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "hedge_words",
+   "id": "seems-kind-of",
+   "kind": "phrase",
+   "pattern": "seems kind of",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "hedge_words",
+   "id": "sounds-kind-of",
+   "kind": "phrase",
+   "pattern": "sounds kind of",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "hedge_words",
+   "id": "looks-kind-of",
+   "kind": "phrase",
+   "pattern": "looks kind of",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "comma_qualifiers",
+   "id": "of-course",
+   "kind": "phrase",
+   "pattern": "of course",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "comma_qualifiers",
+   "id": "to-be-fair",
+   "kind": "phrase",
+   "pattern": "to be fair",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "comma_qualifiers",
+   "id": "it-should-be-said",
+   "kind": "phrase",
+   "pattern": "it should be said",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "comma_qualifiers",
+   "id": "needless-to-say",
+   "kind": "phrase",
+   "pattern": "needless to say",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "comma_qualifiers",
+   "id": "in-fairness",
+   "kind": "phrase",
+   "pattern": "in fairness",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "comma_qualifiers",
+   "id": "admittedly",
+   "kind": "phrase",
+   "pattern": "admittedly",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "comma_qualifiers",
+   "id": "to-be-sure",
+   "kind": "phrase",
+   "pattern": "to be sure",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "comma_qualifiers",
+   "id": "it-must-be-said",
+   "kind": "phrase",
+   "pattern": "it must be said",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "comma_qualifiers",
+   "id": "after-all",
+   "kind": "phrase",
+   "pattern": "after all",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "comma_qualifiers",
+   "id": "as-we-know",
+   "kind": "phrase",
+   "pattern": "as we know",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "comma_qualifiers",
+   "id": "as-everyone-knows",
+   "kind": "phrase",
+   "pattern": "as everyone knows",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "vague_attribution_phrases",
+   "id": "experts-argue",
+   "kind": "phrase",
+   "pattern": "experts argue",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "vague_attribution_phrases",
+   "id": "experts-say",
+   "kind": "phrase",
+   "pattern": "experts say",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "vague_attribution_phrases",
+   "id": "experts-suggest",
+   "kind": "phrase",
+   "pattern": "experts suggest",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "vague_attribution_phrases",
+   "id": "experts-believe",
+   "kind": "phrase",
+   "pattern": "experts believe",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "vague_attribution_phrases",
+   "id": "experts-note",
+   "kind": "phrase",
+   "pattern": "experts note",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "vague_attribution_phrases",
+   "id": "industry-analysts",
+   "kind": "phrase",
+   "pattern": "industry analysts",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "vague_attribution_phrases",
+   "id": "observers-have-noted",
+   "kind": "phrase",
+   "pattern": "observers have noted",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "vague_attribution_phrases",
+   "id": "observers-have-cited",
+   "kind": "phrase",
+   "pattern": "observers have cited",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "vague_attribution_phrases",
+   "id": "observers-argue",
+   "kind": "phrase",
+   "pattern": "observers argue",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "vague_attribution_phrases",
+   "id": "analysts-note",
+   "kind": "phrase",
+   "pattern": "analysts note",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "vague_attribution_phrases",
+   "id": "analysts-suggest",
+   "kind": "phrase",
+   "pattern": "analysts suggest",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "vague_attribution_phrases",
+   "id": "many-experts",
+   "kind": "phrase",
+   "pattern": "many experts",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "vague_attribution_phrases",
+   "id": "several-experts",
+   "kind": "phrase",
+   "pattern": "several experts",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "vague_attribution_phrases",
+   "id": "some-experts",
+   "kind": "phrase",
+   "pattern": "some experts",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "vague_attribution_phrases",
+   "id": "according-to-experts",
+   "kind": "phrase",
+   "pattern": "according to experts",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "vague_attribution_phrases",
+   "id": "studies-show",
+   "kind": "phrase",
+   "pattern": "studies show",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "vague_attribution_phrases",
+   "id": "research-suggests",
+   "kind": "phrase",
+   "pattern": "research suggests",
+   "source": "awnist/slop-cop",
+   "hint": ""
+  },
+  {
+   "family": "transitions",
+   "id": "transitions-2",
+   "kind": "regex",
+   "pattern": "\\badditionally\\b",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "transitions",
+   "id": "transitions-3",
+   "kind": "regex",
+   "pattern": "\\bin\\s+today'?s\\b",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "transitions",
+   "id": "transitions-4",
+   "kind": "regex",
+   "pattern": "\\bin\\s+an\\s+era\\s+where\\b",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "transitions",
+   "id": "transitions-5",
+   "kind": "regex",
+   "pattern": "\\bit'?s\\s+worth\\s+noting\\s+that\\b",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "transitions",
+   "id": "transitions-6",
+   "kind": "regex",
+   "pattern": "\\bnotably\\b",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "transitions",
+   "id": "transitions-7",
+   "kind": "regex",
+   "pattern": "\\bin\\s+conclusion\\b",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "transitions",
+   "id": "transitions-8",
+   "kind": "regex",
+   "pattern": "\\bin\\s+summary\\b",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "transitions",
+   "id": "transitions-9",
+   "kind": "regex",
+   "pattern": "\\bto\\s+summarize\\b",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "transitions",
+   "id": "transitions-10",
+   "kind": "regex",
+   "pattern": "\\bwhen\\s+it\\s+comes\\s+to\\b",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "transitions",
+   "id": "transitions-11",
+   "kind": "regex",
+   "pattern": "\\bat\\s+the\\s+end\\s+of\\s+the\\s+day\\b",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "transitions",
+   "id": "transitions-12",
+   "kind": "regex",
+   "pattern": "\\bthat\\s+(?:being\\s+)?said\\b",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "chatbot_artifacts",
+   "id": "chatbot_artifacts-0",
+   "kind": "regex",
+   "pattern": "\\bi\\s+hope\\s+this\\s+helps\\b",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "chatbot_artifacts",
+   "id": "chatbot_artifacts-1",
+   "kind": "regex",
+   "pattern": "\\bcertainly!\\b",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "chatbot_artifacts",
+   "id": "chatbot_artifacts-2",
+   "kind": "regex",
+   "pattern": "\\babsolutely!\\b",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "chatbot_artifacts",
+   "id": "chatbot_artifacts-3",
+   "kind": "regex",
+   "pattern": "\\bgreat\\s+question!\\b",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "chatbot_artifacts",
+   "id": "chatbot_artifacts-4",
+   "kind": "regex",
+   "pattern": "\\bexcellent\\s+point!\\b",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "chatbot_artifacts",
+   "id": "chatbot_artifacts-5",
+   "kind": "regex",
+   "pattern": "\\bfeel\\s+free\\s+to\\s+reach\\s+out\\b",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "chatbot_artifacts",
+   "id": "chatbot_artifacts-6",
+   "kind": "regex",
+   "pattern": "\\blet\\s+me\\s+know\\s+if\\s+you\\s+need\\s+anything\\b",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "chatbot_artifacts",
+   "id": "chatbot_artifacts-7",
+   "kind": "regex",
+   "pattern": "\\bin\\s+this\\s+article,?\\s+we\\s+will\\s+explore\\b",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "chatbot_artifacts",
+   "id": "chatbot_artifacts-8",
+   "kind": "regex",
+   "pattern": "\\blet'?s\\s+dive\\s+in!?\\b",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "sycophantic",
+   "id": "sycophantic-0",
+   "kind": "regex",
+   "pattern": "\\byou'?re\\s+absolutely\\s+right\\b",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "sycophantic",
+   "id": "sycophantic-1",
+   "kind": "regex",
+   "pattern": "\\bthat'?s\\s+a\\s+really\\s+insightful\\b",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "sycophantic",
+   "id": "sycophantic-2",
+   "kind": "regex",
+   "pattern": "\\bthat'?s\\s+a\\s+great\\s+question\\b",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "sycophantic",
+   "id": "sycophantic-3",
+   "kind": "regex",
+   "pattern": "\\bexcellent\\s+question\\b",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "fillers",
+   "id": "fillers-0",
+   "kind": "regex",
+   "pattern": "\\bit\\s+is\\s+important\\s+to\\s+note\\s+that\\b",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "fillers",
+   "id": "fillers-1",
+   "kind": "regex",
+   "pattern": "\\bin\\s+terms\\s+of\\b",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "fillers",
+   "id": "fillers-2",
+   "kind": "regex",
+   "pattern": "\\bthe\\s+reality\\s+is\\s+that\\b",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "fillers",
+   "id": "fillers-3",
+   "kind": "regex",
+   "pattern": "\\bit'?s\\s+important\\s+to\\s+note\\s+that\\b",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "generic_conclusions",
+   "id": "generic_conclusions-0",
+   "kind": "regex",
+   "pattern": "\\bthe\\s+future\\s+looks\\s+bright\\b",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "generic_conclusions",
+   "id": "generic_conclusions-1",
+   "kind": "regex",
+   "pattern": "\\bonly\\s+time\\s+will\\s+tell\\b",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "generic_conclusions",
+   "id": "generic_conclusions-2",
+   "kind": "regex",
+   "pattern": "\\bone\\s+thing\\s+is\\s+certain\\b",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "generic_conclusions",
+   "id": "generic_conclusions-3",
+   "kind": "regex",
+   "pattern": "\\bas\\s+we\\s+move\\s+forward\\b",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "lets_patterns",
+   "id": "lets_patterns-0",
+   "kind": "regex",
+   "pattern": "\\blet'?s\\s+explore\\b",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "lets_patterns",
+   "id": "lets_patterns-1",
+   "kind": "regex",
+   "pattern": "\\blet'?s\\s+take\\s+a\\s+look\\b",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "lets_patterns",
+   "id": "lets_patterns-2",
+   "kind": "regex",
+   "pattern": "\\blet'?s\\s+break\\s+this\\s+down\\b",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "lets_patterns",
+   "id": "lets_patterns-3",
+   "kind": "regex",
+   "pattern": "\\blet'?s\\s+examine\\b",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "lets_patterns",
+   "id": "lets_patterns-4",
+   "kind": "regex",
+   "pattern": "\\blet'?s\\s+(?:consider|discuss|delve|unpack|walk\\s+through)\\b",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "reasoning_artifacts",
+   "id": "reasoning_artifacts-0",
+   "kind": "regex",
+   "pattern": "\\blet\\s+me\\s+think\\s+step\\s+by\\s+step\\b",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "reasoning_artifacts",
+   "id": "reasoning_artifacts-1",
+   "kind": "regex",
+   "pattern": "\\bbreaking\\s+this\\s+down\\b",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "reasoning_artifacts",
+   "id": "reasoning_artifacts-2",
+   "kind": "regex",
+   "pattern": "\\bto\\s+approach\\s+this\\s+systematically\\b",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "reasoning_artifacts",
+   "id": "reasoning_artifacts-3",
+   "kind": "regex",
+   "pattern": "\\bhere'?s\\s+my\\s+thought\\s+process\\b",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "reasoning_artifacts",
+   "id": "reasoning_artifacts-4",
+   "kind": "regex",
+   "pattern": "\\bfirst,?\\s+let'?s\\s+consider\\b",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "reasoning_artifacts",
+   "id": "reasoning_artifacts-5",
+   "kind": "regex",
+   "pattern": "\\bworking\\s+through\\s+this\\s+logically\\b",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "acknowledgment_loops",
+   "id": "acknowledgment_loops-0",
+   "kind": "regex",
+   "pattern": "\\byou'?re\\s+asking\\s+about\\b",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "acknowledgment_loops",
+   "id": "acknowledgment_loops-1",
+   "kind": "regex",
+   "pattern": "\\bthe\\s+question\\s+of\\s+whether\\b",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "acknowledgment_loops",
+   "id": "acknowledgment_loops-2",
+   "kind": "regex",
+   "pattern": "\\bto\\s+answer\\s+your\\s+question\\b",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "significance_inflation",
+   "id": "significance_inflation-0",
+   "kind": "regex",
+   "pattern": "\\bmarking\\s+a\\s+(?:pivotal|significant|important)\\s+moment\\b",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "significance_inflation",
+   "id": "significance_inflation-1",
+   "kind": "regex",
+   "pattern": "\\ba\\s+watershed\\s+moment\\s+for\\b",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "significance_inflation",
+   "id": "significance_inflation-2",
+   "kind": "regex",
+   "pattern": "\\bin\\s+the\\s+evolution\\s+of\\b",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "significance_inflation",
+   "id": "significance_inflation-3",
+   "kind": "regex",
+   "pattern": "\\ba\\s+(?:pivotal|defining)\\s+moment\\s+in\\b",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "vague_attributions",
+   "id": "vague_attributions-0",
+   "kind": "regex",
+   "pattern": "\\bexperts\\s+(?:believe|say|suggest|agree)\\b",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "vague_attributions",
+   "id": "vague_attributions-1",
+   "kind": "regex",
+   "pattern": "\\bstudies\\s+(?:show|suggest|indicate)\\b",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "vague_attributions",
+   "id": "vague_attributions-2",
+   "kind": "regex",
+   "pattern": "\\bresearch\\s+(?:shows|suggests|indicates)\\b",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "vague_attributions",
+   "id": "vague_attributions-3",
+   "kind": "regex",
+   "pattern": "\\bindustry\\s+leaders\\s+(?:agree|believe|say)\\b",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "hollow_intensifiers",
+   "id": "hollow_intensifiers-0",
+   "kind": "regex",
+   "pattern": "\\bgenuine(?:ly)?\\b",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "hollow_intensifiers",
+   "id": "hollow_intensifiers-1",
+   "kind": "regex",
+   "pattern": "\\btruly\\b",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "hollow_intensifiers",
+   "id": "hollow_intensifiers-2",
+   "kind": "regex",
+   "pattern": "\\bquite\\s+frankly\\b",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "hollow_intensifiers",
+   "id": "hollow_intensifiers-3",
+   "kind": "regex",
+   "pattern": "\\bto\\s+be\\s+honest\\b",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "hollow_intensifiers",
+   "id": "hollow_intensifiers-4",
+   "kind": "regex",
+   "pattern": "\\blet'?s\\s+be\\s+clear\\b",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "emotional_flatline",
+   "id": "emotional_flatline-0",
+   "kind": "regex",
+   "pattern": "\\bwhat\\s+surprised\\s+me\\s+most\\b",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "emotional_flatline",
+   "id": "emotional_flatline-1",
+   "kind": "regex",
+   "pattern": "\\bi\\s+was\\s+fascinated\\s+to\\b",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "emotional_flatline",
+   "id": "emotional_flatline-2",
+   "kind": "regex",
+   "pattern": "\\bwhat\\s+struck\\s+me\\s+was\\b",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "emotional_flatline",
+   "id": "emotional_flatline-3",
+   "kind": "regex",
+   "pattern": "\\bi\\s+was\\s+excited\\s+to\\s+learn\\b",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "emotional_flatline",
+   "id": "emotional_flatline-4",
+   "kind": "regex",
+   "pattern": "\\bthe\\s+most\\s+interesting\\s+(?:part|thing|aspect|piece)\\b",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "emotional_flatline",
+   "id": "emotional_flatline-6",
+   "kind": "regex",
+   "pattern": "^\\s*interesting\\s+(?:part|thing|aspect|piece)(?:\\s+of\\s+(?:the\\s+)?\\w+)?\\s*:",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "lingering_attention",
+   "id": "lingering_attention-0",
+   "kind": "regex",
+   "pattern": "\\b(?:the|that|this)\\s+(?:one\\s+)?(?:line|quote|bit|part|idea|point|framing|comment|thing)\\s+(?:that\\s+)?i\\s+keep\\s+(?:coming\\s+back\\s+to|thinking\\s+about)\\b",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "lingering_attention",
+   "id": "lingering_attention-1",
+   "kind": "regex",
+   "pattern": "\\bi\\s+can'?t\\s+stop\\s+thinking\\s+about\\b",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "lingering_attention",
+   "id": "lingering_attention-2",
+   "kind": "regex",
+   "pattern": "\\bstill\\s+thinking\\s+about\\s+(?:this|that)\\s+one\\b",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "lingering_attention",
+   "id": "lingering_attention-3",
+   "kind": "regex",
+   "pattern": "\\b(?:been|be)\\s+rattling\\s+around\\s+(?:in\\s+)?my\\s+(?:head|brain)\\b",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "lingering_attention",
+   "id": "lingering_attention-4",
+   "kind": "regex",
+   "pattern": "\\bi'?ve\\s+been\\s+chewing\\s+on\\s+(?:this|that)\\b",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "novelty_inflation",
+   "id": "novelty_inflation-0",
+   "kind": "regex",
+   "pattern": "\\bthe\\s+failure\\s+mode\\s+nobody'?s?\\s+naming\\b",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "novelty_inflation",
+   "id": "novelty_inflation-1",
+   "kind": "regex",
+   "pattern": "\\ba\\s+problem\\s+nobody\\s+talks\\s+about\\b",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "novelty_inflation",
+   "id": "novelty_inflation-2",
+   "kind": "regex",
+   "pattern": "\\bthe\\s+insight\\s+everyone'?s?\\s+missing\\b",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "novelty_inflation",
+   "id": "novelty_inflation-3",
+   "kind": "regex",
+   "pattern": "\\bwhat\\s+nobody\\s+tells\\s+you\\b",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "cutoff_disclaimers",
+   "id": "cutoff_disclaimers-0",
+   "kind": "regex",
+   "pattern": "\\bas\\s+of\\s+my\\s+last\\s+update\\b",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "cutoff_disclaimers",
+   "id": "cutoff_disclaimers-1",
+   "kind": "regex",
+   "pattern": "\\bas\\s+of\\s+my\\s+(?:knowledge\\s+)?(?:cut-?off|last\\s+training)\\b",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "cutoff_disclaimers",
+   "id": "cutoff_disclaimers-2",
+   "kind": "regex",
+   "pattern": "\\bi\\s+don'?t\\s+have\\s+access\\s+to\\s+real-?time\\s+(?:data|information)\\b",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "cutoff_disclaimers",
+   "id": "cutoff_disclaimers-3",
+   "kind": "regex",
+   "pattern": "\\bbased\\s+on\\s+available\\s+information\\b",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "cutoff_disclaimers",
+   "id": "cutoff_disclaimers-4",
+   "kind": "regex",
+   "pattern": "\\bas\\s+an?\\s+(?:ai|artificial\\s+intelligence|large\\s+language|ai\\s+language)\\s+(?:language\\s+)?model\\b",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "cutoff_disclaimers",
+   "id": "cutoff_disclaimers-5",
+   "kind": "regex",
+   "pattern": "\\bi\\s+(?:am|'m)\\s+an?\\s+(?:ai|artificial\\s+intelligence|large\\s+language)\\s+(?:assistant|model)?\\b",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "cutoff_disclaimers",
+   "id": "cutoff_disclaimers-6",
+   "kind": "regex",
+   "pattern": "\\bi\\s+cannot\\s+(?:provide|give|offer)\\s+(?:legal|medical|financial|professional)\\s+advice\\b",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "cutoff_disclaimers",
+   "id": "cutoff_disclaimers-7",
+   "kind": "regex",
+   "pattern": "\\bmy\\s+training\\s+data\\s+(?:only\\s+)?(?:goes\\s+up\\s+to|extends\\s+to|ends\\s+(?:in|at))\\b",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "ai_placeholders",
+   "id": "ai_placeholders-0",
+   "kind": "regex",
+   "pattern": "\\[(?:Your|Insert|Add|Enter|Describe|Specify|Choose|Pick)[^\\]\\n]{1,80}\\]",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "ai_placeholders",
+   "id": "ai_placeholders-1",
+   "kind": "regex",
+   "pattern": "\\[(?:Recipient|Sender|Topic|Subject|Salutation|Closing|Position|Department|Project Name|Company Name|Date)(?:\\s+[^\\]\\n]{0,60})?\\]",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "ai_placeholders",
+   "id": "ai_placeholders-2",
+   "kind": "regex",
+   "pattern": "\\[(?:INSERT|FILL\\s+IN|ADD|TODO|TBD|PLACEHOLDER)[^\\]\\n]{0,80}\\]",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "ai_placeholders",
+   "id": "ai_placeholders-3",
+   "kind": "regex",
+   "pattern": "\\b(?:19|20)\\d{2}-XX-XX\\b",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "ai_placeholders",
+   "id": "ai_placeholders-4",
+   "kind": "regex",
+   "pattern": "\\bXX\\/XX\\/(?:19|20)\\d{2}\\b",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "ai_placeholders",
+   "id": "ai_placeholders-5",
+   "kind": "regex",
+   "pattern": " HTML",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "ai_placeholders",
+   "id": "ai_placeholders-6",
+   "kind": "regex",
+   "pattern": "<!--\\s*(?:add|fill\\s+in|insert|todo|placeholder)[^>]{0,120}-->",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "ai_citation_markup",
+   "id": "ai_citation_markup-0",
+   "kind": "regex",
+   "pattern": "\\bcite(?:turn|news|search|navigation)\\d+(?:search|turn|news|navigation)\\d+",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "ai_citation_markup",
+   "id": "ai_citation_markup-1",
+   "kind": "regex",
+   "pattern": "contentReference\\s*\\[oaicite:[^\\]]+\\]\\s*\\{[^}]*\\}",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "ai_citation_markup",
+   "id": "ai_citation_markup-2",
+   "kind": "regex",
+   "pattern": "\\boai_citation\\b",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "ai_citation_markup",
+   "id": "ai_citation_markup-3",
+   "kind": "regex",
+   "pattern": "\\[attached_file:\\d+\\]",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "ai_citation_markup",
+   "id": "ai_citation_markup-4",
+   "kind": "regex",
+   "pattern": "\\bgrok_card\\b",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "ai_utm_source",
+   "id": "ai_utm_source-0",
+   "kind": "regex",
+   "pattern": "[?&]utm_source=(?:chatgpt|openai|copilot|claude|grok|gemini|perplexity)(?:\\.com|\\.ai)?\\b",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "ai_utm_source",
+   "id": "ai_utm_source-1",
+   "kind": "regex",
+   "pattern": "[?&]referrer=(?:chatgpt|copilot|grok|claude|gemini|perplexity)\\.(?:com|ai)\\b",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "template_phrases",
+   "id": "template_phrases-0",
+   "kind": "regex",
+   "pattern": "\\ba\\s+\\w+\\s+step\\s+(?:towards?|forward\\s+for)\\b",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "template_phrases",
+   "id": "template_phrases-1",
+   "kind": "regex",
+   "pattern": "\\bwhether\\s+you'?re\\s+\\w+\\s+or\\s+\\w+",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "template_phrases",
+   "id": "template_phrases-2",
+   "kind": "regex",
+   "pattern": "\\bi\\s+recently\\s+had\\s+the\\s+pleasure\\s+of\\b",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "false_concession",
+   "id": "false_concession-0",
+   "kind": "regex",
+   "pattern": "\\bwhile\\s+\\w+\\s+is\\s+impressive\\b",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "false_concession",
+   "id": "false_concession-1",
+   "kind": "regex",
+   "pattern": "\\balthough\\s+\\w+\\s+has\\s+made\\s+strides\\b",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "false_concession",
+   "id": "false_concession-2",
+   "kind": "regex",
+   "pattern": "\\bdespite\\s+\\w+\\s+challenges?\\b",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "rhetorical_questions",
+   "id": "rhetorical_questions-0",
+   "kind": "regex",
+   "pattern": "\\bbut\\s+what\\s+does\\s+this\\s+mean\\s+for\\b",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "rhetorical_questions",
+   "id": "rhetorical_questions-1",
+   "kind": "regex",
+   "pattern": "\\bso\\s+why\\s+should\\s+you\\s+care\\b",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "rhetorical_questions",
+   "id": "rhetorical_questions-2",
+   "kind": "regex",
+   "pattern": "\\bwhat'?s\\s+next\\?\\s*",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "hedge_stack",
+   "id": "hedge_stack-0",
+   "kind": "regex",
+   "pattern": "\\b(?:could|may|might)\\s+(?:(?!not\\b|never\\b|hardly\\b|scarcely\\b|barely\\b)\\w+\\s+)?(?:potentially|eventually|ultimately|possibly|conceivably)\\b",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "hedge_stack",
+   "id": "hedge_stack-1",
+   "kind": "regex",
+   "pattern": "\\b(?:potentially|eventually|ultimately)\\s+(?:could|may|might)\\b",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "future_narrative",
+   "id": "future_narrative-0",
+   "kind": "regex",
+   "pattern": "\\b(?:may|could|will|is\\s+(?:poised|set)\\s+to)\\s+become\\s+(?:one\\s+of\\s+)?(?:the\\s+)?(?:most\\s+)?\\w+\\s+(?:narratives?|stories|developments?|trends?|movements?|chapters?|themes?|forces?)\\b",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "future_narrative",
+   "id": "future_narrative-1",
+   "kind": "regex",
+   "pattern": "\\bone\\s+of\\s+the\\s+most\\s+important\\s+(?:narratives?|stories|trends?|themes?)\\s+of\\s+the\\s+(?:next|coming)\\s+\\w+\\b",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "real_actual_inflation",
+   "id": "real_actual_inflation-0",
+   "kind": "regex",
+   "pattern": "\\b(?:real|actual|genuine|true)\\s+(?:on-?chain\\s+)?(?:tokenomics|economics|utility|adoption|sustainability|impact|revenue|fundamentals|demand|value|innovation|traction)\\b",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "formulaic_openers",
+   "id": "formulaic_openers-0",
+   "kind": "regex",
+   "pattern": "\\bin\\s+the\\s+(?:rapidly\\s+|ever-?\\s*)?(?:evolving|changing|expanding|growing|shifting)\\s+(?:world|landscape|realm|space|field|domain|era)\\s+of\\b",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "formulaic_openers",
+   "id": "formulaic_openers-1",
+   "kind": "regex",
+   "pattern": "\\bin\\s+(?:an?|the)\\s+(?:digital\\s+)?age\\s+(?:where|of)\\b",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "formulaic_openers",
+   "id": "formulaic_openers-2",
+   "kind": "regex",
+   "pattern": "\\bas\\s+(?:we|the\\s+world|society|industries?)\\s+(?:continue|move|navigate|enter)\\s+(?:to\\s+)?(?:evolve|forward|into|through)\\b",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "formulaic_openers",
+   "id": "formulaic_openers-3",
+   "kind": "regex",
+   "pattern": " \"has emerged as a leader",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "formulaic_openers",
+   "id": "formulaic_openers-4",
+   "kind": "regex",
+   "pattern": "\\bhas\\s+emerged\\s+as\\s+(?:a|the|one\\s+of)\\s+(?:leading|key|major|critical|essential|fundamental|pivotal|prominent|dominant|important)\\s+\\w+",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "formulaic_openers",
+   "id": "formulaic_openers-5",
+   "kind": "regex",
+   "pattern": "\\bhas\\s+become\\s+increasingly\\s+(?:important|critical|popular|relevant|prominent|essential)\\b",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "speculative_openers",
+   "id": "speculative_openers-0",
+   "kind": "regex",
+   "pattern": "\\b(?:imagine|picture|envision)(?:\\s*,[^,\\n]{1,30},)?\\s+a\\s+(?:world|future|reality)\\s+(?:where|in\\s+which)\\b",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "launch_intros",
+   "id": "launch_intros-0",
+   "kind": "regex",
+   "pattern": "(?:^|[.!?]\\s|\\n)Meet\\s+[A-Z][\\w'-]{1,29}\\s*,\\s*(?:your\\s+new\\s+(?:favorite|go-to)\\b|the\\s+new\\s+(?:home\\s+of\\b|way\\s+to\\b|standard\\s+(?:in|for)\\b|(?:standard|way|home)(?=\\s*(?:[.!?,;:\\u2013\\u2014]|$))))",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "launch_intros",
+   "id": "launch_intros-1",
+   "kind": "regex",
+   "pattern": "(?:^|[.!?]\\s|\\n)[Tt]hink\\s+[A-Z][\\w'-]{1,29}\\s+meets\\s+[A-Z][\\w'-]{1,29}\\b",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "crowd_contrast",
+   "id": "crowd_contrast-0",
+   "kind": "regex",
+   "pattern": "\\bwhile\\s+(?:everyone\\s+else|the\\s+(?:industry|market|competition)|others)\\s+(?:was|were|is|are)\\s+still\\s+(?:busy\\s+)?(?:(?:debat|deliberat|hesitat|theoriz|philosophiz|pontificat|speculat|argu)ing|(?:dither|bicker)ing)\\b",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "crowd_contrast",
+   "id": "crowd_contrast-1",
+   "kind": "regex",
+   "pattern": "\\bwhile\\s+(?:everyone\\s+else|the\\s+(?:industry|market|competition)|others)\\s+(?:was\\s+|were\\s+)?(?:busy\\s+)?(?:writing|wrote)\\s+think-?\\s?pieces\\b",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "crowd_contrast",
+   "id": "crowd_contrast-2",
+   "kind": "regex",
+   "pattern": "\\bwhile\\s+(?:everyone\\s+else|the\\s+(?:industry|market|competition)|others)\\s+(?:was\\s+|were\\s+|is\\s+|are\\s+)?(?:still\\s+)?play(?:ed|ing|s)?\\s+catch[-\\s]?up\\b",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "fake_casual_props",
+   "id": "fake_casual_props-0",
+   "kind": "regex",
+   "pattern": "\\*\\s?(?:checks\\s+notes|chef['\\u2019]s\\s+kiss|mic\\s+drop|takes\\s+a\\s+deep\\s+breath|sips\\s+(?:coffee|tea)|nervous\\s+laughter)\\s?\\*",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "fake_casual_props",
+   "id": "fake_casual_props-1",
+   "kind": "regex",
+   "pattern": "\\(\\s?(?:yes|no)\\s?,\\s?(?:really|seriously)\\s?\\)",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "performed_insight",
+   "id": "performed_insight-0",
+   "kind": "regex",
+   "pattern": "\\bsit(?:s|ting)?\\s+with\\s+(?:that|this)(?=\\s*(?:[.!?,;:)\\u2013\\u2014\\u2019\"']|for\\s+a\\s+(?:moment|minute|second|beat)\\b|$))(?:\\s+for\\s+a\\s+(?:moment|minute|second|beat))?",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "performed_insight",
+   "id": "performed_insight-1",
+   "kind": "regex",
+   "pattern": "\\bsit(?:s|ting)?\\s+with\\s+(?:the|your)\\s+(?:discomfort|tension|uncertainty|ambiguity|grief|unease)\\b",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "performed_insight",
+   "id": "performed_insight-2",
+   "kind": "regex",
+   "pattern": "\\b(?:that|this|it|which)(?:['\\u2019]s|\\s+(?:is|was))\\s+not\\s+nothing\\b",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "performed_insight",
+   "id": "performed_insight-3",
+   "kind": "regex",
+   "pattern": "\\byou\\s+already\\s+know\\s+the\\s+answer\\b",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "performed_insight",
+   "id": "performed_insight-4",
+   "kind": "regex",
+   "pattern": "\\b(?:do\\s+not|don['\\u2019]t)\\s+(?:have\\s+to\\s+)?take\\s+my\\s+word\\s+for\\s+it\\b",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "performed_insight",
+   "id": "performed_insight-5",
+   "kind": "regex",
+   "pattern": "(?:^|[.!?]\\s|\\n)Turns\\s+out\\b",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "performed_insight",
+   "id": "performed_insight-6",
+   "kind": "regex",
+   "pattern": "(?:['\\u2019]s|\\b(?:is|was|are|were))\\s+the\\s+(?:whole|entire)\\s+(?:point|game|ballgame|trick|pitch|idea|play|business\\s+model|value\\s+proposition)\\b",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "performed_insight",
+   "id": "performed_insight-7",
+   "kind": "regex",
+   "pattern": "\\b(?:that|this)(?:['\\u2019]s|\\s+(?:is|was))\\s+the\\s+part\\s+(?:that|I|you|we|nobody|no\\s+one|most\\s+people)\\b",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "performed_insight",
+   "id": "performed_insight-8",
+   "kind": "regex",
+   "pattern": "\\bthe\\s+only\\s+[\\w'\\u2019-]+\\s+that\\s+(?:matters|counts)\\b",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "performed_insight",
+   "id": "performed_insight-9",
+   "kind": "regex",
+   "pattern": "\\bis\\s+dead\\s*[.;,:\\u2013\\u2014]\\s*long\\s+live\\b",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "performed_insight",
+   "id": "performed_insight-10",
+   "kind": "regex",
+   "pattern": "\\b(?:that|this)(?:['\\u2019]s|\\s+(?:is|was))\\s+why\\s+[^.!?\\n]{0,60}\\s+mattered\\b",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "negation_chain",
+   "id": "negation_chain-0",
+   "kind": "regex",
+   "pattern": "\\b(?:did\\s+not|didn['\\u2019]t)\\s+[a-z]+[^,.;!?\\n]{0,20},\\s*(?:did\\s+not|didn['\\u2019]t)\\s+[a-z]+",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "negation_chain",
+   "id": "negation_chain-1",
+   "kind": "regex",
+   "pattern": "\\b(?:do\\s+not|don['\\u2019]t)\\s+(?:just\\s+)?(\\w+)\\s+it\\b[^.!?\\n]{0,60}[.!?;:,][\\s'\"\\u201d\\u2019]*(?:just\\s+)?\\1\\s+it\\b",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "dev_blog_boilerplate",
+   "id": "dev_blog_boilerplate-0",
+   "kind": "regex",
+   "pattern": "\\bit\\s+just\\s+works\\b(?!\\s+out\\b(?![-\\s]+of[-\\s]+the[-\\s]+box\\b))",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "dev_blog_boilerplate",
+   "id": "dev_blog_boilerplate-1",
+   "kind": "regex",
+   "pattern": "\\bzero[-\\s]config(?:uration)?\\b",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "dev_blog_boilerplate",
+   "id": "dev_blog_boilerplate-2",
+   "kind": "regex",
+   "pattern": "\\bsane\\s+defaults\\b",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "dev_blog_boilerplate",
+   "id": "dev_blog_boilerplate-3",
+   "kind": "regex",
+   "pattern": "\\b(?:hold|fit|fits|holds)\\s+in\\s+your\\s+head\\b",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "parenthetical_hedge",
+   "id": "parenthetical_hedge-0",
+   "kind": "regex",
+   "pattern": "\\(\\s*(?:and\\s+)?(?:increasingly|notably|importantly|crucially|interestingly|perhaps)[,]?\\s+[^)]{3,60}\\)",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "parenthetical_hedge",
+   "id": "parenthetical_hedge-1",
+   "kind": "regex",
+   "pattern": "\\(\\s*or\\s+more\\s+(?:precisely|accurately|specifically)[,]?\\s+[^)]{3,60}\\)",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "parenthetical_hedge",
+   "id": "parenthetical_hedge-2",
+   "kind": "regex",
+   "pattern": "\\(\\s*though\\s+to\\s+be\\s+fair[,]?\\s+[^)]{3,60}\\)",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "parenthetical_hedge",
+   "id": "parenthetical_hedge-3",
+   "kind": "regex",
+   "pattern": "\\(\\s*at\\s+least\\s+(?:in\\s+)?(?:theory|principle|part)[,]?\\s+[^)]{0,60}\\)",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "confidence_calibration",
+   "id": "confidence_calibration-0",
+   "kind": "regex",
+   "pattern": "\\binterestingly\\b",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "confidence_calibration",
+   "id": "confidence_calibration-1",
+   "kind": "regex",
+   "pattern": "\\bsurprisingly\\b",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "confidence_calibration",
+   "id": "confidence_calibration-2",
+   "kind": "regex",
+   "pattern": "\\bimportantly\\b",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "confidence_calibration",
+   "id": "confidence_calibration-3",
+   "kind": "regex",
+   "pattern": "\\bsignificantly\\b",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "confidence_calibration",
+   "id": "confidence_calibration-4",
+   "kind": "regex",
+   "pattern": "\\bcertainly\\b",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "confidence_calibration",
+   "id": "confidence_calibration-5",
+   "kind": "regex",
+   "pattern": "\\bundoubtedly\\b",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "confidence_calibration",
+   "id": "confidence_calibration-6",
+   "kind": "regex",
+   "pattern": "\\bwithout\\s+a\\s+doubt\\b",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "social_cta_closer",
+   "id": "social_cta_closer-0",
+   "kind": "regex",
+   "pattern": "\\bthis\\s+one['’]?s?\\s+(?:is\\s+)?(?:well\\s+|totally\\s+|absolutely\\s+|definitely\\s+|really\\s+|truly\\s+|easily\\s+|more\\s+than\\s+)?worth\\s+(?:your\\s+time|the\\s+read|a\\s+read|every\\s+(?:minute|second)|reading|watching|a\\s+listen|a\\s+watch|a\\s+look|it)\\b",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "social_cta_closer",
+   "id": "social_cta_closer-1",
+   "kind": "regex",
+   "pattern": "\\bthis\\s+one['’]?s?\\s+(?:is\\s+)?a\\s+must[-\\s]?(?:read|watch|listen|see)\\b",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "social_cta_closer",
+   "id": "social_cta_closer-2",
+   "kind": "regex",
+   "pattern": "\\b(?:highly|strongly|can['’]?t|cannot)\\s+recommend\\w*\\s+(?:giving\\s+)?(?:this|it)\\s+(?:one\\s+)?a\\s+(?:read|listen|watch|look|go)\\b",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "social_cta_closer",
+   "id": "social_cta_closer-3",
+   "kind": "regex",
+   "pattern": "\\bdo\\s+yourself\\s+a\\s+favou?r\\s+and\\s+(?:read|watch|check\\s+out)\\s+(?:this|it)\\b",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "social_cta_closer",
+   "id": "social_cta_closer-4",
+   "kind": "regex",
+   "pattern": "\\byou\\s+(?:really\\s+)?(?:won['’]?t|do\\s*n['’]?t|will\\s+not|do\\s+not)\\s+want\\s+to\\s+miss\\s+this(?:\\s+one)?(?=\\s*(?:[:.!\\n]|$))",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "social_cta_closer",
+   "id": "social_cta_closer-5",
+   "kind": "regex",
+   "pattern": "(?:^|[,.!?:\\n]\\s{0,4})(?:you\\s+can\\s+)?thank\\s+me\\s+later\\b",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "social_cta_closer",
+   "id": "social_cta_closer-6",
+   "kind": "regex",
+   "pattern": "(?:^|[.!?:\\n]\\s{0,4})save\\s+this\\s+(?:one\\s+)?for\\s+later\\b",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "social_cta_closer",
+   "id": "social_cta_closer-7",
+   "kind": "regex",
+   "pattern": "\\bbookmark\\s+this(?:\\s+(?:one|post|thread))?(?=\\s*(?:[:.!\\n]|$))",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "social_cta_closer",
+   "id": "social_cta_closer-8",
+   "kind": "regex",
+   "pattern": "\\bdo\\s*n['’]?t\\s+sleep\\s+on\\s+this\\b",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "social_cta_closer",
+   "id": "social_cta_closer-9",
+   "kind": "regex",
+   "pattern": "\\btrust\\s+me,?\\s+(?:on\\s+this|you['’]?ll)\\b",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "unnecessary_hyphenation",
+   "id": "unnecessary_hyphenation-0",
+   "kind": "regex",
+   "pattern": "\\bresearch-impact\\s+aggregat(?:or|ion)s?\\b",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "unnecessary_hyphenation",
+   "id": "unnecessary_hyphenation-1",
+   "kind": "regex",
+   "pattern": "\\bdata-source\\s+strateg(?:y|ies)\\b",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "unnecessary_hyphenation",
+   "id": "unnecessary_hyphenation-2",
+   "kind": "regex",
+   "pattern": "\\bPython-package\\s+usage\\b",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "unnecessary_hyphenation",
+   "id": "unnecessary_hyphenation-3",
+   "kind": "regex",
+   "pattern": "\\bRust-crate\\s+usage\\b",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "unnecessary_hyphenation",
+   "id": "unnecessary_hyphenation-4",
+   "kind": "regex",
+   "pattern": "\\bsingle-Project\\s+Manifest\\b",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "unnecessary_hyphenation",
+   "id": "unnecessary_hyphenation-5",
+   "kind": "regex",
+   "pattern": "\\btotal-downloads\\s+figures?\\b",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "unnecessary_hyphenation",
+   "id": "unnecessary_hyphenation-6",
+   "kind": "regex",
+   "pattern": "\\blife-sciences-native\\s+citation\\s+count\\b",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "unnecessary_hyphenation",
+   "id": "unnecessary_hyphenation-7",
+   "kind": "regex",
+   "pattern": "\\bcode-base\\b",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "unnecessary_hyphenation",
+   "id": "unnecessary_hyphenation-8",
+   "kind": "regex",
+   "pattern": "\\bdata-set\\b",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "unnecessary_hyphenation",
+   "id": "unnecessary_hyphenation-9",
+   "kind": "regex",
+   "pattern": "\\btime-frame\\b",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "unnecessary_hyphenation",
+   "id": "unnecessary_hyphenation-10",
+   "kind": "regex",
+   "pattern": "\\broad-map\\b",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "unnecessary_hyphenation",
+   "id": "unnecessary_hyphenation-11",
+   "kind": "regex",
+   "pattern": " real-time ",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "unnecessary_hyphenation",
+   "id": "unnecessary_hyphenation-12",
+   "kind": "regex",
+   "pattern": "\\bin\\s+real-time(?=\\s*(?:[,.!?;:]|$)|\\s+(?:(?:across|as|automatically|because|but|continuously|during|dynamically|every|for|from|immediately|instantly|on|simultaneously|through|throughout|until|via|when|while|with|without)\\b))",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "unnecessary_hyphenation",
+   "id": "unnecessary_hyphenation-13",
+   "kind": "regex",
+   "pattern": "\\b(?:for|over)\\s+the\\s+long-term(?=\\s*(?:[,.!?;:]|$)|\\s+(?:across|because|but|by|during|for|from|on|through|throughout|until|via|when|while|with|without)\\b)",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "unnecessary_hyphenation",
+   "id": "unnecessary_hyphenation-14",
+   "kind": "regex",
+   "pattern": "long-term",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "unnecessary_hyphenation",
+   "id": "unnecessary_hyphenation-15",
+   "kind": "regex",
+   "pattern": "\\b(?:functions?|functioned|functioning|operates?|operated|operating|runs?|ran|running|works?|worked|working)\\s+out-of-the-box\\b",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "unnecessary_hyphenation",
+   "id": "unnecessary_hyphenation-16",
+   "kind": "regex",
+   "pattern": "out-of-the-box",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "hint": ""
+  },
+  {
+   "family": "bannedwords",
+   "id": "here-s-the-thing",
+   "kind": "phrase",
+   "pattern": "Here's the thing",
+   "source": "t0ddharris/slopster",
+   "hint": ""
+  },
+  {
+   "family": "bannedwords",
+   "id": "here-s-why-that-matters",
+   "kind": "phrase",
+   "pattern": "Here's why that matters",
+   "source": "t0ddharris/slopster",
+   "hint": ""
+  },
+  {
+   "family": "bannedwords",
+   "id": "here-s-where-this-gets",
+   "kind": "phrase",
+   "pattern": "Here's where this gets",
+   "source": "t0ddharris/slopster",
+   "hint": ""
+  },
+  {
+   "family": "bannedwords",
+   "id": "let-that-sink-in",
+   "kind": "phrase",
+   "pattern": "Let that sink in",
+   "source": "t0ddharris/slopster",
+   "hint": ""
+  },
+  {
+   "family": "bannedwords",
+   "id": "read-that-again",
+   "kind": "phrase",
+   "pattern": "Read that again",
+   "source": "t0ddharris/slopster",
+   "hint": ""
+  },
+  {
+   "family": "bannedwords",
+   "id": "full-stop",
+   "kind": "phrase",
+   "pattern": "Full stop",
+   "source": "t0ddharris/slopster",
+   "hint": ""
+  },
+  {
+   "family": "bannedwords",
+   "id": "and-that-changes-everything",
+   "kind": "phrase",
+   "pattern": "And that changes everything",
+   "source": "t0ddharris/slopster",
+   "hint": ""
+  },
+  {
+   "family": "bannedwords",
+   "id": "in-today-s-fast-paced-world",
+   "kind": "phrase",
+   "pattern": "In today's fast-paced world",
+   "source": "t0ddharris/slopster",
+   "hint": ""
+  },
+  {
+   "family": "bannedwords",
+   "id": "in-today-s-digital-age",
+   "kind": "phrase",
+   "pattern": "In today's digital age",
+   "source": "t0ddharris/slopster",
+   "hint": ""
+  },
+  {
+   "family": "bannedwords",
+   "id": "in-the-ever-evolving-landscape",
+   "kind": "phrase",
+   "pattern": "In the ever-evolving landscape",
+   "source": "t0ddharris/slopster",
+   "hint": ""
+  },
+  {
+   "family": "bannedwords",
+   "id": "imagine-a-world-where",
+   "kind": "phrase",
+   "pattern": "Imagine a world where",
+   "source": "t0ddharris/slopster",
+   "hint": ""
+  },
+  {
+   "family": "bannedwords",
+   "id": "it-s-important-to-note-that",
+   "kind": "phrase",
+   "pattern": "It's important to note that",
+   "source": "t0ddharris/slopster",
+   "hint": ""
+  },
+  {
+   "family": "bannedwords",
+   "id": "it-is-worth-noting-that",
+   "kind": "phrase",
+   "pattern": "It is worth noting that",
+   "source": "t0ddharris/slopster",
+   "hint": ""
+  },
+  {
+   "family": "bannedwords",
+   "id": "it-s-worth-mentioning-that",
+   "kind": "phrase",
+   "pattern": "It's worth mentioning that",
+   "source": "t0ddharris/slopster",
+   "hint": ""
+  },
+  {
+   "family": "bannedwords",
+   "id": "let-s-delve-into",
+   "kind": "phrase",
+   "pattern": "Let's delve into",
+   "source": "t0ddharris/slopster",
+   "hint": ""
+  },
+  {
+   "family": "bannedwords",
+   "id": "in-the-final-analysis",
+   "kind": "phrase",
+   "pattern": "In the final analysis",
+   "source": "t0ddharris/slopster",
+   "hint": ""
+  },
+  {
+   "family": "bannedwords",
+   "id": "this-begs-the-question",
+   "kind": "phrase",
+   "pattern": "This begs the question",
+   "source": "t0ddharris/slopster",
+   "hint": ""
+  },
+  {
+   "family": "bannedwords",
+   "id": "game-changer",
+   "kind": "phrase",
+   "pattern": "game-changer",
+   "source": "t0ddharris/slopster",
+   "hint": ""
+  },
+  {
+   "family": "bannedwords",
+   "id": "seamless-integration",
+   "kind": "phrase",
+   "pattern": "seamless integration",
+   "source": "t0ddharris/slopster",
+   "hint": ""
+  },
+  {
+   "family": "bannedwords",
+   "id": "effortless-setup",
+   "kind": "phrase",
+   "pattern": "effortless setup",
+   "source": "t0ddharris/slopster",
+   "hint": ""
+  },
+  {
+   "family": "bannedwords",
+   "id": "best-in-class",
+   "kind": "phrase",
+   "pattern": "best-in-class",
+   "source": "t0ddharris/slopster",
+   "hint": ""
+  },
+  {
+   "family": "bannedwords",
+   "id": "world-class",
+   "kind": "phrase",
+   "pattern": "world-class",
+   "source": "t0ddharris/slopster",
+   "hint": ""
+  },
+  {
+   "family": "bannedwords",
+   "id": "next-generation",
+   "kind": "phrase",
+   "pattern": "next-generation",
+   "source": "t0ddharris/slopster",
+   "hint": ""
+  },
+  {
+   "family": "bannedwords",
+   "id": "unleash",
+   "kind": "phrase",
+   "pattern": "unleash",
+   "source": "t0ddharris/slopster",
+   "hint": ""
+  },
+  {
+   "family": "bannedwords",
+   "id": "unleash-the-power-of",
+   "kind": "phrase",
+   "pattern": "unleash the power of",
+   "source": "t0ddharris/slopster",
+   "hint": ""
+  },
+  {
+   "family": "bannedwords",
+   "id": "unleash-the-potential-of",
+   "kind": "phrase",
+   "pattern": "unleash the potential of",
+   "source": "t0ddharris/slopster",
+   "hint": ""
+  },
+  {
+   "family": "bannedwords",
+   "id": "unleash-the-possibilities-of",
+   "kind": "phrase",
+   "pattern": "unleash the possibilities of",
+   "source": "t0ddharris/slopster",
+   "hint": ""
+  },
+  {
+   "family": "bannedwords",
+   "id": "full-potential",
+   "kind": "phrase",
+   "pattern": "full potential",
+   "source": "t0ddharris/slopster",
+   "hint": ""
+  },
+  {
+   "family": "bannedwords",
+   "id": "quiet-w",
+   "kind": "regex",
+   "pattern": "quiet\\w*",
+   "source": "t0ddharris/slopster",
+   "hint": ""
+  },
+  {
+   "family": "bannedwords",
+   "id": "sharp-w",
+   "kind": "regex",
+   "pattern": "sharp\\w*",
+   "source": "t0ddharris/slopster",
+   "hint": ""
+  },
+  {
+   "family": "bannedwords",
+   "id": "there-are-two-versions",
+   "kind": "phrase",
+   "pattern": "There are two versions",
+   "source": "t0ddharris/slopster",
+   "hint": ""
+  },
+  {
+   "family": "bannedwords",
+   "id": "nobody-warns-you-about",
+   "kind": "phrase",
+   "pattern": "nobody warns you about",
+   "source": "t0ddharris/slopster",
+   "hint": ""
+  },
+  {
+   "family": "bannedwords",
+   "id": "nobody-tells-you-about",
+   "kind": "phrase",
+   "pattern": "nobody tells you about",
+   "source": "t0ddharris/slopster",
+   "hint": ""
+  },
+  {
+   "family": "bannedwords",
+   "id": "no-one-warns-you-about",
+   "kind": "phrase",
+   "pattern": "no one warns you about",
+   "source": "t0ddharris/slopster",
+   "hint": ""
+  },
+  {
+   "family": "bannedwords",
+   "id": "no-one-tells-you-about",
+   "kind": "phrase",
+   "pattern": "no one tells you about",
+   "source": "t0ddharris/slopster",
+   "hint": ""
+  },
+  {
+   "family": "weakwords",
+   "id": "extremely",
+   "kind": "phrase",
+   "pattern": "extremely",
+   "source": "t0ddharris/slopster",
+   "hint": ""
+  },
+  {
+   "family": "weakwords",
+   "id": "incredibly",
+   "kind": "phrase",
+   "pattern": "incredibly",
+   "source": "t0ddharris/slopster",
+   "hint": ""
+  },
+  {
+   "family": "weakwords",
+   "id": "absolutely",
+   "kind": "phrase",
+   "pattern": "absolutely",
+   "source": "t0ddharris/slopster",
+   "hint": ""
+  },
+  {
+   "family": "weakwords",
+   "id": "definitely",
+   "kind": "phrase",
+   "pattern": "definitely",
+   "source": "t0ddharris/slopster",
+   "hint": ""
+  },
+  {
+   "family": "weakwords",
+   "id": "naturally",
+   "kind": "phrase",
+   "pattern": "naturally",
+   "source": "t0ddharris/slopster",
+   "hint": ""
+  },
+  {
+   "family": "weakwords",
+   "id": "surely",
+   "kind": "phrase",
+   "pattern": "surely",
+   "source": "t0ddharris/slopster",
+   "hint": ""
+  },
+  {
+   "family": "weakwords",
+   "id": "notwithstanding",
+   "kind": "phrase",
+   "pattern": "notwithstanding",
+   "source": "t0ddharris/slopster",
+   "hint": ""
+  },
+  {
+   "family": "weakwords",
+   "id": "that-being-said",
+   "kind": "phrase",
+   "pattern": "that being said",
+   "source": "t0ddharris/slopster",
+   "hint": ""
+  },
+  {
+   "family": "weakwords",
+   "id": "at-its-core",
+   "kind": "phrase",
+   "pattern": "at its core",
+   "source": "t0ddharris/slopster",
+   "hint": ""
+  },
+  {
+   "family": "weakwords",
+   "id": "to-put-it-simply",
+   "kind": "phrase",
+   "pattern": "to put it simply",
+   "source": "t0ddharris/slopster",
+   "hint": ""
+  },
+  {
+   "family": "weakwords",
+   "id": "in-order-to",
+   "kind": "phrase",
+   "pattern": "in order to",
+   "source": "t0ddharris/slopster",
+   "hint": ""
+  },
+  {
+   "family": "weakwords",
+   "id": "drift",
+   "kind": "phrase",
+   "pattern": "drift",
+   "source": "t0ddharris/slopster",
+   "hint": ""
+  },
+  {
+   "family": "weakwords",
+   "id": "shift",
+   "kind": "phrase",
+   "pattern": "shift",
+   "source": "t0ddharris/slopster",
+   "hint": ""
+  },
+  {
+   "family": "weakwords",
+   "id": "signal",
+   "kind": "phrase",
+   "pattern": "signal",
+   "source": "t0ddharris/slopster",
+   "hint": ""
+  },
+  {
+   "family": "weakwords",
+   "id": "lands",
+   "kind": "phrase",
+   "pattern": "lands",
+   "source": "t0ddharris/slopster",
+   "hint": ""
+  },
+  {
+   "family": "weakwords",
+   "id": "landed",
+   "kind": "phrase",
+   "pattern": "landed",
+   "source": "t0ddharris/slopster",
+   "hint": ""
+  },
+  {
+   "family": "openers",
+   "id": "isn-t-in-the-job-description",
+   "kind": "phrase",
+   "pattern": "isn't in the job description",
+   "source": "t0ddharris/slopster",
+   "hint": ""
+  },
+  {
+   "family": "openers",
+   "id": "not-in-the-job-description",
+   "kind": "phrase",
+   "pattern": "not in the job description",
+   "source": "t0ddharris/slopster",
+   "hint": ""
+  },
+  {
+   "family": "openers",
+   "id": "what-nobody-tells-you",
+   "kind": "phrase",
+   "pattern": "what nobody tells you",
+   "source": "t0ddharris/slopster",
+   "hint": ""
+  },
+  {
+   "family": "openers",
+   "id": "what-no-one-tells-you",
+   "kind": "phrase",
+   "pattern": "what no one tells you",
+   "source": "t0ddharris/slopster",
+   "hint": ""
+  },
+  {
+   "family": "openers",
+   "id": "nobody-tells-you-this",
+   "kind": "phrase",
+   "pattern": "nobody tells you this",
+   "source": "t0ddharris/slopster",
+   "hint": ""
+  },
+  {
+   "family": "openers",
+   "id": "the-part-that-people-everyone-skip-skips-miss-mi",
+   "kind": "regex",
+   "pattern": "the part (that )?(people|everyone) (skip|skips|miss|misses)",
+   "source": "t0ddharris/slopster",
+   "hint": ""
+  },
+  {
+   "family": "openers",
+   "id": "what-most-people-get-wrong-miss-overlook",
+   "kind": "regex",
+   "pattern": "what most people (get wrong|miss|overlook)",
+   "source": "t0ddharris/slopster",
+   "hint": ""
+  },
+  {
+   "family": "openers",
+   "id": "the-thing-nobody-no-one-does-tells-talks-about",
+   "kind": "regex",
+   "pattern": "the thing (nobody|no one) (does|tells|talks about)",
+   "source": "t0ddharris/slopster",
+   "hint": ""
+  },
+  {
+   "family": "openers",
+   "id": "here-s-what-nobody-no-one-tells-knows",
+   "kind": "regex",
+   "pattern": "here's what (nobody|no one) (tells|knows)",
+   "source": "t0ddharris/slopster",
+   "hint": ""
+  },
+  {
+   "family": "openers",
+   "id": "what-everyone-gets-wrong-misses",
+   "kind": "regex",
+   "pattern": "what everyone (gets wrong|misses)",
+   "source": "t0ddharris/slopster",
+   "hint": ""
+  },
+  {
+   "family": "wordiness",
+   "id": "a-number-of",
+   "kind": "phrase",
+   "pattern": "a number of",
+   "source": "retextjs/retext-simplify",
+   "hint": ""
+  },
+  {
+   "family": "wordiness",
+   "id": "accede-to",
+   "kind": "phrase",
+   "pattern": "accede to",
+   "source": "retextjs/retext-simplify",
+   "hint": ""
+  },
+  {
+   "family": "wordiness",
+   "id": "addressees-are-requested",
+   "kind": "phrase",
+   "pattern": "addressees are requested",
+   "source": "retextjs/retext-simplify",
+   "hint": ""
+  },
+  {
+   "family": "wordiness",
+   "id": "adjacent-to",
+   "kind": "phrase",
+   "pattern": "adjacent to",
+   "source": "retextjs/retext-simplify",
+   "hint": ""
+  },
+  {
+   "family": "wordiness",
+   "id": "adversely-impact",
+   "kind": "phrase",
+   "pattern": "adversely impact",
+   "source": "retextjs/retext-simplify",
+   "hint": ""
+  },
+  {
+   "family": "wordiness",
+   "id": "adversely-impact-on",
+   "kind": "phrase",
+   "pattern": "adversely impact on",
+   "source": "retextjs/retext-simplify",
+   "hint": ""
+  },
+  {
+   "family": "wordiness",
+   "id": "afford-an-opportunity",
+   "kind": "phrase",
+   "pattern": "afford an opportunity",
+   "source": "retextjs/retext-simplify",
+   "hint": ""
+  },
+  {
+   "family": "wordiness",
+   "id": "all-of",
+   "kind": "phrase",
+   "pattern": "all of",
+   "source": "retextjs/retext-simplify",
+   "hint": ""
+  },
+  {
+   "family": "wordiness",
+   "id": "along-the-lines-of",
+   "kind": "phrase",
+   "pattern": "along the lines of",
+   "source": "retextjs/retext-simplify",
+   "hint": ""
+  },
+  {
+   "family": "wordiness",
+   "id": "already-existing",
+   "kind": "phrase",
+   "pattern": "already existing",
+   "source": "retextjs/retext-simplify",
+   "hint": ""
+  },
+  {
+   "family": "wordiness",
+   "id": "and-or",
+   "kind": "phrase",
+   "pattern": "and/or",
+   "source": "retextjs/retext-simplify",
+   "hint": ""
+  },
+  {
+   "family": "wordiness",
+   "id": "arrive-onboard",
+   "kind": "phrase",
+   "pattern": "arrive onboard",
+   "source": "retextjs/retext-simplify",
+   "hint": ""
+  },
+  {
+   "family": "wordiness",
+   "id": "as-a-means-of",
+   "kind": "phrase",
+   "pattern": "as a means of",
+   "source": "retextjs/retext-simplify",
+   "hint": ""
+  },
+  {
+   "family": "wordiness",
+   "id": "as-of-yet",
+   "kind": "phrase",
+   "pattern": "as of yet",
+   "source": "retextjs/retext-simplify",
+   "hint": ""
+  },
+  {
+   "family": "wordiness",
+   "id": "as-prescribed-by",
+   "kind": "phrase",
+   "pattern": "as prescribed by",
+   "source": "retextjs/retext-simplify",
+   "hint": ""
+  },
+  {
+   "family": "wordiness",
+   "id": "as-to",
+   "kind": "phrase",
+   "pattern": "as to",
+   "source": "retextjs/retext-simplify",
+   "hint": ""
+  },
+  {
+   "family": "wordiness",
+   "id": "as-yet",
+   "kind": "phrase",
+   "pattern": "as yet",
+   "source": "retextjs/retext-simplify",
+   "hint": ""
+  },
+  {
+   "family": "wordiness",
+   "id": "at-the-present-time",
+   "kind": "phrase",
+   "pattern": "at the present time",
+   "source": "retextjs/retext-simplify",
+   "hint": ""
+  },
+  {
+   "family": "wordiness",
+   "id": "at-this-time",
+   "kind": "phrase",
+   "pattern": "at this time",
+   "source": "retextjs/retext-simplify",
+   "hint": ""
+  },
+  {
+   "family": "wordiness",
+   "id": "attributable-to",
+   "kind": "phrase",
+   "pattern": "attributable to",
+   "source": "retextjs/retext-simplify",
+   "hint": ""
+  },
+  {
+   "family": "wordiness",
+   "id": "be-advised",
+   "kind": "phrase",
+   "pattern": "be advised",
+   "source": "retextjs/retext-simplify",
+   "hint": ""
+  },
+  {
+   "family": "wordiness",
+   "id": "because-of-the-fact-that",
+   "kind": "phrase",
+   "pattern": "because of the fact that",
+   "source": "retextjs/retext-simplify",
+   "hint": ""
+  },
+  {
+   "family": "wordiness",
+   "id": "benefit-from",
+   "kind": "phrase",
+   "pattern": "benefit from",
+   "source": "retextjs/retext-simplify",
+   "hint": ""
+  },
+  {
+   "family": "wordiness",
+   "id": "by-means-of",
+   "kind": "phrase",
+   "pattern": "by means of",
+   "source": "retextjs/retext-simplify",
+   "hint": ""
+  },
+  {
+   "family": "wordiness",
+   "id": "by-virtue-of",
+   "kind": "phrase",
+   "pattern": "by virtue of",
+   "source": "retextjs/retext-simplify",
+   "hint": ""
+  },
+  {
+   "family": "wordiness",
+   "id": "close-proximity",
+   "kind": "phrase",
+   "pattern": "close proximity",
+   "source": "retextjs/retext-simplify",
+   "hint": ""
+  },
+  {
+   "family": "wordiness",
+   "id": "combat-environment",
+   "kind": "phrase",
+   "pattern": "combat environment",
+   "source": "retextjs/retext-simplify",
+   "hint": ""
+  },
+  {
+   "family": "wordiness",
+   "id": "comply-with",
+   "kind": "phrase",
+   "pattern": "comply with",
+   "source": "retextjs/retext-simplify",
+   "hint": ""
+  },
+  {
+   "family": "wordiness",
+   "id": "due-to-the-fact-that",
+   "kind": "phrase",
+   "pattern": "due to the fact that",
+   "source": "retextjs/retext-simplify",
+   "hint": ""
+  },
+  {
+   "family": "wordiness",
+   "id": "during-the-period",
+   "kind": "phrase",
+   "pattern": "during the period",
+   "source": "retextjs/retext-simplify",
+   "hint": ""
+  },
+  {
+   "family": "wordiness",
+   "id": "e-g",
+   "kind": "phrase",
+   "pattern": "e.g.",
+   "source": "retextjs/retext-simplify",
+   "hint": ""
+  },
+  {
+   "family": "wordiness",
+   "id": "each-and-every",
+   "kind": "phrase",
+   "pattern": "each and every",
+   "source": "retextjs/retext-simplify",
+   "hint": ""
+  },
+  {
+   "family": "wordiness",
+   "id": "effect-modifications",
+   "kind": "phrase",
+   "pattern": "effect modifications",
+   "source": "retextjs/retext-simplify",
+   "hint": ""
+  },
+  {
+   "family": "wordiness",
+   "id": "factual-evidence",
+   "kind": "phrase",
+   "pattern": "factual evidence",
+   "source": "retextjs/retext-simplify",
+   "hint": ""
+  },
+  {
+   "family": "wordiness",
+   "id": "failed-to",
+   "kind": "phrase",
+   "pattern": "failed to",
+   "source": "retextjs/retext-simplify",
+   "hint": ""
+  },
+  {
+   "family": "wordiness",
+   "id": "first-and-foremost",
+   "kind": "phrase",
+   "pattern": "first and foremost",
+   "source": "retextjs/retext-simplify",
+   "hint": ""
+  },
+  {
+   "family": "wordiness",
+   "id": "for-a-period-of",
+   "kind": "phrase",
+   "pattern": "for a period of",
+   "source": "retextjs/retext-simplify",
+   "hint": ""
+  },
+  {
+   "family": "wordiness",
+   "id": "for-the-purpose-of",
+   "kind": "phrase",
+   "pattern": "for the purpose of",
+   "source": "retextjs/retext-simplify",
+   "hint": ""
+  },
+  {
+   "family": "wordiness",
+   "id": "has-a-requirement-for",
+   "kind": "phrase",
+   "pattern": "has a requirement for",
+   "source": "retextjs/retext-simplify",
+   "hint": ""
+  },
+  {
+   "family": "wordiness",
+   "id": "has-no-effect",
+   "kind": "phrase",
+   "pattern": "has no effect",
+   "source": "retextjs/retext-simplify",
+   "hint": ""
+  },
+  {
+   "family": "wordiness",
+   "id": "honest-truth",
+   "kind": "phrase",
+   "pattern": "honest truth",
+   "source": "retextjs/retext-simplify",
+   "hint": ""
+  },
+  {
+   "family": "wordiness",
+   "id": "i-e",
+   "kind": "phrase",
+   "pattern": "i.e.",
+   "source": "retextjs/retext-simplify",
+   "hint": ""
+  },
+  {
+   "family": "wordiness",
+   "id": "if-and-when",
+   "kind": "phrase",
+   "pattern": "if and when",
+   "source": "retextjs/retext-simplify",
+   "hint": ""
+  },
+  {
+   "family": "wordiness",
+   "id": "in-a-timely-manner",
+   "kind": "phrase",
+   "pattern": "in a timely manner",
+   "source": "retextjs/retext-simplify",
+   "hint": ""
+  },
+  {
+   "family": "wordiness",
+   "id": "in-accordance-with",
+   "kind": "phrase",
+   "pattern": "in accordance with",
+   "source": "retextjs/retext-simplify",
+   "hint": ""
+  },
+  {
+   "family": "wordiness",
+   "id": "in-all-likelihood",
+   "kind": "phrase",
+   "pattern": "in all likelihood",
+   "source": "retextjs/retext-simplify",
+   "hint": ""
+  },
+  {
+   "family": "wordiness",
+   "id": "in-an-effort-to",
+   "kind": "phrase",
+   "pattern": "in an effort to",
+   "source": "retextjs/retext-simplify",
+   "hint": ""
+  },
+  {
+   "family": "wordiness",
+   "id": "in-between",
+   "kind": "phrase",
+   "pattern": "in between",
+   "source": "retextjs/retext-simplify",
+   "hint": ""
+  },
+  {
+   "family": "wordiness",
+   "id": "in-excess-of",
+   "kind": "phrase",
+   "pattern": "in excess of",
+   "source": "retextjs/retext-simplify",
+   "hint": ""
+  },
+  {
+   "family": "wordiness",
+   "id": "in-lieu-of",
+   "kind": "phrase",
+   "pattern": "in lieu of",
+   "source": "retextjs/retext-simplify",
+   "hint": ""
+  },
+  {
+   "family": "wordiness",
+   "id": "in-light-of-the-fact-that",
+   "kind": "phrase",
+   "pattern": "in light of the fact that",
+   "source": "retextjs/retext-simplify",
+   "hint": ""
+  },
+  {
+   "family": "wordiness",
+   "id": "in-many-cases",
+   "kind": "phrase",
+   "pattern": "in many cases",
+   "source": "retextjs/retext-simplify",
+   "hint": ""
+  },
+  {
+   "family": "wordiness",
+   "id": "in-order-that",
+   "kind": "phrase",
+   "pattern": "in order that",
+   "source": "retextjs/retext-simplify",
+   "hint": ""
+  },
+  {
+   "family": "wordiness",
+   "id": "in-order-for",
+   "kind": "phrase",
+   "pattern": "in order for",
+   "source": "retextjs/retext-simplify",
+   "hint": ""
+  },
+  {
+   "family": "wordiness",
+   "id": "in-regard-to",
+   "kind": "phrase",
+   "pattern": "in regard to",
+   "source": "retextjs/retext-simplify",
+   "hint": ""
+  },
+  {
+   "family": "wordiness",
+   "id": "in-relation-to",
+   "kind": "phrase",
+   "pattern": "in relation to",
+   "source": "retextjs/retext-simplify",
+   "hint": ""
+  },
+  {
+   "family": "wordiness",
+   "id": "in-some-instances",
+   "kind": "phrase",
+   "pattern": "in some instances",
+   "source": "retextjs/retext-simplify",
+   "hint": ""
+  },
+  {
+   "family": "wordiness",
+   "id": "in-the-amount-of",
+   "kind": "phrase",
+   "pattern": "in the amount of",
+   "source": "retextjs/retext-simplify",
+   "hint": ""
+  },
+  {
+   "family": "wordiness",
+   "id": "in-the-event-of",
+   "kind": "phrase",
+   "pattern": "in the event of",
+   "source": "retextjs/retext-simplify",
+   "hint": ""
+  },
+  {
+   "family": "wordiness",
+   "id": "in-the-near-future",
+   "kind": "phrase",
+   "pattern": "in the near future",
+   "source": "retextjs/retext-simplify",
+   "hint": ""
+  },
+  {
+   "family": "wordiness",
+   "id": "in-the-process-of",
+   "kind": "phrase",
+   "pattern": "in the process of",
+   "source": "retextjs/retext-simplify",
+   "hint": ""
+  },
+  {
+   "family": "wordiness",
+   "id": "in-view-of",
+   "kind": "phrase",
+   "pattern": "in view of",
+   "source": "retextjs/retext-simplify",
+   "hint": ""
+  },
+  {
+   "family": "wordiness",
+   "id": "in-view-of-the-above",
+   "kind": "phrase",
+   "pattern": "in view of the above",
+   "source": "retextjs/retext-simplify",
+   "hint": ""
+  },
+  {
+   "family": "wordiness",
+   "id": "inasmuch-as",
+   "kind": "phrase",
+   "pattern": "inasmuch as",
+   "source": "retextjs/retext-simplify",
+   "hint": ""
+  },
+  {
+   "family": "wordiness",
+   "id": "incumbent-upon",
+   "kind": "phrase",
+   "pattern": "incumbent upon",
+   "source": "retextjs/retext-simplify",
+   "hint": ""
+  },
+  {
+   "family": "wordiness",
+   "id": "inter-alia",
+   "kind": "phrase",
+   "pattern": "inter alia",
+   "source": "retextjs/retext-simplify",
+   "hint": ""
+  },
+  {
+   "family": "wordiness",
+   "id": "interpose-no-objection",
+   "kind": "phrase",
+   "pattern": "interpose no objection",
+   "source": "retextjs/retext-simplify",
+   "hint": ""
+  },
+  {
+   "family": "wordiness",
+   "id": "is-applicable-to",
+   "kind": "phrase",
+   "pattern": "is applicable to",
+   "source": "retextjs/retext-simplify",
+   "hint": ""
+  },
+  {
+   "family": "wordiness",
+   "id": "is-authorised-to",
+   "kind": "phrase",
+   "pattern": "is authorised to",
+   "source": "retextjs/retext-simplify",
+   "hint": ""
+  },
+  {
+   "family": "wordiness",
+   "id": "is-authorized-to",
+   "kind": "phrase",
+   "pattern": "is authorized to",
+   "source": "retextjs/retext-simplify",
+   "hint": ""
+  },
+  {
+   "family": "wordiness",
+   "id": "is-in-consonance-with",
+   "kind": "phrase",
+   "pattern": "is in consonance with",
+   "source": "retextjs/retext-simplify",
+   "hint": ""
+  },
+  {
+   "family": "wordiness",
+   "id": "is-responsible-for",
+   "kind": "phrase",
+   "pattern": "is responsible for",
+   "source": "retextjs/retext-simplify",
+   "hint": ""
+  },
+  {
+   "family": "wordiness",
+   "id": "it-is",
+   "kind": "phrase",
+   "pattern": "it is",
+   "source": "retextjs/retext-simplify",
+   "hint": ""
+  },
+  {
+   "family": "wordiness",
+   "id": "it-is-essential",
+   "kind": "phrase",
+   "pattern": "it is essential",
+   "source": "retextjs/retext-simplify",
+   "hint": ""
+  },
+  {
+   "family": "wordiness",
+   "id": "it-is-requested",
+   "kind": "phrase",
+   "pattern": "it is requested",
+   "source": "retextjs/retext-simplify",
+   "hint": ""
+  },
+  {
+   "family": "wordiness",
+   "id": "limited-number",
+   "kind": "phrase",
+   "pattern": "limited number",
+   "source": "retextjs/retext-simplify",
+   "hint": ""
+  },
+  {
+   "family": "wordiness",
+   "id": "not-certain",
+   "kind": "phrase",
+   "pattern": "not certain",
+   "source": "retextjs/retext-simplify",
+   "hint": ""
+  },
+  {
+   "family": "wordiness",
+   "id": "not-many",
+   "kind": "phrase",
+   "pattern": "not many",
+   "source": "retextjs/retext-simplify",
+   "hint": ""
+  },
+  {
+   "family": "wordiness",
+   "id": "not-often",
+   "kind": "phrase",
+   "pattern": "not often",
+   "source": "retextjs/retext-simplify",
+   "hint": ""
+  },
+  {
+   "family": "wordiness",
+   "id": "not-unless",
+   "kind": "phrase",
+   "pattern": "not unless",
+   "source": "retextjs/retext-simplify",
+   "hint": ""
+  },
+  {
+   "family": "wordiness",
+   "id": "not-unlike",
+   "kind": "phrase",
+   "pattern": "not unlike",
+   "source": "retextjs/retext-simplify",
+   "hint": ""
+  },
+  {
+   "family": "wordiness",
+   "id": "not-later-than",
+   "kind": "phrase",
+   "pattern": "not later than",
+   "source": "retextjs/retext-simplify",
+   "hint": ""
+  },
+  {
+   "family": "wordiness",
+   "id": "null-and-void",
+   "kind": "phrase",
+   "pattern": "null and void",
+   "source": "retextjs/retext-simplify",
+   "hint": ""
+  },
+  {
+   "family": "wordiness",
+   "id": "one-particular",
+   "kind": "phrase",
+   "pattern": "one particular",
+   "source": "retextjs/retext-simplify",
+   "hint": ""
+  },
+  {
+   "family": "wordiness",
+   "id": "owing-to-the-fact-that",
+   "kind": "phrase",
+   "pattern": "owing to the fact that",
+   "source": "retextjs/retext-simplify",
+   "hint": ""
+  },
+  {
+   "family": "wordiness",
+   "id": "pass-away",
+   "kind": "phrase",
+   "pattern": "pass away",
+   "source": "retextjs/retext-simplify",
+   "hint": ""
+  },
+  {
+   "family": "wordiness",
+   "id": "point-in-time",
+   "kind": "phrase",
+   "pattern": "point in time",
+   "source": "retextjs/retext-simplify",
+   "hint": ""
+  },
+  {
+   "family": "wordiness",
+   "id": "prior-to",
+   "kind": "phrase",
+   "pattern": "prior to",
+   "source": "retextjs/retext-simplify",
+   "hint": ""
+  },
+  {
+   "family": "wordiness",
+   "id": "provided-that",
+   "kind": "phrase",
+   "pattern": "provided that",
+   "source": "retextjs/retext-simplify",
+   "hint": ""
+  },
+  {
+   "family": "wordiness",
+   "id": "provides-guidance-for",
+   "kind": "phrase",
+   "pattern": "provides guidance for",
+   "source": "retextjs/retext-simplify",
+   "hint": ""
+  },
+  {
+   "family": "wordiness",
+   "id": "pursuant-to",
+   "kind": "phrase",
+   "pattern": "pursuant to",
+   "source": "retextjs/retext-simplify",
+   "hint": ""
+  },
+  {
+   "family": "wordiness",
+   "id": "put-simply",
+   "kind": "phrase",
+   "pattern": "put simply",
+   "source": "retextjs/retext-simplify",
+   "hint": ""
+  },
+  {
+   "family": "wordiness",
+   "id": "readily-apparent",
+   "kind": "phrase",
+   "pattern": "readily apparent",
+   "source": "retextjs/retext-simplify",
+   "hint": ""
+  },
+  {
+   "family": "wordiness",
+   "id": "refer-back",
+   "kind": "phrase",
+   "pattern": "refer back",
+   "source": "retextjs/retext-simplify",
+   "hint": ""
+  },
+  {
+   "family": "wordiness",
+   "id": "relative-to",
+   "kind": "phrase",
+   "pattern": "relative to",
+   "source": "retextjs/retext-simplify",
+   "hint": ""
+  },
+  {
+   "family": "wordiness",
+   "id": "set-forth-in",
+   "kind": "phrase",
+   "pattern": "set forth in",
+   "source": "retextjs/retext-simplify",
+   "hint": ""
+  },
+  {
+   "family": "wordiness",
+   "id": "should-you-wish",
+   "kind": "phrase",
+   "pattern": "should you wish",
+   "source": "retextjs/retext-simplify",
+   "hint": ""
+  },
+  {
+   "family": "wordiness",
+   "id": "similar-to",
+   "kind": "phrase",
+   "pattern": "similar to",
+   "source": "retextjs/retext-simplify",
+   "hint": ""
+  },
+  {
+   "family": "wordiness",
+   "id": "span-across",
+   "kind": "phrase",
+   "pattern": "span across",
+   "source": "retextjs/retext-simplify",
+   "hint": ""
+  },
+  {
+   "family": "wordiness",
+   "id": "state-of-the-art",
+   "kind": "phrase",
+   "pattern": "state-of-the-art",
+   "source": "retextjs/retext-simplify",
+   "hint": ""
+  },
+  {
+   "family": "wordiness",
+   "id": "successfully-complete",
+   "kind": "phrase",
+   "pattern": "successfully complete",
+   "source": "retextjs/retext-simplify",
+   "hint": ""
+  },
+  {
+   "family": "wordiness",
+   "id": "take-action-to",
+   "kind": "phrase",
+   "pattern": "take action to",
+   "source": "retextjs/retext-simplify",
+   "hint": ""
+  },
+  {
+   "family": "wordiness",
+   "id": "the-month-of",
+   "kind": "phrase",
+   "pattern": "the month of",
+   "source": "retextjs/retext-simplify",
+   "hint": ""
+  },
+  {
+   "family": "wordiness",
+   "id": "the-undersigned",
+   "kind": "phrase",
+   "pattern": "the undersigned",
+   "source": "retextjs/retext-simplify",
+   "hint": ""
+  },
+  {
+   "family": "wordiness",
+   "id": "the-use-of",
+   "kind": "phrase",
+   "pattern": "the use of",
+   "source": "retextjs/retext-simplify",
+   "hint": ""
+  },
+  {
+   "family": "wordiness",
+   "id": "there-are",
+   "kind": "phrase",
+   "pattern": "there are",
+   "source": "retextjs/retext-simplify",
+   "hint": ""
+  },
+  {
+   "family": "wordiness",
+   "id": "there-is",
+   "kind": "phrase",
+   "pattern": "there is",
+   "source": "retextjs/retext-simplify",
+   "hint": ""
+  },
+  {
+   "family": "wordiness",
+   "id": "this-day-and-age",
+   "kind": "phrase",
+   "pattern": "this day and age",
+   "source": "retextjs/retext-simplify",
+   "hint": ""
+  },
+  {
+   "family": "wordiness",
+   "id": "time-period",
+   "kind": "phrase",
+   "pattern": "time period",
+   "source": "retextjs/retext-simplify",
+   "hint": ""
+  },
+  {
+   "family": "wordiness",
+   "id": "took-advantage-of",
+   "kind": "phrase",
+   "pattern": "took advantage of",
+   "source": "retextjs/retext-simplify",
+   "hint": ""
+  },
+  {
+   "family": "wordiness",
+   "id": "under-the-provisions-of",
+   "kind": "phrase",
+   "pattern": "under the provisions of",
+   "source": "retextjs/retext-simplify",
+   "hint": ""
+  },
+  {
+   "family": "wordiness",
+   "id": "until-such-time-as",
+   "kind": "phrase",
+   "pattern": "until such time as",
+   "source": "retextjs/retext-simplify",
+   "hint": ""
+  },
+  {
+   "family": "wordiness",
+   "id": "various-different",
+   "kind": "phrase",
+   "pattern": "various different",
+   "source": "retextjs/retext-simplify",
+   "hint": ""
+  },
+  {
+   "family": "wordiness",
+   "id": "whether-or-not",
+   "kind": "phrase",
+   "pattern": "whether or not",
+   "source": "retextjs/retext-simplify",
+   "hint": ""
+  },
+  {
+   "family": "wordiness",
+   "id": "with-reference-to",
+   "kind": "phrase",
+   "pattern": "with reference to",
+   "source": "retextjs/retext-simplify",
+   "hint": ""
+  },
+  {
+   "family": "wordiness",
+   "id": "with-respect-to",
+   "kind": "phrase",
+   "pattern": "with respect to",
+   "source": "retextjs/retext-simplify",
+   "hint": ""
+  },
+  {
+   "family": "wordiness",
+   "id": "with-the-exception-of",
+   "kind": "phrase",
+   "pattern": "with the exception of",
+   "source": "retextjs/retext-simplify",
+   "hint": ""
+  },
+  {
+   "family": "wordiness",
+   "id": "your-office",
+   "kind": "phrase",
+   "pattern": "your office",
+   "source": "retextjs/retext-simplify",
+   "hint": ""
+  },
+  {
+   "family": "noaislop-phrase",
+   "id": "to-be-honest",
+   "kind": "phrase",
+   "pattern": "to be honest",
+   "source": "petergyang/no-ai-slop",
+   "hint": ""
+  },
+  {
+   "family": "noaislop-phrase",
+   "id": "deep",
+   "kind": "phrase",
+   "pattern": "deep",
+   "source": "petergyang/no-ai-slop",
+   "hint": ""
+  }
+ ],
+ "upstream_weights": {
+  "tier1": 5,
+  "tier1-clarity": 3,
+  "tier2": 3,
+  "tier3": 2,
+  "transition": 2,
+  "chatbot": 8,
+  "sycophantic": 8,
+  "filler": 2,
+  "generic-conclusion": 3,
+  "lets-construction": 2,
+  "reasoning-artifact": 6,
+  "acknowledgment-loop": 3,
+  "significance-inflation": 4,
+  "vague-attribution": 5,
+  "hollow-intensifier": 2,
+  "emotional-flatline": 2,
+  "lingering-attention": 3,
+  "novelty-inflation": 3,
+  "cutoff-disclaimer": 10,
+  "template-phrase": 3,
+  "false-concession": 2,
+  "rhetorical-question": 2,
+  "confidence-calibration": 2,
+  "em-dash": 4,
+  "uniformity": 5,
+  "formatting": 3,
+  "tier3-phrase": 3,
+  "tier3-phrase-cluster": 12,
+  "hashtag-stuff": 12,
+  "bullet-np-list": 10,
+  "hedge-stack": 6,
+  "future-narrative": 12,
+  "real-actual-inflation": 5,
+  "social-cta-closer": 8,
+  "performed-insight": 3,
+  "negation-chain": 5,
+  "dev-blog-boilerplate": 3,
+  "formulaic-opener": 8,
+  "speculative-opener": 8,
+  "launch-intro": 8,
+  "crowd-contrast": 6,
+  "fake-casual-prop": 8,
+  "title-case-header": 4,
+  "parenthetical-hedge": 3,
+  "smart-punct-signature": 6,
+  "punct-distribution": 6,
+  "fnword-trigram-entropy": 5,
+  "cross-para-burstiness": 5,
+  "normalization-flag": 9,
+  "low-ttr": 3,
+  "ai-placeholder": 10,
+  "ai-citation-markup": 15,
+  "ai-utm-source": 12,
+  "unnecessary-hyphenation": 0
+ },
+ "dropped": [
+  [
+   "conorbronsdon/avoid-ai-writing",
+   "emotional_flatline-5",
+   " Multiline flag (",
+   "missing ), unterminated subpattern at position 16"
+  ]
+ ],
+ "salvaged": [
+  [
+   "conorbronsdon/avoid-ai-writing",
+   "launch_intros-0"
+  ],
+  [
+   "conorbronsdon/avoid-ai-writing",
+   "launch_intros-1"
+  ],
+  [
+   "conorbronsdon/avoid-ai-writing",
+   "performed_insight-5"
+  ],
+  [
+   "conorbronsdon/avoid-ai-writing",
+   "social_cta_closer-5"
+  ],
+  [
+   "conorbronsdon/avoid-ai-writing",
+   "social_cta_closer-6"
+  ]
+ ]
+}

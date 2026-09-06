@@ -4,6 +4,49 @@ Chronological, append-only. Ingests, syntheses-filed-back-from-query, and lint p
 
 Entry format — keep the `## [YYYY-MM-DD] <action> | <subject>` prefix consistent so the log stays grep-able: `grep "^## \[" log.md | tail -10`.
 
+## [2026-09-05] skip | GPT-6 Astra on OpenRouter — web clipper captured title only, no article body
+
+## [2026-09-05] skip | Can AI design circuit boards yet? — web clipper captured title only, no article body
+
+## [2026-09-04] ingest | CORAL: Towards Autonomous Multi-Agent Evolution for Open-Ended Discovery (arXiv:2604.01658)
+
+- New source page: `pages/sources/2026-09-04-coral-towards-autonomous-multi-agent-evolution-for-open-ende.md`
+- New concept page: `pages/concepts/autonomous-multi-agent-evolution.md` — CORAL paradigm; shared persistent memory + asynchronous execution + heartbeat interventions + evaluator separation; 3-10× improvement over fixed evolutionary baselines; SOTA on 10 tasks; 1363→1103 on Anthropic kernel task; founding source; paper #126
+- New concept page: `pages/concepts/open-ended-discovery.md` — problem class where progress requires sustained search + knowledge accumulation; no fixed termination criterion; knowledge reuse is structural; evaluator-separation required; founding source
+- Updated: `pages/concepts/agentic-evaluation.md` — D55 section added (autonomous multi-agent evolution as inference-time discovery paradigm; 1363→1103 concrete result; Auctus delivery surface #52); source added to frontmatter; last_updated 2026-09-04
+- Updated: `pages/concepts/agentic-rl-training.md` — 8th axis section added (CORAL as non-gradient evolutionary complement; strongest positive result for persistent-memory multi-agent coordination); source added to frontmatter; [[autonomous-multi-agent-evolution]] and [[open-ended-discovery]] added to Related; last_updated 2026-09-04
+- Updated: `pages/entities/auctus-systems-and-ops.md` — source added to frontmatter; delivery surface #52 comment prepended; last_updated 2026-09-04
+- Updated: `pages/entities/jarvis.md` — source added to frontmatter; last_updated 2026-09-04
+- Updated: `index.md` — new source row (Sources, newest-first); two new concept rows [[autonomous-multi-agent-evolution]] and [[open-ended-discovery]] (Concepts)
+- §4a check: source page → [[auctus-systems-and-ops]] ✓ (entity) + [[jarvis]] ✓ (entity); [[autonomous-multi-agent-evolution]] → [[auctus-systems-and-ops]] ✓ + [[jarvis]] ✓; [[open-ended-discovery]] → [[auctus-systems-and-ops]] ✓ + [[jarvis]] ✓; reverse links on [[auctus-systems-and-ops]] ✓ and [[jarvis]] ✓; no orphans
+
+## [2026-09-03] ingest | SeerGuard: A Safety Framework for Mobile GUI Agents via World Model Prediction (arXiv:2607.15550)
+
+- New source page: `pages/sources/2026-09-03-seerguard-a-safety-framework-for-mobile-gui-agents-via-world.md`
+- New concept page: `pages/concepts/mobile-gui-agent-safety.md` — pre-execution world-model risk prediction for mobile GUI agents; SAWM (Safety-Augmented World Model) jointly performs semantic next-state prediction + safety risk scoring before execution; founding source; Auctus delivery surface #51; paper #125
+- Updated: `pages/concepts/containment-verification.md` — eighth source added; pre-execution prevention layer section added to safety stack table and body; [[mobile-gui-agent-safety]] added to Connections; last_updated 2026-09-03
+- Updated: `pages/concepts/on-device-mobile-agents.md` — second source added; Safety dimension section added (SeerGuard as upstream prevention complement to PalmClaw's typed-tool execution boundary); [[mobile-gui-agent-safety]] added to Related; last_updated 2026-09-03
+- Updated: `pages/entities/auctus-systems-and-ops.md` — source added to frontmatter; delivery surface #51 comment prepended; last_updated 2026-09-03
+- Updated: `pages/entities/jarvis.md` — source added to frontmatter
+- Updated: `index.md` — new source row (Sources, newest-first); new concept row [[mobile-gui-agent-safety]] (Concepts)
+- §4a check: source page → [[auctus-systems-and-ops]] ✓ (entity) + [[jarvis]] ✓ (entity); [[mobile-gui-agent-safety]] → [[auctus-systems-and-ops]] ✓ + [[jarvis]] ✓; reverse links on [[auctus-systems-and-ops]] ✓ and [[jarvis]] ✓; no orphans
+
+## [2026-09-03] ingest | Isolation as a First-Class Principle for LLM-Agent System Safety (arXiv:2607.12406)
+
+- New source page: `pages/sources/2026-09-03-isolation-as-a-first-class-principle-for-llm-agent-system-sa.md`
+- New concept page: `pages/concepts/llm-agent-isolation-taxonomy.md` — five-boundary taxonomy (user-agent / agent-tool / agent-execution / agent-agent / system-environment); maps each of the six existing [[containment-verification]] stack layers to its boundary axis; surfaces agent-agent and system-environment as open gaps in the current stack; Auctus delivery surface #50; paper #124
+- Updated: `pages/concepts/containment-verification.md` — seventh source added; new "Cross-boundary taxonomy layer" section mapping the six-layer stack to boundary axes; [[llm-agent-isolation-taxonomy]] added to Connections; last_updated 2026-09-03
+- Updated: `pages/entities/auctus-systems-and-ops.md` — source added to frontmatter; delivery surface #50 comment prepended; last_updated 2026-09-03
+- Updated: `pages/entities/jarvis.md` — source added to frontmatter; last_updated 2026-09-03
+- Updated: `index.md` — new source row (Sources, newest-first); new concept row [[llm-agent-isolation-taxonomy]] (Concepts)
+- §4a check: source page → [[auctus-systems-and-ops]] ✓ (entity) + [[jarvis]] ✓ (entity); [[llm-agent-isolation-taxonomy]] → [[auctus-systems-and-ops]] ✓ + [[jarvis]] ✓; reverse links on [[auctus-systems-and-ops]] ✓ and [[jarvis]] ✓; no orphans
+
+## [2026-09-03] skip | Ask HN: Why are OpenAI, Claude, and Grok simultaneously down? Coincidence?
+
+- Clipping body contains only the word "Comments" — web clipper captured the HN link but no actual comments or content.
+- No claims, quotes, or data present. Nothing to ingest.
+- Raw file retained at `raw/web/2026-09-03-ask-hn-why-are-openai-claude-and-grok-simultaneously-down-co.md`.
+
 ## [2026-09-02] ingest | Mechanism Design for Alignment and Control (arXiv:2609.01595)
 
 - New source page: `pages/sources/2026-09-02-mechanism-design-for-alignment-and-control.md`

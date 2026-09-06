@@ -3,6 +3,7 @@
 _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing note._
 
 - [morning-digest] JARVIS/wiki/raw/agents/chairman/morning-digest-2026-09-02.md — overnight fleet rollup
+- [morning-digest] JARVIS/wiki/raw/agents/chairman/morning-digest-2026-09-05.md — overnight fleet rollup
 
 ## For your task tool
 
@@ -206,3 +207,79 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-09-02 18:58] kenny FAILED — no brief filed (cost $0.71, turns=11, see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\kenny\2026-09-02T18-19-35.log)
 - [2026-09-02 20:16] feed-puller dropped 5 new clipping(s) into the triage queue
 - [2026-09-02 20:18] clipping ingested (auto): **Mechanism Design for Alignment and Control**
+[2026-09-03 11:38] aston ran — JARVIS/wiki/raw/agents/aston/2026-09-01-failed-ai-shelfware-nj-re-ib.md (turns=6, cost=$5.7169)
+[2026-09-03 11:39] kenny FAILED — no brief filed (cost $1.45, turns=4, see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\kenny\2026-09-03T11-25-28.log)
+[2026-09-03T12:08:15] [P0] chairman escalation — jarvis: Hermes Day 37: Midas + Pagani + Rolls all Unknown agent — Alt. Ego content chain + Auctus proof-page blocked; model pin check 08-31 shows all 16 seats dead  Brief: JARVIS/wiki/raw/agents/chairman/2026-09-02-executive-brief.md
+[2026-09-03T12:08:16] [P1] chairman escalation — auctus: EFK Group 09-02 meeting: was the 1pm discovery call with Randy (Head of AI) completed? Capture outcome + set next action — only deal past contacted stage  Brief: JARVIS/wiki/raw/agents/chairman/2026-09-02-executive-brief.md
+[2026-09-03T12:08:16] [P1] chairman escalation — auctus: BHS Richard Woodhold 551-655-4130: 14d since warm convo — call today, send proposal; first named-pain lead in 10+ weeks  Brief: JARVIS/wiki/raw/agents/chairman/2026-09-02-executive-brief.md
+[2026-09-03T12:08:16] [P1] chairman escalation — auctus: 25 NJ title leads (BMW 09-01) routed by dyno 09-02 — cruise + apex sequences staged for approval; approve this batch to activate the title vertical  Brief: JARVIS/wiki/raw/agents/bmw/2026-09-01-nj-title-settlement-targets.md
+[2026-09-03T12:08:16] [P1] chairman escalation — auctus: Sept 10 calls/wk ramp target is TODAY — current rate 0/wk; 3rd consecutive monthly milestone miss; compass refresh on Auctus ramp is needed  Brief: JARVIS/wiki/raw/agents/chairman/2026-09-03-executive-brief.md
+[2026-09-03 12:09] chairman ran — JARVIS/wiki/raw/agents/chairman/2026-09-03-executive-brief.md (turns=15, cost=$0.7121)
+[2026-09-03 12:11] bmw ran — JARVIS/wiki/raw/agents/bmw/2026-09-03-njny-ib-pe.md (turns=9, cost=$13.2309)
+[2026-09-03 12:40] pirate ran — JARVIS/wiki/raw/agents/pirate/2026-09-03-wirehouse-adv-vein-and-the-first-judge-lane-lapse.md (turns=9, cost=$15.3261)
+[2026-09-03 12:40] vision SKIPPED — daily budget $30 hit (today: $77.03589535)
+[2026-09-03 12:42] kenny FAILED — API 429: You've hit your monthly spend limit ┬╖ raise it at claude.ai/settings/usage?from=cc_cli_limit_message ┬╖ your session limit resets 4pm (America/New_York)
+[2026-09-03 12:52] chairman FAILED — API 429: You've hit your monthly spend limit ┬╖ raise it at claude.ai/settings/usage?from=cc_cli_limit_message ┬╖ your session limit resets 4pm (America/New_York)
+[2026-09-03 12:55] inbox-processor SKIPPED — daily budget $30 hit (today: $77.03589535)
+[2026-09-03 13:00] dyno SKIPPED — daily budget $30 hit (today: $77.03589535)
+[2026-09-03 13:06] lambo FAILED — API 429: You've hit your monthly spend limit ┬╖ raise it at claude.ai/settings/usage?from=cc_cli_limit_message ┬╖ your session limit resets 4pm (America/New_York)
+[2026-09-03 14:01] hunter SKIPPED — daily budget $30 hit (today: $77.03589535)
+- [2026-09-03 14:06] feed-puller dropped 5 new clipping(s) into the triage queue
+[2026-09-03 14:10] ferrari SKIPPED — daily budget $30 hit (today: $77.03589535)
+[2026-09-03 14:16] extro SKIPPED — daily budget $30 hit (today: $77.03589535)
+- [2026-09-03 15:01] [SHELL-DENIED] `explorer shell:AppsFolder\Microsoft.WindowsTerminal_8wekyb3d8bbwe!App` — not on allowlist
+[2026-09-03 15:01] kenny FAILED — API 429: You've hit your monthly spend limit ┬╖ raise it at claude.ai/settings/usage?from=cc_cli_limit_message ┬╖ your session limit resets 4pm (America/New_York)
+- [2026-09-03 17:33] [SHELL-DENIED] `powershell.exe -command "Add-Type -AssemblyName System.Windows.Forms; [System.Windows.Forms.Application]::SetSuspendState([System.Windows.Forms.PowerState]::Suspend, $false, $false)"` — not on allowlist
+- [2026-09-03 17:33] [CLIP-REVIEW] **Ask HN: Why are OpenAI, Claude, and Grok simultaneously down? Coincidence?** -- auto-ingest returned no verdict (`SKIPPED — empty capture (body = "Comments" only, no content)`), run `/ingest 2026-09-03-ask-hn-why-are-openai-claude-and-grok-simultaneously-down-co` manually
+[2026-09-03 22:03] kenny FAILED — no brief filed (cost $2.16, turns=13, see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\kenny\2026-09-03T21-50-15.log)
+- [2026-09-03 22:05] feed-puller dropped 5 new clipping(s) into the triage queue
+- [2026-09-03 22:08] clipping ingested (auto): **Isolation as a First-Class Principle for LLM-Agent System Safety: Concepts, Taxonomy, Challenges and Future Directions**
+- [2026-09-03 22:14] clipping ingested (auto): **SeerGuard: A Safety Framework for Mobile GUI Agents via World Model Prediction**
+- [2026-09-03 22:20] [CLIP-DEFER] **Which tools do Claude, Codex and Cursor choose? We measured 17k runs to find out** -- brief at queue/clippings/2026-09-03-which-tools-do-claude-codex-and-cursor-choose-we-measured-17.md
+[2026-09-04 11:06] extro FAILED — API 429: You've hit your monthly spend limit ┬╖ raise it at claude.ai/settings/usage?from=cc_cli_limit_message ┬╖ your session limit resets 2:20pm (America/New_York)
+- [2026-09-04 11:09] From those, if we've chosen well, we should be able to take the derivative of the part 1.
+[2026-09-04 11:13] pirate SKIPPED — daily budget $30 hit (today: $52.8425937)
+[2026-09-04 11:26] bmw FAILED — API 429: You've hit your monthly spend limit ┬╖ raise it at claude.ai/settings/usage?from=cc_cli_limit_message ┬╖ your session limit resets 2:20pm (America/New_York)
+- [2026-09-04 11:35] You're kind of simpler in and go.
+[2026-09-04 11:36] chairman FAILED — API 429: You've hit your monthly spend limit ┬╖ raise it at claude.ai/settings/usage?from=cc_cli_limit_message ┬╖ your session limit resets 2:20pm (America/New_York)
+[2026-09-04 11:45] vision SKIPPED — daily budget $30 hit (today: $52.8425937)
+[2026-09-04 11:56] chairman FAILED — API 429: You've hit your monthly spend limit ┬╖ raise it at claude.ai/settings/usage?from=cc_cli_limit_message ┬╖ your session limit resets 2:20pm (America/New_York)
+[2026-09-04 12:00] inbox-processor SKIPPED — daily budget $30 hit (today: $52.8425937)
+- [2026-09-04 12:07] That doesn't do his poke.
+[2026-09-04 12:24] lambo FAILED — API 429: You've hit your monthly spend limit ┬╖ raise it at claude.ai/settings/usage?from=cc_cli_limit_message ┬╖ your session limit resets 2:20pm (America/New_York)
+- [2026-09-04 12:28] feed-puller dropped 5 new clipping(s) into the triage queue
+[2026-09-04 12:50] kenny FAILED — API 429: You've hit your monthly spend limit ┬╖ raise it at claude.ai/settings/usage?from=cc_cli_limit_message ┬╖ your session limit resets 2:20pm (America/New_York)
+[2026-09-04 12:50] hunter SKIPPED — daily budget $30 hit (today: $52.8425937)
+[2026-09-04 12:56] aston SKIPPED — daily budget $30 hit (today: $52.8425937)
+- [2026-09-04 14:22] clipping ingested (auto): **CORAL: Towards Autonomous Multi-Agent Evolution for Open-Ended Discovery**
+[2026-09-04 15:12] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-09-04-markets-preclose.md (turns=11, cost=$1.6844)
+[2026-09-04 16:22] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-09-04-markets-close.md (turns=11, cost=$1.3384)
+[2026-09-05 10:33] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-09-05-markets-open.md (turns=4, cost=$1.8396)
+[2026-09-05 10:37] kenny FAILED — no brief filed (cost $0.7, turns=9, see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\kenny\2026-09-05T10-34-20.log)
+
+- [reels] Alt. Ego re-render made NO progress: free commit stayed under 99 GB for 0 min. 33 reels still stale. Close Chrome/Electron apps overnight or lower the floor. (2026-09-05)
+[2026-09-05 11:07] pirate SKIPPED — daily budget $30 hit (today: $48.7157727)
+[2026-09-05 11:07] extro ran — JARVIS/wiki/raw/agents/extro/2026-09-05-daily-networking-pass.md (turns=12, cost=$9.1899)
+[2026-09-05 12:54] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-09-05-markets-midday.md (turns=5, cost=$1.5991)
+
+- [reels] Alt. Ego re-render STOPPED on DISK: only 0.71 GB free, floor is 3 GB. 14 reels still stale. A render fails with ENOSPC after burning 2-5 min of CPU, so it will not retry until space is freed. (2026-09-05)
+[2026-09-05T14:03:45] [P0] chairman escalation — jarvis: Hermes Day 38+: Midas + Pagani still Unknown agent -- Alt. Ego reels are NOW POSTABLE (12/41 pass brand audit 09-05) but the content chain stays dark until profiles are fixed  Brief: JARVIS/wiki/raw/agents/chairman/2026-09-03-executive-brief.md
+[2026-09-05T14:04:17] [P1] chairman escalation — auctus: EFK Group 09-02 meeting outcome unknown -- only concrete discovery in 10+ weeks; set next action (proposal or follow-up date) before it decays  Brief: JARVIS/wiki/raw/agents/chairman/2026-09-03-executive-brief.md
+[2026-09-05T14:04:18] [P1] chairman escalation — auctus: BHS Richard Woodhold 551-655-4130: 15d since warm convo ('wants lead gen'), proposal never sent -- call today and send proposal  Brief: areas/auctus/lambo/board.md
+[2026-09-05T14:04:18] [P1] chairman escalation — auctus: Stanton ACV still null 12d after the close -- log the price; first close ever; Keel cost-to-serve calc + Aston case-study both blocked without it  Brief: areas/auctus/lambo/board.md
+[2026-09-05T14:04:38] [P1] chairman escalation — alt-ego: Alt. Ego: 12 reels are postable TODAY (brand-conformance pass 09-05) -- Kenneth can post reel #1 manually without any agent; nightly renderer adds more each night  Brief: areas/alt-ego/state.md
+[2026-09-05T14:04:38] [P1] chairman escalation — alt-ego: Alt. Ego backend .env is 18d stale (AUTH_MODE=supabase, no DATABASE_URL) -- every auth route 503s; fix is 5 env vars, takes minutes, unblocks 0->first user  Brief: areas/alt-ego/state.md
+[2026-09-05 14:05] vision SKIPPED — daily budget $30 hit (today: $65.886534)
+[2026-09-05 14:06] chairman ran — JARVIS/wiki/raw/agents/chairman/2026-09-05-executive-brief.md (turns=17, cost=$1.2103)
+[2026-09-05 14:17] chairman ran — JARVIS/wiki/raw/agents/chairman/morning-digest-2026-09-05.md (turns=16, cost=$1.0386)
+[2026-09-05 14:20] inbox-processor SKIPPED — daily budget $30 hit (today: $66.4330741)
+[2026-09-05 14:27] bmw ran — JARVIS/wiki/raw/agents/bmw/2026-09-05-njny-vc-startups.md (turns=6, cost=$9.5863)
+[2026-09-05 14:30] bugatti SKIPPED — daily budget $30 hit (today: $67.2128921)
+- [2026-09-05 14:40] feed-puller dropped 4 new clipping(s) into the triage queue
+[2026-09-05 14:40] lambo ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\lambo\2026-09-05T14-35-37.log) (turns=19, cost=$1.2222)
+- [2026-09-05 14:42] [CLIP-REVIEW] **Can AI design circuit boards yet?** -- auto-ingest returned no verdict (`SKIPPED — web clipper captured title only, no article body.`), run `/ingest 2026-09-04-can-ai-design-circuit-boards-yet` manually
+[2026-09-05 14:45] hunter SKIPPED — daily budget $30 hit (today: $68.064453)
+- [2026-09-05 14:44] [CLIP-REVIEW] **GPT-6 Astra on OpenRouter** -- auto-ingest returned no verdict (`SKIPPED — GPT-6 Astra on OpenRouter — web clipper captured title only, no article body`), run `/ingest 2026-09-04-gpt-6-astra-on-openrouter` manually
+[2026-09-05 14:50] berkshire SKIPPED — daily budget $30 hit (today: $68.7890355)
+[2026-09-05 15:12] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-09-05-markets-preclose.md (turns=6, cost=$1.5496)
+- [2026-09-05 20:02] feed-puller dropped 3 new clipping(s) into the triage queue

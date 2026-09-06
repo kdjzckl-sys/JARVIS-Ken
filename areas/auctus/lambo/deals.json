@@ -1,6 +1,6 @@
 {
   "pipeline": "auctus",
-  "updated": "2026-09-02",
+  "updated": "2026-09-04",
   "deals": [
     {
       "id": "bond-new-york",
@@ -26697,8 +26697,8 @@
       "subtitle": "Eleanor Kubacki · Founder, President & CEO",
       "stage": "meeting",
       "acv": null,
-      "next_action": "Work / contact",
-      "next_touch": "2026-08-31",
+      "next_action": "Confirm 09-02 meeting outcome — call Randy (Head of AI) 609-393-5838 to follow up",
+      "next_touch": "2026-09-03",
       "source": "bmw:2026-08-27-njny-ai-investment-signal",
       "priority": "green",
       "qual": {
@@ -26721,7 +26721,7 @@
       },
       "notes": "80 Hamilton Ave Suite 100, Trenton NJ 08611 (also a DC office). Strongest signal in this batch: a named owner-operator who has already spent on AI, measured a return, and is publicly extending it into client delivery - budget precedent exists, and the owner IS the decision seat. Angle: she is productizing her internal win for clients by hand; Auctus sells that build-out layer. · Signal: Bought and deployed a customized AI platform holding the agency's knowledge base, workflows, financials and performance data; publicly reported a 20-22% productivity gain and said she is now extending AI-built video, content and social capabilities to clients. Called AI 'the biggest business revolution we have ever seen' on the NJBIZ AI panel. (2026-08-10) · BMW fit 5 / signal 5 / reach 4 · Trenton, \n\nMeeting Wednesday 1pm with Randy ( Head of AI)",
       "created": "2026-08-28",
-      "updated": "2026-09-01"
+      "updated": "2026-09-03"
     },
     {
       "id": "oneill-logistics",
@@ -31998,6 +31998,801 @@
       "notes": "5 · signal HQ DM Financial Plaza, 221 South Warren St, Syracuse NY 13202; offices Auburn, Binghamton, Schenectady NY + Tampa FL. Direct extension x220 published on his firm bio (dmcpas.com 403s WebFetch, serves to curl). FAR overhead audits / A&E / construction / government-contractor niche = ops-heavy compliance workpaper volume. No PE; no COO or firm administrator published. · BMW fit 0 / signal 4 / reach 4 · Syracuse, NY",
       "created": "2026-09-02",
       "updated": "2026-09-02"
+    },
+    {
+      "id": "turnspire-capital-partners-llc",
+      "title": "Turnspire Capital Partners LLC",
+      "subtitle": "Vijay Joshi · Director of Portfolio Operations",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-09-03-njny-ib-pe",
+      "priority": null,
+      "qual": {
+        "fit": 48,
+        "intent": 0,
+        "score": 48,
+        "band": "warm",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "646-558-1617",
+        "linkedin": "https://www.linkedin.com/in/vijay-a-joshi/"
+      },
+      "notes": "HQ 1185 Avenue of the Americas Ste 1405 per SEC Form ADV Item 1.F (CRD 311053, SEC-registered, ACTIVE). Phone is the ADV Item 1.F firm telephone - the website publishes none and the PR contact on releases is Gasthalter & Co (agency), not the firm. Joshi is the exact buyer seat (portfolio operations; ex-Hidden Harbor VP where he built SOPs across portcos). Fallback DM: Fang Fang Fu, CFO/CCO. Team page 12 incl. 2 senior advisors; no CTO/data seat. No email found. · Signal: Acquired Hulcher Services (mission-critical rail infrastructure) 2026-08-19, eleven weeks after selling USG Water Solutions to Warren Equity (2026-06-03) - one platform in, one out, on an 11-person team with a single Director of Portfolio Operations (2026-08-19) · BMW fit 5 / signal 5 / reach 4 · New York, NY",
+      "created": "2026-09-03",
+      "updated": "2026-09-03"
+    },
+    {
+      "id": "branford-castle-partners",
+      "title": "Branford Castle Partners",
+      "subtitle": "James Reddington · Chief Financial Officer",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-09-03-njny-ib-pe",
+      "priority": null,
+      "qual": {
+        "fit": 40,
+        "intent": 0,
+        "score": 40,
+        "band": "warm",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "212-317-2004"
+      },
+      "notes": "NY office (150 E 58th St, 38th Fl, +1 212-317-2004) is listed first on the team page; Boca Raton FL is secondary. Reddington's bio: 'manages the financial, administrative and accounting operations of a global portfolio of companies' - the ops seat. LIVENESS CAVEAT: IAPD shows Branford Castle Partners, L.P. (CRD 269942) INACTIVE - ERA status withdrawn 2018-08-14, no current SEC or state registration under this name; liveness rests on the firm's own 2026-08-26 release and PRNewswire. Ask which entity is the registered adviser on the call. Alternate DM: John S. Castle, President & CEO. No identity-matched LinkedIn (a UK namesake only). No email found. · Signal: Fund I completed the sale of Vitrek to KKR-backed Industrial Physics 2026-08-26 (fifth Fund I exit); Marubeni anchored the new flagship fund 2026-03-02; Lafayette Instrument closed its fifth add-on (Sutter Instrument) May 2026 - exits, a new fund and add-ons in one half on a 13-person team (2026-08-26) · BMW fit 4 / signal 5 / reach 3 · New York, NY",
+      "created": "2026-09-03",
+      "updated": "2026-09-03"
+    },
+    {
+      "id": "prysm-capital-lp",
+      "title": "Prysm Capital, L.P.",
+      "subtitle": "Julia Choi · Operating Partner",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-09-03-njny-ib-pe",
+      "priority": null,
+      "qual": {
+        "fit": 36,
+        "intent": 0,
+        "score": 36,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": true
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "609-651-5125",
+        "linkedin": "https://www.linkedin.com/in/juliachoi/"
+      },
+      "notes": "NJ principal office confirmed by ADV Item 1.F (300 Witherspoon St Ste 202, Princeton) and the IAPD API (CRD 304961, ACTIVE, ADV filed 2026-03-30); NY and SF are branch offices. Phone is the ADV-declared firm line (read from Item 1.F by the 2026-08-27 BMW pass). Choi is the only Operating Partner (ex-Snap global ops finance, ex-Recora chief of staff); fallback DM Bernadette Mentor, Principal, CFO & CCO. Fit 3: growth/VC rather than buyout, so the sellable load is portfolio + LP reporting, not post-close integration. No CTO/data seat. No email found. · Signal: Led ALSO's $150M Series D at a $1B valuation and announced a Rivian-ecosystem investment the same day, 2026-08-19; HappyRobot Series C 2026-08-04; Electra Aviation facility 2026-07-21 - four portfolio announcements in five weeks (2026-08-19) · src: https://prysmcapital.com/news · BMW fit 3 / signal 5 / reach 4 · Princeton, NJ",
+      "created": "2026-09-03",
+      "updated": "2026-09-03"
+    },
+    {
+      "id": "tailwind-capital",
+      "title": "Tailwind Capital",
+      "subtitle": "Syed O. Mohsin, CPA · Partner & Chief Financial Officer",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-09-03-njny-ib-pe",
+      "priority": null,
+      "qual": {
+        "fit": 38,
+        "intent": 0,
+        "score": 38,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "212-271-3800",
+        "linkedin": "https://www.linkedin.com/in/syed-mohsin-cpa-6787998/"
+      },
+      "notes": "HQ 299 Park Ave 4th Fl per ADV Item 1.F (CRD 156562, ACTIVE); phone is the ADV Item 1.F firm line and matches the website. Mohsin is Partner/CFO on ADV Schedule A (seat since 01/2020) and at tailwind.com/team/syed-o-mohsin/. No COO or portfolio-operations title on the roster - the finance seat owns the workflow. Website /team/ and /our-team/ 404; /people/ is the live path. No CTO/data seat. No email found. · Signal: Cloud for Good acquired StackNexus 2026-08-03; Valor Fleet Services closed three add-ons in 18 days (2026-06-12, 06-22, 06-30); exited Cumming Group 2026-06-25 and Colony Hardware 2026-02-18; promotions plus four associate hires announced 2026-03-26 - add-on velocity across three platforms on a 29-person team (2026-08-03) · BMW fit 4 / signal 4 / reach 3 · New York, NY",
+      "created": "2026-09-03",
+      "updated": "2026-09-03"
+    },
+    {
+      "id": "dfw-capital-partners",
+      "title": "DFW Capital Partners",
+      "subtitle": "Cheri E. Lieberman · Chief Financial Officer",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-09-03-njny-ib-pe",
+      "priority": null,
+      "qual": {
+        "fit": 40,
+        "intent": 0,
+        "score": 40,
+        "band": "warm",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": true
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "201-836-6000",
+        "linkedin": "https://www.linkedin.com/in/cheri-lieberman-a637b611/"
+      },
+      "notes": "HQ 156 5th Ave Ste 1100 New York per website; IAPD principal office NY (CRD 157337, ACTIVE). Phone is the firm's published main line (201 area code is the legacy Teaneck NJ number). Lieberman is CFO since 2015 (ex-Charterhouse EVP/CFO/CCO); Lynette Ashby is CCO/GC. Finance seat is five deep (CFO, Director of Finance, Controller, Fund Controller, Director of IR) - the reporting load is real. No CTO/data seat. No email found. · Signal: Hired Jake Schuckman as Vice President and promoted Hunter Ostad to Vice President, release dated 2026-07-16 citing 'strong momentum throughout 2026'; portfolio add-ons Singlepoint/Healix 2026-06-16 and North American Rail Solutions/Queen City Railroad 2026-05-13 (2026-07-16) · BMW fit 4 / signal 4 / reach 4 · New York, NY",
+      "created": "2026-09-03",
+      "updated": "2026-09-03"
+    },
+    {
+      "id": "odyssey-investment-partners-llc",
+      "title": "Odyssey Investment Partners, LLC",
+      "subtitle": "Douglas M. (Doug) Hitchner · Managing Principal & Chief Operating Officer",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-09-03-njny-ib-pe",
+      "priority": null,
+      "qual": {
+        "fit": 34,
+        "intent": 0,
+        "score": 34,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": true
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "212-351-7900"
+      },
+      "notes": "HQ 590 Madison Ave 39th Fl per team page; IAPD CRD 160990 ACTIVE NY. Phone is the published firm line. Hitchner = COO on ADV Schedule A (2026-08-27 pass), Bloomberg, Equilar, and the firm's own 2025-07-30 Notice of Executive Officers PDF; bio at odysseyinvestment.com/team/doug-hitchner/. Fit 3: ~$7.9B AUM is upper-middle-market, at the top of the lane's band. No personal LinkedIn surfaced. No CTO/data seat visible. No email found. · Signal: Majority investment in TransPak (packaging and logistics for data-center and semiconductor hardware) announced 2026-07-14; five promotions effective 2026-01-01 including a finance-team Senior Associate; $1.325B sale of Applied Technical Services to SGS agreed July 2025 (2026-07-14) · BMW fit 3 / signal 4 / reach 4 · New York, NY",
+      "created": "2026-09-03",
+      "updated": "2026-09-03"
+    },
+    {
+      "id": "centre-lane-partners-llc",
+      "title": "Centre Lane Partners, LLC",
+      "subtitle": "Upacala Mapatuna · President & Managing Director",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-09-03-njny-ib-pe",
+      "priority": null,
+      "qual": {
+        "fit": 38,
+        "intent": 0,
+        "score": 38,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": true
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "(646) 843-0710"
+      },
+      "notes": "New York dateline on the release. About page names three people (co-founders Quinn Morgan and Ken Lau; President Mapatuna). Phone carried from the 2026-08-27 BMW pass (main line; not re-published on the current site - confirm on dial). Not found under 'Centre Lane' in the IAPD name search, so the registered adviser entity may carry a different legal name; liveness rests on the firm's own July 2026 release. Headcount not published. No personal LinkedIn surfaced (company page only). No email found. · Signal: Completed the sale of Vexos to East West Manufacturing 2026-07-06 after more than doubling revenue and 4x EBITDA under ownership (own release); firm LinkedIn shows a Business Development / Deal hire posted in 2026 (2026-07-06) · BMW fit 4 / signal 4 / reach 3 · New York, NY",
+      "created": "2026-09-03",
+      "updated": "2026-09-03"
+    },
+    {
+      "id": "cornell-capital",
+      "title": "Cornell Capital",
+      "subtitle": "Jennifer (Jenn) Cattier · Partner, Chief Operating Officer & Chief Compliance Officer",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-09-03-njny-ib-pe",
+      "priority": null,
+      "qual": {
+        "fit": 40,
+        "intent": 0,
+        "score": 40,
+        "band": "warm",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "212-818-8980",
+        "linkedin": "https://www.linkedin.com/in/jennifer-cattier-69ab0a9/"
+      },
+      "notes": "HQ 499 Park Ave 21st Fl per ADV Item 1.F (CRD 226779, ACTIVE); phone is the ADV Item 1.F firm line. Team page lists 'Jenn Cattier - Partner, COO & CCO' plus a Senior Portfolio Operations Manager (Engy Gadelmawla) and a Chief Administrative Officer (Krystl Hall) - three ops seats under one COO. No CTO/data seat. IAPD name collision: four other 'Cornell Capital' advisers exist (OK, CA, Clarence Center NY, Olean NY) - CRD 226779 is the right one. No email found. · Signal: Ingenovis Health strategic capital investment announced 2026-05-28; PureStar add-on of Emerald Textiles 2026-01-07 (own news page); Cattier promoted to Partner Dec 2024 - the COO seat is empowered and 20 months into the title (2026-05-28) · BMW fit 4 / signal 4 / reach 4 · New York, NY",
+      "created": "2026-09-03",
+      "updated": "2026-09-03"
+    },
+    {
+      "id": "kinderhook-industries-llc",
+      "title": "Kinderhook Industries, LLC",
+      "subtitle": "Louis Aurelio · Managing Director & Chief Administrative Officer",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-09-03-njny-ib-pe",
+      "priority": null,
+      "qual": {
+        "fit": 34,
+        "intent": 0,
+        "score": 34,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "212-201-6780",
+        "linkedin": "https://www.linkedin.com/in/louis-aurelio-6711645/"
+      },
+      "notes": "HQ 505 Fifth Ave 25th Fl per ADV Item 1.F and the website contact page (which publishes no phone); phone is the ADV Item 1.F firm line (CRD 160193, ACTIVE). Aurelio is the firm-operations seat (CAO; ex-investment Principal; SuperReturn CFO/COO speaker); fallbacks Lisa Schmidt (CFO) and Blake Cholost (Deputy CFO). Fit 3: the Enhabit deal is upper-middle-market and the firm sits above the lane's lower-mid target. No CTO/data seat. No email found. · Signal: Closed the $1.1B take-private of Enhabit (home health and hospice; NYSE-delisted) 2026-05-15, announced 2026-02-22 - a public-company integration landing on a 30-person firm (2026-05-15) · BMW fit 3 / signal 4 / reach 4 · New York, NY",
+      "created": "2026-09-03",
+      "updated": "2026-09-03"
+    },
+    {
+      "id": "amerra-capital-management-llc",
+      "title": "AMERRA Capital Management, LLC",
+      "subtitle": "Karl W. Schwarzfeld · Managing Director, Chief Operating Officer",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-09-03-njny-ib-pe",
+      "priority": null,
+      "qual": {
+        "fit": 32,
+        "intent": 0,
+        "score": 32,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": true
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "212-710-8033",
+        "linkedin": "https://www.linkedin.com/in/karl-schwarzfeld-9236a3280"
+      },
+      "notes": "NJ principal office confirmed by ADV Item 1.F (61 W Palisade Ave Ste 2B, Englewood) and IAPD (CRD 155860, ACTIVE). Team page publishes the same address with 212-710-8021; ADV Item 1.F carries 212-710-8033 - both are firm lines. Schwarzfeld's own bio: oversight of accounting, finance, operations, IT and compliance. Fit 3: credit-heavy strategy with Brazil-based consultants; the sellable load is fund/LP reporting rather than post-close integration. No CTO/data seat. No email found. · Signal: Announced full repayment of a US$25M senior secured pre-export facility by Usina Enersugar 2026-04-20; independent VIVE sustainability assurance on the Natural Capital credit strategy 2026-02-23; management buyout completed Dec 2024 - a newly owner-operated 16-person shop reporting to LPs on two strategies (2026-04-20) · BMW fit 3 / signal 3 / reach 4 · Englewood, NJ",
+      "created": "2026-09-03",
+      "updated": "2026-09-03"
+    },
+    {
+      "id": "saw-mill-capital-llc",
+      "title": "Saw Mill Capital L.L.C.",
+      "subtitle": "Brian O'Reilly, CPA · Chief Operating Officer & Chief Financial Officer",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-09-03-njny-ib-pe",
+      "priority": null,
+      "qual": {
+        "fit": 44,
+        "intent": 0,
+        "score": 44,
+        "band": "warm",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "(914) 741-1300",
+        "linkedin": "https://www.linkedin.com/in/brian-o-reilly-152a94/"
+      },
+      "notes": "HQ 555 Pleasantville Rd, South Bldg Ste 220, Briarcliff Manor (Westchester) per website and IAPD (CRD 156472, ACTIVE). Phone is the published firm line. O'Reilly joined 2024 and owns 'all financial, accounting, and operational functions of the firm and funds'; roster also carries a Director of Value Creation - Finance (Ben Small) and a nine-person fund finance / portfolio administration group - textbook ops-heavy sponsor. No CTO/data seat. No email found. · Signal: Fund III partnership with Fidelity Memorial Group (deathcare consolidator) announced 2026-03-09; portfolio company Rasa Floors added Floors First Nashville; Fund III ($435M, Nov 2024) is in deployment (2026-03-09) · BMW fit 5 / signal 3 / reach 4 · Briarcliff Manor, NY",
+      "created": "2026-09-03",
+      "updated": "2026-09-03"
+    },
+    {
+      "id": "tamarix-capital-partners",
+      "title": "Tamarix Capital Partners",
+      "subtitle": "Alina Stupakevich · Chief Financial Officer",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-09-03-njny-ib-pe",
+      "priority": null,
+      "qual": {
+        "fit": 36,
+        "intent": 0,
+        "score": 36,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "(212) 430-8400",
+        "linkedin": "https://www.linkedin.com/in/alinastupakevich/"
+      },
+      "notes": "HQ 445 Park Ave 17th Fl per ADV Item 1.F (Tamarix Capital Management, LLC, CRD 307494, ACTIVE); phone is the ADV Item 1.F firm line. Stupakevich confirmed CFO on the firm's own bio page (tamarixcapital.com/team_member/alina-stupakevich/) - leads finance, accounting and fund administration; ex-Standish Management. Website /team/ and /news/ 404 - use /team_member/ and /category/capital-news/. ADV Item 5.A did not extract; headcount is an inference. No email found. · Signal: Provided financing for a family-office-led acquisition of a transportation management services provider, announced 2026-03-25 (2026-03-25) · src: https://tamarixcapital.com/category/capital-news/ · BMW fit 4 / signal 3 / reach 3 · New York, NY",
+      "created": "2026-09-03",
+      "updated": "2026-09-03"
+    },
+    {
+      "id": "stellex-capital-management",
+      "title": "Stellex Capital Management",
+      "subtitle": "Anthony J. (Tony) Braddock · Chief Financial Officer",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-09-03-njny-ib-pe",
+      "priority": null,
+      "qual": {
+        "fit": 36,
+        "intent": 0,
+        "score": 36,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": true
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "212-710-2323"
+      },
+      "notes": "HQ 900 Third Ave 25th Fl per ADV Item 1.F (CRD 174278, ACTIVE); phone is the ADV Item 1.F firm line (website /contact and /news 404). Braddock = CFO on ADV Schedule A (seat since 03/2014) and on the team page. Alternate opener: Jason Henderson, Head of Portfolio Talent (new seat, Jan 2026); Amy Alisdairi is Chief Talent Officer. Only a same-name Marsh USA LinkedIn surfaced - left blank. Team page paginates 7 pages; page 1 read, no CTO/data seat seen. No email found. · Signal: Stood up a new Portfolio Talent Group, appointing Jason Henderson (Head of Portfolio Talent) and Mariano Malvicino (Director of Portfolio Talent) 2026-01-15; acquired a stake in Beaufort 2026-01-06; Supply Chain Operating Partner hired 2025-07-29 - building portfolio-services headcount one seat at a time (2026-01-15) · BMW fit 4 / signal 3 / reach 3 · New York, NY",
+      "created": "2026-09-03",
+      "updated": "2026-09-03"
+    },
+    {
+      "id": "tenex-capital-management-lp",
+      "title": "Tenex Capital Management, L.P.",
+      "subtitle": "Ben Kramer · CFO / Chief Compliance Officer",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-09-03-njny-ib-pe",
+      "priority": null,
+      "qual": {
+        "fit": 38,
+        "intent": 0,
+        "score": 38,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": true
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "(212) 457-1138",
+        "linkedin": "https://www.linkedin.com/in/ben-kramer-b10b5212"
+      },
+      "notes": "HQ 60 E 42nd St Fl 50 per ADV Item 1.F and website (CRD 157077, ACTIVE); Fort Lauderdale is a branch. Phone is the published firm line and equals ADV Item 1.F. Kramer = 'BENJAMIN DAVID, CCO & CFO' on ADV Schedule A (seat since 10/2013) and tenexcm.com/member/ben-kramer/. Roster also carries Matt Wheeler (Operating Partner) and a four-person finance team. No CTO/data seat. No email found. · Signal: Recapitalization of Perennial Services Group with Brentwood Associates completed 2026-01-12; formed the Aqua Alliance pool platform by combining United Aqua Group and Blue Haven Pools 2026-01-07; Blue Haven acquired 2025-12-03 - a two-company merger integration plus a recap inside six weeks (2026-01-12) · src: https://www.tenexcm.com/news · BMW fit 4 / signal 3 / reach 4 · New York, NY",
+      "created": "2026-09-03",
+      "updated": "2026-09-03"
+    },
+    {
+      "id": "corporate-fuel-advisors",
+      "title": "Corporate Fuel Advisors",
+      "subtitle": "John C. Simons · Partner",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-09-03-njny-ib-pe",
+      "priority": null,
+      "qual": {
+        "fit": 40,
+        "intent": 0,
+        "score": 40,
+        "band": "warm",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "email": "john@corporatefuel.com",
+        "phone": "646-572-0419",
+        "linkedin": "https://www.linkedin.com/in/johnsimons1/"
+      },
+      "notes": "HQ 20 W 9th St #1 New York (main 212.260.2743); San Diego is secondary. Direct dial 646-572-0419, mobile 917-921-5273 and email john@corporatefuel.com are published on Simons' own bio page (corporatefuel.com/team/john-c-simons) - the only first-party direct line on this list. Broker-dealer affiliate Corporate Fuel Securities LLC, FINRA CRD 139124. No ops-titled seat on a 15-person roster (4 partners, 2 MDs, 2 senior advisors, 5 analysts, 2 associates, 1 EA) - the DAK-shape 'absence is the opener' case. No CTO/data seat. · Signal: Promoted Philip Annacone and Robert Lubin to Partner 2026-02-06 (own release), doubling the partner bench to four; sector M&A commentary published 2026-02-12, 02-13 and 04-22 (2026-02-06) · BMW fit 4 / signal 3 / reach 5 · New York, NY",
+      "created": "2026-09-03",
+      "updated": "2026-09-03"
+    },
+    {
+      "id": "windrose-health-investors-llc",
+      "title": "WindRose Health Investors, LLC",
+      "subtitle": "Michael J. Spiciarich · CFO / CCO",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-09-04-njny-ib-pe",
+      "priority": null,
+      "qual": {
+        "fit": 50,
+        "intent": 0,
+        "score": 50,
+        "band": "warm",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": true
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "212-887-2195",
+        "linkedin": "https://www.linkedin.com/in/michael-spiciarich-7ba31a9"
+      },
+      "notes": "HQ 375 Park Ave 28th Fl per ADV Item 1.F (CRD 160311, ACTIVE). Phone is the DIRECT tel: link on Spiciarich's own card at windrose.com/team/ (each team member carries a 212-887-21xx / 212-377-39xx direct dial; the ADV Item 1.F line 212-887-2105 is Director of Finance Teri Myers' card). Spiciarich = 'CCO' on ADV Schedule A (03/2018) and 'CFO / CCO' on the team page; finance bench under him: Director of Finance, Fund Controller, Associate Fund Controller. Twelve Operating Partners on the roster = the value-creation load is real. No CTO/data seat. No email found. NET-NEW this run (from the 09-03 ADV-only queue). · Signal: Completed the recapitalization of Verified Clinical Trials 2026-08-06; completed the sale of Altruix to Frazier Healthcare 2026-05-28; launched WindRose Gradient 2026-04-02; Clariness add-on under SubjectWell Feb 2026 - a recap, an exit and a platform launch inside five months on a 22-person firm with twelve Operating Partners (2026-08-06) · BMW fit 5 / signal 5 / reach 5 · New York, NY",
+      "created": "2026-09-04",
+      "updated": "2026-09-04"
+    },
+    {
+      "id": "leeds-equity-partners",
+      "title": "Leeds Equity Partners",
+      "subtitle": "Annie Shick, CPA · Chief Financial Officer",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-09-04-njny-ib-pe",
+      "priority": null,
+      "qual": {
+        "fit": 42,
+        "intent": 0,
+        "score": 42,
+        "band": "warm",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": true
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "212-835-2000",
+        "linkedin": "https://www.linkedin.com/in/annie-shick-cpa-9b9b128b"
+      },
+      "notes": "HQ 65 E 55th St 25th Fl per ADV Item 1.F (CRD 161956, ACTIVE); phone is the ADV Item 1.F firm line and is printed on the team page. Shick = 'CFO/CCO' on ADV Schedule A (05/2022) and 'Chief Financial Officer' at leedsequity.com/team/members (ex-CFO Z Capital). Alternate ops seat: Danielle Klimchak, Chief Administrative Officer (https://www.linkedin.com/in/daniellederrico). No CTO/data/digital title on the members page. Fit 4 rather than 5: the $1.9B flagship sits at the top of the lane's band by fund size, but headcount and deal size (K-12 and training services) are lower-mid. No email found. NET-NEW this run (from the 09-03 ADV-only queue). · Signal: Sold OptionMetrics to Equality Asset Management 2026-08-05 and agreed the sale of datacenterHawk to S&P Global 2026-07-28 (carve-out from Simplify Compliance); closed the latest fund at $1.9B above target 2026-04-10; engage2learn add-on 2026-08-27; 'continues expansion of team amid firm growth' 2026-01-12 - two exits, a carve-out and a new fund in deployment on a 37-person firm (2026-08-05) · BMW fit 4 / signal 5 / reach 4 · New York, NY",
+      "created": "2026-09-04",
+      "updated": "2026-09-04"
+    },
+    {
+      "id": "argand-partners-lp",
+      "title": "Argand Partners, LP",
+      "subtitle": "David Faiman, CPA · Chief Financial Officer & Director of Portfolio Operations",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-09-04-njny-ib-pe",
+      "priority": null,
+      "qual": {
+        "fit": 46,
+        "intent": 0,
+        "score": 46,
+        "band": "warm",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": true
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "212-588-6470",
+        "linkedin": "https://www.linkedin.com/in/davidfaiman"
+      },
+      "notes": "HQ 28 W 44th St Ste 501 per ADV Item 1.F (CRD 282127, ACTIVE); phone is the ADV Item 1.F firm line (website publishes none). Faiman = 'CHIEF FINANCIAL OFFICER 04/2025' on ADV Schedule A and 'Chief Financial Officer & Director of Portfolio Operations' on his own bio page (argandequity.com/team/david-faiman/) - ex-CFO of three portfolio companies and one public company; bio says he has overseen IT. Exact buyer seat for the pitch. GC/CCO Samantha Katz is the compliance seat. No CTO/data seat. No email found. NET-NEW this run (from the 09-03 ADV-only queue). · Signal: Spring Briefing 2026-05-12 reports Capezio completed integration of Discount Dance Supply assets and Concrete Pumping (Camfaud) acquired Templant Hire in April 2026; Gerald Lizzo promoted to VP 2026-04-01; Capezio deal named M&A 2026 Mid-Market Deal of the Year (May 2026) - integration work landing on a 16-person firm whose CFO literally holds the Director of Portfolio Operations title (2026-05-12) · BMW fit 5 / signal 4 / reach 4 · New York, NY",
+      "created": "2026-09-04",
+      "updated": "2026-09-04"
+    },
+    {
+      "id": "bansk-group-llc",
+      "title": "Bansk Group LLC",
+      "subtitle": "Ellan Ben-Hayon · Chief Financial Officer",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-09-04-njny-ib-pe",
+      "priority": null,
+      "qual": {
+        "fit": 40,
+        "intent": 0,
+        "score": 40,
+        "band": "warm",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": true
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "(646) 757-9137",
+        "linkedin": "https://www.linkedin.com/in/ellan-ben-hayon-a918a21"
+      },
+      "notes": "HQ 340 Madison Ave Ste 12-C per ADV Item 1.F (CRD 312320, ACTIVE). Phone is the ADV Item 1.F line AND is printed on Ben-Hayon's own bio page (banskgroup.com/team-Ellan_Ben-Hayon.html) - firm line, not a direct dial. Ben-Hayon = 'CHIEF FINANCIAL OFFICER 06/2021' on ADV Schedule A; ex-CFO Lightyear Capital and Irving Place Capital, ex-Blackstone PE finance; SuperReturn CFO/COO speaker. Senior Partner/CCO/GC Bill Mordan is the compliance seat. Site is JS-rendered (team index 404s to curl; per-person pages resolve). No CTO/data seat seen. No email found. NET-NEW this run (from the 09-03 ADV-only queue). · Signal: Portfolio company PetIQ completed the sale of its veterinary services business (VIP Petcare) to Tractor Supply 2026-05-28; acquired a majority of So Good So You 2026-03-24; closed a continuation fund for Arcadia Consumer Healthcare Jan 2026 - a carve-out sale, a new platform and a CV inside five months on a 25-person firm (2026-05-28) · BMW fit 4 / signal 4 / reach 4 · New York, NY",
+      "created": "2026-09-04",
+      "updated": "2026-09-04"
+    },
+    {
+      "id": "oberon-securities-llc",
+      "title": "Oberon Securities, LLC",
+      "subtitle": "Adam Breslawsky · Managing Partner (Management Committee)",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-09-04-njny-ib-pe",
+      "priority": null,
+      "qual": {
+        "fit": 40,
+        "intent": 0,
+        "score": 40,
+        "band": "warm",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "212-386-7080",
+        "linkedin": "https://www.linkedin.com/in/adambreslawsky"
+      },
+      "notes": "HQ 445 Park Ave Ste 4B New York per FINRA BrokerCheck (CRD 132598, ACTIVE, SEC-registered BD, formed NY 2003); phone is the BrokerCheck businessPhoneNumber - the website publishes no number (contact page 404). Breslawsky is first of four on the 'Management Committee' at oberonsecurities.com/team/ (no title printed there); 'Managing Partner and Owner' per RocketReach/ListAlpha, 'founding partner and managing director' per the Axial podcast page, FINRA individual CRD 2522542. LinkedIn is the only 'Adam Breslawsky' profile, located New York NY - identity-matched by unique name + city, not by a firm string in the result title. Pitch angle: deal support (CIM, buyer lists, diligence) for ~80 affiliated MDs is a central-services load. No CTO/data seat. No email found. NET-NEW this run (from the 09-03 queue; phone via BrokerCheck). · Signal: Served as exclusive financial advisor to Data Conversion Laboratory on its acquisition by CTI, announced 2026-05-11 (Business Wire) - a 2026 close on a platform of ~80 independent bankers whose central team is four people (2026-05-11) · BMW fit 4 / signal 4 / reach 4 · New York, NY",
+      "created": "2026-09-04",
+      "updated": "2026-09-04"
+    },
+    {
+      "id": "edgemont-partners",
+      "title": "Edgemont Partners",
+      "subtitle": "Alex Robson · Chief Operating Officer",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-09-04-njny-ib-pe",
+      "priority": null,
+      "qual": {
+        "fit": 38,
+        "intent": 0,
+        "score": 38,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": true
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "(212) 867-8935"
+      },
+      "notes": "HQ 787 Seventh Ave 49th Fl New York per the firm's operations-team page and contact page; phone printed on the operations-team page (edgemont.com/team/role/operations/). Robson = 'Chief Operating Officer' on his own bio page (edgemont.com/team/alex-robson/) and on the operations roster, corroborated by Mergr ('COO, Edgemont Capital Partners') and Equilar; ZoomInfo also shows an older 'Executive Vice President' title. Ops bench: Nicole Adams (Head of Operations and Office Manager), George Way (Controller & Financial Operations Principal). LinkedIn: firm bio carries no link; 4 searches return JonesTrading/UK/CA namesakes only - left blank. No CTO/data seat. No email found. NET-NEW this run (Axial NY directory sweep). · Signal: Advised on Caidya's strategic combination with Simbec-Orion (announced 2026-06-30), Palladium's majority purchase of DME Express (completed 2026-05-12, announced 2026-03-20) and Council Capital's sale of Advanced Care Partners to Angels of Care (2026-04-28) - three healthcare closes in Q2 on the firm's own news page; client news posted 2026-08-20 and 08-28 (2026-06-30) · BMW fit 4 / signal 4 / reach 3 · New York, NY",
+      "created": "2026-09-04",
+      "updated": "2026-09-04"
+    },
+    {
+      "id": "berkery-noyes-co-llc",
+      "title": "Berkery, Noyes & Co., LLC",
+      "subtitle": "Joseph W. Berkery · Chief Executive Officer",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-09-04-njny-ib-pe",
+      "priority": null,
+      "qual": {
+        "fit": 38,
+        "intent": 0,
+        "score": 38,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "212-668-3022"
+      },
+      "notes": "HQ 104 West 40th Street, New York NY 10018 per contact page; phone is the published firm line (+1.212.668.3022). Berkery = 'Chief Executive Officer' on berkerynoyes.com/team/ and 'President' per Crunchbase; broker-dealer affiliate Berkery Noyes Securities LLC (FINRA CRD 155918). No COO/CFO title on the roster (CEO, 8 MDs, directors) - CEO is the buyer, same shape as Corporate Fuel. LinkedIn: firm page carries no links; searches return a wealth-management advisor and a Philadelphia media namesake only - left blank. No CTO/data seat. No email found. Was 'no 2026 signal' on 09-03; the June transactions were on the transactions page, not the news page, which is why they were missed. · Signal: Two June closes on the firm's own transactions page: Cathay Capital's majority investment in Ascendia Autism Care (2026-06-30) and LabX Media Group's acquisition of Scientific American (2026-06-23); ACES / Ally Pediatric Therapy 2026-01-15 - three 2026 tombstones, no ops-titled seat on the roster (2026-06-30) · src: https://berkerynoyes.com/acquisition-transactions/ · BMW fit 4 / signal 4 / reach 3 · New York, NY",
+      "created": "2026-09-04",
+      "updated": "2026-09-04"
+    },
+    {
+      "id": "revelar-capital-fka-wellspring-capital-management",
+      "title": "Revelar Capital (fka Wellspring Capital Management)",
+      "subtitle": "Mark A. Steinhauer · Chief Financial Officer, Chief Compliance Officer",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-09-04-njny-ib-pe",
+      "priority": null,
+      "qual": {
+        "fit": 36,
+        "intent": 0,
+        "score": 36,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": true
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "212-318-9800",
+        "linkedin": "https://www.linkedin.com/in/mark-steinhauer-3a0a604"
+      },
+      "notes": "HQ 605 Third Ave 44th Fl per ADV Item 1.F on both registered entities (Wellspring Capital Management LLC CRD 161184 ACTIVE; Revelar Capital LLC CRD 291049 ACTIVE) and the revelarcapital.com footer; phone is the ADV Item 1.F line (same on both filings). Steinhauer = 'CHIEF COMPLIANCE OFFICER AND CHIEF FINANCIAL OFFICER 11/2024' on Schedule A of both filings and 'Chief Financial Officer, Chief Compliance Officer' at revelarcapital.com/team/. LinkedIn URL is the link on his own Revelar bio page (revelarcapital.com/team/mark-a-steinhauer/) - the search-result headline still reads 'Apollo Global Management', a stale prior employer. Alternate ops seat: Marlene L. Reihard, Chief Administrative Officer. Dedupe: neither 'Wellspring' nor 'Revelar' appears in the corpus. No CTO/data seat. No email found. NET-NEW this run (from the 09-03 ADV-only queue). · Signal: Revelar-backed Steele Solutions acquired Maysteel Industries 2026-04-20 and Revelar acquired Golden State Medical Supply 2026-04-15 (own news page) - a new platform and an add-on in one week, six months after the firm rebranded from Wellspring (2025-10-15) (2026-04-20) · BMW fit 4 / signal 3 / reach 3 · New York, NY",
+      "created": "2026-09-04",
+      "updated": "2026-09-04"
+    },
+    {
+      "id": "management-planning-inc-mpi",
+      "title": "Management Planning, Inc. (MPI)",
+      "subtitle": "Daniel M. Kerrigan, CFA, ASA · President",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-09-04-njny-ib-pe",
+      "priority": null,
+      "qual": {
+        "fit": 36,
+        "intent": 0,
+        "score": 36,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": true
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "(609) 924-4200",
+        "linkedin": "https://www.linkedin.com/in/daniel-kerrigan-cfa-asa-b895b29"
+      },
+      "notes": "HQ 210 Carnegie Center Ste 103, Princeton NJ 08540 per the firm's New Jersey office page (which prints the office line and two direct dials for other principals: Hassan 609-955-5725, Lingerfield 609-955-5738 - Kerrigan's own direct is not published). Kerrigan = President on his own bio page (mpival.com/about-us/our-firm/daniel-m-kerrigan-cfa-asa/); LinkedIn headline carries the same CFA, ASA credentials. ESOP valuation is an explicit sub-segment of this lane and MPI is the only NJ valuation target still open after three runs; no ops-titled seat (President is the buyer). Not an SEC adviser (IAPD returns no match), so no ADV. No CTO/data seat. No email found. NET-NEW this run (from the 09-03 queue). · Signal: William F. Murray named to Forbes Best-In-State CPAs 2026, posted on the firm's own insights page 2026-05-22; prior insight 2026-01-22 - dated first-party activity only, no 2026 deal or hire announcement (weak signal) (2026-05-22) · src: https://mpival.com/resources/mpi-insights/ · BMW fit 4 / signal 2 / reach 4 · Princeton, NJ",
+      "created": "2026-09-04",
+      "updated": "2026-09-04"
+    },
+    {
+      "id": "spp-capital-partners-llc",
+      "title": "SPP Capital Partners, LLC",
+      "subtitle": "Amy Lazarus · Partner, CFO, & COO",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-09-04-njny-ib-pe",
+      "priority": null,
+      "qual": {
+        "fit": 36,
+        "intent": 0,
+        "score": 36,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "(212) 455-4500",
+        "linkedin": "https://www.linkedin.com/in/amy-lazarus-95696025"
+      },
+      "notes": "HQ 550 Fifth Avenue 12th Fl New York per the firm's team page; phone is the published firm line (FINRA CRD 38103 broker-dealer). Lazarus = 'Partner, CFO, & COO' as printed on sppcapital.com/team; LinkedIn headline 'CFO at SPP Capital Partners' (a second profile /in/amyslazarus reads 'Chief Operating Officer / Chief Financial ...' - likely the same person; the SPP-named one is used). Combined CFO+COO seat on a 16-person placement agent = the exact ops buyer. No CTO/data seat. No email found. NET-NEW this run (from the 09-03 queue). · Signal: Publishes the monthly 'Middle Market Deal Terms at a Glance' via The Lead Left (latest 2026-05-28, prior 2026-04-23 / 03-19 / 02-18; contact Stefan Shaffer) - dated first-party market activity; most recent dated credit-facility closing post on the firm's LinkedIn decodes to 2025-07-17 (weak 2026 signal) (2026-05-28) · BMW fit 4 / signal 2 / reach 4 · New York, NY",
+      "created": "2026-09-04",
+      "updated": "2026-09-04"
     }
   ]
 }

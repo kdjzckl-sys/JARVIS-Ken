@@ -14,6 +14,8 @@ The second failure mode is the opposite one. Extro sits at **23 drafts / 0 sent*
 
    > "Daily opportunity pass. FIRST read `areas/career/state.md`, `areas/career/ROLE-SPEC.md`, `areas/career/apply-queue.md`, and every file under `areas/career/roles/`. Then do THREE things, in this order — the order matters:
    >
+   > **(0) READ THE SWEEP FIRST.** `areas/career/leads/latest.md` was written at 06:30 by `bin/career/sweep.py` (Class C, $0): net-new first-party postings since yesterday, apply-URL drift on every live role, resume-routing gaps, and the review-draft counts. Start there. Every net-new row is a LEAD that still needs the five-field read; every drift line is a URL to re-verify before anything else. Only search the web for what the sweep cannot see (own-portal employers).
+   >
    > **(A) RE-VERIFY EXISTING DEADLINES FIRST.** Before sourcing anything new, re-check every `open` and `unverified` role already on the board. A deadline that moved and wasn't caught is the worst failure this system can have. Promote `unverified` roles that now render first-party; demote or kill anything that closed or turned out ineligible. **Any role in `apply-queue.md` closing within 14 days gets its days-remaining recomputed and restated as a number.**
    >
    > **(B) SOURCE — net-new openings, weighted by where the gaps are.** Read the by-lane table in `state.md` and work the empty lanes first. Verification gate — a posting enters only with **employer · verbatim role title · stated eligibility · stated dates · a first-party URL you actually retrieved.** Aggregators (Simplify, Leland, Extern, Adventis, Superscout, GitHub lists, university career blogs) are **leads, never sources** — go to the employer's own page. If a first-party page 403s or won't render, record `status: unverified` with empty `source_urls` and the aggregator in `lead_urls`; do NOT promote it. Score every role 0-100 per ROLE-SPEC. **≥70 packet-eligible · 40-69 watch · <40 killed with the reason recorded so no future pass re-sources it.**
@@ -24,7 +26,9 @@ The second failure mode is the opposite one. Extro sits at **23 drafts / 0 sent*
    >
    > **The queue is capped at 5 and you do not pad it.** If only one role is genuinely actionable, ship one and say plainly why the rest of the board is not — which lanes are dead this month, which are class-year blocked, which are awaiting verification. A short honest queue is a correct pass.
    >
-   > Then WRITE: role files under `areas/career/roles/`, the refreshed `areas/career/apply-queue.md`, and `areas/career/state.md`. Writing is the deliverable — a pass that returns prose but leaves no files behind did not happen."
+   > **Every packet names its resume.** Set `cv_variant` in the role frontmatter from the table in `areas/career/profile.yml` (`resume.variants`): s-and-t / pe-vc / corp-dev / finance-titled seats → FINANCE; ai / founder-edge / VC fellowships → AI FOUNDER; sales → SALES; otherwise MASTER. Run `python bin/career/cv_route.py check` before you finish and leave zero MISSING. If you deliberately diverge from the table, say why in the file.
+   >
+   > Then WRITE: role files under `areas/career/roles/`, the refreshed `areas/career/apply-queue.md`, and `areas/career/state.md`. Writing is the deliverable — a pass that returns prose but leaves no files behind did not happen. Finish with `python bin/career/drafts.py` so `areas/career/drafts/` carries one review file per packet — that folder is what Kenneth reads and approves; the submit click stays his."
 
 2. When the subagent returns, verify it actually wrote files. Append a marker to `areas/career/hunter/state.md`:
    `- YYYY-MM-DD HH:MM | sourced <N> / packets <P> / submitted 0 | slug: hunter-daily`
@@ -41,7 +45,7 @@ The second failure mode is the opposite one. Extro sits at **23 drafts / 0 sent*
 - **Weight the lanes honestly.** His edge is strongest in `ai`, VC fellowships, and `founder-edge` — class-agnostic lanes that hire on shipped work. `s-and-t` and institutional `pe-vc` run on rigid class-year cycles where the real move is the early-insight programme plus extro's relationship work, not a cold application. Don't let the compass's JPM north star manufacture S&T items that don't exist yet.
 - **The sophomore early-insight wave (Aug–Nov 2026) is his live S&T window.** Sweep the peer set on that clock.
 - **Hand people to extro, not into your own board.** A named recruiter on a careers page goes to extro. You write applications; extro writes messages to humans. If extro is 20+ drafts deep unsent, don't generate referral asks — say the queue is saturated and pick the single best one.
-- **The CV is an un-hydrated iCloud stub.** Build packets from `compass.md` + `memory.md` + the profile table in `.claude/agents/hunter.md`, and flag the gap in every brief until it's fixed. Never invent a resume line.
+- **The resume is real and it is the source.** Four ATS-clean variants at `C:\Users\lionelke\Downloads\resume-2026-08\` (MASTER / FINANCE / SALES / AI FOUNDER), generated from `bin/resume/content.py`. Build packets from the resume the packet attaches, not from the profile table — every number in a packet must match the attached PDF. Never invent a resume line.
 
 ## Constraints
 

@@ -1,0 +1,28 @@
+{
+  "brand": "altego",
+  "template": "points",
+  "hook": "Type is stable. Your stage isn't.",
+  "cards": [
+    {
+      "text": "Personality type — Enneagram, MBTI, Big 5 — is content. It's the pattern of how you show up. It barely changes after 25.",
+      "imagePrompt": "dark cinematic close-up of a personality type result card on a phone screen — static type label, unchanged date stamp, flat muted UI, cold tones, nothing moves"
+    },
+    {
+      "text": "Ego development stage is structure. It's the frame your type runs inside. That frame can grow — and growing it changes how you interpret everything.",
+      "imagePrompt": "dark cinematic vertical development timeline on a phone screen — ascending stages as glowing rings on deep black, current stage pulsing softly, upward progression arrow, Alt. Ego UI"
+    },
+    {
+      "text": "Most identity apps conflate the two. They sell type insights dressed as stage growth. Alt. Ego separates both axes and tracks what actually moves.",
+      "imagePrompt": "dark cinematic split-screen phone UI — left panel: frozen static type card; right panel: animated development arc rising in Alt. Ego interface, upward trajectory on deep black"
+    }
+  ],
+  "outro": "Save this · and differentiate. Waitlist in bio.",
+  "secondsPerCard": 3,
+  "caption": "Type is stable. Your stage isn't.\nPersonality type barely changes. Ego development stage does. Most apps conflate them — selling type insights as stage growth. Alt. Ego separates both and tracks what actually moves.\n→ Waitlist in bio.",
+  "hashtags": [
+    "#altego",
+    "#egodevelopment",
+    "#verticaldev",
+    "#identityintelligence"
+  ]
+}

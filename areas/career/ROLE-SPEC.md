@@ -61,6 +61,7 @@ source_urls: [<first-party, retrieved>]
 lead_urls: []
 crm_link: ""                       # areas/network/contacts/<file>.md
 packet: none | drafted
+cv_variant: MASTER | FINANCE | SALES | "AI FOUNDER"   # from profile.yml resume.variants; bin/career/cv_route.py check must show 0 MISSING
 sourced: YYYY-MM-DD
 applied: ""
 revisit: ""                        # watch items — when it becomes his cycle
@@ -69,6 +70,12 @@ revisit: ""                        # watch items — when it becomes his cycle
 
 Body sections: `## Why this fits (or doesn't)` · `## Eligibility check` ·
 `## Referral path` · `## Packet` (score ≥70 + open only) · `## Log`.
+
+**Review drafts.** `bin/career/drafts.py` exports every live role's `## Packet` to
+`areas/career/drafts/<slug>.md` with the resume path and the profile.yml form answers; Kenneth
+reviews there (`review:` / `submitted:` survive regeneration). The daily `JARVIS-Career-Sweep`
+(06:30, Class C) runs boards scan → URL verify → cv_route → drafts and writes
+`areas/career/leads/latest.md`, which hunter reads before sourcing.
 
 ---
 

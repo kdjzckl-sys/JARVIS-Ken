@@ -98,7 +98,7 @@ https://blackstone.wd1.myworkdayjobs.com/Blackstone_Campus_Careers/job/New-York/
 
 ### Resume bullets — use as-is
 
-- **Equity Research Analyst & Portfolio Manager, Hall Street Fund** (student-managed investment
+- **Co-Vice President, Hall Street Fund** (student-managed investment
   fund) — produce healthcare-sector equity research and pitch ideas to the investment committee;
   **authored the thesis behind a 200-share allocation to Merck & Co.**
 - **Investment Banking Intern — Deal Sourcing, Acquisition Network** — **screened 300+ lower
@@ -119,8 +119,8 @@ https://blackstone.wd1.myworkdayjobs.com/Blackstone_Campus_Careers/job/New-York/
 ### "Why are you interested in financial services?" — paste
 
 > Because I've spent the last year doing two versions of the same work and I want to do the
-> harder one. At Acquisition Network I screened over 150 lower middle-market companies through
-> CIMs, P&Ls and full financials and moved 70-plus to pre-LOI — deciding, fast and with
+> harder one. At Acquisition Network I screened over 300 lower middle-market companies through
+> CIMs, P&Ls and full financials and moved 100-plus to pre-LOI — deciding, fast and with
 > incomplete information, which businesses were worth someone's time. At the Hall Street Fund I
 > cover healthcare and wrote the thesis behind our Merck position, then defended it to a
 > committee that could vote it down.
@@ -141,7 +141,7 @@ https://blackstone.wd1.myworkdayjobs.com/Blackstone_Campus_Careers/job/New-York/
 >
 > **One: I'm a Mathematical Finance sophomore at Seton Hall with a 3.9, and I've been on both
 > sides of a deal this year.** Deal sourcing at Acquisition Network — 150-plus companies
-> screened, 70-plus to pre-LOI. Equity research at our student-managed fund, where I wrote the
+> screened, 100-plus to pre-LOI. Equity research at our student-managed fund, where I wrote the
 > Merck thesis and had to defend it.
 >
 > **Two: I run two companies, and the relevant part isn't that I run them, it's what selling

@@ -1,0 +1,192 @@
+# -*- coding: utf-8 -*-
+"""Which resume variant goes with which role. Class C: no LLM, no keys, no network.
+
+    python bin/career/cv_route.py check          # every open/unverified role: OK / MISSING / REVIEW
+    python bin/career/cv_route.py check --all    # every role regardless of status
+    python bin/career/cv_route.py fix            # fill cv_variant ONLY where it is blank
+    python bin/career/cv_route.py path FINANCE   # print the PDF path for a variant
+
+WHY THIS EXISTS. On 2026-09-03 seven open roles had no cv_variant at all and one s-and-t
+role carried AI FOUNDER. The packet names a file to attach; if that field is blank the
+attach step is a guess made at the keyboard, which is how the wrong resume ships.
+
+THE TABLE LIVES IN areas/career/profile.yml (resume.variants), not here. One source of
+truth. This tool applies it, plus ONE override that the resume README states in words:
+AI FOUNDER is the variant for VC fellowships, so a pe-vc role whose title/employer reads
+as a fellowship or student-partner seat (Dorm Room Fund, HOF) routes to AI FOUNDER; and a
+fit-other role whose title reads as a finance/analyst/banking seat (Barclays GTB, Truist IB,
+Stryker Finance) routes to FINANCE rather than the MASTER default.
+
+`check` never edits. `fix` fills BLANK fields only and never overrides a value hunter or
+Kenneth set on purpose - a divergence from the table is reported as REVIEW for a human.
+
+Python: C:/Users/lionelke/AppData/Local/Python/bin/python.exe
+"""
+
+import argparse
+import glob
+import io
+import os
+import re
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.abspath(os.path.join(HERE, "..", ".."))
+ROLES_DIR = os.path.join(REPO, "areas", "career", "roles")
+PROFILE = os.path.join(REPO, "areas", "career", "profile.yml")
+
+LIVE = ("open", "unverified")
+FELLOW_RE = re.compile(r"venture|fellow|dorm room|\bvc\b|investment partner|student partner", re.I)
+FINANCE_RE = re.compile(r"financ|invest|analyst|trading|trader|banking|underwrit|equity|securities|capital|treasury|markets|research", re.I)
+VARIANT_RE = re.compile(r"Resume - (.+?)\.pdf$")
+
+
+def read(path):
+    with io.open(path, encoding="utf-8", errors="replace") as fh:
+        return fh.read()
+
+
+def load_table():
+    """resume.directory + resume.variants from profile.yml. Tiny indentation-aware parse;
+    the file is hand-written YAML with no nesting beyond two levels in this block."""
+    txt = read(PROFILE)
+    m = re.search(r"^resume:\n((?:[ \t]+.*\n)+)", txt, re.M)
+    if not m:
+        raise SystemExit("profile.yml has no `resume:` block")
+    block = m.group(1)
+    directory = re.search(r"^\s+directory:\s*(.+?)\s*$", block, re.M)
+    variants = {}
+    vm = re.search(r"^\s+variants:\n((?:[ \t]{4,}.*\n)+)", block, re.M)
+    if vm:
+        for line in vm.group(1).splitlines():
+            km = re.match(r"^\s+([\w-]+):\s*(.+?)\s*$", line)
+            if km:
+                variants[km.group(1)] = km.group(2)
+    if not variants or not directory:
+        raise SystemExit("profile.yml resume block is missing directory or variants")
+    return directory.group(1), variants
+
+
+def variant_name(filename):
+    m = VARIANT_RE.search(filename)
+    return m.group(1) if m else filename
+
+
+def frontmatter(txt):
+    m = re.match(r"---\r?\n(.*?)\r?\n---", txt, re.S)
+    if not m:
+        return {}
+    fm = {}
+    for line in m.group(1).splitlines():
+        km = re.match(r"^([\w-]+):\s*(.*)$", line)
+        if km:
+            val = re.sub(r"\s+#.*$", "", km.group(2)).strip()   # drop a trailing `# comment`
+            fm[km.group(1)] = val.strip('"').strip("'")
+    return fm
+
+
+def expected(fm, table):
+    lane = fm.get("lane", "")
+    blob = "%s %s" % (fm.get("employer", ""), fm.get("role", ""))
+    if lane == "pe-vc" and FELLOW_RE.search(blob):
+        return "AI FOUNDER", "pe-vc fellowship override (resume README: AI FOUNDER for VC fellowships)"
+    if lane == "fit-other" and FINANCE_RE.search(blob):
+        return "FINANCE", "fit-other finance-titled override (resume README: FINANCE for banking/analyst seats)"
+    fn = table.get(lane) or table.get("default")
+    why = "profile.yml resume.variants[%s]" % (lane if lane in table else "default")
+    return variant_name(fn), why
+
+
+def roles(all_statuses):
+    out = []
+    for p in sorted(glob.glob(os.path.join(ROLES_DIR, "*.md"))):
+        txt = read(p)
+        fm = frontmatter(txt)
+        if not fm:
+            continue
+        if not all_statuses and fm.get("status") not in LIVE:
+            continue
+        out.append((p, fm, txt))
+    return out
+
+
+def classify(fm, table):
+    cur = fm.get("cv_variant", "")
+    exp, why = expected(fm, table)
+    if not cur:
+        return "MISSING", cur, exp, why
+    if cur.upper() != exp.upper():
+        return "REVIEW", cur, exp, why
+    return "OK", cur, exp, why
+
+
+def cmd_check(args):
+    directory, table = load_table()
+    counts = {"OK": 0, "MISSING": 0, "REVIEW": 0}
+    print("CV ROUTE  -- table from areas/career/profile.yml, PDFs in %s\n" % directory)
+    for p, fm, _ in roles(args.all):
+        tag, cur, exp, why = classify(fm, table)
+        counts[tag] += 1
+        if tag == "OK" and not args.verbose:
+            continue
+        print("[%-7s] %-52s lane=%-12s has=%-10s expect=%-10s  (%s)"
+              % (tag, os.path.basename(p)[:52], fm.get("lane", "?"), cur or "-", exp, why))
+    missing_files = [v for v in {variant_name(f) for f in table.values()}
+                     if not os.path.exists(os.path.join(directory, "Lionel, Kenneth Resume - %s.pdf" % v))]
+    print("\nCV-ROUTE ok=%d missing=%d review=%d pdf_missing=%s"
+          % (counts["OK"], counts["MISSING"], counts["REVIEW"], ",".join(missing_files) or "none"))
+    print("REVIEW = a value set on purpose that differs from the table. Not an error; a human decides.")
+    return 0
+
+
+def cmd_fix(args):
+    _, table = load_table()
+    fixed = 0
+    for p, fm, txt in roles(args.all):
+        tag, cur, exp, _ = classify(fm, table)
+        if tag != "MISSING":
+            continue
+        line = 'cv_variant: "%s"' % exp
+        if re.search(r"^cv_variant:.*$", txt, re.M):
+            new = re.sub(r"^cv_variant:.*$", line, txt, count=1, flags=re.M)
+        else:
+            # insert after packet: (the field it travels with), else before the closing ---
+            if re.search(r"^packet:.*$", txt, re.M):
+                new = re.sub(r"^(packet:.*)$", r"\1\n" + line, txt, count=1, flags=re.M)
+            else:
+                new = re.sub(r"^---\r?\n(.*?)(\r?\n)---", lambda m: "---\n%s%s%s\n---" % (m.group(1), m.group(2), line), txt, count=1, flags=re.S)
+        if new != txt:
+            nl = "\r\n" if "\r\n" in txt[:200] else "\n"
+            with io.open(p, "w", encoding="utf-8", newline=nl) as fh:
+                fh.write(new.replace("\r\n", "\n") if nl == "\n" else new)
+            fixed += 1
+            print("filled %-52s -> %s" % (os.path.basename(p), exp))
+    print("\nfilled %d blank cv_variant field(s). Nothing already set was touched." % fixed)
+    return 0
+
+
+def cmd_path(args):
+    directory, table = load_table()
+    want = args.variant.upper()
+    path = os.path.join(directory, "Lionel, Kenneth Resume - %s.pdf" % want)
+    print(path)
+    print("exists" if os.path.exists(path) else "MISSING ON DISK")
+    return 0 if os.path.exists(path) else 1
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    c = sub.add_parser("check"); c.add_argument("--all", action="store_true"); c.add_argument("-v", "--verbose", action="store_true"); c.set_defaults(fn=cmd_check)
+    f = sub.add_parser("fix"); f.add_argument("--all", action="store_true"); f.set_defaults(fn=cmd_fix)
+    p = sub.add_parser("path"); p.add_argument("variant"); p.set_defaults(fn=cmd_path)
+    a = ap.parse_args()
+    try:
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    except Exception:
+        pass
+    return a.fn(a)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

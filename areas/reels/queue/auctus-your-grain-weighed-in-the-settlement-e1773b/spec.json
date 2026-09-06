@@ -1,0 +1,21 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "Your grain weighed in. The settlement didn't.",
+  "stat": {
+    "value": "Weighed ≠ Settled",
+    "label": "Truck ticket and grower settlement matched per load",
+    "imagePrompt": "dark cinematic grain elevator silo at dusk, grain trucks lined up, dust in low light, moody, no faces, minimal"
+  },
+  "outro": "Comment the last load ticket that sat unsettled past harvest week. I'll send the match rule, the scale-to-settlement trigger, and the agent that runs it. (//grainscale)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought they had a settlement-delay problem. They had a scale seam.\nThe ticket prints at the scale. Grower payout runs back at the office, in a weekly batch — not when the truck weighs out.\n→ @auctussystemsandops (//grainscale)",
+  "hashtags": [
+    "#agribusiness",
+    "#grainelevator",
+    "#opsautomation",
+    "#agenticAI",
+    "#agtech"
+  ]
+}

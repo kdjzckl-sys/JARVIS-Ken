@@ -1,0 +1,154 @@
+---
+employer: Citi (Citigroup Global Markets Inc.)
+role: Markets - Sales and Trading, Summer Analyst, New York City - US, 2027
+lane: s-and-t
+status: open
+term: Summer 2027 (10 weeks, New York)
+class_years: "\"currently pursuing a Bachelor's degree (graduating in Fall 2027 or Spring 2028)\" · \"GPA of 3.3 or above\""
+eligible: no                      # KENNETH OVERRIDE 2026-09-03 — applying regardless of the stated graduation window
+location: New York, NY (posting: "excited to work in our New York office"; LinkedIn lists Hybrid)
+opens: 2025-12-24
+closes: ""
+date_confidence: stated
+score: 46
+score_note: Class-year-blocked by construction — "graduating in Fall 2027 or Spring 2028" is the class of 2028; Kenneth is May 2029. Everything else is a 10/10 — it IS the compass target, in his city, $110,000 base stated. The page prints "Anticipated Posting Close Date Dec 31, 2025" (nine months past) yet Workday still returns canApply true on 2026-09-03, so the requisition is live and the date is an artifact. His real Citi route this cycle is Early Identification (citi-early-identification.md, opens ~Nov 2026).
+apply_url: https://citi.wd5.myworkdayjobs.com/2/job/New-York-New-York-United-States/Markets---Sales-and-Trading--Summer-Analyst--New-York-City---US--2027_25928736
+source_urls:
+  - https://jobs.citi.com/job/new-york/markets-sales-and-trading-summer-analyst-new-york-city-us-2027/287/89809477504
+  - https://citi.wd5.myworkdayjobs.com/wday/cxs/citi/2/job/New-York-New-York-United-States/Markets---Sales-and-Trading--Summer-Analyst--New-York-City---US--2027_25928736
+lead_urls:
+  - https://www.linkedin.com/jobs/ (Kenneth's saved jobs, "Markets S&T Summer Analyst 2027", read 2026-09-01)
+crm_link: areas/network/contacts/dirk-willer.md
+packet: drafted
+cv_variant: "FINANCE"
+ats: "pass (2026-09-03) — hard checks pass; 30.0% keyword coverage, misses are 'trading / institutional / york' — the posting's nouns, not his claims"
+reviewed: "2026-09-03"
+sourced: 2026-09-03
+applied: ""
+revisit: 2027-01-15
+---
+
+# Citi — Markets - Sales and Trading, Summer Analyst, New York City - US, 2027
+
+## Why this fits (or doesn't)
+
+**This is the compass target, verbatim.** A 10-week rotational Markets programme in New York —
+*"the research, trading and marketing of securities to our institutional client base"*, rotating
+across products and functions, a week of training, projects that *"pitch trade ideas."*
+Base **$110,000** stated (range $80,000–$115,000). Job Family Group: Institutional Trading. Job
+Req ID 25928736, posted 2025-12-24.
+
+**It is not his cycle.** *"currently pursuing a Bachelor's degree (graduating in Fall 2027 or
+Spring 2028)"* is the class of 2028. Kenneth is May 2029. Under the 2026-09-03 override he
+applies anyway; the board records the eligibility line verbatim so it never lies about what the
+posting says. The **2028 Summer Analyst posting** — his real flagship cycle — should appear around
+December 2026; `revisit: 2027-01-15` is set for that.
+
+**The route that is actually his this cycle is Early Identification** (`citi-early-identification.md`,
+score 79, opens ~November 2026, two cohorts). Say it plainly: an override application here is a
+lottery ticket; Early ID is the door with his name on it.
+
+## Eligibility check
+
+| Field | Posting says | Kenneth | Verdict |
+|---|---|---|---|
+| Class year | "graduating in Fall 2027 or Spring 2028" | May 2029 (sophomore Fall 2026) | **no** — override applies |
+| GPA | "3.3 or above" | 3.9 | yes |
+| Degree | "currently pursuing a Bachelor's degree" | BS Mathematical Finance | yes |
+| Location | New York office | Hoboken | yes |
+| Work auth | not stated on the page; Workday will ask | Authorized yes / sponsorship no (profile.yml) | yes |
+
+Deadline: the page prints *"Anticipated Posting Close Date: Dec 31, 2025."* That date is nine
+months past and the Workday JSON returns `endDate: None, canApply: true` on 2026-09-03. Recorded as
+`closes: ""` — live until pulled, no stated close that can be planned around.
+
+## Referral path
+
+**`areas/network/contacts/dirk-willer.md`** — Managing Director, Global Head of Macro Strategy and
+Asset Allocation, Citigroup Global Markets Inc. `priority: medium`, `status: cold`,
+`blocked_by: kenneth-confirmation` since 08-02, no first touch planned. He is a strategist, not the
+campus team, and he does not run the SA programme. **Not handed to extro** — the queue is saturated
+(23+ unsent) and this application is an override lottery ticket; the Willer touch, if it happens,
+should be spent on Early ID, not here. Four other CRM "citi" hits (cheryl-glory, dana-peterson,
+david-silber, michael-chizmar) are ex-Citi or different firms — none is a Citi referral.
+
+Alumni: `areas/network/alumni/pipeline.md` has Paul E. D'Andrea '86 (Salomon Smith Barney → Citi
+lineage, **now Morgan Stanley**) — not a Citi path.
+
+Real Citi touchpoints already on the resume: *"Markets & Securities Services (Citi)"* and the
+*"Citi Markets Quantitative Analysis"* virtual programme under Certifications & Training.
+
+## Packet
+
+**Portal:** Workday. **An account is required before the form exists — account creation is
+Kenneth's, by rule.** Sign in, then the form takes: resume upload, contact fields, education
+(school / degree / major / GPA / expected graduation May 2029 — enter truthfully), work
+authorization (Yes / No sponsorship), and Citi's standard voluntary disclosures. No cover-letter
+field is expected on the Citi Workday flow; the letter below is for a free-text field if one
+appears and as the spine of any HireVue / recruiter screen.
+
+**Answers (profile.yml, verified):** Kenneth · Lionel · lionelke@shu.edu · 917-703-1115 ·
+Hoboken, NJ · https://linkedin.com/in/kenneth-lionel73 · Authorized: **Yes** · Sponsorship: **No**.
+
+**CV to attach:** `Lionel, Kenneth Resume - FINANCE.pdf` from
+`C:\Users\lionelke\Downloads\resume-2026-08\`. ATS: hard checks PASS 2026-09-03 (text layer 5,059
+chars; name, email, phone, LinkedIn all parse; section order intact).
+
+### Resume bullets — the FINANCE PDF already carries these; this is the read order for a Markets screener
+
+- **Staff Writer, Stillman Exchange** — publish equity and macro research on market-moving events
+  — rate decisions, earnings, policy — as concise, thesis-driven analysis on a weekly deadline.
+- **Co-Vice President, Hall Street Fund** (student-managed investment fund) — oversee the pitch
+  process, produce healthcare-sector equity research, and authored the thesis behind a
+  **200-share allocation to Merck & Co.**; defend sector views against committee challenge.
+- **Investment Banking Intern — Deal Sourcing, Acquisition Network** — screened **300+** lower
+  middle-market targets via CIMs, P&Ls and full financial statements; advanced **100+** to pre-LOI.
+- **Point72 Equity Research Case Study** — three-statement model, DCF and comps on Li Auto in a
+  four-person team; Buy-rated pitch with an explicit risk/reward case.
+- **Founder, Auctus Systems & Ops** — AI implementation consultancy; shipped **8 working systems**
+  on Node, Python and Postgres; built the outbound engine to **970+ verified targets**.
+- **Certifications:** Markets & Securities Services (Citi); Citi Markets Quantitative Analysis and
+  Bank of America Global Markets S&T virtual programmes.
+
+### Cover letter — paste if a field appears; otherwise the spine for the screen
+
+> I'm applying a year early, and I'd rather say so in the first line than have you find it on the transcript.
+>
+> I'm a Mathematical Finance sophomore at Seton Hall with a 3.9, graduating May 2029. Your posting asks for Fall 2027 or Spring 2028 graduates. I'm applying anyway because the work described — rotating across products, pitching trade ideas, the research and marketing of securities to institutional clients — is the work I already choose to do, and I'd rather be told no by Citi than wait a year to find out.
+>
+> At the Stillman Exchange I publish equity and macro research on rate decisions, earnings and policy on a weekly deadline. On the Hall Street Fund, our student-managed fund, I'm Co-Vice President: I oversee the pitch process, cover healthcare, and wrote the thesis behind our 200-share Merck position, then defended it to a committee whose job was to find the hole. At Acquisition Network I screened 300+ lower middle-market companies through CIMs, P&Ls and full financial statements and moved 100+ to pre-LOI. I've also completed Citi's Markets & Securities Services programme and the Citi Markets Quantitative Analysis virtual programme, so I know what the floor is asking for before I get there.
+>
+> I run an AI implementation consultancy on the side — eight shipped systems on Node, Python and Postgres — which is where the Python on my resume comes from.
+>
+> I'm in Hoboken, one PATH stop from the floor, and I wanted the application on file.
+
+### Short answers — for the recruiter screen or HireVue
+
+**Why Markets, and why sales and trading rather than banking?**
+> Because the feedback loop is short and public. My theses at the Hall Street Fund get graded in years; my deal-sourcing work at Acquisition Network ended at the recommendation. On a desk the view is priced by lunch. I write about rate decisions every week for the Stillman Exchange — I'd rather be on the side that has to trade them.
+
+**Why Citi?**
+> Because I've already done the two Citi programmes that exist for someone at my stage — Markets & Securities Services and Markets Quantitative Analysis — so I'm not guessing at what the floor values; I've seen the shape of it. And because your posting says Summer Analysts rotate across products and functions and pitch trade ideas in groups, which is the exact loop I run on our fund — pitch, get challenged, allocate — with real capital and people who do it professionally on the other side.
+
+**You're a sophomore. Why should we read this?**
+> Because the posting describes work I do now, not work I hope to do. I run the pitch process on a student fund, I've screened 300 companies on a professional mandate, and I ship software people depend on — and a year ago none of the three existed. Judge the trajectory.
+
+### What's missing — you must supply
+
+1. **A Citi Workday account.** Hunter does not create accounts. You sign in; you submit.
+2. **The decision whether to spend a Citi application here at all.** One application per cycle
+   is the norm; if a rejection here could shadow the Early ID application in November, the honest
+   move is Early ID only. Hunter cannot verify Citi's internal policy on that.
+
+**Time to submit: ~15 minutes** (account + resume upload + education and work-auth fields).
+
+## Log
+
+- 2026-09-03 — Sourced from the LinkedIn saved-jobs triage (Tier-1 gap #1). First-party retrieval:
+  jobs.citi.com posting page (HTTP 200, full text extracted, "Anticipated Posting Close Date
+  Dec 31, 2025" noted as past) and the Workday cxs JSON (`canApply: true`, `endDate: None`,
+  `startDate: 2025-12-24`). Eligibility recorded verbatim: class of 2028. Status `open` under the
+  2026-09-03 override; score 46 stays honest. Packet drafted against `bin/resume/content.py`
+  (2026-09-02) and the FINANCE PDF; ATS PASS. CRM: dirk-willer.md is the only Citi contact —
+  recorded, not handed over. Not submitted.
+- 2026-09-03 — reviewer: no unsupported claims; cut the Early-ID hedge from the third short answer (it appeared three times), replaced the generic 'rotation' sentence in Why Citi with the two Citi programmes he has actually done, added the New York line the posting asks for.

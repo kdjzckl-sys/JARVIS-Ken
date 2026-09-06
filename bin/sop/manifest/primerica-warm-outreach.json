@@ -1,0 +1,198 @@
+{
+  "sop_id": "primerica-warm-outreach",
+  "title": "Primerica warm-network outreach to a booked conversation",
+  "doc": "docs/primerica-sop.md",
+  "command": ".claude/commands/primerica.md",
+  "stall_days": 7,
+  "_note": "Kenneth is NOT LICENSED. The terminal state of this SOP is a booked conversation, never a sale and never an application. Any product interest is handed to a licensed upline -- that hand-off is a stage here, not an afterthought.",
+  "preconditions": [
+    {
+      "id": "list.built",
+      "kind": "file_present",
+      "path": "areas/primerica/warm-list.json",
+      "why": "No warm list built yet. The warm network is Kenneth's LinkedIn connections; areas/network/contacts/ is NOT it -- 162 of its 163 records are `entry: sourced` (people he has never met: 83 S&T targets, 40 live Auctus prospects, 10 faculty).",
+      "unblock": "LinkedIn > Settings > Data privacy > Get a copy of your data > Connections. Then: python bin/sop/import_warm_list.py <Connections.csv> --already-contacted <your-sheet.csv>"
+    },
+    {
+      "id": "template.cleared",
+      "kind": "file_present",
+      "path": "areas/primerica/templates/first-touch.md.cleared.json",
+      "why": "The first-touch template has not passed the gate. Kenneth's own message has not been supplied yet.",
+      "unblock": "Save the message to areas/primerica/templates/first-touch.md with compliance_approval / approved_on / audience set, then: python bin/sop/check_template.py areas/primerica/templates/first-touch.md"
+    },
+    {
+      "id": "gate.physical_address",
+      "kind": "json_field_set",
+      "path": "bin/outbound/gate.config.json",
+      "field": "physical_address",
+      "why": "null. CAN-SPAM applies to this lane too -- a business-opportunity message to someone you know is still commercial email.",
+      "unblock": "Set a PO box or registered-agent address in bin/outbound/gate.config.json."
+    },
+    {
+      "id": "smtp.app_password",
+      "kind": "env_set",
+      "var": "AUCTUS_GMAIL_APP_PASSWORD",
+      "why": "unset. This is the credential that sends AS kenneth.lionel73@ over SMTP and reads replies over IMAP -- no browser required for either.",
+      "unblock": "myaccount.google.com > Security > 2-Step Verification > App passwords, then setx AUCTUS_GMAIL_APP_PASSWORD \"<16 chars>\""
+    },
+    {
+      "id": "gate.allow_send",
+      "kind": "env_set",
+      "var": "AUCTUS_ALLOW_SEND",
+      "why": "unset, so every authorization drops to dry-run.",
+      "unblock": "setx AUCTUS_ALLOW_SEND 1  (last, after the template and list are real)"
+    },
+    {
+      "id": "gate.killswitch_clear",
+      "kind": "file_absent",
+      "path": "bin/outbound/KILLSWITCH",
+      "why": "KILLSWITCH present -- everything is dry-run until it is removed.",
+      "unblock": "rm bin/outbound/KILLSWITCH"
+    },
+    {
+      "id": "gate.suppression_list",
+      "kind": "file_present",
+      "path": "areas/auctus/cruise/suppression.txt",
+      "why": "missing -- the gate cannot prove a recipient has not opted out.",
+      "unblock": "touch areas/auctus/cruise/suppression.txt"
+    }
+  ],
+  "stages": [
+    {
+      "id": "warm_list",
+      "name": "Warm network (reachable)",
+      "owner": "import",
+      "evidence": {
+        "kind": "json_len",
+        "path": "areas/primerica/warm-list.json",
+        "collections": [
+          "contacts",
+          "linkedin_only"
+        ]
+      }
+    },
+    {
+      "id": "email_reachable",
+      "name": "Email-reachable",
+      "owner": "import",
+      "evidence": {
+        "kind": "json_len",
+        "path": "areas/primerica/warm-list.json",
+        "collections": [
+          "contacts"
+        ]
+      }
+    },
+    {
+      "id": "template_cleared",
+      "name": "Templates cleared",
+      "owner": "check_template",
+      "evidence": {
+        "kind": "file_glob",
+        "patterns": [
+          "areas/primerica/templates/*.cleared.json"
+        ],
+        "exclude": [
+          "areas/primerica/templates/EXAMPLE-*.cleared.json"
+        ]
+      }
+    },
+    {
+      "id": "queued",
+      "name": "Queued to outbox",
+      "owner": "build_outbox",
+      "evidence": {
+        "kind": "file_glob",
+        "patterns": [
+          "areas/primerica/outbox/*.json"
+        ],
+        "exclude": [
+          "areas/primerica/outbox/*.authorized.json",
+          "areas/primerica/outbox/*.sent.json"
+        ]
+      }
+    },
+    {
+      "id": "gate_authorized",
+      "name": "Gate-authorized (live)",
+      "owner": "send_gate",
+      "evidence": {
+        "kind": "jsonl_field",
+        "path": "bin/outbound/audit.jsonl",
+        "field": "decision",
+        "values": [
+          "ALLOW"
+        ],
+        "require_live": true
+      }
+    },
+    {
+      "id": "sent",
+      "name": "Sent",
+      "owner": "send_gmail",
+      "evidence": {
+        "kind": "file_glob",
+        "patterns": [
+          "areas/primerica/outbox/*.sent.json"
+        ]
+      }
+    },
+    {
+      "id": "replied",
+      "name": "Replied",
+      "owner": "imap poll",
+      "evidence": {
+        "kind": "jsonl_field",
+        "path": "areas/primerica/replies.jsonl",
+        "field": "kind",
+        "values": [
+          "reply"
+        ]
+      }
+    },
+    {
+      "id": "booked",
+      "name": "Conversation booked",
+      "owner": "Kenneth",
+      "manual": true,
+      "evidence": {
+        "kind": "jsonl_field",
+        "path": "areas/primerica/conversations.jsonl",
+        "field": "outcome",
+        "values": [
+          "booked"
+        ]
+      }
+    },
+    {
+      "id": "held",
+      "name": "Held (the real exit)",
+      "owner": "Kenneth",
+      "manual": true,
+      "evidence": {
+        "kind": "jsonl_field",
+        "path": "areas/primerica/conversations.jsonl",
+        "field": "outcome",
+        "values": [
+          "held"
+        ]
+      }
+    },
+    {
+      "id": "handed_off",
+      "name": "Handed to licensed upline",
+      "owner": "Kenneth",
+      "manual": true,
+      "evidence": {
+        "kind": "jsonl_field",
+        "path": "areas/primerica/conversations.jsonl",
+        "field": "outcome",
+        "values": [
+          "handed_to_licensed"
+        ]
+      }
+    }
+  ],
+  "_lanes": "Two lanes, one list. EMAIL is automated end to end through send_gate.py. LINKEDIN is drafted by machine and pasted by hand -- CLAUDE.md section 6 forbids headless-scheduled LinkedIn actions on account-ban risk, so render_linkedin.py produces a 300-char-checked paste queue and Kenneth sends those himself. The instrument's spine below follows the EMAIL lane; linkedin_only is counted in warm_list and drops out at email_reachable by design, not by failure.",
+  "_review_bucket": "import_warm_list.py routes career-adjacent connections (banks, funds, recruiters, Seton Hall faculty) to a `review` bucket that is NOT in the funnel and never auto-sends. Those are the same people the compass's S&T bet depends on."
+}

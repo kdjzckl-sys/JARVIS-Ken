@@ -1,0 +1,39 @@
+{
+  "brand": "altego",
+  "template": "points",
+  "hook": "Most self-development has no destination.",
+  "cards": [
+    {
+      "text": "Horizontal growth: skills, credentials, content consumed.",
+      "sub": "More doing. But doing more of what, exactly?",
+      "imagePrompt": "dark road stretching to horizon minimal cinematic no faces"
+    },
+    {
+      "text": "Vertical growth: a deeper stage of meaning-making.",
+      "sub": "How you interpret the world — not just what you add to it.",
+      "imagePrompt": "single staircase ascending into darkness cinematic minimal abstract"
+    },
+    {
+      "text": "99% of apps sell horizontal dressed as vertical.",
+      "sub": "The plateau is by design.",
+      "imagePrompt": "flatline graph dark background cinematic finance-minimal"
+    },
+    {
+      "text": "Alt. Ego maps both axes.",
+      "sub": "Type is stable. Stage develops. Know which one you're working.",
+      "imagePrompt": "two-axis grid emerging from darkness cinematic minimal abstract"
+    }
+  ],
+  "outro": "Save this · name your axis. Waitlist in bio.",
+  "kicker": "ALT. EGO",
+  "secondsPerCard": 2.8,
+  "music": "brand",
+  "caption": "The self-development industry never tells you which axis you're on. There are two. One of them has no ceiling. → Alt. Ego",
+  "hashtags": [
+    "#altego",
+    "#identityintelligence",
+    "#verticaldev",
+    "#egodevelopment",
+    "#selfdevelopment"
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "brand": "altego",
+  "hook": "Books don't build you. A curriculum does.",
+  "cards": [
+    {
+      "text": "You've saved 47 articles this month.",
+      "sub": "Read 3.",
+      "imagePrompt": "stack of books casting sharp shadow dark dramatic minimal cinematic"
+    },
+    {
+      "text": "Reading isn't learning.",
+      "sub": "Encoding is.",
+      "imagePrompt": "abstract neural circuit dark blue glow minimal cinematic"
+    },
+    {
+      "text": "Higher-Self builds you a curriculum.",
+      "sub": "From your profile. Your archetype. Your trajectory.",
+      "imagePrompt": "ascending staircase single light source dark dramatic cinematic"
+    }
+  ],
+  "outro": "Save this · audit your reading. Waitlist in bio.",
+  "secondsPerCard": 2.8,
+  "caption": "The gap between people who read a lot and people who grow is curriculum design. → Alt. Ego",
+  "hashtags": [
+    "#selfdevelopment",
+    "#altego",
+    "#buildyourself",
+    "#learninganddevelopment",
+    "#identityintelligence"
+  ]
+}

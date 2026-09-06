@@ -1,0 +1,32 @@
+{
+  "brand": "altego",
+  "template": "points",
+  "hook": "The reveal no personality test can give you.",
+  "cards": [
+    {
+      "text": "Personality tests assign a type. Alt. Ego extracts origin signals — the raw inputs your current self can't edit.",
+      "imagePrompt": "dark cinematic mobile UI mockup, Alt. Ego identity extraction screen, glowing input fields collecting origin signals, premium dark gradient background, Apple product reveal aesthetic, no faces, hyper-detailed interface render"
+    },
+    {
+      "text": "Phase 1: origin-signal extraction. Phase 2: archetype + pathway analysis. The system computes. The LLM explains.",
+      "imagePrompt": "dark cinematic close-up of a mobile screen showing two-phase identity pipeline UI, phase indicators glowing amber, sleek progress nodes, premium dark minimal design, product reveal lighting, no faces"
+    },
+    {
+      "text": "The result: your archetype card. Your pathway name. Your profile — computed, not assigned.",
+      "imagePrompt": "dark premium mobile app close-up, glowing archetype reveal card centered on screen, bold identity label in minimal serif typography, dark cinematic background with subtle ambient glow, no faces"
+    },
+    {
+      "text": "This is what the reveal looks like. Alt. Ego. Waitlist in bio.",
+      "imagePrompt": "cinematic product reveal shot, Alt. Ego app held at angle on dark surface, archetype identity card illuminated on screen, luxury minimal aesthetic, dim studio lighting, no faces"
+    }
+  ],
+  "outro": "Save this · read it again. Waitlist in bio.",
+  "secondsPerCard": 3,
+  "caption": "Your personality type was assigned. Your identity is computed.\nAlt. Ego extracts origin signals — archetype, pathway, reveal. In that order.\n→ Waitlist in bio.",
+  "hashtags": [
+    "#altego",
+    "#identityintelligence",
+    "#knowyourself",
+    "#egodevelopment"
+  ]
+}

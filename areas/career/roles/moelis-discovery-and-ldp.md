@@ -18,13 +18,13 @@ source_urls:
   - https://www.moelis.com/careers/explore-opportunities/
 lead_urls: []
 crm_link: ""
-packet: none
+packet: drafted
 cv_variant: "FINANCE"
-ats: ""
-reviewed: ""
+ats: "pass (2026-09-03) — FINANCE PDF hard checks pass; posting is a session list, keyword coverage not meaningful"
+reviewed: 2026-09-03
 sourced: 2026-08-31
 applied: ""
-revisit: 2026-11-01
+revisit: 2026-11-01  # LDP posting; US SA 2028 apps "typically open in the December of your sophomore year" = 2026-12
 ---
 
 # Moelis & Company — Virtual Discovery Series (+ Leadership Development Program)
@@ -63,8 +63,92 @@ high-achieving college sophomores"* — he is one, though no application surface
 ## Referral path
 **None in CRM.**
 
+## Packet
+
+**Moelis & Company — Virtual Discovery Series. Registration, not an application. First
+session (Moelis 101) 2026-09-11 — 8 days. Time to register: ~10 minutes.**
+
+**Where:** https://moelis-careers.tal.net/vx/lang-en-GB/mobile-0/brand-2/candidate/jobboard/vacancy/1/adv/
+— Moelis's own TalentLink board. **The registration form was not readable this pass:** the board
+answers curl (200, two tries, cookies kept) with an altcha "Quick Check Needed" proof-of-work
+page, which a browser clears on load. That is a fetch artifact, not a closed posting
+(`career-pipeline` les-00003); the seven session dates were read first-party on 2026-08-31 and
+`moelis.com/careers/explore-opportunities/` still lists the series today. Expect the standard
+TalentLink candidate fields; the answers are below. Anything past them is his at the keyboard.
+
+**Registration answers (from `profile.yml`, verified 2026-08-28):**
+
+| Field | Answer |
+|---|---|
+| Name | Kenneth Lionel |
+| Email | lionelke@shu.edu |
+| Phone | 917-703-1115 (+1) |
+| Location | Hoboken, NJ, United States |
+| University | Seton Hall University, Stillman School of Business |
+| Degree / major | Bachelor of Science, Mathematical Finance |
+| Expected graduation | May 2029 |
+| Year of study (Fall 2026) | Sophomore |
+| GPA | 3.9 / 4.0 |
+| LinkedIn | https://linkedin.com/in/kenneth-lionel73 |
+| Work authorization | Yes; no sponsorship now or in future |
+| Sessions | Register for all seven; the four that matter are marked below |
+| Resume, if the form takes one | `Lionel, Kenneth Resume - FINANCE.pdf` (`C:\Users\lionelke\Downloads\resume-2026-08\`, ATS hard checks PASS 2026-09-03) |
+| How did you hear | Moelis careers site |
+| EEO / self-ID | his to enter (`kenneth_only`) |
+
+**If the form asks why Moelis / what you hope to get from the series — paste:**
+
+> I'm a Mathematical Finance sophomore at Seton Hall (3.9, May 2029) who sourced lower middle-market M&A as an investment banking intern at Acquisition Network — 300+ companies screened through CIMs and full financial statements, 100+ advanced to pre-LOI — and I want to see how an independent advisory firm runs a process from the inside. I'm registering with the Leadership Development Program in mind: it is sophomore-gated and I'm in the year it selects for, so I want to understand what Moelis looks for before it opens.
+
+### The conversion plan — Discovery Series → Leadership Development Program → US Summer Analyst 2028
+
+**Why bother:** `moelis.com/careers/explore-opportunities/` (re-read 2026-09-03) states the LDP is for
+*"Select, high-achieving college sophomores"* with *"an opportunity to interview for our US Summer
+Analyst Intern Program"*, and — new this pass — that **US Summer Analyst applications "typically
+open in the December of your sophomore year."** For class of 2029 that is **December 2026**, not
+the "early-to-mid 2027" this board has been assuming for the flagship cycle. The Discovery Series
+is the visible, dated thing between now and then.
+
+**Attend, in priority order (all Fridays, virtual):**
+
+| Date | Session | Why |
+|---|---|---|
+| **09-11** | Moelis 101 | The only one with a deadline this week; where the LDP timeline gets said out loud |
+| **10-30** | Recruiting Tips & Tricks | Ask the LDP + December-open questions here if 101 doesn't answer them |
+| **11-13** | Ask the Analysts | Analysts name their campus recruiters; the follow-up target comes from this one |
+| 10-09 | Capital Markets | Closest to the compass; attend if the Friday is free |
+| 10-02 / 10-16 / 11-06 | PCA / Life Sciences / Acing the Interview | Optional; Acing the Interview is belfort's lane, not a networking surface |
+
+**Three questions to ask, in the Q&A or the chat, in this order:**
+
+1. "The LDP page says 'select sophomores' but publishes no date — when does the 2027 cohort application open, and does Discovery Series attendance feed the selection?"
+2. "For US Summer Analyst 2028, the site says applications open in December of sophomore year — is that December 2026 for the class of 2029, and is that the same pipeline the LDP interviews into?"
+3. "Which campus recruiter covers non-core NJ/NY schools like Seton Hall?" — the answer is a name, and the name goes to extro.
+
+**Follow-up:** whoever is named as the campus recruiting contact, and any analyst who says
+"reach out" in Ask the Analysts, is handed to extro as a CRM entry with the session as the
+`how_met`. Kenneth does not cold-message Moelis bankers off a webinar; extro drafts one note per
+name, after the session, referencing what was said. No SHU alumni at Moelis in the CRM today.
+
+**Revisit:** `2026-11-01` for the LDP posting (unchanged) and **`2026-12-01` for the US SA 2028
+opening** — the second date is the one that matters and it is now on this file.
+
+### What only Kenneth can supply
+
+- The captcha click and the registration itself — this pass could not see the form past it.
+- The Fridays: 09-11, 10-30, 11-13 at minimum (session times are on the registration page, not on file).
+- The recruiter's name from the sessions, which is the whole point of attending.
+
 ## Log
 - 2026-08-31 — **Sourced first-party from Moelis's own TalentLink board.** Seven dated sessions
   captured verbatim; **weekday check passed on all seven.** Scored **58** — real and cheap, but
   a webinar list, so no queue slot. **Register for Moelis 101 (2026-09-11) if you want the
   LDP on-ramp**; skip otherwise. `revisit: 2026-11-01` for the LDP posting.
+- 2026-09-03 — **Packet drafted (registration, proportionate).** Re-fetch: the TalentLink board
+  returns an altcha "Quick Check Needed" page to curl (200, ×2, cookies kept) — fetch artifact,
+  held open per les-00003; form fields NOT read this pass. `moelis.com/careers/explore-opportunities/`
+  re-read: Discovery Series still listed, LDP still *"Select, high-achieving college sophomores"*,
+  and **US Summer Analyst applications "typically open in the December of your sophomore year"
+  — December 2026 for him**, earlier than the board's flagship-cycle assumption; second revisit
+  date added. Answers from profile.yml; the why-Moelis blurb traces to content.py (300+/100+).
+  reviewer: clean (self-review — a registration, no subagent spent). Not submitted.

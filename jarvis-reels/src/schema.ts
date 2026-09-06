@@ -232,8 +232,25 @@ function bodySeconds(spec: ReelSpec): number {
   return cards.reduce((sum, c) => sum + cardSeconds(spec, c), 0);
 }
 
+/**
+ * The outro's seconds, floored at the time its text actually needs.
+ *
+ * OUTRO_SECONDS was the last fixed scene left after the 2026-08-25 readability
+ * pass — body cards and the stat label were floored by readableSeconds(), the
+ * hook got INTRO_SECONDS 2.2 -> 3.0, and the outro was never touched. It did
+ * not matter while the outro was the 8-word save-only line. On 2026-08-06 the
+ * IG format spec replaced that with the send-first two-verb CTA
+ * ("Send this to the one you'd build with. Save it for the night you're doing
+ * it alone. Waitlist in bio." = 21 words), which needs ~5.7s. At a fixed 2.4s
+ * that outro demands ~730 wpm against a 250 wpm ceiling — the mandated CTA was
+ * literally unrenderable, and no amount of authoring could fix it.
+ */
+export function outroSeconds(spec: ReelSpec): number {
+  return readableSeconds(spec.outro, OUTRO_SECONDS);
+}
+
 /** Total frames for a spec — intro + body + outro. */
 export function durationInFramesFor(spec: ReelSpec): number {
-  const seconds = INTRO_SECONDS + bodySeconds(spec) + OUTRO_SECONDS;
+  const seconds = INTRO_SECONDS + bodySeconds(spec) + outroSeconds(spec);
   return Math.round(seconds * FPS);
 }

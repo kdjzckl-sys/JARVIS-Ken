@@ -1,0 +1,28 @@
+{
+  "brand": "altego",
+  "template": "points",
+  "hook": "Your calendar doesn't know who you are.",
+  "cards": [
+    {
+      "text": "Astra reads your calendar, screen time, and call history. Not to optimize your schedule — to map the gap between your archetype and how you actually spend your days.",
+      "imagePrompt": "dark cinematic high-fidelity mobile app Astra dashboard showing calendar integration with identity-alignment score overlay, deep black UI, electric violet gap metric highlighted, Apple-style product reveal framing"
+    },
+    {
+      "text": "The dashboard surfaces your real attention patterns. Which commitments match your archetype. Which ones are renting you.",
+      "imagePrompt": "dark cinematic high-fidelity mobile app data view showing attention allocation breakdown with two columns — building vs renting — clean dark typography, electric violet bar on identity-aligned items, product UI"
+    },
+    {
+      "text": "Astra doesn't tell you to work less. It shows you what's building you and what's renting your time to someone else's goals.",
+      "imagePrompt": "dark cinematic high-fidelity mobile app Astra identity map screen — two vertical panels labeled BUILDING and RENTING with activity cards sorted into each, minimal dark product interface, electric violet separator line"
+    }
+  ],
+  "outro": "Save this · read it again. Waitlist in bio.",
+  "secondsPerCard": 2.8,
+  "caption": "Your calendar doesn't know who you are.\nAstra maps your actual attention patterns against your identity — not to optimize your schedule, but to surface the gap between who you are and how you live.\n→ Waitlist in bio.",
+  "hashtags": [
+    "#altego",
+    "#identityintelligence",
+    "#knowyourself",
+    "#egodevelopment"
+  ]
+}

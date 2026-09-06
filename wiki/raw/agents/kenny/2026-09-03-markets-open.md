@@ -1,0 +1,42 @@
+---
+title: Markets read — 2026-09-03 open
+date: 2026-09-03
+agent: kenny
+output_type: other
+data_freshness: 2026-09-03
+---
+
+# Markets read — 2026-09-03 open
+
+_As of 11:29 ET. Sources: [Yahoo Finance markets Sep 3](https://finance.yahoo.com/markets/live/stock-market-today-thursday-september-3-dow-sp-500-nasdaq-futures-081525933.html) · [CNBC 10Y / Waller](https://www.cnbc.com/2026/09/03/fed-governor-waller-indicates-he-will-support-holding-rates-steady-at-september-meeting.html) · [Bloomberg Waller / CPI](https://www.bloomberg.com/news/articles/2026-09-03/fed-s-waller-says-september-rate-decision-hinges-on-august-cpi) · [Motley Fool / Yahoo Finance AVGO drop](https://www.fool.com/investing/2026/09/03/why-broadcom-stock-dropped-today/) · [Yahoo Finance AVGO guidance](https://finance.yahoo.com/markets/stocks/articles/broadcom-falls-6-soft-guidance-140556754.html) · [TechCrunch NVDA/HF](https://techcrunch.com/2026/09/03/nvidia-confirms-it-will-buy-hugging-face-for-12-9-billion/) · [Axios NVDA/HF](https://www.axios.com/2026/09/03/nvidia-hugging-face-13b) · [Yahoo Finance gold](https://finance.yahoo.com/personal-finance/investing/article/gold-price-today-thursday-september-3-2026-gold-moves-higher-on-hopes-that-iran-war-reescalation-will-be-short-lived-110444019.html) · [Treasury yield curve](https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve&field_tdr_date_value=2026) · [CME FedWatch via MacroMicro](https://en.macromicro.me/series/1645/probability-fed-rate-decrease) · [Trading Economics DXY](https://tradingeconomics.com/united-states/currency) · Accessed 2026-09-03._
+
+## Tape
+
+The single variable today is the 10Y at 4.74%, seven bps below yesterday's 4.814% YTD close (CNBC, 2026-09-03), on Fed Governor Waller's pre-open remarks signaling a September rate hold is his base case if August CPI continues to decelerate, with the final read due approximately September 10 (CNBC / Bloomberg, 2026-09-03). The market is pricing a Goldilocks hold: SPX +0.50%, DJIA +0.79%, Nasdaq +0.50%, RUT +0.26%, VIX 14.89 (-2.04%) (Yahoo Finance, 2026-09-03). AVGO's -6.3% earnings-week guide miss is not transmitting into a broad selloff — NVDA is marginally green, AMD marginally red, and the hyperscaler tape is bid — which tells you the market is reading AVGO's margin compression as company-specific, not a demand-destruction signal for the AI capex cycle. The Iran escalation (US overnight strikes) is leaking into WTI +1.38% and gold +0.81%, but equity markets are treating the geopolitical risk as short-fuse on Trump's "won't take too long" framing (Yahoo Finance, 2026-09-03).
+
+## Moves that matter
+
+- **AVGO** ~-6.3% through 10:30 ET (Motley Fool / Yahoo Finance / CNBC, 2026-09-03): Q3 FY26 beat is irrelevant — EPS $3.32 vs $3.16 est, revenue $29.6B +86% YoY, AI semiconductor +221% YoY — because Q4 guide came in at $34.8B vs $35.03B consensus (-$230M miss) and gross margin compressed to 73% from 78% a year ago. In a tape priced for perpetual guide-ups on AI custom ASIC, any guide-short triggers "priced for perfection" repricing. The margin story is the more durable concern: if GM is compressing on AI mix-shift (Google/Meta building more custom ASICs vs off-the-shelf), AVGO's unit-economics thesis cracks at scale.
+
+- **NVDA / Hugging Face $12.93B** (TechCrunch / Axios / CNBC / Forbes, confirmed 2026-09-03): NVDA confirmed acquisition of Hugging Face — 3 million open-source models, 1 million applications, 18 million developers, 500K datasets — deal closing H1 2027 pending regulatory review. NVDA now controls the GPU layer (hardware) and the community model-distribution layer (software). Jensen Huang pledged open-platform access regardless of chip vendor. NVDA is marginally higher on the day despite AVGO sympathy pressure; the market is reading the Hugging Face deal as strategic accretion. This is NVDA's second-largest acquisition on record after the $20B Groq asset purchase (Dec 2025).
+
+- **10Y UST** 4.74%, -7 bps from yesterday's close of 4.814% (CNBC / Treasury, 2026-09-03): Bull-flattening — long end leads the rally, 2Y holding near 4.38% (Treasury.gov, Sep 2 close), 2s10s compresses from +41 bps to +36 bps. Waller stated he is "willing to support holding the policy rate at its current level" if disinflation continues and explicitly framed August CPI (~Sep 10) as the swing variable for the Sep 15-16 FOMC (CNBC, 2026-09-03). September hold probability was 58.6% as of late August (CME FedWatch via MacroMicro, accessed 2026-09-03); today's long-end rally implies that probability migrating higher. Waller's conditional framing means the August CPI print can reverse this rate move in a single morning.
+
+- **WTI crude** +1.38% (Yahoo Finance-sourced initial search, 2026-09-03): US carried out a "very heavy attack" on Iran overnight; the +1.38% move reflects the market partially believing Trump's "short duration" framing. Brent was at $91+ going into today (per prior post-close commentary). Each dollar WTI sustains above $90 pre-loads the August and September CPI energy component — this is the hidden rate sensitivity underneath today's relief rally. If the Iran escalation re-intensifies and WTI moves back toward $93-95, Waller's conditional hold logic inverts.
+
+- **Gold** ~$4,470, +0.81% from prior close of $4,434 (Yahoo Finance, 2026-09-03): Geopolitical safe-haven bid on Iran overnight strikes. DXY 99.51 (-0.05%, Trading Economics, 2026-09-03) adds a mild FX tailwind. The modest magnitude of the gold move (+0.81%) confirms markets are not pricing an extended Iran conflict — consistent with Trump's "won't take too long" read and the absence of a crude oil spike of consequence. Gold and equities rising together is still not clean risk-on; it is inflation ambiguity, same as yesterday.
+
+- **LLY** ~$1,152 (Yahoo Finance, 2026-09-03); **MRK** ~$111.90 (search result, 2026-09-03): No session-specific catalyst confirmed on either name today. Healthcare is holding ground in the rotation — consistent with the pattern of pharma as a defensive bid when macro uncertainty is elevated, though no % change vs. prior close was confirmed this pull.
+
+## AI-infra basket
+
+AVGO -6.3% is the dominant silicon read of the session, but it is not transmitting broadly. NVDA is marginally higher (Hugging Face deal + market's refusal to call the AVGO miss a demand read); AMD is marginally lower (small AVGO sympathy, not a new catalyst). Power/grid sub-basket (VST, CEG, ETN, PWR) and data-center REIT sub-basket (DLR, EQIX) have no confirmed intraday levels this pull — absent new catalysts, they should be getting duration-bid support from 10Y -7 bps, as these are long-duration contracted-revenue names. The unresolved basket tension is AVGO gross margin compression (73% vs 78%): if that reflects a structural mix shift toward hyperscaler-built custom ASICs over merchant GPU, it is a thesis-level question for NVDA and AMD's addressable market, not just AVGO's quarter.
+
+## Deals & IPOs
+
+- **NVDA / Hugging Face $12.93B** (TechCrunch / Axios / CNBC / Forbes, 2026-09-03): confirmed. Closes H1 2027. Largest NVDA acquisition since the $20B Groq asset purchase.
+- No additional material IPO events confirmed for today's session. Late-August deal flow (DigitalBridge/PLUS ES $3B, Apollo/Atlantic Aviation $10B, Boliden/Nexa $1.3B) is prior session, not a Sep 3 read.
+
+## The sensitivity
+
+**NFP tomorrow at 8:30 ET (Friday Sep 4) is the immediate detonator.** Today's tape is set up long — rate relief, Waller dovish lean, equities bid. A hot NFP print (+100K+) would reprice September hike odds from ~42% back toward 65-70%, reverse the 10Y rally, and push the 10Y from 4.74% back toward 4.85-4.90%. The AVGO guide miss is already layering -2-3% compounding drag on the silicon sub-basket. Combine a hot NFP with AVGO's margin hangover and the basket faces -5-8% from today's levels. Directional anchor: the Aug 7 NFP miss (-23K vs +80K consensus) moved Sep hike odds from 65% to 44% (-21pp intraday) and drove the 10Y from 4.67% to 4.59% (-8 bps, per prior state log). A symmetric hot print (+120K+) implies a roughly +15-20pp hike repricing and +7-10 bps rate reversal — erasing today's entire 10Y relief in one print. Medium-term: August CPI (~Sep 10) is Waller's own stated trigger; if it prints core ≥ 0.3% MoM, the conditional hold collapses into a live September hike discussion.

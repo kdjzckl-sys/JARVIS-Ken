@@ -16,6 +16,7 @@ Two halves, and only one of them exists today:
 | Half | Mechanism | State |
 |---|---|---|
 | **Measurement** — what did we produce? | `bin/reels/audit.py` → `corpus.jsonl` | **LIVE** as of 2026-08-25 |
+| **Brand conformance** — is it on-brand? | `bin/reels/brand-audit.py` → `areas/learning/brand-reels/` | **LIVE** as of 2026-09-05 |
 | **Outcome** — what did the market reward? | cockpit `mark_posted` → `areas/content/<brand>/performance.jsonl` → `reflect-gt.ps1` | **WIRED, NEVER FIRED** |
 
 The outcome half is not broken for want of discipline. It had four independent
@@ -23,6 +24,13 @@ breaks in one chain (see `findings.md` §2), three of which no amount of posting
 would have revealed, because nothing was ever posted.
 
 ---
+
+> **2026-09-05 — this layer measured one dimension and its output was read as a ship list.**
+> `ship-shortlist.md` called 37 of 41 Alt. Ego reels "copy-ready"; those same 37 were **0/37**
+> against the brand's own format spec. A third audit now covers the brand rules
+> (`areas/learning/brand-reels/`), and the outro scene — the last one still on a fixed duration —
+> was floored by readability, which is what made the spec's mandated send-first CTA renderable
+> at all. See that layer's `state.md`.
 
 ## The headline number
 
