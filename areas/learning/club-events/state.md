@@ -233,3 +233,35 @@ BRAND.md. `render-04.sh` rebuilt everything: 4-page sheet PDF, 4 fonts, 0 raster
 Verified on the page-03 sheet, the tee mockup and the mono cut. The brand folder is
 NOT a git repo — no history, no rollback but the `tracer/` backups pattern. The route 03
 sheet still carried `REV. 31 AUG 2026`; bumped to 3 Sep.
+
+## 2026-09-06 — Funnel reversed. Tickets are the front door; the application is gone.
+
+Kenneth moved the tickets to the front door. There is no application step —
+seats are **first come, first served**, and the ticket itself is the commitment.
+The close moved from applications closing Sunday 2026-09-07 to **tickets closing
+Saturday 2026-09-12 at 11:30 PM**, two days before the event.
+
+All three flyer variants updated and re-exported: `journey-flyer.html` (navy),
+`journey-flyer-ludlow.html`, `journey-square.html`. Footer now reads "A small
+number of student seats. First come, first served. / Tickets close **Saturday,
+September 12 at 11:30 PM**." CTA moved from `Apply — link in bio` to
+`Get tickets — in bio`; the navy variant's CTA box widened 52mm→62mm (left
+138mm→128mm, right edge unchanged at 190mm) because the longer string overflowed.
+PNGs re-rendered at the original sizes (1588×2246 A4 ×2, 1080×1080) and both A4
+PDFs re-printed, single page, MediaBox 594.96×841.92pt.
+
+**What this invalidates, not yet fixed.** `eventbrite-build.md` opens with
+"Eventbrite is the acceptance and check-in surface. **It is not the application**"
+and builds three arguments under it — no approve/deny step, a ticket in hand kills
+the scarcity frame, claiming the seat is the commitment step (`ce-0027`). Argument
+1 is now moot (nothing to approve) and argument 3 is satisfied by the ticket
+purchase itself, but argument 2 is the live one: the spec's own reasoning says
+scarcity copy and a ticket cannot both be true on the same page, and the flyer now
+does exactly that. Also stale: Instrument 1 in `journey-instruments.md` is the
+application form, verbatim, including its own "Applications close Sunday,
+September 7" line at L46 — left unedited pending Kenneth's call on whether the
+instrument dies or becomes the Eventbrite checkout. `ce-0030`'s overbooking math
+(accept 1.3× seats) assumed an accept step and no longer has one; FCFS overbooks
+by selling more tickets than seats or not at all. The student seat integer
+(`ce-0008`) matters *more* now, not less — first-come-first-served against an
+unstated N is the weakest version of scarcity.
