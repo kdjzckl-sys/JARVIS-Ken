@@ -286,3 +286,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 
 - [reels] Alt. Ego re-render COMPLETE: all 41 reels current, covers exported. Nothing is blocking a post. (2026-09-06)
 - [2026-09-06 16:01] I'm doing great. How's your brother and gras...
+[2026-09-06 18:08] rolls SKIPPED — daily budget $30 hit (today: $58.11445445)
