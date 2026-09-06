@@ -314,7 +314,19 @@ application tells them.**
 ### What's missing — you must supply
 
 1. **The investment pick.** See the flagged answer. It is the only thing genuinely blocking.
-2. **The Merck memo, in a sendable form.** If it exists as a doc or slide, have it ready.
+   **⭐ 2026-09-06: `areas/career/drf-investment-pick-prep.md`** now carries the research — three
+   candidates with live figures, each framed as a test of your own services-margin thesis, plus
+   the counterexample a screener will raise (**Palantir's 85% gross margin in Q2 2026**, which
+   cuts against the strong form of your view). **It contains no answer and will not be given
+   one** — the name, the number and the falsifier are yours.
+2. **The Merck memo, in a sendable form.** ⚠ **2026-09-06 — IT IS NOT IN THIS REPO.** A
+   full-tree search returns no memo, no draft, no file with the thesis in it; the only Merck hits
+   are packet copy on this board and passing MRK mentions in kenny's market briefs. **The
+   connected Google Drive cannot see it either, and that is not evidence of absence** — the Drive
+   connector runs under `astanwa@`, not your `lionelke@shu.edu` account, so it was never able to
+   look in the right place (`project_connectors_own_identity`). **Check your SHU Drive or the
+   Hall Street Fund's shared folder yourself.** Four packets on this board offer this memo to
+   employers. **Nothing on this box can produce it.**
 3. **A live Alt. Ego link or public repo, if one exists.** If nothing is public, say nothing —
    do not link a half-built surface.
 4. **The 10-15 hrs/week decision.** The real gate, and it is yours. You're carrying a full
@@ -365,12 +377,49 @@ than picking a company he has never followed.
 **Lead the thesis with what would make you wrong.** A Buy with a named kill condition reads as
 investing; a Buy with three pages of sensitivity reads as coursework.
 
-### Registration form — what it will ask
+### Registration form — READ 2026-09-06 OFF THE LIVE POSTING, AND IT IS NOT WHAT THIS SECTION SAID
 
-Team name · each member's name, school, year, expected graduation · resume for each ·
-a school confirmation. **Have all three teammates' graduation years before you open the form** —
-every one of them must sit inside December 2028–July 2030 or the team is disqualified, and
-finding that out on October 1 is the failure mode.
+The old description here ("a school confirmation") was wrong. **No school verification and no
+cover letter are requested.** What the form actually asks splits sharply by role, and that split
+is the whole story:
+
+| | **Team captain** | **Members 2–4** |
+|---|---|---|
+| Name, email, graduation date (MM/YYYY) | ✅ | ✅ |
+| Phone, country, school, team name | ✅ | — |
+| **Cumulative GPA** | ✅ | — |
+| **SAT or ACT score** | ✅ | — |
+| Resume | ✅ | member 2 required; 3–4 optional |
+| **Academic transcript** | ✅ | — |
+
+### ⛔ TWO CAPTAIN-ONLY BLOCKERS, AND YOU HAVE BOTH
+
+1. **Academic transcript.** `profile.yml` carries `academic_transcript: ASK_KENNETH` — none
+   exists in the repo. **This is the same field that held the Point72 Academy coffee-chat
+   registration.** An unofficial PDF from PirateNet is normally accepted; pull it now, not on
+   the 30th.
+2. **SAT or ACT score.** Not in `profile.yml` in any form. **This is the same field that knocked
+   HOF Capital off the queue.** It is a number only you have.
+
+**⭐ The out, and it is worth thinking about rather than dismissing: neither blocker is yours if
+you are not the captain.** A member-2 slot needs a name, an email, a graduation date and a
+resume — all four of which are ready today. **If one of your Hall Street Fund people will
+captain, your side of this registration is finished.** Being captain is a real thing to want;
+just know it is what is costing you a transcript and a test score you have not produced.
+
+### The calendar is longer than this packet said
+
+| Registration closes | Case released | Initial deck due | Finalists named | Final deck due | Finals, NYC |
+|---|---|---|---|---|---|
+| **10-01** | 10-02 | **10-12** | 10-26 | **11-09** | **11-12 – 11-13** |
+
+**This runs to mid-November, not to October 12.** The packet's "October 2–12 capacity" line
+understated it by a month. Finals are in New York on a Thursday and Friday — **class days.**
+Say that to your teammates when you ask, because finding it out in November is how a team folds
+at the finalist stage.
+
+**Have every teammate's graduation date before you open the form** — each must sit inside
+December 2028–July 2030 or the team is disqualified.
 
 ### What's missing — you must supply
 

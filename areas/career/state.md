@@ -293,9 +293,32 @@ facts, the draft and the ATS output — **no score, no rationale.** It blocked a
 3. **The Python line in `content.py`.** Sixty seconds, verifiable in his own commit history,
    applies to the whole `ai` lane. His call, not hunter's.
 4. **The investment pick.** One named company unblocks DRF permanently. It also blocked Pear,
-   which closed unactioned on 08-09.
+   which closed unactioned on 08-09. **2026-09-06 — the research half is now done and parked in
+   `drf-investment-pick-prep.md`:** three candidates with live figures, each a test of Kenneth's
+   own services-margin thesis, plus the counterexample a screener will reach for
+   (**Palantir at an 85% gross margin in Q2 2026**, which cuts against the strong form of that
+   thesis). **No answer was written and none will be** — the name, the number and the falsifier
+   are his by rule. What is left is ten minutes of judgment, not an afternoon of reading.
+
 5. **Nomura opens 2026-09-01 behind an ALTCHA gate**, and **Goldman (403 ×3) / Morgan Stanley
    (ECONNRESET ×3)** remain unretrieved. **All three need a browser, not a fourth agent retry.**
 6. **Santander and NY Fed both open in September on short windows** and both currently publish
    prior-cycle text. `revisit` set to **2026-09-07** and **2026-09-21** respectively — tighter
    than the usual cadence on purpose.
+
+7. **⭐ NEW 2026-09-06 — TWO PERSONAL DOCUMENTS THIS BOARD CANNOT PRODUCE, AND BOTH HAVE NOW
+   BLOCKED MORE THAN ONE ITEM EACH.** Recorded in `profile.yml` under `documents:` so the next
+   pass stops rediscovering them.
+   - **An unofficial transcript.** Held the Point72 coffee-chat registration, and the Point72
+     case competition requires one **from the team captain**. Ten minutes in PirateNet.
+   - **An SAT or ACT score.** Knocked HOF Capital off the queue and is a required captain field
+     on the case comp. Not inferable from anything in this repo.
+   **Both are captain-only on Point72** — a member-2 slot needs neither, which makes "who
+   captains" a real strategic choice rather than an afterthought.
+
+8. **⚠ 2026-09-06 — THE MERCK MEMO IS NOT IN THIS REPO.** Four packets on this board *offer it to
+   employers* and a full-tree search finds no such file. The Drive connector cannot settle it
+   either — it runs as `astanwa@`, not `lionelke@shu.edu`, so it was never looking in the right
+   Drive (`project_connectors_own_identity`). **This is not "the memo doesn't exist"; it is
+   "nothing on this box can attach it."** Until Kenneth locates it, four packets are promising a
+   document they cannot produce.

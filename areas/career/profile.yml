@@ -34,6 +34,19 @@ documents:
   # auto-submit by rule, which is what happened to Point72 on 2026-08-28.
   academic_transcript: ASK_KENNETH   # Point72 requires an upload; none exists in the repo.
                                      # Unofficial PDF from Banner/PirateNet is normally fine.
+                                     # 2026-09-06: confirmed required AGAIN, for the Point72
+                                     # National Case Competition — but ONLY for the team captain.
+                                     # A member-2 slot needs none of it.
+  sat_act_score: ASK_KENNETH         # 2026-09-06: promoted to its own field because it has now
+                                     # blocked TWO items, not one — HOF Capital (off the queue
+                                     # for it) and the Point72 case comp captain form. A test
+                                     # score is not inferable from anything in this repo.
+  merck_memo: NOT_IN_REPO            # 2026-09-06: four packets on the board OFFER this memo to
+                                     # employers and a full-tree search finds no such file. The
+                                     # Drive connector runs as astanwa@, not lionelke@shu.edu,
+                                     # so it cannot see his school Drive — absence here is not
+                                     # evidence the memo doesn't exist, only that nothing on
+                                     # this box can attach it.
 
 education:
   school: Seton Hall University      # exact string that matched HRT's Greenhouse typeahead
