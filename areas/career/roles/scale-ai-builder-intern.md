@@ -2,7 +2,7 @@
 employer: Scale AI
 role: AI Builder Intern
 lane: ai
-status: watch
+status: closed
 term: "stated: none — no season, start date or duration published"
 class_years: "stated: none — 'Currently enrolled in an undergraduate or graduate program in CS, data science, engineering, or related field'"
 eligible: unclear
@@ -20,10 +20,25 @@ crm_link: ""
 packet: none
 sourced: 2026-08-09
 applied: ""
-revisit: 2026-11-01
+revisit: none  # closed 2026-09-06, see note below
 ---
 
 # Scale AI — AI Builder Intern
+
+## ⛔ CLOSED 2026-09-06 — THE REQUISITION IS GONE, THIS WAS NEVER URL DRIFT
+
+The sweep has flagged this as `[MOVED] 200` for days and the label was misleading. Followed
+today: `job-boards.greenhouse.io/scaleai/jobs/4703343005` redirects to
+**`job-boards.greenhouse.io/scaleai?error=true`** — Greenhouse's board index with an error flag,
+which is what a **pulled requisition** looks like, not a moved one.
+
+**A 200 at the end of a redirect chain is not proof the posting is alive.** Three other entries
+in the same `url_drift=5` bucket resolved to genuinely healthy canonical URLs today; this one
+resolved to the board's own error state. **The status code was identical in all four cases.**
+Check the final URL, not the code.
+
+Status moved `watch` → `closed`. Not killed — the file stays so no future pass re-sources it,
+per the same discipline that recorded Citadel Launch and Palantir Path.
 
 ## Why this fits (or doesn't)
 

@@ -1,5 +1,5 @@
 ---
-generated: 2026-09-06 15:34
+generated: 2026-09-06 15:36
 tool: bin/career/sweep.py
 class: C
 ---
@@ -10,21 +10,17 @@ Deterministic, $0. **Hunter: read this before searching anything.** The web sear
 
 | boards | postings | student-relevant | not on board | **net-new today** | URL drift | CV missing | drafts pending | submitted |
 |---|---|---|---|---|---|---|---|---|
-| 25 | 5763 | 81 | 76 | **0** | 5 | 0 | 21 | 0 |
+| 25 | 5763 | 81 | 76 | **0** | 1 | 0 | 21 | 0 |
 
 
 ## 1. Net-new postings since the previous sweep (2026-09-05-boards.json)
 
 None. 5763 postings seen across 25 boards; 81 student-relevant; 76 not yet on the board (all already seen yesterday).
 
-## 2. Apply-URL drift (5 need attention)
+## 2. Apply-URL drift (1 need attention)
 
 ```
 [FAIL ] future-founders-fellowship.md                403
-[MOVED] point72-national-case-competition.md         200
-[MOVED] scale-ai-builder-intern.md                   200
-[MOVED] tower-research-quant-trader-researcher-inter 200
-[MOVED] z-fellows.md                                 200
 ```
 
 A 403 is usually a bot wall. Open it in a real browser before demoting - the drop-dead date for 'does this exist' is short, the one for a deadline is not (les-00003).
@@ -41,6 +37,6 @@ A 403 is usually a bot wall. Open it in a real browser before demoting - the dro
 
 ## 4. Review drafts (`areas/career/drafts/README.md`)
 
-- 21 live roles have a packet -> 21 draft files (21 changed this run)
+- 21 live roles have a packet -> 21 draft files (1 changed this run)
 - review: 21 pending / 0 approved; submitted: 0
 - 9 live roles have NO packet yet - listed at the bottom of the index; hunter owes them

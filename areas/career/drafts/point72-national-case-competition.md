@@ -7,7 +7,7 @@ eligible: yes
 score: 84
 closes: 2026-10-01
 days_left: 25
-apply_url: https://boards.greenhouse.io/point72/jobs/8726366002
+apply_url: https://job-boards.greenhouse.io/point72/jobs/8726366002
 cv_variant: "FINANCE"
 cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - FINANCE.pdf"
 source_role_file: areas/career/roles/point72-national-case-competition.md

@@ -281,11 +281,36 @@ facts, the draft and the ATS output — **no score, no rationale.** It blocked a
    at 13:43 and wrote **no usage-log line at all**, so it did not even reach the budget check.
    `MultipleInstances = IgnoreNew`, so a hung prior instance is the first thing to rule out.
 
-   **The fix is a decision, not a retry, and it is Kenneth's:** give hunter a dedicated
-   `DailyBudgetUsd` carve-out sized to a real pass, cut the pass cost to fit $30, drop it to a
-   weekly cadence, or accept that this lane is manual. **Do not re-register the task and call it
-   fixed** — a registry entry is inert until `install-cron` re-runs, and none of the four options
-   above is a scheduler change.
+   **RESOLVED 2026-09-06 — Kenneth ratified a dedicated carve-out.** `registry.ps1` now carries
+   `DailyBudgetUsd = 40.00` on the hunter entry, parser-checked, BOM intact, verified loading
+   (`hunter DailyBudgetUsd = 40`). **No `install-cron` re-run was needed** — `_runner.ps1:48`
+   dot-sources the registry at run time, and the schedule was not touched.
+
+   **$40 is deliberately below the $62 single-pass cost, and that is the whole design.** The gate
+   tests spend *before* the run, so any cap above zero lets the day's first pass start; the cap
+   only decides how many passes stack, which matters because hunter carries `Autoresearch
+   Mode 247`. $40 buys exactly one pass a day and refuses the second. **Standing cost ~$62/day**
+   on top of the $30 shared pool — revisit against `docs/jarvis-usage-control.md` if this board
+   is still at zero submissions.
+
+   **⛔ AND IT STILL WILL NOT RUN TODAY, FOR A SECOND AND UNRELATED REASON.** The budget gate was
+   never the only thing stopping it. `catchup-shepherd.ps1` holds every task while committed
+   memory is at or above `CommitCeiling = 88`, and **this box sat at 98.1%** — which is why
+   `JARVIS-Career-Sweep` and `JARVIS-Agent-Hunter` both fired at **13:43:21–22** today and both
+   returned `0x800710E0`, the scheduler refusing the start. Same second, same code, two
+   different tasks: the wake/catch-up signature from `project_overnight_loops_wake_fix`, not an
+   agent fault.
+
+   **The disk was the upstream cause and it is fixed: C: went from 1.18 GB free to 4.23 GB**
+   (npm cache + `%LOCALAPPDATA%\Temp`, 3,153 items, 73 locked and skipped). **Commit only fell
+   98.7% → 96.4%, still above the ceiling**, because the real demand is ~43.5 GB against a
+   45.17 GB limit and the system-managed pagefile has not grown off 29.72 GB. **The remaining
+   lever is not disk and not JARVIS** — 71 Chrome processes and 70 `msedgewebview2` processes are
+   the load, and closing browser windows is Kenneth's call. The 67 node/bash/powershell processes
+   were checked and are 0–18 MB each; reaping them recovers nothing.
+
+   **Until commit drops under 88%, no scheduled task drains.** The deterministic sweep was run by
+   hand instead — see below.
 2. **No public repo or portfolio link.** Now recorded in **four** role files. It is the literal
    screen on both Melius requisitions and the weakest point of the Quadrillion and HOF packets,
    where the entire thesis is "I built this" and there is nothing to point at. **This is now the
@@ -322,3 +347,23 @@ facts, the draft and the ATS output — **no score, no rationale.** It blocked a
    Drive (`project_connectors_own_identity`). **This is not "the memo doesn't exist"; it is
    "nothing on this box can attach it."** Until Kenneth locates it, four packets are promising a
    document they cannot produce.
+
+9. **⭐ 2026-09-06 — `url_drift` 5 → 1, and one of the five was not drift at all.** The sweep had
+   reported `url_drift=5` unchanged for four days, which is what an unread signal looks like.
+   Followed all five today:
+   - **Point72** — plain host migration, `boards.greenhouse.io` → `job-boards.greenhouse.io`. Fixed.
+   - **z-fellows** — normal Google Forms canonicalisation to the `/d/e/…` form id. Fixed.
+   - **Tower Research** — `www` → apex. Cosmetic. Fixed.
+   - **Scale AI Builder Intern** — **the requisition is GONE.** It resolves to
+     `job-boards.greenhouse.io/scaleai?error=true`, the board index in an error state. Status
+     moved `watch` → `closed`, file kept so no future pass re-sources it.
+   - **future-founders-fellowship** — 403, a bot wall. Needs a browser, not a retry (`les-00003`).
+
+   **The lesson worth keeping: all four "MOVED" entries returned HTTP 200 and only three were
+   alive.** A 200 at the end of a redirect chain says the chain terminated, not that the posting
+   exists. **Read the final URL, not the status code.**
+
+10. **The $0 sweep is caught up by hand for 2026-09-06** — `net_new=0`, `cv_missing=0`,
+    `drafts=21 (pending 21, submitted 0)`, `url_drift=1`. It cost nothing and needed no model.
+    **This is the half of the career automation that was always worth running**; the $62 LLM pass
+    is the half that has been skipping.

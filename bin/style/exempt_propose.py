@@ -87,6 +87,12 @@ def main():
     fleet = read(FLEET, a.limit)
     canon_text = "\n".join(t for _f, t in canon)
 
+    # Rates, never raw counts. The canon is ~58 documents and the fleet sample
+    # is 400 -- comparing raw counts would call every ordinary English word
+    # "fleet inflation" purely because the fleet corpus is bigger.
+    canon_words = max(1, len(canon_text.split()))
+    fleet_words = max(1, sum(len(t.split()) for _f, t in fleet))
+
     hits = Counter()
     canon_hits = Counter()
     canon_where = {}

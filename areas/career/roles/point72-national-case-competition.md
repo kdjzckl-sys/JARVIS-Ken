@@ -12,7 +12,7 @@ closes: 2026-10-01
 date_confidence: stated
 score: 84
 score_note: Eligibility is doubly explicit and he clears both bars. The prize is "an accelerated interview process for future opportunities" at a firm on his compass. It is ALSO the only item on the board that requires other people - a 2-4 person team all from Seton Hall - which makes the real lead time teammate recruitment, not the form.
-apply_url: https://boards.greenhouse.io/point72/jobs/8726366002
+apply_url: https://job-boards.greenhouse.io/point72/jobs/8726366002
 source_urls:
   - https://boards.greenhouse.io/point72/jobs/8726366002
   - https://boards.greenhouse.io/point72/jobs/8730093002

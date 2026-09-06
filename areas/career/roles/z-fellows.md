@@ -12,7 +12,7 @@ closes: rolling
 date_confidence: stated
 score: 79
 score_note: He is exactly the stated profile — a technical builder shipping real startups — and there is no class-year gate at all. Held out of the queue this pass deliberately: it is rolling with no deadline, so a slot spent here would displace something with a clock. Career vector is the real cap; this builds founder network, not the S&T compass.
-apply_url: https://docs.google.com/forms/u/0/d/1z5HG9Pj0hIxS2oZL_wcJS5QqDZlcVbkhYGHp5Kp_IGM/viewform
+apply_url: https://docs.google.com/forms/u/0/d/e/1FAIpQLSeKZ2LFKJFxACeeBN9WXA-lAaT6BelMCSjzD4lb5waJqNadyA/viewform
 source_urls:
   - https://www.zfellows.com/
 lead_urls: []

@@ -12,7 +12,7 @@ closes: ""
 date_confidence: stated
 score: 68
 score_note: No class-year gate and a New York seat with housing, $3,500–5,700/week stated — but the responsibilities are HFT algorithm design, market microstructure and exchange simulators, and the qualifications prefer C++ and Linux, neither of which he has. Python is real (140 commits) and the only line that lands. Two points short of the packet line; packet drafted anyway under the 2026-09-03 Tier-1 instruction. Honest odds: low — this pipeline runs on CS/Olympiad backgrounds.
-apply_url: https://www.tower-research.com/open-positions/?gh_jid=8024128
+apply_url: https://tower-research.com/open-positions/?gh_jid=8024128
 source_urls:
   - https://www.tower-research.com/open-positions/?gh_jid=8024128
   - https://boards-api.greenhouse.io/v1/boards/towerresearchcapital/jobs/8024128?questions=true
