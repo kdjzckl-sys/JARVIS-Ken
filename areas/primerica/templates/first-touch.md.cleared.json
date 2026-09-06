@@ -1,7 +1,7 @@
 {
   "template": "areas/primerica/templates/first-touch.md",
-  "cleared_at": "2026-09-06T19:10:01.710325+00:00",
-  "body_sha256": "2e6d55d16b3de84761adb2d93cc5bfe1a54b5332f7dab474201e6af8b3327320",
+  "cleared_at": "2026-09-06T19:19:09.084905+00:00",
+  "body_sha256": "9610ce74d74093103e734f7135633703f03b00cc810057aa08923efa535f7a97",
   "compliance_approval": "Kenneth's own determination, 2026-09-06. NO Primerica home-office reference was obtained. He states no pre-approved template was offered, and the firm-naming question below was not put to an upline. This field records who decided, not that the firm approved.",
   "audience": "Warm network \u2014 the 7 `contacts`-bucket addresses from the LinkedIn export that carry a deliverable email. Career-adjacent rows sit in review and are NOT in this audience. Everyone in the network CRM, the alumni pipeline and the Auctus deal store is firewalled out by the importer.",
   "warnings": [],
