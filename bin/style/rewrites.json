@@ -1,0 +1,4214 @@
+{
+ "version": 1,
+ "generated": {
+  "by": "bin/style/extract_rewrites.py",
+  "count": 353
+ },
+ "ratified_by_kenneth": false,
+ "_doc": "Prescriptions (bad -> good), harvested from the ALREADY-VENDORED MIT sources under bin/slop/upstream/. Nothing is fetched. Do not hand-edit: add local prescriptions to LOCAL_PAIRS and re-run.",
+ "attribution": {
+  "retextjs/retext-simplify": "MIT - bin/slop/upstream/licenses/retextjs_retext-simplify.LICENSE",
+  "awnist/slop-cop": "MIT - bin/slop/upstream/licenses/awnist_slop-cop.LICENSE",
+  "conorbronsdon/avoid-ai-writing": "MIT - bin/slop/upstream/licenses/conorbronsdon_avoid-ai-writing.LICENSE",
+  "hwajongpark/slop-gate": "MIT - bin/slop/upstream/licenses/hwajongpark_slop-gate.LICENSE"
+ },
+ "stats": {
+  "added_retext-simplify": 327,
+  "simplify_entries_seen": 327,
+  "merged": 12,
+  "added_slop-cop": 10,
+  "skipped_no_replacement": 5,
+  "avoidai_fn_suggestions_skipped": 13,
+  "note_avoid-ai-writing": 1,
+  "note_slop-gate": 15,
+  "lexicon_rules": 628,
+  "lexicon_rules_joined": 178
+ },
+ "pairs": {
+  "a number of": {
+   "id": "a-number-of",
+   "phrase": "a number of",
+   "replace": [
+    "many",
+    "some"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify",
+   "slop_rules": [
+    "a-number-of"
+   ]
+  },
+  "abundance": {
+   "id": "abundance",
+   "phrase": "abundance",
+   "replace": [
+    "enough",
+    "plenty"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "accede to": {
+   "id": "accede-to",
+   "phrase": "accede to",
+   "replace": [
+    "agree to",
+    "allow"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify",
+   "slop_rules": [
+    "accede-to"
+   ]
+  },
+  "accelerate": {
+   "id": "accelerate",
+   "phrase": "accelerate",
+   "replace": [
+    "speed up"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "accentuate": {
+   "id": "accentuate",
+   "phrase": "accentuate",
+   "replace": [
+    "stress"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "accompany": {
+   "id": "accompany",
+   "phrase": "accompany",
+   "replace": [
+    "go with",
+    "with"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "accomplish": {
+   "id": "accomplish",
+   "phrase": "accomplish",
+   "replace": [
+    "carry out",
+    "do"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "accorded": {
+   "id": "accorded",
+   "phrase": "accorded",
+   "replace": [
+    "given"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "accordingly": {
+   "id": "accordingly",
+   "phrase": "accordingly",
+   "replace": [
+    "so"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "accrue": {
+   "id": "accrue",
+   "phrase": "accrue",
+   "replace": [
+    "add",
+    "gain"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "accurate": {
+   "id": "accurate",
+   "phrase": "accurate",
+   "replace": [
+    "correct",
+    "exact",
+    "right"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "acquiesce": {
+   "id": "acquiesce",
+   "phrase": "acquiesce",
+   "replace": [
+    "agree"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "acquire": {
+   "id": "acquire",
+   "phrase": "acquire",
+   "replace": [
+    "get"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "additional": {
+   "id": "additional",
+   "phrase": "additional",
+   "replace": [
+    "added",
+    "extra",
+    "more",
+    "other"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "address": {
+   "id": "address",
+   "phrase": "address",
+   "replace": [
+    "discuss"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "addressees": {
+   "id": "addressees",
+   "phrase": "addressees",
+   "replace": [
+    "you"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "addressees are requested": {
+   "id": "addressees-are-requested",
+   "phrase": "addressees are requested",
+   "replace": [
+    "please"
+   ],
+   "omit": true,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify",
+   "slop_rules": [
+    "addressees-are-requested"
+   ]
+  },
+  "adjacent to": {
+   "id": "adjacent-to",
+   "phrase": "adjacent to",
+   "replace": [
+    "next to"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify",
+   "slop_rules": [
+    "adjacent-to"
+   ]
+  },
+  "adjustment": {
+   "id": "adjustment",
+   "phrase": "adjustment",
+   "replace": [
+    "change"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "admissible": {
+   "id": "admissible",
+   "phrase": "admissible",
+   "replace": [
+    "accepted",
+    "allowed"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "advantageous": {
+   "id": "advantageous",
+   "phrase": "advantageous",
+   "replace": [
+    "helpful"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "adversely impact": {
+   "id": "adversely-impact",
+   "phrase": "adversely impact",
+   "replace": [
+    "hurt"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify",
+   "slop_rules": [
+    "adversely-impact"
+   ]
+  },
+  "adversely impact on": {
+   "id": "adversely-impact-on",
+   "phrase": "adversely impact on",
+   "replace": [
+    "hurt",
+    "set back"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify",
+   "slop_rules": [
+    "adversely-impact-on"
+   ]
+  },
+  "advise": {
+   "id": "advise",
+   "phrase": "advise",
+   "replace": [
+    "recommend",
+    "tell"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "afford an opportunity": {
+   "id": "afford-an-opportunity",
+   "phrase": "afford an opportunity",
+   "replace": [
+    "allow",
+    "let"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify",
+   "slop_rules": [
+    "afford-an-opportunity"
+   ]
+  },
+  "aforementioned": {
+   "id": "aforementioned",
+   "phrase": "aforementioned",
+   "replace": [
+    "remove"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "aggregate": {
+   "id": "aggregate",
+   "phrase": "aggregate",
+   "replace": [
+    "add",
+    "total"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "aircraft": {
+   "id": "aircraft",
+   "phrase": "aircraft",
+   "replace": [
+    "plane"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "all of": {
+   "id": "all-of",
+   "phrase": "all of",
+   "replace": [
+    "all"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify",
+   "slop_rules": [
+    "all-of"
+   ]
+  },
+  "alleviate": {
+   "id": "alleviate",
+   "phrase": "alleviate",
+   "replace": [
+    "ease",
+    "reduce"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "allocate": {
+   "id": "allocate",
+   "phrase": "allocate",
+   "replace": [
+    "divide"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "along the lines of": {
+   "id": "along-the-lines-of",
+   "phrase": "along the lines of",
+   "replace": [
+    "as in",
+    "like"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify",
+   "slop_rules": [
+    "along-the-lines-of"
+   ]
+  },
+  "already existing": {
+   "id": "already-existing",
+   "phrase": "already existing",
+   "replace": [
+    "existing"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify",
+   "slop_rules": [
+    "already-existing"
+   ]
+  },
+  "alternatively": {
+   "id": "alternatively",
+   "phrase": "alternatively",
+   "replace": [
+    "or"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "ameliorate": {
+   "id": "ameliorate",
+   "phrase": "ameliorate",
+   "replace": [
+    "help",
+    "improve"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify",
+   "slop_rules": [
+    "ameliorate"
+   ]
+  },
+  "and/or": {
+   "id": "and-or",
+   "phrase": "and/or",
+   "replace": [
+    "… or … or both"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify",
+   "slop_rules": [
+    "and-or"
+   ]
+  },
+  "anticipate": {
+   "id": "anticipate",
+   "phrase": "anticipate",
+   "replace": [
+    "expect"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "apparent": {
+   "id": "apparent",
+   "phrase": "apparent",
+   "replace": [
+    "clear",
+    "plain"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "appreciable": {
+   "id": "appreciable",
+   "phrase": "appreciable",
+   "replace": [
+    "many"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "appropriate": {
+   "id": "appropriate",
+   "phrase": "appropriate",
+   "replace": [
+    "proper",
+    "right"
+   ],
+   "omit": true,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "approximate": {
+   "id": "approximate",
+   "phrase": "approximate",
+   "replace": [
+    "about"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "arrive onboard": {
+   "id": "arrive-onboard",
+   "phrase": "arrive onboard",
+   "replace": [
+    "arrive"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify",
+   "slop_rules": [
+    "arrive-onboard"
+   ]
+  },
+  "as a means of": {
+   "id": "as-a-means-of",
+   "phrase": "as a means of",
+   "replace": [
+    "to"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify",
+   "slop_rules": [
+    "as-a-means-of"
+   ]
+  },
+  "as of yet": {
+   "id": "as-of-yet",
+   "phrase": "as of yet",
+   "replace": [
+    "yet"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify",
+   "slop_rules": [
+    "as-of-yet"
+   ]
+  },
+  "as prescribed by": {
+   "id": "as-prescribed-by",
+   "phrase": "as prescribed by",
+   "replace": [
+    "in"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify",
+   "slop_rules": [
+    "as-prescribed-by"
+   ]
+  },
+  "as to": {
+   "id": "as-to",
+   "phrase": "as to",
+   "replace": [
+    "about",
+    "on"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify",
+   "slop_rules": [
+    "as-to"
+   ]
+  },
+  "as yet": {
+   "id": "as-yet",
+   "phrase": "as yet",
+   "replace": [
+    "yet"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify",
+   "slop_rules": [
+    "as-yet"
+   ]
+  },
+  "ascertain": {
+   "id": "ascertain",
+   "phrase": "ascertain",
+   "replace": [
+    "find out",
+    "learn"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify",
+   "slop_rules": [
+    "ascertain"
+   ]
+  },
+  "assist": {
+   "id": "assist",
+   "phrase": "assist",
+   "replace": [
+    "aid",
+    "help"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "assistance": {
+   "id": "assistance",
+   "phrase": "assistance",
+   "replace": [
+    "aid",
+    "help"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "at the present time": {
+   "id": "at-the-present-time",
+   "phrase": "at the present time",
+   "replace": [
+    "at present"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify",
+   "slop_rules": [
+    "at-the-present-time"
+   ]
+  },
+  "at this juncture": {
+   "id": "at-this-juncture",
+   "phrase": "at this juncture",
+   "replace": [
+    "now"
+   ],
+   "omit": false,
+   "class": "ai_tell",
+   "source": "awnist/slop-cop",
+   "slop_rules": [
+    "at-this-juncture"
+   ]
+  },
+  "at this time": {
+   "id": "at-this-time",
+   "phrase": "at this time",
+   "replace": [
+    "now"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify",
+   "slop_rules": [
+    "at-this-time"
+   ]
+  },
+  "attain": {
+   "id": "attain",
+   "phrase": "attain",
+   "replace": [
+    "meet"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "attempt": {
+   "id": "attempt",
+   "phrase": "attempt",
+   "replace": [
+    "try"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "attributable to": {
+   "id": "attributable-to",
+   "phrase": "attributable to",
+   "replace": [
+    "because"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify",
+   "slop_rules": [
+    "attributable-to"
+   ]
+  },
+  "authorise": {
+   "id": "authorise",
+   "phrase": "authorise",
+   "replace": [
+    "allow",
+    "let"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "authorize": {
+   "id": "authorize",
+   "phrase": "authorize",
+   "replace": [
+    "allow",
+    "let"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "be advised": {
+   "id": "be-advised",
+   "phrase": "be advised",
+   "replace": [],
+   "omit": true,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify",
+   "slop_rules": [
+    "be-advised"
+   ]
+  },
+  "because of the fact that": {
+   "id": "because-of-the-fact-that",
+   "phrase": "because of the fact that",
+   "replace": [
+    "because"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify",
+   "slop_rules": [
+    "because-of-the-fact-that"
+   ]
+  },
+  "belated": {
+   "id": "belated",
+   "phrase": "belated",
+   "replace": [
+    "late"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "benefit": {
+   "id": "benefit",
+   "phrase": "benefit",
+   "replace": [
+    "help"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "benefit from": {
+   "id": "benefit-from",
+   "phrase": "benefit from",
+   "replace": [
+    "enjoy"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify",
+   "slop_rules": [
+    "benefit-from"
+   ]
+  },
+  "bestow": {
+   "id": "bestow",
+   "phrase": "bestow",
+   "replace": [
+    "award",
+    "give"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "bustling": {
+   "id": "bustling",
+   "phrase": "bustling",
+   "replace": [],
+   "omit": false,
+   "note": "A travel-AI tell. Be specific.",
+   "class": "ai_tell",
+   "source": "hwajongpark/slop-gate",
+   "slop_rules": [
+    "bustling"
+   ]
+  },
+  "by means of": {
+   "id": "by-means-of",
+   "phrase": "by means of",
+   "replace": [
+    "by",
+    "with"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify",
+   "slop_rules": [
+    "by-means-of"
+   ]
+  },
+  "by virtue of": {
+   "id": "by-virtue-of",
+   "phrase": "by virtue of",
+   "replace": [
+    "by",
+    "under"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify",
+   "slop_rules": [
+    "by-virtue-of"
+   ]
+  },
+  "capability": {
+   "id": "capability",
+   "phrase": "capability",
+   "replace": [
+    "ability"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "caveat": {
+   "id": "caveat",
+   "phrase": "caveat",
+   "replace": [
+    "warning"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "cease": {
+   "id": "cease",
+   "phrase": "cease",
+   "replace": [
+    "stop"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "close proximity": {
+   "id": "close-proximity",
+   "phrase": "close proximity",
+   "replace": [
+    "near"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify",
+   "slop_rules": [
+    "close-proximity"
+   ]
+  },
+  "cognizant": {
+   "id": "cognizant",
+   "phrase": "cognizant",
+   "replace": [
+    "aware"
+   ],
+   "omit": false,
+   "class": "ai_tell",
+   "source": "awnist/slop-cop",
+   "slop_rules": [
+    "cognizant"
+   ]
+  },
+  "combat environment": {
+   "id": "combat-environment",
+   "phrase": "combat environment",
+   "replace": [
+    "combat"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify",
+   "slop_rules": [
+    "combat-environment"
+   ]
+  },
+  "combined": {
+   "id": "combined",
+   "phrase": "combined",
+   "replace": [
+    "joint"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "commence": {
+   "id": "commence",
+   "phrase": "commence",
+   "replace": [
+    "begin",
+    "start"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify",
+   "slop_rules": [
+    "commence"
+   ]
+  },
+  "commencement": {
+   "id": "commencement",
+   "phrase": "commencement",
+   "replace": [
+    "start"
+   ],
+   "omit": false,
+   "class": "ai_tell",
+   "source": "awnist/slop-cop",
+   "slop_rules": [
+    "commencement"
+   ]
+  },
+  "comply with": {
+   "id": "comply-with",
+   "phrase": "comply with",
+   "replace": [
+    "follow"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify",
+   "slop_rules": [
+    "comply-with"
+   ]
+  },
+  "component": {
+   "id": "component",
+   "phrase": "component",
+   "replace": [
+    "part"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "comprise": {
+   "id": "comprise",
+   "phrase": "comprise",
+   "replace": [
+    "form",
+    "include",
+    "make up"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "concerning": {
+   "id": "concerning",
+   "phrase": "concerning",
+   "replace": [
+    "about",
+    "on"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "consequently": {
+   "id": "consequently",
+   "phrase": "consequently",
+   "replace": [
+    "so"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify",
+   "slop_rules": [
+    "consequently"
+   ]
+  },
+  "consolidate": {
+   "id": "consolidate",
+   "phrase": "consolidate",
+   "replace": [
+    "combine",
+    "join",
+    "merge"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "constitutes": {
+   "id": "constitutes",
+   "phrase": "constitutes",
+   "replace": [
+    "forms",
+    "is",
+    "makes up"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "contains": {
+   "id": "contains",
+   "phrase": "contains",
+   "replace": [
+    "has"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "convene": {
+   "id": "convene",
+   "phrase": "convene",
+   "replace": [
+    "meet"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "crucial": {
+   "id": "crucial",
+   "phrase": "crucial",
+   "replace": [],
+   "omit": false,
+   "note": "Use 'important', or say why it matters.",
+   "class": "ai_tell",
+   "source": "hwajongpark/slop-gate",
+   "slop_rules": [
+    "crucial",
+    "crucial"
+   ]
+  },
+  "currently": {
+   "id": "currently",
+   "phrase": "currently",
+   "replace": [
+    "now"
+   ],
+   "omit": true,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "deem": {
+   "id": "deem",
+   "phrase": "deem",
+   "replace": [
+    "believe",
+    "consider",
+    "think"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "deeply": {
+   "id": "deeply",
+   "phrase": "deeply",
+   "replace": [],
+   "omit": false,
+   "note": "cut, or name what specifically runs deep",
+   "class": "ai_tell",
+   "source": "conorbronsdon/avoid-ai-writing",
+   "slop_rules": [
+    "deeply"
+   ]
+  },
+  "delete": {
+   "id": "delete",
+   "phrase": "delete",
+   "replace": [
+    "cut",
+    "drop"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "delve": {
+   "id": "delve",
+   "phrase": "delve",
+   "replace": [],
+   "omit": false,
+   "note": "Use 'look at', 'go into', or 'cover'.",
+   "class": "ai_tell",
+   "source": "hwajongpark/slop-gate",
+   "slop_rules": [
+    "delve",
+    "delve"
+   ]
+  },
+  "demonstrate": {
+   "id": "demonstrate",
+   "phrase": "demonstrate",
+   "replace": [
+    "prove",
+    "show"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify",
+   "slop_rules": [
+    "demonstrate"
+   ]
+  },
+  "depart": {
+   "id": "depart",
+   "phrase": "depart",
+   "replace": [
+    "go",
+    "leave"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "designate": {
+   "id": "designate",
+   "phrase": "designate",
+   "replace": [
+    "appoint",
+    "choose",
+    "name"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "desire": {
+   "id": "desire",
+   "phrase": "desire",
+   "replace": [
+    "want",
+    "wish"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "determine": {
+   "id": "determine",
+   "phrase": "determine",
+   "replace": [
+    "decide",
+    "figure",
+    "find"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "disclose": {
+   "id": "disclose",
+   "phrase": "disclose",
+   "replace": [
+    "show"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "discontinue": {
+   "id": "discontinue",
+   "phrase": "discontinue",
+   "replace": [
+    "drop",
+    "stop"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "disseminate": {
+   "id": "disseminate",
+   "phrase": "disseminate",
+   "replace": [
+    "give",
+    "issue",
+    "pass",
+    "send"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "due to the fact that": {
+   "id": "due-to-the-fact-that",
+   "phrase": "due to the fact that",
+   "replace": [
+    "because",
+    "due to",
+    "since"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify",
+   "slop_rules": [
+    "due-to-the-fact-that"
+   ]
+  },
+  "during the period": {
+   "id": "during-the-period",
+   "phrase": "during the period",
+   "replace": [
+    "during"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify",
+   "slop_rules": [
+    "during-the-period"
+   ]
+  },
+  "e.g.": {
+   "id": "e-g",
+   "phrase": "e.g.",
+   "replace": [
+    "for example",
+    "such as"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify",
+   "slop_rules": [
+    "e-g"
+   ]
+  },
+  "each and every": {
+   "id": "each-and-every",
+   "phrase": "each and every",
+   "replace": [
+    "each"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify",
+   "slop_rules": [
+    "each-and-every"
+   ]
+  },
+  "economical": {
+   "id": "economical",
+   "phrase": "economical",
+   "replace": [
+    "cheap"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "effect": {
+   "id": "effect",
+   "phrase": "effect",
+   "replace": [
+    "choose",
+    "pick",
+    "result"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "effect modifications": {
+   "id": "effect-modifications",
+   "phrase": "effect modifications",
+   "replace": [
+    "make changes"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify",
+   "slop_rules": [
+    "effect-modifications"
+   ]
+  },
+  "elect": {
+   "id": "elect",
+   "phrase": "elect",
+   "replace": [
+    "choose"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "eliminate": {
+   "id": "eliminate",
+   "phrase": "eliminate",
+   "replace": [
+    "cut",
+    "drop",
+    "end",
+    "stop"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "elucidate": {
+   "id": "elucidate",
+   "phrase": "elucidate",
+   "replace": [
+    "explain"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify",
+   "slop_rules": [
+    "elucidate"
+   ]
+  },
+  "employ": {
+   "id": "employ",
+   "phrase": "employ",
+   "replace": [
+    "use"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "encounter": {
+   "id": "encounter",
+   "phrase": "encounter",
+   "replace": [
+    "meet"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "endeavor": {
+   "id": "endeavor",
+   "phrase": "endeavor",
+   "replace": [
+    "try"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify",
+   "slop_rules": [
+    "endeavor"
+   ]
+  },
+  "endeavour": {
+   "id": "endeavour",
+   "phrase": "endeavour",
+   "replace": [
+    "try"
+   ],
+   "omit": false,
+   "class": "ai_tell",
+   "source": "awnist/slop-cop",
+   "slop_rules": [
+    "endeavour"
+   ]
+  },
+  "ensure": {
+   "id": "ensure",
+   "phrase": "ensure",
+   "replace": [
+    "make sure"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "enumerate": {
+   "id": "enumerate",
+   "phrase": "enumerate",
+   "replace": [
+    "count"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "equipments": {
+   "id": "equipments",
+   "phrase": "equipments",
+   "replace": [
+    "equipment"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "equitable": {
+   "id": "equitable",
+   "phrase": "equitable",
+   "replace": [
+    "fair"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "equivalent": {
+   "id": "equivalent",
+   "phrase": "equivalent",
+   "replace": [
+    "equal"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "establish": {
+   "id": "establish",
+   "phrase": "establish",
+   "replace": [
+    "set up",
+    "prove",
+    "show"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "evaluate": {
+   "id": "evaluate",
+   "phrase": "evaluate",
+   "replace": [
+    "check",
+    "test"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "evidenced": {
+   "id": "evidenced",
+   "phrase": "evidenced",
+   "replace": [
+    "showed"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "evident": {
+   "id": "evident",
+   "phrase": "evident",
+   "replace": [
+    "clear"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "exclusively": {
+   "id": "exclusively",
+   "phrase": "exclusively",
+   "replace": [
+    "only"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "exhibit": {
+   "id": "exhibit",
+   "phrase": "exhibit",
+   "replace": [
+    "show"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "expedite": {
+   "id": "expedite",
+   "phrase": "expedite",
+   "replace": [
+    "hasten",
+    "hurry",
+    "speed up"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "expeditious": {
+   "id": "expeditious",
+   "phrase": "expeditious",
+   "replace": [
+    "fast",
+    "quick"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "expend": {
+   "id": "expend",
+   "phrase": "expend",
+   "replace": [
+    "spend"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "expertise": {
+   "id": "expertise",
+   "phrase": "expertise",
+   "replace": [
+    "ability"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "expiration": {
+   "id": "expiration",
+   "phrase": "expiration",
+   "replace": [
+    "end"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "facilitate": {
+   "id": "facilitate",
+   "phrase": "facilitate",
+   "replace": [
+    "ease",
+    "help"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify",
+   "slop_rules": [
+    "facilitate"
+   ]
+  },
+  "factual evidence": {
+   "id": "factual-evidence",
+   "phrase": "factual evidence",
+   "replace": [
+    "evidence",
+    "facts"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify",
+   "slop_rules": [
+    "factual-evidence"
+   ]
+  },
+  "failed to": {
+   "id": "failed-to",
+   "phrase": "failed to",
+   "replace": [
+    "didn’t"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify",
+   "slop_rules": [
+    "failed-to"
+   ]
+  },
+  "feasible": {
+   "id": "feasible",
+   "phrase": "feasible",
+   "replace": [
+    "can be done",
+    "workable"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "females": {
+   "id": "females",
+   "phrase": "females",
+   "replace": [
+    "women"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "finalise": {
+   "id": "finalise",
+   "phrase": "finalise",
+   "replace": [
+    "complete",
+    "finish"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "finalize": {
+   "id": "finalize",
+   "phrase": "finalize",
+   "replace": [
+    "complete",
+    "finish"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "first and foremost": {
+   "id": "first-and-foremost",
+   "phrase": "first and foremost",
+   "replace": [
+    "first"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify",
+   "slop_rules": [
+    "first-and-foremost"
+   ]
+  },
+  "for a period of": {
+   "id": "for-a-period-of",
+   "phrase": "for a period of",
+   "replace": [
+    "for"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify",
+   "slop_rules": [
+    "for-a-period-of"
+   ]
+  },
+  "for the purpose of": {
+   "id": "for-the-purpose-of",
+   "phrase": "for the purpose of",
+   "replace": [
+    "to"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify",
+   "slop_rules": [
+    "for-the-purpose-of"
+   ]
+  },
+  "forfeit": {
+   "id": "forfeit",
+   "phrase": "forfeit",
+   "replace": [
+    "give up",
+    "lose"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "formulate": {
+   "id": "formulate",
+   "phrase": "formulate",
+   "replace": [
+    "plan"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "forward": {
+   "id": "forward",
+   "phrase": "forward",
+   "replace": [
+    "send"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "frequently": {
+   "id": "frequently",
+   "phrase": "frequently",
+   "replace": [
+    "often"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "function": {
+   "id": "function",
+   "phrase": "function",
+   "replace": [
+    "act",
+    "role",
+    "work"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "furnish": {
+   "id": "furnish",
+   "phrase": "furnish",
+   "replace": [
+    "give",
+    "send"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "furthermore": {
+   "id": "furthermore",
+   "phrase": "furthermore",
+   "replace": [],
+   "omit": false,
+   "note": "Often deletable. Start a new sentence.",
+   "class": "ai_tell",
+   "source": "hwajongpark/slop-gate",
+   "slop_rules": [
+    "furthermore",
+    "furthermore"
+   ]
+  },
+  "going forward": {
+   "id": "going-forward",
+   "phrase": "going forward",
+   "replace": [
+    "in future"
+   ],
+   "omit": false,
+   "class": "ai_tell",
+   "source": "awnist/slop-cop",
+   "slop_rules": [
+    "going-forward"
+   ]
+  },
+  "has a requirement for": {
+   "id": "has-a-requirement-for",
+   "phrase": "has a requirement for",
+   "replace": [
+    "needs"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify",
+   "slop_rules": [
+    "has-a-requirement-for"
+   ]
+  },
+  "has no effect": {
+   "id": "has-no-effect",
+   "phrase": "has no effect",
+   "replace": [
+    "does nothing",
+    "does not apply"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify",
+   "slop_rules": [
+    "has-no-effect"
+   ]
+  },
+  "herein": {
+   "id": "herein",
+   "phrase": "herein",
+   "replace": [
+    "here"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "heretofore": {
+   "id": "heretofore",
+   "phrase": "heretofore",
+   "replace": [
+    "until now"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "herewith": {
+   "id": "herewith",
+   "phrase": "herewith",
+   "replace": [
+    "here",
+    "below"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "honest truth": {
+   "id": "honest-truth",
+   "phrase": "honest truth",
+   "replace": [
+    "truth"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify",
+   "slop_rules": [
+    "honest-truth"
+   ]
+  },
+  "however": {
+   "id": "however",
+   "phrase": "however",
+   "replace": [
+    "but",
+    "yet"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify",
+   "slop_rules": [
+    "however"
+   ]
+  },
+  "i.e.": {
+   "id": "i-e",
+   "phrase": "i.e.",
+   "replace": [
+    "as in"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify",
+   "slop_rules": [
+    "i-e"
+   ]
+  },
+  "identical": {
+   "id": "identical",
+   "phrase": "identical",
+   "replace": [
+    "same"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "identify": {
+   "id": "identify",
+   "phrase": "identify",
+   "replace": [
+    "find",
+    "name",
+    "show"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "if and when": {
+   "id": "if-and-when",
+   "phrase": "if and when",
+   "replace": [
+    "if",
+    "when"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify",
+   "slop_rules": [
+    "if-and-when"
+   ]
+  },
+  "immediately": {
+   "id": "immediately",
+   "phrase": "immediately",
+   "replace": [
+    "at once"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "impacted": {
+   "id": "impacted",
+   "phrase": "impacted",
+   "replace": [
+    "affected",
+    "changed",
+    "harmed"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "implement": {
+   "id": "implement",
+   "phrase": "implement",
+   "replace": [
+    "carry out",
+    "install",
+    "put in place",
+    "tool",
+    "start"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "in a timely manner": {
+   "id": "in-a-timely-manner",
+   "phrase": "in a timely manner",
+   "replace": [
+    "on time",
+    "promptly"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify",
+   "slop_rules": [
+    "in-a-timely-manner"
+   ]
+  },
+  "in accordance with": {
+   "id": "in-accordance-with",
+   "phrase": "in accordance with",
+   "replace": [
+    "by",
+    "under",
+    "following",
+    "per"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify",
+   "slop_rules": [
+    "in-accordance-with"
+   ]
+  },
+  "in addition": {
+   "id": "in-addition",
+   "phrase": "in addition",
+   "replace": [
+    "also",
+    "besides",
+    "too"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify",
+   "slop_rules": [
+    "in-addition"
+   ]
+  },
+  "in all likelihood": {
+   "id": "in-all-likelihood",
+   "phrase": "in all likelihood",
+   "replace": [
+    "probably"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify",
+   "slop_rules": [
+    "in-all-likelihood"
+   ]
+  },
+  "in an effort to": {
+   "id": "in-an-effort-to",
+   "phrase": "in an effort to",
+   "replace": [
+    "to"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify",
+   "slop_rules": [
+    "in-an-effort-to"
+   ]
+  },
+  "in between": {
+   "id": "in-between",
+   "phrase": "in between",
+   "replace": [
+    "between"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify",
+   "slop_rules": [
+    "in-between"
+   ]
+  },
+  "in excess of": {
+   "id": "in-excess-of",
+   "phrase": "in excess of",
+   "replace": [
+    "more than"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify",
+   "slop_rules": [
+    "in-excess-of"
+   ]
+  },
+  "in lieu of": {
+   "id": "in-lieu-of",
+   "phrase": "in lieu of",
+   "replace": [
+    "instead"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify",
+   "slop_rules": [
+    "in-lieu-of"
+   ]
+  },
+  "in light of": {
+   "id": "in-light-of",
+   "phrase": "in light of",
+   "replace": [
+    "given"
+   ],
+   "omit": false,
+   "class": "ai_tell",
+   "source": "awnist/slop-cop",
+   "slop_rules": [
+    "in-light-of"
+   ]
+  },
+  "in light of the fact that": {
+   "id": "in-light-of-the-fact-that",
+   "phrase": "in light of the fact that",
+   "replace": [
+    "because"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify",
+   "slop_rules": [
+    "in-light-of-the-fact-that"
+   ]
+  },
+  "in many cases": {
+   "id": "in-many-cases",
+   "phrase": "in many cases",
+   "replace": [
+    "often"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify",
+   "slop_rules": [
+    "in-many-cases"
+   ]
+  },
+  "in order for": {
+   "id": "in-order-for",
+   "phrase": "in order for",
+   "replace": [
+    "for"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify",
+   "slop_rules": [
+    "in-order-for"
+   ]
+  },
+  "in order that": {
+   "id": "in-order-that",
+   "phrase": "in order that",
+   "replace": [
+    "for",
+    "so"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify",
+   "slop_rules": [
+    "in-order-that"
+   ]
+  },
+  "in order to": {
+   "id": "in-order-to",
+   "phrase": "in order to",
+   "replace": [
+    "to"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify",
+   "slop_rules": [
+    "in-order-to"
+   ]
+  },
+  "in regard to": {
+   "id": "in-regard-to",
+   "phrase": "in regard to",
+   "replace": [
+    "about",
+    "concerning",
+    "on"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify",
+   "slop_rules": [
+    "in-regard-to"
+   ]
+  },
+  "in regards to": {
+   "id": "in-regards-to",
+   "phrase": "in regards to",
+   "replace": [
+    "about"
+   ],
+   "omit": false,
+   "class": "ai_tell",
+   "source": "awnist/slop-cop",
+   "slop_rules": [
+    "in-regards-to"
+   ]
+  },
+  "in relation to": {
+   "id": "in-relation-to",
+   "phrase": "in relation to",
+   "replace": [
+    "about",
+    "with",
+    "to"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify",
+   "slop_rules": [
+    "in-relation-to"
+   ]
+  },
+  "in some instances": {
+   "id": "in-some-instances",
+   "phrase": "in some instances",
+   "replace": [
+    "sometimes"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify",
+   "slop_rules": [
+    "in-some-instances"
+   ]
+  },
+  "in terms of": {
+   "id": "in-terms-of",
+   "phrase": "in terms of",
+   "replace": [
+    "as",
+    "for",
+    "with"
+   ],
+   "omit": true,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify",
+   "slop_rules": [
+    "in-terms-of"
+   ]
+  },
+  "in the amount of": {
+   "id": "in-the-amount-of",
+   "phrase": "in the amount of",
+   "replace": [
+    "for"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify",
+   "slop_rules": [
+    "in-the-amount-of"
+   ]
+  },
+  "in the event of": {
+   "id": "in-the-event-of",
+   "phrase": "in the event of",
+   "replace": [
+    "if"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify",
+   "slop_rules": [
+    "in-the-event-of"
+   ]
+  },
+  "in the near future": {
+   "id": "in-the-near-future",
+   "phrase": "in the near future",
+   "replace": [
+    "soon",
+    "shortly"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify",
+   "slop_rules": [
+    "in-the-near-future"
+   ]
+  },
+  "in the process of": {
+   "id": "in-the-process-of",
+   "phrase": "in the process of",
+   "replace": [],
+   "omit": true,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify",
+   "slop_rules": [
+    "in-the-process-of"
+   ]
+  },
+  "in the realm of": {
+   "id": "in-the-realm-of",
+   "phrase": "in the realm of",
+   "replace": [
+    "in"
+   ],
+   "omit": false,
+   "class": "ai_tell",
+   "source": "awnist/slop-cop",
+   "slop_rules": [
+    "in-the-realm",
+    "in-the-realm-of"
+   ]
+  },
+  "in view of": {
+   "id": "in-view-of",
+   "phrase": "in view of",
+   "replace": [
+    "since"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify",
+   "slop_rules": [
+    "in-view-of"
+   ]
+  },
+  "in view of the above": {
+   "id": "in-view-of-the-above",
+   "phrase": "in view of the above",
+   "replace": [
+    "so"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify",
+   "slop_rules": [
+    "in-view-of-the-above"
+   ]
+  },
+  "inasmuch as": {
+   "id": "inasmuch-as",
+   "phrase": "inasmuch as",
+   "replace": [
+    "since"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify",
+   "slop_rules": [
+    "inasmuch-as"
+   ]
+  },
+  "inception": {
+   "id": "inception",
+   "phrase": "inception",
+   "replace": [
+    "start"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "incumbent upon": {
+   "id": "incumbent-upon",
+   "phrase": "incumbent upon",
+   "replace": [
+    "must"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify",
+   "slop_rules": [
+    "incumbent-upon"
+   ]
+  },
+  "indicate": {
+   "id": "indicate",
+   "phrase": "indicate",
+   "replace": [
+    "show",
+    "say",
+    "state",
+    "write down"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "indication": {
+   "id": "indication",
+   "phrase": "indication",
+   "replace": [
+    "sign"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "initial": {
+   "id": "initial",
+   "phrase": "initial",
+   "replace": [
+    "first"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "initiate": {
+   "id": "initiate",
+   "phrase": "initiate",
+   "replace": [
+    "start"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "inter alia": {
+   "id": "inter-alia",
+   "phrase": "inter alia",
+   "replace": [],
+   "omit": true,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify",
+   "slop_rules": [
+    "inter-alia"
+   ]
+  },
+  "interface": {
+   "id": "interface",
+   "phrase": "interface",
+   "replace": [
+    "meet",
+    "work with"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "interpose no objection": {
+   "id": "interpose-no-objection",
+   "phrase": "interpose no objection",
+   "replace": [
+    "don’t object"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify",
+   "slop_rules": [
+    "interpose-no-objection"
+   ]
+  },
+  "is applicable to": {
+   "id": "is-applicable-to",
+   "phrase": "is applicable to",
+   "replace": [
+    "applies to"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify",
+   "slop_rules": [
+    "is-applicable-to"
+   ]
+  },
+  "is authorised to": {
+   "id": "is-authorised-to",
+   "phrase": "is authorised to",
+   "replace": [
+    "may"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify",
+   "slop_rules": [
+    "is-authorised-to"
+   ]
+  },
+  "is authorized to": {
+   "id": "is-authorized-to",
+   "phrase": "is authorized to",
+   "replace": [
+    "may"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify",
+   "slop_rules": [
+    "is-authorized-to"
+   ]
+  },
+  "is in consonance with": {
+   "id": "is-in-consonance-with",
+   "phrase": "is in consonance with",
+   "replace": [
+    "agrees with",
+    "follows"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify",
+   "slop_rules": [
+    "is-in-consonance-with"
+   ]
+  },
+  "is responsible for": {
+   "id": "is-responsible-for",
+   "phrase": "is responsible for",
+   "replace": [
+    "handles"
+   ],
+   "omit": true,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify",
+   "slop_rules": [
+    "is-responsible-for"
+   ]
+  },
+  "it appears": {
+   "id": "it-appears",
+   "phrase": "it appears",
+   "replace": [
+    "seems"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify",
+   "slop_rules": [
+    "it-appears"
+   ]
+  },
+  "it is": {
+   "id": "it-is",
+   "phrase": "it is",
+   "replace": [],
+   "omit": true,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify",
+   "slop_rules": [
+    "it-is"
+   ]
+  },
+  "it is essential": {
+   "id": "it-is-essential",
+   "phrase": "it is essential",
+   "replace": [
+    "must",
+    "need to"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify",
+   "slop_rules": [
+    "it-is-essential"
+   ]
+  },
+  "it is requested": {
+   "id": "it-is-requested",
+   "phrase": "it is requested",
+   "replace": [
+    "please"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify",
+   "slop_rules": [
+    "it-is-requested"
+   ]
+  },
+  "leverage": {
+   "id": "leverage",
+   "phrase": "leverage",
+   "replace": [],
+   "omit": false,
+   "note": "Use 'use' or 'take advantage of'.",
+   "class": "ai_tell",
+   "source": "hwajongpark/slop-gate",
+   "slop_rules": [
+    "leverage",
+    "leverage"
+   ]
+  },
+  "liaison": {
+   "id": "liaison",
+   "phrase": "liaison",
+   "replace": [
+    "discussion"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "limited number": {
+   "id": "limited-number",
+   "phrase": "limited number",
+   "replace": [
+    "limits"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify",
+   "slop_rules": [
+    "limited-number"
+   ]
+  },
+  "literally": {
+   "id": "literally",
+   "phrase": "literally",
+   "replace": [],
+   "omit": true,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "magnitude": {
+   "id": "magnitude",
+   "phrase": "magnitude",
+   "replace": [
+    "size"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "maintain": {
+   "id": "maintain",
+   "phrase": "maintain",
+   "replace": [
+    "support",
+    "keep"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "maximum": {
+   "id": "maximum",
+   "phrase": "maximum",
+   "replace": [
+    "greatest",
+    "largest",
+    "most"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "methodology": {
+   "id": "methodology",
+   "phrase": "methodology",
+   "replace": [
+    "method"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "meticulously": {
+   "id": "meticulously",
+   "phrase": "meticulously",
+   "replace": [],
+   "omit": false,
+   "note": "Show the care concretely.",
+   "class": "ai_tell",
+   "source": "hwajongpark/slop-gate",
+   "slop_rules": [
+    "meticulously"
+   ]
+  },
+  "minimise": {
+   "id": "minimise",
+   "phrase": "minimise",
+   "replace": [
+    "cut",
+    "decrease"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "minimize": {
+   "id": "minimize",
+   "phrase": "minimize",
+   "replace": [
+    "cut",
+    "decrease"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "minimum": {
+   "id": "minimum",
+   "phrase": "minimum",
+   "replace": [
+    "least",
+    "small",
+    "smallest"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "modify": {
+   "id": "modify",
+   "phrase": "modify",
+   "replace": [
+    "change"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "monitor": {
+   "id": "monitor",
+   "phrase": "monitor",
+   "replace": [
+    "check",
+    "track",
+    "watch"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "moreover": {
+   "id": "moreover",
+   "phrase": "moreover",
+   "replace": [],
+   "omit": false,
+   "note": "Often deletable. Start a new sentence.",
+   "class": "ai_tell",
+   "source": "hwajongpark/slop-gate",
+   "slop_rules": [
+    "moreover",
+    "moreover"
+   ]
+  },
+  "moving forward": {
+   "id": "moving-forward",
+   "phrase": "moving forward",
+   "replace": [
+    "in future"
+   ],
+   "omit": false,
+   "class": "ai_tell",
+   "source": "awnist/slop-cop",
+   "slop_rules": [
+    "moving-forward"
+   ]
+  },
+  "multiple": {
+   "id": "multiple",
+   "phrase": "multiple",
+   "replace": [
+    "many"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "necessitate": {
+   "id": "necessitate",
+   "phrase": "necessitate",
+   "replace": [
+    "cause",
+    "need"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "nestled": {
+   "id": "nestled",
+   "phrase": "nestled",
+   "replace": [],
+   "omit": false,
+   "note": "A travel-AI tell. Say where, plainly.",
+   "class": "ai_tell",
+   "source": "hwajongpark/slop-gate",
+   "slop_rules": [
+    "nestled"
+   ]
+  },
+  "nevertheless": {
+   "id": "nevertheless",
+   "phrase": "nevertheless",
+   "replace": [
+    "besides",
+    "even so",
+    "still"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify",
+   "slop_rules": [
+    "nevertheless"
+   ]
+  },
+  "not certain": {
+   "id": "not-certain",
+   "phrase": "not certain",
+   "replace": [
+    "uncertain"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify",
+   "slop_rules": [
+    "not-certain"
+   ]
+  },
+  "not later than": {
+   "id": "not-later-than",
+   "phrase": "not later than",
+   "replace": [
+    "by",
+    "before"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify",
+   "slop_rules": [
+    "not-later-than"
+   ]
+  },
+  "not many": {
+   "id": "not-many",
+   "phrase": "not many",
+   "replace": [
+    "few"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify",
+   "slop_rules": [
+    "not-many"
+   ]
+  },
+  "not often": {
+   "id": "not-often",
+   "phrase": "not often",
+   "replace": [
+    "rarely"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify",
+   "slop_rules": [
+    "not-often"
+   ]
+  },
+  "not unless": {
+   "id": "not-unless",
+   "phrase": "not unless",
+   "replace": [
+    "only if"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify",
+   "slop_rules": [
+    "not-unless"
+   ]
+  },
+  "not unlike": {
+   "id": "not-unlike",
+   "phrase": "not unlike",
+   "replace": [
+    "alike",
+    "similar"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify",
+   "slop_rules": [
+    "not-unlike"
+   ]
+  },
+  "notify": {
+   "id": "notify",
+   "phrase": "notify",
+   "replace": [
+    "let know",
+    "tell"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "notwithstanding": {
+   "id": "notwithstanding",
+   "phrase": "notwithstanding",
+   "replace": [
+    "despite",
+    "in spite of",
+    "still"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify",
+   "slop_rules": [
+    "notwithstanding"
+   ]
+  },
+  "null and void": {
+   "id": "null-and-void",
+   "phrase": "null and void",
+   "replace": [
+    "null",
+    "void"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify",
+   "slop_rules": [
+    "null-and-void"
+   ]
+  },
+  "numerous": {
+   "id": "numerous",
+   "phrase": "numerous",
+   "replace": [
+    "many"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "objective": {
+   "id": "objective",
+   "phrase": "objective",
+   "replace": [
+    "aim",
+    "goal"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "obligate": {
+   "id": "obligate",
+   "phrase": "obligate",
+   "replace": [
+    "bind",
+    "compel"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "observe": {
+   "id": "observe",
+   "phrase": "observe",
+   "replace": [
+    "see"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "obtain": {
+   "id": "obtain",
+   "phrase": "obtain",
+   "replace": [
+    "get"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "on the contrary": {
+   "id": "on-the-contrary",
+   "phrase": "on the contrary",
+   "replace": [
+    "but",
+    "so"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify",
+   "slop_rules": [
+    "on-the-contrary"
+   ]
+  },
+  "on the other hand": {
+   "id": "on-the-other-hand",
+   "phrase": "on the other hand",
+   "replace": [
+    "but",
+    "so"
+   ],
+   "omit": true,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify",
+   "slop_rules": [
+    "on-the-other-hand"
+   ]
+  },
+  "one particular": {
+   "id": "one-particular",
+   "phrase": "one particular",
+   "replace": [
+    "one"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify",
+   "slop_rules": [
+    "one-particular"
+   ]
+  },
+  "operate": {
+   "id": "operate",
+   "phrase": "operate",
+   "replace": [
+    "run",
+    "use",
+    "work"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "optimum": {
+   "id": "optimum",
+   "phrase": "optimum",
+   "replace": [
+    "best",
+    "greatest",
+    "most"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "option": {
+   "id": "option",
+   "phrase": "option",
+   "replace": [
+    "choice"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "overall": {
+   "id": "overall",
+   "phrase": "overall",
+   "replace": [],
+   "omit": true,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "owing to the fact that": {
+   "id": "owing-to-the-fact-that",
+   "phrase": "owing to the fact that",
+   "replace": [
+    "because",
+    "since"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify",
+   "slop_rules": [
+    "owing-to-the-fact-that"
+   ]
+  },
+  "parameters": {
+   "id": "parameters",
+   "phrase": "parameters",
+   "replace": [
+    "limits"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "participate": {
+   "id": "participate",
+   "phrase": "participate",
+   "replace": [
+    "take part"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "particulars": {
+   "id": "particulars",
+   "phrase": "particulars",
+   "replace": [
+    "details"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "pass away": {
+   "id": "pass-away",
+   "phrase": "pass away",
+   "replace": [
+    "die"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify",
+   "slop_rules": [
+    "pass-away"
+   ]
+  },
+  "perform": {
+   "id": "perform",
+   "phrase": "perform",
+   "replace": [
+    "do"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "permit": {
+   "id": "permit",
+   "phrase": "permit",
+   "replace": [
+    "let"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "pertaining to": {
+   "id": "pertaining-to",
+   "phrase": "pertaining to",
+   "replace": [
+    "about",
+    "of",
+    "on"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify",
+   "slop_rules": [
+    "pertaining-to"
+   ]
+  },
+  "pivotal": {
+   "id": "pivotal",
+   "phrase": "pivotal",
+   "replace": [],
+   "omit": false,
+   "note": "Say what it determines.",
+   "class": "ai_tell",
+   "source": "hwajongpark/slop-gate",
+   "slop_rules": [
+    "pivotal",
+    "pivotal"
+   ]
+  },
+  "point in time": {
+   "id": "point-in-time",
+   "phrase": "point in time",
+   "replace": [
+    "moment",
+    "now",
+    "point",
+    "time"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify",
+   "slop_rules": [
+    "point-in-time"
+   ]
+  },
+  "portion": {
+   "id": "portion",
+   "phrase": "portion",
+   "replace": [
+    "part"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "possess": {
+   "id": "possess",
+   "phrase": "possess",
+   "replace": [
+    "have",
+    "own"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "practicable": {
+   "id": "practicable",
+   "phrase": "practicable",
+   "replace": [
+    "practical"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "preclude": {
+   "id": "preclude",
+   "phrase": "preclude",
+   "replace": [
+    "prevent"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "previous": {
+   "id": "previous",
+   "phrase": "previous",
+   "replace": [
+    "earlier"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "previously": {
+   "id": "previously",
+   "phrase": "previously",
+   "replace": [
+    "before"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "prior to": {
+   "id": "prior-to",
+   "phrase": "prior to",
+   "replace": [
+    "before"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify",
+   "slop_rules": [
+    "prior-to"
+   ]
+  },
+  "prioritise": {
+   "id": "prioritise",
+   "phrase": "prioritise",
+   "replace": [
+    "focus on",
+    "rank"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "prioritize": {
+   "id": "prioritize",
+   "phrase": "prioritize",
+   "replace": [
+    "focus on",
+    "rank"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "proactively": {
+   "id": "proactively",
+   "phrase": "proactively",
+   "replace": [],
+   "omit": false,
+   "note": "Say the specific action taken in advance.",
+   "class": "ai_tell",
+   "source": "hwajongpark/slop-gate"
+  },
+  "proceed": {
+   "id": "proceed",
+   "phrase": "proceed",
+   "replace": [
+    "do",
+    "go ahead",
+    "try"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "procure": {
+   "id": "procure",
+   "phrase": "procure",
+   "replace": [
+    "buy",
+    "get"
+   ],
+   "omit": true,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "proficiency": {
+   "id": "proficiency",
+   "phrase": "proficiency",
+   "replace": [
+    "skill"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "promulgate": {
+   "id": "promulgate",
+   "phrase": "promulgate",
+   "replace": [
+    "issue",
+    "publish",
+    "spread"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify",
+   "also_from": [
+    "awnist/slop-cop"
+   ],
+   "slop_rules": [
+    "promulgate"
+   ]
+  },
+  "provide": {
+   "id": "provide",
+   "phrase": "provide",
+   "replace": [
+    "give",
+    "offer",
+    "say"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "provided that": {
+   "id": "provided-that",
+   "phrase": "provided that",
+   "replace": [
+    "if"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify",
+   "slop_rules": [
+    "provided-that"
+   ]
+  },
+  "provides guidance for": {
+   "id": "provides-guidance-for",
+   "phrase": "provides guidance for",
+   "replace": [
+    "guides"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify",
+   "slop_rules": [
+    "provides-guidance-for"
+   ]
+  },
+  "purchase": {
+   "id": "purchase",
+   "phrase": "purchase",
+   "replace": [
+    "buy",
+    "sale"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "pursuant to": {
+   "id": "pursuant-to",
+   "phrase": "pursuant to",
+   "replace": [
+    "by",
+    "following",
+    "per",
+    "under"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify",
+   "slop_rules": [
+    "pursuant-to"
+   ]
+  },
+  "put simply": {
+   "id": "put-simply",
+   "phrase": "put simply",
+   "replace": [],
+   "omit": true,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify",
+   "slop_rules": [
+    "put-simply"
+   ]
+  },
+  "readily apparent": {
+   "id": "readily-apparent",
+   "phrase": "readily apparent",
+   "replace": [
+    "clear"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify",
+   "slop_rules": [
+    "readily-apparent"
+   ]
+  },
+  "realm": {
+   "id": "realm",
+   "phrase": "realm",
+   "replace": [],
+   "omit": false,
+   "note": "Use 'area' or 'field'.",
+   "class": "ai_tell",
+   "source": "hwajongpark/slop-gate",
+   "slop_rules": [
+    "realm",
+    "realm"
+   ]
+  },
+  "refer back": {
+   "id": "refer-back",
+   "phrase": "refer back",
+   "replace": [
+    "refer"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify",
+   "slop_rules": [
+    "refer-back"
+   ]
+  },
+  "reflect": {
+   "id": "reflect",
+   "phrase": "reflect",
+   "replace": [
+    "say",
+    "show"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "regarding": {
+   "id": "regarding",
+   "phrase": "regarding",
+   "replace": [
+    "about",
+    "of",
+    "on"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "relative to": {
+   "id": "relative-to",
+   "phrase": "relative to",
+   "replace": [
+    "about",
+    "on"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify",
+   "slop_rules": [
+    "relative-to"
+   ]
+  },
+  "relocate": {
+   "id": "relocate",
+   "phrase": "relocate",
+   "replace": [
+    "move"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "remain": {
+   "id": "remain",
+   "phrase": "remain",
+   "replace": [
+    "stay"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "remainder": {
+   "id": "remainder",
+   "phrase": "remainder",
+   "replace": [
+    "rest"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "remuneration": {
+   "id": "remuneration",
+   "phrase": "remuneration",
+   "replace": [
+    "pay",
+    "payment"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "render": {
+   "id": "render",
+   "phrase": "render",
+   "replace": [
+    "give",
+    "make"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "represents": {
+   "id": "represents",
+   "phrase": "represents",
+   "replace": [
+    "is"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "request": {
+   "id": "request",
+   "phrase": "request",
+   "replace": [
+    "ask"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "require": {
+   "id": "require",
+   "phrase": "require",
+   "replace": [
+    "must",
+    "need"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "requirement": {
+   "id": "requirement",
+   "phrase": "requirement",
+   "replace": [
+    "need",
+    "rule"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "reside": {
+   "id": "reside",
+   "phrase": "reside",
+   "replace": [
+    "live"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "residence": {
+   "id": "residence",
+   "phrase": "residence",
+   "replace": [
+    "house"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "retain": {
+   "id": "retain",
+   "phrase": "retain",
+   "replace": [
+    "keep"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "robust": {
+   "id": "robust",
+   "phrase": "robust",
+   "replace": [],
+   "omit": false,
+   "note": "Name the specific strength.",
+   "class": "ai_tell",
+   "source": "hwajongpark/slop-gate",
+   "slop_rules": [
+    "robust",
+    "robust"
+   ]
+  },
+  "satisfy": {
+   "id": "satisfy",
+   "phrase": "satisfy",
+   "replace": [
+    "meet",
+    "please"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "seamlessly": {
+   "id": "seamlessly",
+   "phrase": "seamlessly",
+   "replace": [],
+   "omit": false,
+   "note": "Describe what actually works without friction.",
+   "class": "ai_tell",
+   "source": "hwajongpark/slop-gate"
+  },
+  "selection": {
+   "id": "selection",
+   "phrase": "selection",
+   "replace": [
+    "choice"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "set forth in": {
+   "id": "set-forth-in",
+   "phrase": "set forth in",
+   "replace": [
+    "in"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify",
+   "slop_rules": [
+    "set-forth-in"
+   ]
+  },
+  "shall": {
+   "id": "shall",
+   "phrase": "shall",
+   "replace": [
+    "must",
+    "will"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "should you wish": {
+   "id": "should-you-wish",
+   "phrase": "should you wish",
+   "replace": [
+    "if you want"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify",
+   "slop_rules": [
+    "should-you-wish"
+   ]
+  },
+  "similar to": {
+   "id": "similar-to",
+   "phrase": "similar to",
+   "replace": [
+    "like"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify",
+   "slop_rules": [
+    "similar-to"
+   ]
+  },
+  "solicit": {
+   "id": "solicit",
+   "phrase": "solicit",
+   "replace": [
+    "ask for",
+    "request"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "span across": {
+   "id": "span-across",
+   "phrase": "span across",
+   "replace": [
+    "cross",
+    "span"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify",
+   "slop_rules": [
+    "span-across"
+   ]
+  },
+  "state-of-the-art": {
+   "id": "state-of-the-art",
+   "phrase": "state-of-the-art",
+   "replace": [
+    "latest"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify",
+   "slop_rules": [
+    "state-of-the-art"
+   ]
+  },
+  "strategise": {
+   "id": "strategise",
+   "phrase": "strategise",
+   "replace": [
+    "plan"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "strategize": {
+   "id": "strategize",
+   "phrase": "strategize",
+   "replace": [
+    "plan"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "submit": {
+   "id": "submit",
+   "phrase": "submit",
+   "replace": [
+    "give",
+    "send"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "subsequent": {
+   "id": "subsequent",
+   "phrase": "subsequent",
+   "replace": [
+    "after",
+    "later",
+    "next",
+    "then"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "subsequently": {
+   "id": "subsequently",
+   "phrase": "subsequently",
+   "replace": [
+    "after",
+    "later",
+    "then"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "substantial": {
+   "id": "substantial",
+   "phrase": "substantial",
+   "replace": [
+    "large",
+    "much"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "successfully complete": {
+   "id": "successfully-complete",
+   "phrase": "successfully complete",
+   "replace": [
+    "complete",
+    "pass"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify",
+   "slop_rules": [
+    "successfully-complete"
+   ]
+  },
+  "sufficient": {
+   "id": "sufficient",
+   "phrase": "sufficient",
+   "replace": [
+    "enough"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "take action to": {
+   "id": "take-action-to",
+   "phrase": "take action to",
+   "replace": [],
+   "omit": true,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify",
+   "slop_rules": [
+    "take-action-to"
+   ]
+  },
+  "terminate": {
+   "id": "terminate",
+   "phrase": "terminate",
+   "replace": [
+    "end",
+    "stop"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "the month of": {
+   "id": "the-month-of",
+   "phrase": "the month of",
+   "replace": [],
+   "omit": true,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify",
+   "slop_rules": [
+    "the-month-of"
+   ]
+  },
+  "the undersigned": {
+   "id": "the-undersigned",
+   "phrase": "the undersigned",
+   "replace": [
+    "I"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify",
+   "slop_rules": [
+    "the-undersigned"
+   ]
+  },
+  "the use of": {
+   "id": "the-use-of",
+   "phrase": "the use of",
+   "replace": [],
+   "omit": true,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify",
+   "slop_rules": [
+    "the-use-of"
+   ]
+  },
+  "there are": {
+   "id": "there-are",
+   "phrase": "there are",
+   "replace": [],
+   "omit": true,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify",
+   "slop_rules": [
+    "there-are"
+   ]
+  },
+  "there is": {
+   "id": "there-is",
+   "phrase": "there is",
+   "replace": [],
+   "omit": true,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify",
+   "slop_rules": [
+    "there-is"
+   ]
+  },
+  "therefore": {
+   "id": "therefore",
+   "phrase": "therefore",
+   "replace": [
+    "so",
+    "thus"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify",
+   "slop_rules": [
+    "therefore"
+   ]
+  },
+  "therein": {
+   "id": "therein",
+   "phrase": "therein",
+   "replace": [
+    "there"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "thereof": {
+   "id": "thereof",
+   "phrase": "thereof",
+   "replace": [
+    "its",
+    "their"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "this day and age": {
+   "id": "this-day-and-age",
+   "phrase": "this day and age",
+   "replace": [
+    "today"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify",
+   "slop_rules": [
+    "this-day-and-age"
+   ]
+  },
+  "time period": {
+   "id": "time-period",
+   "phrase": "time period",
+   "replace": [
+    "period",
+    "time"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify",
+   "slop_rules": [
+    "time-period"
+   ]
+  },
+  "timely": {
+   "id": "timely",
+   "phrase": "timely",
+   "replace": [
+    "prompt"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "took advantage of": {
+   "id": "took-advantage-of",
+   "phrase": "took advantage of",
+   "replace": [
+    "preyed on"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify",
+   "slop_rules": [
+    "took-advantage-of"
+   ]
+  },
+  "transformative": {
+   "id": "transformative",
+   "phrase": "transformative",
+   "replace": [],
+   "omit": false,
+   "note": "Show the change concretely.",
+   "class": "ai_tell",
+   "source": "hwajongpark/slop-gate",
+   "slop_rules": [
+    "transformative",
+    "transformative"
+   ]
+  },
+  "transmit": {
+   "id": "transmit",
+   "phrase": "transmit",
+   "replace": [
+    "send"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "transpire": {
+   "id": "transpire",
+   "phrase": "transpire",
+   "replace": [
+    "happen"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "type": {
+   "id": "type",
+   "phrase": "type",
+   "replace": [],
+   "omit": true,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "under the provisions of": {
+   "id": "under-the-provisions-of",
+   "phrase": "under the provisions of",
+   "replace": [
+    "under"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify",
+   "slop_rules": [
+    "under-the-provisions-of"
+   ]
+  },
+  "until such time as": {
+   "id": "until-such-time-as",
+   "phrase": "until such time as",
+   "replace": [
+    "until"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify",
+   "slop_rules": [
+    "until-such-time-as"
+   ]
+  },
+  "utilisation": {
+   "id": "utilisation",
+   "phrase": "utilisation",
+   "replace": [
+    "use"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "utilise": {
+   "id": "utilise",
+   "phrase": "utilise",
+   "replace": [
+    "use"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify",
+   "slop_rules": [
+    "utilise"
+   ]
+  },
+  "utilization": {
+   "id": "utilization",
+   "phrase": "utilization",
+   "replace": [
+    "use"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify",
+   "slop_rules": [
+    "utilization"
+   ]
+  },
+  "utilize": {
+   "id": "utilize",
+   "phrase": "utilize",
+   "replace": [
+    "use"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify",
+   "slop_rules": [
+    "utilize"
+   ]
+  },
+  "validate": {
+   "id": "validate",
+   "phrase": "validate",
+   "replace": [
+    "confirm"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "various different": {
+   "id": "various-different",
+   "phrase": "various different",
+   "replace": [
+    "different",
+    "various"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify",
+   "slop_rules": [
+    "various-different"
+   ]
+  },
+  "very": {
+   "id": "very",
+   "phrase": "very",
+   "replace": [],
+   "omit": true,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify",
+   "slop_rules": [
+    "very"
+   ]
+  },
+  "viable": {
+   "id": "viable",
+   "phrase": "viable",
+   "replace": [
+    "practical",
+    "workable"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "vibrant": {
+   "id": "vibrant",
+   "phrase": "vibrant",
+   "replace": [],
+   "omit": false,
+   "note": "Be specific about what you see.",
+   "class": "ai_tell",
+   "source": "hwajongpark/slop-gate",
+   "slop_rules": [
+    "vibrant",
+    "vibrant"
+   ]
+  },
+  "vice": {
+   "id": "vice",
+   "phrase": "vice",
+   "replace": [
+    "instead of",
+    "versus"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "warrant": {
+   "id": "warrant",
+   "phrase": "warrant",
+   "replace": [
+    "call for",
+    "permit"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "whereas": {
+   "id": "whereas",
+   "phrase": "whereas",
+   "replace": [
+    "because",
+    "since"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify",
+   "slop_rules": [
+    "whereas"
+   ]
+  },
+  "whether or not": {
+   "id": "whether-or-not",
+   "phrase": "whether or not",
+   "replace": [
+    "whether"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify",
+   "slop_rules": [
+    "whether-or-not"
+   ]
+  },
+  "with reference to": {
+   "id": "with-reference-to",
+   "phrase": "with reference to",
+   "replace": [
+    "about"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify",
+   "slop_rules": [
+    "with-reference-to"
+   ]
+  },
+  "with regards to": {
+   "id": "with-regards-to",
+   "phrase": "with regards to",
+   "replace": [
+    "about"
+   ],
+   "omit": false,
+   "class": "ai_tell",
+   "source": "awnist/slop-cop",
+   "slop_rules": [
+    "with-regards-to"
+   ]
+  },
+  "with respect to": {
+   "id": "with-respect-to",
+   "phrase": "with respect to",
+   "replace": [
+    "about",
+    "on"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify",
+   "slop_rules": [
+    "with-respect-to"
+   ]
+  },
+  "with the exception of": {
+   "id": "with-the-exception-of",
+   "phrase": "with the exception of",
+   "replace": [
+    "except for"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify",
+   "slop_rules": [
+    "with-the-exception-of"
+   ]
+  },
+  "witnessed": {
+   "id": "witnessed",
+   "phrase": "witnessed",
+   "replace": [
+    "saw",
+    "seen"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify"
+  },
+  "your office": {
+   "id": "your-office",
+   "phrase": "your office",
+   "replace": [
+    "you"
+   ],
+   "omit": false,
+   "class": "wordiness",
+   "source": "retextjs/retext-simplify",
+   "slop_rules": [
+    "your-office"
+   ]
+  }
+ }
+}
