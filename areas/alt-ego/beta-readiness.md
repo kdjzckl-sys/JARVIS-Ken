@@ -342,3 +342,60 @@ astronomy-engine 2.1.19).
   reports `google:false`. It errors on click rather than being hidden — worth
   confirming that is intended, since the config gate was added precisely so the
   UI could tell the truth before the user acts.
+
+---
+
+## Where this stands — end of 2026-09-05
+
+**Backed up.** `deploy/altego-backend-render` is now on origin (18 commits that
+existed only on the local box until tonight — Capacitor shell, touch-target
+pass, Brotherhood attestation, world accents, the Neon migration, the CSP fix).
+Pushing that branch triggers no deploy.
+
+**`main` deliberately not pushed.** The branch is 18 ahead / 0 behind, so it is
+a clean fast-forward whenever you want it. Holding because `render.yaml` has
+`autoDeploy: true` and prod's env vars predate the Neon migration — a deploy now
+would likely boot into `NO SIGN-IN METHOD IS USABLE` and serve a live site whose
+front door honestly reports itself shut. There is no cost to waiting now that
+the work is on origin.
+
+### The sequence, in order
+
+1. **Resend** — create a free API key at `resend.com/api-keys`. Without a
+   verified domain it delivers only to your own address, which is enough to make
+   you user #1 and not enough for anyone else.
+2. **Render dashboard** — set every `sync: false` var in `render.yaml`:
+   `DATABASE_URL` (Neon **default** branch, pooled — not the smoke branch that
+   local uses), `AUTH_SESSION_SECRET`, `APP_BASE_URL`, `RESEND_API_KEY`,
+   `CREDENTIAL_SIGNING_SECRET`, `ADMIN_TOKEN`, `ANTHROPIC_API_KEY`, and
+   `CORS_ORIGIN` — the last must be an explicit allowlist; `*` or empty is a
+   hard boot error in production.
+3. **Push `main`.** Fast-forward, one move.
+4. **`npm run smoke:auth -- --base <prod>`** must exit 0. It is written, correct,
+   and has still never been run against a deployed instance.
+5. Then sign up as yourself against prod, for real.
+
+### Proven tonight, locally
+
+Real user through the full chain on the Neon branch, no Resend key needed —
+dev logs the link instead of sending it:
+
+```
+user    a252345f-ec84-427c-bca0-afc5f9e2fb0f  kenneth.lionel73@gmail.com
+profile auto-created, onboardingComplete:false
+session identifies the right user; link reuse -> invalid_link
+```
+
+Production still has zero users. That is the only number that counts.
+
+### Still open
+
+- **Vendoring fixed the symptom; the gap that hid it is still open.** Every
+  backend gate was green while the app's timezone math was silently wrong,
+  because no gate loads the page. One test that renders the app and fails on any
+  console CSP violation would have caught this weeks ago. That test does not
+  exist yet.
+- `connect-src` still permits browser-side calls to `api.anthropic.com` /
+  `api.openai.com` — stale, contradicts `llm.js`'s own stated design.
+- `frame-ancestors` needs to move from `<meta>` to a response header.
+- The "Continue with Google" button renders despite `google:false`.
