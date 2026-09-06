@@ -1,0 +1,22 @@
+{
+  "id": "auctus-your-equipment-passed-calibration-the-invoice-cad661",
+  "slug": "your-equipment-passed-calibration-the-invoice",
+  "title": "Your equipment passed calibration. The invoice waited.",
+  "brand": "auctus",
+  "template": "stat",
+  "platforms": [
+    "linkedin",
+    "instagram"
+  ],
+  "status": "rendered",
+  "caption": "They thought they had a slow-billing problem. They had a certificate-tracking problem.\nThe lab issues the certificate the day the instrument passes. Invoicing runs off a separate log someone updates by hand — the same completed cert can sit uninvoiced through two billing cycles running before anyone reconciles it.\n→ @auctussystemsandops (//certgap)",
+  "hashtags": [
+    "#calibrationlab",
+    "#testinglab",
+    "#opsautomation",
+    "#agenticAI",
+    "#smallbusiness"
+  ],
+  "createdAt": "2026-09-06T18:06:48.520Z",
+  "updatedAt": "2026-09-06T18:06:48.520Z"
+}
