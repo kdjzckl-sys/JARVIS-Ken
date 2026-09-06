@@ -1,6 +1,6 @@
 # Lessons
 
-<!-- reflect-artifact: apply-queue.md|52184|20260904023453 -->
+<!-- reflect-artifact: apply-queue.md|52988|20260906010101 -->
 ## Lessons (newest first)
 - [les-00004] helpful=0 harmful=0 seen=2026-09-04 [2026-09-04] You've hit your monthly spend limit raise it at claude.ai/settings/usage?from=cc_cli_limit_message your session limit resets 2:20pm (America/New_York).
 - [les-00003] helpful=0 harmful=0 seen=2026-08-28 [2026-08-28] A 403 or empty/client-rendered response from a target site is logged as an inconclusive fetch artifact, not as evidence the underlying thing is dead - the item is held open (with its own drop-dead date) rather than demoted or dropped on the failed check.
