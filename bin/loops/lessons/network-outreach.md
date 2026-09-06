@@ -1,6 +1,6 @@
 # Lessons
 
-<!-- reflect-artifact: 2026-09-05-daily-networking-pass.md|20776|20260905145833 -->
+<!-- reflect-artifact: 2026-09-02-daily-networking-pass.md|15380|20260906010100 -->
 ## Lessons (newest first)
 - [les-00010] helpful=0 harmful=0 seen=2026-09-04 [2026-09-04] You've hit your monthly spend limit raise it at claude.ai/settings/usage?from=cc_cli_limit_message your session limit resets 2:20pm (America/New_York).
 - [les-00009] helpful=1 harmful=0 seen=2026-09-04 [2026-09-02] les-00009: A misfiled artifact can carry the CURRENT date's own frontmatter and body while sitting under a PRIOR date's filename, so a filename-existence check ("does today's file exist?") will report false three consecutive times while the content is already present under the wrong name - the check must open and read the newest file's own frontmatter date, not just test for the expected filename. Evidence: `2026-08-30-daily-networking-pass.md` carried `date: 2026-09-01` frontmatter and today's own body content (Wakiyama Variant-B, Fai Nur fix, Gildea follow-up fix), invisible to three prior 2026-09-01 passes that each only checked "does `2026-09-01-daily-networking-pass.md` exist."
