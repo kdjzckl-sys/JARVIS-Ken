@@ -61,6 +61,20 @@ AUDIT_LOG = (
 )
 SUPPRESSION = REPO / "areas" / "auctus" / "cruise" / "suppression.txt"
 LEAD_STORE = REPO / "areas" / "auctus" / "lambo" / "deals.json"
+WARM_LIST = REPO / "areas" / "primerica" / "warm-list.json"
+
+# Provenance is PER LANE, and the lanes read different stores.
+#
+#   auctus     areas/auctus/lambo/deals.json   verified business leads
+#   primerica  areas/primerica/warm-list.json  people Kenneth actually knows
+#
+# They are never unioned. `import_warm_list.py` firewalls OUT every address in
+# the deal store precisely so a Primerica message can never land on a live Auctus
+# prospect -- so a single-store gate made the Primerica lane structurally
+# unsendable: every recipient the importer is willing to produce is one this gate
+# would have denied for "no provenance". Reading both stores here would fix that
+# by undoing the firewall, which is the wrong half to give up.
+LANES = ("auctus", "primerica")
 
 EMAIL_RE = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
 
@@ -142,12 +156,16 @@ def load_suppression() -> set[str]:
     return out
 
 
-def load_verified_recipients() -> dict[str, str]:
-    """Map lowercase email -> lead slug, for every lead in the store.
+def load_verified_recipients(lane: str = "auctus") -> dict[str, str]:
+    """Map lowercase email -> provenance label, for the named lane's store.
 
     Provenance check: an agent may only authorize an address that already exists
-    in the lead store. A free-typed recipient is denied.
+    in that lane's source of truth. A free-typed recipient is denied.
     """
+    if lane not in LANES:
+        raise Denied(f"unknown lane: {lane!r} (expected one of {', '.join(LANES)})")
+    if lane == "primerica":
+        return load_warm_recipients()
     if not LEAD_STORE.exists():
         raise Denied(f"lead store missing: {LEAD_STORE}")
     try:
@@ -166,6 +184,64 @@ def load_verified_recipients() -> dict[str, str]:
         slug = lead.get("slug") or lead.get("id") or lead.get("company") or "?"
         for addr in _emails_in(lead):
             found.setdefault(addr, str(slug))
+    return found
+
+
+def load_warm_recipients() -> dict[str, str]:
+    """Map lowercase email -> name, for the Primerica warm list's `contacts` bucket.
+
+    ONLY `contacts`. The importer sorts into four mutually exclusive buckets and
+    three of them are not sendable here:
+
+      contacts       safe, has an email        -> the only bucket this returns
+      linkedin_only  no email; pasted by hand  -> CLAUDE.md section 6 forbids automating it
+      review         career-adjacent           -> Kenneth's call, one row at a time
+      prior_contact  already touched off-system -> a second touch one reads as a tool
+
+    A row reaches `contacts` from `review` by being MOVED, not copied. So an
+    address that appears in both is a hand-edit that half-happened, and it is
+    denied rather than resolved -- the whole point of the review bucket is that
+    nothing crosses it by default.
+    """
+    if not WARM_LIST.exists():
+        raise Denied(
+            f"warm list missing: {WARM_LIST}. Build it first: "
+            "python bin/sop/import_warm_list.py <Connections.csv> "
+            "--already-contacted <sheet.csv>"
+        )
+    try:
+        raw = json.loads(WARM_LIST.read_text(encoding="utf-8-sig"))
+    except Exception as exc:
+        raise Denied(f"warm list unreadable: {exc}")
+    if not isinstance(raw, dict):
+        raise Denied("warm list has unexpected shape; expected an object with a 'contacts' list")
+
+    contacts = raw.get("contacts")
+    if not isinstance(contacts, list):
+        raise Denied("warm list has no 'contacts' list")
+
+    # Addresses that must never be sendable, whatever else they appear in.
+    withheld: dict[str, str] = {}
+    for bucket in ("review", "linkedin_only", "prior_contact"):
+        for row in raw.get(bucket) or []:
+            if isinstance(row, dict):
+                addr = str(row.get("email", "")).strip().lower()
+                if addr:
+                    withheld[addr] = bucket
+
+    found: dict[str, str] = {}
+    for row in contacts:
+        if not isinstance(row, dict):
+            continue
+        addr = str(row.get("email", "")).strip().lower()
+        if not EMAIL_RE.match(addr):
+            continue
+        if str(row.get("channel", "email")).strip().lower() != "email":
+            continue
+        if addr in withheld:
+            # Do not silently prefer the permissive bucket.
+            continue
+        found[addr] = str(row.get("name") or "?")
     return found
 
 
@@ -290,9 +366,10 @@ def check_message(msg: dict, idx: int, cfg: dict, suppressed: set[str],
 
 
 def cmd_authorize(args) -> int:
+    lane = getattr(args, "lane", "auctus")
     cfg = load_config()
     suppressed = load_suppression()
-    verified = load_verified_recipients()
+    verified = load_verified_recipients(lane)
 
     outbox_path = Path(args.outbox)
     if not outbox_path.is_absolute():
@@ -336,6 +413,10 @@ def cmd_authorize(args) -> int:
             "index": idx,
             "to": (msg.get("to") if isinstance(msg, dict) else None),
             "lead": (msg.get("lead_slug") if isinstance(msg, dict) else None),
+            # The audit log is shared across lanes, and so is the daily cap it
+            # feeds. Without this field a later read cannot tell which list a row
+            # came from.
+            "lane": lane,
             "decision": "ALLOW" if ok else "DENY",
             "live": bool(is_live and ok),
             "reasons": reasons,
@@ -353,6 +434,7 @@ def cmd_authorize(args) -> int:
     audit(records)
 
     print(f"batch        : {batch_id}")
+    print(f"lane         : {lane}  (provenance: {'warm-list.json contacts[]' if lane == 'primerica' else 'deals.json'}, {len(verified)} addresses)")
     print(f"messages     : {len(messages)}")
     print(f"mode         : {'LIVE' if is_live else 'DRY RUN'}")
     if not is_live:
@@ -403,23 +485,27 @@ def cmd_status(args) -> int:
         print(f"suppression  : {len(load_suppression())} addresses")
     except Denied as exc:
         print(f"suppression  : DENY — {exc}")
-    try:
-        print(f"verified recipients : {len(load_verified_recipients())}")
-    except Denied as exc:
-        print(f"verified recipients : DENY — {exc}")
+    for lane in LANES:
+        try:
+            print(f"provenance/{lane:<9}: {len(load_verified_recipients(lane))} addresses")
+        except Denied as exc:
+            print(f"provenance/{lane:<9}: DENY — {exc}")
     print(f"audit log    : {AUDIT_LOG} ({'exists' if AUDIT_LOG.exists() else 'not yet created'})")
     return 0
 
 
 def cmd_check(args) -> int:
+    lane = getattr(args, "lane", "auctus")
     addr = args.email.strip().lower()
     suppressed = load_suppression()
-    verified = load_verified_recipients()
+    verified = load_verified_recipients(lane)
     print(f"address    : {addr}")
+    print(f"lane       : {lane}")
     print(f"well-formed: {bool(EMAIL_RE.match(addr))}")
     print(f"suppressed : {addr in suppressed}")
     slug = verified.get(addr)
-    print(f"provenance : {slug if slug else 'NOT FOUND in lead store (would be denied)'}")
+    store = "warm-list contacts[]" if lane == "primerica" else "lead store"
+    print(f"provenance : {slug if slug else f'NOT FOUND in {store} (would be denied)'}")
     return 0
 
 
@@ -447,6 +533,9 @@ def main(argv: list[str]) -> int:
 
     p = sub.add_parser("authorize", help="authorize an outbox batch")
     p.add_argument("--outbox", required=True)
+    p.add_argument("--lane", choices=LANES, default="auctus",
+                   help="which store proves provenance for these recipients "
+                        "(auctus=deals.json, primerica=warm-list.json contacts[])")
     p.add_argument("--live", action="store_true",
                    help="request live mode (still requires AUCTUS_ALLOW_SEND=1 and no killswitch)")
     p.set_defaults(fn=cmd_authorize)
@@ -456,6 +545,7 @@ def main(argv: list[str]) -> int:
 
     p = sub.add_parser("check", help="check one address")
     p.add_argument("email")
+    p.add_argument("--lane", choices=LANES, default="auctus")
     p.set_defaults(fn=cmd_check)
 
     p = sub.add_parser("suppress", help="add an address to the suppression list")

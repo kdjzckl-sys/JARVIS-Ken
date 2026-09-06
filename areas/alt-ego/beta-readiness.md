@@ -399,3 +399,47 @@ Production still has zero users. That is the only number that counts.
   `api.openai.com` — stale, contradicts `llm.js`'s own stated design.
 - `frame-ancestors` needs to move from `<meta>` to a response header.
 - The "Continue with Google" button renders despite `google:false`.
+
+---
+
+## The gate gap is closed — `smoke:browser` (2026-09-06)
+
+`server/scripts/smoke-browser.mjs`, wired as `npm run smoke:browser`. Sibling to
+`smoke:auth`, same conventions, non-zero exit so it gates a deploy.
+
+Supersedes the "Still open" item above: the test that would have caught the CSP
+bug now exists.
+
+**Verified in both directions**, which is the only thing that makes a test
+worth anything:
+
+| against | result |
+|---|---|
+| the fixed app | **14/14, exit 0** |
+| the CDN `<script>` tags deliberately restored | **11 failures, exit 1** |
+
+The failing run trips on all three layers at once — CSP block, missing globals,
+external scripts present, and the timezone assertions — which is what a
+regression should look like.
+
+**The third layer is the one that matters.** It does not assert "luxon is
+loaded"; it asserts the conversion gives the right answer — `America/New_York`
+must be `-240m`, and `14:30` local must resolve to `18:30Z`, not `14:30Z`.
+Written in terms of the defect, so it fails for any cause: blocked, un-vendored,
+renamed, or upgraded badly.
+
+**It caught something real on its first run.** The initial CSP matcher flagged
+`'frame-ancestors' is ignored when delivered via a <meta> element` as a
+violation. It is not one — nothing was blocked, a directive is simply inert. The
+fix was to make the check precise rather than loosen it: real blocks
+(`Refused to load…`) fail the gate; advisories print as `note` lines. Both
+matter, and failing on an advisory would have trained everyone to ignore the
+gate — which is how the original bug survived in the first place.
+
+### Remaining, still open
+
+- `connect-src` permits browser-side calls to `api.anthropic.com` /
+  `api.openai.com` — stale, contradicts `llm.js`'s own design statement.
+- `frame-ancestors` needs to move from `<meta>` to a response header (the gate
+  now prints this every run, so it will not be forgotten).
+- The "Continue with Google" button renders despite `google:false`.
