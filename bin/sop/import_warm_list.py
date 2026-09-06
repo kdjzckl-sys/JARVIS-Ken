@@ -105,6 +105,15 @@ def name_key(s):
     return re.sub(r"[^a-z]", "", (s or "").lower())
 
 
+# Exact header cell values, across the LinkedIn and Google export shapes. Two
+# hits identify a header row; prose that merely mentions "email" scores zero.
+HEADER_TOKENS = {
+    "first name", "last name", "email address", "e-mail address", "url",
+    "company", "position", "connected on", "name", "email", "full name",
+    "given name", "family name", "organization", "title", "notes",
+}
+
+
 def read_rows(path):
     """Read a CSV, skipping LinkedIn's 'Notes:' preamble.
 
@@ -114,13 +123,31 @@ def read_rows(path):
     silently yields nothing.
     """
     raw = Path(path).read_text(encoding=ENC, errors="replace").splitlines()
+
+    # Find the header by parsing each candidate line and matching FIELDS, not by
+    # searching the line for a word. Measured against a real export 2026-09-06:
+    # LinkedIn's Notes paragraph is one long quoted cell that says "email
+    # addresses" and contains commas, so a substring search selects it as the
+    # header and every subsequent row parses into a single garbage column.
     start = 0
     for i, line in enumerate(raw[:12]):
-        if re.search(r"first name|\bname\b|e-?mail", line, re.I) and "," in line:
+        try:
+            fields = {f.strip().lower() for f in next(csv.reader([line]))}
+        except Exception:
+            continue
+        if len(fields & HEADER_TOKENS) >= 2:
             start = i
             break
+
     rows = list(csv.DictReader(raw[start:]))
-    return [r for r in rows if any((v or "").strip() for v in r.values())]
+    out = []
+    for r in rows:
+        # A row with more cells than headers puts the overflow in a list under
+        # the None key. That only happens on a misdetected header, but it must
+        # not crash the import on the way to saying so.
+        if any(isinstance(v, str) and v.strip() for k, v in r.items() if k is not None):
+            out.append({k: v for k, v in r.items() if k is not None})
+    return out
 
 
 def detect(rows):

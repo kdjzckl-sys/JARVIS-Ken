@@ -1,0 +1,22 @@
+{
+  "id": "auctus-your-interpreter-logged-the-session-billing-1c6610",
+  "slug": "your-interpreter-logged-the-session-billing",
+  "title": "Your interpreter logged the session. Billing didn't.",
+  "brand": "auctus",
+  "template": "stat",
+  "platforms": [
+    "linkedin",
+    "instagram"
+  ],
+  "status": "rendered",
+  "caption": "They thought they had a billing-lag problem. They had a session-capture problem.\nThe interpreter logs the session the moment it ends. The invoice gets built two weeks later, off a spreadsheet someone reconstructs from calendar invites — not the session log itself.\n→ @auctussystemsandops (//sessionlog)",
+  "hashtags": [
+    "#languageservices",
+    "#interpreting",
+    "#opsautomation",
+    "#agenticAI",
+    "#smallbusiness"
+  ],
+  "createdAt": "2026-09-06T18:03:46.414Z",
+  "updatedAt": "2026-09-06T18:03:46.414Z"
+}

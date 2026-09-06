@@ -1,0 +1,22 @@
+{
+  "id": "auctus-your-dumpster-got-picked-up-billing-08fdac",
+  "slug": "your-dumpster-got-picked-up-billing",
+  "title": "Your dumpster got picked up. Billing didn't.",
+  "brand": "auctus",
+  "template": "stat",
+  "platforms": [
+    "linkedin",
+    "instagram"
+  ],
+  "status": "rendered",
+  "caption": "They thought they had a dispatch problem. They had a ticket-matching problem.\nThe driver closes the pickup ticket in the truck. Billing finds out at month-end reconciliation, not when the container leaves the site — the same unmatched ticket can survive three monthly closes running before anyone notices the account never got billed.\n→ @auctussystemsandops (//dropticket)",
+  "hashtags": [
+    "#wastemanagement",
+    "#rolloffrental",
+    "#opsautomation",
+    "#agenticAI",
+    "#smallbusiness"
+  ],
+  "createdAt": "2026-09-06T18:05:01.011Z",
+  "updatedAt": "2026-09-06T18:05:01.011Z"
+}
