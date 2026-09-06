@@ -1,0 +1,22 @@
+[stills] card 1: generating "dark cinematic overhead view of scattered paper …"
+[stills] card 1: ok (123 KB)
+[stills] card 2: generating "dark cinematic close-up of a pen resting on blan…"
+[stills] card 2: ok (42 KB)
+[stills] card 3: generating "dark abstract two-tone gradient split diagonally…"
+[stills] card 3: ok (22 KB)
+[reels] rendering altego reel → C:\Users\lionelke\Downloads\JARVIS\areas\reels\queue\altego-you-can-t-fake-a-higher-51d6db\reel.mp4
+[33m-------------[39m
+[33mVersion mismatch:[39m
+[33mExtra packages with wrong versions:[39m
+[33m  - zod: installed 3.23.8, required 4.3.6[39m
+[33m    See: https://www.remotion.dev/docs/zod-types/[39m
+[33mYou may experience breakages such as:[39m
+[33m- React context and hooks not working[39m
+[33m- Type errors and feature incompatibilities[39m
+[33m- Failed renders and unclear errors[39m
+[33mTo resolve:[39m
+[33m- Make sure your package.json has all Remotion packages pointing to the same version.[39m
+[33m- Remove the `^` character in front of a version to pin a package.[39m
+[33m- For zod, install exact version 4.3.6 (run: npx remotion add zod).[39m
+[33m- Run `npx remotion versions --log=verbose` to see the path of the modules resolved.[39m
+[33m-------------[39m

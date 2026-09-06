@@ -140,7 +140,7 @@
     {
       "id": "replied",
       "name": "Replied",
-      "owner": "imap poll",
+      "owner": "capture_replies",
       "evidence": {
         "kind": "jsonl_field",
         "path": "areas/primerica/replies.jsonl",

@@ -1,0 +1,166 @@
+
+
+
+Bundling 6%
+Bundling 13%
+Bundling 32%
+Bundling 65%
+Bundling 71%
+Bundling 76%
+Bundling 81%
+Bundling 86%
+Bundling 91%
+Bundling 98%
+Bundling 100%
+Getting composition
+[90mComposition          PointsReel[39m
+[90mCodec                h264[39m
+[90mOutput               C:\Users\lionelke\Downloads\JARVIS\areas\reels\queue\altego-you-can-t-fake-a-higher-51d6db\reel.mp4[39m
+[90mConcurrency          1x[39m
+Rendered 0/768
+Rendered 1/768, time remaining: 12m 4s
+Rendered 2/768, time remaining: 7m 10s
+Rendered 3/768, time remaining: 5m 27s
+Rendered 4/768, time remaining: 4m 32s
+Rendered 5/768, time remaining: 4m 1s
+Rendered 6/768, time remaining: 3m 43s
+Rendered 7/768, time remaining: 3m 26s
+Rendered 8/768, time remaining: 3m 16s
+Rendered 9/768, time remaining: 3m 6s
+Rendered 10/768, time remaining: 2m 59s
+Rendered 11/768, time remaining: 2m 53s
+Rendered 12/768, time remaining: 2m 48s
+Rendered 13/768, time remaining: 2m 44s
+Rendered 14/768, time remaining: 2m 40s
+Rendered 15/768, time remaining: 2m 36s
+Rendered 16/768, time remaining: 2m 33s
+Rendered 17/768, time remaining: 2m 31s
+Rendered 18/768, time remaining: 2m 29s
+Rendered 19/768, time remaining: 2m 27s
+Rendered 20/768, time remaining: 2m 25s
+Rendered 21/768, time remaining: 2m 23s
+Rendered 22/768, time remaining: 2m 21s
+Rendered 23/768, time remaining: 2m 20s
+Rendered 24/768, time remaining: 2m 18s
+Rendered 25/768, time remaining: 2m 17s
+Rendered 26/768, time remaining: 2m 16s
+Rendered 27/768, time remaining: 2m 15s
+Rendered 28/768, time remaining: 2m 14s
+Rendered 29/768, time remaining: 2m 13s
+Rendered 30/768, time remaining: 2m 12s
+Rendered 31/768, time remaining: 2m 11s
+Rendered 32/768, time remaining: 2m 10s
+Rendered 33/768, time remaining: 2m 9s
+Rendered 34/768, time remaining: 2m 8s
+Rendered 35/768, time remaining: 2m 7s
+Rendered 36/768, time remaining: 2m 6s
+Rendered 37/768, time remaining: 2m 6s
+Rendered 38/768, time remaining: 2m 5s
+Rendered 39/768, time remaining: 2m 5s
+Rendered 40/768, time remaining: 2m 4s
+Rendered 41/768, time remaining: 2m 3s
+Rendered 42/768, time remaining: 2m 3s
+Rendered 43/768, time remaining: 2m 2s
+Rendered 44/768, time remaining: 2m 2s
+Rendered 45/768, time remaining: 2m 1s
+Rendered 46/768, time remaining: 2m 1s
+Rendered 47/768, time remaining: 2m 0s
+Rendered 48/768, time remaining: 1m 59s
+Rendered 49/768, time remaining: 1m 59s
+Rendered 50/768, time remaining: 1m 58s
+Rendered 51/768, time remaining: 1m 58s
+Rendered 52/768, time remaining: 1m 57s
+Rendered 53/768, time remaining: 1m 57s
+Rendered 54/768, time remaining: 1m 56s
+Rendered 55/768, time remaining: 1m 56s
+Rendered 56/768, time remaining: 1m 55s
+Rendered 57/768, time remaining: 1m 55s
+Rendered 58/768, time remaining: 1m 56s
+Rendered 59/768, time remaining: 1m 56s
+Rendered 60/768, time remaining: 1m 55s
+Rendered 61/768, time remaining: 1m 55s
+Rendered 62/768, time remaining: 1m 54s
+Rendered 63/768, time remaining: 1m 54s
+Rendered 64/768, time remaining: 1m 53s
+Rendered 65/768, time remaining: 1m 53s
+Rendered 66/768, time remaining: 1m 52s
+Rendered 67/768, time remaining: 1m 52s
+Rendered 68/768, time remaining: 1m 51s
+Rendered 69/768, time remaining: 1m 50s
+Rendered 70/768, time remaining: 1m 50s
+Rendered 71/768, time remaining: 1m 50s
+Rendered 72/768, time remaining: 1m 49s
+Rendered 73/768, time remaining: 1m 48s
+Rendered 74/768, time remaining: 1m 48s
+Rendered 75/768, time remaining: 1m 47s
+Rendered 76/768, time remaining: 1m 47s
+Rendered 77/768, time remaining: 1m 46s
+Rendered 78/768, time remaining: 1m 45s
+Rendered 79/768, time remaining: 1m 45s
+Rendered 80/768, time remaining: 1m 44s
+Rendered 81/768, time remaining: 1m 44s
+Rendered 82/768, time remaining: 1m 43s
+Rendered 83/768, time remaining: 1m 42s
+Rendered 84/768, time remaining: 1m 42s
+Rendered 85/768, time remaining: 1m 41s
+Rendered 86/768, time remaining: 1m 41s
+Rendered 87/768, time remaining: 1m 41s
+Rendered 88/768, time remaining: 1m 40s
+Rendered 89/768, time remaining: 1m 40s
+Rendered 90/768, time remaining: 1m 39s
+Rendered 91/768, time remaining: 1m 39s
+Rendered 92/768, time remaining: 1m 39s
+Rendered 93/768, time remaining: 1m 40s
+Rendered 94/768, time remaining: 1m 40s
+Rendered 95/768, time remaining: 1m 40s
+Rendered 96/768, time remaining: 1m 41s
+Rendered 97/768, time remaining: 1m 41s
+Rendered 98/768, time remaining: 1m 41s
+Rendered 99/768, time remaining: 1m 41s
+Rendered 100/768, time remaining: 1m 41s
+Rendered 101/768, time remaining: 1m 41s
+Rendered 102/768, time remaining: 1m 41s
+Rendered 103/768, time remaining: 1m 41s
+Rendered 104/768, time remaining: 1m 41s
+Rendered 105/768, time remaining: 1m 41s
+Rendered 106/768, time remaining: 1m 42s
+Rendered 107/768, time remaining: 1m 42s
+Rendered 108/768, time remaining: 1m 41s
+Rendered 109/768, time remaining: 1m 41s
+Rendered 110/768, time remaining: 1m 41s
+Rendered 111/768, time remaining: 1m 41s
+Rendered 112/768, time remaining: 1m 41s
+Rendered 113/768, time remaining: 1m 41s
+Rendered 114/768, time remaining: 1m 41s
+Rendered 115/768, time remaining: 1m 41s
+Rendered 116/768, time remaining: 1m 41s
+Rendered 117/768, time remaining: 1m 41s
+Rendered 118/768, time remaining: 1m 41s
+Rendered 119/768, time remaining: 1m 40s
+Rendered 120/768, time remaining: 1m 40s
+Rendered 121/768, time remaining: 1m 40s
+Rendered 122/768, time remaining: 1m 40s
+Rendered 123/768, time remaining: 1m 40s
+Rendered 124/768, time remaining: 1m 40s
+Rendered 125/768, time remaining: 1m 40s
+Rendered 126/768, time remaining: 1m 39s
+Rendered 127/768, time remaining: 1m 39s
+Rendered 128/768, time remaining: 1m 39s
+Rendered 129/768, time remaining: 1m 39s
+Rendered 130/768, time remaining: 1m 39s
+Rendered 131/768, time remaining: 1m 39s
+Rendered 132/768, time remaining: 1m 39s
+Rendered 133/768, time remaining: 1m 39s
+Rendered 134/768, time remaining: 1m 39s
+Rendered 135/768, time remaining: 1m 38s
+Rendered 136/768, time remaining: 1m 39s
+Rendered 137/768, time remaining: 1m 38s
+Rendered 138/768, time remaining: 1m 38s
+Rendered 139/768, time remaining: 1m 38s
+Rendered 140/768, time remaining: 1m 38s
+Rendered 141/768, time remaining: 1m 38s
+Rendered 142/768, time remaining: 1m 37s
+Rendered 143/768, time remaining: 1m 37s
+Rendered 144/768, time remaining: 1m 37s
+Rendered 145/768, time remaining: 1m 37s
+Rendered 146/768, time remaining: 1m 37s

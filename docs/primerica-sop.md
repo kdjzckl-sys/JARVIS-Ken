@@ -181,9 +181,9 @@ Same date, same shape of finding. `bin/sop/manifest/primerica-warm-outreach.json
 | 5b | Render and review the first 10 | **Kenneth, once** | Ten real bodies read and cleared. |
 | 6 | Authorize the batch | `send_gate.py --lane primerica` | An `ALLOW` row with `live:true`. |
 | 7 | Transmit | `send_gmail.py` | A `.sent.json` receipt. |
-| 8 | Capture replies (IMAP) | poll | Rows in `replies.jsonl`. |
-| 9 | Route opt-outs **same day** | poll | The address in `suppression.txt`. |
-| 10 | Log the outcome | Kenneth | `held` / `no_show` / `handed_to_licensed` in `conversations.jsonl`. |
+| 8 | Capture replies | `capture_replies.py` | Rows in `replies.jsonl`, classified or honestly `unclassified`. |
+| 9 | Route opt-outs **same day** | Kenneth, from step 8's shouted list | The address in `suppression.txt`. |
+| 10 | Log the outcome | `log_conversation.py` | `held` / `no_show` / `handed_to_licensed` in `conversations.jsonl`. |
 
 Step 4 re-runs on every send. Editing a template after clearance invalidates its receipt by hash — otherwise "we checked that template" quietly means "we checked an earlier version of it."
 
