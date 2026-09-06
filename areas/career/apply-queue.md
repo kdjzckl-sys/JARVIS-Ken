@@ -1,7 +1,8 @@
 ---
 owner: hunter
-updated: 2026-09-03
+updated: 2026-09-06
 live_count: 5
+last_verified: 2026-09-06
 ---
 
 # Apply queue
@@ -20,11 +21,11 @@ is the first queue that can say so.
 
 | # | Employer | Closes | Days | Time | The one thing that blocks it |
 |---|---|---|---|---|---|
-| **1** | **Dorm Room Fund** — Investment Partner | **2026-09-17** | **14** | ~20 min | One named investment pick. Yours. |
-| **2** | **Garda Capital Partners** — Trading Analyst Intern, **Rates** (S27) | rolling (posted 09-02) | — | ~10 min | Attach resume + paste the cover letter. Nothing else. |
-| **3** | **Garda Capital Partners** — Trading Analyst Intern, **Credit** (S27) | rolling (posted 09-02) | — | ~10 min | Same form, second cover letter. |
-| **4** | **Point72** — Academy National Case Competition | **2026-10-01** | **28** | ~10 min | **You need 1–3 Seton Hall teammates first.** |
-| **5** | **Blackstone** — US Future Leaders Program | **2026-10-09** | **36** | ~35 min | Pymetrics + digital interview must be **finished** by the deadline. |
+| **1** | **Dorm Room Fund** — Investment Partner | **2026-09-17** | **11** | ~20 min | One named investment pick. Yours. |
+| **2** | **Garda Capital Partners** — Trading Analyst Intern, **Rates** (S27) | rolling (posted 09-02, day 4) | — | ~10 min | Attach resume + paste the cover letter. Nothing else. |
+| **3** | **Garda Capital Partners** — Trading Analyst Intern, **Credit** (S27) | rolling (posted 09-02, day 4) | — | ~10 min | Same form, second cover letter. |
+| **4** | **Point72** — Academy National Case Competition | **2026-10-01** | **25** | ~10 min | **1–3 teammates — and if you captain, a transcript + SAT/ACT you do not have.** |
+| **5** | **Blackstone** — US Future Leaders Program | **2026-10-09** | **33** | ~35 min | Pymetrics + digital interview must be **finished** by the deadline. |
 
 **Swapped out 2026-09-03 (packets intact in their role files, no deadline on either):**
 T. Rowe Price Equity Research (`roles/t-rowe-price-equity-research-intern.md`) and Quadrillion
@@ -120,10 +121,39 @@ has the only deadline inside 30 days, and it is reviewed and finished apart from
 you can write.
 
 **If you do exactly one thing that is not an application: start #2's teammate ask.** It is the
-only item here that depends on other people, and 31 days is not as much as it sounds when three
+only item here that depends on other people, and 25 days is not as much as it sounds when three
 other people have to say yes first.
 
 ---
+
+## ✅ 2026-09-06 — FRESHNESS PASS: ALL FIVE STILL LIVE, NOTHING SUBMITTED
+
+Re-verified today, first-party, no aggregators. **No packet changed. Only the clock did.**
+
+| # | Item | Checked how | Result |
+|---|---|---|---|
+| 1 | Dorm Room Fund | `HTTP 200` on the Airtable share, no redirect to a closed-form page | **live** — the markdown fetch returning Airtable's marketing shell is the known JS wall, a fetch artifact, not a dead form (`les-00003`) |
+| 2 | Garda — Rates | Greenhouse `4934006004` rendered | **live** — "Trading Analyst Intern, Rates," NY, $55/hr, no class-year gate |
+| 3 | Garda — Credit | Greenhouse `6163540004` rendered | **live** — "Trading Analyst Intern, Credit," NY, $55/hr, no class-year gate |
+| 4 | Point72 case comp | Greenhouse `8726366002` rendered | **live** — deadline **2026-10-01** confirmed unchanged |
+| 5 | Blackstone FLP | Workday `45140` `HTTP 200` | **live** |
+
+**Point72's own text re-read today confirms the packet verbatim** — two to four students from the
+same U.S. university, first or second year only, expected graduation between December 2028 and
+July 2030. **Nothing needed correcting.** Worth restating only because the floor is **one**
+teammate, not three: one yes from the Hall Street Fund is a legal team.
+
+### The number that has not moved
+
+**Submissions: 0.** Five finished packets, two of them zero-blocker. The board is not the
+constraint and has not been for a week — sourcing added seven role files on 09-03 and the
+submitted count still reads zero.
+
+**Garda Rates and Credit are day 4 of a rolling req.** The packet's own argument for them was
+"you are applying inside the first 48 hours." **That window closed.** They remain the cheapest two
+items on this page — ~10 minutes each, resume ATS-passed, cover letters written — and every
+further day of holding is spent for nothing.
+
 
 ## ⭐ WHAT CHANGED THIS PASS, IN FOUR LINES
 
@@ -140,7 +170,7 @@ other people have to say yes first.
 
 ---
 
-## 🔴 1 — Dorm Room Fund · Investment Partner · **closes 2026-09-17 · 14 DAYS**
+## 🔴 1 — Dorm Room Fund · Investment Partner · **closes 2026-09-17 · 11 DAYS**
 
 **Fit 89 — the highest-scoring role on this board that is open to you.** Re-verified live today;
 deadline unchanged, apply URL confirmed live (HTTP 200, form title *"2026-2027 DRF Investment
@@ -150,7 +180,7 @@ Partner Application"*).
 read in early September are read against a thinner pool than the ones read on the 17th.**
 
 **Employer:** Dorm Room Fund (backed by First Round Capital) · **Role:** Investment Partner ·
-**Closes 2026-09-17, 11:59PM ET — 14 DAYS** · **Time to submit: ~20 minutes.**
+**Closes 2026-09-17, 11:59PM ET — 11 DAYS** · **Time to submit: ~20 minutes.**
 
 **Apply at:** https://airtable.com/appqmPpADYnxsdX19/shrqSqeIWppZTobUN
 *(re-verified live 2026-08-31: HTTP 200, form title "2026-2027 DRF Investment Partner
@@ -335,7 +365,7 @@ application tells them.**
 
 ---
 
-## 🟠 2 — Point72 · Academy National Case Competition · **closes 2026-10-01 · 31 DAYS**
+## 🟠 2 — Point72 · Academy National Case Competition · **closes 2026-10-01 · 25 DAYS**
 
 **Fit 84.** A stock-pitch competition **only first- and second-year students can enter** — so for
 once the field is capped at your own age rather than two years ahead of you. Prize is *"an
@@ -423,23 +453,27 @@ December 2028–July 2030 or the team is disqualified.
 
 ### What's missing — you must supply
 
-1. **Two or three Seton Hall teammates, first- or second-year.** Nothing else in this packet
-   matters until this exists. **Start today, not in late September.**
+1. **One to three Seton Hall teammates, first- or second-year** (a team of two is legal). Nothing
+   else in this packet matters until this exists. **Start today, not in late September.**
 2. **Their graduation dates**, confirmed against the Dec 2028–Jul 2030 window.
-3. **October 2–12 capacity.** The case turnaround is ten days and it lands mid-semester. This is
-   a real commitment for four people, not just for you.
+3. **A decision on who captains** — see the two captain-only blockers above.
+4. **If you captain: an unofficial transcript and your SAT/ACT score.** Neither exists on this
+   box. Both are ~10 minutes of your own time and neither can be produced for you.
+5. **Capacity through 2026-11-13, not through October 12.** Case turnaround is ten days in
+   mid-semester, and the finals are two class days in New York. A real commitment for up to four
+   people, not just for you.
 
 ### Also worth ten minutes, same firm, no queue slot
 
 **Point72 Academy Coffee Chats — Class of 2029.** Registration:
-https://boards.greenhouse.io/point72/jobs/8730093002 — *"expected graduation date between
+https://job-boards.greenhouse.io/point72/jobs/8730093002 — *"expected graduation date between
 December 2028 and July 2029"*, no deadline, concluding by year end. **Point72 says explicitly it
 is not a job application and not an interview.** Register anyway; it is a form and a
 conversation.
 
 ---
 
-## 🟡 3 — Blackstone · 2026 US Future Leaders Program · **closes 2026-10-09 · 39 DAYS**
+## 🟡 3 — Blackstone · 2026 US Future Leaders Program · **closes 2026-10-09 · 33 DAYS**
 
 **Fit 86 — and it is the cleanest class-year match this board has ever found.** The posting says
 the word **"sophomores"** *and* states a graduation window of **Fall 2028 – Spring 2029**. Both.
