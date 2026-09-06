@@ -307,14 +307,33 @@ LOCAL_RULES = [
      r"powered\s+by\s+AI|leverag\w*\s+AI)\b",
      "Auctus sells AI implementation. Saying 'AI-powered' is the one thing a "
      "real practitioner never has to say."),
+    ("jarvis_voice", "north-star-metric",
+     r"\b(?:our|the|a)\s+north[\s-]?star\b(?!\s+(?-i:[A-Z]))"
+     r"|\bnorth[\s-]?star\s+(?:metric|goal|number|kpi|target)\b",
+     "Replaces slop-cop's bare `north star`, which was 93% false-positive "
+     "here: 14 of its 15 hits were North Star Title Agency LLC, a live "
+     "Auctus prospect. The crutch is the possessive and the metric noun; "
+     "the scoped-case lookahead (needs py3.11) drops a following proper "
+     "noun, so the company never matches. 7/8 true positive, was 1/15."),
 ]
-
 
 # --- local overrides of upstream rules -------------------------------------
 # Disabled, not deleted, and each with a stated reason. A rule that vanishes
 # silently on the next re-fetch is indistinguishable from a rule that was never
 # there; this list is the audit trail. Keyed by "source::rule_id".
 LOCAL_DISABLE = {
+    "petergyang/no-ai-slop::deep": (
+        "Pattern is the bare word `deep`. It came out of a prose skill, not a "
+        "phrase list, and it fires on `deep-map` (a bugatti artifact type), "
+        "`deep link`, and the /deep command -- 73 hits, no tells. The actual "
+        "tells `deep dive` and `deeply` already ship as their own properly-"
+        "scoped rules, so this one adds noise and no reach."),
+    "awnist/slop-cop::north-star": (
+        "Pattern is the bare phrase `north star`. 14 of its 15 hits in this "
+        "repo are North Star Title Agency LLC, an Auctus prospect with a "
+        "logged phone number. Replaced by the local `north-star-metric`, "
+        "which keeps the crutch and drops the company. Revisit if that "
+        "prospect ever leaves the pipeline."),
     "t0ddharris/slopster::quiet-w": (
         "Pattern is `quiet\\w*`, which bans quiet/quietly/quieter. Too broad "
         "for prose about markets, where a quiet tape is a description."),

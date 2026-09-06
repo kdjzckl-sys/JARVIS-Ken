@@ -1,8 +1,8 @@
 {
   "version": 1,
   "generated": {
-    "date": "2026-09-05",
-    "repo_rev": "c52f327b",
+    "date": "2026-09-06",
+    "repo_rev": "7fe5c801",
     "builder": "bin/slop/build_lexicon.py"
   },
   "ratified_by_kenneth": false,
@@ -30,10 +30,10 @@
   },
   "bands": {
     "_doc": "Bands are LABELS over the 0-100 score. They are conventional until calibrate.py measures the repo's own distribution and rewrites them from percentiles.",
-    "provenance": "measured:agents",
-    "clean": 61.025,
-    "watch": 71.95,
-    "slop": 100.0
+    "provenance": "convention",
+    "clean": 25,
+    "watch": 45,
+    "slop": 65
   },
   "limits": {
     "_doc": "Printed by score.py on every run. These are not disclaimers, they are the operating envelope.",
@@ -42,6 +42,11 @@
     "thresholds": "Every threshold marked provenance:'convention' was chosen, not measured. calibrate.py replaces them with percentiles of this repo's own corpus and flips provenance to 'measured'. Read the provenance before quoting a number."
   },
   "disabled_upstream_rules": [
+    {
+      "rule": "awnist/slop-cop::north-star",
+      "reason": "Pattern is the bare phrase `north star`. 14 of its 15 hits in this repo are North Star Title Agency LLC, an Auctus prospect with a logged phone number. Replaced by the local `north-star-metric`, which keeps the crutch and drops the company. Revisit if that prospect ever leaves the pipeline.",
+      "pattern": "north star"
+    },
     {
       "rule": "t0ddharris/slopster::full-potential",
       "reason": "Overlaps the local jarvis_voice `unlock-potential` rule, which is narrower and carries the hint.",
@@ -56,6 +61,11 @@
       "rule": "t0ddharris/slopster::sharp-w",
       "reason": "Pattern is `sharp\\w*`. It fires on the Sharpe ratio, which is a named statistic Kenneth writes about weekly. Caught on the first real document scored.",
       "pattern": "sharp\\w*"
+    },
+    {
+      "rule": "petergyang/no-ai-slop::deep",
+      "reason": "Pattern is the bare word `deep`. It came out of a prose skill, not a phrase list, and it fires on `deep-map` (a bugatti artifact type), `deep link`, and the /deep command -- 73 hits, no tells. The actual tells `deep dive` and `deeply` already ship as their own properly-scoped rules, so this one adds noise and no reach.",
+      "pattern": "deep"
     }
   ],
   "exempt": {
@@ -73,77 +83,77 @@
     "em_dash_rate": {
       "weight": 4,
       "cap": 12,
-      "threshold": 34.3818,
+      "threshold": 3.0,
       "direction": "above",
       "unit": "per_1k_words",
-      "provenance": "measured:agents-p75/p25",
+      "provenance": "convention",
       "cite": "Corpus-level trend is real and measured: em-dash prevalence 4.23% pre-ChatGPT -> 11.58% post (arXiv 2606.29540). The PER-DOCUMENT heuristic is NOT validated -- human judges using 'too many em-dashes' score near chance. So this is one weighted feature among many and never a verdict on its own.",
       "desc": "Em dashes per 1,000 words. Flagged by all six upstream sources; the threshold here is convention, not a study."
     },
     "sentence_length_cv": {
       "weight": 5,
       "cap": 15,
-      "threshold": 0.6435,
+      "threshold": 0.45,
       "direction": "below",
       "unit": "coeff_of_variation",
-      "provenance": "measured:agents-p75/p25",
+      "provenance": "convention",
       "cite": "This is NOT burstiness. Burstiness as defined by GPTZero is the variance of per-sentence PERPLEXITY, which requires a scoring language model. This is the length-only Tier-0 proxy -- related, cheaper, and weaker. Calling it burstiness would borrow credibility the measure has not earned.",
       "desc": "Coefficient of variation of sentence length (sd/mean). LOW is the tell: human prose bursts -- a four-word sentence next to a forty-word one."
     },
     "paragraph_length_cv": {
       "weight": 3,
       "cap": 9,
-      "threshold": 0.9008,
+      "threshold": 0.35,
       "direction": "below",
       "unit": "coeff_of_variation",
-      "provenance": "measured:agents-p75/p25",
+      "provenance": "convention",
       "cite": "Same Tier-0 caveat as sentence_length_cv.",
       "desc": "Same measure over paragraph word-counts. Machine drafts tend to emit paragraphs of near-identical size."
     },
     "mattr": {
       "weight": 3,
       "cap": 9,
-      "threshold": 0.8441,
+      "threshold": 0.72,
       "direction": "below",
       "unit": "moving_average_ttr_w50",
-      "provenance": "measured:agents-p75/p25",
+      "provenance": "convention",
       "cite": "Covington & McFall (2010), Moving-Average Type-Token Ratio. Used instead of raw TTR because raw TTR falls mechanically with document length, so a plain types/tokens ratio compares document SIZE, not vocabulary. MTLD (McCarthy & Jarvis 2010) is the other length-stable option; MATTR is chosen for having no tunable stopping constant.",
       "desc": "Lexical diversity, length-stable. Lower = more repetitive vocabulary. No published cutoff separates human from machine -- direction only, calibrated locally."
     },
     "tricolon": {
       "weight": 3,
       "cap": 9,
-      "threshold": 0.9283,
+      "threshold": 2.0,
       "direction": "above",
       "unit": "per_1k_words",
-      "provenance": "measured:agents-p75/p25",
+      "provenance": "convention",
       "desc": "Rule-of-three lists ('X, Y, and Z'). Named in Wikipedia's signs-of-AI-writing taxonomy; pleasant once, a tic at volume."
     },
     "anaphora": {
       "weight": 4,
       "cap": 12,
-      "threshold": 0.0848,
+      "threshold": 1.0,
       "direction": "above",
       "unit": "runs_per_1k_words",
-      "provenance": "measured:agents-p75/p25",
+      "provenance": "convention",
       "desc": "Three or more consecutive sentences opening with the same word. Reads as rhetoric; usually it is a decoding artifact."
     },
     "title_case_header": {
       "weight": 4,
       "cap": 8,
-      "threshold": 0.125,
+      "threshold": 0.5,
       "direction": "above",
       "unit": "fraction_of_headers",
-      "provenance": "measured:agents-p75/p25",
+      "provenance": "convention",
       "desc": "Fraction of markdown headers in Title Case. 'Challenges And Future Directions' is the canonical example."
     },
     "smart_punct_signature": {
       "weight": 6,
       "cap": 6,
-      "threshold": 2.0,
+      "threshold": 3.0,
       "direction": "above",
       "unit": "distinct_glyph_classes",
-      "provenance": "measured:agents-p75/p25",
+      "provenance": "convention",
       "desc": "How many of {curly quote, curly apostrophe, ellipsis char, em dash, en dash} appear. A keyboard produces one or two; a model's tokenizer produces all of them at once."
     },
     "hashtag_stuff": {
@@ -167,10 +177,10 @@
     "fleet_delta": {
       "weight": 6,
       "cap": 18,
-      "threshold": 0.5678,
+      "threshold": null,
       "direction": "below",
       "unit": "burrows_delta",
-      "provenance": "measured:agents-p75/p25",
+      "provenance": "uncalibrated",
       "cite": "Burrows' Delta (Burrows 2002): z-score each function word's rate against a reference corpus, take the mean absolute z-difference. Adapted to human-vs-AI separation in 'Stylometric comparisons of human versus AI-generated creative writing', Humanities and Social Sciences Communications (2025).",
       "desc": "Distance from THIS repo's own agent-written corpus on function-word distribution. Low delta = writes like the fleet writes. This is the only feature whose reference is Kenneth's own data rather than a published list, and it is INERT until calibrate.py builds the profile -- threshold null means it contributes zero, by design."
     }
@@ -1177,13 +1187,6 @@
           "id": "tip-of-the-iceberg",
           "kind": "phrase",
           "pattern": "tip of the iceberg",
-          "source": "awnist/slop-cop",
-          "hint": ""
-        },
-        {
-          "id": "north-star",
-          "kind": "phrase",
-          "pattern": "north star",
           "source": "awnist/slop-cop",
           "hint": ""
         },
@@ -4943,13 +4946,6 @@
           "pattern": "to be honest",
           "source": "petergyang/no-ai-slop",
           "hint": ""
-        },
-        {
-          "id": "deep",
-          "kind": "phrase",
-          "pattern": "deep",
-          "source": "petergyang/no-ai-slop",
-          "hint": ""
         }
       ]
     },
@@ -5014,14 +5010,15 @@
           "pattern": "\\b(?:AI[\\s-]?powered|AI[\\s-]?driven|powered\\s+by\\s+AI|leverag\\w*\\s+AI)\\b",
           "source": "JARVIS/CLAUDE.md",
           "hint": "Auctus sells AI implementation. Saying 'AI-powered' is the one thing a real practitioner never has to say."
+        },
+        {
+          "id": "north-star-metric",
+          "kind": "regex",
+          "pattern": "\\b(?:our|the|a)\\s+north[\\s-]?star\\b(?!\\s+(?-i:[A-Z]))|\\bnorth[\\s-]?star\\s+(?:metric|goal|number|kpi|target)\\b",
+          "source": "JARVIS/CLAUDE.md",
+          "hint": "Replaces slop-cop's bare `north star`, which was 93% false-positive here: 14 of its 15 hits were North Star Title Agency LLC, a live Auctus prospect. The crutch is the possessive and the metric noun; the scoped-case lookahead (needs py3.11) drops a following proper noun, so the company never matches. 7/8 true positive, was 1/15."
         }
       ]
     }
-  },
-  "_calibration_applied": {
-    "date": "2026-09-05",
-    "what": "Structural thresholds and band cutoffs set from measured percentiles of the 918-document agent corpus.",
-    "why": "The convention thresholds were not close. em_dash_rate shipped at 3.0 per 1k words; the fleet's own median is 25.9, so it fired on essentially every document and one feature accounted for a whole score. A gate wrong by an order of magnitude is worse than no gate, so the first calibration is a BUILD STEP. From here on calibrate.py --propose STAGES and Kenneth ratifies, same contract as routing/apply.ps1.",
-    "recalibrated": "Re-run after the elevated_register extractor bug was fixed (628 rules); thresholds measured against the earlier build were stale."
   }
 }

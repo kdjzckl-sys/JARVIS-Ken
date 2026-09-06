@@ -52,7 +52,7 @@ their LICENSE text in `upstream/licenses/`.
 | [hwajongpark/slop-gate](https://github.com/hwajongpark/slop-gate) | ~3 | 39 tight vocabulary regexes with rewrite hints |
 | [retextjs/retext-simplify](https://github.com/retextjs/retext-simplify) | ~98 | 118 wordiness patterns — **clarity, not AI tells** (§4) |
 | [t0ddharris/slopster](https://github.com/t0ddharris/slopster) | ~2 | 58 Vale-style banned phrases and negation regexes |
-| [petergyang/no-ai-slop](https://github.com/petergyang/no-ai-slop) | ~7.2k | prose skill; 2 extractable phrases |
+| [petergyang/no-ai-slop](https://github.com/petergyang/no-ai-slop) | ~7.2k | prose skill; 2 extractable phrases, **1 of them since disabled** (§6a) |
 
 Plus 8 local rules from `CLAUDE.md` §2 that no upstream source could know —
 "great question", "excited to share", grind-posting, and `AI-powered`, which is
@@ -242,9 +242,9 @@ before publishing?* — and `observe.py` reports 0 rows. The tool therefore does
 not recommend. It runs all three and routes on unanimity:
 
 ```
-UNANIMOUS EXEMPT   9 rules,  247 hits    72 ai_tell   175 clarity    36% of SLOP
-UNDECIDABLE        9 rules,  724 hits    88 ai_tell   636 clarity    44% of SLOP
-UNANIMOUS KEEP    12 rules,   78 hits    39 ai_tell    39 clarity    20% of SLOP
+UNANIMOUS EXEMPT  11 rules,  281 hits    79 ai_tell   202 clarity    67% of SLOP
+UNDECIDABLE        6 rules,  614 hits     0 ai_tell   614 clarity     0% of SLOP
+UNANIMOUS KEEP    12 rules,   79 hits    39 ai_tell    40 clarity    33% of SLOP
 ```
 
 A split vote says which two discriminators share a confound, not which one is
@@ -258,11 +258,37 @@ The first version of the proposer led with "`signal` — 417 hits, **33.6% of al
 firing volume**." That number silently summed SLOP and WORDINESS, which §4
 forbids. `signal` is a `weakwords` rule, `category: clarity`, `points: 0.0`.
 
-**Of 1,242 firing hits, only 199 are `ai_tell`.** The other 84% move the slop
+**Of 1,167 firing hits, only 118 are `ai_tell`.** The other 90% move the slop
 score by nothing at all. Exempting `signal` would have quieted a third of what
 an editor sees and changed no score — and it would have silenced the loudest
 rule in the repo on a topic confound. Every share-of-volume figure in this
 layer now splits on category.
+
+### What the undecidable set turned out to be
+
+Splitting on category collapsed the standing decision from nine rules to **two**
+— `deep` and `north-star`, the only `ai_tell` entries in the set. The other
+seven are clarity: whichever way they go, no score moves, so they are a
+preference about how noisy the wordiness number should be, not a ratification.
+
+Reading the 88 matches settled both, and neither was a judgment call:
+
+- **`north star`** — 14 of its 15 hits are **North Star Title Agency LLC**, a
+  live Auctus prospect with a logged phone number. Precision 1/15. Replaced by
+  a local `north-star-metric` that requires the possessive or the metric noun
+  and refuses a following proper noun: **7 hits, 7 true positives.** Measured
+  first that proper-noun collisions are *not* systemic — 6% of `ai_tell` hits
+  repo-wide — so no entity guard went into the scorer for 22 hits.
+- **`deep`** — a bare single word extracted from a *prose skill* rather than a
+  phrase list. It fires on `deep-map` (a bugatti artifact), `deep link`, the
+  `/deep` command: 73 hits, no tells. `deep dive` and `deeply` already ship as
+  their own correctly-scoped rules, so it added noise and no reach. Disabled,
+  same class as slopster's `sharp\w*` hitting the Sharpe ratio.
+
+**UNDECIDABLE is now 0% of the evidence.** The remaining six splits are all
+clarity. Nothing on the evidence side is waiting on a human — which is the
+answer the unanimity rule was built to surface, and it took reading 88 matches
+rather than choosing a favourite statistic.
 
 ---
 
@@ -310,7 +336,7 @@ Re-fetch into `bin/slop/upstream/`, then
 `LOCAL_RULES` in the builder and local overrides in `LOCAL_DISABLE` — **never
 hand-edit `lexicon.json`**, or the next re-fetch silently reverts you.
 
-`LOCAL_DISABLE` currently overrides three upstream rules, each with a stated
+`LOCAL_DISABLE` currently overrides five upstream rules, each with a stated
 reason. The one worth knowing: slopster ships `sharp\w*`, which fires on the
 **Sharpe ratio**.
 
@@ -318,11 +344,11 @@ reason. The one worth knowing: slopster ships `sharp\w*`, which fires on the
 
 ## 9. Open questions
 
-- **The 9 undecidable rules — 44% of the actual evidence — need a human call**,
-  and there is no statistic left to make it for them. Either Kenneth rules on
-  `signal` / `lands` / `deep` / `drift` / `north-star` directly, or
-  `observe.py` gets its first rows and the label decides. Nothing else moves
-  this number.
+- **The 6 remaining undecidable rules are all clarity — 0% of the evidence.**
+  `signal` / `lands` / `landed` / `drift` / `shift` / `quietly` change no slop
+  score whichever way they go. The open question is not "are they tells" but
+  "should the WORDINESS number nag about the repo's own nouns" — a preference,
+  and a cheap one to reverse. It does not need `observe.py`.
 
 - **23 dead families.** Keep as tripwires for LinkedIn drafts, or drop them from
   the build? Keeping them is defensible; reporting them as coverage is not.

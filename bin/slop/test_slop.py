@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import sys
 import tempfile
 import unittest
@@ -308,6 +309,64 @@ class TestFleetPercentile(unittest.TestCase):
         vals = [S.fleet_percentile(v, base) for v in (5, 30, 50, 70, 95)]
         self.assertEqual(vals, sorted(vals))
         self.assertEqual(S.fleet_percentile(50.0, base), 50)
+
+
+class TestNoCollapsedEscapes(unittest.TestCase):
+    """A shell-patched regex silently loses its escapes.
+
+    Editing a pattern through a shell turns the two characters backslash-b
+    into ONE control character (0x08, backspace). The rule then compiles
+    fine, matches nothing, and reports clean -- a green gate scoring zero
+    rules. This has bitten the repo twice, so it is asserted rather than
+    remembered. Patch patterns with Edit, and verify with repr().
+    """
+
+    def test_no_control_characters_in_any_pattern(self):
+        bad = []
+        for fam, f in LEX["families"].items():
+            for r in f["rules"]:
+                for ch in r["pattern"]:
+                    if ord(ch) < 32:
+                        bad.append((fam, r["id"], hex(ord(ch))))
+                        break
+        self.assertEqual(bad, [], "collapsed escape(s) in lexicon.json: %r" % bad)
+
+    def test_word_boundary_rules_still_have_their_backslash(self):
+        # If  collapsed, this count silently drops to zero.
+        n = sum(1 for f in LEX["families"].values() for r in f["rules"]
+                if r["kind"] == "regex" and chr(92) + "b" in r["pattern"])
+        self.assertGreater(n, 20, "word-boundary escapes have gone missing")
+
+    def test_every_regex_rule_compiles(self):
+        for fam, f in LEX["families"].items():
+            for r in f["rules"]:
+                if r["kind"] == "regex":
+                    try:
+                        re.compile(r["pattern"], re.I)
+                    except re.error as e:
+                        self.fail("%s::%s does not compile: %s" % (fam, r["id"], e))
+
+
+class TestLocalOverrides(unittest.TestCase):
+    """Rules disabled for a measured reason must stay disabled."""
+
+    def test_overbroad_rules_are_gone(self):
+        ids = {r["id"] for f in LEX["families"].values() for r in f["rules"]}
+        # bare `deep` fired 73 times on deep-map / deep link / the /deep
+        # command and caught no tells; `deep dive` and `deeply` cover the
+        # real tell. bare `north star` was 14/15 North Star Title Agency LLC.
+        self.assertNotIn("deep", ids)
+        self.assertNotIn("north-star", ids)
+
+    def test_the_replacement_keeps_the_crutch(self):
+        r = next((r for f in LEX["families"].values() for r in f["rules"]
+                  if r["id"] == "north-star-metric"), None)
+        self.assertIsNotNone(r, "narrowed north-star rule went missing")
+        rx = re.compile(r["pattern"], re.I)
+        self.assertTrue(rx.search("the north-star is reach/week"))
+        self.assertTrue(rx.search("North-star metric: content reach / week"))
+        self.assertIsNone(rx.search("the North Star Title + Mega Title"))
+        self.assertIsNone(rx.search("North Star Title Agency LLC"))
 
 
 if __name__ == "__main__":
