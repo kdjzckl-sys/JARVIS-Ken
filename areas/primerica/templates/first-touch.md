@@ -1,25 +1,19 @@
 ---
-compliance_approval: PENDING — Kenneth obtains this. The Primerica home-office approval reference for a mass communication using the Primerica name goes here. The gate cannot verify it and rejects placeholders on purpose; this line is the one thing standing between the template and clearance.
-approved_on: PENDING — the date the reference above was granted, YYYY-MM-DD.
-audience: Warm network — LinkedIn connections Kenneth knows personally, `contacts` bucket only. Career-adjacent rows (banks, funds, trading firms, recruiters, Seton Hall faculty) sit in the review bucket and are NOT in this audience. Everyone in the network CRM, the alumni pipeline and the Auctus deal store is firewalled out by the importer.
+compliance_approval: Kenneth's own determination, 2026-09-06. NO Primerica home-office reference was obtained. He states no pre-approved template was offered, and the firm-naming question below was not put to an upline. This field records who decided, not that the firm approved.
+approved_on: 2026-09-06
+audience: Warm network — the 7 `contacts`-bucket addresses from the LinkedIn export that carry a deliverable email. Career-adjacent rows sit in review and are NOT in this audience. Everyone in the network CRM, the alumni pipeline and the Auctus deal store is firewalled out by the importer.
 channel: email
 touch: 1
-subject: quick 15 minutes?
+subject: quick question
+provenance: Kenneth's own words, supplied 2026-09-06. Body identical to first-touch-linkedin.md; the opt-out line and postal address below are the ONLY additions, and they are there because CAN-SPAM requires them on email and does not reach a LinkedIn DM.
+measured: 99 sent on LinkedIn · 40 replied (40%) · 0 not-interested · 0 opt-outs. No email-channel data exists yet.
+open_question: This message does not name Primerica. Whether a rep must identify the firm is the compliance manual's call. Raised 2026-09-06 and Kenneth elected to proceed as written. Recorded, not resolved.
 ---
 
-Hi {{first_name}},
+Hey {{first_name}}, I just started working with a company, and I'm pretty excited about it. I thought of you. You may or may not be interested in it, but you'd definitely know some people who would be. Could you jump on a Zoom call with my trainer and me so we can explain what we do? Could you help me out?
 
-Quick one, and it isn't a pitch.
+—
 
-I've started with a financial services firm and I'm spending the next few months learning how the industry is actually built — how the business side works, how people grow inside it. It's been more interesting than I expected.
-
-What I'm doing right now is getting 15 minutes with people I actually know and respect, walking them through what I'm working on, and getting an honest reaction to it. That's the whole ask. Nothing to sign, nothing to buy.
-
-Free for a short call this week or next?
-
-— Kenneth
-
----
 If you'd rather I didn't bring this up again, just reply stop and you're off this list. No explanation needed.
 
 {{physical_address}}
