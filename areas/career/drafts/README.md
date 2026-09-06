@@ -1,16 +1,16 @@
 # Application drafts - review index
 
-Generated 2026-09-05 by `bin/career/drafts.py` (Class C, runs in the daily career sweep). One file per live role with a packet. **You submit; nothing here submits.**
+Generated 2026-09-06 by `bin/career/drafts.py` (Class C, runs in the daily career sweep). One file per live role with a packet. **You submit; nothing here submits.**
 
 Set `review:` and `submitted:` in the draft's frontmatter; those fields and your notes section survive regeneration. Text changes go in the role file, then rerun.
 
 | Closes | Days | Employer - role | Elig. | Score | Resume | Review | Submitted | Draft |
 |---|---|---|---|---|---|---|---|---|
-| 2026-09-11 | 6 | Moelis & Company - Moelis Virtual Discovery Series | yes | 58 | FINANCE | pending | no | [moelis-discovery-and-ldp](moelis-discovery-and-ldp.md) |
-| 2026-09-17 | 12 | Dorm Room Fund (backed by First Round Capital) - Investment Partner | yes | 89 | AI FOUNDER | pending | no | [dorm-room-fund-investment-partner](dorm-room-fund-investment-partner.md) |
-| 2026-10-01 | 26 | Point72 Asset Management, L.P. - 2026 Point72 Academy National Case Competition - US | yes | 84 | FINANCE | pending | no | [point72-national-case-competition](point72-national-case-competition.md) |
-| 2026-10-02 | 27 | Verisk Analytics, Inc. - AI Intern / 2027 Summer Internship Program | no | 52 | AI FOUNDER | pending | no | [verisk-ai-intern-summer-2027](verisk-ai-intern-summer-2027.md) |
-| 2026-10-09 | 34 | Blackstone Inc. - 2026 Blackstone US Future Leaders Program | yes | 86 | FINANCE | pending | no | [blackstone-future-leaders](blackstone-future-leaders.md) |
+| 2026-09-11 | 5 | Moelis & Company - Moelis Virtual Discovery Series | yes | 58 | FINANCE | pending | no | [moelis-discovery-and-ldp](moelis-discovery-and-ldp.md) |
+| 2026-09-17 | 11 | Dorm Room Fund (backed by First Round Capital) - Investment Partner | yes | 89 | AI FOUNDER | pending | no | [dorm-room-fund-investment-partner](dorm-room-fund-investment-partner.md) |
+| 2026-10-01 | 25 | Point72 Asset Management, L.P. - 2026 Point72 Academy National Case Competition - US | yes | 84 | FINANCE | pending | no | [point72-national-case-competition](point72-national-case-competition.md) |
+| 2026-10-02 | 26 | Verisk Analytics, Inc. - AI Intern / 2027 Summer Internship Program | no | 52 | AI FOUNDER | pending | no | [verisk-ai-intern-summer-2027](verisk-ai-intern-summer-2027.md) |
+| 2026-10-09 | 33 | Blackstone Inc. - 2026 Blackstone US Future Leaders Program | yes | 86 | FINANCE | pending | no | [blackstone-future-leaders](blackstone-future-leaders.md) |
 | none | none stated | Quadrillion Labs - Software Engineering Intern (Summer 2027) | yes | 91 | AI FOUNDER | pending | no | [quadrillion-labs-swe-intern-s2027](quadrillion-labs-swe-intern-s2027.md) |
 | none | none stated | Susquehanna International Group (SIG) - Discovery Program: Capital Markets (On-site) | yes | 83 | FINANCE | pending | no | [sig-discovery-program](sig-discovery-program.md) |
 | none | none stated | T. Rowe Price - Equity Research Internship Opportunity - Summer 2027 | yes | 82 | FINANCE | pending | no | [t-rowe-price-equity-research-intern](t-rowe-price-equity-research-intern.md) |

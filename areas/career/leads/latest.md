@@ -1,21 +1,21 @@
 ---
-generated: 2026-09-05 14:25
+generated: 2026-09-06 15:34
 tool: bin/career/sweep.py
 class: C
 ---
 
-# Career sweep - 2026-09-05
+# Career sweep - 2026-09-06
 
 Deterministic, $0. **Hunter: read this before searching anything.** The web search is for what this sweep cannot see (own-portal employers: Citi, Two Sigma, Bridgewater, SIG, Optiver, Verition-style Greenhouse boards not yet in boards.json).
 
 | boards | postings | student-relevant | not on board | **net-new today** | URL drift | CV missing | drafts pending | submitted |
 |---|---|---|---|---|---|---|---|---|
-| 25 | 5765 | 81 | 76 | **0** | 5 | 0 | 21 | 0 |
+| 25 | 5763 | 81 | 76 | **0** | 5 | 0 | 21 | 0 |
 
 
-## 1. Net-new postings since the previous sweep (2026-09-04-boards.json)
+## 1. Net-new postings since the previous sweep (2026-09-05-boards.json)
 
-None. 5765 postings seen across 25 boards; 81 student-relevant; 76 not yet on the board (all already seen yesterday).
+None. 5763 postings seen across 25 boards; 81 student-relevant; 76 not yet on the board (all already seen yesterday).
 
 ## 2. Apply-URL drift (5 need attention)
 

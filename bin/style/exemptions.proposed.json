@@ -1,0 +1,263 @@
+{
+ "version": 1,
+ "ratified_by_kenneth": false,
+ "_doc": "PROPOSAL ONLY. Nothing here is applied. To adopt: move the chosen terms into LOCAL_DISABLE / the exempt block in bin/slop/build_lexicon.py, then rebuild. Never hand-edit lexicon.json.",
+ "method": {
+  "discriminator": "term appears >= 3 times in ratified text (CLAUDE.md, compass, decisions/, routing/, board/, docs/, goals/)",
+  "min_fleet_hits": 5,
+  "fleet_docs": 400,
+  "canon_docs": 58,
+  "total_fleet_hits": 1242
+ },
+ "proposals": [
+  {
+   "rule": "signal",
+   "family": "weakwords",
+   "fleet_hits": 417,
+   "pct_of_all_hits": 33.6,
+   "canon_hits": 60,
+   "canon_files": [
+    "decisions\\2026-07-13-wall-street-os.md",
+    "docs\\consulting-report-playbook.md",
+    "docs\\enrichment-lane.md",
+    "docs\\intent-layer.md"
+   ],
+   "evidence": "n reinventing — combined with WSO's own signal/DPI model. Demo logic stack = the bouti"
+  },
+  {
+   "rule": "it-is",
+   "family": "wordiness",
+   "fleet_hits": 120,
+   "pct_of_all_hits": 9.7,
+   "canon_hits": 154,
+   "canon_files": [
+    "CLAUDE.md",
+    "board\\BOARD.md",
+    "decisions\\2026-07-13-wall-street-os.md",
+    "decisions\\2026-07-28-studio-redirect-wow-to-kenneth.md"
+   ],
+   "evidence": "-step, tool-using session in this repo. It is log-and-defer by default — it appends o"
+  },
+  {
+   "rule": "lands",
+   "family": "weakwords",
+   "fleet_hits": 84,
+   "pct_of_all_hits": 6.8,
+   "canon_hits": 18,
+   "canon_files": [
+    "CLAUDE.md",
+    "decisions\\2026-09-01-voice-lane-egress-and-guard-reach.md",
+    "docs\\EXA-MCP-AUDIT-REQUEST.md",
+    "docs\\PHASE3B-AGENT-REACH-AUDIT-REQUEST.md"
+   ],
+   "evidence": "so gates every new MCP/plugin before it lands in — supply-chain review, same as a d"
+  },
+  {
+   "rule": "deep",
+   "family": "noaislop-phrase",
+   "fleet_hits": 73,
+   "pct_of_all_hits": 5.9,
+   "canon_hits": 5,
+   "canon_files": [
+    "decisions\\2026-09-01-voice-lane-egress-and-guard-reach.md",
+    "docs\\EXA-MCP-AUDIT-REQUEST.md",
+    "docs\\mobile-shipping-rules.md",
+    "goals\\done\\altego-mobile.md"
+   ],
+   "evidence": "asurement of Claude — split into fast/deep lanes for exactly this reason. It does"
+  },
+  {
+   "rule": "landed",
+   "family": "weakwords",
+   "fleet_hits": 54,
+   "pct_of_all_hits": 4.3,
+   "canon_hits": 8,
+   "canon_files": [
+    "docs\\PHASE3B-AGENT-REACH-AUDIT-REQUEST.md",
+    "docs\\consulting-report-playbook.md",
+    "docs\\jarvis-usage-control.md",
+    "docs\\mobile-shipping-rules.md"
+   ],
+   "evidence": "and Phase 3a still stands alone. What landed instead is a people/entity enrichment l"
+  },
+  {
+   "rule": "unlock",
+   "family": "vocabulary",
+   "fleet_hits": 39,
+   "pct_of_all_hits": 3.1,
+   "canon_hits": 13,
+   "canon_files": [
+    "CLAUDE.md",
+    "docs\\EXA-MCP-AUDIT-REQUEST.md",
+    "docs\\PHASE3B-AGENT-REACH-AUDIT-REQUEST.md",
+    "docs\\PHASE4-GEPA-AUDIT-REQUEST.md"
+   ],
+   "evidence": "uction loops are Class A. The open lane unlocks none of them. The revolver (the open l"
+  },
+  {
+   "rule": "hollow_intensifiers-0",
+   "family": "hollow_intensifiers",
+   "fleet_hits": 27,
+   "pct_of_all_hits": 2.2,
+   "canon_hits": 18,
+   "canon_files": [
+    "CLAUDE.md",
+    "board\\BOARD.md",
+    "decisions\\2026-06-05-phone-jarvis-app-access.md",
+    "decisions\\2026-09-01-voice-lane-egress-and-guard-reach.md"
+   ],
+   "evidence": "ith high-performance athletics; build a genuine network in and after college. Internsh"
+  },
+  {
+   "rule": "drift",
+   "family": "weakwords",
+   "fleet_hits": 26,
+   "pct_of_all_hits": 2.1,
+   "canon_hits": 7,
+   "canon_files": [
+    "CLAUDE.md",
+    "README.md",
+    "docs\\crm-depth-spec.md",
+    "goals\\done\\mercedes-sl.md"
+   ],
+   "evidence": "notes, area state, decisions, parking, drift watch. Short-lived state. Wiki owns kno"
+  },
+  {
+   "rule": "there-is",
+   "family": "wordiness",
+   "fleet_hits": 23,
+   "pct_of_all_hits": 1.9,
+   "canon_hits": 20,
+   "canon_files": [
+    "decisions\\2026-07-13-wall-street-os.md",
+    "decisions\\2026-09-01-voice-lane-egress-and-guard-reach.md",
+    "docs\\connectors-own-identity.md",
+    "docs\\consulting-report-playbook.md"
+   ],
+   "evidence": "WSO has never been deployed. exists; there is no . is still local, is seed data,"
+  },
+  {
+   "rule": "shift",
+   "family": "weakwords",
+   "fleet_hits": 21,
+   "pct_of_all_hits": 1.7,
+   "canon_hits": 8,
+   "canon_files": [
+    "docs\\ugc-content-playbook.md",
+    "goals\\altego-content.md",
+    "goals\\auctus-content.md",
+    "goals\\enterprise-fortune-targets.md"
+   ],
+   "evidence": "proof beats polish for this buyer; (2) shift format weight to LinkedIn document/caro"
+  },
+  {
+   "rule": "genuinely",
+   "family": "filler_adverbs",
+   "fleet_hits": 19,
+   "pct_of_all_hits": 1.5,
+   "canon_hits": 15,
+   "canon_files": [
+    "board\\BOARD.md",
+    "decisions\\2026-06-05-phone-jarvis-app-access.md",
+    "decisions\\2026-09-01-voice-lane-egress-and-guard-reach.md",
+    "docs\\PHASE3B-AGENT-REACH-AUDIT-REQUEST.md"
+   ],
+   "evidence": "f it. Escalation floor. If the call is genuinely reversible in under a week and costs un"
+  },
+  {
+   "rule": "north-star",
+   "family": "metaphor_crutches",
+   "fleet_hits": 15,
+   "pct_of_all_hits": 1.2,
+   "canon_hits": 4,
+   "canon_files": [
+    "docs\\outreach-sop.md",
+    "docs\\primerica-sop.md",
+    "docs\\token-optimization.md",
+    "routing\\COUNCIL.md"
+   ],
+   "evidence": "l, referral. Runs as: · Instrument: North star: qualified calls held per week. Not boo"
+  },
+  {
+   "rule": "all-of",
+   "family": "wordiness",
+   "fleet_hits": 13,
+   "pct_of_all_hits": 1.0,
+   "canon_hits": 7,
+   "canon_files": [
+    "decisions\\2026-09-01-voice-lane-egress-and-guard-reach.md",
+    "docs\\EXA-MCP-AUDIT-REQUEST.md",
+    "docs\\crm-depth-spec.md",
+    "docs\\speed-dialer-architecture.md"
+   ],
+   "evidence": "ut his own businesses. The guard blocks all of it. Fail-closed on the classifier would"
+  },
+  {
+   "rule": "quietly",
+   "family": "filler_adverbs",
+   "fleet_hits": 11,
+   "pct_of_all_hits": 0.9,
+   "canon_hits": 6,
+   "canon_files": [
+    "decisions\\2026-09-01-voice-lane-egress-and-guard-reach.md",
+    "docs\\primerica-sop.md",
+    "docs\\slop-layer.md",
+    "docs\\speed-dialer-architecture.md"
+   ],
+   "evidence": "be told I'm wrong about it than have it quietly rot.\" (Bear) — on why passing the ki"
+  },
+  {
+   "rule": "there-are",
+   "family": "wordiness",
+   "fleet_hits": 11,
+   "pct_of_all_hits": 0.9,
+   "canon_hits": 9,
+   "canon_files": [
+    "docs\\intent-layer.md",
+    "docs\\learning-layers-audit.md",
+    "docs\\outreach-sop.md",
+    "docs\\slop-layer.md"
+   ],
+   "evidence": "actually sell Strip the marketing and there are exactly four ways to know a company is"
+  },
+  {
+   "rule": "clearly",
+   "family": "filler_adverbs",
+   "fleet_hits": 6,
+   "pct_of_all_hits": 0.5,
+   "canon_hits": 3,
+   "canon_files": [
+    "decisions\\2026-07-28-studio-redirect-wow-to-kenneth.md",
+    "goals\\done\\studio-content-engine.md",
+    "goals\\done\\wall-street-os.md"
+   ],
+   "evidence": "ith real timestamps, or raw text with clearly-estimated ones). It never invents one."
+  },
+  {
+   "rule": "unlike",
+   "family": "unnecessary_contrast_phrases",
+   "fleet_hits": 6,
+   "pct_of_all_hits": 0.5,
+   "canon_hits": 5,
+   "canon_files": [
+    "docs\\connectors-own-identity.md",
+    "docs\\primerica-sop.md",
+    "goals\\career-pipeline.md",
+    "goals\\enterprise-fortune-targets.md"
+   ],
+   "evidence": "whose Claude account is logged in, and unlike the claude.ai connectors these survive"
+  },
+  {
+   "rule": "unnecessary_hyphenation-14",
+   "family": "unnecessary_hyphenation",
+   "fleet_hits": 6,
+   "pct_of_all_hits": 0.5,
+   "canon_hits": 4,
+   "canon_files": [
+    "CLAUDE.md",
+    "goals\\altego-content.md"
+   ],
+   "evidence": "-class life areas — not afterthoughts. Long-term thesis: Alt. Ego is the biggest bet; Au"
+  }
+ ]
+}

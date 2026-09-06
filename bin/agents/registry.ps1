@@ -297,6 +297,29 @@ $global:JarvisAgentRegistry = @(
         At             = "08:00"
         MaxInputTokens = 300000
         MaxTurns       = 20
+        # 2026-09-06 -- Kenneth ratified a dedicated carve-out. WHY, and why this number:
+        #
+        #   hunter was in the SHARED pool ($JarvisDailyBudgetUsd, $30). It fires at 08:00,
+        #   by which time other agents had already spent $31-$77, so the gate skipped it on
+        #   ELEVEN of twelve days from 08-25. Its one completed pass (08-31) cost $62.17 --
+        #   more than twice the whole pool it was drawing from. Under the shared pool this
+        #   agent could only ever run by accident.
+        #
+        #   READ THE GATE BEFORE CHANGING THIS NUMBER. _runner.ps1 checks spend BEFORE the
+        #   run: `if ($thisAgentSpend -ge $cap)`. Today's spend is $0 at 08:00, so ANY cap
+        #   above zero lets the day's FIRST pass start. The cap does not size a pass -- it
+        #   decides how many passes stack, which matters because this agent carries
+        #   Autoresearch Mode 247 and can re-fire.
+        #
+        #   $40 is therefore deliberately BELOW the $62 single-pass cost: pass one starts
+        #   (0 < 40), and pass two is refused (62 >= 40). That buys exactly one pass a day
+        #   and caps this agent near $62/day rather than letting the 24/7 lane stack them.
+        #   Raising this ABOVE ~$62 does not buy a better pass -- it buys a second one.
+        #
+        #   Standing cost: ~$62/day, which roughly triples the box's daily agent spend on
+        #   top of the $30 shared pool. That is the trade Kenneth accepted; revisit it
+        #   against docs/jarvis-usage-control.md if the board is still at zero submissions.
+        DailyBudgetUsd = 40.00
         Autoresearch   = @{ Mode = "247" }
         Description    = "Opportunity board 24-7 — sources roles across 6 lanes, tracks deadlines, builds ready-to-submit application packets."
     },

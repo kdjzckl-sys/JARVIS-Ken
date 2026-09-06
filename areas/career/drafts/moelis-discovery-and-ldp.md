@@ -6,12 +6,12 @@ role_status: open
 eligible: yes
 score: 58
 closes: 2026-09-11
-days_left: 6
+days_left: 5
 apply_url: https://moelis-careers.tal.net/vx/lang-en-GB/mobile-0/brand-2/candidate/jobboard/vacancy/1/adv/
 cv_variant: "FINANCE"
 cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - FINANCE.pdf"
 source_role_file: areas/career/roles/moelis-discovery-and-ldp.md
-generated: 2026-09-05
+generated: 2026-09-06
 review: pending
 reviewed_on: ""
 submitted: ""
