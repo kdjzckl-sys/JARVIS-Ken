@@ -251,17 +251,61 @@ https://cdn.jsdelivr.net/npm/astronomy-engine@2.1.19/...
 `'self'` blocks both. Measured in the page, not inferred:
 `typeof window.luxon === 'undefined'`, `typeof window.Astronomy === 'undefined'`.
 
-**`astronomy-engine` computes the natal chart** — the entire input layer behind
-`origin-map-taxonomy.md` (Cores x Frequencies x Arenas), which feeds the 12
-locked archetypes. It is the front of the Astra pipeline.
+**CORRECTED 2026-09-05, later the same night.** The first version of this
+section claimed chart computation "returns null forever" and that there is no
+fallback. **Both were wrong**, and the correction changes which library is the
+problem.
 
-**And it fails silently.** The chart code guards with `window.Astronomy) return
-null` — so there is no crash, no error, no user-visible failure. It just returns
-null forever. This is the same false-green shape as the stale `.tsbuildinfo`
-gate: the system reports fine while shipping broken behaviour.
+Chart computation is a three-tier cascade, all three implemented
+(`alt-ego-app.html` ~6416):
 
-**There is no local fallback.** No vendored copy of either library exists
-anywhere in the repo.
+1. `GOLDEN_CHARTS` precomputed lookup
+2. `computeChartFromAstronomyEngine` — high precision (~1" Sun/Moon,
+   <=0.01 deg outer planets)
+3. `computeChartFromEphemeris` — **a real Meeus low-precision ephemeris**,
+   implemented inline (Sun ch.25, Moon ch.47, GMST ch.12)
+
+So with astronomy-engine blocked, tier 3 runs and the chart computes. The
+result is labelled honestly (`source: 'meeus'`). That is a graceful,
+correctly-designed degradation — not a break.
+
+### The actual defect is luxon, and it is worse than a precision loss
+
+`luxon` does the IANA timezone conversion for the birth timestamp (~6066):
+
+```js
+let tzSource = 'fallback (local-as-UTC)';
+let utcOffsetMinutes = 0;
+if (typeof window !== 'undefined' && window.luxon && tz && tz !== 'UTC') {
+  ...  // convert local birth time -> UTC using the real zone
+}
+```
+
+With luxon blocked, the offset stays **0** and the birth time is treated as
+local-as-UTC. For a New Jersey birth that is a **4-5 hour error in the input
+timestamp**. That does not reduce precision — it computes a **different chart**:
+
+- The Ascendant advances roughly 1 deg per 4 minutes, so a 5-hour error moves
+  it by ~75 deg — several whole signs. The house system here is Whole Sign,
+  which is Ascendant-derived, so every house placement shifts with it.
+- The Moon moves ~2.5 deg in 5 hours.
+
+The archetype assignment is derived from the chart. A wrong Ascendant can
+therefore produce a **different primary archetype** — an identity product
+returning the wrong identity, with no error and no warning.
+
+It is labelled (`tzSource: 'fallback (local-as-UTC)'`), so the value is
+recorded. Nothing surfaces it to the user, and no health check reads it.
+
+### Severity, restated honestly
+
+| Library blocked | Real effect |
+|---|---|
+| `astronomy-engine` | Precision drops to Meeus low-precision. Graceful, labelled, acceptable. |
+| **`luxon`** | **Wrong birth timestamp -> wrong chart -> possibly wrong archetype.** Silent. |
+
+The fix is the same for both, and it is now clearly worth doing.
+
 
 **It ships this way.** The CSP is a `<meta>` tag inside the HTML, so it travels
 with the file to Render and into the Capacitor bundle identically.
