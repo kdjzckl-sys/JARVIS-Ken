@@ -109,10 +109,18 @@ def check(path):
             findings.append({
                 "level": "BLOCK", "kind": "frontmatter",
                 "what": "`{}` is missing or unset".format(field),
-                "why": ("Primerica supervises rep communications; a mass message using the "
-                        "Primerica name needs home-office approval before use. This gate "
-                        "cannot verify that for you -- it can only refuse to let the field "
-                        "be empty." if field.startswith("compliance")
+                "why": ("Primerica supervises rep communications and a mass message needs that "
+                        "supervision before use. This gate cannot verify it -- it can only "
+                        "refuse to let the field be quietly empty.\n"
+                        "        FREE TEXT, not a number. All of these are real answers:\n"
+                        "          * a home-office submission / tracking id\n"
+                        "          * the id of a pre-approved template used verbatim\n"
+                        "          * a determination that none is required, naming who "
+                        "decided and when --\n"
+                        "            'none required for unbranded recruiting msg -- RVP "
+                        "<name>, 2026-09-08'\n"
+                        "        What is not acceptable is nobody having asked."
+                        if field.startswith("compliance")
                         else "Every template must state who it is for and when it was cleared.")})
 
     for pat, why in UNLICENSED_FORBIDDEN:
