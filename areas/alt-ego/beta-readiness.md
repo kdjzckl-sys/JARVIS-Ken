@@ -225,3 +225,76 @@ On the free tier without a verified sending domain, Resend delivers only to
 Kenneth's own account address — enough to make him user #1 tonight, not enough
 to open the door to anyone else. Domain verification at `resend.com/domains` is
 a second, separate milestone.
+
+---
+
+## P0 found 2026-09-05, late — the app's own CSP blocks its own dependencies
+
+**First time Alt. Ego has been loaded in a browser served the way production
+serves it** (`SERVE_STATIC=1`, same-origin, which is exactly `render.yaml`).
+The sign-in screen renders correctly. Underneath, two of the app's scripts
+never load.
+
+`alt-ego-app.html` carries an inline CSP:
+
+```
+script-src 'self' 'unsafe-inline';
+```
+
+and then loads two libraries from a CDN:
+
+```
+https://cdn.jsdelivr.net/npm/luxon@3.4.4/...
+https://cdn.jsdelivr.net/npm/astronomy-engine@2.1.19/...
+```
+
+`'self'` blocks both. Measured in the page, not inferred:
+`typeof window.luxon === 'undefined'`, `typeof window.Astronomy === 'undefined'`.
+
+**`astronomy-engine` computes the natal chart** — the entire input layer behind
+`origin-map-taxonomy.md` (Cores x Frequencies x Arenas), which feeds the 12
+locked archetypes. It is the front of the Astra pipeline.
+
+**And it fails silently.** The chart code guards with `window.Astronomy) return
+null` — so there is no crash, no error, no user-visible failure. It just returns
+null forever. This is the same false-green shape as the stale `.tsbuildinfo`
+gate: the system reports fine while shipping broken behaviour.
+
+**There is no local fallback.** No vendored copy of either library exists
+anywhere in the repo.
+
+**It ships this way.** The CSP is a `<meta>` tag inside the HTML, so it travels
+with the file to Render and into the Capacitor bundle identically.
+
+**Origin:** commit `36ecb92 feat(security): Supabase JWT auth + operator gate +
+security hardening pass`. A hardening pass tightened `script-src` to `'self'`
+and did not notice it had just blocked the app's own two dependencies.
+
+### The fix is vendoring, not widening the CSP
+
+Adding `https://cdn.jsdelivr.net` to `script-src` would work in a browser and is
+the wrong call, because **this app also ships to iOS/Android via Capacitor**:
+
+- A packaged app that fetches its chart engine from a CDN is broken offline.
+- The shipped bundle is a static file on a device the attacker owns — a remote
+  script source is a supply-chain surface inside the threat model Ultron already
+  applies to this app.
+
+Vendor both libraries into the repo, load them with `'self'`, and leave the CSP
+as it is. Pin the exact versions already in use (luxon 3.4.4,
+astronomy-engine 2.1.19).
+
+### Also observed on the same load
+
+- `connect-src` still allows `https://api.anthropic.com` and
+  `https://api.openai.com` **from the browser** — a leftover from the
+  frontend-stub era. `llm.js` states the key "lives ONLY in process.env"; this
+  policy line contradicts that intent and should be dropped.
+- `frame-ancestors 'none'` is ignored when delivered via `<meta>` (browser says
+  so explicitly). It needs to be a response header to do anything.
+- `ws://localhost:3050//ws` 404s — note the double slash. Dev-only noise, but
+  it is a malformed URL.
+- The "Continue with Google" button renders even though `/api/auth/config`
+  reports `google:false`. It errors on click rather than being hidden — worth
+  confirming that is intended, since the config gate was added precisely so the
+  UI could tell the truth before the user acts.
