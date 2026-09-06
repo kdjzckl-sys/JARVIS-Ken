@@ -470,6 +470,23 @@ Industries mix: grain elevator/agribusiness, limousine/black car service, data c
 
 Checklist re-verified against this batch, no changes needed — all 6 boxes already checked and this run's 5 reels comply with every one of them.
 
+## 2026-09-06
+
+Gate at start of run: `content-drop[auctus]: 0 reels (<= 1d) / min 5 [SHORT]` — FAIL, window rolled, nothing queued today yet.
+
+Gate result (verified 2026-09-06): `content-drop[auctus]: 5 reels (<= 1d) / min 5 [OK]`
+
+Rendered queue entries (all status: rendered, first-attempt success on all 5, no retries):
+- `auctus-your-pickup-manifest-closed-the-invoice-f484be` — Armored car / cash-in-transit service, pickup-manifest-to-invoice reconciliation (//cashcount) — Pollinations still failed, fell back to gradient
+- `auctus-your-survey-wrapped-billing-is-still-d83857` — Land surveying company, field-survey-completion-to-invoice reconciliation (//surveylog)
+- `auctus-your-interpreter-logged-the-session-billing-1c6610` — Interpreter/translation services agency, session-log-to-invoice reconciliation (//sessionlog)
+- `auctus-your-dumpster-got-picked-up-billing-08fdac` — Roll-off dumpster rental company, drop/pickup-ticket-to-invoice reconciliation (//dropticket)
+- `auctus-your-equipment-passed-calibration-the-invoice-cad661` — Equipment calibration/testing lab, certificate-to-invoice reconciliation (//certgap)
+
+Industries mix: armored car/cash-in-transit, land surveying, interpreter/translation services, roll-off dumpster rental, equipment calibration/testing lab — all fresh verticals, cross-checked against the full 08-04 through 09-05 queue-folder history (200+ prior entries, grepped for these industry terms with zero hits) with no repeats. Format: all 5 stat (agent-session safe, per les-00002). All 5 hooks use the second-person mechanism-claim pattern (HARD CONSTRAINT #1 fallback) — zero fabricated dollar/hour figures, none had a citable `stat.source`. Each carries a unique CTA keyword present in both outro and caption (HARD CONSTRAINT #2 / les-00009) — grepped every prior spec.json for existing `(//keyword)` tokens first; all 5 of today's are new. Each carries an itemized deliverable list in the outro (les-00008) and les-00010's event-time-vs-batch-time reframe in the caption's second line. Applied les-00013 (new this run): the armored-car and roll-off-dumpster captions each name a repetition count ("four weekly reconciliations running," "three monthly closes running") to convert the failure into a competence threat, not just a cost, distinct from the dollar/duration framing already covered by other lessons. Every stat card carries an `imagePrompt` (HARD CONSTRAINT #3); reel A's Pollinations call failed and fell back to gradient (accepted outcome per 08-30 precedent, not a constraint violation). Hook lengths checked by hand: all exactly 7 words (budget ≤9); stat value+label combined 9-12 words (budget ≤13) (HARD CONSTRAINT #4). Toolchain prerequisites applied before every render: `REMOTION_CHROME_EXECUTABLE_PATH` set, port 3002 cleared before the batch (per les-00001). Deleted the tmp-spec files after successful enqueue.
+
+Checklist re-verified against this batch, no changes needed — all 6 boxes already checked and this run's 5 reels comply with every one of them.
+
 ## 2026-09-04
 
 Gate at start of run: `content-drop[auctus]: 0 reels (<= 1d) / min 5 [SHORT]` — FAIL, window rolled, nothing queued 09-03 or 09-04 yet.
