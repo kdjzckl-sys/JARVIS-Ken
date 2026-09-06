@@ -209,6 +209,34 @@ Messages sent measures effort. Conversations booked overstates by the no-show ra
 
 A fourth outcome matters as much: **`handed_to_licensed`**. When someone wants a product conversation, this lane's job ends and a licensed upline takes it. That hand-off is a stage in the instrument, not an afterthought — if it never fires while conversations are being held, either nobody is interested or Kenneth is having conversations he is not licensed to have.
 
+### 7.1 The capture layer, built 2026-09-06
+
+§0.2 measured the gap; this closes it. Two scripts, both Class C — no model, no keys, no network, no send path.
+
+**`capture_replies.py`** reads the LinkedIn export's `messages.csv` and writes `replies.jsonl`. The manifest had always named that store and pointed its owner at an "imap poll", which was the wrong instrument: these conversations happened on LinkedIn and IMAP cannot see them.
+
+A reply is defined deterministically — within one conversation, a message from the other party timestamped *after* Kenneth's first message in that thread. A thread they opened is not a reply to anything, and a message that predates the first touch answers nothing. Both are counted separately rather than folded in.
+
+Classification is **triage, not truth.** Keyword rules sort a reply into the four buckets §5 names; anything that does not match cleanly is written `unclassified` and stays Kenneth's to read. A confident wrong label on someone he knows is worse than an unlabeled row. `opt_out` is the one bucket tuned for recall over precision — a false positive costs one un-sent message, a false negative sends touch two to somebody who asked him to stop.
+
+**`log_conversation.py`** is the append-only ledger behind `conversations.jsonl`. A correction is a new row that supersedes; `booked → no_show → held` is three rows and that history *is* the useful part, because collapsing it to `held` destroys the show rate that makes booked and held separate stages in the first place. `--funnel` reads both stores together and flags the two things that matter: replies with no logged outcome, and conversations held with nothing ever handed to a licensed upline.
+
+**Backfill result, the August cohort (133 people, 99 sends):**
+
+| | |
+|---|---:|
+| Replies never captured anywhere | **41** |
+| — read as interested | 19 |
+| — asked a question | 9 |
+| — matched no rule, Kenneth's to read | 13 |
+| Opt-outs in the cohort | **0** |
+| Appointment statuses the sheet recorded | 14 |
+| Outcomes logged | **1** |
+
+**41 people replied and the tracking sheet knew about 14.** Twenty-seven replies — nineteen of them reading as interested — sat unread by anything that counts, for three weeks. That is the cost of a funnel with no back half, and it is why volume was not the next move.
+
+Tests: `python bin/sop/test_outcome_capture.py` (27).
+
 ---
 
 ## 8. Failure modes

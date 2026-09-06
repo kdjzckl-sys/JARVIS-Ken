@@ -57,9 +57,23 @@ The unattended execution of `docs/primerica-sop.md`. Kenneth is **not licensed**
    python bin/outbound/send_gmail.py --authorized areas/primerica/outbox/<batch>.authorized.json --live
    ```
 
-6. **Capture replies over IMAP** on the same mailbox and the same credential. Append each to `areas/primerica/replies.jsonl`. Classify only into interested / not-interested / opt-out / question. **Route every opt-out to `suppression.txt` the same day** — an ignored opt-out from someone who knows Kenneth is worse than a bounce.
+6. **Capture replies.** The conversations are on LinkedIn, so the reply record is the export's `messages.csv`, not IMAP:
 
-7. **Log the conversation outcome**, not the booking: `booked`, `held`, `no_show`, or `handed_to_licensed` in `areas/primerica/conversations.jsonl`. Report **held**. Then hand off with the new instrument line.
+   ```bash
+   python bin/sop/capture_replies.py --messages <export>/messages.csv --me "Kenneth Lionel" \
+     --scope areas/primerica/cohort-<batch>.csv
+   ```
+
+   Read the classification split out loud, including the `unclassified` count — those are Kenneth's to read, not the classifier's to guess at. **Route every shouted opt-out to `suppression.txt` the same day** — an ignored opt-out from someone who knows Kenneth is worse than a bounce.
+
+7. **Log the conversation outcome**, not the booking:
+
+   ```bash
+   python bin/sop/log_conversation.py --person "<name>" --outcome held
+   python bin/sop/log_conversation.py --funnel
+   ```
+
+   Report **held**. The ledger is append-only — a correction is a new row, never an edit, because `booked → no_show → held` is the show rate. Then hand off with the new instrument line.
 
 ## Rules
 
