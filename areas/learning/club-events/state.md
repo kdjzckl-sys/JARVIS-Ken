@@ -265,3 +265,18 @@ instrument dies or becomes the Eventbrite checkout. `ce-0030`'s overbooking math
 by selling more tickets than seats or not at all. The student seat integer
 (`ce-0008`) matters *more* now, not less — first-come-first-served against an
 unstated N is the weakest version of scarcity.
+
+**Variant picked, same day.** Kenneth chose the **navy** flyer to post. The Ludlow
+variant is deleted — `journey-flyer-ludlow.html`, `journey-flyer-ludlow.png`,
+`The-Journey-Flyer-Ludlow.pdf`. All three were git-tracked, so the design is in
+history, not gone: `git checkout efdb4058 -- areas/learning/club-events/journey-flyer-ludlow.html`
+brings it back. The Instagram square is not a competing variant — it is the navy
+design at 1080×1080 and stays.
+
+**Stale shipping copies refreshed.** `Downloads/` held export-named copies dated
+2026-09-03 and 08-30 that still read "Applications close Sunday, September 7" —
+the files most likely to be grabbed at post time. Overwritten with the current
+renders: `The-Journey-Flyer-Navy.pdf`, `the-journey-flyer-a4.png`,
+`the-journey-instagram-1080.png`. Standing hazard: exports live in two places
+and nothing syncs them, so a flyer edit is not shipped until `Downloads/` is
+re-copied.
