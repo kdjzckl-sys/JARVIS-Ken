@@ -135,10 +135,36 @@ def check(path):
                     "An income or opportunity claim requires the Income Disclosure Statement "
                     "with it. Attach it or cut the claim.")})
 
-    for pat, why in REQUIRED:
-        if not re.search(pat, hay, re.I):
-            findings.append({"level": "BLOCK", "kind": "can-spam", "what": why,
-                             "why": "Applies to commercial email even when you know the recipient."})
+    # CAN-SPAM governs "commercial ELECTRONIC MAIL messages." A LinkedIn DM is not
+    # one, so the opt-out requirement genuinely does not reach it. What replaces it
+    # is LinkedIn's User Agreement, which bans unsolicited commercial messaging and
+    # enforces by restricting the account -- a real constraint, just not one a regex
+    # can check. Every unlicensed-solicitation check above still runs unchanged:
+    # those govern what Kenneth is allowed to SAY, and the channel does not change
+    # his license.
+    channel = (fm.get("channel") or "email").strip().lower()
+    if channel == "email":
+        for pat, why in REQUIRED:
+            if not re.search(pat, hay, re.I):
+                findings.append({"level": "BLOCK", "kind": "can-spam", "what": why,
+                                 "why": "Applies to commercial email even when you know the recipient."})
+    elif channel == "linkedin":
+        limit = 300 if (fm.get("linkedin_form") or "").strip().lower() == "connect" else 1900
+        # Measure against a long given name, not a short one. The template that
+        # fits for "Sam" and truncates for "Christopher" is the one that ships.
+        longest = len(body.strip()) - len("{{first_name}}") + 12
+        if longest > limit:
+            findings.append({
+                "level": "BLOCK", "kind": "length",
+                "what": "{} chars with a long first name, over the {}-char limit".format(longest, limit),
+                "why": "LinkedIn truncates rather than refusing. A message that ends "
+                       "mid-sentence for everyone named Christopher is worse than one "
+                       "that was never sent."})
+    else:
+        findings.append({"level": "BLOCK", "kind": "frontmatter",
+                         "what": "unknown `channel`: {!r}".format(channel),
+                         "why": "The channel decides which legal regime applies. "
+                                "Use `email` or `linkedin`."})
 
     if not re.search(r"\{\{\s*(first_?name|name)\s*\}\}", raw, re.I):
         findings.append({"level": "WARN", "kind": "personalization",
