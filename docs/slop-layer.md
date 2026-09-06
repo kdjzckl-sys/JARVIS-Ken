@@ -205,6 +205,67 @@ Instagram posts — which would have argued for deleting a rule that works.
 
 ---
 
+## 6a. The editor layer — `bin/style/`
+
+The scorer says a rule fired. That is only useful if it also says what to do
+instead, and only honest if it is not flagging the repo's own vocabulary.
+Two tools, both Class C, both measured on this repo.
+
+### Coverage: what fraction of flags can this stack actually answer?
+
+`coverage.py` measures coverage **by hit**, not by rule. 210 of 628 rules carry
+a prescription — 33% by rule count, which flatters it. Weighted by how often
+they actually fire on the fleet's own corpus, **hit coverage is 29%**. Seven in
+ten flags an editor reads have nothing to say beyond "this fired." The printed
+list of loudest-uncovered rules is the work queue.
+
+### Exemption: can statistics tell vocabulary from tic?
+
+`exempt_propose.py` asks whether `signal`, `drift`, `north-star` and `lands` are
+hedges or this repo's nouns. **Three deterministic discriminators were built.
+All three are confident, plausible, and wrong in different directions:**
+
+| discriminator | idea | measured failure |
+|---|---|---|
+| presence | Kenneth wrote it, so it is vocabulary | exempts `genuinely` and `clearly` — on the evidence that he writes English |
+| global lift | canon rate ÷ fleet rate | measures **topic**: `signal` scores 0.53 against the whole canon and **1.47** against ratified docs that are *about* lead scoring |
+| conditional lift | same ratio, only over docs that use the term | exempts **`delve`** — `docs/slop-layer.md` *names* the tells, and a citation reads as usage to every counter here |
+
+A fourth idea, collocation concentration ("a term of art lives in fixed
+phrases"), was measured and discarded: `clearly` concentrates at 67% and
+`signal` at 28%, so it ranks the filler adverb as more idiomatic than the
+domain noun.
+
+**So there is no corpus-shape discriminator that separates vocabulary from tic
+without a label.** §5 already names the label — *did Kenneth delete this tell
+before publishing?* — and `observe.py` reports 0 rows. The tool therefore does
+not recommend. It runs all three and routes on unanimity:
+
+```
+UNANIMOUS EXEMPT   9 rules,  247 hits    72 ai_tell   175 clarity    36% of SLOP
+UNDECIDABLE        9 rules,  724 hits    88 ai_tell   636 clarity    44% of SLOP
+UNANIMOUS KEEP    12 rules,   78 hits    39 ai_tell    39 clarity    20% of SLOP
+```
+
+A split vote says which two discriminators share a confound, not which one is
+right, so it resolves to **undecidable** and waits for Kenneth. `test_style.py`
+pins all three failure modes; if one starts passing, the reason for the
+unanimity rule has evaporated and somebody should notice.
+
+### The volume claim that did not survive §4
+
+The first version of the proposer led with "`signal` — 417 hits, **33.6% of all
+firing volume**." That number silently summed SLOP and WORDINESS, which §4
+forbids. `signal` is a `weakwords` rule, `category: clarity`, `points: 0.0`.
+
+**Of 1,242 firing hits, only 199 are `ai_tell`.** The other 84% move the slop
+score by nothing at all. Exempting `signal` would have quieted a third of what
+an editor sees and changed no score — and it would have silenced the loudest
+rule in the repo on a topic confound. Every share-of-volume figure in this
+layer now splits on category.
+
+---
+
 ## 7. What this is NOT
 
 Printed on every run, and not as a disclaimer — as the operating envelope.
@@ -234,6 +295,9 @@ python bin/slop/observe.py record --draft d.md --final f.md  # record an edit
 python bin/slop/observe.py status | propose | apply          # the learning loop
 python bin/slop/build_lexicon.py --write                     # regenerate from upstream
 python bin/slop/test_slop.py                                 # 34 offline tests
+python bin/style/coverage.py [--json] [--min-coverage N]     # can we answer the flags?
+python bin/style/exempt_propose.py [--write]                 # stage exemptions (~45s)
+python bin/style/test_style.py                               # 13 offline tests
 ```
 
 `--max N` is gate mode: non-zero exit when anything scores above N.
@@ -253,6 +317,12 @@ reason. The one worth knowing: slopster ships `sharp\w*`, which fires on the
 ---
 
 ## 9. Open questions
+
+- **The 9 undecidable rules — 44% of the actual evidence — need a human call**,
+  and there is no statistic left to make it for them. Either Kenneth rules on
+  `signal` / `lands` / `deep` / `drift` / `north-star` directly, or
+  `observe.py` gets its first rows and the label decides. Nothing else moves
+  this number.
 
 - **23 dead families.** Keep as tripwires for LinkedIn drafts, or drop them from
   the build? Keeping them is defensible; reporting them as coverage is not.

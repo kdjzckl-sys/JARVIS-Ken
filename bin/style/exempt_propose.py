@@ -110,6 +110,24 @@ def rates(docs, rx):
     return g, c, touched, tot_hits
 
 
+def unanimity(votes):
+    """exempt / keep only when every live discriminator agrees; else undecidable.
+
+    A rule the three split on is not a close call to be broken by picking a
+    favourite. Each of the three has a measured failure mode (see the module
+    docstring), so a 2-1 split says which two share a confound, not which one
+    is right.
+    """
+    live = [v for v in votes if v]
+    if not live:
+        return "undecidable"
+    if all(v == "exempt" for v in live):
+        return "exempt"
+    if all(v == "keep" for v in live):
+        return "keep"
+    return "undecidable"
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--limit", type=int, default=400, help="fleet documents to scan")
@@ -163,17 +181,16 @@ def main():
             votes = ["exempt",
                      "exempt" if lift >= a.min_lift else "keep",
                      "exempt" if cond >= a.min_lift else "keep"]
-        live = [v for v in votes if v]
-        verdict = ("exempt" if all(v == "exempt" for v in live)
-                   else "keep" if all(v == "keep" for v in live)
-                   else "undecidable")
+        verdict = unanimity(votes)
         ctx = ""
         m = rx.search(canon_text)
         if m:
             s = max(0, m.start() - 40)
             ctx = re.sub(r"\s+", " ", canon_text[s:m.end() + 40]).strip()
         rows.append({
-            "rule": rid, "family": fam, "verdict": verdict,
+            "rule": rid, "family": fam,
+            "category": lex["families"][fam].get("category", "?"),
+            "verdict": verdict,
             "fleet_hits": n, "pct_of_all_hits": round(n / total * 100, 1),
             "canon_hits": ch, "canon_docs_touched": ck,
             "presence": votes[0],
@@ -186,20 +203,35 @@ def main():
     undec = [r for r in rows if r["verdict"] == "undecidable"]
     rej = [r for r in rows if r["verdict"] == "keep"]
 
-    def vol(rs):
-        return sum(r["fleet_hits"] for r in rs)
+    def vol(rs, cat=None):
+        return sum(r["fleet_hits"] for r in rs
+                   if cat is None or r["category"] == cat)
+
+    # SLOP and WORDINESS never merge (docs/slop-layer.md 4). Clarity families
+    # carry a hard points: 0.0, so a clarity hit is not evidence a machine
+    # wrote anything. Reporting one "firing volume" number silently sums them
+    # back together -- which is how v1 of this file claimed `signal` was 33.6%
+    # of the evidence. It is 33.6% of the NOISE and 0% of the score.
+    ai_total = vol(rows, "ai_tell")
 
     print(f"fleet corpus     {len(fleet)} documents, {total} rule hits")
     print(f"ratified corpus  {len(canon)} documents Kenneth wrote or signed off "
           f"({len(CANON_EXCLUDE)} excluded as self-referential)")
     print(f"already exempt   {len(already)}")
     print()
-    print(f"UNANIMOUS EXEMPT {len(props):>3} rules, {vol(props):>5} hits "
-          f"({vol(props) / total * 100:.0f}% of firing volume)  -- staged, not applied")
-    print(f"UNDECIDABLE      {len(undec):>3} rules, {vol(undec):>5} hits "
-          f"({vol(undec) / total * 100:.0f}%)  -- the three measurements disagree")
-    print(f"UNANIMOUS KEEP   {len(rej):>3} rules, {vol(rej):>5} hits "
-          f"({vol(rej) / total * 100:.0f}%)")
+    print(f"  {'':<18}{'rules':>6}{'hits':>7}{'ai_tell':>9}{'clarity':>9}"
+          f"{'% of SLOP':>11}")
+    for name, g in (("UNANIMOUS EXEMPT", props), ("UNDECIDABLE", undec),
+                    ("UNANIMOUS KEEP", rej)):
+        pct = (vol(g, "ai_tell") / ai_total * 100) if ai_total else 0.0
+        print(f"  {name:<18}{len(g):>6}{vol(g):>7}{vol(g, 'ai_tell'):>9}"
+              f"{vol(g, 'clarity'):>9}{pct:>10.0f}%")
+    print()
+    print(f"  Of {total} firing hits only {ai_total} are ai_tell; the rest are clarity,")
+    print("  which carries points: 0.0 and moves the SLOP score by nothing at all.")
+    print("  UNDECIDABLE is 58% of the noise an editor sees and "
+          f"{vol(undec, 'ai_tell') / ai_total * 100:.0f}% of the actual evidence."
+          if ai_total else "")
     print()
     hdr = (f"  {'rule':<16}{'fam':<20}{'hits':>6}{'%all':>7}"
            f"{'pres':>7}{'lift':>7}{'cond':>7}  evidence")
@@ -238,6 +270,10 @@ def main():
             "fleet_docs": len(fleet),
             "canon_docs": len(canon),
             "total_fleet_hits": total,
+            "total_fleet_hits_ai_tell": ai_total,
+            "note": ("clarity hits are NOT slop evidence (points 0.0). Any 'share of "
+                     "firing volume' claim that sums both is the merge docs/slop-layer.md "
+                     "4 forbids."),
         },
         "proposals": props,
         "undecidable": undec,
