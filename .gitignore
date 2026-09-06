@@ -143,3 +143,23 @@ bin/reels/__pycache__/
 # auto-commit Stop hook would re-commit 14MB on every turn. meta.json stays tracked
 # as provenance for whatever numbers a doc quotes.
 runtime/tokenlab/calls.jsonl
+
+# Primerica warm lane: real people Kenneth knows -- friends, family, classmates.
+# Names + email addresses + who replied. This repo has a GitHub remote and the
+# auto-commit Stop hook commits the tree every turn, so without these lines the
+# first import would push a personal contact list to origin. Class A per
+# CLAUDE.md section 8: it stays on the box.
+# The templates and their .cleared.json receipts stay TRACKED -- they carry the
+# message and the compliance reference, and no third-party PII.
+areas/primerica/warm-list.json
+areas/primerica/outbox/
+areas/primerica/replies.jsonl
+areas/primerica/conversations.jsonl
+areas/primerica/presentations.jsonl
+areas/primerica/paste/
+areas/primerica/*.csv
+
+# Any .env derivative — a backup inherits none of the original .env protection
+*.env.bak
+.env.bak*
+**/.env.bak
