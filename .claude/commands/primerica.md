@@ -42,12 +42,18 @@ The unattended execution of `docs/primerica-sop.md`. Kenneth is **not licensed**
 
    Exit 1 means it does not queue. Report the findings verbatim; do not soften the unlicensed ones and do not rewrite the message to slip the gate — bring the finding to Kenneth.
 
-4. **Hand-review the first batch of 10.** Once, not per message. Render the first ten fully personalized bodies and show them. A warm network is finite and non-renewable; a template flaw that reaches ten people is recoverable and one that reaches two hundred is not. After Kenneth clears the ten, the rest runs unattended.
-
-5. **Authorize and send, capped.**
+4. **Build the batch, then hand-review the first 10.** Once, not per message:
 
    ```bash
-   python bin/outbound/send_gate.py authorize --outbox areas/primerica/outbox/<batch>.json --live
+   python bin/outbound/build_outbox.py --template areas/primerica/templates/first-touch.md --limit 10 --preview 10
+   ```
+
+   Show the ten fully personalized bodies. A warm network is finite and non-renewable; a template flaw that reaches ten people is recoverable and one that reaches two hundred is not. After Kenneth clears the ten, the rest runs unattended. Read the SKIPPED lines out loud too — a row skipped for "the send gate would deny this" is information, not noise.
+
+5. **Authorize and send, capped.** `--lane primerica` is not optional: it points the gate at the warm list for provenance instead of the Auctus deal store, and the deal store is exactly the set the importer firewalled out.
+
+   ```bash
+   python bin/outbound/send_gate.py authorize --outbox areas/primerica/outbox/<batch>.json --lane primerica --live
    python bin/outbound/send_gmail.py --authorized areas/primerica/outbox/<batch>.authorized.json --live
    ```
 
@@ -61,6 +67,7 @@ The unattended execution of `docs/primerica-sop.md`. Kenneth is **not licensed**
 - HARD: nothing sends outside `send_gate.py`. No browser automation of Gmail, ever — the UI-driving path is what gets a consumer Google account suspended, and that account is the recovery address for the whole stack. SMTP with an app password is the supported path and reaches the same mailbox.
 - **Any income or opportunity claim requires the current Income Disclosure Statement with it.** No IDS, cut the claim.
 - **The firewall is not adjustable.** Anyone in the network CRM, the alumni pipeline, or the Auctus pipeline is out. The career network is a compass-level bet and the consulting pipeline is mid-sequence; neither is a Primerica list.
+- **Provenance is per lane and the two stores are never merged.** `--lane primerica` reads `warm-list.json` → `contacts[]` and nothing else. If a batch is denied for "no provenance," the answer is never to widen the store — it is that the address is in `review`, `linkedin_only` or `prior_contact`, and those buckets do not send. See `docs/primerica-sop.md` §4.1.
 - **Primerica's compliance manual is the binding document, not this file.** `check_template.py` catches what a machine can catch. Home-office approval for a mass communication is Kenneth's to obtain, and the `compliance_approval` field must carry a real reference — placeholders are rejected.
 - **Product interest ends this lane's involvement.** Hand it to a licensed upline and log `handed_to_licensed`. Do not keep the thread.
 - No cold list ever enters this lane. If a contact is not someone Kenneth actually knows, it does not belong here.

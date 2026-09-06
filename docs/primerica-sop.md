@@ -140,6 +140,31 @@ A rule written in prose holds until someone is in a hurry. This one is code, and
 
 **Done means:** the import's FIREWALL count is read and understood, not skipped.
 
+### 4.1 The firewall and the send gate were in direct contradiction
+
+Found 2026-09-06, before anything queued.
+
+`send_gate.py` proves provenance by requiring a recipient to already exist in a store, and it had exactly one: `areas/auctus/lambo/deals.json`. The Primerica lane read the same store. But §4 above is the importer *excluding* every address in that store, on purpose.
+
+So the two rules met in the middle and cancelled: **every recipient the importer was willing to produce was one the gate would deny for "no provenance."** The lane could not have sent a single message. Nothing had queued yet, so nothing had hit it — the failure was waiting at step 6 of a ten-step procedure.
+
+The fix is per-lane provenance, not a merged store:
+
+| Lane | Provenance store | What it proves |
+|---|---|---|
+| `auctus` | `areas/auctus/lambo/deals.json` | a verified business lead |
+| `primerica` | `areas/primerica/warm-list.json` → `contacts[]` **only** | someone Kenneth actually knows |
+
+Unioning them would have "fixed" provenance by undoing the firewall — a Primerica message could then reach a live Auctus prospect mid-sequence. That is the wrong half to give up.
+
+The Primerica lane reads `contacts[]` and nothing else. `review`, `linkedin_only` and `prior_contact` are not sendable, and an address appearing in *both* `contacts` and `review` is treated as a copy-not-move hand edit and denied rather than resolved — the whole point of the review bucket is that nothing crosses it by default. Pinned by 19 tests in `bin/outbound/test_send_gate_lanes.py`.
+
+### 4.2 The queueing step was a name in a manifest
+
+Same date, same shape of finding. `bin/sop/manifest/primerica-warm-outreach.json` names `build_outbox` as the owner of the "Queued to outbox" stage. There was no such script — the lane had an importer, a template gate, a send gate and a transmitter, and nothing joining a cleared template to a list.
+
+`bin/outbound/build_outbox.py` is that step and only that step. It writes a JSON file and never opens a socket. It refuses an ungated template, refuses a receipt whose body hash no longer matches, refuses a null `physical_address`, and takes its recipient set from `send_gate.load_verified_recipients("primerica")` rather than re-reading the warm list — one source, so it cannot queue someone the gate then denies. It also runs the gate's own `check_message` on every rendered body before writing, so a row the gate would refuse surfaces at build time instead of mid-batch. 25 tests in `bin/outbound/test_build_outbox.py`.
+
 ---
 
 ## 5. The procedure
@@ -152,8 +177,9 @@ A rule written in prose holds until someone is in a hurry. This one is code, and
 | 2c | Render the paste queue for `linkedin_only` | `render_linkedin.py` | A 300-char-checked sheet Kenneth pastes by hand. |
 | 3 | Write the first-touch template | Kenneth | `templates/first-touch.md` with all three front-matter fields real. |
 | 4 | Gate the template | `check_template.py` | A `.cleared.json` receipt carrying the body hash. |
-| 5 | Render and review the first 10 | **Kenneth, once** | Ten real bodies read and cleared. |
-| 6 | Authorize the batch | `send_gate.py` | An `ALLOW` row with `live:true`. |
+| 5 | Build the batch | `build_outbox.py` | `outbox/<date>-touch1.json`, every body rendered and gate-clean. |
+| 5b | Render and review the first 10 | **Kenneth, once** | Ten real bodies read and cleared. |
+| 6 | Authorize the batch | `send_gate.py --lane primerica` | An `ALLOW` row with `live:true`. |
 | 7 | Transmit | `send_gmail.py` | A `.sent.json` receipt. |
 | 8 | Capture replies (IMAP) | poll | Rows in `replies.jsonl`. |
 | 9 | Route opt-outs **same day** | poll | The address in `suppression.txt`. |
@@ -219,6 +245,8 @@ A fourth outcome matters as much: **`handed_to_licensed`**. When someone wants a
 
 ## Related
 
-`.claude/commands/primerica.md` · `bin/sop/import_warm_list.py` · `bin/sop/check_template.py` · `bin/sop/measure.py` · `bin/outbound/README.md` · `docs/outreach-sop.md` (the Auctus lane — different rules, shared gate)
+`.claude/commands/primerica.md` · `bin/sop/import_warm_list.py` · `bin/sop/check_template.py` · `bin/sop/measure.py` · `bin/outbound/build_outbox.py` · `bin/outbound/send_gate.py` · `bin/outbound/README.md` · `docs/outreach-sop.md` (the Auctus lane — different rules, shared gate, **separate provenance store**)
+
+Tests: `python bin/outbound/test_send_gate_lanes.py` (19) · `python bin/outbound/test_build_outbox.py` (25). Both Class C — stdlib only, no network, no send path.
 
 _Repo figures measured 2026-09-05 and reproducible with `measure.py`. Licensing and communication rules stated here are the general shape and are not legal advice; Primerica's compliance manual and Kenneth's state insurance regulator govern, and the FINRA 25-retail-investor threshold applies only if PFS Investments securities products are in scope._

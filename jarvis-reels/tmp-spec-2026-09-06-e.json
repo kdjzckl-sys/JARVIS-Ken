@@ -1,0 +1,21 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "Your equipment passed calibration. The invoice waited.",
+  "stat": {
+    "value": "Certified ≠ Invoiced",
+    "label": "Calibration certificates matched to invoices, per instrument",
+    "imagePrompt": "dark cinematic precision instrument on a lab bench beside calibration equipment, moody low light, no faces, minimal"
+  },
+  "outro": "Comment the last cert that issued before the invoice matched it. I'll send the match rule, the cert-to-invoice trigger, and the agent that runs it. (//certgap)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought they had a slow-billing problem. They had a certificate-tracking problem.\nThe lab issues the certificate the day the instrument passes. Invoicing runs off a separate log someone updates by hand — the same completed cert can sit uninvoiced through two billing cycles running before anyone reconciles it.\n→ @auctussystemsandops (//certgap)",
+  "hashtags": [
+    "#calibrationlab",
+    "#testinglab",
+    "#opsautomation",
+    "#agenticAI",
+    "#smallbusiness"
+  ]
+}

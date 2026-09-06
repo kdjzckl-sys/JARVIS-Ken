@@ -1,0 +1,22 @@
+{
+  "id": "auctus-your-pickup-manifest-closed-the-invoice-f484be",
+  "slug": "your-pickup-manifest-closed-the-invoice",
+  "title": "Your pickup manifest closed. The invoice didn't.",
+  "brand": "auctus",
+  "template": "stat",
+  "platforms": [
+    "linkedin",
+    "instagram"
+  ],
+  "status": "rendered",
+  "caption": "They thought they had a driver problem. They had a matching problem.\nThe manifest closes at pickup. Reconciliation runs at week's end, in a batch — not when the truck leaves the branch. A missed manifest can clear four weekly reconciliations running before anyone catches it, which is a process gap, not a driver mistake.\n→ @auctussystemsandops (//cashcount)",
+  "hashtags": [
+    "#armoredcar",
+    "#cashintransit",
+    "#opsautomation",
+    "#agenticAI",
+    "#smallbusiness"
+  ],
+  "createdAt": "2026-09-06T18:01:01.279Z",
+  "updatedAt": "2026-09-06T18:01:01.279Z"
+}
