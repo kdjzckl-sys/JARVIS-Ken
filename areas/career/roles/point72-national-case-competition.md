@@ -2,7 +2,7 @@
 employer: Point72 Asset Management, L.P.
 role: 2026 Point72 Academy National Case Competition - US
 lane: s-and-t
-status: open
+status: killed
 term: Oct-Nov 2026; finals in New York 2026-11-12 to 2026-11-13
 class_years: "\"All team members must be in their first or second year of university (no third-year or higher students are eligible).\" / \"Students graduating outside the December 2028-July 2030 eligibility window are not eligible.\""
 eligible: yes
@@ -24,10 +24,27 @@ ats: "pass (2026-08-31)"
 reviewed: ""
 sourced: 2026-08-31
 applied: ""
-revisit: ""
+revisit: none  # Kenneth removed it 2026-09-06; do not re-source
 ---
 
 # Point72 — 2026 Academy National Case Competition (US)
+
+## ⛔ REMOVED FROM THE QUEUE 2026-09-06 — KENNETH'S CALL, NOT A DISQUALIFICATION
+
+**Nothing about this programme failed.** It was verified live the same day: registration open,
+deadline 2026-10-01 confirmed, eligibility clean (first/second year, graduation Dec 2028–Jul
+2030, May 2029 sits inside it). Fit 84. **Kenneth removed it.**
+
+Recorded here in full so no future pass re-sources it and no future pass argues it back onto the
+board. `status: killed`, `revisit: none`.
+
+**What it would have cost, for the record, since that is the context the decision was made in:**
+one to three Seton Hall teammates; a transcript and an SAT/ACT score if he captained (neither
+exists on this box); and capacity through **2026-11-13**, not October 12 — case out 10-02,
+initial deck 10-12, finalists 10-26, final deck 11-09, finals in New York on two class days.
+
+**The packet below is left intact.** If this is ever reopened it starts from finished text, not
+from scratch.
 
 ## Why this fits (or doesn't)
 
