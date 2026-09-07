@@ -289,3 +289,8 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-09-06 18:08] rolls SKIPPED — daily budget $30 hit (today: $58.11445445)
 [2026-09-06 18:35] kenny FAILED — no brief filed (cost $0.69, turns=10, see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\kenny\2026-09-06T18-18-31.log)
 [2026-09-06 18:39] maybach SKIPPED — daily budget $30 hit (today: $58.11445445)
+[2026-09-06T20:45:55] [P0] chairman escalation — jarvis: Hermes Day 39+: Midas + Pagani still Unknown agent — Alt. Ego content chain blocked; 41/41 reels now rendered and postable but agents cannot be dispatched  Brief: JARVIS/wiki/raw/agents/chairman/2026-09-06-executive-brief.md
+[2026-09-06T20:46:06] [P1] chairman escalation — auctus: EFK Group 2d overdue next_touch — call Randy 609-393-5838 today to capture 09-02 meeting outcome and set proposal date; only deal at meeting stage  Brief: JARVIS/wiki/raw/agents/chairman/2026-09-06-executive-brief.md
+[2026-09-06T20:46:07] [P1] chairman escalation — auctus: BHS Richard Woodhold 551-655-4130: 17d since warm convo, proposal never sent — first call today  Brief: JARVIS/wiki/raw/agents/chairman/2026-09-06-executive-brief.md
+[2026-09-06T20:46:07] [P1] chairman escalation — alt-ego: All 41 reels rendered + postable as of 2026-09-06 — post reel #1 manually (10 min, no agents needed)  Brief: JARVIS/wiki/raw/agents/chairman/2026-09-06-executive-brief.md
+[2026-09-06T20:46:07] [P1] chairman escalation — alt-ego: Backend .env 19d stale (AUTH_MODE=supabase, no DATABASE_URL) — every auth route 503s; fix 5 env vars in minutes to unblock first user  Brief: areas/alt-ego/beta-readiness.md
