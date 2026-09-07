@@ -2031,5 +2031,261 @@
 "code": "NO0335",
 "hits": [],
 "n_rows": 0
+},
+"Borough of Norwood": {
+"code": "NO1735",
+"hits": [],
+"n_rows": 0
+},
+"Township of Nutley": {
+"code": "NU0665",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Oakland": {
+"code": "OA0088",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Oaklyn": {
+"code": "OA0494",
+"hits": [],
+"n_rows": 0
+},
+"Township of Ocean": {
+"code": "OC2941",
+"hits": [],
+"n_rows": 1
+},
+"Ocean City": {
+"code": "OC4044",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Ocean Gate": {
+"code": "OC1114",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Oceanport": {
+"code": "OC0304",
+"hits": [],
+"n_rows": 3
+},
+"Borough of Ogdensburg": {
+"code": "OG4109",
+"hits": [],
+"n_rows": 0
+},
+"Township of Old Bridge": {
+"code": "OL0845",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Old Tappan": {
+"code": "OL1906",
+"hits": [],
+"n_rows": 0
+},
+"Township of Oldmans": {
+"code": "OL1609",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Oradell": {
+"code": "OR1088",
+"hits": [],
+"n_rows": 19
+},
+"Orange Township": {
+"code": "OR0804",
+"hits": [],
+"n_rows": 0
+},
+"Township of Oxford": {
+"code": "OX0459",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Palisades Park": {
+"code": "PA1089",
+"hits": [],
+"n_rows": 1
+},
+"Borough of Palmyra": {
+"code": "PA0254",
+"hits": [],
+"n_rows": 2
+},
+"Borough of Paramus": {
+"code": "PA1376",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Park Ridge": {
+"code": "PA0433",
+"hits": [],
+"n_rows": 8
+},
+"Township of Parsippany-Troy Hills": {
+"code": "PA0882",
+"hits": [],
+"n_rows": 0
+},
+"City of Passaic": {
+"code": "PA1001",
+"hits": [],
+"n_rows": 1
+},
+"City of Paterson": {
+"code": "PA1437",
+"hits": [],
+"n_rows": 4
+},
+"Borough of Paulsboro": {
+"code": "PA0266",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Peapack & Gladstone": {
+"code": "PE4110",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Pemberton": {
+"code": "PE0435",
+"hits": [],
+"n_rows": 0
+},
+"Township of Pemberton": {
+"code": "PE0869",
+"hits": [],
+"n_rows": 2
+},
+"Borough of Pennington": {
+"code": "PE1744",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Penns Grove": {
+"code": "PE0949",
+"hits": [],
+"n_rows": 0
+},
+"Township of Pennsauken": {
+"code": "PE0635",
+"hits": [],
+"n_rows": 0
+},
+"Township of Pequannock": {
+"code": "PE0939",
+"hits": [],
+"n_rows": 12
+},
+"City of Perth Amboy": {
+"code": "PE0514",
+"hits": [],
+"n_rows": 49
+},
+"Town of Phillipsburg": {
+"code": "PH0098",
+"hits": [],
+"n_rows": 1
+},
+"Township of Pilesgrove": {
+"code": "PI0253",
+"hits": [],
+"n_rows": 18
+},
+"Borough of Pine Beach": {
+"code": "PI1165",
+"hits": [],
+"n_rows": 4
+},
+"Borough of Pine Hill": {
+"code": "PI4111",
+"hits": [],
+"n_rows": 14
+},
+"Township of Piscataway": {
+"code": "PI0646",
+"hits": [],
+"n_rows": 7
+},
+"Borough of Pitman": {
+"code": "PI1553",
+"hits": [],
+"n_rows": 3
+},
+"Township of Pittsgrove": {
+"code": "PI0863",
+"hits": [],
+"n_rows": 1
+},
+"City of Plainfield": {
+"code": "PL4085",
+"hits": [],
+"n_rows": 0
+},
+"Township of Plainsboro": {
+"code": "PL1612",
+"hits": [],
+"n_rows": 0
+},
+"City of Pleasantville": {
+"code": "PL0754",
+"hits": [],
+"n_rows": 0
+},
+"Township of Plumsted": {
+"code": "PL4047",
+"hits": [],
+"n_rows": 0
+},
+"Township of Pohatcong": {
+"code": "PO0416",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Point Pleasant": {
+"code": "PO0252",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Point Pleasant Beach": {
+"code": "PO4112",
+"hits": [
+{
+"ord": "Ord. No. 2026-11",
+"adopted": "2026-05-05",
+"subject": "Buildings Amendment Ch 12"
+}
+],
+"n_rows": 14
+},
+"Borough of Pompton Lakes": {
+"code": "PO0300",
+"hits": [],
+"n_rows": 0
+},
+"City of Port Republic": {
+"code": "PO0875",
+"hits": [],
+"n_rows": 2
+},
+"Municipality of Princeton": {
+"code": "PR4086",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Prospect Park": {
+"code": "PR0441",
+"hits": [],
+"n_rows": 65
+},
+"Township of Quinton": {
+"code": "QU1271",
+"hits": [],
+"n_rows": 6
 }
 }

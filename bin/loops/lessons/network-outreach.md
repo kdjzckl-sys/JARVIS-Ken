@@ -1,6 +1,6 @@
 # Lessons
 
-<!-- reflect-artifact: 2026-09-05-daily-networking-pass.md|21133|20260906010100 -->
+<!-- reflect-artifact: 2026-09-02-daily-networking-pass.md|15380|20260906010100 -->
 ## Lessons (newest first)
 - [les-00011] helpful=0 harmful=0 seen=2026-09-06 [2026-09-06] les-00011: When a new draft's touch date is chosen for a channel/lane that already has volume on nearby dates, deriving the date requires a per-date sweep of `next_touch` across every existing file (not just checking for an exact-date collision) to confirm no other send shares both the day and the lane in the same week. Evidence: this pass set 09-11/09-15/09-18/09-21 only after running a per-date sweep showing 09-15 already carried 2 touches and 09-21 carried 1, then confirmed neither shared lane with the new draft and that no s-and-t junior-band touch fell in the same week as Makino (09-09) or Burns (09-10) - a same-week same-lane clash would be invisible to a same-day-only check.
 - [les-00010] helpful=0 harmful=0 seen=2026-09-04 [2026-09-04] You've hit your monthly spend limit raise it at claude.ai/settings/usage?from=cc_cli_limit_message your session limit resets 2:20pm (America/New_York).
