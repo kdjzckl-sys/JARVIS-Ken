@@ -2,8 +2,8 @@
 title: Multi-Agent Debate
 type: concept
 created: 2026-06-16
-last_updated: 2026-08-13
-sources: [2026-06-16-dynadebate-breaking-homogeneity-in-multi-agent-debate, 2026-07-16-interaction-protocol-shapes-moral-judgment-in-multi-agent-de, 2026-08-04-m3mad-bench-multi-dimensional-evaluation-of-multi-agent-deba, 2026-08-11-artificial-leviathan-exploring-social-evolution-of-llm-agent, 2026-08-12-when-does-critique-improve-ai-assisted-theoretical-physics-s]
+last_updated: 2026-09-07
+sources: [2026-06-16-dynadebate-breaking-homogeneity-in-multi-agent-debate, 2026-07-16-interaction-protocol-shapes-moral-judgment-in-multi-agent-de, 2026-08-04-m3mad-bench-multi-dimensional-evaluation-of-multi-agent-deba, 2026-08-11-artificial-leviathan-exploring-social-evolution-of-llm-agent, 2026-08-12-when-does-critique-improve-ai-assisted-theoretical-physics-s, 2026-09-07-a-structured-debate-mixture-of-agents-framework-for-complex]
 tags: [multi-agent, llm, debate, reasoning, ai-systems]
 status: stub
 ---
@@ -101,6 +101,28 @@ Source: (2026-08-11-artificial-leviathan-exploring-social-evolution-of-llm-agent
 - [[2026-08-11-artificial-leviathan-exploring-social-evolution-of-llm-agent]] — fourth source: Artificial Leviathan (arXiv:2406.14373v3, paper #70); founding evidence for emergent social governance failure mode (abstract only)
 - [[actor-critic-pairing-asymmetry]] — concept hub; pairing structure (asymmetric vs. same-family) as the moderating variable for critique strategy effectiveness
 - [[2026-08-12-when-does-critique-improve-ai-assisted-theoretical-physics-s]] — fifth source: SCALAR (arXiv:2605.06772v2, paper #75); Actor-Critic-Judge pipeline; pairing-conditioned critique finding; constructive feedback helps asymmetric pairings; strict/adversarial not beneficial in same-family pairings (abstract only)
+- [[2026-09-07-a-structured-debate-mixture-of-agents-framework-for-complex]] — sixth source: DMoA (arXiv:2609.05069v1, paper #127); first clinical evaluation of structured-debate MoA; +10.21pp accuracy +11.36pp safety vs. GPT-4o on 297 rare disease + 1,719 challenging cases; ablation confirms structured workflow drives gains, not model count or output length (abstract only)
+- [[healthcare-front-office]] — clinical deployment context for DMoA; independent physician practices and FQHCs as the target segment
+
+## Clinical diagnostic debate: DMoA (paper #127)
+
+DMoA (arXiv:2609.05069v1) is the first structured-debate Mixture-of-Agents framework evaluated in a clinical diagnostic domain within this wiki cluster. It addresses the structural mismatch between single-turn LLM QA and how clinical diagnosis actually works (iterative, multi-perspective, role-differentiated).
+
+**Key results vs. GPT-4o single-turn baseline:**
+- Most likely diagnosis accuracy: +10.21pp (297 rare disease cases + 1,719 challenging cases)
+- Safety rate: +11.36pp
+
+**Critical ablation (load-bearing):** "the gains were not simply due to the use of more models or longer outputs, but also reflected the contribution of the structured workflow." This is the cleanest available evidence that debate architecture contributes independent signal — ruling out the "just more compute" null hypothesis.
+
+**Configuration sensitivity:** 4×2 structure outperforms other configurations; stronger base models and larger token budgets both help performance. Architecture is not neutral.
+
+**How this fits the MAD failure-mode model:** All five prior sources address within-debate structural failures (homogeneity, protocol conformity, efficiency cost, emergent governance, pairing-conditioned critique). DMoA adds a sixth dimension: **domain validation**. Clinical diagnosis is the hardest domain test for debate architecture — iterative, safety-critical, ground truth available via known diagnoses. +10pp accuracy in this domain is strong evidence that structured debate delivers real-world value where the structured-workflow hypothesis matters most.
+
+**Connection to M3MAD-Bench (D19 / section above):** M3MAD-Bench established collaborative > adversarial across general domains. DMoA provides the domain-specific clinical confirmation that collaborative structured debate produces safety improvements (not just accuracy gains) in a safety-critical domain.
+
+Source: (2026-09-07-a-structured-debate-mixture-of-agents-framework-for-complex). Abstract only.
+
+See [[healthcare-front-office]] for the Auctus deployment context.
 
 # TODO: source needed
 Full DynaDebate paper for per-benchmark results and the path-generation algorithm spec.

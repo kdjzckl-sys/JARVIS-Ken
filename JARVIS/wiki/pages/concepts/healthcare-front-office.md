@@ -2,8 +2,8 @@
 title: Healthcare front-office (independent practice segment)
 type: concept
 created: 2026-05-20
-last_updated: 2026-08-28
-sources: [2026-05-19-mercedes-healthcare-front-office-wedge, 2026-05-19-bmw-healthcare-front-office-leads, 2026-05-19-aston-healthcare-front-office-linkedin, 2026-08-26-strokeguard-a-multi-agent-guided-system-for-prehospital-stro, 2026-08-28-making-clinical-language-models-auditable-concept-guided-fin]
+last_updated: 2026-09-07
+sources: [2026-05-19-mercedes-healthcare-front-office-wedge, 2026-05-19-bmw-healthcare-front-office-leads, 2026-05-19-aston-healthcare-front-office-linkedin, 2026-08-26-strokeguard-a-multi-agent-guided-system-for-prehospital-stro, 2026-08-28-making-clinical-language-models-auditable-concept-guided-fin, 2026-09-07-a-structured-debate-mixture-of-agents-framework-for-complex]
 tags: [auctus, healthcare, gtm, sub-vertical]
 status: draft
 ---
@@ -57,6 +57,7 @@ The Auctus marketing rules for this segment are in [[auctus-marketing-rules]].
 ## Sources
 
 - [[2026-08-26-strokeguard-a-multi-agent-guided-system-for-prehospital-stro]] — StrokeGuard (arXiv:2608.24555); real-world multi-agent deployment in prehospital stroke screening for non-clinical users; validates dual-channel agent architecture (formal assessment vs. procedural guidance) in a clinical workflow context; MATES-9 UX evaluation; 23.8% relative improvement vs. paper FAST form. Auctus delivery checklist surface #25.
+- [[2026-09-07-a-structured-debate-mixture-of-agents-framework-for-complex]] — DMoA (arXiv:2609.05069v1); structured debate-MoA framework for complex clinical diagnostic decision support; +10.21pp diagnosis accuracy + 11.36pp safety rate vs. GPT-4o baseline on 297 rare disease + 1,719 challenging cases; ablation confirms structured workflow — not model count or output length — drives the gain; 4×2 configuration optimal; Auctus delivery surface #53; paper #127 in JARVIS cluster.
 
 ## Related
 

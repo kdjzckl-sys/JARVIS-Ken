@@ -4,6 +4,16 @@ Chronological, append-only. Ingests, syntheses-filed-back-from-query, and lint p
 
 Entry format — keep the `## [YYYY-MM-DD] <action> | <subject>` prefix consistent so the log stays grep-able: `grep "^## \[" log.md | tail -10`.
 
+## [2026-09-07] ingest | DMoA: A Structured Debate-Mixture-of-Agents Framework for Complex Clinical Diagnostic Decision Support (arXiv:2609.05069)
+
+- New source page: `pages/sources/2026-09-07-a-structured-debate-mixture-of-agents-framework-for-complex.md`
+- Updated: `pages/concepts/multi-agent-debate.md` — sixth source added; DMoA clinical section added (first clinical evaluation of structured-debate MoA; +10.21pp accuracy +11.36pp safety vs. GPT-4o; ablation confirms structured workflow as independent signal; 4×2 configuration finding; [[healthcare-front-office]] reverse link added); last_updated 2026-09-07
+- Updated: `pages/concepts/healthcare-front-office.md` — sixth source added; DMoA entry added to Sources section; last_updated 2026-09-07
+- Updated: `pages/concepts/agentic-evaluation.md` — source added to frontmatter; D56 section added (clinical multi-agent diagnostic evaluation; 297 rare disease + 1,719 challenging cases; safety-rate as second evaluation axis; +10.21pp accuracy +11.36pp safety vs. GPT-4o; Auctus delivery surface #53); last_updated 2026-09-07
+- Updated: `pages/entities/auctus-systems-and-ops.md` — source added to frontmatter; delivery surface #53 comment prepended; last_updated 2026-09-07
+- Updated: `index.md` — new source row (Sources, newest-first)
+- §4a check: source page → [[auctus-systems-and-ops]] ✓ (entity) + [[healthcare-front-office]] ✓ (concept → [[auctus-systems-and-ops]] entity in one hop); [[multi-agent-debate]] → [[auctus-systems-and-ops]] ✓ + [[jarvis]] ✓; reverse links on [[auctus-systems-and-ops]] ✓ and [[healthcare-front-office]] ✓; no orphans
+
 ## [2026-09-05] skip | GPT-6 Astra on OpenRouter — web clipper captured title only, no article body
 
 ## [2026-09-05] skip | Can AI design circuit boards yet? — web clipper captured title only, no article body

@@ -326,3 +326,5 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-09-07 14:10] spotter SKIPPED — daily budget $30 hit (today: $46.9330916)
 - [2026-09-07] **MODEL PIN DEAD.** DEAD SEATS: nissan, aston, extro, pagani, mercedes, lambo, kenny, bolt - these Hermes seats have no working model. Run /models probe then /models bench. Detail: runtime/modellab/pin-check.log
 [2026-09-07 14:25] mercedes SKIPPED — daily budget $30 hit (today: $46.9330916)
+[2026-09-07 14:34] lambo ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\lambo\2026-09-07T14-30-39.log) (turns=14, cost=$0.9145)
+- [2026-09-07 14:35] feed-puller dropped 5 new clipping(s) into the triage queue
