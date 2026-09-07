@@ -584,5 +584,638 @@
 "code": "DE1245",
 "hits": [],
 "n_rows": 0
+},
+"Township of Denville": {
+"code": "DE3650",
+"hits": [
+{
+"ord": "Ord. No. 10-26",
+"adopted": "2026-04-21",
+"subject": "Fees, Rates and Charges Amendment Ch 245"
+}
+],
+"n_rows": 15
+},
+"Township of Deptford": {
+"code": "DE0193",
+"hits": [],
+"n_rows": 372
+},
+"Town of Dover": {
+"code": "DO1378",
+"hits": [],
+"n_rows": 82
+},
+"Borough of Dumont": {
+"code": "DU0888",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Dunellen": {
+"code": "DU0547",
+"hits": [],
+"n_rows": 1
+},
+"Township of Eagleswood": {
+"code": "EA0480",
+"hits": [],
+"n_rows": 0
+},
+"Township of East Amwell": {
+"code": "EA1837",
+"hits": [],
+"n_rows": 31
+},
+"Township of East Brunswick": {
+"code": "EA0493",
+"hits": [],
+"n_rows": 0
+},
+"Township of East Hanover": {
+"code": "EA0822",
+"hits": [],
+"n_rows": 10
+},
+"Borough of East Newark": {
+"code": "EA4039",
+"hits": [],
+"n_rows": 0
+},
+"City of East Orange": {
+"code": "EA0647",
+"hits": [],
+"n_rows": 0
+},
+"Borough of East Rutherford": {
+"code": "EA1769",
+"hits": [
+{
+"ord": "Ord. No. 2026-11",
+"adopted": "2026-04-21",
+"subject": "Fire Prevention: Local Enforcement of Uniform Fire Code Amendment Ch 155 Art II"
+}
+],
+"n_rows": 15
+},
+"Township of East Windsor": {
+"code": "EA4077",
+"hits": [],
+"n_rows": 0
+},
+"Township of Eastampton": {
+"code": "EA0462",
+"hits": [],
+"n_rows": 8
+},
+"Borough of Eatontown": {
+"code": "EA0040",
+"hits": [
+{
+"ord": "Ord. No. 17-2026",
+"adopted": "2026-08-26",
+"subject": "Certificates of Occupancy Amendment Ch 116"
+}
+],
+"n_rows": 7
+},
+"Borough of Edgewater": {
+"code": "ED0532",
+"hits": [],
+"n_rows": 0
+},
+"Township of Edgewater Park": {
+"code": "ED3219",
+"hits": [],
+"n_rows": 4
+},
+"Township of Edison": {
+"code": "ED0440",
+"hits": [],
+"n_rows": 1
+},
+"Egg Harbor City": {
+"code": "EG0268",
+"hits": [],
+"n_rows": 7
+},
+"Township of Egg Harbor": {
+"code": "EG0915",
+"hits": [],
+"n_rows": 6
+},
+"Township of Elk": {
+"code": "EL0633",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Elmer": {
+"code": "EL4070",
+"hits": [],
+"n_rows": 4
+},
+"Borough of Elmwood Park": {
+"code": "EL0259",
+"hits": [],
+"n_rows": 13
+},
+"Township of Elsinboro": {
+"code": "EL6582",
+"hits": [],
+"n_rows": 11
+},
+"Borough of Emerson": {
+"code": "EM0160",
+"hits": [],
+"n_rows": 0
+},
+"City of Englewood": {
+"code": "EN2705",
+"hits": [
+{
+"ord": "Ord. No. 26-14",
+"adopted": "2026-04-14",
+"subject": "Fee Schedule Amendment; Land Use Amendment Ch 191 , Ch 250"
+}
+],
+"n_rows": 21
+},
+"Borough of Englewood Cliffs": {
+"code": "EN4071",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Englishtown": {
+"code": "EN0842",
+"hits": [],
+"n_rows": 1
+},
+"Essex County": {
+"code": "ES1525",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Essex Fells": {
+"code": "ES2826",
+"hits": [],
+"n_rows": 9
+},
+"City of Estell Manor": {
+"code": "ES0890",
+"hits": [],
+"n_rows": 0
+},
+"Township of Evesham": {
+"code": "EV0481",
+"hits": [],
+"n_rows": 0
+},
+"Township of Ewing": {
+"code": "EW1628",
+"hits": [],
+"n_rows": 1
+},
+"Borough of Fair Haven": {
+"code": "FA4060",
+"hits": [],
+"n_rows": 10
+},
+"Borough of Fair Lawn": {
+"code": "FA1754",
+"hits": [
+{
+"ord": "Ord. No. 2791-2026",
+"adopted": "2026-04-28",
+"subject": "Fees: Schedule of Fees Amendment Ch 94 Art VI"
+},
+{
+"ord": "Ord. No. 2795-2026",
+"adopted": "2026-04-28",
+"subject": "Fees: Schedule of Fees Amendment; Filming Amendment Ch 94 Art VI , Ch 98"
+},
+{
+"ord": "Ord. No. 2798-2026",
+"adopted": "2026-05-19",
+"subject": "Fees: Schedule of Fees Amendment Ch 94 Art VI"
+},
+{
+"ord": "Ord. No. 2810-2026",
+"adopted": "2026-07-21",
+"subject": "Fees: Fees for Documents, Reports and Services Amendment Ch 94 Art I"
+}
+],
+"n_rows": 38
+},
+"Township of Fairfield": {
+"code": "FA0184",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Fairview": {
+"code": "FA4029",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Fanwood": {
+"code": "FA0422",
+"hits": [
+{
+"ord": "Ord. No. 26-07-R",
+"adopted": "2026-08-10",
+"subject": "Fees: Calculation of Tax Lien Redemptions Amendment Ch 153 Art II"
+}
+],
+"n_rows": 39
+},
+"Borough of Farmingdale": {
+"code": "FA4091",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Flemington": {
+"code": "FL4073",
+"hits": [],
+"n_rows": 1
+},
+"Township of Florence": {
+"code": "FL0864",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Florham Park": {
+"code": "FL0846",
+"hits": [],
+"n_rows": 7
+},
+"Borough of Folsom": {
+"code": "FO2033",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Fort Lee Board of Health": {
+"code": "FO1867",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Fort Lee": {
+"code": "FO1867",
+"hits": [],
+"n_rows": 12
+},
+"Township of Frankford": {
+"code": "FR4040",
+"hits": [
+{
+"ord": "Ord. No. 2026-005",
+"adopted": "2026-04-14",
+"subject": "Registration of Rental Properties and Businesses: Short-Term Rentals Ch 15"
+}
+],
+"n_rows": 3
+},
+"Township of Franklin": {
+"code": "FR1054",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Franklin": {
+"code": "FR1843",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Franklin Lakes": {
+"code": "FR0465",
+"hits": [],
+"n_rows": 4
+},
+"Township of Fredon": {
+"code": "FR1914",
+"hits": [],
+"n_rows": 3
+},
+"Township of Freehold": {
+"code": "FR2121",
+"hits": [],
+"n_rows": 0
+},
+"Township of Frelinghuysen": {
+"code": "FR4078",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Frenchtown": {
+"code": "FR0843",
+"hits": [],
+"n_rows": 0
+},
+"Township of Galloway": {
+"code": "GA0362",
+"hits": [],
+"n_rows": 0
+},
+"City of Garfield": {
+"code": "GA0711",
+"hits": [
+{
+"ord": "Ord. No. 3144",
+"adopted": "2026-05-12",
+"subject": "Sanitation: Permits, Licenses and Fees Amendment Ch 260 Art VII"
+},
+{
+"ord": "Ord. No. 3159",
+"adopted": "2026-08-03",
+"subject": "Parking: Permit Parking on Residential Streets Amendment Ch 226 Art V"
+}
+],
+"n_rows": 27
+},
+"Borough of Garwood": {
+"code": "GA1932",
+"hits": [],
+"n_rows": 4
+},
+"Borough of Gibbsboro": {
+"code": "GI0721",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Glassboro": {
+"code": "GL0316",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Glen Gardner": {
+"code": "GL1524",
+"hits": [],
+"n_rows": 2
+},
+"Borough of Glen Rock": {
+"code": "GL0868",
+"hits": [],
+"n_rows": 0
+},
+"Township of Gloucester": {
+"code": "GL0340",
+"hits": [],
+"n_rows": 2
+},
+"Gloucester City": {
+"code": "GL0338",
+"hits": [
+{
+"ord": "Ord. No. O08-2026",
+"adopted": "2026-04-27",
+"subject": "Public Facilities User Fees Amendment Ch 66A"
+}
+],
+"n_rows": 9
+},
+"Township of Green": {
+"code": "GR0626",
+"hits": [],
+"n_rows": 1
+},
+"Township of Green Brook": {
+"code": "GR1909",
+"hits": [],
+"n_rows": 12
+},
+"Township of Greenwich": {
+"code": "GR1667",
+"hits": [],
+"n_rows": 1
+},
+"Town of Guttenberg": {
+"code": "GU4099",
+"hits": [],
+"n_rows": 0
+},
+"City of Hackensack": {
+"code": "HA0454",
+"hits": [],
+"n_rows": 0
+},
+"Hackensack Boards and Committees": {
+"code": "HA0454",
+"hits": [],
+"n_rows": 0
+},
+"Township of Haddon": {
+"code": "HA0576",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Haddon Heights": {
+"code": "HA0470",
+"hits": [],
+"n_rows": 4
+},
+"Borough of Haddonfield": {
+"code": "HA2005",
+"hits": [
+{
+"ord": "Ord. No. 2026-10",
+"adopted": "2026-05-26",
+"subject": "Streets and Sidewalks: Construction and Repair of Sidewalks and Curbing Amendment Ch 199 Art II"
+}
+],
+"n_rows": 8
+},
+"Township of Hainesport": {
+"code": "HA0621",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Haledon": {
+"code": "HA0911",
+"hits": [],
+"n_rows": 7
+},
+"Borough of Hamburg": {
+"code": "HA1889",
+"hits": [],
+"n_rows": 0
+},
+"Township of Hamilton": {
+"code": "HA0682",
+"hits": [],
+"n_rows": 9
+},
+"Borough of Hampton": {
+"code": "HA1350",
+"hits": [],
+"n_rows": 10
+},
+"Township of Hampton": {
+"code": "HA0425",
+"hits": [],
+"n_rows": 19
+},
+"Township of Hanover": {
+"code": "HA1010",
+"hits": [
+{
+"ord": "Ord. No. 26-2026",
+"adopted": "2026-06-11",
+"subject": "Extending the Affordability Controls on all Very-Low, Low-and-Moderate Income Rental Units within the Metrowest I Inclusionary Dev"
+},
+{
+"ord": "Ord. No. 27-2026",
+"adopted": "2026-06-11",
+"subject": "Extending the Affordability Controls on all Very-Low, Low-and Moderate Income Rental Units"
+}
+],
+"n_rows": 28
+},
+"Township of Harding": {
+"code": "HA0992",
+"hits": [],
+"n_rows": 0
+},
+"Township of Hardwick": {
+"code": "HA4041",
+"hits": [
+{
+"ord": "Ord. No. 2026-04",
+"adopted": "2026-08-20",
+"subject": "Police Regulations Amendment; General Licensing Amendment; Animal Control Amendment; Alcoholic Beverages Amendment; Building and H"
+}
+],
+"n_rows": 5
+},
+"Township of Hardyston": {
+"code": "HA1815",
+"hits": [
+{
+"ord": "Ord. No. 2026-09",
+"adopted": "2026-04-22",
+"subject": "Fees Amendment Ch 88"
+}
+],
+"n_rows": 15
+},
+"Township of Harmony": {
+"code": "HA1060",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Harrington Park": {
+"code": "HA0263",
+"hits": [],
+"n_rows": 10
+},
+"Township of Harrison": {
+"code": "HA1928",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Harvey Cedars": {
+"code": "HA6631",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Hasbrouck Heights": {
+"code": "HA1233",
+"hits": [
+{
+"ord": "Ord. No. 2606",
+"adopted": "2026-04-28",
+"subject": "Fees Amendment Ch 133"
+}
+],
+"n_rows": 48
+},
+"Borough of Haworth": {
+"code": "HA4079",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Hawthorne": {
+"code": "HA0182",
+"hits": [],
+"n_rows": 0
+},
+"Township of Hazlet": {
+"code": "HA0969",
+"hits": [
+{
+"ord": "Ord. No. 1791-26",
+"adopted": "2026-04-14",
+"subject": "Fees: Freedom Park Parking Ch 196"
+}
+],
+"n_rows": 10
+},
+"Borough of High Bridge": {
+"code": "HI1180",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Highland Park": {
+"code": "HI2786",
+"hits": [
+{
+"ord": "Ord. No. 26-2132",
+"adopted": "2026-07-07",
+"subject": "Building Construction: Uniform Construction Code Amendment; Housing and Property Maintenance Amendment; Property Maintenance: Lead"
+}
+],
+"n_rows": 2
+},
+"Borough of Highlands": {
+"code": "HI4100",
+"hits": [],
+"n_rows": 16
+},
+"Borough of Hightstown": {
+"code": "HI1169",
+"hits": [],
+"n_rows": 0
+},
+"Township of Hillsborough": {
+"code": "HI0602",
+"hits": [],
+"n_rows": 7
+},
+"Borough of Hillsdale": {
+"code": "HI1394",
+"hits": [
+{
+"ord": "Ord. No. 26-18",
+"adopted": "2026-07-14",
+"subject": "Fees Amendment Ch 138"
+}
+],
+"n_rows": 5
+},
+"Township of Hillside": {
+"code": "HI1422",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Ho-Ho-Kus": {
+"code": "HO0180",
+"hits": [],
+"n_rows": 5
+},
+"City of Hoboken": {
+"code": "HO0741",
+"hits": [
+{
+"ord": "Ord. No. J-59",
+"adopted": "2026-07-08",
+"subject": "Licenses: General Business and Vital Statistics Licensing Procedures and Fees Amendment Ch 128 Art I"
+}
+],
+"n_rows": 8
+},
+"Township of Holland": {
+"code": "HO1127",
+"hits": [],
+"n_rows": 0
+},
+"Township of Holmdel": {
+"code": "HO0333",
+"hits": [],
+"n_rows": 0
 }
 }
