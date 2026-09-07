@@ -669,3 +669,7 @@ Also overdue outside top 10: Clarion Capital Partners (3d), Tompkins Excavating 
 1. **EFK Group** (updated 2026-09-03) — fragment: "Meeting Wednesday 1pm with Randy (Head of AI)." The 09-02 meeting with Randy went forward (deal last modified 2026-09-03, and next_touch was set to 09-03). No outcome note logged in the deal. Meeting happened; Kenneth did not write up the result or follow up. The proposal pipeline's only live deal is silently aging.
 2. **ATL Partners** (updated 2026-09-01, actionable window opens now) — fragment: "9/1: email her ldibartolomeo@atlpartners.com, she on pto; will be in the office after labor day." Labor Day = 2026-09-07 (Monday). Lauren DiBartolomeo (COO) back in office 2026-09-08 (Tuesday). No next_touch set; no email sent. Email window opens Tuesday — act Monday or Tuesday.
 3. **BMW sourcing batches 09-03 and 09-04** — 26 new PE/IB firms added to sourced backlog (Branford Castle Partners, Prysm Capital, Tailwind Capital, WindRose Health Investors, Leeds Equity Partners, Argand Partners, Bansk Group, etc.). All sourced stage; no prospect-side signals.
+- 2026-09-06 20:48 | [Context from areas/auctus/lambo/board.md]
+[auctus · board mode]
+
+_Generated 202 | slug: context-from-areasauctuslamboboardmd-auctus-boar

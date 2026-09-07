@@ -295,3 +295,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-09-06T20:46:07] [P1] chairman escalation — alt-ego: All 41 reels rendered + postable as of 2026-09-06 — post reel #1 manually (10 min, no agents needed)  Brief: JARVIS/wiki/raw/agents/chairman/2026-09-06-executive-brief.md
 [2026-09-06T20:46:07] [P1] chairman escalation — alt-ego: Backend .env 19d stale (AUTH_MODE=supabase, no DATABASE_URL) — every auth route 503s; fix 5 env vars in minutes to unblock first user  Brief: areas/alt-ego/beta-readiness.md
 [2026-09-06 20:47] chairman ran — JARVIS/wiki/raw/agents/chairman/2026-09-06-executive-brief.md (turns=14, cost=$1.0466)
+[2026-09-06 20:50] vision SKIPPED — daily budget $30 hit (today: $63.08120865)
