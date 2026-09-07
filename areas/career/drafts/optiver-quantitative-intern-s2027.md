@@ -11,7 +11,7 @@ apply_url: https://www.optiver.com/join-us/jobs/institutional-sales-and-trading/
 cv_variant: "FINANCE"
 cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - FINANCE.pdf"
 source_role_file: areas/career/roles/optiver-quantitative-intern-s2027.md
-generated: 2026-09-06
+generated: 2026-09-07
 review: pending
 reviewed_on: ""
 submitted: ""

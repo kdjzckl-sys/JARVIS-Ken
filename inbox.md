@@ -321,3 +321,8 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-09-07 13:50] vision SKIPPED — daily budget $30 hit (today: $36.7067978)
 [2026-09-07 13:50] chairman ran — JARVIS/wiki/raw/agents/chairman/2026-09-07-executive-brief.md (turns=22, cost=$1.3291)
 [2026-09-07 14:00] bmw ran — JARVIS/wiki/raw/agents/bmw/2026-09-07-njny-real-estate.md (turns=5, cost=$22.0847)
+[2026-09-07 14:02] chairman ran — JARVIS/wiki/raw/agents/chairman/morning-digest-2026-09-07.md (turns=11, cost=$0.5586)
+[2026-09-07 14:05] inbox-processor SKIPPED — daily budget $30 hit (today: $44.9692051)
+[2026-09-07 14:10] spotter SKIPPED — daily budget $30 hit (today: $46.9330916)
+- [2026-09-07] **MODEL PIN DEAD.** DEAD SEATS: nissan, aston, extro, pagani, mercedes, lambo, kenny, bolt - these Hermes seats have no working model. Run /models probe then /models bench. Detail: runtime/modellab/pin-check.log
+[2026-09-07 14:25] mercedes SKIPPED — daily budget $30 hit (today: $46.9330916)

@@ -706,3 +706,46 @@ Also overdue outside top 10: Clarion Capital Partners (4d), Tompkins Excavating 
 4. **Atlantic Westchester, Inc.** (note 2026-08-28, carried forward) — fragment: "Bud isn't there with them anymore, left info used student opener." Named DM no longer present. Redirect to Thomas J. McCarthy VP Business Operations on next dial.
 
 No new budget cycles named, objections surfaced, or explicit "not now" beyond what is listed above.
+
+---
+## 2026-09-07 | Daily sweep (lambo autonomous)
+
+_Board regenerated: 1064 deals — Sourced 850, Contacted 211, Meeting 2, Lost 1. Active (workable): 213._
+_Note: Today is Labor Day (federal holiday). Most NJ/NY businesses are closed. Phone calls not warranted today; email is viable._
+
+**Overdue follow-ups** — 16 explicit `next_touch` dates set and past. Ranked by stage weight × days overdue (meeting = 3×, contacted = 1×). Cap at 10:
+
+1. **EFK Group** — stage: meeting (3× weight), next_touch 2026-09-03 = **4d overdue**. Meeting with Randy (Head of AI) was 2026-09-02; no outcome note has been logged. Eleanor Kubacki (founder/CEO), 609-393-5838 / hello@efkgroup.com. Randy is internal champion. Score: 3×4 = 12. Highest urgency in pipeline. Silent post-meeting is the highest-risk position — confirm outcome and next step.
+2. **Blue Wolf Capital Partners LLC** — contacted, next_touch 2026-08-28 = **10d overdue**. Note 8/28: "Dialed twice, no one picked up, left voicemail." (212) 488-1340.
+3. **Stone-Goff Partners** — contacted, next_touch 2026-08-28 = **10d overdue**. Note 8/28: "Dialed, was busy, left voicemail." 215-805-7634 / dave@stonegoff.com.
+4. **Atlantic Westchester, Inc.** — contacted, next_touch 2026-08-28 = **10d overdue**. Note 8/28: "Bud isn't there with them anymore, left info used student opener." DM change: do NOT ask for Bud Hammer; redirect to Thomas J. McCarthy, VP Business Operations. (914) 666-2268 / info@atlanticwestchester.com.
+5. **The Agency Rutherford** — contacted, intent 39, next_touch 2026-08-30 = **8d overdue**. Email path available: justinassociates@theagencyre.com. Phone: (201) 939-7500.
+6. **O'Neill Logistics** — contacted, fit 48, next_touch 2026-08-31 = **7d overdue**. Note 8/28: "No direct number." Email only: sreilly@oneilllogistics.com.
+7. **MidCap Advisors, LLC** — contacted, fit 48, next_touch 2026-08-31 = **7d overdue**. Note 8/28: "Dialed, busy, call later." Douglas Hendrickson, 212-722-6547 / douglas.hendrickson@midcapadvisors.com.
+8. **CSG Partners, LLC** — contacted, fit 48, next_touch 2026-09-01 = **6d overdue**. Live pickup 8/28 confirms number works. Paul Fallon (COO), (646) 867-2783 / pfallon@csgpartners.com.
+9. **Levitt-Fuirst Associates, Ltd.** — contacted, fit 48, next_touch 2026-09-01 = **6d overdue**. Note 8/28: "Dialed, left Pat (Ken's assistant) voicemail." Phone: 914-457-4200.
+10. **Thalle Industries, Inc.** — contacted, fit 48, next_touch 2026-09-01 = **6d overdue**. Note 8/28: "Dialed twice, call back later today." (845) 896-5156.
+
+Also overdue outside top 10: Clarion Capital Partners (5d), Tompkins Excavating Corp (5d), Murphy Brothers Contracting (5d), Thompson & Bender (4d), Garnett Station Partners (4d), A Neumann & Associates (4d).
+
+**Stale deals** — thresholds applied: Meeting >7d = stale; Contacted >7d = stale. Sourced backlog not tracked (awaiting first touch by design).
+
+- **Meeting (1 stale):** Brown Harris Stevens NJ - Hoboken — **12d stale** (moved to meeting 2026-08-26). Pain named 2026-08-20: "Good convo... Wants lead gen because that's something they struggle with." No proposal delivered — **18d elapsed since warm conversation**. Richard Woodhold, 551-655-4130.
+- **Meeting (1, post-meeting silence):** EFK Group — 4d past next_touch. Meeting happened 2026-09-02 per 09-01 stage-change; no outcome note in deals.json as of this sweep.
+- **Contacted (no-next_touch cohort, top stale by urgency):**
+  - Ed Ryan Real Estate Group — intent 45 HOT, **19d stale** (last touch 2026-08-19). Paige Ryan (LIBOR 2027 Secretary/Treasurer-elect), 631-647-4100 / 631-745-7018. No email on file. Apex draft queued 2026-09-01 to LinkedIn — no log of acceptance/response.
+  - All Island Property Options — intent 32 HOT, **19d stale** (last touch 2026-08-19). DM email verified: jason@rentaloptionsmgmt.com. Cruise draft queued 2026-09-01. Phone: 631-565-7899.
+  - Blue Island Homes — warm, **19d stale** (last touch 2026-08-19). (646) 678-2875.
+  - Mission Realty — warm, **19d stale** (last touch 2026-08-19). info@myrealestatemission.com / 201-359-5843.
+  - Platinum Forbes Global Properties + ~155 more from 2026-06-30 contact wave — **69d stale**, no next_touch set. Structural gap unchanged — follow-up discipline is the lever.
+
+**Signal changes (0 new prospect-side signals since 2026-09-06 sweep):**
+
+No deals in the contacted/meeting/proposal pool show updates dated 2026-09-06 or 2026-09-07. Last log entries are 2026-09-03 (EFK meeting outcome note) and 2026-09-01 (batch contacts + bosch routing). No new objections, budget cycles named, decision-maker changes, or explicit "not now."
+
+Carried-forward unactioned signals from prior sweeps:
+1. **Albert Palancia Insurance Agency, Inc.** (note 2026-09-01) — fragment: "Spoke to Benjamin, not interested." Close-lost candidate. Pending stage update to lost.
+2. **ATL Partners** (note 2026-09-01) — fragment: "email her ldibartolomeo@atlpartners.com, she on pto; will be in the office after labor day." Lauren DiBartolomeo (COO) back **2026-09-08 (tomorrow, Tuesday)**. Email window opens first thing tomorrow morning.
+3. **Atlantic Westchester, Inc.** — fragment: "Bud isn't there with them anymore." Do NOT ask for Bud Hammer on re-dial. Redirect to Thomas J. McCarthy, VP Business Operations.
+4. **Tompkins Excavating Corp.** (note 2026-08-28) — fragment: "jessica@tompkinsexacavating.com, send email AI implementation." No log confirming email sent.
+5. **Aliano Real Estate** (note 2026-08-27) — fragment: "naliano1@yahoo.com to newsletter." No log confirming newsletter enrollment sent.

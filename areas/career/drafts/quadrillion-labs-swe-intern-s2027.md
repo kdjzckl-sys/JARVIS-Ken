@@ -11,7 +11,7 @@ apply_url: https://jobs.ashbyhq.com/quadrillion-labs/a4acc44c-31ce-41a0-ab44-250
 cv_variant: "AI FOUNDER"
 cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - AI FOUNDER.pdf"
 source_role_file: areas/career/roles/quadrillion-labs-swe-intern-s2027.md
-generated: 2026-09-06
+generated: 2026-09-07
 review: pending
 reviewed_on: ""
 submitted: ""

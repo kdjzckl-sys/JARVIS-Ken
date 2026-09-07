@@ -6,12 +6,12 @@ role_status: open
 eligible: yes
 score: 77
 closes: 2026-09-18
-days_left: 12
+days_left: 11
 apply_url: http://db.recsolu.com/app/collect/event/C_38jqs1kGUKpJT73k1TlA
 cv_variant: "FINANCE"
 cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - FINANCE.pdf"
 source_role_file: areas/career/roles/deutsche-bank-virtual-insight-series.md
-generated: 2026-09-06
+generated: 2026-09-07
 review: pending
 reviewed_on: ""
 submitted: ""
