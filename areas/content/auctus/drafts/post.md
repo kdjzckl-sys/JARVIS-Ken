@@ -1,11 +1,11 @@
-$18,300 in telecom and utility overcharges got signed off on, invoice by invoice, for five months, because a promotional rate expired mid-contract and each bill still looked close enough to last month's to approve without a second look.
+$31,600 in freight loss and damage went unclaimed over six months because the carrier's claim window closes 30 days after delivery, and nobody was checking that calendar against the receiving report.
 
-They thought they had a rising operating-cost problem. They had a rate-verification problem.
+They thought they had a receiving-accuracy problem. They had a claim-deadline problem.
 
-A telecom or utility invoice rarely just says "we raised your rate." The promo period ends, the plan reverts to standard pricing, a line item gets re-coded, or a second line gets billed on an account that was supposed to be cancelled, and the total creeps up in increments small enough that no single invoice trips a flag. Someone approves that total eight times running before anyone catches it, which is what makes it embarrassing and not just expensive. It only surfaces as a real number at the annual budget review, by which point six or eight invoices have already cleared at the wrong rate.
+A shortage or damage gets noted on the bill of lading the moment the truck leaves, right at the dock, by whoever signs for the delivery. That's the only time it's cheap to catch. But the claim itself doesn't get filed then. It gets filed whenever AP or logistics gets around to reconciling receiving exceptions against freight invoices, which for most teams is a monthly or quarterly pass. The same shortage code shows up on the receiving report eleven times before anyone cross-references it against the carrier's 30-day window, and by the time it does, the window closed weeks ago and the claim is dead on arrival regardless of merit.
 
-We built a rate-verification agent that checks every incoming invoice's line-item rate against the last contracted or last-verified rate the moment the invoice lands, before it's approved for payment, instead of waiting on a year-end spend review to catch the drift.
+We built a freight-claim agent that reads every receiving exception the day it's logged, checks it against the specific carrier's filing deadline, and opens the claim before that window closes, instead of surfacing the damage during the next logistics review.
 
-Four months in: overbilled charges dropped from $18,300 to $650, and that $650 is one documented tariff increase the utility filed and applied correctly, not a miss the agent let through.
+Five months in: unclaimed freight losses dropped from $31,600 to $2,100, and that $2,100 is one claim currently under active dispute with the carrier, not a miss the agent let through.
 
-Reply "RATE" and I'll send the spec: the rate-table match logic, the variance-flag threshold, and the pre-payment hold trigger.
+Reply "CLAIM" and I'll send the spec: the shortage-code trigger, the carrier deadline table, and the auto-filed claim template.
