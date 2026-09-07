@@ -319,3 +319,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-09-07T13:49:13] [P1] chairman escalation — auctus: 25 NJ title+settlement leads (BMW 09-01, routed dyno 09-02): cruise+apex sequences staged and awaiting approval — activate the title vertical  Brief: JARVIS/wiki/raw/agents/chairman/2026-09-03-executive-brief.md
 [2026-09-07 13:50] vision SKIPPED — daily budget $30 hit (today: $36.7067978)
 [2026-09-07 13:50] chairman ran — JARVIS/wiki/raw/agents/chairman/2026-09-07-executive-brief.md (turns=22, cost=$1.3291)
+[2026-09-07 14:00] bmw ran — JARVIS/wiki/raw/agents/bmw/2026-09-07-njny-real-estate.md (turns=5, cost=$22.0847)
