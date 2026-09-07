@@ -333,3 +333,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-09-07 14:50] extro SKIPPED — daily budget $30 hit (today: $48.8341931)
 - [2026-09-07 14:44] clipping ingested (auto): **A Verifier-Guided Explainable Reasoning Framework with Gold-Anchored QLoRA, Task-Aware Mixture-of-Experts, and Group-Relative RLVR**
 [2026-09-07 14:55] pirate SKIPPED — daily budget $30 hit (today: $51.1634897)
+- [2026-09-07 14:53] clipping ingested (auto): **TIER: Threat Implicitness Benchmark for Evaluating LLM Safety Behaviors**

@@ -2,7 +2,7 @@
 source_id: 2026-09-07-tier-threat-implicitness-benchmark-for-evaluating-llm-safety
 clipping_path: C:\Users\lionelke\Downloads\JARVIS\JARVIS\wiki\raw\web\2026-09-07-tier-threat-implicitness-benchmark-for-evaluating-llm-safety.md
 queued: 2026-09-07 14:53:39
-status: pending
+status: ingested
 ---
 
 # Brief: TIER – Threat Implicitness Benchmark for LLM Safety
