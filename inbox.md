@@ -310,3 +310,5 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-09-06 22:40] pirate SKIPPED — daily budget $30 hit (today: $63.08120865)
 [2026-09-06 22:45] learned SKIPPED — daily budget $30 hit (today: $64.75506165)
 - [2026-09-06 22:50] feed-puller dropped 2 new clipping(s) into the triage queue
+
+- [reels] Alt. Ego re-render COMPLETE: all 41 reels current, covers exported. Nothing is blocking a post. (2026-09-07)

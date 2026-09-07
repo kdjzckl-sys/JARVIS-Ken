@@ -2287,5 +2287,810 @@
 "code": "QU1271",
 "hits": [],
 "n_rows": 6
+},
+"City of Rahway": {
+"code": "RA0816",
+"hits": [],
+"n_rows": 8
+},
+"Borough of Ramsey": {
+"code": "RA2820",
+"hits": [],
+"n_rows": 10
+},
+"Township of Raritan": {
+"code": "RA0805",
+"hits": [],
+"n_rows": 3
+},
+"Borough of Raritan": {
+"code": "RA0205",
+"hits": [],
+"n_rows": 0
+},
+"Township of Readington": {
+"code": "RE0849",
+"hits": [],
+"n_rows": 1
+},
+"Borough of Red Bank": {
+"code": "RE2655",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Ridgefield": {
+"code": "RI0243",
+"hits": [],
+"n_rows": 0
+},
+"Village of Ridgefield Park": {
+"code": "RI0926",
+"hits": [],
+"n_rows": 0
+},
+"Village of Ridgewood": {
+"code": "RI1200",
+"hits": [
+{
+"ord": "Ord. No. 4097",
+"adopted": "2026-06-10",
+"subject": "Fees Amendment Ch 145"
+},
+{
+"ord": "Ord. No. 4098",
+"adopted": "2026-06-10",
+"subject": "Fees Amendment Ch 145"
+},
+{
+"ord": "Ord. No. 4102",
+"adopted": "2026-07-15",
+"subject": "Fees Amendment Ch 145"
+},
+{
+"ord": "Ord. No. 4103",
+"adopted": "2026-07-15",
+"subject": "Fees Amendment Ch 145"
+},
+{
+"ord": "Ord. No. 4108",
+"adopted": "2026-08-12",
+"subject": "Power Tools, Manual Tools, Motorized Construction Equipment, Landscaping and Yard Maintenance Equipment Amendment Ch 222"
+}
+],
+"n_rows": 12
+},
+"Borough of Ringwood": {
+"code": "RI4114",
+"hits": [],
+"n_rows": 0
+},
+"Borough of River Edge": {
+"code": "RI1557",
+"hits": [],
+"n_rows": 0
+},
+"Township of River Vale": {
+"code": "RI0164",
+"hits": [],
+"n_rows": 18
+},
+"Borough of Riverdale": {
+"code": "RI0995",
+"hits": [],
+"n_rows": 2
+},
+"Township of Riverside": {
+"code": "RI1446",
+"hits": [],
+"n_rows": 41
+},
+"Riverside Sewerage Authority": {
+"code": "RI1638",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Riverton": {
+"code": "RI0487",
+"hits": [],
+"n_rows": 22
+},
+"Township of Robbinsville": {
+"code": "WA0755",
+"hits": [],
+"n_rows": 1
+},
+"Township of Rochelle Park": {
+"code": "RO0961",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Rockaway": {
+"code": "RO1087",
+"hits": [],
+"n_rows": 0
+},
+"Township of Rockaway": {
+"code": "RO0312",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Rockleigh": {
+"code": "RO0434",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Rocky Hill": {
+"code": "RO1951",
+"hits": [],
+"n_rows": 1
+},
+"Borough of Roosevelt": {
+"code": "RO4034",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Roseland": {
+"code": "RO4067",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Roselle": {
+"code": "RO0497",
+"hits": [],
+"n_rows": 2
+},
+"Borough of Roselle Park": {
+"code": "RO0437",
+"hits": [
+{
+"ord": "Ord. No. 2857",
+"adopted": "2026-05-07",
+"subject": "Building and Construction Amendment Ch 16"
+},
+{
+"ord": "Ord. No. 2863",
+"adopted": "2026-08-20",
+"subject": "Administration: Fees for Municipal Services Amendment; Land Use Amendment Ch 2 Art VII , Ch 40"
+}
+],
+"n_rows": 27
+},
+"Township of Roxbury": {
+"code": "RO4096",
+"hits": [],
+"n_rows": 7
+},
+"Borough of Rumson": {
+"code": "RU4115",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Runnemede": {
+"code": "RU0329",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Rutherford": {
+"code": "RU0183",
+"hits": [],
+"n_rows": 10
+},
+"Township of Saddle Brook": {
+"code": "SA0582",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Saddle River": {
+"code": "SA0707",
+"hits": [
+{
+"ord": "Ord. No. 26-1117",
+"adopted": "2026-04-20",
+"subject": "Development Fees Amendment Ch 99"
+},
+{
+"ord": "Ord. No. 26-1121",
+"adopted": "2026-06-15",
+"subject": "Fire Prevention: Local Registration Fees Amendment Ch 113 Art III"
+}
+],
+"n_rows": 16
+},
+"City of Salem": {
+"code": "SA1410",
+"hits": [],
+"n_rows": 10
+},
+"Township of Sandyston": {
+"code": "SA1004",
+"hits": [],
+"n_rows": 0
+},
+"Township of Scotch Plains": {
+"code": "SC0174",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Sea Bright": {
+"code": "SE1643",
+"hits": [],
+"n_rows": 4
+},
+"Borough of Sea Girt": {
+"code": "SE0257",
+"hits": [],
+"n_rows": 17
+},
+"City of Sea Isle": {
+"code": "SE4116",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Seaside Heights": {
+"code": "SE1678",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Seaside Park": {
+"code": "SE0265",
+"hits": [
+{
+"ord": "Ord. No. 2026-20",
+"adopted": "2026-05-07",
+"subject": "Beaches: Acquisition and Operation; Permits Amendment Ch 135 Art I"
+}
+],
+"n_rows": 32
+},
+"Town of Secaucus": {
+"code": "SE0474",
+"hits": [],
+"n_rows": 2
+},
+"Township of Shamong": {
+"code": "SH2016",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Ship Bottom": {
+"code": "SH4188",
+"hits": [
+{
+"ord": "Ord. No. 2026-06",
+"adopted": "2026-05-26",
+"subject": "Establishing Affordable Housing Development Fees for Residential and Nonresidential Development and Creating an Affordable Housing"
+},
+{
+"ord": "Ord. No. 2026-08",
+"adopted": "2026-05-26",
+"subject": "Incorporating the Uniform Housing Affordability Controls of the State of New Jersey"
+}
+],
+"n_rows": 16
+},
+"Borough of Shrewsbury": {
+"code": "SH0387",
+"hits": [],
+"n_rows": 14
+},
+"Borough of Somerdale": {
+"code": "SO0443",
+"hits": [],
+"n_rows": 0
+},
+"City of Somers Point": {
+"code": "SO0221",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Somerville": {
+"code": "SO0564",
+"hits": [],
+"n_rows": 3
+},
+"City of South Amboy": {
+"code": "SO0670",
+"hits": [
+{
+"ord": "Ord. No. 10-2026",
+"adopted": "2026-06-17",
+"subject": "Lead-Based Paint Inspections"
+}
+],
+"n_rows": 84
+},
+"Borough of South Bound Brook": {
+"code": "SO4087",
+"hits": [],
+"n_rows": 0
+},
+"Township of South Hackensack": {
+"code": "SO0510",
+"hits": [],
+"n_rows": 0
+},
+"Township of South Harrison": {
+"code": "SO1812",
+"hits": [],
+"n_rows": 0
+},
+"Borough of South Plainfield": {
+"code": "SO0812",
+"hits": [],
+"n_rows": 0
+},
+"Borough of South River": {
+"code": "SO0444",
+"hits": [],
+"n_rows": 2
+},
+"Borough of South Toms River": {
+"code": "SO4049",
+"hits": [],
+"n_rows": 3
+},
+"Township of Southampton": {
+"code": "SO3594",
+"hits": [],
+"n_rows": 0
+},
+"Township of Sparta": {
+"code": "SP2716",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Spotswood": {
+"code": "SP1936",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Spring Lake": {
+"code": "SP0178",
+"hits": [],
+"n_rows": 1
+},
+"Borough of Spring Lake Heights": {
+"code": "SP0147",
+"hits": [],
+"n_rows": 0
+},
+"Township of Springfield": {
+"code": "SP1128",
+"hits": [],
+"n_rows": 0
+},
+"Township of Stafford": {
+"code": "ST0825",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Stanhope": {
+"code": "ST0538",
+"hits": [],
+"n_rows": 0
+},
+"Township of Stillwater": {
+"code": "ST0862",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Stone Harbor": {
+"code": "ST2163",
+"hits": [],
+"n_rows": 0
+},
+"City of Summit": {
+"code": "SU4097",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Surf City": {
+"code": "SU4035",
+"hits": [],
+"n_rows": 4
+},
+"Borough of Sussex": {
+"code": "SU4068",
+"hits": [],
+"n_rows": 2
+},
+"Borough of Swedesboro": {
+"code": "SW0669",
+"hits": [],
+"n_rows": 0
+},
+"Township of Tabernacle": {
+"code": "TA4117",
+"hits": [],
+"n_rows": 0
+},
+"Township of Teaneck": {
+"code": "TE0774",
+"hits": [
+{
+"ord": "Ord. No. 20-2026",
+"adopted": "2026-04-14",
+"subject": "Reducing the Fees Charged for Lead-Based Paint Inspections"
+}
+],
+"n_rows": 28
+},
+"Borough of Tenafly": {
+"code": "TE0169",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Teterboro": {
+"code": "TE1761",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Tinton Falls": {
+"code": "TI0772",
+"hits": [],
+"n_rows": 0
+},
+"Township of Toms River": {
+"code": "DO0275",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Totowa": {
+"code": "TO0453",
+"hits": [],
+"n_rows": 0
+},
+"City of Trenton": {
+"code": "TR0722",
+"hits": [],
+"n_rows": 2
+},
+"Borough of Tuckerton": {
+"code": "TU0477",
+"hits": [],
+"n_rows": 0
+},
+"Township of Union": {
+"code": "UN1023",
+"hits": [
+{
+"ord": "Ord. No. 5917",
+"adopted": "2026-07-28",
+"subject": "Construction Codes, Uniform Amendment Ch 270"
+}
+],
+"n_rows": 5
+},
+"Borough of Union Beach": {
+"code": "UN4050",
+"hits": [],
+"n_rows": 0
+},
+"Union City": {
+"code": "UN2203",
+"hits": [],
+"n_rows": 0
+},
+"Township of Upper": {
+"code": "UP4118",
+"hits": [],
+"n_rows": 2
+},
+"Township of Upper Deerfield": {
+"code": "UP0623",
+"hits": [],
+"n_rows": 0
+},
+"Township of Upper Freehold": {
+"code": "UP0585",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Upper Saddle River": {
+"code": "UP0941",
+"hits": [],
+"n_rows": 0
+},
+"Ventnor City": {
+"code": "VE0654",
+"hits": [
+{
+"ord": "Ord. No. 2026-10",
+"adopted": "2026-05-28",
+"subject": "Sewers: Connections; Fees; Violations and Penalties Amendment Ch 186 Art I"
+}
+],
+"n_rows": 11
+},
+"Township of Vernon": {
+"code": "VE0479",
+"hits": [
+{
+"ord": "Ord. No. 26-10",
+"adopted": "2026-05-28",
+"subject": "Business Insurance Registration Amendment; Fire Prevention: Enforcement of Fire Prevention Code of the Code of the Township of Ver"
+},
+{
+"ord": "Ord. No. 26-16",
+"adopted": "2026-07-13",
+"subject": "Fees and Escrows: Fees and Escrows Enumerated Amendment Ch 250 Art II"
+}
+],
+"n_rows": 10
+},
+"Township of Verona": {
+"code": "VE0815",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Victory Gardens": {
+"code": "VI4119",
+"hits": [],
+"n_rows": 0
+},
+"City of Vineland": {
+"code": "VI0225",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Waldwick": {
+"code": "WA0296",
+"hits": [],
+"n_rows": 0
+},
+"Township of Wall": {
+"code": "WA1959",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Wallington": {
+"code": "WA1327",
+"hits": [
+{
+"ord": "Ord. No. 2026-012",
+"adopted": "2026-05-21",
+"subject": "Short-Term Rentals Amendment Ch 281"
+}
+],
+"n_rows": 16
+},
+"Borough of Wanaque": {
+"code": "WA0388",
+"hits": [],
+"n_rows": 2
+},
+"Township of Wantage": {
+"code": "WA4089",
+"hits": [],
+"n_rows": 0
+},
+"Township of Warren": {
+"code": "WA4051",
+"hits": [],
+"n_rows": 11
+},
+"Township of Washington": {
+"code": "WA0680",
+"hits": [],
+"n_rows": 13
+},
+"Borough of Washington": {
+"code": "WA0483",
+"hits": [],
+"n_rows": 10
+},
+"Borough of Watchung": {
+"code": "WA0392",
+"hits": [],
+"n_rows": 0
+},
+"Township of Waterford": {
+"code": "WA0490",
+"hits": [],
+"n_rows": 34
+},
+"Township of Wayne": {
+"code": "WA0473",
+"hits": [],
+"n_rows": 11
+},
+"Township of Weehawken": {
+"code": "WE4065",
+"hits": [],
+"n_rows": 9
+},
+"Borough of Wenonah": {
+"code": "WE0212",
+"hits": [],
+"n_rows": 0
+},
+"Township of West Amwell": {
+"code": "WE0827",
+"hits": [],
+"n_rows": 7
+},
+"Township of West Caldwell": {
+"code": "WE0897",
+"hits": [],
+"n_rows": 0
+},
+"Borough of West Cape May": {
+"code": "WE4103",
+"hits": [],
+"n_rows": 0
+},
+"Township of West Deptford": {
+"code": "WE0745",
+"hits": [],
+"n_rows": 0
+},
+"Borough of West Long Branch": {
+"code": "WE4027",
+"hits": [],
+"n_rows": 13
+},
+"Township of West Milford": {
+"code": "WE2651",
+"hits": [],
+"n_rows": 22
+},
+"Town of West New York": {
+"code": "WE0486",
+"hits": [],
+"n_rows": 0
+},
+"Township of West Orange": {
+"code": "WE2734",
+"hits": [],
+"n_rows": 9
+},
+"Borough of West Wildwood": {
+"code": "WE4275",
+"hits": [],
+"n_rows": 14
+},
+"Township of West Windsor": {
+"code": "WE1666",
+"hits": [],
+"n_rows": 0
+},
+"Township of Westampton": {
+"code": "WE0355",
+"hits": [],
+"n_rows": 0
+},
+"Town of Westfield": {
+"code": "WE3973",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Westville": {
+"code": "WE0471",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Westwood": {
+"code": "WE0157",
+"hits": [],
+"n_rows": 0
+},
+"Township of Weymouth": {
+"code": "WE1472",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Wharton": {
+"code": "WH2739",
+"hits": [
+{
+"ord": "Ord. No. O-08-26",
+"adopted": "2026-05-11",
+"subject": "Construction Codes, Uniform Amendment Ch 110"
+}
+],
+"n_rows": 20
+},
+"Township of White": {
+"code": "WH0556",
+"hits": [],
+"n_rows": 0
+},
+"City of Wildwood": {
+"code": "WI2993",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Wildwood Crest": {
+"code": "WI0226",
+"hits": [
+{
+"ord": "Ord. No. 1493",
+"adopted": "2026-07-01",
+"subject": "Construction: Uniform Construction Code Amendment Ch 22 Art I"
+}
+],
+"n_rows": 8
+},
+"Township of Willingboro": {
+"code": "WI3070",
+"hits": [
+{
+"ord": "Ord. No. 2026-12",
+"adopted": "2026-04-07",
+"subject": "Fees Amendment Ch 150"
+},
+{
+"ord": "Ord. No. 2026-19",
+"adopted": "2026-07-07",
+"subject": "Property Maintenance: Property Maintenance Standards Amendment Ch 272 Art II"
+}
+],
+"n_rows": 19
+},
+"Township of Winslow": {
+"code": "WI0339",
+"hits": [],
+"n_rows": 5
+},
+"Borough of Wood-Ridge": {
+"code": "WO1036",
+"hits": [],
+"n_rows": 3
+},
+"Borough of Woodbine": {
+"code": "WO4121",
+"hits": [],
+"n_rows": 8
+},
+"Township of Woodbridge": {
+"code": "WO0861",
+"hits": [],
+"n_rows": 2
+},
+"Borough of Woodbury Heights": {
+"code": "WO0450",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Woodcliff Lake": {
+"code": "WO0158",
+"hits": [
+{
+"ord": "Ord. No. 26-12",
+"adopted": "2026-06-15",
+"subject": "Property Maintenance Amendment Ch 265"
+}
+],
+"n_rows": 15
+},
+"Borough of Woodland Park": {
+"code": "WO4046",
+"hits": [],
+"n_rows": 5
+},
+"Borough of Woodlynne": {
+"code": "WO0631",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Woodstown": {
+"code": "WO0363",
+"hits": [],
+"n_rows": 8
+},
+"Township of Woolwich": {
+"code": "WO1602",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Wrightstown": {
+"code": "WR1798",
+"hits": [],
+"n_rows": 6
+},
+"Township of Wyckoff": {
+"code": "WY0919",
+"hits": [],
+"n_rows": 0
 }
 }
