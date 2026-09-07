@@ -54,7 +54,7 @@ _(write here - this section is yours and survives every regeneration)_
 ## Packet
 
 **Employer:** Deutsche Bank AG · **Role:** Virtual Insight Series, Corporate Bank ·
-**Nearest registration deadline 2026-09-08, 8PM EST — 2 DAYS** ·
+**Nearest registration deadline 2026-09-08, 8PM EST — 1 DAY** ·
 **Time to submit: ~2 minutes per session, ~6 minutes for all three.**
 
 **Register at** (each session is a separate link, all retrieved from DB's own feed):
@@ -64,7 +64,7 @@ _(write here - this section is yours and survives every regeneration)_
 | Institutional Cash Management | http://db.recsolu.com/app/collect/event/C_38jqs1kGUKpJT73k1TlA |
 | Strategic Corporate Lending | http://db.recsolu.com/app/collect/event/_yN1gDt6eyK7WoY7H7Su3g |
 | Corporate Cash Management | http://db.recsolu.com/app/collect/event/AQWdujo2yvzx3ZU4Z8S3DA |
-| Early Careers Info Session (2026-09-08) | http://db.recsolu.com/app/collect/event/YFj83aiwLRHC8pVbk88Ynw |
+| ⏰ Early Careers Info Session — **registration closes TONIGHT, 2026-09-07 11:59pm EST**; now tracked in its own file `deutsche-bank-early-careers-info-session.md` | http://db.recsolu.com/app/collect/event/YFj83aiwLRHC8pVbk88Ynw |
 
 **CV to attach if asked: `Lionel, Kenneth Resume - FINANCE.pdf`** from
 `C:\Users\lionelke\Downloads\resume-2026-08\`.

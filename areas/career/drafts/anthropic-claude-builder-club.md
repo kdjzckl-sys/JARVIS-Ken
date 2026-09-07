@@ -54,7 +54,7 @@ _(write here - this section is yours and survives every regeneration)_
 ## Packet
 
 **Employer:** Anthropic PBC · **Role:** Claude Campus Ambassador, undergraduate track ·
-**Closes 2026-09-12, 11:59pm PT — 6 DAYS** · **Time to submit: ~25 minutes**, and the number is
+**Closes 2026-09-12, 11:59pm PT — 5 DAYS** · **Time to submit: ~25 minutes**, and the number is
 honest: the form is 30+ fields, but four of the five long answers are written below and the rest
 are dropdowns.
 

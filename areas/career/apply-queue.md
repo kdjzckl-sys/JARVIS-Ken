@@ -166,7 +166,7 @@ schools DB does not visit on campus, and how a Seton Hall student should be in t
 ## 🟦 2 — Anthropic · Claude Campus Ambassador (Builder Club) · **closes 2026-09-12, 11:59pm PT — 5 DAYS**
 
 **Employer:** Anthropic PBC · **Role:** Claude Campus Ambassador, undergraduate track ·
-**Closes 2026-09-12, 11:59pm PT — 6 DAYS** · **Time to submit: ~25 minutes**, and the number is
+**Closes 2026-09-12, 11:59pm PT — 5 DAYS** · **Time to submit: ~25 minutes**, and the number is
 honest: the form is 30+ fields, but four of the five long answers are written below and the rest
 are dropdowns.
 
@@ -423,7 +423,7 @@ Partner Application"*).
 read in early September are read against a thinner pool than the ones read on the 17th.**
 
 **Employer:** Dorm Room Fund (backed by First Round Capital) · **Role:** Investment Partner ·
-**Closes 2026-09-17, 11:59PM ET — 11 DAYS** · **Time to submit: ~20 minutes.**
+**Closes 2026-09-17, 11:59PM ET — 10 DAYS** · **Time to submit: ~20 minutes.**
 
 **Apply at:** https://airtable.com/appqmPpADYnxsdX19/shrqSqeIWppZTobUN
 *(re-verified live 2026-08-31: HTTP 200, form title "2026-2027 DRF Investment Partner
@@ -617,7 +617,9 @@ application tells them.**
 > defect note at the top of the not-in-queue section.
 
 **Employer:** JPMorganChase · **Role:** Career.edYOU Academy ·
-**Closes 2026-09-18 (ESTIMATED — see the provenance box) — 11 DAYS** · **Time to submit: ~10 minutes.**
+**No deadline is stated on JPMorganChase's own page. 2026-09-18 is an ESTIMATE from a second-hand
+render of the registration form — read the provenance box before you trust it.** ·
+**Time to submit: ~10 minutes.**
 
 **Register at:** https://jpmc.recsolu.com/app/collect/event/HgFqy1_UgpzWpb1C54nl3g/registration
 
@@ -625,8 +627,11 @@ application tells them.**
 `C:\Users\lionelke\Downloads\resume-2026-08\`. **ATS: PASS.**
 
 > **⚠ The registration form could not be retrieved — Yello renders entirely client-side** (529
-> bytes, same wall as the Deutsche Bank sessions). The answer sheet below covers every field a
-> Yello event form asks. **Nothing here was submitted, filled or automated.**
+> bytes, same wall as the Deutsche Bank sessions). **So the field list below is not the form's
+> field list — it is every field `profile.yml` holds, which is a superset of what any event
+> registration has ever asked.** If the form asks something not on it, that is expected and it is
+> a question for you, not a defect in this sheet. **Nothing here was submitted, filled or
+> automated.**
 
 ### The answer sheet — from `profile.yml`, zero `ASK_KENNETH` fields
 
@@ -650,40 +655,57 @@ application tells them.**
 
 ### If there is a "why are you interested" or "areas of interest" box — paste
 
-> I'm a Mathematical Finance sophomore at Seton Hall. I cover healthcare on our student-managed
-> fund and wrote the thesis behind our position in Merck, and across six months as a deal-sourcing
-> intern I screened over 300 lower middle-market companies through CIMs and full financial
-> statements.
-> What I don't have is any picture of how those two things look inside a firm the size of yours —
-> which desk owns which decision, and what the recruiting process actually rewards. I'd rather
-> find that out this semester than guess at it when applications open.
+> JPMorganChase is the firm I've been aiming at since I chose the major, and I'd rather say that
+> plainly than dress it up as general curiosity about the industry.
+>
+> I'm a Mathematical Finance sophomore at Seton Hall, Class of 2029, 3.9. I cover healthcare on
+> our student-managed investment fund and wrote the thesis behind our Merck position, and across
+> six months as a deal-sourcing intern I screened over 300 lower middle-market companies through
+> CIMs and full financial statements.
+>
+> What I can't work out from the outside is how those two habits — forming a view, then having to
+> defend it — actually map to a seat at a firm that runs Markets and Asset & Wealth Management
+> and Investment Banking under one roof. Which of them owns which decision, what Markets looks
+> like day to day against AWM, and what your process rewards in a sophomore rather than merely
+> tolerates. A semester of sessions is a better way to learn that than inferring it from a job
+> description the week applications open.
 
-*(~95 words. Every claim traces to `bin/resume/content.py`.)*
+*(~155 words. Names the firm, names the specific businesses, and asks a question only this
+programme answers — the three things the prior draft did not do.)*
 
 ### If it asks which lines of business interest you
 
-**Markets / Sales & Trading first, then Investment Banking, then Asset & Wealth Management** —
-in that order, because that is the order of his stated compass and the programme explicitly
-covers *"internship opportunities in finance and technology."* **Do not pick technology to look
+**Markets / Sales & Trading first, then Asset & Wealth Management, then Investment Banking.**
+That order is the compass as actually written — *S&T at an investment bank, or S&T in asset
+management* — so AWM is the second seat, not IB. **Do not pick technology to look
 differentiated.** The technology track will read his founder profile and route him away from the
 markets seat he actually wants.
 
 ### The thing to do inside the programme, not on the form
 
-**The value here is not the registration — it is the tracked participation and the "connect
-virtually with the recruiting team" sessions.** JPMC's own page says participation is tracked and
-*"marked for early consideration."* **Attend live, ask one specific question per session, and get
-one recruiter's name out of it.** That name goes to extro. **A registration nobody attends is
+**The value here is not the registration — it is the tracked participation and the sessions that
+connect you to the recruiting team.** JPMorganChase's page states the programme is delivered as a
+syllabus of sequential sessions across the semester. **It does NOT promise early consideration,
+interview access, or any recruiting advantage — do not go in expecting one.** What it reliably
+buys is exposure and a named recruiter. **Attend live, ask one specific question per session, and
+get one recruiter's name out of it.** That name goes to extro. **A registration nobody attends is
 worth less than the ten minutes it cost.**
 
 ### What's missing — you must supply
 
-1. **Confirm the deadline on the registration page.** See the provenance box. **It is the one
-   field this packet cannot stand behind.**
+1. **Confirm the deadline on the registration page. JPMorganChase's own programme page states no
+   deadline at all.** The 2026-09-18 date is second-hand, from a render of the Yello form this box
+   could not reproduce. **It is the one field this packet cannot stand behind, and it is why this
+   item is labelled `estimated` rather than given a countdown.**
 2. **The semester decision, and it is real.** Sequential sessions with tracked participation
    through the fall, on top of a full courseload and — potentially — the Anthropic Builder Club,
-   which is a ten-month commitment closing in six days. **Registering is cheap. Being marked as an
-   incomplete participant at the firm you most want is not.**
+   which runs September 2026 – June 2027 and closes in five days. **Registering is cheap. Being
+   marked as an incomplete participant at the firm you most want is not.**
+3. **The three numbers that decide #2 are not published anywhere.** The page says the syllabus must
+   be *"completed in sequential order over the course of the semester"* and says **nothing about
+   how many sessions, how long each runs, or hours per week.** That is not a retrieval failure —
+   the information does not exist publicly. **Ask on the form or in session one, and decide after
+   you have the answer.**
 
 ---
 
@@ -715,9 +737,9 @@ three under founder material.
 
 ### The one-liner to lead with
 
-> Math Finance sophomore who screened 300+ private companies through full financial statements
-> professionally, and who writes the Python behind his own firm's data pipeline — pointed at
-> private credit marks.
+> **Class of 2029, BS Mathematical Finance, 3.9, based in Hoboken NJ.** I screened 300+ private
+> lower middle-market companies through full financial statements on a professional deal desk, and
+> I write Python against Postgres every week — pointed at private credit marks.
 
 ### Resume bullets — use as-is
 
@@ -735,13 +757,12 @@ three under founder material.
   comparable company analysis** on Li Auto Inc. in a four-person team; Buy-rated pitch grounded in
   valuation, sensitivity and an explicit risk/reward case.
 - **Founder, Auctus Systems & Ops** — architected and shipped the outbound system end to end on
-  Next.js, Node and **Postgres**; **the evidence gate that scores and filters every record, and
-  the intent layer that ranks the pipeline on observed signals, are both written in Python.**
-  970+ verified targets, 210+ into active outreach.
+  Next.js, Node and **Postgres**; built a deterministic evidence gate that scores and filters every
+  record before it can be used, and **wrote the intent-scoring layer in Python** — time-decayed,
+  inverse-prevalence-weighted signal scoring with a stored evidence trail per record. 970+
+  verified targets, 210+ into active outreach.
 - **Student Intern Worker, Seton Hall Accounts Payable** — processed **70–100 vendor invoices per
-  day** in Unimarket and Banner Finance and ran document control behind each payment. *(Included
-  on purpose: this posting is management reporting and DDQ/RFP support, and that is what care with
-  volume paperwork actually looks like.)*
+  day** through Accounts Payable, inbound and outbound, in Unimarket and Banner Finance.
 - **BS Mathematical Finance, Seton Hall University** (Stillman School of Business), **GPA
   3.9/4.0**, expected **May 2029.**
 
@@ -759,16 +780,36 @@ three under founder material.
 > our 200-share Merck position, and I built a three-statement model, DCF and comps set on Li Auto
 > for a four-person Point72 case study.
 >
-> On the technical line: I'd point at Python and Postgres rather than Power BI. I run an AI
-> implementation consultancy and I wrote its two load-bearing pieces myself in Python — a
-> deterministic gate that scores and filters every record before it can be used, and a layer that
-> ranks a pipeline on observed signals rather than assumed attributes. I have not used Power BI. I
-> would rather tell you that than have you find out.
+> On the technical line, straight: **I have not used Power BI or Tableau.** What I do use is
+> Python against Postgres. The scoring layer in my own pipeline is mine — it ranks records on
+> observed, dated signals with decay and inverse-prevalence weighting instead of static
+> firmographics, and it writes out the evidence trail behind every score. That is closer to
+> performance attribution than to a dashboard, which is the half of this seat I'd be useful in on
+> day one and the half I'd be learning.
 >
 > What I want from a summer here is a standard that isn't mine. Every number I've produced, I also
 > chose the assumptions for. Marking illiquid positions is where that stops being possible.
 
-*(~250 words. Every figure traces to `bin/resume/content.py`.)*
+*(~250 words.)*
+
+### ⚠ The gap in this application, and how to answer it when they raise it
+
+**The posting's first listed duty is *"Calculation, review and delivery of performance metrics and
+investment track records."* He has never done that.** Not IRR, not MOIC, not TWR, not gross-vs-net,
+not vintage-year track-record construction. **Every piece of evidence in this packet is
+underwriting evidence, and underwriting is a different job from measuring what the underwriting
+returned.** Do not paper over it — they will find out in fifteen seconds.
+
+**If asked "what do you know about performance measurement?" — say this:**
+
+> Honestly, less than I know about the underwriting side. I've built the view on a company —
+> screening 300-plus private borrowers through CIMs and full statements, and writing an equity
+> thesis I had to defend to a committee. What I have not done is construct or audit a track
+> record: IRR versus MOIC, gross versus net, how a vintage gets compared to a benchmark that
+> doesn't really match it. I know those are the questions and I know I can't answer them yet. The
+> closest thing I've built is a scoring layer that has to reproduce why it scored something the
+> way it did, months later, from stored evidence — which is the same discipline pointed at a
+> different problem.
 
 ### Short-answer bank
 
@@ -781,11 +822,17 @@ three under founder material.
 > customer concentration, it's whether the owner is the business. That's the muscle this uses.
 
 **Why Churchill?**
-> Because you sit inside Nuveen and TIAA, which means the capital behind you is patient and the
-> reporting standard is institutional — and that combination is why the analytics function is a
-> real function here rather than a spreadsheet someone maintains. Your own posting puts the
-> analytics seat next to investor requests, DDQs, RFPs and management reporting. That's not back
-> office; that's the place where the view has to be written down and defended.
+> Because of who you lend to. Churchill finances **U.S. middle market private equity firms and
+> their portfolio companies** — first lien, unitranche, second lien, mezzanine — and the companies
+> I spent six months reading are the same companies, one rung down. I screened lower middle-market
+> manufacturers, transportation and legacy industrials through their CIMs and P&Ls for a sourcing
+> desk. I already know what those financials look like, what the owner-operator concentration
+> problem looks like, and how little of the story is in the EBITDA line.
+>
+> The second reason is scale against structure: **$52 billion of committed capital run by roughly
+> 200 professionals across five offices.** That ratio is why analytics has to be a real function
+> here rather than a spreadsheet someone maintains on the side — and it is why the analytics seat
+> sits next to the Investor Solutions Group rather than behind it.
 
 **Walk me through how you'd analyse a private borrower.** ⚠ **YOURS — prepare it, don't improvise.**
 > Structure: capital structure and where the loan sits · leverage and coverage (net debt/EBITDA,
@@ -793,7 +840,9 @@ three under founder material.
 > · cash conversion, not just EBITDA · customer and supplier concentration · covenant package and
 > what actually trips first · sponsor behaviour and what happens in a downside. **You have the raw
 > reps from screening 300+ CIMs and P&Ls — build it on those, and say plainly where a method stops
-> applying rather than reaching.** `belfort` owns this drill if this converts.
+> applying rather than reaching.**
+
+*(Prep note, not for pasting: if this converts to an interview, this is the question to drill.)*
 
 **How comfortable are you with SQL and Python, honestly?**
 > Honestly: Python I use to build things that run without me, Postgres is where the data sits, and

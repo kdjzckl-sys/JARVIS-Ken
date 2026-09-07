@@ -6,6 +6,7 @@ Set `review:` and `submitted:` in the draft's frontmatter; those fields and your
 
 | Closes | Days | Employer - role | Elig. | Score | Resume | Review | Submitted | Draft |
 |---|---|---|---|---|---|---|---|---|
+| 2026-09-08 | 1 | Deutsche Bank AG (Deutsche Bank Americas) - Deutsche Bank Early Careers Recruitment Info Session | yes | 74 | FINANCE | pending | no | [deutsche-bank-early-careers-info-session](deutsche-bank-early-careers-info-session.md) |
 | 2026-09-12 | 5 | Anthropic PBC - Claude Campus Ambassador — undergraduate track (lead a Claud | yes | 85 | AI FOUNDER | pending | no | [anthropic-claude-builder-club](anthropic-claude-builder-club.md) |
 | 2026-09-17 | 10 | Dorm Room Fund (backed by First Round Capital) - Investment Partner | yes | 89 | AI FOUNDER | pending | no | [dorm-room-fund-investment-partner](dorm-room-fund-investment-partner.md) |
 | 2026-09-18 | 11 | JPMorganChase - Career.edYOU Academy | yes | 84 | FINANCE | pending | no | [jpmorganchase-career-edyou-academy](jpmorganchase-career-edyou-academy.md) |

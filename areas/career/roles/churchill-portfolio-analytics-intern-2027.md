@@ -19,8 +19,8 @@ lead_urls: []
 crm_link: ""
 packet: drafted
 cv_variant: "FINANCE"
-ats: "pass (2026-09-02, standing) — FINANCE hard checks green: text layer 5,059 chars, all four contact fields parse, section order intact. The FINANCE variant is also the only one carrying Python on its skills line, which this posting names explicitly."
-reviewed: ""
+ats: "pass (2026-09-07) — RE-RUN against the retrieved posting text, not a standing check. FINANCE hard checks green, exit 0: text layer 5,059 chars, name/email/phone/LinkedIn all parse, section order intact. Keyword coverage 13.3% of the top 30 terms — and that number is a REPORT, not an instruction: the misses are overwhelmingly Churchill/TIAA proper nouns and benefits boilerplate (tiaa, nuveen, churchill, total rewards, accessibility support, residing california). The three genuine misses are analytics, private equity and committed. NONE were added — he has not held an analytics seat, and stuffing the posting's own job title into a resume is fabrication under ROLE-SPEC. The cover letter addresses the analytics gap in words instead."
+reviewed: "2026-09-07"
 sourced: 2026-09-06
 applied: ""
 revisit: ""
@@ -287,3 +287,44 @@ returned.** Do not paper over it — they will find out in fifteen seconds.
   outreach (`:43`), 300+ screened / 100+ pre-LOI (`:71`,`:72`), *"carried self-sourced leads
   through to proposal"* (`:53`, with the named discovery calls at `:37`), 70-100 invoices/day
   (`:140`), Co-Vice President (`:206`), the 200-share Merck thesis (`:217`), Li Auto (`:272`).
+
+- 2026-09-07 — **reviewer: BLOCKED, then revised once and shipped. Two of its blocking findings
+  were FALSE POSITIVES, and the cause was hunter's brief, not the reviewer.**
+  > **The reviewer flagged as unsupported:** *"the evidence gate ... and the intent layer ... are
+  > both written in Python"* and *"carried self-sourced leads through discovery calls and
+  > proposals."*
+  >
+  > **Both are supported, and checkable on this box.** `bin/resume/content.py` "tech" block states
+  > verbatim: *"Built a deterministic evidence gate that scores and filters every lead before it
+  > can be contacted, plus an intent layer that ranks the pipeline on observed buying signals."*
+  > `bin/intent/score.py` is that layer, in Python, and its own docstring describes time decay,
+  > inverse-prevalence weighting and a stored evidence trail. And *"have carried self-sourced leads
+  > through to proposal"* is `content.py:53`, **inside the AUCTUS block** — the reviewer assumed it
+  > had been lifted from Primerica.
+  >
+  > **This is the second consecutive pass with a reviewer false positive of exactly this shape**
+  > (09-06: "routing"). Both times the cause is identical: **hunter hands the reviewer a
+  > hand-written fact list instead of the resume source, and the fact list is lossy.** The reviewer
+  > is doing its job correctly against the evidence it was given. **The fix is on hunter's side —
+  > the reviewer brief must include the actual `content.py` bullet blocks for the variant being
+  > attached, not a summary of them.** A reviewer finding remains evidence, not a verdict.
+  **The claim was still narrowed**, because "both load-bearing pieces" was a characterisation
+  rather than a fact: the packet now claims the intent-scoring layer in Python specifically, which
+  is the part with a file behind it.
+  **The reviewer's other findings were correct and are all applied:**
+  - **The packet never once said "Class of 2029" — the criterion he MEETS — while leading twice
+    with "sophomore", the criterion he fails.** The posting reads *"rising Junior or rising Senior
+    (Class of 2028 or 2029)"*. **The cheapest fix in the document and it was unmade.** Now leads
+    with it.
+  - **The posting's FIRST listed duty is performance metrics and investment track records, and the
+    packet addressed it zero times.** Every piece of evidence offered was underwriting evidence
+    repurposed. **Added an explicit gap section** that concedes he has never built or audited a
+    track record — IRR, MOIC, TWR, gross-vs-net, vintage — rather than papering over it.
+  - **"Why Churchill?" contained no Churchill-specific fact** and quoted the JD back at them.
+    Rewritten around figures from the posting's own overview: middle-market PE sponsors and their
+    portfolio companies (one rung above the companies he actually screened), $52bn committed
+    capital, ~200 professionals, five offices.
+  - Location (Hoboken NJ) was never stated; now in the lead line. The one-liner was written in
+    third person about himself; now first person. `belfort` and `bin/resume/content.py` were
+    leaking into paste-adjacent text; removed. The Accounts Payable bullet's arguing parenthetical
+    is gone — it conceded the bullet's own weakness.

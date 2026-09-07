@@ -20,7 +20,7 @@ crm_link: ""
 packet: drafted
 cv_variant: "FINANCE"
 ats: "pass (2026-09-02, standing) — FINANCE hard checks green: text layer 5,059 chars, name/email/phone/LinkedIn all parse, section order intact. No keyword run: this is an event registration, not a parsed requisition, and a coverage number here would be theatre."
-reviewed: ""
+reviewed: "2026-09-07"
 sourced: 2026-09-06
 applied: ""
 revisit: ""
@@ -137,15 +137,23 @@ render of the registration form — read the provenance box before you trust it.
 
 ### If there is a "why are you interested" or "areas of interest" box — paste
 
-> I'm a Mathematical Finance sophomore at Seton Hall. I cover healthcare on our student-managed
-> fund and wrote the thesis behind our position in Merck, and across six months as a deal-sourcing
-> intern I screened over 300 lower middle-market companies through CIMs and full financial
-> statements.
-> What I don't have is any picture of how those two things look inside a firm the size of yours —
-> which desk owns which decision, and what the recruiting process actually rewards. I'd rather
-> find that out this semester than guess at it when applications open.
+> JPMorganChase is the firm I've been aiming at since I chose the major, and I'd rather say that
+> plainly than dress it up as general curiosity about the industry.
+>
+> I'm a Mathematical Finance sophomore at Seton Hall, Class of 2029, 3.9. I cover healthcare on
+> our student-managed investment fund and wrote the thesis behind our Merck position, and across
+> six months as a deal-sourcing intern I screened over 300 lower middle-market companies through
+> CIMs and full financial statements.
+>
+> What I can't work out from the outside is how those two habits — forming a view, then having to
+> defend it — actually map to a seat at a firm that runs Markets and Asset & Wealth Management
+> and Investment Banking under one roof. Which of them owns which decision, what Markets looks
+> like day to day against AWM, and what your process rewards in a sophomore rather than merely
+> tolerates. A semester of sessions is a better way to learn that than inferring it from a job
+> description the week applications open.
 
-*(~95 words.)*
+*(~155 words. Names the firm, names the specific businesses, and asks a question only this
+programme answers — the three things the prior draft did not do.)*
 
 ### If it asks which lines of business interest you
 
@@ -167,12 +175,19 @@ worth less than the ten minutes it cost.**
 
 ### What's missing — you must supply
 
-1. **Confirm the deadline on the registration page.** See the provenance box. **It is the one
-   field this packet cannot stand behind.**
+1. **Confirm the deadline on the registration page. JPMorganChase's own programme page states no
+   deadline at all.** The 2026-09-18 date is second-hand, from a render of the Yello form this box
+   could not reproduce. **It is the one field this packet cannot stand behind, and it is why this
+   item is labelled `estimated` rather than given a countdown.**
 2. **The semester decision, and it is real.** Sequential sessions with tracked participation
    through the fall, on top of a full courseload and — potentially — the Anthropic Builder Club,
-   which runs September 2026 – June 2027 and closes in five days. **Registering is cheap. Being marked as an
-   incomplete participant at the firm you most want is not.**
+   which runs September 2026 – June 2027 and closes in five days. **Registering is cheap. Being
+   marked as an incomplete participant at the firm you most want is not.**
+3. **The three numbers that decide #2 are not published anywhere.** The page says the syllabus must
+   be *"completed in sequential order over the course of the semester"* and says **nothing about
+   how many sessions, how long each runs, or hours per week.** That is not a retrieval failure —
+   the information does not exist publicly. **Ask on the form or in session one, and decide after
+   you have the answer.**
 
 ## Log
 - 2026-09-06 — **Sourced. First-party page retrieved and read in full** (`jpmorganchase.com`,
@@ -203,3 +218,32 @@ worth less than the ten minutes it cost.**
   reads as both vaguer and more recent than the truth. Rewritten to *"across six months as a
   deal-sourcing intern"*, which is accurate and stronger. No other claim needed changing; this
   packet is deliberately short and makes only two factual claims about him.
+
+- 2026-09-07 — **reviewer: BLOCKED, then revised once and shipped.** Cold read from fresh context,
+  given only the programme text, the verified profile facts, the packet and the ATS result — no
+  score, no rationale. **Six findings, and the two that mattered were both fabrications about the
+  EMPLOYER rather than about Kenneth:**
+  1. **A quotation attributed to JPMorganChase that JPMorganChase did not write** — the packet
+     said the page states participation is *"marked for early consideration."* **Participation
+     being tracked is real; the early-consideration promise is not on the page.** A true statement
+     with a sharper invented one welded into the same sentence under the same attribution.
+     **REMOVED**, and replaced with an explicit statement that the programme promises no recruiting
+     advantage.
+  2. **The provenance box refuted itself in two sentences** — *"the registration form could not be
+     retrieved"* followed immediately by *"the answer sheet below covers every field a Yello event
+     form asks."* It cannot know what a form it never saw asks. **REWRITTEN** to say what the field
+     list actually is: a superset from `profile.yml`, not the form's schema.
+  Also fixed: a bold day-countdown on a date no first-party page states (now labelled `estimated`
+  with no countdown); the line-of-business order, which cited the compass as authority while
+  contradicting it (compass is *S&T at an investment bank, or S&T in asset management*, so **AWM is
+  second, not IB**); a stale "six days" on Anthropic; and *"every claim traces to content.py"*,
+  which was false while (1) and (2) stood.
+  **And the finding that produced the biggest rewrite: the essay never once named JPMorganChase**,
+  in an application to a programme whose stated criterion is *"interested in a career at
+  JPMorganChase."* The whole paragraph pasted into any bank unchanged. Rewritten to name the firm,
+  name its actual businesses, and ask the one question only this programme answers.
+  > **The pattern to carry: both fabrications here were about the employer and the process, not
+  > about Kenneth.** Every prior instance of this defect inflated *him*. This pass proves the same
+  > reflex — swapping a vaguer true thing for a sharper false one — also fires on the other side
+  > of the page, where the profile fact-check does not look. **The disclosure audit must cover
+  > claims about the employer too, not only claims about the candidate.**
