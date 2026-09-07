@@ -1,0 +1,241 @@
+---
+employer: Churchill Asset Management (Nuveen / TIAA)
+role: "Churchill Summer Internship: Portfolio Analytics"
+lane: s-and-t
+status: open
+term: Summer internship, New York
+class_years: "\"Preferred candidate will be a rising Junior or rising Senior (Class of 2028 or 2029) expected to graduate with a Bachelor's Degree in Finance, Computational Finance, Economics, Accounting or other quantitively focused curriculum\""
+eligible: yes
+location: New York, NY, USA
+opens: 2026-08-28
+closes: 2026-09-23
+date_confidence: stated
+score: 84
+score_note: "Eligibility 35/35 — 'Class of 2029' appears verbatim and 'rising Junior' is exactly what he is next summer; it is a PREFERENCE, not a gate, which is looser still. Edge fit 19/25 — 'Strong technical skills with SQL, Python, and/or Power BI' is a direct hit on BS Mathematical Finance plus the Python he added to content.py on 09-02, and private credit is adjacent to the M&A screening he already did. Career vector 15/20 — private credit at a Nuveen/TIAA affiliate is real buy-side reps but is not markets. Timing 10/10 (17 days, stated end date), logistics 10/10 (New York). Held one under NY Fed on vector."
+apply_url: https://tiaa.wd1.myworkdayjobs.com/Search/job/New-York-NY-USA/Churchill-Summer-Internship--Portfolio-Analytics_R260800505-1
+source_urls:
+  - https://tiaa.wd1.myworkdayjobs.com/wday/cxs/tiaa/Search/job/New-York-NY-USA/Churchill-Summer-Internship--Portfolio-Analytics_R260800505-1
+lead_urls: []
+crm_link: ""
+packet: drafted
+cv_variant: "FINANCE"
+ats: "pass (2026-09-02, standing) — FINANCE hard checks green: text layer 5,059 chars, all four contact fields parse, section order intact. The FINANCE variant is also the only one carrying Python on its skills line, which this posting names explicitly."
+reviewed: ""
+sourced: 2026-09-06
+applied: ""
+revisit: ""
+---
+
+# Churchill Asset Management — Summer Internship: Portfolio Analytics
+
+## Why this fits (or doesn't)
+
+**The eligibility line names his class year in writing and then softens it to a preference.**
+Verbatim from TIAA's own Workday tenant, retrieved 2026-09-06:
+
+> *"**Preferred** candidate will be a rising Junior or rising Senior (**Class of 2028 or 2029**)
+> expected to graduate with a Bachelor's Degree in **Finance, Computational Finance, Economics,
+> Accounting or other quantitively focused curriculum**"*
+>
+> *"**Strong technical skills with SQL, Python, and/or Power BI** or other data visualization
+> tools, with demonstrated ability to express complex ideas in a clear and concise manner"*
+>
+> *"Base Pay will be **$30.00 per hour**" · "**Anticipated Posting End Date: 2026-09-23**"*
+
+**Three things line up here that rarely line up at once.** "Class of 2029" stated, not inferred.
+**"Rising Junior" is exactly what he will be in Summer 2027** — the class-year math works in both
+directions, which is unusual. And *"Finance, Computational Finance… or other quantitively focused
+curriculum"* is **Mathematical Finance** without any of the interpretive stretching this board had
+to do on Houlihan Lokey.
+
+**The SQL/Python line is the second unusual thing.** It is the first posting on this board to name
+Python where he can point at it truthfully — `bin/loops/gates/boutique-filter.py` and
+`bin/intent/score.py` are the two systems his packets lead with, **and Python has been on the
+FINANCE resume since 2026-09-02.** Postgres is the honest answer to SQL. **This is not keyword
+stuffing; it is the one lane where the shipped-software half of his profile and the finance half
+point at the same requisition.**
+
+**The honest cap — career vector, 15/20.** Private credit portfolio analytics at a Nuveen/TIAA
+affiliate is genuine buy-side work and real reps on marks, DDQs and management reporting. **It is
+not markets.** It does not move the S&T compass the way the NY Fed or an Evercore SA does, and
+$30/hour is fair but not the number that should decide it.
+
+## Eligibility check
+
+**Eligible, and this is one of the cleanest reads on the board.**
+
+**Class-year math:** Summer 2027 is after his sophomore year — he is a **rising junior**, class of
+**2029**. The posting says *"rising Junior or rising Senior (Class of 2028 or 2029)."* **Both
+halves of the sentence contain him.** And it is *"Preferred,"* not required, so even the reading
+that goes against him is not a bar.
+
+**Dates, stated:** *"Anticipated Posting End Date: 2026-09-23."* Workday `endDate: 2026-09-23`,
+`startDate: 2026-08-28`, *"Posted 9 Days Ago"*, `canApply: true` at retrieval. **17 days.**
+
+## The six siblings — same close date, same employer, one form
+
+**All six were verified live on the same tenant. Same `2026-09-23` close, same $30.00/hour.**
+
+| Req | Role | Location |
+|---|---|---|
+| R260800506-1 | Responsible Investing | New York |
+| R260800498-1 | Fund Accounting | New York |
+| R260800508-1 | PE & Junior Capital | Charlotte |
+| R260800511 | Investor Solutions – Wealth | Chicago |
+| R260800510-2 | Fund Finance | Charlotte |
+| R260800509-1 | Tax | Charlotte |
+
+**Portfolio Analytics is the one to do first** — it is New York and it is the only one whose
+stated technical bar (SQL, Python, Power BI) he clears on the document he is attaching.
+**Responsible Investing (R260800506-1) is the sensible second**, same city, same form. **Do not
+file all seven.** Three applications to one firm in a week reads as spraying; that judgment has
+held on this board since Garda Mortgages on 09-03.
+
+> ### 🔪 THREE CHURCHILL REQS ARE **NOT HIS** — recorded so no future pass re-sources them
+> | Req | Exclusion, verbatim |
+> |---|---|
+> | Senior Lending / Underwriting (NY) | *"rising Senior (Class of 2028)"* only |
+> | Investment Infrastructure & Technology (NY) | *"rising Senior (Class of 2028)"* only |
+> | Investor Solutions – Institutional (NY) | *"Current junior undergraduate student"* |
+>
+> **Same employer, same week, same close date, three of ten excluded by one word.** This is the
+> class-year filter earning its place inside a single job family rather than across employers.
+
+## Referral path
+
+**None in CRM for Churchill, Nuveen or TIAA** (170 files re-grepped 2026-09-06). *Adjacent, not a
+path:* the CRM holds contacts at Silvercrest Asset Management, Belle Haven, Water Island and
+Westchester Capital — asset managers, none with a line into Churchill. **Not handed to extro.**
+
+## Packet
+
+**Employer:** Churchill Asset Management (Nuveen/TIAA) · **Role:** Churchill Summer Internship:
+Portfolio Analytics · **Closes 2026-09-23 — 17 DAYS** · **Time to submit: ~20 minutes**, most of
+it Workday account setup the first time.
+
+**Apply at:**
+https://tiaa.wd1.myworkdayjobs.com/Search/job/New-York-NY-USA/Churchill-Summer-Internship--Portfolio-Analytics_R260800505-1
+
+**CV to attach: `Lionel, Kenneth Resume - FINANCE.pdf`.** **ATS: PASS.**
+**Attach FINANCE and not AI FOUNDER even though the posting names Python** — FINANCE carries
+Python on its skills line *and* leads with Acquisition Network, the Hall Street Fund and the Li
+Auto model, which is what a portfolio-analytics screener is reading for. AI FOUNDER buries all
+three under founder material.
+
+> **⚠ TIAA's Workday needs an account. Hunter never creates one.** You create it, you attach the
+> PDF, you click submit.
+
+### The one-liner to lead with
+
+> Math Finance sophomore who screened 300+ private companies through full financial statements
+> professionally, and who writes the Python behind his own firm's data pipeline — pointed at
+> private credit marks.
+
+### Resume bullets — use as-is
+
+- **Investment Banking Intern — Deal Sourcing, Acquisition Network** — **screened 300+ lower
+  middle-market targets** across manufacturing, automotive, transportation and legacy industrials
+  through **CIMs, P&Ls and full financial statements**, assessing business quality, earnings
+  durability and customer concentration; **advanced 100+ to the pre-LOI stage.** *(This is private
+  credit's underlying skill: reading a private borrower's statements when there is no market
+  price.)*
+- **Co-Vice President, Hall Street Fund** (student-managed investment fund) — produce
+  healthcare-sector equity research and pitch to the investment committee; **authored the thesis
+  behind a 200-share allocation to Merck & Co.**; develop sector views from filings, sell-side
+  estimates and macro data and defend them against committee challenge.
+- **Point72 Equity Research Case Study (Oct 2025)** — built a **three-statement model, DCF and
+  comparable company analysis** on Li Auto Inc. in a four-person team; Buy-rated pitch grounded in
+  valuation, sensitivity and an explicit risk/reward case.
+- **Founder, Auctus Systems & Ops** — architected and shipped the outbound system end to end on
+  Next.js, Node and **Postgres**; **the evidence gate that scores and filters every record, and
+  the intent layer that ranks the pipeline on observed signals, are both written in Python.**
+  970+ verified targets, 210+ into active outreach.
+- **Student Intern Worker, Seton Hall Accounts Payable** — processed **70–100 vendor invoices per
+  day** in Unimarket and Banner Finance and ran document control behind each payment. *(Included
+  on purpose: this posting is management reporting and DDQ/RFP support, and that is what care with
+  volume paperwork actually looks like.)*
+- **BS Mathematical Finance, Seton Hall University** (Stillman School of Business), **GPA
+  3.9/4.0**, expected **May 2029.**
+
+### Cover letter — paste
+
+> I'm applying to Portfolio Analytics because the hard part of private credit is the part I've
+> already had to do badly and then do properly: forming a view on a company when there is no
+> market price to check yourself against.
+>
+> I'm a Mathematical Finance sophomore at Seton Hall with a 3.9. At Acquisition Network I screened
+> over 300 lower middle-market companies through CIMs, P&Ls and full financial statements —
+> earnings durability, customer concentration, what the add-backs were hiding — and advanced
+> 100-plus to pre-LOI. That is the same evidence base a private credit mark rests on, just used
+> for a different decision. On the Hall Street Fund I cover healthcare and wrote the thesis behind
+> our 200-share Merck position, and I built a three-statement model, DCF and comps set on Li Auto
+> for a four-person Point72 case study.
+>
+> On the technical line: I'd point at Python and Postgres rather than Power BI. I run an AI
+> implementation consultancy and I wrote its two load-bearing pieces myself in Python — a
+> deterministic gate that scores and filters every record before it can be used, and a layer that
+> ranks a pipeline on observed signals rather than assumed attributes. I have not used Power BI. I
+> would rather tell you that than have you find out.
+>
+> What I want from a summer here is a standard that isn't mine. Every number I've produced, I also
+> chose the assumptions for. Marking illiquid positions is where that stops being possible.
+
+*(~250 words. Every figure traces to `bin/resume/content.py`.)*
+
+### Short-answer bank
+
+**Why private credit?**
+> Because it is the version of company analysis where you cannot outsource the judgment to a
+> price. In public equities I can be wrong and the tape tells me within a quarter. In a private
+> credit book the mark *is* the judgment, and it has to survive an auditor and an investor who
+> both want to know why. I spent six months reading private company statements for a sourcing
+> desk and the thing that stayed with me is how much of the answer is not in the numbers — it's
+> customer concentration, it's whether the owner is the business. That's the muscle this uses.
+
+**Why Churchill?**
+> Because you sit inside Nuveen and TIAA, which means the capital behind you is patient and the
+> reporting standard is institutional — and that combination is why the analytics function is a
+> real function here rather than a spreadsheet someone maintains. Your own posting puts the
+> analytics seat next to investor requests, DDQs, RFPs and management reporting. That's not back
+> office; that's the place where the view has to be written down and defended.
+
+**Walk me through how you'd analyse a private borrower.** ⚠ **YOURS — prepare it, don't improvise.**
+> Structure: capital structure and where the loan sits · leverage and coverage (net debt/EBITDA,
+> interest coverage, fixed-charge coverage) · quality of earnings and what the add-backs are doing
+> · cash conversion, not just EBITDA · customer and supplier concentration · covenant package and
+> what actually trips first · sponsor behaviour and what happens in a downside. **You have the raw
+> reps from screening 300+ CIMs and P&Ls — build it on those, and say plainly where a method stops
+> applying rather than reaching.** `belfort` owns this drill if this converts.
+
+**How comfortable are you with SQL and Python, honestly?**
+> Honestly: Python I use to build things that run without me, Postgres is where the data sits, and
+> I write the SQL against it. What I have not done is production data engineering or BI dashboard
+> work — no Power BI, no Tableau. If the seat needs a dashboard built in a tool I haven't used, I'd
+> pick it up, but I'd rather you know which half of that line I actually clear.
+
+**What's the hardest thing you've had to be honest about recently?**
+> That my own company hasn't closed a client. I've built the pipeline — 970-plus verified targets,
+> 210-plus into outreach — carried self-sourced leads through discovery calls and proposals, and
+> the number is still zero. I spent a year optimising the part I could automate instead of the
+> part I'm bad at. It's the most useful thing I've learned and it's not on a resume.
+
+### What's missing — you must supply
+
+1. **A TIAA Workday account.** Hunter never creates accounts.
+2. **The private-borrower technical answer**, above. Not a submission blocker; it is the
+   interview.
+3. **A decision on the second application** — Responsible Investing (R260800506-1), same city,
+   same form, same deadline. **Two is defensible. Seven is spraying.**
+4. **Your transcript**, if the portal asks. Fourth item on this board threatened by it.
+
+## Log
+- 2026-09-06 — **Sourced and verified first-party** from TIAA's own Workday tenant
+  (`/wday/cxs/tiaa/Search/...`, full JSON retrieved and read). Eligibility, pay and close date all
+  quoted verbatim: *"rising Junior or rising Senior (Class of 2028 or 2029)"*, *"$30.00 per hour"*,
+  *"Anticipated Posting End Date: 2026-09-23"*, `canApply: true`. Scored **84** — capped at 15/20
+  on career vector because private credit at a Nuveen affiliate is real buy-side reps but is not
+  markets. **ATS pass on FINANCE. Packet written. Queued at #5, 17 days.**
+- 2026-09-06 — **Six sibling reqs recorded and three exclusions recorded**: Senior Lending and
+  Investment Infrastructure are *"rising Senior (Class of 2028)"* only, Investor Solutions –
+  Institutional is *"Current junior undergraduate student."* **Same employer, same week, three of
+  ten excluded by one word** — the class-year filter working inside a single job family.

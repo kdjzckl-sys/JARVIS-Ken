@@ -304,3 +304,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 
 - [reels] Alt. Ego re-render COMPLETE: all 41 reels current, covers exported. Nothing is blocking a post. (2026-09-06)
 [2026-09-06 21:30] ford SKIPPED — daily budget $30 hit (today: $63.08120865)
+[2026-09-06 22:26] hunter ran — JARVIS/wiki/raw/agents/hunter/2026-09-06-the-cycle-that-opened-early.md (turns=8, cost=$63.5079)
