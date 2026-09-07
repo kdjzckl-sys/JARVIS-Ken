@@ -1,7 +1,7 @@
 {
   "generated": "2026-09-06",
   "boards_swept": 25,
-  "postings_seen": 5763,
+  "postings_seen": 5762,
   "student_relevant": 81,
   "not_yet_on_board": 76,
   "rows": [
@@ -183,7 +183,7 @@
       "title": "Machine Learning Research Intern - Summer 2027 - Chicago",
       "location": "Chicago, United States",
       "url": "https://job-boards.eu.greenhouse.io/imc/jobs/4907430101",
-      "updated": "2026-08-26T07:31:50-04:00"
+      "updated": "2026-09-06T20:35:58-04:00"
     },
     {
       "employer": "IMC Trading",
@@ -667,8 +667,8 @@
       "board": "greenhouse",
       "token": "stripe",
       "title": "Software Engineer, New Grad",
-      "location": "San Francisco, Seattle, New York",
-      "url": "https://stripe.com/jobs/search?gh_jid=8128744",
+      "location": "Bucharest",
+      "url": "https://stripe.com/jobs/search?gh_jid=8130922",
       "updated": "2026-09-04T14:12:15-04:00"
     },
     {
@@ -676,8 +676,8 @@
       "board": "greenhouse",
       "token": "stripe",
       "title": "Software Engineer, New Grad",
-      "location": "Bucharest",
-      "url": "https://stripe.com/jobs/search?gh_jid=8130922",
+      "location": "San Francisco, Seattle, New York",
+      "url": "https://stripe.com/jobs/search?gh_jid=8128744",
       "updated": "2026-09-04T14:12:15-04:00"
     },
     {
