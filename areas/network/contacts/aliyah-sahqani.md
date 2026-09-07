@@ -128,3 +128,15 @@ and it is the highest-value thing on this file.
   unchanged.** Recorded so the next pass doesn't re-spend a search cycle
   re-discovering the same S&P Global/White House profile — the open thread is
   specifically the second, unseen directory entry, not this one. No contact made.
+- 2026-09-07 — Tried the one avenue this file had not yet used: her own academic
+  surfaces. Found a ResearchGate profile (`Aliyah-Sahqani-3`, Fordham University
+  IPED dept) — blocked by an HTTP 403 on fetch, so no content was ever read from
+  it, first-party or otherwise. A WebSearch synthesis (not a fetch) offered a
+  composite bio spanning S&P Global, UNDP, the CAO, and "Policy Economist,
+  Council of Economic Advisers, The White House" — **quarantined, not used**:
+  a search-engine summary paragraph is not a first-party source per this file's
+  own standing rule (08-29), and this one visibly conflates several people/roles
+  without a single citable page behind any claim. RocketReach resurfaced,
+  still barred by `README.md`. **No new channel found; `blocked_by:
+  retrieved-channel` unchanged, still genuinely unresolved, not a Kenneth-side
+  call.** No contact made.
