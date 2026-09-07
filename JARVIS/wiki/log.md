@@ -4,6 +4,16 @@ Chronological, append-only. Ingests, syntheses-filed-back-from-query, and lint p
 
 Entry format — keep the `## [YYYY-MM-DD] <action> | <subject>` prefix consistent so the log stays grep-able: `grep "^## \[" log.md | tail -10`.
 
+## [2026-09-07] ingest | TIER: Threat Implicitness Benchmark for Evaluating LLM Safety Behaviors (arXiv:2609.05117)
+
+- New source page: `pages/sources/2026-09-07-tier-threat-implicitness-benchmark-for-evaluating-llm-safety.md`
+- New concept page: `pages/concepts/threat-implicitness-safety-evaluation.md` — founding source; four-level threat-implicitness taxonomy + six-label behavior scale + dual-judge methodology; D58 in [[agentic-evaluation]]
+- Updated: `pages/concepts/eval-safety-gap.md` — 19th instance added (binary ASR = proxy, behavior distribution = target); source added to frontmatter; last_updated 2026-09-07
+- Updated: `pages/concepts/agentic-evaluation.md` — D58 section added (threat-implicitness-aware safety evaluation); source added to frontmatter; last_updated 2026-09-07
+- Updated: `pages/entities/auctus-systems-and-ops.md` — source added (Auctus delivery surface #55); comment block prepended; last_updated 2026-09-07
+- Updated: `index.md` — new source entry (newest first); new concept entry [[threat-implicitness-safety-evaluation]]; paper #129 in JARVIS multi-agent cluster
+- §4a check: source page → [[auctus-systems-and-ops]] ✓ (entity) + [[jarvis]] ✓ (entity); [[threat-implicitness-safety-evaluation]] → [[auctus-systems-and-ops]] ✓ (entity in one hop); reverse links on [[auctus-systems-and-ops]] ✓ and [[eval-safety-gap]] ✓; no orphans
+
 ## [2026-09-07] ingest | Verifier-Guided Explainable Reasoning Framework with Gold-Anchored QLoRA, Task-Aware MoE, and Group-Relative RLVR (arXiv:2609.05221)
 
 - New source page: `pages/sources/2026-09-07-a-verifier-guided-explainable-reasoning-framework-with-gold.md`

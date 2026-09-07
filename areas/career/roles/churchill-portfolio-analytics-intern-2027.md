@@ -127,9 +127,9 @@ three under founder material.
 
 ### The one-liner to lead with
 
-> Math Finance sophomore who screened 300+ private companies through full financial statements
-> professionally, and who writes the Python behind his own firm's data pipeline — pointed at
-> private credit marks.
+> **Class of 2029, BS Mathematical Finance, 3.9, based in Hoboken NJ.** I screened 300+ private
+> lower middle-market companies through full financial statements on a professional deal desk, and
+> I write Python against Postgres every week — pointed at private credit marks.
 
 ### Resume bullets — use as-is
 
@@ -147,13 +147,12 @@ three under founder material.
   comparable company analysis** on Li Auto Inc. in a four-person team; Buy-rated pitch grounded in
   valuation, sensitivity and an explicit risk/reward case.
 - **Founder, Auctus Systems & Ops** — architected and shipped the outbound system end to end on
-  Next.js, Node and **Postgres**; **the evidence gate that scores and filters every record, and
-  the intent layer that ranks the pipeline on observed signals, are both written in Python.**
-  970+ verified targets, 210+ into active outreach.
+  Next.js, Node and **Postgres**; built a deterministic evidence gate that scores and filters every
+  record before it can be used, and **wrote the intent-scoring layer in Python** — time-decayed,
+  inverse-prevalence-weighted signal scoring with a stored evidence trail per record. 970+
+  verified targets, 210+ into active outreach.
 - **Student Intern Worker, Seton Hall Accounts Payable** — processed **70–100 vendor invoices per
-  day** in Unimarket and Banner Finance and ran document control behind each payment. *(Included
-  on purpose: this posting is management reporting and DDQ/RFP support, and that is what care with
-  volume paperwork actually looks like.)*
+  day** through Accounts Payable, inbound and outbound, in Unimarket and Banner Finance.
 - **BS Mathematical Finance, Seton Hall University** (Stillman School of Business), **GPA
   3.9/4.0**, expected **May 2029.**
 
@@ -171,16 +170,36 @@ three under founder material.
 > our 200-share Merck position, and I built a three-statement model, DCF and comps set on Li Auto
 > for a four-person Point72 case study.
 >
-> On the technical line: I'd point at Python and Postgres rather than Power BI. I run an AI
-> implementation consultancy and I wrote its two load-bearing pieces myself in Python — a
-> deterministic gate that scores and filters every record before it can be used, and a layer that
-> ranks a pipeline on observed signals rather than assumed attributes. I have not used Power BI. I
-> would rather tell you that than have you find out.
+> On the technical line, straight: **I have not used Power BI or Tableau.** What I do use is
+> Python against Postgres. The scoring layer in my own pipeline is mine — it ranks records on
+> observed, dated signals with decay and inverse-prevalence weighting instead of static
+> firmographics, and it writes out the evidence trail behind every score. That is closer to
+> performance attribution than to a dashboard, which is the half of this seat I'd be useful in on
+> day one and the half I'd be learning.
 >
 > What I want from a summer here is a standard that isn't mine. Every number I've produced, I also
 > chose the assumptions for. Marking illiquid positions is where that stops being possible.
 
-*(~250 words. Every figure traces to `bin/resume/content.py`.)*
+*(~250 words.)*
+
+### ⚠ The gap in this application, and how to answer it when they raise it
+
+**The posting's first listed duty is *"Calculation, review and delivery of performance metrics and
+investment track records."* He has never done that.** Not IRR, not MOIC, not TWR, not gross-vs-net,
+not vintage-year track-record construction. **Every piece of evidence in this packet is
+underwriting evidence, and underwriting is a different job from measuring what the underwriting
+returned.** Do not paper over it — they will find out in fifteen seconds.
+
+**If asked "what do you know about performance measurement?" — say this:**
+
+> Honestly, less than I know about the underwriting side. I've built the view on a company —
+> screening 300-plus private borrowers through CIMs and full statements, and writing an equity
+> thesis I had to defend to a committee. What I have not done is construct or audit a track
+> record: IRR versus MOIC, gross versus net, how a vintage gets compared to a benchmark that
+> doesn't really match it. I know those are the questions and I know I can't answer them yet. The
+> closest thing I've built is a scoring layer that has to reproduce why it scored something the
+> way it did, months later, from stored evidence — which is the same discipline pointed at a
+> different problem.
 
 ### Short-answer bank
 
@@ -193,11 +212,17 @@ three under founder material.
 > customer concentration, it's whether the owner is the business. That's the muscle this uses.
 
 **Why Churchill?**
-> Because you sit inside Nuveen and TIAA, which means the capital behind you is patient and the
-> reporting standard is institutional — and that combination is why the analytics function is a
-> real function here rather than a spreadsheet someone maintains. Your own posting puts the
-> analytics seat next to investor requests, DDQs, RFPs and management reporting. That's not back
-> office; that's the place where the view has to be written down and defended.
+> Because of who you lend to. Churchill finances **U.S. middle market private equity firms and
+> their portfolio companies** — first lien, unitranche, second lien, mezzanine — and the companies
+> I spent six months reading are the same companies, one rung down. I screened lower middle-market
+> manufacturers, transportation and legacy industrials through their CIMs and P&Ls for a sourcing
+> desk. I already know what those financials look like, what the owner-operator concentration
+> problem looks like, and how little of the story is in the EBITDA line.
+>
+> The second reason is scale against structure: **$52 billion of committed capital run by roughly
+> 200 professionals across five offices.** That ratio is why analytics has to be a real function
+> here rather than a spreadsheet someone maintains on the side — and it is why the analytics seat
+> sits next to the Investor Solutions Group rather than behind it.
 
 **Walk me through how you'd analyse a private borrower.** ⚠ **YOURS — prepare it, don't improvise.**
 > Structure: capital structure and where the loan sits · leverage and coverage (net debt/EBITDA,
@@ -205,7 +230,9 @@ three under founder material.
 > · cash conversion, not just EBITDA · customer and supplier concentration · covenant package and
 > what actually trips first · sponsor behaviour and what happens in a downside. **You have the raw
 > reps from screening 300+ CIMs and P&Ls — build it on those, and say plainly where a method stops
-> applying rather than reaching.** `belfort` owns this drill if this converts.
+> applying rather than reaching.**
+
+*(Prep note, not for pasting: if this converts to an interview, this is the question to drill.)*
 
 **How comfortable are you with SQL and Python, honestly?**
 > Honestly: Python I use to build things that run without me, Postgres is where the data sits, and
@@ -216,7 +243,7 @@ three under founder material.
 **What's the hardest thing you've had to be honest about recently?**
 > That my own company hasn't closed a client. I've built the pipeline — 970-plus verified targets,
 > 210-plus into outreach — carried self-sourced leads through discovery calls and proposals, and
-> the number is still zero. I spent a year optimising the part I could automate instead of the
+> the number is still zero. I spent eight months optimising the part I could automate instead of the
 > part I'm bad at. It's the most useful thing I've learned and it's not on a resume.
 
 ### What's missing — you must supply
@@ -239,3 +266,24 @@ three under founder material.
   Investment Infrastructure are *"rising Senior (Class of 2028)"* only, Investor Solutions –
   Institutional is *"Current junior undergraduate student."* **Same employer, same week, three of
   ten excluded by one word** — the class-year filter working inside a single job family.
+
+- 2026-09-07 — **Re-verified first-party on TIAA's own Workday tenant. Unchanged — 16 days.**
+  The requisition returns `endDate: 2026-09-23` as a structured field AND *"Anticipated Posting
+  End Date: 2026-09-23"* in the body, so the date is doubly stated rather than inferred.
+  Eligibility re-confirmed verbatim: *"Preferred candidate will be a rising Junior or rising
+  Senior (Class of 2028 or 2029)"*. **Promoted into the apply queue today** — it was scored 84
+  with a dated 16-day deadline on 09-06 and never made it onto the queue page.
+
+- 2026-09-07 — **PRE-QUEUE DISCLOSURE AUDIT — caught one unsupported number, in the exact
+  structural position the standing defect predicts.** The "hardest thing you've had to be honest
+  about" answer disclosed *"my own company hasn't closed a client ... the number is still zero"*
+  and then, **in the very next sentence**, claimed *"I spent **a year** optimising the part I
+  could automate."* **`bin/resume/content.py:21` dates Auctus Jan 2026 - Present. Today is
+  September 2026. That is eight months, not a year.** Corrected to *"eight months."*
+  **This is the fourth consecutive pass in which a fabrication has appeared in the sentence
+  immediately after an honest admission**, and the first in which it was caught by auditing that
+  position deliberately, before the packet shipped, rather than by a reviewer afterwards.
+  Everything else re-checked against `content.py` and **stands**: 970+ verified / 210+ into
+  outreach (`:43`), 300+ screened / 100+ pre-LOI (`:71`,`:72`), *"carried self-sourced leads
+  through to proposal"* (`:53`, with the named discovery calls at `:37`), 70-100 invoices/day
+  (`:140`), Co-Vice President (`:206`), the 200-share Merck thesis (`:217`), Li Auto (`:272`).

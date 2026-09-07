@@ -1,8 +1,8 @@
 ---
 owner: hunter
-updated: 2026-09-06
+updated: 2026-09-07
 live_count: 5
-last_verified: 2026-09-06
+last_verified: 2026-09-07
 ---
 
 # Apply queue
@@ -10,60 +10,91 @@ last_verified: 2026-09-06
 **Everything you need is on this page.** Every packet below is finished text with the resume
 named, the ATS run, and a cold reviewer's corrections already applied.
 
-**5 live items · ~92 minutes for all five · every single one has a real, stated deadline.**
+**5 live items · ~63 minutes for all five · every one has a real, re-verified deadline.**
 
 **Submissions to date: 0.** Stated once, as a number.
 
 ---
 
-## ⏱ THE WHOLE QUEUE, IN ORDER, WITH THE CLOCK
+## ⏱ THE WHOLE QUEUE, IN ORDER, WITH THE CLOCK — days recomputed 2026-09-07
 
 | # | Employer | Closes | **Days** | Time | The one thing that blocks it |
 |---|---|---|---|---|---|
-| **1** | **Deutsche Bank** — Virtual Insight Series (3 sessions) | **2026-09-08** (next) | **2** | ~2 min each | **Nothing. Zero blockers, zero ASK_KENNETH fields.** |
-| **2** | **Anthropic** — Claude Campus Ambassador / Builder Club | **2026-09-12** | **6** | ~25 min | A personal (non-SHU) email, and one real number from a Hall Street event. |
-| **3** | **Dorm Room Fund** — Investment Partner | **2026-09-17** | **11** | ~20 min | One named investment pick. Yours. |
-| **4** | **Point72** — Academy National Case Competition | **2026-10-01** | **25** | ~10 min | 1–3 teammates — and if you captain, a transcript + SAT/ACT you do not have. |
-| **5** | **Blackstone** — US Future Leaders Program | **2026-10-09** | **33** | ~35 min | Pymetrics + digital interview must be **finished** by the deadline. |
+| **1** | **Deutsche Bank** — Early Careers Info Session + 3 Insight Series | **TONIGHT 2026-09-07**, 11:59pm EST | **0** | ~8 min all four | **Nothing. Zero blockers, zero ASK_KENNETH fields.** |
+| **2** | **Anthropic** — Claude Campus Ambassador / Builder Club | **2026-09-12**, 11:59pm PT | **5** | ~25 min | A personal (non-SHU) email, and one real number from a Hall Street event. |
+| **3** | **Dorm Room Fund** — Investment Partner | **2026-09-17** | **10** | ~20 min | One named investment pick. Yours. |
+| **4** | **JPMorganChase** — Career.edYOU Academy | **2026-09-18** *(estimated)* | **11** | ~10 min | **Nothing.** Confirm the date on the form — it is the one field not first-party verified. |
+| **5** | **Churchill Asset Mgmt** (Nuveen/TIAA) — Portfolio Analytics | **2026-09-23** | **16** | ~20 min | A TIAA Workday account. Paid, $30.00/hr, New York. |
 
-> ### ⚠ THE HEADER TABLE AND THE PACKET BODIES NOW AGREE. THEY DID NOT BEFORE.
-> The 09-03 queue listed Garda Rates and Credit at #2 and #3 in this table while the packet
-> bodies below it numbered Point72 as 2, Blackstone as 3 and T. Rowe as 4. **Two different
-> orderings on one page, which is how a five-item queue starts reading like a seventeen-row
-> table.** One ordering now, top to bottom, sorted by close date. Nothing else.
+### ⚠ Three items were pushed OFF this queue by the cap. Two of them have lead times, so read this rather than assuming they can wait.
 
----
+| Was | Closes | Days | Why it still needs your calendar |
+|---|---|---|---|
+| **NY Fed** — Sophomore Career Exploration (86) | 2026-09-28 | **21** | **The highest-scoring dated role on the board that is not on this page.** 12 open requisitions, *"Expected graduation between Winter 2028 & Spring 2029"* verbatim. Re-verified today. **First in line the moment Anthropic closes on 09-12.** |
+| **Point72** — Academy National Case Competition (84) | 2026-10-01 | **24** | **The form is 10 minutes; finding 1–3 Seton Hall teammates is not.** That lead time does not shrink because the item moved down a list. Start asking now. |
+| **Blackstone** — US Future Leaders (86) | 2026-10-09 | **32** | **Pymetrics games + a digital interview must be COMPLETE by the deadline, not started.** Re-verified today: *"11:59PM EST on Friday, October 9, 2026."* A 32-day runway on a multi-step assessment is not the same as a 32-day runway on a form. |
 
-# ⭐ WHAT CHANGED TODAY, AND THE FIRST TWO ITEMS ARE NEW
-
-**1. Two of the five items did not exist on this board yesterday, and both close inside a week.**
-Deutsche Bank's sophomore insight sessions and Anthropic's Claude Builder Club. **Neither would
-ever have been found by the daily board sweep** — DB publishes its sophomore surface as *calendar
-events*, not job postings, and Anthropic's is a programme page, not a requisition.
-
-**2. Garda Rates and Credit lost their slots and that is a demotion you should see.** They are
-rolling, day 8 of a req that went live 09-02, ~10 minutes each, packets finished and ATS-passed.
-**They lost to five items with hard dates.** They are not dead — they are in
-`areas/career/garda-fill-sheet.md`, one page, both letters, and they are still the cheapest
-on-compass thing on this board. **If you have twenty minutes and no appetite for essays, do those
-two instead of anything on this page.**
-
-**3. Your flagship cycle opened while this board was telling you it was 18 months away.**
-See the box at the bottom. **Evercore's 2028 Summer Analyst application opens 2026-09-08 and
-closes 2026-11-15.** That is the summer after your junior year — your penultimate seat, the one
-this whole board exists to get you to. `roles/evercore-summer-analyst-2028.md`.
+**All three keep their full packets in `areas/career/drafts/`. Nothing was deleted — they were
+out-ranked on close date, which is the rule this queue is sorted by.**
 
 ---
 
-## 🟥 1 — Deutsche Bank · Virtual Insight Series · **next deadline 2026-09-08, 8PM EST — 2 DAYS**
+# ⏰ THE ONLY THING ON THIS PAGE THAT EXPIRES TODAY
+
+> ## Deutsche Bank's Early Careers Info Session closes **tonight, 11:59pm EST.** It is a two-minute form with no blockers.
+>
+> Verbatim from DB's own events feed, retrieved today:
+> *"Registration Deadline: 11:59pm EST, September 7th, 2026"*
+>
+> **This board carried that registration link yesterday with no deadline attached to it.** It sat
+> in the DB packet's link table labelled only with its *session* date (2026-09-08). **A link in a
+> packet without its own deadline is an untracked deadline**, and this one had less than 48 hours
+> on it. It is now its own tracked role file, `roles/deutsche-bank-early-careers-info-session.md`.
+>
+> **And now the part that should stop you sprinting.** The same session **repeats on 2026-10-08,
+> 2026-11-10 and 2026-12-10**, each closing the evening before. **Missing tonight costs a month,
+> not a cycle.** Both halves are stated because a deadline you can't act on is worth less than a
+> deadline you can plan around.
+
+---
+
+# ⭐ WHAT CHANGED TODAY
+
+**1. Every deadline on this queue was re-verified first-party before anything new was sourced.**
+All five apply URLs return HTTP 200. Blackstone still reads *"11:59PM EST on Friday, October 9,
+2026"*; DRF still reads *"Applications close 09/17 for ... NY & Midwest"*; Anthropic's Typeform is
+still live. **Nothing moved. Days-remaining recomputed and restated above as numbers.**
+
+**2. The sweep's two FAILs were both false alarms, and both would have cost something if obeyed.**
+- `deutsche-bank-virtual-insight-series.md` → `REFUSED_SSRF`: **all three registration URLs return
+  HTTP 200.** The checker refuses to follow plain `http://`, which these are, and reported its own
+  refusal as a failure.
+- `future-founders-fellowship.md` → `403`: **transient bot wall, renders fine on retry** (les-00003
+  held for the second pass running). Its content is a separate problem — see below.
+
+**3. A summarizer tried to kill the Anthropic application today.** Asked to read the programme
+page, it reported *"the application deadline has passed"* and called it *"a historical page from a
+previous program cycle"* — **in the same breath as quoting the programme running "September 2026
+to June 2027."** The quote was right; the inference was wrong. The form is live and returns HTTP
+200. **Had that been taken at face value, the highest-edge-fit item on the board would have been
+killed five days before its deadline.**
+
+**4. Evercore's 2028 Summer Analyst requisition has NOT posted yet — checked today.** Its portal
+carries one live item and it is not that. **This is consistent with the recorded open date of
+2026-09-08, i.e. tomorrow.** No packet written against a requisition that does not exist. See the
+box at the bottom.
+
+---
+
+## 🟥 1 — Deutsche Bank · Early Careers Info Session + Virtual Insight Series · **NEAREST DEADLINE TONIGHT 2026-09-07, 11:59pm EST — 0 DAYS**
 
 > **Read this first: this is the only item on the queue with NO blocker of any kind.** Every field
 > resolves from `profile.yml` with no `ASK_KENNETH`. It is two minutes. **If the submitted counter
 > is going to move off zero this week, it moves here.**
 
 **Employer:** Deutsche Bank AG · **Role:** Virtual Insight Series, Corporate Bank ·
-**Nearest registration deadline 2026-09-08, 8PM EST — 2 DAYS** ·
-**Time to submit: ~2 minutes per session, ~6 minutes for all three.**
+**Nearest registration deadline: the Early Careers Info Session, TONIGHT 2026-09-07 11:59pm EST — 0 DAYS** ·
+**Time to submit: ~2 minutes each, ~8 minutes for all four.**
 
 **Register at** (each session is a separate link, all retrieved from DB's own feed):
 
@@ -72,7 +103,7 @@ this whole board exists to get you to. `roles/evercore-summer-analyst-2028.md`.
 | Institutional Cash Management | http://db.recsolu.com/app/collect/event/C_38jqs1kGUKpJT73k1TlA |
 | Strategic Corporate Lending | http://db.recsolu.com/app/collect/event/_yN1gDt6eyK7WoY7H7Su3g |
 | Corporate Cash Management | http://db.recsolu.com/app/collect/event/AQWdujo2yvzx3ZU4Z8S3DA |
-| Early Careers Info Session (2026-09-08) | http://db.recsolu.com/app/collect/event/YFj83aiwLRHC8pVbk88Ynw |
+| ⏰ **Early Careers Info Session** — session 2026-09-08 4pm ET, **registration closes TONIGHT 2026-09-07 11:59pm EST** | http://db.recsolu.com/app/collect/event/YFj83aiwLRHC8pVbk88Ynw |
 
 **CV to attach if asked: `Lionel, Kenneth Resume - FINANCE.pdf`** from
 `C:\Users\lionelke\Downloads\resume-2026-08\`.
@@ -123,12 +154,16 @@ schools DB does not visit on campus, and how a Seton Hall student should be in t
 1. **Nothing.** Every field resolves from `profile.yml` with no `ASK_KENNETH`. **This is a Tier A
    reversible interest signal by `profile.yml`'s own submit policy** — an event registration, not
    a scored application — and it is still yours to click.
-2. **One hour on 2026-09-10, 09-15 and/or 09-22, 5:00–6:00pm.** Register for all three if you
-   want; they are separate sessions on separate products.
+2. **One hour on 2026-09-10, 09-15 and/or 09-22, 5:00–6:00pm** for the Insight Series. Register
+   for all three if you want; they are separate sessions on separate products.
+3. **One hour on 2026-09-08, 4:00–5:00pm ET** for the Early Careers Info Session — the one whose
+   registration closes tonight. If tonight is gone, the identical session runs **2026-10-08**
+   (`.../uTnVHqbf3dEnDrzaHzD28A`), **2026-11-10** (`.../EJKrhIAlovFPiBDmNCs37A`) and **2026-12-10**
+   (`.../u79y511PEUz8LpfND-zZgQ`), each closing the evening before.
 
 ---
 
-## 🟦 2 — Anthropic · Claude Campus Ambassador (Builder Club) · **closes 2026-09-12, 11:59pm PT — 6 DAYS**
+## 🟦 2 — Anthropic · Claude Campus Ambassador (Builder Club) · **closes 2026-09-12, 11:59pm PT — 5 DAYS**
 
 **Employer:** Anthropic PBC · **Role:** Claude Campus Ambassador, undergraduate track ·
 **Closes 2026-09-12, 11:59pm PT — 6 DAYS** · **Time to submit: ~25 minutes**, and the number is
@@ -378,7 +413,7 @@ the form shows it to you anyway, do not improvise at 1am. Paste this (100 words)
 
 ---
 
-## 🔴 3 — Dorm Room Fund · Investment Partner · **closes 2026-09-17 · 11 DAYS**
+## 🔴 3 — Dorm Room Fund · Investment Partner · **closes 2026-09-17 · 10 DAYS**
 
 **Fit 89 — the highest-scoring role on this board that is open to you.** Re-verified live today;
 deadline unchanged, apply URL confirmed live (HTTP 200, form title *"2026-2027 DRF Investment
@@ -575,221 +610,234 @@ application tells them.**
 
 ---
 
-## 🟠 4 — Point72 · Academy National Case Competition · **closes 2026-10-01 · 25 DAYS**
+## 🟠 4 — JPMorganChase · Career.edYOU Academy · **closes 2026-09-18 (estimated) · 11 DAYS**
 
-**Fit 84.** A stock-pitch competition **only first- and second-year students can enter** — so for
-once the field is capped at your own age rather than two years ahead of you. Prize is *"an
-accelerated interview process for future opportunities."*
+> **New to this queue today, and it should have been here yesterday.** It was sourced,
+> scored 84 and packeted on 09-06 — and then never added to the queue page. See the
+> defect note at the top of the not-in-queue section.
 
-**⚠ THIS IS #2 AND NOT #4 FOR ONE REASON: YOU CANNOT REGISTER ALONE.** It needs a 2–4 person
-team, all from Seton Hall, all first- or second-year. **That is the part that cannot be done on
-the last day**, and the Hall Street Fund underclassmen are sitting right there.
+**Employer:** JPMorganChase · **Role:** Career.edYOU Academy ·
+**Closes 2026-09-18 (ESTIMATED — see the provenance box) — 11 DAYS** · **Time to submit: ~10 minutes.**
 
-**Employer:** Point72 · **Role:** 2026 Academy National Case Competition ·
-**Registration closes 2026-10-01 — 25 DAYS** · **Time to submit: ~10 minutes for the form.**
-**The teammates are the real work and they are not a ten-minute task.**
+**Register at:** https://jpmc.recsolu.com/app/collect/event/HgFqy1_UgpzWpb1C54nl3g/registration
 
-**Register at:** https://boards.greenhouse.io/point72/jobs/8726366002
+**CV to attach if asked: `Lionel, Kenneth Resume - FINANCE.pdf`** from
+`C:\Users\lionelke\Downloads\resume-2026-08\`. **ATS: PASS.**
 
-**CV to attach: `Lionel, Kenneth Resume - FINANCE.pdf`.** **ATS: PASS (2026-08-31).**
+> **⚠ The registration form could not be retrieved — Yello renders entirely client-side** (529
+> bytes, same wall as the Deutsche Bank sessions). The answer sheet below covers every field a
+> Yello event form asks. **Nothing here was submitted, filled or automated.**
 
-### ⭐ STEP ONE, AND IT IS THE ONLY STEP THAT HAS A LEAD TIME: FIND 1–3 TEAMMATES
+### The answer sheet — from `profile.yml`, zero `ASK_KENNETH` fields
 
-**Requirement: 2–4 people, all from Seton Hall, all first- or second-year.** The obvious pool is
-the **Hall Street Fund** — he is a Freshman Ambassador there, which means he already knows the
-underclassmen and has a reason to ask them. **This is not networking; it is asking three people
-he sees weekly.**
+| Field | Answer |
+|---|---|
+| First / Last name | Kenneth / Lionel |
+| Email | lionelke@shu.edu |
+| Phone | 917-703-1115 |
+| School | Seton Hall University |
+| College | Stillman School of Business |
+| Degree | Bachelor of Science |
+| Major | Mathematical Finance |
+| GPA | 3.9 / 4.0 |
+| Expected graduation | **May 2029** |
+| Class year | Sophomore |
+| Location | Hoboken, NJ |
+| LinkedIn | https://linkedin.com/in/kenneth-lionel73 |
+| Authorized to work in the US | Yes |
+| Requires sponsorship now or in future | No / No |
+| Resume | `Lionel, Kenneth Resume - FINANCE.pdf` |
 
-**The ask, if you want it written:** hunter does not draft messages to humans — that is extro's
-lane. But this one is three sentences to people you already know, so just say it: *Point72 is
-running a case competition for first- and second-years, registration closes October 1, the case
-is assigned October 2 and due October 12, finals are in New York, and the prize is an
-accelerated interview process. Want in?*
+### If there is a "why are you interested" or "areas of interest" box — paste
 
-### Why this team should win — the angle to lead the pitch with
+> I'm a Mathematical Finance sophomore at Seton Hall. I cover healthcare on our student-managed
+> fund and wrote the thesis behind our position in Merck, and across six months as a deal-sourcing
+> intern I screened over 300 lower middle-market companies through CIMs and full financial
+> statements.
+> What I don't have is any picture of how those two things look inside a firm the size of yours —
+> which desk owns which decision, and what the recruiting process actually rewards. I'd rather
+> find that out this semester than guess at it when applications open.
 
-Most undergraduate case teams produce a well-formatted DCF and a Buy. **The differentiator
-available here is that he has already built one for Point72's own case study** (Li Auto, October
-2025 — three-statement model, DCF, comps, Buy-rated, four-person team), **so he knows what the
-deliverable looks like when it is graded**, and he covers a real sector on a real fund rather
-than picking a company he has never followed.
+*(~95 words. Every claim traces to `bin/resume/content.py`.)*
 
-**Lead the thesis with what would make you wrong.** A Buy with a named kill condition reads as
-investing; a Buy with three pages of sensitivity reads as coursework.
+### If it asks which lines of business interest you
 
-### Registration form — READ 2026-09-06 OFF THE LIVE POSTING, AND IT IS NOT WHAT THIS SECTION SAID
+**Markets / Sales & Trading first, then Investment Banking, then Asset & Wealth Management** —
+in that order, because that is the order of his stated compass and the programme explicitly
+covers *"internship opportunities in finance and technology."* **Do not pick technology to look
+differentiated.** The technology track will read his founder profile and route him away from the
+markets seat he actually wants.
 
-The old description here ("a school confirmation") was wrong. **No school verification and no
-cover letter are requested.** What the form actually asks splits sharply by role, and that split
-is the whole story:
+### The thing to do inside the programme, not on the form
 
-| | **Team captain** | **Members 2–4** |
-|---|---|---|
-| Name, email, graduation date (MM/YYYY) | ✅ | ✅ |
-| Phone, country, school, team name | ✅ | — |
-| **Cumulative GPA** | ✅ | — |
-| **SAT or ACT score** | ✅ | — |
-| Resume | ✅ | member 2 required; 3–4 optional |
-| **Academic transcript** | ✅ | — |
-
-### ⛔ TWO CAPTAIN-ONLY BLOCKERS, AND YOU HAVE BOTH
-
-1. **Academic transcript.** `profile.yml` carries `academic_transcript: ASK_KENNETH` — none
-   exists in the repo. **This is the same field that held the Point72 Academy coffee-chat
-   registration.** An unofficial PDF from PirateNet is normally accepted; pull it now, not on
-   the 30th.
-2. **SAT or ACT score.** Not in `profile.yml` in any form. **This is the same field that knocked
-   HOF Capital off the queue.** It is a number only you have.
-
-**⭐ The out, and it is worth thinking about rather than dismissing: neither blocker is yours if
-you are not the captain.** A member-2 slot needs a name, an email, a graduation date and a
-resume — all four of which are ready today. **If one of your Hall Street Fund people will
-captain, your side of this registration is finished.** Being captain is a real thing to want;
-just know it is what is costing you a transcript and a test score you have not produced.
-
-### The calendar is longer than this packet said
-
-| Registration closes | Case released | Initial deck due | Finalists named | Final deck due | Finals, NYC |
-|---|---|---|---|---|---|
-| **10-01** | 10-02 | **10-12** | 10-26 | **11-09** | **11-12 – 11-13** |
-
-**This runs to mid-November, not to October 12.** The packet's "October 2–12 capacity" line
-understated it by a month. Finals are in New York on a Thursday and Friday — **class days.**
-Say that to your teammates when you ask, because finding it out in November is how a team folds
-at the finalist stage.
-
-**Have every teammate's graduation date before you open the form** — each must sit inside
-December 2028–July 2030 or the team is disqualified.
+**The value here is not the registration — it is the tracked participation and the "connect
+virtually with the recruiting team" sessions.** JPMC's own page says participation is tracked and
+*"marked for early consideration."* **Attend live, ask one specific question per session, and get
+one recruiter's name out of it.** That name goes to extro. **A registration nobody attends is
+worth less than the ten minutes it cost.**
 
 ### What's missing — you must supply
 
-1. **One to three Seton Hall teammates, first- or second-year** (a team of two is legal). Nothing
-   else in this packet matters until this exists. **Start today, not in late September.**
-2. **Their graduation dates**, confirmed against the Dec 2028–Jul 2030 window.
-3. **A decision on who captains** — see the two captain-only blockers above.
-4. **If you captain: an unofficial transcript and your SAT/ACT score.** Neither exists on this
-   box. Both are ~10 minutes of your own time and neither can be produced for you.
-5. **Capacity through 2026-11-13, not through October 12.** Case turnaround is ten days in
-   mid-semester, and the finals are two class days in New York. A real commitment for up to four
-   people, not just for you.
-
-### Also worth ten minutes, same firm, no queue slot
-
-**Point72 Academy Coffee Chats — Class of 2029.** Registration:
-https://job-boards.greenhouse.io/point72/jobs/8730093002 — *"expected graduation date between
-December 2028 and July 2029"*, no deadline, concluding by year end. **Point72 says explicitly it
-is not a job application and not an interview.** Register anyway; it is a form and a
-conversation.
+1. **Confirm the deadline on the registration page.** See the provenance box. **It is the one
+   field this packet cannot stand behind.**
+2. **The semester decision, and it is real.** Sequential sessions with tracked participation
+   through the fall, on top of a full courseload and — potentially — the Anthropic Builder Club,
+   which is a ten-month commitment closing in six days. **Registering is cheap. Being marked as an
+   incomplete participant at the firm you most want is not.**
 
 ---
 
----
+## 🟡 5 — Churchill Asset Management (Nuveen/TIAA) · Portfolio Analytics · **closes 2026-09-23 · 16 DAYS**
 
-## 🟡 5 — Blackstone · 2026 US Future Leaders Program · **closes 2026-10-09 · 33 DAYS**
+> **Also new to this queue today, same reason.** Scored 84 on 09-06 with a dated 16-day
+> deadline and never reached this page. **Re-verified first-party today:** TIAA's Workday
+> returns `endDate: 2026-09-23` as a structured field *and* *"Anticipated Posting End Date:
+> 2026-09-23"* in the body, and the eligibility line reads *"rising Junior or rising Senior
+> **(Class of 2028 or 2029)**"* — his class year, in writing, on a **paid ($30.00/hour) New
+> York seat**. That combination is rare enough on this board to outrank two items that
+> close later.
 
-**Fit 86 — and it is the cleanest class-year match this board has ever found.** The posting says
-the word **"sophomores"** *and* states a graduation window of **Fall 2028 – Spring 2029**. Both.
-No argument required in either direction. Three days in New York, December 1–3. **Posted today.**
-
-**⚠ 33 days is less slack than it reads.** Pymetrics Games and a Digital Interview must be
-**COMPLETE** by the deadline, not started.
-
-**Employer:** Blackstone Inc. · **Role:** 2026 Blackstone US Future Leaders Program ·
-**Closes 2026-10-09, 11:59PM EST — 33 DAYS** · **Time to submit: ~35 minutes**, and the number
-is honest — see the assessment note.
+**Employer:** Churchill Asset Management (Nuveen/TIAA) · **Role:** Churchill Summer Internship:
+Portfolio Analytics · **Closes 2026-09-23 — 16 DAYS** · **Time to submit: ~20 minutes**, most of
+it Workday account setup the first time.
 
 **Apply at:**
-https://blackstone.wd1.myworkdayjobs.com/Blackstone_Campus_Careers/job/New-York/XMLNAME-2026-Blackstone-US-Future-Leaders-Program_45140
+https://tiaa.wd1.myworkdayjobs.com/Search/job/New-York-NY-USA/Churchill-Summer-Internship--Portfolio-Analytics_R260800505-1
 
-**CV to attach: `Lionel, Kenneth Resume - FINANCE.pdf`** from
-`C:\\Users\\lionelke\\Downloads\\resume-2026-08\\`. **ATS: PASS (2026-08-31)** — hard checks green.
+**CV to attach: `Lionel, Kenneth Resume - FINANCE.pdf`.** **ATS: PASS.**
+**Attach FINANCE and not AI FOUNDER even though the posting names Python** — FINANCE carries
+Python on its skills line *and* leads with Acquisition Network, the Hall Street Fund and the Li
+Auto model, which is what a portfolio-analytics screener is reading for. AI FOUNDER buries all
+three under founder material.
 
-> ### ⚠ START THIS BEFORE YOU NEED TO. THE DEADLINE IS NOT THE WORK.
-> **Pymetrics Games and a Digital Interview must be COMPLETE by 11:59PM on October 9** — not
-> submitted-and-pending. Pymetrics is ~25-30 minutes of timed cognitive games; the digital
-> interview is recorded video responses. **Neither can be rushed on the last evening**, and a
-> Workday application marked incomplete at the deadline is the same as not applying.
-> **Do the written part this week and the assessments the week after.**
+> **⚠ TIAA's Workday needs an account. Hunter never creates one.** You create it, you attach the
+> PDF, you click submit.
+
+### The one-liner to lead with
+
+> Math Finance sophomore who screened 300+ private companies through full financial statements
+> professionally, and who writes the Python behind his own firm's data pipeline — pointed at
+> private credit marks.
 
 ### Resume bullets — use as-is
 
-- **Co-Vice President, Hall Street Fund** (student-managed investment
-  fund) — produce healthcare-sector equity research and pitch ideas to the investment committee;
-  **authored the thesis behind a 200-share allocation to Merck & Co.**
 - **Investment Banking Intern — Deal Sourcing, Acquisition Network** — **screened 300+ lower
-  middle-market targets** across manufacturing, automotive, transportation and legacy
-  industrials via CIMs, P&Ls and full financial statements; **advanced 100+ to the pre-LOI
-  stage.**
-- **Point72 Case Study (Oct 2025)** — three-statement model, DCF and comparable company analysis
-  on Li Auto Inc. in a four-person team; Buy-rated pitch grounded in valuation, sensitivity and
-  risk/reward.
-- **Founder, Auctus Systems & Ops** — AI implementation consultancy for NJ/NY small and
-  mid-market businesses; architected and shipped the outbound system end to end
-  (**970+ verified targets, 210+ into active outreach**) and shipped eight working systems behind it.
-- **Staff Writer, Stillman Exchange** — publish equity and macro research on market-moving
-  events on a weekly deadline.
-- **BS Mathematical Finance, Seton Hall University**, GPA **3.9/4.0**, expected **May 2029** —
-  current sophomore.
+  middle-market targets** across manufacturing, automotive, transportation and legacy industrials
+  through **CIMs, P&Ls and full financial statements**, assessing business quality, earnings
+  durability and customer concentration; **advanced 100+ to the pre-LOI stage.** *(This is private
+  credit's underlying skill: reading a private borrower's statements when there is no market
+  price.)*
+- **Co-Vice President, Hall Street Fund** (student-managed investment fund) — produce
+  healthcare-sector equity research and pitch to the investment committee; **authored the thesis
+  behind a 200-share allocation to Merck & Co.**; develop sector views from filings, sell-side
+  estimates and macro data and defend them against committee challenge.
+- **Point72 Equity Research Case Study (Oct 2025)** — built a **three-statement model, DCF and
+  comparable company analysis** on Li Auto Inc. in a four-person team; Buy-rated pitch grounded in
+  valuation, sensitivity and an explicit risk/reward case.
+- **Founder, Auctus Systems & Ops** — architected and shipped the outbound system end to end on
+  Next.js, Node and **Postgres**; **the evidence gate that scores and filters every record, and
+  the intent layer that ranks the pipeline on observed signals, are both written in Python.**
+  970+ verified targets, 210+ into active outreach.
+- **Student Intern Worker, Seton Hall Accounts Payable** — processed **70–100 vendor invoices per
+  day** in Unimarket and Banner Finance and ran document control behind each payment. *(Included
+  on purpose: this posting is management reporting and DDQ/RFP support, and that is what care with
+  volume paperwork actually looks like.)*
+- **BS Mathematical Finance, Seton Hall University** (Stillman School of Business), **GPA
+  3.9/4.0**, expected **May 2029.**
 
-### "Why are you interested in financial services?" — paste
+### Cover letter — paste
 
-> Because I've spent the last year doing two versions of the same work and I want to do the
-> harder one. At Acquisition Network I screened over 300 lower middle-market companies through
-> CIMs, P&Ls and full financials and moved 100-plus to pre-LOI — deciding, fast and with
-> incomplete information, which businesses were worth someone's time. At the Hall Street Fund I
-> cover healthcare and wrote the thesis behind our Merck position, then defended it to a
-> committee that could vote it down.
+> I'm applying to Portfolio Analytics because the hard part of private credit is the part I've
+> already had to do badly and then do properly: forming a view on a company when there is no
+> market price to check yourself against.
 >
-> Those two taught me I like the judgment part more than the building part, which surprised me,
-> because I also run an AI consultancy and I'm reasonably good at that. The difference is that
-> in my own company I get to decide what "right" means. In markets and in credit, someone else
-> already decided, and you find out.
+> I'm a Mathematical Finance sophomore at Seton Hall with a 3.9. At Acquisition Network I screened
+> over 300 lower middle-market companies through CIMs, P&Ls and full financial statements —
+> earnings durability, customer concentration, what the add-backs were hiding — and advanced
+> 100-plus to pre-LOI. That is the same evidence base a private credit mark rests on, just used
+> for a different decision. On the Hall Street Fund I cover healthcare and wrote the thesis behind
+> our 200-share Merck position, and I built a three-statement model, DCF and comps set on Li Auto
+> for a four-person Point72 case study.
 >
-> What I want from three days at Blackstone is narrower than "exploring careers." I want to see
-> how the underwriting actually happens — what a real diligence conversation sounds like when
-> the number is large enough that being wrong matters, and how people who do it professionally
-> disagree with each other.
-
-### "Tell us about yourself" / the video interview — the spine, don't memorise it
-
-> Three things, and I'd keep them in this order.
+> On the technical line: I'd point at Python and Postgres rather than Power BI. I run an AI
+> implementation consultancy and I wrote its two load-bearing pieces myself in Python — a
+> deterministic gate that scores and filters every record before it can be used, and a layer that
+> ranks a pipeline on observed signals rather than assumed attributes. I have not used Power BI. I
+> would rather tell you that than have you find out.
 >
-> **One: I'm a Mathematical Finance sophomore at Seton Hall with a 3.9, and I've been on both
-> sides of a deal this year.** Deal sourcing at Acquisition Network — 150-plus companies
-> screened, 100-plus to pre-LOI. Equity research at our student-managed fund, where I wrote the
-> Merck thesis and had to defend it.
->
-> **Two: I run two companies, and the relevant part isn't that I run them, it's what selling
-> taught me.** Auctus is an AI implementation consultancy. I built its entire pipeline myself —
-> 970-plus verified targets — and taken self-sourced leads through discovery calls and proposals. That means I've heard "no"
-> from operators a lot, and I've learned to hear what the "no" was actually about.
->
-> **Three: what I don't have.** I've never seen institutional underwriting up close. My
-> feedback loops are all long and all my own — my consulting work tells me if I was right in a
-> quarter, my equity thesis in years. I want to be in rooms where the standard isn't mine.
+> What I want from a summer here is a standard that isn't mine. Every number I've produced, I also
+> chose the assumptions for. Marking illiquid positions is where that stops being possible.
 
-### The video-interview note — ⭐ read this before recording
+*(~250 words. Every figure traces to `bin/resume/content.py`.)*
 
-**Answer as a sophomore who has done unusual things, not as an executive.** The failure mode on
-a recorded interview is over-polish: rehearsed cadence reads as coached, and the whole point of
-your profile is that it is not the standard one. **Say "I built" and "I closed" in plain past
-tense and stop talking.** Two takes maximum — the third is always worse.
+### Short-answer bank
+
+**Why private credit?**
+> Because it is the version of company analysis where you cannot outsource the judgment to a
+> price. In public equities I can be wrong and the tape tells me within a quarter. In a private
+> credit book the mark *is* the judgment, and it has to survive an auditor and an investor who
+> both want to know why. I spent six months reading private company statements for a sourcing
+> desk and the thing that stayed with me is how much of the answer is not in the numbers — it's
+> customer concentration, it's whether the owner is the business. That's the muscle this uses.
+
+**Why Churchill?**
+> Because you sit inside Nuveen and TIAA, which means the capital behind you is patient and the
+> reporting standard is institutional — and that combination is why the analytics function is a
+> real function here rather than a spreadsheet someone maintains. Your own posting puts the
+> analytics seat next to investor requests, DDQs, RFPs and management reporting. That's not back
+> office; that's the place where the view has to be written down and defended.
+
+**Walk me through how you'd analyse a private borrower.** ⚠ **YOURS — prepare it, don't improvise.**
+> Structure: capital structure and where the loan sits · leverage and coverage (net debt/EBITDA,
+> interest coverage, fixed-charge coverage) · quality of earnings and what the add-backs are doing
+> · cash conversion, not just EBITDA · customer and supplier concentration · covenant package and
+> what actually trips first · sponsor behaviour and what happens in a downside. **You have the raw
+> reps from screening 300+ CIMs and P&Ls — build it on those, and say plainly where a method stops
+> applying rather than reaching.** `belfort` owns this drill if this converts.
+
+**How comfortable are you with SQL and Python, honestly?**
+> Honestly: Python I use to build things that run without me, Postgres is where the data sits, and
+> I write the SQL against it. What I have not done is production data engineering or BI dashboard
+> work — no Power BI, no Tableau. If the seat needs a dashboard built in a tool I haven't used, I'd
+> pick it up, but I'd rather you know which half of that line I actually clear.
+
+**What's the hardest thing you've had to be honest about recently?**
+> That my own company hasn't closed a client. I've built the pipeline — 970-plus verified targets,
+> 210-plus into outreach — carried self-sourced leads through discovery calls and proposals, and
+> the number is still zero. I spent eight months optimising the part I could automate instead of the
+> part I'm bad at. It's the most useful thing I've learned and it's not on a resume.
 
 ### What's missing — you must supply
 
-1. **A Workday account.** Hunter does not create accounts, ever. **You create it; you submit.**
-2. **The Pymetrics + Digital Interview time.** See the box above. **This is the real cost of
-   this application and it is not writing.**
-3. **December 1–3 availability, in its entirety.** The posting requires the full three days.
-   Check it against finals before you apply, not after.
-
----
+1. **A TIAA Workday account.** Hunter never creates accounts.
+2. **The private-borrower technical answer**, above. Not a submission blocker; it is the
+   interview.
+3. **A decision on the second application** — Responsible Investing (R260800506-1), same city,
+   same form, same deadline. **Two is defensible. Seven is spraying.**
+4. **Your transcript**, if the portal asks. Fourth item on this board threatened by it.
 
 ---
 
 ## 🚫 WHAT IS **NOT** IN THIS QUEUE, AND WHY — the cap is 5 and it was not padded
 
-**Eleven roles on this board have complete, cold-reviewed packets and did not get a slot.** That
+> ### ⚠ THE DEFECT THAT CHANGED THIS PAGE TODAY: three dated roles scoring 84–86 were on the board and not on the queue.
+>
+> **JPMorganChase (84, 11 days), Churchill (84, 16 days) and the NY Fed (86, 21 days) were all
+> sourced, scored, packeted — and never added to this page.** All three role files were written
+> at the very end of yesterday's pass, **after** the queue had already been saved. Yesterday's
+> queue then described itself as *"ordered by close date"* while three items closing sooner than
+> its #4 and #5 sat outside it.
+>
+> **This is a worse failure than a missed source.** A role that was never found costs nothing you
+> can see. A role that was found, verified, scored 86 and then left off the action page is work
+> already paid for and thrown away — and the page still reads as complete.
+>
+> **The fix is mechanical, not a resolution to be more careful:** the queue must be rebuilt from a
+> query over the role files (`status: open` + dated `closes:` + `score >= 70`, sorted by
+> `closes`), not assembled by hand from what the pass happens to remember writing. That query is
+> five lines and it is what caught this today.
+
+**Roles on this board with complete, cold-reviewed packets that did not get a slot.** That
 is the cap working. Every one of them is reproduced in full in `areas/career/drafts/`.
 
 ### The cheap ones — if you want to move the counter, these are the shortest paths
@@ -800,6 +848,31 @@ is the cap working. Every one of them is reproduced in full in `areas/career/dra
 | **Garda Capital** — Rates, then Credit | 84 / 82 | ~10 min each | Rolling, day 8. On-compass S&T desk seats, $55/hr, no class-year wall, letters written. **One page: `areas/career/garda-fill-sheet.md`** |
 | **Revise Robotics** — BD Intern | 74 | ~12 min | Five fields, two essays, **both written**. In-person Brooklyn; hours are unstated and that is the question to ask. `roles/revise-robotics-bd-intern.md` |
 | **Simular** — GTM Intern, Growth Ops | 78 | ~18 min | **The only remote, part-time-eligible role on the board.** Needs two dates and a salary number only you can give. `roles/simular-gtm-intern-growth-ops.md` |
+
+### The peer-set sweep — banks checked today on the Evercore/DB Summer-2028 clock, and what they said
+
+**The sweep's job was to find the other firms opening a class-of-2029 application this fall. The
+honest result is that Evercore is early and almost nobody else is open yet.**
+
+| Firm | First-party finding |
+|---|---|
+| **Stifel** — Sophomore Explorers | **Not open.** The only edition Stifel publishes is the **2024** one (*"Application deadline: Tuesday, October 31, 2023"*); its live iCIMS board returns **zero** hits for `sophomore` and `explorer`. **Boarded at 52 `watch` with `revisit: 2026-10-01`** because the historic apply path is a single email, not a portal — `roles/stifel-sophomore-explorers.md` |
+| **Alvarez & Marsal** | **Open, and not his.** A live campus wave with a hard **September 16, 2026** deadline — but all 12 US summer postings are Summer **2027** with *"Earliest Graduation Date: December 2027 Latest Graduation Date: June 2028"*. **Class of 2028.** Zero Summer 2028 postings, no sophomore programme. |
+| **Ducera Partners** (campus) · **Solomon Partners** (students & graduates) | Both Greenhouse boards: **"There are no current openings."** |
+| **PJT Partners** · **Rothschild & Co** | No live 2028 requisition on either first-party surface. |
+
+**Recorded so no future pass re-sweeps them blindly.** Together with the firms already cleared on
+09-06 (BofA, Jefferies, Wells Fargo, Guggenheim, Piper Sandler, Mizuho, Lazard, Centerview,
+Perella Weinberg, William Blair), **the peer set is now largely mapped, and it says the same
+thing: Evercore's 09-08 date is genuinely early, and the rest of the boutique wave lands
+Dec 2026 – Feb 2027.**
+
+### Sourced today and deliberately NOT queued — both are `watch`, both below the 70 bar
+
+| Role | Score | Why it is not here |
+|---|---|---|
+| **Deutsche Bank (UK)** — FIC + IBCM Virtual Spotlight, 2026-09-15 | 58 | **The closest thing to a Sales & Trading event this board has found** — *"Whether it's in Sales, Trading, Structuring or Financing"* — and its stated window, *"students graduating between 2027 – 2029, but open to all"*, contains you. **But DB's own feed tags both events `region: UK`.** They feed the UK Spring Insight / graduate pipeline, not the US Summer 2028 process you actually want, and 17:00 UKT is noon ET on a class day. `roles/deutsche-bank-virtual-spotlight-uk.md` |
+| **Evercore** — 2027 Summer Internship Wealth Management Panel, 2026-09-17 | 45 | Class of 2028's event. See the box at the bottom of this page. `roles/evercore-wealth-management-panel-2027.md` |
 
 ### The high scorers with no deadline
 
@@ -839,8 +912,20 @@ for nothing. **Anthropic first. Cursor is rolling with no cliff.** `roles/cursor
 > S&T lane had nothing to do until 2027.** That advice is retired.
 >
 > **What it changes, concretely:** the warm-up window for every markets contact in the CRM is
-> **70 days, not 18 months.** `roles/evercore-summer-analyst-2028.md` — `revisit: 2026-09-08`,
+> **69 days, not 18 months.** `roles/evercore-summer-analyst-2028.md` — `revisit: 2026-09-08`,
 > and hunter writes that packet the day the requisition exists and not before.
+>
+> ### ✅ Checked again today, 2026-09-07: the requisition has NOT posted early.
+> Evercore's public vacancy list carries exactly one live item — *"Evercore 2027 Summer
+> Internship Wealth Management Panel"* (17 Sept) — and no 2028 Summer Analyst application.
+> **That is confirmation, not a problem:** the stated open date is tomorrow. **Tomorrow's pass
+> writes that packet.**
+>
+> ⚠ **And do not register for that Wealth Management panel.** It is *"for prospective 2027
+> Interns"* — Evercore's Summer 2027 seat is the penultimate summer for the **class of 2028**,
+> not yours. Turning up to it nine days before your own cycle opens at the same firm is a bad
+> first impression for no gain. Boarded at 45 (`watch`) purely so no future pass mistakes it for
+> an opening: `roles/evercore-wealth-management-panel-2027.md`.
 
 ---
 

@@ -2,7 +2,7 @@
 source_id: 2026-09-07-a-verifier-guided-explainable-reasoning-framework-with-gold
 clipping_path: C:\Users\lionelke\Downloads\JARVIS\JARVIS\wiki\raw\web\2026-09-07-a-verifier-guided-explainable-reasoning-framework-with-gold.md
 queued: 2026-09-07 14:44:55
-status: pending
+status: ingested
 ---
 
 # Brief: Verifier-Guided Reasoning with Symbolic Verification and RLVR

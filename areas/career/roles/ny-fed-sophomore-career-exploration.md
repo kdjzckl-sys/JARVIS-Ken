@@ -312,3 +312,9 @@ https://rb.wd5.myworkdayjobs.com/FRS/job/New-York-NY/XMLNAME-2027-Summer-Intern-
   desks, eleven of which are not automation seats. The automation case lives in the cover letter.
 - 2026-09-06 — **CRM: three Federal Reserve Bank of New York contacts already on file.** Handed to
   extro as a dated fact, not as a drafted ask — the cluster now carries a 22-day clock.
+
+- 2026-09-07 — **Re-verified first-party on the Fed's own Workday tenant. Unchanged — 21 days.**
+  Verbatim: *"The application deadline is September 28th, 2026 (11:59 PM EST)"* and *"Expected
+  graduation between Winter 2028 & Spring 2029"*. **Not queued today**, and the reason is the cap
+  rather than the role: four items close before it. It is the highest-scoring dated role on the
+  board that is not on the queue page, and it is first in line when Anthropic closes on 09-12.
