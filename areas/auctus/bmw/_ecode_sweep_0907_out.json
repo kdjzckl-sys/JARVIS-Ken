@@ -1722,5 +1722,314 @@
 "code": "ME0068",
 "hits": [],
 "n_rows": 0
+},
+"Borough of Metuchen": {
+"code": "ME1460",
+"hits": [],
+"n_rows": 0
+},
+"Township of Middle": {
+"code": "MI1250",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Middlesex": {
+"code": "MI0188",
+"hits": [
+{
+"ord": "Ord. No. 2174",
+"adopted": "2026-07-14",
+"subject": "Certificates, Birth, Death and Marriage Amendment Ch 154"
+}
+],
+"n_rows": 16
+},
+"Borough of Midland Park": {
+"code": "MI0485",
+"hits": [
+{
+"ord": "Ord. No. 06-2026",
+"adopted": "2026-05-14",
+"subject": "Building and Housing Amendment Ch 10"
+},
+{
+"ord": "Ord. No. 10-2026",
+"adopted": "2026-05-28",
+"subject": "Fees and Charges Amendment Ch 90"
+}
+],
+"n_rows": 11
+},
+"Borough of Milford": {
+"code": "MI0903",
+"hits": [],
+"n_rows": 0
+},
+"Township of Millburn": {
+"code": "MI4080",
+"hits": [],
+"n_rows": 28
+},
+"Township of Millstone": {
+"code": "MI0357",
+"hits": [
+{
+"ord": "Ord. No. 26-09",
+"adopted": "2026-04-15",
+"subject": "Building and Housing Amendment Ch 14"
+}
+],
+"n_rows": 8
+},
+"Borough of Millstone": {
+"code": "MI4042",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Milltown": {
+"code": "MI0642",
+"hits": [
+{
+"ord": "Ord. No. 26-1590",
+"adopted": "2026-07-20",
+"subject": "Building and Housing Amendment Ch 15"
+}
+],
+"n_rows": 11
+},
+"City of Millville": {
+"code": "MI1908",
+"hits": [],
+"n_rows": 14
+},
+"Township of Mine Hill": {
+"code": "MI3185",
+"hits": [],
+"n_rows": 0
+},
+"County of Monmouth": {
+"code": "MO4033",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Monmouth Beach": {
+"code": "MO3812",
+"hits": [],
+"n_rows": 0
+},
+"Township of Monroe": {
+"code": "MO0544",
+"hits": [],
+"n_rows": 0
+},
+"Township of Montague": {
+"code": "MO0624",
+"hits": [],
+"n_rows": 0
+},
+"Township of Montclair": {
+"code": "MO0769",
+"hits": [],
+"n_rows": 0
+},
+"Township of Montgomery": {
+"code": "MO4095",
+"hits": [],
+"n_rows": 1
+},
+"Borough of Montvale": {
+"code": "MO0150",
+"hits": [
+{
+"ord": "Ord. No. 2026-1594",
+"adopted": "2026-06-11",
+"subject": "Construction Codes, Uniform: Building Department Fees Waiver for Senior Citizens Amendment Ch 170 Art VI"
+}
+],
+"n_rows": 3
+},
+"Township of Montville": {
+"code": "MO0752",
+"hits": [],
+"n_rows": 12
+},
+"Borough of Moonachie": {
+"code": "MO4066",
+"hits": [],
+"n_rows": 1
+},
+"Township of Moorestown": {
+"code": "MO1116",
+"hits": [],
+"n_rows": 3
+},
+"Township of Morris": {
+"code": "MO0306",
+"hits": [],
+"n_rows": 10
+},
+"Borough of Morris Plains": {
+"code": "MO0731",
+"hits": [],
+"n_rows": 2
+},
+"Town of Morristown": {
+"code": "MO0747",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Mount Arlington": {
+"code": "MO1481",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Mount Ephraim": {
+"code": "MO0405",
+"hits": [],
+"n_rows": 0
+},
+"Township of Mount Holly": {
+"code": "MO1235",
+"hits": [],
+"n_rows": 1
+},
+"Township of Mount Laurel": {
+"code": "MO0794",
+"hits": [],
+"n_rows": 0
+},
+"Township of Mount Olive": {
+"code": "MO0360",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Mountain Lakes": {
+"code": "MO1514",
+"hits": [],
+"n_rows": 5
+},
+"Township of Mullica": {
+"code": "MU0269",
+"hits": [],
+"n_rows": 5
+},
+"Township of Neptune": {
+"code": "NE0517",
+"hits": [
+{
+"ord": "Ord. No. 26-18",
+"adopted": "2026-05-11",
+"subject": "Establishing Permits for Film and Television Production"
+}
+],
+"n_rows": 27
+},
+"Borough of Neptune City": {
+"code": "NE0577",
+"hits": [],
+"n_rows": 1
+},
+"Borough of Netcong": {
+"code": "NE0413",
+"hits": [
+{
+"ord": "Ord. No. 2026-21",
+"adopted": "2026-07-09",
+"subject": "Police Department: Fees Amendment Ch 54 Art IV"
+}
+],
+"n_rows": 3
+},
+"Township of New Hanover": {
+"code": "NE1374",
+"hits": [],
+"n_rows": 0
+},
+"Municipal Clerks of New Jersey Desk Reference": {
+"code": "MU4129",
+"hits": [],
+"n_rows": 0
+},
+"NJLM Ordinance and Shared Services Library": {
+"code": "NE3548",
+"hits": [],
+"n_rows": 0
+},
+"Borough of New Milford": {
+"code": "NE0287",
+"hits": [],
+"n_rows": 0
+},
+"Borough of New Providence": {
+"code": "NE1158",
+"hits": [],
+"n_rows": 5
+},
+"City of Newark": {
+"code": "NE4043",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Newfield": {
+"code": "NE0351",
+"hits": [],
+"n_rows": 0
+},
+"Town of Newton": {
+"code": "NE2921",
+"hits": [
+{
+"ord": "Ord. No. 2026-15",
+"adopted": "2026-08-10",
+"subject": "Property Maintenance: Property Maintenance Board of Appeals Ch 213"
+}
+],
+"n_rows": 1
+},
+"Borough of North Arlington": {
+"code": "NO0519",
+"hits": [],
+"n_rows": 7
+},
+"Township of North Brunswick": {
+"code": "NO0467",
+"hits": [],
+"n_rows": 0
+},
+"Borough of North Caldwell": {
+"code": "NO0390",
+"hits": [],
+"n_rows": 0
+},
+"Borough of North Haledon": {
+"code": "NO1017",
+"hits": [],
+"n_rows": 0
+},
+"Borough of North Plainfield": {
+"code": "NO4107",
+"hits": [],
+"n_rows": 12
+},
+"City of North Wildwood": {
+"code": "NO0238",
+"hits": [],
+"n_rows": 1
+},
+"City of Northfield": {
+"code": "NO0505",
+"hits": [
+{
+"ord": "Ord. No. 13-2026",
+"adopted": "2026-07-14",
+"subject": "Construction Codes, Uniform: General. Amendment; Rental Unit Registration Amendment Ch 128 Art I , Ch 275 Res. No. 175-2026 pdf 20"
+}
+],
+"n_rows": 4
+},
+"Borough of Northvale": {
+"code": "NO0335",
+"hits": [],
+"n_rows": 0
 }
 }
