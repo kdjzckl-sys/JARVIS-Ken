@@ -312,3 +312,8 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - [2026-09-06 22:50] feed-puller dropped 2 new clipping(s) into the triage queue
 
 - [reels] Alt. Ego re-render COMPLETE: all 41 reels current, covers exported. Nothing is blocking a post. (2026-09-07)
+[2026-09-07T13:49:13] [P0] chairman escalation — jarvis: Hermes Day 40+: Midas + Pagani still Unknown agent — Alt. Ego content chain dead; entire reel library (41/41 rendered) cannot be supported by agents until profiles are fixed  Brief: JARVIS/wiki/raw/agents/chairman/2026-09-06-executive-brief.md
+[2026-09-07T13:49:13] [P1] chairman escalation — auctus: EFK Group: next_touch 09-03 was 4d overdue as of 09-07 — call Randy (Head of AI) 609-393-5838 today; only deal at meeting stage, decays without immediate contact  Brief: JARVIS/wiki/raw/agents/chairman/2026-09-06-executive-brief.md
+[2026-09-07T13:49:13] [P1] chairman escalation — auctus: BHS Richard Woodhold 551-655-4130: 19d since warm convo naming lead-gen pain — proposal ready, never sent; call today and send  Brief: areas/auctus/lambo/board.md
+[2026-09-07T13:49:13] [P1] chairman escalation — alt-ego: Alt. Ego: 41/41 reels rendered and brand-conformant — post reel #1 today (10 min, no agents); fix backend .env (5 vars, minutes) to unblock 0-to-first-user; both are Kenneth-only  Brief: areas/alt-ego/state.md
+[2026-09-07T13:49:13] [P1] chairman escalation — auctus: 25 NJ title+settlement leads (BMW 09-01, routed dyno 09-02): cruise+apex sequences staged and awaiting approval — activate the title vertical  Brief: JARVIS/wiki/raw/agents/chairman/2026-09-03-executive-brief.md
