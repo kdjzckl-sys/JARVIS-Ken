@@ -16,7 +16,7 @@ draft, run `log-post.ps1 register`; a few days later `log-post.ps1 outcome -Id <
 reminds you which posts still need an outcome logged. No [GT] lessons yet - the log
 is empty until you post + log the first ones.
 
-<!-- reflect-artifact: post.md|1526|20260906010102 -->
+<!-- reflect-artifact: post.md|1646|20260907171953 -->
 ## Lessons (newest first)
 - [les-00013] helpful=0 harmful=0 seen=2026-09-05 [2026-09-05] Name a repetition count (not just a dollar figure or duration) to convert a cost into a competence threat - e.g. "eight times running" makes the failure read as embarrassing, not just expensive, because it signals the same reviewer kept missing it, not that a single mistake occurred. Evidence: the artifact explicitly names this mechanism ("Someone approves that total eight times running before anyone catches it, which is what makes it embarrassing and not just expensive") - the repetition count carries a distinct psychological register (competence/shame) from the dollar figure or the elapsed-time frame already covered by existing lessons.
 - [les-00012] helpful=0 harmful=0 seen=2026-09-04 [2026-09-04] You've hit your monthly spend limit raise it at claude.ai/settings/usage?from=cc_cli_limit_message your session limit resets 2:20pm (America/New_York).

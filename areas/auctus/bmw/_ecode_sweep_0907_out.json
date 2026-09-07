@@ -1217,5 +1217,510 @@
 "code": "HO0333",
 "hits": [],
 "n_rows": 0
+},
+"Borough of Hopatcong": {
+"code": "HO0258",
+"hits": [],
+"n_rows": 0
+},
+"Township of Hope": {
+"code": "HO4092",
+"hits": [],
+"n_rows": 0
+},
+"Township of Hopewell": {
+"code": "HO4061",
+"hits": [
+{
+"ord": "Ord. No. 26-1870",
+"adopted": "2026-04-13",
+"subject": "Administration Amendment; Building and Housing Amendment; Streets and Sidewalks Amendment; Land Use and Development Amendment; Rec"
+},
+{
+"ord": "Ord. No. 26-1871",
+"adopted": "2026-04-13",
+"subject": "Granting Consent to New Jersey American Water Company, Inc. to Provide Water Service and the Construction, Expansion and Maintenan"
+},
+{
+"ord": "Ord. No. 26-1875",
+"adopted": "2026-05-04",
+"subject": "Fees and Permits Amendment; Limousines and Livery Services Ch 10"
+},
+{
+"ord": "Ord. No. 26-1876",
+"adopted": "2026-05-04",
+"subject": "Fees and Permits Amendment Ch 10"
+},
+{
+"ord": "Ord. No. 26-1877",
+"adopted": "2026-05-18",
+"subject": "Fees and Permits Amendment Ch 10"
+}
+],
+"n_rows": 23
+},
+"Borough of Hopewell": {
+"code": "HO4030",
+"hits": [],
+"n_rows": 0
+},
+"Township of Howell": {
+"code": "HO2064",
+"hits": [
+{
+"ord": "Ord. No. O-26-16",
+"adopted": "2026-06-23",
+"subject": "General Provisions: General Penalty Amendment; Housing Code; Rental Property: Rental Property Amendment Ch 1 Art II , Ch 178 Art I"
+}
+],
+"n_rows": 11
+},
+"Hudson County": {
+"code": "HU2724",
+"hits": [],
+"n_rows": 0
+},
+"Township of Independence": {
+"code": "IN0858",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Interlaken": {
+"code": "IN4101",
+"hits": [],
+"n_rows": 1
+},
+"Township of Irvington": {
+"code": "IR0792",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Island Heights": {
+"code": "IS0521",
+"hits": [],
+"n_rows": 0
+},
+"Township of Jackson": {
+"code": "JA0364",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Jamesburg": {
+"code": "JA4104",
+"hits": [],
+"n_rows": 0
+},
+"Township of Jefferson": {
+"code": "JE0145",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Keansburg": {
+"code": "KE4105",
+"hits": [],
+"n_rows": 0
+},
+"Town of Kearny": {
+"code": "KE0411",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Kenilworth": {
+"code": "KE0695",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Keyport": {
+"code": "KE3913",
+"hits": [],
+"n_rows": 19
+},
+"Township of Kingwood": {
+"code": "KI0708",
+"hits": [],
+"n_rows": 4
+},
+"Borough of Kinnelon": {
+"code": "KI0423",
+"hits": [],
+"n_rows": 12
+},
+"Township of Knowlton": {
+"code": "KN1730",
+"hits": [],
+"n_rows": 48
+},
+"Township of Lacey": {
+"code": "LA0472",
+"hits": [],
+"n_rows": 8
+},
+"Township of Lafayette": {
+"code": "LA4083",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Lake Como": {
+"code": "LA4102",
+"hits": [],
+"n_rows": 11
+},
+"Borough of Lakehurst": {
+"code": "LA4045",
+"hits": [],
+"n_rows": 44
+},
+"Township of Lakewood": {
+"code": "LA4064",
+"hits": [],
+"n_rows": 9
+},
+"City of Lambertville": {
+"code": "LA4026",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Laurel Springs": {
+"code": "LA0432",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Lavallette": {
+"code": "LA0248",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Lawnside": {
+"code": "LA0603",
+"hits": [],
+"n_rows": 0
+},
+"Township of Lawrence": {
+"code": "LA1498",
+"hits": [],
+"n_rows": 0
+},
+"Township of Lebanon": {
+"code": "LE2241",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Leonia": {
+"code": "LE0835",
+"hits": [
+{
+"ord": "Ord. No. 2026-14",
+"adopted": "2026-04-20",
+"subject": "Property Maintenance: Inspection Certificates Amendment Ch 212 Art XI Ord. No. 2026-15 (2026-05-04) pdf 2026-05-04 Fees: Schedule "
+}
+],
+"n_rows": 24
+},
+"Township of Liberty": {
+"code": "LI0991",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Lincoln Park": {
+"code": "LI0914",
+"hits": [],
+"n_rows": 9
+},
+"City of Linden": {
+"code": "LI4062",
+"hits": [],
+"n_rows": 46
+},
+"Borough of Lindenwold": {
+"code": "LI0801",
+"hits": [
+{
+"ord": "Ord. No. 2026-09",
+"adopted": "2026-04-08",
+"subject": "Fees: Fee Schedule Amendment Ch 150 Art I"
+},
+{
+"ord": "Ord. No. 2026-13",
+"adopted": "2026-05-13",
+"subject": "Fees: Development Fees Amendment Ch 150 Art II"
+},
+{
+"ord": "Ord. No. 2026-15",
+"adopted": "2026-06-10",
+"subject": "Certificates of Occupancy: Change of Ownership Amendment Ch 105 Art II"
+},
+{
+"ord": "Ord. No. 2026-16",
+"adopted": "2026-06-10",
+"subject": "Certificates of Occupancy: Nonconforming Dwelling Units Amendment Ch 105 Art IIA"
+},
+{
+"ord": "Ord. No. 2026-17",
+"adopted": "2026-06-10",
+"subject": "Certificates of Occupancy: Dwelling Units Amendment Ch 105 Art I"
+},
+{
+"ord": "Ord. No. 2026-19",
+"adopted": "2026-06-10",
+"subject": "Property Maintenance Code: Enforcement Amendment Ch 240 Art IV"
+},
+{
+"ord": "Ord. No. 2026-20",
+"adopted": "2026-06-10",
+"subject": "Property Maintenance Code: Enforcement Amendment Ch 240 Art IV"
+},
+{
+"ord": "Ord. No. 2026-21",
+"adopted": "2026-06-10",
+"subject": "Property Maintenance Code: Enforcement Amendment Ch 240 Art IV"
+}
+],
+"n_rows": 18
+},
+"City of Linwood": {
+"code": "LI0186",
+"hits": [],
+"n_rows": 10
+},
+"Township of Little Egg Harbor": {
+"code": "LI2070",
+"hits": [],
+"n_rows": 6
+},
+"Township of Little Falls": {
+"code": "LI2066",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Little Ferry": {
+"code": "LI0718",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Little Silver": {
+"code": "LI4031",
+"hits": [],
+"n_rows": 0
+},
+"Township of Livingston": {
+"code": "LI1238",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Lodi": {
+"code": "LO0288",
+"hits": [],
+"n_rows": 0
+},
+"Township of Logan": {
+"code": "LO0702",
+"hits": [],
+"n_rows": 14
+},
+"Township of Long Beach": {
+"code": "LO1479",
+"hits": [
+{
+"ord": "Ord. No. 26-03C",
+"adopted": "2026-05-04",
+"subject": "Fees, Licenses, Bonds and Permits Amendment; Block Parties; Film Production Permits; Parks and Recreation: Violations and Penaltie"
+},
+{
+"ord": "Ord. No. 26-06C",
+"adopted": "2026-05-04",
+"subject": "Affordable Housing Development Fees for Residential and Nonresidential Development"
+},
+{
+"ord": "Ord. No. 26-11C",
+"adopted": "2026-08-03",
+"subject": "Fees, Licenses, Bonds and Permits Amendment; Peddling and Soliciting Amendment; Zoning Amendment Ch 82 , Ch 139 , Ch 205"
+}
+],
+"n_rows": 5
+},
+"City of Long Branch": {
+"code": "LO1625",
+"hits": [
+{
+"ord": "Ord. No. O-16-26",
+"adopted": "2026-07-22",
+"subject": "Property Maintenance: Adoption of 2021 International Property Maintenance Code Amendment Ch 262 Art II"
+}
+],
+"n_rows": 4
+},
+"Township of Long Hill": {
+"code": "PA0262",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Longport": {
+"code": "LO0700",
+"hits": [],
+"n_rows": 10
+},
+"Township of Lopatcong": {
+"code": "LO0488",
+"hits": [],
+"n_rows": 0
+},
+"Township of Lower": {
+"code": "LO2036",
+"hits": [
+{
+"ord": "Ord. No. 2026-13",
+"adopted": "2026-07-06",
+"subject": "Parks and Recreation Areas: Fees and Reimbursements Amendment Ch 475 Art IV"
+}
+],
+"n_rows": 3
+},
+"Township of Lumberton": {
+"code": "LU1362",
+"hits": [],
+"n_rows": 0
+},
+"Township of Lyndhurst": {
+"code": "LY4106",
+"hits": [
+{
+"ord": "Ord. No. 3271-26",
+"adopted": "2026-07-21",
+"subject": "Building and Housing Amendment Ch 8"
+}
+],
+"n_rows": 4
+},
+"Borough of Madison": {
+"code": "MA0608",
+"hits": [],
+"n_rows": 7
+},
+"Township of Mahwah": {
+"code": "MA0529",
+"hits": [],
+"n_rows": 23
+},
+"Township of Manalapan": {
+"code": "MA0726",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Manasquan": {
+"code": "MA0368",
+"hits": [],
+"n_rows": 0
+},
+"Township of Manchester": {
+"code": "MA0531",
+"hits": [],
+"n_rows": 3
+},
+"Township of Mannington": {
+"code": "MA1835",
+"hits": [],
+"n_rows": 0
+},
+"Township of Mansfield": {
+"code": "MA2843",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Mantoloking": {
+"code": "MA4063",
+"hits": [],
+"n_rows": 3
+},
+"Township of Mantua": {
+"code": "MA0594",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Manville": {
+"code": "MA4094",
+"hits": [],
+"n_rows": 0
+},
+"Township of Maple Shade": {
+"code": "MA0445",
+"hits": [],
+"n_rows": 0
+},
+"Township of Maplewood": {
+"code": "MA1203",
+"hits": [],
+"n_rows": 6
+},
+"Margate City": {
+"code": "MA0562",
+"hits": [
+{
+"ord": "Ord. No. 07-2026",
+"adopted": "2026-05-21",
+"subject": "Mercantile Licensing: Traveling Merchantile License and Use of Facilities Permit Ch 183"
+},
+{
+"ord": "Ord. No. 10-2026",
+"adopted": "2026-07-16",
+"subject": "Fees Amendment Ch 132"
+}
+],
+"n_rows": 13
+},
+"Township of Marlboro": {
+"code": "MA0373",
+"hits": [],
+"n_rows": 1
+},
+"Borough of Matawan": {
+"code": "MA1543",
+"hits": [],
+"n_rows": 0
+},
+"Township of Maurice River": {
+"code": "MA4032",
+"hits": [],
+"n_rows": 2
+},
+"Borough of Maywood": {
+"code": "MA0956",
+"hits": [],
+"n_rows": 5
+},
+"Township of Medford": {
+"code": "ME0295",
+"hits": [],
+"n_rows": 2
+},
+"Borough of Medford Lakes": {
+"code": "ME1961",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Mendham": {
+"code": "ME0530",
+"hits": [],
+"n_rows": 0
+},
+"Township of Mendham": {
+"code": "ME2252",
+"hits": [
+{
+"ord": "Ord. No. 11-2026",
+"adopted": "2026-06-22",
+"subject": "Fees Amendment Ch 160"
+}
+],
+"n_rows": 10
+},
+"County of Mercer": {
+"code": "ME2189",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Merchantville": {
+"code": "ME0068",
+"hits": [],
+"n_rows": 0
 }
 }
