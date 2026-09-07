@@ -127,3 +127,13 @@ exactly the aggregator-paraphrase error that scored Amex at 66 for 23 days.
 - 2026-09-06 — **Filed the correction to `ROLE-SPEC.md`'s class-year table.** Its Summer 2028 row
   reads *"opens ~early–mid 2027"*; Evercore and Deutsche Bank both contradict it in writing.
   **`ROLE-SPEC.md` updated the same day so no future pass reasons from the old date.**
+
+- 2026-09-07 — **Checked the Evercore candidate portal today. The 2028 Summer Analyst requisition
+  is NOT yet posted.** The public vacancy list carries exactly one item — *"Evercore 2027 Summer
+  Internship Wealth Management Panel"* (17 Sept 2026) — and no 2028 Summer Analyst application.
+  **This is consistent with the recorded open date of 2026-09-08, which is tomorrow**, and is
+  therefore confirmation rather than a problem. `status: watch` and `revisit: 2026-09-08` both
+  stand. **No packet was written again today, deliberately and for the same reason as 09-06:
+  writing a packet against a requisition that does not exist means writing against a guess about
+  its contents.** The moment it posts it becomes the highest-value packet on this board — 69 days
+  to the stated 2026-11-15 close as of today.

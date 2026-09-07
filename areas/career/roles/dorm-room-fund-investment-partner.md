@@ -337,3 +337,12 @@ application tells them.**
   `aaron-price.md` and `sari-azout.md` remain hard-barred. Apply cold.
   **Held at #1 in the queue and it is now one of only TWO items on it.**
 - 2026-08-24 - **Re-verified LIVE first-party at `join.dormroomfund.com`. Deadline UNCHANGED and re-quoted verbatim:** *"The deadline to apply is 11:59PM ET on 9/17 for applicants to NY & Midwest, Philly & Southeast, and Boston & Northeast teams, and 11:59PM PT on 10/1 for applicants to SF & West Coast team."* **24 DAYS.** **Apply URL re-read against the first-party page per lesson les-00001 and CONFIRMED CORRECT** - the page still publishes `https://airtable.com/appqmPpADYnxsdX19/shrqSqeIWppZTobUN`, so the 08-17 correction held and did not drift back. Eligibility re-quoted and unchanged, with two added first-party details captured today: **"Cannot be a high school student"** and **"International students must attend U.S. or Canadian colleges."** No change to score (89) or status.
+
+- 2026-09-07 — **Re-verified first-party. Still open — 10 days.** `join.dormroomfund.com` states
+  verbatim: *"Applications close 09/17 for Philly & Southeast, NY & Midwest, and Boston &
+  Northeast, and 10/1 for SF & West Coast."* **He is NY & Midwest, so his date is 09/17, not
+  10/1** — the later date belongs to a chapter he is not applying to and must not be read as his.
+  Time commitment re-confirmed at *"10-15 hours per week, on average"*. The Airtable form returns
+  HTTP 200. **Still blocked on exactly one thing: the named investment pick, which is his to make
+  and which hunter will not invent.** Research remains parked in
+  `areas/career/drf-investment-pick-prep.md`.

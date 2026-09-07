@@ -3,9 +3,10 @@ title: Agentic RL Training
 type: concept
 created: 2026-07-01
 last_updated: 2026-09-04
-sources: [2026-07-01-literesearcher-a-scalable-agentic-rl-training-framework-for, 2026-08-03-role-agent-bootstrapping-llm-agents-via-dual-role-evolution, 2026-08-11-acevo-adversarial-co-evolution-of-problem-distributions-and, 2026-08-12-cusearch-curriculum-rollout-sampling-via-search-depth-for-ag, 2026-08-12-memory-augmented-reinforcement-learning-agent-for-cad-genera, 2026-08-18-listen-reason-and-segment-aligning-lalms-with-editorial-judg, 2026-08-25-reinforcing-the-worlds-edge-a-continual-learning-problem-in, 2026-09-04-coral-towards-autonomous-multi-agent-evolution-for-open-ende]
+sources: [2026-07-01-literesearcher-a-scalable-agentic-rl-training-framework-for, 2026-08-03-role-agent-bootstrapping-llm-agents-via-dual-role-evolution, 2026-08-11-acevo-adversarial-co-evolution-of-problem-distributions-and, 2026-08-12-cusearch-curriculum-rollout-sampling-via-search-depth-for-ag, 2026-08-12-memory-augmented-reinforcement-learning-agent-for-cad-genera, 2026-08-18-listen-reason-and-segment-aligning-lalms-with-editorial-judg, 2026-08-25-reinforcing-the-worlds-edge-a-continual-learning-problem-in, 2026-09-04-coral-towards-autonomous-multi-agent-evolution-for-open-ende, 2026-09-07-a-verifier-guided-explainable-reasoning-framework-with-gold]
 tags: [reinforcement-learning, llm-agents, deep-research, training-paradigm]
 status: stub
+last_updated: 2026-09-07
 ---
 
 # Agentic RL Training
@@ -103,6 +104,27 @@ The survival-horizon bound provides the principled expiry criterion: once ε × 
 
 Abstract only. See [[invariant-core]] and [[continual-rl-multi-agent]] for concept pages.
 
+## Ninth axis: Verifier-Guided RLVR (2026-09-07)
+
+Ninth axis: RLVR where the reward signal is constructed from symbolic domain verifiers — not a trained reward model, not human feedback, not process-prediction alignment. A task-aware MoE router dispatches each problem to its domain verifier (FOL/Z3 for logic; formula + unit-aware solver for physics), and verifier feedback drives three downstream uses: candidate evaluation, self-revision, and RLVR reward construction.
+
+**Key result** on 438 held-out educational QA examples (Qwen2.5-3B-Instruct): RLVR increases P3 (reasoning depth + explainability) from 50.68% to 72.20% (+21.52pp) while hybrid P1 (answer correctness) remains approximately stable at 55.94%. Self-consistency alone adds +1.37pp on P1; symbolic verification provides the remaining hybrid P1 gain. RLVR and symbolic verification improve different dimensions and are complementary.
+
+**Gold-anchored initialization**: QLoRA fine-tuning anchored to authoritative gold answers precedes RLVR. This prevents reward hacking — without the anchor, the policy could learn to satisfy the verifier surface-level criteria without improving reasoning quality. Analogous role to the KL anchor in [[anchored-supervised-fine-tuning]], but applied as a pre-RLVR seam rather than a data-quality filter.
+
+**Positioning against eight prior axes**:
+- LiteResearcher: *environment stability* (stable virtual world for RL)
+- Role-Agent: *process reward signal quality* (world-model prediction alignment)
+- ACEvo: *training distribution* (adversarial co-evolution)
+- CuSearch: *batch sampling* (depth-aware update reallocation)
+- Memory-augmented RL: *retrieval policy* (utility-trained retrieval under hard constraints)
+- AudioChaps: *cross-modal generality* (GRPO for editorial-alignment audio tasks)
+- Invariant core theory: *formal degradation* (survival-horizon bound for learned structures)
+- CORAL: *inference-time evolution* (shared persistent memory, no gradient RL)
+- **This axis**: *verifier-grounded reward construction* — domain verifiers as the authoritative, deterministic reward signal; the reward cannot be gamed by pattern-matching because the verifier is formal and task-specific.
+
+**P1/P2/P3 evaluation framework** (portable): P1 = answer correctness; P2 = evidence/unit consistency; P3 = reasoning depth + explainability. Abstract only. See [[verifier-guided-rlvr]] for the concept page.
+
 ## Sources
 
 - [[2026-07-01-literesearcher-a-scalable-agentic-rl-training-framework-for]] — founding source; abstract only
@@ -113,6 +135,7 @@ Abstract only. See [[invariant-core]] and [[continual-rl-multi-agent]] for conce
 - [[2026-08-18-listen-reason-and-segment-aligning-lalms-with-editorial-judg]] — AudioChaps; GRPO + CoT for LALM audio chapterization; +49 F1 points over SOTA; first audio-modality GRPO instance; abstract only
 - [[2026-08-25-reinforcing-the-worlds-edge-a-continual-learning-problem-in]] — invariant core + survival horizon; formal degradation theory for RL structures in decentralized Markov games; conditioning theorem (sharp bound ε/p₀); two registered 64-stream studies; abstract only
 - [[2026-09-04-coral-towards-autonomous-multi-agent-evolution-for-open-ende]] — CORAL autonomous multi-agent evolution; NOT gradient-based RL — pure LLM-based inference-time evolution with shared persistent memory; SOTA on 10 tasks; 3-10× improvement over fixed evolutionary baselines; 1363→1103 on Anthropic kernel task; the cluster's strongest positive result for persistent-memory multi-agent coordination; abstract only
+- [[2026-09-07-a-verifier-guided-explainable-reasoning-framework-with-gold]] — verifier-guided RLVR; symbolic verifiers as reward signal; P1/P2/P3 evaluation decomposition; RLVR +21.52pp on reasoning depth, symbolic verification provides answer-reliability gain; gold-anchored QLoRA initialization; abstract only
 
 ## Eighth axis: CORAL — Autonomous Multi-Agent Evolution (2026-09-04)
 

@@ -328,3 +328,6 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-09-07 14:25] mercedes SKIPPED — daily budget $30 hit (today: $46.9330916)
 [2026-09-07 14:34] lambo ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\lambo\2026-09-07T14-30-39.log) (turns=14, cost=$0.9145)
 - [2026-09-07 14:35] feed-puller dropped 5 new clipping(s) into the triage queue
+- [2026-09-07 14:38] clipping ingested (auto): **A Structured Debate-Mixture-of-Agents Framework for Complex Clinical Diagnostic Decision Support**
+[2026-09-07 14:45] ferrari SKIPPED — daily budget $30 hit (today: $48.8341931)
+[2026-09-07 14:50] extro SKIPPED — daily budget $30 hit (today: $48.8341931)

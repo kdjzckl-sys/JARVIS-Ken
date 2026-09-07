@@ -77,17 +77,29 @@ only thing that ever disqualifies Mathematical Finance from a finance-major-gate
 **Class-year math: this is one of the few postings where his year is the ticket rather than the
 obstacle.** Nothing to work around.
 
-**Dates — all verbatim from DB's own events feed, retrieved 2026-09-06:**
+**Dates — all verbatim from DB's own events feed, RE-RETRIEVED AND RE-CONFIRMED 2026-09-07. Days-left recomputed as of 2026-09-07:**
 
 | Session | Event | **Registration deadline** | Days left |
 |---|---|---|---|
-| Institutional Cash Management | 2026-09-10, 5:00–6:00pm | **September 8th at 8PM EST** | **2** |
-| Strategic Corporate Lending | 2026-09-15, 5:00–6:00pm | **September 11th at 8PM EST** | **5** |
-| Corporate Cash Management | 2026-09-22, 5:00–6:00pm | **September 18th at 8PM EST** | **12** |
+| Institutional Cash Management | 2026-09-10, 5:00–6:00pm | **September 8th at 8PM EST** | **1** |
+| Strategic Corporate Lending | 2026-09-15, 5:00–6:00pm | **September 11th at 8PM EST** | **4** |
+| Corporate Cash Management | 2026-09-22, 5:00–6:00pm | **September 18th at 8PM EST** | **11** |
 
 **Also live, same feed, no eligibility bar stated:** *Deutsche Bank Early Careers Recruitment
 Info Session* — **2026-09-08, 4:00–5:00pm virtual**, and it **repeats on 2026-10-08, 2026-11-10
 and 2026-12-10.** Missing the first costs nothing; there are three more.
+
+> **⚠ 2026-09-07 — that Early Careers session had a deadline this file never recorded, and it is
+> tonight.** Its stated *"Registration Deadline: 11:59pm EST, September 7th, 2026"* was in the
+> feed on 09-06 and was not captured; the line above recorded only the session date. **It is now
+> its own role file** — `deutsche-bank-early-careers-info-session.md`, score 74 — because it is a
+> separate programme with separate eligibility and a separate recurring cadence.
+>
+> **What this file got right, recorded so the lesson is the correct one:** the three Insight
+> Series rows above have always separated *event date* from *registration deadline* correctly.
+> The defect was never in this table — it was that a fourth event was carried in the packet's
+> link list as a bare URL with only its session date beside it. **A link in a packet without its
+> own deadline is an untracked deadline.**
 
 ## Referral path
 
@@ -97,7 +109,7 @@ extro.
 ## Packet
 
 **Employer:** Deutsche Bank AG · **Role:** Virtual Insight Series, Corporate Bank ·
-**Nearest registration deadline 2026-09-08, 8PM EST — 2 DAYS** ·
+**Nearest registration deadline 2026-09-08, 8PM EST — 1 DAY** ·
 **Time to submit: ~2 minutes per session, ~6 minutes for all three.**
 
 **Register at** (each session is a separate link, all retrieved from DB's own feed):
@@ -107,7 +119,7 @@ extro.
 | Institutional Cash Management | http://db.recsolu.com/app/collect/event/C_38jqs1kGUKpJT73k1TlA |
 | Strategic Corporate Lending | http://db.recsolu.com/app/collect/event/_yN1gDt6eyK7WoY7H7Su3g |
 | Corporate Cash Management | http://db.recsolu.com/app/collect/event/AQWdujo2yvzx3ZU4Z8S3DA |
-| Early Careers Info Session (2026-09-08) | http://db.recsolu.com/app/collect/event/YFj83aiwLRHC8pVbk88Ynw |
+| ⏰ Early Careers Info Session — **registration closes TONIGHT, 2026-09-07 11:59pm EST**; now tracked in its own file `deutsche-bank-early-careers-info-session.md` | http://db.recsolu.com/app/collect/event/YFj83aiwLRHC8pVbk88Ynw |
 
 **CV to attach if asked: `Lionel, Kenneth Resume - FINANCE.pdf`** from
 `C:\Users\lionelke\Downloads\resume-2026-08\`.
@@ -177,3 +189,12 @@ schools DB does not visit on campus, and how a Seton Hall student should be in t
   *"current sophomores (Class of 2029)"* for **Summer 2028 IBCM and FIC Sales, Trading and
   Structuring**, recruiting in October 2026. `ROLE-SPEC.md`'s "~early–mid 2027" is wrong.
 REVIEWER_LINE_PENDING
+
+- 2026-09-07 — **Re-verified first-party. The sweep's `REFUSED_SSRF` was resolved and it was not a
+  dead link.** All three registration URLs return **HTTP 200** on a real request. The sweep's
+  checker refuses to follow `http://` (these are plain HTTP, not HTTPS) and reported the refusal
+  as a failure. **That is a checker limitation, not a broken apply URL** — recorded per les-00001
+  so a future pass does not demote this role on the same signal. `bin/career/sweep.py` should
+  treat `REFUSED_SSRF` on a known-good host as inconclusive, not FAIL.
+  Dates re-confirmed unchanged from the feed. Days-left recomputed for 2026-09-07: **1 / 4 / 11**.
+  Fourth event split out to its own file — see the box above.

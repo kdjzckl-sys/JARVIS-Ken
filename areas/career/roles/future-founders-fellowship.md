@@ -7,9 +7,9 @@ term: "year-long program"
 class_years: "\"open to 18 to 30 year-olds\" · \"School enrollment is not a factor in Fellowship eligibility\""
 eligible: yes
 location: Remote — "Our Fellowship is mostly virtual, so you can participate from anywhere"
-opens: 2026-09-01
+opens: ""
 closes: ""
-date_confidence: estimated
+date_confidence: estimated   # no close date published; "opens September 2026" is the page's own wording and it did not hold
 score: 63
 score_note: "CORRECTED DOWN 79 -> 63 on 2026-08-12. The 79 rested on 'remote, school enrollment is not a factor'. The prior-cycle page (/fellowship-3/) publishes the operational terms the overview page omits: TWO multi-day in-person retreats in CHICAGO (one mid-fall-semester), weekly fixed-time sessions Tuesdays 4pm CT, and a demonstrated-traction bar (revenue/customers/partnerships). Same defect class as the Susa kill - disqualifying logistics living on a subpage. Not killed: Auctus gives real traction and two retreats a year is survivable where Susa's biweekly SF travel was not."
 apply_url: https://www.futurefounders.com/fellowship-interest/
@@ -20,7 +20,7 @@ crm_link: ""
 packet: none
 sourced: 2026-08-11
 applied: ""
-revisit: 2026-09-01
+revisit: 2026-10-01
 ---
 
 # Future Founders — Fellowship
@@ -157,3 +157,17 @@ matches. No ask generated; extro is 23 drafts deep unsent.
   was held, not demoted, and holding was right.** No change to status, score or dates. The
   08-12 correction to 63 stands: two multi-day Chicago retreats and fixed Tuesday-4pm-CT
   sessions are the real cap.
+
+- 2026-09-07 — **The sweep's 403 was a transient bot wall, not a dead page — re-tested and it
+  renders (les-00003 held).** Do not demote on a 403 here; this is the second consecutive pass
+  where re-testing was the correct move.
+  **But the content is the finding, and it contradicts this file's `opens: 2026-09-01`.**
+  Verbatim from the first-party fellowship page, retrieved 2026-09-07:
+  > *"Applications for the Fellowship are currently closed. Join our waitlist to be the first to
+  > know when 2027 applications open up in September 2026."*
+  **The page is internally inconsistent** — it is September 2026 now and applications are still
+  closed, so its own "open up in September 2026" has not happened yet (or the sentence is stale
+  copy from the prior cycle). **`opens:` is cleared rather than guessed.** No date is invented
+  here; `revisit: 2026-10-01`. Score unchanged at 63 — still `watch`, still never queue-eligible,
+  so this costs no queue slot either way. The Chicago-retreat and Tuesday-4pm-CT logistics
+  recorded on 2026-08-12 remain the real cap.

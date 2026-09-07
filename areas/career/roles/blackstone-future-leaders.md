@@ -178,3 +178,11 @@ tense and stop talking.** Two takes maximum — the third is always worse.
   Confirmed **not** demographically gated. Full packet drafted, ATS PASS on the FINANCE
   variant. **Queued #3 at 39 days**, and flagged that the assessment burden makes the effective
   start-by date much earlier than the deadline.
+
+- 2026-09-07 — **Re-verified first-party against Blackstone's own Workday tenant. Unchanged and
+  still open — 32 days.** The requisition returns *"The deadline to apply is 11:59PM EST on
+  Friday, October 9, 2026"* and *"open to current sophomores graduating between Fall 2028 – Spring
+  2029"*, both verbatim, with `startDate 2026-08-31` and no end date set. **October 9 2026 is
+  in fact a Friday**, so the stated weekday and date agree — the cross-check that would have
+  caught a stale-year copy error. Pymetrics + digital interview must be COMPLETE by the deadline,
+  which is why this is a ~35-minute item and not a five-minute one.

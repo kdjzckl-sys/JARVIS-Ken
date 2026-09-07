@@ -368,3 +368,20 @@ the form shows it to you anyway, do not improvise at 1am. Paste this (100 words)
   question asking for a RESULT contained none, and the packet never connected his speaker-event
   experience to the programme's "Anthropic guest speakers" bullet or offered any club plan.
   All three now in. Revised once.
+
+- 2026-09-07 — **Re-verified. Still open. 5 days.** The programme page still reads *"Applications
+  close 11:59pm PT on September 12"* and *"This is a full school year program that runs from
+  September 2026 to June 2027"*; the Typeform (`ghysMPIY`) returns **HTTP 200**, its own form
+  record reports the form **live with no close screen**, and its title is still *"Claude Campus
+  Ambassadors Application"*. Stipend line unchanged at *"USD3,600 cash stipend"*.
+  > **⚠ A retrieval summarizer asserted today that "the application deadline has passed" and that
+  > this "appears to be a historical page from a previous program cycle" — in the same response in
+  > which it quoted the programme running "September 2026 to June 2027".** It was wrong, and it was
+  > confident. The quoted text was accurate; the conclusion drawn from it was not.
+  > **Recorded because it is the exact failure class ROLE-SPEC was written around** (the May 2022 →
+  > "May 2026" incident): **trust the retrieved quote, never the summarizer's inference about it.**
+  > Had this been obeyed, the highest-edge-fit item on the board would have been killed five days
+  > before its deadline.
+  **Both blockers stand and neither is something hunter can close:** a personal non-SHU email
+  address (a required field), and one real attendance/headcount figure from a Hall Street Fund
+  event.

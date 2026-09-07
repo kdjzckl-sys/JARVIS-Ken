@@ -4,6 +4,15 @@ Chronological, append-only. Ingests, syntheses-filed-back-from-query, and lint p
 
 Entry format — keep the `## [YYYY-MM-DD] <action> | <subject>` prefix consistent so the log stays grep-able: `grep "^## \[" log.md | tail -10`.
 
+## [2026-09-07] ingest | Verifier-Guided Explainable Reasoning Framework with Gold-Anchored QLoRA, Task-Aware MoE, and Group-Relative RLVR (arXiv:2609.05221)
+
+- New source page: `pages/sources/2026-09-07-a-verifier-guided-explainable-reasoning-framework-with-gold.md`
+- New concept page: `pages/concepts/verifier-guided-rlvr.md` — founding source; P1/P2/P3 evaluation decomposition + verifier-guided RLVR mechanism + gold-anchored QLoRA initialization
+- Updated: `pages/concepts/agentic-rl-training.md` — 9th axis added (verifier-grounded reward construction); source added; last_updated 2026-09-07
+- Updated: `pages/concepts/agentic-evaluation.md` — D57 added (P1/P2/P3 three-dimension transparent reasoning evaluation); source added; last_updated 2026-09-07
+- Updated: `pages/entities/auctus-systems-and-ops.md` — source added (Auctus delivery surface #54); comment block added
+- Updated: `index.md` — new source entry; new concept entry [[verifier-guided-rlvr]]; [[agentic-rl-training]] updated to 9 axes; Paper #128 in JARVIS multi-agent cluster
+
 ## [2026-09-07] ingest | DMoA: A Structured Debate-Mixture-of-Agents Framework for Complex Clinical Diagnostic Decision Support (arXiv:2609.05069)
 
 - New source page: `pages/sources/2026-09-07-a-structured-debate-mixture-of-agents-framework-for-complex.md`

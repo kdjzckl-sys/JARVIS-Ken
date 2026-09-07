@@ -1,0 +1,149 @@
+---
+employer: Deutsche Bank AG (Deutsche Bank Americas)
+role: Deutsche Bank Early Careers Recruitment Info Session
+lane: s-and-t
+status: open
+term: Recurring one-hour virtual session — 2026-09-08, 2026-10-08, 2026-11-10, 2026-12-10
+class_years: "stated: none on class year. The only stated audience gate is: \"Early Careers recruiters focus on the recruitment and development of undergraduate talent for our summer internship programs. If you are a graduate student or young professional, please check out our professional recruitment opportunities here to learn more.\" He is an undergraduate."
+eligible: yes
+location: Virtual
+opens: ""
+closes: 2026-09-08
+date_confidence: stated
+score: 74
+score_note: "Eligibility 33/35 — the only stated gate is 'undergraduate talent for our summer internship programs' and he clears it; docked 2 only because no class year is stated at all, so this is silence rather than an affirmative yes. Logistics 10/10 (virtual, one hour, 4pm ET). Timing 9/10 — tonight's instance closes in hours, but THREE more instances follow, so the deadline is soft in a way almost nothing on this board is. Career vector 12/20 — it is a recruiter Q&A, not a markets seat, but it is the Early Careers team at the one bulge bracket publicly recruiting Class of 2029 for Summer 2028, and 'our application and interview process for our upcoming intern and graduate programs' is exactly the information gap this board keeps hitting. Edge fit 10/25 — an attendee-driven Q&A selects for showing up, not for founding anything."
+apply_url: http://db.recsolu.com/app/collect/event/YFj83aiwLRHC8pVbk88Ynw
+source_urls:
+  - https://project-ouroboros-p-pub.s3.amazonaws.com/db/feeds/events.xml
+  - https://careers.db.com/students-graduates/Events/
+lead_urls: []
+crm_link: ""
+packet: drafted
+cv_variant: "FINANCE"
+ats: "pass (2026-09-02, standing) — FINANCE hard checks green. No keyword check: an event registration is not parsed against a job description, so a coverage number here would be theatre."
+reviewed: "2026-09-07 — n/a: form answer sheet only, no persuasive claim for a reviewer to falsify"
+sourced: 2026-09-07
+applied: ""
+revisit: 2026-10-07
+---
+
+# Deutsche Bank — Early Careers Recruitment Info Session
+
+> ## ⏰ TONIGHT. Registration for the 2026-09-08 session closes **11:59pm EST, September 7th, 2026** — that is today.
+>
+> Verbatim from DB's own events feed, retrieved 2026-09-07:
+> *"Registration Deadline: 11:59pm EST, September 7th, 2026"*
+>
+> **But read the next line before you sprint.** This session runs **four times**: 2026-09-08,
+> 2026-10-08, 2026-11-10, 2026-12-10, each with an identical description and each closing the
+> evening before. **Missing tonight costs a month, not a cycle.** That is stated here
+> deliberately so the urgency is accurate rather than manufactured.
+
+## Why this fits (or doesn't)
+
+**This was sitting in the apply queue as a bare URL with no deadline attached.** The 09-06 pass
+carried `YFj83aiwLRHC8pVbk88Ynw` in the Deutsche Bank packet's registration table labelled only
+*"Early Careers Info Session (2026-09-08)"* — the session date, with no record that registration
+closed the night before. **It is now its own role file with its own gate fields**, because it is
+a different programme from the Corporate Bank Insight Series with different eligibility, a
+different cadence, and a different deadline.
+
+**What it actually is, honestly:** a one-hour attendee-driven Q&A with DB's Early Careers
+Recruitment Team. Verbatim: *"we will share information about our application and interview
+process for our upcoming intern and graduate programs"* and *"you will be able to have your
+questions answered by one of our Early Careers Recruitment Team members."*
+
+**Why that is worth more to him than a normal info session.** Deutsche Bank is the one bulge
+bracket whose own campus feed says, in writing, that it is *"currently seeking current sophomores
+(Class of 2029) for Summer 2028 Internship opportunities"* and that *"Sophomores (graduating
+between December 2028 and July 2029) interested in our 2028 FIC Sales, Trading and Structuring
+summer internship program are welcome to submit their resumes for consideration."* **Those
+resume-submission surfaces are attached to on-campus visits at Penn, Villanova, Cornell,
+Michigan and Wisconsin — none of which is Seton Hall.** This virtual session is the one DB
+surface in the feed that is open to him regardless of school, and the recruiters running it are
+the people who own the process he cannot otherwise reach.
+
+**The score is 74, not higher, and the cap is honest:** it is a webinar. Nobody gets an
+internship from attending. It buys information and a named touchpoint, and this board should not
+dress that up as more.
+
+## Eligibility check
+
+He is a **class of 2029** undergraduate, graduating **May 2029**, entering **sophomore** year.
+
+The posting states **no class year at all.** Recorded as `stated: none` — not inferred. The one
+affirmative gate is that Early Careers *"focus on the recruitment and development of undergraduate
+talent for our summer internship programs"*, and the one explicit exclusion is graduate students
+and young professionals. He is neither. **He clears the only stated bar.**
+
+Nothing here is class-year-blocked, so this does not fall under the Summer-2027-means-class-of-2028
+trap.
+
+## Referral path
+
+**None in CRM.** `areas/network/contacts/` carries no Deutsche Bank contact. The markets contacts
+on file — `abe-ejilemele.md`, `mehmet-kinak.md`, `cheryl-glory.md`, `dirk-willer.md` — are at
+other firms.
+
+**Note for extro, not acted on here:** if a named Early Careers recruiter introduces themselves on
+this call, that name is worth handing to extro. Hunter does not enter contacts and does not draft
+outreach. Extro's queue is 20+ drafts deep unsent, so no ask is being generated from this file.
+
+## Packet
+
+**Employer:** Deutsche Bank AG · **Role:** Early Careers Recruitment Info Session ·
+**Registration for the 09-08 session closes 2026-09-07, 11:59pm EST — TODAY** ·
+**Time to submit: ~2 minutes.**
+
+**Register:** http://db.recsolu.com/app/collect/event/YFj83aiwLRHC8pVbk88Ynw
+
+**If tonight is gone, these are the same session later — same link pattern, same content:**
+
+| Session date | Registration closes | Register |
+|---|---|---|
+| 2026-10-08, 4:00pm ET | 2026-10-07, 11:59pm EST | http://db.recsolu.com/app/collect/event/uTnVHqbf3dEnDrzaHzD28A |
+| 2026-11-10, 4:00pm ET | 2026-11-09, 11:59pm EST | http://db.recsolu.com/app/collect/event/EJKrhIAlovFPiBDmNCs37A |
+| 2026-12-10, 4:00pm ET | 2026-12-09, 11:59pm EST | http://db.recsolu.com/app/collect/event/u79y511PEUz8LpfND-zZgQ |
+
+**CV if the form asks for one:** `Lionel, Kenneth Resume - FINANCE.pdf` from
+`C:\Users\lionelke\Downloads\resume-2026-08\`.
+
+### The answer sheet — every field these DB forms ask, from `profile.yml`
+
+- **Name:** Kenneth Lionel
+- **Email:** lionelke@shu.edu
+- **Phone:** 917-703-1115
+- **School:** Seton Hall University
+- **Major:** Mathematical Finance
+- **Expected graduation:** May 2029
+- **GPA:** 3.9 / 4.0
+- **LinkedIn:** https://linkedin.com/in/kenneth-lionel73
+- **Work authorization:** authorized to work in the United States
+- **Class year:** Sophomore (Class of 2029)
+
+### The two questions to ask on the call
+
+These exist because an attendee-driven Q&A rewards the person who brings a real question, and
+because both answers are things this board currently cannot resolve from any public page.
+
+1. *"Your campus feed says you're seeking Class of 2029 sophomores for Summer 2028 — but the
+   resume-submission links are attached to specific campus visits. What's the route for a
+   sophomore at a school that isn't on that list?"*
+2. *"For FIC Sales, Trading and Structuring specifically, does the 2028 process open on the same
+   timeline as IBCM Coverage, or later?"*
+
+### What's missing — you must supply
+
+**Nothing.** Every field resolves from `profile.yml`. There are no `ASK_KENNETH` fields, no essay,
+no transcript, no portfolio link. **This is a two-minute form with zero blockers.**
+
+## Log
+- 2026-09-07 — Sourced first-party from DB's own events feed. Found while re-verifying the
+  Insight Series after the sweep's `REFUSED_SSRF`. **The 09-06 queue carried this registration
+  link with no deadline recorded**; its actual registration deadline is tonight. Scored 74,
+  packet written, four recurring instances recorded so the deadline reads as soft rather than
+  terminal. **`reviewer: not run` — stated plainly rather than logged as "clean".** The reviewer
+  pass exists to catch claims that overstate him; this packet makes no persuasive claim about
+  Kenneth at all — it is a form answer sheet copied from `profile.yml` plus two questions to ask
+  on a call. There is nothing for a reviewer to falsify. Any packet here that argues for him
+  still gets the cold read.

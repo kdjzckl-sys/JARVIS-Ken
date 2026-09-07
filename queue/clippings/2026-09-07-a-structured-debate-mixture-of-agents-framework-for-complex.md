@@ -2,7 +2,7 @@
 source_id: 2026-09-07-a-structured-debate-mixture-of-agents-framework-for-complex
 clipping_path: C:\Users\lionelke\Downloads\JARVIS\JARVIS\wiki\raw\web\2026-09-07-a-structured-debate-mixture-of-agents-framework-for-complex.md
 queued: 2026-09-07 14:38:47
-status: pending
+status: ingested
 ---
 
 # Brief: DMoA – Structured Debate for Clinical Diagnosis
