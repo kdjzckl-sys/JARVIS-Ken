@@ -3,6 +3,7 @@
 _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing note._
 
 - [morning-digest] JARVIS/wiki/raw/agents/chairman/morning-digest-2026-09-02.md — overnight fleet rollup
+- [morning-digest] JARVIS/wiki/raw/agents/chairman/morning-digest-2026-09-07.md — overnight fleet rollup
 - [morning-digest] JARVIS/wiki/raw/agents/chairman/morning-digest-2026-09-05.md — overnight fleet rollup
 
 ## For your task tool
