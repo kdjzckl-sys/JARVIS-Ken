@@ -287,3 +287,5 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - [reels] Alt. Ego re-render COMPLETE: all 41 reels current, covers exported. Nothing is blocking a post. (2026-09-06)
 - [2026-09-06 16:01] I'm doing great. How's your brother and gras...
 [2026-09-06 18:08] rolls SKIPPED — daily budget $30 hit (today: $58.11445445)
+[2026-09-06 18:35] kenny FAILED — no brief filed (cost $0.69, turns=10, see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\kenny\2026-09-06T18-18-31.log)
+[2026-09-06 18:39] maybach SKIPPED — daily budget $30 hit (today: $58.11445445)
