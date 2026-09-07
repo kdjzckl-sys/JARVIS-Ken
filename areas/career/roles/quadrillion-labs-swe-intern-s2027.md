@@ -335,3 +335,14 @@ nobody tells you.** Live since **2026-07-24 — 38 days.**
   the last pass, so the pull did not fire. The risk stays named rather than buried: this is a
   rolling seat at a twelve-person company and it can fill.
 - 2026-08-24 - Re-verified LIVE via the Ashby job-board API. **"Software Engineering Intern (Summer 2027)" is still listed**, title verbatim unchanged, New York City. **Apply URL CORRECTED per lesson les-00001:** the board carried the job-description URL; the actual application form is `.../a4acc44c-31ce-41a0-ab44-2500487b4d05/application`. This is a **lower-severity instance than the DRF failure** - the old link resolved to a real page one click from the form, rather than into nothing - but it is the same class of defect and it is now fixed. Score unchanged at **91**, status `open`, still off-queue at pull #2.
+
+- 2026-09-06 - **THE PYTHON ITEM IS CLOSED AND THIS BOARD WAS FOUR DAYS LATE SAYING SO.**
+  This file, the queue and `state.md` open thread #3 have all been telling him to "add Python to
+  `SKILLS_BUILD` in `bin/resume/content.py`, sixty seconds, your call." **He did it on
+  2026-09-02.** `content.py:280` now reads *"Next.js, React, TypeScript, Node, **Python**,
+  Postgres/Supabase"*, `content.py:276` carries it on the FINANCE line, and the shipped
+  AI FOUNDER PDF says *"on Node, Python, and Postgres backends"* - verified in the PDF text
+  layer, not inferred. **A board that keeps asking for something already delivered is the same
+  failure as a board that misses a deadline, in the other direction.** Nothing to do here.
+- 2026-09-06 - Re-verified live: Ashby `isListed: true`, published 2026-07-24 - **44 days live**
+  at a twelve-person company filling one seat. Apply URL HTTP 200, canonical `applyUrl` matches.

@@ -150,3 +150,10 @@ matches. No ask generated; extro is 23 drafts deep unsent.
   it is now a pattern, and the eligibility read is not finished until the subpages are read.
 - 2026-08-24 - Re-verified LIVE first-party. **Status line re-quoted verbatim and unchanged: "Applications for the Fellowship are currently closed. Join our waitlist to be the first to know when 2027 applications open up in September 2026."** **September is now 8 days away, so the waitlist stops being optional insurance and starts being the only thing standing between him and the Pear failure mode.**
 - 2026-08-24 - **Two first-party corrections, both upward on eligibility and both new.** (1) **The apply URL was a navigation instruction and is now a direct link: `https://www.futurefounders.com/fellowship-interest/`.** (2) **Eligibility was never retrieved verbatim before and now is: "The Fellowship is open to ANY young entrepreneur (18-30) who is a founder and equity holder of their company (typically the CEO or C-level position), and who is a decision maker in the startup"** plus **"School enrollment is not a factor in Fellowship eligibility."** Kenneth clears that cleanly on Auctus and Alt. Ego - founder, equity holder, decision maker, age-eligible - and the class-of-2029 math does not apply at all. **The 63 score is NOT raised**, because what caps it was never eligibility: it is the two multi-day in-person Chicago retreats (one mid-fall-semester) and the fixed weekly Tuesday 4pm CT slot. Eligibility being clean does not make Chicago closer.
+- 2026-09-06 — **The sweep's only `url_drift` line is resolved and it was not drift.**
+  `apply_url` (`futurefounders.com/fellowship-interest/`) returned **403** to
+  `bin/career/sweep.py` and returns **HTTP 200, 250KB** to both a browser user-agent and
+  plain curl on re-test. **A transient bot wall, exactly as `les-00003` predicts — the item
+  was held, not demoted, and holding was right.** No change to status, score or dates. The
+  08-12 correction to 63 stands: two multi-day Chicago retreats and fixed Tuesday-4pm-CT
+  sessions are the real cap.

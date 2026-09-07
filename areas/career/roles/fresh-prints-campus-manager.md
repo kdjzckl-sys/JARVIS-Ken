@@ -2,7 +2,7 @@
 employer: Fresh Prints
 role: Campus Manager (US)
 lane: sales
-status: open
+status: watch
 term: Academic year, flexible around classes
 class_years: "\"Note: This position is only for undergraduate college students in the United States.\" - no class year or graduation window stated"
 eligible: yes
@@ -18,12 +18,12 @@ source_urls:
 lead_urls: []
 crm_link: ""
 packet: none
-cv_variant: "MASTER"
+cv_variant: "SALES"
 ats: ""
 reviewed: ""
 sourced: 2026-08-31
 applied: ""
-revisit: 2026-10-01
+revisit: 2027-01-15
 ---
 
 # Fresh Prints — Campus Manager (US)
@@ -60,3 +60,12 @@ graduation bar. **Dates: none stated.** `updated_at` 2026-05-22, live at retriev
   **Boarded specifically because it answers the one structural gap this board keeps hitting** —
   a role compatible with 10-20 hours during term — **while being honest that it does not move
   the compass.** Not queued. `revisit: 2026-10-01`.
+- 2026-09-06 — **Two sweep lines closed at once.** `cv_variant` MASTER → **SALES**, per
+  `profile.yml` resume.variants[sales] — a REVIEW line carried four straight days.
+  **`status` open → `watch`**, which is what ROLE-SPEC has said all along: **66 is in the
+  40-69 band and 40-69 is `watch`, not `open`.** It was sitting on the "live roles with no
+  packet — hunter owes these" list purely because of a status field that contradicted its own
+  score. **Hunter does not owe this a packet and never did.** The reasoning is unchanged and
+  still correct: commission-only, explicitly *"not a guaranteed-pay position"*, and campus
+  apparel sales does not move the compass. Apply URL re-verified HTTP 200. `revisit`
+  2026-10-01 → **2027-01-15**, the spring campus-manager cycle.

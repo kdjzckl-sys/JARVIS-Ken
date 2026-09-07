@@ -1,11 +1,11 @@
 ---
 area: career
 owner: hunter
-last_pass: 2026-09-03
+last_pass: 2026-09-06
 last_verified: 2026-09-06
 next_pass: 2026-09-07
 board_status: live
-roles_total: 76
+roles_total: 81
 queue_live: 5
 ---
 
@@ -15,177 +15,176 @@ Hunter owns openings. Extro owns people. `belfort` owns interview prep once some
 
 ---
 
-## ⭐ THE FINDING: TWO PROGRAMMES ON THIS BOARD DO NOT EXIST
+# ⭐ THE FINDING: HIS FLAGSHIP CYCLE OPENED WHILE THIS BOARD SAID IT WAS 18 MONTHS AWAY
 
-**`citadel-launch.md` and `palantir-path.md` are killed today because the programmes they name
-are not real.**
+**`ROLE-SPEC.md` said the Summer 2028 flagship SA cycle opens "~early–mid 2027." Two employers
+contradict it in their own words, both retrieved first-party today.**
 
-Citadel's own page, rendered first-party, does not contain the word **"Launch"** anywhere.
-Palantir's student page, DOM-checked across all three programme tabs, returns **zero matches for
-"Path."** Both files had sat at `status: unverified, score: 0` behind a 403 — one of them since
-**2026-08-11, twenty days.**
-
-> ### The failure was not the 403. It was the drop-dead date.
-> Lesson `les-00003` says an inconclusive fetch is a **fetch artifact, not evidence the thing is
-> dead**, and the item is held *"with its own drop-dead date."* **That rule is right and this
-> pass proves it four separate times** — Palantir's Lever 403, Airtable's browser wall, Amex's
-> Akamai 404 and Citadel's 403 were **all artifacts**, and every one of them rendered fine under
-> a normal user-agent.
+> **Evercore Group L.L.C.**, on its own candidate portal:
+> *"The 2028 Summer Analyst application will open on **September 8, 2026** and close on
+> **November 15, 2026**."*
 >
-> **What went wrong is the second half of the lesson.** `citadel-launch.md` carried
-> `revisit: 2026-10-01` — **seven weeks out.** For a *deadline*, seven weeks is a reasonable
-> hold. For the question *"does this programme exist at all,"* it is not, because the answer
-> never changes and the cost of being wrong compounds every pass. **A held item's drop-dead date
-> should scale to the question being asked, not to the calendar.**
+> **Deutsche Bank**, on its own campus events feed:
+> *"We are currently seeking current sophomores (**Class of 2029**) for Summer 2028 Internship
+> opportunities"* — and, for markets specifically, *"Sophomores (graduating between December 2028
+> and July 2029) interested in our 2028 FIC **Sales, Trading and Structuring** summer internship
+> program."* Recruiting **October 2026**.
 
-**And the same class of error was caught in the opposite direction on Amex.**
-`amex-sophomore-finance-2027.md` scored **66 for 23 days** on the strength of the word
-"Sophomore" — **which is not in the real job title.** An aggregator supplied the word; this board
-scored it. The real eligibility, now retrieved: *"Students must have a graduation date between
-December 2027 and June 2028."* **Class of 2028. Not his.** Score 66 → 30.
+**Summer 2028 is the summer after his junior year — the penultimate seat, the one that converts
+to a full-time offer.** It opens in **two days** and closes in **70**.
 
-> **ROLE-SPEC says aggregators are leads, never sources. The failure here was subtler than a bad
-> URL: a lead's *paraphrase* leaked into the record and became the premise a score was built on.**
+**Eleven passes of this board have said the S&T lane has nothing actionable until 2027 and that
+the work until then is warmth and reps. That advice is retired today.** `ROLE-SPEC.md`'s
+class-year table is corrected in place so no future pass reasons from the old date.
+
+**What it changes concretely:** the warm-up window for every markets contact in the CRM —
+`abe-ejilemele.md`, `mehmet-kinak.md`, `cheryl-glory.md`, `dirk-willer.md` — is **70 days, not
+18 months.** The whole outreach cadence was built on the wrong date.
+
+> **No packet was written for Evercore, deliberately.** The requisition does not exist until
+> Tuesday, and writing a packet against an unpublished posting is the aggregator-paraphrase error
+> that scored Amex at 66 for 23 days. `roles/evercore-summer-analyst-2028.md`,
+> `revisit: 2026-09-08`.
 
 ---
 
-## ⛔ WHAT THE 7-DAY GAP COST — measured, not estimated
+# ⛔ WHY THE SWEEP RETURNED net_new=0 ON A DAY WITH FIVE NET-NEW ROLES
 
-`last_pass` read **2026-08-24**, `next_pass` read **2026-08-27**. **Four scheduled passes were
-missed.** Here is what actually moved in the window, checked rather than assumed:
+**The 06:30 sweep read 25 boards and 5,762 postings and found nothing new. It was not broken.**
+Every one of today's five finds is invisible to it **by construction**:
 
-| | |
+| Find | Why a board sweep can never see it |
 |---|---|
-| **Deadlines that moved** | **None.** DRF re-verified at 9/17 unchanged; Optiver, Quadrillion, Auctor, Junior, HOF, EV all live and unchanged. **The board got lucky, and that should be said plainly rather than treated as vindication.** |
-| **Roles that closed unwatched** | **None** among tracked open roles. |
-| **Windows that narrowed** | **DRF: 24 days → 17.** Quadrillion has now been live **38 days** with no stated deadline at a 12-person company. |
-| **What was genuinely lost** | **Blackstone's US Future Leaders posted 2026-08-31 and Point72's case competition closes 2026-10-01** — both would have been found on the 27th with four more days of runway. Neither is lost, but the slack is thinner. |
-| **The real cost** | **The CV gap was fixed on 2026-08-28 and this board did not know.** Every packet written before today was built from the profile table while four ATS-clean resume variants sat on disk. |
+| **Deutsche Bank** insight series | DB publishes its sophomore surface as **calendar events**, not job-board postings. Its careers page is client-rendered; the data lives in a feed at `project-ouroboros-p-pub.s3.amazonaws.com/db/feeds/events.xml`. |
+| **Anthropic** Claude Builder Club | A **programme page**, not a requisition. No ATS, no board. |
+| **Evercore** 2028 SA | The requisition **does not exist yet**. The date was published inside an *event description* on a school-restricted page. |
+| **Houlihan Lokey** | On its own **Workday campus tenant**, which `boards.json` does not carry. |
+| **Cursor** | A marketing page with an embedded form. |
 
-**Two automated board sweeps ran on 08-28 and 08-29** (`areas/career/leads/*.json`: 23 boards,
-5,614 postings, 73 student-relevant, **72 not yet on board**) **and no pass consumed them.**
-Reviewed this pass: they are Chicago quant reqs and class-of-2028 seats almost entirely — **low
-yield, correctly low priority, but nobody had looked.**
-
----
-
-## ⭐ THE CV GAP IS CLOSED — stop flagging it
-
-Open since 2026-07-13. **49 days. Resolved 2026-08-28, three days before this pass found out.**
-
-Four one-page variants exist at `C:\Users\lionelke\Downloads\resume-2026-08\` as both `.docx`
-and `.pdf`, generated from `bin/resume/content.py`. **All four pass `bin/resume/ats_check.py`
-hard checks** — text layer present, name/email/phone/LinkedIn all parse, section order intact.
-
-**And reading the actual resume exposed the largest packet defect on this board:**
-
-> ### No packet on this board had EVER mentioned the Hall Street Fund.
-> `grep "Hall Street\|Merck\|Point72\|Li Auto"` across every role file and the queue returned
-> **zero hits.**
->
-> He is an **Equity Research Analyst and Portfolio Manager** on Seton Hall's student-managed
-> investment fund and **authored the thesis behind a 200-share allocation to Merck & Co.** For
-> applications to be a *student investment partner* (Dorm Room Fund), a *VC investment intern*
-> (HOF), and an *equity research intern* (T. Rowe Price), **that is the single most on-point
-> credential he owns.** Also absent: the **Point72 Li Auto case study** (three-statement model,
-> DCF, comps), the **Stillman Exchange** writing seat, and every real Auctus number.
->
-> **Every packet was built from the profile table, and the profile table is a summary.** The
-> resume is the document. **All packets rebuilt this pass.**
-
-**One live correction, and it is not keyword-stuffing.** The ATS report flags **`python` MISSING**
-against Quadrillion, whose first requirement names it. Checked the repo: **`bin/loops/gates/boutique-filter.py`
-is the evidence gate and `bin/intent/score.py` is the intent layer** — **114 commits touching
-`.py` authored by Kenneth Lionel.** The two systems his packets lead with are written in Python
-and his resume does not say so. **That is a gap in the document, not in him.** Flagged for his
-decision; **hunter did not edit the claim in.**
+**The lesson, and it is a coverage gap rather than a bug:** `net_new=0` means *no new postings on
+25 job boards*. It does **not** mean nothing opened. **The highest-value roles on this board this
+year have all been off-board** — and the sweep's own header says so, which is why the pass is
+instructed to search what the sweep cannot see. **Today it paid: five roles, three deadlines
+inside seven days, zero of them on a job board.**
 
 ---
 
-## ⭐ THE SOPHOMORE WAVE IS LIVE, AND IT BARELY STARTED
+# ✅ THE FIVE CARRIED SWEEP LINES ARE AT ZERO. THEY HAD BEEN OPEN FOUR STRAIGHT DAYS.
 
-The prompt was right to point here. **Six employers have a live, class-of-2029-gated application
-today.** Everything else across ~60 employers checked is penultimate-year gated or unposted.
+`python bin/career/cv_route.py check` → **ok=33 · missing=0 · review=0.**
 
-| Employer | Eligibility, verbatim | Closes | Score |
+| Role | Was | Now | How it was decided |
 |---|---|---|---|
-| **Blackstone** | *"open to current sophomores graduating between Fall 2028 – Spring 2029"* | **2026-10-09** | **86** |
-| **Point72** case competition | *"first or second year of university"* + *"December 2028–July 2030"* | **2026-10-01** | **84** |
-| **SIG** Discovery ×4 | *"planning to graduate in the winter of 2028 or the spring of 2029"* | **2026-11-16** (2 tracks) | **83** |
-| **T. Rowe Price** | *"expected graduation date of December 2027 – May/June 2029"*, GPA 3.5 | none stated | **82** |
-| **NY Fed** Sophomore | *"Students in their sophomore year"* | opens **Sept 2026** | 68 |
-| **Moelis** Discovery | open to all students | **2026-09-11** | 58 |
+| `anthelion-capital` | AI FOUNDER | **FINANCE** | **Measured, not argued.** `ats_check.py` against the retrieved posting: **FINANCE 46.7% vs AI FOUNDER 36.7%.** The 09-03 override claimed AI FOUNDER carried the stack line — while its own note recorded FINANCE ahead on coverage and chose against it anyway. |
+| `simular-gtm` | AI FOUNDER | **SALES** | SALES 23.3% > AI FOUNDER 20.0% > MASTER 13.3%. Table and measurement agree. |
+| `newform-bd` | AI FOUNDER | **SALES** | SALES 30.0% > AI FOUNDER 26.7% = MASTER 26.7%. |
+| `revise-robotics` | AI FOUNDER | **SALES** | Ties at 16.7% across all three, so the `profile.yml` table decides. |
+| `fresh-prints` | MASTER | **SALES** | Table. Also demoted `open` → `watch` — see below. |
 
-**Say the important thing out loud: the S&T lane finally has something to DO.** Eleven passes of
-this board have correctly reported that S&T is a 2027–28 event and that the work until then is
-warmth and reps. **That is no longer the whole truth.** Four markets employers now name his
-graduation year in writing, and **two of them have hard deadlines inside 40 days.**
+**Every one of the four resolved divergences went the way the table already said.** The 09-03
+pass set them by judgment and the judgment was wrong four times out of four. **That is worth
+recording as a bias, not as four separate mistakes: this board over-trusts the AI FOUNDER variant
+because his edge is the founder story, and it does that even on postings where the edge is
+irrelevant.**
 
-**T. Rowe Price is the one to notice**, because it is **the only paid buy-side seat in the entire
-wave** — everything else is an insight day, a coffee chat or a competition.
+## And the "9 live roles with NO packet" is now 5, four of which are not debt
 
----
-
-## 🔻 THE STRONGEST REFERRAL PATH THIS BOARD HAS FOUND — and it displaces last pass's
-
-> ### `areas/network/contacts/abe-ejilemele.md` — Quantitative Researcher, **Two Sigma**
-
-**Same employer AND same programme.** He was sourced into the CRM on 2026-08-08 **from Two
-Sigma's own article page**, titled *"How New Seekers Summit Kick-Started One Quantitative
-Researcher's Career at Two Sigma."* **He went through the programme this board tracks, then
-interned, then joined full-time.**
-
-**And he is unblocked.** `priority: high`, no `blocked_by`, `planned_first_touch: 2026-10-20`
-already on extro's calendar.
-
-**This displaces `dirk-willer.md` / Citi Early ID, and that should be said rather than left for a
-future pass.** Willer is a markets MD who does not run Early ID; he is `priority: medium` and has
-sat behind **`blocked_by: kenneth-confirmation` for 29 days with no first touch planned.**
-On 08-24 he was called "the single best ask on the board." **He is not any more.**
-
-**A third path also surfaced:** `cheryl-glory.md` — Morgan Stanley & Co. LLC, Seton Hall '91 who
-came back to campus. **Recorded but NOT handed over** — she is `blocked_by: pirate-speaker-ask`
-and a recruiting touch must not cut across an institutional speaker ask.
-
-> **Method note, and it is the second consecutive pass to earn it: the CRM is now 147 files, up
-> from 121 on 08-24.** The Two Sigma match **was already there on 08-24 and that pass missed it**,
-> because it grepped for the finding it was chasing rather than re-running the full board sweep.
-> **A zero is a snapshot. So is a one.**
+| Role | Resolution |
+|---|---|
+| **Simular** (78) · **Revise Robotics** (74) · **NewForm** (70) | **Packets written, ATS-passed, cold-reviewed, revised once.** Real debt, now paid. |
+| **Fresh Prints** (66) | **Not debt — a status bug.** ROLE-SPEC says 40–69 is `watch`; this sat at `open` with a 66, so the tool correctly listed a role that was never packet-eligible. Demoted to `watch`. |
+| **Stryker** (48) · **Blackstone BXPE** (30) · **Truist** (28) · **Barclays** (15) | **Not debt and never will be.** These are Kenneth's 09-03 override-lane items — he chose to apply despite `eligible: no`. **ROLE-SPEC bars a packet under 70.** They will appear on that list every day forever, and that is correct. The FINANCE resume plus the `profile.yml` answer sheet is the whole packet these get. |
+| **Nomura** (unverified, 0) | **Genuinely blocked.** ALTCHA bot gate, three failed retrievals. Needs a browser. |
 
 ---
 
-## 2026-09-03 — Tier-1 gap close (seven LinkedIn saves → seven role files)
+# 🆕 SOURCED THIS PASS — 5 roles, all first-party, 3 with deadlines inside 7 days
 
-The 09-01 triage found **7 of the 10 highest-fit LinkedIn saves had no role file.** Closed today,
-every posting retrieved first-party (LinkedIn was the lead on all seven and the source on none):
+| Employer | Role, verbatim | Eligibility, verbatim | Closes | Score | Status |
+|---|---|---|---|---|---|
+| **Evercore Group L.L.C.** | 2028 Summer Analyst (window announced; req not yet posted) | *"introduce Freshman and Sophomores to the Firm in advance of recruitment for the Summer 2028 Junior Internship program"* | **opens 09-08, closes 11-15** | **88** | `watch` |
+| **Houlihan Lokey, Inc.** | Summer 2027 Research Intern, Portfolio Valuation, New York | *"Finance, Accounting, or Economic majors **with a graduation date between December 2027 and June 2029**"* | none stated | **87** | open |
+| **Anthropic PBC** | Claude Campus Ambassador — undergrad track (Claude Builder Club) | *"Students anywhere in the world can apply… 18+ and have work authorization"* — no class-year gate | **2026-09-12** | **85** | open |
+| **Deutsche Bank AG** | Virtual Insight Series — Corporate Bank ×3 | *"• Undergraduate sophomores and juniors • Any major • Pursuing a 4-year degree"* | **09-08 / 09-11 / 09-18** | **77** | open |
+| **Anysphere (Cursor)** | Cursor Ambassadors | *"You must be at least 18 years of age"* | rolling | 77 | open |
 
-| Employer | Eligibility, verbatim | Score | Status | Closes |
-|---|---|---|---|---|
-| **Verition** — 2027 Investment Internship | *"Pursuing a Bachelor's … in finance, economics, applied mathematics …"* — no class-year gate | **82** | open | none stated |
-| **Flow Traders** — QT Intern S27 | *"Class of 2028, preferred"* — a preference, not a gate | **75** | open | rolling until filled |
-| **Tower Research** — QT/QR Intern S27 | *"Bachelor's, Master's, or PhD student"* — C++/Linux preferred | 68 | watch | none stated |
-| **Verisk** — AI Intern, JC | *"Must be graduating in December 2027 or May/June 2028"* | 52 | open (override) | **2026-10-02** |
-| **Anthelion** — Quant Dev/Research Intern | *"graduating December 2026 through Summer 2028"* | 48 | open (override) | none stated |
-| **Citi** — Markets S&T SA 2027 | *"graduating in Fall 2027 or Spring 2028"* | 46 | open (override) | none — Workday `canApply: true`, page prints a Dec-2025 "anticipated close" that is an artifact |
-| **Munich Re** — SLDP Underwriting | *"only open to students who are in their junior year"* | 28 | open (override) | none stated (recruiting Aug–Nov) |
+**Houlihan Lokey is the one to notice.** It is only the **second paid Summer 2027 seat this board
+has ever found whose stated graduation window contains May 2029** — the other is T. Rowe Price.
+**Everything else in the sophomore wave is an insight day, a coffee chat or a competition.**
+Scored 87 with **edge fit deliberately capped at 15/25**: the responsibilities are *"observe"*,
+*"shadow"*, *"help with data entry and organizing documents"* — his founder and AI profile is
+worth nothing against them, and what carries it is Acquisition Network, the Li Auto model, the
+Merck thesis, and (genuinely, for once) 70–100 vendor invoices a day through Banner Finance.
 
-**The headline the triage wanted — Citi Markets S&T — is class of 2028.** His Citi door this cycle
-is Early ID (`citi-early-identification.md`, 79, ~Nov). **The two that are genuinely his are
-Verition (82) and Flow Traders (75)**: no class-year wall, $140–160K and $150K prorated, both New
-York, both first-party Greenhouse forms read field-by-field. Neither has a deadline, so neither
-displaces a capped queue item today; both are the first promotion candidates when DRF frees a
-slot on 09-17. **All seven packets went through the cold reviewer; two were blocked on unsupported
-claims (Anthelion's "what went wrong" story, Verisk's "for a living") and revised once.** No
-queue slot taken: none of the seven is both eligible and inside 45 days.
+---
 
-## Board — 76 roles
+# 🧪 THE REVIEWER BLOCKED ALL FOUR PACKETS, AND TWO OF THE DEFECTS WERE FABRICATIONS
+
+Every packet went to a fresh-context reviewer that saw only the posting, the verified profile
+facts, the draft and the ATS output — **no score, no rationale.** All four came back blocked.
+
+| Packet | The finding that blocked it |
+|---|---|
+| **NewForm** | *"the stack you listed is the one I already run"* — **false.** The posting names **Apollo and HubSpot** and he has used **neither**. Falsifiable against the resume in the same envelope. |
+| **Revise Robotics** | The draft called Primerica *"cold-opening conversations with owner-operators."* The resume says a **self-sourced warm market**. It also turned 970+ *verified targets* into 970 *conversations*. |
+| **Anthropic** | The answer to *"have you built anything with Claude or the Claude API"* opened with **"Yes"** — and **nothing on this box records which provider his systems call.** A claim made to the company that owns the API logs. Also: **"Seton Hall is a business school" is simply false** — Seton Hall is a full university, Stillman is its business school — and it was stated twice. |
+| **Simular** | *"I learned it the expensive way"* — **nothing was expensive; no client has ever signed.** A manufactured cost, and it was the load-bearing line of the paragraph. |
+
+> ### The defect in how hunter drafts, stated as a defect and not as four incidents.
+> On 2026-08-31 the reviewer found that every fabrication *"made the same trade — a vaguer true
+> thing swapped for a sharper false one,"* and the fix recorded was *"write the true version
+> first and accept that it is quieter."* **Six days later, three of the four blocks are the exact
+> same trade.** "Warm market" → "cold-opening." "Verified targets" → "conversations." "I built a
+> gate" → "I learned it the expensive way."
+>
+> **The 08-31 lesson was correct and did not take.** What is different about today's is where
+> they sit: **all three were in the sentence immediately after an honest admission.** The packet
+> says "I haven't closed a client" and then, one clause later, inflates something else. **The
+> honesty device is being used as cover, and the reviewer said so in those words.** That is a
+> sharper rule than "write the quieter version," and it is the one to carry forward: **audit the
+> sentence AFTER the disclosure, every time.**
+
+**One reviewer finding was a false positive and it is recorded as such rather than silently
+obeyed.** It flagged *"routing"* as unsupported on the Simular packet. `bin/resume/content.py:57`
+says *"a multi-agent sourcing, verification, and **routing** pipeline"* verbatim. The reviewer had
+been handed the SALES-variant skills line, which omits it. **The claim stands.** A reviewer's
+finding is evidence, not a verdict.
+
+---
+
+# ⭐ THREE THINGS THIS BOARD HAS BEEN WRONG ABOUT, FOUND BY READING ITS OWN FILES
+
+**1. It has been asking him to do something he already did.** Open thread #3 — *"add Python to
+`SKILLS_BUILD` in `content.py`, sixty seconds, his call"* — has been on this board and in the
+Quadrillion packet since 08-31. **He did it on 2026-09-02.** `content.py:280` carries Python on
+the build line, `:276` on the finance line, and the shipped PDF text layer says *"on Node,
+Python, and Postgres backends."* **CLOSED.** A board that keeps asking for something already
+delivered is the same failure as a board that misses a deadline, pointed the other way.
+
+**2. "No public portfolio link" is half wrong, and the half that is wrong was blocking an
+application.** Open thread #2 has recorded this in five role files. **`https://auctussystemsops.com`
+is live** (HTTP 200, *"Auctus Systems & Ops — Growth & Operations Infrastructure"*), and so is
+`portal.auctussystemsops.com`. **NewForm's form has a REQUIRED `Portfolio/projects` URL field** —
+that gap would have been a hard stop on a live application, and it is not one, because his own
+company's site has been up the whole time. **The code-repo half of the gap is still real** and
+still costs him in the `ai` lane. **The "no portfolio" half is closed.**
+
+**3. A deadline on this board was a session date, not a close date.** `moelis-discovery-and-ldp.md`
+carried `closes: 2026-09-11`, which this pass would have surfaced as a five-day cliff.
+Re-retrieved first-party: **2026-09-11 is the date of the first of seven sessions**, which run
+through **2026-11-13**. Corrected. **Wrong in the safe direction this time — but a date this board
+would have acted on was not a deadline at all.**
+
+---
+
+## Board — 81 roles
 
 | Status | Count |
 |---|---|
-| `open` | **28** |
-| `watch` | 37 |
+| `open` | **31** |
+| `watch` | 38 |
 | `killed` | 7 |
-| `closed` | 2 |
+| `closed` | 3 |
 | `unverified` | 2 |
 | **Queue live** | **5** |
 
@@ -193,177 +192,88 @@ queue slot taken: none of the seven is both eligible and inside 45 days.
 
 | Lane | Tracked | Open | Note |
 |---|---|---|---|
-| `s-and-t` | **23** (+8) | **5** | **The pass's centre of gravity, and for the first time that is because things are ACTIONABLE rather than because they are watched.** Blackstone (86), Point72 case comp (84), SIG ×4 (83), T. Rowe Price (82) all net-new and all class-of-2029-gated in writing. Optiver's graduation window re-confirmed character-for-character. **Two phantom programmes killed here** (Citadel Launch, Palantir Path — the latter filed under `ai`). HRT **demoted 79 → 48**: its "apply" link is a mailing-list opt-in, not an application. Nomura stays `unverified` behind an ALTCHA gate and is escalated to a browser |
-| `sales` | **5** (+4) | **4** | **The lane went from 1 role to 5 and it was the right pass to sweep it.** Simular GTM Growth Ops (76) is the **highest sales score this board has recorded** and the only strong role anywhere that is **remote** — which defeats the courseload objection that caps every other one. Revise Robotics (74) is deal sourcing by another name. Fresh Prints (66) is the only item on the entire board compatible with 10–20 hrs/week during term, and is honestly marked as cash-and-reps, not a compass move |
-| `pe-vc` | 12 | 2 | DRF re-verified live, **17 days**, apply URL confirmed HTTP 200 against Airtable's client-render wall. **Packet rebuilt and reviewed — the reviewer killed three fabrications in it**, including a claim he "sits on an investment committee" when he pitches to one. HOF re-verified and its **full application field list captured first-party**, which converts a guessed packet into an answered one. **No sourcing run — deliberate** |
-| `ai` | 9 | 3 | Quadrillion held at **91**, packet rebuilt twice; **$4K–$6K/week captured for the first time after three passes of scoring it 91 without knowing the comp.** Auctor 74→72, Junior 75→70 — both honestly re-capped, and **$80/hr + housing** newly captured on Auctor. **Palantir Year demoted 71 → 52** — eligibility is genuinely open to sophomores, but it is *"a full-year internship for students who want to take time away from school"*, which is a leave of absence, not an application |
-| `founder-edge` | 7 | 1 | Emergent Ventures held at 81 with **three application constraints captured for the first time: a 1,500-word cap, a mandated four-part structure, and NO PDF UPLOADS.** The last one matters — **every other item in the queue takes the PDF and this one takes the `.docx`** |
-| `corp-dev` | 4 (+2) | 1 | Swept for the first time since 08-08. **Moelis Discovery Series is dated, first-party and open to all students** (seven Friday sessions, weekday-checked). Guidepoint boarded **class-year-blocked at 25 as a calendar entry**, because it re-cuts annually with a stable Nov 1 shape |
-| `fit-other` | 1 | 0 | Amex only — **now verified, and the verification killed it** (class of 2028). 66 → 30, `unverified` → `watch`, `revisit: 2027-08-01` |
+| `s-and-t` | **34** (+2) | **13** | **The lane's premise changed today.** Evercore (88) and Houlihan Lokey (87) are both net-new and both are class-of-2029-eligible in writing — one is his flagship penultimate seat opening on Tuesday, the other the second paid Summer 2027 buy/sell-side seat ever found here. Deutsche Bank (77) added with three dated sophomore sessions. **Anthelion's CV variant corrected to FINANCE on measurement.** Nomura still `unverified` behind ALTCHA |
+| `founder-edge` | **9** (+2) | **3** | **From the thinnest lane to the one holding a 6-day deadline.** Anthropic's Claude Builder Club (85) is the highest edge-fit item this lane has produced — class-agnostic, remote, USD3,600, and it runs on his own campus at 5–10 hrs/week, which defeats the courseload objection outright. Cursor (77) boarded and **deliberately not packeted**: its own FAQ prefers no concurrent advocacy programme and Anthropic's form asks about exactly that. Emergent Ventures held at 81, still blocked on two budget fields only he can fill |
+| `sales` | 5 | 3 | **The lane's packet debt is paid.** Simular **76 → 78** — the retrieved form has an explicit part-time lane and an hours field, so remote-plus-part-time makes it the only role on the whole board structurally compatible with a full sophomore term. Revise Robotics (74) and NewForm (70) both packeted; NewForm is **~4 minutes**, the cheapest complete application this board has produced. Fresh Prints (66) demoted `open` → `watch` — 66 was never packet-eligible |
+| `pe-vc` | 14 | 3 | DRF re-verified: Airtable form live, title *"2026-2027 DRF Investment Partner Application"*, **11 days**. No sourcing run — deliberate; the founder-edge and S&T lanes had the yield today |
+| `ai` | 10 | 4 | Quadrillion held at 91 and re-verified — **44 days live** at a twelve-person company filling one seat. **Its packet's standing "add Python" instruction is retired: he did it on 09-02.** Auctor (72) and Junior (70) both re-verified live via Ashby |
+| `corp-dev` | 4 | 1 | **Swept, and the honest answer is that this lane is empty for him.** Moelis re-verified and its deadline corrected. Corporate development internships are junior-gated almost without exception — **this lane should be expected to produce nothing until 2027 and padding it would be dishonest** |
+| `fit-other` | 5 | 4 | Override-lane items only. No change |
 
 ---
 
-## 🔪 KILLED THIS PASS — recorded so no future pass re-sources them
+## 🔪 KILLED / CLOSED THIS PASS — recorded so no future pass re-sources them
 
-| Role | Was | Reason |
-|---|---|---|
-| **Citadel Launch** | unverified, 0 | **Programme does not exist.** No "Launch" anywhere on Citadel's rendered page. Replaced by `citadel-discover.md` (Discover Citadel — *"first- and second-year undergraduates"*, real, 58) |
-| **Palantir Path** | unverified, 0 | **Programme does not exist.** Zero DOM matches across all three tabs. Palantir's real internship is class-of-2028-only **and** *"must be your final internship"* — 2029 barred twice |
+**Nothing killed.** Five programmes were checked, found closed or stale, and recorded inside
+`roles/cursor-ambassadors.md` rather than given their own files:
 
-**Demoted rather than killed** (each with a reason and a revisit): **HRT Inside HRT** 79 → 48,
-**Palantir Year** 71 → 52, **Amex** 66 → 30, **Auctor** 74 → 72, **Junior** 75 → 70.
-
-**Class-year-blocked and filed as calendar entries, not rejections:** Guidepoint BD (2028,
-`revisit: 2027-08-01`), Amex (`revisit: 2027-08-01`), plus verified-and-blocked without their own
-files — Barclays Discovery, RBC Pathways, UBS Tomorrow's Talent, PJT, Apollo, Invesco, BlackRock,
-DRW, Bessemer Summer Analyst 2027, Walleye, Akuna, S&P Global Ratings Forward, PGIM/Prudential.
-
----
-
-## 🧪 THE REVIEWER PASS EARNED ITS PLACE THIS RUN
-
-Every packet went to a fresh-context reviewer that saw **only** the posting, the verified profile
-facts, the draft and the ATS output — **no score, no rationale.** It blocked all of them.
-
-- **Dorm Room Fund** — three fabrications. *"already sits on an investment committee"* (he
-  **pitches to** one); an invented *"Newark startup base"*, twice; *"in conversations with NJ/NY
-  operators every week"*, which no record supports.
-- **Quadrillion** — seven, plus a strategic error worth the whole pass: **the posting says
-  *"Python or React"*, React is the first line of his skills section, and the draft never used
-  the word once** while apologising for Python.
-- **Cross-packet** — *"every packet inflates a collaborative or architectural contribution into
-  sole authorship."* Fixed in one editing pass across seven files.
-
-> **The defect to stop repeating, stated as a defect in how hunter drafts:** the fabrications
-> were not random. **All of them made the same trade — a vaguer true thing swapped for a
-> sharper false one.** "Pitches to the committee" is less punchy than "sits on it." The fix is
-> not more review, it is to write the true version first and accept that it is quieter.
-
----
-
-## What this pass actually changed
-
-| Before (2026-08-24) | After (2026-08-31) |
+| Programme | Finding, verbatim where possible |
 |---|---|
-| 46 roles / 9 open / queue 2 | **61 roles / 16 open / queue 5** |
-| Citadel Launch + Palantir Path: unverified, held | **Both KILLED — the programmes do not exist** |
-| Amex: 66, "sophomore" track | **30, `watch` — verified as class of 2028. The word wasn't in the title** |
-| HRT: queue item, "~2 min signup" | **48, `watch` — the link is a mailing list, not an application** |
-| CV: "un-hydrated iCloud stub", open 42 days | **CLOSED. Four ATS-clean variants. Named per packet** |
-| Packets built from the profile table | **Rebuilt from the actual resume — Hall Street Fund, Merck, Point72 had NEVER appeared** |
-| Packets unreviewed | **Every packet cold-reviewed; all blocked; all revised once and shipped** |
-| S&T: "nothing actionable this month" | **Four employers naming class of 2029 in writing; two closing inside 40 days** |
-| `sales` lane: 1 role, never swept | **5 roles. Top score 76, and it's remote** |
-| Referral: Dirk Willer / Citi (blocked 29d) | **`abe-ejilemele.md` / Two Sigma — same PROGRAMME, unblocked, already staged** |
+| **OpenAI Student Collective / Campus Lead** | *"Applications for the Fall 2026 cohort have closed in the United States, Canada, and India."* **He would have been eligible** — *"expect to graduate after December 2027."* Note for next cycle; demands 4–6 hrs/week Aug 2026–June 2027 with an explicit exclusivity clause |
+| **Perplexity Campus Strategist** | First-party page still describes the **Fall 2025** cycle. Prior-cycle, not reposted |
+| **Mistral AI Ambassadors** | Rolling and open, but a stated criterion is *"Has previously advocated for Mistral AI."* He does not clear it |
+| **Neo Scholars** | *"The application deadline has passed."* |
+| **Interact Fellowship** | *"Sign up to be notified when applications for the 2026 Interact Fellowship open."* Not open |
+
+**Checked and correctly ruled out on logistics, not on fit** — Y Combinator W27 (*"January to March in San Francisco"*), a16z SPEEDRUN (*"IRL in San Francisco… 12 intensive weeks"*, buried in the FAQ), Antler US (*"at least one founder needs to be full-time in residency"*), On Deck ODF28 (*"You must attend the full SF sprint"*), Bain Capital Ventures Fellowship (prior cycle, SF-gated, rising-senior bar).
+
+**Banks swept with nothing sophomore-eligible live**, recorded so the peer set is not re-swept
+blindly: Bank of America (148 campus reqs, 0 sophomore; the 2025 Wealth Management Sophomore page
+now 404s), Jefferies (49 reqs, all penultimate-year or London Spring Weeks), Wells Fargo (both
+Sophomore Discovery Fellowship pages dead), Guggenheim (Sophomore FOCUS described but not posted),
+Piper Sandler, Mizuho, Lazard, Centerview (*"a summer internship to college juniors"*), Perella
+Weinberg (Prep Program stale), William Blair. **Evercore ISI Early Explorers** — *"Applicants must
+be in their sophomore year of college"*, structurally his best S&T fit, but the retrieved posting
+is the 2025 edition and reads *"closed to applications."* **Watch for a repost, Sept–Oct,
+ESTIMATED from the prior cycle only.**
 
 ---
 
 ## Open threads
 
-1. **⚠ CORRECTED 2026-09-06 — IT IS NOT THE CRASH. HUNTER IS BEING BUDGET-STARVED.**
-   The previous entry blamed `0xC0000142` (DLL-init cluster crash). **`runtime/agent-usage.log`
-   does not support that.** Every line for hunter since 2026-08-25 reads
-   `status=skipped reason=budget` — **eleven of the last twelve days.** The single exception is
-   **2026-08-31**, which ran `status=ok` at `cost_usd=62.17`.
+1. **✅ CLOSED — the Python line in `content.py`.** Done 2026-09-02. See above. **Stop asking.**
 
-   **The arithmetic is the whole story.** `registry.ps1:631` sets the shared pool at
-   **`$30.00/day`**, and hunter has **no `DailyBudgetUsd` carve-out**, so it draws from that
-   shared pool. **A hunter pass costs ~$62 — more than twice the entire pool it is drawing
-   from.** It fires at 08:00 and the recorded `today_spend` at skip time was $31–$77 on every
-   one of those days. This is not a flaky run to retry. **Under the current numbers hunter can
-   only ever run by accident, and when it does run it exhausts the pool for every other agent.**
+2. **⚠ HALF CLOSED — the portfolio link.** `auctussystemsops.com` is live and satisfies NewForm's
+   required URL field. **A public code repo is still missing** and is still the weakest point of
+   the Quadrillion and HOF packets, where the entire thesis is "I built this."
 
-   **Consequence for the board:** the 09-03 pass that added seven role files was **Kenneth at
-   the keyboard**, not the scheduled agent — the log shows 09-03 skipped. The board advances
-   manually or not at all.
+3. **Two personal documents this board cannot produce, and both blocked something again today.**
+   `profile.yml` `documents:`. **An unofficial transcript** — captain-only on the Point72 case
+   comp, and now flagged a third time on Houlihan Lokey's campus portal. **An SAT/ACT score** —
+   captain-only on Point72, and it is what knocked HOF Capital off the queue. **Ten minutes in
+   PirateNet closes the first one permanently.**
 
-   **Today, 2026-09-06, is a third failure mode:** the task shows `LastTaskResult 0x800710E0`
-   at 13:43 and wrote **no usage-log line at all**, so it did not even reach the budget check.
-   `MultipleInstances = IgnoreNew`, so a hung prior instance is the first thing to rule out.
+4. **A personal (non-SHU) email address.** New today. **It is a required field on the Anthropic
+   form**, which closes in six days, and `profile.yml` carries only `lionelke@shu.edu`.
+   **This is a hard stop on the highest-value application of the week.**
 
-   **RESOLVED 2026-09-06 — Kenneth ratified a dedicated carve-out.** `registry.ps1` now carries
-   `DailyBudgetUsd = 40.00` on the hunter entry, parser-checked, BOM intact, verified loading
-   (`hunter DailyBudgetUsd = 40`). **No `install-cron` re-run was needed** — `_runner.ps1:48`
-   dot-sources the registry at run time, and the schedule was not touched.
+5. **One real number from a Hall Street Fund event.** New today. The Anthropic application's only
+   question that asks for a **result** — *"what was your role, and what was the result?"* — is
+   answered without one, because **no attendance, headcount or event-count figure exists anywhere
+   in this repo or on his resume.** Hunter will not invent one. **One true figure is the highest-
+   value ten seconds in that application.**
 
-   **$40 is deliberately below the $62 single-pass cost, and that is the whole design.** The gate
-   tests spend *before* the run, so any cap above zero lets the day's first pass start; the cap
-   only decides how many passes stack, which matters because hunter carries `Autoresearch
-   Mode 247`. $40 buys exactly one pass a day and refuses the second. **Standing cost ~$62/day**
-   on top of the $30 shared pool — revisit against `docs/jarvis-usage-control.md` if this board
-   is still at zero submissions.
+6. **The investment pick.** Unchanged and still the only thing blocking DRF. Research parked in
+   `areas/career/drf-investment-pick-prep.md` — three candidates with live figures plus the
+   counterexample a screener will reach for. **No answer written and none will be.**
 
-   **⛔ AND IT STILL WILL NOT RUN TODAY, FOR A SECOND AND UNRELATED REASON.** The budget gate was
-   never the only thing stopping it. `catchup-shepherd.ps1` holds every task while committed
-   memory is at or above `CommitCeiling = 88`, and **this box sat at 98.1%** — which is why
-   `JARVIS-Career-Sweep` and `JARVIS-Agent-Hunter` both fired at **13:43:21–22** today and both
-   returned `0x800710E0`, the scheduler refusing the start. Same second, same code, two
-   different tasks: the wake/catch-up signature from `project_overnight_loops_wake_fix`, not an
-   agent fault.
+7. **The Merck memo is not in this repo.** Unchanged. Four packets offer it to employers and
+   nothing on this box can attach it; the Drive connector runs as `astanwa@`, not `lionelke@shu.edu`
+   (`project_connectors_own_identity`), so its absence here is not evidence of absence.
 
-   **The disk was the upstream cause and it is fixed: C: went from 1.18 GB free to 4.23 GB**
-   (npm cache + `%LOCALAPPDATA%\Temp`, 3,153 items, 73 locked and skipped). **Commit only fell
-   98.7% → 96.4%, still above the ceiling**, because the real demand is ~43.5 GB against a
-   45.17 GB limit and the system-managed pagefile has not grown off 29.72 GB. **The remaining
-   lever is not disk and not JARVIS** — 71 Chrome processes and 70 `msedgewebview2` processes are
-   the load, and closing browser windows is Kenneth's call. The 67 node/bash/powershell processes
-   were checked and are 0–18 MB each; reaping them recovers nothing.
+8. **Three things still need a browser, not another agent retry.** **Nomura** (ALTCHA gate, three
+   failures), **Goldman Sachs** (403 ×3), **Morgan Stanley** (ECONNRESET ×3). Standing since 08-24.
 
-   **Until commit drops under 88%, no scheduled task drains.** The deterministic sweep was run by
-   hand instead — see below.
-2. **No public repo or portfolio link.** Now recorded in **four** role files. It is the literal
-   screen on both Melius requisitions and the weakest point of the Quadrillion and HOF packets,
-   where the entire thesis is "I built this" and there is nothing to point at. **This is now the
-   highest-value non-writing task on the board.**
-3. **The Python line in `content.py`.** Sixty seconds, verifiable in his own commit history,
-   applies to the whole `ai` lane. His call, not hunter's.
-4. **The investment pick.** One named company unblocks DRF permanently. It also blocked Pear,
-   which closed unactioned on 08-09. **2026-09-06 — the research half is now done and parked in
-   `drf-investment-pick-prep.md`:** three candidates with live figures, each a test of Kenneth's
-   own services-margin thesis, plus the counterexample a screener will reach for
-   (**Palantir at an 85% gross margin in Q2 2026**, which cuts against the strong form of that
-   thesis). **No answer was written and none will be** — the name, the number and the falsifier
-   are his by rule. What is left is ten minutes of judgment, not an afternoon of reading.
+9. **The scheduled hunter pass still has not run.** `registry.ps1` carries the ratified
+   `DailyBudgetUsd = 40.00` carve-out as of 09-06, but `catchup-shepherd.ps1` holds every task
+   while committed memory is at or above `CommitCeiling = 88` and this box was at 96.4% after the
+   disk fix. **Both `JARVIS-Career-Sweep` and `JARVIS-Agent-Hunter` returned `0x800710E0` at
+   13:43 today.** The remaining lever is 71 Chrome and 70 `msedgewebview2` processes, which is
+   Kenneth's call. **This pass, like 09-03, was run by hand.**
 
-5. **Nomura opens 2026-09-01 behind an ALTCHA gate**, and **Goldman (403 ×3) / Morgan Stanley
-   (ECONNRESET ×3)** remain unretrieved. **All three need a browser, not a fourth agent retry.**
-6. **Santander and NY Fed both open in September on short windows** and both currently publish
-   prior-cycle text. `revisit` set to **2026-09-07** and **2026-09-21** respectively — tighter
-   than the usual cadence on purpose.
-
-7. **⭐ NEW 2026-09-06 — TWO PERSONAL DOCUMENTS THIS BOARD CANNOT PRODUCE, AND BOTH HAVE NOW
-   BLOCKED MORE THAN ONE ITEM EACH.** Recorded in `profile.yml` under `documents:` so the next
-   pass stops rediscovering them.
-   - **An unofficial transcript.** Held the Point72 coffee-chat registration, and the Point72
-     case competition requires one **from the team captain**. Ten minutes in PirateNet.
-   - **An SAT or ACT score.** Knocked HOF Capital off the queue and is a required captain field
-     on the case comp. Not inferable from anything in this repo.
-   **Both are captain-only on Point72** — a member-2 slot needs neither, which makes "who
-   captains" a real strategic choice rather than an afterthought.
-
-8. **⚠ 2026-09-06 — THE MERCK MEMO IS NOT IN THIS REPO.** Four packets on this board *offer it to
-   employers* and a full-tree search finds no such file. The Drive connector cannot settle it
-   either — it runs as `astanwa@`, not `lionelke@shu.edu`, so it was never looking in the right
-   Drive (`project_connectors_own_identity`). **This is not "the memo doesn't exist"; it is
-   "nothing on this box can attach it."** Until Kenneth locates it, four packets are promising a
-   document they cannot produce.
-
-9. **⭐ 2026-09-06 — `url_drift` 5 → 1, and one of the five was not drift at all.** The sweep had
-   reported `url_drift=5` unchanged for four days, which is what an unread signal looks like.
-   Followed all five today:
-   - **Point72** — plain host migration, `boards.greenhouse.io` → `job-boards.greenhouse.io`. Fixed.
-   - **z-fellows** — normal Google Forms canonicalisation to the `/d/e/…` form id. Fixed.
-   - **Tower Research** — `www` → apex. Cosmetic. Fixed.
-   - **Scale AI Builder Intern** — **the requisition is GONE.** It resolves to
-     `job-boards.greenhouse.io/scaleai?error=true`, the board index in an error state. Status
-     moved `watch` → `closed`, file kept so no future pass re-sources it.
-   - **future-founders-fellowship** — 403, a bot wall. Needs a browser, not a retry (`les-00003`).
-
-   **The lesson worth keeping: all four "MOVED" entries returned HTTP 200 and only three were
-   alive.** A 200 at the end of a redirect chain says the chain terminated, not that the posting
-   exists. **Read the final URL, not the status code.**
-
-10. **The $0 sweep is caught up by hand for 2026-09-06** — `net_new=0`, `cv_missing=0`,
-    `drafts=21 (pending 21, submitted 0)`, `url_drift=1`. It cost nothing and needed no model.
-    **This is the half of the career automation that was always worth running**; the $62 LLM pass
-    is the half that has been skipping.
+10. **The $0 sweep is the half of this lane that works and it needs a second source.** It read 25
+    boards and 5,762 postings this morning for nothing, correctly reported `net_new=0`, and was
+    structurally blind to all five of today's finds. **A `boards.json` entry for own-portal
+    Workday tenants (Houlihan Lokey), employer event feeds (Deutsche Bank) and programme pages
+    would have caught three of the five.** That is a concrete, cheap, Class C improvement and it
+    is the highest-leverage change available to this lane.

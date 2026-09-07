@@ -11,7 +11,7 @@ opens: 2026-08-26
 closes: ""
 date_confidence: stated
 score: 70
-score_note: "Held at 70. Fresh (published 2026-08-26), NYC, no class-year gate, and its stated tooling — LinkedIn, Apollo, HubSpot — is the outbound stack he already operates. Capped by on-site NYC against a sophomore courseload and by a 'Paid internship' line that states no figure. NOT capped by the portfolio field any more: the form requires a Portfolio/projects URL and auctussystemsops.com is live, which resolves it."
+score_note: "Held at 70. Fresh (published 2026-08-26), NYC, no class-year gate, and the work it describes — prospect research, list building, outbound sequences, CRM hygiene — is the motion he already runs. NOTE THE DISTINCTION, because the 08-31 note got it wrong: the posting names Apollo and HubSpot and he has used NEITHER. He built the equivalent on Postgres. The motion transfers; the tools do not, and the packet says so rather than blurring it. Capped by on-site NYC against a sophomore courseload and by a 'Paid internship' line that states no figure. NOT capped by the portfolio field any more: the form requires a Portfolio/projects URL and auctussystemsops.com is live, which resolves it."
 apply_url: https://jobs.ashbyhq.com/newform/c3902487-fecc-4a9d-a7da-ee13f82161e4/application
 source_urls:
   - https://api.ashbyhq.com/posting-api/job-board/newform
@@ -21,7 +21,7 @@ crm_link: ""
 packet: drafted
 cv_variant: "SALES"
 ats: "pass (2026-09-06) — hard checks green on SALES; text layer 4,889 chars, all four contact fields parse, section order intact. Coverage SALES 30.0% > AI FOUNDER 26.7% = MASTER 26.7% — the best coverage of the three sales postings, and the table and the measurement agree."
-reviewed: ""
+reviewed: "2026-09-06"
 sourced: 2026-08-31
 applied: ""
 revisit: ""
@@ -35,8 +35,9 @@ revisit: ""
 this lane posted inside the last fortnight.** No class-year gate, no degree gate, no
 work-authorization language: the requirements are skills-only. New York City.
 
-**The tooling line is the tell.** The posting names **LinkedIn, Apollo and HubSpot** and asks the
-intern to *"research and identify potential clients"*, *"build and maintain prospect lists"*,
+**The work is the fit; the tooling is not.** The posting names **LinkedIn, Apollo and HubSpot**
+— **he has never used Apollo or HubSpot, and neither appears on any resume variant.** What it
+asks the intern to *do*, though, is exactly his motion: it asks them to *"research and identify potential clients"*, *"build and maintain prospect lists"*,
 *"support outbound outreach efforts (email, LinkedIn, and warm intros)"* and *"assist in tracking
 leads, pipeline status, and deal notes in CRM tools."* **That is the Auctus outbound engine and
 the WOW Brand rebuild, described as a job.** 970+ verified NJ/NY targets; 61 → 1,100+ verified NY
@@ -119,18 +120,25 @@ Lionel"*:
 
 > I applied for the BD Intern role this morning. Two things the form had no field for.
 >
-> First, the stack you listed is the one I already run. At Auctus, the AI implementation
-> consultancy I founded, I built the outbound engine end to end — sourcing, decision-maker
-> verification, multi-channel outreach — and it has produced 970+ verified NJ/NY targets and
-> moved 210+ into active outreach. At WOW Brand I took the verified pool of New York
-> small-business owners from 61 to over 1,100, every record with a named owner, a direct line and
-> a sourced hook, and built the 1,100+ researched outreach packets that went with them.
+> First, what I've built. At Auctus, the AI implementation consultancy I founded, I built the
+> outbound engine end to end — sourcing, decision-maker verification, multi-channel outreach —
+> and it has produced 970+ verified NJ/NY targets and moved 210+ into active outreach. At WOW
+> Brand I took the verified pool of New York small-business owners from 61 to over 1,100, every
+> record carrying a named owner, a direct line and a sourced hook, and wrote the 1,100+
+> individually researched outreach packets that went with them. I should say plainly that I
+> built that on Postgres and not in Apollo or HubSpot — I have used neither, and I would rather
+> tell you now than have you find out. What transfers is the judgment about what makes a record
+> worth working; the click-paths don't.
 >
-> Second, the honest gap. I've sold my own thing, to owner-operators, at small ticket sizes. I
-> have not sat inside a deal with a company at the scale of your client list, and that's most of
-> why I'm applying rather than the other way round.
+> Second, the gap that matters more than tooling. I have run my own sale end to end —
+> positioning, pricing, sequences, discovery calls, proposals — and **I have not closed a client
+> yet. Zero.** That is the whole reason I am applying: I want to sit inside a sales motion that
+> already works, at a scale where the process has to be real, instead of continuing to grade my
+> own.
 >
-> Site's at auctussystemsops.com if you want to see what I actually sell.
+> On the portfolio field, I linked auctussystemsops.com. That is Auctus's own site and I built
+> it — it is what I sell, not a case-study wall. There are no client logos on it and I would
+> rather point that out than have you go looking for them.
 
 *(~180 words. Every figure traces to `bin/resume/content.py`.)*
 
@@ -147,27 +155,30 @@ Lionel"*:
 > pointed at buying companies instead of selling to them.
 
 **"Why business development, and why an agency?"**
-> Because the thing I'm worst at is the thing you do at volume. I've sold one product, mine, to
-> one kind of buyer, small NJ/NY operators, at small ticket sizes. You're selling into companies
+> Because the thing I'm worst at is the thing you do at volume. I've run one sale — mine — to one
+> kind of buyer, small NJ/NY operators, and I haven't closed it yet. You're selling into companies
 > like Kalshi and ElevenLabs against a $100M+ media spend. I want to see what qualification and
-> discovery look like when the deal is large enough that the process has to be real, because
-> right now my process is real only because I made it up and it hasn't been tested against
-> anything big.
+> discovery look like when the deal is large enough that the process has to be real, because mine
+> is real only in the sense that I made it up and nothing has tested it.
 
 **"What do you know about what we do?"**
-> You treat creative as a measurable growth system rather than a taste exercise — thousands of
-> ads a month, each one feeding the system that decides the next one. That's the same loop I
-> built into my own pipeline: an intent layer that ranks leads on observed signals rather than
-> assumed attributes, so the thing gets better as it runs instead of just bigger. I'd be
-> interested in whether the BD motion is instrumented the same way the creative is, or whether
-> that's the part that's still manual.
+> You've made creative measurable rather than a taste exercise — thousands of ads a month, and
+> what each one returns informs what gets made next. Most agencies sell taste and can't show the
+> loop. I'll be straight that I have never bought paid social or briefed a creative; my outbound
+> is email and calls, and that's a real gap against a shop built on ads. What I do recognise is
+> the instrumentation problem underneath it — I built an intent layer that ranks my own pipeline
+> on signals I observed rather than attributes I assumed, and the hard part was never the
+> ranking, it was deciding what counted as a signal. So my question is whether the BD motion is
+> instrumented the way the creative is, or whether that's still the manual half.
 
 **"How would you handle 20 hours a week during a semester?"**
-> Straight answer: I'd want to agree the number before I start rather than discover it. I'm
-> carrying a full sophomore courseload, my own consultancy and a fund role, and I'd rather commit
-> to a schedule I actually hit than say yes to whatever's asked and be unreliable in November.
-> What I'd bring is that outbound work is asynchronous — list-building, sequencing and CRM
-> hygiene do not need to happen between nine and five.
+> Straight answer with a number in it: **10-15 hours a week during term**, and I'd want that
+> agreed before I start rather than discovered in October. My load is on the resume in front of
+> you and I'm not going to undercount it — a full sophomore courseload, Auctus, an outbound BD
+> internship at WOW Brand, Primerica appointments, and Co-Vice President of our student
+> investment fund. Twenty would be a number I'd miss. What I'd bring is that most of this work is
+> asynchronous: list-building, sequencing and CRM hygiene don't need to happen between nine and
+> five, and I already do them at night.
 
 ### What's missing — you must supply
 
@@ -190,4 +201,10 @@ Lionel"*:
   posting text. **ATS pass. Packet written.** Because the form has no free-text field, the packet
   is deliberately shaped as a same-day follow-up note plus an answer bank rather than a cover
   letter with nowhere to go.
-REVIEWER_LINE_PENDING
+- 2026-09-06 — reviewer: BLOCKED, and the severe finding was mine: **"the stack you listed is
+  the one I already run" is false** — the posting names Apollo and HubSpot and he has used
+  neither. Also cut: "I've sold my own thing... at small ticket sizes," which asserts closes
+  that do not exist, sitting inside the paragraph labelled "the honest gap." The gap is now
+  stated as **zero closes**, not as a scale difference. The hours answer was rewritten to carry
+  a number (10-15) and to stop omitting WOW Brand and Primerica, both of which are on the
+  resume in the same envelope. Revised once.

@@ -105,8 +105,27 @@ Kenneth is **class of 2029**, entering **sophomore** year Fall 2026.
 | Summer | His year | What it is | Opens |
 |---|---|---|---|
 | **2027** | after sophomore | Sophomore programs, early-ID, off-cycle, startups | **Aug 2026 – Jan 2027 — LIVE** |
-| **2028** | after junior | **Flagship SA cycle** | ~early–mid 2027 |
+| **2028** | after junior | **Flagship SA cycle** | **⚠ CORRECTED 2026-09-06 — SOME OF IT IS OPEN NOW, NOT "~early–mid 2027"** |
 | 2029 | after senior | Full-time analyst | 2028, mostly via return offer |
+
+> ### ⚠ 2026-09-06 — THE SUMMER 2028 ROW WAS WRONG BY ABOUT SIX MONTHS.
+> This table said the flagship cycle opens *"~early–mid 2027."* **Two employers contradict it in
+> their own words, retrieved first-party the same day:**
+>
+> - **Evercore**, on its own candidate portal: *"The 2028 Summer Analyst application will open on
+>   **September 8, 2026** and close on **November 15, 2026**."*
+>   (`roles/evercore-summer-analyst-2028.md`)
+> - **Deutsche Bank**, on its own campus events: *"We are currently seeking current sophomores
+>   (**Class of 2029**) for Summer 2028 Internship opportunities"*, and for markets specifically,
+>   *"Sophomores (graduating between December 2028 and July 2029) interested in our 2028 FIC
+>   **Sales, Trading and Structuring** summer internship program"* — recruiting **October 2026**.
+>   (`roles/deutsche-bank-virtual-insight-series.md`)
+>
+> **The consequence for this board:** "the S&T lane has nothing actionable until 2027" was correct
+> for eleven passes and is **retired as of today**. Sophomore-year identification for the Summer
+> 2028 flagship is happening now, and a pass that reasons from the old date will miss the cycle
+> it was built to protect. **Check the employer's own stated open date. Do not infer the cycle
+> from the season.**
 
 A "Summer 2027 Summer Analyst" seat at a bulge bracket is **class of 2028** — not his.
 Language to watch for: *"approaching their final year"*, *"penultimate year"*,

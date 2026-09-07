@@ -8,7 +8,7 @@ class_years: "stated: none - the Discovery Series is open to all students. The s
 eligible: yes
 location: Virtual
 opens: ""
-closes: 2026-09-11
+closes: 2026-11-13
 date_confidence: stated
 score: 58
 score_note: Cheap, dated, first-party and genuinely open to him - but it is a webinar series, not an application, so the ceiling is low. Boarded mainly as the on-ramp to the sibling Leadership Development Program, which IS sophomore-gated ("Select, high-achieving college sophomores") and publishes no date. Attending the series is the cheapest way to be visible before that opens.
@@ -152,3 +152,14 @@ opening** — the second date is the one that matters and it is now on this file
   — December 2026 for him**, earlier than the board's flagship-cycle assumption; second revisit
   date added. Answers from profile.yml; the why-Moelis blurb traces to content.py (300+/100+).
   reviewer: clean (self-review — a registration, no subagent spent). Not submitted.
+- 2026-09-06 — **DEADLINE CORRECTED, and the old one was misleading in the dangerous
+  direction.** `closes` read **2026-09-11**, which this board would have surfaced today as a
+  five-day cliff. Re-retrieved first-party from Moelis's own events board
+  (`moelis-careers.tal.net/.../vacancy/1/adv/`, HTTP 200): **2026-09-11 is not a closing date,
+  it is the DATE OF THE FIRST SESSION.** Seven Virtual Discovery Series sessions are live and
+  each is a separate registration: **Moelis 101 — 11 Sept · Private Capital Advisory — 2 Oct ·
+  Capital Markets Overview — 9 Oct · Life Sciences Overview — 16 Oct · Recruiting Tips &
+  Tricks — 30 Oct · Acing the Interview — 6 Nov · Ask the Analysts — 13 Nov.** `closes` now
+  carries the last session, 2026-11-13. **The nearest session is still 5 days out and it is a
+  ~2-minute registration** — noted in the brief, not queued, because the score is 58 and
+  ROLE-SPEC bars a packet under 70.

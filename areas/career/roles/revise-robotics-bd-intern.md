@@ -21,7 +21,7 @@ crm_link: ""
 packet: drafted
 cv_variant: "SALES"
 ats: "pass (2026-09-06) — hard checks green on SALES; text layer 4,889 chars, all four contact fields parse, section order intact. Coverage is 16.7% on all three variants (SALES = AI FOUNDER = MASTER), so the table decides and the table says SALES. The misses are 'laptops', 'robots', 'brooklyn', 'in-person' — the posting's nouns, not claims."
-reviewed: ""
+reviewed: "2026-09-06"
 sourced: 2026-08-31
 applied: ""
 revisit: ""
@@ -110,41 +110,45 @@ questions, no account creation. **Two essays and an attach.**
 
 ### "Tell us about a time you made something happen that wouldn't have happened without you." — paste
 
-> At WOW Brand I inherited guest acquisition as a manual prospecting job: someone sat down, found
-> a few New York small-business owners, and sent them a template. The verified pool was 61 people.
+> At WOW Brand, guest acquisition was manual prospecting — find some New York small-business
+> owners, send the generic template the team ran by hand. The verified pool was 61 people.
 >
-> I rebuilt it as a process instead of a task. Sourcing, then verification — every record had to
+> I rebuilt it as a process instead of a task. Sourcing, then verification: every record had to
 > carry a named owner, a direct phone line and a specific hook from that owner's business before
-> it counted. Then I built the packaging layer on top: 1,100+ individually researched outreach
-> packets, each one an invite email plus a call script grounded in a real detail about that
-> business, replacing the generic template the team had been sending by hand. The verified pool
-> went from 61 to over 1,100.
+> it counted. Then the packaging layer on top — 1,100+ individually researched outreach packets,
+> each one an invite email plus a call script grounded in a real detail about that business,
+> replacing the template. The verified pool went from 61 to over 1,100.
 >
-> The part I'd point at isn't the number, it's that nobody asked for it. The job as handed to me
-> was "find more owners." Nobody would have built the verification standard, and without it the
-> list would have grown and quietly gotten worse — which is the normal outcome. I did it because
-> I'd already been burned by a pipeline full of plausible-looking records at my own company, and
-> I wasn't going to build that twice.
+> The thing that wouldn't have happened otherwise is the verification standard, not the number.
+> A list grows either way. What it does quietly while it grows is get worse, because nobody is
+> checking whether the owner name and the phone line are real. Making "verified" mean something
+> specific was the decision, and every part that worked afterwards — the hooks, the scripts,
+> having something true to open with — only worked because of it.
 
 ### "Why do you want to work at Revise Robotics?" — paste
 
-> Two reasons, and I'll give you the self-interested one first because I think you'd rather hear
-> it.
+> The interesting thing about your sell is that the buyer isn't choosing between you and a
+> competitor. An IT director who retires four hundred laptops a year has a disposal line item,
+> not a decision — so the job is getting someone to have an opinion about something they have
+> never had an opinion about. That is the same conversation I have every week at Auctus, where I
+> sell AI implementation to operators who were not shopping for it. I built that pipeline myself
+> to 970+ verified NJ/NY targets and moved 210+ into active outreach, and at WOW Brand I wrote
+> 1,100+ individually researched outreach packets — invite email plus call script, one per owner.
+> You said cold emails and follow-ups are most of the job. That is the part of mine I would
+> defend.
 >
-> Everything I've sold so far, I've sold for myself. I run an AI implementation consultancy and I
-> own every stage of it — positioning, pricing, the cold sequences, the discovery calls, the
-> proposals. I've carried self-sourced leads all the way to proposal and I have not closed one
-> yet. That's the honest state of it, and it's the reason I want a seat where someone who has
-> actually done this is on the other side of the desk. Working directly with the CEO on a real
-> BD function is the fastest version of that I've found.
+> On the mission screen, since you ask for it plainly: I don't have a climate background and I'm
+> not going to invent one. What I can tell you is that I've spent this year running my own sale
+> end to end — positioning, pricing, sequences, discovery calls, proposals — and I have carried
+> self-sourced leads to proposal without closing one yet. Zero, out of 970. I've already found
+> out what I'll keep doing with no scoreboard, which is the thing a long feedback loop actually
+> tests. And I want a seat where someone who has done this is on the other side of the desk
+> rather than grading my own work.
 >
-> The other reason is that the sell here is unusually legible. You need organizations that retire
-> laptops in volume to hand them to you instead of to a shredder. That's a procurement
-> conversation with a sustainability argument attached, into buyers who mostly haven't thought
-> about where the machines go. I've spent this year cold-opening conversations with owner-
-> operators about things they weren't planning to think about — 100+ outbound contacts a week at
-> Primerica, 970+ verified targets at Auctus. The feedback loop you describe is long. Mine have
-> been long too. I'd rather work on something where the long loop is the point.
+> One logistics thing rather than making you find it: I'm a Seton Hall sophomore based in
+> Hoboken, and I have 10-15 hours a week during term. Brooklyn is a real commute but a doable
+> one. If this needs full days this fall, I would rather ask about a summer start than say yes
+> and be unreliable in November.
 
 ### The one-liner, if a conversation starts
 
@@ -178,4 +182,11 @@ to the company, not a referral ask — extro is not involved.
   **ATS pass. Packet written — both essays complete.** **Correction recorded: the posting states
   no hours-per-week figure**, and the 08-31 note treating it as a full-time collision was an
   inference, not a reading.
-REVIEWER_LINE_PENDING
+- 2026-09-06 — reviewer: BLOCKED on four unsupported claims and **one of them was a real
+  fabrication by hunter**: the draft called Primerica "cold-opening conversations with
+  owner-operators," when the resume says a **self-sourced warm market**, and it converted 970+
+  *verified targets* into 970 *conversations*. Also cut: an invented brief ("the job as handed
+  to me was 'find more owners'") and an invented origin ("I'd already been burned by a
+  pipeline..."). The reviewer further found the posting's explicit culture screen — climate /
+  digital equity — was never addressed, and neither was availability, so both are now in the
+  essay, the mission one **without inventing a conviction he has not recorded**. Revised once.

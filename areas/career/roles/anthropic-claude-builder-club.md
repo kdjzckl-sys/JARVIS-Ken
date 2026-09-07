@@ -21,7 +21,7 @@ crm_link: ""
 packet: drafted
 cv_variant: "AI FOUNDER"
 ats: "pass (2026-09-06) — hard checks green on AI FOUNDER; text layer 4,773 chars, all four contact fields parse, section order intact. Coverage AI FOUNDER 10.0% vs MASTER 6.7%; every miss is the programme's own proper nouns (claude, anthropic, stipend, ambassador, builder club). Nothing to add."
-reviewed: ""
+reviewed: "2026-09-06"
 sourced: 2026-09-06
 applied: ""
 revisit: ""
@@ -159,13 +159,13 @@ own public form record confirms the title: "Claude Campus Ambassadors Applicatio
 
 > Hall Street Fund, Seton Hall's student-managed investment fund — I'm Co-Vice President.
 > Consult Your Community, where I'm a business analyst on the Cramer Connect engagement.
-> Stillman Exchange, the business school's newspaper, where I'm a staff writer publishing equity
-> and macro research on a weekly deadline. I also compete — the Crowe National Case Competition
-> and a Point72 equity research case study, both in four-person teams.
+> Stillman Exchange, where I'm a staff writer publishing equity and macro research on a weekly
+> deadline. In October 2025 I competed in the Crowe National Case Competition and in a Point72
+> equity research case study, both in four-person teams.
 >
-> Off campus I run two companies: Auctus Systems & Ops, an AI implementation consultancy, and
-> Alt. Ego, a consumer platform heading for a beta. Those are the reason I'm applying — the
-> people I'd want in a builder club are the ones I can't currently find at Seton Hall.
+> Off campus I run two companies — Auctus Systems & Ops, an AI implementation consultancy, and
+> Alt. Ego, a consumer platform heading for a beta. That's the reason I'm applying: the people I
+> build with are all outside school, and I'd rather they weren't.
 
 **"List any leadership positions you hold or have held in those organizations."** — paste
 
@@ -182,18 +182,19 @@ own public form record confirms the title: "Claude Campus Ambassadors Applicatio
 was your role, and what was the result?"** *(150 words max, or a link to a 60-second video)* —
 paste
 
-> The Hall Street Fund's external programming. As Co-Vice President I own it: the speaker events,
-> the office visits and the networking nights, plus the pitch process and the analyst interviews
-> that decide who's in the room in the first place.
+> I run the Hall Street Fund's external programming — the speaker events, the office visits and
+> the networking nights — plus the analyst interviews and the pitch process that decide who is in
+> the room for them. **[INSERT ONE REAL NUMBER HERE: events run last year, or people who came, or
+> analysts interviewed out of how many applicants.]**
 >
-> The part I'd point at is the interviews. A student fund lives or dies on whether the incoming
-> analysts actually do the work, and the interview is the only lever you get. I sit those
-> alongside the Presidents, and what I look for is whether someone has ever held a view and been
-> wrong in public — because that's the thing the fund needs and it isn't on a transcript.
+> Booking a working professional, getting students to actually show up, and making the hour worth
+> the speaker's time is the same job as "organize workshops featuring Anthropic guest speakers."
+> It is the part of this I have already been doing, on a schedule, since August 2025.
 >
-> A Claude Builder Club is the same problem with a different subject. Seton Hall is a business
-> school; there is no builder community here to inherit. I'd be starting one, which is what I
-> just spent a year doing twice.
+> I'd run a builder club the same way. Recruit a founding cohort out of the fund and Consult Your
+> Community, where I already know who ships and who talks. One build night a month where people
+> leave with something running in ninety minutes, not a lecture. And spend the speaker slot on
+> people who have shipped rather than people with opinions about shipping.
 
 > **⭐ THE ONE THING THAT WOULD MAKE THIS ANSWER MUCH STRONGER, AND ONLY YOU HAVE IT: A NUMBER.**
 > How many speaker events have you run? How many people came? How many analysts did you
@@ -203,8 +204,20 @@ paste
 > **Add one true figure before you submit.**
 
 **"Are you currently a formal ambassador, representative, partner, or lead for another company or
-program on your campus?"** → **No.** *(And keep it that way until this decision lands — see the
-exclusivity box above.)* Follow-up field → **N/A**.
+program on your campus?"** — ⚠ **DECIDE THIS DELIBERATELY. DO NOT DEFAULT TO "No."**
+
+> **The cold reviewer flagged it and the flag is fair.** Your Primerica title is **Financial
+> Services Representative**, you work a self-sourced warm market, and you are a full-time student
+> — a screener could read that as a formal representative relationship with another company
+> touching your campus. **It is on the resume you are uploading**, so answering "No" and being
+> read the other way is the bad outcome.
+>
+> **The defensible reading is "No"**: Primerica is a job, not a campus ambassador or advocacy
+> programme, and the question is plainly aimed at competing brand-advocacy roles. **If you answer
+> No, that is the reason.** If you would rather not carry the ambiguity, answer **Yes** and put
+> *"Primerica — Financial Services Representative; a part-time job, not a campus program"* in the
+> follow-up field. **Either is honest. Drifting into one is not.** And keep the real exclusivity
+> clean until this lands — see the box above.
 
 ### You & AI — two required long answers plus one optional
 
@@ -222,24 +235,36 @@ about."** *(150 words max)* — paste
 > evidence gate in front of my company's lead pipeline. Nothing gets contacted unless a specific,
 > checkable piece of evidence exists for it. I built it because model output is plausible whether
 > or not it's correct, and plausible output is exactly the kind you stop checking — you read the
-> first ten, they're all fine, and by the hundredth you've stopped reading.
+> first ten, they're all fine, and by the hundredth you have stopped reading. That was me, not a
+> hypothetical.
 >
-> Most students I watch use AI the other way round: generate, skim, ship. The habit worth
-> teaching isn't a prompt, it's building the thing that tells you when the model was wrong.
-> That's the workshop I'd want to run first, and it's the one nobody runs, because "here's how
-> to verify" is a worse demo than "look what it made."
+> Generate, skim, ship is the habit I had to break in myself, and it's the one I'd teach against
+> first. The thing worth building isn't a better prompt, it's the check that tells you when the
+> model was wrong. Nobody runs that workshop, because "here's how to verify" is a worse demo than
+> "look what it made."
 
 **"Have you built anything with Claude or the Claude API? If yes, share a link or a short
 description."** *(optional)* — paste, **after checking the note below**
 
-> Yes — the outbound system behind Auctus Systems & Ops. It's a multi-agent sourcing,
-> verification and routing pipeline on Next.js, Node and Postgres that has produced 970+ verified
-> NJ/NY targets and moved 210+ into active outreach, with the deterministic evidence gate above
-> sitting in front of it and an intent layer that ranks the pipeline on observed buying signals
-> rather than static firmographics. Eight working systems shipped to date, including an agent
-> orchestration layer with hybrid keyword and embedding retrieval.
->
-> https://auctussystemsops.com
+**⛔ THIS ANSWER IS NOT WRITTEN FOR YOU, AND THAT IS DELIBERATE — THE COLD REVIEWER BLOCKED IT.**
+The draft opened with the word **"Yes."** **Nothing in your resume or in `bin/resume/content.py`
+records which LLM provider your systems call.** "Yes" to *"have you built anything with Claude or
+the Claude API"* is a claim you would be making **to the company that owns the API logs.** The
+field is **optional**. Two versions; you pick, and only you can:
+
+**IF the Auctus or Alt. Ego systems genuinely call Claude — paste this and NAME THE SPECIFIC
+SURFACE** (the API, Claude Code, a named model, MCP, an agent loop). A generic "yes" to a Claude
+programme, with no Claude-specific noun in the answer, is worse than silence:
+
+> Yes. The outbound system behind Auctus Systems & Ops is a multi-agent sourcing, verification
+> and routing pipeline on Next.js, Node and Postgres — 970+ verified NJ/NY targets, 210+ moved
+> into active outreach — with a deterministic evidence gate in front of it and an intent layer
+> that ranks the pipeline on observed buying signals rather than static firmographics. The agent
+> layer runs on **[NAME THE CLAUDE SURFACE]**. Alt. Ego's V1 mentor runs a tool-calling layer that
+> schedules focus blocks and regenerates a user's weekly plan. https://auctussystemsops.com
+
+**IF they do not, or you are not sure — leave the field blank.** It is optional, and an
+unsupported "Yes" to the model vendor is the single worst sentence in this application.
 
 > **⚠ CHECK ONE THING BEFORE YOU PASTE THIS.** The question says *"with Claude or the Claude
 > API."* Your resume says "multi-agent LLM system design" and does not name a provider, and this
@@ -250,13 +275,15 @@ description."** *(optional)* — paste, **after checking the note below**
 
 **"What's something you've changed your mind about recently?"** *(500 characters max)* — paste
 
-> Where the risk in an AI system actually sits. I used to think the hard part was the model —
-> pick a better one, get better output. Building my own pipeline taught me it's almost never the
-> model. It's the data going in and whether anyone is still checking what comes out. So I stopped
-> spending my time on prompts and built the verification layer instead. Less interesting to demo,
-> and it's the only reason the thing is usable.
+> That my problem was the top of the funnel. I built my pipeline to 970+ verified targets and
+> moved 210+ into outreach on the assumption that volume was the constraint. It wasn't — I still
+> haven't closed a client. The constraint was that I optimised the part I could automate instead
+> of the part I'm bad at, which is the conversation itself. Building was the comfortable answer,
+> and it cost me most of a year.
 
-*(468 characters.)*
+*(~430 characters. **Deliberately NOT the "I used to think the model was the hard part" answer**
+— the reviewer flagged that as both a repeat of the answer above it and the most common epiphany
+in the applicant pool.)*
 
 ### Community & Socials
 
@@ -277,13 +304,14 @@ description."** *(optional)* — paste, **after checking the note below**
 
 **"Anything else you'd like us to know?"** — paste
 
-> I run an AI implementation consultancy and a consumer platform, both started this January, and
-> I'm a Math Finance sophomore — so the club I'd build wouldn't be a CS club with a Claude
-> sticker on it. Seton Hall is a business school. The students here who'd benefit most are the
-> ones who don't think of themselves as builders yet, and getting them to ship something is a
-> different job than running a hackathon for people who already do.
+> I'd start the club inside Stillman, Seton Hall's business school, because the students who'd
+> get the most out of it are the ones who don't call themselves builders yet — getting a finance
+> sophomore to ship something is a different job from running a hackathon for people who already
+> do. On capacity: I carry a lot, so I'd rather commit to 5-10 hours I actually spend. One build
+> night a month and one speaker a semester is what that buys, and I'd rather over-deliver on that
+> than drop a calendar in November.
 
-*(458 characters.)*
+*(~490 characters.)*
 
 ### Held in reserve — "What does human flourishing in a post-AGI world look like to you?"
 
@@ -327,4 +355,16 @@ the form shows it to you anyway, do not improvise at 1am. Paste this (100 words)
 - 2026-09-06 — **Exclusivity conflict recorded** against `roles/cursor-ambassadors.md`: the
   Anthropic form asks whether you already hold another campus ambassador role, and Cursor's FAQ
   states a preference against concurrent advocacy programmes. **Apply here first.**
-REVIEWER_LINE_PENDING
+- 2026-09-06 — reviewer: BLOCKED on two things. **(1) The answer to "have you built anything
+  with Claude or the Claude API" opened with "Yes," and no record on this box says which
+  provider his systems call** — a claim made to the company that owns the API logs. The answer
+  is now unwritten by design, with a conditional version and an instruction to name a specific
+  Claude surface or leave the optional field blank. **(2) "Seton Hall is a business school" is
+  simply false** — Seton Hall is a full university and Stillman is its business school; it was
+  stated twice and is fixed in both places. Also corrected: "a year" → eight months; "own" →
+  "run" on the Hall Street Fund; present tense on two October-2025 case competitions; the
+  mind-change answer replaced wholesale because it repeated the answer above it and was the
+  most common epiphany in the pool. Reviewer's biggest structural finding adopted: the only
+  question asking for a RESULT contained none, and the packet never connected his speaker-event
+  experience to the programme's "Anthropic guest speakers" bullet or offered any club plan.
+  All three now in. Revised once.

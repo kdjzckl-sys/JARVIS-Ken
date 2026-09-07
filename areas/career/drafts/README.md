@@ -6,34 +6,37 @@ Set `review:` and `submitted:` in the draft's frontmatter; those fields and your
 
 | Closes | Days | Employer - role | Elig. | Score | Resume | Review | Submitted | Draft |
 |---|---|---|---|---|---|---|---|---|
-| 2026-09-11 | 5 | Moelis & Company - Moelis Virtual Discovery Series | yes | 58 | FINANCE | pending | no | [moelis-discovery-and-ldp](moelis-discovery-and-ldp.md) |
+| 2026-09-12 | 6 | Anthropic PBC - Claude Campus Ambassador — undergraduate track (lead a Claud | yes | 85 | AI FOUNDER | pending | no | [anthropic-claude-builder-club](anthropic-claude-builder-club.md) |
 | 2026-09-17 | 11 | Dorm Room Fund (backed by First Round Capital) - Investment Partner | yes | 89 | AI FOUNDER | pending | no | [dorm-room-fund-investment-partner](dorm-room-fund-investment-partner.md) |
+| 2026-09-18 | 12 | Deutsche Bank AG (Deutsche Bank Americas) - Virtual Insight Series — Corporate Bank (Institutional Cash  | yes | 77 | FINANCE | pending | no | [deutsche-bank-virtual-insight-series](deutsche-bank-virtual-insight-series.md) |
 | 2026-10-01 | 25 | Point72 Asset Management, L.P. - 2026 Point72 Academy National Case Competition - US | yes | 84 | FINANCE | pending | no | [point72-national-case-competition](point72-national-case-competition.md) |
 | 2026-10-02 | 26 | Verisk Analytics, Inc. - AI Intern / 2027 Summer Internship Program | no | 52 | AI FOUNDER | pending | no | [verisk-ai-intern-summer-2027](verisk-ai-intern-summer-2027.md) |
 | 2026-10-09 | 33 | Blackstone Inc. - 2026 Blackstone US Future Leaders Program | yes | 86 | FINANCE | pending | no | [blackstone-future-leaders](blackstone-future-leaders.md) |
+| 2026-11-13 | 68 | Moelis & Company - Moelis Virtual Discovery Series | yes | 58 | FINANCE | pending | no | [moelis-discovery-and-ldp](moelis-discovery-and-ldp.md) |
 | none | none stated | Quadrillion Labs - Software Engineering Intern (Summer 2027) | yes | 91 | AI FOUNDER | pending | no | [quadrillion-labs-swe-intern-s2027](quadrillion-labs-swe-intern-s2027.md) |
+| none | none stated | Houlihan Lokey, Inc. - Summer 2027 Research Intern, Portfolio Valuation, New York | yes | 87 | FINANCE | pending | no | [houlihan-lokey-portfolio-valuation-intern-2027](houlihan-lokey-portfolio-valuation-intern-2027.md) |
 | none | none stated | Susquehanna International Group (SIG) - Discovery Program: Capital Markets (On-site) | yes | 83 | FINANCE | pending | no | [sig-discovery-program](sig-discovery-program.md) |
 | none | none stated | T. Rowe Price - Equity Research Internship Opportunity - Summer 2027 | yes | 82 | FINANCE | pending | no | [t-rowe-price-equity-research-intern](t-rowe-price-equity-research-intern.md) |
 | none | none stated | Verition Fund Management LLC - 2027 Investment Internship (US) | yes | 82 | FINANCE | pending | no | [verition-investment-internship-2027](verition-investment-internship-2027.md) |
 | none | none stated | Mercatus Center at George Mason University - Emergent Ventures | yes | 81 | AI FOUNDER | pending | no | [emergent-ventures](emergent-ventures.md) |
 | none | none stated | Optiver - Quantitative Intern (Summer 2027) | yes | 80 | FINANCE | pending | no | [optiver-quantitative-intern-s2027](optiver-quantitative-intern-s2027.md) |
+| none | none stated | Simular - GTM Intern, Growth Operations | yes | 78 | SALES | pending | no | [simular-gtm-intern-growth-ops](simular-gtm-intern-growth-ops.md) |
+| none | none stated | Revise Robotics - Business Development Intern – Summer/Fall 2026 | yes | 74 | SALES | pending | no | [revise-robotics-bd-intern](revise-robotics-bd-intern.md) |
 | none | none stated | Tulane University — Investment Management Office - Summer Investment Analyst - Investment Management Office | unclear | 74 | FINANCE | pending | no | [tulane-imo-summer-investment-analyst-2027](tulane-imo-summer-investment-analyst-2027.md) |
 | none | none stated | Auctor - Software Engineering Intern | yes | 72 | AI FOUNDER | pending | no | [auctor-swe-intern](auctor-swe-intern.md) |
 | none | none stated | Junior (Junior AI) - Software Engineering Intern — Fall 2026 | yes | 70 | AI FOUNDER | pending | no | [junior-swe-intern-fall-2026](junior-swe-intern-fall-2026.md) |
-| none | none stated | Anthelion Capital - Quant Developer / Quant Research Intern - 2026/2027 | no | 48 | AI FOUNDER | pending | no | [anthelion-capital-quant-dev-research-intern-2026-2027](anthelion-capital-quant-dev-research-intern-2026-2027.md) |
+| none | none stated | NewForm - Business Development Intern | yes | 70 | SALES | pending | no | [newform-bd-intern](newform-bd-intern.md) |
+| none | none stated | Anthelion Capital - Quant Developer / Quant Research Intern - 2026/2027 | no | 48 | FINANCE | pending | no | [anthelion-capital-quant-dev-research-intern-2026-2027](anthelion-capital-quant-dev-research-intern-2026-2027.md) |
 | none | none stated | Citi (Citigroup Global Markets Inc.) - Markets - Sales and Trading, Summer Analyst, New York City - | no | 46 | FINANCE | pending | no | [citi-markets-sales-trading-summer-analyst-2027](citi-markets-sales-trading-summer-analyst-2027.md) |
 | none | none stated | Munich Reinsurance America, Inc. (Munich Re US) - Summer Leadership Development Re/Insurance Internship - Unde | no | 28 | FINANCE | pending | no | [munich-re-sldp-underwriting-intern-2027](munich-re-sldp-underwriting-intern-2027.md) |
 | rolling | rolling | Garda Capital Partners - Trading Analyst Intern, Rates | yes | 84 | FINANCE | pending | no | [garda-rates-trading-analyst-intern-s2027](garda-rates-trading-analyst-intern-s2027.md) |
 | rolling | rolling | Garda Capital Partners - Trading Analyst Intern, Credit | yes | 82 | FINANCE | pending | no | [garda-credit-trading-analyst-intern-s2027](garda-credit-trading-analyst-intern-s2027.md) |
 | rolling | rolling | HOF Capital - Venture Capital Investment Intern Fall 2026 | yes | 80 | AI FOUNDER | pending | no | [hof-capital-vc-investment-intern](hof-capital-vc-investment-intern.md) |
+| rolling | rolling | Anysphere, Inc. (Cursor) - Cursor Ambassadors | yes | 77 | AI FOUNDER | pending | no | [cursor-ambassadors](cursor-ambassadors.md) |
 | rolling | rolling | Flow Traders - Quantitative Trading Intern Summer 2027 | yes | 75 | FINANCE | pending | no | [flow-traders-quantitative-trading-intern-s2027](flow-traders-quantitative-trading-intern-s2027.md) |
 
 ## Live roles with NO packet yet (hunter owes these)
 
-- Simular - GTM Intern, Growth Operations (score 76, eligible yes, closes none) - `areas/career/roles/simular-gtm-intern-growth-ops.md`
-- Revise Robotics - Business Development Intern - Summer/Fall 2026 (score 74, eligible yes, closes none) - `areas/career/roles/revise-robotics-bd-intern.md`
-- NewForm - Business Development Intern (score 70, eligible yes, closes none) - `areas/career/roles/newform-bd-intern.md`
-- Fresh Prints - Campus Manager (US) (score 66, eligible yes, closes none) - `areas/career/roles/fresh-prints-campus-manager.md`
 - Stryker - Summer 2027 Internship - Finance - New Jersey (score 48, eligible yes, closes none) - `areas/career/roles/stryker-finance-intern-nj-2027.md`
 - Blackstone Inc. - 2027 Blackstone BXPE Summer Analyst (score 30, eligible no, closes none) - `areas/career/roles/blackstone-bxpe-summer-analyst-2027.md`
 - Truist Securities - 2027 Truist Securities - Investment Banking - Summer Analyst (score 28, eligible no, closes none) - `areas/career/roles/truist-securities-ib-summer-analyst-2027.md`

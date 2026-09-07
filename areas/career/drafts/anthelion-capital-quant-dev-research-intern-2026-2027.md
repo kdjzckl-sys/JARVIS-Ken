@@ -8,8 +8,8 @@ score: 48
 closes: ""
 days_left: none stated
 apply_url: https://jobs.ashbyhq.com/anthelioncap/5e2ea37b-2369-474e-b717-c24c60976e96/application
-cv_variant: "AI FOUNDER"
-cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - AI FOUNDER.pdf"
+cv_variant: "FINANCE"
+cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - FINANCE.pdf"
 source_role_file: areas/career/roles/anthelion-capital-quant-dev-research-intern-2026-2027.md
 generated: 2026-09-06
 review: pending
@@ -30,7 +30,7 @@ _(write here - this section is yours and survives every regeneration)_
 
 ## Attach this resume
 
-- **AI FOUNDER** - `C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - AI FOUNDER.pdf`
+- **FINANCE** - `C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - FINANCE.pdf`
 - Routed by `bin/career/cv_route.py` from `areas/career/profile.yml`; exists on disk.
 
 ## Form answers (from profile.yml)

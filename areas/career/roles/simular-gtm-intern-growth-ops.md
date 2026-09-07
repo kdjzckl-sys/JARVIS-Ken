@@ -21,7 +21,7 @@ crm_link: ""
 packet: drafted
 cv_variant: "SALES"
 ats: "pass (2026-09-06) — hard checks green on SALES; text layer 4,889 chars, all four contact fields parse, section order intact. Coverage SALES 23.3% > AI FOUNDER 20.0% > MASTER 13.3%, so the profile.yml table and the measurement agree. The misses are the posting's own nouns (gtm, funnel, airtable, alto, attribution) — nothing to add."
-reviewed: ""
+reviewed: "2026-09-06"
 sourced: 2026-08-31
 applied: ""
 revisit: ""
@@ -106,14 +106,16 @@ written below.
 | Authorized to work in the country this role is listed in? | **United States** |
 | Will you require sponsorship, now or in the future? | **No, I do not require sponsorship** |
 | "U.S. person" status | **I am a U.S. person** |
-| If on F-1 visa: eligible via CPT or OPT? | ⚠ **See the note below — there is no N/A option** |
+| If on F-1 visa: eligible via CPT or OPT? | **No**, with the one-line explanation below — read the note |
 
 > **⚠ THE ONE FIELD ON THIS FORM THAT CAN TRIP YOU.** *"If on F-1 visa: Are you eligible to work
 > via CPT or OPT?"* is **required** and offers only **Yes / No / Not sure**. You are not on an
-> F-1 visa, so none of the three is a clean answer and **"No" reads like a disqualification if a
-> screener skims it.** Answer **"Not sure"** and then use the optional *"Is there anything else
-> you would like us to know about you?"* box at the bottom to say so plainly — text supplied
-> below. **Do not answer "No" and leave it unexplained.**
+> F-1 visa, so none of the three is clean. **Answer "No"** — it is literally true, because you are
+> not eligible via CPT or OPT, for the good reason that you do not need them. **Do NOT answer
+> "Not sure": it is the only one of the three that is actually false, since you are sure.** The
+> three answers immediately above it already establish US person and no sponsorship, so a
+> screener reading the section in order cannot misread it, and the line in the free-text box
+> below closes it off entirely.
 
 **Professional Experience**
 
@@ -162,36 +164,44 @@ written below.
 
 ### "What makes you particularly well suited for this role?" — paste
 
-> You wrote that leads are arriving faster than you can route them and the systems that should
-> catch them are still being built. I've been on that exact side of it, twice.
+> Two of your bullets describe something I built rather than something I've read about.
 >
-> At Auctus, the AI implementation consultancy I run, I built the outbound engine end to end —
-> sourcing, decision-maker verification, multi-channel routing. It has produced 970+ verified
-> NJ/NY targets and moved 210+ into active outreach. The two pieces of it I'd actually want to
-> talk about are the two you're describing: a deterministic evidence gate that scores and filters
-> every lead before anything can contact it, and an intent layer that ranks the pipeline on
-> observed buying signals instead of static firmographics. I built the gate first because
-> plausible-looking lead data is exactly the kind you stop checking, and bad data quietly breaks
-> everything downstream. That's your sentence. I learned it the expensive way.
+> At Auctus, the AI implementation consultancy I run, I architected and shipped the outbound
+> system end to end — a multi-agent sourcing, verification and routing pipeline on Next.js, Node
+> and Postgres. It has produced 970+ verified NJ/NY targets and moved 210+ into active outreach.
+> In front of it sits a deterministic evidence gate that scores and filters every lead before
+> anything can contact it; behind that, an intent layer that ranks the pipeline on observed
+> buying signals rather than static firmographics. Both are Python over Postgres, so "you know
+> some SQL or Python" is the line on your list I'm most comfortable with. The gate exists because
+> plausible-looking lead data is exactly the kind you stop checking — you read the first ten,
+> they're fine, and by the hundredth you've stopped reading.
 >
 > At WOW Brand I rebuilt guest acquisition from manual prospecting into a systematic sourcing
-> process and took the verified pool of NY small-business owners from 61 to 1,100+ — every record
-> with a named owner, a direct line and a sourced hook.
+> process and took the verified pool of NY small-business owners from 61 to 1,100+ — a named
+> owner, a direct line and a sourced hook on every record, because a list that grows without a
+> verification standard quietly gets worse while it grows.
 >
-> One thing straight: I haven't run HubSpot or Salesforce. I built the equivalent on Postgres,
-> which means I know what those tools are *for* rather than where their buttons are. I'd rather
-> tell you that than let you find out in week one.
+> Three things straight rather than discovered later. I have never run HubSpot, Salesforce,
+> Zapier or Airtable — I built the equivalent instead, so the concepts transfer and the
+> click-paths don't. I have not built GTM dashboards; my reporting has been for an audience of
+> one. And I'm in New Jersey against a role you've listed Palo Alto-first, which is why I'm
+> applying to the remote lane part-time at 12 hours a week — a number I'll hit rather than one
+> that sounds good.
 
 *(~230 words. Every number traces to `bin/resume/content.py`. The tool-gap admission is
 deliberate — the posting names HubSpot/Salesforce/Zapier/Airtable and he has used none of them.)*
 
 ### "Is there anything else you would like us to know about you?" — paste
 
-> Two notes on the form. First, the F-1 question: I'm not on an F-1 visa — I'm a U.S. person
-> authorized to work without sponsorship — so I answered "Not sure" only because there was no
-> N/A option. Second, on hours: I'm a sophomore at Seton Hall carrying a full courseload, so I've
-> applied part-time at 12 hours a week and I'd rather commit to a number I'll actually hit than
-> promise you full-time and renegotiate in October.
+> Why Simular rather than any early-stage GTM team: your product is an agent that operates a
+> computer, and the operational layer under it is the part I'd be fixing. I've already built the
+> unglamorous half of that once — the gate that decides whether an agent is allowed to act on a
+> record at all — so "the systems that should catch them are still being built" is a state I
+> recognise rather than a phrase I'm quoting back at you.
+>
+> One form note: the F-1 question is required and has no N/A option. I'm not on an F-1 visa —
+> I'm a U.S. person authorized to work without sponsorship, as the three answers above it say —
+> so read that box as not applicable rather than as an answer.
 
 ### The one-liner, if a conversation starts
 
@@ -217,4 +227,13 @@ deliberate — the posting names HubSpot/Salesforce/Zapier/Airtable and he has u
   days — decided on measurement, not judgment: SALES 23.3% vs AI FOUNDER 20.0% vs MASTER 13.3%
   against the retrieved posting text. **ATS pass.** **Packet written.** Promoted to the apply
   queue.
-REVIEWER_LINE_PENDING
+- 2026-09-06 — reviewer: BLOCKED on a manufactured cost ("I learned it the expensive way" —
+  nothing was expensive; no client has ever signed) and on a sequencing claim ("I built the gate
+  first because...") that no record supports. Both cut. Reviewer also flagged "routing" as
+  unsupported — **checked, and it is NOT: `bin/resume/content.py:57` says "a multi-agent
+  sourcing, verification, and routing pipeline" verbatim.** A false positive caused by handing
+  the reviewer the SALES-variant skills line; the claim stands. Four gaps the posting asks for
+  and the draft ignored were added: SQL/Python, the dashboard gap stated as a gap, the Palo
+  Alto-vs-New-Jersey location, and a why-Simular paragraph. **F-1 answer changed "Not sure" →
+  "No"** — the reviewer was right that "Not sure" from someone who is sure is the only one of
+  the three that is actually false. Revised once and shipped.

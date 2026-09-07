@@ -5,8 +5,8 @@ lane: corp-dev
 role_status: open
 eligible: yes
 score: 58
-closes: 2026-09-11
-days_left: 5
+closes: 2026-11-13
+days_left: 68
 apply_url: https://moelis-careers.tal.net/vx/lang-en-GB/mobile-0/brand-2/candidate/jobboard/vacancy/1/adv/
 cv_variant: "FINANCE"
 cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - FINANCE.pdf"

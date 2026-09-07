@@ -20,7 +20,7 @@ lead_urls:
   - https://www.linkedin.com/jobs/view/quant-developer-quant-research-intern-2026-2027-at-anthelion-capital-4444768852
 crm_link: ""
 packet: drafted
-cv_variant: "AI FOUNDER"
+cv_variant: "FINANCE"
 ats: "pass (2026-09-03) — hard checks pass on both variants; AI FOUNDER 55.0% vs FINANCE 60.0% coverage, but the AI FOUNDER PDF is the only one carrying the Python/Node/Postgres stack line and the evidence-gate bullet the posting is asking for — attach that one"
 reviewed: "2026-09-03"
 sourced: 2026-09-03
@@ -141,3 +141,11 @@ and "capital"; that is vocabulary, not evidence. Attach AI FOUNDER.
   `bin/resume/content.py` (2026-09-02) and the AI FOUNDER PDF (deviation from the FINANCE default,
   reason logged above); ATS PASS on both variants. CRM: none. Not submitted.
 - 2026-09-03 — reviewer: BLOCKED on one unsupported claim — the 'what went wrong' short answer told a before/after story (confidence scores, bounce rate, throughput) that no record supports. Rewritten to the design and its reason only, with an explicit 'no clean metric' line. Also fixed 'credit' -> 'across the capital structure', removed the lead-bounce/P&L analogy, and disclosed the Dagster/Prefect/Azure gap.
+- 2026-09-06 — **`cv_variant` AI FOUNDER → FINANCE, resolving a sweep REVIEW line carried four
+  straight days (09-03 → 09-06).** Settled on measurement, not judgment: `ats_check.py` run
+  against the retrieved posting text scores **FINANCE 46.7% vs AI FOUNDER 36.7%**, hard checks
+  green on both. The 09-03 override argued AI FOUNDER carried the stack line — but the same
+  note recorded FINANCE ahead on coverage and chose against it anyway. The table
+  (`profile.yml` s-and-t → FINANCE) and the measurement now agree, so the divergence is gone
+  rather than re-justified. Posting re-verified live: Ashby `isListed: true`, published
+  2026-07-23.
