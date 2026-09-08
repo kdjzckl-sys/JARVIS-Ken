@@ -19,7 +19,7 @@ source_urls:
 lead_urls: []
 crm_link: ""
 packet: none
-cv_variant: "FINANCE"
+cv_variant: "MASTER"
 ats: ""
 reviewed: ""
 sourced: 2026-09-08

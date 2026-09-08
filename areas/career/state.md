@@ -5,7 +5,7 @@ last_pass: 2026-09-08
 last_verified: 2026-09-08
 next_pass: 2026-09-09
 board_status: live
-roles_total: 96
+roles_total: 102
 queue_live: 5
 queue_method: bin/career/queue_query.py (query, not hand-assembled) — --check PASS 2026-09-08
 ---
@@ -218,10 +218,116 @@ Assistant programme system-wide** — these are two-year post-bachelor's jobs, n
 recommendation letters, one from an economics professor, plus a 3–5 page writing sample.** That is a
 relationship to start building now, and it belongs to extro.
 
-## PwC / Big Four / MBB — sweep still in flight at write-up
+## PwC / Big Four / MBB — swept, and exactly ONE firm has a live application in his class year
 
-Dispatched first-party-only and had not returned when this pass wrote its files. **Not guessed at
-here; it lands next pass.**
+**PwC. Everything else across Deloitte, EY, KPMG, McKinsey, Bain and BCG is a class-of-2028 role, a
+closed cycle, a restricted programme, or a programme that does not exist.**
+
+### 🎯 The find: PwC — Deals, Financial Due Diligence Intern, Summer 2028 (score 81)
+
+**Of the 82 PwC "Summer 2028" postings enumerated from PwC's own sitemap, only two are not
+Destination CPA — and the other requires an Accounting degree. This is the only PwC Summer 2028 door
+open to a Mathematical Finance major.** No major required, **no GPA floor** (3.3 preferred against
+his 3.9), and the class-year language resolves for him on both of its clauses.
+
+**Edge fit 18/25 — the highest non-VC edge fit on the board — and it is earned, not argued.** His
+Acquisition Network bullets already describe this job: *"working through CIMs, P&Ls, and full
+financial statements to assess business quality, **earnings durability**"* and *"**synthesizing
+diligence findings**."*
+
+**Two things about it are NOT verified, and both are stated at the top of the packet:** the deadline
+is **estimated** — PwC's stated 2026-10-02 covers *"2028 opportunities associated with Destination
+CPA"* and this is not one, so **no stated deadline covers it** — and **"Available in 8 locations"
+never enumerated**, canonical listing IL-Rosemont, **NY/NJ unconfirmed.** That second one could make
+the application moot and takes thirty seconds in a browser.
+
+> ### ⛔ A THIRD FALSE-SIGNAL CLASS, AND THE MOST DANGEROUS ONE THIS BOARD HAS MET
+>
+> Fetching the PwC requisition returns **"We're sorry… the job you are trying to apply for has been
+> filled."** **That is a statement made by the client, not a status held by the employer.**
+>
+> **The discriminating test:** its sibling requisition (CMAAS, 759794WD) returns the **identical
+> sentence**, and **both are live in PwC's own sitemap.** PwC's board serves that message to
+> non-browser clients regardless of actual state.
+>
+> **This is worse than a 403.** A 403 announces itself as a failure, and les-00003 already says to
+> hold the item open. **This announces itself as a fact about the job, in plain English, with no
+> error code attached.** A pass that believed it would have written a confident, permanent, wrong
+> "closed" against his flagship Summer 2028 cycle.
+>
+> **Standing rule added: before recording any employer-stated "filled / closed / no longer
+> available", fetch a SIBLING requisition on the same ATS. If both say it, the message belongs to
+> the client.** One extra call.
+
+**Three false-signal classes were found in a single pass, and together they are the methodological
+finding of this run:**
+
+| Employer | The signal | The reality |
+|---|---|---|
+| **Goldman Sachs** | `goldmansachs.com` **403s** | Programme **live**; its ATS renders fine |
+| **PwC** | **"has been filled"**, no error code | Requisition **live** in PwC's own sitemap |
+| **BCG** | **HTTP 200** on `/programs/growing-future-leaders` | **Programme does not exist** — the identical page is served for `/programs/zzzz-not-a-real-program` |
+
+**A status code is not evidence a page is real, and prose is not evidence a job is closed.**
+
+### Also actionable, and cheap
+
+- **KPMG Advisory Talent Program 2027 interest form (71)** — live now, **two minutes**. Verbatim:
+  *"To be notified when the 2027 program application launches, please complete the form below."*
+  **KPMG's campus board is otherwise shut** — one Early Career posting in total, gated to
+  accounting/CPA, and **zero Summer 2027 and zero Summer 2028 internships live.**
+- **Deloitte "Explore Deloitte" virtual sessions** — Sept 15 / 17 / 22, no eligibility bar stated.
+  **Deliberately not boarded as a role:** it is a generic info session with no application and no
+  deadline, and giving it a file would be padding.
+
+### Tracked watches, each with its own file and its own revisit date
+
+| Role | Score | Why it is watch | Revisit |
+|---|---|---|---|
+| **Bain Consulting Kickstart** | 64 | *"second-year (sophomore) undergraduate students"*, **no GPA, major or demographic bar** — but *"Applications for our 2025 program are now closed. Check back later this year… 2026"*. **A programme that RUNS IN OCTOBER, still pending in September.** | **2026-09-15, weekly** |
+| **Bain BEL** | 66 | *"We founded the BEL program… to help **undergraduate students** explore a career in management consulting"* — **the most permissive stated eligibility in the whole sweep**, and the one consulting surface where being a founder is the qualification rather than a footnote. | 2026-11-03 |
+| **BCG Launch** | 62 | *"all fields and backgrounds"*, but BCG states it *"is not a job application."* **Kept only because it is the SOLE gate into Embark** — and Embark is class of 2028. | 2026-10-06 |
+| **McKinsey Sophomore SBA** | 55 | `eligible: unclear`. The only retrievable version (Canada) states *"graduation date between December 2028 and August 2029"* — **his month exactly** — **AND** a demographic self-identification requirement. **Whether the US twin carries it is unresolved and was NOT assumed either way.** | 2027-01-05 |
+
+> **The date that actually decides his consulting optionality: ~January 1 – late March 2027**, the
+> McKinsey Business Analyst Internship for Summer 2028, targeting Dec 2028 – Aug 2029 graduates.
+> Stepped from McKinsey's quoted prior window (*"January 1 - March 29, 2026"*) and labelled
+> **estimated**. **About four months out.**
+
+### 🚫 Named programmes that DO NOT EXIST — recorded so no future pass re-sources them
+
+**Zero first-party pages** for: **PwC Start Internship · PwC While You Work · PwC Challenge · EY
+Launch Internship · Discover EY · BCG Growing Future Leaders · McKinsey Achieve · McKinsey Leadership
+Academy · "Bain Sophomore Summer Program."** PwC's current student-programme set is exactly three
+(Advance Internship, Destination CPA, Engineer Your Career); the old `start.html` **301-redirects**
+to the entry-level hub, and `while-you-work.html` and `pwc-challenge.html` both **404**.
+
+**Deloitte's Discovery Internship is not currently a live application** — its job board returns zero
+"Discovery" postings across all 47 Intern-type and 75 Campus-type listings, the Summer 2027
+requisition **404s**, and its event system returns *"No events found"* for both Discovery and DNLC.
+
+**Restricted and not his, each recorded with its restriction:** KPMG Embark Scholars
+(first-generation or community-college **and** accounting/IT degree) · KPMG HBCU Talent+ · KPMG Women
+in Advisory Summit · Bain First Forward (first-generation / lower-socioeconomic **and** wrong class
+year) · Bain CREW (low-yield) · McKinsey NGWL (**dead since 2016, EMEA, women-only in its only
+first-party text**) · BCG Unlock and Empower (**MBA only**) · BCG Accelerate and Bridge to BCG
+(advanced degree) · McKinsey Early Access (MBA) · **"KPMG Future Leaders Program" — no first-party
+page exists; every aggregator describes a high-school-senior women's scholarship, and its terms are
+therefore NOT recorded here as fact.**
+
+**EY: no sophomore programme exists.** All 126 US postings enumerated; keyword searches for
+"Sophomore", "Freshman" and "Scholarship" each return **0**. **EY states no class year on any
+posting**, so nothing literally excludes him — but a Summer 2027 EY-Parthenon seat converts to a Fall
+2028 start, which is class of 2028, and **EY caps applications: *"Please apply to no more than two
+jobs within a six-month period."*** Burning one of two on an inferred-ineligible seat is a bad trade.
+EY's Consulting / EY-Parthenon window runs **Sept 8 to Sept 22 — fourteen days** — worth knowing for
+next year.
+
+**One caveat recorded honestly:** the sweep exhausted this session's 200-call web-search budget
+mid-run and finished on sitemaps, first-party JSON services and link-graph crawling — **stricter, not
+looser** — but a programme with no sitemap entry and no inbound first-party link could have been
+missed. **These negatives mean "not findable on the firm's own site today", which is the right
+standard for a board, not "provably never existed."**
 
 ---
 
@@ -343,7 +449,7 @@ closed truthfully.
 
 # 📊 BOARD
 
-**96 role files · 12 dated qualifiers · 7 rolling qualifiers · queue 5/5 · `--check` PASS**
+**102 role files · 12 dated qualifiers · 7 rolling qualifiers · queue 5/5 · `--check` PASS**
 
 | Status | Count |
 |---|---|

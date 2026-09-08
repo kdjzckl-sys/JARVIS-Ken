@@ -1,0 +1,21 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "Your server confirmed the serve. Billing didn't.",
+  "stat": {
+    "value": "Served ≠ Billed",
+    "label": "Affidavit filed and client invoice matched per service",
+    "imagePrompt": "dark cinematic courthouse steps at dusk, moody amber streetlight, manila folder silhouette, no faces, minimal"
+  },
+  "outro": "Comment the last serve that closed without a matching invoice. I'll send the match rule, the serve-to-invoice trigger, and the agent that runs it. (//servelog)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought they had a collections problem. They had a serve-to-invoice seam.\nThe affidavit files the moment the server confirms delivery. Billing runs back at the office, in a weekly batch — not when the serve is confirmed.\n→ @auctussystemsandops (//servelog)",
+  "hashtags": [
+    "#legalsupport",
+    "#processserver",
+    "#opsautomation",
+    "#agenticAI",
+    "#litigationsupport"
+  ]
+}

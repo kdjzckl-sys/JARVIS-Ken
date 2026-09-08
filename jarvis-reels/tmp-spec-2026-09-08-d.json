@@ -1,15 +1,21 @@
 {
   "brand": "auctus",
   "template": "stat",
-  "hook": "Your driver completed the trip. Medicaid didn't hear.",
+  "hook": "Your server confirmed the serve. Billing didn't.",
   "stat": {
-    "value": "Completed ≠ Billed",
-    "label": "Trip completion and Medicaid claim matched per ride",
-    "imagePrompt": "dark cinematic wheelchair-accessible van at night, hospital entrance lights, moody low light, no faces, minimal"
+    "value": "Served ≠ Billed",
+    "label": "Affidavit filed and client invoice matched per service",
+    "imagePrompt": "dark cinematic courthouse steps at dusk, moody amber streetlight, manila folder silhouette, no faces, minimal"
   },
-  "outro": "Comment the last trip that closed without a matching Medicaid claim. I'll send the match rule, the trip-to-claim trigger, and the agent that runs it. (//nemtgap)",
+  "outro": "Comment the last serve that closed without a matching invoice. I'll send the match rule, the serve-to-invoice trigger, and the agent that runs it. (//servelog)",
   "kicker": "Auctus Systems & Ops",
   "secondsPerCard": 5,
-  "caption": "They thought they had a reimbursement-lag problem. They had a dispatch seam.\nThe trip closes in the driver app the second the rider's dropped off. Claims run back at the office, in a weekly batch — not when the trip ends.\n→ @auctussystemsandops (//nemtgap)",
-  "hashtags": ["#nemt", "#medicaltransport", "#opsautomation", "#agenticAI", "#healthcareops"]
+  "caption": "They thought they had a collections problem. They had a serve-to-invoice seam.\nThe affidavit files the moment the server confirms delivery. Billing runs back at the office, in a weekly batch — not when the serve is confirmed.\n→ @auctussystemsandops (//servelog)",
+  "hashtags": [
+    "#legalsupport",
+    "#processserver",
+    "#opsautomation",
+    "#agenticAI",
+    "#litigationsupport"
+  ]
 }

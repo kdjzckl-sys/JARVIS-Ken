@@ -70,8 +70,33 @@ def load():
             fm["_score"] = -1
         c = str(fm.get("closes", "")).strip()
         fm["_closes"] = datetime.date.fromisoformat(c) if DATE_RE.match(c) else None
+        rv = str(fm.get("revisit", "")).strip()
+        fm["_revisit"] = datetime.date.fromisoformat(rv) if DATE_RE.match(rv) else None
         roles.append(fm)
     return roles
+
+
+def overdue_revisits(roles):
+    """Roles whose `revisit:` date has PASSED. Added 2026-09-08 -- see the block below.
+
+    A `revisit:` date that nothing reads is not a monitor. Goldman Sachs (score 87, the
+    cleanest eligibility string on the board, first track "FICC and Equities (Sales and
+    Trading)") sat at `status: watch` with `revisit: 2026-09-01`. SEVEN passes ran between
+    that date and 2026-09-08 and none of them opened the file. It had been open the whole
+    time. Contrary Capital (score 80, a campus VC scout seat -- the single lane where a
+    founder sophomore outranks a junior) sat at `revisit: 2026-08-24` for FIFTEEN days.
+
+    This is the exact failure that created this agent, reproduced inside it: the internship
+    monitor at areas/network/internship-monitor.md went three weeks stale because it had no
+    trigger of its own. A revisit date with no assertion behind it is that same bug at the
+    scale of a single file.
+
+    Due TODAY is not overdue -- the pass is running now and is expected to action it.
+    Strictly PAST is overdue, and that is a hard FAIL under --check.
+    """
+    out = [r for r in roles if r["_revisit"] is not None and r["_revisit"] < TODAY]
+    out.sort(key=lambda r: r["_revisit"])
+    return out
 
 
 def why_excluded(r):
@@ -142,6 +167,24 @@ def main():
     if not rolling:
         print("     (none)")
 
+    # OVERDUE REVISITS -- added 2026-09-08. See overdue_revisits() for why.
+    od = overdue_revisits(roles)
+    due_today = [r for r in roles if r["_revisit"] == TODAY]
+    print(f"\nOVERDUE REVISITS (revisit date is in the PAST): {len(od)}")
+    if od:
+        print("  A revisit date nothing reads is not a monitor. Each line is a role a pass")
+        print("  promised to re-check on a date that has come and gone. ACTION OR RE-DATE.")
+        for r in od:
+            print(f"     {r['_revisit']}  {(TODAY - r['_revisit']).days:>4}d overdue  "
+                  f"score {r['_score']:>3}  status={str(r.get('status','?')):<11} {r['_slug']}")
+    else:
+        print("     (none)")
+    if due_today:
+        print(f"\n  DUE TODAY ({len(due_today)}) - not overdue yet, but this pass owes them:")
+        for r in due_today:
+            print(f"     {r['_revisit']}  score {r['_score']:>3}  "
+                  f"status={str(r.get('status','?')):<11} {r['_slug']}")
+
     if "--check" in args:
         if not QUEUE.exists():
             print("\nFAIL: apply-queue.md missing")
@@ -193,6 +236,18 @@ def main():
             print("\nWARN: manifest order differs from close-date order.")
             print(f"  query:    {expected}")
             print(f"  manifest: {declared[:5]}")
+
+        # A past revisit date is a FAIL, not a warning. It means a pass made a promise to
+        # re-check on a date, the date arrived, and nobody looked. Goldman cost a week that
+        # way; Contrary cost fifteen days. Clearing it is cheap -- open the file, re-verify,
+        # and either action it or move the date forward with a reason in the ## Log.
+        if od:
+            print(f"\nFAIL: {len(od)} role(s) carry a revisit date that has already passed:")
+            for r in od:
+                print(f"  - {r['_slug']}  (due {r['_revisit']}, "
+                      f"{(TODAY - r['_revisit']).days}d overdue, score {r['_score']})")
+            rc = 1
+
         if rc == 0:
             print("\nPASS: queue manifest matches the top-5 query result.")
         return rc

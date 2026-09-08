@@ -23,7 +23,7 @@ ats: ""
 reviewed: ""
 sourced: 2026-08-31
 applied: ""
-revisit: 2026-09-01
+revisit: 2026-09-22
 ---
 
 # Nomura Americas — Explore Nomura Freshman & Sophomore Program
@@ -64,3 +64,11 @@ That is why `revisit` is 2026-09-01 and not a month out.
   `source_urls`**, aggregator/lead URL only, **score 0**. **ACTION: this needs Kenneth's
   browser, not a fourth agent retry** — the same escalation already standing for Goldman (403 x3)
   and Morgan Stanley (ECONNRESET x3). Opens tomorrow.
+
+- 2026-09-08 — **SURFACED BY THE NEW OVERDUE-REVISIT CHECK AT 7 DAYS PAST DUE.** Unchanged and still
+  `unverified`: the first-party posting at `nomuracampus.tal.net/candidate/postings/249` sits behind
+  an **ALTCHA bot gate**, now the fourth consecutive failed retrieval since 08-31. **This is a
+  Kenneth-browser item, not an agent-retry item**, and re-dating it monthly without saying so is how
+  it has stayed open for a week past its date. `revisit: 2026-09-22`. **It stays `score: 0` /
+  `unverified` — nothing about it has ever been confirmed first-party, and it must never be promoted
+  on aggregator evidence.**

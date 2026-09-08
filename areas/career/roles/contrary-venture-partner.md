@@ -20,7 +20,7 @@ crm_link: ""
 packet: none
 sourced: 2026-08-05
 applied: ""
-revisit: 2026-08-24
+revisit: 2026-09-22
 ---
 
 # Contrary (Contrary Capital) — Venture Partner
@@ -92,3 +92,12 @@ None in CRM.
 - 2026-08-08 — **Re-checked, unchanged and still unreadable.** `applications.contrary.com` fetched directly this pass (rather than via the `contrary.com/vp-apply` 307) and returned an **empty body** — JS-rendered SPA, no server-side content. The route remains live; whether the 2026 cohort is accepting submissions remains undeterminable by any agent. Held at `watch`, score 80, dates still `estimated`. **Remains a 60-second manual browser check** — after Pear it is still the cheapest high-value action available, and unlike OpenAI it has no expiry pressure, so nothing is lost if it slips a pass.
 - 2026-08-09 — **Third consecutive blank render. Route confirmed live for the third time; content still undeterminable.** `contrary.com/vp-apply` **307-redirects to `applications.contrary.com/?program=Venture%20Partner%20Program`**, and that target returns an empty body — a JS-rendered SPA with no server-side content. The redirect firing cleanly is itself evidence the application route is live; what no agent can establish is whether the 2026 cohort is accepting submissions. Held at `watch`, score 80, dates still `estimated`. **On the kill clock, explicitly:** three failed verification passes is this board's kill condition (Battery Ventures precedent) and **Contrary is deliberately NOT killed under it.** Battery failed on *"no first-party page exists at all"*; Contrary fails on *"the page exists, resolves cleanly, and is client-rendered."* Those are different failures, and only the first is evidence of absence. Distinguishing them is the difference between a disciplined kill and a lazy one. It stays a 60-second manual browser check with no expiry pressure. **Standing decision for the next pass: if it renders blank again and Kenneth has also not checked it, demote it to a dated revisit rather than carry it as a live action item indefinitely** — an action item nobody actions is queue clutter, which is the exact failure mode this board exists to avoid.
 - 2026-08-24 - Re-checked. The only first-party URL this file has ever carried is `contrary.com/blog`, which is **not a programme page** - it is the artifact of three earlier passes failing to get the Venture Partner page to render. A direct attempt at the obvious programme path today returned **404**, but that path was a guess and **is deliberately NOT recorded as a source or as evidence**; guessing a URL and then treating its 404 as a finding is exactly the error class this board's gate exists to prevent. **Held unchanged at 80, `watch`.** Honest status: **this role has never cleared the five-field gate on a real programme page** and it is carried on the strength of the firm being real, not on a retrieved posting. If the next pass cannot retrieve an actual Venture Partner page, it should be demoted to `unverified` rather than left sitting at 80 on a blog URL.
+
+- 2026-09-08 — **SURFACED BY THE NEW OVERDUE-REVISIT CHECK AT 15 DAYS PAST DUE — the longest-overdue
+  item on the board, and the highest-scoring one nobody had looked at.** Attempted first-party
+  resolution today and **failed**: `contrary.com/venture-partner` and `contrary.com/foundation` both
+  return **HTTP 404**, and this session's WebSearch budget was exhausted (200/200) before a correct
+  URL could be found. **No aggregator was substituted and no status was inferred.**
+  **`revisit: 2026-09-22`, and the next action is explicit: find Contrary's current campus-programme
+  URL** — the 404s mean this board is holding a stale path, not that the programme is dead
+  (les-00003). Score 80 and `watch` both held unchanged.

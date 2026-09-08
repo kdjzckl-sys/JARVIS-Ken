@@ -22,7 +22,7 @@ crm_link: areas/network/contacts/cheryl-glory.md
 packet: none
 sourced: 2026-08-01
 applied: ""
-revisit: 2026-09-01
+revisit: 2026-09-22
 ---
 
 # Morgan Stanley — Early Insights Program
@@ -77,7 +77,7 @@ and Morgan Stanley through exactly that route.
 | Is Markets/S&T in scope? | **Yes. "Sales & Trading" is named explicitly** in the 2025 division list. |
 | Open and close dates for the 2026-27 cycle? | **Still unanswered — no 2027-cycle posting exists yet.** 2025 closed Nov 15; 2026 closed Feb 12. Both fall inside a Sept–Feb window. |
 
-That is why `date_confidence: estimated` and `revisit: 2026-09-01`.
+That is why `date_confidence: estimated` and `revisit: 2026-09-22`.
 
 ## Why the score moved 72 → 74
 
@@ -144,3 +144,11 @@ an application logistics question.
   Goal checklist box checked off this pass — P0 was closed 2026-08-05 and the goals file
   never reflected it.
 - 2026-08-24 - Re-attempted first-party at the specific programme path recorded on 08-17. **ECONNRESET again.** That is now **three consecutive failures across three passes** (08-17 ECONNRESET, 08-22 CAPTCHA wall on the `tal.net` ATS *and* ECONNRESET on the marketing path, 08-24 ECONNRESET). Per the standing rule this remains a fetch artifact and **not** evidence: **held unchanged at 74, `watch`.** **The escalation, stated plainly rather than repeated silently next pass: this employer and Goldman have now failed every agent-side route this board has, and both carry a 2026-09-01 check that is 8 days away. Both should be treated as Kenneth-browser checks, not as another agent attempt.** The 2026-08-05 first-party verification via `morganstanley.tal.net`, taken before the CAPTCHA was added, remains the controlling record and no aggregator has been allowed to top it up.
+
+- 2026-09-08 — **SURFACED BY THE NEW OVERDUE-REVISIT CHECK AT 7 DAYS PAST DUE.** Attempted today's
+  new standing method — *when a careers marketing page blocks, go to the employer's ATS* — and it
+  **could not be applied: `ms.taleo.net` does not resolve (DNS ENOTFOUND).** That hostname is stale.
+  **Morgan Stanley's current ATS hostname is unknown to this board, and finding it is the single
+  action that would unblock four passes of ECONNRESET/403 failures** — exactly as the Avature
+  hostname unblocked Goldman today. `revisit: 2026-09-22`. Score 74 and `watch` held unchanged; **no
+  conclusion drawn from the failed fetch.**

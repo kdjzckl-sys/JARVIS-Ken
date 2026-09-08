@@ -756,7 +756,7 @@ worth less than the ten minutes it cost.**
 
 ## 🚫 WHAT IS **NOT** ON THIS PAGE, AND WHY — the cap is 5 and it was not padded
 
-**Twelve roles qualify on the query and five fit.** Every deferral below is deliberate, and each one
+**Thirteen roles qualify on the query and five fit.** Every deferral below is deliberate, and each one
 names the date it enters.
 
 | # | Role | Score | Closes | Days | Why deferred | Packet? |
@@ -765,9 +765,10 @@ names the date it enters.
 | 7 | **Federal Reserve Bank of New York** · Sophomore Career Exploration | 86 | 2026-09-28 | 20 | Enters when item 3 clears | ✅ complete |
 | 8 | **Prudential Financial** · Finance Internship Program (FIP) | 78 | 2026-09-28 | 20 | **Blocked on a decision, not on time** — see below | ⏸ withheld |
 | 9 | **Point72** · National Case Competition | 84 | 2026-10-01 | 23 | Behind three higher-scoring items | ✅ complete |
-| 10 | **⭐ Goldman Sachs** · 2026 Emerging Leaders Series | **87** | 2026-10-04 | 26 | **Highest-value find of the pass. Deferred on date only.** | ✅ complete, reviewed |
-| 11 | **Deutsche Bank** · Early Careers Info Session (Oct instance) | 74 | 2026-10-07 | 29 | Lowest score on the list | ✅ complete |
-| 12 | **Blackstone** · Future Leaders | 86 | 2026-10-09 | 31 | Furthest out | ✅ complete |
+| 10 | **PwC** · Deals — Financial Due Diligence Intern, **Summer 2028** | 81 | 2026-10-02 *(est.)* | 24 | **His flagship cycle, and the only PwC Summer 2028 door open to a non-accounting major** | ✅ complete |
+| 11 | **⭐ Goldman Sachs** · 2026 Emerging Leaders Series | **87** | 2026-10-04 | 26 | **Highest-value find of the pass. Deferred on date only.** | ✅ complete, reviewed |
+| 12 | **Deutsche Bank** · Early Careers Info Session (Oct instance) | 74 | 2026-10-07 | 29 | Lowest score on the list | ✅ complete |
+| 13 | **Blackstone** · Future Leaders | 86 | 2026-10-09 | 31 | Furthest out | ✅ complete |
 
 **On #8, Prudential FIP — the only item here withheld for a reason other than the clock.** It is a
 **paid 10-week Summer 2027 internship in Newark** whose stated window, *"graduating between December
@@ -796,6 +797,7 @@ listed here rather than dropped.
 | HOF Capital · VC Investment Intern | 80 | ✅ complete | Standing rolling item |
 | Cursor · Ambassadors | 77 | — | Standing rolling item |
 | Flow Traders · Quantitative Trading Intern (S2027) | 75 | ✅ complete | Standing rolling item |
+| KPMG · Advisory Talent Program 2027 interest form | 71 | ✅ complete | **Two minutes, live now.** KPMG's campus board is otherwise shut — zero Summer 2027 and zero Summer 2028 internships posted. This converts an unpublished date into an email. |
 
 **`bin/career/queue_query.py` now prints this block on every run** so a rolling role cannot go
 missing the way a dated one did on 09-07.

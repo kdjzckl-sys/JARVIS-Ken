@@ -338,3 +338,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-09-08 07:53] kenny FAILED — no brief filed (cost $0.71, turns=9, see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\kenny\2026-09-08T07-46-37.log)
 - [2026-09-08 07:57] feed-puller dropped 3 new clipping(s) into the triage queue
 [2026-09-08T09:42:14] [P1] ultron escalation — propsignal: SignalLedger.tsx:105 type-checks source_url and hands it to an <a href> - no scheme/host allowlist; lead_signals.metadata is analyst-writable, React 18.3 renders javascript:, CSP unsafe-inline gives no backstop  Brief: JARVIS/wiki/raw/agents/ultron/2026-09-08-propsignal-provenance-connectors.md
+[2026-09-08 10:00] hunter ran — JARVIS/wiki/raw/agents/hunter/2026-09-08-a-revisit-date-nobody-reads-is-not-a-monitor.md (turns=2, cost=$11.1747)

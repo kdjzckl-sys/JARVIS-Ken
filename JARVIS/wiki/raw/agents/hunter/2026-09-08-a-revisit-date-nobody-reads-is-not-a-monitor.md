@@ -3,11 +3,11 @@ agent: hunter
 date: 2026-09-08
 mode: scan
 area: career
-roles_total: 96
-roles_new: 9
+roles_total: 102
+roles_new: 16
 queue_live: 5
 queue_method: "bin/career/queue_query.py — query over role files; --check PASS"
-packets_written: 1
+packets_written: 4
 packets_reviewed: 1
 reviewer_outcome: "BLOCKED, revised once, shipped"
 applications_submitted: 0
@@ -112,7 +112,65 @@ juniors"* and you are one in Summer **2028**, and Board employees *"cannot own o
 bonds issued by banks… as well as financial service sector funds."* For a markets target running two
 companies that is a real constraint.
 
-**PwC / Big Four / MBB — still in flight at write-up. Not guessed at here; it lands next pass.**
+**PwC / Big Four / MBB — swept, and exactly one firm has a live application in your class year.**
+
+**PwC — Deals, Financial Due Diligence Intern, Summer 2028 (81).** Of **82** PwC "Summer 2028"
+postings enumerated from PwC's own sitemap, only two are not Destination CPA, and the other requires
+an Accounting degree. **This is the only PwC Summer 2028 door open to a Mathematical Finance major** —
+no major required, no GPA floor, and it is **your flagship penultimate summer**.
+
+**Edge fit 18/25, the highest non-VC edge fit on the board, and it is earned rather than argued:**
+financial due diligence is what you already did at Acquisition Network — *"working through CIMs,
+P&Ls, and full financial statements to assess business quality, earnings durability"* and
+*"synthesizing diligence findings."* **Two things are unverified and both sit at the top of the
+packet:** the deadline is **estimated** (PwC's stated Oct 2 covers *"2028 opportunities associated
+with Destination CPA"*, and this is not one), and **"Available in 8 locations" never enumerated —
+NY/NJ is unconfirmed.** That second one could make the whole application moot and costs you thirty
+seconds in a browser.
+
+**Everything else is a class-of-2028 role, a closed cycle, a restricted programme, or a programme
+that does not exist.** Also actionable and cheap: the **KPMG Advisory Talent Program 2027 interest
+form (71)** — two minutes, live now, and KPMG's campus board is otherwise shut with zero Summer 2027
+and zero Summer 2028 internships posted.
+
+Tracked with their own files and revisit dates: **Bain Consulting Kickstart** (64 — sophomore-only,
+*runs in October*, cycle still pending in September, so **checked weekly**), **Bain BEL** (66 — the
+most permissive stated eligibility in the entire sweep and the one consulting surface where being a
+founder is the qualification), **BCG Launch** (62 — kept only because it is the sole gate into
+Embark), **McKinsey Sophomore SBA** (55, `eligible: unclear` — the only retrievable version states a
+graduation window containing your month exactly **and** a demographic self-identification
+requirement, and whether the US twin carries it was **not assumed either way**).
+
+**The date that actually decides your consulting optionality is ~January 1 – late March 2027** — the
+McKinsey Business Analyst Internship for Summer 2028. Stepped from their quoted prior window and
+labelled estimated. About four months out.
+
+**Killed and recorded so no future pass re-sources them:** PwC Start Internship, While You Work and
+PwC Challenge; EY Launch Internship and Discover EY; BCG Growing Future Leaders; McKinsey Achieve and
+Leadership Academy; "Bain Sophomore Summer Program" — **zero first-party pages for any of them.**
+Deloitte's Discovery Internship is **not a live application** (zero postings across 122 listings, the
+Summer 2027 requisition 404s). **EY has no sophomore programme at all** — all 126 US postings
+enumerated, "Sophomore"/"Freshman"/"Scholarship" each return 0 — and it **caps you at two
+applications per six months**, so an inferred-ineligible EY-Parthenon seat is a bad trade.
+
+---
+
+## ⛔ THREE FALSE-SIGNAL CLASSES IN ONE PASS — the methodological finding of this run
+
+| Employer | The signal | The reality |
+|---|---|---|
+| **Goldman Sachs** | `goldmansachs.com` **403s** | Programme **live**; its ATS renders fine |
+| **PwC** | **"the job you are trying to apply for has been filled"** — no error code | Requisition **live** in PwC's own sitemap |
+| **BCG** | **HTTP 200** on `/programs/growing-future-leaders` | **Programme does not exist** — the identical page is served for `/programs/zzzz-not-a-real-program` |
+
+**A status code is not evidence a page is real, and prose is not evidence a job is closed.**
+
+**The PwC case is the worst of the three and it nearly cost your flagship cycle.** A 403 announces
+itself as a failure. **"Has been filled" announces itself as a fact about the job, in plain English,
+with nothing to signal it came from the client rather than the employer.** The discriminating test
+that caught it: **its sibling requisition returns the identical sentence, and both are live in the
+sitemap.** New standing rule — *before recording any employer-stated closure, fetch a sibling
+requisition on the same ATS.* One extra call.
 
 ### Priority 3 — the broad sweep's honest headline
 
