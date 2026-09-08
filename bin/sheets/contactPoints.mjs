@@ -46,8 +46,16 @@ const RE = {
   phone: /(?:\+1[\s.-]?)?\(?\b[2-9]\d{2}\)?[\s.-]\d{3}[\s.-]\d{4}\b/g,
 };
 
+/**
+ * Bare `pattern` counts, not only `pattern-matched`.
+ *
+ * A file that says "the firm email pattern is first.last@" is making a pattern
+ * claim, and requiring the hyphenated form let that read as `verified` whenever
+ * the same line also carried the word "verified" — which is exactly how a
+ * guessed address gets presented as a fact.
+ */
 const PATTERN_WORDS =
-  /\b(?:pattern[-\s]?match(?:ed)?|inferred?|guess(?:ed)?|likely|assumed?|presumed?|unverified|not verified|best guess|format)\b/i;
+  /\b(?:pattern|inferred?|guess(?:ed)?|likely|assumed?|presumed?|unverified|not verified|best guess|format)\b/i;
 
 const VERIFIED_WORDS =
   /\b(?:verified|confirmed|retrieved|first[-\s]party|stated|direct(?:ly)? (?:reachable|listed|published)|published on|listed on)\b/i;

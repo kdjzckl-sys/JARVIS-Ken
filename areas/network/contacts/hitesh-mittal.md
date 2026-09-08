@@ -9,9 +9,9 @@ how_met: cold
 status: cold
 sourced: 2026-08-27
 first_touch: ""
-planned_first_touch: ""
+planned_first_touch: 2026-10-15
 last_touch: ""
-next_touch: ""
+next_touch: 2026-10-15
 priority: medium
 pirate_overlap: false
 source_urls:

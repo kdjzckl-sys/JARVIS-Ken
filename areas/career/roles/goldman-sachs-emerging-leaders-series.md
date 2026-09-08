@@ -143,58 +143,71 @@ title fragment** (`goldman`, `sachs`, `emerging`, `leaders`, `series`, `undergra
 
 ### Tailored resume bullets
 
-Drawn only from `bin/resume/content.py`. Nothing below is new; each is re-angled for a markets
-reader, and every number traces to that file.
+Drawn only from `bin/resume/content.py`. Nothing below is new; every number traces to that file.
 
-- **Co-Vice President, Hall Street Fund (student-managed investment fund)** — oversee the fund's
-  pitch process and general-meeting programming, interview incoming analysts alongside the
-  Presidents, and run its speaker events, office visits and networking nights.
+**Order changed after review.** The Co-VP line led the first draft and three of its four verbs were
+event administration — the first thing a markets screener read contained no market, no security and
+no view. **The Merck thesis leads now.**
+
 - **Authored the thesis behind a 200-share allocation to Merck & Co.**, producing healthcare-sector
-  equity research and pitching it to the fund's investment committee.
+  equity research and pitching it to the Hall Street Fund's investment committee.
 - **Develop sector views from company filings, sell-side estimates and macro data, and defend them
-  against committee challenge** — the closest analogue to a desk conversation available on campus.
+  against committee challenge.**
 - **Publish equity and macro research on market-moving events — rate decisions, earnings and
   policy — on a weekly deadline** for the Stillman Exchange.
+- **Co-Vice President, Hall Street Fund (student-managed investment fund)** — oversee the fund's
+  pitch process, set the agenda for general meetings, and interview incoming analysts alongside the
+  Presidents.
 - **Screened 300+ lower middle-market targets** across manufacturing, automotive, transportation
   and legacy industrials as an Investment Banking Intern at Acquisition Network, working through
   CIMs, P&Ls and full financial statements; **advanced 100+ to the pre-LOI stage.**
 
-### Statement of interest (~200 words — ready to paste)
+### Statement of interest (~195 words — ready to paste)
 
-> I want to sit on a trading floor, and I have spent two years building the closest approximations
-> to one that Seton Hall offers.
+> I want to sit on a trading floor. Since my first semester at Seton Hall I have built the closest
+> approximations to one the school offers, and I graduate in May 2029.
 >
-> As Co-Vice President of the Hall Street Fund I oversee the pitch process and interview incoming
-> analysts alongside the Presidents. I wrote the healthcare thesis behind our 200-share Merck
-> position and defended it in front of the investment committee, which taught me more about
-> holding a view than any class has. I write equity and macro research weekly for the Stillman
-> Exchange on rate decisions, earnings and policy, so I am forced to have an opinion on the tape
-> every seven days whether or not I want one.
+> I am Co-Vice President of the Hall Street Fund, where I wrote the healthcare thesis behind our
+> 200-share Merck position and defended it in front of the investment committee. I write for the
+> Stillman Exchange every week on rate decisions, earnings and policy — a fixed deadline that
+> forces a macro view whether or not I have one ready, and it is the closest thing to the FICC side
+> of the desk I can practise on campus. I develop sector views from filings, sell-side estimates
+> and macro data, then get questioned on them by people trying to find the hole.
 >
-> Outside school I founded an AI consultancy and have shipped eight working systems, including an
-> M&A deal-origination platform. As an investment banking intern at Acquisition Network I screened
-> over 300 lower middle-market targets and advanced more than 100 to pre-LOI. That work taught me
-> to form a view on a business quickly and be wrong out loud.
+> I also founded an AI consultancy and have shipped eight working systems, including an M&A
+> deal-origination platform. As an investment banking intern at Acquisition Network I screened over
+> 300 lower middle-market targets and advanced more than 100 to pre-LOI.
 >
-> I am applying to the FICC and Equities track because sales and trading is the seat I want, and I
-> would rather learn what the job actually demands now than assume it.
+> What I have not had is a desk, or anyone qualified to tell me where my read of a market is wrong.
+> That is what I am applying for.
 
 ### Short-answer bank
 
 **"Why Goldman Sachs?"**
-> Because the FICC and Equities franchise is where the flow is, and I would rather learn markets
-> somewhere the client conversation and the risk sit in the same room. I also apply with clear
-> eyes about my starting point. I go to Seton Hall, which Goldman does not recruit on campus, and
-> this series is the honest way in — I get judged on what I have done rather than where I enrolled.
-> I want the reps and the interview feedback more than I want the line on a resume.
+> Because of the shape of this specific programme. I have been tracking sophomore-eligible markets
+> programmes since the spring, and this is the only one I have found that lets someone in my
+> graduating class choose FICC and Equities as a track a full cycle before Summer Analyst
+> recruiting opens — most firms make you wait until you are already a junior and already committed
+> to a story. I would rather be corrected early than be consistent. It also runs from the autumn
+> through the spring rather than as a single day, which is long enough to be told I am wrong about
+> something and still have time to fix it.
 
 **"Why sales and trading?"**
 > Because I already do the unglamorous half of it and I like it. Writing for the Stillman Exchange
 > means committing to a view on a rate decision on a weekly deadline. Pitching Merck to the Hall
 > Street Fund committee meant being questioned by people trying to find the hole in it. Both are
-> the same muscle: form a view fast, size your confidence honestly, defend it, update when the
-> facts move. Banking rewards the memo. Trading rewards the update. I would rather be graded on
-> the update.
+> the same muscle: form a view fast, size your confidence honestly, defend it, and update when the
+> facts move. Banking rewards the memo you wrote in March. Trading rewards the fact that you
+> changed your mind in April. I would rather be graded on the second one.
+
+**"Tell us about a time you led."**
+> The Hall Street Fund. As Co-Vice President I set the agenda for general meetings, oversee the
+> pitch process, and interview incoming analysts alongside the Presidents. The part that takes
+> actual leadership is the pitch process: in a student fund the loudest idea travels fastest, and
+> my job is to make sure an idea has been tested before it reaches the investment committee. I also
+> run our external programming — speaker events, office visits and networking nights. Separately, I
+> am the Founding Father of the Unity chapter at Seton Hall and am carrying it through the
+> university's chartering process now.
 
 **"Tell us about something you built."**
 > The outbound engine behind my consultancy, Auctus Systems & Ops — sourcing, decision-maker
@@ -202,15 +215,16 @@ reader, and every number traces to that file.
 > verified NJ/NY targets and moved more than 210 into active outreach. The part I am actually proud
 > of is a deterministic evidence gate that scores and filters every lead before anyone can contact
 > it. I built it because my early lists were full of records that looked right and were not, and I
-> would rather have a smaller list I trust. That is a risk-management instinct before it is an
-> engineering one.
+> would rather have a smaller list I trust than a big one I do not. That is a risk-management
+> instinct before it is an engineering one.
 
 **"What is a strength and a weakness?"**
-> Strength: I ship. Eight working systems exist because I would rather put a rough version in front
-> of a real user this week than a clean one next quarter. Weakness: the same bias makes me impatient
-> with material I cannot immediately apply, and markets does not reward that — a lot of the edge is
-> in the reading. I have been correcting it deliberately, which is part of why I write research on
-> a fixed weekly deadline instead of when I feel like it.
+> Strength: I finish things without being asked to. Eight working systems exist because nobody
+> assigned them. Weakness: almost everything I know about markets is self-taught and unsupervised.
+> I have never had a professional check my work against the standard it would actually be held to,
+> so I cannot currently tell the difference between a view that is good and one that merely sounds
+> good to me. That is a real gap and it is the specific reason I am applying to this programme
+> rather than waiting a year.
 
 **"What do you want to get out of the series?"**
 > Three things, in order. An accurate picture of what an S&T desk does hour to hour, so my interest
@@ -223,9 +237,27 @@ reader, and every number traces to that file.
    unofficial transcript (3.9) ready as a PDF before starting.
 2. **The track selection is a real decision and it is his.** This packet commits to **FICC and
    Equities (Sales and Trading)**. If he wants Investment Banking or Asset Management instead, the
-   statement and the "why sales and trading" answer must be rewritten — say so and hunter rewrites
-   them, rather than pasting answers aimed at a different desk.
+   statement and two of the answers must be rewritten — say so and hunter rewrites them, rather
+   than pasting answers aimed at a different desk.
 3. **Preferred in-person location** if asked (New York, Dallas or Salt Lake City) — **New York**.
+4. **A calendar answer if the form asks about availability.** The series runs **Fall 2026 through
+   Spring 2027**, against a sophomore courseload plus Auctus, Alt. Ego, the Hall Street Fund,
+   Primerica and WOW Brand. Hunter cannot answer that for him and will not guess.
+
+### ⚠ Know this before you say the number out loud
+**The 970+ verified / 210+ into active outreach figures are supported verbatim by `content.py` and
+they ship.** But `content.py:6` warns those counts drift weekly, and the standing record on the
+adjacent outbound lanes is **0 sends and 1 call ever**. **If an interviewer asks how many of the
+210 were actually contacted, the honest answer is "very few — I built the machine before I ran
+it."** That is a good answer. It is only a bad answer if the number surprises him.
+
+### 🔍 One ATS finding that is real, and is deliberately not being fixed
+The keyword report flags **`sales` and `trading` as absent from the resume's text layer** on an
+application to the Sales and Trading track. **That is not noise like `goldman` and `sachs` are — it
+is a genuine hole.** It is not being patched, because the reason those words are missing is that
+**he has never worked on a sales and trading desk**, and writing them onto the page to satisfy a
+parser is fabrication under ROLE-SPEC. **The gap is closed in the statement and the answers, where
+it can be closed truthfully.**
 
 ## Log
 - 2026-08-05 — Sourced and verified first-party from `goldmansachs.com`; scored 81, held `watch`

@@ -166,3 +166,7 @@ areas/primerica/availability.json
 *.env.bak
 .env.bak*
 **/.env.bak
+
+# Recruiting sheet (bin/sheets)
+bin/sheets/.env
+areas/career/sheet-export/
