@@ -100,17 +100,34 @@ test("the queue is sorted by close date, soonest first", () => {
   assert.deepEqual(rows.map((r) => r[1]), [1, 2, 3]);
 });
 
-test("below the packet bar, undated, and not-live are all excluded", () => {
+test("below the packet bar and not-live are excluded", () => {
   const { rows } = actionQueue(
-    [
-      role({ slug: "low", score: 40 }),
-      role({ slug: "undated", closesDate: "", closes: "rolling" }),
-      role({ slug: "closed", live: false }),
-      role({ slug: "keep" }),
-    ],
+    [role({ slug: "low", score: 40 }), role({ slug: "closed", live: false }), role({ slug: "keep" })],
     null,
   );
   assert.deepEqual(rows.map((r) => r[0]), ["keep"]);
+});
+
+test("A ROLLING QUALIFIER IS SURFACED, NOT DROPPED — after the dated rows", () => {
+  // The sort is by close date, so an undated role can never place in it. On
+  // 2026-09-08 that cost PGIM's 2027 Sophomore Externships (87 and 83, open,
+  // Kenneth's exact graduation window) — qualifying on every axis except the
+  // one the sort needs. Dropping them silently would reproduce the 09-07
+  // failure this tab exists to catch, one column over.
+  const q = actionQueue(
+    [
+      role({ slug: "pgim", score: 87, closesDate: "", closes: "rolling" }),
+      role({ slug: "dated", score: 71 }),
+    ],
+    null,
+  );
+  assert.equal(q.dated, 1);
+  assert.equal(q.rolling, 1);
+  assert.deepEqual(q.rows.map((r) => r[0]), ["dated", "pgim"], "dated rows come first");
+  const pgim = q.rows[1];
+  assert.match(String(pgim[4]), /rolling/i);
+  assert.equal(pgim[5], "", "days_left is blank, not zero - unknown is not urgent");
+  assert.match(String(pgim[11]), /ROLLING/);
 });
 
 test("THE 2026-09-07 FAILURE: a qualifying role missing from the written queue is reported", () => {

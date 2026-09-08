@@ -27,10 +27,15 @@
  * writing. The page still rendered as complete.
  *
  * The fix that file asks for is mechanical, and this is it. The Action Queue
- * tab is built by QUERY over the role files — live AND dated `closes` AND
- * `score >= PACKET_BAR`, sorted by `closes` — and it reports every role the
- * hand-written queue omitted. A queue that can silently drop a role is worse
- * than no queue.
+ * tab is built by QUERY over the role files — live AND `score >= PACKET_BAR`,
+ * dated ones sorted by `closes`, then the ROLLING qualifiers ranked by score —
+ * and it reports every role the hand-written queue omitted. A queue that can
+ * silently drop a role is worse than no queue.
+ *
+ * The rolling block is there because the first cut of this tab did not have it,
+ * and filtering on a dated `closes` hid 21 live qualifying roles including PGIM
+ * at 87 and 83. A deadline sort cannot order a role with no deadline; that is a
+ * reason to list it separately, never a reason to drop it.
  */
 
 import { promises as fs } from "node:fs";
@@ -264,13 +269,45 @@ export function actionQueue(roles, markdownQueue) {
     .filter((r) => r.live && r.closesDate && (r.score ?? 0) >= PACKET_BAR)
     .sort((a, b) => a.closesDate.localeCompare(b.closesDate));
 
-  const rows = eligible.map((r, i) => [
+  /**
+   * ROLLING QUALIFIERS — the deadline sort's blind spot.
+   *
+   * The queue is ordered by close date, so a role with no dated `closes:` can
+   * never enter it however good it is. On 2026-09-08 hunter found what that
+   * costs: PGIM's 2027 Sophomore Externships, scoring 87 and 83, open, in
+   * Kenneth's exact graduation window, Workday `endDate` null — qualifying on
+   * every axis except the one the sort needs, and therefore invisible.
+   *
+   * That is the SAME defect class as 2026-09-07, which this tab exists to
+   * prevent: work already paid for that the action page cannot see. Filtering
+   * them out silently would have made this tab reproduce the failure it was
+   * built to catch, one column over.
+   *
+   * They are listed, ranked by score, AFTER the dated rows — because they are
+   * real work with no clock, and a clock is the only thing the sort above can
+   * order by. `days_left` is blank rather than zero: unknown is not urgent.
+   */
+  const rolling = roles
+    .filter((r) => r.live && !r.closesDate && (r.score ?? 0) >= PACKET_BAR)
+    .sort((a, b) => (b.score ?? 0) - (a.score ?? 0));
+
+  const rowFor = (r, i, isRolling) => [
     r.slug,
-    i + 1, r.employer, r.role, r.closes, r.daysToClose ?? "", r.score ?? "",
+    i + 1, r.employer, r.role,
+    isRolling ? "rolling — no stated close" : r.closes,
+    isRolling ? "" : r.daysToClose ?? "",
+    r.score ?? "",
     r.status, r.packet, r.applied, r.applyUrl,
-    r.packet === "none" ? "no packet written" : r.applyUrl ? "" : "no apply_url",
+    isRolling
+      ? "ROLLING — not deadline-sortable; place or defer it deliberately"
+      : r.packet === "none" ? "no packet written" : r.applyUrl ? "" : "no apply_url",
     `areas/career/roles/${r.slug}.md`,
-  ]);
+  ];
+
+  const rows = [
+    ...eligible.map((r, i) => rowFor(r, i, false)),
+    ...rolling.map((r, i) => rowFor(r, eligible.length + i, true)),
+  ];
 
   /**
    * Match employers the way the rest of the career layer does.
@@ -296,7 +333,14 @@ export function actionQueue(roles, markdownQueue) {
     .filter((i) => !eligible.some((r) => sameEmployer(r.employer, i.employer)))
     .map((i) => `${i.employer} - ${i.role}`);
 
-  return { rows, onBoardOnly, queueOnly, agrees: !onBoardOnly.length && !queueOnly.length };
+  return {
+    rows,
+    dated: eligible.length,
+    rolling: rolling.length,
+    onBoardOnly,
+    queueOnly,
+    agrees: !onBoardOnly.length && !queueOnly.length,
+  };
 }
 
 /* --------------------------------------------------------------- alumni */
@@ -396,6 +440,8 @@ export async function buildWorkbook({ repo = REPO, today = todayET(), now = new 
     ["applications_open", stats.open],
     ["applications_submitted", stats.applied],
     ["action_queue_length", stats.queue],
+    ["action_queue_dated", queue.dated],
+    ["action_queue_rolling_no_deadline", queue.rolling],
     ["action_queue_agrees_with_markdown", queue.agrees ? "yes" : "NO - see warnings"],
     ["alumni_rows", stats.alumni],
     ...warnings.map((w, i) => [`warning_${i + 1}`, w]),

@@ -125,10 +125,18 @@ as complete.
 > 86 and then left off the one page Kenneth reads is work already paid for and
 > thrown away.
 
-So this tab is a **query** — `status: open|unverified` AND a dated `closes:` AND
-`score >= 70`, sorted by `closes` — and the Sync tab carries
-`action_queue_agrees_with_markdown`. When that reads `NO`, the hand-written queue
-has dropped a role the query returns, and the warning names it.
+So this tab is a **query** — live AND `score >= 70`, dated rows sorted by
+`closes` — and the Sync tab carries `action_queue_agrees_with_markdown`. When
+that reads `NO`, the hand-written queue has dropped a role the query returns,
+and the warning names it.
+
+**Rolling qualifiers sit below the dated rows, ranked by score.** The first cut
+of this tab required a dated `closes:` and therefore hid 21 live qualifying
+roles — PGIM's two 2027 Sophomore Externships at 87 and 83, in Kenneth's exact
+graduation window, among them. A deadline sort cannot order a role with no
+deadline. That is a reason to list it separately; it is never a reason to drop
+it, and dropping it would have reproduced the 09-07 failure one column over.
+Their `days_left` is blank rather than zero — unknown is not urgent.
 
 ### The confidence label on an address is not decoration
 
