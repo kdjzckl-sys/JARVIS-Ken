@@ -318,3 +318,63 @@ https://rb.wd5.myworkdayjobs.com/FRS/job/New-York-NY/XMLNAME-2027-Summer-Intern-
   graduation between Winter 2028 & Spring 2029"*. **Not queued today**, and the reason is the cap
   rather than the role: four items close before it. It is the highest-scoring dated role on the
   board that is not on the queue page, and it is first in line when Anthropic closes on 09-12.
+
+## 2026-09-08 — RE-VERIFIED. NOTHING MOVED, AND TWO NEW FACTS MATTER.
+
+**The deadline is unchanged and now corroborated on three independent first-party surfaces:**
+
+| Surface | Text |
+|---|---|
+| NY Fed landing page (HTTP 200, retrieved by hunter) | *"Applications for our summer 2027 sophomore internships are now open. The deadline to apply is **Monday, September 28**."* |
+| Workday requisition body (identical on all 12) | *"To Apply: The application deadline is **September 28th, 2026 (11:59 PM EST)** *."* |
+| Workday structured `endDate` | `2026-09-29` |
+
+**September 28, 2026 is in fact a Monday** — the record is internally consistent. **20 days remain.**
+`class_years`, `opens`, `closes` and `score` all stand unchanged.
+
+### ⚠ Two things not previously recorded, and the first one changes desk selection
+
+**1. Eight of the twelve requisitions carry a confidential-supervisory-information clause. Four do not.**
+
+> *"This position requires access to confidential supervisory information (CSI) and/or Federal Open
+> Market Committee (FOMC) information. Access to CSI and FOMC information is limited to U.S.
+> citizens, lawful permanent residents, individuals who meet the definition of 'protected individual'
+> under 8 U.S.C. § 1324b(a)(3), and certain other nonimmigrants."*
+
+**Absent from: Corporate Group, Executive Office, Communications & Outreach.** He is US-based and
+clears it either way — **but the clause is a signal about which desks touch FOMC and supervisory
+material**, and that is exactly the content a markets candidate wants proximity to.
+
+**2. Two requisitions require a transcript and ten state no materials at all.**
+> *"To Apply: Please include an unofficial transcript."* — **Statistics** and **Group Shared
+> Services** only. His 3.9 is an asset; have it as a PDF before starting either.
+
+### 🎯 A revision to the recommended desk
+
+This file's `score_note` singles out **Executive Office — Process Simplification & Automation**
+because RPA and process automation is literally what he ships, and edge fit there is closer to 21.
+**That remains the highest edge-fit desk and `apply_url` still points at it.**
+
+**But for the compass, the Research Group (`R-0000033024`) is the better target** — its own body
+names **"capital markets"** and asks for **R, Stata, Matlab, Python**. **Statistics
+(`R-0000033027`) is the quant sibling.** Research/Statistics is the quantitative foot in the door
+that the Markets Group Junior internship — the seat he actually wants, and which is class-year
+blocked until Fall 2027 — is standardly fed from. See
+`roles/ny-fed-markets-group-junior-intern-2028.md`.
+
+**This is a genuine trade and it is Kenneth's:** Executive Office PSA is where he is most likely to
+be *selected*; Research is where the seat is most likely to *compound*. Hunter's read is
+**Research Group first, Executive Office PSA second**, and the packet's tailoring is close enough
+that switching costs minutes.
+
+### 🪤 A scraper trap in that page, recorded so no future pass falls into it
+
+The landing page's HTML still contains a **commented-out legacy "Important Dates" table** carrying
+**`February 17th, 2023 (11:59 am EST)`**. It is invisible to a human reader and sits inside
+`<!-- -->`, **but a naive text extractor will read it as a deadline.** Also noted: the `*` after
+the stated deadline **has no footnote definition anywhere in the posting** — an orphaned asterisk,
+not a hidden condition.
+
+- 2026-09-08 — **Re-verified first-party; deadline and eligibility unchanged, corroborated three
+  ways.** Recorded the CSI/FOMC clause split (8 of 12), the transcript requirement (2 of 12), the
+  Research Group as the better compass target, and the commented-out 2023 date in the page source.
