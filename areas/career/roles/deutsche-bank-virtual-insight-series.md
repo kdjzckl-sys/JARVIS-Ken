@@ -8,7 +8,7 @@ class_years: "\"Eligibility Requirements: • Undergraduate sophomores and junio
 eligible: yes
 location: Virtual
 opens: ""
-closes: 2026-09-18
+closes: 2026-09-08
 date_confidence: stated
 score: 77
 score_note: "Eligibility 35/35 — the page says 'Undergraduate sophomores and juniors' and 'Any major' in writing, which is as clean as this board gets. Logistics 10/10 (virtual, one hour, evening). Timing 10/10 — but two of the three deadlines are inside 5 days. Edge fit capped at 10/25: an insight session does not select for a founder profile, it selects for showing up. Career vector 12/20 — Corporate Bank cash management is not S&T, but it is a bulge-bracket relationship at a bank that is ALSO recruiting class of 2029 for Summer 2028 FIC Sales, Trading and Structuring, and that is the door this opens."
@@ -198,3 +198,38 @@ REVIEWER_LINE_PENDING
   treat `REFUSED_SSRF` on a known-good host as inconclusive, not FAIL.
   Dates re-confirmed unchanged from the feed. Days-left recomputed for 2026-09-07: **1 / 4 / 11**.
   Fourth event split out to its own file — see the box above.
+
+## ⛔ 2026-09-08 — THE TRACKED DEADLINE ON THIS FILE DID NOT MATCH THE TRACKED LINK
+
+**`closes:` read `2026-09-18`. `apply_url` pointed at the session whose registration closes
+TONIGHT.** Both fields were individually correct and together they were misleading: 2026-09-18 is
+the *last* of three deadlines, and the queue sorts on `closes`, so this role was sitting ten days
+further down the action file than the link inside it actually allowed.
+
+**Re-retrieved first-party from DB's own events feed on 2026-09-08. All three deadlines, verbatim:**
+
+| Session | Date | Registration deadline (verbatim) | Days | Registration URL |
+|---|---|---|---|---|
+| **Institutional Cash Management** | 2026-09-10 | ***"September 8th at 8PM EST"*** | **TODAY — hours** | `http://db.recsolu.com/app/collect/event/C_38jqs1kGUKpJT73k1TlA` |
+| Strategic Corporate Lending | 2026-09-15 | *"September 11th at 8PM EST"* | 3 | `http://db.recsolu.com/app/collect/event/_yN1gDt6eyK7WoY7H7Su3g` |
+| Corporate Cash Management | 2026-09-22 | *"September 18th at 8PM EST"* | 10 | `http://db.recsolu.com/app/collect/event/AQWdujo2yvzx3ZU4Z8S3DA` |
+
+**Eligibility re-confirmed identical on all three, verbatim:** *"Eligibility Requirements:
+• Undergraduate sophomores and juniors • Any major • Pursuing a 4-year degree."* He clears it in
+writing.
+
+**`closes:` corrected to 2026-09-08** — the deadline that actually governs the link this file
+carries. **The other two are not lost if tonight is missed**; they are separate registrations at
+separate URLs, listed above, and each is independently actionable.
+
+> **The generalisable defect:** a role file that bundles several sessions must set `closes:` to the
+> **nearest** live deadline among them, not the furthest. Setting it to the last one makes the
+> queue's ordering silently wrong while every individual field passes inspection. This is the same
+> shape as les-00001 — a wrong deadline fails loud, a wrong *ordering* fails silent.
+
+## Log
+- 2026-09-08 — **Re-verified all three sessions first-party in DB's own events feed.** No deadline
+  moved, no eligibility text changed, all three registration URLs still present and distinct.
+- 2026-09-08 — **Corrected `closes:` 2026-09-18 → 2026-09-08.** The nearest live deadline is
+  tonight at 8PM EST for the Institutional Cash Management session, which is the session
+  `apply_url` points at. Score 77 unchanged — the fit did not change, the ordering did.

@@ -1,0 +1,540 @@
+key,person,firm,lane,priority,draft,channel,send_to,send_to_confidence,subject,message,chars,limit,send_on,ready_to_send,blocked_because,evidence_count,file,draft_index
+aaron-price:0,Aaron Price,"TechUnited:NJ (Jersey City, NJ)",auctus,medium,"Draft — first touch (LinkedIn connection note, send 2026-12-08)",linkedin,https://www.linkedin.com/in/arprice,found,,"Aaron — cold note, no mutual. NJ founder, Seton Hall '29. I run Auctus, an AI-implementation shop for NJ operators — your constituency, from the student end. One question: which TechUnited room should a shop like mine actually be in first?",239,300,2026-12-08,,unresearched — send back to extro | only 0 of 2 evidence item(s) validate (need 2); 2 malformed,0,areas/network/contacts/aaron-price.md,0
+abe-ejilemele:0,Abe Ejilemele,Two Sigma,s-and-t,high,"Draft — first touch (LinkedIn connection note, send 2026-10-20)",linkedin,,,,"Abe — cold note, no mutual. Seton Hall '29, Math Finance, aiming at markets. In your Two Sigma piece you said research starts either from a phenomenon in the data or from a paper that inspires you. One question: which of the two started more of your work in year one?",267,300,2026-10-20,YES,,4,areas/network/contacts/abe-ejilemele.md,0
+abe-kasbo:0,Abe Kasbo,Verasoni (Verasoni Worldwide),auctus,medium,"Draft — first touch (LinkedIn connection note, send 2026-09-16)",linkedin,,,,"Abe — Stillman '29, and I run an AI ops consultancy (Auctus) while I'm still on campus. You sit on the Center for Entrepreneurial Studies board and Verasoni serves the mid-market. Agencies keep getting asked to do AI work they don't build. That's the reason I'm writing. 15 min, most weeks work?",295,300,2026-09-16,YES,,4,areas/network/contacts/abe-kasbo.md,0
+aiysha-johnson:0,Aiysha (AJ) Johnson,New Jersey Society of CPAs (NJCPA),auctus,medium,"Draft — first touch (LinkedIn connection note, send 2026-11-04; verify Russo thread status first)",linkedin,,,,"Kenneth Lionel - founder, Auctus Systems. NJCPA members are advising the NJ construction and RE businesses we're building AI operations for. Open to 15 min to understand what your members are hearing from clients on the technology side?",236,,2026-11-04,,unresearched — send back to extro | no **Evidence:** block — the draft states no researched fact at all,0,areas/network/contacts/aiysha-johnson.md,0
+aman-nimse:0,Aman Nimse,"Stern Investment Analysis Group, NYU Stern School of Business (44 W 4th Street, New York, NY 10012)",college,medium,"Draft — first touch (email to the club inbox, send 2026-10-28)",email,aman.nimse@stern.nyu.edu,verified,Seton Hall student fund — one question about how you run pitches,"Aman — cold email, no mutual, so I'll be quick.
+
+I'm a sophomore at Seton Hall (Stillman, Math Finance) and I work on the student fund here. Stern IAG's site describes the portfolio team as conducting fundamental analysis from a value-based perspective, which is close enough to how we work that the comparison is actually useful.
+
+One question: how does a pitch get killed at IAG? Not how one gets approved — how the group says no, and who has the standing to say it. That's the part we're worst at, and I'd rather learn it from a fund that has solved it than keep improvising.
+
+Happy to trade in the other direction — I'll write up how our process works, including what's broken about it, and send it over. And if anyone on your side wants to compare notes in person, we're 35 minutes apart on the train.
+
+Kenneth",815,,2026-10-28,YES,,4,areas/network/contacts/aman-nimse.md,0
+andres-falcon-gimenez:0,Andres Falcon Gimenez,"Belle Haven Investments, L.P. (Rye Brook, NY)",s-and-t,high,"Draft — first touch (LinkedIn connection note, send 2026-09-04)",linkedin,,,,"Andres — cold note, no mutual. Stillman '29, Math Finance, NJ, aiming at a fixed income seat. Belle Haven's page has you intern → trading ops → credit research in three years. One question: what did the ops seat teach you that research now uses every day?",255,300,2026-09-04,YES,,3,areas/network/contacts/andres-falcon-gimenez.md,0
+anne-laure-le-cunff:0,Anne-Laure Le Cunff,Ness Labs,alt-ego,medium,Draft,unspecified,,,,,0,,,,unresearched — send back to extro | no message body in this draft block | no **Channel:** stated — the draft does not say how it is delivered | no **Evidence:** block — the draft states no researched fact at all | the message names nothing specific to this person — swap the name at the top and it reads the same,0,areas/network/contacts/anne-laure-le-cunff.md,0
+anthony-russo:0,Anthony Russo,Commerce and Industry Association of New Jersey (CIANJ),auctus,high,"Draft — first touch (email, send 2026-08-20)",email,arusso@cianj.org,verified,CIANJ's AI forum — a piece on what actually breaks,"Anthony —
+
+Cold email, no mutual. I run Auctus Systems & Ops, an AI implementation shop working with small and mid-market operators in New Jersey.
+
+CIANJ runs an AI/Technology for Business Forum across 900+ member companies and you publish COMMERCE, so you see the demand side of this more clearly than almost anyone in the state. My read from the supply side: most of the members walking into that forum have already tried something and it didn't stick. The failure is almost never the model. It's that nobody owned the workflow after the pilot ended.
+
+An offer first. I'll write you 800 words on the three ways mid-market AI deployments actually fail and what fixing each one involves — for COMMERCE, for a forum session, or for nothing at all if you just want it in your inbox. No byline needed and no pitch inside it.
+
+One question either way: when your members raise AI with you, are they asking for tooling, staffing, or permission?
+
+Kenneth Lionel
+Founder, Auctus Systems & Ops · Seton Hall '29",1001,,2026-08-20,YES,,4,areas/network/contacts/anthony-russo.md,0
+aubrey-amatelli:0,Aubrey Amatelli,"PayRio, Inc.",college,high,"Draft — first touch, VARIANT A — ⛔ RETIRED 2026-08-27. DO NOT SEND. Kept for the diff only.",linkedin,,,,"Aubrey — Stillman '29, Math Finance. Your Feb 11 keynote was From Seton Hall to Silicon Valley. I'm at the front of that line, building a company while still on campus. A decade at JPM, then you left to build PayRio — that order is my question. 20 min the week of Aug 17?",271,300,2026-08-27,,retired - do not send,4,areas/network/contacts/aubrey-amatelli.md,0
+aubrey-amatelli:1,Aubrey Amatelli,"PayRio, Inc.",college,high,"Draft — first touch — ✅ THE SEND (was ""Variant B""; promoted to primary 2026-08-27)",linkedin,,,,"Aubrey — Stillman '29, Math Finance. Your Feb 11 keynote was From Seton Hall to Silicon Valley. I'm at the front of that line, building a company while still on campus. A decade at JPM, then you left to build PayRio — that order is my question. 20 min in the next two weeks?",274,300,2026-08-27,YES,,3,areas/network/contacts/aubrey-amatelli.md,1
+aubrey-amatelli:2,Aubrey Amatelli,"PayRio, Inc.",college,high,"Draft — REWRITE, 2026-08-30 (HOOK DECAY; supersedes ""THE SEND"")",linkedin,,,,Aubrey — Seton Hall '07 and '29; I'm Math Finance at Stillman. You did a decade at JPM and then left to build PayRio. That order is my question: I'm building a company while still on campus and can't tell whether that's early or backwards. 20 min in the next two weeks?,269,,2026-08-30,YES,,3,areas/network/contacts/aubrey-amatelli.md,2
+ayisha-miles:0,Ayisha Miles,"CREDA NJ (Commercial Real Estate Development Association, New Jersey chapter — formerly NAIOP New Jersey)",auctus,high,"Draft — first touch (email, send 2026-10-06)",email,miles@CREDAnj.org,verified,Session offer for the CREDA NJ education calendar — AI in CRE back office,"Ayisha — cold email, no mutual, and I'll be direct about what this is.
+
+I run Auctus Systems & Ops, a small New Jersey firm that puts AI into the day-to-day operations of small and mid-sized businesses. Not strategy decks — the unglamorous middle: lease abstraction, invoice and AP coding, vendor and COI tracking, the reporting a two-person back office rebuilds by hand every month.
+
+You own programs and education for a chapter with more than 850 New Jersey commercial real-estate members, and the association rebranded from NAIOP to CREDA on July 1 — your own staff listing already runs on @CREDAnj.org. If a 30-minute session on what AI actually does and does not do in CRE back office is useful to that calendar, I'll build and deliver it free — your members, your format, no pitch and nothing sold from the podium.
+
+If it's not a fit, one line back is a complete answer and I won't chase it.",897,,2026-10-06,YES,,4,areas/network/contacts/ayisha-miles.md,0
+carlos-merino:0,Carlos Merino,New Jersey Innovation and Technology Alliance (NJITA),auctus,high,"Draft — first touch (email, send 2026-09-03)",email,cimerino@njita.org,found,NJ founder running AI implementations — offering to be useful to NJITA,"Carlos —
+
+Cold note, and short. I run Auctus Systems & Ops, an AI implementation shop working with small and mid-market businesses in New Jersey — the unglamorous end of it: getting AI into operations that already work, without breaking them. I'm also a Mathematical Finance undergrad at Seton Hall, so I'm cheap, local, and not going anywhere.
+
+You founded NJITA to advocate for secure and ethical adoption across blockchain, crypto, AI, Web 3.0 and DeFi. I only have standing on one of those five, and I'd rather say that than pretend otherwise. My read is that advocacy on AI gets discounted unless someone in the room has actually implemented it, and that's the one thing I can offer — a practitioner's account of what NJ operators get stuck on, which is almost never the model and almost always the process.
+
+No ask attached to this. If a P2P Insights session ever wants twenty minutes on what AI adoption actually looks like inside a small NJ business — the failures included — I'll build it and show up.
+
+Kenneth Lionel
+Founder, Auctus Systems & Ops · Stillman '29, Seton Hall University",1094,,2026-09-03,YES,,3,areas/network/contacts/carlos-merino.md,0
+casey-gocel:0,Casey L. Gocel,"Mandelbaum Barrett PC (Roseland, NJ)",auctus,high,Draft — first touch. Email. Send 2026-10-14.,email,cgocel@mblawfirm.com,verified,Operational readiness for your M&A clients,"Casey —
+
+Kenneth Lionel — I study Mathematical Finance at Seton Hall and run Auctus Systems & Ops, which builds AI workflow automation for NJ small and mid-market businesses.
+
+Your quote in NJBIZ's Looking Ahead piece — ""the strongest opportunities will favor businesses prepared for more disciplined buyers"" — is the same conversation I have with clients before a transaction. The practices that automate their intake, billing, and reporting workflows show better under diligence and integrate faster post-close.
+
+One question: is operational readiness a gap that comes up in your conversations with dental practice owners before a deal?
+
+Kenneth Lionel
+Founder, Auctus Systems & Ops",684,,2026-10-14,,unresearched — send back to extro | only 0 of 2 evidence item(s) validate (need 2); 2 malformed,0,areas/network/contacts/casey-gocel.md,0
+chris-droussiotis:0,"Christakis ""Chris"" Droussiotis",Seton Hall University / Kinisis Ventures Ltd.,faculty,high,"Draft — first touch (email, SEND 2026-09-01 — REWRITTEN 2026-08-31)",email,,,Math Finance '29 — one question before add/drop closes,"Professor Droussiotis —
+
+Kenneth Lionel, B.S. Mathematical Finance, class of '29, 3.9. Second year, aiming at sales and trading.
+
+You ran a $10B leveraged loan book as Head of Strategic Credit Products at SMBC, and you teach Debt & Fixed Income Markets and Commercial Credit & Banking at Columbia SPS. Leveraged credit is the biggest hole in what I know, and you are the closest that seat gets to this campus.
+
+One question, and add/drop closing on the 8th is why I'm asking this week rather than in October: of the courses you're teaching here this term, is there one where the loan-book mechanics actually get taught rather than surveyed? If so I'll add it before the window shuts.
+
+That's the whole email. I'm not asking for a referral — I'll bring the credit questions to office hours once I'm in the room.
+
+Kenneth Lionel
+B.S. Mathematical Finance '29",856,,2026-09-01,YES,,5,areas/network/contacts/chris-droussiotis.md,0
+chris-edwards:0,Chris Edwards,Somerset County Business Partnership (SCBP),auctus,medium,"Draft — first touch (email, send 2026-10-07)",email,cedwards@scbp.org,verified,Your members already outsource marketing — one question about what's next,"Chris —
+
+Cold email, no mutual. I run Auctus Systems & Ops — we build AI into the day-to-day operations of small and mid-sized businesses across New Jersey and New York.
+
+Writing because SCBP is the only chamber-type organisation in the state I've found that staffs a communications director, a marketing coordinator and a podcast editor in-house. That's not a chamber running events; that's a done-for-you services business with a membership attached.
+
+One question, and it's genuinely a research question rather than a lead-in: when a member outsources marketing to you, what's the second thing they ask for? I keep finding that the honest answer is some version of ""the person who retypes the same data between two systems every day,"" and I'd like to know whether that matches what you actually hear or whether I'm pattern-matching on my own customers.
+
+No meeting needed. A two-line answer is worth more to me than a call.
+
+Kenneth Lionel
+Founder, Auctus Systems & Ops",972,,2026-10-07,YES,,3,areas/network/contacts/chris-edwards.md,0
+christine-milano:0,Christine Milano,Seton Hall University — The Career Center,faculty,high,"Draft — first touch (email from his SHU address, send 2026-09-04)",email,,,,"**Subject:** Math Finance '29 — one question about employer timelines
+
+Christine — Kenneth Lionel, Math Finance '29. The Career Center page lists Mathematical Finance among your cohorts, so I'm writing to you directly, and I'm writing in week one on purpose.
+
+I'm aiming at sales and trading. My read is that the Summer 2028 cycle opens for me around January 2027, which is close enough that I'd rather plan against it now than find out in October.
+
+One question: which employers currently recruit the Finance and Math Finance cohorts through the Career Center, and roughly when do their timelines open? You see that from the employer side and I can't.
+
+Happy to do it in 15 minutes in person instead — I'll book whatever slot works in the first two weeks.
+
+One offer, and it's a real one: I've shipped two companies and I'm interning in M&A deal sourcing. If the office ever wants a first-year-facing example or a student on a panel, I'll do it.
+
+Kenneth Lionel
+B.S. Mathematical Finance '29",992,,2026-09-04,,unresearched — send back to extro | only 0 of 2 evidence item(s) validate (need 2); 2 malformed,0,areas/network/contacts/christine-milano.md,0
+christopher-gerne:0,Christopher Gerne,"Hudson Edge Investment Partners (Jersey City, NJ)",s-and-t,medium,Draft — first touch. LinkedIn. Send 2026-11-18.,linkedin,https://www.linkedin.com/in/chris-gerne-74674b5,found,,"Kenneth Lionel — Math Finance at Seton Hall, focused on fixed income and rate markets. The Short Duration strategy work at Hudson Edge — credit selection through execution to portfolio ownership — is the practitioner arc I'm trying to understand from the start. Would value connecting.",285,,2026-11-18,,unresearched — send back to extro | only 0 of 2 evidence item(s) validate (need 2); 2 malformed,0,areas/network/contacts/christopher-gerne.md,0
+christopher-oelz:0,Christopher John Oelz,"The GMS Group, L.L.C.",college,high,"Draft — first touch (LinkedIn connection note, send 2026-09-10)",linkedin,,,,"Mr. Oelz — Stillman '29, Math Finance. You're on the Stillman Executive Mentorship roster and you're the only fixed income desk on it, so I'm asking you rather than the form. I'm applying this fall. One question first: what does a muni desk teach that a rates desk doesn't?",273,300,2026-09-10,YES,,3,areas/network/contacts/christopher-oelz.md,0
+christopher-stout:0,Christopher L. Stout,"Rosenberg Rich Baker Berman, P.A. (RRBB) — Somerset, NJ",auctus,medium,"Draft — first touch (email, planned send 2026-09-04)",email,cstout@rrbb.com,verified,AI workflow mapping — from the NJBIZ AI panel,"Chris,
+
+Cold email. Your line from the NJBIZ AI panel — that the difficult part ""is understanding those workflows and processes where there could be redundancies or wasted time"" — named the exact problem we build for.
+
+I'm Kenneth Lionel, founder of Auctus Systems & Ops. We map and automate redundant workflows for mid-market businesses in NJ and NY: the back-office and client-delivery processes that have never been documented, where the actual time is lost. Most of the gains are in the places no one looked because no one thought to map them.
+
+Would a 20-minute call be worth it? Happy to share what we've seen at firms similar to your clients.
+
+Kenneth Lionel
+Founder, Auctus Systems & Ops",695,,2026-09-04,YES,,4,areas/network/contacts/christopher-stout.md,0
+christopher-stout:1,Christopher L. Stout,"Rosenberg Rich Baker Berman, P.A. (RRBB) — Somerset, NJ",auctus,medium,Draft 2 — follow-up (send 2026-09-18 if no reply by then),email,cstout@rrbb.com,verified,,"Chris — following up once, then stopping. Narrower version of the redundancy point you made on the NJBIZ panel: across RRBB's clients, is the wasted time mostly in front-end intake — client data handoffs, engagement letters — or further back in delivery? Either answer shapes whether we'd actually be useful. A no is fine.",322,,2026-09-18,YES,,3,areas/network/contacts/christopher-stout.md,1
+chrys-bader:0,Chrys Bader,"Rosebud (legal entity on the App Store listing: Just Imagine, inc.)",alt-ego,medium,"Draft — first touch (LinkedIn connection note or X DM, send 2026-09-23)",linkedin,https://www.linkedin.com/in/chrysb,found,,"Chrys — building Alt. Ego: assess who someone is, then build the plan around it. Rosebud solved the part I keep failing — people write to it honestly. Mine asks them to act on the read, and retention drops there. Did prescribing ever cost you trust, or is journaling structurally safer?",286,300,2026-09-23,YES,,4,areas/network/contacts/chrys-bader.md,0
+colton-zoellner:0,Colton Zoellner,"Alpine Associates Management Inc. — 249 Royal Palm Way, Suite 400, Palm Beach, FL 33480",s-and-t,medium,"Draft — first touch (LinkedIn connection note, send 2026-11-06)",linkedin,,,,"Colton — cold note, no mutual. Kenneth Lionel, Math Finance '29 at Seton Hall, sourcing M&A deals as an intern. Your page has you starting at Alpine as a research analyst and on the trading desk two years later. One question: what did research teach you that the desk immediately needed?",287,300,2026-11-06,,unresearched — send back to extro | only 1 of 5 evidence item(s) validate (need 2); 4 malformed,1,areas/network/contacts/colton-zoellner.md,0
+corey-hoffstein:0,Corey Hoffstein,Newfound Research,s-and-t,high,Draft — first touch (LinkedIn connection note) — UNSTAGED,linkedin,,,,"Corey — Stillman '29, Math Finance, aiming at a trading seat. I've worked through Flirting with Models as the closest thing to a systematic-strategy education I can get without a desk. One question the show hasn't answered: what breaks a strategy that backtests clean? Two sentences is plenty.",293,300,,YES,,2,areas/network/contacts/corey-hoffstein.md,0
+dan-veru:0,Dennison T. Veru,"Palisade Capital Management, LP (Fort Lee, NJ)",s-and-t,high,Draft — first touch (LinkedIn connection note),linkedin,https://www.linkedin.com/in/danveru,found,,"Dan — Kenneth Lionel, Seton Hall '29, Math Finance. Your short-duration bonds argument and tariff commentary both landed for me. One question: is tariff-driven vol confirming the short-duration case or complicating it? No meeting ask — just the view.",250,300,,,unresearched — send back to extro | only 0 of 3 evidence item(s) validate (need 2); 3 malformed,0,areas/network/contacts/dan-veru.md,0
+daniel-reid-cahn:0,Daniel Reid Cahn,Slingshot AI,alt-ego,high,"Draft — first touch (X DM or LinkedIn connection note, send 2026-09-09)",unspecified,,,,"Daniel — founder to founder, cold. You wrote that Ash is ""designed to challenge you and help you see problems in new ways, not to flatter or befriend."" I'm building an identity product on that same bet, and it's exactly where my retention breaks. Does challenging cost you day two, or earn it?",293,300,2026-09-09,,unresearched — send back to extro | the **Channel:** declaration offers several channels and picks none — choose one; the queue routes on this field,4,areas/network/contacts/daniel-reid-cahn.md,0
+daniel-suckerman:0,Daniel A. Suckerman,"Lowenstein Sandler LLP (New York / Roseland, NJ)",auctus,medium,"Draft — first touch (email, send 2026-12-01)",email,dsuckerman@lowenstein.com,verified,After the close — who runs it?,"Dan — cold email, no mutual.
+
+I'm Kenneth Lionel, founder of Auctus Systems & Ops. We build AI workflow and operations systems for NJ and NY businesses, and I'm a Math Finance undergrad at Seton Hall.
+
+Your bio leads with the Applied Digital sale — 200 megawatts, $97.3 million. That is the transaction I keep thinking about from the wrong end: the day after it closes, somebody owns a facility and has to operate it.
+
+One question, and it is genuinely a question and not a pitch: when a digital-infrastructure deal of yours closes, does the operating side usually arrive with its systems already chosen, or is that still open?
+
+Kenneth Lionel | Auctus Systems & Ops",666,,2026-12-01,YES,,4,areas/network/contacts/daniel-suckerman.md,0
+daniel-w-chen:0,Daniel W. Chen,Life Note,alt-ego,high,"Draft — first touch (send 2026-09-16, channel per the step above)",unspecified,,,,"Daniel — founder to founder, cold. On the 19th you let people scope the mentor council to who they follow. I'm building an identity product with a portrait surface, and that lever is the one I keep arguing with myself about. Did narrowing the pool make the read better, or only more trusted?",291,,2026-09-16,,unresearched — send back to extro | no **Channel:** stated — the draft does not say how it is delivered | only 1 of 4 evidence item(s) validate (need 2); 3 malformed,1,areas/network/contacts/daniel-w-chen.md,0
+dave-radparvar:0,Dave Radparvar,Reflection.app,alt-ego,low,Draft,unspecified,,,,,0,,,,unresearched — send back to extro | no message body in this draft block | no **Channel:** stated — the draft does not say how it is delivered | no **Evidence:** block — the draft states no researched fact at all | the message names nothing specific to this person — swap the name at the top and it reads the same,0,areas/network/contacts/dave-radparvar.md,0
+dave-rible:0,Dave Rible,Utility and Transportation Contractors Association of New Jersey (UTCA NJ),auctus,high,Draft,email,dave@utcanj.org,verified,,,0,,,,unresearched — send back to extro | no message body in this draft block | no **Evidence:** block — the draft states no researched fact at all | the message names nothing specific to this person — swap the name at the top and it reads the same,0,areas/network/contacts/dave-rible.md,0
+dean-curnutt:0,Dean Carl Curnutt,Macro Risk Advisors LLC (FINRA firm CRD 148143),s-and-t,high,"Draft — first touch (LinkedIn connection note, send 2026-10-07 subject to the throughput gate)",linkedin,,,,"Dean — cold note. Stillman '29, Math Finance, aiming at S&T. 260+ Alpha Exchange episodes on cross-asset risk, and you keep the show off politics and single names. One question: what do the guests who've actually lived through a blow-up say differently from the ones who haven't?",279,300,2026-10-07,YES,,3,areas/network/contacts/dean-curnutt.md,0
+dickson-pau:0,Dickson Pau,"First Manhattan (New York, NY)",s-and-t,high,Draft — first touch (LinkedIn connection request with note),linkedin,https://www.linkedin.com/in/dicksonpau,found,,"Dickson — cold note, no mutual. You cover large-cap technology as a Research Associate at First Manhattan. I'm B.S. Mathematical Finance '29 at Seton Hall, aiming at markets. One question, ten minutes, whatever week suits: what does owning a single sector actually consist of week to week?",289,300,,,"unresearched — send back to extro | evidence is generic — every item is role/firm, which only restates the gate table. Need at least one of: move, work, event, tie, interest",2,areas/network/contacts/dickson-pau.md,0
+dorothy-lee:0,Dorothy Lee,Seton Hall University (University Advancement),faculty,high,"Draft — first touch (email, send 2026-09-02, AFTER the application is in)",email,,,"Stillman Executive Mentorship — application in, and one thing that would help you match me","Dorothy —
+
+I submitted the Stillman Executive Mentorship application. Kenneth Lionel, B.S. Mathematical Finance, class of '29 — I'm a sophomore as of this week, so this is the first year I'm eligible.
+
+Sending this so the matching isn't a guess. What I'm aiming at is narrow: a markets seat — sales and trading, or trading at an asset manager. The mentor who helps me most is an alum on or next to a trading desk or a portfolio management team. Buy-side or sell-side both work. General corporate finance is the one that would be wasted on me, and I'd rather say that now than be polite about it halfway through the year.
+
+If nobody in this year's mentor pool sits there, that's genuinely useful to know — I'd rather hear it early and build that relationship a different way than take the closest available fit and have us both spend a year on it.
+
+One question: when do matches go out? I want to have done my reading on whoever it is before the kickoff rather than during it.
+
+Kenneth Lionel
+Stillman '29, B.S. Mathematical Finance",1031,,2026-09-02,YES,,3,areas/network/contacts/dorothy-lee.md,0
+douglas-tomson:0,Douglas Tomson,New Jersey Realtors (New Jersey Association of Realtors),auctus,high,Draft — first touch (email),email,dtomson@njrealtor.com,verified,A one-pager your members can use before they sign anything with an AI vendor,"Douglas —
+
+Cold email, no mutual connection, so I'll be direct about why I'm writing.
+
+I run Auctus Systems & Ops, an AI implementation shop in New Jersey. Most of what we build ends up inside real-estate brokerages — transaction coordination, listing intake, compliance file review. That wasn't a market I picked; it's where the demand showed up.
+
+The pattern is narrow enough to be worth telling you. Brokerages don't stall on AI because the tools are bad. They stall because nobody decided up front which decisions a licensed human still has to make, so the first compliance question lands three months in and kills a project that was already half-paid-for.
+
+Offer first, and I'm not asking you for anything: I'll write a one-page checklist for your members — the questions a brokerage should be able to answer before signing with any vendor, mine included — yours to distribute, free, with no Auctus branding on it if you'd rather it read as neutral.
+
+If that's useful, say the word and I'll send it over. If it isn't, that's a perfectly good answer and I won't follow up twice.
+
+Kenneth Lionel
+Founder, Auctus Systems & Ops",1128,,,,unresearched — send back to extro | only 1 of 2 evidence item(s) validate (need 2); 1 malformed,1,areas/network/contacts/douglas-tomson.md,0
+eleanor-kubacki:0,Eleanor Kubacki,"EFK Group (Trenton, NJ)",auctus,medium,Draft,unspecified,,,,,0,,,,unresearched — send back to extro | no message body in this draft block | no **Channel:** stated — the draft does not say how it is delivered | no **Evidence:** block — the draft states no researched fact at all | the message names nothing specific to this person — swap the name at the top and it reads the same,0,areas/network/contacts/eleanor-kubacki.md,0
+emily-wood:0,Emily L. Wood,Trivium Real Estate Advisors,auctus,high,"Draft 1 — first touch (LinkedIn connection note, send on sight)",linkedin,,,,"Emily — cold note, no mutual. On the Trivium move you said the next brokerage generation gets built by firms that invest in talent and embrace technology, not by legacy. I build AI ops systems for NJ/NY operators, so that line is the reason I'm writing. One useful thing, not a pitch.",284,300,,YES,,4,areas/network/contacts/emily-wood.md,0
+emily-wood:1,Emily L. Wood,Trivium Real Estate Advisors,auctus,high,Draft 2 — post-accept DM (send 2–3 days after she accepts; ~110 words),linkedin,,,,"Thanks for connecting. As promised — one thing you can use, not a pitch.
+
+In multifamily investment sales the repeated ops tax is deal intake: rent roll and T-12 arrive as an owner's PDF or a one-off spreadsheet, and someone retypes them into the model before anyone can price anything. It's the highest-volume, lowest-judgment work in the shop, and it's the piece that scales worst as you add brokers — which is the exact problem a firm going from $1B to the next number runs into.
+
+If that's already solved at Trivium, ignore me and I'll go away.
+
+If it isn't: 20 minutes next week, and I'll show you what that intake step looks like automated.",646,,,YES,,3,areas/network/contacts/emily-wood.md,1
+emily-wood:2,Emily L. Wood,Trivium Real Estate Advisors,auctus,high,"Draft 3 - REWRITE, 2026-08-26 (NEW LIVE EVENT; supersedes Draft 1 as the recommended send)",linkedin,,,,"Emily - cold note, no mutual. I'm a Seton Hall freshman running an AI ops shop in NJ. Found Closing the Deal, Opening Up while reading up on Trivium - the Art of Doing framing is what proptech pitches always skip. Building the same muscle at much smaller scale. Following, not asking.",284,,2026-08-26,,unresearched — send back to extro | no **Evidence:** block — the draft states no researched fact at all,0,areas/network/contacts/emily-wood.md,2
+emily-wood:3,Emily L. Wood,Trivium Real Estate Advisors,auctus,high,"Draft 4 — REWRITE, 2026-08-30 (FACT DECAY on Kenneth's side; supersedes Draft 3)",linkedin,,,,"Emily — cold note, no mutual. Seton Hall sophomore, and I run an AI ops shop in NJ. Found Closing the Deal, Opening Up while reading up on Trivium — the Art of Doing framing is the part proptech pitches always skip. Not asking for anything; following the show.",260,,2026-08-30,YES,,2,areas/network/contacts/emily-wood.md,3
+eric-waser:0,Eric H. Waser,"Peapack Private Bank & Trust (Bedminster, NJ)",auctus,high,Draft — first touch. Email. Send 2026-09-16.,email,ewaser@peapackprivate.com,found,Question about your M&A clients' back-office,"Mr. Waser —
+
+Kenneth Lionel — I study Mathematical Finance at Seton Hall and run Auctus Systems & Ops, which builds AI workflow automation for NJ mid-market businesses.
+
+Your M&A clients — NJ founders and family-owned companies going through a transaction — often need to tighten operations before or after close. The manual work in their back-office (order intake, vendor comms, reporting) is usually the first thing that shows under diligence. That's the layer Auctus builds into.
+
+One question: is operational readiness something that comes up in your conversations with sell-side clients?
+
+Kenneth Lionel
+Founder, Auctus Systems & Ops",638,,2026-09-16,,unresearched — send back to extro | only 0 of 2 evidence item(s) validate (need 2); 2 malformed | the message names nothing specific to this person — swap the name at the top and it reads the same,0,areas/network/contacts/eric-waser.md,0
+fai-nur:0,Fai Nur,Status AI,alt-ego,medium,"Draft — first touch (LinkedIn connection note, OVERDUE since 2026-07-31 — SEND 2026-08-13)",linkedin,https://www.linkedin.com/in/fainur,found,,"Fai — founder to founder, cold. I'm building an identity product (persona in, life system out), so Status is the closest working thing to my problem space. The number I keep staring at is 5M+ character profiles. My question is onboarding: how many personas does a user try before they commit to one?",299,300,2026-07-31,YES,,3,areas/network/contacts/fai-nur.md,0
+fai-nur:1,Fai Nur,Status AI,alt-ego,medium,"Draft 4 - REWRITE, 2026-08-26 (NEW LIVE EVENT; supersedes the staged note)",linkedin,https://www.linkedin.com/in/fainur,found,,"Fai - cold, no mutual. Saw the $10.4M close reported in August. I'm building a consumer identity product and about to hit the persona-onboarding problem Status solved at 5M+ profiles. One question, one line: did you beat the blank page with templates, or by dropping people into a world?",287,,2026-08-26,,unresearched — send back to extro | no **Evidence:** block — the draft states no researched fact at all,0,areas/network/contacts/fai-nur.md,1
+gabe-russell:0,Gabe Russell,"Roberts & Ryan, Inc. (New York, NY; offices also in Red Bank, NJ, Los Angeles, Rockville Centre)",s-and-t,high,"Draft — first touch (email to the published address, send 2026-09-11)",email,grussell@roberts-ryan.com,verified,Roberts & Ryan internship → analyst — one question from a Seton Hall sophomore,"Gabe —
+
+Cold email, no mutual. Kenneth Lionel, B.S. Mathematical Finance at Seton Hall, class of '29, aiming at a markets seat.
+
+Your Roberts & Ryan page has you starting in the firm's internship program and now an Analyst on the research side, after the Marine Corps and Columbia. That's the one route into a broker-dealer that starts exactly where I'm standing.
+
+One question, answerable in a line: what did you do inside the internship that made the analyst seat happen — or did the seat open first and the work followed? If the honest answer is ""showed up and did the job,"" that's useful too.
+
+If the next two weeks are crunched, no reply needed. I'll follow up once in a month and then leave it.
+
+Kenneth",709,,2026-09-11,,unresearched — send back to extro | only 0 of 4 evidence item(s) validate (need 2); 4 malformed,0,areas/network/contacts/gabe-russell.md,0
+gabino-roche:0,Gabino Roche Jr.,Saphyre,college,high,"Draft — first touch (LinkedIn connection note, send 2026-09-02)",linkedin,,,,"Gabino — Stillman '29. Seton Hall inducted you into its Entrepreneur Hall of Fame in March 2023. I'm at the other end of that line: an AI ops company built on campus, aiming at a markets seat. Saphyre is both at once. Did the capital markets knowledge come before Saphyre, or out of it?",286,300,2026-09-02,YES,,3,areas/network/contacts/gabino-roche.md,0
+gideon-pell:0,Gideon Pell,"Baruch College, Zicklin School of Business (CUNY)",s-and-t,high,"Draft — first touch (email, send 2026-10-14)",email,Gideon.Pell@baruch.cuny.edu,found,Options Data Warehouse — access question from a Seton Hall Math Finance student,"Mr. Pell —
+
+Kenneth Lionel, B.S. Mathematical Finance, Seton Hall '29. Cold email, no mutual, and the relevant thing up front: I don't go to Baruch.
+
+The Subotnick Center page lists two things I can't find an equivalent of anywhere in New Jersey — the Options Data Warehouse and the Stock Market Challenge.
+
+One question, and it's a yes or no: is either of them reachable by a student outside CUNY? If it's no on both, that's a complete answer, I'll take it, and I won't write again.
+
+If it's yes on the data, I'll tell you what I did with it.
+
+Kenneth Lionel
+B.S. Mathematical Finance '29, Seton Hall University",612,,2026-10-14,YES,,4,areas/network/contacts/gideon-pell.md,0
+grant-lucking:0,Grant Lucking,New Jersey Builders Association (NJBA),auctus,medium,Draft,unspecified,,,,,0,,,,unresearched — send back to extro | no message body in this draft block | no **Channel:** stated — the draft does not say how it is delivered | no **Evidence:** block — the draft states no researched fact at all | the message names nothing specific to this person — swap the name at the top and it reads the same,0,areas/network/contacts/grant-lucking.md,0
+hannah-figueroa:0,Hannah Figueroa,MidCap Advisors,college,high,"Draft — first touch (email, send 2026-08-26)",email,hannah.figueroa@midcapadvisors.com,found,"Deal sourcing, from the intern side — one question","Hannah —
+
+Cold email, no ask hiding at the end of it. I'm an investment banking intern at Acquisition Network doing M&A deal sourcing, and a Math Finance undergrad at Seton Hall. You're one of the very few people I can find who holds an originations seat as the actual job rather than as a rotation.
+
+The thing I keep running into: sourcing rewards volume right up until it doesn't, and I can't yet tell where that line is. I can generate a lot of plausible targets. I have no idea which of them a banker would actually want to see, or how much filtering is supposed to happen before a name gets passed up.
+
+One question, answerable in a couple of lines: what separates a name worth surfacing from a name that just clears the screen?
+
+Kenneth Lionel
+Seton Hall University · IB Intern, Acquisition Network",804,,2026-08-26,,unresearched — send back to extro | no **Evidence:** block — the draft states no researched fact at all,0,areas/network/contacts/hannah-figueroa.md,0
+hitesh-mittal:0,Hitesh Mittal,BestEx Research,s-and-t,medium,Draft — first touch (LinkedIn connection note) — UNSTAGED,linkedin,,,,"Hitesh — Stillman '29, Math Finance. I read BestEx's PFOF paper — it's the first thing that made execution cost feel like a real number rather than a footnote. I'm aiming at a trading seat and want to understand this side properly. One question, two-sentence answer is plenty.",276,300,,,unresearched — send back to extro | only 1 of 3 evidence item(s) validate (need 2); 2 malformed,1,areas/network/contacts/hitesh-mittal.md,0
+ionut-florescu:0,Ionut Florescu,"Stevens Institute of Technology, School of Business (Hoboken, NJ)",s-and-t,medium,"Draft — first touch (email, provisional send 2026-11-17)",email,ifloresc@stevens.edu,verified,High Frequency / market-ready Math Finance question — Seton Hall '29,"Ionut — cold email, no mutual. Kenneth Lionel, Seton Hall '29, Math Finance, targeting an S&T seat.
+
+You edit *High Frequency* and run the HF Finance & Data Analytics conference — which puts you at the intersection I'm trying to navigate. One question: what does a Math Finance undergrad actually need to add, beyond stochastic calculus and time-series methods, before that training is useful on a live desk rather than staying purely academic?
+
+Kenneth Lionel | Auctus Systems & Ops | Seton Hall '29",500,,2026-11-17,YES,,4,areas/network/contacts/ionut-florescu.md,0
+ivan-sirotkin:0,Ivan Sirotkin,BNP Paribas,s-and-t,medium,"Draft — first touch (LinkedIn connection note, send 2026-09-23)",linkedin,https://www.linkedin.com/in/ivan-sirotkin,found,,"Ivan — cold note, no mutual. Seton Hall '29, Math Finance, S&T target. Found you through the Zicklin piece on Baruch IMG. One question: student fund → sell-side S&T. How much did the real-money experience actually move recruiters? Run an ops consultancy. Won't follow up more than once.",286,300,2026-09-23,,unresearched — send back to extro | only 0 of 2 evidence item(s) validate (need 2); 2 malformed,0,areas/network/contacts/ivan-sirotkin.md,0
+j-michael-fischer-jr:0,J. Michael Fischer Jr.,DBD Investment Bank,college,high,"Draft — first touch (email, send 2026-09-16)",email,michael@dbdinvestmentbank.com,verified,ACG NJ dinner series — can an analyst-level student be in the room?,"Michael —
+
+Cold email, no mutual. Kenneth Lionel, B.S. Mathematical Finance at Seton Hall, class of '29. I source M&A deals as an intern at Acquisition Network, so middle-market NJ deal flow is what I actually spend my week on.
+
+Writing because you co-chair the ACG NJ CEO and CFO Executive Dinner Series. One question: is there any version of those rooms a student can be in — helping run it, taking notes at the door, anything — or is it strictly principals only?
+
+If it's principals only, that's a complete answer and I'll stop asking. If it isn't, I'll do the unglamorous half of the job to be there.
+
+Second thing, no reply needed: you went First Bank and Columbia Bank as a VP before DBD. Commercial banking into M&A isn't the path anyone describes to students, and I'd like to understand it at some point. Not today's ask.
+
+Kenneth Lionel
+B.S. Mathematical Finance '29, Seton Hall University",898,,2026-09-16,YES,,4,areas/network/contacts/j-michael-fischer-jr.md,0
+james-pruskowski:0,James Pruskowski,"Hennion & Walsh, Inc.",s-and-t,medium,"Draft — first touch (LinkedIn connection note, send 2026-11-11; queue-check before send)",linkedin,,,,"Kenneth Lionel - freshman, Seton Hall, Math Finance. Thirty years on BlackRock's muni bond desk then a move to a NJ boutique is the arc nobody explains in a campus session. Open to 15 min on what that transition looked like?",224,,2026-11-11,,unresearched — send back to extro | no **Evidence:** block — the draft states no researched fact at all | the message names nothing specific to this person — swap the name at the top and it reads the same,0,areas/network/contacts/james-pruskowski.md,0
+jason-bram:0,Jason Bram,"Office of the New York City Comptroller — Bureau of Budget (New York, NY)",s-and-t,medium,"Draft — LinkedIn connection note (held, not staged)",unspecified,,,,"Hi Jason - Math Finance student at Seton Hall, digging into NYC economic data. Your July issue of New York by the Numbers (No. 115) showing Manhattan rents +6% YoY and ~35% above pre-pandemic caught my eye - how much of that is inventory vs. return-to-office demand?",266,,,,unresearched — send back to extro | no **Channel:** stated — the draft does not say how it is delivered | no **Evidence:** block — the draft states no researched fact at all,0,areas/network/contacts/jason-bram.md,0
+jason-philosophos:0,Jason Philosophos,"Sidoti & Company, LLC",s-and-t,high,"Draft — first touch (LinkedIn connection note, send 2026-09-24)",linkedin,,,,"Jason — cold note, no mutual. Kenneth Lionel, Math Finance '29 at Seton Hall, aiming at a markets seat. Your page has you starting at Sidoti in 2005 as an institutional salesman covering the Midwest and New York, and now running the desk. One question: what did year one actually consist of?",291,300,2026-09-24,,unresearched — send back to extro | only 1 of 3 evidence item(s) validate (need 2); 2 malformed,1,areas/network/contacts/jason-philosophos.md,0
+jeff-garofano:0,Jeff Garofano,Federal Reserve Bank of New York,s-and-t,high,"Draft — first touch (LinkedIn connection note, send 2026-09-16)",linkedin,,,,"Jeff — cold note, no mutual. Seton Hall '29, Math Finance, aiming at a markets seat. Your June 23 stablecoin piece pins the structure on funding staying positive. On Oct 10, was the perp basis moving before redemptions started, or only after? Kenneth",250,300,2026-09-16,YES,,3,areas/network/contacts/jeff-garofano.md,0
+jessica-rabe:0,Jessica Rabe,DataTrek Research,s-and-t,high,"Draft — first touch (LinkedIn connection note, send 2026-11-05)",linkedin,,,,"Jessica — cold note, no mutual. Kenneth Lionel, Math Finance '29 at Seton Hall, sophomore. Your bio says you started on Wall Street as a research associate at 19 — roughly where I'm standing. One question: what could you do on day one that made a desk hand that seat to someone that young?",289,300,2026-11-05,,unresearched — send back to extro | only 0 of 3 evidence item(s) validate (need 2); 3 malformed,0,areas/network/contacts/jessica-rabe.md,0
+jim-kirkos:0,Jim Kirkos,Meadowlands Chamber,auctus,high,"Draft — first touch (email, send 2026-08-27)",email,jkirkos@meadowlands.org,verified,"ThoughtLeaders 2026 — one question, and something you can use","Jim —
+
+Cold email, no mutual. I run Auctus Systems & Ops, an AI implementation shop working with small and mid-market operators in New Jersey.
+
+I saw the Meadowlands Chamber is running ThoughtLeaders Conference 2026 on AI for business — practical use, workforce readiness, responsible adoption. That third one is where most of the room will actually be stuck. Not ""should we use AI."" More like: we tried it, it didn't stick, and nobody owns it.
+
+One question: when your members raise AI with you, what are they actually asking for — tooling, staffing, or permission?
+
+If it's useful, I'll write you a one-page breakdown of the three places mid-market ops teams most often lose hours to manual work, and what it costs to fix each. Yours to use for the conference, with or without my name on it. No charge and no pitch attached — if you use it and never reply again, that's a fine outcome.
+
+Kenneth Lionel
+Founder, Auctus Systems & Ops
+Stillman '29, Seton Hall University",969,,2026-08-27,YES,,4,areas/network/contacts/jim-kirkos.md,0
+john-ramsay:0,John Ramsay,"IEX Group, Inc.",s-and-t,medium,"Draft — first touch (LinkedIn connection note, send 2026-10-14)",linkedin,https://www.linkedin.com/in/john-ramsay-8b37239b,found,,"John — cold note, no mutual. Seton Hall '29, Math Finance, aiming at S&T. Your 2019 Square Edge piece put market-data markups near 1,800% and connectivity past 4,000%. Seven years on, one question: has that gap actually moved, or just changed which desks absorb it?",265,300,2026-10-14,YES,,4,areas/network/contacts/john-ramsay.md,0
+john-saccoman:0,John Saccoman,Seton Hall University — Department of Mathematics and Computer Science,faculty,high,"Draft — first touch (email, send 2026-10-13)",email,,,Seton Hall math → Stevens' Wall Street pipeline — one question from Stillman,"Professor Saccoman —
+
+Cold email, no mutual. Kenneth Lionel, B.S.B. Mathematical Finance at Stillman, class of '29, working toward a trading or research seat.
+
+I'm in Stillman, not your department, but I came across the Stevens Institute piece on your program's accelerated Financial Analytics pathway. You're quoted on the philosophy behind it — solving problems, learning to think on your feet, keeping the learning curve short when something new comes along. That's the same bar S&T recruiting sets, and I hadn't realized Seton Hall had a direct pipeline into it from the math side.
+
+One question: is that Stevens pathway ever open to a Stillman Math Finance student, or is it built specifically for your own majors? If the honest answer is ""not for you,"" that's still useful to know.
+
+No ask for time. A one-line reply beats a paragraph.",841,,2026-10-13,,"unresearched — send back to extro | only 0 of 4 evidence item(s) validate (need 2); 4 malformed | template phrase: ""I came across your profile"" — ""came across the""",0,areas/network/contacts/john-saccoman.md,0
+jonathan-berg:0,Jonathan Berg,"CrossingBridge Advisors, LLC (Pleasantville, NY)",s-and-t,high,"Draft — first touch (LinkedIn connection note, send 2026-09-08)",linkedin,https://www.linkedin.com/in/jonberg,found,,"Jonathan — cold note, no mutual. Stillman '29, Math Finance, NJ. Your firm bio runs Bear Stearns, Merrill, Ellington, TCW — and you're still head trader today. One question: what does a desk that traded through 2008 still do that a desk built after it wouldn't think to?",270,300,2026-09-08,YES,,2,areas/network/contacts/jonathan-berg.md,0
+joseph-saluzzi:0,Joseph Saluzzi,"Themis Trading LLC (Chatham, NJ)",s-and-t,high,"Draft — first touch (email, send 2026-09-08)",email,jsaluzzi@ThemisTrading.com,verified,"One question on execution quality, from a Seton Hall sophomore","Joe — cold email, no mutual, and no ask for a meeting.
+
+I'm Kenneth Lionel, Stillman '29, Math Finance, twenty-five minutes down the road in South Orange. You ran equity sales and trading at Instinet for nine years and then built the research seat that argues about how that trading actually works. That order interests me more than the destination does.
+
+One question: for someone coming at this from the maths side first, what is the part of execution quality the models genuinely cannot see — the part you only learn from sitting on a desk?
+
+Kenneth Lionel",559,,2026-09-08,YES,,3,areas/network/contacts/joseph-saluzzi.md,0
+joti-balani:0,Joti Balani,Freshriver.ai,auctus,medium,"Draft — first touch (LinkedIn connection note, send 2026-09-21)",linkedin,,,,"Joti — cold note, no mutual. Kenneth Lionel, Seton Hall '29, founder of Auctus Systems & Ops: AI implementation for NJ operating businesses. You moderated both AI panels at NJBIA's Tech Forward NJ. One question: what did the room ask that the panel couldn't answer?",265,300,2026-09-21,,unresearched — send back to extro | only 0 of 3 evidence item(s) validate (need 2); 3 malformed,0,areas/network/contacts/joti-balani.md,0
+justin-schack:0,Justin Schack,"Rosenblatt Securities Inc. (40 Wall Street, New York, NY 10005)",s-and-t,high,"Draft — first touch (LinkedIn connection note, send 2026-11-10)",linkedin,,,,"Justin — Stillman '29, Math Finance. We started the same place: a BA from Seton Hall. You covered market-structure transformation at Institutional Investor for 12 years, then went inside in 2008. What's the one thing students get wrong about how orders actually route?",268,300,2026-11-10,YES,,4,areas/network/contacts/justin-schack.md,0
+katherine-lombardi:0,Katherine Lombardi,Rutgers Business School — New Brunswick,college,medium,"Draft — first touch (email to the club inbox, send 2026-09-14)",email,rulibor@gmail.com,found,Seton Hall finance student — how does LIBOR run its student fund?,"Hi —
+
+Kenneth Lionel, B.S. Mathematical Finance at Seton Hall, class of '29. I'm writing to the club inbox rather than to a named officer on purpose: your exec board page isn't dated, and I'd rather not open by addressing whoever held the role last year.
+
+LIBOR runs a Student Managed Fund and the Bender Trust. What I can't work out from the outside is the governance — who actually approves a trade, how often the book gets reviewed, and what happens to open positions when officers turn over in May. Seton Hall has a student fund too, and that last one is the question nobody here has a clean answer to.
+
+The other direction, so this isn't one-way: I'm an M&A deal-sourcing intern at Acquisition Network and I run an AI ops consultancy. If your members ever want an unvarnished account of what sourcing work is actually like day to day — what the job is and what it isn't — I'll do that for free, on your terms, in person or on a call.
+
+Whoever handles this, or whoever should: 20 minutes this fall works, or just type the answers.
+
+Kenneth Lionel
+B.S. Mathematical Finance '29, Seton Hall University",1103,,2026-09-14,YES,,3,areas/network/contacts/katherine-lombardi.md,0
+katie-kolchin:0,"Katie Kolchin, CFA",SIFMA (Securities Industry and Financial Markets Association),s-and-t,high,"Draft — first touch (LinkedIn connection note, send 2026-09-15)",linkedin,,,,"Katie — cold note. Stillman '29, Math Finance. SIFMA's 2Q26 quarterly has options ADV up 27.3% Y/Y against equities up 9.9%. You staff both the equity and listed options committees: does that gap change what the equity side asks for, or are those still separate arguments?",272,300,2026-09-15,YES,,4,areas/network/contacts/katie-kolchin.md,0
+ken-freeman:0,Ken Freeman,Rutgers Business School / The Road to Wall Street LLC,s-and-t,high,"Draft — first touch (LinkedIn connection note, send 2026-09-15)",linkedin,https://www.linkedin.com/in/freemankenneth,found,,"Ken — cold note. Seton Hall '29, Math Finance, aiming at S&T. I'm not a Rutgers student and I'm not asking for a place in Road to Wall Street. Your line — that the training shouldn't require you to already have the job — is the whole problem I have. One question: what does RWS teach in week one?",296,300,2026-09-15,YES,,4,areas/network/contacts/ken-freeman.md,0
+kenneth-mcpherson-iii:0,Kenneth D. McPherson III,"McCarter & English, LLP (Newark, NJ)",auctus,high,"Draft — first touch (email, send 2026-09-22)",email,kmcpherson@mccarter.com,found,SHU student / AI question about NJ land use and entitlement,"Kenneth Lionel, Stillman '29 (Math Finance). Found your profile on McCarter's site while researching NJ land use law.
+
+I run Auctus Systems & Ops — we help NJ real estate developers automate the paper layer: entitlement filings, hearing submissions, lease abstractions.
+
+Your NJ Law Journal articles on affordable housing development incentives gave me one question: from what you see on the entitlement side, where do developers lose the most time — submissions assembly, board scheduling, or the follow-up between hearings?
+
+We share an alma mater and I'd value two sentences from someone who sees this from the legal side. No meeting ask.
+
+— Kenneth",652,,2026-09-22,,unresearched — send back to extro | only 0 of 3 evidence item(s) validate (need 2); 3 malformed,0,areas/network/contacts/kenneth-mcpherson-iii.md,0
+kevin-flanagan:0,Kevin Flanagan,WisdomTree Asset Management,s-and-t,high,"Draft — first touch (LinkedIn connection note, send 2026-09-17)",linkedin,https://www.linkedin.com/in/kevin-flanagan-wt,found,,"Kevin — cold note. Seton Hall '29, Math Finance, targeting S&T. On Power Your Advice in July you called this a return to historical normalcy and leaned toward floating-rate and hedged duration. One question: does that call read differently from a trading desk than from running a strategy?",289,300,2026-09-17,YES,,4,areas/network/contacts/kevin-flanagan.md,0
+kevin-haney:0,Kevin L. Haney,"Colliers Engineering & Design (Holmdel, NJ)",auctus,high,Draft — first touch. Email. Send 2026-10-07.,email,kevin.haney@collierseng.com,found,One question on the FSB integration,"Mr. Haney —
+
+Kenneth Lionel — I study Mathematical Finance at Seton Hall and run Auctus Systems & Ops, which builds AI workflow infrastructure for NJ engineering and construction firms.
+
+The FSB partnership caught my attention: you added 140 professionals across five offices and a $4.7B aviation portfolio in one announcement. The workflow problem that creates — RFI routing, cross-office project handoffs, report assembly — is the exact thing Auctus builds into.
+
+One question: which step in the FSB integration has cost your team the most non-billable hours so far?
+
+If it's useful, I'll send back what I've actually seen NJ firms deploy against it. No pitch, no meeting required.
+
+Kenneth Lionel
+Founder, Auctus Systems & Ops",729,,2026-10-07,,unresearched — send back to extro | only 0 of 3 evidence item(s) validate (need 2); 3 malformed,0,areas/network/contacts/kevin-haney.md,0
+kevin-mcpartland:0,Kevin McPartland,Coalition Greenwich,s-and-t,high,"Draft — first touch (email, send 2026-12-15)",email,kevin@kevinonthestreet.com,found,A market-structure question from a Seton Hall sophomore,"Kevin —
+
+Cold email, no mutual connection, so I'll be direct about why I'm writing.
+
+I'm a sophomore at Seton Hall doing Mathematical Finance, aiming at a trading seat rather than a research one. I read your site because market structure is the part of this business I can actually study now, without a desk and without a Bloomberg.
+
+One question, and it's a real one rather than a way of starting a conversation: [ONE SPECIFIC QUESTION ABOUT SOMETHING HE ACTUALLY WROTE — name the piece, state what he argued, and say what Kenneth doesn't follow or disagrees with.]
+
+Happy with a two-sentence answer. If it's the kind of thing that's easier said than typed, I'd take fifteen minutes any week that suits you.
+
+Kenneth Lionel
+Seton Hall '29",739,,2026-12-15,YES,,2,areas/network/contacts/kevin-mcpartland.md,0
+kimberly-russell:0,Kimberly Russell,State Street Investment Management,s-and-t,high,"Draft — first touch (LinkedIn connection note, send 2026-09-29)",linkedin,,,,"Kimberly - cold, no mutual. Seton Hall freshman, math finance, sprinter and lacrosse player. Reading into ETF market structure ahead of FIX Americas on Oct 29. One question, one line: what does everyone outside ETF capital markets get wrong about how a creation basket gets priced?",281,,2026-09-29,,unresearched — send back to extro | no **Evidence:** block — the draft states no researched fact at all,0,areas/network/contacts/kimberly-russell.md,0
+kimberly-unger:0,Kimberly Unger,Security Traders Association of New York (STANY),s-and-t,high,"Draft — first touch (email, send 2026-08-24)",email,,,"Undergraduate student membership — Stillman '29, and one question","Ms. Unger —
+
+I'm a Mathematical Finance undergraduate at Seton Hall's Stillman School, class of 2029, aiming at sales and trading. STANY publishes an undergraduate student membership application, so I'd like to start there — I'm applying.
+
+Two short questions before I do:
+
+1. What does STANY actually want from a student member? I'd rather do something useful for the association than be a name on a roster, and I don't know whether that's turning up at meetings, helping run events, or something else.
+2. Once the fall calendar is set, which STANY events are worth an undergraduate coming into the city for?
+
+I'm not asking for an introduction or a referral. I'm asking how to be a member who's worth having.
+
+Kenneth Lionel
+Stillman '29, B.S. Mathematical Finance, Seton Hall University",789,,2026-08-24,YES,,4,areas/network/contacts/kimberly-unger.md,0
+kris-laskarzewski:0,Kris Laskarzewski,Integris,auctus,high,Draft — first touch (LinkedIn connection note),linkedin,https://www.linkedin.com/in/klaskarzewski,found,,"Kris — cold note. Your January 2026 press release: 125+ internal automations, 26k hours of capacity. When clients are past the IT layer and want business-process automation — workflows, intake, reporting — does Integris have a partner for that? I build it. Kenneth Lionel | Auctus Systems & Ops",294,300,,YES,,3,areas/network/contacts/kris-laskarzewski.md,0
+larry-tabb:0,Larry Tabb,Bloomberg Intelligence,s-and-t,medium,"Draft — first touch (LinkedIn connection note, send 2026-09-29)",linkedin,,,,"Larry — cold note, Stillman '29, Math Finance. In April you said ""liquidity gets liquidity"" about the move toward 24-hour US trading. The part I can't work out: does that concentrate volume into the same few hours anyway, or genuinely spread it? Curious which way you'd bet.",274,300,2026-09-29,,unresearched — send back to extro | only 1 of 5 evidence item(s) validate (need 2); 4 malformed | the message names nothing specific to this person — swap the name at the top and it reads the same,1,areas/network/contacts/larry-tabb.md,0
+laurence-saul:0,Laurence Saul,Princeton Mercer Regional Chamber of Commerce,auctus,high,"Draft — first touch (email, send 2026-09-09)",email,laurence@princetonmercer.org,verified,"Free AI-operations session for your members — no pitch, no slides","Laurence —
+
+Cold email, no mutual. I run Auctus Systems & Ops — we build AI into the day-to-day operations of small and mid-sized businesses across New Jersey and New York.
+
+Writing to you rather than to a chamber generally because of the Aramark / Dawn Foods / Domino's / Coca-Cola line in your announcement. You have actually run operational change at scale, so you'll be able to tell in about ninety seconds whether what follows is real or vendor noise. Most people in your seat can't, and that's the reason this is worth your time rather than someone else's.
+
+An offer, not an ask. I'll run a free 45-minute working session for your members. No slides, no product. Owners bring one repetitive workflow — the one where somebody retypes the same data between two systems every day — and leave knowing whether it's automatable and roughly what finding out would cost. If it works, you keep running it and I don't need to be on the invite. If it doesn't, your members spent 45 minutes in a room you'd already booked.
+
+Open to 15 minutes in the next two weeks to see whether it fits your programming calendar?
+
+Kenneth Lionel
+Founder, Auctus Systems & Ops",1154,,2026-09-09,YES,,4,areas/network/contacts/laurence-saul.md,0
+leah-traub:0,Leah G. Traub,Lord Abbett,s-and-t,high,"Draft — first touch (LinkedIn connection note, send-ready as of 2026-08-25)",linkedin,,,,"Leah — cold note, no mutual. Stillman '29, Math Finance, NJ. You went PhD economics and a Fed economist seat into heading global rates and liquid products at Lord Abbett. One question: what does a rates desk select for that the economics training doesn't teach?",261,300,2026-08-25,YES,,4,areas/network/contacts/leah-traub.md,0
+madison-ryder:0,Madison Ryder,Fairfield University,college,medium,"Draft — first touch (LinkedIn connection note, send 2026-09-09)",linkedin,https://www.linkedin.com/in/madisonbryder,found,,"Madison — cold note, no mutual. Seton Hall sophomore, Math Finance. Found you through Fairfield SMIF. One question: for someone a year behind building the same path — has the SMIF been the actual differentiator, or something less obvious? I run an ops consultancy. Won't follow up more than once.",296,300,2026-09-09,,unresearched — send back to extro | only 0 of 2 evidence item(s) validate (need 2); 2 malformed,0,areas/network/contacts/madison-ryder.md,0
+matt-kirnan:0,Matt Kirnan,"Bolivar HR Consulting LLC (West Orange, NJ)",auctus,medium,Draft — first touch. Email. Send 2026-09-23.,email,matt@bolivarhrconsulting.com,found,AI automation for your clients' back-office,"Mr. Kirnan —
+
+Kenneth Lionel — I study Mathematical Finance at Seton Hall and run Auctus Systems & Ops, which automates manual HR and compliance workflows for NJ small and mid-market businesses.
+
+Your clients — warehouses, construction firms, law offices — are running onboarding, benefits admin, and payroll across a mix of platforms and staff. That's the layer we work in: cutting the non-client hours out of those processes using AI.
+
+One question: is the bottleneck usually onboarding throughput, or compliance documentation? Knowing which one your clients hit hardest helps me understand if what we build is actually relevant.
+
+Kenneth Lionel
+Founder, Auctus Systems & Ops",677,,2026-09-23,,unresearched — send back to extro | only 0 of 3 evidence item(s) validate (need 2); 3 malformed | the message names nothing specific to this person — swap the name at the top and it reads the same,0,areas/network/contacts/matt-kirnan.md,0
+matt-schlindwein:0,Matt Schlindwein,Greek Real Estate Partners,auctus,high,Draft — first touch (LinkedIn connection note),linkedin,https://www.linkedin.com/in/mattschlindwein,found,,"Kenneth Lionel — Auctus Systems; we help RE developers automate the paper layer. Your development and construction track runs on draw schedules, submittal logs and lease review — all manual today. 15-min call on whether any of that is a real cost for your team? Open most weeks.",278,300,,YES,,2,areas/network/contacts/matt-schlindwein.md,0
+matthew-burns:0,"Matthew Burns, CFA","Hamlin Capital Management, LLC (New York, NY)",s-and-t,medium,"Draft — first touch (LinkedIn connection note, send 2026-09-10)",linkedin,,,,"Matthew — cold note, no mutual. Stillman '29, Math Finance, NJ, aiming at fixed income. You joined Hamlin's high-yield muni team in June 2024 with the CFA already done. One question: for someone two years out, is the charter what got you the seat, or the credit work before it?",277,300,2026-09-10,,"unresearched — send back to extro | evidence is generic — every item is role/firm, which only restates the gate table. Need at least one of: move, work, event, tie, interest",2,areas/network/contacts/matthew-burns.md,0
+mehmet-kinak:0,Mehmet S. Kinak,T. Rowe Price,s-and-t,high,Draft — first touch (LinkedIn connection note) — UNSTAGED,linkedin,,,,"Mehmet — Seton Hall '29, Math Finance, aiming at a trading seat. Your firm's Q3 piece argued flows and market structure drive the path prices take more than fundamentals do. That reframed what I thought equity trading was. One question when you have a minute — happy with two sentences.",286,300,,,unresearched — send back to extro | only 0 of 2 evidence item(s) validate (need 2); 2 malformed,0,areas/network/contacts/mehmet-kinak.md,0
+melissa-rosario:0,Melissa Rosario,NJSBDC at William Paterson University,auctus,high,"Draft — first touch (email, send 2026-09-22)",email,sbdc@wpunj.edu,found,AI Business Academy — one question about what happens after week six,"Melissa —
+
+Cold email, no mutual. Kenneth Lionel — I run Auctus Systems & Ops, an AI implementation shop working with small and mid-market operators in New Jersey. I'm also a Seton Hall student, so weight that however you like.
+
+Your center ran the AI Business Academy this summer — six weeks, custom assistants, marketing and CRM automation, for owners who signed up because they wanted exactly this.
+
+One question: of the owners who finished, how many are still using what they built?
+
+I ask because it's the failure I keep walking into. Owners don't fail to adopt AI. They fail to keep it running once the person who set it up stops paying attention. If you have a read on which cohort members stuck and which didn't, that's worth more to me than any client conversation I'll have this quarter — and I'll send you back what I see on the same question across the businesses I work with.
+
+No pitch attached, and I'm not asking to be put in front of your cohort.
+
+Kenneth Lionel
+Founder, Auctus Systems & Ops
+Seton Hall University '29",1034,,2026-09-22,YES,,4,areas/network/contacts/melissa-rosario.md,0
+michael-chizmar:0,Michael Chizmar,Palisade Capital Management,s-and-t,high,"Draft — first touch (LinkedIn connection note, send 2026-09-03)",linkedin,,,,"Michael — Stillman '29, Math Finance, South Orange. You went from junior trader in CooperNeff's convert arb group to running all the convert trading at Palisade. Converts are the one desk where the math I'm taking is the job. What did you have to learn that the math didn't cover?",280,300,2026-09-03,YES,,4,areas/network/contacts/michael-chizmar.md,0
+michael-distenfeld:0,Michael Distenfeld,Odeon Capital Group LLC,s-and-t,high,"Draft — first touch (LinkedIn connection note, send 2026-09-23)",linkedin,,,,"Michael — cold note, no mutual. Stillman '29, Math Finance, NJ. Odeon splits sales and trading into named product desks and you own RMBS. One question: on a desk that small, does the SVP still price the bonds, or does the job become client coverage?",249,300,2026-09-23,YES,,3,areas/network/contacts/michael-distenfeld.md,0
+michael-giordano:0,Michael Giordano,Navesink Wealth Management,auctus,medium,Draft A — LinkedIn connection note,linkedin,https://linkedin.com/in/michaelgiordanonwm,found,,,0,,,,unresearched — send back to extro | no message body in this draft block | no **Evidence:** block — the draft states no researched fact at all | the message names nothing specific to this person — swap the name at the top and it reads the same,0,areas/network/contacts/michael-giordano.md,0
+michael-giordano:1,Michael Giordano,Navesink Wealth Management,auctus,medium,Draft B — Email introduction,unspecified,,,AI automation for NJ business owners — Kenneth Lionel,,0,,,,unresearched — send back to extro | no message body in this draft block | no **Channel:** stated — the draft does not say how it is delivered | no **Evidence:** block — the draft states no researched fact at all | the message names nothing specific to this person — swap the name at the top and it reads the same,0,areas/network/contacts/michael-giordano.md,1
+michael-gormally:0,Michael Gormally,PGIM (Prudential),s-and-t,high,"Draft — first touch (LinkedIn connection note, send 2026-08-17)",linkedin,,,,"Michael — cold note, no mutual. Stillman '29, Math Finance, NJ. You went from running the High Yield portfolio-analyst team into the PM-and-trader seat on the same book. That combination is rare and it's the one I want to understand. What does the trader see that the analyst didn't?",283,300,2026-08-17,YES,,4,areas/network/contacts/michael-gormally.md,0
+michael-perilli:0,Michael Perilli,"MacKay Shields LLC (New York, NY) — a New York Life Investments boutique",s-and-t,high,"Draft — first touch (LinkedIn connection note, send 2026-09-18)",linkedin,,,,"Michael — cold note, no mutual. Stillman '29, Math Finance, NJ. TCNJ accounting → BlackRock muni desk → PM and trader at MacKay Shields is the least-advertised NJ-to-desk path I've found. One question: what does a muni desk select for that accounting training didn't teach?",273,300,2026-09-18,,unresearched — send back to extro | only 0 of 3 evidence item(s) validate (need 2); 3 malformed,0,areas/network/contacts/michael-perilli.md,0
+michael-van-ter-sluis:0,Michael Van Ter Sluis,New Jersey Innovation Institute (NJII),auctus,high,"Draft — first touch (LinkedIn connection note, send 2026-10-01)",linkedin,,,,"Michael — cold note, no mutual. Kenneth Lionel, Math Finance sophomore at Seton Hall and founder of Auctus Systems & Ops, which builds AI operations systems for NJ businesses. You run entrepreneurship at NJII. I'd rather show you what I've actually shipped than ask you for anything.",283,300,2026-10-01,,unresearched — send back to extro | only 0 of 3 evidence item(s) validate (need 2); 3 malformed,0,areas/network/contacts/michael-van-ter-sluis.md,0
+michele-siekerka:0,Michele Siekerka,New Jersey Business & Industry Association (NJBIA),auctus,high,"Draft — first touch (email, send 2026-09-30)",email,msiekerka@njbia.org,verified,AI automation for NJ businesses — quick question,"Michele —
+
+Cold email, no mutual. Kenneth Lionel, sophomore at Seton Hall and founder of Auctus Systems & Ops, which implements AI into day-to-day operations for NJ small and mid-market businesses — workflow automation and ops overhead for 30-to-200-person companies.
+
+NJBIA carries AI, Technology & Innovation as a standing issue area, next to Manufacturing and Taxation. I work the layer underneath the policy one: what a 50-person NJ company actually hits when it tries to act on any of it, which in my experience is never the model and always the process around it.
+
+One question: when your members raise AI with NJBIA, are they asking for policy cover, or for help doing it?
+
+If it's useful, I'll write up what we're seeing across NJ operators — no byline, no pitch inside it. A one-line answer is a complete answer.
+
+Kenneth Lionel
+Founder, Auctus Systems & Ops · Seton Hall '29",884,,2026-09-30,YES,,3,areas/network/contacts/michele-siekerka.md,0
+michelle-schaap:0,Michelle A. Schaap,"Chiesa Shahinian & Giantomasi PC (CSG Law), Roseland, NJ",auctus,high,Draft — first touch. Email. Send 2026-11-17.,email,mschaap@csglaw.com,found,,"**Subject:** 15 minutes — the gap between the AI clause and the job site
+
+Ms. Schaap —
+
+I'm Kenneth Lionel. I study Mathematical Finance at Seton Hall and I run Auctus Systems & Ops, which builds AI workflow infrastructure for New Jersey operating companies — mostly construction, real estate and field services.
+
+You chair CSG's Tech, Privacy and Data Innovations group, you built the firm's cybersecurity practice, and you negotiate construction management and design-build agreements. You also presented ""Leveling the Playing Field — Balancing Productivity Augmentation with Bias, Fairness & Ethics in AI"" this spring. Almost everyone I talk to has one of those halves. You have both.
+
+Open to 15 minutes in the next three weeks? Three questions: what you now require in a vendor agreement when a tool touches project data, where clients most often get the indemnity wrong, and what you'd tell someone building these systems to do differently.
+
+What I'd bring back is the field side — what actually gets deployed on NJ job sites versus what the contract assumes. If the next three weeks are buried, say so and I'll come back in the new year.
+
+Kenneth Lionel
+Founder, Auctus Systems & Ops",1190,,2026-11-17,,unresearched — send back to extro | no **Evidence:** block — the draft states no researched fact at all,0,areas/network/contacts/michelle-schaap.md,0
+mike-colonnese:0,Mike Colonnese,"H.C. Wainwright & Co., LLC (New York, NY)",s-and-t,medium,"Draft — first touch (LinkedIn connection note, send 2026-11-25)",linkedin,,,,"Mike — Stillman '29, Math Finance, cold note. You run crypto and digital infrastructure coverage at Wainwright. It's the one sector I can actually model at my level, because the inputs are power cost and utilization rather than a story. What line in that model do you find people get most wrong?",295,300,2026-11-25,,"unresearched — send back to extro | evidence is generic — every item is role/firm, which only restates the gate table. Need at least one of: move, work, event, tie, interest",2,areas/network/contacts/mike-colonnese.md,0
+nathan-kahl:0,Nathan Kahl,Seton Hall University — Department of Mathematics and Computer Science,faculty,medium,"Draft — first touch (email, send 2026-11-03)",email,,,"Quick question on math grad-school advising, from a Stillman math-finance student","Professor Kahl —
+
+Cold email, no mutual. Kenneth Lionel, B.S.B. Mathematical Finance at Stillman, class of '29.
+
+I saw you're the department's graduate school adviser for math. I'm not one of your majors — my program sits in Stillman/Finance, not Math/CS — so I honestly don't know whether that advising role extends to a Stillman student thinking ahead to a quantitative master's, or whether it's specific to your own department's students.
+
+One question either way: is that something you'd talk to a non-major about, or is there a better person for that on the Stillman side?
+
+No ask for time beyond a one-line reply.",619,,2026-11-03,,unresearched — send back to extro | only 0 of 3 evidence item(s) validate (need 2); 3 malformed,0,areas/network/contacts/nathan-kahl.md,0
+nayeem-azan:0,Nayeem Azan,"Baruch College, Zicklin School of Business (CUNY) — Baruch Investment Management Group",college,high,"Draft — first touch (email, send 2026-09-25)",email,nayeem.azan@baruchimg.com,found,Seton Hall sophomore — one question about your freshman fall at IMG,"Nayeem — cold email, no mutual. I'm a Seton Hall sophomore, Math Finance, and I found you on the Baruch IMG team page.
+
+The Glazer merger-arb seat is the interesting one on paper, but the part I actually want to understand is the freshman one — you joined IMG as an Analyst your freshman fall. I do M&A deal-sourcing work part-time right now and I'm trying to figure out how people get a real seat that early.
+
+One question, answerable in a line: was the freshman-fall IMG spot a cold application, or did something put you on their radar first?
+
+No ask beyond that — I won't follow up more than once.",600,,2026-09-25,YES,,3,areas/network/contacts/nayeem-azan.md,0
+nicolle-brescia:0,Nicolle Brescia,Municipal Bond Club of New York / Trumid Financial,s-and-t,high,"Draft — first touch (LinkedIn connection note, send 2026-09-02)",linkedin,,,,"Nicolle — cold note. Stillman '29, Math Finance, NJ, aiming at markets. You chair education and networking programs for the Muni Bond Club of New York, so you're the person to ask: is there a version of those programs an undergraduate can actually be useful at, or is it a members-only room?",291,300,2026-09-02,YES,,3,areas/network/contacts/nicolle-brescia.md,0
+peter-tchir:0,Peter Tchir,"Academy Securities, Inc.",s-and-t,medium,"Draft — first touch (LinkedIn connection note, send 2026-10-26)",linkedin,,,,"Peter — cold note, no mutual. Kenneth Lionel, Math Finance '29 at Seton Hall, reading Academy's macro notes. Your desk's own page says the job is to analyze developments ""in a provocative way."" One question: how do you separate a provocative call from a wrong one before the tape settles it?",291,300,2026-10-26,,unresearched — send back to extro | only 0 of 4 evidence item(s) validate (need 2); 4 malformed,0,areas/network/contacts/peter-tchir.md,0
+peter-wakiyama:0,Peter T. Wakiyama,Flaster Greenberg PC,auctus,high,"Draft — first touch, VARIANT A (email, send 2026-08-18 or 2026-08-19 only)",email,peter.wakiyama@flastergreenberg.com,verified,AI implementation referrals — Flaster Greenberg AI practice,"Peter — cold email, no mutual. I'm Kenneth Lionel, founder of Auctus Systems & Ops, an AI consultancy that implements AI workflow and operations systems for NJ and NY businesses.
+
+On the NJBIZ panel July 29 you put adoption pace down to risk tolerance, and named legal, finance and banking as the deliberate ones. The gap I keep seeing sits just after that: a client gets comfortable on risk, decides to build, and has no path to a technical partner.
+
+One question: when a client of yours is past the governance stage and ready to implement, how does that referral typically work — do they come with a partner already in mind, or do they usually need a recommendation?
+
+Kenneth Lionel | Auctus Systems & Ops",707,,2026-08-18,YES,,4,areas/network/contacts/peter-wakiyama.md,0
+peter-wakiyama:1,Peter T. Wakiyama,Flaster Greenberg PC,auctus,high,"Draft - REWRITE, 2026-08-26 (supersedes the panel-hook draft; DEAD HOOK repair)",email,peter.wakiyama@flastergreenberg.com,verified,The gap right after the governance memo,"Peter -
+
+Cold email, no mutual connection, so I'll be direct about why I'm writing.
+
+You were quoted in NJBIZ on July 30 on responsible AI adoption and risk management. I work the half that starts the day after that conversation ends - I run Auctus Systems & Ops, an AI implementation shop in New Jersey. The pattern is narrow enough to be worth telling you: clients who arrive with the governance and vendor-data questions already settled ship in weeks. The ones without spend the first month relitigating what the model is allowed to touch, and they blame the build for it.
+
+I'm not asking you for referrals. Offer first: I'll write you a one-page technical scoping checklist - the build-side questions a client should be able to answer before they sign anything with anyone - yours to hand out, free, whether or not we ever work together.
+
+Worth 15 minutes in the next couple of weeks?
+
+Kenneth Lionel
+Founder, Auctus Systems & Ops",934,,2026-08-26,,unresearched — send back to extro | no **Evidence:** block — the draft states no researched fact at all | the message names nothing specific to this person — swap the name at the top and it reads the same,0,areas/network/contacts/peter-wakiyama.md,1
+phil-mackintosh:0,Phil Mackintosh,"Nasdaq, Inc.",s-and-t,high,"Draft — first touch (LinkedIn connection note, send 2026-09-08)",linkedin,,,,"Phil — cold note, no mutual. Stillman '29, Math Finance, aiming at S&T. The Tower Research recap of your market structure seminar put the 24-hour trading problem in corporate actions, settlement timing and hours alignment rather than in the trading. One question: which of those binds first?",291,300,2026-09-08,YES,,4,areas/network/contacts/phil-mackintosh.md,0
+quinten-farmer:0,Quinten Farmer,Tolan / Portola,alt-ego,medium,"Draft — first touch (X DM or LinkedIn connection note, send 2026-11-18 subject to the throughput gate)",x,https://x.com/quintendf,found,,"Quinten — founder to founder, cold. I'm building an identity product: assess who someone is, then build the plan from the read. Tolan publishes 85.6% saying it helped them through something hard — earned by accompanying, not evaluating. Does prescribing cost you the daily habit?",279,300,2026-11-18,YES,,4,areas/network/contacts/quinten-farmer.md,0
+reid-noch:0,Reid Noch,TD Securities,s-and-t,high,"Draft — first touch (LinkedIn connection note, send 2026-09-14)",linkedin,,,,"Reid — cold note. Stillman '29, Math Finance, aiming at sales and trading. TD's Bid Out 84 puts you on the Rule 611 repeal proposal. The bit I can't resolve from reading: if the Order Protection Rule goes away, does a sales-trader's job get harder, or just different? One line is plenty.",287,300,2026-09-14,YES,,3,areas/network/contacts/reid-noch.md,0
+robert-teeter:0,Robert R. Teeter,"Silvercrest Asset Management Group (New York, NY)",s-and-t,high,"Draft — first touch (LinkedIn connection note, send 2026-11-24)",linkedin,https://www.linkedin.com/in/rrteeter,found,,"Kenneth Lionel — Stillman '29, Math Finance. Your August 2026 Economic Review: tech posted +9.1% earnings upside but only +2.8% price reaction — your read was that good news is mostly priced in. One question: which sectors still have that compression left to run?",263,300,2026-11-24,,unresearched — send back to extro | only 0 of 2 evidence item(s) validate (need 2); 2 malformed | the message names nothing specific to this person — swap the name at the top and it reads the same,0,areas/network/contacts/robert-teeter.md,0
+roger-foltynowicz:0,Roger Foltynowicz,Water Island Capital,s-and-t,medium,"Draft — first touch, WRITTEN AND HELD (LinkedIn connection note)",linkedin,,,,"Roger — cold note. Stillman '29, Math Finance. You lead the merger arb strategy at Water Island. One question a spread chart doesn't answer: how much of the deal spread is antitrust risk you can actually underwrite, versus the part you just have to size around?",261,300,,YES,,2,areas/network/contacts/roger-foltynowicz.md,0
+rory-cummings:0,Rory Cummings,PGIM Quantitative Solutions (PGIM / Prudential),s-and-t,high,Draft,unspecified,,,,,0,,,,unresearched — send back to extro | no message body in this draft block | no **Channel:** stated — the draft does not say how it is delivered | no **Evidence:** block — the draft states no researched fact at all | the message names nothing specific to this person — swap the name at the top and it reads the same,0,areas/network/contacts/rory-cummings.md,0
+ryuta-makino:0,Ryuta Makino,"Gabelli Funds / GAMCO Investors, Inc. (Rye, NY office)",s-and-t,high,"Draft — first touch (email, send 2026-09-09)",email,RMakino@gabelli.com,verified,NYU econ to a Gabelli research seat — one question from a Seton Hall sophomore,"Ryuta —
+
+Cold email, no mutual. Kenneth Lionel, B.S. Mathematical Finance at Seton Hall, class of '29, aiming at a markets seat — trading, or research on the buy side.
+
+Your Gabelli page has you going NYU econ, an ARGA internship, then a research analyst seat covering semis and software in 2022. That's four years into exactly the seat I'm working toward, from someone close enough to remember how it happened.
+
+One question, answerable in a line: what did you do in your second year that turned out to matter for landing the ARGA internship? If the honest answer is ""nothing, the interview did the work,"" that's useful too.
+
+No ask for time. A one-line reply beats a paragraph.
+
+Kenneth Lionel
+B.S. Mathematical Finance '29, Seton Hall",737,,2026-09-09,YES,,2,areas/network/contacts/ryuta-makino.md,0
+saeid-fard:0,Saeid Fard,"Dimensional (1050 King Street West, Toronto, ON)",alt-ego,high,"Draft — first touch (LinkedIn connection note, send 2026-09-15)",linkedin,,,,"Saeid — cold note, no mutual. Kenneth Lionel, building Alt. Ego: find out who someone is, then build their life around it. Dimensional's ""live and connect authentically"" is the same bet from the other side. One question: what do users do with their profile that you never designed for?",285,300,2026-09-15,,unresearched — send back to extro | only 0 of 3 evidence item(s) validate (need 2); 3 malformed,0,areas/network/contacts/saeid-fard.md,0
+sandhya-espitia:0,Sandhya Espitia,Real Estate Board of New York (REBNY),auctus,low,Draft,unspecified,,,,,0,,,,unresearched — send back to extro | no message body in this draft block | no **Channel:** stated — the draft does not say how it is delivered | no **Evidence:** block — the draft states no researched fact at all | the message names nothing specific to this person — swap the name at the top and it reads the same,0,areas/network/contacts/sandhya-espitia.md,0
+sean-dadashi:0,Sean Dadashi,Rosebud,alt-ego,high,Draft,unspecified,,,,,0,,,,unresearched — send back to extro | no message body in this draft block | no **Channel:** stated — the draft does not say how it is delivered | no **Evidence:** block — the draft states no researched fact at all | the message names nothing specific to this person — swap the name at the top and it reads the same,0,areas/network/contacts/sean-dadashi.md,0
+stephen-donati:0,Stephen E. Donati,"CP Engineers, Architecture & Environmental Services",auctus,medium,Draft,email,steve.donati@cpengineers.com,verified,,,0,,,,unresearched — send back to extro | no message body in this draft block | no **Evidence:** block — the draft states no researched fact at all | the message names nothing specific to this person — swap the name at the top and it reads the same,0,areas/network/contacts/stephen-donati.md,0
+stephen-liberatore:0,"Stephen M. Liberatore, CFA",Nuveen,s-and-t,high,"Draft — first touch (LinkedIn connection note, send 2026-09-08)",linkedin,,,,"Stephen - cold note, no mutual. Seton Hall freshman, math finance. Saw you're on the ESG panel at FIASI's nuclear financing session Sept 25. The part I can't resolve on my own: how do you underwrite 15-year construction risk in a tenor that has to price today? Not asking for a meeting.",286,,2026-09-08,,unresearched — send back to extro | no **Evidence:** block — the draft states no researched fact at all,0,areas/network/contacts/stephen-liberatore.md,0
+steven-mlenak:0,Steven G. Mlenak,"Greenbaum, Rowe, Smith & Davis LLP (Roseland, NJ)",auctus,high,Draft — first touch. Email. Send 2026-11-04.,email,smlenak@greenbaumlaw.com,found,,"**Subject:** One question on incentive-program filings
+
+Mr. Mlenak —
+
+I'm Kenneth Lionel. I study Mathematical Finance at Seton Hall and I run Auctus Systems & Ops, which builds AI workflow infrastructure for New Jersey operating companies — mostly real estate, construction and field services.
+
+I came to you through your own materials: you presented ""Free Money: Making the Most of Government Incentive Programs"" in March, and you lead Greenbaum's Redevelopment, Land Use & Zoning practice.
+
+One question, and it's the one I can't answer from outside the process: on a typical incentive or redevelopment-designation matter, which step costs your *client's* own staff the most hours?
+
+If it's useful, I'll send back what I've actually seen NJ operators deploy against that step. No pitch attached, and no meeting required to get it.
+
+Kenneth Lionel
+Founder, Auctus Systems & Ops",879,,2026-11-04,,unresearched — send back to extro | no **Evidence:** block — the draft states no researched fact at all,0,areas/network/contacts/steven-mlenak.md,0
+steven-tan:0,Steven V. Tan,"Westchester Capital Management, LLC (an investment management affiliate of Virtus Investment Partners)",s-and-t,high,"Draft — first touch (LinkedIn connection note, send 2026-10-08)",linkedin,,,,"Steven — cold note, no mutual. Kenneth Lionel, Math Finance '29 at Seton Hall, currently sourcing M&A deals as an intern. Your path ran M&A analyst at Dresdner, event-driven at Avenue, then Westchester. One question: what did the sell-side deal work teach you that actually priced arb spreads?",293,300,2026-10-08,,unresearched — send back to extro | only 0 of 3 evidence item(s) validate (need 2); 3 malformed,0,areas/network/contacts/steven-tan.md,0
+tendai-ndoro:0,"Tendai Ndoro, PhD",NJSBDC at Rutgers University–Newark,auctus,high,"Draft — first touch (email) — ⛔ SUPERSEDED 2026-08-27, closing line only",email,rnsbdc@business.rutgers.edu,verified,"Free AI-operations working session for your clients — Seton Hall undergrad, Auctus","Dr. Ndoro —
+
+I'm an undergraduate at Seton Hall in South Orange — the campus your centre runs its satellite office from — and I run an AI operations consultancy, Auctus Systems & Ops. We build AI into the day-to-day operations of small and mid-sized businesses across New Jersey and New York.
+
+Your service list already names AI integration solutions, next to cybersecurity and digital marketing. The thing owners actually ask about is narrower: they have one person retyping the same data between two systems every day, and no idea whether that is automatable or what it would cost to find out.
+
+An offer, not an ask. I'll run a **free 45-minute working session** for your clients — no slides and no pitch. Owners bring one repetitive workflow and leave knowing whether it's worth automating and roughly what it would take. If it's useful, you keep running it. If it isn't, you've spent 45 minutes of a room you already had.
+
+Open to 20 minutes the week of Aug 24 to see whether it fits your fall calendar?
+
+Kenneth Lionel
+Founder, Auctus Systems & Ops · Seton Hall '29",1070,,2026-08-27,,retired - do not send,4,areas/network/contacts/tendai-ndoro.md,0
+tendai-ndoro:1,"Tendai Ndoro, PhD",NJSBDC at Rutgers University–Newark,auctus,high,"Draft - DURABLE REWRITE, 2026-08-27 (supersedes both the 08-13 draft and the 08-26 re-date)",unspecified,,,,Open to 20 minutes in the next two weeks to see whether it fits your programming calendar?,90,,2026-08-27,,unresearched — send back to extro | no **Channel:** stated — the draft does not say how it is delivered | no **Evidence:** block — the draft states no researched fact at all | the message names nothing specific to this person — swap the name at the top and it reads the same,0,areas/network/contacts/tendai-ndoro.md,1
+tom-kosinski:0,Tom Kosinski,"Stembrook Asset Management, LLC",s-and-t,high,"Draft — first touch (LinkedIn connection note, send 2026-10-28)",linkedin,,,,"Tom — cold note, no mutual. Stillman '29, Math Finance, 3.9. You began on Lucas Capital's trading desk and now direct daily trading at Stembrook. I'm aiming at a markets seat. One question: what does running the whole book teach that a desk seat doesn't?",254,300,2026-10-28,YES,,3,areas/network/contacts/tom-kosinski.md,0
+troy-prince:0,Troy Prince,"Wall Street Bound, Inc.",s-and-t,high,"Draft — first touch (email, send 2026-09-30)",email,troy@wallstreetbound.org,verified,Math Finance '29 targeting a trading seat — one question about your calendar map,"Wall Street Bound —
+
+Kenneth Lionel, B.S. Mathematical Finance at Seton Hall, class of 2029, 3.9. Cold email, no mutual, no referral. I'm aiming at a sales and trading seat and my target is the Summer 2028 cycle.
+
+One question, and it's the one I can't answer from the outside: which desks actually open their sophomore-year pipelines first, and how far ahead of the posting does the relationship have to already exist? I've been told ""start early"" by everyone and given a date by no one. Your organisation places students into these seats, so you hold the calendar that nobody publishes.
+
+That's the whole ask — a rough map, not a meeting. If there's a program I should be applying to rather than emailing about, tell me that instead and I'll apply.
+
+And if there's anything useful a current student can do for you — a session for younger students, writing up what the process looks like from where I'm standing — I'd rather be on that side of the ledger than just take the answer.
+
+Kenneth Lionel
+B.S. Mathematical Finance '29, Seton Hall University",1051,,2026-09-30,YES,,4,areas/network/contacts/troy-prince.md,0
+tucker-silva:0,Tucker Silva,"Fordham University / BTIG (Investment Banking Division intern, summer 2026)",college,high,"Draft — first touch (email, send 2026-10-22)",email,tsilva12@fordham.edu,found,Seton Hall sophomore — one question about your freshman summer,"Tucker — cold email, no mutual. I'm a Seton Hall sophomore, Math Finance, and I found you on the Fordham SMIF member page.
+
+Tiger Global freshman summer, BayCrest sophomore summer, BTIG IBD this one. The BTIG seat isn't the part I'm trying to understand — the freshman one is. Almost nobody has a real seat at eighteen.
+
+One question, answerable in a line: how did the Tiger Global summer actually happen? Cold outreach, a Fordham pipeline, or someone who already knew you?
+
+I run a small ops-consulting business on the side, so if there's ever anything useful from the small-business end, it's yours. Either way I won't follow up more than once.",646,,2026-10-22,YES,,3,areas/network/contacts/tucker-silva.md,0
+tyler-gellasch:0,Tyler Gellasch,Healthy Markets Association,s-and-t,medium,Draft — first touch (LinkedIn connection note) — UNSTAGED,linkedin,,,,"Tyler — Seton Hall '29, Math Finance, aiming at a markets seat. You said milliseconds matter and a market that looks like that looks rigged. I want to understand the mechanics well enough to have my own view rather than borrow yours. One question — two sentences is plenty.",273,300,,,unresearched — send back to extro | only 1 of 4 evidence item(s) validate (need 2); 3 malformed,1,areas/network/contacts/tyler-gellasch.md,0
+vina-reddy:0,Vina (Tailor) Reddy,BlackRock,s-and-t,high,"Draft — first touch, VARIANT A — ⛔ RETIRED 2026-08-27. DO NOT SEND. Kept for the diff only.",linkedin,,,,"Vina — Stillman '29, Math Finance, 3.9. Saw you on the Feb 11 colloquium agenda for the Women in Wealth panel. I'm aimed at markets, not wealth, but you're the closest Seton-Hall-to-BlackRock path I can find. Open to 15 min the week of Aug 17 to ask three questions about how you got that seat?",294,300,2026-08-27,,retired - do not send,3,areas/network/contacts/vina-reddy.md,0
+vina-reddy:1,Vina (Tailor) Reddy,BlackRock,s-and-t,high,"Draft — first touch — ✅ THE SEND (was ""Variant B""; promoted to primary 2026-08-27)",linkedin,,,,"Vina — Stillman '29, Math Finance, 3.9. Saw you on the Feb 11 colloquium agenda for the Women in Wealth panel. I'm aimed at markets, not wealth, but you're the closest Seton-Hall-to-BlackRock path I can find. Open to 15 min in the next two weeks to ask three questions about how you got that seat?",297,300,2026-08-27,YES,,3,areas/network/contacts/vina-reddy.md,1
+vina-reddy:2,Vina (Tailor) Reddy,BlackRock,s-and-t,high,"Draft — REWRITE, 2026-08-30 (HOOK DECAY; supersedes ""THE SEND"")",linkedin,,,,"Vina — Stillman '29, Math Finance, second year. You're on the SHU Alumni Board and you're the closest Seton-Hall-to-BlackRock path I can find. I'm aimed at markets, not wealth, so I'll say that up front. 15 min in the next two weeks to ask three questions about how you got that seat?",284,,2026-08-30,YES,,2,areas/network/contacts/vina-reddy.md,2
+will-aarons:0,Will Aarons,Federal Reserve Bank of New York,s-and-t,high,"Draft — first touch (LinkedIn connection note, send 2026-09-29)",linkedin,,,,"Will — cold note, no mutual. Seton Hall '29, Math Finance, aiming at S&T. Your July 9 tariff piece had ~80% of goods and retail firms passing some cost through, NJ/NY/CT hotter than national. I run an ops consultancy for NJ small businesses. Did pass-through track firm size?",275,300,2026-09-29,YES,,4,areas/network/contacts/will-aarons.md,0
+will-gildea:0,William Joseph Gildea IV,"CJS Securities, Inc. — 50 Main Street, Suite 325, White Plains, NY 10606",s-and-t,high,"Draft — first touch (LinkedIn connection note, send 2026-08-12)",linkedin,,,,"Will — cold note, no mutual. Stillman '29, Math Finance, aiming at markets. You went Bucknell econ straight into CJS research in Sept 2023, no detour — that's the path I'm on. One question: what did you do sophomore year that turned out to matter?",247,300,2026-08-12,YES,,3,areas/network/contacts/will-gildea.md,0
+xiaoqing-eleanor-xu:0,Xiaoqing Eleanor Xu,"Seton Hall University — Stillman School of Business, Department of Finance",faculty,high,"Draft — first touch (email, send 2026-08-31)",email,,,Math Finance '29 — elective sequence for a markets track,"Professor Xu —
+
+Kenneth Lionel, B.S. Mathematical Finance, class of '29, 3.9. Starting my second year, aiming at a markets seat — sales and trading, or trading at an asset manager.
+
+One question, and it's about sequencing rather than advice in general.
+
+The concentration has me picking at least two from BFIN 4230 Portfolio Analysis, 4234 Futures/Options and Other Derivatives, 4250 Fixed Income Analysis, 4255 Financial Modeling and 4262 Corporate Risk Management. Markets recruiting runs early, so I need the right two now rather than eventually.
+
+Which two, and in what order, for that target? If the honest answer is ""take three,"" I'll take three.
+
+I'm asking you specifically because your profile has you on CNBC on SLABS. Securitised fixed income is where the math in this degree actually cashes out into a desk, and it's the part of that elective list I can't rank on my own.
+
+I'll bring the longer version to office hours once the semester is running. Sending it in week one because picking wrong costs me a year.
+
+Kenneth Lionel
+B.S. Mathematical Finance '29",1068,,2026-08-31,YES,,3,areas/network/contacts/xiaoqing-eleanor-xu.md,0
+yelena-shulyatyeva:0,Yelena Shulyatyeva,"The Conference Board (New York, NY)",s-and-t,medium,"Draft — first touch (LinkedIn connection note, send 2026-10-22)",linkedin,,,,"Yelena — cold note. Stillman '29, Math Finance, heading for markets. Your July 2 brief had a 57k print with three sectors still carrying the gains, and layoffs concentrated in tech, finance and federal government. One question: late-cycle, or one sector's problem?",264,300,2026-10-22,YES,,4,areas/network/contacts/yelena-shulyatyeva.md,0

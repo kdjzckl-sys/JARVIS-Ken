@@ -42,11 +42,13 @@ import {
   slugFromFilename,
   parseAlumniPipeline,
   parseAlumniUnverified,
+  alumniNameKey,
   researchRefusal,
 } from "../../jarvis-ui/apps/web/lib/network-parse.mjs";
 import {
   parseRole,
   parseApplyQueue,
+  employerKeys,
   PACKET_BAR,
 } from "../../jarvis-ui/apps/web/lib/career-parse.mjs";
 import { extractContactPoints, summarizePoints } from "./contactPoints.mjs";
@@ -112,6 +114,7 @@ export async function loadContacts(repo, today) {
 }
 
 export const PEOPLE_HEADERS = [
+  "key",
   "name", "firm", "role", "lane", "priority", "status",
   "email", "email_confidence", "linkedin", "x", "phone",
   "channels", "reachable", "why_them",
@@ -132,6 +135,7 @@ export function peopleRows(loaded) {
       .filter((d) => !d.retired && researchRefusal(d))
       .map((d) => researchRefusal(d).headline);
     return [
+      c.slug,
       c.name, c.firm, c.role, c.lane, c.priority, c.status,
       s.email, s.emailConfidence, s.linkedin, s.x, s.phone,
       s.channels, s.reachable ? "yes" : NO_ADDRESS,
@@ -151,6 +155,7 @@ export function peopleRows(loaded) {
 /* ---------------------------------------------------------------- messages */
 
 export const MESSAGE_HEADERS = [
+  "key",
   "person", "firm", "lane", "priority", "draft", "channel",
   "send_to", "send_to_confidence",
   "subject", "message", "chars", "limit",
@@ -185,6 +190,7 @@ export function messageRows(loaded) {
         : "";
       const conf = d.channel === "email" ? s.emailConfidence : sendTo ? "found" : "";
       rows.push([
+        `${c.slug}:${d.index}`,
         c.name, c.firm, c.lane, c.priority, d.label, d.channel,
         sendTo, conf,
         d.subject, d.body, d.chars, d.limit ?? "",
@@ -212,6 +218,7 @@ export async function loadRoles(repo, today) {
 }
 
 export const APPLICATION_HEADERS = [
+  "key",
   "employer", "role", "lane", "term", "status", "eligible",
   "opens", "closes", "days_left", "date_confidence",
   "score", "packet", "applied", "apply_url",
@@ -222,6 +229,7 @@ export const APPLICATION_HEADERS = [
 
 export function applicationRows(roles) {
   return roles.map((r) => [
+    r.slug,
     r.employer, r.role, r.lane, r.term, r.status, r.eligible,
     r.opens, r.rolling ? "rolling" : r.closes,
     r.daysToClose ?? "", r.dateConfidence,
@@ -240,6 +248,7 @@ export function applicationRows(roles) {
 /* -------------------------------------------------------------- the queue */
 
 export const QUEUE_HEADERS = [
+  "key",
   "n", "employer", "role", "closes", "days_left", "score",
   "status", "packet", "applied", "apply_url", "blocker", "file",
 ];
@@ -256,20 +265,35 @@ export function actionQueue(roles, markdownQueue) {
     .sort((a, b) => a.closesDate.localeCompare(b.closesDate));
 
   const rows = eligible.map((r, i) => [
+    r.slug,
     i + 1, r.employer, r.role, r.closes, r.daysToClose ?? "", r.score ?? "",
     r.status, r.packet, r.applied, r.applyUrl,
     r.packet === "none" ? "no packet written" : r.applyUrl ? "" : "no apply_url",
     `areas/career/roles/${r.slug}.md`,
   ]);
 
-  const norm = (s) => String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
-  const mdEmployers = new Set((markdownQueue?.items || []).map((i) => norm(i.employer)));
-  const queryEmployers = new Set(eligible.map((r) => norm(r.employer)));
+  /**
+   * Match employers the way the rest of the career layer does.
+   *
+   * Exact string equality is wrong here: the role file says "Deutsche Bank AG
+   * (Deutsche Bank Americas)" and the queue page says "Deutsche Bank", and an
+   * exact comparison reports that as BOTH a missing role and a phantom queue
+   * item — two false alarms for one correctly-tracked application. A warning
+   * that cries wolf gets ignored, and this one has to be believed the day it is
+   * right. `employerKeys` already strips corporate suffixes for exactly this.
+   */
+  const keysOf = (e) => employerKeys(e);
+  const sameEmployer = (a, b) => {
+    const ka = keysOf(a);
+    const kb = keysOf(b);
+    return ka.some((x) => kb.some((y) => x === y || x.includes(y) || y.includes(x)));
+  };
+  const items = markdownQueue?.items || [];
   const onBoardOnly = eligible
-    .filter((r) => !mdEmployers.has(norm(r.employer)))
+    .filter((r) => !items.some((i) => sameEmployer(r.employer, i.employer)))
     .map((r) => `${r.employer} - ${r.role} (score ${r.score}, closes ${r.closes})`);
-  const queueOnly = (markdownQueue?.items || [])
-    .filter((i) => !queryEmployers.has(norm(i.employer)))
+  const queueOnly = items
+    .filter((i) => !eligible.some((r) => sameEmployer(r.employer, i.employer)))
     .map((i) => `${i.employer} - ${i.role}`);
 
   return { rows, onBoardOnly, queueOnly, agrees: !onBoardOnly.length && !queueOnly.length };
@@ -278,6 +302,7 @@ export function actionQueue(roles, markdownQueue) {
 /* --------------------------------------------------------------- alumni */
 
 export const ALUMNI_HEADERS = [
+  "key",
   "name", "firm", "seat", "shu_tie", "status", "last_touch", "next_touch", "verified", "source",
 ];
 
@@ -290,12 +315,14 @@ export async function loadAlumni(repo) {
 
 export function alumniRows(alumni) {
   const live = alumni.rows.map((a) => [
+    `alum:${alumniNameKey(a.name)}`,
     a.name, a.firm, a.seat, a.shuTie, a.status, a.lastTouch, a.nextTouch,
     a.verified ? "yes" : "no", a.source,
   ]);
   // Blocked rows are shown, not hidden — the CRM spec is explicit that the UI
   // must render emptiness and failure honestly rather than tidying them away.
   const blocked = alumni.unverified.map((u) => [
+    `unver:${alumniNameKey(u.name)}`,
     u.name, "", "", u.known, "UNVERIFIED - blocked", "", "",
     "no", `${u.source} - missing: ${u.missing}`,
   ]);

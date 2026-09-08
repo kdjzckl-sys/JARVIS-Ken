@@ -1,0 +1,184 @@
+#!/usr/bin/env python3
+"""
+queue_query.py - rebuild the apply-queue candidate list BY QUERY over the role files.
+
+Standing rule (areas/career/state.md, 2026-09-07): apply-queue.md must NEVER be assembled
+by hand from what a pass remembers writing. On 2026-09-07 three roles scoring 84-86 with
+deadlines inside 21 days were sourced, verified, scored, packeted -- and left off the queue
+entirely, because the queue was written before the sourcing finished.
+
+The query, exactly:
+    status == open  AND  closes is a real date  AND  score >= 70
+    sorted by closes ascending
+
+Class C. No model, no keys, no network. Run it AFTER sourcing, never before.
+
+  python bin/career/queue_query.py            # the queue candidates
+  python bin/career/queue_query.py --all      # every role, with the reason it was excluded
+  python bin/career/queue_query.py --check    # exit 1 if apply-queue.md disagrees with the board
+"""
+import sys, re, datetime, pathlib
+
+ROOT = pathlib.Path(__file__).resolve().parents[2]
+ROLES = ROOT / "areas" / "career" / "roles"
+QUEUE = ROOT / "areas" / "career" / "apply-queue.md"
+TODAY = datetime.date.today()
+DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+
+
+def parse_frontmatter(path):
+    """Minimal YAML frontmatter reader. Only top-level `key: value` scalars.
+
+    Deliberately does NOT use a YAML library: several role files carry unquoted colons and
+    embedded quotes inside score_note/class_years, and a strict parser throws on them. A
+    throw here would silently drop a role from the queue, which is the exact failure this
+    script exists to prevent. Unknown/!malformed lines are skipped, never fatal.
+    """
+    text = path.read_text(encoding="utf-8", errors="replace")
+    if not text.startswith("---"):
+        return {}
+    end = text.find("\n---", 3)
+    if end == -1:
+        return {}
+    fm, out, key = text[3:end], {}, None
+    for line in fm.splitlines():
+        if not line.strip() or line.lstrip().startswith("#"):
+            continue
+        if line.startswith((" ", "\t", "-")):           # list item / continuation
+            continue
+        m = re.match(r"^([A-Za-z_][A-Za-z0-9_]*):\s*(.*)$", line)
+        if not m:
+            continue
+        key, val = m.group(1), m.group(2).strip()
+        if len(val) >= 2 and val[0] == val[-1] and val[0] in "\"'":
+            val = val[1:-1]
+        out[key] = val
+    return out
+
+
+def load():
+    roles = []
+    for p in sorted(ROLES.glob("*.md")):
+        fm = parse_frontmatter(p)
+        if not fm:
+            continue
+        fm["_slug"] = p.stem
+        fm["_path"] = p
+        try:
+            fm["_score"] = int(str(fm.get("score", "")).strip() or -1)
+        except ValueError:
+            fm["_score"] = -1
+        c = str(fm.get("closes", "")).strip()
+        fm["_closes"] = datetime.date.fromisoformat(c) if DATE_RE.match(c) else None
+        roles.append(fm)
+    return roles
+
+
+def why_excluded(r):
+    if str(r.get("status", "")).strip() != "open":
+        return f"status={r.get('status', '?')}"
+    if r["_closes"] is None:
+        return f"closes={r.get('closes', '') or '(empty)'} (not a date)"
+    if r["_score"] < 70:
+        return f"score={r['_score']} (<70)"
+    if r["_closes"] < TODAY:
+        return f"closes={r['_closes']} (PAST)"
+    return None
+
+
+def qualifying(roles):
+    hits = [r for r in roles if why_excluded(r) is None]
+    hits.sort(key=lambda r: (r["_closes"], -r["_score"]))
+    return hits
+
+
+def fmt(hits):
+    lines = []
+    for i, r in enumerate(hits, 1):
+        d = (r["_closes"] - TODAY).days
+        flag = "  <-- PIN: <=14 DAYS" if d <= 14 else ""
+        cap = "" if i <= 5 else "   [ABOVE THE 5-ITEM CAP]"
+        lines.append(
+            f"{i:>2}. {r['_closes']}  {d:>4}d  score {r['_score']:>3}  "
+            f"packet={r.get('packet','?'):<7} {r['_slug']}{flag}{cap}"
+        )
+    return "\n".join(lines)
+
+
+def main():
+    roles = load()
+    hits = qualifying(roles)
+    args = set(sys.argv[1:])
+
+    if "--all" in args:
+        print(f"ALL ROLES ({len(roles)}) - today {TODAY}\n")
+        for r in sorted(roles, key=lambda x: x["_slug"]):
+            print(f"  {r['_slug']:<62} {why_excluded(r) or 'QUALIFIES'}")
+        print()
+
+    print(f"QUEUE QUERY: status=open AND dated closes AND score>=70, sorted by closes asc")
+    print(f"Roles scanned: {len(roles)}   Qualifying: {len(hits)}   Today: {TODAY}\n")
+    print(fmt(hits) or "  (none)")
+    if len(hits) > 5:
+        print(f"\n  {len(hits) - 5} qualifying role(s) exceed the 5-item cap. "
+              f"The pass MUST say which are deferred and why.")
+
+    if "--check" in args:
+        if not QUEUE.exists():
+            print("\nFAIL: apply-queue.md missing")
+            return 1
+        q = QUEUE.read_text(encoding="utf-8", errors="replace")
+
+        # The queue names its items in prose ("Deutsche Bank - Early Careers Info Session"),
+        # so neither the slug nor the role-file path is reliably present in it. Substring-
+        # matching slugs produced FOUR false FAILs on 2026-09-08 against a queue that was
+        # actually correct. A check that guesses is worse than no check, so the queue must
+        # DECLARE what it covers, in a fenced block:
+        #
+        #     ```queue-manifest
+        #     deutsche-bank-virtual-insight-series
+        #     anthropic-claude-builder-club
+        #     ```
+        m = re.search(r"```queue-manifest\s*\n(.*?)```", q, re.S)
+        if not m:
+            print("\nFAIL: apply-queue.md has no ```queue-manifest``` block.")
+            print("      Without it this check cannot tell a missing role from a differently")
+            print("      worded heading. Add the block, one role slug per line.")
+            return 1
+
+        declared = [l.strip() for l in m.group(1).splitlines()
+                    if l.strip() and not l.strip().startswith("#")]
+        expected = [r["_slug"] for r in hits[:5]]
+        known = {r["_slug"] for r in roles}
+
+        rc = 0
+        missing = [s for s in expected if s not in declared]
+        if missing:
+            print("\nFAIL: qualifying roles absent from the queue manifest:")
+            for x in missing:
+                print(f"  - {x}")
+            rc = 1
+        ghosts = [s for s in declared if s not in known]
+        if ghosts:
+            print("\nFAIL: queue manifest names slugs with no role file:")
+            for x in ghosts:
+                print(f"  - {x}")
+            rc = 1
+        stale = [s for s in declared if s in known and s not in expected]
+        if stale:
+            print("\nWARN: queue carries roles outside the top-5 query result:")
+            for x in stale:
+                r = next(r for r in roles if r["_slug"] == x)
+                print(f"  - {x}  ({why_excluded(r) or 'qualifies but ranks lower'})")
+        if declared[:5] != expected:
+            print("\nWARN: manifest order differs from close-date order.")
+            print(f"  query:    {expected}")
+            print(f"  manifest: {declared[:5]}")
+        if rc == 0:
+            print("\nPASS: queue manifest matches the top-5 query result.")
+        return rc
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

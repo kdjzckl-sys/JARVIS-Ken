@@ -1,0 +1,17 @@
+field,value
+generated_at,2026-09-08T12:46:33.346Z
+today_et,2026-09-08
+source_of_truth,"areas/network/contacts, areas/network/alumni, areas/career/roles - the markdown, not this sheet"
+people,173
+people_with_an_address,81
+messages_drafted,125
+messages_ready_to_send,65
+applications_tracked,89
+applications_open,37
+applications_submitted,0
+action_queue_length,9
+action_queue_agrees_with_markdown,NO - see warnings
+alumni_rows,66
+warning_1,"ACTION QUEUE DISAGREES WITH apply-queue.md - 3 role(s) pass the query (live, dated, score >= 70) and are MISSING from the written queue: Federal Reserve Bank of New York - 2027 Summer Intern — Sophomore (Sophomore Career Exploration Program, 12 open requisitions) (score 86, closes 2026-09-28); Point72 Asset Management, L.P. - 2026 Point72 Academy National Case Competition - US (score 84, closes 2026-10-01); Blackstone Inc. - 2026 Blackstone US Future Leaders Program (score 86, closes 2026-10-09)"
+warning_2,92 of 173 people have no usable address - sourced but not contactable.
+warning_3,last_touch is empty on ALL 173 contacts - warmth is uncomputable until the first send is logged.
