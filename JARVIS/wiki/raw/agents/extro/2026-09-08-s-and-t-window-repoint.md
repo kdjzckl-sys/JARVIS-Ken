@@ -3,7 +3,7 @@ agent: extro
 mode: campaign
 date: 2026-09-08
 network: s-and-t
-people_count: 5
+people_count: 7
 top_priority: Michael Gormally — draft has been sendable and re-verified five times; the only block is the send
 ---
 
@@ -158,6 +158,45 @@ Garofano, and one-door-per-house binds within a group. He is the designated seco
 attempt if the Garofano thread dies. Recording him now costs nothing and preserves the
 option without re-doing the retrieval.
 
+### 6. `matthew-raskin.md` — **US Head of Rates Research, Deutsche Bank**
+
+**This one breaks the lane's junior-first preference on purpose, and the file says so.**
+Deutsche Bank publishes **no named junior person on any first-party surface** — I had
+its careers tree, its student site (the "Unofficial Guide to Banking", written *"with
+the help of Deutsche Bank graduates"*) and its 231KB events feed retrieved and scanned:
+**zero named analysts, associates or campus recruiters.** DB names its recruiters only
+collectively, as *"our Early Careers Recruitment Team."*
+
+So the choice was a verified senior door or no door at a firm that is **actively
+recruiting Kenneth's exact class right now**. Rates research sits inside FIC, the same
+division as the Summer 2028 S&T program. The hook is his own podcast — the 2026-08-31
+*Macro MATTers* episode, *"A conversation with Loretta Mester on the Fed's inflation
+frameworks"* — and the ask is one rates question answerable in a sentence. The file
+carries a hard instruction **not to mention the FIC program in the note**: that would
+convert an intellectual question into a routed job application a research head cannot
+help with. Staged 2026-10-23.
+
+### 7. `jordan-rosenhouse.md` — Associate, Securitized Products / **Junior PM, CLO Tranche Investing, PGIM Fixed Income**
+
+**The most junior named person at PGIM, on the exact internal path Kenneth would take,
+from a New Jersey school.** His own bio: he *"supported Portfolio Managers on the
+Emerging Markets team before transitioning to the Securitized Products team in PGIM's
+Portfolio Analysis Group"*, joined in 2018, Rutgers BS Finance. **PAG is the program a
+Seton Hall student actually applies into**, and he is proof of where it leads.
+
+**Entered BLOCKED behind `michael-gormally.md`, with the draft written and ready.**
+PGIM is treated as **one house** in this CRM — a precedent set by an earlier pass, which
+blocked `rory-cummings.md` behind Gormally on the same reasoning. I followed it rather
+than quietly loosening it, even though I opened a second *NY Fed* door this same pass on
+a group-level distinction. **If the PGIM rule is ever relaxed, this file should be the
+second door, not Cummings** — an Associate on the PAG path beats a Managing Director.
+
+> **The block has a failure mode worth naming out loud.** It clears "when the Gormally
+> thread resolves," and that thread has never been sent. **If Gormally never sends, PGIM
+> stays permanently at one unfired draft and this contact never happens.** That is an
+> argument for sending Gormally, not for overriding the rule — and it is the second
+> reason he is ranked #1.
+
 **Deliberately NOT entered:** eight further NY Fed Research and Statistics analysts who
 all cleared the gate (Parthasarathy, Sinha, Elbarmi, Michael Pham, Engbretson, Guerin,
 Narayanan, Thu Pham). `will-aarons.md` already holds that door and blocks five others
@@ -232,15 +271,132 @@ none entered.
 loosened rule you explicitly approve, or the campus-recruiting lane stays empty. I am
 not going to quietly downgrade the gate to fill it.
 
+### The Big Four have no junior surface either — this is not a search failure
+
+PwC, Deloitte, EY and KPMG were all retrieved. **Across all four, zero named analysts,
+associates or campus recruiters below leadership.**
+
+- **PwC** publishes its Corporate Finance leadership — twelve names, Trip Wolfe
+  (President) down to Price Sullivan (Vice President), all verbatim. **Every "Email"
+  link is a contact form, not a mailto**; both the leadership page and Wolfe's own page
+  were grepped for `mailto:` and `tel:` with **0 hits**. Do not construct a
+  `firstname.lastname@pwc.com` address.
+- **One named campus contact exists in the entire sweep: Julie Peters, "University
+  Relations leader, PwC US."** Recorded, not entered — her own contact page returns
+  **404**, so she has a name and title and no retrievable profile, and PwC has no role
+  file on the career board.
+- **Deloitte** renders its "Meet the DCF team" roster client-side; the served HTML
+  contains the heading and **zero person names**. The only names on its student surface
+  are first-name-only testimonials.
+- **KPMG** publishes program names and no people; the sub-pages that would carry
+  eligibility all 404.
+- **EY** serves JavaScript shells with no named person and no program dates.
+
+### Deutsche Bank: the most actionable thing found this pass, and it isn't a contact
+
+**DB publishes a live, unauthenticated early-careers events feed** —
+`https://project-ouroboros-p-pub.s3.amazonaws.com/db/feeds/events.xml`, 231KB, no key,
+refreshed by DB, carrying every global early-careers event with datetimes, locations,
+signup links and full verbatim class-year language. **This belongs on hunter's board as
+a weekly poll.** It is the highest-signal recruiting surface in this sweep.
+
+Three things out of it that change what Kenneth should do:
+
+1. **DB corroborates the Summer 2028 sophomore cycle in its own words**, independent of
+   Evercore: *"Sophomores (graduating between December 2028 and July 2029) interested in
+   our 2028 FIC Sales, Trading and Structuring summer internship program are welcome to
+   submit their resumes for consideration."* Class of 2029 is squarely inside that.
+2. ⚠ **Seton Hall is not on DB's campus map.** Its fall 2026 sophomore footprint is
+   Penn, Villanova, Cornell, Wisconsin-Madison and Michigan Ross — and DB's own events
+   page states *"events connected to a specific university are for students at that
+   university only."* **The campus door is closed to him.**
+3. **The virtual doors are ungated and are therefore the entire play.** Four **Early
+   Careers Recruitment Info Sessions**, all 16:00 virtual: **2026-09-08 (today),
+   2026-10-08, 2026-11-10, 2026-12-10.** The October session's registration deadline is
+   **11:59pm EST, 2026-10-07.** Plus a Virtual Insight Series (Corporate Cash
+   Management, 2026-09-22, registration closes 2026-09-18 8PM EST).
+
+That is hunter's lane to action, not mine. I am surfacing it because it is time-boxed
+and because it is the only DB route Kenneth actually has.
+
+### ⭐ The single most valuable thing found this pass is not a contact — it's a PGIM program
+
+**PGIM 2027 Public and Private Credit Sophomore Externship Program** — Newark, NJ,
+**January 5–7, 2027.** Verbatim from PGIM's own job posting:
+
+> *"Candidates must be enrolled in an accredited bachelor's degree program **graduating
+> between December 2028 and May 2029**"* · *"All majors welcome!"* · *"**Minimum GPA of
+> 3.0 required**"* · *"Travel and lodging will be provided for selected participants"*
+
+And the part that matters most — selected participants complete **"first-round
+interviews for the 2028 Summer Internship Program."**
+
+`https://jobs.pgim.com/us-en/jobs-details/R-124932/pgim-2027-public-and-private-credit-sophomore-externship-program`
+
+**Kenneth is dead-centre eligible**: class of 2029, 3.9 GPA against a 3.0 floor, Math
+Finance, already in New Jersey, and Newark is PGIM Fixed Income's home floor. This
+program's entire function is to hand out first-round interviews for the 2028 internship
+before the general pool opens.
+
+**This is hunter's item, not mine, and I am not going to track it** — but it outranks
+every cold message in this brief, and if only one thing from this pass gets acted on, it
+should be this. Related PGIM process facts, verbatim: *"you are only able to apply to 3
+positions per recruiting season"* and *"we reserve the right to close applications early
+due to volume."* The published campus inbox is `campusrecruiting@prudential.com`, but the
+page scopes it to *"technical difficulties with your application"* — **it is a support
+desk, not a recruiter relationship. Do not burn it as a networking channel.**
+
+### A reproducible sourcing trap: PGIM's meta tags are stale
+
+PGIM bio pages are AEM-rendered with a huge nav, so ordinary fetch tools truncate before
+the body — and **the `<meta name="description">` tag can carry an outdated title.**
+Confirmed on this sweep: **Shaun Daley's** meta says *"Senior Investment Associate"*
+while his live bio body says **"Vice President."**
+
+Any pass that trusted a search snippet would have written down the wrong seat. **Every
+PGIM title must be quoted from the `cmp-bio-description` body**, parsed from raw HTML.
+This is recorded on `jordan-rosenhouse.md` so it governs future PGIM retrievals.
+
+### Evercore ISI does not exist as a public surface
+
+Worth stating because it kills a line of inquiry: **`evercoreisi.com` resolves in DNS
+but serves nothing** — the HTTPS connection fails. There is no public Evercore ISI
+analyst roster; the research product is behind a client wall. Any "Evercore ISI analyst
+list" elsewhere is third-party scraping, not first-party.
+
+Of 523 Evercore team pages retrieved, exactly **two** are research seats (Marc Harris,
+Director of Research; Mike Martinez, COO of Equities) and both are Senior Managing
+Director / C-suite level. The title distribution across all 496 named bios: **209
+Managing Director, 194 Senior Managing Director, 17 Partner/PM, 16 Senior Advisor, and
+zero Vice Presidents, zero Associates, zero Analysts.** And **zero Seton Hall mentions
+across all 523 bios** — there is no alumni angle at Evercore at all.
+
+### One caveat on the Evercore dates
+
+The independent sweep **could not confirm the 2026-09-08 / 2026-11-15 window on any
+public Evercore page** — `evercore.com/careers/campus-recruiting/` and `/careers/campus/`
+both 404, and the Students & Graduates page carries no dates at all. The career board's
+source is Evercore's **candidate portal** (`evercore.tal.net`), which is first-party and
+is where the quote came from. So the dates are not contradicted — but they exist on the
+ATS only, and the public site would never tell you. **Re-verify from the portal before
+anyone plans around them.**
+
 ### Session limit reached
 
 The session exhausted its **200-call WebSearch budget**. PGIM, Deutsche Bank, PwC and
-the Big Four were still being swept when it ran out, so their coverage in this pass is
-incomplete — not empty because nothing exists, but incomplete because I ran out of
-searches. PGIM in particular has a working first-party bio-URL pattern
-(`pgim.com/us/en/individual/about-us/biographies/investments/<name>`, proven by
-`michael-gormally.md`) but no enumerable index, so names must come from search. **That
-is the first thing to resume next session.**
+the Big Four were all reached before it ran out and are covered above. What was cut
+short is the lane most likely to hold the next ten names:
+
+1. **The SEC/FINRA Form ADV Part 2B brochure-supplement sweep.** Those filings print
+   `"Seton Hall University, B.S."` in adviser education lines as a matter of course.
+   `adviserinfo.sec.gov` was never reached. **This is where the next batch of verified
+   Seton Hall alumni lives.**
+2. **University career-centre event pages (.edu-hosted)** — the one surface that prints
+   *"hosted by [Name], Campus Recruiter, [Bank]"* and is actually fetchable. Target Seton
+   Hall / Stillman, Villanova, Fordham, Rutgers and Baruch calendars for Fall 2026. This
+   is the only realistic route to the campus-recruiting contacts LinkedIn blocks.
+
+Resume there, with search budget, next session.
 
 ---
 
@@ -261,6 +417,12 @@ short of names. Here is the order.
 | 8 | **Andres Falcon-Gimenez** — Associate Analyst, Credit Research, Belle Haven | Overdue since 09-04. Junior band, `Hook expiry: NONE`, channel solved. His published path is **intern → trading ops → credit research in three years** — a route Kenneth can copy exactly. |
 | 9 | **Michael Chizmar** — VP Convertible Strategies, Palisade Capital | Overdue since 09-03, already rolled once from 08-18. Hook is his own career arc (CooperNeff convert arb → running the book), which is biographical and cannot decay. NJ shop. |
 | 10 | **Alison Kruse** — Director, BofA Sustainable Banking · **SHU '15, Alumni Board** | Staged 09-14. Seton Hall summa cum laude, Buccino, Alumni Board — the warmest non-overdue touch in the lane, at a real markets house. |
+
+**Just outside — `matthew-raskin.md` (Deutsche Bank, 10-23) and `jordan-rosenhouse.md`
+(PGIM, held).** Raskin is the only DB door that exists but he is senior, so he is a
+deliberate compromise rather than a priority; Rosenhouse is arguably a better human
+target than half this list and is gated behind Gormally, which is the third argument for
+sending #1.
 
 **Honourable mention — Kimberly Unger, CEO of STANY** (overdue 08-24, `Hook expiry:
 2026-12-01`). Not a firm door, so she is off the ten, but her ask is a **student
