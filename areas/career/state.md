@@ -5,7 +5,7 @@ last_pass: 2026-09-08
 last_verified: 2026-09-08
 next_pass: 2026-09-09
 board_status: live
-roles_total: 93
+roles_total: 96
 queue_live: 5
 queue_method: bin/career/queue_query.py (query, not hand-assembled) — --check PASS 2026-09-08
 ---
@@ -145,13 +145,83 @@ lost**, because PGIM has no deadline and Goldman closes 2026-10-04.
 > withheld pending that call** — writing it would silently argue for spending a key on the least
 > on-compass of the five.
 
-## PwC / Big Four / MBB and the Federal Reserve system — sweeps still in flight at write-up
+## Federal Reserve — swept, and the headline is a NEGATIVE worth more than most positives
 
-Both were dispatched first-party-only and had not returned when this pass wrote its files. **Their
-findings land in the next pass rather than being guessed at here.** The NY Fed Sophomore Career
-Exploration item on the board (**86, closes 2026-09-28**) was last verified 09-07 — *"The application
-deadline is September 28th, 2026 (11:59 PM EST)"* — and is unchanged on the board pending that
-re-verification.
+> ### ⛔ THERE IS NO SOPHOMORE MARKETS GROUP INTERNSHIP ANYWHERE IN THE FEDERAL RESERVE SYSTEM.
+>
+> The Fed's shared Workday tenant was searched on `Markets Group`, `trading`, `desk` and
+> `sophomore`. The Open Market Trading Desk internships exist in three flavours and **all three are
+> closed to him** — the NY req (R-0000033032, closes 2026-10-05) reads ***"Winter 2027 – Spring
+> 2028"***. **He is blocked by exactly one year.**
+>
+> **That requisition is the best-matched posting to his stated target this board has ever found** —
+> it names Capital Markets, Money Markets, Treasury Markets and FX. It is boarded at
+> `roles/ny-fed-markets-group-junior-intern-2028.md` with **career vector 20/20, the first role to
+> reach the ceiling**, and eligibility a hard zero. **His application is Fall 2027.**
+
+**NY Fed Sophomore Career Exploration re-verified — nothing moved.** Deadline corroborated on three
+independent first-party surfaces: the landing page (*"The deadline to apply is Monday, September
+28"*), the requisition body (*"September 28th, 2026 (11:59 PM EST)"*) and Workday's structured
+`endDate: 2026-09-29`. **Sept 28 2026 is in fact a Monday.** 20 days. Score 86 unchanged.
+
+**Two new facts on it that change desk selection.** Eight of the twelve requisitions carry a
+**confidential supervisory information / FOMC clause** and four do not — he clears it either way,
+but *the clause marks which desks touch FOMC and supervisory material.* And **Research Group
+(`R-0000033024`) names "capital markets" and asks for R/Stata/Matlab/Python** — for the compass it
+beats the Executive Office PSA desk this file previously singled out on edge fit. **Hunter's read is
+now Research Group first, Executive Office PSA second**, and it is a real trade: PSA is where he is
+most likely to be *selected*, Research is where the seat *compounds* — it is the standard feeder
+into the Markets Group Junior seat above.
+
+**🪤 A scraper trap recorded:** the NY Fed landing page's HTML still carries a **commented-out
+legacy date, `February 17th, 2023 (11:59 am EST)`**, invisible to a human and inside `<!-- -->`.
+**A naive text extractor reads it as a deadline.** The `*` after the real deadline has no footnote
+anywhere in the posting — an orphaned asterisk, not a hidden condition.
+
+**Two net-new Reserve Bank items, both boarded at 69 — below the packet bar, for different reasons.**
+
+| Role | Score | Status | Why below the bar |
+|---|---|---|---|
+| **SF Fed · 2027 Summer Internship** | 69 | `watch` | *"expected graduation date between **December 2027 – June 2029**"* — contains him, eligibility 35/35. Opens **2026-09-14**, closes **2026-10-15**. **Logistics 3/10 and that is the entire gap: San Francisco or LA, 40 hrs/wk for 10.5 weeks, no housing stated.** One decision from Kenneth flips it to 75 and a packet. |
+| **Richmond Fed · Summer Business + Technical 2027** | 69 | `open`, rolling | **No class-year gate stated on either requisition**, and Richmond's own site names sophomores. But career vector 10/20 — no trading desk, onsite Richmond VA, $23.50/hr. **Unlike SF Fed the gap is not only geography, so this is an accurate 69, not a near-miss.** Useful only as a no-deadline fallback. |
+
+> **⚠ AND RICHMOND'S OWN WEBSITE CONTRADICTS RICHMOND'S OWN ATS.** The requisitions went live
+> 2026-08-27/28; `richmondfed.org` still says *"Applications Opening Soon!"* and *"will open in the
+> Fall."* **Anyone tracking Richmond off its website is twelve days behind its hiring system.**
+>
+> **This is today's Goldman lesson arriving from the opposite direction.** There the marketing domain
+> **blocked** and the ATS rendered; here the marketing domain **renders and is stale** while the ATS
+> is current. **In both cases the ATS is the truth and the careers page is a brochure.**
+
+**Board of Governors: Summer 2027 internships are NOT yet posted** — its Taleo instance shows **0 open
+Intern and 0 open Research Assistant requisitions** out of 25 (filter proven working). Its own text:
+*"The majority of our internship opportunities will be posted each **September**."* **No class-year
+restriction is stated** and its RA FAQ confirms sophomores are in scope. **Two things to price
+before he applies there:** the RA return-offer path is for *"eligible rising juniors"* — he is a
+rising junior in Summer **2028**, not 2027 — and, verbatim, *"All Board employees, their spouses,
+and their minor children cannot own or control certain prohibited assets… stock or bonds issued by
+banks and their affiliates, as well as financial service sector funds."* **For someone targeting
+markets and running two companies, that is a real constraint, not a footnote.**
+
+**Rest of the system: a September-to-December rolling front, not a deadline.** Cleveland (posts
+Sept–Nov), Atlanta (early fall, $18.75/hr, US citizen or green card), St. Louis (September), Dallas
+(fall, **3.0 GPA minimum** — he clears), Chicago (Oct–Jan), **Boston (mid-December — its silence now
+is not a miss)**. **Philadelphia is the closest to NJ/NY and publishes no timing at all**; its only
+live posting is a Facilities co-op gated to *"juniors and seniors"*. Minneapolis publishes nothing;
+Kansas City blocks retrieval and still references a **2025** programme.
+
+**Class-year-blocked across the system, recorded so they are never re-sourced:** all seven other NY
+Fed Junior/Graduate reqs (*"Winter 2027 – Spring 2028"*, all closing 2026-10-05) · Kansas City
+Analyst + four SRM internships (*"graduation date between May 2027 - May 2028"*) · **every Research
+Assistant programme system-wide** — these are two-year post-bachelor's jobs, not internships, and
+**his cycle for them is autumn 2028.** Worth knowing two years early: **Boston's RA requires two
+recommendation letters, one from an economics professor, plus a 3–5 page writing sample.** That is a
+relationship to start building now, and it belongs to extro.
+
+## PwC / Big Four / MBB — sweep still in flight at write-up
+
+Dispatched first-party-only and had not returned when this pass wrote its files. **Not guessed at
+here; it lands next pass.**
 
 ---
 
@@ -273,7 +343,7 @@ closed truthfully.
 
 # 📊 BOARD
 
-**93 role files · 12 dated qualifiers · 7 rolling qualifiers · queue 5/5 · `--check` PASS**
+**96 role files · 12 dated qualifiers · 7 rolling qualifiers · queue 5/5 · `--check` PASS**
 
 | Status | Count |
 |---|---|

@@ -3,8 +3,8 @@ agent: hunter
 date: 2026-09-08
 mode: scan
 area: career
-roles_total: 93
-roles_new: 6
+roles_total: 96
+roles_new: 9
 queue_live: 5
 queue_method: "bin/career/queue_query.py — query over role files; --check PASS"
 packets_written: 1
@@ -79,9 +79,40 @@ directly.
 **⛔ The binding constraint is a three-application cap**, not eligibility: *"Apply to up to three
 roles."* **Five eligible doors, three keys.** The allocation is chosen explicitly in the file.
 
-**Federal Reserve and PwC/Big Four/MBB — both sweeps were still in flight when this brief was
-written.** They are not guessed at here. The NY Fed item on the board (86, closes 2026-09-28) stands
-on its 09-07 verification pending their return.
+**Federal Reserve — swept, and its headline is a negative.** **There is no sophomore Markets Group
+internship anywhere in the Federal Reserve System.** The Open Market Trading Desk internships exist
+in three flavours and all three read *"Winter 2027 – Spring 2028"* — **you are blocked by exactly
+one year**, and the NY requisition (closes 2026-10-05) is the best-matched posting to your stated
+target this board has ever found. It names Capital Markets, Money Markets, Treasury Markets and FX.
+**Boarded with career vector 20/20 — the first role ever to hit the ceiling — and eligibility a hard
+zero. Your application is Fall 2027.**
+
+**NY Fed re-verified: nothing moved.** Deadline corroborated three ways — landing page (*"the
+deadline to apply is Monday, September 28"*), requisition body (*"September 28th, 2026 (11:59 PM
+EST)"*) and Workday's `endDate`. **20 days.** Two new facts change desk selection: eight of the
+twelve reqs carry an **FOMC/confidential-supervisory-information clause** and four don't, and
+**Research Group names "capital markets" and asks for R/Stata/Matlab/Python.** Hunter's read is now
+**Research Group first**, Executive Office PSA second — PSA is where you're most likely to be
+selected, Research is the standard feeder into that Markets Group seat.
+
+**Two net-new Reserve Bank items, both 69, both below the packet bar for different reasons.**
+**SF Fed** (*"December 2027 – June 2029"* — contains you; opens 09-14, closes 10-15) is capped
+**purely on geography**: San Francisco or LA, 40 hrs/week, no housing stated. **One sentence from
+you flips it to 75 and a packet.** **Richmond Fed** is live now with no deadline and no class-year
+gate, but career vector 10/20 — no trading desk — so its 69 is accurate rather than a near-miss.
+
+**And Richmond's own website contradicts Richmond's own ATS:** the reqs went live 08-27; the careers
+page still says *"Applications Opening Soon!"* **That is today's Goldman lesson from the opposite
+direction — there the marketing domain blocked and the ATS rendered; here the marketing page renders
+and is stale. In both cases the ATS is the truth and the careers page is a brochure.**
+
+**Board of Governors: not yet posted** (0 open intern and 0 open RA reqs of 25; posts "each
+September"). **Price two things before applying there** — the RA return-offer path is for *"rising
+juniors"* and you are one in Summer **2028**, and Board employees *"cannot own or control… stock or
+bonds issued by banks… as well as financial service sector funds."* For a markets target running two
+companies that is a real constraint.
+
+**PwC / Big Four / MBB — still in flight at write-up. Not guessed at here; it lands next pass.**
 
 ### Priority 3 — the broad sweep's honest headline
 
