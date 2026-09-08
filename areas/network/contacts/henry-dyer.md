@@ -70,7 +70,7 @@ relationship, and the cadence ceiling stops applying the moment he replies.
 
 ## Draft — first touch (LinkedIn connection note, send 2026-09-22)
 
-**Channel:** LinkedIn connection request with note. **297 characters** (limit 300),
+**Channel:** LinkedIn connection request with note. **286 characters** (limit 300),
 machine-counted against the literal string 2026-09-08 (`len()`, not asserted).
 
 **Hook expiry: NONE — durable.** A published, dated paper. It does not decay.

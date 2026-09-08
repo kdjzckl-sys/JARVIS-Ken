@@ -355,3 +355,34 @@ S&T recruiters he is optimising for.
 open since 08-30). The LinkedIn copy says "a small number of Seton Hall seats" rather than guess.
 New, minor: the Real Estate Club's own general body meeting is advertised for **September 14** —
 same day, same student pool, on campus. Time unknown; check before the Thursday DM push.
+
+## 2026-09-08 — LinkedIn page assets built. Logo + cover, from the brand system.
+
+Six files in `assets/`, mirrored to `Downloads/`: `unity-linkedin-logo-{ink,paper}-300.png`
+(+ SVG sources) and `unity-linkedin-cover-{1128x191,2256x382}.png` (+ `linkedin-cover-1128x191.html`).
+
+**Logo is the wordmark cut, not the lockup, and that is a brand rule not a preference.** LinkedIn
+renders a company logo at ~48px in-feed; BRAND.md sets the full lockup's floor at 180px because
+the Kaushan script sets it. Built fresh from `lockup-current.json` at scale 1.2449 with the
+brand's own clear-space rule (x-height 34.35u = 42.8px of 300, 14.3%) rather than upscaling
+`avatar-04-current-paper.svg`, whose padding is 12.5%. **Recommend the ink cut** — the paper cut
+is `#FAF7F0` on a white feed, so the tile edge vanishes and the mark reads as floating text.
+
+**Cover carries the tagline, not the mark** — the logo tile overlaps the cover's bottom-left on
+desktop, so the left 232px is deliberately empty and repeating the wordmark there would bury it.
+`ACCESS · CONVERSATION · OPPORTUNITY` in Anton with gold interpuncts, gold rule, `THE JOURNEY ·
+NEW YORK CITY` beneath. Fonts inlined as base64 woff2 from `unity-trendsetters-brand/fonts/`, so
+the render has no network dependency.
+
+**First cut had a collision** — "OPPORTUNITY" ran into a right-hand "Seton Hall University /
+Chapter One" block. Cut the block rather than shrink the tagline around it; the cover carries one
+idea now. Caught by looking at the render, which is the only way this class of bug is caught.
+
+**Render gotcha, cost ~15 minutes.** Two failure modes before the working recipe: plain
+`--headless` hangs on the default profile lock while Kenneth's Chrome is open, and
+`--headless=new` with a backslash `file:///C:\...` URL **exits 0 and writes nothing**. The
+working recipe is already in the repo — `unity-trendsetters-brand/render-04.sh` uses
+`cygpath -m` for the file URL and `cygpath -w` for `--screenshot`. Use it; do not re-derive it.
+Each shot cold-starts Chrome (~2 min) and leaves orphans that will exhaust memory across a
+batch — one render run was killed by the OS for it. Kill only processes whose command line
+contains `--headless`; a blanket `chrome.exe` kill takes Kenneth's browser down with it.
