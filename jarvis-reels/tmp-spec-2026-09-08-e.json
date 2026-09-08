@@ -1,0 +1,15 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "The truck got fixed roadside. Billing never heard.",
+  "stat": {
+    "value": "Fixed ≠ Invoiced",
+    "label": "Roadside repair ticket and client invoice matched per call",
+    "imagePrompt": "dark cinematic highway shoulder at night, diesel truck with hazard lights, mobile repair van, moody light, no faces, minimal"
+  },
+  "outro": "Comment the last roadside repair that closed without a matching invoice. I'll send the match rule, the repair-to-invoice trigger, and the agent that runs it. (//roadsidegap)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought they had a collections problem. They had a dispatch seam.\nThe repair ticket closes the moment the tech leaves the shoulder. Billing runs back at the shop, in a weekly batch — not when the truck rolls again.\n→ @auctussystemsandops (//roadsidegap)",
+  "hashtags": ["#fleetmaintenance", "#mobilemechanic", "#opsautomation", "#agenticAI", "#truckingops"]
+}

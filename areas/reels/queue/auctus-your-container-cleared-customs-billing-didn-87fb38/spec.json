@@ -1,0 +1,21 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "Your container cleared customs. Billing didn't.",
+  "stat": {
+    "value": "Cleared ≠ Invoiced",
+    "label": "Customs entry and client invoice matched per shipment",
+    "imagePrompt": "dark cinematic shipping port at night, container cranes silhouette, moody blue light, no faces, minimal"
+  },
+  "outro": "Comment the last customs entry that cleared before the invoice went out. I'll send the match rule, the entry-to-invoice trigger, and the agent that runs it. (//entrygap)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought they had a billing-lag problem. They had a clearance seam.\nThe entry clears with the broker the moment customs releases it. Invoicing runs back at the office, in a weekly batch — not when the container clears.\n→ @auctussystemsandops (//entrygap)",
+  "hashtags": [
+    "#freightforwarding",
+    "#customsbrokerage",
+    "#opsautomation",
+    "#agenticAI",
+    "#logistics"
+  ]
+}

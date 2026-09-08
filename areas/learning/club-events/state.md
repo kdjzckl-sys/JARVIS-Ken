@@ -309,3 +309,49 @@ and the feed post is the asset library (`ce-0001`); each eboard member gets thei
 application-then-acceptance funnel deleted on 09-06, and Instrument 1 in
 `journey-instruments.md` is still the dead application form. Neither was touched here.
 Dress code still unanswered by Gaiters.
+
+## 2026-09-08 — LinkedIn launch package. Peer teardown, brand route picked, page + first post + eboard.
+
+Kenneth asked for a LinkedIn page for Unity Trendsetters, modelled on the SHU Real Estate Club,
+plus brand routes, the first post (The Journey), and the club's positions. Package in
+`linkedin-launch-2026-09-08.md`.
+
+**The teardown's load-bearing finding.** `the-shu-real-estate-club` (305 followers, founded 2025)
+runs **5-15 @-mentions per post**. That is not a style choice, it is the entire distribution
+mechanic — a page with no followers has no organic reach, and every tagged alum is a possible
+reshare into a network the club does not have. Compared against
+`seton-hall-high-finance-club` (497 followers, founded 2024) which runs **zero hashtags** and
+near-zero emoji and outperforms on a page a year older. Conclusion: tag like Real Estate,
+ornament like High Finance. Hashtags are an Instagram habit that does nothing here.
+
+**LinkedIn is not a ticket channel and the package says so.** Students do not discover events on
+LinkedIn and this is T-4. LinkedIn's job this week is that something credible exists when a guest
+or Gaiters searches the club before Monday. **The post that pays is the Tue 09-15 recap** —
+students across the table from executives inside a members' club, every guest tagged. That is the
+reach event of the semester and it is gated on `ce-0015`, open since 08-30: assign the camera
+before Monday or the asset does not exist.
+
+**Brand route: A on the page, C in the copy, B in the recaps.** Tagline
+`Access | Conversation | Opportunity` — inherited from the national program's own funnel, so the
+chapter is not freelancing a positioning that contradicts its parent, and it matches the SHU
+pipe-triple convention (`Real Skills | Real Assets | Real Connections`) without copying it.
+Route C ("no panels, no audience") is the sharpest differentiator but is defined against peer
+clubs, so it lives in post copy as a format description, never as the tagline.
+
+**Two verified facts for the page fields.** `unitymanagement.co` returns 200; **`trend-setters.net`
+still does not resolve** — dead on 09-01, dead on 09-08, and it is the URL on the Trendsetters
+Foundation's own LinkedIn. Also: the logo on the page must be the **wordmark-alone cut**, not the
+lockup — LinkedIn renders it at ~48px in-feed and BRAND.md's floor for the full lockup is 180px
+because the Kaushan script sets it.
+
+**Eboard: 8 seats now, 4 in spring**, each with one owned deliverable, one metric, one failure
+mode. Guest Relations is named the binding constraint (no guests, no event) and is split from
+Membership (opposite funnels); Marketing is split from Media because on 09-14 the caption and the
+camera happen simultaneously. Pushed back on Kenneth's "Chief" titles — Director/Chair matches
+both peer clubs and the SGA charter, and C-suite titles on a campus club read as inflation to the
+S&T recruiters he is optimising for.
+
+**Still blocking, unchanged.** `[LINK]` (live Eventbrite URL) and the seat integer (`ce-0008`,
+open since 08-30). The LinkedIn copy says "a small number of Seton Hall seats" rather than guess.
+New, minor: the Real Estate Club's own general body meeting is advertised for **September 14** —
+same day, same student pool, on campus. Time unknown; check before the Thursday DM push.

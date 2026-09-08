@@ -1,0 +1,15 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "Your charger logged the session. Revenue didn't.",
+  "stat": {
+    "value": "Logged ≠ Billed",
+    "label": "Charging session and client invoice matched per plug-in",
+    "imagePrompt": "dark cinematic EV charging station at night, blue LED glow, empty lot, no faces, minimal"
+  },
+  "outro": "Comment the last charging session that never made it to an invoice. I'll send the match rule, the session-to-invoice trigger, and the agent that runs it. (//chargegap)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought they had a utilization problem. They had a metering seam.\nThe session logs the moment the plug connects. Billing runs back at the office, in a monthly batch — not when the charger releases the car.\n→ @auctussystemsandops (//chargegap)",
+  "hashtags": ["#evcharging", "#fleetops", "#opsautomation", "#agenticAI", "#evinfrastructure"]
+}
