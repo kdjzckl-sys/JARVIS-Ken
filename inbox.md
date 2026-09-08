@@ -335,3 +335,5 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-09-07 14:55] pirate SKIPPED — daily budget $30 hit (today: $51.1634897)
 - [2026-09-07 14:53] clipping ingested (auto): **TIER: Threat Implicitness Benchmark for Evaluating LLM Safety Behaviors**
 [2026-09-07 15:09] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-09-07-markets-preclose.md (turns=3, cost=$1.4123)
+[2026-09-08 07:53] kenny FAILED — no brief filed (cost $0.71, turns=9, see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\kenny\2026-09-08T07-46-37.log)
+- [2026-09-08 07:57] feed-puller dropped 3 new clipping(s) into the triage queue

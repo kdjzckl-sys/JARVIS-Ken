@@ -280,3 +280,32 @@ renders: `The-Journey-Flyer-Navy.pdf`, `the-journey-flyer-a4.png`,
 `the-journey-instagram-1080.png`. Standing hazard: exports live in two places
 and nothing syncs them, so a flyer edit is not shipped until `Downloads/` is
 re-copied.
+
+## 2026-09-08 — Launch post package written. Target 45 students against a 30-seat record.
+
+Kenneth asked for the post to run the navy flyer, target 45 students, close Sat 09-12.
+Package in `journey-post-2026-09-08.md`: carousel + caption, the unbranded forwardable
+group-chat block, the Reel spec, and the four-day cadence.
+
+**The target contradicts the room.** Every record in this lane says 60 total / 30 Seton Hall
+(`run-of-show.md`, the 09-02 revision here). 45 students inside a 60-person room leaves 15
+guests, which makes the 11:20-12:05 pairing a 3:1 small panel instead of a paired
+conversation - and pairing quality is the single biggest controllable driver of whether the
+event works. `[N]` is left unresolved in every piece of copy rather than guessed
+(`ce-0008`: an invented scarcity number destroys trust permanently). This is the same
+`ce-0008` block that has been open since 08-30, now load-bearing on the acquisition copy
+and not just the flyer footer.
+
+**Attendance target restated as a ticket target.** 45 seated at the ~28% free-event no-show
+median needs 63 tickets, ~56 with the two-SMS reserved-seat stack running (`ce-0030`,
+`ce-0028`). Nothing in the funnel was sized off 45 directly.
+
+**Format call.** Carousel + Reel, not the lone static flyer the club playbook defaults to
+(`ce-0004`, `ce-0003`, `ce-0016`). The forwardable block is the actual distribution channel
+and the feed post is the asset library (`ce-0001`); each eboard member gets their own
+`?src=` link so the second Journey has attribution to start from.
+
+**Still stale and now shipping-adjacent:** `eventbrite-build.md` still describes the
+application-then-acceptance funnel deleted on 09-06, and Instrument 1 in
+`journey-instruments.md` is still the dead application form. Neither was touched here.
+Dress code still unanswered by Gaiters.
