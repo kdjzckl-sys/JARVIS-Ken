@@ -3,16 +3,16 @@ employer: Deutsche Bank AG (Deutsche Bank Americas)
 role: Deutsche Bank Early Careers Recruitment Info Session
 lane: s-and-t
 status: open
-term: Recurring one-hour virtual session — 2026-09-08, 2026-10-08, 2026-11-10, 2026-12-10
+term: "Recurring one-hour virtual session, 16:00-17:00 ET. Instances 2026-09-08 (registration CLOSED 2026-09-07), 2026-10-08, 2026-11-10, 2026-12-10 — each with its OWN registration deadline and its OWN URL."
 class_years: "stated: none on class year. The only stated audience gate is: \"Early Careers recruiters focus on the recruitment and development of undergraduate talent for our summer internship programs. If you are a graduate student or young professional, please check out our professional recruitment opportunities here to learn more.\" He is an undergraduate."
 eligible: yes
 location: Virtual
 opens: ""
-closes: 2026-09-08
+closes: 2026-10-07
 date_confidence: stated
 score: 74
 score_note: "Eligibility 33/35 — the only stated gate is 'undergraduate talent for our summer internship programs' and he clears it; docked 2 only because no class year is stated at all, so this is silence rather than an affirmative yes. Logistics 10/10 (virtual, one hour, 4pm ET). Timing 9/10 — tonight's instance closes in hours, but THREE more instances follow, so the deadline is soft in a way almost nothing on this board is. Career vector 12/20 — it is a recruiter Q&A, not a markets seat, but it is the Early Careers team at the one bulge bracket publicly recruiting Class of 2029 for Summer 2028, and 'our application and interview process for our upcoming intern and graduate programs' is exactly the information gap this board keeps hitting. Edge fit 10/25 — an attendee-driven Q&A selects for showing up, not for founding anything."
-apply_url: http://db.recsolu.com/app/collect/event/YFj83aiwLRHC8pVbk88Ynw
+apply_url: http://db.recsolu.com/app/collect/event/uTnVHqbf3dEnDrzaHzD28A
 source_urls:
   - https://project-ouroboros-p-pub.s3.amazonaws.com/db/feeds/events.xml
   - https://careers.db.com/students-graduates/Events/
@@ -24,7 +24,7 @@ ats: "pass (2026-09-02, standing) — FINANCE hard checks green. No keyword chec
 reviewed: "2026-09-07 — n/a: form answer sheet only, no persuasive claim for a reviewer to falsify"
 sourced: 2026-09-07
 applied: ""
-revisit: 2026-10-07
+revisit: 2026-10-06
 ---
 
 # Deutsche Bank — Early Careers Recruitment Info Session
@@ -147,3 +147,30 @@ no transcript, no portfolio link. **This is a two-minute form with zero blockers
   Kenneth at all — it is a form answer sheet copied from `profile.yml` plus two questions to ask
   on a call. There is nothing for a reviewer to falsify. Any packet here that argues for him
   still gets the cold read.
+
+## The four instances, each with its own deadline and its own URL
+
+**Re-retrieved first-party from DB's own events feed on 2026-09-08 (HTTP 200, full feed parsed).
+Every line below is verbatim from that feed.**
+
+| Session date | Registration deadline (verbatim) | Status | Registration URL |
+|---|---|---|---|
+| 2026-09-08 | *"11:59pm EST, September 7th, 2026"* | **PASSED — missed** | `.../event/YFj83aiwLRHC8pVbk88Ynw` |
+| **2026-10-08** | ***"11:59pm EST, October 7th, 2026"*** | **LIVE — 29 days** | `http://db.recsolu.com/app/collect/event/uTnVHqbf3dEnDrzaHzD28A` |
+| 2026-11-10 | *"11:59pm EST, November 9th, 2026"* | Live — 62 days | `http://db.recsolu.com/app/collect/event/EJKrhIAlovFPiBDmNCs37A` |
+| 2026-12-10 | *"11:59pm EST, December 9th, 2026"* | Live — 92 days | `http://db.recsolu.com/app/collect/event/u79y511PEUz8LpfND-zZgQ` |
+
+**Each instance is a separate registration with a separate link.** Registering for one does not
+register for the next, and the September link is now dead weight — `apply_url` has been repointed
+to the October instance.
+
+## Log
+- 2026-09-08 — **The 2026-09-08 session was NOT registered for and its deadline (2026-09-07,
+  11:59pm EST) has passed.** Recorded as missed rather than quietly rolled forward: the board
+  should be able to show what it surfaced and what actually happened to it.
+- 2026-09-08 — **And the cost of missing it is one month, exactly as the 09-07 entry predicted.**
+  The three repeat instances were confirmed live in DB's own feed today, each with its own stated
+  deadline, all three quoted above. `closes:` rolled 2026-09-08 → **2026-10-07** and `apply_url`
+  repointed to the October session. **This is the useful outcome of tracking a recurring event: the
+  file did not become stale when its date passed, it advanced.**
+- 2026-09-08 — `revisit: 2026-10-06`, i.e. the day before the next deadline, not the day of.

@@ -23,7 +23,7 @@ ats: ""
 reviewed: ""
 sourced: 2026-09-06
 applied: ""
-revisit: 2026-09-08
+revisit: 2026-09-09
 ---
 
 # Evercore — 2028 Summer Analyst (application opens 2026-09-08)
@@ -137,3 +137,24 @@ exactly the aggregator-paraphrase error that scored Amex at 66 for 23 days.
   writing a packet against a requisition that does not exist means writing against a guess about
   its contents.** The moment it posts it becomes the highest-value packet on this board — 69 days
   to the stated 2026-11-15 close as of today.
+
+- 2026-09-08 — **THE STATED OPEN DATE IS TODAY AND THE REQUISITION IS STILL NOT POSTED. Retrieved
+  the full external job board at 2026-09-08 (`evercore.tal.net/.../channel-1/appcentre-ext/brand-6/candidate/jobboard/vacancy/2/adv/`,
+  HTTP 200, all 11 live vacancies enumerated). The 2028 Summer Analyst application is not among
+  them.** The complete live list is: 2026 MBA Darden reception (8 Sep) · **2028 Summer Analyst
+  Intro to Evercore — UT Austin** (10 Sep) · Paris off-cycle Telecoms (19 Sep) · **2028 Summer
+  Analyst Intro to Evercore — UVA** (24 Sep) · Q3 2027 Frankfurt (25 Sep) · 2027 Graduate
+  Programme Frankfurt (1 Oct) · **2028 Summer Analyst Intro to Evercore — Notre Dame** (5 Nov) ·
+  2027 Wealth Management Summer Analyst NY (15 Nov) · Stockholm off-cycle (30 Nov) · two 2027
+  full-time Associate programmes (31 Dec).
+- 2026-09-08 — **The three live "2028 Summer Analyst" items are school-restricted intro-event
+  registrations, not the application.** UT Austin, UVA and Notre Dame. **None is Seton Hall, so
+  none is actionable**, which is exactly what the 09-06 entry predicted. Their existence is
+  nonetheless corroboration that Evercore is running the Summer 2028 sophomore cycle right now.
+- 2026-09-08 — **Holding `watch`, `revisit: 2026-09-09`.** The board was read once today; a
+  requisition stated to open "on September 8, 2026" can still post later in the business day. **No
+  packet, no `apply_url`, and no inferred eligibility string — for the third consecutive pass, and
+  for the same reason: writing a packet against a requisition that does not exist is writing
+  against a guess about its contents.** The 2026-11-15 close is 68 days out; there is time to write
+  it once, properly, the day it appears.
+- 2026-09-08 — **`score: 88` unchanged.** Nothing about the fit changed; only the calendar did.
