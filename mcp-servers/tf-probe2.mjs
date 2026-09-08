@@ -14,7 +14,9 @@ await page.goto('http://127.0.0.1:3043/', { waitUntil: 'domcontentloaded', timeo
 await page.waitForTimeout(3000);
 const afterHydrate = errors.slice();
 
-await page.locator('button', { hasText: /^Trade / }).first().click();
+// Wait for the probe to resolve before starting, as a person would.
+await page.locator('button:not([disabled])', { hasText: /^Trade |^Take the desk/ }).first().waitFor({ timeout: 30000 });
+await page.locator('button:not([disabled])', { hasText: /^Trade |^Take the desk/ }).first().click();
 await page.waitForTimeout(600);
 await page.locator('main > header button', { hasText: /^Open$/ }).click();
 await page.keyboard.press('4');
