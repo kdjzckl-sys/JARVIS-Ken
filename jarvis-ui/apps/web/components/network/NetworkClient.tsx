@@ -38,6 +38,17 @@ import { buildWorklist, worklistCounts } from "./work";
  * on an agent pass, a few times a day, not on a drag. It pauses while a decision
  * is in flight so a tick can never overwrite the response to a click.
  */
+/**
+ * The recruiting command sheet — the same contacts, drafts and roles this
+ * cockpit reads, projected into Google Sheets by `bin/sheets/sync.mjs`.
+ *
+ * Hard-coded on purpose: it is one stable document in Kenneth's own Drive, and
+ * routing it through an env var would make a broken link a runtime surprise
+ * rather than a compile-time one.
+ */
+const SHEET_URL =
+  "https://docs.google.com/spreadsheets/d/10lXHi53unpihRyETFq7GrCbIvyLRlmluNM4dP6IxLCE/edit";
+
 export function NetworkClient({
   initial,
   initialDesk = "now",
@@ -275,6 +286,22 @@ export function NetworkClient({
               <b style={{ color: "var(--nx-fg)" }}>{counts.late}</b> late
             </span>
           )}
+          {/*
+            The sheet is a third renderer of this same markdown, not a second
+            store — see bin/sheets/README.md. It is where the whole board is
+            workable off this box (phone, library, a recruiting event), which
+            the cockpit is not.
+          */}
+          <a
+            href={SHEET_URL}
+            target="_blank"
+            rel="noreferrer"
+            className={`nx-meta ${desk === "now" && counts.ready > 0 ? "ml-3" : "ml-auto"} hover:underline`}
+            style={{ color: "var(--nx-fg)" }}
+            title="People, messages, applications and the action queue — synced daily from these same files"
+          >
+            Open in Sheets ↗
+          </a>
         </header>
 
         {(snapshot.errors.length > 0 || flash) && (

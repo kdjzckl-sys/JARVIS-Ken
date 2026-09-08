@@ -6,12 +6,12 @@ role_status: open
 eligible: yes
 score: 86
 closes: 2026-09-28
-days_left: 21
+days_left: 20
 apply_url: https://rb.wd5.myworkdayjobs.com/FRS/job/New-York-NY/XMLNAME-2027-Summer-Intern---Executive-Office----Process-Simplification---Automation---Sophomore_R-0000033100
 cv_variant: "FINANCE"
 cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - FINANCE.pdf"
 source_role_file: areas/career/roles/ny-fed-sophomore-career-exploration.md
-generated: 2026-09-07
+generated: 2026-09-08
 review: pending
 reviewed_on: ""
 submitted: ""

@@ -152,3 +152,24 @@ thread only after meeting her, and then inside 24 hours per the standing rule.
   list (Reddy, Amatelli, Glory) plus one rejection (Jennifer Taboada, Invesco, still
   unrecoverable — no title on any first-party source). A one-day event roster is
   looser than a board, but it is still a roster: **no fourth contact from that page.**
+- ⚠ **CLASS YEAR IS CONTESTED — do not put a year in any message to her.** (Recorded
+  2026-09-08.) Seton Hall's own two documents disagree: the **17th Annual colloquium
+  program** bills her session as *"Morgan Stanley - Managing Director Cheryl Glory '87
+  – How to improve your job search"* (`shu.edu/documents/jim-and-judy-o-brien-capital-markets-colloquium-program.pdf`),
+  while the **18th Annual bios PDF** gives **'91**
+  (`shu.edu/documents/jim-judy-o-brien-capital-markets-colloquium-bios.pdf`). Both are
+  first-party Seton Hall publications, both retrieved 2026-09-08. A four-year error
+  stated to the person it is about is unrecoverable; the seat and the school are
+  verified and are sufficient.
+- ✅ **New, usable hook found 2026-09-08 and NOT yet in the draft:** at the 17th Annual
+  colloquium, **Wednesday, February 12, 2025, 3:00–3:45 p.m.**, she ran a session
+  titled *"How to improve your job search"* — she has on-record volunteered to coach
+  Seton Hall students on exactly this. That is a stronger and warmer opener than the
+  current one. **Consider before the 09-30 send.**
+- ↩ **Correction to this file's own Taboada rejection (above).** Jennifer Taboada **is**
+  now recoverable: the 18th Annual bios PDF prints **"Senior Director, Executive
+  Consultant"** at **Invesco Global Consulting** (retrieved 2026-09-08), and the March
+  2024 colloquium recap has her on the **BlackRock** alumni panel — a verifiable firm
+  move. The "no title on any first-party source" line is superseded. **She remains
+  blocked anyway** under the no-fourth-contact rule on this roster; this note exists so
+  a later pass does not re-do the retrieval and reach the old conclusion.

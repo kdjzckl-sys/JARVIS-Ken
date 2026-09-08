@@ -1,22 +1,24 @@
 # Application drafts - review index
 
-Generated 2026-09-07 by `bin/career/drafts.py` (Class C, runs in the daily career sweep). One file per live role with a packet. **You submit; nothing here submits.**
+Generated 2026-09-08 by `bin/career/drafts.py` (Class C, runs in the daily career sweep). One file per live role with a packet. **You submit; nothing here submits.**
 
 Set `review:` and `submitted:` in the draft's frontmatter; those fields and your notes section survive regeneration. Text changes go in the role file, then rerun.
 
 | Closes | Days | Employer - role | Elig. | Score | Resume | Review | Submitted | Draft |
 |---|---|---|---|---|---|---|---|---|
-| 2026-09-08 | 1 | Deutsche Bank AG (Deutsche Bank Americas) - Deutsche Bank Early Careers Recruitment Info Session | yes | 74 | FINANCE | pending | no | [deutsche-bank-early-careers-info-session](deutsche-bank-early-careers-info-session.md) |
-| 2026-09-12 | 5 | Anthropic PBC - Claude Campus Ambassador — undergraduate track (lead a Claud | yes | 85 | AI FOUNDER | pending | no | [anthropic-claude-builder-club](anthropic-claude-builder-club.md) |
-| 2026-09-17 | 10 | Dorm Room Fund (backed by First Round Capital) - Investment Partner | yes | 89 | AI FOUNDER | pending | no | [dorm-room-fund-investment-partner](dorm-room-fund-investment-partner.md) |
-| 2026-09-18 | 11 | JPMorganChase - Career.edYOU Academy | yes | 84 | FINANCE | pending | no | [jpmorganchase-career-edyou-academy](jpmorganchase-career-edyou-academy.md) |
-| 2026-09-18 | 11 | Deutsche Bank AG (Deutsche Bank Americas) - Virtual Insight Series — Corporate Bank (Institutional Cash  | yes | 77 | FINANCE | pending | no | [deutsche-bank-virtual-insight-series](deutsche-bank-virtual-insight-series.md) |
-| 2026-09-23 | 16 | Churchill Asset Management (Nuveen / TIAA) - Churchill Summer Internship: Portfolio Analytics | yes | 84 | FINANCE | pending | no | [churchill-portfolio-analytics-intern-2027](churchill-portfolio-analytics-intern-2027.md) |
-| 2026-09-28 | 21 | Federal Reserve Bank of New York - 2027 Summer Intern — Sophomore (Sophomore Career Exploration | yes | 86 | FINANCE | pending | no | [ny-fed-sophomore-career-exploration](ny-fed-sophomore-career-exploration.md) |
-| 2026-10-01 | 24 | Point72 Asset Management, L.P. - 2026 Point72 Academy National Case Competition - US | yes | 84 | FINANCE | pending | no | [point72-national-case-competition](point72-national-case-competition.md) |
-| 2026-10-02 | 25 | Verisk Analytics, Inc. - AI Intern / 2027 Summer Internship Program | no | 52 | AI FOUNDER | pending | no | [verisk-ai-intern-summer-2027](verisk-ai-intern-summer-2027.md) |
-| 2026-10-09 | 32 | Blackstone Inc. - 2026 Blackstone US Future Leaders Program | yes | 86 | FINANCE | pending | no | [blackstone-future-leaders](blackstone-future-leaders.md) |
-| 2026-11-13 | 67 | Moelis & Company - Moelis Virtual Discovery Series | yes | 58 | FINANCE | pending | no | [moelis-discovery-and-ldp](moelis-discovery-and-ldp.md) |
+| 2026-09-08 | 0 | Deutsche Bank AG (Deutsche Bank Americas) - Virtual Insight Series — Corporate Bank (Institutional Cash  | yes | 77 | FINANCE | pending | no | [deutsche-bank-virtual-insight-series](deutsche-bank-virtual-insight-series.md) |
+| 2026-09-12 | 4 | Anthropic PBC - Claude Campus Ambassador — undergraduate track (lead a Claud | yes | 85 | AI FOUNDER | pending | no | [anthropic-claude-builder-club](anthropic-claude-builder-club.md) |
+| 2026-09-17 | 9 | Dorm Room Fund (backed by First Round Capital) - Investment Partner | yes | 89 | AI FOUNDER | pending | no | [dorm-room-fund-investment-partner](dorm-room-fund-investment-partner.md) |
+| 2026-09-18 | 10 | JPMorganChase - Career.edYOU Academy | yes | 84 | FINANCE | pending | no | [jpmorganchase-career-edyou-academy](jpmorganchase-career-edyou-academy.md) |
+| 2026-09-23 | 15 | Churchill Asset Management (Nuveen / TIAA) - Churchill Summer Internship: Portfolio Analytics | yes | 84 | FINANCE | pending | no | [churchill-portfolio-analytics-intern-2027](churchill-portfolio-analytics-intern-2027.md) |
+| 2026-09-28 | 20 | Federal Reserve Bank of New York - 2027 Summer Intern — Sophomore (Sophomore Career Exploration | yes | 86 | FINANCE | pending | no | [ny-fed-sophomore-career-exploration](ny-fed-sophomore-career-exploration.md) |
+| 2026-09-28 | 20 | Prudential Financial, Inc. - Prudential: 2027 Corporate, Finance Internship Program (FIP) | yes | 78 | FINANCE | pending | no | [prudential-finance-internship-program-2027](prudential-finance-internship-program-2027.md) |
+| 2026-10-01 | 23 | Point72 Asset Management, L.P. - 2026 Point72 Academy National Case Competition - US | yes | 84 | FINANCE | pending | no | [point72-national-case-competition](point72-national-case-competition.md) |
+| 2026-10-02 | 24 | Verisk Analytics, Inc. - AI Intern / 2027 Summer Internship Program | no | 52 | AI FOUNDER | pending | no | [verisk-ai-intern-summer-2027](verisk-ai-intern-summer-2027.md) |
+| 2026-10-04 | 26 | The Goldman Sachs Group, Inc. - 2026 Emerging Leaders Series | yes | 87 | FINANCE | pending | no | [goldman-sachs-emerging-leaders-series](goldman-sachs-emerging-leaders-series.md) |
+| 2026-10-07 | 29 | Deutsche Bank AG (Deutsche Bank Americas) - Deutsche Bank Early Careers Recruitment Info Session | yes | 74 | FINANCE | pending | no | [deutsche-bank-early-careers-info-session](deutsche-bank-early-careers-info-session.md) |
+| 2026-10-09 | 31 | Blackstone Inc. - 2026 Blackstone US Future Leaders Program | yes | 86 | FINANCE | pending | no | [blackstone-future-leaders](blackstone-future-leaders.md) |
+| 2026-11-13 | 66 | Moelis & Company - Moelis Virtual Discovery Series | yes | 58 | FINANCE | pending | no | [moelis-discovery-and-ldp](moelis-discovery-and-ldp.md) |
 | none | none stated | Quadrillion Labs - Software Engineering Intern (Summer 2027) | yes | 91 | AI FOUNDER | pending | no | [quadrillion-labs-swe-intern-s2027](quadrillion-labs-swe-intern-s2027.md) |
 | none | none stated | Houlihan Lokey, Inc. - Summer 2027 Research Intern, Portfolio Valuation, New York | yes | 87 | FINANCE | pending | no | [houlihan-lokey-portfolio-valuation-intern-2027](houlihan-lokey-portfolio-valuation-intern-2027.md) |
 | none | none stated | Susquehanna International Group (SIG) - Discovery Program: Capital Markets (On-site) | yes | 83 | FINANCE | pending | no | [sig-discovery-program](sig-discovery-program.md) |
@@ -33,7 +35,9 @@ Set `review:` and `submitted:` in the draft's frontmatter; those fields and your
 | none | none stated | Anthelion Capital - Quant Developer / Quant Research Intern - 2026/2027 | no | 48 | FINANCE | pending | no | [anthelion-capital-quant-dev-research-intern-2026-2027](anthelion-capital-quant-dev-research-intern-2026-2027.md) |
 | none | none stated | Citi (Citigroup Global Markets Inc.) - Markets - Sales and Trading, Summer Analyst, New York City - | no | 46 | FINANCE | pending | no | [citi-markets-sales-trading-summer-analyst-2027](citi-markets-sales-trading-summer-analyst-2027.md) |
 | none | none stated | Munich Reinsurance America, Inc. (Munich Re US) - Summer Leadership Development Re/Insurance Internship - Unde | no | 28 | FINANCE | pending | no | [munich-re-sldp-underwriting-intern-2027](munich-re-sldp-underwriting-intern-2027.md) |
+| rolling | rolling | PGIM (the asset management business of Prudential Financial, Inc.) - PGIM: 2027 Public and Private Credit, Sophomore Externship P | yes | 87 | FINANCE | pending | no | [pgim-credit-sophomore-externship-2027](pgim-credit-sophomore-externship-2027.md) |
 | rolling | rolling | Garda Capital Partners - Trading Analyst Intern, Rates | yes | 84 | FINANCE | pending | no | [garda-rates-trading-analyst-intern-s2027](garda-rates-trading-analyst-intern-s2027.md) |
+| rolling | rolling | PGIM Real Estate (a business of PGIM / Prudential Financial, Inc.) - PGIM: 2027 Real Estate, Sophomore Externship Program | yes | 83 | FINANCE | pending | no | [pgim-real-estate-sophomore-externship-2027](pgim-real-estate-sophomore-externship-2027.md) |
 | rolling | rolling | Garda Capital Partners - Trading Analyst Intern, Credit | yes | 82 | FINANCE | pending | no | [garda-credit-trading-analyst-intern-s2027](garda-credit-trading-analyst-intern-s2027.md) |
 | rolling | rolling | HOF Capital - Venture Capital Investment Intern Fall 2026 | yes | 80 | AI FOUNDER | pending | no | [hof-capital-vc-investment-intern](hof-capital-vc-investment-intern.md) |
 | rolling | rolling | Anysphere, Inc. (Cursor) - Cursor Ambassadors | yes | 77 | AI FOUNDER | pending | no | [cursor-ambassadors](cursor-ambassadors.md) |

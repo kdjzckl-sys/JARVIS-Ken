@@ -276,4 +276,35 @@ it can be closed truthfully.**
 - 2026-09-08 — **Score 81 → 87.** The prior note read *"Score is not higher only because
   applications are not open yet; timing is the sole cap."* Applications are open; the cap lifted.
 - 2026-09-08 — **ATS PASS on FINANCE**, exit 0, all five hard checks green.
-- 2026-09-08 — **reviewer: pending** (fresh-context review run this pass; outcome appended below).
+- 2026-09-08 — **reviewer: BLOCKED, then revised once and shipped.** Fresh-context reviewer held
+  only the posting, the verbatim `content.py` blocks, the draft and the ATS output — no score, no
+  rationale. It returned **two blocking findings and both were correct:**
+  1. **"I have spent two years building..."** — every campus activity in the record starts Aug/Sep
+     2025. **Thirteen months, not two years**, in the opening line, falsifiable against the dates on
+     the PDF attached to the same application. **Fixed** to "since my first semester."
+  2. **"I go to Seton Hall, which Goldman does not recruit on campus, and this series is the honest
+     way in — I get judged on what I have done rather than where I enrolled."** — a claim about
+     **Goldman's own recruiting footprint** that hunter never verified, welded to an invented
+     statement of **Goldman's selection criteria**. The posting says the series is exploratory; it
+     never says it is a school-agnostic side door. **Cut entirely.**
+  Also fixed: "real user" (no client has ever been signed — changed to "into the actual workflow");
+  the Co-VP bullet demoted from the leadoff because three of its four verbs were event
+  administration; a strength/weakness that sold one trait twice; and the closing line, which was
+  interchangeable with any firm.
+- 2026-09-08 — **Two reviewer findings were structural and are the reason this packet improved most.**
+  (a) **The track is FICC and Equities and the draft contained no FICC** — every artifact was
+  single-name or sector equity. The Stillman Exchange rate-decision and policy writing is the
+  macro half he actually does, and it has been pushed forward to carry it. (b) **A programme named
+  "Emerging Leaders" had no leadership case in it** — a "tell us about a time you led" answer was
+  added from the Co-VP seat and the Unity chapter, with "carrying it through the chartering
+  process" preserved because the club **is not chartered**.
+- 2026-09-08 — **Finding recorded against hunter, not the packet: this is the SECOND consecutive
+  pass where the blocking defect was a fabrication about the EMPLOYER rather than about Kenneth.**
+  09-07 invented a JPMorganChase quotation; today invented Goldman's recruiting footprint and
+  selection criteria. **The profile fact-check does not look at that side of the page.** The
+  disclosure audit must run over every sentence that asserts something about the firm or its
+  process, not only over sentences that assert something about him.
+- 2026-09-08 — **One ATS miss judged real and deliberately not fixed:** `sales` and `trading` are
+  absent from the resume text layer on an application to the Sales and Trading track. **They are
+  absent because he has never worked on such a desk.** Writing them in to satisfy a parser is
+  fabrication under ROLE-SPEC. The gap is closed in the prose, where it can be closed truthfully.
