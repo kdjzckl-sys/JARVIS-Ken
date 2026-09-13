@@ -91,6 +91,18 @@ cd areas/unity
 uv run --with segno python make-qr.py <short-url>
 ```
 
+**Brand the form — 4 clicks, UI only.** `FormApp` has **no theme API** (neither does the Forms
+REST API), so this cannot be scripted. Open the form → the **palette icon** (top right) →
+
+1. **Header** → *Choose image* → **Upload** → `areas/unity/the-journey-form-header.png` (1600×400).
+2. **Theme colour** — Forms has no hex field. Once the header is uploaded it offers a strip of
+   colours *sampled from that image*; pick the near-black. That is the only route to the real
+   `#101014`, which is why the header goes first.
+3. **Background colour** → the lightest tint (nearest `#FAF7F0`).
+4. **Font style** → *Basic*. Anton/Kaushan aren't available in Forms; don't fake them.
+
+Palette, from the logo files and not invented: ink `#101014` · paper `#FAF7F0` · accent `#FFD300`.
+
 **Print it.** `journey-exit-survey-print.html` in `areas/learning/club-events/` is the paper
 fallback. Bring both. The survey is administered **in the room**, per
 `journey-instruments.md` — a survey emailed afterward gets a 20% response rate and a survey

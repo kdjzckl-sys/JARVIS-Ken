@@ -605,3 +605,40 @@ Two lessons, both cheap and both generalizable:
 spreadsheet URL**. The short link and public URL above are confirmed; those two are not yet
 written down anywhere. Also unverified: that the response sheet actually carries its three tabs
 (Responses / Dashboard / Follow-ups). Open the sheet and look before Monday.
+
+## 2026-09-13 (later) — Survey assets moved onto the Unity palette. The QR was off-brand.
+
+The QR shipped earlier today was **navy `#0f2b3d` on white** — the flyer's colour, not the
+club's. The logo palette, read out of `assets/linkedin-logo-paper-300.svg` rather than guessed:
+
+| role | hex | where it lives in the mark |
+|---|---|---|
+| ink | `#101014` | the wordmark ground |
+| paper | `#FAF7F0` | the off-white |
+| accent | `#FFD300` | the i-dot and the full stop |
+
+Note `03-theset-lockup-reversed.svg` uses **`#FFC426`**, a different yellow. Two golds are in
+circulation across the brand assets. Not reconciled — Kenneth's call which is canonical.
+
+**New:** `areas/unity/make-brand-assets.py` regenerates `the-journey-survey-qr.png` / `.svg`
+(ink-on-paper, "unity." mark centred) and `the-journey-form-header.png` (1600×400, the Forms
+header slot) from the logo files. Nothing is hand-placed.
+
+**Both QR formats decode at 110px** — verified by rasterising and reading the string back, at
+688/300/200/140/110. A logo eats error-correction budget, so "it renders" is not the test.
+
+**Two process notes worth keeping:**
+
+1. **The first small-size decode test was wrong, and it failed loudly enough to look real.**
+   Chrome `--headless --window-size=300,300` on a fixed 688px SVG **clips** the viewport, it does
+   not scale it — so the shot contained a corner of the code and no finder patterns. The control
+   (a QR with *no logo*) failed identically, which is the only reason the logo wasn't blamed and
+   shrunk for no reason. **Run the control before acting on a failure.** Correct method: render
+   once at full size, downscale with PIL, decode that.
+2. **The PNG and SVG had separately-written geometry and drifted** — the SVG got a square plate
+   (7.8% of area) with module slivers at its edge while the PNG had a tight rectangle. Both now
+   derive from one `plate_geometry()`. Two renderers of the same artwork need one set of numbers.
+
+**Not done, and not doable from here:** the Google Form's own theme colour and header image.
+`FormApp` exposes **no theme API** — not in Apps Script, not in the Forms REST API. It is a
+UI-only setting, so the header PNG has to be uploaded by hand. Steps in the runbook.
