@@ -1,0 +1,21 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "Your unit delivered. Billing didn't.",
+  "stat": {
+    "value": "Delivered ≠ Invoiced",
+    "label": "Completed deliveries matched to invoice, per unit",
+    "imagePrompt": "dark cinematic modular building unit on a flatbed trailer at a construction site at dusk, minimal, no faces, moody"
+  },
+  "outro": "Comment the last unit that delivered clean but sat unbilled. I'll send the delivery-to-invoice trigger, the match rule, and the agent that runs it. (//modgap)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought they had a logistics problem. They had a delivery-to-invoice seam.\nThe driver logs the unit set the moment it's leveled on site, not at month-end billing. Someone reconciles that ticket five deliveries running before anyone invoices it, which is what makes it embarrassing and not just expensive.\n→ @auctussystemsandops (//modgap)",
+  "hashtags": [
+    "#modularbuildings",
+    "#portableclassrooms",
+    "#opsautomation",
+    "#agenticAI",
+    "#facilitiesops"
+  ]
+}

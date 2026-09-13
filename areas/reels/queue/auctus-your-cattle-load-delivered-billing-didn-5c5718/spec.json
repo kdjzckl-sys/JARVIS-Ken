@@ -1,0 +1,21 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "Your cattle load delivered. Billing didn't.",
+  "stat": {
+    "value": "Delivered ≠ Invoiced",
+    "label": "Completed hauls matched to invoice, per load",
+    "imagePrompt": "dark cinematic livestock trailer hitched at a ranch loading chute at dusk, empty frame, minimal, no faces, no animals, moody lighting"
+  },
+  "outro": "Comment the last haul that closed clean but sat unbilled. I'll send the load-to-invoice trigger, the match rule, and the agent that runs it. (//haulgap)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought they had a paperwork problem. They had a load-to-invoice seam.\nThe driver logs the delivery the moment the load clears the chute, not at week-end settlement. Someone reconciles that ticket five loads running before anyone bills it, which is what makes it embarrassing and not just expensive.\n→ @auctussystemsandops (//haulgap)",
+  "hashtags": [
+    "#livestockhauling",
+    "#agops",
+    "#freightops",
+    "#opsautomation",
+    "#agenticAI"
+  ]
+}

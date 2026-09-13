@@ -1,0 +1,21 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "Your tow closed. The claim didn't.",
+  "stat": {
+    "value": "Towed ≠ Claimed",
+    "label": "Completed tows matched to insurance claim, per job",
+    "imagePrompt": "dark cinematic towboat pulling a disabled vessel across open water at dusk, minimal, no faces, moody lighting"
+  },
+  "outro": "Comment the last tow that closed clean but sat unclaimed. I'll send the tow-to-claim trigger, the match rule, and the agent that runs it. (//towgap)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought they had a paperwork problem. They had a tow-to-claim seam.\nThe captain logs the tow complete the moment the vessel is secured at dock, not at month-end billing. Someone files that claim seven tows running before anyone gets paid, and the tow log was never anything but clear — which is what makes it embarrassing and not just expensive.\n→ @auctussystemsandops (//towgap)",
+  "hashtags": [
+    "#marinetowing",
+    "#marineservices",
+    "#opsautomation",
+    "#agenticAI",
+    "#salvage"
+  ]
+}
