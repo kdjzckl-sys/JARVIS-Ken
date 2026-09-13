@@ -285,11 +285,28 @@ function buildJourneyExitSurvey() {
   // ---------- 5. URLS ----------
   var out =
     'FORM (share this):\n' + form.getPublishedUrl() + '\n\n' +
-    'SHORT LINK:\n' + form.shortenFormUrl() + '\n\n' +
+    'SHORT LINK:\n' + safeShortUrl(form) + '\n\n' +
     'EDIT THE FORM:\n' + form.getEditUrl() + '\n\n' +
     'RESPONSES + DASHBOARD:\n' + ss.getUrl();
 
   Logger.log(out);
   try { SpreadsheetApp.getUi().alert(out); } catch (err) { /* no UI when run from the editor */ }
   return out;
+}
+
+/**
+ * shortenFormUrl REQUIRES the long URL as an argument; calling it bare throws.
+ * It threw at the very END of the build — after the form, the sheet, the
+ * dashboard and the follow-up tab were all already created — so the run looked
+ * like a failure while having produced a complete, usable instrument. A re-run
+ * would not have retried, it would have DUPLICATED.
+ * Guarded here so a cosmetic last step can never again kill a finished build.
+ */
+function safeShortUrl(form) {
+  try {
+    return form.shortenFormUrl(form.getPublishedUrl());
+  } catch (err) {
+    return '(shortener unavailable: ' + err.message +
+           ' — use Send > link > Shorten URL in the Forms UI)';
+  }
 }
