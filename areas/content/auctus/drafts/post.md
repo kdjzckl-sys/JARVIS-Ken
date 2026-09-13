@@ -1,11 +1,11 @@
-Six purchase orders crossed the same vendor's rebate threshold before anyone added the running total against it, and the number had been sitting in plain sight on the rate sheet the whole time. By the time finance caught up, $41,000 in rebate dollars the company had already earned and already invoiced had aged past the vendor's 90-day claim window.
+Seven cores came back across the same parts counter in under four months, and every one sat in the return bin past the vendor's 60-day credit window before anyone filed the claim, and the return slip was stapled to the sale ticket every single time. $29,500 in core charges the company had already paid for went uncredited, sitting in a drawer nobody was checking against the invoice.
 
-They thought they had a purchasing-discipline problem. They had a volume-tracking problem.
+They thought they had a parts-inventory problem. They had a core-credit filing problem.
 
-A rebate tier clears the moment cumulative volume crosses it, whenever the sixth order lands or the sixtieth, mid-quarter, mid-invoice-cycle. But the check runs at annual rebate reconciliation, when finance matches invoices against tier levels months after the claim window on most of those orders has already closed. Six orders crossed that line before reconciliation ever ran, and six times nobody had a reason to look past the current invoice at the running total. That's not a threshold anyone missed once. It's a check nobody was running at all.
+A core charge is refundable the moment the failed part comes back across the counter, whenever that is, day 3 or day 55, mid-shift, mid-invoice-cycle. But the check that actually happens runs at month-end AP reconciliation, when someone matches core charges paid against credits received, weeks after the vendor's 60-day window has already closed on half of them. Seven cores crossed that counter before reconciliation ever ran, and seven times nobody had a reason to log the return before racking the new part. That's not a return anyone missed once. It's a step nobody was running at all.
 
-We built a rebate-tier agent that tracks cumulative purchase volume against every vendor's tier schedule daily, flags the day a threshold clears, and files the claim before the vendor's window closes.
+We built a core-return agent that logs every returned core against its vendor's return window the moment it crosses the counter, flags it before the credit deadline, and files the claim before the window closes.
 
-One year in: unclaimed rebate exposure dropped from $41,000 to $3,100. That $3,100 is one vendor whose rate sheet changed mid-year without notice, a discrepancy the agent flagged and reconciled by hand, not a threshold that slipped past unclaimed.
+One year in: unclaimed core-credit exposure dropped from $29,500 to $2,200. That $2,200 is one core the vendor correctly rejected because the returned part's serial number didn't match the original sale, not a window that slipped past uncredited.
 
-Reply "TIER" and I'll walk you through the three pieces: the cumulative-volume tracker, the threshold-clear alert, and the claim-window filing, built so a rebate tier gets claimed the day it clears, not at annual reconciliation.
+Reply "CORE" and I'll walk you through the three pieces: the return-window tracker, the core-match validator, and the credit-claim filing, built so a core credit gets claimed the day the part comes back, not at month-end reconciliation.
