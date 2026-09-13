@@ -1,0 +1,7 @@
+[out:json][timeout:60];
+(
+  nwr["office"="estate_agent"](40.83,-74.10,40.92,-73.96);
+  nwr["office"="property_management"](40.83,-74.10,40.92,-73.96);
+  nwr["shop"="estate_agent"](40.83,-74.10,40.92,-73.96);
+);
+out center tags;

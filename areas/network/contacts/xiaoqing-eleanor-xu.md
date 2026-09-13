@@ -9,9 +9,9 @@ how_met: school
 status: cold
 sourced: 2026-07-31
 first_touch: ""
-planned_first_touch: 2026-08-31
+planned_first_touch: 2026-10-06
 last_touch: ""
-next_touch: 2026-08-31
+next_touch: 2026-10-06
 priority: high
 pirate_overlap: false
 source_urls:
@@ -121,76 +121,69 @@ that broke.
 takes it, and the week of 08-31 carries the same number of sends it carried
 before this pass. **Net change to the 71-send queue from this file: zero.**
 
-## Draft — first touch (email, send 2026-08-31)
+## Draft — first touch (email, send 2026-10-06)
+
+**⚠ REWRITTEN 2026-09-11 — the original elective-question draft expired on
+schedule and was replaced per its own pre-written fallback.** Its hook expiry was
+2026-09-08 (Seton Hall add/drop close); the file sat un-sent past that date. Per
+this file's own 2026-08-22 instruction — *"If this slips past 09-08, do not send
+it as written — rewrite it as a request for office hours and hold the elective
+question for the spring registration window"* — that is exactly what happened.
+No new research was needed: the CNBC/SLABS hook and the chair title were both
+**re-verified first-party 2026-09-11** (`shu.edu/profiles/xiaoqingxu.html`,
+re-fetched, both unchanged). The elective-sequencing question is **not
+discarded**, only deferred to the spring registration window per the original
+instruction — do not re-ask it before then.
 
 **Channel: email, from Kenneth's Seton Hall address.** Never LinkedIn — a
-LinkedIn request to your own department chair reads as bizarre. Office hours beat
-every message; this email exists to make the office visit make sense.
+LinkedIn request to your own department chair reads as bizarre.
 
-**⚠ Channel is NOT fully resolved — one lookup required, and it is Kenneth's, not a research task.**
 Her SHU profile publishes her **office (Jubilee Hall 609)** and her **direct line
 (973) 761-9209**, but her email renders as a link rather than plaintext.
 **Open https://www.shu.edu/profiles/xiaoqingxu.html and click the email link —
-your mail client opens with the address filled in.** Identical one-click path to
-the one already documented and confirmed on `chris-droussiotis.md` and
-`meryl-gonchar.md`. Extro did not decode it and does not need to.
+your mail client opens with the address filled in.** Same one-click path already
+confirmed on `chris-droussiotis.md`, `meryl-gonchar.md`, `john-saccoman.md` and
+`nathan-kahl.md`. Extro did not decode it and does not need to.
 
 **Prerequisites to send: NONE.** The one-click channel above is a five-second
 browser action inside the act of sending, not a research task assigned to
-Kenneth. *(This distinction is the `melissa-rosario.md` rule — a correction
-belongs in the artifact, not in a note about the artifact. Nothing in the message
-below needs editing before it goes.)*
+Kenneth.
 
-**⚠ Hook expiry: 2026-09-08 — HARD, 8 days after its own send date.** The email
-asks which two concentration electives to take. **Seton Hall add/drop and late
-registration close 2026-09-08** (verified first-party 2026-08-05); classes begin
-2026-08-31. After 09-08 the question is unanswerable and the email becomes small
-talk from a stranger. **If this slips past 09-08, do not send it as written** —
-rewrite it as a request for office hours and hold the elective question for the
-spring registration window.
+**Hook expiry: NONE.** The rewritten ask (office hours) names no date, season or
+counting number — unlike the original, this version does not decay.
 
 **Evidence:**
 
-- role — "Department Chair and Professor of Finance," Department of Finance; Ph.D., CFA; Jubilee Hall Room 609; (973) 761-9209 — https://www.shu.edu/profiles/xiaoqingxu.html (retrieved 2026-08-22)
-- role — Listed as "Department Chair and Professor of Finance" on the Department of Finance faculty page and again on the B.S. Mathematical Finance program page — https://www.shu.edu/finance/faculty.html + https://www.shu.edu/academics/bs-mathematical-finance.html (both retrieved 2026-08-22)
-- work — Her SHU profile carries the media item "Finance Professor Featured on CNBC" / "Professor Xu speaks to CNBC about SLABS." — https://www.shu.edu/profiles/xiaoqingxu.html (retrieved 2026-08-22)
-- tie — The B.S. Mathematical Finance concentration requires at least two (6 credits) of: BFIN 4230 Portfolio Analysis, BFIN 4234 Futures, Options and Other Derivatives, BFIN 4250 Fixed Income Analysis, BFIN 4255 Financial Modeling, BFIN 4262 Corporate Risk Management — https://www.shu.edu/academics/bs-mathematical-finance.html (retrieved 2026-08-22)
+- role — "Department Chair and Professor of Finance," Department of Finance — https://www.shu.edu/profiles/xiaoqingxu.html (re-verified 2026-09-11)
+- work — Her SHU profile carries the media item "Finance Professor Featured on CNBC" / "Professor Xu speaks to CNBC about SLABS." — https://www.shu.edu/profiles/xiaoqingxu.html (re-verified 2026-09-11)
 
-**Subject:** Math Finance '29 — elective sequence for a markets track
+**Subject:** Following up — Math Finance '29, office hours
 
 > Professor Xu —
 >
-> Kenneth Lionel, B.S. Mathematical Finance, class of '29, 3.9. Starting my
-> second year, aiming at a markets seat — sales and trading, or trading at an
-> asset manager.
+> Kenneth Lionel, B.S. Mathematical Finance, class of '29, 3.9. Second year,
+> aiming at a markets seat — sales and trading, or trading at an asset manager.
 >
-> One question, and it's about sequencing rather than advice in general.
+> I'd written you a question about elective sequencing but let add/drop close
+> before I sent it, so it doesn't work as a first email anymore. I'd still like
+> to ask it — just in person, if that's easier. Could I stop by office hours
+> sometime this semester?
 >
-> The concentration has me picking at least two from BFIN 4230 Portfolio
-> Analysis, 4234 Futures/Options and Other Derivatives, 4250 Fixed Income
-> Analysis, 4255 Financial Modeling and 4262 Corporate Risk Management. Markets
-> recruiting runs early, so I need the right two now rather than eventually.
->
-> Which two, and in what order, for that target? If the honest answer is "take
-> three," I'll take three.
->
-> I'm asking you specifically because your profile has you on CNBC on SLABS.
-> Securitised fixed income is where the math in this degree actually cashes out
-> into a desk, and it's the part of that elective list I can't rank on my own.
->
-> I'll bring the longer version to office hours once the semester is running.
-> Sending it in week one because picking wrong costs me a year.
+> I'm asking you specifically because your profile has you on CNBC talking
+> about SLABS. Securitised fixed income is where the math in this degree
+> actually cashes out into a desk, and it's the part of the concentration I
+> can't rank on my own yet.
 >
 > Kenneth Lionel
 > B.S. Mathematical Finance '29
 
-**Length:** ~165 words. Email, no character ceiling.
+**Length:** ~110 words. Email, no character ceiling.
 
-**Trade check.** One ask, answerable in a single line, from the person whose role
-makes answering it appropriate and who probably enjoys answering it. **The give
-is demonstrated preparation**: the five course codes are quoted off the program
-page rather than asked about, which proves he read before he wrote. No meeting is
-requested — the office visit is *offered by Kenneth*, not demanded of her. Fair.
+**Trade check.** One ask — a five-minute office-hours visit, offered on her own
+schedule, not a call or a favor — from the person whose role makes it
+appropriate to ask. The give is the same demonstrated preparation as the
+original draft: the CNBC/SLABS reference proves he read her page, not just her
+name.
 
 **⚠ Deliberate omission: the draft never mentions that she is the chair.**
 
@@ -237,6 +230,7 @@ a computed follow-up.)*
 
 ## Touchpoints
 
+- 2026-09-11 — **Draft rewritten per its own 08-22 fallback instruction, hook expiry re-verified.** The elective-question draft's hard expiry (2026-09-08, SHU add/drop close) passed unsent three days ago while `next_touch` still read 2026-08-31 — a stale, overdue, unsendable draft counted as sendable. Re-fetched `shu.edu/profiles/xiaoqingxu.html` first-party: chair title and CNBC/SLABS media item both unchanged. Rewrote the draft as an office-hours request (the file's own pre-approved fallback), staged 2026-10-06 after a faculty-lane `next_touch` collision sweep (nothing else scheduled that week; nearest neighbors Schild 09-28 and Saccoman 10-13). Elective question deferred to spring per the original instruction, not discarded. No contact made.
 - 2026-07-31 — Sourced by extro from the Department of Finance faculty page, her own SHU profile, and the B.S. Mathematical Finance program page. No contact. Gated behind `hongfei-frank-tang.md`, first touch staged 2026-10-26.
 - 2026-08-22 — **Seat re-verified first-party on three SHU pages and found CHANGED: now "Department Chair and Professor of Finance."** Gate on `hongfei-frank-tang.md` removed, priority raised medium → high, first touch moved 2026-10-26 → **2026-08-31** into Tang's vacated slot. Draft written. No contact.
 

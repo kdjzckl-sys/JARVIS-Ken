@@ -386,3 +386,181 @@ working recipe is already in the repo — `unity-trendsetters-brand/render-04.sh
 Each shot cold-starts Chrome (~2 min) and leaves orphans that will exhaust memory across a
 batch — one render run was killed by the OS for it. Kill only processes whose command line
 contains `--headless`; a blanket `chrome.exe` kill takes Kenneth's browser down with it.
+
+## 2026-09-08 — Personal-profile post. The page has no reach; Kenneth's profile is the channel.
+
+Kenneth asked to continue the LinkedIn thread with a post for his own profile. Package in
+`linkedin-personal-post-2026-09-08.md`: two strategic variants (event-forward vs
+guest-acquisition), asset spec, tagging order, and today's sequence.
+
+**The launch package had the hierarchy backwards.** It wrote the company page post in full and
+left the personal post as one clause ("every eboard member reshares"). But the page has zero
+followers and Kenneth's profile has a real network, so on 09-08 his profile IS the club's
+LinkedIn distribution. Native post, not a reshare — a bare reshare of a zero-follower page
+starts from nothing. Both posts also opened on the same line ("Forty-five minutes across the
+table"), which in overlapping feeds reads as one ad posted twice; the personal cut now opens
+differently and runs ~20 minutes behind the page.
+
+**"Unity × Soho House" is a framing that should not ship.** Soho House is the venue, not a
+partner, and a co-brand lockup claims a relationship the house never agreed to — the exposure
+lands on Gaiters, whose access opened the room, not on the club. Copy says "Ludlow House";
+no @-tag of Soho House or Ludlow House. The flyer already got this right.
+
+**Asset bug caught before posting.** The A4 flyer is 1588×2246 = 0.707 aspect, below LinkedIn's
+4:5 feed floor, so it letterboxes or centre-crops and the footer carrying the ticket deadline is
+exactly what falls off. Use `journey-square.png` (1080×1080). The A4 is a print asset. A 4:5
+reflow of `journey-square.html` was NOT done — it changes a design Kenneth signed off on.
+
+**New blocker, and it threatens the highest-value post of the semester.** The whole 09-15 recap
+plan rests on photographs shot inside Ludlow House, and nobody has checked whether a Soho House
+property permits it — the houses run a member-privacy photography rule that varies by house and
+by area. If the answer on Monday morning is no, `ce-0015` (no student-generated content, open
+since 08-30) does not get closed and there is no time to replace the asset. Get it in writing
+from Gaiters, and assign the camera in the same message. Fallback if refused: exteriors at 139
+Ludlow, verbatim 12:25 quotes as navy text cards, and the one number.
+
+**Unchanged and now on three surfaces:** `[LINK]` and the seat integer (`ce-0008`, day 10).
+
+## 2026-09-08 — Brand routes, continued. Route A stands; its proof is a permission nobody has.
+
+Kenneth asked to continue the thread on the three brand routes for the Unity LinkedIn page.
+Written to `linkedin-brand-routes-2026-09-08.md`: the call restated, three facts that landed
+after §2 was written, the fallback, and an enforceable rule set.
+
+**The call is unchanged — Route A page / Route C copy / Route B recaps — but it is sharper now.**
+A zero-follower tagline is never read in a feed; it is read on the profile by someone doing
+diligence before Monday. That reader is exactly wrong for Route C contrarian register, which
+reads as defensive rather than sharp. Route A wins harder than §2 argued.
+
+**Route A's only proof is the 09-15 recap, and the recap needs a photography permission that
+does not exist yet.** §2 called the risk "access is a promise you have to keep" — abstract.
+Concrete: strip the photographs and the page is a tagline claiming access it cannot show, all
+semester. Choosing Route A today is placing the page's credibility on an unobtained permission
+six days out. Still the right bet, but place it with the fallback built.
+
+**The fallback is Route B and it needs no permission.** It runs on verbatim 12:25 student
+quotes plus one number, both already instrumented. So a second named person gets assigned
+Monday alongside the camera — quotes in writing, ten minutes. That is the only recap material
+Soho House cannot refuse.
+
+**Stale blocker caught: `ce-0008` is closed and has been since 09-02.** Both LinkedIn packages
+written today carry it as "open since 08-30" and hold `[N]`. `journey-instruments.md` and
+`state.md` both record 60 in the room / **30 Seton Hall** on 09-02. Each new file was written
+from the prior post package instead of the instrument file that owns the number. Copy can say
+**"30 Seton Hall seats"** — `ce-0026` measured specific 9.9% vs general 8.4%. Not a live
+remaining count; no "X of 30 left" without a real Eventbrite number. `[LINK]` is now the only
+blocker on the copy, not two.
+
+**The drift test, for the charter:** Route A promises access, so before every post — *can this
+post name the room?* A classroom panel does not get a Route A post, it gets a Route B post.
+That is what stops the tagline indicting the club the moment the second event is ordinary.
+
+
+## 2026-09-08 (late) — Final push, positions shipped, exit-survey form still unbuilt.
+
+Three artifacts written tonight, plus an unrelated Celebrate! Maya Project package (see
+`areas/content/maya-project/`).
+
+**`journey-final-push-2026-09-08.md`** — three marketing ideas for the four days to ticket
+close (Sat 09-12, 11:30 PM): the unbranded forwardable block assigned 8 eboard x 3 group chats,
+a faculty ask that writes the professor's line for them, and a guest-reveal series that sells
+the paired format instead of the event. Plus a daily deadline story Wed-Sat. **All three are
+inert without `[LINK]`** — the Eventbrite URL is now the constraint on the entire push, not on
+one line of copy. The correct read: build the Eventbrite Tuesday, run everything Wednesday.
+
+**`unity-positions-package-2026-09-08.md`** — §5's eight seats turned into what a student
+actually sees: a public role sheet (ownership + metric + **hours/week** + who it's for, with the
+internal "if the seat is empty" column deliberately cut), the recruitment post for LinkedIn and
+IG, and an 8-question application. Application design: ask what they have already done, never
+how they describe themselves. Q3 ("what does that seat own, in your own words") is the cheap
+filter. **Publish Wed 09-16, behind the recap** — the recruitment post's asset is a 09-14
+photograph, which makes the camera assignment load-bearing for a second reason.
+
+Hours/week figures are estimates, not measurements. Flagged as such; Kenneth sets them.
+
+**`areas/unity/exit-survey-runbook.md`** — the ten questions already exist as a complete Apps
+Script (`journey-exit-survey.gs`, 295 lines, syntax-verified tonight). **It has never been
+run** — there is no form URL anywhere in the repo, which is the actual gap, not the authoring.
+Five-step runbook, plus the ownership warning: whichever Google account runs it permanently owns
+the responses, so not `astanwa@`. QR generator already exists and takes the short link.
+
+**2026-09-09 (00:0x) — two PDFs out, exit-survey project staged in the right account.**
+`Unity-Trendsetters-Package.pdf` (this folder) bundles the final push + positions + survey
+runbook for the partner conversation; `DuBois-Screening-4-Posts.pdf` sits in
+`areas/content/maya-project/`. Both rendered from the markdown through a house print stylesheet
+(navy/gold, Georgia headings) via headless Chrome — the converter lives in the session
+scratchpad, not the repo.
+
+The exit-survey Apps Script is now **created, named and saved in kenneth.lionel73@gmail.com**
+(project `1Mz-EpG2...`), driven through the browser-use `kenneth-lionel73` Chrome profile over
+raw CDP because the Google connector is still bound to `astanwa@`. Two things learned worth
+keeping: **Monaco's auto-indent corrupts a CDP `Input.insertText` paste** (every line gains the
+previous line's indentation) — set `monaco.editor.getModels()[0].setValue()` instead, which
+matched the source byte-for-byte at 13,185 chars. And the run stops at the OAuth consent screen
+by design: clicking through a permissions grant is Kenneth's, not an agent's. Four clicks left.
+
+## 2026-09-09 — Flyer carries a named guest. Two render defects found on the way out.
+
+Kenneth asked to add **Alyssa Hardy — Vogue** to the navy flyer as one of the guest speakers.
+The flyer had **no speaker block at all** — it ran eyebrow → display → deck → pitch → arc →
+Date/Day → footer, and never named a human. Added a `THE GUESTS` band between the arc rule and
+the Date/Day columns, styled as a peer of those two blocks (gold label, Instrument Serif name,
+grey outlet line) with its own hairline under it. Vertical rhythm reflowed to make room, taking
+it from the ~20mm of dead space that sat under `.pitch`: arc 187→176mm, rule-details 204→188mm,
+guests band at 194mm, rule at 217.5mm, Date/Day 212→224mm. Footer untouched at 260mm.
+
+The band is a flex `.guest-row` holding one `.guest` card, so a second and third name drop in as
+siblings with no layout work. **Only one guest is on it.** "The Guests" is plural against a list
+of one — the moment Kenneth hands over the rest of the lineup they go in; until then the flyer
+claims nothing it can't back. No title was invented for her beyond the outlet he gave.
+
+**Two defects found by looking at the render, both older than this change.**
+
+1. **The type silently falls back to Georgia.** The fonts came from a Google Fonts `@import`, so
+   every export was one flaky fetch away from shipping the wrong flyer — and one of tonight's
+   renders did exactly that: Instrument Serif dropped, Georgia came in ~8% wider, and the render
+   looked *plausible*, not broken. That is the dangerous kind. Instrument Serif (roman + italic)
+   and Source Sans 3 (variable, one file covers 300–600) are now **embedded as base64 woff2,
+   latin subset** — same pattern the logo's AntonUT/KaushanUT already used. The render is offline
+   now. HTML went 78KB → 176KB, which is the correct trade.
+
+2. **The PDF was never actually A4.** With no `@page` rule, `--print-to-pdf` defaulted to Letter
+   and spilled onto a second page. Fixed with `@page { size: 210mm 297mm; margin: 0 }` plus a
+   print block. **The print block then lost the cascade** — a media query adds no specificity, so
+   sitting above the screen `body { display:flex; padding:10mm }` rule it was overridden *in
+   print*, and the PDF came out mat-shifted and clipped at the right edge while still reporting
+   1 page / A4 / correct MediaBox. Every mechanical check passed on a broken file. The block now
+   lives last in the stylesheet. Verified by re-rendering the print stylesheet as `@media all`
+   and looking at it — the check that actually caught it.
+
+**`render-flyer.sh` added** so none of this gets re-derived. It strips the 10mm screen mat into a
+temp copy before the screenshot (the mat overflows the 794px window and clips the right edge —
+this bit me first), shoots the PNG at 2x, prints the PDF, asserts pages/raster/MediaBox, and
+copies both to `Downloads/`. That last step closes the standing hazard from 09-06: exports live
+in two places and nothing synced them.
+
+Current exports, all verified by eye: `journey-flyer.png` 1588×2246,
+`The-Journey-Flyer-Navy.pdf` 1 page / A4 / 0 raster / 5 embedded fonts, plus
+`Downloads/the-journey-flyer-a4.png` and `Downloads/The-Journey-Flyer-Navy.pdf`.
+
+**Not done, deliberately.** `journey-square.html` (the 1080×1080 Instagram cut) does **not**
+carry the guest line and still loads fonts over the network. It is the same design and gets
+posted alongside the A4, so the two disagree right now. Kenneth asked for the navy flyer; the
+square is a one-line follow-up once the full guest list exists, and it should get the embedded
+fonts at the same time.
+
+## 2026-09-11 — Second guest on the navy flyer: Nicole Miles, Lazard Asset Management
+
+Dropped in as a sibling `.guest` card inside the existing `.guest-row`, exactly as 09-09 predicted
+— no layout work, no rhythm reflow, footer and every rule at the same mm. The flex gap (16mm)
+placed the second column off the width of Alyssa's card, and "Lazard Asset Management" holds one
+line at 3.9mm Source Sans 3 with room to spare; verified by looking at the render, not by
+inspecting the markup. "The Guests" is now plural against an actual pair.
+
+No title invented for her beyond the firm Kenneth gave, same rule as Alyssa/Vogue.
+
+Re-exported through `render-flyer.sh`: `journey-flyer.png` 1588×2246,
+`The-Journey-Flyer-Navy.pdf` 1 page / A4 / 0 raster, and both copies shipped to `Downloads/`.
+
+**Still not done, same as 09-09.** `journey-square.html` carries no guest line at all and still
+pulls fonts over the network — the square and the A4 now disagree by two names instead of one.

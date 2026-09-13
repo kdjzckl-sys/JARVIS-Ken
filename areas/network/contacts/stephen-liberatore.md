@@ -14,6 +14,16 @@ last_touch: ""
 next_touch: 2026-09-08
 priority: high
 pirate_overlap: false
+email: ""
+email_pattern: ""
+email_pattern_basis: ""
+linkedin: "https://www.linkedin.com/in/stephen-m-liberatore-cfa-837b45233/"
+phone: ""
+inbox: ""
+channel: linkedin
+channel_source: "https://www.linkedin.com/in/stephen-m-liberatore-cfa-837b45233/"
+channel_verified: none
+channel_checked: 2026-09-10
 source_urls:
   - https://fiasi.org/the-nuclear-renaissance-financing-the-global-expansion/
   - https://fiasi.org/events/event/2026-09-25-the-nuclear-renaissance-financing-the-global-expansion-2/
@@ -113,6 +123,24 @@ below is better anyway.
 
 **Follow-up trigger: no reply by 2026-09-25 → do not chase before the event.** Use the
 post-event note on **2026-10-01**.
+
+⛔ **SEND-BLOCKER FOUND 2026-09-08 — the note calls Kenneth a "Seton Hall freshman" and the
+CRM's own most-recently-derived fact says he is not.** `vina-reddy.md` records, first-party
+from `shu.edu/academics/academic-calendar.html` retrieved 2026-08-30, that **SHU classes began
+Monday 2026-08-31** and that *"second year"* is *"exactly true from 2026-08-31."* Kenneth is
+class of 2029. Two live drafts in this CRM therefore make contradictory claims about the same
+person on the same date, and both cannot be right.
+
+This file does **not** resolve it, because the resolution is Kenneth's: `CLAUDE.md` still
+describes him as a freshman, and an agent must not overwrite a self-description on inference.
+**But the word may not go out unexamined** — it is the second clause of the note, to a Senior
+Managing Director, and being wrong about your own year is the cheapest possible way to look
+careless. **Before sending: confirm the word, and if it changes, re-derive the character count
+against the new string (`les-00004`) — the current 286 has 14 characters of margin, and
+"sophomore" is one character shorter than "freshman" plus nothing else moves.**
+
+The rest of the note is unaffected: the panel reference, the question and the easy out all
+stand.
 
 > Stephen - cold note, no mutual. Seton Hall freshman, math finance. Saw you're on the ESG panel at FIASI's nuclear financing session Sept 25. The part I can't resolve on my own: how do you underwrite 15-year construction risk in a tenor that has to price today? Not asking for a meeting.
 

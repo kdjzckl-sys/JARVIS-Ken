@@ -2,7 +2,7 @@
 employer: Barclays
 role: Global Transaction Banking Analyst Summer Internship Program 2027 New York City
 lane: fit-other
-status: open
+status: closed
 term: Summer 2027 (10 weeks, 745 Seventh Ave)
 class_years: "\"pursuing an undergraduate degree and have a target graduation date within one year of the conclusion of this internship\""
 eligible: no                      # KENNETH OVERRIDE 2026-09-03 - applying regardless of the stated graduation window
@@ -18,7 +18,7 @@ source_urls:
   - https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4459598650
 lead_urls: []
 crm_link: ""
-packet: drafted
+packet: none
 cv_variant: "FINANCE"
 sourced: 2026-09-03
 applied: ""
@@ -44,3 +44,12 @@ Class of 2028 required. Kenneth is 2029. **No.**
   class year + lane; not a watch item because the 2028-cycle version would still be off-lane.
 
 - 2026-09-03 (later) — **Kenneth override:** "apply to anything regardless of the graduation date because if I can do the work that's all that matters." Status forced to open; eligibility line kept verbatim so the board still shows what the posting says. Packet = the FINANCE resume + the profile.yml answer sheet; no letter unless the portal asks.
+
+- 2026-09-10 - **CLOSED. No US/Americas GTB Summer Analyst 2027 posting exists on Barclays' own
+  board** (`search.jobs.barclays`). A full Global Transaction Banking sweep returns only **London**
+  and **Dublin** GTB Summer Internship Programme 2027 requisitions (both HTTP 200), plus a London
+  Graduate Programme and a Paris off-cycle.
+- 2026-09-10 - **Doubly blocked, and both are recorded so this is never re-sourced:** the EMEA
+  postings gate on *"the summer of your penultimate year of university"* (**class of 2028, not
+  his**) and require a **UK legal right to work**. **The stored score of 15 was correct.** The
+  sweep's 404 on the stored apply URL is therefore a true dead link, not a bot wall.

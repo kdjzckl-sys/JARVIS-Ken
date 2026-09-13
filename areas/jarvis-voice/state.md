@@ -18,3 +18,5 @@ Multi-channel rework shipped 2026-05-22 (commits `5b02c13`, `0ff1a17`, `ec41b87`
   **Kill check:** 2026-10-01
 
 ## Recent context
+
+2026-09-10 — **C: drive hit 100% disk** (16-160MB free). Pirate's alumni sweep was blocked for ~1h; background sweeps died with `No space left on device`; ~150MB of week-old `%TEMP%` files cleared to finish the run. Scheduled sweeps will hit the same wall. Related: `memory/project_wsl_docker_sigbus.md` (I/O errors that look like corruption are usually C: full — check `Get-Volume C` first, not WSL `df`).

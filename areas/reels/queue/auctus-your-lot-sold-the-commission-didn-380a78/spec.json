@@ -1,0 +1,21 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "Your lot sold. The commission didn't post.",
+  "stat": {
+    "value": "Sold ≠ Settled",
+    "label": "Lot sale matched to commission settlement, per auction",
+    "imagePrompt": "dark cinematic auction house floor, gavel and equipment lot under a spotlight, no faces, minimal"
+  },
+  "outro": "Comment the last lot that sold clean but sat unsettled. I'll send the sale-to-settlement trigger, the match rule, and the agent that runs it. (//lotgap)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought they had a payout-speed problem. They had a sale-to-settlement seam.\nThe gavel drops and the lot's sold in the room. The commission — the thing that actually gets paid — waits for someone to reconcile the sale sheet back at the office, not the moment the lot closes.\n→ @auctussystemsandops (//lotgap)",
+  "hashtags": [
+    "#equipmentauction",
+    "#estatesales",
+    "#auctionhouse",
+    "#opsautomation",
+    "#agenticAI"
+  ]
+}

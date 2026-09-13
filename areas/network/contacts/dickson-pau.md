@@ -14,6 +14,16 @@ last_touch: ""
 next_touch: 2026-12-02
 priority: high
 pirate_overlap: false
+email: ""
+email_pattern: ""
+email_pattern_basis: ""
+linkedin: "https://www.linkedin.com/in/dicksonpau/"
+phone: 212.756.3395
+inbox: ""
+channel: linkedin
+channel_source: "https://firstmanhattan.com/team/pau-dickson"
+channel_verified: verified
+channel_checked: 2026-09-10
 source_urls:
   - https://firstmanhattan.com/team/research-team
   - https://firstmanhattan.com/team/pau-dickson

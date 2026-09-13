@@ -1,0 +1,21 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "Your drone flew the inspection. Billing didn't.",
+  "stat": {
+    "value": "Flown ≠ Invoiced",
+    "label": "Completed inspection flights matched to invoice, per site",
+    "imagePrompt": "dark cinematic industrial inspection drone hovering near a cell tower or pipeline at dusk, minimal, no faces"
+  },
+  "outro": "Comment the last inspection flight that closed clean but sat uninvoiced. I'll send the flight-to-invoice trigger, the match rule, and the agent that runs it. (//dronegap)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought they had a reporting problem. They had a flight-to-invoice seam.\nThe pilot logs the inspection flight complete the moment the drone lands. Someone reconciles that flight log six site-visits running before anyone bills it, which is what makes it embarrassing and not just expensive.\n→ @auctussystemsandops (//dronegap)",
+  "hashtags": [
+    "#droneinspection",
+    "#industrialinspection",
+    "#assetops",
+    "#opsautomation",
+    "#agenticAI"
+  ]
+}

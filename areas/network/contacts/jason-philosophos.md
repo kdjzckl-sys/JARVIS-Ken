@@ -14,8 +14,17 @@ last_touch: ""
 next_touch: 2026-09-24
 priority: high
 pirate_overlap: false
-blocked_by: ""
+email: ""
+email_pattern: ""
+email_pattern_basis: ""
+linkedin: "https://www.linkedin.com/in/jason-philosophos-3a13665/"
+phone: ""
+inbox: ""
 channel: linkedin
+channel_source: "https://sidoti.com/management"
+channel_verified: verified
+channel_checked: 2026-09-10
+blocked_by: ""
 source_urls:
   - https://sidoti.com/management
   - https://sidoti.com/

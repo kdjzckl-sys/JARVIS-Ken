@@ -32,3 +32,8 @@
 - 2026-08-27 11:16 | [audit mode] Mini-audit (Wire 2): the attack class 'schema-code-drift-startup-as | slug: audit-mode-mini-audit-wire-2-the-attack-class-sc
 - 2026-08-31 11:11 | [audit mode] Mini-audit (Wire 2): the attack class 'layered rate limits sized ag | slug: audit-mode-mini-audit-wire-2-the-attack-class-la
 - 2026-09-01 12:40 | [audit mode] Mini-audit (Wire 2): the attack class 'authority-relative-urls-oaut | slug: audit-mode-mini-audit-wire-2-the-attack-class-au
+- 2026-09-08 11:34 | [audit mode] Mini-audit (Wire 2): the attack class 'fail-closed configuration de | slug: audit-mode-mini-audit-wire-2-the-attack-class-fa
+- 2026-09-10 05:59 | [audit mode] Mini-audit (Wire 2): the attack class 'signature-attestation-claim- | slug: audit-mode-mini-audit-wire-2-the-attack-class-si
+- 2026-09-11 22:08 | [Context from areas/auctus/mercedes/2026-09-10-weekly-pulse-run-your-standard-me | slug: context-from-areasauctusmercedes2026-09-10-weekl
+- 2026-09-11 22:39 | [audit mode] Mini-audit (Wire 2): the attack class 'structured-logging-redaction | slug: audit-mode-mini-audit-wire-2-the-attack-class-st
+- 2026-09-12 11:21 | [audit mode] Mini-audit (Wire 2): the attack class 'oauth-scope-token-lifetime-t | slug: audit-mode-mini-audit-wire-2-the-attack-class-oa

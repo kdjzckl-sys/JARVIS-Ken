@@ -14,6 +14,16 @@ last_touch: ""
 next_touch: 2026-09-14
 priority: high
 pirate_overlap: false
+email: ""
+email_pattern: ""
+email_pattern_basis: ""
+linkedin: ""
+phone: ""
+inbox: ""
+channel: unspecified
+channel_source: ""
+channel_verified: none
+channel_checked: 2026-09-10
 source_urls:
   - https://www.tdsecurities.com/ca/en/bid-out-episode-84
 ---

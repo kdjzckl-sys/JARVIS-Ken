@@ -33,6 +33,24 @@ _inbox-processor update 2026-06-24_
 ## Recent context (added)
 2026-06-24 — Chairman flagged both Stanton (P0) and leads cold (P1) for the 3rd time. Sequences are staged; Kenneth is the only blocker.
 
+---
+_inbox-processor update 2026-09-10_
+
+## Open threads (added)
+- **BMW accounting lane: saturating fast, high cost-per-run** — As of 2026-09-09, 17 of 52 candidates already absorbed (rolling up faster than the 4 standing verticals). 09-10 overnight run cost $29 with autoresearch. Lane note in `bin/loops/nightly-vertical.py` promises "weekly dated NJ/NY accounting M&A signal" but Aug 5–Sep 8 produced only 2; ZERO direct dials exist in this segment (switchboard-real only). Recommendation: rewrite the Wednesday lane note to lead with firm newsrooms + IPA Top 500 instead of trade-press M&A, and cap or pause autoresearch until yield review.
+
+## Recent context (added)
+2026-09-10 — BMW accounting vertical flagged: saturation + $29/run cost unsustainable. Decide: cap autoresearch or pause the lane.
+
 2026-08-17 (Mercedes) — **The 267-row dataset blocker has a partial free solution.** DCA Division of Fire Safety publishes a Uniform Fire Code Annual Registry naming the fire-code enforcing agency for every one of NJ's 564 municipalities, free, primary, refreshed quarterly (Q2 April 2026 pulled and reconciled: 611 LEAs, 201 fire-dept / 185 municipality / 83 district / 89 state / 52 county). It does NOT give the CCO-vs-smoke-only split, so TownDesk stays blocked — but it does give the office to call for every town, which was old Gap 12 and a large share of Gap 1's phone-tag cost. Separately, P.L. 2025 c.19 changed the statewide certificate itself (extinguisher struck, secondary-power-source label added, CSACMAPFEC -> CSACMASPSIL) with a 2027-02-03 licensure deadline, giving the wedge a dated statewide trigger that works in all 564 towns including smoke-only ones. Recommended lead changes from Permit Sweep alone to "Who Signs It" + "c.19 Countdown" bundle with Permit Sweep attached. Not a bet shift — a cheaper path to the same bet. Worth a look before the next `/compass refresh`. Brief: `JARVIS/wiki/raw/agents/mercedes/2026-08-17-nj-resale-inspection-c19.md`
 
 2026-08-28 — **New project opened under Auctus: Keel** (`projects/keel.md`). Productizes the JARVIS attention layer into a repeatable install Auctus sells as a retainer, rather than another consulting engagement. Research complete, nothing built. Hard constraints already fixed by the research: connector-first only, phone is a console never an executor, no unattended computer-use, price against the human EA benchmark not the SaaS one. Next move is Phase 0 — 12 operator conversations off the existing pipeline, which costs nothing and can kill it. **Kill check 2026-11-28.** Briefs: `JARVIS/wiki/raw/agents/{mercedes,vision,berkshire,aston}/2026-08-28-*.md`
+
+---
+_lambo update 2026-09-11_
+
+## Open threads (added)
+- **[GATE] Keel Phase-0 gate review — Mon 09-14** — Dial window closed 09-11. Score: 2 tagged conversations logged (Librett + KeyVest Day-7 on 09-08), 2 emails sent (Lenin Paredes + Raymond Loffredo 09-10), 1 dial block 09-10 9:30-11:30am ET with outcomes not yet logged. Yes/maybe count is 0 per log. **Kenneth must log today's and 09-10 dial outcomes before Monday, then score the gate (≥4 yes = Phase-0 PASS).** Project: `projects/keel.md`.
+
+## Recent context (added)
+2026-09-11 — Keel Phase-0 dial window closed. Gate scoring deferred to Kenneth Mon 09-14. Scorecard in lambo log.csv row 09-11.

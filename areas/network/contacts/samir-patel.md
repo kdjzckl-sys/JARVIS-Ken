@@ -14,6 +14,16 @@ last_touch: ""
 next_touch: ""
 priority: medium
 pirate_overlap: false
+email: ""
+email_pattern: ""
+email_pattern_basis: ""
+linkedin: "https://www.linkedin.com/in/samir-patel-281492a"
+phone: ""
+inbox: ""
+channel: linkedin
+channel_source: "https://www.linkedin.com/in/samir-patel-281492a"
+channel_verified: none
+channel_checked: 2026-09-10
 blocked_by: david-silber.md
 source_urls:
   - https://api.brokercheck.finra.org/search/individual?query=Samir%20Patel&wt=json

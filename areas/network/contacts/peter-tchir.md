@@ -14,8 +14,17 @@ last_touch: ""
 next_touch: 2026-10-26
 priority: medium
 pirate_overlap: false
-blocked_by: ""
+email: ""
+email_pattern: ""
+email_pattern_basis: ""
+linkedin: "https://www.linkedin.com/in/peter-tchir-a6258658/"
+phone: ""
+inbox: ""
 channel: linkedin
+channel_source: "https://www.linkedin.com/in/peter-tchir-a6258658/"
+channel_verified: verified
+channel_checked: 2026-09-10
+blocked_by: ""
 source_urls:
   - https://academysecurities.com/about/leadership/
   - https://academysecurities.com/advisory/macro-strategy-insights/

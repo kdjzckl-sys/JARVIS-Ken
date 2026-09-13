@@ -1,0 +1,21 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "Your window round finished. Billing didn't.",
+  "stat": {
+    "value": "Cleaned ≠ Closed",
+    "label": "Round completion matched to invoice release, per building",
+    "imagePrompt": "dark cinematic high-rise facade at dusk, squeegee and bucket on a windowsill, no faces, minimal"
+  },
+  "outro": "Comment the last round that finished clean but sat unbilled. I'll send the round-close-to-invoice trigger, the match rule, and the agent that runs it. (//windowclose)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought they had a billing-speed problem. They had a round-close-to-invoice seam.\nThe crew logs the building done in the field. The invoice — the thing that actually gets paid — waits for someone to close the batch back at the office, not the moment the round ends.\n→ @auctussystemsandops (//windowclose)",
+  "hashtags": [
+    "#facadecleaning",
+    "#buildingservices",
+    "#commercialcleaning",
+    "#opsautomation",
+    "#agenticAI"
+  ]
+}

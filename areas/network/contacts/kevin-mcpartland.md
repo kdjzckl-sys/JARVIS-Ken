@@ -14,6 +14,16 @@ last_touch: ""
 next_touch: 2026-12-15
 priority: high
 pirate_overlap: false
+email: kevin@kevinonthestreet.com
+email_pattern: ""
+email_pattern_basis: ""
+linkedin: "https://www.linkedin.com/in/kevinmcpartland"
+phone: ""
+inbox: ""
+channel: email
+channel_source: "https://kevinonthestreet.com/"
+channel_verified: verified
+channel_checked: 2026-09-10
 source_urls:
   - https://www.greenwich.com/member/kevin-mcpartland
   - https://kevinonthestreet.com/

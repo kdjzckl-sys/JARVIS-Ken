@@ -14,6 +14,16 @@ last_touch: ""
 next_touch: 2026-09-05
 priority: high
 pirate_overlap: false
+email: ""
+email_pattern: ""
+email_pattern_basis: ""
+linkedin: ""
+phone: ""
+inbox: ""
+channel: unspecified
+channel_source: ""
+channel_verified: none
+channel_checked: 2026-09-10
 source_urls:
   - https://www.pgim.com/us/en/individual/about-us/biographies/investments/michael-gormally
 ---
@@ -129,3 +139,22 @@ third unprompted message.
   Analyst Program (Portfolio Analysis Group, Newark)** should be added to
   `areas/network/internship-monitor.md` Tier 1. It is NJ-local, buy-side, and
   fixed-income — an unusually good fit that the monitor currently misses.
+- **⭐ 2026-09-08 — the reason this thread is now worth more than it was, and it is not about him.**
+  The career board carries **PGIM's 2027 Public and Private Credit Sophomore
+  Externship** (Newark, 2027-01-05 to 01-07, score 87 — the highest-scoring
+  untimed item on the board). Its eligibility reads *"graduating between December
+  2028 and May 2029"* and selected participants complete **"first-round interviews
+  for the 2028 Summer Internship Program"**, travel and lodging paid. Kenneth is
+  dead-centre eligible. **Nothing in this file changes because of that** — the
+  draft, the ask and the date are untouched — but two things follow. (1) A reply
+  from Gormally is now worth materially more than a generic markets contact,
+  because he sits inside the house running that programme. (2) ⛔ **The note must
+  still not mention it.** Asking a sitting PM about a student externship on a cold
+  first touch converts a good trade into a favour request, and the whole design of
+  this draft is that it asks for two sentences and nothing else. The externship is
+  hunter's item and Kenneth's application — not this thread's ask.
+- **2026-09-08 — no date was moved on this file, deliberately.** `next_touch`
+  stays **2026-09-05 and overdue**. It has already rolled 08-17 → 08-24 → 09-05,
+  and this file's own log says the block is Kenneth clicking send, not
+  verification. Rolling it a fourth time is the mechanism that produced 145
+  contacts and zero sends. It stays overdue until it is sent or dropped.

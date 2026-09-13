@@ -17,6 +17,149 @@ at risk: <what breaks this>
 
 ## Events
 
+## 2026-09-12 — THE BINDING CONSTRAINT, IN ONE LINE
+
+**Unchanged for four weeks and still not a sourcing problem: the CRM now holds 47 written drafts against
+`44 drafted / 33 sourced / 0 sent`, so every event on this page is short of speakers for exactly one
+reason — no invitation has ever left Kenneth's outbox.**
+
+### What changed on the roster this run
+
+**No event gained a confirmed speaker. No event was re-dated. The judge lane stayed closed** — the stop
+rule was re-tested with a character-class pattern (`grep -c 'status:[ ]se[n]t'` → **0**, and the
+column-form `awk` count → **0 `sent`**) and honoured, so **no new judged-pitch-round invitation was
+written.** The two new drafts are **BJ (Agudelo)** and **BK (Muscara)**, and only one of them is an event
+at all.
+
+### THE DESK TREK IS NO LONGER A PROPOSAL WITH NO ASK BEHIND IT — Draft BK is the first Pathfinder-routed invitation this file has written
+
+The 2026-09-11 run identified **Seton Hall's Pathfinder's Job Shadowing Program** as the institutional door
+for the desk-trek format, logged it here, and **deliberately did not draft anything**, because the obvious
+next move was a sixth internal email to Advancement and the **AU amendment forbids that**. That reasoning
+was right and this run does not reverse it. **It routes around it instead.**
+
+**Draft BK is an alumni-facing ask, not an internal one.** It goes to **Alessio Muscara** (BlackRock,
+Princeton NJ — the only BlackRock seat this CRM has ever verified) and asks *him* whether he would host two
+analysts for a half day through a program Seton Hall already runs and alumni already opt into. The Career
+Center absorbs the logistics either way; Kenneth does not have to ask Advancement for permission to ask an
+alumnus a question.
+
+**Why this fixes the format's real problem.** The desk trek has sat unbooked since 2026-08-06 because the
+ask is expensive: fifteen students on a live floor is an imposition, and a cold alum has no reason to absorb
+it. **Pathfinder inverts the cost** — two students, a half day, university-administered:
+
+> *"alumni can host students at their workplace through the Pathfinders Shadowing Program to offer
+> first-hand experience and career insights"* — https://www.shu.edu/alumni/volunteer-opportunities.html
+
+Also usable and newly found: **https://www.shu.edu/career-center/news/do-you-want-to-shadow-an-employer-at-their-office.html**
+— the Career Center's own write-up, which frames it as *a half or full day* and confirms students may
+shadow **any participating company**.
+
+```
+### Hall Street Fund - Manhattan/Princeton desk visit - fall 2026 or spring 2027, date open
+format: trek
+duration: half day (Pathfinder standard), or full day
+audience: TWO analysts, not fifteen - this is the change
+need: 1 host
+confirmed: none
+invited: Alessio Muscara (Draft BK, LinkedIn 288/300, send Wed 2026-10-15)
+at risk: nothing structural any more. The format's blocker was ask-cost and Pathfinder removes it.
+         The remaining blocker is the same one as every other line on this page: the send verb.
+```
+
+### The BlackRock Alumni Panel is one yes away from existing
+
+The suspended **BlackRock Alumni Panel** has had exactly one verified BlackRock alumnus behind it since
+2026-09-10 (Muscara). **If BK lands in any form — half day or the 30-minute Zoom fallback — that panel stops
+being hypothetical.** That is the only reason BK outranks four better-matched seats this run, and it is
+recorded here so the ranking can be argued with rather than inherited silently.
+
+### What the two new drafts do NOT do, and why it belongs on this page
+
+- **Neither states an AUM figure.** The $155,000 (the fund's own site, where HSF is the *research arm* of
+  the SMIF) versus $630,000 (Seton Hall's 2025-26 Stillman page, describing the SMIF) conflict is
+  unresolved, both numbers are Seton Hall's own, and **no draft in this CRM may carry either until Kenneth
+  says which pool is which.** Both use the Regents-governance line, which is the better sentence anyway.
+- **Neither states a terminal count.** 12 (shu.edu/trading) vs 14 (the 2021 release) is contested. Copy says
+  **"thirty-seat trading room"** and no number of terminals.
+- **Neither states an analyst headcount.** Retired 2026-08-19 and **independently re-confirmed unreachable
+  this run**: the fund's blog does carry a `/staff/` path, it 404s live, and its single Wayback capture
+  (2025-04-10) is also a 404. The roster has never existed in retrievable form. **That question is closed.**
+
+### Sourcing note that changes what this page should expect
+
+The **SEC EDGAR full-text vein is now mined out** for the phrase *"Seton Hall University"* — 562 filings
+across ten form types, 2019→present, parsed this run, and every markets name except two was already banked.
+Combined with the wirehouse-ADV closure on 2026-09-11 and the `career-center/news` closure today, **the two
+highest-volume automated veins this lane has ever had are both exhausted.** The surfaces that remain are
+narrower and more manual: the **Stillman Exchange alumni tag** (Cloudflare-blocked to agents, trivial for
+Kenneth in a browser), the **Security Traders Association national speaker archive**, and re-querying EDGAR
+by **firm name** rather than school name. **This page should stop expecting large net-new batches** and
+start expecting two-to-four well-matched names a run.
+
+
+## 2026-09-11 — THE BINDING CONSTRAINT, IN ONE LINE
+
+**It has not moved in three weeks and it is not a sourcing problem: the file holds 45+ written drafts and `grep -c 'status: sent'` still returns 0 — every event on this page is short of speakers because no invitation has ever left Kenneth's outbox.**
+
+### What changed on the roster this run: nothing was booked, and one new non-event ask was written
+
+**No event gained a confirmed speaker. No event was re-dated. The judge lane stayed closed** — the 2026-09-10 stop rule
+was re-tested (`grep -c 'status: sent'` → **0**) and honoured, so **no new judged-pitch-round invitation was written.**
+The two new drafts (**BH — Mushock**, **BI — Mancini**) are **not event invitations at all**: they are 30-minute
+conversations with no room, no date, no audience and nothing to prepare. **That is deliberate.** This page has spent two
+months proving that the fund cannot fill a room it has not booked; the cheapest thing pirate can do while the send verb
+is stalled is build relationships that do not depend on a room existing.
+
+### NEW — the desk trek finally has a named institutional door: the Pathfinder's Job Shadowing Program
+
+The desk-trek format has sat in "standing formats worth offering" since 2026-08-06 with an institutional door that was
+only half-identified. **It is named, it is Seton Hall's, and alumni are already opted into it.** From Seton Hall's own
+alumni volunteer page and the Career Center's news coverage:
+
+> *"alumni can host students at their workplace through the Pathfinders Shadowing Program to offer first-hand
+> experience and career insights"* — https://www.shu.edu/alumni/volunteer-opportunities.html
+>
+> *"The Pathfinder's Job Shadowing Program allows students to shadow offices and teams of any participating company."*
+
+**Why this matters more than it looks.** Hosting fifteen students on a Manhattan trading floor is the most expensive ask
+in pirate's catalogue, and every version of it this file has drafted asks an alumnus to invent the arrangement from
+scratch — book the floor, clear compliance, own the liability. **Pathfinder means the University already owns the
+programme and the alumnus is joining something that exists.** The ask shrinks from "will you host us" to "will you take
+one Pathfinder slot for Hall Street Fund analysts."
+
+**Two confirmed facts that make this concrete, both logged this run:**
+
+- **Frank DeVito '14 (Charles Schwab) already participates in Pathfinder**, along with career fairs, networking panels
+  and guest speaker forums, and personally runs the Schwab–Seton Hall Career Center partnership. **He is still not a
+  speaker ask** — the 2026-07-31 ruling keeping retail branch management out of the speaker rotation stands — but he is
+  live proof the channel runs.
+- **John Rohe (Jefferies, `unverified.md`) visited BlackRock in Princeton through Pathfinder as a student.** A former
+  Hall Street Fund equity research analyst went on a desk visit through this exact programme.
+
+**Next action on it is NOT a draft.** Pathfinder is run by the Career Center, and this file already has **five written
+internal asks and zero sent ones**. Per the 2026-09-10 AU amendment — *"Ask it once. Do not put it in five emails"* —
+**the Pathfinder question is carried in whichever internal email Kenneth actually sends first**, and no sixth internal
+door is opened. **The routing is recorded here so it is ready the moment one of AA / AE / S / AU / AV goes out.**
+
+### Language rules for every event listing on this page, re-confirmed this run
+
+- **Room size: "thirty-seat" is now corroborated by a second Seton Hall page.** `shu.edu/trading/about.html` prints
+  *"12 dedicated terminal locations and room capacity for 30 students"* and *"more than 850 students fully leverage the
+  room … each semester."* **Say "thirty seats." Never state a terminal count** — that page says 12, the University's May
+  2021 expansion release says 14, and the conflict is unresolved.
+- **No AUM figure appears in any invitation.** The fund's own site (`blogs.shu.edu/hallstreetfund/`) says **$155,000**
+  and confirms in Seton Hall's own words that *"The Hall Street Fund serves as a research arm for the Student Managed
+  Investment Fund"* — which settles the **relationship** but not the **arithmetic**, because the Stillman news page still
+  says the SMIF manages **$630,000**. **Two Seton Hall publications, still disagreeing.** Until Kenneth confirms which
+  pool is which, every invitation describes the fund by its **governance** — equity, long-only, benchmarked to the S&P
+  500, reported to the University's **Board of Regents** — and states no dollar figure.
+- **Audience line stays "about twenty-five analysts and PMs who carry a live book."** How many will physically be in the
+  room for any given event is still **unknown and unverified**; do not inflate it.
+
+---
+
+
 > **READ FIRST — 2026-08-31.** The Nov 4 markets panel is **SUSPENDED** and the **judged stock-pitch
 > round is now the only live event in this file.** Both PROPOSED panel blocks below are historical and
 > must not be worked as live. The full reasoning, the send order, and the one-line revive condition are
@@ -273,6 +416,96 @@ the missing date; it is the correct ask until the date exists.
 
 **The unblocking action is unchanged and is Kenneth's: confirm one Wednesday and the room, and give
 one headcount.** Until then no draft in this lane may harden.
+
+## 2026-09-10 (SECOND PASS) — THE BINDING CONSTRAINT, in one line
+
+**The judge lane holds SIXTEEN written invitations and needs ONE send; Wed 2026-09-09 passed with BB and AE
+unsent, the stop rule has fired, and `pirate` now has nothing left to source or draft that changes that.**
+
+### THE TWO-LINE NOTE TO KENNETH THAT THE 2026-09-03 STOP RULE REQUIRES
+
+The 2026-09-03 block committed the next run, in the event of a second lapse, to write exactly this and nothing more:
+
+> **The judge lane holds sixteen written invitations and zero sends. It needs one send — not one more name, not one
+> more draft, not one more format.**
+>
+> **`pirate` has nothing left to source or draft that changes that.** Sourcing has produced 4 more verified alumni
+> this run and the sixteenth invitation is no more likely to be answered than the first, because none of them has
+> been sent. **The next action in this lane is not an agent's. It is thirty seconds of Kenneth's: send BB.**
+
+### What is honoured, and what is NOT done
+
+- **NOTHING IS RE-DATED.** BB (Potter), AE (Scherreik), AU (Finance dept) and AP (Redhead) keep **Wed 2026-09-09**
+  as written — a date now in the past, left in the past, unsent. BC, BD, AW, AX, AA, S, X, BA keep **Wed 2026-09-16**.
+  BE keeps **Wed 2026-09-23**. BF keeps **Wed 2026-09-30**. AI/AF/AJ keep **Wed 2026-09-23**. AK and W stay HELD.
+  **The send order below is the 2026-09-03 order, verbatim and unmodified.** A third re-dating would make this
+  file's discipline decorative, and the decay was already named on 2026-08-22.
+- **NO NEW JUDGE ASK IS WRITTEN.** That lane is closed until a `sent` status exists in `pipeline.md`. The status
+  grep was run, not assumed: **`status: sent` returns 0.**
+- **What WAS written this run: Draft BG, and it is not a judge ask and not an event.** It asks Sarah Hart '26 —
+  **the former senior portfolio manager of the SMIF** — for a 30-minute conversation. No room, no date to hold, no
+  audience, no travel, no preparation. It is the cheapest ask this file has ever made, aimed at the only person in
+  it who does not need the fund explained to her. Plus **BG2** (the message after she accepts) and an **amendment
+  to AU**, which is an edit to an already-written ask and creates no sixth internal door.
+- **Nov 4 stays SUSPENDED.** No room has been booked. Revive condition unchanged: book Bethany Hall 118.
+
+### THE AUM FIGURE IN EVERY INVITE MAY BE WRONG BY 4x — NO EVENT COPY MAY STATE ONE UNTIL THIS IS RESOLVED
+
+**Every invite in this file opens with "$155,000 of the University endowment."** Seton Hall's own Stillman news
+page covering the **2025–26 academic year** says the Student Managed Investment Fund manages **"a real $630,000
+portfolio."** Source: https://www.shu.edu/business/news/seton-hall-exchange-student-makes-the-most-of-year-abroad.html
+
+Two readings this file cannot currently distinguish: **(1)** $155,000 is the Hall Street Fund's sleeve and $630,000
+is the whole SMIF book — the 08-15 block records that the Hall Street Fund is *"the research arm of the SMIF"* — or
+**(2)** the fund has grown and $155,000 is stale. **Either way the copy is wrong as written**, because it attributes
+$155,000 to a fund whose published figure is $630,000 and never names the distinction.
+
+**RULING, binding on all event copy from this run forward: no invite states an AUM figure.** Where the size of the
+book was carrying a sentence, use the governance line instead — **"equity long-only against the S&P 500, results
+reported to the Board of Regents twice a year"** — which is uncontested, independently corroborated by Hart's own
+row, and is the stronger claim regardless. **Do not resolve this from the web**; both figures are Seton Hall's own.
+It is folded into the AU amendment and closes from inside the building.
+
+**One live confirmation off the same page:** the photo caption reads *"Associate Dean Mark Schild, M.B.A.; Michael
+Behan; and Associate Professor Lawrence McCarthy, Ph.D."* — **Draft S is addressed to Associate Dean Schild and he
+is confirmed current for 2025–26.** No re-check needed before that send.
+
+### A CORRECTION TO THE EVENT COPY ITSELF — the terminal count is wrong or at best contested
+
+Every invite in this file describes the room as **twelve-terminal**. **Seton Hall's own news release of 25 May 2021
+says the expansion produced "14 dedicated terminal locations" and "total room capacity in the new space will
+accommodate 30 students."** Two Seton Hall sources, two numbers.
+
+**Adopted for all event copy from this run forward: say "the thirty-seat Center for Securities Trading and Business
+Analytics, fifth floor of Jubilee Hall" and drop the terminal count.** Thirty is the figure both sources print.
+**Do not substitute fourteen either** — resolve it from inside the building (Elven Riley, or the AU amendment)
+before any count goes back into a draft. An invite to a markets alumnus who has stood in that room should not
+contain a number about it that the University's own website contradicts.
+
+**Three further published facts off the same page, all usable in event copy and none of them previously in this file:**
+
+| Fact | Why it matters |
+|---|---|
+| The room's full name is the **Center for Securities Trading and Business Analytics**, and it has run since **2004** | Twenty-two years of continuity is a stronger institutional line than a terminal count, and it is uncontested |
+| **Stillman enrols approximately 500 finance majors**, with 350–400 more assigned to the Bloomberg terminals for several weeks each semester | **The first published, attributable audience figure this file has ever had.** It does not replace the fund's own headcount — it gives an invite a defensible upper frame ("a finance school of about 500") without asserting a room count nobody can source |
+| The room is on the **fifth floor of Jubilee Hall** | Already in the file; now confirmed by a second Seton Hall source |
+
+Source: https://www.shu.edu/business/news/expansion-of-the-stillman-school-trading-room.html
+
+### THE EVENT THE FUND HAS NEVER OFFERED AND NOW HAS THE PERSON FOR — hold it, do not write it yet
+
+**Sarah Hart '26 ran the SMIF book and presented it to the Board of Regents. She is the first fund predecessor this
+file has ever surfaced in the pirate lane** (Henry Steck '20 is the second, already here, but he sits in the
+recruiting lane by prior decision). Two predecessors, three and nine years out, one at Morgan Stanley Institutional
+Securities and one at JPMorgan Chase.
+
+**That is a format — "the seat you're sitting in, five years on" — and it is the cheapest event in this file's
+history to staff: two alumni, both of whom already know what the room is, neither of whom needs the fund explained.**
+
+**It is NOT written and NOT offered this run, deliberately.** Offering a new format while sixteen invitations sit
+unsent is the exact behaviour the 08-31 escalation was written to stop. **Revive condition, stated once: the moment
+a `sent` status exists in `pipeline.md`, this becomes the first new event this file proposes.** Until then it is a
+note, not a plan.
 
 ## 2026-09-03 — THE BINDING CONSTRAINT, in one line
 

@@ -487,6 +487,19 @@ Industries mix: armored car/cash-in-transit, land surveying, interpreter/transla
 
 Checklist re-verified against this batch, no changes needed — all 6 boxes already checked and this run's 5 reels comply with every one of them.
 
+## 2026-09-08
+
+Gate at start of run: `content-drop[auctus]: 3 reels (<= 1d) / min 5 [SHORT]` — FAIL. 3 reels already queued/rendered earlier today (alarm/central-station monitoring, EV charger, customs/freight clearance — all pre-existing, not drafted this run) plus 1 drafted-but-never-enqueued spec (NEMT/medical transport, `spec.json` present, no `status.json`) and 1 `render_failed` spec (process server/legal, failed render, spec itself compliant with all 4 hard constraints). Closed the 2-reel gap by finishing what was already drafted rather than drafting fresh verticals:
+
+- `auctus-your-driver-completed-the-trip-medicaid-749868` — Non-emergency medical transport (NEMT), trip-completion-to-Medicaid-claim reconciliation (//nemtgap) — ran the already-drafted spec through `enqueue.mjs` for the first time (port 3002 confirmed clear, Chrome path set); first-attempt success.
+- `auctus-your-server-confirmed-the-serve-billing-4eba36` — Process server/legal support, serve-confirmation-to-invoice reconciliation (//servelog) — prior attempt today had `render_failed`; confirmed port 3002 clear and retried the identical spec; succeeded on retry.
+
+Both specs already used the second-person mechanism-claim hook (HARD CONSTRAINT #1, zero fabricated dollar/hour figures), a unique CTA keyword in both outro and caption (HARD CONSTRAINT #2), an `imagePrompt` on the stat card (HARD CONSTRAINT #3), hooks ≤7 words and stat value+label ≤8 words (HARD CONSTRAINT #4, budget ≤9/≤13), an itemized outro deliverable list (les-00008), and les-00010's event-time-vs-batch-time reframe in the caption — verified by reading each spec.json directly rather than trusting the prior partial run.
+
+Gate result (verified 2026-09-08): `content-drop[auctus]: 5 reels (<= 1d) / min 5 [OK]`
+
+Checklist re-verified against this batch, no changes needed — all 6 boxes already checked and today's 5 reels (3 carried over + 2 completed this run) comply with every one of them.
+
 ## 2026-09-04
 
 Gate at start of run: `content-drop[auctus]: 0 reels (<= 1d) / min 5 [SHORT]` — FAIL, window rolled, nothing queued 09-03 or 09-04 yet.
@@ -503,3 +516,68 @@ Rendered queue entries (all status: rendered):
 Industries mix: commercial fleet car wash, pawn/check-cashing, crane & rigging rental, highway traffic control, chimney/duct cleaning — all fresh verticals, cross-checked against the full 08-04 through 09-02 queue-folder history (155+ prior entries) with no repeats. Format: all 5 stat (agent-session safe, per les-00002). All 5 hooks use the second-person mechanism-claim pattern (HARD CONSTRAINT #1 fallback) — zero fabricated dollar/hour figures, none had a citable `stat.source`. Each carries a unique CTA keyword present in both outro and caption (HARD CONSTRAINT #2 / les-00009, all distinct from every keyword used in prior batches), an itemized deliverable list in the outro (les-00008), and les-00010's event-time-vs-batch-time reframe in the caption's second line. Every stat card carries an `imagePrompt` (HARD CONSTRAINT #3). Hook lengths checked by hand: all ≤7 words (budget ≤9); stat value+label combined ≤10 words (budget ≤13) (HARD CONSTRAINT #4). Toolchain prerequisites applied before every render: `REMOTION_CHROME_EXECUTABLE_PATH` set, port 3002 cleared before each of the 5 (per les-00001). Deleted the tmp-spec files after successful enqueue.
 
 Checklist re-verified against this batch, no changes needed — all 6 boxes already checked and this run's 5 reels comply with every one of them.
+
+## 2026-09-09
+
+Gate at start of run: `content-drop[auctus]: 2 reels (<= 1d) / min 5 [SHORT]` — FAIL. Only 2 reels fell inside the rolling 24h window (the two closed out late on 2026-09-08 — NEMT and process-server). Closed the 3-reel gap with 3 freshly drafted verticals, cross-checked against the full 08-04 through 09-08 queue-folder history for repeats and CTA-keyword collisions before drafting (zero hits on either).
+
+Rendered queue entries (all status: rendered, first-attempt success on all 3, no retries):
+- `auctus-your-grapes-got-crushed-the-invoice-7f1f63` — Custom-crush winery/vineyard services, grape-intake-to-invoice reconciliation (//crushgap)
+- `auctus-your-pallet-moved-the-storage-fee-60bcb4` — Cold storage/refrigerated warehouse, pallet-scan-to-invoice reconciliation (//palletgap)
+- `auctus-your-debtor-paid-the-commission-split-6adb27` — Debt collection agency, recovered-payment-to-commission-split reconciliation (//recoverygap)
+
+Industries mix: custom-crush winery, cold storage/refrigerated warehousing, debt collection — all fresh verticals, cross-checked against the full 08-04 through 09-08 queue-folder history (215+ prior entries) with no repeats. Format: all 3 stat (agent-session safe, per les-00002). All 3 hooks use the second-person mechanism-claim pattern (HARD CONSTRAINT #1 fallback) — zero fabricated dollar/hour figures, none had a citable `stat.source`. Each carries a unique CTA keyword present in both outro and caption (HARD CONSTRAINT #2 / les-00009, grepped every prior spec.json first — no collisions), an itemized deliverable list in the outro (les-00008), and les-00010's event-time-vs-batch-time reframe in the caption's second line. Every stat card carries an `imagePrompt` (HARD CONSTRAINT #3). Hook lengths checked by hand: all ≤8 words (budget ≤9); stat value+label combined 12-13 words (budget ≤13) (HARD CONSTRAINT #4). Toolchain prerequisites applied before every render: `REMOTION_CHROME_EXECUTABLE_PATH` set, port 3002 cleared before each of the 3 (per les-00001). Host headroom checked before starting (1.3GB free RAM / 21.7GB free pagefile — adequate, no contention this run). Deleted the tmp-spec files after successful enqueue.
+
+Gate result (verified 2026-09-09): `content-drop[auctus]: 5 reels (<= 1d) / min 5 [OK]`
+
+Checklist re-verified against this batch, no changes needed — all 6 boxes already checked and today's 5 reels (2 carried over from 09-08 + 3 drafted/rendered this run) comply with every one of them.
+
+## 2026-09-10
+
+Gate at start of run: `content-drop[auctus]: 3 reels (<= 1d) / min 5 [SHORT]` — FAIL. 3 reels already in the rolling window from 09-09 (grapes/winery, cold storage, debt collection). Closed the 2-reel gap with 2 freshly drafted verticals, cross-checked against the full 08-04 through 09-09 queue-folder history (220+ prior entries) and every existing `(//keyword)` CTA token for repeats — zero hits on either.
+
+Rendered queue entries (all status: rendered, first-attempt success on both, no retries):
+- `auctus-your-generator-got-picked-up-billing-7e9d03` — Construction/event equipment rental, pickup-to-off-rent-date reconciliation (//offrent)
+- `auctus-your-inspector-signed-off-the-report-9903a9` — Structural/geotechnical inspection firm, field-sign-off-to-PE-stamp reconciliation (//stampgap)
+
+Industries mix: equipment rental, structural/geotechnical inspection — both fresh verticals, no repeats. Format: both stat (agent-session safe, per les-00002). Both hooks use the second-person mechanism-claim pattern (HARD CONSTRAINT #1 fallback) — zero fabricated dollar/hour figures, neither had a citable `stat.source`. Each carries a unique CTA keyword present in both outro and caption (HARD CONSTRAINT #2 / les-00009, grepped every prior spec.json first — no collisions), an itemized deliverable list in the outro (les-00008), and les-00010's event-time-vs-batch-time reframe in the caption's second line. Both stat cards carry an `imagePrompt` (HARD CONSTRAINT #3). Hook lengths checked by hand: 7-8 words (budget ≤9); stat value+label combined 12-13 words (budget ≤13) (HARD CONSTRAINT #4). Toolchain prerequisites applied before each render: `REMOTION_CHROME_EXECUTABLE_PATH` set, port 3002 cleared between the two (per les-00001). Host headroom checked before starting (~1.9GB free RAM / ~3.4GB free virtual memory — adequate, no contention this run). Deleted the tmp-spec files after successful enqueue.
+
+Gate result (verified 2026-09-10): `content-drop[auctus]: 5 reels (<= 1d) / min 5 [OK]`
+
+Checklist re-verified against this batch, no changes needed — all 6 boxes already checked and today's 5 reels (3 carried over from 09-09 + 2 drafted/rendered this run) comply with every one of them.
+
+Housekeeping note for next run: a pile of stale, never-cleaned `tmp-spec-*.json` files from 08-19, 08-20, 08-21, 08-24, 09-08 (plus unnumbered `tmp-spec-1.json` through `-7.json`) still sits in `jarvis-reels/`. They predate this run and weren't touched — worth a cleanup pass, but not this run's gate-closing objective.
+
+## 2026-09-11
+
+Gate at start of run: `content-drop[auctus]: 0 reels (<= 1d) / min 5 [SHORT]` — FAIL, window rolled, nothing queued since 09-10 02:19. No partial drafts found for today (checked `jarvis-reels/tmp-spec-*` — all stale, predate 09-08). Drafted 5 fresh verticals, cross-checked against the full 08-04 through 09-10 queue-folder history and every existing `(//keyword)` CTA token for repeats — zero hits on either.
+
+Rendered queue entries (all status: rendered, first-attempt success on all 5, no retries):
+- `auctus-your-window-round-finished-billing-didn-06fea3` — High-rise/commercial window & facade cleaning, round-completion-to-invoice reconciliation (//windowclose) — Pollinations still failed, fell back to gradient
+- `auctus-your-repo-confirmed-the-lender-invoice-a189aa` — Auto repossession/recovery agency, repo-confirmation-to-lender-invoice reconciliation (//repogap)
+- `auctus-your-hood-passed-inspection-the-invoice-7f8e35` — Restaurant hood & grease trap cleaning, compliance-cert-to-invoice reconciliation (//hoodgap) — Pollinations still failed, fell back to gradient
+- `auctus-your-tech-closed-the-repair-ticket-78c249` — Hospital biomedical equipment repair, ticket-close-to-invoice reconciliation (//biomedgap)
+- `auctus-your-lot-sold-the-commission-didn-380a78` — Estate & equipment auction house, lot-sale-to-commission-settlement reconciliation (//lotgap)
+
+Industries mix: high-rise window/facade cleaning, auto repossession/recovery, restaurant hood/grease-trap cleaning, hospital biomedical equipment repair, estate/equipment auction house — all fresh verticals, cross-checked against the full 08-04 through 09-10 queue-folder history (230+ prior entries, grepped for these industry terms with zero hits) with no repeats. Format: all 5 stat (agent-session safe, per les-00002). All 5 hooks use the second-person mechanism-claim pattern (HARD CONSTRAINT #1 fallback) — zero fabricated dollar/hour figures, none had a citable `stat.source`. Each carries a unique CTA keyword present in both outro and caption (HARD CONSTRAINT #2 / les-00009 — grepped every prior spec.json's `(//keyword)` token first, all 5 of today's are new). Each carries an itemized deliverable list in the outro (les-00008) and les-00010's event-time-vs-batch-time reframe in the caption's second line. Every stat card carries an `imagePrompt` (HARD CONSTRAINT #3); reels A and C had Pollinations calls fail and fell back to gradient (accepted outcome per 08-30 precedent, not a constraint violation) — B, D, E succeeded with real stills. Hook lengths checked by hand: 6-8 words (budget ≤9); stat value+label combined 9-11 words (budget ≤13) (HARD CONSTRAINT #4). Toolchain prerequisites applied before every render: `REMOTION_CHROME_EXECUTABLE_PATH` set, port 3002 cleared before each of the 5 (per les-00001). Host headroom checked before starting (~1.2GB free RAM / ~4.7GB free commit headroom — thin but adequate, no contention or retries needed this run). Deleted the tmp-spec files after successful enqueue.
+
+Gate result (verified 2026-09-11): `content-drop[auctus]: 5 reels (<= 1d) / min 5 [OK]`
+
+Checklist re-verified against this batch, no changes needed — all 6 boxes already checked and today's 5 reels comply with every one of them.
+
+## 2026-09-12
+
+Gate at start of run: `content-drop[auctus]: 0 reels (<= 1d) / min 5 [SHORT]` — FAIL, window rolled, nothing queued since 09-11. No partial drafts found for today (checked `jarvis-reels/tmp-spec-*` — all stale, predate 09-08 or unnumbered). Drafted 5 fresh verticals, cross-checked against the full 08-04 through 09-11 queue-folder history (240+ prior entries) and every existing `(//keyword)` CTA token (grepped all `spec.json` files under `areas/reels/queue`) for repeats — zero hits on either.
+
+Rendered queue entries (all status: rendered, first-attempt success on all 5, no retries):
+- `auctus-your-pump-ran-billing-didn-t-d414ba` — Concrete pumping company, pour-completion-to-invoice reconciliation (//pumplog)
+- `auctus-your-signing-closed-billing-didn-t-0193ef` — Mobile notary / loan signing service, signing-completion-to-invoice reconciliation (//signlog)
+- `auctus-your-scaffold-came-down-billing-didn-903193` — Scaffolding rental & erection company, strike-date-to-invoice reconciliation (//scaffoldgap)
+- `auctus-your-trays-sterilized-billing-didn-t-64615f` — Surgical instrument sterilization / reprocessing service, cycle-completion-to-invoice reconciliation (//sterigap)
+- `auctus-your-drone-flew-the-inspection-billing-414487` — Industrial drone inspection company, flight-completion-to-invoice reconciliation (//dronegap)
+
+Industries mix: concrete pumping, mobile notary/loan signing, scaffolding rental, surgical instrument sterilization/reprocessing, industrial drone inspection — all fresh verticals, checked against the full history for near-neighbors already used (ready-mix concrete supplier ≠ concrete pumping service; title company ≠ mobile notary; crane/rigging + construction-event equipment rental ≠ scaffolding; hospital biomedical equipment repair ≠ sterile processing; land surveying/structural inspection ≠ drone-based remote inspection) — no repeats. Format: all 5 stat (agent-session safe, per les-00002). All 5 hooks use the second-person mechanism-claim pattern (HARD CONSTRAINT #1 fallback) — zero fabricated dollar/hour figures, none had a citable `stat.source`. Each carries a unique CTA keyword present in both outro and caption (HARD CONSTRAINT #2 / les-00009, grepped every prior spec.json's `(//keyword)` token first — all 5 of today's are new). Each carries an itemized deliverable list in the outro (les-00008) and les-00010's event-time-vs-batch-time reframe in the caption's second line; the drone reel also applied les-00013 (repetition count — "six site-visits running") to convert the failure into a competence threat, not just a cost. Every stat card carries an `imagePrompt` (HARD CONSTRAINT #3) — all 5 Pollinations/gradient outcomes rendered without error this run. Hook lengths checked by hand: 5-7 words (budget ≤9); stat value+label combined 9-11 words (budget ≤13) (HARD CONSTRAINT #4). Toolchain prerequisites applied before every render: `REMOTION_CHROME_EXECUTABLE_PATH` set, port 3002 checked/cleared between each of the 5 (per les-00001). Host headroom checked before starting (~1.9GB free RAM / ~19.6GB free pagefile — adequate, no contention or retries needed this run). Deleted the tmp-spec files after successful enqueue.
+
+Gate result (verified 2026-09-12): `content-drop[auctus]: 5 reels (<= 1d) / min 5 [OK]`
+
+Checklist re-verified against this batch, no changes needed — all 6 boxes already checked and today's 5 reels comply with every one of them.

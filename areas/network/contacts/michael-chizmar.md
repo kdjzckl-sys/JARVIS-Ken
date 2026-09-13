@@ -14,6 +14,16 @@ last_touch: ""
 next_touch: 2026-09-03
 priority: high
 pirate_overlap: false
+email: ""
+email_pattern: mchizmar@palcap.com
+email_pattern_basis: five published palcap.com addresses are all firstinitial+lastname; his own bio page and /about print none
+linkedin: "https://www.linkedin.com/in/michael-chizmar-5605b45/"
+phone: ""
+inbox: ""
+channel: linkedin
+channel_source: "https://www.linkedin.com/in/michael-chizmar-5605b45/"
+channel_verified: verified
+channel_checked: 2026-09-10
 source_urls:
   - https://palisadecapital.com/people/michael-chizmar
 ---

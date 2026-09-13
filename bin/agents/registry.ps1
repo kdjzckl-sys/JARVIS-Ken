@@ -70,6 +70,25 @@ $global:JarvisAgentRegistry = @(
         # (125% of the entire fleet cap) and locked out dyno for the day. The
         # sub-budget is SHARED across all bmw fires per day.
         DailyBudgetUsd = 8.00
+        # PER-RUN dollar ceiling, passed to the CLI as --max-budget-usd (verified
+        # present on 2.1.266). DailyBudgetUsd above CANNOT bind bmw: it is a
+        # PRE-FLIGHT check, and bmw fires once a day, so it always evaluates at
+        # $0 spent, passes, and then the single run is unbounded. That is how a
+        # $8/day cap sat over runs of $22.08 (09-07), $21.09 (09-08) and $86.80
+        # (max since 08-10) without ever firing. A per-day cap on a once-a-day
+        # agent only ever gates the SECOND run, and there is no second run.
+        #
+        # $30 is a BLOWOUT PREVENTER, not a saving: bmw's median run since 08-10
+        # is $24.84, so this bounds the $43-87 tail and leaves the norm alone.
+        # The saving is the model pin, not this. bmw carries no Model field and
+        # therefore inherits the interactive CLI default (Opus 5 1M) — which is
+        # why its runs cost 10-20x the Sonnet-pinned agents (kenny $1.52 median,
+        # chairman $1.23, lambo $0.82). That is a Routing Council call (CLAUDE.md
+        # §8), not a runner change; this cap is what can be set without one.
+        #
+        # Placement matches DailyBudgetUsd: First-1 resolution means this entry
+        # governs BOTH bmw TaskNames. Do not move it to the nightly entry.
+        MaxBudgetUsd   = 30.00
         Autoresearch   = @{ Mode = "window" }
         Description    = "Auctus lead-gen — target list + decision-makers for latest Mercedes industry."
     },
@@ -737,6 +756,34 @@ $global:JarvisAgentRequiresBrief = @(
     'ford', 'vision', 'extro', 'pirate', 'spotter', 'berkshire', 'bolt',
     'structuro', 'kenny', 'chairman', 'rolls', 'maybach'
 )
+
+# ─── Per-template deliverables (lane-aware brief gate) ────────────────
+#
+# $JarvisAgentRequiresBrief is per-AGENT, but a multi-task agent can have one
+# lane that legitimately files somewhere other than the wiki. kenny is the
+# case: six market reads write JARVIS/wiki/raw/agents/kenny, while the 18:15
+# podcast lane writes areas/personal/kenny/podcast-brief.md by design.
+#
+# The gate saw no wiki brief and logged status=error reason=no_brief on every
+# podcast run — 2026-09-06 18:35, 2026-09-08 07:53, 2026-09-08 18:19 — each on
+# a run whose JSON said is_error:false / subtype:success and which HAD written
+# its file (18:19:05, seconds before the gate declared it a failure).
+#
+# The fix is a per-TEMPLATE deliverable, NOT an exemption. Dropping kenny from
+# $JarvisAgentRequiresBrief would clear the badge by reintroducing exactly the
+# false-green class the gate exists to catch — a market read that silently
+# files nothing. A lane declares WHERE its output lands instead, and the gate
+# checks THAT path under the same freshness rule as the wiki scan: written
+# during this run, or it did not happen.
+#
+# Key   = PromptTemplate file name. install-cron.ps1 passes -PromptTemplate
+#         explicitly per TaskName, so this discriminates the lanes that
+#         First-1 entry resolution cannot see.
+# Value = repo-relative path the lane must have written during the run.
+$global:JarvisTemplateDeliverable = @{
+    'kenny-podcast.md' = 'areas\personal\kenny\podcast-brief.md'
+}
+
 
 # ─── Autoresearch improvement loop config ────────────────────────────────
 #

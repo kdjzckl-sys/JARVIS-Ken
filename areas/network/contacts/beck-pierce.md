@@ -15,6 +15,16 @@ next_touch: ""
 blocked_by: will-aarons.md
 priority: medium
 pirate_overlap: false
+email: ""
+email_pattern: beck.pierce@ny.frb.org
+email_pattern_basis: NY Fed prints first.last@ny.frb.org (SR1189 author footnote + newyorkfed.org/contacts); Beck may be a short form
+linkedin: "https://www.linkedin.com/in/beckmpierce/"
+phone: ""
+inbox: ""
+channel: linkedin
+channel_source: "https://www.linkedin.com/in/beckmpierce/"
+channel_verified: verified
+channel_checked: 2026-09-10
 source_urls:
   - https://libertystreeteconomics.newyorkfed.org/2026/05/same-shock-different-roads-a-k-shaped-pattern-at-the-pump/
 ---

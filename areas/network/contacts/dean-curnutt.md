@@ -14,6 +14,16 @@ last_touch: ""
 next_touch: 2026-10-07
 priority: high
 pirate_overlap: false
+email: ""
+email_pattern: ""
+email_pattern_basis: ""
+linkedin: ""
+phone: ""
+inbox: info@axpod.com
+channel: inbox
+channel_source: "https://www.axpod.com/contact/"
+channel_verified: routed
+channel_checked: 2026-09-10
 source_urls:
   - https://api.brokercheck.finra.org/search/individual/2197606
   - https://www.macroriskadvisors.com/

@@ -14,6 +14,16 @@ last_touch: ""
 next_touch: 2026-10-15
 priority: medium
 pirate_overlap: false
+email: ""
+email_pattern: ""
+email_pattern_basis: ""
+linkedin: "https://www.linkedin.com/in/hitesh-mittal-272a36/"
+phone: ""
+inbox: ""
+channel: linkedin
+channel_source: "https://www.bestexresearch.com/about"
+channel_verified: verified
+channel_checked: 2026-09-10
 source_urls:
   - https://www.bestexresearch.com/about
   - https://marketswiki.com/wiki/BestEx_Research

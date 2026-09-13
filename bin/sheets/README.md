@@ -63,6 +63,10 @@ holds no token that expires.
    - Execute as: **Me**
    - Who has access: **Anyone** — this is what lets a script POST to it. The
      token is the actual authentication; the URL alone does nothing without it.
+     An unauthenticated `GET` returns only `{ok, endpoint, tokenConfigured}` —
+     it will not name the spreadsheet or list tabs like "People" and "Messages",
+     because the URL is the one thing that can leak and a finder should not be
+     told what they have found.
    - Deploy, authorize when Google asks, and copy the **Web app URL**
      (it ends in `/exec`, not `/dev`).
 5. Create `bin/sheets/.env` (gitignored):

@@ -14,6 +14,16 @@ last_touch: ""
 next_touch: 2026-08-10
 priority: high
 pirate_overlap: false
+email: ""
+email_pattern: ""
+email_pattern_basis: ""
+linkedin: "https://www.linkedin.com/in/leah-traub-133874/"
+phone: ""
+inbox: ""
+channel: linkedin
+channel_source: "https://www.linkedin.com/in/leah-traub-133874/"
+channel_verified: none
+channel_checked: 2026-09-10
 source_urls:
   # ⛔ DEAD as of 2026-08-24 — returns HTTP 404 on both the financial-advisor and
   # institutional-investor paths. This was the file's original source URL.

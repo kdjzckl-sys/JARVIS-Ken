@@ -14,6 +14,16 @@ last_touch: ""
 next_touch: 2026-09-04
 priority: high
 pirate_overlap: false
+email: ""
+email_pattern: ""
+email_pattern_basis: ""
+linkedin: "https://www.linkedin.com/in/andres-falcon-gimenez-a7abb41b8/"
+phone: ""
+inbox: service@bellehaven.com
+channel: linkedin
+channel_source: "https://www.linkedin.com/in/andres-falcon-gimenez-a7abb41b8/"
+channel_verified: verified
+channel_checked: 2026-09-10
 source_urls:
   - https://bellehaven.com/team
   - https://www.bellehaven.com/contact

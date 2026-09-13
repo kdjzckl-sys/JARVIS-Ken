@@ -14,6 +14,16 @@ last_touch: ""
 next_touch: ""
 priority: high
 pirate_overlap: true
+email: ""
+email_pattern: ""
+email_pattern_basis: ""
+linkedin: "https://www.linkedin.com/in/rory-cummings-cfa-3356861"
+phone: ""
+inbox: ""
+channel: linkedin
+channel_source: "https://www.linkedin.com/in/rory-cummings-cfa-3356861"
+channel_verified: none
+channel_checked: 2026-09-10
 blocked_by: "one-door-per-house — michael-gormally.md (PGIM) is staged and unsent"
 source_urls:
   - https://www.pgim.com/no/en/intermediary/about-us/biographies/investments/rory-cummings-cfa

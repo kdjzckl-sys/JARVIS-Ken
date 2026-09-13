@@ -139,6 +139,7 @@ routing/backups/
 bin/reels/__pycache__/
 bin/outbound/__pycache__/
 bin/sop/__pycache__/
+bin/enrich/__pycache__/
 
 # tokenlab: calls.jsonl is a ~14MB derived extract of ~/.claude/projects transcripts.
 # Regenerate in seconds for $0 with bin/tokenlab/extract.py. Never commit it - the
@@ -170,3 +171,21 @@ areas/primerica/availability.json
 # Recruiting sheet (bin/sheets)
 bin/sheets/.env
 areas/career/sheet-export/
+
+# demo-video — captured footage, check frames and renders.
+# Large, binary, and fully reproducible from bin/demo-video/capture.mjs, so they
+# stay out of the tree the Stop hook auto-commits and pushes.
+bin/demo-video/raw/
+bin/demo-video/chk/
+bin/demo-video/stills/
+bin/demo-video/out/
+jarvis-reels/public/clips/jarvis/
+
+# maya-project — rendered post cards, the assembled client packet, and the zip.
+# ~50 MB of PNG/PDF, fully reproducible from prep_photos.py -> build.py -> packet.py,
+# all three of which ARE tracked. Same reasoning as demo-video above: generated
+# binaries do not belong in the tree the Stop hook auto-commits.
+areas/content/maya-project/v4/out/
+areas/content/maya-project/v4/deliverable/
+areas/content/maya-project/v4/*.zip
+areas/content/maya-project/v4/DuBois-Posting-Packet.html

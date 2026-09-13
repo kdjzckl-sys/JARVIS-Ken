@@ -1,4 +1,6 @@
-﻿[salon]718
+﻿:3Coffee Roasters
+[salon]718
+111 Hair Studio
 212 HVAC
 212 Motoring
 27 East Wellness Boutique
@@ -14,8 +16,10 @@ A Perfect Goldman Electric
 A Performance and Truck Repair Inc
 A Real Good Plumber, Inc.
 A to Z Auto Body Corp
+A Wash Corp
 A&B Collision Center
 A&C Pest Management
+A&I Mechanical Service Inc.
 A&S Slate Roofing
 A. Ceriello Electric Inc.
 A. Palmieri Landscaping Company Inc.
@@ -33,6 +37,7 @@ Adanne Bookshop
 Adel Chefridi Studio & Gallery
 Adonis Auto Detailing
 Adrian Fanus Grooming
+Advanced Auto NY LLC
 Advanced Pest Management Services Inc.
 Affinity Tires & Wheel
 AFGO Mechanical Services
@@ -60,9 +65,11 @@ All Island Pro Inc.
 All Nassau Auto Sales and Repair
 All Pro Roofing & Siding Inc.
 All Seasons Air Conditioning
+All Shore Plumbing & Heating Inc.
 All Terrain Moving & Junk Removal Inc.
 All Tire & Service
 All Weather Heating & Cooling
+Alli Motorsports LLC
 Allways Moving & Storage
 Almeida's Auto Body of Yonkers
 Al's Auto Detailing
@@ -81,12 +88,14 @@ Anthony Montani Landscaping Inc.
 Anthony Zavaglia Inc.
 Anthony's Roofing Corp
 Antonio Ferrao Electric
+Anyone Comics
 AO Detail
 AP HVAC
 Apple Air Heating Cooling Electric and Plumbing
 Aquakingz Auto Spa
 Arborpolitan Tree & Garden
 Arbor-Pro Inc.
+Arcade Booksellers
 Ardsley Motors
 Areya Hair Salon & Spa
 Armstrong Car Wash
@@ -115,6 +124,7 @@ Auto Pro Collision
 Auto Repair Authority Inc.
 Auto Restoration of Long Island
 Autoloft Customz & Collision
+AutoMat Customizing & Restoration
 Automotive Ingenuity Inc
 Autotech Collision Service
 Autoworks Inc.
@@ -125,14 +135,17 @@ Baked by Susan
 Baked in Color
 Bakery by Textbook
 Balance Day Spa
+Balkan Sewer and Water Main
 Barclay Rex
 Bare Skin and Laser
 Barry Bros. Landscape Design
 Barry's Auto Body
 Basilica Studios
+Battle A Bug
 Bavarian Auto Repair
 Bay Diagnostic
 Bay Ridge Bakery
+Beacon Bath & Bubble
 Beacon Bread Company
 Beacon Pilates
 Beautiology Studio & Spa
@@ -169,7 +182,9 @@ Blue Heron Books
 Blue Star Brothers
 Blue Water Spa
 Blume Electric
+Bob Redman Urban Forestry & Tree Care
 Bobb Howard's Service Station
+Bock Auto
 Body Be Well Pilates
 BODYHOO Studios
 Boho Hair Salon
@@ -179,6 +194,7 @@ Book & Mortar
 Book Nook
 Borsella & Mastro Auto Body
 Borst Landscape & Design
+Botto Brothers Plumbing & Heating
 BOUT Boxing & Fitness
 Boxe Studios
 Boxingology
@@ -186,6 +202,8 @@ BPdetails
 Breathe Inspiring Gifts
 Breffni Mechanical Inc.
 Brendan's Auto Body
+Brennan Termite & Pest Control Company
+Brian Benson HVAC LLC
 Briarcliff Classic & Imported Car Service Ltd.
 Bronx 222 Automotive Repair Inc.
 Bronx Auto Repair Corp
@@ -193,6 +211,7 @@ Bronx Native
 Bronx River Books
 Brook Landscape
 Brooklyn Coachworks
+Brooklyn Creative Reuse
 Brooklyn Deck & Patio
 Brooklyn Detailing LLC
 Brooklyn French Bakers
@@ -204,11 +223,13 @@ Brooklyn Sweet Spot
 Brooklyn Uprising
 Brooklyn Vintage Company
 Brothers Auto Repair
+Browstress
 Bruzzese Home Improvements
 Bubble Boutique
 Bubbles & Mane
 Buddha Belly Records
 Bullfrog Pest Management
+Busy Bee Cleaning Service
 By Land & Sea
 Byas & Leon
 Byron's Patterson Auto Body
@@ -221,11 +242,14 @@ Café con Libros
 Cake Don Cupcakes
 Cakechef Bakery
 Campusano Tire Shop Inc.
+Candor
 Cannelle Patisserie
+Cannon Collision
 Canvas + Clothier
 Capital Contracting, Plumbing & Heating Corp.
 Cappello's Auto Repair
 Car Doctors of Westchester
+CARGO Mobile Auto Care
 Carl Bongiorno & Sons, Inc.
 Carousel Collision
 Cars X Coffee
@@ -237,6 +261,8 @@ Cascella & Sons Construction Corp.
 Catbird
 Cavanagh Electric Inc.
 CCS Facility Maintenance
+Center Island Contracting
+Central Air Systems, Inc.
 Central Auto Body Collision & Paint of Westchester Inc.
 Central Collision Inc
 Certified Collision of Long Island
@@ -257,6 +283,7 @@ Chris Juliano Plumbing & Heating, Ltd.
 Christopher Nappe Plumbing & Heating
 Circle Collision Center, Inc.
 City Blossoms
+City High Rise Window Cleaning
 CKO Croton
 Classic Auto Body Repair Shop, Inc.
 Clean Sweep Contracting Corp.
@@ -265,12 +292,15 @@ Cleaning Laboratory
 Clear Cut Studio
 Climate Control Systems Inc.
 Cloth and Curate
+Clover Heating & Cooling
 Coastal Collision & Towing
 Coastal Plumbing Services Inc.
+Codi & Sons Tire & Automotive Service, Inc.
 Cohen's Auto Collision
 Colonial Service Station
 Columbia Brothers
 Comb Barbershop
+Combined Auto Collision
 Coming Soon
 Command HVAC LLC
 Community Bookstore
@@ -278,26 +308,32 @@ Complete Detailers
 Congers Auto Spa
 Congers Collision
 Conroy Electric Corp.
+Consolidated Hudson Electric
 Consumer Auto Body
 Conte Electric, Inc.
 Conti's Pastry Shoppe
 Cool Hand Movers
 Cool Peaches Cleaning
 Cool Power LLC
+Cool Pro Mechanical LLC
 Cooling and Heating IN Corporation
 Cornucopia Natural Foods
 Corwith's Auto Body
 Cottage Car Wash
 Cottam Heating & Air Conditioning, Inc.
+County Chimney of Westchester LLC
 County Collision
 County Roofing Systems
 CP Cleaning Services Westchester
 Craftsman Fence Corp.
+Creative Design Landscapes Inc.
 CrittereX LLC
 CroMatch Inc.
 Cross Island Collision
+Cross Island Tire & Wheel
 CrossFit Hoboken
 Crossroads Body & Fender Works
+Cruz Control Auto Body, LLC
 Curio Room
 Curl Evolution
 Custom Auto Trendz
@@ -315,19 +351,24 @@ Deck Master Home Improvement
 Dee Pat's Awsomotive
 Deep Cuts Record Store
 Deising's Bakery & Restaurant
+Del Hatt Automotive
 Deluxe Detailing NYC
 Dema Auto Inc.
 Depalo & Sons Auto Body
 Dependable Auto Body
 Dependable Exterminating Co. Inc.
 Derma Glow Spa and Boutique
+Designer Auto World
 Designscapes of Long Island
 Detailing Dynamics Inc.
+DeVille Auto Collision
 Diamond Finish Detailing
 Diamond Finish Detailing Inc.
+Direct Kicks
 DIRT QUEEN NYC
 Dominick's Auto Repair
 Don's Auto Repair
+Dorgler Auto Repairs Inc.
 Down To Earth Landscaping
 Dr. Jack's Auto Repair
 Drennan Movers
@@ -337,19 +378,24 @@ Duffy Electric
 Dumbo Moving and Storage
 Dumpster Kings
 Duo Plumbing & Heating Corp.
+Dusty & Co. Ceramic
+Dutchess Lawns & Masonry
 Dynamic Studio
 East Collision Inc.
 East End Auto Spa
 East End Restoration Inc.
 East Patchogue Auto Body
+Eastchester Auto Body, Inc.
 Eastern Electric
 Eastern Tire
+Eco Cleaning NYC
 El Socio Tire Shop & Wheels
 E-Landscaping LLC
 Elite Auto Body Inc
 Elite Beauty Medical Spa
 Elite Detail Studio
 Elite Motorsports
+Ella's Bellas
 Elrich Auto Body
 Elysian Hair Spa
 EM Pest Control
@@ -360,17 +406,21 @@ Empire Car Wash of Inwood
 Empire Movers and Storage
 Empire Pest Control
 Empire State Electrical
+Empire State of Wine
 Environmina Pest Control
+Ergot Records
 Ernie's Auto Body
 Essential Auto Care
 Essential Plumbing & Heating
 Ethos Auto Body
+Etrendz Barber Studio
 EV Solutions Inc.
 Evolution Detailing Studio
 Exclusive Auto Detailing & Ceramic Coating
 Exclusive Auto Detailing & Coating
 Exclusive Collision & Repair Inc
 Executive Expert Collision Inc.
+Exquisite Auto Spa & Detailing
 Extreme Detail NY
 FACE Aesthetic Artistry
 Factory Lane Auto Repair
@@ -390,14 +440,18 @@ Filthy Rich Barbershop
 Finaly General Contracting Corp.
 FINCH hudson
 First Class Carpet & Upholstery Cleaning
+Fishkill Tire & Auto Repair, Inc.
 Fit Pilates by Sepi
 Fit Social
+Fit4Dance
 Fitt4Life Training Studio
 Fix A Dent Auto Body
 Flex Moving Inc.
+Floatopia Float Spa & Salt Cave
 Flour Power
 Flower Hill Auto Body
 Flowerkraut
+Flowers By Blooming Affairs
 Foam & Wash (Baright Enterprises)
 Folkes Home Services
 For Goodness Cakes Co.
@@ -421,12 +475,15 @@ Funny Face Bakery
 Fusion Spa
 Future Green Studio
 FZ Perfection Autobody & Collision
+G&B Auto Body
 G&B Collision Center
 G&G Custom Auto Body
+G&G Dynamic Collision
 Gallery Kitchen & Bath
 GallettAir Inc.
 Gary Duff Designs
 Gayle Burbank Landscapes
+Gemma's Automotive & Towing Service
 Genesis Pro Painting & Restoration Inc.
 Gentleman's Barber Spa
 Georgica Services
@@ -441,6 +498,7 @@ Gladys Books & Wine
 Gloss Gang Detailing
 GlossWorks (Ceramic Pro of Westchester)
 Glowinskin Esthetics
+GLR Books (Global Language Reads)
 GMA Electrical Corp
 GMazza Salon
 GMG HVAC Inc.
@@ -451,6 +509,7 @@ Golden Diner
 Golden Hour Books
 Golden Hour Grocery
 Goldish
+Gone to the Dogs
 Good Wine
 Gorman & Carbone Roofing
 Graduate Pest Control
@@ -462,18 +521,25 @@ Great Bear Auto Repair
 Great Neck Car Wash & Auto Salon
 Green Collar Roofing & Exteriors
 Green Jay Landscape Design
+Greg's Garage
+Grind House Brooklyn
 Groomurrs
+Groundworks Landscaping Inc.
 Gutierrez Brothers HVAC LLC
 H&K Electrical Services LLC
 H2 Salon Brooklyn
 H2O Auto Spa
+Hair & Co BKLYN
 Hair by Leash
 Hair Driven Barbershop
 Hair Saloon & Cafe
 Hairsay Salon
 Hairstories
 Hall Lane Moving & Storage
+Hamilton & Adams
+Hampton Auto Collision
 Hampton Pest Management, Inc.
+Hamptons SilverLeaf Landscaping Design
 Hand Carwash Queens (Elite Auto Mall Inc)
 Handmade & More
 Harder Services, Inc.
@@ -486,19 +552,25 @@ Hauser Bros., Inc.
 HD Auto Body Inc.
 Hempstead Tire Service
 Henry Myers Plumbing & Heating, Inc.
+Heroic Home Comfort
 HHvac Indoor Technologies
 Hi Tech Contracting & Restoration Corp
+Hifi Provisions
 Hive Mind Books
 Hollenbeck Pest Control
 Hollywood Garage and Art Inc.
 Holtermann's Bakery
 Home Clean Home
 HomeClean NYC
+Homefront Energy
 Hometown Bakeshop
 Hot Pilates Huntington
 Hot Water Solutions, Inc.
 House of Hair Westchester
+House of Kellogg
+HPM Craftsmen
 HQ Auto Vault
+Hudson Landscape Contractors & Tree Care Specialists, Inc.
 Hudson Valley Ambition
 Hudson Valley Auto & Tire Center
 Hudson Valley Automotive Inc. (Steyer's)
@@ -529,6 +601,7 @@ Hush Electrical Contracting
 Hylan Auto Service LLC
 Hylton Cleaning LLC
 Hyperbole
+Iconoclast Fitness
 idPearl Boutique
 Igor M Salon
 Immaculate Detailz
@@ -541,8 +614,10 @@ Integrity Remodeling Roofing & Siding
 Intelligent Fitness
 Intense Movers, Inc.
 Inter-County Exterminators, Inc.
+Intrepid Wildlife Services
 Island Aesthetics Mobile Detailing
 Island Car Wash
+Island Gutter & Home Improvement Corp.
 Island Park Car Wash LLC
 Island Shine Mobile Auto Spa
 Islandwide Auto & Truck Repair
@@ -565,11 +640,13 @@ Jerry & Son Auto Service
 Jersey Experts Construction
 Jet Wash Auto Spa
 JFA Auto Collision & Repair
+Jim Glass Corvette Specialist, Inc.
 JKR Construction Corp.
 JNJ Pest Control
 Joe Riscica's Auto Repairs
 Joe's Certified Auto Service
 John G. Hubler & Sons Roofing and Construction
+John Pratt Auto Body Inc.
 Johnny Rocco's Auto Repair
 Johnny's Auto Body
 John's Tree Experts
@@ -579,12 +656,15 @@ Joseph Bulfamante & Son Inc.
 Joseph Galante Contracting, Inc. (Joseph S. Galante & Son)
 Joseph Salvatore & Sons Roofing
 JP Urban Moving
+JR's Auto Body Inc.
 JS Electric Inc.
 JTL Auto Sales
 Judy & Harry's
+JukeBox
 Just Chippy's
 K & E Auto Body & Collision Center Inc.
 K&M Truck Repair
+K2 Heating & Air Conditioning
 Karl's Plumbing Heating & Cooling
 Katz Moving
 KCM Contracting Inc.
@@ -593,14 +673,17 @@ Keating Electric & Technologies
 Kehoe Kustom
 Kelly's Bakery
 Kelta
+KEM Excavation LLC
 Kew & Willow Books
 Kew Forest Plumbing & Heating
 King of Queens Automotive LLC
+King Quality Roofing & Siding
 King's Auto Lab
 Kings of the Craft Barbershop
 Kingston Bread + Bar
 Kingston Collision
 Kingston Social
+Kingsway Exterminating Co., Inc.
 Kitchen Designs by Ken Kelly
 KND Licensed Electrical Contracting & Services Corp.
 Koester's Service Station
@@ -611,6 +694,7 @@ KS Renovation Group
 Kulture Vibes Barbershop
 L & B Auto Repair
 L&L Electrical, Inc.
+La Guli Pastry Shop
 La Sorella Boutique
 Labriola Landscaping
 Lady Liberty Contracting Corp
@@ -625,6 +709,7 @@ Lawn King of Nassau Inc.
 Lawn Masters of NY
 Lazos Auto Repair
 Le Petit Paris
+Le Shag
 Legacy
 Legarden Designs
 Legendary Motion
@@ -638,6 +723,7 @@ LI Car Guys
 LI Detailers
 LI Wrap Pros & Mechanic
 Libri CoffeeBooksFlowers
+Lief Beauty Boutique
 Lil' Chocolate Shoppe
 Lily & Marigold Home + Design
 L'Industrie Pizzeria
@@ -665,6 +751,7 @@ Long Island Mason & Concrete Corporation
 Long Island Moving & Storage, Inc.
 Long Island Precision Roofing
 Long Island Roof Repair
+Long Island Tree Pros
 Long Island Vinyl (Ceramic Pro Suffolk)
 Longo's Landscaping & Masonry
 Lorenzo Tint (Lorenzo Auto Glass Tinting Co)
@@ -673,15 +760,19 @@ Love & Legends Books
 Love Bella
 Lovefield Vintage
 Luccas Detailing
+Luposello's Garage & Auto Body
 Luxe Threads
+LuxeSwap
 Lyndsey Roofing
 M.S. Electric of Long Island, Inc.
+Mac Heating & Cooling
 Mackie's Detailing & Auto Leasing
 Madden's Auto Body (Madden & Sons Inc.)
 Mademoiselle Patisserie
 MadMen Barbershop
 Maffucci Moving & Storage
 Magpie
+MAISON 10
 Majestic Lawn Care & Landscape
 Majestic Mobile Car Wash & Detailing
 Malfettone Electric
@@ -700,10 +791,12 @@ Marshall & Sons Service Center
 Martin Busch Jewelers
 Martina Caruso Makeup & Hair
 Martino Landscape Contractors
+Mary Arnold Toys
 Masa Madre
 Maspeth Roofing & Siding
 Masters Window Tinting & Detailing
 Mastroddi Auto Body, Inc.
+Mat Blak New York
 Matthey Automotive
 Maximum Automotive
 Maximum Results Fitness
@@ -713,9 +806,12 @@ Mazzacone Plumbing & Heating
 MB Automotive (MJB Automotive Inc.)
 MCAS Roofing & Contracting
 McGuire's Top to Bottom Cleaning Service
+McMahon's Contracting
+Measured To Fit
 Melani General Contractor
 Men On The Move
 Merlos Auto Detailing
+Merone Plumbing Heating & Cooling
 Merritt Bookstore
 Metro Contractors
 Metro Tire Co. of Queens
@@ -738,6 +834,7 @@ MJ Auto Repair
 MK Best Roofing
 MMPC (M&M Environmental)
 Mobile Auto Mechanics
+Mobile Tire Shop
 Mola Auto Collision
 Molino Plumbing & Heating LLC
 Montague Bros Auto Body
@@ -745,7 +842,9 @@ Monti's Barbershop
 Monty
 Moon, Serpent & Bone
 Moonrise Bagels
+Morano Group
 Mortelliti Contractors, Inc.
+Morton J. Lemkau Moving & Storage
 Mossy Fern
 Motor Classic & Competition Corp
 MotorGrrl
@@ -761,6 +860,7 @@ Mure + Grand
 Mutha Pearl
 My Boys Contracting
 My Happy Place Boutique
+My Zen Den
 Mya Kaba Auto Repair Inc
 MyGuy Plumbing & Drain
 Nails on 7th / Jenny Spa BX
@@ -772,6 +872,8 @@ Navas Team Auto Repair
 Navesink Electric
 Nebrasky Plumbing, Heating & Cooling
 Needle + Groove Records
+Nefer BookcafÃ©
+Nefer Bookcafé
 Neighborhood Cut and Shave
 Neptune Auto Care & Towing Service
 Nettie's Bakery
@@ -783,9 +885,11 @@ New Millennium Motors
 New Xcell Auto Repair
 New York Auto Repair & Alignment
 New York Exterminating, Inc. (NYE Pest Control)
+New York Nomads Moving LLC
 New York Tire Company and Service Center
 Newburgh Auto Spa
 Next Gen Climate Control LLC
+NH Ross, Inc.
 Nice Guys Car Wash & Auto Detailing
 Nicely Fit Co.
 Nick of Time Mobile Auto Details
@@ -794,12 +898,15 @@ Nick's Auto Repair Center Inc.
 No Limit Yonkers Auto Body
 No More Pests Control, LLC
 Noble Pies
+Nocera Auto Repair & Collision
+Noir et Blanc
 NOK Auto Repair Inc.
 Nordone & Sons Auto Body Inc
 Norm's Auto Repair
 North Fork Boutique Gardens
 North Fork Detailing
 North Point Restoration & Collision
+North Shore Collision Corp.
 North Star Auto Body
 Northern Westchester Auto Body
 Northport Books
@@ -835,13 +942,18 @@ Otis & Finn Barbershop
 Outline
 Overthrow Boxing Club
 Oz Moving & Storage
+P&T Knitwear
 P.A.C. Plumbing, Heating & A/C
+P.J. Grady, Inc.
 PAC Exterminating
 Page Sargisson
+Page Werkstatt
 Pancakes Records
+Pandemonium Boutique
 Paper Doll Vintage Boutique
 Papillon Salon
 Papyon
+Paramount Pest Management
 Park Avenue Collision
 Path Coffee Roasters
 Patrick Sullivan Plumbing & HVAC
@@ -860,7 +972,9 @@ Perfect Pitch Roofing Corp.
 Perry's Auto Detailing
 Perry's Roofing (Perry Verrone Roofing LLC)
 Pest Prep NYC
+Pestify
 Pestmaster Services of the Hudson Valley
+Petagine's Auto Body Corporation
 Peter Anthony Landscape Design & Build
 Peter Navarra Landscaping & Maintenance
 Pete's Chimney & More
@@ -880,11 +994,13 @@ Pink Olive
 Pinkerton's Bakery
 Pinnacle Auto Collision & Repair LLC
 Pip's Auto Detailing
+Plastino & Son Landscape Contractors, Inc.
 Pod Spa & Wellness
 POSH Beauty Boutique
 Post Auto Body
 Power Up Detailing LLC
 Powerful Electric of Long Island, Inc.
+Precision Auto Glass of Long Island
 Precision Auto Works (Hicksville)
 Precision Auto Works of LIC
 Precision HVAC
@@ -895,6 +1011,7 @@ Premium Auto Detailing
 Prestige Auto Salon Plus
 Prestige Auto Spa
 Prestige Landscape LLC
+Primo Landscape Design
 Pro Detailing HG
 Professor Detail Auto Care
 Pro-Fit Gym
@@ -902,20 +1019,24 @@ Prospect Auto Collision & Service Center
 Prospect Cleaning Service
 Pugsly's Barbershop
 Pure Physique
-PWNY Services Inc.
+Putnam Window Tint
+PWNY Services, Inc.
 Q-Tipp Treatment
 Quality Auto Care
 Quality Auto Service of Rockland Inc.
 Queen of Swords
 Queens Prestige Clean
 Queens Prodigy
+Quick Move & Packing Service
 QuirkShop
 R Collision Auto Body Inc
 R. Dana Pest Control Corp.
+RÃ«zo Salon
 Rabble Rise Doughnuts (fka Montclair Bread Co)
 Ramdath Boost High Performance Engine & Transmission
 Ranshaw Plumbing & Heating
 Rapid Roofing
+Raptor Pest Control
 Raquel New York
 Raudy's Auto Spa
 Ray & Dana's Inman Auto Care
@@ -930,8 +1051,10 @@ Red Owl Collective
 Red Star Electric Corp
 Redefine Fitness
 Rella Electric LLC
+RetroFret Vintage Guitars
 Reveal Hair Studio
 Revibe Auto Styling
+Rëzo Salon
 Rhinelander Auto Body
 Rhoslyn Florist
 RICHARD salon
@@ -943,6 +1066,8 @@ Rinaldi Plumbing Services LLC
 Ritz Renovation Inc.
 Riviera Electric Corp
 Roadway Moving
+Robert M. Spano Plumbing & Heating Inc.
+Roberts Roofing
 Rob's Mobile Wash & Detail
 ROC Pilates
 Rocco's All Type Roofing
@@ -951,15 +1076,19 @@ Rockabilly Barbers East
 Rockaway Beach Bakery
 Rockland Electric (Fanshawe, Inc.)
 Roland's Auto Body Shop
+Roof Pro, Inc.
 Roof4Roof
 Rough Draft Bar & Books
 Route 303 Auto Body
+Royal Class Service
 Rudy's Bakery & CafÃ©
 Rudy's Bakery & Café
 Rudy's Exterminating Company Inc.
 RVG Landscape & Design
 S&T Auto Body
+SABI Construction USA Inc.
 Sacred Vibes Apothecary
+Safeguard Roofing
 Safeway Collision
 Sainz Designs
 Sal Manzo Plumbing, Heating & Cooling Inc.
@@ -974,6 +1103,7 @@ Sal's Auto Repair
 Samonas Prime Moving & Storage
 Sanitary Plumbing & Heating Corp.
 Santini's Landscaping and Construction
+Sarinsky's Garage, Inc.
 Sartina Boutique
 Saturday Candy Co.
 Saujette
@@ -982,19 +1112,24 @@ Say More Boutique
 Scaran
 Scarsdale Auto Body
 Scarsdale Automotive Service Inc.
+Scarsdale Pilates
 Scattered Books
 Schubert's Auto Body
+Scientific Pest Management
 Scotsman's Auto Body
 Scully's Plumbing Inc.
+Sea Breeze Auto Body Repairs
 Seaport Pilates NYC
 SEKA Moving & Storage
 Senid Plumbing & Heating
 Sernio's Auto Body
 Serotonin Club
 Setauket Car Wash
+Shafiroff Race Engines & Components
 Sheeley Roofing
 Shine Salon + Spa
 Ship Ahoy Auto & Tire Center
+Shoppe Girl
 Shore To Shore Power Washing
 Signature Detailing New Jersey
 Silvestri Landscape Inc.
@@ -1007,6 +1142,7 @@ Sky Auto Spa II
 Skyway Pest Management
 Slate Hair Studio
 Sleepy Hollow Bookshop
+Solar Solutions Window Tinting
 Solicito & Son Contracting Corp.
 Somedays Bakery (Bay Terrace)
 South Riverdale Service
@@ -1016,15 +1152,20 @@ Southdown Coffee
 Spa Bellezza
 Sparkles Carwash & Quick Lube
 Speakeasy of Strength
+Spiked Spin & Wellness Co.
 Split Rock Books
 SPOTLESS Gutter Cleaning & Repair, Inc.
 Stalle Studios
+Stanco's Auto Body
 Standard Pest Management
 Stanley's Bakery
 Stanza Books
+Star Auto Body
+Star Paint & Body Works, Inc.
 Staten Island Wash & Repair Center
 Steele Pilates
 Steinway Auto Repair
+Steve Griggs Design Inc.
 Stone Creations of Long Island Pavers & Masonry Corp.
 Straightline Collision Inc.
 Strong Island Electric
@@ -1035,10 +1176,13 @@ Studio50 Fitness
 Style Eyes Optical
 Stylebox Salon
 Suburban Pest Control of New York, Inc.
+Suffolk Auto Center
 Suffolk Lawn and Patio
 Suffolk Plumbing Inc.
+Sugar Butter Chocolate
 Sugar Dreams Bakery
 Sullivan & Main
+Sun & Sky Spa / Salon
 sundays (Dear Sundays)
 Sunnyside Auto Repair
 Sunrise Heating & Cooling
@@ -1050,16 +1194,21 @@ Superior Elevation Records
 Superior Mobile Detailing LLC
 Superior Plumbing, Heating & Mechanical
 Sven Moving
+Swash Auto Spa
 Sweet Harbor Coffee
 Sweet Lou Moves You
+Sweet Peanut Records
+Sweet Pickle Books
 Sweet Tambourine
 Sweetbakes Cafe
 T.F. O'Brien Cooling & Heating
 TÅn Pilates
 Tailor Box Couture
 Talbott & Arding Cheese and Provisions
+Tangerine Yoga
 Tanous Heating & Cooling
 Taranto Construction
+Tatiana Day Salon & Spa
 Taylor & Co. Books
 Tedesco Auto Body
 Tedrow's Mobile Detailing
@@ -1069,6 +1218,7 @@ Tend Greenpoint
 Tension
 Terra Ferma Contracting LLC
 The Bakery
+The Bakery on Bergen
 The Barber Shop by Francois
 The Bay Butcher
 The Boutique Loft
@@ -1077,11 +1227,14 @@ The Brooklyn Wellness Club
 The Bug Stops Here, Inc.
 The Car Guys MotorGroup
 The Chisel
+The Cleaning Girls, Inc.
 The Closet NY
 The Collective Salon
 The Common Good
 The Corkery Wine & Spirits
+The Custom Shop NYC
 The Dreaming Tree Massage & Wellness
+The End of History
 The Fit In
 The Floral Society
 The Formula Medspa
@@ -1093,6 +1246,7 @@ The Harlem Method
 The Herrera Brothers HVAC (Strong Island Air)
 the hom market
 The Hudson Oven
+The Hustle Barbershop
 The Lit. Bar
 The Little Bookshop
 The Makers New York
@@ -1105,8 +1259,10 @@ The NY Mover Inc.
 The Old Yew Plant Shop
 The Parlor 109
 The Pastry Box
+The Pearl Pilates + Yoga
 The Rabbit Books & Bar
 The Ripped Bodice
+The Rock Shop Nyack
 The Seaport Paw
 The Stand
 The Suds Boss
@@ -1116,11 +1272,13 @@ The Tiny Mess Club
 The Tire Place LLC
 The Village Bookstore
 The Village Confectionery
+The Village Cookie
 The Wonder Wash - Auto Spa & Express Lube
 The Word is Change
 The World's Borough Bookshop
 The Xtra Pest Control Corp.
 The Yoga House
+Theodore's Books
 Thermodynamix LLC
 Thick Ice Cream
 THINK Construction
@@ -1133,6 +1291,7 @@ Tiny Raccoon Books
 Tire Country
 TJ's Auto Body
 TLC Auto & Truck Repair Center
+TLT Restoration & RaceTek
 TM & T Tire (TM & T Service Station)
 TOLA.
 Tomy B. Salon
@@ -1160,6 +1319,7 @@ United Pest Solutions
 Unlimited Body NY
 Up in the Clouds Slime & Doh Co.
 UpDog Studios
+Urban Asanas
 Urban Classics Auto Repair
 URBANGREEN GARDENS
 Urbanxterminator
@@ -1170,7 +1330,9 @@ V&J Auto Body
 Vaccaro Brothers Kitchen & Bath
 Valley Auto Repair, LLC
 Vanishing Ink Books
+Varsity Home Service
 Varsity Plumbing and Heating, Inc.
+Vecchio Cesspool
 Veith Electric LLC
 Verdant NY
 Verity Van Lines
@@ -1182,6 +1344,7 @@ Victory Plumbing & Heating Inc.
 Vigilante Plumbing, Heating & Air Conditioning
 Village Auto Body
 Village Mercantile
+Village Works
 Vincent Auto Body Inc.
 Vincent Service Station Inc.
 Vince's Auto Body Works
@@ -1202,15 +1365,20 @@ Webster Lock and Hardware Co. Inc.
 WeClean Westchester
 Well Kept Barbershop
 Wesco 53 Heating & Cooling
+West Side Movers
 Westchester Auto Spa HQ
 Westchester Ave Carwash and Lube
+Westchester Boxing Club
 Westchester Collision & Recovery
 Westchester Fit
 Westchester Pavers
 Westchester Roofing Group Inc.
 Westchester Square Car Wash & Lube
+Westchester Wildlife
 Westex Pest Management
 Westover Landscape Design
+WeWash Hamptons
+White Glove Custom Collision, LLC
 White Swan Auto Spa
 Whitey's Tire Service
 Whole Body Bliss
@@ -1227,6 +1395,7 @@ Wonderland Tree Care + Landscapes
 Wondrous
 Woody's Exterminating Inc.
 Words on Warren
+World's End Comics
 WOW! Facility Services (formerly WOW! Building Maintenance Solutions)
 Wrenn's Auto Detailing
 Xclusive Autoworks Inc.
@@ -1238,6 +1407,7 @@ York Electrical Contractors
 Yost & Campbell Heating Cooling & Generators
 You and Us Heating & Air Conditioning
 Your Favorite Auto Repairs (Bay Parkway Auto Plaza)
+Your Hometown Mover
 YP Auto Detail
 Yu & Me Books
 Yummy Tummy's Kitchen

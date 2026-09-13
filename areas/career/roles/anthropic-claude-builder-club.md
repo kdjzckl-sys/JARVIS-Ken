@@ -87,7 +87,7 @@ sophomore. And *"Are you an international student…?"* — **No.**
 reviewing applications on a rolling basis."* · *"Applications close 11:59pm PT on September 12"*
 · *"This is a full school year program that runs from September 2026 to June 2027."*
 
-**11:59pm PT on 2026-09-12 is 2:59am ET on 2026-09-13.** Do not plan to file it Saturday night
+**11:59pm PT on 2026-09-12 is 2:00am ET on 2026-09-13.** Do not plan to file it Saturday night
 Eastern time.
 
 ## Referral path
@@ -98,7 +98,7 @@ Nothing handed to extro.
 ## Packet
 
 **Employer:** Anthropic PBC · **Role:** Claude Campus Ambassador, undergraduate track ·
-**Closes 2026-09-12, 11:59pm PT — 5 DAYS** · **Time to submit: ~25 minutes**, and the number is
+**CLOSES TONIGHT — 0 DAYS.** The advertised close is 11:59pm PT; **the form itself stops accepting at 11:00pm PT = 2:00am ET Sunday 13 September** (corrected 2026-09-12 from the form's own `formCloseTimestampLimit`). **Treat 2:00am ET as the wall.** · **Time to submit: ~25 minutes**, and the number is
 honest: the form is 30+ fields, but four of the five long answers are written below and the rest
 are dropdowns.
 
@@ -339,7 +339,7 @@ the form shows it to you anyway, do not improvise at 1am. Paste this (100 words)
 4. **Which AI tools you actually use**, and **whether the Auctus systems run on Claude.** Both
    are yours by rule and one of them is the strongest sentence in the packet if it's true.
 5. **Your social-media interest level.** Answer it truthfully, not strategically.
-6. **The clock.** 11:59pm PT Saturday 12 September = **2:59am ET Sunday 13 September.**
+6. **The clock.** 11:59pm PT is the ADVERTISED close; the form itself stops at **11:00pm PT = 2:00am ET Sunday 13 September** (corrected 2026-09-12).
    Applications are *"reviewed on a rolling basis"*, so filing on the 8th is read against a
    thinner pool than filing on the 12th.
 
@@ -385,3 +385,21 @@ the form shows it to you anyway, do not improvise at 1am. Paste this (100 words)
   **Both blockers stand and neither is something hunter can close:** a personal non-SHU email
   address (a required field), and one real attendance/headcount figure from a Hall Street Fund
   event.
+- 2026-09-12 - **THE FORM IS LIVE AND IT CLOSES TONIGHT. Re-verified first-party before anything
+  else this pass.** `claude.com/programs/campus` HTTP 200, still reads *"Applications now open"* and
+  *"Applications close 11:59pm PT on September 12"*. **0 days.**
+- 2026-09-12 - **THE SWEEP'S `URLError` ON THIS ROLE IS A LOCAL DNS ARTIFACT, NOT A DEAD FORM, AND
+  THIS IS A TOOLING DEFECT WORTH KEEPING.** `form.typeform.com` resolves through the box's ISP
+  resolver to **167.206.37.145** (an Optimum-owned address) which refuses :443; the same name
+  resolves through 1.1.1.1 and 8.8.8.8 to **98.85.143.141 / 52.87.113.145 / 100.29.197.54**. Fetched
+  with `--resolve` against the real IP: **HTTP 200, 550KB, `<title>Claude Campus Ambassadors |
+  Application</title>`.** **A URL checker that trusts the system resolver will report a live page as
+  dead for any domain the ISP mangles** - that is a false-DEAD, the mirror of the Greenhouse
+  false-MOVED recorded on 09-10.
+- 2026-09-12 - **THE ADVERTISED DEADLINE AND THE FORM'S ACTUAL CUTOFF DISAGREE BY 59 MINUTES, AND
+  THE FORM WINS.** Typeform's own renderer state, verbatim from the page:
+  `accessScheduling: {"closeScreenData":{},"formCloseTimestampLimit":1789279200,"isFormClosed":false}`.
+  **`isFormClosed: false`** - it is open. **`1789279200` = 2026-09-13 06:00:00 UTC = 11:00 PM PT
+  Sat 12 Sep = 2:00 AM ET Sun 13 Sep.** Anthropic's marketing page says **11:59pm PT**. The form
+  stops accepting at **11:00pm PT**. **The board has been carrying "2:00am ET" and that is wrong by
+  an hour.** Corrected everywhere. **Treat 2:00 AM ET Sunday as the hard wall and do not test it.**

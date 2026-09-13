@@ -15,6 +15,16 @@ next_touch: ""
 blocked_by: pirate-speaker-ask
 priority: high
 pirate_overlap: true
+email: ""
+email_pattern: ""
+email_pattern_basis: ""
+linkedin: "https://www.linkedin.com/in/cheryl-glory-aa98597"
+phone: ""
+inbox: ""
+channel: linkedin
+channel_source: "https://www.linkedin.com/in/cheryl-glory-aa98597"
+channel_verified: verified
+channel_checked: 2026-09-10
 source_urls:
   - https://www.shu.edu/business/capital-markets-colloquium.html
   - https://api.brokercheck.finra.org/search/individual/2274444

@@ -14,6 +14,16 @@ last_touch: ""
 next_touch: 2026-11-11
 priority: medium
 pirate_overlap: false
+email: ""
+email_pattern: ""
+email_pattern_basis: ""
+linkedin: "https://www.linkedin.com/in/jamespruskowski/"
+phone: ""
+inbox: info@hennionandwalsh.com
+channel: form
+channel_source: "https://www.hennionandwalsh.com/contact-us/"
+channel_verified: routed
+channel_checked: 2026-09-10
 source_urls:
   - https://www.hennionandwalsh.com/press-releases/hennion-walsh-hires-industry-veteran-james-pruskowski/
 ---

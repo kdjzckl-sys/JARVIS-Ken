@@ -1,0 +1,84 @@
+---
+name: Mayank Saxena
+network: s-and-t
+entry: sourced
+role: "Vice President - Hybrid Derivatives Trader (QIS)"
+firm: Societe Generale — Wholesale Banking / Global Markets (New York, NY)
+how_kenneth_knows: ""
+how_met: cold
+status: cold
+sourced: 2026-09-11
+first_touch: ""
+planned_first_touch: ""
+last_touch: ""
+next_touch: 2026-10-06
+blocked_by: retrieved-channel  # DATED CONDITION, review 2026-10-06. next_touch SET so the file stays visible.
+priority: medium
+pirate_overlap: false
+email: ""
+email_pattern: ""
+email_pattern_basis: ""
+linkedin: ""
+phone: ""
+inbox: ""
+channel: none
+channel_source: ""
+channel_verified: none
+channel_checked: 2026-09-11
+source_urls:
+  - https://www.alphaevents.com/events-futurealphaglobal/advisory-board
+  - https://www.rebellionresearch.com/cornell-financial-engineering-manhattan-2026-future-of-finance-ai-conference-september-11-2026
+---
+
+# Mayank Saxena
+
+## Gate fields — all five PASS
+
+| Field | Value |
+|---|---|
+| Full name | Mayank Saxena |
+| Current firm | Societe Generale (Wholesale Banking / Global Markets), New York |
+| Current seat | Verbatim from the Future Alpha advisory-board page: **"Vice President - Hybrid Derivatives Trader (QIS) at Societe Generale."** The Cornell conference agenda prints the same seat independently: **"Mayank Saxena, Societe Generale, Vice President – Hybrid Derivatives Trader (QIS)."** |
+| Why-them | He is a named panelist on the Cornell Financial Engineering Manhattan 2026 panel **"Beyond Barra — Hedging macro risks in 2026: Building Models From Real World Data Sets"** (2026-09-11, 3:45 PM, Cornell Tech). He is also **one of only two VP-band people on a ~35-seat advisory board otherwise composed of MDs and heads-of-desk.** A sell-side derivatives trader who takes public speaking slots at a VP title is a person who engages rather than hides — which is the whole reply-rate thesis for the junior-to-mid band. |
+| Source URL | `https://www.alphaevents.com/events-futurealphaglobal/advisory-board` and `https://www.rebellionresearch.com/cornell-financial-engineering-manhattan-2026-future-of-finance-ai-conference-september-11-2026` (both retrieved 2026-09-11) |
+
+**Source tier:** two independent third-party pages printing an identical verbatim seat. No
+Societe Generale page carries him — large sell-side banks do not publish trader bios, which
+is a known and consistent finding across this CRM (PGIM, T. Rowe, Sidoti, Argus, MIAX all
+behave the same way). Two agreeing sources is the honest ceiling here.
+
+## The block, and its expiry date
+
+`blocked_by: retrieved-channel`. **No email, phone or LinkedIn URL on either page.**
+Nothing guessed. SG's address pattern is **not** to be constructed — no sample is on file.
+
+- **Unblock condition:** a retrieved page publishing a personal channel — a future conference agenda with a speaker contact, a published paper or SSRN byline, a QIS industry-body listing, or a first-party profile URL.
+- **Review date: 2026-10-06.**
+- **`next_touch: 2026-10-06` is set**, not empty — this file will surface on the queue on that date rather than disappearing.
+
+## Why this person matters
+
+Hybrid derivatives / QIS is a real quantitative desk seat, and it is the closest thing in
+this CRM to what a Mathematical Finance degree points at directly. The 2028 S&T target
+needs relationships that are warm by early 2027; a VP today is a senior VP or director by
+then, and is in the room when the summer class is picked.
+
+**The trade on a first touch** (once a channel exists): the panel gives a genuinely
+specific opening — "Beyond Barra" is an argument about where factor models stop working,
+and a question about *which* real-world data set actually changed a hedge is narrow, on his
+published topic, and answerable in a line.
+
+## Cadence
+
+`s-and-t` — 4–8 weeks minimum.
+
+## Touchpoints
+
+- 2026-09-11 — Sourced by extro from two independent retrieved pages printing an identical verbatim seat. All five gate fields pass. **No channel published — `blocked_by: retrieved-channel`, condition and review date 2026-10-06 both explicit, `next_touch` set to that date.** No draft written. No contact made.
+
+## Notes
+
+- ⛔ **Do not claim his education.** A search snippet asserted Rutgers Business School. **That page was never fetched, the claim is unverified, and Rutgers is a one-door-excluded house in this CRM anyway.** It must not appear in a message.
+- Tenure start date at Societe Generale: **unverified.** His desk's product coverage beyond "hybrid derivatives (QIS)": **unverified.** Neither may be asserted.
+- **Hook decay — this is the field to watch.** The Cornell panel is **2026-09-11, i.e. today.** Any draft written from the review date onward must reference it in the **past tense** ("your Beyond Barra panel at Cornell FE Manhattan"), and must **not** claim Kenneth attended, watched, or listened to it. Naming a talk as the reason for reaching out is honest; implying attendance is not.
+- **One door per house — Societe Generale.** This file holds it.

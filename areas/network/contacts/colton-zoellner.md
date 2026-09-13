@@ -14,8 +14,17 @@ last_touch: ""
 next_touch: 2026-11-06
 priority: medium
 pirate_overlap: false
+email: ""
+email_pattern: ""
+email_pattern_basis: ""
+linkedin: ""
+phone: ""
+inbox: ""
+channel: form
+channel_source: "https://www.alpineassociatesmanagement.com/contact"
+channel_verified: routed
+channel_checked: 2026-09-10
 blocked_by: ""
-channel: linkedin
 source_urls:
   - https://www.alpineassociatesmanagement.com/team
   - https://www.alpineassociatesmanagement.com/about

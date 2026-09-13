@@ -14,6 +14,16 @@ last_touch: ""
 next_touch: 2026-10-29
 priority: medium
 pirate_overlap: false
+email: ty@healthymarkets.org
+email_pattern: ""
+email_pattern_basis: ""
+linkedin: "https://www.linkedin.com/in/tyler-gellasch-bb8b4a3/"
+phone: (202) 909-6138
+inbox: ""
+channel: email
+channel_source: "https://healthymarkets.org/wp-content/uploads/2025/08/Ltr-to-SEC-re-FINRA-TRACE-8-8-2025.pdf"
+channel_verified: verified
+channel_checked: 2026-09-10
 source_urls:
   - https://healthymarkets.org/tyler-gellasch
   - https://healthymarkets.org/archives/3031

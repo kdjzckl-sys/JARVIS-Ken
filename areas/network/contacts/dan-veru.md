@@ -15,6 +15,16 @@ next_touch: ""
 priority: high
 blocked_by: one-door-palisade-chizmar
 pirate_overlap: false
+email: dveru@palcap.com
+email_pattern: ""
+email_pattern_basis: ""
+linkedin: "https://www.linkedin.com/in/danveru/"
+phone: (201) 585-5445
+inbox: ""
+channel: email
+channel_source: "https://palisadecapital.com/people/dennison-t-veru"
+channel_verified: verified
+channel_checked: 2026-09-10
 source_urls:
   - https://palisadecapital.com/people/dennison-t-veru
 ---

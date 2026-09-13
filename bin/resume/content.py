@@ -268,6 +268,30 @@ CYC_B = {
  "short": ["Structure client analysis and brand-strategy recommendations for Cramer Connect — the consulting work that led directly to founding Auctus."],
 }
 
+# Point72 and Crowe exist in two shapes on purpose. PROJ (below) is the one-line
+# lead-bullet form used where a variant only has room for a Projects stub. P72 / CROWE
+# (here) are full entries -- left/right/sub plus bullets -- used by FINANCE, which as of
+# 2026-09-10 carries a real "Extracurricular Activities & Projects" section (Kenneth's
+# restructure to the standard banking format). Do not let the two shapes drift: the facts
+# are the same, only the packaging differs.
+P72 = dict(left="Point72 Equity Research Case Study  |  Seton Hall University",
+           right="Oct 2025",
+           sub="Team of Four — Li Auto Inc. (NASDAQ: LI)")
+P72_B = {
+ "short": [
+  "Built a three-statement model, DCF, and comparable company analysis; delivered a Buy-rated pitch grounded in valuation, sensitivity, and an explicit risk/reward case.",
+ ],
+}
+
+CROWE = dict(left="Crowe National Case Competition  |  Seton Hall University",
+             right="Oct 2025",
+             sub="Team of Four — AuraFlow")
+CROWE_B = {
+ "short": [
+  "Developed and presented AuraFlow — full business model, go-to-market strategy, and a $1.1 million budget plan.",
+ ],
+}
+
 PROJ = {
  "p72": ("Point72 Case Study (Oct 2025): ", "Built a three-statement model, DCF, and comparable company analysis on Li Auto Inc. in a four-person team; delivered a Buy-rated pitch grounded in valuation, sensitivity, and risk/reward analysis."),
  "crowe": ("Crowe National Case Competition (Oct 2025): ", "Developed and presented AuraFlow in a four-person team — full business model, go-to-market strategy, and a $1.1M budget plan."),

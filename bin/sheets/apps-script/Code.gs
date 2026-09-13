@@ -56,17 +56,27 @@ function doPost(e) {
   }
 }
 
-/** A GET is a health check, so the deployment can be verified without writing. */
-function doGet() {
+/**
+ * A GET is a health check, so the deployment can be verified without writing.
+ *
+ * It says NOTHING about the sheet unless the caller proves it holds the token.
+ * The Web App has to be deployed "Anyone" for a script to POST to it, so the
+ * URL is the one thing that can leak — and an unauthenticated reply naming the
+ * spreadsheet and listing tabs like "People" and "Messages" would tell a finder
+ * exactly what they had found. Confirming the endpoint is alive costs nothing;
+ * confirming what it is attached to should cost the token.
+ */
+function doGet(e) {
+  var expected = PropertiesService.getScriptProperties().getProperty("SYNC_TOKEN");
+  var supplied = e && e.parameter ? e.parameter.token : "";
+  var base = { ok: true, endpoint: "jarvis-recruiting-sheet", tokenConfigured: Boolean(expected) };
+  if (!expected || supplied !== expected) return json(base);
+
   var ss = SpreadsheetApp.getActiveSpreadsheet();
-  var hasToken = Boolean(PropertiesService.getScriptProperties().getProperty("SYNC_TOKEN"));
-  return json({
-    ok: true,
-    endpoint: "jarvis-recruiting-sheet",
-    spreadsheet: ss.getName(),
-    tokenConfigured: hasToken,
-    tabs: ss.getSheets().map(function (s) { return s.getName(); }),
-  });
+  base.spreadsheet = ss.getName();
+  base.url = ss.getUrl();
+  base.tabs = ss.getSheets().map(function (s) { return s.getName(); });
+  return json(base);
 }
 
 function json(obj) {

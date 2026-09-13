@@ -14,8 +14,17 @@ last_touch: ""
 next_touch: 2026-11-05
 priority: high
 pirate_overlap: false
+email: jessica@datatrekresearch.com
+email_pattern: ""
+email_pattern_basis: ""
+linkedin: ""
+phone: ""
+inbox: ""
+channel: email
+channel_source: "https://datatrekresearch.com/about/"
+channel_verified: verified
+channel_checked: 2026-09-10
 blocked_by: ""
-channel: linkedin
 source_urls:
   - https://datatrekresearch.com/about/
 ---

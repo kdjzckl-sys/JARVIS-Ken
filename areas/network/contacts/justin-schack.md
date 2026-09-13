@@ -14,6 +14,16 @@ last_touch: ""
 next_touch: 2026-11-10
 priority: high
 pirate_overlap: true
+email: ""
+email_pattern: ""
+email_pattern_basis: ""
+linkedin: "https://www.linkedin.com/in/justin-schack-9a44b74/"
+phone: ""
+inbox: ""
+channel: linkedin
+channel_source: "https://www.linkedin.com/in/justin-schack-9a44b74/"
+channel_verified: verified
+channel_checked: 2026-09-10
 blocked_by: ""
 source_urls:
   - https://www.rblt.com/about

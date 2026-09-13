@@ -14,8 +14,17 @@ last_touch: ""
 next_touch: 2026-09-22
 priority: high
 pirate_overlap: false
-blocked_by: ""
+email: ""
+email_pattern: ""
+email_pattern_basis: ""
+linkedin: "https://www.linkedin.com/in/henry-dyer/"
+phone: ""
+inbox: ""
 channel: linkedin
+channel_source: "https://www.linkedin.com/in/henry-dyer/"
+channel_verified: none
+channel_checked: 2026-09-10
+blocked_by: ""
 source_urls:
   - https://libertystreeteconomics.newyorkfed.org/2026/08/does-the-equity-term-structure-respond-to-monetary-policy-shocks/
 ---
@@ -112,6 +121,8 @@ not co-occur inside one institution and cannot be compared internally.
 is a genuine conversation, not a second interrogation.
 
 ## Touchpoints
+
+- 2026-09-08 (2nd) — ✅ **Departure from the NY Fed independently re-confirmed first-party during the employer-gap sweep**, on a *different* Liberty Street Economics page from the one that sourced this file: his bio there reads **"a former research analyst … is pursuing a master's in finance at the MIT Sloan School of Management."** Two separate Fed-published pages now agree he has left and where he went, which is what the staged draft depends on. **No field changed and no date moved** — `next_touch` stays 2026-09-22. Recorded because the same sweep found three people (Oliver Hannaoui, Christopher Gresh, Frank Keane) whose bylines look current and whose bios say "former": at this institution the byline is not evidence of employment, and Dyer is the case where that distinction was already handled correctly. No contact.
 
 - 2026-09-08 — Sourced by extro. Author bio line, post title, publication date and the null-result quote all retrieved first-hand from the Liberty Street Economics post; the page was fetched and the bio line read verbatim rather than taken from a relay. Worth recording: an intermediate summary of this same post asserted only the "25-basis-point" figure and omitted the authors' own "statistically insignificant" qualifier — reading the source directly is what produced the actual hook. All five gate fields pass. Channel resolved to LinkedIn; no email published, none constructed. Draft staged 2026-09-22. No contact made.
 

@@ -14,6 +14,16 @@ last_touch: ""
 next_touch: ""
 priority: high
 pirate_overlap: false
+email: ""
+email_pattern: ""
+email_pattern_basis: ""
+linkedin: "https://www.linkedin.com/in/david-silber-272a162/"
+phone: ""
+inbox: ""
+channel: linkedin
+channel_source: "https://www.linkedin.com/in/david-silber-272a162/"
+channel_verified: none
+channel_checked: 2026-09-10
 blocked_by: dean-curnutt.md
 source_urls:
   - https://www.sifma.org/people/dave-silber

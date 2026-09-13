@@ -15,6 +15,16 @@ next_touch: ""
 blocked_by: ken-freeman.md
 priority: medium
 pirate_overlap: false
+email: Edward.J.Zychowicz@hofstra.edu
+email_pattern: ""
+email_pattern_basis: ""
+linkedin: ""
+phone: ""
+inbox: ""
+channel: email
+channel_source: "https://www.hofstra.edu/business/student-managed-investment-fund/"
+channel_verified: verified
+channel_checked: 2026-09-10
 source_urls:
   - https://www.hofstra.edu/business/finance/trading-room/
 ---

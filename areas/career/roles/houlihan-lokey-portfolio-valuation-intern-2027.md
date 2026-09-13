@@ -127,6 +127,17 @@ bullet.
   sell-side estimates and macro data and defend them against committee challenge.
 - **M&A Analyst, Oil & Gas — High Finance Club** — produced the M&A analysis of ExxonMobil's
   **$59.5 billion all-stock acquisition of Pioneer Natural Resources** ($64.5bn enterprise value).
+> **/!\ 2026-09-12 - THIS BULLET IS NOT ON THE ATTACHED `FINANCE.pdf`. VERIFIED, NOT ASSUMED.**
+> The shipped FINANCE variant (built 2026-09-10) contains **no Seton Hall Accounts Payable entry** -
+> only the skills-line mention *"accounts payable (Banner Finance, Unimarket)"*. `make_all.finance()`
+> builds the entry by default, so **`fit.py` dropped it silently to hold one page**, along with
+> **Primerica** and **Crowe/AuraFlow**.
+>
+> **The fact is true and you may say it in a letter or an interview. Do not present it as a resume
+> line** - a screener reading a bullet that is not on the PDF in front of them reads a discrepancy,
+> not a detail. **Regenerating the resume is your call, not this board's**; `bin/resume/README.md`
+> forbids hand-editing the `.docx`, and changing the file mid-cycle is a decision, not a fix.
+
 - **Student Intern Worker, Seton Hall Accounts Payable** — processed **70–100 vendor invoices per
   day** in Unimarket and Banner Finance and ran document control — filing, printing, collating —
   behind each payment. *(Deliberately included. The posting asks for help with data entry and
@@ -216,3 +227,6 @@ bullet.
 - 2026-09-06 — **Not queued.** The cap is five and all five slots are held by items with hard
   dated deadlines; this one states none. **First promotion candidate when Anthropic closes on
   09-12.** `revisit: 2026-09-20`.
+- 2026-09-12 - **Same resume-bullet defect as Churchill and NY Fed, same fix.** The Seton Hall
+  Accounts Payable entry is **not on the shipped `FINANCE.pdf`**; flagged in-place, resume not
+  regenerated.

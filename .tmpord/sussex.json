@@ -1,0 +1,127 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.11 87bfad18",
+  "osm3s": {
+    "timestamp_osm_base": "2026-09-09T13:39:02Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "node",
+  "id": 7770777258,
+  "lat": 41.2499431,
+  "lon": -74.8932376,
+  "tags": {
+    "addr:city": "Dingmans Ferry",
+    "addr:housenumber": "1822",
+    "addr:postcode": "18328",
+    "addr:state": "PA",
+    "addr:street": "PA-739",
+    "name": "Dingman Agency",
+    "office": "estate_agent"
+  }
+},
+{
+  "type": "node",
+  "id": 7770811507,
+  "lat": 41.2469361,
+  "lon": -74.8918104,
+  "tags": {
+    "addr:city": "Dingmans Ferry",
+    "addr:housenumber": "1844",
+    "addr:postcode": "18328",
+    "addr:state": "PA",
+    "addr:street": "PA-739",
+    "name": "Pike County Real Estate",
+    "office": "estate_agent"
+  }
+},
+{
+  "type": "way",
+  "id": 483314604,
+  "center": {
+    "lat": 41.2812609,
+    "lon": -74.9303556
+  },
+  "tags": {
+    "addr:city": "Dingmans Ferry",
+    "addr:housenumber": "1506",
+    "addr:postcode": "18328",
+    "addr:state": "PA",
+    "addr:street": "PA-739",
+    "building": "yes",
+    "name": "Tashlik Real Estate",
+    "office": "estate_agent"
+  }
+},
+{
+  "type": "way",
+  "id": 1190891316,
+  "center": {
+    "lat": 41.1956424,
+    "lon": -74.4852033
+  },
+  "tags": {
+    "building": "yes",
+    "office": "estate_agent"
+  }
+},
+{
+  "type": "way",
+  "id": 1190914622,
+  "center": {
+    "lat": 41.1975065,
+    "lon": -74.4836384
+  },
+  "tags": {
+    "brand": "Berkshire Hathaway HomeServices",
+    "brand:short": "Berkshire Hathaway",
+    "brand:wikidata": "Q5887960",
+    "building": "yes",
+    "name": "Berkshire Hathaway HomeServices",
+    "office": "estate_agent",
+    "short_name": "Berkshire Hathaway"
+  }
+},
+{
+  "type": "way",
+  "id": 1190914623,
+  "center": {
+    "lat": 41.1973173,
+    "lon": -74.4838515
+  },
+  "tags": {
+    "brand": "Berkshire Hathaway HomeServices",
+    "brand:short": "Berkshire Hathaway",
+    "brand:wikidata": "Q5887960",
+    "building": "yes",
+    "name": "Berkshire Hathaway HomeServices",
+    "office": "estate_agent",
+    "short_name": "Berkshire Hathaway"
+  }
+},
+{
+  "type": "way",
+  "id": 1193417263,
+  "center": {
+    "lat": 41.1989004,
+    "lon": -74.4877500
+  },
+  "tags": {
+    "addr:city": "Vernon Township",
+    "addr:housenumber": "293",
+    "addr:postcode": "07462",
+    "addr:state": "NJ",
+    "addr:street": "McAfee - Vernon Road",
+    "building": "yes",
+    "name": "Better Homes & Gardens Real Estate",
+    "office": "estate_agent",
+    "operator": "Green Team Realty",
+    "phone": "+1-973-814-7344",
+    "website": "https://greenteamrealty.com"
+  }
+}
+
+  ]
+}

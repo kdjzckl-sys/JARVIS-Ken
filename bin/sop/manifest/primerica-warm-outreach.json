@@ -26,21 +26,24 @@
       "path": "bin/outbound/gate.config.json",
       "field": "physical_address",
       "why": "null. CAN-SPAM applies to this lane too -- a business-opportunity message to someone you know is still commercial email.",
-      "unblock": "Set a PO box or registered-agent address in bin/outbound/gate.config.json."
+      "unblock": "Set a PO box or registered-agent address in bin/outbound/gate.config.json.",
+      "scope": "the 7-person EMAIL lane only. CAN-SPAM does not reach a LinkedIn DM, and 548 of 555 reachable rows are hand-pasted DMs."
     },
     {
       "id": "smtp.app_password",
       "kind": "env_set",
       "var": "AUCTUS_GMAIL_APP_PASSWORD",
       "why": "unset. This is the credential that sends AS kenneth.lionel73@ over SMTP and reads replies over IMAP -- no browser required for either.",
-      "unblock": "myaccount.google.com > Security > 2-Step Verification > App passwords, then setx AUCTUS_GMAIL_APP_PASSWORD \"<16 chars>\""
+      "unblock": "myaccount.google.com > Security > 2-Step Verification > App passwords, then setx AUCTUS_GMAIL_APP_PASSWORD \"<16 chars>\"",
+      "scope": "the 7-person EMAIL lane only. The 548-row LinkedIn channel never touches SMTP -- CLAUDE.md section 6 forbids automating it."
     },
     {
       "id": "gate.allow_send",
       "kind": "env_set",
       "var": "AUCTUS_ALLOW_SEND",
       "why": "unset, so every authorization drops to dry-run.",
-      "unblock": "setx AUCTUS_ALLOW_SEND 1  (last, after the template and list are real)"
+      "unblock": "setx AUCTUS_ALLOW_SEND 1  (last, after the template and list are real)",
+      "scope": "the 7-person EMAIL lane only. It cannot explain booked=0: 41 people already replied and the setter queue is the step that converts them."
     },
     {
       "id": "gate.killswitch_clear",
@@ -99,7 +102,7 @@
     },
     {
       "id": "queued",
-      "name": "Queued to outbox",
+      "name": "Queued to outbox (email)",
       "owner": "build_outbox",
       "evidence": {
         "kind": "file_glob",
@@ -108,9 +111,11 @@
         ],
         "exclude": [
           "areas/primerica/outbox/*.authorized.json",
-          "areas/primerica/outbox/*.sent.json"
+          "areas/primerica/outbox/*.sent.json",
+          "areas/primerica/outbox/linkedin-*.json"
         ]
-      }
+      },
+      "_note": "Email lane only. A LinkedIn batch is excluded: it never passes send_gate and counting it here made gate_authorized=0 read as a break it is not."
     },
     {
       "id": "gate_authorized",
@@ -135,6 +140,19 @@
         "patterns": [
           "areas/primerica/outbox/*.sent.json"
         ]
+      }
+    },
+    {
+      "id": "paste_queue",
+      "name": "Paste queue rendered (LI)",
+      "owner": "render_linkedin",
+      "_note": "The real channel: 462 of 464 contactable rows. There is no instrument for 'pasted' -- the checkbox is in Kenneth's head and the markdown. The next measurable event after this stage is a reply.",
+      "evidence": {
+        "kind": "json_glob_len",
+        "patterns": [
+          "areas/primerica/outbox/linkedin-*.json"
+        ],
+        "collection": "messages"
       }
     },
     {

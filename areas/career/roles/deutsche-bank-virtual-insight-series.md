@@ -2,7 +2,7 @@
 employer: Deutsche Bank AG (Deutsche Bank Americas)
 role: Virtual Insight Series — Corporate Bank (Institutional Cash Management · Strategic Corporate Lending · Corporate Cash Management)
 lane: s-and-t
-status: open
+status: closed
 term: Three one-hour virtual sessions, Sept 2026
 class_years: "\"Eligibility Requirements: • Undergraduate sophomores and juniors • Any major • Pursuing a 4-year degree\" — verbatim, identical on all three sessions"
 eligible: yes
@@ -12,7 +12,7 @@ closes: 2026-09-08
 date_confidence: stated
 score: 77
 score_note: "Eligibility 35/35 — the page says 'Undergraduate sophomores and juniors' and 'Any major' in writing, which is as clean as this board gets. Logistics 10/10 (virtual, one hour, evening). Timing 10/10 — but two of the three deadlines are inside 5 days. Edge fit capped at 10/25: an insight session does not select for a founder profile, it selects for showing up. Career vector 12/20 — Corporate Bank cash management is not S&T, but it is a bulge-bracket relationship at a bank that is ALSO recruiting class of 2029 for Summer 2028 FIC Sales, Trading and Structuring, and that is the door this opens."
-apply_url: http://db.recsolu.com/app/collect/event/C_38jqs1kGUKpJT73k1TlA
+apply_url: https://db.recsolu.com/app/collect/event/C_38jqs1kGUKpJT73k1TlA
 source_urls:
   - https://careers.db.com/students-graduates/Events/
   - https://project-ouroboros-p-pub.s3.amazonaws.com/db/feeds/events.xml
@@ -28,6 +28,12 @@ revisit: 2026-10-01
 ---
 
 # Deutsche Bank — Virtual Insight Series, Corporate Bank
+
+> ## CLOSED 2026-09-10 - EXPIRED, AND IT HELD A LIVE QUEUE SLOT WHILE DEAD.
+>
+> All three bundled sessions have passed; the final registration closed **2026-09-08, 8PM EST**.
+> **Not registered for.** The follow-on Deutsche Bank door is
+> `roles/deutsche-bank-early-careers-info-session.md`, registration closing **2026-10-07**.
 
 ## Why this fits (or doesn't)
 
@@ -233,3 +239,14 @@ separate URLs, listed above, and each is independently actionable.
 - 2026-09-08 — **Corrected `closes:` 2026-09-18 → 2026-09-08.** The nearest live deadline is
   tonight at 8PM EST for the Institutional Cash Management session, which is the session
   `apply_url` points at. Score 77 unchanged — the fit did not change, the ordering did.
+
+- 2026-09-08 (JARVIS) — **`apply_url` upgraded http:// -> https://, and it was never drift.** The sweep has reported this file as `[FAIL] REFUSED_SSRF` every run. That code is `bin/career/boards.py`'s own SSRF gate refusing a non-https scheme — **a fact about the URL we stored, not about the employer's page.** The identical URL returns **200 over https**, verified today. Three Deutsche Bank files carried this, so 3 of the 4 daily "URL drift" alarms were our own guard, reported as the posting's failure. A checker that cries wolf three times out of four is a checker nobody reads.
+
+- 2026-09-10 - **CLOSED. Registration for the last of the three bundled sessions shut 2026-09-08 at
+  8PM EST and it was not registered for.** Recorded as missed rather than quietly rolled forward.
+  **It occupied a live apply-queue slot for two days after it was dead** - one of two expired items
+  found holding slots this morning by `queue_query.py --check`.
+- 2026-09-10 - **The cost is bounded and is stated so he does not over-react:** Deutsche Bank's
+  Early Careers Info Session runs again with registration closing **2026-10-07**, tracked separately
+  at `roles/deutsche-bank-early-careers-info-session.md` (score 74, still open). **Missing this cost
+  a month, not a cycle.**

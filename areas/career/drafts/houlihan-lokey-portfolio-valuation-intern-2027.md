@@ -11,7 +11,7 @@ apply_url: https://hl.wd1.myworkdayjobs.com/Campus/job/New-York-NY-USA/Summer-20
 cv_variant: "FINANCE"
 cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - FINANCE.pdf"
 source_role_file: areas/career/roles/houlihan-lokey-portfolio-valuation-intern-2027.md
-generated: 2026-09-08
+generated: 2026-09-12
 review: pending
 reviewed_on: ""
 submitted: ""
@@ -92,6 +92,17 @@ bullet.
   sell-side estimates and macro data and defend them against committee challenge.
 - **M&A Analyst, Oil & Gas — High Finance Club** — produced the M&A analysis of ExxonMobil's
   **$59.5 billion all-stock acquisition of Pioneer Natural Resources** ($64.5bn enterprise value).
+> **/!\ 2026-09-12 - THIS BULLET IS NOT ON THE ATTACHED `FINANCE.pdf`. VERIFIED, NOT ASSUMED.**
+> The shipped FINANCE variant (built 2026-09-10) contains **no Seton Hall Accounts Payable entry** -
+> only the skills-line mention *"accounts payable (Banner Finance, Unimarket)"*. `make_all.finance()`
+> builds the entry by default, so **`fit.py` dropped it silently to hold one page**, along with
+> **Primerica** and **Crowe/AuraFlow**.
+>
+> **The fact is true and you may say it in a letter or an interview. Do not present it as a resume
+> line** - a screener reading a bullet that is not on the PDF in front of them reads a discrepancy,
+> not a detail. **Regenerating the resume is your call, not this board's**; `bin/resume/README.md`
+> forbids hand-editing the `.docx`, and changing the file mid-cycle is a decision, not a fix.
+
 - **Student Intern Worker, Seton Hall Accounts Payable** — processed **70–100 vendor invoices per
   day** in Unimarket and Banner Finance and ran document control — filing, printing, collating —
   behind each payment. *(Deliberately included. The posting asks for help with data entry and

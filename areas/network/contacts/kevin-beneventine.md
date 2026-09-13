@@ -14,6 +14,16 @@ last_touch: ""
 next_touch: ""
 priority: medium
 pirate_overlap: false
+email: ""
+email_pattern: ""
+email_pattern_basis: ""
+linkedin: "https://www.linkedin.com/in/kevin-beneventine-98a0ab137/"
+phone: ""
+inbox: service@bellehaven.com
+channel: linkedin
+channel_source: "https://www.linkedin.com/in/kevin-beneventine-98a0ab137/"
+channel_verified: verified
+channel_checked: 2026-09-10
 blocked_by: andres-falcon-gimenez.md
 source_urls:
   - https://bellehaven.com/team

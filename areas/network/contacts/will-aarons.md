@@ -14,6 +14,16 @@ last_touch: ""
 next_touch: 2026-09-29
 priority: high
 pirate_overlap: false
+email: ""
+email_pattern: william.aarons@ny.frb.org
+email_pattern_basis: NY Fed first.last convention; legal first name appears as William in third-party directories so the local part is uncertain
+linkedin: "https://www.linkedin.com/in/will-aarons-b4a47b180"
+phone: ""
+inbox: ""
+channel: linkedin
+channel_source: "https://www.linkedin.com/in/will-aarons-b4a47b180"
+channel_verified: verified
+channel_checked: 2026-09-10
 source_urls:
   - https://libertystreeteconomics.newyorkfed.org/2026/07/effect-of-tariffs-on-u-s-small-businesses/
 ---

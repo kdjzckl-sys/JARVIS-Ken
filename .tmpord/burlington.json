@@ -1,0 +1,205 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.11 87bfad18",
+  "osm3s": {
+    "timestamp_osm_base": "2026-09-09T13:40:05Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "node",
+  "id": 7742021361,
+  "lat": 39.9648977,
+  "lon": -74.9445194,
+  "tags": {
+    "name": "Herron Real Estate",
+    "office": "estate_agent"
+  }
+},
+{
+  "type": "node",
+  "id": 8479247401,
+  "lat": 40.0979017,
+  "lon": -74.9477698,
+  "tags": {
+    "addr:city": "Bensalem",
+    "addr:housenumber": "2040",
+    "addr:postcode": "19020",
+    "addr:state": "PA",
+    "addr:street": "Street Road",
+    "name": "David Fiori Inc Realtors",
+    "office": "estate_agent"
+  }
+},
+{
+  "type": "node",
+  "id": 8479274558,
+  "lat": 40.0986019,
+  "lon": -74.9456802,
+  "tags": {
+    "addr:city": "Bensalem",
+    "addr:housenumber": "1955",
+    "addr:postcode": "19020",
+    "addr:state": "PA",
+    "addr:street": "Street Road",
+    "brand": "RE/MAX",
+    "brand:wikidata": "Q965845",
+    "name": "RE/MAX",
+    "office": "estate_agent"
+  }
+},
+{
+  "type": "node",
+  "id": 14072011313,
+  "lat": 39.9452634,
+  "lon": -74.9528244,
+  "tags": {
+    "addr:city": "Mount Laurel",
+    "addr:housenumber": "307",
+    "addr:postcode": "08054",
+    "addr:state": "NJ",
+    "addr:street": "Fellowship Road",
+    "addr:unit": "300",
+    "name": "Metro Commercial",
+    "office": "estate_agent",
+    "phone": "+1-856-866-1900",
+    "website": "https://www.metrocommercial.com/"
+  }
+},
+{
+  "type": "way",
+  "id": 828555295,
+  "center": {
+    "lat": 39.9632727,
+    "lon": -74.9470907
+  },
+  "tags": {
+    "brand": "Weichert, Realtors",
+    "brand:wikidata": "Q28206837",
+    "building": "yes",
+    "name": "Weichert Premier",
+    "office": "estate_agent"
+  }
+},
+{
+  "type": "way",
+  "id": 828995318,
+  "center": {
+    "lat": 39.9644747,
+    "lon": -74.9457638
+  },
+  "tags": {
+    "brand": "Coldwell Banker",
+    "brand:wikidata": "Q738853",
+    "building": "yes",
+    "name": "Coldwell Banker",
+    "office": "estate_agent"
+  }
+},
+{
+  "type": "way",
+  "id": 831368380,
+  "center": {
+    "lat": 39.9621986,
+    "lon": -74.9499629
+  },
+  "tags": {
+    "brand": "Weichert, Realtors",
+    "brand:wikidata": "Q28206837",
+    "building": "yes",
+    "name": "Weichert",
+    "office": "estate_agent"
+  }
+},
+{
+  "type": "way",
+  "id": 1319357532,
+  "center": {
+    "lat": 40.0412719,
+    "lon": -74.8301264
+  },
+  "tags": {
+    "brand": "Weichert, Realtors",
+    "brand:wikidata": "Q28206837",
+    "building": "yes",
+    "name": "Weichert",
+    "office": "estate_agent"
+  }
+},
+{
+  "type": "way",
+  "id": 1350954200,
+  "center": {
+    "lat": 39.9734656,
+    "lon": -74.8658820
+  },
+  "tags": {
+    "addr:city": "Mount Laurel",
+    "addr:housenumber": "1",
+    "addr:postcode": "08054",
+    "addr:state": "NJ",
+    "addr:street": "Haddon Boulevard",
+    "building": "yes",
+    "name": "Haddon Point Mount Laurel",
+    "office": "property_management",
+    "opening_hours": "Mo-Su 09:00-17:00",
+    "phone": "+1-856-226-7600",
+    "website": "https://haddonpointmountlaurel.com"
+  }
+},
+{
+  "type": "way",
+  "id": 1380900009,
+  "center": {
+    "lat": 40.0067906,
+    "lon": -74.7682060
+  },
+  "tags": {
+    "building": "office",
+    "building:levels": "1",
+    "office": "property_management"
+  }
+},
+{
+  "type": "way",
+  "id": 1435523973,
+  "center": {
+    "lat": 39.9761201,
+    "lon": -74.8797733
+  },
+  "tags": {
+    "building": "yes",
+    "office": "property_management",
+    "source": "microsoft/BuildingFootprints"
+  }
+},
+{
+  "type": "way",
+  "id": 1435539514,
+  "center": {
+    "lat": 39.9738052,
+    "lon": -74.8765286
+  },
+  "tags": {
+    "building": "yes",
+    "office": "property_management",
+    "source": "microsoft/BuildingFootprints"
+  }
+},
+{
+  "type": "way",
+  "id": 1542783872,
+  "center": {
+    "lat": 40.1247083,
+    "lon": -74.9615037
+  },
+  "tags": {
+    "building": "yes",
+    "name": "Leasing Center",
+    "office": "property_management"
+  }
+}
+
+  ]
+}

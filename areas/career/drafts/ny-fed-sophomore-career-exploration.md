@@ -6,12 +6,12 @@ role_status: open
 eligible: yes
 score: 86
 closes: 2026-09-28
-days_left: 20
+days_left: 16
 apply_url: https://rb.wd5.myworkdayjobs.com/FRS/job/New-York-NY/XMLNAME-2027-Summer-Intern---Executive-Office----Process-Simplification---Automation---Sophomore_R-0000033100
 cv_variant: "FINANCE"
 cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - FINANCE.pdf"
 source_role_file: areas/career/roles/ny-fed-sophomore-career-exploration.md
-generated: 2026-09-08
+generated: 2026-09-12
 review: pending
 reviewed_on: ""
 submitted: ""
@@ -102,6 +102,17 @@ https://rb.wd5.myworkdayjobs.com/FRS/job/New-York-NY/XMLNAME-2027-Summer-Intern-
   owners from **61 to 1,100+.** *(Literally "simplify a process," done and measured.)*
 - **Investment Banking Intern — Deal Sourcing, Acquisition Network** — screened **300+** lower
   middle-market targets via CIMs, P&Ls and full financial statements; advanced **100+** to pre-LOI.
+> **/!\ 2026-09-12 - THIS BULLET IS NOT ON THE ATTACHED `FINANCE.pdf`. VERIFIED, NOT ASSUMED.**
+> The shipped FINANCE variant (built 2026-09-10) contains **no Seton Hall Accounts Payable entry** -
+> only the skills-line mention *"accounts payable (Banner Finance, Unimarket)"*. `make_all.finance()`
+> builds the entry by default, so **`fit.py` dropped it silently to hold one page**, along with
+> **Primerica** and **Crowe/AuraFlow**.
+>
+> **The fact is true and you may say it in a letter or an interview. Do not present it as a resume
+> line** - a screener reading a bullet that is not on the PDF in front of them reads a discrepancy,
+> not a detail. **Regenerating the resume is your call, not this board's**; `bin/resume/README.md`
+> forbids hand-editing the `.docx`, and changing the file mid-cycle is a decision, not a fix.
+
 - **Student Intern Worker, Seton Hall Accounts Payable** — processed **70–100 vendor invoices per
   day** in Unimarket and Banner Finance and ran the document control behind each payment.
   *(Deliberate: this is the manual, high-volume, error-prone process type the PSA team exists to

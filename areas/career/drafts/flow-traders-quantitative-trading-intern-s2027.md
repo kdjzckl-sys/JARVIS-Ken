@@ -11,7 +11,7 @@ apply_url: https://job-boards.greenhouse.io/flowtraders/jobs/8047166
 cv_variant: "FINANCE"
 cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - FINANCE.pdf"
 source_role_file: areas/career/roles/flow-traders-quantitative-trading-intern-s2027.md
-generated: 2026-09-08
+generated: 2026-09-10
 review: pending
 reviewed_on: ""
 submitted: ""

@@ -14,6 +14,16 @@ last_touch: ""
 next_touch: ""
 priority: high
 pirate_overlap: false
+email: ""
+email_pattern: ""
+email_pattern_basis: ""
+linkedin: ""
+phone: ""
+inbox: ""
+channel: unspecified
+channel_source: ""
+channel_verified: none
+channel_checked: 2026-09-10
 blocked_by: queue-over-capacity-2026-08-22
 source_urls:
   - https://www.pzena.com/americas/institutional-investors/about/our-team/

@@ -61,9 +61,38 @@ last_touch: ""
 next_touch: 2026-08-17
 priority: high            # high | medium | low
 pirate_overlap: false
+
+# Channel block — added 2026-09-10, populated for the s-and-t lane only.
+# Other lanes carry none of these yet; render them as blank, not as "unreachable".
+email: ""                 # VERIFIED PERSONAL address only, retrieved from a first-party
+                          # page. Never a pattern, never a general inbox. If this field
+                          # has a value, Kenneth can send to it today.
+email_pattern: ""         # A HYPOTHESIS, not a finding. Never send to this. Exists so a
+                          # later pass doesn't redo the inference from scratch.
+email_pattern_basis: ""   # The observed sample the pattern rests on. Required whenever
+                          # email_pattern is set — a pattern with no stated basis is a guess.
+linkedin: ""              # Full profile URL. "" when none was confirmed.
+phone: ""                 # Published direct line. Recorded, rarely the right first touch.
+inbox: ""                 # A named routing inbox that reaches the person's ORG, not them.
+channel: unspecified      # email | linkedin | inbox | form | phone | unspecified
+channel_source: ""        # The URL the channel was retrieved from. When this equals the
+                          # linkedin value, the profile was confirmed by a search listing
+                          # rather than by a first-party page — a weaker provenance.
+channel_verified: none    # verified | routed | pattern | none
+                          #   verified — a personal channel: retrieved address, published
+                          #              direct line, or a confirmed profile URL
+                          #   routed   — only an org inbox or form reaches them
+                          #   pattern  — only a format hypothesis exists
+                          #   none     — nothing public was found
+channel_checked: ""       # YYYY-MM-DD the channel was last confirmed. Channels rot;
+                          # an old date is a reason to re-check, not to distrust.
 source_urls:
   - https://www.pgim.com/...
 ```
+
+**`channel_verified` is the reachability field.** `reachable` in `state.md` counts
+`verified` and nothing else. `routed` is not reachable — it reaches an organisation that
+may or may not forward. Never collapse the two into one "has contact info" badge.
 
 Body sections to parse:
 

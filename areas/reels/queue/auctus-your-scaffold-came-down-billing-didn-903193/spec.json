@@ -1,0 +1,21 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "Your scaffold came down. Billing didn't.",
+  "stat": {
+    "value": "Struck ≠ Invoiced",
+    "label": "Dismantle date matched to final invoice, per site",
+    "imagePrompt": "dark cinematic scaffolding structure against a building facade at dusk being dismantled, steel poles stacked below, no faces, minimal"
+  },
+  "outro": "Comment the last scaffold strike that closed clean but sat uninvoiced for a week. I'll send the strike-to-invoice trigger, the match rule, and the agent that runs it. (//scaffoldgap)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought they had a labor problem. They had a strike-to-invoice seam.\nThe crew confirms the scaffold's down and the site's clear. The final invoice — the one that closes the job — waits for someone to reconcile the strike date against the rental contract days later, not at the moment the last plank comes off.\n→ @auctussystemsandops (//scaffoldgap)",
+  "hashtags": [
+    "#scaffolding",
+    "#constructionrental",
+    "#jobcosting",
+    "#opsautomation",
+    "#agenticAI"
+  ]
+}

@@ -14,8 +14,17 @@ last_touch: ""
 next_touch: 2026-09-11
 priority: high
 pirate_overlap: false
-blocked_by: ""
+email: grussell@roberts-ryan.com
+email_pattern: ""
+email_pattern_basis: ""
+linkedin: ""
+phone: 646-542-0005 x10043
+inbox: ""
 channel: email
+channel_source: "https://roberts-ryan.com/gabe-russell/"
+channel_verified: verified
+channel_checked: 2026-09-10
+blocked_by: ""
 source_urls:
   - https://roberts-ryan.com/gabe-russell/
   - https://roberts-ryan.com/roberts-ryan-team/

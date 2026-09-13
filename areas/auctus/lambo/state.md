@@ -749,3 +749,96 @@ Carried-forward unactioned signals from prior sweeps:
 3. **Atlantic Westchester, Inc.** — fragment: "Bud isn't there with them anymore." Do NOT ask for Bud Hammer on re-dial. Redirect to Thomas J. McCarthy, VP Business Operations.
 4. **Tompkins Excavating Corp.** (note 2026-08-28) — fragment: "jessica@tompkinsexacavating.com, send email AI implementation." No log confirming email sent.
 5. **Aliano Real Estate** (note 2026-08-27) — fragment: "naliano1@yahoo.com to newsletter." No log confirming newsletter enrollment sent.
+- 2026-09-08 11:06 | [Context from JARVIS/wiki/raw/agents/bmw/2026-09-07-njny-real-estate.md]
+---
+age | slug: context-from-jarviswikirawagentsbmw2026-09-07-nj
+- 2026-09-10 05:22 | [Context from JARVIS/wiki/raw/agents/aston/2026-09-08-weekly-pulse.md]
+---
+agent | slug: context-from-jarviswikirawagentsaston2026-09-08
+
+---
+## 2026-09-10 | Daily sweep (lambo autonomous)
+
+**Overdue follow-ups** — threshold: Meeting >0d (outcome must be logged same day); Contacted >7d = overdue. Ranked by stage value × days overdue. Cap: top 10.
+
+1. **EFK Group** — stage: meeting. 09-02 1pm meeting with Randy (Head of AI, 609-393-5838) outcome unlogged — 8 days without capture. Next_touch re-pinned today by cruise log. Highest urgency: meeting stage, outcome determines proposal date.
+2. **Brown Harris Stevens NJ - Hoboken** — stage: meeting. Next_touch 2026-09-10 (today). Richard Woodhold (551-655-4130) had "Good convo. Uses chatgpt, digital staging for sale rentals and property analysis etc. Wants lead gen." Proposal ready, never sent.
+3. **Blue Wolf Capital Partners LLC** — contacted, next_touch 2026-08-28, **13d overdue**. Phone: (212) 488-1340. New CFO 8 weeks into seat = best buying window on this lane.
+4. **Stone-Goff Partners** — contacted, next_touch 2026-08-28, **13d overdue**. Direct: 215-805-7634 / email: dave@stonegoff.com. True published direct + email (firm's own contact page).
+5. **Atlantic Westchester, Inc.** — contacted, next_touch 2026-08-28, **13d overdue**. Phone: (914) 666-2268 / email: info@atlanticwestchester.com.
+6. **The Agency Rutherford** — contacted, next_touch 2026-08-30, **11d overdue**. Phone: (201) 939-7500. Fit 7 / intent 39 (intent-dominant signal).
+7. **O'Neill Logistics** — contacted, next_touch 2026-08-31, **10d overdue**. Phone: 732-340-1200 / email: sreilly@oneilllogistics.com.
+8. **MidCap Advisors, LLC** — contacted, next_touch 2026-08-31, **10d overdue**. Phone: 212-722-6547 / email: douglas.hendrickson@midcapadvisors.com.
+9. **CSG Partners, LLC** — contacted, next_touch 2026-09-01, **9d overdue**. Phone: (646) 867-2783 / email: pfallon@csgpartners.com.
+10. **Librett Real Estate Group** — contacted, next_touch 2026-09-08, **2d overdue**. Phone: 914-636-6100 (Steve Librett). NYS Lead Rental Registry ordinance signal — Keel Phase-0 operator conversation, signal stated to decay today.
+
+**Stale deals** — thresholds applied: Meeting >3d without outcome log = stale; Contacted >7d without touch = stale. Sourced backlog not tracked for staleness (awaiting first touch by design).
+
+- **Meeting (2 stale):** EFK Group — 8d since 09-02 meeting, no outcome logged. Brown Harris Stevens NJ - Hoboken — due today (proposal unsent).
+- **Contacted (204+ stale):** Board flags 178+ stale active deals beyond the top 10. Key cohorts: 22d stale (Ed Ryan Real Estate Group, All Island Property Options, Blue Island Homes, Mission Realty — all last touched 2026-08-19, no next_touch set); 72d stale (Platinum Forbes Global Properties, Hauss & Dwell Real Estate, Coldwell Banker Realty - Hoboken, MIG Real Estate, RHO Residential, CORE Real Estate — all last touched 2026-06-30, no next_touch set). Total 236 contacted deals; majority have no next_touch.
+
+**Signal changes (4 since last sweep):**
+
+1. **EFK Group** — log fragment (2026-09-10): "OVERDUE 2d: 09-02 1pm meeting with Randy (Head of AI 609-393-5838) outcome still unlogged; next_touch re-pinned 09-10; call today to capture outcome and set proposal date." Named contact confirmed (Randy, Head of AI). Meeting happened; outcome unknown.
+2. **All Island Property Options** — deal note fragment: "Mya-gk passing my info to Jason, will call back, jason@rentaloptionsmgmt.com is his email. email him, expect call back from him." GK (Mya) handed Kenneth's number to DM (Jason). Direct email now available. Warm inbound handoff; deal has been silent 22d since this note (2026-08-19).
+3. **Brown Harris Stevens NJ - Hoboken** — deal note fragment: "Richard Woodhold, call Richard later today anytime preferably after 1pm. Good convo. Uses chatgpt, digital staging for sale rentals and property analysis etc. Wants lead gen because thats somethin they struggle with." Named DM, stated problem, stated want (lead gen). Proposal never sent despite log re-pinning today.
+4. **Stanton Company REALTORS** — log fragment (2026-09-10): "Stage corrected lost->won (recurring bug - 3rd correction); ACV 3000 confirmed; file is closed-won." Stage-correction bug has now fired 3× on this record. ACV $3,000 confirmed. Closed-won; no action required.
+- 2026-09-11 22:12 | [Context from JARVIS/wiki/raw/agents/aston/2026-09-08-weekly-pulse.md]
+---
+agent | slug: context-from-jarviswikirawagentsaston2026-09-08
+
+---
+## 2026-09-11 | Daily sweep (lambo autonomous)
+
+**Overdue follow-ups** — Thresholds applied: Meeting >0d past next_touch = overdue (highest weight); Contacted >0d past next_touch = overdue. Top 10 by (stage weight × days overdue):
+
+1. **Brown Harris Stevens NJ - Hoboken** — meeting, 1d overdue (next_touch 2026-09-10). Richard Woodhold 551-655-4130. Action: "OVERDUE: Second dial Richard Woodhold — proposal ready never sent; set send date today 09-10." Pain explicitly named: lead gen. Proposal exists, not sent.
+2. **EFK Group** — meeting, 1d overdue (next_touch 2026-09-10). Randy 609-393-5838 / hello@efkgroup.com. Action: "OVERDUE: Call Randy — 09-02 meeting outcome still unlogged; capture outcome + set proposal date today 09-10." Owner-operator with AI budget precedent (20-22% productivity gain public). Meeting happened 09-02; no log entry since.
+3. **Blue Wolf Capital Partners LLC** — contacted, 14d overdue (next_touch 2026-08-28). No phone/email context in board.
+4. **Stone-Goff Partners** — contacted, 14d overdue (next_touch 2026-08-28). Cruise draft queued 09-10, not sent.
+5. **Atlantic Westchester, Inc.** — contacted, 14d overdue (next_touch 2026-08-28). Cruise draft queued 09-10, not sent.
+6. **The Agency Rutherford** — contacted, 12d overdue (next_touch 2026-08-30).
+7. **O'Neill Logistics** — contacted, 11d overdue (next_touch 2026-08-31). Cruise draft queued 09-10, not sent.
+8. **MidCap Advisors, LLC** — contacted, 11d overdue (next_touch 2026-08-31). Cruise draft queued 09-10, not sent.
+9. **Librett Real Estate Group** — contacted, 3d overdue (next_touch 2026-09-08). Steve Librett 914-636-6100 / Steve@Librett.com. Keel Phase-0 Day 7 target. Signal: NYS Lead Rental Registry compliance angle.
+10. **KeyVest LLC** — contacted, 3d overdue (next_touch 2026-09-08). Thomas Santoro 732-597-1840. Keel Phase-0 Day 7 target. Signal: Long Branch Ord. O-16-26 CO angle.
+
+**Stale deals** — Thresholds applied: Meeting >7d = stale; Contacted >7d = stale; Sourced backlog not tracked (awaiting first touch by design).
+
+- **Meeting (2):** Both BHS NJ (next_touch 09-10) and EFK Group (next_touch 09-10) are 1d overdue, not yet at 7d stale threshold — overdue above.
+- **Contacted (~196+ stale of 236):** Board reports 186 stale active deals beyond the overdue set. Top stale by intent: Ed Ryan Real Estate Group (fit 44 / intent 45 — HOT, 23d stale, last touch 2026-08-19, no next_touch set) and All Island Property Options (fit 44 / intent 32 — HOT, 23d stale, no next_touch). Six-deal June-30 wave cluster: Platinum Forbes, Hauss & Dwell, Coldwell Banker Hoboken, MIG Real Estate, RHO Residential, CORE Real Estate — all 73d stale, warm, no next_touch. Structural gap unchanged — no next_touch is set on any deal in the contacted pool outside the explicitly overdue set.
+
+**Signal changes (since 2026-09-10 sweep):**
+
+1. **Keel Phase-0 vertical** (log note 2026-09-11) — fragment: "dial block 09-10 9:30-11:30am ET — OUTCOMES NOT LOGGED; yes/maybe logged: 0; full 12-target list not enumerated in log; GATE UNSCORED — Kenneth reviews Mon 09-14; score gate only after Kenneth confirms outcomes." Yesterday's dial block ran but outcomes were never entered. Gate cannot score. Librett and KeyVest are among the 12 targets and are now 3d past next_touch with no outcome recorded.
+2. **Cruise batch (45 leads)** (log 2026-09-10) — 45 leads including Stone-Goff, MidCap, CSG, O'Neill, Atlantic Westchester received cruise drafts on 09-10. Drafts are queued; none have been sent. Pending Kenneth's approval.
+3. **EFK Group** — meeting held 2026-09-02; no outcome logged in 9 days. Deal is in meeting stage with a booked next_touch that has lapsed. This is the highest-value unlogged outcome in the pipeline.
+
+---
+## 2026-09-12 | Daily sweep (lambo autonomous)
+
+**Overdue follow-ups** — Thresholds applied: Meeting >0d past next_touch = overdue (stage weight 3); Contacted >0d past next_touch = overdue (stage weight 1). Top 10 by (stage weight × days overdue):
+
+1. **EFK Group** — meeting, 2d overdue (next_touch 2026-09-10). Randy 609-393-5838 / hello@efkgroup.com. "OVERDUE: Call Randy — 09-02 meeting outcome still unlogged; capture outcome + set proposal date." EFK Group owner-operator (Eleanor Kubacki) has documented AI budget + 20-22% productivity gain. Meeting was 09-02 — 10 days with no outcome logged.
+2. **Brown Harris Stevens NJ - Hoboken** — meeting, 2d overdue (next_touch 2026-09-10). Richard Woodhold 551-655-4130. "OVERDUE: Second dial Richard Woodhold — proposal ready never sent; set send date." Pain explicitly named (lead gen). Uses ChatGPT already. Proposal exists but has not been sent.
+3. **Librett Real Estate Group** — contacted, 4d overdue (next_touch 2026-09-08). Steve Librett 914-636-6100 / Steve@Librett.com. Keel Phase-0 Day-7 target. NYS Lead Rental Registry compliance angle.
+4. **KeyVest LLC** — contacted, 4d overdue (next_touch 2026-09-08). Thomas Santoro 732-597-1840. Keel Phase-0 Day-7 target. Long Branch Ord. O-16-26 CO angle.
+5. **Blue Wolf Capital Partners LLC** — contacted, 15d overdue (next_touch 2026-08-28). Phone (212) 488-1340. Cruise draft queued 09-10, not sent.
+6. **Stone-Goff Partners** — contacted, 15d overdue (next_touch 2026-08-28). Dave Stone 215-805-7634 / dave@stonegoff.com. Cruise draft queued 09-10, not sent.
+7. **Atlantic Westchester, Inc.** — contacted, 15d overdue (next_touch 2026-08-28). (914) 666-2268 / info@atlanticwestchester.com. Cruise draft queued 09-10, not sent.
+8. **The Agency Rutherford** — contacted, 13d overdue (next_touch 2026-08-30). (201) 939-7500. Intent 39 (highest non-meeting intent in pipeline).
+9. **O'Neill Logistics** — contacted, 12d overdue (next_touch 2026-08-31). 732-340-1200 / sreilly@oneilllogistics.com. Cruise draft queued 09-10, not sent.
+10. **MidCap Advisors, LLC** — contacted, 12d overdue (next_touch 2026-08-31). 212-722-6547 / douglas.hendrickson@midcapadvisors.com. Cruise draft queued 09-10, not sent.
+
+**Stale deals** — Thresholds applied: Meeting >7d = stale; Contacted >7d = stale; Sourced backlog not tracked (awaiting first touch by design).
+
+- **Meeting (2):** EFK Group (2d overdue, not yet 7d stale by threshold — captured under overdue above). Brown Harris Stevens (2d overdue, same). Neither has crossed the 7d stale threshold independently; both are already flagged as overdue.
+- **Contacted (~196+ stale of 236):** 186 stale active deals beyond the overdue set per board. Top stale by intent score: Ed Ryan Real Estate Group (fit 44 / intent 45 — HOT, 24d stale, last touch 2026-08-19, no next_touch set) and All Island Property Options (fit 44 / intent 32 — HOT, 24d stale, no next_touch). June-30 cluster (Platinum Forbes, Hauss & Dwell, Coldwell Banker Hoboken, MIG Real Estate, RHO Residential, CORE Real Estate) all 74d stale, warm, no next_touch set. Structural gap unchanged.
+
+**Signal changes (since 2026-09-11 sweep):**
+
+1. **Keel Phase-0 vertical** (log note 2026-09-11) — fragment: "OUTCOMES NOT LOGGED; yes/maybe logged: 0; GATE UNSCORED — Kenneth reviews Mon 09-14; score gate only after Kenneth confirms outcomes." Dial block ran 09-10, results never entered. Gate score unknown until Monday. Librett and KeyVest (both Keel Phase-0 targets) are 4d overdue with no outcome recorded.
+2. **Stanton Company REALTORS** (log 2026-09-10) — fragment: "Stage corrected lost->won (recurring bug - 3rd correction); ACV 3000 confirmed; file is closed-won." Board now correctly shows Stanton in Closed-Won at $3,000 ACV. This is the only closed deal in the pipeline. Third correction of the same board write-rename bug — root cause not yet addressed.
+3. **EFK Group** (log 2026-09-10) — fragment: "OVERDUE 2d: 09-02 1pm meeting with Randy (Head of AI 609-393-5838) outcome still unlogged; next_touch re-pinned 09-10." Meeting happened 09-02; no outcome in 10 days. If Randy said yes, this should be at proposal. If he said no, it should be closed-lost. The unlogged state is blocking pipeline integrity.
+- 2026-09-12 10:55 | [Context from JARVIS/wiki/raw/agents/chairman/2026-09-11-executive-brief.md]
+--- | slug: context-from-jarviswikirawagentschairman2026-09

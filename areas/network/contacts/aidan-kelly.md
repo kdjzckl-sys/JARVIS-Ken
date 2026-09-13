@@ -14,8 +14,17 @@ last_touch: ""
 next_touch: 2026-09-25
 priority: high
 pirate_overlap: false
-blocked_by: ""
+email: ""
+email_pattern: aidan.kelly@gs.com
+email_pattern_basis: ingrid.tierens@gs.com is published first-party on atlanticcouncil.org for a GS MD - confirms a first.last@gs.com format but not his local part
+linkedin: "https://www.linkedin.com/in/aidan-a-kelly"
+phone: ""
+inbox: ""
 channel: linkedin
+channel_source: "https://www.linkedin.com/in/aidan-a-kelly"
+channel_verified: verified
+channel_checked: 2026-09-10
+blocked_by: ""
 source_urls:
   - https://www.shu.edu/continuing-education/news/buccino-panel-discussion-hosts-leadership-alumni.html
 ---

@@ -14,6 +14,16 @@ last_touch: ""
 next_touch: ""
 priority: medium
 pirate_overlap: false
+email: ""
+email_pattern: ""
+email_pattern_basis: ""
+linkedin: "https://www.linkedin.com/in/shoaibk1"
+phone: ""
+inbox: ""
+channel: linkedin
+channel_source: "https://www.linkedin.com/in/shoaibk1"
+channel_verified: verified
+channel_checked: 2026-09-10
 blocked_by: bad-trade-cold
 source_urls:
   - https://www.nj.gov/treasury/doinvest/

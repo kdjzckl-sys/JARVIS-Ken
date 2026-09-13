@@ -14,6 +14,16 @@ last_touch: ""
 next_touch: 2026-09-21
 priority: medium
 pirate_overlap: true
+email: ""
+email_pattern: ""
+email_pattern_basis: ""
+linkedin: ""
+phone: ""
+inbox: alumniboard@shu.edu
+channel: inbox
+channel_source: "https://advancement.shu.edu/about/alumni-board.html"
+channel_verified: routed
+channel_checked: 2026-09-10
 source_urls:
   - https://advancement.shu.edu/about/alumni-board.html
 ---

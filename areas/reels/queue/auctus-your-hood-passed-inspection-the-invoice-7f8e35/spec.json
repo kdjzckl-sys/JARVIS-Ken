@@ -1,0 +1,21 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "Your hood passed inspection. The invoice waited.",
+  "stat": {
+    "value": "Certified ≠ Collected",
+    "label": "Compliance certificate matched to invoice release, per location",
+    "imagePrompt": "dark cinematic restaurant kitchen exhaust hood at night, stainless steel, inspection tag hanging, no faces, minimal"
+  },
+  "outro": "Comment the last hood cleaning that sat certified but unbilled. I'll send the cert-to-invoice trigger, the match rule, and the agent that runs it. (//hoodgap)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought they had a collections problem. They had a cert-to-invoice seam.\nThe tech signs the compliance certificate on-site, same day. The invoice — the thing that actually gets paid — waits for someone to match it back at the office, not the moment the hood's clean.\n→ @auctussystemsandops (//hoodgap)",
+  "hashtags": [
+    "#restaurantcompliance",
+    "#hoodcleaning",
+    "#foodservice",
+    "#opsautomation",
+    "#agenticAI"
+  ]
+}

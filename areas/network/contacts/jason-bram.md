@@ -14,6 +14,16 @@ last_touch: ""
 next_touch: ""
 priority: medium
 pirate_overlap: false
+email: ""
+email_pattern: jbram@comptroller.nyc.gov
+email_pattern_basis: same tayodel@ sample; surname under 6 chars
+linkedin: "https://www.linkedin.com/in/jason-bram-52a53810"
+phone: ""
+inbox: NYbytheNumbers@comptroller.nyc.gov
+channel: linkedin
+channel_source: "https://www.linkedin.com/in/jason-bram-52a53810"
+channel_verified: verified
+channel_checked: 2026-09-10
 blocked_by: aliyah-sahqani.md
 source_urls:
   - https://comptroller.nyc.gov/newsroom/newsletter/new-york-by-the-numbers-monthly-economic-and-fiscal-outlook-no-115-july-2026/

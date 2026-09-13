@@ -20,7 +20,7 @@ crm_link: ""
 packet: none
 sourced: 2026-08-11
 applied: ""
-revisit: 2026-10-01
+revisit: 2026-10-06
 ---
 
 # Future Founders — Fellowship
@@ -171,3 +171,27 @@ matches. No ask generated; extro is 23 drafts deep unsent.
   here; `revisit: 2026-10-01`. Score unchanged at 63 — still `watch`, still never queue-eligible,
   so this costs no queue slot either way. The Chicago-retreat and Tuesday-4pm-CT logistics
   recorded on 2026-08-12 remain the real cap.
+
+- 2026-09-10 - **THE 403 WAS A BOT WALL, EXACTLY AS les-00003 PREDICTS. A Chrome User-Agent cleared
+  it instantly (HTTP 200).** The page is alive and always was. **Demoting on the 403 would have been
+  wrong.**
+- 2026-09-10 - **But the applications are genuinely closed**, verbatim: *"Applications for the
+  Fellowship are currently closed. Join our waitlist to be the first to know when applications
+  reopen in **October 2026**."* Published timeline: applications open **October 2026**, founder
+  interviews Jan-Feb 2027, programme **March-November 2027**. **`revisit: 2026-10-06`.**
+- 2026-09-10 - **A HARD ELIGIBILITY GATE FOUND THAT THIS FILE DID NOT CARRY, and he does not clear
+  it.** Verbatim: *"TRACTION - You've established product-market fit and are **currently generating
+  revenue**."* **Auctus has zero won deals.** Also *"OWNERSHIP - You're the primary decision-maker
+  and equity holder"* (he clears) and *"AGE - 18 to 30"* (clears). **The revenue bar is the block,
+  and it is stated, not inferred.**
+- 2026-09-10 - **Two costs the file also lacked:** a **one-time $250 retreat fee upon acceptance**
+  plus travel to Chicago, and a **weekly Tuesday 4pm CT commitment running March-November 2027** -
+  which lands squarely inside a full academic year. **The honest sibling is Future Founders'
+  Startup Bootcamp**, the idea/early-stage track with no revenue gate.
+- 2026-09-12 - **The sweep's 403 was a bot wall again - HTTP 200 with a Chrome UA.** les-00003
+  confirmed for the second consecutive pass; demoting on a 403 would have been wrong both times.
+  First-party text unchanged: *"Applications for the Fellowship are currently closed... applications
+  reopen in October 2026"*, and the timeline block still reads *"Applications Open October 2026"*.
+  The traction gate is also re-confirmed verbatim - *"You've established product-market fit and are
+  currently generating revenue"* - and **Auctus has never signed a client, so he does not clear it.**
+  `watch` / `revisit: 2026-10-06` stands.

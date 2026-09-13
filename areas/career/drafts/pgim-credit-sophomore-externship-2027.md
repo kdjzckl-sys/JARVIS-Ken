@@ -11,7 +11,7 @@ apply_url: https://pru.wd5.myworkdayjobs.com/Careers/job/Newark-NJ-USA/PGIM--202
 cv_variant: "FINANCE"
 cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - FINANCE.pdf"
 source_role_file: areas/career/roles/pgim-credit-sophomore-externship-2027.md
-generated: 2026-09-08
+generated: 2026-09-12
 review: pending
 reviewed_on: ""
 submitted: ""
@@ -65,8 +65,9 @@ follows, and that is pre-answered below so it does not become the reason this st
 
 ### 🔑 Which three roles to spend the cap on
 
-PGIM/Prudential allow **three applications per recruitment season**. He is eligible for five.
-**Recommended, in order:**
+The requisition's only guidance is verbatim: *"Apply to up to three roles that best match your
+interests and skills."* **See the correction box above — the season-wide framing this file used to
+carry was not sourced.** Recommended priority, in order:
 
 1. **PGIM: 2027 Public and Private Credit, Sophomore Externship Program** *(this file)* — his exact
    cohort, ends in Summer 2028 first-round interviews, closest to the compass.
@@ -77,9 +78,8 @@ PGIM/Prudential allow **three applications per recruitment season**. He is eligi
    internship** (7 June – 13 August 2027), deadline **2026-09-28**, feeding the Finance Leadership
    Development Program. See `roles/prudential-finance-internship-program-2027.md`.
 
-**Deliberately NOT spent on:** the Actuarial and Risk Management internships. Both are eligible and
-neither is on the compass; using a scarce key on them to feel busy is exactly the behaviour this
-board exists to prevent.
+**Lower priority:** the Actuarial and Risk Management internships. Both are eligible and neither is
+on the compass; applying to them to feel busy is exactly the behaviour this board exists to prevent.
 
 ### CV variant + ATS result
 **Attach `C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - FINANCE.pdf`.**
@@ -135,11 +135,18 @@ whole application and it is why people drop out.** These are the questions that 
 
 **"Walk me through something you analyzed."**
 > The Merck pitch. Healthcare sector, and I wrote the thesis behind a 200-share allocation for our
-> fund. I built the view off company filings, sell-side estimates and macro data, then took it to
-> the investment committee, which is a room whose job is to find the hole in it. The part I'd do
-> differently is that I under-weighted the patent cliff timing in the first draft, and got pushed
-> on it. That's the useful part of the process — it's the first time I'd had a view of mine taken
-> apart by people who knew more than I did.
+> fund. I built the view off company filings, sell-side estimates and macro data, then pitched it
+> to our investment committee and defended it against their challenge — that's a room whose job is
+> to find the hole in it. That part is the reason I'd want this. It's the first time I'd had a view
+> of mine taken apart by people who knew more than I did, and I'd rather have that happen early and
+> often than find out on a desk.
+>
+> ⚠ **KENNETH — ADD THE REAL OBJECTION THE COMMITTEE RAISED, IN ONE SENTENCE.** **The prior version
+> of this answer invented one** — *"I under-weighted the patent cliff timing in the first draft, and
+> got pushed on it."* **`patent cliff` appears in no source file on this box.** It was cut
+> 2026-09-10, but **it had already been exported into `areas/career/drafts/`**, which is the folder
+> you read and approve from. A recorded video answer cannot be retracted. **A real objection is
+> worth more than the rest of this paragraph; an invented one is worth less than silence.**
 
 **"Tell me about something you built."**
 > The outbound engine for my consultancy, Auctus Systems and Ops. Sourcing, decision-maker

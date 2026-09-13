@@ -14,6 +14,16 @@ last_touch: ""
 next_touch: ""
 priority: medium
 pirate_overlap: false
+email: mburgio@gabelli.com
+email_pattern: ""
+email_pattern_basis: ""
+linkedin: ""
+phone: (914) 921-7797
+inbox: ""
+channel: email
+channel_source: "https://gabelli.com/wp-content/uploads/2024/08/PBHOverviewFinalVersion_8.16.pdf"
+channel_verified: verified
+channel_checked: 2026-09-10
 blocked_by: ryuta-makino.md
 source_urls:
   - https://gabelli.com/podcast/power-by-the-hour-a-revolutionary-aviation-agreement/

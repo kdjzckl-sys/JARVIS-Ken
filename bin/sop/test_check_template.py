@@ -154,8 +154,11 @@ class KennethsActualMessage(unittest.TestCase):
             self.skipTest("template not present")
         _, findings = gate.check(str(self.PATH))
         blocks = [f for f in findings if f["level"] == "BLOCK"]
-        self.assertTrue(blocks, "expected the unset approval fields to block")
-        self.assertEqual({f["kind"] for f in blocks}, {"frontmatter"},
+        # Whether the approval fields are filled in is Kenneth's state on any given
+        # day, not an invariant -- they were unset when this was written and he set
+        # them on 2026-09-06. What must never drift is that the CONTENT is clean, so
+        # pin only that: if anything blocks, it is frontmatter and nothing else.
+        self.assertEqual({f["kind"] for f in blocks} - {"frontmatter"}, set(),
                          "a non-frontmatter finding appeared on a message that was clean")
 
     def test_it_carries_a_personalization_token(self):

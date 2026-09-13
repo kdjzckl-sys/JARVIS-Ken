@@ -2,8 +2,8 @@
 title: Activation Steering
 type: concept
 created: 2026-08-25
-last_updated: 2026-08-25
-sources: [2026-08-25-activation-steering-for-aligned-open-ended-generation-withou]
+last_updated: 2026-09-12
+sources: [2026-08-25-activation-steering-for-aligned-open-ended-generation-withou, 2026-09-12-refusal-beyond-a-single-direction-a-preliminary-comparison-o]
 tags: [alignment, activation-steering, safety, mechanistic-interpretability, runtime-defense]
 status: stub
 ---
@@ -41,11 +41,24 @@ Activation steering is the model-internal layer, below all framework-layer safet
 - [[stateful-authorization-effects]] — delivery/idempotency enforcement for side-effecting tool calls
 - **Activation steering** — model-internal: operates on whether the underlying model is honest at all
 
+## Refusal direction: DiM vs. INLP (arXiv:2606.13720v2)
+
+Second source adds a competing-family comparison on the refusal axis specifically. Arditi et al. (2024) showed refusal is mediated by a single linear direction in the residual stream recoverable via Difference-in-Means (DiM). This paper compares DiM-based interventions (activation addition, directional ablation) against INLP-based interventions (nullspace projection, counterfactual flipping) on five open-weight chat models.
+
+Key results:
+- INLP counterfactual flipping ≈ DiM directional ablation on refusal suppression; INLP nullspace projection is weaker
+- DiM's apparent edge over INLP is partly a property of DiM's own layer-selection procedure — not an intrinsic method advantage (cross-method layer test reveals this)
+- INLP with rank-truncated leading directions preserves most suppression at near-baseline perplexity — tunable capability dial
+- **Geometric finding**: nullspace projection collapses activations *between* harmful/harmless clusters (absence); counterfactual flipping moves them *into* the opposite cluster — see [[concept-absence-encoding]]
+
 ## Connections
 
 - [[jarvis]] — model-internal safety layer; relevant to all agent dispatches, especially under adversarial prompts, emergent misalignment, or fine-tuning pressure
-- [[auctus-systems-and-ops]] — Auctus delivery checklist surface #24
+- [[auctus-systems-and-ops]] — Auctus delivery checklist surface #24; surface #58 adds competing-method context (DiM vs. INLP on refusal)
 - [[2026-08-25-activation-steering-for-aligned-open-ended-generation-withou]] — founding source
+- [[2026-09-12-refusal-beyond-a-single-direction-a-preliminary-comparison-o]] — second source; DiM vs. INLP comparison on refusal; geometric findings
 - [[emergent-misalignment]] — sibling concept; activation steering is the documented recovery mechanism
 - [[eval-safety-gap]] — alignment brittleness has linear activation-space structure; tractable at runtime without retraining
 - [[containment-verification]] — orthogonal safety layer; framework-boundary formal proof vs. model-internal activation intervention
+- [[iterative-nullspace-projection]] — competing method family to DiM; two intervention variants (nullspace projection, counterfactual flipping)
+- [[concept-absence-encoding]] — geometric finding from the DiM/INLP comparison: absence of a concept ≠ opposite of a concept in activation space

@@ -14,6 +14,16 @@ last_touch: ""
 next_touch: 2026-09-08
 priority: high
 pirate_overlap: false
+email: ""
+email_pattern: ""
+email_pattern_basis: ""
+linkedin: "https://www.linkedin.com/in/jonberg/"
+phone: ""
+inbox: ""
+channel: linkedin
+channel_source: "https://www.linkedin.com/in/jonberg/"
+channel_verified: verified
+channel_checked: 2026-09-10
 blocked_by: ""
 source_urls:
   - https://www.crossingbridgeadvisors.com/our-team/

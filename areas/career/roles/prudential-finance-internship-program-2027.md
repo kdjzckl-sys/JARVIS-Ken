@@ -110,3 +110,13 @@ pre-answered in `roles/pgim-credit-sophomore-externship-2027.md`.**
   future pass reads the 78 as enthusiasm or as a dismissal.**
 - 2026-09-08 — **Packet withheld pending Kenneth's call on the three-application cap**, not withheld
   for quality. Stated explicitly so this does not read as an unfinished item.
+- 2026-09-12 - **Deadline re-verified first-party.** Prudential Workday CXS JSON: *"Application
+  Deadline: Monday, September 28, 2026, at midnight ET (We review applications on a rolling basis
+  and reserve the right to close earlier based on volume or role availability.)"*, `endDate
+  2026-09-28`, `canApply true`. **Unchanged. 16 days.** September 28 2026 is a Monday, so the
+  stated weekday is internally consistent. **Note the rolling clause - unlike Evercore, early here
+  is genuinely better.**
+- 2026-09-12 - **Still `packet: none`, still score 78, and it still misses the five-item cap on
+  merit** - four items close sooner and two of them score higher. **It is no longer being suppressed
+  by the invented PGIM/Prudential application cap** (corrected 09-10); it is simply sixth. `revisit`
+  2026-09-20 stands: if a slot frees before then it is the first dated item in.

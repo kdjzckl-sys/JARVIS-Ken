@@ -25,6 +25,7 @@ import { readDealsWithActivity, callAttemptsById, etToday } from "@/lib/deals";
 import {
   buildQueue,
   normalizePhone,
+  phoneExtension,
   formatPhone,
   phoneConfidence,
   DO_NOT_CONTACT,
@@ -105,6 +106,9 @@ export async function GET(req: Request) {
     let rows: Array<{
       deal: Deal;
       phone: string;
+      /** Extension, or "". Kept beside `phone` rather than inside it because
+       *  `phone` is the dial string. */
+      ext: string;
       confidence: string;
       rank: number | null;
       attemptsLogged: number;
@@ -121,6 +125,7 @@ export async function GET(req: Request) {
           ? [{
               deal,
               phone: t.phone,
+              ext: t.phoneExt,
               confidence: t.phoneConfidence,
               rank: t.rank,
               attemptsLogged: t.attemptsLogged,
@@ -136,13 +141,18 @@ export async function GET(req: Request) {
         if (deal.qual?.disqualified) return [];
         if (DO_NOT_CONTACT.test(`${deal.notes || ""} ${deal.next_action || ""}`)) return [];
         if (String(deal.source || "").startsWith("enterprise:")) return [];
-        const own = normalizePhone((deal.channels || {}).phone || "");
+        const ownRaw = (deal.channels || {}).phone || "";
+        const own = normalizePhone(ownRaw);
         const side = phones.get(deal.id);
         const phone = own || normalizePhone(side?.value || "");
         if (!phone) return [];
         return [{
           deal,
           phone,
+          // Carried onto the card: a direct dial whose extension is dropped
+          // rings the switchboard instead of the person, which is the whole
+          // value of having the extension.
+          ext: phoneExtension(own ? ownRaw : side?.value || ""),
           confidence: own ? phoneConfidence(deal) : (side?.confidence ?? "main-line"),
           rank: null,
           attemptsLogged: attempts.get(deal.id) ?? 0,
@@ -151,7 +161,7 @@ export async function GET(req: Request) {
     }
 
     const rev = new Date().toISOString().replace(/\.\d{3}/, "");
-    const cards = rows.map(({ deal, phone, confidence, rank, attemptsLogged }) => {
+    const cards = rows.map(({ deal, phone, ext, confidence, rank, attemptsLogged }) => {
       const display = `${prefix}${deal.title}`;
       const note = [
         deal.subtitle ? `Contact: ${deal.subtitle}` : "",
@@ -172,7 +182,7 @@ export async function GET(req: Request) {
         ["N", `${esc(display)};;;;`],
         ["FN", esc(display)],
         ["ORG", esc(deal.title)],
-        ["TEL;TYPE=WORK,VOICE", formatPhone(phone)],
+        ["TEL;TYPE=WORK,VOICE", ext ? `${formatPhone(phone)};ext=${ext}` : formatPhone(phone)],
         ["NOTE", esc(note)],
         // iOS ignores CATEGORIES for grouping, but macOS Contacts and CardDAV
         // honor it — and it is the machine-readable marker for a future cleanup

@@ -1,0 +1,21 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "Your generator got picked up. Billing didn't.",
+  "stat": {
+    "value": "Picked Up ≠ Off-Rent",
+    "label": "Field pickup ticket matched to the system's off-rent date",
+    "imagePrompt": "dark cinematic industrial equipment yard at dusk, single generator unit under floodlight, no faces, minimal"
+  },
+  "outro": "Comment the last rental that kept billing after pickup. I'll send the pickup-to-off-rent trigger, the match rule, and the agent that runs it. (//offrent)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought they had a billing-error problem. They had a pickup-to-off-rent seam.\nThe pickup happens at the job site. The off-rent date gets updated back at the yard — not when the driver loads it, when someone gets to the paperwork.\n→ @auctussystemsandops (//offrent)",
+  "hashtags": [
+    "#equipmentrental",
+    "#constructiontech",
+    "#opsautomation",
+    "#agenticAI",
+    "#rentalindustry"
+  ]
+}

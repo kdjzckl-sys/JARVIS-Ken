@@ -15,6 +15,16 @@ next_touch: ""
 blocked_by: gideon-pell.md
 priority: medium
 pirate_overlap: false
+email: ""
+email_pattern: ""
+email_pattern_basis: ""
+linkedin: ""
+phone: ""
+inbox: gabellicenter@fordham.edu
+channel: inbox
+channel_source: "https://www.fordhamgabellicenter.org/about-the-center/center-leadership"
+channel_verified: routed
+channel_checked: 2026-09-10
 source_urls:
   - https://www.fordhamgabellicenter.org/about-the-center/center-leadership
   - https://www.fordhamgabellicenter.org/advisors/fellows

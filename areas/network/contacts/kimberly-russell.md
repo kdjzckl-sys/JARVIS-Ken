@@ -14,6 +14,16 @@ last_touch: ""
 next_touch: 2026-09-29
 priority: high
 pirate_overlap: false
+email: ""
+email_pattern: ""
+email_pattern_basis: ""
+linkedin: "https://www.linkedin.com/in/kimberlykraemer/"
+phone: ""
+inbox: ""
+channel: linkedin
+channel_source: "https://www.linkedin.com/in/kimberlykraemer/"
+channel_verified: none
+channel_checked: 2026-09-10
 source_urls:
   - https://fixtrading.org/americas2026speakers/
   - https://fixtrading.org/event/americas2026/

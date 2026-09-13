@@ -1,106 +1,90 @@
 {
-  "updated": "2026-07-02T15:00:00.000Z",
-  "run_note": "Targeted 2-lead pass (bmw batch 2026-07-02). Both leads already present in areas/auctus/bmw/outbound.json (run 2026-07-02T14:36:15.026Z). Dyno routing record only — bmw/outbound.json NOT modified. No double-touch on canonical outbound.",
-  "window": {
-    "stages": ["sourced", "contacted"],
-    "leads_in_window": 2
+ "updated": "2026-09-10T06:30:00.000Z",
+ "run_note": "Cadence (Tue/Thu 06:30 ET) straggler sweep. Actioned-set computed from downstream artifacts only (405 names under areas/auctus/{cruise,apex,paddock,spark}/ + drafted/routed rows in lambo/log.csv), never from prior routing records. deals.json NOT modified - the kanban is lambo's. Nothing sent.",
+ "record": "JARVIS/wiki/raw/agents/dyno/routing-2026-09-10-0630.md",
+ "window": {
+  "stages": [
+   "sourced",
+   "contacted"
+  ],
+  "leads_in_window": 1133,
+  "un_actioned": 837
+ },
+ "verified": 45,
+ "blocked": 792,
+ "handed_to_lambo": 0,
+ "routed": {
+  "cruise": {
+   "count": 45,
+   "leads": [
+    "re-max-1st-advantage-dekanski-home-selling-team",
+    "the-chen-agency-port-imperial-real-estate-studio",
+    "team-francesco-christies-international-real-estate-group-hob",
+    "nai-james-e-hanson",
+    "panepinto-properties",
+    "hudson-united-title-services",
+    "r2m-realty-inc-ready-to-move",
+    "fischer-real-estate-brokers-richard-c-fischer-inc",
+    "goodbuy-homes-nj-realty-gbhnj",
+    "bijou-properties-second-dm",
+    "mig-real-estate-marin-investment-group",
+    "stone-goff-partners",
+    "atlantic-westchester-inc",
+    "oneill-logistics",
+    "midcap-advisors-llc",
+    "csg-partners-llc",
+    "bright-energy-services",
+    "rrbb-rosenberg-rich-baker-berman",
+    "botwinick-company-llc",
+    "young-america-capital-llc",
+    "foya-hospitality-group",
+    "cfo-consulting-partners-llc",
+    "empire-valuation-consultants-llc",
+    "bst-co-cpas-llp-now-bst-gallagher-flynn",
+    "lumsden-mccormick-lumsden-mccormick-llp",
+    "corporate-fuel-advisors",
+    "librett-real-estate-group",
+    "our-shore-real-estate",
+    "metro-title-agency-inc",
+    "forescene-title-agency-llc",
+    "fineprint-settlements-llc",
+    "e-title-solutions-llc",
+    "camassa-agency-inc",
+    "jamie-pavlis-real-estate-inc",
+    "katora-realty",
+    "pasch-real-estate",
+    "penzone-realty-llc",
+    "cornell-pace-inc",
+    "platzner-international-group-ltd",
+    "harborview-properties",
+    "guardhill-financial-llc",
+    "premium-mortgage-corporation",
+    "meadowbrook-financial-mortgage-bankers-corp",
+    "lynx-mortgage-bank-llc",
+    "east-coast-capital-corp"
+   ]
   },
-  "verified": 2,
-  "blocked": 0,
-  "handed_to_lambo": 0,
-  "routed": {
-    "cruise":  { "count": 2, "leads": ["bond-new-york", "core-real-estate"] },
-    "apex":    { "count": 1, "leads": ["core-real-estate"] },
-    "paddock": { "count": 0, "leads": [] },
-    "spark":   { "count": 0, "leads": [] }
+  "apex": {
+   "count": 0,
+   "leads": [],
+   "reason": "no bosch-sidecar social with confidence=='verified' remains un-actioned; 231 raw deals.json LinkedIn handles are unverified and do not open the gate"
   },
-  "per_lead": [
-    {
-      "lead_id": "bond-new-york",
-      "company": "BOND New York",
-      "contact": "Bruno Ricciotti — CEO & Co-Founder / Principal Broker",
-      "stage": "contacted",
-      "in_outbound_window": true,
-      "existing_in_bmw_outbound": true,
-      "checks": {
-        "icp": {
-          "result": "pass",
-          "detail": "NYC independent full-service brokerage. Authority: co-founder/Principal Broker. Need: FARE Act rental-compliance retooling load (largest indie NYC rental shop). Timeline: LL119 enforcement live. Fit 46 warm — above ICP floor."
-        },
-        "email": {
-          "result": "pass",
-          "address": "bruno.ricciotti@bondnewyork.com",
-          "detail": "Deterministic firstname.lastname pattern at confirmed domain bondnewyork.com. No catch-all or bounce signal. No enrichment MCP wired — passing on confirmed-domain + legitimate exec pattern (consistent with prior run)."
-        },
-        "social": {
-          "result": "fail",
-          "detail": "No LinkedIn or social handle in channels. Cannot confirm a decision-maker handle without fabrication. Apex blocked."
-        },
-        "referral": {
-          "result": "fail",
-          "detail": "No referral.intro_path or named mutual on record. Paddock blocked."
-        },
-        "phone": {
-          "result": "captured",
-          "number": "(212) 582-2009",
-          "detail": "Firm main line. Not phone_verified as a direct dial. Captured for lambo warm calls on reply — NOT a cold channel. Does not route anywhere."
-        },
-        "compliance": {
-          "result": "pass",
-          "detail": "No DNC or suppression flag. B2B cold email to business address CAN-SPAM compliant."
-        },
-        "spark": {
-          "result": "fail",
-          "detail": "No TCPA SMS consent on file. No prior cold channel thread opened yet (cruise is the opener). Spark requires both consent AND an existing thread — neither present."
-        }
-      },
-      "verified": true,
-      "channels": ["cruise"],
-      "blocked_reason": null
-    },
-    {
-      "lead_id": "core-real-estate",
-      "company": "CORE Real Estate",
-      "contact": "Shaun Osher — Founder & CEO",
-      "stage": "contacted",
-      "in_outbound_window": true,
-      "existing_in_bmw_outbound": true,
-      "checks": {
-        "icp": {
-          "result": "pass",
-          "detail": "NYC boutique new-dev marketing/sales leader, 40+ projects, $14B. Authority: Founder/CEO. Need: NAR settlement buyer-rep written-agreement mandate live for REBNY members → per-deal compliance paperwork = Deal Desk wedge. Timeline: mandate active since 1/13/2025. Fit 44 warm — above ICP floor."
-        },
-        "email": {
-          "result": "pass",
-          "address": "shaun@corenyc.com",
-          "detail": "First-name pattern for a public founder at confirmed domain corenyc.com. No catch-all or bounce signal. BMW notes 'pattern unverified' but no counter-signal. Passes on confirmed-domain + known-exec pattern (consistent with prior run)."
-        },
-        "social": {
-          "result": "pass",
-          "handle": "linkedin.com/in/shaunosher",
-          "detail": "Confirmed LinkedIn handle in channels. Shaun Osher is a well-documented public founder — this is the actual decision-maker, not a namesake. Apex eligible."
-        },
-        "referral": {
-          "result": "fail",
-          "detail": "No referral.intro_path or named mutual on record. Paddock blocked."
-        },
-        "phone": {
-          "result": "captured",
-          "number": "(212) 726-0778",
-          "detail": "Firm line. Not phone_verified as a direct dial. Captured for lambo warm calls on reply — NOT a cold channel."
-        },
-        "compliance": {
-          "result": "pass",
-          "detail": "No DNC or suppression flag. B2B cold outreach compliant."
-        },
-        "spark": {
-          "result": "fail",
-          "detail": "No TCPA SMS consent on file. Once cruise or apex opens a thread AND consent is logged, spark becomes eligible — not this pass."
-        }
-      },
-      "verified": true,
-      "channels": ["cruise", "apex"],
-      "blocked_reason": null
-    }
-  ]
+  "paddock": {
+   "count": 0,
+   "leads": [],
+   "reason": "all 40 channels.referral values are 'none-found' status strings, self-labelled 'cold-' enterprise research annotations, or an un-named affiliation - no real intro path"
+  },
+  "spark": {
+   "count": 0,
+   "leads": [],
+   "reason": "no consent store exists in the repo; spark is also follow-up-only and no thread is open on any routed lead"
+  }
+ },
+ "defects_observed": {
+  "status_string_in_email_slot": 29,
+  "status_string_in_referral_slot": 14,
+  "unsubstituted_email_template": 71,
+  "domain_only_email_stub": 24,
+  "unverified_linkedin_handles": 231
+ }
 }

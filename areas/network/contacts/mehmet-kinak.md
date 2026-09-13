@@ -14,6 +14,16 @@ last_touch: ""
 next_touch: 2026-10-02
 priority: high
 pirate_overlap: false
+email: ""
+email_pattern: ""
+email_pattern_basis: ""
+linkedin: "https://www.linkedin.com/in/mehmet-kinak-5748a56/"
+phone: ""
+inbox: ""
+channel: linkedin
+channel_source: "https://www.linkedin.com/in/mehmet-kinak-5748a56/"
+channel_verified: verified
+channel_checked: 2026-09-10
 source_urls:
   - https://www.troweprice.com/institutional/no/en/bios/biodetails.bio-mehmet-kinak.html
   - https://www.troweprice.com/institutional/us/en/insights/articles/2026/q3/metamorphosis-how-flows-ownership-and-tech-are-changing-markets-na.html

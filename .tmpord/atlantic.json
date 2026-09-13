@@ -1,0 +1,75 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.11 87bfad18",
+  "osm3s": {
+    "timestamp_osm_base": "2026-09-09T13:39:02Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "node",
+  "id": 718319401,
+  "lat": 39.4378328,
+  "lon": -74.5180208,
+  "tags": {
+    "brand": "RE/MAX",
+    "brand:wikidata": "Q965845",
+    "name": "RE/MAX",
+    "office": "estate_agent",
+    "operator": "Atlantic"
+  }
+},
+{
+  "type": "node",
+  "id": 12544668872,
+  "lat": 39.3474343,
+  "lon": -74.4629120,
+  "tags": {
+    "addr:housenumber": "53",
+    "addr:street": "S Bartram Ave",
+    "name": "Bloom Realty",
+    "office": "estate_agent"
+  }
+},
+{
+  "type": "node",
+  "id": 13009655252,
+  "lat": 39.3214817,
+  "lon": -74.5152355,
+  "tags": {
+    "name": "Marchese Real Estate",
+    "office": "estate_agent"
+  }
+},
+{
+  "type": "node",
+  "id": 13076146811,
+  "lat": 39.3590319,
+  "lon": -74.4449042,
+  "tags": {
+    "addr:city": "Atlantic City",
+    "addr:housenumber": "2531",
+    "addr:postcode": "08401",
+    "addr:state": "NJ",
+    "addr:street": "Fairmount Avenue",
+    "name": "Cozy Cohost",
+    "office": "estate_agent"
+  }
+},
+{
+  "type": "way",
+  "id": 1187053413,
+  "center": {
+    "lat": 39.4130765,
+    "lon": -74.5119494
+  },
+  "tags": {
+    "building": "office",
+    "office": "property_management",
+    "source": "microsoft/BuildingFootprints"
+  }
+}
+
+  ]
+}

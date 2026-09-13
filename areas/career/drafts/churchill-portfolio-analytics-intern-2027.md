@@ -6,12 +6,12 @@ role_status: open
 eligible: yes
 score: 84
 closes: 2026-09-23
-days_left: 15
+days_left: 11
 apply_url: https://tiaa.wd1.myworkdayjobs.com/Search/job/New-York-NY-USA/Churchill-Summer-Internship--Portfolio-Analytics_R260800505-1
 cv_variant: "FINANCE"
 cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - FINANCE.pdf"
 source_role_file: areas/career/roles/churchill-portfolio-analytics-intern-2027.md
-generated: 2026-09-08
+generated: 2026-09-12
 review: pending
 reviewed_on: ""
 submitted: ""
@@ -95,6 +95,17 @@ three under founder material.
   record before it can be used, and **wrote the intent-scoring layer in Python** — time-decayed,
   inverse-prevalence-weighted signal scoring with a stored evidence trail per record. 970+
   verified targets, 210+ into active outreach.
+> **/!\ 2026-09-12 - THIS BULLET IS NOT ON THE ATTACHED `FINANCE.pdf`. VERIFIED, NOT ASSUMED.**
+> The shipped FINANCE variant (built 2026-09-10) contains **no Seton Hall Accounts Payable entry** -
+> only the skills-line mention *"accounts payable (Banner Finance, Unimarket)"*. `make_all.finance()`
+> builds the entry by default, so **`fit.py` dropped it silently to hold one page**, along with
+> **Primerica** and **Crowe/AuraFlow**.
+>
+> **The fact is true and you may say it in a letter or an interview. Do not present it as a resume
+> line** - a screener reading a bullet that is not on the PDF in front of them reads a discrepancy,
+> not a detail. **Regenerating the resume is your call, not this board's**; `bin/resume/README.md`
+> forbids hand-editing the `.docx`, and changing the file mid-cycle is a decision, not a fix.
+
 - **Student Intern Worker, Seton Hall Accounts Payable** — processed **70–100 vendor invoices per
   day** through Accounts Payable, inbound and outbound, in Unimarket and Banner Finance.
 - **BS Mathematical Finance, Seton Hall University** (Stillman School of Business), **GPA

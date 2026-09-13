@@ -15,6 +15,16 @@ next_touch: ""
 blocked_by: will-aarons.md
 priority: medium
 pirate_overlap: false
+email: ""
+email_pattern: ibrahima.diagne@ny.frb.org
+email_pattern_basis: NY Fed first.last@ny.frb.org convention from the contacts page and Staff Report 1189
+linkedin: ""
+phone: ""
+inbox: research.publications@ny.frb.org
+channel: inbox
+channel_source: "https://www.newyorkfed.org/contacts"
+channel_verified: routed
+channel_checked: 2026-09-10
 source_urls:
   - https://libertystreeteconomics.newyorkfed.org/2026/03/the-new-york-fed-dsge-model-forecast-march-2026/
 ---

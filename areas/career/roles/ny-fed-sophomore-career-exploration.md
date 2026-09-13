@@ -196,6 +196,17 @@ https://rb.wd5.myworkdayjobs.com/FRS/job/New-York-NY/XMLNAME-2027-Summer-Intern-
   owners from **61 to 1,100+.** *(Literally "simplify a process," done and measured.)*
 - **Investment Banking Intern — Deal Sourcing, Acquisition Network** — screened **300+** lower
   middle-market targets via CIMs, P&Ls and full financial statements; advanced **100+** to pre-LOI.
+> **/!\ 2026-09-12 - THIS BULLET IS NOT ON THE ATTACHED `FINANCE.pdf`. VERIFIED, NOT ASSUMED.**
+> The shipped FINANCE variant (built 2026-09-10) contains **no Seton Hall Accounts Payable entry** -
+> only the skills-line mention *"accounts payable (Banner Finance, Unimarket)"*. `make_all.finance()`
+> builds the entry by default, so **`fit.py` dropped it silently to hold one page**, along with
+> **Primerica** and **Crowe/AuraFlow**.
+>
+> **The fact is true and you may say it in a letter or an interview. Do not present it as a resume
+> line** - a screener reading a bullet that is not on the PDF in front of them reads a discrepancy,
+> not a detail. **Regenerating the resume is your call, not this board's**; `bin/resume/README.md`
+> forbids hand-editing the `.docx`, and changing the file mid-cycle is a decision, not a fix.
+
 - **Student Intern Worker, Seton Hall Accounts Payable** — processed **70–100 vendor invoices per
   day** in Unimarket and Banner Finance and ran the document control behind each payment.
   *(Deliberate: this is the manual, high-volume, error-prone process type the PSA team exists to
@@ -378,3 +389,31 @@ not a hidden condition.
 - 2026-09-08 — **Re-verified first-party; deadline and eligibility unchanged, corroborated three
   ways.** Recorded the CSI/FOMC clause split (8 of 12), the transcript requirement (2 of 12), the
   Research Group as the better compass target, and the commented-out 2023 date in the page source.
+
+- 2026-09-10 - **Deadline re-verified and UNCHANGED, now on a fourth independent first-party
+  surface.** Landing page: *"Applications for our summer 2027 sophomore internships are now open.
+  The deadline to apply is Monday, September 28."* Workday requisition body, identical across three
+  spot-checked reqs (R-0000033024 Research, R-0000033071-1 Technology, R-0000033121 Corporate):
+  *"The application deadline is September 28th, 2026 (11:59 PM EST)*."* **September 28 2026 is a
+  Monday.** 13 postings live, 12 of them 2027 Sophomore reqs.
+- 2026-09-10 - **STALE URL CORRECTED.** `newyorkfed.org/careers/sophomore-career-exploration-program`
+  **302s to `/errors/404`**. The live path is
+  `https://www.newyorkfed.org/careers/student-programs-and-internships/sophomore-career-exploration-program`
+  (HTTP 200). **This is les-00001 exactly: the deadline was right and the link was rotting, and only
+  the link check would have caught it.**
+- 2026-09-10 - **The commented-out scraper trap was avoided again, and it is worse than recorded.**
+  The landing page's HTML still carries `<!-- ... Application Deadline ... February 17th, 2023
+  (11:59 am EST) ... -->`. A naive extractor inherits not just the wrong date but the wrong TIME
+  FORMAT - *"11:59 **am**"* against the real *"11:59 **PM** EST"*.
+- 2026-09-10 - **A second trap recorded: Workday's `endDate` is 2026-09-29, one day past the stated
+  deadline.** That is the posting-removal date, not the cutoff. **A JSON-first scraper would
+  silently overwrite the correct 09-28 with 09-29** and hand him a day that does not exist.
+- 2026-09-12 - **Deadline re-verified first-party on BOTH desks.** Workday CXS JSON, verbatim on
+  each: *"The application deadline is September 28th, 2026 (11:59 PM EST)"*, `canApply true`.
+  **Unchanged. 16 days.** The Corporate Group requisition again carries `endDate 2026-09-29` - the
+  posting-removal date, one day past the stated deadline, and the trap recorded on 09-10. The
+  Executive Office requisition carries **no `endDate` at all this time**, which is a second reason a
+  JSON-first extractor cannot be trusted on this employer.
+- 2026-09-12 - **Same resume-bullet defect as Churchill, same fix.** The Seton Hall Accounts Payable
+  entry is **not on the shipped `FINANCE.pdf`**. It stays in the two cover letters, where it reads
+  as context rather than as a resume line, and is flagged where it was listed as a bullet.

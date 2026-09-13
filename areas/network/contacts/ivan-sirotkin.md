@@ -14,6 +14,16 @@ last_touch: ""
 next_touch: 2026-09-23
 priority: medium
 pirate_overlap: false
+email: ""
+email_pattern: ""
+email_pattern_basis: ""
+linkedin: "https://www.linkedin.com/in/ivan-sirotkin"
+phone: ""
+inbox: ""
+channel: linkedin
+channel_source: "https://www.linkedin.com/in/ivan-sirotkin"
+channel_verified: none
+channel_checked: 2026-09-10
 blocked_by: ""
 source_urls:
   - https://www.linkedin.com/in/ivan-sirotkin/

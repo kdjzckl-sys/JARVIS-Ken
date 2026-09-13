@@ -22,7 +22,7 @@ packet: drafted
 cv_variant: "FINANCE"
 sourced: 2026-09-03
 applied: ""
-revisit: 2026-09-10
+revisit: 2026-09-24
 ---
 
 # Tulane University — Summer Investment Analyst, Investment Management Office (Summer 2027)
@@ -98,3 +98,16 @@ below is used.
   (site CX_2, "Tulane Student Careers", posted 09/02/2026 12:50 PM, June–August 2027, hiring
   manager + email on the page). Eligibility for a non-Tulane student is NOT stated → `unverified`,
   with the email that resolves it drafted above. Revisit 2026-09-10 or on reply, whichever first.
+
+- 2026-09-10 - **Revisit due today, actioned. Posting still resolves (HTTP 200) but returns a
+  5,136-byte Oracle JS shell - an INCONCLUSIVE fetch, not evidence of death.** Held open per
+  les-00003. Oracle's requisition search API 302s without a session, so this employer has no
+  JSON-first path.
+- 2026-09-10 - **The blocker has not moved and it is not a verification problem.** The open question
+  is whether a **non-Tulane** student may apply to a posting on Tulane's *student* careers portal
+  (*"Any student may apply"* is ambiguous between "any Tulane student" and "any student"). **Nothing
+  on this box can resolve that - it takes one email to the hiring manager named on the page.**
+  **`status: unverified` is correct and it will stay there until a human asks.**
+- 2026-09-10 - **Revisit moved to 2026-09-24 with the reason recorded rather than left to expire
+  again.** Re-dating a revisit is legitimate; letting it lapse silently is the failure this board
+  keeps reproducing.

@@ -4,6 +4,37 @@ Chronological, append-only. Ingests, syntheses-filed-back-from-query, and lint p
 
 Entry format — keep the `## [YYYY-MM-DD] <action> | <subject>` prefix consistent so the log stays grep-able: `grep "^## \[" log.md | tail -10`.
 
+## [2026-09-12] ingest | Refusal Beyond a Single Direction: A Preliminary Comparison of Diff-in-Means and INLP (arXiv:2606.13720)
+
+- New source page: `pages/sources/2026-09-12-refusal-beyond-a-single-direction-a-preliminary-comparison-o.md` — DiM vs. INLP comparison on refusal suppression; five open-weight models; INLP counterfactual flipping ≈ DiM directional ablation; DiM's edge is partly a layer-selection-procedure artifact; rank-truncated INLP = tunable dial; geometric finding: absence ≠ opposite in activation space
+- Created: `pages/concepts/iterative-nullspace-projection.md` — INLP method stub with two intervention variants (nullspace projection, counterfactual flipping) and their geometric behaviors; links to [[activation-steering]] and [[concept-absence-encoding]]
+- Created: `pages/concepts/concept-absence-encoding.md` — founding concept for absence-vs-opposite encoding distinction in LLM activation space; explains why nullspace projection and counterfactual flipping land in different geometric regions
+- Updated: `pages/concepts/activation-steering.md` — second source added to frontmatter; new section "Refusal direction: DiM vs. INLP" with key findings; links to [[iterative-nullspace-projection]] and [[concept-absence-encoding]] added; last_updated 2026-09-12
+- Updated: `pages/entities/auctus-systems-and-ops.md` — source added to frontmatter; comment block prepended (Auctus delivery surface #58); last_updated 2026-09-12
+- Updated: `index.md` — new source entry (paper #132); [[activation-steering]] entry updated (2 sources, DiM/INLP, geometry); new concept entries [[iterative-nullspace-projection]] and [[concept-absence-encoding]]
+- §4a check: source page → [[auctus-systems-and-ops]] ✓ (entity) + [[activation-steering]] → [[auctus-systems-and-ops]] ✓ (entity in one hop) + [[iterative-nullspace-projection]] → [[auctus-systems-and-ops]] ✓ + [[concept-absence-encoding]] → [[auctus-systems-and-ops]] ✓; reverse links on [[auctus-systems-and-ops]] ✓ and [[activation-steering]] ✓; no orphans
+
+## [2026-09-12] ingest | A Lightweight Multi-Agent Framework for Automated Concrete Barrier Design (arXiv:2606.12040)
+
+- New source page: `pages/sources/2026-09-12-a-lightweight-multi-agent-framework-for-automated-concrete-b.md`
+- Created: `pages/concepts/multi-agent-engineering-design.md` — founding concept for generation-validation-modification closed-loop pattern in physics-constrained engineering design; Auctus applicability documented (compliance-bound domains: healthcare prior auth, RE code, financial reporting)
+- Updated: `pages/entities/auctus-systems-and-ops.md` — source added (Auctus delivery surface #57); comment block prepended with pattern guidance; last_updated 2026-09-12
+- Updated: `pages/concepts/agentic-evaluation.md` — D59 section added (engineering-domain compliance axis); source added to frontmatter; last_updated 2026-09-12
+- Updated: `index.md` — new source entry (newest first, paper #131); new concept entry [[multi-agent-engineering-design]]
+- §4a check: source page → [[auctus-systems-and-ops]] ✓ (entity) + [[multi-agent-engineering-design]] → [[auctus-systems-and-ops]] ✓ (entity in one hop) + [[agentic-evaluation]] → [[auctus-systems-and-ops]] ✓ (entity); reverse links on [[auctus-systems-and-ops]] ✓ and [[agentic-evaluation]] ✓; no orphans
+
+## [2026-09-10] ingest | How Small Can You Go? LoRA Fine-Tuning 270M–8B Models for Merchant Information Extraction (arXiv:2606.08051)
+
+- New source page: `pages/sources/2026-09-10-how-small-can-you-go-lora-fine-tuning-270m-8b-models-for-mer.md`
+- Updated: `pages/concepts/supervised-financial-nlp.md` — sixth axis added (compact model selection for production financial extraction: prompt format + throughput + serving-stack as three independent deployment-planning variables); source added to frontmatter; last_updated 2026-09-10
+- Updated: `pages/entities/auctus-systems-and-ops.md` — source added (Auctus delivery surface #56); comment block prepended; last_updated 2026-09-10
+- Updated: `index.md` — new source entry (newest first); paper #130 in JARVIS multi-agent cluster
+- §4a check: source page → [[auctus-systems-and-ops]] ✓ (entity) + [[supervised-financial-nlp]] → [[finance-career]] ✓ (entity in one hop); reverse links on [[auctus-systems-and-ops]] ✓ and [[supervised-financial-nlp]] ✓; no orphans
+
+## [2026-09-10] skip | Agencies reduce regulatory burden for community banks, increase eligibility for 18-month exam cycle — web clipper captured only the page title; no article body present
+
+## [2026-09-09] skip | Muse – Meta's personal AI agent — web clipper captured only title + "Comments"; no article body present
+
 ## [2026-09-07] ingest | TIER: Threat Implicitness Benchmark for Evaluating LLM Safety Behaviors (arXiv:2609.05117)
 
 - New source page: `pages/sources/2026-09-07-tier-threat-implicitness-benchmark-for-evaluating-llm-safety.md`

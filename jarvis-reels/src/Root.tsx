@@ -2,6 +2,13 @@ import React from "react";
 import { Composition } from "remotion";
 import { Reel } from "./Reel";
 import {
+  JarvisDemo,
+  DEMO_FPS,
+  DEMO_W,
+  DEMO_H,
+  DEMO_DURATION,
+} from "./JarvisDemo";
+import {
   reelSchema,
   durationInFramesFor,
   FPS,
@@ -28,6 +35,17 @@ const defaultSpec: ReelSpec = {
 
 export const RemotionRoot: React.FC = () => {
   return (
+    <>
+      {/* The JARVIS demo reel — real captured footage, no spec/props. Rendered by
+          bin/demo-video/build.mjs, not by render.mjs (which targets PointsReel). */}
+      <Composition
+        id="JarvisDemo"
+        component={JarvisDemo}
+        fps={DEMO_FPS}
+        width={DEMO_W}
+        height={DEMO_H}
+        durationInFrames={DEMO_DURATION}
+      />
     <Composition
       id="PointsReel"
       component={Reel}
@@ -41,5 +59,6 @@ export const RemotionRoot: React.FC = () => {
         durationInFrames: durationInFramesFor(props),
       })}
     />
+    </>
   );
 };

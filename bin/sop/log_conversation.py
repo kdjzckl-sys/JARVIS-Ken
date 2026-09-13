@@ -20,6 +20,11 @@ THE FOUR OUTCOMES
   held                the conversation happened. THIS is the north star.
   no_show             booked and did not happen. The gap between the two numbers.
   handed_to_licensed  they want a product conversation, so this lane is done.
+  dropped             deliberately closed without a conversation. NOT a no_show --
+                      no_show means a booking they missed, which is real signal, and
+                      collapsing the two would understate the show rate. `dropped` is
+                      Kenneth deciding a thread is finished, and it is deliberately
+                      excluded from the show-rate denominator.
 
 `handed_to_licensed` is a terminal state, not a footnote. Kenneth is not
 licensed; the moment a thread turns product-shaped it belongs to a licensed
@@ -60,6 +65,7 @@ OUTCOMES = {
     "held": "the conversation happened — the north star",
     "no_show": "booked and did not happen",
     "handed_to_licensed": "product interest — this lane is done, a licensed upline owns it",
+    "dropped": "deliberately closed without a conversation — a decision, not a no_show",
 }
 
 
@@ -174,7 +180,7 @@ def cmd_funnel(a) -> int:
 
     print(f"\nconversations logged: {len(latest)} people, {len(rows)} rows (append-only)")
     state = Counter(r["outcome"] for r in latest.values())
-    for k in ("booked", "held", "no_show", "handed_to_licensed"):
+    for k in ("booked", "held", "no_show", "handed_to_licensed", "dropped"):
         print(f"    {k:<19} {state.get(k, 0):>4}")
 
     held = state.get("held", 0)
@@ -195,6 +201,55 @@ def cmd_funnel(a) -> int:
     return 0
 
 
+def cmd_bulk(a) -> int:
+    """Close a cohort in one reviewable call. Prints the roster, writes only on --yes.
+
+    Bulk-writing an outcome is the one path here that can quietly bury people, so it
+    shows every name first and refuses to run without an explicit confirmation. Anyone
+    who already has an outcome is skipped, never superseded -- a cohort close must not
+    overwrite a held conversation.
+    """
+    if not a.outcome:
+        print("--from-file needs --outcome", file=sys.stderr)
+        return 1
+    src = Path(a.from_file)
+    if not src.exists():
+        print(f"not found: {src}", file=sys.stderr)
+        return 1
+
+    names = [ln.strip() for ln in src.read_text(encoding=ENC).splitlines() if ln.strip()]
+    if not names:
+        print(f"no names in {src}", file=sys.stderr)
+        return 1
+
+    existing = {name_key(r.get("person")): r for r in read_ledger()}
+    todo = [n for n in names if name_key(n) not in existing]
+    skip = [n for n in names if name_key(n) in existing]
+
+    print(f"BULK  {a.outcome}  <- {src.name}")
+    print(f"      {len(todo)} to write, {len(skip)} already have an outcome (skipped)")
+    print(f"      {OUTCOMES[a.outcome]}\n")
+    for n in todo:
+        print(f"   + {n}")
+    for n in skip:
+        print(f"   . {n}  (already {existing[name_key(n)]['outcome']})")
+
+    if not a.yes:
+        print("\nDRY RUN. Nothing written. Re-run with --yes to append these rows.")
+        return 0
+
+    rows = []
+    for n in todo:
+        rows.append({"ts": now_iso(), "person": n, "channel": a.channel,
+                     "outcome": a.outcome, "note": a.note or "", "bulk": src.name})
+    with LEDGER.open("a", encoding="utf-8") as fh:
+        for r in rows:
+            fh.write(json.dumps(r, ensure_ascii=False) + "\n")
+    print(f"\nappended {len(rows)} row(s) to {LEDGER.name}. Append-only — a correction "
+          f"is a new row.")
+    return 0
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(
         description="Append-only conversation outcome ledger. Never sends.")
@@ -204,12 +259,18 @@ def main(argv=None) -> int:
     ap.add_argument("--note")
     ap.add_argument("--list", action="store_true")
     ap.add_argument("--funnel", action="store_true")
+    ap.add_argument("--from-file", help="one person per line, all logged with --outcome. "
+                                        "For closing a cohort; prints the roster and "
+                                        "requires --yes to write.")
+    ap.add_argument("--yes", action="store_true", help="confirm a --from-file write")
     a = ap.parse_args(argv)
 
     if a.list:
         return cmd_list(a)
     if a.funnel:
         return cmd_funnel(a)
+    if a.from_file:
+        return cmd_bulk(a)
     if not a.person or not a.outcome:
         ap.print_help()
         return 1

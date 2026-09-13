@@ -113,15 +113,24 @@ done this month, it is Goldman — not because it is better, but because it expi
 
 **No inference anywhere.** Every row is quoted from PGIM's own requisition text.
 
-> ### ⛔ THE BINDING CONSTRAINT IS NOT ELIGIBILITY — IT IS A THREE-APPLICATION CAP.
+> ### ⛔ CORRECTED 2026-09-10 — THE "THREE-APPLICATION SEASON CAP" WAS PARTLY INVENTED, AND IT WAS STEERING REAL DECISIONS.
 >
-> Verbatim, repeated across every Prudential/PGIM requisition: **"Apply to up to three roles that
-> best match your interests and skills."** Stated elsewhere as *"You may apply for up to three
-> roles per recruitment season."*
+> **What the requisition says, verbatim and in full:** *"Here's what to expect when you apply:
+> Submit your application. **Apply to up to three roles that best match your interests and
+> skills.**"* That is the whole text, and it sits inside the application instructions.
 >
-> **He is eligible for five Prudential/PGIM doors this season and holds three keys.** Which three is
-> a real decision and it is made explicitly in the packet below rather than left to whichever tab
-> he opens first.
+> **Both PGIM requisitions were re-retrieved 2026-09-10 and searched. The phrase "recruitment
+> season" appears ZERO times in either one.** This file previously asserted it was *"Stated
+> elsewhere as 'You may apply for up to three roles per recruitment season'"* — **that quotation has
+> no source.** Nor does *"he is eligible for five Prudential/PGIM doors and holds three keys."*
+>
+> **The cost was not cosmetic.** Prudential FIP's packet was **deliberately withheld on 09-08** on
+> the reasoning that writing it *"would silently argue for spending a scarce key."* **A constraint
+> the employer never stated was suppressing a finished application for two days.**
+>
+> **What survives:** *"apply to up to three roles"* is real guidance, and a priority order is still
+> worth having. **What does not:** that it is firm-wide, season-long, or penalised. **The posting
+> says nothing about what happens if he applies to four.**
 
 ## Referral path
 
@@ -152,8 +161,9 @@ follows, and that is pre-answered below so it does not become the reason this st
 
 ### 🔑 Which three roles to spend the cap on
 
-PGIM/Prudential allow **three applications per recruitment season**. He is eligible for five.
-**Recommended, in order:**
+The requisition's only guidance is verbatim: *"Apply to up to three roles that best match your
+interests and skills."* **See the correction box above — the season-wide framing this file used to
+carry was not sourced.** Recommended priority, in order:
 
 1. **PGIM: 2027 Public and Private Credit, Sophomore Externship Program** *(this file)* — his exact
    cohort, ends in Summer 2028 first-round interviews, closest to the compass.
@@ -164,9 +174,8 @@ PGIM/Prudential allow **three applications per recruitment season**. He is eligi
    internship** (7 June – 13 August 2027), deadline **2026-09-28**, feeding the Finance Leadership
    Development Program. See `roles/prudential-finance-internship-program-2027.md`.
 
-**Deliberately NOT spent on:** the Actuarial and Risk Management internships. Both are eligible and
-neither is on the compass; using a scarce key on them to feel busy is exactly the behaviour this
-board exists to prevent.
+**Lower priority:** the Actuarial and Risk Management internships. Both are eligible and neither is
+on the compass; applying to them to feel busy is exactly the behaviour this board exists to prevent.
 
 ### CV variant + ATS result
 **Attach `C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - FINANCE.pdf`.**
@@ -222,11 +231,18 @@ whole application and it is why people drop out.** These are the questions that 
 
 **"Walk me through something you analyzed."**
 > The Merck pitch. Healthcare sector, and I wrote the thesis behind a 200-share allocation for our
-> fund. I built the view off company filings, sell-side estimates and macro data, then took it to
-> the investment committee, which is a room whose job is to find the hole in it. The part I'd do
-> differently is that I under-weighted the patent cliff timing in the first draft, and got pushed
-> on it. That's the useful part of the process — it's the first time I'd had a view of mine taken
-> apart by people who knew more than I did.
+> fund. I built the view off company filings, sell-side estimates and macro data, then pitched it
+> to our investment committee and defended it against their challenge — that's a room whose job is
+> to find the hole in it. That part is the reason I'd want this. It's the first time I'd had a view
+> of mine taken apart by people who knew more than I did, and I'd rather have that happen early and
+> often than find out on a desk.
+>
+> ⚠ **KENNETH — ADD THE REAL OBJECTION THE COMMITTEE RAISED, IN ONE SENTENCE.** **The prior version
+> of this answer invented one** — *"I under-weighted the patent cliff timing in the first draft, and
+> got pushed on it."* **`patent cliff` appears in no source file on this box.** It was cut
+> 2026-09-10, but **it had already been exported into `areas/career/drafts/`**, which is the folder
+> you read and approve from. A recorded video answer cannot be retracted. **A real objection is
+> worth more than the rest of this paragraph; an invented one is worth less than silence.**
 
 **"Tell me about something you built."**
 > The outbound engine for my consultancy, Auctus Systems and Ops. Sourcing, decision-maker
@@ -286,3 +302,14 @@ the reason he is applying rather than as experience he already has.
   logged and deliberately not patched, with the reason.
 - 2026-09-08 — **The three-application cap is recorded as the binding constraint** and the three
   roles are chosen explicitly in the packet, rather than left to chance.
+- 2026-09-10 — **⛔ TWO FABRICATIONS FOUND AND FIXED, both surfaced by a cold reviewer on the REAL
+  ESTATE sibling and then verified against source here.** (1) The *"per recruitment season"*
+  quotation **has no source** — the string appears zero times in either PGIM requisition; the cap
+  is one sentence of application guidance, not a firm-wide season limit, and the invented version
+  had been suppressing Prudential FIP's packet. (2) The Merck video answer contained an **invented
+  anecdote** — *"under-weighted the patent cliff timing… got pushed on it"* — and `patent cliff`
+  appears in **no source file on this box**. **It had already been exported to
+  `areas/career/drafts/pgim-credit-sophomore-externship-2027.md`**, the file Kenneth reviews and
+  approves from, and it was written for a **recorded** answer that cannot be retracted.
+- 2026-09-10 — **Requisition re-verified first-party.** HTTP 200, `canApply: true`, `endDate` still
+  null. Nothing moved on dates or eligibility.

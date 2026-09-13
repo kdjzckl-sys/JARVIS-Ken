@@ -14,6 +14,16 @@ last_touch: ""
 next_touch: ""
 priority: high
 pirate_overlap: false
+email: ""
+email_pattern: ""
+email_pattern_basis: ""
+linkedin: "https://www.linkedin.com/in/raisaojeda/"
+phone: ""
+inbox: ""
+channel: linkedin
+channel_source: "https://www.linkedin.com/in/raisaojeda/"
+channel_verified: none
+channel_checked: 2026-09-10
 blocked_by: one-door-fix-americas-russell-2026-08-26
 source_urls:
   - https://fixtrading.org/americas2026speakers/

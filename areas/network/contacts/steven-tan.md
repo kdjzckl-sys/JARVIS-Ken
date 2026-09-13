@@ -14,8 +14,17 @@ last_touch: ""
 next_touch: 2026-10-08
 priority: high
 pirate_overlap: false
+email: ""
+email_pattern: ""
+email_pattern_basis: ""
+linkedin: ""
+phone: 914-741-5600
+inbox: ""
+channel: form
+channel_source: "https://www.westchestercapitalmanagement.com/contact-us"
+channel_verified: routed
+channel_checked: 2026-09-10
 blocked_by: ""
-channel: linkedin
 source_urls:
   - https://www.virtus.com/investment-partners/westchester-capital-management-llc
 ---

@@ -2,7 +2,7 @@
 employer: Flow Traders
 role: Quantitative Trading Intern Summer 2027
 lane: s-and-t
-status: open
+status: closed
 term: Summer 2027 (nine weeks, early June – early August, New York)
 class_years: "\"Candidate for a Bachelor's degree studying in the United States with a major in Finance, Science, Technology, Engineering, Mathematics, Statistics, Computer Science, Economics or related\" · \"Class of 2028, preferred\""
 eligible: yes
@@ -19,7 +19,7 @@ source_urls:
 lead_urls:
   - https://www.linkedin.com/jobs/ (Kenneth's saved jobs, "Quantitative Trading Intern S27", read 2026-09-01)
 crm_link: ""
-packet: drafted
+packet: none
 cv_variant: "FINANCE"
 ats: "pass (2026-09-03) — hard checks pass; 35.0% keyword coverage, misses are 'flow traders / trading floor / trading simulations' — the posting's nouns, not his claims"
 reviewed: "2026-09-03"
@@ -143,3 +143,18 @@ misses are the firm's own nouns.
   PDF; ATS PASS. Essay flagged as AI-screened — spine only, Kenneth rewrites. CRM + alumni: none.
   Not submitted.
 - 2026-09-03 — reviewer: no unsupported claims; essay counted inside the 100-250 window. The market-making rationale was repeated verbatim between the essay and the 'why market making' answer and named nothing from the posting — the essay now cites the NY floor / simulations / desk-improvement language, the short answer is rewritten around the desk-optimisation line and the fund/Exchange as where his views already live. The stapled Honors+Technical bullet split. The mental-math gap the reviewer named is real and stays marked YOURS — it cannot be written.
+
+- 2026-09-10 - **CLOSED. The Quantitative Trading Intern posting no longer exists.** Flow Traders'
+  live Greenhouse board (`boards-api.greenhouse.io/v1/boards/flowtraders/jobs`, **40 postings**,
+  refreshed 2026-09-09) contains **no Quantitative Trading Intern and no Summer 2027 intern role**.
+- 2026-09-10 - **The only intern posting firm-wide is Trading Intern - HONG KONG**, and he is
+  ineligible: *"Graduating between August 2027 and December 2028"*. **May 2029 is outside that
+  window.** The nearest US role, Graduate Quantitative Trader NY, is a full-time Fall 2027 start.
+  **Recorded so no future pass re-sources either.**
+- 2026-09-10 - **THE SWEEP'S "MOVED" FLAG WAS A FALSE POSITIVE, AND THE BUG IS GENERAL.** A dead
+  Greenhouse requisition **302-redirects to the board root and returns HTTP 200** - proven against a
+  fabricated job id: `job-boards.greenhouse.io/flowtraders/jobs/1234567` -> final
+  `job-boards.greenhouse.io/flowtraders?error=true`, **code 200**. **That is indistinguishable from
+  the sweep's "MOVED - returns 200 at a new location" signal.** The posting was withdrawn, not
+  relocated. **This will misreport EVERY dead Greenhouse requisition on the board as MOVED** - see
+  the sweep fix logged in `areas/career/state.md`.

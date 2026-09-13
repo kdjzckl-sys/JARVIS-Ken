@@ -11,7 +11,7 @@ apply_url: https://troweprice.gr8people.com/jobs/21665/equity-research-internshi
 cv_variant: "FINANCE"
 cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - FINANCE.pdf"
 source_role_file: areas/career/roles/t-rowe-price-equity-research-intern.md
-generated: 2026-09-08
+generated: 2026-09-12
 review: pending
 reviewed_on: ""
 submitted: ""

@@ -2,28 +2,43 @@
 name: Kristina Ruggeri
 network: s-and-t
 entry: sourced
-role: Industrial sector analyst; Portfolio Manager, Argus High-Yield and Mid-Cap theme portfolios
+role: Analyst — Industrial sector coverage  # CORRECTED 2026-09-11: the prior value also claimed "Portfolio Manager, Argus High-Yield and Mid-Cap theme portfolios". NEITHER retrieved source supports that half. See the SEAT CORRECTION section. Do not restore it without a first-party page.
 firm: Argus Research
 how_kenneth_knows: ""
 how_met: cold
 status: cold
 sourced: 2026-08-05
 first_touch: ""
-planned_first_touch: ""
+planned_first_touch: 2026-09-17
 last_touch: ""
-next_touch: ""
-blocked_by: retrieved-channel
+next_touch: 2026-09-17
+blocked_by: ""  # CLEARED 2026-09-11 — the unblock condition was already met and nobody cleared the field. Evidence in the "Block cleared" section.
 priority: high
 pirate_overlap: false
+email: ""
+email_pattern: ""
+email_pattern_basis: ""
+linkedin: "https://www.linkedin.com/in/kristina-ruggeri-071b8b7/"
+phone: ""
+inbox: ""
+channel: linkedin
+channel_source: "https://www.moneyshow.com/expert/a9175233d0df441da2166cb13b859937/kristina-ruggeri/"
+channel_verified: verified
+channel_checked: 2026-09-11
 source_urls:
   - https://www.argusresearch.com/AboutUs/OurPeople.aspx
 ---
 
 # Kristina Ruggeri
 
-> **STAGED — NO DRAFT.** `blocked_by: retrieved-channel`. **This is the most
-> valuable gated contact in the lane and the gate is real** — Argus publishes no
-> addresses and no personal profile links on its People page.
+> **UNBLOCKED 2026-09-11. DRAFTED.** The `blocked_by: retrieved-channel` gate was
+> **already satisfied and nobody cleared the field** — see "Block cleared" below.
+> The quoted premise ("the gate is real") was half right: Argus genuinely publishes
+> nothing, but Argus was never the only surface. This file carried `next_touch: ""`
+> and was therefore invisible to the overdue queue for **37 days**, from
+> `sourced: 2026-08-05` to today — not because anything about her was unresolved,
+> but because a stale string in one frontmatter field kept her off every list the
+> board can draw.
 
 ## Gate fields
 
@@ -80,6 +95,113 @@ down, not defaulted into.**
 conflict:** she is an industry working seat, not a fifth academic programme
 director, which is why this file is `priority: high` while the four academics are
 `medium`.
+
+## Block cleared — 2026-09-11, with the evidence that cleared it
+
+`blocked_by: retrieved-channel` required a retrieved channel. **It already had one as of
+2026-09-10** — the same pass that set `channel: linkedin`, `channel_verified: verified`
+and `channel_source: moneyshow.com/expert/.../kristina-ruggeri/` left the `blocked_by`
+string sitting in place. The block field and the three channel fields have directly
+contradicted each other ever since, and before that she carried no date at all.
+
+**Re-retrieved today to confirm it rather than assume it:**
+
+- `https://www.moneyshow.com/expert/a9175233d0df441da2166cb13b859937/kristina-ruggeri/` (retrieved 2026-09-11) — publishes her LinkedIn profile URL verbatim: `https://www.linkedin.com/in/kristina-ruggeri-071b8b7//` (the page prints a trailing double slash; normalised in the `linkedin:` field). A first-party-published profile link **is** a retrieved channel under the 2026-09-10 tiering. No email and no direct line appear on the page — and none was constructed.
+- `https://www.argusresearch.com/AboutUs/OurPeople.aspx` (retrieved 2026-09-11) — confirms she is still on the roster, and confirms the original diagnosis was correct **about Argus**: the page publishes no email, no phone, and no per-analyst bio or profile link for anyone on it.
+
+**The block was accurate about the firm and wrong about the person.** Argus disclosing
+nothing does not mean no channel exists; it means Argus is not the surface. `les-00001`
+(the roster-link test) says abandon the **firm** when bios do not hyperlink. It does not
+say abandon the **contact**.
+
+## SEAT CORRECTION — clearing the block exposed an unsupported title
+
+This is the part that would otherwise have shipped inside the message. The `role:` field
+read **"Industrial sector analyst; Portfolio Manager, Argus High-Yield and Mid-Cap theme
+portfolios."** Both of this file's retrievable surfaces were pulled today and **neither
+supports the Portfolio Manager half**:
+
+| Source, retrieved 2026-09-11 | What it prints, verbatim |
+|---|---|
+| `argusresearch.com/AboutUs/OurPeople.aspx` | **"Kristina Ruggeri"** / **"Industrial"** — sector only. No title, no seniority. |
+| `moneyshow.com/expert/.../kristina-ruggeri/` | **"Kristina Ruggeri, Analyst, Argus Research"** |
+
+`role:` is corrected to **Analyst — Industrial sector coverage**, which is what the
+evidence actually carries. **A message must not call her a Portfolio Manager and must not
+name the "Argus High-Yield and Mid-Cap theme portfolios."** This is the same failure class
+as the stale SQA-roster title on `petter-kolm.md`: a title entered from somewhere,
+hardened into a field, and then got treated as verified because it was written down.
+**Unblocking a contact is exactly the moment to re-read her gate fields** — a file that
+has been frozen has also been unaudited.
+
+## Draft — first touch (LinkedIn connection note, send 2026-09-17)
+
+**287 characters**, re-derived today with `len()` against the literal string per
+`les-00004`. Not estimated, not carried from a prior edit. Ceiling is 300 including the note.
+
+**Channel:** LinkedIn connection request with a note, to
+`https://www.linkedin.com/in/kristina-ruggeri-071b8b7/`. **Kenneth sends this by hand.**
+No email exists for her anywhere public and none was guessed.
+
+**Hook expiry: NONE.** No absolute date, no counting number, no seasonal clause. The
+MoneyShow session is named by title only — the page carries **no posting or recording
+date**, so no date may be claimed for it, and none is.
+
+**Prerequisites to send: NONE.**
+
+**Evidence:**
+
+- role — "Kristina Ruggeri, Analyst, Argus Research" — moneyshow.com expert page (retrieved 2026-09-11)
+- work — listed under "Industrial" on the Argus People page (retrieved 2026-09-11)
+- interest — one video presentation is associated with her on the MoneyShow page, titled **"Navigating Mixed Signals: Where Do We Invest from Here"** (retrieved 2026-09-11)
+- channel — LinkedIn URL published on the MoneyShow expert page (retrieved 2026-09-11)
+
+**The note, exactly as Kenneth pastes it:**
+
+> Kristina — cold, no mutual. Kenneth Lionel, Math Finance '29 at Seton Hall, aiming at a markets seat. Your Industrials coverage at Argus and the MoneyShow session Navigating Mixed Signals are the reason. One question: what do you check first on a name, before the model? No reply needed.
+
+**Why 2026-09-17 (Thursday):** per-date sweep run 2026-09-11. The forward calendar is
+**oversubscribed on exactly this channel** — eight `s-and-t` LinkedIn notes are already
+queued across the eight business days 09-14 to 09-25 (`alison-kruse` 09-14,
+`ken-freeman` 09-15, `kevin-flanagan` 09-17, `michael-perilli` 09-18, `henry-dyer` 09-22,
+`ivan-sirotkin` 09-23, `jason-philosophos` 09-24, `aidan-kelly` 09-25) on a lane whose
+`sends_ever` is **0**. There is no week in the next fortnight without one, so "find an
+empty week" is not an available move. 09-17 was chosen anyway, and the `les-00007`
+correlation test is what makes it safe rather than the date being empty: that day's other
+touch is `kevin-flanagan` (WisdomTree, Head of Fixed Income Strategy) — **different firm,
+different asset class, different seniority band, no shared event, no shared opening line,
+and no plausible reason the two would ever compare notes.** Co-occurrence in time is only
+a campaign signature when the messages themselves correlate. These do not.
+
+**Trade check.** One question, narrow enough to answer in a line, about her method rather
+than about her firm's business. No meeting asked, no resume attached, no referral implied.
+The out ("No reply needed") is a specific out, not a hedge. For a cold junior-to-mid band
+touch this is the same trade shape as `gabe-russell.md`, and it is the honest ceiling —
+a sophomore has little to give a sell-side equity analyst except a question worth answering.
+
+**Honesty check.** "cold, no mutual" — true, and stated in the first four words.
+"Industrials coverage at Argus" — the People page's own categorisation of her.
+"the MoneyShow session Navigating Mixed Signals" — named as the **reason for reaching
+out**; the sentence does **not** claim Kenneth watched it, and claims no date for it.
+"Analyst" is not used as a form of address. **"Portfolio Manager" appears nowhere**, per
+the seat correction above.
+
+### Follow-up trigger
+
+**If no reply and no accept by 2026-10-17** (30 days — a connection request has no read
+receipt and an analyst clears requests in batches), send one message **only if she
+accepted.** **217 characters**, re-counted with `len()`:
+
+> Kristina — following up once, then I'll leave it. Narrower: on an industrial name, is the first check a number or a fact about the business? If it's neither and I'm asking the wrong question, that's the useful answer.
+
+**If the request is still pending on 2026-10-17** — send nothing. An unaccepted request
+cannot be followed up, and withdrawing-and-re-requesting is the fastest way to get marked
+as spam. Park to **2027-01-20** and re-open only on a real trigger: a new Argus industrials
+note under her byline, or a second MoneyShow appearance.
+
+**If she accepts and replies:** 24-hour rule. The correct second move is a question about
+what she actually said, not the queued one above.
+
 
 ## Touchpoints
 
@@ -152,3 +274,5 @@ that each believed they had partly closed it.
   banned aggregators); Telsey Advisory Group (`telseygroup.com/team/` **404**).
   **Add Cohen & Steers and NYLIM to the walled list alongside CFA Society NY,
   FIASI and MetLife IM.**
+
+- 2026-09-11 — **UNBLOCKED, SEAT CORRECTED, FIRST DRAFT WRITTEN.** `blocked_by: retrieved-channel` cleared against evidence re-retrieved today: the MoneyShow expert page publishes her LinkedIn URL verbatim, and the Argus People page re-confirms Argus itself publishes nothing for anyone. Clearing it immediately exposed a second defect — the `role:` field claimed **Portfolio Manager, Argus High-Yield and Mid-Cap theme portfolios** and **neither retrieved source carries that title**; corrected to **Analyst, Industrial coverage**, which is what MoneyShow and the Argus roster actually print. `next_touch` set to **2026-09-17** — the first date this file has ever carried; it was empty for 37 days and invisible to every queue the board draws. LinkedIn note drafted, **287 ch re-counted with `len()`**, `Hook expiry: NONE`, `Prerequisites to send: NONE`. No contact made.

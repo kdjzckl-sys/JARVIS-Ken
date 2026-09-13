@@ -1,0 +1,986 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.11 87bfad18",
+  "osm3s": {
+    "timestamp_osm_base": "2026-07-24T11:04:51Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "node",
+  "id": 2551542874,
+  "lat": 40.5444248,
+  "lon": -74.1657964,
+  "tags": {
+    "addr:city": "Staten Island",
+    "addr:housenumber": "3836",
+    "addr:postcode": "10312",
+    "addr:state": "NY",
+    "addr:street": "Richmond Avenue",
+    "name": "Volpe Realty",
+    "office": "estate_agent",
+    "phone": "+1-718-356-9200"
+  }
+},
+{
+  "type": "node",
+  "id": 3784913384,
+  "lat": 40.3965255,
+  "lon": -74.1085889,
+  "tags": {
+    "name": "Heritage House - Sotheby's",
+    "office": "estate_agent"
+  }
+},
+{
+  "type": "node",
+  "id": 3784913413,
+  "lat": 40.3931259,
+  "lon": -74.1019744,
+  "tags": {
+    "name": "Caldwell Banker Residential Brockerage",
+    "office": "estate_agent"
+  }
+},
+{
+  "type": "node",
+  "id": 4143714334,
+  "lat": 40.5408525,
+  "lon": -74.4240613,
+  "tags": {
+    "addr:city": "Piscataway Township",
+    "addr:housenumber": "1260",
+    "addr:postcode": "08854",
+    "addr:state": "NJ",
+    "addr:street": "Stelton Road",
+    "name": "Edgewood Properties Corporate Office",
+    "office": "estate_agent"
+  }
+},
+{
+  "type": "node",
+  "id": 4535281396,
+  "lat": 40.5012640,
+  "lon": -74.3531635,
+  "tags": {
+    "addr:city": "Edison",
+    "addr:housenumber": "220",
+    "addr:postcode": "08837",
+    "addr:state": "NJ",
+    "addr:street": "Fernwood Avenue",
+    "fax": "+1-732-634-8954",
+    "name": "Mosseri Realty LLC",
+    "office": "estate_agent",
+    "phone": "+1-732-634-3953"
+  }
+},
+{
+  "type": "node",
+  "id": 5779392111,
+  "lat": 40.4026692,
+  "lon": -74.2978111,
+  "tags": {
+    "brand": "RE/MAX",
+    "brand:wikidata": "Q965845",
+    "name": "RE/MAX Innovations",
+    "office": "estate_agent"
+  }
+},
+{
+  "type": "node",
+  "id": 6330106964,
+  "lat": 40.5194546,
+  "lon": -74.2828826,
+  "tags": {
+    "name": "Barron Realty",
+    "office": "estate_agent"
+  }
+},
+{
+  "type": "node",
+  "id": 6699676992,
+  "lat": 40.5409511,
+  "lon": -74.1783709,
+  "tags": {
+    "name": "Richmond Homes",
+    "office": "estate_agent"
+  }
+},
+{
+  "type": "node",
+  "id": 6704927957,
+  "lat": 40.5418886,
+  "lon": -74.1632316,
+  "tags": {
+    "name": "Schneider Realty Services",
+    "office": "estate_agent"
+  }
+},
+{
+  "type": "node",
+  "id": 6708239375,
+  "lat": 40.5849824,
+  "lon": -74.1672815,
+  "tags": {
+    "addr:city": "Staten Island",
+    "addr:housenumber": "2555",
+    "addr:state": "NY",
+    "addr:street": "Richmond Avenue",
+    "addr:unit": "Suite 220",
+    "level": "1",
+    "name": "Gaines & Fishler, LLP",
+    "office": "estate_agent"
+  }
+},
+{
+  "type": "node",
+  "id": 6776135939,
+  "lat": 40.5425258,
+  "lon": -74.1656368,
+  "tags": {
+    "level": "1",
+    "name": "New Way Home",
+    "office": "estate_agent"
+  }
+},
+{
+  "type": "node",
+  "id": 7018356285,
+  "lat": 40.5535770,
+  "lon": -74.2815710,
+  "tags": {
+    "addr:postcode": "07095",
+    "name": "JJ Elek Realty",
+    "office": "estate_agent"
+  }
+},
+{
+  "type": "node",
+  "id": 7779481134,
+  "lat": 40.5167619,
+  "lon": -74.2343963,
+  "tags": {
+    "brand": "RE/MAX",
+    "brand:wikidata": "Q965845",
+    "level": "0",
+    "name": "RE/MAX",
+    "office": "estate_agent"
+  }
+},
+{
+  "type": "node",
+  "id": 7797500154,
+  "lat": 40.5428557,
+  "lon": -74.2069457,
+  "tags": {
+    "name": "Robert Defalco Realty",
+    "office": "estate_agent"
+  }
+},
+{
+  "type": "node",
+  "id": 7799768748,
+  "lat": 40.5230431,
+  "lon": -74.2164349,
+  "tags": {
+    "name": "Chris Homes & Land",
+    "office": "estate_agent"
+  }
+},
+{
+  "type": "node",
+  "id": 7799768759,
+  "lat": 40.5239094,
+  "lon": -74.2150944,
+  "tags": {
+    "name": "J Milo Real Estate",
+    "office": "estate_agent"
+  }
+},
+{
+  "type": "node",
+  "id": 7802706671,
+  "lat": 40.5222148,
+  "lon": -74.2139986,
+  "tags": {
+    "level": "1",
+    "name": "Berns Agency",
+    "office": "estate_agent"
+  }
+},
+{
+  "type": "node",
+  "id": 8259046775,
+  "lat": 40.5785100,
+  "lon": -74.1688941,
+  "tags": {
+    "addr:housenumber": "2791",
+    "addr:postcode": "10314",
+    "addr:street": "Richmond Avenue",
+    "addr:unit": "Suite 203",
+    "brand": "Weichert, Realtors",
+    "brand:wikidata": "Q28206837",
+    "level": "1",
+    "level:ref": "2",
+    "name": "Weichert",
+    "office": "estate_agent"
+  }
+},
+{
+  "type": "node",
+  "id": 9048929054,
+  "lat": 40.4994461,
+  "lon": -74.4275112,
+  "tags": {
+    "brand": "Century 21",
+    "brand:wikidata": "Q1054480",
+    "name": "Century 21",
+    "office": "estate_agent"
+  }
+},
+{
+  "type": "node",
+  "id": 10195939277,
+  "lat": 40.5721005,
+  "lon": -74.1130718,
+  "tags": {
+    "name": "Prodigy Real Estate Inc.",
+    "office": "estate_agent"
+  }
+},
+{
+  "type": "node",
+  "id": 10287928624,
+  "lat": 40.5443700,
+  "lon": -74.1662221,
+  "tags": {
+    "name": "Your Home Sold Guaranteed Realty",
+    "office": "estate_agent"
+  }
+},
+{
+  "type": "node",
+  "id": 10582517817,
+  "lat": 40.3657117,
+  "lon": -74.1689067,
+  "tags": {
+    "addr:city": "Holmdel",
+    "addr:housenumber": "101",
+    "addr:postcode": "07733",
+    "addr:state": "NJ",
+    "addr:street": "Crawford's Corner Rd.",
+    "addr:unit": "4116",
+    "name": "General Referral",
+    "office": "estate_agent",
+    "opening_hours": "Mo-Su 09:00-18:00",
+    "phone": "+1-888-275-0098",
+    "website": "https://www.generalreferral.com"
+  }
+},
+{
+  "type": "node",
+  "id": 10713223444,
+  "lat": 40.5533396,
+  "lon": -74.3464975,
+  "tags": {
+    "email": "Office@MetuchenManor.com",
+    "name": "Metuchen Manor Leasing Office",
+    "office": "estate_agent",
+    "phone": "+1-732-549-2855",
+    "website": "https://metuchenmanor.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 10722320104,
+  "lat": 40.5757636,
+  "lon": -74.1274858,
+  "tags": {
+    "name": "Martino Realty Group",
+    "office": "estate_agent"
+  }
+},
+{
+  "type": "node",
+  "id": 10722347707,
+  "lat": 40.5756481,
+  "lon": -74.1275627,
+  "tags": {
+    "name": "NextHome Prestige Real Estate",
+    "office": "estate_agent"
+  }
+},
+{
+  "type": "node",
+  "id": 10753321258,
+  "lat": 40.5505547,
+  "lon": -74.2112845,
+  "tags": {
+    "name": "Gillani Real Estate",
+    "office": "estate_agent"
+  }
+},
+{
+  "type": "node",
+  "id": 10812977315,
+  "lat": 40.5410782,
+  "lon": -74.1786303,
+  "tags": {
+    "name": "Wynn S.I. Real Estate",
+    "office": "estate_agent"
+  }
+},
+{
+  "type": "node",
+  "id": 11187229665,
+  "lat": 40.5137920,
+  "lon": -74.4052465,
+  "tags": {
+    "addr:city": "Edison",
+    "addr:housenumber": "1789",
+    "addr:postcode": "08817",
+    "addr:state": "NJ",
+    "addr:street": "NJ-27",
+    "addr:unit": "117-A",
+    "name": "We Buy Land EZ",
+    "office": "estate_agent",
+    "opening_hours": "Mo-Fr 09:00-18:00",
+    "phone": "+1-844-757-1557",
+    "website": "https://webuylandez.com"
+  }
+},
+{
+  "type": "node",
+  "id": 11581744377,
+  "lat": 40.5408884,
+  "lon": -74.4229022,
+  "tags": {
+    "addr:city": "Piscataway",
+    "addr:housenumber": "1315",
+    "addr:postcode": "08854",
+    "addr:state": "NJ",
+    "addr:street": "Stelton Road",
+    "name": "NAI DiLeo-Bram & Co.",
+    "office": "property_management",
+    "phone": "+1-732-985-3000",
+    "website": "https://www.naidb.com"
+  }
+},
+{
+  "type": "node",
+  "id": 11669827714,
+  "lat": 40.5416596,
+  "lon": -74.1460103,
+  "tags": {
+    "name": "Help Sell Real Estate",
+    "office": "estate_agent"
+  }
+},
+{
+  "type": "node",
+  "id": 11669827720,
+  "lat": 40.5425788,
+  "lon": -74.1453529,
+  "tags": {
+    "name": "Golden Mine Group",
+    "office": "estate_agent"
+  }
+},
+{
+  "type": "node",
+  "id": 11670155999,
+  "lat": 40.6156862,
+  "lon": -74.1736647,
+  "tags": {
+    "name": "KMS Realty Group, Inc.",
+    "office": "estate_agent"
+  }
+},
+{
+  "type": "node",
+  "id": 12003987900,
+  "lat": 40.4105647,
+  "lon": -74.4232866,
+  "tags": {
+    "addr:city": "East Brunswick",
+    "addr:housenumber": "D2",
+    "addr:postcode": "08816",
+    "addr:state": "NJ",
+    "addr:street": "Brier Hill Court",
+    "name": "Vicky Hsu Realtors",
+    "office": "estate_agent"
+  }
+},
+{
+  "type": "node",
+  "id": 12146821185,
+  "lat": 40.5750000,
+  "lon": -74.1185596,
+  "tags": {
+    "name": "Connie Profaci Realty",
+    "office": "estate_agent"
+  }
+},
+{
+  "type": "node",
+  "id": 12162469548,
+  "lat": 40.5930535,
+  "lon": -74.1631614,
+  "tags": {
+    "name": "Global Realty Services",
+    "office": "estate_agent",
+    "phone": "+1-718-273-1588"
+  }
+},
+{
+  "type": "node",
+  "id": 12285399892,
+  "lat": 40.5402458,
+  "lon": -74.1475121,
+  "tags": {
+    "name": "Jason Mitchell Real Estate",
+    "office": "estate_agent"
+  }
+},
+{
+  "type": "node",
+  "id": 12312422802,
+  "lat": 40.5421154,
+  "lon": -74.1635312,
+  "tags": {
+    "name": "LNG Realty",
+    "office": "estate_agent"
+  }
+},
+{
+  "type": "node",
+  "id": 12312608063,
+  "lat": 40.5649000,
+  "lon": -74.1275703,
+  "tags": {
+    "name": "Ashford Homes",
+    "office": "estate_agent"
+  }
+},
+{
+  "type": "node",
+  "id": 12377110401,
+  "lat": 40.5784302,
+  "lon": -74.1689050,
+  "tags": {
+    "addr:housenumber": "2791",
+    "addr:postcode": "10314",
+    "addr:street": "Richmond Avenue",
+    "addr:unit": "Suite 205",
+    "name": "Pergament Mall Management",
+    "office": "property_management"
+  }
+},
+{
+  "type": "node",
+  "id": 12443007476,
+  "lat": 40.5736608,
+  "lon": -74.1154661,
+  "tags": {
+    "name": "Momentum Real Estate",
+    "office": "estate_agent",
+    "phone": "+1-718-382-0001"
+  }
+},
+{
+  "type": "node",
+  "id": 12456546110,
+  "lat": 40.5386176,
+  "lon": -74.2340262,
+  "tags": {
+    "name": "Shapiro Realty LLC",
+    "office": "estate_agent"
+  }
+},
+{
+  "type": "node",
+  "id": 12456546111,
+  "lat": 40.5386069,
+  "lon": -74.2339576,
+  "tags": {
+    "name": "Cee-Jay Real Estate Development Corp.",
+    "office": "estate_agent"
+  }
+},
+{
+  "type": "node",
+  "id": 12544896779,
+  "lat": 40.6120686,
+  "lon": -74.1776986,
+  "tags": {
+    "addr:housenumber": "1150",
+    "addr:postcode": "10314",
+    "addr:street": "South Avenue",
+    "addr:unit": "Suite 305",
+    "name": "Dawning Woods Real Estate",
+    "office": "estate_agent"
+  }
+},
+{
+  "type": "node",
+  "id": 12586117051,
+  "lat": 40.3997116,
+  "lon": -74.2276800,
+  "tags": {
+    "brand": "RE/MAX",
+    "brand:wikidata": "Q965845",
+    "name": "ReMax",
+    "office": "estate_agent"
+  }
+},
+{
+  "type": "node",
+  "id": 12677429784,
+  "lat": 40.5749516,
+  "lon": -74.1055956,
+  "tags": {
+    "name": "Reliance One Realty",
+    "office": "estate_agent"
+  }
+},
+{
+  "type": "node",
+  "id": 12814408116,
+  "lat": 40.6130801,
+  "lon": -74.1196042,
+  "tags": {
+    "name": "United National Realty",
+    "office": "estate_agent"
+  }
+},
+{
+  "type": "node",
+  "id": 12814408118,
+  "lat": 40.6131830,
+  "lon": -74.1195161,
+  "tags": {
+    "name": "Sunnyside Properties",
+    "office": "estate_agent"
+  }
+},
+{
+  "type": "node",
+  "id": 12842964237,
+  "lat": 40.6042227,
+  "lon": -74.1807879,
+  "tags": {
+    "addr:housenumber": "1441",
+    "addr:postcode": "10314",
+    "addr:street": "South Avenue",
+    "addr:unit": "300",
+    "level": "2",
+    "name": "Suites at the Commons",
+    "office": "property_management"
+  }
+},
+{
+  "type": "node",
+  "id": 12950507972,
+  "lat": 40.5494779,
+  "lon": -74.1506038,
+  "tags": {
+    "name": "Ben Bay Realty Co.",
+    "office": "estate_agent"
+  }
+},
+{
+  "type": "node",
+  "id": 12950507995,
+  "lat": 40.5514541,
+  "lon": -74.1488388,
+  "tags": {
+    "name": "Village Realty",
+    "office": "estate_agent"
+  }
+},
+{
+  "type": "node",
+  "id": 12950541203,
+  "lat": 40.5515168,
+  "lon": -74.1482254,
+  "tags": {
+    "brand": "Berkshire Hathaway HomeServices",
+    "brand:short": "Berkshire Hathaway",
+    "brand:wikidata": "Q5887960",
+    "name": "Berkshire Hathaway Home Services",
+    "office": "estate_agent"
+  }
+},
+{
+  "type": "node",
+  "id": 12971671555,
+  "lat": 40.6123684,
+  "lon": -74.1292836,
+  "tags": {
+    "name": "Safari Realty",
+    "office": "estate_agent"
+  }
+},
+{
+  "type": "node",
+  "id": 12971671595,
+  "lat": 40.6131156,
+  "lon": -74.1254018,
+  "tags": {
+    "name": "Salmon Real Estate",
+    "office": "estate_agent"
+  }
+},
+{
+  "type": "node",
+  "id": 12971671596,
+  "lat": 40.6131455,
+  "lon": -74.1254497,
+  "tags": {
+    "name": "Equity Valuation Associates",
+    "office": "estate_agent"
+  }
+},
+{
+  "type": "node",
+  "id": 12971671625,
+  "lat": 40.6132655,
+  "lon": -74.1224436,
+  "tags": {
+    "name": "Tim Foley Real Estate Broker",
+    "office": "estate_agent"
+  }
+},
+{
+  "type": "node",
+  "id": 12971671645,
+  "lat": 40.6132618,
+  "lon": -74.1215567,
+  "tags": {
+    "brand": "Century 21",
+    "brand:wikidata": "Q1054480",
+    "name": "Century 21 - Papp Realty",
+    "office": "estate_agent"
+  }
+},
+{
+  "type": "node",
+  "id": 12986703249,
+  "lat": 40.5765195,
+  "lon": -74.1190509,
+  "tags": {
+    "name": "Encore Real Estate",
+    "office": "estate_agent"
+  }
+},
+{
+  "type": "node",
+  "id": 12986703250,
+  "lat": 40.5765509,
+  "lon": -74.1189893,
+  "tags": {
+    "name": "Surfside Properties",
+    "office": "estate_agent"
+  }
+},
+{
+  "type": "node",
+  "id": 13050482415,
+  "lat": 40.5425878,
+  "lon": -74.1465912,
+  "tags": {
+    "name": "Prodigy Real Estate",
+    "office": "estate_agent"
+  }
+},
+{
+  "type": "node",
+  "id": 13072901965,
+  "lat": 40.6116314,
+  "lon": -74.1377428,
+  "tags": {
+    "level": "1",
+    "name": "Christie Properties",
+    "office": "estate_agent"
+  }
+},
+{
+  "type": "node",
+  "id": 13114796143,
+  "lat": 40.5764834,
+  "lon": -74.1272211,
+  "tags": {
+    "name": "Neuhaus Realty, Inc.",
+    "office": "estate_agent"
+  }
+},
+{
+  "type": "node",
+  "id": 13128789572,
+  "lat": 40.5731185,
+  "lon": -74.1183311,
+  "tags": {
+    "name": "Precious Properties Real Estate & Property Management",
+    "office": "estate_agent"
+  }
+},
+{
+  "type": "node",
+  "id": 13128789580,
+  "lat": 40.5727204,
+  "lon": -74.1188901,
+  "tags": {
+    "name": "DiTommaso Realty",
+    "office": "estate_agent"
+  }
+},
+{
+  "type": "node",
+  "id": 13145929622,
+  "lat": 40.5735354,
+  "lon": -74.1180105,
+  "tags": {
+    "name": "Homesite Realty, Inc.",
+    "office": "estate_agent"
+  }
+},
+{
+  "type": "node",
+  "id": 13145929728,
+  "lat": 40.5718034,
+  "lon": -74.1201843,
+  "tags": {
+    "name": "Life is Good Realty",
+    "office": "estate_agent"
+  }
+},
+{
+  "type": "node",
+  "id": 13539199924,
+  "lat": 40.5884057,
+  "lon": -74.2924309,
+  "tags": {
+    "addr:city": "Woodbridge Township",
+    "addr:country": "US",
+    "addr:housenumber": "3",
+    "addr:postcode": "07067",
+    "addr:state": "NJ",
+    "addr:street": "Ronald Dr",
+    "name": "Queens Gardens Apartments",
+    "office": "property_management",
+    "phone": "+18777350221",
+    "website": "https://www.goldberg-realty.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 13588387790,
+  "lat": 40.5302363,
+  "lon": -74.3493938,
+  "tags": {
+    "addr:city": "Edison",
+    "addr:housenumber": "228A",
+    "addr:postcode": "08837",
+    "addr:state": "NJ",
+    "addr:street": "Pierson Avenue",
+    "email": "SREDC@aol.com",
+    "name": "Suburban Development",
+    "office": "estate_agent",
+    "official_name": "Suburban Real Estate Development Corp",
+    "phone": "+1 732-494-3680",
+    "website": "https://suburbandevelopmentnj.com/"
+  }
+},
+{
+  "type": "way",
+  "id": 202429616,
+  "center": {
+    "lat": 40.4604748,
+    "lon": -74.4037508
+  },
+  "tags": {
+    "brand": "Coldwell Banker",
+    "brand:wikidata": "Q738853",
+    "building": "yes",
+    "name": "Coldwell Banker",
+    "office": "estate_agent",
+    "source": "Bing"
+  }
+},
+{
+  "type": "way",
+  "id": 204592456,
+  "center": {
+    "lat": 40.5546664,
+    "lon": -74.3475996
+  },
+  "tags": {
+    "addr:city": "Metuchen",
+    "addr:housenumber": "40",
+    "addr:postcode": "08840",
+    "addr:state": "NJ",
+    "addr:street": "Middlesex Avenue",
+    "brand": "Coldwell Banker",
+    "brand:wikidata": "Q738853",
+    "building": "yes",
+    "name": "Coldwell Banker",
+    "office": "estate_agent",
+    "phone": "+1 732-494-7700"
+  }
+},
+{
+  "type": "way",
+  "id": 376078669,
+  "center": {
+    "lat": 40.4371306,
+    "lon": -74.2039897
+  },
+  "tags": {
+    "building": "yes",
+    "office": "estate_agent"
+  }
+},
+{
+  "type": "way",
+  "id": 940211329,
+  "center": {
+    "lat": 40.4595891,
+    "lon": -74.3438311
+  },
+  "tags": {
+    "addr:city": "Sayreville",
+    "addr:housenumber": "380",
+    "addr:postcode": "08872",
+    "addr:state": "NJ",
+    "addr:street": "Washington Road",
+    "brand": "RE/MAX",
+    "brand:wikidata": "Q965845",
+    "building": "yes",
+    "description": "RE/MAX Dreams provides real estate services for both buyers and sellers in central New Jersey and surrounding areas. Our team of seasoned agents are experts in local real estate.",
+    "email": "dreamhomesnj@gmail.com",
+    "name": "Re/Max Dreams",
+    "office": "estate_agent",
+    "opening_hours": "Mo-Fr 09:00-17:00",
+    "phone": "+1-732-903-9145",
+    "website": "https://redreamsforce.com/"
+  }
+},
+{
+  "type": "way",
+  "id": 993362313,
+  "center": {
+    "lat": 40.4508168,
+    "lon": -74.3975605
+  },
+  "tags": {
+    "addr:city": "East Brunswick",
+    "addr:housenumber": "372",
+    "addr:postcode": "08816",
+    "addr:state": "NJ",
+    "addr:street": "State Route 18",
+    "brand": "Century 21",
+    "brand:wikidata": "Q1054480",
+    "building": "yes",
+    "check_date": "2026-02-19",
+    "name": "Century 21",
+    "office": "estate_agent",
+    "phone": "+1 732-238-1200",
+    "website": "https://www.c21geist.com/"
+  }
+},
+{
+  "type": "way",
+  "id": 1078539985,
+  "center": {
+    "lat": 40.4588852,
+    "lon": -74.2821371
+  },
+  "tags": {
+    "addr:city": "Parlin",
+    "addr:housenumber": "20",
+    "addr:postcode": "08859",
+    "addr:state": "NJ",
+    "addr:street": "Pointe of Woods Drive",
+    "building": "yes",
+    "fax": "+1-732-525-0800",
+    "name": "Camelot at La Mer",
+    "office": "estate_agent",
+    "opening_hours": "Mo-Th 09:00-18:00; Fr 09:00-17:00; Sa 10:00-17:00; Su 11:00-17:00",
+    "phone": "+1 732-525-0800",
+    "website": "https://www.camelotatlamer.com"
+  }
+},
+{
+  "type": "way",
+  "id": 1106392730,
+  "center": {
+    "lat": 40.6065294,
+    "lon": -74.2742901
+  },
+  "tags": {
+    "addr:city": "Rahway",
+    "addr:housenumber": "1474",
+    "addr:postcode": "07065",
+    "addr:state": "NJ",
+    "addr:street": "Main Street",
+    "branch": "JRS Realty",
+    "brand": "Century 21",
+    "brand:wikidata": "Q1054480",
+    "building": "yes",
+    "name": "Century 21",
+    "office": "estate_agent",
+    "opening_hours": "Mo-Fr 09:00-17:00; Sa-Su closed",
+    "phone": "+1 732-388-0909",
+    "website": "https://www.century21.com/real-estate-office/profile/jrs-realty-10016467"
+  }
+},
+{
+  "type": "way",
+  "id": 1303618716,
+  "center": {
+    "lat": 40.3961881,
+    "lon": -74.1075087
+  },
+  "tags": {
+    "brand": "Weichert, Realtors",
+    "brand:wikidata": "Q28206837",
+    "building": "yes",
+    "name": "Weichert",
+    "office": "estate_agent"
+  }
+},
+{
+  "type": "way",
+  "id": 1323035355,
+  "center": {
+    "lat": 40.4227808,
+    "lon": -74.1458588
+  },
+  "tags": {
+    "building": "yes",
+    "office": "property_management"
+  }
+},
+{
+  "type": "way",
+  "id": 1363694738,
+  "center": {
+    "lat": 40.5949940,
+    "lon": -74.2508776
+  },
+  "tags": {
+    "addr:city": "Carteret",
+    "addr:housenumber": "1501",
+    "addr:postcode": "07008",
+    "addr:state": "NJ",
+    "addr:street": "Roosevelt Avenue",
+    "building": "yes",
+    "name": "Carteret Mobile Home Park",
+    "office": "property_management",
+    "source": "microsoft/BuildingFootprints"
+  }
+}
+
+  ]
+}

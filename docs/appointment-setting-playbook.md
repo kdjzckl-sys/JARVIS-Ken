@@ -84,6 +84,43 @@ It is also the reason the compliance surface stays clean. A person helping with 
 > "I just spoke with my trainer, he's busy later today. Could we do 7:30 wednesday instead"
 > "No worries, we can move to Thursday 2-3:30pm or Friday 2-4pm which works best"
 
+### 3.2a Two slots is a promise, and the calendar is finite
+
+His own method rotates — when a slot dies he offers two *different* ones. A tool that
+re-offers the same two forever does not reproduce the method, it breaks it: on
+2026-09-12 every one of 33 drafts named "Monday 2pm or Tuesday 3pm" against 6 slots in
+`areas/primerica/availability.json`. Three yeses and two people get bumped, and the
+bump lands on the one stage that counts. `bin/sop/setter_queue.py` now rotates offers
+through the whole slot list and prints its own capacity, but the arithmetic is still
+the operator's: **never name a time to more people than the calendar can hold.** A
+no-show you caused costs more than a thread you left alone one more day.
+
+**2026-09-12: the six reconstructed slots were discarded on Kenneth's instruction — the
+lane is starting fresh.** `availability.json` now ships empty, and empty is a valid
+state that means *no draft may name a time*. The tool no longer regenerates a default,
+because a default that regenerates a time is the tool committing him to an appointment
+he never agreed to. Times come from `--slots "Mon 2pm,Tue 7:30pm,…"` for one run, or
+from the file for a standing week. With neither set, the queue says so loudly and every
+time-naming draft renders visibly incomplete rather than plausibly wrong.
+
+### 3.2b What his voice does NOT contain
+
+Searched across every message he sent in the export: **there is no gap-acknowledging
+phrasing for a long silence.** §3.2's "no worries if that week got away from you" is him
+excusing *the other person's* delay, not his own. His only "I'm following up" lines are
+two-day nudges on an unrelated M&A thread, in a stiffer register than anything here.
+
+So for the threads now 15-33 days cold, the honest tooling choice was to flag the gap and
+leave the sentence to him. `setter_queue.py` prints the day count and says plainly that
+there is nothing in his history to draw on. An invented apology would be the one thing the
+playbook exists to prevent: copy that sounds like him to a machine and not to him.
+
+Two related refusals, same principle. The phone number is a parameter (`--my-number`) and
+never a guess — the export holds several different numbers he has used. And the handoff
+states are split: `gave_phone` hands back a number, `gave_email` acknowledges the address.
+They were one state until 2026-09-12, and an email-giver was answered with "here is my
+number, I'll text you" — a reply to a message he never sent.
+
 ### 3.3 The email ask is the booking mechanism
 
 He does not send scheduling links — 1 link in 41 threads. He collects an email and sends the invite himself. **This is why "no link in the thread" is not evidence of a failed booking**, and it is why LinkedIn transcripts cannot measure the bottom of this funnel at all.
@@ -135,6 +172,6 @@ Kenneth is supplying recordings of how this is done properly. This file is v0 so
 
 ## Related
 
-`docs/primerica-sop.md` · `areas/primerica/templates/first-touch-linkedin.md` · `bin/sop/capture_replies.py` · `bin/sop/log_conversation.py`
+`docs/primerica-sop.md` · `areas/primerica/templates/first-touch-linkedin.md` · `bin/sop/capture_replies.py` · `bin/sop/setter_queue.py` · `bin/sop/log_conversation.py`
 
 _Every figure here is reproducible from the LinkedIn export and `areas/primerica/replies.jsonl`. Nothing is estimated._

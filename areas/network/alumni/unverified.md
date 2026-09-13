@@ -7,6 +7,140 @@ source — they never enter `pipeline.md` and are never drafted to.
 **Gate:** full name + current firm + current title/seat + Seton Hall tie (degree +
 approx. class year) + public source URL. All five, or it stays here.
 
+## 2026-09-12 — THREE ROWS ADDED, ONE NAME-MATCH TRAP CAUGHT AND KILLED, AND THE EDGAR VEIN IS CLOSED
+
+**Nothing was promoted out of this file this run.** The two net-new verified names of 2026-09-12
+(**Nicoletti '67**, **Della Volpe ~'64 derived**) went straight into `pipeline.md` — they never sat here.
+
+### THE TRAP: "Michael Salzillo '02" IS NOT Matthew Salzillo. Do not merge them, ever.
+
+`Matthew Salzillo (SLC)` has sat on this page blocked on one field — **the class year**. This run swept all
+43 archived issues of *Seton Hall Magazine* for his surname and got exactly one hit:
+
+> *"**Michael Salzillo '02**, of Summit, N.J., was promoted to assistant vice president at **Coyne Public
+> Relations**."* — Seton Hall Magazine, Fall 2010, class notes.
+> https://blogs.shu.edu/magazine/files/2010/11/fall2010magazineAllPagesRev.pdf
+
+**Different first name, different industry, different firm.** Matthew Salzillo is Managing Director and
+Portfolio Manager at **SLC Management**, fixed income, joined 2004 (ETF Series Solutions 485BPOS,
+2026-02-27). A run under pressure to close a blocked field could have taken *"Salzillo '02, Summit NJ"* as
+close enough. **It is not close enough and this entry exists so no future run reaches for it.** His row
+stays blocked on the class year. The file refused the common-surname merge on Aidan Charles Kelly at JPM on
+2026-09-10 for the same reason; this is the second recorded instance.
+
+**And do not derive a year for him from the 2004 join date, either.** The derivation *"joined SLC in 2004,
+no prior employer printed, therefore undergraduate completion ≈ 2004"* is available and it is too thin: his
+bio also carries an **M.B.A. in Finance from Rutgers** with no date, which puts an unknown number of years
+between the degree and the desk. A derived year needs a closed arithmetic chain (Muscara's birth year,
+Nicoletti's printed age). This one is open at both ends.
+
+### New rows
+
+| Name | What is known | **BLOCKED FIELD — named explicitly** | Source |
+|---|---|---|---|
+| **James L. Herbst '85** — **the year is PRINTED; it is the SEAT that blocks him, which is the inverse of almost every row on this page** | **Last confirmed seat: Managing Director and Senior Portfolio Manager, PGIM Fixed Income**, on the U.S. Investment Grade Corporate team — service date on the fund **November 2016**. PGIM's own bio: *"Mr. Herbst developed a comprehensive ranking system for each corporate sector and security in the Firm's universe of investable securities, still used to manage risk today. Mr. Herbst joined the Firm in 1985. He received a **BS in Accounting from Seton Hall University** and an MBA in Finance from New York University."* **A 1985 Seton Hall degree and a 1985 Prudential start close exactly** — he appears to have gone straight from South Orange to Newark and stayed for 34 years. **Tie is strong and doubly sourced** | **CURRENT SEAT.** The same PGIM filing carries the disqualifying sentence in its own management table: *"Note: **Mr. Herbst has announced his intention to retire** on or about December 31, 20[19]."* **Where he is now is unknown**, and "retired" is not a seat this file can assert without a source saying so. **Do not draft. Do not guess that he is still at PGIM.** The cheapest close is a PGIM alumni note, a CFA Society NY listing, or any post-2020 document that places him anywhere at all — per the 2026-09-11 rule, *when a row blocks on "where is he now," search the person* | https://www.sec.gov/Archives/edgar/data/1099692/000168386319002265/f1826d1.htm · https://blogs.shu.edu/magazine/files/2011/02/winter2001.pdf |
+| **Ramez Nashed** | **Portfolio Manager, Invesco Convertible Securities Fund**; joined Invesco 2010. *"Mr. Nashed earned a BA in finance from New Jersey City University and an **MBA from Seton Hall University**."* **The Seton Hall tie is the M.B.A., not the undergraduate degree** — say so in any future row; a draft that implies he is a Stillman undergraduate would be wrong. A convertibles PM is a genuinely under-asked seat and a good fit for the fund if he can ever be verified | **TWO fields: class year AND current seat.** No SHU publication carries his name — the 43-issue magazine sweep returned nothing. And **the only source is dated 2018-03-09**, which is eight years stale; Invesco's convertibles team has not been re-checked and this file does not assert a seat off an eight-year-old filing (the Galan freshness rule) | https://www.sec.gov/Archives/edgar/data/202032/000119312518076393/d518241dncsr.htm |
+| **Dan Connell** | **Managing Director, Co-Head of Real Assets and Sustainability, CF Private Equity** (the private-capital arm of **Commonfund**, Wilton CT). Firm-side team page: due diligence, investment selection, portfolio construction, monitoring and fundraising across co-investments, secondaries, direct operating platforms and primaries. Prior: **principal investor on energy infrastructure at GE Capital's Energy Financial Services** (project-finance debt and international equity); commercial development at Atlantic Power; **Intelligence Officer, U.S. Navy**. Tier 4 seat (PE), and Commonfund is an **endowment OCIO** — which makes him unusually well-matched to a fund whose capital *is* an endowment sleeve | **TWO fields: class year AND degree subject.** The page prints only *"He has a **B.A. from Seton Hall University**"* — no discipline, no year — alongside an M.P.A. from Harvard Kennedy and an M.B.A. from MIT Sloan. **Do not assert a degree subject** (Richards handling). Note that this file already carries `Commonfund` rows; check them for a collision before promoting | https://www.commonfund.org/commonfund-teams/private-capital-team |
+
+### Corrections to rows already on this page
+
+- **Shaun Nicholson** — Columbia Funds Variable Series Trust II, **485BPOS filed 2026-04-27**, prints
+  *"Mr. Nicholson began his investment career in **2002**."* Against the Fall 2005 magazine hit
+  *"Shaun Nicholson '00"*, that is **consistent, not contradictory**. **His row is NOT promoted** — a
+  career-start date is not a graduation date, and the 2026-08-19 ruling stands. Logged so the next run
+  inherits the evidence. Separately, **his firm is now printed as "Segall Bryant & Hamill, LLC, d/b/a
+  CI SBH Asset Management"** in both April 2026 filings; the row's firm name is stale.
+- **Peter J. Lencki** — re-confirmed a tenth time off the **NorthQuest Capital Fund 485BPOS of 2026-04-16**
+  (President, Treasurer, CEO and Portfolio Manager; PM for twenty-three years; B.A. Political Science,
+  Seton Hall). **Still blocked on the class year, still nothing new.** The 43-issue magazine sweep returned
+  zero hits on his surname. **Stop re-confirming this seat** — it is not the blocked field, and every run
+  that re-verifies it is spending a query on a question already answered.
+- **Matthew Salzillo** — see the trap section above. Blocked field unchanged; a wrong close was available
+  and was refused.
+
+### Surface notes for this page
+
+- **The 43-issue *Seton Hall Magazine* PDF archive is the best class-year instrument this file has**, and it
+  is cheap: Wayback CDX over `blogs.shu.edu/magazine/files/*` returns the whole set, `pdftotext` reads them,
+  and a surname sweep across all 43 costs one pass. It closed **Donelan '88** (2026-09-11-era row),
+  **Nicoletti '67** and **Herbst '85** this run, and it correctly returned **nothing** for Salzillo,
+  Nashed, John Gonnella, Disbrow, Familetti and Lencki — which is itself useful, because a clean miss means
+  the year is not in the magazines and the next run should search a different document family.
+- **Two of the 43 issues would not download** (Spring 2020, Fall 2023) — both 404 at the live URL and the
+  Internet Archive was 503 for the back half of the run. **Retry those two when Wayback is back**; Fall 2023
+  is the most recent issue in the set and therefore the most likely to carry a recent-graduate class note.
+
+
+**2026-09-11 — ONE ROW PROMOTED OUT, ONE ROW ADDED, AND THE ADV VEIN IS NOW MINED OUT.**
+
+**PROMOTED → `pipeline.md`: Ronald Matthew Mushock, CFA '90.** His row blocked on one field — *the current seat* — and
+said he was *"one firm-side sentence from promotion if he ever resurfaces."* **He resurfaced.** Florida Gulf Coast
+University's Lutgert College of Business names him **Finance Adjunct Professor and faculty lead of the Eagle Fund**,
+FGCU's student-managed investment fund, and FGCU's own news page prints him as *"a CFA charter holder and former
+portfolio manager and partner with Systematic Financial Management (SFM)"* who **donated $100,000 to the Eagle Fund**.
+**The negative evidence and the positive evidence now agree rather than conflict:** Systematic's live team page dropped
+him because he left to teach. **The 1990 was NOT re-derived** — it was banked on his old row and that instruction was
+followed. He is drafted as **BH** (30-minute Zoom, fund-to-fund, not a judge ask). *Instructive:* the blocked field on
+that row was closed by a plain web search on his name, not by another ADV probe. **When a row blocks on "where is he
+now," search the person; when it blocks on "what year," search the document.**
+
+**The wirehouse ADV vein is closed — all three repositories.** The standing instruction above (*"Unprobed and worth one
+pass next run: the UBS, Wells Fargo Advisors and Merrill ADV directories"*) is now **withdrawn for UBS and Wells**
+(closed in the state log) and the **JPMorgan `part-b` directory is CLOSED by enumeration** — 60 further manager-name
+variants probed 2026-09-11, only four return 200 (BlackRock, Cambiar, Loomis, Nuveen), and the single Seton Hall hit is
+**Alessio Muscara, already in `pipeline.md`.** The state log's judgement that JPM was "the richest of the three" is
+**wrong and is corrected in `pipeline.md`.** Do not re-probe Citi, Morgan Stanley or JPMorgan.
+
+| Name | What's known | Missing field(s) | Source |
+|---|---|---|---|
+| **John Rohe** — **A HALL STREET FUND PREDECESSOR IN KENNETH'S EXACT SEAT, AND HE STILL DOES NOT GET A DRAFT** | **Jefferies** (New York). He held **Kenneth's own title**: *Senior Equity Research Analyst* of the **Hall Street Fund**, where he **led the team covering the financial sector** — trends, risks and stock performance — and **mentored junior analysts** on technical and presentation work; he was also the fund's **Senior Fundraising Chair**. Seton Hall degree stated as a **B.S., double major in Finance & Economics with a minor in Wealth Management, magna cum laude**. He also visited **BlackRock in Princeton through the Seton Hall Pathfinder Program** — i.e. he is a documented participant in the very shadowing channel this file just identified as the desk-trek door. **SEAT HONESTY: his Jefferies seat is published as CLO Operations Analyst — that is a securitised-products OPERATIONS seat, not a markets seat. He is tier 4 on seat and tier 0 on warmth**, the Hart shape exactly | **THE CLASS YEAR. Nothing else is missing, and that is the whole reason he is on this page.** Sarah Hart was drafted because Seton Hall itself printed *"class of 2026"*; **nobody has printed Rohe's year anywhere public.** **Also a source-quality problem that must not be papered over:** every fact above traces to a **LinkedIn profile and a ZoomInfo aggregator page**, not to a firm-side bio, an SHU publication or a regulator record. **FINRA holds no record for him** (a CLO operations analyst needs no registration, so absence proves nothing either way). **Two independent gate failures — year AND source class — so he is doubly blocked.** **The cheapest door is Seton Hall's own commencement or Stillman coverage for whichever year he graduated, which a single `celebrating-the-class-of-20XX` page would settle** | https://www.linkedin.com/in/john-rohe547/ · https://www.zoominfo.com/p/John-Rohe/9023274878 |
+
+**Deliberately NOT added anywhere, and the next run should not add them either.** The phrase search that produced Rohe
+also returns **Sara Kathuria, Ayush Patel, Andrew Newhart, Ronald Babiak and Christopher Provel** — all of whom are
+**current Seton Hall undergraduates presently in the Hall Street Fund**, not alumni. **They are Kenneth's classmates.**
+They are not pipeline, they are not leads, and putting a peer in an alumni CRM as if he were a prospect is exactly the
+kind of padding this file's gate exists to stop. If any of them is ever relevant it is to `extro` as a personal
+relationship, never to `pirate` as an institutional ask.
+
+
+**2026-09-10 (SECOND PASS) — THREE ROWS ADDED, AND ALL THREE FAIL ON A DIFFERENT FIELD. READ THE FRESHNESS WARNING FIRST.**
+Two of the three came out of the wirehouse ADV repositories and **both are stale documents in a directory that gives no
+clue they are stale.** The JPMorgan `part-b` directory hosts `BlackRock_ADV.pdf` dated **January 2026** next to
+`Neuberger_Berman_ADV.pdf` dated **1 January 2016**, and Citi hosts `SystematicADV.pdf` **as of 03/31/2009** — none of
+which is visible from the filename or the HTTP response. **Read the cover date of every ADV before you get excited about a
+Seton Hall hit inside it.** That is now the standing rule for all three repositories, not just Citi.
+
+**Glory is the row to work, and it is the cheapest one on this page to close.** She is named as a Seton Hall alumna
+**by Seton Hall, in Seton Hall's own graduate-profile feature**, quoted from a student she personally helped — and she
+has a thirty-year institutional sell-side career across five wirehouses. The blocker is a degree and a year, nothing
+else, and the person who can close it is a 2026 graduate already in this CRM.
+
+| Name | What's known | Missing field(s) | Source |
+|---|---|---|---|
+| **Cheryl Lynn Glory** — **WORK THIS ROW FIRST** | **Morgan Stanley & Co. LLC, New York NY** — FINRA CRD **2274444**, `bc_scope` **Active**, current registration begun **1/28/2021**. Note the entity: MS & Co. LLC is the institutional broker-dealer. **A thirty-year institutional sell-side career across five wirehouses, straight off the regulator's record:** PaineWebber Incorporated 5/14/1996 – 9/5/1997 (first registration) · Bear, Stearns & Co. Inc. 2/19/2008 – 7/15/2008 · Banc of America Securities LLC 6/17/2010 – 11/1/2010 · **Merrill Lynch, Pierce, Fenner & Smith 11/1/2010 – 10/22/2015** · **Citigroup Global Markets Inc. 12/2/2015 – 1/25/2021** · **Morgan Stanley & Co. LLC 1/28/2021 – present.** **She is exactly one of one:** BrokerCheck returns a single Cheryl Glory in its entire index, at Morgan Stanley, in New York — the merge is firm-matched and unique-name, the Kihuguru standard, not the Starosciak shape. **And she is a documented, unprompted volunteer to Stillman students** — the warmth signal is a student's own words | **The DEGREE and the CLASS YEAR. Nothing else.** Seton Hall's tie assertion is editorial and bracketed: Michael Carswell '26, in Seton Hall's own feature, says *"It was originally two [Seton Hall] alumni, Hank D'Alessandro and Cheryl Glory, who first introduced me to Morgan Stanley"* and *"They always take time out of their day to introduce me to their colleagues."* **The University asserts she is an alumna; it prints no degree, no school within the University and no year.** Her **current title is also unpublished — do not assert one** (Nzei handling). First registration 5/14/1996 implies a mid-1990s graduation and **that is a bound, not a year — do not write it down as one.** **THE CHEAPEST DOOR IS NOT A DOCUMENT: Carswell '26 works at her firm, is in `pipeline.md`, and named her himself.** One sentence from him closes this row. Advancement (Draft AA) is the second door | https://www.shu.edu/news/celebrating-the-seton-hall-university-class-of-2026.html · https://api.brokercheck.finra.org/search/individual?query=Cheryl%20Glory&wt=json |
+| ~~**Ronald Matthew Mushock, CFA — B.S. 1990**~~ | **PROMOTED TO `pipeline.md` 2026-09-11 — current seat confirmed as Finance Adjunct Professor and Eagle Fund faculty lead, Florida Gulf Coast University. Row retained as a stub so the promotion is traceable; the detail now lives in `pipeline.md`.** | — (gate passed) | https://www.fgcu.edu/cob/programs/fin-econ/eaglefund/ |
+| **Theodore Vogel** | **Senior Vice President, Neuberger Berman** — named as the supervised person on **both** the *Taxable Fixed Income Wrap Strategies* (Core Bond, Intermediate Maturity, Limited Maturity) and the *Tax-Exempt Fixed Income Wrap Strategies* (Tax-Exempt Core, Extended Core, Intermediate, Limited and Long Maturity) books. Supervised by **Brad Tank, CIO of Fixed Income**. Year of birth **1958**. Education printed as *"Seton Hall University (South Orange, NJ), MA"* and *"Boston University (Boston, MA), BS, BA"* — **the Seton Hall degree is the graduate one; there is no Seton Hall undergraduate tie** | **THE CLASS YEAR *AND* THE CURRENT SEAT — this row fails the gate twice.** The document is Neuberger Berman LLC's **Client Brochure dated 1 January 2016**, hosted by JPMorgan and served with no date warning: **ten years old.** FINRA holds exactly two candidates and the only Theodore Vogel (**CRD 1328614**) is **`bc_scope` InActive with no current employment.** Born 1958 he would be ~68. **Treat the Neuberger seat as unconfirmed, not as current.** The only remaining door is Neuberger Berman's own live team page — not attempted this run and worth one cheap check, not a run | https://www.jpmorgan.com/content/dam/jpm/securities/documents/adv/part-b/Neuberger_Berman_ADV.pdf · https://api.brokercheck.finra.org/search/individual?query=Theodore%20Vogel&wt=json |
+
+**2026-09-10 — RECRUITING LANE (`lane: recruiting-2027`). THREE ROWS ADDED, ONE OF THEM THE HIGHEST-VALUE BLOCKED NAME IN THIS FILE FOR KENNETH PERSONALLY.**
+This run cross-referenced Seton Hall alumni against seventeen bulge-bracket and large-bank S&T surfaces for **Kenneth's own
+Summer-2027 recruiting**, not for a Hall Street Fund ask. **Nardulli is the row to work**: a retired J.P. Morgan Chase Managing
+Director who is *currently an adjunct professor at Seton Hall* and has opted in as a Stillman business mentor. Everything about
+him is reachable except the one thing the gate needs. **Blackburn is now CLOSED rather than open** — the regulator says her seat
+is dead, which is the answer the row had been waiting five runs for.
+
+| Name | What's known | Missing field(s) | Source |
+|---|---|---|---|
+| **Ambrose Nardulli** | **"Managing Director, JP Morgan Chase (Retired)/Adjunct Professor, Seton Hall University"** — printed exactly that way on Seton Hall's **live Stillman School Business Mentorship Program roster**, read 2026-09-10, where he is a **documented, opted-in, unpaid volunteer mentor to Stillman students**. Mantra printed on the roster: *"Hard work is the ultimate equalizer."* **On value to the recruiting lane this is the best name the run produced and it is not close** — a retired JPM MD who teaches on Kenneth's own campus, has volunteered to mentor Stillman students, and sits inside the exact firm on Kenneth's compass. The ask is office hours, not an email | **The Seton Hall tie itself — degree AND class year.** The roster prints his employer and his adjunct appointment and **never says he is an alumnus**; an adjunct appointment is *employment*, not a degree (the Chandra/Haverland rule). **Also unresolvable from the regulator side: FINRA BrokerCheck returns ZERO records for Nardulli**, which is consistent with a career on the bank side rather than the broker-dealer, so the Saltaformaggio door is shut. No `shu.edu/profiles/` page exists for him. **The current JPM seat is also retired, so he is a coach and a referrer, not a desk** | https://advancement.shu.edu/get-involved/business-mentorship-program.html |
+| **Daniel Ribeiro** | **Vice President, Treasury Relationship Manager, MUFG Bank, Ltd.** On the same live Stillman Business Mentorship roster, i.e. an opted-in volunteer mentor. Corporate/transaction banking treasury coverage | **SHU degree and class year** (the roster prints neither), and **seat fit twice over**: MUFG is **not** one of the seventeen banks this run was scoped to, and a treasury relationship manager is not a markets seat. Logged so the mentorship roster is closed rather than re-read | https://advancement.shu.edu/get-involved/business-mentorship-program.html |
+| **Carol Doyle** — **LIKELY NOT AN ALUMNA. Logged to stop the re-derivation.** | **Private Wealth Associate, Merrill Lynch**, and **Co-Chair of the FWA/SHU Mentoring Program** — the Financial Women's Association partnership that mentors Stillman students. Merrill is Bank of America's wealth arm, so she is on-list by parent | **Whether she is an alumna at all** — the Seton Hall article names her only by her FWA role and her firm and **never attaches a Seton Hall degree**; this is the Stamboulian shape (co-presenting with alumnae is not being one). Plus degree, class year, and **seat fit** — private wealth is the Barakat band | https://www.shu.edu/business/news/financial-women-s-association-mentoring-program.html |
+
+**UPGRADE to the Desyre Blackburn '17 row already on this page — the current-seat check was finally run, and it came back negative.**
+**FINRA BrokerCheck CRD 7150105, `Desyre Chinyere Blackburn`, `bc_scope` **InActive**, no current employment.** Her published seat —
+*"Fund Sales Analyst, JP Morgan"*, Seton Hall, 14 Oct 2020 — is therefore **dead as a registered seat**, and the row fails freshness
+on regulator evidence rather than on absence of evidence. **Do not re-run the JPM confirmation.** She is one firm-side source away
+from being promotable if she ever resurfaces, and she is not a 2027-recruiting name today.
+Source: https://api.brokercheck.finra.org/search/individual/7150105?wt=json
+
 **2026-09-03 — EIGHT ROWS ADDED, and four promotion attempts that failed with evidence. Read this before working any of them.**
 Six of the eight sit on **one desk — PGIM Fixed Income, Prudential Tower, Newark** — found by enumerating PGIM's 1,076
 biography pages off its sitemap (the sweep was still completing when this was written; the enumerator is deterministic

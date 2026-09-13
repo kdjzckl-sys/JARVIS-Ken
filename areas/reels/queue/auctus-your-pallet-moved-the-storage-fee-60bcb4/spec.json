@@ -1,0 +1,21 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "Your pallet moved. The storage fee didn't.",
+  "stat": {
+    "value": "Moved ≠ Billed",
+    "label": "Inbound/outbound pallet scan matched to the client's storage invoice, per move",
+    "imagePrompt": "dark cinematic refrigerated warehouse aisle, cold blue light, stacked pallets in shadow, no faces, minimal"
+  },
+  "outro": "Comment the last pallet move that closed without a matching invoice. I'll send the scan-to-invoice trigger, the match rule, and the agent that runs it. (//palletgap)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought they had a shrinkage problem. They had a scan-to-invoice seam.\nThe pallet scan fires the moment the forklift clears the dock. Billing runs back at the office, in a weekly batch — not when the pallet moves.\n→ @auctussystemsandops (//palletgap)",
+  "hashtags": [
+    "#coldstorage",
+    "#warehousing",
+    "#opsautomation",
+    "#agenticAI",
+    "#logistics"
+  ]
+}

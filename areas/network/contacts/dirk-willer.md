@@ -14,6 +14,16 @@ last_touch: ""
 next_touch: ""
 priority: medium
 pirate_overlap: false
+email: ""
+email_pattern: dirk.willer@citi.com
+email_pattern_basis: "Andrew.wells@citi.com and wanting.xu@citi.com appear in Citi's own page contact-routing config; a rival SOEID format (ch35457@citi.com) also appears, so the format is not settled"
+linkedin: ""
+phone: ""
+inbox: ""
+channel: unspecified
+channel_source: ""
+channel_verified: pattern
+channel_checked: 2026-09-10
 blocked_by: kenneth-confirmation
 source_urls:
   - https://www.citigroup.com/global/insights/markets-edition-how-to-navigate-2026

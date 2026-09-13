@@ -14,6 +14,16 @@ last_touch: ""
 next_touch: 2026-10-19
 priority: medium
 pirate_overlap: false
+email: ""
+email_pattern: ""
+email_pattern_basis: ""
+linkedin: "https://www.linkedin.com/in/matthew-sosland-cfa-42277a10/"
+phone: ""
+inbox: info@ctmasset.com
+channel: linkedin
+channel_source: "https://www.linkedin.com/in/matthew-sosland-cfa-42277a10/"
+channel_verified: verified
+channel_checked: 2026-09-10
 source_urls:
   - https://www.ctmasset.com/
   - https://www.businesswire.com/news/home/20240909620386/en/Chatham-Asset-Management-Launches-CLO-Management-Business

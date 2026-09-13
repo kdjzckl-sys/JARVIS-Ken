@@ -136,10 +136,22 @@ async function main() {
       console.error("FAIL  SHEETS_WEBAPP_URL is not set. See bin/sheets/README.md.");
       process.exit(2);
     }
-    const res = await fetch(cfg.url, { redirect: "follow" });
+    // Send the token: without it the endpoint deliberately refuses to name the
+    // spreadsheet or its tabs, so an unauthenticated check cannot tell you
+    // whether the script is bound to the RIGHT sheet.
+    const url = cfg.token
+      ? `${cfg.url}${cfg.url.includes("?") ? "&" : "?"}token=${encodeURIComponent(cfg.token)}`
+      : cfg.url;
+    const res = await fetch(url, { redirect: "follow" });
     const text = await res.text();
     console.log(`HTTP ${res.status}`);
     console.log(text.slice(0, 600));
+    if (cfg.token && !text.includes('"spreadsheet"')) {
+      console.error(
+        "\nFAIL  reached the endpoint but the token was rejected — SHEETS_SYNC_TOKEN does not match the SYNC_TOKEN script property.",
+      );
+      process.exit(2);
+    }
     process.exit(res.ok && text.includes('"ok":true') ? 0 : 2);
   }
 

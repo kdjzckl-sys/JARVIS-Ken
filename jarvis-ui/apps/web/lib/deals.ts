@@ -3,6 +3,7 @@ import path from "path";
 import { getVaultPath } from "./vault";
 import { etToday, shiftDay } from "./day.mjs";
 import { tallyCalls, emptyTally } from "./callTally.mjs";
+import { isStageRow, shouldApplyLoggedStage } from "./stageReconcile.mjs";
 import { segmentOf } from "./segment";
 import { readIntentScores, withIntent } from "./intentScores";
 import {
@@ -412,9 +413,13 @@ export async function readDealsWithActivity(key: PipelineKey): Promise<DealsFile
  * log still records that the lead was contacted / advanced. This replays the
  * LATEST logged stage per company and advances any deal sitting behind it.
  *
- * Forward-only and recovery-only: it never regresses a deal the board pushed
- * past the log, never moves a deal the log doesn't mention, and only matches
- * `stage-change` rows. So the worst it can do is recover progress that was lost.
+ * Recovery-only on the LADDER: it never regresses a deal the board pushed past
+ * the log and never moves a deal the log doesn't mention. The two TERMINAL
+ * stages are the exception, and deliberately so — see `stageReconcile.mjs`. A
+ * logged `won`/`lost` is an outcome, not a rung, so the latest one wins in
+ * either direction; otherwise `lost` (last in the stage array) reads as forward
+ * progress and becomes a state no correction can ever undo. `correction` rows
+ * replay alongside `stage-change` rows for the same reason.
  * Idempotent + mtime-cached on the log; writes only when a stage actually moved
  * (so a 24/7 board poll never churns the file once everything is in sync).
  */
@@ -446,7 +451,7 @@ export async function reconcileStagesFromLog(
   for (let i = 1; i < lines.length; i++) {
     if (!lines[i].trim()) continue;
     const cells = parseCsvLine(lines[i]);
-    if ((cells[2] || "").trim().toLowerCase() !== "stage-change") continue;
+    if (!isStageRow(cells[2])) continue;
     const company = companyKey(cells[1] || "");
     const toStage = (cells[4] || "").trim().toLowerCase();
     const date = (cells[0] || "").trim();
@@ -460,7 +465,7 @@ export async function reconcileStagesFromLog(
   for (const d of file.deals) {
     const logged = latest.get(companyKey(d.title));
     if (!logged) continue;
-    if (stageIndex(key, logged.stage) > stageIndex(key, d.stage)) {
+    if (shouldApplyLoggedStage(d.stage, logged.stage, (st) => stageIndex(key, st))) {
       d.stage = logged.stage;
       if (logged.date > d.updated) d.updated = logged.date;
       moved++;

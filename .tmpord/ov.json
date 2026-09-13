@@ -1,0 +1,121 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.11 87bfad18",
+  "osm3s": {
+    "timestamp_osm_base": "2026-09-09T13:38:02Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "node",
+  "id": 2705165968,
+  "lat": 40.8506525,
+  "lon": -73.9650044,
+  "tags": {
+    "addr:city": "Fort Lee",
+    "addr:postcode": "07024",
+    "addr:state": "NJ",
+    "landuse": "commercial",
+    "name": "Elite Realty",
+    "office": "estate_agent"
+  }
+},
+{
+  "type": "node",
+  "id": 10245913176,
+  "lat": 40.8618175,
+  "lon": -73.9876728,
+  "tags": {
+    "addr:city": "Leonia",
+    "addr:country": "US",
+    "addr:housenumber": "327",
+    "addr:postcode": "07605",
+    "addr:state": "NJ",
+    "addr:street": "Broad Avenue",
+    "name": "Cavalier Realty Group",
+    "office": "estate_agent",
+    "source": "survey"
+  }
+},
+{
+  "type": "node",
+  "id": 12597144543,
+  "lat": 40.8522634,
+  "lon": -73.9728439,
+  "tags": {
+    "office": "estate_agent"
+  }
+},
+{
+  "type": "node",
+  "id": 12920015592,
+  "lat": 40.8959329,
+  "lon": -74.0844731,
+  "tags": {
+    "addr:city": "Saddle Brook",
+    "addr:housenumber": "131",
+    "addr:postcode": "07663",
+    "addr:state": "NJ",
+    "addr:street": "Market Street",
+    "name": "Strzepek Group | LPT Realty",
+    "office": "estate_agent",
+    "opening_hours": "Mo-Fr 09:00-18:00; Sa 10:00-14:00",
+    "phone": "+1-201-906-4343",
+    "website": "https://www.myjerseyhome.com/"
+  }
+},
+{
+  "type": "way",
+  "id": 543911043,
+  "center": {
+    "lat": 40.8625469,
+    "lon": -74.0773024
+  },
+  "tags": {
+    "building": "yes",
+    "office": "estate_agent"
+  }
+},
+{
+  "type": "way",
+  "id": 543911066,
+  "center": {
+    "lat": 40.8661777,
+    "lon": -74.0743266
+  },
+  "tags": {
+    "brand": "RE/MAX",
+    "brand:wikidata": "Q965845",
+    "building": "yes",
+    "name": "RE/MAX",
+    "office": "estate_agent"
+  }
+},
+{
+  "type": "way",
+  "id": 557678990,
+  "center": {
+    "lat": 40.8657003,
+    "lon": -74.0741101
+  },
+  "tags": {
+    "building": "commercial",
+    "office": "estate_agent"
+  }
+},
+{
+  "type": "way",
+  "id": 561142916,
+  "center": {
+    "lat": 40.8702417,
+    "lon": -74.0694716
+  },
+  "tags": {
+    "building": "yes",
+    "office": "estate_agent"
+  }
+}
+
+  ]
+}

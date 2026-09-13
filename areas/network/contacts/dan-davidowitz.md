@@ -14,6 +14,16 @@ last_touch: ""
 next_touch: ""
 priority: medium
 pirate_overlap: false
+email: ""
+email_pattern: ""
+email_pattern_basis: ""
+linkedin: ""
+phone: ""
+inbox: ""
+channel: form
+channel_source: "https://www.polencapital.com/people/dan-davidowitz-cfa"
+channel_verified: routed
+channel_checked: 2026-09-10
 blocked_by: rose-liao.md
 source_urls:
   - https://www.business.rutgers.edu/whitcomb-center/student-managed-fund

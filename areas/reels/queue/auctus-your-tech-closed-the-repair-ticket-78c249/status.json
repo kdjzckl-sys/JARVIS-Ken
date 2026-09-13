@@ -1,0 +1,22 @@
+{
+  "id": "auctus-your-tech-closed-the-repair-ticket-78c249",
+  "slug": "your-tech-closed-the-repair-ticket",
+  "title": "Your tech closed the repair ticket. Billing didn't.",
+  "brand": "auctus",
+  "template": "stat",
+  "platforms": [
+    "linkedin",
+    "instagram"
+  ],
+  "status": "rendered",
+  "caption": "They thought they had a billing-backlog problem. They had a ticket-close-to-invoice seam.\nThe tech closes the work order the moment the equipment's fixed. The invoice — the thing that actually gets paid — waits for someone to reconcile the queue back at the shop, not the moment the ticket closes.\n→ @auctussystemsandops (//biomedgap)",
+  "hashtags": [
+    "#biomedical",
+    "#medicalequipment",
+    "#hospitalops",
+    "#opsautomation",
+    "#agenticAI"
+  ],
+  "createdAt": "2026-09-11T14:40:46.793Z",
+  "updatedAt": "2026-09-11T14:40:46.793Z"
+}

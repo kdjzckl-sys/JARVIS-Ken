@@ -6,7 +6,7 @@ status: open
 term: Summer 2028 — his penultimate summer
 class_years: "Verbatim from \"What You Must Have\": \"Currently pursuing or have completed a Bachelor's degree\" · \"Client service intern positions are entry-level and job seekers are traditionally either in their 3rd year of a 4 year degree program or in the 4th year of a 5 year program. Client service interns typically join us during the winter/spring or summer prior to their intended graduation year.\" NO MAJOR IS REQUIRED (Accounting/Finance/Economics are listed under \"What Sets You Apart\" as PREFERRED). NO GPA FLOOR — \"Preferred cumulative GPA: 3.3\" only."
 eligible: yes
-location: "\"Available in 8 locations\" — the list sits behind an expander that did not enumerate. Canonical listing is IL-Rosemont. NOT VERIFIED as including NY/NJ."
+location: "IL-Rosemont (canonical) + 7 additional, enumerated verbatim from the posting's own data 2026-09-08: \"GA-Atlanta, IL-Chicago, DC-Washington, MA-Boston, NY-New York, TX-Dallas, TX-Houston\". NY-New York CONFIRMED. No New Jersey location."
 opens: ""
 closes: 2026-10-02
 date_confidence: estimated
@@ -249,3 +249,34 @@ Drawn only from `content.py`. **The Acquisition Network block leads, because it 
 - 2026-09-08 — **`date_confidence: estimated` and logistics docked to 6/10**, because the deadline is
   inferred and the location list never enumerated. **Both are stated at the top of the packet rather
   than buried, because either could invalidate the application.**
+
+- 2026-09-08 (JARVIS, not hunter) — **THE TWO OPEN QUESTIONS AT THE TOP OF THIS PACKET ARE NOW ONE.**
+
+  **1. NY-New York is confirmed, and the "8 locations" are enumerated.** The expander that
+  would not open renders from a field in the page's own payload:
+  `"additionalPostingLocations":"GA-Atlanta, IL-Chicago, DC-Washington, MA-Boston, NY-New York,
+  TX-Dallas, TX-Houston"`, which with the canonical **IL-Rosemont** is exactly eight. **There is
+  no New Jersey location**, but NY is the one that mattered. This was the item that could have
+  made the whole packet moot; it does not.
+
+  **2. The requisition is live, and PwC's own page says otherwise.** Fetched direct, it returns
+  *"We're sorry... the job you are trying to apply for has been filled."* **Applying this pass's
+  own new rule rather than the sentence: it is still listed in PwC's `sitemap2.xml`.** The
+  earlier sweep read sitemap1 and did not find it there, which is why the sitemap check has to
+  name WHICH sitemap. The "filled" string is boilerplate on this ATS, not a fact about this job.
+
+  **3. A correction to this file's own eligibility read, and it cuts against the score.** The
+  packet records "no major required." That is true on the letter and incomplete in substance.
+  Verbatim: *"Preference for at least one of the following fields of study: **Accounting,
+  Accounting & Finance, Accounting & Technology, Management Information Systems & Accounting,
+  Accounting and Business**."* Five preferred fields, five of them accounting. **Mathematical
+  Finance is not among them.** It is a preference and not a bar — but "no major required" and
+  "the preferred list is 5-for-5 accounting and excludes his major" are different facts, and
+  only the second one predicts a screen. **Edge fit at 18/25 was scored without it.**
+
+  Also verbatim, and both fine: *"Preferred cumulative GPA: 3.3"* (he is 3.9) and *"traditionally
+  either in their 3rd year of a 4 year degree program... prior to their intended graduation
+  year"* — Summer 2028 is after his junior year, class of 2029. He fits.
+
+  **`date_confidence: estimated` still stands.** Nothing retrieved today states a close date for
+  THIS requisition; the Oct 2 date remains PwC's Destination CPA deadline, which this is not.

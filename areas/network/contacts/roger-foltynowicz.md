@@ -14,6 +14,16 @@ last_touch: ""
 next_touch: ""
 priority: medium
 pirate_overlap: false
+email: ""
+email_pattern: ""
+email_pattern_basis: ""
+linkedin: "https://www.linkedin.com/in/roger-p-foltynowicz-cfa-caia-msc-a89745203"
+phone: ""
+inbox: ""
+channel: linkedin
+channel_source: "https://www.linkedin.com/in/roger-p-foltynowicz-cfa-caia-msc-a89745203"
+channel_verified: none
+channel_checked: 2026-09-10
 blocked_by: queue-over-capacity-2026-08-24
 source_urls:
   - https://waterislandcapital.com/team

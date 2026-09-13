@@ -1,0 +1,21 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "Your signing closed. Billing didn't.",
+  "stat": {
+    "value": "Signed ≠ Invoiced",
+    "label": "Completed signings matched to invoice, per appointment",
+    "imagePrompt": "dark cinematic close-up of a notary seal stamping a closing document on a desk under a single lamp, no faces, minimal"
+  },
+  "outro": "Comment the last signing that closed clean but sat uninvoiced. I'll send the signing-to-invoice trigger, the match rule, and the agent that runs it. (//signlog)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought they had a courier problem. They had a signing-to-invoice seam.\nThe notary confirms the signing the moment the last page is stamped. The invoice waits for someone to reconcile the day's completed closings back at the office, not at the signature itself.\n→ @auctussystemsandops (//signlog)",
+  "hashtags": [
+    "#mobilenotary",
+    "#loansigning",
+    "#titleops",
+    "#opsautomation",
+    "#agenticAI"
+  ]
+}

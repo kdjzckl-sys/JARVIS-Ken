@@ -6,12 +6,12 @@ role_status: open
 eligible: yes
 score: 85
 closes: 2026-09-12
-days_left: 4
+days_left: 0
 apply_url: https://form.typeform.com/to/ghysMPIY
 cv_variant: "AI FOUNDER"
 cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - AI FOUNDER.pdf"
 source_role_file: areas/career/roles/anthropic-claude-builder-club.md
-generated: 2026-09-08
+generated: 2026-09-12
 review: pending
 reviewed_on: ""
 submitted: ""
@@ -54,7 +54,7 @@ _(write here - this section is yours and survives every regeneration)_
 ## Packet
 
 **Employer:** Anthropic PBC · **Role:** Claude Campus Ambassador, undergraduate track ·
-**Closes 2026-09-12, 11:59pm PT — 5 DAYS** · **Time to submit: ~25 minutes**, and the number is
+**CLOSES TONIGHT — 0 DAYS.** The advertised close is 11:59pm PT; **the form itself stops accepting at 11:00pm PT = 2:00am ET Sunday 13 September** (corrected 2026-09-12 from the form's own `formCloseTimestampLimit`). **Treat 2:00am ET as the wall.** · **Time to submit: ~25 minutes**, and the number is
 honest: the form is 30+ fields, but four of the five long answers are written below and the rest
 are dropdowns.
 
@@ -295,6 +295,6 @@ the form shows it to you anyway, do not improvise at 1am. Paste this (100 words)
 4. **Which AI tools you actually use**, and **whether the Auctus systems run on Claude.** Both
    are yours by rule and one of them is the strongest sentence in the packet if it's true.
 5. **Your social-media interest level.** Answer it truthfully, not strategically.
-6. **The clock.** 11:59pm PT Saturday 12 September = **2:59am ET Sunday 13 September.**
+6. **The clock.** 11:59pm PT is the ADVERTISED close; the form itself stops at **11:00pm PT = 2:00am ET Sunday 13 September** (corrected 2026-09-12).
    Applications are *"reviewed on a rolling basis"*, so filing on the 8th is read against a
    thinner pool than filing on the 12th.

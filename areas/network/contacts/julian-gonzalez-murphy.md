@@ -14,8 +14,17 @@ last_touch: ""
 next_touch: ""
 priority: medium
 pirate_overlap: false
+email: ""
+email_pattern: julian.gonzalez-murphy@ny.frb.org
+email_pattern_basis: NY Fed first.last convention; hyphenated surname handling unverified
+linkedin: "https://www.linkedin.com/in/julian-gonzalez-murphy-781160105/"
+phone: ""
+inbox: research.publications@ny.frb.org
+channel: inbox
+channel_source: "https://www.newyorkfed.org/contacts"
+channel_verified: routed
+channel_checked: 2026-09-10
 blocked_by: jeff-garofano.md
-channel: unspecified
 source_urls:
   - https://libertystreeteconomics.newyorkfed.org/2026/04/a-closer-look-at-emerging-market-resilience-during-recent-shocks/
 ---

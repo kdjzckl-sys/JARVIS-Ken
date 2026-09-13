@@ -14,8 +14,17 @@ last_touch: ""
 next_touch: ""
 priority: medium
 pirate_overlap: false
-blocked_by: gabe-russell.md
+email: channon@roberts-ryan.com
+email_pattern: ""
+email_pattern_basis: ""
+linkedin: ""
+phone: 646-542-0031
+inbox: ""
 channel: email
+channel_source: "https://roberts-ryan.com/christopher-hannon/"
+channel_verified: verified
+channel_checked: 2026-09-10
+blocked_by: gabe-russell.md
 source_urls:
   - https://roberts-ryan.com/christopher-hannon/
   - https://roberts-ryan.com/roberts-ryan-team/

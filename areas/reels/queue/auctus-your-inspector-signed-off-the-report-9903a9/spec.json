@@ -1,0 +1,21 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "Your inspector signed off. The report didn't move.",
+  "stat": {
+    "value": "Signed ≠ Stamped",
+    "label": "Field sign-off matched to the PE-stamped report release, per site visit",
+    "imagePrompt": "dark cinematic construction site inspection folder under a desk lamp, blueprints in background, no faces, minimal"
+  },
+  "outro": "Comment the last inspection that sat stamped-and-waiting. I'll send the sign-off-to-stamp trigger, the match rule, and the agent that runs it. (//stampgap)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought they had a review-queue problem. They had a sign-off-to-stamp seam.\nThe inspector closes the visit in the field. The PE stamp — the thing that actually triggers the invoice — happens back at the office, whenever someone gets to the queue.\n→ @auctussystemsandops (//stampgap)",
+  "hashtags": [
+    "#structuralengineering",
+    "#inspectionservices",
+    "#opsautomation",
+    "#agenticAI",
+    "#AEC"
+  ]
+}

@@ -14,6 +14,16 @@ last_touch: ""
 next_touch: 2026-10-13
 priority: high
 pirate_overlap: false
+email: ""
+email_pattern: ""
+email_pattern_basis: ""
+linkedin: "https://www.linkedin.com/in/joe-sellitto-70587b1/"
+phone: ""
+inbox: ""
+channel: linkedin
+channel_source: "https://stany.org/board"
+channel_verified: verified
+channel_checked: 2026-09-10
 blocked_by: kimberly-unger.md
 source_urls:
   - https://stany.org/board

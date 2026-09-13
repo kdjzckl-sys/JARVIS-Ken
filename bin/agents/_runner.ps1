@@ -212,14 +212,37 @@ if (-not $IgnoreBudget -and (Test-Path $UsageLog)) {
         }
     }
 
+    # Every agent the registry actually schedules. The shared pool is sized for
+    # THESE and only these.
+    $registryAgents = @{}
+    foreach ($e in $global:JarvisAgentRegistry) { $registryAgents[$e.Agent] = $true }
+
     $thisAgentSpend = 0.0
     $sharedPoolSpend = 0.0
     Get-Content $UsageLog | ForEach-Object {
         if ($_ -match "^$todayPrefix") {
+            # A ledger line carrying `lane=` is a LOOP or sub-lane fire (wow-source-*,
+            # clipper-ingest, extro-loop, *-score), not a scheduled registry agent.
+            # Those lanes are already bounded by their own loop configs, so counting
+            # them here billed them TWICE: once against their own cap, and again as a
+            # tax on the $JarvisDailyBudgetUsd pool they never drew from.
+            #
+            # That double-count is what starved the tail of the queue. On 2026-09-07
+            # the pool read $46.93 against a $30 cap by 14:25 and skipped mercedes,
+            # vision, spotter, ferrari, extro and pirate for the day — but $41.89 of
+            # that $46.93 was wow-* / clipper-ingest / extro-loop lane spend. The
+            # registry agents were locked out of their own budget by lanes that had
+            # already paid for themselves elsewhere. mercedes has not completed a run
+            # since 2026-08-29 as a direct result.
+            #
+            # $thisAgentSpend is deliberately NOT filtered: an agent's own carve-out
+            # should still see everything logged under its exact name.
+            $isLaneFire = $_ -match "\slane="
             $lineAgent = if ($_ -match "agent=(\S+)") { $Matches[1] } else { "" }
             $lineCost  = if ($_ -match "cost_usd=([0-9.]+)") { [double]$Matches[1] } else { 0.0 }
             if ($lineAgent -eq $Agent) { $thisAgentSpend += $lineCost }
-            if (-not $carvedAgents.ContainsKey($lineAgent)) { $sharedPoolSpend += $lineCost }
+            if (-not $isLaneFire -and $registryAgents.ContainsKey($lineAgent) -and
+                -not $carvedAgents.ContainsKey($lineAgent)) { $sharedPoolSpend += $lineCost }
         }
     }
 
@@ -445,6 +468,22 @@ $claudeArgs = @(
 # Optional per-agent model override (registry `Model` field). Absent → CLI default.
 if ($entry.Model) { $claudeArgs += @("--model", $entry.Model) }
 
+# Optional PER-RUN dollar ceiling (registry `MaxBudgetUsd`). --max-budget-usd is
+# print-mode-only and counts subagent spend toward the cap. This is the bound
+# --max-turns cannot provide: turns get monotonically more expensive as context
+# grows, so a turn cap bounds count, not spend (bmw, 2026-09-07: $22.08 in FIVE
+# turns against a 20-turn cap).
+#
+# No retry/logging changes are needed for a budget stop. It returns is_error:true
+# with a named terminal_reason and no api_error_status, so the classifier below
+# scores it NOT-transient (it matches neither the 5xx/429 test nor the
+# terminal_reason -eq 'api_error' stall test) and breaks without a second run,
+# and the hard failure gate logs reason=api_<terminal_reason> with the real cost
+# already paid. Verified by reading those two paths, NOT by triggering a cap —
+# if a capped run ever shows up as reason=api_unknown, that assumption is what
+# broke.
+if ($entry.MaxBudgetUsd) { $claudeArgs += @("--max-budget-usd", ([double]$entry.MaxBudgetUsd).ToString([System.Globalization.CultureInfo]::InvariantCulture)) }
+
 # Invoke with one retry. Concurrent `claude -p` fires (batch triggers, or the
 # autoresearch window stacking) occasionally return EMPTY stdout or non-JSON —
 # a transient rate-limit/spawn collision, not a real failure. Without a retry
@@ -633,17 +672,34 @@ if (-not $briefPath -and $json.result -match "Brief landed at (\S+\.md)") {
 #
 # Deliberately placed BEFORE the status=ok line and the cache write, so a run
 # that produced nothing can neither report success nor be banked and served back.
-if (-not $briefPath -and $global:JarvisAgentRequiresBrief -contains $Agent) {
+# A lane may file its deliverable outside the wiki by declaration. The map lives
+# in registry.ps1 ($JarvisTemplateDeliverable) and is keyed on the PROMPT TEMPLATE,
+# because that is the only thing that distinguishes kenny's 18:15 podcast lane from
+# his six market reads — First-1 entry resolution collapses them all to one $entry.
+# Same freshness rule as the wiki scan above: the file must have been written
+# during THIS run, so a lane that produced nothing still fails.
+$deliverableOk   = $false
+$deliverableName = $null
+if ($global:JarvisTemplateDeliverable -and $global:JarvisTemplateDeliverable.ContainsKey($templateName)) {
+    $deliverableName = $global:JarvisTemplateDeliverable[$templateName]
+    $deliverableFull = Join-Path $RepoRoot $deliverableName
+    if (Test-Path $deliverableFull) {
+        if ((Get-Item $deliverableFull).LastWriteTime -ge $started) { $deliverableOk = $true }
+    }
+}
+
+if (-not $briefPath -and -not $deliverableOk -and $global:JarvisAgentRequiresBrief -contains $Agent) {
+    $expectedLabel = if ($deliverableName) { $deliverableName } else { "JARVIS/wiki/raw/agents/$Agent" }
     $noBriefCost = ([double]$cost).ToString('0.########', [System.Globalization.CultureInfo]::InvariantCulture)
-    Add-LineSafe -Path $UsageLog  -Value "$(Get-Date -Format 'yyyy-MM-ddTHH:mm:ss') agent=$Agent status=error reason=no_brief cost_usd=$noBriefCost turns=$turns duration_ms=$([int]$durationMs) detail=`"ran clean but filed no brief in JARVIS/wiki/raw/agents/$Agent`""
-    Add-LineSafe -Path $InboxPath -Value "[$(Get-Date -Format 'yyyy-MM-dd HH:mm')] $Agent FAILED — no brief filed (cost `$$([math]::Round($cost,2)), turns=$turns, see $RunLog)"
-    Write-Error "$Agent produced no brief despite exiting clean — see $RunLog"
+    Add-LineSafe -Path $UsageLog  -Value "$(Get-Date -Format 'yyyy-MM-ddTHH:mm:ss') agent=$Agent status=error reason=no_brief cost_usd=$noBriefCost turns=$turns duration_ms=$([int]$durationMs) detail=`"ran clean but filed no deliverable at $expectedLabel`""
+    Add-LineSafe -Path $InboxPath -Value "[$(Get-Date -Format 'yyyy-MM-dd HH:mm')] $Agent FAILED — no deliverable at $expectedLabel (cost `$$([math]::Round($cost,2)), turns=$turns, see $RunLog)"
+    Write-Error "$Agent produced no deliverable at $expectedLabel despite exiting clean — see $RunLog"
     Remove-Item $MyLock -Force -ErrorAction SilentlyContinue
     exit 1
 }
 
 # ─── Notify ────────────────────────────────────────────────────────────────
-$briefLabel = if ($briefPath) { $briefPath } else { "(no wiki brief — see $RunLog)" }
+$briefLabel = if ($briefPath) { $briefPath } elseif ($deliverableOk) { $deliverableName } else { "(no wiki brief — see $RunLog)" }
 # Write the durable usage accounting FIRST. The brief already succeeded; budget
 # tracking must not depend on the inbox write or the scoring step that follow.
 $usageLine = "$(Get-Date -Format 'yyyy-MM-ddTHH:mm:ss') agent=$Agent status=ok cost_usd=$cost turns=$turns duration_ms=$([int]$durationMs) brief=$briefLabel"

@@ -1,0 +1,210 @@
+#!/usr/bin/env python3
+"""Reachability audit for areas/network/contacts/.
+
+Answers the only question that gates a send: for each contact, is there a
+NAMED-HUMAN address we can actually write to?
+
+Class C. No model, no keys, no network. Deterministic.
+
+An address is only as good as who is on the other end. Three verdicts:
+
+  named     local-part matches the contact's own name -> sendable
+  generic   info@ / inquiries@ / ir@ -> a front desk, not the person
+  mismatch  local-part names a DIFFERENT human, or the domain belongs to a
+            different org -> almost always a copy-paste error in the file
+
+`mismatch` is the verdict that matters. Sending Kenneth's letter to a stranger
+because their address got pasted into the wrong contact file is worse than
+not sending at all.
+
+Usage:
+  python bin/network/reach_audit.py                 # all lanes, summary
+  python bin/network/reach_audit.py --lane s-and-t  # one lane
+  python bin/network/reach_audit.py --sendable      # named-only send list
+"""
+import re
+import os
+import glob
+import argparse
+from collections import Counter
+
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
+CONTACTS = os.path.join(ROOT, "areas", "network", "contacts", "*.md")
+
+ADDR = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
+PLACEHOLDER = re.compile(r"example|first\.last|@firm\.com|yourname", re.I)
+GENERIC_LOCAL = re.compile(
+    r"^(info|inquiries|inquiry|contact|contactus|research|ir|admin|hello"
+    r"|general|media|press|recruiting|careers|support|office|team|mail"
+    r"|sales|help|newsletter)",
+    re.I,
+)
+
+# Nicknames that legitimately shorten a first name. Extend as the CRM grows.
+NICK = {
+    "jonathan": ["jon"], "michael": ["mike"], "robert": ["rob", "bob"],
+    "william": ["will", "bill"], "richard": ["rick"], "james": ["jim"],
+    "joseph": ["joe"], "thomas": ["tom"], "christopher": ["chris"],
+    "daniel": ["dan"], "matthew": ["matt"], "nicholas": ["nick"],
+    "benjamin": ["ben"], "samuel": ["sam"], "edward": ["ed", "ted"],
+    "kenneth": ["ken"], "gregory": ["greg"], "andrew": ["andy", "drew"],
+    "steven": ["steve"], "stephen": ["steve"], "anthony": ["tony"],
+    "patrick": ["pat"], "peter": ["pete"], "charles": ["charlie"],
+    "alexander": ["alex"], "katherine": ["kate", "katie"],
+}
+
+SUFFIXES = {"jr", "sr", "ii", "iii", "iv", "cfa", "cpa", "phd", "mba", "cfp"}
+
+
+def frontmatter(text, key):
+    m = re.search(r"^" + re.escape(key) + r":\s*(.*)$", text, re.M)
+    return m.group(1).strip().strip('"') if m else ""
+
+
+def name_parts(name):
+    """Word tokens of a person's name, minus initials and generational suffixes."""
+    return [w.lower() for w in re.findall(r"[A-Za-z]{2,}", name)
+            if w.lower() not in SUFFIXES]
+
+
+def local_matches_name(local, name):
+    """True if the address local-part plausibly belongs to this person."""
+    flat = re.sub(r"[^a-z]", "", local.lower())
+    parts = name_parts(name)
+    if not parts or not flat:
+        return False
+    first, last = parts[0], parts[-1]
+
+    # Surname inside the local-part is the strongest signal.
+    if len(last) >= 4 and last in flat:
+        return True
+    # First name, or a recognised nickname of it, at the start.
+    for cand in [first] + NICK.get(first, []):
+        if len(cand) >= 3 and flat.startswith(cand):
+            return True
+    # first-initial + surname, e.g. jsaluzzi for Joseph Saluzzi
+    if (first[0] + last) in flat:
+        return True
+    # University-style initials + digits, e.g. pxk583 for Petter X. Kolm
+    if re.match(r"^[a-z]{2,3}[0-9]{2,}$", local.lower()):
+        if flat[0] == first[0] and (len(parts) < 2 or last[0] in flat[:3]):
+            return True
+    return False
+
+
+def domain_core(domain):
+    """Last meaningful label of a domain: 'roberts-ryan.com' -> 'robertsryan'."""
+    core = re.sub(r"\.(com|org|net|edu|gov|io|co|us|uk)$", "", domain.lower())
+    core = core.split(".")[-1]
+    return re.sub(r"[^a-z]", "", core)
+
+
+def classify(addr, name, firm):
+    local, _, domain = addr.partition("@")
+    if GENERIC_LOCAL.match(local):
+        return "generic", "front desk, not the person"
+    if local_matches_name(local, name):
+        return "named", ""
+    # Local-part shaped like a person's name -- but not THIS person's.
+    if re.match(r"^[a-z]+[._][a-z]+$", local.lower()):
+        return "mismatch", "local-part names a different human"
+    core = domain_core(domain)
+    firm_flat = re.sub(r"[^a-z]", "", firm.lower())
+    if core and firm_flat and core not in firm_flat:
+        return "mismatch", "domain '" + domain + "' unrelated to stated firm"
+    return "mismatch", "local-part does not match the name"
+
+
+def load():
+    rows = []
+    for path in sorted(glob.glob(CONTACTS)):
+        if os.path.basename(path).lower() == "readme.md":
+            continue
+        text = open(path, encoding="utf-8", errors="replace").read()
+        name = frontmatter(text, "name")
+        if not name:
+            continue
+        firm = frontmatter(text, "firm")
+        addrs = [a for a in ADDR.findall(text) if not PLACEHOLDER.search(a)]
+        rec = {
+            "file": os.path.basename(path),
+            "name": name,
+            "firm": firm,
+            "role": frontmatter(text, "role"),
+            "lane": frontmatter(text, "network"),
+            "priority": frontmatter(text, "priority"),
+            "first_touch": frontmatter(text, "first_touch"),
+            "addr": addrs[0] if addrs else "",
+        }
+        if rec["addr"]:
+            rec["verdict"], rec["why"] = classify(rec["addr"], name, firm)
+        else:
+            rec["verdict"], rec["why"] = "no-address", "nothing to send to"
+        rows.append(rec)
+    return rows
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--lane", help="restrict to one network lane")
+    ap.add_argument("--sendable", action="store_true",
+                    help="named-human addresses only -- the actual send list")
+    args = ap.parse_args()
+
+    rows = load()
+    if args.lane:
+        rows = [r for r in rows if r["lane"] == args.lane]
+    if args.sendable:
+        rows = [r for r in rows if r["verdict"] == "named"]
+
+    scope = args.lane or "all lanes"
+    print("")
+    print("Reachability audit -- " + scope + " -- " + str(len(rows)) + " contact(s)")
+    print("")
+
+    if args.sendable:
+        order = {"high": 0, "medium": 1, "low": 2, "": 3}
+        rows.sort(key=lambda r: (order.get(r["priority"], 3), r["name"]))
+        print("%-24s%-40s%-8s%s" % ("NAME", "FIRM", "PRI", "ADDRESS"))
+        print("-" * 128)
+        for r in rows:
+            print("%-24s%-40s%-8s%s"
+                  % (r["name"][:23], r["firm"][:38], r["priority"], r["addr"]))
+        return
+
+    by_lane = {}
+    for r in rows:
+        by_lane.setdefault(r["lane"] or "(none)", Counter())[r["verdict"]] += 1
+
+    print("%-12s%7s%9s%10s%9s%7s"
+          % ("LANE", "NAMED", "GENERIC", "MISMATCH", "NO ADDR", "TOTAL"))
+    print("-" * 54)
+    for lane, c in sorted(by_lane.items(), key=lambda kv: -sum(kv[1].values())):
+        print("%-12s%7d%9d%10d%9d%7d"
+              % (lane, c["named"], c["generic"], c["mismatch"],
+                 c["no-address"], sum(c.values())))
+    tot = Counter(r["verdict"] for r in rows)
+    print("-" * 54)
+    print("%-12s%7d%9d%10d%9d%7d"
+          % ("TOTAL", tot["named"], tot["generic"], tot["mismatch"],
+             tot["no-address"], len(rows)))
+
+    fresh = sum(1 for r in rows
+                if r["verdict"] == "named" and not r["first_touch"])
+    ever = sum(1 for r in rows if r["first_touch"])
+    print("")
+    print("Sendable now (named address, never touched): " + str(fresh))
+    print("Ever sent: " + str(ever))
+
+    bad = [r for r in rows if r["verdict"] == "mismatch"]
+    if bad:
+        print("")
+        print("!! " + str(len(bad)) + " MISMATCH -- fix before any send:")
+        print("")
+        for r in sorted(bad, key=lambda r: r["name"]):
+            print("  %-24s%-40s%s" % (r["name"][:23], r["addr"], r["why"]))
+            print("  %-24s%s" % ("", r["file"]))
+
+
+if __name__ == "__main__":
+    main()

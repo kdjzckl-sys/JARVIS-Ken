@@ -12,7 +12,7 @@ closes: 2026-09-15
 date_confidence: stated
 score: 58
 score_note: "Eligibility 28/35 — the graduation window 2027-2029 contains him verbatim and it is explicitly 'open to all', so nothing bars him; docked because this is DB's UK/EMEA early-careers surface (region=UK in the feed) feeding a Spring Insight Week / UK graduate pipeline, so attending does NOT put him into the US Summer 2028 process he actually wants. Career vector 12/20 — the FIC session is literally 'Sales, Trading, Structuring or Financing', which is the closest any event on this board sits to his compass, and hearing desk-level content plus recruiter application tips has real value even from the wrong geography. Edge fit 5/25 — a webinar selects for nothing. Logistics 5/10 — 17:00 UKT is 12:00pm ET on a Tuesday, i.e. squarely inside a sophomore class day. Timing 8/10. WATCH, not queue: 58 is below the 70 bar and it would be dishonest to give a UK-pipeline webinar a slot over a US application."
-apply_url: http://db.recsolu.com/app/collect/event/6zp4Hj2WcILPRE8Gw5932g
+apply_url: https://db.recsolu.com/app/collect/event/6zp4Hj2WcILPRE8Gw5932g
 source_urls:
   - https://project-ouroboros-p-pub.s3.amazonaws.com/db/feeds/events.xml
 lead_urls: []
@@ -81,3 +81,5 @@ separately rather than dressed up as an eligibility failure.
   same day with identical eligibility language. Scored 58 → `watch`; **no packet, by rule.**
   Region UK captured explicitly so no future pass promotes this as a US S&T opening. Date
   discrepancy in DB's own copy resolved by weekday cross-check and recorded above.
+
+- 2026-09-08 (JARVIS) — **`apply_url` upgraded http:// -> https://, and it was never drift.** The sweep has reported this file as `[FAIL] REFUSED_SSRF` every run. That code is `bin/career/boards.py`'s own SSRF gate refusing a non-https scheme — **a fact about the URL we stored, not about the employer's page.** The identical URL returns **200 over https**, verified today. Three Deutsche Bank files carried this, so 3 of the 4 daily "URL drift" alarms were our own guard, reported as the posting's failure. A checker that cries wolf three times out of four is a checker nobody reads.

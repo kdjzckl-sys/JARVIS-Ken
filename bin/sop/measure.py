@@ -239,6 +239,33 @@ def ev_json_len(spec):
     return total
 
 
+def ev_json_glob_len(spec):
+    """Sum one list across every JSON file matching a glob -- people, not batches.
+
+    `file_glob` counts artifacts, which is the right instrument for "did a step run"
+    and the wrong one for "how many people are in the queue": one batch file holding
+    fifteen messages counts as 1, and the stage below it then reports a conversion
+    rate against a file tally. A stage whose unit is people has to count people.
+    """
+    pats = spec.get("patterns") or [spec["pattern"]]
+    hits = set()
+    for pat in pats:
+        hits.update(glob.glob(str(REPO / pat), recursive=True))
+    for pat in spec.get("exclude", []):
+        hits -= set(glob.glob(str(REPO / pat), recursive=True))
+
+    key = spec.get("collection", "messages")
+    total = 0
+    for path in sorted(hits):
+        doc = _load_json(Path(path))
+        rows = doc.get(key) if isinstance(doc, dict) else None
+        if isinstance(rows, list):
+            total += len(rows)
+        elif rows is not None:
+            raise EvidenceError("{}: '{}' is not a list".format(path, key))
+    return total
+
+
 EVIDENCE = {
     "deal_stage": ev_deal_stage,
     "deal_field": ev_deal_field,
@@ -247,6 +274,7 @@ EVIDENCE = {
     "csv_distinct": ev_csv_distinct,
     "file_glob": ev_file_glob,
     "jsonl_field": ev_jsonl_field,
+    "json_glob_len": ev_json_glob_len,
 }
 
 
@@ -454,7 +482,8 @@ def measure(man):
         ok, detail = res if isinstance(res, tuple) else (res, "")
         pcs.append({"id": p["id"], "ok": ok,
                     "why": detail or p.get("why", ""),
-                    "unblock": p.get("unblock", "")})
+                    "unblock": p.get("unblock", ""),
+                    "scope": p.get("scope", "")})
 
     stages, counts, errors = [], {}, []
     for st in man["stages"]:
@@ -553,10 +582,22 @@ def render(r):
         out.append("")
 
     if r["blocked"]:
-        fails = [p["id"] for p in r["preconditions"] if not p["ok"]]
+        failing = [p for p in r["preconditions"] if not p["ok"]]
+        fails = [p["id"] for p in failing]
         out.append("BLOCKED   {} precondition(s) fail: {}".format(
             len(fails), ", ".join(fails)))
-        out.append("          Every zero below the first failure is explained by it.")
+        # A precondition that gates one channel does not explain a zero on another.
+        # Claiming it does sends the operator to fix a credential when the real
+        # constraint is a queue nobody worked -- see the Primerica lane, 2026-09-12.
+        scoped = [p for p in failing if p.get("scope")]
+        if scoped and len(scoped) == len(failing):
+            out.append("          These are SCOPED -- they do not explain every zero below:")
+            for p in scoped:
+                out.append("            {} -- {}".format(p["id"], p["scope"]))
+        else:
+            out.append("          Every zero below the first failure is explained by it.")
+            for p in scoped:
+                out.append("          EXCEPT {} -- {}".format(p["id"], p["scope"]))
         out.append("          Conversion under a blocked gate is not a real rate.")
     if r["breaks"]:
         out.append("BREAK     {} -- at zero with supply upstream.".format(

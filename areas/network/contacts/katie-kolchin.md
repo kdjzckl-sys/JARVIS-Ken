@@ -14,6 +14,16 @@ last_touch: ""
 next_touch: 2026-09-15
 priority: high
 pirate_overlap: false
+email: ""
+email_pattern: kkolchin@sifma.org
+email_pattern_basis: SIFMA press release prints media contact kcavalli@sifma.org for Katrina Cavalli - first-initial+lastname
+linkedin: "https://www.linkedin.com/in/katie-kolchin-cfa-0008689/"
+phone: (212) 313-1239
+inbox: research@sifma.org
+channel: inbox
+channel_source: "https://www.sifma.org/wp-content/uploads/2024/10/SIFMA-Research-Quarterly-Equity-and-Related-4Q24.pdf"
+channel_verified: verified
+channel_checked: 2026-09-10
 source_urls:
   - https://www.sifma.org/news/press-releases/sifmas-katie-kolchin-cfa-appointed-managing-director-equity-and-options-market-structure
   - https://www.sifma.org/research/statistics/research-quarterly-equity-and-related

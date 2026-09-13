@@ -14,8 +14,17 @@ last_touch: ""
 next_touch: 2026-09-16
 priority: high
 pirate_overlap: false
+email: ""
+email_pattern: jeff.garofano@ny.frb.org
+email_pattern_basis: NY Fed first.last convention; Jeff vs Jeffrey unresolved
+linkedin: ""
+phone: ""
+inbox: research.publications@ny.frb.org
+channel: inbox
+channel_source: "https://libertystreeteconomics.newyorkfed.org/2026/06/synthetic-stablecoins-and-financial-stability/"
+channel_verified: routed
+channel_checked: 2026-09-10
 blocked_by: ""
-channel: linkedin
 source_urls:
   - https://libertystreeteconomics.newyorkfed.org/2026/06/synthetic-stablecoins-and-financial-stability/
 ---
@@ -77,6 +86,23 @@ machine-counted against the literal string 2026-09-08 (`len()`, not asserted).
 decay: on any future date it remains true that he co-authored it and that it reported
 what it reported. This is the `katie-kolchin.md` construction, not the
 `dean-curnutt.md` counting-number one.
+
+⚠ **BUT — a bare-date ambiguity found 2026-09-08, and it points the wrong way.** The note
+reads *"On Oct 10, was the perp basis moving..."*. The intended referent is the **2025-10-10**
+USDe unwind, which is what the evidence block cites. The note is scheduled to send on
+**2026-09-16 — thirty-four days BEFORE 2026-10-10.** So on the day it arrives, the only
+unambiguous reading of a bare "Oct 10" is a date that has not happened yet, and the natural
+reaction is confusion rather than an answer.
+
+**This is not hook decay — the hook is genuinely durable. It is a year-elision defect**, and
+it is invisible to both the `les-00005` string check (a past date is not an expiring date) and
+the `les-00006` seasonal check. **New rule earned here: a bare month-and-day in a draft must
+carry its year whenever the same month-and-day recurs before or near the send date.**
+
+**Fix before sending — one of:** *"In the October 2025 unwind, was the perp basis moving..."*
+or *"On Oct 10 last year, was..."*. **Either edit changes the string, so re-derive the count
+with `len()` first (`les-00004`).** The current 250 leaves 50 characters of margin, so both
+fixes fit comfortably. **Do not send as written.**
 
 **Prerequisites to send: NONE.**
 

@@ -14,6 +14,16 @@ last_touch: ""
 next_touch: ""
 priority: low
 pirate_overlap: false
+email: ""
+email_pattern: jsiegel@comptroller.nyc.gov
+email_pattern_basis: same tayodel@ sample
+linkedin: "https://www.linkedin.com/in/jonathan-siegel-6243972a/"
+phone: ""
+inbox: NYbytheNumbers@comptroller.nyc.gov
+channel: inbox
+channel_source: "https://comptroller.nyc.gov/newsroom/newsletter/new-york-by-the-numbers-monthly-economic-and-fiscal-outlook-no-115-july-2026/"
+channel_verified: routed
+channel_checked: 2026-09-10
 blocked_by: jason-bram.md
 source_urls:
   - https://comptroller.nyc.gov/newsroom/newsletter/new-york-by-the-numbers-monthly-economic-and-fiscal-outlook-no-115-july-2026/

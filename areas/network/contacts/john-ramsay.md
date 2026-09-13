@@ -14,6 +14,16 @@ last_touch: ""
 next_touch: 2026-10-14
 priority: medium
 pirate_overlap: false
+email: ""
+email_pattern: ""
+email_pattern_basis: ""
+linkedin: "https://www.linkedin.com/in/john-ramsay-8b37239b/"
+phone: ""
+inbox: ""
+channel: linkedin
+channel_source: "https://www.linkedin.com/in/john-ramsay-8b37239b/"
+channel_verified: verified
+channel_checked: 2026-09-10
 source_urls:
   - https://www.iex.io/about/leadership/john-ramsay
   - https://stany.org/Speaker_Bios_Annual_Conference_2025

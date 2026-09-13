@@ -335,3 +335,13 @@ Also standing: the Neon migration is **uncommitted** (14 files, `_supabase.js`
 deleted) and deploys ship the working dir; 49 stale Supabase comments describe
 storage that moved; the client never fetches `/api/auth/config` so it still cannot
 render a truthful sign-in screen.
+
+---
+_inbox-processor update 2026-09-11_
+
+## Recent context (added)
+
+2026-09-11 — **All 41 reels re-rendered and ready to post.** Nightly scheduler completed the full
+render queue; covers exported. Nothing is blocking post #1 — chairman escalation flags posting reel #1
+today as a 10-minute action (@altdotego, no agents needed). Fix `server/.env` (5 vars: DATABASE_URL,
+AUTH_SESSION_SECRET, RESEND_API_KEY, AUTH_MAIL_FROM, APP_BASE_URL) to unblock 0-to-first-user.

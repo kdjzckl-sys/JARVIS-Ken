@@ -14,6 +14,16 @@ last_touch: ""
 next_touch: 2026-09-08
 priority: high
 pirate_overlap: false
+email: ""
+email_pattern: ""
+email_pattern_basis: ""
+linkedin: "https://www.linkedin.com/in/phil-mackintosh-bb38304/"
+phone: ""
+inbox: ""
+channel: linkedin
+channel_source: "https://www.linkedin.com/in/phil-mackintosh-bb38304/"
+channel_verified: verified
+channel_checked: 2026-09-10
 source_urls:
   - https://www.sifma.org/people/phil-mackintosh
   - https://www.lebow.drexel.edu/affiliate-bios/phil-mackintosh
@@ -73,7 +83,9 @@ to the cheapest possible request.
 
 ## Draft — first touch (LinkedIn connection note, send 2026-09-08)
 
-**Channel:** LinkedIn connection request with note. **283 characters** (limit 300).
+**Channel:** LinkedIn connection request with note. **291 characters** (limit 300) — ⛔ **COUNT CORRECTED 2026-09-08. This file said 283 and was wrong; the true count is 291, derived with `len()` against the file's own bytes.**
+
+**`les-00004` recurring, and the mechanism is the one the ledger already named.** The 283 was almost certainly correct for an earlier version of this string — the 2026-08-2x rewrite that replaced a fabricated direct quotation ("Nasdaq's Phil Mackintosh has argued...") with the *"Tower Research recap of your market structure seminar"* construction changed the text and never re-derived the number. **The margin is 9 characters, not 17.** The note still sends, but any edit at all must be preceded by a re-count, never an increment.
 No email address was retrieved and **none may be guessed.**
 
 **Hook expiry: NONE — durable.** The hook is *"you've said"* — a paraphrase of his published position that settlement and corporate-actions processing, not trading, is the binding constraint on 24-hour markets. A stated view doesn't expire. The seat (Nasdaq) is a C2 item, not a hook item.

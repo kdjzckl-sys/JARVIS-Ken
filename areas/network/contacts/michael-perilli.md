@@ -14,8 +14,17 @@ last_touch: ""
 next_touch: 2026-09-18
 priority: high
 pirate_overlap: false
-blocked_by: ""
+email: ""
+email_pattern: ""
+email_pattern_basis: ""
+linkedin: "https://www.linkedin.com/in/michael-perilli-cfa-03827a7/"
+phone: ""
+inbox: ""
 channel: linkedin
+channel_source: "https://www.linkedin.com/in/michael-perilli-cfa-03827a7/"
+channel_verified: verified
+channel_checked: 2026-09-10
+blocked_by: ""
 source_urls:
   - https://www.nylim.com/who-we-are/our-leaders/portfolio-managers/michael-perilli
 ---

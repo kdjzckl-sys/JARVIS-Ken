@@ -1,0 +1,21 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "Your trays sterilized. Billing didn't.",
+  "stat": {
+    "value": "Cycled ≠ Invoiced",
+    "label": "Completed sterilization cycles matched to invoice, per tray",
+    "imagePrompt": "dark cinematic stainless steel surgical trays in an autoclave sterilizer, steam and steel, clinical minimal lighting, no faces"
+  },
+  "outro": "Comment the last sterilization cycle that closed clean but sat uninvoiced. I'll send the cycle-to-invoice trigger, the match rule, and the agent that runs it. (//sterigap)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought they had a turnaround problem. They had a cycle-to-invoice seam.\nThe sterilization cycle logs complete the second the tray comes out of the autoclave. The invoice — the thing that actually gets paid — waits for someone to batch the day's completed cycles back at billing, not at the moment the tray's ready for pickup.\n→ @auctussystemsandops (//sterigap)",
+  "hashtags": [
+    "#sterileprocessing",
+    "#surgicalinstruments",
+    "#healthcareops",
+    "#opsautomation",
+    "#agenticAI"
+  ]
+}

@@ -14,6 +14,16 @@ last_touch: ""
 next_touch: ""
 priority: medium
 pirate_overlap: false
+email: ""
+email_pattern: ""
+email_pattern_basis: ""
+linkedin: "https://www.linkedin.com/in/himayani-puri-83197314/"
+phone: 212.756.3153
+inbox: ""
+channel: linkedin
+channel_source: "https://firstmanhattan.com/team/himayani-puri"
+channel_verified: verified
+channel_checked: 2026-09-10
 blocked_by: dickson-pau.md
 source_urls:
   - https://firstmanhattan.com/team/research-team

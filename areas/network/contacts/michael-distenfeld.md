@@ -14,6 +14,16 @@ last_touch: ""
 next_touch: 2026-09-23
 priority: high
 pirate_overlap: false
+email: ""
+email_pattern: ""
+email_pattern_basis: ""
+linkedin: "https://www.linkedin.com/in/michael-distenfeld-9bb25314/"
+phone: ""
+inbox: info@allenbyfinance.com
+channel: inbox
+channel_source: "https://www.allenbyfinance.com/about"
+channel_verified: routed
+channel_checked: 2026-09-10
 source_urls:
   - https://www.odeoncap.com/team.html
 ---

@@ -2,7 +2,7 @@
 employer: BMO Capital Markets (Bank of Montreal)
 role: "BMO Capital Markets: Fall 2026 Virtual Spotlight Series — Global Markets · Investment Banking · Corporate Banking · Recruiter Insights"
 lane: s-and-t
-status: open
+status: closed
 term: Four one-hour virtual sessions, Sept 2026 — explicitly scoped to Summer 2028 internship recruiting
 class_years: "Verbatim from BMO's own student-events page: \"Second-year undergraduate students are invited to connect with business representatives and the campus recruitment team to learn more about BMO Capital Markets internship opportunities for Summer 2028.\" He is an entering second-year undergraduate. No graduation window, GPA or major is stated — recorded as stated: none on all three."
 eligible: yes
@@ -27,6 +27,13 @@ revisit: 2026-09-23
 ---
 
 # BMO Capital Markets — Fall 2026 Virtual Spotlight Series
+
+> ## CLOSED 2026-09-10 - THE GLOBAL MARKETS SESSION EXPIRED 2026-09-09, 5PM ET.
+>
+> Its apply URL now **404s**, which is the expected state for a passed event registration.
+> **One BMO door is UNRESOLVED, not closed:** the **Recruiter Insights session dated 2026-09-24**
+> returned *"The event has already ended"* to a non-browser client - implausible for a future date,
+> and the same false-signal shape as PwC's *"has been filled"*. **Not asserted either way.**
 
 > ## ⏰ THE GLOBAL MARKETS SESSION IS TOMORROW — 2026-09-09, 5:00–6:00 PM ET — AND IT IS S&T, SOPHOMORE-GATED, AND SUMMER 2028 BY NAME.
 >
@@ -147,3 +154,18 @@ what he takes out of it.**
 - 2026-09-08 — **Flagged, unresolved:** two of the four registration links sit on BMO's Canadian
   path. Not treated as a block (the host page is the US one and states no restriction), and
   **recorded as a question to ask on the call** rather than a conclusion drawn without evidence.
+
+- 2026-09-10 - **CLOSED. The Global Markets Spotlight session's registration shut 2026-09-09, 5PM
+  ET, and its apply URL now returns 404** - corroborated independently by this morning's
+  deterministic sweep, which flagged it as URL drift. **A 404 on an event whose registration
+  deadline has passed is expected and is NOT treated as a bot wall.**
+- 2026-09-10 - **It was the second of two expired roles holding live apply-queue slots.** Two of the
+  five slots on the action page were occupied by dead items; clearing them was the single
+  highest-value edit of this pass.
+- 2026-09-10 - **One BMO door may remain open and is NOT being asserted either way.** BMO also lists
+  a **Recruiter Insights "Ask Us Anything"** session dated **2026-09-24**. A raw fetch of it
+  returned HTTP 200 carrying only *"Sorry... The event has already ended"* - **which is internally
+  inconsistent for a future-dated event and is exactly the PwC "has been filled" false-signal class:
+  prose asserting a status, served to a non-browser client, with no error code attached.**
+  **Verification did not complete this pass. Recorded as UNRESOLVED rather than guessed in either
+  direction.** If it is live it is a ~3-minute registration; the next pass owes it a browser render.

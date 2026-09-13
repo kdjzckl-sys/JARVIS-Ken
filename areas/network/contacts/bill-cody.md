@@ -14,6 +14,16 @@ last_touch: ""
 next_touch: 2026-11-03
 priority: medium
 pirate_overlap: false
+email: ""
+email_pattern: ""
+email_pattern_basis: ""
+linkedin: "https://www.linkedin.com/in/bill-cody-4251676/"
+phone: ""
+inbox: ""
+channel: linkedin
+channel_source: "https://stany.org/board"
+channel_verified: verified
+channel_checked: 2026-09-10
 blocked_by: kimberly-unger.md
 source_urls:
   - https://stany.org/board

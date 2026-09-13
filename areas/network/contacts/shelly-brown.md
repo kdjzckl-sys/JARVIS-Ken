@@ -14,6 +14,16 @@ last_touch: ""
 next_touch: ""
 priority: high
 pirate_overlap: false
+email: ""
+email_pattern: ""
+email_pattern_basis: ""
+linkedin: ""
+phone: ""
+inbox: media@miaxglobal.com
+channel: form
+channel_source: "https://www.miaxglobal.com/contact"
+channel_verified: routed
+channel_checked: 2026-09-10
 blocked_by: kimberly-unger.md
 source_urls:
   - https://www.miaxglobal.com/company/about/leadership

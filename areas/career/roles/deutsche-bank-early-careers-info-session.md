@@ -12,7 +12,7 @@ closes: 2026-10-07
 date_confidence: stated
 score: 74
 score_note: "Eligibility 33/35 — the only stated gate is 'undergraduate talent for our summer internship programs' and he clears it; docked 2 only because no class year is stated at all, so this is silence rather than an affirmative yes. Logistics 10/10 (virtual, one hour, 4pm ET). Timing 9/10 — tonight's instance closes in hours, but THREE more instances follow, so the deadline is soft in a way almost nothing on this board is. Career vector 12/20 — it is a recruiter Q&A, not a markets seat, but it is the Early Careers team at the one bulge bracket publicly recruiting Class of 2029 for Summer 2028, and 'our application and interview process for our upcoming intern and graduate programs' is exactly the information gap this board keeps hitting. Edge fit 10/25 — an attendee-driven Q&A selects for showing up, not for founding anything."
-apply_url: http://db.recsolu.com/app/collect/event/uTnVHqbf3dEnDrzaHzD28A
+apply_url: https://db.recsolu.com/app/collect/event/uTnVHqbf3dEnDrzaHzD28A
 source_urls:
   - https://project-ouroboros-p-pub.s3.amazonaws.com/db/feeds/events.xml
   - https://careers.db.com/students-graduates/Events/
@@ -174,3 +174,5 @@ to the October instance.
   repointed to the October session. **This is the useful outcome of tracking a recurring event: the
   file did not become stale when its date passed, it advanced.**
 - 2026-09-08 — `revisit: 2026-10-06`, i.e. the day before the next deadline, not the day of.
+
+- 2026-09-08 (JARVIS) — **`apply_url` upgraded http:// -> https://, and it was never drift.** The sweep has reported this file as `[FAIL] REFUSED_SSRF` every run. That code is `bin/career/boards.py`'s own SSRF gate refusing a non-https scheme — **a fact about the URL we stored, not about the employer's page.** The identical URL returns **200 over https**, verified today. Three Deutsche Bank files carried this, so 3 of the 4 daily "URL drift" alarms were our own guard, reported as the posting's failure. A checker that cries wolf three times out of four is a checker nobody reads.

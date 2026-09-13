@@ -1,0 +1,316 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.11 87bfad18",
+  "osm3s": {
+    "timestamp_osm_base": "2026-09-09T13:52:12Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "node",
+  "id": 4535281396,
+  "lat": 40.5012640,
+  "lon": -74.3531635,
+  "tags": {
+    "addr:city": "Edison",
+    "addr:housenumber": "220",
+    "addr:postcode": "08837",
+    "addr:state": "NJ",
+    "addr:street": "Fernwood Avenue",
+    "fax": "+1-732-634-8954",
+    "name": "Mosseri Realty LLC",
+    "office": "estate_agent",
+    "phone": "+1-732-634-3953"
+  }
+},
+{
+  "type": "node",
+  "id": 5779392111,
+  "lat": 40.4026692,
+  "lon": -74.2978111,
+  "tags": {
+    "brand": "RE/MAX",
+    "brand:wikidata": "Q965845",
+    "name": "RE/MAX Innovations",
+    "office": "estate_agent"
+  }
+},
+{
+  "type": "node",
+  "id": 6330106964,
+  "lat": 40.5194546,
+  "lon": -74.2828826,
+  "tags": {
+    "name": "Barron Realty",
+    "office": "estate_agent"
+  }
+},
+{
+  "type": "node",
+  "id": 7018356285,
+  "lat": 40.5535770,
+  "lon": -74.2815710,
+  "tags": {
+    "addr:postcode": "07095",
+    "name": "JJ Elek Realty",
+    "office": "estate_agent"
+  }
+},
+{
+  "type": "node",
+  "id": 7779481134,
+  "lat": 40.5167619,
+  "lon": -74.2343963,
+  "tags": {
+    "brand": "RE/MAX",
+    "brand:wikidata": "Q965845",
+    "level": "0",
+    "name": "RE/MAX",
+    "office": "estate_agent"
+  }
+},
+{
+  "type": "node",
+  "id": 7797500154,
+  "lat": 40.5428557,
+  "lon": -74.2069457,
+  "tags": {
+    "name": "Robert Defalco Realty",
+    "office": "estate_agent"
+  }
+},
+{
+  "type": "node",
+  "id": 7799768748,
+  "lat": 40.5230431,
+  "lon": -74.2164349,
+  "tags": {
+    "name": "Chris Homes & Land",
+    "office": "estate_agent"
+  }
+},
+{
+  "type": "node",
+  "id": 7799768759,
+  "lat": 40.5239094,
+  "lon": -74.2150944,
+  "tags": {
+    "name": "J Milo Real Estate",
+    "office": "estate_agent"
+  }
+},
+{
+  "type": "node",
+  "id": 7802706671,
+  "lat": 40.5222148,
+  "lon": -74.2139986,
+  "tags": {
+    "level": "1",
+    "name": "Berns Agency",
+    "office": "estate_agent"
+  }
+},
+{
+  "type": "node",
+  "id": 10713223444,
+  "lat": 40.5533396,
+  "lon": -74.3464975,
+  "tags": {
+    "email": "Office@MetuchenManor.com",
+    "name": "Metuchen Manor Leasing Office",
+    "office": "estate_agent",
+    "phone": "+1-732-549-2855",
+    "website": "https://metuchenmanor.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 10753321258,
+  "lat": 40.5505547,
+  "lon": -74.2112845,
+  "tags": {
+    "name": "Gillani Real Estate",
+    "office": "estate_agent"
+  }
+},
+{
+  "type": "node",
+  "id": 11187229665,
+  "lat": 40.5137920,
+  "lon": -74.4052465,
+  "tags": {
+    "addr:city": "Edison",
+    "addr:housenumber": "1789",
+    "addr:postcode": "08817",
+    "addr:state": "NJ",
+    "addr:street": "NJ-27",
+    "addr:unit": "117-A",
+    "name": "We Buy Land EZ",
+    "office": "estate_agent",
+    "opening_hours": "Mo-Fr 09:00-18:00",
+    "phone": "+1-844-757-1557",
+    "website": "https://webuylandez.com"
+  }
+},
+{
+  "type": "node",
+  "id": 12456546110,
+  "lat": 40.5386176,
+  "lon": -74.2340262,
+  "tags": {
+    "name": "Shapiro Realty LLC",
+    "office": "estate_agent"
+  }
+},
+{
+  "type": "node",
+  "id": 12456546111,
+  "lat": 40.5386069,
+  "lon": -74.2339576,
+  "tags": {
+    "name": "Cee-Jay Real Estate Development Corp.",
+    "office": "estate_agent"
+  }
+},
+{
+  "type": "node",
+  "id": 13588387790,
+  "lat": 40.5302363,
+  "lon": -74.3493938,
+  "tags": {
+    "addr:city": "Edison",
+    "addr:housenumber": "228A",
+    "addr:postcode": "08837",
+    "addr:state": "NJ",
+    "addr:street": "Pierson Avenue",
+    "email": "SREDC@aol.com",
+    "name": "Suburban Development",
+    "office": "estate_agent",
+    "official_name": "Suburban Real Estate Development Corp",
+    "phone": "+1 732-494-3680",
+    "website": "https://suburbandevelopmentnj.com/"
+  }
+},
+{
+  "type": "way",
+  "id": 202429616,
+  "center": {
+    "lat": 40.4604748,
+    "lon": -74.4037508
+  },
+  "tags": {
+    "brand": "Coldwell Banker",
+    "brand:wikidata": "Q738853",
+    "building": "yes",
+    "name": "Coldwell Banker",
+    "office": "estate_agent",
+    "source": "Bing"
+  }
+},
+{
+  "type": "way",
+  "id": 204592456,
+  "center": {
+    "lat": 40.5546664,
+    "lon": -74.3475996
+  },
+  "tags": {
+    "addr:city": "Metuchen",
+    "addr:housenumber": "40",
+    "addr:postcode": "08840",
+    "addr:state": "NJ",
+    "addr:street": "Middlesex Avenue",
+    "brand": "Coldwell Banker",
+    "brand:wikidata": "Q738853",
+    "building": "yes",
+    "name": "Coldwell Banker",
+    "office": "estate_agent",
+    "phone": "+1 732-494-7700"
+  }
+},
+{
+  "type": "way",
+  "id": 376078669,
+  "center": {
+    "lat": 40.4371306,
+    "lon": -74.2039897
+  },
+  "tags": {
+    "building": "yes",
+    "office": "estate_agent"
+  }
+},
+{
+  "type": "way",
+  "id": 940211329,
+  "center": {
+    "lat": 40.4595891,
+    "lon": -74.3438311
+  },
+  "tags": {
+    "addr:city": "Sayreville",
+    "addr:housenumber": "380",
+    "addr:postcode": "08872",
+    "addr:state": "NJ",
+    "addr:street": "Washington Road",
+    "brand": "RE/MAX",
+    "brand:wikidata": "Q965845",
+    "building": "yes",
+    "description": "RE/MAX Dreams provides real estate services for both buyers and sellers in central New Jersey and surrounding areas. Our team of seasoned agents are experts in local real estate.",
+    "email": "dreamhomesnj@gmail.com",
+    "name": "Re/Max Dreams",
+    "office": "estate_agent",
+    "opening_hours": "Mo-Fr 09:00-17:00",
+    "phone": "+1-732-903-9145",
+    "website": "https://redreamsforce.com/"
+  }
+},
+{
+  "type": "way",
+  "id": 993362313,
+  "center": {
+    "lat": 40.4508168,
+    "lon": -74.3975605
+  },
+  "tags": {
+    "addr:city": "East Brunswick",
+    "addr:housenumber": "372",
+    "addr:postcode": "08816",
+    "addr:state": "NJ",
+    "addr:street": "State Route 18",
+    "brand": "Century 21",
+    "brand:wikidata": "Q1054480",
+    "building": "yes",
+    "check_date": "2026-02-19",
+    "name": "Century 21",
+    "office": "estate_agent",
+    "phone": "+1 732-238-1200",
+    "website": "https://www.c21geist.com/"
+  }
+},
+{
+  "type": "way",
+  "id": 1078539985,
+  "center": {
+    "lat": 40.4588852,
+    "lon": -74.2821371
+  },
+  "tags": {
+    "addr:city": "Parlin",
+    "addr:housenumber": "20",
+    "addr:postcode": "08859",
+    "addr:state": "NJ",
+    "addr:street": "Pointe of Woods Drive",
+    "building": "yes",
+    "fax": "+1-732-525-0800",
+    "name": "Camelot at La Mer",
+    "office": "estate_agent",
+    "opening_hours": "Mo-Th 09:00-18:00; Fr 09:00-17:00; Sa 10:00-17:00; Su 11:00-17:00",
+    "phone": "+1 732-525-0800",
+    "website": "https://www.camelotatlamer.com"
+  }
+}
+
+  ]
+}

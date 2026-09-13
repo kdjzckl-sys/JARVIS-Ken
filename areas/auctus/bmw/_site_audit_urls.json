@@ -1,0 +1,249 @@
+{
+  "_meta": {
+    "generated": "2026-09-11",
+    "source": "2026-07-31-ny-outer-ring-registry-queue.csv (Nassau+Suffolk top 30 by licensee count)",
+    "note": "URLs are INFERRED from company name. Set verified:true after manual confirmation.",
+    "how_to_verify": "Visit the URL, confirm it is the actual brokerage site, set verified:true.",
+    "how_to_add": "Add a new entry: 'Firm Name': {url, county, city, licensees, verified, source}"
+  },
+  "FRONTLINE REALTY GROUP LLC": {
+    "url": "https://www.frontlinerealtygroup.com",
+    "county": "SUFFOLK",
+    "city": "PORT JEFFERSON",
+    "licensees": 60,
+    "verified": false,
+    "source": "inferred"
+  },
+  "JAMES A NETTER REAL ESTATE INC": {
+    "url": "https://www.jamesanetter.com",
+    "county": "SUFFOLK",
+    "city": "WEST ISLIP",
+    "licensees": 59,
+    "verified": false,
+    "source": "inferred"
+  },
+  "LANDMARK ELITE HOMES CORP": {
+    "url": "https://www.landmarkelitehomes.com",
+    "county": "NASSAU",
+    "city": "BALDWIN",
+    "licensees": 58,
+    "verified": false,
+    "source": "inferred"
+  },
+  "LISTING PRO REALTY SERVICES INC": {
+    "url": "https://www.listingprorealty.com",
+    "county": "SUFFOLK",
+    "city": "SMITHTOWN",
+    "licensees": 57,
+    "verified": false,
+    "source": "inferred"
+  },
+  "LAUREL PROPERTIES LLC": {
+    "url": "https://www.laurelproperties.com",
+    "county": "SUFFOLK",
+    "city": "HUNTINGTON",
+    "licensees": 49,
+    "verified": false,
+    "source": "inferred"
+  },
+  "BLUE ISLAND HOMES NY LLC": {
+    "url": "https://www.blueislandhomesny.com",
+    "county": "NASSAU",
+    "city": "BELLMORE",
+    "licensees": 46,
+    "verified": false,
+    "source": "inferred"
+  },
+  "HOMES BY MARA": {
+    "url": "https://www.homesbymara.com",
+    "county": "NASSAU",
+    "city": "SYOSSET",
+    "licensees": 46,
+    "verified": false,
+    "source": "inferred"
+  },
+  "LEGACY ESTATE REALTY": {
+    "url": "https://www.legacyestaterealty.com",
+    "county": "NASSAU",
+    "city": "GARDEN CITY PARK",
+    "licensees": 43,
+    "verified": false,
+    "source": "inferred"
+  },
+  "REALPRO 100 LLC": {
+    "url": "https://www.realpro100.com",
+    "county": "SUFFOLK",
+    "city": "WEST BABYLON",
+    "licensees": 42,
+    "verified": false,
+    "source": "inferred"
+  },
+  "HOME AND HEARTH OF LONG ISLAND": {
+    "url": "https://www.homeandhearth.com",
+    "county": "NASSAU",
+    "city": "ROCKVILLE CENTRE",
+    "licensees": 41,
+    "verified": false,
+    "source": "inferred"
+  },
+  "VORO NYC": {
+    "url": "https://www.voronyc.com",
+    "county": "NASSAU",
+    "city": "MANHASSET",
+    "licensees": 40,
+    "verified": false,
+    "source": "inferred"
+  },
+  "MIGRATE REALTY LLC": {
+    "url": "https://www.migraterealty.com",
+    "county": "SUFFOLK",
+    "city": "BOHEMIA",
+    "licensees": 39,
+    "verified": false,
+    "source": "inferred"
+  },
+  "FIRST FLAG REALTY INC": {
+    "url": "https://www.firstflagrealty.com",
+    "county": "NASSAU",
+    "city": "NEW HYDE PARK",
+    "licensees": 38,
+    "verified": false,
+    "source": "inferred"
+  },
+  "STEPHEN JOSEPH PROPERTIES": {
+    "url": "https://www.stephenjosephrealty.com",
+    "county": "NASSAU",
+    "city": "MASSAPEQUA PARK",
+    "licensees": 38,
+    "verified": false,
+    "source": "inferred"
+  },
+  "REALTY TRENDS CORP": {
+    "url": "https://www.realtytrends.com",
+    "county": "NASSAU",
+    "city": "LYNBROOK",
+    "licensees": 37,
+    "verified": false,
+    "source": "inferred"
+  },
+  "POWER TEAM REALTY CORP": {
+    "url": "https://www.powerteamrealty.com",
+    "county": "SUFFOLK",
+    "city": "BAY SHORE",
+    "licensees": 37,
+    "verified": false,
+    "source": "inferred"
+  },
+  "EDNA MASHAAL REALTY LLC": {
+    "url": "https://www.mashaalhomes.com",
+    "county": "NASSAU",
+    "city": "GREAT NECK",
+    "licensees": 36,
+    "verified": false,
+    "source": "inferred"
+  },
+  "JOHN SAVORETTI REALTY": {
+    "url": "https://www.johnsavoretti.com",
+    "county": "NASSAU",
+    "city": "FRANKLIN SQUARE",
+    "licensees": 36,
+    "verified": false,
+    "source": "inferred"
+  },
+  "LONG ISLAND HOME PROPERTIES LLC": {
+    "url": "https://www.lihomeproperties.com",
+    "county": "SUFFOLK",
+    "city": "HOLBROOK",
+    "licensees": 33,
+    "verified": false,
+    "source": "inferred"
+  },
+  "H & G REALTY NEW YORK": {
+    "url": "https://www.hgrealtynewyork.com",
+    "county": "SUFFOLK",
+    "city": "MIDDLE ISLAND",
+    "licensees": 32,
+    "verified": false,
+    "source": "inferred"
+  },
+  "MILLENNIUM HOMES": {
+    "url": "https://www.millenniumhomesli.com",
+    "county": "SUFFOLK",
+    "city": "BAY SHORE",
+    "licensees": 32,
+    "verified": false,
+    "source": "inferred"
+  },
+  "ALEXANDER MADISON REALTY INC": {
+    "url": "https://www.alexandermadisonrealty.com",
+    "county": "NASSAU",
+    "city": "MERRICK",
+    "licensees": 30,
+    "verified": false,
+    "source": "inferred"
+  },
+  "REALTY ADVISORS INC": {
+    "url": "https://www.realtyadvisors.com",
+    "county": "NASSAU",
+    "city": "WANTAGH",
+    "licensees": 30,
+    "verified": false,
+    "source": "inferred"
+  },
+  "ARVY REALTY": {
+    "url": "https://www.arvyrealty.com",
+    "county": "SUFFOLK",
+    "city": "BRENTWOOD",
+    "licensees": 30,
+    "verified": false,
+    "source": "inferred"
+  },
+  "RPB REALTY": {
+    "url": "https://www.rpbrealty.com",
+    "county": "NASSAU",
+    "city": "HEWLETT",
+    "licensees": 29,
+    "verified": false,
+    "source": "inferred"
+  },
+  "PARK ASSETS REAL ESTATE CORP": {
+    "url": "https://www.parkassetsrealestate.com",
+    "county": "NASSAU",
+    "city": "BALDWIN",
+    "licensees": 27,
+    "verified": false,
+    "source": "inferred"
+  },
+  "BRANCH REAL ESTATE GROUP": {
+    "url": "https://www.branchrealestate.com",
+    "county": "NASSAU",
+    "city": "SEA CLIFF",
+    "licensees": 26,
+    "verified": false,
+    "source": "inferred"
+  },
+  "CONNIE FRANCISCO REAL ESTATE GROUP": {
+    "url": "https://www.connfranciscorealty.com",
+    "county": "NASSAU",
+    "city": "NEW HYDE PARK",
+    "licensees": 26,
+    "verified": false,
+    "source": "inferred"
+  },
+  "FOUR SEASONS REALTY TEAM": {
+    "url": "https://www.fourseasonsrealtyteam.com",
+    "county": "NASSAU",
+    "city": "GARDEN CITY",
+    "licensees": 26,
+    "verified": false,
+    "source": "inferred"
+  },
+  "PROGRESSIVE REALTY GROUP USA INC": {
+    "url": "https://www.progressiverealtyusa.com",
+    "county": "NASSAU",
+    "city": "MASSAPEQUA",
+    "licensees": 26,
+    "verified": false,
+    "source": "inferred"
+  }
+}

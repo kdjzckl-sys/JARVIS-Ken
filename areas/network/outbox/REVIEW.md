@@ -1,6 +1,6 @@
 # Email outbox — review before drafting
 
-**26 email drafts rendered.** Nothing here has been sent or drafted yet.
+**24 email drafts rendered.** Nothing here has been sent or drafted yet.
 
 Every address below appears verbatim in its contact file. None were constructed.
 
@@ -17,30 +17,37 @@ Every address below appears verbatim in its contact file. None were constructed.
 | 9 | Douglas Tomson | auctus | `dtomson@njrealtor.com` | 2026-12-21 | A one-pager your members can use before they sign anything w |
 | 10 | Eric H. Waser | auctus | `ewaser@peapackprivate.com` | 2026-09-16 | Question about your M&A clients' back-office |
 | 11 | Gideon Pell | s-and-t | `Gideon.Pell@baruch.cuny.edu` | 2026-10-14 | Options Data Warehouse — access question from a Seton Hall M |
-| 12 | Hannah Figueroa | college | `hannah.figueroa@midcapadvisors.com` | 2026-08-26 | Deal sourcing, from the intern side — one question |
-| 13 | J. Michael Fischer Jr. | college | `michael@dbdinvestmentbank.com` | 2026-09-16 | ACG NJ dinner series — can an analyst-level student be in th |
-| 14 | Jim Kirkos | auctus | `jkirkos@meadowlands.org` | 2026-08-27 | ThoughtLeaders 2026 — one question, and something you can us |
-| 15 | Joseph Saluzzi | s-and-t | `jsaluzzi@ThemisTrading.com` | 2026-09-08 | One question on execution quality, from a Seton Hall sophomo |
-| 16 | Katherine Lombardi | college | `rulibor@gmail.com` | 2026-09-14 | Seton Hall finance student — how does LIBOR run its student  |
-| 17 | Kenneth D. McPherson III | auctus | `kmcpherson@mccarter.com` | 2026-09-22 | SHU student / AI question about NJ land use and entitlement |
-| 18 | Kevin L. Haney | auctus | `kevin.haney@collierseng.com` | 2026-10-07 | One question on the FSB integration |
-| 19 | Laurence Saul | auctus | `laurence@princetonmercer.org` | 2026-09-09 | Free AI-operations session for your members — no pitch, no s |
-| 20 | Matt Kirnan | auctus | `matt@bolivarhrconsulting.com` | 2026-09-23 | AI automation for your clients' back-office |
-| 21 | Melissa Rosario | auctus | `sbdc@wpunj.edu` | 2026-09-22 | AI Business Academy — one question about what happens after  |
-| 22 | Michele Siekerka | auctus | `msiekerka@njbia.org` | 2026-09-30 | AI automation for NJ businesses — quick question |
-| 23 | Peter T. Wakiyama | auctus | `peter.wakiyama@flastergreenberg.com` | 2026-08-18 | AI implementation referrals — Flaster Greenberg AI practice |
-| 24 | Steven G. Mlenak | auctus | `smlenak@greenbaumlaw.com` | 2026-11-04 | One question on incentive-program filings |
-| 25 | Troy Prince | s-and-t | `info@wallstreetbound.org` | 2026-09-30 | Math Finance '29 targeting a trading seat — one question abo |
-| 26 | Tucker Silva | college | `tsilva12@fordham.edu` | 2026-10-22 | Seton Hall sophomore — one question about your freshman summ |
+| 12 | J. Michael Fischer Jr. | college | `michael@dbdinvestmentbank.com` | 2026-09-16 | ACG NJ dinner series — can an analyst-level student be in th |
+| 13 | Jim Kirkos | auctus | `jkirkos@meadowlands.org` | 2026-08-27 | ThoughtLeaders 2026 — one question, and something you can us |
+| 14 | Joseph Saluzzi | s-and-t | `jsaluzzi@ThemisTrading.com` | 2026-09-08 | One question on execution quality, from a Seton Hall sophomo |
+| 15 | Kenneth D. McPherson III | auctus | `kmcpherson@mccarter.com` | 2026-09-22 | SHU student / AI question about NJ land use and entitlement |
+| 16 | Kevin L. Haney | auctus | `kevin.haney@collierseng.com` | 2026-10-07 | One question on the FSB integration |
+| 17 | Laurence Saul | auctus | `laurence@princetonmercer.org` | 2026-09-09 | Free AI-operations session for your members — no pitch, no s |
+| 18 | Matt Kirnan | auctus | `matt@bolivarhrconsulting.com` | 2026-09-23 | AI automation for your clients' back-office |
+| 19 | Michele Siekerka | auctus | `msiekerka@njbia.org` | 2026-09-30 | AI automation for NJ businesses — quick question |
+| 20 | Nayeem Azan | college | `nayeem.azan@baruchimg.com` | 2026-09-25 | Seton Hall sophomore — one question about your freshman fall |
+| 21 | Peter T. Wakiyama | auctus | `peter.wakiyama@flastergreenberg.com` | 2026-08-18 | AI implementation referrals — Flaster Greenberg AI practice |
+| 22 | Steven G. Mlenak | auctus | `smlenak@greenbaumlaw.com` | 2026-11-04 | One question on incentive-program filings |
+| 23 | Troy Prince | s-and-t | `info@wallstreetbound.org` | 2026-09-30 | Math Finance '29 targeting a trading seat — one question abo |
+| 24 | Tucker Silva | college | `tsilva12@fordham.edu` | 2026-10-22 | Seton Hall sophomore — one question about your freshman summ |
+
+## ⛔ 2 HELD — wrong human on the address
+
+These drafts are written and ready, but the address on file belongs to
+someone else. They are **excluded from `emails.json`** and cannot be sent
+until the address is corrected in the contact file.
+
+| Who | Address on file | Problem | File |
+|---|---|---|---|
+| Katherine Lombardi | `rulibor@gmail.com` | domain 'gmail.com' unrelated to stated firm | `katherine-lombardi.md` |
+| Melissa Rosario | `sbdc@wpunj.edu` | domain 'wpunj.edu' unrelated to stated firm | `melissa-rosario.md` |
 
 ## ⚠ Wrong-mailbox flags
 
 - **Aman Nimse** — draft specifies Kenneth's Seton Hall address, not gmail
 - **J. Michael Fischer Jr.** — draft specifies Kenneth's Seton Hall address, not gmail
-- **Katherine Lombardi** — generic role mailbox `rulibor@gmail.com` — no named human on the other end
 - **Katherine Lombardi** — draft specifies Kenneth's Seton Hall address, not gmail
 - **Laurence Saul** — draft specifies Kenneth's Seton Hall address, not gmail
-- **Melissa Rosario** — generic role mailbox `sbdc@wpunj.edu` — no named human on the other end
 - **Troy Prince** — generic role mailbox `info@wallstreetbound.org` — no named human on the other end
 
 ## Bodies
@@ -273,31 +280,7 @@ B.S. Mathematical Finance '29, Seton Hall University
 ```
 Source: `areas/network/contacts/gideon-pell.md`
 
-### 12. Hannah Figueroa — `hannah.figueroa@midcapadvisors.com`
-*Subject:* Deal sourcing, from the intern side — one question
-
-```
-Hannah —
-
-Cold email, no ask hiding at the end of it. I'm an investment banking intern at
-Acquisition Network doing M&A deal sourcing, and a Math Finance undergrad at
-Seton Hall. You're one of the very few people I can find who holds an
-originations seat as the actual job rather than as a rotation.
-
-The thing I keep running into: sourcing rewards volume right up until it
-doesn't, and I can't yet tell where that line is. I can generate a lot of
-plausible targets. I have no idea which of them a banker would actually want to
-see, or how much filtering is supposed to happen before a name gets passed up.
-
-One question, answerable in a couple of lines: what separates a name worth
-surfacing from a name that just clears the screen?
-
-Kenneth Lionel
-Seton Hall University · IB Intern, Acquisition Network
-```
-Source: `areas/network/contacts/hannah-figueroa.md`
-
-### 13. J. Michael Fischer Jr. — `michael@dbdinvestmentbank.com`
+### 12. J. Michael Fischer Jr. — `michael@dbdinvestmentbank.com`
 *Subject:* ACG NJ dinner series — can an analyst-level student be in the room?
 
 ```
@@ -323,7 +306,7 @@ B.S. Mathematical Finance '29, Seton Hall University
 ```
 Source: `areas/network/contacts/j-michael-fischer-jr.md`
 
-### 14. Jim Kirkos — `jkirkos@meadowlands.org`
+### 13. Jim Kirkos — `jkirkos@meadowlands.org`
 *Subject:* ThoughtLeaders 2026 — one question, and something you can use
 
 ```
@@ -351,7 +334,7 @@ Stillman '29, Seton Hall University
 ```
 Source: `areas/network/contacts/jim-kirkos.md`
 
-### 15. Joseph Saluzzi — `jsaluzzi@ThemisTrading.com`
+### 14. Joseph Saluzzi — `jsaluzzi@ThemisTrading.com`
 *Subject:* One question on execution quality, from a Seton Hall sophomore
 
 ```
@@ -365,37 +348,7 @@ Kenneth Lionel
 ```
 Source: `areas/network/contacts/joseph-saluzzi.md`
 
-### 16. Katherine Lombardi — `rulibor@gmail.com`
-*Subject:* Seton Hall finance student — how does LIBOR run its student fund?
-
-```
-Hi —
-
-Kenneth Lionel, B.S. Mathematical Finance at Seton Hall, class of '29. I'm writing
-to the club inbox rather than to a named officer on purpose: your exec board page
-isn't dated, and I'd rather not open by addressing whoever held the role last year.
-
-LIBOR runs a Student Managed Fund and the Bender Trust. What I can't work out from
-the outside is the governance — who actually approves a trade, how often the book
-gets reviewed, and what happens to open positions when officers turn over in May.
-Seton Hall has a student fund too, and that last one is the question nobody here
-has a clean answer to.
-
-The other direction, so this isn't one-way: I'm an M&A deal-sourcing intern at
-Acquisition Network and I run an AI ops consultancy. If your members ever want an
-unvarnished account of what sourcing work is actually like day to day — what the
-job is and what it isn't — I'll do that for free, on your terms, in person or on
-a call.
-
-Whoever handles this, or whoever should: 20 minutes this fall works, or just type
-the answers.
-
-Kenneth Lionel
-B.S. Mathematical Finance '29, Seton Hall University
-```
-Source: `areas/network/contacts/katherine-lombardi.md`
-
-### 17. Kenneth D. McPherson III — `kmcpherson@mccarter.com`
+### 15. Kenneth D. McPherson III — `kmcpherson@mccarter.com`
 *Subject:* SHU student / AI question about NJ land use and entitlement
 
 ```
@@ -411,7 +364,7 @@ We share an alma mater and I'd value two sentences from someone who sees this fr
 ```
 Source: `areas/network/contacts/kenneth-mcpherson-iii.md`
 
-### 18. Kevin L. Haney — `kevin.haney@collierseng.com`
+### 16. Kevin L. Haney — `kevin.haney@collierseng.com`
 *Subject:* One question on the FSB integration
 
 ```
@@ -430,7 +383,7 @@ Founder, Auctus Systems & Ops
 ```
 Source: `areas/network/contacts/kevin-haney.md`
 
-### 19. Laurence Saul — `laurence@princetonmercer.org`
+### 17. Laurence Saul — `laurence@princetonmercer.org`
 *Subject:* Free AI-operations session for your members — no pitch, no slides
 
 ```
@@ -462,7 +415,7 @@ Founder, Auctus Systems & Ops
 ```
 Source: `areas/network/contacts/laurence-saul.md`
 
-### 20. Matt Kirnan — `matt@bolivarhrconsulting.com`
+### 18. Matt Kirnan — `matt@bolivarhrconsulting.com`
 *Subject:* AI automation for your clients' back-office
 
 ```
@@ -479,38 +432,7 @@ Founder, Auctus Systems & Ops
 ```
 Source: `areas/network/contacts/matt-kirnan.md`
 
-### 21. Melissa Rosario — `sbdc@wpunj.edu`
-*Subject:* AI Business Academy — one question about what happens after week six
-
-```
-Melissa —
-
-Cold email, no mutual. Kenneth Lionel — I run Auctus Systems & Ops, an AI
-implementation shop working with small and mid-market operators in New Jersey.
-I'm also a Seton Hall student, so weight that however you like.
-
-Your center ran the AI Business Academy this summer — six weeks, custom
-assistants, marketing and CRM automation, for owners who signed up because they
-wanted exactly this.
-
-One question: of the owners who finished, how many are still using what they built?
-
-I ask because it's the failure I keep walking into. Owners don't fail to adopt
-AI. They fail to keep it running once the person who set it up stops paying
-attention. If you have a read on which cohort members stuck and which didn't,
-that's worth more to me than any client conversation I'll have this quarter —
-and I'll send you back what I see on the same question across the businesses I
-work with.
-
-No pitch attached, and I'm not asking to be put in front of your cohort.
-
-Kenneth Lionel
-Founder, Auctus Systems & Ops
-Seton Hall University '29
-```
-Source: `areas/network/contacts/melissa-rosario.md`
-
-### 22. Michele Siekerka — `msiekerka@njbia.org`
+### 19. Michele Siekerka — `msiekerka@njbia.org`
 *Subject:* AI automation for NJ businesses — quick question
 
 ```
@@ -537,7 +459,21 @@ Founder, Auctus Systems & Ops · Seton Hall '29
 ```
 Source: `areas/network/contacts/michele-siekerka.md`
 
-### 23. Peter T. Wakiyama — `peter.wakiyama@flastergreenberg.com`
+### 20. Nayeem Azan — `nayeem.azan@baruchimg.com`
+*Subject:* Seton Hall sophomore — one question about your freshman fall at IMG
+
+```
+Nayeem — cold email, no mutual. I'm a Seton Hall sophomore, Math Finance, and I found you on the Baruch IMG team page.
+
+The Glazer merger-arb seat is the interesting one on paper, but the part I actually want to understand is the freshman one — you joined IMG as an Analyst your freshman fall. I do M&A deal-sourcing work part-time right now and I'm trying to figure out how people get a real seat that early.
+
+One question, answerable in a line: was the freshman-fall IMG spot a cold application, or did something put you on their radar first?
+
+No ask beyond that — I won't follow up more than once.
+```
+Source: `areas/network/contacts/nayeem-azan.md`
+
+### 21. Peter T. Wakiyama — `peter.wakiyama@flastergreenberg.com`
 *Subject:* AI implementation referrals — Flaster Greenberg AI practice
 
 ```
@@ -551,7 +487,7 @@ Kenneth Lionel | Auctus Systems & Ops
 ```
 Source: `areas/network/contacts/peter-wakiyama.md`
 
-### 24. Steven G. Mlenak — `smlenak@greenbaumlaw.com`
+### 22. Steven G. Mlenak — `smlenak@greenbaumlaw.com`
 *Subject:* One question on incentive-program filings
 
 ```
@@ -577,7 +513,7 @@ Founder, Auctus Systems & Ops
 ```
 Source: `areas/network/contacts/steven-mlenak.md`
 
-### 25. Troy Prince — `info@wallstreetbound.org`
+### 23. Troy Prince — `info@wallstreetbound.org`
 *Subject:* Math Finance '29 targeting a trading seat — one question about your calendar map
 
 ```
@@ -606,7 +542,7 @@ B.S. Mathematical Finance '29, Seton Hall University
 ```
 Source: `areas/network/contacts/troy-prince.md`
 
-### 26. Tucker Silva — `tsilva12@fordham.edu`
+### 24. Tucker Silva — `tsilva12@fordham.edu`
 *Subject:* Seton Hall sophomore — one question about your freshman summer
 
 ```

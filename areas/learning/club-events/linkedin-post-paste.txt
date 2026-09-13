@@ -1,0 +1,39 @@
+=== VARIANT A — main post (paste into LinkedIn, then fix the two placeholders + tags) ===
+
+Most students meet an executive in a room with two hundred other students. On Monday, ours get forty-five minutes and a table.
+
+The Journey is Unity Trendsetters' first event — I'm on the founding eboard at Seton Hall — Monday, September 14, at Ludlow House on the Lower East Side.
+
+The format is one thing. At 11:20 every student in the room is paired with one guest, a leader from entertainment, culture or business, for forty-five minutes. Not a panel. Nobody in an audience. One conversation about how a career actually got built — the pivot that worked, the person who opened the door, what they would do differently.
+
+At 12:25 every student names one tangible next step and writes it down. A mentor. An introduction. An internship lead. That is the point of the morning and it is the only thing we will measure.
+
+Doors and breakfast 10:30 AM. Program 11 to 1. 139 Ludlow Street.
+
+Seton Hall students: [N] seats, first come first served, and there is no waitlist behind you. Tickets close Saturday, September 12 at 11:30 PM — [LINK]
+
+And if you lead a team and would sit across from a student for forty-five minutes at the next one, tell me. Guests are the constraint on all of this, not students.
+
+Thank you to @John Gaiters and @Unity for opening the room.
+
+
+=== FIRST COMMENT — post this yourself within a minute ===
+
+The Journey — Monday, September 14. Ludlow House, 139 Ludlow Street, New York. Doors and breakfast 10:30 AM, program 11:00 to 1:00. Free, breakfast included. Seton Hall tickets close Saturday, September 12 at 11:30 PM: [LINK]
+
+
+=== BEFORE YOU HIT POST ===
+
+[N]      -> the Seton Hall seat count. Repo says 30. If it isn't settled, delete "[N] seats"
+            and write "A small number of seats" — do not invent the number.
+[LINK]   -> the live Eventbrite URL. Appears twice (post + comment).
+
+TAGS     -> a pasted "@John Gaiters" is plain text, not a tag. Delete the pasted name, retype
+            "@Joh" in the LinkedIn box and pick him from the dropdown. Same for @Unity, the
+            Unity Trendsetters – Seton Hall page, and every confirmed guest.
+            Do NOT tag Soho House or Ludlow House.
+
+IMAGE    -> journey-square.png (1080x1080). NOT the A4 flyer — it crops and the ticket
+            deadline is what falls off.
+
+TIMING   -> ~4-6 PM ET, about 20 minutes after the company page posts.

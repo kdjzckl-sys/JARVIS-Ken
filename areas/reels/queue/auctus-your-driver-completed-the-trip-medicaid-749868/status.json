@@ -1,0 +1,22 @@
+{
+  "id": "auctus-your-driver-completed-the-trip-medicaid-749868",
+  "slug": "your-driver-completed-the-trip-medicaid",
+  "title": "Your driver completed the trip. Medicaid didn't hear.",
+  "brand": "auctus",
+  "template": "stat",
+  "platforms": [
+    "linkedin",
+    "instagram"
+  ],
+  "status": "rendered",
+  "caption": "They thought they had a reimbursement-lag problem. They had a dispatch seam.\nThe trip closes in the driver app the second the rider's dropped off. Claims run back at the office, in a weekly batch — not when the trip ends.\n→ @auctussystemsandops (//nemtgap)",
+  "hashtags": [
+    "#nemt",
+    "#medicaltransport",
+    "#opsautomation",
+    "#agenticAI",
+    "#healthcareops"
+  ],
+  "createdAt": "2026-09-09T03:17:24.310Z",
+  "updatedAt": "2026-09-09T03:17:24.310Z"
+}

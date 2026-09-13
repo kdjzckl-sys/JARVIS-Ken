@@ -14,6 +14,16 @@ last_touch: ""
 next_touch: 2026-09-29
 priority: medium
 pirate_overlap: false
+email: ""
+email_pattern: ""
+email_pattern_basis: ""
+linkedin: "https://www.linkedin.com/in/larrytabb/"
+phone: ""
+inbox: ""
+channel: linkedin
+channel_source: "https://www.linkedin.com/in/larrytabb/"
+channel_verified: none
+channel_checked: 2026-09-10
 source_urls:
   - https://www.johnlothiannews.com/bloomberg-intelligences-tabb-sees-ai-reshaping-research-record-volumes-rewriting-market-rules/
 ---

@@ -90,3 +90,38 @@ test("groupByStage:false still returns the single interleaved ranking", () => {
     "ungrouped input alternates stages, so it must produce more than two blocks",
   );
 });
+
+test("a number with an extension is dialable, not dropped", () => {
+  // The regression: normalizePhone stripped every non-digit, so "845-564-2800
+  // ext. 116" became 13 digits, matched no case, returned "", and buildQueue's
+  // `if (!phone) continue` removed the lead from the book. Six real leads —
+  // every one of them a DIRECT dial to a named person — were in that state,
+  // showing a phone in deals.json and appearing nowhere in the queue.
+  assert.deepEqual(R.extNormalizes, [
+    "8455642800",
+    "9088101811",
+    "6093099307",
+    "7325897250",
+    "9739210990",
+    "3154729127",
+    "2015550123",
+  ]);
+  assert.deepEqual(R.extParsed, ["116", "103", "700", "101", "240", "220", "55"]);
+});
+
+test("an extension is only reported when the base number is real", () => {
+  assert.deepEqual(R.extAbsent, ["", ""], "no extension on a plain or undialable number");
+});
+
+test("the extension reaches the row, and the caller can see it", () => {
+  assert.deepEqual(R.extQueued, [
+    { phone: "8455642800", ext: "116", display: "(845) 564-2800 x116" },
+  ]);
+});
+
+test("two extensions behind one main line are two calls", () => {
+  // The switchboard collapse keys on number + extension. Keyed on the number
+  // alone, the two direct dials would hide behind whichever sorted first —
+  // discarding the most valuable contact detail on the record.
+  assert.equal(R.extNotCollapsed, 3);
+});

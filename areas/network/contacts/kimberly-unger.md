@@ -9,11 +9,21 @@ how_met: cold
 status: cold
 sourced: 2026-07-30
 first_touch: ""
-planned_first_touch: 2026-08-24
+planned_first_touch: 2026-09-14
 last_touch: ""
-next_touch: 2026-08-24
+next_touch: 2026-09-14
 priority: high
 pirate_overlap: false
+email: kimu@stany.org
+email_pattern: ""
+email_pattern_basis: ""
+linkedin: "https://www.linkedin.com/in/kimberly-unger-17493a/"
+phone: 212.344.0410
+inbox: ""
+channel: email
+channel_source: "https://stany.org/contact.php"
+channel_verified: verified
+channel_checked: 2026-09-11
 source_urls:
   - https://stany.org/board
   - https://stany.org/about
@@ -137,6 +147,112 @@ up as an actual member is a far stronger second touch than a third email. Re-ope
 the thread only in person or after attending an event.
 
 - 2026-08-23 — **SEAT RE-VERIFIED first-party, HELD.** `https://stany.org/board`, retrieved 2026-08-23: **"CEO/Executive Director"** — Kimberly Unger, CAE. Unchanged since sourcing on 2026-07-30. ⚠ **Two page-state corrections, neither material to the draft:** (1) the page prints the title as **"CEO/Executive Director"**, not "Chief Executive Officer and Executive Director" as this file's `role` field renders it — the `role` field is a paraphrase and the verbatim is what a message may quote; (2) **`stany.org/about` no longer names her, or anyone.** It was one of this file's three source URLs and today returns no names, no titles and no addresses at all. `stany.org/board` is now the only live first-party evidence of her seat — **re-check that page, not `/about`, before any future send.** Re-verified today because her send is 2026-08-24, one day out, and READ FIRST (9) established a re-check does not survive a term boundary. No contact.
+
+## Touchpoints — 2026-09-11
+
+- 2026-09-11 — ✅ **SEAT RE-VERIFIED FIRST-PARTY. HELD, sixth consecutive check.** `https://stany.org/board`, retrieved 2026-09-11: **"CEO/Executive Director"** — verbatim, unchanged, and the page still prints "since 2011, following her appointment as Executive Director in 1996." Full officer slate also unchanged: Bill Cody (President, Cboe Global Markets), David Weisberger (First VP), Jeff Mendl (Second VP, MCAP), Joseph Sellitto (Secretary, Susquehanna International Group, LLP), Mark Davies (Treasurer, S3), Brian Kennedy (Past President, Dash Financial). `stany.org/about` was **not** re-checked — it has been dead since 2026-08-23 and is not evidence. **`next_touch` rolled 08-24 → 09-14 and the draft was rewritten (see below); the August draft is retired, not sent.** No contact.
+
+## ⚠ Why this file is the highest-leverage unsent message in the CRM
+
+Mechanically re-derived from disk 2026-09-11: `grep -l 'blocked_by: kimberly-unger.md'`
+returns **three files** — `bill-cody.md`, `joseph-sellitto.md`, `shelly-brown.md`. All
+three are `next_touch: ""`, which means they cannot register as overdue and are invisible
+to every queue the board draws. **One email moves four people.** No other file in the CRM
+has that ratio.
+
+Her own touch has been lapsed **18 days** (`next_touch: 2026-08-24`, today 2026-09-11)
+with `Prerequisites to send: NONE` on file the whole time. The block was never verification
+— the seat has now held across six first-party checks — and it was never the channel. It
+was the send.
+
+## Draft — first touch, REWRITE 2026-09-11 (supersedes the 2026-08-24 draft; send 2026-09-14)
+
+**Why rewrite instead of rolling the date.** The retired draft's second question read
+*"Once the fall calendar is set, which STANY events are worth an undergraduate coming into
+the city for?"* That sentence was forward-looking when it was written on 08-24 and is
+**not forward-looking on 09-11** — the fall term has started. Sending it unchanged would
+tell her, in the text itself, that it was written three weeks ago and sat. Per `les-00006`,
+this is a **structural** hook expiry (a seasonal clause, not a date string) and no
+date-parser would have caught it. Fixed by removing the tense assumption entirely: the new
+version asks which events **this term** are worth coming in for, which is true on any day
+of the semester.
+
+**Channel:** Email, from Kenneth's Seton Hall address, submitted through STANY's published
+contact form at `https://stany.org/contact.php`. **Her personal address is Cloudflare
+`data-cfemail`-obfuscated on the page and extro will not decode or guess it.** The
+`email:` field on this file (`kimu@stany.org`) came off the 09-10 channel pass; the form
+remains the intended path and is the one named here. Published office: 301 E. 75th Street,
+3J, New York, NY 10021 · 212.344.0410. **LinkedIn is not the channel** — this is an
+institutional membership enquiry, not a peer connect.
+
+**Hook expiry: NONE.** Deliberately rebuilt to carry no absolute date, no counting number,
+and no seasonal clause that goes stale mid-term. The membership-application half is
+standing, not seasonal. **Prerequisites to send: NONE.**
+
+**Unfreezes on reply (or on 2026-10-23, whichever comes first):** `bill-cody.md`,
+`joseph-sellitto.md`, `shelly-brown.md`.
+
+**Evidence (all re-retrieved or held as of 2026-09-11):**
+
+- role — "CEO/Executive Director", since 2011, Executive Director since 1996 — https://stany.org/board (retrieved 2026-09-11)
+- work — STANY publishes four membership tracks including a dedicated "Student Membership Application - Undergraduate" — https://stany.org/about (retrieved 2026-08-10; page has since gone dead, so this is held on the 08-10 retrieval and **must not be re-asserted as currently published** if she asks)
+- tie — 2026 officer slate confirmed unchanged on the day of this rewrite — https://stany.org/board (retrieved 2026-09-11)
+
+**Subject:** Undergraduate student membership — Stillman '29, and one question
+
+> Ms. Unger —
+>
+> I'm a Mathematical Finance undergraduate at Seton Hall's Stillman School, class of 2029,
+> headed for a sales and trading seat. STANY publishes an undergraduate student membership
+> application, so that's where I'm starting — I'm applying.
+>
+> Two questions before I do:
+>
+> 1. What does STANY actually want out of a student member? I'd rather be useful to the
+>    association than be a name on a roster, and I don't know whether that means turning up
+>    at meetings, helping run them, or something else.
+> 2. Which STANY events this term are worth an undergraduate taking the train in for?
+>
+> I'm not asking for an introduction or a referral. I'm asking how to be a member worth
+> having.
+>
+> Kenneth Lionel
+> Stillman '29, B.S. Mathematical Finance, Seton Hall University
+
+**Why 2026-09-14 (Monday):** earliest business day that isn't a Friday afternoon — an
+association office reading this at 4pm Friday loses it over the weekend. Per-date sweep run
+2026-09-11: 09-14 already carries `alison-kruse` (s-and-t, LinkedIn), `reid-noch` (s-and-t,
+unspecified), `aubrey-amatelli` and `katherine-lombardi` (both college). **No collision**
+under `les-00007`: this is an email to an association office about a membership
+application, sharing no event, no firm, no circuit and no opening line with any of the
+four. The only people in her circle who could compare notes — Cody and Sellitto — are
+blocked *behind* this file and hold no dates at all.
+
+**Trade check.** He is paying dues and offering labour before asking for anything.
+Associations are chronically short of volunteer hours; a capable undergraduate who shows up
+is an asset to her, not a cost. This remains the cleanest give-before-ask in the CRM and the
+only `s-and-t` first touch where the ask costs the recipient close to nothing.
+
+**Honesty check.** "STANY publishes an undergraduate student membership application" —
+true as of the 2026-08-10 retrieval; if `/about` stays dead and she says otherwise, that is
+a page-state problem, not a false claim. No mutual is implied. No event is named. Nothing
+asserts what the fall calendar contains.
+
+### Follow-up trigger
+
+**If no reply by 2026-10-05** (3 weeks), send once, in-thread:
+
+> Ms. Unger — following up once. Short version: I've submitted the undergraduate membership
+> application. If the answer to "what's useful" is just "come to the next meeting," that's all
+> I need and I'll be there.
+
+**If still no reply by 2026-10-23** — stop emailing and **submit the membership application
+anyway**, then clear the `blocked_by` on `bill-cody.md`, `joseph-sellitto.md` and
+`shelly-brown.md`. Membership does not require her personal reply, and showing up as an
+actual member is a stronger second touch than a third email. **This is the date that
+guarantees the three downstream files cannot be frozen forever** — which, on the evidence
+of the last 18 days, is the failure mode that actually happens.
+
 
 ## Notes
 

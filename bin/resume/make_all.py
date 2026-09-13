@@ -110,59 +110,65 @@ def master(pt=FIT_DEFAULT, drop=("prim",), cyc="short", unity="short", hsf="two"
 
 
 # ------------------------------------------------- FINANCE (MARKETS + IB/M&A)
-def finance(pt=FIT_DEFAULT, hfc="short"):
-    # HFC measured 2026-09-02: full (two bullets) -> 9.00pt / 0.40"; short (one line) -> 9.25pt
-    # / 0.47". The short line carries both facts (the deal analysis and the mentorship), so the
-    # second bullet was buying a size step for no new information.
+def finance(pt=FIT_DEFAULT, hfc="full", hsf="markets", drop=()):
     """MARKETS S&T and IB M&A merged (2026-09-01, Kenneth's call). One finance
-    resume, not two: the buy-side/sell-side split he was cutting for lives below
-    the level a sophomore gets read at, and keeping two forks meant every content
-    change had to land twice.
+    resume, not two.
 
-    The merge is not a concatenation. Both parents led with their own strongest
-    section; this leads with ONE 'Finance & Investment Experience' block that
-    puts the deal seat (Acquisition Network, deepest) and the markets seat (Hall
-    Street Fund, Stillman, Point72) side by side, grouped by relevance rather
-    than by employment type. Point72 is an entry here, so Projects carries only
-    Crowe -- listing it in both places was the obvious way to duplicate it."""
-    # Fitted 2026-09-01 (second pass): adding Primerica made this OVERFLOW one page
-    # even at the 8.75pt floor. Dropping WOW Brand — one entry, no heading — put it
-    # straight back to 9.00pt, two full steps for a single entry, which is the block
-    # quantization again. WOW is also the right thing to lose here on content: podcast
-    # guest acquisition is the weakest signal on a page read by S&T/AM/IB, and it still
-    # leads the SALES variant, where outbound IS the point.
-    # Fitted 2026-09-01: a Projects section here (Crowe alone) cost a whole size
-    # step -- 8.75pt with it, 9.25pt without -- because the heading plus entry is an
-    # indivisible block, and Point72 already appears above as a real entry. Cutting
-    # single bullets moved nothing. The space it freed went back into the AP and
-    # Auctus blocks, which land at 9.00pt with the page properly filled; both of
-    # those bullets are free at this size, so do not trim them to buy room.
+    RESTRUCTURED 2026-09-10 (Kenneth) to the standard banking section format:
+    Education / Professional Experience / Extracurricular Activities & Projects /
+    Leadership / Skills, Certifications & Interests. This replaces the 09-01
+    relevance-grouped layout, which led with a single "Finance & Investment
+    Experience" block mixing employers, student orgs, and a case competition
+    under one heading -- readable, but not the shape a banking screener expects.
+
+    Three placement calls Kenneth made explicitly on 2026-09-10, all of which have
+    a defensible opposite; do not reverse them without asking:
+
+      HSF -> LEADERSHIP, not Professional Experience. The Co-VP officer seat is
+        the leadership fact on the page, and putting it here makes Leadership a
+        real section instead of a stub. The cost, stated at decision time and
+        accepted: the Merck thesis and healthcare research -- the strongest
+        markets content he has -- now sit in the bottom third.
+
+      PROFESSIONAL EXPERIENCE ordered by RELEVANCE, not date. Acquisition Network
+        (ended Mar 2026) leads over Primerica (Aug 2026 - Present) because the
+        deal seat is what an S&T/AM/IB reader is looking for. Strict reverse-chron
+        was offered and rejected. Primerica still sits BELOW the founder seats --
+        the pre-licensing title is load-bearing, see the PRIM note in content.py.
+
+      CYC IS NOT ON THIS PAGE. It was offered back with the Leadership section and
+        declined; it ships on MASTER (under Professional Experience, as the Auctus
+        origin) and on SALES / AI FOUNDER. Leadership here is HSF alone, which is
+        deliberate -- one officer seat beats an officer seat plus filler.
+
+    Crowe came BACK 2026-09-10 (Kenneth) as a full entry alongside Point72, which
+    was promoted from a hardcoded stub in this file to C.P72 in content.py. Both
+    now use the entry+bullet shape rather than the PROJ lead-bullet shape; PROJ
+    still serves SALES and AI FOUNDER, so keep the two in sync (see content.py).
+
+    WOW Brand stays OFF this variant (dropped 2026-09-01 for fit): podcast guest
+    acquisition is the weakest signal on a page read by S&T/AM/IB, and it leads
+    the SALES variant where outbound IS the point."""
     r = _r(pt)
     r.header(C.NAME, C.CONTACT)
     education(r)
-    r.section("Finance & Investment Experience")
-    role(r, C.ACQ, C.ACQ_B["deep"])
-    role(r, C.HSF, C.HSF_B["markets"])
-    # High Finance Club (2026-09-02): a real-deal M&A analysis sits between the fund seat and the
-    # writing seat on relevance -- it is the only named-transaction work on the page.
-    role(r, C.HFC, C.HFC_B[hfc])
-    role(r, C.STILLMAN, C.STILLMAN_B["markets"])
-    r.entry("Point72 Equity Research Case Study  |  Seton Hall University", "Oct 2025",
-            "Team of Four — Li Auto Inc. (NASDAQ: LI)")
-    r.bullets([
-        "Built a three-statement model, DCF, and comparable company analysis; delivered a Buy-rated pitch grounded in valuation, sensitivity, and an explicit risk/reward case.",
-    ])
-    # Primerica leads this section on relevance, not date: it is the only client-facing
-    # financial-services seat here. It sits BELOW the Finance & Investment block on purpose
-    # -- folding an insurance-sales seat in beside Acquisition Network, Hall Street Fund and
-    # Point72 dilutes the institutional read those three exist to create. The pre-licensing
-    # title is load-bearing; see the note on PRIM in content.py before touching it.
-    r.section("Internships & Part-Time Experience")
-    role(r, C.PRIM, C.PRIM_B["short"])
-    role(r, C.SHU_FIN, C.SHU_FIN_B["full"])
     r.section("Professional Experience")
+    role(r, C.ACQ, C.ACQ_B["deep"])
     role(r, C.AUCTUS, C.AUCTUS_B["full"])
     role(r, C.ALTEGO, C.ALTEGO_B["short"])
+    if "prim" not in drop:
+        role(r, C.PRIM, C.PRIM_B["short"])
+    if "shufin" not in drop:
+        role(r, C.SHU_FIN, C.SHU_FIN_B["full"])
+    r.section("Extracurricular Activities & Projects")
+    role(r, C.HFC, C.HFC_B[hfc])
+    if "stillman" not in drop:
+        role(r, C.STILLMAN, C.STILLMAN_B["markets"])
+    role(r, C.P72, C.P72_B["short"])
+    if "crowe" not in drop:
+        role(r, C.CROWE, C.CROWE_B["short"])
+    r.section("Leadership")
+    role(r, C.HSF, C.HSF_B[hsf])
     skills(r, C.SKILLS_TECHNICAL)
     return r.save(os.path.join(OUT, "Lionel, Kenneth Resume - FINANCE.docx"))
 

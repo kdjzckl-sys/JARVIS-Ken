@@ -1,0 +1,21 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "Your grapes got crushed. The invoice didn't.",
+  "stat": {
+    "value": "Crushed ≠ Billed",
+    "label": "Tonnage log matched to the client's custom-crush invoice, same day",
+    "imagePrompt": "dark cinematic winery crush pad at dusk, moody amber light on stainless steel tanks, no faces, minimal"
+  },
+  "outro": "Comment the last crush that ran without a matching invoice. I'll send the tonnage-to-invoice trigger, the match rule, and the agent that runs it. (//crushgap)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought they had a collections problem. They had a crush-to-invoice seam.\nThe tonnage log closes the moment the grapes are weighed in. Billing runs back at the office, in a weekly batch — not when the crush is confirmed.\n→ @auctussystemsandops (//crushgap)",
+  "hashtags": [
+    "#winery",
+    "#customcrush",
+    "#opsautomation",
+    "#agenticAI",
+    "#vineyardops"
+  ]
+}

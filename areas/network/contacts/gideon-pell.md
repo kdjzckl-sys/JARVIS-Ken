@@ -14,6 +14,16 @@ last_touch: ""
 next_touch: 2026-10-14
 priority: high
 pirate_overlap: false
+email: Gideon.Pell@baruch.cuny.edu
+email_pattern: ""
+email_pattern_basis: ""
+linkedin: ""
+phone: 646-312-1545
+inbox: ""
+channel: email
+channel_source: "https://zicklin.baruch.cuny.edu/faculty-research/centers-institutes/subotnick-financial-services-center/"
+channel_verified: verified
+channel_checked: 2026-09-10
 source_urls:
   - https://zicklin.baruch.cuny.edu/faculty-research/centers-institutes/subotnick-financial-services-center/
   - https://zicklin.baruch.cuny.edu/faculty-profile/gideon-pell/

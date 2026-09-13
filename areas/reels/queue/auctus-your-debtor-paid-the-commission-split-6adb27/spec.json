@@ -1,0 +1,21 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "Your debtor paid. The commission split didn't.",
+  "stat": {
+    "value": "Recovered ≠ Split",
+    "label": "Recovered-payment log matched to the client's commission statement, per account",
+    "imagePrompt": "dark cinematic office at night, single desk lamp over a stack of case files, no faces, minimal"
+  },
+  "outro": "Comment the last recovery that closed without a matching commission split. I'll send the payment-to-split trigger, the match rule, and the agent that runs it. (//recoverygap)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought they had a reconciliation problem. They had a recovery-to-split seam.\nThe payment posts the moment the debtor pays. The commission split runs back at the office, in a monthly batch — not when the recovery is confirmed.\n→ @auctussystemsandops (//recoverygap)",
+  "hashtags": [
+    "#debtcollection",
+    "#accountsreceivable",
+    "#opsautomation",
+    "#agenticAI",
+    "#collectionsagency"
+  ]
+}

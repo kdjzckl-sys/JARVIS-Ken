@@ -33,6 +33,7 @@ from __future__ import annotations
 import argparse
 import io
 import json
+import os
 import re
 import sys
 import time
@@ -60,8 +61,14 @@ NJ_NY = {
 }
 TOLL_FREE = {"800", "833", "844", "855", "866", "877", "888"}
 
+# The leading (?<![\d\-.]) is not decoration. Without it the pattern matches
+# INSIDE a long digit run -- a 2.5MB page of listing ids yielded "(296) 556-8130"
+# and "(250) 851-7181", neither of which is a phone number, both carved out of
+# the middle of an identifier. The NJ/NY gate happened to reject those two, but
+# only by luck: an id containing 201 or 973 would have produced a plausible,
+# dialable, entirely fabricated number attributed to a real firm.
 PHONE_RE = re.compile(
-    r"(?:\+?1[\s.\-]?)?\(?([2-9]\d{2})\)?[\s.\-]?([2-9]\d{2})[\s.\-]?(\d{4})(?!\d)"
+    r"(?<![\d\-.])(?:\+?1[\s.\-]?)?\(?([2-9]\d{2})\)?[\s.\-]?([2-9]\d{2})[\s.\-]?(\d{4})(?!\d)"
 )
 TAG_RE = re.compile(r"<(script|style)[^>]*>.*?</\1>", re.S | re.I)
 STRIP_RE = re.compile(r"<[^>]+>")
@@ -80,10 +87,45 @@ def load_json(p: Path, default):
 
 
 def save_sidecar(doc: dict) -> None:
-    # UTF-8, no BOM, LF. A BOM in this pipeline's JSON has emptied a store before.
-    with io.open(SIDECAR, "w", encoding="utf-8", newline="\n") as fh:
-        json.dump(doc, fh, indent=2, ensure_ascii=False)
-        fh.write("\n")
+    """
+    Atomic, lock-guarded write. UTF-8, no BOM, LF.
+
+    A BOM in this pipeline's JSON has emptied a store before, hence the explicit
+    encoding. The lock and the atomic replace are newer: this file now has more
+    than one writer -- the sweeps in discover.py and bosch recording findings
+    through record.py -- and the previous version truncated the file in place,
+    so a reader arriving mid-write saw invalid JSON. lib/enrichment.ts swallows a
+    parse error and returns an empty map, which means that reader would show a
+    dial queue with every enriched number silently missing and no error anywhere.
+    Writing to a temp file and renaming means a reader sees either the old
+    document or the new one, never a half-written one.
+    """
+    lock = SIDECAR.with_suffix(".lock")
+    for attempt in range(60):
+        try:
+            fd = os.open(str(lock), os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+            os.close(fd)
+            break
+        except FileExistsError:
+            # A lock older than 30s is a crashed writer, not a live one.
+            try:
+                if time.time() - lock.stat().st_mtime > 30:
+                    lock.unlink(missing_ok=True)
+                    continue
+            except OSError:
+                pass
+            time.sleep(0.1)
+    else:
+        raise RuntimeError(f"could not acquire {lock} after 6s")
+
+    tmp = SIDECAR.with_suffix(".tmp")
+    try:
+        with io.open(tmp, "w", encoding="utf-8", newline="\n") as fh:
+            json.dump(doc, fh, indent=2, ensure_ascii=False)
+            fh.write("\n")
+        os.replace(tmp, SIDECAR)
+    finally:
+        lock.unlink(missing_ok=True)
 
 
 # Company-owned brands. A branch of one of these does not choose its own ops
@@ -106,6 +148,29 @@ CORPORATE_BRANDS = re.compile(
     r"avison\s+young|savills)\b",
     re.I,
 )
+
+
+def is_directory(host: str) -> bool:
+    """
+    True when this host is a directory / aggregator / franchisor, not a firm.
+
+    The franchise brands need one carve-out that a bare regex cannot express:
+    the FRANCHISOR's own site is useless (nexthome.com has no local number),
+    but an agent's personal subdomain on that brand IS the local contact --
+    lisatroyano-ascolese.evrealestate.com is one named agent's page carrying one
+    named agent's phone. Blocking the brand outright refused it along with the
+    national site, which throws away the best number on the record to avoid the
+    worst one. Block the apex and www; allow a named subdomain.
+    """
+    host = (host or "").lower().lstrip(".")
+    if NEVER_FIRM.search(host):
+        return True
+    if not BAD_HOSTS.search(host):
+        return False
+    bare = host[4:] if host.startswith("www.") else host
+    if FRANCHISE_BRANDS.search(bare) and bare.count(".") >= 2:
+        return False  # a named agent's subdomain on the brand, not the brand
+    return True
 
 
 def gap_leads(deals: list) -> list:
@@ -139,6 +204,15 @@ URL_IN_NOTES = re.compile(r"https?://[^\s,;)\]]+")
 # matching number; one redesign and it would have stamped the MLS switchboard
 # onto 31 leads at `main-line` confidence. Named entries are the belt; the
 # frequency guard below is the braces.
+# The franchisor brands, named separately so is_directory() can tell the
+# national site apart from an agent's own subdomain on it.
+FRANCHISE_BRANDS = re.compile(
+    r"(nexthome|remax|evrealestate|engelvoelkers|c21|century21|coldwellbanker|"
+    r"kw\.com|kwrealty|weichert|corcoran|elliman|sothebysrealty|compass\.com|"
+    r"berkshirehathawayhs|exprealty|serhant)",
+    re.I,
+)
+
 BAD_HOSTS = re.compile(
     # NOTE the word boundaries on the short/generic entries. Unanchored, they
     # eat real firm domains as substrings: `homes\.com` matched vrihomes.com
@@ -150,6 +224,17 @@ BAD_HOSTS = re.compile(
     r"realtor\.com|zillow|trulia|redfin|\bhomes\.com|"
     # regional MLS / association office finders -- a shared roster, not a firm
     r"rmlsnj|njmls|garden\s*state\smls|gsmls|hgar\.com|onekey|ridgewoodmls|"
+    r"nystatemls|jerseydigs|\brealty\.com|"
+    # National franchise brand sites. A liveness sweep on 2026-09-11 found six
+    # leads whose only "firm URL" was the FRANCHISOR's national site --
+    # nexthome.com for a North Bergen office, remax.net for a Hoboken one. The
+    # page fetches fine and carries no local number, so the lead was reported
+    # "no number on the firm's site" when the truth is that its site was never
+    # fetched. The local office has its own domain; finding it is a search.
+    r"nexthome\.com|remax\.(net|com)|evrealestate|engelvoelkers\.com|"
+    r"c21\.com|century21\.com|coldwellbanker(homes)?\.com|kw\.com|kwrealty|"
+    r"weichert\.com|corcoran\.com|elliman\.com|sothebysrealty\.com|compass\.com|"
+    r"berkshirehathawayhs\.com|exprealty\.com|serhant\.com|"
     # trade press: an article ABOUT the firm is not the firm's contact page
     r"re-nj\.com|multihousingnews|globest|bisnow|therealdeal|commercialobserver)",
     re.I,
@@ -176,11 +261,33 @@ SHARED_HOST_MIN = 3
 # NOTE: `.us` is deliberately NOT here. It is an ordinary commercial TLD -- an
 # early version of this pattern blocked it and threw away towntitle.us, a real
 # NJ title agency's own website, along with a good number.
+# Government, education, and news. NOT a firm, ever -- fetching one gets you a
+# newsroom switchboard or a municipal clerk.
+#
+# EVERY publisher entry is anchored to a domain boundary, and that is not
+# pedantry. Unanchored, `nj\.com` matched any host ENDING in those characters,
+# so it silently refused eight real New Jersey firms' own websites --
+# dwellrealtynj.com, monarchtitlenj.com, harrisonrealtynj.com,
+# realestatenj.com, accessrealtynj.com, platinumtitlenj.com,
+# hometowntitlenj.com, lsrnj.com. "nj.com" is close to the most common way a
+# New Jersey business ends its domain name, so of all the strings to leave
+# unanchored this was the worst one. The BAD_HOSTS comment above already tells
+# this exact story about `homes\.com` eating vrihomes.com; the guard grew back
+# in a different list. Anchor the short ones or they eat the pipeline.
+def _domains(*names: str) -> str:
+    """Match a host that IS one of these domains, or a subdomain of one."""
+    return "|".join(rf"(?:^|\.){re.escape(n)}$" for n in names)
+
+
 NEVER_FIRM = re.compile(
     r"(\.gov$|\.gov\.|\.mil$|\.edu$|\.edu\.|"
     r"nj\.gov|ny\.gov|state\.nj|state\.ny|"
-    r"patch\.com|nj\.com|silive|northjersey\.com|lohud|amny|"
-    r"nytimes|wsj\.com|bloomberg|reuters|prnewswire|businesswire)",
+    + _domains(
+        "patch.com", "nj.com", "silive.com", "northjersey.com", "lohud.com",
+        "amny.com", "nytimes.com", "wsj.com", "bloomberg.com", "reuters.com",
+        "prnewswire.com", "businesswire.com",
+    )
+    + r")",
     re.I,
 )
 
@@ -218,7 +325,7 @@ def candidate_urls(lead: dict, blocked: set | None = None,
         if not host:
             return
         if filter_hosts:
-            if BAD_HOSTS.search(host) or NEVER_FIRM.search(host):
+            if is_directory(host):
                 return
             if blocked and host_of(u) in blocked:
                 return
@@ -241,9 +348,7 @@ def candidate_urls(lead: dict, blocked: set | None = None,
             if not host:
                 return
             if filter_hosts and (
-                BAD_HOSTS.search(host)
-                or NEVER_FIRM.search(host)
-                or (blocked and host_of(u) in blocked)
+                is_directory(host) or (blocked and host_of(u) in blocked)
             ):
                 return
             roots.append(u)
@@ -270,23 +375,55 @@ def candidate_urls(lead: dict, blocked: set | None = None,
     return urls[:6] + roots
 
 
+# Structured data: the business's own machine-readable declaration of its phone
+# number, in a <script type="application/ld+json"> block (schema.org
+# LocalBusiness / RealEstateAgent / Organization) or an equivalent inline config.
+#
+# This is the single highest-precision source on the modern web, and TAG_RE was
+# throwing it in the bin: script blocks are stripped BEFORE extraction, so every
+# JSON-LD telephone was discarded unread. A spot check of six sites the harvester
+# had already given up on found two publishing a correct NJ number this way --
+# Alliance Community Healthcare (201) 451-6300 and TLC Loans (973) 453-5692 --
+# both reported "no phone pattern on page" while the number sat in their markup.
+# That is the JS-rendering wall being lower than it looks: a site whose visible
+# phone is painted by React usually still ships the number in its SEO metadata.
+LD_BLOCK = re.compile(r"<script[^>]*application/ld\+json[^>]*>(.*?)</script>", re.S | re.I)
+TEL_KEY = re.compile(r'"(?:telephone|contact:phone|phoneNumber)"\s*:\s*"([^"]{7,32})"', re.I)
+
+
 def split_html(html: str) -> tuple:
-    """-> (tel_href_text, body_text). Kept separate so provenance survives."""
-    html = TAG_RE.sub(" ", html)
-    tels = " ".join(re.findall(r'href=["\']tel:([^"\']+)', html, re.I))
-    return tels, STRIP_RE.sub(" ", html)
+    """
+    -> (structured_text, tel_href_text, body_text), best-precision first.
+
+    Kept as three separate streams so provenance survives all the way to the
+    note written on the lead: "declared in the site's own structured data" and
+    "a number that appears somewhere in the body copy" are very different
+    claims, and the record should not blur them.
+    """
+    structured = " ".join(TEL_KEY.findall(" ".join(LD_BLOCK.findall(html))))
+    stripped = TAG_RE.sub(" ", html)
+    tels = " ".join(re.findall(r'href=["\']tel:([^"\']+)', stripped, re.I))
+    return structured, tels, STRIP_RE.sub(" ", stripped)
 
 
-def extract_phones(tel_text: str, body_text: str) -> list:
-    """Return [(digits, is_fax, from_tel_href)] deduped, tel: hrefs first."""
+def extract_phones(structured_text: str, tel_text: str, body_text: str = "") -> list:
+    """Return [(digits, is_fax, precision)] deduped, highest precision first."""
     out, seen = [], set()
-    for text, from_tel in ((tel_text, True), (body_text, False)):
+    for text, from_tel in ((structured_text, 2), (tel_text, 1), (body_text, 0)):
+        prev_end = 0
         for m in PHONE_RE.finditer(text):
             digits = "".join(m.groups())
+            # The fax label belongs to the NEAREST preceding text, and the
+            # window must not reach back across another number to find it. A
+            # fixed 60-char lookback did: on "Fax (201) 960-9835 Phone (201)
+            # 960-9836" the word 'Fax' sat inside the voice line's window, so
+            # BOTH numbers were marked fax and the lead was reported as having
+            # only a fax -- a firm with a published voice line, dropped.
+            window = text[max(prev_end, m.start() - 60) : m.start()]
+            prev_end = m.end()
             if digits in seen:
                 continue
             seen.add(digits)
-            window = text[max(0, m.start() - 60) : m.start()]
             out.append((digits, bool(FAX_NEAR.search(window)), from_tel))
     return out
 
@@ -314,11 +451,17 @@ def pick(phones: list) -> tuple:
         if all(f for _, f, _ in phones):
             return None, "only fax numbers found"
         return None, f"found {len(phones)} number(s), none in the NJ/NY footprint"
-    # A tel: href is a number the firm deliberately published as click-to-call.
-    # Far higher precision than a regex hit somewhere in body copy.
-    from_tel = [x for x in local if x[2]]
-    if from_tel:
-        return from_tel[0][0], "tel: link on the firm's own page"
+    # Structured data beats a tel: href beats body copy. Each step down is a
+    # weaker claim that this number is the firm's main line rather than a
+    # number that merely appears on the firm's page.
+    for level, why in (
+        (2, "declared in the site's own structured data (schema.org telephone)"),
+        (1, "tel: link on the firm's own page"),
+        (0, "NJ/NY number on the firm's contact page"),
+    ):
+        at_level = [x for x in local if x[2] == level]
+        if at_level:
+            return at_level[0][0], why
     return local[0][0], "NJ/NY number on the firm's contact page"
 
 
@@ -444,8 +587,8 @@ def main() -> int:
                 html = fetch(url, session)
             except Exception:
                 continue
-            tel_t, body_t = split_html(html)
-            digits, note = pick(extract_phones(tel_t, body_t))
+            struct_t, tel_t, body_t = split_html(html)
+            digits, note = pick(extract_phones(struct_t, tel_t, body_t))
             if digits:
                 used_url = url
                 break

@@ -14,6 +14,16 @@ last_touch: ""
 next_touch: 2026-11-25
 priority: medium
 pirate_overlap: false
+email: ""
+email_pattern: ""
+email_pattern_basis: ""
+linkedin: ""
+phone: ""
+inbox: info@hcwco.com
+channel: inbox
+channel_source: "https://www.hcwco.com/services/research/"
+channel_verified: routed
+channel_checked: 2026-09-10
 blocked_by: ""
 source_urls:
   - https://www.hcwco.com/services/research/meet-our-analysts/

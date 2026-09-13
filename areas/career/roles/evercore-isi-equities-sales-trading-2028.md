@@ -1,34 +1,83 @@
 ---
 employer: Evercore Group L.L.C. (Evercore ISI)
-role: "Equities: Sales & Trading Summer Intern Program – New York (Undergraduate) — 2028 cycle; requisition not yet posted. The 2027 requisition is retrieved verbatim below as the evidence base."
+role: "2028 Equities: Sales & Trading Summer Intern Program - New York"
 lane: s-and-t
-status: watch
+status: open
 term: Summer 2028
-class_years: "Evercore's own 2027 requisition, verbatim: \"Pursuing an undergraduate degree with a graduation date between December 2027 and June 2028.\" That is the 2027 program and it is class of 2028 — NOT his. The 2028 program's window is NOT published; by the same one-year step it would read December 2028 – June 2029, which contains his May 2029. THAT STEP IS AN INFERENCE, NOT A QUOTE."
-eligible: unclear
+class_years: "Verbatim from the live 2028 requisition: \"Pursuing an undergraduate degree with a graduation date between December 2028 and June 2029\" and \"All majors encouraged to apply\". CONFIRMED STATED 2026-09-10 - this was an INFERRED one-year step until today and is now quoted."
+eligible: yes
 location: New York, NY
-opens: ""
-closes: 2027-02-01
-date_confidence: estimated
-score: 87
-score_note: "Career vector 20/20 — this is the ONLY pure Sales & Trading seat on the entire board at a firm Kenneth would actually want, and S&T is the literal compass north star. Eligibility 32/35, docked 3 because the 2028 graduation window is inferred from the 2027 one, not quoted. Edge fit 15/25 — S&T intern recruiting selects on markets fluency, mental math and story; being a founder is a talking point, not a qualification. Timing 10/10, logistics 10/10 (NYC). CAPPED AT `watch` FOR ONE REASON: the 2028 requisition does not exist yet."
-apply_url: ""
+opens: 2026-09-09
+closes: 2026-11-15
+date_confidence: stated
+score: 90
+score_note: "RAISED 87 -> 90 on 2026-09-10. Eligibility 35/35, up from 32 - the graduation window is no longer inferred from the 2027 requisition, it is QUOTED from the live 2028 one and contains his May 2029. Career vector 20/20 - the only pure Sales and Trading seat on the board at a firm he would actually want, and S&T is the literal compass north star. Edge fit 15/25 - S&T intern recruiting selects on markets fluency, mental math and story; founder is a talking point, not a qualification. Timing 10/10, logistics 10/10 (NYC). HIGHEST-SCORING DATED OPEN ROLE ON THE BOARD."
+apply_url: https://evercore.tal.net/vx/lang-en-GB/mobile-0/appcentre-1/brand-6/xf-99abffff1473/candidate/so/pm/1/pl/2/opp/3260-2028-Equities-Sales-Trading-Summer-Intern-Program-New-York/en-GB
 source_urls:
+  - https://evercore.tal.net/vx/lang-en-GB/mobile-0/appcentre-1/brand-6/xf-99abffff1473/candidate/so/pm/1/pl/2/opp/3260-2028-Equities-Sales-Trading-Summer-Intern-Program-New-York/en-GB
+  - https://evercore.tal.net/vx/lang-en-GB/mobile-0/appcentre-ext/brand-6/xf-a28300251ee1/candidate/jobboard/vacancy/2/adv/
   - https://evercore.tal.net/vx/lang-en-GB/mobile-0/appcentre-1/brand-6/xf-61abc8ce0d6f/candidate/so/pm/1/pl/2/opp/2926-2027-Equities-Sales-Trading-Summer-Intern-Program-New-York/en-GB
   - https://www.evercore.com/careers/students-graduates/students-graduates-u-s/
   - https://evercore.tal.net/vx/lang-en-GB/mobile-0/channel-1/appcentre-ext/brand-6/candidate/jobboard/vacancy/2/adv/
 lead_urls: []
 crm_link: ""
-packet: none
+packet: drafted
 cv_variant: "FINANCE"
-ats: ""
-reviewed: ""
+ats: "pass (2026-09-12)"
+reviewed: 2026-09-12
 sourced: 2026-09-08
 applied: ""
-revisit: 2026-11-03
+revisit: ""
 ---
 
 # Evercore ISI — Equities: Sales & Trading Summer Intern Program (2028 cycle)
+
+> ## 2026-09-10 - IT POSTED. THE OVERDUE `revisit:` IS WHAT CAUGHT IT.
+>
+> The 09-08 pass enumerated Evercore's board, found no 2028 Summer Analyst requisition, and set
+> `revisit: 2026-09-09`. **That date came and went unactioned - `queue_query.py --check` FAILED on
+> it this morning, and clearing that FAIL is what found this.** The revisit assertion added on
+> 09-08 did the exact job it was built for, one pass later.
+>
+> **Evercore's Students & Graduates board now carries 20 live "2028" Summer Analyst requisitions**
+> (38 vacancies in total, up from 11 on 09-08), retrieved first-party from Evercore's own
+> Oleeo/tal.net ATS.
+>
+> **Eligibility, verbatim and identical on every one of them:**
+> > *"Pursuing an undergraduate degree with a graduation date between **December 2028 and June
+> > 2029**"* - *"All majors encouraged to apply"*
+>
+> **He graduates May 2029. He is inside the window, and it is STATED, not inferred.**
+>
+> **Application instructions, verbatim:**
+> > *"Applications open **September 9, 2026**, and close **November 15, 2026**. You may submit your
+> > application at any time during the application window. **Applications will not be reviewed on a
+> > rolling basis.** **Students may submit a maximum of two applications.** Please take the time to
+> > review our different programs and apply only to the two opportunities that interest you most.
+> > Once you submit an application, it will count toward your two-application limit. If you later
+> > withdraw your application, you will not be able to submit an additional application in its
+> > place."*
+>
+> ### Three consequences, and none of them is "hurry".
+>
+> **1. The 09-08 negative was CORRECT, not a miss.** The posting says applications opened
+> **September 9**, not September 8. Evercore's own UVA page had said *"will open on September 8,
+> 2026."* **First-party still was not internally consistent** - but the board held `watch` rather
+> than inventing a link, and that was the right call.
+>
+> **2. There is NO first-mover advantage, stated in Evercore's own words.** *"Applications will not
+> be reviewed on a rolling basis."* **This is the rare deadline where applying on day 1 and day 66
+> are read identically** - so it does not belong at the top of the apply queue, and saying otherwise
+> would be manufactured urgency.
+>
+> **3. The binding constraint is a HARD TWO-APPLICATION CAP, and it is irreversible.** *"If you
+> later withdraw your application, you will not be able to submit an additional application in its
+> place."* **Unlike PGIM's soft "apply to up to three roles" guidance - which this board spent two
+> days over-hardening into a rule Prudential never wrote - this one is explicit, numeric, and
+> penalised.** Twenty doors, two keys. **That choice is the entire work item here, and it is
+> Kenneth's.**
+
+> **Base salary stated on the requisition: $115,000-$115,000** (annualised basis).
 
 > ## ⛔ KENNETH'S PREMISE FOR THIS PASS WAS THAT EVERCORE ISI'S SUMMER 2027 APPLICATIONS OPENED TODAY. THEY DID NOT. THEY CLOSED SEVEN MONTHS AGO, AND HE WAS NEVER ELIGIBLE FOR THEM.
 >
@@ -94,14 +143,178 @@ odds better.
 
 ## Packet
 
-**None. The requisition does not exist.** Same discipline as `evercore-summer-analyst-2028.md`.
+**Score 90 - closes 2026-11-15 - 64 days - time to submit ~35 min** (Oleeo account creation the
+first time, then a short form; every long answer is written below).
+**Reviewed 2026-09-12 - one cold-reviewer pass, revised once. This is the revised text; do not read
+any earlier version.**
 
-**What has to happen the day it posts, in order:**
-1. Capture the graduation window **verbatim**. If it does not contain May 2029, this file becomes
-   `watch` with `revisit: 2027-11`, and that is the whole answer.
-2. Capture the stated deadline and replace the estimated 2027-02-01.
-3. Run `bin/resume/ats_check.py` against the real posting text with the **FINANCE** variant.
-4. Then write the packet.
+**Apply at:**
+https://evercore.tal.net/vx/lang-en-GB/mobile-0/appcentre-1/brand-6/xf-99abffff1473/candidate/so/pm/1/pl/2/opp/3260-2028-Equities-Sales-Trading-Summer-Intern-Program-New-York/en-GB
+
+**CV to attach: `Lionel, Kenneth Resume - FINANCE.pdf`** from `C:\Users\lionelke\Downloads\resume-2026-08\`.
+**ATS: PASS (2026-09-12)** - hard checks all green, text layer 4,815 chars, name/email/phone/LinkedIn
+all parse, section order intact. Keyword coverage reads 26.7%, and **the misses are the employer's
+own name and page furniture** - `evercore`, `evercore isi`, `isi`, `trading york`, `applications`,
+`submit`, `premier`. Nothing was added to the resume to chase them.
+
+> **/!\ THE ONE GENUINE KEYWORD GAP, AND ITS FALLBACK.** The words **"sales" and "trading" appear
+> nowhere on the FINANCE variant.** On a posting titled *Equities: Sales & Trading* that is a real
+> parsing risk, not page furniture. **The mitigation is the cover letter - which only works if the
+> form has a free-text field, and that is not visible without an account.**
+>
+> **If the form has no cover-letter field, do not submit blind and do not stuff the resume.** The
+> plan B is the "Additional Information" or notes box most Oleeo forms carry: paste the letter's
+> first paragraph there. If there is no box at all, that is a finding worth bringing back - the
+> resume would then be carrying the whole application against a title it does not lexically match.
+
+> **Base salary, verbatim from the LIVE 2028 requisition** (re-retrieved 2026-09-12, and note the
+> provenance: the identical figure also appears on the closed 2027 requisition, so the two must not
+> be confused): *"Expected Base Salary Range: $115,000 - $115,000."*
+
+> **/!\ Evercore's Oleeo/tal.net portal requires an account. Hunter never creates one.** You register,
+> you upload the PDF, you click submit.
+
+#### The one-liner to lead with
+
+> Class of 2029, BS Mathematical Finance, 3.9. I write the research and I run the room it gets
+> presented in - Co-VP of Seton Hall's student-managed fund, covering healthcare, and a weekly
+> macro and policy column. What I have never done is say a view to someone who can trade against it.
+
+#### Tailored resume bullets - every line traces to `Lionel, Kenneth Resume - FINANCE.pdf`
+
+- **Co-Vice President, Hall Street Fund** (Seton Hall's student-managed investment fund) - **oversee
+  the fund's pitch process and set the agenda for general meetings; interview incoming analysts
+  alongside the Presidents; run its external programming - speaker events, office visits and
+  networking nights.** Produce healthcare-sector equity research and **pitch investment ideas to the
+  investment committee**; authored the thesis behind a **200-share allocation to Merck & Co.**;
+  develop sector views from company filings, sell-side estimates and macro data and **defend them
+  against committee challenge.** *(The leadership half leads deliberately. The posting's stated
+  qualification is "strong interpersonal skills and ability to articulate ideas" - this is the only
+  evidence on the page for it, and the first draft of this packet cut it.)*
+- **Staff Writer, Stillman Exchange** - publish equity and macro research on market-moving events -
+  **rate decisions, earnings and policy** - translating them into concise, thesis-driven analysis
+  **on a weekly deadline.** *(Evercore ISI's own page says coverage spans macro and policy as well
+  as sector. This is the closest line on the page to what ISI actually sells.)*
+- **Point72 Equity Research Case Study (Oct 2025) - Li Auto Inc. (NASDAQ: LI)** - built a
+  three-statement model, DCF and comparable company analysis; **owned the valuation build and the
+  sensitivity case, stress-testing the price target against delivery volume and gross-margin
+  assumptions** before the team committed to the rating.
+- **Investment Banking Intern - Deal Sourcing, Acquisition Network** (Oct 2025-Mar 2026) - screened
+  **300+** lower middle-market targets through CIMs, P&Ls and full financial statements, assessing
+  business quality, earnings durability, customer concentration and acquisition fit; **advanced 100+
+  to the pre-LOI stage.** *(The posting prefers "relevant internship experience." This is it.)*
+- **Python and Excel**, on the technical skills line - used to build and run production systems on
+  Postgres backends. *(Named deliberately and narrowly. The trading rotation covers **Cash,
+  Electronic, Options and Program** - two of those four are systematic, and this is the only line on
+  the page that reads on them. **He has never traded. Do not let this bullet imply he has.**)*
+- **BS Mathematical Finance, Seton Hall University** (Stillman School of Business), **GPA 3.9/4.0**,
+  expected **May 2029.**
+
+> **CUT from the first draft and staying cut: the High Finance Club Exxon/Pioneer bullet.** It is the
+> strongest line he owns and it belongs on the **M&A** application, not this one - an M&A
+> retrospective on a closed 2023 deal, pointed at a desk that trades cash, electronic, options and
+> program, spends a slot it does not earn. It is still on the attached PDF, so nothing is hidden.
+
+#### Cover letter / statement of interest - paste
+
+> I have written the pitch and defended it to a committee that could vote it down. What I have never
+> done is say a view out loud to someone who can trade against it in the next minute. That gap is why
+> I want a Sales and Trading seat, and why I want it at a research firm rather than a bank.
+>
+> I am a Mathematical Finance sophomore at Seton Hall, 3.9, graduating May 2029. As Co-Vice President
+> of the Hall Street Fund I cover healthcare, authored the thesis behind our 200-share Merck
+> position, and build sector views out of filings, sell-side estimates and macro data that I then
+> have to hold under challenge. I also run the fund's pitch process and its external programming -
+> speaker events, office visits, networking nights - so the half of this desk that is talking to
+> people is the half I already do every week. On a Point72 case I owned the valuation build and the
+> sensitivity work on Li Auto. And I write on rate decisions, earnings and policy weekly for the
+> Stillman Exchange, which is ISI's macro and policy beat at a student's scale.
+>
+> Straight about the gap: two real pitches, not dozens, and no trading experience at all. What I am
+> offering is the research half done properly and a year of having to say it in a room. Evercore ISI's
+> product is the view itself - Institutional Investor ranked it #1 in US equity research last year -
+> and I would rather learn that standard where the research is the business than where it is an input
+> to something else being sold.
+
+*(~245 words. Every figure traces to the attached FINANCE PDF; the II ranking is quoted from
+Evercore's own posting.)*
+
+#### Short-answer bank
+
+**Why sales and trading rather than banking?**
+> Because I have already seen what a slow feedback loop does to judgement. In the deal-sourcing seat
+> I held I would screen a company and find out months later, or never, whether the read was any good.
+> I want the version where the market marks you. And the specific thing I am short of is not analysis
+> - it is having a view priced.
+
+**Why Evercore ISI specifically?**
+> Because independence is not a slogan here, it is the business model, and it changes what the
+> research is for. At a bank, research sits next to things the bank is trying to sell. At ISI the
+> view is the product - which is why Institutional Investor ranks it #1 on a weighted basis in US
+> equity research and why I would rather learn the standard here. The narrower reason: healthcare is
+> the sector I actually cover for our fund, and macro and policy is what I write on every week, and
+> both of those are named coverage areas rather than things I am hoping map across.
+
+**Sales or trading - which one, and commit.**
+> Sales. The thing I can already evidence is holding a view and defending it to someone who is
+> allowed to disagree - that is a fund committee twice a semester and a column every week, and it is
+> the sales job in miniature. Trading I would be starting from zero, and I would rather say that than
+> claim a preference I cannot support. If the rotation shows me I am wrong about myself, that is a
+> good outcome and cheap to find out.
+
+**Walk me through your Merck thesis.** **YOURS - prepare it, do not improvise.**
+> You wrote it; this board will not reconstruct it from a resume line. Before you submit, write the
+> two-minute version: the thesis, the number that mattered, the main risk, and what would make you
+> wrong. **Expect the follow-up "how big is the fund?"** - the 200-share figure is on your resume and
+> invites it. Have the answer ready rather than discovering the question live.
+
+**Pitch me a stock.** **YOURS, and it is the highest-value hour in this application.**
+> This is the literal deliverable the internship ends with, so it is the question most likely to
+> decide the interview. One name, one number you would want to see, one thing that would make you
+> wrong. **Hunter will not invent an investment view you would have to defend.** Route it to
+> `belfort` the moment this converts.
+
+**What is a market view you hold right now?** **YOURS - and it has a shelf life.**
+> Anything written here would be stale by the interview. Build it off the beat you already write on
+> for the Stillman Exchange, because it is defensible that you actually follow it. Refresh it the
+> week of any conversation.
+
+**Why should we take a sophomore?**
+> Because the objection to a sophomore is markets knowledge, and I would rather answer that than talk
+> about work ethic. I do not have markets knowledge yet - I have a weekly macro and policy column, a
+> healthcare sector I cover properly, the BofA Global Markets S&T and Citi Markets Quantitative
+> Analysis Forage programmes, which are exercises and not experience, and no tape time. What I do
+> have is two full years of runway to fix that before a full-time seat, which is more than a junior
+> applying to the same desk has.
+
+**What do you read?** **YOURS - answer truthfully, do not perform it.**
+
+#### Referral path
+
+**None in CRM at Evercore or Evercore ISI** - 212 contact files re-grepped 2026-09-12. The three
+files that mention the name do so incidentally and none is a path: `matthew-raskin.md` is Deutsche
+Bank, `paul-duffy.md` lists Evercore only as a *prior* firm in a news article whose ordering the file
+itself flags as imprecise, and `nayeem-azan.md` mentions it about a **different person.**
+
+> **ONE GENUINE ADJACENT LEAD, HANDED TO EXTRO, NOT ACTIONED HERE.** `nayeem-azan.md` records
+> **James Demchuk**, a Co-Chief Development Officer at Baruch's Investment Management Group, named on
+> `baruchimg.com/about` with an **upcoming Evercore Restructuring internship.** One degree from a
+> contact already in the CRM, a student rather than a gatekeeper, and a peer about to work there is a
+> better read on the process than a cold MD note.
+>
+> **No outreach is drafted here - extro owns messages to humans, and its queue is saturated** (212
+> contacts, 0 sends on record). **If extro works exactly one new name this month, this is the one.**
+
+#### What's missing - you must supply
+
+1. **The stock pitch and the Merck two-minute version.** Not submission blockers; they are the
+   interview, and the internship's own final deliverable.
+2. **An Evercore/Oleeo candidate account.** Hunter never creates accounts.
+3. **Whether the form takes a cover letter** - and if not, where the letter goes. See the fallback
+   box above; this is the one open risk in the packet.
+4. **Your transcript**, if the portal asks.
+5. **THE TWO-APPLICATION DECISION - see the decision block at the top of the apply queue.** Once you
+   submit, the slot is spent. Withdrawal does not give it back.
 
 ## Log
 - 2026-09-08 — **Sourced first-party and used to correct Kenneth's stated premise.** He believed
@@ -115,3 +328,47 @@ odds better.
   carried** — because career vector is 20/20 and the only thing missing is a requisition. Kept
   deliberately separate from `evercore-summer-analyst-2028.md`: different business (ISI equities vs
   Strategic Advisory), different requisition, different graduation window, different close date.
+- 2026-09-10 - **STATUS watch -> OPEN. The 2028 requisition POSTED.** Retrieved first-party from
+  Evercore's Oleeo/tal.net ATS. **The graduation window this file flagged as "AN INFERENCE, NOT A
+  QUOTE" turned out to be exactly right** - *"December 2028 and June 2029"* - but it was held as an
+  inference until Evercore said it, which is the correct handling and is why the score could be
+  raised cleanly rather than defended.
+- 2026-09-10 - **Score 87 -> 90**, entirely from eligibility 32 -> 35. **Now the highest-scoring
+  dated open role on the board.**
+- 2026-09-10 - **`closes: 2026-11-15`, `date_confidence: stated`.** 66 days. **Deliberately NOT
+  pinned to the top of the apply queue:** Evercore states *"Applications will not be reviewed on a
+  rolling basis"*, so early submission buys nothing. **The scarce resource is the two-application
+  cap, not the calendar.**
+- 2026-09-10 - **No packet yet, and that is the honest state.** A packet against a 66-day deadline
+  with a two-application cap should be written AFTER Kenneth picks his two doors, not before -
+  writing three packets to spend two keys is the padding this board exists to prevent.
+- 2026-09-12 - **Re-verified first-party, HTTP 200. Requisition unchanged**: open 2026-09-09, close
+  2026-11-15, *"graduation date between December 2028 and June 2029"*, *"maximum of two
+  applications"*, *"will not be reviewed on a rolling basis"*. **64 days.**
+- 2026-09-12 - **DECISION CLOSED, after being deferred on 09-10 and through the missed 09-11 pass.
+  The prior read (Equities S&T key one, M&A NY Generalist key two) is CONFIRMED, and both packets
+  are now written.** The stated reason for withholding them - *"writing three packets to spend two
+  keys is padding"* - **did not survive inspection: the read already named exactly two, so two
+  packets is exactly two, not three.** A strawman third packet blocked a real one for two passes.
+- 2026-09-12 - **`packet: none` -> `drafted`. ATS PASS against the real posting text** (FINANCE
+  variant, exit 0, all five hard checks green).
+- 2026-09-12 - **NEW FROM THE POSTING, and it changes the packet:** *"At the end of the summer, each
+  intern will be required to complete an in-depth stock pitch."* The Merck thesis and the Li Auto
+  case are the only two pitch artifacts he owns - **two, not a cadence.** The packet now says so.
+- 2026-09-12 - **reviewer: blocked one unsupported claim and it was fixed.** The draft's opening
+  line, *"that is the part of this job I have already been doing on a deadline"*, fused the weekly
+  Stillman Exchange column cadence onto pitch production to manufacture a frequency he does not
+  have; the same equivalence appeared in a bullet gloss and in *"every week for a year"*. All three
+  rewritten. Also restored the Hall Street Fund **leadership** half of the bullet (the only evidence
+  on the page for the posting's stated *"strong interpersonal skills and ability to articulate
+  ideas"*, and the first draft had cut it), cut the Exxon/Pioneer bullet from this packet as an M&A
+  retrospective aimed at an equities desk, committed the sales-vs-trading answer instead of hedging
+  it, and added a fallback for the one genuine ATS gap.
+- 2026-09-12 - **A REVIEWER FALSE POSITIVE, AND IT WAS HUNTER'S FAULT.** The reviewer flagged the
+  **$115,000** base salary as unsourced against the 2028 requisition. **It is on the live 2028
+  requisition** - *"Expected Base Salary Range: $115,000 - $115,000"* - but hunter's posting-text
+  extraction truncated at the EEO paragraph, which sits immediately above it, so the reviewer was
+  handed a lossy posting. **This is the 09-10 lesson in a new costume: pass the reviewer the real
+  artifact, not a derived one.** `hunter/postings/*.txt` re-extracted in full and the provenance of
+  the figure disambiguated in-file, because the identical number also appears on the CLOSED 2027
+  requisition.

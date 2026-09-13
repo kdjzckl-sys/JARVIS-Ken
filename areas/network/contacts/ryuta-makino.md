@@ -14,6 +14,16 @@ last_touch: ""
 next_touch: 2026-09-09
 priority: high
 pirate_overlap: false
+email: RMakino@gabelli.com
+email_pattern: ""
+email_pattern_basis: ""
+linkedin: ""
+phone: (914) 921-8382
+inbox: ""
+channel: email
+channel_source: "https://gabelli.com/team/ryuta-makino/"
+channel_verified: verified
+channel_checked: 2026-09-10
 source_urls:
   - https://gabelli.com/team/ryuta-makino/
   - https://gabelli.com/contact/

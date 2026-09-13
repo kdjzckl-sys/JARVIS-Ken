@@ -14,6 +14,16 @@ last_touch: ""
 next_touch: ""
 priority: low
 pirate_overlap: false
+email: dpeterson@tcb.org
+email_pattern: ""
+email_pattern_basis: ""
+linkedin: "https://www.linkedin.com/in/dana-m-peterson-69063313/"
+phone: ""
+inbox: ""
+channel: email
+channel_source: "https://www.conference-board.org/bio/pdfbio.cfm?bioid=7531"
+channel_verified: verified
+channel_checked: 2026-09-10
 blocked_by: yelena-shulyatyeva.md
 source_urls:
   - https://www.conference-board.org/bio/dana-peterson

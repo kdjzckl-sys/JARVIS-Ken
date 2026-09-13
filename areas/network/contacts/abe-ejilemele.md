@@ -14,6 +14,16 @@ last_touch: ""
 next_touch: 2026-10-20
 priority: high
 pirate_overlap: false
+email: ""
+email_pattern: ""
+email_pattern_basis: ""
+linkedin: "https://www.linkedin.com/in/aejilemele"
+phone: ""
+inbox: ""
+channel: linkedin
+channel_source: "https://www.linkedin.com/in/aejilemele"
+channel_verified: verified
+channel_checked: 2026-09-10
 source_urls:
   - https://www.twosigma.com/articles/how-new-seekers-summit-kick-started-one-quantitative-researchers-career-at-two-sigma/
 ---

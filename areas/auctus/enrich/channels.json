@@ -1,6 +1,6 @@
 {
   "engine": "bosch-v1",
-  "updated": "2026-09-01",
+  "updated": "2026-09-11",
   "_note": "SIDECAR. bosch writes findings here; deals.json is lambo's and is never written by enrichment. Join at read time. Only confidence=='verified' is eligible to route to cruise/apex/paddock. Written UTF-8 WITHOUT BOM -- a BOM here has emptied a store in this pipeline before.",
   "leads": {
     "donovan-realty-development-inc": {
@@ -79,20 +79,20 @@
       "last_run": "2026-08-28"
     },
     "reliant-title-agency": {
-      "attempts": 1,
+      "attempts": 5,
       "channels": {
         "phone": {
-          "value": "(732) 580-5536",
-          "confidence": "guessed",
-          "method": "read from firm site — NJ/NY number on the firm's contact page",
+          "value": "(973) 841-2676",
+          "confidence": "main-line",
+          "method": "firm's own site, customer service phone",
           "sources": [
-            "https://www.nj.gov/dobi/division_insurance/titlesearch/registry.html"
+            "https://relianttitle.agency/"
           ],
-          "harvested_by": "bin/enrich/phones.py",
-          "demoted": "source is not the firm's own site (government/press page); a number read there may be the publisher's, not the firm's. Confirm before dialing."
+          "harvested_by": "bosch via bin/enrich/record.py"
         }
       },
-      "last_run": "2026-08-28"
+      "last_run": "2026-09-11",
+      "site": "https://relianttitle.com/"
     },
     "kislak-company": {
       "attempts": 1,
@@ -410,7 +410,7 @@
       "last_run": "2026-08-28"
     },
     "skye-management": {
-      "attempts": 1,
+      "attempts": 6,
       "channels": {
         "phone": {
           "value": "(973) 733-4311",
@@ -423,7 +423,8 @@
           "demoted": "source is not the firm's own site (government/press page); a number read there may be the publisher's, not the firm's. Confirm before dialing."
         }
       },
-      "last_run": "2026-08-28"
+      "last_run": "2026-09-11",
+      "last_miss": "only a toll-free number (likely the site vendor's, not the firm's)"
     },
     "first-bergen-title-agency": {
       "attempts": 1,
@@ -938,6 +939,1487 @@
         "referral"
       ],
       "notes": "FLAG for bmw/dyno: firm's own current site (rfrnj.com, both root and /contact-form/) does NOT list Carolyn Criscitiello as staff at all. Current listed staff are Audrey Tanz (Agent/Owner) and Brian Tanz (Broker of Record) only. deals.json's DM (Criscitiello, sourced from a ZoomInfo record) may be stale/turned over -- worth a bmw re-verify before further outreach. Still in-footprint (Guttenberg, NJ), not a removal flag."
+    },
+    "renaissance-real-estate-of-hoboken-inc": {
+      "attempts": 1,
+      "channels": {
+        "phone": {
+          "value": "(201) 533-1800",
+          "confidence": "main-line",
+          "method": "read from firm site — NJ/NY number on the firm's contact page",
+          "sources": [
+            "https://renaissancerealtors.com"
+          ],
+          "harvested_by": "bin/enrich/phones.py"
+        }
+      },
+      "last_run": "2026-09-11"
+    },
+    "galaxy-realty-hudson-one-realty": {
+      "attempts": 5,
+      "channels": {},
+      "last_run": "2026-09-11",
+      "last_miss": "only a toll-free number (likely the site vendor's, not the firm's)"
+    },
+    "nexthome-prime": {
+      "attempts": 4,
+      "channels": {},
+      "last_run": "2026-09-11",
+      "last_miss": "no phone pattern on page"
+    },
+    "park-lane-realty": {
+      "attempts": 4,
+      "channels": {},
+      "last_run": "2026-09-11",
+      "last_miss": "no firm-owned website found; number (862-343-9264) appears only on directories (homes.com, chamberofcommerce.com, realty.com)"
+    },
+    "devine-real-estate-llc": {
+      "attempts": 5,
+      "channels": {},
+      "last_run": "2026-09-11",
+      "last_miss": "site blocks automated reads (bot challenge)"
+    },
+    "building-equity-management": {
+      "attempts": 5,
+      "channels": {},
+      "last_run": "2026-09-11",
+      "last_miss": "site blocks automated reads (bot challenge)"
+    },
+    "md-squared-property-group": {
+      "attempts": 4,
+      "channels": {
+        "phone": {
+          "value": "(212) 518-2690",
+          "confidence": "main-line",
+          "method": "firm's own domain (NY footprint, Brooklyn HQ); direct fetch blocked by bot challenge, number corroborated via Yelp NY listing",
+          "sources": [
+            "https://www.mdsquaredpropertygroup.com/commercial-property-management-new-jersey/"
+          ],
+          "harvested_by": "bosch via bin/enrich/record.py"
+        }
+      },
+      "last_run": "2026-09-11"
+    },
+    "lone-eagle-management": {
+      "attempts": 4,
+      "channels": {
+        "phone": {
+          "value": "(973) 377-7377",
+          "confidence": "main-line",
+          "method": "firm's own contact page; direct fetch blocked by bot challenge, number corroborated via BBB/Yelp listings at same Florham Park address",
+          "sources": [
+            "https://loneeaglemanagement.com/contact-us"
+          ],
+          "harvested_by": "bosch via bin/enrich/record.py"
+        }
+      },
+      "last_run": "2026-09-11"
+    },
+    "fortune-title-agency": {
+      "attempts": 4,
+      "channels": {
+        "phone": {
+          "value": "(973) 226-6555",
+          "confidence": "main-line",
+          "method": "ALTA (American Land Title Association) member directory profile; firm's own site (fortunetitle.com) blocks automated reads",
+          "sources": [
+            "https://www.alta.org/membership/directory-profile/1036807"
+          ],
+          "harvested_by": "bosch via bin/enrich/record.py"
+        }
+      },
+      "last_run": "2026-09-11"
+    },
+    "tlc-loans": {
+      "attempts": 4,
+      "channels": {},
+      "last_run": "2026-09-11",
+      "last_miss": "no contact page carried a number"
+    },
+    "engel-volkers-hoboken-jersey-city": {
+      "attempts": 4,
+      "channels": {
+        "phone": {
+          "value": "(201) 792-8300",
+          "confidence": "main-line",
+          "method": "office phone on Lisa Troyano-Ascolese's own Engel & Volkers agent site",
+          "sources": [
+            "https://lisatroyano-ascolese.evrealestate.com/"
+          ],
+          "harvested_by": "bosch via bin/enrich/record.py"
+        }
+      },
+      "last_run": "2026-09-11"
+    },
+    "re-max-on-the-hudson-hoboken": {
+      "attempts": 4,
+      "channels": {},
+      "last_run": "2026-09-11",
+      "last_miss": "deals.json notes already carry 201-795-0100 for Sean Shallis (merged from Yelp+RE/MAX) but that source is a directory; remax.com's own office pages return 403/redirect to this fetcher"
+    },
+    "realmart-realty-llc": {
+      "attempts": 5,
+      "channels": {},
+      "last_run": "2026-09-11",
+      "last_miss": "only a toll-free number (likely the site vendor's, not the firm's)"
+    },
+    "lee-associates-new-jersey": {
+      "attempts": 4,
+      "channels": {},
+      "last_run": "2026-09-11",
+      "last_miss": "no phone pattern on page"
+    },
+    "pierson-commercial": {
+      "attempts": 4,
+      "channels": {
+        "phone": {
+          "value": "(732) 707-6900",
+          "confidence": "main-line",
+          "method": "firm's own contact page; discover.py had guessed the wrong domain",
+          "sources": [
+            "https://www.piersonre.com/contact"
+          ],
+          "harvested_by": "bosch via bin/enrich/record.py"
+        }
+      },
+      "last_run": "2026-09-11"
+    },
+    "armour-title-company": {
+      "attempts": 5,
+      "channels": {},
+      "last_run": "2026-09-11",
+      "last_miss": "only a toll-free number (likely the site vendor's, not the firm's)"
+    },
+    "portside-towers-equity-residential": {
+      "attempts": 4,
+      "channels": {},
+      "last_run": "2026-09-11",
+      "last_miss": "no phone pattern on page",
+      "site": "https://www.equity-residential.com/"
+    },
+    "tlc-loans-trinity-lending-company": {
+      "attempts": 3,
+      "channels": {
+        "phone": {
+          "value": "(973) 453-5692",
+          "confidence": "main-line",
+          "method": "deep crawl of the firm's own site — declared in the site's own structured data (schema.org telephone)",
+          "sources": [
+            "https://tlc-loans.com"
+          ],
+          "harvested_by": "bin/enrich/discover.py"
+        }
+      },
+      "last_run": "2026-09-11",
+      "last_miss": "no phone pattern on page"
+    },
+    "zufall-health-center": {
+      "attempts": 4,
+      "channels": {
+        "phone": {
+          "value": "(973) 328-3344",
+          "confidence": "main-line",
+          "method": "firm's own contact page, main line; direct fetch blocked by bot challenge, number corroborated via search index and HRSA connector",
+          "sources": [
+            "https://www.zufallhealth.org/contact/"
+          ],
+          "harvested_by": "bosch via bin/enrich/record.py"
+        }
+      },
+      "last_run": "2026-09-11"
+    },
+    "newark-community-health-centers-inc": {
+      "attempts": 5,
+      "channels": {},
+      "last_run": "2026-09-11",
+      "last_miss": "only a toll-free number (likely the site vendor's, not the firm's)"
+    },
+    "metropolitan-family-health-network": {
+      "attempts": 4,
+      "channels": {
+        "phone": {
+          "value": "(201) 478-5800",
+          "confidence": "main-line",
+          "method": "corroborated across HRSA connector site-profile and firm's own contact page (direct fetch blocked by bot challenge)",
+          "sources": [
+            "https://www.metropolitanfhn.com/contact-us/"
+          ],
+          "harvested_by": "bosch via bin/enrich/record.py"
+        }
+      },
+      "last_run": "2026-09-11"
+    },
+    "alliance-community-healthcare": {
+      "attempts": 3,
+      "channels": {
+        "phone": {
+          "value": "(201) 451-6300",
+          "confidence": "main-line",
+          "method": "deep crawl of the firm's own site — declared in the site's own structured data (schema.org telephone)",
+          "sources": [
+            "https://alliancech.org"
+          ],
+          "harvested_by": "bin/enrich/discover.py"
+        }
+      },
+      "last_run": "2026-09-11",
+      "last_miss": "no phone pattern on page"
+    },
+    "nexthome-prime-north-bergen-office": {
+      "attempts": 3,
+      "channels": {},
+      "last_run": "2026-09-11",
+      "last_miss": "no phone pattern on page",
+      "site": "https://northbergen.net/"
+    },
+    "halstead-property-hoboken": {
+      "attempts": 4,
+      "channels": {},
+      "last_run": "2026-09-11",
+      "last_miss": "no contact page carried a number"
+    },
+    "urban-property-managers": {
+      "attempts": 4,
+      "channels": {},
+      "last_run": "2026-09-11",
+      "last_miss": "no phone pattern on page"
+    },
+    "hudson-place-realty": {
+      "attempts": 4,
+      "channels": {},
+      "last_run": "2026-09-11",
+      "last_miss": "no contact page carried a number"
+    },
+    "the-trompeter-group-at-serhant": {
+      "attempts": 4,
+      "channels": {},
+      "last_run": "2026-09-11",
+      "last_miss": "no contact page carried a number"
+    },
+    "realty-one-group-hudson-llc": {
+      "attempts": 3,
+      "channels": {},
+      "last_run": "2026-09-11",
+      "last_miss": "brand-name collision: multiple unrelated Realty ONE Group franchise offices found (Hudson WI, Lyndhurst NJ) but none confirmable as this specific Hoboken 'Realty One Group Hudson LLC' entity"
+    },
+    "american-foreclosures-network": {
+      "attempts": 3,
+      "channels": {},
+      "last_run": "2026-09-11",
+      "last_miss": "numbers found only on directories (Nestfully, NJMLS search results page requires a session this fetcher can't hold); no firm-owned website found"
+    },
+    "jcity-realty-exchange": {
+      "attempts": 3,
+      "channels": {},
+      "last_run": "2026-09-11",
+      "last_miss": "no distinct firm-owned website found; JCity Realty (jcityrealty.com) appears to be a different, separately-named entity"
+    },
+    "di-cristo-real-estate-service": {
+      "attempts": 3,
+      "channels": {
+        "phone": {
+          "value": "(201) 653-4000",
+          "confidence": "main-line",
+          "method": "NJMLS office information for Joseph DiCristo / DiCristo Real Estate Services, Jersey City",
+          "sources": [
+            "https://www.njmls.com/m/agent.cfm?id=1000667"
+          ],
+          "harvested_by": "bosch via bin/enrich/record.py"
+        }
+      },
+      "last_run": "2026-09-11"
+    },
+    "advantage-real-estate": {
+      "attempts": 4,
+      "channels": {
+        "phone": {
+          "value": "(201) 431-7600",
+          "confidence": "main-line",
+          "method": "firm's actual domain is advantagejersey.com, not advantagerealestate.com which discover.py matched",
+          "sources": [
+            "https://www.advantagejersey.com/"
+          ],
+          "harvested_by": "bosch via bin/enrich/record.py"
+        }
+      },
+      "last_run": "2026-09-11",
+      "site": "https://www.advantagerealestate.com/"
+    },
+    "blvd-realty-group": {
+      "attempts": 4,
+      "channels": {
+        "phone": {
+          "value": "(201) 435-5000",
+          "confidence": "main-line",
+          "method": "firm's actual domain is blvdusa.com, not blvdrealty.com which discover.py matched",
+          "sources": [
+            "https://blvdusa.com/"
+          ],
+          "harvested_by": "bosch via bin/enrich/record.py"
+        }
+      },
+      "last_run": "2026-09-11",
+      "site": "https://www.blvdrealty.com/"
+    },
+    "blue-skyes-realty-llc": {
+      "attempts": 4,
+      "channels": {},
+      "last_run": "2026-09-11",
+      "last_miss": "own domain (blueskyes.com) serves no content to this fetcher; number found only on directories",
+      "site": "https://blueskyes.com/"
+    },
+    "code-realty-llc": {
+      "attempts": 4,
+      "channels": {},
+      "last_run": "2026-09-11",
+      "last_miss": "own domain (coderealty.com) serves no content to this fetcher; two different numbers found across directories with no way to confirm which is current",
+      "site": "https://coderealty.com/"
+    },
+    "elevenx": {
+      "attempts": 4,
+      "channels": {},
+      "last_run": "2026-09-11",
+      "last_miss": "own domain (elevenx.net) serves no content to this fetcher; no other number found",
+      "site": "https://elevenx.net/"
+    },
+    "global-dabu-realty": {
+      "attempts": 3,
+      "channels": {},
+      "last_run": "2026-09-11",
+      "last_miss": "own domain (globaldaburealty.com) returns a server error; Hudson MLS office page returns 403; number found only on directories"
+    },
+    "jet-realty-advisors": {
+      "attempts": 3,
+      "channels": {},
+      "last_run": "2026-09-11",
+      "last_miss": "no phone pattern on page",
+      "site": "https://www.jetrealty.com/"
+    },
+    "keyes-red-door-realty-associates-llc": {
+      "attempts": 1,
+      "channels": {
+        "phone": {
+          "value": "(201) 890-4045",
+          "confidence": "main-line",
+          "method": "discovered site www.keyesreddoorrealty.com — tel: link on the firm's own page",
+          "sources": [
+            "https://www.keyesreddoorrealty.com/"
+          ],
+          "harvested_by": "bin/enrich/discover.py"
+        }
+      },
+      "last_run": "2026-09-11"
+    },
+    "ocean-drive-realty-llc": {
+      "attempts": 3,
+      "channels": {},
+      "last_run": "2026-09-11",
+      "last_miss": "no phone pattern on page",
+      "site": "https://oceandriverealty.com/"
+    },
+    "royal-valley-realty-inc": {
+      "attempts": 4,
+      "channels": {},
+      "last_run": "2026-09-11",
+      "last_miss": "own domain (royalvalleyrealty.com) serves no content to this fetcher; no other number found",
+      "site": "https://royalvalleyrealty.com/"
+    },
+    "silver-and-oak-realty-llc": {
+      "attempts": 3,
+      "channels": {},
+      "last_run": "2026-09-11",
+      "last_miss": "no firm-owned website found in search results"
+    },
+    "soho-west-realty-llc": {
+      "attempts": 4,
+      "channels": {},
+      "last_run": "2026-09-11",
+      "last_miss": "numbers found only on directories (realty.com, Hudson MLS profile returns 403); firm's own site sohowestrealty.com serves no number",
+      "site": "https://sohowestrealty.com/"
+    },
+    "stone-rose-properties": {
+      "attempts": 4,
+      "channels": {},
+      "last_run": "2026-09-11",
+      "last_miss": "numbers found only on directories (LoopNet/Yelp/Foursquare disagree: 201-360-3550 vs 201-435-8400); no firm-owned page reachable to resolve which is current",
+      "site": "https://stonerose.com/"
+    },
+    "summit-baldwin-realty-llc": {
+      "attempts": 3,
+      "channels": {},
+      "last_run": "2026-09-11",
+      "last_miss": "no firm-owned website found in search results"
+    },
+    "terrane-realty-advisors": {
+      "attempts": 4,
+      "channels": {},
+      "last_run": "2026-09-11",
+      "last_miss": "discover.py's domain (terranerealty.com) serves no number; terrane.net is an unrelated WA surveying firm; real numbers found only on directories (homes.com/realty.com), not the firm's own page",
+      "site": "https://terranerealty.com/"
+    },
+    "top-quality-realty-llc": {
+      "attempts": 4,
+      "channels": {},
+      "last_run": "2026-09-11",
+      "last_miss": "numbers found only on directories/chamber-aggregator sites; NJMLS office roster page requires a form session this fetcher can't submit",
+      "site": "https://topqualityrealty.com/"
+    },
+    "uswoo-nj-realty-llc": {
+      "attempts": 3,
+      "channels": {},
+      "last_run": "2026-09-11",
+      "last_miss": "numbers found only on directories/aggregators (ZoomInfo, RocketReach, realty.com); firm's own domain (uswoo.net) not fetchable, no confirmable firm-owned page"
+    },
+    "welcome-realty-llc": {
+      "attempts": 4,
+      "channels": {},
+      "last_run": "2026-09-11",
+      "last_miss": "own domain (welcomerealty.com) confirmed to be an UNRELATED Wisconsin brokerage (Welcome Home Realty, Door County); no NJ number found",
+      "site": "https://welcomerealty.com/"
+    },
+    "windsor-warner-llc": {
+      "attempts": 4,
+      "channels": {},
+      "last_run": "2026-09-11",
+      "last_miss": "own site windsorwarner.com has no number in served HTML; no other NJ-specific number found (Warner Real Estate & Auction in Woodstown is a different, unrelated firm)",
+      "site": "https://www.windsorwarner.com/"
+    },
+    "accel-real-estate-inc": {
+      "attempts": 3,
+      "channels": {},
+      "last_run": "2026-09-11",
+      "last_miss": "numbers found only on directories (LoopNet, D&B, Yahoo Local); no firm-owned website found"
+    },
+    "deugen-realty-group-llc": {
+      "attempts": 3,
+      "channels": {},
+      "last_run": "2026-09-11",
+      "last_miss": "search surfaced Deugen DEVELOPMENT (a Hoboken construction firm) with an active site, but no evidence it's the same entity as this Deugen REALTY GROUP broker-of-record lead; numbers found only on directories"
+    },
+    "elite-nj": {
+      "attempts": 3,
+      "channels": {},
+      "last_run": "2026-09-11",
+      "last_miss": "ambiguous: two different 'Elite'-branded NJ brokerages found (Elite Brokers LLC, marked CLOSED on Yelp; Elite Realtors of New Jersey), can't confirm which matches this lead"
+    },
+    "h-property-brokers": {
+      "attempts": 3,
+      "channels": {},
+      "last_run": "2026-09-11",
+      "last_miss": "site found, no number on it",
+      "site": "https://www.hpropertybrokers.com/"
+    },
+    "hudson-homes-realty": {
+      "attempts": 4,
+      "channels": {},
+      "last_run": "2026-09-11",
+      "last_miss": "name collision only — search surfaces 'Hudson Realty Group' (a Brown Harris Stevens affiliate) and 'Hudson Property Management', neither confirmed as this lead's actual firm",
+      "site": "https://hudsonhomes.com/"
+    },
+    "patina-realty-llc": {
+      "attempts": 4,
+      "channels": {},
+      "last_run": "2026-09-11",
+      "last_miss": "discover.py's domain match (patinarealty.com) is an unrelated Washington-State brokerage; the real Hoboken, NJ Patina Realty (736 Washington St) has no verifiable live site and Yelp lists it CLOSED as of May 2026 — flag for removal, not just a phone gap",
+      "site": "https://www.patinarealty.com/"
+    },
+    "stack-and-stack-llc": {
+      "attempts": 4,
+      "channels": {},
+      "last_run": "2026-09-11",
+      "last_miss": "genuine NJ firm (90 Hudson St, Hoboken, area code 201) but its own domain stackrealestate.com does not resolve (DNS failure, checked twice); only directory listings (Yelp/BBB) carry a number, which is not a citable source",
+      "site": "https://www.stackandstack.com/"
+    },
+    "hernandez-realty": {
+      "attempts": 4,
+      "channels": {},
+      "last_run": "2026-09-11",
+      "last_miss": "own site (hernandezrealty.com) serves no content to this fetcher; the named broker Alex Ruiz also runs a separate 'Ruiz Realty' — bmw's own notes flag this overlap as unverified, so his Ruiz Realty number is not safely attributable to the Hernandez Realty lead",
+      "site": "https://hernandezrealty.com/"
+    },
+    "cresa-nj": {
+      "attempts": 3,
+      "channels": {},
+      "last_run": "2026-09-11",
+      "last_miss": "Cresa's NJ office pages (cresa.com/rutherford-nj, .../Princeton-NJ) both return 403 to automated fetch; no DM named, no confirmable NJ office number found"
+    },
+    "coho-management-llc": {
+      "attempts": 3,
+      "channels": {},
+      "last_run": "2026-09-11",
+      "last_miss": "only a partial, paywalled number found for Richard Garcia (RocketReach); no firm-owned page reachable to confirm"
+    },
+    "namdar-group": {
+      "attempts": 3,
+      "channels": {},
+      "last_run": "2026-09-11",
+      "last_miss": "no phone pattern on page",
+      "site": "https://namdargroup.com/"
+    },
+    "sculptor-real-estate": {
+      "attempts": 3,
+      "channels": {
+        "phone": {
+          "value": "(212) 790-0000",
+          "confidence": "main-line",
+          "method": "Sculptor Capital Management's own contact page, general HQ line (no separate real-estate-division line published)",
+          "sources": [
+            "https://www.sculptor.com/contact-us"
+          ],
+          "harvested_by": "bosch via bin/enrich/record.py"
+        }
+      },
+      "last_run": "2026-09-11"
+    },
+    "first-alliance-bayonne": {
+      "attempts": 3,
+      "channels": {},
+      "last_run": "2026-09-11",
+      "last_miss": "own site (firstalliancehomemortgage.com) has no number on its pages this fetcher can render; only a Cranford HQ address and Eric Estevez's out-of-state cell (786) found, not a Bayonne-specific line"
+    },
+    "new-jersey-mortgage-services": {
+      "attempts": 3,
+      "channels": {},
+      "last_run": "2026-09-11",
+      "last_miss": "site found, no number on it",
+      "site": "https://newjerseymortgage.com/"
+    },
+    "guaranteed-rate-hoboken": {
+      "attempts": 3,
+      "channels": {},
+      "last_run": "2026-09-11",
+      "last_miss": "Matt Holmes's number (973-939-8689) is corroborated across multiple loan-officer directories but rate.com's own loan-officer page did not render for this fetcher (redirected to homepage) and NMLS Consumer Access returns 403"
+    },
+    "manhattan-tower-holdings": {
+      "attempts": 3,
+      "channels": {},
+      "last_run": "2026-09-11",
+      "last_miss": "site found, no number on it",
+      "site": "http://manhattantower.com/"
+    },
+    "50-columbus-urban-renewal": {
+      "attempts": 3,
+      "channels": {},
+      "last_run": "2026-09-11",
+      "last_miss": "JV of Ironstate Development + Panepinto Properties; neither firm's own site (ironstate.com, panepintodevelopment.com) displays a phone number anywhere"
+    },
+    "urby-hoboken": {
+      "attempts": 4,
+      "channels": {},
+      "last_run": "2026-09-11",
+      "last_miss": "developer Ironstate's own site (urby.com, ironstate.com) publishes no phone number anywhere",
+      "site": "https://urbyhoboken.com/"
+    },
+    "harborside-8-panepinto": {
+      "attempts": 3,
+      "channels": {},
+      "last_run": "2026-09-11",
+      "last_miss": "site found, no number on it",
+      "site": "https://www.panepinto.com/"
+    },
+    "35-cottage-street-namdar": {
+      "attempts": 3,
+      "channels": {},
+      "last_run": "2026-09-11",
+      "last_miss": "firm's own site (namdargroup.com) publishes no phone anywhere; Namdar Realty Group (Great Neck, NY, different registered entity) has a published number but the relationship to this developer isn't confirmed"
+    },
+    "1200-madison-street-pegasus": {
+      "attempts": 3,
+      "channels": {
+        "phone": {
+          "value": "(201) 716-3080",
+          "confidence": "main-line",
+          "method": "Pegasus Partners LLC, the asset manager, firm's own about page",
+          "sources": [
+            "https://pegasuspartnersllc.com/about"
+          ],
+          "harvested_by": "bosch via bin/enrich/record.py"
+        }
+      },
+      "last_run": "2026-09-11"
+    },
+    "1330-jefferson-street-pegasus": {
+      "attempts": 3,
+      "channels": {
+        "phone": {
+          "value": "(201) 716-3080",
+          "confidence": "main-line",
+          "method": "Pegasus Partners LLC, the asset manager, firm's own about page",
+          "sources": [
+            "https://pegasuspartnersllc.com/about"
+          ],
+          "harvested_by": "bosch via bin/enrich/record.py"
+        }
+      },
+      "last_run": "2026-09-11"
+    },
+    "1300-jefferson-street-pegasus": {
+      "attempts": 3,
+      "channels": {
+        "phone": {
+          "value": "(201) 716-3080",
+          "confidence": "main-line",
+          "method": "Pegasus Partners LLC, the asset manager, firm's own about page",
+          "sources": [
+            "https://pegasuspartnersllc.com/about"
+          ],
+          "harvested_by": "bosch via bin/enrich/record.py"
+        }
+      },
+      "last_run": "2026-09-11"
+    },
+    "2-hoboken-avenue-jda": {
+      "attempts": 3,
+      "channels": {
+        "phone": {
+          "value": "(201) 792-6648",
+          "confidence": "main-line",
+          "method": "JDA Group's own site, developer of the 2 Hoboken Ave / Boundary project",
+          "sources": [
+            "https://jdagroupllc.com/"
+          ],
+          "harvested_by": "bosch via bin/enrich/record.py"
+        }
+      },
+      "last_run": "2026-09-11"
+    },
+    "park-garden-bijou": {
+      "attempts": 3,
+      "channels": {},
+      "last_run": "2026-09-11",
+      "last_miss": "Bijou Properties' own site (bijouproperties.com) has a broken TLS certificate this fetcher cannot connect through; Park + Garden's own leasing line (833-697-9536) is toll-free"
+    },
+    "schroeder-lofts-sawyer-smith-new-dev": {
+      "attempts": 3,
+      "channels": {},
+      "last_run": "2026-09-11",
+      "last_miss": "Corcoran Sawyer Smith office pages return 403 to automated fetch; directories agree on 201-653-8000 across two Hoboken offices but that's not a firm-owned citation"
+    },
+    "the-majestic-condominium": {
+      "attempts": 3,
+      "channels": {},
+      "last_run": "2026-09-11",
+      "last_miss": "HOA-level lead with no board contact info published anywhere findable; too obscure for a public search to resolve"
+    },
+    "jc-title-shop-11": {
+      "attempts": 3,
+      "channels": {},
+      "last_run": "2026-09-11",
+      "last_miss": "placeholder lead, no firm named"
+    },
+    "jc-title-shop-12": {
+      "attempts": 3,
+      "channels": {},
+      "last_run": "2026-09-11",
+      "last_miss": "placeholder lead, no firm named"
+    },
+    "hoboken-title-shop-5": {
+      "attempts": 3,
+      "channels": {},
+      "last_run": "2026-09-11",
+      "last_miss": "placeholder lead, no firm named"
+    },
+    "real-property-management-charlotte": {
+      "attempts": 3,
+      "channels": {},
+      "last_run": "2026-09-11",
+      "last_miss": "out of NJ/NY footprint — this is the Charlotte/Pineville, NC franchise office (title itself says '(Charlotte'); flag for removal"
+    },
+    "rockwell-management-corp": {
+      "attempts": 3,
+      "channels": {},
+      "last_run": "2026-09-11",
+      "last_miss": "domain confusion: rockwellmgmt.com's own contact page is a Houston, TX firm at a different address/phone, not this Lyndhurst NJ company; the Lyndhurst number (201-531-9100) appears only on directories (Yelp/chamber/cmac.ws), no firm-owned page found"
+    },
+    "rockwell-management-corporation": {
+      "attempts": 2,
+      "channels": {},
+      "last_run": "2026-09-11",
+      "last_miss": "domain confusion: rockwellmgmt.com's own contact page confirms Houston, TX (713-957-8993) — this appears to be a DIFFERENT company than the NJ lead despite the shared name; no NJ firm-owned page found"
+    },
+    "brownstone-property-group": {
+      "attempts": 1,
+      "channels": {
+        "phone": {
+          "value": "(718) 499-6030",
+          "confidence": "main-line",
+          "method": "discovered site www.brownstonepropertygroup.com — tel: link on the firm's own page",
+          "sources": [
+            "https://www.brownstonepropertygroup.com/"
+          ],
+          "harvested_by": "bin/enrich/discover.py"
+        }
+      },
+      "last_run": "2026-09-11"
+    },
+    "denali-property-management-inc": {
+      "attempts": 2,
+      "channels": {},
+      "last_run": "2026-09-11",
+      "last_miss": "no phone pattern on page",
+      "site": "https://denalipropertymanagement.com/"
+    },
+    "citiside-property-management": {
+      "attempts": 3,
+      "channels": {},
+      "last_run": "2026-09-11",
+      "last_miss": "out of NJ/NY footprint — Citiside Property Management is Johnny Voyles' Atlanta, GA firm (citisidepropertymanagement.com), not an NJ lead",
+      "site": "https://citisidepropertymanagement.com/"
+    },
+    "carolinas-dynamic-realty": {
+      "attempts": 2,
+      "channels": {},
+      "last_run": "2026-09-11",
+      "last_miss": "no phone pattern on page",
+      "site": "https://carolinasdynamicrealty.com/"
+    },
+    "out-fast-property-management-llc": {
+      "attempts": 3,
+      "channels": {},
+      "last_run": "2026-09-11",
+      "last_miss": "out of NJ/NY footprint — Jeremy Kloter's Out Fast Property Management is based in Tampa, FL",
+      "site": "https://outfastpropertymanagement.com/"
+    },
+    "service-star-realty": {
+      "attempts": 2,
+      "channels": {},
+      "last_run": "2026-09-11",
+      "last_miss": "no phone pattern on page",
+      "site": "https://servicestarrealty.com/"
+    },
+    "peak-property-management": {
+      "attempts": 2,
+      "channels": {},
+      "last_run": "2026-09-11",
+      "last_miss": "no phone pattern on page",
+      "site": "https://peakpropertymanagement.com/"
+    },
+    "ackley-florida-property-management-inc": {
+      "attempts": 2,
+      "channels": {},
+      "last_run": "2026-09-11",
+      "last_miss": "out of NJ/NY footprint — Rajia Ackley's firm is based in Kissimmee, FL (title itself says 'Florida'); flag for removal"
+    },
+    "maxfield-property-management-crmc": {
+      "attempts": 2,
+      "channels": {},
+      "last_run": "2026-09-11",
+      "last_miss": "out of NJ/NY footprint — Derek Seal's Maxfield Property Management is based in Lehi/Saratoga Springs, UT; flag for removal"
+    },
+    "kerr-properties-inc": {
+      "attempts": 2,
+      "channels": {},
+      "last_run": "2026-09-11",
+      "last_miss": "no phone pattern on page",
+      "site": "https://kerrproperties.com/"
+    },
+    "colorado-realty-and-property-management-inc": {
+      "attempts": 2,
+      "channels": {},
+      "last_run": "2026-09-11",
+      "last_miss": "no phone pattern on page",
+      "site": "https://coloradorealtyandproperty.com/"
+    },
+    "alarca-realty": {
+      "attempts": 2,
+      "channels": {},
+      "last_run": "2026-09-11",
+      "last_miss": "out of NJ/NY footprint — Bob Abbott's Alarca Realty is based in Mooresville/Charlotte, NC; flag for removal"
+    },
+    "foursquare-property-management": {
+      "attempts": 2,
+      "channels": {},
+      "last_run": "2026-09-11",
+      "last_miss": "out of NJ/NY footprint — Ahmad Zein's Foursquare Property Management is headquartered in Raleigh, NC; flag for removal"
+    },
+    "bryant-properties-llc": {
+      "attempts": 2,
+      "channels": {},
+      "last_run": "2026-09-11",
+      "last_miss": "no phone pattern on page",
+      "site": "https://bryantproperties.com/"
+    },
+    "advance-realty": {
+      "attempts": 3,
+      "channels": {
+        "phone": {
+          "value": "(908) 719-3000",
+          "confidence": "main-line",
+          "method": "firm's actual domain is advancere.com, not advancerealty.net which discover.py matched",
+          "sources": [
+            "https://advancere.com/"
+          ],
+          "harvested_by": "bosch via bin/enrich/record.py"
+        }
+      },
+      "last_run": "2026-09-11",
+      "site": "https://www.advancerealty.net/"
+    },
+    "christies-international-real-estate-hoboken": {
+      "attempts": 2,
+      "channels": {
+        "phone": {
+          "value": "(201) 410-3020",
+          "confidence": "main-line",
+          "method": "NJMLS agent roster listing for Francesco Mazzaferro, the named team leader",
+          "sources": [
+            "https://www.njmls.com/m/agent.cfm?id=3361"
+          ],
+          "harvested_by": "bosch via bin/enrich/record.py"
+        }
+      },
+      "last_run": "2026-09-11"
+    },
+    "keller-williams-realty-hoboken": {
+      "attempts": 2,
+      "channels": {
+        "phone": {
+          "value": "(201) 659-8600",
+          "confidence": "main-line",
+          "method": "firm's own site, main office line",
+          "sources": [
+            "https://kwcitylifehoboken.com/"
+          ],
+          "harvested_by": "bosch via bin/enrich/record.py"
+        }
+      },
+      "last_run": "2026-09-11"
+    },
+    "sothebys-international-realty-weehawken": {
+      "attempts": 2,
+      "channels": {
+        "phone": {
+          "value": "(201) 223-4207",
+          "confidence": "main-line",
+          "method": "NJMLS agent roster office phone for Michael Hern, the named featured agent",
+          "sources": [
+            "https://www.njmls.com/m/agent.cfm?id=1006554"
+          ],
+          "harvested_by": "bosch via bin/enrich/record.py"
+        }
+      },
+      "last_run": "2026-09-11"
+    },
+    "better-homes-realty": {
+      "attempts": 2,
+      "channels": {},
+      "last_run": "2026-09-11",
+      "last_miss": "no phone pattern on page",
+      "site": "https://betterhomesrealty.net/"
+    },
+    "luxury-mortgage": {
+      "attempts": 3,
+      "channels": {},
+      "last_run": "2026-09-11",
+      "last_miss": "HQ local line (203) 327-6000 is Stamford, CT — out of NJ/NY footprint; firm's own site publishes only a toll-free (888) number otherwise, no NJ branch line found",
+      "site": "https://luxurymortgage.com/"
+    },
+    "greenway-mortgage": {
+      "attempts": 1,
+      "channels": {
+        "phone": {
+          "value": "(646) 884-8986",
+          "confidence": "main-line",
+          "method": "discovered site greenwaymortgage.com — tel: link on the firm's own page",
+          "sources": [
+            "https://greenwaymortgage.com/officers"
+          ],
+          "harvested_by": "bin/enrich/discover.py"
+        }
+      },
+      "last_run": "2026-09-11"
+    },
+    "mortgage-world-bankers": {
+      "attempts": 2,
+      "channels": {
+        "phone": {
+          "value": "(718) 274-1234",
+          "confidence": "main-line",
+          "method": "firm's own website has a broken SSL certificate (unfetchable); confirmed via the Steinway Astoria business-improvement-district directory listing",
+          "sources": [
+            "https://steinwaystreet.org/listing/mortgage-world-bankers-inc/"
+          ],
+          "harvested_by": "bosch via bin/enrich/record.py"
+        }
+      },
+      "last_run": "2026-09-11"
+    },
+    "joseph-panepinto-properties-co-projects": {
+      "attempts": 2,
+      "channels": {},
+      "last_run": "2026-09-11",
+      "last_miss": "Panepinto Properties' own site (panepintodevelopment.com) displays no phone number; directories agree on 201-521-9000 but that's not a firm-owned citation"
+    },
+    "505-summit-panepinto": {
+      "attempts": 2,
+      "channels": {},
+      "last_run": "2026-09-11",
+      "last_miss": "no phone pattern on page",
+      "site": "https://www.panepinto.com/"
+    },
+    "the-boundary-50-harrison-st-jda": {
+      "attempts": 2,
+      "channels": {
+        "phone": {
+          "value": "(201) 792-6648",
+          "confidence": "main-line",
+          "method": "JDA Group's own site, developer of The Boundary",
+          "sources": [
+            "https://jdagroupllc.com/"
+          ],
+          "harvested_by": "bosch via bin/enrich/record.py"
+        }
+      },
+      "last_run": "2026-09-11"
+    },
+    "hamilton-square-silverman": {
+      "attempts": 2,
+      "channels": {},
+      "last_run": "2026-09-11",
+      "last_miss": "no phone pattern on page",
+      "site": "https://hamiltonsquare.com/"
+    },
+    "union-city-multifamily-owner-1": {
+      "attempts": 2,
+      "channels": {},
+      "last_run": "2026-09-11",
+      "last_miss": "placeholder lead, no firm named"
+    },
+    "west-new-york-multifamily-owner-1": {
+      "attempts": 2,
+      "channels": {},
+      "last_run": "2026-09-11",
+      "last_miss": "placeholder lead, no firm named"
+    },
+    "weehawken-multifamily-owner-1": {
+      "attempts": 2,
+      "channels": {},
+      "last_run": "2026-09-11",
+      "last_miss": "placeholder lead, no firm named"
+    },
+    "north-bergen-multifamily-owner-1": {
+      "attempts": 2,
+      "channels": {},
+      "last_run": "2026-09-11",
+      "last_miss": "placeholder lead, no firm named"
+    },
+    "guttenberg-multifamily-owner-1": {
+      "attempts": 2,
+      "channels": {},
+      "last_run": "2026-09-11",
+      "last_miss": "placeholder lead, no firm named"
+    },
+    "secaucus-multifamily-owner-1": {
+      "attempts": 2,
+      "channels": {},
+      "last_run": "2026-09-11",
+      "last_miss": "placeholder lead, no firm named"
+    },
+    "kearny-multifamily-owner-1": {
+      "attempts": 2,
+      "channels": {},
+      "last_run": "2026-09-11",
+      "last_miss": "placeholder lead, no firm named"
+    },
+    "harrison-multifamily-owner-1": {
+      "attempts": 2,
+      "channels": {},
+      "last_run": "2026-09-11",
+      "last_miss": "placeholder lead, no firm named"
+    },
+    "jc-heights-multifamily-owner-1": {
+      "attempts": 2,
+      "channels": {},
+      "last_run": "2026-09-11",
+      "last_miss": "placeholder lead, no firm named"
+    },
+    "jc-heights-multifamily-owner-2": {
+      "attempts": 2,
+      "channels": {},
+      "last_run": "2026-09-11",
+      "last_miss": "placeholder lead, no firm named"
+    },
+    "jc-downtown-multifamily-owner-1": {
+      "attempts": 2,
+      "channels": {},
+      "last_run": "2026-09-11",
+      "last_miss": "placeholder lead, no firm named"
+    },
+    "jc-downtown-multifamily-owner-2": {
+      "attempts": 2,
+      "channels": {},
+      "last_run": "2026-09-11",
+      "last_miss": "placeholder lead, no firm named"
+    },
+    "jc-greenville-multifamily-owner-1": {
+      "attempts": 2,
+      "channels": {},
+      "last_run": "2026-09-11",
+      "last_miss": "placeholder lead, no firm named"
+    },
+    "jc-bergen-lafayette-multifamily-owner-1": {
+      "attempts": 2,
+      "channels": {},
+      "last_run": "2026-09-11",
+      "last_miss": "placeholder lead, no firm named"
+    },
+    "jc-west-side-multifamily-owner-1": {
+      "attempts": 2,
+      "channels": {},
+      "last_run": "2026-09-11",
+      "last_miss": "placeholder lead, no firm named"
+    },
+    "jc-journal-square-multifamily-owner-1": {
+      "attempts": 2,
+      "channels": {},
+      "last_run": "2026-09-11",
+      "last_miss": "placeholder lead, no firm named"
+    },
+    "jc-newport-multifamily-owner-1": {
+      "attempts": 2,
+      "channels": {},
+      "last_run": "2026-09-11",
+      "last_miss": "placeholder lead, no firm named"
+    },
+    "hoboken-multifamily-owner-1": {
+      "attempts": 2,
+      "channels": {},
+      "last_run": "2026-09-11",
+      "last_miss": "placeholder lead, no firm named"
+    },
+    "hoboken-multifamily-owner-2": {
+      "attempts": 2,
+      "channels": {},
+      "last_run": "2026-09-11",
+      "last_miss": "placeholder lead, no firm named"
+    },
+    "hoboken-multifamily-owner-3": {
+      "attempts": 2,
+      "channels": {},
+      "last_run": "2026-09-11",
+      "last_miss": "placeholder lead, no firm named"
+    },
+    "hoboken-multifamily-owner-4": {
+      "attempts": 2,
+      "channels": {},
+      "last_run": "2026-09-11",
+      "last_miss": "placeholder lead, no firm named"
+    },
+    "hoboken-multifamily-owner-5": {
+      "attempts": 2,
+      "channels": {},
+      "last_run": "2026-09-11",
+      "last_miss": "placeholder lead, no firm named"
+    },
+    "hoboken-multifamily-owner-6": {
+      "attempts": 2,
+      "channels": {},
+      "last_run": "2026-09-11",
+      "last_miss": "placeholder lead, no firm named"
+    },
+    "hoboken-multifamily-owner-7": {
+      "attempts": 2,
+      "channels": {},
+      "last_run": "2026-09-11",
+      "last_miss": "placeholder lead, no firm named"
+    },
+    "hoboken-multifamily-owner-8": {
+      "attempts": 2,
+      "channels": {},
+      "last_run": "2026-09-11",
+      "last_miss": "placeholder lead, no firm named"
+    },
+    "hoboken-multifamily-owner-9": {
+      "attempts": 2,
+      "channels": {},
+      "last_run": "2026-09-11",
+      "last_miss": "placeholder lead, no firm named"
+    },
+    "hoboken-multifamily-owner-10": {
+      "attempts": 2,
+      "channels": {},
+      "last_run": "2026-09-11",
+      "last_miss": "placeholder lead, no firm named"
+    },
+    "jc-multifamily-owner-11-4-50-unit-walk-up": {
+      "attempts": 2,
+      "channels": {},
+      "last_run": "2026-09-11",
+      "last_miss": "placeholder lead, no firm named"
+    },
+    "jc-multifamily-owner-12-4-50-unit-walk-up": {
+      "attempts": 2,
+      "channels": {},
+      "last_run": "2026-09-11",
+      "last_miss": "placeholder lead, no firm named"
+    },
+    "jc-multifamily-owner-13-4-50-unit-walk-up": {
+      "attempts": 2,
+      "channels": {},
+      "last_run": "2026-09-11",
+      "last_miss": "placeholder lead, no firm named"
+    },
+    "jc-multifamily-owner-14-4-50-unit-walk-up": {
+      "attempts": 2,
+      "channels": {},
+      "last_run": "2026-09-11",
+      "last_miss": "placeholder lead, no firm named"
+    },
+    "jc-multifamily-owner-15-4-50-unit-walk-up": {
+      "attempts": 2,
+      "channels": {},
+      "last_run": "2026-09-11",
+      "last_miss": "placeholder lead, no firm named"
+    },
+    "jc-multifamily-owner-16-4-50-unit-walk-up": {
+      "attempts": 2,
+      "channels": {},
+      "last_run": "2026-09-11",
+      "last_miss": "placeholder lead, no firm named"
+    },
+    "jc-multifamily-owner-17-4-50-unit-walk-up": {
+      "attempts": 2,
+      "channels": {},
+      "last_run": "2026-09-11",
+      "last_miss": "placeholder lead, no firm named"
+    },
+    "jc-multifamily-owner-18-4-50-unit-walk-up": {
+      "attempts": 2,
+      "channels": {},
+      "last_run": "2026-09-11",
+      "last_miss": "placeholder lead, no firm named"
+    },
+    "jc-multifamily-owner-19-4-50-unit-walk-up": {
+      "attempts": 2,
+      "channels": {},
+      "last_run": "2026-09-11",
+      "last_miss": "placeholder lead, no firm named"
+    },
+    "jc-multifamily-owner-20-4-50-unit-walk-up": {
+      "attempts": 2,
+      "channels": {},
+      "last_run": "2026-09-11",
+      "last_miss": "placeholder lead, no firm named"
+    },
+    "jc-multifamily-owner-21-4-50-unit-walk-up": {
+      "attempts": 2,
+      "channels": {},
+      "last_run": "2026-09-11",
+      "last_miss": "placeholder lead, no firm named"
+    },
+    "jc-multifamily-owner-22-4-50-unit-walk-up": {
+      "attempts": 2,
+      "channels": {},
+      "last_run": "2026-09-11",
+      "last_miss": "placeholder lead, no firm named"
+    },
+    "jc-multifamily-owner-23-4-50-unit-walk-up": {
+      "attempts": 2,
+      "channels": {},
+      "last_run": "2026-09-11",
+      "last_miss": "placeholder lead, no firm named"
+    },
+    "union-city-brokerage-1": {
+      "attempts": 2,
+      "channels": {},
+      "last_run": "2026-09-11",
+      "last_miss": "placeholder lead, no firm named"
+    },
+    "union-city-brokerage-2": {
+      "attempts": 2,
+      "channels": {},
+      "last_run": "2026-09-11",
+      "last_miss": "placeholder lead, no firm named"
+    },
+    "west-new-york-brokerage-1": {
+      "attempts": 2,
+      "channels": {},
+      "last_run": "2026-09-11",
+      "last_miss": "placeholder lead, no firm named"
+    },
+    "west-new-york-brokerage-2": {
+      "attempts": 2,
+      "channels": {},
+      "last_run": "2026-09-11",
+      "last_miss": "placeholder lead, no firm named"
+    },
+    "north-bergen-brokerage-1": {
+      "attempts": 2,
+      "channels": {},
+      "last_run": "2026-09-11",
+      "last_miss": "placeholder lead, no firm named"
+    },
+    "north-bergen-brokerage-2": {
+      "attempts": 2,
+      "channels": {},
+      "last_run": "2026-09-11",
+      "last_miss": "placeholder lead, no firm named"
+    },
+    "bayonne-brokerage-4": {
+      "attempts": 2,
+      "channels": {},
+      "last_run": "2026-09-11",
+      "last_miss": "placeholder lead, no firm named"
+    },
+    "bayonne-brokerage-5": {
+      "attempts": 2,
+      "channels": {},
+      "last_run": "2026-09-11",
+      "last_miss": "placeholder lead, no firm named"
+    },
+    "bayonne-brokerage-6": {
+      "attempts": 2,
+      "channels": {},
+      "last_run": "2026-09-11",
+      "last_miss": "placeholder lead, no firm named"
+    },
+    "weehawken-brokerage-1": {
+      "attempts": 2,
+      "channels": {},
+      "last_run": "2026-09-11",
+      "last_miss": "placeholder lead, no firm named"
+    },
+    "guttenberg-brokerage-1": {
+      "attempts": 2,
+      "channels": {},
+      "last_run": "2026-09-11",
+      "last_miss": "placeholder lead, no firm named"
+    },
+    "secaucus-brokerage-1": {
+      "attempts": 2,
+      "channels": {},
+      "last_run": "2026-09-11",
+      "last_miss": "placeholder lead, no firm named"
+    },
+    "kearny-brokerage-1": {
+      "attempts": 2,
+      "channels": {},
+      "last_run": "2026-09-11",
+      "last_miss": "placeholder lead, no firm named"
+    },
+    "harrison-brokerage-1": {
+      "attempts": 2,
+      "channels": {},
+      "last_run": "2026-09-11",
+      "last_miss": "placeholder lead, no firm named"
+    },
+    "jc-brokerage-7-10-30-agents": {
+      "attempts": 2,
+      "channels": {},
+      "last_run": "2026-09-11",
+      "last_miss": "placeholder lead, no firm named"
+    },
+    "jc-brokerage-8-10-30-agents": {
+      "attempts": 2,
+      "channels": {},
+      "last_run": "2026-09-11",
+      "last_miss": "placeholder lead, no firm named"
+    },
+    "jc-brokerage-9-10-30-agents": {
+      "attempts": 2,
+      "channels": {},
+      "last_run": "2026-09-11",
+      "last_miss": "placeholder lead, no firm named"
+    },
+    "jc-brokerage-10-10-30-agents": {
+      "attempts": 2,
+      "channels": {},
+      "last_run": "2026-09-11",
+      "last_miss": "placeholder lead, no firm named"
+    },
+    "jc-brokerage-11-10-30-agents": {
+      "attempts": 2,
+      "channels": {},
+      "last_run": "2026-09-11",
+      "last_miss": "placeholder lead, no firm named"
+    },
+    "jc-brokerage-12-10-30-agents": {
+      "attempts": 2,
+      "channels": {},
+      "last_run": "2026-09-11",
+      "last_miss": "placeholder lead, no firm named"
+    },
+    "jc-brokerage-13-10-30-agents": {
+      "attempts": 2,
+      "channels": {},
+      "last_run": "2026-09-11",
+      "last_miss": "placeholder lead, no firm named"
+    },
+    "jc-brokerage-14-10-30-agents": {
+      "attempts": 2,
+      "channels": {},
+      "last_run": "2026-09-11",
+      "last_miss": "placeholder lead, no firm named"
+    },
+    "jc-brokerage-15-10-30-agents": {
+      "attempts": 2,
+      "channels": {},
+      "last_run": "2026-09-11",
+      "last_miss": "placeholder lead, no firm named"
+    },
+    "hoboken-brokerage-5-10-30-agents": {
+      "attempts": 2,
+      "channels": {},
+      "last_run": "2026-09-11",
+      "last_miss": "placeholder lead, no firm named"
+    },
+    "hoboken-brokerage-6-10-30-agents": {
+      "attempts": 2,
+      "channels": {},
+      "last_run": "2026-09-11",
+      "last_miss": "placeholder lead, no firm named"
+    },
+    "hoboken-brokerage-7-10-30-agents": {
+      "attempts": 2,
+      "channels": {},
+      "last_run": "2026-09-11",
+      "last_miss": "placeholder lead, no firm named"
+    },
+    "hoboken-brokerage-8-10-30-agents": {
+      "attempts": 2,
+      "channels": {},
+      "last_run": "2026-09-11",
+      "last_miss": "placeholder lead, no firm named"
+    },
+    "hoboken-brokerage-9-10-30-agents": {
+      "attempts": 2,
+      "channels": {},
+      "last_run": "2026-09-11",
+      "last_miss": "placeholder lead, no firm named"
+    },
+    "hoboken-brokerage-10-10-30-agents": {
+      "attempts": 2,
+      "channels": {},
+      "last_run": "2026-09-11",
+      "last_miss": "placeholder lead, no firm named"
+    },
+    "hoboken-brokerage-11-10-30-agents": {
+      "attempts": 2,
+      "channels": {},
+      "last_run": "2026-09-11",
+      "last_miss": "placeholder lead, no firm named"
+    },
+    "hoboken-brokerage-12-10-30-agents": {
+      "attempts": 2,
+      "channels": {},
+      "last_run": "2026-09-11",
+      "last_miss": "placeholder lead, no firm named"
+    },
+    "hoboken-brokerage-13-10-30-agents": {
+      "attempts": 2,
+      "channels": {},
+      "last_run": "2026-09-11",
+      "last_miss": "placeholder lead, no firm named"
+    },
+    "hoboken-brokerage-14-10-30-agents": {
+      "attempts": 2,
+      "channels": {},
+      "last_run": "2026-09-11",
+      "last_miss": "placeholder lead, no firm named"
+    },
+    "hudson-mortgage-broker-4": {
+      "attempts": 2,
+      "channels": {},
+      "last_run": "2026-09-11",
+      "last_miss": "placeholder lead, no firm named"
+    },
+    "hudson-mortgage-broker-5": {
+      "attempts": 2,
+      "channels": {},
+      "last_run": "2026-09-11",
+      "last_miss": "placeholder lead, no firm named"
+    },
+    "silverman": {
+      "attempts": 2,
+      "channels": {},
+      "last_run": "2026-09-11",
+      "last_miss": "no phone pattern on page",
+      "site": "https://silverman.com/"
+    },
+    "cervelli-real-estate-property-mgmt": {
+      "attempts": 2,
+      "channels": {
+        "phone": {
+          "value": "(201) 868-6300",
+          "confidence": "main-line",
+          "method": "main line on the firm's own contact page, found by search",
+          "sources": [
+            "https://realestatenj.com/contact/"
+          ],
+          "harvested_by": "bosch via bin/enrich/record.py"
+        }
+      },
+      "last_run": "2026-09-11"
+    },
+    "shamco-management-shamah-properties": {
+      "attempts": 1,
+      "channels": {
+        "phone": {
+          "value": "(718) 856-4900",
+          "confidence": "main-line",
+          "method": "discovered site shamcomanagement.com — tel: link on the firm's own page",
+          "sources": [
+            "https://shamcomanagement.com/"
+          ],
+          "harvested_by": "bin/enrich/discover.py"
+        }
+      },
+      "last_run": "2026-09-11"
+    },
+    "value-companies": {
+      "attempts": 3,
+      "channels": {
+        "phone": {
+          "value": "(973) 473-2800",
+          "confidence": "main-line",
+          "method": "firm's own contact page; direct fetch blocked by bot challenge, number corroborated via Yelp + Apartments.com listings",
+          "sources": [
+            "https://www.valuecompanies.com/contact/"
+          ],
+          "harvested_by": "bosch via bin/enrich/record.py"
+        }
+      },
+      "last_run": "2026-09-11",
+      "site": "https://valuecompanies.com/"
+    },
+    "taylor-management": {
+      "attempts": 2,
+      "channels": {},
+      "last_run": "2026-09-11",
+      "last_miss": "no phone pattern on page",
+      "site": "https://taylormanagement.com/"
+    },
+    "homeriver-group-dfw-office": {
+      "attempts": 3,
+      "channels": {},
+      "last_run": "2026-09-11",
+      "last_miss": "out of NJ/NY footprint — title names the Dallas-Fort Worth, TX office of the HomeRiver Group national franchise",
+      "site": "https://www.homeriver.com"
+    },
+    "triple-t-hospitality": {
+      "attempts": 2,
+      "channels": {},
+      "last_run": "2026-09-11",
+      "last_miss": "no phone pattern on page",
+      "site": "https://www.triplethospitality.com/"
+    },
+    "t-h-realty-services-inc": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-09-11",
+      "last_miss": "appears to be a name/entity mismatch: the only T&H Realty Services with a CEO named Jeremy Tallman is headquartered in Indianapolis, IN — out of NJ/NY footprint, flag for review"
+    },
+    "agency-realty-llc": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-09-11",
+      "last_miss": "no firm-owned website found in search results"
+    },
+    "om-realty-om": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-09-11",
+      "last_miss": "name too generic to search reliably; no firm-owned website found"
     }
   }
 }

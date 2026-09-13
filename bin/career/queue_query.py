@@ -148,23 +148,42 @@ def main():
         print(f"\n  {len(hits) - 5} qualifying role(s) exceed the 5-item cap. "
               f"The pass MUST say which are deferred and why.")
 
-    # ROLLING QUALIFIERS -- the query's known blind spot, added 2026-09-08.
-    # The queue query requires a DATED `closes:`. A rolling role therefore can never
-    # enter the queue however good it is. PGIM's 2027 Sophomore Externships (score 87
-    # and 83, his exact graduation window, Workday endDate null) are open, qualifying
-    # on every other axis, and invisible to the sort. That is the same class of defect
-    # as 09-07 -- work already paid for that the action file cannot see -- so rolling
-    # qualifiers are reported in their own block rather than silently dropped.
-    rolling = [r for r in roles
+    # UNDATED QUALIFIERS -- the query's known blind spot.
+    #
+    # The queue query requires a DATED `closes:`. An undated role therefore can never enter
+    # the queue however good it is. PGIM's 2027 Sophomore Externships (score 87 and 83, his
+    # exact graduation window, Workday endDate null) are open, qualifying on every other
+    # axis, and invisible to the sort. That is the same class of defect as 09-07 -- work
+    # already paid for that the action file cannot see -- so they are reported in their own
+    # block rather than silently dropped.
+    #
+    # 2026-09-10 -- THIS BLOCK WAS ITSELF LEAKING, AND IT LEAKED MORE THAN IT CAUGHT.
+    # Added 2026-09-08, it matched only the LITERAL string `closes: rolling`. A role whose
+    # `closes:` is the EMPTY STRING is equally undated and equally unqueueable, and it
+    # matched neither this block nor the main query -- so it appeared NOWHERE except behind
+    # the optional `--all` flag. That was TWELVE open roles scoring >=70, ELEVEN of them
+    # carrying finished packets, including quadrillion-labs-swe-intern-s2027 (91) and
+    # houlihan-lokey-portfolio-valuation-intern-2027 (87) -- both higher than anything that
+    # has ever reached the action page.
+    #
+    # Three passes have now each found one costume of this same bug: 09-07 lost DATED roles
+    # to a hand-assembled queue, 09-08 lost ROLLING roles to a sort that needed a date, and
+    # 09-10 lost EMPTY-DATED roles to a fix that keyed off one spelling of "undated". The
+    # correct predicate is not "which sentinel value is in the field" -- it is "did this
+    # role fail to parse into a date", which is exactly what `_closes is None` already
+    # means. Test the parse, never the spelling.
+    undated = [r for r in roles
                if str(r.get("status", "")).strip() == "open"
                and r["_score"] >= 70
-               and str(r.get("closes", "")).strip().lower() == "rolling"]
-    rolling.sort(key=lambda r: -r["_score"])
-    print(f"\nROLLING QUALIFIERS (open, score>=70, no dated close): {len(rolling)}")
+               and r["_closes"] is None]
+    undated.sort(key=lambda r: -r["_score"])
+    print(f"\nUNDATED QUALIFIERS (open, score>=70, no parseable close date): {len(undated)}")
     print("  Not sortable by deadline, so NOT auto-queued. The pass must place or defer each one.")
-    for r in rolling:
-        print(f"     rolling      score {r['_score']:>3}  packet={r.get('packet','?'):<7} {r['_slug']}")
-    if not rolling:
+    for r in undated:
+        shown = str(r.get("closes", "")).strip() or "(empty)"
+        print(f"     {shown:<12} score {r['_score']:>3}  "
+              f"packet={r.get('packet','?'):<7} {r['_slug']}")
+    if not undated:
         print("     (none)")
 
     # OVERDUE REVISITS -- added 2026-09-08. See overdue_revisits() for why.

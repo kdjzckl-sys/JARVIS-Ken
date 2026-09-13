@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Unity Trendsetters — LinkedIn profile: three routes</title>
+<style>
+@page { size: letter; margin: 0.62in 0.72in 0.55in 0.72in; }
+
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:"Segoe UI",-apple-system,Helvetica,Arial,sans-serif;
+  font-size:10.1pt; line-height:1.47; color:#101014; background:#fff;
+  -webkit-print-color-adjust:exact; print-color-adjust:exact;
+}
+p{margin:0 0 7pt}
+b,strong{font-weight:650;color:#101014}
+em{font-style:italic}
+code{font-family:Consolas,"Courier New",monospace;font-size:8.8pt;background:#F3F0E9;
+     padding:0.5pt 2.5pt;border-radius:2pt;color:#3a3a3f}
+
+/* ---------- masthead ---------- */
+.mast{border-bottom:2pt solid #101014;padding-bottom:9pt;margin-bottom:8pt}
+.kicker{font-size:7.3pt;letter-spacing:.16em;text-transform:uppercase;
+        color:#7a7a80;margin:0 0 6pt;font-weight:700}
+.kicker span{color:#E0A400}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:24pt;line-height:1.03;
+   margin:0 0 6pt;color:#101014;font-weight:600;letter-spacing:-.015em}
+.sub{font-size:10pt;color:#43434a;margin:0 0 9pt;font-family:Georgia,serif;font-style:italic}
+.facts{display:flex;flex-wrap:wrap;gap:2pt 15pt;
+       font-family:Consolas,"Courier New",monospace;font-size:7.8pt;color:#6b6b72}
+.facts b{color:#101014;font-weight:700}
+.gold-rule{height:2.5pt;background:#FFC426;width:64pt;margin:0 0 16pt}
+
+/* ---------- sections ---------- */
+h2{font-family:Georgia,serif;font-size:13.2pt;line-height:1.2;margin:17pt 0 2pt;
+   color:#101014;font-weight:600;letter-spacing:-.01em;break-after:avoid;page-break-after:avoid}
+h2 .num{font-family:Consolas,monospace;font-size:8.4pt;color:#E0A400;
+        font-weight:700;letter-spacing:.06em;display:block;margin-bottom:3pt}
+h3{font-size:10.2pt;margin:11pt 0 3pt;color:#101014;font-weight:650;
+   break-after:avoid;page-break-after:avoid}
+h2+p,h3+p{margin-top:3pt}
+
+/* ---------- route cards ---------- */
+.routes{margin:10pt 0 4pt}
+.route{border-left:2.5pt solid #d8d4cb;padding:7pt 0 6pt 11pt;margin-bottom:9pt;
+       break-inside:avoid;page-break-inside:avoid}
+.route.pick{border-left-color:#FFC426;background:#FDFBF6}
+.route .rh{display:flex;align-items:baseline;gap:7pt;margin-bottom:3pt}
+.route .rl{font-family:Consolas,monospace;font-size:8pt;font-weight:700;
+           letter-spacing:.09em;text-transform:uppercase;color:#8a8a90}
+.route.pick .rl{color:#E0A400}
+.route .rn{font-family:Georgia,serif;font-size:11.6pt;font-weight:600;color:#101014}
+.route .tag{font-family:Consolas,monospace;font-size:8.9pt;color:#101014;
+            background:#F3F0E9;padding:2.5pt 6pt;border-radius:2pt;
+            display:inline-block;margin:1pt 0 5pt}
+.route p{margin:0 0 4pt;font-size:9.5pt;color:#33333a}
+.route p:last-child{margin-bottom:0}
+.route .verdict{font-size:9.2pt;color:#5c5c64;font-style:italic}
+
+/* ---------- the call ---------- */
+.call{border:1pt solid #101014;border-left:4pt solid #FFC426;background:#FDFBF6;
+      padding:10pt 13pt;margin:12pt 0 4pt;break-inside:avoid;page-break-inside:avoid}
+.call .ch{font-size:7.3pt;letter-spacing:.14em;text-transform:uppercase;
+          color:#E0A400;font-weight:700;margin:0 0 5pt}
+.call .cbig{font-family:Georgia,serif;font-size:12.4pt;line-height:1.3;
+            color:#101014;margin:0 0 6pt;font-weight:600}
+.call p{margin:0;font-size:9.4pt;color:#3a3a42}
+
+/* ---------- correction callout ---------- */
+.flag{border:0.9pt solid #C9922A;border-left:3pt solid #E0A400;background:#FBF6EA;
+      padding:9pt 12pt;margin:9pt 0 8pt;border-radius:2pt;
+      break-inside:avoid;page-break-inside:avoid}
+.flag h4{font-size:7.4pt;letter-spacing:.13em;text-transform:uppercase;
+         color:#9A6E12;margin:0 0 5pt;font-weight:700}
+.flag p{margin:0 0 5pt;font-size:9.5pt;color:#33333a}
+.flag p:last-child{margin-bottom:0}
+
+/* ---------- rules ---------- */
+.rule{border-top:0.6pt solid #ddd9d1;padding:7pt 0 2pt;break-inside:avoid;page-break-inside:avoid}
+.rule:first-of-type{border-top:none}
+.rule .rt{font-size:9.9pt;font-weight:650;color:#101014;margin:0 0 2pt}
+.rule p{margin:0;font-size:9.4pt;color:#3a3a42}
+.test{font-family:Consolas,monospace;font-size:8.9pt;color:#101014;
+      background:#F3F0E9;padding:5pt 8pt;border-radius:2pt;margin:5pt 0 0;
+      border-left:2pt solid #FFC426}
+
+/* ---------- lists ---------- */
+ol.steps{margin:6pt 0 0;padding:0;list-style:none;counter-reset:s}
+ol.steps li{counter-increment:s;position:relative;padding:0 0 6.5pt 22pt;
+            font-size:9.6pt;color:#33333a;break-inside:avoid}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:0.4pt;
+  font-family:Consolas,monospace;font-size:7.8pt;font-weight:700;color:#101014;
+  background:#FFC426;width:13pt;height:13pt;border-radius:50%;
+  display:flex;align-items:center;justify-content:center}
+ul.tight{margin:4pt 0 7pt;padding-left:14pt}
+ul.tight li{margin-bottom:3.5pt;font-size:9.6pt;color:#33333a}
+
+/* ---------- footer ---------- */
+.foot{margin-top:20pt;padding-top:7pt;border-top:0.8pt solid #ddd9d1;
+      font-family:Consolas,monospace;font-size:7.4pt;color:#8a8a90;
+      display:flex;justify-content:space-between;gap:12pt}
+.pb{page-break-before:always}
+</style>
+</head>
+<body>
+
+<div class="mast">
+  <p class="kicker">Unity Trendsetters &middot; Seton Hall <span>&middot;</span> LinkedIn profile</p>
+  <h1>The three routes, continued</h1>
+  <p class="sub">The positioning call for the company page &mdash; restated, stress-tested against what
+     landed today, and turned into rules that survive an eboard turnover.</p>
+  <div class="facts">
+    <span><b>Written</b> 2026-09-08 (Tue)</span>
+    <span><b>T-4</b> ticket close, Sat 09-12 11:30 PM</span>
+    <span><b>T-6</b> The Journey, Mon 09-14</span>
+    <span><b>Source</b> linkedin-brand-routes-2026-09-08.md</span>
+  </div>
+</div>
+<div class="gold-rule"></div>
+
+<h2><span class="num">01</span>The three routes</h2>
+<p>All three keep the black/gold equity and the existing <code>unity.</code> lockup. They differ
+in what the club claims to be.</p>
+
+<div class="routes">
+
+  <div class="route pick">
+    <div class="rh"><span class="rl">Route A &middot; recommended</span><span class="rn">Access</span></div>
+    <div class="tag">Access | Conversation | Opportunity</div>
+    <p><b>Positioning:</b> the club that gets you into rooms you would not otherwise be in.
+       Invitational, understated, adult &mdash; members' club register, not campus register.</p>
+    <p><b>Why it wins:</b> it is Unity's own language. <em>Access &rarr; Conversation &rarr;
+       Connection &rarr; Opportunity</em> is printed in the national program, so it is inherited,
+       not invented. A chapter should not freelance a positioning that contradicts its parent.</p>
+    <p class="verdict">Risk: &ldquo;access&rdquo; is a promise the club has to keep &mdash; see &sect;03.</p>
+  </div>
+
+  <div class="route">
+    <div class="rh"><span class="rl">Route B</span><span class="rn">Behind the career</span></div>
+    <div class="tag">Behind the careers, choices and moments that shape who we become</div>
+    <p><b>Positioning:</b> how careers are actually built, not how they look finished.
+       Editorial, warm, narrative &mdash; long-form recaps, quote cards, student reflections.</p>
+    <p><b>Why it doesn't take the page:</b> 62 characters of poetry where LinkedIn gives you one
+       line to say what you are. A first-time visitor reading it still does not know what the club
+       does. Keep it as the editorial voice.</p>
+  </div>
+
+  <div class="route">
+    <div class="rh"><span class="rl">Route C</span><span class="rn">Seats, not seminars</span></div>
+    <div class="tag">No panels. No audience. One seat, one conversation.</div>
+    <p><b>Positioning:</b> the anti-panel club. Sharp, contrarian, confident &mdash; and genuinely
+       the most differentiated line available, since The Journey's 11:20 pairing really is not a panel.</p>
+    <p><b>Why it doesn't take the page:</b> it is defined against peers rather than for students,
+       and it picks a fight with every club Unity will need to co-host with. Reads as a swipe at the
+       Real Estate and High Finance clubs specifically. Not a year-one fight.</p>
+  </div>
+
+</div>
+
+<div class="call">
+  <p class="ch">The call &mdash; unchanged</p>
+  <p class="cbig">Route A on the page. Route C in the copy. Route B in the recaps.</p>
+  <p>The tagline is <code>Access | Conversation | Opportunity</code>. Posts take their edge from
+     Route C's framing &mdash; <em>not a panel, not an audience</em> &mdash; used as a description of the
+     format rather than a shot at anyone. Recaps and quote cards run in Route B's voice, because
+     that is where a story has room to breathe.</p>
+</div>
+
+<h2><span class="num">02</span>What landed after the call was made</h2>
+
+<h3>a. The route decision is smaller than it looked</h3>
+<p>A zero-follower page has no feed distribution, so Kenneth's own profile is the club's LinkedIn
+channel this week. That reframes what the tagline is <em>for</em>. It is never read in a feed &mdash;
+it is read on the profile, deliberately, by a guest checking the club before Monday, a parent,
+John Gaiters, or an executive deciding whether to answer the About page's ask. A small,
+high-stakes audience reading in a quiet room.</p>
+<p>Which argues <em>for</em> Route A and <em>against</em> Route C as the tagline harder than the
+original pass did. A visitor doing diligence is exactly the wrong reader for
+<code>No panels. No audience.</code> &mdash; contrarian register reads as defensive when someone is
+verifying you rather than scrolling past you.</p>
+
+<h3>b. Route A's proof is photographic, and the photograph is unpermissioned</h3>
+<p>The original risk line &mdash; <em>&ldquo;access is a promise the club has to keep&rdquo;</em> &mdash;
+was abstract. The concrete version: <b>Route A's only proof is the 09-15 recap.</b> Students across
+the table from executives, inside a members' club on the Lower East Side. Take those photographs
+away and the Route A page is a tagline with a launch announcement under it, claiming access it
+cannot show, for the rest of the semester.</p>
+<p>And nobody has secured permission to shoot inside a Soho House property. The houses run a
+member-privacy photography rule that varies by house and by area. That question went to Gaiters
+this morning and is unanswered.</p>
+<p>So, stated honestly: <b>choosing Route A today places the page's entire credibility on a
+permission nobody has yet obtained, for an event six days out.</b> Probably still the right bet
+&mdash; the room is real whether or not it is photographable, and no other route has better proof.
+But place it knowingly, with the fallback already built, rather than discovering it on Tuesday
+morning when the recap does not exist.</p>
+
+<div class="flag">
+  <h4>c. Correction &mdash; the seat integer is not open. It closed six days ago.</h4>
+  <p>Both LinkedIn packages written today carry <code>ce-0008</code> as &ldquo;open since
+     08-30&rdquo; and hold <code>[N]</code>. <b>Stale.</b> <code>journey-instruments.md</code>
+     records it resolved 2026-09-02 &mdash; <b>60 in the room, 30 of them Seton Hall</b> &mdash; and
+     <code>state.md</code> logs the same revision the same day. Everything keyed to it already
+     moved: accept 36, access-code limit 36, rejection copy, exit-survey target. Each new file
+     today was written from the prior post package instead of the instrument file that owns the
+     number.</p>
+  <p><b>What it unblocks:</b> the scarcity line can be specific. <code>ce-0026</code> measured the
+     specific form against the general one and the specific won &mdash; 9.9% against 8.4%. Copy
+     should read <b>&ldquo;30 Seton Hall seats&rdquo;</b>, not &ldquo;a small number of Seton Hall
+     seats.&rdquo;</p>
+  <p><b>Two constraints.</b> It is the allocation, not a live remaining count &mdash; no
+     &ldquo;X of 30 left&rdquo; on any surface without a real Eventbrite number behind it, which is
+     the same invented-scarcity trap the packages were right to avoid. And the 36-vs-30 sign-off
+     from Gaiters is still open; that affects acceptances, not the public seat number.</p>
+  <p><code>[LINK]</code> is now the only blocker on the copy. One, not two.</p>
+</div>
+
+<h2 class="pb"><span class="num">03</span>If photography is refused, Route B is the fallback</h2>
+<p>Route B was set aside as a tagline for the right reason. But as an <em>operating voice</em> it
+has a property Route A does not: <b>it needs no photographs.</b></p>
+<p>It runs on verbatim student language, and the 12:25 next-step round produces exactly that. It
+is already instrumented &mdash; the exit survey and the questions doc exist. Navy quote cards in
+the brand system, one student sentence each, plus the single number: how many students named a
+concrete next step.</p>
+<p>So the instruction for Monday, independent of how Gaiters answers:</p>
+<ul class="tight">
+  <li><b>Assign a named person to capture quotes verbatim at 12:25</b>, in writing, the same way
+      the camera gets assigned. A phone note is sufficient. Ten minutes of one person's time.</li>
+  <li>If photography is permitted, the recap is Route A with Route B quotes underneath &mdash; the
+      strongest post the club will make in 2026.</li>
+  <li>If it is refused, the recap becomes a Route B quote series over exteriors at 139 Ludlow, and
+      the page still ships something true on 09-15.</li>
+</ul>
+<p>The failure to avoid is the one where the answer comes back no on Monday morning and there is
+no second asset, because nobody was assigned to collect the only material that never needed
+permission in the first place.</p>
+
+<h2><span class="num">04</span>The call, made enforceable</h2>
+<p>A route decision that lives in a document drifts by week three. These rules are written to be
+checkable by someone who was not in the conversation.</p>
+
+<div class="rule">
+  <p class="rt">Page-level surfaces &mdash; tagline, About, cover, logo &mdash; are Route A only.</p>
+  <p>Nothing comparative, nothing campus-register, no exclamation.</p>
+  <p class="test">Test: would this sentence survive being read by a guest executive doing diligence?</p>
+</div>
+
+<div class="rule">
+  <p class="rt">Announcement copy is Route C used as description, never as comparison.</p>
+  <p><code>Not a panel. Not an audience.</code> describes the format.
+     <em>Unlike other clubs at Stillman</em> picks a fight with an org Unity will need to co-host
+     with inside a year. Never name a peer org. Never imply one. The edge comes from what the
+     format <em>is</em>, not from what it isn't relative to someone else.</p>
+</div>
+
+<div class="rule">
+  <p class="rt">Recaps and quote cards are Route B.</p>
+  <p>Verbatim student language and one number. The club supplies no adjectives about itself &mdash;
+     the quote does that work, or the post does not run.</p>
+</div>
+
+<div class="rule">
+  <p class="rt">The drift test, run before every post.</p>
+  <p>Route A's tagline promises access. So: <b>if the event is a classroom panel, it does not get a
+     Route A post &mdash; it gets a Route B post.</b> That is how the tagline stops indicting you the
+     moment the second event is ordinary. Write this into the charter next to the eboard seats; it
+     outlives the current eboard, which is the only reason it is worth writing down.</p>
+  <p class="test">Test: can this post name the room?</p>
+</div>
+
+<h2><span class="num">05</span>What actually blocks the page &mdash; none of it is the route</h2>
+<p>The route was never the constraint. These are, in order:</p>
+<ol class="steps">
+  <li><b>The spelling.</b> <code>Unity Trendsetters</code>, one word, no space. The parent already
+      presents under four names across four surfaces; the chapter must not become the fifth. Settle
+      it with the eboard before the page exists &mdash; the name is painful to change and the URL is
+      worse.</li>
+  <li><b>The trademark line to Gaiters.</b> The <code>unity.</code> wordmark's resemblance to Unity
+      Technologies' registered mark was a logged decision, not an objection. But a public company
+      page in a public directory is the surface that gets found, and the exposure is his mark and
+      his organization. One sentence to him before the page goes up.</li>
+  <li><b>The affiliated-page request to national</b>, which only a parent-page admin can grant.
+      Free, one-time, permanent, and it survives every eboard turnover. The same message tells them
+      <code>trend-setters.net</code> is dead &mdash; still not resolving today, and it is the URL on
+      the Trendsetters Foundation's own LinkedIn.</li>
+  <li><b><code>[LINK]</code></b> &mdash; the live Eventbrite URL. The last real blocker on the copy.</li>
+</ol>
+
+<h2><span class="num">06</span>Today</h2>
+<ol class="steps">
+  <li>Swap <code>[N]</code> &rarr; <b>30 Seton Hall seats</b> in the launch post and in both
+      personal-post variants. The number closed on 09-02; stop holding copy for it.</li>
+  <li>Settle the spelling with the eboard. One word.</li>
+  <li>Create the page on the Route A fields &mdash; wordmark logo, ink cut, not the lockup.</li>
+  <li>One line to Gaiters: the mark, the affiliated-page ask, the dead domain, <b>and the
+      photography question in writing.</b></li>
+  <li><b>Assign two named people for Monday: camera, and 12:25 quotes.</b> The second is the Route B
+      fallback and it needs no permission from anyone.</li>
+  <li>Post the launch copy at 4&ndash;6 PM with every confirmed guest tagged; Variant A from
+      Kenneth's own profile ~20 minutes later.</li>
+</ol>
+
+<div class="foot">
+  <span>Unity Trendsetters &middot; Seton Hall &middot; chapter one</span>
+  <span>areas/learning/club-events &middot; 2026-09-08</span>
+</div>
+
+</body>
+</html>

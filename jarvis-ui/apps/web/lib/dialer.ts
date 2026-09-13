@@ -100,11 +100,41 @@ export const DO_NOT_CONTACT =
   /\b(do not (contact|call)|dnc|opt(ed)?[- ]out|unsubscribe|remove me|no soliciting|litigat)/i;
 
 /** Digits only, US 10-digit normalized. Returns "" when it isn't dialable. */
+/**
+ * An extension is not noise, and stripping every non-digit treated it as noise.
+ *
+ * "845-564-2800 ext. 116" collapsed to 13 digits, matched neither the 10- nor
+ * the 11-digit case, and returned "" — so buildQueue's `if (!phone) continue`
+ * dropped the lead entirely. Six leads sat in that state, and they were the
+ * BEST numbers in the book: a number carrying an extension is a direct line to
+ * a named person, not a switchboard. They read as covered in deals.json and
+ * were invisible in the queue, which is the worst of both — no one goes looking
+ * for a lead that looks done.
+ *
+ * Split first, normalize the base, and keep the extension as its own field.
+ */
+const EXT_RE = /(?:\s*(?:,|;|#|ext\.?|extension|x)\s*)(\d{1,6})\s*$/i;
+
+export function splitExtension(raw: string): { base: string; ext: string } {
+  const s = (raw || "").trim();
+  const m = s.match(EXT_RE);
+  if (!m) return { base: s, ext: "" };
+  return { base: s.slice(0, m.index).trim(), ext: m[1] };
+}
+
 export function normalizePhone(raw: string): string {
-  const d = (raw || "").replace(/\D/g, "");
+  const { base } = splitExtension(raw);
+  const d = base.replace(/\D/g, "");
   if (d.length === 11 && d.startsWith("1")) return d.slice(1);
   if (d.length === 10) return d;
   return "";
+}
+
+/** The extension on a number, or "" — surfaced so the caller actually dials it. */
+export function phoneExtension(raw: string): string {
+  const { base, ext } = splitExtension(raw);
+  // Only an extension hanging off a number we can actually dial counts.
+  return normalizePhone(base) ? ext : "";
 }
 
 export function formatPhone(raw: string): string {
@@ -152,6 +182,13 @@ export interface CallTarget {
   subtitle: string;
   stage: string;
   phone: string;
+  /**
+   * The extension, digits only, or "". Its own field rather than part of
+   * `phone` because `phone` is the dial string and the switchboard-dedupe key,
+   * and an extension is neither — two people behind one main line are two
+   * calls, not one.
+   */
+  phoneExt: string;
   phoneDisplay: string;
   phoneConfidence: PhoneConfidence;
   /** Where the number came from — surfaced so a harvested number is never
@@ -279,10 +316,12 @@ export function buildQueue(
     const enriched = enrichedPhones.get(deal.id);
     // deals.json wins when it has one — it is the human-curated store. The
     // sidecar only fills a genuine hole.
-    const ownPhone = normalizePhone((deal.channels || {}).phone || "");
+    const ownRaw = (deal.channels || {}).phone || "";
+    const ownPhone = normalizePhone(ownRaw);
     const phone = ownPhone || normalizePhone(enriched?.value || "");
     if (!phone) continue;
     const usedEnriched = !ownPhone;
+    const ext = phoneExtension(usedEnriched ? enriched?.value || "" : ownRaw);
     // A number confirmed dead on a live call. Not a deletion — the value stays
     // so bosch can re-enrich it — but it must never cost another dial slot.
     if ((deal.channels || {}).phone_verified === false) continue;
@@ -312,7 +351,8 @@ export function buildQueue(
       subtitle: deal.subtitle || "",
       stage: deal.stage,
       phone,
-      phoneDisplay: formatPhone(phone),
+      phoneExt: ext,
+      phoneDisplay: ext ? `${formatPhone(phone)} x${ext}` : formatPhone(phone),
       // A number that came from the sidecar carries the sidecar's own honest
       // label (a contact-page number is `main-line`, not a DM direct dial) —
       // not the deal-notes heuristic, which knows nothing about it.
@@ -382,12 +422,17 @@ export function buildQueue(
   if (opts.dedupeByPhone === false) {
     collapsed.push(...out);
   } else {
+    // Keyed on number + EXTENSION. Two named people behind one main line are
+    // two conversations, and collapsing them would hide the direct dial behind
+    // whichever lead happened to sort first — throwing away the most valuable
+    // thing on the record. A bare main line still collapses, as it should.
     const byPhone = new Map<string, CallTarget>();
     for (const t of out) {
-      const head = byPhone.get(t.phone);
+      const key = t.phoneExt ? `${t.phone}x${t.phoneExt}` : t.phone;
+      const head = byPhone.get(key);
       if (head) head.sharesNumberWith.push(t.title);
       else {
-        byPhone.set(t.phone, t);
+        byPhone.set(key, t);
         collapsed.push(t);
       }
     }

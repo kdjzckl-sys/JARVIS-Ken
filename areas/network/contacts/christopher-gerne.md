@@ -14,6 +14,16 @@ last_touch: ""
 next_touch: 2026-11-18
 priority: medium
 pirate_overlap: false
+email: cgerne@hudsonedgeip.com
+email_pattern: ""
+email_pattern_basis: ""
+linkedin: "https://www.linkedin.com/in/chris-gerne-74674b5"
+phone: 201.659.3700
+inbox: ""
+channel: email
+channel_source: "https://hudsonedgeip.com/christopher-gerne"
+channel_verified: verified
+channel_checked: 2026-09-10
 source_urls:
   - https://hudsonedgeip.com/christopher-gerne
   - https://hudsonedgeip.com/investment-management

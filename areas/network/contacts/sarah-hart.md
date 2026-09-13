@@ -14,8 +14,17 @@ last_touch: ""
 next_touch: 2026-10-16
 priority: high
 pirate_overlap: true
-blocked_by: ""
+email: ""
+email_pattern: ""
+email_pattern_basis: ""
+linkedin: "https://www.linkedin.com/in/sarahhart33"
+phone: ""
+inbox: ""
 channel: linkedin
+channel_source: "https://www.linkedin.com/in/sarahhart33"
+channel_verified: verified
+channel_checked: 2026-09-10
+blocked_by: ""
 source_urls:
   - https://www.shu.edu/news/celebrating-the-class-of-2026.html
 ---

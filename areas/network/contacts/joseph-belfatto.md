@@ -1,0 +1,96 @@
+---
+name: Joseph Belfatto
+network: s-and-t
+entry: sourced
+how_kenneth_knows: ""
+role: Managing Partner, Simon Quick Advisors, LLC
+firm: Simon Quick Advisors, LLC (Morristown, NJ)
+how_met: cold
+status: cold
+sourced: 2026-09-08
+first_touch: ""
+planned_first_touch: 2026-10-06
+last_touch: ""
+next_touch: 2026-10-06
+priority: high
+pirate_overlap: false
+email: ""
+email_pattern: ""
+email_pattern_basis: ""
+linkedin: "https://www.linkedin.com/in/joebelfatto/"
+phone: 973.525.1000
+inbox: ""
+channel: linkedin
+channel_source: "https://simonquickadvisors.com/team/joseph-a-belfatto/"
+channel_verified: verified
+channel_checked: 2026-09-10
+source_urls:
+  - https://simonquickadvisors.com/wp-content/uploads/2026/03/SIMON-QUICK-ADVISORS-LLC-ADV-PART-2B.pdf
+---
+
+# Joseph Belfatto
+
+## Gate fields - all five PASS
+
+| Field | Value |
+|---|---|
+| Full name | Joseph Belfatto |
+| Current firm | Simon Quick Advisors, LLC (Morristown, NJ) |
+| Current seat | "Mr. Belfatto is a Managing Partner and equity owner of Simon Quick Advisors, LLC." - Item 4 of his own brochure supplement, retrieved 2026-09-08 |
+| Why-them | See "Why this person matters" below - the specific, concrete reason is the first bolded sentence there. |
+| Source URL | https://simonquickadvisors.com/wp-content/uploads/2026/03/SIMON-QUICK-ADVISORS-LLC-ADV-PART-2B.pdf (retrieved 2026-09-08, fetched and read verbatim by extro, not taken from a search snippet) |
+
+## Why this person matters
+
+**The only Seton Hall alumnus this CRM has ever found on a regulatory filing, and he ran a markets business.** Form ADV Part 2B is a document he signs, and it prints, verbatim: *"Joseph Belfatto was born in 1954. Mr. Belfatto graduated from Seton Hall University in 1976, with a Bachelor of Arts degree in Economics and in 1978 from Harvard Business School with a Master of Business Administration degree in Marketing and Finance."* And: *"Mr. Belfatto joined the firm as a Partner in 2007 after a 23-year career on Wall Street. Prior to joining the firm, he was a Senior Executive Vice President at HSBC and served as a member of the Executive Committee for Corporate, Investment Banking, and Markets. Mr. Belfatto currently sits on the firm's Executive Committee."*
+
+The trade: he is a Seton Hall economics graduate who sat on the executive committee governing an investment bank's **markets** division and then took an equity partnership at a Morristown RIA - thirty minutes from campus. What Kenneth can offer today is the interest itself; what this thread is worth in 2028 is one call to somebody who still knows the markets side of a bulge bracket. The question in the draft is one he is uniquely placed to answer and nobody else in this CRM is.
+
+## Channel
+
+**Channel: LinkedIn connection request with note.** No personal email or dial was retrieved and **none may be constructed.** The brochure supplement publishes exactly one address - `spisano@simonquickadvisors.com` - and it belongs to **Steve Pisano, Chief Compliance Officer**, printed as the contact for questions about the supplement. That is a compliance desk, not a channel to Belfatto, and using it would route a student networking note through the firm's CCO. It is recorded here so that no later pass mistakes it for his.
+
+Firm switchboard, first-party from the same filing: **(973) 525-1000**, 360 Mount Kemble Ave., Morristown, NJ 07960.
+
+**Destination test - passes.** "Joseph Belfatto" + Simon Quick Advisors is an uncommon name at a named firm; confirm the firm renders on the profile before sending.
+
+## Cadence
+
+`s-and-t` - 4-8 week minimum gap. One follow-up maximum, then park.
+
+## Draft - first touch (LinkedIn connection note, send 2026-10-06)
+
+**Channel:** LinkedIn connection request with note. **289 characters** (limit 300) - derived with `len()` against the literal string below, after this file was written, per `les-00004`. Never incremented from a prior number.
+
+**Hook expiry: NONE.** Derived by reading the literal string, not asserted (`les-00005`, `les-00006`): no absolute date, no month, no named week, no season, no term-bound phrase and no counting number pegged to now. Every fact used is biographical and remains true on any future date.
+
+**Prerequisites to send:** NONE.
+
+**Evidence:**
+
+- tie - "Mr. Belfatto graduated from Seton Hall University in 1976, with a Bachelor of Arts degree in Economics" - printed in his own Form ADV Part 2B brochure supplement dated March 18, 2026 - https://simonquickadvisors.com/wp-content/uploads/2026/03/SIMON-QUICK-ADVISORS-LLC-ADV-PART-2B.pdf (retrieved 2026-09-08)
+- work - "he was a Senior Executive Vice President at HSBC and served as a member of the Executive Committee for Corporate, Investment Banking, and Markets" - https://simonquickadvisors.com/wp-content/uploads/2026/03/SIMON-QUICK-ADVISORS-LLC-ADV-PART-2B.pdf (retrieved 2026-09-08)
+- move - "Mr. Belfatto joined the firm as a Partner in 2007 after a 23-year career on Wall Street"; he now "sits on the firm's Executive Committee" and is "a Managing Partner and equity owner of Simon Quick Advisors, LLC" - https://simonquickadvisors.com/wp-content/uploads/2026/03/SIMON-QUICK-ADVISORS-LLC-ADV-PART-2B.pdf (retrieved 2026-09-08)
+
+> Joseph - cold note, no mutual. Stillman '29, Math Finance, South Orange. Your ADV supplement is how I found you: Seton Hall, then the HSBC executive committee for corporate, investment banking and markets. One question - what did the markets side teach you that the wealth side still uses?
+
+**Trade check:** one question with a one- or two-sentence answer. No meeting, no resume, no referral, no introduction requested. That is a fair trade for a cold approach.
+
+## Follow-up trigger
+
+**If no reply / no accept 4 weeks after send** - send once, and only if the connection was accepted:
+
+> Joseph - following up once, then I'll stop. Narrower: for a Seton Hall student aiming at a markets desk rather than wealth, is the degree a handicap in that room or genuinely irrelevant? I'd rather know now than find out in an interview.
+
+**237 characters** - derived with `len()` against the literal string above. `les-00004` applies to every note in a file, not only the advertised first touch (rule earned on `will-gildea.md`, whose follow-up was 305 characters and would have been truncated).
+
+**If still nothing 8 weeks after send** - park. Next touch no earlier than 12 weeks out and only with a genuine new reason. Do not send a third unprompted message.
+
+## Touchpoints
+
+- 2026-09-08 - Sourced. All five gate fields read verbatim off a page fetched directly this pass; no search snippet was used as a source. First touch drafted in the same pass - a person sourced with no first-touch draft is an incomplete record, not restraint (READ FIRST 33).
+
+## Notes
+
+- Nothing sent, queued, scheduled or automated. No LinkedIn action of any kind was taken to create this file.
+- Send date chosen after a per-date `next_touch` sweep across every contact file (`les-00011`): no other `s-and-t` touch shares this date, and the week it sits in is at the light end of the board.

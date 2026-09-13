@@ -5,7 +5,7 @@
  * shell-quoting TS snippets, every scenario runs here and the results go out as
  * one JSON blob the .mjs test asserts against.
  */
-import { buildQueue, isTollFree } from "./dialer";
+import { buildQueue, isTollFree, normalizePhone, phoneExtension } from "./dialer";
 import type { Deal } from "@/config/pipelines";
 
 const deal = (id: string, phone: string, over: Partial<Deal> = {}): Deal =>
@@ -32,7 +32,37 @@ const verifiedTrue = deal("a", "2015550111", {
 
 const shared = (id: string) => deal(id, "2018686300");
 
+/**
+ * Extensions. Six real leads carried "845-564-2800 ext. 116" and were dropped
+ * from the queue entirely, because normalizePhone stripped to 13 digits and
+ * returned "". They read as covered in deals.json and were invisible here.
+ */
+const EXT_FORMS = [
+  "845-564-2800 ext. 116",
+  "908-810-1811 ext 103",
+  "609.309.9307 x700",
+  "(732) 589-7250 x101",
+  "(973) 921-0990 extension 240",
+  "315.472.9127 #220",
+  "2015550123,55",
+];
+
 const out = {
+  extNormalizes: EXT_FORMS.map((f) => normalizePhone(f)),
+  extParsed: EXT_FORMS.map((f) => phoneExtension(f)),
+  // A plain number has no extension, and a number we cannot dial never reports one.
+  extAbsent: [phoneExtension("2015550123"), phoneExtension("253-3346 x12")],
+  extQueued: buildQueue([deal("withext", "845-564-2800 ext. 116")], TODAY, NONE).map((t) => ({
+    phone: t.phone,
+    ext: t.phoneExt,
+    display: t.phoneDisplay,
+  })),
+  // Two people behind one main line are two calls; two bare copies are one.
+  extNotCollapsed: buildQueue(
+    [deal("a", "2018686300 x101"), deal("b", "2018686300 x102"), deal("c", "2018686300")],
+    TODAY,
+    NONE,
+  ).length,
   badExcluded: buildQueue([deal("ok", "2015550123"), badFlagged], TODAY, NONE).map((t) => t.id),
   verifiedKept: buildQueue([verifiedTrue, deal("b", "2015550122")], TODAY, NONE)
     .map((t) => t.id)

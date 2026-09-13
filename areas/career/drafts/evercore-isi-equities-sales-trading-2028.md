@@ -1,0 +1,227 @@
+---
+employer: "Evercore Group L.L.C. (Evercore ISI)"
+role: "2028 Equities: Sales & Trading Summer Intern Program - New York"
+lane: s-and-t
+role_status: open
+eligible: yes
+score: 90
+closes: 2026-11-15
+days_left: 64
+apply_url: https://evercore.tal.net/vx/lang-en-GB/mobile-0/appcentre-1/brand-6/xf-99abffff1473/candidate/so/pm/1/pl/2/opp/3260-2028-Equities-Sales-Trading-Summer-Intern-Program-New-York/en-GB
+cv_variant: "FINANCE"
+cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - FINANCE.pdf"
+source_role_file: areas/career/roles/evercore-isi-equities-sales-trading-2028.md
+generated: 2026-09-12
+review: pending
+reviewed_on: ""
+submitted: ""
+submitted_on: ""
+---
+
+# Evercore Group L.L.C. (Evercore ISI) - 2028 Equities: Sales & Trading Summer Intern Program - New York
+
+**Review status: `pending`.** Set `review:` to `approved` / `changes` and `submitted:` to `yes` with the date once you have clicked submit yourself. Text edits belong in the role file (`areas/career/roles/evercore-isi-equities-sales-trading-2028.md`) - this draft is regenerated from it.
+
+## Kenneth's review notes
+
+_(write here - this section is yours and survives every regeneration)_
+
+## Attach this resume
+
+- **FINANCE** - `C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - FINANCE.pdf`
+- Routed by `bin/career/cv_route.py` from `areas/career/profile.yml`; exists on disk.
+
+## Form answers (from profile.yml)
+
+| Field | Answer |
+|---|---|
+| Name | Kenneth Lionel |
+| Email | lionelke@shu.edu |
+| Phone | 917-703-1115 |
+| Location | Hoboken, NJ |
+| LinkedIn | https://linkedin.com/in/kenneth-lionel73 |
+| Website | ASK_KENNETH |
+| School / degree | Seton Hall University - Bachelor of Science, Mathematical Finance (GPA 3.9/4.0, expected May 2029) |
+| Authorized to work in the US | Yes |
+| Requires sponsorship (now / future) | No / No |
+| Hours available per week | 10-15 |
+| Transcript | ASK_KENNETH |
+
+`ASK_KENNETH` / `kenneth_only` = only you answer it. Never guessed onto a form.
+
+## Packet (verbatim from the role file)
+
+## Packet
+
+**Score 90 - closes 2026-11-15 - 64 days - time to submit ~35 min** (Oleeo account creation the
+first time, then a short form; every long answer is written below).
+**Reviewed 2026-09-12 - one cold-reviewer pass, revised once. This is the revised text; do not read
+any earlier version.**
+
+**Apply at:**
+https://evercore.tal.net/vx/lang-en-GB/mobile-0/appcentre-1/brand-6/xf-99abffff1473/candidate/so/pm/1/pl/2/opp/3260-2028-Equities-Sales-Trading-Summer-Intern-Program-New-York/en-GB
+
+**CV to attach: `Lionel, Kenneth Resume - FINANCE.pdf`** from `C:\Users\lionelke\Downloads\resume-2026-08\`.
+**ATS: PASS (2026-09-12)** - hard checks all green, text layer 4,815 chars, name/email/phone/LinkedIn
+all parse, section order intact. Keyword coverage reads 26.7%, and **the misses are the employer's
+own name and page furniture** - `evercore`, `evercore isi`, `isi`, `trading york`, `applications`,
+`submit`, `premier`. Nothing was added to the resume to chase them.
+
+> **/!\ THE ONE GENUINE KEYWORD GAP, AND ITS FALLBACK.** The words **"sales" and "trading" appear
+> nowhere on the FINANCE variant.** On a posting titled *Equities: Sales & Trading* that is a real
+> parsing risk, not page furniture. **The mitigation is the cover letter - which only works if the
+> form has a free-text field, and that is not visible without an account.**
+>
+> **If the form has no cover-letter field, do not submit blind and do not stuff the resume.** The
+> plan B is the "Additional Information" or notes box most Oleeo forms carry: paste the letter's
+> first paragraph there. If there is no box at all, that is a finding worth bringing back - the
+> resume would then be carrying the whole application against a title it does not lexically match.
+
+> **Base salary, verbatim from the LIVE 2028 requisition** (re-retrieved 2026-09-12, and note the
+> provenance: the identical figure also appears on the closed 2027 requisition, so the two must not
+> be confused): *"Expected Base Salary Range: $115,000 - $115,000."*
+
+> **/!\ Evercore's Oleeo/tal.net portal requires an account. Hunter never creates one.** You register,
+> you upload the PDF, you click submit.
+
+#### The one-liner to lead with
+
+> Class of 2029, BS Mathematical Finance, 3.9. I write the research and I run the room it gets
+> presented in - Co-VP of Seton Hall's student-managed fund, covering healthcare, and a weekly
+> macro and policy column. What I have never done is say a view to someone who can trade against it.
+
+#### Tailored resume bullets - every line traces to `Lionel, Kenneth Resume - FINANCE.pdf`
+
+- **Co-Vice President, Hall Street Fund** (Seton Hall's student-managed investment fund) - **oversee
+  the fund's pitch process and set the agenda for general meetings; interview incoming analysts
+  alongside the Presidents; run its external programming - speaker events, office visits and
+  networking nights.** Produce healthcare-sector equity research and **pitch investment ideas to the
+  investment committee**; authored the thesis behind a **200-share allocation to Merck & Co.**;
+  develop sector views from company filings, sell-side estimates and macro data and **defend them
+  against committee challenge.** *(The leadership half leads deliberately. The posting's stated
+  qualification is "strong interpersonal skills and ability to articulate ideas" - this is the only
+  evidence on the page for it, and the first draft of this packet cut it.)*
+- **Staff Writer, Stillman Exchange** - publish equity and macro research on market-moving events -
+  **rate decisions, earnings and policy** - translating them into concise, thesis-driven analysis
+  **on a weekly deadline.** *(Evercore ISI's own page says coverage spans macro and policy as well
+  as sector. This is the closest line on the page to what ISI actually sells.)*
+- **Point72 Equity Research Case Study (Oct 2025) - Li Auto Inc. (NASDAQ: LI)** - built a
+  three-statement model, DCF and comparable company analysis; **owned the valuation build and the
+  sensitivity case, stress-testing the price target against delivery volume and gross-margin
+  assumptions** before the team committed to the rating.
+- **Investment Banking Intern - Deal Sourcing, Acquisition Network** (Oct 2025-Mar 2026) - screened
+  **300+** lower middle-market targets through CIMs, P&Ls and full financial statements, assessing
+  business quality, earnings durability, customer concentration and acquisition fit; **advanced 100+
+  to the pre-LOI stage.** *(The posting prefers "relevant internship experience." This is it.)*
+- **Python and Excel**, on the technical skills line - used to build and run production systems on
+  Postgres backends. *(Named deliberately and narrowly. The trading rotation covers **Cash,
+  Electronic, Options and Program** - two of those four are systematic, and this is the only line on
+  the page that reads on them. **He has never traded. Do not let this bullet imply he has.**)*
+- **BS Mathematical Finance, Seton Hall University** (Stillman School of Business), **GPA 3.9/4.0**,
+  expected **May 2029.**
+
+> **CUT from the first draft and staying cut: the High Finance Club Exxon/Pioneer bullet.** It is the
+> strongest line he owns and it belongs on the **M&A** application, not this one - an M&A
+> retrospective on a closed 2023 deal, pointed at a desk that trades cash, electronic, options and
+> program, spends a slot it does not earn. It is still on the attached PDF, so nothing is hidden.
+
+#### Cover letter / statement of interest - paste
+
+> I have written the pitch and defended it to a committee that could vote it down. What I have never
+> done is say a view out loud to someone who can trade against it in the next minute. That gap is why
+> I want a Sales and Trading seat, and why I want it at a research firm rather than a bank.
+>
+> I am a Mathematical Finance sophomore at Seton Hall, 3.9, graduating May 2029. As Co-Vice President
+> of the Hall Street Fund I cover healthcare, authored the thesis behind our 200-share Merck
+> position, and build sector views out of filings, sell-side estimates and macro data that I then
+> have to hold under challenge. I also run the fund's pitch process and its external programming -
+> speaker events, office visits, networking nights - so the half of this desk that is talking to
+> people is the half I already do every week. On a Point72 case I owned the valuation build and the
+> sensitivity work on Li Auto. And I write on rate decisions, earnings and policy weekly for the
+> Stillman Exchange, which is ISI's macro and policy beat at a student's scale.
+>
+> Straight about the gap: two real pitches, not dozens, and no trading experience at all. What I am
+> offering is the research half done properly and a year of having to say it in a room. Evercore ISI's
+> product is the view itself - Institutional Investor ranked it #1 in US equity research last year -
+> and I would rather learn that standard where the research is the business than where it is an input
+> to something else being sold.
+
+*(~245 words. Every figure traces to the attached FINANCE PDF; the II ranking is quoted from
+Evercore's own posting.)*
+
+#### Short-answer bank
+
+**Why sales and trading rather than banking?**
+> Because I have already seen what a slow feedback loop does to judgement. In the deal-sourcing seat
+> I held I would screen a company and find out months later, or never, whether the read was any good.
+> I want the version where the market marks you. And the specific thing I am short of is not analysis
+> - it is having a view priced.
+
+**Why Evercore ISI specifically?**
+> Because independence is not a slogan here, it is the business model, and it changes what the
+> research is for. At a bank, research sits next to things the bank is trying to sell. At ISI the
+> view is the product - which is why Institutional Investor ranks it #1 on a weighted basis in US
+> equity research and why I would rather learn the standard here. The narrower reason: healthcare is
+> the sector I actually cover for our fund, and macro and policy is what I write on every week, and
+> both of those are named coverage areas rather than things I am hoping map across.
+
+**Sales or trading - which one, and commit.**
+> Sales. The thing I can already evidence is holding a view and defending it to someone who is
+> allowed to disagree - that is a fund committee twice a semester and a column every week, and it is
+> the sales job in miniature. Trading I would be starting from zero, and I would rather say that than
+> claim a preference I cannot support. If the rotation shows me I am wrong about myself, that is a
+> good outcome and cheap to find out.
+
+**Walk me through your Merck thesis.** **YOURS - prepare it, do not improvise.**
+> You wrote it; this board will not reconstruct it from a resume line. Before you submit, write the
+> two-minute version: the thesis, the number that mattered, the main risk, and what would make you
+> wrong. **Expect the follow-up "how big is the fund?"** - the 200-share figure is on your resume and
+> invites it. Have the answer ready rather than discovering the question live.
+
+**Pitch me a stock.** **YOURS, and it is the highest-value hour in this application.**
+> This is the literal deliverable the internship ends with, so it is the question most likely to
+> decide the interview. One name, one number you would want to see, one thing that would make you
+> wrong. **Hunter will not invent an investment view you would have to defend.** Route it to
+> `belfort` the moment this converts.
+
+**What is a market view you hold right now?** **YOURS - and it has a shelf life.**
+> Anything written here would be stale by the interview. Build it off the beat you already write on
+> for the Stillman Exchange, because it is defensible that you actually follow it. Refresh it the
+> week of any conversation.
+
+**Why should we take a sophomore?**
+> Because the objection to a sophomore is markets knowledge, and I would rather answer that than talk
+> about work ethic. I do not have markets knowledge yet - I have a weekly macro and policy column, a
+> healthcare sector I cover properly, the BofA Global Markets S&T and Citi Markets Quantitative
+> Analysis Forage programmes, which are exercises and not experience, and no tape time. What I do
+> have is two full years of runway to fix that before a full-time seat, which is more than a junior
+> applying to the same desk has.
+
+**What do you read?** **YOURS - answer truthfully, do not perform it.**
+
+#### Referral path
+
+**None in CRM at Evercore or Evercore ISI** - 212 contact files re-grepped 2026-09-12. The three
+files that mention the name do so incidentally and none is a path: `matthew-raskin.md` is Deutsche
+Bank, `paul-duffy.md` lists Evercore only as a *prior* firm in a news article whose ordering the file
+itself flags as imprecise, and `nayeem-azan.md` mentions it about a **different person.**
+
+> **ONE GENUINE ADJACENT LEAD, HANDED TO EXTRO, NOT ACTIONED HERE.** `nayeem-azan.md` records
+> **James Demchuk**, a Co-Chief Development Officer at Baruch's Investment Management Group, named on
+> `baruchimg.com/about` with an **upcoming Evercore Restructuring internship.** One degree from a
+> contact already in the CRM, a student rather than a gatekeeper, and a peer about to work there is a
+> better read on the process than a cold MD note.
+>
+> **No outreach is drafted here - extro owns messages to humans, and its queue is saturated** (212
+> contacts, 0 sends on record). **If extro works exactly one new name this month, this is the one.**
+
+#### What's missing - you must supply
+
+1. **The stock pitch and the Merck two-minute version.** Not submission blockers; they are the
+   interview, and the internship's own final deliverable.
+2. **An Evercore/Oleeo candidate account.** Hunter never creates accounts.
+3. **Whether the form takes a cover letter** - and if not, where the letter goes. See the fallback
+   box above; this is the one open risk in the packet.
+4. **Your transcript**, if the portal asks.
+5. **THE TWO-APPLICATION DECISION - see the decision block at the top of the apply queue.** Once you
+   submit, the slot is spent. Withdrawal does not give it back.

@@ -11,7 +11,8 @@
       "sender": "SETON_HALL",
       "lane": "college",
       "planned": "2026-10-28",
-      "source": "areas/network/contacts/aman-nimse.md"
+      "source": "areas/network/contacts/aman-nimse.md",
+      "verdict": "named"
     },
     {
       "id": "anthony-russo",
@@ -23,7 +24,8 @@
       "sender": "kenneth.lionel73@gmail.com",
       "lane": "auctus",
       "planned": "2026-08-20",
-      "source": "areas/network/contacts/anthony-russo.md"
+      "source": "areas/network/contacts/anthony-russo.md",
+      "verdict": "named"
     },
     {
       "id": "ayisha-miles",
@@ -35,7 +37,8 @@
       "sender": "kenneth.lionel73@gmail.com",
       "lane": "auctus",
       "planned": "2026-10-06",
-      "source": "areas/network/contacts/ayisha-miles.md"
+      "source": "areas/network/contacts/ayisha-miles.md",
+      "verdict": "named"
     },
     {
       "id": "carlos-merino",
@@ -47,7 +50,8 @@
       "sender": "kenneth.lionel73@gmail.com",
       "lane": "auctus",
       "planned": "2026-09-03",
-      "source": "areas/network/contacts/carlos-merino.md"
+      "source": "areas/network/contacts/carlos-merino.md",
+      "verdict": "named"
     },
     {
       "id": "casey-gocel",
@@ -59,7 +63,8 @@
       "sender": "kenneth.lionel73@gmail.com",
       "lane": "auctus",
       "planned": "2026-10-14",
-      "source": "areas/network/contacts/casey-gocel.md"
+      "source": "areas/network/contacts/casey-gocel.md",
+      "verdict": "named"
     },
     {
       "id": "chris-edwards",
@@ -71,7 +76,8 @@
       "sender": "kenneth.lionel73@gmail.com",
       "lane": "auctus",
       "planned": "2026-10-07",
-      "source": "areas/network/contacts/chris-edwards.md"
+      "source": "areas/network/contacts/chris-edwards.md",
+      "verdict": "named"
     },
     {
       "id": "christopher-stout",
@@ -83,7 +89,8 @@
       "sender": "kenneth.lionel73@gmail.com",
       "lane": "auctus",
       "planned": "2026-09-04",
-      "source": "areas/network/contacts/christopher-stout.md"
+      "source": "areas/network/contacts/christopher-stout.md",
+      "verdict": "named"
     },
     {
       "id": "daniel-suckerman",
@@ -95,7 +102,8 @@
       "sender": "kenneth.lionel73@gmail.com",
       "lane": "auctus",
       "planned": "2026-12-01",
-      "source": "areas/network/contacts/daniel-suckerman.md"
+      "source": "areas/network/contacts/daniel-suckerman.md",
+      "verdict": "named"
     },
     {
       "id": "douglas-tomson",
@@ -107,7 +115,8 @@
       "sender": "kenneth.lionel73@gmail.com",
       "lane": "auctus",
       "planned": "2026-12-21",
-      "source": "areas/network/contacts/douglas-tomson.md"
+      "source": "areas/network/contacts/douglas-tomson.md",
+      "verdict": "named"
     },
     {
       "id": "eric-waser",
@@ -119,7 +128,8 @@
       "sender": "kenneth.lionel73@gmail.com",
       "lane": "auctus",
       "planned": "2026-09-16",
-      "source": "areas/network/contacts/eric-waser.md"
+      "source": "areas/network/contacts/eric-waser.md",
+      "verdict": "named"
     },
     {
       "id": "gideon-pell",
@@ -131,19 +141,8 @@
       "sender": "kenneth.lionel73@gmail.com",
       "lane": "s-and-t",
       "planned": "2026-10-14",
-      "source": "areas/network/contacts/gideon-pell.md"
-    },
-    {
-      "id": "hannah-figueroa",
-      "name": "Hannah Figueroa",
-      "to": "hannah.figueroa@midcapadvisors.com",
-      "cc": "",
-      "subject": "Deal sourcing, from the intern side — one question",
-      "body": "Hannah —\n\nCold email, no ask hiding at the end of it. I'm an investment banking intern at\nAcquisition Network doing M&A deal sourcing, and a Math Finance undergrad at\nSeton Hall. You're one of the very few people I can find who holds an\noriginations seat as the actual job rather than as a rotation.\n\nThe thing I keep running into: sourcing rewards volume right up until it\ndoesn't, and I can't yet tell where that line is. I can generate a lot of\nplausible targets. I have no idea which of them a banker would actually want to\nsee, or how much filtering is supposed to happen before a name gets passed up.\n\nOne question, answerable in a couple of lines: what separates a name worth\nsurfacing from a name that just clears the screen?\n\nKenneth Lionel\nSeton Hall University · IB Intern, Acquisition Network",
-      "sender": "kenneth.lionel73@gmail.com",
-      "lane": "college",
-      "planned": "2026-08-26",
-      "source": "areas/network/contacts/hannah-figueroa.md"
+      "source": "areas/network/contacts/gideon-pell.md",
+      "verdict": "named"
     },
     {
       "id": "j-michael-fischer-jr",
@@ -155,7 +154,8 @@
       "sender": "SETON_HALL",
       "lane": "college",
       "planned": "2026-09-16",
-      "source": "areas/network/contacts/j-michael-fischer-jr.md"
+      "source": "areas/network/contacts/j-michael-fischer-jr.md",
+      "verdict": "named"
     },
     {
       "id": "jim-kirkos",
@@ -167,7 +167,8 @@
       "sender": "kenneth.lionel73@gmail.com",
       "lane": "auctus",
       "planned": "2026-08-27",
-      "source": "areas/network/contacts/jim-kirkos.md"
+      "source": "areas/network/contacts/jim-kirkos.md",
+      "verdict": "named"
     },
     {
       "id": "joseph-saluzzi",
@@ -179,19 +180,8 @@
       "sender": "kenneth.lionel73@gmail.com",
       "lane": "s-and-t",
       "planned": "2026-09-08",
-      "source": "areas/network/contacts/joseph-saluzzi.md"
-    },
-    {
-      "id": "katherine-lombardi",
-      "name": "Katherine Lombardi",
-      "to": "rulibor@gmail.com",
-      "cc": "",
-      "subject": "Seton Hall finance student — how does LIBOR run its student fund?",
-      "body": "Hi —\n\nKenneth Lionel, B.S. Mathematical Finance at Seton Hall, class of '29. I'm writing\nto the club inbox rather than to a named officer on purpose: your exec board page\nisn't dated, and I'd rather not open by addressing whoever held the role last year.\n\nLIBOR runs a Student Managed Fund and the Bender Trust. What I can't work out from\nthe outside is the governance — who actually approves a trade, how often the book\ngets reviewed, and what happens to open positions when officers turn over in May.\nSeton Hall has a student fund too, and that last one is the question nobody here\nhas a clean answer to.\n\nThe other direction, so this isn't one-way: I'm an M&A deal-sourcing intern at\nAcquisition Network and I run an AI ops consultancy. If your members ever want an\nunvarnished account of what sourcing work is actually like day to day — what the\njob is and what it isn't — I'll do that for free, on your terms, in person or on\na call.\n\nWhoever handles this, or whoever should: 20 minutes this fall works, or just type\nthe answers.\n\nKenneth Lionel\nB.S. Mathematical Finance '29, Seton Hall University",
-      "sender": "SETON_HALL",
-      "lane": "college",
-      "planned": "2026-09-14",
-      "source": "areas/network/contacts/katherine-lombardi.md"
+      "source": "areas/network/contacts/joseph-saluzzi.md",
+      "verdict": "named"
     },
     {
       "id": "kenneth-mcpherson-iii",
@@ -203,7 +193,8 @@
       "sender": "kenneth.lionel73@gmail.com",
       "lane": "auctus",
       "planned": "2026-09-22",
-      "source": "areas/network/contacts/kenneth-mcpherson-iii.md"
+      "source": "areas/network/contacts/kenneth-mcpherson-iii.md",
+      "verdict": "named"
     },
     {
       "id": "kevin-haney",
@@ -215,7 +206,8 @@
       "sender": "kenneth.lionel73@gmail.com",
       "lane": "auctus",
       "planned": "2026-10-07",
-      "source": "areas/network/contacts/kevin-haney.md"
+      "source": "areas/network/contacts/kevin-haney.md",
+      "verdict": "named"
     },
     {
       "id": "laurence-saul",
@@ -227,7 +219,8 @@
       "sender": "SETON_HALL",
       "lane": "auctus",
       "planned": "2026-09-09",
-      "source": "areas/network/contacts/laurence-saul.md"
+      "source": "areas/network/contacts/laurence-saul.md",
+      "verdict": "named"
     },
     {
       "id": "matt-kirnan",
@@ -239,19 +232,8 @@
       "sender": "kenneth.lionel73@gmail.com",
       "lane": "auctus",
       "planned": "2026-09-23",
-      "source": "areas/network/contacts/matt-kirnan.md"
-    },
-    {
-      "id": "melissa-rosario",
-      "name": "Melissa Rosario",
-      "to": "sbdc@wpunj.edu",
-      "cc": "",
-      "subject": "AI Business Academy — one question about what happens after week six",
-      "body": "Melissa —\n\nCold email, no mutual. Kenneth Lionel — I run Auctus Systems & Ops, an AI\nimplementation shop working with small and mid-market operators in New Jersey.\nI'm also a Seton Hall student, so weight that however you like.\n\nYour center ran the AI Business Academy this summer — six weeks, custom\nassistants, marketing and CRM automation, for owners who signed up because they\nwanted exactly this.\n\nOne question: of the owners who finished, how many are still using what they built?\n\nI ask because it's the failure I keep walking into. Owners don't fail to adopt\nAI. They fail to keep it running once the person who set it up stops paying\nattention. If you have a read on which cohort members stuck and which didn't,\nthat's worth more to me than any client conversation I'll have this quarter —\nand I'll send you back what I see on the same question across the businesses I\nwork with.\n\nNo pitch attached, and I'm not asking to be put in front of your cohort.\n\nKenneth Lionel\nFounder, Auctus Systems & Ops\nSeton Hall University '29",
-      "sender": "kenneth.lionel73@gmail.com",
-      "lane": "auctus",
-      "planned": "2026-09-22",
-      "source": "areas/network/contacts/melissa-rosario.md"
+      "source": "areas/network/contacts/matt-kirnan.md",
+      "verdict": "named"
     },
     {
       "id": "michele-siekerka",
@@ -263,7 +245,21 @@
       "sender": "kenneth.lionel73@gmail.com",
       "lane": "auctus",
       "planned": "2026-09-30",
-      "source": "areas/network/contacts/michele-siekerka.md"
+      "source": "areas/network/contacts/michele-siekerka.md",
+      "verdict": "named"
+    },
+    {
+      "id": "nayeem-azan",
+      "name": "Nayeem Azan",
+      "to": "nayeem.azan@baruchimg.com",
+      "cc": "",
+      "subject": "Seton Hall sophomore — one question about your freshman fall at IMG",
+      "body": "Nayeem — cold email, no mutual. I'm a Seton Hall sophomore, Math Finance, and I found you on the Baruch IMG team page.\n\nThe Glazer merger-arb seat is the interesting one on paper, but the part I actually want to understand is the freshman one — you joined IMG as an Analyst your freshman fall. I do M&A deal-sourcing work part-time right now and I'm trying to figure out how people get a real seat that early.\n\nOne question, answerable in a line: was the freshman-fall IMG spot a cold application, or did something put you on their radar first?\n\nNo ask beyond that — I won't follow up more than once.",
+      "sender": "kenneth.lionel73@gmail.com",
+      "lane": "college",
+      "planned": "2026-09-25",
+      "source": "areas/network/contacts/nayeem-azan.md",
+      "verdict": "named"
     },
     {
       "id": "peter-wakiyama",
@@ -275,7 +271,8 @@
       "sender": "kenneth.lionel73@gmail.com",
       "lane": "auctus",
       "planned": "2026-08-18",
-      "source": "areas/network/contacts/peter-wakiyama.md"
+      "source": "areas/network/contacts/peter-wakiyama.md",
+      "verdict": "named"
     },
     {
       "id": "steven-mlenak",
@@ -287,7 +284,8 @@
       "sender": "kenneth.lionel73@gmail.com",
       "lane": "auctus",
       "planned": "2026-11-04",
-      "source": "areas/network/contacts/steven-mlenak.md"
+      "source": "areas/network/contacts/steven-mlenak.md",
+      "verdict": "named"
     },
     {
       "id": "troy-prince",
@@ -299,7 +297,8 @@
       "sender": "kenneth.lionel73@gmail.com",
       "lane": "s-and-t",
       "planned": "2026-09-30",
-      "source": "areas/network/contacts/troy-prince.md"
+      "source": "areas/network/contacts/troy-prince.md",
+      "verdict": "generic"
     },
     {
       "id": "tucker-silva",
@@ -311,7 +310,8 @@
       "sender": "kenneth.lionel73@gmail.com",
       "lane": "college",
       "planned": "2026-10-22",
-      "source": "areas/network/contacts/tucker-silva.md"
+      "source": "areas/network/contacts/tucker-silva.md",
+      "verdict": "named"
     }
   ]
 }

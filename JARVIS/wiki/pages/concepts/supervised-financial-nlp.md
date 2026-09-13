@@ -3,10 +3,10 @@ title: Supervised Financial NLP
 type: concept
 created: 2026-07-15
 last_updated: 2026-07-15
-sources: [2026-07-15-measurement-risk-in-supervised-financial-nlp-rubric-and-metr, 2026-08-27-fraudbench-protocol-sensitive-benchmarking-of-adversarial-ro, 2026-08-27-when-do-supervised-uq-ensembles-improve-llm-hallucination-de, 2026-08-29-from-accuracy-to-auditability-a-survey-of-determinism-in-fin, 2026-09-02-from-confusion-to-clarity-confusion-aware-retrieval-and-know]
+sources: [2026-07-15-measurement-risk-in-supervised-financial-nlp-rubric-and-metr, 2026-08-27-fraudbench-protocol-sensitive-benchmarking-of-adversarial-ro, 2026-08-27-when-do-supervised-uq-ensembles-improve-llm-hallucination-de, 2026-08-29-from-accuracy-to-auditability-a-survey-of-determinism-in-fin, 2026-09-02-from-confusion-to-clarity-confusion-aware-retrieval-and-know, 2026-09-10-how-small-can-you-go-lora-fine-tuning-270m-8b-models-for-mer]
 tags: [financial-nlp, benchmarks, evaluation, llm, adversarial-robustness, determinism, reproducibility]
 status: stub
-last_updated: 2026-09-02
+last_updated: 2026-09-10
 ---
 
 # Supervised Financial NLP
@@ -88,6 +88,22 @@ Applied to the LEDGAR benchmark (legal contract provision classification), the p
 Abstract only — treat as preliminary until full paper reviewed.
 
 See [[2026-09-02-from-confusion-to-clarity-confusion-aware-retrieval-and-know]] for the source page.
+
+## Compact model viability for financial extraction (arXiv:2606.08051)
+
+Sixth axis on supervised financial NLP evaluation discipline. The five prior axes address measurement quality (metric identifiability, evaluation protocol, sample efficiency, algorithmic determinism, candidate-set disambiguation). This axis addresses **deployment efficiency**: how much accuracy can be traded for throughput when selecting a production model for structured financial extraction tasks.
+
+Evaluated on merchant information extraction from noisy financial transaction descriptors — a structured NLP task representative of production fintech pipelines. 23 LoRA fine-tuning runs across Gemma 3 (270M–4B), Qwen 3.5 (0.8B–4B), Aya 3.35B, LLaMA 3.1-8B. Production reference: rank-32 LLaMA 3.1-8B at 96.95% F1.
+
+Key finding: Qwen 3.5 4B + JSON-Only prompting achieves 96.60% F1 and 91.67% strict exact match at **3.8× lower inverse-throughput** than the rank-8 8B baseline. LoRA rank is not a significant lever (rank-8 vs rank-32: only 0.20pp gap). Reasoning templates (Qwen Think vs. Nothink) provide <0.004 F1 difference — no benefit for extraction tasks.
+
+Serving-stack finding: across 14 Databricks endpoints, mean F1 degradation from local evaluation is −0.0081. Aya is the outlier: 2.7–5.1 point decline under serving, suggesting model-family differences in quantization or batching sensitivity.
+
+**Design implication**: supervised financial NLP deployment decisions require three variables beyond model size — prompt format, throughput budget, and serving-environment behavior. Any benchmark that reports only accuracy on a single local environment is incomplete as deployment evidence.
+
+Abstract only — treat as preliminary until full paper reviewed.
+
+See [[2026-09-10-how-small-can-you-go-lora-fine-tuning-270m-8b-models-for-mer]] for the source page.
 
 ## TODO: source needed
 

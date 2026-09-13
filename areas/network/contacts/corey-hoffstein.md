@@ -14,6 +14,16 @@ last_touch: ""
 next_touch: 2026-10-09
 priority: high
 pirate_overlap: false
+email: ""
+email_pattern: ""
+email_pattern_basis: ""
+linkedin: "https://www.linkedin.com/in/coreyhoffstein/"
+phone: ""
+inbox: ""
+channel: linkedin
+channel_source: "https://www.returnstacked.com/our-team/"
+channel_verified: verified
+channel_checked: 2026-09-10
 source_urls:
   - https://www.returnstacked.com/our-team/
   - https://blog.thinknewfound.com/author/choffstein/

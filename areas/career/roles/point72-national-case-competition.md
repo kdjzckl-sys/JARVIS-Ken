@@ -147,3 +147,7 @@ conversation.
   same-school team must exist before the form can be submitted, and that is the part that
   cannot be done on the last day. Sibling Coffee Chats registration recorded inside this file
   rather than boarded separately, because Point72 itself states it is not an application.
+- 2026-09-12 - **Deadline re-verified first-party** on Point72's Greenhouse board, HTTP 200:
+  *"The deadline for registration is October 1, 2026."* Full timeline confirmed - case assignment
+  10-02, presentation due 10-12, finalists 10-26, final presentation 11-09, New York finals
+  11-12/13. **Unchanged. 19 days.**

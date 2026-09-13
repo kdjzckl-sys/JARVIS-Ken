@@ -14,6 +14,16 @@ last_touch: ""
 next_touch: 2026-09-10
 priority: medium
 pirate_overlap: false
+email: mburns@hamlincm.com
+email_pattern: ""
+email_pattern_basis: ""
+linkedin: ""
+phone: (212) 752-8777
+inbox: ""
+channel: email
+channel_source: "https://hamlincm.com/about/team/"
+channel_verified: verified
+channel_checked: 2026-09-10
 source_urls:
   - https://hamlincm.com/about/team/
   - https://hamlincm.com/contact/

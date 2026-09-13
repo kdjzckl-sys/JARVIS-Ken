@@ -14,8 +14,17 @@ last_touch: ""
 next_touch: ""
 priority: high
 pirate_overlap: false
-blocked_by: michael-gormally.md
+email: ""
+email_pattern: ""
+email_pattern_basis: ""
+linkedin: "https://www.linkedin.com/in/jordan-rosenhouse-b62358aa/"
+phone: ""
+inbox: ""
 channel: linkedin
+channel_source: "https://www.linkedin.com/in/jordan-rosenhouse-b62358aa/"
+channel_verified: verified
+channel_checked: 2026-09-10
+blocked_by: michael-gormally.md
 source_urls:
   - https://www.pgim.com/us/en/institutional/about/biographies/fixed-income/jordan-rosenhouse.html
 ---

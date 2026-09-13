@@ -27,6 +27,9 @@ import re
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from reach_audit import classify  # noqa: E402  -- same directory
+
 REPO = Path(__file__).resolve().parents[2]
 CONTACTS = REPO / "areas" / "network" / "contacts"
 OUT = REPO / "areas" / "network" / "outbox"
@@ -92,7 +95,7 @@ def extract_body(section: str, subj_pos: int) -> str:
 
 
 def main() -> int:
-    emails, skipped, flagged = [], [], []
+    emails, skipped, flagged, held = [], [], [], []
 
     for path in sorted(CONTACTS.glob("*.md")):
         if path.name == "README.md":
@@ -140,8 +143,14 @@ def main() -> int:
             if len(body) < 60:
                 continue
 
-            if to.split("@")[0].lower() in ("info","sales","contact","hello","admin","sbdc","rulibor"):
+            # Who is actually on the other end of this address? A draft addressed
+            # to the wrong human is worse than an unsent draft -- it introduces
+            # Kenneth to a stranger under someone else's name, unrecoverably.
+            verdict, why = classify(to, name, fm.get("firm", ""))
+            if verdict == "generic":
                 flagged.append((name, f"generic role mailbox `{to}` — no named human on the other end"))
+            elif verdict == "mismatch":
+                held.append((name, to, why, path.name))
 
             sender = "kenneth.lionel73@gmail.com"
             if re.search(r"seton hall address|shu\.edu|student address", para, re.I):
@@ -159,11 +168,18 @@ def main() -> int:
                 "lane": fm.get("network", ""),
                 "planned": fm.get("planned_first_touch", ""),
                 "source": f"areas/network/contacts/{path.name}",
+                "verdict": verdict,
             }
             break
 
         if picked:
-            emails.append(picked)
+            # Fail closed: a mismatched address never reaches emails.json, which
+            # is what the send step consumes. It stays visible in REVIEW.md so
+            # the work isn't lost -- it just can't go out until the address is fixed.
+            if picked.get("verdict") == "mismatch":
+                skipped.append((path.name, f"HELD — address `{picked['to']}` does not belong to {name}"))
+            else:
+                emails.append(picked)
         else:
             skipped.append((path.name, "no email-channel draft with a published address"))
 
@@ -187,6 +203,19 @@ def main() -> int:
         lines.append(
             f"| {i} | {e['name']} | {e['lane']} | `{e['to']}` | {e['planned'] or '—'} | {e['subject'][:60]} |"
         )
+    if held:
+        lines += [
+            "",
+            f"## ⛔ {len(held)} HELD — wrong human on the address",
+            "",
+            "These drafts are written and ready, but the address on file belongs to",
+            "someone else. They are **excluded from `emails.json`** and cannot be sent",
+            "until the address is corrected in the contact file.",
+            "",
+            "| Who | Address on file | Problem | File |",
+            "|---|---|---|---|",
+        ]
+        lines += [f"| {n} | `{a}` | {w} | `{f}` |" for n, a, w, f in sorted(held)]
     if flagged:
         lines += ["", "## ⚠ Wrong-mailbox flags", ""]
         lines += [f"- **{n}** — {r}" for n, r in flagged]

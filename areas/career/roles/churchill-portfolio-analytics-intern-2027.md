@@ -4,7 +4,7 @@ role: "Churchill Summer Internship: Portfolio Analytics"
 lane: s-and-t
 status: open
 term: Summer internship, New York
-class_years: "\"Preferred candidate will be a rising Junior or rising Senior (Class of 2028 or 2029) expected to graduate with a Bachelor's Degree in Finance, Computational Finance, Economics, Accounting or other quantitively focused curriculum\""
+class_years: "Verbatim from careers.tiaa.org and the TIAA Workday CXS JSON: \"Preferred candidate will be a rising Junior or rising Senior (Class of 2028 or 2029) expected to graduate with a Bachelor's Degree in Finance, Computational Finance, Economics, Accounting or other quantitively focused curriculum\". CORRECTED 2026-09-10 - the board previously carried \"Class of 2027 or 2028\", which came from aggregator summaries, not first-party."
 eligible: yes
 location: New York, NY, USA
 opens: 2026-08-28
@@ -151,6 +151,17 @@ three under founder material.
   record before it can be used, and **wrote the intent-scoring layer in Python** — time-decayed,
   inverse-prevalence-weighted signal scoring with a stored evidence trail per record. 970+
   verified targets, 210+ into active outreach.
+> **/!\ 2026-09-12 - THIS BULLET IS NOT ON THE ATTACHED `FINANCE.pdf`. VERIFIED, NOT ASSUMED.**
+> The shipped FINANCE variant (built 2026-09-10) contains **no Seton Hall Accounts Payable entry** -
+> only the skills-line mention *"accounts payable (Banner Finance, Unimarket)"*. `make_all.finance()`
+> builds the entry by default, so **`fit.py` dropped it silently to hold one page**, along with
+> **Primerica** and **Crowe/AuraFlow**.
+>
+> **The fact is true and you may say it in a letter or an interview. Do not present it as a resume
+> line** - a screener reading a bullet that is not on the PDF in front of them reads a discrepancy,
+> not a detail. **Regenerating the resume is your call, not this board's**; `bin/resume/README.md`
+> forbids hand-editing the `.docx`, and changing the file mid-cycle is a decision, not a fix.
+
 - **Student Intern Worker, Seton Hall Accounts Payable** — processed **70–100 vendor invoices per
   day** through Accounts Payable, inbound and outbound, in Unimarket and Banner Finance.
 - **BS Mathematical Finance, Seton Hall University** (Stillman School of Business), **GPA
@@ -328,3 +339,28 @@ returned.** Do not paper over it — they will find out in fifteen seconds.
     third person about himself; now first person. `belfort` and `bin/resume/content.py` were
     leaking into paste-adjacent text; removed. The Accounts Payable bullet's arguing parenthetical
     is gone — it conceded the bullet's own weakness.
+
+- 2026-09-10 - **Re-verified first-party on two independent surfaces.** `careers.tiaa.org` (HTTP
+  200) and the TIAA Workday CXS JSON (HTTP 200, req **R260800505**, `canApply: true`,
+  `startDate: 2026-08-28`, `endDate: 2026-09-23`). Deadline verbatim: *"Anticipated Posting End
+  Date: 2026-09-23"* - **unchanged, and now corroborated by the Workday `endDate` field.**
+- 2026-09-10 - **CLASS-YEAR ERROR FOUND AND CORRECTED, and it was the difference between eligible
+  and not.** The board carried *"Class of 2027 or 2028"*, inherited from aggregator summaries
+  (Built In / Glassdoor derivatives). **First-party text on both surfaces says "Class of 2028 or
+  2029".** Kenneth is class of **2029** - **he was recorded as ineligible-adjacent on a role he
+  actually clears.** This is ROLE-SPEC's core rule earning its keep: aggregators are leads, never
+  sources.
+- 2026-09-10 - **The "2027" in this file's slug and title is DERIVED, not first-party.** The
+  requisition title is simply *"Churchill Summer Internship: Portfolio Analytics"*; the string
+  "2027" appears nowhere on the page or in the JSON. Summer 2027 follows from rising-junior/senior
+  plus class of 2028/29, but it is an inference and is now labelled as one.
+- 2026-09-10 - **One hedge worth carrying:** the deadline is worded *"Anticipated"*. It is a
+  posting-removal date, not a hard applications-close commitment.
+- 2026-09-12 - **Deadline re-verified first-party.** TIAA Workday CXS JSON: `endDate 2026-09-23`,
+  `canApply true`, `startDate 2026-08-28`, and the class-year string re-confirmed verbatim -
+  *"rising Junior or rising Senior (Class of 2028 or 2029)"*. **Unchanged. 11 days.**
+- 2026-09-12 - **DEFECT FIXED: this packet listed a resume bullet that is not on the attached
+  resume.** The shipped `FINANCE.pdf` (built 2026-09-10) has **no Seton Hall Accounts Payable
+  entry** - `fit.py` dropped it, plus Primerica and Crowe, to hold one page, even though
+  `make_all.finance()` builds all three. Flagged in-place. **The resume was not regenerated - that
+  is Kenneth's call, not this board's.**

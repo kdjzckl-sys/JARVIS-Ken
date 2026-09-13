@@ -132,6 +132,7 @@ ARTIFACT
 
 Respond with ONLY a single JSON object, no prose, no code fences, in exactly this shape:
 {"scores":[$([string]::Join(",", ($names | ForEach-Object { '{"name":"' + $_ + '","score":<0-100>}' })))],"verdict":"<one sentence: the single biggest reason for the score>"}
+The verdict value must be valid JSON string content: never put a literal double-quote character inside it (quote a phrase from the artifact with single quotes instead), and never use a backslash.
 "@
 
 # --- 4. Invoke the judge (headless, single-shot, no tools) ------------------
@@ -179,7 +180,22 @@ if ([string]::IsNullOrWhiteSpace($judgeOut)) { Fail "judge returned nothing (mod
 # --- 5. Parse the judge's JSON ---------------------------------------------
 $m = [regex]::Match($judgeOut, '(?s)\{.*\}')
 if (-not $m.Success) { Fail ("judge output had no json:`n{0}" -f $judgeOut.Trim()) }
-try { $res = $m.Value | ConvertFrom-Json } catch { Fail ("judge json unparseable: {0}" -f $m.Value) }
+try {
+  $res = $m.Value | ConvertFrom-Json
+} catch {
+  # Judges occasionally ignore the "no literal quotes in verdict" instruction and
+  # emit a raw " inside the verdict sentence (e.g. quoting a phrase from the
+  # artifact), which breaks JSON even though scores[] is fine. Repair by escaping
+  # any unescaped " found strictly between "verdict":" and the closing "} , then
+  # retry once before failing. Recurred 2026-08-17/08-22/08-25/09-09.
+  $repaired = [regex]::Replace($m.Value, '(?s)("verdict"\s*:\s*")(.*)("\s*\})\s*$', {
+    param($vm)
+    $inner = $vm.Groups[2].Value -replace '"', '\"'
+    $vm.Groups[1].Value + $inner + $vm.Groups[3].Value
+  })
+  try { $res = $repaired | ConvertFrom-Json }
+  catch { Fail ("judge json unparseable (repair also failed): {0}" -f $m.Value) }
+}
 if (-not $res.scores) { Fail "judge json had no scores[]" }
 
 # --- 6. Weighted total + scorecard -----------------------------------------

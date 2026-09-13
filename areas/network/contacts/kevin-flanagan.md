@@ -14,6 +14,16 @@ last_touch: ""
 next_touch: 2026-09-17
 priority: high
 pirate_overlap: false
+email: ""
+email_pattern: ""
+email_pattern_basis: ""
+linkedin: "https://www.linkedin.com/in/kevin-flanagan-wt/"
+phone: ""
+inbox: ""
+channel: linkedin
+channel_source: "https://www.linkedin.com/in/kevin-flanagan-wt/"
+channel_verified: verified
+channel_checked: 2026-09-10
 source_urls:
   - https://resources.wisdomtree.com/2025economicmarketoutlook/authors
 ---

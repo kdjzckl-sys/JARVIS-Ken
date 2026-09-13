@@ -3,13 +3,13 @@ employer: JPMorganChase
 role: Career.edYOU Academy
 lane: s-and-t
 status: open
-class_years: "First-party page (jpmorganchase.com), verbatim: \"Career.edYOU Academy is a selective, virtual educational program designed for college sophomores in the United States interested in a career at JPMorganChase.\" ⚠ The stricter string \"(Class of 2029) currently pursuing a bachelors degree\" is on the YELLO REGISTRATION PAGE, which does not render server-side — see the provenance box."
+class_years: "Verbatim from the JPMC recsolu registration form: \"Career.edYOU Academy is a selective, virtual educational program designed for college sophomores (Class of 2029) currently pursuing a bachelors degree, studying in the United States, and interested in a career at JPMorganChase.\" Also: \"This experience will prepare you to succeed during the Summer 2028 Internship application process!\" NOTE: jpmorganchase.com states no class year at all - the Class of 2029 string exists ONLY on the ATS."
 eligible: yes
 term: "Semester-long, virtual, Fall 2026 — \"a syllabus of virtual sessions that will need to be completed in sequential order over the course of the semester\""
 location: Virtual
 opens: ""
 closes: 2026-09-18
-date_confidence: estimated   # 2026-09-07: corrected. The date is NOT on any page hunter rendered - see the PROVENANCE box. ROLE-SPEC requires "estimated" for an unverified date.
+date_confidence: stated
 score: 84
 score_note: "Eligibility 35/35 — JPMorganChase's own page says 'designed for college sophomores in the United States' and that is the whole gate. Career vector 19/20: this is the compass north star, and the programme's stated purpose is preparation for the Summer 2028 internship application — his flagship cycle. Logistics 10/10, virtual. Timing 8/10, 12 days. CAPPED at 12/25 on edge fit and that is the honest number: 1,289 sophomores did this in 2025, it is an educational programme rather than a selective seat, and nothing about a founder profile makes him a better applicant to it. It is cheap optionality on the single most important employer on this board, not a credential."
 apply_url: https://jpmc.recsolu.com/app/collect/event/HgFqy1_UgpzWpb1C54nl3g/registration
@@ -247,3 +247,22 @@ worth less than the ten minutes it cost.**
   > reflex — swapping a vaguer true thing for a sharper false one — also fires on the other side
   > of the page, where the profile fact-check does not look. **The disclosure audit must cover
   > claims about the employer too, not only claims about the candidate.**
+
+- 2026-09-10 - **DEADLINE PROMOTED FROM `estimated` TO `stated`. This was the weakest field on the
+  entire board and it is now first-party.** Verbatim from the JPMC recsolu registration form:
+  *"The registration deadline is Friday, September 18th."* No year is printed, but **September 18
+  2026 is a Friday**, so 2026-09-18 is the only consistent reading. **The stored date was right.**
+- 2026-09-10 - **Chain of custody confirmed clean.** JPMorganChase's own domain
+  (`jpmorganchase.com/careers/explore-opportunities/programs/career-edyou`, HTTP 200) carries a
+  `Register` anchor whose href is **byte-identical** to the stored `apply_url`.
+- 2026-09-10 - **THE DEADLINE EXISTS ONLY ON THE ATS, AND SO DOES THE CLASS YEAR.** JPMC's marketing
+  page states **no deadline at all** and **no class year** - only *"designed for college sophomores
+  studying in the United States."* The ATS form states both, including the explicit **"(Class of
+  2029)"**. **"Check the careers page" would have returned nothing on both counts.** This is the
+  09-08 Goldman lesson arriving a third time: the marketing page is a brochure, the ATS is the
+  record.
+- 2026-09-10 - **Method note: raw curl returns a 529-byte Yello SPA shell** - an inconclusive fetch
+  on its own. Reading it required a rendered browser session; Yello's GraphQL endpoint returns
+  `unauthorized` without a session token, so JSON-only extraction does not work here. **No
+  requisition exists in JPMC's Oracle system** (`recruitingCEJobRequisitions`, keyword `edYOU`,
+  `TotalJobsCount: 0`) - **the Yello event is the sole apply path.**

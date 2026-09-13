@@ -15,6 +15,16 @@ next_touch: 2026-11-17
 blocked_by: category-saturation
 priority: medium
 pirate_overlap: false
+email: ifloresc@stevens.edu
+email_pattern: ""
+email_pattern_basis: ""
+linkedin: ""
+phone: ""
+inbox: ""
+channel: email
+channel_source: "http://personal.stevens.edu/~ifloresc/"
+channel_verified: verified
+channel_checked: 2026-09-10
 source_urls:
   - https://www.stevens.edu/profile/ifloresc
   - http://personal.stevens.edu/~ifloresc/

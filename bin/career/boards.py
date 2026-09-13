@@ -305,15 +305,31 @@ def cmd_verify(args):
 
     print("APPLY-URL DRIFT CHECK  --  %d live roles\n" % len(targets))
     bad = 0
+    ours = 0
     with cf.ThreadPoolExecutor(8) as ex:
         for fn, status, url, code, final, moved in ex.map(check, targets):
             ok = code == 200 and not moved
+            # A refusal by OUR OWN gate is a fact about the URL we stored, not a
+            # fact about the employer's page. Printing both as [FAIL] made 3 of
+            # every 4 daily alarms noise: on 2026-09-08 all three Deutsche Bank
+            # files had read FAIL for days, and the same URLs answered 200 over
+            # https. A checker that cries wolf 3 times in 4 is one nobody reads.
+            is_ours = str(code) == "REFUSED_SSRF"
             if not ok:
-                bad += 1
-            tag = "ok  " if ok else ("MOVED" if moved else "FAIL ")
+                if is_ours:
+                    ours += 1
+                else:
+                    bad += 1
+            tag = "ok  " if ok else ("OURS " if is_ours else ("MOVED" if moved else "FAIL "))
             print("[%s] %-44s %s" % (tag, fn[:44], code))
             if not ok:
                 print("        was: %s" % url)
+                if is_ours:
+                    print("        why: %s" % final)
+                    if url.startswith("http://"):
+                        print("        fix: stored as http://. Re-check as https:// and, if that")
+                        print("             answers, change apply_url in the role file. The gate is")
+                        print("             right to refuse http; the stored URL is what is wrong.")
                 if moved:
                     print("        now: %s" % final)
     print("\n%d of %d need attention." % (bad, len(targets)))

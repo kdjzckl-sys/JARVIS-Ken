@@ -14,6 +14,16 @@ last_touch: ""
 next_touch: 2026-10-22
 priority: medium
 pirate_overlap: false
+email: yshulyatyeva@tcb.org
+email_pattern: ""
+email_pattern_basis: ""
+linkedin: "https://www.linkedin.com/in/yelena-shulyatyeva-cfa-5239405"
+phone: ""
+inbox: ""
+channel: email
+channel_source: "https://www.conference-board.org/bio/pdfbio.cfm?bioid=17871"
+channel_verified: verified
+channel_checked: 2026-09-10
 source_urls:
   - https://www.conference-board.org/research/labor-markets-briefs/jobs-report-insights-june-2026
 ---
