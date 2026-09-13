@@ -199,3 +199,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-09-13T19:01:23] [QUESTION from maybach] All 41 Alt. Ego reels are rendered but every one of them uses the save-only CTA rule the spec killed on 2026-07-10, and Brotherhood - the load-bearing differentiator - is only 9 of 41: do we post reel #1 as-is now and treat the CTA miss as data, or hold the launch and regenerate the corpus first?  (id: 20260913-190123-maybach-0 — answer via dashboard or: write reply to runtime/agent-replies/20260913-190123-maybach-0.md)  Brief: JARVIS/wiki/raw/agents/maybach/2026-09-13-altego-rollup.md
 [2026-09-13 19:02] maybach FAILED — API max_turns: max_turns
 - [learned] journal/learned/ledger.md — weekly knowledge review logged (2026-09-07→2026-09-13)
+[2026-09-13 19:05] learned ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\learned\2026-09-13T19-01-14.log) (turns=10, cost=$0.9076)
