@@ -1,0 +1,21 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "Your booth struck. Billing didn't.",
+  "stat": {
+    "value": "Struck ≠ Invoiced",
+    "label": "Completed teardowns matched to invoice, per show",
+    "imagePrompt": "dark cinematic empty trade show hall aisle at night after teardown, single work light, no faces, minimal, moody"
+  },
+  "outro": "Comment the last show that struck clean but sat unbilled. I'll send the strike-to-invoice trigger, the match rule, and the agent that runs it. (//boothgap)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought they had a scheduling problem. They had a strike-to-invoice seam.\nThe crew logs the booth struck the moment the last case is loaded, not at show-close reconciliation. Someone signs off on that strike report six shows running before anyone bills it, which is what makes it embarrassing and not just expensive.\n→ @auctussystemsandops (//boothgap)",
+  "hashtags": [
+    "#tradeshow",
+    "#eventops",
+    "#opsautomation",
+    "#agenticAI",
+    "#exhibitindustry"
+  ]
+}

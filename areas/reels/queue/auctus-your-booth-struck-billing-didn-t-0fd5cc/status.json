@@ -1,0 +1,22 @@
+{
+  "id": "auctus-your-booth-struck-billing-didn-t-0fd5cc",
+  "slug": "your-booth-struck-billing-didn-t",
+  "title": "Your booth struck. Billing didn't.",
+  "brand": "auctus",
+  "template": "stat",
+  "platforms": [
+    "linkedin",
+    "instagram"
+  ],
+  "status": "rendered",
+  "caption": "They thought they had a scheduling problem. They had a strike-to-invoice seam.\nThe crew logs the booth struck the moment the last case is loaded, not at show-close reconciliation. Someone signs off on that strike report six shows running before anyone bills it, which is what makes it embarrassing and not just expensive.\n→ @auctussystemsandops (//boothgap)",
+  "hashtags": [
+    "#tradeshow",
+    "#eventops",
+    "#opsautomation",
+    "#agenticAI",
+    "#exhibitindustry"
+  ],
+  "createdAt": "2026-09-13T23:55:54.881Z",
+  "updatedAt": "2026-09-13T23:55:54.881Z"
+}

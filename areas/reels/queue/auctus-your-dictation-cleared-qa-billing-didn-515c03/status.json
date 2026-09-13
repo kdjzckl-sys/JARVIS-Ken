@@ -1,0 +1,22 @@
+{
+  "id": "auctus-your-dictation-cleared-qa-billing-didn-515c03",
+  "slug": "your-dictation-cleared-qa-billing-didn",
+  "title": "Your dictation cleared QA. Billing didn't.",
+  "brand": "auctus",
+  "template": "stat",
+  "platforms": [
+    "linkedin",
+    "instagram"
+  ],
+  "status": "rendered",
+  "caption": "They thought they had a turnaround problem. They had a QA-to-invoice seam.\nThe transcript clears quality review the moment the editor signs off, not at month-end billing. Someone reconciles that file four billing cycles running before anyone invoices it, which is what makes it embarrassing and not just expensive.\n→ @auctussystemsandops (//dictationgap)",
+  "hashtags": [
+    "#medicaltranscription",
+    "#healthcareops",
+    "#opsautomation",
+    "#agenticAI",
+    "#backoffice"
+  ],
+  "createdAt": "2026-09-13T23:53:35.528Z",
+  "updatedAt": "2026-09-13T23:53:35.528Z"
+}
