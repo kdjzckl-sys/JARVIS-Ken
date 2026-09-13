@@ -92,3 +92,112 @@ proov first — confirm it exists from a second independent source or downgrade 
 
 ### Standing
 Alt. Ego is 18+ self-development. Not a companion, not romance. Zero drift this week — Ferrari's Finch decode explicitly drew the line ("copy Finch's structures, never its targeting; its buyer is specifically avoiding exposure, which is the thing Alt. Ego sells"). Hold it. Tomo is the adjacency to watch: it is venture-funded, in the accountability lane, and calls itself a companion.
+
+---
+
+# 2026-09-13 — Steering note (weekly run)
+
+**Focus this week: consume what already exists. Nothing on this board needs new research.**
+
+Rollup: `JARVIS/wiki/raw/agents/maybach/2026-09-13-altego-rollup.md`
+
+## The read that sets the week
+
+The execution half of this fleet was routed around and the workaround shipped. 41
+reels are rendered and ready while midas has been dark 47 days and pagani's two
+09-08 runs produced no file. So steering is no longer about unblocking workers —
+it is about getting three finished artifacts consumed before anyone produces a
+fourth.
+
+The three unconsumed artifacts, in order of cost-of-not-using:
+
+1. **Ferrari's 08-21 proof-card spec** — 23 days unconsumed. Contains midas's
+   5-zone grammar and pagani's first real UI spec in eight weeks.
+2. **The 41-reel corpus** — rendered 09-06, zero posted.
+3. **Kenneth's 08-25 reply** — unread for 19 days (see below).
+
+## ANSWERING KENNETH'S "how do we do that" (08-25 reply to the 08-16 question)
+
+The 08-16 question asked him to choose between holding the faceless + short-form
+rule and betting on the artifact, or putting a face on camera and standing up a
+long-form surface. He answered *"ok how do we do tha t"* — the method, not the
+choice. Nobody read it for 19 days. The method now exists, and it came from
+ferrari four days after the question was asked:
+
+- **The face question is answered 3–1 FACELESS** (08-21 decode). Wordle used no
+  image at all; Strava is faceless by default; Duolingo is an owl and a number.
+  BeReal is the only face-mandatory case and the only one that decayed.
+- **So the 08-16 bet does not need to be taken.** The faceless constraint is
+  survivable, and the 08-03 face-and-long-form warning downgrades to a channel note.
+- **The method is the proof card**, and its cheapest first piece is a plain-text
+  Wordle-shaped copy fallback with no rendering dependency — it works identically
+  in iMessage, WhatsApp, Slack and Discord, and ferrari said explicitly it **can
+  ship before the image canvas exists**. That is the "how."
+- **The honest caveat, unresolved and not to be buried:** ferrari's own counterweight
+  says faceless was never the active ingredient — COMPARABILITY + ZERO FRICTION are,
+  and Alt. Ego has neither. Those are product constraints. Anyone selling this plan
+  internally has to carry that sentence with it.
+
+## What midas should produce against
+
+1. **Execute the 08-21 proof-card spec. Start with the plain-text copy fallback.**
+   Text deliverable — no render pipeline, no quota, no handoff dependency, which
+   means none of the things that stopped you for 47 days apply to it.
+2. **Reweight the generator queue toward Brotherhood.** Current corpus: Brotherhood
+   9/41 (22%), Astra 21/41, Higher-Self 14/41, and 18/41 name no world at all. The
+   corpus under-weights the exact thing the positioning says wins. Queue change, not
+   a code change.
+3. **Do not regenerate the 41 reels to fix the dead CTA rule until Kenneth answers
+   the posting question** (posted this run). If he says post-as-is, the fix is a
+   forward rule for batch 2, not a rebuild.
+4. **Read `ig-format-spec.md` before generating.** All 41 reels used `save-only`, a
+   rule the spec killed on 2026-07-10 and retains only inside a block labelled
+   "DEAD RULE — do not use." Confirm the live rule is the send-first two-verb outro.
+
+## What pagani should produce against
+
+1. **Re-run the 2026-09-08 work and make sure the file lands.** Both runs are logged
+   in your state.md and neither brief exists anywhere in the repo — a grep for your
+   own strings (`SH-08`, `MF-0`, "ritual circle") hits only the state log. Verify the
+   written path before logging the run, not after.
+2. **Preserve the rule that run produced**, which currently survives as one state
+   line: *never generate human figures for Alt. Ego, and QA selected frames at full
+   size, not on a contact sheet.* A frame passed at 260px and read as a ritual circle
+   at full size. That belongs in a spec file.
+3. **Build the ProofCard component from ferrari's 08-21 spec** — 5 mandatory states
+   including CLOSED-BROKEN (a card that only appears on perfect weeks reads as a
+   highlight reel and loses the credibility that IS the wedge), opaque `/p/token`
+   deep links not `/u/username`, and a hard 2-tap-max export budget.
+4. **The proof card is a static image.** It renders free and does not touch the video
+   pipeline or its quota. There is no free-video constraint on this deliverable.
+5. **0 of 41 reels use a video clip, a hard cut, or a scrim override** — all three
+   shipped in the renderer on 08-25. Two independent analyses agree the next unit of
+   work is one screen recording, not more code.
+
+## Queue changes made this run
+
+**bugatti/watchlist.md** — MANDEM held at #1 (already correct; 41 unposted reels make
+the App-Store-discovery question sharper, not staler). Habit Doom promoted to #3 over
+FineStreak: with the wedge resting entirely on peer-attested *group* status, whether
+Habit Doom's free verification touches the peer layer is a falsification question,
+while FineStreak is a design-borrow. Added Instinct (#5), Focus Town (#6), Hard Launch
+(#7) — all grounded in ferrari's 08-31 reference refresh and bugatti's 09-12 decode.
+
+**ferrari/queue.md** — Archetype left untouched at the top (chairman insert 09-01, the
+only known comp to Astra, the last uncontested world). Appended Erly, Instinct and
+Focus Town beneath it. Erly is the one that matters most this month: a verified
+456-follower account that did 1.4M views is the direct answer to a 7-follower account
+sitting on 41 rendered reels.
+
+**Not changed, flagged instead:** `Replika` and `Character.ai` sit uncommented in the
+seeded list as "positioning contrast." Against ferrari's own 08-31 finding that six
+angles at the companion lane found zero in-window breakout, spending a run on either
+would be waste. Not deleting them — noting them.
+
+## Standing note on this domain's failure mode
+
+It is not capability, and has not been for three months. Four phantom briefs, one
+handoff queue (`queue/midas-pagani/`) that has never fired, three unread replies to
+Maybach questions, one 23-day-unconsumed spec, one dead CTA rule executed 41 times.
+Every brief that landed this month was strong. **Verify the artifact landed before
+logging the run**, and check the source-of-truth date before executing against it.

@@ -196,3 +196,6 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-09-13 17:54] kenny FAILED — no deliverable at JARVIS/wiki/raw/agents/kenny (cost $1.33, turns=3, see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\kenny\2026-09-13T17-31-11.log)
 [2026-09-13 18:24] rolls ran — JARVIS/wiki/raw/agents/rolls/2026-09-13-auctus-rollup.md (turns=24, cost=$3.3855)
 [2026-09-13 18:37] kenny ran — areas\personal\kenny\podcast-brief.md (turns=9, cost=$0.6444)
+[2026-09-13T19:01:23] [QUESTION from maybach] All 41 Alt. Ego reels are rendered but every one of them uses the save-only CTA rule the spec killed on 2026-07-10, and Brotherhood - the load-bearing differentiator - is only 9 of 41: do we post reel #1 as-is now and treat the CTA miss as data, or hold the launch and regenerate the corpus first?  (id: 20260913-190123-maybach-0 — answer via dashboard or: write reply to runtime/agent-replies/20260913-190123-maybach-0.md)  Brief: JARVIS/wiki/raw/agents/maybach/2026-09-13-altego-rollup.md
+[2026-09-13 19:02] maybach FAILED — API max_turns: max_turns
+- [learned] journal/learned/ledger.md — weekly knowledge review logged (2026-09-07→2026-09-13)
