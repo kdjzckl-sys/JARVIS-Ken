@@ -3,16 +3,21 @@
 
 > Written 2026-09-08. Script: `areas/unity/journey-exit-survey.gs` (295 lines, syntax-verified).
 >
-> **STATUS 2026-09-09 — staged, one click from done.** The Apps Script project now exists in
-> **kenneth.lionel73@gmail.com**, named *The Journey - Exit Survey*, with all 13,185 characters
-> of the builder loaded and saved. `buildJourneyExitSurvey` has been triggered and the
-> **"Authorization required"** dialog is open and waiting.
+> **STATUS 2026-09-13 — LIVE. Nothing left to build.**
 >
-> **Project:** https://script.google.com/home/projects/1Mz-EpG2VBGWSBpZ2xbJEcIjkfLiMREa6YkaToK2BiPwpWT8opPhjklOG/edit
+> **Survey (share this / QR target):** https://forms.gle/mVt7omKbMY6zZqh26
+> **Public form:** https://docs.google.com/forms/d/e/1FAIpQLSf0aV7kdyzQUNzrEpmZnjP4LDLY1WLuMoczLJn_8TuQcZlzaA/viewform
+> **QR:** `areas/unity/the-journey-survey-qr.png` + `.svg` — decoded back and string-matched, not eyeballed.
+> **Owner:** kenneth.lionel73@gmail.com (correct — not astanwa@).
 >
-> **What's left is the OAuth consent, and it has to be Kenneth's click** — granting a script
-> access to Drive, Forms and Sheets is a permission decision, not an automation step. Jump to
-> **"Finish it"** below. Everything above that is already done.
+> The build run threw `shortenFormUrl` at line 288 and looked like a failure. It was not: 288 is
+> the second-to-last line, and the form, sheet, Dashboard and Follow-ups were all already
+> created. **Do not re-run the builder for this event** — `FormApp.create` is unconditional, so a
+> re-run duplicates rather than retries. The bug is fixed in the script for event #2.
+>
+> **Still open:** the form's edit URL and the responses spreadsheet URL are not written down
+> anywhere — recover both from Drive. And open the sheet to confirm it carries three tabs
+> (Responses / Dashboard / Follow-ups) before Monday.
 
 ---
 
@@ -47,42 +52,44 @@ login costs responses.
 
 ---
 
-## Finish it — four clicks
+## ~~Finish it — four clicks~~ — DONE 2026-09-13
 
-A Chrome window is already open on this machine, signed in as kenneth.lionel73@gmail.com, on the
-project above, with the dialog up. If it's been closed, reopen the project URL and press **Run**.
+**Do not follow this section again for this event.** The consent was granted and the builder ran.
+Kept only as the record of what was done and why.
 
-1. **Review permissions**
-2. Pick **kenneth.lionel73@gmail.com**
-3. **Advanced** → **Go to The Journey - Exit Survey (unsafe)**
-4. **Allow**
+`buildJourneyExitSurvey` is **not idempotent** — `FormApp.create` runs unconditionally on line 18.
+Pressing **Run** again produces a second form and a second response sheet, and the QR already
+printed points at the first one. For event #2 that is exactly what you want; today it is how you
+end up collecting Monday's responses into a sheet nobody is reading.
 
-That warning is not about this script specifically — it appears for every unpublished personal
-Apps Script, and it is asking whether you trust code you pasted yourself. The scopes it wants are
-Forms, Sheets and Drive, because the function creates a form, creates a spreadsheet, and links
-them.
-
-Then read the dialog it throws at the end. It prints four URLs — the live form, a short link, the
-edit URL, and the responses spreadsheet. **Paste all four into
-`areas/learning/club-events/state.md`.** They exist nowhere else once you close that box.
+What was done: Run → Review permissions → kenneth.lionel73@gmail.com → Advanced → Go to The
+Journey - Exit Survey (unsafe) → Allow. The "unverified app" warning appears for every
+unpublished personal Apps Script; the scopes are Forms, Sheets and Drive because the function
+creates a form, creates a spreadsheet, and links them.
 
 **Why the account matters:** whichever account is signed in becomes the permanent owner of the
-form and the response sheet. This one is running under `kenneth.lionel73@`, not `astanwa@` — the
-identity several JARVIS connectors still authenticate as, and the reason this had to be driven
-through a logged-in browser profile rather than the Google connector.
+form and the response sheet. This ran under `kenneth.lionel73@`, not `astanwa@` — the identity
+several JARVIS connectors still authenticate as, and the reason this had to be driven through a
+logged-in browser profile rather than the Google connector.
+
+**Correction to the original instruction:** it said to read four URLs out of a dialog at the end.
+Run from the editor there is no dialog — line 293 wraps the alert in a try/catch precisely
+because the editor has no UI, and the URLs go to `Logger.log`. Read the **Execution log** panel.
+In this run neither fired, because the throw landed one line above the log call.
 
 ---
 
 ## Then, before Monday
 
-**Make the QR.** The script's short link goes straight into the QR generator that already exists:
+**~~Make the QR.~~ DONE 2026-09-13.** `the-journey-survey-qr.png` (688×688, version 5, error
+correction H) and `.svg` sit next to this file, encoding https://forms.gle/mVt7omKbMY6zZqh26.
+Verified by decoding the raster back with OpenCV and string-matching the result — a QR that
+renders is not a QR that scans. Regenerate only if the form URL changes:
 
 ```
 cd areas/unity
 uv run --with segno python make-qr.py <short-url>
 ```
-
-Produces `the-journey-survey-qr.png` and `.svg` next to the script.
 
 **Print it.** `journey-exit-survey-print.html` in `areas/learning/club-events/` is the paper
 fallback. Bring both. The survey is administered **in the room**, per

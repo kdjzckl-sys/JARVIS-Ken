@@ -564,3 +564,44 @@ Re-exported through `render-flyer.sh`: `journey-flyer.png` 1588×2246,
 
 **Still not done, same as 09-09.** `journey-square.html` carries no guest line at all and still
 pulls fonts over the network — the square and the A4 now disagree by two names instead of one.
+
+## 2026-09-13 — Exit survey is LIVE. The build had succeeded four days before anyone knew.
+
+**The form exists and is public.** Short link `https://forms.gle/mVt7omKbMY6zZqh26` resolves
+200 to `https://docs.google.com/forms/d/e/1FAIpQLSf0aV7kdyzQUNzrEpmZnjP4LDLY1WLuMoczLJn_8TuQcZlzaA/viewform`.
+Owner account is `kenneth.lionel73@gmail.com`, as required — not `astanwa@`.
+
+**QR cut and verified.** `areas/unity/the-journey-survey-qr.png` (688×688, version 5, error
+correction H) and `.svg`. Verified by *decoding the raster back* with OpenCV and matching the
+string, not by looking at the file size — a QR that renders is not a QR that scans.
+
+**The failure mode worth keeping.** Kenneth granted the OAuth consent and the run threw:
+
+```
+Exception: The parameters () don't match the method signature for FormApp.Form.shortenFormUrl.
+buildJourneyExitSurvey @ Code.gs:288
+```
+
+`shortenFormUrl` requires the long URL as an argument; the script called it bare. But line 288 is
+the **second-to-last** line — `FormApp.create` is line 18, `SpreadsheetApp.create` is 128, and
+every dashboard and follow-up formula lands by 283. The form, the sheet, the Dashboard tab and
+the Follow-ups tab had all been built successfully. `Logger.log(out)` sits on 292, one line past
+the throw, which is the only reason it read as a total failure: **the build worked and the
+receipt printer broke.**
+
+Two lessons, both cheap and both generalizable:
+
+1. **An exception's line number tells you what failed, not what didn't happen.** The instinct on
+   a red error is to hit Run again. Here a re-run would not have retried — `FormApp.create` is
+   unconditional, so it would have produced a *second* form and a *second* response sheet, and
+   left two half-known copies the day before the event. Before re-running any create-then-decorate
+   script, ask what already got created.
+2. **Never let a cosmetic step run unguarded after the expensive work.** Fixed in
+   `areas/unity/journey-exit-survey.gs`: the call now passes `form.getPublishedUrl()` and is
+   wrapped in `safeShortUrl()`, so a shortener failure degrades to a note in the output instead
+   of killing a completed build. Syntax verified.
+
+**Still missing, and only recoverable from Drive:** the form's **edit URL** and the **responses
+spreadsheet URL**. The short link and public URL above are confirmed; those two are not yet
+written down anywhere. Also unverified: that the response sheet actually carries its three tabs
+(Responses / Dashboard / Follow-ups). Open the sheet and look before Monday.
