@@ -195,3 +195,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-09-13 16:43] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-09-13-markets-close.md (turns=5, cost=$1.7851)
 [2026-09-13 17:54] kenny FAILED — no deliverable at JARVIS/wiki/raw/agents/kenny (cost $1.33, turns=3, see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\kenny\2026-09-13T17-31-11.log)
 [2026-09-13 18:24] rolls ran — JARVIS/wiki/raw/agents/rolls/2026-09-13-auctus-rollup.md (turns=24, cost=$3.3855)
+[2026-09-13 18:37] kenny ran — areas\personal\kenny\podcast-brief.md (turns=9, cost=$0.6444)
