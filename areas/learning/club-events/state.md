@@ -642,3 +642,37 @@ header slot) from the logo files. Nothing is hand-placed.
 **Not done, and not doable from here:** the Google Form's own theme colour and header image.
 `FormApp` exposes **no theme API** — not in Apps Script, not in the Forms REST API. It is a
 UI-only setting, so the header PNG has to be uploaded by hand. Steps in the runbook.
+
+## 2026-09-13 (late) — Two speaker credits corrected on the NY deck + agenda one-pager
+
+Kenneth: drop "Asset Management" from Nicole Miles's line (the firm is **Lazard**), and give
+Alyssa Hardy her title — **Digital Director**, Teen Vogue.
+
+Both assets rebuilt **from source**, not patched in the binary. The builders live in the
+2026-09-13 scratchpad `b51aa952-.../scratchpad/`: `build_pptx.py` (re-skins
+`Unity Sohohouse London.pptx` → `Unity Sohohouse NY.pptx`) and `build_onepager.py` +
+`render_onepager.sh` (Montserrat-embedded HTML → Chrome `--headless=new --print-to-pdf` →
+`NY_ Unity Schedule.pdf`).
+
+One trap in the rebuild: the shipped PDF was **not** what the builder last emitted. A later
+session had stripped the two giant `AGENDA` ghost watermarks by editing the PDF content stream
+directly, so re-running the builder unmodified would have silently put them back. Folded the
+removal into `build_onepager.py` (the two `.ghost` divs are gone from the source) and verified by
+diffing `pdftotext -layout` old vs new — the only deltas are the two credits. **When a binary has
+been hand-patched downstream of its generator, the generator is stale; reconcile before you
+re-run it.**
+
+Alyssa's line now wraps to three lines instead of two; the page still holds one Letter page with
+the footer clear. Checked by rasterising the PDF (pymupdf, 150dpi), not the `onepager.png` proof
+— that proof is a **viewport** screenshot at `--window-size=612,792` **px** against a 612×792
+**pt** page, so it crops ~25% off the right and bottom and always has. Don't read layout from it.
+
+Deck text verified by unzipping the `.pptx` and reading `<a:t>` runs on slides 3 and 4. No
+LibreOffice on this box, so no render — the change is ~12 characters on a centred 10pt line in a
+7.76in card, nowhere near wrapping.
+
+Previous copies kept as `* (backup pre-title-edit).*` in `Downloads/`.
+
+**Now inconsistent:** `journey-flyer.html` (→ `The-Journey-Flyer-Navy.pdf`, `journey-flyer.png`)
+still reads "Lazard Asset Management" and gives Alyssa no title. Kenneth scoped this change to the
+deck and the schedule; the flyer is a third asset for the same room and now disagrees with both.
