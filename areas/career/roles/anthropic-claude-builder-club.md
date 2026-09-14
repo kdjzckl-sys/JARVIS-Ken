@@ -2,13 +2,13 @@
 employer: Anthropic PBC
 role: Claude Campus Ambassador — undergraduate track (lead a Claude Builder Club)
 lane: founder-edge
-status: open
+status: closed
 term: "\"This is a full school year program that runs from September 2026 to June 2027.\""
 class_years: "\"Students anywhere in the world can apply to any of our programs.\" · \"You'll need to be 18+ and have work authorization in your country of study to participate in the program.\" — NO class year and NO graduation window anywhere on the page. The application's own dropdown offers expected graduation years 2027-2032."
 eligible: yes
 location: Remote / his own campus — no travel obligation stated on the undergraduate track
 opens: 2026-09-01
-closes: 2026-09-12
+closes: 2026-09-14
 date_confidence: stated
 score: 85
 score_note: "Class-agnostic (35/35 — no graduation gate exists to fail), top-decile edge fit (22/25 — he founded an AI implementation consultancy and ships production multi-agent systems; this programme selects for exactly that), paid USD3,600, runs on his own campus at 5-10 hrs/week so logistics are perfect (10/10). CAPPED HARD ON CAREER VECTOR (10/20): an ambassador programme is not a markets credential and does not move the S&T compass — it is an AI-lane and founder-lane asset. Timing 8/10 — six days, but the form is one sitting."
@@ -24,7 +24,7 @@ ats: "pass (2026-09-06) — hard checks green on AI FOUNDER; text layer 4,773 ch
 reviewed: "2026-09-06"
 sourced: 2026-09-06
 applied: ""
-revisit: ""
+revisit: 2027-08-15
 ---
 
 # Anthropic PBC — Claude Campus Ambassador, undergraduate track (Claude Builder Club)
@@ -403,3 +403,30 @@ the form shows it to you anyway, do not improvise at 1am. Paste this (100 words)
   Sat 12 Sep = 2:00 AM ET Sun 13 Sep.** Anthropic's marketing page says **11:59pm PT**. The form
   stops accepting at **11:00pm PT**. **The board has been carrying "2:00am ET" and that is wrong by
   an hour.** Corrected everywhere. **Treat 2:00 AM ET Sunday as the hard wall and do not test it.**
+- 2026-09-14 - **THE FORM'S OWN CUTOFF MOVED +33 HOURS SINCE THE 09-12 PASS, AND IT HAS NOW PASSED.**
+  Re-fetched today with a cache-busting query string, twice (HTTP 200, 550,108 bytes both times;
+  response headers `cache-control: private no-cache no-store max-age=0 must-revalidate`). Renderer
+  state, verbatim:
+  `accessScheduling: {"closeScreenData":{},"formCloseTimestampLimit":1789398000,"isFormClosed":false}`
+  **`1789398000` = 2026-09-14 15:00:00 UTC = 11:00 AM ET today = 8:00 AM PT today.** The 09-12 pass
+  recorded `1789279200` (2026-09-13 02:00 ET). **Anthropic extended the wall by exactly 33 hours and
+  then it expired.** Fetched at 12:21 PM ET, 81 minutes after the new wall.
+- 2026-09-14 - **THE BOARD CANNOT RESOLVE WHETHER IT IS STILL SUBMITTABLE, AND SAYS SO RATHER THAN
+  PICKING.** `formCloseTimestampLimit` has passed; `isFormClosed` still reads **false**. Those two
+  fields now contradict each other and there is no third first-party signal - the public Typeform
+  API (`api.typeform.com/forms/ghysMPIY`, HTTP 200) exposes `settings` but **not** `access_scheduling`,
+  so the renderer block is the only source and it is internally inconsistent. Rendering the form in a
+  browser to find out is forbidden (no headless browser against an application surface).
+  **Operationally: the window is treated as expired and the item is off the live queue. If Kenneth
+  wants to open the link and see, that costs him nothing and the packet below is still complete.**
+- 2026-09-14 - **STATUS -> `closed`. A FINISHED, ATS-GATED, COLD-REVIEWED PACKET EXISTED FOR EIGHT
+  DAYS AND THE WINDOW EXPIRED.** Sourced 09-06, packet drafted 09-06, reviewed 09-06. It was the
+  single highest edge-fit item this board has carried in the founder-edge lane.
+  **Whether Kenneth submitted it is not observable from here.** The board sees role files, not
+  Anthropic's response table, and `applied:` is empty because nothing ever wrote to it - which is a
+  record of hunter's ignorance, not of his inaction. **He is asked directly in today's brief.**
+  If he did submit, set `applied: 2026-09-1X` and `status: applied`; if he did not, this file is the
+  board's first measured miss and it should be read as one.
+- 2026-09-14 - **`revisit: 2027-08-15`.** The programme is described on its own page as *"a full
+  school year program that runs from September 2026 to June 2027"*, and applications opened
+  2026-09-01 for it. The 2027-28 cycle should open on the same clock.

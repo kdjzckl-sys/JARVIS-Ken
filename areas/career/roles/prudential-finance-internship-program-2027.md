@@ -10,20 +10,20 @@ location: Newark, NJ
 opens: 2026-09-01
 closes: 2026-09-28
 date_confidence: stated
-score: 78
-score_note: "Eligibility 35/35 — the window runs to MAY 2029 and therefore contains him, which is unusual for a Summer 2027 seat at a large financial institution; preferred GPA 3.2 against his 3.9. Timing 10/10, logistics 10/10 (Newark, ~20 min). Edge fit 12/25 — a corporate finance internship screens on analytical coursework and fit, not on a founder profile. Career vector 11/20 IS THE CAP AND IT IS THE HONEST ONE: this is Corporate Finance feeding the Finance Leadership Development Program, not markets. It is the most gettable PAID Summer 2027 seat on the board and it is not what the compass points at."
+score: 75
+score_note: "Eligibility 32/35 - the STATED hard gate (\"graduating between December 2027 and May 2029\") contains him, and by the June 2027 program start he will be a rising junior, which answers the posting's \"rising junior or senior\" preamble on its own terms; docked 3 because that preamble is what a human screener reads first. Timing 10/10 (rolling, 14 days), logistics 10/10 (Newark, ~20 min). Edge fit 12/25 - a corporate finance internship screens on analytical coursework and fit, not on a founder profile. Career vector 11/20 IS THE CAP AND IT IS THE HONEST ONE: this is Corporate Finance feeding the FLDP, not markets. It is the most gettable PAID Summer 2027 seat on the board and it is not what the compass points at. Was 78; re-scored 2026-09-14 when full-text extraction surfaced the \"rising junior or senior\" line the 09-08 extraction had missed."
 apply_url: https://pru.wd5.myworkdayjobs.com/Careers/job/Newark-NJ-USA/Prudential--2027-Corporate--Finance-Internship-Program--FIP-_R-124881
 source_urls:
   - https://pru.wd5.myworkdayjobs.com/wday/cxs/pru/Careers/job/Newark-NJ-USA/Prudential--2027-Corporate--Finance-Internship-Program--FIP-_R-124881
 lead_urls: []
 crm_link: ""
-packet: none
+packet: drafted
 cv_variant: "FINANCE"
-ats: "pass (2026-09-08, standing) — same FINANCE PDF, same five hard checks green, exit 0."
-reviewed: ""
+ats: "pass (2026-09-14) - FINANCE.pdf, all five hard checks green (text layer 4,815 chars, name/email/phone/LinkedIn parse), soft checks ok, section order intact. Keyword coverage 20.0% of the top 30 posting terms - REPORTED, NOT ACTED ON: the misses are corporate finance, FIP, FLDP, accounting, Prudential. He has not worked in corporate finance and the words do not go on the page."
+reviewed: "2026-09-14"
 sourced: 2026-09-08
 applied: ""
-revisit: 2026-09-20
+revisit: ""
 ---
 
 # Prudential Financial — 2027 Corporate, Finance Internship Program (FIP)
