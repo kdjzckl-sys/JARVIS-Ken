@@ -1,25 +1,164 @@
 ---
 area: network
 owner: extro
-last_pass: 2026-09-12
-next_pass: 2026-09-13
+last_pass: 2026-09-14
+next_pass: 2026-09-15
 crm_status: live
-contacts_total: 211  # RE-COUNTED FROM DISK AT WRITE TIME per les-00012, not carried as "204 + delta". 212 .md files; 211 carry a `network:` field (README.md is the one non-match). +7 this pass: edward-aw, cesar-orosco, vineer-bhansali, pavel-vaynshtok, jenna-sledjeski, chris-reinberg, patrick-migliaccio.
-sends_ever: 0        # Re-derived from disk, not carried: 0 of 211 files carry a non-empty `first_touch:`. Only Kenneth's hand changes this. 48 passes, 0 sends.
-overdue: 34          # RE-DERIVED by parsing `next_touch` across all 211 files (comment-stripped). UNCHANGED from 09-11: every one of this pass's 7 new dates is in the future, so nothing new entered the overdue set and nothing left it.
-sendable_now: 33     # overdue AND `blocked_by` empty AND the file carries a real `## Draft` (a "None. Deliberately." draft section does not count). Unchanged. The 34th overdue file is hannah-figueroa (blocked: insufficient-public-record).
-dated_touches: 141   # files carrying a parseable `next_touch` date. 141 of 211, up 134 -> 141 because ALL SEVEN new files carry a date - the 4 blocked ones carry a review date, not a send date.
-undated: 70          # THE REAL FROZEN POPULATION, and it did NOT grow this pass. 70 contacts carry no parseable `next_touch` and are invisible to every queue the board draws. **All 70 are `blocked_by` something.** Now 33% of the CRM rather than 34% - the ratio improved only because the denominator grew.
-blocked: 85          # `blocked_by` non-empty, comment-stripped. 81 at pass start, +4 new (cesar-orosco `retrieved-channel`, vineer-bhansali `retrieved-channel`, pavel-vaynshtok `single-source-title`, patrick-migliaccio `trade-quality`) - ALL FOUR carry a falsifiable condition AND a dated review, per the 09-11 standing rule. None cleared.
-lane_distribution: "s-and-t 117 | auctus 43 | alt-ego 19 | college 18 | faculty 14"  # recounted from disk at write time
-reachable: 71        # s-and-t ONLY, 71 of 117. `channel_verified: verified`. Full split re-derived this pass: verified 71 | routed 21 | none 24 | pattern 1. `none` grew 21 -> 24 (aw, orosco, bhansali all entered with no published channel); `routed` grew 20 -> 21 (vaynshtok - firm switchboard only).
-reachable_email: 25  # files with a non-empty `email:` field, CRM-wide (was 24; +chris-reinberg, who publishes chris@mindsera.com on his own site). Routed general inboxes live in `inbox:` and are deliberately excluded.
-channel_pass: 2026-09-10  # s-and-t only. auctus / alt-ego / college / faculty / work / personal still have no channel fields, EXCEPT the handful of files later passes wrote them onto (incl. all 7 from this pass).
-entry_known: 0       # STILL ZERO after 48 passes (les-00002, first raised 2026-08-24). All 211 files are `entry: sourced`. Kenneth's professors, classmates, WOW colleagues and teammates remain entirely absent from a CRM that claims seven lanes and populates five.
-work_personal_lanes: absent  # `work` and `personal` have never held a single file. Not a backlog item - a scope the CRM has never once exercised.
-drafts_this_pass: 3  # edward-aw (LinkedIn, 273ch, 11-05) | jenna-sledjeski (LinkedIn, 275ch, 09-30) | chris-reinberg (email, 138w, 10-27). All three are NET-NEW first touches to people sourced this same pass - none is a re-date of an existing queued draft.
+contacts_total: 221  # RE-COUNTED FROM DISK AT WRITE TIME per les-00012. 222 .md files; 221 carry a `network:` field (README.md is the one non-match). +10 since the 09-12 header was written: 4 faculty from today's EARLIER passes (incl. adam-warner, viswa-viswanathan) that never updated this header, and +6 from this pass: christine-cappabianca, elena-khoziaeva, blake-gwinn, sameer-samana, christiana-foglio, jerry-lu. **`last_pass` still read 2026-09-12 when this pass opened, on a day that had already produced two logged contact files - les-00012's unlogged-run defect, recurring.**
+sends_ever: 0        # Re-derived from disk: 0 of 221 files carry a non-empty `first_touch:`. 49 passes, 0 sends. Only Kenneth's hand changes this.
+overdue: 37          # RE-DERIVED by parsing `next_touch` across all 221 files (comment-stripped). 34 -> 37: **+5 because the five 2026-09-14 dates came due today** (alison-kruse, aubrey-amatelli, katherine-lombardi, kimberly-unger, reid-noch), **-2 because this pass re-dated the two most decayed files off the overdue list** (chris-droussiotis 09-01 -> 09-23, peter-wakiyama 08-18 -> 09-24). None of this pass's six new files is overdue.
+sendable_now: 36     # overdue AND `blocked_by` empty AND the file carries a real `## Draft`. Re-derived: exactly one of the 37 overdue files is blocked (hannah-figueroa, insufficient-public-record) and **zero are draftless**, so sendable = 37 - 1.
+dated_touches: 151   # files carrying a parseable `next_touch` date. 141 -> 151: all ten new files carry a date (the three blocked ones carry a REVIEW date, not a send date).
+undated: 70          # THE REAL FROZEN POPULATION - **unmoved for a third consecutive pass.** 70 contacts carry no parseable `next_touch` and are invisible to every queue the board draws. All 70 are `blocked_by` something. Now 32% of the CRM; the ratio fell only because the denominator grew.
+blocked: 88          # `blocked_by` non-empty, comment-stripped. 85 + 3 new, ALL THREE carrying a falsifiable condition AND a dated review per the 09-11 standing rule: blake-gwinn `retrieved-channel` (review 12-03), sameer-samana `retrieved-channel` (review 12-10), jerry-lu `trade-quality` (review 12-17). None cleared this pass.
+lane_distribution: "s-and-t 121 | auctus 44 | alt-ego 20 | college 18 | faculty 18"  # recounted from disk at write time. s-and-t +4 this pass - the first recruiting-weighted pass since 09-12 after four consecutive faculty-weighted ones.
+reachable: 73        # s-and-t ONLY, 73 of 121. `channel_verified: verified`. Full s-and-t split re-derived: verified 73 | routed 21 | none 26 | pattern 1. `verified` grew 71 -> 73 (cappabianca, khoziaeva - both LinkedIn profile URLs RETRIEVED, not inferred); `none` grew 24 -> 26 (gwinn, samana - both blocked on exactly that).
+reachable_email: 25  # files with a non-empty `email:` field, CRM-wide. UNCHANGED - **none of this pass's six files carries an email, deliberately.** Voya, RBC, WFII, Bridgeway and Maveron all publish bios without addresses; not one was constructed.
+channel_pass: 2026-09-14  # s-and-t + the six new files. auctus / alt-ego / college / work / personal still have no channel fields except where later passes wrote them on.
+entry_known: 0       # STILL ZERO after 49 passes (les-00002, first raised 2026-08-24). All 221 files are `entry: sourced`. Not this pass's to close - inventing a classmate to make the number move would be the worse failure.
+work_personal_lanes: absent  # `work` and `personal` have never held a single file.
+drafts_this_pass: 3  # christine-cappabianca (LinkedIn, 282ch, 2027-01-06) | elena-khoziaeva (LinkedIn, 265ch, 2027-01-20) | christiana-foglio (LinkedIn, 279ch, 2027-01-04). All three NET-NEW first touches to people sourced this same pass. PLUS 2 cadence corrections on existing overdue files (chris-droussiotis retire-and-replace, peter-wakiyama re-date) - counted separately, not as drafts.
 
 # Network
+
+## READ FIRST (48) - The `s-and-t` calendar is FULL through 2026-12-16, and that is now the binding constraint on the recruiting lane. 2026-09-14.
+
+**What this pass did:** sourced **6 net-new** contacts and wrote **3 drafts**, all three
+to people sourced this same pass, plus **2 cadence corrections** on the two most decayed
+overdue files. Lane split of the new six: `s-and-t` **4** | `auctus` 1 | `alt-ego` 1 —
+the first recruiting-weighted pass since 09-12 after four consecutive faculty-weighted
+ones. Three entered sendable-with-a-date; **three entered blocked, each with a falsifiable
+condition and a dated review.**
+
+### The finding: strict 14-day spacing and the `s-and-t` lane's actual calendar are incompatible, and the calendar loses
+
+The instruction for this pass was to stage every date **14 days clear of its lane
+neighbours, the way the `faculty` lane does**. Run against `s-and-t` from disk, that rule
+does not fit the lane it was applied to:
+
+- The `s-and-t` calendar is **continuously occupied from 2026-11-03 to 2026-12-16** at a
+  spacing of **1 to 5 days** (11-03, 11-05 ×2, 11-06, 11-09, 11-10, 11-11, 11-12, 11-16,
+  11-17, 11-18, 11-19, 11-24, 11-25, 11-30, 12-02, 12-09, 12-15, 12-16). **There is no
+  interior gap anywhere in Oct–Dec wide enough to sit 14 days clear on both sides.**
+- So the rule can only be honoured **at the tail**. The first qualifying date is
+  2026-12-30, rejected on send quality (dead holiday week). **The first usable one is
+  2027-01-06.**
+- Which means: **every net-new `s-and-t` first touch from here lands in 2027**, and the
+  lane can absorb roughly **two new drafts a month** under this rule — below the rate at
+  which it is being sourced. Either the sourcing rate comes down or the spacing rule is
+  wrong for a 121-contact lane. **`faculty` is 18 people at one institution who talk to
+  each other; `s-and-t` is 121 strangers at ~90 different firms. The campaign-signature
+  risk those two carry is not the same risk, and one number cannot govern both.**
+
+This is stated rather than silently resolved, because the honest version of "why is this
+first touch four months out" is a rule conflict, not a scheduling accident. **Kenneth's
+call.** Until he makes it, the tail placement holds — the three dates staged this pass
+(2027-01-04, 2027-01-06, 2027-01-20) are the first three 2027 dates in the entire CRM.
+
+### Five surfaces opened that this CRM had never mined, and what each cost
+
+| Surface | Result |
+|---|---|
+| **`voya.com/news`** — Voya Investment Management's own newsroom | **1 entry, drafted.** `christine-cappabianca`, head of Systematic Equities, seat verbatim off a dated 2026-06-03 employer release. Best yield of the pass. |
+| **`rbccm.com/en/insights/*`** — RBC Capital Markets strategy pages | **1 entry, blocked.** `blake-gwinn` passes all five gate fields on **two** employer pages, and has **no retrievable channel** — RBC prints titles but does not link individual bios. |
+| **`wellsfargoadvisors.com/research-analysis/our-strategists.htm`** — WFII | **1 entry, blocked.** 12 named strategists, **all with linked bios** (passes `les-00001`), and **not one publishes a contact route.** `sameer-samana` blocked on channel. |
+| **`njaa.com/board-of-directors`** — New Jersey Apartment Association | **1 entry, drafted** — but not the person the roster pointed at. See below. |
+| **`maveron.com/team`** — consumer-only VC | **1 entry, blocked on trade-quality.** `jerry-lu`, Partner, NY. |
+| **`Excess Returns` podcast guest roster** | **1 entry, drafted.** Used only to FIND `elena-khoziaeva`; every claim in her file comes from Bridgeway's own site and the podcast is not mentioned in the note. |
+
+### The reusable one: a roster's value can be the company it names, not the person
+
+The NJAA board page was opened to source a named multifamily executive. **All three
+names worked from it were rejected at the gate** — Jay Lombardo (his own firm's About
+page names him but prints **no title**), Michael Barry (Michael *vs* David Barry both
+printed as "President, Ironstate Development" on different surfaces — title in dispute,
+same shape as Greg van Inwegen on 09-12), and Theresa Reed (trade PR calls her a VP;
+**she is not on her own employer's team page**).
+
+**Chasing Reed's title is what produced the entry.** Her employer's team page didn't have
+her — it had **Christiana Foglio, "Founder & CEO," Community Investment Strategies**,
+corroborated independently by a **State of New Jersey** published bio. A roster whose
+every named person fails the gate can still be worth the retrieval if it hands you a
+company you had never heard of. **Recorded so the next pass doesn't abandon a roster at
+the first three rejections.**
+
+**And it moved the `auctus` lane off its own rut.** The Auctus pipeline is ~61%
+real-estate *brokerage*; CIS is an integrated **owner-operator** — develops, builds, then
+manages 4,000+ homes with an affordable-housing compliance load a brokerage never carries.
+That is a different workflow map, not a 62nd brokerage.
+
+### Three blocks, and why none of them is a gate failure
+
+`blake-gwinn`, `sameer-samana` and `jerry-lu` **all pass all five gate fields.** They are
+blocked *downstream* of the gate — two on `retrieved-channel`, one on `trade-quality` —
+and the distinction matters because a gate failure means the person may not exist as
+described, while these three are fully verified people who simply cannot be reached yet,
+or should not be reached yet. Each carries a falsifiable condition and a dated review
+(12-03, 12-10, 12-17). **No email was constructed for any of them**, which is the whole
+reason they are blocked rather than drafted.
+
+`jerry-lu` is the one worth arguing with: he is a consumer-only VC partner in New York
+and an obvious future Alt. Ego node. **He is blocked because Alt. Ego has no live external
+user**, so a first touch today can only be a pitch or a request for his time. The rule
+says push back on a bad trade before drafting rather than ship a note that would be
+cringed at. Applied.
+
+### Two overdue files corrected, and one of them had been solvable for six weeks
+
+- **`chris-droussiotis`** — hook expired **2026-09-08** (Seton Hall add/drop window,
+  verified first-party) and the file's **own pre-written rule** said that after that date
+  the email is not re-dated a third time, it is replaced by an in-person introduction.
+  **Applied, not re-litigated.** Draft retired; `next_touch` 09-01 → 09-23 as an
+  **in-person office-hours visit**, no message, no character count. He teaches on
+  Kenneth's campus — **the lowest-friction door in the CRM, and the lane spent six weeks
+  trying to write to him instead of walking up to him.**
+- **`peter-wakiyama`** — the most overdue `auctus` file on the board at **37 days**. The
+  live REWRITE draft is still clean (its hook is a firm-published *stated view*, not a
+  dated event, so it has not decayed) and `Prerequisites to send` genuinely reads NONE.
+  **Only the date was wrong.** 08-18 → 09-24, the one clear weekday in a block carrying
+  09-21 / 09-22 ×2 / 09-23 / 09-30.
+
+**Neither correction is counted as a draft.** Re-dating an existing message is not writing
+one, and padding the draft count with them would be the exact dishonesty the floor exists
+to prevent.
+
+### Rejections, recorded so nobody re-spends on them
+
+- **Vladimir Zdorovtsov (Acadian Asset Management)** — Director, Global Equity Research.
+  **Newest first-party title evidence is 2021**; Acadian's appointment release is 2020 and
+  the firm publishes **no team page at all** (`/about/leadership` and
+  `/about-us/our-people` both 404). A five-year-old title is the `petter-kolm` failure
+  mode. **Out on stale seat.**
+- **Jay Lombardo / Michael Barry / Theresa Reed** — see above, all on missing or disputed
+  seat.
+- **Dead surfaces:** `newjersey.cfma.org` returns **403**; `acg.org/newjersey/about`
+  **lists no names at all**. Added to the 09-12 ledger alongside `cfany.org` and
+  `ieor.columbia.edu` (Cloudflare interstitial) and `firsteagle.com` /
+  `windhamcapital.com` (403 / no names).
+
+### The stale-headline trap, seen from the other side
+
+`christine-cappabianca`'s public LinkedIn headline still reads **"VP and Portfolio
+Manager"** — her **pre-Voya** seat. Her file records this explicitly, because the obvious
+mistake is to treat a second surface printing an older title as *corroboration* rather
+than as a **contradiction that the employer release wins**. `elena-khoziaeva`'s headline,
+by contrast, matches her employer bio exactly. **Both were checked; only one was safe.**
+
+### Standing, unchanged, and it is still the only number that matters
+
+`sends_ever: 0`. `first_touch:` empty on **221 of 221**. Three more good drafts joined a
+queue that is now **36 sendable and overdue**, on top of which sit three staged 2027
+dates. **Nothing in this lane is a relationship until Kenneth's hand sends something.**
+`entry: known` is still **0** after 49 passes and `work`/`personal` have still never held
+a file. **This pass did not invent one to move the number, and no pass should.**
+
+**Header-drift note:** `last_pass` read `2026-09-12` when this pass opened, on a day that
+had already produced two logged contact files (`adam-warner`, `viswa-viswanathan`) and
+four new `faculty` entries. `les-00012` again: a run that writes records without updating
+the counter makes every downstream "N + delta" wrong. Every number in this header was
+re-counted from disk at write time.
+
+Brief: `JARVIS/wiki/raw/agents/extro/2026-09-14-s-and-t-calendar-full-through-december.md`
 
 ## READ FIRST (47) - Three rosters, one rule each. The SQA board is now CLOSED for sourcing at eight. 2026-09-12.
 

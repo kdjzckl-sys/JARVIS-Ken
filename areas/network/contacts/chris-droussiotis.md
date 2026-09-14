@@ -61,6 +61,27 @@ becomes a semester-long weekly/biweekly contact, not a 4-week cold cadence.
 
 ## Touchpoints
 
+- 2026-09-14 — ⛔ **EMAIL DRAFT RETIRED. Hook is dead and this file pre-committed
+  to what happens next.** The draft's hook was Seton Hall's add/drop and
+  late-registration window, verified first-party as **2026-08-31 → 2026-09-08**.
+  Today is **09-14**: the window closed six days ago, and the file's own
+  standing rule reads *"After 09-08 this draft is not re-dated a third time; it
+  is replaced by an in-person introduction."* Applied rather than re-litigated.
+  **The email draft below is retired — do not send it.** It is left in place as
+  the record of what was written, not as a live artifact.
+  **Replacement action: in-person introduction after class or at office hours,
+  no message.** `next_touch` moved 2026-09-01 → **2026-09-23 (Wednesday)**,
+  which is an in-person visit date, **not a send date** — no channel, no
+  character count, no follow-up trigger, because there is no message.
+  Collision check run anyway (`les-00011`): `faculty` lane carries 09-18
+  (Zanzalari, email) and 09-28 (Schild) — 09-23 sits 5 days clear of both and
+  shares no channel with either.
+  **Why this matters beyond one file:** he is the only `faculty` contact whose
+  correct channel was never email in the first place — he teaches on Kenneth's
+  own campus, which is the lowest-friction door in the entire CRM, and the lane
+  spent six weeks trying to write to him instead of walking up to him. No
+  contact made.
+
 - 2026-08-22 — **Seat re-verified first-party for the second time in four days: `shu.edu/finance/faculty.html` still renders "Instructor of Finance." UNCHANGED.** Re-checked because the same retrieval found the department *chair* had changed since 2026-08-19 — his title had not. Draft unaltered and still clean. Send date rolled 08-19 → 08-22; **17 of the 41 usable days remain before the hard 2026-09-08 add/drop cap.** Still unsent. No contact.
 
 - 2026-07-28 — Sourced by extro from SHU Finance faculty page + Columbia SPS bio. No contact yet.

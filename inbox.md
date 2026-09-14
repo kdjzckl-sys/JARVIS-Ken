@@ -253,3 +253,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - [2026-09-14 12:32] to another public school on a bit their gifted program, on a prep prep prep.
 [2026-09-14 12:37] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-09-14-markets-midday.md (turns=5, cost=$1.4015)
 [2026-09-14 12:49] ferrari ran — JARVIS/wiki/raw/agents/ferrari/2026-09-14-archetype-identity-blueprint-decode.md (turns=4, cost=$15.6746)
+[2026-09-14 12:53] hunter ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\hunter\2026-09-14T12-15-54.log) (turns=12, cost=$14.5995)

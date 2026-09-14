@@ -9,9 +9,9 @@ how_met: cold
 status: cold
 sourced: 2026-08-07
 first_touch: ""
-planned_first_touch: 2026-08-18
+planned_first_touch: 2026-09-24  # was 2026-08-18, 37 days overdue. Re-dated 2026-09-14. The LIVE draft is the bottom REWRITE section (2026-08-26, repaired 08-27/08-28) — NOT Draft 1 / Variant A, whose NJBIZ-panel hook died 2026-08-19, and NOT the mid-file "Variant B", struck 2026-09-01.
 last_touch: ""
-next_touch: 2026-08-18
+next_touch: 2026-09-24  # Send the bottom REWRITE only.
 priority: high
 pirate_overlap: false
 source_urls:
@@ -227,6 +227,22 @@ call where Kenneth explains exactly what Auctus implements and for what type of
 client — not a pitch deck, a one-paragraph description.
 
 ## Touchpoints
+- 2026-09-14 — **RE-DATED, not rewritten. 37 days overdue and the live draft is
+  still clean.** This was the single most overdue `auctus` file on the board
+  (`next_touch: 2026-08-18`, with the send before that staged 08-12 and never
+  gone). Checked before touching anything: the **bottom REWRITE** section is the
+  sole live draft, its hook is the firm-published **NJBIZ 2026-07-30 quote on
+  responsible AI adoption** — a *stated view*, not a dated event, so it has not
+  decayed in the intervening month — and its `Prerequisites to send: NONE` is
+  real (address `peter.wakiyama@flastergreenberg.com` written into the draft
+  block on 08-28). **Nothing about the message needed changing; only the date
+  was wrong.** `next_touch` 2026-08-18 → **2026-09-24 (Thursday)**.
+  `auctus` collision sweep (`les-00011`) run from disk: the lane carries 09-21,
+  09-22 ×2, 09-23 and 09-30 — **09-24 is the only clear weekday in that block**,
+  and it shares no channel with them (this is email; the 09-22/09-23 touches are
+  not). **Seat NOT re-verified this pass** — last first-party check 2026-08-28,
+  17 days old, which is inside tolerance for a law-firm bio but should be
+  re-run on the morning of the send. No contact made.
 - 2026-09-01 — **STRUCK the mid-file "Variant B," written earlier the same day — it duplicated the already-existing 2026-08-26 REWRITE and falsely claimed no rewrite existed.** Found while compiling a verbatim send-queue brief for extro's daily pass: this file carried three `## Draft` headings, two of them (mid-file "Variant B" and the bottom "REWRITE") both self-described as the current live draft for the same first touch, with different subject lines and opening sentences. The REWRITE (2026-08-26, re-verified and repaired 08-27/08-28) is older and more recently checked; the mid-file "Variant B" was written today without reading past line 107, the third occurrence in this file of the exact defect its own 08-26 and 08-28 touchpoints already named ("a rewrite must read the whole file first"). Marked struck in place, not deleted. **The REWRITE section remains the sole live draft — nothing about it changed.** No new send, no new research, no contact made.
 - 2026-08-28 - **UNBLOCKED. The live rewrite's `Prerequisites to send` was a lookup this file had already solved.** The 08-26 rewrite told Kenneth to *"copy the email address off his bio page"* while Variant A, ~110 lines above in the same file, already recorded `peter.wakiyama@flastergreenberg.com` as published first-party with `Prerequisites: NONE`. **Re-verified today:** `flastergreenberg.com/people-Peter-Wakiyama.html` retrieved 2026-08-28 - address confirmed, phone **267.817.1214**, seat verbatim *"Shareholder Peter T. Wakiyama is a member of the Intellectual Property Department and leads the Artificial Intelligence, Privacy, and Cybersecurity Practice Group."* **Prerequisites now NONE and the address is written into the draft block.** This is the `melissa-rosario.md` defect - a correction living in a note about the artifact instead of in the artifact - re-committed by a rewrite that did not read its own file. 10 days overdue. No contact made.
 - 2026-08-27 — **The 08-26 rewrite carried a FALSE `Hook expiry: NONE`.** Its closing line read *"Worth 15 minutes the week of September 14?"* — a hard-dated window in a draft labelled undated, which would have expired 2026-09-18 with nothing watching it, because the field said there was nothing to watch. Closing line → *"in the next couple of weeks"*; the label is now derived from the literal string rather than asserted. The July 30 NJBIZ quote hook and the offer-first scoping checklist are unchanged and were already durable. Seat not re-checked this pass (last first-party check 2026-08-26, held). No contact made.
