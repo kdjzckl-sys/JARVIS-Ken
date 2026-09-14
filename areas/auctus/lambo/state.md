@@ -842,3 +842,6 @@ agent | slug: context-from-jarviswikirawagentsaston2026-09-08
 3. **EFK Group** (log 2026-09-10) — fragment: "OVERDUE 2d: 09-02 1pm meeting with Randy (Head of AI 609-393-5838) outcome still unlogged; next_touch re-pinned 09-10." Meeting happened 09-02; no outcome in 10 days. If Randy said yes, this should be at proposal. If he said no, it should be closed-lost. The unlogged state is blocking pipeline integrity.
 - 2026-09-12 10:55 | [Context from JARVIS/wiki/raw/agents/chairman/2026-09-11-executive-brief.md]
 --- | slug: context-from-jarviswikirawagentschairman2026-09
+- 2026-09-13 21:53 | [Context from JARVIS/wiki/raw/agents/rolls/2026-09-13-auctus-rollup.md]
+---
+agen | slug: context-from-jarviswikirawagentsrolls2026-09-13
