@@ -9,9 +9,9 @@ how_met: school
 status: cold
 sourced: 2026-07-28
 first_touch: ""
-planned_first_touch: 2026-09-01
+planned_first_touch: 2026-09-23  # was 2026-09-01. Email draft RETIRED 2026-09-14 — hook expired 09-08 and the file's own rule forbids a third re-date. Replaced by an in-person introduction.
 last_touch: ""
-next_touch: 2026-09-01
+next_touch: 2026-09-23  # IN-PERSON office-hours visit, not a send. See Touchpoints 2026-09-14.
 priority: high
 pirate_overlap: false
 source_urls:
