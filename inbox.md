@@ -226,3 +226,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-09-13 22:19] lambo ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\lambo\2026-09-13T22-15-40.log) (turns=20, cost=$0.882)
 [2026-09-14 10:36] ford auto-refilled queue (+10 topics, 18/50)
 [2026-09-14 10:49] structuro ran — JARVIS/wiki/raw/agents/structuro/2026-09-14-weekly-review.md (turns=17, cost=$0.7114)
+[2026-09-14 11:00] ford ran — JARVIS/wiki/raw/agents/ford/2026-09-14-map-is-not-the-territory-model-failure-modes.md (turns=7, cost=$5.1148)
