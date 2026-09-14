@@ -222,3 +222,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-09-13 21:52] chairman ran — JARVIS/wiki/raw/agents/chairman/2026-09-13-executive-brief.md (turns=26, cost=$1.6498)
 [2026-09-13 22:03] chairman ran — JARVIS/wiki/raw/agents/chairman/morning-digest-2026-09-13.md (turns=15, cost=$0.7815)
 [2026-09-13 05:52] Vision→Ultron (Wire 2): 2026-09-13-csp-nonce-strict-dynamic-nextjs-app-router applies to alt-ego, auctus, jarvis — consider a focused mini-audit for this class (XSS sinks reachable under a `script-src 'unsafe-inline'` policy). Brief: JARVIS/wiki/raw/agents/vision/2026-09-13-csp-nonce-strict-dynamic-nextjs-app-router.md
+[2026-09-13 22:05] vision ran — JARVIS/wiki/raw/agents/vision/2026-09-13-csp-nonce-strict-dynamic-nextjs-app-router.md (turns=14, cost=$4.7012)
