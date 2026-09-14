@@ -262,3 +262,4 @@ One line per autonomous run. Newest at bottom.
 - 2026-09-13 17:46 | postclose read: SPX 7,718.60 weekly lock, 10Y 4.975% sticky 2bps from 5% re-rating, GEV +3.50% wk sole watchlist diverger, META -14% EPS miss reopens hyperscaler capex overhang, FOMC Sep 16 dot plot (not the hike) is the single flip | slug: markets-postclose
 - 2026-09-13 18:15 | podcast read: regulatory/structural plumbing repricing faster than assets — policy risk not beta; index stuck at 2026-07-06 (11th consecutive stale pull) | slug: markets-podcast
 - 2026-09-14 12:32 | midday read: Amodei AI-slowdown essay (Philly Semi -6%, NVDA -3.24%) + Saudi pipeline closure (Brent $107) = dual-shock risk-off; 10Y at 4.97% (3bps from 5%); 88% FOMC hike odds Wednesday; OpenAI shelved 2026 IPO | slug: markets-midday
+- 2026-09-14 13:38 | taking the idea to business, doing the proper pay and perfect financial analysis | slug: taking-the-idea-to-business-doing-the-proper-pay
