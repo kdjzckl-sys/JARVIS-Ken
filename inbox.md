@@ -2,6 +2,8 @@
 
 _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing note._
 
+- [morning-digest] JARVIS/wiki/raw/agents/chairman/morning-digest-2026-09-13.md — overnight fleet rollup
+
 ## For your task tool
 
 - [P0] **Stanton Company REALTORS** — 48 days at proposal, ACV null, no next touch. Chairman final escalation (2026-08-18, 12th and last flag). Price it (give a number + a close date) or mark close-lost today. Phone: 917-536-8257 / office: 973-746-1313. Brief: `JARVIS/wiki/raw/agents/chairman/2026-08-07-executive-brief.md`
