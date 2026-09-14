@@ -4,6 +4,12 @@ Chronological, append-only. Ingests, syntheses-filed-back-from-query, and lint p
 
 Entry format — keep the `## [YYYY-MM-DD] <action> | <subject>` prefix consistent so the log stays grep-able: `grep "^## \[" log.md | tail -10`.
 
+## [2026-09-13] skip | Agencies seek comment on proposed third-party risk management guidance
+
+- Auto-clipped Federal Reserve press release (bcreg20260911a.htm) captured only the title — no body content.
+- No claims, no quotes, no facts to preserve. A source page with nothing but a headline would be wiki rot.
+- Raw file retained at `raw/web/2026-09-11-agencies-seek-comment-on-proposed-third-party-risk-managemen.md`. No wiki page written.
+
 ## [2026-09-12] ingest | Refusal Beyond a Single Direction: A Preliminary Comparison of Diff-in-Means and INLP (arXiv:2606.13720)
 
 - New source page: `pages/sources/2026-09-12-refusal-beyond-a-single-direction-a-preliminary-comparison-o.md` — DiM vs. INLP comparison on refusal suppression; five open-weight models; INLP counterfactual flipping ≈ DiM directional ablation; DiM's edge is partly a layer-selection-procedure artifact; rank-truncated INLP = tunable dial; geometric finding: absence ≠ opposite in activation space
