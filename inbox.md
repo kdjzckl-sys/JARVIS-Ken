@@ -241,3 +241,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-09-14 11:40] pirate ran — JARVIS/wiki/raw/agents/pirate/2026-09-14-edgar-is-an-issuer-not-an-alma-mater.md (turns=6, cost=$12.347)
 [2026-09-14 11:43] chairman ran — JARVIS/wiki/raw/agents/chairman/morning-digest-2026-09-14.md (turns=16, cost=$0.7529)
 [2026-09-14 11:45] Vision→Ultron (Wire 2): postgres-connection-management-serverless-pooling applies to auctus, alt-ego, jarvis — consider a focused mini-audit for this class. Brief: JARVIS/wiki/raw/agents/vision/2026-09-14-postgres-connection-management-serverless-pooling.md
+[2026-09-14 11:46] vision ran — JARVIS/wiki/raw/agents/vision/2026-09-14-postgres-connection-management-serverless-pooling.md (turns=15, cost=$5.8926)
