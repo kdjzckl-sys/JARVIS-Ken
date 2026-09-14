@@ -205,3 +205,5 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - [2026-09-13 20:13] feed-puller dropped 4 new clipping(s) into the triage queue
 - [2026-09-13 20:15] [CLIP-REVIEW] **Agencies seek comment on proposed third-party risk management guidance and issue statement on community bank engagement with core service providers** -- auto-ingest returned no verdict (`SKIPPED — no content (auto-clipper captured only the headline, zero body text; a wiki page with nothing but a title is rot).`), run `/ingest 2026-09-11-agencies-seek-comment-on-proposed-third-party-risk-managemen` manually
 [2026-09-13 20:55] bmw SKIPPED — daily budget $8 hit (today: $30.57703175)
+
+- [reels] Alt. Ego re-render COMPLETE: all 41 reels current, covers exported. Nothing is blocking a post. (2026-09-13)
