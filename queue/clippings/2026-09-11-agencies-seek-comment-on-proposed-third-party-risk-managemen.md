@@ -2,7 +2,7 @@
 source_id: 2026-09-11-agencies-seek-comment-on-proposed-third-party-risk-managemen
 clipping_path: C:\Users\lionelke\Downloads\JARVIS\JARVIS\wiki\raw\web\2026-09-11-agencies-seek-comment-on-proposed-third-party-risk-managemen.md
 queued: 2026-09-13 20:15:04
-status: pending
+status: ingest-error
 ---
 
 # Brief: Federal agencies third-party risk management guidance

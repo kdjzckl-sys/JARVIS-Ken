@@ -203,3 +203,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-09-13 19:23] bugatti ran — JARVIS/wiki/raw/agents/bugatti/2026-09-12-tomo-accountability-decode.md (turns=12, cost=$7.9442)
 [2026-09-13 19:32] bmw FAILED — API budget_exhausted: budget_exhausted
 - [2026-09-13 20:13] feed-puller dropped 4 new clipping(s) into the triage queue
+- [2026-09-13 20:15] [CLIP-REVIEW] **Agencies seek comment on proposed third-party risk management guidance and issue statement on community bank engagement with core service providers** -- auto-ingest returned no verdict (`SKIPPED — no content (auto-clipper captured only the headline, zero body text; a wiki page with nothing but a title is rot).`), run `/ingest 2026-09-11-agencies-seek-comment-on-proposed-third-party-risk-managemen` manually
