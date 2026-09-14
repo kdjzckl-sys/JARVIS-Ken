@@ -1,0 +1,22 @@
+{
+  "id": "auctus-your-unit-delivered-billing-didn-t-fee49e",
+  "slug": "your-unit-delivered-billing-didn-t",
+  "title": "Your unit delivered. Billing didn't.",
+  "brand": "auctus",
+  "template": "stat",
+  "platforms": [
+    "linkedin",
+    "instagram"
+  ],
+  "status": "rendered",
+  "caption": "They thought they had a logistics problem. They had a delivery-to-invoice seam.\nThe driver logs the unit set the moment it's leveled on site, not at month-end billing. Someone reconciles that ticket five deliveries running before anyone invoices it, which is what makes it embarrassing and not just expensive.\n→ @auctussystemsandops (//modgap)",
+  "hashtags": [
+    "#modularbuildings",
+    "#portableclassrooms",
+    "#opsautomation",
+    "#agenticAI",
+    "#facilitiesops"
+  ],
+  "createdAt": "2026-09-14T00:00:17.576Z",
+  "updatedAt": "2026-09-14T00:00:17.576Z"
+}
