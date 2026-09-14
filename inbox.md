@@ -202,3 +202,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-09-13 19:05] learned ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\learned\2026-09-13T19-01-14.log) (turns=10, cost=$0.9076)
 [2026-09-13 19:23] bugatti ran — JARVIS/wiki/raw/agents/bugatti/2026-09-12-tomo-accountability-decode.md (turns=12, cost=$7.9442)
 [2026-09-13 19:32] bmw FAILED — API budget_exhausted: budget_exhausted
+- [2026-09-13 20:13] feed-puller dropped 4 new clipping(s) into the triage queue
