@@ -6,12 +6,11 @@ Set `review:` and `submitted:` in the draft's frontmatter; those fields and your
 
 | Closes | Days | Employer - role | Elig. | Score | Resume | Review | Submitted | Draft |
 |---|---|---|---|---|---|---|---|---|
-| 2026-09-12 | -2 | Anthropic PBC - Claude Campus Ambassador — undergraduate track (lead a Claud | yes | 85 | AI FOUNDER | pending | no | [anthropic-claude-builder-club](anthropic-claude-builder-club.md) |
 | 2026-09-17 | 3 | Dorm Room Fund (backed by First Round Capital) - Investment Partner | yes | 89 | AI FOUNDER | pending | no | [dorm-room-fund-investment-partner](dorm-room-fund-investment-partner.md) |
 | 2026-09-18 | 4 | JPMorganChase - Career.edYOU Academy | yes | 84 | FINANCE | pending | no | [jpmorganchase-career-edyou-academy](jpmorganchase-career-edyou-academy.md) |
 | 2026-09-23 | 9 | Churchill Asset Management (Nuveen / TIAA) - Churchill Summer Internship: Portfolio Analytics | yes | 84 | FINANCE | pending | no | [churchill-portfolio-analytics-intern-2027](churchill-portfolio-analytics-intern-2027.md) |
 | 2026-09-28 | 14 | Federal Reserve Bank of New York - 2027 Summer Intern — Sophomore (Sophomore Career Exploration | yes | 86 | FINANCE | pending | no | [ny-fed-sophomore-career-exploration](ny-fed-sophomore-career-exploration.md) |
-| 2026-09-28 | 14 | Prudential Financial, Inc. - Prudential: 2027 Corporate, Finance Internship Program (FIP) | yes | 78 | FINANCE | pending | no | [prudential-finance-internship-program-2027](prudential-finance-internship-program-2027.md) |
+| 2026-09-28 | 14 | Prudential Financial, Inc. - Prudential: 2027 Corporate, Finance Internship Program (FIP) | yes | 75 | FINANCE | pending | no | [prudential-finance-internship-program-2027](prudential-finance-internship-program-2027.md) |
 | 2026-10-01 | 17 | Point72 Asset Management, L.P. - 2026 Point72 Academy National Case Competition - US | yes | 84 | FINANCE | pending | no | [point72-national-case-competition](point72-national-case-competition.md) |
 | 2026-10-02 | 18 | PwC (PricewaterhouseCoopers LLP, US) - Deals - Financial Due Diligence Intern - Summer 2028 | yes | 81 | FINANCE | pending | no | [pwc-deals-financial-due-diligence-intern-summer-2028](pwc-deals-financial-due-diligence-intern-summer-2028.md) |
 | 2026-10-02 | 18 | Verisk Analytics, Inc. - AI Intern / 2027 Summer Internship Program | no | 52 | AI FOUNDER | pending | no | [verisk-ai-intern-summer-2027](verisk-ai-intern-summer-2027.md) |
@@ -55,6 +54,7 @@ Set `review:` and `submitted:` in the draft's frontmatter; those fields and your
 
 ## Retired (role no longer open/unverified; file kept)
 
+- [anthropic-claude-builder-club](anthropic-claude-builder-club.md)
 - [bmo-capital-markets-spotlight-series-2026](bmo-capital-markets-spotlight-series-2026.md)
 - [deutsche-bank-virtual-insight-series](deutsche-bank-virtual-insight-series.md)
 - [flow-traders-quantitative-trading-intern-s2027](flow-traders-quantitative-trading-intern-s2027.md)

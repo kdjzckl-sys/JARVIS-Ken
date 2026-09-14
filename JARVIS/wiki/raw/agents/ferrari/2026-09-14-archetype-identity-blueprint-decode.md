@@ -234,7 +234,9 @@ It is not a competitor. It is **the best available negative control** — a team
 | Download / revenue figures | Genuinely unavailable — vendor dashboards are login-walled. Accept the rating count as the proxy; do not buy a Sensor Tower seat for a 36-rating app. |
 | Per-video TikTok views (the null's *cause*) | Clip `tiktok.com/@myarchetype.app` into `queue/clippings/` via the Web Clipper — Kenneth's session reaches view counts the SSR blob withholds. This is the one gap that could change the short-form read. |
 | Instagram bio text + captions | Same clipping pass, `instagram.com/myarchetype.app`. |
-| Whether the 9 adds from 08-31 still hold | A targeted delta sweep next run. Flagged rather than assumed — they were **not** re-checked this run. |
+| Which "Focus Town" the 08-31 entry refers to | Two distinct products share the name. Pin the bundle id next sweep, or the entry tracks nothing. |
+| Whether Menace belongs in this list at all | It is a photo/video prank app, not an identity product. One thesis re-read next run; likely a cull. |
+| The legacy incumbents (Perplexity, Vercel, Replit, Cursor, Lovable, Notion, Linear, Tana) | Not swept this run — the delta scoped to the 08-31 adds. Cheap to add to the next pass. |
 | In-app onboarding copy and paywall timing | Falls out of the same free install as row 1. |
 
 ---
@@ -245,14 +247,26 @@ It is not a competitor. It is **the best available negative control** — a team
 
 An owned TikTok account did turn out to exist, so the *conclusion* was accidentally right while **the grounds were not real**. That is the more dangerous failure mode, because a spot-check of the conclusion would have passed.
 
-This is the **same class of failure as the 08-31 date-inflation** (two 2024 sources pushed into the live window). Two consecutive runs, two different fabrication modes, same instrument. **Standing rule going forward: a WebSearch summary is a lead, never a source.** Every load-bearing claim in this brief is independent of it — sourced to Apple's APIs, the platforms' own SSR payloads, or the company's own JS bundle.
+**And the reference-list sweep hit the same failure three more times in the same run:**
+
+- **A near-miss false ADD.** A September-2026 query surfaced "German start-up Born raises $15M Series A for AI companion (Pengu, 15M users)" as if current. Click-through resolves to a piece published **2025-09-22** citing TechCrunch **2025-09-10**, and Born's own press page lists nothing in Aug/Sep 2026. **A one-year-stale round very nearly entered the list as an in-window breakout.**
+- Two more stale-date traps: a Conversation piece on looksmaxxing apps (actual date **2026-03-09**, six months stale) and an "AstroSure.ai $6M seed" that resolves to **January 2025**.
+- **A fetch summarizer inverting a fact.** On the GoTall TrustMRR page the summarizer reported *"not currently listed for sale"*; the raw JSON-LD says the opposite — active offer, $1,000,000, InStock, first listed 2026-07-03. The same pass also attributed a **neighbouring listing's** description to GoTall.
+
+**Tally for this run: five fabrications or inversions across two instruments, zero from Apple's APIs.** This is the same class of failure as the 08-31 date-inflation (two 2024 sources pushed into the live window), and it is now the dominant failure mode two runs running.
+
+**Two standing rules, earned:**
+1. **A WebSearch or WebFetch summary is a lead, never a source.** Every load-bearing claim in this brief is independent of both — sourced to Apple's APIs, the platforms' own SSR payloads, or the company's own JS bundle.
+2. **On any marketplace or comparison page with a "related listings" module, read the structured JSON-LD, not the rendered summary.** The summarizer cannot reliably tell which listing it is describing.
+
+**Method change worth adopting permanently:** `itunes.apple.com/lookup?id=…` and `/search` return first-party `releaseDate`, `currentVersionReleaseDate`, seller, price and rating count. They are free, unwalled, immune to search-layer staleness, and they resolved every app-level date in this brief. **Make the Apple API the standing primitive for this sweep** — and pair it with `old.reddit.com/search.json`, which broke a four-run Reddit blackout today.
 
 ---
 
 ## Where I'm uncertain
 
 - **Per-video engagement is the real gap.** 49 videos → 32 followers is damning at the account level, but without view counts I cannot separate a content-quality failure from a distribution failure. I have stated the null and withheld the cause.
-- **Two-week delta, not a sweep.** The nine 08-31 adds were not re-verified. If one of them died this fortnight, this brief does not know it.
+- **The delta covered the 08-31 adds, not the legacy incumbents.** Eight carried names went unswept. Low risk over a fortnight, but stated rather than hidden.
 - **The paywall split is read from the marketing site's bundle, not the binary.** The in-app gating could differ from the pricing page. The free install closes this.
 - **Rating-to-install ratios vary 10x by category and prompt aggressiveness.** This is exactly why no download number appears above.
 - **One uncomfortable possibility I cannot rule out:** that Archetype's failure is *executional* — a solo founder with four apps and no time — rather than *structural*. If so, the reveal-only product is unproven rather than disproven, and Astra's clearance is weaker than it reads. The three-way corroboration on "stops at the reveal" is solid; the inference from "they failed" to "reveal-only products fail" is the softer link in the chain, and I would rather name it than let it pass as settled.
