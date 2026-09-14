@@ -9,7 +9,7 @@ term: "Semester-long, virtual, Fall 2026 — \"a syllabus of virtual sessions th
 location: Virtual
 opens: ""
 closes: 2026-09-18
-date_confidence: stated
+date_confidence: estimated
 score: 84
 score_note: "Eligibility 35/35 — JPMorganChase's own page says 'designed for college sophomores in the United States' and that is the whole gate. Career vector 19/20: this is the compass north star, and the programme's stated purpose is preparation for the Summer 2028 internship application — his flagship cycle. Logistics 10/10, virtual. Timing 8/10, 12 days. CAPPED at 12/25 on edge fit and that is the honest number: 1,289 sophomores did this in 2025, it is an educational programme rather than a selective seat, and nothing about a founder profile makes him a better applicant to it. It is cheap optionality on the single most important employer on this board, not a credential."
 apply_url: https://jpmc.recsolu.com/app/collect/event/HgFqy1_UgpzWpb1C54nl3g/registration
@@ -266,3 +266,28 @@ worth less than the ten minutes it cost.**
   `unauthorized` without a session token, so JSON-only extraction does not work here. **No
   requisition exists in JPMC's Oracle system** (`recruitingCEJobRequisitions`, keyword `edYOU`,
   `TotalJobsCount: 0`) - **the Yello event is the sole apply path.**
+- 2026-09-14 - **THE HOLD IS RESOLVED IN THE ONLY DIRECTION THAT COSTS NOTHING, AND THE DATE IS
+  DEMOTED TO `estimated`.**
+  **What was re-checked first-party today:** JPMorganChase's own programme page
+  (`jpmorganchase.com/careers/explore-opportunities/programs/career-edyou`) HTTP 200, 122,258 bytes,
+  **full prose extracted**. It states the population verbatim - *"Career.edYOU Academy is a selective,
+  virtual educational program designed for **college sophomores** in the United States"* and *"This
+  virtual program is designed for college sophomores studying in the United States"* - and it states
+  **no deadline anywhere on the page.** Its only call to action is a Register button pointing at the
+  Yello form.
+  **The Yello form still cannot be read.** `jpmc.recsolu.com/app/collect/event/HgFqy1_UgpzWpb1C54nl3g/registration`
+  returns HTTP 200 and **529 bytes of SPA shell**. Five candidate Yello API paths were probed: four
+  return **401**, and the one that returns 200 (`/app/collect/api/event/...`) serves the same 529-byte
+  shell, i.e. it is the client-side catch-all, not an API. **There is no permitted way left.**
+  Rendering it in a browser is forbidden - no headless browser against an application surface.
+  > **So: `date_confidence` goes `stated` -> `estimated`.** 2026-09-18 was read off a 09-10 render
+  > that two subsequent passes have failed to reproduce. **A date hunter cannot re-retrieve is not a
+  > stated date, whatever it was when it was captured.** Keeping it labelled `stated` was the quiet
+  > error in this file.
+  > **And the operational consequence is the opposite of a demotion.** An unconfirmable near deadline
+  > on a free virtual sophomore programme is an argument for doing it *today*, not for deferring it:
+  > registration is a short form, the downside of being early is zero, and the downside of the date
+  > being real and passing is a whole semester of the programme. **It stays in the queue at slot 2
+  > and the instruction is "register today", not "plan around 09-18".**
+  **Eligibility is the part that is solid and it got stronger:** *"designed for college sophomores"*,
+  retrieved first-party twice now. He is a sophomore. That is the gate, and it is stated.
