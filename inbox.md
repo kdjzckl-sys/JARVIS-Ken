@@ -224,3 +224,5 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-09-13 05:52] Vision→Ultron (Wire 2): 2026-09-13-csp-nonce-strict-dynamic-nextjs-app-router applies to alt-ego, auctus, jarvis — consider a focused mini-audit for this class (XSS sinks reachable under a `script-src 'unsafe-inline'` policy). Brief: JARVIS/wiki/raw/agents/vision/2026-09-13-csp-nonce-strict-dynamic-nextjs-app-router.md
 [2026-09-13 22:05] vision ran — JARVIS/wiki/raw/agents/vision/2026-09-13-csp-nonce-strict-dynamic-nextjs-app-router.md (turns=14, cost=$4.7012)
 [2026-09-13 22:19] lambo ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\lambo\2026-09-13T22-15-40.log) (turns=20, cost=$0.882)
+[2026-09-14 10:36] ford auto-refilled queue (+10 topics, 18/50)
+[2026-09-14 10:49] structuro ran — JARVIS/wiki/raw/agents/structuro/2026-09-14-weekly-review.md (turns=17, cost=$0.7114)
