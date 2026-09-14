@@ -11,7 +11,7 @@ apply_url: https://cursor.com/ambassadors
 cv_variant: "AI FOUNDER"
 cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - AI FOUNDER.pdf"
 source_role_file: areas/career/roles/cursor-ambassadors.md
-generated: 2026-09-12
+generated: 2026-09-13
 review: pending
 reviewed_on: ""
 submitted: ""

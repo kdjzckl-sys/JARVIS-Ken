@@ -6,12 +6,12 @@ role_status: open
 eligible: yes
 score: 86
 closes: 2026-10-09
-days_left: 27
+days_left: 26
 apply_url: https://blackstone.wd1.myworkdayjobs.com/Blackstone_Campus_Careers/job/New-York/XMLNAME-2026-Blackstone-US-Future-Leaders-Program_45140
 cv_variant: "FINANCE"
 cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - FINANCE.pdf"
 source_role_file: areas/career/roles/blackstone-future-leaders.md
-generated: 2026-09-12
+generated: 2026-09-13
 review: pending
 reviewed_on: ""
 submitted: ""

@@ -6,12 +6,12 @@ role_status: open
 eligible: yes
 score: 89
 closes: 2026-09-17
-days_left: 5
+days_left: 4
 apply_url: https://airtable.com/appqmPpADYnxsdX19/shrqSqeIWppZTobUN
 cv_variant: "AI FOUNDER"
 cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - AI FOUNDER.pdf"
 source_role_file: areas/career/roles/dorm-room-fund-investment-partner.md
-generated: 2026-09-12
+generated: 2026-09-13
 review: pending
 reviewed_on: ""
 submitted: ""
