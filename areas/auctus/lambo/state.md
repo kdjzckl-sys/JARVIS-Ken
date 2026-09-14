@@ -875,3 +875,6 @@ agen | slug: context-from-jarviswikirawagentsrolls2026-09-13
 3. **Brown Harris Stevens NJ - Hoboken** (log 2026-09-13) — fragment: "3d overdue: Richard Woodhold 551-655-4130 — proposal built never sent; call today to confirm send and set follow-up date." Proposal exists, DM pain named; only action blocking is a delivery call.
 4. **Keel Phase-0 (title vertical)** (log 2026-09-13) — fragment: "Gate tally 09-13 pre-review: confirmed yes/maybe = 0 of 12; gate threshold = 4 yes; GATE FAILS at current count; Kenneth must confirm 09-10 dial-block outcomes before 09-14 gate review; PM = next beachhead per Rolls W37." Gate review is tomorrow. If 09-10 outcomes are not logged today, the gate scores on 0/12 — which fails and moves the vertical to Permanent Messaging (PM) per Rolls W37 guidance.
 
+- 2026-09-14 11:33 | [Context from JARVIS/wiki/raw/agents/rolls/2026-09-13-auctus-rollup.md]
+---
+agen | slug: context-from-jarviswikirawagentsrolls2026-09-13

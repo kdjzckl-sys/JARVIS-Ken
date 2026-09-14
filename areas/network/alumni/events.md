@@ -17,6 +17,107 @@ at risk: <what breaks this>
 
 ## Events
 
+## 2026-09-14 — THE BINDING CONSTRAINT, IN ONE LINE
+
+**Unchanged for five weeks and still not a sourcing problem: the CRM now holds 49 written drafts against
+`44 drafted / 33 sourced / 0 sent`, so every event on this page is short of speakers for exactly one reason — no
+invitation has ever left Kenneth's outbox.**
+
+### What changed on the roster this run
+
+**No event gained a confirmed speaker. No event was re-dated. No event was created.** The judge lane stayed closed
+— the stop rule was re-tested in both forms (`grep -c 'status:[ ]se[n]t'` → **0**, and the column-form `awk` tally
+→ **44 drafted / 33 sourced / 0 sent**) and honoured, so **no judged-pitch-round invitation was written.** The two
+new drafts are **BL (Makkar)** and **BM (Lovelette)**, and **neither is an event invitation at all.**
+
+### THE DELIBERATE OMISSION THIS PAGE SHOULD RECORD: four open Wednesdays, and nothing was written into any of them
+
+Stillman has still not programmed **Wed Oct 7, Oct 14, Nov 4 or Nov 11, 2026**. Those are the fund's four candidate
+speaker nights and they have been open since 2026-07-29. **This run wrote no invitation to any of them, and that
+was a decision rather than an oversight.**
+
+The reason is the **2026-08-31 escalation**, which suspended the panel lane on one condition — *a booked room* —
+and that condition has not been met. **Bethany Hall 118 is still not booked.** Writing a speaker invitation for
+Nov 4 today would recreate the exact failure state the escalation was built to end: thirteen unsent invitations for
+one evening, each run adding a fourteenth. **The list does not get longer while it is suspended.** Nov 4 is
+revivable on one Kenneth action and not before.
+
+**So both of this run's drafts are deliberately non-event, non-judge, 30-minute Zoom asks** — the cheapest thing
+this file sells, and the only category that does not depend on a room nobody has reserved.
+
+```
+### Hall Street Fund - 30-minute alumni Zoom (no room, no date dependency) - rolling
+format: 1:1 or 2-analyst Zoom
+duration: 30 minutes
+audience: TWO equity research analysts, named in the note, not "our club"
+need: nothing institutional - this format has no room, no catering and no calendar collision
+confirmed: none
+invited: Mushock (BH, Wed 09-17) · Mancini (BI, 288/300, Wed 09-24) · Agudelo (BJ, 296/300, Wed 10-01)
+         · Makkar (BL, 291/300, Wed 10-08) · Muscara (BK, 288/300, Wed 10-15) · Lovelette (BM, 280/300, Wed 10-22)
+at risk: nothing structural. Six consecutive Wednesdays are now staged, one send per week,
+         no two reply threads opening in the same week. The only blocker is the send verb.
+```
+
+### THE SEND QUEUE IS NOW SIX WEEKS DEEP AND EVENLY SPACED — that is the one thing this page can offer Kenneth
+
+This is the first run where the unsent queue is a **schedule** rather than a pile. Six drafts, six consecutive
+Wednesdays, one per week, each with a written follow-up date and a written `quiet` date:
+
+| Send | Draft | Who | Ask | Follow-up | Then |
+|---|---|---|---|---|---|
+| Wed 2026-09-17 | **BH** | Ronald Mushock '90, FGCU / the Eagle Fund | 30-min Zoom, fund-to-fund | BH2 Wed 10-08 | quiet |
+| Wed 2026-09-24 | **BI** | Andrew Mancini '09, ATM Capital | 30-min conversation | BI2 on acceptance | quiet |
+| Wed 2026-10-01 | **BJ** | Juan Sebastian Agudelo '07, Core Spaces | 30-min Zoom | BJ2 Wed 10-22 | quiet Wed 11-12 |
+| **Wed 2026-10-08** | **BL** | **Prachi Makkar '17, TPG Capital** | **30-min Zoom, two analysts** | **BL2 Wed 10-29** | **quiet Wed 11-19** |
+| Wed 2026-10-15 | **BK** | Alessio Muscara, BlackRock Princeton | Pathfinder half-day, Zoom fallback | BK2 Wed 11-05 | quiet Wed 11-26 |
+| **Wed 2026-10-22** | **BM** | **Stephen A. Lovelette M.B.A. '85, JMB Financial Advisors** | **30-min Zoom** | **BM2 Wed 11-12** | **quiet Wed 12-03** |
+
+**Nothing above is an event on this page.** That is the honest state: the fund's calendar is empty and its Zoom
+queue is full.
+
+### A dated instruction came due this run, and that is what set the priority
+
+Rule: work backward from the calendar. The calendar's only actionable item this week was not an event — it was a
+cell. **Stephen A. Lovelette's row has carried `fall first touch` in its next-touch column since it was written**,
+and it is now fall. That instruction had gone unexecuted. **Draft BM exists because the file told itself to write
+it and then didn't.** Future runs should read the next-touch column as a calendar, not as a note.
+
+### What the two new drafts do NOT do, and why it belongs on this page
+
+- **Neither states an AUM figure.** The $155,000 (the fund's own site, where HSF is the *research arm* of the SMIF)
+  versus $630,000 (Seton Hall's 2025-26 Stillman page, describing the SMIF) conflict is **unresolved for a fifth
+  run**, both numbers are Seton Hall's own, and **no draft or event listing in this CRM may carry either until
+  Kenneth says which pool is which.** Both use the Regents-governance line.
+- **Neither states a terminal count.** 12 (shu.edu/trading) vs 14 (the 2021 release) is contested. Copy says
+  **"thirty-seat"** or says nothing.
+- **Neither states an analyst headcount.** Retired 2026-08-19; the fund blog's `/staff/` path 404s live and in its
+  only capture. That question is closed.
+- **Neither asserts a class year.** Makkar's '17 is name-matched; Lovelette's is **actively contradicted by Seton
+  Hall's own two pages** (news release M.B.A. '85, profile headline '95).
+
+### The women-in-markets panel: still unoffered, and now it has a lead seat — do not offer it yet
+
+`events.md` has flagged a **women-in-markets panel** as an unoffered format for eight runs. **Prachi Makkar, VP at
+TPG Capital, is the strongest seat this file has ever held for it.** Draft BL **deliberately does not mention it**,
+because the panel has no date, no room and no confirmed chair — and offering an unbooked event to a cold alumna is
+precisely how the Nov 4 list reached thirteen names. **If BL lands, that panel becomes worth designing. Not before.**
+
+### Sourcing note that changes what this page should expect — again, and more sharply
+
+Last run this page was told to stop expecting large batches and start expecting two-to-four names. **This run
+returned zero verified names, and the reason is structural rather than bad luck.** The EDGAR phrase
+`"Seton Hall University"` returns 9,428 filings, but the dominant population is **the University's own municipal
+debt** in NJ bond funds' holdings tables — Seton Hall is an *issuer*, not just an alma mater. The two genuinely
+targeted EDGAR queries (`"Stillman School of Business"`, 491 filings; and the school name ANDed with 35 target
+firm names, 548 filings) were both enumerated in full this run and both produced **zero** verified alumni.
+
+**With EDGAR, the wirehouse ADVs, the career-center news, the SHU news corpus, the Regents vein, the Wikipedia
+list, the Stillman alumni-profile family and the STANY speaker archive all now closed, this lane's remaining
+supply is narrow and manual.** The realistic expectation for future runs is **zero to two verified names**, and the
+binding constraint on the fund's calendar was never sourcing anyway — **it is the send verb, and it has been for
+five weeks.**
+
+
 ## 2026-09-12 — THE BINDING CONSTRAINT, IN ONE LINE
 
 **Unchanged for four weeks and still not a sourcing problem: the CRM now holds 47 written drafts against

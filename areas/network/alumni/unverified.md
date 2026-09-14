@@ -7,6 +7,99 @@ source — they never enter `pipeline.md` and are never drafted to.
 **Gate:** full name + current firm + current title/seat + Seton Hall tie (degree +
 approx. class year) + public source URL. All five, or it stays here.
 
+## 2026-09-14 — FOUR ROWS ADDED, TWO MORE COMMON-SURNAME MERGES REFUSED, AND FOUR NAMES REJECTED AT THE GATE ON PURPOSE
+
+**Nothing was promoted out of this file this run, and nothing entered `pipeline.md` either — net-new verified was
+ZERO.** Four names cleared a seat test and every one failed a gate field. They are below with the blocked field
+named. **The gate was not loosened to produce a number.**
+
+### THE REFUSALS: two more common-surname merges were available and both were declined
+
+Per the standing rule, a merge that closes a blocked field on a shared surname is refused and the refusal is
+written down. This is the **third and fourth** recorded instance, after Aidan Charles Kelly (2026-09-10) and
+Michael-vs-Matthew Salzillo (2026-09-12).
+
+1. **"Fred Herrmann, Director of Account Management, Earnest Research" is NOT Frederick Herrmann, CFA, CPA.**
+   Searching for the current seat of a 1987 Stillman M.S. graduate who ran BlackRock's quantitative equity team
+   returned exactly one live profile with that surname: a **Fred Herrmann in account management at a data vendor**.
+   Different first-name form, different function, different industry tier. **Refused.**
+2. **"SHANNON MARY FITZGERALD, CRD 2952840, CAPIS, Dallas TX" is NOT confirmed to be the Shannon Fitzgerald of
+   Regulatory Ridge.** FINRA's index returns exactly one Shannon Fitzgerald — which is the *unique-name* shape that
+   closed Cheryl Glory's firm, and it was tempting here for the same reason. **But it is not firm-matched:** her own
+   STANY biography places her at **Regulatory Ridge, LLC**, a consultancy, with New Jersey and Colorado bar
+   admissions; the FINRA record places her at a **Dallas broker-dealer**. A registration held at a BD is compatible
+   with consulting work and is *also* compatible with a different person. **A name match plus a plausible story is
+   not a merge. Refused** — and the CRD is recorded here only so the next run does not re-run the same query and
+   reach a different conclusion.
+
+### New rows
+
+| Name | What is known | **BLOCKED FIELD — named explicitly** | Source |
+|---|---|---|---|
+| **Frederick Herrmann, CFA, CPA** — **the YEAR is printed and the SEAT is missing, the Herbst '85 shape** | **Managing Director and portfolio manager, co-head of BlackRock's quantitative equity team**, which managed US large-cap portfolios; named as one of three portfolio managers of a BlackRock closed-end trust. Prior: **Quantitative Equities Group at Weiss, Peck & Greer**; AT&T Corporation 1984–1996 including director in the CFO's organisation; began at Amerada Hess in 1979. Member of the **New York Society of Security Analysts, Chicago Quantitative Alliance, Society of Quantitative Analysts** and the American Finance Association. The Seton Hall sentence is unusually complete: *"Mr. Herrmann earned a BS degree in accounting from Wilkes University in 1979, and an **MS degree from the W. Paul Stillman School of Business at Seton Hall University in 1987**."* **A printed Seton Hall degree WITH a printed year is rare on this page — note it is the M.S., not an undergraduate degree, and any future row must say so.** On seat quality he would rank at or near the top of this file: a quant equity co-head is Tier 1/5 and this lane has almost no quant seats | **CURRENT SEAT, and it is a hard block.** The source filings are dated **2003 and 2005** — twenty-one years stale, four times worse than the Galan freshness threshold that has killed rows here before. **FINRA BrokerCheck returns NO record for him** (six fuzzy matches, none him, two of them InActive), so the regulator cannot place him either — and per the Galan rule a null FINRA result is a freshness flag, not a clearance. Two possible merges were found and both were refused, above. **Do not draft. Do not assert he is still at BlackRock.** Cheapest close: a CFA Society NY or Chicago Quantitative Alliance listing, a post-2010 fund filing, or any document that places him anywhere at all | https://www.sec.gov/Archives/edgar/data/1287750/000095017205002135/ny540283.txt · https://www.sec.gov/Archives/edgar/data/1206264/000095017203003005/ny429046.txt |
+| **Shannon Fitzgerald, Esq.** — **the first name this lane has ever taken off a securities-industry GOVERNANCE roster** | **Founder and Managing Director of Regulatory Ridge, LLC**, a securities regulatory consulting firm; **25 years advising alternative trading systems, broker-dealers and national securities exchanges.** Prior: **Assistant General Counsel at Direct Edge** (the equities exchange operator), and positions at **RBC Capital Markets** and **FINRA**, where she received the President's Award from then-SEC Chair Mary Schapiro. **Approved by both the SEC and FINRA as an Independent Consultant** for auditing member firms under regulatory settlement agreements. Multiple terms on the NSCP Board of Directors incl. Chair of its Nominating Committee. Currently listed as a **Consultant to the Security Traders Association of New York**. *"She holds a **J.D. from Seton Hall University School of Law** and a B.A. from Rutgers College."* **Seat fit: this is Tier 5 — market structure and exchange-side — which the brief names as under-asked and more likely to say yes, and she is the single best-matched Tier 5 seat in either file.** Note the tie is the **law degree**, not Stillman; say so in any future row | **CLASS YEAR.** No year is printed anywhere — not on the STANY roster, not on any bar listing read this run. **Also note the degree is a J.D. from the Law School**, which this file treats as a genuine Seton Hall tie but a weaker fit for a Stillman-fund ask. A FINRA record exists under that name and **the merge was refused** (above). Cheapest close: a New Jersey or Colorado bar admission record, an NSCP board listing with a year, or a Seton Hall Law alumni page | https://stany.org/board |
+| **John Klimowich** | **Senior Executive Vice President and Chief Risk Officer, Columbia Financial, Inc. and Columbia Bank** (NJ). Appointed EVP and CRO in **2013**, designated SEVP in **2024**. Began at Columbia Bank in **1985** in the accounting department; promoted to SVP, Controller in March 2002. *"Mr. Klimowich holds a Bachelor's degree in Economics from William Paterson University and an **MBA in Accounting from Seton Hall University**."* **Age 62**, printed in the filing. **Seat honesty, stated up front: this is commercial-bank risk, not a markets seat** — the Olaya / Karl / Donoghue / Soricelli band. He is a general finance-careers body at most, never a markets headliner. **Note also that this file already holds Nicole Olaya '99 at the same employer**, which makes Columbia Bank a two-name cluster and a plausible internal-referral route if either is ever worked | **CLASS YEAR — and it cannot be derived from the printed age.** The Seton Hall tie is the **M.B.A.**, not the undergraduate degree (that is William Paterson), and he had already been working at Columbia Bank for years before it, so the age-to-graduation arithmetic that closed Della Volpe and Muscara **does not apply here** — the chain is open at the M.B.A. end. Do not derive one | https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=columbia+financial (S-1/A, 2026) |
+| **Paul J. Griswold** | Private equity and board advisory practice for middle-market companies; **Director of Baldwin Technology Company (NYSE Amex: BLD)** and on its Audit, Compensation and Nominating Committees from November 2010. Prior: **CEO of Havells-Sylvania Group** (2007–2009, $1.4bn), **CEO and Director of SLI Holdings** (2004–2007, $850m), President/COO then CEO of **Paxar Corporation** (2000–2003). *"Mr. Griswold earned a Bachelor's Degree in Mathematics from Fordham University and an **MBA in Finance from Stillman School of Business at Seton Hall University**."* **Age 58 as of November 2010 — so approximately 74 now.** The Seton Hall tie is the M.B.A.; the undergraduate degree is Fordham | **TWO fields: class year AND current seat.** No year printed. The only source is dated **2010**, sixteen years stale, and it describes a board-advisory practice rather than an employer — **there is no current firm to verify.** Logged for completeness and **explicitly NOT worth another run's queries**: an industrial-sector CEO in his mid-seventies with an undated M.B.A. is a low-fit name even if both fields close | https://www.sec.gov/Archives/edgar/data/805792/000115752310007029/a6519753ex991.htm |
+
+### Rejected at the gate this run, and deliberately NOT given rows — so nobody re-derives them
+
+All four were surfaced by the EDGAR `"Stillman School of Business"` sweep. Each has a real Seton Hall degree and
+**none has a markets seat**, which is the disqualifier, not the missing year:
+
+- **Ronald Maricondo** — retired financial consultant, director of Unity Bancorp; prior VP/Corporate Controller at
+  GPU, Inc. and NUI Corporation. **Master of Accounting, Seton Hall.** Retired, corporate accounting, no year.
+- **John Hughes** — director of Unity Bancorp; **M.B.A., Seton Hall**; B.S. Accounting, Mount St. Mary's; CPA.
+  Community-bank board seat, not a desk.
+- **Michael Rhodes** — serial interim CFO (Roadway Moving, Greyston Bakery, GlyEco, Calmare Therapeutics), 15 years
+  at PricewaterhouseCoopers, SPAC consultant. **B.S. Business Administration / Accounting, Seton Hall**; CPA (NY).
+  Accounting and SPAC administration, not markets.
+- **Beth Figurelli** — board director; ex-EVP Digital Innovation and Global Managing Director at RGP Consulting;
+  ex-Director, Corporate Financial Operations & Systems at Prudential Financial. **B.S. (Finance) and M.B.A., Seton
+  Hall** — a genuine Stillman finance undergraduate, which is why she is named here rather than ignored — but the
+  career is consulting and technology governance, not a markets seat, and no year is printed.
+
+### Corrections to rows already on this page
+
+- **Matthew Salzillo (SLC Management) — HIS DEGREE SUBJECT IS NOW PRINTED AND THIS PAGE HAD IT WRONG BY OMISSION.**
+  Filings from **2024, and two from 2026**, carry: *"Mr. Salzillo earned his M.B.A. in Finance from Rutgers
+  University and **Bachelor of Science in Marketing from the Stillman School of Business at Seton Hall
+  University**."* The 2014–2017 filings this page was built on said only *"a B.A. from the Stillman School of
+  Business."* **So it is a B.S., not a B.A., and the subject is Marketing, not Finance — do not let a future row
+  imply he is a Stillman finance graduate.** His seat also upgrades, from the **2026-02-27** filing: *"Managing
+  Director and Portfolio Manager at SLC Management focusing on Treasuries, agencies, and the credit sector… he
+  trades across all sectors in short, intermediate, long, and very long maturities. Matt leads the monitoring of the
+  new issue market for the team."* **He is NOT promoted. The class year is still the only blocked field**, and the
+  2026-09-12 refusal of the "Michael Salzillo '02, Coyne Public Relations" merge stands completely untouched.
+- **Joseph "Joe" Riggi, CFA (Napier Park) — a BrokerCheck close was attempted and FAILED.** The query returns **54
+  fuzzy matches and no exact Joseph Riggi** (the nearest are Giuseppe Riggi, InActive, and three Riggios at
+  unrelated firms). **He appears to hold no FINRA registration**, which is consistent with an investment-adviser-side
+  credit analyst and means **the regulator is not a door for this row.** His blocked field is unchanged — still the
+  class year — and the warm route through **Jim O'Brien '82, his own firm's Managing Principal**, is still the
+  cheapest close. **Do not re-run BrokerCheck on him.**
+- **Ramez Nashed, Dan Connell, James L. Herbst '85, John Rohe, Cheryl Lynn Glory — all unchanged, none closed.**
+  None appeared in the 491-filing Stillman sweep or the 548-filing firm-scoped sweep, which is itself informative:
+  **their missing fields are not in EDGAR** and future runs should stop looking for them there.
+
+### Surface notes for this page
+
+- **The single most useful mechanical fact learned this run: `"Seton Hall University"` in EDGAR is dominated by the
+  University's own municipal debt.** The unrestricted phrase returns **9,428 filings**, and the bulk of the
+  un-swept remainder is *"New Jersey Educational Facilities Authority, Revenue Bonds, Seton Hall University"* inside
+  NJ muni funds' schedules of investments. **The University is an issuer, not just an alma mater.** This is why the
+  school-name vein always looked richer than it yielded. **Query `"Stillman School of Business"` instead — 491
+  filings, all now read — or AND the school name with a firm name.** Both are now closed by enumeration.
+- **`stany.org/board` is a new and productive surface and it is NOT the STANY conference speaker archive.** The
+  2023 conference bios — all **50** of them — contain **zero** Seton Hall references and that part of surface (c)
+  is closed. The **Officers, Directors and Consultants roster produced a Seton Hall tie on the first read.** Work
+  the STA national board and prior STANY years next.
+- **The two missing Seton Hall Magazine issues (Spring 2020, Fall 2023) failed for a THIRD consecutive run, and the
+  cause is now isolated.** `blogs.shu.edu` is **up** — `files/2011/02/winter2001.pdf` fetched clean at 2.8 MB this
+  run — while the Internet Archive is **still 503**. CDX is the only tool this lane has used to learn the real
+  filenames, and guessed filenames 404. **Next run: read the magazine's own WordPress archive index for the
+  filenames instead of CDX.** Fall 2023 is also on issuu, but its text layer is in binary `.bin` files and is not
+  worth an agent run.
+
+
 ## 2026-09-12 — THREE ROWS ADDED, ONE NAME-MATCH TRAP CAUGHT AND KILLED, AND THE EDGAR VEIN IS CLOSED
 
 **Nothing was promoted out of this file this run.** The two net-new verified names of 2026-09-12

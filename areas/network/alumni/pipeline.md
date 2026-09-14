@@ -119,6 +119,253 @@ Never guess an email. Never invent a class year.
 | **William P. Nicoletti '67** — net-new verified 2026-09-12 | **Star Group, L.P. (NYSE: SGU)** / **Kestrel Heat, LLC**, its general partner. Prior: **Parkman Whaling LLC** (Houston energy investment bank) | **Director of Kestrel Heat since 28 April 2006, and Chairman of its Audit Committee.** Career: **Managing Director, Parkman Whaling LLC, 1 Feb 2009 until he retired 15 Feb 2023**; before that *"a senior officer and head of Energy Investment Banking for investment banks in New York City"* (the 10-K does not name which banks — **do not assert one**); non-executive chairman of Star Gas 2005–06; director of Star Gas from 1999 and of Star Gas Corporation from 1995. **SEAT HONESTY, STATED FIRST: he is retired from the desk.** His only current seat is a public-company directorship and an audit-committee chair — that is governance, not markets. **Tier 4 on seat, tier 0 on warmth. Ranked low and deliberately NOT drafted this run** | **'67** — Seton Hall Magazine, Winter 2001, donor listing, prints **"William P. Nicoletti '67"**. Corroborated arithmetically and independently: the FY2025 Star Group 10-K prints his **age as 80 as of 23 September 2025** → born ~1945 → a 1967 degree at age 22 closes exactly. **Degree SUBJECT is not published** — the filing says only *"is a graduate of Seton Hall University"* (+ M.B.A., Columbia). **Do not assert a degree** (Richards handling) | sourced | — | **NOT drafted. Retired-from-desk + age 80; he is a governance name, not a speaker ask.** Next touch: none scheduled | https://www.sec.gov/Archives/edgar/data/1002590/000119312525311490/sgu-20250930.htm · https://blogs.shu.edu/magazine/files/2011/02/winter2001.pdf |
 | **Vincent Della Volpe** — net-new verified 2026-09-12; **DOUBLE ALUMNUS** | **Uranium Energy Corp (NYSE American: UEC)**. Prior: **Honeywell Corporation** (pension assets); **YMCA Retirement Fund**, New York | **Director since July 2007; member of the Nominating and Corporate Governance Committee.** UEC's own 10-K: *"has served as a professional money manager for over 35 years, including as a **senior portfolio manager of pension funds for Honeywell Corporation** and as **Senior Vice President of the YMCA Retirement fund in New York**… particularly focused on the management of **energy and utility equity portfolios**, and he also has experience managing venture capital investments."* **SEAT HONESTY: he is a retired buy-side PM; his only current seat is a directorship.** But the *career* is a clean tier-1 buy-side story — a corporate pension PM who ran a sector book — and that is a real thing to put in front of analysts | **B.A. Accounting AND M.B.A. Finance, both Seton Hall — PRINTED** (*"holds a Bachelor of Arts in Accounting and an MBA in finance, both from Seton Hall University"*). **Class year ~1964 — DERIVED, NOT PRINTED.** Derivation, stated so it can be attacked: the same 10-K prints his **age as 83 as of 23 September 2025** → born ~1942 → a four-year B.A. completes ~1964. **The M.B.A. year is not derivable at all and must not be stated.** No SHU publication carries his name — the magazine sweep of all 43 archived issues returned nothing | sourced | — | **NOT drafted this run** — age 83 and two decades off the desk. Re-rank as a **spring** 30-minute Zoom candidate only if the file ever runs a "how a corporate pension actually allocates" session | https://www.sec.gov/Archives/edgar/data/1334933/000143774925029761/uec20250731_10k.htm |
 
+## 2026-09-14: THE STOP RULE HOLDS A FOURTH RUN — AND THE EDGAR SCHOOL-NAME VEIN WAS NEVER WHAT THIS FILE THOUGHT IT WAS
+
+**The stop rule was re-tested in both forms, and the pattern below is written as a character class so the file
+cannot match its own test.**
+
+- Key form — `grep -c 'status:[ ]se[n]t' pipeline.md` → **0**.
+- Column form — `awk -F'|' '{print $6}' pipeline.md`, tallied → **44 `drafted` · 33 `sourced` · 0 `sent`.**
+
+**The column form is the load-bearing one** and it agrees with the key form for the third consecutive run.
+**The judge lane stays CLOSED to new asks. Nothing was re-dated. BB, AE, AU and AP keep Wed 2026-09-09 in the
+past, unsent.** Neither draft written below is a judge ask.
+
+### NET-NEW VERIFIED THIS RUN: ZERO. That is the report, not a shortfall to apologise for.
+
+Four names cleared a seat test and **every one of them failed the class-year or current-seat field**. They are in
+`unverified.md` with the blocked field named. The gate was not loosened to produce a number.
+
+**The one name that looked like the find of the run was already on file.** A search surfaced
+**Henry "Hank" F. D'Alessandro '85** — Morgan Stanley MD, Vice Chairman of North America Private Credit, and
+**Chair of Seton Hall's Board of Regents** — with a perfect five-field record. He is **row 59 of this file**, banked
+with the identical source URL. The same happened with **Mary Pat Christie M.B.A. '92** (row 61) and
+**James P. Cullen** (row 101). **Three independent re-derivations of names this file already holds is a good sign
+about the CRM and a bad use of a run** — the lesson is written into the surface notes below.
+
+### THE FINDING: `"Seton Hall University"` in EDGAR is mostly the University's own municipal debt
+
+The 2026-09-12 block closed the EDGAR full-text vein at **562 filings across ten form types**. That number was
+correct and the conclusion drawn from it was too generous. Queried without a form restriction, the phrase
+**`"Seton Hall University"` returns 9,428 filings** — sixteen times what was swept. The remaining ~8,900 were
+never read, which would normally mean the vein was closed prematurely.
+
+**It was not, and here is why.** The dominant population of that phrase in EDGAR is not alumni biographies. It is
+this, repeated across every New Jersey municipal bond fund's schedule of investments:
+
+> *"New Jersey Educational Facilities Authority, Revenue Bonds, **Seton Hall University**, Series 2013D"*
+> *"New Jersey Educational Facilities Authority — **Seton Hall University** 4.00% 7/1/2041"*
+
+**The University is an issuer.** Its name appears in EDGAR far more often as a line in a bond portfolio than as a
+line in a bio. **This reconciles the two numbers:** the 09-12 sweep read the form types where bios live and missed
+almost nothing, because the un-swept remainder is overwhelmingly holdings tables.
+
+**The operational consequence, for every future run:** *do not query EDGAR by the school name.* Two better queries
+were run this pass, and both are now closed:
+
+| Query | Filings | Unique Seton Hall context blocks | Net-new verified |
+|---|---|---|---|
+| `"Stillman School of Business"` | **491** (all fetched, 479 parsed) | **146** | **0** |
+| `"Seton Hall University"` ANDed with each of **35 target firm names**, 2023+ | **548 unique** (532 parsed) | **219** | **0** |
+
+**Surface (a) from the 09-12 hand-off — "query EDGAR by FIRM NAME instead of school name" — is now worked and
+CLOSED.** The mechanic is real: EDGAR full-text ANDs multiple quoted phrases, so
+`q="Seton Hall University" "Jefferies"` is a legitimate firm-scoped query and it runs. **It produced no verified
+name.** Firms probed: Jefferies, Lord Abbett, PGIM, Guggenheim, Cantor Fitzgerald, StoneX, Piper Sandler, Stifel,
+BTIG, Oppenheimer, Raymond James, Neuberger Berman, Cohen & Steers, Virtus, MetLife IM, New York Life Investment,
+Nuveen, Brandywine, First Eagle, Angelo Gordon, Blue Owl, Apollo, Ares, Golub, Antares, MIAX, Cboe, Nasdaq, ICE,
+Tradeweb, MarketAxess, Virtu, Jane Street, Susquehanna, Millennium, Balyasny, Point72, Schonfeld. **Do not re-run
+this.** Every markets name it surfaced was already banked: Salzillo, Disbrow, Gatto, Ferguson, both Gonnellas,
+Gerges, Cullen, Della Volpe, D'Alessandro.
+
+### Corrections carried by this run's sources
+
+- **Matthew Salzillo (SLC Management) — the DEGREE SUBJECT is now printed, and it is not Finance.** Three 2024–2026
+  filings carry: *"Mr. Salzillo earned his M.B.A. in Finance from Rutgers University and **Bachelor of Science in
+  Marketing from the Stillman School of Business at Seton Hall University**."* Earlier filings (2014–2017) said only
+  *"a B.A. from the Stillman School of Business"* — **so this file's older note that his degree subject was
+  unprinted is superseded, and any future row must say Marketing, not Finance, and B.S., not B.A.** His seat also
+  upgrades off the **2026-02-27** filing and a **2026** N-2/A: *"Managing Director and Portfolio Manager at SLC
+  Management focusing on Treasuries, agencies, and the credit sector… he trades across all sectors in short,
+  intermediate, long, and very long maturities. Matt leads the monitoring of the new issue market for the team."*
+  **He is still NOT promoted — the class year is still the blocked field**, and the 09-12 refusal of the
+  "Michael Salzillo '02" merge stands untouched.
+- **Alan Kirshenbaum (Blue Owl CFO) — the 09-10 exclusion is CONFIRMED by Seton Hall's own words, and the actual
+  tie is now known.** SHU's 2025 new-Regents page prints: *"Kirshenbaum holds a B.S. from Rutgers University and an
+  M.B.A. from New York University's Stern School of Business. … **His son, Matthew, is an undergraduate at Seton
+  Hall** majoring in Information Technology Management."* **He is a Seton Hall parent, not an alumnus.** That is the
+  donor/Regent trap in its cleanest documented form — keep the row as an exclusion.
+- **D'Alessandro row 59, Christie row 61, Cullen row 101 — all three re-confirmed current and correctly handled.**
+  D'Alessandro's Morgan Stanley seat is independently re-confirmed by a **2026** North Haven Private Income Fund
+  filing, and his Regents chairmanship by SHU's own 2025 Regents release, which names him as sitting Board Chair.
+  **All three keep "route via Advancement, never cold."**
+
+### Surfaces CLOSED this run — do not re-work any of these
+
+- **EDGAR `"Stillman School of Business"`, by enumeration.** 491 filings, 479 parsed, 146 unique context blocks.
+- **EDGAR firm-name-ANDed queries, 35 firms, 2023+, by enumeration.** 548 unique filings, 532 parsed, 219 blocks.
+- **Wikipedia, "List of Seton Hall University alumni/people" — re-read, UNCHANGED.** The business section is still
+  the same five names (Andrews, Brennan, Kozlowski, Kurtz, Smith). **Confirms the prior closure; stop re-reading it.**
+- **STANY 2023 Conference Speaker Bios (`stany.org/2023_Conference_Speaker_Bios`).** All **50** speaker bios read.
+  **Zero Seton Hall.** This is part of surface (c) and that part is now closed.
+- **`shu.edu/business/notable-alumni.html` — 404.** The nav link exists, the page does not.
+- **`advancement.shu.edu/connect/famous-people-of-seton-hall.html` — 404.**
+- **`shu.edu/business/alumni-leaders.html` — re-read, produced nothing new.** Jim O'Brien '82, Lovelette, Karl,
+  Buccino, Manetta, Miu and Fitzpatrick are all already on file. The `shu.edu/business/alumni-*` profile family was
+  closed by CDX enumeration on an earlier run and that closure holds.
+- **The Board of Regents vein is confirmed FULLY MINED.** Both live Regents-announcement pages were read end to
+  end. Every alumnus-Regent in a markets seat they name — D'Alessandro '85, Christie M.B.A. '92 — is already banked,
+  and the only new name is Kirshenbaum, who is the parent exclusion above.
+
+### Surfaces OPENED, not closed — hand these to the next run
+
+- **`stany.org/board` — the STANY Officers, Directors and Consultants roster is a LIVE vein and is not the
+  conference-speaker archive.** It printed a Seton Hall tie on the first read (Shannon Fitzgerald, see
+  `unverified.md`). **The speaker archive is closed; the governance roster is not.** Work the STA national board and
+  the other STANY years.
+- **The two Seton Hall Magazine PDFs (Spring 2020, Fall 2023) are STILL blocked — third consecutive run — and the
+  reason is now precisely identified.** `blogs.shu.edu` **is up**: `.../files/2011/02/winter2001.pdf` downloaded
+  clean at 2.8 MB this run. The Internet Archive is **still 503 Temporarily Offline**, and CDX is the only thing
+  this lane has ever used to learn the real filenames. **The blocker is the filename lookup, not the host.** Next
+  run: get the filenames from the magazine's own WordPress archive index instead of CDX, and the two issues fall.
+- **Fall 2023 exists on issuu** at `issuu.com/setonhallmagazine/docs/seton-hall-magazine-fall-2023`. Its
+  `reader3.isu.pub/.../reader3_4.json` endpoint returns page metadata over `--compressed`, but the text layer lives
+  in binary `.bin` files. **Not worth an agent run; noted so nobody rediscovers it.**
+- **`blogs.shu.edu/stillmanexchange/tag/alumni/` is unchanged — 403 Cloudflare, still a one-minute logged-out
+  browser job for Kenneth.** Not attempted this run, per the standing instruction.
+
+### THE COSTLY LESSON OF THIS RUN, written down so it is not repeated
+
+**Three of this run's strongest "finds" were names already in this file**, reached by a different route and
+re-verified from scratch at full cost. This CRM is now large enough that **a name must be grepped against
+`pipeline.md` and `unverified.md` BEFORE it is verified, not after.** The check costs one command. The
+verification costs a quarter of a run.
+
+---
+
+## Drafts written 2026-09-14 — BL and BM. NOTHING HAS BEEN SENT. Kenneth sends every one.
+
+**Neither is a judge ask** — the stop rule is live and was re-tested above. **Neither states an AUM figure**
+($155,000 on the fund's own site vs $630,000 on Seton Hall's 2025-26 Stillman page; both are Seton Hall's own and
+the conflict is unresolvable from the web, so both drafts use the **Regents-governance line** instead). **Neither
+states a terminal count** (12 vs 14, contested — copy says "thirty-seat" or nothing). **Neither states an analyst
+headcount** (retired 2026-08-19).
+
+**Both character counts below were produced by an actual `len()` call.** BL first came in at **301** and was
+trimmed to 291 — the second time in four runs that a note has landed within one character of the ceiling, which is
+exactly why the count is mandatory and never asserted.
+
+**Neither draft asserts a class year.** Makkar's '17 is a **name-matched** merge (one notch below firm-matched) and
+Lovelette's year is **actively contested by Seton Hall's own two pages** — the news release says M.B.A. '85, his
+profile headline says '95. A contested or name-matched year never goes into a message body.
+
+**Why these two, and why nobody else.** Every other undrafted `sourced` row was disqualified by a standing ruling
+this run deliberately did not overturn: Zanzalari '10 is flagged **`lane: recruiting-2027` — extro drafts her, not
+pirate**; McKenna '87, Torcivia '94, Tangarife '05, Roselle '81 and Barakat are the **Barakat band** (retail /
+private-client, not a markets seat); D'Alessandro, Christie and Cullen are **"route via Advancement, never cold"**;
+O'Brien '82 routes via Stillman, which would mean a sixth internal email and **the AU amendment forbids it**;
+Nicoletti '67 and Della Volpe are logged low-fit and retired from the desk. **That is the whole reason this run
+produced two drafts and not five.**
+
+---
+
+### Draft BL — Prachi Makkar '17, TPG Capital — 30-minute Zoom with two analysts, cold first touch routed through a roster she already opted into.
+
+- **Channel:** LinkedIn connection note. **No public email exists and this file does not construct one from a name
+  and a firm domain.**
+- **Character count: 291 / 300** — counted with `len()`.
+- **Suggested send date: Wed 2026-10-08.** Slots into the gap between BJ (Wed 10-01) and BK (Wed 10-15) so no two
+  reply threads open in the same week.
+
+> Kenneth Lionel, Hall Street Fund - Seton Hall's student-managed fund, S&P 500-benchmarked, reported to the Board of Regents twice a year. You're on Stillman's mentorship roster. 30 min on Zoom with two of our analysts, Thu Oct 29, 6pm - how a PE VP underwrites vs how we value. A no is fine.
+
+**Why her, and why the ask is shaped this way.** She is a **Vice President at TPG Capital** — on seat alone the best
+private-equity name this CRM has ever surfaced. But the reason the ask is cheap is not the seat, it is the roster:
+she is a **documented, opted-in, unpaid volunteer on Seton Hall's own Stillman Executive Mentorship Program**
+(re-read and still live 2026-08-19). **She has already said yes to talking to Stillman students.** This is the
+Pathfinder logic from Draft BK applied a second time — *route the ask through the programme the alumna already
+joined, rather than inventing a new obligation for her.*
+
+**The "why them" is structural, not flattery.** *"How a PE VP underwrites vs how we value"* is a true and specific
+contrast: the fund's analysts build public-market equity cases, and she underwrites private businesses with
+diligence they will never see in a 10-K. That difference is the entire content of the thirty minutes, and she will
+recognise it as a real question rather than a mail merge.
+
+**What it deliberately does not do.** It does not name her class year — **'17 is name-matched, not firm-matched**,
+and the file's own caveat says neither Seton Hall source carries the year *and* the firm in one sentence. It does
+not say "as a fellow Pirate." It does not pitch the Nov 4 panel: **that lane is suspended until a room is booked**,
+and adding a fifteenth invitation to a suspended evening is the exact accumulation the 2026-08-31 escalation
+stopped.
+
+**The cheaper fallback is inside the follow-up, not the first note** — at 291 characters there is no room, and a
+first note that offers two options reads as hedging.
+
+**Follow-up trigger — no reply by Wed 2026-10-29 → send Draft BL2** (one follow-up only, then stop):
+
+- **Character count: 241 / 300** — counted with `len()`.
+
+> Following up once on the 30 minutes. Zoom, no prep - two analysts asking what you diligence that a public-market model never shows. If that's the wrong use of your time, one of them alone works too. If neither, say so and I'll leave it here.
+
+**No reply by Wed 2026-11-19 → log `quiet`, next touch spring semester.** Do not send a third.
+
+**If she accepts,** she is also the strongest seat this file holds for the **women-in-markets panel** that
+`events.md` has flagged as unoffered for eight runs. **Do not mention that panel in the first note or the second** —
+it does not exist yet, and offering an unbooked event is how the Nov 4 list got to thirteen names.
+
+---
+
+### Draft BM — Stephen A. Lovelette, M.B.A. '85, JMB Financial Advisors, LLC — 30-minute Zoom, cold first touch. THIS TOUCH IS OVERDUE BY THIS FILE'S OWN INSTRUCTION.
+
+- **Channel:** LinkedIn connection note. **No public email exists; his sources here are two Seton Hall pages.**
+- **Character count: 280 / 300** — counted with `len()`.
+- **Suggested send date: Wed 2026-10-22.** One week behind BK (Wed 10-15), two behind BL.
+
+> Kenneth Lionel, Hall Street Fund - Seton Hall's student-managed fund, S&P 500-benchmarked, reported to the Board of Regents twice a year. You raise debt and equity for real assets; our analysts only ever see the listed side. 30 min on Zoom, Thu Nov 12, 6pm? A no is a fine answer.
+
+**Why him now: his own row has said `fall first touch` since it was written, and it is now fall.** That cell is a
+dated instruction this file gave itself and then did not execute. **Working backward from the calendar is supposed
+to surface exactly this** — not a new name, an old instruction that came due.
+
+**Why him, specifically.** He is **President of JMB Financial Advisors, LLC**, running **capital raising for JMB
+Realty and its affiliates** (currently Rush Street Gaming properties), and he **joined when JMB Realty's debt
+capital group was spun off**. Before that: the **National Division of Midlantic National Bank**, doing casino
+financing. *"You raise debt and equity for real assets; our analysts only ever see the listed side"* is a factual
+description of the gap between his desk and theirs, and it is the reason the thirty minutes is worth his evening.
+
+**He is also the warmest cold name in this batch.** Seton Hall has published him twice — a Stillman news release on
+his campaign contribution, and a profile in the `shu.edu/business/alumni-*` family — and he sits on the school's
+**Alumni Leaders** page. **The note leans on none of that**, deliberately: demonstrated warmth decides *who* gets
+asked, it does not belong in the *text* of a first touch, where it reads as leverage.
+
+**What it deliberately does not do. It asserts no class year, and that is not caution — it is a live conflict.**
+Seton Hall's news release says **M.B.A. '85**; his own Seton Hall profile *headline* says **'95**. The file has
+already recorded that the headline is wrong. **A draft that prints either number is one Seton Hall page away from
+being contradicted by another.** It also does not describe him as a "markets" person — capital raising for real
+assets is adjacent to the fund's core, and the note says what he actually does instead of inflating it.
+
+**Follow-up trigger — no reply by Wed 2026-11-12 → send Draft BM2** (one follow-up only, then stop):
+
+- **Character count: 255 / 300** — counted with `len()`.
+
+> Circling back once on the 30 minutes. Zoom, no prep - our equity analysts asking how a capital raise actually gets underwritten on the private side. If that's too much, a call with two of them is just as useful. A no is a fine answer and I won't chase it.
+
+**No reply by Wed 2026-12-03 → log `quiet`, next touch spring semester.** Do not send a third.
+
+---
+
+### Standing note attached to both
+
+If either replies and a real email address arrives in the thread, the long-form version is the same content in five
+sentences: the fund and its governance (**never an AUM figure**, until Kenneth resolves $155k vs $630k), the
+date / format / duration, who is in the room described without a number, the one specific reason it is them, the
+cheaper fallback, and the one-line out. **Do not construct an address from a name and a firm domain to get there
+faster.**
+
+**And note what this file still cannot do: there is no re-engage draft in this batch, because there is nothing to
+re-engage.** A `quiet` status requires a send, and the column tally above is still `0 sent`. **Every follow-up
+trigger written in this CRM across four months is conditional on an event that has never occurred.**
+
+
 ## 2026-09-12: THE STOP RULE HOLDS A THIRD RUN — AND THE EDGAR FUND-FORM VEIN IS NOW MINED OUT, SAME AS THE WIREHOUSE ADV VEIN
 
 ### The stop rule, re-tested with a pattern that cannot match its own record
