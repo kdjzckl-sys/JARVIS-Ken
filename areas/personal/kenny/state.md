@@ -263,3 +263,4 @@ One line per autonomous run. Newest at bottom.
 - 2026-09-13 18:15 | podcast read: regulatory/structural plumbing repricing faster than assets — policy risk not beta; index stuck at 2026-07-06 (11th consecutive stale pull) | slug: markets-podcast
 - 2026-09-14 12:32 | midday read: Amodei AI-slowdown essay (Philly Semi -6%, NVDA -3.24%) + Saudi pipeline closure (Brent $107) = dual-shock risk-off; 10Y at 4.97% (3bps from 5%); 88% FOMC hike odds Wednesday; OpenAI shelved 2026 IPO | slug: markets-midday
 - 2026-09-14 13:38 | taking the idea to business, doing the proper pay and perfect financial analysis | slug: taking-the-idea-to-business-doing-the-proper-pay
+- 2026-09-14 16:25 | close read: V-shaped reversal — 10Y tested 5% (first since 2023) without breaking market; SPX +0.9% at 7,657 / Nasdaq +1.0% / WTI $101 / NVDA $218 flat; FOMC Wed 88% hike is the flip | slug: markets-close
