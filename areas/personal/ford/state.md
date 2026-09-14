@@ -4,3 +4,4 @@
 - 2026-07-28 23:53 | reflexivity (George Soros) — epistemology → market behavior | slug: soros-reflexivity-epistemology-markets
 - 2026-08-02 14:26 | expected value vs. ergodicity (Ole Peters) — time- vs ensemble-averages | slug: ergodicity-vs-expected-value
 - 2026-08-09 09:00 | antifragility (Taleb) — convexity, optionality, barbell | slug: taleb-antifragility-convexity-barbell
+- 2026-09-14 10:36 | the map is not the territory (Korzybski) — mental models and their failure modes | slug: map-is-not-the-territory-model-failure-modes
