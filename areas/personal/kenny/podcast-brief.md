@@ -6,7 +6,7 @@
      spotify show search: "The Breakdown Blockworks David Canellis".
      Kenny OVERWRITES this file each run. Do not hand-edit. -->
 
-**Source:** The Breakdown (Blockworks · David Canellis) · **Pulled:** 2026-09-13 · **Latest episode:** 2026-07-06
+**Source:** The Breakdown (Blockworks · David Canellis) · **Pulled:** 2026-09-14 · **Latest episode:** 2026-07-06
 
 ## The through-line
 
@@ -61,14 +61,14 @@ event-risk pricing source alongside options-implied moves.
 
 ## Gaps / honesty
 
-- **This is the eleventh consecutive pull returning the same 5 episodes** (confirmed
-  again with two differently-phrased searches on 2026-09-13). Searches on
-  2026-08-27, 2026-08-28, 2026-08-31, 2026-09-01, 2026-09-02, 2026-09-05,
-  2026-09-06, 2026-09-08, 2026-09-10, and 2026-09-13 (two queries this run) all
-  return the same URIs, de-duplicated. The Spotify episode index has not advanced
-  past **2026-07-06** in 69 days. Either the index is lagging for this show
-  specifically, or the connector is caching an old result set. Kenny re-pulls each
-  run and this header date will move when fresher audio lands.
+- **This is the twelfth consecutive pull returning the same 5 episodes** (confirmed
+  again with three differently-phrased searches on 2026-09-14). Prior stale pulls
+  on 2026-08-27, 2026-08-28, 2026-08-31, 2026-09-01, 2026-09-02, 2026-09-05,
+  2026-09-06, 2026-09-08, 2026-09-10, and 2026-09-13 all returned identical URIs.
+  The Spotify episode index has not advanced past **2026-07-06** in 70 days. Either
+  the index is lagging for this show specifically, or the connector is caching an
+  old result set. Kenny re-pulls each run and this header date will move when
+  fresher audio lands.
 - Content in the analysis sections above is unchanged from the 2026-07-28 original
   write because the underlying episode set is unchanged. It is kept rather than
   blanked per the standing rule: no fabricated episodes in place of a real pull.
