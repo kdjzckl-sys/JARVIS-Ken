@@ -97,7 +97,7 @@
 # Distributed rate limiting — why in-memory counters silently multiply by instance count, and the atomic token-bucket/sliding-window designs (Redis/Upstash Lua) that survive horizontal scale  [done 2026-08-12]
 # Structured logging with PII and secret redaction by construction — field allowlists vs regex scrubbing, error-response hygiene, and keeping credentials out of disk logs and stack traces  [done 2026-09-11]
 # OAuth 2.0 scope design and token lifetime as the real trust boundary — least-privilege scope selection, why an in-process `writable:false` flag is not a boundary when the refresh token holds write scope, and revocation/rotation mechanics  [done 2026-09-12]
-Content Security Policy on the Next.js App Router — nonce-based strict-dynamic CSP, what it actually stops after output encoding, and the report-only rollout path
+# Content Security Policy on the Next.js App Router — nonce-based strict-dynamic CSP, what it actually stops after output encoding, and the report-only rollout path
 Postgres connection management under serverless/edge — PgBouncer transaction vs session pooling, prepared-statement incompatibility, and connection exhaustion in Next.js route handlers
 Algorithmic-complexity denial of service in parsers — expansion bombs, quadratic paths, and why an input-size cap is not a complexity bound; per-document budgets and wall-clock assertions as the real fix
 Scheduled-task and service-account least privilege on Windows — task ACLs, stored credential scope, script integrity on the cron surface, and what an attacker who can write one .ps1 actually gets
