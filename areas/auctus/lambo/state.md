@@ -878,3 +878,43 @@ agen | slug: context-from-jarviswikirawagentsrolls2026-09-13
 - 2026-09-14 11:33 | [Context from JARVIS/wiki/raw/agents/rolls/2026-09-13-auctus-rollup.md]
 ---
 agen | slug: context-from-jarviswikirawagentsrolls2026-09-13
+
+---
+## 2026-09-14 | Daily sweep (lambo autonomous)
+
+_Board regenerated: 1157 deals — Sourced 918, Contacted 236, Meeting 2, Won 1. Active (workable): 238._
+
+**Overdue follow-ups** — Thresholds applied: Meeting >0d past next_touch = overdue (stage weight 3); Contacted >0d past next_touch = overdue (stage weight 1). 18 deals carry explicit next_touch dates that are past. Ranked by stage weight × days overdue, capped at 10:
+
+1. **EFK Group** — meeting (3×), next_touch 2026-09-13 = **1d overdue** (12d since 09-02 meeting). Log today: "Day-12 post-meeting: Randy 09-02 outcome still unlogged; calling today to capture; if yes -> advance to proposal + draft SOW; if no -> close-lost." Randy, 609-393-5838 / hello@efkgroup.com. Score 3×1=3, but meeting-stage with an unlogged outcome is a blocking event regardless of score.
+2. **Brown Harris Stevens NJ - Hoboken** — meeting (3×), next_touch 2026-09-13 = **1d overdue**. Log today: "Calling Richard Woodhold 551-655-4130 today to send proposal; explicit stated need = lead gen; proposal built never sent; intent updated to 22." Score 3×1=3.
+3. **Blue Wolf Capital Partners LLC** — contacted (1×), next_touch 2026-08-28 = **17d overdue**. Note 8/28: "Dialed twice, no one picked up, left voicemail." (212) 488-1340.
+4. **Stone-Goff Partners** — contacted (1×), next_touch 2026-08-28 = **17d overdue**. Note 8/28: "Dialed, was busy, left voicemail." 215-805-7634 / dave@stonegoff.com. Cruise draft queued 09-10, not sent.
+5. **Atlantic Westchester, Inc.** — contacted (1×), next_touch 2026-08-28 = **17d overdue**. Note 8/28: "Bud isn't there with them anymore." Do NOT ask for Bud Hammer; redirect to Thomas J. McCarthy, VP Business Operations. (914) 666-2268 / info@atlanticwestchester.com. Cruise draft queued 09-10, not sent.
+6. **The Agency Rutherford** — contacted (1×), next_touch 2026-08-30 = **15d overdue**. Intent 39 (highest non-meeting intent in pipeline). Email: justinassociates@theagencyre.com. Phone: (201) 939-7500.
+7. **O'Neill Logistics** — contacted (1×), next_touch 2026-08-31 = **14d overdue**. Note 8/28: "No direct number." Email only: sreilly@oneilllogistics.com.
+8. **MidCap Advisors, LLC** — contacted (1×), next_touch 2026-08-31 = **14d overdue**. Live pickup 8/28 confirms number works. Douglas Hendrickson, 212-722-6547 / douglas.hendrickson@midcapadvisors.com.
+9. **CSG Partners, LLC** — contacted (1×), next_touch 2026-09-01 = **13d overdue**. Live pickup 8/28 confirms number works. Paul Fallon (COO), (646) 867-2783 / pfallon@csgpartners.com.
+10. **Levitt-Fuirst Associates, Ltd.** — contacted (1×), next_touch 2026-09-01 = **13d overdue**. Note 8/28: "Dialed, left Pat (Ken's assistant) voicemail." Phone: 914-457-4200.
+
+Also overdue outside top 10: Thalle Industries (13d), Clarion Capital Partners (12d), Tompkins Excavating Corp (12d), Murphy Brothers Contracting (12d), Thompson & Bender (11d), Garnett Station Partners (11d), A Neumann & Associates (11d), Librett Real Estate Group (6d), KeyVest LLC (6d).
+
+**Stale deals** — Thresholds applied: Meeting >7d = stale; Contacted >7d = stale. Sourced backlog not tracked (awaiting first touch by design).
+
+- **Meeting (0 stale by threshold):** EFK Group and Brown Harris Stevens NJ are 1d past next_touch — overdue above, not yet 7d stale independently.
+- **Contacted (stale no-next_touch cohort, top by urgency):**
+  - **Ed Ryan Real Estate Group** — intent 45 HOT (fit 44), **26d stale** (last touch 2026-08-19, no next_touch set). Paige Ryan (LIBOR 2027 Secretary/Treasurer-elect), 631-647-4100 (board) / 631-745-7018 (notes). No email on file. Highest-intent un-touched deal in the pipeline.
+  - **All Island Property Options** — intent 32 HOT (fit 44), **26d stale** (last touch 2026-08-19, no next_touch set). DM email surfaced: jason@rentaloptionsmgmt.com. Jason is the decision-maker. Phone: 631-565-7899.
+  - **Blue Island Homes** — warm (fit 50 / intent 16), **26d stale** (last touch 2026-08-19). (646) 678-2875.
+  - **Mission Realty** — warm (fit 40 / intent 20), **26d stale** (last touch 2026-08-19). info@myrealestatemission.com / 201-359-5843.
+  - **Platinum Forbes Global Properties + 5 others (June-30 wave)** — **76d stale**, warm, no next_touch set on any.
+  - Total flagged stale: 186 active deals beyond the overdue set per board. Structural gap unchanged — follow-up discipline is the lever.
+
+**Signal changes (since 2026-09-13 sweep — today 2026-09-14 log entries):**
+
+1. **Keel Phase-0 (title vertical)** (log 2026-09-14) — fragment: "GATE VERDICT 09-14: confirmed yes=0 of 12 (threshold=4); Kenneth did not confirm 09-10 dial-block outcomes by gate day — treating unconfirmed as non-yes per honesty bar; GATE FAILS; kill condition met; Keel title-agency vertical formally killed; PM (property management) = next beachhead per Rolls W37 + Mercedes 09-12 convergence." Strategy shift: title-agency vertical dead; property management is the new beachhead. Surfaces to /board for kill log entry.
+2. **EFK Group** (log 2026-09-14) — fragment: "Day-12 post-meeting: Randy 09-02 outcome still unlogged; calling today to capture; if yes -> advance to proposal + draft SOW; if no -> close-lost; EFK budget checklist updated to true (bought+deployed AI platform = spend precedent)." 12 days since the meeting; outcome determines whether this is an advance or a kill. The only active meeting that could yield a proposal today.
+3. **Brown Harris Stevens NJ - Hoboken** (log 2026-09-14) — fragment: "Calling Richard Woodhold 551-655-4130 today to send proposal; evidence from prior convo: uses ChatGPT + digital staging + property analysis; explicit stated need = lead gen; proposal built never sent; intent updated 4->22 on expressed-need evidence." Intent updated to 22 on prior expressed-need evidence. Proposal delivery is the single blocking action.
+4. **Stanton Company REALTORS** (log 2026-09-13) — fragment: "ROOT CAUSE FIXED: reconcileStagesFromLog treated lost (stage index 6) as forward progress past won (5)." Board now permanently reflects Stanton as Closed-Won at $3,000 ACV. Root cause addressed in stageReconcile.mjs. No prospect action required.
+
+No new objections, budget cycles named, or explicit "not now" in the contacted pool since the 09-13 sweep. Inbox: README only.

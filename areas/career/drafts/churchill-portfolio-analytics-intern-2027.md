@@ -6,12 +6,12 @@ role_status: open
 eligible: yes
 score: 84
 closes: 2026-09-23
-days_left: 10
+days_left: 9
 apply_url: https://tiaa.wd1.myworkdayjobs.com/Search/job/New-York-NY-USA/Churchill-Summer-Internship--Portfolio-Analytics_R260800505-1
 cv_variant: "FINANCE"
 cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - FINANCE.pdf"
 source_role_file: areas/career/roles/churchill-portfolio-analytics-intern-2027.md
-generated: 2026-09-13
+generated: 2026-09-14
 review: pending
 reviewed_on: ""
 submitted: ""

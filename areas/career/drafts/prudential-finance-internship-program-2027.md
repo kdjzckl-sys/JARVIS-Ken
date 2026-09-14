@@ -6,12 +6,12 @@ role_status: open
 eligible: yes
 score: 78
 closes: 2026-09-28
-days_left: 15
+days_left: 14
 apply_url: https://pru.wd5.myworkdayjobs.com/Careers/job/Newark-NJ-USA/Prudential--2027-Corporate--Finance-Internship-Program--FIP-_R-124881
 cv_variant: "FINANCE"
 cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - FINANCE.pdf"
 source_role_file: areas/career/roles/prudential-finance-internship-program-2027.md
-generated: 2026-09-13
+generated: 2026-09-14
 review: pending
 reviewed_on: ""
 submitted: ""

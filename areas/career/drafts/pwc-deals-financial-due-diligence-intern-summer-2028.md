@@ -6,12 +6,12 @@ role_status: open
 eligible: yes
 score: 81
 closes: 2026-10-02
-days_left: 19
+days_left: 18
 apply_url: https://jobs-us.pwc.com/us/en/job/PUVPUIUS760014WDEXTERNALENUS/Deals-Financial-Due-Diligence-Intern-Summer-2028
 cv_variant: "FINANCE"
 cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - FINANCE.pdf"
 source_role_file: areas/career/roles/pwc-deals-financial-due-diligence-intern-summer-2028.md
-generated: 2026-09-13
+generated: 2026-09-14
 review: pending
 reviewed_on: ""
 submitted: ""

@@ -242,3 +242,8 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-09-14 11:43] chairman ran — JARVIS/wiki/raw/agents/chairman/morning-digest-2026-09-14.md (turns=16, cost=$0.7529)
 [2026-09-14 11:45] Vision→Ultron (Wire 2): postgres-connection-management-serverless-pooling applies to auctus, alt-ego, jarvis — consider a focused mini-audit for this class. Brief: JARVIS/wiki/raw/agents/vision/2026-09-14-postgres-connection-management-serverless-pooling.md
 [2026-09-14 11:46] vision ran — JARVIS/wiki/raw/agents/vision/2026-09-14-postgres-connection-management-serverless-pooling.md (turns=15, cost=$5.8926)
+- [2026-09-14 11:56] I may put incentivize people to bring
+- [2026-09-14] **MODEL PIN DEAD.** DEAD SEATS: nissan, aston, extro, pagani, mercedes, lambo, kenny, bolt, midas, ultron, structuro, ferrari, bugatti, bmw, ford, vision - these Hermes seats have no working model. Run /models probe then /models bench. Detail: runtime/modellab/pin-check.log
+[2026-09-14 12:02] inbox-processor FAILED — API unknown: API Error: Can't reach the API server ΓÇö check your internet or DNS (ENOTFOUND)
+[2026-09-14 12:05] spotter FAILED — API unknown: API Error: Can't reach the API server ΓÇö check your internet or DNS (ENOTFOUND)
+[2026-09-14 12:12] mercedes FAILED — API unknown: API Error: Can't reach the API server ΓÇö check your internet or DNS (ENOTFOUND)

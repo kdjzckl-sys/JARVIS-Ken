@@ -6,12 +6,12 @@ role_status: open
 eligible: yes
 score: 85
 closes: 2026-09-12
-days_left: -1
+days_left: -2
 apply_url: https://form.typeform.com/to/ghysMPIY
 cv_variant: "AI FOUNDER"
 cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - AI FOUNDER.pdf"
 source_role_file: areas/career/roles/anthropic-claude-builder-club.md
-generated: 2026-09-13
+generated: 2026-09-14
 review: pending
 reviewed_on: ""
 submitted: ""

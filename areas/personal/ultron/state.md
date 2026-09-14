@@ -37,3 +37,4 @@
 - 2026-09-11 22:08 | [Context from areas/auctus/mercedes/2026-09-10-weekly-pulse-run-your-standard-me | slug: context-from-areasauctusmercedes2026-09-10-weekl
 - 2026-09-11 22:39 | [audit mode] Mini-audit (Wire 2): the attack class 'structured-logging-redaction | slug: audit-mode-mini-audit-wire-2-the-attack-class-st
 - 2026-09-12 11:21 | [audit mode] Mini-audit (Wire 2): the attack class 'oauth-scope-token-lifetime-t | slug: audit-mode-mini-audit-wire-2-the-attack-class-oa
+- 2026-09-14 11:50 | [audit mode] Mini-audit (Wire 2): the attack class 'postgres-connection-manageme | slug: audit-mode-mini-audit-wire-2-the-attack-class-po
