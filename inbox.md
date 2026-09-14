@@ -3,6 +3,7 @@
 _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing note._
 
 - [morning-digest] JARVIS/wiki/raw/agents/chairman/morning-digest-2026-09-13.md — overnight fleet rollup
+- [morning-digest] JARVIS/wiki/raw/agents/chairman/morning-digest-2026-09-14.md — overnight fleet rollup
 
 ## For your task tool
 
@@ -237,3 +238,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-09-14T11:29:23] [P1] chairman escalation — alt-ego: Maybach question 09-13 19:01 unanswered: post reel #1 as-is (CTA may still be save-first per maybach read) vs hold and regenerate corpus; 41/41 reels claimed ready by 09-11 update but maybach sees CTA defect — Kenneth must decide; reply file runtime/agent-replies/20260913-190123-maybach-0.md  Brief: JARVIS/wiki/raw/agents/chairman/2026-09-14-executive-brief.md
 [2026-09-14 11:32] chairman ran — JARVIS/wiki/raw/agents/chairman/2026-09-14-executive-brief.md (turns=25, cost=$1.3647)
 - [2026-09-14 11:33] pages and I realized I really loved edit people's work and kind of like twist and help people develop their own writing skills. And then from there I just started pitching team mode when I was like
+[2026-09-14 11:40] pirate ran — JARVIS/wiki/raw/agents/pirate/2026-09-14-edgar-is-an-issuer-not-an-alma-mater.md (turns=6, cost=$12.347)
