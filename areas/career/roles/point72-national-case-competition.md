@@ -151,3 +151,11 @@ conversation.
   *"The deadline for registration is October 1, 2026."* Full timeline confirmed - case assignment
   10-02, presentation due 10-12, finalists 10-26, final presentation 11-09, New York finals
   11-12/13. **Unchanged. 19 days.**
+- 2026-09-14 - **Deadline and eligibility re-verified first-party.** Point72's own Greenhouse board
+  API (job 8726366002, HTTP 200, `updated_at 2026-08-21`). Verbatim: *"The deadline for registration
+  is **October 1, 2026**."* - *"Form a team of two to four students from the same U[niversity]"* -
+  *"All team members must be in their **first or second year of university** (no third-year or higher
+  students are eligible)."* - *"The team captain will be responsible for submitting one application
+  on behalf of the team and upload a resume for each member."* **17 days. He is a second-year, so he
+  is eligible. The binding constraint is not the form - it is finding two to three Seton Hall first-
+  or second-years who will actually build a pitch.**

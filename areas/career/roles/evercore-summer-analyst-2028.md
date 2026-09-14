@@ -421,3 +421,14 @@ room the answer it wants.
 - 2026-09-12 - **Reviewer independently checked Exxon/Pioneer against the public record and
   confirmed it clean**: $59.5bn all-stock equity value, $64.5bn enterprise value including net debt,
   announced 2023-10-11. The figures on the resume are right.
+- 2026-09-14 - **Re-verified first-party, requisition 3220. Unchanged. 62 days.** HTTP 200, 38,546
+  bytes. Same window and same gates as the ISI requisition: open 2026-09-09, close 2026-11-15,
+  *"graduation date between December 2028 and June 2029"*, *"maximum of two applications"*,
+  *"will not be reviewed on a rolling basis."*
+  > **NEW STATED FACT, AND THE 09-12 PASS RECORDED ITS ABSENCE:** *"Expected Base Salary Range:
+  > **$120,000 - $120,000**"* is on this requisition today. The 09-12 pass wrote *"None stated on the
+  > M&A one"* - a consequence of the same truncating extraction that produced the reviewer false
+  > positive on the ISI figure. **It was hunter's extractor, not Evercore's page.** Full-page
+  > extraction is now the standing method and it recovered the number on the first try.
+  > **M&A pays $5,000 more than ISI S&T for the same summer.** Stated, not inferred, and it is a fact
+  > Kenneth should have before he spends key one of two.

@@ -346,3 +346,10 @@ application tells them.**
   HTTP 200. **Still blocked on exactly one thing: the named investment pick, which is his to make
   and which hunter will not invent.** Research remains parked in
   `areas/career/drf-investment-pick-prep.md`.
+- 2026-09-14 - **Deadline re-verified first-party. Unchanged. 3 DAYS.** `join.dormroomfund.com`
+  HTTP 200, verbatim: *"The deadline to apply is **11:59PM ET on 9/17** for applicants to NY &
+  Midwest, Philly & Southeast, and Boston & Northeast teams, and 11:59PM PT on 10/1 for applicants
+  to SF & West Coast team. Apply ASAP, as applications will be reviewed on a rolling basis!"* and
+  *"Applications close 09/17 for Philly & Southeast, NY & Midwest, and Boston & Northeast, and 10/1
+  for SF & West Coast."* **He is NY & Midwest: 2026-09-17.** The rolling clause means the effective
+  deadline is earlier than the stated one. **This is now slot 1 and the nearest wall on the board.**

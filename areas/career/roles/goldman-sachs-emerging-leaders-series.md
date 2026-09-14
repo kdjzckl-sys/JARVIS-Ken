@@ -308,3 +308,9 @@ it can be closed truthfully.**
   absent from the resume text layer on an application to the Sales and Trading track. **They are
   absent because he has never worked on such a desk.** Writing them in to satisfy a parser is
   fabrication under ROLE-SPEC. The gap is closed in the prose, where it can be closed truthfully.
+- 2026-09-14 - **Deadline re-verified first-party. Unchanged. 20 days.** `goldmansachs.com` HTTP 200,
+  verbatim from the page's own APPLICATION DETAILS card: *"Applications are open now and will close
+  on **Sunday, October 4 at 11:59pm ET**."* Population confirmed verbatim: *"The Emerging Leaders
+  Series prepares **second-year undergraduate** and master's students for future internship
+  opportunities at Goldman Sachs."* **He is a second-year undergraduate.** Deferred above the cap on
+  date order, not on merit - it is the highest-scoring deferred item that is not Evercore.

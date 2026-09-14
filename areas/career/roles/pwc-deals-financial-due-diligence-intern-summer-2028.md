@@ -280,3 +280,10 @@ Drawn only from `content.py`. **The Acquisition Network block leads, because it 
 
   **`date_confidence: estimated` still stands.** Nothing retrieved today states a close date for
   THIS requisition; the Oct 2 date remains PwC's Destination CPA deadline, which this is not.
+- 2026-09-14 - **Re-checked first-party; the estimate stands and is still an estimate. 18 days.**
+  `pwc.com/us/en/careers/application-deadlines.html` HTTP 200, unchanged verbatim - three deadlines
+  stated, none of which covers this requisition: MBA senior associate 2026-09-18; *"2027 undergraduate
+  intern and associate opportunities"* 2026-09-25; *"2028 opportunities associated with Destination
+  CPA"* 2026-10-02. **This is a 2028 opportunity that is not Destination CPA.** The requisition page
+  itself (HTTP 200, 112,964 bytes) still states no deadline of its own. `date_confidence: estimated`
+  is correct and unchanged.

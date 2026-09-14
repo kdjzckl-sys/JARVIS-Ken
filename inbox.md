@@ -251,3 +251,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - [2026-09-14 12:20] feed-puller dropped 5 new clipping(s) into the triage queue
 - [2026-09-14 12:22] [CLIP-DEFER] **China's Regulators Take Aim at \"AI Boyfriends\"** -- brief at queue/clippings/2026-09-14-chinas-regulators-take-aim-at-ai-boyfriends.md
 - [2026-09-14 12:32] to another public school on a bit their gifted program, on a prep prep prep.
+[2026-09-14 12:37] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-09-14-markets-midday.md (turns=5, cost=$1.4015)

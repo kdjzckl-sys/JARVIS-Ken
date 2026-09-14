@@ -195,3 +195,7 @@ matches. No ask generated; extro is 23 drafts deep unsent.
   The traction gate is also re-confirmed verbatim - *"You've established product-market fit and are
   currently generating revenue"* - and **Auctus has never signed a client, so he does not clear it.**
   `watch` / `revisit: 2026-10-06` stands.
+- 2026-09-14 - **Re-verified first-party. Still closed, and the reopen month is now stated on the
+  page.** `futurefounders.com/fellowship/` HTTP 200, verbatim: *"Applications for the Fellowship are
+  currently closed. Join our waitlist to be the first to know when applications reopen in **October
+  2026**."* **`revisit: 2026-10-06` is correct and unchanged.** No action this pass.

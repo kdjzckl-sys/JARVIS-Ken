@@ -176,3 +176,14 @@ to the October instance.
 - 2026-09-08 — `revisit: 2026-10-06`, i.e. the day before the next deadline, not the day of.
 
 - 2026-09-08 (JARVIS) — **`apply_url` upgraded http:// -> https://, and it was never drift.** The sweep has reported this file as `[FAIL] REFUSED_SSRF` every run. That code is `bin/career/boards.py`'s own SSRF gate refusing a non-https scheme — **a fact about the URL we stored, not about the employer's page.** The identical URL returns **200 over https**, verified today. Three Deutsche Bank files carried this, so 3 of the 4 daily "URL drift" alarms were our own guard, reported as the posting's failure. A checker that cries wolf three times out of four is a checker nobody reads.
+- 2026-09-14 - **Session date re-verified first-party; the registration close is still an inference
+  and is labelled as one.** Deutsche Bank's own events feed
+  (`project-ouroboros-p-pub.s3.amazonaws.com/db/feeds/events.xml`, HTTP 200, 243,198 bytes) carries
+  event **8566**, *"Deutsche Bank Early Careers Recruitment Info Session"*, **2026-10-08 16:00:00 to
+  2026-10-08 17:00:00**, Virtual, registration URL `db.recsolu.com/.../uTnVHqbf3dEnDrzaHzD28A`.
+  **Session date confirmed 2026-10-08.**
+  > **`closes: 2026-10-07` is NOT in the feed.** It is the day-before pattern taken from the 09-08
+  > instance, whose Yello page stated *"Registration Deadline: 11:59pm EST, September 7th, 2026"*.
+  > The feed exposes no registration-deadline field, and the Yello form is a 529-byte client-rendered
+  > shell this pass cannot read. **The date stays, `date_confidence` stays `estimated`, and it is
+  > flagged here rather than quietly promoted to stated.**

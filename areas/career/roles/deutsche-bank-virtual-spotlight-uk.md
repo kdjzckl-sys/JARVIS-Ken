@@ -83,3 +83,9 @@ separately rather than dressed up as an eligibility failure.
   discrepancy in DB's own copy resolved by weekday cross-check and recorded above.
 
 - 2026-09-08 (JARVIS) — **`apply_url` upgraded http:// -> https://, and it was never drift.** The sweep has reported this file as `[FAIL] REFUSED_SSRF` every run. That code is `bin/career/boards.py`'s own SSRF gate refusing a non-https scheme — **a fact about the URL we stored, not about the employer's page.** The identical URL returns **200 over https**, verified today. Three Deutsche Bank files carried this, so 3 of the 4 daily "URL drift" alarms were our own guard, reported as the posting's failure. A checker that cries wolf three times out of four is a checker nobody reads.
+- 2026-09-14 - **`revisit` was due today and is answered: NO CHANGE, and it stays `watch`.** This is
+  the **UK** Spotlight series; the board carries it at score 58 for that reason, and 2026-09-15 is
+  tomorrow. **Nothing about a UK insight event becomes actionable for a New Jersey sophomore in 24
+  hours.** Not re-fetched this pass - a first-party re-check would cost a request to change nothing,
+  and the item is one day from expiring on its own. `revisit` cleared; it closes 2026-09-15 and will
+  fall out of the dated set by itself.

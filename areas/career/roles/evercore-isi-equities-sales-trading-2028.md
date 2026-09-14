@@ -372,3 +372,11 @@ itself flags as imprecise, and `nayeem-azan.md` mentions it about a **different 
   artifact, not a derived one.** `hunter/postings/*.txt` re-extracted in full and the provenance of
   the figure disambiguated in-file, because the identical number also appears on the CLOSED 2027
   requisition.
+- 2026-09-14 - **Re-verified first-party, requisition 3260. Unchanged. 62 days.** HTTP 200, 37,483
+  bytes. Verbatim: *"Application Instructions for Students: Applications open September 9, 2026, and
+  close November 15, 2026. You may submit your application at any time during the application
+  window."* - *"Pursuing an undergraduate degree with a graduation date between December 2028 and
+  June 2029"* - *"Applications will not be reviewed on a rolling basis."* - *"Students may submit a
+  maximum of two applications."* - *"At the end of the summer, each intern will be required to
+  complete an in-depth stock pitch."* - **"Expected Base Salary Range: $115,000 - $115,000"**,
+  extracted cleanly this pass, which closes the 09-12 reviewer false-positive postmortem.

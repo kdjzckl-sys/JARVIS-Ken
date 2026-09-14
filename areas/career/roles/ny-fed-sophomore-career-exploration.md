@@ -417,3 +417,17 @@ not a hidden condition.
 - 2026-09-12 - **Same resume-bullet defect as Churchill, same fix.** The Seton Hall Accounts Payable
   entry is **not on the shipped `FINANCE.pdf`**. It stays in the two cover letters, where it reads
   as context rather than as a resume line, and is flagged where it was listed as a bullet.
+- 2026-09-14 - **Deadline re-verified first-party on BOTH desks. Unchanged. 14 DAYS.** NY Fed Workday
+  CXS JSON, both requisitions HTTP 200, both `canApply true`:
+  - **R-0000033100** (Executive Office - Process Simplification & Automation - Sophomore):
+    `startDate 2026-09-01`, `endDate` **null**, body text *"To Apply: The application deadline is
+    September 28th, 2026 (11:59 PM EST)"*.
+  - **R-0000033121** (Corporate Group - Sophomore): `startDate 2026-09-01`, `endDate`
+    **2026-09-29**, `timeLeftToApply "14 days left to apply"`, body text *"The application deadline
+    is September 28th, 2026 (11:59 PM EST)"*.
+  > **The two desks do not state the deadline the same way.** One has no structured end date at all;
+  > the other's structured field says **09-29** while its own prose says **09-28**. **The board
+  > carries 2026-09-28** - the prose, and the earlier of the two. Recorded so a future pass does not
+  > "correct" it upward off the Workday field and hand him a day that may not exist.
+  Both descriptions confirm the population verbatim: *"gives undergraduate **sophomores** the
+  opportunity to gain valuable work experience at a unique institution."*

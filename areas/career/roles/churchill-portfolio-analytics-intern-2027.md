@@ -364,3 +364,12 @@ returned.** Do not paper over it — they will find out in fifteen seconds.
   entry** - `fit.py` dropped it, plus Primerica and Crowe, to hold one page, even though
   `make_all.finance()` builds all three. Flagged in-place. **The resume was not regenerated - that
   is Kenneth's call, not this board's.**
+- 2026-09-14 - **Deadline re-verified first-party. `endDate` unchanged at 2026-09-23. 9 DAYS.**
+  TIAA Workday CXS JSON (HTTP 200, 12,723 bytes): `startDate 2026-08-28`, `endDate 2026-09-23`,
+  `canApply true`, `postedOn "Posted 17 Days Ago"`, `jobReqId R260800505`.
+  > **ONE INTERNAL DISAGREEMENT, AND IT FAVOURS THE EARLIER DATE.** The same record's own countdown
+  > widget reads **`timeLeftToApply: "8 days left to apply"`**, which from 2026-09-14 lands on
+  > **2026-09-22**, not 2026-09-23. `closes:` stays at the structured `endDate` because that is the
+  > stated field - **but plan for 09-22.** This is the Anthropic lesson in a second costume: where a
+  > posting states its own deadline twice and the two disagree, the earlier one is the one that can
+  > cost him the cycle.

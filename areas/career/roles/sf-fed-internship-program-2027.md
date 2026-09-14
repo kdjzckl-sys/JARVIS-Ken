@@ -111,3 +111,9 @@ deadline is 2026-10-15. If no, it stays `watch` and is closed out on 10-15 with 
   scoring nuance.** Eligibility is 35/35 and nothing about the fit is weak except where it is.
 - 2026-09-08 — **`revisit: 2026-09-14`**, the stated open date, so the six-day gap does not turn into
   a missed window the way Goldman's `revisit: 2026-09-01` did this pass.
+- 2026-09-14 - **`revisit` was due today and is answered: stays `watch` at 69, one point under the
+  packet bar.** Closes 2026-10-15 (31 days). **The cap is logistics and it does not move:** San
+  Francisco is not compatible with a Seton Hall courseload, and the New York Fed's sophomore
+  programme - same institution family, same work, 14 days out, score 86 - is live in slot 4 of the
+  queue. **Working the SF requisition while the NY one is open would be spending the scarcer resource
+  on the worse seat.** `revisit: 2026-10-08` if NY Fed comes back negative before then.

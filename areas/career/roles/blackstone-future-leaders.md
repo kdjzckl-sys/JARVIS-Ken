@@ -186,3 +186,12 @@ tense and stop talking.** Two takes maximum — the third is always worse.
   in fact a Friday**, so the stated weekday and date agree — the cross-check that would have
   caught a stale-year copy error. Pymetrics + digital interview must be COMPLETE by the deadline,
   which is why this is a ~35-minute item and not a five-minute one.
+- 2026-09-14 - **Deadline AND eligibility re-verified first-party. Unchanged. 25 days.** Blackstone
+  Workday CXS JSON (HTTP 200, 9,745 bytes), `startDate 2026-08-31`, `canApply true`, `jobReqId
+  45140`. Verbatim: *"The deadline to apply is **11:59PM EST on Friday, October 9, 2026**."* -
+  *"Blackstone's Future Leaders Program is open to current **sophomores graduating between Fall 2028
+  - Spring 2029**, who are interested in exploring careers in financial services."* **He graduates
+  May 2029 - inside the window.** Also stated: *"your application is not considered complete until
+  all steps above have been actioned"*, and those steps include **Pymetrics Games and a Digital
+  Interview** by the same deadline. **That is not a ten-minute application, and the queue estimate
+  must say so when this enters a slot.**
