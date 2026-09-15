@@ -1909,3 +1909,28 @@ Three content-empty auto-feed stubs from the Jul-8 overnight batch, all title + 
 - Updated: `pages/entities/auctus-systems-and-ops.md` — source added to frontmatter; delivery surface #41 comment added
 - Updated: `pages/entities/jarvis.md` — source added to frontmatter; last_updated bumped
 - Updated: `index.md` — new source row (Sources, top) + new concept row (Concepts, under mcp-agent-evaluation)
+
+## [2026-09-15] ingest | Utilitarianism — Business Ethics Ch. IV + 3 lecture videos + 4 AI-ethics case studies
+
+- New raw source: `raw/manual/2026-09-15-utilitarianism-chapter-and-ai-ethics-cases.md` — 765-line study compilation built from the course PDF (Ch. IV read end-to-end) plus seven video transcripts. Also rendered to `~/Downloads/Utilitarianism-Notes-2026-09-15.pdf` (38pp).
+- New source page: `pages/sources/2026-09-15-utilitarianism-chapter-and-ai-ethics-cases.md` (mature).
+- New concept: `pages/concepts/utilitarianism.md` (draft) — GHP, hedonistic calculus (all seven variables), higher/lower pleasures + competent-judges test, Harm Principle, act vs. rule, the four canonical objections, Marx's "shopkeeper ethics."
+- New concept: `pages/concepts/objective-specification-problem.md` (draft) — Stuart Russell. Control comes from the machine's *uncertainty* about the true objective; certainty produces "psychopathic behavior." This is the page that carries the philosophy↔AI bridge.
+- New entity: `pages/entities/mill-utilitarianism.md` (draft) — the 1861–63 primary text.
+- New entity: `pages/entities/unesco.md` (stub) — AI-governance actor. Flagged TODO: built from one panel video, not UNESCO's own Recommendation on the Ethics of AI. Pull the primary instrument before treating any position as formal.
+- Updated `pages/entities/philosophy-domain.md` — two concepts indexed; source added. **First source where the movement runs philosophy → AI** rather than AI → philosophy (contrast Artificial Leviathan, which ran Hobbes through LLM agents).
+- Updated `pages/concepts/philosophy.md` — replaced the empty "to populate" block with an actual schools/figures table. The "big three" ethics rail now exists, with Kant and Aristotle named as the obvious next two pages (Chs. III and V of the same reader).
+- Updated `pages/concepts/ai-governance-legitimacy.md` — added **exclusion as a fourth failure site**, distinct from opacity and private power: there is no authority relation to contest because the system does not represent you at all. UNESCO: *"you are deleted. You don't exist."* Contestation presupposes a contestant the system can recognize.
+- Updated `pages/people/kenneth.md` — new "Coursework feeding the wiki" section. First sustained route by which the compass's "be deeply educated in philosophy" goal produces pages rather than intentions.
+- Updated `index.md` — 1 source row, 2 entity rows, 2 concept rows.
+
+**Three defects found in the course text, verified against the videos** (kept on the source page, not sanded off):
+1. The reader's definition of "act utilitarianism" is non-standard and effectively inverted — it describes what is structurally rule utilitarianism.
+2. The reader lists 5 components of Bentham's felicific calculus in one section and 6 in another; there are 7. The two dropped — *certainty* and *propinquity* — are exactly what the reader's own "consequence prediction" objection attacks.
+3. Section 7 promises five objections and delivers four; "Human Nature" is in the header and never written.
+
+**One genuine contradiction, left unresolved by design:** does utilitarianism protect individual rights? Frost says aggregate outranks rights and "any action can be morally justified"; Then & Now says "the first principle of utility is the protection of the rights of all"; the reader treats liberty as an "add-on." Three readings of the same philosopher, tracking the live act-vs-indirect-utilitarian split. Recorded on both `mill-utilitarianism` and the source page.
+
+**Sourcing note:** the Bernard Marr video's YouTube captions are corrupted — the video's language is tagged `vi`, so ASR ran a Vietnamese model over English audio and returned fluent gibberish. Transcript regenerated locally with Whisper. Two further artifacts caught: TED-Ed's captions render **John McCarthy** as "John McAfee," and Then & Now's manual caption track covers only the first 30 seconds. Generalizable: confident nonsense in a caption track is a language-tag defect, not a bad-audio defect.
+
+**§4a connection check — PASS.** Walked all six new/updated pages: source → [[philosophy-domain]], [[mill-utilitarianism]], [[unesco]] (3 entities, 1 hop); `utilitarianism` → [[philosophy-domain]], [[mill-utilitarianism]], [[unesco]]; `objective-specification-problem` → [[philosophy-domain]], [[jarvis]]; `mill-utilitarianism` and `unesco` are themselves entities and both link [[philosophy-domain]]. No orphans.
