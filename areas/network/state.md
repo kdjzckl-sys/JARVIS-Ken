@@ -21,6 +21,44 @@ drafts_this_pass: 2  # 2026-09-15: juan-sebastian-agudelo (LinkedIn name-search,
 
 # Network
 
+## READ FIRST (50) - Second same-day pass closed the gate: draftsToday=2/2 PASS. 2026-09-15.
+
+Gate on open: `people=319/20 PASS (contacts=221, alumni=98), draftsToday=1/2 FAIL` (READ FIRST
+(49) had already drafted `juan-sebastian-agudelo.md` earlier today).
+
+**Re-examined the 3 files READ FIRST (49) flagged as "genuinely gate-clean" candidates**
+(`andrew-mancini.md`, `mark-kuehn.md`, `matthew-sosland.md`) rather than trusting that
+characterization — the "empty `blocked_by` frontmatter field" sweep that found them misses
+prose-form staging. All three turned out to be deliberately, legitimately held: Mancini is
+mid-sequence on the Alumni Board roster (Reddy→Kruse→Agudelo→**Mancini 10-05**), Kuehn is
+blocked on a question only Kenneth can answer (what he may say publicly about his
+Acquisition Network sourcing work), Sosland is hard-gated behind the `s-and-t` send-queue
+throughput rule. Drafting any of them today would be the exact padding `les-00003`/`les-00007`
+exist to prevent — **not** the `les-00015` pattern (an overturned no-draft condition silently
+reasserting itself). Checked `alt-ego`'s 6 remaining undrafted files too — all 6 carry an
+explicit `blocked_by`. No free candidate existed in the already-sourced pipeline.
+
+**Sourced net-new instead**, the pattern that has produced every genuine second draft this
+week. `gail-friedberg-rottenstrich.md` — Co-Founder & CEO, ZAGO Manufacturing Co., Inc.
+(Parsippany, NJ; precision sealing fasteners for aerospace/defense/medical/EV) — found via
+an NJBIA small-business-trustee search, all five gate fields verified on **ZAGO's own team
+page** (not NJBIA/press coverage, which said "Newark" — the firm's own page says Parsippany;
+stale-headline-trap discipline applied). LinkedIn profile retrieved and verified as channel;
+no email guessed. `auctus` lane, diversifies off real-estate brokerage (~61% of the lane) into
+manufacturing. Drafted first touch, 284 characters (`len()`-derived), staged **2026-11-10**
+after a full `auctus`-lane date sweep and a CRM-wide same-week check (`les-00007`; les-00011).
+Rejected and recorded: Sarah Switlik (real, sourced, but already a 170-employee brand with a
+PR apparatus — kept as backup if ZAGO declines); CIANJ's board roster abandoned per
+`les-00001` (no linked bios, two names already in CRM).
+
+Gate re-run after this write: `people=320/20 PASS (contacts=222, alumni=98), draftsToday=2/2
+PASS`. No checklist box in `goals/network-outreach.md` newly completed — all 9 were already
+checked; this closes today's `review: daily` maintenance with a genuine gate pass, not a
+padded one. Nothing sent, queued, scheduled, or automated on any channel; no LinkedIn action
+of any kind. `compass.md`, `memory.md`, `decisions/` untouched. Files written:
+`areas/network/contacts/gail-friedberg-rottenstrich.md` (new), `areas/network/extro/state.md`,
+this file.
+
 ## READ FIRST (49) - Wrote the draft `juan-sebastian-agudelo.md` already staged itself for today. 2026-09-15.
 
 **Applied `bin/loops/lessons/network-outreach.md` first**, including `les-00015` (a
