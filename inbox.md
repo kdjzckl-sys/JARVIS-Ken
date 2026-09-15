@@ -195,3 +195,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [?] 2026-09-14 13:39 -- voice capture mid-conversation: "and then they get in position, okay, this guy's an asshole and whatever they are and that's it, they're going to be like, but you have to say, okay, what can I maybe be very good at what I do that I can show that better." (ambient; possibly overheard career/social advice)
 [2026-09-15 14:21] inbox-processor ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\inbox-processor\2026-09-15T14-10-32.log) (turns=5, cost=$1.0975)
 [2026-09-15 14:36] dyno ran — JARVIS/wiki/raw/agents/dyno/routing-2026-09-15-1433.md (turns=33, cost=$3.9869)
+[2026-09-15 15:54] lambo ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\lambo\2026-09-15T15-33-48.log) (turns=12, cost=$1.0016)

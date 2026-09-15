@@ -3,7 +3,7 @@ title: Utilitarianism
 type: concept
 created: 2026-09-15
 last_updated: 2026-09-15
-sources: [2026-09-15-utilitarianism-chapter-and-ai-ethics-cases, 2026-09-15-aristotle-virtue-ethics-chapter, 2026-09-15-kant-deontology-chapter]
+sources: [2026-09-15-utilitarianism-chapter-and-ai-ethics-cases, 2026-09-15-aristotle-virtue-ethics-chapter, 2026-09-15-kant-deontology-chapter, 2026-09-15-business-organization-ethics-chapter]
 tags: [philosophy, ethics, utilitarianism, consequentialism, mill, bentham]
 status: draft
 ---

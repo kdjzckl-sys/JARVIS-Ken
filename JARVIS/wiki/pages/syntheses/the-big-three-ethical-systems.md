@@ -3,7 +3,7 @@ title: The big three ethical systems — Aristotle, Mill, Kant
 type: synthesis
 created: 2026-09-15
 last_updated: 2026-09-15
-sources: [2026-09-15-aristotle-virtue-ethics-chapter, 2026-09-15-utilitarianism-chapter-and-ai-ethics-cases, 2026-09-15-kant-deontology-chapter]
+sources: [2026-09-15-aristotle-virtue-ethics-chapter, 2026-09-15-utilitarianism-chapter-and-ai-ethics-cases, 2026-09-15-kant-deontology-chapter, 2026-09-15-business-organization-ethics-chapter]
 question: "How do virtue ethics, utilitarianism, and deontology actually differ — and which disagreement is the deep one?"
 filed_from: ingest
 tags: [philosophy, ethics, virtue-ethics, utilitarianism, deontology, comparison]
@@ -13,6 +13,8 @@ status: draft
 # The big three ethical systems
 
 Cross-source page over Chapters III, IV, and V of Kenneth's Business Ethics reader ([[2026-09-15-aristotle-virtue-ethics-chapter]], [[2026-09-15-utilitarianism-chapter-and-ai-ethics-cases]], [[2026-09-15-kant-deontology-chapter]]). The reader teaches them as a sequence; they are better understood as **three answers to a prior question they don't agree on asking.**
+
+> **Where the three actually meet.** [[organizational-ethics]] (reader Ch. IX) is the applied chapter, and reading it against these three is more revealing than reading it alone. It argues **almost entirely from consequences** — every reason to act ethically is that failing costs profit and reputation — while being **structurally Aristotelian** (habituated dispositions, character formed by repetition, a community whose norms determine what kind of people come to exist, leaders as exemplars). And on Kant's terms **a firm that behaves well because misbehaving costs money has no moral worth at all**; it is acting from a hypothetical imperative and will stop when the calculation flips. The chapter half-knows this — its own analysis of tobacco-company CSR turns on the fact that **people see through instrumental ethics.** See [[organizational-ethics]] for the full three-way table.
 
 ## The comparison table
 
