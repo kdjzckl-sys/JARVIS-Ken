@@ -91,7 +91,7 @@ These are three incompatible readings of the same philosopher, tracking the live
 
 Six of the seven video transcripts came from YouTube's own caption tracks. **The Bernard Marr video's captions are corrupted** — YouTube has that video's language tagged as `vi` (Vietnamese), so its ASR ran a Vietnamese model over English audio and returned gibberish. Its transcript was regenerated locally with Whisper (`small.en`). Two further transcription artifacts were caught and corrected: the TED-Ed captions render **John McCarthy** as "John McAfee," and the Then & Now manual caption track covers only the first 30 seconds (the auto track is the complete one).
 
-> Generalizable lesson, not specific to this source: **a caption track that returns confident nonsense is a language-tag defect, not a bad audio defect** — check the video's `language` field before assuming the speech was unintelligible. See [[2026-09-15-utilitarianism-chapter-and-ai-ethics-cases]] raw notes.
+> Generalizable lesson, not specific to this source: **a caption track that returns confident nonsense is a language-tag defect, not a bad-audio defect** — check the video's `language` field before assuming the speech was unintelligible. (Tooling detail lives in JARVIS memory, not here.)
 
 ## Connections
 
@@ -103,7 +103,6 @@ Six of the seven video transcripts came from YouTube's own caption tracks. **The
 - [[philosophy]] — concept; now has an actual school indexed under it
 - [[ai-governance-legitimacy]] — UNESCO's "you are deleted" is a legitimacy failure of the exclusion type
 - [[kenneth]] — Business Ethics coursework, Seton Hall, fall 2026
-- [[jarvis]] — the sourcing/transcription defect documented above
 
 ## Open questions
 

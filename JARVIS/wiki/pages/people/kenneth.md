@@ -41,6 +41,11 @@ See [[strength-training]] for programming notes and [[identity-based-habits]] fo
 - A parent holding company sits above both for future ventures.
 - Long-term education: [[philosophy]], [[psychology]], finance, and how they connect.
 
+## Coursework feeding the wiki
+
+- **Business Ethics** (fall 2026) — reader covers Aristotle → Stoics → Kant → Mill → Marx → Nietzsche/Sartre → libertarianism/egoism. First chapter ingested: Ch. IV, [[utilitarianism]] (2026-09-15-utilitarianism-chapter-and-ai-ethics-cases). Assigned case studies are AI-ethics videos, which puts the course directly on the [[philosophy]] ↔ AI seam rather than off to one side — see [[objective-specification-problem]].
+- This is the first sustained route by which the "be deeply educated in philosophy" compass goal produces wiki pages rather than intentions. Chapters III and V (virtue ethics, Kant) are the obvious next two.
+
 ## Roles
 
 - **Hall Street Fund / SMIF** — Equity Research Analyst | PM | Freshman Ambassador (Aug 2025–present).
