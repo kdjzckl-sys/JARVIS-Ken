@@ -273,3 +273,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-09-15 11:07] chairman ran — JARVIS/wiki/raw/agents/chairman/2026-09-15-executive-brief.md (turns=27, cost=$1.582)
 [2026-09-15 11:30] Vision->Ultron (Wire 2): algorithmic-complexity-dos-parsers-work-budgets applies to jarvis + auctus - consider a focused mini-audit for this class. Brief: JARVIS/wiki/raw/agents/vision/2026-09-15-algorithmic-complexity-dos-parsers-work-budgets.md
 [2026-09-15 11:31] vision ran — JARVIS/wiki/raw/agents/vision/2026-09-15-algorithmic-complexity-dos-parsers-work-budgets.md (turns=17, cost=$7.0406)
+[2026-09-15 14:07] chairman ran — JARVIS/wiki/raw/agents/chairman/morning-digest-2026-09-15.md (turns=11, cost=$0.6422)
