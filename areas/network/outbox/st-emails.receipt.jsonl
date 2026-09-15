@@ -6,3 +6,13 @@
 {"id": "jody-parker", "to": "jody.parker@jpmorgan.com", "bodylen": 758, "save": "ok", "ok": true, "ts": "2026-09-15T13:27:35"}
 {"id": "joseph-bracco", "to": "joseph.bracco@jpmorgan.com", "bodylen": 108, "save": "ok", "ok": true, "ts": "2026-09-15T13:28:06"}
 {"id": "micheal-brown", "to": "micheal.brown@jpmorgan.com", "bodylen": 676, "save": "ok", "ok": true, "ts": "2026-09-15T13:28:38"}
+{"id": "aadi-thayyar", "ok": false, "reason": "pre-fix run: click reported ok, draft absent from folder", "ts": "2026-09-15T13:40:00"}
+{"id": "cate-clancy", "ok": false, "reason": "pre-fix run: click reported ok, draft absent from folder", "ts": "2026-09-15T13:40:00"}
+{"id": "jason-doneger", "ok": false, "reason": "pre-fix run: click reported ok, draft absent from folder", "ts": "2026-09-15T13:40:00"}
+{"id": "jody-parker", "ok": false, "reason": "pre-fix run: click reported ok, draft absent from folder", "ts": "2026-09-15T13:40:00"}
+{"id": "joseph-bracco", "ok": false, "reason": "pre-fix run: click reported ok, draft absent from folder", "ts": "2026-09-15T13:40:00"}
+{"id": "micheal-brown", "ok": false, "reason": "pre-fix run: click reported ok, draft absent from folder", "ts": "2026-09-15T13:40:00"}
+{"id": "aadi-thayyar", "to": "aadi.thayyar@jpmorgan.com", "bodylen": 103, "save": "ok", "compose_closed": false, "ok": true, "ts": "2026-09-15T13:32:40"}
+{"id": "cate-clancy", "to": "cate.clancy@jpmorgan.com", "bodylen": 692, "save": "ok", "compose_closed": false, "ok": true, "ts": "2026-09-15T13:33:23"}
+{"id": "jason-doneger", "to": "jason.doneger@jpmorgan.com", "bodylen": 0, "save": "no-send", "compose_closed": true, "ok": false, "ts": "2026-09-15T13:34:01"}
+{"id": "jody-parker", "to": "jody.parker@jpmorgan.com", "bodylen": 758, "save": "ok", "compose_closed": false, "ok": true, "ts": "2026-09-15T13:34:44"}
