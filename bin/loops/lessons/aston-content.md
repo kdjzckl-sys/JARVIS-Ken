@@ -16,7 +16,7 @@ draft, run `log-post.ps1 register`; a few days later `log-post.ps1 outcome -Id <
 reminds you which posts still need an outcome logged. No [GT] lessons yet - the log
 is empty until you post + log the first ones.
 
-<!-- reflect-artifact: post.md|1765|20260913233707 -->
+<!-- reflect-artifact: post.md|1697|20260915015242 -->
 ## Lessons (newest first)
 - [les-00015] helpful=0 harmful=0 seen=2026-09-13 [2026-09-13] Foreclose the "we'd need to build new data-capture infrastructure" objection by naming the exact physical artifact where the missing signal already sat, proving the fix is a process/attention problem, not a data-collection problem - distinct from negating the "policy was unclear" excuse (les-00014) or naming a repetition count (les-00013). Evidence: "the return slip was stapled to the sale ticket every single time" establishes the core-return data was already captured and physically attached before the pitch, so the buyer can't dismiss the fix as requiring a new tracking system to build.
 - [les-00014] helpful=0 harmful=0 seen=2026-09-08 [2026-09-08] Explicitly negate the reader's most likely alternative explanation for the failure (e.g., "and the rule never got any less clear") immediately after naming the repetition count, so an ambiguous-policy excuse can't soften the competence indictment into a training-gap story. Evidence: "the same manager signed off on it seven times running, and the rule never got any less clear" - this closes off the "maybe the rule was confusing" escape hatch that would otherwise let the reader read the seven approvals as a communication failure rather than a process-timing failure, a distinct move from naming the repetition count itself (les-00013) or contrasting the false vs. true diagnosis (les-00004).
