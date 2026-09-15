@@ -26,6 +26,7 @@ channel_verified: none
 headline: "Resi structured finance - Seton Hall '29"
 template: "md-t3"
 queued_at: "2026-09-15"
+gmail_draft_at: "2026-09-15"
 ---
 
 # Micheal Brown

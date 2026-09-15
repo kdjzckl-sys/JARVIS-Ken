@@ -18,3 +18,15 @@
 {"id": "jody-parker", "to": "jody.parker@jpmorgan.com", "bodylen": 758, "save": "ok", "compose_closed": false, "ok": true, "ts": "2026-09-15T13:34:44"}
 {"id": "joseph-bracco", "to": "joseph.bracco@jpmorgan.com", "bodylen": 755, "save": "ok", "compose_closed": false, "ok": true, "ts": "2026-09-15T13:35:49"}
 {"id": "micheal-brown", "to": "micheal.brown@jpmorgan.com", "bodylen": 105, "save": "ok", "compose_closed": false, "ok": true, "ts": "2026-09-15T13:36:49"}
+{"id": "aadi-thayyar", "ok": false, "reason": "not present in Drafts folder after run", "ts": "2026-09-15T13:37:02"}
+{"id": "cate-clancy", "ok": false, "reason": "not present in Drafts folder after run", "ts": "2026-09-15T13:37:02"}
+{"id": "jason-doneger", "ok": false, "reason": "not present in Drafts folder after run", "ts": "2026-09-15T13:37:02"}
+{"id": "micheal-brown", "ok": false, "reason": "not present in Drafts folder after run", "ts": "2026-09-15T13:37:02"}
+{"id": "aadi-thayyar", "to": "aadi.thayyar@jpmorgan.com", "bodylen": 103, "save": "ok", "compose_closed": false, "ok": true, "ts": "2026-09-15T13:37:56"}
+{"id": "cate-clancy", "to": "cate.clancy@jpmorgan.com", "bodylen": 692, "save": "ok", "compose_closed": false, "ok": true, "ts": "2026-09-15T13:38:34"}
+{"id": "jason-doneger", "to": "jason.doneger@jpmorgan.com", "bodylen": 701, "save": "ok", "compose_closed": false, "ok": true, "ts": "2026-09-15T13:39:14"}
+{"id": "micheal-brown", "to": "micheal.brown@jpmorgan.com", "bodylen": 676, "save": "ok", "compose_closed": false, "ok": true, "ts": "2026-09-15T13:39:59"}
+{"id": "aadi-thayyar", "ok": false, "reason": "not present in Drafts folder after run", "ts": "2026-09-15T13:40:12"}
+{"id": "micheal-brown", "ok": false, "reason": "not present in Drafts folder after run", "ts": "2026-09-15T13:40:12"}
+{"id": "aadi-thayyar", "to": "aadi.thayyar@jpmorgan.com", "bodylen": 678, "save": "ok", "compose_closed": false, "ok": true, "ts": "2026-09-15T13:41:04"}
+{"id": "micheal-brown", "to": "micheal.brown@jpmorgan.com", "bodylen": 676, "save": "ok", "compose_closed": false, "ok": true, "ts": "2026-09-15T13:41:37"}

@@ -26,6 +26,7 @@ channel_verified: none
 headline: "Inst. FI sales to private bank - Stillman '29"
 template: "md-t3"
 queued_at: "2026-09-15"
+gmail_draft_at: "2026-09-15"
 ---
 
 # Devin Fitzgerald

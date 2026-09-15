@@ -247,7 +247,25 @@ def stage_gmail(dry: bool, limit: int) -> int:
         return 0
     print("Launching CDP drafter. Chrome must be running with the "
           f"{GMAIL_PROFILE} profile on port 9222 (the script will tell you if not).")
-    return subprocess.call(cmd)
+    rc = subprocess.call(cmd)
+    # Stamp from the RECEIPT, which the drafter reconciles against the Drafts
+    # folder itself. Stamping from the exit code would re-import the exact bug
+    # that made the first run claim 8/8 with 2 on disk.
+    receipt = src.with_suffix(".receipt.jsonl")
+    if receipt.exists():
+        state: dict[str, bool] = {}
+        for line in receipt.read_text(encoding="utf-8").splitlines():
+            if line.strip():
+                try:
+                    r = json.loads(line)
+                    state[r["id"]] = bool(r.get("ok"))
+                except (json.JSONDecodeError, KeyError):
+                    pass
+        n = sum(set_field(CONTACTS / f"{cid}.md", "gmail_draft_at", TODAY)
+                for cid, ok in state.items()
+                if ok and (CONTACTS / f"{cid}.md").exists())
+        print(f"Stamped gmail_draft_at on {n} contact file(s).")
+    return rc
 
 
 # ------------------------------------------------------------------- status

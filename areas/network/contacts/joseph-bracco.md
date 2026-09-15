@@ -26,6 +26,7 @@ channel_verified: none
 headline: "Institutional S&T - Seton Hall '29 question"
 template: "vp-t2"
 queued_at: "2026-09-15"
+gmail_draft_at: "2026-09-15"
 ---
 
 # Joseph Bracco

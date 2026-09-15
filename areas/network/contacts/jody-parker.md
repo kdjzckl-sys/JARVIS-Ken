@@ -26,6 +26,7 @@ channel_verified: none
 headline: "Securitized product sales - Seton Hall '29"
 template: "vp-t2"
 queued_at: "2026-09-15"
+gmail_draft_at: "2026-09-15"
 ---
 
 # Jody Parker
