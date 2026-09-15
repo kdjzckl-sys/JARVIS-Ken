@@ -258,3 +258,5 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - [2026-09-14 13:39] and then they get in position, okay, this guy's an asshole and whatever they are and that's it, they're going to be like, but you have to say, okay, what can I maybe be very good at what I do that I can show that better.
 [2026-09-14 16:32] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-09-14-markets-close.md (turns=6, cost=$1.2813)
 [2026-09-14 18:20] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-09-14-markets-postclose.md (turns=11, cost=$2.3692)
+[2026-09-14 18:40] kenny ran — areas\personal\kenny\podcast-brief.md (turns=11, cost=$0.8519)
+- [2026-09-14 21:49] feed-puller dropped 4 new clipping(s) into the triage queue
