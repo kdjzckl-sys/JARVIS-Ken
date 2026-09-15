@@ -46,7 +46,8 @@ _CLASS = {
     "fig-num":    (27,   0.560),   # Fraunces, proportional; conservative average
 }
 
-_AUDIT = []  # (figure, text, x, right_edge) for the width guard
+_AUDIT = []      # (figure, text, left_edge, right_edge) for the width guard
+_CURRENT = [""]  # figure being rendered, so the guard can name it
 
 
 def _plain(s):
@@ -62,8 +63,9 @@ def T(x, y, s, cls="fig-label", fill=None, anchor="start"):
     w = _plain(s) * size * adv
     left = x if anchor == "start" else (x - w if anchor == "end" else x - w / 2)
     _AUDIT.append((s, left, left + w))
-    f = f' fill="{fill}"' if fill else ""
+    f = f' style="fill:{fill}"' if fill else ""
     a = f' text-anchor="{anchor}"' if anchor != "start" else ""
+    _AUDIT[-1] = (_CURRENT[0],) + _AUDIT[-1]
     return f'<text class="{cls}" x="{x:.1f}" y="{y:.1f}"{a}{f}>{s}</text>'
 
 
@@ -86,6 +88,24 @@ def _eyebrow(text, y=20):
         T(0, y, text, "fig-kicker", GREEN)
         + f'<line x1="0" y1="{y + 14}" x2="{W}" y2="{y + 14}" stroke="{RULE}" stroke-width="1"/>'
     )
+
+
+def _gridn(x0, y0, total, filled, cols=20, size=24, gap=6):
+    """`total` squares, `filled` of them green. Used where the denominator IS the
+    point. Pick cols so cols x rows lands exactly on total -- a trailing part-row
+    reads as missing data in a figure whose whole argument is the denominator."""
+    out = []
+    for i in range(total):
+        cx = x0 + (i % cols) * (size + gap)
+        cy = y0 + (i // cols) * (size + gap)
+        if i < filled:
+            out.append(f'<rect x="{cx:.1f}" y="{cy:.1f}" width="{size}" height="{size}" fill="{GREEN}"/>')
+        else:
+            out.append(
+                f'<rect x="{cx:.1f}" y="{cy:.1f}" width="{size}" height="{size}" '
+                f'fill="none" stroke="{RULE}" stroke-width="1"/>'
+            )
+    return "".join(out)
 
 
 def _grid100(x0, y0, filled, cols=20, size=24, gap=6):
@@ -111,8 +131,13 @@ def _key(x, y, colour, text, strong=False):
     return sw + T(x + 24, y + 12, text, "fig-label", CREAM if strong else CREAM_DIM)
 
 
-def _hbars(rows, y0, labelw=320, maxpx=300, scale_max=100, rowh=50, barh=22):
-    """Horizontal bars. rows = [(label, pct, highlighted)].
+def _hbars(rows, y0, labelw=320, maxpx=300, scale_max=100, rowh=50, barh=22, fmt="{}%"):
+    """Horizontal bars. rows = [(label, value, highlighted)].
+
+    `fmt` formats the value label. It defaults to a percent because most of these
+    figures plot one, but it is NOT always a percent -- pass fmt="{} days" and so
+    on. Getting this wrong publishes a unit error in a newsletter whose entire
+    claim is that its numbers are checkable.
 
     Labels sit in a fixed left column; keep them short enough to clear labelw,
     which the width guard enforces."""
@@ -122,7 +147,7 @@ def _hbars(rows, y0, labelw=320, maxpx=300, scale_max=100, rowh=50, barh=22):
         wpx = maxpx * (pct / scale_max)
         out.append(T(0, y + barh - 6, label, "fig-label", CREAM if hot else CREAM_DIM))
         out.append(f'<rect x="{labelw}" y="{y}" width="{wpx:.1f}" height="{barh}" fill="{GREEN if hot else RULE}"/>')
-        out.append(T(labelw + wpx + 12, y + barh - 5, f"{pct}%", "fig-value", GREEN if hot else CREAM_DIM))
+        out.append(T(labelw + wpx + 12, y + barh - 5, fmt.format(pct), "fig-value", GREEN if hot else CREAM_DIM))
     return "".join(out)
 
 
@@ -287,9 +312,7 @@ def _fig_nineteen():
     s += _hbars([
         ("In force &mdash; 1 March to 19 March 2026", 19, False),
         ("The filing window, if it returns", 30, True),
-    ], y0=66, scale_max=30, maxpx=330, rowh=58, barh=26)
-    s += ('<text class="fig-value" x="408" y="88" fill="' + CREAM_DIM + '">19 days</text>'
-          '<text class="fig-value" x="378" y="146" fill="' + GREEN + '">30 days</text>')
+    ], y0=66, scale_max=30, maxpx=250, rowh=58, barh=26, fmt="{} days")
     s += (f'<text class="fig-note" x="0" y="190" fill="{CREAM_FAINT}">'
           f'Thirty days is the window to <tspan fill="{CREAM_DIM}">file</tspan> &mdash; not to invent a way '
           f'to collect beneficial-ownership data</text>'
@@ -378,12 +401,73 @@ def _fig_5():
                           "peer-reviewed; MIT states the partnership correlation does not prove causation")
 
 
+
+def _fig_filing_clock_footprint():
+    """Issue 03 -- the footprint, drawn. 47 x 12 is exactly 564: the grid IS New
+    Jersey's municipality count, so the denominator can't be rounded or fudged.
+    131 filled = Bergen 70 + Morris 39 + Essex 22, the three-county office the
+    issue describes. The point is the closing line: you don't need 564, you need
+    yours."""
+    cols, size, gap = 47, 9, 3
+    pitch = size + gap
+    x0 = (W - (cols * pitch - gap)) / 2
+    y0 = 56
+    s = _open(292, "A three-county footprint against every New Jersey municipality",
+              "New Jersey has 564 municipalities. Bergen, Morris and Essex together "
+              "are 131 of them.")
+    s += _eyebrow("EVERY MUNICIPALITY IN NEW JERSEY &middot; ONE SQUARE EACH")
+    s += _gridn(x0, y0, total=564, filled=131, cols=cols, size=size, gap=gap)
+    rows = -(-564 // cols)
+    ly = y0 + rows * pitch + 18
+    s += (f'<rect x="{x0:.1f}" y="{ly}" width="14" height="14" fill="{GREEN}"/>'
+          + T(x0 + 24, ly + 12, "131 &mdash; Bergen 70, Morris 39, Essex 22", "fig-label", CREAM))
+    s += (f'<rect x="{x0:.1f}" y="{ly + 24}" width="14" height="14" fill="none" '
+          f'stroke="{RULE}" stroke-width="1"/>'
+          + T(x0 + 24, ly + 36, "433 &mdash; every other New Jersey municipality", "fig-label", CREAM_DIM))
+    s += T(0, ly + 66, "You do not need 564 rulebooks. You need the 131 you actually work.",
+           "fig-note", CREAM_FAINT)
+    return s + "</svg>", ("Bergen County, Morris County and Essex County municipal directories "
+                          "&middot; statewide total per NJ Division of Taxation county/municipality "
+                          "codes &middot; 564 municipalities")
+
+
+def _fig_filing_clock_standard():
+    """Issue 03 -- the resale certificate, split by who sets it. One line is the
+    state's; four are the town's. No dollar figures: the issue publishes none, and
+    inventing one here would be exactly the failure the newsletter sells against."""
+    s = _open(268, "The New Jersey resale certificate, by who sets the rule",
+              "New Jersey sets the smoke, carbon-monoxide and fire-extinguisher "
+              "certificate statewide. Whether a full certificate of continued "
+              "occupancy is required, which form, what fee and how far ahead the "
+              "inspection must be scheduled are all set by each municipality.")
+    s += _eyebrow("WHAT THE STATE SETS ONCE &middot; WHAT EACH TOWN SETS ITSELF")
+    s += f'<rect x="0" y="52" width="14" height="14" fill="{GREEN}"/>'
+    s += T(24, 64, "SET ONCE, STATEWIDE", "fig-kicker", GREEN)
+    s += T(24, 88, "Smoke, carbon-monoxide and fire-extinguisher certificate",
+           "fig-label", CREAM)
+    s += f'<line x1="0" y1="112" x2="{W}" y2="112" stroke="{RULE}" stroke-width="1"/>'
+    s += f'<rect x="0" y="134" width="14" height="14" fill="none" stroke="{RULE}" stroke-width="1"/>'
+    s += T(24, 146, "SET BY EACH MUNICIPALITY", "fig-kicker", CREAM_FAINT)
+    s += _lines(24, 170, [
+        "Whether a full certificate of continued occupancy is required at all",
+        "Which form",
+        "What fee",
+        "How far ahead the inspection has to be scheduled",
+    ], "fig-label", CREAM_DIM, lh=22)
+    s += f'<line x1="0" y1="242" x2="{W}" y2="242" stroke="{RULE}" stroke-width="1"/>'
+    s += T(0, 262, "One of the five is the same in every town. The other four change at the town line.",
+           "fig-note", CREAM_FAINT)
+    return s + "</svg>", ("New Jersey statewide smoke/CO/fire-extinguisher certificate requirement "
+                          "&middot; municipal variance in continuing certificate of occupancy "
+                          "practice &middot; market research on file, July 2026")
 # ---------------------------------------------------------------------------
 
 FIGURES = {
     "the-46-percent":     _fig_46,
     "the-179":            _fig_179,
     "the-filing-clock":   _fig_filing_clock,
+    "filing-clock-standard":  _fig_filing_clock_standard,
+    "filing-clock-footprint": _fig_filing_clock_footprint,
     "the-fare-act-year":  _fig_fare,
     "shadow-ai":          _fig_shadow,
     "nineteen-days":      _fig_nineteen,
@@ -394,6 +478,18 @@ FIGURES = {
 }
 
 
+def check_widths(limit=W, slack=0.5):
+    """Every <text> that runs past the viewBox, as (figure, string, left, right).
+
+    SVG text does not wrap and does not error: an over-long string just runs off
+    the edge or clips, and the generator reports success either way. T() records
+    every string's measured extent; this is the thing that reads those records.
+    Approximate by design -- it uses an average character advance, so it is a
+    tripwire for strings that are clearly too long, not a typesetter."""
+    return [(fig, s, l, r) for (fig, s, l, r) in _AUDIT
+            if r > limit + slack or l < -slack]
+
+
 def render(name):
     """Return the full <figure> block for `name`, or raise if it isn't defined."""
     try:
@@ -402,6 +498,7 @@ def render(name):
         raise SystemExit(
             f"figures: unknown figure {name!r}. Defined: {', '.join(sorted(FIGURES))}"
         )
+    _CURRENT[0] = name
     svg, caption = fn()
     return (
         '<div class="fig-scroll">\n'
@@ -416,4 +513,9 @@ def render(name):
 if __name__ == "__main__":
     for k in FIGURES:
         render(k)
-    print(f"figures: {len(FIGURES)} rendered OK")
+    over = check_widths()
+    for fig, s, l, r in over:
+        print(f"figures: OVERFLOW in {fig}: {r - W:.0f}px past the edge -- {s!r}")
+    if over:
+        raise SystemExit(f"figures: {len(over)} string(s) run off the canvas")
+    print(f"figures: {len(FIGURES)} rendered OK, {len(_AUDIT)} strings within {W}px")
