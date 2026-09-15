@@ -3,7 +3,7 @@ title: Utilitarianism
 type: concept
 created: 2026-09-15
 last_updated: 2026-09-15
-sources: [2026-09-15-utilitarianism-chapter-and-ai-ethics-cases]
+sources: [2026-09-15-utilitarianism-chapter-and-ai-ethics-cases, 2026-09-15-aristotle-virtue-ethics-chapter, 2026-09-15-kant-deontology-chapter]
 tags: [philosophy, ethics, utilitarianism, consequentialism, mill, bentham]
 status: draft
 ---
@@ -69,6 +69,8 @@ And the deepest link: Chapter IV's own structure — a bare GHP followed by four
 
 ## Related
 
+- [[the-big-three-ethical-systems]] — the comparison synthesis
+- [[virtue-ethics]] · [[deontology]] — the two rivals. Note the alignment: **Mill and Kant are allies against Aristotle on method** (both hold ethics can be made precise, universal, and rule-governed) while disagreeing with each other about everything else. And Kant's charge against Mill is not that utilitarianism is a *bad* theory of morality but that it **isn't one** — pleasure is an end you happen to want, so "if you want happiness, do X" is the definition of a hypothetical imperative
 - [[objective-specification-problem]] — Russell's value-alignment framing; the strongest modern lens on utilitarianism
 - [[mill-utilitarianism]] — the primary text
 - [[philosophy-domain]] — domain entity hub

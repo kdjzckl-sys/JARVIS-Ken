@@ -3,7 +3,7 @@ title: Utilitarianism (Mill, 1861–63)
 type: entity
 created: 2026-09-15
 last_updated: 2026-09-15
-sources: [2026-09-15-utilitarianism-chapter-and-ai-ethics-cases]
+sources: [2026-09-15-utilitarianism-chapter-and-ai-ethics-cases, 2026-09-15-aristotle-virtue-ethics-chapter, 2026-09-15-kant-deontology-chapter]
 tags: [book, philosophy, ethics, mill, primary-text]
 status: draft
 ---

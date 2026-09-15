@@ -921,3 +921,41 @@ No new objections, budget cycles named, or explicit "not now" in the contacted p
 - 2026-09-15 11:08 | [Context from JARVIS/wiki/raw/agents/rolls/2026-09-13-auctus-rollup.md]
 ---
 agen | slug: context-from-jarviswikirawagentsrolls2026-09-13
+
+---
+## 2026-09-15 | Daily sweep (lambo autonomous)
+
+_Board regenerated: 1157 deals — Sourced 915, Contacted 239, Meeting 2, Won 1. Active (workable): 241._
+
+**Overdue follow-ups** — Thresholds applied: Meeting >0d past next_touch = overdue (stage weight 3×); Contacted >0d past next_touch = overdue (stage weight 1×). Ranked by stage weight × days overdue, capped at 10:
+
+1. **EFK Group** — meeting (3×), next_touch 2026-09-14, **1d overdue** (13d since 09-02 meeting with Randy). Randy, 609-393-5838 / hello@efkgroup.com. Score 3×1=3. Blocking event — outcome unlogged; advance to proposal or close-lost.
+2. **Brown Harris Stevens NJ - Hoboken** — meeting (3×), next_touch 2026-09-14, **1d overdue**. Richard Woodhold, 551-655-4130. Call after 1pm per prior note. Score 3×1=3. Proposal built never sent; pain: lead gen.
+3. **Blue Wolf Capital Partners LLC** — contacted (1×), next_touch 2026-08-28, **18d overdue**. (212) 488-1340. New CFO ~10 weeks in seat — buying window decaying.
+4. **Stone-Goff Partners** — contacted (1×), next_touch 2026-08-28, **18d overdue**. Dave Stone 215-805-7634 / dave@stonegoff.com. Cruise draft queued 09-10, not sent.
+5. **Atlantic Westchester, Inc.** — contacted (1×), next_touch 2026-08-28, **18d overdue**. (914) 666-2268 / info@atlanticwestchester.com. Do NOT ask for Bud Hammer; redirect to Thomas J. McCarthy, VP Business Operations.
+6. **The Agency Rutherford** — contacted (1×), next_touch 2026-08-30, **16d overdue**. (201) 939-7500. Intent 39 (highest non-meeting intent in pipeline). Email: justinassociates@theagencyre.com.
+7. **O'Neill Logistics** — contacted (1×), next_touch 2026-08-31, **15d overdue**. 732-340-1200 / sreilly@oneilllogistics.com. Note 8/28: no direct number — email only.
+8. **MidCap Advisors, LLC** — contacted (1×), next_touch 2026-08-31, **15d overdue**. Douglas Hendrickson, 212-722-6547 / douglas.hendrickson@midcapadvisors.com. Live pickup confirmed 8/28.
+9. **CSG Partners, LLC** — contacted (1×), next_touch 2026-09-01, **14d overdue**. Paul Fallon (COO), (646) 867-2783 / pfallon@csgpartners.com. Live pickup confirmed 8/28.
+10. **Levitt-Fuirst Associates, Ltd.** — contacted (1×), next_touch 2026-09-01, **14d overdue**. 914-457-4200. Pat (Ken's assistant) voicemail left 8/28.
+
+Also overdue outside top 10: Thalle Industries (14d), Clarion Capital Partners (13d), Tompkins Excavating Corp (13d), Murphy Brothers Contracting (13d), Thompson & Bender (12d), Garnett Station Partners (12d), A Neumann & Associates (12d), Librett Real Estate Group (7d), KeyVest LLC (7d).
+
+**Stale deals** — Thresholds applied: Meeting >7d = stale; Contacted >7d = stale. Sourced backlog not tracked (awaiting first touch by design).
+
+- **Meeting (2 stale by >7d threshold):** EFK Group — 13d since 09-02 meeting, no outcome logged. Brown Harris Stevens NJ - Hoboken — 20d since proposal built (2026-08-26), never sent. Both also flagged as overdue above.
+- **Contacted stale (no-next_touch cohort), top by intent score:**
+  - Ed Ryan Real Estate Group (fit 44 / intent 45 — HOT, **27d stale**, last touch 2026-08-19, no next_touch). Paige Ryan (LIBOR 2027 Secretary/Treasurer-elect), 631-647-4100 / 631-745-7018. No email on file.
+  - All Island Property Options (fit 44 / intent 32 — HOT, **27d stale**, last touch 2026-08-19, no next_touch). DM email: jason@rentaloptionsmgmt.com. Phone: 631-565-7899.
+  - Blue Island Homes (fit 50 / intent 16, **27d stale**, last touch 2026-08-19). (646) 678-2875.
+  - Mission Realty (fit 40 / intent 20, **27d stale**, last touch 2026-08-19). info@myrealestatemission.com / 201-359-5843.
+  - June-30 wave cluster (Platinum Forbes, Hauss & Dwell, Coldwell Banker Hoboken, MIG Real Estate, RHO Residential, CORE Real Estate) — **77d stale**, all warm, no next_touch set.
+  - Total stale active deals beyond overdue set: 186+ per board. Structural gap unchanged — follow-up discipline is the lever.
+
+**Signal changes (from log since 2026-09-14 sweep):**
+
+1. **Stanton Company REALTORS** (log 2026-09-15) — fragment: "Stage corrected lost->won (5th occurrence); reconcileStagesFromLog fix from 09-13 did not hold — stageReconcile.mjs still replaying stale lost row; ESCALATE to Stark: reconcile bug persists post-fix." Root-cause fix from 09-13 has not held; board toggling between won/lost on same record for 5th time. Board now reflects Won/$3,000 ACV. No prospect action required; code escalation to Stark logged.
+2. **The DAK Group** (log 2026-09-15) — fragment: "Double dialed, went to voicemail, left voicemail." New contact today (sourced→contacted). NJBIZ #1 NJ investment bank; June analyst hire (Alessandro Negri) flags execution-capacity gap — CIM-drafting/diligence-tracker angle. Kenneth's Acquisition Network internship is the credibility opener.
+3. **Wiss & Company LLP** (log 2026-09-15) — fragment: "Dialed. left voicemail." New contact (sourced→contacted). Note: Paul Peterson is Seton Hall alum — warm path via pirate/extro; do not cold-call this one.
+4. **Empire Valuation Consultants, LLC** (log 2026-09-15) — fragment: "Double dialed, left voicemail." New contact (sourced→contacted). COO Chris Payne 585-794-5295 / cpayne@empireval.com (primary DM); CEO Bill Johnston 212-714-2824 / billj@empireval.com; CFO Kevin Kane 585-794-5280 / kkane@empireval.com. Densest contact surface in ESOP valuation vertical.

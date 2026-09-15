@@ -3,7 +3,7 @@ title: Kenneth
 type: person
 created: 2026-05-18
 last_updated: 2026-09-15
-sources: [2026-05-29-structuro-athlete-who-trains, 2026-06-16-chatgpt-memory-export, 2026-09-15-utilitarianism-chapter-and-ai-ethics-cases]
+sources: [2026-05-29-structuro-athlete-who-trains, 2026-06-16-chatgpt-memory-export, 2026-09-15-utilitarianism-chapter-and-ai-ethics-cases, 2026-09-15-aristotle-virtue-ethics-chapter, 2026-09-15-kant-deontology-chapter]
 tags: [kenneth, user]
 status: draft
 ---
@@ -43,8 +43,12 @@ See [[strength-training]] for programming notes and [[identity-based-habits]] fo
 
 ## Coursework feeding the wiki
 
-- **Business Ethics** (fall 2026) — reader covers Aristotle → Stoics → Kant → Mill → Marx → Nietzsche/Sartre → libertarianism/egoism. First chapter ingested: Ch. IV, [[utilitarianism]] (2026-09-15-utilitarianism-chapter-and-ai-ethics-cases). Assigned case studies are AI-ethics videos, which puts the course directly on the [[philosophy]] ↔ AI seam rather than off to one side — see [[objective-specification-problem]].
-- This is the first sustained route by which the "be deeply educated in philosophy" compass goal produces wiki pages rather than intentions. Chapters III and V (virtue ethics, Kant) are the obvious next two.
+- **Business Ethics** (fall 2026) — reader covers Aristotle → Stoics → Kant → Mill → Marx → Nietzsche/Sartre → libertarianism/egoism. Assigned case studies are AI-ethics videos, which puts the course directly on the [[philosophy]] ↔ AI seam rather than off to one side — see [[objective-specification-problem]].
+- **Ingested so far — the complete "big three":** Ch. III [[virtue-ethics]] (2026-09-15-aristotle-virtue-ethics-chapter) · Ch. IV [[utilitarianism]] (2026-09-15-utilitarianism-chapter-and-ai-ethics-cases) · Ch. V [[deontology]] (2026-09-15-kant-deontology-chapter). Comparison filed at [[the-big-three-ethical-systems]].
+- **Remaining in the reader, unwritten:** Ch. II (a brief history of ethics), the Stoics, Ch. VI libertarianism, Ch. VII Marx/Engels, existentialism (Nietzsche/Sartre), Ch. IX ethics in a business organization.
+- This is the first sustained route by which the "be deeply educated in philosophy" compass goal produces wiki pages rather than intentions.
+
+> **Standing caution on this course text.** All three chapters ingested carry label defects while being substantively sound: Ch. III's virtues table is scrambled in the PDF, Ch. IV inverts the definition of act utilitarianism, Ch. V numbers Kant's categorical imperatives backwards and misuses "maxim." **Learn the substance from the reader; take the labels from a standard source.**
 
 ## Roles
 
