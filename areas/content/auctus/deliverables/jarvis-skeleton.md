@@ -160,4 +160,4 @@ it is free — I want to see what other people's rules look like.
 
 — Kenneth Lionel
 Auctus Systems & Ops · (917) 703-1115 · auctussystemsops.com
-The Bottleneck, Tuesdays at 7am: auctussystemsops.com/newsletter
+The Bottleneck: Real Estate, Tuesdays at 7am: auctussystemsops.com/newsletter

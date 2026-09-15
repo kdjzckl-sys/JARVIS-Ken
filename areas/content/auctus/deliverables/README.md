@@ -11,7 +11,7 @@ it is the one moment the reader was definitely paying attention.
 
 | Deliverable | Reply token | Post |
 |---|---|---|
-| `clock-deadline-inventory.md` | CLOCK | 2026-09-15 · The Bottleneck Issue 03, The Filing Clock |
+| `clock-deadline-inventory.md` | CLOCK | 2026-09-15 · The Bottleneck: Real Estate Issue 03, The Filing Clock |
 | `jarvis-skeleton.md` | JARVIS | 2026-09-15 · How I built JARVIS |
 
 `jarvis-skeleton.md` also ships as a designed PDF (`jarvis-skeleton.pdf`) for the

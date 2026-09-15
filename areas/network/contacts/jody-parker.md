@@ -12,9 +12,9 @@ status: cold
 source: kenneth-sheet
 sourced: 2026-09-15
 first_touch: ""
-planned_first_touch: ""
+planned_first_touch: "2026-09-24"
 last_touch: ""
-next_touch: ""
+next_touch: "2026-09-24"
 priority: high
 pirate_overlap: false
 email: ""
@@ -23,7 +23,9 @@ email_pattern_basis: "jpmorgan published format (medium confidence), constructed
 linkedin: ""
 channel: ""
 channel_verified: none
-headline: ""
+headline: "Securitized product sales - Seton Hall '29"
+template: "vp-t2"
+queued_at: "2026-09-15"
 ---
 
 # Jody Parker
@@ -60,4 +62,29 @@ A constructed address goes in `email_pattern:`, never in `email:`.
 
 ## Draft
 
-_Not written yet._
+**Channel:** email (constructed address — see `email_pattern:`). **Template:** `vp-t2` from `docs/ib-outreach-templates.md`.
+**Subject (42 chars):** Securitized product sales - Seton Hall '29
+**Body: 111 words.** Target for this template: 90–110.
+**Send:** 2026-09-24, after 4:30pm ET. Never during market hours.
+
+> **VERIFY BEFORE SENDING:** Confirm honorific — 'Jody' is used by men and women. Check the LinkedIn photo/pronouns before sending; a wrong Mr./Ms. is unrecoverable.
+
+> The observation in the opening sentence is written in Kenneth's voice but was
+> drafted, not formed by him. It is the sentence he will be asked to defend if
+> this person replies. Read it and either own it or change it — do not send a
+> view you cannot hold for ten minutes on a call.
+
+```
+Mr. Parker —
+
+I'm a Math Finance sophomore at Seton Hall (Stillman), class of '29, targeting a Markets seat for Summer 2028.
+
+I'm writing to you specifically because securitized product sales is the seat where structuring and distribution have to agree, and I've only seen one side of that. My read is the hard part isn't explaining the structure — it's knowing which accounts still own it in a drawdown.
+
+Background: sector coverage on the Hall Street Fund, an M&A deal-sourcing internship at Acquisition Network, and two companies I built.
+
+I'm not asking for a referral — 20 minutes on how you'd tell a sophomore to spend the next 18 months.
+```
+
+_Signature is appended by the transport (`signature` in st-emails.json) — it is
+deliberately NOT part of the body, or it would be sent twice._

@@ -12,9 +12,9 @@ status: cold
 source: kenneth-sheet
 sourced: 2026-09-15
 first_touch: ""
-planned_first_touch: ""
+planned_first_touch: "2026-09-17"
 last_touch: ""
-next_touch: ""
+next_touch: "2026-09-17"
 priority: high
 pirate_overlap: false
 email: ""
@@ -23,7 +23,9 @@ email_pattern_basis: "jpmorgan published format (medium confidence), constructed
 linkedin: ""
 channel: ""
 channel_verified: none
-headline: ""
+headline: "Institutional S&T - Seton Hall '29 question"
+template: "vp-t2"
+queued_at: "2026-09-15"
 ---
 
 # Joseph Bracco
@@ -60,4 +62,29 @@ A constructed address goes in `email_pattern:`, never in `email:`.
 
 ## Draft
 
-_Not written yet._
+**Channel:** email (constructed address — see `email_pattern:`). **Template:** `vp-t2` from `docs/ib-outreach-templates.md`.
+**Subject (43 chars):** Institutional S&T - Seton Hall '29 question
+**Body: 113 words.** Target for this template: 90–110.
+**Send:** 2026-09-17, after 4:30pm ET. Never during market hours.
+
+> **VERIFY BEFORE SENDING:** No verification blocker. The St. Jude's fundraising note in your sheet is deliberately NOT in this email — it's call material, not cold-email material.
+
+> The observation in the opening sentence is written in Kenneth's voice but was
+> drafted, not formed by him. It is the sentence he will be asked to defend if
+> this person replies. Read it and either own it or change it — do not send a
+> view you cannot hold for ten minutes on a call.
+
+```
+Mr. Bracco —
+
+I'm a Math Finance sophomore at Seton Hall (Stillman), class of '29, targeting a Markets seat for Summer 2028.
+
+I'm writing to you specifically because institutional sales and trading is the seat I keep being told a Math Finance background prepares you for, and I want to know what it actually prepares you for versus what you only learn on the desk.
+
+Background: sector coverage on Seton Hall's Hall Street Fund, an M&A deal-sourcing internship at Acquisition Network, and two companies I built and still run.
+
+I'm not asking for a referral — I'd like 20 minutes to hear how you'd tell a sophomore to spend the next 18 months.
+```
+
+_Signature is appended by the transport (`signature` in st-emails.json) — it is
+deliberately NOT part of the body, or it would be sent twice._

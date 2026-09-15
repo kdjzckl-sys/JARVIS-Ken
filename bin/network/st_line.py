@@ -190,9 +190,17 @@ def stage_queue(dry: bool) -> dict:
         seen_subjects[norm] = path.stem
         txt = path.read_text(encoding="utf-8-sig", errors="replace")
         m = re.search(r"(?m)^##\s+Draft\b[^\n]*\n", txt)
-        body = re.split(r"(?m)^##\s", txt[m.end():])[0].strip() if m else ""
-        body = re.sub(r"(?m)^>.*$", "", body).strip()      # drop reviewer notes
-        body = re.sub(r"(?m)^\*\*[A-Za-z ]+:\*\*.*$", "", body).strip()
+        section = re.split(r"(?m)^##\s", txt[m.end():])[0] if m else ""
+        # The fenced block IS the email — everything outside it is metadata for
+        # Kenneth (channel, word count, VERIFY notes) that must never ship. Fall
+        # back to stripping prefixes only for older hand-written drafts that
+        # predate the fence convention.
+        fence = re.search(r"```[a-z]*\n(.*?)```", section, re.S)
+        if fence:
+            body = fence.group(1).strip()
+        else:
+            body = re.sub(r"(?m)^>.*$", "", section).strip()
+            body = re.sub(r"(?m)^\*\*[A-Za-z ]+:\*\*.*$", "", body).strip()
         if len(body) < 60:
             skipped.append((path.stem, "draft body too short after stripping notes"))
             continue

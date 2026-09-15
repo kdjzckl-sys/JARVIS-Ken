@@ -12,9 +12,9 @@ status: cold
 source: kenneth-sheet
 sourced: 2026-09-15
 first_touch: ""
-planned_first_touch: ""
+planned_first_touch: "2026-09-16"
 last_touch: ""
-next_touch: ""
+next_touch: "2026-09-16"
 priority: high
 pirate_overlap: false
 email: ""
@@ -23,7 +23,9 @@ email_pattern_basis: "jpmorgan published format (medium confidence), constructed
 linkedin: ""
 channel: ""
 channel_verified: none
-headline: ""
+headline: "Equity derivatives sales - Seton Hall '29"
+template: "md-t3"
+queued_at: "2026-09-15"
 ---
 
 # Cate Clancy
@@ -60,4 +62,29 @@ A constructed address goes in `email_pattern:`, never in `email:`.
 
 ## Draft
 
-_Not written yet._
+**Channel:** email (constructed address — see `email_pattern:`). **Template:** `md-t3` from `docs/ib-outreach-templates.md`.
+**Subject (41 chars):** Equity derivatives sales - Seton Hall '29
+**Body: 107 words.** Target for this template: 75–90.
+**Send:** 2026-09-16, after 4:30pm ET. Never during market hours.
+
+> **VERIFY BEFORE SENDING:** No verification blocker. Your sheet says 'very knowledgable of products, lean into that' — this email does exactly that and stakes a view she can push back on. Be ready to defend it on the call.
+
+> The observation in the opening sentence is written in Kenneth's voice but was
+> drafted, not formed by him. It is the sentence he will be asked to defend if
+> this person replies. Read it and either own it or change it — do not send a
+> view you cannot hold for ten minutes on a call.
+
+```
+Ms. Clancy —
+
+Equity derivatives sales looks to me like the one seat where product knowledge is the relationship — a client who can price it themselves is buying your read on flow, not your pricing.
+
+Sophomore at Seton Hall (Stillman), Math Finance '29 — sector coverage on our student fund, and two companies I built across financial services and fintech. Summer 2028 Markets is the target.
+
+Not asking for a referral or a résumé read — 15 minutes on how much of the job is the product and how much is the flow.
+
+If you'd rather point me to someone on the desk, that works too.
+```
+
+_Signature is appended by the transport (`signature` in st-emails.json) — it is
+deliberately NOT part of the body, or it would be sent twice._

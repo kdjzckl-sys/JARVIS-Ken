@@ -217,6 +217,18 @@ def esc(s):
 IMAGES = {}   # slug -> manifest entry; filled in main()
 
 
+def social_image(slug):
+    """(url, extra meta) for the share card. The issue's own photograph when it
+    has one, the house card when it doesn't."""
+    e = IMAGES.get(slug)
+    if not e:
+        return (f"{BASE}/og-image.png",
+                '<meta property="og:image:width" content="1200" />' + NL +
+                '<meta property="og:image:height" content="630" />',
+                "Auctus Systems &amp; Ops")
+    return (f"{BASE}/newsletter/{IMG}/{e['file']}", "", esc(e["caption"]))
+
+
 def hero(slug, eager=False):
     """The photograph at the top of a page. Credit rides with the image, in the
     figure, not in a footnote nobody reads -- same rule as the figures: whoever
@@ -284,7 +296,7 @@ def render_issue(iss, published, prev_iss, next_pub):
         "datePublished": f"{iss['date']}T07:00:00-04:00",
         "author": {"@type": "Person", "name": "Kenneth Lionel", "url": f"{BASE}/#kenneth"},
         "publisher": {"@type": "Organization", "name": "Auctus Systems & Ops", "url": f"{BASE}/"},
-        "image": f"{BASE}/og-image.png",
+        "image": social_image(iss["slug"])[0],
         "mainEntityOfPage": url,
         "isPartOf": {"@type": "CreativeWorkSeries", "name": PUBLICATION, "url": f"{BASE}/newsletter"},
         "isAccessibleForFree": True,
@@ -299,6 +311,8 @@ def render_issue(iss, published, prev_iss, next_pub):
     if next_pub:
         links.append(f'<a class="cta ghost" href="/newsletter/{next_pub["slug"]}">Issue {next_pub["n"]:02d}: {esc(next_pub["title"])} &rarr;</a>')
     issue_nav = "\n      ".join(links)
+
+    og_url, og_dims, og_alt = social_image(iss["slug"])
 
     return f"""<!doctype html>
 <html lang="en">
@@ -320,14 +334,13 @@ def render_issue(iss, published, prev_iss, next_pub):
 <meta property="og:title" content="{esc(iss['title'])}" />
 <meta property="og:description" content="{esc(iss['blurb'])}" />
 <meta property="og:url" content="{url}" />
-<meta property="og:image" content="{BASE}/og-image.png" />
-<meta property="og:image:width" content="1200" />
-<meta property="og:image:height" content="630" />
-<meta property="og:image:alt" content="Auctus Systems &amp; Ops" />
+<meta property="og:image" content="{og_url}" />
+{og_dims}
+<meta property="og:image:alt" content="{og_alt}" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="{esc(iss['title'])}" />
 <meta name="twitter:description" content="{esc(iss['blurb'])}" />
-<meta name="twitter:image" content="{BASE}/og-image.png" />
+<meta name="twitter:image" content="{og_url}" />
 
 {FONTS}
 
@@ -415,6 +428,8 @@ def render_hub(pub, sched, preview_links=False):
     read_current = (f'<a class="cta ghost" href="/newsletter/{latest["slug"]}">Read the current issue</a>'
                     if latest else "")
 
+    og_url, og_dims, og_alt = social_image("bottleneck")
+
     ld = {
         "@context": "https://schema.org",
         "@type": "CollectionPage",
@@ -452,10 +467,9 @@ def render_hub(pub, sched, preview_links=False):
 <meta property="og:title" content="{PUBLICATION} — a newsletter from Auctus Systems &amp; Ops" />
 <meta property="og:description" content="One idea an issue, every Tuesday. Where operators lose time and money, proved with published research." />
 <meta property="og:url" content="{BASE}/newsletter" />
-<meta property="og:image" content="{BASE}/og-image.png" />
-<meta property="og:image:width" content="1200" />
-<meta property="og:image:height" content="630" />
-<meta property="og:image:alt" content="Auctus Systems &amp; Ops" />
+<meta property="og:image" content="{og_url}" />
+{og_dims}
+<meta property="og:image:alt" content="{og_alt}" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="{PUBLICATION} — a newsletter from Auctus Systems &amp; Ops" />
 <meta name="twitter:description" content="One idea an issue, every Tuesday. Where operators lose time and money, proved with published research." />

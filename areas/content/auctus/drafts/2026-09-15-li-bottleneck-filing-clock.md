@@ -1,4 +1,4 @@
-# LinkedIn post: The Bottleneck, Issue 03 (The Filing Clock)
+# LinkedIn post: The Bottleneck: Real Estate, Issue 03 (The Filing Clock)
 # Drafted 2026-09-15. Manual post. Do not auto-publish.
 #
 # BLOCKER BEFORE POSTING: the "charts" line below is only true once the site is
@@ -25,7 +25,7 @@ Everyone is pointing AI at listing copy and follow-up email. That work has no de
 
 The work that has a date and a penalty is entirely rule-shaped, which is the exact profile software is good at, and almost nobody has touched it. Not because it is hard. Because no national vendor will ever maintain town-level rulesets for a single state. The economics do not work at their scale. They work fine at yours. You do not need all 564 municipalities. You need your 131.
 
-[DEPLOY-GATED] That is this week's issue of The Bottleneck. One idea, every Tuesday at 7am, every number sourced and linked. It has charts now, drawn from each issue's own verified numbers, so you can see the shape instead of taking my word for it.
+[DEPLOY-GATED] That is this week's issue of The Bottleneck: Real Estate. One idea, every Tuesday at 7am, every number sourced and linked. It has charts now, drawn from each issue's own verified numbers, so you can see the shape instead of taking my word for it.
 
 Here is the test from the issue. One sheet of paper: list every recurring deadline in your business where missing it costs actual money. Registrations, renewals, filings, inspection windows, disclosure clocks, licence dates. Then answer one question. Where does that list live right now?
 

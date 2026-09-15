@@ -1,5 +1,5 @@
 # The Deadline Inventory
-### Sent on reply "CLOCK" — The Bottleneck, Issue 03
+### Sent on reply "CLOCK" — The Bottleneck: Real Estate, Issue 03
 ### Auctus Systems & Ops · Kenneth Lionel · (917) 703-1115
 
 You replied CLOCK, so here it is. This is the sheet I fill in with a client in the
@@ -150,4 +150,4 @@ that.
 
 — Kenneth Lionel
 Auctus Systems & Ops · (917) 703-1115 · auctussystemsops.com
-The Bottleneck, Tuesdays at 7am: auctussystemsops.com/newsletter
+The Bottleneck: Real Estate, Tuesdays at 7am: auctussystemsops.com/newsletter

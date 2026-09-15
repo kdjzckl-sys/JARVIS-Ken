@@ -12,9 +12,9 @@ status: cold
 source: kenneth-sheet
 sourced: 2026-09-15
 first_touch: ""
-planned_first_touch: ""
+planned_first_touch: "2026-09-29"
 last_touch: ""
-next_touch: ""
+next_touch: "2026-09-29"
 priority: high
 pirate_overlap: false
 email: ""
@@ -23,7 +23,9 @@ email_pattern_basis: "jpmorgan published format (medium confidence), constructed
 linkedin: ""
 channel: ""
 channel_verified: none
-headline: ""
+headline: "Resi structured finance - Seton Hall '29"
+template: "md-t3"
+queued_at: "2026-09-15"
 ---
 
 # Micheal Brown
@@ -60,4 +62,29 @@ A constructed address goes in `email_pattern:`, never in `email:`.
 
 ## Draft
 
-_Not written yet._
+**Channel:** email (constructed address — see `email_pattern:`). **Template:** `md-t3` from `docs/ib-outreach-templates.md`.
+**Subject (40 chars):** Resi structured finance - Seton Hall '29
+**Body: 98 words.** Target for this template: 75–90.
+**Send:** 2026-09-29, after 4:30pm ET. Never during market hours.
+
+> **VERIFY BEFORE SENDING:** SPELLING. The sheet says 'Micheal Brown'; the overwhelmingly likely spelling is MICHAEL. Confirm on LinkedIn before sending — a misspelled first name in the address AND the greeting is an instant delete, and the constructed address micheal.brown@jpmorgan.com is almost certainly wrong.
+
+> The observation in the opening sentence is written in Kenneth's voice but was
+> drafted, not formed by him. It is the sentence he will be asked to defend if
+> this person replies. Read it and either own it or change it — do not send a
+> view you cannot hold for ten minutes on a call.
+
+```
+Mr. Brown —
+
+Post-2008 resi structured finance usually gets described as risk moving from banks to non-banks. From the desk, I'd expect the sharper change is who holds the servicing decision when a pool starts to break.
+
+Sophomore at Seton Hall (Stillman), Math Finance '29 — sector coverage on our student fund, M&A deal sourcing at Acquisition Network. Summer 2028 Markets is the target.
+
+Not asking for a referral or a résumé read — 15 minutes on how you'd have a sophomore learn this product.
+
+If you'd rather point me to someone on the desk, that works too.
+```
+
+_Signature is appended by the transport (`signature` in st-emails.json) — it is
+deliberately NOT part of the body, or it would be sent twice._
