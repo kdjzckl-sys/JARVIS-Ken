@@ -28,6 +28,8 @@ import pathlib
 import re
 import sys
 
+import figures
+
 HERE = pathlib.Path(__file__).resolve().parent
 BODIES = HERE / "bodies"
 SITE = pathlib.Path(r"C:\Users\lionelke\Downloads\Auctus Website New")
@@ -192,6 +194,9 @@ def render_issue(iss, published, prev_iss, next_pub):
     url = f"{BASE}/newsletter/{iss['slug']}"
     robots = "index, follow" if published else "noindex, nofollow"
     body = (BODIES / f"{iss['n']:02d}-{iss['slug']}.html").read_text(encoding="utf-8").strip()
+    # {{fig:name}} markers expand to inline-SVG data figures (see figures.py).
+    # An unknown name raises here rather than rendering a hole in the page.
+    body = re.sub(r'\{\{fig:([a-z0-9-]+)\}\}', lambda m: figures.render(m.group(1)), body)
 
     banner = ""
     if iss.get("hold"):
