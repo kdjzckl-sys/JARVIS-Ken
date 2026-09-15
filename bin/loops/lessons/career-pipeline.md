@@ -1,6 +1,6 @@
 # Lessons
 
-<!-- reflect-artifact: apply-queue.md|94605|20260912160630 -->
+<!-- reflect-artifact: apply-queue.md|62014|20260914164244 -->
 ## Lessons (newest first)
 - [les-00006] helpful=0 harmful=0 seen=2026-09-13 [2026-09-13] DNS resolution through the system's default resolver can silently mask a live target as dead - the sweep flagged the Anthropic form URL as `URLError` because the ISP resolver returned a non-routable address for `form.typeform.com`, while public resolvers (1.1.1.1/8.8.8.8) returned working addresses and a direct fetch against those returned HTTP 200; treat any single-resolver DEAD verdict on a URL check as inconclusive until cross-checked against a second, independent resolver, not as evidence the link or target is down.
 - [les-00005] helpful=0 harmful=0 seen=2026-09-09 [2026-09-09] A checker that keys off raw text (slug matching against prose) produced false failures against a correct queue; the fix was to make the artifact declare a machine-readable manifest block (`queue-manifest`) that the checker reads verbatim instead of pattern-matching the prose - evidenced by the `queue_query.py --check` false-FAIL postmortem in this artifact, distinct from les-00002/les-00003/les-00004 which are about severity-tiering and dead-link/fetch handling, not checker-input design.
