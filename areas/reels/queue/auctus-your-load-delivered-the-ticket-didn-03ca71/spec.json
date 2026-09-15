@@ -1,0 +1,21 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "Your load delivered. The ticket didn't.",
+  "stat": {
+    "value": "Delivered ≠ Ticketed",
+    "label": "Completed water loads matched to invoice, per truck",
+    "imagePrompt": "dark cinematic oilfield water hauling truck at a wellsite at dusk, minimal, no faces, moody lighting"
+  },
+  "outro": "Comment the last load that delivered clean but sat unticketed. I'll send the load-to-invoice trigger, the driver-log match, and the agent that runs it. (//loadgap)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought they had a dispatch problem. They had a load-to-invoice seam.\nThe driver signs the delivery ticket the moment the tank drains at the wellsite, not at week-end reconciliation. Someone bills that load seven trucks running before anyone catches it, and the delivery ticket was clipped to the driver's manifest every time — the proof was never missing, just never matched to the invoice.\n→ @auctussystemsandops (//loadgap)",
+  "hashtags": [
+    "#oilfieldservices",
+    "#waterhauling",
+    "#opsautomation",
+    "#agenticAI",
+    "#wellsite"
+  ]
+}

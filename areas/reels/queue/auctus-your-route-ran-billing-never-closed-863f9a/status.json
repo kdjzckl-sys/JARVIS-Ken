@@ -1,0 +1,22 @@
+{
+  "id": "auctus-your-route-ran-billing-never-closed-863f9a",
+  "slug": "your-route-ran-billing-never-closed",
+  "title": "Your route ran. Billing never closed.",
+  "brand": "auctus",
+  "template": "stat",
+  "platforms": [
+    "linkedin",
+    "instagram"
+  ],
+  "status": "rendered",
+  "caption": "They thought they had a billing problem. They had a pickup-to-invoice seam.\nThe route driver signs the manifest the moment the containers are swapped, not at month-end billing. Someone invoices that stop five routes running before anyone catches it, and the manifest was never unclear — it was signed and sitting in the truck's binder the whole time.\n→ @auctussystemsandops (//biowaste)",
+  "hashtags": [
+    "#medicalwaste",
+    "#biohazarddisposal",
+    "#opsautomation",
+    "#agenticAI",
+    "#healthcarecompliance"
+  ],
+  "createdAt": "2026-09-15T02:09:41.812Z",
+  "updatedAt": "2026-09-15T02:09:41.812Z"
+}

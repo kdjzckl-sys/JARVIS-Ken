@@ -1,0 +1,21 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "Your crate closed. The invoice didn't.",
+  "stat": {
+    "value": "Installed ≠ Invoiced",
+    "label": "Completed installs matched to release invoice, per shipment",
+    "imagePrompt": "dark cinematic fine art crate being lowered into a museum loading dock at night, minimal, no faces, moody lighting"
+  },
+  "outro": "Comment the last install that closed clean but sat uninvoiced. I'll send the crate-to-invoice trigger, the condition-report match, and the agent that runs it. (//cratelog)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought they had a billing problem. They had a crate-to-invoice seam.\nThe install crew signs the condition report the moment the piece is hung, not at month-end reconciliation. Someone closes that invoice five installs running before anyone notices, and the report was clipped to the shipment folder every single time — no new tracking system needed, the signed proof was already sitting there.\n→ @auctussystemsandops (//cratelog)",
+  "hashtags": [
+    "#fineartlogistics",
+    "#artshipping",
+    "#opsautomation",
+    "#agenticAI",
+    "#museumops"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "auctus-your-crate-closed-the-invoice-didn-10dd58",
+  "slug": "your-crate-closed-the-invoice-didn",
+  "title": "Your crate closed. The invoice didn't.",
+  "brand": "auctus",
+  "template": "stat",
+  "platforms": [
+    "linkedin",
+    "instagram"
+  ],
+  "status": "rendered",
+  "caption": "They thought they had a billing problem. They had a crate-to-invoice seam.\nThe install crew signs the condition report the moment the piece is hung, not at month-end reconciliation. Someone closes that invoice five installs running before anyone notices, and the report was clipped to the shipment folder every single time — no new tracking system needed, the signed proof was already sitting there.\n→ @auctussystemsandops (//cratelog)",
+  "hashtags": [
+    "#fineartlogistics",
+    "#artshipping",
+    "#opsautomation",
+    "#agenticAI",
+    "#museumops"
+  ],
+  "createdAt": "2026-09-15T02:02:01.248Z",
+  "updatedAt": "2026-09-15T02:02:01.248Z"
+}

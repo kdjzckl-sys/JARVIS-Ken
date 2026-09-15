@@ -1,0 +1,21 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "Your route ran. Billing never closed.",
+  "stat": {
+    "value": "Picked Up ≠ Billed",
+    "label": "Completed biohazard pickups matched to invoice, per stop",
+    "imagePrompt": "dark cinematic medical waste disposal truck at a hospital loading dock at night, minimal, no faces, moody lighting"
+  },
+  "outro": "Comment the last pickup that ran clean but sat unbilled. I'll send the pickup-to-invoice trigger, the manifest match, and the agent that runs it. (//biowaste)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought they had a billing problem. They had a pickup-to-invoice seam.\nThe route driver signs the manifest the moment the containers are swapped, not at month-end billing. Someone invoices that stop five routes running before anyone catches it, and the manifest was never unclear — it was signed and sitting in the truck's binder the whole time.\n→ @auctussystemsandops (//biowaste)",
+  "hashtags": [
+    "#medicalwaste",
+    "#biohazarddisposal",
+    "#opsautomation",
+    "#agenticAI",
+    "#healthcarecompliance"
+  ]
+}

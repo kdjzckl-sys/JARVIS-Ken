@@ -1,0 +1,21 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "Your catch weighed in. Billing didn't.",
+  "stat": {
+    "value": "Weighed ≠ Settled",
+    "label": "Dock-weighed catch matched to settlement, per boat",
+    "imagePrompt": "dark cinematic commercial fishing dock at dusk, crates of fresh catch on a scale, minimal, no faces, moody lighting"
+  },
+  "outro": "Comment the last catch that weighed in clean but sat unsettled. I'll send the dock-to-settlement trigger, the scale-slip match, and the agent that runs it. (//dockweigh)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought they had a settlement problem. They had a dock-to-invoice seam.\nThe dockhand logs the scale weight the moment the catch is unloaded, not at week-end settlement. Someone closes that settlement four boats running before anyone catches it, and the scale slip was stapled to the boat's log every time — the weight was never missing, just never matched.\n→ @auctussystemsandops (//dockweigh)",
+  "hashtags": [
+    "#commercialfishing",
+    "#seafoodindustry",
+    "#opsautomation",
+    "#agenticAI",
+    "#dockops"
+  ]
+}
