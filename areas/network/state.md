@@ -1,23 +1,23 @@
 ---
 area: network
 owner: extro
-last_pass: 2026-09-14
-next_pass: 2026-09-15
+last_pass: 2026-09-15
+next_pass: 2026-09-16
 crm_status: live
-contacts_total: 221  # RE-COUNTED FROM DISK AT WRITE TIME per les-00012. 222 .md files; 221 carry a `network:` field (README.md is the one non-match). +10 since the 09-12 header was written: 4 faculty from today's EARLIER passes (incl. adam-warner, viswa-viswanathan) that never updated this header, and +6 from this pass: christine-cappabianca, elena-khoziaeva, blake-gwinn, sameer-samana, christiana-foglio, jerry-lu. **`last_pass` still read 2026-09-12 when this pass opened, on a day that had already produced two logged contact files - les-00012's unlogged-run defect, recurring.**
+contacts_total: 222  # RE-COUNTED FROM DISK AT WRITE TIME per les-00012. 223 .md files; 222 carry a `network:` field (README.md is the one non-match). +1 since the 09-14 header: gail-friedberg-rottenstrich (auctus, 09-15). Agudelo's 09-15 draft added no new contact file (he was already sourced 09-13).
 sends_ever: 0        # Re-derived from disk: 0 of 221 files carry a non-empty `first_touch:`. 49 passes, 0 sends. Only Kenneth's hand changes this.
 overdue: 37          # RE-DERIVED by parsing `next_touch` across all 221 files (comment-stripped). 34 -> 37: **+5 because the five 2026-09-14 dates came due today** (alison-kruse, aubrey-amatelli, katherine-lombardi, kimberly-unger, reid-noch), **-2 because this pass re-dated the two most decayed files off the overdue list** (chris-droussiotis 09-01 -> 09-23, peter-wakiyama 08-18 -> 09-24). None of this pass's six new files is overdue.
 sendable_now: 36     # overdue AND `blocked_by` empty AND the file carries a real `## Draft`. Re-derived: exactly one of the 37 overdue files is blocked (hannah-figueroa, insufficient-public-record) and **zero are draftless**, so sendable = 37 - 1.
 dated_touches: 151   # files carrying a parseable `next_touch` date. 141 -> 151: all ten new files carry a date (the three blocked ones carry a REVIEW date, not a send date).
 undated: 70          # THE REAL FROZEN POPULATION - **unmoved for a third consecutive pass.** 70 contacts carry no parseable `next_touch` and are invisible to every queue the board draws. All 70 are `blocked_by` something. Now 32% of the CRM; the ratio fell only because the denominator grew.
 blocked: 88          # `blocked_by` non-empty, comment-stripped. 85 + 3 new, ALL THREE carrying a falsifiable condition AND a dated review per the 09-11 standing rule: blake-gwinn `retrieved-channel` (review 12-03), sameer-samana `retrieved-channel` (review 12-10), jerry-lu `trade-quality` (review 12-17). None cleared this pass.
-lane_distribution: "s-and-t 121 | auctus 44 | alt-ego 20 | college 18 | faculty 18"  # recounted from disk at write time. s-and-t +4 this pass - the first recruiting-weighted pass since 09-12 after four consecutive faculty-weighted ones.
+lane_distribution: "s-and-t 121 | auctus 45 | alt-ego 20 | college 18 | faculty 18"  # recounted from disk at write time 2026-09-15. auctus +1 (gail-friedberg-rottenstrich, manufacturing referrer/prospect, diversifies off the RE-brokerage majority).
 reachable: 73        # s-and-t ONLY, 73 of 121. `channel_verified: verified`. Full s-and-t split re-derived: verified 73 | routed 21 | none 26 | pattern 1. `verified` grew 71 -> 73 (cappabianca, khoziaeva - both LinkedIn profile URLs RETRIEVED, not inferred); `none` grew 24 -> 26 (gwinn, samana - both blocked on exactly that).
 reachable_email: 25  # files with a non-empty `email:` field, CRM-wide. UNCHANGED - **none of this pass's six files carries an email, deliberately.** Voya, RBC, WFII, Bridgeway and Maveron all publish bios without addresses; not one was constructed.
 channel_pass: 2026-09-14  # s-and-t + the six new files. auctus / alt-ego / college / work / personal still have no channel fields except where later passes wrote them on.
 entry_known: 0       # STILL ZERO after 49 passes (les-00002, first raised 2026-08-24). All 221 files are `entry: sourced`. Not this pass's to close - inventing a classmate to make the number move would be the worse failure.
 work_personal_lanes: absent  # `work` and `personal` have never held a single file.
-drafts_this_pass: 3  # christine-cappabianca (LinkedIn, 282ch, 2027-01-06) | elena-khoziaeva (LinkedIn, 265ch, 2027-01-20) | christiana-foglio (LinkedIn, 279ch, 2027-01-04). All three NET-NEW first touches to people sourced this same pass. PLUS 2 cadence corrections on existing overdue files (chris-droussiotis retire-and-replace, peter-wakiyama re-date) - counted separately, not as drafts.
+drafts_this_pass: 2  # 2026-09-15: juan-sebastian-agudelo (LinkedIn name-search, 256ch, send 2026-09-21) | gail-friedberg-rottenstrich (LinkedIn, 284ch, send 2026-11-10). Both NET-NEW first touches. Gate: draftsToday=2/2 PASS.
 
 # Network
 
