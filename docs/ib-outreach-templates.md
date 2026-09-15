@@ -248,14 +248,20 @@ resolved here on the grounds that Kenneth's ask is a *call*, not a job — an
 attachment re-frames it as a job ask and contradicts the body. Attach on the
 reply, when asked.
 
-**One open flag for Kenneth.** The advice is to send from an authenticated
-institutional domain (`.edu`), plaintext, one recipient at a time. He has chosen
-`kenneth.lionel73@gmail.com` as the drafting mailbox. The *mechanism* behind the
-`.edu` recommendation is sound (authenticated domain, low volume, no bulk
-pattern) but the specific claim "Gmail gets filtered, use your .edu" is a vendor
-assertion with no cited data. A single hand-sent Gmail message is not a bulk
-pattern. Worth testing rather than assuming — but if replies come back at zero
-across a first batch, the sending domain is the first variable to change.
+**Sending domain: settled 2026-09-15 — `kenneth.lionel73@gmail.com`.** See
+`decisions/2026-09-15-st-outreach-sending-domain.md`. The competing `.edu` advice
+rests on an unsourced vendor claim; the mechanism it appeals to (authenticated
+domain, low volume, no bulk pattern) is already satisfied by a single hand-sent
+Gmail message.
+
+**Do not score this on the first batch.** At the documented 5–10% cold reply
+rate, zero replies from 8 sends is a coin flip (P ≈ 54% at 7.5%) and says nothing
+about the domain. The kill condition is **zero replies across the first 40
+sends** (P ≈ 4.4%); it settles GREEN early on the first reply from any bank
+domain, since one reply proves delivery — which is the only thing in question.
+
+Still applies regardless of domain: **plaintext, one recipient at a time, no BCC,
+no mail-merge tool.**
 
 ## Volume
 
