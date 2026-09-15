@@ -1,6 +1,7 @@
 ---
 name: Ken Freeman
 network: s-and-t
+tier: md
 entry: sourced
 role: Assistant Professor of Professional Practice, Finance & Economics, Rutgers Business School; Managing Director (full-time), Road to Wall Street program; Founder, The Road to Wall Street LLC
 firm: Rutgers Business School / The Road to Wall Street LLC

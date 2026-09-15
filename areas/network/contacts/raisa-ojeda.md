@@ -1,6 +1,7 @@
 ---
 name: Raisa Ojeda
 network: s-and-t
+tier: analyst
 entry: sourced
 role: Trader (Chicago-based), Peak6
 firm: Peak6

@@ -1,5 +1,5 @@
 ---
-publication: The Bottleneck — Auctus Systems & Ops
+publication: The Bottleneck: Real Estate — Auctus Systems & Ops
 issue: 09
 send date: 2026-10-27 (Tue 07:00 ET)
 thesis: Your people are using a different tool than the one you pay for, and getting roughly twice the gain from it — the failure is fit and friction, not training or policy

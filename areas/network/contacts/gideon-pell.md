@@ -1,6 +1,7 @@
 ---
 name: Gideon Pell
 network: s-and-t
+tier: vp
 entry: sourced
 role: Interim Director, Subotnick Financial Services Center, Zicklin School of Business; Lecturer, Paul H. Chook Department of Information Systems & Statistics
 firm: Baruch College, Zicklin School of Business (CUNY)

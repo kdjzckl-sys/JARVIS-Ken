@@ -1,6 +1,7 @@
 ---
 name: Julian Gonzalez-Murphy
 network: s-and-t
+tier: associate
 entry: sourced
 role: Country risk associate, Markets Group
 firm: Federal Reserve Bank of New York

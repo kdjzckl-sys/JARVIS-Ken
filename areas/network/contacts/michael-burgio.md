@@ -1,6 +1,7 @@
 ---
 name: Michael Burgio
 network: s-and-t
+tier: analyst
 entry: sourced
 role: Research Analyst — Gabelli Funds / GAMCO Investors (aerospace & defense; whitepaper author)
 firm: Gabelli Funds / GAMCO Investors, Inc. (Rye, NY office)

@@ -1,6 +1,7 @@
 ---
 name: Alexis Bancroft
 network: s-and-t
+tier: md
 entry: sourced
 how_kenneth_knows: ""
 role: Managing Director and Head of Portfolio Management, ORIX Corporation USA

@@ -1,6 +1,7 @@
 ---
 name: Joseph Sellitto
 network: s-and-t
+tier: md
 entry: sourced
 role: President and CEO, Global Execution Brokers (an affiliate of Susquehanna International Group, LLP); Secretary, STANY
 firm: Global Execution Brokers / Susquehanna International Group (SIG)

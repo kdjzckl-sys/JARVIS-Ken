@@ -1,5 +1,5 @@
 ---
-publication: The Bottleneck — Auctus Systems & Ops
+publication: The Bottleneck: Real Estate — Auctus Systems & Ops
 issue: 08
 send date: 2026-10-20 (Tue 07:00 ET)
 thesis: One file in eight settles late, NAR asks about exactly one cause, and that cause accounts for six percent of them — the other ninety-four percent is a handoff nobody owns

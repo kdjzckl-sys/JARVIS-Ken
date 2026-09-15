@@ -1,6 +1,7 @@
 ---
 name: Bill Cody
 network: s-and-t
+tier: md
 entry: sourced
 role: Director of Sales & Institutional Relationship Management, Cboe Global Markets; President, STANY
 firm: Cboe Global Markets

@@ -1,6 +1,7 @@
 ---
 name: Alina Golant
 network: s-and-t
+tier: analyst
 entry: sourced
 how_kenneth_knows: ""
 role: Senior Credit Analyst / Desk Strategist, high yield - SMBC

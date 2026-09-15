@@ -1,6 +1,7 @@
 ---
 name: Aliyah Sahqani
 network: s-and-t
+tier: analyst
 entry: sourced
 role: Economic Research Analyst, Office of the New York City Comptroller
 firm: Office of the New York City Comptroller — Bureau of Budget (New York, NY)

@@ -1,6 +1,7 @@
 ---
 name: Jeff Garofano
 network: s-and-t
+tier: associate
 entry: sourced
 role: Capital markets trading associate, Markets Group
 firm: Federal Reserve Bank of New York

@@ -1,6 +1,7 @@
 ---
 name: Juan Sebastian Agudelo
 network: s-and-t
+tier: md
 entry: sourced
 role: Managing Director, Institutional Capital Raising — Core Spaces
 firm: Core Spaces

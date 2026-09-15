@@ -1,6 +1,7 @@
 ---
 name: Troy Prince
 network: s-and-t
+tier: md
 entry: sourced
 role: Founder & CEO, Wall Street Bound, Inc.
 firm: Wall Street Bound, Inc.

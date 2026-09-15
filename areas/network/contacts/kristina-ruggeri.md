@@ -1,6 +1,7 @@
 ---
 name: Kristina Ruggeri
 network: s-and-t
+tier: analyst
 entry: sourced
 role: Analyst — Industrial sector coverage  # CORRECTED 2026-09-11: the prior value also claimed "Portfolio Manager, Argus High-Yield and Mid-Cap theme portfolios". NEITHER retrieved source supports that half. See the SEAT CORRECTION section. Do not restore it without a first-party page.
 firm: Argus Research

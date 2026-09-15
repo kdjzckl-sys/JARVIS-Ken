@@ -1,6 +1,7 @@
 ---
 name: Jessica Rabe
 network: s-and-t
+tier: md
 entry: sourced
 role: Co-Founder — DataTrek Research
 firm: DataTrek Research

@@ -1,6 +1,7 @@
 ---
 name: Rachel Andreassian
 network: s-and-t
+tier: md
 entry: sourced
 role: Head of Product and Market Structure, Provable Markets
 firm: Provable Markets

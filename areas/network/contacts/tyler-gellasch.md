@@ -1,6 +1,7 @@
 ---
 name: Tyler Gellasch
 network: s-and-t
+tier: md
 entry: sourced
 role: President and CEO, Healthy Markets Association
 firm: Healthy Markets Association

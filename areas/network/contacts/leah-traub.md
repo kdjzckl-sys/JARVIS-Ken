@@ -1,6 +1,7 @@
 ---
 name: Leah G. Traub
 network: s-and-t
+tier: md
 entry: sourced
 role: Partner and Portfolio Manager — heads the global rates and liquid products team, manages the global currency team; PM on the core and core-plus strategy
 firm: Lord Abbett

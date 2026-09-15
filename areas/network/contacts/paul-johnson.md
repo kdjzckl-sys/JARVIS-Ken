@@ -1,6 +1,7 @@
 ---
 name: Paul Johnson
 network: s-and-t
+tier: vp
 entry: sourced
 role: Executive Director, Gabelli Center for Global Security Analysis; Adjunct Professor, Gabelli School of Business (since 2015); Adjunct Professor, Columbia Business School
 firm: Fordham University — Gabelli Center for Global Security Analysis

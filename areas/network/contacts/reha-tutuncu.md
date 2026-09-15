@@ -1,6 +1,7 @@
 ---
 name: Reha Tutuncu
 network: s-and-t
+tier: md
 entry: sourced
 role: Head of Portfolio Research — Point72
 firm: Point72

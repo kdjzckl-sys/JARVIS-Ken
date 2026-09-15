@@ -1,6 +1,7 @@
 ---
 name: Dennison T. Veru
 network: s-and-t
+tier: md
 entry: sourced
 role: Senior Partner, Chief Investment Officer
 firm: Palisade Capital Management, LP (Fort Lee, NJ)

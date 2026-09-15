@@ -1,6 +1,7 @@
 ---
 name: Edward J. Zychowicz
 network: s-and-t
+tier: md
 entry: sourced
 role: Professor of Finance; Lawrence A. Stessin Distinguished Professor in Business; Academic Co-Director, Martin B. Greenberg Trading Room; Chief Faculty Advisor, Student Managed Investment Fund
 firm: Hofstra University, Frank G. Zarb School of Business

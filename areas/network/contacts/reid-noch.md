@@ -1,6 +1,7 @@
 ---
 name: Reid Noch
 network: s-and-t
+tier: md
 entry: sourced
 role: Vice President, Sales & Trading — TD Securities
 firm: TD Securities
@@ -15,8 +16,8 @@ next_touch: 2026-09-14
 priority: high
 pirate_overlap: false
 email: ""
-email_pattern: ""
-email_pattern_basis: ""
+email_pattern: "reid.noch@tdsecurities.com"
+email_pattern_basis: "td securities published format (medium confidence), constructed 2026-09-15 by bin/network/email_patterns.py. HYPOTHESIS — never observed."
 linkedin: ""
 phone: ""
 inbox: ""

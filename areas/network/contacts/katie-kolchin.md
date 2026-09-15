@@ -1,6 +1,7 @@
 ---
 name: Katie Kolchin, CFA
 network: s-and-t
+tier: md
 entry: sourced
 role: Managing Director, Equity and Options Market Structure — SIFMA; staff advisor to SIFMA's Equity Markets and Trading Committee and SIFMA's Listed Options Committee
 firm: SIFMA (Securities Industry and Financial Markets Association)

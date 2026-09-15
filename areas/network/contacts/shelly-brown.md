@@ -1,6 +1,7 @@
 ---
 name: Shelly Brown
 network: s-and-t
+tier: md
 entry: sourced
 role: Executive Vice President, Chief Strategy Officer — Miami International Holdings (MIAX); also CEO of MIAX Futures
 firm: Miami International Holdings, Inc. (MIAX) — 7 Roszel Road, Suite 1A, Princeton, NJ 08540

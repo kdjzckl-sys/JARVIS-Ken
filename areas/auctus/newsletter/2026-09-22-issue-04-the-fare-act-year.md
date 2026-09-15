@@ -1,5 +1,5 @@
 ---
-publication: The Bottleneck — Auctus Systems & Ops
+publication: The Bottleneck: Real Estate — Auctus Systems & Ops
 issue: 04
 send date: 2026-09-22 (Tue 07:00 ET)
 thesis: Regulation is a workflow event, not a catastrophe — the operators who rebuilt process fastest took the volume

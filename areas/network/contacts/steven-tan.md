@@ -1,6 +1,7 @@
 ---
 name: Steven V. Tan
 network: s-and-t
+tier: md
 entry: sourced
 role: Managing Director; Portfolio Manager, Head of Credit Research and Senior Equity Analyst — Westchester Capital Management, LLC
 firm: Westchester Capital Management, LLC (an investment management affiliate of Virtus Investment Partners)

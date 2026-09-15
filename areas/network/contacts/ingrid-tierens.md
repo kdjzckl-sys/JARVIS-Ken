@@ -1,6 +1,7 @@
 ---
 name: Ingrid Tierens, PhD, CFA
 network: s-and-t
+tier: md
 entry: sourced
 role: Managing Director; Head of the Data Strategy team, Global Investment Research — Goldman Sachs
 firm: Goldman Sachs

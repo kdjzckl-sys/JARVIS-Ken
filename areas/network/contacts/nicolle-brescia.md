@@ -1,6 +1,7 @@
 ---
 name: Nicolle Brescia
 network: s-and-t
+tier: md
 entry: sourced
 role: Chairman of Education and Networking Programs, Municipal Bond Club of New York (day job at Trumid Financial — firm title NOT published, do not assert one)
 firm: Municipal Bond Club of New York / Trumid Financial

@@ -1,6 +1,7 @@
 ---
 name: Ben Steiner
 network: s-and-t
+tier: vp
 entry: sourced
 role: Principal — Blackstone
 firm: Blackstone

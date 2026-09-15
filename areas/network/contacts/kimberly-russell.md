@@ -1,6 +1,7 @@
 ---
 name: Kimberly Russell
 network: s-and-t
+tier: md
 entry: sourced
 role: VP, ETF Capital Markets & Head of Market Structure Strategy — State Street Investment Management
 firm: State Street Investment Management

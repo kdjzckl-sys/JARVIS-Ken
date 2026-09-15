@@ -1,6 +1,7 @@
 ---
 name: Hitesh Mittal
 network: s-and-t
+tier: md
 entry: sourced
 role: Founder & CEO, BestEx Research
 firm: BestEx Research

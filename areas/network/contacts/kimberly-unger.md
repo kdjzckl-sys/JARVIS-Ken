@@ -1,6 +1,7 @@
 ---
 name: Kimberly Unger
 network: s-and-t
+tier: md
 entry: sourced
 role: Chief Executive Officer and Executive Director, Security Traders Association of New York (STANY)
 firm: Security Traders Association of New York (STANY)

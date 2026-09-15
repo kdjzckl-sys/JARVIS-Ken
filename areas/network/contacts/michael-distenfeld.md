@@ -1,6 +1,7 @@
 ---
 name: Michael Distenfeld
 network: s-and-t
+tier: md
 entry: sourced
 role: Senior Vice-President, RMBS Sales & Trading — Odeon Capital Group LLC
 firm: Odeon Capital Group LLC

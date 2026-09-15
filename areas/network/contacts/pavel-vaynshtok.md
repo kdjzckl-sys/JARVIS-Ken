@@ -1,6 +1,7 @@
 ---
 name: Pavel Vaynshtok
 network: s-and-t
+tier: recruiter
 entry: sourced
 role: "Portfolio Specialist, Jacobs Levy Equity Management" (SQA board roster — SOCIETY-published, NOT employer-published)
 firm: Jacobs Levy Equity Management (100 Campus Drive, Florham Park, NJ 07932)

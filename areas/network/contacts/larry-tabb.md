@@ -1,6 +1,7 @@
 ---
 name: Larry Tabb
 network: s-and-t
+tier: md
 entry: sourced
 role: Head of market structure research — Bloomberg Intelligence
 firm: Bloomberg Intelligence

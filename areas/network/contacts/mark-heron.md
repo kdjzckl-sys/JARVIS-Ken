@@ -1,6 +1,7 @@
 ---
 name: Mark Heron
 network: s-and-t
+tier: md
 entry: sourced
 role: Portfolio Manager and Head of Leveraged Loans/High Yield Credit, Pzena Investment Management
 firm: Pzena Investment Management

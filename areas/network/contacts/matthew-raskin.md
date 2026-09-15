@@ -1,6 +1,7 @@
 ---
 name: Matthew Raskin
 network: s-and-t
+tier: md
 entry: sourced
 role: US Head of Rates Research, Deutsche Bank Research
 firm: Deutsche Bank
@@ -15,8 +16,8 @@ next_touch: 2026-10-23
 priority: high
 pirate_overlap: false
 email: ""
-email_pattern: ""
-email_pattern_basis: ""
+email_pattern: "matthew.raskin@db.com"
+email_pattern_basis: "deutsche bank published format (high confidence), constructed 2026-09-15 by bin/network/email_patterns.py. HYPOTHESIS — never observed."
 linkedin: "https://www.linkedin.com/in/matthew-raskin-68634b8"
 phone: ""
 inbox: ""

@@ -1,6 +1,7 @@
 ---
 name: Christopher Hannon
 network: s-and-t
+tier: md
 entry: sourced
 role: Managing Director, Fixed Income Sales and Trading — Roberts & Ryan, Inc.
 firm: Roberts & Ryan, Inc. (New York, NY; offices also in Red Bank, NJ, Los Angeles, Rockville Centre)

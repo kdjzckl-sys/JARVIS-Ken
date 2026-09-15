@@ -1,6 +1,7 @@
 ---
 name: Krista Olson
 network: s-and-t
+tier: vp
 entry: sourced
 role: Deputy Comptroller for Budget, Office of the New York City Comptroller
 firm: Office of the New York City Comptroller — Bureau of Budget (New York, NY)

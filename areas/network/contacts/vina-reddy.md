@@ -1,6 +1,7 @@
 ---
 name: Vina (Tailor) Reddy
 network: s-and-t
+tier: associate
 entry: sourced
 role: Associate, COO team — US Wealth Advisory, BlackRock
 firm: BlackRock
@@ -15,8 +16,8 @@ next_touch: 2026-09-03
 priority: high
 pirate_overlap: true
 email: ""
-email_pattern: ""
-email_pattern_basis: ""
+email_pattern: "vina.reddy@blackrock.com"
+email_pattern_basis: "blackrock published format (high confidence), constructed 2026-09-15 by bin/network/email_patterns.py. HYPOTHESIS — never observed."
 linkedin: "https://www.linkedin.com/in/vina-reddy-tailor-498bb376"
 phone: ""
 inbox: alumniboard@shu.edu

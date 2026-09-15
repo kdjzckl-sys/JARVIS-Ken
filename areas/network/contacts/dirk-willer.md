@@ -1,6 +1,7 @@
 ---
 name: Dirk Willer
 network: s-and-t
+tier: md
 entry: sourced
 role: Managing Director and Global Head of Macro Strategy and Asset Allocation, Citi; directs the Quant Macro Team
 firm: Citigroup Global Markets Inc. — FINRA CRD 5030637, status Active, no disclosures; New York, NY 10013

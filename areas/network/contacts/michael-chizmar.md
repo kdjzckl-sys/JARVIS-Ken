@@ -1,6 +1,7 @@
 ---
 name: Michael Chizmar
 network: s-and-t
+tier: md
 entry: sourced
 role: Vice President, Convertible Strategies, Palisade Capital Management
 firm: Palisade Capital Management

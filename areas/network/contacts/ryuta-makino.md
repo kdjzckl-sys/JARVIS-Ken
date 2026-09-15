@@ -1,6 +1,7 @@
 ---
 name: Ryuta Makino
 network: s-and-t
+tier: analyst
 entry: sourced
 role: Research Analyst — Gabelli Funds / GAMCO Investors (technology; semiconductors and software)
 firm: Gabelli Funds / GAMCO Investors, Inc. (Rye, NY office)

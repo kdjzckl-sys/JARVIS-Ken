@@ -1,6 +1,7 @@
 ---
 name: Andres Falcon Gimenez
 network: s-and-t
+tier: associate
 entry: sourced
 role: Associate Analyst, Credit Research — Belle Haven Investments
 firm: Belle Haven Investments, L.P. (Rye Brook, NY)

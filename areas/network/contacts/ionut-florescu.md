@@ -1,6 +1,7 @@
 ---
 name: Ionut Florescu
 network: s-and-t
+tier: md
 entry: sourced
 role: Research Professor; Director, Financial Technology and Analytics program; Director, Hanlon Financial Systems Lab; Editor-in-Chief, High Frequency
 firm: Stevens Institute of Technology, School of Business (Hoboken, NJ)

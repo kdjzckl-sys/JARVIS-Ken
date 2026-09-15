@@ -1,5 +1,5 @@
 ---
-publication: The Bottleneck — Auctus Systems & Ops
+publication: The Bottleneck: Real Estate — Auctus Systems & Ops
 issue: 07
 send date: 2026-10-13 (Tue 07:00 ET)
 thesis: The fraud got better at writing faster than the closing process got better at verifying; the only control that still works is a boring step nobody has written down

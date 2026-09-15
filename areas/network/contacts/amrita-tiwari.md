@@ -1,6 +1,7 @@
 ---
 name: Amrita G. Tiwari, CFA
 network: s-and-t
+tier: md
 entry: sourced
 role: "Investment Analytics — New York Life Investments. NOTE: this is a FUNCTION, not a rank. Her employer's own page prints NO title. Do not upgrade her to Head of / Director / VP."
 firm: New York Life Investments (New York, NY)

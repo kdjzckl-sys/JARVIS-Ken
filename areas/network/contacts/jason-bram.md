@@ -1,6 +1,7 @@
 ---
 name: Jason Bram
 network: s-and-t
+tier: vp
 entry: sourced
 role: Director of Economic Research, Office of the New York City Comptroller
 firm: Office of the New York City Comptroller — Bureau of Budget (New York, NY)

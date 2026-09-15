@@ -1,6 +1,7 @@
 ---
 name: Ken D'Souza, CFA
 network: s-and-t
+tier: md
 entry: sourced
 role: Managing Director and Portfolio Manager, PGIM Quantitative Solutions (Quantitative Equity team)
 firm: PGIM Quantitative Solutions (PGIM, Newark, NJ)

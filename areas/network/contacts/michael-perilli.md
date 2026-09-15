@@ -1,6 +1,7 @@
 ---
 name: Michael Perilli
 network: s-and-t
+tier: md
 entry: sourced
 role: Managing Director; portfolio manager and trader, municipal bond desk — MacKay Shields (New York Life Investment Management)
 firm: MacKay Shields LLC (New York, NY) — a New York Life Investments boutique

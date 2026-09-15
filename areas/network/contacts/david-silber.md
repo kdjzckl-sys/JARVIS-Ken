@@ -1,6 +1,7 @@
 ---
 name: David Silber
 network: s-and-t
+tier: md
 entry: sourced
 role: Head of Institutional Equity Derivatives, Citadel Securities, LLC
 firm: Citadel Securities, LLC

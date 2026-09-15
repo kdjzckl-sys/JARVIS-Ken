@@ -1,6 +1,7 @@
 ---
 name: Beck Pierce
 network: s-and-t
+tier: analyst
 entry: sourced
 role: Research Analyst, Research and Statistics Group
 firm: Federal Reserve Bank of New York

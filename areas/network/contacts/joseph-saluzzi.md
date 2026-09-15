@@ -1,6 +1,7 @@
 ---
 name: Joseph Saluzzi
 network: s-and-t
+tier: md
 entry: sourced
 role: Partner & Co-Founder; head of Equity Market Structure Research; co-head of Equity Trading
 firm: Themis Trading LLC (Chatham, NJ)

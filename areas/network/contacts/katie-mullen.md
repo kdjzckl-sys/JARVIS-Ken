@@ -1,6 +1,7 @@
 ---
 name: Katie Mullen
 network: s-and-t
+tier: vp
 entry: sourced
 role: Executive Director; portfolio manager on the Asset Management Derivatives Group team — J.P. Morgan Asset Management
 firm: J.P. Morgan Asset Management (New York, NY)
@@ -16,8 +17,8 @@ blocked_by: retrieved-channel  # DATED CONDITION, NOT OPEN-ENDED — see "The bl
 priority: high
 pirate_overlap: false
 email: ""
-email_pattern: ""
-email_pattern_basis: ""
+email_pattern: "katie.mullen@jpmorgan.com"
+email_pattern_basis: "jpmorgan published format (medium confidence), constructed 2026-09-15 by bin/network/email_patterns.py. HYPOTHESIS — never observed."
 linkedin: ""
 phone: ""
 inbox: ""

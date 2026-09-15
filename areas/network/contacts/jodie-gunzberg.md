@@ -1,6 +1,7 @@
 ---
 name: Jodie Gunzberg
 network: s-and-t
+tier: md
 entry: sourced
 how_kenneth_knows: ""
 role: Managing Partner, InFi Strategies; Chair, New Jersey Interest Group - CFA Society New York

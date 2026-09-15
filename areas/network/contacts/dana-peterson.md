@@ -1,6 +1,7 @@
 ---
 name: Dana M. Peterson
 network: s-and-t
+tier: md
 entry: sourced
 role: Chief Economist, The Conference Board
 firm: The Conference Board

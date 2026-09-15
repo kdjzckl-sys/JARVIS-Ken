@@ -1,6 +1,7 @@
 ---
 name: Christine Cappabianca
 network: s-and-t
+tier: md
 entry: sourced
 role: Head of Systematic Equities, Voya Investment Management
 firm: Voya Investment Management (splits time between New York and Boston)

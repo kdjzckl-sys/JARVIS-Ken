@@ -1,6 +1,7 @@
 ---
 name: Gabe Russell
 network: s-and-t
+tier: analyst
 entry: sourced
 role: Analyst (Research) — Roberts & Ryan, Inc.
 firm: Roberts & Ryan, Inc. (New York, NY; offices also in Red Bank, NJ, Los Angeles, Rockville Centre)

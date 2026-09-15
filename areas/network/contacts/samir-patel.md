@@ -15,8 +15,8 @@ next_touch: ""
 priority: medium
 pirate_overlap: false
 email: ""
-email_pattern: ""
-email_pattern_basis: ""
+email_pattern: "samir.patel@nomura.com"
+email_pattern_basis: "nomura published format (medium confidence), constructed 2026-09-15 by bin/network/email_patterns.py. HYPOTHESIS — never observed."
 linkedin: "https://www.linkedin.com/in/samir-patel-281492a"
 phone: ""
 inbox: ""

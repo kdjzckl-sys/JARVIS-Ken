@@ -1,6 +1,7 @@
 ---
 name: Jonathan Berg
 network: s-and-t
+tier: analyst
 entry: sourced
 role: Head Trader and Senior Analyst, CrossingBridge Advisors, LLC
 firm: CrossingBridge Advisors, LLC (Pleasantville, NY)

@@ -1,6 +1,7 @@
 ---
 name: William Joseph Gildea IV
 network: s-and-t
+tier: associate
 entry: sourced
 role: Equity Research Associate, CJS Securities, Inc. — FINRA CRD 7803912, status Active, no disclosures; industry start 2023-12-19
 firm: CJS Securities, Inc. — 50 Main Street, Suite 325, White Plains, NY 10606

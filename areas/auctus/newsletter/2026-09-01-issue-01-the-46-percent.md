@@ -1,5 +1,5 @@
 ---
-publication: The Bottleneck — Auctus Systems & Ops
+publication: The Bottleneck: Real Estate — Auctus Systems & Ops
 issue: 01
 date: 2026-09-01
 thesis: Adoption is universal, impact is not; the gap is content vs. workflow

@@ -1,6 +1,7 @@
 ---
 name: Kevin McPartland
 network: s-and-t
+tier: md
 entry: sourced
 role: Head of Research for Market Structure & Technology, Coalition Greenwich
 firm: Coalition Greenwich

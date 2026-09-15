@@ -1,6 +1,7 @@
 ---
 name: Alison Kruse
 network: s-and-t
+tier: vp
 entry: sourced
 role: Director, Sustainable Banking Solutions Group — Bank of America
 firm: Bank of America
@@ -15,8 +16,8 @@ next_touch: 2026-09-14
 priority: high
 pirate_overlap: true
 email: ""
-email_pattern: ""
-email_pattern_basis: ""
+email_pattern: "alison.kruse@bofa.com"
+email_pattern_basis: "bank of america published format (medium confidence), constructed 2026-09-15 by bin/network/email_patterns.py. HYPOTHESIS — never observed."
 linkedin: "https://www.linkedin.com/in/alisonkruse"
 phone: ""
 inbox: alumniboard@shu.edu

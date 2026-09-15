@@ -36,6 +36,19 @@ SITE = pathlib.Path(r"C:\Users\lionelke\Downloads\Auctus Website New")
 OUT = SITE / "newsletter"
 
 BASE = "https://auctussystemsops.com"
+
+# The publication name carries its vertical. "The Bottleneck" is the format;
+# "Real Estate" is this edition of it, which is what makes a second edition
+# possible later without renaming this one. Everything that prints the name
+# reads it from here.
+NL = chr(10)
+PUBLICATION = "The Bottleneck: Real Estate"
+SERIES = "The Bottleneck"
+
+# Hero photography. Sourced from Wikimedia Commons with the licence recorded
+# per file in newsletter/img/manifest.json -- the images are cited to the same
+# standard as the numbers. bin/newsletter/images.py refreshes them.
+IMG = "img"
 CALENDLY = "https://calendly.com/kenneth-lionel73/strategy-call"
 
 # ---------------------------------------------------------------------------
@@ -43,6 +56,17 @@ CALENDLY = "https://calendly.com/kenneth-lionel73/strategy-call"
 # `title` is the plain-text name; `h1` may carry <br> and <em> for the page head.
 # `card` is the hub blurb. `blurb` is the meta/OG description (plain text, ~155ch).
 # ---------------------------------------------------------------------------
+def load_images():
+    """slug -> {file, caption, licence, artist, page}, from the manifest written
+    by images.py. Missing manifest is not fatal: the pages render without heroes
+    rather than failing the whole build over artwork."""
+    f = OUT / IMG / "manifest.json"
+    if not f.exists():
+        print("build: no image manifest -- rendering without hero photography")
+        return {}
+    return {e["slug"]: e for e in json.loads(f.read_text(encoding="utf-8"))}
+
+
 ISSUES = [
     dict(
         n=1, slug="the-46-percent", date="2026-09-01", read=7,
@@ -190,6 +214,43 @@ def esc(s):
     return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
 
 
+IMAGES = {}   # slug -> manifest entry; filled in main()
+
+
+def hero(slug, eager=False):
+    """The photograph at the top of a page. Credit rides with the image, in the
+    figure, not in a footnote nobody reads -- same rule as the figures: whoever
+    published it gets named where the thing appears."""
+    e = IMAGES.get(slug)
+    if not e:
+        return ""
+    credit = f'{esc(e["artist"])}, {esc(e["licence"])}'
+    return f"""<figure class="hero">
+  <img src="/newsletter/{IMG}/{e['file']}" alt="{esc(e['caption'])}"
+       loading="{'eager' if eager else 'lazy'}" decoding="async" />
+  <figcaption><a href="{e['page']}" rel="noopener noreferrer" target="_blank">{credit}</a></figcaption>
+</figure>"""
+
+
+def image_credits():
+    """One block on the hub listing every photograph and its licence."""
+    if not IMAGES:
+        return ""
+    rows = NL.join(
+        f'    <li>{esc(e["caption"])} &mdash; '
+        f'<a href="{e["page"]}" rel="noopener noreferrer" target="_blank">{esc(e["commons"].replace("File:", ""))}</a>, '
+        f'{esc(e["artist"])}, {esc(e["licence"])}.</li>'
+        for e in IMAGES.values())
+    return f"""  <div class="sources idx-credits">
+    <h2>Photography</h2>
+    <p>Every photograph here is a real place in the territory this newsletter covers, sourced from Wikimedia Commons and credited to whoever took it. Same standard as the numbers: if it cannot be checked, it does not run.</p>
+    <ol>
+{rows}
+    </ol>
+  </div>
+"""
+
+
 def render_issue(iss, published, prev_iss, next_pub):
     url = f"{BASE}/newsletter/{iss['slug']}"
     robots = "index, follow" if published else "noindex, nofollow"
@@ -225,7 +286,7 @@ def render_issue(iss, published, prev_iss, next_pub):
         "publisher": {"@type": "Organization", "name": "Auctus Systems & Ops", "url": f"{BASE}/"},
         "image": f"{BASE}/og-image.png",
         "mainEntityOfPage": url,
-        "isPartOf": {"@type": "CreativeWorkSeries", "name": "The Bottleneck", "url": f"{BASE}/newsletter"},
+        "isPartOf": {"@type": "CreativeWorkSeries", "name": PUBLICATION, "url": f"{BASE}/newsletter"},
         "isAccessibleForFree": True,
     }
 
@@ -244,7 +305,7 @@ def render_issue(iss, published, prev_iss, next_pub):
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>{esc(iss['title'])} — The Bottleneck, Issue {iss['n']:02d}</title>
+<title>{esc(iss['title'])} — {PUBLICATION}, Issue {iss['n']:02d}</title>
 <meta name="description" content="{esc(iss['blurb'])}" />
 <link rel="canonical" href="{url}" />
 <meta name="robots" content="{robots}" />
@@ -282,7 +343,7 @@ def render_issue(iss, published, prev_iss, next_pub):
 <header class="art-head" id="main">
   <div class="wrap">
     <div class="meta">
-      <span class="eyebrow">The Bottleneck &middot; Issue {iss['n']:02d}</span>
+      <span class="eyebrow">{PUBLICATION} &middot; Issue {iss['n']:02d}</span>
       <span class="label">{long_date(iss['date'])}</span>
       <span class="label">{iss['read']} min read</span>
     </div>
@@ -290,6 +351,8 @@ def render_issue(iss, published, prev_iss, next_pub):
     <p class="standfirst">{iss['standfirst']}</p>
   </div>
 </header>
+
+{hero(iss['slug'], eager=True)}
 
 <div class="wrap">
 <article class="body">
@@ -355,7 +418,7 @@ def render_hub(pub, sched, preview_links=False):
     ld = {
         "@context": "https://schema.org",
         "@type": "CollectionPage",
-        "name": "The Bottleneck",
+        "name": PUBLICATION,
         "description": "A newsletter from Auctus Systems & Ops. One idea an issue, every Tuesday, argued from published research.",
         "url": f"{BASE}/newsletter",
         "publisher": {"@type": "Organization", "name": "Auctus Systems & Ops", "url": f"{BASE}/"},
@@ -374,7 +437,7 @@ def render_hub(pub, sched, preview_links=False):
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>The Bottleneck — a newsletter from Auctus Systems &amp; Ops</title>
+<title>{PUBLICATION} — a newsletter from Auctus Systems &amp; Ops</title>
 <meta name="description" content="{desc}" />
 <link rel="canonical" href="{BASE}/newsletter" />
 <meta name="robots" content="index, follow" />
@@ -386,7 +449,7 @@ def render_hub(pub, sched, preview_links=False):
 
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Auctus Systems &amp; Ops" />
-<meta property="og:title" content="The Bottleneck — a newsletter from Auctus Systems &amp; Ops" />
+<meta property="og:title" content="{PUBLICATION} — a newsletter from Auctus Systems &amp; Ops" />
 <meta property="og:description" content="One idea an issue, every Tuesday. Where operators lose time and money, proved with published research." />
 <meta property="og:url" content="{BASE}/newsletter" />
 <meta property="og:image" content="{BASE}/og-image.png" />
@@ -394,7 +457,7 @@ def render_hub(pub, sched, preview_links=False):
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Auctus Systems &amp; Ops" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="The Bottleneck — a newsletter from Auctus Systems &amp; Ops" />
+<meta name="twitter:title" content="{PUBLICATION} — a newsletter from Auctus Systems &amp; Ops" />
 <meta name="twitter:description" content="One idea an issue, every Tuesday. Where operators lose time and money, proved with published research." />
 <meta name="twitter:image" content="{BASE}/og-image.png" />
 
@@ -412,10 +475,12 @@ def render_hub(pub, sched, preview_links=False):
 <header class="idx-head" id="main">
   <div class="wrap">
     <span class="eyebrow">Newsletter</span>
-    <h1>The <em>Bottleneck.</em></h1>
+    <h1>The <em>Bottleneck:</em><br>Real Estate.</h1>
     <p>One idea an issue, every Tuesday at 7am. Each one names a place operators lose time or money, proves it with published research, and gives you a way to check it in your own shop that week — without hiring anyone.</p>
   </div>
 </header>
+
+{hero("bottleneck", eager=True)}
 
 <div class="wrap">
 
@@ -433,6 +498,8 @@ def render_hub(pub, sched, preview_links=False):
   <div class="idx-list">
 {listing}
   </div>
+
+{image_credits()}
 
 </div>
 
@@ -510,6 +577,8 @@ def main():
 
     if not SITE.exists():
         sys.exit(f"site repo not found: {SITE}")
+
+    IMAGES.update(load_images())
     OUT.mkdir(parents=True, exist_ok=True)
 
     held = [i for i in ISSUES if i.get("hold")]

@@ -1,6 +1,7 @@
 ---
 name: Himayani Puri
 network: s-and-t
+tier: md
 entry: sourced
 role: Partner, Portfolio Manager, Head of Research, First Manhattan
 firm: First Manhattan (New York, NY)

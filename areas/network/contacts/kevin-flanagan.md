@@ -1,6 +1,7 @@
 ---
 name: Kevin Flanagan
 network: s-and-t
+tier: md
 entry: sourced
 role: Head of Fixed Income Strategy
 firm: WisdomTree Asset Management

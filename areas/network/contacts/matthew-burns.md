@@ -1,6 +1,7 @@
 ---
 name: Matthew Burns, CFA
 network: s-and-t
+tier: analyst
 entry: sourced
 role: Fixed Income Analyst — Hamlin Capital Management (high-yield municipal bonds)
 firm: Hamlin Capital Management, LLC (New York, NY)

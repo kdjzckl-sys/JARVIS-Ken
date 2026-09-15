@@ -1,6 +1,7 @@
 ---
 name: Justin Schack
 network: s-and-t
+tier: md
 entry: sourced
 role: Head of Global Market Structure
 firm: Rosenblatt Securities Inc. (40 Wall Street, New York, NY 10005)

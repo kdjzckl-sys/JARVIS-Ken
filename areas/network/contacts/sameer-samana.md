@@ -1,6 +1,7 @@
 ---
 name: Sameer Samana, CFA
 network: s-and-t
+tier: md
 entry: sourced
 role: Head of Global Equities and Real Assets, Wells Fargo Investment Institute
 firm: Wells Fargo Investment Institute (Wells Fargo & Company) — Charlotte, North Carolina
@@ -16,8 +17,8 @@ priority: medium
 pirate_overlap: false
 blocked_by: retrieved-channel
 email: ""
-email_pattern: ""
-email_pattern_basis: ""
+email_pattern: "sameer.samana@wellsfargo.com"
+email_pattern_basis: "wells fargo published format (low confidence), constructed 2026-09-15 by bin/network/email_patterns.py. HYPOTHESIS — never observed."
 linkedin: ""
 phone: ""
 inbox: ""

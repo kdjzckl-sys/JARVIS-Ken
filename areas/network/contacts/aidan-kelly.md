@@ -1,6 +1,7 @@
 ---
 name: Aidan Kelly
 network: s-and-t
+tier: analyst
 entry: sourced
 role: Analyst, Goldman Sachs Asset Management XIG
 firm: Goldman Sachs Asset Management

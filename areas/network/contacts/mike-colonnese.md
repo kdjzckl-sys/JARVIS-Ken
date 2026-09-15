@@ -1,6 +1,7 @@
 ---
 name: Mike Colonnese
 network: s-and-t
+tier: md
 entry: sourced
 role: Head of Crypto & Digital Infrastructure, Senior Technology Analyst
 firm: H.C. Wainwright & Co., LLC (New York, NY)

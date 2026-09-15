@@ -1,6 +1,7 @@
 ---
 name: Corey Hoffstein
 network: s-and-t
+tier: md
 entry: sourced
 role: CEO & Chief Investment Officer, Newfound Research
 firm: Newfound Research

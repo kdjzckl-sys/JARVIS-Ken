@@ -1,6 +1,7 @@
 ---
 name: Michael Gormally
 network: s-and-t
+tier: vp
 entry: sourced
 role: Credit Executive Director, Portfolio Manager and Trader — PGIM Credit, U.S. High Yield Bond Team
 firm: PGIM (Prudential)

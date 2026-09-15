@@ -1,6 +1,7 @@
 ---
 name: Jordan Rosenhouse
 network: s-and-t
+tier: associate
 entry: sourced
 role: Associate, Securitized Products; Junior Portfolio Manager, CLO Tranche Investing — PGIM Fixed Income
 firm: PGIM (Prudential)

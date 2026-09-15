@@ -1,6 +1,7 @@
 ---
 name: Yesim Tokat-Acikel, Ph.D.
 network: s-and-t
+tier: md
 entry: sourced
 role: Managing Director, Portfolio Management — Principal Asset Management
 firm: Principal Asset Management

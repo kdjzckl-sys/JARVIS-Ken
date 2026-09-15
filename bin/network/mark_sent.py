@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
+import json
 import re
 import sys
 from pathlib import Path
@@ -74,6 +75,52 @@ def add_touchpoint(text: str, date: str) -> str:
     return text[: insert + off] + line + "\n" + text[insert + off :]
 
 
+LEARNING = REPO / "areas" / "network" / "learning"
+OUTCOMES = LEARNING / "outcomes.jsonl"
+
+
+def register_outcome(cid: str, path: Path, text: str, date: str) -> None:
+    """Append this send to the outcome ledger. AUTOMATIC, never a separate step.
+
+    This is the whole lesson of `memory/project_ground_truth_seam_never_fired.md`
+    and LEARNING-SPEC 0: the last outcome ledger sat at 0 bytes for months, not
+    because Kenneth lacked discipline, but because the fix made registration
+    POSSIBLE (`log-post.ps1 register`) instead of AUTOMATIC. A learning layer
+    that depends on someone remembering a second command does not learn.
+
+    So it hangs off the one command that already runs at the only moment the
+    information exists: the moment a send is recorded. No new habit to acquire.
+
+    Records the FEATURES of the attempt (tier, headline, template, address
+    tier) so a reply can later be attributed to something actionable. Without
+    the features, a reply rate is a number you cannot act on.
+    """
+    LEARNING.mkdir(parents=True, exist_ok=True)
+    row = {
+        "id": cid,
+        "sent_at": date,
+        "replied_at": None,
+        "call_booked_at": None,
+        "tier": get_field(text, "tier"),
+        "firm": get_field(text, "firm"),
+        "headline": get_field(text, "headline"),
+        "template": get_field(text, "template"),
+        "address_tier": "verified" if get_field(text, "email") else (
+            "pattern" if get_field(text, "email_pattern") else "none"),
+        "logged_at": dt.datetime.now().isoformat(timespec="seconds"),
+    }
+    # Idempotent: a re-stamp must not double-count a send in the denominator.
+    if OUTCOMES.exists():
+        for line in OUTCOMES.read_text(encoding="utf-8").splitlines():
+            try:
+                if json.loads(line).get("id") == cid:
+                    return
+            except (json.JSONDecodeError, AttributeError):
+                continue
+    with OUTCOMES.open("a", encoding="utf-8") as f:
+        f.write(json.dumps(row, ensure_ascii=False) + "\n")
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("ids", nargs="+", help="contact file stems, e.g. anthony-russo")
@@ -110,6 +157,7 @@ def main() -> int:
 
         if not args.dry_run:
             write(path, text, had_bom)
+            register_outcome(cid, path, text, args.date)
         stamped.append(cid)
 
     for cid in stamped:

@@ -1,6 +1,7 @@
 ---
 name: Edward N.W. Aw
 network: s-and-t
+tier: md
 entry: sourced
 role: "Head of Quantitative Strategies" (page heading); body text: "Managing Director and Head of Quantitative Strategies at Bessemer Trust"
 firm: Bessemer Trust

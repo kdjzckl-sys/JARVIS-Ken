@@ -1,6 +1,7 @@
 ---
 name: Paul Duffy
 network: s-and-t
+tier: md
 entry: sourced
 role: Trader and Senior Vice President — outsourced trading desk, JonesTrading
 firm: JonesTrading (New York, NY)

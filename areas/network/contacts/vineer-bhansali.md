@@ -1,6 +1,7 @@
 ---
 name: Vineer Bhansali
 network: s-and-t
+tier: md
 entry: sourced
 role: "Founder of LongTail Alpha" (firm's own About page, verbatim — the page prints NO other title for him)
 firm: LongTail Alpha LLC

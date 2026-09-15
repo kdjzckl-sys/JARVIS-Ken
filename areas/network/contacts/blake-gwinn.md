@@ -1,6 +1,7 @@
 ---
 name: Blake Gwinn
 network: s-and-t
+tier: md
 entry: sourced
 role: Head, U.S. Rates Strategy, RBC Capital Markets
 firm: RBC Capital Markets (New York)
@@ -16,8 +17,8 @@ priority: high
 pirate_overlap: false
 blocked_by: retrieved-channel
 email: ""
-email_pattern: ""
-email_pattern_basis: ""
+email_pattern: "blake.gwinn@rbccm.com"
+email_pattern_basis: "rbc published format (medium confidence), constructed 2026-09-15 by bin/network/email_patterns.py. HYPOTHESIS — never observed."
 linkedin: ""
 phone: ""
 inbox: ""

@@ -1,6 +1,7 @@
 ---
 name: James Pruskowski
 network: s-and-t
+tier: md
 entry: sourced
 role: Managing Director
 firm: Hennion & Walsh, Inc.

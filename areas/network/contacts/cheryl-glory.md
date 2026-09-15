@@ -16,8 +16,8 @@ blocked_by: pirate-speaker-ask
 priority: high
 pirate_overlap: true
 email: ""
-email_pattern: ""
-email_pattern_basis: ""
+email_pattern: "cheryl.glory@morganstanley.com"
+email_pattern_basis: "morgan stanley published format (high confidence), constructed 2026-09-15 by bin/network/email_patterns.py. HYPOTHESIS — never observed."
 linkedin: "https://www.linkedin.com/in/cheryl-glory-aa98597"
 phone: ""
 inbox: ""

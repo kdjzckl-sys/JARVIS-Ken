@@ -1,6 +1,7 @@
 ---
 name: Phil Mackintosh
 network: s-and-t
+tier: md
 entry: sourced
 role: Chief Economist and Senior Vice President — Nasdaq, Inc.
 firm: Nasdaq, Inc.

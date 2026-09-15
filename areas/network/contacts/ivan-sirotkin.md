@@ -1,6 +1,7 @@
 ---
 name: Ivan Sirotkin
 network: s-and-t
+tier: analyst
 entry: sourced
 role: Sales and Trading Analyst, BNP Paribas (BBA Baruch College '26; former VP/COO, Baruch Investment Management Group)
 firm: BNP Paribas
@@ -15,8 +16,8 @@ next_touch: 2026-09-23
 priority: medium
 pirate_overlap: false
 email: ""
-email_pattern: ""
-email_pattern_basis: ""
+email_pattern: "ivan.sirotkin@us.bnpparibas.com"
+email_pattern_basis: "bnp paribas published format (low confidence), constructed 2026-09-15 by bin/network/email_patterns.py. HYPOTHESIS — never observed."
 linkedin: "https://www.linkedin.com/in/ivan-sirotkin"
 phone: ""
 inbox: ""

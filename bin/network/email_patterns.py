@@ -105,6 +105,15 @@ def split_name(name):
 ALIASES = {
     "jpmorgan": "jpmorgan", "jpmorganchase": "jpmorgan", "jpmchase": "jpmorgan",
     "jpmorgansecurities": "jpmorgan", "chase": "jpmorgan",
+    # Added 2026-09-15: the shorthands Kenneth actually types in his own
+    # S&T Networking sheet. "JPMC", "JPM Priv. Bank" and "JPM Asset Management"
+    # all resolved to nothing, which read as "no format on file" rather than
+    # as "your spelling isn't in the alias table" — a silent miss on the one
+    # firm that matters most to this lane.
+    "jpm": "jpmorgan", "jpmc": "jpmorgan",
+    "jpmassetmanagement": "jpmorgan", "jpmorganassetmanagement": "jpmorgan",
+    "jpmprivbank": "jpmorgan", "jpmprivatebank": "jpmorgan",
+    "jpmorganprivatebank": "jpmorgan",
     "goldmansachs": "goldman sachs", "goldman": "goldman sachs",
     "gsco": "goldman sachs", "goldmansachsassetmanagement": "goldman sachs",
     "morganstanley": "morgan stanley",
@@ -152,6 +161,21 @@ def candidates(name, firm):
     first, last, middle = split_name(name)
     if not first or not last:
         return key, [], FIRMS[key]
+    # ADDED 2026-09-15. A single-letter token is an INITIAL, not a name, and a
+    # format built on one is not a hypothesis -- it is noise that looks like an
+    # address. Two real cases from Kenneth's own sheet:
+    #   "C. Penn Redpath" -> c.redpath@   (his first name is almost certainly
+    #                                      Penn; the C is a dropped initial)
+    #   "Andrea T."       -> andrea.t@    (last name simply unknown)
+    # Same class of failure as the Wells Fargo middle initial documented above:
+    # a template applied to data that cannot support it. Refuse and say why.
+    if len(first) < 2 or len(last) < 2:
+        spec = dict(FIRMS[key])
+        spec["blocked"] = (
+            "name contains an initial, not a full first and last name -- "
+            "resolve the real name before constructing anything"
+        )
+        return key, [], spec
     spec = FIRMS[key]
     domains = [spec["domain"]] + spec.get("alt", [])
     out = []
@@ -196,7 +220,10 @@ def main():
         return 1
     if not addrs:
         print("")
-        print("Could not parse a first and last name from: " + args.name)
+        if spec.get("blocked"):
+            print("BLOCKED for " + args.name + ": " + spec["blocked"])
+        else:
+            print("Could not parse a first and last name from: " + args.name)
         return 1
 
     print("")

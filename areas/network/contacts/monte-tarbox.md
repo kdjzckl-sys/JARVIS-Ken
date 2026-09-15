@@ -1,6 +1,7 @@
 ---
 name: Monte Tarbox
 network: s-and-t
+tier: md
 entry: sourced
 role: Chief Investment Officer, Office of the New York City Comptroller — Bureau of Asset Management
 firm: Office of the New York City Comptroller — Bureau of Asset Management (New York, NY)

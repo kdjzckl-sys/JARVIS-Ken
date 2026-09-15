@@ -1,6 +1,7 @@
 ---
 name: Shoaib Khan
 network: s-and-t
+tier: vp
 entry: sourced
 role: Director, New Jersey Division of Investment (Department of the Treasury)
 firm: State of New Jersey — Department of the Treasury, Division of Investment

@@ -1,5 +1,5 @@
 ---
-publication: The Bottleneck — Auctus Systems & Ops
+publication: The Bottleneck: Real Estate — Auctus Systems & Ops
 issue: 10
 send date: 2026-11-03 (Tue 07:00 ET)
 thesis: The projects that worked share three traits, all three are process choices rather than technology choices, and the diagnostic is those three traits sold as a week

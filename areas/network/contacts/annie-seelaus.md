@@ -1,6 +1,7 @@
 ---
 name: Annie Seelaus
 network: s-and-t
+tier: md
 entry: sourced
 role: Chief Executive Officer, R. Seelaus & Co., Inc.
 firm: R. Seelaus & Co., Inc. — Summit, New Jersey

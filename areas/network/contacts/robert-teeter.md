@@ -1,6 +1,7 @@
 ---
 name: Robert R. Teeter
 network: s-and-t
+tier: md
 entry: sourced
 role: Managing Director, Chief Investment Strategist
 firm: Silvercrest Asset Management Group (New York, NY)

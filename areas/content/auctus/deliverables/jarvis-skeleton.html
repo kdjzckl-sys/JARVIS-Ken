@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Skeleton — Auctus Systems &amp; Ops</title>
+<style>
+  @page { size: Letter; margin: 0.85in 0.9in; }
+  @page :first { margin: 0; }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body {
+    margin: 0;
+    font-family: "Charter", "Georgia", "Times New Roman", serif;
+    font-size: 10.6pt;
+    line-height: 1.62;
+    color: #17191c;
+  }
+  code { font-family: "Consolas","SF Mono",Menlo,monospace; font-size: 9.2pt; background:#f3f1ec; padding:1px 4px; border-radius:2px; }
+
+  /* ---------- cover ---------- */
+  .cover {
+    height: 11in; width: 8.5in;
+    background: #0d0f12;
+    color: #f4f2ee;
+    padding: 1.5in 1.1in 0.9in;
+    display: flex; flex-direction: column;
+    page-break-after: always;
+  }
+  .rule-top { width: 54px; height: 3px; background: #c9a227; margin-bottom: 42px; }
+  .eyebrow {
+    font-family: "Inter","Segoe UI",Helvetica,Arial,sans-serif;
+    font-size: 8.5pt; letter-spacing: .26em; text-transform: uppercase;
+    color: #8c9198; margin-bottom: 26px;
+  }
+  .cover h1 {
+    font-size: 52pt; line-height: 1.0; margin: 0 0 18px;
+    font-weight: 400; letter-spacing: -0.02em;
+  }
+  .cover .sub {
+    font-size: 13pt; line-height: 1.5; color: #b9bcc1;
+    max-width: 5.1in; margin: 0 0 auto;
+  }
+  .cover .sub em { color: #e8e4dc; font-style: normal; }
+  .cover-foot {
+    font-family: "Inter","Segoe UI",Helvetica,Arial,sans-serif;
+    font-size: 9pt; color: #7f858c; line-height: 1.8;
+    border-top: 1px solid #23262b; padding-top: 18px;
+  }
+  .cover-foot strong { color: #f4f2ee; font-weight: 600; letter-spacing: .01em; }
+  .cover-stats {
+    display: flex; gap: 34px; margin: 0 0 40px;
+    font-family: "Inter","Segoe UI",Helvetica,Arial,sans-serif;
+  }
+  .cover-stats .n { font-size: 22pt; color: #c9a227; font-weight: 600; letter-spacing: -0.01em; }
+  .cover-stats .l { font-size: 7.6pt; letter-spacing: .18em; text-transform: uppercase; color: #8c9198; margin-top: 4px; }
+
+  /* ---------- body ---------- */
+  h2 {
+    font-family: "Inter","Segoe UI",Helvetica,Arial,sans-serif;
+    font-size: 8.6pt; letter-spacing: .22em; text-transform: uppercase;
+    color: #8a6d0f; margin: 34px 0 6px; font-weight: 600;
+    page-break-after: avoid;
+  }
+  .h2title {
+    font-size: 21pt; font-weight: 400; letter-spacing: -0.015em;
+    margin: 0 0 4px; line-height: 1.2;
+    page-break-after: avoid;
+  }
+  .h2rule { width: 100%; height: 1px; background: #ddd8cd; margin: 14px 0 20px; }
+  h3 {
+    font-family: "Inter","Segoe UI",Helvetica,Arial,sans-serif;
+    font-size: 11pt; font-weight: 650; margin: 24px 0 6px; line-height: 1.35;
+    page-break-after: avoid; letter-spacing: -0.005em;
+  }
+  p { margin: 0 0 11px; }
+  strong { font-weight: 700; }
+  .lede { font-size: 11.6pt; color: #33373c; }
+  .callout {
+    border-left: 2px solid #c9a227;
+    background: #faf8f3;
+    padding: 12px 16px; margin: 16px 0;
+    page-break-inside: avoid;
+  }
+  .callout p:last-child { margin-bottom: 0; }
+  pre {
+    font-family: "Consolas","SF Mono",Menlo,monospace;
+    font-size: 8.4pt; line-height: 1.62;
+    background: #0d0f12; color: #d7d2c7;
+    padding: 18px 20px; border-radius: 3px;
+    white-space: pre; overflow: hidden;
+    page-break-inside: avoid; margin: 16px 0;
+  }
+  pre .c { color: #7f858c; }
+  ol.rules { counter-reset: r; list-style: none; padding: 0; margin: 14px 0 0; }
+  ol.rules > li {
+    counter-increment: r; position: relative;
+    padding-left: 38px; margin-bottom: 15px;
+    page-break-inside: avoid;
+  }
+  ol.rules > li::before {
+    content: counter(r);
+    position: absolute; left: 0; top: 1px;
+    font-family: "Inter","Segoe UI",Helvetica,Arial,sans-serif;
+    font-size: 9pt; font-weight: 600; color: #c9a227;
+    border: 1px solid #e0dacb; border-radius: 50%;
+    width: 24px; height: 24px; line-height: 22px; text-align: center;
+  }
+  ol.steps { padding-left: 20px; margin: 10px 0 0; }
+  ol.steps li { margin-bottom: 7px; padding-left: 4px; }
+  ul.plain { list-style: none; padding: 0; margin: 12px 0 0; }
+  ul.plain li { padding-left: 18px; position: relative; margin-bottom: 11px; page-break-inside: avoid; }
+  ul.plain li::before { content: ""; position: absolute; left: 0; top: .62em; width: 7px; height: 1.5px; background: #c9a227; }
+  .q { page-break-inside: avoid; margin-bottom: 20px; }
+  .qn {
+    font-family: "Inter","Segoe UI",Helvetica,Arial,sans-serif;
+    font-size: 8.2pt; letter-spacing: .2em; text-transform: uppercase;
+    color: #9aa0a6; margin-bottom: 3px;
+  }
+  .qt { font-size: 14pt; line-height: 1.32; margin: 0 0 9px; font-weight: 400; letter-spacing: -0.01em; }
+  .signoff {
+    margin-top: 34px; border-top: 1px solid #ddd8cd; padding-top: 18px;
+    page-break-inside: avoid;
+  }
+  .signoff .name {
+    font-family: "Inter","Segoe UI",Helvetica,Arial,sans-serif;
+    font-weight: 650; font-size: 11pt; margin-bottom: 2px;
+  }
+  .signoff .meta {
+    font-family: "Inter","Segoe UI",Helvetica,Arial,sans-serif;
+    font-size: 8.8pt; color: #6c7278; line-height: 1.75;
+  }
+  .break { page-break-before: always; }
+</style>
+</head>
+<body>
+
+<section class="cover">
+  <div class="rule-top"></div>
+  <div class="eyebrow">Auctus Systems &amp; Ops</div>
+  <h1>The<br>Skeleton</h1>
+  <p class="sub">How to build a personal chief of staff: <em>the file structure, the ten rules, and the three questions</em> that decide what of your own work belongs in it first.</p>
+  <div class="cover-stats">
+    <div><div class="n">34</div><div class="l">Agents</div></div>
+    <div><div class="n">98</div><div class="l">Commands</div></div>
+    <div><div class="n">15</div><div class="l">Loops</div></div>
+    <div><div class="n">424</div><div class="l">Wiki pages</div></div>
+  </div>
+  <div class="cover-foot">
+    <strong>Kenneth Lionel</strong><br>
+    Auctus Systems &amp; Ops · (917) 703-1115<br>
+    auctussystemsops.com
+  </div>
+</section>
+
+<section>
+  <p class="lede">You replied JARVIS, so here it is: the file structure, the ten rules, and the three questions that decide what of your own work belongs in it first.</p>
+
+  <p>Two things before the structure, because they are the parts people skip and then have to rebuild.</p>
+
+  <div class="callout">
+    <p><strong>This is a folder of markdown files, not an app.</strong> No database, no framework, no hosting. It is plain text in a folder that an AI assistant can read and write. You can start it today and it will still open in ten years.</p>
+  </div>
+  <div class="callout">
+    <p><strong>Build it in the order below.</strong> Every part of mine got added because something broke without it. If you build the whole structure on day one you will have scaffolding you never fill in, and an empty file teaches the assistant that empty is acceptable.</p>
+  </div>
+
+  <h2>Part One</h2>
+  <div class="h2title">The file structure</div>
+  <div class="h2rule"></div>
+
+<pre>your-name/
+  CLAUDE.md            <span class="c">the standing brief. Read before every substantive answer.</span>
+  compass.md           <span class="c">what you are actually doing this quarter. Sacred; see rule 5.</span>
+  memory.md            <span class="c">durable facts about you and your work.</span>
+  inbox.md             <span class="c">the catch-all. Anything unrouted lands here.</span>
+
+  journal/
+    daily/YYYY-MM-DD.md    <span class="c">one per day: top 3, blocks, log, wins, open loops</span>
+    weekly/YYYY-Www.md     <span class="c">the review</span>
+
+  decisions/
+    YYYY-MM-DD-slug.md     <span class="c">one file per consequential call. Append-only.</span>
+
+  areas/
+    &lt;area&gt;/state.md        <span class="c">where each area of your life stands right now</span>
+
+  wiki/                    <span class="c">long-lived knowledge: sources, people, concepts</span></pre>
+
+  <h3>Build order, one per week</h3>
+  <ol class="steps">
+    <li><code>CLAUDE.md</code> and one week of <code>journal/daily/</code>. Nothing else. Do this for a week before adding anything.</li>
+    <li><code>compass.md</code>, once you have noticed which of the daily entries keep recurring.</li>
+    <li><code>areas/&lt;area&gt;/state.md</code> for the two or three areas that keep interrupting you.</li>
+    <li><code>decisions/</code>, starting with the next real decision you make.</li>
+    <li><code>wiki/</code>, last, and only if you are genuinely accumulating knowledge worth keeping. Most people do not need it in month one.</li>
+  </ol>
+
+  <h3>The one structural rule that matters</h3>
+  <p>Two stores, sorted by one question: <em>if this were deleted in 30 days, would that be a relief or a loss?</em> Relief means it is attention state — today's focus, what you parked, where an area stands; it lives in <code>journal/</code> and <code>areas/</code>. Loss means it is knowledge, and it lives in <code>wiki/</code>. Mixing them is what turns a second brain into a folder nobody opens.</p>
+</section>
+
+<section class="break">
+  <h2>Part Two</h2>
+  <div class="h2title">The ten rules</div>
+  <div class="h2rule"></div>
+
+  <p>These are the operating rules out of my own <code>CLAUDE.md</code>, generalised. Put them in yours, in your words, and change the ones that are wrong for your work. The point is not these ten. The point is that the rules exist in writing before you need them, because every one of them was written after something went wrong.</p>
+
+  <ol class="rules">
+    <li><strong>Read the standing files before answering anything substantive.</strong> Compass, memory, today's note. An assistant that answers from nothing gives you generic answers confidently.</li>
+    <li><strong>Never edit a decision retroactively.</strong> Append a new one that supersedes it. The value of a decision log is that it records what you believed at the time, including when you were wrong.</li>
+    <li><strong>When in doubt about where something belongs, put it in the inbox</strong> and route it later. Ambiguity at capture time is what stops people capturing.</li>
+    <li><strong>Route anything that spans more than one area to a sub-agent.</strong> Keep the main thread clean. A conversation that tries to hold four contexts holds none.</li>
+    <li><strong>One file is sacred.</strong> Mine is the compass, and only an explicit refresh command may modify it. If the assistant can quietly rewrite your definition of success, you no longer have one.</li>
+    <li><strong>If you are working on something and have not declared an intent, get asked once.</strong> Then it drops it. Once is a prompt; twice is nagging.</li>
+    <li><strong>At the end of a real session, get asked what you are still carrying.</strong> The cost of a busy life is not switching. It is the areas you are not touching still running in your head. Parking them is the whole product.</li>
+    <li><strong>This is not a task manager.</strong> Keep task state wherever you already keep it. Two task systems means you trust neither. I wrote this rule after building the second one.</li>
+    <li><strong>Name what it will not do, and write the reason next to it.</strong> Mine will not do coursework. Yours will have its own. Write the reason down, because the rule gets tested on the worst day, and future-you under deadline pressure is not a reliable judge.</li>
+    <li><strong>No fabrication.</strong> When it does not know, it says so. When a file is empty, it stays empty. An assistant that invents plausible content for a file you never filled in has taught you to distrust every file.</li>
+  </ol>
+
+  <h3>Two more that are not negotiable if the thing ever runs unattended</h3>
+  <ul class="plain">
+    <li><strong>Nothing sends.</strong> It drafts every email, message and post; you send them. This is not a limitation to remove later.</li>
+    <li><strong>Decide what data never leaves before you pick models.</strong> Classify every workload. Anything that can contain client data, personal detail, credentials or source is the protected class, and the protected class never routes to a third-party model, for any cost saving, from any part of the system. Unclassified defaults to protected. Write this rule <em>before</em> you wire anything up, because after is when it stops being enforceable.</li>
+  </ul>
+</section>
+
+<section class="break">
+  <h2>Part Three</h2>
+  <div class="h2title">The three questions</div>
+  <div class="h2rule"></div>
+
+  <p>Run these against your own work, in order. They decide what the first job is.</p>
+
+  <div class="q">
+    <div class="qn">Question One</div>
+    <p class="qt">What do you do at the same time every day, badly, from memory?</p>
+    <p>That is the first job, and it should be the only job for a month. Mine was the morning brief. It works because the input is the same every day, the output is the same shape every day, and you will notice immediately when it is wrong. Do not start with the most valuable thing. Start with the most repetitive thing, because repetition is what makes the errors visible.</p>
+  </div>
+
+  <div class="q">
+    <div class="qn">Question Two</div>
+    <p class="qt">What are you carrying that has no file?</p>
+    <p>List the things running in your head right now that live nowhere: a client conversation you have not logged, a decision you keep re-making, a number you keep recalculating. Each one is an area that needs a <code>state.md</code>. Anything you have re-derived twice is a file you should have written after the first time.</p>
+  </div>
+
+  <div class="q">
+    <div class="qn">Question Three</div>
+    <p class="qt">For each job you want it to do, what command proves it worked?</p>
+    <p>If you cannot name one, that job is not ready to be automated — it is ready to be <em>drafted</em> for you and reviewed by you, which is a different and perfectly good thing. Anything that runs while you sleep needs a gate: a real command that has to exit clean before the work counts as finished. A model saying "looks good" is not a gate. This one change is what moved mine from a demo to something I let run unattended.</p>
+  </div>
+
+  <h2>Finally</h2>
+  <div class="h2title">What to expect</div>
+  <div class="h2rule"></div>
+
+  <p>The first week feels like overhead. Around week three the assistant starts answering with context you did not have to restate, and that is when it starts paying. The agents, the loops and the overnight runs are all month-three problems. They are not what makes it work. The file is what makes it work.</p>
+
+  <div class="callout">
+    <p>If you build one and want a second pair of eyes on the structure, send me the <code>CLAUDE.md</code> and I will tell you which rule you are missing. That offer is real and it is free — I want to see what other people's rules look like.</p>
+  </div>
+
+  <div class="signoff">
+    <div class="name">Kenneth Lionel</div>
+    <div class="meta">
+      Auctus Systems &amp; Ops · (917) 703-1115 · auctussystemsops.com<br>
+      The Bottleneck, Tuesdays at 7am · auctussystemsops.com/newsletter
+    </div>
+  </div>
+</section>
+
+</body>
+</html>

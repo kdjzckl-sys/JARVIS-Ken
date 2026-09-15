@@ -1,6 +1,7 @@
 ---
 name: Henry Dyer
 network: s-and-t
+tier: analyst
 entry: sourced
 role: Master's in Finance candidate, MIT Sloan School of Management; former Research Analyst, Research and Statistics Group, Federal Reserve Bank of New York
 firm: MIT Sloan School of Management (formerly Federal Reserve Bank of New York)

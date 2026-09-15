@@ -1,6 +1,7 @@
 ---
 name: Elisabeth Kirby
 network: s-and-t
+tier: md
 entry: sourced
 role: Managing Director and Head of Market Structure, Tradeweb Markets; member, CFTC Market Risk Advisory Committee (MRAC)
 firm: Tradeweb Markets (Tradeweb LLC — FINRA CRD 42759, Active; 245 Park Avenue, New York, NY 10167)

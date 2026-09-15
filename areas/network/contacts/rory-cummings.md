@@ -1,6 +1,7 @@
 ---
 name: Rory Cummings
 network: s-and-t
+tier: md
 entry: sourced
 role: Managing Director and Portfolio Manager — PGIM Quantitative Solutions, Multi-Asset team
 firm: PGIM Quantitative Solutions (PGIM / Prudential)

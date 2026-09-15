@@ -1,6 +1,7 @@
 ---
 name: Jonathan Siegel
 network: s-and-t
+tier: md
 entry: sourced
 role: Chief Economist, Office of the New York City Comptroller
 firm: Office of the New York City Comptroller — Bureau of Budget (New York, NY)

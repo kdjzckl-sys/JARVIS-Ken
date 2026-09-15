@@ -1,6 +1,7 @@
 ---
 name: Jason Philosophos
 network: s-and-t
+tier: vp
 entry: sourced
 role: Director of Sales and Marketing — Sidoti & Company, LLC
 firm: Sidoti & Company, LLC

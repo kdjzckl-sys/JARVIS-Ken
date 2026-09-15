@@ -14,6 +14,15 @@ it is the one moment the reader was definitely paying attention.
 | `clock-deadline-inventory.md` | CLOCK | 2026-09-15 · The Bottleneck Issue 03, The Filing Clock |
 | `jarvis-skeleton.md` | JARVIS | 2026-09-15 · How I built JARVIS |
 
+`jarvis-skeleton.md` also ships as a designed PDF (`jarvis-skeleton.pdf`) for the
+recipients who ask for something forwardable. The PDF is rendered from
+`jarvis-skeleton.html`, not hand-built — if the markdown or the repo counts on the
+cover change, edit the HTML and re-render:
+
+```
+chrome --headless=new --no-pdf-header-footer   --print-to-pdf=jarvis-skeleton.pdf jarvis-skeleton.html
+```
+
 ## How they get sent
 
 By hand, by Kenneth, in the LinkedIn DM thread the reply opens. Nothing here is

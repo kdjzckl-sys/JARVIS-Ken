@@ -1,6 +1,7 @@
 ---
 name: Dickson Pau
 network: s-and-t
+tier: associate
 entry: sourced
 role: Research Associate, First Manhattan — covering the Large-Cap Technology sector
 firm: First Manhattan (New York, NY)

@@ -1,5 +1,5 @@
 ---
-publication: The Bottleneck — Auctus Systems & Ops
+publication: The Bottleneck: Real Estate — Auctus Systems & Ops
 issue: 05
 send date: 2026-09-29 (Tue 07:00 ET)
 thesis: AI is already in the business, unsanctioned and ungoverned; the fix is routing it, and when you do buy, buy rather than build

@@ -1,6 +1,7 @@
 ---
 name: Joseph Belfatto
 network: s-and-t
+tier: md
 entry: sourced
 how_kenneth_knows: ""
 role: Managing Partner, Simon Quick Advisors, LLC

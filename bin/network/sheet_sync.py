@@ -82,15 +82,31 @@ OUR_COLUMNS = [
 # Position string -> tier. Order matters: the first pattern that matches wins,
 # so the more specific senior titles are tested before the generic ones.
 TIER_RULES = [
-    (r"\b(global head|head of|chief|cio|managing director|partner)\b", "md"),
+    # Firm principals and desk leadership. "Head," with a comma is as much a
+    # desk head as "Head of" — the punctuation was silently costing matches.
+    # No trailing \b: "Head, U.S. Rates Strategy" ends the alternative on a
+    # comma, and \b between "," and " " never matches.
+    (r"\b(global head|co-?head|head of|head\s*,)", "md"),
+    (r"\b(chief|cio|managing director|senior managing director|partner)\b", "md"),
+    (r"\b(president|ceo|chief executive|chairman|founder|co-?founder)\b", "md"),
     (r"^\s*md\s*$", "md"),
-    (r"\b(executive director|managing vice|senior vice president|director)\b", "vp"),
+    (r"\b(executive director|managing vice|senior vice[- ]president)\b", "vp"),
+    (r"\b(director|deputy comptroller|vice[- ]president|principal)\b", "vp"),
     (r"^\s*(ed|vp|svp)\s*$", "vp"),
-    (r"\b(vice president)\b", "vp"),
     (r"\b(campus|recruit|talent|early career|human resources)\b", "recruiter"),
     (r"\b(senior associate|associate)\b", "associate"),
     (r"\b(analyst|trader|strategist|intern)\b", "analyst"),
 ]
+
+# Titles that name a SEAT rather than a RANK, and so cannot be tiered from the
+# string alone. A "Portfolio Manager" may be two years out or may run the desk;
+# an "Economist" or "Registered representative" carries no seniority at all.
+# These are reported, never guessed — see contacts/README.md.
+UNRANKABLE = re.compile(
+    r"\b(portfolio manager|economist|quantitative researcher|researcher"
+    r"|registered representative|professor|executive-in-residence)\b",
+    re.I,
+)
 
 
 def slugify(name: str) -> str:
@@ -108,11 +124,25 @@ def tier_for(position: str, group: str = "") -> str:
     A blank return is a real answer: README says a title that does not map is a
     title that is not verified enough to enter. Never guess one.
     """
+    # The anchored rules (^md$, ^ed$, ^vp$) describe the POSITION cell on its
+    # own. Concatenating the group first silently defeats them: Kenneth's sheet
+    # has Position="MD", Group="Equities & MAS Technology", and the combined
+    # string never matches ^md$ — so a row that says MD in plain text came back
+    # untiered. Test the bare position first, then the combined string.
+    pos = (position or "").strip().lower()
+    for pattern, tier in TIER_RULES:
+        if pattern.startswith("^") and re.search(pattern, pos):
+            return tier
     hay = f"{position} {group}".lower()
     for pattern, tier in TIER_RULES:
         if re.search(pattern, hay):
             return tier
     return ""
+
+
+def unrankable(position: str) -> bool:
+    """True when the title names a seat, not a rank — an honest 'cannot tell'."""
+    return bool(UNRANKABLE.search(position or ""))
 
 
 # ---------------------------------------------------------------- sheet I/O
@@ -367,6 +397,50 @@ def cmd_export(sheet: Path, dry: bool) -> tuple[int, int]:
     return updated, len(crm)
 
 
+def cmd_backfill_tiers(dry: bool) -> tuple[list, list]:
+    """Insert `tier:` on existing s-and-t files, derived from the verified role.
+
+    Idempotent and additive: a file that already carries `tier:` is skipped, and
+    a role that does not map cleanly is left ALONE and reported rather than
+    given a guessed tier. These files are extro-owned; this only ever inserts a
+    field that is absent, never rewrites one that exists. BOM state preserved --
+    PowerShell tooling downstream is picky about it (see .ps1 BOM edit trap).
+    """
+    done, unmapped = [], []
+    for p in sorted(CONTACTS.glob("*.md")):
+        if p.name == "README.md":
+            continue
+        fm, raw, had_bom = read_contact(p)
+        if fm.get("network") != "s-and-t" or fm.get("tier"):
+            continue
+        tier = tier_for(fm.get("role", ""), fm.get("firm", ""))
+        if not tier:
+            unmapped.append((p.stem, fm.get("role", "")[:70]))
+            continue
+        # An EMPTY `tier:` line already present is the common case for files
+        # written by --import, and blindly inserting produced a second `tier:`
+        # line whose blank value then won the flat frontmatter parse — the
+        # field looked set in the file and read as unset everywhere else.
+        # Substitute when the key exists; only insert when it genuinely does not.
+        if re.search(r"(?m)^tier:", raw):
+            new, n = re.subn(r"(?m)^tier:[ \t]*.*$", "tier: " + tier, raw, count=1)
+        else:
+            new, n = re.subn(
+                r"(?m)^(network:[ \t]*s-and-t[^\n]*)$",
+                r"\1\ntier: " + tier,
+                raw,
+                count=1,
+            )
+        if n != 1:
+            unmapped.append((p.stem, "COULD NOT ANCHOR tier:/network: line"))
+            continue
+        done.append((p.stem, tier))
+        if not dry:
+            p.write_text((BOM if had_bom else "") + new.lstrip("﻿"),
+                         encoding="utf-8", newline="\n")
+    return done, unmapped
+
+
 def cmd_status(sheet: Path) -> None:
     crm = crm_contacts("s-and-t")
     stages, tiers, emails = {}, {}, {}
@@ -410,12 +484,27 @@ def main() -> int:
     ap.add_argument("--import", dest="do_import", action="store_true")
     ap.add_argument("--export", dest="do_export", action="store_true")
     ap.add_argument("--status", action="store_true")
+    ap.add_argument("--backfill-tiers", action="store_true")
     ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args()
 
     sheet = Path(a.sheet)
-    if not (a.do_import or a.do_export or a.status):
+    if not (a.do_import or a.do_export or a.status or a.backfill_tiers):
         a.status = True
+
+    if a.backfill_tiers:
+        done, unmapped = cmd_backfill_tiers(a.dry_run)
+        verb = "would tier" if a.dry_run else "tiered"
+        print(f"BACKFILL: {verb} {len(done)} file(s); {len(unmapped)} unmapped")
+        counts = {}
+        for _, t in done:
+            counts[t] = counts.get(t, 0) + 1
+        for t, n in sorted(counts.items(), key=lambda kv: -kv[1]):
+            print(f"  {t:<12} {n:>4}")
+        if unmapped:
+            print("  UNMAPPED (left blank on purpose — do not guess these):")
+            for slug, role in unmapped:
+                print(f"    - {slug}: {role}")
 
     if a.do_import:
         created = cmd_import(sheet, a.dry_run)

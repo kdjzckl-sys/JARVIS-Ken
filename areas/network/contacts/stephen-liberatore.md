@@ -1,6 +1,7 @@
 ---
 name: Stephen M. Liberatore, CFA
 network: s-and-t
+tier: md
 entry: sourced
 role: "TITLE CONTESTED — see gate table. FIASI prints: Senior Managing Director/Head of ESG/Impact, Global Fixed Income, Nuveen. A second source reports Nuveen's own page prints: Portfolio Manager, Head of ESG/Impact, Global Fixed Income. NOT RESOLVED."
 firm: Nuveen

@@ -1,6 +1,7 @@
 ---
 name: Toby Shea
 network: s-and-t
+tier: md
 entry: sourced
 role: Vice President, Global Project and Infrastructure Finance — Moody's Ratings
 firm: Moody's Ratings

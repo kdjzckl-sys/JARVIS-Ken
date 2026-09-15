@@ -1,6 +1,7 @@
 ---
 name: Sarah Hart
 network: s-and-t
+tier: analyst
 entry: sourced
 role: Global Finance and Business Management Analyst, JPMorgan Chase
 firm: JPMorgan Chase
@@ -15,8 +16,8 @@ next_touch: 2026-10-16
 priority: high
 pirate_overlap: true
 email: ""
-email_pattern: ""
-email_pattern_basis: ""
+email_pattern: "sarah.hart@jpmorgan.com"
+email_pattern_basis: "jpmorgan published format (medium confidence), constructed 2026-09-15 by bin/network/email_patterns.py. HYPOTHESIS — never observed."
 linkedin: "https://www.linkedin.com/in/sarahhart33"
 phone: ""
 inbox: ""

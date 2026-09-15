@@ -1,6 +1,7 @@
 ---
 name: Mayank Saxena
 network: s-and-t
+tier: md
 entry: sourced
 role: "Vice President - Hybrid Derivatives Trader (QIS)"
 firm: Societe Generale — Wholesale Banking / Global Markets (New York, NY)

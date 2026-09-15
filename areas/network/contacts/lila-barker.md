@@ -1,6 +1,7 @@
 ---
 name: Lila Barker
 network: s-and-t
+tier: analyst
 entry: sourced
 role: Global Equity Analyst, Silvercrest Asset Management Group
 firm: Silvercrest Asset Management Group (New York, NY)

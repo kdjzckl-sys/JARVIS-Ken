@@ -1,6 +1,7 @@
 ---
 name: Peter Tchir
 network: s-and-t
+tier: md
 entry: sourced
 role: Head of Macro Strategy — Academy Securities
 firm: Academy Securities, Inc.

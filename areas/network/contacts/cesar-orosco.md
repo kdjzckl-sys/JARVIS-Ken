@@ -1,6 +1,7 @@
 ---
 name: Cesar Orosco
 network: s-and-t
+tier: md
 entry: sourced
 role: "Head of Alpha Equity Investments, Vanguard Quantitative Equity Group"
 firm: Vanguard (Quantitative Equity Group) — Malvern, PA

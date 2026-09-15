@@ -1,6 +1,7 @@
 ---
 name: Elena Khoziaeva, CFA
 network: s-and-t
+tier: md
 entry: sourced
 role: Co-Chief Investment Officer and Portfolio Manager, Bridgeway Capital Management
 firm: Bridgeway Capital Management (20 Greenway Plaza, Suite 930, Houston, TX 77046)

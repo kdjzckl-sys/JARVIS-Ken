@@ -1,6 +1,7 @@
 ---
 name: David Knutson
 network: s-and-t
+tier: md
 entry: sourced
 how_kenneth_knows: ""
 role: Global Head of Industry Outreach, S&P Global

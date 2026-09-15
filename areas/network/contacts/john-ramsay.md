@@ -1,6 +1,7 @@
 ---
 name: John Ramsay
 network: s-and-t
+tier: md
 entry: sourced
 role: Chief Market Policy Officer, IEX Exchange
 firm: IEX Group, Inc.
