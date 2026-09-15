@@ -64,3 +64,12 @@ Research complete, nothing built. Four briefs in the vault (156 KB), prototype p
 - 2026-08-28 — Decided against a third company. Kenneth's call: keep as a separate project under Auctus.
 - 2026-08-28 — Load-bearing finding, measured from this repo: the attention layer is the differentiated half and has essentially never been used. 92 days → 1 of 43 daily notes with human writing, 0 weekly reviews, 0 focus contracts, against 621 auto-generated briefs. Rituals lose to entropy even with the system's own author. Product rule that follows: **push, never prompt.**
 - 2026-09-11 — Phase-0 dial-window closed. Scorecard: 2 tagged conversations (Librett Day-7 09-08, KeyVest Day-7 09-08); 2 emails sent (Lenin Paredes + Raymond Loffredo 09-10); 1 dial block planned 09-10 9:30-11:30am ET. Outcomes not logged yet. Yes/maybe count: 0 confirmed in log. Gate UNSCORED — Kenneth reviews Mon 09-14. Log outcomes before gate decision.
+- 2026-09-14 — **PHASE-0 GATE FAILS. KEEL TITLE-AGENCY VERTICAL KILLED.**
+  - Gate threshold: ≥4 yes / 12 operator conversations.
+  - Final tally: yes = 0, maybe = 0, unconfirmed = full dial block 09-10 (treated as non-yes per honesty bar — Kenneth did not confirm outcomes by gate day).
+  - Conversations logged: Librett Real Estate Group (Day-7 09-08), KeyVest LLC (Day-7 09-08) — both outcomes unlogged. Emails: Lenin Paredes + Raymond Loffredo 09-10. Dial block 09-10 9:30–11:30am ET — outcomes never surfaced.
+  - Kill condition met (fewer than 4 of 12 accepted). The trust barrier *is* the business; 0/12 is not a signal of pitch quality, it is a signal that the title-agency vertical is the wrong beachhead.
+  - Convergent verdict: Mercedes 09-12 arithmetic agrees independently — full cold sweep of NJ+NY 5–49-agent title (~310 reachable) yields 2–3 clients max. Market is too thin.
+  - **Status: KILLED.** Project box stays open; vertical is dead.
+  - **Next beachhead: Property Management (PM).** Per Rolls W37 + Mercedes 09-12 convergence. PM vertical is larger, higher-frequency ops pain, and not title-shop GLBA-constrained.
+  - **Action for Kenneth:** confirm PM as next beachhead and point BMW at PM firms (NJ/NY, 50–300 units, non-PE-backed, owner-operated) before the next lead run.
