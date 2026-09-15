@@ -20,6 +20,8 @@ own custom properties, hard-coded here because SVG presentation attributes
 can't read them.
 """
 
+import re
+
 # Site palette (article.css :root)
 INK2        = "#15140f"
 RULE        = "#2a2823"
@@ -31,11 +33,49 @@ GREEN_DEEP  = "#0f7a45"
 
 W = 700  # all figures share one viewBox width
 
+# Nominal size and average character advance per text class, used by the width
+# guard below. SVG <text> does NOT wrap -- an over-long string runs off the
+# figure or gets clipped, silently, and looks fine in the generator. So every
+# string goes through T() and every figure is measured at build time.
+_CLASS = {
+    "fig-kicker": (11,   0.601),   # JetBrains Mono, 600/1000 advance
+    "fig-label":  (13.5, 0.601),
+    "fig-tick":   (11,   0.601),
+    "fig-value":  (15,   0.601),
+    "fig-note":   (12.5, 0.601),
+    "fig-num":    (27,   0.560),   # Fraunces, proportional; conservative average
+}
+
+_AUDIT = []  # (figure, text, x, right_edge) for the width guard
+
+
+def _plain(s):
+    """Approximate rendered length: drop markup, count an entity as one glyph."""
+    s = re.sub(r"<[^>]+>", "", s)
+    s = re.sub(r"&[a-zA-Z]+;", "x", s)
+    return len(s)
+
+
+def T(x, y, s, cls="fig-label", fill=None, anchor="start"):
+    """Emit one <text>, and record its extent so check_widths() can catch overflow."""
+    size, adv = _CLASS[cls]
+    w = _plain(s) * size * adv
+    left = x if anchor == "start" else (x - w if anchor == "end" else x - w / 2)
+    _AUDIT.append((s, left, left + w))
+    f = f' fill="{fill}"' if fill else ""
+    a = f' text-anchor="{anchor}"' if anchor != "start" else ""
+    return f'<text class="{cls}" x="{x:.1f}" y="{y:.1f}"{a}{f}>{s}</text>'
+
+
+def _lines(x, y, rows, cls="fig-note", fill=None, lh=19):
+    """Successive lines of text. SVG has no wrapping, so callers pre-break."""
+    return "".join(T(x, y + i * lh, r, cls, fill) for i, r in enumerate(rows))
+
 
 def _open(h, title, desc):
     return (
         f'<svg viewBox="0 0 {W} {h}" role="img" '
-        f'aria-labelledby="t" preserveAspectRatio="xMidYMid meet">'
+        f'preserveAspectRatio="xMidYMid meet">'
         f'<title>{title}</title><desc>{desc}</desc>'
     )
 
@@ -43,8 +83,8 @@ def _open(h, title, desc):
 def _eyebrow(text, y=20):
     """Mono kicker plus the hairline under it."""
     return (
-        f'<text class="fig-kicker" x="0" y="{y}">{text}</text>'
-        f'<line x1="0" y1="{y + 14}" x2="{W}" y2="{y + 14}" stroke="{RULE}" stroke-width="1"/>'
+        T(0, y, text, "fig-kicker", GREEN)
+        + f'<line x1="0" y1="{y + 14}" x2="{W}" y2="{y + 14}" stroke="{RULE}" stroke-width="1"/>'
     )
 
 
@@ -64,24 +104,29 @@ def _grid100(x0, y0, filled, cols=20, size=24, gap=6):
     return "".join(out)
 
 
-def _hbars(rows, y0, labelw=270, maxpx=360, scale_max=100, rowh=50, barh=22):
-    """Horizontal bars. rows = [(label, pct, highlighted)]."""
+def _key(x, y, colour, text, strong=False):
+    """A legend swatch and its label."""
+    sw = (f'<rect x="{x}" y="{y}" width="14" height="14" fill="{colour}"/>' if colour
+          else f'<rect x="{x}" y="{y}" width="14" height="14" fill="none" stroke="{RULE}" stroke-width="1"/>')
+    return sw + T(x + 24, y + 12, text, "fig-label", CREAM if strong else CREAM_DIM)
+
+
+def _hbars(rows, y0, labelw=320, maxpx=300, scale_max=100, rowh=50, barh=22):
+    """Horizontal bars. rows = [(label, pct, highlighted)].
+
+    Labels sit in a fixed left column; keep them short enough to clear labelw,
+    which the width guard enforces."""
     out = []
     for i, (label, pct, hot) in enumerate(rows):
         y = y0 + i * rowh
         wpx = maxpx * (pct / scale_max)
-        col = GREEN if hot else RULE
-        txt = CREAM if hot else CREAM_DIM
-        out.append(f'<text class="fig-label" x="0" y="{y + barh - 6}" fill="{txt}">{label}</text>')
-        out.append(f'<rect x="{labelw}" y="{y}" width="{wpx:.1f}" height="{barh}" fill="{col}"/>')
-        out.append(
-            f'<text class="fig-value" x="{labelw + wpx + 12:.1f}" y="{y + barh - 5}" '
-            f'fill="{GREEN if hot else CREAM_DIM}">{pct}%</text>'
-        )
+        out.append(T(0, y + barh - 6, label, "fig-label", CREAM if hot else CREAM_DIM))
+        out.append(f'<rect x="{labelw}" y="{y}" width="{wpx:.1f}" height="{barh}" fill="{GREEN if hot else RULE}"/>')
+        out.append(T(labelw + wpx + 12, y + barh - 5, f"{pct}%", "fig-value", GREEN if hot else CREAM_DIM))
     return "".join(out)
 
 
-def _columns(cols, baseline, maxpx, scale_max, x0=140, colw=90, gapx=70, unit="%"):
+def _columns(cols, baseline, maxpx, scale_max, x0=140, colw=90, gapx=70):
     """Vertical columns. cols = [(label, value, display, highlighted)]."""
     out = [f'<line x1="0" y1="{baseline}" x2="{W}" y2="{baseline}" stroke="{RULE}" stroke-width="1"/>']
     for i, (label, val, disp, hot) in enumerate(cols):
@@ -89,14 +134,8 @@ def _columns(cols, baseline, maxpx, scale_max, x0=140, colw=90, gapx=70, unit="%
         h = maxpx * (val / scale_max)
         y = baseline - h
         out.append(f'<rect x="{x}" y="{y:.1f}" width="{colw}" height="{h:.1f}" fill="{GREEN if hot else RULE}"/>')
-        out.append(
-            f'<text class="fig-num" x="{x + colw / 2}" y="{y - 14:.1f}" text-anchor="middle" '
-            f'fill="{GREEN if hot else CREAM}">{disp}</text>'
-        )
-        out.append(
-            f'<text class="fig-label" x="{x + colw / 2}" y="{baseline + 24}" text-anchor="middle" '
-            f'fill="{CREAM_FAINT}">{label}</text>'
-        )
+        out.append(T(x + colw / 2, y - 14, disp, "fig-num", GREEN if hot else CREAM, "middle"))
+        out.append(T(x + colw / 2, baseline + 24, label, "fig-label", CREAM_FAINT, "middle"))
     return "".join(out)
 
 
