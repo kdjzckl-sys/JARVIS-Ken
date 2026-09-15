@@ -11,7 +11,7 @@ apply_url: https://jobs.ashbyhq.com/auctor/9d67c881-3ca7-4616-a059-e94c03e19607/
 cv_variant: "AI FOUNDER"
 cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - AI FOUNDER.pdf"
 source_role_file: areas/career/roles/auctor-swe-intern.md
-generated: 2026-09-14
+generated: 2026-09-15
 review: pending
 reviewed_on: ""
 submitted: ""
