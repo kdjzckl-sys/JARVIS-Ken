@@ -1,0 +1,20 @@
+[
+  {
+    "source": "competitor",
+    "platform": "youtube",
+    "url": "https://www.youtube.com/watch?v=w_YC0d7Lwio",
+    "handle": null,
+    "title": "You Don't Need a Job First",
+    "content": null,
+    "metrics": {
+      "author_name": "MoreMozi",
+      "thumbnail_url": "https://i.ytimg.com/vi/w_YC0d7Lwio/hqdefault.jpg",
+      "provider_name": "YouTube"
+    },
+    "tags": null,
+    "id": "fbf0a7a9-a762-4c67-b8dd-c33831de637f",
+    "brand": "altego",
+    "created_at": "2026-09-15T16:40:29.852Z",
+    "updated_at": "2026-09-15T16:40:29.852Z"
+  }
+]

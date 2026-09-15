@@ -58,6 +58,29 @@ Both must clear. A large pipeline with zero drafts today is a stalled loop; draf
 empty pipeline means it is writing to nobody. `review: daily` because the drafts half re-opens
 every day — this stream never "finishes," it maintains.
 
+## The `s-and-t` lane targets the whole ladder (Kenneth's direction, 2026-09-15)
+
+The recruiting lane was specced around "MDs, traders, PMs" and drifted to **~48% MD/Head-of
+tier across 121 contacts, against ~21% analyst/associate**. Kenneth redirected it on
+2026-09-15: source **analysts and associates, VPs / directors / EDs, MDs, desk heads and
+Global Heads, plus campus recruiters** — the entire ladder.
+
+**The reason is the objective, and the objective changed shape.** This lane is not building
+name recognition. It is building **people who will speak up for Kenneth internally when his
+Summer 2028 S&T application is read in early 2027.** Advocacy, not exposure. That is produced
+disproportionately by the junior end — the analyst who forwards a name to the staffer, the
+associate who ran his first round, the VP whose vouch carries in an SA class discussion. An MD
+is worth having and almost never worth leading with.
+
+Vocabulary, target mix and sourcing rules live in `areas/network/contacts/README.md`
+§`s-and-t` seniority. In short: every `s-and-t` file carries `tier:`; steady-state target is
+~40% analyst+associate / ~30% vp / ~25% md / ~5% recruiter; at least half of each pass's
+`s-and-t` sourcing must be junior-to-mid; `md` capped at one per pass until the base fills;
+a Seton Hall alum at a junior seat beats a cold Global Head every time.
+
+**This does not authorize padding.** The mix governs *which* people get sourced, never *how
+many* drafts get written. The send-side bottleneck below is unchanged and still binding.
+
 ## Hard rules (these do not bend for a 24-7 cadence)
 
 - **Nothing is ever sent.** Both agents draft; Kenneth sends every message manually.
@@ -82,6 +105,13 @@ every day — this stream never "finishes," it maintains.
 - [x] Both tasks registered in Task Scheduler and observed firing (see §Activation)
 - [x] First real pass lands >= 5 verified people on disk
 - [x] Gate green: 20 verified people + 2 drafts on the same day
+- [ ] **Backfill `tier:` on all 121 existing `s-and-t` files** — derived from the title already
+      verified in each file, never guessed. Ambiguous titles get no tier rather than an invented
+      one. This is the measurement baseline; the mix is unenforceable until it exists.
+- [ ] **Flip the lane's shape:** `analyst` + `associate` + `vp` reaches >= 50% of the `s-and-t`
+      lane (from ~38% today). Sourcing-side only — no drafts padded to get there.
+- [ ] **Source down five desks already covered by an MD** — for five houses where an MD/Head-of
+      is in the CRM, add a verified analyst/associate/VP on that same desk.
 
 ## Activation
 

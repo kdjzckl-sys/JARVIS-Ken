@@ -1,13 +1,17 @@
 ---
-description: Run an S&T / asset-management recruiting outreach play — Extro drafts targeted touches to MDs, traders, PMs, and alumni for Summer 2026 and full-time, on a cadence that doesn't burn them.
+description: Run an S&T / asset-management recruiting outreach play — Extro drafts targeted touches across the whole ladder (analysts and associates up through VPs, MDs and Global Heads) plus recruiters and alumni, building internal advocates for the Summer 2028 SA class, on a cadence that doesn't burn them.
 ---
 
 # /recruit [target | desk | firm]
 
-Build the S&T / asset-management pipeline deliberately. Extro drafts recruiting touches — cold connects, warm follow-ups, post-coffee-chat notes — to MDs, traders, PMs, campus recruiters, and alumni at banks and asset managers. Kenneth's a freshman: the game is be remembered when they go to hire, not convince anyone to hire now. Optional arg scopes to a person, desk, or firm. Kenneth sends every message manually.
+Build the S&T / asset-management pipeline deliberately. Extro drafts recruiting touches — cold connects, warm follow-ups, post-coffee-chat notes — **across the entire seniority ladder**: analysts and associates, VPs / directors / EDs, MDs, desk heads and Global Heads, plus campus recruiters and alumni at banks and asset managers.
+
+**The objective is advocacy, not exposure.** Summer 2028 SA applications open ~early 2027. What wins is having people inside the firm who know Kenneth well enough to speak up for him when his name comes up — the analyst who forwards it, the VP who vouches, the MD who remembers. He's a rising sophomore: be remembered when they go to hire, never convince anyone to hire now.
+
+**Tier discipline** (`areas/network/contacts/README.md` §`tier:`): the lane is currently inverted at ~48% MD/Head-of tier against ~21% analyst/associate. Bias every play toward `analyst` / `associate` / `vp` until that flips; an alum at a junior seat outranks a cold Global Head. Optional arg scopes to a person, desk, or firm. Kenneth sends every message manually.
 
 ## Read
-- `compass.md` and `memory.md` — career target (S&T at an IB or in asset management) and the Summer 2026 intern slot still TBD.
+- `compass.md` and `memory.md` — career target (S&T at an IB or in asset management); flagship is the **Summer 2028** SA, apps open ~early 2027. Summer 2026 is a separate, nearer-term slot and is not what this lane is being built for.
 - Today's daily note for any live recruiting thread or upcoming coffee chat.
 - `areas/network/state.md`, `areas/network/extro/state.md`, and `areas/internships/state.md` for who's already in the pipeline and last-touch dates.
 - The recruiting-network contacts in the CRM under `areas/network/`.
