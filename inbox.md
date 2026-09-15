@@ -2,10 +2,6 @@
 
 _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing note._
 
-- [morning-digest] JARVIS/wiki/raw/agents/chairman/morning-digest-2026-09-13.md — overnight fleet rollup
-- [morning-digest] JARVIS/wiki/raw/agents/chairman/morning-digest-2026-09-15.md — overnight fleet rollup
-- [morning-digest] JARVIS/wiki/raw/agents/chairman/morning-digest-2026-09-14.md — overnight fleet rollup
-
 ## For your task tool
 
 - [P0] **Stanton Company REALTORS** — 48 days at proposal, ACV null, no next touch. Chairman final escalation (2026-08-18, 12th and last flag). Price it (give a number + a close date) or mark close-lost today. Phone: 917-536-8257 / office: 973-746-1313. Brief: `JARVIS/wiki/raw/agents/chairman/2026-08-07-executive-brief.md`
@@ -127,6 +123,15 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - [P2] **Vision→Ultron: structured-logging-redaction-by-construction** — applies to jarvis + auctus + alt-ego (CWE-532 secrets in logs / CWE-209 error-message disclosure / egress-guard denylist fail-open); focused mini-audit needed. Brief: `JARVIS/wiki/raw/agents/vision/2026-09-11-structured-logging-redaction-by-construction.md`
 - [P1] **BMW hedge-fund/S&T leads: 20 verified leads not in pipeline CSV** — 09-11 run (Brean Capital, Sidoti, Blaylock Van, Telsey, Rosenblatt, Seaport, Seven Points, Avatar) documented in `JARVIS/wiki/raw/agents/bmw/2026-09-11-njny-hedgefund-st.md` but spend-cap hit before CSV write; 4 carry person-attributed direct phones from SEC Form X-17A-5 covers. Run a write pass to add to pipeline CSV. Brief: `JARVIS/wiki/raw/agents/bmw/2026-09-11-njny-hedgefund-st.md`
 - [P2] **OAuth scope / token lifetime / trust-boundary audit (Vision→Ultron, 2026-09-12)** — applies to jarvis, alt-ego, auctus; focused mini-audit needed. Brief: `JARVIS/wiki/raw/agents/vision/2026-09-12-oauth-scope-token-lifetime-trust-boundary.md`
+- [P0] **Keel Phase-0 kill-condition formally confirmed (2026-09-15)** — 0 yes / 0 maybe of 12 targets after full 12-day dial window. Log any 09-10/09-11 unlogged outcomes NOW, formally score the gate, then immediately run `/decision-retro` on the 08-29 NJ title vertical pick. Brief: `JARVIS/wiki/raw/agents/chairman/2026-09-15-executive-brief.md`
+- [P1] **Hermes fleet degradation: systemic beyond Midas+Pagani (2026-09-14)** — BMW timed out 2× on 09-13 (18:34 + 22:03, both 600s); Aston produced no brief since 09-08 despite dispatches on 09-09/09-12/09-13; Rolls missed 08-30 and 09-06. Pattern is systemic profile issue. Stark must audit ALL Hermes seats. Brief: `JARVIS/wiki/raw/agents/chairman/2026-09-14-executive-brief.md`
+- [P1] **Aston 09-09 title assets past publish dates** — WISP addendum may not exist; re-date and ship as referral-wave copy OR retire; do not publish stale as-is. Mercedes keeps title as referral-only third wave, so audit-instruction copy survives the reframe. Brief: `JARVIS/wiki/raw/agents/chairman/2026-09-13-executive-brief.md`
+- [P1] **Run /decision-retro on 08-29 Keel/NJ title pick** — Compliance-moat premise refuted by Mercedes primary sources on 09-12; retro needs 09-14 gate scores first. Brief: `JARVIS/wiki/raw/agents/chairman/2026-09-13-executive-brief.md`
+- [P2] **Vision→Ultron Wire 2: CSP nonce + strict-dynamic** — XSS sinks reachable under `script-src 'unsafe-inline'` policy; applies to alt-ego, auctus, jarvis. Brief: `JARVIS/wiki/raw/agents/vision/2026-09-13-csp-nonce-strict-dynamic-nextjs-app-router.md`
+- [P2] **Vision→Ultron Wire 2: Postgres connection management / serverless pooling** — applies to auctus, alt-ego, jarvis. Brief: `JARVIS/wiki/raw/agents/vision/2026-09-14-postgres-connection-management-serverless-pooling.md`
+- [P2] **Vision→Ultron Wire 2: Algorithmic complexity DOS / parsers / work budgets** — applies to jarvis + auctus. Brief: `JARVIS/wiki/raw/agents/vision/2026-09-15-algorithmic-complexity-dos-parsers-work-budgets.md`
+- **Manual ingest needed: Agencies seek comment on third-party risk management** — Auto-ingest no verdict (page-title-only); run `/ingest 2026-09-11-agencies-seek-comment-on-proposed-third-party-risk-managemen` manually. File: `queue/clippings/2026-09-11-agencies-seek-comment-on-proposed-third-party-risk-managemen.md`
+- **Manual ingest needed: China's Regulators Take Aim at "AI Boyfriends"** — [CLIP-DEFER]; run `/ingest 2026-09-14-chinas-regulators-take-aim-at-ai-boyfriends` manually. Relevant to Alt. Ego (regulatory risk for AI companion/identity platforms). File: `queue/clippings/2026-09-14-chinas-regulators-take-aim-at-ai-boyfriends.md`
 
 ---
 
@@ -151,6 +156,8 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [DECIDE] **BMW vc-startups lane: weekly → monthly frequency + source pruning** — BMW 09-12: 3 passes in 15 days saturating NJ/NY footprint; 09-12 run yielded 4/30 vs 25/prior run. BMW recommends: drop lane to monthly; cut AlleyWatch (59 rounds swept, 0 cleared non-software sector test) + Grow-NY finalists (0/9 in-footprint cleared 10-headcount floor — pre-seed cohort by design). Editing `bin/loops/nightly-vertical.py` is Kenneth's call. Brief: `JARVIS/wiki/raw/agents/bmw/2026-09-12-njny-vc-startups.md`
 
 [DECIDE] **Auctus pricing floor: raise managed to $2,500/mo + add qualifying call** — Chairman/Spotter 09-12 benchmark: managed floor currently $1,750; Spotter recommends $2,500 to align with competitive set; add free 20-min qualifying call before the $2,500 diagnostic to unblock discovery-call north-star. Aston already dispatched for site-copy drafts — accept or reject before site is updated. Brief: `JARVIS/wiki/raw/agents/spotter/2026-09-12-auctus-pricing-band-benchmark.md`
+
+[DECIDE] **Alt. Ego reel launch: post #1 as-is vs hold + regenerate corpus (Maybach 09-13)** — 41/41 reels claimed conformant but Maybach flags every one still uses the save-only CTA rule the spec killed 2026-07-10; Brotherhood = only 9 of 41. Options: (A) post reel #1 as-is now, treat CTA miss as data; (B) hold and regenerate corpus. Answer at `runtime/agent-replies/20260913-190123-maybach-0.md`. Brief: `JARVIS/wiki/raw/agents/maybach/2026-09-13-altego-rollup.md`
 
 ---
 
@@ -182,95 +189,7 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [?] 2026-09-09 11:08 -- voice fragment: "Zero, I get lost to zero to the fifth. That's awesome. One raise to any kind of..." (ambient; possibly math)
 [?] 2026-09-11 11:14 -- voice fragment: "DX is going to be a" (truncated; no context)
 [?] 2026-09-11 14:50 -- voice fragment: "private I keep it private it's on get up but I keep it private because everyone can I mean anyone can use it but it's" (garbled; no context)
-[2026-09-12 11:19] inbox-processor ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\inbox-processor\2026-09-12T11-15-41.log) (turns=12, cost=$0.817)
-[2026-09-12 11:32] lambo ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\lambo\2026-09-12T11-30-45.log) (turns=10, cost=$0.6353)
-- [2026-09-12 11:35] feed-puller dropped 5 new clipping(s) into the triage queue
-- [2026-09-12 11:36] clipping ingested (auto): **A Lightweight Multi-Agent Framework for Automated Concrete Barrier Design**
-[2026-09-12 11:45] bugatti ran — JARVIS/wiki/raw/agents/bugatti/2026-09-12-tomo-accountability-decode.md (turns=6, cost=$7.6377)
-[2026-09-12 11:45] berkshire SKIPPED — daily budget $30 hit (today: $30.638112)
-- [2026-09-12 11:47] clipping ingested (auto): **Refusal Beyond a Single Direction: A Preliminary Comparison of Diff-in-Means and INLP**
-[2026-09-12 12:04] pirate ran — JARVIS/wiki/raw/agents/pirate/2026-09-12-edgar-vein-closed-and-the-pathfinder-route.md (turns=9, cost=$14.6005)
-[2026-09-12 12:23] hunter ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\hunter\2026-09-12T11-40-50.log) (turns=15, cost=$59.9228)
-[2026-09-12 12:40] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-09-12-markets-midday.md (turns=4, cost=$1.7119)
-[2026-09-12 15:24] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-09-12-markets-preclose.md (turns=3, cost=$1.4494)
-[2026-09-12 16:28] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-09-12-markets-close.md (turns=6, cost=$1.8557)
-[2026-09-13 16:05] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-09-13-markets-preclose.md (turns=11, cost=$1.6524)
-[2026-09-13 16:06] autoresearch improved kenny: 16/20 -> 18/20 (1 iters, $1.65)
-[2026-09-13 16:43] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-09-13-markets-close.md (turns=5, cost=$1.7851)
-[2026-09-13 17:54] kenny FAILED — no deliverable at JARVIS/wiki/raw/agents/kenny (cost $1.33, turns=3, see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\kenny\2026-09-13T17-31-11.log)
-[2026-09-13 18:24] rolls ran — JARVIS/wiki/raw/agents/rolls/2026-09-13-auctus-rollup.md (turns=24, cost=$3.3855)
-[2026-09-13 18:37] kenny ran — areas\personal\kenny\podcast-brief.md (turns=9, cost=$0.6444)
-[2026-09-13T19:01:23] [QUESTION from maybach] All 41 Alt. Ego reels are rendered but every one of them uses the save-only CTA rule the spec killed on 2026-07-10, and Brotherhood - the load-bearing differentiator - is only 9 of 41: do we post reel #1 as-is now and treat the CTA miss as data, or hold the launch and regenerate the corpus first?  (id: 20260913-190123-maybach-0 — answer via dashboard or: write reply to runtime/agent-replies/20260913-190123-maybach-0.md)  Brief: JARVIS/wiki/raw/agents/maybach/2026-09-13-altego-rollup.md
-[2026-09-13 19:02] maybach FAILED — API max_turns: max_turns
-- [learned] journal/learned/ledger.md — weekly knowledge review logged (2026-09-07→2026-09-13)
-[2026-09-13 19:05] learned ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\learned\2026-09-13T19-01-14.log) (turns=10, cost=$0.9076)
-[2026-09-13 19:23] bugatti ran — JARVIS/wiki/raw/agents/bugatti/2026-09-12-tomo-accountability-decode.md (turns=12, cost=$7.9442)
-[2026-09-13 19:32] bmw FAILED — API budget_exhausted: budget_exhausted
-- [2026-09-13 20:13] feed-puller dropped 4 new clipping(s) into the triage queue
-- [2026-09-13 20:15] [CLIP-REVIEW] **Agencies seek comment on proposed third-party risk management guidance and issue statement on community bank engagement with core service providers** -- auto-ingest returned no verdict (`SKIPPED — no content (auto-clipper captured only the headline, zero body text; a wiki page with nothing but a title is rot).`), run `/ingest 2026-09-11-agencies-seek-comment-on-proposed-third-party-risk-managemen` manually
-[2026-09-13 20:55] bmw SKIPPED — daily budget $8 hit (today: $30.57703175)
-
-- [reels] Alt. Ego re-render COMPLETE: all 41 reels current, covers exported. Nothing is blocking a post. (2026-09-13)
-[2026-09-13T21:48:32] [P0] chairman escalation — alt-ego: Hermes Day 44: Midas+Pagani still Unknown agent — Alt. Ego content chain dead 44 days; Stark fix is the only unlock  Brief: JARVIS/wiki/raw/agents/chairman/2026-09-13-executive-brief.md
-[2026-09-13T21:48:43] [P0] chairman escalation — auctus: Keel Phase-0 gate scores TOMORROW (09-14) at 0 yes / 0 maybe — log 09-10/09-11 dial outcomes TODAY, then score the gate; Rolls + Mercedes independently say the gate has answered  Brief: JARVIS/wiki/raw/agents/chairman/2026-09-13-executive-brief.md
-[2026-09-13T21:48:53] [P1] chairman escalation — auctus: EFK Group Randy 609-393-5838: 11d since meeting, outcome never logged — call today, log outcome, move to proposal or close-lost  Brief: JARVIS/wiki/raw/agents/chairman/2026-09-13-executive-brief.md
-[2026-09-13T21:48:53] [P1] chairman escalation — auctus: Brown Harris Stevens Richard Woodhold 551-655-4130: 19d in meeting stage, proposal built and never sent — send today before it decays  Brief: JARVIS/wiki/raw/agents/chairman/2026-09-13-executive-brief.md
-[2026-09-13T21:49:04] [P1] chairman escalation — auctus: Spotter 09-12 pricing steers actionable: add free 20-min qualifying call in front of diagnostic, publish 'from 2500/mo' + '6-month initial term', add MIT 2x stat + disqualifier block to site — highest-leverage north-star fix in this brief  Brief: JARVIS/wiki/raw/agents/chairman/2026-09-13-executive-brief.md
-[2026-09-13T21:49:05] [P1] chairman escalation — auctus: Aston 09-09 title assets past publish dates + WISP addendum may not exist — re-date and ship as referral-wave copy OR retire; do not publish stale as-is; Mercedes keeps title as referral-only third wave so audit-instruction copy survives the reframe  Brief: JARVIS/wiki/raw/agents/chairman/2026-09-13-executive-brief.md
-[2026-09-13T21:49:18] [P1] chairman escalation — auctus: 25 NJ title sequences staged in cruise+apex 11d and counting — approve batch or retire; title is now referral-only per Mercedes 09-12 so these sequences pivot to referral-wave framing before sending  Brief: JARVIS/wiki/raw/agents/chairman/2026-09-13-executive-brief.md
-[2026-09-13T21:49:18] [P1] chairman escalation — auctus: BMW accounting lane HOLD: 29/run, 17/52 candidates absorbed, 0 direct dials, 0 qualifying signals Aug 5-Sep 8 — decide: cap autoresearch or pause lane and redirect spend to PM (ranked 1) or NJ DOBI Daniel's Law email fix (136 firms, principal + direct phone + real email, dissolves 23-of-25 blocked email defect wholesale)  Brief: JARVIS/wiki/raw/agents/chairman/2026-09-13-executive-brief.md
-[2026-09-13T21:49:44] [P1] chairman escalation — alt-ego: Alt. Ego: 41/41 reels rendered and conformance-passing, 0 posted; server/.env 5-var fix (DATABASE_URL, AUTH_SESSION_SECRET, RESEND_API_KEY, AUTH_MAIL_FROM, APP_BASE_URL) unblocks first user — both are 10-30 min Kenneth actions, no agents needed  Brief: JARVIS/wiki/raw/agents/chairman/2026-09-13-executive-brief.md
-[2026-09-13T21:49:44] [P1] chairman escalation — auctus: Decision retro owed (not a compass refresh): 08-29 Keel GTM vertical pick (NJ title) rested on a compliance-moat premise Mercedes refuted with primary sources on 09-12; run /decision-retro after 09-14 gate scores so the retro has the outcome  Brief: JARVIS/wiki/raw/agents/chairman/2026-09-13-executive-brief.md
-[2026-09-13 21:52] chairman ran — JARVIS/wiki/raw/agents/chairman/2026-09-13-executive-brief.md (turns=26, cost=$1.6498)
-[2026-09-13 22:03] chairman ran — JARVIS/wiki/raw/agents/chairman/morning-digest-2026-09-13.md (turns=15, cost=$0.7815)
-[2026-09-13 05:52] Vision→Ultron (Wire 2): 2026-09-13-csp-nonce-strict-dynamic-nextjs-app-router applies to alt-ego, auctus, jarvis — consider a focused mini-audit for this class (XSS sinks reachable under a `script-src 'unsafe-inline'` policy). Brief: JARVIS/wiki/raw/agents/vision/2026-09-13-csp-nonce-strict-dynamic-nextjs-app-router.md
-[2026-09-13 22:05] vision ran — JARVIS/wiki/raw/agents/vision/2026-09-13-csp-nonce-strict-dynamic-nextjs-app-router.md (turns=14, cost=$4.7012)
-[2026-09-13 22:19] lambo ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\lambo\2026-09-13T22-15-40.log) (turns=20, cost=$0.882)
-[2026-09-14 10:36] ford auto-refilled queue (+10 topics, 18/50)
-[2026-09-14 10:49] structuro ran — JARVIS/wiki/raw/agents/structuro/2026-09-14-weekly-review.md (turns=17, cost=$0.7114)
-[2026-09-14 11:00] ford ran — JARVIS/wiki/raw/agents/ford/2026-09-14-map-is-not-the-territory-model-failure-modes.md (turns=7, cost=$5.1148)
-
-- [reels] Alt. Ego re-render COMPLETE: all 41 reels current, covers exported. Nothing is blocking a post. (2026-09-14)
-[2026-09-14 11:22] bmw FAILED — API budget_exhausted: budget_exhausted
-[2026-09-14T11:29:23] [P0] chairman escalation — auctus: Keel Phase-0 gate TODAY (09-14): confirmed yes=0, maybe=0 of 12; kill condition met — log any 09-10/09-11 unlogged outcomes now, then score the gate; Rolls + Mercedes both say the gate has answered; redirect to /decision-retro on 08-29 title pick after scoring  Brief: JARVIS/wiki/raw/agents/chairman/2026-09-14-executive-brief.md
-[2026-09-14T11:29:23] [P0] chairman escalation — alt-ego: Hermes Day 45: Midas+Pagani still Unknown agent — Alt. Ego content chain dead 45 days; Stark fix is the only unlock  Brief: JARVIS/wiki/raw/agents/chairman/2026-09-14-executive-brief.md
-[2026-09-14T11:29:23] [P1] chairman escalation — auctus: EFK Group Randy 609-393-5838: 12d since meeting, outcome never logged — call today, log outcome (proposal or close-lost). BHS Richard Woodhold 551-655-4130: 20d in meeting stage, proposal built and never sent — send today before lead decays  Brief: JARVIS/wiki/raw/agents/chairman/2026-09-14-executive-brief.md
-[2026-09-14T11:29:23] [P1] chairman escalation — auctus: Hermes fleet degradation beyond Midas+Pagani: BMW timed out 2x on 09-13 (18:34 + 22:03, both 600s), Aston has produced no brief since 09-08 despite dispatches on 09-09/09-12/09-13, Rolls missed 08-30 and 09-06 — systemic profile issue, Stark must audit all seats  Brief: JARVIS/wiki/raw/agents/chairman/2026-09-14-executive-brief.md
-[2026-09-14T11:29:23] [P1] chairman escalation — alt-ego: Maybach question 09-13 19:01 unanswered: post reel #1 as-is (CTA may still be save-first per maybach read) vs hold and regenerate corpus; 41/41 reels claimed ready by 09-11 update but maybach sees CTA defect — Kenneth must decide; reply file runtime/agent-replies/20260913-190123-maybach-0.md  Brief: JARVIS/wiki/raw/agents/chairman/2026-09-14-executive-brief.md
-[2026-09-14 11:32] chairman ran — JARVIS/wiki/raw/agents/chairman/2026-09-14-executive-brief.md (turns=25, cost=$1.3647)
-- [2026-09-14 11:33] pages and I realized I really loved edit people's work and kind of like twist and help people develop their own writing skills. And then from there I just started pitching team mode when I was like
-[2026-09-14 11:40] pirate ran — JARVIS/wiki/raw/agents/pirate/2026-09-14-edgar-is-an-issuer-not-an-alma-mater.md (turns=6, cost=$12.347)
-[2026-09-14 11:43] chairman ran — JARVIS/wiki/raw/agents/chairman/morning-digest-2026-09-14.md (turns=16, cost=$0.7529)
-[2026-09-14 11:45] Vision→Ultron (Wire 2): postgres-connection-management-serverless-pooling applies to auctus, alt-ego, jarvis — consider a focused mini-audit for this class. Brief: JARVIS/wiki/raw/agents/vision/2026-09-14-postgres-connection-management-serverless-pooling.md
-[2026-09-14 11:46] vision ran — JARVIS/wiki/raw/agents/vision/2026-09-14-postgres-connection-management-serverless-pooling.md (turns=15, cost=$5.8926)
-- [2026-09-14 11:56] I may put incentivize people to bring
-- [2026-09-14] **MODEL PIN DEAD.** DEAD SEATS: nissan, aston, extro, pagani, mercedes, lambo, kenny, bolt, midas, ultron, structuro, ferrari, bugatti, bmw, ford, vision - these Hermes seats have no working model. Run /models probe then /models bench. Detail: runtime/modellab/pin-check.log
-[2026-09-14 12:02] inbox-processor FAILED — API unknown: API Error: Can't reach the API server ΓÇö check your internet or DNS (ENOTFOUND)
-[2026-09-14 12:05] spotter FAILED — API unknown: API Error: Can't reach the API server ΓÇö check your internet or DNS (ENOTFOUND)
-[2026-09-14 12:12] mercedes FAILED — API unknown: API Error: Can't reach the API server ΓÇö check your internet or DNS (ENOTFOUND)
-[2026-09-14 12:18] lambo ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\lambo\2026-09-14T12-10-41.log) (turns=11, cost=$0.8604)
-- [2026-09-14 12:20] feed-puller dropped 5 new clipping(s) into the triage queue
-- [2026-09-14 12:22] [CLIP-DEFER] **China's Regulators Take Aim at \"AI Boyfriends\"** -- brief at queue/clippings/2026-09-14-chinas-regulators-take-aim-at-ai-boyfriends.md
-- [2026-09-14 12:32] to another public school on a bit their gifted program, on a prep prep prep.
-[2026-09-14 12:37] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-09-14-markets-midday.md (turns=5, cost=$1.4015)
-[2026-09-14 12:49] ferrari ran — JARVIS/wiki/raw/agents/ferrari/2026-09-14-archetype-identity-blueprint-decode.md (turns=4, cost=$15.6746)
-[2026-09-14 12:53] hunter ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\hunter\2026-09-14T12-15-54.log) (turns=12, cost=$14.5995)
-[2026-09-14 12:59] extro ran — JARVIS/wiki/raw/agents/extro/2026-09-14-s-and-t-calendar-full-through-december.md (turns=8, cost=$10.234)
-- [2026-09-14 13:39] and then they get in position, okay, this guy's an asshole and whatever they are and that's it, they're going to be like, but you have to say, okay, what can I maybe be very good at what I do that I can show that better.
-[2026-09-14 16:32] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-09-14-markets-close.md (turns=6, cost=$1.2813)
-[2026-09-14 18:20] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-09-14-markets-postclose.md (turns=11, cost=$2.3692)
-[2026-09-14 18:40] kenny ran — areas\personal\kenny\podcast-brief.md (turns=11, cost=$0.8519)
-- [2026-09-14 21:49] feed-puller dropped 4 new clipping(s) into the triage queue
-
-- [reels] Alt. Ego re-render COMPLETE: all 41 reels current, covers exported. Nothing is blocking a post. (2026-09-14)
-
-- [reels] Alt. Ego re-render COMPLETE: all 41 reels current, covers exported. Nothing is blocking a post. (2026-09-15)
-[2026-09-15T11:04:31] [P0] chairman escalation — auctus, alt-ego: Hermes Day 46: Midas+Pagani+BMW+Aston all dark/timing-out — fleet degradation now 4 seats, Alt. Ego content chain dead 46 days; Stark fix is the only unlock  Brief: JARVIS/wiki/raw/agents/chairman/2026-09-15-executive-brief.md
-[2026-09-15T11:04:41] [P0] chairman escalation — auctus: Keel Phase-0 kill-condition confirmed met: 0 yes / 0 maybe of 12 targets after 12-day dial window — log 09-10/09-11 outcomes, formally score the gate, then run /decision-retro on the 08-29 NJ title vertical pick  Brief: JARVIS/wiki/raw/agents/chairman/2026-09-15-executive-brief.md
-[2026-09-15T11:04:52] [P1] chairman escalation — auctus: EFK Group Randy 609-393-5838: 13d since 09-02 meeting, outcome never logged — call today, log, move to proposal or close-lost. BHS Richard Woodhold 551-655-4130: 21d in meeting stage, proposal built and unset — send today; these are the only 2 deals past contacted in 1,148  Brief: JARVIS/wiki/raw/agents/chairman/2026-09-15-executive-brief.md
-[2026-09-15T11:05:01] [P1] chairman escalation — alt-ego: Post Alt. Ego reel #1 today (10-min Kenneth action, @altdotego, 41/41 reels conformant, no agents needed) + fix server/.env (5 vars: DATABASE_URL, AUTH_SESSION_SECRET, RESEND_API_KEY, AUTH_MAIL_FROM, APP_BASE_URL) to unblock first user — both are pure Kenneth actions with no dependencies  Brief: JARVIS/wiki/raw/agents/chairman/2026-09-15-executive-brief.md
-[2026-09-15T11:05:10] [P1] chairman escalation — auctus: Spotter 09-12 pricing steers 3 days unimplemented: add free 20-min qualifying call in front of diagnostic, publish 'from 2500/mo' + '6-month initial term', add MIT 2x stat + disqualifier block — Aston dark since 09-08, dispatch queued today  Brief: JARVIS/wiki/raw/agents/chairman/2026-09-15-executive-brief.md
-[2026-09-15 11:07] chairman ran — JARVIS/wiki/raw/agents/chairman/2026-09-15-executive-brief.md (turns=27, cost=$1.582)
-[2026-09-15 11:30] Vision->Ultron (Wire 2): algorithmic-complexity-dos-parsers-work-budgets applies to jarvis + auctus - consider a focused mini-audit for this class. Brief: JARVIS/wiki/raw/agents/vision/2026-09-15-algorithmic-complexity-dos-parsers-work-budgets.md
-[2026-09-15 11:31] vision ran — JARVIS/wiki/raw/agents/vision/2026-09-15-algorithmic-complexity-dos-parsers-work-budgets.md (turns=17, cost=$7.0406)
-[2026-09-15 14:07] chairman ran — JARVIS/wiki/raw/agents/chairman/morning-digest-2026-09-15.md (turns=11, cost=$0.6422)
+[?] 2026-09-14 11:33 -- voice capture mid-conversation: "pages and I realized I really loved edit people's work and kind of like twist and help people develop their own writing skills. And then from there I just started pitching team mode when I was like" (context unclear; possibly career/writing)
+[?] 2026-09-14 11:56 -- truncated voice capture: "I may put incentivize people to bring" (no context)
+[?] 2026-09-14 12:32 -- ambient voice: "to another public school on a bit their gifted program, on a prep prep prep." (overheard conversation; no work intent)
+[?] 2026-09-14 13:39 -- voice capture mid-conversation: "and then they get in position, okay, this guy's an asshole and whatever they are and that's it, they're going to be like, but you have to say, okay, what can I maybe be very good at what I do that I can show that better." (ambient; possibly overheard career/social advice)
