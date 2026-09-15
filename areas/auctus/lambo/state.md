@@ -918,3 +918,6 @@ Also overdue outside top 10: Thalle Industries (13d), Clarion Capital Partners (
 4. **Stanton Company REALTORS** (log 2026-09-13) — fragment: "ROOT CAUSE FIXED: reconcileStagesFromLog treated lost (stage index 6) as forward progress past won (5)." Board now permanently reflects Stanton as Closed-Won at $3,000 ACV. Root cause addressed in stageReconcile.mjs. No prospect action required.
 
 No new objections, budget cycles named, or explicit "not now" in the contacted pool since the 09-13 sweep. Inbox: README only.
+- 2026-09-15 11:08 | [Context from JARVIS/wiki/raw/agents/rolls/2026-09-13-auctus-rollup.md]
+---
+agen | slug: context-from-jarviswikirawagentsrolls2026-09-13
