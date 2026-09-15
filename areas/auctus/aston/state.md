@@ -119,3 +119,4 @@ agen | slug: context-from-jarviswikirawagentsrolls2026-08-27
 - 2026-09-12 11:04 | [Context from JARVIS/wiki/raw/agents/spotter/2026-09-12-auctus-pricing-band-benc | slug: context-from-jarviswikirawagentsspotter2026-09-1
 
 2026-09-15 | Pricing copy sprint -- qualifying call gate + managed/build pricing copy + MIT stat block + LinkedIn post + disqualifier block | Website + LinkedIn | angle picked: Angle 2 (buyer-skepticism reframe) leads LinkedIn | slug: 2026-09-15-auctus-pricing-copy-sprint
+- 2026-09-15 11:21 | [Context from JARVIS/wiki/raw/agents/spotter/2026-09-12-auctus-pricing-band-benc | slug: context-from-jarviswikirawagentsspotter2026-09-1
