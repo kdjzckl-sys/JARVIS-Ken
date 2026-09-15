@@ -21,6 +21,54 @@ drafts_this_pass: 3  # christine-cappabianca (LinkedIn, 282ch, 2027-01-06) | ele
 
 # Network
 
+## READ FIRST (49) - Wrote the draft `juan-sebastian-agudelo.md` already staged itself for today. 2026-09-15.
+
+**Applied `bin/loops/lessons/network-outreach.md` first**, including `les-00015` (a
+self-imposed no-draft condition does not outrank Kenneth's 2026-07-28 standing
+directive unless re-closed each pass — re-asserting that as closed here, again)
+and `les-00013` (read this lane's own tail before spending research budget).
+Gate before touching anything: `people=319/20 PASS (contacts=221, alumni=98),
+draftsToday=0/2 FAIL`.
+
+Read `goals/network-outreach.md`: all 9 checklist items already checked, no
+unchecked objective. Rather than re-sourcing (the pipeline floor clears 16x
+over), swept `areas/network/contacts/*.md` for `entry: sourced` files with no
+`## Draft` heading and an **empty `blocked_by`** — the genuinely gate-clean,
+undrafted set. Found exactly 4 (`andrew-mancini.md`, `mark-kuehn.md`,
+`matthew-sosland.md`, `juan-sebastian-agudelo.md`); the other 63 undrafted
+`sourced` files all carry a `blocked_by` (one-door, throughput ceiling, or a
+dated retrieved-channel review). Of the 4, only `juan-sebastian-agudelo.md`
+had **already staged itself for a draft written in the 2026-09-15 pass** (its
+own "Why no draft this pass" section), off the same SHU Alumni Board roster as
+`vina-reddy.md`/`alison-kruse.md` — Reddy → Kruse → Agudelo sequencing, send
+staged 2026-09-21.
+
+**Wrote the draft.** Channel resolved to LinkedIn name-search (no personal
+LinkedIn URL was ever retrieved for him; the only verified channel field is
+the routed `alumniboard@shu.edu` inbox, which per Reddy/Kruse's own
+touchpoints reaches SHU, not the individual — same resolves-by-name-search
+pattern already used on `dean-curnutt.md`). 256 characters (`len()`-derived),
+leads with his PGIM Private Alternatives background per the file's own
+pre-written angle, not Core Spaces. **One open prerequisite recorded and left
+open, not resolved:** unlike `vina-reddy.md` (pirate-collision decided
+2026-08-04 in extro's favour), Agudelo's pirate overlap has never been
+adjudicated — the draft carries `Prerequisites to send: Kenneth confirms
+extro leads before pirate on this contact` rather than assuming a resolution.
+
+**Did not force a second draft to hit the 2/2 floor.** Gate re-run after this
+write: `draftsToday=1/2` — still FAIL, flagging honestly rather than padding
+a second, lower-quality entry, per the discipline this ledger has repaired
+repeatedly (les-00003, les-00007) and per `les-00015`'s point that a real
+gate-clean candidate should be drafted rather than deferred by a
+self-imposed condition — one candidate existed and was drafted; a second did
+not exist without either re-opening a blocked file or duplicating a covered
+category. No checklist box in `goals/network-outreach.md` newly completed —
+all 9 were already checked; this advances the file's `review: daily`
+maintenance. Nothing sent, queued, scheduled, or automated on any channel; no
+LinkedIn action of any kind. `compass.md`, `memory.md`, `decisions/`
+untouched. Files written: `areas/network/contacts/juan-sebastian-agudelo.md`,
+`areas/network/extro/state.md`, this file.
+
 ## READ FIRST (48) - The `s-and-t` calendar is FULL through 2026-12-16, and that is now the binding constraint on the recruiting lane. 2026-09-14.
 
 **What this pass did:** sourced **6 net-new** contacts and wrote **3 drafts**, all three
