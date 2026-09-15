@@ -15,7 +15,7 @@ Four sources stacked: the reader chapter (the thing you'll be tested on), three 
 
 # PART I — The Reader, Chapter IV
 
-## 0. Why the chapter says utilitarianism matters
+## Why the chapter says utilitarianism matters
 
 - The "big three" of a standard ethics course: **(1) Aristotelian virtue ethics, (2) Kantian deontology, (3) utilitarianism.**
 - The reader's claim: utilitarianism is the reasoning that **underwrites Western democratic-capitalist societies**. Its founders weren't cloistered academics — they were jurists, MPs, and social reformers who wrote law.
@@ -23,7 +23,7 @@ Four sources stacked: the reader chapter (the thing you'll be tested on), three 
 - The whole theory in one line: **an ethical situation is one in which pleasure has been maximized and pain minimized across the aggregate of all of society's members.**
 - The chapter's own warning: utilitarianism is the *easiest* theory to state and the one that has drawn the most sustained criticism since inception.
 
-## 1. Intellectual lineage (know the names)
+## Intellectual lineage (know the names)
 
 | Figure | Contribution |
 |---|---|
@@ -39,7 +39,7 @@ Four sources stacked: the reader chapter (the thing you'll be tested on), three 
 
 > Careful on the exam: the reader (and the Then & Now video) call Bentham Mill's "teacher." Strictly, Bentham was his **godfather and intellectual patron**; James Mill ran the actual education.
 
-## 2. Section 1 — The structure of the argument: a NORMATIVE theory built on a DESCRIPTIVE one
+## Section 1 — The structure of the argument: a NORMATIVE theory built on a DESCRIPTIVE one
 
 This is the single most important structural point in the chapter, and the kind of thing that shows up as a short-answer question.
 
@@ -74,7 +74,7 @@ The calculus is the *operative side* of the GHP — the algorithm that turns the
 
 > **The reader's own footnote — memorize this, it's a gift for an essay:** *"this last case is the allegorical example of the CIA's rendition and torture programs post-9/11."* The chapter is signaling that Omelas is not a fairy tale; it's a template for "we tortured a few to keep millions safe."
 
-## 3. Section 2 — Add-on #1: the qualitative division of pleasures
+## Section 2 — Add-on #1: the qualitative division of pleasures
 
 The setup: up to this point pleasure was treated **monolithically** — one undifferentiated stuff. That was a simplification for presentation. Once you admit **qualitative and categorical differences between pleasures**, the calculus gets far more sophisticated.
 
@@ -110,7 +110,7 @@ Mill's claim: the higher are **more lasting, impactful, and profound**; the lowe
 
 **Why this matters for the calculus:** if most people prefer lower pleasures and can't judge higher ones, then **most people are not in a position to perform an accurate hedonistic calculus.** An accurate aggregation has to weight by *quality*, not just quantity. This is Mill deliberately breaking Bentham's purely quantitative system — and it's the move that opens him to the **elitism** charge.
 
-## 4. Section 3 — Hedonistic calculus and the trolley problem ("train ethics")
+## Section 3 — Hedonistic calculus and the trolley problem ("train ethics")
 
 - The trolley problem is an **intuition pump** — a thought experiment, in the same family as the **Ring of Gyges** from the reader's introduction. Its function: vary one case systematically to test what a theory and your intuitions actually commit you to.
 - **Base case:** runaway trolley, failed brakes, a fork ahead. You're at the lever. **5 people** on one track, **2** on the other, all tied down. GHP: **switch — save the 5, kill the 2.** Clean, and the theory delivers it without strain.
@@ -120,7 +120,7 @@ Mill's claim: the higher are **more lasting, impactful, and profound**; the lowe
   - **Bentham's variables against each other:** short intense pleasure vs. long dull pleasure.
 - The trolley returns when you get to Kant — it's the shared benchmark for comparing utilitarianism, virtue ethics, and deontology.
 
-## 5. Section 4 — Add-on #2: Act and Rule Utilitarianism
+## Section 4 — Add-on #2: Act and Rule Utilitarianism
 
 > 🚨 **The most important flag in these notes. The reader's definitions are non-standard, and its definition of "act utilitarianism" is essentially backwards.** Learn both versions.
 
@@ -136,7 +136,7 @@ Mill's claim: the higher are **more lasting, impactful, and profound**; the lowe
 
 > **Push back on that in an essay and you'll score.** Rule utilitarianism explains why *institutionalizing* Omelas is bad (living under a regime that might pick your child destroys general utility). It does *not* explain why the *particular* child's torture is wrong — only why the *policy* is inefficient. Le Guin's and Bernard Williams' objection is precisely that some things are wrong regardless of the aggregate; a rule justified by aggregate utility hasn't answered that, it has relocated it. Also note the standing objection that rule utilitarianism **collapses into act utilitarianism**: if a rule ever fails to maximize utility in a case, a consistent utilitarian must break it — at which point the "rule" was never doing any work.
 
-## 6. Section 5 — Add-on #3: Liberty and women's rights
+## Section 5 — Add-on #3: Liberty and women's rights
 
 The problem being solved: on its face the GHP would **license government interference in anything**, as long as aggregate happiness went up. That's exactly why utilitarianism is bound up with the justification of liberal government and the welfare state — and exactly why it looks dangerous to individual rights.
 
@@ -148,7 +148,7 @@ Mill's answer, three moves:
 
 **(3) The equality of women.** Mill: women today are **the slaves of men**, with subjugation legally instantiated and institutionalized through marriage and divorce contracts, social norms, and the household/domestic-labor structure. This condition **hinders human improvement as a whole**; the liberation of women *is* the uplifting of mankind. He demanded **absolute equality across the board** — education, marriage and partnership, social norms — as the removal of the last remnant of ancient slavery.
 
-## 7. Section 6 — The core, assembled
+## Section 6 — The core, assembled
 
 The full stack, in order:
 1. **Descriptive psychology** — individuals are driven by happiness: maximize pleasure, reduce pain.
@@ -165,7 +165,7 @@ The full stack, in order:
 - **reduces people to objects of measurement**, and
 - **thinks of ethics as a game of calculation and cost-benefit analysis.**
 
-## 8. Section 7 — The standing objections
+## Section 7 — The standing objections
 
 The reader's framing matters: *"these issues are not knock-out problems and contemporary utilitarians spill a lot of ink offering solutions."* Treat them as pressure tests, not refutations.
 

@@ -2,8 +2,8 @@
 title: AI governance legitimacy
 type: concept
 created: 2026-07-28
-last_updated: 2026-07-28
-sources: [2026-07-28-regulating-for-ai-legitimacy]
+last_updated: 2026-09-15
+sources: [2026-07-28-regulating-for-ai-legitimacy, 2026-09-15-utilitarianism-chapter-and-ai-ethics-cases]
 tags: [ai-governance, legitimacy, regulation, policy]
 status: stub
 ---

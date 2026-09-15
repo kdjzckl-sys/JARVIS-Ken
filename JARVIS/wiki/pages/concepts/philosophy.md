@@ -2,8 +2,8 @@
 title: Philosophy
 type: concept
 created: 2026-05-18
-last_updated: 2026-05-18
-sources: []
+last_updated: 2026-09-15
+sources: [2026-09-15-utilitarianism-chapter-and-ai-ethics-cases]
 tags: [philosophy, reading]
 status: stub
 ---

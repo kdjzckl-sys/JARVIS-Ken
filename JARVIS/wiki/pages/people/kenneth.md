@@ -2,8 +2,8 @@
 title: Kenneth
 type: person
 created: 2026-05-18
-last_updated: 2026-06-16
-sources: [2026-05-29-structuro-athlete-who-trains, 2026-06-16-chatgpt-memory-export]
+last_updated: 2026-09-15
+sources: [2026-05-29-structuro-athlete-who-trains, 2026-06-16-chatgpt-memory-export, 2026-09-15-utilitarianism-chapter-and-ai-ethics-cases]
 tags: [kenneth, user]
 status: draft
 ---

@@ -2,8 +2,8 @@
 title: Philosophy Domain
 type: entity
 created: 2026-05-20
-last_updated: 2026-08-11
-sources: [2026-05-20-ford-girard-mimetic-theory, 2026-08-11-artificial-leviathan-exploring-social-evolution-of-llm-agent]
+last_updated: 2026-09-15
+sources: [2026-05-20-ford-girard-mimetic-theory, 2026-08-11-artificial-leviathan-exploring-social-evolution-of-llm-agent, 2026-09-15-utilitarianism-chapter-and-ai-ethics-cases]
 tags: [philosophy, knowledge-domain, long-term-reading]
 status: stub
 ---
@@ -17,6 +17,8 @@ Role in Kenneth's thesis: a knowledge domain rail that feeds [[alt-ego]]'s perso
 ## Frameworks and concepts indexed under this entity
 
 - [[philosophy]] — the concept page (history, branches, primary threads)
+- [[utilitarianism]] — Bentham and Mill; the GHP, hedonistic calculus, higher/lower pleasures, act vs. rule, the Harm Principle. **First primary ethical system indexed under this entity** — the "big three" rail (virtue ethics / deontology / utilitarianism) starts here
+- [[objective-specification-problem]] — Stuart Russell on fixed objective functions; the bridge from 19th-century ethics to AI alignment. Control comes from the machine's *uncertainty* about the objective
 - [[mimetic-theory]] — Girard's triangular desire; nests with [[ego-development-theory]] (the philosophy↔psychology seam Kenneth wants to build)
 - [[hobbes-social-contract-theory]] — Hobbes's SCT applied empirically via arXiv:2406.14373 (Artificial Leviathan, paper #70): agents escape a brutish state of nature by surrendering rights to an absolute sovereign in exchange for order and security; first political philosophy source applied computationally in this wiki; stub needed
 
@@ -24,6 +26,7 @@ Role in Kenneth's thesis: a knowledge domain rail that feeds [[alt-ego]]'s perso
 
 - [[2026-05-20-ford-girard-mimetic-theory]] — Ford brief on Girard's mimetic theory and its crosswalk to ego development (2026-05-26)
 - [[2026-08-11-artificial-leviathan-exploring-social-evolution-of-llm-agent]] — Artificial Leviathan (arXiv:2406.14373v3, paper #70); Hobbes's SCT applied empirically to LLM agent societies — agents spontaneously traverse the Hobbesian arc; first political philosophy source applied computationally in this wiki (2026-08-11)
+- [[2026-09-15-utilitarianism-chapter-and-ai-ethics-cases]] — Business Ethics Ch. IV (Bentham & Mill) + 3 lecture videos + 4 AI-ethics case studies. **First source in the vault where the movement runs philosophy → AI rather than AI → philosophy**: a 19th-century ethical system used as the analytic frame for contemporary AI governance. Founds [[utilitarianism]] and [[objective-specification-problem]]; spawns [[mill-utilitarianism]] and [[unesco]]. Carries three verified defects in the course text and one genuine unresolved contradiction about whether Mill protects individual rights (2026-09-15)
 
 ## Related
 
