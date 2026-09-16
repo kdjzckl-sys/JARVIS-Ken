@@ -2,7 +2,7 @@
 source_id: 2026-09-15-mcpagentbench-a-real-world-task-benchmark-for-evaluating-llm
 clipping_path: C:\Users\lionelke\Downloads\JARVIS\JARVIS\wiki\raw\web\2026-09-15-mcpagentbench-a-real-world-task-benchmark-for-evaluating-llm.md
 queued: 2026-09-15 20:39:30
-status: pending
+status: ingested
 ---
 
 # Brief: MCPAgentBench
