@@ -233,13 +233,15 @@
     <p class="eyebrow">Stay up to date</p>
     <h2 style="font-size:clamp(26px,3.6vw,40px);margin-top:12px">Add impact to your inbox.</h2>
     <p style="color:var(--ink-2);margin-top:16px">News about programs, events and the campaign.</p>
-    <div style="display:flex;justify-content:center">
-  <form class="signup" action="https://celebratemayaproject.org/#newsletter" method="post">
-    <label for="nl-home" class="visually-hidden" style="position:absolute;left:-9999px">Email address</label>
-    <input id="nl-home" type="email" name="email" placeholder="you@example.com" required autocomplete="email">
-    <button class="btn btn-primary" type="submit">Subscribe</button>
-  </form>
-  <p class="note">We hate spam, and we respect your privacy.</p></div>
+    
+  <div class="signup-wrap">
+    <form class="signup" action="https://celebratemayaproject.org/#newsletter" method="post">
+      <label for="nl-home" class="sr-only">Email address</label>
+      <input id="nl-home" type="email" name="email" placeholder="you@example.com" required autocomplete="email">
+      <button class="btn btn-primary" type="submit">Subscribe</button>
+    </form>
+    <p class="note">We hate spam, and we respect your privacy.</p>
+  </div>
   </div>
 </section>
 

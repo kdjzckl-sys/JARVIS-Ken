@@ -226,10 +226,15 @@ def give_card(min_amt=0, tiers=(50, 100, 250, 500), featured=250, suffix="",
 
 
 def signup(context="site"):
+    """The form and its note are one block. They were previously dropped into a
+    flex row by the caller, which put 'We hate spam' beside the input instead of
+    under it."""
     return f"""
-  <form class="signup" action="https://celebratemayaproject.org/#newsletter" method="post">
-    <label for="nl-{context}" class="visually-hidden" style="position:absolute;left:-9999px">Email address</label>
-    <input id="nl-{context}" type="email" name="email" placeholder="you@example.com" required autocomplete="email">
-    <button class="btn btn-primary" type="submit">Subscribe</button>
-  </form>
-  <p class="note">We hate spam, and we respect your privacy.</p>"""
+  <div class="signup-wrap">
+    <form class="signup" action="https://celebratemayaproject.org/#newsletter" method="post">
+      <label for="nl-{context}" class="sr-only">Email address</label>
+      <input id="nl-{context}" type="email" name="email" placeholder="you@example.com" required autocomplete="email">
+      <button class="btn btn-primary" type="submit">Subscribe</button>
+    </form>
+    <p class="note">We hate spam, and we respect your privacy.</p>
+  </div>"""

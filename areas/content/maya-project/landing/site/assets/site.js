@@ -136,9 +136,12 @@
       var sel = btns.filter(function (b) { return b.getAttribute("aria-pressed") === "true"; })[0];
       var isOther = sel && sel.getAttribute("data-amt") === "other";
       if (custom) custom.classList.toggle("on", !!isOther);
+      // MIN is 0 on general giving, where there is no minimum -- but "Give $0"
+      // is still not a button anyone should be able to produce, so the floor is 1.
+      var floor = MIN || 1;
       var amount = isOther
-        ? Math.max(MIN, parseInt(input.value, 10) || MIN)
-        : parseInt(sel ? sel.getAttribute("data-amt") : MIN, 10);
+        ? Math.max(floor, parseInt(input.value, 10) || floor)
+        : parseInt(sel ? sel.getAttribute("data-amt") : floor, 10);
       give.textContent = "Give $" + amount.toLocaleString() + (MIN && amount >= MIN ? SUFFIX : "");
       give.href = linkFor(amount);
     };
@@ -152,7 +155,7 @@
     if (input) {
       input.addEventListener("input", render);
       input.addEventListener("blur", function () {
-        if ((parseInt(input.value, 10) || 0) < MIN) { input.value = MIN; render(); }
+        if ((parseInt(input.value, 10) || 0) < (MIN || 1)) { input.value = MIN || 1; render(); }
       });
     }
     render();

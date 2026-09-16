@@ -378,7 +378,7 @@ EVENTS = f"""
   <div class="wrap narrow center">
     <p class="eyebrow">Stay up to date</p>
     <h2 style="font-size:clamp(26px,3.6vw,38px);margin-top:12px">Hear about the next one first.</h2>
-    <div style="display:flex;justify-content:center">{signup('events')}</div>
+    {signup('events')}
   </div>
 </section>
 """
@@ -440,7 +440,8 @@ NEWS = f"""
 </section>
 <section class="band-sm">
   <div class="wrap">
-    <div class="cards" style="margin-top:0">
+    <h2 style="font-size:clamp(24px,3.2vw,32px)">Latest</h2>
+    <div class="cards">
       {''.join(news_card(*p) for p in POSTS)}
     </div>
   </div>
@@ -449,7 +450,7 @@ NEWS = f"""
   <div class="wrap narrow center">
     <p class="eyebrow">Stay up to date</p>
     <h2 style="font-size:clamp(26px,3.6vw,38px);margin-top:12px">Add impact to your inbox.</h2>
-    <div style="display:flex;justify-content:center">{signup('news')}</div>
+    {signup('news')}
   </div>
 </section>
 """
@@ -534,6 +535,7 @@ CONTACT = f"""
 
 <section class="band-sm">
   <div class="wrap">
+    <h2 style="font-size:clamp(24px,3.2vw,32px)">How to reach us</h2>
     <div class="contact-grid">
       <div class="rv">
         <h3>Email</h3>
@@ -592,7 +594,7 @@ CONTACT = f"""
   <div class="wrap narrow center">
     <p class="eyebrow">Stay up to date</p>
     <h2 style="font-size:clamp(26px,3.6vw,38px);margin-top:12px">Add impact to your inbox.</h2>
-    <div style="display:flex;justify-content:center">{signup('contact')}</div>
+    {signup('contact')}
   </div>
 </section>
 """

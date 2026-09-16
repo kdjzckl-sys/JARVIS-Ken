@@ -54,7 +54,8 @@
 </section>
 <section class="band-sm">
   <div class="wrap">
-    <div class="cards" style="margin-top:0">
+    <h2 style="font-size:clamp(24px,3.2vw,32px)">Latest</h2>
+    <div class="cards">
       <article class="card rv"><div class="card-body">
       <p class="tag">Mar 2026</p><h3>We're Celebrating Maya Angelou's 98th Birthday!</h3><p>The 2026 &ldquo;Still We Rise&rdquo; Spirit of Maya Awards Luncheon, and a commissioned children's play adapted from <em>Life Doesn't Frighten Me</em>.</p>
       <p class="more"><a class="btn btn-ghost" href="https://celebratemayaproject.org/news-page/">Read on our news page</a></p>
@@ -105,13 +106,15 @@
   <div class="wrap narrow center">
     <p class="eyebrow">Stay up to date</p>
     <h2 style="font-size:clamp(26px,3.6vw,38px);margin-top:12px">Add impact to your inbox.</h2>
-    <div style="display:flex;justify-content:center">
-  <form class="signup" action="https://celebratemayaproject.org/#newsletter" method="post">
-    <label for="nl-news" class="visually-hidden" style="position:absolute;left:-9999px">Email address</label>
-    <input id="nl-news" type="email" name="email" placeholder="you@example.com" required autocomplete="email">
-    <button class="btn btn-primary" type="submit">Subscribe</button>
-  </form>
-  <p class="note">We hate spam, and we respect your privacy.</p></div>
+    
+  <div class="signup-wrap">
+    <form class="signup" action="https://celebratemayaproject.org/#newsletter" method="post">
+      <label for="nl-news" class="sr-only">Email address</label>
+      <input id="nl-news" type="email" name="email" placeholder="you@example.com" required autocomplete="email">
+      <button class="btn btn-primary" type="submit">Subscribe</button>
+    </form>
+    <p class="note">We hate spam, and we respect your privacy.</p>
+  </div>
   </div>
 </section>
 

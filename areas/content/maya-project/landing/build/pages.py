@@ -252,7 +252,7 @@ HOME = f"""
     <p class="eyebrow">Stay up to date</p>
     <h2 style="font-size:clamp(26px,3.6vw,40px);margin-top:12px">Add impact to your inbox.</h2>
     <p style="color:var(--ink-2);margin-top:16px">News about programs, events and the campaign.</p>
-    <div style="display:flex;justify-content:center">{signup('home')}</div>
+    {signup('home')}
   </div>
 </section>
 """
