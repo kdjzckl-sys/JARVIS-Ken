@@ -4,6 +4,18 @@ Chronological, append-only. Ingests, syntheses-filed-back-from-query, and lint p
 
 Entry format — keep the `## [YYYY-MM-DD] <action> | <subject>` prefix consistent so the log stays grep-able: `grep "^## \[" log.md | tail -10`.
 
+## [2026-09-15] ingest | Before You Poll with LLMs: A Deliberative Diagnostic Framework (arXiv:2609.15849)
+
+- New source page: `pages/sources/2026-09-15-before-you-poll-with-llms-a-deliberative-diagnostic-framewor.md` — Deliberative Polling Diagnostic Framework; five frontier models tested on dynamic belief-update fidelity after balanced informational interventions; GPT-5.1 reversal (more hostile post-treatment), Gemini/Claude Sonnet 4.5/Llama overshoot (5–7× human magnitude), DeepSeek rigidity; mechanism = signature self-sycophancy; 20th [[eval-safety-gap]] instance; D60 in [[agentic-evaluation]]; Auctus delivery surface #59; paper #133 in JARVIS cluster
+- Created: `pages/concepts/deliberative-polling-diagnostic.md` — founding concept; framework and five-model empirical test; links to [[eval-safety-gap]], [[knows-does-split]], [[signature-self-sycophancy]], [[auctus-systems-and-ops]]
+- Created: `pages/concepts/signature-self-sycophancy.md` — named failure mode; conformity to model's internal persona stereotype rather than reasoning from new information; links to [[deliberative-polling-diagnostic]], [[knows-does-split]], [[auctus-systems-and-ops]]
+- Updated: `pages/concepts/knows-does-split.md` — second source added; new "Dynamic failure axis" section distinguishing static-sampling-collapse (D52) from dynamic-update failure (D60); links to [[deliberative-polling-diagnostic]], [[signature-self-sycophancy]]; last_updated 2026-09-15
+- Updated: `pages/concepts/eval-safety-gap.md` — source added (20th instance); last_updated 2026-09-15
+- Updated: `pages/concepts/agentic-evaluation.md` — D60 section added (dynamic belief-update fidelity); source added to frontmatter; last_updated 2026-09-15
+- Updated: `pages/entities/auctus-systems-and-ops.md` — source added to frontmatter; comment block prepended (Auctus delivery surface #59); last_updated 2026-09-15
+- Updated: `index.md` — new source entry (paper #133, newest-first); new concept entries [[deliberative-polling-diagnostic]] and [[signature-self-sycophancy]]; [[knows-does-split]] updated to 2 sources
+- §4a check: source page → [[auctus-systems-and-ops]] ✓ (entity) + [[deliberative-polling-diagnostic]] → [[auctus-systems-and-ops]] ✓ (entity in one hop) + [[signature-self-sycophancy]] → [[auctus-systems-and-ops]] ✓ (entity in one hop via [[deliberative-polling-diagnostic]]) + [[knows-does-split]] → [[auctus-systems-and-ops]] ✓ (entity); reverse links on [[auctus-systems-and-ops]] ✓ and [[agentic-evaluation]] ✓; no orphans
+
 ## [2026-09-13] skip | Agencies seek comment on proposed third-party risk management guidance
 
 - Auto-clipped Federal Reserve press release (bcreg20260911a.htm) captured only the title — no body content.
