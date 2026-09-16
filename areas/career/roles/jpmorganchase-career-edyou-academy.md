@@ -291,3 +291,13 @@ worth less than the ten minutes it cost.**
   > and the instruction is "register today", not "plan around 09-18".**
   **Eligibility is the part that is solid and it got stronger:** *"designed for college sophomores"*,
   retrieved first-party twice now. He is a sophomore. That is the gate, and it is stated.
+- 2026-09-15 — **Re-verified first-party. The programme page is unchanged and STILL STATES NO
+  DEADLINE. `date_confidence` stays `estimated`. 3 days against an estimate.**
+  `jpmorganchase.com/.../career-edyou` HTTP 200, 122,259 bytes, full prose extracted. The population
+  is restated verbatim — *"a selective, virtual educational program designed for **college
+  sophomores** in the United States"* — and that remains the entire gate. **No date appears anywhere
+  on the page.** The Yello registration URL was re-probed: **still a 529-byte SPA shell**, byte-for
+  byte the same as on 09-14. Rendering it is forbidden.
+  **The operational instruction is unchanged and it is the opposite of a demotion: register today.**
+  An unconfirmable near date on a free virtual programme with a short registration form is an
+  argument for filing now. Downside of being early: zero.

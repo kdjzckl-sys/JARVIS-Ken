@@ -353,3 +353,11 @@ application tells them.**
   *"Applications close 09/17 for Philly & Southeast, NY & Midwest, and Boston & Northeast, and 10/1
   for SF & West Coast."* **He is NY & Midwest: 2026-09-17.** The rolling clause means the effective
   deadline is earlier than the stated one. **This is now slot 1 and the nearest wall on the board.**
+- 2026-09-15 — **Re-verified first-party. UNCHANGED. 2 DAYS.** `join.dormroomfund.com` HTTP 200,
+  35,414 bytes. Verbatim, twice on the page: *"The deadline to apply is 11:59PM ET on 9/17 for
+  applicants to NY & Midwest, Philly & Southeast, and Boston & Northeast teams"* and *"Apply ASAP,
+  as applications will be reviewed on a **rolling basis**!"* The Airtable apply URL was re-checked
+  separately (les-00001 — a wrong link fails silent where a wrong date fails loud): **HTTP 200, no
+  redirect, `url_effective` identical to `apply_url`.**
+  **Highest-scoring item on the board, class-agnostic, reviewed rolling so early genuinely helps,
+  and it is at two days. If exactly one thing gets submitted this week it is this one.**

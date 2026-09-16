@@ -159,3 +159,14 @@ conversation.
   on behalf of the team and upload a resume for each member."* **17 days. He is a second-year, so he
   is eligible. The binding constraint is not the form - it is finding two to three Seton Hall first-
   or second-years who will actually build a pitch.**
+- 2026-09-15 — **Re-verified first-party. UNCHANGED. 16 days.** Point72's own Greenhouse board API,
+  HTTP 200, posting `updated_at: 2026-09-15T17:33:58-04:00`. Verbatim: *"The deadline for
+  registration is **October 1, 2026**."* Eligibility re-confirmed: *"All team members must be in
+  their first or second year of university (no third-year or higher students are eligible)."*
+  **The team is still the lead time, not the form** — 2–4 Seton Hall first- or second-years plus a
+  captain, and the captain's slot needs a transcript and an SAT/ACT score, neither of which exists
+  in this repo.
+  **New today: Point72 opened a second, separate class-of-2029 item on the same board** —
+  `roles/point72-academy-coffee-chats-2029.md`. That one is a solo six-minute registration and needs
+  no teammates. **If the case-competition team does not come together, the coffee chat is the
+  Point72 touch that still lands.**

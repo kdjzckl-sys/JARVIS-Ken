@@ -373,3 +373,11 @@ returned.** Do not paper over it — they will find out in fifteen seconds.
   > stated field - **but plan for 09-22.** This is the Anthropic lesson in a second costume: where a
   > posting states its own deadline twice and the two disagree, the earlier one is the one that can
   > cost him the cycle.
+- 2026-09-15 — **Re-verified first-party. UNCHANGED, and the two-countdown disagreement persists
+  exactly as recorded. 8 days; plan for 7.** Workday `/wday/cxs/` HTTP 200, 12,723 bytes:
+  `startDate 2026-08-28`, **`endDate 2026-09-23`**, `canApply true`, and the same record's widget
+  reads **`timeLeftToApply: "7 days left to apply"`** → **2026-09-22**. Same one-day gap as 09-14
+  (which read 8 days → 09-22), so the two fields are internally consistent with each other across
+  passes; they simply disagree about the last day. **`closes:` stays at the stated field; the queue
+  tells him to plan for 09-22.** Eligibility re-confirmed verbatim: *"Preferred candidate will be a
+  rising Junior or rising Senior (**Class of 2028 or 2029**)"* — a preference, not a gate.

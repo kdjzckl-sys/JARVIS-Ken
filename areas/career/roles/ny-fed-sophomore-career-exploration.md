@@ -431,3 +431,13 @@ not a hidden condition.
   > "correct" it upward off the Workday field and hand him a day that may not exist.
   Both descriptions confirm the population verbatim: *"gives undergraduate **sophomores** the
   opportunity to gain valuable work experience at a unique institution."*
+- 2026-09-15 — **Re-verified first-party on BOTH desks. UNCHANGED. 13 days.** Workday `/wday/cxs/`,
+  both HTTP 200 (PSA 16,461 bytes; Corporate Group 19,555 bytes), `canApply true` on both. Both
+  descriptions state, verbatim: *"The application deadline is **September 28th, 2026 (11:59 PM
+  EST)**."* The structured-vs-prose disagreement recorded on 09-14 is unchanged and unresolved: the
+  **Corporate Group** requisition carries `endDate 2026-09-29` while its own prose says the 28th,
+  and the **PSA** requisition carries **no structured end date at all** (`endDate: null`,
+  `timeLeftToApply: null`). **The board carries 2026-09-28 — the prose, and the earlier.** Recorded
+  again so no future pass "corrects" it upward off the Workday field and hands him a day that may
+  not exist. Graduation window re-confirmed on both: *"Expected graduation between Winter 2028 &
+  Spring 2029."*

@@ -380,3 +380,14 @@ itself flags as imprecise, and `nayeem-azan.md` mentions it about a **different 
   maximum of two applications."* - *"At the end of the summer, each intern will be required to
   complete an in-depth stock pitch."* - **"Expected Base Salary Range: $115,000 - $115,000"**,
   extracted cleanly this pass, which closes the 09-12 reviewer false-positive postmortem.
+- 2026-09-15 — **Not re-fetched at the requisition level this pass, and saying so rather than
+  implying a check that did not happen.** Close date 2026-11-15 is 61 days out and was confirmed
+  first-party on 2026-09-14; it is the lowest-risk date on the board.
+  **What WAS retrieved today is Evercore's own events board (HTTP 200, 67,542 bytes) and it carries
+  a fact worth recording before he spends one of his two Evercore permits.** All seven of Evercore's
+  *"2028 Summer Analyst Intro to Evercore"* sessions are **school-specific — Princeton, UVA,
+  Columbia, UChicago, UPenn, Cornell, Notre Dame.** **Seton Hall is not among them.** His
+  application is a cold one into a funnel that is being warmed at seven other schools. That does not
+  change the score — the posting's stated eligibility is open and he clears it — but it should
+  change his expectation, and it argues for the ISI markets seat over the M&A seat being decided on
+  fit rather than on the $5,000 salary delta.

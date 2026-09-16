@@ -195,3 +195,11 @@ tense and stop talking.** Two takes maximum — the third is always worse.
   all steps above have been actioned"*, and those steps include **Pymetrics Games and a Digital
   Interview** by the same deadline. **That is not a ten-minute application, and the queue estimate
   must say so when this enters a slot.**
+- 2026-09-15 — **Re-verified first-party. UNCHANGED. 24 days.** Workday `/wday/cxs/` HTTP 200,
+  9,745 bytes, `canApply true`. Verbatim: *"The deadline to apply is **11:59PM EST on Friday,
+  October 9, 2026**"* and *"open to **current sophomores graduating between Fall 2028 – Spring
+  2029**."* **The warning stands and is restated in the posting's own words:** *"Complete all steps
+  in the application process, inclusive of **Pymetrics Games and Digital Interview**, by the
+  application deadline… your application is not considered complete until all steps above have been
+  actioned."* **This is not a ten-minute item and the deadline is on the assessments, not on the
+  form.**

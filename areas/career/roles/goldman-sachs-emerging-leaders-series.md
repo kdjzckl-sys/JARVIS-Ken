@@ -314,3 +314,10 @@ it can be closed truthfully.**
   Series prepares **second-year undergraduate** and master's students for future internship
   opportunities at Goldman Sachs."* **He is a second-year undergraduate.** Deferred above the cap on
   date order, not on merit - it is the highest-scoring deferred item that is not Evercore.
+- 2026-09-15 — **Re-verified first-party. UNCHANGED. 19 days.** `goldmansachs.com` programme page
+  HTTP 200, 544,812 bytes. Verbatim: *"Applications are open now and will close on **Sunday, October
+  4 at 11:59pm ET**"*, **ELIGIBILITY: *"Undergraduate and master's students graduating between
+  December 2028 - June 2029"***, and *"The Emerging Leaders Series prepares **second-year**
+  undergraduate and master's students…"* May 2029 sits inside the window. **Still the cleanest
+  affirmative eligibility string on the board and still the highest-scoring deferred item that is
+  not Evercore — first in when a queue slot frees.**
