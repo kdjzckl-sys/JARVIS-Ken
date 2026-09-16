@@ -280,9 +280,12 @@ class Workshop(object):
         cw = (w - gap) / 2
         title_g, items_g = good
         title_b, items_b = bad
+        # Measure at the SAME width the text is rendered at. Measuring wider than you
+        # draw under-counts the wraps and stacks the next item onto this one.
+        iw = cw - 0.96
         if h is None:
             def col_h(items):
-                return sum(text_h(i, cw - 0.86, 10.5, 1.36) + 0.20 for i in items)
+                return sum(text_h(i, iw, 10.5, 1.36) + 0.20 for i in items)
             h = 0.96 + max(col_h(items_g), col_h(items_b)) + 0.16
         for i, (ttl, items, accent) in enumerate(
                 ((title_g, items_g, BLUE_L if dark else BLUE),
@@ -295,10 +298,10 @@ class Workshop(object):
                 bold=True, color=accent, tracking=180)
             cy = y + 0.92
             for it in items:
-                ih = text_h(it, cw - 0.86, 10.5, 1.36)
+                ih = text_h(it, iw, 10.5, 1.36)
                 txt(slide, cx + 0.34, cy, 0.24, 0.22,
                     u"—", size=10.5, color=accent)
-                txt(slide, cx + 0.62, cy, cw - 0.96, ih + 0.12, it, size=10.5,
+                txt(slide, cx + 0.62, cy, iw, ih + 0.12, it, size=10.5,
                     color=(MUTE_D if dark else MUTED), line=1.36)
                 cy += ih + 0.20
         return y + h

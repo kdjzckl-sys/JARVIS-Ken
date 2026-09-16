@@ -297,9 +297,9 @@ wk.statrow(s, M, 3.16, CW, [
     ("92.3%", "Renewal rate US/Can", "81.0M members, 145.2M cards"),
 ], vmax=26)
 
-wk.callout(s, M, 5.06, 7.7, "What this changes",
-           "You are not underwriting grocery margins. You are underwriting renewal rates.",
-           size=14)
+cb = wk.callout(s, M, 4.92, 7.7, "What this changes",
+                "You are not underwriting grocery margins. "
+                "You are underwriting renewal rates.", size=13.5)
 
 RX = M + 7.7 + 0.5
 RW = CW - 7.7 - 0.5
@@ -311,7 +311,7 @@ wk.bullets(s, RX, 5.40, RW, [
     "Are members growing faster than warehouses?",
 ], size=10.3, gap=0.13)
 
-txt(s, M, 6.40, CW, 0.24,
+txt(s, M, cb + 0.14, CW, 0.24,
     "SOURCE: COSTCO WHOLESALE FORM 10-K, FISCAL YEAR ENDED AUGUST 31, 2025 \u00b7 "
     "CIK 0000909832 \u00b7 PULL IT YOURSELF BEFORE YOU CITE IT",
     size=7.6, bold=True, color=MUTED, tracking=150)
@@ -454,12 +454,12 @@ wk.steps(s, M, 2.18, CW, [
                                           "fact. When the two separate, go find out why."),
 ], h=2.34)
 
-wk.callout(s, M, 4.82, CW, "The single most useful check a beginner can run",
-           "Compare five years of net income against five years of operating cash flow. "
-           "If profit keeps rising and cash does not, you have found your question.",
-           size=13.5)
+cb14 = wk.callout(s, M, 4.76, CW, "The single most useful check a beginner can run",
+                  "Compare five years of net income against five years of operating cash "
+                  "flow. If profit keeps rising and cash does not, you have found your "
+                  "question.", size=13.5)
 
-txt(s, M, 6.18, CW, 0.3,
+txt(s, M, cb14 + 0.20, CW, 0.3,
     "All three come from the same filing. You are looking for the places they disagree.",
     size=11.5, color=MUTED)
 wk.footer(s)
@@ -469,7 +469,7 @@ wk.footer(s)
 s = wk.slide()
 y = wk.header(s, "Module 04 \u00b7 The pull", "The Eight Numbers You Pull First")
 
-txt(s, W - M - 5.6, 0.68, 5.6, 0.24,
+txt(s, W - M - 1.34 - 5.4, 0.66, 5.4, 0.24,
     "FIVE YEARS OF EACH, TYPED BY YOU, FROM THE FILINGS",
     size=8.5, bold=True, color=MUTED, align=PP_ALIGN.RIGHT, tracking=140)
 
@@ -598,7 +598,7 @@ s = wk.slide()
 y = wk.header(s, "Module 05 \u00b7 The toolkit", "Bloomberg, and the Free Stack")
 
 LW = 6.30
-card(s, M, 2.16, LW, 3.62)
+card(s, M, 2.16, LW, 4.06)
 txt(s, M + 0.34, 2.46, LW - 0.68, 0.30, "ON THE TERMINAL", size=9, bold=True,
     color=BLUE, tracking=220)
 txt(s, M + 0.34, 2.76, LW - 0.68, 0.46,
@@ -625,7 +625,7 @@ for f, d in FUNCS:
 
 RX = M + LW + 0.52
 RW = CW - LW - 0.52
-card(s, RX, 2.16, RW, 3.62)
+card(s, RX, 2.16, RW, 4.06)
 txt(s, RX + 0.34, 2.46, RW - 0.68, 0.30, "FREE, AND OFTEN BETTER", size=9, bold=True,
     color=BLUE, tracking=220)
 txt(s, RX + 0.34, 2.76, RW - 0.68, 0.46,
@@ -651,7 +651,7 @@ for t, d in FREE:
         line=1.36)
     fy2 += dh + 0.40
 
-txt(s, M, 6.16, CW, 0.32,
+txt(s, M, 6.36, CW, 0.32,
     "Every number in your deck needs a source you personally opened. "
     "\u201cI saw it on a screener\u201d is how a pitch dies in the first question.",
     size=12.5, bold=True, color=INK)
@@ -770,38 +770,45 @@ wk.footer(s)
 s = wk.slide()
 y = wk.header(s, "Module 06 \u00b7 The output", "It All Becomes One Sentence")
 
-rect(s, M, 2.16, CW, 1.52, fill=WHITE, line=HAIR)
-rect(s, M, 2.16, 0.055, 1.52, fill=BLUE)
-txt(s, M + 0.42, 2.44, CW - 0.84, 0.24, "THE THESIS TEMPLATE", size=9, bold=True,
+THESIS = ("I recommend [BUY / SELL] on [COMPANY] because [what I believe about the "
+          "business that the price does not], which the market is missing because [why "
+          "the disagreement exists], and I will know I am wrong if [the kill condition].")
+tiw = CW - 0.84
+th = text_h(THESIS, tiw, 14.5, 1.40, bold=True)
+tbox = 0.26 + 0.22 + 0.10 + th + 0.26
+rect(s, M, 2.16, CW, tbox, fill=WHITE, line=HAIR)
+rect(s, M, 2.16, 0.055, tbox, fill=BLUE)
+txt(s, M + 0.42, 2.44, tiw, 0.24, "THE THESIS TEMPLATE", size=9, bold=True,
     color=BLUE, tracking=220)
-txt(s, M + 0.42, 2.76, CW - 0.84, 0.8,
-    "I recommend [BUY / SELL] on [COMPANY] because [what I believe about the business "
-    "that the price does not], which the market is missing because [why the "
-    "disagreement exists], and I will know I am wrong if [the kill condition].",
-    size=15, bold=True, color=INK, line=1.44)
+txt(s, M + 0.42, 2.74, tiw, th + 0.1, THESIS, size=14.5, bold=True, color=INK,
+    line=1.40)
 
-txt(s, M, 4.00, CW, 0.24, "THE FOUR PARTS, AND WHAT EACH ONE HAS TO DO", size=9,
+PY = 2.16 + tbox + 0.26
+txt(s, M, PY, CW, 0.24, "THE FOUR PARTS, AND WHAT EACH ONE HAS TO DO", size=9,
     bold=True, color=BLUE, tracking=200)
 PARTS = [
     ("The call", "Direction and conviction. Not \u201cinteresting\u201d \u2014 buy or "
                  "sell, and how much."),
     ("The variant view", "Where you differ from consensus. If you agree with everyone, "
                          "there is no trade."),
-    ("Why it exists", "Why the market is wrong \u2014 neglect, time horizon, a "
-                      "misread number. Without this, you are probably the one who is "
-                      "wrong."),
+    ("Why it exists", "Why the market is wrong \u2014 neglect, time horizon, a misread "
+                      "number. Without it you are probably the one who is wrong."),
     ("The kill condition", "What would end the position. Written first, so it is honest."),
 ]
 pw = (CW - 0.28 * 3) / 4
+piw = pw - 0.52
+pd_h = max(text_h(d, piw, 9.9, 1.36) for _, d in PARTS)
+p_h = 0.20 + 0.22 + 0.04 + 0.28 + 0.06 + pd_h + 0.20
+PCY = PY + 0.30
 for i, (t, d) in enumerate(PARTS):
     px = M + i * (pw + 0.28)
-    card(s, px, 4.34, pw, 1.58)
-    txt(s, px + 0.26, 4.58, 0.6, 0.22, "%02d" % (i + 1), size=9.5, bold=True, color=BLUE,
-        tracking=120)
-    txt(s, px + 0.26, 4.86, pw - 0.52, 0.30, t, size=13, bold=True, color=INK, line=1.1)
-    txt(s, px + 0.26, 5.24, pw - 0.52, 0.62, d, size=9.9, color=MUTED, line=1.36)
+    card(s, px, PCY, pw, p_h)
+    txt(s, px + 0.26, PCY + 0.20, 0.6, 0.22, "%02d" % (i + 1), size=9.5, bold=True,
+        color=BLUE, tracking=120)
+    txt(s, px + 0.26, PCY + 0.46, piw, 0.30, t, size=13, bold=True, color=INK, line=1.1)
+    txt(s, px + 0.26, PCY + 0.80, piw, pd_h + 0.1, d, size=9.9, color=MUTED, line=1.36)
 
-txt(s, M, 6.14, CW, 0.3,
+txt(s, M, PCY + p_h + 0.18, CW, 0.3,
     "Everything else \u2014 the model, the comps, the slides \u2014 exists to make this "
     "sentence believable.",
     size=12, bold=True, color=INK)
@@ -854,7 +861,7 @@ txt(s, M, 2.16, LW, 0.62,
     "use it on your first one.",
     size=13, color=INK, line=1.48)
 
-wk.workbook(s, M, 3.00, LW, "The one-page assignment", [
+wk.workbook(s, M, 2.16 + intro_h + 0.42, LW, "The one-page assignment", [
     "Two sentences: what the company does, and where the profit comes from.",
     "Five years of revenue growth and operating margin, typed by you, from the filings.",
     "One competitor named, and one sentence on why a customer picks this one instead.",
@@ -864,17 +871,20 @@ wk.workbook(s, M, 3.00, LW, "The one-page assignment", [
 
 RX = M + LW + 0.52
 RW = CW - LW - 0.52
+riw = RW - 0.68
+HOOK = ("Open one 10-K this week and read Item 1. That single habit puts you ahead of "
+        "most people who say they follow markets.")
+hook_h = text_h(HOOK, riw, 13, 1.44, bold=True)
 card(s, RX, 2.16, RW, 4.30)
-txt(s, RX + 0.34, 2.46, RW - 0.68, 0.24, "IF YOU DO NOTHING ELSE", size=9, bold=True,
+txt(s, RX + 0.34, 2.46, riw, 0.24, "IF YOU DO NOTHING ELSE", size=9, bold=True,
     color=BLUE, tracking=220)
-txt(s, RX + 0.34, 2.80, RW - 0.68, 0.9,
-    "Open one 10-K this week and read Item 1. That single habit puts you ahead of most "
-    "people who say they follow markets.",
-    size=13, bold=True, color=INK, line=1.44)
-hline(s, RX + 0.34, 3.92, RW - 0.68, RULE)
-txt(s, RX + 0.34, 4.10, RW - 0.68, 0.24, "WHERE TO BRING QUESTIONS", size=9, bold=True,
+txt(s, RX + 0.34, 2.80, riw, hook_h + 0.1, HOOK, size=13, bold=True, color=INK,
+    line=1.44)
+ry = 2.80 + hook_h + 0.30
+hline(s, RX + 0.34, ry, riw, RULE)
+txt(s, RX + 0.34, ry + 0.20, riw, 0.24, "WHERE TO BRING QUESTIONS", size=9, bold=True,
     color=BLUE, tracking=200)
-wk.bullets(s, RX + 0.34, 4.44, RW - 0.68, [
+wk.bullets(s, RX + 0.34, ry + 0.54, riw, [
     "Your sector meeting \u2014 your Senior Analyst has done this on a real name.",
     "The next GBM, where we take one company apart together.",
     "The Stillman trading lab, for anything that needs the terminal.",

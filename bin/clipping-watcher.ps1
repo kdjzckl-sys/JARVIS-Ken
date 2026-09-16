@@ -34,6 +34,37 @@ $Model        = "claude-haiku-4-5-20251001"                                     
 $IngestModel  = if ($env:CLIPPER_INGEST_MODEL) { $env:CLIPPER_INGEST_MODEL } else { "claude-sonnet-4-6" }  # phase-2 wiki write
 $DebounceMs   = 3000
 
+# --- retry governor (2026-09-16) ---------------------------------------------
+# The poll loop below re-attempts any clipping that has no queue file, every 3s,
+# forever. The brief pass writes that queue file only on SUCCESS (see the
+# `if ($call.IsError) { ...; return }` in Process-Clipping), so a failure left
+# the item un-queued and the next tick tried it again immediately.
+#
+# Measured cost of that gap: 719 `reason=api_429` lines for agent=clipper-brief
+# in runtime/agent-usage.log (282 on 2026-09-03, 352 on 2026-09-04), and the
+# watcher's own log shows ONE clipping
+# ("2026-09-04-coral-towards-autonomous-multi-agent-evolution...") entering
+# Process-Clipping 72 times. Every one of those logged cost_usd=0, which is why
+# a ~700-failure outage never showed up in /usage and nobody noticed.
+#
+# Two independent brakes, because they fail differently:
+#   * PER-ITEM backoff  -- a poisoned clipping stops eating ticks on its own.
+#   * GLOBAL breaker    -- a spend/rate limit is account-wide, so item-level
+#                          backoff alone would still let 500 OTHER clippings
+#                          each take their own swing at the same closed door.
+$BackoffFile     = Join-Path $QueueDir ".backoff.json"   # dotfile: the *.md scan never sees it
+$BreakerBaseMin  = 30      # first cool-down after a limit trip
+$BreakerCapMin   = 360     # 6h ceiling (a MONTHLY spend cap does not clear in minutes)
+$ItemBaseMin     = 5       # first per-item retry delay
+$ItemCapMin      = 120
+$ItemMaxAttempts = 8       # after this, stop retrying and ask a human
+$NotifyCooldownH = 6       # at most one inbox line per 6h per condition
+
+$script:Backoff         = @{}     # sourceId -> @{ attempts; nextUtc }
+$script:BreakerUntilUtc = $null
+$script:BreakerTrips    = 0
+$script:LastNotifyUtc   = @{}     # condition key -> last inbox write
+
 # Shared ground-truth writer (LEARNING-SPEC Phase 1). Dot-sourced, not copied.
 . (Join-Path $RepoRoot "bin\loops\gt-write.ps1")
 
