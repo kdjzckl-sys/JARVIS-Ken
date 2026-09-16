@@ -5,8 +5,8 @@ lane: corp-dev
 role_status: open
 eligible: yes
 score: 75
-closes: 2026-09-28
-days_left: 13
+closes: 2026-09-25
+days_left: 10
 apply_url: https://pru.wd5.myworkdayjobs.com/Careers/job/Newark-NJ-USA/Prudential--2027-Corporate--Finance-Internship-Program--FIP-_R-124881
 cv_variant: "FINANCE"
 cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - FINANCE.pdf"
@@ -55,7 +55,9 @@ _(write here - this section is yours and survives every regeneration)_
 
 **Prudential Financial, Inc. — "Prudential: 2027 Corporate, Finance Internship Program (FIP)"**
 **Requisition R-124881 · Newark, NJ (Hybrid) · $33.00–$35.00/hour (stated) · 10 weeks, June 7 – August 13 2027**
-**Closes 2026-09-28, midnight ET — 14 DAYS — and it is REVIEWED ON A ROLLING BASIS, so 09-28 is a ceiling, not a target.**
+**⚠ THE DEADLINE MOVED IN. Closes 2026-09-25 per Workday's own `endDate` field — 10 DAYS — and the**
+**record's countdown widget reads "9 days left to apply", which lands on 2026-09-24. PLAN FOR 09-24.**
+**The body prose still says September 28. Three statements, three dates, one record: the earliest governs.**
 
 **Time to submit: 15–25 minutes, and the range is honest because hunter has not opened the form.**
 Known from the posting: one Workday application, *"Apply to up to three roles"*, and a **first-round
