@@ -76,6 +76,11 @@ def audit(path):
     findings = []
     for i, slide in enumerate(prs.slides, start=1):
         boxes = []
+        # Title, divider and closer slides carry no footer rule, so the footer limit
+        # does not apply to them -- only the canvas edge does.
+        footered = any(
+            sh.has_text_frame and abs(sh.top / EMU - FOOT_Y) < 0.05
+            for sh in slide.shapes if sh.top is not None)
         for sh in slide.shapes:
             try:
                 left, top = sh.left / EMU, sh.top / EMU
@@ -102,7 +107,7 @@ def audit(path):
 
             # OVERFLOW -- rendered text crosses the footer rule
             is_footer = abs(top - FOOT_Y) < 0.05
-            if not is_footer and rb > SAFE_BOTTOM + EPS:
+            if footered and not is_footer and rb > SAFE_BOTTOM + EPS:
                 findings.append((i, "OVERFLOW", "ends y=%.2f (limit %.2f)  %r" %
                                  (rb, SAFE_BOTTOM, txt_preview)))
 

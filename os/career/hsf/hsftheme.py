@@ -237,3 +237,16 @@ def fit(text, w_in, h_in, size, line=1.2, bold=False, italic=False, floor=7.5, s
     while s > floor and text_h(text, w_in, s, line, bold, italic) > h_in:
         s -= step
     return s
+
+
+def fit_w(text, w_in, size, bold=False, italic=False, floor=7.5, step=0.5):
+    """Largest size <= `size` at which `text` fits on ONE line inside `w_in`.
+
+    Height-based fit() is the wrong tool for a display figure: a value that wraps still
+    "fits" its box and then lands on the label underneath it. Anything that must stay on
+    one line -- a stat value, a headline number -- sizes with this.
+    """
+    s = size
+    while s > floor and text_w(text, s, bold, italic) > w_in:
+        s -= step
+    return s

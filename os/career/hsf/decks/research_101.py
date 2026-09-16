@@ -150,7 +150,8 @@ y = wk.header(s, "Module 01 \u00b7 The opening move",
               "Five Questions That Open Any Company")
 
 txt(s, M, 2.16, CW, 0.3,
-    "Ask them in this order. Each one is useless until the one before it is answered.",
+    "In this order. Question five is the only one the market pays for — one through "
+    "four are what make your answer to it credible.",
     size=12.5, color=MUTED)
 
 SPINE = [
@@ -172,7 +173,7 @@ SPINE = [
 sy = 2.60
 for i, (q, d) in enumerate(SPINE):
     dh = text_h(d, CW - 4.85, 10.5, 1.36)
-    rh = max(0.68, dh + 0.34)
+    rh = max(0.66, dh + 0.30)
     rect(s, M, sy, CW, rh, fill=WHITE, line=HAIR)
     rect(s, M, sy, 0.045, rh, fill=BLUE)
     txt(s, M + 0.34, sy + rh / 2 - 0.11, 0.5, 0.24, "%02d" % (i + 1), size=9.5,
@@ -181,12 +182,7 @@ for i, (q, d) in enumerate(SPINE):
         line=1.14)
     txt(s, M + 4.50, sy + (rh - dh) / 2 - 0.02, CW - 4.85, dh + 0.1, d, size=10.5,
         color=MUTED, line=1.36)
-    sy += rh + 0.135
-
-txt(s, M, sy + 0.16, CW, 0.3,
-    "Question five is the only one the market pays for. One through four are what make "
-    "your answer to it credible.",
-    size=12.5, bold=True, color=INK)
+    sy += rh + 0.12
 wk.footer(s)
 
 
@@ -253,15 +249,24 @@ MODELS = [
      "The margin is the rate gap; credit is the risk."),
 ]
 mw = (CW - 0.26 * 4) / 5
+iw = mw - 0.48
+# Every band is measured off the LONGEST entry so the five cards stay on one baseline.
+d_h = max(text_h(d, iw, 10, 1.34) for _, d, _, _ in MODELS)
+e_h = max(text_h(ex.upper(), iw, 7.8, 1.3, bold=True, track=140)
+          for _, _, ex, _ in MODELS)
+n_h = max(text_h(n, iw, 9.3, 1.32) for _, _, _, n in MODELS)
+CT, RY = 3.74, 3.74 + 0.24 + 0.30 + 0.06 + d_h + 0.20
+c_h = (RY - CT) + 0.16 + e_h + 0.12 + n_h + 0.24
 for i, (t, d, ex, note) in enumerate(MODELS):
     mx = M + i * (mw + 0.26)
-    card(s, mx, 3.74, mw, 2.24)
-    txt(s, mx + 0.24, 3.98, mw - 0.48, 0.30, t, size=13, bold=True, color=INK, line=1.1)
-    txt(s, mx + 0.24, 4.34, mw - 0.48, 0.5, d, size=10, color=MUTED, line=1.34)
-    hline(s, mx + 0.24, 4.94, mw - 0.48, RULE)
-    txt(s, mx + 0.24, 5.08, mw - 0.48, 0.24, ex.upper(), size=7.8, bold=True,
+    card(s, mx, CT, mw, c_h)
+    txt(s, mx + 0.24, CT + 0.24, iw, 0.30, t, size=13, bold=True, color=INK, line=1.1)
+    txt(s, mx + 0.24, CT + 0.60, iw, d_h + 0.1, d, size=10, color=MUTED, line=1.34)
+    hline(s, mx + 0.24, RY, iw, RULE)
+    txt(s, mx + 0.24, RY + 0.16, iw, e_h + 0.1, ex.upper(), size=7.8, bold=True,
         color=BLUE, tracking=140, line=1.3)
-    txt(s, mx + 0.24, 5.42, mw - 0.48, 0.5, note, size=9.3, color=MUTED, line=1.32)
+    txt(s, mx + 0.24, RY + 0.16 + e_h + 0.12, iw, n_h + 0.1, note, size=9.3,
+        color=MUTED, line=1.32)
 
 txt(s, M, 6.20, CW, 0.3,
     "Most real companies run two or three of these at once. Which one carries the profit "
@@ -284,13 +289,13 @@ txt(s, M + 1.92, 2.14, CW - 1.92, 0.86,
     "subscription company that happens to own warehouses.",
     size=13, color=INK, line=1.48)
 
-wk.statrow(s, M, 3.22, CW, [
-    ("$275.2B", "Total revenue", "Net sales plus membership fees, FY2025"),
-    ("$5.32B", "Membership fees", "1.9% of revenue \u2014 and nearly cost-free"),
-    ("$10.38B", "Operating income", "A 3.8% margin on everything it sells"),
-    ("51%", "Fees / operating income", "Half the profit is the annual fee"),
-    ("92.3%", "Renewal rate, US & Canada", "81.0M paid members, 145.2M cardholders"),
-], h=1.56)
+wk.statrow(s, M, 3.16, CW, [
+    ("$275.2B", "Total revenue", "Net sales plus member fees"),
+    ("$5.32B", "Membership fees", "1.9% of revenue, near-zero cost"),
+    ("$10.38B", "Operating income", "A 3.8% margin on what it sells"),
+    ("51%", "Fees as % of profit", "Half of operating income"),
+    ("92.3%", "Renewal rate US/Can", "81.0M members, 145.2M cards"),
+], vmax=26)
 
 wk.callout(s, M, 5.06, 7.7, "What this changes",
            "You are not underwriting grocery margins. You are underwriting renewal rates.",
@@ -306,7 +311,7 @@ wk.bullets(s, RX, 5.40, RW, [
     "Are members growing faster than warehouses?",
 ], size=10.3, gap=0.13)
 
-txt(s, M, 6.52, CW, 0.24,
+txt(s, M, 6.40, CW, 0.24,
     "SOURCE: COSTCO WHOLESALE FORM 10-K, FISCAL YEAR ENDED AUGUST 31, 2025 \u00b7 "
     "CIK 0000909832 \u00b7 PULL IT YOURSELF BEFORE YOU CITE IT",
     size=7.6, bold=True, color=MUTED, tracking=150)
@@ -468,7 +473,7 @@ txt(s, W - M - 5.6, 0.68, 5.6, 0.24,
     "FIVE YEARS OF EACH, TYPED BY YOU, FROM THE FILINGS",
     size=8.5, bold=True, color=MUTED, align=PP_ALIGN.RIGHT, tracking=140)
 
-wk.matrix(s, M, 2.22, CW,
+wk.matrix(s, M, 2.18, CW,
           [("Number", 1.35), ("What it tells you", 1.95), ("The red flag", 1.80)],
           [
               [("Revenue growth", "income statement, top line"),
@@ -495,7 +500,7 @@ wk.matrix(s, M, 2.22, CW,
               [("Guidance vs. actual", "prior calls against results"),
                "Whether management can forecast its own business.",
                "A pattern of missing, then re-basing the target."],
-          ], head=0.38, pad=0.20, key=10.8, body=9.8, sub=8.4)
+          ], head=0.36, pad=0.165, key=10.6, body=9.6, sub=8.3)
 wk.footer(s)
 
 
@@ -518,15 +523,15 @@ TREND = [
                                  "loud what you are adjusting and why \u2014 then keep "
                                  "the unadjusted number visible."),
 ]
-ty = 2.16
+ty = 2.14
 for i, (t, d) in enumerate(TREND):
     dh = text_h(d, LW - 0.64, 10.2, 1.38)
-    ch = 0.50 + dh + 0.22
+    ch = 0.48 + dh + 0.20
     card(s, M, ty, LW, ch)
     txt(s, M + 0.32, ty + 0.22, LW - 0.64, 0.28, t, size=13, bold=True, color=INK)
-    txt(s, M + 0.32, ty + 0.56, LW - 0.64, dh + 0.1, d, size=10.2, color=MUTED,
+    txt(s, M + 0.32, ty + 0.54, LW - 0.64, dh + 0.1, d, size=10.2, color=MUTED,
         line=1.38)
-    ty += ch + 0.13
+    ty += ch + 0.115
 
 RX = M + LW + 0.58
 RW = CW - LW - 0.58
@@ -557,7 +562,7 @@ wk.divider(5, "Where the Information Lives",
 s = wk.slide()
 y = wk.header(s, "Module 05 \u00b7 The hierarchy", "Where to Look, in Order")
 
-wk.matrix(s, M, 2.22, CW,
+wk.matrix(s, M, 2.18, CW,
           [("Source", 1.30), ("Best for", 1.95), ("Watch out", 1.85)],
           [
               [("10-K", "annual report, filed with the SEC"),
@@ -584,7 +589,7 @@ wk.matrix(s, M, 2.22, CW,
               [("Sell-side research", "bank analyst notes"),
                "Framing, vocabulary, and the questions being asked.",
                "Read the reasoning, ignore the rating. Never borrow a conclusion."],
-          ], head=0.38, pad=0.20, key=10.8, body=9.8, sub=8.4)
+          ], head=0.36, pad=0.165, key=10.6, body=9.6, sub=8.3)
 wk.footer(s)
 
 
@@ -628,13 +633,13 @@ txt(s, RX + 0.34, 2.76, RW - 0.68, 0.46,
     "faster way to reach them.",
     size=10.3, color=MUTED, line=1.36)
 FREE = [
-    ("SEC EDGAR full-text search", "efts.sec.gov \u2014 search a phrase across every "
-                                   "filing ever made. Find who else says it."),
-    ("Company IR site", "Decks, transcripts, the filing archive, and the date of the "
-                        "next earnings release."),
-    ("FRED (St. Louis Fed)", "The macro series behind an industry \u2014 rates, "
-                             "housing starts, freight, employment."),
-    ("The 10-K itself", "Free on EDGAR, same day it is filed, identical to what a "
+    ("SEC EDGAR full-text search", "efts.sec.gov. Search a phrase across every filing "
+                                   "ever made, and find who else says it."),
+    ("Company IR site", "Decks, transcripts, the filing archive, and the next "
+                        "earnings date."),
+    ("FRED (St. Louis Fed)", "The macro series under an industry: rates, housing "
+                             "starts, freight, employment."),
+    ("The 10-K itself", "Free on EDGAR the day it is filed \u2014 the same document a "
                         "portfolio manager reads."),
 ]
 fy2 = 3.34
@@ -644,12 +649,12 @@ for t, d in FREE:
     txt(s, RX + 0.62, fy2 - 0.015, RW - 0.96, 0.26, t, size=11.5, bold=True, color=INK)
     txt(s, RX + 0.62, fy2 + 0.27, RW - 1.0, dh + 0.1, d, size=10.0, color=MUTED,
         line=1.36)
-    fy2 += dh + 0.46
+    fy2 += dh + 0.40
 
-wk.callout(s, M, 6.02, CW, "",
-           "Every number in your deck needs a source you personally opened. "
-           "\u201cI saw it on a screener\u201d is how a pitch dies in the first question.",
-           size=12.5)
+txt(s, M, 6.16, CW, 0.32,
+    "Every number in your deck needs a source you personally opened. "
+    "\u201cI saw it on a screener\u201d is how a pitch dies in the first question.",
+    size=12.5, bold=True, color=INK)
 wk.footer(s)
 
 

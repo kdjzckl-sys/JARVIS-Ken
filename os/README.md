@@ -149,7 +149,20 @@ python os/registry.py who bmw         # which OS owns this thing?
 python os/health.py                   # last 7 days, all five
 python os/health.py --days 30
 python os/health.py --os auctus       # one OS, with its agent roster
+
+# test_health.py -- pins the usage-log format and the attribution chain
+python os/test_health.py
 ```
+
+`runtime/agent-usage.log` has **seven writers across two languages** and no shared
+schema. A parser reading seven independent writers is the join most likely to
+break silently here: change a key in one of them and `health.py` keeps running,
+keeps printing, and quietly stops seeing that writer's runs — the OS looks
+*cheaper and quieter* than it is, which is the worst direction for a monitoring
+layer to fail in. `test_health.py` pins the format verbatim from real log lines,
+and asserts against the live log that nothing which spent budget is attributed to
+nobody. It runs at a **30-day** window on purpose: the 7-day view missed six real
+lanes.
 
 Class C throughout — no model, no key, no cost.
 

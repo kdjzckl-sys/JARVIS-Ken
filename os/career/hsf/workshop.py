@@ -32,7 +32,7 @@ from hsftheme import (
     MUTE_D, RULE, RULE_D, HAIR, GHOST, WARN, WARN_P, FONT,
     W, H, M, CW, FOOT_Y, LOGO_N,
     deck, txt, block, rect, hline, vline, card, logo,
-    text_h, text_w, fit,
+    text_h, text_w, fit, fit_w,
 )
 
 
@@ -303,10 +303,29 @@ class Workshop(object):
                 cy += ih + 0.20
         return y + h
 
-    def statrow(self, slide, x, y, w, stats, dark=False, gap=0.28, h=1.42):
-        """Big-number strip: (value, label, note)."""
+    def statrow(self, slide, x, y, w, stats, dark=False, gap=0.28, h=None, vmax=30.0):
+        """Big-number strip: (value, label, note).
+
+        The value is sized to stay on ONE line (fit_w), the label and note are measured,
+        and the card height is the tallest column. A display figure that wraps lands on
+        its own label, which is the failure this shape exists to prevent.
+        """
         k = len(stats)
         cw = (w - gap * (k - 1)) / k
+        iw = cw - 0.68
+        vsize = vmax
+        lab_h = 0.0
+        for st in stats:
+            vsize = min(vsize, fit_w(st[0], iw, vmax, bold=True, floor=13, step=0.5))
+            lab_h = max(lab_h, text_h(st[1].upper(), iw, 8.5, 1.28, bold=True, track=180))
+        vh = vsize * 1.02 / 72.0
+        note_h = 0.0
+        for st in stats:
+            if len(st) > 2 and st[2]:
+                note_h = max(note_h, text_h(st[2], iw, 9.5, 1.3))
+        if h is None:
+            h = 0.24 + vh + 0.14 + lab_h + (0.10 + note_h if note_h else 0) + 0.24
+
         for i, st in enumerate(stats):
             val, lab = st[0], st[1]
             note = st[2] if len(st) > 2 else ""
@@ -314,15 +333,14 @@ class Workshop(object):
             rect(slide, cx, y, cw, h, fill=(NAVY_2 if dark else WHITE),
                  line=(RULE_D if dark else HAIR))
             rect(slide, cx, y, 0.045, h, fill=(BLUE_L if dark else BLUE))
-            vs = fit(val, cw - 0.68, 0.52, 30, line=1.0, bold=True)
-            txt(slide, cx + 0.34, y + 0.24, cw - 0.68, 0.54, val, size=vs, bold=True,
-                color=(WHITE if dark else INK), line=1.0)
-            txt(slide, cx + 0.34, y + 0.82, cw - 0.68, 0.24, lab.upper(), size=8.5,
-                bold=True, color=(BLUE_L if dark else BLUE), tracking=180)
+            txt(slide, cx + 0.34, y + 0.24, iw, vh + 0.1, val, size=vsize, bold=True,
+                color=(WHITE if dark else INK), line=1.02)
+            ly = y + 0.24 + vh + 0.14
+            txt(slide, cx + 0.34, ly, iw, lab_h + 0.1, lab.upper(), size=8.5, bold=True,
+                color=(BLUE_L if dark else BLUE), tracking=180, line=1.28)
             if note:
-                ns = fit(note, cw - 0.68, 0.34, 9.5, line=1.3)
-                txt(slide, cx + 0.34, y + 1.08, cw - 0.68, 0.34, note, size=ns,
-                    color=(MUTE_D if dark else MUTED), line=1.3)
+                txt(slide, cx + 0.34, ly + lab_h + 0.10, iw, note_h + 0.1, note,
+                    size=9.5, color=(MUTE_D if dark else MUTED), line=1.3)
         return y + h
 
     def formula(self, slide, x, y, w, parts, dark=False, h=1.05, note=""):
