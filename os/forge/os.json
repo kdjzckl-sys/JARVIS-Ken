@@ -17,55 +17,140 @@
   "class": "A",
   "class_reason": "Auth surfaces, secrets, connection strings and proprietary product source. Never leaves Anthropic.",
   "new_work_lands_in": "os/forge/",
-
   "agents": [
-    { "id": "stark", "role": "the builder -- scaffold / build / fix across Next.js + Node + Postgres. Never self-certifies security." },
-    { "id": "ultron", "role": "the gate -- pre-deploy audit and secure-coding pair. Also audits every new MCP/plugin before it lands." },
-    { "id": "vision", "role": "the proactive counterpart -- builds Kenneth's security and engineering knowledge over time" }
+    {
+      "id": "stark",
+      "role": "the builder -- scaffold / build / fix across Next.js + Node + Postgres. Never self-certifies security.",
+      "interactive": true,
+      "interactive_why": "Inline pair coding, no brief -- invoked in-session."
+    },
+    {
+      "id": "ultron",
+      "role": "the gate -- pre-deploy audit and secure-coding pair. Also audits every new MCP/plugin before it lands."
+    },
+    {
+      "id": "vision",
+      "role": "the proactive counterpart -- builds Kenneth's security and engineering knowledge over time"
+    }
   ],
-
   "areas": [
     "areas/jarvis-ui",
     "areas/jarvis-voice"
   ],
-
   "bins": [
-    { "path": "bin/loops", "what": "the loop harness, gates, rubrics, reflection, curation -- the platform every OS's loops run on" },
-    { "path": "bin/agents", "what": "the agent registry and dispatch" },
-    { "path": "bin/modellab", "what": "which model runs which fleet seat; probe -> bench -> rank -> apply" },
-    { "path": "bin/revolver", "what": "the free-tier open lane, class-gated and egress-guarded" },
-    { "path": "bin/tokenlab", "what": "spend measurement -- 86% of spend is cache" },
-    { "path": "bin/slop", "what": "the writing gate" },
-    { "path": "bin/style", "what": "voice and style enforcement" },
-    { "path": "bin/lib", "what": "shared library code" },
-    { "path": "bin/tests", "what": "harness tests" }
+    {
+      "path": "bin/loops",
+      "what": "the loop harness, gates, rubrics, reflection, curation -- the platform every OS's loops run on"
+    },
+    {
+      "path": "bin/agents",
+      "what": "the agent registry and dispatch"
+    },
+    {
+      "path": "bin/modellab",
+      "what": "which model runs which fleet seat; probe -> bench -> rank -> apply"
+    },
+    {
+      "path": "bin/revolver",
+      "what": "the free-tier open lane, class-gated and egress-guarded"
+    },
+    {
+      "path": "bin/tokenlab",
+      "what": "spend measurement -- 86% of spend is cache"
+    },
+    {
+      "path": "bin/slop",
+      "what": "the writing gate"
+    },
+    {
+      "path": "bin/style",
+      "what": "voice and style enforcement"
+    },
+    {
+      "path": "bin/lib",
+      "what": "shared library code"
+    },
+    {
+      "path": "bin/tests",
+      "what": "harness tests"
+    }
   ],
-
   "products_incubating": [
-    { "id": "propsignal", "what": "distressed-property signal engine; Next.js :3000 + FastAPI :8000, Supabase + RentCast exclusion gate", "graduates_when": "it has a user and a metric of its own" },
-    { "id": "wall-street-os", "what": "M&A SaaS; dev port 3002. The cross-layer join has never fired.", "graduates_when": "the join fires and it has a user" }
+    {
+      "id": "propsignal",
+      "what": "distressed-property signal engine; Next.js :3000 + FastAPI :8000, Supabase + RentCast exclusion gate",
+      "graduates_when": "it has a user and a metric of its own"
+    },
+    {
+      "id": "wall-street-os",
+      "what": "M&A SaaS; dev port 3002. The cross-layer join has never fired.",
+      "graduates_when": "the join fires and it has a user"
+    }
   ],
-
   "loops": [
-    { "id": "ultron", "operator": "ultron", "config": "bin/loops/configs/ultron.loop.json" },
-    { "id": "propsignal-enterprise", "operator": "stark", "config": "bin/loops/configs/propsignal-enterprise.loop.json" },
-    { "id": "wall-street-os", "operator": "stark", "config": "bin/loops/configs/wall-street-os.loop.json" }
+    {
+      "id": "ultron",
+      "operator": "ultron",
+      "config": "bin/loops/configs/ultron.loop.json"
+    },
+    {
+      "id": "propsignal-enterprise",
+      "operator": "stark",
+      "config": "bin/loops/configs/propsignal-enterprise.loop.json"
+    },
+    {
+      "id": "wall-street-os",
+      "operator": "stark",
+      "config": "bin/loops/configs/wall-street-os.loop.json"
+    }
   ],
-
   "goals": [],
-
   "commands": [
-    "build", "audit", "predeploy", "deploy", "debug", "refactor", "test", "ci",
-    "perf", "a11y", "auth", "rls", "schema", "endpoint", "form", "component",
-    "scaffold", "feature", "migrate", "storage", "webhook", "realtime", "cache",
-    "deps", "sweep", "observe", "document", "integrate", "cursor", "worktree",
-    "build-loop", "spec", "seed", "models", "revolver", "token", "slop"
+    "build",
+    "audit",
+    "predeploy",
+    "deploy",
+    "debug",
+    "refactor",
+    "test",
+    "ci",
+    "perf",
+    "a11y",
+    "auth",
+    "rls",
+    "schema",
+    "endpoint",
+    "form",
+    "component",
+    "scaffold",
+    "feature",
+    "migrate",
+    "storage",
+    "webhook",
+    "realtime",
+    "cache",
+    "deps",
+    "sweep",
+    "observe",
+    "document",
+    "integrate",
+    "cursor",
+    "worktree",
+    "build-loop",
+    "spec",
+    "seed",
+    "models",
+    "revolver",
+    "token",
+    "slop"
   ],
-
-  "dashboards": ["/dash (fleet + loops)"],
-
-  "scheduled_tasks": ["JARVIS-Agent-Reaper", "JARVIS-Agent-Vision"],
-
+  "dashboards": [
+    "/dash (fleet + loops)"
+  ],
+  "scheduled_tasks": [
+    "JARVIS-Agent-Reaper",
+    "JARVIS-Agent-Vision"
+  ],
   "hard_rules": [
     "stark NEVER self-certifies security. Every auth / payments / secrets / RLS surface goes to ultron's audit as the gate.",
     "ultron gates every new MCP server and plugin before it lands in .mcp.json -- supply-chain review, same as a deploy.",

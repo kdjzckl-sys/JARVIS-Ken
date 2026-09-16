@@ -18,8 +18,15 @@ Constitution: `os/README.md`. Manifests: `os/<id>/os.json`.
 | `check` | `python os/registry.py check` — orphans, conflicts, ghosts, routing drift |
 | `who <thing>` | `python os/registry.py who <thing>` — which OS owns an agent / loop / area / goal |
 | `kernel` | `python os/registry.py show kernel` — what JARVIS keeps and never delegates |
+| `health` | `python os/health.py` — what actually ran, what it cost, what broke |
+| `health <os-id>` | `python os/health.py --os <id>` — one OS's agent roster, live |
 
 All Class C — no model, no key, no cost. Safe to run on every question.
+
+**`registry` and `health` answer different questions and you usually want both.**
+The registry reads the manifests — who is *supposed* to be doing what. Health
+reads `runtime/agent-usage.log` — who actually did it. A clean registry with a
+silent agent is a fleet that looks right on paper and isn't running.
 
 ## How to read the output
 
@@ -34,6 +41,17 @@ trade. Every other OS has automation.
 
 **An orphan is not automatically a bug.** It may genuinely belong to the kernel.
 But it should be *said*, not left blank — that is the whole point of the check.
+
+**SILENT and NEVER RUN are different findings.** Silent means something broke;
+never-run means it was never turned on. Don't collapse them into "not working."
+
+**An error rate is a place to look, not a verdict.** The agent bus replays a
+backlog after downtime, and a draining queue looks exactly like a burst of
+failures — `project_agent_bus_staleness_guard` records that exact misreading.
+Check the `reason=` on the actual log lines before concluding anything.
+
+**The cost column is imputed list price, not money.** Report the share, not the
+dollars.
 
 **On DRIFT, routing wins.** `routing/policy.json` is ratified by Kenneth; a
 manifest is not. Never "fix" drift by editing the routing policy — report it and

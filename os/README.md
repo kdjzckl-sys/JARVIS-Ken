@@ -134,15 +134,50 @@ repo-relative paths in `bin/**` and `jarvis-ui/**`, then run `registry.py check
 
 ## Using it
 
+Two tools, answering the two halves of the only question that matters about a
+fleet.
+
 ```bash
-python os/registry.py                 # all five: health, counts, vacancies
+# registry.py -- who is SUPPOSED to be doing what (reads the manifests)
+python os/registry.py                 # all five: counts, vacancies, coverage
 python os/registry.py show auctus     # one OS in full
-python os/registry.py check           # coverage + conflicts
-python os/registry.py check --strict  # exit 1 on an orphan or a conflict
-python os/registry.py agent bmw       # which OS owns this thing?
+python os/registry.py check           # orphans, conflicts, ghosts, routing drift
+python os/registry.py check --strict  # exit 1 on any of them
+python os/registry.py who bmw         # which OS owns this thing?
+
+# health.py -- who ACTUALLY did it, what it cost, what broke (reads the log)
+python os/health.py                   # last 7 days, all five
+python os/health.py --days 30
+python os/health.py --os auctus       # one OS, with its agent roster
 ```
 
 Class C throughout — no model, no key, no cost.
+
+### What health.py is built to catch
+
+- **SILENT** — declared, but nothing in the window. Quiet is a state, not an
+  absence of state. This repo found an EOL'd model id because "an agent seemed
+  quiet", and read a `0` from hunter as an empty market when it was an
+  unreachable block.
+- **NEVER RUN** — declared, wired, dispatched zero times ever. A different
+  finding with a different fix: silent means something broke, never-run means it
+  was never turned on.
+- **UNMAPPED** — a name that spent real budget and no manifest declares. The
+  first run of this found `wow` — a cron-installed lane at ~41 dispatches a week
+  that no part of the fleet acknowledged.
+
+Agents marked `interactive: true` (nissan, belfort, stark, maverick) are invoked
+in-session or from a dashboard, neither of which writes to the usage log, so they
+are exempt from the never-run check. A permanent false positive is how a check
+stops being read.
+
+### Read the cost column with its label on
+
+`cost_usd` is **imputed API list price, not a bill** — autonomous work runs
+through `claude -p` on the subscription. Use it for SHARE ("career is 58% of the
+burn"), never as an absolute. It will not reconcile with the usage ledger and
+should not be made to. The ceiling that actually binds is the $30/day lane pool
+(`docs/jarvis-usage-control.md`).
 
 ---
 
