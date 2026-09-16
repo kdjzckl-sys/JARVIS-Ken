@@ -218,3 +218,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-09-16 10:40] hunter FAILED — API max_turns: max_turns
 
 - [reels] Alt. Ego re-render COMPLETE: all 41 reels current, covers exported. Nothing is blocking a post. (2026-09-16)
+[2026-09-16 11:04] extro ran — JARVIS/wiki/raw/agents/extro/2026-09-16-the-queue-now-schedules-past-its-own-deadline.md (turns=2, cost=$12.4855)
