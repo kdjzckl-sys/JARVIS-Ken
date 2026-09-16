@@ -4,6 +4,17 @@ Chronological, append-only. Ingests, syntheses-filed-back-from-query, and lint p
 
 Entry format — keep the `## [YYYY-MM-DD] <action> | <subject>` prefix consistent so the log stays grep-able: `grep "^## \[" log.md | tail -10`.
 
+## [2026-09-15] ingest | The Router Within: Eliciting Native Skill Routing from a Frozen LLM (arXiv:2609.15982)
+
+- New source page: `pages/sources/2026-09-15-the-router-within-eliciting-native-skill-routing-from-a-froz.md` — Gavel; two-step frozen-LLM skill routing (glance via two linear maps + verdict via resumed forward passes + product-of-experts fusion); no skill text in context; load-bearing: "The frozen agent LLM already carries the routing signal in its own forward passes"; +13.4pp written tasks / +21.9pp mid-rollout over context-preloading and retrieval-pipeline baselines adding 1.2B–16B params; routing accuracy scales with backbone; SkillTraj new benchmark (372 simulated trajectories); D63 in [[agentic-evaluation]]; Auctus delivery surface #62; paper #136 in JARVIS cluster
+- Created: `pages/concepts/frozen-llm-skill-routing.md` — founding concept page; Gavel mechanism; JARVIS `.claude/skills/` application; lifecycle position (routing complements revision + governance); links to [[jarvis]], [[auctus-systems-and-ops]], [[library-drift-governance]], [[llm-agent-skill-revision]], [[agentic-evaluation]]
+- Updated: `pages/concepts/library-drift-governance.md` — added [[frozen-llm-skill-routing]] to "Pairs with" section (governance manages which skills exist; routing selects which skill executes at runtime; the two layers compose)
+- Updated: `pages/concepts/agentic-evaluation.md` — D63 section added (SkillTraj benchmark; skill-routing accuracy / mid-rollout emergence axis); source added to frontmatter (64 total)
+- Updated: `pages/entities/auctus-systems-and-ops.md` — source added to frontmatter; HTML comment block prepended (Auctus delivery surface #62)
+- Updated: `pages/entities/jarvis.md` — source added to frontmatter
+- Updated: `index.md` — new source entry (paper #136, newest-first); new [[frozen-llm-skill-routing]] concept entry
+- §4a check: source page → [[auctus-systems-and-ops]] ✓ (entity, first Connections link) + [[jarvis]] ✓ (entity, second link); [[frozen-llm-skill-routing]] → [[auctus-systems-and-ops]] ✓ + [[jarvis]] ✓ (entity links in Related); reverse links: both entity pages carry source in frontmatter ✓; [[agentic-evaluation]] sources frontmatter + D63 section ✓; [[library-drift-governance]] cross-ref added ✓; no orphans
+
 ## [2026-09-15] ingest | MCPAgentBench: A Real-world Task Benchmark for Evaluating LLM Agent MCP Tool Use (arXiv:2512.24565)
 
 - New source page: `pages/sources/2026-09-15-mcpagentbench-a-real-world-task-benchmark-for-evaluating-llm.md` — MCPAgentBench; simulated MCP tools; dynamic sandbox with distractor candidate lists (tests tool selection and discrimination); dual metrics: task completion rates + execution efficiency; load-bearing: prior MCP benchmarks "suffer from reliance on external MCP services and a lack of difficulty awareness"; SoTA LLMs show significant differences on complex multi-step tool invocations; 22nd [[eval-safety-gap]] instance; D62 in [[agentic-evaluation]]; Auctus delivery surface #61; paper #135 in JARVIS cluster
