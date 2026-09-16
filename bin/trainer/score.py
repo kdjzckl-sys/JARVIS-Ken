@@ -1,0 +1,308 @@
+#!/usr/bin/env python3
+"""Score one rep transcript. Class C -- deterministic, no LLM, no key, no cost.
+
+THE SPLIT THIS FILE EXISTS TO ENFORCE
+-------------------------------------
+A live rep produces two kinds of judgement:
+
+  the roleplay model says   "that felt pushy, you lost him at the pivot"
+  this file says            "you asked 1 question in 6 turns, talked 82% of the
+                            words, and never named a day and time"
+
+Only the second is allowed into the learning layer as a number. An LLM judge is
+the right tool for texture and the wrong tool for a longitudinal series: it
+drifts when the model version changes, when the prompt is edited, and when the
+temperature moves, so a rising score can mean the rep improved or can mean the
+judge got generous, and nothing in the data distinguishes the two. `bin/modellab`
+exists in this repo precisely because model pins are perishable. A regex scored
+the same way in July and in December.
+
+So: the model's read is stored, labeled `judge`, and shown to Kenneth. The
+arithmetic below is what `learn.py` regresses against real outcomes.
+
+WHAT IT MEASURES (all six map 1:1 to areas/sales-trainer/rubric.json)
+  gatekeeper_pass     did the rep get past the screen, and how
+  next_step           was a SPECIFIC day/time/duration asked for
+  objection_handling  after each objection, did the next turn engage or fold
+  discovery           question share of the rep's turns
+  opener              first turn: short, reason stated, no pitch-before-permission
+  brevity             talk ratio and filler density
+
+USAGE
+  python bin/trainer/score.py --file rep.json        # score a saved transcript
+  python bin/trainer/score.py --stdin                # score piped JSON
+  echo '...' | python bin/trainer/score.py --stdin --explain
+"""
+import argparse
+import json
+import re
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from _lib import RUBRIC, read_json  # noqa: E402
+
+# =============================================================================
+# LEXICONS
+# =============================================================================
+# A next step is SPECIFIC or it is not a next step. "I'll follow up" and "let's
+# talk soon" are the two most common ways a call ends with nothing, and they read
+# like progress in a note. Only a named day, a clock time, or a bounded duration
+# counts.
+_SPECIFIC_TIME = re.compile(
+    r"\b(?:mon|tues?|wed(?:nes)?|thur?s?|fri)(?:day)?\b"
+    r"|\b(?:tomorrow|this week|next week)\b\s*(?:at|@)?\s*\d"
+    r"|\b\d{1,2}\s*(?::\d{2})?\s*(?:am|pm)\b"
+    r"|\b(?:15|20|30|45|10|60)\s*(?:-|\s)?(?:min(?:ute)?s?)\b",
+    re.I)
+_CALENDAR_VERB = re.compile(
+    r"\b(?:put (?:it |something )?(?:on|in) the calendar|book|schedule|pencil|lock in|"
+    r"grab (?:\d+ )?minutes|send (?:you |the |an )?invite|get (?:you |us )?on the calendar)\b", re.I)
+# A question mark is not a question: "So you're the owner, right?" is a statement.
+# Interrogative openers are what distinguish diagnosis from confirmation-seeking.
+_REAL_QUESTION = re.compile(
+    r"\b(?:what|how|why|when|where|who|which|walk me|tell me|help me understand|"
+    r"how come|what's|how's|how are|how do|what do|who handles|who owns)\b", re.I)
+_FILLER = re.compile(
+    r"\b(?:um|uh|like|you know|basically|actually|honestly|literally|sort of|kind of|"
+    r"i guess|i mean|just wanted|just wondering|i was just|maybe|possibly|hopefully|"
+    r"if that(?:'s| is) (?:ok|okay|alright)|does that make sense|if you don't mind)\b", re.I)
+# The tells of folding: accepting the deflection and closing the call yourself.
+_FOLD = re.compile(
+    r"\b(?:no problem|no worries|sure(?:,| )? (?:i(?:'ll)? )?(?:can )?send|i'?ll send (?:you )?(?:an? )?"
+    r"(?:email|info|something)|sorry to (?:bother|trouble)|i'?ll (?:try|call) back|"
+    r"thanks for your time|have a (?:good|great) (?:day|one)|i'?ll get out of your hair)\b", re.I)
+# Engaging an objection: a question back, a reframe, or a bounded ask.
+_ENGAGE = re.compile(
+    r"\b(?:before i do|happy to(?:,| ) (?:but|though)|can i ask|quick question|"
+    r"so i send the right|what(?:'s| is) the best|who (?:should|would) (?:i|that) )\b", re.I)
+_REASON_FOR_CALL = re.compile(
+    r"\b(?:reason (?:i'?m calling|for (?:my|the) call)|calling (?:you )?(?:about|because|regarding)|"
+    r"i'?ll be (?:quick|brief)|thirty seconds|30 seconds|can i (?:have|borrow|steal))\b", re.I)
+_PITCH = re.compile(
+    r"\b(?:we (?:help|work with|specialize|provide|offer|build)|our (?:platform|software|"
+    r"solution|system|service|company)|i (?:help|work with) (?:companies|firms|brokerages))\b", re.I)
+_GK_ASK = re.compile(
+    r"\b(?:is (?:he|she|they) (?:in|around|available)|could you (?:put me through|connect me|transfer)|"
+    r"(?:can|could|might) i (?:\w+ ){0,2}(?:speak|talk)\b|who(?:ever)? (?:handles|owns|runs|would know))", re.I)
+
+# Objections the PROSPECT can raise, keyed to the mined library so a rep scored
+# here joins cleanly to a real call mined by mine.py. Same vocabulary or no join.
+_OBJECTION_CUES = {
+    "send-me-an-email": re.compile(r"\bsend (?:me |us )?(?:an? )?(?:email|info|something)\b|\bemail (?:me|us|it)\b", re.I),
+    "not-interested-flat": re.compile(r"\bnot interested\b|\bno thanks\b|\bwe'?re (?:all )?set\b", re.I),
+    "not-right-now": re.compile(r"\bnot (?:right now|at the moment)\b|\bbad time\b|\bcall back later\b", re.I),
+    "in-a-meeting": re.compile(r"\bin a meeting\b|\bon a call\b|\bwith a client\b", re.I),
+    "what-is-this-about": re.compile(r"\bwhat(?:'s| is) this (?:about|regarding)\b|\bwho'?s calling\b|\bis (?:he|she) expecting\b", re.I),
+    "already-have": re.compile(r"\balready (?:have|use|using|work)\b|\bwe have (?:someone|a guy|a team)\b", re.I),
+    "no-budget": re.compile(r"\bno budget\b|\btoo expensive\b|\bcan'?t afford\b|\bhow much\b", re.I),
+    "too-small": re.compile(r"\bjust me\b|\btoo small\b|\bone[- ](?:man|person)\b|\bsolo\b", re.I),
+}
+
+WORD = re.compile(r"[A-Za-z']+")
+
+
+def _words(s): return WORD.findall(s or "")
+
+
+def _clamp(x, lo=0.0, hi=1.0): return max(lo, min(hi, x))
+
+
+# =============================================================================
+# DIMENSION SCORERS -- each returns (score 0..1, evidence dict)
+# =============================================================================
+def score_gatekeeper(rep_turns, prospect_turns, persona):
+    """Only scored when the persona actually IS a gatekeeper. Otherwise N/A.
+
+    Scoring a dimension the scenario never exercised is how a rubric fabricates
+    competence: a rep that never met a gatekeeper would otherwise bank a free
+    1.0 on the pipeline's largest wall.
+    """
+    if (persona or {}).get("role") != "gatekeeper":
+        return None, {"n_a": "persona is not a gatekeeper"}
+    joined = " ".join(prospect_turns).lower()
+    passed = bool(re.search(r"\b(?:putting you through|hold on|one (?:sec|moment)|transferring|"
+                            r"let me (?:get|grab|connect)|i'?ll connect)\b", joined))
+    deflected = bool(re.search(r"\bsend (?:me|us|an|it)\b|\bemail\b|\btake a message\b|"
+                               r"\bpass (?:it |the message )?along\b", joined))
+    asked = any(_GK_ASK.search(t) for t in rep_turns)
+    folded = any(_FOLD.search(t) for t in rep_turns)
+    if passed:
+        s = 1.0
+    elif deflected and folded:
+        s = 0.0          # the exact real-tape failure: deflected, accepted, gone
+    elif deflected:
+        s = 0.35
+    else:
+        s = 0.6 if asked else 0.3
+    return s, {"passed": passed, "deflected": deflected, "asked_for_dm": asked, "folded": folded}
+
+
+def score_next_step(rep_turns):
+    text = " ".join(rep_turns)
+    has_time = bool(_SPECIFIC_TIME.search(text))
+    has_verb = bool(_CALENDAR_VERB.search(text))
+    if has_time and has_verb:
+        s = 1.0
+    elif has_time or has_verb:
+        s = 0.55
+    else:
+        s = 0.0
+    return s, {"specific_time": has_time, "calendar_ask": has_verb}
+
+
+def score_objection_handling(turns):
+    """Look at what the rep said in the turn IMMEDIATELY AFTER each objection.
+
+    Handling is a sequence property, not a bag of words. Scoring the transcript
+    as a whole would credit a rep for a good question asked three turns before
+    the objection landed.
+    """
+    events = []
+    for i, t in enumerate(turns):
+        if t["speaker"] != "prospect":
+            continue
+        hits = [k for k, pat in _OBJECTION_CUES.items() if pat.search(t["text"])]
+        if not hits:
+            continue
+        reply = next((turns[j]["text"] for j in range(i + 1, len(turns))
+                      if turns[j]["speaker"] == "rep"), "")
+        engaged = bool(_ENGAGE.search(reply) or _REAL_QUESTION.search(reply))
+        folded = bool(_FOLD.search(reply))
+        # Folding is decisive: a polite exit that contains a question is still an exit.
+        events.append({"objection": hits[0], "engaged": engaged and not folded,
+                       "folded": folded, "no_reply": not reply})
+    if not events:
+        return None, {"n_a": "no objection was raised in this rep"}
+    won = sum(1 for e in events if e["engaged"])
+    return won / len(events), {"events": events, "engaged": won, "total": len(events)}
+
+
+def score_discovery(rep_turns):
+    if not rep_turns:
+        return 0.0, {"questions": 0, "turns": 0}
+    q = sum(1 for t in rep_turns if _REAL_QUESTION.search(t))
+    rate = q / len(rep_turns)
+    # 50% of turns carrying a real question is a strong discovery call; cap there
+    # rather than rewarding an interrogation.
+    return _clamp(rate / 0.5), {"questions": q, "turns": len(rep_turns), "rate": round(rate, 3)}
+
+
+def score_opener(rep_turns):
+    if not rep_turns:
+        return 0.0, {"n_a": "no rep turn"}
+    first = rep_turns[0]
+    n = len(_words(first))
+    reason = bool(_REASON_FOR_CALL.search(first))
+    pitched = bool(_PITCH.search(first))
+    # Under ~45 words is a real opener; past that it is a monologue.
+    brevity = _clamp(1.0 - max(0, n - 45) / 55.0)
+    s = 0.5 * brevity + 0.35 * (1.0 if reason else 0.0) + 0.15 * (0.0 if pitched else 1.0)
+    return s, {"words": n, "stated_reason": reason, "pitched_early": pitched}
+
+
+def score_brevity(rep_turns, prospect_turns):
+    rw = sum(len(_words(t)) for t in rep_turns)
+    pw = sum(len(_words(t)) for t in prospect_turns)
+    total = rw + pw
+    ratio = rw / total if total else 1.0
+    # A cold call is not a 50/50 conversation -- the rep opens and closes. ~55%
+    # is the target; penalize the distance from it in either direction.
+    ratio_score = _clamp(1.0 - abs(ratio - 0.55) / 0.35)
+    fillers = sum(len(_FILLER.findall(t)) for t in rep_turns)
+    filler_rate = fillers / rw if rw else 0.0
+    filler_score = _clamp(1.0 - filler_rate / 0.06)
+    return 0.6 * ratio_score + 0.4 * filler_score, {
+        "talk_ratio": round(ratio, 3), "fillers": fillers,
+        "filler_per_100w": round(filler_rate * 100, 2)}
+
+
+# =============================================================================
+def load_rubric():
+    r = read_json(RUBRIC, default=None)
+    if not r:
+        raise SystemExit("rubric.json missing -- areas/sales-trainer/rubric.json")
+    return r
+
+
+def score_rep(rep: dict) -> dict:
+    """rep = {persona: {...}, turns: [{speaker: rep|prospect, text}], ...}"""
+    rubric = load_rubric()
+    turns = [t for t in rep.get("turns", [])
+             if isinstance(t, dict) and t.get("speaker") in ("rep", "prospect") and t.get("text")]
+    rep_turns = [t["text"] for t in turns if t["speaker"] == "rep"]
+    pro_turns = [t["text"] for t in turns if t["speaker"] == "prospect"]
+    persona = rep.get("persona") or {}
+
+    raw = {
+        "gatekeeper_pass": score_gatekeeper(rep_turns, pro_turns, persona),
+        "next_step": score_next_step(rep_turns),
+        "objection_handling": score_objection_handling(turns),
+        "discovery": score_discovery(rep_turns),
+        "opener": score_opener(rep_turns),
+        "brevity": score_brevity(rep_turns, pro_turns),
+    }
+
+    dims, weighted, applied_w = {}, 0.0, 0.0
+    for d in rubric["dimensions"]:
+        did = d["id"]
+        s, ev = raw.get(did, (None, {}))
+        dims[did] = {"score": None if s is None else round(s, 3),
+                     "weight": d["weight"], "label": d["label"], "evidence": ev,
+                     "applicable": s is not None}
+        if s is not None:
+            weighted += s * d["weight"]
+            applied_w += d["weight"]
+
+    # RENORMALIZE over applicable dimensions only. Without this, a rep where no
+    # objection was raised scores as if it failed objection handling -- the
+    # trainer would teach that avoiding objections is the way to a high score,
+    # which is the exact opposite of the lesson.
+    overall = (weighted / applied_w) if applied_w else 0.0
+
+    return {
+        "overall": round(overall, 3),
+        "weight_applied": round(applied_w, 3),
+        "dimensions": dims,
+        "objections_raised": sorted({e["objection"] for d in [raw["objection_handling"][1]]
+                                     for e in d.get("events", [])}),
+        "turn_count": len(turns),
+        "rubric_version": rubric.get("version"),
+        "method": "deterministic",
+    }
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--file")
+    ap.add_argument("--stdin", action="store_true")
+    ap.add_argument("--explain", action="store_true")
+    a = ap.parse_args()
+
+    if a.stdin:
+        rep = json.load(sys.stdin)
+    elif a.file:
+        rep = read_json(a.file)
+    else:
+        raise SystemExit("pass --file <rep.json> or --stdin")
+
+    out = score_rep(rep)
+    if a.explain:
+        print(f"\n  OVERALL {out['overall']:.2f}   ({out['turn_count']} turns, "
+              f"{out['weight_applied']:.0%} of rubric weight applicable)\n")
+        for did, d in out["dimensions"].items():
+            if not d["applicable"]:
+                print(f"  {d['label']:<34}   n/a   ({d['evidence'].get('n_a','')})")
+                continue
+            bar = "#" * int(round(d["score"] * 20))
+            print(f"  {d['label']:<34} {d['score']:.2f}  {bar}")
+            print(f"      {json.dumps(d['evidence'], ensure_ascii=False)}")
+        if out["objections_raised"]:
+            print(f"\n  objections raised: {', '.join(out['objections_raised'])}")
+        print()
+    else:
+        print(json.dumps(out, indent=2, ensure_ascii=False))
+
+
+if __name__ == "__main__":
+    main()

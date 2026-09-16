@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "generated": "2026-09-16",
+  "ratified_by_kenneth": false,
+  "_why_weights_look_like_this": [
+    "These are PRIORS, not findings. They are set from Kenneth's own recovered tape",
+    "(99 call outcomes mined out of areas/auctus/lambo/log.csv on 2026-09-16), not from",
+    "a sales curriculum. On that tape: 55% of every connected call ended at a",
+    "gatekeeper, 44% went to voicemail, and 53 connects produced 0 booked meetings.",
+    "So gatekeeper_pass and next_step carry the most weight and price/budget carries",
+    "none -- he has never once been price-objected. bin/trainer/learn.py re-derives",
+    "every weight from measured outcomes once the sample gate is met and stages the",
+    "result; it never edits this file directly."
+  ],
+  "dimensions": [
+    {
+      "id": "gatekeeper_pass",
+      "label": "Gatekeeper pass",
+      "weight": 0.25,
+      "why": "55% of connected calls on the real tape ended at a gatekeeper. It is the single largest wall in this pipeline and the one a script can actually move.",
+      "measured_by": "deterministic",
+      "prior_source": "mined:2026-09-16 n=53 connects"
+    },
+    {
+      "id": "next_step",
+      "label": "Specific next step asked for",
+      "weight": 0.25,
+      "why": "53 connects produced 0 booked meetings. A call that ends without a named day and time is a call that ends.",
+      "measured_by": "deterministic",
+      "prior_source": "mined:2026-09-16 n=53 connects, 0 meetings"
+    },
+    {
+      "id": "objection_handling",
+      "label": "Objection engaged, not accepted",
+      "weight": 0.2,
+      "why": "The top mined objection is 'send me an email' -- a deflection that reads as politeness and functions as a hang-up. Accepting it is the default failure.",
+      "measured_by": "deterministic",
+      "prior_source": "mined:2026-09-16 n=6 send-me-an-email"
+    },
+    {
+      "id": "discovery",
+      "label": "Questions asked",
+      "weight": 0.15,
+      "why": "Diagnosis before prescription. Measured as question share of Kenneth's turns, not as a vibe.",
+      "measured_by": "deterministic",
+      "prior_source": "prior:published-b2b"
+    },
+    {
+      "id": "opener",
+      "label": "First ten seconds",
+      "weight": 0.1,
+      "why": "The opener decides whether there is a call at all. Scored on brevity, a stated reason for the call, and not pitching before permission.",
+      "measured_by": "deterministic",
+      "prior_source": "prior:published-b2b"
+    },
+    {
+      "id": "brevity",
+      "label": "Brevity and no hedging",
+      "weight": 0.05,
+      "why": "Talk ratio and filler. Real weight is low because it is a symptom, not a cause -- it moves when the others do.",
+      "measured_by": "deterministic",
+      "prior_source": "prior:published-b2b"
+    }
+  ],
+  "judge_dimensions": [
+    {
+      "id": "realism",
+      "label": "Would this have worked on a real person",
+      "why": "The one thing arithmetic cannot score. Produced by the roleplay model, stored SEPARATELY, and never blended into the deterministic score -- an LLM judge drifts between model versions and a regex does not."
+    }
+  ]
+}

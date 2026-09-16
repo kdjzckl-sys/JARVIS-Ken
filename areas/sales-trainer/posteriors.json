@@ -1,0 +1,208 @@
+{
+  "generated": "2026-09-16",
+  "inputs": {
+    "reps": 0,
+    "real_calls": 99,
+    "connected_calls": 53,
+    "logged_calls": 1,
+    "mined_calls": 98
+  },
+  "posteriors": {
+    "gatekeeper_pass": {
+      "label": "Gatekeeper pass",
+      "weight": 0.25,
+      "posterior": 0.2,
+      "n": 0,
+      "observed_mean": null,
+      "prior": 0.2,
+      "prior_source": "tape:2026-09-16 29 gatekeeper contacts, 0 recorded passes",
+      "confidence": "prior",
+      "trend": null,
+      "trend_note": "needs 10 reps on this dimension (has 0)"
+    },
+    "next_step": {
+      "label": "Specific next step asked for",
+      "weight": 0.25,
+      "posterior": 0.1,
+      "n": 0,
+      "observed_mean": null,
+      "prior": 0.1,
+      "prior_source": "tape:2026-09-16 53 connects, 0 booked meetings",
+      "confidence": "prior",
+      "trend": null,
+      "trend_note": "needs 10 reps on this dimension (has 0)"
+    },
+    "objection_handling": {
+      "label": "Objection engaged, not accepted",
+      "weight": 0.2,
+      "posterior": 0.35,
+      "n": 0,
+      "observed_mean": null,
+      "prior": 0.35,
+      "prior_source": "tape:2026-09-16 top objection 'send-me-an-email' accepted in every recorded instance",
+      "confidence": "prior",
+      "trend": null,
+      "trend_note": "needs 10 reps on this dimension (has 0)"
+    },
+    "discovery": {
+      "label": "Questions asked",
+      "weight": 0.15,
+      "posterior": 0.4,
+      "n": 0,
+      "observed_mean": null,
+      "prior": 0.4,
+      "prior_source": "prior:published-b2b",
+      "confidence": "prior",
+      "trend": null,
+      "trend_note": "needs 10 reps on this dimension (has 0)"
+    },
+    "opener": {
+      "label": "First ten seconds",
+      "weight": 0.1,
+      "posterior": 0.5,
+      "n": 0,
+      "observed_mean": null,
+      "prior": 0.5,
+      "prior_source": "prior:published-b2b",
+      "confidence": "prior",
+      "trend": null,
+      "trend_note": "needs 10 reps on this dimension (has 0)"
+    },
+    "brevity": {
+      "label": "Brevity and no hedging",
+      "weight": 0.05,
+      "posterior": 0.5,
+      "n": 0,
+      "observed_mean": null,
+      "prior": 0.5,
+      "prior_source": "prior:published-b2b",
+      "confidence": "prior",
+      "trend": null,
+      "trend_note": "needs 10 reps on this dimension (has 0)"
+    }
+  },
+  "focus_dimension": {
+    "id": "next_step",
+    "label": "Specific next step asked for",
+    "posterior": 0.1,
+    "confidence": "prior"
+  },
+  "drill_queue_mode": "frequency-only",
+  "drill_queue": [
+    {
+      "objection": "send-me-an-email",
+      "priority": 0.2294,
+      "real_frequency": 0.353,
+      "real_count": 6,
+      "handled_posterior": 0.35,
+      "reps_seen": 0,
+      "confidence": "prior",
+      "what_it_is": "The gatekeeper (or the DM) converts a live call into an inbox item.",
+      "source": "mined"
+    },
+    {
+      "objection": "in-a-meeting",
+      "priority": 0.1912,
+      "real_frequency": 0.294,
+      "real_count": 5,
+      "handled_posterior": 0.35,
+      "reps_seen": 0,
+      "confidence": "prior",
+      "what_it_is": "The decision-maker is physically unavailable; the call becomes a scheduling problem.",
+      "source": "mined"
+    },
+    {
+      "objection": "not-interested-flat",
+      "priority": 0.1529,
+      "real_frequency": 0.235,
+      "real_count": 4,
+      "handled_posterior": 0.35,
+      "reps_seen": 0,
+      "confidence": "prior",
+      "what_it_is": "A flat refusal with no reason attached, often inside the first ten seconds.",
+      "source": "mined"
+    },
+    {
+      "objection": "unpredictable-dm",
+      "priority": 0.0765,
+      "real_frequency": 0.118,
+      "real_count": 2,
+      "handled_posterior": 0.35,
+      "reps_seen": 0,
+      "confidence": "prior",
+      "what_it_is": "The DM has no fixed desk time -- a broker or owner who is rarely at a phone.",
+      "source": "mined"
+    },
+    {
+      "objection": "not-right-now",
+      "priority": 0.0065,
+      "real_frequency": 0.0,
+      "real_count": 0,
+      "handled_posterior": 0.35,
+      "reps_seen": 0,
+      "confidence": "prior",
+      "what_it_is": "A timing deferral -- the softest no and the easiest one to accept too early.",
+      "source": "declared-unobserved"
+    },
+    {
+      "objection": "too-small",
+      "priority": 0.0065,
+      "real_frequency": 0.0,
+      "real_count": 0,
+      "handled_posterior": 0.35,
+      "reps_seen": 0,
+      "confidence": "prior",
+      "what_it_is": "The prospect self-disqualifies on size before hearing the offer.",
+      "source": "declared-unobserved"
+    },
+    {
+      "objection": "already-have",
+      "priority": 0.0065,
+      "real_frequency": 0.0,
+      "real_count": 0,
+      "handled_posterior": 0.35,
+      "reps_seen": 0,
+      "confidence": "prior",
+      "what_it_is": "An incumbent -- internal or a vendor -- is already named as the answer.",
+      "source": "declared-unobserved"
+    },
+    {
+      "objection": "no-budget",
+      "priority": 0.0065,
+      "real_frequency": 0.0,
+      "real_count": 0,
+      "handled_posterior": 0.35,
+      "reps_seen": 0,
+      "confidence": "prior",
+      "what_it_is": "A price or budget refusal.",
+      "source": "declared-unobserved"
+    },
+    {
+      "objection": "what-is-this-about",
+      "priority": 0.0065,
+      "real_frequency": 0.0,
+      "real_count": 0,
+      "handled_posterior": 0.35,
+      "reps_seen": 0,
+      "confidence": "prior",
+      "what_it_is": "The gatekeeper's screening question -- the single most common live moment on this tape.",
+      "source": "declared-unobserved"
+    }
+  ],
+  "join": {
+    "status": "INSUFFICIENT",
+    "gate": {
+      "reps": 0,
+      "reps_required": 20,
+      "connected_calls": 53,
+      "calls_required": 25,
+      "window_days": 30
+    },
+    "why": "The join needs reps, real calls, and calendar time between them. Until then no causal claim is made -- and none should be.",
+    "dimensions": {}
+  },
+  "weight_proposal": {
+    "status": "INSUFFICIENT",
+    "why": "weights only move on a measured join, never on rep scores alone. A dimension can be practised to 1.0 and still predict nothing."
+  }
+}

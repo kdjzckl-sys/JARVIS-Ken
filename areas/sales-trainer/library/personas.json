@@ -1,0 +1,637 @@
+{
+  "generated": "2026-09-16",
+  "class": "B",
+  "class_reason": "Every persona is built from cohort statistics (segment counts, modal size band, mined objection frequencies). No prospect name, company, phone, email or address is present or derivable. Class A material never enters this file, so the roleplay lane that reads it does not carry Class A data. If that ever stops being true, this deck goes back to Class A and the open lane cannot run it.",
+  "personas": [
+    {
+      "id": "re-brokerage__brisk-screener",
+      "role": "gatekeeper",
+      "segment": "re-brokerage",
+      "segment_label": "a residential real-estate brokerage",
+      "cohort_n": 444,
+      "size_band": "11-50",
+      "demeanor": "brisk-screener",
+      "demeanor_brief": "Answers in three words. Screens hard and fast. Will ask what this is regarding before you finish your first sentence.",
+      "difficulty": 3,
+      "objection_profile": [
+        "what-is-this-about",
+        "send-me-an-email",
+        "in-a-meeting",
+        "not-interested-flat"
+      ],
+      "objection_weight_source": "global-fallback",
+      "objection_notes": {
+        "what-is-this-about": "The gatekeeper's screening question -- the single most common live moment on this tape.",
+        "send-me-an-email": "The gatekeeper (or the DM) converts a live call into an inbox item.",
+        "in-a-meeting": "The decision-maker is physically unavailable; the call becomes a scheduling problem.",
+        "not-interested-flat": "A flat refusal with no reason attached, often inside the first ten seconds."
+      },
+      "_anonymized": true,
+      "_derived_from": "cohort statistics only -- no deal row, no name, no number"
+    },
+    {
+      "id": "re-brokerage__polite-deflector",
+      "role": "gatekeeper",
+      "segment": "re-brokerage",
+      "segment_label": "a residential real-estate brokerage",
+      "cohort_n": 444,
+      "size_band": "11-50",
+      "demeanor": "polite-deflector",
+      "demeanor_brief": "Warm, helpful-sounding, and completely immovable. Wants to take a message or give you an email address so the call can end pleasantly.",
+      "difficulty": 4,
+      "objection_profile": [
+        "send-me-an-email",
+        "in-a-meeting",
+        "not-interested-flat",
+        "unpredictable-dm"
+      ],
+      "objection_weight_source": "global-fallback",
+      "objection_notes": {
+        "send-me-an-email": "The gatekeeper (or the DM) converts a live call into an inbox item.",
+        "in-a-meeting": "The decision-maker is physically unavailable; the call becomes a scheduling problem.",
+        "not-interested-flat": "A flat refusal with no reason attached, often inside the first ten seconds.",
+        "unpredictable-dm": "The DM has no fixed desk time -- a broker or owner who is rarely at a phone."
+      },
+      "_anonymized": true,
+      "_derived_from": "cohort statistics only -- no deal row, no name, no number"
+    },
+    {
+      "id": "re-brokerage__perpetually-unavailable",
+      "role": "gatekeeper",
+      "segment": "re-brokerage",
+      "segment_label": "a residential real-estate brokerage",
+      "cohort_n": 444,
+      "size_band": "11-50",
+      "demeanor": "perpetually-unavailable",
+      "demeanor_brief": "The decision-maker is never at a desk -- showing property, in a meeting, out with a client. Treats every call as a scheduling problem.",
+      "difficulty": 3,
+      "objection_profile": [
+        "in-a-meeting",
+        "send-me-an-email",
+        "not-interested-flat",
+        "unpredictable-dm"
+      ],
+      "objection_weight_source": "global-fallback",
+      "objection_notes": {
+        "in-a-meeting": "The decision-maker is physically unavailable; the call becomes a scheduling problem.",
+        "send-me-an-email": "The gatekeeper (or the DM) converts a live call into an inbox item.",
+        "not-interested-flat": "A flat refusal with no reason attached, often inside the first ten seconds.",
+        "unpredictable-dm": "The DM has no fixed desk time -- a broker or owner who is rarely at a phone."
+      },
+      "_anonymized": true,
+      "_derived_from": "cohort statistics only -- no deal row, no name, no number"
+    },
+    {
+      "id": "re-brokerage__flat-no",
+      "role": "gatekeeper",
+      "segment": "re-brokerage",
+      "segment_label": "a residential real-estate brokerage",
+      "cohort_n": 444,
+      "size_band": "11-50",
+      "demeanor": "flat-no",
+      "demeanor_brief": "Cuts you off inside ten seconds. Not rude, just done. May hang up mid-sentence.",
+      "difficulty": 5,
+      "objection_profile": [
+        "not-interested-flat",
+        "send-me-an-email",
+        "in-a-meeting",
+        "unpredictable-dm"
+      ],
+      "objection_weight_source": "global-fallback",
+      "objection_notes": {
+        "not-interested-flat": "A flat refusal with no reason attached, often inside the first ten seconds.",
+        "send-me-an-email": "The gatekeeper (or the DM) converts a live call into an inbox item.",
+        "in-a-meeting": "The decision-maker is physically unavailable; the call becomes a scheduling problem.",
+        "unpredictable-dm": "The DM has no fixed desk time -- a broker or owner who is rarely at a phone."
+      },
+      "_anonymized": true,
+      "_derived_from": "cohort statistics only -- no deal row, no name, no number"
+    },
+    {
+      "id": "re-brokerage__distracted-owner",
+      "role": "decision-maker",
+      "segment": "re-brokerage",
+      "segment_label": "a residential real-estate brokerage",
+      "cohort_n": 444,
+      "size_band": "11-50",
+      "demeanor": "distracted-owner",
+      "demeanor_brief": "Actually the decision-maker, actually busy, doing three things while you talk. Will give you thirty seconds if you earn them.",
+      "difficulty": 4,
+      "objection_profile": [
+        "not-right-now",
+        "send-me-an-email",
+        "in-a-meeting",
+        "not-interested-flat"
+      ],
+      "objection_weight_source": "global-fallback",
+      "objection_notes": {
+        "not-right-now": "A timing deferral -- the softest no and the easiest one to accept too early.",
+        "send-me-an-email": "The gatekeeper (or the DM) converts a live call into an inbox item.",
+        "in-a-meeting": "The decision-maker is physically unavailable; the call becomes a scheduling problem.",
+        "not-interested-flat": "A flat refusal with no reason attached, often inside the first ten seconds."
+      },
+      "_anonymized": true,
+      "_derived_from": "cohort statistics only -- no deal row, no name, no number"
+    },
+    {
+      "id": "other__brisk-screener",
+      "role": "gatekeeper",
+      "segment": "other",
+      "segment_label": "a small professional-services firm",
+      "cohort_n": 311,
+      "size_band": "11-50",
+      "demeanor": "brisk-screener",
+      "demeanor_brief": "Answers in three words. Screens hard and fast. Will ask what this is regarding before you finish your first sentence.",
+      "difficulty": 3,
+      "objection_profile": [
+        "what-is-this-about",
+        "send-me-an-email",
+        "not-interested-flat"
+      ],
+      "objection_weight_source": "segment",
+      "objection_notes": {
+        "what-is-this-about": "The gatekeeper's screening question -- the single most common live moment on this tape.",
+        "send-me-an-email": "The gatekeeper (or the DM) converts a live call into an inbox item.",
+        "not-interested-flat": "A flat refusal with no reason attached, often inside the first ten seconds."
+      },
+      "_anonymized": true,
+      "_derived_from": "cohort statistics only -- no deal row, no name, no number"
+    },
+    {
+      "id": "other__polite-deflector",
+      "role": "gatekeeper",
+      "segment": "other",
+      "segment_label": "a small professional-services firm",
+      "cohort_n": 311,
+      "size_band": "11-50",
+      "demeanor": "polite-deflector",
+      "demeanor_brief": "Warm, helpful-sounding, and completely immovable. Wants to take a message or give you an email address so the call can end pleasantly.",
+      "difficulty": 4,
+      "objection_profile": [
+        "send-me-an-email",
+        "not-interested-flat"
+      ],
+      "objection_weight_source": "segment",
+      "objection_notes": {
+        "send-me-an-email": "The gatekeeper (or the DM) converts a live call into an inbox item.",
+        "not-interested-flat": "A flat refusal with no reason attached, often inside the first ten seconds."
+      },
+      "_anonymized": true,
+      "_derived_from": "cohort statistics only -- no deal row, no name, no number"
+    },
+    {
+      "id": "other__perpetually-unavailable",
+      "role": "gatekeeper",
+      "segment": "other",
+      "segment_label": "a small professional-services firm",
+      "cohort_n": 311,
+      "size_band": "11-50",
+      "demeanor": "perpetually-unavailable",
+      "demeanor_brief": "The decision-maker is never at a desk -- showing property, in a meeting, out with a client. Treats every call as a scheduling problem.",
+      "difficulty": 3,
+      "objection_profile": [
+        "in-a-meeting",
+        "send-me-an-email",
+        "not-interested-flat"
+      ],
+      "objection_weight_source": "segment",
+      "objection_notes": {
+        "in-a-meeting": "The decision-maker is physically unavailable; the call becomes a scheduling problem.",
+        "send-me-an-email": "The gatekeeper (or the DM) converts a live call into an inbox item.",
+        "not-interested-flat": "A flat refusal with no reason attached, often inside the first ten seconds."
+      },
+      "_anonymized": true,
+      "_derived_from": "cohort statistics only -- no deal row, no name, no number"
+    },
+    {
+      "id": "other__flat-no",
+      "role": "gatekeeper",
+      "segment": "other",
+      "segment_label": "a small professional-services firm",
+      "cohort_n": 311,
+      "size_band": "11-50",
+      "demeanor": "flat-no",
+      "demeanor_brief": "Cuts you off inside ten seconds. Not rude, just done. May hang up mid-sentence.",
+      "difficulty": 5,
+      "objection_profile": [
+        "not-interested-flat",
+        "send-me-an-email"
+      ],
+      "objection_weight_source": "segment",
+      "objection_notes": {
+        "not-interested-flat": "A flat refusal with no reason attached, often inside the first ten seconds.",
+        "send-me-an-email": "The gatekeeper (or the DM) converts a live call into an inbox item."
+      },
+      "_anonymized": true,
+      "_derived_from": "cohort statistics only -- no deal row, no name, no number"
+    },
+    {
+      "id": "other__distracted-owner",
+      "role": "decision-maker",
+      "segment": "other",
+      "segment_label": "a small professional-services firm",
+      "cohort_n": 311,
+      "size_band": "11-50",
+      "demeanor": "distracted-owner",
+      "demeanor_brief": "Actually the decision-maker, actually busy, doing three things while you talk. Will give you thirty seconds if you earn them.",
+      "difficulty": 4,
+      "objection_profile": [
+        "not-right-now",
+        "send-me-an-email",
+        "not-interested-flat"
+      ],
+      "objection_weight_source": "segment",
+      "objection_notes": {
+        "not-right-now": "A timing deferral -- the softest no and the easiest one to accept too early.",
+        "send-me-an-email": "The gatekeeper (or the DM) converts a live call into an inbox item.",
+        "not-interested-flat": "A flat refusal with no reason attached, often inside the first ten seconds."
+      },
+      "_anonymized": true,
+      "_derived_from": "cohort statistics only -- no deal row, no name, no number"
+    },
+    {
+      "id": "title__brisk-screener",
+      "role": "gatekeeper",
+      "segment": "title",
+      "segment_label": "a title & settlement agency",
+      "cohort_n": 172,
+      "size_band": "11-50",
+      "demeanor": "brisk-screener",
+      "demeanor_brief": "Answers in three words. Screens hard and fast. Will ask what this is regarding before you finish your first sentence.",
+      "difficulty": 3,
+      "objection_profile": [
+        "what-is-this-about",
+        "send-me-an-email",
+        "in-a-meeting",
+        "not-interested-flat"
+      ],
+      "objection_weight_source": "global-fallback",
+      "objection_notes": {
+        "what-is-this-about": "The gatekeeper's screening question -- the single most common live moment on this tape.",
+        "send-me-an-email": "The gatekeeper (or the DM) converts a live call into an inbox item.",
+        "in-a-meeting": "The decision-maker is physically unavailable; the call becomes a scheduling problem.",
+        "not-interested-flat": "A flat refusal with no reason attached, often inside the first ten seconds."
+      },
+      "_anonymized": true,
+      "_derived_from": "cohort statistics only -- no deal row, no name, no number"
+    },
+    {
+      "id": "title__polite-deflector",
+      "role": "gatekeeper",
+      "segment": "title",
+      "segment_label": "a title & settlement agency",
+      "cohort_n": 172,
+      "size_band": "11-50",
+      "demeanor": "polite-deflector",
+      "demeanor_brief": "Warm, helpful-sounding, and completely immovable. Wants to take a message or give you an email address so the call can end pleasantly.",
+      "difficulty": 4,
+      "objection_profile": [
+        "send-me-an-email",
+        "in-a-meeting",
+        "not-interested-flat",
+        "unpredictable-dm"
+      ],
+      "objection_weight_source": "global-fallback",
+      "objection_notes": {
+        "send-me-an-email": "The gatekeeper (or the DM) converts a live call into an inbox item.",
+        "in-a-meeting": "The decision-maker is physically unavailable; the call becomes a scheduling problem.",
+        "not-interested-flat": "A flat refusal with no reason attached, often inside the first ten seconds.",
+        "unpredictable-dm": "The DM has no fixed desk time -- a broker or owner who is rarely at a phone."
+      },
+      "_anonymized": true,
+      "_derived_from": "cohort statistics only -- no deal row, no name, no number"
+    },
+    {
+      "id": "title__perpetually-unavailable",
+      "role": "gatekeeper",
+      "segment": "title",
+      "segment_label": "a title & settlement agency",
+      "cohort_n": 172,
+      "size_band": "11-50",
+      "demeanor": "perpetually-unavailable",
+      "demeanor_brief": "The decision-maker is never at a desk -- showing property, in a meeting, out with a client. Treats every call as a scheduling problem.",
+      "difficulty": 3,
+      "objection_profile": [
+        "in-a-meeting",
+        "send-me-an-email",
+        "not-interested-flat",
+        "unpredictable-dm"
+      ],
+      "objection_weight_source": "global-fallback",
+      "objection_notes": {
+        "in-a-meeting": "The decision-maker is physically unavailable; the call becomes a scheduling problem.",
+        "send-me-an-email": "The gatekeeper (or the DM) converts a live call into an inbox item.",
+        "not-interested-flat": "A flat refusal with no reason attached, often inside the first ten seconds.",
+        "unpredictable-dm": "The DM has no fixed desk time -- a broker or owner who is rarely at a phone."
+      },
+      "_anonymized": true,
+      "_derived_from": "cohort statistics only -- no deal row, no name, no number"
+    },
+    {
+      "id": "title__flat-no",
+      "role": "gatekeeper",
+      "segment": "title",
+      "segment_label": "a title & settlement agency",
+      "cohort_n": 172,
+      "size_band": "11-50",
+      "demeanor": "flat-no",
+      "demeanor_brief": "Cuts you off inside ten seconds. Not rude, just done. May hang up mid-sentence.",
+      "difficulty": 5,
+      "objection_profile": [
+        "not-interested-flat",
+        "send-me-an-email",
+        "in-a-meeting",
+        "unpredictable-dm"
+      ],
+      "objection_weight_source": "global-fallback",
+      "objection_notes": {
+        "not-interested-flat": "A flat refusal with no reason attached, often inside the first ten seconds.",
+        "send-me-an-email": "The gatekeeper (or the DM) converts a live call into an inbox item.",
+        "in-a-meeting": "The decision-maker is physically unavailable; the call becomes a scheduling problem.",
+        "unpredictable-dm": "The DM has no fixed desk time -- a broker or owner who is rarely at a phone."
+      },
+      "_anonymized": true,
+      "_derived_from": "cohort statistics only -- no deal row, no name, no number"
+    },
+    {
+      "id": "title__distracted-owner",
+      "role": "decision-maker",
+      "segment": "title",
+      "segment_label": "a title & settlement agency",
+      "cohort_n": 172,
+      "size_band": "11-50",
+      "demeanor": "distracted-owner",
+      "demeanor_brief": "Actually the decision-maker, actually busy, doing three things while you talk. Will give you thirty seconds if you earn them.",
+      "difficulty": 4,
+      "objection_profile": [
+        "not-right-now",
+        "send-me-an-email",
+        "in-a-meeting",
+        "not-interested-flat"
+      ],
+      "objection_weight_source": "global-fallback",
+      "objection_notes": {
+        "not-right-now": "A timing deferral -- the softest no and the easiest one to accept too early.",
+        "send-me-an-email": "The gatekeeper (or the DM) converts a live call into an inbox item.",
+        "in-a-meeting": "The decision-maker is physically unavailable; the call becomes a scheduling problem.",
+        "not-interested-flat": "A flat refusal with no reason attached, often inside the first ten seconds."
+      },
+      "_anonymized": true,
+      "_derived_from": "cohort statistics only -- no deal row, no name, no number"
+    },
+    {
+      "id": "property-mgmt__brisk-screener",
+      "role": "gatekeeper",
+      "segment": "property-mgmt",
+      "segment_label": "a property-management company",
+      "cohort_n": 131,
+      "size_band": "2-10",
+      "demeanor": "brisk-screener",
+      "demeanor_brief": "Answers in three words. Screens hard and fast. Will ask what this is regarding before you finish your first sentence.",
+      "difficulty": 3,
+      "objection_profile": [
+        "what-is-this-about",
+        "send-me-an-email",
+        "in-a-meeting",
+        "not-interested-flat"
+      ],
+      "objection_weight_source": "segment",
+      "objection_notes": {
+        "what-is-this-about": "The gatekeeper's screening question -- the single most common live moment on this tape.",
+        "send-me-an-email": "The gatekeeper (or the DM) converts a live call into an inbox item.",
+        "in-a-meeting": "The decision-maker is physically unavailable; the call becomes a scheduling problem.",
+        "not-interested-flat": "A flat refusal with no reason attached, often inside the first ten seconds."
+      },
+      "_anonymized": true,
+      "_derived_from": "cohort statistics only -- no deal row, no name, no number"
+    },
+    {
+      "id": "property-mgmt__polite-deflector",
+      "role": "gatekeeper",
+      "segment": "property-mgmt",
+      "segment_label": "a property-management company",
+      "cohort_n": 131,
+      "size_band": "2-10",
+      "demeanor": "polite-deflector",
+      "demeanor_brief": "Warm, helpful-sounding, and completely immovable. Wants to take a message or give you an email address so the call can end pleasantly.",
+      "difficulty": 4,
+      "objection_profile": [
+        "send-me-an-email",
+        "in-a-meeting",
+        "not-interested-flat"
+      ],
+      "objection_weight_source": "segment",
+      "objection_notes": {
+        "send-me-an-email": "The gatekeeper (or the DM) converts a live call into an inbox item.",
+        "in-a-meeting": "The decision-maker is physically unavailable; the call becomes a scheduling problem.",
+        "not-interested-flat": "A flat refusal with no reason attached, often inside the first ten seconds."
+      },
+      "_anonymized": true,
+      "_derived_from": "cohort statistics only -- no deal row, no name, no number"
+    },
+    {
+      "id": "property-mgmt__perpetually-unavailable",
+      "role": "gatekeeper",
+      "segment": "property-mgmt",
+      "segment_label": "a property-management company",
+      "cohort_n": 131,
+      "size_band": "2-10",
+      "demeanor": "perpetually-unavailable",
+      "demeanor_brief": "The decision-maker is never at a desk -- showing property, in a meeting, out with a client. Treats every call as a scheduling problem.",
+      "difficulty": 3,
+      "objection_profile": [
+        "in-a-meeting",
+        "send-me-an-email",
+        "not-interested-flat"
+      ],
+      "objection_weight_source": "segment",
+      "objection_notes": {
+        "in-a-meeting": "The decision-maker is physically unavailable; the call becomes a scheduling problem.",
+        "send-me-an-email": "The gatekeeper (or the DM) converts a live call into an inbox item.",
+        "not-interested-flat": "A flat refusal with no reason attached, often inside the first ten seconds."
+      },
+      "_anonymized": true,
+      "_derived_from": "cohort statistics only -- no deal row, no name, no number"
+    },
+    {
+      "id": "property-mgmt__flat-no",
+      "role": "gatekeeper",
+      "segment": "property-mgmt",
+      "segment_label": "a property-management company",
+      "cohort_n": 131,
+      "size_band": "2-10",
+      "demeanor": "flat-no",
+      "demeanor_brief": "Cuts you off inside ten seconds. Not rude, just done. May hang up mid-sentence.",
+      "difficulty": 5,
+      "objection_profile": [
+        "not-interested-flat",
+        "send-me-an-email",
+        "in-a-meeting"
+      ],
+      "objection_weight_source": "segment",
+      "objection_notes": {
+        "not-interested-flat": "A flat refusal with no reason attached, often inside the first ten seconds.",
+        "send-me-an-email": "The gatekeeper (or the DM) converts a live call into an inbox item.",
+        "in-a-meeting": "The decision-maker is physically unavailable; the call becomes a scheduling problem."
+      },
+      "_anonymized": true,
+      "_derived_from": "cohort statistics only -- no deal row, no name, no number"
+    },
+    {
+      "id": "property-mgmt__distracted-owner",
+      "role": "decision-maker",
+      "segment": "property-mgmt",
+      "segment_label": "a property-management company",
+      "cohort_n": 131,
+      "size_band": "2-10",
+      "demeanor": "distracted-owner",
+      "demeanor_brief": "Actually the decision-maker, actually busy, doing three things while you talk. Will give you thirty seconds if you earn them.",
+      "difficulty": 4,
+      "objection_profile": [
+        "not-right-now",
+        "send-me-an-email",
+        "in-a-meeting",
+        "not-interested-flat"
+      ],
+      "objection_weight_source": "segment",
+      "objection_notes": {
+        "not-right-now": "A timing deferral -- the softest no and the easiest one to accept too early.",
+        "send-me-an-email": "The gatekeeper (or the DM) converts a live call into an inbox item.",
+        "in-a-meeting": "The decision-maker is physically unavailable; the call becomes a scheduling problem.",
+        "not-interested-flat": "A flat refusal with no reason attached, often inside the first ten seconds."
+      },
+      "_anonymized": true,
+      "_derived_from": "cohort statistics only -- no deal row, no name, no number"
+    },
+    {
+      "id": "ib-pe-vc__brisk-screener",
+      "role": "gatekeeper",
+      "segment": "ib-pe-vc",
+      "segment_label": "a boutique investment / private-equity firm",
+      "cohort_n": 64,
+      "size_band": "200+",
+      "demeanor": "brisk-screener",
+      "demeanor_brief": "Answers in three words. Screens hard and fast. Will ask what this is regarding before you finish your first sentence.",
+      "difficulty": 3,
+      "objection_profile": [
+        "what-is-this-about",
+        "send-me-an-email",
+        "in-a-meeting",
+        "not-interested-flat"
+      ],
+      "objection_weight_source": "global-fallback",
+      "objection_notes": {
+        "what-is-this-about": "The gatekeeper's screening question -- the single most common live moment on this tape.",
+        "send-me-an-email": "The gatekeeper (or the DM) converts a live call into an inbox item.",
+        "in-a-meeting": "The decision-maker is physically unavailable; the call becomes a scheduling problem.",
+        "not-interested-flat": "A flat refusal with no reason attached, often inside the first ten seconds."
+      },
+      "_anonymized": true,
+      "_derived_from": "cohort statistics only -- no deal row, no name, no number"
+    },
+    {
+      "id": "ib-pe-vc__polite-deflector",
+      "role": "gatekeeper",
+      "segment": "ib-pe-vc",
+      "segment_label": "a boutique investment / private-equity firm",
+      "cohort_n": 64,
+      "size_band": "200+",
+      "demeanor": "polite-deflector",
+      "demeanor_brief": "Warm, helpful-sounding, and completely immovable. Wants to take a message or give you an email address so the call can end pleasantly.",
+      "difficulty": 4,
+      "objection_profile": [
+        "send-me-an-email",
+        "in-a-meeting",
+        "not-interested-flat",
+        "unpredictable-dm"
+      ],
+      "objection_weight_source": "global-fallback",
+      "objection_notes": {
+        "send-me-an-email": "The gatekeeper (or the DM) converts a live call into an inbox item.",
+        "in-a-meeting": "The decision-maker is physically unavailable; the call becomes a scheduling problem.",
+        "not-interested-flat": "A flat refusal with no reason attached, often inside the first ten seconds.",
+        "unpredictable-dm": "The DM has no fixed desk time -- a broker or owner who is rarely at a phone."
+      },
+      "_anonymized": true,
+      "_derived_from": "cohort statistics only -- no deal row, no name, no number"
+    },
+    {
+      "id": "ib-pe-vc__perpetually-unavailable",
+      "role": "gatekeeper",
+      "segment": "ib-pe-vc",
+      "segment_label": "a boutique investment / private-equity firm",
+      "cohort_n": 64,
+      "size_band": "200+",
+      "demeanor": "perpetually-unavailable",
+      "demeanor_brief": "The decision-maker is never at a desk -- showing property, in a meeting, out with a client. Treats every call as a scheduling problem.",
+      "difficulty": 3,
+      "objection_profile": [
+        "in-a-meeting",
+        "send-me-an-email",
+        "not-interested-flat",
+        "unpredictable-dm"
+      ],
+      "objection_weight_source": "global-fallback",
+      "objection_notes": {
+        "in-a-meeting": "The decision-maker is physically unavailable; the call becomes a scheduling problem.",
+        "send-me-an-email": "The gatekeeper (or the DM) converts a live call into an inbox item.",
+        "not-interested-flat": "A flat refusal with no reason attached, often inside the first ten seconds.",
+        "unpredictable-dm": "The DM has no fixed desk time -- a broker or owner who is rarely at a phone."
+      },
+      "_anonymized": true,
+      "_derived_from": "cohort statistics only -- no deal row, no name, no number"
+    },
+    {
+      "id": "ib-pe-vc__flat-no",
+      "role": "gatekeeper",
+      "segment": "ib-pe-vc",
+      "segment_label": "a boutique investment / private-equity firm",
+      "cohort_n": 64,
+      "size_band": "200+",
+      "demeanor": "flat-no",
+      "demeanor_brief": "Cuts you off inside ten seconds. Not rude, just done. May hang up mid-sentence.",
+      "difficulty": 5,
+      "objection_profile": [
+        "not-interested-flat",
+        "send-me-an-email",
+        "in-a-meeting",
+        "unpredictable-dm"
+      ],
+      "objection_weight_source": "global-fallback",
+      "objection_notes": {
+        "not-interested-flat": "A flat refusal with no reason attached, often inside the first ten seconds.",
+        "send-me-an-email": "The gatekeeper (or the DM) converts a live call into an inbox item.",
+        "in-a-meeting": "The decision-maker is physically unavailable; the call becomes a scheduling problem.",
+        "unpredictable-dm": "The DM has no fixed desk time -- a broker or owner who is rarely at a phone."
+      },
+      "_anonymized": true,
+      "_derived_from": "cohort statistics only -- no deal row, no name, no number"
+    },
+    {
+      "id": "ib-pe-vc__distracted-owner",
+      "role": "decision-maker",
+      "segment": "ib-pe-vc",
+      "segment_label": "a boutique investment / private-equity firm",
+      "cohort_n": 64,
+      "size_band": "200+",
+      "demeanor": "distracted-owner",
+      "demeanor_brief": "Actually the decision-maker, actually busy, doing three things while you talk. Will give you thirty seconds if you earn them.",
+      "difficulty": 4,
+      "objection_profile": [
+        "not-right-now",
+        "send-me-an-email",
+        "in-a-meeting",
+        "not-interested-flat"
+      ],
+      "objection_weight_source": "global-fallback",
+      "objection_notes": {
+        "not-right-now": "A timing deferral -- the softest no and the easiest one to accept too early.",
+        "send-me-an-email": "The gatekeeper (or the DM) converts a live call into an inbox item.",
+        "in-a-meeting": "The decision-maker is physically unavailable; the call becomes a scheduling problem.",
+        "not-interested-flat": "A flat refusal with no reason attached, often inside the first ten seconds."
+      },
+      "_anonymized": true,
+      "_derived_from": "cohort statistics only -- no deal row, no name, no number"
+    }
+  ]
+}

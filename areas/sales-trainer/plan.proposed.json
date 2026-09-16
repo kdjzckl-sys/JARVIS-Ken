@@ -1,0 +1,88 @@
+{
+  "generated": "2026-09-16",
+  "ratified_by_kenneth": false,
+  "_contract": "Staged by bin/trainer/learn.py --propose. bin/trainer/apply.py refuses to promote this to plan.json while ratified_by_kenneth is false. The loop stages; Kenneth ratifies.",
+  "focus_dimension": {
+    "id": "next_step",
+    "label": "Specific next step asked for",
+    "posterior": 0.1,
+    "confidence": "prior"
+  },
+  "drill_queue_mode": "frequency-only",
+  "drill_queue": [
+    {
+      "objection": "send-me-an-email",
+      "priority": 0.2294,
+      "real_frequency": 0.353,
+      "real_count": 6,
+      "handled_posterior": 0.35,
+      "reps_seen": 0,
+      "confidence": "prior",
+      "what_it_is": "The gatekeeper (or the DM) converts a live call into an inbox item.",
+      "source": "mined"
+    },
+    {
+      "objection": "in-a-meeting",
+      "priority": 0.1912,
+      "real_frequency": 0.294,
+      "real_count": 5,
+      "handled_posterior": 0.35,
+      "reps_seen": 0,
+      "confidence": "prior",
+      "what_it_is": "The decision-maker is physically unavailable; the call becomes a scheduling problem.",
+      "source": "mined"
+    },
+    {
+      "objection": "not-interested-flat",
+      "priority": 0.1529,
+      "real_frequency": 0.235,
+      "real_count": 4,
+      "handled_posterior": 0.35,
+      "reps_seen": 0,
+      "confidence": "prior",
+      "what_it_is": "A flat refusal with no reason attached, often inside the first ten seconds.",
+      "source": "mined"
+    },
+    {
+      "objection": "unpredictable-dm",
+      "priority": 0.0765,
+      "real_frequency": 0.118,
+      "real_count": 2,
+      "handled_posterior": 0.35,
+      "reps_seen": 0,
+      "confidence": "prior",
+      "what_it_is": "The DM has no fixed desk time -- a broker or owner who is rarely at a phone.",
+      "source": "mined"
+    },
+    {
+      "objection": "not-right-now",
+      "priority": 0.0065,
+      "real_frequency": 0.0,
+      "real_count": 0,
+      "handled_posterior": 0.35,
+      "reps_seen": 0,
+      "confidence": "prior",
+      "what_it_is": "A timing deferral -- the softest no and the easiest one to accept too early.",
+      "source": "declared-unobserved"
+    },
+    {
+      "objection": "too-small",
+      "priority": 0.0065,
+      "real_frequency": 0.0,
+      "real_count": 0,
+      "handled_posterior": 0.35,
+      "reps_seen": 0,
+      "confidence": "prior",
+      "what_it_is": "The prospect self-disqualifies on size before hearing the offer.",
+      "source": "declared-unobserved"
+    }
+  ],
+  "weight_proposal": {
+    "status": "INSUFFICIENT",
+    "why": "weights only move on a measured join, never on rep scores alone. A dimension can be practised to 1.0 and still predict nothing."
+  },
+  "evidence": {
+    "reps": 0,
+    "connected_calls": 53
+  }
+}

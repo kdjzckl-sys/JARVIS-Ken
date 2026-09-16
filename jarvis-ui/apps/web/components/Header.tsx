@@ -57,6 +57,12 @@ export function Header() {
           studio
         </Link>
         <Link
+          href="/trainer"
+          className="text-text-dim hover:text-accent transition-colors"
+        >
+          reps
+        </Link>
+        <Link
           href="/train"
           className="text-text-dim hover:text-accent transition-colors"
         >
