@@ -1,0 +1,21 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "Your tenant moved out. The damage invoice didn't.",
+  "stat": {
+    "value": "Inspected ≠ Billed",
+    "label": "Completed move-out inspections matched to damage invoice, per unit",
+    "imagePrompt": "dark cinematic furnished apartment hallway with a clipboard and keys on a table at night, minimal, no faces, moody teal lighting"
+  },
+  "outro": "Comment the last move-out that got inspected but never got billed. I'll send the inspection-to-invoice trigger, the damage-photo match, and the agent that runs it. (//moveoutgap)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought they had a pricing problem. They had an inspection-to-invoice seam.\nThe walkthrough app logs the damage photos the moment the keys drop, not at the property manager's monthly close. Someone bills that unit four turnovers running late, and the photos were never lost — they were attached to the inspection record from the first minute.\n→ @auctussystemsandops (//moveoutgap)",
+  "hashtags": [
+    "#corporatehousing",
+    "#furnishedrentals",
+    "#opsautomation",
+    "#agenticAI",
+    "#propertymanagement"
+  ]
+}

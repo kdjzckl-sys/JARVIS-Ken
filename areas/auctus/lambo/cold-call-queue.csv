@@ -230,9 +230,9 @@ rank,company,contact,phone,email,linkedin,stage,score,band,phone_verified,segmen
 229,Fischer Real Estate Brokers (Richard C. Fischer Inc.),Thomas M. Fischer · Broker of Record,908-685-9444,tom@fischerbrokers.com,,sourced,40,warm,False,independent,,"Bridgewater, NJ",bmw:2026-07-28-njny-boutique-brokerage-towndesk
 230,SK Capital Partners,"Jason Grapski · Managing Director, Portfolio Excellence",(212) 826-2700,,,contacted,40,warm,False,independent,,,bmw:2026-08-27-njny-ib-pe
 231,OceanSound Partners,Ted Bumber · Chief Financial Officer,(212) 433-3050,,,contacted,40,warm,False,independent,,,bmw:2026-08-27-njny-ib-pe
-232,The DAK Group,Alan Scharfstein · Chief Executive Officer,(201) 712-9555,,,sourced,40,warm,False,independent,,"Ridgewood, NJ",bmw:2026-08-27-njny-financial-services-ops
+232,The DAK Group,Alan Scharfstein · Chief Executive Officer,(201) 712-9555,,,contacted,40,warm,False,independent,,,bmw:2026-08-27-njny-financial-services-ops
 233,Siebert Williams Shank & Co.,Suzanne Shank · President & Chief Executive Officer,(646) 775-4850,,,contacted,40,warm,False,independent,,,bmw:2026-08-27-njny-financial-services-ops
-234,Wiss & Company LLP,Paul Peterson · Chief Executive Officer,(973) 994-9400,,,sourced,40,warm,False,independent,,"Florham Park, NJ",bmw:2026-08-27-njny-financial-services-ops
+234,Wiss & Company LLP,Paul Peterson · Chief Executive Officer,(973) 994-9400,,,contacted,40,warm,False,independent,,,bmw:2026-08-27-njny-financial-services-ops
 235,Municipal Credit Union (MCU),"Stuart Salembier · SVP, Member Engagement & Channel Delivery",(212) 238-3300,ssalembier@nymcu.org,,contacted,40,warm,False,independent,,,bmw:2026-08-27-njny-ai-investment-signal
 236,Falcon Rappaport & Berkman LLP,"Christopher Warren · New Jersey Managing Partner & Co-Chair, AI Practice Group",(201) 794-7500,,,contacted,40,warm,False,independent,,,bmw:2026-08-27-njny-ai-investment-signal
 237,Primepoint HRMS & Payroll,Alex Bothwell · CEO & President,800-600-5257,,,contacted,40,warm,False,independent,,,bmw:2026-08-27-njny-ai-investment-signal
@@ -333,7 +333,7 @@ rank,company,contact,phone,email,linkedin,stage,score,band,phone_verified,segmen
 332,Salt + Cedar Properties,Katherine 'Katie' Reynolds · Owner & Broker Associate,908-244-6891,,https://www.linkedin.com/in/katie-reynolds/,sourced,38,cold,False,independent,,"Manasquan, NJ",bmw:2026-08-04-nj-ny-boutique-brokerage-towndesk
 333,Migrate Realty LLC,Robert 'Rob' Ferrara · Broker / Owner (former real estate attorney),(631) 905-8814,,https://www.linkedin.com/in/robert-ferrara-32ba7029,sourced,38,cold,False,independent,,"Bohemia, NY",bmw:2026-08-04-nj-ny-boutique-brokerage-towndesk
 334,Driftwood Real Estate Group,Susan Ashmore Montanti · Broker / Owner,732-888-0041,susanmontanti@gmail.com,https://www.linkedin.com/in/susanashmoremontanti/,contacted,38,cold,False,independent,,"Keyport, NJ",bmw:2026-08-11-nj-brokerage-permit-sweep
-335,"Empire Valuation Consultants, LLC",Chris Payne · Chief Operating Officer,(585) 794-5295,cpayne@empireval.com,,sourced,38,cold,False,independent,,"New York, NY",bmw:2026-08-27-njny-ib-pe
+335,"Empire Valuation Consultants, LLC",Chris Payne · Chief Operating Officer,(585) 794-5295,cpayne@empireval.com,,contacted,38,cold,False,independent,,,bmw:2026-08-27-njny-ib-pe
 336,VSS Capital Partners,Jacqueline (Jackie) Jacobs · Chief Compliance and Operations Officer,212.935.4990,,https://www.linkedin.com/in/jacqueline-jacobs-76b513b3/,sourced,38,cold,False,independent,,"New York, NY",bmw:2026-08-27-njny-ib-pe
 337,"HarbourView Equity Partners, LLC",Peter John Phung · Chief Operating Officer,973-329-0285,,,sourced,38,cold,False,independent,,"Newark, NJ",bmw:2026-08-27-njny-ib-pe
 338,Star Mountain Capital,George Zahringer · Strategic Portfolio Partner,(212) 810-9044,,,sourced,38,cold,False,independent,,"New York, NY",bmw:2026-08-27-njny-ib-pe

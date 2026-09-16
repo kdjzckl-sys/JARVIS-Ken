@@ -1,0 +1,21 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "Your bed was full. The claim never went out.",
+  "stat": {
+    "value": "Occupied ≠ Claimed",
+    "label": "Completed bed-day census entries matched to Medicare claim, per resident",
+    "imagePrompt": "dark cinematic long-term care facility nurses station with a census board and clipboard at night, minimal, no faces, moody green lighting"
+  },
+  "outro": "Comment the last bed-day that got charted but never got claimed. I'll send the census-to-claim trigger, the MDS match, and the agent that runs it. (//censusgap)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought they had a staffing problem. They had a census-to-claim seam.\nThe nurse charts the bed-day the moment rounds finish, not at the biller's weekly batch. Someone files that claim seven census cycles running late, and the chart was never incomplete — it was signed and sitting in the resident's file the whole time.\n→ @auctussystemsandops (//censusgap)",
+  "hashtags": [
+    "#skillednursing",
+    "#longtermcare",
+    "#opsautomation",
+    "#agenticAI",
+    "#healthcarebilling"
+  ]
+}

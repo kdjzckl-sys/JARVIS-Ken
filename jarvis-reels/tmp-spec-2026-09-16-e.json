@@ -1,0 +1,21 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "Your shoot wrapped. The invoice never shipped.",
+  "stat": {
+    "value": "Delivered ≠ Invoiced",
+    "label": "Completed listing photo/video deliveries matched to agent invoice, per shoot",
+    "imagePrompt": "dark cinematic real estate photography studio with a camera on a tripod and a laptop showing edited photos at night, minimal, no faces, moody violet lighting"
+  },
+  "outro": "Comment the last shoot that delivered but never got billed. I'll send the delivery-to-invoice trigger, the gallery match, and the agent that runs it. (//shootgap)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought they had a follow-up problem. They had a delivery-to-invoice seam.\nThe editor uploads the gallery link the moment retouching finishes, not at the studio's monthly reconciliation. Someone invoices that agent five galleries running after delivery, and the link was never hard to find — it was sent and sitting in the client's inbox the whole time.\n→ @auctussystemsandops (//shootgap)",
+  "hashtags": [
+    "#realestatephotography",
+    "#listingmedia",
+    "#opsautomation",
+    "#agenticAI",
+    "#realestatemarketing"
+  ]
+}
