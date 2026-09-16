@@ -29,11 +29,27 @@ Mined from `areas/auctus/lambo/log.csv`, 1,198 rows → 99 recovered call outcom
 
 The constraint is not lead volume. It is the gatekeeper, and then the ask.
 
+## The `/dial` seam (wired 2026-09-16)
+
+Every call dispositioned in the speed dialer now lands in the trainer
+automatically — `learn.py` re-mines on every read, so there is no manual step.
+
+A `/dial` row carries three things the prose never did: the **gatekeeper outcome**
+(one extra keystroke, `1`–`5`, only on gatekeeper calls — `passed` /
+`callback-promised` / `message-taken` / `deflect-email` / `blocked`), the
+**segment** resolved from `deals.json` rather than from 80 characters of
+shorthand, and the **hour** off the `t=HH:MM` stamp.
+
+Skipping the gatekeeper keystroke is always allowed and records `unknown`; the
+strip never blocks the next dial. `bin/trainer/test_seam.py` pins the note format
+so an edit to `lib/deals.ts` fails loudly instead of blinding the trainer.
+
 ## Live state
 
-- **Ground truth:** 99 outcomes · **1 console-logged, 98 recovered from prose.**
+- **Ground truth:** 99 outcomes · **1 via `/dial`, 98 recovered from prose.**
   The recovery is a rescue, not a fix — see rule 1 in the constitution. This
-  number should climb on its own as `/dial` dispositions get used.
+  number climbs on its own now that the seam is wired; every console disposition
+  replaces a regex's guess with a fact.
 - **Reps logged:** 0. Every posterior is still its prior.
 - **Join (does practice move the tape?):** INSUFFICIENT — needs 20 reps
   (has 0) and 25 connected calls (has 53). **Reps are the binding side.**
@@ -47,10 +63,9 @@ The constraint is not lead volume. It is the gatekeeper, and then the ask.
 1. **Run reps.** Nothing here learns anything until reps exist. 20 is the gate.
 2. **Disposition calls in `/dial`.** Every console-logged call replaces a regex's
    guess with a fact, and the mined share falls.
-3. **The `unknown` gatekeeper bucket is 41%** (12 of 29). Those notes recorded
-   that a gatekeeper was reached but not what happened next. Nothing to fix
-   retroactively — but noting the outcome on future gatekeeper calls makes the
-   single largest wall in the pipeline measurable.
+3. **The `unknown` gatekeeper bucket is 41%** (12 of 29) on the recovered rows.
+   Nothing to fix retroactively — but the `gk=` keystroke in `/dial` closes it
+   going forward, and that bucket should shrink toward zero from here.
 4. **Five objections are declared but never once heard** (`not-right-now`,
    `too-small`, `already-have`, `no-budget`, `what-is-this-about`). They stay in
    the library and stay at the bottom of the queue. Do not promote them on

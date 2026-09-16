@@ -140,13 +140,31 @@ def days_since(iso: str) -> int:
 _EMAIL = re.compile(r"\b[\w.+-]+@[\w-]+\.[\w.-]+\b")
 _PHONE = re.compile(r"(?:\+?1[\s.-]?)?\(?\d{3}\)?[\s.-]?\d{3}[\s.-]?\d{4}\b")
 _URL = re.compile(r"\b(?:https?://|www\.)\S+|\b[\w-]+\.(?:com|net|org|io|vc|co)\b", re.I)
-# "Spoke to Maria gk" / "Spoke to gk" -- the first-name-after-verb pattern that
-# carries most of the identity in these notes.
+# "Spoke to Maria gk" / "passing info to Keith" -- the name-after-verb pattern
+# that carries most of the identity in these notes.
+#
+# THE VERB IS CASE-INSENSITIVE, THE NAME IS NOT, and that split is load-bearing.
+# An earlier version compiled the whole pattern case-sensitively and so matched
+# "spoke to Maria" but NOT "Spoke to Maria" -- which is how the majority of real
+# notes are actually written, so real gatekeeper first names survived the scrub.
+# Making the WHOLE pattern case-insensitive fixes that and breaks something
+# worse: `[A-Z][a-z]+` would then match any lowercase word, so "spoke to the
+# gatekeeper" would be re-mangled on every pass. Hence the scoped `(?i:...)`.
 _SPOKE_NAME = re.compile(
-    r"\b(spoke (?:to|with)|asked for|left (?:a )?(?:vm|voicemail) for|talked to)\s+"
+    r"\b((?i:spoke (?:to|with)|asked for|talked to|left (?:a )?(?:vm|voicemail) for"
+    r"|gave (?:the )?(?:info|number|message) to|pass(?:ed|ing)? (?:my |the )?"
+    r"(?:number|message|info) (?:along )?to|transferred to|put through to))\s+"
     r"([A-Z][a-z]+(?:\s+[A-Z][a-z]+)?)",
 )
-_TRAILING_NAME = re.compile(r"\b([A-Z][a-z]+)\s+(?:is|was|will|said|hung|called)\b")
+# "Nick Gk," / "Kathy gk;" -- the dominant shorthand shape, where the name sits
+# immediately BEFORE the gatekeeper token rather than after a verb.
+_NAME_GK = re.compile(r"\b([A-Z][a-z]+)\s+(?=[Gg][Kk]\b)")
+# "Lenin was in a meeting" / "Maria wasn't there yet". Contractions are matched
+# by lookahead on the verb STEM, because \bwas\b does not match "wasn't" and that
+# one apostrophe was enough to leak a real first name.
+_TRAILING_NAME = re.compile(
+    r"\b([A-Z][a-z]+)(?=\s+(?:is|was|were|will|has|had|said|hung|called|does|did|"
+    r"can|could|would|left|went|took|asked|isn|wasn|doesn|won|didn|'ll|'s)\b)")
 
 
 def scrub(text: str) -> str:
@@ -163,8 +181,58 @@ def scrub(text: str) -> str:
     t = _PHONE.sub("[phone]", t)
     t = _URL.sub("[url]", t)
     t = _SPOKE_NAME.sub(lambda m: f"{m.group(1)} the gatekeeper", t)
-    t = _TRAILING_NAME.sub(lambda m: f"the contact {m.group(0).split()[-1]}", t)
+    t = _NAME_GK.sub("", t)
+    t = _TRAILING_NAME.sub("the contact", t)
     return re.sub(r"\s{2,}", " ", t).strip()
+
+
+# Capitalized words that appear in post-call notes and are NOT people. Anything
+# capitalized and not on this list is treated as a name in strict mode.
+_NOT_A_NAME = {
+    # calendar
+    "monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday",
+    "mon", "tue", "tues", "wed", "thu", "thur", "thurs", "fri", "sat", "sun",
+    "january", "february", "march", "april", "may", "june", "july", "august",
+    "september", "october", "november", "december", "today", "tomorrow", "tmr",
+    "morning", "afternoon", "evening", "next", "week", "am", "pm",
+    # the call itself
+    "no", "not", "left", "went", "spoke", "talked", "called", "call", "dialed",
+    "voicemail", "vm", "gk", "gatekeeper", "email", "phone", "number", "message",
+    "info", "meeting", "office", "front", "desk", "receptionist", "assistant",
+    "owner", "broker", "manager", "director", "partner", "principal",
+    "interested", "busy", "closed", "open", "yes", "ok", "okay", "sure",
+    # sentence scaffolding
+    "the", "he", "she", "they", "i", "it", "we", "this", "that", "there", "her",
+    "his", "their", "a", "an", "and", "but", "so", "will", "was", "is", "were",
+    "had", "has", "did", "does", "can", "could", "would", "should", "if", "when",
+    "put", "pass", "passing", "passed", "gave", "give", "send", "sent", "try",
+    "back", "later", "again", "asked", "took", "take", "said", "hung", "up",
+    # Unambiguous verbs/adverbs that open a sentence in these notes. Every one
+    # is added only because it can never be a first name -- the whitelist is the
+    # filter's weak point, so it grows on that test alone, not on readability.
+    "got", "need", "needs", "want", "wants", "wanted", "looking", "looks",
+    "sounds", "still", "just", "very", "nice", "good", "great", "out", "per",
+    "thanks", "follow", "after", "before", "during", "with", "from", "for",
+}
+_CAP_TOKEN = re.compile(r"\b([A-Z][a-z]{1,20})\b")
+
+
+def scrub_strict(text: str) -> str:
+    """scrub(), then drop every capitalized token that isn't a known non-name.
+
+    Used for anything EGRESS-BOUND -- the objection library's `real_examples` and
+    any persona field -- because those strings are pasted verbatim into a prompt
+    that leaves this machine.
+
+    A verb-anchored stripper will always miss a shape; this one inverts the
+    burden. It is aggressive on purpose and will occasionally redact an ordinary
+    word. That is the correct trade: a drill loses nothing when "Kearny" becomes
+    "[name]", and a real person's name in a third-party prompt is not recoverable
+    once sent. The unstripped text stays in the local store either way.
+    """
+    t = scrub(text)
+    return _CAP_TOKEN.sub(
+        lambda m: m.group(1) if m.group(1).lower() in _NOT_A_NAME else "[name]", t)
 
 
 def scrub_is_clean(text: str) -> bool:
@@ -187,6 +255,18 @@ DISPOSITIONS = [
 ]
 
 # A call that reached a human. Only these can teach anything about talking.
+#
+# DELIBERATE DIVERGENCE FROM THE DIALER: jarvis-ui lib/dialer.ts marks
+# `gatekeeper` as `connected: false`, because its connect rate answers "did I
+# reach a decision-maker" -- the right question for a pipeline KPI. The trainer
+# asks "did I have to talk to a human", and a gatekeeper is emphatically a human;
+# they are 55% of every live conversation on this tape and the largest single
+# thing to get better at. So the two definitions differ ON PURPOSE and the
+# cockpit's connect count will not match this one.
+#
+# Do not "fix" this by aligning them. Changing the dialer's flag would rewrite
+# the meaning of every historical connect rate in the KPI panel; changing this
+# one would delete the trainer's primary subject from its own dataset.
 CONNECTED = {"gatekeeper", "conversation", "meeting", "callback", "not-interested", "dnc"}
 
 

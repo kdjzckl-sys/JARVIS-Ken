@@ -26,6 +26,37 @@ data says is in the way.
 
 ## The four hard rules
 
+### 0. The `/dial` seam is a string format, and it is tested
+
+Every call dispositioned in the speed dialer lands in the trainer automatically.
+`lib/deals.ts logCall()` writes one row:
+
+```
+[<disposition>] t=HH:MM [gk=<outcome>] <Label> — <what Kenneth typed> · via /dial
+```
+
+`mine.py parse_logged()` unpacks it, and `learn.py` **re-mines on every read**, so
+a call dispositioned five minutes ago is already in the posteriors — no manual
+step, because "somebody remembers to run the miner" is how the console-logged
+share sat at 1 row for three months.
+
+Three things a `/dial` row carries that prose never did:
+
+| Field | Where it comes from | Why it matters |
+|---|---|---|
+| `gk=<outcome>` | one extra keystroke on gatekeeper calls | the largest wall in the pipeline, previously unmeasurable |
+| `segment` | resolved from `deals.json` by title, **not** from the note | the note is 80 chars of shorthand; classifying from it puts everything in `other` and every segment-matched join collapses |
+| `hour` | the `t=HH:MM` stamp | pairs with `bin/dial/learn.py`'s hour-of-day model |
+
+That format is a contract between TypeScript and Python with no shared schema,
+which is exactly the join that breaks silently. `test_seam.py` pins it verbatim —
+edit the note line in `lib/deals.ts` and the tests fail loudly instead of the
+trainer going blind.
+
+```bash
+python bin/trainer/test_seam.py
+```
+
 ### 1. The mined tape is a recovery, not a fix
 
 `/dial` writes a structured `call` event on every dispositioned call. The lambo
@@ -68,6 +99,21 @@ and `assert_clean()` fails the build rather than shipping one that carries them.
 `log_rep.py` re-runs the gate on write, and the API route re-runs it on input,
 because the client is not trusted to have preserved the anonymization.
 
+**Two scrub levels, on purpose.** `scrub()` handles rows that stay local —
+`calls.jsonl` is Kenneth's own tape and he reads it. `scrub_strict()` additionally
+drops every capitalized token that isn't a known non-name, and is used for
+anything **egress-bound**: the objection library's `real_examples` and every
+persona field, because those are pasted verbatim into a prompt that leaves the
+machine. Strict mode will occasionally redact an ordinary word; that is the right
+trade, since a drill loses nothing when a town name becomes `[name]` and a real
+person's name in a third-party prompt cannot be recalled once sent.
+
+A verb-anchored regex will always miss a shape. The first version of this matched
+`spoke to Maria` but not `Spoke to Maria` — the capitalized form that most of the
+real notes actually use — so real gatekeeper first names survived into the
+prompt-bound library. `test_seam.py` now pins both cases and the `<Name> gk`
+shorthand.
+
 **That anonymization is the entire named reason the roleplay lane is Class B
 eligible.** Remove it and the lane goes back to Class A, where it cannot run on
 an open-lane model at all. Fidelity costs nothing here: a gatekeeper who says
@@ -91,7 +137,8 @@ including Maverick.
 
 | File | Class | What it does |
 |---|---|---|
-| `mine.py` | C | Recovers real call outcomes + the objection library from note prose |
+| `mine.py` | C | Reads `/dial` rows + recovers older outcomes from note prose; builds the objection library |
+| `test_seam.py` | C | Pins the `/dial` note format and the scrub boundary |
 | `personas.py` | C | Builds the anonymized persona deck from cohort statistics |
 | `score.py` | C | Scores one rep deterministically against `rubric.json` |
 | `log_rep.py` | C | The only writer into `reps/`. Scores at write time, re-runs the scrub gate |
@@ -133,13 +180,35 @@ python bin/trainer/apply.py               # diff it; promote once ratified
 python bin/trainer/seam_check.py --strict # is anything starving?
 ```
 
+## The join, and why it has two strengths
+
+*Does practice move the real tape?* The naive way to answer it splits every
+connected call by whether **any** rep in the preceding window scored well. That
+answers "were his good practice weeks also his good calling weeks" — a
+correlation with his calendar, confounded by mood, list quality and sleep.
+
+So the join runs **matched** first: a rep only counts toward a real call when it
+drilled the same segment, or exercised an objection that call actually hit.
+Practising a title-agency gatekeeper on Tuesday should predict Thursday's
+title-agency gatekeeper calls and nothing else. When the matched arms are too
+thin it falls back to the temporal split and reports `join_key: temporal-only`,
+`claim_strength: weak`.
+
+**Only a `strong` join may re-weight the rubric.** A weak lift is reported and
+never acted on — re-weighting on it would encode "he was well rested in October"
+as a permanent fact about what makes a good call.
+
 ## What it cannot tell you yet
 
-The join — *does practice move the real tape?* — reports `INSUFFICIENT` and will
-keep doing so until there are 20 reps, 25 connected calls, and calendar time
-between them. **That is the expected answer for weeks, and it is not a failure
-state.** A lift computed on four calls is noise wearing a decimal point, and
-acting on it would bake one lucky week into the trainer permanently.
+The join reports `INSUFFICIENT` and will keep doing so until there are 20 reps,
+25 connected calls, and calendar time between them. **That is the expected answer
+for weeks, and it is not a failure state.** A lift computed on four calls is
+noise wearing a decimal point, and acting on it would bake one lucky week into
+the trainer permanently.
+
+Connected calls are already past their gate (53/25). **Reps are the only binding
+side**, and every call dialed through `/dial` from here makes the other side of
+the join sharper on its own.
 
 Until the gate is met, the drill queue is ranked on real-world frequency alone —
 which is already better than any curriculum's ordering, because it is ranked on

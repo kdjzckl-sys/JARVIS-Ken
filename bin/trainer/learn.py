@@ -376,12 +376,14 @@ def build(write=False, propose=False, refresh=True):
 
     state = {
         "generated": TODAY,
+        "refreshed": refreshed,
         "inputs": {
             "reps": len(reps),
             "real_calls": len(calls),
             "connected_calls": sum(1 for c in calls if c.get("disposition") in CONNECTED),
             "logged_calls": sum(1 for c in calls if c.get("method") == "logged"),
             "mined_calls": sum(1 for c in calls if c.get("method") == "mined-prose"),
+            "teardown_calls": sum(1 for c in calls if c.get("method") == "logged-teardown"),
         },
         "posteriors": post,
         "focus_dimension": {"id": focus[0], "label": focus[1]["label"],
@@ -415,9 +417,16 @@ def build(write=False, propose=False, refresh=True):
 def report(s):
     i = s["inputs"]
     print(f"\n  SALES TRAINER -- learning layer   ({s['generated']})")
+    r = s.get("refreshed") or {}
+    delta = ""
+    if r.get("error"):
+        delta = f"   [refresh FAILED: {r['error']}]"
+    elif r.get("added"):
+        delta = f"   [{r['added']:+d} new since last read]"
     print(f"  reps {i['reps']}   real calls {i['real_calls']} "
-          f"({i['logged_calls']} logged / {i['mined_calls']} mined)   "
-          f"connected {i['connected_calls']}\n")
+          f"({i['logged_calls']} via /dial / {i['mined_calls']} mined / "
+          f"{i.get('teardown_calls', 0)} teardown)   "
+          f"connected {i['connected_calls']}{delta}\n")
 
     print("  DIMENSION                        post    n   confidence     trend")
     print("  " + "-" * 68)
@@ -448,7 +457,8 @@ def report(s):
             if m.get("status") == "MEASURED":
                 print(f"     {did:<22} lift {m['lift']:.2f}  "
                       f"(high {m['rate_high']:.0%} n={m['n_high']} / "
-                      f"low {m['rate_low']:.0%} n={m['n_low']})")
+                      f"low {m['rate_low']:.0%} n={m['n_low']})  "
+                      f"[{m.get('join_key')} / {m.get('claim_strength')}]")
             else:
                 print(f"     {did:<22} INSUFFICIENT")
 
@@ -464,8 +474,10 @@ def main():
     ap.add_argument("--write", action="store_true")
     ap.add_argument("--propose", action="store_true")
     ap.add_argument("--json", action="store_true")
+    ap.add_argument("--no-refresh", action="store_true",
+                    help="skip the re-mine; read the ground truth exactly as stored")
     a = ap.parse_args()
-    s = build(write=a.write or a.propose, propose=a.propose)
+    s = build(write=a.write or a.propose, propose=a.propose, refresh=not a.no_refresh)
     if a.json:
         print(json.dumps(s, indent=2, ensure_ascii=False))
     else:

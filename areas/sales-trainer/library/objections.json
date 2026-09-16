@@ -13,9 +13,9 @@
         "ib-pe-vc": 1
       },
       "real_examples": [
-        "Spoke to Maria gk email them: [email]",
+        "Spoke to the gatekeeper gk email them: [email]",
         "Got an email, send email or call back; in a meeting",
-        "Mya-gk passing my info to Jason, will call back, [email] is his email. email him, expect call back from him.",
+        "[name]-gk passing my info to the gatekeeper, will call back, [email] is his email. email him, expect call back from him.",
         "Got an email, send email or call back; in a meeting, call later today 8/19/2026"
       ],
       "source": "mined",
@@ -31,8 +31,8 @@
         "property-mgmt": 2
       },
       "real_examples": [
-        "Spoke to Chris gk; the contact was in a meeting left voicemail",
-        "Spoke to Patricia gk, gave info to her, the contact is in a meeting will call me back",
+        "Spoke to the gatekeeper gk; the contact was in a meeting left voicemail",
+        "Spoke to the gatekeeper gk, gave info to her, the contact is in a meeting will call me back",
         "Got an email, send email or call back; in a meeting",
         "Got an email, send email or call back; in a meeting, call later today 8/19/2026"
       ],
@@ -53,7 +53,7 @@
         "Spoke to gk, not interested",
         "not interested I'm assuming since he hung up on me",
         "Spoke to gk, supposed not interested",
-        "9/1: Spoke to Benjamin, not interested"
+        "9/1: Spoke to the gatekeeper, not interested"
       ],
       "source": "mined",
       "what_worked": null
@@ -66,8 +66,8 @@
         "mortgage": 2
       },
       "real_examples": [
-        "Spoke to Hayden gk; the contact is in the office randomly & unpredictable; passing message along",
-        "Spoke to Hayden gk; the contact is in the office randomly & unpredictable; passing message along. Call 8/20/2026 at 11 am"
+        "Spoke to the gatekeeper gk; the contact is in the office randomly & unpredictable; passing message along",
+        "Spoke to the gatekeeper gk; the contact is in the office randomly & unpredictable; passing message along. Call 8/20/2026 at 11 am"
       ],
       "source": "mined",
       "what_worked": null

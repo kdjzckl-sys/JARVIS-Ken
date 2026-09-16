@@ -53,7 +53,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from _lib import (DISPOSITIONS, GT_CALLS, LAMBO_LOG, OBJECTIONS,  # noqa: E402
-                  TODAY, load_deals, read_jsonl, scrub, write_json_atomic,
+                  TODAY, load_deals, read_jsonl, scrub, scrub_strict,
+                  write_json_atomic,
                   write_jsonl_atomic)
 
 # =============================================================================
@@ -412,9 +413,11 @@ def build_objection_library(rows):
             "what_it_is": desc,
             "observed": counts.get(name, 0),
             "by_segment": dict(by_seg.get(name, {})),
-            # Scrubbed, because these strings are exactly what rides into a
-            # persona prompt. Unscrubbed they carry a real gatekeeper's name.
-            "real_examples": examples.get(name, []),
+            # STRICT-scrubbed, because these strings are the ones pasted verbatim
+            # into a persona prompt that leaves this machine. The rows in
+            # calls.jsonl keep the ordinary scrub -- they stay local and Kenneth
+            # reads them. Only what egresses pays the aggressive tax.
+            "real_examples": [scrub_strict(e) for e in examples.get(name, [])],
             "source": "mined" if counts.get(name, 0) else "declared-unobserved",
             # Left empty ON PURPOSE. What beats an objection is measured from
             # outcomes, not asserted by a curriculum. learn.py fills this.

@@ -29,7 +29,7 @@
  */
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { cockpitFetch } from "@/lib/cockpitFetch";
-import { DISPOSITIONS, type CallTarget } from "@/lib/dialer";
+import { GK_OUTCOMES, DISPOSITIONS, type CallTarget } from "@/lib/dialer";
 import { CONF_STYLE, confHint, shortFacts, longFacts } from "@/lib/dialFacts";
 import { useScripts } from "./useScript";
 import { HourCoach, useDialStats } from "./HourCoach";
@@ -119,6 +119,8 @@ export default function PhoneDialer() {
   const [done, setDone] = useState<Record<string, string>>({}); // id -> disposition label
   const [busyId, setBusyId] = useState<string | null>(null);
   const [showAllOutcomes, setShowAllOutcomes] = useState(false);
+  // Lead id whose gatekeeper second axis is open, or null.
+  const [gkFor, setGkFor] = useState<string | null>(null);
   const [visible, setVisible] = useState(PAGE);
   const [deskId, setDeskId] = useState<string | null>(null);
   const [showSettings, setShowSettings] = useState(false);
@@ -243,7 +245,7 @@ export default function PhoneDialer() {
   useEffect(() => setVisible(PAGE), [query, stage]);
 
   const logOutcome = useCallback(
-    async (lead: CallTarget, dispKey: string) => {
+    async (lead: CallTarget, dispKey: string, gkOutcome?: string) => {
       const disp = DISPOSITIONS.find((d) => d.key === dispKey);
       if (!disp || busyId) return;
       setBusyId(lead.id);
@@ -258,6 +260,7 @@ export default function PhoneDialer() {
             pipeline: "auctus",
             id: lead.id,
             disposition: disp.key,
+            gkOutcome,
             note: notes[lead.id] || "",
             seconds,
           }),
@@ -267,6 +270,7 @@ export default function PhoneDialer() {
         setDone((d) => ({ ...d, [lead.id]: disp.label }));
         setOpenId(null);
         setShowAllOutcomes(false);
+        setGkFor(null);
       } catch (e) {
         setErr((e as Error).message);
       } finally {
@@ -717,13 +721,48 @@ export default function PhoneDialer() {
                       ))}
                     </div>
 
-                    {showAllOutcomes ? (
+                    {/* The gatekeeper second axis, on the phone. One extra tap on
+                        the 29% of calls that hit a screener — and the thing that
+                        makes the largest wall in the pipeline measurable. Always
+                        skippable; "Not sure" logs unknown. */}
+                    {gkFor === lead.id ? (
+                      <div className="rounded-xl border border-amber-600/40 bg-amber-500/5 p-2.5">
+                        <p className="mb-2 text-xs text-amber-300">What did they do?</p>
+                        <div className="grid grid-cols-2 gap-2">
+                          {GK_OUTCOMES.map((g) => (
+                            <button
+                              key={g.key}
+                              disabled={busyId === lead.id}
+                              onClick={() => void logOutcome(lead, "gatekeeper", g.key)}
+                              className={`rounded-xl border py-3 text-sm active:opacity-80 disabled:opacity-40 ${
+                                g.won
+                                  ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-200"
+                                  : "border-slate-700 bg-slate-800/60 text-slate-200"
+                              }`}
+                            >
+                              {g.label}
+                            </button>
+                          ))}
+                          <button
+                            disabled={busyId === lead.id}
+                            onClick={() => void logOutcome(lead, "gatekeeper", "unknown")}
+                            className="rounded-xl border border-slate-800 py-3 text-sm text-slate-400 active:bg-slate-800 disabled:opacity-40"
+                          >
+                            Not sure
+                          </button>
+                        </div>
+                      </div>
+                    ) : showAllOutcomes ? (
                       <div className="grid grid-cols-2 gap-2">
                         {DISPOSITIONS.filter((d) => !PRIMARY.includes(d.key)).map((d) => (
                           <button
                             key={d.key}
                             disabled={busyId === lead.id}
-                            onClick={() => void logOutcome(lead, d.key)}
+                            onClick={() =>
+                              d.key === "gatekeeper"
+                                ? setGkFor(lead.id)
+                                : void logOutcome(lead, d.key)
+                            }
                             className={`rounded-xl border py-3 text-sm active:opacity-80 disabled:opacity-40 ${
                               d.connected
                                 ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-200"

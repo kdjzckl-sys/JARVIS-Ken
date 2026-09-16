@@ -100,6 +100,8 @@ python bin/trainer/log_rep.py --real --disposition <key> --note "<what happened>
 
 Dispositions are the same nine `/dial` uses: `no-answer voicemail gatekeeper conversation meeting callback not-interested bad-number dnc`. Same vocabulary or the join to the real tape silently returns zero — which is precisely the failure this system was built to fix.
 
+**Check whether the call was already dispositioned in `/dial` before logging a teardown.** Console-dispositioned calls flow into the ground truth automatically — `learn.py` re-mines on every read — so logging a teardown for one records the same call twice and inflates every rate. Teardown is for calls he did NOT put through the console. If he did, just analyse it; the data is already there.
+
 ## Voice
 
 Direct, founder-tone, zero filler. No "great question", no apologies, no sign-off. When a rep was bad, say it was bad and say why in one sentence. When it was good, say that too — and then say what still would have lost the meeting.

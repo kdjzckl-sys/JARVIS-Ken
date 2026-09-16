@@ -11,7 +11,7 @@
 import { NextResponse } from "next/server";
 import { requireCockpitRequest } from "@/lib/cockpitGuard";
 import { logCall } from "@/lib/deals";
-import { DISPOSITION_BY_KEY, pipelineKeyOrDefault } from "@/lib/dialer";
+import { DISPOSITION_BY_KEY, GK_OUTCOME_KEYS, pipelineKeyOrDefault } from "@/lib/dialer";
 
 export const dynamic = "force-dynamic";
 
@@ -21,6 +21,8 @@ interface Body {
   disposition?: string;
   note?: string;
   seconds?: number;
+  /** Gatekeeper second axis — see GK_OUTCOMES in lib/dialer.ts. */
+  gkOutcome?: string;
 }
 
 const MAX_NOTE = 2000;
@@ -58,8 +60,22 @@ export async function POST(req: Request) {
   const secs = Number(body.seconds);
   const duration = Number.isFinite(secs) && secs > 0 ? ` (${Math.round(secs)}s)` : "";
 
+  // The gatekeeper second axis. Only meaningful on a `gatekeeper` disposition —
+  // accepting it on any other would write a field that reads as data and means
+  // nothing, which is worse than not capturing it. An unrecognised key degrades
+  // to "unknown" rather than 400ing: losing the axis is survivable, losing the
+  // whole call record because of a stale client is not.
+  const gkRaw = typeof body.gkOutcome === "string" ? body.gkOutcome.trim() : "";
+  const gkOutcome =
+    disp.key === "gatekeeper" && GK_OUTCOME_KEYS.has(gkRaw) ? gkRaw : undefined;
+
   try {
-    const deal = await logCall(key, id, { ...disp, dispositionKey: disp.key }, note + duration);
+    const deal = await logCall(
+      key,
+      id,
+      { ...disp, dispositionKey: disp.key, gkOutcome },
+      note + duration,
+    );
     if (!deal) {
       return NextResponse.json({ ok: false, error: `no deal "${id}"` }, { status: 404 });
     }

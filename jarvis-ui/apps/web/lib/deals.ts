@@ -787,6 +787,13 @@ export interface CallOutcome {
   followUpDays: number | null;
   disqualify?: boolean;
   badNumber?: boolean;
+  /**
+   * What the gatekeeper did, on a `gatekeeper` disposition only. Rides in the
+   * note as `gk=<key>` (see GK_OUTCOMES in lib/dialer.ts for why this is the
+   * highest-value field the dialer captures). Absent or "unknown" is fine — the
+   * trainer falls back to reading the prose.
+   */
+  gkOutcome?: string;
 }
 
 /**
@@ -852,7 +859,17 @@ export async function logCall(
         // the best and worst hours ~2x apart). Rather than widen the 8-column
         // schema every reader depends on, the time rides in the note where
         // bin/dial/learn.py parses it.
-        csvCell(`[${outcome.dispositionKey}] t=${etHourMinute()} ${detail} · via /dial`),
+        // `gk=` sits immediately after `t=` so the whole structured prefix is
+        // one fixed-shape run that bin/trainer/mine.py unpacks in a single
+        // regex. Only emitted when it carries information — an "unknown" token
+        // on every row would be noise in a file Kenneth also reads by eye.
+        csvCell(
+          `[${outcome.dispositionKey}] t=${etHourMinute()}` +
+            (outcome.gkOutcome && outcome.gkOutcome !== "unknown"
+              ? ` gk=${outcome.gkOutcome}`
+              : "") +
+            ` ${detail} · via /dial`,
+        ),
       ].join(",") + "\n";
     let existing = "";
     try {

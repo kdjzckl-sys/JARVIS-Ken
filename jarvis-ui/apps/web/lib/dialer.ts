@@ -522,6 +522,44 @@ export const DISPOSITIONS: Disposition[] = [
 
 export const DISPOSITION_BY_KEY = new Map(DISPOSITIONS.map((d) => [d.key, d]));
 
+/* ───────────────────────── the gatekeeper second axis ──────────────────────── */
+
+/**
+ * What the gatekeeper actually DID, asked only after a `gatekeeper` disposition.
+ *
+ * One disposition key collapses the two opposite outcomes of the same event:
+ * being handed to the decision-maker is the best result on the board, and being
+ * told to send an email is a polite dead end. Same keystroke, opposite lessons.
+ *
+ * This matters more than any other field the dialer captures. On the recovered
+ * tape, 55% of every live conversation ended at a gatekeeper — it is the single
+ * largest wall in the pipeline — and 41% of those notes recorded only that a
+ * gatekeeper was reached, never what happened next. That is the difference
+ * between knowing where calls die and being able to train against it.
+ *
+ * It rides in the note as `gk=<key>` rather than widening the 8-column CSV
+ * schema every reader depends on — the same choice already made for `t=HH:MM`.
+ * Skipping it is always allowed and records `unknown`: a prompt that blocks the
+ * next dial would cost more calls than the data is worth.
+ */
+export interface GkOutcome {
+  key: string;
+  hotkey: string;
+  label: string;
+  /** Did this reach the decision-maker? Display only. */
+  won?: boolean;
+}
+
+export const GK_OUTCOMES: GkOutcome[] = [
+  { key: "passed",            hotkey: "1", label: "Put me through",   won: true },
+  { key: "callback-promised", hotkey: "2", label: "Call back / he's in later" },
+  { key: "message-taken",     hotkey: "3", label: "Took a message" },
+  { key: "deflect-email",     hotkey: "4", label: "Send an email" },
+  { key: "blocked",           hotkey: "5", label: "Shut it down" },
+];
+
+export const GK_OUTCOME_KEYS = new Set(GK_OUTCOMES.map((g) => g.key).concat("unknown"));
+
 /* ──────────────────────────── stage views (phone) ─────────────────────────── */
 
 export interface StageView {

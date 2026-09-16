@@ -15,7 +15,7 @@
  */
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { cockpitFetch } from "@/lib/cockpitFetch";
-import { DISPOSITIONS, sessionRates, type CallTarget } from "@/lib/dialer";
+import { DISPOSITIONS, GK_OUTCOMES, sessionRates, type CallTarget } from "@/lib/dialer";
 import { CONF_STYLE, confHint, shortFacts, longFacts } from "@/lib/dialFacts";
 import { useScripts } from "./useScript";
 import { HourCoach, useDialStats } from "./HourCoach";
@@ -32,6 +32,8 @@ export function DialConsole() {
   const [note, setNote] = useState("");
   const [busy, setBusy] = useState(false);
   const [showKeys, setShowKeys] = useState(false);
+  // The gatekeeper second axis is open, waiting on one keystroke.
+  const [pendingGk, setPendingGk] = useState(false);
   const [filter, setFilter] = useState<"" | "fresh" | "callbacks">("");
   const stats = useDialStats();
   const [best, setBest] = useState<{ dials: number; meetings: number }>({ dials: 0, meetings: 0 });
@@ -154,12 +156,15 @@ export function DialConsole() {
 
   const advance = useCallback(() => {
     setNote("");
+    // Skipping with N while the gatekeeper strip is open must close it, or it
+    // would still be armed over the NEXT lead and steal that call's 1-5 keys.
+    setPendingGk(false);
     callStartedAt.current = null;
     setCursor((c) => c + 1);
   }, []);
 
   const logOutcome = useCallback(
-    async (dispKey: string) => {
+    async (dispKey: string, gkOutcome?: string) => {
       if (!current || busy) return;
       const disp = DISPOSITIONS.find((d) => d.key === dispKey);
       if (!disp) return;
@@ -175,6 +180,7 @@ export function DialConsole() {
             pipeline: "auctus",
             id: current.id,
             disposition: disp.key,
+            gkOutcome,
             note,
             seconds,
           }),
@@ -186,6 +192,7 @@ export function DialConsole() {
           connects: s.connects + (disp.connected ? 1 : 0),
           meetings: s.meetings + (disp.key === "meeting" ? 1 : 0),
         }));
+        setPendingGk(false);
         advance();
       } catch (e) {
         setErr((e as Error).message);
@@ -195,6 +202,20 @@ export function DialConsole() {
     },
     [current, note, busy, advance],
   );
+
+  /**
+   * Pressing `3` (Gatekeeper) opens the second axis instead of logging straight
+   * away: WHAT the gatekeeper did is worth more than the fact one answered.
+   *
+   * It is one extra keystroke, on ~29% of dials, and it never blocks — any key
+   * outside 1-5 (including Esc, or just hitting the next disposition) logs the
+   * call as `unknown` and moves on. A prompt that can stall the next dial would
+   * cost more calls than the field is worth, so it cannot.
+   */
+  const askGk = useCallback(() => {
+    if (!current || busy) return;
+    setPendingGk(true);
+  }, [current, busy]);
 
   // Global hotkeys — suppressed while typing in the note field so a "5" in a
   // note never silently books a meeting.
@@ -208,6 +229,23 @@ export function DialConsole() {
         return;
       }
       if (typing) return;
+
+      // While the gatekeeper strip is open it owns 1-5 and Escape. Everything
+      // else falls through to the normal map, so the strip can never trap him.
+      if (pendingGk) {
+        if (e.key === "Escape") {
+          e.preventDefault();
+          void logOutcome("gatekeeper", "unknown");
+          return;
+        }
+        const gk = GK_OUTCOMES.find((g) => g.hotkey === e.key);
+        if (gk) {
+          e.preventDefault();
+          void logOutcome("gatekeeper", gk.key);
+          return;
+        }
+      }
+
       if (e.key === " " || e.key === "Enter") {
         e.preventDefault();
         dial();
@@ -224,12 +262,13 @@ export function DialConsole() {
       const disp = DISPOSITIONS.find((d) => d.hotkey === e.key);
       if (disp) {
         e.preventDefault();
-        void logOutcome(disp.key);
+        if (disp.key === "gatekeeper" && !pendingGk) askGk();
+        else void logOutcome(disp.key);
       }
     }
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [dial, advance, logOutcome, fetchScript, current]);
+  }, [dial, advance, logOutcome, fetchScript, current, pendingGk, askGk]);
 
   // Recomputes on each logged disposition — which is exactly when the rate
   // meaningfully changes. Not on a timer: a dials/hour number that ticks upward
@@ -399,19 +438,58 @@ export function DialConsole() {
               className="mt-4 h-24 w-full resize-none rounded-lg border border-slate-800 bg-slate-950/60 p-3 text-sm outline-none focus:border-sky-600"
             />
 
-            <div className="mt-4 grid grid-cols-3 gap-2">
-              {DISPOSITIONS.map((d) => (
-                <button
-                  key={d.key}
-                  disabled={busy}
-                  onClick={() => void logOutcome(d.key)}
-                  className="rounded-lg border border-slate-700 px-2 py-2 text-left text-xs hover:border-sky-600 hover:bg-sky-600/10 disabled:opacity-40"
-                >
-                  <span className="mr-1 font-mono text-slate-500">{d.hotkey}</span>
-                  {d.label}
-                </button>
-              ))}
-            </div>
+            {/* The gatekeeper second axis. Replaces the disposition grid for one
+                keystroke — see GK_OUTCOMES in lib/dialer.ts for why this field is
+                worth an extra key on 29% of dials. Never traps: Esc logs unknown. */}
+            {pendingGk ? (
+              <div className="mt-4 rounded-lg border border-amber-600/40 bg-amber-500/5 p-3">
+                <p className="mb-2 text-xs text-amber-300">
+                  What did the gatekeeper do?{" "}
+                  <span className="text-slate-500">— 55% of your live calls end here</span>
+                </p>
+                <div className="grid grid-cols-2 gap-2">
+                  {GK_OUTCOMES.map((g) => (
+                    <button
+                      key={g.key}
+                      disabled={busy}
+                      onClick={() => void logOutcome("gatekeeper", g.key)}
+                      className={`rounded-lg border px-2 py-2 text-left text-xs disabled:opacity-40 ${
+                        g.won
+                          ? "border-emerald-700 hover:border-emerald-500 hover:bg-emerald-600/10"
+                          : "border-slate-700 hover:border-amber-600 hover:bg-amber-600/10"
+                      }`}
+                    >
+                      <span className="mr-1 font-mono text-slate-500">{g.hotkey}</span>
+                      {g.label}
+                    </button>
+                  ))}
+                  <button
+                    disabled={busy}
+                    onClick={() => void logOutcome("gatekeeper", "unknown")}
+                    className="rounded-lg border border-slate-800 px-2 py-2 text-left text-xs text-slate-500 hover:text-slate-300 disabled:opacity-40"
+                  >
+                    <span className="mr-1 font-mono">esc</span>
+                    skip
+                  </button>
+                </div>
+              </div>
+            ) : (
+              <div className="mt-4 grid grid-cols-3 gap-2">
+                {DISPOSITIONS.map((d) => (
+                  <button
+                    key={d.key}
+                    disabled={busy}
+                    onClick={() =>
+                      d.key === "gatekeeper" ? askGk() : void logOutcome(d.key)
+                    }
+                    className="rounded-lg border border-slate-700 px-2 py-2 text-left text-xs hover:border-sky-600 hover:bg-sky-600/10 disabled:opacity-40"
+                  >
+                    <span className="mr-1 font-mono text-slate-500">{d.hotkey}</span>
+                    {d.label}
+                  </button>
+                ))}
+              </div>
+            )}
             <button
               onClick={advance}
               className="mt-2 w-full rounded-lg border border-slate-800 py-2 text-xs text-slate-500 hover:text-slate-300"
