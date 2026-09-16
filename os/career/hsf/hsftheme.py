@@ -180,36 +180,58 @@ def logo(slide, x=None, y=0.50, w=1.02, dark=False):
 
 # ---------------------------------------------------------------- measurement
 _FCACHE = {}
-_FPATH = {(False, False): r"C:\Windows\Fonts\arial.ttf",
-          (True, False): r"C:\Windows\Fonts\arialbd.ttf",
-          (False, True): r"C:\Windows\Fonts\ariali.ttf",
-          (True, True): r"C:\Windows\Fonts\arialbi.ttf"}
 _K = 10  # px per pt, for measurement precision
 
+# (pptx family name, bold, italic) -> the file PowerPoint will actually render.
+# Measurement has to load the SAME file, or every wrap count is wrong: Segoe UI Light
+# is ~8% narrower than Segoe UI Regular at the same point size.
+_WF = r"C:\Windows\Fonts"
+_FILES = {
+    ("Arial", False, False): "arial.ttf",
+    ("Arial", True, False): "arialbd.ttf",
+    ("Arial", False, True): "ariali.ttf",
+    ("Arial", True, True): "arialbi.ttf",
+    ("Segoe UI", False, False): "segoeui.ttf",
+    ("Segoe UI", True, False): "segoeuib.ttf",
+    ("Segoe UI", False, True): "segoeuii.ttf",
+    ("Segoe UI", True, True): "segoeuiz.ttf",
+    ("Segoe UI Light", False, False): "segoeuil.ttf",
+    ("Segoe UI Light", False, True): "seguili.ttf",
+    ("Segoe UI Semilight", False, False): "segoeuisl.ttf",
+    ("Segoe UI Semilight", False, True): "seguisli.ttf",
+    ("Segoe UI Semibold", False, False): "seguisb.ttf",
+    ("Segoe UI Semibold", False, True): "seguisbi.ttf",
+    ("Segoe UI Black", False, False): "seguibl.ttf",
+}
 
-def _font(size, bold=False, italic=False):
-    key = (round(size, 2), bold, italic)
+
+def _font(size, bold=False, italic=False, family=FONT):
+    key = (family, round(size, 2), bold, italic)
     if key not in _FCACHE:
-        _FCACHE[key] = ImageFont.truetype(_FPATH[(bold, italic)], int(round(size * _K)))
+        f = (_FILES.get((family, bold, italic))
+             or _FILES.get((family, False, italic))
+             or _FILES.get((family, False, False))
+             or _FILES[("Arial", bold, italic)])
+        _FCACHE[key] = ImageFont.truetype(os.path.join(_WF, f), int(round(size * _K)))
     return _FCACHE[key]
 
 
-def text_w(text, size, bold=False, italic=False, track=0):
+def text_w(text, size, bold=False, italic=False, track=0, font=FONT):
     """Rendered single-line width in inches, character spacing included."""
-    f = _font(size, bold, italic)
+    f = _font(size, bold, italic, font)
     tr = (track / 100.0) * _K
     s = smart(str(text))
     return (f.getlength(s) + tr * len(s)) / (72.0 * _K)
 
 
-def wrap_lines(text, w_in, size, bold=False, italic=False, track=0):
+def wrap_lines(text, w_in, size, bold=False, italic=False, track=0, font=FONT):
     """Exact wrapped line count for Arial at `size` pt inside `w_in` inches.
 
     `track` is in 1/100 pt, matching spc(). Ignoring it silently under-measures every
     tracked label and lets the next block land on top of it -- the bug that cost the
     intro deck a rebuild round.
     """
-    f = _font(size, bold, italic)
+    f = _font(size, bold, italic, font)
     limit = w_in * 72.0 * _K
     tr = (track / 100.0) * _K
     n = 0
@@ -226,20 +248,23 @@ def wrap_lines(text, w_in, size, bold=False, italic=False, track=0):
     return max(1, n)
 
 
-def text_h(text, w_in, size, line=1.2, bold=False, italic=False, track=0):
+def text_h(text, w_in, size, line=1.2, bold=False, italic=False, track=0,
+           font=FONT):
     """Rendered height in inches."""
-    return wrap_lines(text, w_in, size, bold, italic, track) * size * line / 72.0
+    return wrap_lines(text, w_in, size, bold, italic, track, font) * size * line / 72.0
 
 
-def fit(text, w_in, h_in, size, line=1.2, bold=False, italic=False, floor=7.5, step=0.25):
+def fit(text, w_in, h_in, size, line=1.2, bold=False, italic=False, floor=7.5,
+        step=0.25, font=FONT, track=0):
     """Largest size <= `size` whose wrapped text fits `h_in` inches. Returns the size."""
     s = size
-    while s > floor and text_h(text, w_in, s, line, bold, italic) > h_in:
+    while s > floor and text_h(text, w_in, s, line, bold, italic, track, font) > h_in:
         s -= step
     return s
 
 
-def fit_w(text, w_in, size, bold=False, italic=False, floor=7.5, step=0.5):
+def fit_w(text, w_in, size, bold=False, italic=False, floor=7.5, step=0.5,
+          font=FONT, track=0):
     """Largest size <= `size` at which `text` fits on ONE line inside `w_in`.
 
     Height-based fit() is the wrong tool for a display figure: a value that wraps still
@@ -247,6 +272,6 @@ def fit_w(text, w_in, size, bold=False, italic=False, floor=7.5, step=0.5):
     one line -- a stat value, a headline number -- sizes with this.
     """
     s = size
-    while s > floor and text_w(text, s, bold, italic) > w_in:
+    while s > floor and text_w(text, s, bold, italic, track, font) > w_in:
         s -= step
     return s

@@ -79,22 +79,35 @@ _FILLER = re.compile(
     r"\b(?:um|uh|like|you know|basically|actually|honestly|literally|sort of|kind of|"
     r"i guess|i mean|just wanted|just wondering|i was just|maybe|possibly|hopefully|"
     r"if that(?:'s| is) (?:ok|okay|alright)|does that make sense|if you don't mind)\b", re.I)
-# The tells of folding: accepting the deflection and closing the call yourself.
-_FOLD = re.compile(
+# FOLDING COMES IN TWO KINDS, AND ONLY ONE OF THEM IS DECISIVE ON ITS OWN.
+#
+# _FOLD_HARD is the rep ending the call himself. There is no version of "thanks
+# for your time, have a great day" that leaves the conversation alive, so it needs
+# no context to be read as a fold.
+_FOLD_HARD = re.compile(
+    r"\b(?:sorry to (?:bother|trouble)|thanks (?:so much )?for your time|"
+    r"appreciate your time|have a (?:good|great) (?:day|one)|"
+    r"i'?ll get out of your hair)\b", re.I)
+# _CONCEDE is the rep accepting the deflection -- which is NOT the same thing.
+# Both of these concede the email:
+#
+#   "Okay, what's the best email?"                        -> the call is over
+#   "I'll send it. Before I do -- is he free Thursday?"    -> the call is alive
+#
+# The difference is not vocabulary, it is what else the SAME turn carries. So a
+# concession folds only when nothing live is left in the turn (see _is_fold).
+# Scoring the words alone is how v1 rated the single most common fold on the tape
+# -- send-me-an-email, accepted every recorded time -- as a perfect engage.
+#
+# "I'll call back" sits here for the same reason: bare, it is a brush-off; with a
+# named day and time attached it is the next step the whole rubric is asking for.
+_CONCEDE = re.compile(
     r"\b(?:no problem|not a problem|no worries|sure(?:,| )? (?:i(?:'ll)? )?(?:can )?send|"
-    r"i'?ll send (?:you )?(?:an? )?(?:email|info|something)|sorry to (?:bother|trouble)|"
-    r"i'?ll (?:try|call) back|thanks (?:so much )?for your time|appreciate your time|"
-    r"have a (?:good|great) (?:day|one)|i'?ll get out of your hair)\b", re.I)
-# ACCEPTING THE EMAIL HANDOFF. Separate from _FOLD because it is not decisive on
-# its own: "I'll send it. Before I do -- is he free Thursday before ten?" commits
-# to the email AND keeps the call alive, which is the move. "Okay, what's the best
-# email?" commits to the email and ends the call, which is the fold the whole tape
-# is made of (send-me-an-email, accepted every recorded time). The two are
-# separated below by whether the SAME turn carries a live ask -- see _LIVE_ASK.
-_EMAIL_CAPTURE = re.compile(
-    r"\b(?:what(?:'s| is)? (?:the |your )?best email|what email|which email|"
+    r"i'?ll (?:try|call) back|"
+    r"what(?:'s| is)? (?:the |your )?best email|what email|which email|"
     r"where (?:should|do|can) i send|"
-    r"i'?ll (?:send|email|shoot|fire|get) (?:it|that|you|them)?\s*(?:over|across|along)?|"
+    r"i'?ll (?:send|email|shoot|fire|get) (?:you |them |it |that )?(?:an? )?"
+    r"(?:email|info|something|it|that|over|across|along)|"
     r"i'?ll follow up (?:by|via|with an?) (?:email|note)|"
     r"send (?:it|that) (?:over|along|across))\b", re.I)
 # Engaging an objection: a question back, a reframe, or a bounded ask. Most real
@@ -177,11 +190,11 @@ def _has_live_ask(text: str) -> bool:
 
 
 def _is_fold(reply: str) -> bool:
-    """Folding = closing the call yourself, or accepting the inbox with nothing live left."""
+    """Folding = ending the call yourself, or conceding with nothing live left."""
     r = reply or ""
-    if _FOLD.search(r):
+    if _FOLD_HARD.search(r):
         return True
-    return bool(_EMAIL_CAPTURE.search(r)) and not _has_live_ask(r)
+    return bool(_CONCEDE.search(r)) and not _has_live_ask(r)
 
 
 # =============================================================================

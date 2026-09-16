@@ -64,6 +64,20 @@ def main():
         if newest > STALE_REPS_DAYS:
             thin.append(("reps", f"newest rep is {newest}d old (>{STALE_REPS_DAYS}d) -- "
                                  "a trend computed across a gap this size is measuring the gap"))
+        # A score is produced by WEIGHTS (rubric.json) and by an INSTRUMENT
+        # (score.py), and a rep stores both because either can move the number.
+        # Reps are scored at write time and never re-scored, so a store spanning
+        # two versions holds a trend line that is partly a change in Kenneth and
+        # partly a change in the ruler -- with nothing in the series to separate
+        # them. Scorer v1 read the send-me-an-email fold as a perfect engage;
+        # that is the size of drift a silent mix can hide.
+        for field, label in (("scorer_version", "instrument"), ("rubric_version", "weights")):
+            seen = sorted({r.get("score", {}).get(field) for r in reps
+                           if isinstance(r.get("score"), dict)}, key=lambda v: (v is None, v))
+            if len(seen) > 1:
+                thin.append(("reps", f"{len(seen)} {label} versions in the store ({seen}) -- "
+                                     f"scores are not comparable across a {field} change; read "
+                                     "the trend per version or re-score deliberately"))
 
     # --- ground truth -------------------------------------------------------
     calls = read_jsonl(GT_CALLS)

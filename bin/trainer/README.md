@@ -88,6 +88,38 @@ judge score could mean the rep improved or the judge got generous, and nothing
 in the series distinguishes the two. `bin/modellab` exists in this repo precisely
 because model pins are perishable. A regex scores July and December identically.
 
+**A regex is stable, not correct — and it fails silently in the one direction
+nothing downstream can see.** On 2026-09-16, before a single rep was logged,
+scorer v1 rated this a perfect 1.00 on *Objection engaged, not accepted*:
+
+```
+prospect: "He's in a meeting. Send me an email and I'll pass it along."
+rep:      "Okay, what's the best email for that?"
+```
+
+That is the single behaviour the trainer was built to drill — the most common
+objection on the tape, accepted on every recorded instance — and it out-scored
+holding the line, because the turn is interrogative and `_ENGAGE` carried an
+unqualified `what's the best` clause. Nothing would have flagged it: a wrong 0.50
+and a right 0.50 are the same number.
+
+The rule the fix encodes is **precedence, not vocabulary**. "I'll send it" is not
+the fold; conceding with *nothing live left in the same turn* is. `"I'll send it.
+Before I do — is he free Thursday?"` and `"Okay, what's the best email?"` both
+concede the email; only one is still a phone call afterwards. `_is_fold()` splits
+them on whether the turn still carries a named time, a calendar ask, a request
+for the decision-maker, or a bounded challenge.
+
+Two consequences, both now enforced:
+
+- **The instrument is versioned too.** A score is produced by the weights
+  (`rubric.json`) *and* by the instrument (`score.py::SCORER_VERSION`); a rep
+  stores both. Reps are scored at **write time** and never re-scored, so a store
+  spanning two versions holds a trend that is partly Kenneth and partly the
+  ruler. `seam_check.py` flags a mixed store.
+- **`test_score.py` pins the instrument** the way `test_seam.py` pins the seam.
+  This defect was free to fix at 0 reps and unfixable at 20.
+
 ### 3. Personas are cohort statistics — that is the class gate
 
 `deals.json` is 1,172 named humans with direct numbers. It is **Class A** and
@@ -139,6 +171,7 @@ including Maverick.
 |---|---|---|
 | `mine.py` | C | Reads `/dial` rows + recovers older outcomes from note prose; builds the objection library |
 | `test_seam.py` | C | Pins the `/dial` note format and the scrub boundary |
+| `test_score.py` | C | Pins the instrument — the fold, the bridge, the DM ask, the specific next step |
 | `personas.py` | C | Builds the anonymized persona deck from cohort statistics |
 | `score.py` | C | Scores one rep deterministically against `rubric.json` |
 | `log_rep.py` | C | The only writer into `reps/`. Scores at write time, re-runs the scrub gate |
@@ -178,6 +211,8 @@ python bin/trainer/learn.py               # read where you stand
 python bin/trainer/learn.py --propose     # stage the next drill plan
 python bin/trainer/apply.py               # diff it; promote once ratified
 python bin/trainer/seam_check.py --strict # is anything starving?
+python bin/trainer/test_seam.py           # is the /dial seam still the shape Python expects?
+python bin/trainer/test_score.py          # does the instrument still tell a fold from a hold?
 ```
 
 ## The join, and why it has two strengths

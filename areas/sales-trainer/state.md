@@ -57,10 +57,47 @@ so an edit to `lib/deals.ts` fails loudly instead of blinding the trainer.
   reps exist to weight it by weakness.
 - **Plan:** staged, never applied. `ratified_by_kenneth: false`.
 - **Persona deck:** 25 personas across 5 segments, anonymization verified CLEAN.
+- **Instrument:** `score.py` **v2** (2026-09-16). v1 never scored a stored rep.
+
+## The instrument bug, found before the first rep (2026-09-16)
+
+The write path had never executed — 0 reps means `log_rep.py` → `score.py` →
+`learn.py` had never run on data. Exercised end to end with synthetic
+transcripts, it worked; the **scorer** did not.
+
+Scorer v1 rated this a perfect 1.00 on *Objection engaged, not accepted*:
+
+```
+prospect: "He's in a meeting. Send me an email and I'll pass it along."
+rep:      "Okay, what's the best email for that?"
+```
+
+That is THE fold — the most-heard objection on the tape, accepted every recorded
+time, the single behaviour this whole area exists to drill — and it scored 0.50
+overall, beating a rep that actually held the line on the dimension meant to
+separate them. Same shape as every other false-green in this repo, with one extra
+twist: a wrong 0.50 and a right 0.50 are the same number, so nothing downstream
+could ever have surfaced it.
+
+Three regexes were also missing most of their subject on the two heaviest
+dimensions (0.25 each) — `_GK_ASK` caught 4 of 11 ordinary ways to ask for the
+decision-maker ("Is Mike around?", "Who's in charge of that?" both scored as
+never having asked), and `_CALENDAR_VERB` 4 of 7.
+
+Fixed in v2: fold detection is **precedence, not vocabulary** (a concession folds
+only when nothing live is left in the same turn), lexicons widened, `test_score.py`
+pins all of it, and `SCORER_VERSION` is stored on every rep so a future change
+can't silently mix two rulers in one trend. On the synthetic set: the polite fold
+0.50 → **0.21**, the rambling fold 0.20 → **0.18**, the hold unchanged at **0.64**.
+
+**Free to fix at 0 reps; unfixable at 20** — reps are scored at write time and
+never re-scored.
 
 ## Open items
 
 1. **Run reps.** Nothing here learns anything until reps exist. 20 is the gate.
+   The instrument is now v2 — reps logged from here are scored on a ruler that
+   tells a fold from a hold.
 2. **Disposition calls in `/dial`.** Every console-logged call replaces a regex's
    guess with a fact, and the mined share falls.
 3. **The `unknown` gatekeeper bucket is 41%** (12 of 29) on the recovered rows.
