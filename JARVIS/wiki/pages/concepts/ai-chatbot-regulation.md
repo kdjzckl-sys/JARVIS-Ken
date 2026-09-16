@@ -2,8 +2,8 @@
 title: AI chatbot regulation (companion / character / mental-health)
 type: concept
 created: 2026-05-20
-last_updated: 2026-07-28
-sources: [2026-05-20-bugatti-alt-ego-landscape-map, 2026-07-28-regulating-for-ai-legitimacy]
+last_updated: 2026-09-15
+sources: [2026-05-20-bugatti-alt-ego-landscape-map, 2026-07-28-regulating-for-ai-legitimacy, 2026-09-15-k-bench-a-clinically-calibrated-benchmark-for-evaluating-lar]
 tags: [alt-ego, regulation, consumer-ai, compliance]
 status: stub
 ---
@@ -72,9 +72,16 @@ The three portable regulatory principles from that paper bear on Alt. Ego specif
 
 "Thin legality" (privacy disclosures, age gates) buys some recognition — but invites legitimacy-washing if the form (disclosure) drifts from practice (black-box outcome). "Thick legality" requires public authorship of the rules that bind. See [[ai-governance-legitimacy]] for the full framework.
 
+## Sources
+
+- [[2026-05-20-bugatti-alt-ego-landscape-map]] — primary source; enumerated statutes; Alt. Ego positioning constraints
+- [[2026-07-28-regulating-for-ai-legitimacy]] — legitimacy-theory layer; arXiv:2607.24391; sociological legitimacy as the regulatory objective
+- [[2026-09-15-k-bench-a-clinically-calibrated-benchmark-for-evaluating-lar]] — K-Bench (arXiv:2609.15855); first empirical benchmark grounding for the NY suicide-protocol regulation and CA SB 243 compliance surface; 125 LLM configurations evaluated against 200 multi-turn mental health vignettes; clinician-calibrated; load-bearing: elevated reasoning = no average improvement; the K-Bench leaderboard (www.k-bench.ai) is the live compliance reference for LLM mental health safety; Auctus delivery surface #60; paper #134 in JARVIS cluster; D61 in [[agentic-evaluation]]
+
 ## Related
 
 - [[alt-ego]] — venture; positioning constraint
+- [[llm-mental-health-safety]] — evaluation domain this compliance surface defines; K-Bench is the benchmark
 - [[character-ai]] — canonical regulated target
 - [[replika]] — canonical regulated target
 - [[ai-governance-legitimacy]] — legitimacy-theory framework explaining why this regulation exists
