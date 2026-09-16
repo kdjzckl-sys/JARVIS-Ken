@@ -430,3 +430,24 @@ the form shows it to you anyway, do not improvise at 1am. Paste this (100 words)
 - 2026-09-14 - **`revisit: 2027-08-15`.** The programme is described on its own page as *"a full
   school year program that runs from September 2026 to June 2027"*, and applications opened
   2026-09-01 for it. The 2027-28 cycle should open on the same clock.
+- 2026-09-15 - **THE CONTRADICTION RESOLVED ITSELF, FIRST-PARTY, AND THE ANSWER IS CLOSED.**
+  Re-fetched with a cache-busting query string (HTTP 200, 550,375 bytes). The renderer state now
+  reads, verbatim:
+
+  ```
+  accessScheduling: {"closeScreenData":{},"formCloseTimestampLimit":1789398000,"isFormClosed":true}
+  ```
+
+  **`isFormClosed` has flipped `false` -> `true` while `formCloseTimestampLimit` is unchanged.** The
+  two fields that disagreed yesterday now agree. **The form is closed. No inference, no browser
+  render, no assumption - Typeform's own renderer says so.**
+
+  `status: closed` was the right call yesterday on worse evidence, and it is now the confirmed call.
+  **The 09-14 pass was correct to treat the window as expired rather than pick a side, and correct
+  to say it could not tell.** One day of waiting produced a definitive first-party signal that no
+  amount of reasoning could have produced on 09-14. *A contradiction between two fields of the same
+  record is a reason to wait one cycle, not a reason to guess.*
+
+  **The open question is unchanged and still owed to Kenneth: did he submit it before it closed?**
+  `applied:` stays empty because nothing has written to it. That remains a record of hunter's
+  ignorance, not of his inaction.

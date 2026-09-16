@@ -199,3 +199,27 @@ matches. No ask generated; extro is 23 drafts deep unsent.
   page.** `futurefounders.com/fellowship/` HTTP 200, verbatim: *"Applications for the Fellowship are
   currently closed. Join our waitlist to be the first to know when applications reopen in **October
   2026**."* **`revisit: 2026-10-06` is correct and unchanged.** No action this pass.
+- 2026-09-15 - **The sweep's `[FAIL] 403` on this file was a TRANSPORT ARTIFACT, not a dead link.
+  Re-fetched directly and it is HTTP 200.** `bin/career/sweep.py` reported the only apply-URL drift
+  of today's run against this role. Fetched from this box minutes later with a browser user-agent:
+
+  | URL | Sweep said | Retrieved today |
+  |---|---|---|
+  | `futurefounders.com/fellowship-interest/` | **403** | **HTTP 200, 246,748 bytes, page renders** |
+  | `futurefounders.com/fellowship/` | n/a | **HTTP 200, 307,795 bytes** |
+
+  **A 403 is a statement about the fetch, never about the posting** (les-00003, and the standing rule
+  from the 09-14 postmortem). The apply URL is live and unchanged. **No demotion, no status change.**
+
+  **Content re-verified, unchanged and still closed:** *"Applications for the Fellowship are currently
+  closed. Join our waitlist to be the first to know when applications reopen in **October 2026**."*
+
+  **New first-party facts from the programme timeline block**, which sharpen what October actually
+  costs him: *"Applications Open October 2026 · Founder Interviews January - February 2027 · Program
+  Dates March - November 2027 · Weekly Sessions Tuesdays 4pm CT on Zoom · In-Person Retreats April &
+  November 2027."* **Both retreats and the entire nine-month programme land inside his sophomore
+  spring and junior fall**, and the weekly session is a fixed Tuesday 4pm CT slot he cannot move
+  around a class schedule. That is the same logistics story that took this role from 79 to 63 in
+  August, now confirmed against the current cycle's dates rather than the prior one's.
+
+  **`watch` / `revisit: 2026-10-06` unchanged. Score unchanged at 63.**

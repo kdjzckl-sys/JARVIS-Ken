@@ -8,7 +8,7 @@ class_years: "Verbatim: \"Candidates must be enrolled in an accredited bachelor'
 eligible: yes
 location: Newark, NJ
 opens: 2026-09-01
-closes: 2026-09-28
+closes: 2026-09-25
 date_confidence: stated
 score: 75
 score_note: "Eligibility 32/35 - the STATED hard gate (\"graduating between December 2027 and May 2029\") contains him, and by the June 2027 program start he will be a rising junior, which answers the posting's \"rising junior or senior\" preamble on its own terms; docked 3 because that preamble is what a human screener reads first. Timing 10/10 (rolling, 14 days), logistics 10/10 (Newark, ~20 min). Edge fit 12/25 - a corporate finance internship screens on analytical coursework and fit, not on a founder profile. Career vector 11/20 IS THE CAP AND IT IS THE HONEST ONE: this is Corporate Finance feeding the FLDP, not markets. It is the most gettable PAID Summer 2027 seat on the board and it is not what the compass points at. Was 78; re-scored 2026-09-14 when full-text extraction surfaced the \"rising junior or senior\" line the 09-08 extraction had missed."
@@ -78,9 +78,11 @@ hedge, and it costs one of three season keys.**
 or penultimate. Recorded as `stated: none` on class standing; **nothing is inferred from the
 absence.**
 
-> **⚠ The deadline is soft in the dangerous direction.** *"We review applications on a rolling basis
-> and reserve the right to close earlier based on volume or role availability."* **2026-09-28 is a
-> ceiling, not a date to aim at.**
+> **⚠ The deadline was soft in the dangerous direction, and on 2026-09-15 it moved.** The posting
+> always warned: *"We review applications on a rolling basis and reserve the right to close earlier
+> based on volume or role availability."* **It exercised that right.** See the 2026-09-15 log entry
+> — the structured `endDate` pulled in from 2026-09-28 to **2026-09-25**, and the widget says
+> **2026-09-24**. **09-28 is no longer the ceiling and aiming at it would now be late.**
 
 ## Referral path
 
@@ -118,7 +120,9 @@ it. Hunter does not draft outreach.**
 
 **Prudential Financial, Inc. — "Prudential: 2027 Corporate, Finance Internship Program (FIP)"**
 **Requisition R-124881 · Newark, NJ (Hybrid) · $33.00–$35.00/hour (stated) · 10 weeks, June 7 – August 13 2027**
-**Closes 2026-09-28, midnight ET — 14 DAYS — and it is REVIEWED ON A ROLLING BASIS, so 09-28 is a ceiling, not a target.**
+**⚠ THE DEADLINE MOVED IN. Closes 2026-09-25 per Workday's own `endDate` field — 10 DAYS — and the**
+**record's countdown widget reads "9 days left to apply", which lands on 2026-09-24. PLAN FOR 09-24.**
+**The body prose still says September 28. Three statements, three dates, one record: the earliest governs.**
 
 **Time to submit: 15–25 minutes, and the range is honest because hunter has not opened the form.**
 Known from the posting: one Workday application, *"Apply to up to three roles"*, and a **first-round
@@ -265,6 +269,27 @@ later.
    answers above are written to be spoken, but drilling them is interview prep.
 
 ## Log
+- 2026-09-15 — **🚨 THE DEADLINE MOVED IN BY THREE DAYS AND THIS IS THE CATCH THE BOARD EXISTS FOR.**
+  Re-retrieved first-party from the same Workday `/wday/cxs/` endpoint (HTTP 200, 10,638 bytes).
+  **The record now states its own deadline three different ways and all three disagree:**
+
+  | Where | What it says | Lands on |
+  |---|---|---|
+  | Structured `endDate` | `2026-09-25` — **was `2026-09-28` on 09-14** | **2026-09-25** |
+  | `timeLeftToApply` widget | `"9 days left to apply"` | **2026-09-24** |
+  | Description prose | *"Application Deadline: Monday, September 28, 2026, at midnight ET"* | 2026-09-28 |
+
+  `canApply` still `true`. **Per the standing rule set on 2026-09-14 — where a source states its own
+  deadline more than once and the statements disagree, the earlier one governs — `closes:` moves to
+  `2026-09-25` and the queue instructs him to plan for 2026-09-24.**
+
+  **This is the first time on this board that a deadline has moved IN rather than out, and it is the
+  more dangerous direction.** Anthropic's moved out by 33 hours and the cost of missing that catch
+  was a postmortem. A deadline that pulls in costs a submission. The posting warned it reserved the
+  right to close early on volume; it used that right eleven days before the published date.
+
+  **Scoring unchanged at 75.** Timing stays 10/10 — ten days is still comfortably finishable for a
+  packet that is already written, ATS-gated and cold-reviewed. The move raises urgency, not risk.
 - 2026-09-08 — **Sourced and verified first-party** via Prudential's Workday `/wday/cxs/` JSON
   endpoint (HTTP 200, 10,398 bytes). **The structured `endDate: 2026-09-28` matches the deadline
   stated in the body text** — both captured, so the date is corroborated twice within the same
