@@ -206,3 +206,5 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - [2026-09-15 20:23] clipping ingested (auto): **K-Bench: a clinically calibrated benchmark for evaluating large language models in high-risk mental health conversations**
 - [2026-09-15 20:39] clipping ingested (auto): **MCPAgentBench: A Real-world Task Benchmark for Evaluating LLM Agent MCP Tool Use**
 [2026-09-15 20:59] extro ran — JARVIS/wiki/raw/agents/extro/2026-09-15-md-inversion-was-partly-a-measurement-defect.md (turns=1, cost=$18.8287)
+- [2026-09-15 20:53] clipping ingested (auto): **The Router Within: Eliciting Native Skill Routing from a Frozen LLM**
+- [2026-09-15 21:00] [CLIP-REVIEW] **Vulnerability Localization Benchmark: Measuring Agentic Security Analysis at Repository Scale** -- auto-ingest errored, run `/ingest 2026-09-15-vulnerability-localization-benchmark-measuring-agentic-secur` manually

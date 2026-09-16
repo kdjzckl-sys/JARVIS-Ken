@@ -2,7 +2,7 @@
 source_id: 2026-09-15-the-router-within-eliciting-native-skill-routing-from-a-froz
 clipping_path: C:\Users\lionelke\Downloads\JARVIS\JARVIS\wiki\raw\web\2026-09-15-the-router-within-eliciting-native-skill-routing-from-a-froz.md
 queued: 2026-09-15 20:53:47
-status: pending
+status: ingested
 ---
 
 # Brief: Gavel – Native Skill Routing from Frozen Model Activations
