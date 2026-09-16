@@ -1,0 +1,55 @@
+{
+  "id": "kernel",
+  "name": "JARVIS kernel",
+  "_what_this_is": [
+    "What JARVIS keeps and never delegates to an OS. Everything listed here is",
+    "read by all five operating systems and written by none of them.",
+    "",
+    "The rule restated at the OS boundary: an OS reads the compass, it does not",
+    "edit it. An OS proposes a decision, it does not append one. CLAUDE.md sec.3",
+    "rules 2 and 5 already say this; the kernel is where it becomes checkable."
+  ],
+  "mission": "Hold attention, governance and continuity so the five OSes can run without colliding.",
+  "north_star": {
+    "metric": "background tabs closed",
+    "why": "The kernel's job is that an area Kenneth is not touching stops running in his head. Not a throughput number -- a quiet-head number.",
+    "source": "journal/daily/*.md Open loops, areas/*/parked.md"
+  },
+  "chief_of_staff": "chairman",
+  "agents": [
+    { "id": "chairman", "role": "the executive layer above the chiefs of staff; steers the fleet daily" },
+    { "id": "nissan", "role": "writing -- turns rough notes into shipped prose in Kenneth's voice" },
+    { "id": "clipper", "role": "wiki ingest; the only writer into wiki/pages" },
+    { "id": "inbox-processor", "role": "routes inbox.md" },
+    { "id": "hermes-mail", "role": "email triage, read-only, drafts only, never sends" },
+    { "id": "claude", "role": "catch-all seat", "builtin": true },
+    { "id": "general-purpose", "role": "generic multi-step seat", "builtin": true }
+  ],
+  "_builtin_note": "`builtin: true` means the seat is provided by the harness, not by a file in .claude/agents/. registry.py exempts these from the exists-on-disk assertion -- without the flag they read as ghosts forever, and a check that cries wolf every run is a check nobody reads.",
+  "areas": [
+    { "path": "areas/_chairman", "note": "The chairman's own steering state. Kernel, not an OS -- the chairman sits ABOVE the chiefs of staff and steers all five." }
+  ],
+  "state": [
+    { "path": "compass.md", "rule": "SACRED -- /compass refresh is the only writer" },
+    { "path": "memory.md", "rule": "append via /wrap" },
+    { "path": "decisions/", "rule": "append-only; supersede, never edit" },
+    { "path": "board/", "rule": "the Decision Board; stages, never executes" },
+    { "path": "routing/", "rule": "the Routing Council + the Class A/B/C gate; ratified by Kenneth only" },
+    { "path": "goals/", "rule": "the goal layer; goal-runner dispatches from here" },
+    { "path": "journal/", "rule": "daily notes, weekly reviews, focus contracts" },
+    { "path": "wiki/", "rule": "the second brain; only the ingest workflow writes pages/" },
+    { "path": "inbox.md", "rule": "the unrouted queue" }
+  ],
+  "loops": [
+    { "id": "inbox", "operator": "inbox-processor", "config": "bin/loops/configs/inbox.loop.json" }
+  ],
+  "commands": [
+    "morning", "weekly", "focus", "park", "resume", "wrap", "capture", "decide",
+    "board", "council", "compass", "cadence", "brief", "dispatch", "jarvis",
+    "onboard", "new-skill", "goals", "shutdown", "triage", "ingest", "synthesize",
+    "draft", "decision-retro", "block-end", "walk", "coach", "usage", "os"
+  ],
+  "dashboards": ["/dash", "/brief"],
+  "class": "A",
+  "class_reason": "Compass, memory and decisions carry Kenneth-identifying personal data and both businesses' financials. Never leaves Anthropic."
+}

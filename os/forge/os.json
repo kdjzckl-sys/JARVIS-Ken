@@ -1,0 +1,76 @@
+{
+  "id": "forge",
+  "name": "Forge OS",
+  "mission": "Ship and gate everything the other four run on -- and incubate the products that have no OS of their own yet.",
+  "north_star": {
+    "metric": "verified increments shipped per week, at zero P0/P1 escapes",
+    "target": "escapes: 0",
+    "why": [
+      "Forge was the contested boundary: it builds FOR the others, so the objection was that its metric would always be someone else's. It is not, on two counts.",
+      "(1) It owns THE GATE. A P0 or P1 that reaches production past /predeploy is Forge's number and nobody else's -- and throughput without that clause is a metric that rewards shipping breakage.",
+      "(2) It owns the products with no home. PropSignal and Wall Street OS are real surfaces with real loops and no OS. They incubate here until one earns its own -- which is how a sixth OS gets born."
+    ],
+    "source": "bin/loops/ ledgers, decisions/, the /predeploy gate"
+  },
+  "chief_of_staff": "ultron",
+  "chief_of_staff_note": "ultron chairs by holding the gate, not by synthesizing. Forge's steering question is 'is it safe to ship', and that is an audit, not a rollup.",
+  "class": "A",
+  "class_reason": "Auth surfaces, secrets, connection strings and proprietary product source. Never leaves Anthropic.",
+  "new_work_lands_in": "os/forge/",
+
+  "agents": [
+    { "id": "stark", "role": "the builder -- scaffold / build / fix across Next.js + Node + Postgres. Never self-certifies security." },
+    { "id": "ultron", "role": "the gate -- pre-deploy audit and secure-coding pair. Also audits every new MCP/plugin before it lands." },
+    { "id": "vision", "role": "the proactive counterpart -- builds Kenneth's security and engineering knowledge over time" }
+  ],
+
+  "areas": [
+    "areas/jarvis-ui",
+    "areas/jarvis-voice"
+  ],
+
+  "bins": [
+    { "path": "bin/loops", "what": "the loop harness, gates, rubrics, reflection, curation -- the platform every OS's loops run on" },
+    { "path": "bin/agents", "what": "the agent registry and dispatch" },
+    { "path": "bin/modellab", "what": "which model runs which fleet seat; probe -> bench -> rank -> apply" },
+    { "path": "bin/revolver", "what": "the free-tier open lane, class-gated and egress-guarded" },
+    { "path": "bin/tokenlab", "what": "spend measurement -- 86% of spend is cache" },
+    { "path": "bin/slop", "what": "the writing gate" },
+    { "path": "bin/style", "what": "voice and style enforcement" },
+    { "path": "bin/lib", "what": "shared library code" },
+    { "path": "bin/tests", "what": "harness tests" }
+  ],
+
+  "products_incubating": [
+    { "id": "propsignal", "what": "distressed-property signal engine; Next.js :3000 + FastAPI :8000, Supabase + RentCast exclusion gate", "graduates_when": "it has a user and a metric of its own" },
+    { "id": "wall-street-os", "what": "M&A SaaS; dev port 3002. The cross-layer join has never fired.", "graduates_when": "the join fires and it has a user" }
+  ],
+
+  "loops": [
+    { "id": "ultron", "operator": "ultron", "config": "bin/loops/configs/ultron.loop.json" },
+    { "id": "propsignal-enterprise", "operator": "stark", "config": "bin/loops/configs/propsignal-enterprise.loop.json" },
+    { "id": "wall-street-os", "operator": "stark", "config": "bin/loops/configs/wall-street-os.loop.json" }
+  ],
+
+  "goals": [],
+
+  "commands": [
+    "build", "audit", "predeploy", "deploy", "debug", "refactor", "test", "ci",
+    "perf", "a11y", "auth", "rls", "schema", "endpoint", "form", "component",
+    "scaffold", "feature", "migrate", "storage", "webhook", "realtime", "cache",
+    "deps", "sweep", "observe", "document", "integrate", "cursor", "worktree",
+    "build-loop", "spec", "seed", "models", "revolver", "token", "slop"
+  ],
+
+  "dashboards": ["/dash (fleet + loops)"],
+
+  "scheduled_tasks": ["JARVIS-Agent-Reaper", "JARVIS-Agent-Vision"],
+
+  "hard_rules": [
+    "stark NEVER self-certifies security. Every auth / payments / secrets / RLS surface goes to ultron's audit as the gate.",
+    "ultron gates every new MCP server and plugin before it lands in .mcp.json -- supply-chain review, same as a deploy.",
+    "Pin full model ids, never bare aliases. An alias that shifts under a Class A workload is a silent re-route.",
+    "A model pin is perishable. pin-check.ps1 runs weekly; a listing is not an entitlement and a key check is not a liveness check.",
+    "Compress instructions, never constraints. The Ultra-Compressed prompt variant strips the guardrail clauses that are the whole safety story."
+  ]
+}

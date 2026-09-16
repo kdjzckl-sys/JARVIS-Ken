@@ -1,0 +1,57 @@
+{
+  "id": "self",
+  "name": "Self OS",
+  "mission": "Keep the operator able to run the other four -- body, mind, money, people.",
+  "north_star": {
+    "metric": "non-negotiables held per week",
+    "target": "7/7",
+    "why": [
+      "The compass lists six things Kenneth refuses to trade: 8+ hours of sleep, 4 days/week in the gym, 15 minutes of reading a day, learning something new regularly, quality time for himself and the people close to him, and a healthy diet.",
+      "The first of the three 90-day truth conditions is 'not burned out -- energetic every single day'. That is this OS's number. Every other OS borrows against it, and it is the only one that cannot be made up later."
+    ],
+    "source": "compass.md non-negotiables, journal/daily/*.md"
+  },
+  "chief_of_staff": null,
+  "chief_of_staff_note": "VACANT, and the most consequential vacancy of the two. This OS has no loops and no scheduled work, which means it is the only OS that runs entirely on Kenneth remembering. The compass calls burnout the failure mode by name -- the seductive-but-wrong path where two companies stall, the GPA slips and he is fried by October.",
+  "class": "A",
+  "class_reason": "Health, financial and family data. Never leaves Anthropic.",
+  "new_work_lands_in": "os/self/",
+
+  "agents": [
+    { "id": "bolt", "role": "athletic performance -- gym, basketball skill, sprint work, vertical, and the recomp nutrition under it" },
+    { "id": "structuro", "role": "habit architecture -- identity, stacks anchored to real routines, 2-minute versions, environment design" },
+    { "id": "ford", "role": "personal research -- philosophy, psychology, finance, and how they connect" },
+    { "id": "berkshire", "role": "investment + venture scout -- four lanes, a bear case and a kill condition on every idea" }
+  ],
+
+  "areas": [
+    "areas/health",
+    "areas/training",
+    "areas/nutrition",
+    "areas/learning",
+    "areas/personal",
+    "areas/finances",
+    "areas/family"
+  ],
+
+  "bins": [],
+  "bins_note": "No tooling of its own -- which is itself the finding. Every other OS has automation; the one holding the non-negotiables has none.",
+
+  "loops": [],
+  "loops_note": "ZERO. Nothing here runs unless Kenneth runs it.",
+
+  "goals": ["ultralearning"],
+
+  "commands": ["habit", "deep", "explain", "learn", "learned", "book", "breakdown", "earnings"],
+
+  "dashboards": ["/train", "/learn"],
+
+  "scheduled_tasks": ["JARVIS-Agent-Structuro", "JARVIS-Agent-Ford", "JARVIS-Agent-Berkshire"],
+
+  "hard_rules": [
+    "bolt programs and adjusts; it does not track daily completion. structuro designs the architecture; it does not nag.",
+    "Never invent numbers Kenneth has not given -- no fabricated lifts, weights, or sessions.",
+    "Periodize competing goals honestly. A hard cut and a peaking vertical do not co-maximize; phase them.",
+    "berkshire originates and tracks ideas. It never executes a trade -- Kenneth decides every position."
+  ]
+}

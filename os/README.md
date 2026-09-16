@@ -1,0 +1,157 @@
+# The OS layer — constitution
+
+JARVIS is the kernel. Under it run five operating systems, each owning its own
+agents, state, loops and metric. This file says what an OS is, what the kernel
+keeps, and the two rules that stop the boundary from rotting.
+
+Front door: `/os`. Registry: `os/registry.py`. Manifests: `os/<id>/os.json`.
+
+---
+
+## Why this exists
+
+By 2026-09-16 the fleet was 34 agents, 15 loops, 23 areas, 25 bin subsystems, 99
+commands and 30 live scheduled tasks — with no statement anywhere of **who owns
+what**. Nothing was broken. But a question as ordinary as "what does Auctus
+actually consist of" had no answer except reading the whole tree, and an agent
+could be added, a loop could stop firing, or an area could go cold without any
+structure noticing.
+
+The fix is not a folder move. It is a declaration, checked.
+
+---
+
+## What an OS is
+
+An OS is a domain that can answer all five of these. If it cannot answer them, it
+is a lane inside another OS, not an OS.
+
+1. **A mission** — one sentence, no hedging.
+2. **A north star** — one metric it is trying to move, that belongs to it and not
+   to a neighbour.
+3. **A chief of staff** — the agent that synthesizes and steers it. May be
+   vacant, and a vacancy is reported, not hidden.
+4. **Its own state** — areas, stores, ledgers that are its to write.
+5. **Its own loops** — work that runs whether or not Kenneth is looking.
+
+### The five
+
+| OS | Mission | North star | CoS |
+|---|---|---|---|
+| **auctus** | Turn AI-ops work into cashflow | qualified calls / week | rolls |
+| **altego** | Build the identity-intelligence platform to beta | Instagram reach | maybach |
+| **career** | Convert the work into an S&T seat | live recruiting conversations | *vacant* |
+| **forge** | Ship and gate everything the others run on | verified increments · zero P0/P1 escapes | ultron |
+| **self** | Keep the operator able to run all four | non-negotiables held / week | *vacant* |
+
+---
+
+## Owner vs operator — the distinction that makes this work
+
+The obvious model breaks immediately: `rev-engine` is a loop **operated by
+stark** that exists to move **Auctus revenue**. Filed under Forge because stark
+runs it, Auctus's own manifest would not list the loop that drives its number.
+Filed under Auctus with no mention of stark, Forge would look like it has no
+work.
+
+So every loop and system carries two fields:
+
+- **`os`** — whose north star it moves. This is ownership.
+- **`operator`** — which agent runs it. This is staffing.
+
+Forge's agents appear as operators throughout the other four. That is not Forge
+losing its work; it is Forge doing its job.
+
+### Forge's own north star
+
+Forge was the contested boundary — it builds *for* the other four, so the fear
+was that its metric would always be someone else's. It is not, for two reasons:
+
+1. **It owns the gate.** P0/P1 findings that reach production past `/predeploy`
+   are Forge's number and nobody else's.
+2. **It owns the products that have no OS yet.** PropSignal and Wall Street OS
+   are real surfaces with real loops and no home. They incubate in Forge until
+   one earns an OS of its own — which is the normal way a sixth OS gets born.
+
+---
+
+## The kernel
+
+The kernel is what JARVIS keeps and never delegates:
+
+```
+compass.md      the bet, the non-negotiables      /compass only
+memory.md       long-term continuity
+decisions/      append-only, supersede never edit
+board/          the Decision Board
+routing/        the Routing Council + the class gate
+goals/          the goal layer
+journal/        daily, weekly, contracts
+wiki/           the second brain
+inbox.md        the unrouted queue
+```
+
+Kernel agents are the ones that serve every OS and belong to none: `chairman`
+(the executive layer above the chiefs), `nissan` (writing), `clipper` (wiki
+ingest), `inbox-processor`, `hermes-mail` (email triage), plus the generic
+`claude` / `general-purpose` seats.
+
+**An OS never writes kernel state.** It reads the compass; it does not edit it.
+It proposes a decision; it does not append one. This is rule 2 and rule 5 of
+`CLAUDE.md` §3, restated at the OS boundary.
+
+---
+
+## The two rules
+
+### 1. Exactly one owner
+
+Every agent, loop, area, goal and bin subsystem is owned by **exactly one** OS or
+by the kernel. Zero owners is an orphan; two is a conflict. `registry.py check`
+fails on both, and `--strict` exits non-zero.
+
+This is the whole enforcement. A manifest nobody checks is a diagram.
+
+### 2. New work lands in its OS
+
+Adopted 2026-09-16, hybrid migration. Nothing existing moved — 30 live scheduled
+tasks and 17 ratified routing workloads point at current paths, and a missed path
+does not error, it returns empty. That failure mode is recorded four times over
+in this repo's own memory files.
+
+So: **existing paths stay; anything built from today lands physically inside its
+OS folder**, and the manifest points at it. The tree converges on the clean
+structure without a big-bang migration. Each manifest declares where its new work
+goes in `new_work_lands_in`.
+
+When an OS's scattered paths are eventually consolidated, it happens **one OS at
+a time**, and the checklist is: update `routing/policy.json` (ratified — needs
+Kenneth), re-run `install-cron` for that OS's scheduled tasks, grep for
+repo-relative paths in `bin/**` and `jarvis-ui/**`, then run `registry.py check
+--strict`.
+
+---
+
+## Using it
+
+```bash
+python os/registry.py                 # all five: health, counts, vacancies
+python os/registry.py show auctus     # one OS in full
+python os/registry.py check           # coverage + conflicts
+python os/registry.py check --strict  # exit 1 on an orphan or a conflict
+python os/registry.py agent bmw       # which OS owns this thing?
+```
+
+Class C throughout — no model, no key, no cost.
+
+---
+
+## What this layer is not
+
+It is not a task manager, not a second routing table, and not a place to put
+state. It says who owns what. The state stays in `areas/`, the routes stay in
+`routing/policy.json`, and the decisions stay in `decisions/`.
+
+If an OS manifest and `routing/policy.json` ever disagree about a loop, the
+routing policy wins — it is the ratified one. `registry.py check` reports the
+disagreement rather than silently picking a side.

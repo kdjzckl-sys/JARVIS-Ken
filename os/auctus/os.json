@@ -1,0 +1,77 @@
+{
+  "id": "auctus",
+  "name": "Auctus OS",
+  "mission": "Turn AI-operations work for small and mid-market firms into cashflow.",
+  "north_star": {
+    "metric": "qualified calls per week",
+    "target": 15,
+    "current": "2 meetings from 244 contacted (2026-09-16)",
+    "why": "The compass names the weekly ramp toward 15 qualified calls. Lead volume is not the constraint -- 1,172 sourced against 2 meetings says the constraint is the conversation.",
+    "source": "areas/auctus/lambo/deals.json, areas/auctus/lambo/log.csv"
+  },
+  "chief_of_staff": "rolls",
+  "class": "A",
+  "class_reason": "Prospect PII throughout -- 1,172 named firms with named decision-makers and direct numbers in deals.json.",
+  "new_work_lands_in": "os/auctus/",
+
+  "agents": [
+    { "id": "rolls", "role": "chief of staff -- weekly rollup, steers the worker queues" },
+    { "id": "mercedes", "role": "research -- finds what to sell (AI gaps, MBB-grade strategy)" },
+    { "id": "bmw", "role": "lead-gen -- finds who to sell it to; name + direct phone gate" },
+    { "id": "bosch", "role": "contact enrichment -- completes the cold channels bmw's phone-only gate leaves open" },
+    { "id": "dyno", "role": "outbound orchestrator -- verifies, then fans cleared leads to the channel agents" },
+    { "id": "cruise", "role": "channel: email + deliverability health" },
+    { "id": "apex", "role": "channel: social DM (LinkedIn, X, IG)" },
+    { "id": "paddock", "role": "channel: referrals / warm intros -- highest converting" },
+    { "id": "spark", "role": "channel: SMS follow-up; consent-gated, never a cold opener" },
+    { "id": "lambo", "role": "pipeline + KPIs; the front door for every reply" },
+    { "id": "aston", "role": "marketing -- content and consultant-mode strategy" },
+    { "id": "spotter", "role": "competitive intel -- watches the agencies selling what Auctus sells" },
+    { "id": "maverick", "role": "sales trainer -- live reps against personas built from the real tape" }
+  ],
+
+  "areas": [
+    "areas/auctus",
+    "areas/sales-trainer",
+    { "path": "areas/primerica", "note": "BOUNDARY QUESTION. Primerica is a separate revenue affiliation, not Auctus work. It is filed here because it runs on the same outbound machinery (warm list, gated templates, send gate) and nowhere else fits less badly. Move it if it ever grows its own metric." }
+  ],
+
+  "bins": [
+    { "path": "bin/auctus", "what": "pipeline tooling" },
+    { "path": "bin/dial", "what": "speed-dial learning layer (hour, confidence, attempt-number)" },
+    { "path": "bin/enrich", "what": "bosch's deterministic gap queue" },
+    { "path": "bin/intent", "what": "buying-signal scoring + the reweighter" },
+    { "path": "bin/trainer", "what": "the sales trainer: mine, score, learn, apply" },
+    { "path": "bin/outbound", "what": "sequence assembly" },
+    { "path": "bin/newsletter", "what": "The Bottleneck" },
+    { "path": "bin/sop", "what": "the outreach SOP" }
+  ],
+
+  "loops": [
+    { "id": "bmw", "operator": "bmw", "config": "bin/loops/configs/bmw.loop.json" },
+    { "id": "auctus-pipeline", "operator": "dyno", "config": "bin/loops/configs/auctus-pipeline.loop.json" },
+    { "id": "auctus-content", "operator": "aston", "config": "bin/loops/configs/auctus-content.loop.json" },
+    { "id": "auctus-content-quality", "operator": "aston", "config": "bin/loops/configs/auctus-content-quality.loop.json" },
+    { "id": "enterprise-fortune-targets", "operator": "bmw", "config": "bin/loops/configs/enterprise-fortune-targets.loop.json" },
+    { "id": "rev-engine", "operator": "stark", "config": "bin/loops/configs/rev-engine.loop.json", "note": "Operated by Forge (stark), owned here -- it moves Auctus revenue, so it belongs to Auctus's number." }
+  ],
+
+  "goals": ["auctus-pipeline", "auctus-content", "auctus-content-quality", "enterprise-fortune-targets"],
+
+  "commands": ["target", "enrich", "sequence", "outreach", "front-door", "pipeline-rollup", "gap-scan", "intent", "reps", "primerica", "spotter-scan", "scout"],
+
+  "dashboards": ["/pipeline", "/dial", "/trainer"],
+
+  "scheduled_tasks": [
+    "JARVIS-Agent-Bmw", "JARVIS-Agent-Bmw-Nightly", "JARVIS-Agent-Dyno",
+    "JARVIS-Agent-Lambo", "JARVIS-Agent-Mercedes", "JARVIS-Agent-Aston",
+    "JARVIS-Agent-Rolls", "JARVIS-Agent-Spotter", "JARVIS-Auctus-Boutique-Filter"
+  ],
+
+  "hard_rules": [
+    "Nothing auto-sends. Every channel agent drafts; the send verb is Kenneth's.",
+    "No headless-scheduled LinkedIn actions -- account risk.",
+    "A lead that fails verification routes nowhere. Unverified is not 'try anyway'.",
+    "lambo owns every reply; the instant a lead responds the channel agents go silent."
+  ]
+}

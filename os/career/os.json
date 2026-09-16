@@ -1,0 +1,67 @@
+{
+  "id": "career",
+  "name": "Career OS",
+  "mission": "Convert the work, the network and the coursework into an S&T seat.",
+  "north_star": {
+    "metric": "live recruiting conversations per week",
+    "target": "Summer 2028 SA class; JPM or JPM AM S&T",
+    "why": "Applications are not the constraint and neither is GPA. The constraint is conversations with people inside the seat -- and the channel is the SCHOOL, not cold MDs, because SHU is on no target list.",
+    "source": "areas/network/, areas/career/"
+  },
+  "chief_of_staff": null,
+  "chief_of_staff_note": "VACANT. This OS has five agents, two loops and no synthesizing layer -- nobody reads hunter, extro and pirate together and steers them. Auctus has rolls and Alt. Ego has maybach; this is the gap. Reported, not hidden.",
+  "class": "A",
+  "class_reason": "Kenneth-identifying personal data, the full contact CRM, and named alumni/recruiter contacts.",
+  "new_work_lands_in": "os/career/",
+
+  "agents": [
+    { "id": "hunter", "role": "opportunity monitor + application engine; six role families, five-field gate. Never submits." },
+    { "id": "extro", "role": "the personal 1:1 relationship CRM across every lane -- recruiting, peers, faculty, work, personal" },
+    { "id": "pirate", "role": "Seton Hall / Stillman alumni relations for the Hall Street Fund -- the INSTITUTIONAL ask, distinct from extro's personal one" },
+    { "id": "belfort", "role": "IB interview prep -- technicals, fit, brainteasers, markets; powers the Interview Desk" },
+    { "id": "kenny", "role": "quant + live markets; drills S&T technicals and runs the /markets tape", "shared_with": "self", "shared_note": "Also drawn on by Self OS for berkshire-adjacent investing work. Owned here because S&T preparation is his primary use." }
+  ],
+
+  "areas": [
+    "areas/career",
+    "areas/network",
+    "areas/internships",
+    "areas/school",
+    "areas/clubs",
+    { "path": "areas/unity", "note": "Unity Trendsetters brand work. Filed under clubs because it is a student-organization brand, not a business. The artwork repo itself lives OUTSIDE this repo with no git -- rebuild via render-04.sh." }
+  ],
+
+  "bins": [
+    { "path": "bin/career", "what": "job-board collection and the five-field gate" },
+    { "path": "bin/network", "what": "the contact CRM parsers" },
+    { "path": "bin/crm", "what": "connections, due-dates, mail-activity linker" },
+    { "path": "bin/resume", "what": "the resume variant system -- MASTER / FINANCE / SALES / AI FOUNDER" },
+    { "path": "bin/sheets", "what": "the recruiting command sheet (Apps Script); sync preserves your columns by KEY, not row" }
+  ],
+
+  "loops": [
+    { "id": "career-pipeline", "operator": "hunter", "config": "bin/loops/configs/career-pipeline.loop.json" },
+    { "id": "network-outreach", "operator": "extro", "config": "bin/loops/configs/network-outreach.loop.json" }
+  ],
+
+  "goals": ["career-pipeline", "network-outreach", "wow-podcast-outbound", "wow-podcast-studio"],
+  "goals_note": "The two wow-podcast goals are WOW Brand internship work. Filed here because the internship is a career surface, even though bmw and stark operate them.",
+
+  "commands": ["recruit", "reconnect", "grill", "roles", "playground"],
+
+  "dashboards": ["/network", "/interview", "/markets"],
+
+  "scheduled_tasks": [
+    "JARVIS-Agent-Hunter", "JARVIS-Agent-Extro", "JARVIS-Agent-Pirate",
+    "JARVIS-Agent-Kenny", "JARVIS-Agent-Kenny-Open", "JARVIS-Agent-Kenny-Midday",
+    "JARVIS-Agent-Kenny-Preclose", "JARVIS-Agent-Kenny-Close",
+    "JARVIS-Agent-Kenny-Postclose", "JARVIS-Agent-Kenny-Podcast"
+  ],
+
+  "hard_rules": [
+    "Kenneth submits every application himself. hunter never auto-submits, never creates an account, never automates a portal.",
+    "Apply regardless of class year -- record `eligible: no` where it applies, never fake a grad date.",
+    "Nothing sends. Every outreach draft is sent by hand.",
+    "JARVIS does not do coursework. Plan, quiz, explain, surface what's due -- never submit or ghostwrite."
+  ]
+}
