@@ -44,7 +44,7 @@ def runs_of(shape):
             sz = r.font.size.pt if r.font.size is not None else 18.0
             spc = r.font._rPr.get('spc')
             out.append((r.text, sz, bool(r.font.bold), bool(r.font.italic),
-                        int(spc) if spc else 0, line))
+                        int(spc) if spc else 0, line, r.font.name or "Arial"))
     return out
 
 
@@ -67,7 +67,8 @@ def rendered_bottom(shape):
             sz = r0.font.size.pt if r0.font.size is not None else 18.0
             spc = r0.font._rPr.get('spc')
             total += text_h(txt_, wid, sz, line, bool(r0.font.bold),
-                            bool(r0.font.italic), int(spc) if spc else 0)
+                            bool(r0.font.italic), int(spc) if spc else 0,
+                            r0.font.name or "Arial")
             if p.space_after is not None:
                 total += p.space_after.pt / 72.0
     return top + total
@@ -91,7 +92,8 @@ def ink_span(shape):
         sz = r0.font.size.pt if r0.font.size is not None else 18.0
         spc = r0.font._rPr.get('spc')
         tr = (int(spc) / 100.0 / 72.0) if spc else 0.0
-        f = _font(sz, bool(r0.font.bold), bool(r0.font.italic))
+        f = _font(sz, bool(r0.font.bold), bool(r0.font.italic),
+                  r0.font.name or "Arial")
         w = f.getlength(smart(t)) / (72.0 * 10) + tr * len(t)
         widest = max(widest, min(w, wid))
         if align is None:
@@ -157,7 +159,7 @@ def audit(path):
             txt_preview = "".join(r[0] for r in runs_of(sh))[:52]
 
             # TINY -- below the legibility floor
-            for t, sz, b, it, tr, ln in runs_of(sh):
+            for t, sz, b, it, tr, ln, fam in runs_of(sh):
                 if t.strip() and sz < FLOOR - 0.01:
                     findings.append((i, "TINY", "%.1fpt  %r" % (sz, t[:40])))
                     break

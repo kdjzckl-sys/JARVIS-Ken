@@ -11,17 +11,21 @@ here, in git.
 
 ---
 
-## The two template types
+## The three template types
 
 | Type | File | Job | Use it for |
 |---|---|---|---|
 | **Intro / GBM** | `decks/gbm_intro_REFERENCE.py` | Recruit. Introduce people, structure, and the pitch. | First GBM, interest meetings, anything selling the fund |
 | **Workshop** | `workshop.py` | Teach one method to a room that will be asked to go do it. | Skills sessions, teach-ins, sector training |
+| **Keynote** | `keynote.py` | Persuade. One idea per slide, carried by type and space. | Pitches, guest-facing sessions, anything that has to land rather than instruct |
 
-Both sit on `hsftheme.py` — the same navy/paper/blue palette, Arial scale, 13.333×7.5
-canvas and measurement helpers. **The palette and grid are frozen.** A new template type
-adds archetypes; it does not fork the design system. That is what keeps two decks
-recognisably from the same fund.
+All three sit on `hsftheme.py` — the same 13.333×7.5 canvas, the same font-aware
+measurement helpers, the same HSF navy. Intro and Workshop share the full navy/paper/blue
+palette and Arial; **Keynote deliberately re-points the palette and the face** (see below)
+while keeping navy as its ink, so it still reads as the same fund.
+
+**The grid and the measurement layer are frozen.** A template adds archetypes; it does
+not re-derive how text is measured. That is the part that keeps decks from breaking.
 
 The intro deck is kept as a flat reference script (it predates the split and still
 carries its own copy of the helpers). Leave it alone unless that deck is being rebuilt.
@@ -44,6 +48,63 @@ Archetypes the intro deck has no equivalent of:
 - **Formula** — a centered decomposition band.
 - **Workbook** — the closing assignment checklist.
 - **Closer** — dark, no rail, the session is over.
+
+---
+
+## What the Keynote template adds
+
+Built against the `apple-design` skill family. The point of that skill is **restraint** —
+its first warning is that "make it Apple" usually fails by adding too much. So most of
+this template is things it refuses to do:
+
+- **Light by default.** `#F5F5F7`, Apple's marketing grey. The Workshop template's navy
+  fields are gone. `Keynote(dark_budget=1)` enforces it in code: ask for a second dark
+  slide and the build raises. A dark-by-default deck reads as generic dark-SaaS.
+- **One accent.** systemBlue `#0071E3`, nothing else. The `WARN` red that Workshop uses
+  for do/don't is absent on purpose.
+- **No cards, no borders, no fills.** There is no `card()` here. Hierarchy is type scale
+  plus whitespace. The one ruled surface (`spec`) uses hairlines and no zebra striping.
+- **No glass.** Apple puts glass on *chrome* — nav bars, sheets, sidebars. A slide has no
+  chrome, so a glass panel would be pure decoration. The restraint pass deletes it.
+- **Tracking inverse to size.** Display type gets **negative** tracking (−0.03em); small
+  labels get positive. Getting this backwards is the most common violation of Apple's
+  type system.
+- **One idea per slide.** The marketing reveal cadence. Same content as `research_101.py`
+  runs 38 slides instead of 26 — more slides, each sayable in a breath.
+
+Archetypes: `cover` · `statement` (the signature) · `hero_number` · `lede` · `points`
+(auto-reflows to two columns rather than shrinking type into unreadability) · `spec` ·
+`two_up` · `dark_moment` · `closing`.
+
+**Every archetype fails loud.** If content will not fit at a legible size, the build
+raises and names the slide instead of silently overflowing. That is how the eight-number
+table became two four-number tables — the template was right and the content was too
+dense for the cadence.
+
+### The font, honestly
+
+SF Pro is Apple's face, it is not on this machine, and it is not licensable as a drop-in.
+The skill's own rule is *use the system font stack* — so Keynote uses the system font of
+the platform it is presented on: **Segoe UI**, which like SF is a humanist sans with a
+full display range (Light / Semilight / Regular / Semibold / Bold / Black). Faking SF
+with Arial would not be faithful.
+
+**Consequence:** a Keynote deck substitutes fonts if opened on a Mac. Present it from
+Windows, or hand over the PDF. Intro and Workshop stay on Arial and travel anywhere.
+
+`hsftheme._FILES` maps each PowerPoint family name to the file measurement loads. Segoe
+UI Light is ~8% narrower than Regular at the same size, so measuring the wrong file makes
+every wrap count wrong.
+
+---
+
+## prep_logo.py
+
+`logo_paper.png` and `logo_navy.png` are the mark already flattened onto their template's
+background. Drop either on a different field — Keynote's `#F5F5F7` — and you get a visible
+pale rectangle. `prep_logo.py` un-mattes it once into `assets/logo_alpha.png` (true alpha,
+normalized so solid ink is opaque), which composites on any background. Re-run only if the
+source mark changes.
 
 ---
 
@@ -76,7 +137,8 @@ py audit.py                              # layout gate -- must be clean
 
 ## audit.py
 
-Re-measures every run in a built `.pptx` against real Arial metrics and reports:
+Re-measures every run in a built `.pptx` **in that run's own font and weight** and
+reports:
 
 - `OVERFLOW` — rendered text crosses the footer rule (footered slides only; title,
   divider and closer slides have no footer)
@@ -84,6 +146,8 @@ Re-measures every run in a built `.pptx` against real Arial metrics and reports:
 - `COLLIDE` — two text blocks overlap, tested on the **ink span** (where glyphs actually
   land) rather than box geometry, so a wide right-aligned label and a wide left-aligned
   one are not reported for sharing empty box
+- `CONTAIN` — text that starts inside a card and ends below it. The card is a plain
+  rectangle, so nothing else notices when its contents outgrow it
 - `TINY` — a run below the 7.5pt legibility floor
 
 Exit code is the count of hard findings, so it gates a build. **Run it before every
@@ -97,6 +161,7 @@ handoff.** A clean audit is not a design review — it only proves nothing is br
 |---|---|---|---|
 | `decks/gbm_intro_REFERENCE.py` | 2026-09-10 | Intro | "Welcome to Hall Street", 27 slides. Headshot assets are NOT in this folder — they live with the round-4 scratchpad. |
 | `decks/research_101.py` | 2026-09-17 | Workshop | "How to Research a Company", 26 slides, six modules. |
+| `decks/research_101_keynote.py` | 2026-09-17 | Keynote | The same session, same numbers, 38 slides. Content held constant on purpose — a template comparison is only readable if the content does not move. |
 
 ### research_101 sourcing
 

@@ -47,6 +47,9 @@ FOOT_Y = 6.90
 
 LOGO_P = os.path.join(ASSET, "logo_paper.png")
 LOGO_N = os.path.join(ASSET, "logo_navy.png")
+# Transparent mark, recovered by prep_logo.py. Composites on ANY field --
+# the flattened pair above each carry their own background baked in.
+LOGO_A = os.path.join(ASSET, "logo_alpha.png")
 
 
 def deck():
