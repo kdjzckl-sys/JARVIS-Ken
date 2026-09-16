@@ -198,7 +198,7 @@ def audit(path):
                 if ox < 0.6 * min(r1 - l1, r2 - l2):
                     continue
                 oy = min(b1, b2) - max(y1, y2)
-                if oy > 0.06:
+                if oy > 0.02:
                     findings.append((i, "COLLIDE", "%.2f\" overlap  %r  vs  %r" %
                                      (oy, t1[:26], t2[:26])))
 

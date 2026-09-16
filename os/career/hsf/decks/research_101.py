@@ -855,11 +855,11 @@ y = wk.header(s, "Before the next meeting", "Do It Once, On a Real Company", rai
 hline(s, M, 1.80, CW, RULE)
 
 LW = 7.30
-txt(s, M, 2.16, LW, 0.62,
-    "Pick one company you already use something from \u2014 a store you shop at, an app "
-    "on your phone, the bank that holds your account. Familiarity is an unfair advantage; "
-    "use it on your first one.",
-    size=13, color=INK, line=1.48)
+INTRO = ("Pick one company you already use something from \u2014 a store you shop at, "
+         "an app on your phone, the bank that holds your account. Familiarity is an "
+         "unfair advantage; use it on your first one.")
+intro_h = text_h(INTRO, LW, 13, 1.48)
+txt(s, M, 2.16, LW, intro_h + 0.1, INTRO, size=13, color=INK, line=1.48)
 
 wk.workbook(s, M, 2.16 + intro_h + 0.42, LW, "The one-page assignment", [
     "Two sentences: what the company does, and where the profit comes from.",
