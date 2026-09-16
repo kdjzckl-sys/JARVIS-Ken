@@ -2,8 +2,8 @@
 title: Multi-Agent Debate
 type: concept
 created: 2026-06-16
-last_updated: 2026-09-07
-sources: [2026-06-16-dynadebate-breaking-homogeneity-in-multi-agent-debate, 2026-07-16-interaction-protocol-shapes-moral-judgment-in-multi-agent-de, 2026-08-04-m3mad-bench-multi-dimensional-evaluation-of-multi-agent-deba, 2026-08-11-artificial-leviathan-exploring-social-evolution-of-llm-agent, 2026-08-12-when-does-critique-improve-ai-assisted-theoretical-physics-s, 2026-09-07-a-structured-debate-mixture-of-agents-framework-for-complex]
+last_updated: 2026-09-16
+sources: [2026-06-16-dynadebate-breaking-homogeneity-in-multi-agent-debate, 2026-07-16-interaction-protocol-shapes-moral-judgment-in-multi-agent-de, 2026-08-04-m3mad-bench-multi-dimensional-evaluation-of-multi-agent-deba, 2026-08-11-artificial-leviathan-exploring-social-evolution-of-llm-agent, 2026-08-12-when-does-critique-improve-ai-assisted-theoretical-physics-s, 2026-09-07-a-structured-debate-mixture-of-agents-framework-for-complex, 2026-09-16-evince-optimizing-multi-llm-dialogues-using-conditional-stat]
 tags: [multi-agent, llm, debate, reasoning, ai-systems]
 status: stub
 ---
@@ -84,6 +84,25 @@ Source: (2026-08-11-artificial-leviathan-exploring-social-evolution-of-llm-agent
 
 **Complement to [[llm-memory-cooperation-tradeoff]]**: paper #52 shows memory suppresses cooperation bottom-up (individual agents defect as interaction history grows negative). Paper #70 shows cooperation can still be re-established top-down under survival pressure through social institution formation. These are orthogonal findings operating at different time horizons under different environmental pressures — together they establish that cooperation is not a stable default in either direction and requires deliberate architecture.
 
+## Information-theoretic phase control: EVINCE (paper #139)
+
+EVINCE (arXiv:2408.14575v5) addresses a structural gap all five prior sources implicitly assume: agents either debate or agree, but there is no quantitative criterion for *when* to do which. EVINCE provides that criterion using three information-theoretic metrics.
+
+**The steering rule (load-bearing):**
+- **Contentious phase trigger**: mutual information low + cross-entropy high + Wasserstein distance high → force diverse perspectives, expose inconsistencies.
+- **Conciliatory phase trigger**: cross-entropy decreasing + mutual information stabilizing → transition to compromise acknowledgment.
+
+**Dual entropy optimization**: EVINCE balances two entropy objectives simultaneously — maximizing perspective diversity (high entropy across agent outputs) and preserving prior knowledge (controlled entropy relative to each agent's priors). This is the first quantitative mechanism in the wiki for governing the diversity/coherence tradeoff in MAD rather than fixing it structurally.
+
+**How this relates to prior axes:**
+- DynaDebate (axis 1) fixes homogeneity at initialization via path seeding. EVINCE provides a dynamic mid-dialogue correction via MI/CE/WD steering — complementary and later in the dialogue arc.
+- M3MAD-Bench (axis 3) found collaborative > adversarial; EVINCE operationalizes *when* to be adversarial (contentious phase) vs. collaborative (conciliatory phase) as a continuous steering decision.
+- DIANOIA's three-channel decomposition (coverage/fidelity/synthesis in [[multi-agent-channel-decomposition]]) maps onto EVINCE: contentious phase drives coverage, conciliatory phase drives synthesis — orthogonal decompositions of the same arc.
+
+**Caveat**: abstract-only, no specific accuracy improvement numbers given; effectiveness claim is authors' self-assessment.
+
+Source: (2026-09-16-evince-optimizing-multi-llm-dialogues-using-conditional-stat). Abstract only. Auctus delivery surface #65. Paper #139 in JARVIS multi-agent cluster.
+
 ## Relationship to other multi-agent failure modes
 
 [[multi-agent-llm-privacy]] covers a *different* failure mode in the same class of systems: inter-agent messages (C2) leak private data at 68.8% — the architecture that enables debate also enables leakage. The two findings compose: a well-designed multi-agent debate pipeline needs path diversity seeding (DynaDebate), protocol-aware model selection (arXiv:2510.10002), and internal-channel privacy controls (AgentLeak).
@@ -103,6 +122,8 @@ Source: (2026-08-11-artificial-leviathan-exploring-social-evolution-of-llm-agent
 - [[2026-08-12-when-does-critique-improve-ai-assisted-theoretical-physics-s]] — fifth source: SCALAR (arXiv:2605.06772v2, paper #75); Actor-Critic-Judge pipeline; pairing-conditioned critique finding; constructive feedback helps asymmetric pairings; strict/adversarial not beneficial in same-family pairings (abstract only)
 - [[2026-09-07-a-structured-debate-mixture-of-agents-framework-for-complex]] — sixth source: DMoA (arXiv:2609.05069v1, paper #127); first clinical evaluation of structured-debate MoA; +10.21pp accuracy +11.36pp safety vs. GPT-4o on 297 rare disease + 1,719 challenging cases; ablation confirms structured workflow drives gains, not model count or output length (abstract only)
 - [[healthcare-front-office]] — clinical deployment context for DMoA; independent physician practices and FQHCs as the target segment
+- [[2026-09-16-evince-optimizing-multi-llm-dialogues-using-conditional-stat]] — seventh source: EVINCE (arXiv:2408.14575v5, paper #139); dual entropy optimization + MI/CE/WD phase steering; first quantitative framework for contentious vs. conciliatory phase governance; abstract only
+- [[multi-agent-channel-decomposition]] — DIANOIA coverage/fidelity/synthesis decomposition; EVINCE contentious phase = coverage, conciliatory phase = synthesis — orthogonal decompositions of the same dialogue arc
 
 ## Clinical diagnostic debate: DMoA (paper #127)
 

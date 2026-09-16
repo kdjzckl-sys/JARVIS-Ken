@@ -301,3 +301,18 @@ worth less than the ten minutes it cost.**
   **The operational instruction is unchanged and it is the opposite of a demotion: register today.**
   An unconfirmable near date on a free virtual programme with a short registration form is an
   argument for filing now. Downside of being early: zero.
+
+- 2026-09-16 — **Re-verified first-party. Still no date anywhere on the page, and the estimate is still
+  only an estimate.** `jpmorganchase.com/careers/.../career-edyou` HTTP 200, **122,218 bytes** (122,259
+  yesterday — cosmetic churn, no date added). Eligibility confirmed verbatim, twice on the page:
+  *"designed for college sophomores in the United States interested in a career at JPMorganChase"* and
+  *"This virtual program is designed for college sophomores studying in the United States."* The Yello
+  registration form is **still a 529-byte SPA shell** (HTTP 200) — it exists and is reachable, and its
+  contents are not readable without a browser render, which is forbidden here.
+
+  **`closes: 2026-09-18`, `date_confidence: estimated` — 2 days — and the estimate carries no weight.**
+  This is now the **only `open` role on the board with an estimated close date**, and yesterday's PwC
+  finding is precisely why that matters: a finished packet at score 81 died seventeen days inside an
+  estimated date on a rolling requisition. **An estimate is not runway.** This is a ~6-minute
+  registration with no cover letter and no essay. **Register, and stop carrying the estimate as though it
+  were information.**

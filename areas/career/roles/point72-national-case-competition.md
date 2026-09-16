@@ -170,3 +170,14 @@ conversation.
   `roles/point72-academy-coffee-chats-2029.md`. That one is a solo six-minute registration and needs
   no teammates. **If the case-competition team does not come together, the coffee chat is the
   Point72 touch that still lands.**
+
+- 2026-09-16 — Re-verified first-party from Point72's own Greenhouse board API (HTTP 200, 15,106 bytes,
+  `updated_at 2026-09-15T17:33:58-04:00`). **Unchanged.** Verbatim: *"The deadline for registration is
+  October 1, 2026"* · *"Teams must submit their presentation by October 12, 2026"* · *"Students
+  graduating outside the December 2028–July 2030 eligibility window are not eligible."*
+  **15 days. He is May 2029 — inside the window.**
+
+  **The form is not the lead time; the team is.** 2–4 Seton Hall first- or second-years plus a captain,
+  and the captain slot needs both the transcript and an SAT/ACT score (`profile.yml`, both
+  `ASK_KENNETH`). **A member slot needs neither.** Fifteen days to recruit three people is the real
+  constraint, and unlike the deadline it is not something a re-fetch can confirm.

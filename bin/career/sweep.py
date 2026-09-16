@@ -70,14 +70,26 @@ def load(p):
 
 
 def net_new(today_path):
-    """Rows in today's sweep whose URL was not in the previous sweep's file."""
-    files = [f for f in board_files() if f != today_path]
+    """Rows in today's sweep whose URL was not in the most recent NON-EMPTY previous sweep.
+
+    A failed run leaves a snapshot that is technically present and semantically empty.
+    Diffing against it reports the entire pull as net-new (2026-09-15: the headline said 100,
+    the truth was 25). Walk backwards to the last baseline that actually has rows.
+    """
+    cutoff = os.path.basename(today_path)
+    files = [f for f in board_files() if os.path.basename(f) < cutoff]
     cur = load(today_path)
-    if not files:
-        return cur.get("rows", []), None
-    prev_path = files[-1]
-    prev_urls = {r.get("url") for r in load(prev_path).get("rows", [])}
-    return [r for r in cur.get("rows", []) if r.get("url") not in prev_urls], os.path.basename(prev_path)
+    for prev_path in reversed(files):
+        try:
+            prev_rows = load(prev_path).get('rows', [])
+        except Exception:  # noqa: BLE001 - an unreadable snapshot is not a baseline
+            continue
+        if not prev_rows:
+            continue
+        prev_urls = {r.get('url') for r in prev_rows}
+        return ([r for r in cur.get('rows', []) if r.get('url') not in prev_urls],
+                os.path.basename(prev_path))
+    return cur.get('rows', []), None
 
 
 def main():
@@ -95,6 +107,7 @@ def main():
 
     # 1. scan
     scan_out, fresh, prev_name, scan_meta = "", [], None, {}
+    scan_failed = False
     if a.no_net:
         scan_out = "(skipped: --no-net)"
     else:
@@ -104,12 +117,22 @@ def main():
             scan_meta = {k: v for k, v in load(today_path).items() if k != "rows"}
             fresh, prev_name = net_new(today_path)
         else:
+            scan_failed = True
             scan_out = "SCAN FAILED rc=%s\n%s" % (rc, scan_out)
     summary.update(boards=scan_meta.get("boards_swept", ""), postings=scan_meta.get("postings_seen", ""),
                    relevant=scan_meta.get("student_relevant", ""), not_on_board=scan_meta.get("not_yet_on_board", ""),
-                   net_new=len(fresh))
-    s = ["## 1. Net-new postings since the previous sweep (%s)" % (prev_name or "no previous file"), ""]
-    if fresh:
+                   net_new="SCAN FAILED" if scan_failed else len(fresh))
+    if scan_failed:
+        s = ["## 1. Net-new postings - SCAN FAILED. **THIS IS NOT A ZERO.**", "",
+             "**The board scan did not complete, so this run does not know what posted today.**",
+             "",
+             "A failed fetch and a quiet day are indistinguishable in a count, so this section "
+             "refuses to print one. Do NOT read this run as 'nothing new'. Re-run "
+             "`python bin/career/boards.py scan`, then sweep.py, before trusting any net-new "
+             "figure - and treat every deadline on the board as unverified for today.", "",
+             "```", (scan_out.strip()[-1500:] or "(no output captured)"), "```"]
+    elif fresh:
+        s = ["## 1. Net-new postings since the previous sweep (%s)" % (prev_name or "no previous file"), ""]
         s.append("**%d new** first-party posting(s). These are LEADS - the five-field gate still applies; "
                  "read the posting for class year before scoring." % len(fresh))
         s.append("")
@@ -118,10 +141,11 @@ def main():
         for r in fresh:
             s.append("| %s | %s | %s | %s |" % (r.get("employer", ""), r.get("title", "")[:80], r.get("location", "")[:40], r.get("url", "")))
     else:
+        s = ["## 1. Net-new postings since the previous sweep (%s)" % (prev_name or "no previous file"), ""]
         s.append("None. %s postings seen across %s boards; %s student-relevant; %s not yet on the board (all already seen yesterday)."
                  % (scan_meta.get("postings_seen", "?"), scan_meta.get("boards_swept", "?"),
                     scan_meta.get("student_relevant", "?"), scan_meta.get("not_yet_on_board", "?")))
-    unreachable = re.search(r"UNREACHABLE.*?\n((?:  .*\n)+)", scan_out)
+    unreachable = None if scan_failed else re.search(r"UNREACHABLE.*?\n((?:  .*\n)+)", scan_out)
     if unreachable:
         s += ["", "**Boards unreachable this run** (reported, not dropped):", "", "```", unreachable.group(1).rstrip(), "```"]
     sections.append("\n".join(s))
@@ -196,6 +220,9 @@ def main():
           % (today, summary.get("net_new"), summary.get("verify_bad"), summary.get("cv_missing"),
              summary.get("drafts"), summary.get("pending"), summary.get("submitted"), summary.get("no_packet")))
     print("wrote %s" % os.path.relpath(LATEST, REPO))
+    if scan_failed:
+        print("SCAN FAILED - net-new is UNKNOWN, not 0. Re-run boards.py scan before trusting this brief.")
+        return 1
     return 0
 
 

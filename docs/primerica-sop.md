@@ -175,6 +175,7 @@ Same date, same shape of finding. `bin/sop/manifest/primerica-warm-outreach.json
 | 2 | Import, firewall and sort, with the prior-contact sheet passed in | `import_warm_list.py` | `warm-list.json` exists; firewall and review counts stated. |
 | 2b | Read the **review** bucket | **Kenneth** | Each career-adjacent row explicitly kept or dropped. Nothing moves to `contacts` by default. |
 | 2c | Render the paste queue for `linkedin_only` | `render_linkedin.py` | A 300-char-checked sheet Kenneth pastes by hand. |
+| 2d | Paste the queue, logging each one as it goes | **Kenneth**, recorded by `log_sent.py` | A row per message in `sent.jsonl`. Rendered is not sent; this is the only thing that says otherwise. |
 | 3 | Write the first-touch template | Kenneth | `templates/first-touch.md` with all three front-matter fields real. |
 | 4 | Gate the template | `check_template.py` | A `.cleared.json` receipt carrying the body hash. |
 | 5 | Build the batch | `build_outbox.py` | `outbox/<date>-touch1.json`, every body rendered and gate-clean. |
@@ -220,6 +221,24 @@ A reply is defined deterministically — within one conversation, a message from
 Classification is **triage, not truth.** Keyword rules sort a reply into the four buckets §5 names; anything that does not match cleanly is written `unclassified` and stays Kenneth's to read. A confident wrong label on someone he knows is worse than an unlabeled row. `opt_out` is the one bucket tuned for recall over precision — a false positive costs one un-sent message, a false negative sends touch two to somebody who asked him to stop.
 
 **`log_conversation.py`** is the append-only ledger behind `conversations.jsonl`. A correction is a new row that supersedes; `booked → no_show → held` is three rows and that history *is* the useful part, because collapsing it to `held` destroys the show rate that makes booked and held separate stages in the first place. `--funnel` reads both stores together and flags the two things that matter: replies with no logged outcome, and conversations held with nothing ever handed to a licensed upline.
+
+### 7.2 The send log, built 2026-09-16
+
+The capture layer above can score a reply. It cannot score a *send*, and the manifest said so in writing: the `paste_queue` stage carried the note "there is no instrument for 'pasted' — the checkbox is in Kenneth's head and the markdown."
+
+That is the reason the August run can be described but never properly scored. 99 messages went out between 8/9 and 8/15 and the only record of when is a column in a spreadsheet Primerica handed him. Three numbers downstream depend on a t-zero this lane owns:
+
+- a reply is defined as their message **after** his first in the thread — with no first-touch timestamp of our own, that definition leans entirely on the export;
+- **"gone quiet"** in the setter queue is an age, and an age needs a start;
+- **cadence** is a rate, and a rate needs a dated denominator.
+
+**`log_sent.py`** closes it. Class C, stdlib only, and its own tests pin that it imports no transport library and no `subprocess` — this file records that Kenneth sent something and can never send anything itself. `--run` walks a batch one message at a time, prints the body to paste, and appends a row on confirmation; it refuses to run without a terminal, because there is no unattended version of a step whose whole point is that a human does it.
+
+Two refusals carry the discipline. A name that is **not in the named batch** is rejected rather than appended — the roster comes from the outbox JSON, the same provenance rule the send gate applies, and a name that joins to no queued message is a typo or a message nobody drafted. A **second row for the same person in the same batch** is rejected without `--again`, because on LinkedIn a duplicate is not a spreadsheet nit, it is a second DM to somebody who already got one.
+
+The run loop stops at **10 messages an hour**. The cap is on the loop and never on the ledger — a message already pasted always gets recorded. A burst of near-identical DMs is what trips LinkedIn's automation detection, and a restriction takes apex, extro, pirate and hunter down with the lane.
+
+One thing got more honest as a side effect. `build_linkedin_outbox.py` blocks a new batch while the old one is unpasted, and before this it inferred "unpasted" from the absence of a reply or an outcome. That proxy cannot tell *pasted, still silent* from *never pasted*, so a fully-pasted batch kept blocking the next one until people answered — the one variable Kenneth does not control. It now reads `sent.jsonl` directly, with the reply and outcome sets kept in the union so August's threads still count as done.
 
 **Backfill result, the August cohort (133 people, 99 sends):**
 

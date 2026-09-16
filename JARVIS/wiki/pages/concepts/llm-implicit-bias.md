@@ -2,8 +2,8 @@
 title: LLM Implicit Bias (Stereotypes in Reasoning)
 type: concept
 created: 2026-07-02
-last_updated: 2026-07-02
-sources: [2026-07-02-evaluating-implicit-biases-in-llm-reasoning-through-logic-gr]
+last_updated: 2026-09-16
+sources: [2026-07-02-evaluating-implicit-biases-in-llm-reasoning-through-logic-gr, 2026-09-16-fairness-at-every-intersection-uncovering-and-mitigating-int]
 tags: [llm, bias, fairness, reasoning, evaluation]
 status: stub
 ---
@@ -43,4 +43,6 @@ Full PRIME paper (arXiv:2511.06160) for: model-family-specific results, prompt-m
 - [[auctus-systems-and-ops]] — entity; client-facing decision-support pipelines are in scope for social-bias evaluation
 - [[llm-reasoning-quality]] — sibling evaluation axis; six-dimension behavioral framework (CQ/CS/RS/LS/ES/SS) is orthogonal to PRIME's stereotype-alignment axis; both complement output-correctness evaluation
 - [[agentic-evaluation]] — the broader evaluation methodology cluster PRIME extends
+- [[intersectional-bias]] — adjacent concept; intersectional-bias covers demographic disparity in multimodal EHR-based clinical AI prediction (arXiv:2412.00606); PRIME covers stereotype-congruent reasoning bias in deductive logic tasks — same problem space (social bias in AI), distinct axis; [[2026-09-16-fairness-at-every-intersection-uncovering-and-mitigating-int]] is the founding source
 - [[2026-07-02-evaluating-implicit-biases-in-llm-reasoning-through-logic-gr]] — founding source (abstract only)
+- [[2026-09-16-fairness-at-every-intersection-uncovering-and-mitigating-int]] — second source; intersectional axis in multimodal clinical AI (abstract only)

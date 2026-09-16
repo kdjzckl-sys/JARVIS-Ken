@@ -158,6 +158,7 @@ areas/primerica/warm-list.json
 areas/primerica/outbox/
 areas/primerica/replies.jsonl
 areas/primerica/conversations.jsonl
+areas/primerica/sent.jsonl
 areas/primerica/presentations.jsonl
 areas/primerica/paste/
 areas/primerica/*.csv

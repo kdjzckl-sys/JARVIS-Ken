@@ -208,3 +208,13 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-09-15 20:59] extro ran — JARVIS/wiki/raw/agents/extro/2026-09-15-md-inversion-was-partly-a-measurement-defect.md (turns=1, cost=$18.8287)
 - [2026-09-15 20:53] clipping ingested (auto): **The Router Within: Eliciting Native Skill Routing from a Frozen LLM**
 - [2026-09-15 21:00] [CLIP-REVIEW] **Vulnerability Localization Benchmark: Measuring Agentic Security Analysis at Repository Scale** -- auto-ingest errored, run `/ingest 2026-09-15-vulnerability-localization-benchmark-measuring-agentic-secur` manually
+[2026-09-16 09:37] bugatti FAILED — no deliverable at JARVIS/wiki/raw/agents/bugatti (cost $3.78, turns=5, see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\bugatti\2026-09-16T07-04-06.log)
+- [2026-09-16 09:40] feed-puller dropped 5 new clipping(s) into the triage queue
+[2026-09-16 09:58] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-09-16-markets-open.md (turns=6, cost=$1.4078)
+- [2026-09-16 09:53] clipping ingested (auto): **Fairness at Every Intersection: Uncovering and Mitigating Intersectional Biases in Multimodal Clinical Predictions**
+- [2026-09-16 10:08] It's not there yet, bro. It's not there yet, but um
+- [2026-09-16 10:04] clipping ingested (auto): **EVINCE: Optimizing Multi-LLM Dialogues Using Conditional Statistics and Information Theory**
+[2026-09-16 10:18] bmw ran — JARVIS/wiki/raw/agents/bmw/2026-09-16-njny-accounting.md (turns=4, cost=$26.8633)
+[2026-09-16 10:40] hunter FAILED — API max_turns: max_turns
+
+- [reels] Alt. Ego re-render COMPLETE: all 41 reels current, covers exported. Nothing is blocking a post. (2026-09-16)

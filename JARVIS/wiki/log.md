@@ -4,6 +4,14 @@ Chronological, append-only. Ingests, syntheses-filed-back-from-query, and lint p
 
 Entry format — keep the `## [YYYY-MM-DD] <action> | <subject>` prefix consistent so the log stays grep-able: `grep "^## \[" log.md | tail -10`.
 
+## [2026-09-16] ingest | EVINCE: Optimizing Multi-LLM Dialogues Using Conditional Statistics and Information Theory (arXiv:2408.14575)
+
+- New source page: `pages/sources/2026-09-16-evince-optimizing-multi-llm-dialogues-using-conditional-stat.md` — EVINCE framework; dual entropy optimization (perspective diversity + prior-knowledge preservation); MI/CE/WD information-theoretic steering governs contentious phase (MI low, CE+WD high) vs. conciliatory phase (CE decreasing, MI stabilizing); closes the behavior-modulation gap in existing MAD frameworks; authors' self-assessed as "highly effective" but no specific accuracy numbers in abstract; paper #139 in JARVIS cluster; Auctus delivery surface #65
+- Updated: `pages/concepts/multi-agent-debate.md` — added seventh source and EVINCE section (information-theoretic phase control axis); updated sources list and last_updated; added 7th source link in Related section; added cross-reference to [[multi-agent-channel-decomposition]]
+- Updated: `pages/entities/auctus-systems-and-ops.md` — added source-id to sources frontmatter; added delivery surface #65 comment
+- Updated: `pages/entities/jarvis.md` — added source-id to sources frontmatter
+- Updated: `index.md` — added source entry; updated [[multi-agent-debate]] index entry from (5 sources) to (7 sources) with all axes
+
 ## [2026-09-15] ingest | The Router Within: Eliciting Native Skill Routing from a Frozen LLM (arXiv:2609.15982)
 
 - New source page: `pages/sources/2026-09-15-the-router-within-eliciting-native-skill-routing-from-a-froz.md` — Gavel; two-step frozen-LLM skill routing (glance via two linear maps + verdict via resumed forward passes + product-of-experts fusion); no skill text in context; load-bearing: "The frozen agent LLM already carries the routing signal in its own forward passes"; +13.4pp written tasks / +21.9pp mid-rollout over context-preloading and retrieval-pipeline baselines adding 1.2B–16B params; routing accuracy scales with backbone; SkillTraj new benchmark (372 simulated trajectories); D63 in [[agentic-evaluation]]; Auctus delivery surface #62; paper #136 in JARVIS cluster
@@ -2034,3 +2042,14 @@ Third ingest of the day from the same course text. Longest chapter in the reader
 **Also flagged for Kenneth personally:** the chapter claims the investment-finance class has a *structural* locus-of-control problem — *"with the 'Market' now reified, those financiers are merely the tenders to its whims and developments, and hence they can't be blamed for trying to profit off of different events."* That lands directly on the [[sales-and-trading]] career target and he should have a position on it independent of the course.
 
 **§4a connection check — PASS.** Source page → [[philosophy-domain]], [[auctus-systems-and-ops]]; `organizational-ethics` → [[philosophy-domain]], [[auctus-systems-and-ops]], [[nicomachean-ethics]], [[unesco]]. No dangling links.
+
+## [2026-09-16] ingest | Fairness at Every Intersection: Uncovering and Mitigating Intersectional Biases in Multimodal Clinical Predictions (arXiv:2412.00606)
+
+- New source page: `pages/sources/2026-09-16-fairness-at-every-intersection-uncovering-and-mitigating-int.md` — arXiv:2412.00606v2; intersectional bias in multimodal EHR-based clinical AI (MIMIC-Eye1 + MIMIC-IV ED); MedBERT / Clinical BERT / Clinical BioBERT; **load-bearing**: single-attribute mitigation is statistically invalid at intersectional subgroup cells; sub-group-specific mitigation is robust across datasets/subgroups/embeddings; multimodal EHR requires per-modality fairness analysis; Auctus delivery surface #64; paper #138 in JARVIS cluster.
+- Created: `pages/concepts/intersectional-bias.md` — founding concept page; statistical problem (joint-distribution divergence makes single-attribute marginals irrelevant at intersectional cells); multimodal EHR layer; links to [[auctus-systems-and-ops]], [[healthcare-front-office]], [[llm-implicit-bias]]
+- Updated: `pages/concepts/healthcare-front-office.md` — source added to frontmatter (8 total); new ## Sources entry for arXiv:2412.00606; references [[intersectional-bias]] as new fairness-evaluation requirement for EHR-integrated clinical workflows
+- Updated: `pages/concepts/llm-implicit-bias.md` — source added to frontmatter (2 total); [[intersectional-bias]] cross-reference added to Connections; two axes now documented: PRIME (deductive reasoning) + arXiv:2412.00606 (clinical EHR prediction)
+- Updated: `pages/entities/auctus-systems-and-ops.md` — source added to frontmatter; HTML comment block prepended (Auctus delivery surface #64); last_updated 2026-09-16
+- Not updated: `pages/entities/jarvis.md` — disk full during edit; jarvis reverse link missing
+- Not updated: `index.md` — disk full; new source + [[intersectional-bias]] concept entry not added
+- §4a check: source page → [[auctus-systems-and-ops]] ✓ (entity, first Connections link); [[intersectional-bias]] → [[auctus-systems-and-ops]] ✓ (entity in Connections); [[auctus-systems-and-ops]] frontmatter + comment block ✓; [[healthcare-front-office]] frontmatter + Sources entry ✓; [[jarvis]] reverse link MISSING (disk full); [[index.md]] MISSING (disk full) — ingest is 90% complete pending disk space

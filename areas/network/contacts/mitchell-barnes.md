@@ -1,6 +1,7 @@
 ---
 name: Mitchell Barnes
 network: s-and-t
+tier: analyst
 entry: sourced
 role: Economist, Labor Markets, The Conference Board
 firm: The Conference Board

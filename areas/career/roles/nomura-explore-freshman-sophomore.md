@@ -23,7 +23,7 @@ ats: ""
 reviewed: ""
 sourced: 2026-08-31
 applied: ""
-revisit: 2026-09-22
+revisit: 2026-10-15
 ---
 
 # Nomura Americas — Explore Nomura Freshman & Sophomore Program
@@ -58,6 +58,14 @@ That is why `revisit` is 2026-09-01 and not a month out.
 ## Referral path
 **None in CRM.**
 
+## What this needs from Kenneth — 60 seconds, once
+
+Open **`https://nomuracampus.tal.net/candidate/postings/249`** in a normal browser, clear the
+"Quick Check Needed" prompt, and paste back **two things only**: the **eligibility line** and any
+**deadline**. That is the entire blocker. Three agent fetches across sixteen days have all been stopped
+by the same bot gate and a fourth will be too — **this is not a retry problem, and no future pass should
+spend a fetch on it.**
+
 ## Log
 - 2026-08-31 — **Sourced as a LEAD only.** First-party URL identified on Nomura's own ATS;
   **retrieval defeated twice by an ALTCHA bot gate.** Recorded `status: unverified`, **empty
@@ -72,3 +80,26 @@ That is why `revisit` is 2026-09-01 and not a month out.
   it has stayed open for a week past its date. `revisit: 2026-09-22`. **It stays `score: 0` /
   `unverified` — nothing about it has ever been confirmed first-party, and it must never be promoted
   on aggregator evidence.**
+
+- 2026-09-16 — **Third consecutive ALTCHA block in sixteen days, and this is the pass that stops
+  retrying.** `nomuracampus.tal.net/candidate/postings/249` → HTTP 200, **4,779 bytes, ALTCHA "Quick
+  Check Needed"**. The Americas job-board entry point found on Nomura's own careers page
+  (`nomuracampus.tal.net/vx/.../candidate/jobboard/vacancy/1/adv/`) → HTTP 200, **4,875 bytes, same
+  gate.** `nomura.com/americas/careers/students-graduates/` → **404**.
+
+  **`les-00003` says a bot gate is a statement about the fetch, not the posting — and that remains
+  true. It is also, after three attempts, no longer useful.** A lesson that correctly forbids a
+  conclusion does not oblige an agent to keep paying for the same failed fetch every pass. The
+  programme's own stated open date (1 September) passed fifteen days ago and this box still cannot read
+  a single eligibility word.
+
+  **Changed from a `revisit:` to a standing ask, because a date was never the blocker:** `revisit`
+  moved to `2026-10-15` purely so it cannot rot silently, and **no future pass should spend a fetch on
+  this URL.** What unblocks it is sixty seconds in a browser that can clear a human-check —
+  **Kenneth's, not an agent's.** See `## What this needs from Kenneth` above the log.
+
+- 2026-09-16 — Score stays **0** and status stays `unverified`. **On its face this is still the most
+  on-target unverified item on the board** — Americas, freshman *and* sophomore, IB and Global Markets
+  — which is exactly why it must not be promoted on a title. The 2026-08-01 Jane Street FOCUS
+  correction in ROLE-SPEC is the same shape: an aggregator-plausible programme name that the
+  first-party page contradicted.

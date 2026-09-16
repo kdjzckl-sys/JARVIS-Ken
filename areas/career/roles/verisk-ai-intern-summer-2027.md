@@ -145,3 +145,12 @@ align with this opportunity."*
   override; score 52. Packet drafted against `bin/resume/content.py` (2026-09-02) and the AI FOUNDER
   PDF (deviation from FINANCE default, reason logged); ATS PASS on both. CRM: none. Not submitted.
 - 2026-09-03 — reviewer: BLOCKED on one unsupported claim — the opening line 'I sell AI implementation to operators for a living' implies revenue; no client has ever signed. Rewritten to 'founded ... the business I'm building'. Also added the Excel-yes / Power BI-Tableau-no line, an affirmative June 2-Aug 2027 availability line (Kenneth must confirm it), and tied the 'where AI fails' and 'why AI Excellence' answers to Verisk's underwriting data and actuarial committee.
+
+- 2026-09-16 — Re-verified first-party from Verisk's own Oracle recruiting REST endpoint (HTTP 200,
+  24,192 bytes). **Unchanged.** `ExternalPostedEndDate: 2026-10-03T03:55:00+00:00` = **2026-10-02,
+  11:55 PM ET**, and the description prose agrees: *"Application deadline: Friday, Oct 2 @ 11:59pm ET."*
+  **A structured field and prose within four minutes of each other — the cleanest date record on this
+  board, and worth naming as the counter-example to Prudential.** 16 days. Eligibility unchanged and
+  verbatim: *"Must be graduating in December 2027 or May/June 2028"* — class of 2028, `eligible: no`,
+  `open` only under the 2026-09-03 Kenneth override. Jersey City, NJ. Requires a cover letter answering
+  a stated prompt.

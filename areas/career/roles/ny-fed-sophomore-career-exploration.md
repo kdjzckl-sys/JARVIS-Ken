@@ -441,3 +441,20 @@ not a hidden condition.
   again so no future pass "corrects" it upward off the Workday field and hands him a day that may
   not exist. Graduation window re-confirmed on both: *"Expected graduation between Winter 2028 &
   Spring 2029."*
+
+- 2026-09-16 — **Both desks re-verified first-party. Unchanged. 12 days.**
+
+  | Desk | `endDate` | Widget | Prose |
+  |---|---|---|---|
+  | Corporate Group (R-0000033121) | `2026-09-29` | **"12 days left to apply"** → 09-28 | *"The application deadline is September 28 th , 2026 (11:59 PM EST)"* |
+  | Executive Office — PSA (R-0000033100) | **`null`** | none | *"To Apply: The application deadline is September 28 th , 2026 (11:59 PM EST)"* |
+
+  HTTP 200 on both (19,344 and 16,290 bytes), `canApply: true` on both. **`closes: 2026-09-28` confirmed
+  verbatim on both desks** — the 09-15 pass asserted this and today's read substantiates it, including on
+  the PSA desk, where `endDate` is null and the prose is the *only* date that exists anywhere in the
+  record. Eligibility verbatim on both: *"Expected graduation between Winter 2028 & Spring 2029."*
+
+  **Note the shape of the PSA record, because it is the exact inverse of Prudential's:** a requisition
+  whose structured deadline field is empty and whose only stated date is prose. Prudential's failure mode
+  was three fields disagreeing; this one is one field missing. **Neither licenses an inference — on both,
+  the employer's own sentence governs.**

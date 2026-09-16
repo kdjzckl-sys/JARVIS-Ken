@@ -63,6 +63,7 @@ LANE = "primerica"
 LIST = REPO / "areas" / "primerica" / "warm-list.json"
 LEDGER = REPO / "areas" / "primerica" / "conversations.jsonl"
 REPLIES = REPO / "areas" / "primerica" / "replies.jsonl"
+SENT = REPO / "areas" / "primerica" / "sent.jsonl"
 OUTBOX_DIR = REPO / "areas" / "primerica" / "outbox"
 
 DM_LIMIT = 1900       # render_linkedin's practical cap; replies drop above it
@@ -131,14 +132,22 @@ def already_queued() -> dict[str, str]:
 
 
 def open_wip() -> int:
-    """People queued who have neither replied nor reached an outcome -- unpasted work.
+    """Queued people who have not been pasted yet -- the real backlog.
 
     The pacing rule was a comment until this existed. Three runs of the orchestrator
     queued 45 people in fifteen minutes while none had been pasted, because a batch
     file does not mark anyone as touched and nothing checked the backlog. Advisory
     pacing is not pacing.
+
+    Until 2026-09-16 "pasted" had no instrument, so this inferred it from a reply or
+    an outcome. That proxy cannot tell "pasted, still silent" from "never pasted",
+    and it resolves both as backlog -- so a batch that WAS fully pasted kept blocking
+    the next one until people answered, which is the one thing Kenneth does not
+    control. `sent.jsonl` is now the direct signal; the reply and outcome sets stay in
+    the union so August's threads, sent before the ledger existed, still count as done.
     """
-    worked = {name_key(r.get("person")) for r in load_jsonl(LEDGER)}
+    worked = {name_key(r.get("person")) for r in load_jsonl(SENT)}
+    worked |= {name_key(r.get("person")) for r in load_jsonl(LEDGER)}
     worked |= {name_key(r.get("from")) for r in load_jsonl(REPLIES)}
     return sum(1 for key in already_queued() if key not in worked)
 

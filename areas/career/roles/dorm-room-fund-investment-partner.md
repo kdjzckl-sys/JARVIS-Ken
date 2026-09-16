@@ -361,3 +361,18 @@ application tells them.**
   redirect, `url_effective` identical to `apply_url`.**
   **Highest-scoring item on the board, class-agnostic, reviewed rolling so early genuinely helps,
   and it is at two days. If exactly one thing gets submitted this week it is this one.**
+
+- 2026-09-16 — **RE-VERIFIED FIRST-PARTY. UNCHANGED. THIS CLOSES TOMORROW.**
+  `join.dormroomfund.com` HTTP 200, 35,734 bytes. Verbatim, in three separate places on the page:
+  *"Applications close 09/17 for Philly & Southeast, NY & Midwest, and Boston & Northeast, and 10/1 for
+  SF & West Coast"* · *"The deadline to apply is 11:59PM ET on 9/17 for applicants to NY & Midwest,
+  Philly & Southeast, and Boston & Northeast teams"* · *"Application Due for Philly & Southeast, Boston
+  & Northeast, and NY & Midwest Investment Partner — September 17th 11:59PM ET."*
+  **All three agree. `closes: 2026-09-17` stands. 1 DAY.**
+
+  **Apply URL re-checked separately** (`les-00001` — a wrong deadline fails loud, a wrong link fails
+  silent): the Airtable form returns **HTTP 200, 108,044 bytes, no redirect.** It is live.
+
+  Also unchanged: *"Apply ASAP, as applications will be reviewed on a rolling basis."* **On a rolling
+  review with one day left, earlier today beats later today.** Highest-scoring dated item on the board
+  (89), class-agnostic, and the only one of the five whose eligibility no argument can touch.

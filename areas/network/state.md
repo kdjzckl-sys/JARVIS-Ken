@@ -1,26 +1,134 @@
 ---
 area: network
 owner: extro
-last_pass: 2026-09-15
-next_pass: 2026-09-16
+last_pass: 2026-09-16
+next_pass: 2026-09-17
 crm_status: live
-contacts_total: 241     # RE-COUNTED FROM DISK AT WRITE TIME per les-00012. 242 .md files, 241 carry a `network:` field (README.md is the one non-match). 222 -> 241: **+9 sourced by this pass, and +10 that state.md never knew about** - an unlogged `bin/network/sheet_sync.py` run imported 10 JPMorgan targets from `S&T Networking.xlsx` on 2026-09-15 under a THIRD entry path (`entry: directed`) that `contacts/README.md` does not document. Exactly the les-00012 pattern, second occurrence.
-sends_ever: 0        # Re-derived from disk: 0 of 241 files carry a non-empty `first_touch:`. 51 passes, 0 sends. Only Kenneth's hand changes this.
-overdue: 40         # RE-DERIVED by parsing `next_touch` across all 241 files. 37 -> 40: +3 because the 2026-09-15 dates came due today (katie-kolchin, ken-freeman, saeid-fard). **None of this pass's 9 new files is overdue** - all are staged 2027-02 or later, or blocked.
-sendable_now: 39     # overdue AND `blocked_by` empty. Exactly one of the 40 is blocked (hannah-figueroa, insufficient-public-record). **All 39 already carry a written `## Draft`. There is no draft shortage - there is a send shortage.**
-dated_touches: 165   # files carrying a parseable `next_touch`. 151 -> 165: +5 from this pass's staged sends, +9 from the unlogged sheet_sync import that carried dates.
-undated: 76         # 70 -> 76: +4 from this pass (all blocked with a falsifiable condition and a dated review), +2 from the sheet_sync import (andrea-t, c-penn-redpath, which carry no date at all). **Unmoved as a structural problem for a fourth consecutive pass.**
-blocked: 92          # `blocked_by` non-empty. 88 + 4 new, all four carrying a falsifiable condition AND a dated review per the 09-11 standing rule: amy-reichard `campaign-signature` (review 2027-03-10), jason-wong `one-door-per-house` (2027-04-07), william-collopy `one-door-per-house` (2027-04-21), ankit-srivastava `undated-source` (2026-12-08). None cleared this pass.
-lane_distribution: "s-and-t 140 | auctus 45 | alt-ego 20 | college 18 | faculty 18"  # recounted from disk at write time 2026-09-15. s-and-t 121 -> 140: +9 sourced by this pass, +10 from the unlogged sheet_sync import.
-reachable: 73        # s-and-t ONLY, 73 of 140 (52%). `channel_verified: verified`. RE-DERIVED FROM DISK 2026-09-15: verified 73 | none 45 | routed 21 | pattern 1. `verified` did NOT move this pass. `none` grew 26 -> 45: **+9 from this pass (no personal LinkedIn URL was retrieved for any of the nine - all resolve by name search at send time, and none was recorded as verified on the strength of a search-result URL) and +10 from the unlogged sheet_sync import.** Reachability is now the second binding constraint behind sends.
-reachable_email: 26   # files with a non-empty `email:` field, CRM-wide. +1 from the sheet_sync import. **None of this pass's nine files carries an email, deliberately** - Royce, Third Avenue, AmeriVet, STANY and Rutgers all publish bios without addresses; not one was constructed.
-st_tier_split: "md 70 (50.0%) | analyst 25 | vp 21 | associate 8 | recruiter 1 | untierable 15"  # RE-DERIVED FROM DISK 2026-09-15 across all 140 s-and-t files. Sourced-only (excl. the 10 `entry: directed`): md 62/130 = 47.7%. Was md 77/131 = 58.8% at the start of this pass; 7 of the 9 points came from correcting mis-derived tiers, not from sourcing.
-channel_pass: 2026-09-14  # s-and-t + the six new files. auctus / alt-ego / college / work / personal still have no channel fields except where later passes wrote them on.
-entry_known: 0       # STILL ZERO after 51 passes (les-00002, first raised 2026-08-24). A third path now exists on disk - `entry: directed` (10 files, `source: kenneth-sheet`) - which is NOT `known` and is NOT documented in `contacts/README.md`. See READ FIRST (51).
+contacts_total: 247     # RE-COUNTED FROM DISK AT WRITE TIME per les-00012. 248 .md files, 247 carry a `network:` field (README.md is the one non-match). 241 -> 247 = **+6 sourced by this pass and nothing else** - unlike 09-15, no unlogged import was found. `entry: directed` still stands at 10 and is still undocumented in `contacts/README.md`.
+sends_ever: 0        # Re-derived from disk: 0 of 247 files carry a non-empty `first_touch:`. 52 passes, 0 sends. Only Kenneth's hand changes this.
+overdue: 46         # RE-DERIVED by parsing `next_touch` across all 247 files. 40 -> 46: +6 because the 2026-09-16 dates came due today. **None of this pass's 6 new files is overdue** - all are staged 2026-10-21 or later, or blocked.
+sendable_now: 45     # overdue AND `blocked_by` empty. One of the 46 is blocked (hannah-figueroa, insufficient-public-record). **All 45 already carry a written `## Draft`. Still a send shortage, not a draft shortage.**
+dated_touches: 170   # files carrying a parseable `next_touch`. 165 -> 170: +5 from this pass's staged sends (the sixth, ashley-ye, entered blocked and undated).
+undated: 77         # 76 -> 77: +1 from this pass (ashley-ye, blocked on one-door-per-house with a falsifiable condition and a dated review). **Unmoved as a structural problem for a fifth consecutive pass.**
+blocked: 94          # `blocked_by` non-empty, re-derived from disk. This pass added exactly ONE (`ashley-ye`), so the logged 92 should have become 93. **It reads 94 - the 09-15 figure was under by one.** Disk is the truth; do not reconcile to the logged number.
+lane_distribution: "s-and-t 144 | auctus 46 | alt-ego 20 | college 19 | faculty 18"  # recounted from disk at write time 2026-09-16. s-and-t 140 -> 144, auctus 45 -> 46, college 18 -> 19. `work` and `personal` still at zero.
+reachable: 73        # s-and-t ONLY, 73 of 144 (50.7%). `channel_verified: verified`. RE-DERIVED FROM DISK 2026-09-16: verified 73 | none 49 | routed 21 | pattern 1. `verified` did NOT move on the s-and-t lane this pass - all four new s-and-t files resolve by LinkedIn name search and none was recorded verified on a search-result URL. **The one verified channel added this pass is in `auctus`: `christopher-rotio` carries a PUBLISHED email read off the firm's own team page.**
+reachable_email: 26   # **CORRECTED DERIVATION.** Frontmatter-scoped count of non-empty `email:` fields = 26 (25 prior + `christopher-rotio`). The logged 26 was inflated by one: a whole-file `^email:` scan picks up **line 79 of `xiaoqing-eleanor-xu.md`, which is BODY PROSE beginning "email:" at column 0** (that file's frontmatter ends at line 21). Sibling of the 09-15 bare-`tier:` parser hazard - `/network` and any `^key:` scanner is exposed. Not repaired here; it is Xu's file content, not a rollup field.
+st_tier_split: "md 70 (48.6%) | analyst 29 | vp 23 | associate 9 | recruiter 1 | tier absent 11 | tier empty 1"  # RE-DERIVED FROM DISK 2026-09-16 across all 144 s-and-t files. Sourced-only (excl. the 10 `entry: directed`): md 62/134 = 46.3%. md share 50.0% -> 48.6% purely from denominator growth - **this pass added ZERO md.** NOTE: the 09-15 logged split (analyst 25 / associate 8 / untierable 15) does not reconcile with disk (27 / 9 / 12 before this pass). Same total, three files mis-bucketed. Disk is the truth.
+channel_pass: 2026-09-16  # s-and-t + the six new files. auctus / alt-ego / college / work / personal still have no channel fields except where later passes wrote them on.
+entry_known: 0       # STILL ZERO after 52 passes (les-00002, first raised 2026-08-24). A third path exists on disk - `entry: directed` (10 files, `source: kenneth-sheet`) - which is NOT `known` and is NOT documented in `contacts/README.md`. Unchanged and unadjudicated. See READ FIRST (51).
 work_personal_lanes: absent  # `work` and `personal` have never held a single file.
-drafts_this_pass: 5  # 2026-09-15 daily cadence pass: aisling-ryan (244ch, 2027-02-03) | anselmo-reyes (286ch, 2027-03-03) | emir-erkenkalkan (268ch, 2027-03-17) | adam-dukoff (280ch, 2027-03-31) | shreya-panisetty (263ch, 2027-04-14). All five NET-NEW first touches, all `len()`-derived. Separate from the two goal-run drafts logged earlier today (agudelo, friedberg-rottenstrich).
+drafts_this_pass: 4  # 2026-09-16 daily cadence pass: christopher-rotio (148-word email, 2026-10-21) | janaki-haddad (284ch, 2026-11-04) | ishan-deshpande (273ch, 2027-04-28) | laurie-mcmullen (282ch, 2027-05-12). All four NET-NEW first touches, all `len()`-derived. A fifth (`lubna-lundy`) was deliberately NOT written - see READ FIRST (52).
 
 # Network
+
+## READ FIRST (52) - Two new public surfaces that print JUNIOR titles, and the s-and-t send queue now schedules first touches AFTER the window it exists to serve. 2026-09-16.
+
+**Applied `bin/loops/lessons/network-outreach.md` first**, including `les-00013` (read this
+lane's own tail before spending research budget - done, and it stopped a repeat pass at
+AmeriVet, which is already a saturated house), `les-00012` / `les-00008` (re-count and
+re-derive every rollup from disk at write time - this is what caught Findings 3 and 4),
+`les-00011` (per-date AND per-week lane sweep before assigning a touch date) and `les-00007`
+(campaign-signature spacing).
+
+**Sourced 6, drafted 4, added ZERO `md`.** `s-and-t` tier split of what this pass sourced:
+**analyst 2 / vp 2 / associate 0 / md 0** - 100% of the pass in the junior-or-VP band against
+a floor of 50%, with the one-`md`-per-pass cap left unspent. Lane `md` share moved
+50.0% -> 48.6%, this time purely from denominator growth rather than from re-tiering.
+Gregory Faranello (AmeriVet) was held again as instructed; Lauren Galan (Goldman) was not
+retried because Goldman is an occupied house and a retry would have produced a second blocked
+file, not a sendable one.
+
+### Finding 1 - the `s-and-t` send queue now schedules first touches AFTER the deadline they exist to serve
+
+Flagged as an open question on 09-15 and **not resolved here, per instruction.** It is now
+concrete rather than theoretical:
+
+- The `s-and-t` tail sat at `2027-04-14`. Under the strict 14-days-clear tail rule this lane
+  has been running, the pass's two `s-and-t` first touches landed at **`2027-04-28` and
+  `2027-05-12`**.
+- **Summer 2028 S&T applications open ~early 2027.** Citi's Summer 2027 posting closed in nine
+  days. A first touch delivered in late April 2027 arrives roughly a full cycle late.
+- **Both files record an alternate slot Kenneth can approve with one word:** `2027-01-12`
+  (Deshpande) and `2027-01-26` (McMullen). Both of those weeks are **completely empty across
+  every lane**, so they pass `les-00011` **as it is actually written** - "no other send shares
+  both the day and the lane in the same week". They fail only the stricter 14-days-clear
+  convention, which is a convention this lane adopted, not a lesson it paid for.
+- **Extro did not move the dates unilaterally.** The files carry the tail dates.
+
+**A third `s-and-t` draft was deliberately NOT written.** `lubna-lundy.md` would have sat at
+`2027-05-26` - seven months past usefulness, written eight months before send. Writing it to
+hit a draft count is the `les-00003`/`les-00007` padding failure. Her file instead carries a
+falsifiable **draft review dated 2026-10-28**: by then either her `next_touch` is inside
+2027-Q1, or the contact is closed out. It does not silently roll.
+
+### Finding 2 - two new public surfaces, both printing junior titles. Record them; do not re-derive them.
+
+The 09-15 pass established that university "young alumni / rising stars" pages are the only
+reliable public surface for a **printed** junior title. Two better instances were found:
+
+1. **`https://www.stjohns.edu/news-media/news/2026-06-23/40-under-40-honorees`** - St. John's
+   University 40 Under 40. **Dated**, prints full name + class year + exact title + employer,
+   and carries a **multi-sentence verbatim citation** per honouree, which is the raw material
+   for a non-generic why-them. Eligibility is "under the age of 40", so **every name on it is
+   structurally junior-to-mid.** Best instance of that surface class found so far. Two entries
+   came from it (`lubna-lundy`, `janaki-haddad`); four further finance names are catalogued in
+   `lubna-lundy.md` so a later pass does not re-find them.
+2. **`https://math.nyu.edu/dynamic/undergrad/ba-cas/alumni/profiles/`** - NYU Courant
+   mathematics alumni placements. **The richest `analyst`-tier surface found since AmeriVet:**
+   roughly two dozen graduates by class year with employer and title, including four separate
+   "Sales and Trading Analyst" seats, a Goldman commodities trading analyst and a JPM
+   distressed credit trading analyst. **Its weakness mirrors its strength - it is UNDATED**,
+   and older cohorts are certainly stale (a 2017 graduate is not still an "analyst"). **Only
+   the most recent two or three class years are usable.** Peer departments (Columbia APAM,
+   Baruch, Stevens) are worth checking for the same page shape.
+
+Also confirmed useful and worth reusing: **`https://www.clking.com/about/team/`** (C.L. King &
+Associates) - ranked titles *plus* tenure, prior employers, degree and school per person; and
+**`https://towntitle.us/about-us/our-team/`** - named titles *plus individual published email
+addresses*, which in the `auctus` lane is rare.
+
+**Dead or unusable, do not re-spend budget:**
+- `fordham.edu/gabelli-school-of-business/alumni/gabelli-school-alumni-award-recipients/`
+  **302-redirects to a CAS login wall.** Fordham Gabelli was a named next target on 09-15; it
+  is closed.
+- `greatpac.com/about-us/our-staff/` returns **404**.
+- `brokercheck.finra.org` renders client-side and returns **no record body** to a fetcher. A
+  CRD number is recoverable from search listings, but the record itself is not - BrokerCheck
+  cannot satisfy the gate without a browser lane.
+- Mischler Financial's team page is real and ranked but holds **no analyst, associate or VP
+  seat at all** (14 people, all MD / Director / C-suite). Its two "Director" seats are
+  California-based and carry conflicting titles across surfaces.
+
+### Finding 3 - 11 `s-and-t` files carry NO `tier:` field at all
+
+Not `tier: ""` - absent entirely: `cheryl-glory`, `christopher-gerne`, `colton-zoellner`,
+`dan-davidowitz`, `dean-curnutt`, `matthew-sosland`, `petter-kolm`, `roger-foltynowicz`,
+`samir-patel`, `tom-kosinski`, `yelena-shulyatyeva`. `contacts/README.md` says **every**
+`s-and-t` file carries the field. "Absent" and "deliberately untierable" are different states
+and a parser cannot tell them apart. **Not backfilled by guesswork here** - the README forbids
+re-tiering by anything except the title already verified in-file.
+
+This is also why the logged tier split does not reconcile: 09-15 recorded analyst 25 /
+associate 8 / untierable 15, while disk holds 27 / 9 / 12 for the same 140 files. Same total,
+three files bucketed differently.
+
+### Finding 4 - `xiaoqing-eleanor-xu.md` has body prose masquerading as a frontmatter key
+
+Line 79 of that file begins **`email:` at column 0** and continues into a sentence about a CNBC
+appearance; the file's frontmatter ends at line 21. Any whole-file `^email:` scan reads a
+sentence fragment as an address, and **that is what inflated the logged `reachable_email` by
+one.** Same family as the bare-`tier:` hazard fixed on 09-15 - `/network` and any `^key:`
+scanner is exposed. Not repaired here because it is that file's content, not a rollup field.
+
+### The constraint underneath all of it, unchanged
+
+**0 of 247 files carry a `first_touch`. 52 passes, 0 sends.** 46 overdue, 45 unblocked, and
+**all 45 already carry a written draft.** Every overdue item is a first touch, so the
+"re-engage past cadence" half of a daily pass remains structurally impossible - there is
+nothing to follow up on. This pass's own `ashley-ye.md` is a direct cost of it: she is the
+**freshest-titled contact in the CRM** (class of 2026, Goldman commodities trading analyst)
+and she is blocked at entry solely because two Goldman threads have sat unsent.
 
 ## READ FIRST (51) - The MD inversion was partly a MIS-DERIVATION, not only a sourcing bias. Lane went 58.8% md -> 50.0% md, and 7 of the 9 points came from re-reading titles already on disk. 2026-09-15.
 

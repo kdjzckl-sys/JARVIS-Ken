@@ -16,7 +16,7 @@ apply_url: https://blackstone.wd1.myworkdayjobs.com/Blackstone_Campus_Careers/jo
 source_urls:
   - https://blackstone.wd1.myworkdayjobs.com/Blackstone_Campus_Careers/job/New-York/XMLNAME-2026-Blackstone-US-Future-Leaders-Program_45140
 lead_urls: []
-crm_link: ""
+crm_link: areas/network/contacts/dorothy-lee.md
 packet: drafted
 cv_variant: "FINANCE"
 ats: "pass (2026-08-31)"
@@ -203,3 +203,24 @@ tense and stop talking.** Two takes maximum — the third is always worse.
   application deadline… your application is not considered complete until all steps above have been
   actioned."* **This is not a ten-minute item and the deadline is on the assessments, not on the
   form.**
+
+- 2026-09-16 — Re-verified first-party from Blackstone's own `/wday/cxs/` record (HTTP 200, 9,682 bytes,
+  `canApply: true`, `endDate: null` — the date exists only in the prose). **Unchanged, verbatim:** *"The
+  deadline to apply is 11:59PM EST on Friday, October 9 , 2026"* · *"open to current sophomores
+  graduating between Fall 2028 – Spring 2029"* · *"Anticipated graduation date: Fall 2028 – Spring
+  2029."* **23 days.** Still gated on **Pymetrics Gamified Assessment + Pymetrics Digital Interview**:
+  *"your application is not considered complete until all steps above have been actioned."*
+
+- 2026-09-16 — **This is now the first of two Blackstone applications, and the order is load-bearing.**
+  `blackstone-bxpe-summer-analyst-2027.md` was given a packet today under Kenneth's class-year override,
+  and the BXPE form asks whether he has applied to other Blackstone programmes. **File this one first**
+  — it is the programme his class year actually fits, it holds the only real deadline of the two, and
+  filing it first is what makes the honest answer on the BXPE form a "yes" instead of a "not yet".
+  Assume one campus team sees both.
+
+- 2026-09-16 — **Referral path, recorded here for the first time, and deliberately not worked this
+  week.** `areas/network/contacts/dorothy-lee.md` — the Stillman Executive Mentorship roster carries
+  **Mark Janiak, AVP, Blackstone** (first-party, 2026-09-08). `areas/network/contacts/ben-steiner.md` is
+  a Blackstone **Principal**, cold and untouched since 2026-09-10. Extro's queue is deep and unsent, so
+  hunter names exactly one ask this pass and it is **Prudential** — the same dorothy-lee form, 9 days
+  instead of 23. **Blackstone is the second ask on that thread.**

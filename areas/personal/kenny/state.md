@@ -268,3 +268,4 @@ One line per autonomous run. Newest at bottom.
 - 2026-09-14 18:15 | podcast read: regulatory/structural plumbing repricing faster than assets — policy risk not beta; Spotify index still stalled at 2026-07-06 (12th consecutive stale pull, 70 days) | slug: markets-podcast
 - 2026-09-15 16:18 | close read: 10Y 5.02% (Oct-2007 high), WTI $106 +4.6% Hormuz+Saudi pipeline, SPX 7,585.73 -0.45% all-four-red, GEV $938 absorbing GLJ SELL; FOMC dot plot Wed is the flip | slug: markets-close
 - 2026-09-15 18:15 | podcast read: regulatory/structural plumbing repricing faster than assets — policy risk not beta; Spotify index still stalled at 2026-07-06 (13th consecutive stale pull, 71 days) | slug: markets-podcast
+- 2026-09-16 09:50 | open read: FOMC hike-day hold-mode — SPX 7,612 +0.35%/Nasdaq leads, 10Y at 5.02% Oct-2007 high, WTI $103.86 from $106, GEV +1.86%, dot plot is the 2 PM detonator | slug: markets-open

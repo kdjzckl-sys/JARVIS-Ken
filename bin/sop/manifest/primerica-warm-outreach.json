@@ -146,13 +146,27 @@
       "id": "paste_queue",
       "name": "Paste queue rendered (LI)",
       "owner": "render_linkedin",
-      "_note": "The real channel: 462 of 464 contactable rows. There is no instrument for 'pasted' -- the checkbox is in Kenneth's head and the markdown. The next measurable event after this stage is a reply.",
+      "_note": "The real channel: 462 of 464 contactable rows. Rendered is not sent -- `pasted` below is the instrument for that, added 2026-09-16.",
       "evidence": {
         "kind": "json_glob_len",
         "patterns": [
           "areas/primerica/outbox/linkedin-*.json"
         ],
         "collection": "messages"
+      }
+    },
+    {
+      "id": "pasted",
+      "name": "Pasted (LI, first touch out)",
+      "owner": "log_sent",
+      "_note": "Added 2026-09-16. This stage used to read 'there is no instrument for pasted -- the checkbox is in Kenneth's head'. That hole is why the August run is unscoreable: 99 messages went out 8/9-8/15 and the only record of when is a column in a spreadsheet Primerica handed him. A reply is defined as their message AFTER his first, 'gone quiet' is an age, and cadence is a rate -- all three need a t-zero this lane owns. Kenneth still pastes every message by hand; log_sent.py only records that he did, and its own tests pin that it can never acquire a send path.",
+      "evidence": {
+        "kind": "jsonl_field",
+        "path": "areas/primerica/sent.jsonl",
+        "field": "channel",
+        "values": [
+          "linkedin"
+        ]
       }
     },
     {

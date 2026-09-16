@@ -2,8 +2,8 @@
 title: Healthcare front-office (independent practice segment)
 type: concept
 created: 2026-05-20
-last_updated: 2026-09-15
-sources: [2026-05-19-mercedes-healthcare-front-office-wedge, 2026-05-19-bmw-healthcare-front-office-leads, 2026-05-19-aston-healthcare-front-office-linkedin, 2026-08-26-strokeguard-a-multi-agent-guided-system-for-prehospital-stro, 2026-08-28-making-clinical-language-models-auditable-concept-guided-fin, 2026-09-07-a-structured-debate-mixture-of-agents-framework-for-complex, 2026-09-15-k-bench-a-clinically-calibrated-benchmark-for-evaluating-lar]
+last_updated: 2026-09-16
+sources: [2026-05-19-mercedes-healthcare-front-office-wedge, 2026-05-19-bmw-healthcare-front-office-leads, 2026-05-19-aston-healthcare-front-office-linkedin, 2026-08-26-strokeguard-a-multi-agent-guided-system-for-prehospital-stro, 2026-08-28-making-clinical-language-models-auditable-concept-guided-fin, 2026-09-07-a-structured-debate-mixture-of-agents-framework-for-complex, 2026-09-15-k-bench-a-clinically-calibrated-benchmark-for-evaluating-lar, 2026-09-16-fairness-at-every-intersection-uncovering-and-mitigating-int]
 tags: [auctus, healthcare, gtm, sub-vertical]
 status: draft
 ---
@@ -68,6 +68,7 @@ The Auctus marketing rules for this segment are in [[auctus-marketing-rules]].
 - [[hudson-county-real-estate]] — sister sub-vertical (second wedge)
 - [[llm-mental-health-safety]] — evaluation domain for LLMs in high-risk mental health conversations; K-Bench is the benchmark entity
 - [[k-bench]] — benchmark entity for LLM mental health safety evaluation
+- [[2026-09-16-fairness-at-every-intersection-uncovering-and-mitigating-int]] — arXiv:2412.00606v2; intersectional subgroup bias in multimodal EHR-based clinical AI (MIMIC-Eye1 + MIMIC-IV ED); load-bearing: single-attribute mitigation is statistically invalid at intersectional subgroup cells; multimodal EHR inputs require per-modality fairness analysis before shipping; [[intersectional-bias]] founding source; Auctus delivery surface #64; paper #138 in JARVIS cluster.
 - [[2026-05-19-mercedes-healthcare-front-office-wedge]] — the wedge thesis
 - [[2026-05-19-bmw-healthcare-front-office-leads]] — the named-account list
 - [[2026-05-19-aston-healthcare-front-office-linkedin]] — the LinkedIn content

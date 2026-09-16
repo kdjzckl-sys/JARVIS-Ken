@@ -1,6 +1,7 @@
 ---
 name: Kevin Beneventine
 network: s-and-t
+tier: associate
 entry: sourced
 role: Assistant Portfolio Manager — Belle Haven Investments (taxable strategies)
 firm: Belle Haven Investments, L.P. (Rye Brook, NY)

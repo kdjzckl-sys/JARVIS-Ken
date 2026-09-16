@@ -16,7 +16,7 @@ apply_url: https://pru.wd5.myworkdayjobs.com/Careers/job/Newark-NJ-USA/Prudentia
 source_urls:
   - https://pru.wd5.myworkdayjobs.com/wday/cxs/pru/Careers/job/Newark-NJ-USA/Prudential--2027-Corporate--Finance-Internship-Program--FIP-_R-124881
 lead_urls: []
-crm_link: ""
+crm_link: areas/network/contacts/dorothy-lee.md
 packet: drafted
 cv_variant: "FINANCE"
 ats: "pass (2026-09-14) - FINANCE.pdf, all five hard checks green (text layer 4,815 chars, name/email/phone/LinkedIn parse), soft checks ok, section order intact. Keyword coverage 20.0% of the top 30 posting terms - REPORTED, NOT ACTED ON: the misses are corporate finance, FIP, FLDP, accounting, Prudential. He has not worked in corporate finance and the words do not go on the page."
@@ -354,3 +354,32 @@ later.
   > *"year"* for *"seven months"*. **Both were upgrades of a fact the packet itself stated correctly
   > somewhere else.** The tell is a document disagreeing with itself - and that is checkable without
   > a reviewer, so it should be.
+
+- 2026-09-16 — **RE-RETRIEVED FROM THE SAME `/wday/cxs/` ENDPOINT. IT DID NOT MOVE AGAIN.**
+  HTTP 200, 10,703 bytes, `canApply: true`. `endDate` **holds at `2026-09-25`**; prose still says
+  *"Application Deadline: Monday, September 28, 2026, at midnight ET."* `closes:` unchanged.
+  **9 days from today. Plan for 8 — the widget still points at 09-24.**
+
+  > ### The widget stopped being ambiguous today, and the reason is worth keeping.
+  > Yesterday the `timeLeftToApply` widget read **"9 days left to apply"** from 09-15 → **2026-09-24.**
+  > Today it reads **"8 days left to apply"** from 09-16 → **2026-09-24.**
+  >
+  > **Two reads, taken a day apart, land on the same absolute date.** A relative countdown read once is
+  > a guess about what the counter rounds to; read twice on different days and converging, it is a
+  > measurement. **The three-way contradiction is now effectively a two-way one** — `endDate` 09-25
+  > against a corroborated widget at 09-24 against prose at 09-28 — and the earlier-governs rule and the
+  > widget now agree within a day of each other. **Plan for 09-24 and treat 09-28 as the date the
+  > posting has already walked away from.**
+
+- 2026-09-16 — **Referral path, and it is the single best warm route on the whole board this week.**
+  `areas/network/contacts/dorothy-lee.md` — Seton Hall Advancement, named contact for the Stillman
+  Executive Mentorship Program, whose mentor roster (retrieved first-party 2026-09-08) carries **two
+  Prudential Financial seats: Jackie Benites, "Senior Finance Associate", and Ryan Rudnick, "Senior
+  Data Analyst."**
+
+  **This is the one ask hunter hands extro this pass, and it is the only one.** Reasons, in order: it is
+  the **nearest deadline that has a warm route at all** (9 days); it is an **institutional form**, not a
+  cold DM, so it does not spend a relationship; `dorothy-lee.md` is **already overdue** (`next_touch`
+  2026-09-02, never actioned), so this adds nothing new to extro's unsent pile — it un-stalls something
+  already sitting in it; and the same thread reaches Blackstone second. **Extro drafts it. Hunter does
+  not write outreach.**

@@ -381,3 +381,12 @@ returned.** Do not paper over it — they will find out in fifteen seconds.
   passes; they simply disagree about the last day. **`closes:` stays at the stated field; the queue
   tells him to plan for 09-22.** Eligibility re-confirmed verbatim: *"Preferred candidate will be a
   rising Junior or rising Senior (**Class of 2028 or 2029**)"* — a preference, not a gate.
+
+- 2026-09-16 — **Re-verified first-party from TIAA's `/wday/cxs/` record. Unchanged.** HTTP 200,
+  12,705 bytes, `canApply: true`, `endDate: 2026-09-23`, widget **"6 days left to apply"**.
+  **7 days from today; plan for 6.**
+
+  **Same corroboration pattern as Prudential:** yesterday's "7 days left" from 09-15 and today's "6 days
+  left" from 09-16 both resolve to **2026-09-22**. Two reads a day apart converging on one absolute date
+  — here the widget is a measurement, not a rounding artifact. `closes:` stays 2026-09-23 on the
+  structured field; **work to 09-22.**

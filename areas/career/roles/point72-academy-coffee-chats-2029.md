@@ -12,7 +12,7 @@ closes: ""
 date_confidence: stated
 score: 85
 score_note: "Eligibility 35/35 and it is the cleanest on the entire board — the posting NAMES his class year in its own title and restates the window in the body. Career vector 15/20: the Point72 Academy is the premier buy-side undergraduate analyst pipeline and sits squarely on the compass, but the posting explicitly disclaims consequence — 'Coffee chats are not interviews and are not part of a formal application process. Being invited, or not invited, will not impact your eligibility' — and that disclaimer is the honest cap, not a technicality. Edge fit 15/25: there is NO free text anywhere on the form, so his founder profile reaches the reader only through the resume PDF; what actually distinguishes him is that the FINANCE variant already carries a Point72 Equity Research Case Study line. Timing 10/10 (no deadline), logistics 10/10 (Zoom or campus)."
-apply_url: https://boards.greenhouse.io/point72/jobs/8730093002
+apply_url: https://job-boards.greenhouse.io/point72/jobs/8730093002
 source_urls:
   - https://boards-api.greenhouse.io/v1/boards/point72/jobs/8730093002
   - https://boards.greenhouse.io/point72/jobs/8730093002
@@ -196,3 +196,9 @@ the Hall Street Fund committee work than from door-to-door reps, and the page ha
   wording changes it changes once, in `content.py`, regenerated via `bin/resume/fit.py` — never a
   hand edit. **That is Kenneth's call, not hunter's, and it is now on the next-pass list in
   `state.md`.**
+
+- 2026-09-16 — **`[MOVED]` drift resolved, and it is not a posting change.** `boards.greenhouse.io`
+  302-redirects to `job-boards.greenhouse.io` — a Greenhouse platform host migration, not a Point72
+  action. Live content confirmed at the new host (HTTP 200, 106,316 bytes) and on Greenhouse's own
+  board API (`updated_at 2026-09-15T17:33:58-04:00`, title unchanged verbatim). `apply_url` moved to
+  the canonical host. **Posting unchanged, eligibility unchanged, no deadline.**

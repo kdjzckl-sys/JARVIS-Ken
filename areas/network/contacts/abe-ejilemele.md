@@ -1,6 +1,7 @@
 ---
 name: Abe Ejilemele
 network: s-and-t
+tier: analyst
 entry: sourced
 role: Quantitative Researcher
 firm: Two Sigma

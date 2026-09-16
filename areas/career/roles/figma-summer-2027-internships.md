@@ -12,7 +12,7 @@ closes: ""
 date_confidence: stated
 score: 61
 score_note: "Eligibility 26/35 — Figma states NO class-year or graduation gate on any of the five, which per ROLE-SPEC means `stated: none` and is NOT the same as eligible; today's own Robinhood and DRW reads show that a big-tech 'Summer 2027 Intern' requisition is empirically the class-of-2028 penultimate summer, so the silence is risk, not clearance. Edge fit 13/25 — he ships production TypeScript/Node/Python, which is real, but Figma's SWE loop screens on data-structures-and-algorithms fundamentals and he is a Mathematical Finance major with no CS coursework claim. Career vector 5/20 IS THE CAP: a Figma SWE or DS internship does not move the compass toward S&T, and Figma is a design tool, not an AI lab. Timing 9/10, logistics 8/10 (a New York hub exists for SWE and DS)."
-apply_url: https://boards.greenhouse.io/figma/jobs/6143238004
+apply_url: https://job-boards.greenhouse.io/figma/jobs/6143238004
 source_urls:
   - https://boards-api.greenhouse.io/v1/boards/figma/jobs/6143238004
   - https://boards-api.greenhouse.io/v1/boards/figma/jobs/6178857004
@@ -77,3 +77,15 @@ None in CRM.
 - 2026-09-15 — Sourced as a cohort, **score 61 → `watch`**. Five requisitions read first-party via
   Figma's own Greenhouse board. No class-year gate stated on any of them; recorded as `stated: none`
   and `eligible: unclear` rather than inferred either way. Capped by career vector, not eligibility.
+
+- 2026-09-16 — **`[MOVED]` drift resolved — same single cause as the Point72 line, and it is Greenhouse,
+  not Figma.** `boards.greenhouse.io` → 302 → `job-boards.greenhouse.io`. `apply_url` moved to the
+  canonical host.
+- 2026-09-16 — **The sweep also noted a Figma Greenhouse row disappearing from the aggregate board
+  today. Figma's own board API does not corroborate it.** Read first-party
+  (`boards-api.greenhouse.io/v1/boards/figma/jobs`, HTTP 200, 97,071 bytes): **all of them are still
+  live** — SWE Intern Summer 2027 (6143238004), SWE Intern Winter 2027, SWE Intern London, Data Science
+  Intern 2027, Product Design Intern 2027, Brand Design Intern Summer 2027. **A row vanishing from an
+  aggregate scan is a statement about the scan. The employer's own board is the statement about the
+  posting** — and it says nothing closed. Score unchanged at 61; still `watch` on career vector, never
+  on eligibility.

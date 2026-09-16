@@ -321,3 +321,10 @@ it can be closed truthfully.**
   undergraduate and master's students…"* May 2029 sits inside the window. **Still the cleanest
   affirmative eligibility string on the board and still the highest-scoring deferred item that is
   not Evercore — first in when a queue slot frees.**
+
+- 2026-09-16 — Re-verified first-party on Goldman's own programme page (HTTP 200, 544,678 bytes; the
+  dates live in an embedded card payload rather than the static prose, which is why a naive text scrape
+  finds nothing here). **Unchanged, verbatim:** *"Applications are open now and will close on Sunday,
+  October 4 at 11:59pm ET"* and *"Undergraduate and master's students graduating between December 2028 -
+  June 2029."* Avature apply URL re-checked separately: HTTP 200, 16,801 bytes, no redirect.
+  **18 days. He is May 2029 — inside the stated window by seven weeks.**

@@ -98,7 +98,20 @@ The unattended execution of `docs/primerica-sop.md`. Kenneth is **not licensed**
    python bin/outbound/send_gmail.py --authorized areas/primerica/outbox/<batch>.authorized.json --live
    ```
 
-6. **Capture replies.** The conversations are on LinkedIn, so the reply record is the export's `messages.csv`, not IMAP:
+6. **Paste the LinkedIn batch one at a time, and log each one.** This is the real channel — 548 of 555 reachable rows. §6 bans *headless-scheduled* LinkedIn actions, not a supervised session, so keeping the paste manual is a risk judgement about burst detection on a five-lane account, not a prohibition (see the note in step 2). The paste run prints one message, waits for Kenneth to paste it, and records it when he confirms:
+
+   ```bash
+   python bin/outbound/render_linkedin.py --outbox areas/primerica/outbox/linkedin-<batch>.json
+   python bin/sop/log_sent.py --batch areas/primerica/outbox/linkedin-<batch>.json --run
+   ```
+
+   `--run` requires a terminal and refuses to run headless — there is no unattended version, because there is no send path. Its own tests pin that it can never acquire one. It is resumable: re-run the same command and it picks up whoever is not yet logged. It stops the loop at **10 messages an hour**, which is a pace and not a formality — a burst of near-identical DMs is what trips LinkedIn's automation detection, and the restriction takes apex, extro, pirate and hunter down with it.
+
+   **Do not paste before availability is set (step 8).** August ran this order backwards: 99 first touches, 41 replies, 0 held. Sending is the cheap half, and a reply with nowhere to land is the expensive kind of waste — it spends a warm relationship you cannot re-buy.
+
+   `--status` is the resume point, `--list` the history. This ledger is what gives every downstream number a t-zero: a reply is defined as their message *after* his first, "gone quiet" is an age, and cadence is a rate. Before 2026-09-16 that instrument did not exist, which is why the August run can be described but not scored.
+
+7. **Capture replies.** The conversations are on LinkedIn, so the reply record is the export's `messages.csv`, not IMAP:
 
    ```bash
    python bin/sop/capture_replies.py --messages <export>/messages.csv --me "Kenneth Lionel" \
@@ -107,7 +120,7 @@ The unattended execution of `docs/primerica-sop.md`. Kenneth is **not licensed**
 
    Read the classification split out loud, including the `unclassified` count — those are Kenneth's to read, not the classifier's to guess at. **Route every shouted opt-out to `suppression.txt` the same day** — an ignored opt-out from someone who knows Kenneth is worse than a bounce.
 
-7. **Work the setter queue.** This is the step that moves a reply to a held conversation, and the one the lane skipped — the queue was built 2026-09-06 and sat unread for six days while 39 threads aged:
+8. **Work the setter queue.** This is the step that moves a reply to a held conversation, and the one the lane skipped — the queue was built 2026-09-06 and sat unread for six days while 39 threads aged:
 
    ```bash
    python bin/sop/setter_queue.py --messages <export>/messages.csv --me "Kenneth Lionel"
@@ -124,7 +137,7 @@ The unattended execution of `docs/primerica-sop.md`. Kenneth is **not licensed**
 
    Once slots exist, respect the `CAPACITY` line. Offers rotate so two yeses don't land on the same slot, but more named-time drafts than slots means the calendar is the constraint — paste only what he can actually honour. A no-show he caused is worse than a thread he left alone one more day.
 
-8. **Log the conversation outcome**, not the booking:
+9. **Log the conversation outcome**, not the booking:
 
    ```bash
    python bin/sop/log_conversation.py --person "<name>" --outcome held
