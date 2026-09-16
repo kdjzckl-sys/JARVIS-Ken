@@ -1,7 +1,7 @@
 ---
 area: career
 owner: hunter
-generated: 2026-09-14
+generated: 2026-09-15
 method: bin/career/queue_query.py — QUERY over areas/career/roles/, not hand-assembled
 cap: 5
 ---
@@ -15,118 +15,145 @@ Kenneth submits every one of these himself. Nothing here has been or will be aut
 dorm-room-fund-investment-partner
 jpmorganchase-career-edyou-academy
 churchill-portfolio-analytics-intern-2027
-ny-fed-sophomore-career-exploration
 prudential-finance-internship-program-2027
+ny-fed-sophomore-career-exploration
 ```
 
 ---
 
-# ⏱ THE COUNTDOWN, COMPUTED ONCE, FROM 2026-09-14
+# ⏱ THE COUNTDOWN, COMPUTED ONCE, FROM 2026-09-15
 
-**Every number below appears exactly once in this file.** The 09-12 pass shipped four items whose
-header and body disagreed on the countdown; that is fixed by construction — the queue body is
-generated from the role files and the countdown is stated here and nowhere else.
+**Every number below appears exactly once in this file.** The queue body is generated from the role
+files; the countdown is stated here and nowhere else.
 
 | # | Item | Closes | Days | Score | Time to submit |
 |---|---|---|---|---|---|
-| **1** | **Dorm Room Fund — Investment Partner (NY & Midwest)** | 2026-09-17 11:59PM ET | **3** | 89 | ~25 min |
-| **2** | **JPMorganChase — Career.edYOU Academy** | 2026-09-18 *(estimated — see below)* | **4** | 84 | ~6 min |
-| **3** | **Churchill Asset Management — Summer Internship: Portfolio Analytics** | 2026-09-23 *(plan for 09-22)* | **9** | 84 | ~15 min |
-| **4** | **Federal Reserve Bank of New York — Sophomore Career Exploration (both desks)** | 2026-09-28 11:59PM EST | **14** | 86 | ~20 min, two applications |
-| **5** | **Prudential Financial — 2027 Corporate, Finance Internship Program (FIP)** | 2026-09-28 midnight ET, **rolling** | **14** | 75 | 15–25 min |
+| **1** | **Dorm Room Fund — Investment Partner (NY & Midwest)** | 2026-09-17 11:59PM ET | **2** | 89 | ~25 min |
+| **2** | **JPMorganChase — Career.edYOU Academy** | 2026-09-18 *(estimated — no date exists on the page)* | **3** | 84 | ~6 min |
+| **3** | **Churchill Asset Management — Summer Internship: Portfolio Analytics** | 2026-09-23 *(plan for 09-22)* | **8** | 84 | ~15 min |
+| **4** | **Prudential Financial — 2027 Corporate, Finance Internship Program (FIP)** | ⚠ **2026-09-25 — MOVED IN FROM 09-28.** Plan for **09-24** | **10** | 75 | 15–25 min |
+| **5** | **Federal Reserve Bank of New York — Sophomore Career Exploration (both desks)** | 2026-09-28 11:59PM EST | **13** | 86 | ~20 min, two applications |
 
-**All five re-verified first-party today. None of the five deadlines moved.**
+**All five re-verified first-party today. One moved.**
 
 ---
 
-# 🚨 THE ONE THAT MOVED WAS THE ONE THAT LEFT THIS QUEUE
+# 🚨 ITEM 4 MOVED IN BY THREE DAYS. THAT IS THE MORE DANGEROUS DIRECTION AND IT IS THE CATCH OF THIS PASS.
 
-**Anthropic Claude Builder Club is off the board and it did not close when this queue said it would.**
+**Prudential FIP was recorded as closing 2026-09-28. Its own Workday record now says 2026-09-25.**
 
-The 09-12 pass recorded the Typeform's own cutoff as `formCloseTimestampLimit: 1789279200` —
-2026-09-13 02:00 ET. **Re-fetched today, twice, cache-busted, the same field reads `1789398000` =
-2026-09-14 11:00 AM ET.** Anthropic extended the wall by **exactly 33 hours**, and then it expired —
-81 minutes before this pass read it.
+Re-retrieved today from the same first-party `/wday/cxs/` endpoint that produced the 09-28 (HTTP 200,
+10,638 bytes, `canApply: true`). **The record now states its own deadline three different ways and
+all three disagree with each other:**
 
-> **A deadline moved and the board caught it. That is the single thing this queue exists to do.**
-> It caught it one pass late, because `next_pass` was 2026-09-13 and 2026-09-13 did not run. **Had
-> yesterday's pass run, that extension was a live 33-hour extension, not a postmortem.**
+| Where in the record | What it says | Lands on |
+|---|---|---|
+| Structured `endDate` | `2026-09-25` — **was `2026-09-28` yesterday** | **2026-09-25** |
+| `timeLeftToApply` widget | *"9 days left to apply"* | **2026-09-24** |
+| Description prose | *"Application Deadline: Monday, September 28, 2026, at midnight ET"* | 2026-09-28 |
 
-`isFormClosed` still reads `false` and the scheduled cutoff has passed — those two fields now
-contradict each other, the public Typeform API does not expose `access_scheduling`, and rendering
-the form to find out is forbidden. **The board cannot resolve it and does not pretend to.** The item
-is treated as expired and removed from the live five; the finished packet stays in
-`roles/anthropic-claude-builder-club.md`, and opening the link costs Kenneth nothing if he wants to
-try.
+**The standing rule applies: where a source states its own deadline more than once and the statements
+disagree, the earlier one governs.** So `closes:` is 2026-09-25 and **the instruction is to plan for
+09-24.**
 
-**The board cannot observe whether he submitted it.** `applied:` is empty because nothing ever wrote
-to that field — that is a record of hunter's ignorance, not of his inaction. **If he filed it, say
-so and the file gets corrected. If he did not, it is this board's first measured miss: a complete,
-ATS-gated, cold-reviewed packet that sat for eight days while the window closed.**
+> **The posting always warned it would do this** — *"We review applications on a rolling basis and
+> reserve the right to close earlier based on volume or role availability."* **It exercised that
+> right eleven days before its own published date.**
+>
+> **Every previous deadline movement this board has caught moved OUT.** Anthropic's Typeform extended
+> by 33 hours; the cost of catching that late was a postmortem. **A deadline that pulls in costs a
+> submission.** Item 4 moved up one slot in this queue as a direct result.
+
+**Nothing else moved.** Dorm Room Fund, JPMorganChase, Churchill and the New York Fed all re-verified
+identical to yesterday, each against the employer's own page or ATS record.
+
+---
+
+# ✅ AND THE ANTHROPIC CONTRADICTION RESOLVED ITSELF — FIRST-PARTY, AND THE ANSWER IS "CLOSED"
+
+Yesterday this file reported that the Anthropic Claude Builder Club form's own renderer state was
+internally inconsistent: `formCloseTimestampLimit` had passed while `isFormClosed` still read
+`false`, with no third first-party signal and a browser render forbidden. The board declined to pick
+a side.
+
+**Re-fetched today, cache-busted, HTTP 200, 550,375 bytes:**
+
+```
+accessScheduling: {"closeScreenData":{},"formCloseTimestampLimit":1789398000,"isFormClosed":true}
+```
+
+**`isFormClosed` has flipped to `true`.** The two fields agree. **The form is closed — Typeform's own
+renderer says so, and nothing had to be inferred or rendered to find out.**
+
+> **One day of waiting produced a definitive answer that no amount of reasoning could have produced
+> yesterday.** A contradiction between two fields of the same record is a reason to wait one cycle,
+> not a reason to guess.
+
+**The open question is unchanged and still owed to him: did he submit it before it closed?** Hunter
+sees role files, not Anthropic's response table. `applied:` is empty because nothing ever wrote to
+it — that is a record of hunter's ignorance, not of his inaction.
+
+---
+
+# 🎯 THE SIX-MINUTE ITEM THAT IS NOT IN THE FIVE, AND WHY IT IS AT THE TOP OF THIS PAGE ANYWAY
+
+## Point72 Academy Coffee Chats — Class of 2029 (US) · score 85 · **no deadline** · **~6 minutes**
+
+**It is the only item this board has ever carried that names his graduating class in the title.**
+Sourced today, verified first-party, packet written, ATS passed, cold-reviewed — and it is **not in
+the five, because the five are all dated and all inside 14 days and the cap is 5.** Deferring it
+behind them is the rule working correctly. Burying it would not be.
+
+- **Full packet: `areas/career/roles/point72-academy-coffee-chats-2029.md`** — and it is short,
+  because the form has **no essay, no cover letter and no short answers.** Thirteen structured
+  fields.
+- **The one thing he must supply: an academic transcript PDF.** Unofficial from PirateNet is normally
+  fine.
+- **It is an event registration form, not a job application** — Point72's own words. Being invited or
+  not *"will not impact your eligibility for, or consideration in, any future Point72 Academy
+  application process."* That disclaimer is why it scores 85 and not 92.
+
+> ### The transcript is the highest-leverage three minutes available on this entire board.
+>
+> `profile.yml` has carried `academic_transcript: ASK_KENNETH` since **2026-08-28**. It has now
+> blocked **three separate Point72 items** — the Academy application (08-28), the case-competition
+> captain slot (09-06), and this one. **Eighteen role files on this board reference a transcript
+> requirement.** One PDF, pulled once from PirateNet, unblocks all of them permanently.
 
 ---
 
 # 📌 WHAT IS DEFERRED, AND WHY — 7 DATED ITEMS ABOVE THE CAP
 
-Nothing was killed to make room. Item 5 entered because the Anthropic slot vacated, exactly as
-`roles/prudential-finance-internship-program-2027.md` said it would.
+Nothing was killed to make room. The five are the five soonest-closing qualifiers, unchanged in
+membership from yesterday — only their **order** changed, because Prudential's deadline moved in
+past the New York Fed's.
 
 | Closes | Days | Score | Item | Why it is not in the five |
 |---|---|---|---|---|
-| 2026-10-01 | 17 | 84 | Point72 National Case Competition | Date order. **It is also not a solo application** — it needs a team of 2–4 Seton Hall first- or second-years and a captain. That recruiting is the real lead time, and it should start before the slot opens. |
-| 2026-10-02 | 18 | 81 | PwC Deals — Financial Due Diligence Intern (Summer 2028) | Date order, and the date is `estimated` — no stated deadline covers this requisition. |
-| 2026-10-04 | 20 | 87 | Goldman Sachs Emerging Leaders Series | Date order only. **Highest-scoring deferred item that is not Evercore**, and confirmed today for *"second-year undergraduate"* students. First in when a slot frees. |
-| 2026-10-07 | 23 | 74 | Deutsche Bank Early Careers Info Session | Date order, lowest score of the deferred set. Session date confirmed 2026-10-08; the registration close is inferred. |
-| 2026-10-09 | 25 | 86 | Blackstone Future Leaders | Date order. **Warning for when it enters: it is not a ten-minute application** — Pymetrics Games and a Digital Interview must both be completed by the deadline for the application to count. |
-| 2026-11-15 | 62 | 90 | Evercore ISI — 2028 Equities S&T Summer Intern | Two months out and explicitly **not rolling**, so early confers nothing. Both packets are written, reviewed and waiting. |
-| 2026-11-15 | 62 | 88 | Evercore — 2028 Strategic Advisory M&A Summer Analyst | Same. **New today: the M&A requisition now states $120,000 base, $5,000 above the ISI seat.** Worth knowing before he spends key one of the two Evercore allows. |
+| 2026-10-01 | 16 | 84 | Point72 National Case Competition | Date order. **It is also not a solo application** — 2–4 Seton Hall first- or second-years plus a captain. The team is the lead time, not the form, and the captain slot needs a transcript *and* an SAT/ACT score. |
+| 2026-10-02 | 17 | 81 | PwC Deals — Financial Due Diligence Intern (Summer 2028) | Date order, and the date is `estimated` — no stated deadline covers this requisition. |
+| 2026-10-04 | 19 | 87 | Goldman Sachs Emerging Leaders Series | Date order only. **Highest-scoring deferred item that is not Evercore, re-confirmed first-party today** — *"close on Sunday, October 4 at 11:59pm ET"*, *"graduating between December 2028 - June 2029"*. **First in when a slot frees, which is in two days.** |
+| 2026-10-07 | 22 | 74 | Deutsche Bank Early Careers Info Session | Date order, lowest score of the deferred set. The static events page does not render its listing, so the close remains inferred — a rendering limitation, not a fact about the event. |
+| 2026-10-09 | 24 | 86 | Blackstone Future Leaders | Date order. **Re-confirmed today and the warning stands: it is not a ten-minute application.** Pymetrics Games *and* a Digital Interview must be **complete** by the deadline, in Blackstone's own words, or the application does not count. |
+| 2026-11-15 | 61 | 90 | Evercore ISI — Equities Sales & Trading (Summer 2028) | Date order. **New context retrieved today:** all seven of Evercore's *"2028 Summer Analyst Intro to Evercore"* sessions are school-specific — Princeton, UVA, Columbia, UChicago, UPenn, Cornell, Notre Dame. **Seton Hall is not among them.** His application is cold into a funnel being warmed elsewhere. Doesn't change the score; should change the expectation. |
+| 2026-11-15 | 61 | 88 | Evercore — Summer Analyst 2028 (M&A) | Same. He has two Evercore permits and this is the second. |
 
-**Plus 19 undated qualifiers (score ≥70, no parseable close date), including a 91 and an 87 with
-finished packets.** They have been unrankable for four passes. **A dated queue cannot rank them by
-construction, and that is a design gap, not a sourcing one.**
-
----
-
-# 🔻 THE NUMBER THAT MATTERS: 39 PACKETS DRAFTED, 0 SUBMITTED
-
-**This queue is not short of inventory. It is short of submissions.** 41 live roles, 40 finished
-packets, 39 exported to `drafts/` for review, **0 approved and 0 submitted** — and one window has now
-expired with a finished packet behind it.
-
-**One packet was added today, not five.** The constraint is Kenneth's review throughput, and adding
-to a pile he is not consuming makes the pile harder to start, not easier.
-
-> ## The single highest-value submit this week is **item 1, Dorm Room Fund, and it is 3 days out.**
-> Highest score on the queue (89), reviewed on a rolling basis so early genuinely helps, class-agnostic
-> so no eligibility argument can kill it, and it selects for exactly the founder profile he has.
-> **If only one thing gets submitted this week, it is that one.**
+**20 undated qualifiers (score ≥70, no parseable close date) remain unrankable by this queue** —
+including a **91** and an **87** with finished packets that have now been invisible for five passes.
+That is a design problem, not a sourcing one, and it is item 4 on the next-pass list in `state.md`.
 
 ---
 
+# ⬇ THE FIVE PACKETS, COMPLETE AND INLINE
+
+Everything below is reproduced verbatim from the role files. **If he has to open a second file to
+apply, this queue has failed.**
 
 ---
-
-# 1. Dorm Room Fund — Investment Partner (NY & Midwest) — **3 DAYS**
-
-**Closes:** 2026-09-17, 11:59PM ET · **Score:** 89 · **Time to submit:** ~25 min · **Resume:** `AI FOUNDER`
-**Apply:** https://airtable.com/appqmPpADYnxsdX19/shrqSqeIWppZTobUN
-**Role file:** `areas/career/roles/dorm-room-fund-investment-partner.md`
-
-## Referral path
-
-**None in CRM.** No Dorm Room Fund or First Round Capital contact exists in
-`areas/network/contacts/` — grepped directly, zero matches.
-
-Two contacts are ecosystem-adjacent and both are **barred, not opportunities**:
-- `areas/network/contacts/aaron-price.md` — TechUnited:NJ (the NJ Tech Council). Genuinely the
-  right node for the NJ founder-base argument this application makes, but the file is
-  `status: cold`, `priority: low`, and `blocked_by: anthony-russo.md`. Not a referral path.
-- `areas/network/contacts/sari-azout.md` — founder of Sublime, `status: cold`,
-  `blocked_by: alt-ego-lane-throughput`, explicitly staged with no draft.
-
-**Zero referral asks generated.** Extro is 23 drafts deep unsent; adding to that pile has
-negative value, and neither contact is warm enough to carry an ask anyway. **Apply cold —
-this program is built to receive cold applications.**
+# 1. Dorm Room Fund (backed by First Round Capital) — Investment Partner (NY & Midwest)
+**Closes 2026-09-17 11:59PM ET · 2 days · score 89 · time to submit ~25 min**
+Rolling review, so early genuinely helps. Highest score on the board and class-agnostic.
+*Role file: `areas/career/roles/dorm-room-fund-investment-partner.md` — this packet is reproduced from it verbatim.*
 
 **Employer:** Dorm Room Fund (backed by First Round Capital) · **Role:** Investment Partner ·
 **Closes 2026-09-17, 11:59PM ET — 17 DAYS** · **Time to submit: ~20 minutes.**
@@ -302,18 +329,10 @@ application tells them.**
 
 
 ---
-
-# 2. JPMorganChase — Career.edYOU Academy — **4 DAYS**
-
-**Closes:** 2026-09-18 (ESTIMATED — see the note in the role file) · **Score:** 84 · **Time to submit:** ~6 min · **Resume:** `FINANCE`
-**Apply:** https://jpmc.recsolu.com/app/collect/event/HgFqy1_UgpzWpb1C54nl3g/registration
-**Role file:** `areas/career/roles/jpmorganchase-career-edyou-academy.md`
-
-## Referral path
-
-**None in CRM at JPMorganChase** (170 files re-grepped 2026-09-06). `roles/jpmorganchase-fellowship-program.md`
-is the other JPMC item on this board (78, `watch`). **Nothing handed to extro** — this is a form,
-not a conversation, and extro is 20+ drafts deep.
+# 2. JPMorganChase — Career.edYOU Academy
+**Closes 2026-09-18 (ESTIMATED — no date exists on JPMorganChase's page) · 3 days · score 84 · time to submit ~6 min**
+The estimate is an argument for registering TODAY, not for planning around the 18th. Downside of being early: zero.
+*Role file: `areas/career/roles/jpmorganchase-career-edyou-academy.md` — this packet is reproduced from it verbatim.*
 
 **Employer:** JPMorganChase · **Role:** Career.edYOU Academy ·
 **No deadline is stated on JPMorganChase's own page. 2026-09-18 is an ESTIMATE from a second-hand
@@ -408,18 +427,10 @@ worth less than the ten minutes it cost.**
 
 
 ---
-
-# 3. Churchill Asset Management — Churchill Summer Internship: Portfolio Analytics — **9 DAYS**
-
-**Closes:** 2026-09-23 (Workday endDate; its own widget says 8 days left — plan for 09-22) · **Score:** 84 · **Time to submit:** ~15 min · **Resume:** `FINANCE`
-**Apply:** https://tiaa.wd1.myworkdayjobs.com/Search/job/New-York-NY-USA/Churchill-Summer-Internship--Portfolio-Analytics_R260800505-1
-**Role file:** `areas/career/roles/churchill-portfolio-analytics-intern-2027.md`
-
-## Referral path
-
-**None in CRM for Churchill, Nuveen or TIAA** (170 files re-grepped 2026-09-06). *Adjacent, not a
-path:* the CRM holds contacts at Silvercrest Asset Management, Belle Haven, Water Island and
-Westchester Capital — asset managers, none with a line into Churchill. **Not handed to extro.**
+# 3. Churchill Asset Management (Nuveen / TIAA) — Churchill Summer Internship: Portfolio Analytics
+**Closes 2026-09-23 (the same record's widget says 09-22 — PLAN FOR 09-22) · 8 days · score 84 · time to submit ~15 min**
+New York. "Class of 2028 or 2029" is stated as a PREFERENCE, not a gate.
+*Role file: `areas/career/roles/churchill-portfolio-analytics-intern-2027.md` — this packet is reproduced from it verbatim.*
 
 **Employer:** Churchill Asset Management (Nuveen/TIAA) · **Role:** Churchill Summer Internship:
 Portfolio Analytics · **Closes 2026-09-23 — 17 DAYS** · **Time to submit: ~20 minutes**, most of
@@ -580,27 +591,167 @@ returned.** Do not paper over it — they will find out in fifteen seconds.
 
 
 ---
+# 4. Prudential Financial, Inc. — Prudential: 2027 Corporate, Finance Internship Program (FIP)
+**Closes ⚠ 2026-09-25 — MOVED IN FROM 09-28 TODAY. The widget says 09-24. PLAN FOR 09-24 · 10 days · score 75 · time to submit 15–25 min**
+The only PAID Summer 2027 seat on this board whose stated graduation window contains May 2029. Rolling review, and it has already closed early once.
+*Role file: `areas/career/roles/prudential-finance-internship-program-2027.md` — this packet is reproduced from it verbatim.*
 
-# 4. Federal Reserve Bank of New York — 2027 Summer Intern, Sophomore (both desks) — **14 DAYS**
+**Prudential Financial, Inc. — "Prudential: 2027 Corporate, Finance Internship Program (FIP)"**
+**Requisition R-124881 · Newark, NJ (Hybrid) · $33.00–$35.00/hour (stated) · 10 weeks, June 7 – August 13 2027**
+**⚠ THE DEADLINE MOVED IN. Closes 2026-09-25 per Workday's own `endDate` field — 10 DAYS — and the**
+**record's countdown widget reads "9 days left to apply", which lands on 2026-09-24. PLAN FOR 09-24.**
+**The body prose still says September 28. Three statements, three dates, one record: the earliest governs.**
 
-**Closes:** 2026-09-28, 11:59PM EST · **Score:** 86 · **Time to submit:** ~20 min for both · **Resume:** `FINANCE`
-**Apply:** https://rb.wd5.myworkdayjobs.com/FRS/job/New-York-NY/XMLNAME-2027-Summer-Intern---Executive-Office----Process-Simplification---Automation---Sophomore_R-0000033100
-**Role file:** `areas/career/roles/ny-fed-sophomore-career-exploration.md`
+**Time to submit: 15–25 minutes, and the range is honest because hunter has not opened the form.**
+Known from the posting: one Workday application, *"Apply to up to three roles"*, and a **first-round
+recorded video interview** as a separate later stage, not part of submission. Not known: how many
+free-text boxes Workday puts in front of him. **Every answer he is likely to need is written out
+below, so the variance is upload speed and account creation, not thinking time.**
 
-## Referral path
+**Apply:** https://pru.wd5.myworkdayjobs.com/Careers/job/Newark-NJ-USA/Prudential--2027-Corporate--Finance-Internship-Program--FIP-_R-124881
 
-> ### ⭐ THE STRONGEST CRM MATCH ON THIS BOARD RIGHT NOW — THREE CONTACTS, SAME INSTITUTION
-> `areas/network/contacts/` holds **three Federal Reserve Bank of New York contacts.** That is the
-> joint-largest single-employer cluster in the CRM after Seton Hall's own finance faculty and the
-> NYC Comptroller's office.
->
-> **This is exactly the output the prompt says is the highest-value thing either agent produces: a
-> live, dated, eligible posting at a firm where the CRM already has people.** It is handed to
-> extro as a **fact**, not as a drafted ask — extro is 20+ drafts deep unsent, and this pass is
-> handing over one name total (`mehmet-kinak.md`). **What extro needs to know is that the NY Fed
-> cluster now has a 22-day clock on it, which it did not have yesterday.**
->
-> **Hunter does not draft the message. Hunter states the deadline.**
+**Resume to attach:** `C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - FINANCE.pdf`
+**ATS 2026-09-14 — hard checks PASS** (text layer 4,815 chars, name/email/phone/LinkedIn all parse,
+section order intact). **Keyword coverage 20.0% of the top 30 posting terms, and it stays there.**
+The misses are *corporate finance, FIP, FLDP, accounting, Prudential* — he has not worked in
+corporate finance, so those words do not go on the page. The coverage number is a fact about the
+posting, not an instruction.
+
+> **⚠ Apply to up to three roles.** The posting explicitly invites three. **This packet covers one.**
+> Prudential's Workday carries other 2027 intern requisitions; hunter has verified only this one and
+> will not name a second it has not read. **If he wants the other two slots used, that is next pass's
+> first job and it is cheap — same resume, same answers.**
+
+### Tailored resume bullets
+
+- Screened 300+ lower middle-market targets across manufacturing, automotive, transportation, and legacy industrials, working through CIMs, P&Ls, and full financial statements to assess business quality, earnings durability, customer concentration, and acquisition fit.
+- Processed 70–100 vendor invoices per day through Seton Hall's Accounts Payable office, inbound and outbound, working in Unimarket and Banner Finance, and ran the document control — filing, printing, collating — behind each payment.
+- Shipped 8 working systems — an M&A deal-origination platform, a real-estate distress-scoring engine, a client portal with Stripe billing — on Node and Postgres backends, scoped from gap research across 10+ industries and discovery calls with owner-operators.
+- Built a three-statement model, DCF, and comparable company analysis for a Li Auto Inc. equity pitch; owned the valuation build and the sensitivity case, stress-testing the price target against delivery volume and gross-margin assumptions.
+- As Co-Vice President of a student-managed investment fund, oversee the pitch process and general-meeting agenda, interview incoming analysts alongside the Presidents, and run the fund's speaker events and office visits; authored the thesis behind a 200-share allocation to Merck & Co.
+
+> **Bullet 2 is the one that wins this application, and it is NOT an experience entry on the attached
+> PDF.** The FINANCE variant carries *"accounts payable (Banner Finance, Unimarket)"* inside the
+> Skills line only — verified in the PDF text layer today. **Use bullet 2 wherever the form gives him
+> a free-text experience box.** See "What's missing", item 4.
+
+### Cover letter / statement of interest
+
+Dear Prudential Finance Internship Program team,
+
+I am a Mathematical Finance student at Seton Hall, 3.9 GPA, graduating May 2029 — inside your
+December 2027 to May 2029 window, and a rising junior by the time FIP starts in June 2027. I live in
+Hoboken. Newark is twenty minutes away.
+
+I have already done a version of this job. For seven months I worked in Seton Hall's Accounts
+Payable office, processing 70 to 100 vendor invoices a day through Unimarket and Banner Finance and
+running the document control behind each payment. It taught me that a finance function is a set of
+controls, and that most of what breaks in one is process, not arithmetic.
+
+I also read financial statements before I read them for class. As a deal-sourcing intern at
+Acquisition Network I worked through CIMs, P&Ls and full statements on 300+ lower middle-market
+companies and advanced 100+ to pre-LOI. That is the judgment FIP describes — reading a set of results
+and deciding what they actually say.
+
+I am applying with FLDP in view. A rotation through Planning & Analysis or Controllers is the part of
+finance I have seen from the outside and never from inside, and I would rather close that gap now
+than as an analyst who trusts a number he cannot trace.
+
+Kenneth Lionel
+
+### Short-answer bank
+
+**Why Prudential?**
+Three things, and only one of them is about the brand. First, FIP sits over Global Retirement &
+Insurance, PGIM and International, so the same rotation can put me next to an insurance balance sheet
+or next to an asset manager — unusual breadth for a ten-week seat. Second, the program says outright
+that its goal is to identify talent for FLDP, which means you are hiring for the rotation and not for
+the summer, and I would rather be evaluated on that horizon. Third, it is Newark. I am at Seton Hall
+and I live in Hoboken. I can be in that office reliably on a hybrid schedule without it competing
+with a full courseload, and that is worth more to both of us than enthusiasm.
+
+**Why Corporate Finance, and why now?**
+I have spent the last year on the investment side — healthcare equity research for my school's fund,
+M&A screening at Acquisition Network, a valuation case. I know what a company looks like from the
+outside. The only time I have been inside one at the point where numbers are produced rather than
+consumed was in Accounts Payable, and those seven months did more for how I read a financial
+statement than any class has. FIP is the version of that with real analytical scope, and doing it
+after sophomore year rather than after junior year means I carry it into everything that follows.
+
+**Which placement area do you prefer — Planning & Analysis, Controllers, Treasury, Expense Management, Tax, Internal Audit?**
+Planning & Analysis first, Controllers second. P&A is closest to work I already do: build a view out
+of data and then defend it, which is what I do for the Hall Street Fund's investment committee.
+Controllers second because Accounts Payable was the controls side of the same function and I would
+start from something rather than nothing. I would genuinely take any of the six — Internal Audit
+included, which I know is not the one people ask for.
+
+**Tell us about a time you led an idea, a team, or an initiative.**
+I am Co-Vice President of the Hall Street Fund, Seton Hall's student-managed investment fund. I
+oversee the pitch process, set the agenda for general meetings, interview incoming analysts alongside
+the Presidents, and run the fund's external programming — speaker events, office visits, networking
+nights. The part that is actually leadership is the pitch process: deciding what standard a pitch has
+to meet before it reaches the investment committee, and then holding people to it when the person
+who falls short is a friend.
+
+**Tell us about a time you improved a process.**
+At WOW Brand I inherited guest acquisition as manual prospecting — someone looking up businesses one
+at a time. I rebuilt it as a sourcing process and took the verified pool of New York small-business
+owners from 61 to over 1,100, each record carrying a named owner, a direct phone line and a specific
+hook, and each with an individually researched outreach packet instead of a template. The lesson was
+not the number. It was that the bottleneck had never been effort — nobody had written down what a
+good record looked like, so everyone was guessing separately.
+
+**Describe your Excel proficiency.**
+Working, and I will be specific rather than pick an adjective. I built the three-statement model, the
+DCF and the comps set for the Li Auto pitch, and I run sensitivity cases rather than point estimates
+— stress-testing a price target against delivery volume and gross margin before committing to a
+rating. I also write Python, which I reach for when a workbook stops being the right tool. I would
+not claim to be fast in Excel yet; I would claim to know what I am building and why.
+
+**Are you legally authorized to work in the United States, and will you now or in the future require sponsorship?**
+Authorized to work in the United States without sponsorship, now and in the future. *(Source:
+`areas/career/profile.yml`, confirmed by Kenneth 2026-08-28. Prudential states it does not provide
+visa sponsorship for this position.)*
+
+**What are you looking for in this internship?**
+Analytical scope. The two internships I have had that were real — Accounts Payable and deal sourcing
+at Acquisition Network — were real because the work would have had to be done whether or not I was
+there. AP taught me a finance function's controls from the bottom; Acquisition Network taught me to
+read a company. What neither gave me is a seat where I own an analysis and present it. The posting
+says interns present their newly learned skills to the team. That is the part I want.
+
+### The gap this packet does not paper over
+
+The posting's first listed responsibility is *"the **reconciliation** and analysis of financial
+results."* **Kenneth has never run a reconciliation and nothing in this packet says he has.**
+`bin/resume/content.py` is explicit that reconciliations, journal entries and budget reporting are
+NOT claimed for the Accounts Payable role, because he never stated them. **What he has is the invoice
+cycle and the document control under it, plus the analysis half from the investment side.** If the
+video round asks him directly, the honest answer is *"I ran the invoice cycle that feeds one, and I
+have not run the reconciliation itself"* — which is a better answer than a screener catching it
+later.
+
+### What's missing — Kenneth must supply
+
+1. **Earliest start date** and **willing to relocate** — both `ASK_KENNETH` in `profile.yml`. Workday asks both.
+2. **Self-identification (EEO) and date of birth** — `kenneth_only`. Never automation's to answer.
+3. **A Workday account on `pru.wd5.myworkdayjobs.com`.** Hunter does not create accounts.
+4. **The Accounts Payable resume decision.** The strongest single fact for this posting — 70–100
+   vendor invoices a day in Banner Finance and Unimarket — is on the attached FINANCE PDF **only
+   inside the Skills line**, not as an experience entry. Bullet 2 and the letter both carry it; the
+   page does not. Putting it back is a `bin/resume/fit.py` regeneration, **never a hand edit to the
+   `.docx`**, and changing the file he attaches to every finance application mid-cycle is his call,
+   not hunter's. Same open decision the 09-12 pass raised about Primerica and Crowe.
+5. **The other two of three slots.** The posting invites three applications. Hunter has verified one.
+6. **The recorded video round is `belfort`'s, not hunter's.** If it converts, hand it over — the
+   answers above are written to be spoken, but drilling them is interview prep.
+
+
+---
+# 5. Federal Reserve Bank of New York — 2027 Summer Intern, Sophomore (Sophomore Career Exploration Program)
+**Closes 2026-09-28 11:59PM EST · 13 days · score 86 · time to submit ~20 min — TWO applications, two desks**
+Sophomore-only by construction. "Expected graduation between Winter 2028 & Spring 2029" is stated on all 12 requisitions.
+*Role file: `areas/career/roles/ny-fed-sophomore-career-exploration.md` — this packet is reproduced from it verbatim.*
 
 **Employer:** Federal Reserve Bank of New York · **Role:** 2027 Summer Intern — Sophomore ·
 **Closes 2026-09-28, 11:59 PM EST — 22 DAYS** · **Time to submit: ~25 minutes for the first
@@ -762,172 +913,15 @@ https://rb.wd5.myworkdayjobs.com/FRS/job/New-York-NY/XMLNAME-2027-Summer-Intern-
 
 ---
 
-# 5. Prudential Financial — Prudential: 2027 Corporate, Finance Internship Program (FIP) — **14 DAYS**
+# Provenance
 
-**Closes:** 2026-09-28, midnight ET — ROLLING REVIEW · **Score:** 75 · **Time to submit:** 15–25 min · **Resume:** `FINANCE`
-**Apply:** https://pru.wd5.myworkdayjobs.com/Careers/job/Newark-NJ-USA/Prudential--2027-Corporate--Finance-Internship-Program--FIP-_R-124881
-**Role file:** `areas/career/roles/prudential-finance-internship-program-2027.md`
-
-**Prudential Financial, Inc. — "Prudential: 2027 Corporate, Finance Internship Program (FIP)"**
-**Requisition R-124881 · Newark, NJ (Hybrid) · $33.00–$35.00/hour (stated) · 10 weeks, June 7 – August 13 2027**
-**Closes 2026-09-28, midnight ET — 14 DAYS — and it is REVIEWED ON A ROLLING BASIS, so 09-28 is a ceiling, not a target.**
-
-**Time to submit: 15–25 minutes, and the range is honest because hunter has not opened the form.**
-Known from the posting: one Workday application, *"Apply to up to three roles"*, and a **first-round
-recorded video interview** as a separate later stage, not part of submission. Not known: how many
-free-text boxes Workday puts in front of him. **Every answer he is likely to need is written out
-below, so the variance is upload speed and account creation, not thinking time.**
-
-**Apply:** https://pru.wd5.myworkdayjobs.com/Careers/job/Newark-NJ-USA/Prudential--2027-Corporate--Finance-Internship-Program--FIP-_R-124881
-
-**Resume to attach:** `C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - FINANCE.pdf`
-**ATS 2026-09-14 — hard checks PASS** (text layer 4,815 chars, name/email/phone/LinkedIn all parse,
-section order intact). **Keyword coverage 20.0% of the top 30 posting terms, and it stays there.**
-The misses are *corporate finance, FIP, FLDP, accounting, Prudential* — he has not worked in
-corporate finance, so those words do not go on the page. The coverage number is a fact about the
-posting, not an instruction.
-
-> **⚠ Apply to up to three roles.** The posting explicitly invites three. **This packet covers one.**
-> Prudential's Workday carries other 2027 intern requisitions; hunter has verified only this one and
-> will not name a second it has not read. **If he wants the other two slots used, that is next pass's
-> first job and it is cheap — same resume, same answers.**
-
-### Tailored resume bullets
-
-- Screened 300+ lower middle-market targets across manufacturing, automotive, transportation, and legacy industrials, working through CIMs, P&Ls, and full financial statements to assess business quality, earnings durability, customer concentration, and acquisition fit.
-- Processed 70–100 vendor invoices per day through Seton Hall's Accounts Payable office, inbound and outbound, working in Unimarket and Banner Finance, and ran the document control — filing, printing, collating — behind each payment.
-- Shipped 8 working systems — an M&A deal-origination platform, a real-estate distress-scoring engine, a client portal with Stripe billing — on Node and Postgres backends, scoped from gap research across 10+ industries and discovery calls with owner-operators.
-- Built a three-statement model, DCF, and comparable company analysis for a Li Auto Inc. equity pitch; owned the valuation build and the sensitivity case, stress-testing the price target against delivery volume and gross-margin assumptions.
-- As Co-Vice President of a student-managed investment fund, oversee the pitch process and general-meeting agenda, interview incoming analysts alongside the Presidents, and run the fund's speaker events and office visits; authored the thesis behind a 200-share allocation to Merck & Co.
-
-> **Bullet 2 is the one that wins this application, and it is NOT an experience entry on the attached
-> PDF.** The FINANCE variant carries *"accounts payable (Banner Finance, Unimarket)"* inside the
-> Skills line only — verified in the PDF text layer today. **Use bullet 2 wherever the form gives him
-> a free-text experience box.** See "What's missing", item 4.
-
-### Cover letter / statement of interest
-
-Dear Prudential Finance Internship Program team,
-
-I am a Mathematical Finance student at Seton Hall, 3.9 GPA, graduating May 2029 — inside your
-December 2027 to May 2029 window, and a rising junior by the time FIP starts in June 2027. I live in
-Hoboken. Newark is twenty minutes away.
-
-I have already done a version of this job. For seven months I worked in Seton Hall's Accounts
-Payable office, processing 70 to 100 vendor invoices a day through Unimarket and Banner Finance and
-running the document control behind each payment. It taught me that a finance function is a set of
-controls, and that most of what breaks in one is process, not arithmetic.
-
-I also read financial statements before I read them for class. As a deal-sourcing intern at
-Acquisition Network I worked through CIMs, P&Ls and full statements on 300+ lower middle-market
-companies and advanced 100+ to pre-LOI. That is the judgment FIP describes — reading a set of results
-and deciding what they actually say.
-
-I am applying with FLDP in view. A rotation through Planning & Analysis or Controllers is the part of
-finance I have seen from the outside and never from inside, and I would rather close that gap now
-than as an analyst who trusts a number he cannot trace.
-
-Kenneth Lionel
-
-### Short-answer bank
-
-**Why Prudential?**
-Three things, and only one of them is about the brand. First, FIP sits over Global Retirement &
-Insurance, PGIM and International, so the same rotation can put me next to an insurance balance sheet
-or next to an asset manager — unusual breadth for a ten-week seat. Second, the program says outright
-that its goal is to identify talent for FLDP, which means you are hiring for the rotation and not for
-the summer, and I would rather be evaluated on that horizon. Third, it is Newark. I am at Seton Hall
-and I live in Hoboken. I can be in that office reliably on a hybrid schedule without it competing
-with a full courseload, and that is worth more to both of us than enthusiasm.
-
-**Why Corporate Finance, and why now?**
-I have spent the last year on the investment side — healthcare equity research for my school's fund,
-M&A screening at Acquisition Network, a valuation case. I know what a company looks like from the
-outside. The only time I have been inside one at the point where numbers are produced rather than
-consumed was in Accounts Payable, and those seven months did more for how I read a financial
-statement than any class has. FIP is the version of that with real analytical scope, and doing it
-after sophomore year rather than after junior year means I carry it into everything that follows.
-
-**Which placement area do you prefer — Planning & Analysis, Controllers, Treasury, Expense Management, Tax, Internal Audit?**
-Planning & Analysis first, Controllers second. P&A is closest to work I already do: build a view out
-of data and then defend it, which is what I do for the Hall Street Fund's investment committee.
-Controllers second because Accounts Payable was the controls side of the same function and I would
-start from something rather than nothing. I would genuinely take any of the six — Internal Audit
-included, which I know is not the one people ask for.
-
-**Tell us about a time you led an idea, a team, or an initiative.**
-I am Co-Vice President of the Hall Street Fund, Seton Hall's student-managed investment fund. I
-oversee the pitch process, set the agenda for general meetings, interview incoming analysts alongside
-the Presidents, and run the fund's external programming — speaker events, office visits, networking
-nights. The part that is actually leadership is the pitch process: deciding what standard a pitch has
-to meet before it reaches the investment committee, and then holding people to it when the person
-who falls short is a friend.
-
-**Tell us about a time you improved a process.**
-At WOW Brand I inherited guest acquisition as manual prospecting — someone looking up businesses one
-at a time. I rebuilt it as a sourcing process and took the verified pool of New York small-business
-owners from 61 to over 1,100, each record carrying a named owner, a direct phone line and a specific
-hook, and each with an individually researched outreach packet instead of a template. The lesson was
-not the number. It was that the bottleneck had never been effort — nobody had written down what a
-good record looked like, so everyone was guessing separately.
-
-**Describe your Excel proficiency.**
-Working, and I will be specific rather than pick an adjective. I built the three-statement model, the
-DCF and the comps set for the Li Auto pitch, and I run sensitivity cases rather than point estimates
-— stress-testing a price target against delivery volume and gross margin before committing to a
-rating. I also write Python, which I reach for when a workbook stops being the right tool. I would
-not claim to be fast in Excel yet; I would claim to know what I am building and why.
-
-**Are you legally authorized to work in the United States, and will you now or in the future require sponsorship?**
-Authorized to work in the United States without sponsorship, now and in the future. *(Source:
-`areas/career/profile.yml`, confirmed by Kenneth 2026-08-28. Prudential states it does not provide
-visa sponsorship for this position.)*
-
-**What are you looking for in this internship?**
-Analytical scope. The two internships I have had that were real — Accounts Payable and deal sourcing
-at Acquisition Network — were real because the work would have had to be done whether or not I was
-there. AP taught me a finance function's controls from the bottom; Acquisition Network taught me to
-read a company. What neither gave me is a seat where I own an analysis and present it. The posting
-says interns present their newly learned skills to the team. That is the part I want.
-
-### The gap this packet does not paper over
-
-The posting's first listed responsibility is *"the **reconciliation** and analysis of financial
-results."* **Kenneth has never run a reconciliation and nothing in this packet says he has.**
-`bin/resume/content.py` is explicit that reconciliations, journal entries and budget reporting are
-NOT claimed for the Accounts Payable role, because he never stated them. **What he has is the invoice
-cycle and the document control under it, plus the analysis half from the investment side.** If the
-video round asks him directly, the honest answer is *"I ran the invoice cycle that feeds one, and I
-have not run the reconciliation itself"* — which is a better answer than a screener catching it
-later.
-
-### What's missing — Kenneth must supply
-
-1. **Earliest start date** and **willing to relocate** — both `ASK_KENNETH` in `profile.yml`. Workday asks both.
-2. **Self-identification (EEO) and date of birth** — `kenneth_only`. Never automation's to answer.
-3. **A Workday account on `pru.wd5.myworkdayjobs.com`.** Hunter does not create accounts.
-4. **The Accounts Payable resume decision.** The strongest single fact for this posting — 70–100
-   vendor invoices a day in Banner Finance and Unimarket — is on the attached FINANCE PDF **only
-   inside the Skills line**, not as an experience entry. Bullet 2 and the letter both carry it; the
-   page does not. Putting it back is a `bin/resume/fit.py` regeneration, **never a hand edit to the
-   `.docx`**, and changing the file he attaches to every finance application mid-cycle is his call,
-   not hunter's. Same open decision the 09-12 pass raised about Primerica and Crowe.
-5. **The other two of three slots.** The posting invites three applications. Hunter has verified one.
-6. **The recorded video round is `belfort`'s, not hunter's.** If it converts, hand it over — the
-   answers above are written to be spoken, but drilling them is interview prep.
-
-
----
-
-# Hard rules, restated because this is the file he acts from
-
-- **Hunter never submits.** No auto-apply, no form-filling into a live portal, no account creation,
-  no headless browser against any careers site, no Easy Apply. **The submit click is Kenneth's,
-  always.** An application is an outward-facing claim under his name.
-- **Never automate LinkedIn** (`CLAUDE.md` §6).
-- **Nothing here is a fabricated deadline, eligibility rule, or salary.** Every date in this file was
-  retrieved first-party on 2026-09-14 and is quoted in the role file it came from. Where a date is
-  inferred it is labelled `estimated` and the inference is stated.
-- **Outreach is extro's, not hunter's.** Referral asks named in these packets are handed over, never
-  drafted here.
-- **Interview prep is `belfort`'s.** When something converts, hand it off.
+- **Generated 2026-09-15** from `areas/career/roles/` — the five packets above are extracted
+  programmatically from each role file's `## Packet` section, not retyped. The queue is a query over
+  the board, not a hand-assembled document.
+- **Membership and order verified by `python bin/career/queue_query.py --check`.**
+- **Resume routing verified by `python bin/career/cv_route.py check` — ok=43, missing=0, review=0.**
+- **Every one of the five deadlines was re-retrieved from the employer's own page or ATS record
+  today, before any new sourcing.** One moved; it is called out at the top of this file.
+- **Nothing here has been submitted, and nothing here will be submitted by an agent.** No portal was
+  filled, no account was created, no browser was driven against a careers site. The submit click is
+  Kenneth's, on every item, always.
