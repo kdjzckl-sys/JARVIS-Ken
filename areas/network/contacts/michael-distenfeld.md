@@ -1,7 +1,7 @@
 ---
 name: Michael Distenfeld
 network: s-and-t
-tier: md
+tier: vp
 entry: sourced
 role: Senior Vice-President, RMBS Sales & Trading — Odeon Capital Group LLC
 firm: Odeon Capital Group LLC
@@ -160,3 +160,5 @@ securitized research under his name, or an event where he is present.
 - **Do not describe Odeon as a hedge fund or an asset manager.** It is a boutique
   institutional broker-dealer.
 - **Do not pitch Auctus or Alt. Ego here.** Recruiting-lane relationship.
+
+> **Tier corrected 2026-09-15 (extro daily pass).** `tier:` was `md`; re-derived to `vp` from the title ALREADY verified in this file — no new guess, no new source. Reason: "Senior Vice-President, RMBS Sales & Trading" is an SVP-band seat. The `md` tier is defined as MD / desk head / Global Head / Partner / CIO; SVP is none of those and falls in the `vp` band (VP / Director / Executive Director). See `areas/network/contacts/README.md` §`s-and-t` seniority for the tier definitions.

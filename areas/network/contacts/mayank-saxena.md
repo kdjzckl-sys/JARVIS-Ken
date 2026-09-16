@@ -1,7 +1,7 @@
 ---
 name: Mayank Saxena
 network: s-and-t
-tier: md
+tier: vp
 entry: sourced
 role: "Vice President - Hybrid Derivatives Trader (QIS)"
 firm: Societe Generale — Wholesale Banking / Global Markets (New York, NY)
@@ -83,3 +83,5 @@ published topic, and answerable in a line.
 - Tenure start date at Societe Generale: **unverified.** His desk's product coverage beyond "hybrid derivatives (QIS)": **unverified.** Neither may be asserted.
 - **Hook decay — this is the field to watch.** The Cornell panel is **2026-09-11, i.e. today.** Any draft written from the review date onward must reference it in the **past tense** ("your Beyond Barra panel at Cornell FE Manhattan"), and must **not** claim Kenneth attended, watched, or listened to it. Naming a talk as the reason for reaching out is honest; implying attendance is not.
 - **One door per house — Societe Generale.** This file holds it.
+
+> **Tier corrected 2026-09-15 (extro daily pass).** `tier:` was `md`; re-derived to `vp` from the title ALREADY verified in this file — no new guess, no new source. Reason: "Vice President - Hybrid Derivatives Trader (QIS)" is a plain VP-band seat: no Head-of, Chief, Partner or desk-head component. See `areas/network/contacts/README.md` §`s-and-t` seniority for the tier definitions.

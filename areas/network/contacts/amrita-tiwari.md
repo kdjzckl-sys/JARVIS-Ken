@@ -1,7 +1,7 @@
 ---
 name: Amrita G. Tiwari, CFA
 network: s-and-t
-tier: md
+tier: ""
 entry: sourced
 role: "Investment Analytics — New York Life Investments. NOTE: this is a FUNCTION, not a rank. Her employer's own page prints NO title. Do not upgrade her to Head of / Director / VP."
 firm: New York Life Investments (New York, NY)
@@ -100,3 +100,5 @@ than by accident:
 - ⛔ **Do not email `Kevin_B_Maher@newyorklife.com`.** It is New York Life's press desk. It is recorded here so a future pass recognises it and rejects it, not so it gets used.
 - **Hook decay:** the Cornell closing panel is **today, 2026-09-11.** By the 2026-10-13 review it is a month old. Reference it in the **past tense** and **never imply attendance.**
 - Her prior-firm path (UBS, Vanguard, Fidelity, Citadel, BlackRock) is on the retrieved Rebellion Research profile and is safe to reference. Precise dates and titles at each are **not** verified — do not build a timeline.
+
+> **Tier corrected 2026-09-15 (extro daily pass).** `tier:` was `md`; re-derived to `(empty — untierable)` from the title ALREADY verified in this file — no new guess, no new source. Reason: This file's own `role:` records that her employer's page prints NO title ("Investment Analytics" is a function, not a rank). Per the README rule that a title which does not map cleanly to a tier is not verified enough to carry one, `tier:` is left EMPTY rather than asserted. It was previously `md`, which the file's own note contradicts. See `areas/network/contacts/README.md` §`s-and-t` seniority for the tier definitions.

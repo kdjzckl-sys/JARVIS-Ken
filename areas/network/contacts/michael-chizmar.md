@@ -1,7 +1,7 @@
 ---
 name: Michael Chizmar
 network: s-and-t
-tier: md
+tier: vp
 entry: sourced
 role: Vice President, Convertible Strategies, Palisade Capital Management
 firm: Palisade Capital Management
@@ -166,3 +166,5 @@ update on something he suggested, never a new ask.
   CooperNeff**. Stated on his own bio page and therefore usable in a message.
 - He is a **VP, not an MD.** Do not inflate the title in any message.
 - Do not pitch Auctus or Alt. Ego here. This is a recruiting-lane relationship.
+
+> **Tier corrected 2026-09-15 (extro daily pass).** `tier:` was `md`; re-derived to `vp` from the title ALREADY verified in this file — no new guess, no new source. Reason: "Vice President, Convertible Strategies" is a plain VP-band seat: no Head-of, Chief, Partner or desk-head component. See `areas/network/contacts/README.md` §`s-and-t` seniority for the tier definitions.

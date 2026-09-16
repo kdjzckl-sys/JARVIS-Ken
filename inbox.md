@@ -203,3 +203,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-09-15 20:27] hunter ran — JARVIS/wiki/raw/agents/hunter/2026-09-15-two-stores-of-the-same-state.md (turns=13, cost=$12.3937)
 [2026-09-15 20:30] aston ran — JARVIS/wiki/raw/agents/aston/2026-09-15-nj-pm-rent-leveling-filing.md (turns=7, cost=$4.3504)
 [2026-09-15 20:38] kenny ran — areas\personal\kenny\podcast-brief.md (turns=9, cost=$0.463)
+- [2026-09-15 20:23] clipping ingested (auto): **K-Bench: a clinically calibrated benchmark for evaluating large language models in high-risk mental health conversations**

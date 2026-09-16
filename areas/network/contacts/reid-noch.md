@@ -1,7 +1,7 @@
 ---
 name: Reid Noch
 network: s-and-t
-tier: md
+tier: vp
 entry: sourced
 role: Vice President, Sales & Trading — TD Securities
 firm: TD Securities
@@ -155,3 +155,5 @@ said, and do **not** convert the reply into a meeting ask on the spot.
   him as though publishing were his job.
 - **Peter Haynes is the deliberate non-entry at this firm.** See the one-door section.
 - No email retrieved; **none may be guessed.**
+
+> **Tier corrected 2026-09-15 (extro daily pass).** `tier:` was `md`; re-derived to `vp` from the title ALREADY verified in this file — no new guess, no new source. Reason: "Vice President, Sales & Trading" is a plain VP-band seat: no Head-of, Chief, Partner or desk-head component. See `areas/network/contacts/README.md` §`s-and-t` seniority for the tier definitions.

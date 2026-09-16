@@ -2,7 +2,7 @@
 source_id: 2026-09-15-k-bench-a-clinically-calibrated-benchmark-for-evaluating-lar
 clipping_path: C:\Users\lionelke\Downloads\JARVIS\JARVIS\wiki\raw\web\2026-09-15-k-bench-a-clinically-calibrated-benchmark-for-evaluating-lar.md
 queued: 2026-09-15 20:23:52
-status: pending
+status: ingested
 ---
 
 # Brief: K-Bench

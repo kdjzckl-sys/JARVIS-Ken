@@ -1,7 +1,7 @@
 ---
 name: Paul Duffy
 network: s-and-t
-tier: md
+tier: vp
 entry: sourced
 role: Trader and Senior Vice President — outsourced trading desk, JonesTrading
 firm: JonesTrading (New York, NY)
@@ -83,3 +83,5 @@ firms. It is flattering without flattery, answerable in three lines, and costs h
 - The boomerang framing ("came back") is supported by the article's own account of the 2019–2021 role. It is safe. Do **not** speculate on *why* he came back.
 - **Hook durability:** the May 2026 move is a fixed fact and does not expire, but "just joined" **does**. By the 2026-10-08 review it is nearly five months old — any draft must say "moved back in May," never "just joined."
 - **One door per house — JonesTrading.** This file holds it. No second name sourced.
+
+> **Tier corrected 2026-09-15 (extro daily pass).** `tier:` was `md`; re-derived to `vp` from the title ALREADY verified in this file — no new guess, no new source. Reason: "Trader and Senior Vice President" is an SVP-band seat, not MD / desk head / Global Head / Partner / CIO. See `areas/network/contacts/README.md` §`s-and-t` seniority for the tier definitions.

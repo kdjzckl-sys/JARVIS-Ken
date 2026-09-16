@@ -4,6 +4,16 @@ Chronological, append-only. Ingests, syntheses-filed-back-from-query, and lint p
 
 Entry format — keep the `## [YYYY-MM-DD] <action> | <subject>` prefix consistent so the log stays grep-able: `grep "^## \[" log.md | tail -10`.
 
+## [2026-09-15] ingest | MCPAgentBench: A Real-world Task Benchmark for Evaluating LLM Agent MCP Tool Use (arXiv:2512.24565)
+
+- New source page: `pages/sources/2026-09-15-mcpagentbench-a-real-world-task-benchmark-for-evaluating-llm.md` — MCPAgentBench; simulated MCP tools; dynamic sandbox with distractor candidate lists (tests tool selection and discrimination); dual metrics: task completion rates + execution efficiency; load-bearing: prior MCP benchmarks "suffer from reliance on external MCP services and a lack of difficulty awareness"; SoTA LLMs show significant differences on complex multi-step tool invocations; 22nd [[eval-safety-gap]] instance; D62 in [[agentic-evaluation]]; Auctus delivery surface #61; paper #135 in JARVIS cluster
+- Updated: `pages/concepts/mcp-agent-evaluation.md` — second source added; new MCPAgentBench section covering distractor-methodology and execution-efficiency axes (orthogonal to DynamicMCPBench's effect-checkpoint axis); last_updated 2026-09-15
+- Updated: `pages/concepts/agentic-evaluation.md` — D62 section added (difficulty-aware MCP tool-discrimination evaluation axis); source added to frontmatter; duplicate last_updated key removed
+- Updated: `pages/concepts/eval-safety-gap.md` — source added to frontmatter (22 total); [[mcp-agent-evaluation]] and [[2026-09-15-mcpagentbench-...]] bullets added to ## Connections (22nd instance)
+- Updated: `pages/entities/auctus-systems-and-ops.md` — source added to frontmatter; HTML comment block prepended (Auctus delivery surface #61)
+- Updated: `index.md` — new source entry (paper #135, newest-first); [[mcp-agent-evaluation]] entry updated (1→2 sources, D62 added)
+- §4a check: source page → [[auctus-systems-and-ops]] ✓ (entity, first Connections link) + [[mcp-agent-evaluation]] → [[auctus-systems-and-ops]] ✓ (entity in one hop via Related); reverse link: [[auctus-systems-and-ops]] source in frontmatter + comment block ✓; [[mcp-agent-evaluation]] sources frontmatter + new section ✓; [[eval-safety-gap]] sources frontmatter + ## Connections bullets ✓; [[agentic-evaluation]] sources frontmatter + D62 section ✓; no orphans
+
 ## [2026-09-15] ingest | K-Bench: A Clinically Calibrated Benchmark for Evaluating LLMs in High-Risk Mental Health Conversations (arXiv:2609.15855)
 
 - New source page: `pages/sources/2026-09-15-k-bench-a-clinically-calibrated-benchmark-for-evaluating-lar.md` — K-Bench; 125 configurations (33 base models, 14 providers); 200 multi-turn vignettes (suicide/self-harm/domestic violence/substance misuse/no-risk); frozen GPT-4o judge 94.2% clinician agreement; load-bearing: "Elevated reasoning produced no average improvement" — reasoning score is a failed proxy for clinician-calibrated clinical safety; 21st [[eval-safety-gap]] instance; D61 in [[agentic-evaluation]]; Auctus delivery surface #60; paper #134 in JARVIS cluster

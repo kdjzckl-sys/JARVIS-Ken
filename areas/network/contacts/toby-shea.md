@@ -1,7 +1,7 @@
 ---
 name: Toby Shea
 network: s-and-t
-tier: md
+tier: vp
 entry: sourced
 role: Vice President, Global Project and Infrastructure Finance — Moody's Ratings
 firm: Moody's Ratings
@@ -75,3 +75,5 @@ has explained most of credit analysis on the way through.
 
 ## Touchpoints
 - 2026-08-26 — Sourced. Seat and panel retrieved first-party by extro via `curl` (WebFetch 403s `fiasi.org` — a **UA block, not a wall**; do not add it to the walled list). **Single-source; a second URL is required before staging.** Deliberately not staged — one-door rule, FIASI Sept 25, door held by `stephen-liberatore.md`. Channel unresolved and not inferred. No draft written. No contact made.
+
+> **Tier corrected 2026-09-15 (extro daily pass).** `tier:` was `md`; re-derived to `vp` from the title ALREADY verified in this file — no new guess, no new source. Reason: "Vice President, Global Project and Infrastructure Finance" is a plain VP-band seat: no Head-of, Chief, Partner or desk-head component. See `areas/network/contacts/README.md` §`s-and-t` seniority for the tier definitions.
