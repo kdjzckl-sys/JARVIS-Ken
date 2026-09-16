@@ -2,8 +2,8 @@
 title: Healthcare front-office (independent practice segment)
 type: concept
 created: 2026-05-20
-last_updated: 2026-09-07
-sources: [2026-05-19-mercedes-healthcare-front-office-wedge, 2026-05-19-bmw-healthcare-front-office-leads, 2026-05-19-aston-healthcare-front-office-linkedin, 2026-08-26-strokeguard-a-multi-agent-guided-system-for-prehospital-stro, 2026-08-28-making-clinical-language-models-auditable-concept-guided-fin, 2026-09-07-a-structured-debate-mixture-of-agents-framework-for-complex]
+last_updated: 2026-09-15
+sources: [2026-05-19-mercedes-healthcare-front-office-wedge, 2026-05-19-bmw-healthcare-front-office-leads, 2026-05-19-aston-healthcare-front-office-linkedin, 2026-08-26-strokeguard-a-multi-agent-guided-system-for-prehospital-stro, 2026-08-28-making-clinical-language-models-auditable-concept-guided-fin, 2026-09-07-a-structured-debate-mixture-of-agents-framework-for-complex, 2026-09-15-k-bench-a-clinically-calibrated-benchmark-for-evaluating-lar]
 tags: [auctus, healthcare, gtm, sub-vertical]
 status: draft
 ---
@@ -58,6 +58,7 @@ The Auctus marketing rules for this segment are in [[auctus-marketing-rules]].
 
 - [[2026-08-26-strokeguard-a-multi-agent-guided-system-for-prehospital-stro]] — StrokeGuard (arXiv:2608.24555); real-world multi-agent deployment in prehospital stroke screening for non-clinical users; validates dual-channel agent architecture (formal assessment vs. procedural guidance) in a clinical workflow context; MATES-9 UX evaluation; 23.8% relative improvement vs. paper FAST form. Auctus delivery checklist surface #25.
 - [[2026-09-07-a-structured-debate-mixture-of-agents-framework-for-complex]] — DMoA (arXiv:2609.05069v1); structured debate-MoA framework for complex clinical diagnostic decision support; +10.21pp diagnosis accuracy + 11.36pp safety rate vs. GPT-4o baseline on 297 rare disease + 1,719 challenging cases; ablation confirms structured workflow — not model count or output length — drives the gain; 4×2 configuration optimal; Auctus delivery surface #53; paper #127 in JARVIS cluster.
+- [[2026-09-15-k-bench-a-clinically-calibrated-benchmark-for-evaluating-lar]] — K-Bench (arXiv:2609.15855); clinician-calibrated benchmark across 125 LLM configurations (33 base models, 14 providers) on 200 multi-turn mental health vignettes; **load-bearing**: elevated reasoning produced no average improvement in combined-risk scores — reasoning benchmark score is a failed proxy for clinical safety; 94.2% clinician-judge agreement; therapeutic prompting helps weak models only; Auctus delivery surface #60; paper #134 in JARVIS cluster; D61 in [[agentic-evaluation]].
 
 ## Related
 
@@ -65,6 +66,8 @@ The Auctus marketing rules for this segment are in [[auctus-marketing-rules]].
 - [[gtm]] — outbound / sales-led / founder-led patterns at the wedge scale
 - [[auctus-marketing-rules]] — how to write to this audience
 - [[hudson-county-real-estate]] — sister sub-vertical (second wedge)
+- [[llm-mental-health-safety]] — evaluation domain for LLMs in high-risk mental health conversations; K-Bench is the benchmark entity
+- [[k-bench]] — benchmark entity for LLM mental health safety evaluation
 - [[2026-05-19-mercedes-healthcare-front-office-wedge]] — the wedge thesis
 - [[2026-05-19-bmw-healthcare-front-office-leads]] — the named-account list
 - [[2026-05-19-aston-healthcare-front-office-linkedin]] — the LinkedIn content
