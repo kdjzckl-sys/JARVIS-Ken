@@ -45,6 +45,7 @@ The trace-level diagnostic corresponds to the agent-usage log + dispatch routing
 ## Pairs with
 
 - [[llm-agent-skill-revision]] (per-skill iterative revision via execution traces) — the micro-level complement. SkillRevise improves individual skill quality; library drift governance manages the fleet population. Together they define the complete skill lifecycle: per-skill revision → fleet retirement + cap + meta-skill prior.
+- [[frozen-llm-skill-routing]] (arXiv:2609.15982, Gavel) — runtime routing complement. Library drift governance manages *which* skills stay in the active fleet; frozen-LLM routing determines *which* skill from that fleet gets selected at inference time using the agent's own mid-layer activations. The two layers compose: a well-governed library benefits most from accurate runtime routing.
 
 ## Related
 
