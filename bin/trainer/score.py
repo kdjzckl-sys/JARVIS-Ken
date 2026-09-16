@@ -42,6 +42,13 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from _lib import RUBRIC, read_json  # noqa: E402
 
+# The rubric carries the WEIGHTS; this file carries the INSTRUMENT. Both can move
+# a score, so both are versioned, and a stored rep records each. v1 never scored a
+# stored rep -- it read the send-me-an-email fold as a perfect engage, because
+# "Okay, what's the best email?" is interrogative, and the reps store was still
+# empty when that was found. v2 is the first instrument any rep is scored on.
+SCORER_VERSION = 2
+
 # =============================================================================
 # LEXICONS
 # =============================================================================
@@ -56,8 +63,13 @@ _SPECIFIC_TIME = re.compile(
     r"|\b(?:15|20|30|45|10|60)\s*(?:-|\s)?(?:min(?:ute)?s?)\b",
     re.I)
 _CALENDAR_VERB = re.compile(
-    r"\b(?:put (?:it |something )?(?:on|in) the calendar|book|schedule|pencil|lock in|"
-    r"grab (?:\d+ )?minutes|send (?:you |the |an )?invite|get (?:you |us )?on the calendar)\b", re.I)
+    # The subject between "put" and "calendar" is whatever the rep is booking --
+    # "put it on the calendar", "put fifteen minutes on his calendar". Pinning the
+    # literal "it |something " missed the version that names a duration, which is
+    # the stronger ask of the two.
+    r"\b(?:put (?:\w+ ){0,4}(?:on|in) (?:the|his|her|their|your) calendar|book|schedul|pencil|"
+    r"lock in|put me down|set (?:something|a time|it) up|"
+    r"grab (?:\d+ )?minutes|send (?:you |the |an )?invite|get (?:you |us )?on the calendar)", re.I)
 # A question mark is not a question: "So you're the owner, right?" is a statement.
 # Interrogative openers are what distinguish diagnosis from confirmation-seeking.
 _REAL_QUESTION = re.compile(
@@ -69,22 +81,64 @@ _FILLER = re.compile(
     r"if that(?:'s| is) (?:ok|okay|alright)|does that make sense|if you don't mind)\b", re.I)
 # The tells of folding: accepting the deflection and closing the call yourself.
 _FOLD = re.compile(
-    r"\b(?:no problem|no worries|sure(?:,| )? (?:i(?:'ll)? )?(?:can )?send|i'?ll send (?:you )?(?:an? )?"
-    r"(?:email|info|something)|sorry to (?:bother|trouble)|i'?ll (?:try|call) back|"
-    r"thanks for your time|have a (?:good|great) (?:day|one)|i'?ll get out of your hair)\b", re.I)
-# Engaging an objection: a question back, a reframe, or a bounded ask.
+    r"\b(?:no problem|not a problem|no worries|sure(?:,| )? (?:i(?:'ll)? )?(?:can )?send|"
+    r"i'?ll send (?:you )?(?:an? )?(?:email|info|something)|sorry to (?:bother|trouble)|"
+    r"i'?ll (?:try|call) back|thanks (?:so much )?for your time|appreciate your time|"
+    r"have a (?:good|great) (?:day|one)|i'?ll get out of your hair)\b", re.I)
+# ACCEPTING THE EMAIL HANDOFF. Separate from _FOLD because it is not decisive on
+# its own: "I'll send it. Before I do -- is he free Thursday before ten?" commits
+# to the email AND keeps the call alive, which is the move. "Okay, what's the best
+# email?" commits to the email and ends the call, which is the fold the whole tape
+# is made of (send-me-an-email, accepted every recorded time). The two are
+# separated below by whether the SAME turn carries a live ask -- see _LIVE_ASK.
+_EMAIL_CAPTURE = re.compile(
+    r"\b(?:what(?:'s| is)? (?:the |your )?best email|what email|which email|"
+    r"where (?:should|do|can) i send|"
+    r"i'?ll (?:send|email|shoot|fire|get) (?:it|that|you|them)?\s*(?:over|across|along)?|"
+    r"i'?ll follow up (?:by|via|with an?) (?:email|note)|"
+    r"send (?:it|that) (?:over|along|across))\b", re.I)
+# Engaging an objection: a question back, a reframe, or a bounded ask. Most real
+# engages are interrogative and are caught by _REAL_QUESTION; this covers the ones
+# that are not -- the bounded challenge and the reframe.
 _ENGAGE = re.compile(
     r"\b(?:before i do|happy to(?:,| ) (?:but|though)|can i ask|quick question|"
-    r"so i send the right|what(?:'s| is) the best|who (?:should|would) (?:i|that) )\b", re.I)
+    # "what's the best ..." is an engage when it asks for a WAY BACK TO THE HUMAN
+    # and the capitulation itself when it asks for the email address. The v1
+    # clause was unqualified, so "Okay, what's the best email?" -- the single most
+    # common fold on the tape -- scored as a textbook engage.
+    r"so i send the right|what(?:'s| is) the best (?:way|time|number|line|extension|approach)|"
+    r"who (?:should|would) (?:i|that) |"
+    r"is that a no (?:forever|for now|this)|"
+    r"(?:email|it) (?:gets|buys) me a read|"
+    r"(?:only )?(?:need|take) (?:four|three|two|five|\d+) minutes)\b", re.I)
 _REASON_FOR_CALL = re.compile(
     r"\b(?:reason (?:i'?m calling|for (?:my|the) call)|calling (?:you )?(?:about|because|regarding)|"
     r"i'?ll be (?:quick|brief)|thirty seconds|30 seconds|can i (?:have|borrow|steal))\b", re.I)
+# A pitch is a pitch in whatever grammar it arrives in. Anchoring on "we help"
+# alone scored "we're an AI operations consultancy that helps brokerages" as
+# pitch-free -- the most common construction there is, and a monologue besides.
 _PITCH = re.compile(
-    r"\b(?:we (?:help|work with|specialize|provide|offer|build)|our (?:platform|software|"
-    r"solution|system|service|company)|i (?:help|work with) (?:companies|firms|brokerages))\b", re.I)
+    r"\b(?:we (?:help|work with|specialize|provide|offer|build|do|run)|"
+    r"we(?:'re| are) (?:an?|the) \w+|"
+    r"our (?:platform|software|solution|system|service|company)|"
+    r"my company (?:does|builds|helps|is)|"
+    r"i (?:help|work with) (?:companies|firms|brokerages))\b", re.I)
+# Asking to reach the decision-maker, in the forms people actually use. The
+# earlier version required a pronoun subject ("is he in"), so "is Mike around",
+# "is the broker of record available" and "who's in charge of that" -- three of
+# the most common asks on a real screen -- all scored as never having asked, on
+# the single heaviest dimension in the rubric.
 _GK_ASK = re.compile(
-    r"\b(?:is (?:he|she|they) (?:in|around|available)|could you (?:put me through|connect me|transfer)|"
-    r"(?:can|could|might) i (?:\w+ ){0,2}(?:speak|talk)\b|who(?:ever)? (?:handles|owns|runs|would know))", re.I)
+    r"\b(?:is (?:\w+ ){0,4}(?:in|around|available|there|at (?:his|her|their) desk)\b|"
+    r"(?:could|can|would) you (?:put me through|connect me|transfer|get me)|"
+    r"put me through|transfer me|"
+    r"(?:can|could|might) i (?:\w+ ){0,2}(?:speak|talk)\b|"
+    r"(?:can|could) i (?:grab|get|borrow|steal) (?:the|him|her|your|\w+)|"
+    r"who(?:ever)? (?:handles|owns|runs|would know)|"
+    r"who(?:'s| is) in charge|who would i (?:talk|speak) to|"
+    r"who (?:do|should) i (?:talk|speak) to)", re.I)
+# A live ask -- anything that keeps the conversation on the phone rather than
+# handing it to an inbox. Built below from the pieces above, after they exist.
 
 # Objections the PROSPECT can raise, keyed to the mined library so a rep scored
 # here joins cleanly to a real call mined by mine.py. Same vocabulary or no join.
@@ -108,6 +162,28 @@ def _words(s): return WORD.findall(s or "")
 def _clamp(x, lo=0.0, hi=1.0): return max(lo, min(hi, x))
 
 
+def _has_live_ask(text: str) -> bool:
+    """Does this turn keep the call alive, rather than hand it to an inbox?
+
+    A named day/time, a calendar ask, a request for the decision-maker, or a
+    bounded challenge all do. This is the discriminator that separates a bridge
+    ("I'll send it. Before I do -- is he free Thursday before ten?") from a
+    capitulation ("Okay, what's the best email?"). Both commit to the email.
+    Only one of them is still a phone call afterwards.
+    """
+    t = text or ""
+    return bool(_SPECIFIC_TIME.search(t) or _CALENDAR_VERB.search(t)
+                or _GK_ASK.search(t) or _ENGAGE.search(t))
+
+
+def _is_fold(reply: str) -> bool:
+    """Folding = closing the call yourself, or accepting the inbox with nothing live left."""
+    r = reply or ""
+    if _FOLD.search(r):
+        return True
+    return bool(_EMAIL_CAPTURE.search(r)) and not _has_live_ask(r)
+
+
 # =============================================================================
 # DIMENSION SCORERS -- each returns (score 0..1, evidence dict)
 # =============================================================================
@@ -126,7 +202,7 @@ def score_gatekeeper(rep_turns, prospect_turns, persona):
     deflected = bool(re.search(r"\bsend (?:me|us|an|it)\b|\bemail\b|\btake a message\b|"
                                r"\bpass (?:it |the message )?along\b", joined))
     asked = any(_GK_ASK.search(t) for t in rep_turns)
-    folded = any(_FOLD.search(t) for t in rep_turns)
+    folded = any(_is_fold(t) for t in rep_turns)
     if passed:
         s = 1.0
     elif deflected and folded:
@@ -168,7 +244,7 @@ def score_objection_handling(turns):
         reply = next((turns[j]["text"] for j in range(i + 1, len(turns))
                       if turns[j]["speaker"] == "rep"), "")
         engaged = bool(_ENGAGE.search(reply) or _REAL_QUESTION.search(reply))
-        folded = bool(_FOLD.search(reply))
+        folded = _is_fold(reply)
         # Folding is decisive: a polite exit that contains a question is still an exit.
         events.append({"objection": hits[0], "engaged": engaged and not folded,
                        "folded": folded, "no_reply": not reply})
@@ -268,6 +344,7 @@ def score_rep(rep: dict) -> dict:
                                      for e in d.get("events", [])}),
         "turn_count": len(turns),
         "rubric_version": rubric.get("version"),
+        "scorer_version": SCORER_VERSION,
         "method": "deterministic",
     }
 
