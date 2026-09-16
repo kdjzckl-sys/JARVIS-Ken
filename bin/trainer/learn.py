@@ -186,17 +186,51 @@ def drill_queue(reps, objections):
 # =============================================================================
 # 3. THE JOIN -- the only question that actually matters
 # =============================================================================
+def _good_outcome(c) -> bool:
+    """A real call that ADVANCED rather than ended.
+
+    Deliberately not "meeting booked" alone: at 0 meetings on 53 connects that
+    arm is empty and every lift divides by zero. Advancing is the nearest honest
+    proxy available today, and it is labeled as a proxy everywhere it surfaces.
+    """
+    return c.get("disposition") in {"meeting", "conversation"} or (
+        c.get("disposition") == "gatekeeper"
+        and c.get("gk_outcome") in {"passed", "callback-promised"})
+
+
+def _rep_segment(r) -> str:
+    return (r.get("persona") or {}).get("segment", "")
+
+
+def _rep_objections(r) -> set:
+    """Which objections this rep actually exercised (raised, not just listed)."""
+    ev = r.get("score", {}).get("dimensions", {}).get("objection_handling", {}).get("evidence", {})
+    return {e["objection"] for e in ev.get("events", []) if e.get("objection")}
+
+
 def join_reps_to_calls(reps, calls):
     """Does practice move the tape?
 
-    For each dimension, split real connected calls into those made in the
-    JOIN_WINDOW_DAYS after a HIGH-scoring rep on that dimension and those made
-    after a LOW one, then compare good-outcome rates.
+    THE JOIN KEY IS THE WHOLE ARGUMENT.
 
-    Refuses to compute below the gates. A lift measured on four calls is noise
-    wearing a decimal point, and acting on it would bake one lucky week into the
-    trainer permanently -- the same reason bin/intent/reweight.py reports
-    INSUFFICIENT rather than a plausible number.
+    The naive version splits every connected call by whether ANY rep in the
+    preceding window scored high. That answers "were his good weeks also his good
+    calling weeks", which is confounded by everything -- mood, list quality, how
+    rested he was. It is a correlation with his calendar, not with his practice.
+
+    So the join runs MATCHED first: a rep only counts toward a real call when it
+    drilled the same segment, or exercised an objection that call actually hit.
+    Practising a title-agency gatekeeper on Tuesday should predict Thursday's
+    title-agency gatekeeper calls and nothing else. That is a claim worth making.
+
+    When the matched arms are too thin it falls back to the temporal split and
+    SAYS SO in `join_key`, because a lift computed the loose way is a weaker
+    claim and must never be read as the strong one.
+
+    Both are gated. A lift measured on four calls is noise wearing a decimal
+    point, and acting on it would bake one lucky week into the trainer
+    permanently -- the same reason bin/intent/reweight.py reports INSUFFICIENT
+    rather than a plausible number.
     """
     connected = [c for c in calls if c.get("disposition") in CONNECTED]
     gate = {
@@ -213,44 +247,64 @@ def join_reps_to_calls(reps, calls):
             "dimensions": {},
         }
 
-    # A "good" real outcome: the call advanced rather than ending. Deliberately
-    # NOT "meeting booked" alone -- at 0 meetings on 53 connects that arm would
-    # be empty and every lift would divide by zero.
-    def good(c):
-        return c.get("disposition") in {"meeting", "conversation"} or (
-            c.get("disposition") == "gatekeeper" and c.get("gk_outcome") == "callback-promised")
-
-    out = {}
-    for did in DIMENSION_PRIORS:
+    def arms_for(did, matched: bool):
+        """Split connected calls by the scores of the reps that PRECEDED them."""
         scored = [(r, r["score"]["dimensions"].get(did, {}).get("score")) for r in reps]
         scored = [(r, s) for r, s in scored if s is not None]
         if len(scored) < MIN_REPS_JOIN:
-            out[did] = {"status": "INSUFFICIENT", "reps_on_dimension": len(scored)}
-            continue
+            return None, None, len(scored)
         med = sorted(s for _, s in scored)[len(scored) // 2]
-        arms = {"high": [], "low": []}
+        hi, lo = [], []
         for c in connected:
             cd = days_since(c.get("date", ""))
-            prior_reps = [(r, s) for r, s in scored
-                          if 0 <= days_since(str(r.get("ts", ""))[:10]) - cd <= JOIN_WINDOW_DAYS]
-            if not prior_reps:
+            window = []
+            for r, s in scored:
+                rd = days_since(str(r.get("ts", ""))[:10])
+                # The rep must come BEFORE the call and inside the window.
+                if not (0 <= rd - cd <= JOIN_WINDOW_DAYS):
+                    continue
+                if matched:
+                    same_seg = _rep_segment(r) and _rep_segment(r) == c.get("segment")
+                    shared_obj = _rep_objections(r) & set(c.get("objections") or [])
+                    if not (same_seg or shared_obj):
+                        continue
+                window.append(s)
+            if not window:
                 continue
-            arm = "high" if (sum(s for _, s in prior_reps) / len(prior_reps)) >= med else "low"
-            arms[arm].append(1.0 if good(c) else 0.0)
+            (hi if (sum(window) / len(window)) >= med else lo).append(
+                1.0 if _good_outcome(c) else 0.0)
+        return hi, lo, len(scored)
 
-        nh, nl = len(arms["high"]), len(arms["low"])
-        if nh < 8 or nl < 8:
-            out[did] = {"status": "INSUFFICIENT", "n_high": nh, "n_low": nl,
-                        "why": "each arm needs >= 8 connected calls"}
-            continue
-        rh, rl = sum(arms["high"]) / nh, sum(arms["low"]) / nl
-        lift = (rh / rl) if rl > 0 else None
-        out[did] = {"status": "MEASURED", "n_high": nh, "n_low": nl,
+    out = {}
+    for did in DIMENSION_PRIORS:
+        result = None
+        for matched in (True, False):
+            hi, lo, n_scored = arms_for(did, matched)
+            if hi is None:
+                result = {"status": "INSUFFICIENT", "reps_on_dimension": n_scored,
+                          "why": f"needs {MIN_REPS_JOIN} reps scoring this dimension"}
+                break
+            if len(hi) >= 8 and len(lo) >= 8:
+                rh, rl = sum(hi) / len(hi), sum(lo) / len(lo)
+                result = {
+                    "status": "MEASURED",
+                    "join_key": "segment-or-objection-matched" if matched else "temporal-only",
+                    "claim_strength": "strong" if matched else "weak",
+                    "n_high": len(hi), "n_low": len(lo),
                     "rate_high": round(rh, 3), "rate_low": round(rl, 3),
-                    "lift": None if lift is None else round(lift, 3),
-                    "median_split": round(med, 3)}
+                    "lift": round(rh / rl, 3) if rl > 0 else None,
+                }
+                break
+            result = {"status": "INSUFFICIENT",
+                      "n_high": len(hi), "n_low": len(lo),
+                      "join_key": "segment-or-objection-matched" if matched else "temporal-only",
+                      "why": "each arm needs >= 8 connected calls"}
+        out[did] = result
+
     return {"status": "MEASURED", "gate": gate, "dimensions": out,
-            "outcome_definition": "advanced = meeting | conversation | gatekeeper+callback-promised"}
+            "outcome_definition": ("PROXY: advanced = meeting | conversation | "
+                                   "gatekeeper passed-or-callback-promised. Not a booked "
+                                   "meeting -- there are none yet to measure against.")}
 
 
 def propose_weights(rubric, join):
@@ -266,6 +320,15 @@ def propose_weights(rubric, join):
         if m.get("status") != "MEASURED" or not m.get("lift"):
             props[did] = {"weight": d["weight"], "changed": False, "why": "no measured lift"}
             continue
+        # ONLY A MATCHED JOIN MAY MOVE A WEIGHT. A temporal-only lift says his
+        # good practice weeks were also his good calling weeks, which is a
+        # correlation with his calendar. Re-weighting the rubric on it would
+        # encode "he was well rested in October" as a permanent fact about what
+        # makes a good call.
+        if m.get("claim_strength") != "strong":
+            props[did] = {"weight": d["weight"], "changed": False,
+                          "why": f"lift {m['lift']} is {m.get('join_key')} -- too weak to re-weight on"}
+            continue
         mult = max(LIFT_FLOOR, min(LIFT_CEIL, m["lift"]))
         props[did] = {"weight": round(d["weight"] * mult, 4), "changed": True,
                       "from": d["weight"], "lift": m["lift"], "multiplier": round(mult, 3)}
@@ -276,10 +339,25 @@ def propose_weights(rubric, join):
 
 
 # =============================================================================
-def build(write=False, propose=False):
+def build(write=False, propose=False, refresh=True):
     rubric = read_json(RUBRIC)
     if not rubric:
         raise SystemExit("rubric.json missing -- run from the repo root")
+
+    # RE-MINE FIRST, EVERY TIME. A call dispositioned in /dial five minutes ago
+    # is already in the activity log; without this it would not reach the trainer
+    # until somebody remembered to run the miner, and "somebody remembers" is how
+    # the console-logged share sat at 1 row for three months. The mine is Class C
+    # over ~1,200 rows -- cheap enough that there is no reason to defer it.
+    refreshed = None
+    if refresh:
+        try:
+            from mine import refresh_ground_truth
+            total, added = refresh_ground_truth()
+            refreshed = {"total": total, "added": added}
+        except Exception as e:  # a broken refresh must not take the read down
+            refreshed = {"error": str(e)[:200]}
+
     objections = (read_json(OBJECTIONS) or {}).get("objections", [])
     if not objections:
         raise SystemExit("objection library empty -- run: python bin/trainer/mine.py --write")

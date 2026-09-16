@@ -53,7 +53,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from _lib import (DISPOSITIONS, GT_CALLS, LAMBO_LOG, OBJECTIONS,  # noqa: E402
-                  TODAY, scrub, write_json_atomic, write_jsonl_atomic)
+                  TODAY, load_deals, read_jsonl, scrub, write_json_atomic,
+                  write_jsonl_atomic)
 
 # =============================================================================
 # DISPOSITION PATTERNS
@@ -229,8 +230,71 @@ def find_objections(note_tail: str) -> list:
     return [name for name, pat, _ in OBJECTION_PATTERNS if pat.search(note_tail)]
 
 
+# =============================================================================
+# THE /dial SEAM
+# =============================================================================
+# jarvis-ui lib/deals.ts logCall() writes exactly this shape on every console
+# disposition:
+#
+#   [<disposition>] t=HH:MM [gk=<outcome>] <Label> — <Kenneth's note> · via /dial
+#
+# The bracketed key and the `t=` stamp are structured; everything after the
+# em-dash is what he typed. Parsing this here rather than re-deriving it is the
+# whole point of the seam -- a call dialed through the console should arrive in
+# the trainer already knowing its disposition, its hour, and (on a gatekeeper
+# call) what the gatekeeper actually did.
+_LOGGED = re.compile(
+    r"^\s*\[(?P<disp>[a-z-]+)\]"
+    r"(?:\s+t=(?P<hour>\d{2}):(?P<min>\d{2}))?"
+    r"(?:\s+gk=(?P<gk>[a-z-]+))?"
+    r"\s*(?P<body>.*)$",
+    re.I | re.S)
+_VIA_DIAL = re.compile(r"\s*·?\s*via /dial\s*$", re.I)
+
+
+def parse_logged(note: str):
+    """Unpack a /dial row. Returns (disposition, hour, gk_key, operator_note)."""
+    m = _LOGGED.match(note)
+    if not m:
+        return None, None, None, ""
+    disp = (m.group("disp") or "").lower()
+    if disp not in DISPOSITIONS:
+        return None, None, None, ""
+    hour = int(m.group("hour")) if m.group("hour") else None
+    gk = (m.group("gk") or "").lower() or None
+    body = _VIA_DIAL.sub("", m.group("body") or "").strip()
+    # Drop the disposition's own display label ("Gatekeeper — ") so only what
+    # Kenneth typed is classified. Without this the label itself trips the
+    # objection patterns and every gatekeeper call reports a gatekeeper
+    # objection it never heard.
+    if "—" in body:
+        body = body.split("—", 1)[1].strip()
+    elif " - " in body:
+        body = body.split(" - ", 1)[1].strip()
+    return disp, hour, gk, body
+
+
+def segment_index(deals):
+    """company title -> segment, from the FULL research blob.
+
+    A /dial row's note is ~80 characters of disposition shorthand; classifying a
+    segment from it lands everything in "other" and makes every segment-matched
+    join collapse to noise. The deal row holds the research that actually names
+    the industry, so resolve the segment there and key it by title.
+    """
+    idx = {}
+    for d in deals:
+        title = (d.get("title") or "").strip()
+        if not title:
+            continue
+        blob = f"{title} {d.get('subtitle','')} {str(d.get('notes',''))[:600]}"
+        idx[title.lower()] = classify_segment(title, blob)
+    return idx
+
+
 def mine():
     rows = []
+    seg_idx = segment_index(load_deals())
     raw = io.open(LAMBO_LOG, "r", encoding="utf-8", errors="replace").read()
     for r in csv.DictReader(io.StringIO(raw)):
         note = (r.get("notes") or "").strip()
@@ -243,16 +307,19 @@ def mine():
         # A console-dispositioned call is already structured; trust it as-is and
         # label it `logged` so it is never blended with a regex's reading.
         if event == "call":
-            m = re.match(r"\s*\[([a-z-]+)\]", note)
-            disp = m.group(1) if m and m.group(1) in DISPOSITIONS else None
+            disp, hour, gk, body = parse_logged(note)
             if disp:
                 rows.append({
                     "date": r.get("date", ""), "company": company, "disposition": disp,
-                    "gk_outcome": gk_outcome(tail) if disp == "gatekeeper" else "n/a",
-                    "objections": find_objections(tail),
-                    "segment": classify_segment(company, note),
+                    # gk= is Kenneth's own keystroke and outranks any reading of
+                    # the prose. Fall back to the regex only when he skipped it.
+                    "gk_outcome": (gk or gk_outcome(body)) if disp == "gatekeeper" else "n/a",
+                    "objections": find_objections(body),
+                    "segment": seg_idx.get(company.lower()) or classify_segment(company, note),
+                    "hour": hour,
+                    "cohort": (r.get("source") or "").strip(),
                     "method": "logged", "confidence": "high",
-                    "evidence": scrub(tail),
+                    "evidence": scrub(body),
                 })
                 continue
 
@@ -263,7 +330,9 @@ def mine():
             "date": r.get("date", ""), "company": company, "disposition": disp,
             "gk_outcome": gk_outcome(tail) if disp == "gatekeeper" else "n/a",
             "objections": find_objections(tail),
-            "segment": classify_segment(company, note),
+            "segment": seg_idx.get(company.lower()) or classify_segment(company, note),
+            "hour": None,
+            "cohort": (r.get("source") or "").strip(),
             "method": "mined-prose", "confidence": conf,
             "evidence": scrub(tail),
         })
@@ -271,14 +340,57 @@ def mine():
     # One note per company-date is one call. The same note text is re-emitted on
     # every stage-change row, so without this the same call is counted up to four
     # times and every rate is inflated by its own bookkeeping.
-    seen, deduped = set(), []
+    #
+    # A LOGGED ROW ALWAYS BEATS A MINED ONE for the same call. Once Kenneth
+    # dispositions in /dial, that call also shows up as prose on the deal's
+    # stage-change rows -- the same event recorded twice, once exactly and once
+    # by regex. Taking whichever appeared first in the CSV would let the guess
+    # shadow the fact, and the console-logged share (the number seam_check.py
+    # watches to know whether the capture gap is closing) would stop climbing
+    # even as he started using the console.
+    best = {}
     for row in rows:
         key = (row["date"], row["company"], row["disposition"])
-        if key in seen:
-            continue
-        seen.add(key)
-        deduped.append(row)
-    return deduped
+        incumbent = best.get(key)
+        if incumbent is None or (incumbent["method"] != "logged" and row["method"] == "logged"):
+            best[key] = row
+    return list(best.values())
+
+
+def refresh_ground_truth():
+    """Re-mine and merge into calls.jsonl. Safe to call on every read.
+
+    THIS IS A MERGE, NOT A REWRITE, AND THAT IS THE WHOLE POINT.
+
+    `log_rep.py --real` appends teardown rows (`method: logged-teardown`) that
+    exist ONLY in calls.jsonl -- they were typed by Kenneth after a real call and
+    have no source in the activity log. A refresh that rebuilt the file from
+    mine() alone would delete every one of them, the write would succeed, and
+    nothing downstream would report a thing. That is the same shape as a
+    write-back from a stale snapshot: the destroyer gets no error and the victim
+    gets no signal.
+
+    So: mined rows are recomputed from source every time (they are derived, and
+    a better regex should improve history), teardown rows are carried forward
+    untouched, and the two are keyed so neither can shadow the other.
+
+    Returns (total, added) so a caller can report the delta honestly.
+    """
+    existing = read_jsonl(GT_CALLS)
+    carried = [r for r in existing if r.get("method") == "logged-teardown"]
+    fresh = mine()
+
+    seen = {(r["date"], r["company"], r["disposition"]) for r in fresh}
+    for r in carried:
+        key = (r.get("date", ""), r.get("company", ""), r.get("disposition", ""))
+        if key not in seen:
+            fresh.append(r)
+            seen.add(key)
+
+    added = len(fresh) - len(existing)
+    write_jsonl_atomic(GT_CALLS, fresh)
+    write_json_atomic(OBJECTIONS, build_objection_library(fresh))
+    return len(fresh), added
 
 
 def build_objection_library(rows):
@@ -373,9 +485,11 @@ def main():
             print(f"  {r['date']} [{r['disposition']:<14}] {r['gk_outcome']:<18} {r['evidence'][:100]}")
 
     if args.write:
-        write_jsonl_atomic(GT_CALLS, rows)
-        write_json_atomic(OBJECTIONS, build_objection_library(rows))
-        print(f"\n  wrote {GT_CALLS.relative_to(GT_CALLS.parents[3])}  ({len(rows)} rows)")
+        # Through the merge, not a bare rewrite -- teardown rows have no source
+        # in the activity log and a rewrite would silently delete them.
+        total, added = refresh_ground_truth()
+        print(f"\n  wrote {GT_CALLS.relative_to(GT_CALLS.parents[3])}  "
+              f"({total} rows, {added:+d} since last run)")
         print(f"  wrote {OBJECTIONS.relative_to(OBJECTIONS.parents[3])}")
     else:
         print("\n  (dry run -- rerun with --write to persist)")
