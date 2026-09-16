@@ -196,3 +196,6 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-09-15 14:21] inbox-processor ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\inbox-processor\2026-09-15T14-10-32.log) (turns=5, cost=$1.0975)
 [2026-09-15 14:36] dyno ran — JARVIS/wiki/raw/agents/dyno/routing-2026-09-15-1433.md (turns=33, cost=$3.9869)
 [2026-09-15 15:54] lambo ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\lambo\2026-09-15T15-33-48.log) (turns=12, cost=$1.0016)
+[2026-09-15 16:24] kenny FAILED — no deliverable at JARVIS/wiki/raw/agents/kenny (cost $1.36, turns=4, see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\kenny\2026-09-15T16-16-53.log)
+- [2026-09-15 19:57] feed-puller dropped 5 new clipping(s) into the triage queue
+- [2026-09-15 20:01] [CLIP-DEFER] **Hallucination in Multimodal Foundation Models: A Survey on Causes, Corrections, and Evaluations** -- brief at queue/clippings/2026-09-15-hallucination-in-multimodal-foundation-models-a-survey-on-ca.md

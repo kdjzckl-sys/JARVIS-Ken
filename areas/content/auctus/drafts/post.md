@@ -1,13 +1,13 @@
-Nineteen employees left the company this year. Nineteen software seats didn't get cancelled with them.
+Four equipment leases hit their evergreen auto-renewal clause this year. Four times, nobody sent the return-or-buyout notice before the window closed.
 
-The vendor's own admin console had the live seat count sitting there the entire time, nobody needed a new system to see it, and the console never got any harder to read. $31,400 in paid, unused SaaS seats sat on the books because nobody was checking that console against the employee roster.
+The lease contract listed the exact notice deadline in writing, a fixed 90-day window before term end, and that paperwork never got any harder to find. $46,200 in equipment rolled onto the auto-renewal rate instead of the negotiated buyout price, because that window came and went unwatched four times running.
 
-They thought they had a churn problem. They had a seat-deprovisioning problem.
+They thought they had a lease-management problem. They had a notice-timing problem.
 
-A seat goes dead the moment HR closes the offboarding ticket, whenever that is, day 1 or day 40, mid-renewal-cycle or not. But the check that actually happens runs at the vendor's annual true-up, when someone finally matches paid seats against the roster, up to eleven months after most of those seats went dead. Nineteen seats sat unused before that true-up ever ran, and nineteen times nobody had a reason to cross-check the console against the roster that same week. That's not a seat anyone missed once. It's a check nobody was running at all.
+The window opens the moment a lease crosses 90 days from its end date, whatever month that lands in. But the check that actually happens runs at the annual capex budget review, months after most of those windows already closed. Four leases crossed into notice territory before that review ever ran, and four times nobody had a reason to check contract end-dates against the calendar that same week. That's not a deadline anyone missed once. It's a check nobody was running at all.
 
-We built a seat-deprovisioning agent that checks the vendor's admin console against the active employee roster the moment an offboarding ticket closes, and flags the seat for cancellation before the next billing cycle.
+We built a lease-notice agent that checks every active lease's notice-window date against the calendar the day it opens, and flags the buyout-or-return decision to procurement before the window closes.
 
-One year in: unused paid seats dropped from $31,400 to $2,600. That $2,600 is three seats correctly held open under a 60-day rehire clause in the severance agreement, not seats anyone forgot.
+One year in: equipment lost to silent auto-renewal dropped from $46,200 to $3,100. That $3,100 is one lease procurement deliberately let roll month-to-month, waiting on a new equipment model due next quarter, not a window anyone missed.
 
-Reply "SEAT" and I'll walk you through the three pieces: the offboarding-ticket trigger, the admin-console cross-check, and the cancellation window it fires inside, built so a dead seat gets cancelled the week someone leaves, not at the next annual true-up.
+Reply "NOTICE" and I'll walk you through the three pieces: the window-open trigger, the contract-date cross-check, and the procurement flag it fires inside, built so a lease decision gets made before the window closes, not after the renewal already hit.
