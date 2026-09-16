@@ -7,6 +7,76 @@ source — they never enter `pipeline.md` and are never drafted to.
 **Gate:** full name + current firm + current title/seat + Seton Hall tie (degree +
 approx. class year) + public source URL. All five, or it stays here.
 
+## 2026-09-16 — FOUR ROWS ADDED, FIVE SURNAME MERGES REFUSED IN ONE GREP, AND ONE EXCLUSION THAT IS A NEW SHAPE OF AN OLD TRAP
+
+**Net-new verified into `pipeline.md` this run: ZERO, and that is the reported result rather than a padded one.**
+Every name below failed the same field — **a printed class year** — and none of them was drafted to.
+
+### THE EXCLUSION: Scott Rothbort is not an alumnus, and he is the eighth instance of the affiliate trap
+
+**Scott Rothbort surfaces near the top of almost any *"Seton Hall" + markets* search**, and everything about the hit
+looks like a pipeline row: 20+ years in financial services, **president and manager of LakeView Asset Management**,
+formerly **Morgan Stanley and Merrill Lynch**, publicly known as "The Finance Professor" — and **photographed standing
+in Seton Hall's own Trading Room**, the room the fund meets in weekly.
+
+**His education is printed as Stern and Wharton. He is Seton Hall FACULTY, not a Seton Hall graduate.**
+
+The seven prior instances of this trap were **donors, parents and Regents** (most recently Alan Kirshenbaum, confirmed
+on 2026-09-10 to be a Seton Hall *parent*). **This is the first FACULTY instance and it is the easiest of the eight to
+fall for**, because a professor of finance genuinely is affiliated with Stillman, genuinely has a markets career, and
+genuinely appears in Seton Hall photography.
+
+**Routing, because he is the wrong lane rather than worthless:** a markets practitioner who teaches in the Center for
+Securities Trading is an **internal ally of the Elven Riley type** — someone who can answer the class-year wall and the
+Finance Advisory Board question from inside the building. **He is not a speaker ask, is never approached as an alumnus,
+and is never cold.** Source: https://en.wikipedia.org/wiki/Scott_Rothbort
+
+### THE REFUSALS: five in one grep — instances five through nine
+
+`https://www.shu.edu/documents/SHU-2020-Commencement-Program.pdf` lists every Seton Hall graduate of that cohort by
+full name. **The obvious move was to grep it for every blocked surname on this page. It was done. It produced five hits
+and every single one is a different person.** Recorded so no future run re-runs the grep and talks itself into a merge:
+
+| Blocked row on this page | Hit in the Class of 2020 program | Verdict |
+|---|---|---|
+| Megan Gordon / Pemati, UBS | **Jonathan Gordon Thow** | **REFUSED** — different person entirely, and `Gordon` there is a middle name |
+| Mark Morrison | **Tracy Marie Morrison** | **REFUSED** |
+| Dan Connell, CF Private Equity | **Anna Connelly Peterson**, **Alexis Anne O'Connell** | **REFUSED** — neither surname is even `Connell` |
+| Frederick Herrmann, CFA, CPA | **Ellen Dale Herrmann**, **Micaela Herrmann** | **REFUSED** |
+| Shannon Fitzgerald, Esq. | **Sean P. Fitzgerald** | **REFUSED** |
+
+**The rule this establishes, and it limits a tool this file is otherwise excited about:** a graduating-class list is a
+**surname haystack**, not a closer. It is valid **only** on a full-name match *plus* a plausible cohort. Steven Catudal
+cleared both and was promoted; **none of these five clears either.** A senior markets professional is, almost by
+definition, not in a 2020 graduating class — **cohort plausibility should be checked before the grep, not after.**
+
+### New rows
+
+| Name | What is known | **BLOCKED FIELD — named explicitly** | Source |
+|---|---|---|---|
+| **Megan Elizabeth Pemati** (also registered as **Megan Gordon**) — **the strongest Tier-1/2 seat added to either file this run, and it is one field from the pipeline** | **UBS — Director, Equity Derivatives Strategist, New York.** **The seat is regulator-confirmed, which is rare on this page:** FINRA BrokerCheck **CRD 6815666**, status **Active**, current employment **UBS SECURITIES LLC, New York, NY**, with **29 approved SRO registrations and 52 approved state registrations** — a breadth consistent with a strategist who publishes. **The name reconciliation is NOT a surname merge and should not be read as one:** FINRA's own `otherNames` field on that single CRD literally lists **both** `MEGAN GORDON` and `Megan Pemati`, so the regulator itself binds the two names to one person. **Seat fit: equity derivatives strategy at a sell-side bank is Tier 1/2 and NY-based.** Also note: **this file has flagged an unoffered women-in-markets panel for nine runs; she and Prachi Makkar would be its two strongest seats** — that is a note, not a plan, and the panel stays unoffered | **CLASS YEAR AND DEGREE — both missing, and the title is not firm-published either.** The Seton Hall tie and the job title both come from a **public LinkedIn result surface**, not from a UBS bio or a Seton Hall page: no degree subject, no year, no confirmation she is Stillman rather than another school. **BrokerCheck deliberately was NOT used to derive a year** — the 2026-08-19 Nicholson ruling stands, a first-registration date is not a graduation date. The Class-of-2020 program was checked and **refused** (above). **Do not draft.** Cheapest close: a UBS-published research byline or bio, a conference speaker bio, or a Seton Hall page naming her | https://www.linkedin.com/in/megangordon2/ · https://api.brokercheck.finra.org/search/individual/6815666 |
+| **Andrew Youngberg** | **Guggenheim Securities**, New York City metropolitan area. Attended **Seton Hall University**. Guggenheim Securities is the investment-banking and capital-markets arm, so the firm alone puts him in tier 4 at worst | **ALMOST EVERYTHING EXCEPT THE FIRM.** No title, no seat, no degree, no class year — and every fact traces to a **public LinkedIn result page**, which is the Rohe shape and the Rohe verdict. **Thin. Do not draft. Do not spend a second verification budget on this row** unless a firm-side bio appears | https://www.linkedin.com/in/andrew-youngberg/ |
+| **Donna Reino** | **Managing Director, Risk Management, JPMorgan Chase**, New York. Educated at **Seton Hall University**. **Seat fit is better than it looks: risk is Tier 5 on the target list — the under-asked band the brief says is more likely to say yes — and an MD-level risk seat at JPMorgan in New York is a genuine draw** | **CLASS YEAR AND DEGREE.** LinkedIn-result-surface only; no firm bio, no Seton Hall page, no regulator record sought. **Do not draft.** Cheapest close: a risk-industry conference speaker bio (GARP, RMA, PRMIA), which is where risk MDs are most often published with a school | https://www.linkedin.com/in/donna-reino-90ba6996/ |
+| **Mark Morrison** | Seton Hall University; **New York City metropolitan area; public result snippet references senior management, sales direction and currency positions trading.** FX sales/trading would be Tier 1 if it holds | **EVERYTHING BUT THE SCHOOL AND THE METRO AREA.** No current firm, no title, no degree, no year, and the seat description is a search-engine summary rather than a quoted bio — **which is weaker than the Rohe standard, not equal to it.** **Logged for completeness and explicitly marked not worth another run's budget** unless a firm surface appears | https://www.linkedin.com/in/mark-morrison-7123141/ |
+
+### One row NOT re-derived, and one row that gained a better source without being promoted
+
+- **Shannon Fitzgerald** was re-encountered on `stany.org/board` this run. **Her row was NOT re-derived** — it was greped
+  against this file first, per the standing rule, and found. **What the read did add:** the STANY biography states the
+  tie cleanly as *"a J.D. from Seton Hall University School of Law and a B.A. from Rutgers College"*, which **settles
+  that the Seton Hall tie is the J.D. alone** and that the undergraduate degree is Rutgers. **It still prints no year,
+  so she stays blocked and stays here.**
+- **Jeff Mendl** (2nd Vice President, STANY; Director at MCAP; ex-Head of Broker-Dealer Sales at OTC Markets Group) was
+  also re-encountered on the same roster and is **already banked**. Not re-derived.
+
+### Surface note for the next run
+
+**`stany.org/board` is now CLOSED** — the full Officers / Past President / Presidents Emeritus / CEO / Directors /
+Consultants roster was enumerated, **23 people, exactly one Seton Hall tie, already banked.** The 2026-09-14 hope that
+it was "a live vein, not exhausted" is settled: **it produced Fitzgerald and it produced nothing else.**
+
+---
+
 ## 2026-09-14 — FOUR ROWS ADDED, TWO MORE COMMON-SURNAME MERGES REFUSED, AND FOUR NAMES REJECTED AT THE GATE ON PURPOSE
 
 **Nothing was promoted out of this file this run, and nothing entered `pipeline.md` either — net-new verified was

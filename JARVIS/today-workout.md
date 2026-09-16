@@ -1,44 +1,45 @@
 ﻿# Today's Workout
 
-JARVIS -- Training for Tuesday, 2026-09-15  (cut phase)
+JARVIS -- Training for Wednesday, 2026-09-16  (cut phase)
 Planned CNS: LOW
 
 TODAY -- do this:
 
-- **Movement Block -- spine & shoulder (10 min):** Pallof press 3×10/side · ab-wheel rollout or long-lever plank 3×8-10 · T-spine extension over a roller 2×10 · band shoulder circles 2×10/direction.
-- **Upper hypertrophy -- nothing to failure, compounds capped at RPE 8 (2 RIR):**
-  - Incline DB press 4×8-10 @ RPE 7-8, rest 2 min.
-  - Wide-grip lat pulldown 4×8-10 @ RPE 7-8, rest 2 min *(or pull-ups on the functional trainer's bar if your location has one)*. Cue: drive elbows down-and-back, chase lat **width**.
-  - Machine or DB shoulder press 3×10-12 @ RPE 7, rest 90 s.
-  - Chest-supported / seated cable row 3×10-12 @ RPE 7-8, rest 90 s.
-  - Lateral raise 4×12-15 @ **RPE 8-9, 1 RIR floor** -- the taper's #1 lever. *(Isolation at 1 RIR carries essentially zero neural cost; that's why it's allowed on a LOW day.)*
-  - Cable face pull 3×15-20 @ RPE 7. Biceps 2×10-12, triceps 2×10-12.
-- **Court -- creation block (~35 min), technical pace, not live:**
+- **Movement Block -- EXTENDED, the lower-body joint session (20-25 min). This is the day the knees and ankles get built:**
+  - **ATG / deep split squat** 3×8/side, bodyweight or light DBs, knee travelling past the toe under control, 3 s down. *Knee tolerance through deep flexion -- the single highest-yield movement for knees that feel good.*
+  - **Spanish squat isometric** 3×40 s -- band looped behind the knees, anchored round a Smith upright.
+  - **Tibialis raises** 3×25 (heels on a plate, toes up against a wall or the cable stack). *Braking capacity -- the shin muscle nobody trains.*
+  - **Seated (knee-bent) calf raise** 3×15, full stretch, 3 s eccentric. *Soleus -- the ankle's real workhorse under landing load.*
+  - **Backward incline treadmill walk** 6-8 min @ 1.5-2.5 mph, 5-10% grade, hands light on the rails.
+  - **Copenhagen plank** 2×25 s/side · **hip abduction machine** 3×15 · **90/90 transitions** 2×6/side.
+- **Tempo runs -- recovery work, NOT sprinting.** 6×100 m at **65-70% effort**, walk-back rest (~45 s), **600 m total**. Cue: relaxed jaw, relaxed hands, tall posture. If a rep feels like effort, you're running it too fast.
+- **Extensive lower -- RPE 6 ceiling, every set:** leg press 2×15 @ RPE 6 (3 s lowering), seated leg curl 2×15 @ RPE 6, standing calf raise 2×15 @ RPE 6. Six working sets. It's supposed to feel unfinished.
+- **Core (anti-extension + anti-rotation -- no loaded side bends, they widen the waist):** hanging leg raise 3×12 · dead-bug 2×10/side · side plank 2×30 s/side.
+- **Court -- finishing & P&R block (~40 min), conversational intensity:**
   - **Weak-Hand 2-Ball Series 10 min, first** -- 2-ball pound 3×30 s · alternating 3×30 s · crossover 3×20 · in-and-out 3×20 · weak-hand-only low pound / figure-8 / front-V 2×30 s each. *Criterion: 30 s continuous, no eye-drop.*
-  - **Gather-Plant-Square** 3×10/side -- *criterion: 10/10 with both feet down before release, no drift on the plant foot.* (Feeds the stepback 3.)
-  - **Chair Stepback** 4×5/side -- *criterion: 20/20 square landings, ≥8/20 makes from 3. The landing is pass/fail; the make is secondary.*
-  - **Hesi Freeze** 3×8/side -- *criterion: 3 consecutive where the deceleration is a true stop (heel touches) before the pull.*
-  - **Tween-Cross-Tween Ladder** 4×6 -- *criterion: 3 consecutive at full speed, no carry, no eye-drop.*
-  - **Elbow 10** -- 10 each elbow, *criterion: 7/10 from one elbow before moving to the other.*
+  - **Rip-Through Chair** 4×6/side -- *criterion: 5/6 with the rip staying below the shoulders, ≥4/6 makes.*
+  - **Floater Ladder** 4×8 each hand -- *criterion: 6/8 each hand off the inside foot before adding the outside-foot version.* (Your most important finish at 5'9".)
+  - **Euro Traffic** 3×6 each way -- *criterion: 5/6 finishes, no travel, gather on the correct foot.*
+  - **P&R Four Reads** -- 4 reads × 5 (reject / split / snake / pocket). *Criterion: name the coverage out loud before you read it; 18/20 correct.*
+- **The rule:** if any of this hits RPE 7, you've run it wrong. Stop the set.
 
 ------------------------------------------------------------
 SCALED OPTIONS -- take one only if you're actually beat.
 
 [MODERATE]
-- **Movement Block -- spine & shoulder (10 min):** Pallof press 3×10/side · ab-wheel rollout or long-lever plank 3×8-10 · T-spine extension over a roller 2×10 · band shoulder circles 2×10/direction.
-- **Upper hypertrophy, trimmed -- nothing to failure:**
-  - Incline DB press 3×8-10 @ RPE 7, rest 2 min.
-  - Wide-grip lat pulldown 3×8-10 @ RPE 7, rest 2 min. Cue: elbows down-and-back, chase lat **width**.
-  - Lateral raise 3×12-15 @ **RPE 8** -- the taper's #1 lever, never cut.
-  - Cable face pull 3×15 @ RPE 7.
-  - *No shoulder press, no row, no direct arm work today.*
-- **Court (~20 min):** Weak-Hand 2-Ball Series 10 min (schemes as above, *criterion: 30 s continuous, no eye-drop*), then **Chair Stepback** 4×5/side (*20/20 square landings*) and **Hesi Freeze** 3×8/side (*3 consecutive true stops*).
+- **Movement Block -- the extended lower-body joint session, in full (20-25 min). It is the point of this day:** ATG / deep split squat 3×8/side (3 s down, knee past the toe under control) · Spanish squat isometric 3×40 s · tibialis raises 3×25 · seated calf raise 3×15 (full stretch, 3 s eccentric) · backward incline treadmill walk 6-8 min @ 1.5-2.5 mph, 5-10% grade · Copenhagen plank 2×25 s/side · hip abduction machine 3×15 · 90/90 transitions 2×6/side.
+- **Tempo runs -- recovery work, NOT sprinting:** 4×100 m @ 65-70% effort, walk-back rest (~45 s), **400 m total**. Cue: relaxed jaw, relaxed hands, tall posture.
+- **Extensive lower -- RPE 6 ceiling:** leg press 2×15 @ RPE 6 (3 s lowering) · seated leg curl 2×15 @ RPE 6. *No standing calf raise -- the seated ones are already in the Movement Block.*
+- **Core:** hanging leg raise 3×12 · dead-bug 2×10/side.
+- **Court (~25 min):** Weak-Hand 2-Ball Series 10 min (*criterion: 30 s continuous, no eye-drop*), then **Floater Ladder** 4×8 each hand (*6/8 each hand off the inside foot*) and **P&R Four Reads** 4×5 (*name the coverage out loud; 18/20 correct*).
 
 [LOW]
-- **Movement Block in full -- today it's the session:** Pallof press 3×10/side · ab-wheel rollout or long-lever plank 3×8-10 · T-spine extension over a roller 2×10 · band shoulder circles 2×10/direction.
-- **Easy pump only, all @ RPE 6:** lateral raise 3×15-20 light constant-tension · band face pull 3×20 · cable curl 2×12 · pressdown 2×12.
-- **Court:** Weak-Hand 2-Ball Series 15 min -- the one thing that never gets cut. 2-ball pound 3×30 s · alternating 3×30 s · crossover 3×20 · in-and-out 3×20 · weak-hand-only low pound / figure-8 / front-V 2×30 s each. *Criterion: 30 s continuous, no eye-drop.*
-- **50 form-shooting makes** inside 15 ft.
+- **Movement Block -- the extended lower-body joint session, in full, at an easy pace:** ATG / deep split squat 3×8/side (bodyweight, 3 s down) · Spanish squat isometric 3×40 s · tibialis raises 3×25 · seated calf raise 3×15 (full stretch, 3 s eccentric) · backward incline treadmill walk 6-8 min @ 1.5-2.5 mph, 5-10% grade · Copenhagen plank 2×25 s/side · hip abduction machine 3×15 · 90/90 transitions 2×6/side.
+- **No running, no leg press.**
+- **Core, unloaded only:** dead-bug 2×10/side · side plank 2×30 s/side.
+- **Court:** Weak-Hand 2-Ball Series 15 min -- 2-ball pound 3×30 s · alternating 3×30 s · crossover 3×20 · in-and-out 3×20 · weak-hand-only low pound / figure-8 / front-V 2×30 s each. *Criterion: 30 s continuous, no eye-drop.*
+- **P&R Four Reads walked through** at walking pace -- 4 reads × 5, *criterion: name the coverage out loud before you read it.*
+- **Keep this a genuine valve.** Do not escalate a good-feeling Wednesday into a second leg day.
 
 --
 Daily non-negotiable: weak-hand 2-ball series FIRST on every court day.

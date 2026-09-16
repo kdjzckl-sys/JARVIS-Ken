@@ -17,6 +17,143 @@ at risk: <what breaks this>
 
 ## Events
 
+## 2026-09-16 — THE BINDING CONSTRAINT, IN ONE LINE
+
+**Unchanged for six weeks and still not a sourcing problem: the CRM now holds 53 written drafts against
+`46 drafted / 31 sourced / 0 sent`, so every event on this page is short of speakers for exactly one reason — no
+invitation has ever left Kenneth's outbox.**
+
+### What changed on the roster this run
+
+**No event gained a confirmed speaker. No event was re-dated. No event was created.** The judge lane stayed closed —
+the stop rule was re-tested in both forms before anything event-shaped was written (`grep -c 'status:[ ]se[n]t'` → **0**,
+and the column-form `awk` tally → **46 drafted / 31 sourced / 0 sent**) — so **no judged-pitch-round invitation was
+written.** The two new drafts are **BN (Catudal)** and **BO (Cannone)**, and **neither is an event invitation.**
+
+### THE DELIBERATE OMISSION, RESTATED FOR A THIRD RUN: four open Wednesdays, and nothing was written into any of them
+
+Stillman has still not programmed **Wed Oct 7, Oct 14, Nov 4 or Nov 11, 2026**. Those four evenings have been open since
+2026-07-29. **This run wrote no invitation to any of them, and that was a decision rather than an oversight.**
+
+The **2026-08-31 escalation** suspended the panel lane on one condition — **a booked room** — and that condition has not
+been met. **Bethany Hall 118 is still not booked.** Writing a speaker invitation for Nov 4 today would rebuild the exact
+failure state the escalation was written to end: thirteen unsent invitations for one evening, each run adding a
+fourteenth. **The list does not get longer while it is suspended.**
+
+**One temptation was specifically available this run and specifically declined.** Draft BO goes to **Frank T. Cannone**,
+who is **Vice Chair of the Stillman CIE Board of Advisors** and a **2021 inductee into that Center's Hall of Fame** —
+i.e. one of the best-documented volunteer judges of Seton Hall student competitions in the entire CRM. **He is the single
+strongest argument this file has ever had for making an exception to the judge-lane closure. The exception was not made.**
+BO asks him for a 30-minute Zoom and nothing else.
+
+```
+### Hall Street Fund - 30-minute alumni Zoom (no room, no date dependency) - rolling
+format: 1:1 or 2-analyst Zoom
+duration: 30 minutes
+audience: TWO analysts, named in the note, not "our club"
+need: nothing institutional - this format has no room, no catering and no calendar collision
+confirmed: none
+invited: Mushock (BH, Wed 09-17) - Mancini (BI, 288/300, Wed 09-24) - Agudelo (BJ, 296/300, Wed 10-01)
+         - Makkar (BL, 291/300, Wed 10-08) - Muscara (BK, 288/300, Wed 10-15) - Lovelette (BM, 280/300, Wed 10-22)
+         - Catudal (BN, 297/300, Wed 10-29) - Cannone (BO, email to a PUBLISHED address, Wed 11-05)
+at risk: nothing structural. EIGHT consecutive Wednesdays are now staged, one send per week,
+         no two reply threads opening in the same week. The only blocker is the send verb.
+```
+
+### THE SEND QUEUE IS NOW EIGHT WEEKS DEEP — and for the first time it runs past the open Wednesdays it refuses to use
+
+| Send | Draft | Who | Ask | Channel | Follow-up | Then |
+|---|---|---|---|---|---|---|
+| Wed 2026-09-17 | **BH** | Ronald Mushock '90, FGCU / the Eagle Fund | 30-min Zoom, fund-to-fund | email | BH2 Wed 10-08 | quiet |
+| Wed 2026-09-24 | **BI** | Andrew Mancini '09, ATM Capital | 30-min conversation | LinkedIn 288 | BI2 on acceptance | quiet |
+| Wed 2026-10-01 | **BJ** | Juan Sebastian Agudelo '07, Core Spaces | 30-min Zoom | LinkedIn 296 | BJ2 Wed 10-22 | quiet Wed 11-12 |
+| Wed 2026-10-08 | **BL** | Prachi Makkar '17, TPG Capital | 30-min Zoom, two analysts | LinkedIn 291 | BL2 Wed 10-29 | quiet Wed 11-19 |
+| Wed 2026-10-15 | **BK** | Alessio Muscara, BlackRock Princeton | Pathfinder half-day, Zoom fallback | LinkedIn 288 | BK2 Wed 11-05 | quiet Wed 11-26 |
+| Wed 2026-10-22 | **BM** | Stephen A. Lovelette M.B.A. '85, JMB Financial | 30-min Zoom | LinkedIn 280 | BM2 Wed 11-12 | quiet Wed 12-03 |
+| **Wed 2026-10-29** | **BN** | **Steven Catudal '20, Oliver Wyman** | **30-min Zoom, two analysts** | **LinkedIn 297** | **BN2 Wed 11-19** | **quiet Wed 12-10** |
+| **Wed 2026-11-05** | **BO** | **Frank T. Cannone J.D. '91, FBT Gibbons** | **30-min Zoom, two analysts** | **Email, published address** | **BO2 Wed 11-26** | **quiet Wed 12-17** |
+
+**Note the collision rule, since the queue is now dense enough to need one.** BN shares Wed 10-29 with BL2, and BO shares
+Wed 11-05 with BK2. **Both collisions are a follow-up sitting next to a first touch, which opens no second reply thread**,
+so the one-new-thread-per-week discipline holds. **Two first touches must never share a Wednesday.**
+
+**Nothing above is an event on this page.** That remains the honest state: **the fund's calendar is empty and its Zoom
+queue is full, and Wed Nov 5 is now the eighth consecutive week that has been true.**
+
+### The calendar instruction came due twice this run, and both cells are now clear
+
+The 2026-09-14 rule was *read the next-touch column as a calendar, not as a note.* **Two rows carried `fall first touch`
+and neither had ever been drafted: Steven Catudal and Frank Cannone.** Both are now written. **After this run there are
+no overdue next-touch cells anywhere in `pipeline.md`** — the first time that has been true.
+
+### A CORRECTION THIS PAGE SHOULD RECORD, BECAUSE IT WAS ONE SEND FROM GOING OUT WRONG
+
+**Frank Cannone's firm has been renamed and the CRM had the old name.** The row said **Gibbons P.C.**; the firm has
+combined with Frost Brown Todd and now publishes as **FBT Gibbons LLP**. His title had also grown — **Partner, Northeast
+Chair of the Business Department, Executive Committee *and* Finance Committee, and a seat on the firm's Board of
+Directors.**
+
+**The general lesson for every row on this page:** these drafts have been sitting unsent for up to two months, and **a
+draft ages.** Firms merge, titles change, people move. **Any invitation older than ~6 weeks should have its firm name and
+title re-checked in the week it is actually sent** — the freshness note that already exists on Galan, Grier, Rocha and
+Kitaigorovski should be read as applying to the whole file, not to four rows.
+
+### NEW EVENT COPY CLEARED FOR USE — and it routes around the AUM conflict rather than resolving it
+
+Seton Hall's own Finance & Technology program page states, in prose:
+
+> *"Seton Hall University has been a member of the **CFA Institute's University Recognition Program since 2014**, among the
+> earliest universities so recognized."*
+
+**Cleared for any invitation.** It is uncontested, it is Seton Hall's own, and — the reason it matters — **it gives an
+invite an institutional credential without touching the $155,000-vs-$630,000 conflict**, which is **unresolved for a
+sixth consecutive run**. Source: https://www.shu.edu/academics/bs-finance-and-technology.html
+
+**NOT cleared, and the distinction is the point:** the same page carries a marketing tile reading
+`14 — NYC Final 4 Wins, CFA Institute Research Challenge`. **A bare numeral in a tile does not say whether 14 means wins,
+appearances or years.** This file has already been burned twice by numbers from Seton Hall tiles — **12-vs-14 terminals**
+and **$155k-vs-$630k** — and will not be burned a third time. **No draft may use it until it is confirmed from inside the
+building.**
+
+### A NEW INTERNAL TARGET, AND IT DOES NOT OPEN A SIXTH INTERNAL DOOR
+
+Seton Hall names a **Stillman Finance Advisory Board** that this file has never recorded:
+
+> *"designed and vetted for industry relevance by the **Stillman Finance Advisory Board**, which includes executives and
+> managing directors at **J.P. Morgan, HSBC Securities, Ayco (a Goldman Sachs company), Investors Bank, Bank of New
+> York-Mellon and FINRA**."*
+
+**Six firms in tiers 1–5 and not one name published anywhere.** This is the same shape as the trading-room advisory roster
+that **Draft AU** already requests, so it is **folded into AU rather than becoming a sixth internal email** — the
+2026-09-10 AU amendment (*"Ask it once. Do not put it in five emails"*) holds. **What it changes is the wording:** the ask
+stops being "do you keep an advisory roster" and becomes **"please introduce me to the Stillman Finance Advisory Board — I
+know it includes J.P. Morgan, HSBC Securities and Ayco."** A named ask converts better than an open-ended one.
+
+### The women-in-markets panel: still unoffered, and it now has a second lead seat — still do not offer it
+
+`events.md` has flagged a **women-in-markets panel** as an unoffered format for nine runs. It had one strong seat behind it
+(**Prachi Makkar**, VP at TPG Capital). **This run found a second and better-matched one: Megan Pemati, Director and Equity
+Derivatives Strategist at UBS in New York** — an actual sell-side markets seat, regulator-confirmed at the firm.
+
+**She is in `unverified.md`, not the pipeline**, blocked on class year and degree, **so she cannot be drafted to at all.**
+And the panel stays unoffered regardless: it has **no date, no room and no confirmed chair**, and offering an unbooked
+event to a cold alumna is precisely how the Nov 4 list reached thirteen names. **Two good seats is not a panel. A booked
+room is.**
+
+### Sourcing expectation for this page, revised down and now evidence-backed rather than forecast
+
+The 2026-09-12 entry told this page to stop expecting large batches; the 2026-09-14 entry returned zero. **This run also
+returned zero, and closed four more surfaces doing it** — the STANY board roster (23 people, one SHU tie, already banked),
+the Murray Leadership Forum article family (four editions, zero markets names), the Student-Athlete Networking Night
+articles (counts published, names never), and Seton Hall Magazine **as a name source** (two full issues swept, one name,
+already banked).
+
+**Two consecutive zero-verified runs is now the trend rather than a bad week.** The honest expectation for this page is
+**zero to one verified name per run** — and it does not matter, because **the binding constraint on this calendar has
+never been sourcing. It is the send verb, and it has been for six weeks.**
+
+---
+
 ## 2026-09-14 — THE BINDING CONSTRAINT, IN ONE LINE
 
 **Unchanged for five weeks and still not a sourcing problem: the CRM now holds 49 written drafts against
