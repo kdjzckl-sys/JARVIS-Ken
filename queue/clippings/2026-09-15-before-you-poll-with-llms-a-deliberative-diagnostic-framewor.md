@@ -2,7 +2,7 @@
 source_id: 2026-09-15-before-you-poll-with-llms-a-deliberative-diagnostic-framewor
 clipping_path: C:\Users\lionelke\Downloads\JARVIS\JARVIS\wiki\raw\web\2026-09-15-before-you-poll-with-llms-a-deliberative-diagnostic-framewor.md
 queued: 2026-09-15 20:14:39
-status: pending
+status: ingested
 ---
 
 # Brief: Deliberative Polling Diagnostic — LLM Belief Updating Failures

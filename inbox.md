@@ -199,3 +199,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-09-15 16:24] kenny FAILED — no deliverable at JARVIS/wiki/raw/agents/kenny (cost $1.36, turns=4, see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\kenny\2026-09-15T16-16-53.log)
 - [2026-09-15 19:57] feed-puller dropped 5 new clipping(s) into the triage queue
 - [2026-09-15 20:01] [CLIP-DEFER] **Hallucination in Multimodal Foundation Models: A Survey on Causes, Corrections, and Evaluations** -- brief at queue/clippings/2026-09-15-hallucination-in-multimodal-foundation-models-a-survey-on-ca.md- [2026-09-15 20:13] feed-puller dropped 5 new clipping(s) into the triage queue
+- [2026-09-15 20:14] clipping ingested (auto): **Before You Poll with LLMs: A Deliberative Diagnostic Framework**
