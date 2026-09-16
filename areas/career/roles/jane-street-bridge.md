@@ -2,7 +2,7 @@
 employer: Jane Street
 role: Bridge
 lane: s-and-t
-status: watch
+status: applied
 term: Sessions announced periodically
 class_years: "first- and second-year university students"
 eligible: yes
@@ -19,8 +19,8 @@ lead_urls: []
 crm_link: ""
 packet: none
 sourced: 2026-08-05
-applied: ""
-revisit: 2026-09-15
+applied: 2026-08-28
+revisit: ""
 ---
 
 # Jane Street — Bridge
@@ -78,3 +78,31 @@ None in CRM. No Jane Street contact.
   early lane was closed to him: FOCUS and FTTP are first-year-only, Bridge is not.** Flagged
   that the Institutional Sales and Trading track is London-only; New York is Strategy and
   Product.
+- 2026-09-15 - **🔴 CORRECTED: `status: watch` -> `applied`, `applied: 2026-08-28`. THE ACTION WAS
+  TAKEN EIGHTEEN DAYS AGO AND THIS FILE DID NOT KNOW.**
+
+  `areas/career/profile.yml` carries an append-only `submitted:` block, and it has held this entry
+  since 2026-08-28:
+
+  > `- employer: Jane Street` / `program: Bridge (notification list)` / `date: 2026-08-28` /
+  > `channel: Google Form` / `resume_attached: false` /
+  > `note: Region New York (Americas), Undergraduate, grad year 2029. NY track is Strategy and
+  > Product; Institutional Sales and Trading is London only.`
+
+  The block's own comment reads *"Hunter reads this so the board stops reporting 0 submissions."*
+  **Hunter did not read it.** The role file sat at `watch` with `applied: ""` for eighteen days while
+  the completed action was recorded one directory up.
+
+  **This is the second instance of the same defect found in this single pass** - the first being
+  `point72-academy-coffee-chats-2029`, which existed in `profile.yml` under `in_flight:` with
+  eligibility already verified and had no role file at all. **`profile.yml` and `roles/` are two
+  stores of the same state and nothing reconciles them.** Every tool that counts this board -
+  `queue_query.py`, `drafts.py`, `cv_route.py` - reads `roles/` only.
+
+  **Be precise about what this does and does not change.** What was submitted is a **notification
+  signup**, not an application - Bridge has no application, and the signup is the only action that
+  exists, which is exactly why this file scored 75 and sat at `watch`. **So the board's headline is
+  not "1 application submitted."** It is: **0 applications submitted, and 1 completed Tier-A interest
+  registration that the board has been failing to count since 2026-08-28.** `revisit` cleared - the
+  action is done and the next event is Jane Street's, not his.
+

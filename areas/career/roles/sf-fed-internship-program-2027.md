@@ -23,7 +23,7 @@ ats: ""
 reviewed: ""
 sourced: 2026-09-08
 applied: ""
-revisit: 2026-09-14
+revisit: 2026-10-08
 ---
 
 # Federal Reserve Bank of San Francisco — 2027 Summer Internship
@@ -117,3 +117,12 @@ deadline is 2026-10-15. If no, it stays `watch` and is closed out on 10-15 with 
   programme - same institution family, same work, 14 days out, score 86 - is live in slot 4 of the
   queue. **Working the SF requisition while the NY one is open would be spending the scarcer resource
   on the worse seat.** `revisit: 2026-10-08` if NY Fed comes back negative before then.
+- 2026-09-15 - **`revisit` was overdue by one day and is now answered and re-dated to 2026-10-08, the
+  date the 09-14 entry itself specified.** That entry set the correct next check and then left the
+  field on the old date - a bookkeeping miss, not a judgement one, and it is what failed
+  `queue_query.py --check` this pass.
+  **Substance unchanged: stays `watch` at 69, one point under the bar.** Closes 2026-10-15 (30 days).
+  The cap is logistics and it has not moved - San Francisco against a Seton Hall courseload - and
+  **the New York Fed's sophomore programme is live in slot 5 of the queue at score 86, same
+  institution family, same work, 13 days out.** Re-check on 2026-10-08 only if NY Fed comes back
+  negative first; seven days would still be enough to file.

@@ -2,7 +2,7 @@
 employer: PwC (PricewaterhouseCoopers LLP, US)
 role: Deals - Financial Due Diligence Intern - Summer 2028
 lane: corp-dev
-status: open
+status: closed
 term: Summer 2028 — his penultimate summer
 class_years: "Verbatim from \"What You Must Have\": \"Currently pursuing or have completed a Bachelor's degree\" · \"Client service intern positions are entry-level and job seekers are traditionally either in their 3rd year of a 4 year degree program or in the 4th year of a 5 year program. Client service interns typically join us during the winter/spring or summer prior to their intended graduation year.\" NO MAJOR IS REQUIRED (Accounting/Finance/Economics are listed under \"What Sets You Apart\" as PREFERRED). NO GPA FLOOR — \"Preferred cumulative GPA: 3.3\" only."
 eligible: yes
@@ -25,7 +25,7 @@ ats: "pass (2026-09-08) — FINANCE variant, all 5 hard checks green. Coverage i
 reviewed: ""
 sourced: 2026-09-08
 applied: ""
-revisit: 2026-09-15
+revisit: ""
 ---
 
 # PwC — Deals, Financial Due Diligence Intern, Summer 2028
@@ -287,3 +287,30 @@ Drawn only from `content.py`. **The Acquisition Network block leads, because it 
   CPA"* 2026-10-02. **This is a 2028 opportunity that is not Destination CPA.** The requisition page
   itself (HTTP 200, 112,964 bytes) still states no deadline of its own. `date_confidence: estimated`
   is correct and unchanged.
+- 2026-09-15 - **🔴 CLOSED. The requisition is FILLED, stated first-party in PwC's own words, and it
+  happened BEFORE the board's estimated close date.** `revisit` was due today; this is the answer.
+
+  `jobs-us.pwc.com/.../Deals-Financial-Due-Diligence-Intern-Summer-2028` - **HTTP 200**, 112,684
+  bytes, and the page body is now 1,324 characters of extracted text reading, verbatim:
+
+  > *"We're sorry - the job you are trying to apply for has been filled."*
+
+  On 2026-09-14 the same URL returned **112,964 bytes of full requisition content.** It is now a
+  filled-job stub.
+
+  **This is a real close, not a transport artifact, and the distinction matters because this board has
+  had three defects that confused the two.** A 403, a DNS failure, a 302 to a board root and an SSRF
+  refusal are all statements about the fetch. **This is HTTP 200 with the employer's own sentence
+  saying the seat is gone.** That is a statement about the posting.
+
+  **It closed inside its own estimate and that is the lesson.** The board carried
+  `closes: 2026-10-02` at `date_confidence: estimated`, derived from PwC's *Destination CPA* deadline
+  - a deadline the 09-10 and 09-14 entries both correctly noted **does not cover this requisition.**
+  Seventeen days of runway on the board; zero in reality. **An `estimated` date on a rolling
+  requisition is not a runway, it is a guess about someone else's hiring speed** - and the cost of
+  believing it here was a finished, ATS-gated, cold-reviewed packet at score 81 that never got filed.
+
+  **Score frozen at 81; it is now historical.** Note also, recorded for any future PwC read: the
+  requisition location was **IL-Rosemont**, not NJ/NY - which the logistics component of that 81
+  should have weighed harder than it did.
+

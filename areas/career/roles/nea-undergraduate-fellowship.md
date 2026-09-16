@@ -22,7 +22,7 @@ crm_link: ""
 packet: none
 sourced: 2026-08-09
 applied: ""
-revisit: 2026-09-15
+revisit: 2026-09-29
 ---
 
 # New Enterprise Associates — NEA Undergraduate Fellowship
@@ -101,3 +101,17 @@ Associates" — zero matches. No ask generated; extro is 23 drafts deep unsent.
 - 2026-08-24 - **Re-verified first-party at `neafellowship.com`, and the page is a PRIOR-CYCLE page. Caught by weekday arithmetic, and it is worth recording how.** The page publishes a deadline verbatim as **"Friday, November 7 at 11:59pm PT"** and labels the cohort **"Spring 2026 Cohort."** **November 7 is a Friday in 2025. In 2026 it is a Saturday.** So that sentence describes the cycle that closed on **2025-11-07**, not an upcoming one - taking it at face value would have put a confidently wrong deadline on the board, which is precisely the failure class ROLE-SPEC cites (the "May 2022 read as May 2026" case).
 - 2026-08-24 - **Consequence: the board's existing `~2026-11-06 (est)` is CORRECT and stays `date_confidence: estimated`.** It is not upgraded to `stated`, because no 2027-cycle date has been published. It is also now shown to be *well* derived rather than guessed: the prior cycle closed on the Friday of the first full week of November, and **the equivalent Friday in 2026 is 2026-11-06.** Check date unchanged: **2026-09-15 - 22 days.**
 - 2026-08-24 - **An application URL WAS found and is deliberately NOT recorded as `apply_url`: `https://airtable.com/appZW1wQIX9ki0dUE/pagO7OJO7AH7BBdnY/form`.** It belongs to the closed Spring 2026 cohort. **The DRF failure on 08-17 was exactly this shape - an Airtable form URL that silently became a different base between cycles - so recording a prior-cycle Airtable link as the live apply target would repeat the one mistake this board has already paid for.** It is filed as a lead. **When the 2027 cycle posts, re-read the link off the first-party page rather than reusing this one.** Eligibility unchanged: the page still states no class-year gate beyond "current students", so `stated: none` stands. Held at **82, `watch`.**
+- 2026-09-15 - **Re-checked first-party. `neafellowship.com` HTTP 200, 95,541 bytes. THE PAGE IS
+  STILL THE PRIOR-CYCLE PAGE, BYTE-IDENTICAL IN SUBSTANCE TO THE 08-24 READ.** Verbatim, unchanged:
+  *"NEA Undergraduate Fellowship **Spring 2026 Cohort** Applications are open until **Friday, November
+  7 at 11:59pm PT**."*
+
+  **The 08-24 weekday check still holds and is the reason this is not a live deadline: November 7 is
+  a Friday in 2025 and a Saturday in 2026.** That sentence describes the cycle that closed
+  2025-11-07. Twenty-two days later NEA has not published a 2027-cycle page.
+
+  **No change anywhere.** `closes: 2026-11-06` stays `date_confidence: estimated` (the equivalent
+  Friday in 2026), `apply_url` stays empty - the Airtable link on the page belongs to the closed
+  cohort and recording it would repeat the DRF Airtable failure of 08-17 exactly. Held at **82,
+  `watch`.** **`revisit: 2026-09-29`** - biweekly as specified, and the thing being watched is a page
+  refresh, not a date.

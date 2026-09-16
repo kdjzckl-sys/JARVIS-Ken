@@ -122,7 +122,35 @@ behind them is the rule working correctly. Burying it would not be.
 
 ---
 
-# 📌 WHAT IS DEFERRED, AND WHY — 7 DATED ITEMS ABOVE THE CAP
+# 🔴 AND ONE DEFERRED ITEM CLOSED WITHOUT WARNING — INSIDE ITS OWN ESTIMATED DEADLINE
+
+**PwC Deals — Financial Due Diligence Intern (Summer 2028), score 81, finished packet, is FILLED.**
+
+Its `revisit:` came due today. `jobs-us.pwc.com/.../Deals-Financial-Due-Diligence-Intern-Summer-2028`
+returns **HTTP 200** and the page body is now 1,324 characters reading, verbatim:
+
+> *"We're sorry — the job you are trying to apply for has been filled."*
+
+Yesterday the same URL returned **112,964 bytes of full requisition content.**
+
+**This is a real close, not a transport artifact — HTTP 200 with the employer's own sentence saying
+the seat is gone.** And it closed **seventeen days inside the date this board was carrying.** That
+date was `estimated`, derived from PwC's *Destination CPA* deadline, which two prior passes correctly
+noted **does not cover this requisition.**
+
+> **An `estimated` close date on a rolling requisition is not runway. It is a guess about how fast
+> someone else hires.** The cost here was a complete, ATS-gated, cold-reviewed packet at score 81
+> that was never filed because the board thought it had two and a half weeks.
+>
+> **Twenty-six role files on this board carry `date_confidence: estimated`. Exactly one of them is
+> still `open` — and it is item 2 in the five above.** JPMorganChase's own page states no deadline at
+> all; 2026-09-18 came off a 09-10 render that three subsequent passes have not been able to
+> reproduce. **That is the argument for registering today rather than on the 18th.** Downside of
+> being early: zero.
+
+---
+
+# 📌 WHAT IS DEFERRED, AND WHY — 6 DATED ITEMS ABOVE THE CAP
 
 Nothing was killed to make room. The five are the five soonest-closing qualifiers, unchanged in
 membership from yesterday — only their **order** changed, because Prudential's deadline moved in
@@ -131,7 +159,6 @@ past the New York Fed's.
 | Closes | Days | Score | Item | Why it is not in the five |
 |---|---|---|---|---|
 | 2026-10-01 | 16 | 84 | Point72 National Case Competition | Date order. **It is also not a solo application** — 2–4 Seton Hall first- or second-years plus a captain. The team is the lead time, not the form, and the captain slot needs a transcript *and* an SAT/ACT score. |
-| 2026-10-02 | 17 | 81 | PwC Deals — Financial Due Diligence Intern (Summer 2028) | Date order, and the date is `estimated` — no stated deadline covers this requisition. |
 | 2026-10-04 | 19 | 87 | Goldman Sachs Emerging Leaders Series | Date order only. **Highest-scoring deferred item that is not Evercore, re-confirmed first-party today** — *"close on Sunday, October 4 at 11:59pm ET"*, *"graduating between December 2028 - June 2029"*. **First in when a slot frees, which is in two days.** |
 | 2026-10-07 | 22 | 74 | Deutsche Bank Early Careers Info Session | Date order, lowest score of the deferred set. The static events page does not render its listing, so the close remains inferred — a rendering limitation, not a fact about the event. |
 | 2026-10-09 | 24 | 86 | Blackstone Future Leaders | Date order. **Re-confirmed today and the warning stands: it is not a ten-minute application.** Pymetrics Games *and* a Digital Interview must be **complete** by the deadline, in Blackstone's own words, or the application does not count. |
@@ -150,10 +177,14 @@ Everything below is reproduced verbatim from the role files. **If he has to open
 apply, this queue has failed.**
 
 ---
+
 # 1. Dorm Room Fund (backed by First Round Capital) — Investment Partner (NY & Midwest)
+
 **Closes 2026-09-17 11:59PM ET · 2 days · score 89 · time to submit ~25 min**
-Rolling review, so early genuinely helps. Highest score on the board and class-agnostic.
-*Role file: `areas/career/roles/dorm-room-fund-investment-partner.md` — this packet is reproduced from it verbatim.*
+
+Rolling review, so early genuinely helps. Highest score on the board and class-agnostic — no eligibility argument can kill it.
+
+*Role file: `areas/career/roles/dorm-room-fund-investment-partner.md` — the packet below is reproduced from it verbatim.*
 
 **Employer:** Dorm Room Fund (backed by First Round Capital) · **Role:** Investment Partner ·
 **Closes 2026-09-17, 11:59PM ET — 17 DAYS** · **Time to submit: ~20 minutes.**
@@ -329,10 +360,14 @@ application tells them.**
 
 
 ---
+
 # 2. JPMorganChase — Career.edYOU Academy
-**Closes 2026-09-18 (ESTIMATED — no date exists on JPMorganChase's page) · 3 days · score 84 · time to submit ~6 min**
-The estimate is an argument for registering TODAY, not for planning around the 18th. Downside of being early: zero.
-*Role file: `areas/career/roles/jpmorganchase-career-edyou-academy.md` — this packet is reproduced from it verbatim.*
+
+**Closes 2026-09-18 (ESTIMATED — no date exists anywhere on JPMorganChase’s page) · 3 days · score 84 · time to submit ~6 min**
+
+The estimate is an argument for registering TODAY, not for planning around the 18th. See the PwC section above for what an estimated date is worth.
+
+*Role file: `areas/career/roles/jpmorganchase-career-edyou-academy.md` — the packet below is reproduced from it verbatim.*
 
 **Employer:** JPMorganChase · **Role:** Career.edYOU Academy ·
 **No deadline is stated on JPMorganChase's own page. 2026-09-18 is an ESTIMATE from a second-hand
@@ -427,10 +462,14 @@ worth less than the ten minutes it cost.**
 
 
 ---
+
 # 3. Churchill Asset Management (Nuveen / TIAA) — Churchill Summer Internship: Portfolio Analytics
-**Closes 2026-09-23 (the same record's widget says 09-22 — PLAN FOR 09-22) · 8 days · score 84 · time to submit ~15 min**
-New York. "Class of 2028 or 2029" is stated as a PREFERENCE, not a gate.
-*Role file: `areas/career/roles/churchill-portfolio-analytics-intern-2027.md` — this packet is reproduced from it verbatim.*
+
+**Closes 2026-09-23 (the same Workday record’s widget says 09-22 — PLAN FOR 09-22) · 8 days · score 84 · time to submit ~15 min**
+
+New York. "Class of 2028 or 2029" is stated as a PREFERENCE, not a gate, which is looser still.
+
+*Role file: `areas/career/roles/churchill-portfolio-analytics-intern-2027.md` — the packet below is reproduced from it verbatim.*
 
 **Employer:** Churchill Asset Management (Nuveen/TIAA) · **Role:** Churchill Summer Internship:
 Portfolio Analytics · **Closes 2026-09-23 — 17 DAYS** · **Time to submit: ~20 minutes**, most of
@@ -591,10 +630,14 @@ returned.** Do not paper over it — they will find out in fifteen seconds.
 
 
 ---
+
 # 4. Prudential Financial, Inc. — Prudential: 2027 Corporate, Finance Internship Program (FIP)
+
 **Closes ⚠ 2026-09-25 — MOVED IN FROM 09-28 TODAY. The widget says 09-24. PLAN FOR 09-24 · 10 days · score 75 · time to submit 15–25 min**
-The only PAID Summer 2027 seat on this board whose stated graduation window contains May 2029. Rolling review, and it has already closed early once.
-*Role file: `areas/career/roles/prudential-finance-internship-program-2027.md` — this packet is reproduced from it verbatim.*
+
+The only PAID Summer 2027 seat on this board whose stated graduation window contains May 2029. Reviewed rolling, and it has now closed early once already.
+
+*Role file: `areas/career/roles/prudential-finance-internship-program-2027.md` — the packet below is reproduced from it verbatim.*
 
 **Prudential Financial, Inc. — "Prudential: 2027 Corporate, Finance Internship Program (FIP)"**
 **Requisition R-124881 · Newark, NJ (Hybrid) · $33.00–$35.00/hour (stated) · 10 weeks, June 7 – August 13 2027**
@@ -748,10 +791,14 @@ later.
 
 
 ---
+
 # 5. Federal Reserve Bank of New York — 2027 Summer Intern, Sophomore (Sophomore Career Exploration Program)
+
 **Closes 2026-09-28 11:59PM EST · 13 days · score 86 · time to submit ~20 min — TWO applications, two desks**
+
 Sophomore-only by construction. "Expected graduation between Winter 2028 & Spring 2029" is stated on all 12 requisitions.
-*Role file: `areas/career/roles/ny-fed-sophomore-career-exploration.md` — this packet is reproduced from it verbatim.*
+
+*Role file: `areas/career/roles/ny-fed-sophomore-career-exploration.md` — the packet below is reproduced from it verbatim.*
 
 **Employer:** Federal Reserve Bank of New York · **Role:** 2027 Summer Intern — Sophomore ·
 **Closes 2026-09-28, 11:59 PM EST — 22 DAYS** · **Time to submit: ~25 minutes for the first
@@ -915,13 +962,14 @@ https://rb.wd5.myworkdayjobs.com/FRS/job/New-York-NY/XMLNAME-2027-Summer-Intern-
 
 # Provenance
 
-- **Generated 2026-09-15** from `areas/career/roles/` — the five packets above are extracted
+- **Generated 2026-09-15** from `areas/career/roles/`. The five packets above are extracted
   programmatically from each role file's `## Packet` section, not retyped. The queue is a query over
   the board, not a hand-assembled document.
-- **Membership and order verified by `python bin/career/queue_query.py --check`.**
-- **Resume routing verified by `python bin/career/cv_route.py check` — ok=43, missing=0, review=0.**
+- **Membership and order verified: `python bin/career/queue_query.py --check` → PASS**, 0 overdue
+  revisits, 0 revisits due unanswered.
+- **Resume routing verified: `python bin/career/cv_route.py check` → ok=43, missing=0, review=0.**
 - **Every one of the five deadlines was re-retrieved from the employer's own page or ATS record
-  today, before any new sourcing.** One moved; it is called out at the top of this file.
+  today, before any new sourcing.** One moved in; one deferred item turned out to be filled.
 - **Nothing here has been submitted, and nothing here will be submitted by an agent.** No portal was
-  filled, no account was created, no browser was driven against a careers site. The submit click is
-  Kenneth's, on every item, always.
+  filled, no account was created, no browser was driven against a careers site, and nothing touched
+  LinkedIn. **The submit click is Kenneth's, on every item, always.**

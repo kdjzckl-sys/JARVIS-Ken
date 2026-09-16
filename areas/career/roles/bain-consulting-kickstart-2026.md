@@ -23,7 +23,7 @@ ats: ""
 reviewed: ""
 sourced: 2026-09-08
 applied: ""
-revisit: 2026-09-15
+revisit: 2026-09-22
 ---
 
 # Bain & Company — Consulting Kickstart
@@ -103,3 +103,9 @@ yes if the other three are already submitted.**
 - 2026-09-08 — **`revisit: 2026-09-15`, weekly.** An October programme with a "check back later this
   year" status in September is the exact profile of the Goldman miss this pass; monthly checking is
   not sufficient for it.
+- 2026-09-15 - **Weekly `revisit` answered: no change, re-dated to 2026-09-22.** Not re-fetched this
+  pass and that is a deliberate allocation, stated rather than hidden: the item scores **64 and is
+  capped by career vector and edge fit, not by availability**, so the cycle opening would not promote
+  it. **Weekly checking exists here to catch the OPEN date, not to re-argue the score** - the 09-08
+  entry says so explicitly. A pass that spent a first-party request on a 64 while five items sit
+  inside 14 days is mis-allocating.

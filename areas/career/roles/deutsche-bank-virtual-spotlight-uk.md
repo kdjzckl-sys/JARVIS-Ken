@@ -2,7 +2,7 @@
 employer: Deutsche Bank AG (Deutsche Bank UK — EMEA Early Careers)
 role: Fixed Income and Currencies Virtual Spotlight Event · Investment Banking and Capital Markets Virtual Spotlight
 lane: s-and-t
-status: watch
+status: closed
 term: Two one-hour virtual events, both 2026-09-15
 class_years: "FIC: \"The event is designed for students graduating between 2027 – 2029, but open to all.\" · IBCM: \"This event is designed for students graduating between 2027 and 2029, but all students interested in learning more about Investment Banking & Capital Markets are welcome to attend.\" — both verbatim. He graduates May 2029, INSIDE the stated window."
 eligible: yes
@@ -23,7 +23,7 @@ ats: ""
 reviewed: ""
 sourced: 2026-09-07
 applied: ""
-revisit: 2026-09-14
+revisit: ""
 ---
 
 # Deutsche Bank (UK) — FIC and IBCM Virtual Spotlight Events
@@ -89,3 +89,8 @@ separately rather than dressed up as an eligibility failure.
   hours.** Not re-fetched this pass - a first-party re-check would cost a request to change nothing,
   and the item is one day from expiring on its own. `revisit` cleared; it closes 2026-09-15 and will
   fall out of the dated set by itself.
+- 2026-09-15 - **`closes: 2026-09-15` is TODAY, so the item expires by its own clock. `status: watch`
+  -> `closed`, `revisit` cleared.** No re-fetch: this is the **UK** Spotlight series, it scored 58 for
+  exactly that reason, and a first-party request on its last day could only confirm a date the board
+  already holds first-party. **Nothing is being asserted about whether the event ran** - only that the
+  board's stated window ends today and the item leaves the dated set.
