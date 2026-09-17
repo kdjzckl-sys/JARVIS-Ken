@@ -89,4 +89,4 @@ export function buildTransitionRow(input: {
 }): TransitionRow;
 
 /** Serialize one row to a newline-terminated JSONL line. Never emits a BOM. */
-export function jsonlLine(row: Record<string, unknown>): string;
+export function jsonlLine(row: CallRow | TransitionRow | Record<string, unknown>): string;

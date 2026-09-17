@@ -121,6 +121,20 @@ OWNER_OVERRIDE = {
 # and leaving it out would flatter the count.
 EXTRA_STORES = [
     "areas/sales-trainer/ground-truth/calls.jsonl",
+    # Typed funnel history, written as each move happens by
+    # jarvis-ui lib/afferentStore.ts. Before it existed, a stage change left an
+    # eighth CSV column of prose ("via /pipeline board · disqualified") and who
+    # moved the deal had to be read out of a sentence -- the same shape as the
+    # 99 dispositions that had to be mined back out of notes.
+    #
+    # PARTIAL OVERLAP WITH calls.jsonl, STATED RATHER THAN HIDDEN. A dial
+    # disposition that also moves a stage writes a row in BOTH stores, so the
+    # two are not independent evidence about the same call. They are counted
+    # separately and reported per store, which is why the per-store table above
+    # the rollup exists. Only a terminal stage (won/lost) and `meeting` carry an
+    # `outcome_value`; an intermediate move records the observation and abstains
+    # from the class, so it cannot pad either side of the balance.
+    "areas/auctus/lambo/transitions.jsonl",
     "areas/learning/reels/corpus.jsonl",
     "areas/learning/brand-reels/corpus.jsonl",
     "areas/alt-ego/pattern-library.jsonl",
@@ -222,8 +236,15 @@ def measure(path, cutoff):
             # An observation log's classes are its dispositions. Anything that
             # is not a real conversation is the negative class -- collecting
             # only the wins is how a dataset learns that everything works.
+            #
+            # `meeting` is the dial console's key for a booked meeting
+            # (DISPOSITIONS in jarvis-ui lib/dialer.ts) and was missing here, so
+            # the single most valuable outcome the phone can record would have
+            # scored as a dud. No row in the store carries it yet -- the tape
+            # holds 53 connects and 0 booked meetings -- so this changes no
+            # current count. It would have changed the first one that mattered.
             val = 1 if r.get("disposition") in ("conversation", "appointment",
-                                                "booked") else 0
+                                                "booked", "meeting") else 0
         if val is not None:
             if val:
                 st["pos"] += 1

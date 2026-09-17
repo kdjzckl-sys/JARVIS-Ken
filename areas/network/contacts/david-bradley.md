@@ -1,0 +1,126 @@
+---
+name: David William Bradley
+network: s-and-t
+tier: md
+entry: warm
+role: Managing Director — Santander (division not published first-party; 25-year advisory/banking career)
+firm: Santander US Capital Markets LLC (firm CRD 150696) — 437 Madison Avenue, New York, NY 10022
+how_kenneth_knows: "Kenneth sent the connection invite 2026-04-10 with a message attached; Bradley accepted. NEVER REPLIED."
+how_met: cold
+status: connected-no-reply
+sourced: 2026-09-17
+first_touch: 2026-04-10
+last_touch: 2026-04-10
+next_touch: 2026-09-29
+priority: medium
+pirate_overlap: false
+email: ""
+email_pattern: ""
+email_pattern_basis: ""
+linkedin: https://www.linkedin.com/in/david-bradley-23b84a11
+phone: ""
+channel: linkedin
+channel_verified: first-party
+channel_source: "Kenneth's own LinkedIn data export, Connections.csv + Invitations.csv + messages.csv, Complete_LinkedInDataExport_09-06-2026"
+source_urls:
+  - https://brokercheck.finra.org/individual/summary/3170349
+  - https://api.brokercheck.finra.org/search/individual/3170349?wt=json
+  - https://www.linkedin.com/in/david-bradley-23b84a11
+---
+
+# David William Bradley
+
+## Gate fields
+
+| Field | Value | Source |
+|---|---|---|
+| Full name | **David William Bradley** | FINRA BrokerCheck, individual CRD **3170349** |
+| Current firm | **SANTANDER US CAPITAL MARKETS LLC**, firm CRD **150696** — the CIB broker-dealer | same |
+| Registered there since | **2024-07-08** | same |
+| Branch | **437 Madison Avenue, New York, NY 10022** | same |
+| Disclosures | **None.** `bcScope: Active` | same |
+| Title | "Managing Director", company "Santander" | Kenneth's own LinkedIn connections export, current as of 2026-09-06 |
+| Connected | **2026-04-10** — Kenneth sent the invite (`Direction: OUTGOING`, 4/10/26 8:20 AM) | Kenneth's export, Invitations.csv |
+
+### The career is the thing worth knowing
+
+| Firm | From | To |
+|---|---|---|
+| J.P. MORGAN SECURITIES INC. | 2001-01-01 | 2001-11-28 |
+| UBS SECURITIES LLC | 2002-03-13 | 2009-04-22 |
+| **BLACKSTONE ADVISORY PARTNERS L.P.** | 2009-07-06 | 2011-01-25 |
+| **JEFFERIES LLC** | 2011-02-01 | **2023-11-13** (12 years) |
+| **SANTANDER US CAPITAL MARKETS LLC** | **2024-07-08** | current |
+
+**Twenty-five years, Blackstone advisory and twelve years at Jefferies.** The seat is senior and
+the division is not published — **do not guess it in a message.**
+
+## What actually happened
+
+**2026-04-10** — Kenneth sent the connection request with a note attached:
+
+> *"Hi Mr. Bradley, I hope this message finds you well. My name is Kenneth Lionel, and I am
+> currently a freshman at Seton Hall University with a strong passion for the Investment Banking
+> and Quant industry. I wanted to reach out to see if you might have time in the coming weeks to
+> meet over coffee near your headquarters or for a brief call..."*
+
+**Bradley accepted the connection and never replied to the message.** Five months, no response.
+
+**That is not a rejection — it is the most common outcome of a generic student note to a busy MD,
+and the note was generic.** It is the same template Kenneth sent Bracco, minus the one
+personalising sentence that made the Bracco version work. Bracco got *"Your journey from Seton Hall
+into the IB space, and now leading and managing the foreign exchange trades..."* Bradley got
+nothing specific at all.
+
+**The comparison is the lesson and it is worth stating plainly: the personalised version got a
+phone call, the generic version got silence, and they went to two men in the same building.**
+
+## 🚩 Rank: THIRD, and deliberately behind the other two
+
+He is the weakest of the three Santander threads because there is **no reply to build on and no
+shared institution** — no Seton Hall tie is known, no SMIF tie, nothing but a cold accept.
+
+**Do not send him the Santander-window message.** Three notes into one firm inside two weeks, from
+a sophomore, about the same program, is the pattern that gets a person marked as a spammer — and
+Bracco and McNeilly are the two who can actually answer.
+
+**Send this one only after at least one of the other two replies, and no earlier than 2026-09-29.**
+
+## Draft — LinkedIn message. HOLD until 2026-09-29, and only if Bracco or McNeilly has replied.
+
+> Mr. Bradley — Kenneth Lionel. I sent a generic note in April and you were right to ignore it, so
+> here's a specific one.
+>
+> You spent twelve years at Jefferies and moved to Santander in 2024. I'm a sophomore at Seton Hall
+> applying to Santander's CIB sophomore program this fall, and the question I can't answer from the
+> outside is why a senior banker leaves a mid-cap advisory shop for a European bank's US platform —
+> what Santander is building that Jefferies wasn't.
+>
+> That's a real question and I'd take fifteen minutes on it. If not, no follow-up.
+>
+> Kenneth
+
+- **103 words.**
+- **The opening line is the whole draft.** Naming the earlier failure is the only move that makes a
+  second approach to a non-replier land, and it costs Kenneth nothing he hasn't already lost.
+- ⚠ **"Twelve years at Jefferies" and "moved to Santander in 2024" are FINRA-published facts and are
+  safe to state.** His **division and title beyond "Managing Director" are not published — do not
+  write "in your restructuring group" or anything like it.**
+- **The question is genuinely interesting to the person being asked**, which is the only reason a
+  25-year MD answers a 19-year-old. Do not water it down into "advice for a student."
+- **One send. No follow-up.** The draft promises that.
+
+## Touchpoints
+
+- 2026-04-10 — Kenneth sent an outgoing connection invite with a generic coffee-ask note. **Accepted; never answered.**
+- 2026-09-17 — Recovered into the CRM from Kenneth's LinkedIn export. FINRA-verified to firm CRD 150696. **Held behind Bracco and McNeilly.**
+
+## Notes
+
+- **Third verified Kenneth contact at firm CRD 150696**, alongside `chris-bracco.md` and
+  `ryan-mcneilly.md`. **All three sit at 437 Madison Avenue.**
+- **Fourth Santander connection, not entered: Daniel Cunha** — *Santander Brasil, Macro Strategy and
+  Sales*, connected 2026-03-09, **no message history**. Recorded here so a later pass does not
+  re-source him. He is **São Paulo and Brasil-entity**, so he is not a path to a US CIB sophomore
+  seat — but he is a genuine markets seat and a legitimate future S&T conversation. **Not entered,
+  not drafted, not cold-opened during this window.**

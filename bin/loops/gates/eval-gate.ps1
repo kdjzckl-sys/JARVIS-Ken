@@ -85,6 +85,13 @@ function Fail([string]$msg) {
   Write-Output ("eval-gate: FAIL - {0}" -f $msg); exit 1
 }
 
+# Backstop for a terminating error that does NOT come through Fail. With
+# $ErrorActionPreference='Stop' any stray error kills the script outright, and a
+# killed script that has already paid for a judge call is precisely the silent
+# hole the ledger exists to close. `break` rethrows, so behaviour is otherwise
+# unchanged; before the judge call this is a no-op.
+trap { Flush-JudgeLedger @{ eval_result = "unscored" }; break }
+
 # --- 1. Resolve the freshest artifact --------------------------------------
 $item = $null
 try {

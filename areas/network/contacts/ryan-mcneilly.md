@@ -1,0 +1,170 @@
+---
+name: Ryan Nuno McNeilly
+network: s-and-t
+tier: analyst
+entry: warm
+role: Corporate & Investment Banking — Sub-Investment Grade Coverage (registered broker; title not published first-party)
+firm: Santander US Capital Markets LLC (firm CRD 150696) — 437 Madison Avenue, New York, NY 10022
+how_kenneth_knows: "LinkedIn 1st-degree since 2025-09-23. Kenneth opened on the SMIF / Hall Street Fund tie; they exchanged numbers and arranged a call in Sept–Oct 2025."
+how_met: cold-converted
+status: warm-dormant
+sourced: 2026-09-17
+first_touch: 2025-09-23
+last_touch: 2026-02-28
+next_touch: 2026-09-22
+priority: high
+pirate_overlap: true
+email: ""
+email_pattern: ""
+email_pattern_basis: ""
+linkedin: https://www.linkedin.com/in/ryan-mcneilly-b44b23122
+phone: ""
+channel: linkedin
+channel_verified: first-party
+channel_source: "Kenneth's own LinkedIn data export, Connections.csv + messages.csv, Complete_LinkedInDataExport_09-06-2026"
+blocked_by: ""
+source_urls:
+  - https://brokercheck.finra.org/individual/summary/7545201
+  - https://api.brokercheck.finra.org/search/individual/7545201?wt=json
+  - https://www.linkedin.com/in/ryan-mcneilly-b44b23122
+  - https://shupirates.com/sports/mens-cross-country/roster/ryan-mcneilly/3001
+---
+
+# Ryan Nuno McNeilly
+
+## Status correction — this contact was never cold
+
+The 2026-09-17 extro people map ranked him **#2, "NOT IN THE CRM", cold**, and drafted a
+**LinkedIn connection request** gated on an unresolved SMIF check.
+
+**All three premises were wrong, and Kenneth's own LinkedIn export settles each one:**
+
+1. **He has been a 1st-degree connection since 2025-09-23.** A connection request is not sendable.
+2. **The SMIF question was answered a year ago — by Kenneth, in writing, in the opening message.**
+3. **They exchanged phone numbers and arranged a call.** This is a lapsed relationship, not a cold touch.
+
+## Gate fields
+
+| Field | Value | Source |
+|---|---|---|
+| Full name | **Ryan Nuno McNeilly** | FINRA BrokerCheck, individual CRD **7545201** |
+| Current firm | **SANTANDER US CAPITAL MARKETS LLC**, firm CRD **150696** | same |
+| Registered there since | **2025-11-21** | same |
+| Branch | **437 Madison Avenue, New York, NY** | same |
+| Prior seat | **TRUIST SECURITIES, INC.**, 2022-07-13 → **2025-06-13** | same |
+| Disclosures | **None.** `bcScope: Active` | same |
+| Title | "Corporate & Investment Banking - Sub-Investment Grade Coverage" | Kenneth's own LinkedIn connections export, current as of 2026-09-06 |
+| Seton Hall | Competed for Seton Hall, men's cross country / track, seasons **2017–2019**, class designation SO-2 | shupirates.com · tfrrs.org |
+
+### The FINRA history explains the whole thread
+
+> **Kenneth wrote to him on 2025-09-23 asking about "Truist Securities."**
+> Ryan had left Truist on **2025-06-13** — three months earlier — and did not register at Santander
+> until **2025-11-21**. **He was between seats for the entire conversation.**
+
+That is why the thread drifted: friendly, unhurried, no firm to talk about. It also means
+**everything Kenneth knows about him professionally is out of date**, and the update is the
+reconnection reason.
+
+### Two verification notes that must ride with this file
+
+1. **There are TWO Ryan McNeillys in FINRA and they must never be merged.** `RYAN JOSEPH MCNEILLY`,
+   CRD **4507434**, `bc_scope: NotInScope`, IA-only, **Kenora Financial LLC, Des Plaines IL** — not
+   this person. **The middle name `Nuno` plus CRD 7545201 is the discriminator.**
+2. **His class year is NOT printed and must not be asserted.** 2017–2019 competition with an SO-2
+   designation and a first registration of 2022-12-19 are arithmetically coherent with a ~2020–21
+   graduate. **An inference is not a source.** No message asserts a year.
+
+### The SMIF tie — settled by Kenneth's own words, with one honest caveat
+
+Kenneth's opener, verbatim: *"I see you were a part of SMIF, I recently joined their club."*
+Ryan replied *"Hi Ken, happy to connect"* and never corrected it.
+
+**That is good enough to keep using and not good enough to put in a written claim to a third
+party.** Kenneth believed it a year ago and Ryan didn't dispute it; Ryan also never confirmed it.
+**Use it as shared ground in a message to Ryan. Do not cite it to `pirate` or to anyone else as a
+verified Hall Street Fund alumnus** until the fund's own roster or Prof. Zychowicz confirms.
+
+## The thread so far — verbatim, from Kenneth's own export
+
+| Date | Who | What |
+|---|---|---|
+| **2025-09-23** | — | Connection established |
+| **2025-09-23** | Kenneth | *"Hey Mr. McNeily, I'm Ken a freshman at Seton Hall studying Mathematical finance. I see you were a part of SMIF, I recently joined their club. Love it. I was wondering if you could answer some questions I have about Truist Securities and how to break into IB."* |
+| **2025-09-23** | **Ryan** | *"Hi Ken, happy to connect. When works for you"* → *"Yes Friday afternoon works best"* |
+| **2025-09-23** | Kenneth | *"Can we exchange phone numbers? Mine is 9177044995"* |
+| **2025-09-26** | **Ryan** | *"I'm planning on calling later this afternoon around 3 if that works"* → *"We can do earlier or later"* → *"I have PT at 2:45. We can connect next week if that's works"* |
+| **2025-10-01** | **Ryan** | *"Sorry was busy yesterday let me know if today works for you"* |
+| **2025-10-06** | **Ryan** | *"Sorry things got away from me. Does tomorrow work for you"* → *"Before 1 and after 4:30"* |
+| **2025-10-06** | Kenneth | *"I can do after 4:30"* |
+| **2026-02-28** | Kenneth | *"Hey Ryan, how are things going? How's your availability for a call/ coffee chat this upcoming week?..."* |
+
+**⚠ THE LAST MESSAGE IS KENNETH'S AND IT WAS NEVER ANSWERED.** 2026-02-28 → nothing through the
+export date of 2026-09-06. **Six and a half months of silence on a Kenneth ask.**
+
+**Whether the 2025-10-07 call actually happened is not determinable from the export** — they agreed
+on "after 4:30 tomorrow" and the thread goes quiet, which is equally consistent with a call that
+happened and with one that didn't. **Do not assert in a message that they spoke.** Ryan
+rescheduled three times; the honest read is a friendly person with a busy calendar.
+
+## 🚩 The hard read: this is the weaker of the two Santander threads, and it should be sent second
+
+**An unanswered ask from February means the next message is Kenneth's THIRD consecutive send.**
+That is the shape that makes a student look like a pipeline. It does not mean don't write — it
+means **the message must give him something and ask for almost nothing**, and it must not repeat
+the February ask verbatim.
+
+**Send Bracco first (2026-09-18). Send this on 2026-09-22 at the earliest**, and only as a lighter
+touch than the Bracco one.
+
+## Draft — LinkedIn message. Send 2026-09-22.
+
+**Channel: LinkedIn.** Existing thread — reply in it. **Never text**, even though numbers were
+exchanged; the number is a year old and unverified.
+
+> Ryan — Kenneth. Last time we talked I was asking you about Truist, which I now realise was
+> already the wrong firm. Congrats on the Santander move.
+>
+> Quick reason I'm writing: their CIB sophomore summer analyst program opens this month and I'm the
+> class it's aimed at, so I'm applying. I'm not asking you to put my name anywhere.
+>
+> The one thing that would actually help is knowing what sub-IG coverage does day to day — the
+> group didn't exist in my head until I looked you up. If you've got fifteen minutes in the next
+> few weeks I'll take it, and if not, no follow-up from me.
+>
+> Kenneth
+
+- **117 words.** **The opener concedes the error before he can notice it** — that is what makes a
+  third send land instead of grate.
+- **"I'm not asking you to put my name anywhere" is the line that does the work.** February's
+  message was an open-ended coffee ask with no subject; this one has a subject and an explicit
+  non-ask.
+- **"No follow-up from me" is a commitment. Honour it.**
+- ⚠ **Do not write "great speaking with you last year."** It may not have happened.
+- **Hook expiry: HARD, 2026-10-31.** After the window closes, the congratulations is stale and the
+  program framing is false. Rewrite or drop.
+
+**Follow-up: NONE.** The draft promises none. **Cadence ceiling reached** — after this, dormant
+until **January 2027**, and the January re-approach should come from the Hall Street Fund side
+(`pirate`), not from Kenneth-the-applicant.
+
+## Touchpoints
+
+- 2025-09-23 — Connection established. Kenneth's opener (SMIF tie + Truist question). **Ryan replied same day.**
+- 2025-09-26 → 2025-10-06 — Numbers exchanged, call scheduled and rescheduled three times. **Outcome unknown.**
+- 2026-02-28 — Kenneth's check-in. **Unanswered.**
+- 2026-09-17 — Recovered into the CRM from Kenneth's LinkedIn export. FINRA re-verified: Truist → Santander US Capital Markets, registered 2025-11-21. Next touch staged 2026-09-22, behind Bracco.
+
+## Notes
+
+- **He is not the same person as `Matthew McNeilly`**, also a 1st-degree connection (MD, Debt
+  Capital Markets, HSBC Securities; connected 2025-12-04; Seton Hall M.B.A. '02 / M.S. '02 per
+  `areas/network/alumni/unverified.md`). **Same surname, both Seton Hall, both in credit.**
+  Whether they are related is **unknown and must not be assumed** — but it is a one-second question
+  Kenneth can answer from memory, and if the answer is yes it is the strongest single fact in this
+  lane.
+- **The `areas/network/alumni/unverified.md` row for Matthew McNeilly is twenty years stale** — it
+  reads "corporate treasury at Xerox" off a 2006 magazine note and ranks him below every wealth
+  name for not holding a markets seat. **He runs Debt Capital Markets at HSBC.** That row needs
+  correcting by `pirate`; extro does not own it.
+- Kenneth gave Ryan `917-704-4995` and gave Chris Bracco `917-703-1115`. **Resolve which is live.**

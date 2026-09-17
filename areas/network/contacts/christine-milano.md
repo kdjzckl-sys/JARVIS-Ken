@@ -11,9 +11,14 @@ sourced: 2026-08-23
 first_touch: ""
 planned_first_touch: 2026-09-04
 last_touch: ""
-next_touch: 2026-09-04
-priority: high
+next_touch: 2026-09-21
+priority: medium
 pirate_overlap: false
+email: christine.milano@shu.edu
+email_verified: first-party
+email_source: "Decoded from the page's own Cloudflare-protected mailto on https://www.shu.edu/career-center/meet-your-team.html, retrieved 2026-09-17. NOT constructed from a pattern."
+phone: (973) 275-2767
+channel: email
 source_urls:
   - https://www.shu.edu/career-center/meet-your-team.html
 ---
@@ -180,3 +185,63 @@ she takes it. **An offer made and not honoured is worse than no offer.**
 - **This is NOT a one-door breach with the Stillman Finance contacts.** `xiaoqing-eleanor-xu.md`, `chris-droussiotis.md`, `mark-schild.md`, `hongfei-frank-tang.md` are the Department of Finance; the Career Center is a separate office in a separate reporting line. `dorothy-lee.md` is University Advancement — a third. Seton Hall is large enough that "the university" is not a house; **the office is the house.**
 - **Nothing is known about her background, tenure, or prior employer, and nothing may be invented.** The page publishes a name, a title, a cohort list, a phone number and an email. That is the entire retrieved record. Do not write "your work on X."
 - **Julia Mills, "Coordinator of Student Internships and Experiential Learning,"** is the structurally interesting second name here — internships are the flagship's currency. She is assigned to the Communication cohort, so the direct route runs through Milano. Noted, not entered.
+
+---
+
+## 2026-09-17 — THE SEND BLOCKER IS CLEARED, AND THE SANTANDER RIDER IS WITHDRAWN
+
+### The address, retrieved
+
+**`christine.milano@shu.edu`** — decoded from the Career Center page's own Cloudflare-protected
+`mailto:` payload, 2026-09-17. Every staffer on the page resolves the same way, and all eight are
+plain `first.last@shu.edu`.
+
+**This is a RETRIEVED address, not a constructed one.** The page publishes it; Cloudflare renders
+it client-side in any browser; decoding the payload the page ships is equivalent to opening the
+page. The READ FIRST (6) precedent is satisfied and the Water Tower refusal does not apply — the
+convention was *confirmed against the published value*, not used in place of it.
+
+**The single prerequisite this file has carried since 2026-08-23 is gone. There is nothing left
+between the draft and the send.**
+
+### The Santander paragraph is WITHDRAWN. Send the original email unmodified.
+
+The 2026-09-17 extro people map proposed adding a fourth paragraph to this email naming the
+Santander sophomore window and asking whether the Career Center could flag Kenneth to Santander's
+campus team. **That rider is withdrawn the same day it was written**, and the reason is not that it
+was badly drafted:
+
+> **Kenneth has three verified first-degree contacts inside Santander US Capital Markets LLC** —
+> `chris-bracco.md` (Managing Director, Head of Institutional FX Sales; **already spoke by phone**),
+> `ryan-mcneilly.md` (CIB sub-IG coverage; existing thread), `david-bradley.md` (Managing Director).
+> **All three sit at 437 Madison Avenue.**
+>
+> **Asking a career-services office to make an introduction to a firm where you already know three
+> people — one of whom has had you on the phone — is not leverage. It is a detour, and it spends a
+> first impression on the wrong question.**
+
+### What this file is FOR, restated
+
+Milano was never the Santander path. She is the **employer-calendar** path, and that question is
+about the **January 2027 junior cycle** — the one that includes Markets — not about a sophomore
+window that Kenneth can reach directly this month.
+
+**Send the original ~155-word email, unchanged, as written on 2026-08-23.** Its "week one" framing
+is no longer literally true, so one word changes and nothing else:
+
+> ~~and I'm writing in week one on purpose~~ → **and I'm writing early in the term on purpose**
+
+**Re-dated to 2026-09-21 (Monday).** Not because it is less important — because the two Santander
+sends now sit on 09-18 and 09-22, and this is the one of the three that has **no dated deadline
+attached to it.** The hook here was always SOFT and still is.
+
+**Priority `high` → `medium`.** The urgency this file carried came from the Santander window it was
+briefly asked to serve. That window has a better door now. **The underlying value — which employers
+reach the Math Finance cohort through the office, and when — is unchanged and still worth the
+send.**
+
+### Touchpoint
+
+- 2026-09-17 — Email address retrieved first-party and recorded. Santander rider withdrawn. Re-dated
+  2026-09-04 → 2026-09-21. Priority high → medium. **Still unsent; 13 days overdue became 17, and
+  the blocker that justified the first 13 no longer exists.**
