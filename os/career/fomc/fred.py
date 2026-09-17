@@ -319,18 +319,36 @@ def annualized(obs: Iterable[Obs], when: str, periods: int) -> float | None:
 
 
 def avg_window(obs: Iterable[Obs], when: str, days: int) -> float | None:
-    """Mean of observations in the `days` before `when` (daily market series)."""
-    cut = shift_days(when, -days)
+    """Mean of the last `days` of observations available at `when`.
+
+    The window is anchored to the **most recent observation known at `when`**,
+    not to `when` itself. That distinction is the difference between working and
+    not working on a live prediction: the next meeting is weeks in the future, so
+    a window ending on the meeting date contains no observations at all and every
+    daily market feature -- the most informative block in the matrix -- would come
+    back None and get median-imputed into neutrality.
+
+    Anchoring gives "the 10-day average as of the latest print", which is what a
+    desk means by it. On historical rows a daily series always has observations
+    within the window, so this changes nothing there; it only rescues future
+    dates and long gaps.
+    """
     if isinstance(obs, Panel):
         hi = obs.upto(when)
+        if not hi:
+            return None
+        cut = shift_days(obs[hi - 1].date, -days)
         vals = []
         for i in range(hi - 1, -1, -1):
             if obs[i].date < cut:
                 break
-            if obs[i].date <= when:
-                vals.append(obs[i].value)
+            vals.append(obs[i].value)
     else:
-        vals = [o.value for o in obs if cut <= o.date <= when]
+        vis = [o for o in obs if o.pub <= when and o.date <= when]
+        if not vis:
+            return None
+        cut = shift_days(vis[-1].date, -days)
+        vals = [o.value for o in vis if o.date >= cut]
     return sum(vals) / len(vals) if vals else None
 
 
