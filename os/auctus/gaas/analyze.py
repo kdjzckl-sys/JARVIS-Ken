@@ -307,7 +307,7 @@ def render(a):
         L.append("  %s contribute nothing because their best quartile is unobserved."
                  % ", ".join(a["stages_without_entitlement"]))
     if a["window"]["usable_for_claims"] and hf is not None and hf < 0.50:
-        L.append("  VERDICT: a 50%% cut is NOT demonstrable from this data. The firm's own")
+        L.append("  VERDICT: a 50% cut is NOT demonstrable from this data. The firm's own")
         L.append("           best quartile does not show that many removable days. Say so.")
     return "\n".join(L)
 

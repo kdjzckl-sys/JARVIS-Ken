@@ -1,7 +1,7 @@
 {
   "client": "demo-brokerage",
   "model": "re-listing",
-  "ran_at": "2026-09-16",
+  "ran_at": "2026-09-17",
   "gates": {
     "min_n_per_arm": 40,
     "min_exits_per_arm": 5,
@@ -56,7 +56,7 @@
       },
       "collinear_with": [],
       "disproof": "Median lead->contacted dwell is already under 1 day. Then the queue is not the problem and this line is free money for nobody.",
-      "updated": "2026-09-16",
+      "updated": "2026-09-17",
       "bh_threshold": 0.00398,
       "bh_tests_in_family": 7,
       "survives_fdr": false
@@ -100,7 +100,7 @@
       },
       "collinear_with": [],
       "disproof": "Attempt-count distribution already shows a median of 5+ touches before contact-or-dead. Then cadence is not the gap.",
-      "updated": "2026-09-16",
+      "updated": "2026-09-17",
       "bh_threshold": 0.00398,
       "bh_tests_in_family": 7,
       "survives_fdr": false
@@ -144,7 +144,7 @@
       },
       "collinear_with": [],
       "disproof": "Qualified records already carry all three fields inside 24h of contact. Then qualification is not where the days are.",
-      "updated": "2026-09-16",
+      "updated": "2026-09-17",
       "bh_threshold": 0.00398,
       "bh_tests_in_family": 7,
       "survives_fdr": true
@@ -188,7 +188,7 @@
       },
       "collinear_with": [],
       "disproof": "Qualified->appointment_set median is already under a day.",
-      "updated": "2026-09-16",
+      "updated": "2026-09-17",
       "bh_threshold": 0.00398,
       "bh_tests_in_family": 7,
       "survives_fdr": true
@@ -232,7 +232,7 @@
       },
       "collinear_with": [],
       "disproof": "No-show rate is under 10%. Then the reschedule tail is too thin to matter.",
-      "updated": "2026-09-16",
+      "updated": "2026-09-17",
       "bh_threshold": 0.00398,
       "bh_tests_in_family": 7,
       "survives_fdr": false
@@ -276,7 +276,7 @@
       },
       "collinear_with": [],
       "disproof": "Same-visit signature rate is already high. Then there is no deliberation tail to move.",
-      "updated": "2026-09-16",
+      "updated": "2026-09-17",
       "bh_threshold": 0.00398,
       "bh_tests_in_family": 7,
       "survives_fdr": false
@@ -320,7 +320,7 @@
       },
       "collinear_with": [],
       "disproof": "Signed->live median is already 2 days or less.",
-      "updated": "2026-09-16"
+      "updated": "2026-09-17"
     },
     {
       "intervention": "price-drift-monitor",
@@ -361,7 +361,7 @@
       },
       "collinear_with": [],
       "disproof": "Median time from first stale-listing signal to a price change is already inside 10 days.",
-      "updated": "2026-09-16"
+      "updated": "2026-09-17"
     },
     {
       "intervention": "transaction-coordinator",
@@ -402,7 +402,7 @@
       },
       "collinear_with": [],
       "disproof": "Under-contract dwell is already within 3 days of the 14-day floor.",
-      "updated": "2026-09-16"
+      "updated": "2026-09-17"
     },
     {
       "intervention": "clear-to-close-chaser",
@@ -443,7 +443,7 @@
       },
       "collinear_with": [],
       "disproof": "Cleared->closed dwell is already within 2 days of the 3-day floor.",
-      "updated": "2026-09-16"
+      "updated": "2026-09-17"
     },
     {
       "intervention": "db-reactivation",
@@ -484,7 +484,7 @@
       },
       "collinear_with": [],
       "disproof": "Reactivated contacts show the same lead->signed curve as cold leads. Then they are not warmer, they are just older.",
-      "updated": "2026-09-16",
+      "updated": "2026-09-17",
       "bh_threshold": 0.00398,
       "bh_tests_in_family": 7,
       "survives_fdr": false
@@ -493,6 +493,18 @@
   "history": [
     {
       "ran_at": "2026-09-16",
+      "tier_counts": {
+        "learning": 5,
+        "measured": 2,
+        "starved": 4
+      },
+      "measured": [
+        "ai-qualifier",
+        "direct-booking"
+      ]
+    },
+    {
+      "ran_at": "2026-09-17",
       "tier_counts": {
         "learning": 5,
         "measured": 2,

@@ -1,6 +1,6 @@
 # Tempo internal — demo-brokerage / re-listing
 
-_2026-09-16. Not for the client. Read the confounds._
+_2026-09-17. Not for the client. Read the confounds._
 
 ## Arrival
 

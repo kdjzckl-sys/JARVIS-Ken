@@ -72,13 +72,38 @@ def run(client, model_id):
     # 4 -- every arm the catalog scores must actually be recorded on deals.
     # This is exactly the PropSignal failure: the scorer read a column nothing
     # ever wrote, and returned zero in silence.
+    #
+    # On a CLIENT export the set splits in two and the difference is the whole
+    # point of the check. An arm that mapping.json CLAIMED and that never
+    # reached deals.jsonl is the PropSignal bug and still fails. An arm the
+    # client's CRM simply does not have was never claimed by anything -- that is
+    # a fact about the firm, not a broken joint, and it has one consequence
+    # worth stating out loud: that intervention can never be `measured` here, so
+    # every plan line resting on it stays a structural prior for the life of the
+    # engagement. Failing on it would train us to ignore a red seam check, which
+    # is worse than the thing the check was built to catch.
     recorded = set()
     for d in deals:
         recorded.update((d.get("arms") or {}).keys())
     declared = {iv["arm_field"] for iv in catalog}
     missing = sorted(declared - recorded)
-    s.check("every declared arm is recorded on deals", not missing,
-            "never written: %s" % missing if missing else "all %d present" % len(declared))
+
+    mapping = read_json(cdir / "mapping.json", default={}) or {}
+    claimed = set((mapping.get("arm_columns") or {}).values())
+    is_client_export = arrival.get("adapter") == "csv" and bool(claimed)
+
+    if is_client_export:
+        broken = sorted(a for a in missing if a in claimed)
+        absent = sorted(a for a in missing if a not in claimed)
+        s.check("every arm mapping.json claimed reached deals.jsonl", not broken,
+                "claimed but never written: %s" % broken if broken
+                else "all %d claimed arms present" % len(claimed))
+        s.warn("catalog arms this client's CRM does not carry", not absent,
+               "priors only, never measurable here: %s" % absent if absent
+               else "client carries the full catalog")
+    else:
+        s.check("every declared arm is recorded on deals", not missing,
+                "never written: %s" % missing if missing else "all %d present" % len(declared))
 
     # 5 -- an arm that is always on, or always off, is a column with no
     # information. Warn per arm; fail only if the learner has nothing at all.

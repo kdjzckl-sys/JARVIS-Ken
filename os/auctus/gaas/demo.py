@@ -20,12 +20,15 @@ report.py refuses to produce an unbannered client report when it finds one.
 
 Usage
   python demo.py --client demo-brokerage --n 420
+  python demo.py --as-export rehearsal.csv        # a raw, messy CRM export
 """
 import argparse
+import csv
+import io
 import os
 import random
 import sys
-from datetime import timedelta
+from datetime import date, timedelta
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from _lib import CLIENTS, HERE, read_json, today_et, write_json, write_jsonl
@@ -153,13 +156,148 @@ def generate(client, n, seed=20260916):
     return cdir
 
 
+# ---------------------------------------------------------------- raw export
+# The headers a CRM actually ships, plus the four traps intake.py has to survive.
+# Nothing here is cosmetic:
+#   "Contacted"        a second, sparser column for a stage that already has one
+#                      -- the CONTESTED path, which is the judgement that decides
+#                      whether the report measures a first touch or a recency field
+#   "Last Communication"  a recency date that must never become a stage
+#   "Closing Price"    a money column whose NAME reads as the closing stage
+#   "Lost Date"        a dead-deal marker, which belongs to conversion, not cycle
+# Date formats are deliberately inconsistent across columns, because they are.
+EXPORT_COLUMNS = [
+    ("lead",                  "Created",                "us_time"),
+    ("contacted",             "First Communication",    "us"),
+    ("qualified",             "Qualified On",           "name"),
+    ("appointment_set",       "Appt Scheduled",         "us"),
+    ("appointment_held",      "Listing Appointment",    "us"),
+    ("agreement_signed",      "Listing Agreement Date", "iso"),
+    ("live",                  "Date On Market",         "us"),
+    ("offer_accepted",        "Under Contract",         "us"),
+    ("contingencies_cleared", "Contingencies Cleared",  "us"),
+    ("closed",                "Closing Date",           "us"),
+]
+# Real catalog arm_fields only. An export column for an arm the catalog does not
+# score arrives 0/N degenerate and reads as missing data rather than as a naming
+# mistake -- which is how the first pass of this file wasted a learner slot.
+EXPORT_ARMS = {
+    "speed_to_lead":   "Auto Responder",
+    "ai_qualifier":    "ISA Assigned",
+    "direct_booking":  "Self Scheduled",
+    "launch_kit":      "Photos Ordered",
+    "tx_coordinator":  "TC Assigned",
+    "cadence_enforced": "Action Plan",
+}
+_MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun",
+        "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+
+
+def _fmt(d, style, rng):
+    if d is None:
+        return ""
+    if style == "iso":
+        return d.isoformat()
+    if style == "name":
+        return "%s %d, %d" % (_MON[d.month - 1], d.day, d.year)
+    if style == "us_time":
+        return "%d/%d/%d %d:%02d %s" % (d.month, d.day, d.year,
+                                        rng.choice([9, 10, 11, 1, 2, 7, 9]),
+                                        rng.randint(0, 59), rng.choice(["AM", "PM"]))
+    return "%02d/%02d/%d" % (d.month, d.day, d.year)
+
+
+def to_export(path, client="demo-brokerage", n=420, seed=20260916):
+    """Re-render the synthetic brokerage as a raw CRM export.
+
+    This is the rehearsal surface for intake.py, and it is the only honest way
+    to practise the handoff: the engine has never once seen a file it did not
+    write itself, and the file a client sends is the single place the whole
+    engagement can quietly go wrong. It carries the SYNTHETIC marker in its own
+    column so a stray copy cannot be mistaken for a client export.
+    """
+    rng = random.Random(seed + 7)
+    cdir = generate(client, n, seed)
+
+    per_deal = {}
+    for e in read_jsonl_rows(cdir / "events.jsonl"):
+        per_deal.setdefault(e["deal_id"], {})[e["stage"]] = e["at"]
+    arms_by_deal, cohort_by_deal = {}, {}
+    for d in read_jsonl_rows(cdir / "deals.jsonl"):
+        arms_by_deal[d["deal_id"]] = d.get("arms", {})
+        cohort_by_deal[d["deal_id"]] = d.get("cohort", {})
+
+    agents = ["A. Rivera", "M. Chen", "T. Okafor", "D. Walsh", "S. Petrova", "J. Kim"]
+    offices = ["Main", "North", "Waterfront"]
+    headers = (["Opportunity ID"] + [h for _, h, _ in EXPORT_COLUMNS]
+               + ["Contacted", "Last Communication", "Lost Date", "Closing Price",
+                  "Lead Source", "Assigned Agent", "Office"]
+               + sorted(EXPORT_ARMS.values()) + ["_SYNTHETIC"])
+
+    rows = []
+    for did in sorted(per_deal):
+        stages = per_deal[did]
+        arms = arms_by_deal.get(did, {})
+        row = {"Opportunity ID": did, "_SYNTHETIC": "GENERATED DATA -- NOT A REAL FIRM"}
+        last = None
+        for stage, header, style in EXPORT_COLUMNS:
+            at = stages.get(stage)
+            d = date(*[int(x) for x in at.split("-")]) if at else None
+            row[header] = _fmt(d, style, rng)
+            if d:
+                last = d
+        # The sparse duplicate: same event, logged a third of the time. Lower
+        # coverage is exactly what has to beat an equal name match.
+        c = stages.get("contacted")
+        row["Contacted"] = (_fmt(date(*[int(x) for x in c.split("-")]), "us", rng)
+                            if c and rng.random() < 0.33 else "")
+        row["Last Communication"] = _fmt(
+            last + timedelta(days=rng.randint(0, 30)) if last else None, "us", rng)
+        lost = stages.get("lost")
+        row["Lost Date"] = (_fmt(date(*[int(x) for x in lost.split("-")]), "us", rng)
+                            if lost else "")
+        row["Closing Price"] = ("$%s" % format(rng.randrange(310, 1450) * 1000, ",d")
+                                if stages.get("closed") else "")
+        row["Lead Source"] = cohort_by_deal.get(did, {}).get("source", "unknown")
+        row["Assigned Agent"] = rng.choice(agents)
+        row["Office"] = rng.choice(offices)
+        for arm, header in EXPORT_ARMS.items():
+            row[header] = "Yes" if arms.get(arm) else "No"
+        rows.append(row)
+
+    with io.open(path, "w", encoding="utf-8", newline="") as fh:
+        w = csv.DictWriter(fh, fieldnames=headers)
+        w.writeheader()
+        for r in rows:
+            w.writerow({h: r.get(h, "") for h in headers})
+    print("raw export -> %s  (%d rows x %d columns, SYNTHETIC)"
+          % (path, len(rows), len(headers)))
+    return path
+
+
+def read_jsonl_rows(path):
+    import json
+    out = []
+    with io.open(path, "r", encoding="utf-8-sig") as fh:
+        for line in fh:
+            line = line.strip()
+            if line:
+                out.append(json.loads(line))
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser(description="Tempo -- generate the synthetic demo brokerage")
     ap.add_argument("--client", default="demo-brokerage")
     ap.add_argument("--n", type=int, default=420)
     ap.add_argument("--seed", type=int, default=20260916)
+    ap.add_argument("--as-export", dest="as_export",
+                    help="also write a raw, messy CRM export to this path (for intake.py)")
     args = ap.parse_args()
-    generate(args.client, args.n, args.seed)
+    if args.as_export:
+        to_export(args.as_export, args.client, args.n, args.seed)
+    else:
+        generate(args.client, args.n, args.seed)
 
 
 if __name__ == "__main__":

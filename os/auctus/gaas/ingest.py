@@ -32,8 +32,8 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from _lib import (CLIENTS, REPO, parse_day, read_json, today_et,
-                  write_json, write_jsonl)
+from _lib import (CLIENTS, REPO, parse_day, parse_day_loose, read_json,
+                  today_et, write_json, write_jsonl)
 
 
 # ============================================================ lambo adapter
@@ -154,7 +154,17 @@ def adapter_csv(args):
     stage_cols = mapping["stage_columns"]
     arm_cols = mapping.get("arm_columns", {})
     cohort_cols = mapping.get("cohort_columns", {})
+    dayfirst = mapping.get("_dayfirst", {})
     truthy = {"1", "true", "yes", "y", "t", "on"}
+
+    # Client exports are parsed LOOSELY and our own stores strictly. `parse_day`
+    # takes ISO and nothing else, which is right for a file we wrote and wrong
+    # for one a CRM wrote -- `03/14/2025 9:41 AM` would return None on every row
+    # and the ingest would refuse on a perfectly good export, reading as "your
+    # data is unusable" when the truth is "our parser is narrow". So: loose here,
+    # and COUNT the cells that still did not parse, because a format this missed
+    # must show up in arrival.json rather than as a quietly shorter curve.
+    unparsed = Counter()
 
     events, deal_rows = [], []
     with io.open(path, "r", encoding="utf-8-sig", errors="replace", newline="") as fh:
@@ -167,9 +177,12 @@ def adapter_csv(args):
             if not did:
                 continue
             for col, stage in stage_cols.items():
-                day = parse_day(r.get(col))
+                raw = (r.get(col) or "").strip()
+                day = parse_day_loose(raw, dayfirst=bool(dayfirst.get(col)))
                 if day:
                     events.append({"deal_id": did, "at": day.isoformat(), "stage": stage})
+                elif raw:
+                    unparsed[col] += 1
             deal_rows.append({
                 "deal_id": did,
                 "title": did,
@@ -178,7 +191,8 @@ def adapter_csv(args):
                 "cohort": {name: (r.get(col) or "").strip() or "unknown"
                            for col, name in cohort_cols.items()},
             })
-    return events, deal_rows, {"export": str(path), "rows": len(deal_rows)}
+    return events, deal_rows, {"export": str(path), "rows": len(deal_rows),
+                               "unparsed_date_cells": dict(unparsed)}
 
 
 ADAPTERS = {"lambo": adapter_lambo, "csv": adapter_csv}
@@ -243,6 +257,12 @@ def main():
     for arm, c in sorted(arm_counts.items()):
         print("    %-22s %5d / %-5d %s" % (arm, c["on"], c["off"],
               "<- DEGENERATE, cannot learn" if min(c["on"], c["off"]) == 0 else ""))
+    bad = (extra or {}).get("unparsed_date_cells") or {}
+    if bad:
+        print("  UNPARSED DATE CELLS -- a format this parser does not read, not missing data:")
+        for col, n in sorted(bad.items(), key=lambda kv: -kv[1]):
+            print("    %-30s %5d cells" % (col[:30], n))
+        print("    Fix the parser or the export. Do NOT report a curve fitted around them.")
     print("  -> %s" % (cdir / "arrival.json"))
 
 

@@ -1,0 +1,359 @@
+{
+  "_what": "Column-name evidence for intake.py. Maps a stage in cycle-models.json to the header text a CRM export might use for it.",
+  "_why": "Every CRM produces one row per deal with one date column per stage, and none of them agree on names. This file is the translation table, and it is EVIDENCE, not a schema: an entry here proposes a column, it never proves one. intake.py still requires the column to parse as dates before it is allowed to become a stage.",
+  "_status": "Every crm_packs entry is UNVERIFIED -- inferred from public documentation and category convention, not from a real export Kenneth has held. A pack is a hint that raises a column's score; it can never map a column on its own. When a real export confirms one, move the confirmed headers into confirmed_from with the client id and the date.",
+  "_updated": "2026-09-17",
+  "stage_synonyms": {
+    "lead": [
+      "created",
+      "created date",
+      "created at",
+      "created time",
+      "date created",
+      "date added",
+      "added",
+      "registered",
+      "registered on",
+      "registration date",
+      "inquiry date",
+      "lead date",
+      "date received",
+      "first seen",
+      "opened",
+      "date of inquiry",
+      "signup date",
+      "capture date"
+    ],
+    "contacted": [
+      "first contact",
+      "first communication",
+      "first touch",
+      "date contacted",
+      "contacted",
+      "contact date",
+      "first call",
+      "first response",
+      "initial contact",
+      "first outreach",
+      "first spoke",
+      "connected",
+      "date of first contact"
+    ],
+    "qualified": [
+      "qualified",
+      "qualified date",
+      "date qualified",
+      "qualification date",
+      "pre-approved",
+      "pre approval date",
+      "consultation",
+      "needs analysis",
+      "discovery"
+    ],
+    "appointment_set": [
+      "appointment set",
+      "appt set",
+      "appointment scheduled",
+      "date appointment set",
+      "meeting scheduled",
+      "booked",
+      "date booked",
+      "scheduled",
+      "listing appointment set",
+      "appointment date set"
+    ],
+    "appointment_held": [
+      "appointment held",
+      "appt held",
+      "appointment date",
+      "listing appointment",
+      "meeting held",
+      "met",
+      "date met",
+      "presentation date",
+      "consultation held",
+      "showing appointment"
+    ],
+    "agreement_signed": [
+      "agreement signed",
+      "listing agreement",
+      "listing agreement date",
+      "listing signed",
+      "signed",
+      "date signed",
+      "contract signed",
+      "listing taken",
+      "taken date",
+      "executed",
+      "agreement date"
+    ],
+    "live": [
+      "live",
+      "went live",
+      "list date",
+      "listing date",
+      "on market",
+      "date on market",
+      "active date",
+      "mls entry",
+      "mls date",
+      "published",
+      "listed"
+    ],
+    "offer_accepted": [
+      "offer accepted",
+      "under contract",
+      "contract date",
+      "date under contract",
+      "pending",
+      "pending date",
+      "accepted",
+      "ratified",
+      "executed contract",
+      "uc date"
+    ],
+    "contingencies_cleared": [
+      "contingencies cleared",
+      "contingency removal",
+      "contingencies removed",
+      "inspection cleared",
+      "appraisal cleared",
+      "clear to close",
+      "financing cleared"
+    ],
+    "closed": [
+      "closed",
+      "closed date",
+      "close date",
+      "date closed",
+      "settlement",
+      "settlement date",
+      "closing",
+      "closing date",
+      "sold",
+      "sold date",
+      "funded",
+      "completion date"
+    ],
+    "showing_first": [
+      "first showing",
+      "showing date",
+      "date of first showing",
+      "first tour",
+      "toured",
+      "first property shown"
+    ],
+    "buyer_agreement": [
+      "buyer agreement",
+      "buyer agency agreement",
+      "bba",
+      "bba signed",
+      "representation agreement",
+      "buyer rep signed"
+    ],
+    "offer_written": [
+      "offer written",
+      "offer submitted",
+      "offer date",
+      "date offer made",
+      "offer made",
+      "wrote offer"
+    ]
+  },
+  "cohort_synonyms": {
+    "source": [
+      "source",
+      "lead source",
+      "lead type",
+      "origin",
+      "channel",
+      "referral source",
+      "campaign",
+      "utm source",
+      "lead origin"
+    ],
+    "agent": [
+      "agent",
+      "assigned agent",
+      "assigned to",
+      "owner",
+      "listing agent",
+      "agent name",
+      "assigned user",
+      "loan officer",
+      "salesperson"
+    ],
+    "office": [
+      "office",
+      "branch",
+      "team",
+      "location",
+      "market",
+      "region",
+      "division"
+    ],
+    "type": [
+      "type",
+      "property type",
+      "lead category",
+      "transaction type",
+      "deal type",
+      "side",
+      "client type",
+      "price band"
+    ]
+  },
+  "arm_synonyms": {
+    "_why": "An arm is a capability SOME deals already had -- an auto-responder that was on, an ISA who was assigned, a TC who was attached. Every key here is an arm_field in interventions.json, because an arm the catalog does not score is an arm the learner will never read: it arrives, goes degenerate, and looks like missing data.",
+    "speed_to_lead": [
+      "auto responder",
+      "autoresponder",
+      "instant response",
+      "auto text",
+      "speed to lead",
+      "auto reply",
+      "responded automatically"
+    ],
+    "ai_qualifier": [
+      "isa",
+      "isa assigned",
+      "inside sales agent",
+      "ai assistant",
+      "ai qualifier",
+      "qualifier",
+      "virtual assistant",
+      "chatbot"
+    ],
+    "direct_booking": [
+      "self scheduled",
+      "online booking",
+      "booked online",
+      "calendar link",
+      "self booked",
+      "scheduler used"
+    ],
+    "launch_kit": [
+      "launch kit",
+      "listing kit",
+      "marketing package",
+      "photos ordered",
+      "photography ordered",
+      "listing package"
+    ],
+    "tx_coordinator": [
+      "transaction coordinator",
+      "tc assigned",
+      "tc",
+      "coordinator assigned"
+    ],
+    "cadence_enforced": [
+      "action plan",
+      "drip campaign",
+      "smart campaign",
+      "sequence",
+      "on cadence",
+      "campaign enrolled",
+      "nurture",
+      "on plan"
+    ],
+    "no_show_recovery": [
+      "no show recovery",
+      "reschedule automation",
+      "no show follow up"
+    ],
+    "pre_appt_packet": [
+      "pre appointment packet",
+      "pre listing packet",
+      "cma sent",
+      "net sheet sent",
+      "pre appt packet"
+    ],
+    "db_reactivation": [
+      "database reactivation",
+      "reactivation campaign",
+      "past client campaign",
+      "sphere campaign"
+    ],
+    "ctc_chaser": [
+      "clear to close chaser",
+      "milestone reminders",
+      "closing reminders"
+    ],
+    "price_monitor": [
+      "price monitor",
+      "price alert",
+      "market watch",
+      "price review"
+    ]
+  },
+  "dead_stage_markers": {
+    "_why": "A deal that died did not get slow, it stopped. These columns mark the exit and the analyzer needs them out of the cycle figure and into the conversion figure. intake reports them; it does not map them as stages.",
+    "columns": [
+      "lost",
+      "lost date",
+      "date lost",
+      "dead",
+      "archived",
+      "unsubscribed",
+      "trash",
+      "disqualified",
+      "withdrawn",
+      "expired",
+      "cancelled",
+      "canceled",
+      "terminated",
+      "released"
+    ]
+  },
+  "confirmed_from": {
+    "_what": "Headers a REAL export actually carried, recorded after the fact. Only these are facts. Empty is the correct state until a client sends one."
+  },
+  "crm_packs": {
+    "_status": "UNVERIFIED -- see _status above. Detection hints only.",
+    "follow-up-boss": {
+      "fingerprint": [
+        "stage",
+        "assigned agent",
+        "last communication",
+        "first communication"
+      ],
+      "vendor": "Follow Up Boss"
+    },
+    "kvcore": {
+      "fingerprint": [
+        "date added",
+        "lead type",
+        "last contacted",
+        "smart campaign"
+      ],
+      "vendor": "kvCORE"
+    },
+    "sierra-interactive": {
+      "fingerprint": [
+        "registration date",
+        "last login",
+        "assigned to",
+        "site activity"
+      ],
+      "vendor": "Sierra Interactive"
+    },
+    "boomtown": {
+      "fingerprint": [
+        "registered on",
+        "lead source",
+        "assigned agent",
+        "last visit"
+      ],
+      "vendor": "BoomTown"
+    },
+    "lofty": {
+      "fingerprint": [
+        "created time",
+        "lead source",
+        "assigned to",
+        "stage"
+      ],
+      "vendor": "Lofty (formerly Chime)"
+    }
+  }
+}

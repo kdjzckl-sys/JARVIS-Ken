@@ -20,6 +20,7 @@ import io
 import json
 import math
 import os
+import re
 from datetime import datetime, timedelta
 from pathlib import Path
 
@@ -86,6 +87,72 @@ def parse_day(s):
     s = str(s).strip()[:10]
     try:
         return datetime.strptime(s, "%Y-%m-%d").date()
+    except ValueError:
+        return None
+
+
+_MONTHS = {m: i + 1 for i, m in enumerate(
+    ["jan", "feb", "mar", "apr", "may", "jun",
+     "jul", "aug", "sep", "oct", "nov", "dec"])}
+
+_ISO = re.compile(r"^(\d{4})[-/](\d{1,2})[-/](\d{1,2})")
+_NUM = re.compile(r"^(\d{1,2})[-/.](\d{1,2})[-/.](\d{2,4})")
+_MDY_NAME = re.compile(r"^([A-Za-z]{3,9})\.?\s+(\d{1,2}),?\s+(\d{4})")
+_DMY_NAME = re.compile(r"^(\d{1,2})[\s-]+([A-Za-z]{3,9})\.?[\s-]+(\d{4})")
+
+
+def parse_day_loose(s, dayfirst=False):
+    """Parse a date the way a CRM actually exports one. Client exports only.
+
+    `parse_day` accepts ISO and nothing else, which is correct for our own
+    stores because we write them. It is wrong for an inbound export: Follow Up
+    Boss ships `03/14/2025 9:41 AM`, kvCORE ships `3/14/2025`, a Sierra report
+    ships `Mar 14, 2025`. Every one of those returns None from the strict
+    parser, which would produce an ingest of zero events on a perfectly good
+    export and read as "your CRM data is unusable."
+
+    Returns a date or None. Never raises. `dayfirst` flips the ambiguous
+    d/m vs m/d reading -- intake.py decides that per column from evidence
+    (a value with a component > 12) rather than assuming.
+    """
+    if s is None:
+        return None
+    s = str(s).strip()
+    if not s or s.lower() in ("none", "null", "n/a", "na", "-", "0000-00-00"):
+        return None
+
+    m = _ISO.match(s)
+    if m:
+        y, mo, d = (int(x) for x in m.groups())
+    else:
+        m = _NUM.match(s)
+        if m:
+            a, b, y = (int(x) for x in m.groups())
+            if y < 100:
+                y += 2000 if y < 70 else 1900
+            # An explicit >12 component settles the order regardless of the hint.
+            if a > 12:
+                d, mo = a, b
+            elif b > 12:
+                mo, d = a, b
+            else:
+                d, mo = (a, b) if dayfirst else (b, a)
+        else:
+            m = _MDY_NAME.match(s)
+            if m:
+                name, d, y = m.group(1), int(m.group(2)), int(m.group(3))
+                mo = _MONTHS.get(name[:3].lower(), 0)
+            else:
+                m = _DMY_NAME.match(s)
+                if not m:
+                    return None
+                d, name, y = int(m.group(1)), m.group(2), int(m.group(3))
+                mo = _MONTHS.get(name[:3].lower(), 0)
+
+    if not (1 <= mo <= 12) or not (1 <= d <= 31) or not (1900 <= y <= 2100):
+        return None
+    try:
+        return datetime(y, mo, d).date()
     except ValueError:
         return None
 

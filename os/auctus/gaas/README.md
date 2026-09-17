@@ -110,6 +110,7 @@ stage advancement is the label (not closed-won), and `seam_check.py` raises.
 ## 5. Pipeline
 
 ```
+intake.py     raw export        -> mapping.json + intake.json   THE HANDOFF GATE
 ingest.py     CRM export        -> events.jsonl + deals.jsonl + arrival.json
 analyze.py    survival curves   -> analysis.json    cycle time, entitlement, removable
 learn.py      log-rank + FDR    -> effects.json     THE LEARNING LAYER
@@ -117,6 +118,20 @@ plan.py       the three rules   -> plan.json        what to build, and the verdi
 report.py     two documents     -> report-client.md + report-internal.md
 seam_check.py ten assertions    -> exit 1 on any broken joint
 ```
+
+`intake.py` sits in front of the chain because the export is where a paid week
+quietly goes wrong. A cycle time computed off `Last Contacted` instead of
+`First Contact` is not wrong in any way the survival maths can catch — every
+gate downstream passes, the seam check is green, and the number is meaningless.
+So intake maps the export against `crm-aliases.json`, and three rules do the
+work: **a name only proposes a column, the values promote it** (a `Closing
+Price` full of dollars is not the closing stage); **a two-candidate stage is
+never resolved in silence** (the loser is printed as CONTESTED and coverage
+breaks the tie); and **a thin export returns REFUSE on day one** — no entry
+stage, under 40 dated opportunities, under two quarters of window, or no
+dead-deal column, and the exit code is non-zero. It also reads d/m vs m/d per
+column from the data rather than assuming, and says which columns nothing in
+them ever settles.
 
 Run it all: `python gaas.py run --client <id> --adapter <lambo|csv|synthetic> --model <id>`
 
@@ -126,15 +141,33 @@ Run it all: `python gaas.py run --client <id> --adapter <lambo|csv|synthetic> --
 | `interventions.json` | The catalog. Every entry names the one stage it attacks, a prior share, and what would disprove it. |
 | `_lib.py` | Kaplan-Meier, log-rank, RMST, io hygiene. No dependencies outside the standard library. |
 | `demo.py` | The synthetic brokerage. Stamps `synthetic.json`; every report it produces carries a SYNTHETIC banner. |
+| `crm-aliases.json` | Column-name evidence for intake. Every CRM pack in it is UNVERIFIED and labelled so — a pack raises a column's score, it can never map one on its own. |
 | `test_gaas.py` | 18 adversarial tests. Each one encodes a way to report a good number that is not true. |
+| `test_intake.py` | 20 more, one layer earlier: ways to measure the WRONG COLUMN and then report an honest number about it. |
 | `clients/<id>/` | One directory per engagement. Class A — client PII lives here. |
 
 ### Onboarding a real client
 
 1. Their CRM export as one row per deal, one date column per stage.
-2. `clients/<id>/mapping.json` translating their column names — see `ingest.py`.
+2. `python intake.py --client <id> --file export.csv` — writes `mapping.json`,
+   or refuses and says exactly what the export is missing. **Read `intake.json`
+   and settle every CONTESTED stage with the client before step 3.** That is the
+   one judgement the rest of the chain cannot check for you.
 3. `python gaas.py run --client <id> --adapter csv --model re-listing`
 4. Read `report-internal.md` before `report-client.md`. Always.
+
+Rehearse the whole handoff on data that describes nobody:
+
+```
+python demo.py --client rehearsal --as-export rehearsal.csv
+python intake.py --client rehearsal --file rehearsal.csv
+python gaas.py run --client rehearsal --adapter csv --model re-listing --file rehearsal.csv
+```
+
+The generated export carries the four traps a real one carries — a sparse
+duplicate column for a stage that already has one, a recency date, a money
+column named like a stage, and a dead-deal marker — and the round-trip test
+asserts it reaches the same curve as the canonical store.
 
 ---
 
@@ -149,6 +182,11 @@ Run it all: `python gaas.py run --client <id> --adapter <lambo|csv|synthetic> --
 - **Client data is Class A.** It never leaves Anthropic, and the engine itself
   needs no model at all — it is deterministic Python, which is the cheapest
   route in the catalog and the only one with no egress surface.
+- **A client export is parsed loosely and our own stores strictly.** `parse_day`
+  takes ISO because we write those files; `parse_day_loose` reads what a CRM
+  actually ships. Cells that still do not parse are COUNTED into `arrival.json`
+  rather than dropped — a date format we cannot read must never look like a
+  client whose data is thin.
 - **The baseline is frozen at engagement start** and the stage definitions with
   it. A cycle that shortens because "contacted" started counting voicemails is
   the oldest trick in this category.

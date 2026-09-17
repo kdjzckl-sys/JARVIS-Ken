@@ -1,7 +1,7 @@
 {
   "client": "demo-brokerage",
   "model": "re-listing",
-  "asof": "2026-09-16",
+  "asof": "2026-09-17",
   "deals_seen": 420,
   "headline_window": [
     "lead",
