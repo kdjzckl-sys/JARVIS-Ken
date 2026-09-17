@@ -14,7 +14,8 @@
     "_max_boilerplate_why": "A hard fail, not a component. Above roughly a quarter shared 5-grams, two recipients comparing notes are reading the same email -- and a weighted average lets a strong anchor sentence buy that back, which is exactly the trade this layer exists to refuse.",
     "hard_fail_over_length": true,
     "_over_length_why": "Length is the ONLY lever in this layer with measured data behind it (monotonic decline across three buckets, n=6337). Being 10 words over is cheap to fix and expensive to ignore, so it fails rather than warns. Being UNDER the band only warns -- short has no measured penalty.",
-    "_why": "Not tuned against replies -- this lane has sent zero. These are the levels at which a human reader stops being able to tell a message from its batch. Re-derive them the moment learn.py has outcomes; until then they are conventions, not findings."
+    "_why": "Not tuned against replies -- this lane has sent zero. These are the levels at which a human reader stops being able to tell a message from its batch. Re-derive them the moment learn.py has outcomes; until then they are conventions, not findings.",
+    "_word_floor_why": "Floors sit at 25 words, which is a sanity check rather than a target. They were 45-90 until 2026-09-17, when they fired on 64 of 95 real drafts: the measured prior says shorter is monotonically better, there is no evidence for any floor, and 'the ask is missing' -- the thing a floor was standing in for -- is now detected directly. A warning that fires on two thirds of the corpus teaches the reader to skip the list."
   },
   "measured_priors": {
     "length": {
@@ -82,7 +83,7 @@
         "resume"
       ],
       "word_band": [
-        55,
+        25,
         100
       ],
       "opening_move": "one specific question about the mechanics of their desk that a non-practitioner could not have written",
@@ -118,7 +119,7 @@
         "resume"
       ],
       "word_band": [
-        45,
+        25,
         100
       ],
       "opening_move": "a question about a tradeoff on their product, framed so a wrong answer from you is visible and correctable",
@@ -153,7 +154,7 @@
         "referral"
       ],
       "word_band": [
-        60,
+        25,
         100
       ],
       "opening_move": "a claim about their business you are willing to be wrong about -- stated as a claim, not as a question",
@@ -186,7 +187,7 @@
         "call"
       ],
       "word_band": [
-        55,
+        25,
         100
       ],
       "opening_move": "one line that could only have been written by someone who read what they said or built, then either a question answerable in two lines or an institutional invitation",
@@ -222,7 +223,7 @@
         "call"
       ],
       "word_band": [
-        60,
+        25,
         100
       ],
       "requires": {
@@ -264,7 +265,7 @@
         "resume"
       ],
       "word_band": [
-        55,
+        25,
         100
       ],
       "opening_move": "the specific overlap -- same fund, same professor, same course, same seat you now hold -- named precisely enough that it could not be said to another alum",
@@ -296,7 +297,7 @@
         "referral"
       ],
       "word_band": [
-        45,
+        25,
         90
       ],
       "opening_move": "name the office hour you are coming to and the one question you are bringing",
@@ -326,7 +327,7 @@
         "referral"
       ],
       "word_band": [
-        80,
+        25,
         160
       ],
       "band_note": "The only level allowed past 100 words. This is an internal colleague-style email, not cold outreach, and the length prior was measured on cold sends.",
@@ -356,7 +357,7 @@
       ],
       "forbidden_why": "you cannot size an ask to a seat you have not mapped",
       "word_band": [
-        55,
+        25,
         100
       ],
       "evidence": []
@@ -377,7 +378,7 @@
       "allow_no_ask": true,
       "_allow_no_ask_why": "followup-t2 is a RELEASE. It deliberately asks for nothing, which is the only message in the sequence that costs the recipient nothing -- and the one most likely to be answered. Scoring it as 'no ask detected' would push it back toward being a nudge.",
       "word_band": [
-        30,
+        25,
         110
       ],
       "cadence": "+5 business days, then +10. Two follow-ups, then stop.",
@@ -396,5 +397,14 @@
     "associate",
     "md"
   ],
-  "work_order_why": "Ordered by what the seat can actually change for a sophomore at a non-target, not by how senior it sounds. The current outbox is the exact inversion of this list: 6 MDs and 2 VPs, and nothing in the top four rows."
+  "work_order_why": "Ordered by what the seat can actually change for a sophomore at a non-target, not by how senior it sounds. The current outbox is the exact inversion of this list: 6 MDs and 2 VPs, and nothing in the top four rows.",
+  "aliases": {
+    "ed": "vp",
+    "director": "vp",
+    "executive director": "vp",
+    "managing director": "md",
+    "svp": "vp",
+    "avp": "associate"
+  },
+  "_aliases_why": "Tier strings that arrive from the spreadsheet import and from title backfill. An unmapped tier fell through to score.py's hard-coded band and an empty allowed_asks, so it scored 50 on level fit and was measured against the wrong word band -- wrong, and silent about it."
 }

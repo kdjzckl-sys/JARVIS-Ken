@@ -268,6 +268,11 @@ def _anchor_in(anchor, body):
 
 def signal_score(body, subject, level, levels, anchors, boiler):
     toks = words(body)
+    # Resolve a tier alias first: `ed` and `director` are the seat levels.json
+    # labels "VP / ED", and an unmapped tier fell through to the hard-coded band
+    # and an empty allowed_asks -- scored wrong, and silent about it.
+    raw_level = level
+    level = levels.get("aliases", {}).get((level or "").strip().lower(), level)
     lv = levels.get("levels", {}).get(level, {})
     asks = detect_asks(body)
     kinds = {a["kind"] for a in asks}
@@ -353,6 +358,8 @@ def signal_score(body, subject, level, levels, anchors, boiler):
         "falsifiable_detail": falsifiable,
         "reciprocity": reciprocity,
         "exit_ramp": exit_ramp,
+        "level": level,
+        "level_raw": raw_level,
         "word_band": band,
         "in_band": in_band,
         "fatal": fatal,
@@ -436,8 +443,11 @@ def score_batch(items, lex, levels, thresholds):
         s = signal_score(it["body"], it.get("subject", ""), it.get("level", "unknown"),
                          levels, it.get("anchors", []), boiler)
         v, fixes = verdict(m, s, thresholds)
+        # The RESOLVED level, not the raw tier string: a row that says "director"
+        # while being scored as vp would group wrong in learn.py's rate tables.
         out.append({"id": it.get("id", "item%d" % i),
-                    "level": it.get("level", "unknown"),
+                    "level": s.get("level") or it.get("level", "unknown"),
+                    "level_raw": it.get("level", "unknown"),
                     "mass": m, "signal": s, "verdict": v, "fixes": fixes})
     return out
 

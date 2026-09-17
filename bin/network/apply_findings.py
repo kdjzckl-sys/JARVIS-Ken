@@ -103,6 +103,31 @@ EXONERATE = re.compile(
     r"|published,?\s+not|use\s+this\s+one|plain\s*text|first-party|plaintext",
     re.I)
 
+# An IMPERATIVE ban outranks every exoneration in the same sentence, and this
+# rule exists because its absence inverted three files on 2026-09-17.
+#
+# `EXONERATE`'s first branch is `not\s+(a\s+)?construct`. That was written for
+# "this address is NOT A CONSTRUCTED one" -- but it also matches the literal
+# string "do NOT CONSTRUCT", which is the single most common way a file writes
+# the ban. So the sentence
+#
+#     "Do not construct gareth.davies@santander.us"
+#
+# exonerated itself, the harvester promoted the address it forbade into
+# `email:`, and `channel_verified` was raised to `verified` for an address
+# nobody had ever retrieved. Three contact files written that morning carried a
+# fabricated address as a cleared send channel.
+#
+# The discriminator is grammatical: an exoneration uses the PARTICIPLE about an
+# address that exists ("not a constructed address", "retrieved, not
+# constructed"); a ban uses the IMPERATIVE VERB aimed at the reader ("do not
+# construct"). When the imperative is present, the file is instructing, and an
+# instruction wins.
+IMPERATIVE_BAN = re.compile(
+    r"\b(do\s*not|don'?t|never|must\s+not|do\s+NOT)\s+"
+    r"(use|construct|guess|send|email|write|mail)\b",
+    re.I)
+
 
 def _sentences(text):
     """Crude sentence split that keeps offsets. Good enough for this job."""
@@ -137,6 +162,11 @@ def refused(body, addr):
             continue
         own = body[spans[idx][0]:spans[idx][1]]
         prev = body[spans[idx - 1][0]:spans[idx - 1][1]] if idx else ""
+        # Precedence, and the order is the fix: an imperative ban in the
+        # address's own sentence is the file instructing the reader, and it
+        # outranks any contrastive phrase sitting in the same sentence.
+        if IMPERATIVE_BAN.search(own):
+            return True
         if EXONERATE.search(own):
             continue
         if REFUSAL.search(own) or REFUSAL.search(prev):
