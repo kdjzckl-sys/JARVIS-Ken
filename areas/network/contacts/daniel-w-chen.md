@@ -15,18 +15,18 @@ next_touch: 2026-09-16
 priority: high
 pirate_overlap: false
 # Channel block
-email: ""
-email_source: ""
-email_verified: ""
+email: daniel@mylifenote.ai
+email_source: "https://mylifenote.ai/"
+email_verified: 2026-09-17
 email_pattern: ""
 email_pattern_basis: ""
 linkedin: ""
 phone: ""
 inbox: ""
-channel: unspecified
+channel: email
 channel_source: ""
-channel_verified: none
-channel_checked: ""
+channel_verified: verified
+channel_checked: 2026-09-17
 source_urls:
   - https://blog.mylifenote.ai/life-note-is-safer-and-yours/
 ---

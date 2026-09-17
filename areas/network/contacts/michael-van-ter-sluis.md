@@ -15,18 +15,18 @@ next_touch: 2026-10-01
 priority: high
 pirate_overlap: false
 # Channel block
-email: ""
-email_source: ""
-email_verified: ""
+email: mikevts@njit.edu
+email_source: "https://people.njit.edu/profile/mikevts  [CAVEAT 2026-09-17: retrieved from NJIT site search; the live profile now returns 'Profile Not Found' and he is off the current Provost advisory-council roster, so the mailbox MAY BE DEPROVISIONED. njit.edu does accept mail (MX -> smtp.google.com, checked 2026-09-17), so the risk is a bounce, not a stranger. He is still live on njii.com as VP Entrepreneurship - expect to fall back to NJII if this bounces.]"
+email_verified: 2026-09-17
 email_pattern: ""
 email_pattern_basis: ""
 linkedin: ""
 phone: ""
 inbox: ""
-channel: unspecified
+channel: email
 channel_source: ""
-channel_verified: none
-channel_checked: ""
+channel_verified: verified
+channel_checked: 2026-09-17
 blocked_by: ""
 channel: linkedin
 source_urls:

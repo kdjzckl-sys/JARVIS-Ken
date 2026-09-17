@@ -20,7 +20,7 @@ email_pattern: ""
 email_pattern_basis: ""
 linkedin: "https://www.linkedin.com/in/annie-seelaus-bb042717/"
 phone: ""
-inbox: ""
+inbox: contact@rseelaus.com
 channel: linkedin
 channel_source: "https://www.linkedin.com/in/annie-seelaus-bb042717/"
 channel_verified: verified

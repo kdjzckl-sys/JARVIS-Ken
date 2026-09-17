@@ -23,10 +23,10 @@ email_pattern: ""
 email_pattern_basis: ""
 linkedin: ""
 phone: ""
-inbox: ""
+inbox: hello@tomo.ai
 channel: unspecified
 channel_source: ""
-channel_verified: none
+channel_verified: routed
 channel_checked: ""
 source_urls:
   - https://pulse2.com/tomo-raises-5-million-seed-round-led-by-bain-capital-ventures/

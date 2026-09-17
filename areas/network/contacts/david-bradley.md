@@ -11,8 +11,8 @@ status: connected-no-reply
 sourced: 2026-09-17
 first_touch: 2026-04-10
 last_touch: 2026-04-10
-next_touch: 2026-09-29
-priority: medium
+next_touch: 2026-09-25
+priority: high
 pirate_overlap: false
 email: ""
 email_pattern: ""
@@ -79,18 +79,23 @@ nothing specific at all.
 **The comparison is the lesson and it is worth stating plainly: the personalised version got a
 phone call, the generic version got silence, and they went to two men in the same building.**
 
-## 🚩 Rank: THIRD, and deliberately behind the other two
+## 🚩 Rank: THIRD — and UNGATED on 2026-09-17 at Kenneth's instruction
 
 He is the weakest of the three Santander threads because there is **no reply to build on and no
 shared institution** — no Seton Hall tie is known, no SMIF tie, nothing but a cold accept.
 
-**Do not send him the Santander-window message.** Three notes into one firm inside two weeks, from
-a sophomore, about the same program, is the pattern that gets a person marked as a spammer — and
-Bracco and McNeilly are the two who can actually answer.
+**The original hold was: send only after Bracco or Ryan McNeilly replies, and no earlier than
+2026-09-29.** Kenneth's stated goal on 2026-09-17 is to reach Santander MDs **before the
+application window opens**, and the window is a September–October month-granularity range with no
+published day. **Waiting on a reply that may never come, to send inside a window that may already
+have opened, is the wrong risk.** The hold is released.
 
-**Send this one only after at least one of the other two replies, and no earlier than 2026-09-29.**
+**What the hold was protecting against still applies and is handled by spacing, not by gating:**
+three notes into one building inside a week is the pattern that gets a sophomore marked as a
+pipeline. **Bracco 09-18 → Ryan McNeilly 09-22 → Bradley 09-25.** A week between the first and the
+third, and three visibly different questions. **Do not compress further.**
 
-## Draft — LinkedIn message. HOLD until 2026-09-29, and only if Bracco or McNeilly has replied.
+## Draft — LinkedIn message. Send 2026-09-25. No longer gated on a reply.
 
 > Mr. Bradley — Kenneth Lionel. I sent you a generic note in April and you were right to ignore it.
 > Here is a specific one.

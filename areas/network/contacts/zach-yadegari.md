@@ -15,18 +15,18 @@ next_touch: 2026-10-01
 priority: high
 pirate_overlap: false
 # Channel block
-email: ""
-email_source: ""
-email_verified: ""
+email: zach@flowalarmclock.com
+email_source: "https://flowalarmclock.com/policies/terms-of-service"
+email_verified: 2026-09-17
 email_pattern: ""
 email_pattern_basis: ""
 linkedin: ""
 phone: ""
 inbox: ""
-channel: unspecified
+channel: email
 channel_source: ""
-channel_verified: none
-channel_checked: ""
+channel_verified: verified
+channel_checked: 2026-09-17
 source_urls:
   - https://techcrunch.com/events/techcrunch-disrupt/speakers/
 ---

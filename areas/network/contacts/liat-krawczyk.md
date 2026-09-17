@@ -16,18 +16,18 @@ blocked_by: retrieved-channel
 priority: high
 pirate_overlap: false
 # Channel block
-email: ""
-email_source: ""
-email_verified: ""
+email: liat@princeton.edu
+email_source: "https://njaihub.org/about/leadership"
+email_verified: 2026-09-17
 email_pattern: ""
 email_pattern_basis: ""
 linkedin: ""
 phone: ""
 inbox: ""
-channel: unspecified
+channel: email
 channel_source: ""
-channel_verified: none
-channel_checked: ""
+channel_verified: verified
+channel_checked: 2026-09-17
 source_urls:
   - https://www.princeton.edu/news/2025/12/15/nj-ai-hub-selects-plug-and-play-operate-its-regional-ai-accelerator
 ---

@@ -15,18 +15,18 @@ next_touch: ""
 priority: medium
 pirate_overlap: false
 # Channel block
-email: ""
-email_source: ""
-email_verified: ""
+email: eleanor.kubacki@efkgroup.com
+email_source: "https://www.gsaelibrary.gsa.gov/ElibMain/contractorInfo.do?contractNumber=47QRAA20D0020&contractorName=EFK+GROUP%2C+LLC.&executeQuery=YES"
+email_verified: 2026-09-17
 email_pattern: ""
 email_pattern_basis: ""
 linkedin: ""
 phone: ""
 inbox: ""
-channel: unspecified
+channel: email
 channel_source: ""
-channel_verified: none
-channel_checked: ""
+channel_verified: verified
+channel_checked: 2026-09-17
 blocked_by: "lane throughput — auctus has 5 overdue unsent staged touches (anthony-russo 08-20, emily-wood 08-20, peter-wakiyama 08-18, christopher-stout 08-26, jim-kirkos 08-27)"
 source_urls:
   - https://njbiz.com/njbiz-ai-panel-business-strategy-cybersecurity/

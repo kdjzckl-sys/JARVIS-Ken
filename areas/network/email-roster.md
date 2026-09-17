@@ -23,12 +23,12 @@ Four tiers, and the difference between the first two is the whole point:
 
 | Lane | VERIFIED | PATTERN | ORG | NONE | Total |
 |---|---|---|---|---|---|
-| `s-and-t` | 28 | 45 | 24 | 50 | 147 |
-| `auctus` | 30 | 1 | 10 | 5 | 46 |
+| `s-and-t` | 28 | 52 | 25 | 45 | 150 |
+| `auctus` | 33 | 1 | 10 | 2 | 46 |
 | `college` | 11 | 2 | 2 | 4 | 19 |
 | `faculty` | 17 | 1 | 0 | 0 | 18 |
-| `alt-ego` | 10 | 1 | 4 | 5 | 20 |
-| **TOTAL** | **96** | **50** | **40** | **64** | **250** |
+| `alt-ego` | 12 | 1 | 5 | 2 | 20 |
+| **TOTAL** | **101** | **57** | **42** | **53** | **253** |
 
 ## `s-and-t`
 
@@ -65,7 +65,7 @@ Four tiers, and the difference between the first two is the whole point:
 | Yelena Shulyatyeva | The Conference Board (New York, NY) | medium | `yshulyatyeva@tcb.org` |
 | Dana M. Peterson | The Conference Board | low | `dpeterson@tcb.org` |
 
-### Pattern — hypothesis, do not send (45)
+### Pattern — hypothesis, do not send (52)
 
 | Name | Firm | Pri | Address |
 |---|---|---|---|
@@ -76,27 +76,33 @@ Four tiers, and the difference between the first two is the whole point:
 | Cate Clancy | JPMC | high | `cate.clancy@jpmorgan.com` |
 | Cheryl Lynn Glory | Morgan Stanley & Co. LLC | high | `cheryl.glory@morganstanley.com` |
 | Devin Fitzgerald | JPM Priv. Bank | high | `devin.fitzgerald@jpmorgan.com` |
+| Emir Erkenkalkan | Royce Investment Partners (745 Fifth Avenue, New Yor | high | `eerkenkalkan@royceinvest.com` |
 | Helene Sing | JPMC | high | `helene.sing@jpmorgan.com` |
 | Jason Doneger | JPMC | high | `jason.doneger@jpmorgan.com` |
+| Jason Philosophos | Sidoti & Company, LLC | high | `jphilosophos@sidoti.com` |
 | Jeff Garofano | Federal Reserve Bank of New York | high | `jeff.garofano@ny.frb.org` |
 | Jody Parker | JPM Chase | high | `jody.parker@jpmorgan.com` |
 | Joseph Belfatto | Simon Quick Advisors, LLC (Morristown, NJ) | high | `jbelfatto@simonquickadvisors.com` |
 | Joseph Bracco | JPMC | high | `joseph.bracco@jpmorgan.com` |
 | Katie Kolchin, CFA | SIFMA (Securities Industry and Financial Markets Ass | high | `kkolchin@sifma.org` |
 | Katie Mullen | J.P. Morgan Asset Management (New York, NY) | high | `katie.mullen@jpmorgan.com` |
+| Kristina Ruggeri | Argus Research | high | `kruggeri@argusresearch.com` |
 | Matthew Raskin | Deutsche Bank | high | `matthew.raskin@db.com` |
 | Michael Chizmar | Palisade Capital Management | high | `mchizmar@palcap.com` |
+| Michael Perilli | MacKay Shields LLC (New York, NY) — a New York Life  | high | `michael.perilli@mackayshields.com` |
 | Micheal Brown | JPM Chase | high | `micheal.brown@jpmorgan.com` |
 | Phil Mackintosh | Nasdaq, Inc. | high | `phil.mackintosh@nasdaq.com` |
 | Raisa Ojeda | Peak6 | high | `rojeda@peak6.com` |
 | Reid Noch | TD Securities | high | `reid.noch@tdsecurities.com` |
 | Robert R. Teeter | Silvercrest Asset Management Group (New York, NY) | high | `rteeter@silvercrestgroup.com` |
 | Sarah Hart | JPMorgan Chase | high | `sarah.hart@jpmorgan.com` |
+| Steven V. Tan | Westchester Capital Management, LLC (an investment m | high | `stan@mergerfund.com` |
 | Vina (Tailor) Reddy | BlackRock | high | `vina.reddy@blackrock.com` |
 | Will Aarons | Federal Reserve Bank of New York | high | `william.aarons@ny.frb.org` |
 | Aliyah Sahqani | Office of the New York City Comptroller — Bureau of  | medium | `asahqan@comptroller.nyc.gov` |
 | Beck Pierce | Federal Reserve Bank of New York | medium | `beck.pierce@ny.frb.org` |
 | Dirk Willer | Citigroup Global Markets Inc. — FINRA CRD 5030637, s | medium | `dirk.willer@citi.com` |
+| Elena Khoziaeva, CFA | Bridgeway Capital Management (20 Greenway Plaza, Sui | medium | `ekhoziaeva@bridgeway.com` |
 | Ibrahima Diagne | Federal Reserve Bank of New York | medium | `ibrahima.diagne@ny.frb.org` |
 | Ivan Sirotkin | BNP Paribas | medium | `ivan.sirotkin@us.bnpparibas.com` |
 | Jason Bram | Office of the New York City Comptroller — Bureau of  | medium | `jbram@comptroller.nyc.gov` |
@@ -110,12 +116,13 @@ Four tiers, and the difference between the first two is the whole point:
 | Samir Popatlal Patel | Nomura Securities International, Inc. | medium | `samir.patel@nomura.com` |
 | Shoaib Khan | State of New Jersey — Department of the Treasury, Di | medium | `shoaib.khan@treas.nj.gov` |
 | Sneha Parthasarathy | Federal Reserve Bank of New York | medium | `sneha.parthasarathy@ny.frb.org` |
+| William M. Collopy | Royce Investment Partners (745 Fifth Avenue, New Yor | medium | `wcollopy@royceinvest.com` |
 | Yesim Tokat-Acikel, Ph.D. | Principal Asset Management | medium | `tokat-acikel.yesim@principal.com` |
 | Jonathan Siegel | Office of the New York City Comptroller — Bureau of  | low | `jsiegel@comptroller.nyc.gov` |
 | Krista Olson | Office of the New York City Comptroller — Bureau of  | low | `kolson@comptroller.nyc.gov` |
 | Stephen Corson | Office of the New York City Comptroller — Bureau of  | low | `scorson@comptroller.nyc.gov` |
 
-### Org inbox only — reaches the firm, not the person (24)
+### Org inbox only — reaches the firm, not the person (25)
 
 | Name | Firm | Pri | Address |
 |---|---|---|---|
@@ -135,6 +142,7 @@ Four tiers, and the difference between the first two is the whole point:
 | Stephen M. Liberatore, CFA | Nuveen | high | `media-inquiries@nuveen.com` |
 | Tom Kosinski | Stembrook Asset Management, LLC | high | `info@stembrook.com` |
 | William Joseph Gildea IV | CJS Securities, Inc. — 50 Main Street, Suite 325, Wh | high | `info@cjs-securities.com` |
+| Annie Seelaus | R. Seelaus & Co., Inc. — Summit, New Jersey | medium | `contact@rseelaus.com` |
 | David Knutson | S&P Global | medium | `nauser@fiasi.org` |
 | James Pruskowski | Hennion & Walsh, Inc. | medium | `info@hennionandwalsh.com` |
 | Juan Sebastian Agudelo | Core Spaces | medium | `alumniboard@shu.edu` |
@@ -144,13 +152,15 @@ Four tiers, and the difference between the first two is the whole point:
 | Mike Colonnese | H.C. Wainwright & Co., LLC (New York, NY) | medium | `info@hcwco.com` |
 | Paul Johnson | Fordham University — Gabelli Center for Global Secur | medium | `gabellicenter@fordham.edu` |
 
-### No address found (50)
+### No address found (45)
 
 | Name | Firm | Pri | LinkedIn |
 |---|---|---|---|
 | Abe Ejilemele | Two Sigma | high | yes |
 | Aisling Ryan | StoneX Group Inc | high | — |
+| Albert Savastano, CFA, CPA | Lazard Asset Management (LinkedIn-stated; NOT in FIN | high | — |
 | Andrea T. | JPMC | high | — |
+| Anthony Rizzo | J.P. Morgan (LinkedIn-stated; NOT found in FINRA Bro | high | yes |
 | Ashley Ye | Goldman Sachs | high | — |
 | C. Penn Redpath | JPM Priv. Bank | high | — |
 | Christine Cappabianca | Voya Investment Management (splits time between New  | high | yes |
@@ -158,50 +168,43 @@ Four tiers, and the difference between the first two is the whole point:
 | David Silber | Citadel Securities, LLC | high | yes |
 | Dickson Pau | First Manhattan (New York, NY) | high | yes |
 | Edward N.W. Aw | Bessemer Trust | high | — |
-| Emir Erkenkalkan | Royce Investment Partners (745 Fifth Avenue, New Yor | high | — |
 | Erin Lyons | CreditSights | high | yes |
 | Henry Dyer | MIT Sloan School of Management (formerly Federal Res | high | yes |
 | Ishan Deshpande | Barclays | high | — |
-| Jason Philosophos | Sidoti & Company, LLC | high | yes |
 | Jonathan Berg | CrossingBridge Advisors, LLC (Pleasantville, NY) | high | yes |
 | Joseph Sellitto | Global Execution Brokers / Susquehanna International | high | yes |
 | Justin Schack | Rosenblatt Securities Inc. (40 Wall Street, New York | high | yes |
 | Kevin Flanagan | WisdomTree Asset Management | high | yes |
 | Kimberly Russell | State Street Investment Management | high | yes |
-| Kristina Ruggeri | Argus Research | high | yes |
 | Leah G. Traub | Lord Abbett | high | yes |
 | Mehmet S. Kinak | T. Rowe Price | high | yes |
 | Michael Gormally | PGIM (Prudential) | high | — |
-| Michael Perilli | MacKay Shields LLC (New York, NY) — a New York Life  | high | yes |
 | Paul Duffy | JonesTrading (New York, NY) | high | — |
 | Rory Cummings | PGIM Quantitative Solutions (PGIM / Prudential) | high | yes |
 | Ryan Nuno McNeilly | Santander US Capital Markets LLC (firm CRD 150696) — | high | yes |
 | Shreya Panisetty | Citi (Institutional Clients Group) | high | — |
-| Steven V. Tan | Westchester Capital Management, LLC (an investment m | high | — |
 | Alexis Bancroft | ORIX Corporation USA | medium | yes |
 | Amrita G. Tiwari, CFA | New York Life Investments (New York, NY) | medium | — |
 | Amy Elizabeth Reichard | Broadridge Financial Solutions | medium | — |
-| Annie Seelaus | R. Seelaus & Co., Inc. — Summit, New Jersey | medium | yes |
 | Ben Steiner | Blackstone | medium | — |
 | Bill Cody | Cboe Global Markets | medium | yes |
 | Cesar Orosco | Vanguard (Quantitative Equity Group) — Malvern, PA | medium | — |
 | Colton Zoellner | Alpine Associates Management Inc. — 249 Royal Palm W | medium | — |
 | Dan Davidowitz | Rutgers Business School — Whitcomb Center | medium | — |
 | David William Bradley | Santander US Capital Markets LLC (firm CRD 150696) — | medium | yes |
-| Elena Khoziaeva, CFA | Bridgeway Capital Management (20 Greenway Plaza, Sui | medium | yes |
 | Elisabeth Kirby | Tradeweb Markets (Tradeweb LLC — FINRA CRD 42759, Ac | medium | yes |
 | Himayani Puri | First Manhattan (New York, NY) | medium | yes |
 | John Ramsay | IEX Group, Inc. | medium | yes |
 | Larry Tabb | Bloomberg Intelligence | medium | yes |
 | Lubna Lundy | Fidelity Investments | medium | — |
+| Matthew McNeilly | HSBC Securities (LinkedIn-stated; NOT in FINRA Broke | medium | yes |
 | Mayank Saxena | Societe Generale — Wholesale Banking / Global Market | medium | — |
 | Roger Foltynowicz | Water Island Capital | medium | yes |
 | Vineer Bhansali | LongTail Alpha LLC | medium | — |
-| William M. Collopy | Royce Investment Partners (745 Fifth Avenue, New Yor | medium | — |
 
 ## `auctus`
 
-### Verified — sendable (30)
+### Verified — sendable (33)
 
 | Name | Firm | Pri | Address |
 |---|---|---|---|
@@ -217,7 +220,9 @@ Four tiers, and the difference between the first two is the whole point:
 | Kenneth D. McPherson III | McCarter & English, LLP (Newark, NJ) | high | `kmcpherson@mccarter.com` |
 | Kevin L. Haney | Colliers Engineering & Design (Holmdel, NJ) | high | `kevin.haney@collierseng.com` |
 | Laurence Saul | Princeton Mercer Regional Chamber of Commerce | high | `laurence@princetonmercer.org` |
+| Liat Krawczyk | NJ AI Hub (Princeton University / NJEDA / Microsoft  | high | `liat@princeton.edu` |
 | Melissa Rosario | NJSBDC at William Paterson University | high | `rosariojimenezm@wpunj.edu` |
+| Michael Van Ter Sluis | New Jersey Innovation Institute (NJII) | high | `mikevts@njit.edu` |
 | Michele Siekerka | New Jersey Business & Industry Association (NJBIA) | high | `msiekerka@njbia.org` |
 | Michelle A. Schaap | Chiesa Shahinian & Giantomasi PC (CSG Law), Roseland | high | `mschaap@csglaw.com` |
 | Peter T. Wakiyama | Flaster Greenberg PC | high | `peter.wakiyama@flastergreenberg.com` |
@@ -226,6 +231,7 @@ Four tiers, and the difference between the first two is the whole point:
 | Chris Edwards | Somerset County Business Partnership (SCBP) | medium | `cedwards@scbp.org` |
 | Christopher L. Stout | Rosenberg Rich Baker Berman, P.A. (RRBB) — Somerset, | medium | `cstout@rrbb.com` |
 | Daniel A. Suckerman | Lowenstein Sandler LLP (New York / Roseland, NJ) | medium | `dsuckerman@lowenstein.com` |
+| Eleanor Kubacki | EFK Group (Trenton, NJ) | medium | `eleanor.kubacki@efkgroup.com` |
 | Ferlanda Fox Nixon, Esq. | Newark Regional Business Partnership (NRBP) | medium | `fnixon@newarkrbp.org` |
 | Grant Lucking | New Jersey Builders Association (NJBA) | medium | `grant@njba.org` |
 | Matt Kirnan | Bolivar HR Consulting LLC (West Orange, NJ) | medium | `matt@bolivarhrconsulting.com` |
@@ -257,15 +263,12 @@ Four tiers, and the difference between the first two is the whole point:
 | Shamara Gatling-Davila | Associated Construction Contractors of New Jersey (A | medium | `accnj@accnj.org` |
 | Patrick Migliaccio | New Jersey Natural Gas | low | `njua_staff@njua.com   # NJUA association staff inbox. Reaches the association, NOT him. Not a send route.` |
 
-### No address found (5)
+### No address found (2)
 
 | Name | Firm | Pri | LinkedIn |
 |---|---|---|---|
-| Liat Krawczyk | NJ AI Hub (Princeton University / NJEDA / Microsoft  | high | — |
 | Matt Schlindwein | Greek Real Estate Partners | high | — |
-| Michael Van Ter Sluis | New Jersey Innovation Institute (NJII) | high | — |
 | Abe Kasbo | Verasoni (Verasoni Worldwide) | medium | — |
-| Eleanor Kubacki | EFK Group (Trenton, NJ) | medium | — |
 
 ## `college`
 
@@ -340,13 +343,15 @@ Four tiers, and the difference between the first two is the whole point:
 
 ## `alt-ego`
 
-### Verified — sendable (10)
+### Verified — sendable (12)
 
 | Name | Firm | Pri | Address |
 |---|---|---|---|
 | Andy Matuschak | Independent — helping make Pico ("a conservatory for | high | `andy@andymatuschak.org` |
 | Daniel Reid Cahn | Slingshot AI | high | `daniel@slingshot.xyz` |
+| Daniel W. Chen | Life Note | high | `daniel@mylifenote.ai` |
 | Saeid Fard | Dimensional (1050 King Street West, Toronto, ON) | high | `sfard@dimensional.me` |
+| Zach Yadegari | Cal AI | high | `zach@flowalarmclock.com` |
 | Anne-Laure Le Cunff | Ness Labs | medium | `annelaure.lecunff@kcl.ac.uk` |
 | BJ Fogg | Stanford University | medium | `bjfogg@stanford.edu` |
 | Chris Reinberg | Mindsera (Tallinn, Estonia) | medium | `chris@mindsera.com` |
@@ -361,22 +366,20 @@ Four tiers, and the difference between the first two is the whole point:
 |---|---|---|---|
 | Yu-kai Chou | The Octalysis Group | medium | `yukai@octalysisgroup.com` |
 
-### Org inbox only — reaches the firm, not the person (4)
+### Org inbox only — reaches the firm, not the person (5)
 
 | Name | Firm | Pri | Address |
 |---|---|---|---|
+| Justin Quan | Tomo | high | `hello@tomo.ai` |
 | Cecily Mak | Wisdom Ventures | medium | `info@wisdom.ventures` |
 | Dara Ladjevardian | Delphi (delphi.ai) | medium | `support@delphi.ai` |
 | Fai Nur | Status AI | medium | `info@wishroll.co` |
 | Dave Radparvar | Reflection.app | low | `hello@holstee.com` |
 
-### No address found (5)
+### No address found (2)
 
 | Name | Firm | Pri | LinkedIn |
 |---|---|---|---|
 | Amy Jo Kim | Game Thinking | high | — |
-| Daniel W. Chen | Life Note | high | — |
-| Justin Quan | Tomo | high | — |
 | Sean Dadashi | Rosebud | high | — |
-| Zach Yadegari | Cal AI | high | — |
 
