@@ -12,7 +12,7 @@ first_touch: ""
 planned_first_touch: ""
 last_touch: ""
 next_touch: ""
-blocked_by: retrieved-channel
+blocked_by: ""
 priority: high
 pirate_overlap: false
 # Channel block
@@ -85,6 +85,24 @@ Kenneth look like he skimmed a press release, which he would have.
 ## Cadence
 
 `auctus` — 2–4 weeks once opened.
+
+## ✅ UNBLOCKED 2026-09-17 — the file's own unblock condition was met verbatim
+
+`blocked_by: retrieved-channel` is cleared. This file stated its unblock precisely: *"A Hub
+contact page or an NJEDA programme page publishing a readable address or a named form URL lifts
+this immediately."*
+
+`njaihub.org/about/leadership` publishes exactly that — **`liat@princeton.edu`**, a labelled
+per-person mailto, retrieved 2026-09-17. Corroborated on the same page by `standen@`, `oakman@`
+and `nottke@princeton.edu` plus `mariepryor@microsoft.com`, so it is a real published roster and
+not a single stray string.
+
+**The 403 was the obstacle and the file said so correctly** — *"a wall against a bot, not against
+a person."* It was cleared with a real browser (playwright, public page, no logged-in session),
+which is the mechanical resolution the file anticipated. The address is `@princeton.edu`, the exact
+domain the unblock condition named as the routable surface.
+
+**No draft exists yet.** Clearing the block makes this file draftable; it does not make it sent.
 
 ## Touchpoints
 

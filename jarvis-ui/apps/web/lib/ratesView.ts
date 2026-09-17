@@ -41,6 +41,13 @@ export interface GateView {
   headline_direction: number | null;
   move_direction: number | null;
   momentum_baseline: number | null;
+  /**
+   * The free 1y-minus-fed-funds spread, measured on the same move rows.
+   * The most important number on the page: it is what the client can get for
+   * nothing, and on the 2026-09-17 record it beats the engine 91.7% to 65.3%.
+   * Carried from the gate so the page never hardcodes it.
+   */
+  curve_on_moves: number | null;
   always_hold: number | null;
   edge_vs_momentum: number | null;
   n_meetings: number | null;

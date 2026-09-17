@@ -27,7 +27,7 @@ channel: email
 channel_source: ""
 channel_verified: verified
 channel_checked: 2026-09-17
-blocked_by: "lane throughput — college CRM-wide sends_ever: 0, same gate as mark-kuehn.md; also no verified channel yet"
+blocked_by: "lane throughput — college CRM-wide sends_ever: 0, same gate as mark-kuehn.md"
 source_urls:
   - https://www.studentfinanceboard.com/2026-2027-members.html
   - https://business.tcnj.edu/ceo-peer-mentors/gianna-carchia-27/
@@ -97,6 +97,23 @@ the same standing gate as `mark-kuehn.md`, `anne-laure-le-cunff.md`, and
 > **Unblock condition: a send happens anywhere in the CRM** (per
 > `goals/network-outreach.md` §Kenneth's hands) **and** a real, published, non-LinkedIn
 > or authenticated channel is found for her.
+
+## Block narrowed 2026-09-17 — the channel clause is resolved, the throughput clause is not
+
+`blocked_by` read *"lane throughput — college CRM-wide sends_ever: 0, same gate as mark-kuehn.md;
+**also no verified channel yet**"*. The second clause is now false and has been removed:
+**`carchig1@tcnj.edu`** was retrieved 2026-09-17 from the TCNJ Student Finance Board's own
+2026-2027 roster page, which links a public "SFB Member Contacts" sheet naming her alongside it.
+Backup route if it bounces: `sfboard@tcnj.edu`, the Executive Director inbox she reads.
+
+**The throughput clause stands and this file stays blocked.** That gate is about the college lane
+never having sent anything, not about reachability, and nothing in an email sweep speaks to it.
+Removing a resolved clause from a two-clause block is bookkeeping; lifting the block would be
+overriding a judgement that is not mine to make.
+
+*(Note on the source: the address is a student's school address published by her own club's roster.
+It is first-party and public. `sfboard@tcnj.edu` is attributed to her BY NAME on that page but is a
+role inbox — recorded as the backup, not as hers.)*
 
 ## Touchpoints
 

@@ -283,6 +283,16 @@ function NotClaimed({ gate, scope }: { gate: GateView; scope: string }) {
 
         {gate.move_direction !== null && (
           <div className="mb-4 grid gap-x-6 gap-y-1 text-[12px] sm:grid-cols-2">
+            {/* The losing comparison goes FIRST and is the only one emphasised.
+                It is what the client can compute for free, and burying it in a
+                caveat below the engine's own numbers would be the same
+                flattering ordering the gate exists to prevent. */}
+            <Row
+              label="free 1y-minus-fed-funds spread"
+              v={gate.curve_on_moves}
+              tone="warn"
+              note="on moves · costs nothing"
+            />
             <Row label="engine, on moves" v={gate.move_direction} />
             <Row label="momentum, on moves" v={gate.momentum_baseline} />
             <Row
@@ -323,26 +333,34 @@ function Row({
   v,
   dim,
   note,
+  tone,
 }: {
   label: string;
   v: number | null;
   dim?: boolean;
   note?: string;
+  tone?: "warn";
 }) {
   if (v === null) return null;
+  const labelTone = tone === "warn"
+    ? "text-red-300"
+    : dim
+      ? "text-[var(--text-faint)]"
+      : "text-[var(--text-dim)]";
+  const valueTone = tone === "warn"
+    ? "font-semibold text-red-300"
+    : dim
+      ? "text-[var(--text-faint)]"
+      : "text-[var(--text)]";
   return (
     <div className="flex items-baseline justify-between gap-2">
-      <span className={dim ? "text-[var(--text-faint)]" : "text-[var(--text-dim)]"}>
+      <span className={labelTone}>
         {label}
         {note && (
           <span className="ml-1 text-[10px] text-[var(--text-faint)]">({note})</span>
         )}
       </span>
-      <span
-        className={`tabular-nums ${dim ? "text-[var(--text-faint)]" : "text-[var(--text)]"}`}
-      >
-        {v.toFixed(1)}%
-      </span>
+      <span className={`tabular-nums ${valueTone}`}>{v.toFixed(1)}%</span>
     </div>
   );
 }

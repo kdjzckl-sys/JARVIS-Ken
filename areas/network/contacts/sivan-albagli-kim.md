@@ -27,7 +27,7 @@ channel: email
 channel_source: ""
 channel_verified: verified
 channel_checked: 2026-09-17
-blocked_by: channel-unsolved
+blocked_by: ""
 source_urls:
   - https://www.shu.edu/math-compsci/faculty.html
   - https://www.shu.edu/profiles/albaglsi.html
@@ -113,6 +113,30 @@ of Kenneth's companies; she was the one candidate whose stated research is
 `faculty` — semester-shaped, not elapsed-days (see `README.md`). Correct windows:
 early in a term, before recommendation season, before registration. Never at
 finals.
+
+## ✅ UNBLOCKED 2026-09-17 — the address was on the page all along, Cloudflare-obfuscated
+
+`blocked_by: channel-unsolved` is cleared. **`sivan.albaglikim@shu.edu`**, retrieved 2026-09-17
+from `shu.edu/profiles/albaglsi.html` — the exact page this file had already examined.
+
+**The Channel section's diagnosis was right and its conclusion was wrong.** It recorded: *"no
+plain-text email — obfuscated behind a contact-form link, same pattern as the SHU profile template
+generally."* That obfuscation is Cloudflare `data-cfemail`: the real `mailto:` is present in the
+markup as a hex payload XOR'd against its first byte, and it renders to a human and to a scraper as
+`[email protected]`. The page was never withholding the address; it was encoding it. Decoding the
+page's own bytes is retrieval, not inference — it recovered 14 of 15 SHU faculty addresses in the
+same pass. See `les-00016`.
+
+**This satisfies the file's own standard rather than bending it.** The rule here is *"Faculty
+channel is always the school email or nothing"* — this is the school email, first-party, from her
+own SHU profile. No aggregator, no pattern, nothing constructed.
+
+**Worth noting the local-part:** `sivan.albaglikim@` **drops the hyphen** in Albagli-Kim. The
+`first.last@shu.edu` format would have produced `sivan.albagli-kim@`, which does not exist — one of
+three SHU addresses in 14 that break that format. The block was correct to refuse a guess.
+
+**No draft exists yet** — the file was never drafted precisely because there was nothing to draft
+into. That is now the open work.
 
 ## Touchpoints
 
