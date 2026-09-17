@@ -7,6 +7,7 @@
     py -3 cli.py levels        # what each seat can actually do, in work order
     py -3 cli.py freeze        # snapshot the queue's scores before sending
     py -3 cli.py learn         # what the outcome ledger knows (honest about zero)
+    py -3 cli.py followups     # what is due at +5 / +10 business days, and what must stop
     py -3 cli.py check         # validate the lexicon against its corpus
 
 Every number here is a measurement of TEXT against a CORPUS. None of it is a
@@ -159,7 +160,8 @@ def _run(mod, args):
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("cmd", choices=["status", "queue", "templates", "levels",
-                                    "freeze", "learn", "check", "score"])
+                                    "freeze", "learn", "followups", "check",
+                                    "score"])
     ap.add_argument("rest", nargs=argparse.REMAINDER)
     a = ap.parse_args()
 
@@ -177,6 +179,8 @@ def main():
         return _run("snapshot.py", ["--queue"] + a.rest)
     if a.cmd == "learn":
         return _run("learn.py", a.rest)
+    if a.cmd == "followups":
+        return _run("followups.py", a.rest)
     if a.cmd == "check":
         rc = _run("build_mass.py", ["--check"])
         rc |= cmd_templates(a)

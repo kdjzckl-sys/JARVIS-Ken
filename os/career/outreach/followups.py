@@ -167,11 +167,65 @@ def render(rows, show_all):
         print("  the same email twice. Verify before chasing.")
 
 
+def record(ids, when=None):
+    """Increment followups_sent on the outcome rows for these contacts.
+
+    The counter needs a writer or it stays at zero forever and every send looks
+    like it is owed its first follow-up -- the same shape as the ground-truth
+    store that sat at 0 bytes for months because registration was possible
+    rather than automatic. One command, run at the moment the follow-up goes
+    out, and the cadence advances itself.
+
+    Full rewrite of a file only this layer and mark_sent/mark_reply append to,
+    and it is backed up first: a ledger rewrite gets a backup, always.
+    """
+    when = when or dt.date.today().isoformat()
+    rows = read_jsonl(OUTCOMES)
+    if not rows:
+        print("Outcome ledger is empty -- nothing has been sent, so nothing can be")
+        print("followed up. %s" % OUTCOMES)
+        return 1
+    index = {r.get("id"): r for r in rows}
+    touched, missing, capped = [], [], []
+    for cid in ids:
+        r = index.get(cid)
+        if r is None:
+            missing.append(cid)
+            continue
+        n = int(r.get("followups_sent") or 0)
+        if n >= CAP:
+            capped.append(cid)
+            continue
+        r["followups_sent"] = n + 1
+        hist = r.setdefault("followup_dates", [])
+        hist.append(when)
+        touched.append((cid, n + 1))
+    if touched:
+        OUTCOMES.with_suffix(".jsonl.bak").write_bytes(OUTCOMES.read_bytes())
+        with OUTCOMES.open("w", encoding="utf-8") as f:
+            for r in rows:
+                f.write(json.dumps(r, ensure_ascii=False) + "\n")
+    for cid, n in touched:
+        print("  recorded follow-up %d/%d for %s (%s)" % (n, CAP, cid, when))
+    for cid in capped:
+        print("  SKIPPED %s -- already at the two-follow-up cap. The third has no "
+              "measured return; send the release instead if you have not." % cid)
+    for cid in missing:
+        print("  SKIPPED %s -- no send on record. Run mark_sent.py first: a "
+              "follow-up to an unrecorded send has no denominator." % cid)
+    return 0 if touched or not ids else 1
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--all", action="store_true")
     ap.add_argument("--json", action="store_true")
+    ap.add_argument("--sent", nargs="+", metavar="ID",
+                    help="record that a follow-up went out to these contacts")
+    ap.add_argument("--date", default=None)
     a = ap.parse_args()
+    if a.sent:
+        return record(a.sent, a.date)
     rows = schedule()
     if a.json:
         print(json.dumps(rows, indent=2, ensure_ascii=False))
