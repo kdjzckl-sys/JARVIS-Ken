@@ -24,6 +24,35 @@ a format that looks stable across the addresses you happen to have seen, and
 isn't. Where a firm's confidence reads `low`, prefer LinkedIn or no contact
 at all over a constructed address.
 
+MORE COUNTEREVIDENCE, 2026-09-17, from the all-lanes email sweep. Three
+findings, each stronger than Pugliese, and the third is the one that should
+change behaviour:
+
+  * JonesTrading. Crawling all 38 pages of their sitemap yielded 14 real
+    @jonestrading.com addresses running THREE incompatible schemas AT ONCE --
+    mcoffey/btafaro (first-initial+last), alexs/jeffm (first+last-initial),
+    and leveen/lutzie (bare surname). There is no format to infer. A sample
+    of two here would have "established" any of the three.
+
+  * Santander US Capital Markets. Their own CFTC 1.55(k) disclosure carries
+    joseph.walsh@ and gerardo.prieto@ beside dsheehan@ and iprada@. Two
+    schemas, one domain, one document.
+
+  * Seton Hall. `first.last@shu.edu` was treated as a CONFIRMED format on
+    three observed addresses. It breaks for 3 of 14 faculty: saccomjt@ (a
+    netID, not a name), sivan.albaglikim@ (the hyphen in Albagli-Kim is
+    dropped) and susan.scherreik-hynes@ (a second surname that appears
+    nowhere in the CRM's record of her). That is a ~21% error rate, and the
+    three "confirming" samples were biased -- all were simple two-part names.
+
+THE RULE THAT FOLLOWS. Sample count is not evidence of stability; it is
+evidence of what you happened to look at. A format holds for simple names and
+breaks on netIDs, hyphenated names, married names, preferred first names
+(Nasdaq prints nick.eghtessad@ beside nicholas.jannuzzi@) and anyone whose
+mailbox predates the current convention. Before constructing an address for a
+person whose surname is hyphenated, doubled, or shorter than five characters,
+or whose first name has a common short form, return nothing instead.
+
 Kenneth decides case by case whether to use one. This module only proposes.
 
 Usage:
