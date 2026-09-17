@@ -302,3 +302,100 @@ messaged.**
   missed by the firm regex. Surfaced **two Jefferies incoming 2027 IB summer analysts** in the graph,
   connected Nov 2025, **never messaged** — peers who have already cleared a 2027 IB summer process.
   Proposed, not entered, not drafted.
+
+---
+
+## THE CHANNEL RULING — Kenneth, 2026-09-17
+
+Two rules in force pointed opposite ways. **Kenneth's call: a RETRIEVED corporate email governs;
+LinkedIn is the fallback; an address is never constructed.**
+
+| | |
+|---|---|
+| **This campaign said** | *"NO CONSTRUCTED EMAIL ADDRESSES. This lane sends on LinkedIn or not at all."* |
+| **`levels.json` `compliance.fatal_rules` says** | *"Never treat LinkedIn silence as signal. LinkedIn DMs are often the MOST restricted channel at a bank (WORM archiving via Smarsh / Global Relay / Theta Lake). **Use LinkedIn to IDENTIFY, use corporate email to REACH.**"* |
+| **And the polarity finding behind it** | *"Corporate email is the SAFE channel for the recipient — already captured under FINRA 3110(b)(4) and SEC 17a-4, and a reply to a student is not a retail communication under FINRA 2210."* (sources: finra.org rules 3110 and 2210, 17 CFR 240.17a-4) |
+
+**Quote verified against `os/career/outreach/levels.json` on 2026-09-17 — both rules are real and
+both are in force.** They are compatible on exactly one condition: **the address must be retrieved,
+not inferred.** That is now the standing rule for this campaign.
+
+### The one retrieved address — and precisely what it is
+
+**`ryan.kelley@santander.us`** — **read first-hand by JARVIS**, not taken on report.
+
+Source: **KRAKacquisition Corp, EX-10.2, filed 2026-02-02** (accession `0001140361-26-003274`),
+one of **8 SEC full-text hits** for the address. Verbatim:
+
+> *Santander US Capital Markets LLC · 437 Madison Avenue · New York, NY 10022 ·
+> Telephone: (917) 913 0643 · **Attn: Ryan Kelley** · Email: **ryan.kelley@santander.us***
+
+**Person verified independently:** `Ryan C Kelley`, FINRA CRD **6356344**, Active at firm CRD
+**150696**, 437 Madison Avenue NY, **since 2023-08-30**, previously **CREDIT SUISSE SECURITIES
+(USA) LLC 2015-08-10 → 2023-08-21**, no disclosures.
+
+### ⚠ Three things about it that must ride with it
+
+1. **It is a NOTICES CLAUSE, not a signature block.** `extro` described it as a signature block; it
+   is not. It is the address Santander designated for formal contract notices under a SPAC trust
+   agreement. **That does not make it private** — it is his real corporate address, published in a
+   public filing, and corporate email is the channel `levels.json` calls *safe for the recipient*.
+   **But state what it is accurately.** Cf. `tom-kosinski.md`: a published channel was refused there
+   because its purpose was *client intake*. **Same artifact class, different purpose, and the
+   discriminator is who the channel was published for.**
+2. **NO TITLE IS PRINTED.** The clause gives name, firm, address, phone, email — and nothing else.
+   `extro`'s placement of him at the VP/ED rung rests on **registration vintage alone** (2015).
+   **His seat is unverified. Do not assert a title to him.**
+3. **His phone number is published too, and it is RULED OUT as a channel.** `(917) 913 0643` is a
+   deal-notice line. `fatal_rules`: *"Never ask a markets professional to move to text, WhatsApp,
+   personal email or a cell number... It is the most self-destructive line a student can write."*
+   A cold sophomore call into an underwriter's notice line is worse than an email, not better.
+   **Recorded so it is not re-derived as an opportunity.**
+
+### 🚩 The ruling currently has NO target to apply to, and that is the honest state
+
+Kenneth selected the **VP/ED tier only: Davies, Kramer, Zobkiw.**
+
+**None of the three has a retrieved address.** All three are `channel: linkedin`,
+`channel_verified: none`, `blocked_by` an unretrieved channel. **The email ruling changes nothing
+for them today.**
+
+**And Kelley — the only person with a retrieved address — is not one of the three, and has no
+confirmed title.** He is therefore held, not promoted: a clean channel is not a reason to jump a
+target ahead of the tier Kenneth chose.
+
+> **So the ruling is not idle — it is a standing instruction for the next retrieval.** The moment a
+> filing prints an address for Davies, Kramer or Zobkiw, that target moves to email and skips the
+> restricted channel entirely.
+
+### The method that would change that, proven this run
+
+`extro` produced **9 of its 26 verified names — including 3 of 6 EDs — from SEC filings**: EX-1.x and
+EX-10.x underwriting, terms and ATM sales agreements, whose signature blocks and notices clauses
+print `Name:`, `Title:`, and sometimes email, phone and address.
+
+**Endpoint:** `efts.sec.gov/LATEST/search-index?q="<name>"` (a `User-Agent` with a contact address
+is required), then the document under `sec.gov/Archives/edgar/data/<issuer CIK>/<accession-no-dashes>/`.
+⚠ **Resolve the ISSUER's CIK, not the filing agent's** — JARVIS burned three attempts on 404s
+constructing paths from the agent CIK.
+
+⚠ **THE TRAP, and it is severe: truncate at the next firm name.** A notices clause lists four or
+five firms in sequence. Extro's first pass did not truncate and produced **~30 false positives** —
+it attributed a Goldman VP to Santander. **Every surviving name was re-derived against raw text.**
+
+**The single cheapest retrieval left in this campaign: open one of Molly Kramer's 25 filings.** It
+would settle her title *and*, if the clause carries an `Email:` line, her channel — **one retrieval,
+two payoffs, not yet done.**
+
+## Log
+
+- **2026-09-17 (fourth entry)** — **CHANNEL RULED by Kenneth: retrieved email governs, LinkedIn is
+  fallback, never construct.** Both conflicting rules verified verbatim in `levels.json`.
+  `ryan.kelley@santander.us` read first-hand from the KRAK EX-10.2 filing — **a notices clause, not
+  a signature block, and it prints NO title**; his published phone is ruled out as a channel.
+  **TARGET DEPTH RULED: the 3 VP/ED tier only** — `gareth-davies.md`, `molly-kramer.md`,
+  `richard-zobkiw.md` written, **employment FINRA-verified by JARVIS for all three, titles NOT
+  independently confirmed and labelled as such in every file.** Bryan Carlson (Head of M&A) and
+  Prescott Johnson (Head of US Power & Renewables) verified at 150696/NY but **NOT entered** —
+  `pirate`'s institutional route. All three new files are `blocked_by` an unretrieved channel.
+  **Nothing sent. Nothing drafted for the new three.**
