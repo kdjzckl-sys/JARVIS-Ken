@@ -1,0 +1,72 @@
+{
+  "client": "auctus-re",
+  "model": "auctus-re",
+  "built_at": "2026-09-16",
+  "target_reduction": 0.5,
+  "baseline_days": 363.7,
+  "committed_days_removed": 226.0,
+  "uncommitted_external_days": 0.0,
+  "projected_days": 137.7,
+  "reduction_achieved": 0.621,
+  "verdict": "REACHABLE",
+  "verdict_why": "The firm's own best quartile demonstrates 226d of removable internal days against a 364d cycle.",
+  "evidence_split": {
+    "days_from_measured_effects": 101.2,
+    "days_from_structural_priors": 124.9,
+    "note": "Only the measured days are a result. The prior days are a hypothesis with a build attached. Never merge these two figures in a proposal."
+  },
+  "build_days_total": 0,
+  "run_cost_mo_total": 0,
+  "selected": [
+    {
+      "intervention": "phone-verified",
+      "name": "Direct line verified before first touch",
+      "stage": "sourced",
+      "external": false,
+      "in_window": true,
+      "share_applied": 0.4,
+      "share_scaled_down": false,
+      "days_removed": 124.88,
+      "basis": "structural",
+      "tier": "starved",
+      "build_days": 0,
+      "run_cost_mo": 0,
+      "deliverable": "bosch enrichment pass before dyno routes.",
+      "disproof": "Verified and unverified show the same sourced->contacted curve."
+    },
+    {
+      "intervention": "intent-hot",
+      "name": "Intent band hot or warm at sourcing",
+      "stage": "sourced",
+      "external": false,
+      "in_window": true,
+      "share_applied": 0.324,
+      "share_scaled_down": false,
+      "days_removed": 101.15,
+      "basis": "measured",
+      "tier": "measured",
+      "build_days": 0,
+      "run_cost_mo": 0,
+      "deliverable": "bin/intent score at source time.",
+      "disproof": "Banded and unbanded leads show the same curve -- which would mean the work-rank is decorative."
+    }
+  ],
+  "not_selected": [
+    {
+      "intervention": "channel-cruise",
+      "name": "Routed to email (cruise) rather than social (apex)",
+      "stage": "sourced",
+      "external": false,
+      "in_window": true,
+      "share_applied": 0.2,
+      "share_scaled_down": false,
+      "days_removed": 62.44,
+      "basis": "structural",
+      "tier": "starved",
+      "build_days": 0,
+      "run_cost_mo": 0,
+      "deliverable": "dyno routing record.",
+      "disproof": "The two channels show the same sourced->contacted curve."
+    }
+  ]
+}

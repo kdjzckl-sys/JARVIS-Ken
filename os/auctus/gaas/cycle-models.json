@@ -1,0 +1,66 @@
+{
+  "_what": "Stage models. A cycle model names the ordered stages of one sales cycle, the irreducible floor under each transition, and whether the clock on that transition is ours to move or a third party's.",
+  "_why_floors": "Every consulting deck that promises to halve a cycle is implicitly claiming every day in it is slack. It is not. An appraisal has a lender turnaround. A settlement has a doc-prep tail. Encoding the floor is what stops the planner from selling days that physically cannot be removed, and it is the first thing a smart broker will test you on.",
+  "_why_external": "external:true means the clock is driven by the market or a third party, not by the firm's operations. Days on market is not an ops problem; it is a pricing and inventory problem. The planner may still act there, but it discounts what it claims.",
+  "_updated": "2026-09-16",
+
+  "models": {
+    "re-listing": {
+      "name": "Residential listing side -- seller lead to settlement",
+      "unit": "opportunity",
+      "headline_window": ["lead", "agreement_signed"],
+      "headline_why": "lead -> signed is the segment the firm controls end to end. That is where a halving claim can be made and defended. The post-contract half is coordination against third-party clocks; it compresses, but not by half.",
+      "stages": [
+        {"id": "lead",                  "name": "Lead captured",            "next": "contacted",             "floor_days": 0,  "external": false, "definition": "Inquiry exists in the CRM with a contact method. Portal, sign call, referral, farm, open house."},
+        {"id": "contacted",             "name": "Two-way contact",          "next": "qualified",             "floor_days": 0,  "external": false, "definition": "The human answered. A voicemail is not contact and counting it as contact is the most common way this stage lies."},
+        {"id": "qualified",             "name": "Qualified",                "next": "appointment_set",       "floor_days": 0,  "external": false, "definition": "Motivation, timeline and price expectation are on the record. Not a checkbox -- three recorded fields."},
+        {"id": "appointment_set",       "name": "Appointment on calendar",  "next": "appointment_held",      "floor_days": 1,  "external": false, "definition": "A dated, confirmed listing appointment."},
+        {"id": "appointment_held",      "name": "Appointment held",         "next": "agreement_signed",      "floor_days": 0,  "external": false, "definition": "Presentation delivered. Held, not booked -- a no-show is not a held appointment."},
+        {"id": "agreement_signed",      "name": "Listing agreement signed", "next": "live",                  "floor_days": 1,  "external": false, "definition": "Executed agreement. End of the acquisition cycle."},
+        {"id": "live",                  "name": "Live on MLS",              "next": "offer_accepted",        "floor_days": 0,  "external": true,  "definition": "Active listing. The clock here is market absorption and price, not ops."},
+        {"id": "offer_accepted",        "name": "Under contract",           "next": "contingencies_cleared", "floor_days": 14, "external": true,  "definition": "Accepted offer. Floor is the inspection window plus appraisal turnaround -- lender-bound, not negotiable by better software."},
+        {"id": "contingencies_cleared", "name": "Contingencies cleared",    "next": "closed",                "floor_days": 3,  "external": true,  "definition": "Clear to close. Floor is document prep and settlement scheduling."},
+        {"id": "closed",                "name": "Closed",                   "next": null,                    "floor_days": 0,  "external": false, "definition": "Settled. Terminal."}
+      ],
+      "terminal": ["closed", "lost"],
+      "lost_stage": "lost"
+    },
+
+    "re-buyer": {
+      "name": "Residential buyer side -- buyer lead to settlement",
+      "unit": "opportunity",
+      "headline_window": ["lead", "buyer_agreement"],
+      "headline_why": "Same logic as the listing side. Lead -> signed buyer agreement is ours; everything after it shares a clock with a seller we do not control.",
+      "stages": [
+        {"id": "lead",                  "name": "Lead captured",        "next": "contacted",             "floor_days": 0,  "external": false, "definition": "Inquiry with a contact method."},
+        {"id": "contacted",             "name": "Two-way contact",      "next": "qualified",             "floor_days": 0,  "external": false, "definition": "The human answered."},
+        {"id": "qualified",             "name": "Pre-approved",         "next": "showing_first",         "floor_days": 1,  "external": true,  "definition": "Lender pre-approval on file. Floor is the lender's, not ours."},
+        {"id": "showing_first",         "name": "First showing",        "next": "buyer_agreement",       "floor_days": 0,  "external": false, "definition": "First property toured."},
+        {"id": "buyer_agreement",       "name": "Buyer agreement",      "next": "offer_written",         "floor_days": 0,  "external": false, "definition": "Executed representation agreement."},
+        {"id": "offer_written",         "name": "Offer written",        "next": "offer_accepted",        "floor_days": 0,  "external": false, "definition": "Offer submitted."},
+        {"id": "offer_accepted",        "name": "Under contract",       "next": "contingencies_cleared", "floor_days": 14, "external": true,  "definition": "Accepted. Inspection plus appraisal floor."},
+        {"id": "contingencies_cleared", "name": "Contingencies cleared","next": "closed",                "floor_days": 3,  "external": true,  "definition": "Clear to close."},
+        {"id": "closed",                "name": "Closed",               "next": null,                    "floor_days": 0,  "external": false, "definition": "Settled. Terminal."}
+      ],
+      "terminal": ["closed", "lost"],
+      "lost_stage": "lost"
+    },
+
+    "auctus-re": {
+      "name": "Auctus selling INTO real estate -- the dogfood instance",
+      "unit": "account",
+      "headline_window": ["sourced", "meeting"],
+      "headline_why": "Sourced -> held meeting is the segment the compass measures (qualified calls per week). It is also the only segment with enough events in areas/auctus/lambo/log.csv to fit a curve today.",
+      "stages": [
+        {"id": "sourced",   "name": "Sourced",    "next": "contacted", "floor_days": 0, "external": false, "definition": "In deals.json with a named decision-maker and a channel."},
+        {"id": "contacted", "name": "Contacted",  "next": "meeting",   "floor_days": 0, "external": false, "definition": "First touch sent or dialled."},
+        {"id": "replied",   "name": "Replied",    "next": "meeting",   "floor_days": 0, "external": true,  "definition": "Inbound response. Their clock."},
+        {"id": "meeting",   "name": "Meeting",    "next": "proposal",  "floor_days": 0, "external": true,  "definition": "Held, not booked."},
+        {"id": "proposal",  "name": "Proposal",   "next": "won",       "floor_days": 0, "external": true,  "definition": "Diagnostic scoped and priced."},
+        {"id": "won",       "name": "Won",        "next": null,        "floor_days": 0, "external": false, "definition": "Terminal."}
+      ],
+      "terminal": ["won", "lost"],
+      "lost_stage": "lost"
+    }
+  }
+}

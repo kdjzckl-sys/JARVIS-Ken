@@ -1,0 +1,148 @@
+{
+  "client": "auctus-re",
+  "model": "auctus-re",
+  "asof": "2026-09-16",
+  "deals_seen": 1172,
+  "headline_window": [
+    "sourced",
+    "meeting"
+  ],
+  "window": {
+    "km": {
+      "n": 1172,
+      "n_left_stage": 3,
+      "n_still_in_stage": 1169,
+      "censoring_rate": 0.997,
+      "p25_days": null,
+      "median_days": null,
+      "p75_days": null,
+      "rmst_days": 363.69,
+      "median_reached": false
+    },
+    "central_days": 363.7,
+    "central_basis": "rmst"
+  },
+  "stage_sum_days": 681.3,
+  "stage_sum_note": "Sum of per-stage central estimates. This is NOT the median of the total -- the sum of medians is not the median of the sum. It is the decomposition that says WHERE the days are; window.central_days is the number to quote.",
+  "removable_days_total": 677.3,
+  "removable_days_internal_only": 672.3,
+  "headroom_frac": 0.994,
+  "headroom_frac_internal_only": 0.987,
+  "stages": [
+    {
+      "stage": "sourced",
+      "name": "Sourced",
+      "next": "contacted",
+      "external": false,
+      "floor_days": 0,
+      "in_headline_window": true,
+      "central_days": 312.2,
+      "central_basis": "rmst",
+      "entitlement_days": 0,
+      "removable_days": 312.2,
+      "km": {
+        "n": 1172,
+        "n_left_stage": 158,
+        "n_still_in_stage": 1014,
+        "censoring_rate": 0.865,
+        "p25_days": null,
+        "median_days": null,
+        "p75_days": null,
+        "rmst_days": 312.24,
+        "median_reached": false
+      }
+    },
+    {
+      "stage": "contacted",
+      "name": "Contacted",
+      "next": "meeting",
+      "external": false,
+      "floor_days": 0,
+      "in_headline_window": true,
+      "central_days": 360.1,
+      "central_basis": "rmst",
+      "entitlement_days": 0,
+      "removable_days": 360.1,
+      "km": {
+        "n": 246,
+        "n_left_stage": 3,
+        "n_still_in_stage": 243,
+        "censoring_rate": 0.988,
+        "p25_days": null,
+        "median_days": null,
+        "p75_days": null,
+        "rmst_days": 360.05,
+        "median_reached": false
+      }
+    },
+    {
+      "stage": "replied",
+      "name": "Replied",
+      "next": "meeting",
+      "external": true,
+      "floor_days": 0,
+      "in_headline_window": true,
+      "central_days": 4.0,
+      "central_basis": "median",
+      "entitlement_days": 4.0,
+      "removable_days": 0.0,
+      "km": {
+        "n": 2,
+        "n_left_stage": 1,
+        "n_still_in_stage": 1,
+        "censoring_rate": 0.5,
+        "p25_days": 4.0,
+        "median_days": 4.0,
+        "p75_days": null,
+        "rmst_days": 184.5,
+        "median_reached": true
+      }
+    },
+    {
+      "stage": "meeting",
+      "name": "Meeting",
+      "next": "proposal",
+      "external": true,
+      "floor_days": 0,
+      "in_headline_window": true,
+      "central_days": 5.0,
+      "central_basis": "median",
+      "entitlement_days": 0.0,
+      "removable_days": 5.0,
+      "km": {
+        "n": 4,
+        "n_left_stage": 2,
+        "n_still_in_stage": 2,
+        "censoring_rate": 0.5,
+        "p25_days": 0.0,
+        "median_days": 5.0,
+        "p75_days": null,
+        "rmst_days": 183.75,
+        "median_reached": true
+      }
+    },
+    {
+      "stage": "proposal",
+      "name": "Proposal",
+      "next": "won",
+      "external": true,
+      "floor_days": 0,
+      "in_headline_window": false,
+      "central_days": 69.0,
+      "central_basis": "median",
+      "entitlement_days": 69.0,
+      "removable_days": 0.0,
+      "km": {
+        "n": 2,
+        "n_left_stage": 1,
+        "n_still_in_stage": 1,
+        "censoring_rate": 0.5,
+        "p25_days": 69.0,
+        "median_days": 69.0,
+        "p75_days": 69.0,
+        "rmst_days": 69.0,
+        "median_reached": true
+      }
+    }
+  ]
+}
