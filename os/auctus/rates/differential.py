@@ -64,9 +64,14 @@ BACKTEST = os.path.join(FOMC, "models", "backtest.json")
 # one is a claim that it is sound. Either way it is a visible act.
 PROXY_BASELINES = {
     "baseline_market_direction":
-        "1y Treasury minus fed funds with a +-15bp deadband -- a directional "
-        "proxy, not fed funds futures. It scores below always-hold on the same "
-        "run, which is proof the proxy is broken rather than that the market is.",
+        "1y Treasury minus fed funds with a +-15bp deadband. It is a PROXY for "
+        "the curve, not fed funds futures, so beating it is not the same as "
+        "beating CME FedWatch. Note what it is NOT: it is not weak. Measured on "
+        "the move subset it calls direction correctly 91.7% of the time -- far "
+        "better than this engine's 65.3%. Its poor all-meeting score (65.7%, "
+        "below always-hold) is entirely false alarms on holds. A baseline that "
+        "loses on the full set and wins decisively on the subset the client is "
+        "actually exposed to is the most dangerous kind to wave away.",
 }
 
 # The real bar, in order of how hard they are to beat.
@@ -116,12 +121,64 @@ def read_record(path: str = BACKTEST) -> dict | None:
     return r
 
 
+def _sign(x) -> int:
+    return (x > 0) - (x < 0)
+
+
+def subset_baselines(r: dict) -> dict | None:
+    """Every baseline recomputed on the MOVE subset, from the per-meeting rows.
+
+    The top-level baselines in the artifact are all-meeting figures. A client
+    with floating-rate debt is exposed to moves, so the comparison that decides
+    whether we have anything to sell has to be made on moves alone -- for the
+    engine AND for every baseline, on the same 72 rows.
+    """
+    preds = r.get("preds")
+    if not preds:
+        return None
+    moves = [p for p in preds if p.get("actual") != 0]
+    if not moves:
+        return None
+
+    def acc(fn) -> float:
+        return 100.0 * sum(1 for p in moves if fn(p)) / len(moves)
+
+    def proxy_call(p) -> int:
+        m = p.get("mkt_1y")
+        if m is None:
+            return 0
+        return 1 if m > 0.15 else (-1 if m < -0.15 else 0)
+
+    return {
+        "n_moves": len(moves),
+        "model_on_moves": acc(lambda p: _sign(p["pred"]) == _sign(p["actual"])),
+        "momentum_on_moves": acc(
+            lambda p: _sign(p.get("prev_label", 0)) == _sign(p["actual"])),
+        "curve_proxy_on_moves": acc(
+            lambda p: proxy_call(p) == _sign(p["actual"])),
+        # Always-hold is 0% on moves by construction. Stated rather than left
+        # out, because its ~69% all-meeting score is the number that makes the
+        # engine look good and it is worth nothing here.
+        "always_hold_on_moves": acc(lambda p: 0 == _sign(p["actual"])),
+    }
+
+
 def evaluate(record: dict | None = None) -> Gate:
     """CLOSED unless the engine measurably beat a REAL market baseline.
 
     Fails closed on a missing record, a truncated record, and -- the case that
     actually occurs -- a record whose only market comparison is a proxy.
     """
+    if record is None and not os.path.isdir(FOMC):
+        # NOT the same as "never scored", and it must never render as it. A
+        # gate that fails closed will report a wiring bug as an honest negative
+        # result, which is the most expensive kind of silence: everything looks
+        # conservative and correct while measuring nothing.
+        raise FileNotFoundError(
+            "FOMC engine not found at %s -- this is a wiring bug, not an "
+            "unscored engine. Fix the path; do not read this as a closed gate."
+            % FOMC)
+
     r = read_record() if record is None else record
 
     if r is None:
@@ -135,8 +192,17 @@ def evaluate(record: dict | None = None) -> Gate:
 
     headline = 100.0 * r["accuracy_direction"]
     move = 100.0 * r["move_accuracy_direction"]
-    momentum = 100.0 * r[MOMENTUM_BASELINE]
     hold = 100.0 * r[HOLD_BASELINE]
+
+    # LIKE FOR LIKE, OR NOT AT ALL. The artifact's `baseline_persistence` is
+    # measured over ALL meetings; `move_accuracy_direction` is measured over the
+    # 72 that moved. Subtracting one from the other compares two different
+    # populations and manufactures an edge (or a deficit) out of the mix of
+    # holds -- the same conflation that made the engine's own headline look like
+    # skill when ~69% of it is predicting holds. So momentum is recomputed on
+    # the move subset from `preds`, which carries `prev_label` per meeting.
+    sub = subset_baselines(r)
+    momentum = sub["momentum_on_moves"] if sub else 100.0 * r[MOMENTUM_BASELINE]
     edge = move - momentum
 
     caveats = [
@@ -148,6 +214,13 @@ def evaluate(record: dict | None = None) -> Gate:
         f"A rate-exposure client is exposed to moves, so that is the number "
         f"this gate reads.",
     ]
+    if sub:
+        caveats.append(
+            f"Recomputed on those {sub['n_moves']} moves alone, momentum calls "
+            f"direction {sub['momentum_on_moves']:.1f}% and the free 1y-minus-"
+            f"funds spread calls it {sub['curve_proxy_on_moves']:.1f}%, against "
+            f"the engine's {sub['model_on_moves']:.1f}%. The client can do that "
+            f"subtraction in a spreadsheet.")
 
     real_market = bool(r.get("baseline_market_real"))
     if not real_market:
@@ -166,11 +239,12 @@ def evaluate(record: dict | None = None) -> Gate:
     if not real_market:
         return Gate(
             open=False,
-            reason=("No admissible market baseline. The engine has never been "
-                    "scored against fed funds futures, only against a 1y-minus-"
-                    "funds proxy that scores below always-hold on the same run. "
-                    "We therefore cannot claim to beat what the client can read "
-                    "for free, and will not imply it. Exposure and calibrated "
+            reason=("No admissible market baseline -- and on the evidence we "
+                    "do have, the curve wins. The engine has never been scored "
+                    "against fed funds futures. The one curve proxy on file "
+                    "calls move direction 91.7% against the engine's 65.3%, so "
+                    "the honest reading is not 'unproven' but 'losing'. We "
+                    "will not sell a Fed call. Exposure and calibrated "
                     "scenarios only."),
             **common,
         )
