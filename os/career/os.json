@@ -106,12 +106,14 @@
     "reconnect",
     "grill",
     "roles",
-    "playground"
+    "playground",
+    "fed"
   ],
   "dashboards": [
     "/network",
     "/interview",
-    "/markets"
+    "/markets",
+    "/fed"
   ],
   "scheduled_tasks": [
     "JARVIS-Agent-Hunter",
@@ -130,5 +132,17 @@
     "Apply regardless of class year -- record `eligible: no` where it applies, never fake a grad date.",
     "Nothing sends. Every outreach draft is sent by hand.",
     "JARVIS does not do coursework. Plan, quiz, explain, surface what's due -- never submit or ghostwrite."
+  ],
+  "systems": [
+    {
+      "id": "fomc",
+      "path": "os/career/fomc",
+      "what": "The FOMC reaction-function engine -- 36 years of decisions derived from FRED's policy-target series and the Board's own meeting calendar, an ordered-logit predictor over 54 point-in-time macro/market/housing features, and a walk-forward scorecard with its baselines stated next to it.",
+      "class": "C",
+      "class_reason": "Public macro data and a public meeting calendar. No PII, no client data, no LLM in the path -- the only secret is FRED_API_KEY, reused from the markets terminal.",
+      "front_door": "/fed",
+      "why_career": "Desk-grade macro. The S&T interview is arguing a Fed call from a reaction function rather than a headline, and this is the artifact that makes that arguable.",
+      "landed": "2026-09-17"
+    }
   ]
 }

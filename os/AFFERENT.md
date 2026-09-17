@@ -89,6 +89,24 @@ count.
 
 ---
 
+## The one loop that is genuinely closed
+
+Worth naming before the rest of this reads as an indictment. `bin/loops/lessons/`
+is a real AI-native loop and it is the template for everything else here: the
+agent acts, `eval-gate.ps1` judges the artifact against a rubric, `reflect.ps1`
+distils what won into a lesson file, and the next iteration's prompt template
+reads that file **as a hard constraint** before writing a word. Act → judge →
+reflect → constrain → act. Nothing about that design is missing.
+
+Two caveats keep it honest. The judge is an LLM grading an LLM, so it measures
+consistency against a rubric, never reception — it is `judge-rubric` in the
+provenance table, a proxy, and it cannot tell you a post landed. And 18 of the 20
+lesson ledgers have never received a single usefulness vote: of 29 `helpful` marks
+across all 83 lessons, 28 are in `bmw-sourcing.md`. The loop that decides whether
+a lesson was worth keeping is itself only running in one lane.
+
+So the architecture is not the problem anywhere in this repo. Input is.
+
 ## The verdict scale
 
 `afferent.py` scores each OS over a trailing window:
@@ -179,10 +197,36 @@ the proof case: if Forge is not AI-native, it is neglect, because nothing here i
 waiting on Kenneth. Normalize the verdict line, parse the 203 runs into rows, and
 Forge crosses to LEARNING today.
 
-The 110 `eval-gate` score lines are worth capturing too — five scored dimensions
-per run is a real longitudinal series that would show whether aston is actually
-improving. It is proxy-grade and must be stored labeled as such. A rubric score is
-evidence about consistency, never about reception.
+Two things make Forge's position worse than the table suggests, and both are
+one-line fixes.
+
+**The eval-gate computes a quality score and throws it away.** 56 scored runs on
+`auctus-content-quality`, 2026-07-30 to 2026-09-16, each producing
+`score=83.2/82 [hook=78 specificity=92 psychology=80 voice=85 cta=75]` — five
+dimensions, seven weeks, into a UTF-16 log and nowhere else. `eval-gate.ps1` never
+writes the score back to `runtime/agent-usage.log`; the ledger records that a judge
+call happened, what it cost, and `status=ok`, and not what it decided. Of 2,848
+ledger lines across 27 schema shapes and 16 writers, **no row anywhere carries a
+quality or outcome field.** `status` means the process exited 0, never that the
+output was any good.
+
+Parsed out of the logs by hand, those 56 scores oscillate 80.0–89.1 against a
+threshold of 82 with no improving slope. That is the most useful number in this
+document: the one genuinely closed loop in the fleet has been running for seven
+weeks and shows **no measurable learning curve.** Capture the score properly
+before concluding anything from that — a series you had to reconstruct by hand is
+not a series you were watching.
+
+**Forge's north star cannot be computed at all.** "Zero P0/P1 escapes" has **715
+severity findings — 303 P0, 412 P1 — living as prose in 45 ultron briefs**, zero
+structured rows, and no `escaped_to_prod` field anywhere. There is no way to ask
+"how many P1s this month" without re-reading 45 markdown files. And `/predeploy`,
+the standing gate, has run at most twice on record.
+
+**The ultron loop has never fired.** `bin/loops/configs/ultron.loop.json` is
+declared and wired; no `.loops/ultron/` directory has ever existed. Forge's own
+gate loop has zero recorded runs. The OS that owns the gate is the OS not running
+it.
 
 **altego — blocked upstream, twice.** The Instagram connector is built
 (`jarvis-mcp-instagram/`, `instagram_media_insights` — its own tool description
@@ -216,8 +260,16 @@ Ordered by human dependency, not by importance. Everything that needs only code
 goes first, because everything that needs an act can stall indefinitely and the
 fleet should not be idle while it does.
 
+0. **forge, one line.** `eval-gate.ps1` already calls `Invoke-ClaudeLedgered`
+   (line ~155) and then parses the judge's score twenty lines later at step 5.
+   The ledger gets cost, lane and `status=ok`; the score is never written back.
+   Cost invisibility was fixed on 2026-08-17 and the fix stopped at spend. Write
+   the score and the five dimensions onto the ledger row and you have a live
+   quality series from the next run, instead of reconstructing one by hand.
 1. **forge** — parse `.loops/` gate verdicts into rows. Code only, data already
    exists, 203 runs waiting, negative class present. No one is blocked on it.
+   While you are there: `bin/loops/configs/ultron.loop.json` is declared and has
+   never produced a run directory. Forge's own gate loop has never fired.
 2. **auctus** — capture call dispositions at dial time rather than mining them
    out of prose later, and write stage transitions as typed rows. The proof that
    this works is already in the repo: 99 mined rows are the fleet's only real

@@ -1,0 +1,55 @@
+---
+description: The FOMC reaction-function engine — what the Fed does at the next meeting, the drivers behind it, and the walk-forward record that says how much to trust it. Class C, deterministic, no spend.
+---
+
+# /fed [predict | path | score | drivers | history | rebuild]
+
+The learning layer on 36 years of FOMC decisions, and the ordered-logit predictor
+that reads the next meeting off it. Everything is derived at run time from FRED /
+ALFRED and the Board's own meeting calendar — no hand-typed dataset, no model
+call, no spend. Constitution: `os/career/fomc/README.md`. Dashboard: `/fed`.
+
+Owned by **career** OS: this is desk-grade macro work, and being able to argue a
+Fed call from a reaction function rather than a headline is the S&T interview.
+
+## Read first
+1. `os/career/fomc/README.md` — what the engine can and cannot do. The limits
+   section is not boilerplate; quote it when Kenneth asks how much to trust a number.
+2. `os/career/fomc/models/backtest.json` — the walk-forward record. If it is
+   missing or older than the last meeting, say so before quoting any probability.
+
+## Steps
+1. **predict** (default) — `python cli.py predict` in `os/career/fomc`. Report the
+   distribution, the expected move in basis points, the implied target, and the
+   three or four features doing the most work on each side. Lead with the
+   probability, never the argmax.
+2. **path** — `python cli.py path --n=4`. Report it with the caveat attached, in
+   the same breath, every time: every meeting past the first is scored on
+   *today's* data, so it is "what would they do if nothing changed", not a rate
+   path. Do not let it be quoted as a terminal-rate forecast.
+3. **score** — `python cli.py backtest`. Report direction accuracy **next to**
+   always-hold, market-implied and repeat-last. A number without its baselines is
+   not a result.
+4. **drivers** — `python cli.py coefficients`. The fitted reaction function,
+   signed. Useful when Kenneth wants to argue with the model rather than read it.
+5. **history** — `python cli.py history --n=20`. What the Fed actually did.
+6. **rebuild** — `python cli.py all`. Refetches the calendar and every series,
+   relabels, retrains, rescores. Takes a few minutes; run it after a meeting or
+   when a major print lands.
+
+## Rules
+- **Lead with the probability, not the label.** "68% hold, 27% cut25" is the
+  answer. "Hold" is a lossy summary of it.
+- **Always state the baseline.** The Fed holds ~71% of scheduled meetings. Any
+  accuracy figure quoted without that is misleading, including by omission.
+- **Name the missing input when it matters.** There are no fed funds futures in
+  the model — Treasury-vs-effective-funds spreads stand in for CME pricing. At a
+  meeting inside two weeks, real FedWatch pricing is better than this model and
+  Kenneth should be told so rather than sold the output.
+- **Never fabricate a number the engine did not produce.** If a command fails or
+  an artifact is missing, say which one and which command rebuilds it.
+- **It is a prior, not a call.** No statement language, no dot plot, no press
+  conference. At an ambiguous meeting the text is usually the whole story and
+  this model cannot see it.
+- Class C. If anything in this lane ever wants an LLM, that is a routing change
+  and goes through `/council`, not through this command.
