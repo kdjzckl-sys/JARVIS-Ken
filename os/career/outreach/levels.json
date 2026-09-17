@@ -118,7 +118,7 @@
         "resume"
       ],
       "word_band": [
-        55,
+        45,
         100
       ],
       "opening_move": "a question about a tradeoff on their product, framed so a wrong answer from you is visible and correctable",
@@ -360,6 +360,30 @@
         100
       ],
       "evidence": []
+    },
+    "followup": {
+      "label": "Follow-up (any seat)",
+      "rank": 0,
+      "what_they_can_do": "Nothing new -- this is the same ask, carried by new information.",
+      "allowed_asks": [
+        "reply"
+      ],
+      "forbidden_asks": [
+        "referral",
+        "resume",
+        "job"
+      ],
+      "forbidden_why": "a follow-up that escalates the ask converts silence into pressure",
+      "allow_no_ask": true,
+      "_allow_no_ask_why": "followup-t2 is a RELEASE. It deliberately asks for nothing, which is the only message in the sequence that costs the recipient nothing -- and the one most likely to be answered. Scoring it as 'no ask detected' would push it back toward being a nudge.",
+      "word_band": [
+        30,
+        110
+      ],
+      "cadence": "+5 business days, then +10. Two follow-ups, then stop.",
+      "evidence": [
+        "https://whali.com/blog/cold-email-data-study-students-2026"
+      ]
     }
   },
   "work_order": [

@@ -241,3 +241,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - [network] KENNETH DECISION: you gave Bracco **917-703-1115** and gave Ryan McNeilly **917-704-4995** in the same LinkedIn export. Which one is live? A wrong callback number kills a warm thread silently. (2026-09-17)
 
 - [reels] Alt. Ego re-render COMPLETE: all 41 reels current, covers exported. Nothing is blocking a post. (2026-09-17)
+[2026-09-17 12:08] bmw FAILED — API budget_exhausted: budget_exhausted

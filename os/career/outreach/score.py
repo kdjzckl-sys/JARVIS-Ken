@@ -156,7 +156,9 @@ def mass_score(body, subject, lex, boiler):
 # (id, regex, cost_minutes, kind) -- cost is what it costs THE RECIPIENT.
 ASK_PATTERNS = [
     ("one_question", r"\b(one question|a single question|one line back|"
-                     r"reply with|two words|answer in one line)\b", 1, "reply"),
+                     r"reply with|two words|answer in one line|one line is plenty|"
+                     r"answer is still one line|same question stands|"
+                     r"worth two lines)\b", 1, "reply"),
     ("opinion", r"\b(am i wrong|is that right|does that hold|true in practice|"
                 r"your read on|how you'?d frame|where that breaks|"
                 r"whether that'?s true)\b", 3, "reply"),
@@ -234,6 +236,18 @@ def detect_asks(body):
             out.append({"id": aid, "kind": kind, "cost_min": cost,
                         "matched": m.group(0)[:40]})
             break
+
+    # The generalization the phrase list cannot cover: a question mark aimed at
+    # the recipient IS an ask, and it is the cheapest one there is. The mass asks
+    # for minutes; the alternative asks a question -- so a detector that only
+    # knows the mass's phrasings scores every differentiated draft as "no ask".
+    if not any(a["kind"] == "reply" for a in out):
+        for m in re.finditer(r"[^.!?\n]{8,200}\?", body):
+            q = m.group(0)
+            if re.search(r"\b(you|your|which|where|how|what|does|is it|would)\b", q, re.I):
+                out.append({"id": "direct_question", "kind": "reply", "cost_min": 2,
+                            "matched": q.strip()[:40]})
+                break
     return out
 
 
@@ -247,7 +261,10 @@ def signal_score(body, subject, level, levels, anchors, boiler):
     allowed = set(lv.get("allowed_asks", []))
     bad = sorted(kinds & forbidden)
     ok = sorted(kinds & allowed)
-    if not kinds:
+    if not kinds and lv.get("allow_no_ask"):
+        fit = 100.0
+        fit_note = "no ask, which is correct for this stage -- a release is not a request"
+    elif not kinds:
         fit = 0.0
         fit_note = "no ask detected -- the recipient does not know what to do"
     elif bad:
