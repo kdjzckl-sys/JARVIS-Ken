@@ -1,4 +1,4 @@
-# Outbound — Du Bois screening
+# Outbound — Celebrate! Maya Project
 
 Three drafts, written 2026-09-11. **None sent as of 2026-09-12.** Each needs a recipient or a decision from
 Kenneth before it goes.
@@ -10,6 +10,7 @@ Kenneth before it goes.
 | `2026-09-11-netflix-approval.md` | Netflix, **name unknown** | a contact from the client | Sept 14, unreachable over the weekend |
 | `post4-fallback-captions.md` | n/a — a caption, not an email | nothing | Sept 25 decision |
 | `../v4/out/post1-announcement-NO-PARTNER-LOGOS.png` | n/a — a contingency image | a decision on Monday's post | Sept 14 |
+| `2026-09-17-cmp-website.md` | celebratingmaya@gmail.com | **nothing — sendable now** | **today**; item 1 is a live issue |
 
 ## The deadline moved, and it is now a weekend
 
@@ -41,3 +42,19 @@ name, item 1 of the client note asks for both. Fill the bracket, send.
 
 Wade Davis is the one named Netflix person in the materials, but wordmark use and a
 distribution claim are a comms decision, not his — he is the route to the right desk.
+
+---
+
+## The website note is a separate thread (added 2026-09-17)
+
+`2026-09-17-cmp-website.md` covers the site rebuild, not the screening posts. **Do not fold it
+into `cmp-open-items`.** Its first item is that the live `/volunteer/` page — unedited
+WordPress theme sample text — instructs volunteers to email a scanned government photo ID to
+`caridad@caridad.com`, a domain the Project does not control. That is a take-it-down-today ask
+with a fifteen-second fix, and it does not belong underneath five questions about a social
+post.
+
+Note also that `cmp-open-items` is now stale: it was written to send before Post 1 on
+**Sept 14**, which has passed, and per `../landing/HANDOFF.md` §2 its item 4 argues against
+publicizing the reception — a call Janis has since made the other way. Re-date it and cut
+item 4 before it goes.

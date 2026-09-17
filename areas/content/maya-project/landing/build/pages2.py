@@ -7,6 +7,8 @@ from gen_site import (layout, give_card, signup, SITE, EVENTBRITE, PAYPAL, GOFUN
                       CASHAPP, GIVEBUTTER, EMAIL, EMAIL2, PHONE, ADDRESS, EIN, BASE)
 from pages import (HOME, DUBOIS, DUBOIS_SCHEMA, PARTNERS, EXEC_BOARD, ADVISORY,
                    INTERNATIONAL, roster, MISSION)
+import posts
+from posts import POST_URL
 
 # ═════════════════════════════════════════════════════════════════ ABOUT ═════
 ABOUT = f"""
@@ -424,9 +426,15 @@ POSTS = [
 ]
 
 def news_card(date, label, title, body):
+    # Ten of the fourteen posts were captured in full and have a rebuilt page.
+    # The other four were only ever published as summaries, so they keep the
+    # outbound link rather than a page written for them. See build/posts.py.
+    href, cta = POST_URL.get(title), "Read this post"
+    if not href:
+        href, cta = f"{BASE}/news-page/", "Read on our news page"
     return f"""<article class="card rv"><div class="card-body">
       <p class="tag">{label}</p><h3>{title}</h3><p>{body}</p>
-      <p class="more"><a class="btn btn-ghost" href="{BASE}/news-page/">Read on our news page</a></p>
+      <p class="more"><a class="btn btn-ghost" href="{href}">{cta}</a></p>
       </div></article>"""
 
 NEWS = f"""
@@ -684,8 +692,11 @@ if __name__ == "__main__":
         open(p, "w", encoding="utf-8").write(html)
         total += os.path.getsize(p)
         print(f"  {slug:16s} {os.path.getsize(p)/1024:>6.1f} KB")
+    print()
+    posts.build()
+    total += sum(os.path.getsize(os.path.join(SITE, o)) for o in POST_URL.values())
     assets = os.path.join(SITE, "assets")
     akb = sum(os.path.getsize(os.path.join(assets, f)) for f in os.listdir(assets)) / 1024
-    print(f"\n  {len(PAGES)} pages   {total/1024:.0f} KB of HTML")
+    print(f"\n  {len(PAGES) + len(POST_URL)} pages   {total/1024:.0f} KB of HTML")
     print(f"  assets    {akb:.0f} KB across {len(os.listdir(assets))} files")
     print(f"  ONE stylesheet, ONE script. The live site loads 43 stylesheets and 70 scripts.")

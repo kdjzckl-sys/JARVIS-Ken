@@ -20,6 +20,15 @@
       "body": "Walk the live pipeline: records not lists, the five-field verification gate, what the gate throws away, and the fail-closed send gate. The site publishes this already, so it is verifiable while you talk.",
       "available": true
     },
+    "cycle_diagnostic": {
+      "id": "cycle_diagnostic",
+      "label": "The Cycle Diagnostic, run live",
+      "body": "Run the measurement engine in front of them on a generated brokerage: survival curve over their stage timestamps, the gap between median and their own best quartile per stage, and the planner refusing the 50% target at 41% because the entitlement analysis does not support it. Same class of proof as `mechanism` -- it is the machine, working, verifiable while you talk.",
+      "available": true,
+      "how": "python gaas.py run --client demo-brokerage --adapter synthetic --model re-listing (from os/auctus/gaas/)",
+      "hard_rule": "The dataset is SYNTHETIC and every artefact it produces is banner-stamped. Never describe it as a client, a case study, a benchmark or a result. It demonstrates the method and nothing else.",
+      "why_this_is_proof_and_not_a_claim": "Auctus has no real estate client. What is being shown is that the measurement exists and is adversarial to the seller -- it returns NO BASELINE on Auctus's own pipeline, which is in the repo and can be run on the call."
+    },
     "closed_re_brokerage": {
       "id": "closed_re_brokerage",
       "label": "NJ residential brokerage, $3,000",

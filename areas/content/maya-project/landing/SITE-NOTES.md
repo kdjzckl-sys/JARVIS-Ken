@@ -1,10 +1,16 @@
 # Full site rebuild — content decisions and open questions
 
-Eleven pages, built 2026-09-16 from the organisation's own copy, captured verbatim by
+Twenty-one pages — eleven site pages plus ten rebuilt news posts (added 2026-09-17, §8) —
+built from the organisation's own copy, captured verbatim by
 `build/crawl.py` into `build/crawl/*.md`. Nothing here is a model's paraphrase of what the
 Project says about itself.
 
-Rebuild: `py -3.14 build/crawl.py` → `build/prep_site_images.py` → `build/pages2.py`.
+Rebuild: `py -3.14 build/crawl.py` → `build/prep_site_images.py` → `build/pages2.py`
+(which now also runs `build/posts.py`).
+
+**Review preview (all 21 pages, navigable):** https://claude.ai/artifact/7Q8tz85AHjeDj6pfM5Surm  
+Private until shared from the artifact's share menu. Every give button on it points at the
+Project's own live PayPal / GoFundMe / Cash App; the Givebutter button is still the sentinel.
 
 | Page | Replaces | Note |
 |---|---|---|
@@ -19,6 +25,7 @@ Rebuild: `py -3.14 build/crawl.py` → `build/prep_site_images.py` → `build/pa
 | `photos.html` | `/our-photos/` | Real photos; the live gallery renders nothing |
 | `contact.html` | `/contact-us/` + `/volunteer/` | Merged; see below |
 | `privacy.html` | `/terms-of-site/` | Rewritten; see below |
+| `post-*.html` ×10 | the ten `/YYYY/MM/DD/` posts | Full text, added 2026-09-17; see §8 |
 
 ---
 
@@ -108,13 +115,13 @@ plain link rather than constructing a broken `?amount=` deep link. One line in
 | Homepage load | 15.5 s | — |
 | Donate page weight | 12,578 KB | ~250 KB |
 | Stylesheets / scripts | 43 / 70 | **1 / 1** |
-| Images missing alt text | 8 of 8 on the homepage | **0 of 45 across 11 pages** |
-| Pages with an `<h1>` | homepage has none | **11 of 11, exactly one each** |
+| Images missing alt text | 8 of 8 on the homepage | **0 of 67 across 21 pages** |
+| Pages with an `<h1>` | homepage has none | **21 of 21, exactly one each** |
 | Heading-order skips | H3 → H2 on the homepage | **0** |
 | Open Graph tags | 0 sitewide | **8 per page**, plus a rendered 1200×630 card |
 | Structured data | none | `ScreeningEvent` on the screening page |
 | WCAG AA contrast failures | — | **0** (lowest measured 4.63:1) |
-| Broken internal links | — | **0 of 27 checked** |
+| Broken internal links | — | **0** (22 unique targets, 545 references) |
 | Mobile nav | — | Real disclosure: `aria-expanded`, Escape to close, 52 px targets |
 
 All imagery is the Project's own, pulled from its media library: **12.7 MB of source photos
@@ -138,5 +145,38 @@ the live homepage ships today.
   zero content blocks — so there was nothing to carry over. It needs video URLs from Janis.
 - The newsletter form posts to a placeholder action. It needs wiring to whatever list the
   Project actually uses; the current site uses Contact Form 7.
-- News cards link back to the live `/news-page/` rather than to individual rebuilt post pages.
-  Twenty-four individual posts is a separate pass.
+- ~~News cards link back to the live `/news-page/`.~~ **Done 2026-09-17 — see §8.** Four of
+  the fourteen still link out, because no body for them was ever published.
+
+---
+
+## 8. News posts — added 2026-09-17
+
+`build/posts.py` builds ten post pages from the same verbatim crawl, on the shared layout.
+25,222 characters of the Project's own writing that previously existed on the rebuild only as
+a one-line card.
+
+**Why ten and not fourteen.** The news page lists fourteen posts. `crawl.py` captured a full
+body for ten of them. The other four — *Celebrating Maya @ 95*, *Celebrating Spring and New
+Beginnings 2022*, *Our Soil. Our Land. Our Stories.*, and *Spirit of Maya Winner Stacey
+McAdoo* — exist on the live site as a headline and a summary with no article behind them.
+Their cards still link out to `/news-page/`. **Nothing was written to fill those four in**;
+if Janis has the original copy, each one is about ten minutes of work.
+
+**What was changed in the ten, and nothing else was:**
+
+| Change | Why |
+|---|---|
+| Trailing empty `###` headings dropped | WordPress's related-posts widget, not the article. Detected structurally — a heading with no body under it — not by a title list |
+| `H3` promoted to `H2` where a body had no `H2` | Several posts open on an H3, which reads as an H1→H3 skip. Relative depth preserved; a body already mixing both is untouched |
+| Two typos | `opportunity announce` → `opportunity to announce`; `Welcomes It's Newest` → `Welcomes Its Newest`. Every correction prints on each build — none is silent |
+| Email addresses and `www.` links made clickable | Markup, not words |
+| A date added to the Carolyn Allen letter | It carries no WordPress byline. The date is read from the post's own URL, not inferred |
+
+**Not carried over:** each post's hero image. Those live in the WordPress media library at
+full size and were never downloaded; no photo was substituted from the existing asset set,
+because attaching an approximately-right picture to a dated article is how a caption becomes
+wrong. The posts read fine without them, and adding them later is a download, not a rewrite.
+
+Measured after the addition: **21 pages, 0 broken internal links, exactly one `<h1>` each,
+0 heading-order skips, 0 images without alt text.** Still one stylesheet and one script.

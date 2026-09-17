@@ -1,0 +1,229 @@
+"""FRED / ALFRED client for the FOMC engine.
+
+Two things make this different from a plain FRED wrapper:
+
+1. **Vintage awareness.** Macro data is revised. Backtesting a Fed reaction
+   function on today's revised CPI is look-ahead bias -- the Committee never saw
+   those numbers. Every revisable series is pulled with ALFRED `output_type=4`
+   (initial release only), which stamps each observation with the date it was
+   first published (`realtime_start`). The feature builder then filters on
+   `pub <= meeting_date`, so a meeting only ever sees what had actually printed.
+   Series that are never revised (market rates, the policy target itself) skip
+   this and use the plain series.
+
+2. **Disk cache.** One JSON per (series, mode) under data/cache/. FRED allows
+   120 req/min; the whole universe is ~30 calls, so a cold build is one burst
+   and every later run is free. `--refresh` busts it.
+
+No LLM anywhere in this file. Class C.
+"""
+
+from __future__ import annotations
+
+import json
+import os
+import sys
+import time
+import urllib.parse
+import urllib.request
+from datetime import datetime, timedelta
+from pathlib import Path
+from typing import Iterable, NamedTuple
+
+HERE = Path(__file__).resolve().parent
+CACHE = HERE / "data" / "cache"
+BASE = "https://api.stlouisfed.org/fred/series/observations"
+
+# Cache entries older than this are refetched on the next build. Macro series
+# print at most weekly; a day of staleness costs nothing and saves the burst.
+CACHE_TTL_S = 20 * 3600
+
+
+class Obs(NamedTuple):
+    """One observation. `pub` is when it first became public (vintage mode)."""
+
+    date: str          # observation date (the period the number describes)
+    value: float
+    pub: str           # publication date; == date for never-revised series
+
+
+# -- key resolution ---------------------------------------------------------
+
+
+def _read_env_file(path: Path, name: str) -> str | None:
+    try:
+        for line in path.read_text(encoding="utf-8", errors="ignore").splitlines():
+            line = line.strip()
+            if line.startswith(name + "="):
+                return line.split("=", 1)[1].strip().strip("'").strip('"')
+    except OSError:
+        return None
+    return None
+
+
+def api_key() -> str:
+    """FRED key from the environment, else the repo's existing .env.local.
+
+    The markets terminal already holds a working key; duplicating it into a
+    second file would create two things to rotate. Read the one that exists.
+    """
+    k = os.environ.get("FRED_API_KEY", "").strip()
+    if k:
+        return k
+    repo = HERE.parents[2]  # os/career/fomc -> repo root
+    for rel in ("jarvis-ui/apps/web/.env.local", ".env.local", ".env"):
+        k = _read_env_file(repo / rel, "FRED_API_KEY") or ""
+        if k:
+            return k
+    raise SystemExit(
+        "No FRED_API_KEY. Set it in the environment or in "
+        "jarvis-ui/apps/web/.env.local "
+        "(free key: fred.stlouisfed.org/docs/api/api_key.html)"
+    )
+
+
+# -- fetch ------------------------------------------------------------------
+
+
+def _get(params: dict) -> dict:
+    url = BASE + "?" + urllib.parse.urlencode(params)
+    last: Exception | None = None
+    for attempt in range(4):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "jarvis-fomc/1.0"})
+            with urllib.request.urlopen(req, timeout=45) as r:
+                return json.loads(r.read().decode("utf-8"))
+        except Exception as e:  # noqa: BLE001 - network; retry on anything
+            last = e
+            time.sleep(1.5 * (attempt + 1))
+    raise RuntimeError("FRED fetch failed after 4 tries: " + str(last))
+
+
+def series(series_id: str, *, vintage: bool = True, refresh: bool = False,
+           start: str = "1965-01-01") -> list[Obs]:
+    """Observations for `series_id`, oldest first.
+
+    vintage=True  -> ALFRED initial releases; `pub` is the real publication date.
+    vintage=False -> current values; `pub` == observation date (correct only for
+                     series that are never revised: market rates, policy target).
+    """
+    mode = "vint" if vintage else "curr"
+    cache_path = CACHE / (series_id + "." + mode + ".json")
+    if not refresh and cache_path.exists():
+        age = time.time() - cache_path.stat().st_mtime
+        if age < CACHE_TTL_S:
+            raw = json.loads(cache_path.read_text(encoding="utf-8"))
+            return [Obs(*o) for o in raw]
+
+    params = {
+        "series_id": series_id,
+        "api_key": api_key(),
+        "file_type": "json",
+        "observation_start": start,
+        "sort_order": "asc",
+    }
+    if vintage:
+        params["output_type"] = 4               # initial release only
+        params["realtime_start"] = "1776-07-04"
+        params["realtime_end"] = "9999-12-31"
+
+    data = _get(params)
+    out: list[Obs] = []
+    for o in data.get("observations", []):
+        v = o.get("value", ".")
+        if v in (".", "", None):
+            continue
+        try:
+            val = float(v)
+        except (TypeError, ValueError):
+            continue
+        pub = o.get("realtime_start") if vintage else o["date"]
+        # ALFRED stamps pre-ALFRED history (before ~1997 for most series) with
+        # the epoch date 1776-07-04. Those are back-filled, not real vintages;
+        # treat publication as "shortly after the period" the way a desk would.
+        if not pub or pub.startswith("1776"):
+            pub = _assumed_pub(o["date"])
+        out.append(Obs(o["date"], val, pub))
+
+    CACHE.mkdir(parents=True, exist_ok=True)
+    cache_path.write_text(json.dumps([list(o) for o in out]), encoding="utf-8")
+    return out
+
+
+def _assumed_pub(obs_date: str) -> str:
+    """Fallback publication date for observations with no real vintage stamp.
+
+    Monthly macro prints land 2-6 weeks after the reference month. Stamping them
+    at the 15th of the second following month is deliberately conservative: it
+    can only ever withhold data from a historical meeting, never leak data
+    forward. Used only for pre-ALFRED history, and only for revisable series.
+    """
+    y, m, _d = (int(x) for x in obs_date.split("-"))
+    m += 2
+    if m > 12:
+        m -= 12
+        y += 1
+    return "%04d-%02d-15" % (y, m)
+
+
+# -- point-in-time lookup ---------------------------------------------------
+
+
+def as_of(obs: Iterable[Obs], when: str) -> list[Obs]:
+    """Everything published on or before `when`, oldest first. The PIT gate."""
+    return [o for o in obs if o.pub <= when]
+
+
+def latest_as_of(obs: Iterable[Obs], when: str) -> Obs | None:
+    vis = as_of(obs, when)
+    return vis[-1] if vis else None
+
+
+def value_n_back(obs: Iterable[Obs], when: str, n: int) -> float | None:
+    """Value n observations before the latest one visible at `when`."""
+    vis = as_of(obs, when)
+    if len(vis) <= n:
+        return None
+    return vis[-1 - n].value
+
+
+def yoy(obs: Iterable[Obs], when: str, periods: int = 12) -> float | None:
+    """Percent change over `periods` observations, as of `when`."""
+    vis = as_of(obs, when)
+    if len(vis) <= periods:
+        return None
+    now, then = vis[-1].value, vis[-1 - periods].value
+    if then == 0:
+        return None
+    return (now / then - 1.0) * 100.0
+
+
+def annualized(obs: Iterable[Obs], when: str, periods: int) -> float | None:
+    """Annualized percent change over `periods` monthly observations."""
+    vis = as_of(obs, when)
+    if len(vis) <= periods:
+        return None
+    now, then = vis[-1].value, vis[-1 - periods].value
+    if then <= 0 or now <= 0:
+        return None
+    return ((now / then) ** (12.0 / periods) - 1.0) * 100.0
+
+
+def avg_window(obs: Iterable[Obs], when: str, days: int) -> float | None:
+    """Mean of observations in the `days` before `when` (daily market series)."""
+    cut = shift_days(when, -days)
+    vals = [o.value for o in obs if cut <= o.date <= when]
+    return sum(vals) / len(vals) if vals else None
+
+
+def shift_days(iso: str, n: int) -> str:
+    d = datetime.strptime(iso, "%Y-%m-%d").date()
+    return (d + timedelta(days=n)).isoformat()
+
+
+if __name__ == "__main__":
+    sid = sys.argv[1] if len(sys.argv) > 1 else "DFEDTARU"
+    vint = "--vintage" in sys.argv
+    o = series(sid, vintage=vint)
+    print("%s: %d obs, %s -> %s, last=%s (pub %s)"
+          % (sid, len(o), o[0].date, o[-1].date, o[-1].value, o[-1].pub))

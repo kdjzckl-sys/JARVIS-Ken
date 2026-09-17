@@ -56,6 +56,24 @@ queue draining looks exactly like a burst of failures. `project_agent_bus_
 staleness_guard` records precisely that misreading. So this prints the rate per
 OS and does NOT editorialize -- a high rate is a place to look, not a verdict.
 
+AND READ IT WITH A DATE ON, NOT JUST A LABEL
+--------------------------------------------
+An aggregate rate over a long window cannot tell a lane that is failing NOW from
+one that failed hard and was already fixed -- it averages them into the same
+number. That is not hypothetical: on 2026-09-17 this report showed the kernel at
+a 70% error rate over 30 days, which reads as a broken ingest lane. It was not.
+767 of clipper's 772 errors landed on four days (08-27, 09-03, 09-04, 09-09) as
+`reason=api_429` spend-limit trips, the retry governor in
+`bin/clipping-watcher.ps1` fixed the cause on 09-16, and the lane has run clean
+since. The number was true and the conclusion it invited was wrong.
+
+So every error count is now reported twice: over the window, and over the last
+RECENT_DAYS. A lane whose last error is older than that window is printed as
+RESOLVED with the date, not as a live failure. Both halves are needed -- hiding
+the window total would erase the outage, and hiding the recent total is what
+made a fixed lane look broken. An OS whose errors are all stale gets a `*` in
+the table so the eye lands on the live ones first.
+
 USAGE
   python os/health.py                  # last 7 days, all five
   python os/health.py --days 30
@@ -80,6 +98,12 @@ BRIEF_ROOT = REPO / "JARVIS/wiki/raw/agents"
 
 KV = re.compile(r"(\w+)=([^\s]+)")
 TS = re.compile(r"^(\d{4}-\d{2}-\d{2})T(\d{2}:\d{2}:\d{2})")
+
+
+# How recent an error has to be to count as "still happening". Seven days is the
+# shortest window that survives a weekly-cadence lane: a loop that runs Sundays
+# and failed last Sunday must not read as resolved on Saturday.
+RECENT_DAYS = 7
 
 
 def parse_log():
@@ -188,10 +212,16 @@ def build(days: int):
     a2os = agent_to_os(manifests)
     rows = parse_log()
     windowed = [r for r in rows if days_ago(r["date"]) <= days]
+    # Never wider than the window itself -- on the default 7d run the two
+    # windows coincide and the split column is suppressed rather than printed
+    # as a duplicate of the column beside it.
+    recent = max(1, min(days, RECENT_DAYS))
 
     per_os = defaultdict(lambda: {"runs": 0, "ok": 0, "error": 0, "other": 0,
+                                  "runs_recent": 0, "error_recent": 0,
                                   "spend": 0.0, "agents": defaultdict(
-                                      lambda: {"runs": 0, "error": 0, "spend": 0.0})})
+                                      lambda: {"runs": 0, "error": 0, "spend": 0.0,
+                                               "error_recent": 0, "last_error": None})})
     unmapped = defaultdict(int)
 
     for r in windowed:
@@ -199,13 +229,18 @@ def build(days: int):
         if not oid:
             unmapped[r["agent"]] += 1
             continue
+        fresh = days_ago(r["date"]) <= recent
         b = per_os[oid]
         b["runs"] += 1
         b["spend"] += r["cost"]
+        if fresh:
+            b["runs_recent"] += 1
         if r["status"] == "ok":
             b["ok"] += 1
         elif r["status"] == "error":
             b["error"] += 1
+            if fresh:
+                b["error_recent"] += 1
         else:
             b["other"] += 1
         ab = b["agents"][r["agent"]]
@@ -213,6 +248,10 @@ def build(days: int):
         ab["spend"] += r["cost"]
         if r["status"] == "error":
             ab["error"] += 1
+            if fresh:
+                ab["error_recent"] += 1
+            if ab["last_error"] is None or r["date"] > ab["last_error"]:
+                ab["last_error"] = r["date"]
 
     # Liveness is computed over ALL history, not the window -- "has not run in 7
     # days" and "has never run at all" are different findings with different
@@ -224,7 +263,8 @@ def build(days: int):
         if e["last"] is None or r["date"] > e["last"]:
             e["last"] = r["date"]
 
-    out = {"days": days, "generated": dt.date.today().isoformat(),
+    out = {"days": days, "recent": recent,
+           "generated": dt.date.today().isoformat(),
            "os": {}, "unmapped": dict(unmapped),
            "log_rows": len(rows), "window_rows": len(windowed)}
 
@@ -235,6 +275,7 @@ def build(days: int):
         declared = reg.agents_of(m)
         builtin = reg._builtin_agents({oid: m})
         b = per_os.get(oid, {"runs": 0, "ok": 0, "error": 0, "other": 0,
+                             "runs_recent": 0, "error_recent": 0,
                              "spend": 0.0, "agents": {}})
         # An agent marked `interactive` is invoked in-session or from a
         # dashboard, neither of which writes to the usage log. Reporting it as
@@ -259,10 +300,12 @@ def build(days: int):
             if a in builtin:
                 continue
             e = ever.get(a, {"last": None, "runs": 0})
-            ab = b["agents"].get(a, {"runs": 0, "error": 0, "spend": 0.0})
+            ab = b["agents"].get(a, {"runs": 0, "error": 0, "spend": 0.0,
+                                     "error_recent": 0, "last_error": None})
             bd, bn = last_brief(a)
             roster.append({
                 "agent": a, "runs": ab["runs"], "error": ab["error"],
+                "error_recent": ab["error_recent"], "last_error": ab["last_error"],
                 "spend": round(ab["spend"], 2),
                 "last_run": e["last"], "last_run_days": days_ago(e["last"]) if e["last"] else None,
                 "total_runs": e["runs"], "last_brief": bd, "briefs": bn,
@@ -274,8 +317,11 @@ def build(days: int):
             "chief_of_staff": m.get("chief_of_staff"),
             "loops": len(reg.loops_of(m)),
             "runs": b["runs"], "ok": b["ok"], "error": b["error"], "other": b["other"],
+            "runs_recent": b["runs_recent"], "error_recent": b["error_recent"],
             "spend": round(b["spend"], 2),
             "error_rate": round(b["error"] / b["runs"], 3) if b["runs"] else None,
+            "error_rate_recent": (round(b["error_recent"] / b["runs_recent"], 3)
+                                  if b["runs_recent"] else None),
             "silent": sorted(silent, key=lambda s: -s["days"]),
             "never_run": never,
             "roster": roster,
