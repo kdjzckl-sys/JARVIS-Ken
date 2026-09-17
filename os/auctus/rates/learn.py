@@ -219,6 +219,55 @@ def run(path: str = BACKTEST) -> dict:
     return out
 
 
+# ---------------------------------------------------------------------------
+# THE PART THAT CHANGES THE ANSWER: errors are not equally expensive.
+#
+# Every figure above ranks by ACCURACY, which weights all three mistakes the
+# same. For this product they are nothing alike:
+#
+#   MISSED MOVE   the client went into a repricing with no idea it was coming.
+#                 This is the failure the Diagnostic is sold to prevent.
+#   WRONG WAY     we named a direction and it was the other one. Worse than
+#                 missing it, because they acted on it.
+#   FALSE ALARM   we priced a hike that did not happen. In a DIAGNOSTIC this is
+#                 nearly free -- the client read one extra row of a table and
+#                 took no position. It only becomes expensive if they hedge on
+#                 it, which is the Build rung and their decision, not ours.
+#
+# Weights are stated here rather than fitted, because there is no dataset that
+# can tell you what a surprise costs a specific owner. Change them and the
+# ranking changes -- that is the point of writing them down.
+# ---------------------------------------------------------------------------
+COST = {"missed": 1.0, "wrong_way": 1.5, "false_alarm": 0.05}
+
+
+def cost_score(e: dict) -> float:
+    """Expected regret per meeting, in 'units of a surprise'. Lower is better."""
+    n, nm = e["n"], e["n_moves"]
+    nh = n - nm
+    missed = (e["missed_moves"] / 100.0) * nm
+    wrong = (e["wrong_way"] / 100.0) * nm
+    false = (e["false_alarm"] / 100.0) * nh
+    return (COST["missed"] * missed + COST["wrong_way"] * wrong
+            + COST["false_alarm"] * false) / n
+
+
+def render_cost(out: dict) -> str:
+    rows = sorted(out["strategies"], key=cost_score)
+    L = ["", "  RANKED BY CLIENT REGRET, not accuracy", "",
+         "    a missed move costs %.2f, a wrong-way call %.2f, a false alarm %.2f"
+         % (COST["missed"], COST["wrong_way"], COST["false_alarm"]),
+         "    (stated, not fitted -- no dataset knows what a surprise costs an owner)",
+         ""]
+    L += ["  %-26s %9s %8s %9s" % ("strategy", "regret", "ON MOVES", "tuning")]
+    L += ["  " + "-" * 60]
+    for s in rows:
+        L.append("  %-26s %9.4f %7.1f%% %9s"
+                 % (s["name"], cost_score(s), s["moves"], s["tuning"]))
+    L += [""]
+    return "\n".join(L)
+
+
 def render(out: dict, confusion: bool = False) -> str:
     L = ["", "  STRATEGY LEADERBOARD -- %d meetings, %s to %s"
          % (out["n"], out["from"], out["to"]), ""]
@@ -245,7 +294,11 @@ def main() -> int:
     ap.add_argument("--confusion", action="store_true")
     a = ap.parse_args()
     out = run()
-    print(json.dumps(out, indent=1) if a.json else render(out, a.confusion))
+    if a.json:
+        print(json.dumps(out, indent=1))
+    else:
+        print(render(out, a.confusion))
+        print(render_cost(out))
     return 0
 
 
