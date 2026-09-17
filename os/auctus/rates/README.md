@@ -135,3 +135,51 @@ has no probabilities to give.
   arrives as whatever the bank sent. Cells that will not parse are COUNTED into
   the intake report rather than dropped — a format we cannot read must never
   look like a client with less debt than they have.
+
+---
+
+## 4. Onboarding a real client
+
+1. Their debt schedule as one row per facility. Whatever the bank's portal
+   exported; it is parsed loosely on purpose.
+2. `python intake.py --client <id> --file schedule.csv` -- proposes the mapping,
+   or REFUSES with exactly what the export cannot support (non-zero exit).
+   **Read `intake.json` and settle every CONTESTED field with the client before
+   step 3.** That is the one judgement the rest of the chain cannot make for you:
+   commitment versus outstanding is the undrawn portion of every revolver.
+3. Confirm the three things intake will not infer -- the `as_of` date, the
+   repricing frequency per facility (`exposure_share` defaults to 1.0), and caps
+   and floors, which a schedule almost never carries. Add `--write` to persist.
+4. `python diagnostic.py --client <id>` -- the priced ladder.
+5. Read the gate section before the numbers. Always.
+
+Rehearse the whole handoff on data that describes nobody:
+
+```
+python intake.py --client rehearsal --file <a messy schedule> --write
+python diagnostic.py --client rehearsal
+```
+
+The rehearsal export carries the traps a real one carries: two balance columns
+that disagree, a spread packed into the index cell (`SOFR + 275`), a facility
+swapped to fixed whose cell still says SOFR, a `TOTALS` row, and money formatted
+as `$1,234,567` and `(50,000)`.
+
+**Both refusals are the product working.** An export with no usable balance
+column, and a book that turns out to be entirely fixed-rate, both exit non-zero.
+A client with no floating debt has no rate exposure, and telling them that on
+day one is worth more than a $2,500 report concluding it.
+
+### Two bugs this chain has already had, both silent, both understating risk
+
+- **The floating definition was duplicated.** `intake.py` emitted `TERM_SOFR`
+  and `WSJ_PRIME`; `exposure.py` recognised only `SOFR` and `PRIME`. The same
+  book read as 3 floating facilities at intake and 1 at pricing -- $1.58M of
+  real exposure reported as fixed, with no error anywhere. There is now one
+  `exposure.is_floating()` and a test asserting every token intake can emit is
+  understood by it.
+- **The synthetic banner was attached to the COMMAND, not the book.** `--demo`
+  set it, so a rehearsal book written into `clients/` by intake rendered a
+  clean, unbannered report indistinguishable from a real deliverable. The banner
+  now travels with the book, and a rehearsal id banners itself whatever the file
+  says -- deleting a JSON key cannot promote a rehearsal to a deliverable.

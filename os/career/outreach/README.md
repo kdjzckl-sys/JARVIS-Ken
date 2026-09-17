@@ -17,7 +17,7 @@ py -3 cli.py freeze       # snapshot scores before sending (join key for learnin
 py -3 cli.py learn        # what the outcome ledger knows. Honest about zero.
 py -3 cli.py followups    # due at +5 / +10 business days, and what must stop
 py -3 cli.py check        # lexicon citations + template gate
-py -3 test_outreach.py    # 25 tests, no network
+py -3 test_outreach.py    # 39 tests, no network
 ```
 
 ---
@@ -217,8 +217,13 @@ contact files  --(st_line queue)-->  st-emails.json
                   Kenneth sends by hand
 ```
 
-The gate runs at `gmail`, not at `queue`, because that is the last point at
-which a message is still only a file. Once it is in the Drafts folder it carries
+The gate is `gate.py` here; `bin/network/st_line.py gmail` is a 26-line call
+into it. It lives in the lab because st_line only runs under the `py` launcher
+(openpyxl), so anything inside it is unreachable from this suite — the code
+deciding what reaches the mailbox had no tests at all while it sat there.
+
+It runs at `gmail`, not at `queue`, because that is the last point at which a
+message is still only a file. Once it is in the Drafts folder it carries
 no score with it — the eight drafts created on 2026-09-15 were the pre-gate copy
 and nothing in the mailbox said so. **A scorer that does not sit on the path to
 the mailbox is a report, not a gate.**
