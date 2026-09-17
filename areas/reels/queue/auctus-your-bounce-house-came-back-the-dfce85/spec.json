@@ -1,0 +1,21 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "Your bounce house came back. The deposit never moved.",
+  "stat": {
+    "value": "Returned ≠ Settled",
+    "label": "Completed rental returns matched to deposit or damage invoice, per weekend",
+    "imagePrompt": "dark cinematic party rental warehouse at night with folded inflatables stacked and a clipboard checklist under a single work light, minimal, no faces, moody violet lighting"
+  },
+  "outro": "Comment the last rental that came back but the deposit never moved. I'll send the return-scan trigger, the damage match, and the agent that runs it. (//bouncegap)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought they had a Monday-morning problem. They had a return-to-settlement seam.\nThe driver notes the return condition on the delivery app the moment the unit's back on the truck, not at the office's weekly deposit run. Someone settles that deposit four weekends running after the return, and the condition note was never missing — it was logged and sitting in the same delivery app the whole time.\n→ @auctussystemsandops (//bouncegap)",
+  "hashtags": [
+    "#partyrental",
+    "#eventrentals",
+    "#opsautomation",
+    "#agenticAI",
+    "#smallbusinessops"
+  ]
+}

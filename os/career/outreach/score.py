@@ -1,0 +1,500 @@
+#!/usr/bin/env python3
+"""Score one cold-outreach message against the mass. Deterministic, offline, Class C.
+
+    py -3 score.py --queue                      # score the live S&T outbox
+    py -3 score.py draft.md --level md
+    py -3 score.py --stdin --level analyst < d.txt
+    py -3 score.py --queue --json
+    py -3 score.py --queue --max-mass 40        # gate mode: exit 1 if any fails
+
+THE TWO NUMBERS ARE SEPARATE ON PURPOSE (same reason bin/slop splits SLOP from
+WORDINESS). MASS is "how much of this is what everyone else sends." SIGNAL is
+"how much of this only works on this one person." A message can be low-mass and
+still be worthless -- an original email asking an MD for a referral is original
+and still dead. Merging them would let clean prose cover a fatal ask.
+
+WHAT MASS IS BUILT FROM
+  (a) mass.json -- cited cliche rules mined from the published template corpus
+      every finance student reads. Weighted by how many INDEPENDENT publishers
+      teach the line, so the near-universal ones count most.
+  (b) boilerplate share -- the fraction of this message's 5-grams that also
+      appear in the OTHER messages in the same batch. This is the honest half:
+      it needs no external corpus, it is measured on Kenneth's own tape, and it
+      is the number the recipient would see if he compared notes with the other
+      seven people who got the same email.
+
+WHAT THIS IS NOT
+  Not a reply-rate prediction. Nothing here has been validated against a reply,
+  because this lane has sent zero. See learn.py, which refuses to print a rate
+  it does not have. MASS measures similarity to a corpus. That is all.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import math
+import re
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+REPO = HERE.parents[2]
+OUTBOX = REPO / "areas" / "network" / "outbox" / "st-emails.json"
+CONTACTS = REPO / "areas" / "network" / "contacts"
+
+WORD = re.compile(r"[A-Za-z0-9'’-]+")
+
+# A 5-gram is long enough that a shared one is a shared SENTENCE FRAGMENT, not a
+# shared idiom. At n=3 "at Seton Hall" alone would flag; at n=7 a lightly
+# reworded clause escapes. Five is where a human reading two of these side by
+# side says "he sent me the same email."
+SHINGLE_N = 5
+
+
+def words(text):
+    return WORD.findall(text.lower())
+
+
+def shingles(toks, n=SHINGLE_N):
+    return {tuple(toks[i:i + n]) for i in range(max(0, len(toks) - n + 1))}
+
+
+def load_json(path, default=None):
+    try:
+        return json.loads(path.read_text(encoding="utf-8-sig"))
+    except (OSError, json.JSONDecodeError):
+        return default
+
+
+class Lexicon:
+    """mass.json, compiled once. Every rule carries the count of independent
+    publishers that teach it -- that count IS the weight, because a line six
+    sources teach is a line six cohorts send."""
+
+    def __init__(self, path):
+        self.raw = load_json(path, {}) or {}
+        self.rules = []
+        for r in self.raw.get("rules", []):
+            try:
+                rx = re.compile(r["pattern"], re.I)
+            except re.error as exc:  # a bad rule must never take the gate down
+                print("  [lexicon] skipping %s: %s" % (r.get("id"), exc), file=sys.stderr)
+                continue
+            self.rules.append((r, rx))
+        self.families = self.raw.get("families", {})
+
+    def hits(self, text):
+        out = []
+        for r, rx in self.rules:
+            m = rx.search(text)
+            if m:
+                out.append({
+                    "id": r["id"],
+                    "family": r.get("family", ""),
+                    "sources": int(r.get("sources", 1)),
+                    "matched": m.group(0)[:60],
+                    "fix": r.get("fix", ""),
+                })
+        return out
+
+
+# ---------------------------------------------------------------- MASS
+
+def mass_score(body, subject, lex, boiler):
+    """0-100, higher = more like everyone else's email."""
+    toks = words(body)
+    hits = lex.hits(subject + "\n" + body)
+
+    # Weight by publisher count, saturating: the 6th cliche cannot count as much
+    # as the 1st, same shape as bin/slop's log-compressed per-1k rate.
+    weighted = sum(min(6, h["sources"]) for h in hits)
+    cliche = 100.0 * (1.0 - math.exp(-weighted / 6.0))
+
+    # The mass opens with itself. Measure how much of the first 40 words is the
+    # sender rather than the recipient.
+    opener = toks[:40]
+    selfref = sum(1 for w in opener if w in {"i", "i'm", "im", "my", "me", "myself"})
+    recipref = sum(1 for w in opener if w in {"you", "your", "you're", "youre"})
+    denom = selfref + recipref
+    self_open = (100.0 * selfref / denom) if denom else 0.0
+
+    # Structural conformity: the canonical four-beat template.
+    beats = {
+        "flattery": bool(re.search(r"\b(impressive|impressed|admire|inspiring|"
+                                   r"fascinating|love what|really enjoyed)\b", body, re.I)),
+        "self_intro_first": bool(re.search(r"\A\s*(hi|hello|dear)?[^.\n]{0,40}[.\n]?\s*my name is",
+                                           body, re.I)),
+        "thanks_in_advance": bool(re.search(r"thank(s| you)[^.]{0,30}(in advance|for your time)",
+                                            body, re.I)),
+        "resume_attached": bool(re.search(r"\b(attached|attaching)\b[^.]{0,30}"
+                                          r"\b(resume|résumé|cv)\b", body, re.I)),
+    }
+    conformity = 100.0 * sum(1 for v in beats.values() if v) / len(beats)
+
+    score = (0.40 * cliche + 0.35 * (100.0 * boiler) +
+             0.15 * conformity + 0.10 * self_open)
+    return {
+        "score": round(min(100.0, score), 1),
+        "cliche_rate": round(cliche, 1),
+        "cliche_hits": hits,
+        "boilerplate_share": round(100.0 * boiler, 1),
+        "structural_conformity": round(conformity, 1),
+        "beats": beats,
+        "self_opening": round(self_open, 1),
+        "words": len(toks),
+    }
+
+
+# ---------------------------------------------------------------- SIGNAL
+
+# (id, regex, cost_minutes, kind) -- cost is what it costs THE RECIPIENT.
+ASK_PATTERNS = [
+    ("one_question", r"\b(one question|a single question|one line back|"
+                     r"reply with|two words|answer in one line)\b", 1, "reply"),
+    ("opinion", r"\b(am i wrong|is that right|does that hold|true in practice|"
+                r"your read on|how you'?d frame|where that breaks|"
+                r"whether that'?s true)\b", 3, "reply"),
+    ("pointer", r"\b(point me to|better placed|someone on the (desk|team)|"
+                r"who (should|would) i)\b", 2, "reply"),
+    ("call_short", r"\b(15|fifteen|10|ten|20|twenty)\s*[-\s]?\s*(min|minute)", 15, "call"),
+    ("call_vague", r"\b(quick (call|chat)|hop on a call|grab (a )?coffee|"
+                   r"coffee chat|informational (interview|chat)|pick your brain)\b",
+     30, "call"),
+    ("referral", r"\b(refer(ral|ring)?\b|put in a good word|pass (along|on) my "
+                 r"(resume|résumé)|recommend me|internal referral)\b", 60, "referral"),
+    ("resume_read", r"\b(look (over|at) my (resume|résumé)|review my (resume|résumé)|"
+                    r"feedback on my (resume|résumé)|résumé read|resume read)\b",
+     20, "resume"),
+    ("job", r"\b(any (openings|roles|opportunities)|are you hiring|"
+            r"consider(ed)? me for)\b", 60, "job"),
+]
+
+# A negation window: "not asking for a referral" must not score as a referral ask.
+NEGATED = re.compile(r"\b(not|never|n'?t|rather than|instead of|no)\b[^.\n]{0,40}$", re.I)
+
+# Asks that fail the message outright, whatever else it scores. These are not
+# style opinions -- see levels.json -> compliance. Moving a markets professional
+# off their firm's archived channel is the fact pattern behind 100+ firms and
+# $2bn+ of SEC off-channel penalties, and asking for it puts the recipient's job
+# above your introduction.
+FATAL_PATTERNS = [
+    ("channel_migration",
+     r"\b(cell( |-)?(number|phone)|(your|a) (mobile|cell)|text me|shoot me a text|"
+     r"whats ?app|signal|telegram|personal (e-?mail|address)|gmail\.com)\b",
+     "asks the recipient to move off their firm's archived channel -- the exact "
+     "off-channel fact pattern behind $2bn+ in SEC penalties. Corporate email is "
+     "the SAFE channel for them; never offer an alternative to it."),
+    ("linkedin_primary",
+     r"\b(connect (with me )?on linkedin|accept my (connection|invite)|"
+     r"message me on linkedin)\b",
+     "routes the conversation to the channel banks restrict hardest (WORM-archived "
+     "via Smarsh / Global Relay / Theta Lake). Use LinkedIn to IDENTIFY, corporate "
+     "email to REACH -- and never read LinkedIn silence as a signal."),
+]
+
+
+def detect_fatal(body, subject=""):
+    out = []
+    for fid, pat, why in FATAL_PATTERNS:
+        m = re.search(pat, subject + "\n" + body, re.I)
+        if m:
+            out.append({"id": fid, "matched": m.group(0)[:40], "why": why})
+    return out
+
+
+def detect_asks(body):
+    out = []
+    for aid, pat, cost, kind in ASK_PATTERNS:
+        for m in re.finditer(pat, body, re.I):
+            before = body[max(0, m.start() - 45):m.start()]
+            if NEGATED.search(before):
+                continue
+            out.append({"id": aid, "kind": kind, "cost_min": cost,
+                        "matched": m.group(0)[:40]})
+            break
+    return out
+
+
+def signal_score(body, subject, level, levels, anchors, boiler):
+    toks = words(body)
+    lv = levels.get("levels", {}).get(level, {})
+    asks = detect_asks(body)
+    kinds = {a["kind"] for a in asks}
+
+    forbidden = set(lv.get("forbidden_asks", []))
+    allowed = set(lv.get("allowed_asks", []))
+    bad = sorted(kinds & forbidden)
+    ok = sorted(kinds & allowed)
+    if not kinds:
+        fit = 0.0
+        fit_note = "no ask detected -- the recipient does not know what to do"
+    elif bad:
+        fit = 0.0
+        fit_note = "asks %s of a %s: %s" % ("/".join(bad), level, lv.get("forbidden_why", ""))
+    elif ok:
+        fit = 100.0
+        fit_note = "ask (%s) is inside what a %s can actually do" % ("/".join(ok), level)
+    else:
+        fit = 50.0
+        fit_note = "ask (%s) is neither cleared nor forbidden for %s" % (
+            "/".join(sorted(kinds)), level)
+
+    cost = min((a["cost_min"] for a in asks), default=None)
+    cost_pts = 0.0 if cost is None else max(0.0, 100.0 - 4.0 * cost)
+
+    # An anchor is a fact about THIS recipient that Kenneth retrieved. No anchor
+    # means the email would still parse with another name at the top -- which is
+    # the whole definition of mass mail.
+    anchor_hits = [a for a in anchors if a and a.lower() in body.lower()]
+    anchor_pts = 100.0 if anchor_hits else 0.0
+
+    falsifiable = bool(re.search(r"\b\d{2,}\s?(%|bp|bps|x|k|m|bn)?\b|\$\d", body))
+    reciprocity = bool(re.search(r"\b(i (built|ran|wrote|shipped|backtested|modell?ed|"
+                                 r"pitched|covered)|happy to send|i can send|invite|"
+                                 r"speak (to|at)|our (fund|club|team) (is|would|runs))\b",
+                                 body, re.I))
+    exit_ramp = bool(re.search(r"\b(no (worries|problem) if|if (that'?s |this )?(not|isn'?t)|"
+                               r"better placed|rather point me|totally fine|no reply needed|"
+                               r"that works too)\b", body, re.I))
+
+    band = lv.get("word_band", [70, 130])
+    in_band = band[0] <= len(toks) <= band[1]
+
+    fatal = detect_fatal(body, subject)
+
+    # Some seats need specific content present or the message cannot be acted on.
+    # A recruiter who is not told WHICH program and WHICH class year has nothing
+    # to look up, and answers nobody.
+    missing = []
+    req = lv.get("requires", {})
+    if req:
+        checks = {
+            "program_named": bool(re.search(r"\b(program|insight|academy|series|"
+                                            r"summer analyst|sophomore \w+)\b", body, re.I)),
+            "class_year": bool(re.search(r"\b(class of )?20[23]\d\b|\b'2\d\b", body)),
+            "date": bool(re.search(r"\b(deadline|closes?|opens?|cycle|"
+                                   r"jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)\w*\b",
+                                   body, re.I)),
+        }
+        missing = [req[k] for k, ok in checks.items() if k in req and not ok]
+
+    score = (0.30 * fit + 0.25 * anchor_pts + 0.15 * cost_pts +
+             0.10 * (100.0 if falsifiable else 0.0) +
+             0.10 * (100.0 if reciprocity else 0.0) +
+             0.05 * (100.0 if exit_ramp else 0.0) +
+             0.05 * (100.0 if in_band else 0.0))
+    return {
+        "score": round(score, 1),
+        "level_fit": round(fit, 1),
+        "level_fit_note": fit_note,
+        "asks": asks,
+        "ask_cost_min": cost,
+        "anchor": bool(anchor_hits),
+        "anchor_hits": anchor_hits[:4],
+        "falsifiable_detail": falsifiable,
+        "reciprocity": reciprocity,
+        "exit_ramp": exit_ramp,
+        "word_band": band,
+        "in_band": in_band,
+    }
+
+
+# ---------------------------------------------------------------- verdict
+
+def verdict(mass, sig, thresholds):
+    fixes = []
+    max_mass = thresholds.get("max_mass", 40)
+    min_signal = thresholds.get("min_signal", 60)
+
+    if sig["level_fit"] == 0.0:
+        fixes.append("ASK: " + sig["level_fit_note"])
+    if not sig["anchor"]:
+        fixes.append("ANCHOR: nothing here is true only of this person. Add one "
+                     "retrieved, checkable fact about their desk, product or "
+                     "published work -- or do not send it.")
+    if mass["boilerplate_share"] >= 25:
+        fixes.append("BOILERPLATE: %.0f%% of this message is shared verbatim with the "
+                     "rest of the batch. Rewrite the shared credential sentence per "
+                     "person, or cut it." % mass["boilerplate_share"])
+    for h in mass["cliche_hits"]:
+        if h["sources"] >= 3:
+            fixes.append("CLICHE (%d publishers teach it): \"%s\" -- %s"
+                         % (h["sources"], h["matched"], h["fix"]))
+    if sig["ask_cost_min"] is not None and sig["ask_cost_min"] >= 15:
+        fixes.append("COST: the ask costs %d min of a stranger's time. A question "
+                     "answerable in one reply costs ~1 min and is a different "
+                     "transaction." % sig["ask_cost_min"])
+    if not sig["in_band"]:
+        fixes.append("LENGTH: %d words; the band for this level is %d-%d."
+                     % (mass["words"], sig["word_band"][0], sig["word_band"][1]))
+
+    if mass["score"] <= max_mass and sig["score"] >= min_signal and sig["level_fit"] > 0:
+        return "SEND", fixes
+    return "REWRITE", fixes
+
+
+# ---------------------------------------------------------------- batch
+
+def score_batch(items, lex, levels, thresholds):
+    """items: [{id, subject, body, level, anchors}]. Boilerplate share is computed
+    ACROSS the batch, so a message is scored against its own cohort -- which is
+    exactly the comparison its recipients could make."""
+    shs = [shingles(words(it["body"])) for it in items]
+    out = []
+    for i, it in enumerate(items):
+        others = set()
+        for j, s in enumerate(shs):
+            if j != i:
+                others |= s
+        boiler = (len(shs[i] & others) / len(shs[i])) if shs[i] else 0.0
+        m = mass_score(it["body"], it.get("subject", ""), lex, boiler)
+        s = signal_score(it["body"], it.get("subject", ""), it.get("level", "unknown"),
+                         levels, it.get("anchors", []), boiler)
+        v, fixes = verdict(m, s, thresholds)
+        out.append({"id": it.get("id", "item%d" % i),
+                    "level": it.get("level", "unknown"),
+                    "mass": m, "signal": s, "verdict": v, "fixes": fixes})
+    return out
+
+
+# ---------------------------------------------------------------- inputs
+
+FM = re.compile(r"\A﻿?---\n(.*?)\n---", re.S)
+
+
+def contact_fm(slug):
+    p = CONTACTS / ("%s.md" % slug)
+    if not p.exists():
+        return {}
+    raw = p.read_text(encoding="utf-8-sig", errors="replace")
+    m = FM.match(raw)
+    fm = {}
+    if m:
+        for line in m.group(1).splitlines():
+            if ":" in line:
+                k, _, v = line.partition(":")
+                fm[k.strip()] = v.strip().strip('"')
+    fm["_body"] = raw[m.end():] if m else raw
+    return fm
+
+
+STOP = {"the", "and", "for", "that", "with", "from", "this", "what", "your", "you",
+        "are", "was", "how", "who", "his", "her", "not", "but", "has", "have",
+        "kenneth", "sheet", "verbatim", "build", "relationship"}
+
+
+def anchors_for(slug, fm=None):
+    """Candidate recipient-specific tokens: the desk/group, and the content words
+    of Kenneth's own 'Why them' / talking-point notes. Those are facts he
+    RETRIEVED; a message that reuses none of them retrieved nothing."""
+    fm = fm if fm is not None else contact_fm(slug)
+    cand = []
+    for key in ("group", "firm", "role"):
+        v = (fm.get(key) or "").strip()
+        if v:
+            cand.append(v)
+            cand += [w for w in re.split(r"[^A-Za-z0-9&]+", v) if len(w) > 4]
+    body = fm.get("_body", "")
+    m = re.search(r"(?ms)^##\s+(?:Why them|Talking point)[^\n]*\n(.*?)(?=^##\s|\Z)", body)
+    if m:
+        cand += [w for w in WORD.findall(m.group(1))
+                 if len(w) > 4 and w.lower() not in STOP]
+    seen, out = set(), []
+    for c in cand:
+        k = c.lower()
+        if k not in seen:
+            seen.add(k)
+            out.append(c)
+    return out
+
+
+def from_queue():
+    d = load_json(OUTBOX, {}) or {}
+    items = []
+    for e in d.get("emails", []):
+        fm = contact_fm(e["id"])
+        items.append({"id": e["id"], "subject": e.get("subject", ""),
+                      "body": e.get("body", ""),
+                      "level": e.get("tier") or fm.get("tier") or "unknown",
+                      "anchors": anchors_for(e["id"], fm)})
+    return items
+
+
+# ---------------------------------------------------------------- report
+
+def render(rows, thresholds):
+    print("OUTREACH SCORE - %d message(s)   gate: MASS <= %s, SIGNAL >= %s\n"
+          % (len(rows), thresholds["max_mass"], thresholds["min_signal"]))
+    print("  %-24s%-10s%6s%8s%8s%7s  verdict"
+          % ("id", "level", "MASS", "boiler", "SIGNAL", "ask"))
+    print("  " + "-" * 74)
+    for r in rows:
+        cost = r["signal"]["ask_cost_min"]
+        print("  %-24s%-10s%6.0f%7.0f%%%8.0f%7s  %s"
+              % (r["id"], r["level"], r["mass"]["score"],
+                 r["mass"]["boilerplate_share"], r["signal"]["score"],
+                 ("%dm" % cost) if cost is not None else "-", r["verdict"]))
+    bad = [r for r in rows if r["verdict"] != "SEND"]
+    if bad:
+        print("\n  %d of %d would not clear the gate.\n" % (len(bad), len(rows)))
+        for r in bad:
+            print("  --- %s (%s)" % (r["id"], r["level"]))
+            for f in r["fixes"]:
+                print("      * %s" % f)
+            print()
+    if rows:
+        mean_b = sum(r["mass"]["boilerplate_share"] for r in rows) / len(rows)
+        print("  BATCH: mean boilerplate share %.0f%% - the share of each message that"
+              % mean_b)
+        print("         the other %d recipients also received." % (len(rows) - 1))
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("files", nargs="*")
+    ap.add_argument("--queue", action="store_true",
+                    help="score areas/network/outbox/st-emails.json")
+    ap.add_argument("--stdin", action="store_true")
+    ap.add_argument("--level", default="unknown")
+    ap.add_argument("--json", action="store_true")
+    ap.add_argument("--max-mass", type=float)
+    ap.add_argument("--min-signal", type=float)
+    a = ap.parse_args()
+
+    lex = Lexicon(HERE / "mass.json")
+    levels = load_json(HERE / "levels.json", {}) or {}
+    th = dict(levels.get("thresholds", {"max_mass": 40, "min_signal": 60}))
+    if a.max_mass is not None:
+        th["max_mass"] = a.max_mass
+    if a.min_signal is not None:
+        th["min_signal"] = a.min_signal
+
+    if a.queue:
+        items = from_queue()
+    elif a.stdin:
+        items = [{"id": "stdin", "subject": "", "body": sys.stdin.read(),
+                  "level": a.level, "anchors": []}]
+    elif a.files:
+        items = []
+        for f in a.files:
+            p = Path(f)
+            txt = p.read_text(encoding="utf-8-sig", errors="replace")
+            items.append({"id": p.stem, "subject": "", "body": txt,
+                          "level": a.level, "anchors": anchors_for(p.stem)})
+    else:
+        ap.error("nothing to score: pass files, --queue or --stdin")
+
+    if not items:
+        print("Nothing to score. The queue is empty.")
+        return 0
+
+    rows = score_batch(items, lex, levels, th)
+    if a.json:
+        print(json.dumps(rows, indent=2, ensure_ascii=False))
+    else:
+        render(rows, th)
+    return 1 if any(r["verdict"] != "SEND" for r in rows) else 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -6,7 +6,7 @@ built from the organisation's own copy, captured verbatim by
 Project says about itself.
 
 Rebuild: `py -3.14 build/crawl.py` → `build/prep_site_images.py` → `build/pages2.py`
-(which now also runs `build/posts.py`).
+(which now also runs `build/prep_post_images.py` and `build/posts.py`).
 
 **Review preview (all 21 pages, navigable):** https://claude.ai/artifact/7Q8tz85AHjeDj6pfM5Surm  
 Private until shared from the artifact's share menu. Every give button on it points at the
@@ -115,7 +115,7 @@ plain link rather than constructing a broken `?amount=` deep link. One line in
 | Homepage load | 15.5 s | — |
 | Donate page weight | 12,578 KB | ~250 KB |
 | Stylesheets / scripts | 43 / 70 | **1 / 1** |
-| Images missing alt text | 8 of 8 on the homepage | **0 of 67 across 21 pages** |
+| Images missing alt text | 8 of 8 on the homepage | **0 of 78 across 21 pages** |
 | Pages with an `<h1>` | homepage has none | **21 of 21, exactly one each** |
 | Heading-order skips | H3 → H2 on the homepage | **0** |
 | Open Graph tags | 0 sitewide | **8 per page**, plus a rendered 1200×630 card |
@@ -124,9 +124,9 @@ plain link rather than constructing a broken `?amount=` deep link. One line in
 | Broken internal links | — | **0** (22 unique targets, 545 references) |
 | Mobile nav | — | Real disclosure: `aria-expanded`, Escape to close, 52 px targets |
 
-All imagery is the Project's own, pulled from its media library: **12.7 MB of source photos
-compressed to 1,890 KB for the entire site** — still less than the single 2,563 KB PNG banner
-the live homepage ships today.
+All imagery is the Project's own, pulled from its media library: **31.4 MB of source photos
+compressed to 2,754 KB for the entire site**, of which 832 KB is the ten posts' hero images
+added in §9 and loaded only on the post that owns them. No single page loads more than ~600 KB.
 
 ---
 
@@ -138,6 +138,10 @@ the live homepage ships today.
 4. **The current capital-campaign target date**, since "through 2025" has passed.
 5. **Partner logo approval** (CALS, Netflix) — same open question that gates the social posts.
 6. The fundraiser copy she offered to send.
+7. **Who is the woman in the 2021 giving-season portrait?** Nothing in the source names her —
+   see §9. The photo is published uncaptioned; a name would let it be captioned properly.
+8. **Does the 2026 New Year post want a real image?** Its hero is a stock "Happy New Year
+   2026" card, carried over as published. Anything of the Project's own would be better.
 
 ## 7. Not done
 
@@ -173,10 +177,75 @@ if Janis has the original copy, each one is about ten minutes of work.
 | Email addresses and `www.` links made clickable | Markup, not words |
 | A date added to the Carolyn Allen letter | It carries no WordPress byline. The date is read from the post's own URL, not inferred |
 
-**Not carried over:** each post's hero image. Those live in the WordPress media library at
-full size and were never downloaded; no photo was substituted from the existing asset set,
-because attaching an approximately-right picture to a dated article is how a caption becomes
-wrong. The posts read fine without them, and adding them later is a download, not a rewrite.
+~~**Not carried over:** each post's hero image.~~ **Done 2026-09-17 — see §9.**
 
 Measured after the addition: **21 pages, 0 broken internal links, exactly one `<h1>` each,
 0 heading-order skips, 0 images without alt text.** Still one stylesheet and one script.
+
+---
+
+## 9. Post hero images — added 2026-09-17
+
+`build/prep_post_images.py` downloads each post's hero from the media library and
+`build/posts.py` places it under the headline. **All ten posts got theirs — eleven images,
+because one post has two.** None was chosen by eye.
+
+**The obvious method was the wrong one.** `crawl.py` recorded the `<img>` it found on each
+rendered page, and that list is not trustworthy: one 2023 photograph appears on three
+different posts and a 2022 screenshot on two, because the rendered article reuses images.
+Attaching "the picture on the page" would have put a 2023 photo on the 2025 FriendRaiser.
+WordPress knows the real answer, so it was asked directly:
+
+| Source | Posts | What it is |
+|---|---|---|
+| `wp/v2/posts?_embed=wp:featuredmedia` | 8 | `featured_media`, the hero field in the Project's own database. A primary-key join |
+| the post's own `content.rendered` row | 2 | For the two posts with `featured_media: 0`. Read from `wp_posts`, not from the theme's output, so a sidebar or related-posts widget cannot leak in |
+
+The FriendRaiser is the case that proves the point: the rendered page shows a 2023 photo, and
+its actual featured image is the October 2025 event flyer. **Zero posts were left without an
+image, and zero images were guessed.** The live site answered every request normally — no
+blocking, no workaround.
+
+**Two images on one post.** The 2026 luncheon post has no featured image and *two* images in
+its own row, which its body then captions: "Pictured Left: Daisy L. Gatson Bates. Pictured
+Right: Phyllis Yvonne Stickney." Both are already in `site/assets` as `daisy.jpg` and
+`phyllis.jpg` — verified pixel-identical to the library originals — so they are reused rather
+than shipped twice. Showing only one would have left "Pictured Right" pointing at nothing.
+
+**One further change, and nothing else:**
+
+| Change | Why |
+|---|---|
+| The 2026 luncheon post's "Pictured Left… Pictured Right…" line moved from a body paragraph into the figure's `<figcaption>` | It is a photo caption. With no photos on the page it was an orphan sentence referring to images that weren't there; with them restored it belongs under them. **Moved verbatim, not reworded** — and reported on every build, like the typo corrections. This is why the copy total reads 25,145 characters rather than §8's 25,222: the 77 characters are in the caption now, not deleted |
+
+**The one thing a reader should not assume.** The 2021 giving-season portrait is correctly
+bound to its post — WordPress attached it to that post on the day it published, and it is the
+only image in the article — but **nobody in the source says who she is.** The post carries no
+caption, and the library entry's title, alt text and caption are all empty. Her photograph
+sits above a letter signed by Janis F. Kearney, which invites the inference, so the alt text
+describes the photograph and stops: *"A black-and-white studio portrait of a woman, published
+with the Project's 2021 end-of-year letter."* It is not captioned with a name, because a wrong
+name under a real face is exactly the failure this whole pass was built to avoid. **If Janis
+confirms the sitter, that is a one-line change.** Same for the New Year post, whose hero is a
+generic "Happy New Year 2026" stock card rather than anything of the Project's — carried over
+because it is genuinely what they published, not because it is good.
+
+**Alt text.** Written from each post's own body, never from a filename. Four of the eleven are
+event flyers, where the printed text *is* the content, so the alt carries the dates, venues
+and honorees a sighted reader gets for free — the Maya @ 97 flyer's alt names April 24,
+11:30am, the Clinton Presidential Center, and both recipients. Still **0 images without alt
+text**, now across 78 images rather than 67.
+
+**Not cropped.** Every hero keeps its own aspect ratio and is only bounded by an 1100×1100
+box. Four are flyers whose margins hold the address, three are portraits; a centre-crop to a
+tidy 16:9 would have cut a date off one and a shoulder off another. 18.7 MB of originals
+became **832 KB across nine new assets**, and no post page gained more than 175 KB — the
+heaviest is the Maya @ 97 flyer, which is a poster and has to stay readable.
+
+**Also not done:** the news cards on `news.html` are still text-only, and each post's Open
+Graph card is still the shared `dubois-og.jpg` rather than its own hero. Both are additive and
+neither was in scope here.
+
+Measured after this pass: **21 pages, 0 broken internal links, exactly one `<h1>` each,
+0 heading-order skips, 0 images without alt text (78 images), 0 missing image files.** Still
+one stylesheet and one script. Assets now 2,754 KB across 30 files.

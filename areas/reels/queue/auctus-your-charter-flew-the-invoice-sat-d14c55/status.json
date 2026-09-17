@@ -1,0 +1,22 @@
+{
+  "id": "auctus-your-charter-flew-the-invoice-sat-d14c55",
+  "slug": "your-charter-flew-the-invoice-sat",
+  "title": "Your charter flew. The invoice sat in a binder.",
+  "brand": "auctus",
+  "template": "stat",
+  "platforms": [
+    "linkedin",
+    "instagram"
+  ],
+  "status": "rendered",
+  "caption": "They thought they had a dispatcher problem. They had a flight-log-to-invoice seam.\nThe pilot closes the leg in the flight log the moment the wheels stop, not at the operator's month-end reconciliation. Someone invoices that client five legs running after the flight closed, and the leg time was never hard to find — it was logged and sitting in the same flight-log system the whole time.\n→ @auctussystemsandops (//charterlog)",
+  "hashtags": [
+    "#privateaviation",
+    "#charterjet",
+    "#opsautomation",
+    "#agenticAI",
+    "#aviationops"
+  ],
+  "createdAt": "2026-09-17T15:48:23.142Z",
+  "updatedAt": "2026-09-17T15:48:23.142Z"
+}

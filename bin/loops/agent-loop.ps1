@@ -114,12 +114,76 @@ function Notify($obj) {
   }
 }
 
+# --- the gate verdict, written down -----------------------------------------
+# THE EXIT CODE IS THE ONLY GROUND TRUTH IN THIS HARNESS, and until 2026-09-17
+# it lived for four lines and died. Every gate printed its verdict in its own
+# prose dialect - "SMOKE GATE: GO", "eval-gate: PASS - score=83.2/82",
+# "people=339/20", "106 verified-dialable / target 100 [OK]" - into a UTF-16
+# .log that nothing parsed, while the one unambiguous fact, $LASTEXITCODE, was
+# read once for the loop's own branching and discarded. 203 runs accumulated
+# that way. A build gate passing or failing is external reality and it is free:
+# it is already produced on every iteration. See os/AFFERENT.md.
+#
+# So each check now emits two things. `gate.jsonl` in the run directory is the
+# machine record, one object per check per iteration, carrying the exit code.
+# A normalized GATE-VERDICT line is appended to the gate's own log so a human
+# tailing it sees the same verdict in the same shape whatever dialect the gate
+# speaks. os/gates.py reads the first and falls back to the second.
+#
+# `kind` says what the check MEASURES, which the harness cannot infer: a gate
+# that exits 0 because the tests passed and a gate that exits 0 because we
+# drafted two posts today are not the same evidence, and filing the second as an
+# outcome is how a fleet runs green forever and learns nothing. Declare it on
+# the check in the loop config ("kind": "build" | "judge" | "volume"); left out,
+# it is written as `unspecified` and os/gates.py classifies from the prose
+# instead of guessing here.
+function Write-GateVerdict {
+  param([string]$Check, [string]$Kind, [int]$ExitCode, [int]$Iter,
+        [string]$Cmd, [string]$LogPath, [string]$VerdictPath)
+  $res = if ($ExitCode -eq 0) { "PASS" } else { "FAIL" }
+  $ts  = Get-Date -Format 'yyyy-MM-ddTHH:mm:ss'
+  $line = "GATE-VERDICT run=$runKey check=$Check iter=$Iter exit=$ExitCode result=$res kind=$Kind ts=$ts"
+  try {
+    # Match the log's existing encoding. PS 5.1's `*>` writes UTF-16LE; a gate
+    # that wrote its own file may have used UTF-8. Appending the wrong one makes
+    # the tail of the file unreadable, which is the opposite of the point.
+    $enc = 'unicode'
+    if (Test-Path -LiteralPath $LogPath) {
+      $fs = [IO.File]::OpenRead($LogPath)
+      try {
+        $b = New-Object byte[] 2
+        $n = $fs.Read($b, 0, 2)
+        if ($n -ge 2 -and -not ($b[0] -eq 0xFF -and $b[1] -eq 0xFE) -and $b[1] -ne 0) { $enc = 'utf8' }
+      } finally { $fs.Close() }
+    }
+    $line | Out-File -FilePath $LogPath -Append -Encoding $enc -ErrorAction Stop
+  } catch { Write-Host "WARN: could not append gate verdict to $LogPath : $($_.Exception.Message)" }
+  try {
+    $obj = [ordered]@{
+      ts = $ts; run = $runKey; agent = $agent; check = $Check; kind = $Kind
+      iter = $Iter; exit = $ExitCode; result = $res.ToLower(); cmd = $Cmd
+    }
+    # BOM-less UTF-8, LF. Every jsonl reader in this repo opens utf-8 and a BOM
+    # makes the first record unparseable (memory/project_deals_bom_verified_wipe).
+    [IO.File]::AppendAllText($VerdictPath,
+      (($obj | ConvertTo-Json -Compress -Depth 4) + "`n"),
+      (New-Object System.Text.UTF8Encoding($false)))
+  } catch { Write-Host "WARN: could not write gate.jsonl: $($_.Exception.Message)" }
+}
+
 function Run-Gate {
+  param([int]$Iter = 0)
   $results = @(); $failing = 0
+  $verdictPath = Join-Path $logDir "gate.jsonl"
   foreach ($c in $Checks) {
-    cmd /c $c.cmd *> (Join-Path $logDir "gate-$($c.name).log")
-    $ok = ($LASTEXITCODE -eq 0); if (-not $ok) { $failing++ }
+    $logPath = Join-Path $logDir "gate-$($c.name).log"
+    cmd /c $c.cmd *> $logPath
+    $code = $LASTEXITCODE
+    $ok = ($code -eq 0); if (-not $ok) { $failing++ }
     $results += [pscustomobject]@{ name = $c.name; pass = $ok }
+    $kind = if ($c.PSObject.Properties.Name -contains 'kind' -and $c.kind) { [string]$c.kind } else { 'unspecified' }
+    Write-GateVerdict -Check $c.name -Kind $kind -ExitCode $code -Iter $Iter `
+      -Cmd ([string]$c.cmd) -LogPath $logPath -VerdictPath $verdictPath
   }
   [pscustomobject]@{ failing = $failing; results = $results; allPass = ($failing -eq 0) }
 }
@@ -249,7 +313,7 @@ if ($GitCheckpoint) {
 $spent = 0.0; $history = New-Object System.Collections.Generic.List[int]; $status = "running"
 Write-Host "`n[$agent] loop  caps: $MaxIters iters / `$$MaxUsd / $MaxTurns turns  perm=$PermMode  gate: $($Checks.Count) checks" -ForegroundColor Green
 
-$gate = Run-Gate
+$gate = Run-Gate 0   # iter 0 = the seed gate, before the agent has touched anything
 Write-Host ("seed gate: {0}/{1} failing" -f $gate.failing, $Checks.Count) -ForegroundColor Yellow
 
 for ($iter = 1; $iter -le $MaxIters; $iter++) {
@@ -285,7 +349,7 @@ for ($iter = 1; $iter -le $MaxIters; $iter++) {
 
   if ($GitCheckpoint) { & git add -A; & git commit -m "$agent iter $iter" *> $null }
 
-  $gate = Run-Gate
+  $gate = Run-Gate $iter
   $history.Add([int]$gate.failing)
   $line = "[$agent] iter {0}: {1}/{2} failing | `$$([math]::Round($spent,2)) | turns={3}" -f $iter, $gate.failing, $Checks.Count, $r.num_turns
   Write-Host $line -ForegroundColor Yellow; Add-Content (Join-Path $logDir "loop.log") $line

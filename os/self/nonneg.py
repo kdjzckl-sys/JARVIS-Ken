@@ -162,10 +162,20 @@ def score_week(week_id=None):
                 state = "UNKNOWN"
             else:
                 state = "ON TRACK"
+        # Per-day grid for the cockpit tile. "held" / "missed" / null, one cell
+        # per day of the week -- a future day is null exactly like an unrecorded
+        # past one, because neither is evidence of anything.
+        grid = []
+        for d in days:
+            r = seen.get((d.isoformat(), n["id"]))
+            grid.append(None if r is None else ("held" if r["held"] else "missed"))
         results.append({
             "id": n["id"], "need": need, "state": state,
             "held": held, "missed": missed, "unknown": unknown,
             "assumed": n["cadence_source"].startswith(("ASSUMED", "DERIVED")),
+            "prompt": n["prompt"], "grid": grid,
+            "cadence": cad, "cadence_source": n["cadence_source"],
+            "compass_line": n["compass_line"],
         })
 
     # Two numbers, because os/self/os.json's target reads "7/7" and there are six
@@ -187,9 +197,14 @@ def score_week(week_id=None):
     return {
         "week": "%d-W%02d" % (iso[0], iso[1]),
         "monday": monday.isoformat(), "sunday": sunday.isoformat(),
+        "days": [d.isoformat() for d in days],
+        "today": t.isoformat(),
         "elapsed": len(elapsed), "results": results,
-        "days_clean": clean, "nonneg_held": held_count,
+        "days_clean": clean, "nonneg_held": held_count, "n_nonneg": len(spec),
         "coverage": coverage, "known_slots": known_slots, "total_slots": total_slots,
+        # The cockpit must be able to show that the compass moved. A tile that
+        # renders a confident number over a drifted spec is worse than a blank one.
+        "compass_drift": verify(spec),
     }
 
 
@@ -285,6 +300,7 @@ def main():
     r.add_argument("--note")
     w = sub.add_parser("week")
     w.add_argument("--week")
+    w.add_argument("--json", action="store_true")
     a = p.parse_args()
 
     if a.cmd == "verify":
@@ -296,10 +312,14 @@ def main():
         return 0
     if a.cmd == "record":
         row = record(a.id, a.held in ("yes", "true"), a.day, a.note)
-        print("  recorded %s %s = %s"
+        print(json.dumps(row) if getattr(a, "json", False)
+              else "  recorded %s %s = %s"
               % (row["day"], row["id"], "held" if row["held"] else "missed"))
         return 0
     if a.cmd == "week":
+        if a.json:
+            print(json.dumps(score_week(a.week), ensure_ascii=False))
+            return 0
         return cmd_week(a.week)
     if a.cmd == "checkin":
         return cmd_checkin(a.day)

@@ -14,8 +14,9 @@
 //   3. THE SCHEMA. The row has to land in the store the miner, the trainer and
 //      os/afferent.py already read. A better-shaped second store is a store
 //      nobody reads.
-import { test } from "node:test";
+import test, { before } from "node:test";
 import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
 import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
@@ -331,4 +332,80 @@ test("a transition row survives the round trip with its provenance intact", asyn
   assert.equal(rows[1].outcome_source, SOURCE_STAGE_PENDING);
   assert.equal("outcome_value" in rows[1], false);
   await rm(dir, { recursive: true, force: true });
+});
+
+/* ───────────────── 4. the wiring, driven through lib/deals.ts ────────────── */
+//
+// Everything above asserts the ROWS are right. These assert the CAPTURE IS
+// ACTUALLY CALLED — the failure mode `os/AFFERENT.md` documents over and over
+// (a ground-truth store at 0 bytes, `lead_signals` at 0 rows, an enricher tier
+// with no production call sites, a declared loop that never made a run
+// directory). A capture layer nothing invokes looks identical to one that works
+// until someone counts the rows. Scenarios run in lib/__afferentHarness.ts
+// against a throwaway vault; this asserts on what landed on disk.
+
+let H;
+before(() => {
+  const web = path.join(import.meta.dirname, "..");
+  // shell:true — on Windows `npx` is npx.cmd and spawnSync will not find it.
+  const stdout = execFileSync("npx", ["tsx", path.join("lib", "__afferentHarness.ts")], {
+    cwd: web, encoding: "utf8", timeout: 180000, shell: true,
+  });
+  H = JSON.parse(stdout.trim().split("\n").pop());
+});
+
+test("wiring: a real logCall writes a ground-truth row per dial", () => {
+  assert.equal(H.calls.length, 3, "three dials, three rows");
+  assert.deepEqual(H.calls.map((c) => c.disposition), ["voicemail", "no-answer", "gatekeeper"]);
+  for (const c of H.calls) {
+    assert.equal(c.method, "logged", "captured live, not mined out of prose later");
+    assert.equal(c.outcome_source, SOURCE_CALL_DISPOSITION);
+    assert.equal(typeof c.hour, "number", "hour-of-day is the highest-value field");
+  }
+});
+
+test("wiring: the row lands in the store the miner already reads", () => {
+  // Same 11 keys as the 99 rows mined out of prose, plus the stated provenance.
+  // A second, better-shaped store would leave bin/trainer, bin/dial/learn.py and
+  // os/afferent.py reading the old one and finding nothing new in it.
+  assert.deepEqual(Object.keys(H.calls[0]), [
+    "date", "company", "disposition", "gk_outcome", "objections", "segment",
+    "hour", "cohort", "method", "confidence", "evidence", "outcome_source",
+  ]);
+});
+
+test("wiring: the gatekeeper key survives the whole path, and PII does not", () => {
+  const gk = H.calls.find((c) => c.disposition === "gatekeeper");
+  assert.equal(gk.gk_outcome, "deflect-email");
+  assert.equal(gk.evidence.includes("@"), false);
+  assert.equal(gk.evidence.includes("973-555-0142"), false);
+  assert.equal(gk.evidence.includes("[email]"), true);
+});
+
+test("wiring: a dial that moves no stage writes no transition", () => {
+  // `no-answer` carries stage: null. A transition store that logged it would be
+  // counting dials, not funnel movement.
+  const ids = H.transitions.map((t) => `${t.deal_id}:${t.trigger}`);
+  assert.equal(ids.includes("harbor-title:call-disposition:no-answer"), false);
+  assert.equal(H.transitions.length, 3);
+});
+
+test("wiring: an agent's own stage move never files as external evidence", () => {
+  const byActor = Object.fromEntries(H.transitions.map((t) => [t.actor + ":" + t.surface, t]));
+  assert.equal(byActor["kenneth:/dial"].outcome_source, SOURCE_STAGE_HUMAN);
+  assert.equal(byActor["kenneth:/pipeline"].outcome_source, SOURCE_STAGE_HUMAN);
+  // The bmw bug: dyno deciding it liked the lead, filed as ground truth.
+  assert.equal(byActor["dyno:agent"].outcome_source, SOURCE_STAGE_PENDING);
+});
+
+test("wiring: the CSV audit trail is untouched and deals.json keeps no BOM", () => {
+  // Lambo still recomputes every funnel count from log.csv and never trusts a
+  // number the UI wrote. This layer is additive history, not a replacement.
+  assert.equal(H.csvCallRows, 3);
+  assert.equal(H.csvStageRows, 2);
+  // 0x7b is "{". A UTF-8 BOM here is what wiped every phone_verified flag once.
+  assert.equal(H.dealsFirstByte, 0x7b);
+  assert.deepEqual(H.stages, [
+    ["acme-realty", "replied"], ["borough-brokers", "contacted"], ["harbor-title", "replied"],
+  ]);
 });

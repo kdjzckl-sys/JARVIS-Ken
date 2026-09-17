@@ -6,6 +6,7 @@ import { tallyCalls, emptyTally } from "./callTally.mjs";
 import { isStageRow, shouldApplyLoggedStage } from "./stageReconcile.mjs";
 import { segmentOf } from "./segment";
 import { readIntentScores, withIntent } from "./intentScores";
+import { etTimestamp, recordCall, recordTransition } from "./afferentStore";
 import {
   PIPELINES,
   scoreOf,
@@ -466,6 +467,11 @@ export async function reconcileStagesFromLog(
     const logged = latest.get(companyKey(d.title));
     if (!logged) continue;
     if (shouldApplyLoggedStage(d.stage, logged.stage, (st) => stageIndex(key, st))) {
+      // NO TRANSITION ROW HERE, DELIBERATELY. This is a replay of a move that
+      // already happened and was already recorded; emitting a row would file the
+      // same event twice and date it today. If a future change makes this path
+      // write one, it must pass `actor: "reconciler"` so it lands as a proxy —
+      // a script restoring state is not the world telling us anything.
       d.stage = logged.stage;
       if (logged.date > d.updated) d.updated = logged.date;
       moved++;
@@ -898,7 +904,56 @@ export async function logCall(
   }
   deal.updated = today();
   await writeDeals(key, file);
+
+  /**
+   * THE AFFERENT WRITE. Everything above this line is efferent bookkeeping —
+   * what the pipeline now believes. These two rows are the only record of what
+   * came BACK, typed at the moment it came back.
+   *
+   * 98 of the 99 rows in `areas/sales-trainer/ground-truth/calls.jsonl` were
+   * recovered by regex out of prose Kenneth typed into a note field months
+   * earlier (`bin/trainer/mine.py`). `os/AFFERENT.md` calls that the proof that
+   * "the signal is being generated at dial time and thrown away at the point of
+   * production." This is the point of production.
+   *
+   * Deliberately LAST and deliberately non-fatal. The CSV append and the
+   * deals.json patch are what make a dial count; an unwritable observation store
+   * must never cost a logged call, so both helpers swallow their own errors.
+   */
+  await recordCall({
+    date: today(),
+    company: deal.title,
+    disposition: outcome.dispositionKey,
+    gkOutcome: outcome.gkOutcome,
+    hour: etHour(),
+    cohort: deal.source,
+    evidence: flatNote,
+  });
+  if (toStage) {
+    await recordTransition({
+      ts: etTimestamp(),
+      date: today(),
+      pipeline: key,
+      dealId: deal.id,
+      company: deal.title,
+      fromStage,
+      toStage,
+      // Kenneth pressed the disposition key on a live call. The stage that
+      // follows is a deterministic mapping, but its CAUSE is a human observing
+      // reality, which is what `stage-advance-human` claims — not that a rule
+      // fired. A later replay of this same move is a reconciler and files as a
+      // proxy; see `transitionSource` in lib/afferent.mjs.
+      actor: "kenneth",
+      surface: "/dial",
+      trigger: `call-disposition:${outcome.dispositionKey}`,
+    });
+  }
   return deal;
+}
+
+/** Hour of day (0-23) in America/New_York. */
+function etHour(): number {
+  return Number(etHourMinute().slice(0, 2));
 }
 
 /** HH:MM in America/New_York — the called party's clock, per the NJ/NY footprint. */
@@ -985,11 +1040,23 @@ export async function reconcileNotesFromLog(
   return { applied };
 }
 
-/** Move one deal to a new stage. Patches deals.json + (Auctus) logs the event. */
+/**
+ * Move one deal to a new stage. Patches deals.json, appends the `stage-change`
+ * row to log.csv (Auctus), and writes the TYPED transition row.
+ *
+ * `actor` / `surface` are the provenance of the move and default to the one
+ * caller that exists — Kenneth dragging a card on the `/pipeline` board. An
+ * agent, a script or a replay MUST pass its own name: `transitionSource` files
+ * anything that is not a human as `stage-advance (pending)`, a proxy, and that
+ * distinction is the entire reason the store is worth keeping. A funnel history
+ * where a script promoting its own lead reads the same as a prospect agreeing to
+ * a meeting is the bmw/dyno failure with different column names.
+ */
 export async function moveDeal(
   key: PipelineKey,
   id: string,
   toStage: string,
+  provenance: { actor?: string; surface?: string; trigger?: string } = {},
 ): Promise<Deal | null> {
   const cfg = PIPELINES[key];
   if (!cfg.stages.some((s) => s.key === toStage)) return null;
@@ -1002,6 +1069,18 @@ export async function moveDeal(
   deal.updated = today();
   await writeDeals(key, file);
   await appendStageChange(key, deal, fromStage, toStage);
+  await recordTransition({
+    ts: etTimestamp(),
+    date: today(),
+    pipeline: key,
+    dealId: deal.id,
+    company: deal.title,
+    fromStage,
+    toStage,
+    actor: provenance.actor ?? "kenneth",
+    surface: provenance.surface ?? "/pipeline",
+    trigger: provenance.trigger ?? "manual-move",
+  });
   return deal;
 }
 
@@ -1189,6 +1268,22 @@ export async function upsertDeal(key: PipelineKey, input: Partial<Deal>): Promis
   await writeDeals(key, file);
   if (fromStage !== null && fromStage !== incoming.stage) {
     await appendStageChange(key, incoming, fromStage, incoming.stage);
+    // The editor drawer is a human surface, so this is `stage-advance-human` for
+    // the same reason the board drag is. A NEW deal (fromStage === null) is an
+    // intake, not a transition, and gets no row — a lead appearing at `sourced`
+    // is something this repo did, not something that came back.
+    await recordTransition({
+      ts: etTimestamp(),
+      date: today(),
+      pipeline: key,
+      dealId: incoming.id,
+      company: incoming.title,
+      fromStage,
+      toStage: incoming.stage,
+      actor: "kenneth",
+      surface: "/pipeline",
+      trigger: "deal-editor",
+    });
   }
   return incoming;
 }

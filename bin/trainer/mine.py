@@ -367,40 +367,100 @@ def mine():
     return list(best.values())
 
 
+def normalize_carried(row, seg_idx):
+    """Fill the fields a live capture deliberately leaves blank.
+
+    `jarvis-ui/apps/web/lib/afferent.mjs` writes the disposition row the instant
+    the key is pressed, and leaves `objections` and `segment` empty ON PURPOSE:
+
+      objections  the pattern library is in THIS file. A TypeScript copy would
+                  drift, and then an objection's count would depend on which
+                  writer produced the row -- the dead-seam shape this repo keeps
+                  paying for.
+      segment     resolved from the deal's full research blob, which the dial
+                  route does not carry. Classifying from ~80 characters of
+                  disposition shorthand lands everything in "other".
+
+    So the LABEL (the disposition, the thing being learned) is captured live and
+    never re-derived; these two annotations are backfilled here, once, from the
+    single implementation. Only empty fields are filled -- a live row is never
+    overwritten by a regex's opinion.
+    """
+    out = dict(row)
+    if not out.get("objections"):
+        out["objections"] = find_objections(out.get("evidence") or "")
+    if not out.get("segment"):
+        out["segment"] = (seg_idx.get((out.get("company") or "").lower())
+                          or classify_segment(out.get("company") or "",
+                                              out.get("evidence") or ""))
+    # The live writer strips emails/phones/URLs with three narrow regexes; the
+    # full verb-anchored identity scrub lives here and is applied once the row
+    # reaches Python. Idempotent -- scrub() of scrubbed text is a no-op.
+    out["evidence"] = scrub(out.get("evidence") or "")
+    out.setdefault("outcome_source", "call-disposition")
+    return out
+
+
 def refresh_ground_truth():
     """Re-mine and merge into calls.jsonl. Safe to call on every read.
 
     THIS IS A MERGE, NOT A REWRITE, AND THAT IS THE WHOLE POINT.
 
-    `log_rep.py --real` appends teardown rows (`method: logged-teardown`) that
-    exist ONLY in calls.jsonl -- they were typed by Kenneth after a real call and
-    have no source in the activity log. A refresh that rebuilt the file from
-    mine() alone would delete every one of them, the write would succeed, and
-    nothing downstream would report a thing. That is the same shape as a
-    write-back from a stale snapshot: the destroyer gets no error and the victim
-    gets no signal.
+    Two kinds of row exist only in calls.jsonl and have no source this function
+    can rebuild them from:
+
+      logged-teardown   `log_rep.py --real`, typed by Kenneth after a real call.
+      logged            written at dial time by /api/dial/disposition, via
+                        jarvis-ui lib/afferentStore.ts. It carries the exact
+                        hour, the gatekeeper key Kenneth pressed, and his note
+                        BEFORE the CSV's shorthand -- strictly more than any
+                        re-mining of the log row can recover.
+
+    A refresh that rebuilt the file from mine() alone would delete every one of
+    them, the write would succeed, and nothing downstream would report a thing.
+    That is the same shape as a write-back from a stale snapshot: the destroyer
+    gets no error and the victim gets no signal.
 
     So: mined rows are recomputed from source every time (they are derived, and
-    a better regex should improve history), teardown rows are carried forward
-    untouched, and the two are keyed so neither can shadow the other.
+    a better regex should improve history); every non-mined row is carried
+    forward; and where the two describe the SAME call, THE CARRIED ROW WINS.
+    That ordering is load-bearing. mine() also produces a `logged` row for the
+    same call from the CSV's `[disp] t=HH:MM gk=` prefix, and letting the
+    re-derivation win would silently downgrade a live capture to a
+    reconstruction of itself -- losing the unshortened note and, the next time
+    the prefix format changes, losing the row entirely.
 
     Returns (total, added) so a caller can report the delta honestly.
     """
     existing = read_jsonl(GT_CALLS)
-    carried = [r for r in existing if r.get("method") == "logged-teardown"]
-    fresh = mine()
+    carried = [r for r in existing if r.get("method") != "mined-prose"]
+    mined = mine()
 
-    seen = {(r["date"], r["company"], r["disposition"]) for r in fresh}
+    seg_idx = segment_index(load_deals())
+    out, seen = [], set()
     for r in carried:
         key = (r.get("date", ""), r.get("company", ""), r.get("disposition", ""))
-        if key not in seen:
-            fresh.append(r)
-            seen.add(key)
+        if key in seen:
+            continue
+        seen.add(key)
+        out.append(normalize_carried(r, seg_idx))
+    for r in mined:
+        key = (r["date"], r["company"], r["disposition"])
+        if key in seen:
+            continue
+        seen.add(key)
+        out.append(r)
 
-    added = len(fresh) - len(existing)
-    write_jsonl_atomic(GT_CALLS, fresh)
-    write_json_atomic(OBJECTIONS, build_objection_library(fresh))
-    return len(fresh), added
+    # Deterministic order. Carried rows are appended in file order and mined ones
+    # in CSV order, so without this a single live capture would reshuffle the
+    # whole file and every diff of a 99-row store would be unreadable.
+    out.sort(key=lambda r: (r.get("date", ""), r.get("company", ""),
+                            r.get("disposition", "")))
+
+    added = len(out) - len(existing)
+    write_jsonl_atomic(GT_CALLS, out)
+    write_json_atomic(OBJECTIONS, build_objection_library(out))
+    return len(out), added
 
 
 def build_objection_library(rows):

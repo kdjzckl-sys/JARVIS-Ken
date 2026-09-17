@@ -100,6 +100,11 @@ OWNER_OVERRIDE = {
     "areas/learning/clipper": "kernel",
     "areas/learning/slop": "forge",
     "areas/learning/vision": "forge",
+    # The loop gates, parsed out of .loops/ by os/gates.py. Forge owns the gate
+    # -- bin/loops is its bin and "zero P0/P1 escapes" is its north star -- even
+    # though the loops being gated belong to four different OSes. The `os` field
+    # on each row records which one, so the attribution is not lost.
+    "areas/learning/gates": "forge",
     "areas/learning/security-ledger.md": "forge",
     "areas/learning/brag": "career",
     "areas/learning/club-events": "career",
@@ -416,13 +421,27 @@ def main():
     # Say what this instrument cannot yet see. A measurement tool that reports
     # only what it parses will quietly recommend building what already exists.
     runs = glob.glob(os.path.join(ROOT, ".loops", "*", "*", "gate-*.log"))
-    if runs:
-        print("  UNCOUNTED: %d loop-gate runs under .loops/ hold their verdict as"
-              % len(runs))
-        print("    prose, in at least three different formats, and are parsed by")
-        print("    nothing. A build gate passing or failing is external reality and")
-        print("    it is free -- it is already produced on every run. That is the")
-        print("    cheapest afferent channel in the repo and it is on the floor.")
+    store = os.path.join(ROOT, "areas", "learning", "gates", "performance.jsonl")
+    parsed = len(read_rows(store)) if os.path.isfile(store) else 0
+    if runs and parsed < len(runs):
+        print("  UNCOUNTED: %d of %d loop-gate runs under .loops/ still hold their"
+              % (len(runs) - parsed, len(runs)))
+        print("    verdict as prose and are parsed by nothing. A build gate passing")
+        print("    or failing is external reality and it is free -- it is already")
+        print("    produced on every run. Run `python os/gates.py --write`.")
+        print()
+    elif runs:
+        # Parsed is not the same as recent. The window is what decides the
+        # verdict above, so say which of the two is missing rather than letting
+        # a full store read as a live signal.
+        b = [r for r in read_rows(store)
+             if r.get("outcome_source") == "gate-result"
+             and (as_date(r.get("decided")) or TODAY) >= cutoff]
+        print("  GATES: %d runs parsed into areas/learning/gates/. %d of them are"
+              % (parsed, len(b)))
+        print("    build gates inside this window -- the only kind that is external")
+        print("    reality. A judge score is an LLM's opinion and a volume floor is")
+        print("    our own output; neither is evidence that anything came back.")
         print()
 
     if wrappers:
