@@ -54,7 +54,7 @@ _(write here - this section is yours and survives every regeneration)_
 ## Packet
 
 **Employer:** Churchill Asset Management (Nuveen/TIAA) · **Role:** Churchill Summer Internship:
-Portfolio Analytics · **Closes 2026-09-23 — 17 DAYS** · **Time to submit: ~20 minutes**, most of
+Portfolio Analytics · **Closes 2026-09-23 (work to 09-22)** · **Time to submit: ~20 minutes**, most of
 it Workday account setup the first time.
 
 **Apply at:**

@@ -2,7 +2,7 @@
 source_id: 2026-09-17-social-laws-for-multi-agent-coordination-in-stochastic-envir
 clipping_path: C:\Users\lionelke\Downloads\JARVIS\JARVIS\wiki\raw\web\2026-09-17-social-laws-for-multi-agent-coordination-in-stochastic-envir.md
 queued: 2026-09-17 17:55:28
-status: pending
+status: ingested
 ---
 
 # Brief: Social Laws for Multi-agent Coordination in Stochastic Environments

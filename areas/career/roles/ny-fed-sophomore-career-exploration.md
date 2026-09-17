@@ -148,7 +148,7 @@ deadline in its own body text, so it is not an open-ended posting.** `canApply: 
 ## Packet
 
 **Employer:** Federal Reserve Bank of New York · **Role:** 2027 Summer Intern — Sophomore ·
-**Closes 2026-09-28, 11:59 PM EST — 22 DAYS** · **Time to submit: ~25 minutes for the first
+**Closes 2026-09-28, 11:59 PM EST** · **Time to submit: ~25 minutes for the first
 desk, ~8 for the second.**
 
 **Apply at (desk 1 — Executive Office, PSA):**
@@ -479,3 +479,15 @@ not a hidden condition.
   > The transferable method: **on a cohort programme where one requisition publishes no structured
   > date, the sibling requisition is the corroboration.** Read the cohort, not just the
   > requisition. `closes:` stays **2026-09-28**, `date_confidence: stated`. **11 days.**
+
+- 2026-09-17 - **A FROZEN DAY-COUNT WAS REMOVED FROM THIS PACKET'S HEADER.** The header carried a
+  day count written on the day the packet was drafted and **never recomputed since** - this file's
+  said **"17 DAYS"** while the role closed **today**, and the same defect was live on four of the
+  five queue items simultaneously (Churchill "17 DAYS" at 6, Prudential "10 DAYS" at 8, NY Fed
+  "22 DAYS" at 11).
+  > **`apply-queue.md` opens with the line "every number below appears exactly once in this file."
+  > That was false, and had been for weeks** - the countdown table stated the live number and each
+  > packet body restated a dead one a few lines below it. **A stale number sitting next to a fresh
+  > one is worse than no number: it reads as corroboration.**
+  Days now live in exactly one place - the countdown table, recomputed every pass. **The packet
+  header states the close DATE, which does not decay, and never a duration, which does.**

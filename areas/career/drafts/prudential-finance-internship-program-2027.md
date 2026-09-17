@@ -55,7 +55,7 @@ _(write here - this section is yours and survives every regeneration)_
 
 **Prudential Financial, Inc. — "Prudential: 2027 Corporate, Finance Internship Program (FIP)"**
 **Requisition R-124881 · Newark, NJ (Hybrid) · $33.00–$35.00/hour (stated) · 10 weeks, June 7 – August 13 2027**
-**⚠ THE DEADLINE MOVED IN. Closes 2026-09-25 per Workday's own `endDate` field — 10 DAYS — and the**
+**⚠ THE DEADLINE MOVED IN. Closes 2026-09-25 per Workday's own `endDate` field, and the**
 **record's countdown widget reads "9 days left to apply", which lands on 2026-09-24. PLAN FOR 09-24.**
 **The body prose still says September 28. Three statements, three dates, one record: the earliest governs.**
 

@@ -1,8 +1,8 @@
 ---
 area: career
 owner: hunter
-generated: 2026-09-16
-method: bin/career/queue_query.py — QUERY over areas/career/roles/, not hand-assembled
+generated: 2026-09-17
+method: packets extracted VERBATIM from areas/career/roles/ — order and cap verified by bin/career/queue_query.py --check
 cap: 5
 ---
 
@@ -21,100 +21,112 @@ ny-fed-sophomore-career-exploration
 
 ---
 
-# ⏱ THE COUNTDOWN, COMPUTED ONCE, FROM 2026-09-16
+# ⏱ THE COUNTDOWN, COMPUTED ONCE, FROM 2026-09-17 17:49 EDT
 
-**Every number below appears exactly once in this file.** The queue body is generated from the role
-files; the countdown is stated here and nowhere else.
+**Every number below appears exactly once in this file — and as of today that sentence is finally
+true. See the note under the table.**
 
 | # | Item | Closes | Days | Score | Time to submit |
 |---|---|---|---|---|---|
-| **1** | **Dorm Room Fund — Investment Partner (NY & Midwest)** | 2026-09-17 11:59PM ET | **1** | 89 | ~25 min |
-| **2** | **JPMorganChase — Career.edYOU Academy** | 2026-09-18 *(estimated — no date exists on the page)* | **2** | 84 | ~6 min |
-| **3** | **Churchill Asset Management — Summer Internship: Portfolio Analytics** | 2026-09-23 *(work to 09-22)* | **7** | 84 | ~15 min |
-| **4** | **Prudential Financial — 2027 Corporate, Finance Internship Program (FIP)** | 2026-09-25 *(work to 09-24)* | **9** | 75 | 15–25 min |
-| **5** | **Federal Reserve Bank of New York — Sophomore Career Exploration (both desks)** | 2026-09-28 11:59PM EST | **12** | 86 | ~20 min, two applications |
+| **1** | **Dorm Room Fund — Investment Partner (NY & Midwest)** | 2026-09-17 11:59PM ET | **TONIGHT · ~6 HOURS** | 89 | ~25 min |
+| **2** | **JPMorganChase — Career.edYOU Academy** | 2026-09-18 *(estimated)* | **1** | 84 | ~10 min |
+| **3** | **Churchill Asset Management — Portfolio Analytics** | 2026-09-23 *(work to 09-22)* | **6** | 84 | ~20 min |
+| **4** | **Prudential Financial — 2027 FIP** | 2026-09-25 *(work to 09-24)* | **8** | 75 | 15–25 min |
+| **5** | **Federal Reserve Bank of New York — Sophomore Career Exploration** | 2026-09-28 11:59PM EST | **11** | 86 | ~25 + ~8 min |
 
-**All five re-verified first-party today, against the employer's own page or ATS record.
-None moved. Same five items, same order as yesterday.**
+**All five re-verified first-party today against the employer's own page or ATS record. None
+moved.** Same five items, same order as yesterday — and tomorrow this list is four unless something
+is submitted tonight.
 
----
-
-# 🔴 ITEM 1 CLOSES TOMORROW. IT IS THE HIGHEST-SCORING DATED ITEM ON THE BOARD AND THE ONLY ONE NO ELIGIBILITY ARGUMENT CAN TOUCH.
-
-**Dorm Room Fund — Investment Partner, NY & Midwest. 2026-09-17, 11:59PM ET. One day.**
-
-Re-verified this morning: `join.dormroomfund.com`, HTTP 200, 35,734 bytes, and the date appears **three
-separate times on the page and all three agree** — *"Applications close 09/17 for Philly & Southeast,
-NY & Midwest, and Boston & Northeast"* · *"The deadline to apply is 11:59PM ET on 9/17"* · *"Application
-Due … September 17th 11:59PM ET."* The Airtable form was checked **as a separate action** and returns
-HTTP 200, 108,044 bytes, no redirect.
-
-It is **class-agnostic** — there is no graduation window to argue about, which is true of almost nothing
-else on this board. It **selects explicitly for the founder profile he actually has.** And it is
-**reviewed on a rolling basis**, in the fund's own words, which on the final day means *earlier today is
-worth more than later today.*
-
-> **It has been item 1 for three consecutive passes. Tomorrow it is item 0 or it is gone.**
-
----
-
-# ✅ THE PRUDENTIAL DEADLINE DID NOT MOVE AGAIN — AND THE WAY WE KNOW IS WORTH MORE THAN THE ANSWER
-
-Yesterday this file reported the catch of the week: **Prudential FIP pulled its own deadline in from
-2026-09-28 to 2026-09-25**, three days, in the direction that costs a submission. Re-retrieved today
-from the same first-party `/wday/cxs/` endpoint (HTTP 200, 10,703 bytes, `canApply: true`):
-
-| Where in the record | Yesterday | **Today** | Lands on |
-|---|---|---|---|
-| Structured `endDate` | `2026-09-25` | **`2026-09-25` — held** | 2026-09-25 |
-| `timeLeftToApply` widget | "9 days left" | **"8 days left"** | **2026-09-24** |
-| Description prose | "Monday, September 28, 2026" | unchanged | 2026-09-28 |
-
-**`endDate` held. It did not move twice.**
-
-> ### The widget stopped being ambiguous, and this is the useful part.
-> "9 days left" read on 09-15 resolves to **2026-09-24.** "8 days left" read on 09-16 resolves to
-> **2026-09-24.** **Two readings, taken a day apart, converging on the same absolute date.**
+> ### ⚠ THIS FILE HAS BEEN CARRYING TWO SETS OF NUMBERS FOR WEEKS, AND ONE SET WAS DEAD.
+> The header above has claimed "every number appears exactly once" since it was written. **It was
+> false.** Each packet body restated its own countdown a few lines below the table — **frozen on the
+> day the packet was drafted and never recomputed.** Today, simultaneously:
 >
-> A relative countdown read once tells you very little — you cannot tell what the counter rounds to. Read
-> twice on consecutive days and landing on the same calendar date, it stops being a rounding artifact and
-> becomes a measurement. **The three-way contradiction is now effectively two-way**, and the two
-> survivors — `endDate` at 09-25 and a corroborated widget at 09-24 — agree within a single day.
+> | Packet header said | Actual |
+> |---|---|
+> | Dorm Room Fund — **"17 DAYS"** | **closes tonight** |
+> | Churchill — **"17 DAYS"** | 6 |
+> | Prudential — **"10 DAYS"** | 8 |
+> | NY Fed — **"22 DAYS"** | 11 |
 >
-> **Work to 09-24. Treat 09-28 as the date the posting has already walked away from.**
+> **A stale number sitting next to a fresh one is worse than no number, because it reads as
+> corroboration.** All four are removed from the packet bodies. **A packet header now states the
+> close DATE, which does not decay, and never a duration, which does.** The four time-to-submit
+> estimates that also disagreed between table and packet are reconciled here to the larger,
+> better-evidenced figure — the one that includes Workday account setup.
 
 ---
 
-# 🤝 THE HIGHEST-VALUE THING FOUND TODAY IS NOT A POSTING. IT IS A WARM DOOR INTO ITEM 4.
+# 🔴 ITEM 1 CLOSES IN ABOUT SIX HOURS. IT IS THE HIGHEST-SCORING DATED ITEM ON THE BOARD AND THE ONLY ONE NO ELIGIBILITY ARGUMENT CAN TOUCH.
 
-**`areas/network/contacts/dorothy-lee.md`** — Seton Hall Advancement, the named contact for the
-**Stillman Executive Mentorship Program**. Its mentor roster, retrieved first-party on 2026-09-08,
-carries **two Prudential Financial seats**: *Jackie Benites, "Senior Finance Associate"* and *Ryan
-Rudnick, "Senior Data Analyst."* It also carries **Mark Janiak, "AVP, Blackstone."**
+**Dorm Room Fund — Investment Partner, NY & Midwest. 2026-09-17, 11:59PM ET.
+Verified at 17:49 EDT. Roughly six hours of runway.**
 
-**This is the one referral ask hunter is handing extro this pass, and deliberately the only one.** Four
-reasons, and the fourth is the one that matters:
+Re-verified as the first action of this pass: `join.dormroomfund.com`, HTTP 200, **35,414 bytes**,
+and the date appears **three separate times on the page and all three agree** — *"Applications
+close 09/17 for Philly & Southeast, NY & Midwest, and Boston & Northeast"* · *"the deadline to
+apply is 11:59PM ET on 9/17"* · *"September 17th 11:59PM ET."* The page also still carries the
+West Coast carve-out — *"September 17 (or October 1 if you're on the West…)"* — **which is not his
+region and is not an extension available to him.**
 
-1. It is the **nearest deadline that has a warm route at all** — 9 days.
-2. It is an **institutional form**, not a cold DM. It does not spend a relationship to use it.
-3. The same thread reaches **Blackstone** second, so one action covers two employers on the board.
-4. **`dorothy-lee.md` is already overdue** — `next_touch: 2026-09-02`, never actioned. So this does not
-   add a new item to extro's unsent pile. **It un-stalls one that is already in it.** Given that extro
-   is deep in unsent drafts, the only defensible ask is one that clears existing inventory rather than
-   creating more.
+The Airtable form was checked **as a separate action** (`les-00001`: a wrong deadline fails loud, a
+wrong apply link fails silent): **HTTP 200, 108,104 bytes, no redirect**, title still
+`2026-2027 DRF Investment Partner Application`.
 
-**Extro drafts it. Hunter does not write outreach, and is not drafting this.**
+> ### It is reviewed on a rolling basis, in the fund's own words. On the final evening that means **earlier tonight beats later tonight.**
+
+It is **class-agnostic** — there is no graduation window to argue about, which is true of almost
+nothing else on this board. It **selects explicitly for the founder profile he actually has.** It
+has been item 1 for **four consecutive passes.**
+
+> **The only thing still blocking it is the investment pick** — one company, one number, one thing
+> that would make him wrong. Prep notes are at `areas/career/drf-investment-pick-prep.md`. **This
+> exact question already cost him Pear VC, which closed unactioned on 2026-08-09.** Ten minutes
+> tonight, and it never blocks an application again.
+
+---
+
+# ✅ WHAT THE DEADLINE RE-VERIFICATION FOUND — FOUR EMPLOYERS, THREE CONVERGENCES, NOTHING MOVED
+
+| Employer | Field | 09-15 | 09-16 | **09-17** | Verdict |
+|---|---|---|---|---|---|
+| **Prudential** | `endDate` | 2026-09-25 | 2026-09-25 | **2026-09-25** | **held 3 days — the pull-in was a real edit, not a transient** |
+| **Prudential** | countdown | "9 days" → 09-24 | "8 days" → 09-24 | **"7 days" → 09-24** | **third convergent reading** |
+| **Churchill** | `endDate` | 2026-09-23 | 2026-09-23 | **2026-09-23** | held |
+| **Churchill** | countdown | "7 days" → 09-22 | "6 days" → 09-22 | **"5 days" → 09-22** | **third convergent reading** |
+| **NY Fed** PSA | `endDate` | `null` | `null` | **`null`** | no structured date exists — prose only |
+| **NY Fed** Corp Grp | countdown | — | — | **"11 days" → 09-28** | **first structured corroboration of 09-28** |
+| **JPMC edYOU** | any date | none | none | **none** | **estimate still uncorroborated** |
+
+> ### The NY Fed result is the method worth keeping.
+> The Executive Office / PSA requisition publishes **no structured deadline of any kind** — its
+> only date anywhere in the record is the prose sentence *"The application deadline is September
+> 28th, 2026 (11:59 PM EST)."* A single prose sentence with nothing behind it is exactly the kind
+> of date that quietly turns out to be wrong.
+>
+> **The sibling requisition is the corroboration.** Corporate Group (R-0000033121) publishes the
+> identical sentence *and* a countdown widget reading **"11 days left to apply"**, which from
+> 2026-09-17 resolves to **exactly 2026-09-28**. Its structured `endDate: 2026-09-29` is the
+> ordinary Workday end-of-window-exclusive artifact.
+>
+> **Three independent statements, two artifact classes, two requisitions, one date.** On a cohort
+> programme, read the cohort — not just the requisition you happen to be applying to.
+
+**And Prudential's prose is worth quoting once, because it is why "work to 09-24" is not
+over-caution:** *"We review applications on a rolling basis and reserve the right to close earlier
+based on volume or role availability."* **Prudential has said in writing that its published date is
+a ceiling.**
 
 ---
 
 # 📋 THE FIVE PACKETS, COMPLETE AND INLINE
 
-
 ---
 
 ## 1. Dorm Room Fund — Investment Partner (NY & Midwest)
 
-**Closes 2026-09-17, 11:59PM ET · **1 day left** · score 89 · time to submit ~25 min**
+**Closes 2026-09-17, 11:59PM ET · TONIGHT — ~6 HOURS LEFT · score 89 · time to submit ~25 min**
 
 **Apply:** `https://airtable.com/appqmPpADYnxsdX19/shrqSqeIWppZTobUN`
 
@@ -123,7 +135,8 @@ reasons, and the fourth is the one that matters:
 ## Packet
 
 **Employer:** Dorm Room Fund (backed by First Round Capital) · **Role:** Investment Partner ·
-**Closes 2026-09-17, 11:59PM ET — 17 DAYS** · **Time to submit: ~20 minutes.**
+**Closes 2026-09-17, 11:59PM ET** · **Time to submit: ~25 minutes.**
+*(Days/hours remaining are stated once, in the countdown table at the top of `areas/career/apply-queue.md`, and deliberately not repeated here — see the 2026-09-17 log entry.)*
 
 **Apply at:** https://airtable.com/appqmPpADYnxsdX19/shrqSqeIWppZTobUN
 *(re-verified live 2026-08-31: HTTP 200, form title "2026-2027 DRF Investment Partner
@@ -299,7 +312,7 @@ application tells them.**
 
 ## 2. JPMorganChase — Career.edYOU Academy
 
-**Closes 2026-09-18 *(estimated — no date exists anywhere on the page)* · **2 days left** · score 84 · time to submit ~6 min**
+**Closes 2026-09-18 *(estimated — no date exists on any first-party page)* · 1 day left · score 84 · time to submit ~10 min**
 
 **Apply:** `https://jpmc.recsolu.com/app/collect/event/HgFqy1_UgpzWpb1C54nl3g/registration`
 
@@ -401,9 +414,9 @@ worth less than the ten minutes it cost.**
 
 ---
 
-## 3. Churchill Asset Management — Churchill Summer Internship: Portfolio Analytics
+## 3. Churchill Asset Management — Summer Internship: Portfolio Analytics
 
-**Closes 2026-09-23 *(work to 09-22)* · **7 days left** · score 84 · time to submit ~15 min**
+**Closes 2026-09-23 *(work to 09-22)* · 6 days left · score 84 · time to submit ~20 min**
 
 **Apply:** `https://tiaa.wd1.myworkdayjobs.com/Search/job/New-York-NY-USA/Churchill-Summer-Internship--Portfolio-Analytics_R260800505-1`
 
@@ -412,7 +425,7 @@ worth less than the ten minutes it cost.**
 ## Packet
 
 **Employer:** Churchill Asset Management (Nuveen/TIAA) · **Role:** Churchill Summer Internship:
-Portfolio Analytics · **Closes 2026-09-23 — 17 DAYS** · **Time to submit: ~20 minutes**, most of
+Portfolio Analytics · **Closes 2026-09-23 (work to 09-22)** · **Time to submit: ~20 minutes**, most of
 it Workday account setup the first time.
 
 **Apply at:**
@@ -573,7 +586,7 @@ returned.** Do not paper over it — they will find out in fifteen seconds.
 
 ## 4. Prudential Financial — 2027 Corporate, Finance Internship Program (FIP)
 
-**Closes 2026-09-25 *(work to 09-24)* · **9 days left** · score 75 · time to submit 15–25 min**
+**Closes 2026-09-25 *(work to 09-24)* · 8 days left · score 75 · time to submit 15–25 min**
 
 **Apply:** `https://pru.wd5.myworkdayjobs.com/Careers/job/Newark-NJ-USA/Prudential--2027-Corporate--Finance-Internship-Program--FIP-_R-124881`
 
@@ -583,7 +596,7 @@ returned.** Do not paper over it — they will find out in fifteen seconds.
 
 **Prudential Financial, Inc. — "Prudential: 2027 Corporate, Finance Internship Program (FIP)"**
 **Requisition R-124881 · Newark, NJ (Hybrid) · $33.00–$35.00/hour (stated) · 10 weeks, June 7 – August 13 2027**
-**⚠ THE DEADLINE MOVED IN. Closes 2026-09-25 per Workday's own `endDate` field — 10 DAYS — and the**
+**⚠ THE DEADLINE MOVED IN. Closes 2026-09-25 per Workday's own `endDate` field, and the**
 **record's countdown widget reads "9 days left to apply", which lands on 2026-09-24. PLAN FOR 09-24.**
 **The body prose still says September 28. Three statements, three dates, one record: the earliest governs.**
 
@@ -736,7 +749,7 @@ later.
 
 ## 5. Federal Reserve Bank of New York — 2027 Summer Intern, Sophomore Career Exploration (both desks)
 
-**Closes 2026-09-28, 11:59PM EST · **12 days left** · score 86 · time to submit ~20 min, two applications**
+**Closes 2026-09-28, 11:59PM EST · 11 days left · score 86 · time to submit ~25 min for the first desk, ~8 for the second**
 
 **Apply:** `https://rb.wd5.myworkdayjobs.com/FRS/job/New-York-NY/XMLNAME-2027-Summer-Intern---Executive-Office----Process-Simplification---Automation---Sophomore_R-0000033100`
 
@@ -745,7 +758,7 @@ later.
 ## Packet
 
 **Employer:** Federal Reserve Bank of New York · **Role:** 2027 Summer Intern — Sophomore ·
-**Closes 2026-09-28, 11:59 PM EST — 22 DAYS** · **Time to submit: ~25 minutes for the first
+**Closes 2026-09-28, 11:59 PM EST** · **Time to submit: ~25 minutes for the first
 desk, ~8 for the second.**
 
 **Apply at (desk 1 — Executive Office, PSA):**
@@ -904,124 +917,80 @@ https://rb.wd5.myworkdayjobs.com/FRS/job/New-York-NY/XMLNAME-2027-Summer-Intern-
 
 ---
 
+# 🔁 TOMORROW THE QUEUE IS SHORT BY DESIGN — HERE IS THE REPLACEMENT, DECIDED NOW
+
+**Dorm Room Fund closes tonight and JPMorganChase edYOU closes tomorrow on an estimate. Two of the
+five come off within 24 hours.** That is not something to discover tomorrow morning; it is a planned
+rotation, and the replacements are already scored, packeted and verified:
+
+| Slot vacated | Replacement | Closes | Days | Score | Why it is next |
+|---|---|---|---|---|---|
+| **1** (DRF, tonight) | **Point72 — 2026 Academy National Case Competition** | 2026-10-01 | 14 | 84 | Nearest dated qualifier above the cap. **The form is not the lead time — the team is:** 2–4 Seton Hall first- or second-years plus a captain. **Two weeks is already tight to recruit four people.** |
+| **2** (edYOU, tomorrow) | **Goldman Sachs — 2026 Emerging Leaders Series** | 2026-10-04 | 17 | 87 | Highest-scoring dated item outside the five; re-verified verbatim and unchanged. |
+
+**So tomorrow's queue is: Churchill · Prudential · NY Fed · Point72 Case Competition · Goldman
+Emerging Leaders.** Written down today so nobody rebuilds it under time pressure.
+
+---
+
 # 🚫 DEFERRED, AND WHY — 6 DATED QUALIFIERS ABOVE THE CAP
 
 The cap is 5 and it is not padded. These six are `open`, scored ≥70, dated, packeted and **excluded
-solely because five items with nearer deadlines exist.** Every one was re-verified first-party today or
+solely because five items with nearer deadlines exist.** Every one re-verified first-party today or
 within the last 48 hours.
 
 | Closes | Days | Score | Role | Why it is not in the five |
 |---|---|---|---|---|
-| 2026-10-01 | 15 | 84 | Point72 — National Case Competition | Behind five nearer dates. **But the form is not the lead time — the team is:** 2–4 Seton Hall first- or second-years plus a captain. Start recruiting now or the deadline is academic. |
-| 2026-10-04 | 18 | 87 | Goldman Sachs — Emerging Leaders Series | Behind five nearer dates. Re-verified today, verbatim, unchanged. |
-| 2026-10-07 | 21 | 74 | Deutsche Bank — Early Careers info session | Behind five nearer dates. **Close date still inferred** — the events board renders client-side and the static HTML carries no dates. A render limit, not a fact. |
-| 2026-10-09 | 23 | 86 | Blackstone — 2026 US Future Leaders Program | Behind five nearer dates. **Now first in a two-application sequence at the same firm — see below.** Gated on Pymetrics assessment + digital interview, which must be complete by the deadline. |
-| 2026-11-15 | 60 | 90 | Evercore — 2028 Equities Sales & Trading Summer Intern | Two months out. Highest score on the board. |
-| 2026-11-15 | 60 | 88 | Evercore — 2028 Strategic Advisory M&A Summer Analyst | Two months out. |
+| 2026-10-01 | 14 | 84 | Point72 — National Case Competition | Behind five nearer dates, **and it enters the five tomorrow.** Start recruiting the team tonight — the deadline is the form, the constraint is four people. |
+| 2026-10-04 | 17 | 87 | Goldman Sachs — Emerging Leaders Series | Behind five nearer dates. **Enters the five tomorrow.** |
+| 2026-10-07 | 20 | 74 | Deutsche Bank — Early Careers info session | Behind five nearer dates. **Close date still inferred** — the events board renders client-side and the static HTML carries no dates. A render limit, not a fact. |
+| 2026-10-09 | 22 | 86 | Blackstone — 2026 US Future Leaders Program | Behind five nearer dates. **File this BEFORE BXPE** — one answer on the BXPE form is only true once Future Leaders is filed. Gated on a Pymetrics assessment + digital interview, both of which must be complete by the deadline, so it is not a last-day item. |
+| 2026-11-15 | 59 | 90 | Evercore — 2028 Equities Sales & Trading Summer Intern | Two months out. **Highest score on the board, and it is the compass lane.** |
+| 2026-11-15 | 59 | 88 | Evercore — 2028 Strategic Advisory M&A Summer Analyst | Two months out. |
 
-## 20 undated qualifiers remain invisible to this file, and that is now a five-pass-old defect
+## 20 undated qualifiers remain invisible to this file — a six-pass-old defect
 
-`queue_query.py` reports **20 open roles scoring ≥70 with no parseable close date** — including a **91**,
-an **87** and an **85**, all with finished packets. They are not sortable by deadline, so they cannot be
-auto-queued, so they are not in front of him. This is the fifth consecutive pass that has named it.
-**It needs a second surface — a "no deadline, do it when you have twenty minutes" list — not a sixth
-queue slot.**
+`queue_query.py` reports **20 open roles scoring ≥70 with no parseable close date** — including a
+**91** (Quadrillion Labs), an **87** (Houlihan Lokey portfolio valuation), an **87** (PGIM credit
+sophomore externship) and an **85** (Point72 Academy Coffee Chats), all with finished packets. They
+are not sortable by deadline, so they cannot be auto-queued, so they are never in front of him.
+**Sixth consecutive pass naming it. It needs a second surface — a "no deadline, do it when you have
+twenty minutes" list — not a sixth queue slot.**
 
----
-
-# 🆕 WHAT CHANGED ON THE BOARD TODAY, BESIDES NOTHING MOVING
-
-## The sweep's "4 live roles owe a packet" was not a packet problem
-
-`areas/career/drafts/README.md` listed four live roles with no packet. **None of the four needed
-drafting. All four needed verifying** — and three of them had been sitting on the board as `open` without
-ever clearing the five-field gate.
-
-| Role | What was actually wrong | Now |
-|---|---|---|
-| **Blackstone BXPE Summer Analyst** | Its only `source_url` was a **LinkedIn guest-API URL** — an aggregator in the source field, which ROLE-SPEC forbids outright. And `packet: drafted` had been set on the *sentence* "Packet = the FINANCE resume + the profile.yml answer sheet" — a description of a packet, not a packet. | Re-retrieved first-party from Blackstone's own Workday (`jobReqId 44550`, `canApply: true`, `endDate: null`). LinkedIn demoted to `lead_urls`. **Real packet written, ATS-gated, cold-reviewed, revised once, shipped.** |
-| **Stryker — Summer 2027 Finance, NJ** | Same aggregator-as-source defect. And **score 48 was arithmetically impossible** against its own recorded finding of "eligible on every stated field" — that is 35/35 on its own, and with timing and logistics both 10/10 the floor was already 55. | First-party verified (`R572583`, Mahwah NJ, `canApply: true`, **no class-year gate anywhere in the posting**). **Rescored 48 → 65**, openly. Still below the 70 bar, still no packet — **the number was wrong, the decision was not.** |
-| **Truist Securities — 2027 IB Summer Analyst** | Never had a first-party source at all. | **`open` → `unverified`.** See below. |
-| **Nomura — Explore Freshman & Sophomore** | Third ALTCHA bot gate in sixteen days. | Stays `unverified`. **Converted from a retry loop into a 60-second ask for Kenneth.** |
-
-## Truist: absent from its own employer's ATS — and why that is `unverified`, not `closed`
-
-Probed first-party today: the `/wday/cxs/` requisition endpoint **403s**; a Workday search for its own
-req id **`R0109960` returns total = 0**; four keyword searches across 146 / 352 / 4 / 874 results surface
-Truist's four other 2027 internship programmes and **not this one**.
-
-The `apply_url` itself returns HTTP 200 at 6,520 bytes, and **that number needed a control before it
-could mean anything.** A *known-live* Truist requisition returns **120 bytes** from the same fetcher; a
-*deliberately fabricated* one returns **115 bytes**. So byte-size separates nothing here, and 6,520
-matches neither.
-
-> **What that supports: the requisition is not in Truist's own index.** What it does **not** support is
-> that it closed. The board's own standard, set by the PwC finding on 2026-09-15, is that *an HTTP 200
-> carrying the employer's own sentence* is a statement about the posting. **No such sentence exists
-> here** — so this is `unverified`, not `closed`. The difference between "we know it ended" and "we
-> cannot see it" is the difference between a fact and a guess.
-
-## The 3 URL-drift lines: two share a single cause, and it is neither employer's doing
-
-| Drift line | Verdict |
-|---|---|
-| `[MOVED] point72-academy-coffee-chats-2029` | **Greenhouse platform host migration.** `boards.greenhouse.io` → 302 → `job-boards.greenhouse.io`. Posting live (106,316 bytes; board API `updated_at` 2026-09-15). `apply_url` moved to the canonical host. |
-| `[MOVED] figma-summer-2027-internships` | **Identical cause.** Same redirect, same fix. |
-| `[FAIL ] future-founders-fellowship 403` | **Not re-litigated.** Investigated 2026-09-15, re-fetched HTTP 200 at 246,748 bytes. A 403 is a statement about the fetch (`les-00003`). No new evidence, no action. |
-
-**Those two were the only role files on the board still carrying the legacy Greenhouse host** — every
-other Greenhouse role already uses `job-boards` or the API. **So the drift count goes to zero, and it was
-never about a posting moving.**
-
-**And the Figma row that vanished from the aggregate scan is not corroborated by Figma.** Read
-first-party — `boards-api.greenhouse.io/v1/boards/figma/jobs`, HTTP 200, 97,071 bytes — **every Figma
-intern requisition is still live**: SWE Summer 2027, SWE Winter 2027, SWE London, Data Science, Product
-Design, Brand Design. **A row disappearing from an aggregate scan is a statement about the scan.**
-
-## ⚠ Zero net-new roles boarded — and one of them was a near-miss worth naming
-
-Boards net-new was a **true zero** (25/25 boards, 5,814 postings, hand-verified against the 09-15
-snapshot), so sourcing went where the sweep structurally cannot see: own-portal programmes in the
-thinnest lane, `founder-edge`.
-
-**It surfaced Z Fellows — which has been on this board since 2026-08-05, at `watch`, score 79, with a
-deliberately closed decision loop.** Hunter scored it 85, wrote it up as a fresh find, and overwrote the
-existing file. It was caught because `git status` reported the path as *modified* rather than *untracked*,
-and restored from `HEAD`.
-
-**The lost fact is the reason this matters more than a duplicated file:** the rewrite described the
-$10,000 as *"opt-in"*. The real term, recorded on that file five times since August, is that **declining
-the investment means the programme costs $10,000.** *"You can participate without money"* refers to the
-investment, not the fee. **The rewrite would have put a $10,000 cost in front of him as a free option.**
-
-> **"Killed stays killed" is under-specified. `watch` needs the same protection.** A decided-and-parked
-> role is exactly as re-sourceable as a killed one and *more* dangerous, because a re-sourced kill looks
-> wrong immediately while a re-sourced `watch` looks like a good new find. Full write-up in the log of
-> `areas/career/roles/z-fellows.md`. **Z Fellows remains `watch` at 79, and hunter is still not asking a
-> fourth time about the $10k call.**
+**The cheapest thing on that list is Point72 Academy Coffee Chats: ~6 minutes, no deadline, and the
+only posting this board has ever carried that names his graduating class in its own title. It needs
+the transcript.**
 
 ---
 
-# 🔻 THE NUMBER THAT HAS NOT MOVED IN NINE PASSES
+# 🔻 THE NUMBER THAT HAS NOT MOVED IN TEN PASSES
 
 **37 finished packets. 0 applications submitted.**
 
-That 37 is a corrected number, not a grown one. `drafts.py` writes **39** files; **two of them contain
-only the sentence "no packet, and here is why"** (`cursor-ambassadors`, `richmond-fed`). The board has
-been reporting the file count as the packet count. **Yesterday's real figure was 36, not 38.**
+Today added **zero** packets, and that is the correct outcome rather than a shortfall. Every one of
+the 39 `open` roles clearing the 70 bar already has a finished packet. The three roles the sweep
+lists as owing one **cannot be packeted, and none of the three is a drafting failure**:
 
-The constraint has not been inventory for nine passes, and today added almost nothing to it: **one packet
-written, one role demoted to `unverified`, one rescored, two apply URLs re-pointed, zero net-new.**
+| Role | Score | Status | Why no packet |
+|---|---|---|---|
+| **Stryker — Summer 2027 Finance, NJ** | 65 | open | **Below the 70 bar.** Rescored 48 → 65 on 09-16 when the arithmetic was corrected; the number was wrong, the decision was not. ROLE-SPEC: 40–69 is `watch`-band — tracked and deadline-monitored, no packet. |
+| **Truist Securities — 2027 IB Summer Analyst** | 28 | unverified | **No first-party source has ever existed**, and the requisition is absent from Truist's own Workday index. A packet requires a posting to build against. `revisit: 2026-09-30`, then `killed`. |
+| **Nomura — Explore Freshman & Sophomore** | 0 | unverified | **Third ALTCHA bot wall in 16 days.** Converted from a retry loop into a 60-second ask for Kenneth: open the URL in a real browser, clear the check, paste the eligibility line. **No future pass should spend a fetch on it.** |
 
-**What is in front of him, cheapest first, is the whole recommendation:**
+> **The constraint has not been inventory for ten passes.** A pass that adds two packets and kills
+> six postings beats one that adds eight. Today it killed one cohort member against a fresh
+> requisition, corrected two premises, created one flagship watch file, re-verified seven dates,
+> resolved one revisit and deleted four dead countdowns. **It did not add a packet, because there
+> was no role on this board that both qualified for one and lacked one.**
 
-1. **Dorm Room Fund — tomorrow.** 25 minutes. If one thing happens today, this.
-2. **JPMorganChase edYOU — ~6 minutes.** No cover letter, no essay. Its deadline is an estimate and
-   PwC just demonstrated what an estimate is worth.
-3. **Point72 Academy Coffee Chats — ~6 minutes, no deadline at all**, and it is the only posting this
-   board has ever carried that names his graduating class in its own title. Not in the five because it
-   has no date to sort on. **Needs the transcript.**
+**What is actually in front of him tonight, cheapest first:**
 
-> **The transcript is still the highest-leverage three minutes available.** `profile.yml` has carried
-> `academic_transcript: ASK_KENNETH` since 2026-08-28. It blocks three Point72 items. One unofficial PDF
-> from PirateNet clears all three, permanently.
+1. **Dorm Room Fund — ~6 hours left.** 25 minutes. If one thing happens today, this.
+2. **JPMorganChase edYOU — ~10 minutes.** No cover letter, no essay. Its deadline is an estimate and
+   PwC demonstrated on 09-15 what an estimate is worth: a finished packet at score 81 died
+   seventeen days inside one.
+3. **Point72 Academy Coffee Chats — ~6 minutes, no deadline at all.** Needs the transcript.
+
+> **The transcript is still the highest-leverage three minutes available.** `profile.yml` has
+> carried `academic_transcript: ASK_KENNETH` since 2026-08-28. It blocks three Point72 items. One
+> unofficial PDF from PirateNet clears all three, permanently.

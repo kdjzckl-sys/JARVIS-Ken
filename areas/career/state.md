@@ -1,14 +1,14 @@
 ---
 area: career
 owner: hunter
-last_pass: 2026-09-16
-last_verified: 2026-09-16
-next_pass: 2026-09-17
+last_pass: 2026-09-17
+last_verified: 2026-09-17
+next_pass: 2026-09-18
 board_status: live
-roles_total: 109
+roles_total: 110
 queue_live: 5
-queue_method: bin/career/queue_query.py (query, not hand-assembled) — --check PASS 2026-09-16
-sweep_status: HEALTHY 2026-09-16 10:02 — 25/25 boards, 5,814 postings, net-new 0 (TRUE zero, hand-verified), URL drift 3 (all resolved)
+queue_method: bin/career/queue_query.py (query, not hand-assembled) — --check PASS 2026-09-17, exit 0
+sweep_status: 2026-09-17 14:50 — 25 boards, 5,823 postings, 105 student-relevant, net-new 1 (FALSE POSITIVE — see §2), URL drift 1 (not re-litigated), CV missing 0
 ---
 
 # Career — opportunity board
@@ -17,324 +17,328 @@ Hunter owns openings. Extro owns people. `belfort` owns interview prep once some
 
 ---
 
-# 0. 🔴 ITEM 1 CLOSES TOMORROW
+# 0. 🔴 ITEM 1 CLOSES TONIGHT — ABOUT SIX HOURS
 
-**Dorm Room Fund — Investment Partner (NY & Midwest). 2026-09-17, 11:59PM ET. ONE DAY. ~25 minutes.**
+**Dorm Room Fund — Investment Partner (NY & Midwest). 2026-09-17, 11:59PM ET.
+Verified at 17:49 EDT. ~25 minutes of work.**
 
-Highest-scoring dated item on the board (89). **Class-agnostic** — no graduation window to argue about,
-which is true of almost nothing else here. Selects explicitly for the founder profile he has. Reviewed on
-a rolling basis, in the fund's own words, which on the final day means *earlier today beats later today.*
+Highest-scoring dated item on the board (89). **Class-agnostic** — no graduation window to argue
+about, which is true of almost nothing else here. Selects explicitly for the founder profile he has.
 
-Re-verified this morning: the date appears **three times on `join.dormroomfund.com` and all three agree.**
-The Airtable form was checked as a separate action — HTTP 200, 108,044 bytes, no redirect. **It has been
-item 1 for three consecutive passes.**
+Re-verified as the **first** action of this pass: `join.dormroomfund.com`, HTTP 200, **35,414
+bytes**, the date appearing **three separate times and all three agreeing**. The Airtable form was
+checked as a separate action — **HTTP 200, 108,104 bytes, no redirect**, title still
+`2026-2027 DRF Investment Partner Application`.
 
----
+> **Reviewed on a rolling basis, in the fund's own words. On the final evening that means earlier
+> tonight beats later tonight.** It has been item 1 for **four consecutive passes.**
 
-# 1. ✅ THE SWEEP'S ZERO WAS REAL, AND THE DAY'S VALUE WAS ENTIRELY IN VERIFICATION
-
-`bin/career/sweep.py` at 10:02: **25/25 boards, 5,814 postings, 105 student-relevant, net-new 0, URL drift
-3, CV missing 0.** The zero was hand-verified against the 09-15 snapshot before this pass trusted it.
-
-**All three drift lines are resolved, and two of them had a single cause that was neither employer's
-doing.**
-
-| Drift line | Verdict |
-|---|---|
-| `[MOVED] point72-academy-coffee-chats-2029` | **Greenhouse platform host migration.** `boards.greenhouse.io` → 302 → `job-boards.greenhouse.io`. Posting live (106,316 bytes; board API `updated_at` 2026-09-15, title unchanged). `apply_url` re-pointed. |
-| `[MOVED] figma-summer-2027-internships` | **Identical cause, same fix.** |
-| `[FAIL ] future-founders-fellowship 403` | **Not re-litigated**, per instruction and per `les-00003`. Investigated 09-15, re-fetched HTTP 200 at 246,748 bytes. No new evidence, no action. |
-
-**Those two were the only role files left on the board carrying the legacy Greenhouse host** — every other
-Greenhouse role already uses `job-boards` or the API. **Drift goes to zero, and it was never a posting
-moving.**
-
-## The Figma row that "disappeared" is not corroborated by Figma
-
-Read first-party (`boards-api.greenhouse.io/v1/boards/figma/jobs`, HTTP 200, 97,071 bytes): **every Figma
-intern requisition is still live** — SWE Summer 2027, SWE Winter 2027, SWE London, Data Science, Product
-Design, Brand Design. **A row vanishing from an aggregate scan is a statement about the scan. The
-employer's own board is the statement about the posting**, and it says nothing closed.
+**The only thing blocking it is the investment pick** — one company, one number, one thing that
+would make him wrong. **This exact question already cost him Pear VC, which closed unactioned on
+2026-08-09.** Ten minutes tonight and it never blocks an application again.
 
 ---
 
-# 2. ✅ PRUDENTIAL DID NOT MOVE AGAIN — AND THE METHOD IS WORTH MORE THAN THE ANSWER
+# 1. ✅ SEVEN DATES RE-VERIFIED BEFORE ANYTHING WAS SOURCED. NOTHING MOVED, AND TWO BECAME CERTAIN.
 
-**`roles/prudential-finance-internship-program-2027.md` · `closes: 2026-09-25` HELD · 9 days.**
+| Employer | Field | 09-15 | 09-16 | **09-17** | Verdict |
+|---|---|---|---|---|---|
+| **Prudential** | `endDate` | 09-25 | 09-25 | **09-25** | **held 3 days — the pull-in was a real edit, not a transient** |
+| **Prudential** | countdown | "9 days" → 09-24 | "8 days" → 09-24 | **"7 days" → 09-24** | **third convergent reading** |
+| **Churchill** | `endDate` | 09-23 | 09-23 | **09-23** | held |
+| **Churchill** | countdown | "7 days" → 09-22 | "6 days" → 09-22 | **"5 days" → 09-22** | **third convergent reading** |
+| **NY Fed** PSA | `endDate` | `null` | `null` | **`null`** | no structured date exists — prose only |
+| **NY Fed** Corp Grp | countdown | — | — | **"11 days" → 09-28** | **first structured corroboration of 09-28** |
+| **JPMC edYOU** | any date | none | none | **none** | estimate **still uncorroborated first-party** |
+| **Dorm Room Fund** | page + form | ✓ | ✓ | **✓ both** | closes tonight |
 
-Re-retrieved from the same first-party `/wday/cxs/` endpoint (HTTP 200, 10,703 bytes, `canApply: true`).
+## The NY Fed result is the method worth keeping
 
-| Field | Yesterday | **Today** | Lands on |
+The **Executive Office / PSA** requisition publishes **no structured deadline of any kind**. Its
+only date anywhere in the record is a prose sentence: *"The application deadline is September 28th,
+2026 (11:59 PM EST)."* A lone prose sentence with nothing behind it is exactly the kind of date that
+quietly turns out to be wrong.
+
+**The sibling requisition is the corroboration.** Corporate Group (R-0000033121) publishes the
+identical sentence *and* a countdown reading **"11 days left to apply"**, which from 2026-09-17
+resolves to **exactly 2026-09-28**. Its `endDate: 2026-09-29` is the ordinary Workday
+end-of-window-exclusive artifact.
+
+> **Three independent statements, two artifact classes, two requisitions, one date.**
+> **On a cohort programme, read the cohort — not just the requisition you intend to apply to.**
+
+**And Prudential's own prose is why "work to 09-24" is not over-caution:** *"We review applications
+on a rolling basis and reserve the right to close earlier based on volume or role availability."*
+**Prudential has stated in writing that its published date is a ceiling.**
+
+---
+
+# 2. 🔴 THE FINDING OF THE PASS: THE SWEEP'S ONE NET-NEW ROW WAS A ROLE THIS BOARD HAD ALREADY KILLED
+
+`bin/career/sweep.py` scanned 25 boards and 5,823 postings and returned exactly **one** net-new
+first-party posting: **Robinhood — "Security Risk Management Intern (Summer 2027)", Menlo Park CA,
+Greenhouse req `8207970`.**
+
+**`areas/career/roles/robinhood-summer-2027-internships.md` has existed since 2026-09-14, at
+`status: killed`, and it was killed *as a cohort* for precisely this reason.**
+
+It was caught by the **two-second path-exists test** adopted yesterday after the Z Fellows
+overwrite — `ls roles/ | grep -i robinhood` — **before a single token went into re-scoring it.**
+
+The requisition was still read first-party rather than dismissed on the file's say-so
+(`boards-api.greenhouse.io/v1/boards/robinhood/jobs/8207970`, HTTP 200, 12,545 bytes, `updated_at`
+2026-09-17T11:29:41-04:00 — genuinely posted today), verbatim:
+
+> *"Currently pursuing a Bachelor's or Master's degree in Computer Science, Cybersecurity, or
+> Business Information Systems (rising junior/senior preferred) with a **graduation date of Winter
+> 2027 or Spring 2028**"*
+
+**Identical gate to the other eleven, and it excludes him by a full year.** Three further
+disqualifiers stack on top, which is why this is a `killed` and not a class-year `watch`: the degree
+gate is **CS / Cybersecurity / Business Information Systems**, the seat is **Menlo Park, CA**, and
+the function is information-security governance, which touches no lane on this board. Scored on its
+own terms: eligibility **0/35**, edge 2/25, vector 1/20, timing 8/10, logistics 0/10 = **11.**
+
+> ## The defect is in the sweep, not in Robinhood.
+> **`sweep.py` does not read `status: killed` out of `areas/career/roles/`, so a killed cohort
+> re-surfaces as net-new every time the employer posts another requisition into it.**
+>
+> That is **defect 7 on yesterday's next-pass list**, verbatim — *"read `status: killed` out of
+> `roles/` so killed cohorts stop re-surfacing as net-new"* — **observed in production one day
+> after it was written down, and it consumed this pass's entire net-new budget.**
+>
+> **The path-exists test is what makes "killed stays killed" enforceable rather than aspirational.**
+> It paid for itself **twice** in this pass — Robinhood, and then Santander (§3). It costs two
+> seconds and it runs before every write from here.
+
+---
+
+# 3. 🆕 ONE NET-NEW FILE, AND TWO OF THE PREMISES IT WAS CREATED UNDER WERE WRONG
+
+**`areas/career/roles/santander-cib-summer-analyst-2028.md`** — Banco Santander (Santander US),
+**"Corporate & Investment Banking Summer Analyst Program"**, `s-and-t`, **score 64**, `watch`,
+`revisit: 2026-12-01`, `cv_variant: FINANCE`.
+
+This is the **Summer 2028 flagship** — his penultimate summer, the cycle the whole board exists to
+protect. Gate cleared on all five fields, first-party, retrieved by this pass:
+
+> **Santander Future Talents hub** (HTTP 200, **211,986 bytes**), verbatim:
+> `Corporate & Investment Banking Summer Analyst Program — Application date: January 2027 - March 2027`
+
+`opens:`/`closes:` are deliberately **empty** — the source publishes months, not days, and writing
+`2027-01-04` because that is what last cycle did would manufacture precision the source does not
+carry.
+
+## Correction 1 — the S&T desk claim is on no live Santander page
+
+This file was queued on the understanding that the programme spans **IB · Corporate Banking ·
+Markets (S&T) · GTB**, and that the Markets desk is what makes it the compass-lane flagship.
+
+**Neither the hub card nor the programme detail page names a single desk.** The detail page's entire
+published body is four sentences; it says *"their respective groups"* and stops. A scan of both
+retrievals for *Markets*, *Trading*, *Sales*, *Corporate Banking* and *Global Transaction* returns
+**nothing in the programme body.**
+
+**What is on the record is internal, not first-party:** the board's own sibling file records a
+prior-cycle `Req1531782` titled *"2027 Markets S&T Summer Analyst"*, posted alongside a separate IB
+requisition. **Both now 404 and could not be re-retrieved today.** So the `s-and-t` lane is a
+defensible bet about where the seat lives — **labelled as a bet in the file, and never usable as a
+sentence in a packet.**
+
+## Correction 2 — the board was not missing a Santander file, it was missing *this* one
+
+`santander-cib-sophomore-summer-analyst.md` has existed since 2026-08-31 (path-exists test caught
+this too). It tracks a **different programme on a different clock for a different summer**:
+applications **September – October 2026** for **Summer 2027**. **That window is open right now and
+there is still no requisition** — today's poll returned `{"searchText":"Sophomore"}` → **total 0**.
+The prior cycle opened **September 29. That is twelve days away**, and it is the more time-sensitive
+Santander fact.
+
+`crm_link` filled on both files → **`areas/network/contacts/chris-bracco.md`** (MD, Head of
+Institutional FX Sales, CRD 2819423 — **took Kenneth's call on 2026-01-06**), with `ryan-mcneilly.md`
+and `david-bradley.md` alongside.
+
+> ### And the stale-page pattern is now a rule for this employer, earned twice.
+> Both Santander programme **detail** pages serve last cycle's dead window (`January 4 – March 13,
+> 2026` on the junior; `September 29 – October 10, 2025` on the sophomore) while the **hub** serves
+> the live one. **On santander.com the Future Talents hub is the live store and the programme detail
+> page is an archive.** A pass that reads a detail page without checking the hub reads a closed
+> window with total confidence.
+
+---
+
+# 4. 🤝 ZERO REFERRAL ASKS HANDED TO EXTRO THIS PASS, AND THAT IS THE DECISION
+
+Three named, FINRA-verified Santander CIB contacts exist and all three drafts **already cleared the
+`/pitch` gate on 2026-09-17 and are sitting in extro's unsent pile.** Generating a fourth ask
+against a programme whose window opens in three and a half months would add inventory to the exact
+bottleneck this board is trying not to worsen.
+
+**Yesterday's single ask — `areas/network/contacts/dorothy-lee.md`, the Stillman Executive Mentorship
+Program, two Prudential seats and one Blackstone seat, already overdue since 2026-09-02 — stands and
+has not been actioned.** It remains the one ask. **Re-issuing it would be nagging, which is not
+hunter's job.**
+
+---
+
+# 5. ✅ THE THREE ROLES "OWING A PACKET" — NONE OF THEM CAN BE PACKETED, AND NONE IS A DRAFTING FAILURE
+
+| Role | Score | Status | Why no packet |
 |---|---|---|---|
-| Structured `endDate` | `2026-09-25` (moved in from 09-28) | **`2026-09-25` — held** | 2026-09-25 |
-| `timeLeftToApply` | "9 days left" | **"8 days left"** | **2026-09-24** |
-| Prose | "Monday, September 28, 2026" | unchanged | 2026-09-28 |
+| **Stryker** — Summer 2027 Finance, NJ | 65 | open | **Below the 70 bar.** Rescored 48 → 65 on 09-16 when the arithmetic was corrected. ROLE-SPEC: 40–69 is `watch`-band — tracked and deadline-monitored, **no packet by rule.** The number was wrong; the decision was not. |
+| **Truist Securities** — 2027 IB SA | 28 | unverified | **No first-party source has ever existed**, and the requisition is absent from Truist's own Workday index. **A packet requires a posting to build against.** `revisit: 2026-09-30`, then `killed`. |
+| **Nomura** — Explore Freshman & Sophomore | 0 | unverified | **Third ALTCHA bot wall in 16 days.** Converted from a retry loop into a 60-second ask for Kenneth. **No future pass should spend a fetch on it.** |
 
-> ### The widget stopped being ambiguous, and that is the durable finding.
-> "9 days left" read on **09-15** → **2026-09-24.** "8 days left" read on **09-16** → **2026-09-24.**
->
-> **Two readings taken a day apart, converging on the same absolute date.** A relative countdown read once
-> tells you very little, because you cannot tell what the counter rounds to. Read twice on consecutive days
-> and landing on the same calendar date, it stops being a rounding artifact and **becomes a measurement.**
->
-> **So the three-way contradiction is now effectively two-way**, and the two survivors — `endDate` 09-25
-> and a corroborated widget at 09-24 — agree within one day. The earlier-governs rule and the widget now
-> point at the same week. **Work to 09-24; treat 09-28 as the date the posting has already walked away
-> from.** Same technique applied to Churchill: "7 days left" on 09-15 and "6 days left" on 09-16 both
-> resolve to **2026-09-22.**
+**Every `open` role on this board that clears 70 already has a finished packet.** There was no role
+that both qualified for one and lacked one, so **zero packets were written, and that is the correct
+outcome rather than a shortfall.**
 
 ---
 
-# 3. 🤝 THE HIGHEST-VALUE THING FOUND TODAY IS NOT A POSTING — IT IS A WARM DOOR INTO A 9-DAY DEADLINE
+# 5b. 🔴 FOUR OF THE FIVE QUEUE ITEMS WERE CARRYING A DEAD COUNTDOWN INSIDE THE PACKET ITSELF
 
-**`areas/network/contacts/dorothy-lee.md`** — Seton Hall Advancement, named contact for the **Stillman
-Executive Mentorship Program**. Its mentor roster (first-party, 2026-09-08) carries **two Prudential
-Financial seats** — *Jackie Benites, "Senior Finance Associate"*, *Ryan Rudnick, "Senior Data Analyst"* —
-and **Mark Janiak, "AVP, Blackstone."**
+`apply-queue.md` has opened with the sentence *"every number below appears exactly once in this
+file"* for weeks. **It was false.** The countdown table stated the live number, and then each packet
+body restated its own — **frozen on the day that packet was drafted and never recomputed.**
+Simultaneously true this morning:
 
-**This is the one referral ask hunter hands extro this pass, and deliberately the only one.** Four reasons,
-and the fourth is the one that matters:
+| Packet header said | Actual |
+|---|---|
+| **Dorm Room Fund — "17 DAYS"** | **closes tonight** |
+| Churchill — "17 DAYS" | 6 |
+| Prudential — "10 DAYS" | 8 |
+| NY Fed — "22 DAYS" | 11 |
 
-1. **Nearest deadline that has a warm route at all** — 9 days.
-2. **An institutional form, not a cold DM.** It does not spend a relationship to use it.
-3. The same thread reaches **Blackstone** second — one action, two employers on the board.
-4. **`dorothy-lee.md` is already overdue** (`next_touch: 2026-09-02`, never actioned). **So this adds
-   nothing to extro's unsent pile — it un-stalls something already in it.** With extro deep in unsent
-   drafts, the only defensible ask is one that clears existing inventory rather than creating more.
+> **A stale number sitting a few lines below a fresh one is worse than no number, because it reads
+> as corroboration.** The worst of the four was on the item closing in six hours, telling him he had
+> two and a half weeks.
 
-`crm_link` now set on Prudential, Blackstone Future Leaders and BXPE. **Extro drafts it. Hunter does not
-write outreach and did not draft this.**
+**All four removed from the packet bodies.** A packet header now states the close **date**, which
+does not decay, and **never a duration**, which does. The countdown lives in exactly one place and
+is recomputed every pass.
 
----
+**The same defect was present in the time-to-submit estimates** — four of five disagreed between
+the table and the packet (edYOU 6 vs 10 min, Churchill 15 vs 20, NY Fed 20 vs 25+8, DRF 25 vs 20).
+Reconciled to the larger, better-evidenced figure, which is the one that accounts for Workday
+account setup. **An "honest time-to-submit" stated twice with two different values is not an
+estimate, it is a coin flip.**
 
-# 4. 🔴 THE FINDING OF THE PASS: THE SWEEP'S "4 ROLES OWE A PACKET" WAS NOT A PACKET PROBLEM. IT WAS FOUR GATE FAILURES.
-
-`drafts/README.md` listed four live roles with no packet. **None of the four needed drafting. All four
-needed verifying — and three had been sitting on the board as `open` without ever clearing the five-field
-gate.**
-
-| Role | What was actually wrong | Now |
-|---|---|---|
-| **Blackstone BXPE Summer Analyst** (30, override) | Only `source_url` was a **LinkedIn guest-API URL** — an aggregator in the source field, forbidden outright by ROLE-SPEC. And `packet: drafted` was set on the *sentence* *"Packet = the FINANCE resume + the profile.yml answer sheet"* — a description of a packet, not a packet. | First-party re-retrieved (`jobReqId 44550`, `canApply: true`, `endDate: null`). LinkedIn → `lead_urls`. **Real packet written, ATS PASS, cold-reviewed, revised once, shipped.** |
-| **Stryker — Summer 2027 Finance, NJ** | Same aggregator-as-source defect. And **48 was arithmetically impossible** against its own finding. | First-party verified (`R572583`, Mahwah NJ). **48 → 65.** Still below the bar, still no packet. |
-| **Truist Securities — 2027 IB SA** | **Never had a first-party source at all.** | **`open` → `unverified`.** |
-| **Nomura — Explore Freshman & Sophomore** | Third ALTCHA bot gate in 16 days. | Stays `unverified`. **Retry loop → a 60-second ask for Kenneth.** |
-
-> **`packet: drafted` is written by hunter; the `## Packet` section is what Kenneth reads. Nothing
-> reconciled them, and three files had claimed a finished packet for thirteen days while containing none.**
-> This is the §7 two-stores defect from yesterday — `profile.yml` versus `roles/` — **appearing inside a
-> single file.** `bin/career/drafts.py` reads the body and was right all along; the frontmatter was lying
-> and nothing checked it.
-
-## Stryker: a score that could not be reached from its own findings
-
-The 09-03 note recorded *"eligible on every stated field"* — that is **35/35** on a 35-point dimension.
-With timing 10/10 (no deadline) and logistics 10/10 (Mahwah, NJ), **the floor was already 55 before any
-credit for edge or vector. 48 was unreachable** without silently discounting the eligibility it had just
-confirmed. Rescored openly: 35 + edge 6/25 + vector 4/20 + 10 + 10 = **65.** Eligibility confirmed verbatim
-and it is **genuinely open — no class year, no graduation window anywhere in the posting.**
-
-**Still `watch` band, still no packet. The number was wrong; the decision was not.** Same handling as
-`richmond-fed` at 69.
-
-## Truist: absent from its own employer's ATS — and why that is `unverified`, not `closed`
-
-`/wday/cxs/` requisition endpoint **403s**. Workday search for its own req id **`R0109960` → total = 0**.
-Four keyword searches across 146 / 352 / 4 / 874 results surface Truist's four *other* 2027 internship
-programmes and **not this one.**
-
-The `apply_url` returns HTTP 200 at 6,520 bytes, **and that number needed a control before it meant
-anything.** A **known-live** Truist requisition returns **120 bytes** from the same fetcher; a
-**deliberately fabricated** one returns **115 bytes.** Byte-size separates nothing here, and 6,520 matches
-neither.
-
-> **What that supports: it is not in Truist's own index.** What it does **not** support: that it closed.
-> The standard set by the PwC finding on 09-15 is that *an HTTP 200 carrying the employer's own sentence*
-> is a statement about the posting. **There is no such sentence.** So `unverified`, not `closed` —
-> `revisit: 2026-09-30`, and if it is still absent it goes to `killed` with the reason recorded.
-
-## Nomura: the pass that stops retrying
-
-Third ALTCHA "Quick Check Needed" in sixteen days (4,779 and 4,875 bytes; `nomura.com/americas/careers/
-students-graduates/` 404s). **`les-00003` correctly says a bot gate is a statement about the fetch — and
-after three attempts that is no longer useful. A lesson that forbids a conclusion does not oblige an agent
-to keep paying for the same failed fetch.** Converted to a standing 60-second ask: open the URL in a real
-browser, clear the check, paste the eligibility line and any deadline. `revisit: 2026-10-15` only so it
-cannot rot. **No future pass should spend a fetch on it.**
+> **This is the third instance of one defect class in three passes:** `packet: drafted` disagreeing
+> with the `## Packet` body (09-16), `profile.yml` disagreeing with `roles/` (09-15), and now the
+> queue table disagreeing with the packet it introduces. **Every one is two stores of the same
+> state with nothing reconciling them.** `queue_query.py --check` should fail when a packet body
+> contains a duration — it is a one-line regex and it would have caught all four.
 
 ---
 
-# 5. ⚠ HUNTER'S OWN DEFECT THIS PASS: IT RE-SOURCED A DECIDED ROLE AND OVERWROTE IT
+# 6. 🔁 ONE `revisit` WAS DUE TODAY, AND IT EXPOSED A TRIGGER DESIGN FAULT
 
-**Net-new roles boarded: 0.** Boards net-new was a true zero, so sourcing went where the sweep
-structurally cannot see — own-portal programmes in `founder-edge`, the thinnest lane.
+**`garda-mortgages-trading-analyst-intern-s2027.md`** (78, `watch`, `revisit: 2026-09-17`).
+Garda's Greenhouse board API re-read first-party: **all three New York trading-analyst intern seats
+live** — Rates `4934006004`, Credit `6163540004`, Mortgages `6179468004`.
 
-**It surfaced Z Fellows, which has been on this board since 2026-08-05 at `watch`, score 79, with a
-deliberately closed decision loop.** Hunter scored it **85**, wrote it up as a fresh find, and **replaced
-the existing file.** It was caught because `git status` reported the path as *modified* rather than
-*untracked*, and restored from `HEAD` before anything downstream consumed it.
+Its 09-03 condition read *"if neither Rates nor Credit has moved by then, this is the next Garda
+application."* Read literally, it promotes today. **It does not promote.**
 
-**Three things were wrong, and the third is the serious one:**
+> **"Rates and Credit have not moved" was standing in for "Rates and Credit were applied to and did
+> not land." They were never applied to at all.** `applied:` is empty on both — and on all 110
+> files. **A date-based trigger cannot distinguish "the first two failed" from "the first two were
+> never sent", and those states call for opposite moves.**
 
-1. **Score re-derived at 85 against a standing 79** — six points of inflation from re-reasoning instead of
-   reading the record.
-2. **`status: watch` silently reset to `open`**, reopening a loop closed on 2026-08-09 after three
-   unanswered escalations. **Hunter's own rule is that it does not ask a fourth time.** A rewrite that
-   resets the status asks a fourth time without saying so.
-3. **A material term was lost.** The rewrite called the $10,000 *"opt-in."* The real term, on that file
-   five times since August: **declining the investment means the programme costs $10,000.** *"You can
-   participate without money"* refers to the investment, not the fee. **It would have put a $10,000 cost
-   in front of him as a free option.**
+Replaced with an **outcome trigger** keyed off the predecessors' `applied:` field; `revisit:
+2026-10-17` is now a rot-guard, not the condition.
 
-> ## "Killed stays killed" is under-specified. `watch` needs the same protection.
-> A decided-and-parked role is exactly as re-sourceable as a killed one, and **more dangerous** — a
-> re-sourced kill looks wrong immediately, while a re-sourced `watch` looks like a good new find.
->
-> **The operational rule, for the next pass: before writing a role file, test whether the path exists.**
-> Not "does the employer sound familiar" — test the path. `roles/` is 109 files deep and no pass holds all
-> of them in mind. A two-second file check standing in for a memory nobody has.
-
-**Z Fellows stays `watch` at 79, and hunter is still not asking a fourth time about the $10k call.** Full
-write-up in that file's log.
+**Generalisable, and it is the same defect class as `packet: drafted` being hand-written instead of
+derived from the body: a `revisit:` encoding a sequencing decision must key off the predecessor's
+`applied:`, not a calendar date. On a board with zero submissions, every date-proxy reads green.**
 
 ---
 
-# 6. 📦 ONE PACKET WRITTEN — AND THE COLD REVIEWER BLOCKED IT ON THE WORST CLAIM THIS BOARD HAS PRODUCED
+# 7. 🔻 37 PACKETS. 0 APPLICATIONS SUBMITTED. TEN PASSES.
 
-**`roles/blackstone-bxpe-summer-analyst-2027.md`** — the only packet added. ATS: FINANCE.pdf, **all five
-hard checks PASS**, exit 0 (4,815-char text layer, name/email/phone/LinkedIn all parse, section order
-intact). Keyword coverage 20.0% — the misses are Blackstone's own name, "BXPE", and requisition
-boilerplate. **`private equity` is a genuine miss and was deliberately not closed:** he has M&A deal
-sourcing, not PE, and writing PE onto a resume to satisfy a screener is fabrication.
-
-## The blocking finding
-
-The draft told him to answer **"Yes"** to *"Have you applied to other Blackstone programs?"* on the
-strength of the Future Leaders packet existing. **`blackstone-future-leaders.md` has `applied: ""` and its
-draft file reads `submitted: ""`. He has not applied.**
-
-That is not an overstatement. It is **a counterfactual asserted as fact on an employer's own form,
-checkable in their ATS in ten seconds**, at the one firm where he has two live applications and one shared
-campus team.
-
-**Fixed by ordering, not by wording.** The answer now branches on what is actually true; the packet header
-instructs him to **file Future Leaders first**; and "file Future Leaders first" is item 1 of *What's
-missing*. BXPE has no deadline, Future Leaders closes 2026-10-09 — nothing is lost by the sequence, and the
-answer becomes true.
-
-> ## The recurring drafting defect, fourth instance in five passes, and it has escalated each time.
-> - **09-12:** *"modelled an oil and gas transaction"* for *"produced the M&A analysis."*
-> - **09-14:** *"my Accounts Payable **year**"* for *"seven months."*
-> - **09-15:** inventing an answer to *"how did you learn about this event?"*
-> - **09-16:** **asserting an action he has not taken.**
->
-> **The first two rounded a real fact. The third filled a hole. This one contradicts a field hunter can
-> read in its own repo.** The 09-15 rule — *when a packet needs a fact hunter does not hold, the packet
-> says so* — was necessary and is not sufficient.
->
-> **The stronger rule, adopted today: a packet may never answer a question about Kenneth's own actions
-> from anything except `applied:`, `submitted:` or `profile.yml`. Where those say no, the packet says no.**
-
-Four non-blocking findings, all taken in the single revision round: the statement's opening eleven words
-were throat-clearing (sentence two now opens it); the "held the sector-level view" bullet had no number and
-was duplicated inside the statement (cut, replaced with **Hall Street Fund Co-VP** — investment committee,
-the Merck thesis — and **Stillman Exchange**, which is the memo-drafting and written-communication evidence
-the posting asked for and the packet had ignored); the preamble claimed coverage of all six listed
-responsibilities when three were untouched (now states five of six honestly and names the one it will not
-claim); and *"Why Blackstone?"* opened by reciting Blackstone's own AUM paragraph back at them.
-
-**`cursor-ambassadors` (77, `founder-edge`, rolling) — the corrected trigger is still NOT fired**, and
-correctly: it fires when at least one application has actually been submitted. Zero have.
-
----
-
-# 7. 🔻 37 PACKETS. 0 APPLICATIONS SUBMITTED. AND THE 37 IS A CORRECTION, NOT GROWTH.
-
-**109 role files · 39 `open` · 3 `unverified` · queue 5/5 · `--check` PASS · `cv_route ok=42 missing=0 review=0` · overdue revisits 0 · drafts 39 files / 39 pending / 0 approved / 0 submitted.**
-
-**`drafts.py` writes 39 files. Two of them contain only the sentence "no packet, and here is why"**
-(`cursor-ambassadors`, `richmond-fed`). **The board has been reporting the file count as the packet count.
-Yesterday's real figure was 36, not 38. Today's is 37** — BXPE is the single addition.
+**110 role files · 39 `open` · 3 `unverified` · queue 5/5 · `--check` PASS exit 0 ·
+`cv_route ok=42 missing=0 review=0 pdf_missing=none` · overdue revisits 0 · drafts 39 files /
+39 pending / 0 approved / 0 submitted.**
 
 | Status | Count | Δ today |
 |---|---|---|
 | Live queue (dated, ≤5) | **5** | — (same five, same order) |
-| `open` | 39 | **−1** (Truist → unverified) |
+| `open` | 39 | — |
 | Deferred, dated, above the cap | 6 | — |
 | Undated qualifiers (≥70, unrankable) | **20** | — |
-| `watch` | 44 | — |
-| `killed` | 12 | — |
+| `watch` | **45** | **+1** (Santander CIB Summer Analyst 2028) |
+| `killed` | 12 | — (Robinhood cohort now covers **12** requisitions, not 11) |
 | `closed` | 10 | — |
 | `applied` | 1 | — (Jane Street Bridge interest registration, 2026-08-28) |
-| `unverified` | **3** | **+1** |
+| `unverified` | 3 | — |
 
-**Open roles by lane:** `s-and-t` 20 · `ai` 4 · `pe-vc` 4 · `corp-dev` 3 · `fit-other` 3 · `sales` 3 ·
-**`founder-edge` 2.**
+**Open roles by lane:** `s-and-t` 20 · `ai` 4 · `pe-vc` 4 · `corp-dev` 3 · `fit-other` 3 ·
+`sales` 3 · **`founder-edge` 2.**
 
-**`founder-edge` is still the thinnest lane and still where his edge is sharpest.** This pass tried to
-source it and produced a near-miss instead of a find — see §5. **It has not recovered since Anthropic
-closed, and today it did not recover either.**
+## Sourcing was stopped deliberately, and here is the reason stated plainly
 
-## What is actually in front of him, cheapest first
+`founder-edge` is still the thinnest lane. The sophomore early-insight wave — his live S&T window —
+was checked for gaps and **the peer set is close to saturated**: Goldman Emerging Leaders, Blackstone
+Future Leaders, JPMC edYOU, JPMC Fellowship, NY Fed Sophomore, PGIM ×2, Point72 ×3, SIG Discovery,
+Morgan Stanley Early Insights, Citi Early ID, Citi Spring Insight, Stifel Sophomore Explorers, Two
+Sigma, Citadel Discover, HRT, Five Rings, Bridgewater, Standard Chartered, Deutsche Bank, BMO,
+Nomura, Evercore ×2 are all already tracked.
 
-1. **Dorm Room Fund — TOMORROW.** 25 minutes. If one thing happens today, this.
-2. **JPMorganChase edYOU — ~6 minutes.** No cover letter, no essay. **The only `open` role left carrying
-   an estimated close date**, and PwC's closure seventeen days inside an estimate is what that is worth.
-3. **Point72 Academy Coffee Chats — ~6 minutes, no deadline**, and the only posting this board has ever
-   carried that names his graduating class in its own title. Not in the five because it has no date to
-   sort on. **Needs the transcript.**
+**Three own-portal employers were probed and produced nothing that clears the gate:**
 
-> **The transcript is still the highest-leverage three minutes on this board.** `academic_transcript:
-> ASK_KENNETH` since 2026-08-28; it blocks three Point72 items; one unofficial PirateNet PDF clears all
-> three permanently.
+| Employer | Result | Action |
+|---|---|---|
+| **Wells Fargo** | Workday `{"searchText":"Sophomore"}` → **total 0** (HTTP 200) | Verified absent. No file. |
+| **Bank of America** | `/en-us/students/programs` HTTP 200, 187,745 bytes — **programme detail renders client-side**; names *Global Markets* but **no sophomore programme, no dates, no eligibility** | **Fails the gate on 3 of 5 fields.** No file written. `les-00003`: a client-rendered page is an inconclusive fetch, not evidence of absence. **Named as the largest un-probed employer for the next pass — it needs a real browser render, not another fetch.** |
+| **Barclays / UBS** | Workday tenant/site IDs wrong (404 / 422) | Inconclusive. Correct the site IDs before re-probing; do not re-try blind. |
 
-> **Today's four defects, and not one was a sourcing shortfall:** three roles asserting a finished packet
-> they did not have; a role carried as `open` for thirteen days on an aggregator source; a packet that
-> asserted an action he has not taken; and **hunter re-sourcing a decided role and losing a $10,000 term in
-> the rewrite.** **Every one of them would have been made worse by sourcing more.**
+> **The doctrine held:** a pass that adds two packets and kills six postings beats one that adds
+> eight. This pass killed one cohort member against a fresh requisition, corrected two premises,
+> created one flagship watch file, re-verified seven dates, resolved one revisit and deleted four dead countdowns. **It added no
+> packets because there were none to add, and it added no roles to a saturated lane just to have a
+> number.**
+
+## What is actually in front of him tonight, cheapest first
+
+1. **Dorm Room Fund — ~6 hours.** 25 minutes. If one thing happens today, this.
+2. **JPMorganChase edYOU — ~10 minutes.** No cover letter, no essay. **The only `open` role left
+   carrying an estimated close date**, and PwC's closure seventeen days inside an estimate is what
+   that is worth.
+3. **Point72 Academy Coffee Chats — ~6 minutes, no deadline**, and the only posting this board has
+   ever carried that names his graduating class in its own title. **Needs the transcript.**
+
+> **The transcript is still the highest-leverage three minutes on this board.**
+> `academic_transcript: ASK_KENNETH` since 2026-08-28; it blocks three Point72 items; one unofficial
+> PirateNet PDF clears all three permanently.
 
 ---
 
 # Next pass — in priority order
 
-1. **Get one application submitted. Dorm Room Fund closes tomorrow.** Everything else is second.
-   **And pull the transcript PDF** — three minutes, unblocks two six-minute items behind it.
-2. **File Blackstone Future Leaders before BXPE.** The order is now load-bearing: one answer on the BXPE
-   form is only true once Future Leaders is filed, and Future Leaders is the programme his class year fits.
-3. **Make `packet:` a derived field, or make `--check` fail when it disagrees with the `## Packet` body.**
-   Three files claimed a packet for thirteen days. `drafts.py` already computes the truth from the body;
-   nothing compares the two. **Same defect class as §7 yesterday, one scope smaller.**
-4. **Add a path-exists test before writing any role file** (§5). Two seconds, and it is what would have
-   caught the Z Fellows overwrite before `git status` did.
-5. **Reconcile `profile.yml` with `roles/` and make it a check** — carried from yesterday, unaddressed:
-   `submitted:` and `in_flight:` must map to a role file with matching `status`/`applied:`, and
-   `queue_query.py --check` should fail when they do not.
-6. **Decide the `content.py` line 42 wording.** A cold reader read *"sold on a build fee plus a monthly
-   retainer"* as a delivering book of business. Ships on ~30 packets. One edit to `content.py` +
-   `bin/resume/fit.py`, never a hand edit. **Kenneth's call.**
-7. **Fix `sweep.py`'s two remaining defects:** refuse to diff against a zero-row snapshot, and read
-   `status: killed` out of `roles/` so killed cohorts stop re-surfacing as net-new.
-8. **Build the second surface for the 20 undated qualifiers.** Unchanged for five passes — a 91, an 87 and
-   an 85 with finished packets are invisible to the action file purely for lack of a parseable date.
-9. **Start recruiting the Point72 case-competition team.** Registration closes 2026-10-01 (15 days);
-   2–4 Seton Hall first- or second-years plus a captain. **The form is not the lead time, the team is** —
-   and the captain slot needs the transcript *and* an SAT/ACT score. A member slot needs neither.
-10. **Use Prudential's other two application slots** — the posting invites three (*"Apply to up to three
-    roles that best match your interests and skills"*), hunter verified one. Same resume, same answers.
-    **On a 09-24 clock.**
-11. **Ask Kenneth about Anthropic** (Claude Builder Club closed 09-15, first-party): did he submit it
-    before it closed? Correct `applied:` either way.
-12. **BMO Recruiter Insights (2026-09-24)** still returns *"The event has already ended"* for a future
-    date. Needs a real browser render, out of reach here. **Not asserted either way.**
-
----
-
-## Open threads — 2026-09-17 (from inbox-processor)
-
-**Santander 2027 campus cycle started 2026-09-17.** Workday Req1613138: "2027 Investment Banking Summer Associate Program - New York" (Madison Ave Corp, postedOn 2026-09-17, endDate 2026-12-21). ⚠ This is the MBA ASSOCIATE req, not a sophomore analyst req — Workday `searchText:"Sophomore"` still returns 0. Daily poll now active: `bin/career/workday.py watch`. hunter owns `areas/career/roles/santander-2027.md`; `revisit: 2026-09-18`.
-
-**Core-school list IS in the req body (verified verbatim):** *"Non-Core School: Friday, November 13th. Core School (Chicago Booth, Cornell Johnson, NYU Stern, UVA Darden, UPenn Wharton): Review your school's website."* Non-core is NOT excluded — it is LATER. Seton Hall is non-core. This is the MBA program's rule — do NOT read across to a sophomore req as fact until that req body is read.
-
-**Santander platform context:** every verified Santander CIB contact arrived within ~3 years (2023–2026 lift-outs: Kelley, Kramer from Credit Suisse; Davies from HSBC; Bradley from Jefferies; Ryan McNeilly from Truist; Bracco from Wells Fargo). Hermer became Head of CIB US Aug 2023. "Why Santander" is a live, specific question to these people — the Bradley draft already asks it correctly.
-
-**Outreach layer premise corrected:** `os/career/outreach/README.md` claims three pre-instrumentation touches "cannot be backfilled" — they can. The LinkedIn export has every message with timestamp and direction. Measured: 213 Kenneth-opened threads, 89 replies, 42% reply rate. Markets/desk seats 40% (n=10). `levels.json` stays `ratified_by_kenneth: false`; direction is usable but level is not. Kenneth's call whether this enters the model. (See also [DECIDE] in inbox.)
+1. **Get one application submitted.** Dorm Room Fund closes tonight; edYOU tomorrow. **And pull the
+   transcript PDF** — three minutes, unblocks two six-minute items behind it.
+2. **Fix `sweep.py` defect 7 — it is now measured, not theorised.** Read `status: killed` out of
+   `roles/` so killed cohorts stop consuming the net-new budget. Today it cost the whole budget.
+3. **Poll Santander daily.** The **sophomore** window is live now and the prior cycle opened
+   **September 29 — twelve days out.** `bin/career/workday.py watch` already does this; confirm it
+   is actually scheduled, because the last thing this board discovered about a monitor was that
+   nothing was running it.
+4. **File Blackstone Future Leaders before BXPE.** The order is load-bearing: one answer on the BXPE
+   form is only true once Future Leaders is filed.
+5. **Make `packet:` a derived field, or make `--check` fail when it disagrees with the `## Packet`
+   body.** Carried; unaddressed. `drafts.py` already computes the truth; nothing compares the two.
+6. **Audit every `revisit:` that encodes a sequencing decision** (§6). Garda Mortgages was one; there
+   are almost certainly others keyed to a date that is standing in for an outcome.
+7. **Build the second surface for the 20 undated qualifiers.** Sixth consecutive pass — a 91, an 87
+   and an 85 with finished packets are invisible to the action file purely for lack of a parseable
+   date.
+8. **Bank of America needs a real browser render** (§7). It is the largest employer with no file,
+   and a fetch cannot see it.
+9. **Start recruiting the Point72 case-competition team.** Registration closes 2026-10-01 — **14
+   days** — and it enters the queue tomorrow. **The form is not the lead time, the team is.**
+10. **Use Prudential's other two application slots** — the posting invites three; hunter verified
+    one. Same resume, same answers. **On a 09-24 clock.**
+11. **Ask Kenneth about Anthropic** (Claude Builder Club closed 09-15): did he submit before it
+    closed? Correct `applied:` either way.
+12. **Decide the `content.py` line 42 wording.** A cold reader read *"sold on a build fee plus a
+    monthly retainer"* as a delivering book of business. Ships on ~30 packets. **Kenneth's call.**

@@ -54,7 +54,8 @@ _(write here - this section is yours and survives every regeneration)_
 ## Packet
 
 **Employer:** Dorm Room Fund (backed by First Round Capital) · **Role:** Investment Partner ·
-**Closes 2026-09-17, 11:59PM ET — 17 DAYS** · **Time to submit: ~20 minutes.**
+**Closes 2026-09-17, 11:59PM ET** · **Time to submit: ~25 minutes.**
+*(Days/hours remaining are stated once, in the countdown table at the top of `areas/career/apply-queue.md`, and deliberately not repeated here — see the 2026-09-17 log entry.)*
 
 **Apply at:** https://airtable.com/appqmPpADYnxsdX19/shrqSqeIWppZTobUN
 *(re-verified live 2026-08-31: HTTP 200, form title "2026-2027 DRF Investment Partner

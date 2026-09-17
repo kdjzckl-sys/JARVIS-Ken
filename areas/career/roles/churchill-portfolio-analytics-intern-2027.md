@@ -110,7 +110,7 @@ Westchester Capital — asset managers, none with a line into Churchill. **Not h
 ## Packet
 
 **Employer:** Churchill Asset Management (Nuveen/TIAA) · **Role:** Churchill Summer Internship:
-Portfolio Analytics · **Closes 2026-09-23 — 17 DAYS** · **Time to submit: ~20 minutes**, most of
+Portfolio Analytics · **Closes 2026-09-23 (work to 09-22)** · **Time to submit: ~20 minutes**, most of
 it Workday account setup the first time.
 
 **Apply at:**
@@ -400,3 +400,15 @@ returned.** Do not paper over it — they will find out in fifteen seconds.
   > be.
   `closes:` stays **2026-09-23** - the structured field is what the employer commits to - and the
   working date is **09-22**. **6 days.**
+
+- 2026-09-17 - **A FROZEN DAY-COUNT WAS REMOVED FROM THIS PACKET'S HEADER.** The header carried a
+  day count written on the day the packet was drafted and **never recomputed since** - this file's
+  said **"17 DAYS"** while the role closed **today**, and the same defect was live on four of the
+  five queue items simultaneously (Churchill "17 DAYS" at 6, Prudential "10 DAYS" at 8, NY Fed
+  "22 DAYS" at 11).
+  > **`apply-queue.md` opens with the line "every number below appears exactly once in this file."
+  > That was false, and had been for weeks** - the countdown table stated the live number and each
+  > packet body restated a dead one a few lines below it. **A stale number sitting next to a fresh
+  > one is worse than no number: it reads as corroboration.**
+  Days now live in exactly one place - the countdown table, recomputed every pass. **The packet
+  header states the close DATE, which does not decay, and never a duration, which does.**

@@ -86,7 +86,8 @@ this program is built to receive cold applications.**
 ## Packet
 
 **Employer:** Dorm Room Fund (backed by First Round Capital) · **Role:** Investment Partner ·
-**Closes 2026-09-17, 11:59PM ET — 17 DAYS** · **Time to submit: ~20 minutes.**
+**Closes 2026-09-17, 11:59PM ET** · **Time to submit: ~25 minutes.**
+*(Days/hours remaining are stated once, in the countdown table at the top of `areas/career/apply-queue.md`, and deliberately not repeated here — see the 2026-09-17 log entry.)*
 
 **Apply at:** https://airtable.com/appqmPpADYnxsdX19/shrqSqeIWppZTobUN
 *(re-verified live 2026-08-31: HTTP 200, form title "2026-2027 DRF Investment Partner
@@ -390,3 +391,15 @@ application tells them.**
   fund's own words, so **earlier tonight beats later tonight.** Fourth consecutive pass as queue
   item 1. After tonight this file goes `open` -> `closed` unless `applied:` is set. The only thing
   still blocking is the investment pick - see `areas/career/drf-investment-pick-prep.md`.
+
+- 2026-09-17 - **A FROZEN DAY-COUNT WAS REMOVED FROM THIS PACKET'S HEADER.** The header carried a
+  day count written on the day the packet was drafted and **never recomputed since** - this file's
+  said **"17 DAYS"** while the role closed **today**, and the same defect was live on four of the
+  five queue items simultaneously (Churchill "17 DAYS" at 6, Prudential "10 DAYS" at 8, NY Fed
+  "22 DAYS" at 11).
+  > **`apply-queue.md` opens with the line "every number below appears exactly once in this file."
+  > That was false, and had been for weeks** - the countdown table stated the live number and each
+  > packet body restated a dead one a few lines below it. **A stale number sitting next to a fresh
+  > one is worse than no number: it reads as corroboration.**
+  Days now live in exactly one place - the countdown table, recomputed every pass. **The packet
+  header states the close DATE, which does not decay, and never a duration, which does.**

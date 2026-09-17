@@ -120,7 +120,7 @@ it. Hunter does not draft outreach.**
 
 **Prudential Financial, Inc. — "Prudential: 2027 Corporate, Finance Internship Program (FIP)"**
 **Requisition R-124881 · Newark, NJ (Hybrid) · $33.00–$35.00/hour (stated) · 10 weeks, June 7 – August 13 2027**
-**⚠ THE DEADLINE MOVED IN. Closes 2026-09-25 per Workday's own `endDate` field — 10 DAYS — and the**
+**⚠ THE DEADLINE MOVED IN. Closes 2026-09-25 per Workday's own `endDate` field, and the**
 **record's countdown widget reads "9 days left to apply", which lands on 2026-09-24. PLAN FOR 09-24.**
 **The body prose still says September 28. Three statements, three dates, one record: the earliest governs.**
 
@@ -401,3 +401,15 @@ later.
   volume or role availability."* **Prudential has said in writing that its own published date is a
   ceiling, not a commitment. Work to 09-24** - 8 days on the structured field, **7 to the working
   date.**
+
+- 2026-09-17 - **A FROZEN DAY-COUNT WAS REMOVED FROM THIS PACKET'S HEADER.** The header carried a
+  day count written on the day the packet was drafted and **never recomputed since** - this file's
+  said **"17 DAYS"** while the role closed **today**, and the same defect was live on four of the
+  five queue items simultaneously (Churchill "17 DAYS" at 6, Prudential "10 DAYS" at 8, NY Fed
+  "22 DAYS" at 11).
+  > **`apply-queue.md` opens with the line "every number below appears exactly once in this file."
+  > That was false, and had been for weeks** - the countdown table stated the live number and each
+  > packet body restated a dead one a few lines below it. **A stale number sitting next to a fresh
+  > one is worse than no number: it reads as corroboration.**
+  Days now live in exactly one place - the countdown table, recomputed every pass. **The packet
+  header states the close DATE, which does not decay, and never a duration, which does.**

@@ -20,7 +20,7 @@ crm_link: ""
 packet: none
 sourced: 2026-09-03
 applied: ""
-revisit: 2026-09-17
+revisit: 2026-10-17
 ---
 
 # Garda Capital Partners — Trading Analyst Intern, Mortgages (Summer 2027)
@@ -46,3 +46,30 @@ CRM grep 2026-09-03: none.
 - 2026-09-03 — Sourced from the Greenhouse board while verifying the alert's two Garda jobs.
   Held at watch, revisit 2026-09-17: if neither Rates nor Credit has moved by then, this is the
   next Garda application, not before.
+
+- 2026-09-17 - **REVISIT DUE TODAY. ACTIONED - THE ANSWER IS STILL NO, BUT THE TRIGGER WAS WRONG
+  AND HAS BEEN REPLACED.** Garda's own Greenhouse board API re-read first-party
+  (`boards-api.greenhouse.io/v1/boards/gardacp/jobs`, HTTP 200, 10,032 bytes): **all three New York
+  trading analyst intern seats are live** - Rates `4934006004`, Credit `6163540004`, Mortgages
+  `6179468004`, every one carrying `updated_at` 2026-09-14. Nothing closed, nothing moved.
+
+  The 09-03 condition read: *"if neither Rates nor Credit has moved by then, this is the next Garda
+  application, not before."* Read literally, neither has moved, so this would promote today.
+  **It does not promote, because the condition was measuring the wrong thing.**
+
+  > **"Rates and Credit have not moved" was standing in for "Rates and Credit were applied to and
+  > did not land." They were never applied to at all** - `applied:` is empty on both, and it is
+  > empty on all 110 files on this board. **A date-based trigger cannot distinguish "the first two
+  > applications failed" from "the first two applications were never sent", and those two states
+  > call for opposite moves.** Promoting a *third* application to one fund while the first two sit
+  > unsent would put three submissions from one candidate into one Greenhouse account inside a
+  > fortnight - the precise failure this file was created to avoid.
+
+  **Replaced with an outcome trigger:** this promotes when `applied:` is set on
+  `garda-rates-trading-analyst-intern-s2027.md` **or** `garda-credit-trading-analyst-intern-s2027.md`
+  and nothing has come back. `revisit: 2026-10-17` is now a rot-guard, not the condition.
+
+  > **Generalisable, and it is the same defect class as `packet: drafted` being hand-written instead
+  > of derived from the body:** a `revisit:` that encodes a *sequencing* decision must key off the
+  > predecessor's `applied:` field, not off a calendar date. A date is a proxy for the thing you
+  > actually care about, and on a board with zero submissions every such proxy reads green.

@@ -54,7 +54,7 @@ _(write here - this section is yours and survives every regeneration)_
 ## Packet
 
 **Employer:** Federal Reserve Bank of New York · **Role:** 2027 Summer Intern — Sophomore ·
-**Closes 2026-09-28, 11:59 PM EST — 22 DAYS** · **Time to submit: ~25 minutes for the first
+**Closes 2026-09-28, 11:59 PM EST** · **Time to submit: ~25 minutes for the first
 desk, ~8 for the second.**
 
 **Apply at (desk 1 — Executive Office, PSA):**
