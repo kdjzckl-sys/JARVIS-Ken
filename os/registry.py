@@ -54,6 +54,14 @@ def read_json(path, default=None):
         return default
 
 
+def _first_sentence(note):
+    """First sentence of a manifest note. Splits on '. ', not on '.', because
+    these notes cite file paths and a naive split cuts mid-filename."""
+    note = (note or "").strip()
+    head = note.split(". ")[0].rstrip(".")
+    return head + "." if head else ""
+
+
 def load_all():
     """The five manifests plus the kernel. A missing manifest is fatal -- the
     registry cannot report coverage over a set it cannot see."""
@@ -256,7 +264,12 @@ def report_all(manifests, real):
         m = manifests.get(oid)
         if not m:
             continue
+        # An ACTING chief of staff is cover, not a hire. Printing it the same
+        # way as rolls or maybach would quietly retire a finding that is still
+        # open -- the seat is covered by someone whose day job is elsewhere.
         cos = m.get("chief_of_staff") or "-- VACANT"
+        if m.get("chief_of_staff_acting"):
+            cos += " *"
         ns = (m.get("north_star") or {}).get("metric", "")
         print(f"  {oid:<10} {cos:<12} {len(agents_of(m)):>7} {len(loops_of(m)):>6} "
               f"{len(owned(m,'areas')):>6} {len(owned(m,'bins')):>5}  {ns[:34]}")
@@ -267,7 +280,20 @@ def report_all(manifests, real):
         for v in vacancies:
             note = manifests[v].get("chief_of_staff_note", "")
             if note:
-                print(f"    {v}: {note.split('.')[0]}.")
+                print(f"    {v}: {_first_sentence(note)}")
+
+    # Cover is not a hire, so it gets its own block rather than disappearing
+    # into the filled column. A finding that closes itself the moment someone
+    # puts a name in a field is not a finding.
+    acting = [o for o in OS_IDS if manifests.get(o, {}).get("chief_of_staff_acting")]
+    if acting:
+        print(f"\n  CoS ACTING (*) -- covered, not filled: {', '.join(acting)}")
+        for a in acting:
+            am = manifests[a]
+            print(f"    {a}: {am.get('chief_of_staff')} is acting. "
+                  f"{_first_sentence(am.get('chief_of_staff_note'))}")
+        print("    Cover is a daily read, not a chief of staff. This stays a")
+        print("    finding until the seat is filled or the metric is measured.")
 
     dead = [o for o in OS_IDS if not loops_of(manifests.get(o, {}))]
     if dead:
@@ -444,14 +470,4 @@ def main():
     if a.cmd == "check":
         problems = check(manifests, real, a.strict)
         if a.json:
-            print(json.dumps({k: (dict(v) if isinstance(v, dict) else v)
-                              for k, v in problems.items()}, indent=2, default=str))
-            return 0
-        return report_check(problems, a.strict)
-
-    report_all(manifests, real)
-    return 0
-
-
-if __name__ == "__main__":
-    raise SystemExit(main())
+            print(json.dumps({k: (dict

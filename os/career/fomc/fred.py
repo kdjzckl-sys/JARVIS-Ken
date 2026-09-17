@@ -24,6 +24,7 @@ import json
 import os
 import sys
 import time
+import bisect
 import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta
@@ -45,6 +46,35 @@ class Obs(NamedTuple):
     date: str          # observation date (the period the number describes)
     value: float
     pub: str           # publication date; == date for never-revised series
+
+
+class Panel(list):
+    """A series plus a sorted "known by" index, so as_of() is a binary search.
+
+    Building the design matrix asks ~60 point-in-time questions per meeting
+    across 360 meetings, and several series are 14k daily observations long.
+    Linear scanning that is ~200M string comparisons and takes minutes; the
+    index takes it to milliseconds.
+
+    The index key is max(pub, date): a number is known once it has been
+    published AND its reference period has arrived. The second half only binds
+    on projection series (CBO's NROU is published now with observations dated
+    2036), but it has to be in the key or the search would not be monotone.
+    """
+
+    __slots__ = ("keys",)
+
+    def __init__(self, obs):
+        super().__init__(obs)
+        keys, hi = [], ""
+        for o in self:
+            hi = max(hi, o.pub, o.date)   # force monotone; the data is near-sorted
+            keys.append(hi)
+        self.keys = keys
+
+    def upto(self, when: str) -> int:
+        """Count of observations known at `when`."""
+        return bisect.bisect_right(self.keys, when)
 
 
 # -- key resolution ---------------------------------------------------------
@@ -113,7 +143,7 @@ def series(series_id: str, *, vintage: bool = True, refresh: bool = False,
         age = time.time() - cache_path.stat().st_mtime
         if age < CACHE_TTL_S:
             raw = json.loads(cache_path.read_text(encoding="utf-8"))
-            return [Obs(*o) for o in raw]
+            return Panel(Obs(*o) for o in raw)
 
     params = {
         "series_id": series_id,
@@ -147,7 +177,7 @@ def series(series_id: str, *, vintage: bool = True, refresh: bool = False,
 
     CACHE.mkdir(parents=True, exist_ok=True)
     cache_path.write_text(json.dumps([list(o) for o in out]), encoding="utf-8")
-    return out
+    return Panel(out)
 
 
 def _assumed_pub(obs_date: str) -> str:
@@ -177,16 +207,24 @@ def as_of(obs: Iterable[Obs], when: str) -> list[Obs]:
     series -- CBO's NROU is published today with observations dated 2036, and
     without this guard a 1995 meeting would be handed a forecast of the 2030s.
     """
+    if isinstance(obs, Panel):
+        return obs[:obs.upto(when)]
     return [o for o in obs if o.pub <= when and o.date <= when]
 
 
 def latest_as_of(obs: Iterable[Obs], when: str) -> Obs | None:
+    if isinstance(obs, Panel):
+        n = obs.upto(when)
+        return obs[n - 1] if n else None
     vis = as_of(obs, when)
     return vis[-1] if vis else None
 
 
 def value_n_back(obs: Iterable[Obs], when: str, n: int) -> float | None:
     """Value n observations before the latest one visible at `when`."""
+    if isinstance(obs, Panel):
+        k = obs.upto(when)
+        return obs[k - 1 - n].value if k > n else None
     vis = as_of(obs, when)
     if len(vis) <= n:
         return None
@@ -195,10 +233,10 @@ def value_n_back(obs: Iterable[Obs], when: str, n: int) -> float | None:
 
 def yoy(obs: Iterable[Obs], when: str, periods: int = 12) -> float | None:
     """Percent change over `periods` observations, as of `when`."""
-    vis = as_of(obs, when)
-    if len(vis) <= periods:
+    k = obs.upto(when) if isinstance(obs, Panel) else len(as_of(obs, when))
+    if k <= periods:
         return None
-    now, then = vis[-1].value, vis[-1 - periods].value
+    now, then = obs[k - 1].value, obs[k - 1 - periods].value
     if then == 0:
         return None
     return (now / then - 1.0) * 100.0
@@ -206,10 +244,10 @@ def yoy(obs: Iterable[Obs], when: str, periods: int = 12) -> float | None:
 
 def annualized(obs: Iterable[Obs], when: str, periods: int) -> float | None:
     """Annualized percent change over `periods` monthly observations."""
-    vis = as_of(obs, when)
-    if len(vis) <= periods:
+    k = obs.upto(when) if isinstance(obs, Panel) else len(as_of(obs, when))
+    if k <= periods:
         return None
-    now, then = vis[-1].value, vis[-1 - periods].value
+    now, then = obs[k - 1].value, obs[k - 1 - periods].value
     if then <= 0 or now <= 0:
         return None
     return ((now / then) ** (12.0 / periods) - 1.0) * 100.0
@@ -218,7 +256,16 @@ def annualized(obs: Iterable[Obs], when: str, periods: int) -> float | None:
 def avg_window(obs: Iterable[Obs], when: str, days: int) -> float | None:
     """Mean of observations in the `days` before `when` (daily market series)."""
     cut = shift_days(when, -days)
-    vals = [o.value for o in obs if cut <= o.date <= when]
+    if isinstance(obs, Panel):
+        hi = obs.upto(when)
+        vals = []
+        for i in range(hi - 1, -1, -1):
+            if obs[i].date < cut:
+                break
+            if obs[i].date <= when:
+                vals.append(obs[i].value)
+    else:
+        vals = [o.value for o in obs if cut <= o.date <= when]
     return sum(vals) / len(vals) if vals else None
 
 

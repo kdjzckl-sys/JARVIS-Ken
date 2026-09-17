@@ -39,6 +39,27 @@ An overdue kill condition is the loudest signal in the whole review: it means a 
 
 Do not run the retros here. Print the `/decision-retro <slug>` lines and let Kenneth choose. A weekly review that silently absorbs three retros stops being a weekly review.
 
+## OS layer check
+
+Run both. Deterministic, Class C — no model, no key, no cost.
+
+```bash
+python os/registry.py check --strict
+python os/health.py --days 30
+```
+
+`registry.py check --strict` answers *who is supposed to be doing what*. A non-zero exit means an orphan, a conflict, a manifest pointing at a path that no longer exists, or drift against the ratified routing table. **Report the findings verbatim and do not fix drift by editing `routing/policy.json`** — routing is the ratified side and it wins; the manifest is what moves. An orphan is not automatically a bug, but it has to be *said*, not left blank.
+
+`health.py --days 30` answers *who actually did it*. Three things to pull out, in this order:
+
+1. **LIVE errors** from the `ERRORS — live vs resolved` block. `RESOLVED` lines are history — name them only if one is still open as a known issue. The split exists because a fixed outage inside a 30-day window reads as a broken lane forever otherwise.
+2. **NEVER RUN** — declared, wired, dispatched zero times. Different finding from silent, different fix: silent means something broke, never-run means it was never turned on.
+3. **UNMAPPED** — a name that spent budget and no manifest declares. This is how `wow` was found at ~41 dispatches/week owned by nobody.
+
+Report the spend **share** by OS, never the dollars — `cost_usd` is imputed API list price, not a bill.
+
+The 30-day window is deliberate: the 7-day view missed six real lanes. Run it at 30 here even though the review is weekly.
+
 ## Hosted-MCP surface check
 
 Run `powershell -NoProfile -ExecutionPolicy Bypass -File bin/enrich/exa-probe.ps1`. Deterministic, no key, no cost.

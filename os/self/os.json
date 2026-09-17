@@ -11,8 +11,9 @@
     ],
     "source": "compass.md non-negotiables, journal/daily/*.md"
   },
-  "chief_of_staff": null,
-  "chief_of_staff_note": "VACANT, and the most consequential vacancy of the two. This OS has no loops and no scheduled work, which means it is the only OS that runs entirely on Kenneth remembering. The compass calls burnout the failure mode by name -- the seductive-but-wrong path where two companies stall, the GPA slips and he is fried by October.",
+  "chief_of_staff": "chairman",
+  "chief_of_staff_acting": true,
+  "chief_of_staff_note": "ACTING -- chairman, ratified 2026-09-17 (decisions/2026-09-17-chairman-acting-cos-career-self.md). Acting is NOT filled, and this remains the most consequential of the two seats: the OS still has ZERO loops, so cover is a daily read of the non-negotiables out of the last 7 daily notes, not automation. A non-negotiable missed 3+ days running is a P1 that outranks every business gap in the brief. Kill check 2026-11-17: if non-negotiables held per week is still not a number anyone can read, this OS needs a loop, not a reader.",
   "class": "A",
   "class_reason": "Health, financial and family data. Never leaves Anthropic.",
   "new_work_lands_in": "os/self/",

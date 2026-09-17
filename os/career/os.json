@@ -8,8 +8,9 @@
     "why": "Applications are not the constraint and neither is GPA. The constraint is conversations with people inside the seat -- and the channel is the SCHOOL, not cold MDs, because SHU is on no target list.",
     "source": "areas/network/, areas/career/"
   },
-  "chief_of_staff": null,
-  "chief_of_staff_note": "VACANT. This OS has five agents, two loops and no synthesizing layer -- nobody reads hunter, extro and pirate together and steers them. Auctus has rolls and Alt. Ego has maybach; this is the gap. Reported, not hidden.",
+  "chief_of_staff": "chairman",
+  "chief_of_staff_acting": true,
+  "chief_of_staff_note": "ACTING -- chairman, ratified 2026-09-17 (decisions/2026-09-17-chairman-acting-cos-career-self.md). Acting is NOT filled: chairman reads hunter, extro and pirate together once a day and surfaces the gap in the daily executive brief. He does not write a rolls-grade weekly rollup and does not steer their queues. The seat was covered because this OS was the largest consumer in the fleet -- 59% of imputed 30d spend -- with no synthesizing layer at all. Kill check 2026-11-17: if live recruiting conversations per week is still unmeasured, acting cover was the wrong fix and this needs a real CoS.",
   "class": "A",
   "class_reason": "Kenneth-identifying personal data, the full contact CRM, and named alumni/recruiter contacts.",
   "new_work_lands_in": "os/career/",
