@@ -133,11 +133,12 @@
       "class_reason": "clients/<id>/book.json holds a third party's balances, lenders and covenants. Same category as Tempo's CRM export; Ultron audits before a real book lands.",
       "engine_class": "C",
       "engine_class_reason": "Arithmetic over a debt schedule plus a read of os/career/fomc's backtest artifact. No model, no key, no network.",
-      "status": "built, synthetic rehearsal only, zero clients, no scheduled task. DIFFERENTIAL GATE CLOSED.",
+      "status": "built end to end (intake -> book -> diagnostic -> report -> seam check), synthetic rehearsal only, zero clients, no scheduled task. DIFFERENTIAL GATE CLOSED.",
       "front_door": "/rates",
       "constitution": "os/auctus/rates/README.md",
       "reads": "os/career/fomc (owned by career -- this product never writes to it)",
-      "note": "The headline finding is negative and the product is built around it: on the 2026-09-17 walk-forward record the engine calls MOVE direction 65.3% while the free 1y-minus-fed-funds spread calls it 91.7% and momentum calls it 66.7%. There is no Fed call to sell, so differential.py fails closed and every deliverable ships exposure plus calibrated scenarios only. The engine's 83.3% headline is ~69% holds. Do NOT reopen this gate on the headline, on always-hold, or on baseline_market_direction -- only a real fed-funds-futures baseline counts."
+      "note": "The headline finding is negative and the product is built around it: on the 2026-09-17 walk-forward record the engine calls MOVE direction 65.3% while the free 1y-minus-fed-funds spread calls it 91.7% and momentum calls it 66.7%. There is no Fed call to sell, so differential.py fails closed and every deliverable ships exposure plus calibrated scenarios only. The engine's 83.3% headline is ~69% holds. Do NOT reopen this gate on the headline, on always-hold, or on baseline_market_direction -- only a real fed-funds-futures baseline counts.",
+      "chain": "intake.py -> diagnostic.py -> report.py -> seam_check.py (raises). 31 tests."
     }
   ],
   "loops": [

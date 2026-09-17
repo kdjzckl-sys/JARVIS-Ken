@@ -279,5 +279,91 @@ class TestBannerTravelsWithTheBook(unittest.TestCase):
         self.assertFalse(syn)
 
 
+
+class TestReportRefuses(unittest.TestCase):
+    """The report is the last thing between a wrong number and a client.
+
+    Each of these is enforced in report._enforce rather than in the README,
+    because a README is what fails on the call where the prospect is nodding.
+    """
+
+    def _d(self, **over):
+        base = {
+            "banner": None, "synthetic": False,
+            "exposure": {"as_of": "2026-09-17", "total_debt": 1_000_000.0,
+                         "floating_debt": 1_000_000.0, "exposed_12m": 1_000_000.0,
+                         "floating_share": 1.0, "rows": [], "unparsed_count": 0,
+                         "expected_annual_cost": None, "worst_case": 0.0,
+                         "best_case": 0.0, "spread": 0.0,
+                         "capped_facilities": 0, "uncapped_floating": 0},
+            "gate": {"open": False, "reason": "closed", "caveats": []},
+            "scope_note": "n/a",
+        }
+        base.update(over)
+        return base
+
+    def _book(self, facilities=()):
+        import exposure as X
+        return X.Book(as_of="2026-09-17", facilities=list(facilities), unparsed=[])
+
+    def test_a_null_as_of_refuses(self):
+        import report as R
+        d = self._d()
+        d["exposure"]["as_of"] = None
+        with self.assertRaises(R.ReportRefused):
+            R._enforce(d, "$1,000,000", self._book())
+
+    def test_a_closed_gate_cannot_leak_a_differential(self):
+        # The commercially important one: the gate says we have not beaten the
+        # curve, so the client document may not quote, imply or narrate an edge.
+        import report as R
+        md = "$1,000,000 and our differential is +4bp"
+        with self.assertRaises(R.ReportRefused):
+            R._enforce(self._d(), md, self._book())
+
+    def test_an_open_gate_may_quote_one(self):
+        import report as R
+        d = self._d(gate={"open": True, "reason": "open", "caveats": []})
+        R._enforce(d, "$1,000,000 differential +4bp", self._book())  # no raise
+
+    def test_a_synthetic_book_without_its_banner_refuses(self):
+        import report as R
+        d = self._d(synthetic=True, banner="SYNTHETIC -- nobody")
+        with self.assertRaises(R.ReportRefused):
+            R._enforce(d, "$1,000,000", self._book())  # banner absent from md
+
+    def test_an_undisclosed_assumption_refuses(self):
+        import report as R, exposure as X
+        f = X.Facility("A", 1_000_000.0, "SOFR")  # share 1.0, no cap
+        with self.assertRaises(R.ReportRefused):
+            R._enforce(self._d(), "$1,000,000", self._book([f]))
+
+    def test_display_must_match_compute(self):
+        import report as R
+        with self.assertRaises(R.ReportRefused):
+            R._enforce(self._d(), "total debt $999", self._book())
+
+
+class TestSeamCheckCanFail(unittest.TestCase):
+    """A check that cannot fail is theater."""
+
+    def test_it_catches_the_duplicated_floating_definition(self):
+        import exposure as X, seam_check as S
+        real = X.is_floating
+        try:
+            X.is_floating = lambda idx: (idx or "").upper() in ("SOFR", "PRIME")
+            s = S.run("rehearsal", quiet=True)
+        finally:
+            X.is_floating = real
+        self.assertTrue(s.failures)
+        self.assertTrue(any("floating" in f or "index" in f for f in s.failures))
+
+    def test_it_passes_on_the_real_rehearsal_chain(self):
+        import seam_check as S
+        s = S.run("rehearsal", quiet=True)
+        self.assertEqual(s.failures, [], "seam check failed on the rehearsal chain")
+        self.assertGreaterEqual(s.checks, 15)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

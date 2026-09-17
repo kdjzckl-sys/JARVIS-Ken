@@ -90,6 +90,10 @@ class Gate:
     headline_direction: float | None = None
     move_direction: float | None = None
     momentum_baseline: float | None = None
+    # The free signal, measured on the same move rows. Carried on the Gate so a
+    # report never hardcodes it -- a literal in a client document is a number
+    # that keeps being quoted after it stops being true.
+    curve_on_moves: float | None = None
     always_hold: float | None = None
     edge_vs_momentum: float | None = None
     n_meetings: int | None = None
@@ -231,6 +235,7 @@ def evaluate(record: dict | None = None) -> Gate:
     common = dict(
         headline_direction=headline, move_direction=move,
         momentum_baseline=momentum, always_hold=hold, edge_vs_momentum=edge,
+        curve_on_moves=(sub["curve_proxy_on_moves"] if sub else None),
         n_meetings=r.get("n"), n_moves=r.get("n_moves"),
         scored_from=r.get("from"), scored_to=r.get("to"),
         has_real_market_baseline=real_market, caveats=caveats,

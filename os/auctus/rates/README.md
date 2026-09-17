@@ -150,8 +150,12 @@ has no probabilities to give.
 3. Confirm the three things intake will not infer -- the `as_of` date, the
    repricing frequency per facility (`exposure_share` defaults to 1.0), and caps
    and floors, which a schedule almost never carries. Add `--write` to persist.
-4. `python diagnostic.py --client <id>` -- the priced ladder.
-5. Read the gate section before the numbers. Always.
+4. `python diagnostic.py --client <id>` -- the priced ladder, on screen.
+5. `python report.py --client <id>` -- writes `report-internal.md` and
+   `report-client.md`. It REFUSES rather than writing a document it cannot
+   defend (see section 5).
+6. `python seam_check.py --client <id>` -- runs last, and it raises.
+7. Read `report-internal.md` before `report-client.md`. Always.
 
 Rehearse the whole handoff on data that describes nobody:
 
@@ -183,3 +187,41 @@ day one is worth more than a $2,500 report concluding it.
   clean, unbannered report indistinguishable from a real deliverable. The banner
   now travels with the book, and a rehearsal id banners itself whatever the file
   says -- deleting a JSON key cannot promote a rehearsal to a deliverable.
+
+---
+
+## 5. The two documents, and what the code refuses
+
+`report.py` writes both from the same book, and the difference between them is
+the product's integrity.
+
+| | |
+|---|---|
+| `report-internal.md` | everything. The gate's full arithmetic, every assumption we made on the client's behalf, the losing comparison against the free curve, and a pre-send checklist. |
+| `report-client.md` | the deliverable. A figure appears as a FACT only if it came off their own schedule. Anything we supplied is labelled ASSUMED, in the same table as the number it moves. |
+
+**The rules are assertions in `report._enforce`, not instructions in this file**,
+because a README is what fails on the call where the prospect is nodding. The
+report refuses to write when:
+
+- `as_of` is null -- a report with no as-of date cannot be defended in three months
+- a synthetic book's banner did not reach the client document
+- **the gate is closed and the client document quotes, implies or narrates a
+  differential** -- the commercially important one
+- an assumption that moves the client's numbers is not named in their document
+- the total in the document does not match the total in the book
+
+### The seam check runs last, and it raises
+
+20 assertions, every one on a JOINT between two stores that are supposed to
+agree. It exists because this lane produced two silent joint failures within an
+hour of being written, both understating client risk, and neither raised
+anything -- they were found by reading output, which does not scale.
+
+It is mutation-tested: reverting `is_floating` to the buggy version makes it fail
+with `intake 3, exposure 1`, and replacing the banner makes it fail on the
+deliverable. A check that cannot fail is theater.
+
+```
+python seam_check.py --client rehearsal      # 20 checks, exit 0
+```
