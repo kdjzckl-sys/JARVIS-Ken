@@ -170,8 +170,14 @@ def _assumed_pub(obs_date: str) -> str:
 
 
 def as_of(obs: Iterable[Obs], when: str) -> list[Obs]:
-    """Everything published on or before `when`, oldest first. The PIT gate."""
-    return [o for o in obs if o.pub <= when]
+    """Everything known at `when`, oldest first. The point-in-time gate.
+
+    Two conditions, and both matter. `pub <= when` is the obvious one: the number
+    had to have printed. `date <= when` is the one that bites on projection
+    series -- CBO's NROU is published today with observations dated 2036, and
+    without this guard a 1995 meeting would be handed a forecast of the 2030s.
+    """
+    return [o for o in obs if o.pub <= when and o.date <= when]
 
 
 def latest_as_of(obs: Iterable[Obs], when: str) -> Obs | None:

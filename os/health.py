@@ -335,21 +335,36 @@ def report(s, one=None):
 
     if not one:
         total = sum(o["spend"] for o in s["os"].values())
-        print(f"  {'OS':<10} {'runs':>5} {'err':>5} {'rate':>6} {'spend':>9} "
+        split = s["recent"] < s["days"]
+        rhdr = f"{'live' + str(s['recent']) + 'd':>7}" if split else ""
+        print(f"  {'OS':<10} {'runs':>5} {'err':>5} {'rate':>6}{rhdr} {'spend':>9} "
               f"{'share':>6}  silent / never-run")
-        print("  " + "-" * 84)
+        print("  " + "-" * (84 + (7 if split else 0)))
         for oid, o in s["os"].items():
             rate = f"{o['error_rate']:.0%}" if o["error_rate"] is not None else "   --"
             share = f"{o['spend']/total:.0%}" if total else "  --"
+            rcol = ""
+            if split:
+                # A star means: this OS logged errors in the window and NONE of
+                # them are recent. The rate column beside it is history, not a
+                # live fault -- read the star before reacting to the number.
+                stale = o["error"] > 0 and o["error_recent"] == 0
+                rr = (f"{o['error_rate_recent']:.0%}"
+                      if o["error_rate_recent"] is not None else "--")
+                rcol = f"{(rr + ' *') if stale else rr:>7}"
             flags = []
             if o["silent"]:
                 flags.append(f"{len(o['silent'])} silent")
             if o["never_run"]:
                 flags.append(f"{len(o['never_run'])} never run")
-            print(f"  {oid:<10} {o['runs']:>5} {o['error']:>5} {rate:>6} "
+            print(f"  {oid:<10} {o['runs']:>5} {o['error']:>5} {rate:>6}{rcol} "
                   f"${o['spend']:>8.2f} {share:>6}  {', '.join(flags)}")
-        print("  " + "-" * 84)
+        print("  " + "-" * (84 + (7 if split else 0)))
         print(f"  {'total':<10} {sum(o['runs'] for o in s['os'].values()):>5} "
+              f"{sum(o['error'] for o in s['os'].values()):>5} "
+              f"{'':>6}{'':>7 if split else 0} ${total:>8.2f}"
+              if split else
+              f"  {'total':<10} {sum(o['runs'] for o in s['os'].values()):>5} "
               f"{sum(o['error'] for o in s['os'].values()):>5} "
               f"{'':>6} ${total:>8.2f}")
         print("\n  'spend' is IMPUTED API LIST PRICE, not a bill -- autonomous work runs")
@@ -364,6 +379,30 @@ def report(s, one=None):
                 print(f"    {a:<28} {n} run(s)")
             print("    These are dispatch lanes or agents nobody owns. Either")
             print("    declare them in a manifest or find out what is firing them.")
+
+        # The finding this section exists for: an error pile that is over.
+        # Without it a fixed outage inside a long window reads as a broken lane
+        # every time the report is run, and the reader learns to discount the
+        # error column entirely -- which is how a real failure gets missed.
+        erring = [(oid, r) for oid, o in s["os"].items() for r in o["roster"]
+                  if r["error"] > 0]
+        if erring and s["recent"] < s["days"]:
+            live = [t for t in erring if t[1]["error_recent"] > 0]
+            done = [t for t in erring if t[1]["error_recent"] == 0]
+            print(f"
+  ERRORS -- live vs resolved  (live = inside {s['recent']}d)")
+            for oid, r in sorted(live, key=lambda t: -t[1]["error_recent"]):
+                print(f"    LIVE      {r['agent']:<18} {oid:<9} "
+                      f"{r['error_recent']} of {r['error']} err in last "
+                      f"{s['recent']}d   last {r['last_error']}")
+            for oid, r in sorted(done, key=lambda t: t[1]["last_error"] or ""):
+                d = days_ago(r["last_error"]) if r["last_error"] else "?"
+                print(f"    RESOLVED  {r['agent']:<18} {oid:<9} "
+                      f"{r['error']} err in window, none since {r['last_error']} "
+                      f"({d}d ago)")
+            if done and not live:
+                print("    Every error in this window is stale. The rate column")
+                print("    above is history; nothing is failing right now.")
 
         allsilent = [(oid, x) for oid, o in s["os"].items() for x in o["silent"]]
         if allsilent:
@@ -390,13 +429,16 @@ def report(s, one=None):
           f"{o['loops']} loop(s)")
     print(f"  {o['runs']} runs, {o['error']} errors, ${o['spend']:.2f} "
           f"in {s['days']}d\n")
-    print(f"  {'agent':<18} {'runs':>5} {'err':>4} {'spend':>9}  {'last run':<12} "
-          f"{'last brief':<12} total")
-    print("  " + "-" * 78)
+    print(f"  {'agent':<18} {'runs':>5} {'err':>4} {'last err':<12} {'spend':>9}  "
+          f"{'last run':<12} {'last brief':<12} total")
+    print("  " + "-" * 92)
     for r in o["roster"]:
         lr = r["last_run"] or "NEVER"
         lb = r["last_brief"] or "--"
-        print(f"  {r['agent']:<18} {r['runs']:>5} {r['error']:>4} "
+        # An error count with no date is unactionable -- it cannot say whether
+        # the fix is "go look now" or "already handled".
+        le = r["last_error"] or ("--" if not r["error"] else "?")
+        print(f"  {r['agent']:<18} {r['runs']:>5} {r['error']:>4} {le:<12} "
               f"${r['spend']:>8.2f}  {lr:<12} {lb:<12} {r['total_runs']}")
     print()
 
