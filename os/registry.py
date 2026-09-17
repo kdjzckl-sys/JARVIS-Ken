@@ -470,4 +470,14 @@ def main():
     if a.cmd == "check":
         problems = check(manifests, real, a.strict)
         if a.json:
-            print(json.dumps({k: (dict
+            print(json.dumps({k: (dict(v) if isinstance(v, dict) else v)
+                              for k, v in problems.items()}, indent=2, default=str))
+            return 0
+        return report_check(problems, a.strict)
+
+    report_all(manifests, real)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
