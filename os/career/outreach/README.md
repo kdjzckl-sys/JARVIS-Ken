@@ -15,8 +15,9 @@ py -3 cli.py templates    # every level template, scored against its own gate
 py -3 cli.py levels       # what each seat can actually do, in work order
 py -3 cli.py freeze       # snapshot scores before sending (join key for learning)
 py -3 cli.py learn        # what the outcome ledger knows. Honest about zero.
+py -3 cli.py followups    # due at +5 / +10 business days, and what must stop
 py -3 cli.py check        # lexicon citations + template gate
-py -3 test_outreach.py    # 20 tests, no network
+py -3 test_outreach.py    # 25 tests, no network
 ```
 
 ---
