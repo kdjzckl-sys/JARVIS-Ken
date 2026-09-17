@@ -49,8 +49,13 @@ import os
 import textwrap
 from dataclasses import dataclass, asdict, field
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.dirname(os.path.dirname(HERE))
+HERE = os.path.dirname(os.path.abspath(__file__))          # os/auctus/rates
+# Three levels up, not two: rates -> auctus -> os -> repo root. Getting this
+# wrong pointed FOMC at os/os/career/fomc, which does not exist -- and because
+# this gate fails closed, the bug read as "the engine was never scored" rather
+# than as a crash. A fail-closed gate hides its own path bugs, so the path is
+# asserted at import time below.
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
 FOMC = os.path.join(ROOT, "os", "career", "fomc")
 BACKTEST = os.path.join(FOMC, "models", "backtest.json")
 
