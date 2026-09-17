@@ -251,3 +251,5 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-09-17T12:11:44] [P1] chairman escalation — jarvis: Santander CIB Sophomore window Sep-Oct 2026 live now — req expected ~Sep 21-28, daily check begins 09-21  Brief: JARVIS/wiki/raw/agents/chairman/2026-09-17-executive-brief.md
 [2026-09-17T12:11:44] [P1] chairman escalation — auctus: Aston 09-15 pricing copy landed: free 20-min qualifying call site copy + MIT 2x stat post + disqualifier block — post LinkedIn Angle 1 today  Brief: JARVIS/wiki/raw/agents/chairman/2026-09-17-executive-brief.md
 [2026-09-17 12:16] chairman ran — JARVIS/wiki/raw/agents/chairman/2026-09-17-executive-brief.md (turns=34, cost=$2.227)
+
+- [2026-09-17] RECRUITER SEAT IS UNSOURCED. The outreach lab ranks campus recruiters #1 (only seat that owns an application-gated program) and the CRM has ZERO of them — the one file tiered `recruiter` was a buy-side Portfolio Specialist, now corrected to blank. Route to extro/hunter: source named campus + diversity recruiters for JPM, GS, MS, Citi, BofA, and pair each with a named sophomore program + deadline, which is what `recruiter-t1` hard-requires.

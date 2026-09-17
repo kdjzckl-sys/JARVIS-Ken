@@ -116,27 +116,47 @@ one who changed them.**
 **Channel: LinkedIn.** Existing thread — **reply in it, do not start a new one.** No connection
 request (already 1st-degree). Do not attach a résumé.
 
-> Chris — Kenneth Lionel. I said I'd circle back in January and I'm writing four months early, so
-> I'll say why up front.
+> Chris — Kenneth Lionel. I said I'd circle back in January. I'm early, so I'll say why.
 >
-> I saw you're at Santander now. Congratulations — that's a move I didn't know about when we spoke.
+> You've moved to Santander since we spoke — Wells Fargo when we talked in January, institutional
+> FX sales at Santander now. Congratulations.
 >
-> The reason I'm not waiting: Santander's US CIB sophomore summer analyst program opens its
-> application window this month, and I'm class of 2029, which is the cohort it's aimed at. I'm
-> applying through the portal the day the requisition posts regardless of what you say back.
+> Santander's CIB sophomore summer analyst program opens its window this month and I'm the class it
+> targets, so I'm applying through the portal regardless.
 >
-> What I'd actually value is fifteen minutes on how the sophomore class gets staffed — whether it's
-> IB coverage only or whether Markets ever takes one. You'd know and I'd be guessing.
->
-> Either way, good to see the move.
+> One question you can answer in a line: is that sophomore class IB-coverage only, or does Markets
+> ever take one?
 >
 > Kenneth
 
-- **148 words.** Three facts, one ask, one bounded time box.
-- **The ask is deliberately NOT "refer me."** He is an MD in FX Sales; the sophomore program sits in
-  IB coverage. Asking him to push a résumé into a division he doesn't run is a bad ask and he'd
-  have to say no. **Asking him what he knows is a good ask and he can answer it in two sentences.**
-  If he volunteers more, that is his to volunteer.
+### ✅ Gate-cleared — `/pitch` score, 2026-09-17
+
+| | MASS | boilerplate | SIGNAL | ask cost | verdict |
+|---|---|---|---|---|---|
+| **This draft** | **10** | 0% | **74** | **1 min** | **SEND** |
+| *First draft (rejected)* | *33* | *0%* | *16* | *15 min* | *REWRITE* |
+
+*(gate: MASS ≤ 40, SIGNAL ≥ 60 — `py -3 os/career/outreach/score.py <file> --level md`)*
+
+**The first draft failed on five counts and the rewrite is what the fix list produced, not taste:**
+
+1. **ASK (hard fail).** *"asks call of a md: a personal time request to an MD is the wrong channel
+   for a sophomore — campus recruiting owns the process, and the ask teaches them only that you did
+   not know that."* **`levels.json` forbids `call` at the `md` seat outright.** The fifteen-minute
+   request is gone and is not coming back.
+2. **CLICHÉ, 7 publishers.** *"fifteen min" — THE most standardized sentence in the entire corpus.*
+   **Every source in the lexicon teaches that exact ask.** It is the single most replaceable thing a
+   student can write.
+3. **ANCHOR.** Nothing in the first draft was true only of Bracco. The Wells Fargo → Santander move
+   is now the anchor, and it is FINRA-published and checkable.
+4. **COST.** 15 minutes of an MD's time versus a question answerable in one reply. **Different
+   transaction, and only one of them is a small favour.**
+5. **LENGTH.** 127 words against a 100-word cap at this seat.
+
+- **The ask is NOT "refer me" and is no longer "meet me" either.** He is an MD in FX Sales; the
+  sophomore programme sits in IB coverage. **One question, one line back, near-zero cost.** If he
+  offers a call, that is his to offer — the level model's own words: *the call is what they offer
+  you, not what you request.*
 - **The "I'm applying regardless" line is load-bearing.** It removes the transaction. Keep it.
 - ⚠ **"Opens its application window this month" is TRUE at month granularity and must not be
   sharpened.** Santander publishes *"Application date: September 2026 - October 2026."* No day-level
@@ -151,6 +171,35 @@ request (already 1st-degree). Do not attach a résumé.
 
 **Cadence ceiling: two touches this fall, then honour the original January note.** He is an MD who
 already gave Kenneth his time. **Do not become the student who writes every three weeks.**
+
+## 🚩 The route warning the level model attaches to every MD — and it applies here
+
+`os/career/outreach/levels.json`, level 8, verbatim:
+
+> **ROUTE: INSTITUTIONAL ONLY.** *Reach this seat as the Hall Street Fund inviting a speaker, never
+> as a student asking for time. An invitation is a gift; a time request is a cost. That lane is
+> pirate's, not extro's.*
+
+**The draft above clears the gate because it asks for a reply, not for time.** That is the narrow
+path through the rule, and it is legitimate — but it is not the best use of this contact and that
+should be said plainly.
+
+**The highest-value thing Kenneth can do with a Santander MD who took his call is INVITE HIM, not
+ask him anything.** A Hall Street Fund speaker slot, a stock-pitch judging seat, an alumni panel —
+those cost Bracco an evening and cost Kenneth nothing, they arrive as a compliment rather than a
+request, and they put him in a room with the fund instead of in a DM with a sophomore.
+
+**Sequence, and the order is the point:**
+
+1. **2026-09-18 — the one-line question above.** Cheap, dated, tied to a window that is actually
+   open. It reopens the thread.
+2. **After he replies — hand to `pirate` for the institutional ask.** Not before. An invitation
+   landing cold on a dormant thread is a worse gift than one landing on a live one.
+
+⚠ **`pirate` cannot lead that ask with the Seton Hall tie until it has a source.** Kenneth asserted
+it; Bracco never confirmed it. **The fund can invite a Santander MD on the strength of the seat
+alone** — it does not need him to be an alum, and claiming he is one to his face on the strength of
+Kenneth's own guess is how the ask dies.
 
 ## Touchpoints
 

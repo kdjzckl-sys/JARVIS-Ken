@@ -1,7 +1,7 @@
 ---
 name: Pavel Vaynshtok
 network: s-and-t
-tier: recruiter
+tier: ""
 entry: sourced
 role: "Portfolio Specialist, Jacobs Levy Equity Management" (SQA board roster — SOCIETY-published, NOT employer-published)
 firm: Jacobs Levy Equity Management (100 Campus Drive, Florham Park, NJ 07932)
@@ -124,3 +124,25 @@ Not applicable — nothing is scheduled to send.
 - **Do not construct a `@jlem.com` address for him.** No sample address was observed, so there is not even a pattern to record in `email_pattern:`.
 - **Do not reference Bruce Jacobs or Ken Levy's research in a first touch unless a specific paper is retrieved first.** The firm's site names them as the co-pioneers of "disentangling," which is retrieved and true — but naming a paper that was not retrieved is fabrication.
 - If a later pass ever has to drop an SQA-roster entry for lane hygiene, the documented drop order is `ben-steiner` first (per his own file), then this one.
+
+
+## 2026-09-17 — TIER CORRECTED: `recruiter` -> blank
+
+His published seat is **"Portfolio Specialist, Jacobs Levy Equity Management"** —
+a buy-side client-facing role. He is **not** a campus recruiter, and he was the
+only file in the CRM carrying `tier: recruiter`.
+
+Left **blank**, not reassigned. The lane rule is that a title which does not map
+cleanly to a rank gets no rank guessed for it, and six files have already carried
+stale seats in this CRM that would have embarrassed a send.
+
+**Why this mattered beyond one field.** `recruiter` is the #1 seat in the
+outreach lab's work order (`os/career/outreach/levels.json`) because campus
+recruiting is the only seat that owns an application-gated program. This file
+made the lane look like it had that seat covered. It did not: **the CRM contains
+zero campus recruiters**, which is the same hole the published template corpus
+has — across 22 sources, not one template is addressed to that seat.
+
+A mis-tier is also a learning-layer defect: `learn.py` reports reply rate BY
+LEVEL, and one wrong label silently moves an outcome into a cohort it does not
+belong to.
