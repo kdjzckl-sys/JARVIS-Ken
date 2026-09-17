@@ -236,6 +236,19 @@
       "verdict": "named"
     },
     {
+      "id": "melissa-rosario",
+      "name": "Melissa Rosario",
+      "to": "sbdc@wpunj.edu",
+      "cc": "",
+      "subject": "AI Business Academy — one question about what happens after week six",
+      "body": "Melissa —\n\nCold email, no mutual. Kenneth Lionel — I run Auctus Systems & Ops, an AI\nimplementation shop working with small and mid-market operators in New Jersey.\nI'm also a Seton Hall student, so weight that however you like.\n\nYour center ran the AI Business Academy this summer — six weeks, custom\nassistants, marketing and CRM automation, for owners who signed up because they\nwanted exactly this.\n\nOne question: of the owners who finished, how many are still using what they built?\n\nI ask because it's the failure I keep walking into. Owners don't fail to adopt\nAI. They fail to keep it running once the person who set it up stops paying\nattention. If you have a read on which cohort members stuck and which didn't,\nthat's worth more to me than any client conversation I'll have this quarter —\nand I'll send you back what I see on the same question across the businesses I\nwork with.\n\nNo pitch attached, and I'm not asking to be put in front of your cohort.\n\nKenneth Lionel\nFounder, Auctus Systems & Ops\nSeton Hall University '29",
+      "sender": "kenneth.lionel73@gmail.com",
+      "lane": "auctus",
+      "planned": "2026-09-22",
+      "source": "areas/network/contacts/melissa-rosario.md",
+      "verdict": "generic"
+    },
+    {
       "id": "michele-siekerka",
       "name": "Michele Siekerka",
       "to": "msiekerka@njbia.org",
@@ -270,7 +283,7 @@
       "body": "Peter — cold email, no mutual. I'm Kenneth Lionel, founder of Auctus Systems & Ops, an AI consultancy that implements AI workflow and operations systems for NJ and NY businesses.\n\nOn the NJBIZ panel July 29 you put adoption pace down to risk tolerance, and named legal, finance and banking as the deliberate ones. The gap I keep seeing sits just after that: a client gets comfortable on risk, decides to build, and has no path to a technical partner.\n\nOne question: when a client of yours is past the governance stage and ready to implement, how does that referral typically work — do they come with a partner already in mind, or do they usually need a recommendation?\n\nKenneth Lionel | Auctus Systems & Ops",
       "sender": "kenneth.lionel73@gmail.com",
       "lane": "auctus",
-      "planned": "2026-08-18",
+      "planned": "2026-09-24  # was 2026-08-18, 37 days overdue. Re-dated 2026-09-14. The LIVE draft is the bottom REWRITE section (2026-08-26, repaired 08-27/08-28) — NOT Draft 1 / Variant A, whose NJBIZ-panel hook died 2026-08-19, and NOT the mid-file \"Variant B\", struck 2026-09-01.",
       "source": "areas/network/contacts/peter-wakiyama.md",
       "verdict": "named"
     },

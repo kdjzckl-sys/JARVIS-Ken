@@ -1,0 +1,70 @@
+{
+  "_what": "Column-name evidence for intake.py. Maps a field the diagnostic needs to the header text a bank portal, a CFO's spreadsheet or a loan-servicing export might use for it.",
+  "_why": "Every lender exports a debt schedule differently and none of them agree on names. This file is a translation table and it is EVIDENCE, not a schema: an entry here PROPOSES a column, it never proves one. intake.py still requires the column's VALUES to parse before it will map anything, because a column called 'Rate' full of dollar amounts is not the rate.",
+  "_status": "draft, never run against a real client export",
+  "_updated": "2026-09-17",
+
+  "_balance_note": "The most dangerous field in the file. 'Commitment' and 'Outstanding' are both legitimately called 'balance' by somebody, and they differ by the undrawn portion of every revolver. intake.py never picks between two candidates silently -- coverage proposes a winner and the loser is written to intake.json as CONTESTED, to be settled with the client before anything is run.",
+  "balance_synonyms": [
+    "outstanding",
+    "principal balance",
+    "current balance",
+    "balance",
+    "amount outstanding",
+    "drawn",
+    "utilized",
+    "utilised",
+    "loan amount",
+    "commitment",
+    "commitment amount",
+    "facility amount",
+    "original balance",
+    "note amount"
+  ],
+
+  "_index_note": "Carries two facts at once in most exports: whether the facility floats, and what it floats against. 'Fixed 6.25%' and 'SOFR + 275' often live in the same column. classify_index() reads both and treats any FIXED marker as decisive -- a note mentioning SOFR on a swapped facility must not make it look floating.",
+  "index_synonyms": [
+    "index",
+    "rate type",
+    "base rate",
+    "reference rate",
+    "benchmark",
+    "rate basis",
+    "interest type",
+    "rate",
+    "pricing",
+    "margin over",
+    "floating/fixed",
+    "fixed/floating"
+  ],
+
+  "_spread_note": "Units are decided from the column's values, never from the header. 275, 2.75 and 0.0275 are all plausible encodings of the same spread and picking wrong moves every dollar figure by 100x. A column whose values cannot settle it is reported as ambiguous rather than assumed.",
+  "spread_synonyms": [
+    "spread",
+    "margin",
+    "applicable margin",
+    "credit spread",
+    "bps over",
+    "basis points",
+    "add-on"
+  ],
+
+  "_reprice_note": "NOT inferred by intake.py today. exposure_share defaults to 1.0 (fully exposed) and is listed in must_confirm, because a repricing schedule is read off the loan documents and a wrong share scales the client's entire number. These synonyms exist so a future pass can propose a column, under the same values-promote rule.",
+  "reprice_synonyms": [
+    "reprice date",
+    "next reset",
+    "reset date",
+    "rate reset",
+    "next repricing",
+    "reprice frequency",
+    "reset frequency",
+    "interest period"
+  ],
+
+  "_cap_note": "Rarely present in an export at all -- caps usually live in a separate ISDA or a rider. Absence must never be read as 'uncapped': the diagnostic reports uncapped facilities as a flag, so a missing cap column has to be confirmed with the client rather than assumed either way.",
+  "cap_synonyms": ["cap", "ceiling", "strike", "cap strike", "max rate"],
+  "floor_synonyms": ["floor", "minimum rate", "min rate", "libor floor", "sofr floor"],
+
+  "maturity_synonyms": ["maturity", "maturity date", "final maturity", "due date", "expiry"],
+  "lender_synonyms": ["lender", "bank", "counterparty", "holder", "servicer", "institution"]
+}

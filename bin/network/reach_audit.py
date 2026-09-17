@@ -70,7 +70,11 @@ NICK = {
     "steven": ["steve"], "stephen": ["steve"], "anthony": ["tony"],
     "patrick": ["pat"], "peter": ["pete"], "charles": ["charlie"],
     "alexander": ["alex"], "katherine": ["kate", "katie"],
-    "tyler": ["ty"],
+    "tyler": ["ty"], "kimberly": ["kim"], "elizabeth": ["liz", "beth"],
+    "jennifer": ["jen", "jenny"], "deborah": ["deb"], "rebecca": ["becca"],
+    "timothy": ["tim"], "ronald": ["ron"], "douglas": ["doug"],
+    "lawrence": ["larry"], "vincent": ["vince"], "theodore": ["ted"],
+    "raymond": ["ray"], "frederick": ["fred"], "eleanor": ["ellie"],
 }
 
 # ADDED 2026-09-17: esq/esquire/jd/md/dds/cme/caia/frm/cfp.
@@ -123,8 +127,14 @@ def local_matches_name(local, name):
         return True
     # first name + surname initial, e.g. kimu for Kim Unger. Guard on length so
     # a two-letter first name cannot match half the alphabet.
-    if len(first) >= 3 and flat == first + last[0]:
-        return True
+    #
+    # The nickname list has to be consulted HERE too, not just in the
+    # starts-with test above. Kimberly Unger's real, retrieved address is
+    # `kimu@stany.org`: "kim" + "u". Checking only the full first name looks for
+    # "kimberlyu" and misses it -- which held her draft out of the outbox.
+    for cand in [first] + NICK.get(first, []):
+        if len(cand) >= 3 and flat == cand + last[0]:
+            return True
     # ADDED 2026-09-17. Institutional accounts truncate. Two retrieved, verified
     # addresses in this CRM are built this way and were both being called
     # mismatches: ifloresc@stevens.edu (Ionut Florescu -- first initial plus a
@@ -149,15 +159,35 @@ def domain_core(domain):
     return re.sub(r"[^a-z]", "", core)
 
 
-def classify(addr, name, firm):
+def classify(addr, name, firm, retrieved=False):
+    """Verdict for one address.
+
+    `retrieved=True` means this address came out of the contact's `email:`
+    field -- i.e. it was pulled from a first-party page under the CRM's own
+    gate. Pass it whenever you know that, because provenance outranks the name
+    heuristic and this is where that rule has to live.
+
+    MOVED HERE 2026-09-17, and the move was forced by a real miss. The rule was
+    originally written inside load(), so it only protected reach_audit's own
+    report. render_email_drafts.py calls classify() directly -- and it HELD
+    Kimberly Unger's draft because `kimu@stany.org` does not look like
+    "Kimberly Unger", even though that address was retrieved verbatim off her
+    own organisation's SEC comment-letter letterhead. A guard that lives in one
+    caller is not a guard; the send path was the caller that mattered.
+    """
     local, _, domain = addr.partition("@")
     if GENERIC_LOCAL.match(local):
         return "generic", "front desk, not the person"
     if local_matches_name(local, name):
         return "named", ""
-    # Local-part shaped like a person's name -- but not THIS person's.
+    # Local-part shaped like a person's name -- but not THIS person's. This is
+    # the one failure retrieval CANNOT excuse: a correctly-retrieved address can
+    # still have been filed against the wrong contact, which is exactly the
+    # jonathan-berg.md case (jon@crossingbridge.com is Jonathan BARKOE's).
     if re.match(r"^[a-z]+[._][a-z]+$", local.lower()):
         return "mismatch", "local-part names a different human"
+    if retrieved:
+        return "named", ""
     core = domain_core(domain)
     firm_flat = re.sub(r"[^a-z]", "", firm.lower())
     if core and firm_flat and core not in firm_flat:
@@ -222,7 +252,10 @@ def load():
             "addr": addr,
         }
         if rec["addr"]:
-            rec["verdict"], rec["why"] = classify(rec["addr"], name, firm)
+            # `retrieved` is passed through so the provenance rule applies once,
+            # inside classify(), for every caller -- not re-implemented here.
+            rec["verdict"], rec["why"] = classify(rec["addr"], name, firm,
+                                                  retrieved=retrieved)
             # PROVENANCE OUTRANKS THE HEURISTIC, added 2026-09-17.
             #
             # A populated `email:` means the address was RETRIEVED from a
@@ -238,10 +271,10 @@ def load():
             # desk, whoever put it there) and a local-part that names a
             # DIFFERENT human, which is the copy-paste error this audit exists
             # to catch.
-            if retrieved and rec["verdict"] == "mismatch" \
-                    and "different human" not in rec["why"]:
-                rec["verdict"] = "named"
-                rec["why"] = ""
+            # (The provenance rule itself now lives in classify(), which is
+            # passed `retrieved` above. Do not re-implement it here -- keeping a
+            # second copy in this function is what hid the Unger bug from the
+            # send path for a whole pass.)
 
             # MISMATCH REQUIRES A CLAIM, added 2026-09-17.
             #

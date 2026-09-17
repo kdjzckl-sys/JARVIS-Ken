@@ -1,6 +1,6 @@
 # Email outbox — review before drafting
 
-**24 email drafts rendered.** Nothing here has been sent or drafted yet.
+**25 email drafts rendered.** Nothing here has been sent or drafted yet.
 
 Every address below appears verbatim in its contact file. None were constructed.
 
@@ -24,12 +24,13 @@ Every address below appears verbatim in its contact file. None were constructed.
 | 16 | Kevin L. Haney | auctus | `kevin.haney@collierseng.com` | 2026-10-07 | One question on the FSB integration |
 | 17 | Laurence Saul | auctus | `laurence@princetonmercer.org` | 2026-09-09 | Free AI-operations session for your members — no pitch, no s |
 | 18 | Matt Kirnan | auctus | `matt@bolivarhrconsulting.com` | 2026-09-23 | AI automation for your clients' back-office |
-| 19 | Michele Siekerka | auctus | `msiekerka@njbia.org` | 2026-09-30 | AI automation for NJ businesses — quick question |
-| 20 | Nayeem Azan | college | `nayeem.azan@baruchimg.com` | 2026-09-25 | Seton Hall sophomore — one question about your freshman fall |
-| 21 | Peter T. Wakiyama | auctus | `peter.wakiyama@flastergreenberg.com` | 2026-08-18 | AI implementation referrals — Flaster Greenberg AI practice |
-| 22 | Steven G. Mlenak | auctus | `smlenak@greenbaumlaw.com` | 2026-11-04 | One question on incentive-program filings |
-| 23 | Troy Prince | s-and-t | `info@wallstreetbound.org` | 2026-09-30 | Math Finance '29 targeting a trading seat — one question abo |
-| 24 | Tucker Silva | college | `tsilva12@fordham.edu` | 2026-10-22 | Seton Hall sophomore — one question about your freshman summ |
+| 19 | Melissa Rosario | auctus | `sbdc@wpunj.edu` | 2026-09-22 | AI Business Academy — one question about what happens after  |
+| 20 | Michele Siekerka | auctus | `msiekerka@njbia.org` | 2026-09-30 | AI automation for NJ businesses — quick question |
+| 21 | Nayeem Azan | college | `nayeem.azan@baruchimg.com` | 2026-09-25 | Seton Hall sophomore — one question about your freshman fall |
+| 22 | Peter T. Wakiyama | auctus | `peter.wakiyama@flastergreenberg.com` | 2026-09-24  # was 2026-08-18, 37 days overdue. Re-dated 2026-09-14. The LIVE draft is the bottom REWRITE section (2026-08-26, repaired 08-27/08-28) — NOT Draft 1 / Variant A, whose NJBIZ-panel hook died 2026-08-19, and NOT the mid-file "Variant B", struck 2026-09-01. | AI implementation referrals — Flaster Greenberg AI practice |
+| 23 | Steven G. Mlenak | auctus | `smlenak@greenbaumlaw.com` | 2026-11-04 | One question on incentive-program filings |
+| 24 | Troy Prince | s-and-t | `info@wallstreetbound.org` | 2026-09-30 | Math Finance '29 targeting a trading seat — one question abo |
+| 25 | Tucker Silva | college | `tsilva12@fordham.edu` | 2026-10-22 | Seton Hall sophomore — one question about your freshman summ |
 
 ## ⛔ 2 HELD — wrong human on the address
 
@@ -40,14 +41,16 @@ until the address is corrected in the contact file.
 | Who | Address on file | Problem | File |
 |---|---|---|---|
 | Katherine Lombardi | `rulibor@gmail.com` | domain 'gmail.com' unrelated to stated firm | `katherine-lombardi.md` |
-| Melissa Rosario | `sbdc@wpunj.edu` | domain 'wpunj.edu' unrelated to stated firm | `melissa-rosario.md` |
+| Kimberly Unger | `kimu@stany.org` | local-part does not match the name | `kimberly-unger.md` |
 
 ## ⚠ Wrong-mailbox flags
 
 - **Aman Nimse** — draft specifies Kenneth's Seton Hall address, not gmail
 - **J. Michael Fischer Jr.** — draft specifies Kenneth's Seton Hall address, not gmail
 - **Katherine Lombardi** — draft specifies Kenneth's Seton Hall address, not gmail
+- **Kimberly Unger** — draft specifies Kenneth's Seton Hall address, not gmail
 - **Laurence Saul** — draft specifies Kenneth's Seton Hall address, not gmail
+- **Melissa Rosario** — generic role mailbox `sbdc@wpunj.edu` — no named human on the other end
 - **Troy Prince** — generic role mailbox `info@wallstreetbound.org` — no named human on the other end
 
 ## Bodies
@@ -432,7 +435,38 @@ Founder, Auctus Systems & Ops
 ```
 Source: `areas/network/contacts/matt-kirnan.md`
 
-### 19. Michele Siekerka — `msiekerka@njbia.org`
+### 19. Melissa Rosario — `sbdc@wpunj.edu`
+*Subject:* AI Business Academy — one question about what happens after week six
+
+```
+Melissa —
+
+Cold email, no mutual. Kenneth Lionel — I run Auctus Systems & Ops, an AI
+implementation shop working with small and mid-market operators in New Jersey.
+I'm also a Seton Hall student, so weight that however you like.
+
+Your center ran the AI Business Academy this summer — six weeks, custom
+assistants, marketing and CRM automation, for owners who signed up because they
+wanted exactly this.
+
+One question: of the owners who finished, how many are still using what they built?
+
+I ask because it's the failure I keep walking into. Owners don't fail to adopt
+AI. They fail to keep it running once the person who set it up stops paying
+attention. If you have a read on which cohort members stuck and which didn't,
+that's worth more to me than any client conversation I'll have this quarter —
+and I'll send you back what I see on the same question across the businesses I
+work with.
+
+No pitch attached, and I'm not asking to be put in front of your cohort.
+
+Kenneth Lionel
+Founder, Auctus Systems & Ops
+Seton Hall University '29
+```
+Source: `areas/network/contacts/melissa-rosario.md`
+
+### 20. Michele Siekerka — `msiekerka@njbia.org`
 *Subject:* AI automation for NJ businesses — quick question
 
 ```
@@ -459,7 +493,7 @@ Founder, Auctus Systems & Ops · Seton Hall '29
 ```
 Source: `areas/network/contacts/michele-siekerka.md`
 
-### 20. Nayeem Azan — `nayeem.azan@baruchimg.com`
+### 21. Nayeem Azan — `nayeem.azan@baruchimg.com`
 *Subject:* Seton Hall sophomore — one question about your freshman fall at IMG
 
 ```
@@ -473,7 +507,7 @@ No ask beyond that — I won't follow up more than once.
 ```
 Source: `areas/network/contacts/nayeem-azan.md`
 
-### 21. Peter T. Wakiyama — `peter.wakiyama@flastergreenberg.com`
+### 22. Peter T. Wakiyama — `peter.wakiyama@flastergreenberg.com`
 *Subject:* AI implementation referrals — Flaster Greenberg AI practice
 
 ```
@@ -487,7 +521,7 @@ Kenneth Lionel | Auctus Systems & Ops
 ```
 Source: `areas/network/contacts/peter-wakiyama.md`
 
-### 22. Steven G. Mlenak — `smlenak@greenbaumlaw.com`
+### 23. Steven G. Mlenak — `smlenak@greenbaumlaw.com`
 *Subject:* One question on incentive-program filings
 
 ```
@@ -513,7 +547,7 @@ Founder, Auctus Systems & Ops
 ```
 Source: `areas/network/contacts/steven-mlenak.md`
 
-### 23. Troy Prince — `info@wallstreetbound.org`
+### 24. Troy Prince — `info@wallstreetbound.org`
 *Subject:* Math Finance '29 targeting a trading seat — one question about your calendar map
 
 ```
@@ -542,7 +576,7 @@ B.S. Mathematical Finance '29, Seton Hall University
 ```
 Source: `areas/network/contacts/troy-prince.md`
 
-### 24. Tucker Silva — `tsilva12@fordham.edu`
+### 25. Tucker Silva — `tsilva12@fordham.edu`
 *Subject:* Seton Hall sophomore — one question about your freshman summer
 
 ```

@@ -187,3 +187,118 @@ like the application is handled.**
   impossible** — BrokerCheck individual search is name-keyed. `santandercib.com/our-team` **403s**.
   `santanderus.com/leadership` retrieved, 31 names, **David Hermer = Head of CIB US**. Two live
   Santander CIB reqs show **DCM and TMT coverage hiring**. Nothing sent.
+
+---
+
+## The live-requisition map — and a correction to what this file said an hour ago
+
+**Verified against the Workday index, 2026-09-17. This is the best public signal available for
+which Santander desks in New York are actually building, and therefore which coverage groups have
+people worth targeting.**
+
+### ⚠ CORRECTION: three coverage groups I named earlier are NOT hiring
+
+This file and the 2026-09-17 reply to Kenneth both stated that Santander had **live New York IB VP
+reqs in Financial Sponsors, Leveraged Finance and Healthcare.** That came off `santandercareers.com`
+URLs returned by a web search.
+
+**All three are closed.** Workday `searchText` returns **total 0** for `Healthcare`, `Sponsors` and
+`Leveraged` — zero across the entire tenant, not merely zero in New York.
+
+> **A careers-site URL sitting in a search engine's index is not a live requisition.**
+>
+> This is the *same* failure this role file already documents once — Santander's programme detail
+> page served a window that had closed eleven months earlier while the hub page carried the live
+> one. **Two stores of the same state, one never refreshed.** The search index is a third store and
+> it is the stalest of them.
+>
+> **Only the Workday CXS endpoint is authoritative. Check there before naming a group as hiring.**
+
+### ✅ Live New York (`Madison Ave Corp` = 437 Madison Avenue) — confirmed present in the index
+
+| Requisition | Level | Coverage group |
+|---|---|---|
+| Investment Banking – **Mergers & Acquisition** – VP – New York (`Req1593256`, start 2026-07-09) | **VP** | **M&A** ✅ named in the sophomore req |
+| Investment Banking – Banker – **Real Estate** – VP – New York | **VP** | **Real Estate, Gaming & Lodging** ✅ |
+| Investment Banking – Banker – **Power & Utilities, Renewables** – VP – New York | **VP** | **Energy & Energy Transition** ✅ |
+| Investment Banking – Banker – **Tech** – VP – New York or San Francisco | **VP** | **Technology, Media & Telecom** ✅ |
+| Corporate & Investment Banking – **Debt Capital Markets** – Director – New York | Director | DCM |
+| CIB **Private Debt Mobilization – Structured Finance** – Executive Director | **ED** | Structured Finance |
+| Transaction Manager, SCIB Lending Products – Executive Director | ED | Lending products |
+| CIB Vice President, **Loan Trading** | VP | Markets-adjacent |
+| **Investment Banking Analyst** – New York | Analyst | unspecified coverage |
+| **Investment Banking Associate** – 2 locations | Associate | unspecified coverage |
+
+**So the groups Santander is demonstrably building in New York right now are M&A, Real Estate,
+Power & Utilities/Renewables, Tech, DCM and Structured Finance.** Four of those six are named
+coverage groups in the sophomore requisition. **That is where a target search should be weighted.**
+
+### Two things this map does NOT give, checked so nobody re-checks
+
+1. **Requisitions name no individuals.** The M&A VP body was read in full: **no reporting line, no
+   "reports to the Head of," no names.** Do not spend passes reading req bodies for people.
+2. **A live req is not a named target.** It says a desk exists and is short-handed. **It does not
+   tell you who sits on it** — that still needs a person-level source.
+
+### The genuinely useful inference, and it is about level, not about MDs
+
+> **There are live `Investment Banking Analyst` and `Investment Banking Associate` reqs in New
+> York.** Those desks have juniors, and `levels.json` puts the analyst rung at **#5 in the work
+> order against MD at #8** — *"closest in age and the likeliest to reply at all."*
+>
+> **A first-year analyst on the Santander M&A or Tech desk can tell Kenneth what the sophomore class
+> actually does, whether Markets ever takes one, and what the screen looked like a year ago — which
+> is exactly what he is asking the MDs.** They will answer faster and it costs them nothing.
+>
+> **The MD push and the analyst push are not the same campaign and the second one is cheaper.**
+
+## Log
+
+- **2026-09-17 (second entry)** — Live-req map built from the Workday CXS index. **CORRECTION
+  recorded: Financial Sponsors / Leveraged Finance / Healthcare NY VP reqs are CLOSED** (`total 0`),
+  not live as this file first stated off search-index URLs. Six groups confirmed building in NY:
+  M&A, Real Estate, Power & Utilities/Renewables, Tech, DCM, Structured Finance. M&A VP req body
+  read: **names no individual.** `extro` dispatched to source named coverage bankers from public
+  press and filings, LinkedIn explicitly excluded. Nothing sent.
+
+---
+
+## Two closing checks, both cheap, one of them unexpected
+
+### 1. The Santander count is FOUR and nothing was missed
+
+A raw substring sweep for `santander` across **every field of all 1,124 connections** — not the
+curated firm regex, the raw text — returns exactly the four already on file: **Bracco, Bradley,
+Ryan McNeilly, Daniel Cunha.** **No fifth connection exists.** Any new Santander name has to be
+sourced from outside his graph, which is what `extro` was dispatched to do.
+
+### 2. 🚩 TWO PEOPLE IN HIS GRAPH ALREADY WON THE THING HE IS APPLYING FOR
+
+| | Seat | Connected |
+|---|---|---|
+| **Gabe Levine** | **Jefferies — "Incoming 2027 Investment Banking Summer Analyst"** | 2025-11-07 |
+| **Manushri Gupta** | **Jefferies — "Incoming 2027 Investment Banking Summer Analyst"** | 2025-11-06 |
+
+**Both have been first-degree connections since early November 2025. Neither has ever been
+messaged.**
+
+> **They cleared a 2027 IB summer analyst process. Kenneth is about to enter one.** They know what
+> the screen looked like, when it opened, what the interview actually asked, and which parts of the
+> application mattered — **from ten months ago, not from a forum.**
+>
+> **And they are peers, which is the highest-yielding band in Kenneth's own measured tape:** the
+> non-bank `other` class replies at **45%** against **10%** for senior off-desk bank seats
+> (`python bin/network/linkedin_graph.py replies`, n=163 vs n=10 — direction only).
+>
+> **This is not a substitute for the MD push. It is the cheapest unexploited thing on the board and
+> it serves the same goal — being ready before the window opens rather than after.** Different
+> firm, so it costs the Santander campaign nothing and carries no one-door risk.
+
+**Not drafted this pass. Not in the CRM. Proposed, and Kenneth's call whether it enters.**
+
+## Log
+
+- **2026-09-17 (third entry)** — Raw substring sweep confirms **four** Santander connections, none
+  missed by the firm regex. Surfaced **two Jefferies incoming 2027 IB summer analysts** in the graph,
+  connected Nov 2025, **never messaged** — peers who have already cleared a 2027 IB summer process.
+  Proposed, not entered, not drafted.

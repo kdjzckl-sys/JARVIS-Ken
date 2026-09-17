@@ -103,12 +103,12 @@ def rate_table(rows, key, title):
         g["n"] += 1
         g["replied"] += 1 if r["replied"] else 0
     print("\n  %s" % title)
-    print("    %-16s%6s%9s%9s" % ("", "sent", "replied", "rate"))
+    print("    %-20s%6s%9s%9s" % ("", "sent", "replied", "rate"))
     for k in sorted(groups, key=str):
         g = groups[k]
         rate = 100.0 * g["replied"] / g["n"] if g["n"] else 0.0
         flag = "" if g["n"] >= 30 else "   (n too small to read)"
-        print("    %-16s%6d%9d%8.1f%%%s" % (k, g["n"], g["replied"], rate, flag))
+        print("    %-20s%6d%9d%8.1f%%%s" % (k, g["n"], g["replied"], rate, flag))
 
 
 def required_n(p0, lift, alpha=0.05, power=0.80):
