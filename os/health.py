@@ -360,13 +360,10 @@ def report(s, one=None):
             print(f"  {oid:<10} {o['runs']:>5} {o['error']:>5} {rate:>6}{rcol} "
                   f"${o['spend']:>8.2f} {share:>6}  {', '.join(flags)}")
         print("  " + "-" * (84 + (7 if split else 0)))
+        pad = " " * 7 if split else ""
         print(f"  {'total':<10} {sum(o['runs'] for o in s['os'].values()):>5} "
               f"{sum(o['error'] for o in s['os'].values()):>5} "
-              f"{'':>6}{'':>7 if split else 0} ${total:>8.2f}"
-              if split else
-              f"  {'total':<10} {sum(o['runs'] for o in s['os'].values()):>5} "
-              f"{sum(o['error'] for o in s['os'].values()):>5} "
-              f"{'':>6} ${total:>8.2f}")
+              f"{'':>6}{pad} ${total:>8.2f}")
         print("\n  'spend' is IMPUTED API LIST PRICE, not a bill -- autonomous work runs")
         print("  through `claude -p` on the subscription. Read the SHARE column, not the")
         print("  dollars. The ceiling that actually binds is the $30/day lane pool")
@@ -389,8 +386,8 @@ def report(s, one=None):
         if erring and s["recent"] < s["days"]:
             live = [t for t in erring if t[1]["error_recent"] > 0]
             done = [t for t in erring if t[1]["error_recent"] == 0]
-            print(f"
-  ERRORS -- live vs resolved  (live = inside {s['recent']}d)")
+            print("")
+            print(f"  ERRORS -- live vs resolved  (live = inside {s['recent']}d)")
             for oid, r in sorted(live, key=lambda t: -t[1]["error_recent"]):
                 print(f"    LIVE      {r['agent']:<18} {oid:<9} "
                       f"{r['error_recent']} of {r['error']} err in last "
