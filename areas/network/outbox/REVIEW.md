@@ -33,7 +33,7 @@ Every address below appears verbatim in its contact file. None were constructed.
 | 25 | Peter T. Wakiyama | auctus | `peter.wakiyama@flastergreenberg.com` | 2026-09-24  # was 2026-08-18, 37 days overdue. Re-dated 2026-09-14. The LIVE draft is the bottom REWRITE section (2026-08-26, repaired 08-27/08-28) — NOT Draft 1 / Variant A, whose NJBIZ-panel hook died 2026-08-19, and NOT the mid-file "Variant B", struck 2026-09-01. | AI implementation referrals — Flaster Greenberg AI practice |
 | 26 | Steven G. Mlenak | auctus | `smlenak@greenbaumlaw.com` | 2026-11-04 | One question on incentive-program filings |
 | 27 | Susan Scherreik | faculty | `susan.scherreik-hynes@shu.edu` | 2026-11-17 | Pirates LaunchPad, from a current founder — one question |
-| 28 | Troy Prince | s-and-t | `troy@wallstreetbound.org` | 2026-09-30 | Math Finance '29 targeting a trading seat — one question abo |
+| 28 | Troy Prince | s-and-t | `info@wallstreetbound.org` | 2026-09-30 | Math Finance '29 targeting a trading seat — one question abo |
 | 29 | Tucker Silva | college | `tsilva12@fordham.edu` | 2026-10-22 | Seton Hall sophomore — one question about your freshman summ |
 | 30 | Viswa Viswanathan, Ph.D. | faculty | `viswa.viswanathan@shu.edu` | 2026-12-15 | A 2026 paper on LLM tutors, from the quant side of Stillman |
 
@@ -54,6 +54,7 @@ until the address is corrected in the contact file.
 - **Katherine Lombardi** — draft specifies Kenneth's Seton Hall address, not gmail
 - **Kimberly Unger** — draft specifies Kenneth's Seton Hall address, not gmail
 - **Laurence Saul** — draft specifies Kenneth's Seton Hall address, not gmail
+- **Troy Prince** — generic role mailbox `info@wallstreetbound.org` — no named human on the other end
 
 ## Bodies
 
@@ -639,7 +640,7 @@ B.S. Mathematical Finance '29
 ```
 Source: `areas/network/contacts/susan-scherreik.md`
 
-### 28. Troy Prince — `troy@wallstreetbound.org`
+### 28. Troy Prince — `info@wallstreetbound.org`
 *Subject:* Math Finance '29 targeting a trading seat — one question about your calendar map
 
 ```

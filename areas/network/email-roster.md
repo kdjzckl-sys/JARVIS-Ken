@@ -23,22 +23,23 @@ Four tiers, and the difference between the first two is the whole point:
 
 | Lane | VERIFIED | PATTERN | ORG | NONE | Total |
 |---|---|---|---|---|---|
-| `s-and-t` | 28 | 52 | 25 | 45 | 150 |
-| `auctus` | 33 | 1 | 10 | 2 | 46 |
+| `s-and-t` | 30 | 52 | 26 | 45 | 153 |
+| `auctus` | 32 | 1 | 10 | 3 | 46 |
 | `college` | 11 | 2 | 2 | 4 | 19 |
 | `faculty` | 17 | 1 | 0 | 0 | 18 |
-| `alt-ego` | 11 | 1 | 5 | 3 | 20 |
-| **TOTAL** | **100** | **57** | **42** | **54** | **253** |
+| `alt-ego` | 12 | 1 | 5 | 2 | 20 |
+| **TOTAL** | **102** | **57** | **43** | **54** | **256** |
 
 ## `s-and-t`
 
-### Verified — sendable (28)
+### Verified — sendable (30)
 
 | Name | Firm | Pri | Address |
 |---|---|---|---|
 | Anselmo Reyes | AmeriVet Securities (New York, NY) | high | `areyes@amerivetsecurities.com` |
 | Dennison T. Veru | Palisade Capital Management, LP (Fort Lee, NJ) | high | `dveru@palcap.com` |
 | Gabe Russell | Roberts & Ryan, Inc. (New York, NY; offices also in  | high | `grussell@roberts-ryan.com` |
+| Gareth John Davies | Santander US Capital Markets LLC (firm CRD 150696) — | high | `gareth.davies@santander.us` |
 | Gideon Pell | Baruch College, Zicklin School of Business (CUNY) | high | `Gideon.Pell@baruch.cuny.edu` |
 | Ingrid Tierens, PhD, CFA | Goldman Sachs | high | `ingrid.tierens@gs.com` |
 | Jessica Rabe | DataTrek Research | high | `jessica@datatrekresearch.com` |
@@ -48,10 +49,11 @@ Four tiers, and the difference between the first two is the whole point:
 | Kevin McPartland | Coalition Greenwich | high | `kevin@kevinonthestreet.com` |
 | Kimberly Unger | Security Traders Association of New York (STANY) | high | `kimu@stany.org` |
 | Laurie McMullen | C.L. King & Associates, Inc. (Albany, NY) | high | `Laurie.McMullen@clking.com` |
+| Molly Deale Kramer | Santander US Capital Markets LLC (firm CRD 150696) — | high | `molly.kramer@santander.us` |
 | Owen Engbretson | Federal Reserve Bank of New York | high | `owen.engbretson@ny.frb.org` |
 | Petter N. Kolm | University of Miami, Patti and Allan Herbert Busines | high | `pxk583@miami.edu` |
+| Richard Nicholas Zobkiw, Jr. | Santander US Capital Markets LLC (firm CRD 150696) — | high | `richard.zobkiw@santander.us` |
 | Ryuta Makino | Gabelli Funds / GAMCO Investors, Inc. (Rye, NY offic | high | `RMakino@gabelli.com` |
-| Troy Prince | Wall Street Bound, Inc. | high | `troy@wallstreetbound.org` |
 | Christopher Gerne | Hudson Edge Investment Partners (Jersey City, NJ) | medium | `cgerne@hudsonedgeip.com` |
 | Christopher Hannon | Roberts & Ryan, Inc. (New York, NY; offices also in  | medium | `channon@roberts-ryan.com` |
 | Edward J. Zychowicz | Hofstra University, Frank G. Zarb School of Business | medium | `Edward.J.Zychowicz@hofstra.edu` |
@@ -122,7 +124,7 @@ Four tiers, and the difference between the first two is the whole point:
 | Krista Olson | Office of the New York City Comptroller — Bureau of  | low | `kolson@comptroller.nyc.gov` |
 | Stephen Corson | Office of the New York City Comptroller — Bureau of  | low | `scorson@comptroller.nyc.gov` |
 
-### Org inbox only — reaches the firm, not the person (25)
+### Org inbox only — reaches the firm, not the person (26)
 
 | Name | Firm | Pri | Address |
 |---|---|---|---|
@@ -141,6 +143,7 @@ Four tiers, and the difference between the first two is the whole point:
 | Shelly Brown | Miami International Holdings, Inc. (MIAX) — 7 Roszel | high | `media@miaxglobal.com` |
 | Stephen M. Liberatore, CFA | Nuveen | high | `media-inquiries@nuveen.com` |
 | Tom Kosinski | Stembrook Asset Management, LLC | high | `info@stembrook.com` |
+| Troy Prince | Wall Street Bound, Inc. | high | `info@wallstreetbound.org` |
 | William Joseph Gildea IV | CJS Securities, Inc. — 50 Main Street, Suite 325, Wh | high | `info@cjs-securities.com` |
 | Annie Seelaus | R. Seelaus & Co., Inc. — Summit, New Jersey | medium | `contact@rseelaus.com` |
 | David Knutson | S&P Global | medium | `nauser@fiasi.org` |
@@ -204,7 +207,7 @@ Four tiers, and the difference between the first two is the whole point:
 
 ## `auctus`
 
-### Verified — sendable (33)
+### Verified — sendable (32)
 
 | Name | Firm | Pri | Address |
 |---|---|---|---|
@@ -240,7 +243,6 @@ Four tiers, and the difference between the first two is the whole point:
 | Stephanie Casano | New Jersey Manufacturing Extension Program (NJMEP) | medium | `scasano@njmep.org` |
 | Stephen E. Donati | CP Engineers, Architecture & Environmental Services | medium | `steve.donati@cpengineers.com` |
 | Daniel M. Kennedy | NAIOP New Jersey / New Jersey CREDA — Commercial Rea | low | `kennedy@CREDAnj.org` |
-| Sandhya Espitia | Real Estate Board of New York (REBNY) | low | `sespitia@rebny.com` |
 
 ### Pattern — hypothesis, do not send (1)
 
@@ -263,12 +265,13 @@ Four tiers, and the difference between the first two is the whole point:
 | Shamara Gatling-Davila | Associated Construction Contractors of New Jersey (A | medium | `accnj@accnj.org` |
 | Patrick Migliaccio | New Jersey Natural Gas | low | `njua_staff@njua.com   # NJUA association staff inbox. Reaches the association, NOT him. Not a send route.` |
 
-### No address found (2)
+### No address found (3)
 
 | Name | Firm | Pri | LinkedIn |
 |---|---|---|---|
 | Matt Schlindwein | Greek Real Estate Partners | high | — |
 | Abe Kasbo | Verasoni (Verasoni Worldwide) | medium | — |
+| Sandhya Espitia | Real Estate Board of New York (REBNY) | low | — |
 
 ## `college`
 
@@ -343,7 +346,7 @@ Four tiers, and the difference between the first two is the whole point:
 
 ## `alt-ego`
 
-### Verified — sendable (11)
+### Verified — sendable (12)
 
 | Name | Firm | Pri | Address |
 |---|---|---|---|
@@ -355,6 +358,7 @@ Four tiers, and the difference between the first two is the whole point:
 | Anne-Laure Le Cunff | Ness Labs | medium | `annelaure.lecunff@kcl.ac.uk` |
 | BJ Fogg | Stanford University | medium | `bjfogg@stanford.edu` |
 | Chris Reinberg | Mindsera (Tallinn, Estonia) | medium | `chris@mindsera.com` |
+| Chrys Bader | Rosebud (legal entity on the App Store listing: Just | medium | `chrysb@gmail.com` |
 | Jerry Lu | Maveron (consumer-only venture firm; he is based in  | medium | `jerry@natural.com` |
 | Quinten Farmer | Tolan / Portola | medium | `quinten@portola.ai` |
 | Sari Azout | Sublime (sublime.app) | medium | `sari@sublime.app` |
@@ -375,11 +379,10 @@ Four tiers, and the difference between the first two is the whole point:
 | Fai Nur | Status AI | medium | `info@wishroll.co` |
 | Dave Radparvar | Reflection.app | low | `hello@holstee.com` |
 
-### No address found (3)
+### No address found (2)
 
 | Name | Firm | Pri | LinkedIn |
 |---|---|---|---|
 | Amy Jo Kim | Game Thinking | high | — |
 | Sean Dadashi | Rosebud | high | — |
-| Chrys Bader | Rosebud (legal entity on the App Store listing: Just | medium | — |
 

@@ -15,18 +15,18 @@ next_touch: ""
 priority: low
 pirate_overlap: false
 # Channel block
-email: sespitia@rebny.com
-email_source: harvested from this file's own evidence 2026-09-17
+email: ""
+email_source: ""
 email_verified: ""
 email_pattern: ""
 email_pattern_basis: ""
 linkedin: ""
 phone: ""
 inbox: ""
-channel: email
+channel: unspecified
 channel_source: ""
-channel_verified: verified
-channel_checked: 2026-09-17
+channel_verified: none
+channel_checked: ""
 blocked_by: "no channel retrieved — REBNY publishes no address or direct line for leadership"
 source_urls:
   - https://www.rebny.com/leadership/
