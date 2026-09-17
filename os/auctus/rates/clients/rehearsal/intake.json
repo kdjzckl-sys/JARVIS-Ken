@@ -1,0 +1,94 @@
+{
+ "verdict": "PROCEED WITH CONTESTED",
+ "client": "rehearsal",
+ "source": "sched.csv",
+ "columns": {
+  "balance": "Outstanding",
+  "index": "Rate Basis"
+ },
+ "contested": [
+  {
+   "field": "balance",
+   "chosen": "Outstanding",
+   "rejected": [
+    {
+     "column": "Commitment",
+     "coverage": 0.833
+    }
+   ],
+   "why": "Commitment is what they may draw; outstanding is what they owe. Settle this on the call before anything is run -- it scales every dollar figure in the report."
+  }
+ ],
+ "n_facilities": 5,
+ "n_floating": 3,
+ "unparsed": [
+  {
+   "row": 7,
+   "raw": {
+    "Outstanding": "$8,080,000",
+    "Rate Basis": ""
+   },
+   "why": "no index or fixed marker"
+  }
+ ],
+ "book": {
+  "as_of": null,
+  "facilities": [
+   {
+    "id": "RC-1",
+    "balance": 2400000.0,
+    "index": "SOFR",
+    "spread_bp": 275.0,
+    "exposure_share": 1.0,
+    "lender": "Regional Bank"
+   },
+   {
+    "id": "TL-2",
+    "balance": 1100000.0,
+    "index": "TERM_SOFR",
+    "spread_bp": 325.0,
+    "exposure_share": 1.0,
+    "lender": "Regional Bank"
+   },
+   {
+    "id": "EQ-3",
+    "balance": 480000.0,
+    "index": "WSJ_PRIME",
+    "spread_bp": 100.0,
+    "exposure_share": 1.0,
+    "lender": "Equipment Lessor"
+   },
+   {
+    "id": "MTG-4",
+    "balance": 3200000.0,
+    "index": "FIXED",
+    "spread_bp": 0.0,
+    "exposure_share": 1.0,
+    "lender": "Life Co"
+   },
+   {
+    "id": "SWAP-5",
+    "balance": 900000.0,
+    "index": "FIXED",
+    "spread_bp": 0.0,
+    "exposure_share": 1.0,
+    "lender": "Regional Bank"
+   }
+  ],
+  "unparsed": [
+   {
+    "row": 7,
+    "raw": {
+     "Outstanding": "$8,080,000",
+     "Rate Basis": ""
+    },
+    "why": "no index or fixed marker"
+   }
+  ]
+ },
+ "must_confirm": [
+  "as_of date for the schedule (frozen at engagement start)",
+  "repricing frequency per floating facility -- exposure_share defaults to 1.0 and is NOT inferred from this export",
+  "caps and floors, which this export does not carry"
+ ]
+}

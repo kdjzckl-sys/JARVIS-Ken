@@ -2,6 +2,19 @@
   "signature": "Kenneth Lionel\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
   "emails": [
     {
+      "id": "adam-warner",
+      "name": "Adam Warner, M.B.A.",
+      "to": "adam.warner@shu.edu",
+      "cc": "",
+      "subject": "Testing a market claim before it's real money — one question from Math Finance",
+      "body": "Professor Warner —\n\nKenneth Lionel, B.S. Mathematical Finance, class of '29. I'm an M&A\ndeal-sourcing intern, and I noticed you direct the Market Research Center\nhere after two decades running market research and positioning work in\npharma — most of my professors are academic-only, so a working research\nshop stood out.\n\nOne question from the diligence side: before a company commits real\nresources behind a product claim, what actually separates a market-research\nread that holds up from one that doesn't? I'd rather hear it from someone\nwho's done the work than guess from a textbook.\n\nKenneth Lionel\nB.S. Mathematical Finance '29",
+      "sender": "kenneth.lionel73@gmail.com",
+      "lane": "faculty",
+      "planned": "2026-12-01",
+      "source": "areas/network/contacts/adam-warner.md",
+      "verdict": "named"
+    },
+    {
       "id": "aman-nimse",
       "name": "Aman Nimse",
       "to": "aman.nimse@stern.nyu.edu",
@@ -210,6 +223,19 @@
       "verdict": "named"
     },
     {
+      "id": "kimberly-unger",
+      "name": "Kimberly Unger",
+      "to": "kimu@stany.org",
+      "cc": "",
+      "subject": "Undergraduate student membership — Stillman '29, and one question",
+      "body": "Ms. Unger —\n\nI'm a Mathematical Finance undergraduate at Seton Hall's Stillman School, class\nof 2029, aiming at sales and trading. STANY publishes an undergraduate student\nmembership application, so I'd like to start there — I'm applying.\n\nTwo short questions before I do:\n\n1. What does STANY actually want from a student member? I'd rather do something\n   useful for the association than be a name on a roster, and I don't know\n   whether that's turning up at meetings, helping run events, or something else.\n2. Once the fall calendar is set, which STANY events are worth an undergraduate\n   coming into the city for?\n\nI'm not asking for an introduction or a referral. I'm asking how to be a member\nwho's worth having.\n\nKenneth Lionel\nStillman '29, B.S. Mathematical Finance, Seton Hall University",
+      "sender": "SETON_HALL",
+      "lane": "s-and-t",
+      "planned": "2026-09-14",
+      "source": "areas/network/contacts/kimberly-unger.md",
+      "verdict": "named"
+    },
+    {
       "id": "laurence-saul",
       "name": "Laurence Saul",
       "to": "laurence@princetonmercer.org",
@@ -220,6 +246,19 @@
       "lane": "auctus",
       "planned": "2026-09-09",
       "source": "areas/network/contacts/laurence-saul.md",
+      "verdict": "named"
+    },
+    {
+      "id": "mark-holtzman",
+      "name": "Mark Holtzman, Ph.D., CPA",
+      "to": "mark.holtzman@shu.edu",
+      "cc": "",
+      "subject": "Audit quality control and deal diligence — one question from Math Finance",
+      "body": "Professor Holtzman —\n\nKenneth Lionel, B.S. Mathematical Finance, class of '29. I'm currently an M&A\ndeal-sourcing intern, and I noticed you chair Accounting and Taxation here while\nalso serving as Associate Principal of Quality Control at Withum — most of my\nprofessors are academic-only, so that combination stood out.\n\nOne question from the diligence side: when a set of financials looks clean on\npaper, what actually separates a real quality-control review from a checklist\npass? I'd rather hear it from someone doing the work than guess from a textbook.\n\nKenneth Lionel\nB.S. Mathematical Finance '29",
+      "sender": "kenneth.lionel73@gmail.com",
+      "lane": "faculty",
+      "planned": "2026-10-20",
+      "source": "areas/network/contacts/mark-holtzman.md",
       "verdict": "named"
     },
     {
@@ -238,7 +277,7 @@
     {
       "id": "melissa-rosario",
       "name": "Melissa Rosario",
-      "to": "sbdc@wpunj.edu",
+      "to": "rosariojimenezm@wpunj.edu",
       "cc": "",
       "subject": "AI Business Academy — one question about what happens after week six",
       "body": "Melissa —\n\nCold email, no mutual. Kenneth Lionel — I run Auctus Systems & Ops, an AI\nimplementation shop working with small and mid-market operators in New Jersey.\nI'm also a Seton Hall student, so weight that however you like.\n\nYour center ran the AI Business Academy this summer — six weeks, custom\nassistants, marketing and CRM automation, for owners who signed up because they\nwanted exactly this.\n\nOne question: of the owners who finished, how many are still using what they built?\n\nI ask because it's the failure I keep walking into. Owners don't fail to adopt\nAI. They fail to keep it running once the person who set it up stops paying\nattention. If you have a read on which cohort members stuck and which didn't,\nthat's worth more to me than any client conversation I'll have this quarter —\nand I'll send you back what I see on the same question across the businesses I\nwork with.\n\nNo pitch attached, and I'm not asking to be put in front of your cohort.\n\nKenneth Lionel\nFounder, Auctus Systems & Ops\nSeton Hall University '29",
@@ -246,7 +285,7 @@
       "lane": "auctus",
       "planned": "2026-09-22",
       "source": "areas/network/contacts/melissa-rosario.md",
-      "verdict": "generic"
+      "verdict": "named"
     },
     {
       "id": "michele-siekerka",
@@ -301,9 +340,22 @@
       "verdict": "named"
     },
     {
+      "id": "susan-scherreik",
+      "name": "Susan Scherreik",
+      "to": "susan.scherreik-hynes@shu.edu",
+      "cc": "",
+      "subject": "Pirates LaunchPad, from a current founder — one question",
+      "body": "Professor Scherreik —\n\nKenneth Lionel, B.S. Mathematical Finance, class of '29. I'm building two companies\nright now outside of coursework — an AI-consulting practice, Auctus Systems & Ops,\nand a separate consumer identity product, Alt. Ego — and noticed you built Pirates\nLaunchPad and Pirates Pitch from scratch, with the center raising over $2.15 million\nsince 2003.\n\nOne question: is LaunchPad built more for someone still shaping an idea, or does it\nalso help someone already building who needs the operating discipline — fundraising\nnarrative, cap table, go-to-market — rather than validation? I'd rather ask directly\nthan guess from the program page.\n\nKenneth Lionel\nB.S. Mathematical Finance '29",
+      "sender": "kenneth.lionel73@gmail.com",
+      "lane": "faculty",
+      "planned": "2026-11-17",
+      "source": "areas/network/contacts/susan-scherreik.md",
+      "verdict": "named"
+    },
+    {
       "id": "troy-prince",
       "name": "Troy Prince",
-      "to": "info@wallstreetbound.org",
+      "to": "troy@wallstreetbound.org",
       "cc": "",
       "subject": "Math Finance '29 targeting a trading seat — one question about your calendar map",
       "body": "Wall Street Bound —\n\nKenneth Lionel, B.S. Mathematical Finance at Seton Hall, class of 2029, 3.9.\nCold email, no mutual, no referral. I'm aiming at a sales and trading seat and\nmy target is the Summer 2028 cycle.\n\nOne question, and it's the one I can't answer from the outside: which desks\nactually open their sophomore-year pipelines first, and how far ahead of the\nposting does the relationship have to already exist? I've been told \"start\nearly\" by everyone and given a date by no one. Your organisation places\nstudents into these seats, so you hold the calendar that nobody publishes.\n\nThat's the whole ask — a rough map, not a meeting. If there's a program I\nshould be applying to rather than emailing about, tell me that instead and\nI'll apply.\n\nAnd if there's anything useful a current student can do for you — a session\nfor younger students, writing up what the process looks like from where I'm\nstanding — I'd rather be on that side of the ledger than just take the answer.\n\nKenneth Lionel\nB.S. Mathematical Finance '29, Seton Hall University",
@@ -311,7 +363,7 @@
       "lane": "s-and-t",
       "planned": "2026-09-30",
       "source": "areas/network/contacts/troy-prince.md",
-      "verdict": "generic"
+      "verdict": "named"
     },
     {
       "id": "tucker-silva",
@@ -324,6 +376,19 @@
       "lane": "college",
       "planned": "2026-10-22",
       "source": "areas/network/contacts/tucker-silva.md",
+      "verdict": "named"
+    },
+    {
+      "id": "viswa-viswanathan",
+      "name": "Viswa Viswanathan, Ph.D.",
+      "to": "viswa.viswanathan@shu.edu",
+      "cc": "",
+      "subject": "A 2026 paper on LLM tutors, from the quant side of Stillman",
+      "body": "Professor Viswanathan —\n\nKenneth Lionel, B.S. Mathematical Finance, class of '29. I saw you're on the\nfaculty list for Stillman's Financial Technology and Analytics program, and\nthat your most recent paper with Professors Weitz and Rosenthal is on\nbuilding intelligent tutors with LLMs — I build AI tooling for small\nbusinesses on the side, so that's a rare overlap for a business-school\nprofessor to have.\n\nOne question from that side: what's the actual gap between an LLM tutor\nthat looks good in a demo and one that holds up teaching something\nquantitative, like analytics or finance? Curious where you've seen it break\nin practice.\n\nKenneth Lionel\nB.S. Mathematical Finance '29",
+      "sender": "kenneth.lionel73@gmail.com",
+      "lane": "faculty",
+      "planned": "2026-12-15",
+      "source": "areas/network/contacts/viswa-viswanathan.md",
       "verdict": "named"
     }
   ]

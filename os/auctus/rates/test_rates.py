@@ -145,5 +145,139 @@ class TestAgainstTheRealRecord(unittest.TestCase):
             "curve proxy beat the engine 91.7%% to 65.3%% on move direction.")
 
 
+
+class TestIntakeExposureSeam(unittest.TestCase):
+    """The two modules must agree on what floats.
+
+    They did not, once: intake emitted TERM_SOFR and WSJ_PRIME while exposure
+    recognised only SOFR and PRIME, so the same book read as 3 floating
+    facilities at intake and 1 at pricing. $1.58M would have been reported as
+    fixed -- silently, and in the direction that understates client risk.
+    """
+
+    def test_every_index_intake_can_emit_is_understood_by_exposure(self):
+        import intake, exposure
+        for token in intake.INDEX_TOKENS:
+            canon = token.replace(" ", "_")
+            self.assertTrue(
+                exposure.is_floating(canon),
+                f"intake can emit {canon!r} but exposure does not float it",
+            )
+
+    def test_fixed_markers_beat_an_index_name(self):
+        import exposure
+        # "Swapped to fixed (was SOFR)" must not read as floating.
+        self.assertFalse(exposure.is_floating("FIXED"))
+        self.assertFalse(exposure.is_floating("SWAPPED_SOFR"))
+        self.assertTrue(exposure.is_floating("TERM_SOFR"))
+
+    def test_a_new_lender_spelling_still_floats(self):
+        import exposure
+        for s in ("SOFR_1M", "1M_TERM_SOFR", "WSJ_PRIME", "Daily SOFR"):
+            self.assertTrue(exposure.is_floating(s), s)
+
+
+class TestIntakeRefusals(unittest.TestCase):
+    def test_an_all_fixed_book_is_refused_not_reported(self):
+        import intake, tempfile, csv as _csv
+        with tempfile.TemporaryDirectory() as t:
+            p = os.path.join(t, "s.csv")
+            with open(p, "w", newline="", encoding="utf-8") as f:
+                w = _csv.writer(f)
+                w.writerow(["Facility", "Outstanding", "Rate Basis"])
+                w.writerow(["A", "$1,000,000", "Fixed 5.5%"])
+                w.writerow(["B", "$2,000,000", "Fixed 6.0%"])
+            out = intake.run("t", p)
+        self.assertEqual(out["verdict"], "REFUSE")
+        self.assertIn("nothing for this diagnostic", " ".join(out["why"]))
+
+    def test_a_totals_row_is_counted_not_silently_dropped(self):
+        import intake, tempfile, csv as _csv
+        with tempfile.TemporaryDirectory() as t:
+            p = os.path.join(t, "s.csv")
+            with open(p, "w", newline="", encoding="utf-8") as f:
+                w = _csv.writer(f)
+                w.writerow(["Facility", "Outstanding", "Rate Basis"])
+                w.writerow(["A", "$1,000,000", "SOFR + 275"])
+                w.writerow(["TOTALS", "$1,000,000", ""])
+            out = intake.run("t", p)
+        self.assertEqual(len(out["unparsed"]), 1)
+        self.assertEqual(out["n_facilities"], 1)
+
+    def test_contested_balance_is_surfaced_not_chosen_silently(self):
+        import intake, tempfile, csv as _csv
+        with tempfile.TemporaryDirectory() as t:
+            p = os.path.join(t, "s.csv")
+            with open(p, "w", newline="", encoding="utf-8") as f:
+                w = _csv.writer(f)
+                w.writerow(["Facility", "Commitment", "Outstanding", "Rate Basis"])
+                w.writerow(["A", "$5,000,000", "$2,400,000", "SOFR + 275"])
+                w.writerow(["B", "$1,100,000", "$1,100,000", "SOFR + 325"])
+            out = intake.run("t", p)
+        self.assertTrue(out["contested"], "two balance columns must contest")
+        self.assertIn("Commitment is what they may draw", out["contested"][0]["why"])
+
+
+
+class TestBannerTravelsWithTheBook(unittest.TestCase):
+    """A synthetic book must banner itself however it is invoked.
+
+    The rule is inherited from Tempo: no synthetic artefact leaves without its
+    banner. It was broken here within an hour of being written down -- --demo
+    set the banner, so a rehearsal book written into clients/ by intake rendered
+    a clean, unbannered report that looked exactly like a real deliverable.
+    """
+
+    def _book(self, tmp, **extra):
+        import diagnostic as G
+        d = os.path.join(tmp, "acme")
+        os.makedirs(d)
+        body = {"as_of": "2026-09-17",
+                "facilities": [{"id": "A", "balance": 1e6, "index": "SOFR"}],
+                "unparsed": []}
+        body.update(extra)
+        with open(os.path.join(d, "book.json"), "w", encoding="utf-8") as f:
+            json.dump(body, f)
+        return G
+
+    def test_a_book_declaring_itself_synthetic_is_bannered(self):
+        with tempfile.TemporaryDirectory() as t:
+            G = self._book(t, synthetic=True)
+            real = G.CLIENTS
+            try:
+                G.CLIENTS = t
+                _, syn = G.load_book("acme")
+            finally:
+                G.CLIENTS = real
+        self.assertTrue(syn)
+
+    def test_a_rehearsal_id_is_bannered_even_without_the_key(self):
+        # Deleting one JSON key must not promote a rehearsal to a deliverable.
+        import diagnostic as G
+        with tempfile.TemporaryDirectory() as t:
+            d = os.path.join(t, "rehearsal")
+            os.makedirs(d)
+            with open(os.path.join(d, "book.json"), "w", encoding="utf-8") as f:
+                json.dump({"as_of": "2026-09-17", "facilities": [], "unparsed": []}, f)
+            real = G.CLIENTS
+            try:
+                G.CLIENTS = t
+                _, syn = G.load_book("rehearsal")
+            finally:
+                G.CLIENTS = real
+        self.assertTrue(syn, "a rehearsal id must banner regardless of contents")
+
+    def test_a_real_client_book_is_not_bannered(self):
+        with tempfile.TemporaryDirectory() as t:
+            G = self._book(t)
+            real = G.CLIENTS
+            try:
+                G.CLIENTS = t
+                _, syn = G.load_book("acme")
+            finally:
+                G.CLIENTS = real
+        self.assertFalse(syn)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

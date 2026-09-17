@@ -8,9 +8,21 @@ contacts carry `first_touch: ""`. This turns them into a mailbox.
 Hard rules:
   * An address is used ONLY if it appears literally in the contact file. Several
     files carry an explicit "Do NOT construct a @firm.com address" warning; a
-    parser that guesses would walk straight into one.
-  * Reads the address out of the `**Channel:**` paragraph only -- not from
-    evidence URLs, not from source lines, not from a "do not use" note.
+    parser that guesses would walk straight into one. NOTHING is constructed
+    here -- no pattern, no format, no inference. `email_pattern:` is never read.
+  * Two sources, in this order (changed 2026-09-17):
+      1. the `**Channel:**` paragraph of the draft;
+      2. the contact's `email:` field, when the paragraph names no address.
+    `email:` became the canonical location on 2026-09-17 and by contract holds
+    a personal address retrieved from a first-party page. Reading prose alone
+    used to be equivalent to reading the record; it stopped being so.
+  * A front desk never outranks a named human. If the paragraph's address is
+    `generic` and `email:` holds a verified personal one, the personal address
+    wins and the swap is printed. It only ever upgrades in that direction.
+  * Provenance is passed to classify() as `retrieved=True` for a field address.
+    Without it the send path re-litigates a first-party retrieval with a name
+    regex, which HELD Kimberly Unger's draft over `kimu@stany.org` -- her real
+    address, off her own organisation's SEC letterhead.
   * LinkedIn-channel drafts are excluded by design. There is no API for a
     connection request and CLAUDE.md 6 forbids automating one.
   * Never sends. Emits JSON for the draft-creation step and a review page.
@@ -96,6 +108,7 @@ def extract_body(section: str, subj_pos: int) -> str:
 
 def main() -> int:
     emails, skipped, flagged, held = [], [], [], []
+    upgraded = []
 
     for path in sorted(CONTACTS.glob("*.md")):
         if path.name == "README.md":
@@ -126,6 +139,23 @@ def main() -> int:
                 continue
 
             addrs = EMAIL_RE.findall(para)
+            # FALLBACK TO THE `email:` FIELD, added 2026-09-17.
+            #
+            # When this was written the only place an address lived was the
+            # **Channel:** prose, so reading prose WAS reading the record. That
+            # stopped being true on 2026-09-17: `email:` is now the canonical
+            # field per CRM-SPEC, carries 100 verified addresses, and by
+            # contract holds a personal address retrieved from a first-party
+            # page. A draft that says "Channel: email" while the field beside it
+            # holds the address is exactly the "fact written only as narrative"
+            # gap this CRM has been bitten by before -- in reverse.
+            #
+            # The docstring rule still holds: the address must appear LITERALLY
+            # in the contact file, and `email:` does. Nothing is constructed.
+            from_field = False
+            if not addrs and fm.get("email"):
+                addrs = [fm["email"]]
+                from_field = True
             if not addrs:
                 continue
 
@@ -134,6 +164,27 @@ def main() -> int:
             if ccm:
                 cc = ccm.group(1)
             to = next((a for a in addrs if a != cc), addrs[0])
+
+            # PREFER THE VERIFIED PERSONAL ADDRESS OVER A FRONT DESK.
+            #
+            # The **Channel:** prose often names the org inbox that was all the
+            # lane had when the draft was written. If `email:` now holds a
+            # verified PERSONAL address for the same contact, that is strictly
+            # better and should win. Measured 2026-09-17: this was addressing
+            # Melissa Rosario at `sbdc@wpunj.edu`, a shared SBDC mailbox, while
+            # her own `rosariojimenezm@wpunj.edu` sat in the field beside it.
+            #
+            # Only ever upgrades generic -> personal. A prose address that names
+            # a human is left alone, because the draft's author may have had a
+            # reason for it that the frontmatter does not record.
+            field_addr = (fm.get("email") or "").strip()
+            if field_addr and field_addr.lower() != to.lower():
+                to_generic = classify(to, name, fm.get("firm", ""))[0] == "generic"
+                field_named = classify(field_addr, name, fm.get("firm", ""),
+                                       retrieved=True)[0] == "named"
+                if to_generic and field_named:
+                    upgraded.append((name, to, field_addr))
+                    to, from_field = field_addr, True
 
             sm = re.search(r"\*\*Subject:\*\*\s*(.+)", section)
             if not sm:
@@ -146,7 +197,13 @@ def main() -> int:
             # Who is actually on the other end of this address? A draft addressed
             # to the wrong human is worse than an unsent draft -- it introduces
             # Kenneth to a stranger under someone else's name, unrecoverably.
-            verdict, why = classify(to, name, fm.get("firm", ""))
+            # `retrieved` is true when the address is the contact's own `email:`
+            # field, which means it cleared the CRM's first-party gate. Without
+            # this, the send path re-litigated provenance with a name regex and
+            # HELD Kimberly Unger's draft over `kimu@stany.org` -- her real
+            # address, off her own organisation's SEC letterhead.
+            verdict, why = classify(to, name, fm.get("firm", ""),
+                                    retrieved=from_field or to == fm.get("email", ""))
             if verdict == "generic":
                 flagged.append((name, f"generic role mailbox `{to}` — no named human on the other end"))
             elif verdict == "mismatch":
@@ -233,6 +290,8 @@ def main() -> int:
         ]
     (OUT / "REVIEW.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
+    for nm, old_to, new_to in upgraded:
+        print(f"upgraded : {nm}: {old_to} -> {new_to} (front desk -> verified personal)")
     print(f"rendered : {len(emails)}")
     print(f"flagged  : {len(flagged)}")
     print(f"skipped  : {len(skipped)}")

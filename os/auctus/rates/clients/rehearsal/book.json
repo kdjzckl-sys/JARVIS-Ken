@@ -1,0 +1,56 @@
+{
+ "as_of": "2026-09-17",
+ "facilities": [
+  {
+   "id": "RC-1",
+   "balance": 2400000.0,
+   "index": "SOFR",
+   "spread_bp": 275.0,
+   "exposure_share": 1.0,
+   "lender": "Regional Bank"
+  },
+  {
+   "id": "TL-2",
+   "balance": 1100000.0,
+   "index": "TERM_SOFR",
+   "spread_bp": 325.0,
+   "exposure_share": 1.0,
+   "lender": "Regional Bank"
+  },
+  {
+   "id": "EQ-3",
+   "balance": 480000.0,
+   "index": "WSJ_PRIME",
+   "spread_bp": 100.0,
+   "exposure_share": 1.0,
+   "lender": "Equipment Lessor"
+  },
+  {
+   "id": "MTG-4",
+   "balance": 3200000.0,
+   "index": "FIXED",
+   "spread_bp": 0.0,
+   "exposure_share": 1.0,
+   "lender": "Life Co"
+  },
+  {
+   "id": "SWAP-5",
+   "balance": 900000.0,
+   "index": "FIXED",
+   "spread_bp": 0.0,
+   "exposure_share": 1.0,
+   "lender": "Regional Bank"
+  }
+ ],
+ "unparsed": [
+  {
+   "row": 7,
+   "raw": {
+    "Outstanding": "$8,080,000",
+    "Rate Basis": ""
+   },
+   "why": "no index or fixed marker"
+  }
+ ],
+ "synthetic": true
+}

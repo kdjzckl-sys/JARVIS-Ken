@@ -84,6 +84,14 @@ NICK = {
 SUFFIXES = {"jr", "sr", "ii", "iii", "iv", "cfa", "cpa", "phd", "mba", "cfp",
             "esq", "esquire", "jd", "md", "dds", "caia", "frm", "cme"}
 
+# Consumer mail domains. A firm address here is a category error, and a
+# free-mail local-part that does not match the contact's own name is usually a
+# shared/club mailbox mis-filed against a person.
+FREEMAIL = {"gmail.com", "googlemail.com", "yahoo.com", "ymail.com",
+            "outlook.com", "hotmail.com", "live.com", "msn.com",
+            "icloud.com", "me.com", "mac.com", "aol.com",
+            "protonmail.com", "proton.me", "gmx.com", "zoho.com"}
+
 
 def frontmatter(text, key):
     """Read a key from the YAML frontmatter block ONLY.
@@ -186,7 +194,19 @@ def classify(addr, name, firm, retrieved=False):
     # jonathan-berg.md case (jon@crossingbridge.com is Jonathan BARKOE's).
     if re.match(r"^[a-z]+[._][a-z]+$", local.lower()):
         return "mismatch", "local-part names a different human"
+    # A free-mail address whose local-part does NOT match the person is the
+    # shape of a shared or club mailbox filed against an individual --
+    # `rulibor@gmail.com` sitting on Katherine Lombardi (it is the Rutgers
+    # LIBOR club's). Provenance must NOT wave this through: "retrieved" only
+    # says somebody published it, not that it is hers.
+    if domain.lower() in FREEMAIL:
+        return "mismatch", "free-mail address whose local-part is not this person"
     if retrieved:
+        # Provenance clears only the WEAK verdicts below -- a local-part that
+        # merely fails a name regex, and a domain that does not textually
+        # resemble the firm. Both are heuristics that institutions routinely
+        # violate: saccomjt@shu.edu is John Saccoman's real netID mailbox, and
+        # "shu" appears nowhere in "Seton Hall University".
         return "named", ""
     core = domain_core(domain)
     firm_flat = re.sub(r"[^a-z]", "", firm.lower())

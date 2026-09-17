@@ -235,78 +235,26 @@ LAB = REPO / "os" / "career" / "outreach"
 
 
 def gate_queue(src, dry=False):
-    """Score the queue through os/career/outreach and split it pass / fail.
+    """Hand the queue to the outreach gate. Thin on purpose.
 
-    Why HERE and not at `queue`: this is the last point at which a message is
-    still only a file. `gmail` puts it in the Drafts folder Kenneth actually
-    sends from, and a draft sitting in Gmail carries no score with it -- the
-    eight drafts created on 2026-09-15 were the pre-gate copy, and nothing in
-    the mailbox said so. A scorer that does not sit on the path to the mailbox
-    is a report, not a gate.
+    The scoring, the split and the blocked-file write all live in
+    `os/career/outreach/gate.py`, because this module only runs under the `py`
+    launcher (openpyxl) and anything inside it is unreachable from that layer's
+    test suite -- the code deciding what reaches Kenneth's mailbox had no tests
+    at all while it lived here. It was also the fifth copy of the same scoring
+    setup, which is how a gate starts disagreeing with the scorer it applies.
 
-    Fail-closed on the messages, open on the tool: if the lab cannot be
-    imported the batch proceeds with a loud warning, because a scoring bug must
-    not be able to stop a send Kenneth has decided to make.
-
-    The blocked set is written to st-emails.blocked.json with its reasons, and
-    st-emails.json is rewritten to the passing subset. Nothing is lost: the
-    queue is DERIVED, and `queue` regenerates all of it from the contact files,
-    which are the source of truth.
+    Fail-open on the tool: if the lab cannot be imported the batch proceeds with
+    a warning. A scoring bug must not be able to stop a send Kenneth has decided
+    to make.
     """
     try:
         sys.path.insert(0, str(LAB))
-        import score as lab  # noqa: PLC0415
+        import gate  # noqa: PLC0415
     except Exception as exc:  # noqa: BLE001
         print(f"  [gate] outreach lab unavailable ({exc}) -- proceeding UNGATED")
         return None
-
-    d = json.loads(src.read_text(encoding="utf-8-sig"))
-    emails = d.get("emails", [])
-    if not emails:
-        return None
-    items = [{"id": e["id"], "subject": e.get("subject", ""),
-              "body": e.get("body", ""),
-              "level": e.get("tier") or "unknown",
-              "anchors": lab.anchors_for(e["id"])} for e in emails]
-    lex = lab.Lexicon(LAB / "mass.json")
-    levels = lab.load_json(LAB / "levels.json", {}) or {}
-    th = levels.get("thresholds", {"max_mass": 40, "min_signal": 60})
-    rows = {r["id"]: r for r in lab.score_batch(items, lex, levels, th)}
-
-    keep = [e for e in emails if rows[e["id"]]["verdict"] == "SEND"]
-    drop = [e for e in emails if rows[e["id"]]["verdict"] != "SEND"]
-    if not drop:
-        print(f"  [gate] {len(keep)}/{len(emails)} cleared the outreach gate")
-        return {"kept": keep, "dropped": []}
-
-    blocked = src.with_name("st-emails.blocked.json")
-    if not dry:
-        blocked.write_text(json.dumps(
-        {"generated": dt.datetime.now().isoformat(timespec="seconds"),
-         "why": "Held back by os/career/outreach. Rewrite, re-run `queue`, then `gmail`.",
-         "blocked": [{"id": e["id"], "level": rows[e["id"]]["level"],
-                      "mass": rows[e["id"]]["mass"]["score"],
-                      "boilerplate_share": rows[e["id"]]["mass"]["boilerplate_share"],
-                      "signal": rows[e["id"]]["signal"]["score"],
-                      "fixes": rows[e["id"]]["fixes"]} for e in drop]},
-        indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-
-    print(f"  [gate] {len(keep)}/{len(emails)} cleared; {len(drop)} HELD BACK")
-    for e in drop:
-        r = rows[e["id"]]
-        print(f"    - {e['id']:<24} MASS {r['mass']['score']:>5.0f}  "
-              f"boiler {r['mass']['boilerplate_share']:>3.0f}%  "
-              f"SIGNAL {r['signal']['score']:>5.0f}")
-        for f in r["fixes"][:2]:
-            print(f"        {f[:96]}")
-    print(f"    reasons in full: {blocked}")
-
-    if not dry:
-        d["emails"] = keep
-        d["gated_by"] = "os/career/outreach"
-        d["gated_at"] = dt.datetime.now().isoformat(timespec="seconds")
-        src.write_text(json.dumps(d, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    return {"kept": keep, "dropped": drop}
+    return gate.run(src, dry=dry)
 
 
 def stage_gmail(dry: bool, limit: int, gate: bool = True) -> int:

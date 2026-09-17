@@ -25,6 +25,11 @@ from exposure import Book, Facility, scenarios  # noqa: E402
 HERE = os.path.dirname(os.path.abspath(__file__))
 CLIENTS = os.path.join(HERE, "clients")
 
+# Names that are never a real client. A book under one of these is banner-ed
+# whatever its contents say, so a rehearsal cannot be promoted to a deliverable
+# by deleting one JSON key.
+REHEARSAL_IDS = {"rehearsal", "demo", "test", "sample", "example"}
+
 SYNTHETIC_BANNER = (
     "SYNTHETIC -- this book describes nobody. Generated for rehearsal. "
     "No figure below is a real client's debt and none may be shown as one."
@@ -53,17 +58,27 @@ def demo_book() -> Book:
     )
 
 
-def load_book(client: str) -> Book:
+def load_book(client: str) -> tuple[Book, bool]:
+    """Returns (book, synthetic).
+
+    THE BANNER TRAVELS WITH THE BOOK, not with the command. `--demo` used to be
+    the only thing that set it, so a synthetic book written into clients/ by an
+    intake rehearsal produced an unbannered report -- which is precisely the
+    rule this repo inherited from Tempo ("no synthetic artefact leaves without
+    its banner") being broken by the person who wrote it down.
+    A book is synthetic if it says so, or if its id is a known rehearsal name.
+    """
     path = os.path.join(CLIENTS, client, "book.json")
     if not os.path.isfile(path):
         sys.exit("no book at %s" % path)
     with open(path, encoding="utf-8") as f:
         raw = json.load(f)
+    synthetic = bool(raw.get("synthetic")) or client in REHEARSAL_IDS
     return Book(
         as_of=raw["as_of"],
         facilities=[Facility(**x) for x in raw.get("facilities", [])],
         unparsed=raw.get("unparsed", []),
-    )
+    ), synthetic
 
 
 def engine_probs() -> tuple[dict | None, str | None]:
@@ -149,8 +164,11 @@ def main() -> int:
 
     if not a.demo and not a.client:
         ap.error("pass --demo or --client <id>")
-    book = demo_book() if a.demo else load_book(a.client)
-    d = build(book, synthetic=a.demo)
+    if a.demo:
+        book, synthetic = demo_book(), True
+    else:
+        book, synthetic = load_book(a.client)
+    d = build(book, synthetic=synthetic)
     print(json.dumps(d, indent=1) if a.json else render(d))
     return 0
 

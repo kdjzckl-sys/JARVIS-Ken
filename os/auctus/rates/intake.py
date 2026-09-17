@@ -45,12 +45,18 @@ import os
 import re
 import sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from exposure import is_floating  # noqa: E402
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 CLIENTS = os.path.join(HERE, "clients")
 ALIASES = os.path.join(HERE, "schedule-aliases.json")
 
-FLOATING_INDICES = {"SOFR", "PRIME", "FED FUNDS", "FEDFUNDS", "BSBY", "LIBOR",
-                    "AMERIBOR", "TERM SOFR", "WSJ PRIME"}
+# Index-name evidence for READING a cell. Whether a parsed facility actually
+# floats is exposure.is_floating() and nothing else -- these two disagreed once
+# (TERM_SOFR parsed here, unrecognised there) and $1.58M read as fixed.
+INDEX_TOKENS = ("TERM SOFR", "WSJ PRIME", "FED FUNDS", "SOFR", "PRIME",
+                "FEDFUNDS", "BSBY", "LIBOR", "AMERIBOR")
 FIXED_WORDS = {"FIXED", "FIX", "SWAPPED", "FIXED RATE"}
 
 MONEY = re.compile(r"[^0-9.\-]")
@@ -125,7 +131,7 @@ def classify_index(cell: str) -> tuple[str, float | None]:
     for w in FIXED_WORDS:
         if w in s:
             return "FIXED", None
-    for idx in sorted(FLOATING_INDICES, key=len, reverse=True):
+    for idx in sorted(INDEX_TOKENS, key=len, reverse=True):
         if idx in s:
             spread = None
             m = re.search(r"[+]\s*([0-9.]+)\s*(BPS?|%)?", s)
@@ -202,8 +208,7 @@ def run(client: str, path: str) -> dict:
             "lender": (r.get("Lender") or r.get("lender") or "").strip(),
         })
 
-    floating = [f for f in facilities
-                if f["index"].replace("_", " ") in FLOATING_INDICES]
+    floating = [f for f in facilities if is_floating(f["index"])]
     if not floating:
         return {
             "verdict": "REFUSE",

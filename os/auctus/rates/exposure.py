@@ -29,7 +29,29 @@ from dataclasses import dataclass, field, asdict
 OUTCOMES = [("cut50+", -50.0), ("cut25", -25.0), ("hold", 0.0),
             ("hike25", 25.0), ("hike50+", 50.0)]
 
-FLOATING_INDICES = {"SOFR", "PRIME", "FED_FUNDS", "BSBY", "LIBOR", "AMERIBOR"}
+# THE CANONICAL DEFINITION OF "FLOATING". One place, imported by intake.py.
+#
+# It was briefly two: intake emitted TERM_SOFR and WSJ_PRIME, this set held only
+# SOFR and PRIME, and the same book read as 3 floating facilities at intake and
+# 1 here. $1.58M of genuinely floating debt would have been reported as fixed --
+# silently, with no error, in the direction that understates a client's risk.
+# `test_rates.py` asserts every index intake can emit is understood here.
+FLOATING_ROOTS = ("SOFR", "PRIME", "FED_FUNDS", "FEDFUNDS", "BSBY", "LIBOR",
+                  "AMERIBOR")
+FIXED_MARKERS = ("FIXED", "SWAP")
+
+
+def is_floating(index: str) -> bool:
+    """A facility floats if it names a floating root and is not marked fixed.
+
+    Substring matching on purpose: TERM_SOFR, WSJ_PRIME and SOFR_1M all float,
+    and a lender will invent a fourth spelling next week. The FIXED check runs
+    first and wins, so 'swapped to fixed (was SOFR)' does not read as floating.
+    """
+    s = (index or "").upper().replace("-", "_").replace(" ", "_")
+    if any(m in s for m in FIXED_MARKERS):
+        return False
+    return any(root in s for root in FLOATING_ROOTS)
 
 
 @dataclass
@@ -49,7 +71,7 @@ class Facility:
 
     @property
     def floating(self) -> bool:
-        return self.index.upper() in FLOATING_INDICES
+        return is_floating(self.index)
 
 
 @dataclass

@@ -15,6 +15,56 @@ sys.path.insert(0, str(HERE))
 
 import score as sc  # noqa: E402
 
+import gate as gt  # noqa: E402
+
+GOOD = ("Securitized product sales looks like the seat where structuring and "
+        "distribution have to agree before anything prints. My read is that the "
+        "hard part is not explaining a structure, it is knowing which accounts "
+        "still own it in a drawdown, and that is a relationship fact rather than "
+        "a modelling one. Where I would expect to be wrong: how much of that read "
+        "sits in the sales seat versus the trading book. Math Finance 2029 at "
+        "Seton Hall; I cover a sector on our student fund. Where does that break?")
+
+BAD = ("Mr Brown, I am a Math Finance sophomore at Seton Hall, class of 2029, "
+       "targeting a Markets seat for Summer 2028. I am writing to you specifically "
+       "because residential structured finance is a seat I want to understand. "
+       "Background: sector coverage on the Hall Street Fund, an M&A deal-sourcing "
+       "internship, and two companies I built. I am not asking for a referral, "
+       "just 20 minutes on how you would tell a sophomore to spend the next "
+       "18 months. Thank you for your time and consideration.")
+
+
+def _queue(*entries):
+    """Write a synthetic queue file and return its path. Never the real outbox."""
+    import json as _json, tempfile, pathlib as _pl
+    p = _pl.Path(tempfile.mkdtemp(prefix="outreach-gate-")) / "st-emails.json"
+    p.write_text(_json.dumps({"generated": "test", "signature": "K",
+                              "emails": list(entries)}), encoding="utf-8")
+    return p
+
+
+class _fixed_anchors:
+    """Pin the anchor lookup for a gate test.
+
+    Synthetic ids have no contact file, so the real lookup returns nothing, the
+    message forfeits 25 SIGNAL points and even a good draft cannot clear 60.
+    Reaching for a real CRM slug instead would couple these tests to whatever
+    Kenneth's contact book happens to say this week.
+    """
+
+    def __init__(self, anchors):
+        self.anchors = anchors
+
+    def __enter__(self):
+        self.real = gt.sc.anchors_for
+        gt.sc.anchors_for = lambda slug, fm=None, **k: list(self.anchors)
+        return self
+
+    def __exit__(self, *exc):
+        gt.sc.anchors_for = self.real
+        return False
+
+
 import learn as ln  # noqa: E402
 
 
@@ -383,6 +433,72 @@ def test_the_power_table_says_this_lane_cannot_run_a_template_ab_test():
 def test_the_band_helper_labels_every_score_including_a_missing_one():
     assert ln.band(None) == "?"
     assert ln.band(5) == "<20" and ln.band(50) == "<60" and ln.band(95) == ">=60"
+
+
+
+# --- the gate on the path to the mailbox -----------------------------------
+
+def test_a_clean_queue_passes_and_writes_no_blocked_file():
+    q = _queue({"id": "clean-one", "subject": "Which accounts own it in a drawdown",
+                "body": GOOD, "tier": "vp"})
+    with _fixed_anchors(["Securitized product sales"]):
+        res = gt.run(q, dry=False, echo=lambda *a: None)
+    assert res["dropped"] == []
+    assert not q.with_name("st-emails.blocked.json").exists()
+
+
+def test_a_failing_message_is_held_back_with_its_reasons():
+    q = _queue({"id": "clean-one", "subject": "Which accounts own it in a drawdown",
+                "body": GOOD, "tier": "vp"},
+               {"id": "mass-one", "subject": "Resi structured finance - Seton Hall '29",
+                "body": BAD, "tier": "md"})
+    with _fixed_anchors(["Securitized product sales"]):
+        res = gt.run(q, dry=False, echo=lambda *a: None)
+    assert [e["id"] for e in res["kept"]] == ["clean-one"]
+    assert [e["id"] for e in res["dropped"]] == ["mass-one"]
+
+    import json as _json
+    payload = _json.loads(q.with_name("st-emails.blocked.json").read_text(encoding="utf-8"))
+    row = payload["blocked"][0]
+    assert row["id"] == "mass-one" and row["fixes"]
+    # the queue itself is rewritten to the cleared subset, and says who did it
+    d = _json.loads(q.read_text(encoding="utf-8-sig"))
+    assert [e["id"] for e in d["emails"]] == ["clean-one"]
+    assert d["gated_by"] == "os/career/outreach"
+
+
+def test_a_dry_run_changes_nothing_on_disk():
+    """Writing the blocked file or rewriting the queue from inside a --dry-run is
+    the same defect as a scorer that reports on a file it just altered. This was
+    the live bug in the first version."""
+    q = _queue({"id": "mass-one", "subject": "Resi structured finance - Seton Hall '29",
+                "body": BAD, "tier": "md"})
+    before = q.read_bytes()
+    res = gt.run(q, dry=True, echo=lambda *a: None)
+    assert res["dropped"] and q.read_bytes() == before
+    assert not q.with_name("st-emails.blocked.json").exists()
+
+
+def test_an_unreadable_queue_fails_OPEN():
+    """Fail-closed on the messages, fail-open on the tool: a gate that cannot read
+    the queue must not be able to stop a send Kenneth has decided to make."""
+    said = []
+    assert gt.run("no-such-file.json", echo=said.append) is None
+    assert "UNGATED" in " ".join(said)
+
+
+def test_an_empty_queue_is_not_an_error():
+    q = _queue()
+    assert gt.run(q, echo=lambda *a: None) is None
+
+
+def test_the_blocked_payload_carries_the_numbers_the_report_shows():
+    q = _queue({"id": "mass-one", "subject": "Resi structured finance - Seton Hall '29",
+                "body": BAD, "tier": "md"})
+    rows = gt.score_queue([{"id": "mass-one", "subject": "x", "body": BAD, "tier": "md"}])
+    payload = gt.blocked_payload([{"id": "mass-one"}], rows)["blocked"][0]
+    for k in ("mass", "signal", "boilerplate_share", "level", "fixes"):
+        assert k in payload
 
 
 def _main():
