@@ -122,3 +122,15 @@ banker. **If the answer is no, nothing is lost and no message ever referenced it
 - 2025-12-04 — LinkedIn connection established. **No message, ever, in either direction.**
 - 2026-09-17 — Recovered into the CRM from Kenneth's LinkedIn export by `bin/network/linkedin_graph.py`.
   Cross-referenced against the twenty-year-stale `alumni/unverified.md` row.
+
+### ✅ Gate-cleared — `/pitch` score, 2026-09-17
+
+| | MASS | boilerplate | SIGNAL | ask cost | verdict |
+|---|---|---|---|---|---|
+| **This draft** | **10** | 0% | **84** | **1 min** | **SEND** |
+
+*(`py -3 os/career/outreach/score.py <file> --level md`)*
+
+**Cleared, and still held.** A gate score says the message is not mass mail; it does not say the
+contact is ready. **This one is blocked on a question Kenneth has not answered yet** (`blocked_by`),
+and a clean score is not a reason to jump the queue ahead of five warmer threads.

@@ -6,7 +6,8 @@ built from the organisation's own copy, captured verbatim by
 Project says about itself.
 
 Rebuild: `py -3.14 build/crawl.py` → `build/prep_site_images.py` → `build/pages2.py`
-(which now also runs `build/prep_post_images.py` and `build/posts.py`).
+(which now also runs `build/prep_post_images.py`, `build/prep_update_images.py` and
+`build/posts.py`).
 
 **Review preview (all 21 pages, navigable):** https://claude.ai/artifact/7Q8tz85AHjeDj6pfM5Surm  
 Private until shared from the artifact's share menu. Every give button on it points at the
@@ -21,7 +22,7 @@ Project's own live PayPal / GoFundMe / Cash App; the Givebutter button is still 
 | `campaign.html` | `/capitalcampaign/` | Campaign detail + the chair's letter, dated |
 | `donate.html` | `/donate/` | Rebuilt around one primary action |
 | `news.html` | `/news-page/` | 14 posts as cards |
-| `partners.html` | `/our-partners-and-sponsors/` | All 66 partners |
+| `partners.html` | `/our-partners-and-sponsors/` | Now *Funders & supporters*; all 66, list update pending (§10) |
 | `photos.html` | `/our-photos/` | Real photos; the live gallery renders nothing |
 | `contact.html` | `/contact-us/` + `/volunteer/` | Merged; see below |
 | `privacy.html` | `/terms-of-site/` | Rewritten; see below |
@@ -249,3 +250,151 @@ neither was in scope here.
 Measured after this pass: **21 pages, 0 broken internal links, exactly one `<h1>` each,
 0 heading-order skips, 0 images without alt text (78 images), 0 missing image files.** Still
 one stylesheet and one script. Assets now 2,754 KB across 30 files.
+
+---
+
+## 10. Janis's revision pass — 2026-09-17
+
+Her seven numbered notes, worked through in order. Text changes are hers verbatim wherever she
+wrote a sentence. **Five of the seven are done; two are blocked on material only she has**, and
+both are named below rather than approximated.
+
+| # | Her note | Status |
+|---|---|---|
+| 1 | Funders & Supporters opening paragraph | **Done.** Her paragraph is the page lede |
+| 1b | *"I will share an updated list of funders"* | **Waiting on her.** The 66-name list is unchanged |
+| 2a | Who We Are: replace the three young poets with students working + a community program with adults | **Done.** Two photos, both from the Project's own library |
+| 2b | History wording | **Done**, verbatim |
+| 3 | History page photo → the first Day of Remembrance, Stamps AR | **Partly.** See §10.2 — the library has no Stamps 2014 photo |
+| 4 | Change Janis F. Kearney's photo | **Blocked.** See §10.3 and `PHOTO-DECISIONS.jpg` |
+| 5 | Updated Executive and Advisory Board directory | **Waiting on her.** The directory referred to was not attached |
+| 6a | Writing History project photo | **Done** |
+| 6b | Correction: 25 scholarships, 42 poetry awards | **Done**, in three places |
+| 6c | Maya House → Remembrance & Education Center; retire the house photo | **Done.** See §10.4 |
+| 7 | New overview of the Center | **Done**, verbatim |
+
+### 10.1 How the new photographs were chosen
+
+She asked for subjects, not files: *"students working"*, *"one of our public/community programs
+with adults"*, *"students from our Writing History project"*, *"student scholarship and poetry
+awardees"*. None of the nine photos already on the site is any of those.
+
+The organisation's own WordPress media library turned out to **caption a large part of its 2021
+bulk upload** — 124 of 445 items carry a caption, alt text or both. Those captions are the
+Project describing its own photographs. Every new image was selected **by the org's own caption
+and nothing else** — not by what the picture looks like:
+
+| File | Media id | The library's own caption | Where it goes |
+|---|---|---|---|
+| `students.jpg` | 988471 | *Pfeifer 6* | Home, Who we are |
+| `friendraiser.jpg` | 988424 | *First FriendRaiser* | Home, Who we are |
+| `writing.jpg` | 988052 | *Writing it Right Youth Writing Workshop* | Home, Writing History card |
+| `scholars.jpg` | 988410 | *2018 CMP Scholars* | Home, scholarships card |
+| `remembrance.jpg` | 988454 | *Day of Remembrance* | About / history page |
+
+`build/prep_update_images.py` re-reads each caption from the API on every fetch and prints a
+warning if one has changed since, so a silently re-captioned photo is visible rather than
+buried. 10.0 MB of originals became **531 KB across five files.**
+
+### 10.2 The Day of Remembrance photo is not Stamps, and the page does not say it is
+
+Janis asked for a photo from **that first Day of Remembrance in Stamps, October 2014.**
+
+The library holds **eighteen photographs captioned "Day of Remembrance"** — and one of them,
+988463, has **"Dumas Bobcats"** on the wall behind the subjects. That batch is Dumas, not
+Stamps. Nothing in the library binds any photo to the 2014 Stamps event: no date, no place, no
+caption beyond the three words.
+
+So the photo now on the history page carries the org's own caption and **nothing more** — no
+town, no year. It reads *"A Celebrate! Maya Project Day of Remembrance."* Putting a Dumas photo
+under a Stamps caption is precisely the failure §9 was written to avoid.
+
+**It is also the largest one available: 640×480.** All eighteen are early phone photographs, so
+it is not upscaled and not cropped to a hero shape; it keeps 4:3 and sits in a column narrow
+enough to carry it. **If Janis has a Stamps 2014 photograph, it is a one-line change** in
+`build/prep_update_images.py`.
+
+### 10.3 The founder portrait — one question, four candidates, on a sheet
+
+There is no verified new photograph of Janis to swap in, so **nothing was swapped**. What the
+library actually contains:
+
+- **988428** is the only item the organisation itself captions **"Janis F. Kearney"**. It is a
+  podium shot and visibly older — different hair, different era.
+- **991765** is a recent colour studio portrait, uploaded 30 December 2025 alongside the New
+  Year message, which is signed *"A Message from Janis F. Kearney, President & Founder."* It
+  carries **no caption, no alt text, no title**, and it is not that post's featured image.
+- **988648** is the same sitter as 991765, in black and white — and it is the portrait §9
+  flagged as the unnamed woman on the 2021 President's Giving Season Message, also signed by
+  Janis.
+- The photo **currently** on the page is the one the Project itself placed under her bio on the
+  live About page, and it is plainly the same woman as 991765 and 988648.
+
+That is strong circumstantial evidence and not a caption, so it stays a question rather than
+becoming an edit. **`PHOTO-DECISIONS.jpg` in this folder puts all four side by side** — one
+glance, one answer. Her answer also closes §9's open question 7: if 991765 is her, then so is
+the 2021 portrait, and that post can finally be captioned.
+
+### 10.4 The house is gone, so the rendering of it is gone
+
+Janis: *"The photo of the house we've used before is no longer relevant because the house has
+been destroyed, and we are raising funds to build from the ground up."*
+
+`rendering.jpg` was a photograph of the architect's rendering **of that house**. It appeared on
+the homepage, the campaign page and the photo gallery. All three are removed, and the file is
+deleted from `assets/` and from `prep_site_images.py` — leaving it in place only invites a
+future edit to reach for it. `poets.jpg` went the same way for the same reason: retired, not
+orphaned.
+
+**Two archival news posts still show the house, and were deliberately left alone** — *Help
+Build the Dr. Maya Angelou Home* (July 2023) and the 2022 rendering in *A Message from our
+Capital Campaign Chair*. Those are dated articles the Project published; rewriting them would
+be editing the record. **They now describe a plan that no longer holds, so Janis should decide
+whether to retire, annotate or leave them.**
+
+The campaign chair's letter on `campaign.html` is a direct quotation describing a renovation,
+so the copy was not touched — its dateline now says what changed: *"Written at the launch of
+the campaign, June 2022, when the plan was to renovate an existing house. That house has since
+been destroyed and the Project is now building from the ground up; her letter is reproduced as
+she wrote it."*
+
+### 10.5 The $600,000 figure was removed, and that is a question, not a decision
+
+Every place the site said **"$600,000 to rehabilitate a 92-year-old property"** described a
+project that no longer exists. Janis's new copy gives the Center's three components, a Fall
+2026 next step and an April 2028 opening — **and no number.**
+
+Rather than carry a rehabilitation budget onto a ground-up build, the figure was dropped from
+the homepage band, the campaign hero, the campaign body and the page's meta description.
+**Nothing replaced it, because nothing was supplied.** This is the first open question below: a
+capital campaign page with no target is a page that cannot be handed to a corporate funder.
+
+The six-item room list ("three classrooms… two offices…") described rooms inside the destroyed
+house and was **replaced, not adapted**, by her three components — museum, youth education
+annex, community events center — in her words.
+
+### 10.6 Two dates in her copy that read as a conflict
+
+Her overview says the Center is established **"in Fall 2026"** and that the goal is to open it
+**"by April 2028."** Both are on the site exactly as she wrote them, in the places she put them
+— Fall 2026 as the next step, April 2028 as the opening. If that is not the intent it is a
+one-line change; nothing was harmonised on her behalf.
+
+### 10.7 Open questions, this pass
+
+1. **What is the capital campaign target for the ground-up build?** The page currently names no
+   figure. This blocks the campaign page more than anything else here.
+2. **The updated funders list** she offered to send.
+3. **The updated Executive and Advisory Board directory** — the note says "see updated
+   directory"; nothing was attached, so the current eleven / eleven / four roster stands.
+4. **Which founder portrait** — see `PHOTO-DECISIONS.jpg`.
+5. **A Stamps 2014 Day of Remembrance photograph**, if one exists outside the website.
+6. **The two archival posts that still show the house** — retire, annotate, or leave.
+7. Everything still open from §6 — the Givebutter URL, the PO Box digits (241792 vs 241972),
+   the reception start time, partner logo approval, the 2021 portrait's sitter, the four news
+   posts with no body.
+
+Measured after this pass: **21 pages, 0 broken internal links, exactly one `<h1>` each, 0
+heading-order skips, 0 images without alt text (78 images), 0 missing image files, 524 internal
+link references resolving.** Still one stylesheet and one script. Assets **2,959 KB across 33
+files** — five photos added, two retired.

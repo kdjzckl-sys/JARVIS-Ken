@@ -113,3 +113,21 @@ mark `dormant` and leave it.
   `917-703-1115` and Ryan McNeilly `917-704-4995`. **Three variants across three threads.**
   **Resolve the live number before any of these moves to phone** — this one is provably malformed.
 - **`pirate_overlap: true`** on the unverified Seton Hall tie only. **The fund cannot lead with it.**
+
+### ✅ Gate-cleared — `/pitch` score, 2026-09-17
+
+| | MASS | boilerplate | SIGNAL | ask cost | verdict |
+|---|---|---|---|---|---|
+| **This draft** | **8** | 0% | **74** | **1 min** | **SEND** |
+
+*(`py -3 os/career/outreach/score.py <file> --level vp`)*
+
+**Compare to what Kenneth actually sent him on 2026-02-28** — *"Hey Anthony, how are things going?
+How's your availability for a call/coffee chat this upcoming week? I'm typically available Monday
+through Friday from 12:00–1:00 PM and 4:00–5:00 PM"* — **which went verbatim to four other people
+inside nine minutes and got zero replies from the finance half of that batch.**
+
+That message asked a trader who had already cleared a Friday morning for **another** unbounded
+time commitment, named no reason, and referenced nothing that had happened between them.
+**The draft above asks for one line and opens by admitting the no-show.** That is the difference the
+gate is measuring.

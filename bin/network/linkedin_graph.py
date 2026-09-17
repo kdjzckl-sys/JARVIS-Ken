@@ -162,9 +162,19 @@ def crm_slugs():
     return out
 
 
+# Credentials and generational suffixes ride in the LinkedIn NAME fields, not the title:
+# "Albert Savastano, CFA, CPA", "Jake Melillo, MBA", "Paul Brignola Jr". A naive slug turns
+# those into `albert-savastano-cfa-cpa`, which matches no contact file — so the person reads
+# as MISSING when the CRM has had them all along. That is this tool's own version of the
+# exact failure it was built to catch, and it inflates the gap rather than hiding it.
+SUFFIX = re.compile(
+    r"\b(cfa|cpa|mba|caia|frm|cfp|phd|md|jd|esq|jr|sr|ii|iii|iv)\b\.?", re.I)
+
+
 def slug(first, last):
-    s = ("%s-%s" % (first, last)).lower()
-    return re.sub(r"[^a-z0-9-]", "", s.replace(" ", "-"))
+    s = SUFFIX.sub("", "%s-%s" % (first, last)).lower()
+    s = re.sub(r"[^a-z0-9-]", "", s.replace(" ", "-"))
+    return re.sub(r"-{2,}", "-", s).strip("-")
 
 
 def thread_state(name, msgs_by_person):
@@ -315,17 +325,84 @@ def cmd_thread(a):
     return 0
 
 
+def cmd_replies(a):
+    """Kenneth's MEASURED LinkedIn outcomes, by recipient class.
+
+    `os/career/outreach/README.md` opens with "This lane has sent zero emails" and records
+    three pre-instrumentation first touches that "cannot be backfilled."
+
+    **They can.** The export carries every message with a timestamp and a direction. This is
+    the only outcome data Kenneth owns, and it is about the channel he actually uses.
+
+    Read the caveats under the table before quoting any number from it.
+    """
+    conns, msgs = load(find_export(a.export))
+    people = {("%s %s" % ((c.get("First Name") or "").strip(),
+                          (c.get("Last Name") or "").strip())).strip(): c for c in conns}
+    conv = {}
+    for m in msgs:
+        conv.setdefault(m.get("CONVERSATION ID"), []).append(m)
+
+    def cls(name):
+        c = people.get(name)
+        if not c:
+            return "not-a-connection"
+        blob = (c.get("Company") or "") + " " + (c.get("Position") or "")
+        if not FIRMS.search(blob):
+            return "other"
+        pos = c.get("Position") or ""
+        if MARKETS.search(pos) and not OFF_DESK.search(pos):
+            return "bank-MARKETS"
+        return "bank-SENIOR" if SENIOR.search(pos) and not OFF_DESK.search(pos) else "bank-other"
+
+    sent, got = {}, {}
+    for ms in conv.values():
+        ms.sort(key=lambda m: m.get("DATE") or "")
+        if not ms or (ms[0].get("FROM") or "").strip() != ME:
+            continue                      # they opened it; not an outcome for Kenneth's copy
+        other = next(((m.get("TO") or "").strip() for m in ms
+                      if (m.get("TO") or "").strip() != ME), None)
+        if not other:
+            continue
+        k = cls(other)
+        sent[k] = sent.get(k, 0) + 1
+        if any((m.get("FROM") or "").strip() == other for m in ms):
+            got[k] = got.get(k, 0) + 1
+
+    print("  KENNETH-OPENED LINKEDIN THREADS — measured, from his own export\n")
+    print("  %-18s %6s %8s %7s" % ("recipient class", "sent", "replied", "rate"))
+    order = ["bank-MARKETS", "bank-SENIOR", "bank-other", "other", "not-a-connection"]
+    for k in order:
+        if sent.get(k):
+            print("  %-18s %6d %8d %6.0f%%" % (k, sent[k], got.get(k, 0),
+                                               100.0 * got.get(k, 0) / sent[k]))
+    ts, tg = sum(sent.values()), sum(got.values())
+    print("  %-18s %6d %8d %6.0f%%" % ("TOTAL", ts, tg, 100.0 * tg / max(ts, 1)))
+    print("""
+  READ THIS BEFORE QUOTING ANY NUMBER ABOVE.
+  * A REPLY IS NOT AN OUTCOME. Of the senior-bank replies on record, one produced an
+    in-person meeting, one a phone call, one a call that was booked and then cancelled by
+    Kenneth, and one a bare emoji. Those are four different things in one column.
+  * THE POPULATION IS SELF-SELECTED. Kenneth chose every recipient. This measures the
+    people he decided to write to, not "finance professionals."
+  * THE BANDS ARE SMALL. Direction usable, level not — the same caveat levels.json already
+    carries for its n=6,337 dataset, and it applies here with far fewer rows.
+  * IT IS LINKEDIN, NOT EMAIL. The lane's email ledger really is empty. This does not
+    backfill it and must never be quoted as an email reply rate.""")
+    return 0
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("cmd", choices=["gap", "stats", "firm", "thread"])
+    ap.add_argument("cmd", choices=["gap", "stats", "firm", "thread", "replies"])
     ap.add_argument("rest", nargs="*")
     ap.add_argument("--export", help="path to a specific Complete_LinkedInDataExport_*.zip")
     ap.add_argument("--markets", action="store_true", help="gap: markets/trading seats only")
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--csv", action="store_true", help="gap: also write areas/network/graph-gap.csv")
     a = ap.parse_args()
-    return {"gap": cmd_gap, "stats": cmd_stats,
-            "firm": cmd_firm, "thread": cmd_thread}[a.cmd](a)
+    return {"gap": cmd_gap, "stats": cmd_stats, "firm": cmd_firm,
+            "thread": cmd_thread, "replies": cmd_replies}[a.cmd](a)
 
 
 if __name__ == "__main__":

@@ -66,12 +66,32 @@ def main() -> int:
                          epochs=int(_flag("epochs", 400)),
                          start=_flag("start", None),
                          verbose=not as_json)
+        # PERSIST THE SCORECARD HERE, NOT ONLY IN backtest.py's __main__.
+        # The write used to live exclusively under `if __name__ == "__main__"`,
+        # so `python backtest.py` wrote models/backtest.json and the documented
+        # front doors -- `cli.py backtest` and `cli.py all` -- did not. The
+        # result was a trained model with no score beside it: lib/fed.ts types
+        # the score as `Score | null` and degrades quietly, so /fed rendered a
+        # forecast with no accuracy, no baselines and no calibration. A
+        # prediction without its baselines is the exact thing this engine's
+        # README says it exists not to be.
+        backtest.OUT.parent.mkdir(parents=True, exist_ok=True)
+        backtest.OUT.write_text(json.dumps(r, indent=1), encoding="utf-8")
+
         if as_json:
             r.pop("preds", None)
             print(json.dumps(r, indent=1))
         else:
             backtest.confusion(r["preds"])
             backtest.worst(r["preds"])
+            print("\n  written: %s" % backtest.OUT)
+            if _flag("start", None):
+                # The artifact records its own from/to, but a narrowed run
+                # silently replacing the full-history scorecard is how a
+                # dashboard ends up quoting a number nobody meant to publish.
+                print("  NOTE: --start was set, so this scorecard covers a"
+                      " NARROWED window. Re-run without --start to restore the"
+                      " full-history score.")
 
     if cmd in ("predict", "all"):
         import predict

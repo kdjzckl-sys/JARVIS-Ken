@@ -69,9 +69,10 @@ var OA_SEATS = [
   }
 ];
 
-function oaSeatNames() {
-  return OA_SEATS.map(function (s) { return s.name; });
-}
+// NOTE ON FUNCTION ORDER: buildOfficerApplication is declared FIRST on purpose.
+// The Apps Script IDE defaults its Run selector to the first function declaration
+// in the file, and the helpers below are not things you ever want to run by hand.
+// Hoisting makes the order irrelevant to JavaScript; it is only about that menu.
 
 function buildOfficerApplication() {
   var TITLE = 'Unity Trendsetters — Officer Application (2026–27)';
@@ -390,6 +391,10 @@ function buildOfficerApplication() {
   Logger.log(out);
   try { SpreadsheetApp.getUi().alert(out); } catch (err) { /* no UI when run from the editor */ }
   return out;
+}
+
+function oaSeatNames() {
+  return OA_SEATS.map(function (s) { return s.name; });
 }
 
 /**

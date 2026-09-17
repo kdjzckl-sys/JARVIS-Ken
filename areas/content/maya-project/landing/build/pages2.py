@@ -19,8 +19,8 @@ ABOUT = f"""
     <p class="eyebrow">About us</p>
     <h1>The history of the Celebrate! Maya Project</h1>
     <p class="lede">It began in Stamps, Arkansas &mdash; the town Maya Angelou called home
-      for much of her childhood &mdash; with the first and only public recognition of her
-      life and her passing.</p>
+      for much of her childhood &mdash; with Arkansas' first and only recognition of
+      Dr.&nbsp;Angelou's life and contributions.</p>
   </div>
 </section>
 
@@ -178,7 +178,7 @@ CAMPAIGN = f"""
   </div>
 </section>
 
-<section class="band">
+<section class="band-sm">
   <div class="wrap prose rv">
     <h2>We need your help</h2>
     <blockquote>Never before has the Celebrate! Maya Project had a place to call our own.
