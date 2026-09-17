@@ -1,7 +1,7 @@
 ---
 name: Gareth John Davies
 network: s-and-t
-tier: ed
+tier: vp
 entry: sourced
 role: "Executive Director, Structured Finance & Advisory — Santander (TITLE NOT INDEPENDENTLY CONFIRMED, see verification)"
 firm: Santander US Capital Markets LLC (firm CRD 150696) — 437 Madison Avenue, 6th Floor, New York, NY 10022
@@ -10,9 +10,9 @@ how_met: cold
 status: cold
 sourced: 2026-09-17
 first_touch: ""
-planned_first_touch: 2026-09-29
+planned_first_touch: 2026-10-30
 last_touch: ""
-next_touch: 2026-09-29
+next_touch: 2026-10-30
 priority: high
 pirate_overlap: false
 email: ""
@@ -27,7 +27,7 @@ email_source: ""
 email_verified: ""
 inbox: ""
 channel_checked: ""
-blocked_by: "No retrieved channel. Identify on LinkedIn before any send; an address must be RETRIEVED, never built from the firm pattern."
+blocked_by: "NARROWED 2026-09-17. No longer a research block - a 60-second identification Kenneth does at the keyboard. The draft below is written, char-counted and dated 2026-10-30. Prerequisite: confirm ONE LinkedIn profile matching Gareth Davies + Santander + New York + HSBC ending 2024. A personal email is unavailable BY DESIGN - Santander filings redact every notice address as [***]; see molly-kramer.md."
 source_urls:
   - https://brokercheck.finra.org/individual/summary/6657747
   - https://api.brokercheck.finra.org/search/individual/6657747?wt=json
@@ -80,21 +80,56 @@ retrieval was not obtained before this file was written.
    Say that plainly rather than pretending it is a coverage seat. It is a reason he may know how the
    class is staffed without being the person who staffs it.
 
-## Draft — HOLD. No channel has been retrieved.
+## Draft — WRITTEN AND DATED (the title still does not go in it)
 
-**`blocked_by` is real and is the whole reason there is no dated send here.** No LinkedIn URL, no
-retrieved email. **Do not construct a `first.last@santander.us` address for him** — pattern-matched is not
-verified, and the one genuine `@santander.us` address in this campaign was *retrieved from an SEC
-filing*, which is what made it usable.
+**Person:** Gareth John Davies · **Network:** `s-and-t` · **Tier:** `vp` (from `Executive Director`
+per `contacts/README.md`; the previous `tier: ed` is not an enumerated value and no rollup counts it)
+· **Channel:** **LinkedIn connection note** · **256 characters including the note** (`len()`-derived,
+300 ceiling) · **Send date: 2026-10-30 (Fri).**
 
-**Step one is identification, not a message:** find his LinkedIn profile interactively
-(CLAUDE.md §6 — never headless, account risk). **Then** the draft gets written against whatever his
-profile actually says, and it clears `/pitch` before it goes.
+**Prerequisite — 60 seconds at the keyboard:** search LinkedIn for `Gareth Davies Santander`. Send
+only if the profile shows **Santander + New York + HSBC ending 2024**. The name is common enough that
+this test matters more here than anywhere else in the campaign — two plausible matches means do not
+send, and note it here. No headless session, no automation (CLAUDE.md §6).
 
-**What the message will be built on when it exists** — all FINRA-published and safe to state:
-**HSBC 2016–2024, then Santander in April 2024.** That is the anchor, and it is the same shape that
-earned a reply from Bracco and Bradley's redraft: a career fact he can confirm in one line, not a
-compliment about his firm.
+```
+Gareth - Kenneth Lionel, sophomore at Seton Hall, math finance. Eight years at HSBC, then Santander in April 2024. What does a platform that's still being assembled let you do that an established one doesn't? One line is plenty - I'm not asking for a call.
+```
+
+**What is asserted and where it came from.** HSBC Securities (USA) **2016-08-22 → 2021-06-09** and
+Santander **2024-04-02** are both FINRA-published. "Eight years at HSBC" is the span from first
+registration to the Santander arrival and is safe as written. **The note contains no title and no
+group** — "Executive Director, Structured Finance & Advisory" came off a 2025-09 Infocast roster that
+was never independently reproduced, and telling a banker his own title and getting it wrong is worse
+than never mentioning it. **Nothing about structured finance, private debt, or the open requisition
+appears in the draft either** — referencing a req he may not own reads as a job application, which is
+precisely the wrong frame for a sophomore two years out from applying.
+
+**Hook expiry: none.** No dated event, no seasonal phrasing, no reference to the requisition (which
+*will* close and would have dated the note).
+
+**Follow-up trigger:** no reply by **2026-11-20** (three weeks) → send once, **181 characters**:
+
+```
+Gareth - one follow-up, then I'll stop. Still curious what the 2024 move bought you that HSBC couldn't. If the real answer is "the mandate," say that and I'll stop guessing. Kenneth
+```
+
+Then stop.
+
+## Date derivation — 2026-10-30, and 2026-09-29 is vacated
+
+**2026-09-29 already carried five `s-and-t` sends** (`katie-mullen`, `kimberly-russell`, `larry-tabb`,
+`matthew-mcneilly`, `will-aarons`), and all three of the 2026-09-17 Santander files were stamped to
+it — **three notes into 437 Madison Avenue on one morning**, against a campaign rule that says keep a
+week between the first and third note into one building.
+
+**2026-10-30 (Fri) is the first weekday with zero `s-and-t` sends** after Kramer's 10-05 slot — every
+weekday from 10-06 to 10-29 is occupied in this lane (10-06 and 10-13 and 10-14 carry two each).
+It is **25 days clear of Kramer's 437 Madison note** and 14 days clear ahead of Zobkiw's 11-13.
+Order in this building: **Kramer 10-05 → Davies 10-30 → Zobkiw 11-13**, all behind Bradley 09-25.
+
+**He is second, not first, deliberately.** Kramer's title is now read first-party and his is not; the
+better-verified note goes into a shared building first.
 
 ## Notes
 

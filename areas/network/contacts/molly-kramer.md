@@ -1,18 +1,18 @@
 ---
 name: Molly Deale Kramer
 network: s-and-t
-tier: ed
+tier: vp
 entry: sourced
-role: "Executive Director — Santander US Capital Markets (TITLE NOT INDEPENDENTLY CONFIRMED; group is an INFERENCE, see verification)"
+role: "Executive Director — Santander US Capital Markets (TITLE NOW READ FIRST-PARTY 2026-09-17 in a signature block she signed; DESK is still an INFERENCE, see verification)"
 firm: Santander US Capital Markets LLC (firm CRD 150696) — 437 Madison Avenue, New York, NY 10022
 how_kenneth_knows: ""
 how_met: cold
 status: cold
 sourced: 2026-09-17
 first_touch: ""
-planned_first_touch: 2026-09-29
+planned_first_touch: 2026-10-05
 last_touch: ""
-next_touch: 2026-09-29
+next_touch: 2026-10-05
 priority: high
 pirate_overlap: false
 email: ""
@@ -27,11 +27,12 @@ email_source: ""
 email_verified: ""
 inbox: ""
 channel_checked: ""
-blocked_by: "No retrieved channel. Identify on LinkedIn before any send; an address must be RETRIEVED, never built from the firm pattern."
+blocked_by: "NARROWED 2026-09-17. No longer a research block - a 60-second identification Kenneth does at the keyboard before sending. The draft below is written, char-counted and dated. Prerequisite: open LinkedIn, confirm ONE profile matching Molly Deale Kramer + Santander + New York + Credit Suisse 2018-2023, then send the note as written. A personal email is unavailable BY DESIGN - see the redaction finding."
 source_urls:
   - https://brokercheck.finra.org/individual/summary/6811035
   - https://api.brokercheck.finra.org/search/individual/6811035?wt=json
   - https://efts.sec.gov/LATEST/search-index?q=%22Molly%20Deale%20Kramer%22
+  - https://www.sec.gov/Archives/edgar/data/2079173/000119312525203772/d38750dex11.htm
 ---
 
 # Molly Deale Kramer
@@ -87,24 +88,111 @@ twenty-five years does not, and cannot move a sophomore anyway.
 window: Credit Suisse to 2023-08-21, Santander 2023-08-30. **David Hermer became Head of CIB US in
 August 2023.** These are lift-out hires, and they are FINRA-published dates, not gossip.
 
-## Draft — HOLD. No channel retrieved.
+## The title CLEARED on 2026-09-17. The signature block was opened and read.
 
-**No LinkedIn URL and no retrieved email.** ⚠ **Do not construct a `first.last@santander.us` address for her.** The
-one usable `@santander.us` address in this campaign was *retrieved verbatim from an SEC filing*;
-that is what separates it from a pattern, and no such filing has been read for her.
+The previous version of this file said the single cheapest piece of verification left in this
+campaign was opening one of her filings and reading the signature block. **That was done this run.
+Verbatim, from the exhibit:**
 
-**Identification first, interactively** (CLAUDE.md §6 — LinkedIn is never headless). Then draft,
-then `/pitch`, then send.
+> SANTANDER US CAPITAL MARKETS LLC
+> By: Name:**Ryan Kelley** Title:**Managing Director**
+> By: Name:**Molly Deale Kramer** Title:**Executive Director**
+> Acting individually and as the Representative of the several Underwriters.
 
-**The anchor the message will use, all FINRA-published:** Credit Suisse 2018–2023, Santander
-September 2023. **Nothing about her title, nothing about her desk, nothing about SPACs.**
+Source: `https://www.sec.gov/Archives/edgar/data/2079173/000119312525203772/d38750dex11.htm` — EX-1.1 Underwriting Agreement, **American Exceptionalism Acquisition Corp. A**,
+filed **2025-09-15**, 25,000,000 firm units, Santander as sole Representative. Retrieved and
+de-tagged 2026-09-17.
+
+**`tier: vp` is therefore now derived from a first-party, legally-signed title.** `Executive
+Director` maps to `vp` in `contacts/README.md` — not to the non-enumerated `ed` this file previously
+carried, which no rollup counts. The title may now be stated *internally*. **It still should not be
+recited at her** — nobody needs to be told their own rank — but the file no longer has to hedge it.
+
+### The channel half of that same retrieval FAILED, and it failed permanently
+
+The standing hope was that a filing might also print her address. **It does not, and no Santander
+filing will.** Two independent notice blocks were opened this run:
+
+- This filing's notice block prints **`Attention: Ryan Kelley`** at 437 Madison — **a name, no address.**
+- The Strategy Inc omnibus sales agreement (`https://www.sec.gov/Archives/edgar/data/1050446/000105044626000031/salesagreementex101-finalt.htm`) prints the Santander notice block as
+  **`Fax for notices: 212-407-0930 · Email for notices: [***] [***] · Attention: Craig Wiele, Rob
+  Torres`** — the addresses are **`[***]`-redacted under confidential treatment**, as is every other
+  counterparty's in that exhibit.
+
+**Recorded so no later pass re-spends on it: EDGAR yields Santander TITLES, never Santander EMAILS.**
+
+### One firm address WAS retrieved, and it must not be used
+
+`equity-syndicate@santander.us` is printed verbatim in the same filing's prospectus-delivery legend
+(*"Attention: ECM Syndicate, 437 Madison Avenue, New York, NY 10022, by email at
+equity-syndicate@santander.us, or by telephone at 833-818-1602"*). Real, public, verified.
+
+**It is a deal desk's prospectus-request mailbox, and routing a student's networking note there is a
+bad trade** — it lands in a shared institutional queue, gets read by whoever is on rotation, and
+spends the house's goodwill for nothing. Recorded as firm state only. **`email:` stays empty.
+Channel stays LinkedIn.**
+
+## Draft — WRITTEN AND DATED
+
+**Person:** Molly Deale Kramer · **Network:** `s-and-t` · **Tier:** `vp` ·
+**Channel:** **LinkedIn connection note** · **275 characters including the note** (`len()`-derived,
+300 ceiling) · **Send date: 2026-10-05 (Mon).**
+
+**Prerequisite — 60 seconds at the keyboard, not a research task:** search LinkedIn for
+`Molly Deale Kramer Santander`. Send only if the profile shows **Santander + New York + Credit Suisse
+ending 2023**. Two plausible matches, or an ambiguous one → do not send, and note that here. No
+headless session, no automation, no scripted action (CLAUDE.md §6).
+
+```
+Molly - Kenneth Lionel, sophomore at Seton Hall, math finance. You left Credit Suisse for Santander three weeks after the US CIB build-out started in 2023. Curious what made a platform still being built the better bet than a finished one. One line is plenty - no meeting ask.
+```
+
+**Every factual claim in it is FINRA-published:** Credit Suisse 2018-08-06 → 2023-08-21, Santander
+2023-09-09, and David Hermer became Head of CIB US in August 2023. **No title, no desk, no SPACs, no
+manufactured warmth, and no meeting ask** — the ask costs her one line, which is the only honest
+version of give-before-you-ask a sophomore has to offer a banker.
+
+**Hook expiry: none.** No dated event and no seasonal phrasing; "2023" is a historical fact and does
+not decay.
+
+**Follow-up trigger:** no reply by **2026-10-26** (three weeks — a first-touch retry, not a second
+cadence hit, so it sits inside the 4–8 week `s-and-t` ceiling) → send once, **200 characters**:
+
+```
+Molly - one follow-up and then I'll leave it. Still curious about the 2023 call. If the honest answer is "the team, not the platform," that's the answer I'd expect and it's still useful to me. Kenneth
+```
+
+Then stop. Do not open a third thread, and do not fall back to `equity-syndicate@santander.us`.
+
+**If she goes quiet after that**, the second ECM door in this house is `robert-torres.md`, released
+only on the condition written in that file.
+
+## Date derivation — 2026-10-05, and the old date was a double collision
+
+`2026-09-29` was wrong twice and is vacated:
+
+1. **Five other `s-and-t` sends already sat on 2026-09-29** (`katie-mullen`, `kimberly-russell`,
+   `larry-tabb`, `matthew-mcneilly`, `will-aarons`) — eight in one lane on one day once these three
+   were added. les-00011 fails on the *day*, before the week test is even reached.
+2. **All three 2026-09-17 Santander files were stamped 2026-09-29**, which would have put **three
+   notes into 437 Madison Avenue on one morning.** The campaign's own rule reads *"a week between
+   the first and third note into one building. Do not compress further."*
+
+**2026-10-05 carries zero `s-and-t` sends** (nearest are `mehmet-kinak` 10-02 and `joseph-belfatto` /
+`mayank-saxena` 10-06) and **no 437 Madison touch that week.** It is ten days clear behind
+`david-bradley` (09-25), the last scheduled note into the building.
 
 ## Notes
 
-- **Fifth verified contact at firm CRD 150696.** The one-building cadence rule holds — nothing new
-  into 437 Madison until Bracco (09-18), Ryan McNeilly (09-22) and Bradley (09-25) have landed.
-- **The single cheapest piece of verification left in this campaign** is opening one of her 25
-  filings and reading the signature block. **It would settle her title, and if the filing also
-  prints a `Attn:` / `Email:` line the way `ryan-kelley`'s did, it would settle her channel too** —
-  which under Kenneth's 2026-09-17 channel ruling would make her reachable on the safe channel
-  rather than the restricted one. **That is one retrieval with two payoffs and it has not been done.**
+- **Fifth verified contact at firm CRD 150696**, and **first in send order of the three additions
+  made 2026-09-17** — she is the junior-most (first registered 2018-08-06, eight years in) and the
+  only one of the three whose title has been read first-party. Order: **Kramer 10-05 → Davies 10-30
+  → Zobkiw 11-13**, one per week into one building, all behind Bradley 09-25.
+- **Ryan Kelley (MD, CRD 6356344) is NOT entering the CRM**, though this run read his signed
+  "Managing Director" title on the same signature page as hers. The `md` cap says a new MD enters
+  only when no junior on that desk was reachable — **Kramer is that junior, on that desk, already
+  in, and now dated.** Recorded so a later pass does not "discover" him.
+- **The retrieval this file asked for has been made.** It settled the title and **disproved** the
+  channel half of the same hope — the addresses in those exhibits are `[***]`-redacted. One payoff,
+  not two. Closed; do not queue it again.
+

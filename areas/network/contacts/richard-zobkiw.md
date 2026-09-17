@@ -1,7 +1,7 @@
 ---
 name: Richard Nicholas Zobkiw, Jr.
 network: s-and-t
-tier: ed
+tier: vp
 entry: sourced
 role: "Executive Director, Debt Capital Markets / syndicate — Santander (TITLE AND GROUP NOT INDEPENDENTLY CONFIRMED, see verification)"
 firm: Santander US Capital Markets LLC (firm CRD 150696) — 437 Madison Avenue, New York, NY 10022
@@ -10,9 +10,9 @@ how_met: cold
 status: cold
 sourced: 2026-09-17
 first_touch: ""
-planned_first_touch: 2026-09-29
+planned_first_touch: 2026-11-13
 last_touch: ""
-next_touch: 2026-09-29
+next_touch: 2026-11-13
 priority: high
 pirate_overlap: false
 email: ""
@@ -27,7 +27,7 @@ email_source: ""
 email_verified: ""
 inbox: ""
 channel_checked: ""
-blocked_by: "No retrieved channel. Identify on LinkedIn before any send; an address must be RETRIEVED, never built from the firm pattern."
+blocked_by: "NARROWED 2026-09-17. No longer a research block - a 60-second identification Kenneth does at the keyboard. The draft below is written, char-counted and dated 2026-11-13. Prerequisite: confirm ONE LinkedIn profile matching Richard Zobkiw + Santander + New York. A personal email is unavailable BY DESIGN - Santander filings redact every notice address as [***]; see molly-kramer.md."
 source_urls:
   - https://brokercheck.finra.org/individual/summary/5769983
   - https://api.brokercheck.finra.org/search/individual/5769983?wt=json
@@ -90,20 +90,57 @@ Santander signature block was retrieved and read.
 **So: employment is certain, seniority is plausible, title and desk are unread.** Write none of them
 to him.
 
-## Draft — HOLD. No channel retrieved.
+## Draft — WRITTEN AND DATED, and it is the strongest of the three
 
-**No LinkedIn URL, no retrieved email.** ⚠ **Do not construct a `first.last@santander.us` address for him.**
+**Person:** Richard Nicholas Zobkiw, Jr. · **Network:** `s-and-t` · **Tier:** `vp` (from the reported
+`Executive Director`; the previous `tier: ed` is not an enumerated value) · **Channel:** **LinkedIn
+connection note** · **283 characters including the note** (`len()`-derived, 300 ceiling) ·
+**Send date: 2026-11-13 (Fri).**
 
-**Identification first, interactively** (CLAUDE.md §6 — LinkedIn never headless).
+**Prerequisite — 60 seconds at the keyboard:** search LinkedIn for `Richard Zobkiw Santander`. The
+surname is rare, so this is the cheapest identification of the three. Send only on a Santander + New
+York match. No headless session, no automation (CLAUDE.md §6).
 
-**The anchor, and it is the best one in the target set because it is both FINRA-published and
-genuinely unusual:** *fourteen years at Santander through the Amherst Pierpont merger and the
-rebuild.* **That is a question nobody else on this list can answer and it is not flattery — it is
-the one thing his record says about him that a stranger could not guess.**
+```
+Richard - Kenneth Lionel, sophomore at Seton Hall, math finance. You're the only person I can find who was at Santander before the 2023 rebuild - Investment Securities, through the Amherst Pierpont merger. From inside, what actually changed about the US platform? One line is plenty.
+```
 
-**The question the draft will carry, when a channel exists:** what changed about the US platform
-between Santander Investment Securities and SanCap — because a sophomore reading the programme page
-sees a bank that looks like it appeared in 2023, and he is the evidence that it did not.
+**Why this is the best-constructed note in the campaign.** Every other Santander first touch has to
+ask a version of "why did you join." His record makes that question impossible — **he never joined.**
+Santander Investment Securities Inc. from **2012-02-23**, continuous through the **2023-02-06**
+re-registration at CRD 150696 when SanCap was formed out of the merger with Amherst Pierpont. That is
+FINRA-published, it is genuinely unusual, and **a stranger could not have guessed it**, which is the
+whole test for whether a cold note earns a reply. It is also not flattery — it is a question only he
+can answer.
+
+**What is deliberately absent:** no title, no desk, no DCM, no syndicate. `extro` reported
+`Executive Director` in DCM across ten signed filings; JARVIS's full-text search on the surname
+returned 263 hits dominated by unrelated issuers (RBC, XOMA, MetLife) and **no Santander signature
+block was read for him.** Employment is certain; title and desk are unread. None of the three
+appears in the note.
+
+**Hook expiry: none.** A 2012 start date and a 2023 merger are historical facts.
+
+**Follow-up trigger:** no reply by **2026-12-04** (three weeks) → send once, **174 characters**:
+
+```
+Richard - one follow-up, then I'll stop. Even a one-word answer on whether the merger changed the platform or just the letterhead would settle what I'm reading wrong. Kenneth
+```
+
+Then stop.
+
+## Date derivation — 2026-11-13, and 2026-09-29 is vacated
+
+**2026-09-29 already held five `s-and-t` sends** and all three Santander files were stamped to it —
+three notes into 437 Madison on one morning, against the campaign's one-week-per-building rule.
+
+**2026-11-13 (Fri) carries zero `s-and-t` sends** (nearest: `erin-lyons` 11-12, `vineer-bhansali`
+11-16) and **no other 437 Madison touch that week.** It is 14 days clear of Davies (10-30). Building
+order: **Kramer 10-05 → Davies 10-30 → Zobkiw 11-13.**
+
+**He is third on verification strength and not on interest — that judgement is unchanged and is worth
+restating, because his note is the best-written of the three.** If either earlier thread produces a
+reply, consider moving him up rather than waiting on the date.
 
 ## Notes
 

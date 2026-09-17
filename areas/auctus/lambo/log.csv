@@ -1204,3 +1204,17 @@ date,company,event,from_stage,to_stage,acv,source,notes
 2026-09-17,Stanton Company REALTORS,correction,lost,won,3000,bmw:2026-06-06-nj-nymetro-re-expansion-dated-signals-50,Stage corrected lost->won (6th recurrence); reconcileStagesFromLog fix from 09-13 still not holding; ESCALATE Stark: staleReconcile.mjs replaying stale 09-01 lost row over every won correction; file is closed-won at ACV 3000
 2026-09-17,EFK Group,note,,,,lambo,09-02 meeting outcome still unlogged 15d later; next_touch updated to 2026-09-17; call Randy 609-393-5838 today to capture outcome: proposal or close-lost
 2026-09-17,Brown Harris Stevens NJ - Hoboken,note,,,,lambo,Proposal built 22d ago never sent; Richard Woodhold 551-655-4130 call overdue; next_touch updated to 2026-09-17; call after 1pm to confirm send
+2026-09-17,"Smolin, Lupin & Co., LLC",drafted,,apex,,apex,areas/auctus/apex/drafts/smolin-lupin.md
+2026-09-17,"Peachy Corp.",drafted,,apex,,apex,areas/auctus/apex/drafts/peachy-corp.md
+2026-09-17,"Flaherty Salmin CPAs",drafted,,apex,,apex,areas/auctus/apex/drafts/flaherty-salmin.md
+2026-09-17,"Heritage Abstract Company",drafted,,apex,,apex,areas/auctus/apex/drafts/heritage-abstract.md
+2026-09-17,"Argand Partners, LP",drafted,,apex,,apex,areas/auctus/apex/drafts/argand-partners.md
+2026-09-17,"Saw Mill Capital L.L.C.",drafted,,apex,,apex,areas/auctus/apex/drafts/saw-mill-capital.md
+2026-09-17,"Buffamante Whipple Buttafaro, P.C.",drafted,,apex,,apex,areas/auctus/apex/drafts/buffamante-whipple-buttafaro.md
+2026-09-17,"Piaker & Lyons, P.C.",drafted,,apex,,apex,areas/auctus/apex/drafts/piaker-lyons.md
+2026-09-17,"SKC & Co. CPAs LLC",drafted,,apex,,apex,areas/auctus/apex/drafts/skc-co.md
+2026-09-17,"Goldstein Lieberman & Company LLC",drafted,,apex,,apex,areas/auctus/apex/drafts/goldstein-lieberman.md
+2026-09-17,"Protegrity Advisors",drafted,,apex,,apex,areas/auctus/apex/drafts/protegrity-advisors.md
+2026-09-17,"Lougen, Valenti, Bookbinder & Weintraub LLP",drafted,,apex,,apex,areas/auctus/apex/drafts/lougen-valenti.md
+2026-09-17,"Cullen & Danowski LLP",drafted,,apex,,apex,areas/auctus/apex/drafts/cullen-danowski.md
+2026-09-17,"Whittemore, Dowen & Ricciardelli LLP",drafted,,apex,,apex,areas/auctus/apex/drafts/whittemore-dowen-ricciardelli.md
