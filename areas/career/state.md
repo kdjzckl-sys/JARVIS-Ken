@@ -326,3 +326,15 @@ closed, and today it did not recover either.**
     before it closed? Correct `applied:` either way.
 12. **BMO Recruiter Insights (2026-09-24)** still returns *"The event has already ended"* for a future
     date. Needs a real browser render, out of reach here. **Not asserted either way.**
+
+---
+
+## Open threads — 2026-09-17 (from inbox-processor)
+
+**Santander 2027 campus cycle started 2026-09-17.** Workday Req1613138: "2027 Investment Banking Summer Associate Program - New York" (Madison Ave Corp, postedOn 2026-09-17, endDate 2026-12-21). ⚠ This is the MBA ASSOCIATE req, not a sophomore analyst req — Workday `searchText:"Sophomore"` still returns 0. Daily poll now active: `bin/career/workday.py watch`. hunter owns `areas/career/roles/santander-2027.md`; `revisit: 2026-09-18`.
+
+**Core-school list IS in the req body (verified verbatim):** *"Non-Core School: Friday, November 13th. Core School (Chicago Booth, Cornell Johnson, NYU Stern, UVA Darden, UPenn Wharton): Review your school's website."* Non-core is NOT excluded — it is LATER. Seton Hall is non-core. This is the MBA program's rule — do NOT read across to a sophomore req as fact until that req body is read.
+
+**Santander platform context:** every verified Santander CIB contact arrived within ~3 years (2023–2026 lift-outs: Kelley, Kramer from Credit Suisse; Davies from HSBC; Bradley from Jefferies; Ryan McNeilly from Truist; Bracco from Wells Fargo). Hermer became Head of CIB US Aug 2023. "Why Santander" is a live, specific question to these people — the Bradley draft already asks it correctly.
+
+**Outreach layer premise corrected:** `os/career/outreach/README.md` claims three pre-instrumentation touches "cannot be backfilled" — they can. The LinkedIn export has every message with timestamp and direction. Measured: 213 Kenneth-opened threads, 89 replies, 42% reply rate. Markets/desk seats 40% (n=10). `levels.json` stays `ratified_by_kenneth: false`; direction is usable but level is not. Kenneth's call whether this enters the model. (See also [DECIDE] in inbox.)

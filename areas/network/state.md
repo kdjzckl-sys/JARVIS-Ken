@@ -4722,3 +4722,35 @@ message until first-party confirmed), Office of the New York City Comptroller
 - **Extro is not a task manager.** It owns relationship state — who exists, what
   was said, who's gone quiet. Recording that a deadline is 2026-11-01 is CRM
   state; nagging Kenneth about it on 10-28 is not.
+
+---
+
+## Open threads — 2026-09-17 (from inbox-processor)
+
+**Santander CIB campaign launched.** extro (2026-09-17) found 3 new VP/ED-tier contact files with employment FINRA-verified but titles NOT confirmed: `gareth-davies.md` (CRD 6657747, HSBC→Santander Apr 2024), `molly-kramer.md` (CRD 6811035, 8 yrs, junior-most), `richard-zobkiw.md` (CRD 5769983, 14 yrs, ONLY non-lift-out). All three at 437 Madison, Active, zero disclosures — each file says so and forbids asserting a title. All three blocked on unretrieved channel. Cheapest remaining retrieval: open one of Molly Kramer's 25 SEC filings for a signature block (title) or Email line. See `JARVIS/wiki/raw/agents/extro/2026-09-17-santander-the-crm-was-not-the-network.md`.
+
+**Santander MD push schedule (do not compress):** Bracco Fri 09-18 · Ryan McNeilly Tue 09-22 · Bradley Fri 09-25. One week first-to-third note into 437 Madison. Plan: `areas/network/campaigns/2026-09-santander-md-push.md`.
+
+**DO NOT cold-message David Hermer** (Head of CIB US, Santander). `levels.json` routes that seat INSTITUTIONAL ONLY: a Hall Street Fund speaker invite from pirate, never a student time-ask from extro, and never inside this two-week window.
+
+**Sourcing limits proven:** FINRA cannot enumerate a Santander firm roster (individual search is name-keyed). `santandercib.com/about-us/our-team` 403s. `santanderus.com/leadership` works (31 names incl. David Hermer). LinkedIn is the only real roster surface and is interactive-only.
+
+**Pattern worth keeping:** every verified Santander CIB contact arrived within ~3 years (Kelley+Kramer Aug/Sep 2023, Davies Apr 2024, Bradley Jul 2024, Ryan McNeilly Nov 2025, Bracco Feb 2026). Hermer became Head of CIB US in Aug 2023; the US platform was built by lift-out. "Why Santander" is a live question for these people, not a generic one.
+
+**RECOVERED: Anthony Rizzo, J.P. Morgan Cross Asset Derivatives Trader** — replied to cold message in 11 minutes, offered a call, agreed Fri 11am. Kenneth cancelled two days out, promised time slots, never sent them. Phone given as `917703115` (nine digits — check). Draft at `areas/network/contacts/anthony-rizzo.md` opens with an apology; gate-cleared SEND. Task in inbox.
+
+**RECOVERED: Albert Savastano, Director Financials Research, Lazard AM** — the ONLY contact Kenneth has met in person. Replied in 4 minutes, gave mobile, hosted at 30 Rockefeller Center 2026-03-19. Dormant 6 months. Draft ships as template with two slots (Kenneth must fill what actually changed). File: `areas/network/contacts/albert-savastano.md`.
+
+**CRM gap:** 1,124 LinkedIn connections; 202 at a named bank/fund/market-maker; exactly 1 had a contact file before this pass (Aidan Kelly, Goldman); 201 missing. 7 files after this pass. 12 of the missing have REPLIED to Kenneth; 3 sit on a trading desk. New Class C tool: `bin/network/linkedin_graph.py` (gap/stats/firm/thread/replies — no model, no keys, no network).
+
+**st-emails.json WARNING:** 8 drafts addressed to pattern-built `first.last@jpmorgan.com` addresses (`email_status: "pattern"`) — constructed, not retrieved, which the CRM refuses everywhere else. Kenneth has live reply threads with two JPMorgan traders (Rizzo, Losavio) and three other JPM people. That queue is aimed at the wrong door. Not edited; Kenneth's call.
+
+**P0 FIXED — CRM harvester fabrication bug:** `bin/network/apply_findings.py` had scraped `gareth.davies@santander.us`, `molly.kramer@santander.us`, `richard.zobkiw@santander.us` from the *"Do not construct…"* clause in each new contact file, marked them `channel_verified: verified`. FIXED: new `IMPERATIVE_BAN` outranks `EXONERATE` in the precedence. Blast radius: exactly 3 of 39 harvested files; 36 re-checked clean. New suite `bin/network/test_apply_findings.py` (10 cases). All 3 files cleared to `email: ""` / `channel_verified: none`.
+
+**Harvester rule going forward:** any future enricher MUST write a guess to `email_pattern:`, never to `email:`, and must NEVER raise `channel_verified` on something it did not retrieve itself. `email_pattern:` exists as a separate field precisely so a hypothesis can be stored without becoming a channel.
+
+**NOT entered (institutional only — record so a later pass does not re-source):** Bryan Carlson (Head of M&A, CRD 5218572) and Prescott Johnson (Head of US Power & Renewables, CRD 5805535) — both Active at 150696, New York. Route: pirate speaker/judge invite, never a cold student ask.
+
+**Ryan C Kelley email retrieved** (`ryan.kelley@santander.us` from KRAKacquisition Corp EX-10.2 SEC filing 2026-02-02). ⚠ From a NOTICES CLAUSE, not a signature block — NO TITLE confirmed. Published phone (917) 913-0643 ruled out as a channel per `fatal_rules`. Not promoted into the target set — a clean channel is not a reason to jump the tier.
+
+**Santander alumni fact:** Matthew McNeilly (`areas/network/alumni/unverified.md`) was listed as "corporate treasury at Xerox" off a 2006 magazine note, ranked below every wealth name. He is Managing Director, Debt Capital Markets, HSBC Securities, and Kenneth's first-degree connection since 2025-12-04 — never messaged. pirate owns that alumni file. Update needed.
