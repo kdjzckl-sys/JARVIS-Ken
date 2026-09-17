@@ -1,0 +1,22 @@
+{
+  "id": "auctus-your-tanker-washed-out-the-certificate-318e8c",
+  "slug": "your-tanker-washed-out-the-certificate",
+  "title": "Your tanker washed out. The certificate never billed.",
+  "brand": "auctus",
+  "template": "stat",
+  "platforms": [
+    "linkedin",
+    "instagram"
+  ],
+  "status": "rendered",
+  "caption": "They thought they had a paperwork problem. They had a washout-to-invoice seam.\nThe bay operator prints the wash certificate the moment the tanker clears the bay, not at the yard's month-end billing run. Someone invoices that carrier seven washouts running after the certificate printed, and the wash record was never missing — it was signed and sitting in the same certificate stack the whole time.\n→ @auctussystemsandops (//washoutgap)",
+  "hashtags": [
+    "#tankwash",
+    "#bulktransport",
+    "#opsautomation",
+    "#agenticAI",
+    "#logisticsops"
+  ],
+  "createdAt": "2026-09-17T16:03:42.695Z",
+  "updatedAt": "2026-09-17T16:03:42.695Z"
+}

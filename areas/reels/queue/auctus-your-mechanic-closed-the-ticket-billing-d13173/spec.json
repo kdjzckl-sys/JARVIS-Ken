@@ -1,0 +1,21 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "Your mechanic closed the ticket. Billing never followed.",
+  "stat": {
+    "value": "Repaired ≠ Invoiced",
+    "label": "Completed fleet repair tickets matched to client invoice, per truck",
+    "imagePrompt": "dark cinematic roadside diesel mechanic working under a semi truck at night with a tablet and toolbox nearby, minimal, no faces, moody violet lighting"
+  },
+  "outro": "Comment the last repair ticket that closed but never got billed. I'll send the ticket-close trigger, the invoice match, and the agent that runs it. (//fleetfix)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought they had a technician problem. They had a ticket-close-to-invoice seam.\nThe mechanic closes the repair ticket on the tablet the moment the truck's back on the road, not at the shop's month-end reconciliation. Someone invoices that fleet client five trucks running after the ticket closed, and the repair note was never missing — it was logged and sitting in the same tablet app the whole time.\n→ @auctussystemsandops (//fleetfix)",
+  "hashtags": [
+    "#fleetmaintenance",
+    "#mobilemechanic",
+    "#opsautomation",
+    "#agenticAI",
+    "#truckingops"
+  ]
+}
