@@ -98,6 +98,63 @@ every wrap count wrong.
 
 ---
 
+## The talk track
+
+A deck is a file. A deck plus its talk track is a session someone else could run, and
+the difference lives entirely in the notes pages — the one surface the room never sees.
+
+`hsftheme.notes(slide, text)` writes it; `Workshop.notes(text)` and `Keynote.notes(text)`
+wrap it and default to the **most recently added slide**, which is what lets the
+archetypes that build their own slide (`title_slide`, `divider`, `closer` — none of them
+hand a slide back) take notes the same way as everything else.
+
+`research_101.py` keeps its whole track in one `TALK` dict at the end of the script,
+keyed by **physical slide index** — 1-based, dividers and closer included, which is *not*
+the printed page number in the footer. Keeping it in one block rather than sprinkled
+through the build means you can run an eye down the entire hour, check the clock math,
+and see where the cuts are without scrolling past layout code. The build raises if any
+slide is missing a track.
+
+Conventions that make it readable under lights:
+
+- Every block opens `[NN] TITLE -- <budget> -- running <clock>`, so at any moment you
+  know whether you are ahead or behind without doing arithmetic.
+- `DO / SAY / ASK / BEAT / WATCH / NEXT` prefixes. `SAY` is sayable verbatim; `NEXT` is
+  the transition line, which is where most sessions actually stumble.
+- Slides that can be dropped for a shorter slot are marked `** CUT-IF-SHORT ** `. The
+  research deck budgets 60:00 and cuts to ~52:00 by dropping slides 16, 19 and 24.
+
+Notes live on a separate part from the slide, so they add nothing to the canvas and
+`audit.py` does not see them.
+
+---
+
+## runsheet.py
+
+The paper backup, for the lectern that mirrors your screen instead of extending it and
+leaves you with no presenter view at all.
+
+```powershell
+py runsheet.py "<deck.pptx>"                    # picks up <deck>.pdf for thumbnails
+py runsheet.py "<deck.pptx>" --pdf "<x.pdf>"    # or name the PDF
+py runsheet.py "<deck.pptx>" --no-thumbs        # text only
+```
+
+Reads the notes back out of the **built** deck (so it can never drift from what you will
+actually present), pairs each with a thumbnail rasterized from the rendered PDF, and
+writes one self-contained `.html` beside the deck — print it from the browser for a PDF.
+If the PDF page count does not match the slide count it drops the thumbnails rather than
+pairing slide 14's picture with slide 13's notes.
+
+**PowerPoint's own notes-pages export is not used, deliberately.**
+`ExportAsFixedFormat` with `ppPrintOutputNotesPages` is the obvious path and it does not
+bind from PowerShell — the COM adapter, `InvokeMember` and `CallByName` each fail
+differently on its trailing optional `MsoTriState` arguments (ending at
+`DISP_E_TYPEMISMATCH`). Reading the `.pptx` directly needs no Office at all and lays the
+page out the way a presenter actually reads it.
+
+---
+
 ## prep_logo.py
 
 `logo_paper.png` and `logo_navy.png` are the mark already flattened onto their template's
