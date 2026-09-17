@@ -383,3 +383,21 @@ later.
   2026-09-02, never actioned), so this adds nothing new to extro's unsent pile — it un-stalls something
   already sitting in it; and the same thread reaches Blackstone second. **Extro drafts it. Hunter does
   not write outreach.**
+- 2026-09-17 - **`endDate` HELD FOR THE THIRD DAY. THIRD CONVERGENT WIDGET READING.**
+  Re-retrieved from the same first-party `/wday/cxs/` endpoint: HTTP 200, **10,356 bytes**,
+  `canApply: true`, `postedOn: "Posted 16 Days Ago"`.
+
+  | Where in the record | 09-15 | 09-16 | **09-17** | Lands on |
+  |---|---|---|---|---|
+  | Structured `endDate` | 2026-09-25 | 2026-09-25 | **2026-09-25 - held** | 2026-09-25 |
+  | `timeLeftToApply` | "9 days left" | "8 days left" | **"7 days left"** | **2026-09-24** |
+  | Description prose | Sept 28 | Sept 28 | **unchanged** | 2026-09-28 |
+
+  **The pull-in from 09-28 to 09-25 has now survived three days of re-reads, so it was a real edit
+  and not a transient render.** And the widget has resolved to **2026-09-24 on three consecutive
+  days** - at three points it is no longer arguable as a rounding artifact.
+  The prose sentence is worth quoting once, because it is why none of this is over-caution:
+  *"We review applications on a rolling basis and reserve the right to close earlier based on
+  volume or role availability."* **Prudential has said in writing that its own published date is a
+  ceiling, not a commitment. Work to 09-24** - 8 days on the structured field, **7 to the working
+  date.**

@@ -2,8 +2,8 @@
 title: Markov Decision Processes
 type: concept
 created: 2026-07-01
-last_updated: 2026-08-25
-sources: [2026-07-01-prospect-theory-behavior-from-bellman-optimality-in-mdps-wit, 2026-07-10-multi-modal-multi-environment-machine-teaching-for-robust-re, 2026-08-25-reinforcing-the-worlds-edge-a-continual-learning-problem-in]
+last_updated: 2026-09-17
+sources: [2026-07-01-prospect-theory-behavior-from-bellman-optimality-in-mdps-wit, 2026-07-10-multi-modal-multi-environment-machine-teaching-for-robust-re, 2026-08-25-reinforcing-the-worlds-edge-a-continual-learning-problem-in, 2026-09-17-social-laws-for-multi-agent-coordination-in-stochastic-envir]
 tags: [reinforcement-learning, decision-theory, ai, control-theory]
 status: stub
 ---
@@ -36,6 +36,10 @@ This pairs with the catastrophic-absorbing-states insight: under a *known* rewar
 
 (2026-08-25-reinforcing-the-worlds-edge-a-continual-learning-problem-in) extends the single-agent MDP setting to decentralized multi-agent Markov games. The joint game is stationary, but the focal agent's effective rewards and dynamics drift as peers update their policies — each peer's policy update induces a new MDP for the focal agent. The invariant core (see [[invariant-core]]) represents reusable structure in successful focal trajectories; the conditioning theorem bounds how fast it degrades: drift ε → coverage loss ≤ ε/p₀ (sharp). This connects the formalism of MDPs to the continual RL literature via a certifiable survival horizon.
 
+## Social-law robustness verification via MDP reduction (arXiv:2609.18929)
+
+(2026-09-17-social-laws-for-multi-agent-coordination-in-stochastic-envir) adds a third use of MDP formalism: verifying that a proposed social law achieves α-robustness in a stochastic, reward-based multi-agent environment. Robustness verification reduces to solving a series of MDPs — each MDP in the series corresponds to a scenario the social law must survive. If the series is solvable with values ≥ α for every agent, the law is α-robust. This makes social-law design a first-class MDP application, using the same tooling (value iteration, policy gradient) as standard RL. See [[social-laws-multi-agent]] and [[alpha-robustness]] for the coordination design concepts this enables.
+
 ## Connections
 
 - [[jarvis]] — multi-agent agentic systems are MDP-grounded or RL-adjacent; catastrophic-state behavior insight applies; reward-learning axis adds alignment methodology; decentralized Markov game framing applies to the JARVIS fleet
@@ -44,3 +48,5 @@ This pairs with the catastrophic-absorbing-states insight: under a *known* rewar
 - [[llm-reward-hacking]] — downstream of IRL: once a reward is learned, it can be exploited; reward hacking is the post-learning failure mode
 - [[invariant-core]] — reusable focal-agent structure whose degradation rate is bounded by the conditioning theorem
 - [[continual-rl-multi-agent]] — problem framing that elevates the MDP non-stationarity to a certifiable continual RL problem
+- [[social-laws-multi-agent]] — coordination rules whose robustness is verified by solving a series of MDPs
+- [[alpha-robustness]] — the utility-retention measure certified by MDP reduction

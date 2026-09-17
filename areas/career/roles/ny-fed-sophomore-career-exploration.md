@@ -458,3 +458,24 @@ not a hidden condition.
   whose structured deadline field is empty and whose only stated date is prose. Prudential's failure mode
   was three fields disagreeing; this one is one field missing. **Neither licenses an inference — on both,
   the employer's own sentence governs.**
+- 2026-09-17 - **BOTH DESKS RE-VERIFIED. 09-28 HOLDS, AND FOR THE FIRST TIME A STRUCTURED FIELD
+  CORROBORATES IT.** Both requisitions re-retrieved first-party from `rb.wd5.myworkdayjobs.com`
+  `/wday/cxs/`, both HTTP 200, both `canApply: true`.
+
+  | Req | Bytes | `endDate` | `timeLeftToApply` | Prose |
+  |---|---|---|---|---|
+  | **R-0000033100** Exec Office / PSA | 16,461 | **`null`** | `null` | *"The application deadline is September 28th, 2026 (11:59 PM EST)"* |
+  | **R-0000033121** Corporate Group | 19,555 | **2026-09-29** | **"11 days left to apply"** | identical sentence |
+
+  **The PSA desk still carries no structured deadline of any kind** - its only date anywhere in the
+  record is that prose sentence, exactly as recorded on 09-16. Unchanged, and not a defect to chase
+  again.
+  **What is new is the second desk.** Corporate Group's countdown reads **"11 days left" from
+  2026-09-17, which resolves to exactly 2026-09-28** - the same date its own prose states and the
+  same date the PSA prose states. Its structured `endDate: 2026-09-29` is the ordinary Workday
+  end-of-window-exclusive artifact, sitting one day past the stated deadline.
+  > **The programme deadline is now corroborated across two requisitions, two artifact classes
+  > (prose and countdown widget) and three independent statements, all landing on 2026-09-28.**
+  > The transferable method: **on a cohort programme where one requisition publishes no structured
+  > date, the sibling requisition is the corroboration.** Read the cohort, not just the
+  > requisition. `closes:` stays **2026-09-28**, `date_confidence: stated`. **11 days.**

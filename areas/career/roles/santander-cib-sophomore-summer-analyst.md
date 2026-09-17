@@ -20,7 +20,7 @@ source_urls:
 lead_urls:
   - https://www.huzzle.com/internships/2025-cib-investment-banking-sophomore-summer-analyst-program-us-393048
   - https://careeredge.bentley.edu/blog/2025/12/01/hot-opportunity-alert-santander-2027-investment-banking-summer-analyst/
-crm_link: ""
+crm_link: areas/network/contacts/chris-bracco.md
 packet: none
 cv_variant: "FINANCE"
 ats: ""
@@ -299,3 +299,45 @@ against a programme page that publishes four sentences would be inventing the po
   CRD 3170349), all at **firm CRD 150696, 437 Madison Avenue**. See `areas/network/contacts/`.
   All three outreach drafts cleared the `/pitch` gate on 2026-09-17. **`crm_link` should be filled
   when hunter next touches this file.**
+- 2026-09-17 (third pass, same day) - **DAILY POLL RUN. STILL NO REQUISITION - AND THE WINDOW IS
+  NOW LIVE.** `POST santander.wd3.myworkdayjobs.com/wday/cxs/santander/SantanderCareers/jobs`,
+  `{"searchText":"Sophomore"}` -> **total 0** (HTTP 200, 66 bytes). `{"searchText":"Summer
+  Analyst"}` -> **total 2**: `2027 Investment Banking Summer **Associate** Program - New York`
+  (Req1613138, still the MBA seat) and an unrelated Dallas model-development associate.
+  **The hub was re-retrieved first-party today** (HTTP 200, 211,986 bytes) and this programme's
+  card still reads **`Application date: September 2026 - October 2026`.**
+
+  > **That window is open right now and there is nothing to apply to.** It is the middle of the
+  > stated window, the programme is confirmed running, and Santander has posted no requisition.
+  > **That is not evidence of a problem** - the prior cycle's sophomore window was a hard ~2-week
+  > slot opening in the final week of September - **but it is the reason the poll runs daily rather
+  > than weekly**, and it is now the single most time-sensitive unresolved item on this employer.
+  > The prior cycle opened **September 29**. That is twelve days away.
+
+- 2026-09-17 (third pass) - **`crm_link` FILLED.** The second-pass log noted that three named,
+  FINRA-verified Santander contacts exist and that *"`crm_link` should be filled when hunter next
+  touches this file."* Done: **`areas/network/contacts/chris-bracco.md`** - MD, Head of
+  Institutional FX Sales, who **took Kenneth's call on 2026-01-06** - with
+  `ryan-mcneilly.md` and `david-bradley.md` alongside him in the CRM.
+  **No new referral ask is being handed to extro.** All three Santander drafts cleared the
+  `/pitch` gate on 2026-09-17 and are **already in extro's unsent pile.** Adding a fourth would
+  grow the exact inventory that is the board's bottleneck. The correct trigger is the requisition
+  posting, not this pass.
+
+- 2026-09-17 (third pass) - **THE JUNIOR PROGRAMME NOW HAS ITS OWN FILE:
+  `santander-cib-summer-analyst-2028.md`.** This file has said for weeks that the junior CIB
+  Summer Analyst Program (**applications January 2027 - March 2027, for Summer 2028 - Kenneth's
+  flagship penultimate cycle**) *"is four months out and it is not on this board as its own file
+  yet."* It is now, scored **64**, `watch`, `revisit: 2026-12-01` (five weeks ahead of the stated
+  open, matching the only observed early-posting interval this employer has given us).
+  **One correction carried across to it:** the desk breakdown - IB / Corporate Banking / Markets
+  S&T / GTB - **appears on no live Santander page.** The hub card and the detail page name no desk
+  at all; the detail page says *"their respective groups"* and stops. The `s-and-t` lane on that
+  file rests on the prior-cycle `Req1531782` ("2027 Markets S&T Summer Analyst") recorded here,
+  **which now 404s and could not be re-retrieved.** It is a defensible bet about where the seat
+  lives, not a retrieved sentence, and it is labelled as such there.
+  **Also re-confirmed first-party: the stale-detail-page pattern this file discovered repeats
+  exactly on the junior programme** - its detail page still serves `January 4, 2026 - March 13,
+  2026` while the hub serves `January 2027 - March 2027`. Two programmes, same failure, same
+  domain. **Rule for this employer, now earned twice: on santander.com the Future Talents hub is
+  the live store and the programme detail page is an archive.**

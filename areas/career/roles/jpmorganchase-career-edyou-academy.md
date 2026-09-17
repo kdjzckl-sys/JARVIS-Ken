@@ -316,3 +316,16 @@ worth less than the ten minutes it cost.**
   estimated date on a rolling requisition. **An estimate is not runway.** This is a ~6-minute
   registration with no cover letter and no essay. **Register, and stop carrying the estimate as though it
   were information.**
+- 2026-09-17 - **RE-VERIFIED. NOTHING CHANGED, AND THAT IS THE POINT.** The JPMorganChase
+  programme page (`/careers/explore-opportunities/programs/career-edyou`) returned HTTP 200 at
+  **122,259 bytes** and a full-text scan for *deadline*, *September*, *applications close* and
+  *applications open* returned **zero matches**. The body is the same four paragraphs - *"a
+  selective, virtual educational program designed for college sophomores in the United States"*,
+  the 2025 stats (1,289 participants, 285 schools, 99%/100% survey lines), and *"a syllabus of
+  virtual sessions that will need to be completed in sequential order over the course of the
+  semester."* The **Register** link is live. The Yello registration form is still a **529-byte
+  client-side shell** - a render wall, not a closure (`les-00003`).
+  **So 2026-09-18 remains `estimated` and has still never been corroborated on a first-party page.**
+  It stays at queue position 2 on that estimate. The honest framing is unchanged and worth
+  repeating once: this is a **~6-minute registration with no cover letter and no essay**, and the
+  cheapest way to stop owning an unverifiable date is to register and delete the question.

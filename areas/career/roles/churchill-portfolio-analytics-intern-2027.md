@@ -390,3 +390,13 @@ returned.** Do not paper over it — they will find out in fifteen seconds.
   left" from 09-16 both resolve to **2026-09-22**. Two reads a day apart converging on one absolute date
   — here the widget is a measurement, not a rounding artifact. `closes:` stays 2026-09-23 on the
   structured field; **work to 09-22.**
+- 2026-09-17 - **THIRD CONSECUTIVE READING, AND THE WIDGET HAS STOPPED BEING INTERESTING.**
+  Re-retrieved first-party from the TIAA `/wday/cxs/` endpoint: HTTP 200, **12,723 bytes**,
+  `canApply: true`, `endDate: 2026-09-23` **held for the third day running**,
+  `timeLeftToApply: "5 days left to apply"`.
+  > **"7 days left" (09-15) - "6 days left" (09-16) - "5 days left" (09-17). Three readings on
+  > three consecutive days, every one of them resolving to 2026-09-22.** Two convergent readings
+  > made the widget credible; three make it boring, which is the only thing you ever want a date to
+  > be.
+  `closes:` stays **2026-09-23** - the structured field is what the employer commits to - and the
+  working date is **09-22**. **6 days.**

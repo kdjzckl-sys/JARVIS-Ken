@@ -376,3 +376,17 @@ application tells them.**
   Also unchanged: *"Apply ASAP, as applications will be reviewed on a rolling basis."* **On a rolling
   review with one day left, earlier today beats later today.** Highest-scoring dated item on the board
   (89), class-agnostic, and the only one of the five whose eligibility no argument can touch.
+- 2026-09-17 - **FINAL-DAY VERIFICATION. CLOSES TONIGHT, 11:59PM ET.** `join.dormroomfund.com`
+  re-retrieved HTTP 200, **35,414 bytes**, and the date still appears **three times and all three
+  agree**: *"Applications close 09/17 for Philly & Southeast, NY & Midwest, and Boston &
+  Northeast"* - *"the deadline to apply is 11:59PM ET on 9/17 for applicants to NY & Midwest,
+  Philly & Southeast..."* - *"September 17th 11:59PM ET."* The page also still carries the West
+  Coast carve-out (*"September 17 (or October 1 if you're on the West..."*) - **not his region, and
+  not an extension he can use.**
+  The Airtable form was checked **as a separate action**: HTTP 200, **108,104 bytes**, no redirect,
+  title still `2026-2027 DRF Investment Partner Application`. (`les-00001`: a wrong deadline fails
+  loud, a wrong apply link fails silent - so the link gets its own check, every pass.)
+  **Verified at 17:49 EDT - roughly six hours of runway.** Reviewed on a rolling basis in the
+  fund's own words, so **earlier tonight beats later tonight.** Fourth consecutive pass as queue
+  item 1. After tonight this file goes `open` -> `closed` unless `applied:` is set. The only thing
+  still blocking is the investment pick - see `areas/career/drf-investment-pick-prep.md`.

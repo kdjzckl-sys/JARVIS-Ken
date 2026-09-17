@@ -84,3 +84,36 @@ None in CRM.
   three carry the identical *"Winter 2027/Summer 2028"* graduation gate. Recorded once so no future
   pass spends tokens rediscovering eleven separate dead ends. `revisit: 2028-08-01` for the Summer
   2029 class.
+- 2026-09-17 - **THE KILL HELD AGAINST A FRESH REQUISITION, AND THE SWEEP'S "NET-NEW 1" WAS A
+  FALSE POSITIVE.** `bin/career/sweep.py` reported today's only net-new posting across 25 boards
+  and 5,823 listings as **Robinhood - "Security Risk Management Intern (Summer 2027)", Menlo Park,
+  CA, Greenhouse req `8207970`.** It is a twelfth member of the cohort this file killed on 09-14.
+
+  **Read first-party before trusting the kill** (`boards-api.greenhouse.io/v1/boards/robinhood/jobs/8207970`,
+  HTTP 200, 12,545 bytes, `updated_at` 2026-09-17T11:29:41-04:00 - genuinely posted today),
+  verbatim:
+  > *"Currently pursuing a Bachelor's or Master's degree in Computer Science, Cybersecurity, or
+  > Business Information Systems (rising junior/senior preferred) with a **graduation date of
+  > Winter 2027 or Spring 2028**"*
+
+  **Identical gate to the other eleven, one cycle's wording apart, and it excludes him by a full
+  year.** Three further disqualifiers stack on top, and they are why this is a `killed` and not a
+  class-year `watch` with a revisit: the degree gate is **CS / Cybersecurity / Business Information
+  Systems** and he reads Mathematical Finance; the seat is **Menlo Park, CA**; and the function is
+  information-security governance, which touches no lane on this board. Scored on its own terms -
+  eligibility **0/35**, edge 2/25, vector 1/20, timing 8/10, logistics 0/10 = **11**, below the
+  cohort's own 12. **The cohort kill stands and now covers twelve requisitions.**
+
+  > ### The finding is about the sweep, not about Robinhood.
+  > **`sweep.py` does not read `status: killed` out of `areas/career/roles/`, so a killed cohort
+  > re-surfaces as net-new every time the employer posts another requisition into it.** That is
+  > defect 7 on yesterday's next-pass list - *"read `status: killed` out of `roles/` so killed
+  > cohorts stop re-surfacing as net-new"* - **observed in production one day after it was written
+  > down, and it consumed this pass's entire net-new budget.** The board's one net-new row today
+  > was a role it had already decided and recorded.
+  >
+  > **The two-second path-exists test caught it** (`ls roles/ | grep -i robinhood`) before a single
+  > token went into re-scoring it from scratch - the test adopted yesterday after the Z Fellows
+  > overwrite. **It has now paid for itself twice in one pass** (see also
+  > `santander-cib-sophomore-summer-analyst.md`). It is what makes "killed stays killed"
+  > enforceable rather than aspirational, and it is cheap enough to run before every single write.
