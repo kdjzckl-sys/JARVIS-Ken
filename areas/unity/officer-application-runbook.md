@@ -64,6 +64,64 @@ One cosmetic defect to fix in the Forms UI, ten seconds: the Marketing & Media s
 *"5–7 + full event days hrs/wk"*. The source has since been corrected to put the event-day note in
 the WHO line, but the live form still carries the awkward version.
 
+---
+
+## Brand — the banner is built, the two clicks are yours
+
+**Asset:** `areas/unity/form-header-1600x400.png` — the route-04 lockup (Kenneth's 2026-09-01 pick)
+on the Ink ground it was cut for. Composed from `unity-trendsetters-brand/png/
+04-current-lockup-reversed.png`, scaled proportionally only. No recolour, no stretch, no effects —
+BRAND.md rule 5. The source's own ground samples as `rgb(16,16,20)` = Ink `#101014`, so the lockup
+sits on the banner with no seam. Placed at 373 px wide, clear of the 180 px route-04 floor (rule 2)
+with clear space many times over (rule 1).
+
+This is a *derived* asset, not a second definition of the lockup. If the mark ever changes, re-run
+`render-04.sh` at the brand root and rebuild this banner from the new PNG — do not hand-edit it.
+
+**To apply it:** in the form editor, palette icon (*Customize Theme*) → **Header → Choose Image →
+Upload** → that PNG.
+
+### The colour finding — worth knowing before you ask for it again
+
+**Google Forms does not accept a custom theme colour.** The Customize Theme panel offers exactly
+14 fixed presets and there is no hex field. Read off the live panel:
+
+`#DB4437 #673AB7 #3F51B5 #4285F4 #03A9F4 #00BCD4 #FF5722 #FF9800 #009688 #4CAF50 #607D8B #9E9E9E
+#5746E3 #EEEEEE`
+
+Neither Unity Trendsetters colour is in there. Ink `#101014` has no near neighbour — the darkest
+presets are blue-grey `#607D8B` and grey `#9E9E9E`, both mid-tone. Gold `#FFD300` is not there
+either; `#FF9800` is orange, and orange is not the brand.
+
+So the header image is the only way real brand colour gets onto this form. **Set the banner first**
+— Forms then offers additional theme swatches sampled from the header image, which is the one route
+to a near-Ink accent. Pick the darkest of those. (Expected behaviour; I could not verify it because
+the picker never opened under automation.)
+
+Do **not** set the theme colour to gold even if a sampled gold appears. Forms puts white text on
+the theme colour for the Submit button, and BRAND.md's own contrast rule already says Signal is
+accent-only and fails on light grounds. Ink carries the theme; the gold lives in the mark.
+
+### Why this wasn't automated
+
+The Apps Script IDE and the Forms editor both resist CDP automation, but **not** in the way it first
+looks. Verified by hit-test: real `Input.dispatchMouseEvent` clicks **do** reach their target
+elements (a click listener on the *Choose Image* div fired). The clicks land; Google's overlays
+just don't open from them.
+
+What does work: **`element.focus()` followed by a real Enter keydown.** That opened the Customize
+Theme panel after four different click strategies had failed, and it is the same trick that would
+have opened the Apps Script Run dropdown. Try keyboard activation before assuming a Google control
+is unreachable.
+
+What still does not work: the header-image picker. Neither a real click nor keyboard activation on
+the *Choose Image* jsaction div (`JIbuQc:sKxbAd(urHXNc)`) produced a picker — no dialog, no iframe,
+no `input[type=file]` anywhere in any execution context, so there is nothing for
+`DOM.setFileInputFiles` to target. Enlarging the window from 644×659 to 1283×723 changed nothing.
+Six approaches; stopped there deliberately.
+
+---
+
 ### How it was built (superseded — kept because the next person will ask)
 
 Driven in over CDP against the logged-in `kenneth-lionel73` Chrome profile
