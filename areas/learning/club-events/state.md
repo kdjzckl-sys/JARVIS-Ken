@@ -709,3 +709,25 @@ Forms UI if the real date differs.
 
 Verified 2026-09-17 by loading the published form: all six seats render in both dropdowns, Q1–Q8
 and the successor acknowledgment are present. The form is **private until the link is shared.**
+
+### 2026-09-17 (later) — REBUILT SHORT
+
+Kenneth is taking **President**, so it is off the list; the form is now an interest form over the
+**five open seats**, not the eight-question instrument. Rebuilt in place by
+`rebuildOfficerApplicationShort()` (`areas/unity/officer-application-short.gs`), so the **form URL
+and short link above are unchanged** and the Unity banner survived.
+
+Now asks: name · Seton Hall email · which seat (dropdown, required) · any others you'd take
+(checkboxes, optional) · why that seat (paragraph, optional). Six items total.
+
+**New response sheet** (the old one's Dashboard/Shortlist were built for the 15-column instrument
+and would have read the wrong columns):
+https://docs.google.com/spreadsheets/d/13skgTw396FaPHFlSrLhYKGy3efeNPrO2s0HWekeYZ2s/edit
+It carries a **By seat** tab — first-choice and also-open-to counts per seat, plus *seats with
+nobody interested* in red, and everyone who applied with their why.
+
+The earlier responses sheet (`1y3yvNLls...`) is now **orphaned and empty** — no responses were ever
+collected against it. Trash it whenever; left in place rather than deleted without asking.
+
+Open seats: Executive Vice President · Secretary & Treasurer · Director of Guest Relations &
+Membership · Director of Marketing & Media · Head of Communications.

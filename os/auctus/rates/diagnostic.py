@@ -20,7 +20,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import differential as D          # noqa: E402
-from exposure import Book, Facility, scenarios  # noqa: E402
+from exposure import Book, Facility, assumptions, scenarios  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 CLIENTS = os.path.join(HERE, "clients")
@@ -107,6 +107,13 @@ def build(book: Book, synthetic: bool) -> dict:
         "banner": SYNTHETIC_BANNER if synthetic else None,
         "synthetic": synthetic,
         "exposure": sc,
+        # EVERY SURFACE GETS THESE, not just the markdown deliverable.
+        # report.py disclosed them and the /rates page did not, so the page
+        # showed "repricing inside 12mo" in gold as a measured fact when it is
+        # exposure_share defaulting to 1.0. Same display-vs-compute split the
+        # seam check exists to catch, introduced in the surface that was meant
+        # to demonstrate the discipline.
+        "assumptions": assumptions(book),
         "probabilities": probs,
         "probabilities_unavailable": prob_err,
         "gate": gate.as_dict(),

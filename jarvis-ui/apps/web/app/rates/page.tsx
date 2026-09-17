@@ -1,7 +1,13 @@
 import Link from "next/link";
 import { getDiagnostic } from "@/lib/rates";
 import { usd, pct, bp } from "@/lib/ratesView";
-import type { Diagnostic, Exposure, GateView, ScenarioRow } from "@/lib/ratesView";
+import type {
+  Assumption,
+  Diagnostic,
+  Exposure,
+  GateView,
+  ScenarioRow,
+} from "@/lib/ratesView";
 
 export const dynamic = "force-dynamic";
 
@@ -63,8 +69,9 @@ export default async function RatesPage({
               </div>
             )}
 
-            <Headline e={d.exposure} />
+            <Headline e={d.exposure} assumptions={d.assumptions} />
             <Ladder e={d.exposure} unavailable={d.probabilities_unavailable} />
+            <Assumed assumptions={d.assumptions} />
             <Flags e={d.exposure} />
             <NotClaimed gate={d.gate} scope={d.scope_note} />
           </>
@@ -74,7 +81,18 @@ export default async function RatesPage({
   );
 }
 
-function Headline({ e }: { e: Exposure }) {
+function Headline({
+  e,
+  assumptions,
+}: {
+  e: Exposure;
+  assumptions: Assumption[];
+}) {
+  // If repricing frequency was never confirmed, exposed_12m is not a measured
+  // figure — it is the floating balance with a default of 1.0 applied. Showing
+  // it in gold as "what is actually exposed" with no qualifier is the exact
+  // display-vs-compute split the seam check exists to catch.
+  const repricingAssumed = assumptions.some((a) => a.field === "repricing frequency");
   return (
     <section className="mb-10 grid gap-4 sm:grid-cols-3">
       <Stat label="total debt" value={usd(e.total_debt)} />
@@ -86,8 +104,9 @@ function Headline({ e }: { e: Exposure }) {
       <Stat
         label="repricing inside 12mo"
         value={usd(e.exposed_12m)}
-        note="what is actually exposed"
+        note={repricingAssumed ? "ASSUMED — see below" : "what is actually exposed"}
         accent
+        assumed={repricingAssumed}
       />
     </section>
   );
@@ -98,14 +117,22 @@ function Stat({
   value,
   note,
   accent,
+  assumed,
 }: {
   label: string;
   value: string;
   note?: string;
   accent?: boolean;
+  assumed?: boolean;
 }) {
   return (
-    <div className="rounded-lg border border-[var(--accent-edge)] p-4">
+    <div
+      className={`rounded-lg border p-4 ${
+        assumed
+          ? "border-dashed border-red-500/50"
+          : "border-[var(--accent-edge)]"
+      }`}
+    >
       <div className="text-[10px] uppercase tracking-wide2 text-[var(--text-faint)]">
         {label}
       </div>
@@ -117,9 +144,53 @@ function Stat({
         {value}
       </div>
       {note && (
-        <div className="mt-0.5 text-[11px] text-[var(--text-dim)]">{note}</div>
+        <div
+          className={`mt-0.5 text-[11px] ${
+            assumed ? "text-red-300" : "text-[var(--text-dim)]"
+          }`}
+        >
+          {note}
+        </div>
       )}
     </div>
+  );
+}
+
+function Assumed({ assumptions }: { assumptions: Assumption[] }) {
+  if (!assumptions.length) return null;
+  return (
+    <section className="mb-10">
+      <h2 className="mb-1 text-[13px] uppercase tracking-wide2 text-[var(--text-dim)]">
+        What we assumed, because your schedule did not say
+      </h2>
+      <p className="mb-4 text-[11px] text-[var(--text-faint)]">
+        Each of these moves the figures above. None of them came from your
+        documents.
+      </p>
+      <div className="rounded-lg border border-dashed border-red-500/40 p-4">
+        {assumptions.map((a) => (
+          <div
+            key={a.field}
+            className="mb-4 border-b border-[var(--accent-edge)] pb-3 last:mb-0 last:border-0 last:pb-0"
+          >
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <span className="text-[12px] font-medium text-red-300">
+                {a.field}
+              </span>
+              <span className="text-[10px] text-[var(--text-faint)]">
+                {a.n} facilit{a.n > 1 ? "ies" : "y"} · affects {a.affects}
+              </span>
+            </div>
+            <div className="mt-1 text-[12px] text-[var(--text)]">
+              We assumed: {a.assumed}
+            </div>
+            <div className="mt-1 text-[11px] leading-relaxed text-[var(--text-dim)]">
+              {a.why}
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
   );
 }
 

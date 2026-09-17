@@ -164,6 +164,38 @@ def scenarios(book: Book, probs: dict[str, float] | None = None) -> dict:
     }
 
 
+def assumptions(book) -> list[dict]:
+    """Everything we supplied that the client's schedule did not.
+
+    Each one is rendered in the client document next to the figure it moves, so
+    that a number we invented can never read as a number they gave us.
+    """
+    out = []
+    unconfirmed = [f for f in book.facilities if f.floating and f.exposure_share == 1.0]
+    if unconfirmed:
+        out.append({
+            "field": "repricing frequency",
+            "assumed": "fully exposed for the next 12 months (share = 1.0)",
+            "affects": "repricing inside 12mo, and every figure in the ladder",
+            "n": len(unconfirmed),
+            "why": ("A debt schedule almost never carries a reset date. Assuming "
+                    "full exposure OVERSTATES the number rather than flattering "
+                    "it -- confirm the real reset dates and this falls."),
+        })
+    uncapped = [f for f in book.facilities if f.floating and f.cap_bp is None]
+    if uncapped:
+        out.append({
+            "field": "caps and floors",
+            "assumed": "none, i.e. the hike column is unbounded",
+            "affects": "the hike25 and hike50+ rows",
+            "n": len(uncapped),
+            "why": ("Caps usually live in a rider or an ISDA, not the schedule. "
+                    "Absence of a cap column is NOT evidence of no cap -- if any "
+                    "of these are capped, the worst case falls."),
+        })
+    return out
+
+
 def as_dict(book: Book) -> dict:
     d = asdict(book)
     d["total"] = book.total

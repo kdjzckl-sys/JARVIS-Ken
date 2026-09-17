@@ -57,10 +57,25 @@ export interface GateView {
   has_real_market_baseline: boolean;
 }
 
+/**
+ * Something we supplied that the client's schedule did not. Computed once, in
+ * exposure.assumptions(), and read by BOTH the markdown deliverable and this
+ * page — because report.py disclosed these and the page did not, which showed
+ * "repricing inside 12mo" as a measured fact when it is a default of 1.0.
+ */
+export interface Assumption {
+  field: string;
+  assumed: string;
+  affects: string;
+  n: number;
+  why: string;
+}
+
 export interface Diagnostic {
   banner: string | null;
   synthetic: boolean;
   exposure: Exposure;
+  assumptions: Assumption[];
   probabilities: Record<string, number> | null;
   probabilities_unavailable: string | null;
   gate: GateView;
