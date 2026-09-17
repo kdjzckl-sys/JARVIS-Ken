@@ -210,6 +210,30 @@ as no data." It already does.
 
 ---
 
+## The order to build in
+
+Ordered by human dependency, not by importance. Everything that needs only code
+goes first, because everything that needs an act can stall indefinitely and the
+fleet should not be idle while it does.
+
+1. **forge** — parse `.loops/` gate verdicts into rows. Code only, data already
+   exists, 203 runs waiting, negative class present. No one is blocked on it.
+2. **auctus** — capture call dispositions at dial time rather than mining them
+   out of prose later, and write stage transitions as typed rows. The proof that
+   this works is already in the repo: 99 mined rows are the fleet's only real
+   dataset. Mostly code; the act is small and already habitual.
+3. **self** — six booleans a day. Lowest data cost in the fleet, highest
+   discipline cost, and the only signal that cannot be reconstructed later. A
+   call log can be mined out of old notes; a night's sleep cannot.
+4. **altego** — configure `INSTAGRAM_ACCESS_TOKEN`, then post. The connector is
+   built and the ingest path is one cron. Blocked on publishing, not on code.
+5. **career** — blocked on sending. No instrumentation can be built ahead of a
+   first touch, and there have been zero across 248 contacts.
+
+The uncomfortable part, stated plainly: three of the five are not engineering
+problems. The machinery is built, wired, tested and starved. Whether they become
+AI-native is an operator question, not an architecture one.
+
 ## Using it
 
 ```bash
