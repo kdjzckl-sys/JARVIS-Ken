@@ -65,6 +65,7 @@ Usage:
   python os/gates.py --unclassified  # only the runs no dialect could read
   python os/gates.py --write         # materialize the typed store
   python os/gates.py --strict        # exit 1 if any run is unclassified
+  python os/gates.py --root C:\\code\\my-product   # a loop that ran elsewhere
 """
 import argparse
 import datetime
@@ -329,10 +330,25 @@ def read_gate_jsonl(run_dir):
     return out
 
 
-def collect(a2os):
+def collect(a2os, roots=None):
+    """Every run directory under every root's `.loops/`.
+
+    MORE THAN ONE ROOT IS NOT AN EDGE CASE. agent-loop.ps1 writes
+    `<ProjectDir>/.loops/<agent>/<runId>`, and ProjectDir is the TARGET repo --
+    so the moment a build loop runs against a product repo rather than against
+    JARVIS, its gate runs land outside this tree and an instrument that only
+    globs the repo it lives in reports them as never having happened. That is
+    already true of one historical run in Downloads/auctus-content-loop, and it
+    is what would happen to `ultron.loop.json` the first time it fires.
+    """
     rows = []
-    pattern = os.path.join(ROOT, ".loops", "*", "*")
-    for run_dir in sorted(glob.glob(pattern)):
+    roots = roots or [ROOT]
+    pairs = []
+    for root in roots:
+        repo = os.path.basename(os.path.abspath(root.rstrip("\\/"))) or root
+        for run_dir in sorted(glob.glob(os.path.join(root, ".loops", "*", "*"))):
+            pairs.append((repo, root, run_dir))
+    for repo, root, run_dir in pairs:
         if not os.path.isdir(run_dir):
             continue
         run_id = os.path.basename(run_dir)
@@ -352,14 +368,15 @@ def collect(a2os):
             # gate.jsonl beats the normalized line beats the prose.
             hard = authoritative.get(check) or normalized_of(text)
             rows.append(build_row(agent, run_id, check, date, ts,
-                                  text, hard, rel(log), a2os))
+                                  text, hard, rel(log), a2os, repo))
         # A check the harness recorded but whose log is gone still happened.
         for check, hard in authoritative.items():
             if check in seen:
                 continue
             rows.append(build_row(agent, run_id, check, date, ts, "", hard,
-                                  rel(os.path.join(run_dir, "gate.jsonl")), a2os))
-    rows.sort(key=lambda r: (r["decided"], r["run"], r["check"]))
+                                  rel(os.path.join(run_dir, "gate.jsonl")),
+                                  a2os, repo))
+    rows.sort(key=lambda r: (r["decided"], r["repo"], r["run"], r["check"]))
     return rows
 
 
@@ -367,12 +384,14 @@ def rel(p):
     return p.replace(os.sep, "/").replace(ROOT.replace(os.sep, "/") + "/", "")
 
 
-def build_row(agent, run_id, check, date, ts, text, hard, log_rel, a2os):
+def build_row(agent, run_id, check, date, ts, text, hard, log_rel, a2os,
+              repo="JARVIS"):
     got = verdict_of(text) if text else None
     row = {
         "decided": date.isoformat(),
         "ts": ts,
         "run": "%s/%s" % (agent, run_id),
+        "repo": repo,
         "agent": agent,
         "check": check,
         "os": a2os.get(check) or a2os.get(agent) or "unmapped",
@@ -480,16 +499,28 @@ def main():
     ap.add_argument("--unclassified", action="store_true")
     ap.add_argument("--write", action="store_true")
     ap.add_argument("--strict", action="store_true")
+    ap.add_argument("--root", action="append", metavar="DIR",
+                    help="an extra repo whose .loops/ to read; repeatable. A "
+                         "build loop writes into its TARGET repo, so a loop "
+                         "pointed at a product repo is invisible without this.")
     args = ap.parse_args()
     cutoff = TODAY - datetime.timedelta(days=args.days)
 
+    roots = [ROOT] + [r for r in (args.root or []) if os.path.isdir(r)]
+    missing = [r for r in (args.root or []) if not os.path.isdir(r)]
     a2os = health.agent_to_os(reg.load_all())
-    rows = collect(a2os)
+    rows = collect(a2os, roots)
     win = [r for r in rows if r["decided"] >= cutoff.isoformat()]
 
     print()
     print("  GATES -- did the gate hold?   %d runs on record, %d in the last %d days"
           % (len(rows), len(win), args.days))
+    if len(roots) > 1:
+        print("  roots: %s" % ", ".join(os.path.basename(r.rstrip("\\/")) for r in roots))
+    if missing:
+        # Say it. A --root that does not exist silently narrowing the scan is
+        # how "no runs" comes to mean "no directory".
+        print("  SKIPPED (no such directory): %s" % ", ".join(missing))
     print()
 
     if args.unclassified:

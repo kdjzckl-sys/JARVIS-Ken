@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { buildRollup } from "@/lib/rollup";
 import { GoalsBoard } from "@/components/dashboard/GoalsBoard";
+import { NonNegotiablesPanel } from "@/components/dashboard/NonNegotiablesPanel";
 import type { AgentActivity } from "@/lib/agentsActivity";
 import type { KpiBoard } from "@/lib/kpis";
 import type { Goal } from "@/lib/goals";
@@ -195,6 +196,12 @@ export function RollupClient({
       <section className="flex-1 overflow-y-auto px-8 pb-8">
         {/* Goals — the morning lead: what the loops advanced overnight */}
         <GoalsBoard goals={goals} onChanged={refreshGoals} />
+
+        {/* Self — the non-negotiables. Self-fetching, so the dashboard's server
+            payload is unchanged. It sits above the business panels on purpose:
+            every other OS borrows against this one, and it is the only number
+            that cannot be made up later. */}
+        <NonNegotiablesPanel />
 
         {/* Agent escalations — answerable: type a decision + relay it to an agent */}
         {escalations.filter((esc) => !answeredIds.has(esc.id)).map((esc) => (

@@ -24,10 +24,12 @@ import type { Cell, NonNegWeek } from "@/lib/nonneg";
 const DAY_INITIALS = ["M", "T", "W", "T", "F", "S", "S"];
 
 function cellClass(cell: Cell, future: boolean): string {
-  if (future) return "border-[var(--line)]/30 bg-transparent cursor-not-allowed";
+  // --accent-edge is already an rgba with alpha baked in, so a Tailwind /30
+  // modifier would not apply to it. Dim the element instead of the colour.
+  if (future) return "border-[var(--accent-edge)] bg-transparent opacity-30 cursor-not-allowed";
   if (cell === "held") return "border-accent/70 bg-accent/70 hover:bg-accent";
   if (cell === "missed") return "border-red-500/60 bg-red-500/25 hover:bg-red-500/40";
-  return "border-[var(--line)] bg-transparent hover:border-accent/60";
+  return "border-[var(--accent-edge)] bg-transparent hover:border-accent/60";
 }
 
 const STATE_COLOR: Record<NonNegWeek["results"][number]["state"], string> = {
@@ -83,7 +85,7 @@ export function NonNegotiablesPanel() {
 
   if (!week) {
     return (
-      <div className="mb-3 rounded-lg border border-[var(--line)] p-4">
+      <div className="mb-3 rounded-lg border border-[var(--accent-edge)] p-4">
         <span className="text-[11px] uppercase tracking-wide2 text-[var(--text-faint)]">
           non-negotiables
         </span>
@@ -97,7 +99,7 @@ export function NonNegotiablesPanel() {
   const todayIdx = week.days.indexOf(week.today);
 
   return (
-    <div className="mb-3 rounded-lg border border-[var(--line)] p-4">
+    <div className="mb-3 rounded-lg border border-[var(--accent-edge)] p-4">
       <div className="flex items-baseline justify-between">
         <span className="text-[11px] uppercase tracking-wide2 text-[var(--text-dim)]">
           non-negotiables
@@ -174,7 +176,7 @@ export function NonNegotiablesPanel() {
         ))}
       </div>
 
-      <div className="mt-3 flex items-baseline justify-between border-t border-[var(--line)]/60 pt-2">
+      <div className="mt-3 flex items-baseline justify-between border-t border-[var(--accent-edge)] pt-2">
         <span className="text-[11px] text-[var(--text-dim)]">
           <span className="text-accent">{week.nonneg_held}/{week.n_nonneg}</span> meeting cadence
           <span className="mx-2 text-[var(--text-faint)]">·</span>

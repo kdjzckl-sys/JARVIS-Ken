@@ -11,6 +11,10 @@
   "thresholds": {
     "max_mass": 40,
     "min_signal": 60,
+    "max_boilerplate": 25,
+    "_max_boilerplate_why": "A hard fail, not a component. Above roughly a quarter shared 5-grams, two recipients comparing notes are reading the same email -- and a weighted average lets a strong anchor sentence buy that back, which is exactly the trade this layer exists to refuse.",
+    "hard_fail_over_length": true,
+    "_over_length_why": "Length is the ONLY lever in this layer with measured data behind it (monotonic decline across three buckets, n=6337). Being 10 words over is cheap to fix and expensive to ignore, so it fails rather than warns. Being UNDER the band only warns -- short has no measured penalty.",
     "_why": "Not tuned against replies -- this lane has sent zero. These are the levels at which a human reader stops being able to tell a message from its batch. Re-derive them the moment learn.py has outcomes; until then they are conventions, not findings."
   },
 

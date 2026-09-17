@@ -125,7 +125,27 @@ def load():
         if not name:
             continue
         firm = frontmatter(text, "firm")
-        addrs = [a for a in ADDR.findall(text) if not PLACEHOLDER.search(a)]
+
+        # The `email:` field is the answer when it is set -- it means a personal
+        # address was retrieved from a first-party page. Fall back to scanning the
+        # file only when it is empty.
+        #
+        # FIXED 2026-09-17. This used to take addrs[0] -- the FIRST address anywhere
+        # in the file -- which is usually an address quoted in an evidence or notes
+        # section about somebody else. That produced 27 "mismatch" verdicts that were
+        # audit artifacts rather than data errors, and it buried the real ones. When
+        # the field is empty, prefer a NAMED address from the body over the first one
+        # found, so a stray org inbox in the notes cannot outrank the person's own
+        # address further down.
+        addr = frontmatter(text, "email")
+        if not addr:
+            seen = []
+            for a in ADDR.findall(text):
+                if not PLACEHOLDER.search(a) and a not in seen:
+                    seen.append(a)
+            named = [a for a in seen if classify(a, name, firm)[0] == "named"]
+            addr = named[0] if named else (seen[0] if seen else "")
+
         rec = {
             "file": os.path.basename(path),
             "name": name,
@@ -134,7 +154,7 @@ def load():
             "lane": frontmatter(text, "network"),
             "priority": frontmatter(text, "priority"),
             "first_touch": frontmatter(text, "first_touch"),
-            "addr": addrs[0] if addrs else "",
+            "addr": addr,
         }
         if rec["addr"]:
             rec["verdict"], rec["why"] = classify(rec["addr"], name, firm)

@@ -1,0 +1,243 @@
+{
+  "version": 1,
+  "generated": {
+    "date": "2026-09-17",
+    "builder": "hand-encoded from os/career/outreach/corpus/mass-evidence.md (22 sources read, 7 logged as not retrievable)",
+    "validator": "py -3 build_mass.py --check"
+  },
+  "ratified_by_kenneth": false,
+  "_doc": "The cliche lexicon. `sources` is the number of INDEPENDENT publishers that prescribe or model the line in the corpus -- that count is the weight, because a line eight sources teach is a line eight cohorts send. Do not hand-add a rule without a URL in corpus/mass-evidence.md; build_mass.py --check fails on an uncited rule.",
+
+  "corpus_findings": {
+    "no_st_native_corpus": "There is almost no published S&T-native cold-email template corpus. What students send S&T professionals is the IB template with 'trading' swapped in. That IS the mass baseline -- a structural finding, not a gap in the research.",
+    "level_targeting_is_contradictory": "Mergers & Inquisitions (highest circulation) says target mid-to-senior professionals and 'Group Heads, if possible.' Wall Street Mastermind says random outreach to MDs and partners is usually wasted effort. Neither acknowledges the other. Pick a side on evidence, not on circulation -- see levels.json.",
+    "recruiters_absent": "Across all 22 sources, not one template addressed to a campus recruiter or HR contact was found. The published mass baseline routes around the only seat that owns the process. That absence is the single largest arbitrage in this file.",
+    "length_convergence": "The corpus converges on 100-150 words and 3-7 sentences (modal 5). The one MEASURED dataset says reply rate falls monotonically above 100 words. So the mass's own length advice sits on the wrong side of the only evidence there is.",
+    "structure": "Every template read is three blocks: (1) who I am, (2) why you specifically, (3) the time-boxed ask. Matching that shape is matching the mass.",
+    "one_st_field_datapoint": "200+ contacted -> 30+ calls -> 2 interviews -> 0 offers. The only S&T-specific field figure located anywhere.",
+    "response_rates": "NONE of the published rates has a stated methodology or sample size. M&I 5-10%, Wall Street Prep 25-45%/5-12%, forum self-reports 1-2% / 7-12% / 25-30% in the SAME thread. Treat every one of them as marketing. The only dataset with a method is in levels.json -> measured_priors."
+  },
+
+  "families": {
+    "opener": {"why": "the first sentence is where the recipient decides"},
+    "subject": {"why": "the subject is the only part everyone reads"},
+    "ask": {"why": "the ask is the most standardized sentence in the corpus"},
+    "closer": {"why": "the closer is where deference leaks"},
+    "structure": {"why": "shape gives it away before wording does"}
+  },
+
+  "rules": [
+    {
+      "id": "wellness-opener",
+      "family": "opener",
+      "pattern": "\\b(hope (you'?re|you are|this (e-?mail|message) finds you)[^.]{0,25}(well|good week|doing well))\\b",
+      "sources": 3,
+      "urls": [
+        "https://www.wallstreetplaybook.org/blog/cold-emailing-bankers-scripts",
+        "https://www.wallstreetoasis.com/forum/investment-banking/terrible-cold-email-response-rate"
+      ],
+      "fix": "delete it. It transmits nothing and costs you the one sentence that decides whether they read on."
+    },
+    {
+      "id": "self-id-opener",
+      "family": "opener",
+      "pattern": "\\A[^.\\n]{0,30}\\b(my name is|i am a|i'?m an? )\\b[^.\\n]{0,60}\\b(student|sophomore|junior|senior|freshman|undergrad)",
+      "sources": 8,
+      "urls": [
+        "https://www.wallstreetoasis.com/resources/templates/word-templates/cold-email-template",
+        "https://wallstmastermind.com/cold-email-investment-banking/",
+        "https://careeradvancement.uchicago.edu/career-toolkit/grow-your-network/templates-for-networking-emails/",
+        "https://www.preplounge.com/en/blog/finance/investment-banking/interview/cold-email-ib",
+        "https://www.careerprinciples.com/resources/networking-cold-email-templates-to-land-a-finance-internship",
+        "https://careerdesign.dartmouth.edu/resources/networking-outreach-templates-sample-questions/"
+      ],
+      "fix": "the most universal opener in the corpus -- 8 of 22 sources, none arguing against it. Open on THEM instead and move your identity to sentence three."
+    },
+    {
+      "id": "discovery-line",
+      "family": "opener",
+      "pattern": "\\b(came across (your|you on)|found your (contact|profile|information)|i saw (you|your)[^.]{0,20}(linkedin|profile)|through the alumni database)\\b",
+      "sources": 4,
+      "urls": [
+        "https://www.wallstreetoasis.com/resources/templates/word-templates/cold-email-template",
+        "https://careerdesign.dartmouth.edu/resources/networking-outreach-templates-sample-questions/",
+        "https://www.wallstreetplaybook.org/blog/cold-email-templates-that-get-bankers-to-respond",
+        "https://www.finbound.org/blog/networking-in-finance-cold-email-guide"
+      ],
+      "fix": "naming where you found them proves you read a headline. Name what they DID instead; the discovery is then implied and you spent the words on evidence."
+    },
+    {
+      "id": "passion-line",
+      "family": "opener",
+      "pattern": "\\b((highly|very|deeply|extremely) (interested|passionate|fascinated)|lifelong passion|cut(ting)? my teeth|ambitious and hardworking|i'?d really like to learn)\\b",
+      "sources": 4,
+      "urls": [
+        "https://www.wallstreetoasis.com/resources/templates/word-templates/cold-email-template",
+        "https://www.careerprinciples.com/resources/networking-cold-email-templates-to-land-a-finance-internship",
+        "https://prospectrockpartners.com/15-students-just-sent-me-the-exact-same-cutting-your-teeth-in-finance-cold-email-lets-talk-about-ai-and-networking/"
+      ],
+      "fix": "a declared interest carries no evidence. Replace with one thing you did that only an interested person would have done."
+    },
+    {
+      "id": "stated-purpose",
+      "family": "opener",
+      "pattern": "\\b(i am writing to|i wanted to (see|reach out|check)|i'?m reaching out (to|because))\\b",
+      "sources": 1,
+      "urls": ["https://mergersandinquisitions.com/how-to-cold-email-for-an-internship/"],
+      "fix": "announces the act of writing instead of the reason. Cut the clause and start at the reason."
+    },
+    {
+      "id": "preemptive-apology",
+      "family": "opener",
+      "pattern": "\\b(i (understand|know|realize) (you|your)[^.]{0,30}(busy|valuable|time)|sorry to (bother|trouble)|respectful of your time)\\b",
+      "sources": 2,
+      "urls": [
+        "https://www.wallstreetoasis.com/resources/templates/word-templates/cold-email-template",
+        "https://wallstmastermind.com/cold-email-investment-banking/"
+      ],
+      "fix": "you concede they are too busy to reply inside the email asking them to reply. Make the ask small enough that the apology is unnecessary."
+    },
+
+    {
+      "id": "subject-school-year-intent",
+      "family": "subject",
+      "pattern": "\\A[^\\n]{0,40}\\b(student|sophomore|junior|senior|'2\\d|class of 20\\d\\d)\\b[^\\n]{0,40}\\b(question|advice|interest(ed)?|inquiry|chat|call)\\b",
+      "sources": 4,
+      "urls": [
+        "https://www.wallstreetplaybook.org/blog/cold-email-templates-that-get-bankers-to-respond",
+        "https://www.wallstreetplaybook.org/blog/cold-emailing-bankers-scripts",
+        "https://www.preplounge.com/en/blog/finance/investment-banking/interview/cold-email-ib",
+        "https://mergersandinquisitions.com/how-to-cold-email-for-an-internship/"
+      ],
+      "fix": "the DOMINANT subject pattern in the corpus -- school + class year + intent. It tells the recipient which pile you are in before they open it. Put the substance of the question in the subject instead and leave the school to the signature."
+    },
+    {
+      "id": "subject-generic-advice",
+      "family": "subject",
+      "pattern": "\\b(seeking (career )?advice|informational interview|coffee chat|can we chat|inquiry)\\b",
+      "sources": 3,
+      "urls": [
+        "https://careerdesign.dartmouth.edu/resources/networking-outreach-templates-sample-questions/",
+        "https://www.wallstreetplaybook.org/blog/cold-emailing-bankers-scripts"
+      ],
+      "fix": "this is the exact line a university career center hands out AND the exact line a finance publisher puts on its delete list. When the two camps agree it is a tell, it is a tell."
+    },
+
+    {
+      "id": "ask-15-minutes",
+      "family": "ask",
+      "pattern": "\\b(15|fifteen|10|ten|20|twenty)\\s*[-\\s]?\\s*(to\\s*\\d+\\s*)?(min|minute)",
+      "sources": 7,
+      "urls": [
+        "https://www.wallstreetplaybook.org/blog/cold-email-templates-that-get-bankers-to-respond",
+        "https://www.preplounge.com/en/blog/finance/investment-banking/interview/cold-email-ib",
+        "https://careeradvancement.uchicago.edu/career-toolkit/grow-your-network/templates-for-networking-emails/",
+        "https://www.careerprinciples.com/resources/networking-cold-email-templates-to-land-a-finance-internship",
+        "https://wallstmastermind.com/cold-email-investment-banking/",
+        "https://leadhaste.com/blog/investment-banking-cold-email-template",
+        "https://mergersandinquisitions.com/sales-and-trading-internships/"
+      ],
+      "fix": "THE most standardized sentence in the entire corpus -- every source read asks for time in minutes. Ask a question they can answer in one line instead; the call is what they offer you, not what you request."
+    },
+    {
+      "id": "ask-coffee",
+      "family": "ask",
+      "pattern": "\\b(coffee chat|grab (a )?coffee|over zoom|quick (call|chat))\\b",
+      "sources": 3,
+      "urls": [
+        "https://www.wallstreetoasis.com/forum/investment-banking/roast-my-cold-email-template",
+        "https://www.careerprinciples.com/resources/networking-cold-email-templates-to-land-a-finance-internship",
+        "https://www.finbound.org/blog/networking-in-finance-cold-email-guide"
+      ],
+      "fix": "one publisher puts 'Coffee Chat' on its avoid list while two others build templates around it. Contested means common; skip it."
+    },
+    {
+      "id": "ask-informational-interview",
+      "family": "ask",
+      "pattern": "\\binformational (interview|chat)\\b",
+      "sources": 2,
+      "urls": [
+        "https://www.wallstreetoasis.com/resources/templates/word-templates/cold-email-template",
+        "https://mergersandinquisitions.com/sales-and-trading-internships/"
+      ],
+      "fix": "career-center register. It names a genre, not a question."
+    },
+    {
+      "id": "ask-pick-your-brain",
+      "family": "ask",
+      "pattern": "\\bpick (your|ur) brain\\b",
+      "sources": 1,
+      "urls": ["https://prospectrockpartners.com/15-students-just-sent-me-the-exact-same-cutting-your-teeth-in-finance-cold-email-lets-talk-about-ai-and-networking/"],
+      "fix": "no source in the corpus PRESCRIBES it; it appears only in condemnation lists and recipient-side accounts. A cliche nobody claims authorship of is the purest kind."
+    },
+    {
+      "id": "ask-unbounded",
+      "family": "ask",
+      "pattern": "\\b(any availability|if you (have|had) (any )?time|hoping for the opportunity to (talk|speak)|whenever (is )?convenient|at your convenience)\\b",
+      "sources": 3,
+      "urls": [
+        "https://wallstmastermind.com/cold-email-investment-banking/",
+        "https://mergersandinquisitions.com/how-to-cold-email-for-an-internship/",
+        "https://careerdesign.dartmouth.edu/resources/networking-outreach-templates-sample-questions/"
+      ],
+      "fix": "an open-ended availability ask makes THEM do the scheduling work. Either ask something answerable in the reply, or name two slots."
+    },
+
+    {
+      "id": "closer-gratitude",
+      "family": "closer",
+      "pattern": "\\b(thank(s| you)[^.]{0,25}(in advance|for your time|and consideration|and help))\\b",
+      "sources": 4,
+      "urls": [
+        "https://www.wallstreetoasis.com/resources/templates/word-templates/cold-email-template",
+        "https://careeradvancement.uchicago.edu/career-toolkit/grow-your-network/templates-for-networking-emails/",
+        "https://careerdesign.dartmouth.edu/resources/networking-outreach-templates-sample-questions/",
+        "https://mergersandinquisitions.com/how-to-cold-email-for-an-internship/"
+      ],
+      "fix": "the modal closer in the corpus. Thanking someone in advance bills them for a favour they have not agreed to."
+    },
+    {
+      "id": "closer-look-forward",
+      "family": "closer",
+      "pattern": "\\b(look(ing)? forward to (hearing|hopefully )?(back|from you|connecting))\\b",
+      "sources": 3,
+      "urls": [
+        "https://www.wallstreetoasis.com/forum/investment-banking/terrible-cold-email-response-rate",
+        "https://www.careerprinciples.com/resources/networking-cold-email-templates-to-land-a-finance-internship",
+        "https://prospectrockpartners.com/15-students-just-sent-me-the-exact-same-cutting-your-teeth-in-finance-cold-email-lets-talk-about-ai-and-networking/"
+      ],
+      "fix": "assumes the reply. Replace with an explicit release -- 'no reply needed if it's a bad week' -- which the corpus contains exactly once."
+    },
+    {
+      "id": "closer-deference",
+      "family": "closer",
+      "pattern": "\\b(i (really )?appreciate your generosity|please don'?t hesitate|i know your time is valuable|would be (honou?red|grateful))\\b",
+      "sources": 2,
+      "urls": [
+        "https://wallstmastermind.com/cold-email-investment-banking/",
+        "https://prospectrockpartners.com/15-students-just-sent-me-the-exact-same-cutting-your-teeth-in-finance-cold-email-lets-talk-about-ai-and-networking/"
+      ],
+      "fix": "self-diminishment reads as a junior asking for a favour rather than a peer asking a question."
+    },
+    {
+      "id": "ps-resume-attached",
+      "family": "structure",
+      "pattern": "\\b(i (will |have )?attach(ed|ing)? my (resume|r\\u00e9sum\\u00e9|cv)|(resume|r\\u00e9sum\\u00e9|cv) (is )?(attached|below) for your reference)\\b",
+      "sources": 2,
+      "urls": [
+        "https://www.wallstreetoasis.com/forum/investment-banking/terrible-cold-email-response-rate",
+        "https://mergersandinquisitions.com/how-to-cold-email-for-an-internship/"
+      ],
+      "fix": "genuinely unsettled in the corpus, which is the point: attaching one turns a question into an application, and only one of those needs a decision from them."
+    }
+  ],
+
+  "not_encoded": {
+    "why": "These appear in the corpus but are NOT scored, because scoring them would punish the right move.",
+    "items": [
+      "'Thanks either way' -- the only closer in 22 sources that releases the recipient from obligation. A distance MARKER, not a cliche. Keep using it.",
+      "Naming two concrete time slots -- publishers directly contradict each other (M&I says never propose times; LeadHaste and Finbound say always). A contested rule is not a cliche.",
+      "Referral name-drop subject lines -- a real referral is the strongest thing you can put in a subject. The pattern is common because it works, not because it is lazy."
+    ]
+  }
+}

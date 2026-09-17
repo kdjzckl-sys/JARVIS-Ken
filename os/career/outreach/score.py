@@ -83,10 +83,16 @@ class Lexicon:
             self.rules.append((r, rx))
         self.families = self.raw.get("families", {})
 
-    def hits(self, text):
+    def hits(self, subject, body):
+        """Scope matters: a rule anchored with \\A is asking about the FIRST line
+        of something specific. Matching opener rules against a concatenated
+        subject+body would anchor them on the subject and silently never fire."""
         out = []
         for r, rx in self.rules:
-            m = rx.search(text)
+            scope = r.get("scope", "any")
+            target = subject if scope == "subject" else (
+                body if scope == "body" else subject + "\n" + body)
+            m = rx.search(target)
             if m:
                 out.append({
                     "id": r["id"],
@@ -170,7 +176,18 @@ ASK_PATTERNS = [
 ]
 
 # A negation window: "not asking for a referral" must not score as a referral ask.
-NEGATED = re.compile(r"\b(not|never|n'?t|rather than|instead of|no)\b[^.\n]{0,40}$", re.I)
+# The window stops at the nearest clause boundary. Without that stop, the real
+# sentence "Not asking for a referral -- 15 minutes on X" had its negation reach
+# across the em dash and cancel the 15-minute ask, so the message scored as
+# having no ask at all. A negation belongs to its own clause.
+NEGATED = re.compile(r"\b(not|never|n'?t|rather than|instead of|no)\b[^.\n]{0,30}$", re.I)
+CLAUSE_BREAK = re.compile(r"[.;:\n—–]|\s-\s")
+
+
+def _clause_before(body, start):
+    chunk = body[max(0, start - 60):start]
+    parts = CLAUSE_BREAK.split(chunk)
+    return parts[-1] if parts else chunk
 
 # Asks that fail the message outright, whatever else it scores. These are not
 # style opinions -- see levels.json -> compliance. Moving a markets professional
@@ -206,8 +223,7 @@ def detect_asks(body):
     out = []
     for aid, pat, cost, kind in ASK_PATTERNS:
         for m in re.finditer(pat, body, re.I):
-            before = body[max(0, m.start() - 45):m.start()]
-            if NEGATED.search(before):
+            if NEGATED.search(_clause_before(body, m.start())):
                 continue
             out.append({"id": aid, "kind": kind, "cost_min": cost,
                         "matched": m.group(0)[:40]})
@@ -296,6 +312,8 @@ def signal_score(body, subject, level, levels, anchors, boiler):
         "exit_ramp": exit_ramp,
         "word_band": band,
         "in_band": in_band,
+        "fatal": fatal,
+        "missing_requires": missing,
     }
 
 
@@ -306,6 +324,10 @@ def verdict(mass, sig, thresholds):
     max_mass = thresholds.get("max_mass", 40)
     min_signal = thresholds.get("min_signal", 60)
 
+    for f in sig.get("fatal", []):
+        fixes.append("FATAL (%s): \"%s\" -- %s" % (f["id"], f["matched"], f["why"]))
+    for m in sig.get("missing_requires", []):
+        fixes.append("MISSING: this seat cannot act without %s." % m)
     if sig["level_fit"] == 0.0:
         fixes.append("ASK: " + sig["level_fit_note"])
     if not sig["anchor"]:
@@ -324,10 +346,23 @@ def verdict(mass, sig, thresholds):
         fixes.append("COST: the ask costs %d min of a stranger's time. A question "
                      "answerable in one reply costs ~1 min and is a different "
                      "transaction." % sig["ask_cost_min"])
-    if not sig["in_band"]:
-        fixes.append("LENGTH: %d words; the band for this level is %d-%d."
-                     % (mass["words"], sig["word_band"][0], sig["word_band"][1]))
+    if mass["words"] > sig["word_band"][1]:
+        fixes.append("LENGTH (hard fail): %d words, cap %d. Reply rate falls "
+                     "monotonically with length in the one measured dataset there is "
+                     "(n=6337) -- cut %d words."
+                     % (mass["words"], sig["word_band"][1],
+                        mass["words"] - sig["word_band"][1]))
+    elif mass["words"] < sig["word_band"][0]:
+        fixes.append("LENGTH: %d words, below the %d-word floor for this level -- "
+                     "short is fine, but check the ask is actually in there."
+                     % (mass["words"], sig["word_band"][0]))
 
+    over_length = mass["words"] > sig["word_band"][1]
+    hard = (sig.get("fatal") or sig.get("missing_requires")
+            or mass["boilerplate_share"] >= thresholds.get("max_boilerplate", 25)
+            or (over_length and thresholds.get("hard_fail_over_length", True)))
+    if hard:
+        return "REWRITE", fixes
     if mass["score"] <= max_mass and sig["score"] >= min_signal and sig["level_fit"] > 0:
         return "SEND", fixes
     return "REWRITE", fixes

@@ -373,5 +373,5 @@ if FAILS:
         print("  [X] %s" % f)
     print()
     raise SystemExit(1)
-print("\n  gate seam OK - %d dialects parse, the provenance split holds, and "
-      "the\n  eval ledger line still reads clean in all five readers.\n" % 9)
+print("\n  gate seam OK - every dialect parses, the provenance split holds, and"
+      "\n  the eval ledger line still reads clean in all five readers.\n")

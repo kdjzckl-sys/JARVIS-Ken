@@ -239,3 +239,5 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - [network/alumni] STALE ROW — `areas/network/alumni/unverified.md` has Matthew McNeilly as "corporate treasury at Xerox" off a 2006 magazine note, ranked below every wealth name for not holding a markets seat. He is **Managing Director, Debt Capital Markets, HSBC Securities**, and a first-degree connection of Kenneth's since 2025-12-04. pirate owns that file. (2026-09-17)
 - [network] KENNETH DECISION, 5 seconds: are **Matthew McNeilly** (HSBC DCM MD, SHU M.B.A. '02) and **Ryan Nuno McNeilly** (Santander CIB sub-IG) related? Both Seton Hall, both credit, both already connected to you. If yes it is the strongest fact in the Santander lane. Not assumed anywhere. (2026-09-17)
 - [network] KENNETH DECISION: you gave Bracco **917-703-1115** and gave Ryan McNeilly **917-704-4995** in the same LinkedIn export. Which one is live? A wrong callback number kills a warm thread silently. (2026-09-17)
+
+- [reels] Alt. Ego re-render COMPLETE: all 41 reels current, covers exported. Nothing is blocking a post. (2026-09-17)
