@@ -36,7 +36,22 @@
   ],
 
   "bins": [],
-  "bins_note": "No tooling of its own -- which is itself the finding. Every other OS has automation; the one holding the non-negotiables has none.",
+  "bins_note": "No bin/ tooling of its own. As of 2026-09-17 it has one system under os/self/ (see `systems`), which is the new-convention location; the original finding -- that the OS holding the non-negotiables had no automation at all -- is narrowed, not closed, because an instrument that reads a series is not a loop that produces one.",
+
+  "systems": [
+    {
+      "id": "nonneg",
+      "path": "os/self",
+      "what": "The non-negotiables instrument. Scores the six things compass.md says Kenneth refuses to trade into a weekly number, against a spec that quotes each compass line verbatim and fails loudly if the compass moves. A day with no row is UNKNOWN, never a miss -- coverage is reported separately so silence cannot read as either success or failure.",
+      "class": "A",
+      "class_reason": "Sleep, training, diet and family time are Kenneth-identifying personal data. Never leaves Anthropic -- and needs no model at all, so there is no egress surface.",
+      "front_door": "python os/self/nonneg.py",
+      "store": "os/self/data/checkins.jsonl",
+      "provenance": "checkin -- operator self-report, already declared EXTERNAL in os/afferent.py",
+      "landed": "2026-09-17",
+      "open": "NOT YET REGISTERED in os/afferent.py EXTRA_STORES, so the store does not yet count toward Self's afferent verdict. Deferred to avoid a write conflict while the forge lane was editing that file."
+    }
+  ],
 
   "loops": [],
   "loops_note": "ZERO. Nothing here runs unless Kenneth runs it.",
