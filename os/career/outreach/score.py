@@ -251,6 +251,21 @@ def detect_asks(body):
     return out
 
 
+def _anchor_in(anchor, body):
+    """Word-boundary match, and nothing shorter than five characters.
+
+    A plain substring test scored the role "ED" as a retrieved anchor because
+    "ed" appears inside "priced" -- so a message with no recipient-specific fact
+    in it passed the anchor gate on a two-letter title. Short titles (ED, MD, VP)
+    are never anchors anyway: they identify a rank, not a person.
+    """
+    a = (anchor or "").strip()
+    if len(a) < 5:
+        return False
+    return re.search(r"(?<![A-Za-z0-9])%s(?![A-Za-z0-9])" % re.escape(a),
+                     body, re.I) is not None
+
+
 def signal_score(body, subject, level, levels, anchors, boiler):
     toks = words(body)
     lv = levels.get("levels", {}).get(level, {})
@@ -284,8 +299,12 @@ def signal_score(body, subject, level, levels, anchors, boiler):
     # An anchor is a fact about THIS recipient that Kenneth retrieved. No anchor
     # means the email would still parse with another name at the top -- which is
     # the whole definition of mass mail.
-    anchor_hits = [a for a in anchors if a and a.lower() in body.lower()]
+    anchor_hits = [a for a in anchors if _anchor_in(a, body)]
     anchor_pts = 100.0 if anchor_hits else 0.0
+    # Whether we were in a position to judge at all. With no candidate facts
+    # on file (an ad-hoc --stdin draft), a miss means "unknown", not
+    # "generic" -- and a hard fail on unknown would make the gate lie.
+    anchor_judgeable = bool(anchors)
 
     falsifiable = bool(re.search(r"\b\d{2,}\s?(%|bp|bps|x|k|m|bn)?\b|\$\d", body))
     reciprocity = bool(re.search(r"\b(i (built|ran|wrote|shipped|backtested|modell?ed|"
@@ -329,6 +348,7 @@ def signal_score(body, subject, level, levels, anchors, boiler):
         "asks": asks,
         "ask_cost_min": cost,
         "anchor": bool(anchor_hits),
+        "anchor_judgeable": anchor_judgeable,
         "anchor_hits": anchor_hits[:4],
         "falsifiable_detail": falsifiable,
         "reciprocity": reciprocity,
@@ -354,9 +374,11 @@ def verdict(mass, sig, thresholds):
     if sig["level_fit"] == 0.0:
         fixes.append("ASK: " + sig["level_fit_note"])
     if not sig["anchor"]:
-        fixes.append("ANCHOR: nothing here is true only of this person. Add one "
+        fixes.append("ANCHOR%s: nothing here is true only of this person. Add one "
                      "retrieved, checkable fact about their desk, product or "
-                     "published work -- or do not send it.")
+                     "published work -- or do not send it."
+                     % (" (hard fail)" if sig.get("anchor_judgeable")
+                        else " (cannot judge: no facts on file for this recipient)"))
     if mass["boilerplate_share"] >= 25:
         fixes.append("BOILERPLATE: %.0f%% of this message is shared verbatim with the "
                      "rest of the batch. Rewrite the shared credential sentence per "
@@ -381,7 +403,12 @@ def verdict(mass, sig, thresholds):
                      % (mass["words"], sig["word_band"][0]))
 
     over_length = mass["words"] > sig["word_band"][1]
-    hard = (sig.get("fatal") or sig.get("missing_requires")
+    # A message with no anchor IS mass mail by definition -- it would still
+    # parse with another name at the top. Leaving it as 25% of a weighted
+    # SIGNAL let a strong claim buy it back, which is the exact trade this
+    # layer exists to refuse.
+    no_anchor = sig.get("anchor_judgeable") and not sig.get("anchor")
+    hard = (sig.get("fatal") or sig.get("missing_requires") or no_anchor
             or mass["boilerplate_share"] >= thresholds.get("max_boilerplate", 25)
             or (over_length and thresholds.get("hard_fail_over_length", True)))
     if hard:
@@ -441,11 +468,16 @@ STOP = {"the", "and", "for", "that", "with", "from", "this", "what", "your", "yo
         "kenneth", "sheet", "verbatim", "build", "relationship"}
 
 
-def anchors_for(slug, fm=None):
-    """Candidate recipient-specific tokens: the desk/group, and the content words
-    of Kenneth's own 'Why them' / talking-point notes. Those are facts he
-    RETRIEVED; a message that reuses none of them retrieved nothing."""
-    fm = fm if fm is not None else contact_fm(slug)
+# A candidate that appears in more than this share of the CRM is a word about
+# the INDUSTRY, not about the person. In a sales-and-trading contact book
+# "Sales", "Trading", "Director" and "Management" are everywhere; "Securitized"
+# is not.
+GENERIC_DF = 0.08
+_DF_CACHE = {}
+
+
+def _raw_candidates(fm):
+    """Every token a contact file offers as a possible anchor, before filtering."""
     cand = []
     for key in ("group", "firm", "role"):
         v = (fm.get(key) or "").strip()
@@ -457,12 +489,69 @@ def anchors_for(slug, fm=None):
     if m:
         cand += [w for w in WORD.findall(m.group(1))
                  if len(w) > 4 and w.lower() not in STOP]
+    return cand
+
+
+def _crm_df(lane=None):
+    """Document frequency of every candidate token, WITHIN A LANE.
+
+    Same idea as boilerplate share and measured the same way: on Kenneth's own
+    tape, with no external corpus and no word list to maintain. A hand-written
+    stop list would need updating every time the lane moves into a new product
+    area; a frequency computed over the CRM moves with it.
+
+    Scoped to the lane on purpose. Computed over the whole 254-contact book,
+    "Sales" and "Trading" came out at 5-6% -- rare, because half the book is
+    Auctus prospects and personal contacts who never use the words. Inside the
+    s-and-t lane they are the water everyone swims in. A word is generic
+    RELATIVE TO THE COHORT you are writing to, and scoring it against the wrong
+    denominator is how "I'm interested in Sales & Trading" passes as an anchor.
+    """
+    key = lane or "__all__"
+    if key in _DF_CACHE:
+        return _DF_CACHE[key]
+    files = sorted(CONTACTS.glob("*.md")) if CONTACTS.exists() else []
+    counts, n = {}, 0
+    for f in files:
+        try:
+            fm = contact_fm(f.stem)
+        except OSError:
+            continue
+        if lane and (fm.get("network") or "") != lane:
+            continue
+        n += 1
+        for tok in {c.lower() for c in _raw_candidates(fm)}:
+            counts[tok] = counts.get(tok, 0) + 1
+    n = max(1, n)
+    df = {k: v / n for k, v in counts.items()}
+    df["__n__"] = n
+    _DF_CACHE[key] = df
+    return df
+
+
+def anchors_for(slug, fm=None, distinctive_only=True):
+    """Candidate recipient-specific tokens: the desk/group, and the content words
+    of Kenneth's own 'Why them' / talking-point notes. Those are facts he
+    RETRIEVED; a message that reuses none of them retrieved nothing.
+
+    Filtered by distinctiveness. Matching the bare word "Sales" in a sales and
+    trading contact book proved nothing -- it let a draft satisfy the anchor test
+    while naming only the industry. A token common across the CRM is dropped. A
+    multi-word phrase (the full desk name) is always kept, because the phrase is
+    specific even when each of its words is not.
+    """
+    fm = fm if fm is not None else contact_fm(slug)
+    cand = _raw_candidates(fm)
+    df = _crm_df(fm.get("network")) if distinctive_only else {}
     seen, out = set(), []
     for c in cand:
         k = c.lower()
-        if k not in seen:
-            seen.add(k)
-            out.append(c)
+        if k in seen:
+            continue
+        seen.add(k)
+        if distinctive_only and " " not in c and df.get(k, 0.0) > GENERIC_DF:
+            continue
+        out.append(c)
     return out
 
 

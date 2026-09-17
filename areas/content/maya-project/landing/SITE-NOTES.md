@@ -10,7 +10,8 @@ Rebuild: `py -3.14 build/crawl.py` → `build/prep_site_images.py` → `build/pa
 `build/posts.py`).
 
 **Review preview (all 21 pages, navigable):** https://claude.ai/artifact/7Q8tz85AHjeDj6pfM5Surm  
-Private until shared from the artifact's share menu. Every give button on it points at the
+Refreshed 2026-09-17 with Janis's revisions (§10) and the ten post hero images (§9), which the
+first preview predated. Private until shared from the artifact's share menu. Every give button on it points at the
 Project's own live PayPal / GoFundMe / Cash App; the Givebutter button is still the sentinel.
 
 | Page | Replaces | Note |

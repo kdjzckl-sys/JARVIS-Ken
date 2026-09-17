@@ -5,7 +5,7 @@ tier: vp
 entry: directed
 role: ED
 firm: JPMC
-group: Insitutional Sales & Trading
+group: Institutional Sales & Trading
 how_kenneth_knows: ""
 how_met: cold
 status: cold
@@ -39,7 +39,7 @@ gmail_draft_at: "2026-09-15"
 
 **Firm:** JPMC
 **Seat:** ED
-**Group/desk:** Insitutional Sales & Trading
+**Group/desk:** Institutional Sales & Trading
 **Tier:** UNMAPPED — title did not map cleanly; do not guess one
 
 ## Why them
@@ -151,3 +151,17 @@ neither should Kenneth.
 
 - 2026-09-17 — Rewritten against `vp-t1` and scored. Boilerplate 39% → 0%,
   MASS → 5.0, subject rewritten. **Still unsent; address still unverified.**
+
+
+## 2026-09-17 — `group` SPELLING CORRECTED: "Insitutional" → "Institutional"
+
+Transcribed from `S&T Networking.xlsx` on 2026-09-15 with the typo intact (2
+occurrence(s)). Corrected here because the field is supposed to record his desk,
+and a misspelling is not data.
+
+**It was also silently breaking the outreach gate.** `os/career/outreach` tests
+whether a draft names a retrieved fact about the recipient, matched against the
+contact file's own fields. The email spelled the desk correctly, the CRM did not,
+so the match failed and the message read as having no anchor at all — a data-entry
+typo presenting as a copy problem. **If a re-import from the spreadsheet ever
+reintroduces it, fix the spreadsheet, not this file.**

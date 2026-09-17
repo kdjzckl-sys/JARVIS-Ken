@@ -152,6 +152,71 @@ def test_opener_rules_are_scoped_to_the_body_not_the_subject():
     assert "self-id-opener" in hits
 
 
+
+# --- the anchor gate -------------------------------------------------------
+#
+# Every test below is here because the behaviour it pins was WRONG once and the
+# wrongness was invisible in the score. An anchor bug does not make a message
+# look bad; it makes a generic message look fine.
+
+def test_no_anchor_is_a_hard_fail_when_we_can_judge():
+    """A message with nothing recipient-specific in it IS mass mail -- it would
+    still parse with another name at the top. As 25% of a weighted SIGNAL, a
+    strong claim bought it back: a draft naming only the industry scored SEND."""
+    r = one("The desk decides what gets shown, not the client. Which is it?",
+            level="vp", anchors=["Securitized Product"])
+    assert r["signal"]["anchor"] is False
+    assert r["verdict"] == "REWRITE"
+
+
+def test_no_anchor_is_NOT_a_hard_fail_when_there_is_nothing_to_judge_against():
+    """With no candidate facts on file -- an ad-hoc --stdin draft -- a miss means
+    'unknown', not 'generic'. Failing on unknown would make the gate lie."""
+    body = ("Securitized product sales looks like the seat where structuring and "
+            "distribution have to agree before anything prints. The hard part is "
+            "not explaining a structure, it is knowing which accounts still own it "
+            "in a drawdown, and that is a relationship fact rather than a "
+            "modelling one. Where I would expect to be wrong: how much of that "
+            "read sits in the sales seat versus the trading book. Math Finance "
+            "twenty-nine at Seton Hall. Where does that break?")
+    unknown = one(body, level="vp", anchors=[])
+    assert unknown["signal"]["anchor_judgeable"] is False
+    assert "cannot judge" in " ".join(unknown["fixes"])
+    assert unknown["verdict"] == "SEND"
+
+    # Same words, but now we DO hold facts about the recipient and none appear.
+    judged = one(body, level="vp", anchors=["Municipal Derivatives"])
+    assert judged["signal"]["anchor_judgeable"] is True
+    assert judged["verdict"] == "REWRITE"
+
+
+def test_a_two_letter_title_is_never_an_anchor():
+    """The live bug: the role "ED" matched inside the word "priced", so a message
+    with no retrieved fact in it passed the anchor gate on a two-letter rank."""
+    assert not sc._anchor_in("ED", "the client can see where it priced")
+    assert not sc._anchor_in("MD", "we modelled it")
+
+
+def test_an_anchor_must_match_on_a_word_boundary():
+    assert sc._anchor_in("Securitized", "securitized product sales")
+    assert not sc._anchor_in("Equities", "equitiesaurus")
+
+
+def test_industry_words_are_not_anchors_inside_their_own_lane():
+    """Scored against the whole 254-contact book, "Sales" and "Trading" came out
+    at 5-6% -- rare, because half the book never uses the words. Inside the
+    s-and-t lane they are the water everyone swims in, and an anchor test that
+    accepts them accepts "I'm interested in Sales & Trading" as research."""
+    a = [x.lower() for x in sc.anchors_for("jody-parker")]
+    assert "sales" not in a and "trading" not in a
+    assert "securitized" in a
+
+
+def test_the_desk_phrase_survives_even_though_its_words_do_not():
+    """A multi-word desk name is specific even when each word is generic."""
+    a = sc.anchors_for("jody-parker")
+    assert any(" " in x for x in a)
+
 def _main():
     fns = [(n, f) for n, f in sorted(globals().items())
            if n.startswith("test_") and callable(f)]
