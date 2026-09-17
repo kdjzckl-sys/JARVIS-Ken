@@ -11,7 +11,7 @@ apply_url: https://citi.wd5.myworkdayjobs.com/2/job/New-York-New-York-United-Sta
 cv_variant: "FINANCE"
 cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - FINANCE.pdf"
 source_role_file: areas/career/roles/citi-markets-sales-trading-summer-analyst-2027.md
-generated: 2026-09-16
+generated: 2026-09-17
 review: pending
 reviewed_on: ""
 submitted: ""

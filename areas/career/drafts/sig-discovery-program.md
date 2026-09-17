@@ -11,7 +11,7 @@ apply_url: https://careers-sig.icims.com/jobs/11259/login
 cv_variant: "FINANCE"
 cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - FINANCE.pdf"
 source_role_file: areas/career/roles/sig-discovery-program.md
-generated: 2026-09-16
+generated: 2026-09-17
 review: pending
 reviewed_on: ""
 submitted: ""

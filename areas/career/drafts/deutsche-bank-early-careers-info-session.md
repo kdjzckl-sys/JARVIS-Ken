@@ -6,12 +6,12 @@ role_status: open
 eligible: yes
 score: 74
 closes: 2026-10-07
-days_left: 21
+days_left: 20
 apply_url: https://db.recsolu.com/app/collect/event/uTnVHqbf3dEnDrzaHzD28A
 cv_variant: "FINANCE"
 cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - FINANCE.pdf"
 source_role_file: areas/career/roles/deutsche-bank-early-careers-info-session.md
-generated: 2026-09-16
+generated: 2026-09-17
 review: pending
 reviewed_on: ""
 submitted: ""

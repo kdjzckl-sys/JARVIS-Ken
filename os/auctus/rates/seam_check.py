@@ -132,6 +132,31 @@ def run(client: str, quiet: bool = False) -> Seam:
                     "using the all-meeting baseline invents an edge out of the "
                     "hold mix")
 
+    # ---- joint 4b: the DASHBOARD payload <-> the markdown deliverable ----
+    # The gap that let a display bug through. report.py discloses every
+    # assumption and refuses to write without it; the /rates page read the same
+    # diagnostic JSON, which did not carry them, and showed
+    # "repricing inside 12mo" in gold as a measured fact. Two surfaces, one
+    # book, different honesty. The seam check only read the markdown, so
+    # nothing caught it.
+    import exposure as _X
+    expected = _X.assumptions(book)
+    s.check("diagnostic payload carries the assumptions",
+            "assumptions" in d,
+            "the dashboard reads this payload; without them the page shows an "
+            "assumed figure as a measured one")
+    s.check("payload assumptions == the report's assumptions",
+            [a["field"] for a in d.get("assumptions", [])] ==
+            [a["field"] for a in expected],
+            "two surfaces computing assumptions separately is the is_floating "
+            "bug again")
+    if expected:
+        s.check("an assumed exposure figure is not presented as measured",
+                any(a["field"] == "repricing frequency" for a in d.get("assumptions", []))
+                or all(f.exposure_share != 1.0 for f in book.facilities if f.floating),
+                "exposed_12m equals the floating balance because share "
+                "defaulted to 1.0, and nothing says so")
+
     # ---- joint 5: the computed state <-> the written document ------------
     cpath = os.path.join(cdir, "report-client.md")
     if os.path.isfile(cpath):

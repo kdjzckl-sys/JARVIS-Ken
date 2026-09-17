@@ -11,7 +11,7 @@ apply_url: https://hl.wd1.myworkdayjobs.com/Campus/job/New-York-NY-USA/Summer-20
 cv_variant: "FINANCE"
 cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - FINANCE.pdf"
 source_role_file: areas/career/roles/houlihan-lokey-portfolio-valuation-intern-2027.md
-generated: 2026-09-16
+generated: 2026-09-17
 review: pending
 reviewed_on: ""
 submitted: ""
