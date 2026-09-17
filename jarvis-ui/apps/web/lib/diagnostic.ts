@@ -1,7 +1,11 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import { getVaultPath } from "@/lib/vault";
-import type { DiagnosticFit } from "@/lib/diagnosticFit";
+import type {
+  DiagnosticEvidence,
+  DiagnosticFit,
+  DiagnosticTier,
+} from "@/lib/diagnosticFit";
 
 // The tier types and the sort key live in lib/diagnosticFit.ts because
 // lib/dialer.ts needs them and is reached from a CLIENT component; this

@@ -2,6 +2,7 @@
 name: Tom Kosinski
 network: s-and-t
 entry: sourced
+tier: ""
 role: Portfolio Manager, Stembrook Asset Management, LLC (Jersey City, NJ)
 firm: Stembrook Asset Management, LLC
 how_kenneth_knows: ""
