@@ -210,3 +210,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [?] 2026-09-16 10:08 -- voice fragment: "It's not there yet, bro. It's not there yet, but um" (ambient; no context)
 [?] 2026-09-17 13:32 -- chat captures: "hey jarvis, whats new" / "ok what are the status on projects, etc" (in-session questions, not routable inbox items)
 - [2026-09-17 14:33] Vision→Ultron (Wire 2): windows-scheduled-task-least-privilege-cron-surface applies to jarvis, auctus, alt-ego — consider a focused mini-audit for this class. Brief: JARVIS/wiki/raw/agents/vision/2026-09-17-windows-scheduled-task-least-privilege-cron-surface.md
+[2026-09-17 14:58] inbox-processor ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\inbox-processor\2026-09-17T14-45-37.log) (turns=9, cost=$1.391)
