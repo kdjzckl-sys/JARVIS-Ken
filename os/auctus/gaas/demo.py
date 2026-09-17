@@ -57,7 +57,14 @@ ARM_EFFECT = {
     "launch_kit":      ("agreement_signed", 0.40),
     "tx_coordinator":  ("offer_accepted", 0.85),
 }
-ARMS = sorted(ARM_EFFECT)
+
+# The remaining catalog arms are recorded but have NO true effect. They are
+# negative controls: a learner that "finds" one of these is producing a false
+# positive, and testing eleven interventions at alpha 0.05 expects about half of
+# one per run. That is what the FDR control in learn.py is for.
+ARMS = sorted({iv["arm_field"] for iv in
+               read_json(HERE / "interventions.json")["catalogs"][MODEL]})
+NULL_ARMS = sorted(set(ARMS) - set(ARM_EFFECT))
 
 # Probability a deal survives each stage rather than dying there.
 SURVIVE = {
@@ -134,6 +141,11 @@ def generate(client, n, seed=20260916):
                     "as a result, a benchmark or a case study."),
         "ground_truth_effects": {a: {"stage": s, "true_reduction": m}
                                  for a, (s, m) in ARM_EFFECT.items()},
+        "true_null_arms": NULL_ARMS,
+        "how_to_read": ("The learner is not shown any of this. Recovering the five real "
+                        "effects and tiering the null arms as starved-or-learning is the "
+                        "pass condition; promoting a null arm to `measured` is a false "
+                        "positive and the run should be read as a warning about the gate."),
     })
     print("synthetic client %s: %d events over %d deals" % (client, len(events), len(deals)))
     print("  ground truth is recorded in synthetic.json -- the learner is not shown it,")

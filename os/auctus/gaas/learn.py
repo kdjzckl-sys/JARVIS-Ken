@@ -214,6 +214,31 @@ def learn(client, model_id):
             rec["share_basis"] = "measured (retained from %s)" % old.get("updated")
         results.append(rec)
 
+    # ---- multiple comparisons -------------------------------------------
+    # Eleven interventions tested at alpha 0.05 in one run expects about half a
+    # false positive per run, and a false positive here becomes a number on a
+    # client proposal. Benjamini-Hochberg at q = alpha over the tests that
+    # actually cleared the sample gate. A `measured` tier now requires BOTH a
+    # raw p below alpha and survival of the FDR step.
+    tested = [r for r in results if r["logrank"]["p"] is not None
+              and r["tier"] in ("measured", "learning")]
+    tested.sort(key=lambda r: r["logrank"]["p"])
+    m = len(tested)
+    cutoff = 0.0
+    for i, r in enumerate(tested, start=1):
+        if r["logrank"]["p"] <= (i / m) * ALPHA:
+            cutoff = r["logrank"]["p"]
+    for r in tested:
+        r["bh_threshold"] = round(cutoff, 6)
+        r["bh_tests_in_family"] = m
+        r["survives_fdr"] = r["logrank"]["p"] <= cutoff
+        if r["tier"] == "measured" and not r["survives_fdr"]:
+            r["tier"] = "learning"
+            r["why"] = ("raw p=%s clears alpha but does not survive Benjamini-Hochberg "
+                        "across the %d tests in this run (threshold %.5f). One significant "
+                        "result out of %d is what chance produces."
+                        % (r["logrank"]["p"], m, cutoff, m))
+
     tiers = Counter(r["tier"] for r in results)
     out = {
         "client": client,

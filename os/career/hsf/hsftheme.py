@@ -194,11 +194,14 @@ def notes(slide, text, size=NOTE_SIZE):
     """
     tf = slide.notes_slide.notes_text_frame
     tf.clear()
-    lines = str(text).strip(os.linesep).strip("\n").split("\n")
+    # smart() the whole block BEFORE splitting: its open/close quote state is per call,
+    # so quoting line by line would open a quotation on one line and open it again on
+    # the line that should close it.
+    lines = smart(str(text)).strip("\n").split("\n")
     for i, ln in enumerate(lines):
         p = tf.paragraphs[0] if i == 0 else tf.add_paragraph()
         r = p.add_run()
-        r.text = smart(ln.rstrip())
+        r.text = ln.rstrip()
         r.font.size = Pt(size)
         r.font.name = FONT
     return slide
