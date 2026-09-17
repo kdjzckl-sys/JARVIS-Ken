@@ -209,3 +209,6 @@ areas/content/maya-project/v4/DuBois-Posting-Packet.html
 __pycache__/
 *.pyc
 *.pyo
+
+# DNS MX cache for bin/network/deliverability.py - derived, regenerates on demand
+bin/network/.mx-cache.json

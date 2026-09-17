@@ -94,6 +94,31 @@ source_urls:
 `verified` and nothing else. `routed` is not reachable — it reaches an organisation that
 may or may not forward. Never collapse the two into one "has contact info" badge.
 
+**Two checks guard this block, and they answer different questions.** Run both after any
+pass that writes addresses; both are Class C, no model and no keys.
+
+| Script | Question | Failure it catches |
+|---|---|---|
+| `bin/network/reach_audit.py` | **Who** is on the other end? | `email:` holds an address belonging to a *different human* — the copy-paste error. |
+| `bin/network/deliverability.py` | **Can** mail reach that domain at all? | The domain publishes no MX, so the address is undeliverable no matter how correct it is. |
+
+Passing the first says nothing about the second. Added 2026-09-17 after
+`sean@dadashi.com` was retrieved from Sean Dadashi's own GitHub commit metadata —
+right person, right address, first-party source, and `dadashi.com` accepts no mail.
+It cleared every check the CRM had.
+
+**`ok` from the deliverability check means the DOMAIN accepts mail. It does not mean the
+mailbox exists** — only a send finds that out. And a NO-MX verdict is only believed when
+two public resolvers agree, because this box sits on a network whose internal DNS serves a
+split-horizon view that reports `shu.edu` as MX-less. A checker that can condemn good data
+on one bad answer is worse than no checker.
+
+**A roster of every address, by lane and tier, is generated at
+`areas/network/email-roster.md` (+ `.csv`) by `bin/network/export_roster.py`.** It is
+derived — never hand-edit it; the contact files are the source of truth. Retrieval results
+are written into the contact files by `bin/network/apply_findings.py`, which is idempotent
+and never overwrites a populated field.
+
 Body sections to parse:
 
 - `## Gate fields` — a table with Full name / Current firm / Current seat /
