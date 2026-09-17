@@ -46,7 +46,25 @@ cleanup:
 
 ---
 
-## STATUS 2026-09-17 — staged, one consent away from done
+## STATUS 2026-09-17 — BUILT AND LIVE
+
+Ran at 1:16:08 PM, completed 1:16:28 PM, no exceptions. Verified by loading the published form.
+
+- **FORM:** https://docs.google.com/forms/d/e/1FAIpQLSdB66Rh6wklL_LbEbGE9wrnBUdvEirB9uFPxJ9L9Kxmzvba7w/viewform
+- **SHORT LINK:** https://forms.gle/44bX4S6dSUKa7hM79
+- **EDIT:** https://docs.google.com/forms/d/1xsqdBy1U-oRNpvg9_MiHoRq5VIBZNaejz4RrSFnh3zQ/edit
+- **RESPONSES + DASHBOARD + SHORTLIST:** https://docs.google.com/spreadsheets/d/1y3yvNLls0BrWSkNPJ_n0hkK8HgJ_6-QR4elbLqeiJCA/edit
+
+Also recorded in `areas/learning/club-events/state.md`.
+
+**Do not run `buildOfficerApplication` again.** It is not idempotent — a second run creates a
+second form and a second spreadsheet.
+
+One cosmetic defect to fix in the Forms UI, ten seconds: the Marketing & Media section header reads
+*"5–7 + full event days hrs/wk"*. The source has since been corrected to put the event-day note in
+the WHO line, but the live form still carries the awkward version.
+
+### How it was built (superseded — kept because the next person will ask)
 
 Driven in over CDP against the logged-in `kenneth-lionel73` Chrome profile
 (`browser-use-agent/profiles/kenneth-lionel73`), because the Claude-in-Chrome extension was not

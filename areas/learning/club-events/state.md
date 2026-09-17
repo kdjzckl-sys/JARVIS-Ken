@@ -676,3 +676,36 @@ Previous copies kept as `* (backup pre-title-edit).*` in `Downloads/`.
 **Now inconsistent:** `journey-flyer.html` (→ `The-Journey-Flyer-Navy.pdf`, `journey-flyer.png`)
 still reads "Lazard Asset Management" and gives Alyssa no title. Kenneth scoped this change to the
 deck and the schedule; the flyer is a third asset for the same room and now disagrees with both.
+
+---
+
+## Officer application — LIVE 2026-09-17
+
+The 2026–27 board application. Built by `buildOfficerApplication()` in the *The Journey - Exit
+Survey* Apps Script project (appended to Code.gs above the exit-survey builder), owned by
+**kenneth.lionel73@gmail.com**. Source of truth for the code is
+`areas/unity/officer-application.gs`; runbook is `areas/unity/officer-application-runbook.md`.
+
+**FORM (share this):**
+https://docs.google.com/forms/d/e/1FAIpQLSdB66Rh6wklL_LbEbGE9wrnBUdvEirB9uFPxJ9L9Kxmzvba7w/viewform
+
+**SHORT LINK (link in bio):**
+https://forms.gle/44bX4S6dSUKa7hM79
+
+**EDIT THE FORM:**
+https://docs.google.com/forms/d/1xsqdBy1U-oRNpvg9_MiHoRq5VIBZNaejz4RrSFnh3zQ/edit
+
+**RESPONSES + DASHBOARD + SHORTLIST:**
+https://docs.google.com/spreadsheets/d/1y3yvNLls0BrWSkNPJ_n0hkK8HgJ_6-QR4elbLqeiJCA/edit
+
+Six seats, not the package's eight: President · Executive Vice President · Secretary & Treasurer ·
+Director of Guest Relations & Membership · Director of Marketing & Media · Head of Communications.
+The recruitment copy in §2 of `Unity-Trendsetters-Package.pdf` still says eight and must not be
+posted as written — use `areas/unity/recruitment-post-2026-09-17.md`.
+
+Close date currently reads **Sunday 27 September 2026, 11:59 PM** in the form description and the
+confirmation message. That was a proposed default, not a ratified decision — change it in the
+Forms UI if the real date differs.
+
+Verified 2026-09-17 by loading the published form: all six seats render in both dropdowns, Q1–Q8
+and the successor acknowledgment are present. The form is **private until the link is shared.**

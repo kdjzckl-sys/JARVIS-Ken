@@ -57,8 +57,8 @@ var OA_SEATS = [
     name: 'Director of Marketing & Media',
     owns: 'The feed, the flyer and the camera. The posting calendar across Instagram and LinkedIn; photo and video on event day, edited assets within 24 hours.',
     metric: 'Reach and saves against the ~2% higher-ed engagement benchmark · recap assets delivered by 9 a.m. the next morning',
-    hrs: '5–7 + full event days',
-    who: 'A writer with taste who can also shoot. On event day these two jobs happen at the same time — tell us in Q8 how you intend to handle that'
+    hrs: '5–7',
+    who: 'A writer with taste who can also shoot, plus the whole of every event day. On event day these two jobs happen at the same time — tell us in Q8 how you intend to handle that'
   },
   {
     name: 'Head of Communications',
