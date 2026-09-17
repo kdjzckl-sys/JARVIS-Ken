@@ -21,8 +21,13 @@ TH = LEVELS["thresholds"]
 
 
 def one(body, level="analyst", subject="", anchors=None):
+    # `anchors or [...]` would turn an EXPLICIT empty list back into the default,
+    # which is the difference between "no facts on file" and "one fact on file" --
+    # the exact distinction the anchor tests exist to pin. None means unspecified.
+    if anchors is None:
+        anchors = ["widget"]
     rows = sc.score_batch([{"id": "t", "subject": subject, "body": body,
-                            "level": level, "anchors": anchors or ["widget"]}],
+                            "level": level, "anchors": anchors}],
                           LEX, LEVELS, TH)
     return rows[0]
 
@@ -169,25 +174,32 @@ def test_no_anchor_is_a_hard_fail_when_we_can_judge():
     assert r["verdict"] == "REWRITE"
 
 
-def test_no_anchor_is_NOT_a_hard_fail_when_there_is_nothing_to_judge_against():
-    """With no candidate facts on file -- an ad-hoc --stdin draft -- a miss means
-    'unknown', not 'generic'. Failing on unknown would make the gate lie."""
+def test_an_unjudgeable_anchor_fails_DIFFERENTLY_from_a_missing_one():
+    """The distinction the gate has to keep: "we hold facts about this person and
+    none of them are in the message" is a hard fail; "we hold no facts" is a
+    score, not a verdict. Failing on unknown would have the gate claim knowledge
+    it does not have.
+
+    Note what this also shows. Without an anchor a message forfeits 25 of the 100
+    SIGNAL points, so it will usually fail on the score anyway. The distinction is
+    about WHY it failed -- and that is the line Kenneth reads in the fix list.
+    """
     body = ("Securitized product sales looks like the seat where structuring and "
             "distribution have to agree before anything prints. The hard part is "
             "not explaining a structure, it is knowing which accounts still own it "
-            "in a drawdown, and that is a relationship fact rather than a "
-            "modelling one. Where I would expect to be wrong: how much of that "
-            "read sits in the sales seat versus the trading book. Math Finance "
-            "twenty-nine at Seton Hall. Where does that break?")
+            "in a drawdown. Where does that break?")
+
     unknown = one(body, level="vp", anchors=[])
     assert unknown["signal"]["anchor_judgeable"] is False
     assert "cannot judge" in " ".join(unknown["fixes"])
-    assert unknown["verdict"] == "SEND"
 
-    # Same words, but now we DO hold facts about the recipient and none appear.
     judged = one(body, level="vp", anchors=["Municipal Derivatives"])
     assert judged["signal"]["anchor_judgeable"] is True
+    assert "(hard fail)" in " ".join(judged["fixes"])
     assert judged["verdict"] == "REWRITE"
+
+    hit = one(body, level="vp", anchors=["Securitized product sales"])
+    assert hit["signal"]["anchor"] is True
 
 
 def test_a_two_letter_title_is_never_an_anchor():
