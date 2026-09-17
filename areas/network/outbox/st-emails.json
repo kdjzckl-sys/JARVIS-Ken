@@ -1,86 +1,28 @@
 {
- "generated": "2026-09-17T13:06:16",
- "signature": "Kenneth Lionel\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
- "emails": [
-  {
-   "id": "aadi-thayyar",
-   "name": "Aadi Thayyar",
-   "to": "aadi.thayyar@jpmorgan.com",
-   "subject": "MAS Solutions question - Seton Hall '29",
-   "body": "Mr. Thayyar —\n\nMost writing on equities technology treats the platform as plumbing beneath the investment decision. From Multi-Asset Solutions I'd guess it runs the other way as often — what the system can express shapes what gets proposed.\n\nSophomore at Seton Hall (Stillman), Math Finance '29 — sector coverage on our student fund, and two AI infrastructure companies I built. Summer 2028 Markets is the target.\n\nNot asking for a referral or a résumé read — 15 minutes on whether that's true in practice.\n\nIf someone on the team is better placed, that works too.",
-   "tier": "md",
-   "email_status": "pattern",
-   "planned": "2026-10-06"
-  },
-  {
-   "id": "cate-clancy",
-   "name": "Cate Clancy",
-   "to": "cate.clancy@jpmorgan.com",
-   "subject": "Equity derivatives sales - Seton Hall '29",
-   "body": "Ms. Clancy —\n\nEquity derivatives sales looks to me like the one seat where product knowledge is the relationship — a client who can price it themselves is buying your read on flow, not your pricing.\n\nSophomore at Seton Hall (Stillman), Math Finance '29 — sector coverage on our student fund, and two companies I built across financial services and fintech. Summer 2028 Markets is the target.\n\nNot asking for a referral or a résumé read — 15 minutes on how much of the job is the product and how much is the flow.\n\nIf you'd rather point me to someone on the desk, that works too.",
-   "tier": "md",
-   "email_status": "pattern",
-   "planned": "2026-09-16"
-  },
-  {
-   "id": "devin-fitzgerald",
-   "name": "Devin Fitzgerald",
-   "to": "devin.fitzgerald@jpmorgan.com",
-   "subject": "Inst. FI sales to private bank - Stillman '29",
-   "body": "Mr. Fitzgerald —\n\nThe move from institutional fixed income sales into private wealth is the one I understand least — the product knowledge carries over, but the client's constraint changes from a mandate to a lifetime.\n\nSophomore at Seton Hall (Stillman), Math Finance '29 — sector coverage on our student fund, M&A deal sourcing at Acquisition Network. Summer 2028 Markets is the target.\n\nNot asking for a referral or a résumé read — 15 minutes on what transferred from the institutional seat and what didn't.\n\nIf someone else at the Bank is better placed, that works too.",
-   "tier": "md",
-   "email_status": "pattern",
-   "planned": "2026-10-08"
-  },
-  {
-   "id": "helene-sing",
-   "name": "Helene Sing",
-   "to": "helene.sing@jpmorgan.com",
-   "subject": "AI in transformation - Seton Hall '29",
-   "body": "Ms. Sing —\n\nMost AI-in-transformation work fails in the same place: the model is fine, and the process around it was never redesigned to accept a probabilistic answer. I've hit that wall building my own systems, not reading about it.\n\nSophomore at Seton Hall (Stillman), Math Finance '29 — I run an AI consulting business that puts this infrastructure into other people's operations. Summer 2028 Markets is the target.\n\nNot asking for a referral or a résumé read — 15 minutes on where that breaks inside a bank.\n\nIf you'd rather point me to someone on the team, that works too.",
-   "tier": "md",
-   "email_status": "pattern",
-   "planned": "2026-09-30"
-  },
-  {
-   "id": "jason-doneger",
-   "name": "Jason Doneger",
-   "to": "jason.doneger@jpmorgan.com",
-   "subject": "ECM syndicate question - Seton Hall '29",
-   "body": "Mr. Doneger —\n\nSyndicate looks from outside like a pricing function. Running Americas ECM, I'd guess most of it is the gap between what the book says demand is and what it still is the morning after the deal frees to trade.\n\nSophomore at Seton Hall (Stillman), Math Finance '29 — sector coverage on our student fund, M&A deal sourcing at Acquisition Network. Summer 2028 Markets is the target.\n\nNot asking for a referral or a résumé read — 15 minutes on how much of that call is data and how much is knowing the accounts.\n\nIf you'd rather point me to someone on the desk, that works too.",
-   "tier": "md",
-   "email_status": "pattern",
-   "planned": "2026-09-22"
-  },
-  {
-   "id": "jody-parker",
-   "name": "Jody Parker",
-   "to": "jody.parker@jpmorgan.com",
-   "subject": "Which accounts still own it in a drawdown",
-   "body": "Mr. Parker —\n\nSecuritized product sales looks like the seat where structuring and distribution have to agree before anything prints. My read is that the hard part isn't explaining a structure — it's knowing which accounts still own it in a drawdown, and that's a relationship fact rather than a modelling one.\n\nWhere I'd expect to be wrong: how much of that read sits in the sales seat versus the trading book.\n\nMath Finance '29 at Seton Hall. I cover a sector on our student fund and spent the summer sourcing M&A deals.\n\nWhere does that break?",
-   "tier": "vp",
-   "email_status": "pattern",
-   "planned": "2026-09-24"
-  },
-  {
-   "id": "joseph-bracco",
-   "name": "Joseph Bracco",
-   "to": "joseph.bracco@jpmorgan.com",
-   "subject": "Positioning rather than valuation — is that the institutional seat?",
-   "body": "Mr. Bracco —\n\nIn Institutional Sales & Trading the client can usually price the thing himself. So my guess is that what he's really buying is your read on who else is in the trade — positioning, not valuation.\n\nIf that's right, the skill is inventory and flow rather than analysis, which is close to the opposite of what a quantitative degree trains for.\n\nI'd expect to have the split wrong. Sophomore, Mathematical Finance, class of 2029; two companies I built and still run.\n\nWhich half of it is actually the job?",
-   "tier": "vp",
-   "email_status": "pattern",
-   "planned": "2026-09-17"
-  },
-  {
-   "id": "micheal-brown",
-   "name": "Micheal Brown",
-   "to": "micheal.brown@jpmorgan.com",
-   "subject": "Resi structured finance - Seton Hall '29",
-   "body": "Mr. Brown —\n\nPost-2008 resi structured finance usually gets described as risk moving from banks to non-banks. From the desk, I'd expect the sharper change is who holds the servicing decision when a pool starts to break.\n\nSophomore at Seton Hall (Stillman), Math Finance '29 — sector coverage on our student fund, M&A deal sourcing at Acquisition Network. Summer 2028 Markets is the target.\n\nNot asking for a referral or a résumé read — 15 minutes on how you'd have a sophomore learn this product.\n\nIf you'd rather point me to someone on the desk, that works too.",
-   "tier": "md",
-   "email_status": "pattern",
-   "planned": "2026-09-29"
-  }
- ]
+  "generated": "2026-09-17T13:16:45",
+  "signature": "Kenneth Lionel\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+  "emails": [
+    {
+      "id": "jody-parker",
+      "name": "Jody Parker",
+      "to": "jody.parker@jpmorgan.com",
+      "subject": "Which accounts still own it in a drawdown",
+      "body": "Mr. Parker —\n\nSecuritized product sales looks like the seat where structuring and distribution have to agree before anything prints. My read is that the hard part isn't explaining a structure — it's knowing which accounts still own it in a drawdown, and that's a relationship fact rather than a modelling one.\n\nWhere I'd expect to be wrong: how much of that read sits in the sales seat versus the trading book.\n\nMath Finance '29 at Seton Hall. I cover a sector on our student fund and spent the summer sourcing M&A deals.\n\nWhere does that break?",
+      "tier": "vp",
+      "email_status": "pattern",
+      "planned": "2026-09-24"
+    },
+    {
+      "id": "joseph-bracco",
+      "name": "Joseph Bracco",
+      "to": "joseph.bracco@jpmorgan.com",
+      "subject": "Positioning rather than valuation — is that the institutional seat?",
+      "body": "Mr. Bracco —\n\nIn Institutional Sales & Trading the client can usually price the thing himself. So my guess is that what he's really buying is your read on who else is in the trade — positioning, not valuation.\n\nIf that's right, the skill is inventory and flow rather than analysis, which is close to the opposite of what a quantitative degree trains for.\n\nI'd expect to have the split wrong. Sophomore, Mathematical Finance, class of 2029; two companies I built and still run.\n\nWhich half of it is actually the job?",
+      "tier": "vp",
+      "email_status": "pattern",
+      "planned": "2026-09-17"
+    }
+  ],
+  "gated_by": "os/career/outreach",
+  "gated_at": "2026-09-17T13:16:51"
 }

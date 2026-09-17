@@ -17,8 +17,8 @@ blocked_by: ""  # CLEARED 2026-09-11 — the unblock condition was already met a
 priority: high
 pirate_overlap: false
 email: ""
-email_pattern: ""
-email_pattern_basis: ""
+email_pattern: kruggeri@argusresearch.com
+email_pattern_basis: "HYPOTHESIS, never observed. PLURAL OBSERVED, and both samples are Argus RESEARCH ANALYSTS - the same seat class as Ruggeri, which makes this the strongest derivation in the batch. Both appear in American Campus Communities 'Research Coverage' contact blocks: akelleher@argusresearch.com printed beside 'Angus Kelleher, Argus Research Company, (203) 548-9892' (EX-99.2, 2020-10-27) and jkilstein@argusresearch.com beside 'Jacob Kilstein, Argus Research Company, (646) 747-5447' (EX-99.2, 2017-04-25, https://www.sec.gov/Archives/edgar/data/1283630/000128363017000059/ex992q12017supplementala.htm). Both firstinitial+lastname, no numeric suffix, no dot form, no counterexample anywhere in the mine. argusresearch.com MX is live (Mimecast). DERIVED, NOT RETRIEVED: kruggeri@ was never observed and an EDGAR token search for 'kruggeri' returns zero. Her firm's people page (argusresearch.com/AboutUs/OurPeople.aspx) publishes no addresses and carries no Cloudflare-encoded mailto; the ContactUs.aspx page is a 1.9KB stub. | https://www.sec.gov/Archives/edgar/data/1283630/000128363020000107/ex992-q32020supplemental.htm"
 linkedin: "https://www.linkedin.com/in/kristina-ruggeri-071b8b7/"
 phone: ""
 inbox: ""

@@ -16,14 +16,14 @@ next_touch: ""
 priority: medium
 pirate_overlap: false
 email: ""
-email_pattern: ""
-email_pattern_basis: ""
+email_pattern: wcollopy@royceinvest.com
+email_pattern_basis: "HYPOTHESIS, never observed. Same basis as Erkenkalkan - one domain, one schema, two named samples: blavion@royceinvest.com = Bruno Lavion and jdenneen@royceinvest.com = John E. Denneen, both printed with 'c/o Royce & Associates, LP, 745 Fifth Avenue, New York, NY 10151' in the same EX-99.A (9)(A) notice block (2022-01-19). Both firstinitial+lastname with middle initials dropped, which is the point that matters here: 'William M. Collopy' derives to wcollopy@, NOT wmcollopy@. No counterexample across 265 mined documents; funds@royceinvest.com is the only other hit and is org_route. DERIVED, NOT RETRIEVED: royceinvest.com/people/william-collopy publishes no address (its sole cfemail token decodes to the placeholder 'name@domain.com') and an EDGAR token search for 'wcollopy' returns zero. NOTE: both Royce lines rest on the identical two samples, so they stand or fall together - if one bounces, treat the other as dead too. | https://www.sec.gov/Archives/edgar/data/1169057/000138713122000477/exa9-a.htm"
 linkedin: ""
 phone: ""
 inbox: ""
 channel: linkedin
 channel_source: ""
-channel_verified: none
+channel_verified: pattern
 channel_checked: 2026-09-15
 email_source: ""
 email_verified: ""

@@ -16,8 +16,8 @@ next_touch: 2026-09-18
 priority: high
 pirate_overlap: false
 email: ""
-email_pattern: ""
-email_pattern_basis: ""
+email_pattern: michael.perilli@mackayshields.com
+email_pattern_basis: "HYPOTHESIS, never observed. PLURAL OBSERVED, and the schema here is firstname.lastname, NOT the firstinitial+lastname form every other firm in this batch uses - a cross-firm assumption would have produced the wrong address. Two personal addresses, both in the same EX-10.2 (2018-02-09): dohyun.cha@mackayshields.com and young.lee@mackayshields.com. Both are full-firstname dot full-lastname; no firstinitial form appears anywhere in the mine. The remainder of the mackayshields.com set is generic - clientservicerepresentatives@, compliance-db@, teamsettlements@ (org_route only). mackayshields.com MX is live (Mimecast). DERIVED, NOT RETRIEVED: his NYLIM bio (nylim.com/who-we-are/our-leaders/portfolio-managers/michael-perilli) publishes no address and no Cloudflare-encoded mailto, mackayshields.com itself returns a 177-byte stub to a plain fetch, and EDGAR token searches for 'mperilli' and 'michael.perilli' both return zero. CAUTION worth carrying: he sits inside a New York Life Investments boutique, so a parallel @nylim.com or @newyorklife.com mailbox may also exist - not observed, not asserted. | https://www.sec.gov/Archives/edgar/data/1724965/000119312518036645/d500418dex102.htm"
 linkedin: "https://www.linkedin.com/in/michael-perilli-cfa-03827a7/"
 phone: ""
 inbox: ""

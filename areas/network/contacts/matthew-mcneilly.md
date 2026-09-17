@@ -21,6 +21,12 @@ phone: ""
 channel: linkedin
 channel_verified: verified
 channel_source: "Kenneth's own LinkedIn data export, Connections.csv, Complete_LinkedInDataExport_09-06-2026"
+email_source: ""
+email_verified: ""
+email_pattern: ""
+email_pattern_basis: ""
+inbox: ""
+channel_checked: ""
 blocked_by: "Kenneth to confirm whether he is related to Ryan Nuno McNeilly before any message references the other"
 source_urls:
   - https://web.archive.org/web/20240511134625id_/https://blogs.shu.edu/magazine/files/2011/01/2006-winter-magazine.pdf

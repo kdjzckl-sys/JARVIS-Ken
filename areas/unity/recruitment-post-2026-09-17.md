@@ -1,0 +1,99 @@
+# Recruitment post — six seats
+
+Written 2026-09-17. Supersedes the eight-seat copy in §2 of `Unity-Trendsetters-Package.pdf`, which
+is now wrong on the board structure and should not be posted as written.
+
+**Blocked on `[LINK]`** — the application form exists but is unbuilt until the Apps Script consent
+is granted (see `officer-application-runbook.md`). Same rule as the Eventbrite: this copy is inert
+without the link, and posting "link in bio" when there is no link in the bio burns the one forward
+that student was ever going to give you.
+
+**Timing:** the package wanted this on Wed 09-16, directly behind the Journey recap. It is the 17th.
+That is fine — behind the recap still works, and the recap photograph is the asset either way. Do
+not let it slide past this week; the further it gets from 09-14, the less the photo argues for you.
+
+**Image:** a recap photograph from 09-14. Not a graphic. The photograph is the argument.
+
+---
+
+## What changed from the package version
+
+Eight seats became six. Secretary + Treasurer merged. Guest Relations + Membership merged.
+Marketing + Media merged. Head of Communications added.
+
+The old copy's hook — *"two of these decide whether the club exists: Guest Relations books the
+executives, Media shoots the room"* — no longer maps to the board, because those two now live in
+different combined seats. The replacement hook below keeps the same move: name the seat that can
+end the club, and say so out loud. That line is what makes the strongest applicant pick the hardest
+job instead of the nicest title.
+
+---
+
+## LinkedIn
+
+> On Monday, thirty Seton Hall students sat across the table from executives in entertainment,
+> culture and business at a private members' club in Manhattan. Not a panel. One-on-one, for
+> forty-five minutes, and then every student named a concrete next step before they left the room.
+>
+> We are building the board that runs the next one.
+>
+> Unity Trendsetters is opening six positions for the 2026–27 year. Every seat owns exactly one
+> thing and is measured on exactly one number. There are no general-membership titles on this board.
+>
+> President · Executive Vice President · Secretary & Treasurer
+> **Director of Guest Relations & Membership · Director of Marketing & Media · Head of
+> Communications**
+>
+> One of these decides whether the club exists. Guest Relations & Membership books the executives
+> and owns the student side end to end — no confirmed guests, no event; no one chasing the room,
+> no room. It is the biggest seat on the board and we are saying that before you apply, not after.
+>
+> Full role descriptions, hours, and what each seat is measured on: [LINK]
+> Applications close [DATE].
+
+`[tag every confirmed guest from 09-14 · tag John Gaiters · tag Unity national · tag Stillman]`
+
+---
+
+## Instagram
+
+> we're building the board that runs the next one.
+>
+> 6 seats. each one owns a single thing and gets measured on a single number. no general-member
+> titles.
+>
+> President · EVP · Secretary & Treasurer
+> Guest Relations & Membership · Marketing & Media · Communications
+>
+> if you want the one that decides whether this club exists at all, it's Guest Relations &
+> Membership — you book the executives and you own the room.
+>
+> roles, hours, and what each is measured on → link in bio
+> closes [DATE]
+
+---
+
+## The stories, Wed → close
+
+Same habit that worked on the Journey. One line each, no design, every day until it closes. Story
+reach is roughly a third of your followers on a given day — four posts is how one person sees it
+once.
+
+- applications for the board close [DATE]. 6 seats. [link]
+- 2 days. [link]
+- closes tomorrow night. [link]
+- 5 hours. [link]
+
+---
+
+## Two things to get right before this ships
+
+**Tagging is distribution.** The launch teardown established that a zero-follower LinkedIn page
+reaches people only through the notifications it generates. This post has the best tag list the
+club will ever have, because the 09-14 guests are real and their networks are exactly the audience.
+**Ask each guest for permission before tagging them in a recruitment post** — attending is not the
+same as endorsing a hiring drive.
+
+**Pull any seat that is already spoken for.** If you and your co-lead are taking two of the six,
+they come out of the post and out of the Q2 dropdown in the form before it goes live. Advertising a
+seat that is filled is the fastest way to lose the applicant who wanted it.

@@ -20,6 +20,12 @@ phone: ""
 channel: linkedin
 channel_verified: verified
 channel_source: "Kenneth's own LinkedIn data export, Connections.csv + messages.csv, Complete_LinkedInDataExport_09-06-2026"
+email_source: ""
+email_verified: ""
+email_pattern: ""
+email_pattern_basis: ""
+inbox: ""
+channel_checked: ""
 source_urls: []
 ---
 

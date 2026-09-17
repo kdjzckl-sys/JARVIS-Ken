@@ -16,8 +16,8 @@ next_touch: 2026-09-24
 priority: high
 pirate_overlap: false
 email: ""
-email_pattern: ""
-email_pattern_basis: ""
+email_pattern: jphilosophos@sidoti.com
+email_pattern_basis: "HYPOTHESIS, never observed. CLOUDFLARE DECODE PAID OFF - sidoti.com/contact renders every address as the literal '[email protected]' and a plain scrape reports the page as empty. Fetching raw bytes and XOR-decoding the data-cfemail / email-protection hex recovered four: jdebono@sidoti.com and hfischer@sidoti.com (personal) plus conference@ and egr@ (generic, org_route only). PLURAL OBSERVED: two personal addresses, both firstinitial+lastname, no counterexample. jdebono@ is independently corroborated on sidoti.com/management, which names 'HEAD OF COMPANY SPONSORED RESEARCH JOHN DEBONO' - first initial J, surname DeBono, exact match. TITLE CONFIRMED CURRENT, not stale: the same management page reads 'DIRECTOR OF SALES AND MARKETING JASON PHILOSOPHOS ... currently the Head of the Institutional Sales and Marketing teams while also covering accounts', which matches what the CRM already carries. sidoti.com MX is live (Outlook/M365). DERIVED, NOT RETRIEVED: sidoti.com/analysts is an empty folder ('This folder does not contain any pages') so no per-analyst contact block exists, and an EDGAR mine of sidoti.com returned zero addresses. | https://www.sidoti.com/contact"
 linkedin: "https://www.linkedin.com/in/jason-philosophos-3a13665/"
 phone: ""
 inbox: ""

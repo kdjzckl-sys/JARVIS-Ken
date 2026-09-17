@@ -1,0 +1,150 @@
+"""What a rate move costs a specific balance sheet.
+
+Class C: deterministic, no model calls, no keys, no network.
+Class A DATA: client balances and lender names never leave Anthropic.
+
+THIS IS THE HALF THAT IS WORTH THE FEE. The differential gate
+(`differential.py`) is currently CLOSED and will probably stay closed -- on the
+2026-09-17 record the free 1y-minus-funds spread calls move direction 91.7%
+against the engine's 65.3%. We have no Fed call to sell.
+
+What we do have is that most owners cannot answer four questions about debt they
+already carry: how much of it floats, against which index, when each piece
+reprices, and what a cap is actually worth. That is arithmetic on documents in
+their filing cabinet, and it is the deliverable.
+
+SCENARIOS, NOT A FORECAST. Cost is computed for EVERY outcome in the engine's
+distribution and reported as a spread with a probability-weighted expectation.
+The engine's genuine strength is calibration -- on the 2026-09-17 backtest, when
+it said 0-20% a move happened 8% of the time, when it said 80-100% it happened
+89% -- so the probabilities are worth quoting even though the point call is not.
+A single number labelled "our forecast" would throw away the one property that
+survived scrutiny.
+"""
+from __future__ import annotations
+
+from dataclasses import dataclass, field, asdict
+
+# Outcome ladder, matching the engine's five classes. bp applied to the index.
+OUTCOMES = [("cut50+", -50.0), ("cut25", -25.0), ("hold", 0.0),
+            ("hike25", 25.0), ("hike50+", 50.0)]
+
+FLOATING_INDICES = {"SOFR", "PRIME", "FED_FUNDS", "BSBY", "LIBOR", "AMERIBOR"}
+
+
+@dataclass
+class Facility:
+    """One credit facility, as the client's own schedule describes it."""
+    id: str
+    balance: float
+    index: str                    # "SOFR", "PRIME", ... or "FIXED"
+    spread_bp: float = 0.0
+    # Share of a year the repriced rate is actually in effect over the next 12
+    # months. A facility that reprices monthly is fully exposed (1.0); one that
+    # reprices in 9 months carries the new rate for 3 (0.25).
+    exposure_share: float = 1.0
+    cap_bp: float | None = None   # rate ceiling, in bp over today's all-in
+    floor_bp: float | None = None
+    lender: str = ""
+
+    @property
+    def floating(self) -> bool:
+        return self.index.upper() in FLOATING_INDICES
+
+
+@dataclass
+class Book:
+    as_of: str
+    facilities: list[Facility] = field(default_factory=list)
+    # Anything in the client's export we could not parse. COUNTED, never
+    # dropped: a column we cannot read must not look like a client with less
+    # debt than they have.
+    unparsed: list[dict] = field(default_factory=list)
+
+    @property
+    def total(self) -> float:
+        return sum(f.balance for f in self.facilities)
+
+    @property
+    def floating_total(self) -> float:
+        return sum(f.balance for f in self.facilities if f.floating)
+
+    @property
+    def exposed_12m(self) -> float:
+        """Floating balance weighted by how much of the next year it reprices for."""
+        return sum(f.balance * f.exposure_share
+                   for f in self.facilities if f.floating)
+
+
+def facility_cost(f: Facility, move_bp: float) -> float:
+    """Incremental annual interest cost for one facility, in dollars.
+
+    A cap or floor truncates the move rather than the cost, because that is what
+    the document does -- clipping the dollars afterwards would silently mis-state
+    a partially-capped facility.
+    """
+    if not f.floating or move_bp == 0.0:
+        return 0.0
+    effective = move_bp
+    if f.cap_bp is not None and effective > f.cap_bp:
+        effective = f.cap_bp
+    if f.floor_bp is not None and effective < f.floor_bp:
+        effective = f.floor_bp
+    return f.balance * (effective / 10_000.0) * f.exposure_share
+
+
+def book_cost(book: Book, move_bp: float) -> float:
+    return sum(facility_cost(f, move_bp) for f in book.facilities)
+
+
+def scenarios(book: Book, probs: dict[str, float] | None = None) -> dict:
+    """Cost across the whole outcome ladder, plus a weighted expectation.
+
+    `probs` comes from the engine (`predict.forecast()["probs"]`). When it is
+    absent the ladder is still returned with `probability: None` -- the exposure
+    is a fact about the client and does not depend on anyone's forecast.
+    """
+    rows = []
+    for name, bp in OUTCOMES:
+        p = None if probs is None else probs.get(name)
+        rows.append({
+            "outcome": name,
+            "move_bp": bp,
+            "annual_cost": book_cost(book, bp),
+            "probability": p,
+        })
+
+    expected = None
+    if probs is not None and all(r["probability"] is not None for r in rows):
+        total_p = sum(r["probability"] for r in rows)
+        if total_p > 0:
+            expected = sum(r["annual_cost"] * r["probability"] for r in rows) / total_p
+
+    costs = [r["annual_cost"] for r in rows]
+    return {
+        "as_of": book.as_of,
+        "total_debt": book.total,
+        "floating_debt": book.floating_total,
+        "exposed_12m": book.exposed_12m,
+        "floating_share": (book.floating_total / book.total) if book.total else 0.0,
+        "rows": rows,
+        "expected_annual_cost": expected,
+        # The spread is the honest headline: this is the range the client is
+        # exposed to, and it is true whoever is right about the Fed.
+        "worst_case": max(costs),
+        "best_case": min(costs),
+        "spread": max(costs) - min(costs),
+        "unparsed_count": len(book.unparsed),
+        "capped_facilities": sum(1 for f in book.facilities
+                                 if f.floating and f.cap_bp is not None),
+        "uncapped_floating": sum(1 for f in book.facilities
+                                 if f.floating and f.cap_bp is None),
+    }
+
+
+def as_dict(book: Book) -> dict:
+    d = asdict(book)
+    d["total"] = book.total
+    d["floating_total"] = book.floating_total
+    d["exposed_12m"] = book.exposed_12m
+    return d

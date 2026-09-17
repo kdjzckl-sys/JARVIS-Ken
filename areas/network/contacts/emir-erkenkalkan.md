@@ -16,14 +16,14 @@ next_touch: 2027-03-17
 priority: high
 pirate_overlap: false
 email: ""
-email_pattern: ""
-email_pattern_basis: ""
+email_pattern: eerkenkalkan@royceinvest.com
+email_pattern_basis: "HYPOTHESIS, never observed. PLURAL OBSERVED, both in a single Royce notice block (EX-99.A (9)(A), 2022-01-19): blavion@royceinvest.com printed beside 'c/o Royce & Associates, LP, Attn: Bruno Lavion, 745 Fifth Avenue, New York, NY 10151' and jdenneen@royceinvest.com beside 'Attn: John E. Denneen, General Counsel' at the same address. Both firstinitial+lastname; 'John E. Denneen' -> jdenneen@ confirms middle initials are dropped. No counterexample across a 265-document date-sliced mine of royceinvest.com - the only other hit is funds@royceinvest.com (org_route). The 745 Fifth Avenue address matches the one on his CRM file. royceinvest.com MX is live (Messagelabs). DERIVED, NOT RETRIEVED: royceinvest.com/people/emir-erkenkalkan renders no address - its only cfemail token decodes to the template placeholder 'name@domain.com', which is worth knowing because a naive decoder reports that as a find - and an EDGAR token search for 'eerkenkalkan' returns zero. | https://www.sec.gov/Archives/edgar/data/1169057/000138713122000477/exa9-a.htm"
 linkedin: ""
 phone: ""
 inbox: ""
 channel: linkedin
 channel_source: ""
-channel_verified: none
+channel_verified: pattern
 channel_checked: 2026-09-15
 email_source: ""
 email_verified: ""

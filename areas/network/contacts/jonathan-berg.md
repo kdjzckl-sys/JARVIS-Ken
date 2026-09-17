@@ -258,6 +258,32 @@ opposite way:**
 > unpredictable from page structure entirely** — four firms, four combinations,
 > one channel.
 
+## ⛔ EMAIL — three addresses in this file are NOT his. Do not promote any of them. 2026-09-17
+
+A second-pass retrieval run resolved the ambiguity that has left `email:` empty here, and the
+answer is that **none of the three candidate addresses appearing in this file belongs to Jonathan
+Berg.** Recorded explicitly because two of them pass a name test and would be auto-promoted by any
+harvester that scores local-parts against the contact's name.
+
+| Address | Whose it actually is | Evidence |
+|---|---|---|
+| `jon@crossingbridge.com` | **Jonathan BARKOE, CFO & CCO** | SEC notice block prints *"Attn: David K. Sherman; Jonathan Barkoe / Email: david@crossingbridge.com; jon@crossingbridge.com"* |
+| `jon@cohanzick.com` | the same Barkoe alias on the affiliated domain | same block |
+| `berg@crossingbridge.com` | **never published anywhere** | tested as a literal string against all 71 EDGAR filings carrying the domain; `jberg@` and `jonberg@` also zero |
+
+**There are two Jonathans at a sixteen-person firm and the published one is the other one.**
+Sending to `jon@crossingbridge.com` lands on the CFO — the exact failure `reach_audit`'s `mismatch`
+verdict exists to prevent, and it would have been invisible here because "jon" is a legitimate
+nickname for "Jonathan".
+
+**No pattern is permissible on this domain.** It runs a first-initial+lastname branch (which would
+give `jberg@`) *in parallel with* a first-name-alias branch whose `jon@` slot is already taken by
+this person's namesake. Two live schemas plus a known first-name collision is the "when in doubt,
+return none" case. The rest of the roster maps to David K. Sherman (`david@` / `dsherman@`), John
+Conner (`jconner@`) and Spencer Rolfe (`srolfe@`).
+
+**Channel stays LinkedIn**, which is already verified on this file. Do not re-derive this.
+
 ## Touchpoints
 
 - 2026-08-24 — ✅ **UNBLOCKED. Channel retrieved, draft written, staged 2026-09-08.** A dedicated sweep across Form ADV (CRD 286594), the ADV Part 2B supplements, FINRA BrokerCheck (all 132 name matches paginated), the funds' 485APOS, **EDGAR full-text across all 71 filings containing `crossingbridge.com`**, conference/podcast surfaces and all three firm contact pages **confirmed no individual email or direct dial exists for him anywhere** — and surfaced the **two-Jonathans trap** (`jon@crossingbridge.com` is the CFO, Jonathan Barkoe). The firm's `firstinitial+lastname` convention was **tested against EDGAR, not asserted**, and returned zero hits for every Berg variant. **The channel that did resolve is a LinkedIn profile URL returned by a public search-results page** — `https://www.linkedin.com/in/jonberg/`, titled *"Jonathan Berg - CrossingBridge Advisors, LLC | LinkedIn"* — reproduced across independent searches including one run directly by extro. **Retrieved, not inferred; no login, no scraping.** `blocked_by` cleared. Draft written at **270 characters**, counted before recording. No contact.

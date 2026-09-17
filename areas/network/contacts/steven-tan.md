@@ -16,8 +16,8 @@ next_touch: 2026-10-08
 priority: high
 pirate_overlap: false
 email: ""
-email_pattern: ""
-email_pattern_basis: ""
+email_pattern: stan@mergerfund.com
+email_pattern_basis: "HYPOTHESIS, never observed. DOMAIN CORRECTION - this is the find. Westchester Capital Management staff mail is on mergerfund.com, NOT westchestercapital.com (zero EDGAR filings), NOT westchestercapitalfunds.com (zero filings, site publishes no addresses) and NOT virtus.com. Missing that is why a first pass working the Virtus affiliate page came back empty. THREE PERSONAL ADDRESSES OBSERVED, all firstinitial+lastname: RBehren@mergerfund.com and MShannon@mergerfund.com printed together in the Virtus purchase-agreement notice block reading 'c/o Westchester Capital Management, Attn: Roy D. Behren and Michael T. Shannon, 100 Summit Lake Drive, Valhalla, New York 10595' (EX-2.4, 2021-02-26) - both Westchester Co-Presidents/Co-CIOs, i.e. investment staff rather than back office - plus brubin@mergerfund.com from the Westchester sub-advisory agreement (EX-99.D ADVSR CONTR, 2015-04-24, https://www.sec.gov/Archives/edgar/data/933691/000107242815000025/exd40i_wstchestersubagmnt.htm). The schema DROPS middle initials - 'Roy D. Behren' -> RBehren@, 'Michael T. Shannon' -> MShannon@ - so 'Steven V. Tan' derives to stan@, NOT svtan@ (EDGAR token search for 'svtan' returns zero). mergerfund.com MX is live (Mimecast). DERIVED, NOT RETRIEVED. | https://www.sec.gov/Archives/edgar/data/883237/000088323721000075/virtus12312020ex-24.htm"
 linkedin: ""
 phone: 914-741-5600
 inbox: ""

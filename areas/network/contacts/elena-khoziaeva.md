@@ -16,8 +16,8 @@ next_touch: 2027-01-20
 priority: medium
 pirate_overlap: false
 email: ""
-email_pattern: ""
-email_pattern_basis: ""
+email_pattern: ekhoziaeva@bridgeway.com
+email_pattern_basis: "HYPOTHESIS, never observed. THREE PERSONAL ADDRESSES OBSERVED, every one tied to a printed name, all firstinitial+lastname: tphilippe@bridgeway.com beside 'Tammira Philippe' (DEFA14A, 2022-12-21); tledergerber@bridgeway.com beside 'Bridgeway's Director of Marketing and Communication, Tony Ledergerber (832-204-8218)' (DEFA14A, 2021-07-07, https://www.sec.gov/Archives/edgar/data/916006/000113743921000627/bfdefa14a072021.htm); and jmontgomery@bridgeway.com beside 'Bridgeway Capital Management, LLC, Attn: John Montgomery, 20 Greenway Plaza, Suite 930, Houston, Texas 77046' (EX-99.28(M), 2026-06-16) - the same Houston address carried on her CRM file. TRAP AVOIDED, worth recording: the raw mine also surfaced 'ry@bridgeway.com', which is NOT a fourth address - it is jmontgomery@ broken across a line wrap in the filing ('jmontgome ry@bridgeway.com'). A regex-only pass would have banked a phantom sample. Generics advisors@, funds@, feedback@, proxy@ are org_route. bridgeway.com MX is live (Barracuda). TITLE: the CRM already carries 'Co-Chief Investment Officer and Portfolio Manager', matching Bridgeway's own announcement page, so the stale title flagged in the brief has already been fixed. DERIVED, NOT RETRIEVED: bridgeway.com and bridgewayfunds.com bio pages publish no address and carry no Cloudflare-encoded mailto; EDGAR token search for 'ekhoziaeva' returns zero. | https://www.sec.gov/Archives/edgar/data/1592900/000182912622020452/easeriestrust_defa14a.htm"
 linkedin: "https://www.linkedin.com/in/elena-khoziaeva-cfa-58a54326"
 phone: ""
 inbox: ""
