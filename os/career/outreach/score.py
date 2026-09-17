@@ -162,6 +162,12 @@ ASK_PATTERNS = [
                 r"whether that'?s true)\b", 3, "reply"),
     ("pointer", r"\b(point me to|better placed|someone on the (desk|team)|"
                 r"who (should|would) i)\b", 2, "reply"),
+    # An invitation is the only ask that is also a GIVE. Costed low on purpose:
+    # it does take their calendar, but it arrives as status rather than as a
+    # favour, which is the whole reason the MD lane is institutional.
+    ("invitation", r"\b(would you (be willing to )?(speak|present|join)|"
+                   r"speak to (the|our) (fund|club|society)|invite you to|"
+                   r"sit on (a|our) panel|judge (our|the) )\b", 5, "invitation"),
     ("call_short", r"\b(15|fifteen|10|ten|20|twenty)\s*[-\s]?\s*(min|minute)", 15, "call"),
     ("call_vague", r"\b(quick (call|chat)|hop on a call|grab (a )?coffee|"
                    r"coffee chat|informational (interview|chat)|pick your brain)\b",

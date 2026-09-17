@@ -97,6 +97,10 @@ OWNER_OVERRIDE = {
     "areas/learning/app-ui": "altego",
     "areas/learning/video-craft": "altego",
     "areas/learning/mobile-shipping": "altego",
+    # Not under areas/. owner_of() resolves a manifest's "areas" and "bins"
+    # only, and Self declares this one under "systems", so without this line the
+    # store would fall through to the kernel -- the OS that did not write it.
+    "os/self": "self",
     "areas/learning/clipper": "kernel",
     "areas/learning/slop": "forge",
     "areas/learning/vision": "forge",
@@ -146,6 +150,16 @@ EXTRA_STORES = [
     "areas/auctus/pattern-library.jsonl",
     "areas/learning/altego-ui/pattern-library.jsonl",
     "areas/auctus/intent/signals.jsonl",
+    # Self's non-negotiables (os/self/nonneg.py, Class C). Provenance is
+    # `checkin` -- operator self-report, already in EXTERNAL above because the
+    # event happened outside this repo and no agent in it produced the answer.
+    #
+    # It starts EMPTY and is listed anyway, which is the whole point of the
+    # declared-but-missing rule below: this is the one store in the fleet that
+    # can never be backfilled, so a 0 rows / never line is the finding. Self
+    # stays WRAPPER until the operator records days, and no amount of code
+    # changes that.
+    "os/self/data/checkins.jsonl",
 ]
 
 

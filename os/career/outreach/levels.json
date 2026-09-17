@@ -7,7 +7,6 @@
   },
   "ratified_by_kenneth": false,
   "_doc": "What each seat can ACTUALLY do for a sophomore at a non-target, and therefore which ask is legitimate on a first cold touch. score.py reads allowed_asks / forbidden_asks / word_band / requires from here. Ask kinds come from score.ASK_PATTERNS: reply, call, referral, resume, job.",
-
   "thresholds": {
     "max_mass": 40,
     "min_signal": 60,
@@ -17,7 +16,6 @@
     "_over_length_why": "Length is the ONLY lever in this layer with measured data behind it (monotonic decline across three buckets, n=6337). Being 10 words over is cheap to fix and expensive to ignore, so it fails rather than warns. Being UNDER the band only warns -- short has no measured penalty.",
     "_why": "Not tuned against replies -- this lane has sent zero. These are the levels at which a human reader stops being able to tell a message from its batch. Re-derive them the moment learn.py has outcomes; until then they are conventions, not findings."
   },
-
   "measured_priors": {
     "length": {
       "finding": "reply rate falls monotonically with length: <100 words 11.9%, 100-200 words 1.9%, 200-300 words 0.3%",
@@ -40,7 +38,6 @@
     },
     "no_st_dataset": "There is NO public S&T-specific, US, seniority-stratified reply dataset. Anything quoting alumni reply rates of 40-60%, insight programs at '5-10x', or InMail '+40%' is vendor marketing with no method. Do not cite them, including to yourself."
   },
-
   "compliance": {
     "_finding": "Students have the polarity backwards. Corporate email is the SAFE channel for the recipient -- it is already captured and archived under FINRA 3110(b)(4) and SEC 17a-4, and a reply to a student is not a retail communication under FINRA 2210, which is defined by retail INVESTORS and explicitly excludes recruitment material from filing.",
     "sources": [
@@ -54,12 +51,14 @@
       "Never treat LinkedIn silence as signal. LinkedIn DMs are often the MOST restricted channel at a bank (WORM archiving via Smarsh / Global Relay / Theta Lake). Use LinkedIn to IDENTIFY, use corporate email to REACH."
     ]
   },
-
   "universal_forbidden": {
-    "asks": ["referral", "resume", "job"],
+    "asks": [
+      "referral",
+      "resume",
+      "job"
+    ],
     "why": "On a FIRST cold touch all three ask a stranger to spend their own credibility on you. They are not rude, they are unanswerable -- the only honest reply is 'I don't know you.' Each becomes legitimate AFTER a reply, which is what unlocks_after_reply encodes."
   },
-
   "levels": {
     "analyst": {
       "label": "Analyst (0-3 years on the desk)",
@@ -67,11 +66,25 @@
       "what_they_can_do": "Answer what the seat actually is, name the desk's real workflow, and later submit an internal employee referral. Closest in age and the likeliest to reply at all.",
       "what_they_cannot_do": "Nothing structural. Junior bonuses are pooled and formulaic and PnL attribution starts at VP, so there is no economic stake in referring you. You are buying information and a 2028 voucher, not a referral.",
       "timing": "Desk clock runs roughly 06:30-17:30. The only readable window is the 1-2 hours after the close.",
-      "allowed_asks": ["reply", "call"],
-      "forbidden_asks": ["referral", "resume", "job"],
+      "allowed_asks": [
+        "reply",
+        "call",
+        "invitation"
+      ],
+      "forbidden_asks": [
+        "referral",
+        "resume",
+        "job"
+      ],
       "forbidden_why": "an analyst's referral is worth something, which is exactly why it is not a first-touch ask -- earn the reply first",
-      "unlocks_after_reply": ["referral", "resume"],
-      "word_band": [55, 100],
+      "unlocks_after_reply": [
+        "referral",
+        "resume"
+      ],
+      "word_band": [
+        55,
+        100
+      ],
       "opening_move": "one specific question about the mechanics of their desk that a non-practitioner could not have written",
       "never": [
         "do not ask what their day looks like -- every student asks it and it has no answer worth typing",
@@ -83,56 +96,99 @@
         "https://www.fe.training/free-resources/investment-banking/the-ultimate-investment-banking-cold-email-guide/"
       ]
     },
-
     "associate": {
       "label": "Associate",
       "rank": 6,
       "what_they_can_do": "Little the analyst does not do cheaper or the VP harder.",
       "what_they_cannot_do": "Move anything. This is the worst return-on-effort rung of the seven: busy enough to ignore you, not senior enough for the attention to flatter.",
       "priority_note": "DEPRIORITIZE. Work analyst, VP, recruiter and career services before spending a message here.",
-      "allowed_asks": ["reply", "call"],
-      "forbidden_asks": ["referral", "resume", "job"],
+      "allowed_asks": [
+        "reply",
+        "call",
+        "invitation"
+      ],
+      "forbidden_asks": [
+        "referral",
+        "resume",
+        "job"
+      ],
       "forbidden_why": "same as analyst -- the referral is the second conversation, never the first",
-      "unlocks_after_reply": ["referral", "resume"],
-      "word_band": [55, 100],
+      "unlocks_after_reply": [
+        "referral",
+        "resume"
+      ],
+      "word_band": [
+        55,
+        100
+      ],
       "opening_move": "a question about a tradeoff on their product, framed so a wrong answer from you is visible and correctable",
-      "never": ["do not open by listing your own credentials"],
+      "never": [
+        "do not open by listing your own credentials"
+      ],
       "evidence": [
         "https://www.wallstreetprep.com/knowledge/sales-and-trading-salary-guide/",
         "https://www.fe.training/free-resources/investment-banking/the-ultimate-investment-banking-cold-email-guide/"
       ]
     },
-
     "vp": {
       "label": "VP / ED",
       "rank": 2,
       "what_they_can_do": "The systematically UNDER-TARGETED level and the highest authority still reachable cold. They staff superday panels and can move a name into a superday slot -- the actual scarce good, since roughly 20-40 invited produce 5-15 offers.",
       "what_they_cannot_do": "Create a seat, or override a program gate.",
-      "allowed_asks": ["reply"],
-      "conditional_asks": ["call"],
-      "forbidden_asks": ["referral", "resume", "job"],
+      "allowed_asks": [
+        "reply",
+        "invitation"
+      ],
+      "conditional_asks": [
+        "call"
+      ],
+      "forbidden_asks": [
+        "referral",
+        "resume",
+        "job"
+      ],
       "forbidden_why": "a VP who has never met you cannot vouch for you, and being asked to reveals that you do not know what a vouch costs",
-      "unlocks_after_reply": ["call", "referral"],
-      "word_band": [60, 100],
+      "unlocks_after_reply": [
+        "call",
+        "referral"
+      ],
+      "word_band": [
+        60,
+        100
+      ],
       "opening_move": "a claim about their business you are willing to be wrong about -- stated as a claim, not as a question",
-      "never": ["do not ask for 15 minutes in the first email; ask something answerable in one line"],
+      "never": [
+        "do not ask for 15 minutes in the first email; ask something answerable in one line"
+      ],
       "evidence": [
         "https://www.wallstreetprep.com/knowledge/superday/",
         "https://salesandtrading.org/blogs/st/s-t-summer-analyst-interview-tips-and-tricks"
       ]
     },
-
     "md": {
       "label": "MD / Global Head",
       "rank": 7,
       "what_they_can_do": "Almost nothing procedural for a sophomore. The one thing only they can do -- tell campus recruiting to look at a school -- costs personal capital a cold sophomore has not earned.",
       "what_they_cannot_do": "Override application-gated campus programs, which additionally cap applications per candidate (BofA 1 office / 1 division per year; Morgan Stanley 9; JPMorgan 3). The 17-bank sweep found exactly one MD in 40 with a firm-published recruiting role.",
       "route": "INSTITUTIONAL ONLY. Reach this seat as the Hall Street Fund inviting a speaker, never as a student asking for time. An invitation is a gift; a time request is a cost. That lane is pirate's, not extro's.",
-      "allowed_asks": ["reply"],
-      "forbidden_asks": ["call", "referral", "resume", "job"],
+      "allowed_asks": [
+        "reply",
+        "invitation"
+      ],
+      "forbidden_asks": [
+        "call",
+        "referral",
+        "resume",
+        "job"
+      ],
       "forbidden_why": "a personal time request to an MD is the wrong channel for a sophomore -- campus recruiting owns the process, and the ask teaches them only that you did not know that",
-      "unlocks_after_reply": ["call"],
-      "word_band": [55, 100],
+      "unlocks_after_reply": [
+        "call"
+      ],
+      "word_band": [
+        55,
+        100
+      ],
       "opening_move": "one line that could only have been written by someone who read what they said or built, then either a question answerable in two lines or an institutional invitation",
       "never": [
         "do not ask for a call -- ask for a sentence, and let THEM offer the call",
@@ -142,20 +198,33 @@
         "https://careers.bankofamerica.com/en-us/students/application-process",
         "https://www.wallstreetoasis.com/resources/careers/jobs/managing-director-md",
         "memory/project_st_recruiting_lane.md"
-      ]
+      ],
+      "invitation_note": "The ONLY route to this seat. An invitation to speak to the Hall Street Fund arrives as status; a request for 15 minutes arrives as a cost. Same person, opposite transaction. That lane belongs to pirate, not extro."
     },
-
     "recruiter": {
       "label": "Campus / diversity recruiter (HR)",
       "rank": 1,
       "what_they_can_do": "Everything procedural, and they are the only seat that can. It is literally their job to answer students. Sophomore insight programs -- Morgan Stanley Early Insights and GCM Sophomore SA, GS Possibilities and Virtual Insight, JPM Sophomore Edge / Winning Women / Launching Leaders -- are the ONE gate where a sophomore is the intended applicant.",
       "what_they_cannot_do": "Act on a person. They act on PROGRAMS: name a program, a date and your eligibility, or get filtered.",
-      "allowed_asks": ["reply"],
-      "conditional_asks": ["call"],
-      "forbidden_asks": ["referral", "resume", "job"],
+      "allowed_asks": [
+        "reply"
+      ],
+      "conditional_asks": [
+        "call"
+      ],
+      "forbidden_asks": [
+        "referral",
+        "resume",
+        "job"
+      ],
       "forbidden_why": "a recruiter's answer IS the process; asking them to shortcut it asks them to break their own gate",
-      "unlocks_after_reply": ["call"],
-      "word_band": [60, 100],
+      "unlocks_after_reply": [
+        "call"
+      ],
+      "word_band": [
+        60,
+        100
+      ],
       "requires": {
         "program_named": "a specific named program",
         "class_year": "the class year, stated explicitly",
@@ -173,52 +242,93 @@
         "https://yello.co/blog/campus-recruitment/"
       ]
     },
-
     "alumni": {
       "label": "Alumni -- a MODIFIER, not a level",
       "rank": 2,
       "what_they_can_do": "Stack on top of whatever seat they hold. The institutional platforms are the asset -- the Hall Street Fund / SMIF, the Center for Securities Trading, the Capital Markets Colloquium -- because they convert 'help me' into 'come speak to us.'",
       "what_they_cannot_do": "Be surprised by a generic email. They get the same one from every student in the fund.",
       "warning": "The circulating 40-60% alumni reply rate is vendor marketing with no stated method. Discard the number; keep the channel.",
-      "allowed_asks": ["reply", "call"],
-      "forbidden_asks": ["referral", "resume", "job"],
+      "allowed_asks": [
+        "reply",
+        "call",
+        "invitation"
+      ],
+      "forbidden_asks": [
+        "referral",
+        "resume",
+        "job"
+      ],
       "forbidden_why": "the alumni relationship is the asset; spending it in the first email is the only way to lose it",
-      "unlocks_after_reply": ["referral", "resume"],
-      "word_band": [55, 100],
+      "unlocks_after_reply": [
+        "referral",
+        "resume"
+      ],
+      "word_band": [
+        55,
+        100
+      ],
       "opening_move": "the specific overlap -- same fund, same professor, same course, same seat you now hold -- named precisely enough that it could not be said to another alum",
-      "never": ["do not lead with the ask; lead with the overlap"],
+      "never": [
+        "do not lead with the ask; lead with the overlap"
+      ],
       "evidence": [
         "https://www.shu.edu/business/index.html",
         "memory/project_extro_recruiting_loop.md"
       ]
     },
-
     "faculty": {
       "label": "Faculty / professor",
       "rank": 4,
       "what_they_can_do": "Introduce you in person, in a building you both stand in. A former big-bank VP holding office hours is a zero-cold-outreach channel.",
       "what_they_cannot_do": "Anything by email that an office hour would not do better.",
-      "allowed_asks": ["reply", "call"],
-      "forbidden_asks": ["referral", "resume", "job"],
+      "allowed_asks": [
+        "reply",
+        "call",
+        "invitation"
+      ],
+      "forbidden_asks": [
+        "referral",
+        "resume",
+        "job"
+      ],
       "forbidden_why": "faculty introductions are given, not requested cold",
-      "unlocks_after_reply": ["referral"],
-      "word_band": [45, 90],
+      "unlocks_after_reply": [
+        "referral"
+      ],
+      "word_band": [
+        45,
+        90
+      ],
       "opening_move": "name the office hour you are coming to and the one question you are bringing",
-      "never": ["do not email what you could ask in person this week"],
-      "evidence": ["memory/project_st_recruiting_lane.md"]
+      "never": [
+        "do not email what you could ask in person this week"
+      ],
+      "evidence": [
+        "memory/project_st_recruiting_lane.md"
+      ]
     },
-
     "career_services": {
       "label": "Employer relations / career services (Stillman)",
       "rank": 1,
       "what_they_can_do": "Hold the only lever a non-target actually needs. This desk is what puts the school on a bank's campus schedule. NACE reports more than 90% of employers call career services important to campus recruiting success, and university-relations staff build target-school lists on majors, program quality, prior recruiting experience and location.",
       "what_they_cannot_do": "Act on a vague request. They run relationships with firms, not with students' hopes.",
       "hard_evidence": "Bank of America's own application page requires the online application 'in addition to any resume drop via your career services office.' Schools move onto a list through employer-relations work, never through a student's email.",
-      "allowed_asks": ["reply", "call"],
-      "forbidden_asks": ["job"],
+      "allowed_asks": [
+        "reply",
+        "call",
+        "invitation"
+      ],
+      "forbidden_asks": [
+        "job"
+      ],
       "forbidden_why": "asking this desk for a job wastes the one seat that can change the channel itself",
-      "unlocks_after_reply": ["referral"],
-      "word_band": [80, 160],
+      "unlocks_after_reply": [
+        "referral"
+      ],
+      "word_band": [
+        80,
+        160
+      ],
       "band_note": "The only level allowed past 100 words. This is an internal colleague-style email, not cold outreach, and the length prior was measured on cold sends.",
       "opening_move": "name the specific firms and programs, state what you have already done, and ask which relationships the desk already holds",
       "never": [
@@ -232,19 +342,26 @@
         "https://catalogue.shu.edu/undergraduate/student-life/career-center/"
       ]
     },
-
     "unknown": {
       "label": "Unmapped seat",
       "rank": 9,
       "what_they_can_do": "Unknown -- which is itself the finding.",
-      "allowed_asks": ["reply"],
-      "forbidden_asks": ["referral", "resume", "job"],
+      "allowed_asks": [
+        "reply"
+      ],
+      "forbidden_asks": [
+        "referral",
+        "resume",
+        "job"
+      ],
       "forbidden_why": "you cannot size an ask to a seat you have not mapped",
-      "word_band": [55, 100],
+      "word_band": [
+        55,
+        100
+      ],
       "evidence": []
     }
   },
-
   "work_order": [
     "career_services",
     "recruiter",
