@@ -221,12 +221,12 @@ function Flags({ e }: { e: Exposure }) {
   const flags: string[] = [];
   if (e.uncapped_floating) {
     flags.push(
-      `${e.uncapped_floating} floating facility${e.uncapped_floating > 1 ? "ies" : ""} carr${e.uncapped_floating > 1 ? "y" : "ies"} no cap — the hike column is unbounded for them.`,
+      `${e.uncapped_floating} floating facilit${e.uncapped_floating > 1 ? "ies" : "y"} carr${e.uncapped_floating > 1 ? "y" : "ies"} no cap — the hike column is unbounded for them.`,
     );
   }
   if (e.capped_facilities) {
     flags.push(
-      `${e.capped_facilities} facility${e.capped_facilities > 1 ? "ies are" : " is"} capped, which is why the worst case is less than a straight ${bp(50)} on the whole floating balance.`,
+      `${e.capped_facilities} facilit${e.capped_facilities > 1 ? "ies are" : "y is"} capped, which is why the worst case is less than a straight ${bp(50)} on the whole floating balance.`,
     );
   }
   if (e.unparsed_count) {
@@ -282,19 +282,24 @@ function NotClaimed({ gate, scope }: { gate: GateView; scope: string }) {
         </p>
 
         {gate.move_direction !== null && (
-          <div className="mb-4 grid gap-x-6 gap-y-1 text-[12px] sm:grid-cols-2">
-            {/* The losing comparison goes FIRST and is the only one emphasised.
-                It is what the client can compute for free, and burying it in a
-                caveat below the engine's own numbers would be the same
-                flattering ordering the gate exists to prevent. */}
+          <div className="mb-4 flex max-w-md flex-col gap-1 text-[12px]">
+            {/* ONE COLUMN, DESCENDING. In a 2-col grid these read left-to-right,
+                so the free signal ended up BESIDE the engine instead of above
+                it. The reader should go down the list and see where we place.
+                The losing comparison goes first and is the only one emphasised:
+                burying it under our own numbers would be the same flattering
+                ordering the gate exists to prevent. */}
             <Row
               label="free 1y-minus-fed-funds spread"
               v={gate.curve_on_moves}
               tone="warn"
               note="on moves · costs nothing"
             />
-            <Row label="engine, on moves" v={gate.move_direction} />
+            {/* Descending, so the engine lands where it actually places:
+                last. Listing ours above momentum when momentum beats it is the
+                same flattering ordering the gate exists to prevent. */}
             <Row label="momentum, on moves" v={gate.momentum_baseline} />
+            <Row label="engine, on moves" v={gate.move_direction} />
             <Row
               label="engine, all meetings"
               v={gate.headline_direction}

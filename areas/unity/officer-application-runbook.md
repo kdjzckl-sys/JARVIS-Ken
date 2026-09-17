@@ -66,74 +66,59 @@ the WHO line, but the live form still carries the awkward version.
 
 ---
 
-## Brand — the banner is built, the two clicks are yours
+## Brand — banner APPLIED, theme colour still off-brand
 
 **Asset:** `areas/unity/form-header-1600x400.png` — the route-04 lockup (Kenneth's 2026-09-01 pick)
 on the Ink ground it was cut for. Composed from `unity-trendsetters-brand/png/
 04-current-lockup-reversed.png`, scaled proportionally only. No recolour, no stretch, no effects —
 BRAND.md rule 5. The source's own ground samples as `rgb(16,16,20)` = Ink `#101014`, so the lockup
-sits on the banner with no seam. Placed at 373 px wide, clear of the 180 px route-04 floor (rule 2)
-with clear space many times over (rule 1).
+sits on the banner with no seam. Placed at 373 px wide, clear of the 180 px route-04 floor (rule 2),
+clear space many times over (rule 1). 1600x400 = 4:1, which is the header ratio, so nothing crops.
 
-This is a *derived* asset, not a second definition of the lockup. If the mark ever changes, re-run
-`render-04.sh` at the brand root and rebuild this banner from the new PNG — do not hand-edit it.
+**STATUS: the banner is LIVE on the form.** Verified on the published page — a 641x161 header
+served from `docs.google.com/forms-images-rt/...`, and visually confirmed by screenshot: full ink
+panel, white `unity.` wordmark, gold script and gold dots. It went in via `DOM.setFileInputFiles`
+on the picker's `input[type=file]`; an earlier check wrongly reported failure because it looked
+only for `<img>` tags and Forms renders the header as a CSS `background-image`.
 
-**To apply it (not done — this is the manual step):** in the form editor, palette icon
-(*Customize Theme*) → **Header → Choose Image → Upload → Browse** → that PNG.
+**STATUS: the theme colour is WRONG and is a manual fix.** On accepting the header, Forms
+auto-derived a palette *from the image* and picked orange: Submit button `#E04500`, page background
+`#FFF0D9`. That is Forms sampling the gold and pushing it out of the palette — exactly what
+BRAND.md rule 5 forbids. It is not the brand gold `#FFD300` and not Paper `#FAF7F0`.
 
-### The colour finding — worth knowing before you ask for it again
-
-**Google Forms does not accept a custom theme colour.** The Customize Theme panel offers exactly
-14 fixed presets and there is no hex field. Read off the live panel:
+**To fix (2 clicks, yours):** palette icon → **Color** → pick a swatch. The panel offers only 14
+fixed presets, no hex field:
 
 `#DB4437 #673AB7 #3F51B5 #4285F4 #03A9F4 #00BCD4 #FF5722 #FF9800 #009688 #4CAF50 #607D8B #9E9E9E
 #5746E3 #EEEEEE`
 
-Neither Unity Trendsetters colour is in there. Ink `#101014` has no near neighbour — the darkest
-presets are blue-grey `#607D8B` and grey `#9E9E9E`, both mid-tone. Gold `#FFD300` is not there
-either; `#FF9800` is orange, and orange is not the brand.
+Neither Unity colour is among them. **`#607D8B` (blue grey) is the darkest neutral and the closest
+thing to Ink on offer** — that is the recommendation. `#9E9E9E` is the lighter alternative. Then set
+**Background** to the neutral `#F6F6F6` rather than the cream it currently carries.
 
-So the header image is the only way real brand colour gets onto this form. **Set the banner first**
-— Forms then offers additional theme swatches sampled from the header image, which is the one route
-to a near-Ink accent. Pick the darkest of those. (Expected behaviour — still unverified, because
-the upload never completed. Treat it as a claim to check, not a fact.)
+Do **not** pick an orange or a gold for the theme colour. Forms puts white text on it for the
+Submit button, and BRAND.md's own contrast rule already says Signal is accent-only and fails on
+light grounds. Ink carries the theme; the gold lives in the mark.
 
-Do **not** set the theme colour to gold even if a sampled gold appears. Forms puts white text on
-the theme colour for the Submit button, and BRAND.md's own contrast rule already says Signal is
-accent-only and fails on light grounds. Ink carries the theme; the gold lives in the mark.
+**Why the colour could not be automated:** theme swatch clicks register on the element and change
+nothing — confirmed twice, including with the Chrome window raised to the OS foreground so
+`document.hasFocus()` stayed true. The header upload worked; the swatches do not. Surface-specific,
+inside the same panel.
 
-### Why this wasn't automated — corrected 2026-09-17
+### CDP notes worth keeping
 
-An earlier version of this section said the picker "never opened" and called it a dead end. **That
-was wrong, and the reason matters more than the conclusion.**
-
-**The picker opens fine.** It renders inside a *same-origin iframe* (`docs.google.com/picker?...`,
-747x615, "Select Header / Themes / Photos / Google Drive / Google Images / By URL / Upload"). A
-same-origin iframe is **not** a separate CDP target, so it appears in neither `/json/list` nor a
-`document.body.innerText` read of the top frame. My detection checked only those two, so it
-reported "no picker" while the picker was on screen. The fix is to walk
-`document.querySelectorAll('iframe')` recursively and read each `contentDocument`.
-
-Reaching into it works: the Upload tab (`role="option"`) selects, the pane switches to "Browse or
-drag a file here", and `input[type=file]` resolves.
-
-**What actually blocks it** is the last step, and it is a real browser rule, not a detection bug:
-
-- `DOM.setFileInputFiles` by `objectId` on that input silently no-ops — `input.files.length` stays 0.
-- `input.click()` from JS opens no chooser: Chrome requires a **user gesture** for a file dialog,
-  and a scripted click does not carry one. `Page.setInterceptFileChooserDialog` therefore never
-  fires `Page.fileChooserOpened` — there is no chooser to intercept.
-- The drop-zone path did not resolve either: the Upload pane's elements report zero rects from the
-  top frame, so there is no geometry to aim `Input.dispatchDragEvent` at.
-
-**The theme colour did not apply either.** A real click on the `#607D8B` swatch registered but
-changed nothing — the published form still computes the default purple `#5746E3` on 43 elements.
-Clicks reach these controls (hit-tested) and Google's handlers ignore them. Note the asymmetry:
-synthetic clicks *did* drive the Apps Script Save and Run buttons. It is surface-specific, so test,
-don't assume, on each new Google surface.
-
-**Net: the form is untouched.** No theme, no header image. The two clicks below are genuinely
-manual.
+- **The picker is in a same-origin iframe** (`docs.google.com/picker?...`), which is NOT a separate
+  CDP target — it appears in neither `/json/list` nor a top-frame `innerText` read. Walk
+  `document.querySelectorAll('iframe')` recursively and read each `contentDocument`. An earlier
+  version of this file called the picker a dead end purely because of that detection gap.
+- **Google overlays open from `element.focus()` + a real Enter keydown**, not from clicks. The
+  Customize Theme button is a **toggle** — an even number of presses leaves it closed, which reads
+  identically to "it never opened". Poll the state between presses.
+- **Window focus matters.** `Page.bringToFront` activates the tab but does not raise the OS window;
+  a CDP click into a non-foreground window made `document.hasFocus()` flip to false. Raise the
+  window with Win32 `SetForegroundWindow` first.
+- Clicks themselves are fine — hit-tested, listeners fire. Apps Script's Save/Run respond to plain
+  synthetic clicks; Forms' theme swatches respond to nothing. Test per surface, never generalise.
 
 ### How it was built (superseded — kept because the next person will ask)
 
