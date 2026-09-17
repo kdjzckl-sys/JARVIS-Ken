@@ -78,8 +78,8 @@ with clear space many times over (rule 1).
 This is a *derived* asset, not a second definition of the lockup. If the mark ever changes, re-run
 `render-04.sh` at the brand root and rebuild this banner from the new PNG — do not hand-edit it.
 
-**To apply it:** in the form editor, palette icon (*Customize Theme*) → **Header → Choose Image →
-Upload** → that PNG.
+**To apply it (not done — this is the manual step):** in the form editor, palette icon
+(*Customize Theme*) → **Header → Choose Image → Upload → Browse** → that PNG.
 
 ### The colour finding — worth knowing before you ask for it again
 
@@ -95,32 +95,45 @@ either; `#FF9800` is orange, and orange is not the brand.
 
 So the header image is the only way real brand colour gets onto this form. **Set the banner first**
 — Forms then offers additional theme swatches sampled from the header image, which is the one route
-to a near-Ink accent. Pick the darkest of those. (Expected behaviour; I could not verify it because
-the picker never opened under automation.)
+to a near-Ink accent. Pick the darkest of those. (Expected behaviour — still unverified, because
+the upload never completed. Treat it as a claim to check, not a fact.)
 
 Do **not** set the theme colour to gold even if a sampled gold appears. Forms puts white text on
 the theme colour for the Submit button, and BRAND.md's own contrast rule already says Signal is
 accent-only and fails on light grounds. Ink carries the theme; the gold lives in the mark.
 
-### Why this wasn't automated
+### Why this wasn't automated — corrected 2026-09-17
 
-The Apps Script IDE and the Forms editor both resist CDP automation, but **not** in the way it first
-looks. Verified by hit-test: real `Input.dispatchMouseEvent` clicks **do** reach their target
-elements (a click listener on the *Choose Image* div fired). The clicks land; Google's overlays
-just don't open from them.
+An earlier version of this section said the picker "never opened" and called it a dead end. **That
+was wrong, and the reason matters more than the conclusion.**
 
-What does work: **`element.focus()` followed by a real Enter keydown.** That opened the Customize
-Theme panel after four different click strategies had failed, and it is the same trick that would
-have opened the Apps Script Run dropdown. Try keyboard activation before assuming a Google control
-is unreachable.
+**The picker opens fine.** It renders inside a *same-origin iframe* (`docs.google.com/picker?...`,
+747x615, "Select Header / Themes / Photos / Google Drive / Google Images / By URL / Upload"). A
+same-origin iframe is **not** a separate CDP target, so it appears in neither `/json/list` nor a
+`document.body.innerText` read of the top frame. My detection checked only those two, so it
+reported "no picker" while the picker was on screen. The fix is to walk
+`document.querySelectorAll('iframe')` recursively and read each `contentDocument`.
 
-What still does not work: the header-image picker. Neither a real click nor keyboard activation on
-the *Choose Image* jsaction div (`JIbuQc:sKxbAd(urHXNc)`) produced a picker — no dialog, no iframe,
-no `input[type=file]` anywhere in any execution context, so there is nothing for
-`DOM.setFileInputFiles` to target. Enlarging the window from 644×659 to 1283×723 changed nothing.
-Six approaches; stopped there deliberately.
+Reaching into it works: the Upload tab (`role="option"`) selects, the pane switches to "Browse or
+drag a file here", and `input[type=file]` resolves.
 
----
+**What actually blocks it** is the last step, and it is a real browser rule, not a detection bug:
+
+- `DOM.setFileInputFiles` by `objectId` on that input silently no-ops — `input.files.length` stays 0.
+- `input.click()` from JS opens no chooser: Chrome requires a **user gesture** for a file dialog,
+  and a scripted click does not carry one. `Page.setInterceptFileChooserDialog` therefore never
+  fires `Page.fileChooserOpened` — there is no chooser to intercept.
+- The drop-zone path did not resolve either: the Upload pane's elements report zero rects from the
+  top frame, so there is no geometry to aim `Input.dispatchDragEvent` at.
+
+**The theme colour did not apply either.** A real click on the `#607D8B` swatch registered but
+changed nothing — the published form still computes the default purple `#5746E3` on 43 elements.
+Clicks reach these controls (hit-tested) and Google's handlers ignore them. Note the asymmetry:
+synthetic clicks *did* drive the Apps Script Save and Run buttons. It is surface-specific, so test,
+don't assume, on each new Google surface.
+
+**Net: the form is untouched.** No theme, no header image. The two clicks below are genuinely
+manual.
 
 ### How it was built (superseded — kept because the next person will ask)
 
