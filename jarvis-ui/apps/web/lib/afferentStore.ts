@@ -32,10 +32,14 @@
  * every write here swallows its error and reports it in the return value. A
  * caller that wants to know can look; nothing here can take the pipeline down.
  */
-import { promises as fs } from "fs";
 import path from "path";
 import { getVaultPath } from "./vault";
-import { buildCallRow, buildTransitionRow, jsonlLine } from "./afferent.mjs";
+import {
+  appendJsonlLine,
+  buildCallRow,
+  buildTransitionRow,
+  jsonlLine,
+} from "./afferent.mjs";
 
 /** Repo-relative, so both stores are greppable from one place. */
 export const CALLS_STORE = "areas/sales-trainer/ground-truth/calls.jsonl";
@@ -47,41 +51,9 @@ export interface AppendResult {
   error?: string;
 }
 
-/**
- * Append one JSONL line, guaranteeing the file ends in a newline first.
- *
- * The newline guard matters because a torn previous append (or a hand edit that
- * dropped the trailing newline) would otherwise splice two rows into one
- * unparseable line — and `read_jsonl` in `bin/trainer/_lib.py` skips a bad line
- * silently, so the loss would be invisible. Reading the last byte is cheap
- * relative to a disposition keypress and removes the whole failure class.
- */
-async function appendLine(rel: string, line: string): Promise<AppendResult> {
-  const abs = path.join(getVaultPath(), rel);
-  try {
-    await fs.mkdir(path.dirname(abs), { recursive: true });
-    let prefix = "";
-    try {
-      const handle = await fs.open(abs, "r");
-      try {
-        const { size } = await handle.stat();
-        if (size > 0) {
-          const buf = Buffer.alloc(1);
-          await handle.read(buf, 0, 1, size - 1);
-          if (buf[0] !== 0x0a) prefix = "\n";
-        }
-      } finally {
-        await handle.close();
-      }
-    } catch {
-      // No file yet. An empty store is a correct empty store — it is created by
-      // the first real row and never seeded with a placeholder.
-    }
-    await fs.appendFile(abs, prefix + line, "utf8");
-    return { ok: true };
-  } catch (err) {
-    return { ok: false, error: (err as Error).message };
-  }
+/** Resolve a repo-relative store inside the vault and append one line. */
+function appendLine(rel: string, line: string): Promise<AppendResult> {
+  return appendJsonlLine(path.join(getVaultPath(), rel), line);
 }
 
 /**

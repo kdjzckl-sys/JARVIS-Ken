@@ -51,10 +51,15 @@
  * recovered tape 98 of 99 rows are the negative class; that ratio is the dataset
  * working, not a bug.
  *
- * Pure functions only — no `fs`, no `process`, no clock of its own beyond what a
- * caller hands it. `lib/afferentStore.ts` owns the writes. That split is what
- * makes every rule below unit-testable without a filesystem.
+ * Row builders are pure — no `process`, no clock of its own beyond what a caller
+ * hands it — so every provenance rule below is testable without a filesystem.
+ * `appendJsonlLine` is the one exception and lives here anyway, because the
+ * newline guard and the BOM-free bytes are the part most worth a real test and
+ * `lib/afferentStore.ts` (which resolves the vault and is TypeScript) is not
+ * reachable from this repo's `node --test lib/*.test.mjs` runner.
  */
+import { promises as fs } from "node:fs";
+import path from "node:path";
 
 /* ────────────────────────── provenance vocabulary ────────────────────────── */
 
@@ -311,4 +316,51 @@ export function jsonlLine(row) {
     throw new Error("jsonlLine: encoded row contains a raw newline");
   }
   return line + "\n";
+}
+
+/**
+ * Append one already-encoded line to a JSONL store. Never throws.
+ *
+ * APPEND, NOT READ-MODIFY-WRITE. Both of this repo's data-loss incidents came
+ * from rewriting a whole file: a PowerShell writer put a UTF-8 BOM on
+ * `deals.json`, the reader threw, the store rebuilt from CSV and every
+ * `phone_verified` flag was wiped; and an `fs.rename` over an open destination
+ * on Windows threw out of `upsertDeal`, 500'd the save and dropped the note that
+ * had just been typed. `fs.appendFile` touches no existing byte, needs no temp
+ * file and needs no rename, so neither failure mode is reachable from here.
+ *
+ * The trailing-newline guard is not cosmetic. A torn previous append (or a hand
+ * edit that dropped the final newline) would splice two rows into one
+ * unparseable line, and `read_jsonl` in `bin/trainer/_lib.py` skips a bad line
+ * SILENTLY — so the loss would be invisible. Reading one byte is cheap next to a
+ * disposition keypress and removes the whole class.
+ *
+ * Returns `{ok}` rather than throwing because the caller is `logCall`, which is
+ * what makes a dial count. A missing observation row is survivable; a 500 that
+ * loses the call Kenneth just made is not.
+ */
+export async function appendJsonlLine(abs, line) {
+  try {
+    await fs.mkdir(path.dirname(abs), { recursive: true });
+    let prefix = "";
+    let handle = null;
+    try {
+      handle = await fs.open(abs, "r");
+      const { size } = await handle.stat();
+      if (size > 0) {
+        const buf = Buffer.alloc(1);
+        await handle.read(buf, 0, 1, size - 1);
+        if (buf[0] !== 0x0a) prefix = "\n";
+      }
+    } catch {
+      // No file yet. An empty store is a correct empty store — it is created by
+      // the first real row and never seeded with a placeholder.
+    } finally {
+      if (handle) await handle.close();
+    }
+    await fs.appendFile(abs, prefix + line, "utf8");
+    return { ok: true };
+  } catch (err) {
+    return { ok: false, error: err.message };
+  }
 }

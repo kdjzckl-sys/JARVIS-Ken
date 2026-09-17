@@ -90,3 +90,12 @@ export function buildTransitionRow(input: {
 
 /** Serialize one row to a newline-terminated JSONL line. Never emits a BOM. */
 export function jsonlLine(row: CallRow | TransitionRow | Record<string, unknown>): string;
+
+/**
+ * Append one encoded line to a JSONL store at an absolute path. Never throws —
+ * a missing observation row must never cost the call that produced it.
+ */
+export function appendJsonlLine(
+  abs: string,
+  line: string,
+): Promise<{ ok: boolean; error?: string }>;

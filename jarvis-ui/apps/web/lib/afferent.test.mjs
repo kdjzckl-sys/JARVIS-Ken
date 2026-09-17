@@ -16,8 +16,12 @@
 //      nobody reads.
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import path from "node:path";
 import {
   CALL_DISPOSITIONS,
+  appendJsonlLine,
   HUMAN_ACTORS,
   RESOLVED_STAGES,
   SOURCE_CALL_DISPOSITION,
@@ -238,4 +242,93 @@ test("scrubContacts is idempotent and safe on empty input", () => {
   assert.equal(scrubContacts(null), "");
   const once = scrubContacts("mail me at a@b.co");
   assert.equal(scrubContacts(once), once);
+});
+
+/* ──────────────────────── the append path, for real ──────────────────────── */
+
+test("appendJsonlLine creates the store on the first row, with no BOM", async () => {
+  const dir = await mkdtemp(path.join(tmpdir(), "afferent-"));
+  const abs = path.join(dir, "nested", "calls.jsonl");
+  const row = buildCallRow({ date: "2026-09-17", company: "Acme", disposition: "voicemail" });
+
+  const res = await appendJsonlLine(abs, jsonlLine(row));
+  assert.equal(res.ok, true);
+
+  const bytes = await readFile(abs);
+  // A UTF-8 BOM is EF BB BF. The deals.json incident started with three bytes.
+  assert.notDeepEqual([...bytes.subarray(0, 3)], [0xef, 0xbb, 0xbf]);
+  assert.equal(bytes[0], 0x7b);
+  assert.deepEqual(JSON.parse(bytes.toString("utf8").trim()), row);
+  await rm(dir, { recursive: true, force: true });
+});
+
+test("a store missing its trailing newline is repaired, not spliced", async () => {
+  const dir = await mkdtemp(path.join(tmpdir(), "afferent-"));
+  const abs = path.join(dir, "calls.jsonl");
+  // Exactly the shape a torn append or a hand edit leaves behind. Without the
+  // guard the next row splices onto this one and read_jsonl skips it SILENTLY.
+  await writeFile(abs, '{"date":"2026-09-16","company":"Prior","disposition":"gatekeeper"}', "utf8");
+
+  await appendJsonlLine(abs, jsonlLine(
+    buildCallRow({ date: "2026-09-17", company: "Acme", disposition: "voicemail" })));
+
+  const lines = (await readFile(abs, "utf8")).split("\n").filter(Boolean);
+  assert.equal(lines.length, 2);
+  for (const l of lines) JSON.parse(l); // both still parse
+  await rm(dir, { recursive: true, force: true });
+});
+
+test("duds and wins append side by side, in order, nothing dropped", async () => {
+  const dir = await mkdtemp(path.join(tmpdir(), "afferent-"));
+  const abs = path.join(dir, "calls.jsonl");
+  const seq = ["voicemail", "gatekeeper", "not-interested", "conversation", "bad-number"];
+  for (const d of seq) {
+    const r = await appendJsonlLine(abs, jsonlLine(
+      buildCallRow({ date: "2026-09-17", company: "Acme", disposition: d })));
+    assert.equal(r.ok, true);
+  }
+  const rows = (await readFile(abs, "utf8")).split("\n").filter(Boolean).map((l) => JSON.parse(l));
+  assert.deepEqual(rows.map((r) => r.disposition), seq);
+  // The ratio the recovered tape already shows: mostly duds. That is the dataset
+  // working. A path that quietly skipped them would make this 1 of 5.
+  assert.equal(rows.filter((r) => !WINNING_DISPOSITIONS.has(r.disposition)).length, 4);
+  await rm(dir, { recursive: true, force: true });
+});
+
+test("an unwritable store reports and never throws at the caller", async () => {
+  const dir = await mkdtemp(path.join(tmpdir(), "afferent-"));
+  // A FILE where a directory has to be — mkdir then fails. The dial must still
+  // be logged; only the observation row is lost.
+  const blocker = path.join(dir, "blocked");
+  await writeFile(blocker, "not a directory", "utf8");
+  const res = await appendJsonlLine(path.join(blocker, "calls.jsonl"), "{}\n");
+  assert.equal(res.ok, false);
+  assert.equal(typeof res.error, "string");
+  await rm(dir, { recursive: true, force: true });
+});
+
+test("a transition row survives the round trip with its provenance intact", async () => {
+  const dir = await mkdtemp(path.join(tmpdir(), "afferent-"));
+  const abs = path.join(dir, "transitions.jsonl");
+  await appendJsonlLine(abs, jsonlLine(buildTransitionRow({
+    ts: "2026-09-17T14:22:05-04:00", date: "2026-09-17", pipeline: "auctus",
+    dealId: "acme-realty", company: "Acme Realty",
+    fromStage: "contacted", toStage: "meeting",
+    actor: "kenneth", surface: "/dial", trigger: "call-disposition:meeting",
+  })));
+  await appendJsonlLine(abs, jsonlLine(buildTransitionRow({
+    ts: "2026-09-17T15:01:00-04:00", date: "2026-09-17", pipeline: "auctus",
+    dealId: "borough-brokers", company: "Borough Brokers",
+    fromStage: "sourced", toStage: "contacted",
+    actor: "dyno", surface: "agent", trigger: "auto-route",
+  })));
+
+  const rows = (await readFile(abs, "utf8")).split("\n").filter(Boolean).map((l) => JSON.parse(l));
+  assert.equal(rows[0].outcome_source, SOURCE_STAGE_HUMAN);
+  assert.equal(rows[0].outcome_value, 1);
+  // The bug this whole layer exists to avoid: an agent's own move must not read
+  // as a booked meeting. Proxy, and no class value at all.
+  assert.equal(rows[1].outcome_source, SOURCE_STAGE_PENDING);
+  assert.equal("outcome_value" in rows[1], false);
+  await rm(dir, { recursive: true, force: true });
 });

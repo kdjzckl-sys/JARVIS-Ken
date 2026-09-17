@@ -1,0 +1,51 @@
+{
+  "_note": "The six things compass.md says Kenneth refuses to trade, plus the cadence each is scored against. compass_line is quoted VERBATIM and verify() asserts it is still in compass.md, so a compass edit breaks this loudly instead of scoring the wrong thing silently. The compass is sacred -- this file reads it and never writes it.",
+  "_cadence_kinds": {
+    "daily": "must hold every day; a miss is a miss",
+    "weekly_count": "must hold on at least n days in the week"
+  },
+  "non_negotiables": [
+    {
+      "id": "sleep",
+      "compass_line": "8+ hours of sleep.",
+      "cadence": { "kind": "daily" },
+      "cadence_source": "COMPASS -- '8+ hours' is per night",
+      "prompt": "8+ hours of sleep last night?"
+    },
+    {
+      "id": "gym",
+      "compass_line": "At least 4 days/week in the gym.",
+      "cadence": { "kind": "weekly_count", "n": 4 },
+      "cadence_source": "COMPASS -- states 4 days/week explicitly",
+      "prompt": "In the gym today?"
+    },
+    {
+      "id": "reading",
+      "compass_line": "Reading at least 15 minutes/day.",
+      "cadence": { "kind": "daily" },
+      "cadence_source": "COMPASS -- states 15 minutes/day explicitly",
+      "prompt": "Read 15+ minutes today?"
+    },
+    {
+      "id": "learning",
+      "compass_line": "Learning something new in my areas of interest, regularly.",
+      "cadence": { "kind": "weekly_count", "n": 1 },
+      "cadence_source": "ASSUMED -- the compass says 'regularly' and defines no number. This is the ONE cadence in this file that nothing upstream supports. Change the n or the kind; do not leave it because it was written down.",
+      "prompt": "Learn something new in your areas today?"
+    },
+    {
+      "id": "quality_time",
+      "compass_line": "Quality time for myself, friends, and family.",
+      "cadence": { "kind": "weekly_count", "n": 1 },
+      "cadence_source": "DERIVED -- the compass line itself carries no cadence, but the third 90-day truth condition reads 'Protected time for myself held every week.' Weekly, from a primary source, not a guess.",
+      "prompt": "Real time with yourself or people close to you today?"
+    },
+    {
+      "id": "diet",
+      "compass_line": "Eating a healthy diet.",
+      "cadence": { "kind": "daily" },
+      "cadence_source": "ASSUMED -- eating is daily, so the non-negotiable is read as daily. The compass states no cadence.",
+      "prompt": "Ate well today?"
+    }
+  ]
+}
