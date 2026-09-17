@@ -17,8 +17,11 @@ os.makedirs(OUT, exist_ok=True)
 # src, dest, target width, crop-to-aspect (w/h) or None
 JOBS = [
     ("about-hero.jpg",     "janis.jpg",      900,  None),
-    ("campaign-house.jpg", "poets.jpg",      1400, 16/9),
-    ("ev3.jpg",            "rendering.jpg",  1400, 16/9),
+    # 2026-09-17, Janis: the three-young-poets photo and the photograph of the
+    # architect's rendering are both retired. The rendering depicts a house that
+    # has since been destroyed -- the Project is now building from the ground up
+    # -- so leaving either in assets/ only invites a future edit to reach for
+    # them. prep_update_images.py brings in the replacements.
     ("ev4.jpg",            "luncheon.jpg",   1400, 16/9),
     ("ev1.jpg",            "award.jpg",      900,  4/3),
     ("ev5.jpg",            "banner.jpg",     900,  4/3),

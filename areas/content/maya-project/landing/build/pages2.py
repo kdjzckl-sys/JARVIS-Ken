@@ -9,6 +9,7 @@ from pages import (HOME, DUBOIS, DUBOIS_SCHEMA, PARTNERS, EXEC_BOARD, ADVISORY,
                    INTERNATIONAL, roster, MISSION)
 import posts
 import prep_post_images
+import prep_update_images
 from posts import POST_URL
 
 # ═════════════════════════════════════════════════════════════════ ABOUT ═════
@@ -718,6 +719,9 @@ if __name__ == "__main__":
     # that already exist on disk, and this is the step that puts them there.
     print("  post hero images")
     prep_post_images.build()
+    print()
+    print("  revision-pass photos (Janis, 2026-09-17)")
+    prep_update_images.main()
     print()
 
     total = 0
