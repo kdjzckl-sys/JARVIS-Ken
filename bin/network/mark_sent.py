@@ -120,6 +120,19 @@ def register_outcome(cid: str, path: Path, text: str, date: str) -> None:
     with OUTCOMES.open("a", encoding="utf-8") as f:
         f.write(json.dumps(row, ensure_ascii=False) + "\n")
 
+    # Freeze the FEATURES of the message alongside the outcome. `template` above
+    # is a label; this is the measurement. Without it a reply rate can only say
+    # how many replied, never what kind of message did it -- and the body gets
+    # edited after the send, so it cannot be recovered later.
+    # os/career/outreach/snapshot.py never raises: a scoring failure must not
+    # stop a send from being recorded.
+    try:
+        sys.path.insert(0, str(REPO / "os" / "career" / "outreach"))
+        import snapshot  # noqa: PLC0415
+        snapshot.ensure(cid)
+    except Exception as exc:  # noqa: BLE001
+        print(f"  [outreach-lab] no frozen score for {cid}: {exc}")
+
 
 def main() -> int:
     ap = argparse.ArgumentParser()

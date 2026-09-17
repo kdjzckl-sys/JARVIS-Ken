@@ -57,7 +57,18 @@ SUFFIXES = {"jr", "sr", "ii", "iii", "iv", "cfa", "cpa", "phd", "mba", "cfp"}
 
 
 def frontmatter(text, key):
-    m = re.search(r"^" + re.escape(key) + r":\s*(.*)$", text, re.M)
+    """Read a key from the YAML frontmatter block ONLY.
+
+    SCOPED 2026-09-17. This used to scan the whole file, so any body line
+    beginning `key:` at column 0 was read as a frontmatter value. That is not
+    hypothetical -- `xiaoqing-eleanor-xu.md` opens a prose line with "email:"
+    and it was already inflating the `reachable_email` rollup in state.md by
+    one. A `^key:` scanner over a Markdown body is a parser bug waiting for
+    whichever contact writes the wrong word at the start of a line.
+    """
+    m = re.match(r"^---\r?\n(.*?)\r?\n---\r?\n", text, re.S)
+    block = m.group(1) if m else text
+    m = re.search(r"^" + re.escape(key) + r":[ \t]*(.*)$", block, re.M)
     return m.group(1).strip().strip('"') if m else ""
 
 
