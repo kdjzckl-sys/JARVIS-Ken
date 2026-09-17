@@ -363,6 +363,7 @@ def more_news(current):
 
 def build():
     report, written, copy_chars = [], 0, 0
+    heroed, no_hero = 0, []
     for card, src, out, page_title, desc in SOURCES:
         title, byline, blocks = parse(os.path.join(CRAWL, src), report)
         if not byline:
@@ -371,9 +372,27 @@ def build():
             byline = [datestamp(src)]
         meta = " &middot; ".join(esc(b) for b in byline) if byline else ""
         credit = '<p class="credit">%s</p>' % meta if meta else ""
+
+        # A body paragraph that is really this post's photo caption moves under
+        # the photo it describes. Only ever moved, never reworded, and only for
+        # the exact line named in CAPTION_LINES.
+        caption = None
+        want = CAPTION_LINES.get(out)
+        if want:
+            keep = [b for b in blocks if not (b[0] == "p" and b[1].strip() == want)]
+            if len(keep) != len(blocks):
+                caption, blocks = want, keep
+                report.append("%s: photo caption moved from body to <figcaption> "
+                              "(%r)" % (out, want[:48] + "…"))
+
         chars = sum(len(b[1]) if isinstance(b[1], str) else sum(map(len, b[1]))
                     for b in blocks)
         copy_chars += chars
+        art = hero(out, caption)
+        if art:
+            heroed += len(HEROES[out])
+        else:
+            no_hero.append(out)
         body = """
 <section class="page-head">
   <div class="wrap narrow">
@@ -384,12 +403,12 @@ def build():
 </section>
 <section class="band-sm">
   <div class="wrap narrow prose rv">
-    %s
+    %s%s
     <p class="mt-l"><a class="btn btn-ghost" href="news.html">&larr; Back to news</a></p>
   </div>
 </section>
 %s
-""" % (esc(title or page_title), credit, render(blocks), more_news(out))
+""" % (esc(title or page_title), credit, art, render(blocks), more_news(out))
 
         html = layout(out, "%s | Celebrate! Maya Project" % page_title, desc, body)
         p = os.path.join(SITE, out)
@@ -400,6 +419,12 @@ def build():
 
     print("\n  %d post pages   %.0f KB   %d characters of the client's own words"
           % (len(SOURCES), written / 1024, copy_chars))
+    print("  %d of %d posts carry their own hero image (%d images total)"
+          % (len(SOURCES) - len(no_hero), len(SOURCES), heroed))
+    if no_hero:
+        # Loud on purpose: a post with no image should be a visible gap in the
+        # build log, not something you notice six months later on the live site.
+        print("  NO IMAGE: " + ", ".join(no_hero))
     if report:
         print("\n  typo corrections applied (SITE-NOTES section 2):")
         for r in report:

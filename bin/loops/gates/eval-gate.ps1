@@ -37,7 +37,53 @@ param(
 )
 $ErrorActionPreference = "Stop"
 
-function Fail([string]$msg) { Write-Output ("eval-gate: FAIL - {0}" -f $msg); exit 1 }
+# --- 0. The deferred ledger row --------------------------------------------
+# WHY THIS IS NOT JUST A Write-Output. Until 2026-09-17 this gate computed a
+# weighted quality score, printed it, and threw it away: the ledger row written
+# by Invoke-ClaudeLedgered carried cost, lane and status=ok, and `status=ok`
+# means the PROCESS exited 0 -- never that the output was any good. 56 scored
+# runs on auctus-content-quality (2026-07-30 .. 2026-09-16) existed only as
+# prose inside UTF-16 .log files, and the only way to see the series was to
+# reconstruct it by hand. A series you had to reconstruct is not a series you
+# were watching.
+#
+# The score is known ~20 lines AFTER the spend is. Writing it as a second row
+# would make every reader that counts rows double-count the judge, so the write
+# is DEFERRED instead and flushed exactly once, here, on every exit path.
+#
+# PROVENANCE IS PART OF THE ROW, not a footnote. outcome_source=judge-rubric is
+# the literal token os/afferent.py lists in its PROXY set. This is an LLM
+# grading an LLM: it measures consistency against a rubric and it cannot tell
+# you a post landed. Nothing here may ever be counted as external truth.
+$script:JudgeLedger  = $null    # hashtable of the pending row, or $null
+$script:JudgeFlushed = $false
+
+function Flush-JudgeLedger {
+  param([hashtable]$Eval = @{})
+  if ($script:JudgeFlushed -or -not $script:JudgeLedger) { return }
+  $script:JudgeFlushed = $true
+  try {
+    $j = $script:JudgeLedger
+    $extra = @{}
+    foreach ($k in $j.Extra.Keys) { $extra[$k] = $j.Extra[$k] }
+    foreach ($k in $Eval.Keys)    { $extra[$k] = $Eval[$k] }
+    $extra["outcome_source"] = "judge-rubric"
+    # 200, not the 60 default: eval_dims packs every criterion into one value and
+    # a truncated dimension list is corrupt data, not partial data.
+    Write-AgentUsage -Agent $j.Agent -Lane $j.Lane -Status $j.Status -Reason $j.Reason `
+      -CostUsd $j.Cost -Turns $j.Turns -DurationMs $j.DurationMs `
+      -Detail $j.Detail -Extra $extra -ExtraMaxLen 200 -RepoRoot $j.RepoRoot | Out-Null
+  } catch {
+    Write-Host "WARN: eval-gate could not flush the judge ledger row: $($_.Exception.Message)"
+  }
+}
+
+function Fail([string]$msg) {
+  # An unscored judge call still SPENT. Flush with eval_result=unscored so the
+  # row says "we paid and learned nothing", which is a finding, not a gap.
+  Flush-JudgeLedger @{ eval_result = "unscored" }
+  Write-Output ("eval-gate: FAIL - {0}" -f $msg); exit 1
+}
 
 # --- 1. Resolve the freshest artifact --------------------------------------
 $item = $null
@@ -152,9 +198,19 @@ $ledgerLib = Join-Path (Split-Path -Parent (Split-Path -Parent $PSScriptRoot)) "
 $ledgerAgent = if ($Agent) { $Agent } else { ([IO.Path]::GetFileNameWithoutExtension($Rubric) -replace '\.rubric$','') }
 if (Test-Path $ledgerLib) {
   . $ledgerLib
+  $repoRootForLedger = (Split-Path -Parent (Split-Path -Parent (Split-Path -Parent $PSScriptRoot)))
   $judgeCall = Invoke-ClaudeLedgered -Prompt $prompt -Agent $ledgerAgent -Lane "judge" `
                  -Model $Model -MaxTurns 3 -PermissionMode bypassPermissions `
-                 -RepoRoot (Split-Path -Parent (Split-Path -Parent (Split-Path -Parent $PSScriptRoot)))
+                 -DeferLedger -RepoRoot $repoRootForLedger
+  # The row is now OWED. Every path out of this script from here on goes through
+  # Flush-JudgeLedger (Fail does it; the two exits at the bottom do it).
+  $script:JudgeLedger = @{
+    Agent = $ledgerAgent; Lane = "judge"; Status = $judgeCall.LedgerStatus
+    Reason = $judgeCall.LedgerReason; Detail = $judgeCall.LedgerDetail
+    Cost = $judgeCall.Cost; Turns = $judgeCall.Turns; DurationMs = $judgeCall.DurationMs
+    RepoRoot = $repoRootForLedger
+    Extra = @{ eval_rubric = ([IO.Path]::GetFileNameWithoutExtension($Rubric) -replace '\.rubric$','') }
+  }
   $judgeOut = $judgeCall.Text
 } else {
   Write-Host "WARN: usage-ledger.ps1 not found; judge spend will NOT be ledgered."
@@ -214,7 +270,23 @@ $total = [math]::Round($acc / $weightSum, 1)
 $verdict = if ($res.verdict) { $res.verdict } else { "" }
 $card = "score=$total/$thr [" + ($chips -join " ") + "]"
 
-if ($total -ge $thr) {
+# --- 7. The quality series -------------------------------------------------
+# `eval_dims` packs every criterion as name:score, comma-separated, no spaces --
+# one field that survives whatever a rubric declares, instead of a column per
+# criterion that only fits aston-content. Parse it by splitting on ',' then ':'.
+$dims = ($rb.criteria | ForEach-Object {
+  "{0}:{1}" -f $_.name, [int][math]::Round($scoreByName[$_.name])
+}) -join ","
+$passed = ($total -ge $thr)
+Flush-JudgeLedger @{
+  eval_score     = ("{0}" -f $total)
+  eval_threshold = ("{0}" -f $thr)
+  eval_result    = $(if ($passed) { "pass" } else { "below_bar" })
+  eval_dims      = $dims
+  eval_artifact  = $item.Name
+}
+
+if ($passed) {
   Write-Output ("eval-gate: PASS - {0} :: {1} | {2}" -f $card, $verdict, $item.Name)
   exit 0
 } else {

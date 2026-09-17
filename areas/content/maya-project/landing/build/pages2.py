@@ -8,6 +8,7 @@ from gen_site import (layout, give_card, signup, SITE, EVENTBRITE, PAYPAL, GOFUN
 from pages import (HOME, DUBOIS, DUBOIS_SCHEMA, PARTNERS, EXEC_BOARD, ADVISORY,
                    INTERNATIONAL, roster, MISSION)
 import posts
+import prep_post_images
 from posts import POST_URL
 
 # ═════════════════════════════════════════════════════════════════ ABOUT ═════
@@ -685,6 +686,12 @@ PAGES = [
 ]
 
 if __name__ == "__main__":
+    # Hero images first: posts.py renders <img> tags that must point at files
+    # that already exist on disk, and this is the step that puts them there.
+    print("  post hero images")
+    prep_post_images.build()
+    print()
+
     total = 0
     for slug, title, desc, body, extra in PAGES:
         html = layout(slug, title, desc, body, extra_head=extra)

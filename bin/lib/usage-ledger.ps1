@@ -287,6 +287,11 @@ function Get-ClaudeEnvelope {
     .IsError     $true if claude reported an error OR the envelope was unreadable
     .Envelope    the parsed envelope, or $null
     .Raw         everything captured, stderr included
+    .LedgerStatus / .LedgerReason / .LedgerDetail
+                 exactly what this function did (or, under -DeferLedger, WOULD
+                 have) write to the ledger, so a deferring caller reproduces the
+                 same row rather than inventing a second dialect.
+    .Deferred    $true when nothing was written and the caller owes the line.
 
   Centralises four traps that were previously copy-pasted per call site:
     1. Prompt via STDIN. Windows caps a command line at 8191 chars; passed as an
@@ -313,6 +318,19 @@ function Invoke-ClaudeLedgered {
         [switch]$NoTools,
         [string[]]$ExtraArgs = @(),
         [hashtable]$LedgerExtra = @{},
+        # DEFER THE WRITE, do not skip it. A caller that only knows half the row at
+        # call time -- eval-gate knows the COST here and the SCORE twenty lines
+        # later -- would otherwise have to write two rows for one event, and every
+        # reader that counts rows would then double-count the judge. With this set
+        # the function returns everything the row needs (.LedgerStatus,
+        # .LedgerReason, .Cost, .Turns, .DurationMs) and the caller writes exactly
+        # one complete line via Write-AgentUsage.
+        #
+        # THE CONTRACT IS ON THE CALLER AND IT IS NOT OPTIONAL: it must write that
+        # line on EVERY exit path, success and failure alike. Dropping it recreates
+        # the exact blind spot this file exists to close -- see the 2026-08-16
+        # measurement in the header.
+        [switch]$DeferLedger,
         [string]$RepoRoot,
         # clipping-watcher.ps1 honours a $env:CLAUDE_EXE override; do not silently
         # ignore it and invoke a different binary than the caller intended.
@@ -363,13 +381,17 @@ function Invoke-ClaudeLedgered {
         # cost_usd=0 and a reason that says the cost is UNKNOWN rather than zero.
         # A silent skip here would recreate the exact blind spot this file exists
         # to close.
-        Write-AgentUsage -Agent $Agent -Lane $Lane -Status "error" `
-            -Reason "envelope_unreadable" -CostUsd 0 `
-            -DurationMs $sw.ElapsedMilliseconds -Extra $LedgerExtra `
-            -Detail (Format-LedgerDetail $raw) -RepoRoot $RepoRoot | Out-Null
+        if (-not $DeferLedger) {
+            Write-AgentUsage -Agent $Agent -Lane $Lane -Status "error" `
+                -Reason "envelope_unreadable" -CostUsd 0 `
+                -DurationMs $sw.ElapsedMilliseconds -Extra $LedgerExtra `
+                -Detail (Format-LedgerDetail $raw) -RepoRoot $RepoRoot | Out-Null
+        }
         return [pscustomobject]@{
             Text = $raw; Cost = 0.0; Turns = 0; DurationMs = $sw.ElapsedMilliseconds
             IsError = $true; Envelope = $null; Raw = $raw
+            LedgerStatus = "error"; LedgerReason = "envelope_unreadable"
+            LedgerDetail = (Format-LedgerDetail $raw); Deferred = [bool]$DeferLedger
         }
     }
 
@@ -378,6 +400,7 @@ function Invoke-ClaudeLedgered {
     $dur   = if ($null -ne $envelope.duration_ms) { [int]$envelope.duration_ms } else { [int]$sw.ElapsedMilliseconds }
     $isErr = [bool]$envelope.is_error
     $text  = [string]$envelope.result
+    $ledgerStatus = "ok"; $ledgerReason = ""; $ledgerDetail = ""
 
     if ($isErr) {
         # `subtype` is NOT a reliable error name: a self-test on 2026-08-17 hit a
@@ -388,17 +411,25 @@ function Invoke-ClaudeLedgered {
         $sub = "api_error"
         if ($envelope.api_error_status) { $sub = "api_$($envelope.api_error_status)" }
         elseif ($envelope.subtype -and "$($envelope.subtype)" -ne "success") { $sub = "api_$($envelope.subtype)" }
-        Write-AgentUsage -Agent $Agent -Lane $Lane -Status "error" -Reason $sub `
-            -CostUsd $cost -Turns $turns -DurationMs $dur -Extra $LedgerExtra `
-            -Detail (Format-LedgerDetail $text) -RepoRoot $RepoRoot | Out-Null
+        $ledgerStatus = "error"; $ledgerReason = $sub
+        $ledgerDetail = (Format-LedgerDetail $text)
+        if (-not $DeferLedger) {
+            Write-AgentUsage -Agent $Agent -Lane $Lane -Status "error" -Reason $sub `
+                -CostUsd $cost -Turns $turns -DurationMs $dur -Extra $LedgerExtra `
+                -Detail $ledgerDetail -RepoRoot $RepoRoot | Out-Null
+        }
     } else {
-        Write-AgentUsage -Agent $Agent -Lane $Lane -Status "ok" `
-            -CostUsd $cost -Turns $turns -DurationMs $dur -Extra $LedgerExtra `
-            -RepoRoot $RepoRoot | Out-Null
+        if (-not $DeferLedger) {
+            Write-AgentUsage -Agent $Agent -Lane $Lane -Status "ok" `
+                -CostUsd $cost -Turns $turns -DurationMs $dur -Extra $LedgerExtra `
+                -RepoRoot $RepoRoot | Out-Null
+        }
     }
 
     return [pscustomobject]@{
         Text = $text; Cost = $cost; Turns = $turns; DurationMs = $dur
         IsError = $isErr; Envelope = $envelope; Raw = $raw
+        LedgerStatus = $ledgerStatus; LedgerReason = $ledgerReason
+        LedgerDetail = $ledgerDetail; Deferred = [bool]$DeferLedger
     }
 }
