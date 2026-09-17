@@ -47,9 +47,12 @@ So the forecast is not the deliverable. The deliverable is:
 
 ### The gate
 
-`differential.py` will not quote a differential unless the engine's own
-walk-forward backtest beats `baseline_market_direction`. If it does not, the
-report says so in those words and ships the exposure half only.
+`differential.py` will not quote a differential unless the engine beats a REAL
+fed-funds-futures baseline. `baseline_market_direction` in the engine's artifact
+does not count and is named inadmissible in the code: it is a 1y-minus-funds
+proxy, and section 2a shows it beats the engine 91.7% to 65.3% on move
+direction. If the bar is not cleared, the report says so in those words and
+ships the exposure half only.
 
 This is the same rule as Tempo's "a prior is never quoted as a result," pointed
 at the only claim here that could be dishonest. **Beating always-hold is not
@@ -60,6 +63,55 @@ scores ~69.8% by doing nothing. Beating the *curve* is the whole claim.
 (`models/backtest.json` did not exist; `cli.py backtest` never persisted it —
 fixed 2026-09-17). Until a full walk-forward run lands, the gate is CLOSED and
 every report ships exposure-only. That is the correct default, not a placeholder.
+
+---
+
+## 2a. What the learning layer found, 2026-09-17
+
+`learn.py` scores every candidate on the same 233 walk-forward meetings, holds
+and moves split for all of them. The result is negative and the product is built
+around it.
+
+| on the 72 moves | direction | false alarm | missed | wrong way | regret |
+|---|---|---|---|---|---|
+| **curve (1y-FF)** | **91.7%** | 46.0% | 2.8% | 5.6% | **0.050** |
+| momentum | 66.7% | 14.9% | 33.3% | 0.0% | 0.108 |
+| hybrid, walk-forward t | 68.1% | 11.8% | 27.8% | 4.2% | 0.109 |
+| engine | 65.3% | 8.7% | 34.7% | 0.0% | 0.110 |
+| always-hold | 0.0% | 0.0% | 100% | 0.0% | 0.309 |
+
+**The hypothesis was refuted.** The engine and the curve do fail in opposite
+places, but gating the curve with the engine throws the curve's edge away rather
+than combining the two: the hybrid reaches 68.1% on moves against the curve's
+91.7%. Tuning made it worse. The in-sample threshold scores 56.9% on moves,
+because maximising overall accuracy optimises for the 69% of meetings that are
+holds. That row is the whole trap in one line.
+
+**Regret, not accuracy, is the ranking that matters**, and the weights are
+stated in `learn.py` rather than fitted, because no dataset knows what a
+surprise costs a specific owner. For a DIAGNOSTIC a false alarm is nearly free
+(the client reads one extra row of a table and takes no position) while a missed
+move is the failure the product is sold to prevent. On those weights the free
+curve is ~2x better than anything this repo can build.
+
+### Why this does not kill the product
+
+The curve outputs a DIRECTION. The Diagnostic does not sell a direction. It
+prices EVERY outcome and weights them, and that needs a calibrated distribution
+-- which is the one property of the engine that survived scrutiny:
+
+| engine said | move happened |
+|---|---|
+| 0-20% | 8% |
+| 20-40% | 39% |
+| 40-60% | 43% |
+| 60-80% | 69% |
+| 80-100% | 89% |
+
+So the engine is used for what it is good at (how likely, well calibrated) and
+never for what it is bad at (which way, worse than free). The gate enforces the
+second half. **Do not "fix" this by swapping in the curve's call** -- the curve
+has no probabilities to give.
 
 ---
 

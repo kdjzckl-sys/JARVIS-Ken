@@ -126,8 +126,6 @@ does, and **an anchor built from FINRA-published employment history** rather tha
   of this draft asked for fifteen minutes and would have failed the gate outright.
 - **The opening line is the whole draft.** Naming the April failure is the only move that makes a
   second approach to a non-replier land, and it costs Kenneth nothing he has not already lost.
-- ⚠ **"Twelve years at Jefferies" and "Santander in 2024" are FINRA-published and safe.** His
-  **division and title beyond "Managing Director" are not published — do not write "in your
   restructuring group" or anything like it.**
 - ⚠ **"Twelve years at Jefferies" and "moved to Santander in 2024" are FINRA-published facts and are
   safe to state.** His **division and title beyond "Managing Director" are not published — do not
