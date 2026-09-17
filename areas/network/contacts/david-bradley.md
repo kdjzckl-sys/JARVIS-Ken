@@ -92,21 +92,38 @@ Bracco and McNeilly are the two who can actually answer.
 
 ## Draft — LinkedIn message. HOLD until 2026-09-29, and only if Bracco or McNeilly has replied.
 
-> Mr. Bradley — Kenneth Lionel. I sent a generic note in April and you were right to ignore it, so
-> here's a specific one.
+> Mr. Bradley — Kenneth Lionel. I sent you a generic note in April and you were right to ignore it.
+> Here is a specific one.
 >
-> You spent twelve years at Jefferies and moved to Santander in 2024. I'm a sophomore at Seton Hall
-> applying to Santander's CIB sophomore program this fall, and the question I can't answer from the
-> outside is why a senior banker leaves a mid-cap advisory shop for a European bank's US platform —
-> what Santander is building that Jefferies wasn't.
+> Twelve years at Jefferies, then Santander in 2024. I'm a Seton Hall sophomore applying to
+> Santander's CIB sophomore program this fall.
 >
-> That's a real question and I'd take fifteen minutes on it. If not, no follow-up.
+> One question, answerable in a line: what is Santander building on the US platform that a mid-cap
+> advisory shop could not? That is the part I cannot see from outside.
 >
 > Kenneth
 
-- **103 words.**
-- **The opening line is the whole draft.** Naming the earlier failure is the only move that makes a
-  second approach to a non-replier land, and it costs Kenneth nothing he hasn't already lost.
+### ✅ Gate-cleared — `/pitch` score, 2026-09-17. Best of the four.
+
+| | MASS | boilerplate | SIGNAL | ask cost | verdict |
+|---|---|---|---|---|---|
+| **This draft** | **5** | 0% | **84** | **1 min** | **SEND** |
+
+*(`py -3 os/career/outreach/score.py <file> --level md` — gate: MASS ≤ 40, SIGNAL ≥ 60)*
+
+**MASS 5 is the lowest score of the four Santander drafts** — the least like the mass of student
+email that reaches this seat. Two things earn it: **naming the earlier failure**, which no template
+does, and **an anchor built from FINRA-published employment history** rather than from a job title.
+
+- **77 words**, well inside the 55–100 band for `md`.
+- **The fifteen-minute ask was removed, same as Bracco's.** `levels.json` forbids `call` at the `md`
+  seat: *a personal time request to an MD is the wrong channel for a sophomore.* The earlier version
+  of this draft asked for fifteen minutes and would have failed the gate outright.
+- **The opening line is the whole draft.** Naming the April failure is the only move that makes a
+  second approach to a non-replier land, and it costs Kenneth nothing he has not already lost.
+- ⚠ **"Twelve years at Jefferies" and "Santander in 2024" are FINRA-published and safe.** His
+  **division and title beyond "Managing Director" are not published — do not write "in your
+  restructuring group" or anything like it.**
 - ⚠ **"Twelve years at Jefferies" and "moved to Santander in 2024" are FINRA-published facts and are
   safe to state.** His **division and title beyond "Managing Director" are not published — do not
   write "in your restructuring group" or anything like it.**

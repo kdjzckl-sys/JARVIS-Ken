@@ -315,3 +315,51 @@ itself — Kenneth sends this by hand from his SHU address.
 - 2026-09-17 — Scored through the outreach gate. Subject rewritten, the
   15-minute line removed, the assumption named in-message. Send copy fixed at
   MASS 6.7 / SIGNAL 84.4. Staged 2026-09-21. **Still unsent.**
+
+### ✅ Gate-cleared — `/pitch` score, 2026-09-17
+
+The send-ready body, with the two edits this pass made (`week one` → `early in the term`, and six
+words cut from the in-person line):
+
+> **Subject:** Math Finance '29 — one question about employer timelines
+>
+> Christine — Kenneth Lionel, Math Finance '29. The Career Center page lists Mathematical Finance
+> among your cohorts, so I'm writing to you directly, and I'm writing early in the term on purpose.
+>
+> I'm aiming at sales and trading. My read is that the Summer 2028 cycle opens for me around
+> January 2027, which is close enough that I'd rather plan against it now than find out in October.
+>
+> One question: which employers currently recruit the Finance and Math Finance cohorts through the
+> Career Center, and roughly when do their timelines open? You see that from the employer side and
+> I can't.
+>
+> Happy to do it in person instead — I'll book whatever slot works.
+>
+> One offer, and it's a real one: I've shipped two companies and I'm interning in M&A deal sourcing.
+> If the office ever wants a first-year-facing example or a student on a panel, I'll do it.
+>
+> Kenneth Lionel
+> B.S. Mathematical Finance '29
+
+| | MASS | boilerplate | SIGNAL | ask cost | verdict |
+|---|---|---|---|---|---|
+| **This draft** | **7** | 0% | **84** | **1 min** | **SEND** |
+| *Before the trim* | *7* | *0%* | *79* | *1 min* | *REWRITE — 162 words, cap 160* |
+
+*(`py -3 os/career/outreach/score.py <file> --level career_services`)*
+
+**It failed by two words.** The cap at this seat is 160 and the draft ran 162. The fix was six words
+off the in-person line — *"I'll book whatever slot works in the first two weeks"* → *"I'll book
+whatever slot works"* — which also removes a two-week constraint that was never real.
+
+**Tied with Bradley's for the highest SIGNAL of the four sends this pass, and it is the only one of
+the four that keeps a `call`-class ask** — because `career_services` is the one seat in the level
+model where asking for time is the *correct* move rather than a tolerated one.
+
+> `levels.json`, level 1, verbatim: *"Hold the only lever a non-target actually needs. This desk is
+> what puts the school on a bank's campus schedule."* · **ASK: reply/call/invitation.**
+>
+> **She is #1 in the work order. The Santander MDs are #8.** Withdrawing the Santander rider did not
+> demote this email — it returned it to the question that makes her the most valuable contact on the
+> board, which is the January 2027 junior cycle, not a sophomore window Kenneth can already reach
+> three ways.

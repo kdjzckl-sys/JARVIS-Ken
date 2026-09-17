@@ -304,6 +304,10 @@ function buildOfficerApplication() {
 
   d.getRange(1, 1, rows.length, 4).setValues(rows);
 
+  // The Q8 verbatim FILTER is THREE columns wide. Anything sitting in its spill
+  // range turns the whole thing into #REF!, so clear B:D on that row explicitly.
+  d.getRange(rVerbatim + 1, 2, 1, 3).clearContent();
+
   d.getRange('A1').setFontSize(16).setFontWeight('bold');
   d.getRange('A2:A3').setFontColor('#666666');
   [rHead, rSeatHead, rHrsHead, rYrHead, rVerbatim].forEach(function (r) {

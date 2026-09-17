@@ -126,20 +126,39 @@ touch than the Bracco one.
 **Channel: LinkedIn.** Existing thread — reply in it. **Never text**, even though numbers were
 exchanged; the number is a year old and unverified.
 
-> Ryan — Kenneth. Last time we talked I was asking you about Truist, which I now realise was
-> already the wrong firm. Congrats on the Santander move.
+> Ryan — Kenneth. Last time we spoke I was asking you about Truist, which by then was already the
+> wrong firm. Congrats on the Santander move.
 >
-> Quick reason I'm writing: their CIB sophomore summer analyst program opens this month and I'm the
-> class it's aimed at, so I'm applying. I'm not asking you to put my name anywhere.
+> Their CIB sophomore summer analyst program opens this month and I'm the class it targets, so I'm
+> applying. Not asking you to put my name anywhere.
 >
-> The one thing that would actually help is knowing what sub-IG coverage does day to day — the
-> group didn't exist in my head until I looked you up. If you've got fifteen minutes in the next
-> few weeks I'll take it, and if not, no follow-up from me.
+> One question instead: what does sub-investment grade coverage actually do day to day? The group
+> wasn't on my map until I looked you up.
 >
 > Kenneth
 
-- **117 words.** **The opener concedes the error before he can notice it** — that is what makes a
-  third send land instead of grate.
+### ✅ Gate-cleared — `/pitch` score, 2026-09-17
+
+| | MASS | boilerplate | SIGNAL | ask cost | verdict |
+|---|---|---|---|---|---|
+| **This draft** | **7** | 0% | **74** | **1 min** | **SEND** |
+| *Draft 1 — "fifteen minutes"* | *—* | *—* | *—* | *15 min* | *REWRITE* |
+| *Draft 2 — "over a call if you have one, in a line if you don't"* | *7* | *0%* | *30* | *none* | *REWRITE* |
+
+*(`py -3 os/career/outreach/score.py <file> --level analyst`)*
+
+**Draft 2 is the instructive failure. `analyst` is one of the few seats where `call` is an ALLOWED
+ask** — so the hedged phrasing was not blocked by the level model. It failed because
+**no ask was detected at all**: *"the recipient does not know what to do."*
+
+**Trying to be maximally low-cost produced a message with no request in it.** The fix was not to
+add the call back — it was to make the question itself the ask. **A direct question is a real ask,
+it costs one line to answer, and it is unambiguous.**
+
+- **86 words**, inside the 55–100 band for this seat.
+- **The opener concedes the error before he can notice it** — that is what makes a third send land
+  instead of grate. FINRA says Ryan left Truist on 2025-06-13; Kenneth wrote asking about Truist on
+  2025-09-23. **The concession is factually true, which is why it works.**
 - **"I'm not asking you to put my name anywhere" is the line that does the work.** February's
   message was an open-ended coffee ask with no subject; this one has a subject and an explicit
   non-ask.
