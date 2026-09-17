@@ -200,3 +200,12 @@ areas/content/maya-project/v4/out/
 areas/content/maya-project/v4/deliverable/
 areas/content/maya-project/v4/*.zip
 areas/content/maya-project/v4/DuBois-Posting-Packet.html
+
+# Compiled Python. Regenerated on every run and rebuilt from source on any box,
+# so there is nothing to restore -- but they are binary, they churn on a version
+# bump (7e8a6c7b versioned a 22551 -> 23599 byte diff of fred.cpython-311.pyc),
+# and the per-turn auto-commit hook picks them up. 85 files were tracked before
+# this rule. The per-directory rules above it are now redundant, left in place.
+__pycache__/
+*.pyc
+*.pyo
