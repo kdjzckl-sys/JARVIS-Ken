@@ -24,5 +24,14 @@
       "stage": "offer_accepted",
       "true_reduction": 0.85
     }
-  }
+  },
+  "true_null_arms": [
+    "cadence_enforced",
+    "ctc_chaser",
+    "db_reactivation",
+    "no_show_recovery",
+    "pre_appt_packet",
+    "price_monitor"
+  ],
+  "how_to_read": "The learner is not shown any of this. Recovering the five real effects and tiering the null arms as starved-or-learning is the pass condition; promoting a null arm to `measured` is a false positive and the run should be read as a warning about the gate."
 }

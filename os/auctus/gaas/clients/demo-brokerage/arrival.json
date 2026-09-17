@@ -2,42 +2,66 @@
   "client": "demo-brokerage",
   "adapter": "synthetic",
   "ingested_at": "2026-09-16",
-  "events_written": 1676,
+  "events_written": 1796,
   "deals_written": 420,
-  "deals_with_2plus_stages": 415,
+  "deals_with_2plus_stages": 417,
   "events_per_stage": {
     "lead": 420,
-    "lost": 357,
-    "contacted": 254,
-    "qualified": 163,
-    "appointment_set": 130,
-    "appointment_held": 108,
-    "agreement_signed": 61,
-    "live": 60,
-    "offer_accepted": 47,
-    "contingencies_cleared": 39,
-    "closed": 37
+    "contacted": 250,
+    "qualified": 179,
+    "appointment_set": 146,
+    "appointment_held": 132,
+    "lost": 343,
+    "agreement_signed": 81,
+    "live": 77,
+    "offer_accepted": 60,
+    "contingencies_cleared": 56,
+    "closed": 52
   },
   "arm_balance": {
     "ai_qualifier": {
-      "on": 184,
-      "off": 236
+      "on": 183,
+      "off": 237
+    },
+    "cadence_enforced": {
+      "on": 197,
+      "off": 223
+    },
+    "ctc_chaser": {
+      "on": 159,
+      "off": 261
+    },
+    "db_reactivation": {
+      "on": 175,
+      "off": 245
     },
     "direct_booking": {
-      "on": 171,
-      "off": 249
+      "on": 180,
+      "off": 240
     },
     "launch_kit": {
-      "on": 176,
-      "off": 244
+      "on": 154,
+      "off": 266
+    },
+    "no_show_recovery": {
+      "on": 168,
+      "off": 252
+    },
+    "pre_appt_packet": {
+      "on": 174,
+      "off": 246
+    },
+    "price_monitor": {
+      "on": 174,
+      "off": 246
     },
     "speed_to_lead": {
-      "on": 192,
-      "off": 228
+      "on": 163,
+      "off": 257
     },
     "tx_coordinator": {
-      "on": 182,
-      "off": 238
+      "on": 162,
+      "off": 258
     }
   },
   "adapter_notes": {
