@@ -15,6 +15,9 @@ Thumbs.db
 
 # Throwaway screenshot/verification tooling
 .tmp-shot/
+# Scratch working dir. Nothing here is a deliverable; it exists so a scratch
+# file never has to land somewhere the auto-commit hook will version it.
+.tmpwork/
 
 # Env files anywhere in the tree — belt-and-suspenders to subproject ignores
 **/.env
@@ -133,6 +136,13 @@ runtime/watchdog-state.json
 runtime/*.log.[0-9]
 # Service launcher locks (transient; a crashed launcher can leave one behind).
 runtime/services/*.lock
+# Per-PID agent locks. Same shape as the launcher locks above, one directory
+# over: written on dispatch, deleted on exit, so tracking them means every run
+# commits a file and the next run commits its deletion. Two were swept into
+# ad498bd by the auto-commit hook and were already gone by the next turn.
+runtime/locks/
+# Cockpit install launcher lock (transient, same reason).
+jarvis-ui/install/*.lock
 
 # routing config backups (written by routing/apply.ps1)
 routing/backups/
