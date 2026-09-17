@@ -172,6 +172,7 @@ including Maverick.
 | `mine.py` | C | Reads `/dial` rows + recovers older outcomes from note prose; builds the objection library |
 | `test_seam.py` | C | Pins the `/dial` note format and the scrub boundary |
 | `test_score.py` | C | Pins the instrument — the fold, the bridge, the DM ask, the specific next step |
+| `test_refresh.py` | C | Pins the calls.jsonl merge — a live `logged` row must survive a re-mine, and win the collision |
 | `personas.py` | C | Builds the anonymized persona deck from cohort statistics |
 | `score.py` | C | Scores one rep deterministically against `rubric.json` |
 | `log_rep.py` | C | The only writer into `reps/`. Scores at write time, re-runs the scrub gate |
