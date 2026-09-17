@@ -25,6 +25,8 @@ channel: inbox
 channel_source: "https://www.hcwco.com/services/research/"
 channel_verified: routed
 channel_checked: 2026-09-10
+email_source: ""
+email_verified: ""
 blocked_by: ""
 source_urls:
   - https://www.hcwco.com/services/research/meet-our-analysts/

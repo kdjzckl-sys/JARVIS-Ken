@@ -26,6 +26,8 @@ channel: none
 channel_source: ""
 channel_verified: none
 channel_checked: 2026-09-11
+email_source: ""
+email_verified: ""
 source_urls:
   - https://www.newyorklife.com/newsroom/everyday-ai-amrita-tiwari-new-york-life-investments
   - https://www.rebellionresearch.com/amrita-g-tiwari-new-york-life-investment-analytics

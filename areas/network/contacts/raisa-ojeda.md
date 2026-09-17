@@ -16,15 +16,17 @@ next_touch: ""
 priority: high
 pirate_overlap: false
 email: ""
-email_pattern: ""
-email_pattern_basis: ""
+email_pattern: rojeda@peak6.com
+email_pattern_basis: "HYPOTHESIS, never observed. Format first-initial+lastname@peak6.com established by atourney@peak6.com in PEAK6 LLC's own Form 13F-NT and mhulsizer@peak6.com (Matt Hulsizer, PEAK6 co-founder) in Spark Networks and Intersections 8-K exhibits. Both observations are 2016-2017 vintage. Generic legal@peak6.com also observed. Her own address was NOT retrieved. | https://www.sec.gov/Archives/edgar/data/1389958/000138995716000044/primary_doc.xml"
 linkedin: "https://www.linkedin.com/in/raisaojeda/"
 phone: ""
 inbox: ""
 channel: linkedin
 channel_source: "https://www.linkedin.com/in/raisaojeda/"
-channel_verified: none
+channel_verified: verified
 channel_checked: 2026-09-10
+email_source: ""
+email_verified: ""
 blocked_by: one-door-fix-americas-russell-2026-08-26
 source_urls:
   - https://fixtrading.org/americas2026speakers/

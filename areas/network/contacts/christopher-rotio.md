@@ -24,6 +24,8 @@ channel: email
 channel_source: https://towntitle.us/about-us/our-team/
 channel_verified: verified
 channel_checked: 2026-09-16
+email_source: ""
+email_verified: ""
 source_urls:
   - https://towntitle.us/about-us/our-team/
 ---

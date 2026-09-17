@@ -16,8 +16,8 @@ next_touch: 2026-09-08
 priority: high
 pirate_overlap: false
 email: ""
-email_pattern: ""
-email_pattern_basis: ""
+email_pattern: phil.mackintosh@nasdaq.com
+email_pattern_basis: "HYPOTHESIS, never observed. Format firstname.lastname@nasdaq.com established by NINE addresses retrieved from Nasdaq's own 8-K press-release exhibits, incl. allan.schoenberg@nasdaq.com, ed.ditmire@nasdaq.com, ato.garrett@nasdaq.com, william.briganti@nasdaq.com. CAUTION: Nasdaq uses the person's PREFERRED first name -- nick.eghtessad@ and nicholas.jannuzzi@ appear in the SAME filing -- so phil. vs philip. is genuinely unresolved. His SEC comment letter s70320-7235198-217114.pdf (May 2020, File No. S7-03-20) carries full letterhead and mailing address but NO email. | https://www.sec.gov/Archives/edgar/data/1120193/000119312517318445/d472701dex992.htm"
 linkedin: "https://www.linkedin.com/in/phil-mackintosh-bb38304/"
 phone: ""
 inbox: ""
@@ -25,6 +25,8 @@ channel: linkedin
 channel_source: "https://www.linkedin.com/in/phil-mackintosh-bb38304/"
 channel_verified: verified
 channel_checked: 2026-09-10
+email_source: ""
+email_verified: ""
 source_urls:
   - https://www.sifma.org/people/phil-mackintosh
   - https://www.lebow.drexel.edu/affiliate-bios/phil-mackintosh

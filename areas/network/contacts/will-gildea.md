@@ -20,11 +20,13 @@ email_pattern: ""
 email_pattern_basis: ""
 linkedin: "https://www.linkedin.com/in/will-gildea-225b94227/"
 phone: ""
-inbox: ""
+inbox: info@cjs-securities.com
 channel: linkedin
 channel_source: "https://www.cjssecurities.com/about"
 channel_verified: verified
 channel_checked: 2026-09-10
+email_source: ""
+email_verified: ""
 source_urls:
   - https://www.cjssecurities.com/about
   - https://api.brokercheck.finra.org/search/individual?query=Gildea&wt=json

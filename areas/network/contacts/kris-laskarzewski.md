@@ -14,6 +14,19 @@ last_touch: ""
 next_touch: 2026-09-02
 priority: high
 pirate_overlap: false
+# Channel block
+email: ""
+email_source: ""
+email_verified: ""
+email_pattern: ""
+email_pattern_basis: ""
+linkedin: ""
+phone: ""
+inbox: sales@integrisit.com
+channel: unspecified
+channel_source: ""
+channel_verified: routed
+channel_checked: ""
 source_urls:
   - https://www.prnewswire.com/news-releases/integris-advances-ai-driven-service-delivery-with-internal-aiops-framework-302671312.html
   - https://njbia.org/events/tech-forward-nj/

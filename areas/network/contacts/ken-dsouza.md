@@ -20,11 +20,13 @@ email_pattern: ""
 email_pattern_basis: ""
 linkedin: "https://www.linkedin.com/in/kendsouza/"
 phone: ""
-inbox: ""
+inbox: inquiries@pgim.com
 channel: linkedin
 channel_source: "https://www.linkedin.com/in/kendsouza/"
 channel_verified: verified
 channel_checked: 2026-09-10
+email_source: ""
+email_verified: ""
 source_urls:
   - https://www.pgim.com/us/en/individual/about-us/biographies/investments/ken-dsouza-cfa
   - https://www.sqa-us.org/leadership

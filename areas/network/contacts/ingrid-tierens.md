@@ -25,6 +25,8 @@ channel: email
 channel_source: "https://www.atlanticcouncil.org/expert/ingrid-tierens/"
 channel_verified: verified
 channel_checked: 2026-09-10
+email_source: ""
+email_verified: ""
 blocked_by: "SQA-board sequencing — six SQA directors entered 2026-09-10; only two carry send dates this pass (Kolm 09-28, D'Souza 10-12). No date until one of those resolves."
 source_urls:
   - https://rpc.cfainstitute.org/about/advisory-council/tierens-bio

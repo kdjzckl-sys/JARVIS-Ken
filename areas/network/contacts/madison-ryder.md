@@ -14,6 +14,19 @@ last_touch: ""
 next_touch: 2026-09-09
 priority: medium
 pirate_overlap: false
+# Channel block
+email: ""
+email_source: ""
+email_verified: ""
+email_pattern: ""
+email_pattern_basis: ""
+linkedin: ""
+phone: ""
+inbox: ""
+channel: unspecified
+channel_source: ""
+channel_verified: none
+channel_checked: ""
 blocked_by: ""
 source_urls:
   - https://www.linkedin.com/in/madisonbryder/

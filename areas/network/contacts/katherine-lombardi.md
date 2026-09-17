@@ -15,6 +15,19 @@ next_touch: 2026-09-14
 blocked_by: ""
 priority: medium
 pirate_overlap: false
+# Channel block
+email: ""
+email_source: ""
+email_verified: ""
+email_pattern: ""
+email_pattern_basis: ""
+linkedin: ""
+phone: ""
+inbox: ""
+channel: unspecified
+channel_source: ""
+channel_verified: none
+channel_checked: ""
 source_urls:
   - https://myrbs.business.rutgers.edu/undergraduate-new-brunswick/libor
 ---

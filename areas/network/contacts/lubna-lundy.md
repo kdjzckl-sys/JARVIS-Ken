@@ -25,6 +25,8 @@ channel: linkedin
 channel_source: ""
 channel_verified: none
 channel_checked: 2026-09-16
+email_source: ""
+email_verified: ""
 source_urls:
   - https://www.stjohns.edu/news-media/news/2026-06-23/40-under-40-honorees
 ---

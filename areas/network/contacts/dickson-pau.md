@@ -25,6 +25,8 @@ channel: linkedin
 channel_source: "https://firstmanhattan.com/team/pau-dickson"
 channel_verified: verified
 channel_checked: 2026-09-10
+email_source: ""
+email_verified: ""
 source_urls:
   - https://firstmanhattan.com/team/research-team
   - https://firstmanhattan.com/team/pau-dickson

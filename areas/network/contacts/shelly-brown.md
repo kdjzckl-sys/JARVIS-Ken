@@ -25,6 +25,8 @@ channel: form
 channel_source: "https://www.miaxglobal.com/contact"
 channel_verified: routed
 channel_checked: 2026-09-10
+email_source: ""
+email_verified: ""
 blocked_by: kimberly-unger.md
 source_urls:
   - https://www.miaxglobal.com/company/about/leadership

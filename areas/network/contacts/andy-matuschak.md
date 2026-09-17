@@ -25,6 +25,8 @@ channel: email
 channel_source: "https://andymatuschak.org/"
 channel_verified: verified
 channel_checked: 2026-09-11
+email_source: ""
+email_verified: ""
 source_urls:
   - https://andymatuschak.org/
   - https://andymatuschak.org/primer/

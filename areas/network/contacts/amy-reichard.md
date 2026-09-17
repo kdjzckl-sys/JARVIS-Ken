@@ -25,6 +25,8 @@ channel: linkedin
 channel_source: ""
 channel_verified: none
 channel_checked: 2026-09-15
+email_source: ""
+email_verified: ""
 blocked_by: campaign-signature
 blocked_review: 2027-03-10
 source_urls:

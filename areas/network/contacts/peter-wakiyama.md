@@ -14,6 +14,19 @@ last_touch: ""
 next_touch: 2026-09-24  # Send the bottom REWRITE only.
 priority: high
 pirate_overlap: false
+# Channel block
+email: peter.wakiyama@flastergreenberg.com
+email_source: harvested from this file's own evidence 2026-09-17
+email_verified: ""
+email_pattern: ""
+email_pattern_basis: ""
+linkedin: ""
+phone: ""
+inbox: ""
+channel: email
+channel_source: ""
+channel_verified: verified
+channel_checked: 2026-09-17
 source_urls:
   - https://www.flastergreenberg.com/people-Peter-Wakiyama.html
   - https://njbiz.com/event/njbiz-2026-artificial-intelligence-panel-discussion/

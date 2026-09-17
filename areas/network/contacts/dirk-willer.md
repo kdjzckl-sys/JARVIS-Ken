@@ -25,6 +25,8 @@ channel: unspecified
 channel_source: ""
 channel_verified: pattern
 channel_checked: 2026-09-10
+email_source: ""
+email_verified: ""
 blocked_by: kenneth-confirmation
 source_urls:
   - https://www.citigroup.com/global/insights/markets-edition-how-to-navigate-2026

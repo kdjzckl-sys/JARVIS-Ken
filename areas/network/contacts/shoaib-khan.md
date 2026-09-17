@@ -16,8 +16,8 @@ next_touch: ""
 priority: medium
 pirate_overlap: false
 email: ""
-email_pattern: ""
-email_pattern_basis: ""
+email_pattern: shoaib.khan@treas.nj.gov
+email_pattern_basis: "HYPOTHESIS, never observed. Format firstname.lastname@treas.nj.gov established by philip.wilgus@treas.nj.gov, retrieved from the NJ Division of Investment's OWN contact pages (it appears on contact-doinvest, contact-sc and contact-doinvest-proxy). Only ONE personal address was observed, so the basis is thin -- this is exactly the Michael.D.Pugliese middle-initial risk. His own address was NOT retrieved: State Investment Council agendas, approved minutes and the investment memos he signs all carry zero emails. Org route: cmf@treas.nj.gov (https://www.nj.gov/treasury/doinvest/). | https://www.nj.gov/treasury/assets/contact/doinvest/contact-doinvest.shtml"
 linkedin: "https://www.linkedin.com/in/shoaibk1"
 phone: ""
 inbox: ""
@@ -25,6 +25,8 @@ channel: linkedin
 channel_source: "https://www.linkedin.com/in/shoaibk1"
 channel_verified: verified
 channel_checked: 2026-09-10
+email_source: ""
+email_verified: ""
 blocked_by: bad-trade-cold
 source_urls:
   - https://www.nj.gov/treasury/doinvest/

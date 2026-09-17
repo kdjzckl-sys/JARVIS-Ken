@@ -14,6 +14,19 @@ last_touch: ""
 next_touch: 2026-11-04
 priority: medium
 pirate_overlap: false
+# Channel block
+email: ""
+email_source: ""
+email_verified: ""
+email_pattern: ajohnson@njcpa.org
+email_pattern_basis: "HYPOTHESIS, never observed. HYPOTHESIS, NOT VERIFIED -- do not treat as sendable without a test. NJCPA's staff directory (njcpa.org/about/staff) deliberately hides every staff address behind a server-side form (/about/send-email?ID=106 for her), so no personal address is retrievable there. Format established by eproven@njcpa.org (Eileen Proven, Advertisers/Sponsors/Exhibitors), retrieved from the NJCPA contact-us page, which gives first-initial+lastname. She is listed as CEO & Executive Director, phone 862-702-5633. Risk: she goes by 'AJ', so an aj@ or ajohnson@ variant is possible. Verified org route: njcpa@njcpa.org. | https://www.njcpa.org/about/contact-us"
+linkedin: ""
+phone: ""
+inbox: ""
+channel: unspecified
+channel_source: ""
+channel_verified: pattern
+channel_checked: ""
 source_urls:
   - https://www.njcpa.org/about/staff
 ---

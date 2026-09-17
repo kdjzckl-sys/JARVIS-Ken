@@ -14,6 +14,19 @@ last_touch: ""
 next_touch: ""
 priority: medium
 pirate_overlap: false
+# Channel block
+email: ""
+email_source: ""
+email_verified: ""
+email_pattern: ""
+email_pattern_basis: ""
+linkedin: ""
+phone: ""
+inbox: ""
+channel: unspecified
+channel_source: ""
+channel_verified: none
+channel_checked: ""
 blocked_by: "lane throughput — college CRM-wide sends_ever: 0, same gate as mark-kuehn.md; also no verified channel yet"
 source_urls:
   - https://www.studentfinanceboard.com/2026-2027-members.html

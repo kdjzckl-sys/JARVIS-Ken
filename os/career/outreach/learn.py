@@ -150,7 +150,7 @@ def power_report(rows):
             need = required_n(b, lift)
             print("    %-12s%-12s%12d%14d"
                   % ("%.0f%%" % (100 * b), "+%.0f pts" % (100 * lift), need, 2 * need))
-    print("\n  Read this before running an A/B on templates. At a 10%% baseline,")
+    print("\n  Read this before running an A/B on templates. At a 10% baseline,")
     print("  telling a 10-point difference apart from noise needs a few hundred")
     print("  sends per arm. This lane has 170 contacts TOTAL. So the honest design")
     print("  is not an A/B test -- it is a gate on the one thing that is measurable")

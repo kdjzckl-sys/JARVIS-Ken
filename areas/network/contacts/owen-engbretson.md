@@ -25,6 +25,8 @@ channel: email
 channel_source: "https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr1189.pdf"
 channel_verified: verified
 channel_checked: 2026-09-10
+email_source: ""
+email_verified: ""
 blocked_by: ""
 source_urls:
   - https://libertystreeteconomics.newyorkfed.org/2026/04/the-fed-has-two-tools-to-influence-money-market-conditions/

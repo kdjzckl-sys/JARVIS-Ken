@@ -25,6 +25,8 @@ channel: email
 channel_source: "https://gabelli.com/team/ryuta-makino/"
 channel_verified: verified
 channel_checked: 2026-09-10
+email_source: ""
+email_verified: ""
 source_urls:
   - https://gabelli.com/team/ryuta-makino/
   - https://gabelli.com/contact/

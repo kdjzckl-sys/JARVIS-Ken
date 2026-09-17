@@ -25,6 +25,8 @@ channel: linkedin
 channel_source: "The VFG exec-board page prints a 'LinkedIn' link under each officer. The href was NOT captured in the text extraction and the URL is therefore NOT held by this CRM. Kenneth must open the page and click through."
 channel_verified: routed
 channel_checked: 2026-09-12
+email_source: ""
+email_verified: ""
 source_urls:
   - https://www.villanovafinancegroup.org/organizations
 ---

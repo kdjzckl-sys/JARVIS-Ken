@@ -20,11 +20,13 @@ email_pattern: ""
 email_pattern_basis: ""
 linkedin: ""
 phone: ""
-inbox: ""
+inbox: info@rcandersen.com
 channel: none
 channel_source: ""
-channel_verified: none
+channel_verified: routed
 channel_checked: 2026-09-11
+email_source: ""
+email_verified: ""
 source_urls:
   - https://podcasts.apple.com/us/podcast/building-conversations/id1467818603
   - https://www.bisnow.com/events/new-jersey/industrial/2026-new-jersey-industrial-manufacturing-conference-10167

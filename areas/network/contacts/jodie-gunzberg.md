@@ -25,6 +25,8 @@ channel: email
 channel_source: "https://infistrategies.com/"
 channel_verified: verified
 channel_checked: 2026-09-10
+email_source: ""
+email_verified: ""
 source_urls:
   - https://cfany.org/new-jersey-group/
 ---

@@ -14,6 +14,19 @@ last_touch: ""
 next_touch: 2026-10-06
 priority: high
 pirate_overlap: false
+# Channel block
+email: xiaoqing.xu@shu.edu
+email_source: "https://www.shu.edu/profiles/xiaoqingxu.html"
+email_verified: 2026-09-17
+email_pattern: ""
+email_pattern_basis: ""
+linkedin: ""
+phone: ""
+inbox: ""
+channel: email
+channel_source: ""
+channel_verified: verified
+channel_checked: 2026-09-17
 source_urls:
   - https://www.shu.edu/finance/faculty.html
   - https://www.shu.edu/profiles/xiaoqingxu.html

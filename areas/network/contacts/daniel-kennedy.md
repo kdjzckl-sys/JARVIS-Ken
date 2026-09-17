@@ -14,6 +14,19 @@ last_touch: ""
 next_touch: ""
 priority: low
 pirate_overlap: false
+# Channel block
+email: kennedy@CREDAnj.org
+email_source: "https://naiopnj.org/Staff"
+email_verified: 2026-09-17
+email_pattern: ""
+email_pattern_basis: ""
+linkedin: ""
+phone: ""
+inbox: ""
+channel: email
+channel_source: ""
+channel_verified: verified
+channel_checked: 2026-09-17
 blocked_by: ayisha-miles.md
 source_urls:
   - https://naiopnj.org/Officers

@@ -17,15 +17,17 @@ blocked_by: single-source-title
 priority: medium
 pirate_overlap: false
 email: ""
-email_pattern: ""
-email_pattern_basis: ""
+email_pattern: pavel.vaynshtok@jlem.com
+email_pattern_basis: "HYPOTHESIS, never observed. Format firstname.lastname@jlem.com established by TWO addresses retrieved from a first-party Jacobs Levy-hosted PDF: bruce.jacobs@jlem.com and ken.levy@jlem.com (principals Bruce I. Jacobs and Kenneth N. Levy). Vaynshtok's own address was NOT retrieved. Firm mail domain is jlem.com, not jacobslevy.com. Org route: jacobslevy@jlem.com (https://jlem.com/contact-us). Form ADV Part 1 for CRD 107022 redacts all contact emails. | https://jlem.com/documents/FG/jlem/articles/637882_Jacobs_and_Levy_-_Building_on_Finance_Theory_to_Forge_the_Future_of_Investment_Practice.pdf"
 linkedin: ""
 phone: "973-410-9222"   # FIRM SWITCHBOARD, published on jlem.com. Not his line. Not a send route.
 inbox: jacobslevy@jlem.com
 channel: unspecified
 channel_source: "https://jlem.com/ publishes a firm switchboard and a general inbox and NOTHING per-person. There is no team page listing individuals."
-channel_verified: routed
+channel_verified: verified
 channel_checked: 2026-09-12
+email_source: ""
+email_verified: ""
 source_urls:
   - https://www.sqa-us.org/leadership
   - https://jlem.com/

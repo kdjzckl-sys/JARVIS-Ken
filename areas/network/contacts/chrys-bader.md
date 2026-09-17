@@ -14,6 +14,19 @@ last_touch: ""
 next_touch: 2026-09-23
 priority: medium
 pirate_overlap: false
+# Channel block
+email: chrysb@gmail.com
+email_source: "https://api.github.com/repos/chrysb/alphaclaw/commits"
+email_verified: 2026-09-17
+email_pattern: ""
+email_pattern_basis: ""
+linkedin: ""
+phone: ""
+inbox: ""
+channel: email
+channel_source: ""
+channel_verified: verified
+channel_checked: 2026-09-17
 source_urls:
   - https://www.rosebud.app/author/chrys-bader
   - https://www.rosebud.app/blog/rosebud-raises-6m-to-expand-the-worlds-leading-ai-journal

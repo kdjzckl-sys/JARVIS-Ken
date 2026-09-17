@@ -26,6 +26,8 @@ channel: none
 channel_source: ""
 channel_verified: none
 channel_checked: 2026-09-11
+email_source: ""
+email_verified: ""
 source_urls:
   - https://www.thetradenews.com/jonestrading-bolsters-outsourced-trading-team-with-clear-street-appointment/
   - https://www.thetradenews.com/people-moves-roundup-rothschild-co-jonestrading-rbc-capital-markets/

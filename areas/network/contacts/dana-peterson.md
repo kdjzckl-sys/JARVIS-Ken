@@ -25,6 +25,8 @@ channel: email
 channel_source: "https://www.conference-board.org/bio/pdfbio.cfm?bioid=7531"
 channel_verified: verified
 channel_checked: 2026-09-10
+email_source: ""
+email_verified: ""
 blocked_by: yelena-shulyatyeva.md
 source_urls:
   - https://www.conference-board.org/bio/dana-peterson

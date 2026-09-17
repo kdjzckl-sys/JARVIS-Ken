@@ -15,7 +15,7 @@ last_touch: ""
 next_touch: 2027-03-03
 priority: high
 pirate_overlap: false
-email: ""
+email: areyes@amerivetsecurities.com
 email_pattern: ""
 email_pattern_basis: ""
 linkedin: ""
@@ -23,8 +23,10 @@ phone: ""
 inbox: ""
 channel: linkedin
 channel_source: ""
-channel_verified: none
+channel_verified: verified
 channel_checked: 2026-09-15
+email_source: "https://amerivetsecurities.com/team-members/anselmo-reyes/"
+email_verified: 2026-09-17
 source_urls:
   - https://amerivetsecurities.com/team-members/anselmo-reyes/
 ---

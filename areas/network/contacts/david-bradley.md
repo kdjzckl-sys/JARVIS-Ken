@@ -20,8 +20,12 @@ email_pattern_basis: ""
 linkedin: https://www.linkedin.com/in/david-bradley-23b84a11
 phone: ""
 channel: linkedin
-channel_verified: first-party
+channel_verified: verified
 channel_source: "Kenneth's own LinkedIn data export, Connections.csv + Invitations.csv + messages.csv, Complete_LinkedInDataExport_09-06-2026"
+email_source: ""
+email_verified: ""
+inbox: ""
+channel_checked: ""
 source_urls:
   - https://brokercheck.finra.org/individual/summary/3170349
   - https://api.brokercheck.finra.org/search/individual/3170349?wt=json

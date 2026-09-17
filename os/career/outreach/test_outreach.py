@@ -130,10 +130,15 @@ def test_the_control_phrases_are_not_punished():
     assert not hits
 
 
-def test_the_modal_ask_is_the_heaviest_rule():
+def test_the_two_most_universal_moves_carry_the_most_weight():
+    """The corpus names two different champions: the name+school+class-year
+    opener is the most universal OPENER (8 of 22 sources), the 15-minute ask is
+    the most standardized SENTENCE (7). Weight has to reflect that, or the
+    lexicon is scoring someone's taste rather than the corpus."""
     d = json.loads((HERE / "mass.json").read_text(encoding="utf-8"))
     by = {r["id"]: r["sources"] for r in d["rules"]}
-    assert by["ask-15-minutes"] == max(by.values())
+    top2 = sorted(by, key=by.get, reverse=True)[:2]
+    assert set(top2) == {"self-id-opener", "ask-15-minutes"}
 
 
 # --- scope ------------------------------------------------------------------

@@ -25,6 +25,8 @@ channel: unspecified
 channel_source: ""
 channel_verified: none
 channel_checked: 2026-09-10
+email_source: ""
+email_verified: ""
 source_urls:
   - https://www.pgim.com/us/en/individual/about-us/biographies/investments/michael-gormally
 ---

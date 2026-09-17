@@ -23,8 +23,10 @@ phone: ""
 inbox: research.publications@ny.frb.org
 channel: inbox
 channel_source: "https://www.newyorkfed.org/contacts"
-channel_verified: routed
+channel_verified: verified
 channel_checked: 2026-09-10
+email_source: ""
+email_verified: ""
 blocked_by: jeff-garofano.md
 source_urls:
   - https://libertystreeteconomics.newyorkfed.org/2026/04/a-closer-look-at-emerging-market-resilience-during-recent-shocks/

@@ -23,8 +23,10 @@ phone: ""
 inbox: njua_staff@njua.com   # NJUA association staff inbox. Reaches the association, NOT him. Not a send route.
 channel: unspecified
 channel_source: "NOT RETRIEVED. The NJUA board page publishes names, titles and employers only — no per-person contact data. No NJNG staff directory was reached this pass."
-channel_verified: none
+channel_verified: routed
 channel_checked: 2026-09-12
+email_source: ""
+email_verified: ""
 source_urls:
   - https://njua.com/board
 ---

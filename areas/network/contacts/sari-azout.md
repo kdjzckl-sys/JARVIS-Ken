@@ -15,6 +15,19 @@ next_touch: ""
 blocked_by: alt-ego-lane-throughput
 priority: medium
 pirate_overlap: false
+# Channel block
+email: sari@sublime.app
+email_source: "https://sublimeinternet.substack.com/p/welcome-to-in-the-weeds"
+email_verified: 2026-09-17
+email_pattern: ""
+email_pattern_basis: ""
+linkedin: ""
+phone: ""
+inbox: ""
+channel: email
+channel_source: ""
+channel_verified: verified
+channel_checked: 2026-09-17
 source_urls:
   - https://sariazout.com
 ---

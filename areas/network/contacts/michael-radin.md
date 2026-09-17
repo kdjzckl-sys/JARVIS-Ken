@@ -25,6 +25,8 @@ channel: email
 channel_source: "https://inside.montclair.edu/colleges-schools-research/business/red-hawk-student-managed-investment-fund"
 channel_verified: verified
 channel_checked: 2026-09-11
+email_source: ""
+email_verified: ""
 source_urls:
   - https://inside.montclair.edu/colleges-schools-research/business/red-hawk-student-managed-investment-fund
 ---

@@ -242,3 +242,11 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 
 - [reels] Alt. Ego re-render COMPLETE: all 41 reels current, covers exported. Nothing is blocking a post. (2026-09-17)
 [2026-09-17 12:08] bmw FAILED — API budget_exhausted: budget_exhausted
+[2026-09-17T12:11:42] [P0] chairman escalation — altego: Hermes Day 48: Midas + Pagani still Unknown agent — Alt. Ego content chain fully dead  Brief: JARVIS/wiki/raw/agents/chairman/2026-09-17-executive-brief.md
+[2026-09-17T12:11:43] [P1] chairman escalation — jarvis: 4 OSes (kernel/auctus/altego/career) have concurrent LIVE fleet errors — P1 threshold crossed  Brief: JARVIS/wiki/raw/agents/chairman/2026-09-17-executive-brief.md
+[2026-09-17T12:11:43] [P1] chairman escalation — auctus: EFK outcome unlogged 15d (609-393-5838) + BHS proposal unsent 22d (551-655-4130) — entire post-contact pipeline aging  Brief: JARVIS/wiki/raw/agents/chairman/2026-09-17-executive-brief.md
+[2026-09-17T12:11:44] [P1] chairman escalation — jarvis: Compass refresh due 2026-09-18 (TOMORROW) — ramp milestones fiction after 5 consecutive misses  Brief: JARVIS/wiki/raw/agents/chairman/2026-09-17-executive-brief.md
+[2026-09-17T12:11:44] [P1] chairman escalation — altego: 41/41 reels conformant and rendered — reel #1 is a 10-min Kenneth action, 0 posted after 48+ days  Brief: JARVIS/wiki/raw/agents/chairman/2026-09-17-executive-brief.md
+[2026-09-17T12:11:44] [P1] chairman escalation — altego: server/.env fix (5 vars, ~30min) — Alt. Ego backend has never had a user, auth returns 503  Brief: JARVIS/wiki/raw/agents/chairman/2026-09-17-executive-brief.md
+[2026-09-17T12:11:44] [P1] chairman escalation — jarvis: Santander CIB Sophomore window Sep-Oct 2026 live now — req expected ~Sep 21-28, daily check begins 09-21  Brief: JARVIS/wiki/raw/agents/chairman/2026-09-17-executive-brief.md
+[2026-09-17T12:11:44] [P1] chairman escalation — auctus: Aston 09-15 pricing copy landed: free 20-min qualifying call site copy + MIT 2x stat post + disqualifier block — post LinkedIn Angle 1 today  Brief: JARVIS/wiki/raw/agents/chairman/2026-09-17-executive-brief.md

@@ -26,6 +26,8 @@ channel: linkedin
 channel_source: "https://www.moneyshow.com/expert/a9175233d0df441da2166cb13b859937/kristina-ruggeri/"
 channel_verified: verified
 channel_checked: 2026-09-11
+email_source: ""
+email_verified: ""
 source_urls:
   - https://www.argusresearch.com/AboutUs/OurPeople.aspx
 ---

@@ -25,6 +25,8 @@ channel: linkedin
 channel_source: "https://www.linkedin.com/in/justin-schack-9a44b74/"
 channel_verified: verified
 channel_checked: 2026-09-10
+email_source: ""
+email_verified: ""
 blocked_by: ""
 source_urls:
   - https://www.rblt.com/about

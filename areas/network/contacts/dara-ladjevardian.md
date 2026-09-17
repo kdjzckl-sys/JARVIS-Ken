@@ -14,6 +14,19 @@ last_touch: ""
 next_touch: ""
 priority: medium
 pirate_overlap: false
+# Channel block
+email: ""
+email_source: ""
+email_verified: ""
+email_pattern: ""
+email_pattern_basis: ""
+linkedin: ""
+phone: ""
+inbox: support@delphi.ai
+channel: unspecified
+channel_source: ""
+channel_verified: routed
+channel_checked: ""
 blocked_by: daniel-reid-cahn.md
 source_urls:
   - https://www.delphi.ai/dara

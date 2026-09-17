@@ -14,6 +14,19 @@ last_touch: ""
 next_touch: 2026-12-08
 priority: medium
 pirate_overlap: false
+# Channel block
+email: ""
+email_source: ""
+email_verified: ""
+email_pattern: ""
+email_pattern_basis: ""
+linkedin: ""
+phone: ""
+inbox: techunited@techunited.co
+channel: unspecified
+channel_source: ""
+channel_verified: routed
+channel_checked: ""
 source_urls:
   - https://techunited.co/team/
 ---

@@ -19,11 +19,13 @@ email_pattern: ""
 email_pattern_basis: ""
 linkedin: "https://www.linkedin.com/in/thomas-kosinski-2330b61b/"
 phone: 201-484-0763
-inbox: ""
+inbox: info@stembrook.com
 channel: linkedin
 channel_source: "https://stembrook.com/meet-your-team"
 channel_verified: verified
 channel_checked: 2026-09-10
+email_source: ""
+email_verified: ""
 source_urls:
   - https://stembrook.com/meet-your-team
 ---

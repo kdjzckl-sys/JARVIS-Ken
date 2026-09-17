@@ -15,7 +15,7 @@ last_touch: ""
 next_touch: 2026-09-30
 priority: high
 pirate_overlap: false
-email: ""
+email: troy@wallstreetbound.org
 email_pattern: ""
 email_pattern_basis: ""
 linkedin: "https://www.linkedin.com/in/troyaprincecaia/"
@@ -25,6 +25,8 @@ channel: inbox
 channel_source: "https://www.wallstreetbound.org/"
 channel_verified: verified
 channel_checked: 2026-09-10
+email_source: harvested from this file's own evidence 2026-09-17
+email_verified: ""
 source_urls:
   - https://www.wallstreetbound.org/team
   - https://www.wallstreetbound.org/

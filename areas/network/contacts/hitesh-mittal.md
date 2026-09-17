@@ -15,7 +15,7 @@ last_touch: ""
 next_touch: 2026-10-15
 priority: medium
 pirate_overlap: false
-email: ""
+email: hitesh@bestexresearch.com
 email_pattern: ""
 email_pattern_basis: ""
 linkedin: "https://www.linkedin.com/in/hitesh-mittal-272a36/"
@@ -25,6 +25,8 @@ channel: linkedin
 channel_source: "https://www.bestexresearch.com/about"
 channel_verified: verified
 channel_checked: 2026-09-10
+email_source: "https://cdn.prod.website-files.com/63c8555b3d6b34a2c0620e39/63f0e37df2b8ff65d623bd7f_BestEx-Research-SEC-NMS-II-Comment-Letter-20200521.pdf"
+email_verified: 2026-09-17
 source_urls:
   - https://www.bestexresearch.com/about
   - https://marketswiki.com/wiki/BestEx_Research

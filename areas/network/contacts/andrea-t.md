@@ -23,6 +23,12 @@ email_pattern_basis: ""
 linkedin: ""
 channel: ""
 channel_verified: none
+email_source: ""
+email_verified: ""
+phone: ""
+inbox: ""
+channel_source: ""
+channel_checked: ""
 headline: ""
 ---
 

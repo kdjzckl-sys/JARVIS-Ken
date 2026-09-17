@@ -14,6 +14,19 @@ last_touch: ""
 next_touch: 2026-10-28
 priority: medium
 pirate_overlap: false
+# Channel block
+email: aman.nimse@stern.nyu.edu
+email_source: harvested from this file's own evidence 2026-09-17
+email_verified: ""
+email_pattern: ""
+email_pattern_basis: ""
+linkedin: ""
+phone: ""
+inbox: ""
+channel: email
+channel_source: ""
+channel_verified: verified
+channel_checked: 2026-09-17
 source_urls:
   - https://www.sterniag.org/executive-board
   - https://www.sterniag.org/portfolio-team

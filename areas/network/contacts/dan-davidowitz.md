@@ -24,6 +24,8 @@ channel: form
 channel_source: "https://www.polencapital.com/people/dan-davidowitz-cfa"
 channel_verified: routed
 channel_checked: 2026-09-10
+email_source: ""
+email_verified: ""
 blocked_by: rose-liao.md
 source_urls:
   - https://www.business.rutgers.edu/whitcomb-center/student-managed-fund

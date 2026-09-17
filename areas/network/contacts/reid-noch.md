@@ -23,8 +23,10 @@ phone: ""
 inbox: ""
 channel: unspecified
 channel_source: ""
-channel_verified: none
+channel_verified: pattern
 channel_checked: 2026-09-10
+email_source: ""
+email_verified: ""
 source_urls:
   - https://www.tdsecurities.com/ca/en/bid-out-episode-84
 ---

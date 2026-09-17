@@ -23,8 +23,10 @@ phone: ""
 inbox: ""
 channel: linkedin
 channel_source: "https://www.linkedin.com/in/henry-dyer/"
-channel_verified: none
+channel_verified: verified
 channel_checked: 2026-09-10
+email_source: ""
+email_verified: ""
 blocked_by: ""
 source_urls:
   - https://libertystreeteconomics.newyorkfed.org/2026/08/does-the-equity-term-structure-respond-to-monetary-policy-shocks/

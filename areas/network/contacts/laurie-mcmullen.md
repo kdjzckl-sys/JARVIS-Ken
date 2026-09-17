@@ -15,7 +15,7 @@ last_touch: ""
 next_touch: 2027-05-12
 priority: high
 pirate_overlap: false
-email: ""
+email: Laurie.McMullen@clking.com
 email_pattern: ""
 email_pattern_basis: ""
 linkedin: ""
@@ -23,8 +23,10 @@ phone: ""
 inbox: ""
 channel: linkedin
 channel_source: ""
-channel_verified: none
+channel_verified: verified
 channel_checked: 2026-09-16
+email_source: "https://www.clking.com/fixed-income/syndicate/"
+email_verified: 2026-09-17
 source_urls:
   - https://www.clking.com/about/team/
 ---

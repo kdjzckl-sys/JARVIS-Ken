@@ -14,6 +14,19 @@ last_touch: ""
 next_touch: ""
 priority: low
 pirate_overlap: false
+# Channel block
+email: ""
+email_source: ""
+email_verified: ""
+email_pattern: ""
+email_pattern_basis: ""
+linkedin: ""
+phone: ""
+inbox: hello@holstee.com
+channel: unspecified
+channel_source: ""
+channel_verified: routed
+channel_checked: ""
 blocked_by: "lane throughput — alt-ego has 2 overdue unsent touches; third alt-ego contact sourced this pass and the lowest-priority of the three"
 source_urls:
   - https://www.reflection.app/about-us

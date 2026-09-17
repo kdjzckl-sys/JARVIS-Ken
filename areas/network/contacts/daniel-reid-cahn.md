@@ -14,6 +14,19 @@ last_touch: ""
 next_touch: 2026-09-09
 priority: high
 pirate_overlap: false
+# Channel block
+email: daniel@slingshot.xyz
+email_source: "https://api.github.com/repos/noncuro/autolabel/commits"
+email_verified: 2026-09-17
+email_pattern: ""
+email_pattern_basis: ""
+linkedin: ""
+phone: ""
+inbox: ""
+channel: email
+channel_source: ""
+channel_verified: verified
+channel_checked: 2026-09-17
 source_urls:
   - https://www.talktoash.com/people/daniel-reid-cahn
   - https://www.talktoash.com/blog/introducing-ash-founder-note

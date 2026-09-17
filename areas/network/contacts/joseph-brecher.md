@@ -14,6 +14,19 @@ last_touch: ""
 next_touch: ""
 priority: medium
 pirate_overlap: false
+# Channel block
+email: ""
+email_source: ""
+email_verified: ""
+email_pattern: ""
+email_pattern_basis: ""
+linkedin: ""
+phone: ""
+inbox: info@triviumrea.com
+channel: unspecified
+channel_source: ""
+channel_verified: routed
+channel_checked: ""
 blocked_by: one-door-trivium-emily-wood-2026-08-23
 source_urls:
   - https://www.bisnow.com/biswire/trivium-real-estate-advisors-2026-06-25-135195

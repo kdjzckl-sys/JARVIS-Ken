@@ -25,6 +25,8 @@ channel: email
 channel_source: "https://healthymarkets.org/wp-content/uploads/2025/08/Ltr-to-SEC-re-FINRA-TRACE-8-8-2025.pdf"
 channel_verified: verified
 channel_checked: 2026-09-10
+email_source: ""
+email_verified: ""
 source_urls:
   - https://healthymarkets.org/tyler-gellasch
   - https://healthymarkets.org/archives/3031

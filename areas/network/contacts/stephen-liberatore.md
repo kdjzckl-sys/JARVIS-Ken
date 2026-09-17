@@ -20,11 +20,13 @@ email_pattern: ""
 email_pattern_basis: ""
 linkedin: "https://www.linkedin.com/in/stephen-m-liberatore-cfa-837b45233/"
 phone: ""
-inbox: ""
+inbox: media-inquiries@nuveen.com
 channel: linkedin
 channel_source: "https://www.linkedin.com/in/stephen-m-liberatore-cfa-837b45233/"
-channel_verified: none
+channel_verified: verified
 channel_checked: 2026-09-10
+email_source: ""
+email_verified: ""
 source_urls:
   - https://fiasi.org/the-nuclear-renaissance-financing-the-global-expansion/
   - https://fiasi.org/events/event/2026-09-25-the-nuclear-renaissance-financing-the-global-expansion-2/

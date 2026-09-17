@@ -25,6 +25,8 @@ channel: email
 channel_source: "https://gabelli.com/wp-content/uploads/2024/08/PBHOverviewFinalVersion_8.16.pdf"
 channel_verified: verified
 channel_checked: 2026-09-10
+email_source: ""
+email_verified: ""
 blocked_by: ryuta-makino.md
 source_urls:
   - https://gabelli.com/podcast/power-by-the-hour-a-revolutionary-aviation-agreement/

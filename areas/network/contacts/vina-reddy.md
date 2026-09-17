@@ -25,6 +25,8 @@ channel: linkedin
 channel_source: "https://www.linkedin.com/in/vina-reddy-tailor-498bb376"
 channel_verified: verified
 channel_checked: 2026-09-10
+email_source: ""
+email_verified: ""
 source_urls:
   - https://advancement.shu.edu/about/alumni-board.html
   - https://www.shu.edu/business/capital-markets-colloquium.html

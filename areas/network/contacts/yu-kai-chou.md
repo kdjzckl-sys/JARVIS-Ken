@@ -15,6 +15,19 @@ next_touch: ""
 blocked_by: sari-azout.md
 priority: medium
 pirate_overlap: false
+# Channel block
+email: ""
+email_source: ""
+email_verified: ""
+email_pattern: yukai@octalysisgroup.com
+email_pattern_basis: "HYPOTHESIS, never observed. HYPOTHESIS, NOT VERIFIED -- do not treat as confirmed. Format established by joris@octalysisgroup.com, retrieved first-party from Yu-kai's own expert page on octalysisgroup.com (and again at /experts/yu-kai-chou/); that address belongs to Joris Beerda, Octalysis Group CEO and Yu-kai's co-founder, and gives the firm's format as firstname@octalysisgroup.com. Yu-kai's first name renders 'yukai' in his handles and domain throughout. Could NOT confirm directly: yukaichou.com/contact-gamification-expert/ and /gamification-consulting/ are contact forms with zero email strings in the rendered page, and the domain returns HTTP 403 to automated fetch, so an address may be present but machine-unreachable -- worth one manual browser look before sending. A search summarizer asserted both yukai@yukaichou.com and yukai@octalysisgroup.com; neither could be retrieved, which is exactly why this is labeled pattern. joris@octalysisgroup.com is itself a usable verified colleague/org route. | https://octalysisgroup.com/about-us/expert-yu-kai-chou/"
+linkedin: ""
+phone: ""
+inbox: ""
+channel: unspecified
+channel_source: ""
+channel_verified: pattern
+channel_checked: ""
 source_urls:
   - https://yukaichou.com
 ---

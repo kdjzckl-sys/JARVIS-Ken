@@ -14,6 +14,19 @@ last_touch: ""
 next_touch: 2026-09-08
 priority: high
 pirate_overlap: false
+# Channel block
+email: ""
+email_source: ""
+email_verified: ""
+email_pattern: ""
+email_pattern_basis: ""
+linkedin: ""
+phone: ""
+inbox: ""
+channel: unspecified
+channel_source: ""
+channel_verified: none
+channel_checked: ""
 source_urls:
   - https://www.greekrep.com/team
   - https://naiopnj.org/Officers

@@ -14,6 +14,19 @@ last_touch: ""
 next_touch: ""
 priority: medium
 pirate_overlap: false
+# Channel block
+email: rliao@rutgers.edu
+email_source: harvested from this file's own evidence 2026-09-17
+email_verified: ""
+email_pattern: ""
+email_pattern_basis: ""
+linkedin: ""
+phone: ""
+inbox: ""
+channel: email
+channel_source: ""
+channel_verified: verified
+channel_checked: 2026-09-17
 blocked_by: ken-freeman.md
 source_urls:
   - https://www.business.rutgers.edu/whitcomb-center/student-managed-fund

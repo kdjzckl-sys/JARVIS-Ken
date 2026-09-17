@@ -23,8 +23,10 @@ phone: ""
 inbox: ""
 channel: linkedin
 channel_source: "https://www.linkedin.com/in/david-silber-272a162/"
-channel_verified: none
+channel_verified: verified
 channel_checked: 2026-09-10
+email_source: ""
+email_verified: ""
 blocked_by: dean-curnutt.md
 source_urls:
   - https://www.sifma.org/people/dave-silber

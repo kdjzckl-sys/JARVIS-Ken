@@ -25,6 +25,8 @@ channel: email
 channel_source: "https://zicklin.baruch.cuny.edu/faculty-research/centers-institutes/subotnick-financial-services-center/"
 channel_verified: verified
 channel_checked: 2026-09-10
+email_source: ""
+email_verified: ""
 source_urls:
   - https://zicklin.baruch.cuny.edu/faculty-research/centers-institutes/subotnick-financial-services-center/
   - https://zicklin.baruch.cuny.edu/faculty-profile/gideon-pell/

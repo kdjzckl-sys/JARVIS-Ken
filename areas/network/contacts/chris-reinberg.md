@@ -25,6 +25,8 @@ channel: email
 channel_source: "https://www.chrisreinberg.com/ — he publishes the address himself, in his own site header: 'Mostly on X, sometimes on LinkedIn, always at chris@mindsera.com'"
 channel_verified: verified
 channel_checked: 2026-09-12
+email_source: ""
+email_verified: ""
 source_urls:
   - https://www.chrisreinberg.com/
   - https://help.mindsera.com/partnerships/press-and-media

@@ -24,6 +24,8 @@ channel: email
 channel_source: "https://www.conference-board.org/bio/pdfbio.cfm?bioid=17871"
 channel_verified: verified
 channel_checked: 2026-09-10
+email_source: ""
+email_verified: ""
 source_urls:
   - https://www.conference-board.org/research/labor-markets-briefs/jobs-report-insights-june-2026
 ---

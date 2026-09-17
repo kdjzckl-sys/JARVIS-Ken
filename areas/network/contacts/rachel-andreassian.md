@@ -16,8 +16,8 @@ next_touch: ""
 priority: medium
 pirate_overlap: false
 email: ""
-email_pattern: ""
-email_pattern_basis: ""
+email_pattern: rachel@provablemarkets.com
+email_pattern_basis: "HYPOTHESIS, never observed. Format firstname-only@provablemarkets.com established by matt@provablemarkets.com (Matthew R. Cohen, CEO) and richard@provablemarkets.com (Richard C. Chase, CCO), both retrieved from the signature block of Provable Markets' own SEC comment letter on SR-FINRA-2021-008. CAUTION: 'matt' is a SHORTENED first name while 'richard' is not, so the firm does not normalize consistently. Her own address was NOT retrieved. | https://www.sec.gov/comments/sr-finra-2021-008/srfinra2021008-8893543-241144.pdf"
 linkedin: "https://www.linkedin.com/in/rachel-andreassian/"
 phone: ""
 inbox: ""
@@ -25,6 +25,8 @@ channel: linkedin
 channel_source: "https://www.linkedin.com/in/rachel-andreassian/"
 channel_verified: verified
 channel_checked: 2026-09-10
+email_source: ""
+email_verified: ""
 blocked_by: one-door-fix-americas-russell-2026-08-26
 source_urls:
   - https://fixtrading.org/americas2026speakers/

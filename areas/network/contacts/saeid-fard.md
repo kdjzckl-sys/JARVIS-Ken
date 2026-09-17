@@ -14,6 +14,19 @@ last_touch: ""
 next_touch: 2026-09-15
 priority: high
 pirate_overlap: false
+# Channel block
+email: sfard@dimensional.me
+email_source: "https://www.dimensional.me/sofard"
+email_verified: 2026-09-17
+email_pattern: ""
+email_pattern_basis: ""
+linkedin: ""
+phone: ""
+inbox: ""
+channel: email
+channel_source: ""
+channel_verified: verified
+channel_checked: 2026-09-17
 blocked_by: ""
 channel: linkedin
 source_urls:

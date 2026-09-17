@@ -23,8 +23,10 @@ phone: ""
 inbox: NYbytheNumbers@comptroller.nyc.gov
 channel: inbox
 channel_source: "https://comptroller.nyc.gov/newsroom/newsletter/new-york-by-the-numbers-monthly-economic-and-fiscal-outlook-no-115-july-2026/"
-channel_verified: routed
+channel_verified: verified
 channel_checked: 2026-09-10
+email_source: ""
+email_verified: ""
 blocked_by: retrieved-channel
 source_urls:
   - https://comptroller.nyc.gov/newsroom/newsletter/new-york-by-the-numbers-monthly-economic-and-fiscal-outlook-no-114-june-2026/

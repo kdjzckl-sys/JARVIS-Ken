@@ -15,7 +15,7 @@ last_touch: ""
 next_touch: 2026-09-15
 priority: high
 pirate_overlap: false
-email: ""
+email: ken.freeman@rutgers.edu
 email_pattern: ""
 email_pattern_basis: ""
 linkedin: "https://www.linkedin.com/in/freemankenneth/"
@@ -25,6 +25,8 @@ channel: linkedin
 channel_source: "https://www.theroadtowallstreet.com/"
 channel_verified: verified
 channel_checked: 2026-09-10
+email_source: "https://www.business.rutgers.edu/sites/default/files/documents/faculty/cv-kenneth-freeman.pdf"
+email_verified: 2026-09-17
 source_urls:
   - https://www.business.rutgers.edu/giving/road-wall-street
   - https://www.business.rutgers.edu/news/road-wall-street-gets-realignment

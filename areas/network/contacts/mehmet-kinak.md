@@ -25,6 +25,8 @@ channel: linkedin
 channel_source: "https://www.linkedin.com/in/mehmet-kinak-5748a56/"
 channel_verified: verified
 channel_checked: 2026-09-10
+email_source: ""
+email_verified: ""
 source_urls:
   - https://www.troweprice.com/institutional/no/en/bios/biodetails.bio-mehmet-kinak.html
   - https://www.troweprice.com/institutional/us/en/insights/articles/2026/q3/metamorphosis-how-flows-ownership-and-tech-are-changing-markets-na.html

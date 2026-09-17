@@ -20,11 +20,13 @@ email_pattern: ""
 email_pattern_basis: ""
 linkedin: "https://www.linkedin.com/in/nicollebrescia/"
 phone: (516) 314-7112
-inbox: ""
+inbox: secretary@mbcny.org
 channel: phone
 channel_source: "https://www.munibondclubny.org/Board-of-Governors"
 channel_verified: verified
 channel_checked: 2026-09-10
+email_source: ""
+email_verified: ""
 source_urls:
   - https://www.munibondclubny.org/Board-of-Governors
 ---

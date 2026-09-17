@@ -25,6 +25,8 @@ channel: linkedin
 channel_source: ""
 channel_verified: none
 channel_checked: 2026-09-15
+email_source: ""
+email_verified: ""
 source_urls:
   - https://www.business.rutgers.edu/news/young-alumni-are-celebrated-rising-stars-business
 ---

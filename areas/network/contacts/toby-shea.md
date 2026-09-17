@@ -15,16 +15,18 @@ last_touch: ""
 next_touch: ""
 priority: medium
 pirate_overlap: false
-email: ""
+email: toby.shea@moodys.com
 email_pattern: ""
 email_pattern_basis: ""
 linkedin: ""
 phone: ""
 inbox: ""
-channel: unspecified
+channel: email
 channel_source: ""
-channel_verified: none
+channel_verified: verified
 channel_checked: 2026-09-10
+email_source: "https://ma.moodys.com/rs/961-KCJ-308/images/Sector%20In-Depth%20-%20Electric-Utilities-and-Power-Generators-US%20-%2002Dec20.pdf"
+email_verified: 2026-09-17
 blocked_by: one-door-fiasi-liberatore-2026-08-26
 source_urls:
   - https://fiasi.org/the-nuclear-renaissance-financing-the-global-expansion/

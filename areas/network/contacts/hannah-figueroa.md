@@ -15,6 +15,19 @@ next_touch: 2026-08-26
 blocked_by: insufficient-public-record  # set 2026-09-01 — the Draft section has said "BLOCKED, cannot be queued" since 2026-08-10, but this field was absent, so every machine derivation of the sendable queue counted her as sendable. Unblock condition is in the Draft section: one first-party page with a dated artifact of her work, or a confirmable shared tie.
 priority: high
 pirate_overlap: false
+# Channel block
+email: hannah.figueroa@midcapadvisors.com
+email_source: harvested from this file's own evidence 2026-09-17
+email_verified: ""
+email_pattern: ""
+email_pattern_basis: ""
+linkedin: ""
+phone: ""
+inbox: ""
+channel: email
+channel_source: ""
+channel_verified: verified
+channel_checked: 2026-09-17
 source_urls:
   - https://www.midcapadvisors.com/team/
 ---

@@ -16,8 +16,8 @@ next_touch: 2026-10-26
 priority: medium
 pirate_overlap: false
 email: ""
-email_pattern: ""
-email_pattern_basis: ""
+email_pattern: ptchir@academysecurities.com
+email_pattern_basis: "HYPOTHESIS, never observed. Format first-initial+lastname established by mboyd@academysecurities.com and smillard@academysecurities.com, both retrieved from Academy Securities' own SEC Form MA-I/A (2017) and Form MA-W. Tchir's own address was NOT retrieved and he joined after those filings, so the format may have moved. academysecurities.com contact page publishes no email. Title check: still Head of Macro Strategy (academysecurities.com/about/leadership/peter-tchir/). No SEC comment letter by him was found despite a targeted sec.gov sweep. | https://www.sec.gov/Archives/edgar/data/784028/000078402817000005/primary_doc.xml"
 linkedin: "https://www.linkedin.com/in/peter-tchir-a6258658/"
 phone: ""
 inbox: ""
@@ -25,6 +25,8 @@ channel: linkedin
 channel_source: "https://www.linkedin.com/in/peter-tchir-a6258658/"
 channel_verified: verified
 channel_checked: 2026-09-10
+email_source: ""
+email_verified: ""
 blocked_by: ""
 source_urls:
   - https://academysecurities.com/about/leadership/

@@ -25,6 +25,8 @@ channel: linkedin
 channel_source: "https://www.linkedin.com/in/matthew-raskin-68634b8"
 channel_verified: verified
 channel_checked: 2026-09-10
+email_source: ""
+email_verified: ""
 blocked_by: ""
 source_urls:
   - https://www.dbresearch.com/PROD/IE-PROD/All_Expert_Voices/RI_EXP.alias

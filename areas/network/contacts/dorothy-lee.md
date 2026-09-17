@@ -14,6 +14,19 @@ last_touch: ""
 next_touch: 2026-09-02
 priority: high
 pirate_overlap: false
+# Channel block
+email: dorothy.lee@shu.edu
+email_source: "https://advancement.shu.edu/about/staff-directory"
+email_verified: 2026-09-17
+email_pattern: ""
+email_pattern_basis: ""
+linkedin: ""
+phone: ""
+inbox: ""
+channel: email
+channel_source: ""
+channel_verified: verified
+channel_checked: 2026-09-17
 source_urls:
   - https://advancement.shu.edu/get-involved/business-mentorship-program.html
 ---

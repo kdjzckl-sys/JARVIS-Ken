@@ -16,8 +16,8 @@ next_touch: ""
 priority: medium
 pirate_overlap: false
 email: ""
-email_pattern: ""
-email_pattern_basis: ""
+email_pattern: tokat-acikel.yesim@principal.com
+email_pattern_basis: "HYPOTHESIS, never observed. Format is REVERSED -- lastname.firstname@principal.com -- established by seven addresses retrieved from Principal Financial Group's own 8-K exhibits: egan.john@, slusark.jane@, graf.tom@, rader.jeff@, quinn.eva@, swalwell.rick@ and, critically, clark-leyda.rhonda@principal.com, which shows a HYPHENATED surname is preserved intact. Her own address was NOT retrieved. Career note: she moved from PGIM Quantitative Solutions to Principal Asset Management, so any pgim.com address on file is stale. | https://www.sec.gov/Archives/edgar/data/1126328/000110465921086005/tm2120779d1_ex99-1.htm"
 linkedin: "https://www.linkedin.com/in/yesim-tokat-acikel-ph-d-90203a87/"
 phone: ""
 inbox: ""
@@ -25,6 +25,8 @@ channel: linkedin
 channel_source: "https://www.linkedin.com/in/yesim-tokat-acikel-ph-d-90203a87/"
 channel_verified: verified
 channel_checked: 2026-09-10
+email_source: ""
+email_verified: ""
 blocked_by: "single-source first-party title (SQA roster only; trade-press corroboration not treated as first-party) + SQA-board sequencing + no channel"
 source_urls:
   - https://www.sqa-us.org/leadership

@@ -26,6 +26,8 @@ channel: inbox
 channel_source: "https://www.newyorkfed.org/contacts"
 channel_verified: routed
 channel_checked: 2026-09-10
+email_source: ""
+email_verified: ""
 source_urls:
   - https://libertystreeteconomics.newyorkfed.org/2026/03/the-new-york-fed-dsge-model-forecast-march-2026/
 ---

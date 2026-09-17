@@ -23,8 +23,10 @@ phone: ""
 inbox: ""
 channel: linkedin
 channel_source: "https://www.linkedin.com/in/kimberlykraemer/"
-channel_verified: none
+channel_verified: verified
 channel_checked: 2026-09-10
+email_source: ""
+email_verified: ""
 source_urls:
   - https://fixtrading.org/americas2026speakers/
   - https://fixtrading.org/event/americas2026/

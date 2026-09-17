@@ -23,8 +23,10 @@ phone: ""
 inbox: ""
 channel: linkedin
 channel_source: "https://www.linkedin.com/in/leah-traub-133874/"
-channel_verified: none
+channel_verified: verified
 channel_checked: 2026-09-10
+email_source: ""
+email_verified: ""
 source_urls:
   # ⛔ DEAD as of 2026-08-24 — returns HTTP 404 on both the financial-advisor and
   # institutional-investor paths. This was the file's original source URL.

@@ -16,8 +16,8 @@ next_touch: 2026-10-06
 priority: high
 pirate_overlap: false
 email: ""
-email_pattern: ""
-email_pattern_basis: ""
+email_pattern: jbelfatto@simonquickadvisors.com
+email_pattern_basis: "HYPOTHESIS, never observed. HYPOTHESIS, NOT VERIFIED. Observed address that establishes the format: spisano@simonquickadvisors.com (Steve Pisano, Chief Compliance Officer), retrieved from the Item 1 cover page of Simon Quick Advisors' own Form ADV. That is first-initial+lastname. Applying it to Joseph Belfatto (Managing Partner, Morristown NJ) yields jbelfatto@. CAVEAT: this rests on a SINGLE observed sample, not the plural corroboration the rule asks for - the Michael.D.Pugliese@wellsfargo.com counterexample is exactly this risk. Do not send cold; confirm via the firm line 973-525-1000 first. | https://static.twentyoverten.com/5dd43b58fe95cc60688ef1e8/UtM1aWufuCj/SIMON-QUICK-ADVISORS-FORM-ADV.pdf"
 linkedin: "https://www.linkedin.com/in/joebelfatto/"
 phone: 973.525.1000
 inbox: ""
@@ -25,6 +25,8 @@ channel: linkedin
 channel_source: "https://simonquickadvisors.com/team/joseph-a-belfatto/"
 channel_verified: verified
 channel_checked: 2026-09-10
+email_source: ""
+email_verified: ""
 source_urls:
   - https://simonquickadvisors.com/wp-content/uploads/2026/03/SIMON-QUICK-ADVISORS-LLC-ADV-PART-2B.pdf
 ---

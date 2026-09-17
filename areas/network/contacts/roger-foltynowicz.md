@@ -22,8 +22,10 @@ phone: ""
 inbox: ""
 channel: linkedin
 channel_source: "https://www.linkedin.com/in/roger-p-foltynowicz-cfa-caia-msc-a89745203"
-channel_verified: none
+channel_verified: verified
 channel_checked: 2026-09-10
+email_source: ""
+email_verified: ""
 blocked_by: queue-over-capacity-2026-08-24
 source_urls:
   - https://waterislandcapital.com/team

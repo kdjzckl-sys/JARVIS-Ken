@@ -25,6 +25,8 @@ channel: linkedin
 channel_source: "https://www.linkedin.com/in/elena-khoziaeva-cfa-58a54326"
 channel_verified: verified
 channel_checked: 2026-09-14
+email_source: ""
+email_verified: ""
 source_urls:
   - https://bridgeway.com/perspectives/people/elena-khoziaeva/
   - https://bridgeway.com/perspectives/bridgeway-capital-management-names-elena-khoziaeva-and-jacob-pozharny-co-chief-investment-officers-alongside-founder-john-montgomery/

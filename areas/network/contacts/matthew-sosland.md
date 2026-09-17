@@ -24,6 +24,8 @@ channel: linkedin
 channel_source: "https://www.linkedin.com/in/matthew-sosland-cfa-42277a10/"
 channel_verified: verified
 channel_checked: 2026-09-10
+email_source: ""
+email_verified: ""
 source_urls:
   - https://www.ctmasset.com/
   - https://www.businesswire.com/news/home/20240909620386/en/Chatham-Asset-Management-Launches-CLO-Management-Business

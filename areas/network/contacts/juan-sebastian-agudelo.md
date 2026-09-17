@@ -25,6 +25,8 @@ channel: inbox
 channel_source: "https://advancement.shu.edu/about/alumni-board.html"
 channel_verified: routed
 channel_checked: 2026-09-10
+email_source: ""
+email_verified: ""
 source_urls:
   - https://advancement.shu.edu/about/alumni-board.html
 ---

@@ -20,11 +20,13 @@ email_pattern: ""
 email_pattern_basis: ""
 linkedin: ""
 phone: ""
-inbox: ""
+inbox: info@amerivetsecurities.com
 channel: linkedin
 channel_source: ""
-channel_verified: none
+channel_verified: routed
 channel_checked: 2026-09-15
+email_source: ""
+email_verified: ""
 blocked_by: one-door-per-house
 blocked_review: 2027-04-07
 source_urls:

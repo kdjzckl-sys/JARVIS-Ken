@@ -14,6 +14,19 @@ last_touch: ""
 next_touch: ""
 priority: high
 pirate_overlap: false
+# Channel block
+email: ""
+email_source: ""
+email_verified: ""
+email_pattern: ""
+email_pattern_basis: ""
+linkedin: ""
+phone: ""
+inbox: ""
+channel: unspecified
+channel_source: ""
+channel_verified: none
+channel_checked: ""
 blocked_by: queue-over-capacity-2026-08-24
 source_urls:
   - https://gamethinking.io/about/

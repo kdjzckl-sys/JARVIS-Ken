@@ -26,6 +26,8 @@ channel: inbox
 channel_source: "https://www.fordhamgabellicenter.org/about-the-center/center-leadership"
 channel_verified: routed
 channel_checked: 2026-09-10
+email_source: ""
+email_verified: ""
 source_urls:
   - https://www.fordhamgabellicenter.org/about-the-center/center-leadership
   - https://www.fordhamgabellicenter.org/advisors/fellows

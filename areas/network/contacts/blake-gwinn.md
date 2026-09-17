@@ -24,8 +24,10 @@ phone: ""
 inbox: ""
 channel: unspecified
 channel_source: ""
-channel_verified: none
+channel_verified: pattern
 channel_checked: 2026-09-14
+email_source: ""
+email_verified: ""
 source_urls:
   - https://www.rbccm.com/en/insights/outlook-2026
   - https://www.rbccm.com/en/insights/strategy-economics

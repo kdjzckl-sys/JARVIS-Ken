@@ -14,6 +14,19 @@ last_touch: ""
 next_touch: ""
 priority: medium
 pirate_overlap: false
+# Channel block
+email: ""
+email_source: ""
+email_verified: ""
+email_pattern: ""
+email_pattern_basis: ""
+linkedin: ""
+phone: ""
+inbox: accnj@accnj.org
+channel: unspecified
+channel_source: ""
+channel_verified: routed
+channel_checked: ""
 blocked_by: ayisha-miles.md
 source_urls:
   - https://www.accnj.org/about-us/management-team/

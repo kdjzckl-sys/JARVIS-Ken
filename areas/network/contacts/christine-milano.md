@@ -19,6 +19,13 @@ email_verified: first-party
 email_source: "Decoded from the page's own Cloudflare-protected mailto on https://www.shu.edu/career-center/meet-your-team.html, retrieved 2026-09-17. NOT constructed from a pattern."
 phone: (973) 275-2767
 channel: email
+email_pattern: ""
+email_pattern_basis: ""
+linkedin: ""
+inbox: ""
+channel_source: ""
+channel_verified: verified
+channel_checked: 2026-09-17
 source_urls:
   - https://www.shu.edu/career-center/meet-your-team.html
 ---

@@ -14,6 +14,19 @@ last_touch: ""
 next_touch: ""
 priority: medium
 pirate_overlap: false
+# Channel block
+email: ""
+email_source: ""
+email_verified: ""
+email_pattern: ""
+email_pattern_basis: ""
+linkedin: ""
+phone: ""
+inbox: info@wisdom.ventures
+channel: unspecified
+channel_source: ""
+channel_verified: routed
+channel_checked: ""
 blocked_by: "lane throughput — alt-ego CRM-wide sends_ever: 0, same gate as anne-laure-le-cunff.md"
 source_urls:
   - https://wisdom.ventures/cecily

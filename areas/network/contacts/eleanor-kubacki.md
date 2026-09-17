@@ -14,6 +14,19 @@ last_touch: ""
 next_touch: ""
 priority: medium
 pirate_overlap: false
+# Channel block
+email: ""
+email_source: ""
+email_verified: ""
+email_pattern: ""
+email_pattern_basis: ""
+linkedin: ""
+phone: ""
+inbox: ""
+channel: unspecified
+channel_source: ""
+channel_verified: none
+channel_checked: ""
 blocked_by: "lane throughput — auctus has 5 overdue unsent staged touches (anthony-russo 08-20, emily-wood 08-20, peter-wakiyama 08-18, christopher-stout 08-26, jim-kirkos 08-27)"
 source_urls:
   - https://njbiz.com/njbiz-ai-panel-business-strategy-cybersecurity/

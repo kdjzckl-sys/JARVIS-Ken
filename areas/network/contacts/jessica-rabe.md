@@ -25,6 +25,8 @@ channel: email
 channel_source: "https://datatrekresearch.com/about/"
 channel_verified: verified
 channel_checked: 2026-09-10
+email_source: ""
+email_verified: ""
 blocked_by: ""
 source_urls:
   - https://datatrekresearch.com/about/

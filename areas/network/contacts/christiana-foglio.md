@@ -19,11 +19,13 @@ email_pattern: ""
 email_pattern_basis: ""
 linkedin: "https://www.linkedin.com/in/christiana-foglio-76300540/"
 phone: ""
-inbox: ""
+inbox: residentrelations@cisnj.com
 channel: linkedin
 channel_source: "https://www.linkedin.com/in/christiana-foglio-76300540/"
 channel_verified: verified
 channel_checked: 2026-09-14
+email_source: ""
+email_verified: ""
 source_urls:
   - https://communityinvestmentstrategies.com/a-dedicated-team
   - https://www.nj.gov/state/njsca/assets/pdf/christiana-foglio.pdf

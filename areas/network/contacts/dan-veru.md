@@ -26,6 +26,8 @@ channel: email
 channel_source: "https://palisadecapital.com/people/dennison-t-veru"
 channel_verified: verified
 channel_checked: 2026-09-10
+email_source: ""
+email_verified: ""
 source_urls:
   - https://palisadecapital.com/people/dennison-t-veru
 ---

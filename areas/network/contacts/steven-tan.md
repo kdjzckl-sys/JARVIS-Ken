@@ -23,8 +23,10 @@ phone: 914-741-5600
 inbox: ""
 channel: form
 channel_source: "https://www.westchestercapitalmanagement.com/contact-us"
-channel_verified: routed
+channel_verified: verified
 channel_checked: 2026-09-10
+email_source: ""
+email_verified: ""
 blocked_by: ""
 source_urls:
   - https://www.virtus.com/investment-partners/westchester-capital-management-llc

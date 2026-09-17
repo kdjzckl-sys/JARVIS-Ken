@@ -107,7 +107,8 @@
     "grill",
     "roles",
     "playground",
-    "fed"
+    "fed",
+    "pitch"
   ],
   "dashboards": [
     "/network",
@@ -142,6 +143,17 @@
       "class_reason": "Public macro data and a public meeting calendar. No PII, no client data, no LLM in the path -- the only secret is FRED_API_KEY, reused from the markets terminal.",
       "front_door": "/fed",
       "why_career": "Desk-grade macro. The S&T interview is arguing a Fed call from a reaction function rather than a headline, and this is the artifact that makes that arguable.",
+      "landed": "2026-09-17"
+    },
+    {
+      "id": "outreach",
+      "path": "os/career/outreach",
+      "what": "The S&T cold-outreach learning layer -- a cited cliche lexicon mined from the 22-source published template corpus every finance student reads, a shared-5-gram boilerplate measure computed on Kenneth's own batch, an evidence-backed model of what each seat can actually do for a sophomore at a non-target, ten level templates that clear their own gate, and a frozen-feature seam into the existing outcome ledger.",
+      "class": "C",
+      "class_reason": "Deterministic and offline -- no model call, no key, no egress. It reads Class A drafts and contact files, but nothing leaves the box and nothing is sent.",
+      "front_door": "/pitch",
+      "why_career": "The north star is live recruiting conversations per week, and the binding constraint is that 170 sourced contacts have produced zero sends. This is the gate that decides which of them is worth sending.",
+      "honest_limit": "Zero sends means zero outcome data. Every weight is a convention, not a fitted parameter, and learn.py refuses to print a rate the ledger does not contain.",
       "landed": "2026-09-17"
     }
   ]

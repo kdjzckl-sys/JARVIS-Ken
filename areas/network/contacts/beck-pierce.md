@@ -26,6 +26,8 @@ channel: linkedin
 channel_source: "https://www.linkedin.com/in/beckmpierce/"
 channel_verified: verified
 channel_checked: 2026-09-10
+email_source: ""
+email_verified: ""
 source_urls:
   - https://libertystreeteconomics.newyorkfed.org/2026/05/same-shock-different-roads-a-k-shaped-pattern-at-the-pump/
 ---

@@ -23,8 +23,10 @@ phone: ""
 inbox: nyccbam@comptroller.nyc.gov
 channel: inbox
 channel_source: "https://comptroller.nyc.gov/about/overview-of-the-office/"
-channel_verified: routed
+channel_verified: verified
 channel_checked: 2026-09-10
+email_source: ""
+email_verified: ""
 blocked_by: retrieved-channel
 source_urls:
   - https://comptroller.nyc.gov/newsroom/monte-tarbox-selected-as-chief-investment-officer-for-the-office-of-the-new-york-city-comptrollers-bureau-of-asset-management/

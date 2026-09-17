@@ -14,7 +14,7 @@ last_touch: ""
 next_touch: 2026-12-01
 priority: high
 pirate_overlap: false
-email: ""
+email: adam.warner@shu.edu
 email_pattern: ""
 email_pattern_basis: ""
 linkedin: ""
@@ -24,6 +24,8 @@ channel: email
 channel_source: "https://www.shu.edu/profiles/adamwarner.html"
 channel_verified: verified
 channel_checked: 2026-09-14
+email_source: "https://www.shu.edu/profiles/adamwarner.html"
+email_verified: 2026-09-17
 source_urls:
   - https://www.shu.edu/profiles/adamwarner.html
   - https://www.shu.edu/market-research/meet-our-team.html

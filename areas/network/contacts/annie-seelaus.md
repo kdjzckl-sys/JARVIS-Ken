@@ -25,6 +25,8 @@ channel: linkedin
 channel_source: "https://www.linkedin.com/in/annie-seelaus-bb042717/"
 channel_verified: verified
 channel_checked: 2026-09-10
+email_source: ""
+email_verified: ""
 blocked_by: matthew-sosland.md
 source_urls:
   - https://www.rseelaus.com/team/

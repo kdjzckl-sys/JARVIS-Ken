@@ -23,8 +23,10 @@ phone: ""
 inbox: info@hennionandwalsh.com
 channel: form
 channel_source: "https://www.hennionandwalsh.com/contact-us/"
-channel_verified: routed
+channel_verified: verified
 channel_checked: 2026-09-10
+email_source: ""
+email_verified: ""
 source_urls:
   - https://www.hennionandwalsh.com/press-releases/hennion-walsh-hires-industry-veteran-james-pruskowski/
 ---

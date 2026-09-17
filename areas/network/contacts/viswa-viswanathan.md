@@ -14,7 +14,7 @@ last_touch: ""
 next_touch: 2026-12-15
 priority: high
 pirate_overlap: false
-email: ""
+email: viswa.viswanathan@shu.edu
 email_pattern: ""
 email_pattern_basis: ""
 linkedin: ""
@@ -24,6 +24,8 @@ channel: email
 channel_source: "https://www.shu.edu/profiles/viswaviswanathan.html"
 channel_verified: verified
 channel_checked: 2026-09-14
+email_source: "https://www.shu.edu/profiles/viswaviswanathan.html"
+email_verified: 2026-09-17
 source_urls:
   - https://www.shu.edu/profiles/viswaviswanathan.html
   - https://www.shu.edu/computing/faculty.html

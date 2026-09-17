@@ -25,6 +25,8 @@ channel: linkedin
 channel_source: "https://www.linkedin.com/in/john-ramsay-8b37239b/"
 channel_verified: verified
 channel_checked: 2026-09-10
+email_source: ""
+email_verified: ""
 source_urls:
   - https://www.iex.io/about/leadership/john-ramsay
   - https://stany.org/Speaker_Bios_Annual_Conference_2025

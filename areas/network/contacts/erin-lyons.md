@@ -25,6 +25,8 @@ channel: linkedin
 channel_source: "https://know.creditsights.com/creditsights-in-conversation-erin-lyons/"
 channel_verified: verified
 channel_checked: 2026-09-10
+email_source: ""
+email_verified: ""
 source_urls:
   - https://fiasi.org/2025-2026-board-of-directors-biographies/
 ---

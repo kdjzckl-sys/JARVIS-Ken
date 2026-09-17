@@ -24,6 +24,8 @@ channel: linkedin
 channel_source: "https://www.linkedin.com/in/gail-friedberg-rottenstrich-a5432a11/"
 channel_verified: verified
 channel_checked: 2026-09-15
+email_source: ""
+email_verified: ""
 source_urls:
   - https://zago.com/about/our-team/gail-friedberg-rottenstrich/
   - https://www.linkedin.com/in/gail-friedberg-rottenstrich-a5432a11/

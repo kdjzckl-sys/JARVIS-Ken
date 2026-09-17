@@ -26,6 +26,8 @@ channel: email
 channel_source: "http://personal.stevens.edu/~ifloresc/"
 channel_verified: verified
 channel_checked: 2026-09-10
+email_source: ""
+email_verified: ""
 source_urls:
   - https://www.stevens.edu/profile/ifloresc
   - http://personal.stevens.edu/~ifloresc/

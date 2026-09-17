@@ -15,6 +15,19 @@ next_touch: ""
 priority: medium
 blocked_by: stale-seat-de-staged-2026-08-22
 pirate_overlap: false
+# Channel block
+email: ""
+email_source: ""
+email_verified: ""
+email_pattern: hongfei.tang@shu.edu
+email_pattern_basis: "HYPOTHESIS, never observed. HYPOTHESIS, NOT VERIFIED - do not treat as confirmed. No first-party address retrieved: he has NO profile page (probed 10 URL variants, all 404) and appears on NO current SHU directory (absent from the Finance faculty directory, the Stillman faculty listing, and the Financial Technology and Analytics faculty page). He IS still at SHU - named as 'Hongfei Frank Tang, Ph.D., faculty lead for Seton Hall I-Corps program' at https://www.shu.edu/business/news/seton-hall-joins-nsf-innovation-corps-northeast-hub.html. STALE TITLE WARNING: any 'Department Chair of Finance' title for Tang is now wrong - the Finance directory lists Xiaoqing Eleanor Xu as Department Chair. Pattern confidence is LOW because 3 of 14 retrieved SHU addresses break first.last (saccomjt@, albaglikim@ drops a hyphen, scherreik-hynes@ adds a surname)."
+linkedin: ""
+phone: ""
+inbox: ""
+channel: unspecified
+channel_source: ""
+channel_verified: pattern
+channel_checked: ""
 source_urls:
   - https://www.shu.edu/finance/faculty.html
   - https://www.shu.edu/profiles/hongfeitang.html

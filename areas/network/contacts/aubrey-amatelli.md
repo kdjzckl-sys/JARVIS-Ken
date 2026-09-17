@@ -14,6 +14,19 @@ last_touch: ""
 next_touch: 2026-09-14
 priority: high
 pirate_overlap: true
+# Channel block
+email: ""
+email_source: ""
+email_verified: ""
+email_pattern: ""
+email_pattern_basis: ""
+linkedin: ""
+phone: ""
+inbox: ""
+channel: unspecified
+channel_source: ""
+channel_verified: none
+channel_checked: ""
 source_urls:
   - https://payrio.co/meet-the-team/
   - https://www.shu.edu/business/capital-markets-colloquium.html

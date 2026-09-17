@@ -15,6 +15,19 @@ next_touch: ""
 blocked_by: confirmed-channel
 priority: high
 pirate_overlap: false
+# Channel block
+email: ""
+email_source: ""
+email_verified: ""
+email_pattern: ""
+email_pattern_basis: ""
+linkedin: ""
+phone: ""
+inbox: ""
+channel: unspecified
+channel_source: ""
+channel_verified: none
+channel_checked: ""
 source_urls:
   - https://pulse2.com/tomo-raises-5-million-seed-round-led-by-bain-capital-ventures/
   - https://www.finsmes.com/2026/06/tomo-raises-5m-in-seed-funding.html

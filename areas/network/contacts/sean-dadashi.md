@@ -14,6 +14,19 @@ last_touch: ""
 next_touch: ""
 priority: high
 pirate_overlap: false
+# Channel block
+email: ""
+email_source: ""
+email_verified: ""
+email_pattern: ""
+email_pattern_basis: ""
+linkedin: ""
+phone: ""
+inbox: ""
+channel: unspecified
+channel_source: ""
+channel_verified: none
+channel_checked: ""
 blocked_by: "lane throughput — alt-ego has 2 overdue unsent touches (fai-nur 15d, daniel-reid-cahn 3d)"
 source_urls:
   - https://www.rosebud.app/author/sean-dadashi

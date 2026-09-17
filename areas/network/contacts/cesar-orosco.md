@@ -26,6 +26,8 @@ channel: unspecified
 channel_source: "NOT RETRIEVED. Vanguard publishes no staff email, no phone and no LinkedIn URL on the article byline or anywhere else reached this pass."
 channel_verified: none
 channel_checked: 2026-09-12
+email_source: ""
+email_verified: ""
 source_urls:
   - https://corporate.vanguard.com/content/corporatesite/us/en/corp/articles/machine-learning-role-in-hunt-alpha.html
   - https://www.q-group.org/Governance-and-Administration

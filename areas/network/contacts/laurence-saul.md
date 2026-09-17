@@ -14,6 +14,19 @@ last_touch: ""
 next_touch: 2026-09-09
 priority: high
 pirate_overlap: false
+# Channel block
+email: laurence@princetonmercer.org
+email_source: harvested from this file's own evidence 2026-09-17
+email_verified: ""
+email_pattern: ""
+email_pattern_basis: ""
+linkedin: ""
+phone: ""
+inbox: ""
+channel: email
+channel_source: ""
+channel_verified: verified
+channel_checked: 2026-09-17
 source_urls:
   - https://business.princetonmercerchamber.org/staff
   - https://www.princetonmercerchamber.org/ceosearch/

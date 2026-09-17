@@ -25,6 +25,8 @@ channel: unspecified
 channel_source: ""
 channel_verified: none
 channel_checked: 2026-09-10
+email_source: ""
+email_verified: ""
 blocked_by: "single-source title (SQA roster only, and SQA proved stale on petter-kolm.md this same pass) + SQA-board sequencing + 'Ben Steiner' is a high-collision name with no confirmed channel"
 source_urls:
   - https://www.sqa-us.org/leadership

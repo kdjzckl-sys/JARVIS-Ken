@@ -14,6 +14,19 @@ last_touch: ""
 next_touch: ""
 priority: medium
 pirate_overlap: false
+# Channel block
+email: mgonchar@sillscummis.com
+email_source: "https://www.sillscummis.com/professionals/meryl-gonchar/"
+email_verified: 2026-09-17
+email_pattern: ""
+email_pattern_basis: ""
+linkedin: ""
+phone: ""
+inbox: ""
+channel: email
+channel_source: ""
+channel_verified: verified
+channel_checked: 2026-09-17
 blocked_by: trade-quality
 source_urls:
   - https://www.sillscummis.com/professionals/meryl-gonchar/

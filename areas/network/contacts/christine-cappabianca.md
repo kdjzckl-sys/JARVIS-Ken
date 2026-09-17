@@ -25,6 +25,8 @@ channel: linkedin
 channel_source: "https://www.linkedin.com/in/christine-cappabianca-b55b2913"
 channel_verified: verified
 channel_checked: 2026-09-14
+email_source: ""
+email_verified: ""
 source_urls:
   - https://www.voya.com/news/2026/06/christine-cappabianca-joins-voya-investment-management-head-systematic-equities
   - https://www.businesswire.com/news/home/20260603881764/en/Christine-Cappabianca-joins-Voya-Investment-Management-as-head-of-Systematic-Equities

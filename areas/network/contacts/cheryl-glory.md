@@ -25,6 +25,8 @@ channel: linkedin
 channel_source: "https://www.linkedin.com/in/cheryl-glory-aa98597"
 channel_verified: verified
 channel_checked: 2026-09-10
+email_source: ""
+email_verified: ""
 source_urls:
   - https://www.shu.edu/business/capital-markets-colloquium.html
   - https://api.brokercheck.finra.org/search/individual/2274444

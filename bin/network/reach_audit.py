@@ -51,9 +51,15 @@ NICK = {
     "steven": ["steve"], "stephen": ["steve"], "anthony": ["tony"],
     "patrick": ["pat"], "peter": ["pete"], "charles": ["charlie"],
     "alexander": ["alex"], "katherine": ["kate", "katie"],
+    "tyler": ["ty"],
 }
 
-SUFFIXES = {"jr", "sr", "ii", "iii", "iv", "cfa", "cpa", "phd", "mba", "cfp"}
+# ADDED 2026-09-17: esq/esquire/jd/md/dds/cme/caia/frm/cfp.
+# `esq` was the live bug -- "Ferlanda Fox Nixon, Esq." parsed its surname as
+# "esq", so `fnixon@newarkrbp.org` (a first-party retrieved address) was called
+# a mismatch. A credential read as a surname breaks every name test downstream.
+SUFFIXES = {"jr", "sr", "ii", "iii", "iv", "cfa", "cpa", "phd", "mba", "cfp",
+            "esq", "esquire", "jd", "md", "dds", "caia", "frm", "cme"}
 
 
 def frontmatter(text, key):
@@ -96,6 +102,20 @@ def local_matches_name(local, name):
     # first-initial + surname, e.g. jsaluzzi for Joseph Saluzzi
     if (first[0] + last) in flat:
         return True
+    # first name + surname initial, e.g. kimu for Kim Unger. Guard on length so
+    # a two-letter first name cannot match half the alphabet.
+    if len(first) >= 3 and flat == first + last[0]:
+        return True
+    # ADDED 2026-09-17. Institutional accounts truncate. Two retrieved, verified
+    # addresses in this CRM are built this way and were both being called
+    # mismatches: ifloresc@stevens.edu (Ionut Florescu -- first initial plus a
+    # CUT surname) and saccomjt@shu.edu (John Saccoman -- a surname prefix plus
+    # initials). Require a 4+ character surname prefix so the test stays tight.
+    if len(last) >= 5:
+        for cut in range(len(last), 3, -1):
+            stem = last[:cut]
+            if flat.startswith(first[0] + stem) or flat.startswith(stem):
+                return True
     # University-style initials + digits, e.g. pxk583 for Petter X. Kolm
     if re.match(r"^[a-z]{2,3}[0-9]{2,}$", local.lower()):
         if flat[0] == first[0] and (len(parts) < 2 or last[0] in flat[:3]):
@@ -149,10 +169,21 @@ def load():
         # found, so a stray org inbox in the notes cannot outrank the person's own
         # address further down.
         addr = frontmatter(text, "email")
+        retrieved = bool(addr)
         if not addr:
+            # BODY ONLY, and never the file's own `email_pattern`. Scanning the
+            # frontmatter re-reads a HYPOTHESIS as though it were an address on
+            # file -- it was reporting yukai@octalysisgroup.com and
+            # tokat-acikel.yesim@principal.com as mismatches when both are
+            # correctly-parked patterns, not claimed addresses.
+            m = re.match(r"^---\r?\n.*?\r?\n---\r?\n", text, re.S)
+            body = text[m.end():] if m else text
+            banned = {frontmatter(text, "email_pattern").lower(),
+                      frontmatter(text, "inbox").lower()} - {""}
             seen = []
-            for a in ADDR.findall(text):
-                if not PLACEHOLDER.search(a) and a not in seen:
+            for a in ADDR.findall(body):
+                if (not PLACEHOLDER.search(a) and a not in seen
+                        and a.lower() not in banned):
                     seen.append(a)
             named = [a for a in seen if classify(a, name, firm)[0] == "named"]
             addr = named[0] if named else (seen[0] if seen else "")
@@ -169,6 +200,39 @@ def load():
         }
         if rec["addr"]:
             rec["verdict"], rec["why"] = classify(rec["addr"], name, firm)
+            # PROVENANCE OUTRANKS THE HEURISTIC, added 2026-09-17.
+            #
+            # A populated `email:` means the address was RETRIEVED from a
+            # first-party page under the CRM's own gate. The name test is a
+            # guess about that evidence, and where the two disagree the
+            # evidence wins. Institutions do not name mailboxes to satisfy a
+            # regex: saccomjt@shu.edu, ifloresc@stevens.edu, kimu@stany.org and
+            # ty@healthymarkets.org are all real, all retrieved, and all looked
+            # like mismatches here.
+            #
+            # Two verdicts still survive, because both describe a hazard the
+            # provenance does NOT clear: `generic` (the address reaches a front
+            # desk, whoever put it there) and a local-part that names a
+            # DIFFERENT human, which is the copy-paste error this audit exists
+            # to catch.
+            if retrieved and rec["verdict"] == "mismatch" \
+                    and "different human" not in rec["why"]:
+                rec["verdict"] = "named"
+                rec["why"] = ""
+
+            # MISMATCH REQUIRES A CLAIM, added 2026-09-17.
+            #
+            # `mismatch` means "the address on file for this person is not
+            # theirs" -- a data error worth blocking a send over. When `email:`
+            # is EMPTY nothing has been claimed, so an unrelated address found
+            # in the body is just a quotation in an evidence note. Reporting 19
+            # of those under "fix before any send" trains the reader to skip the
+            # warning, which costs exactly when a real one appears.
+            if not retrieved and rec["verdict"] == "mismatch":
+                rec["verdict"] = "no-address"
+                rec["why"] = "no address on file (body mentions " \
+                             + rec["addr"] + ", not theirs)"
+                rec["addr"] = ""
         else:
             rec["verdict"], rec["why"] = "no-address", "nothing to send to"
         rows.append(rec)

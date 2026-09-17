@@ -24,6 +24,8 @@ channel: inbox
 channel_source: "https://www.axpod.com/contact/"
 channel_verified: routed
 channel_checked: 2026-09-10
+email_source: ""
+email_verified: ""
 source_urls:
   - https://api.brokercheck.finra.org/search/individual/2197606
   - https://www.macroriskadvisors.com/

@@ -26,6 +26,8 @@ channel: linkedin
 channel_source: ""
 channel_verified: none
 channel_checked: 2026-09-16
+email_source: ""
+email_verified: ""
 source_urls:
   - https://math.nyu.edu/dynamic/undergrad/ba-cas/alumni/profiles/
 ---

@@ -26,6 +26,8 @@ channel: linkedin
 channel_source: "NOT RETRIEVED FIRST-PARTY. Bessemer publishes no address, no phone and no LinkedIn URL on the bio page. Channel is LinkedIn by elimination, and the profile URL must be located by Kenneth by hand before sending."
 channel_verified: none
 channel_checked: 2026-09-12
+email_source: ""
+email_verified: ""
 source_urls:
   - https://www.bessemertrust.com/people/edward-nw-aw
   - https://www.sqa-us.org/leadership

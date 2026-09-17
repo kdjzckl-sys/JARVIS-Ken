@@ -23,8 +23,10 @@ phone: ""
 inbox: info@allenbyfinance.com
 channel: inbox
 channel_source: "https://www.allenbyfinance.com/about"
-channel_verified: routed
+channel_verified: verified
 channel_checked: 2026-09-10
+email_source: ""
+email_verified: ""
 source_urls:
   - https://www.odeoncap.com/team.html
 ---

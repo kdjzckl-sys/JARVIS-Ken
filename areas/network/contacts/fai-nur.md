@@ -14,6 +14,19 @@ last_touch: ""
 next_touch: 2026-09-03  # corrected 2026-09-01 — was 2026-08-13, stale since the 08-26 rewrite's "Suggested send: 2026-09-03" was never written back to frontmatter. She was counted as overdue-and-sendable for 6 days while her own live draft said wait. See Touchpoints.
 priority: medium
 pirate_overlap: false
+# Channel block
+email: ""
+email_source: ""
+email_verified: ""
+email_pattern: ""
+email_pattern_basis: ""
+linkedin: ""
+phone: ""
+inbox: info@wishroll.co
+channel: unspecified
+channel_source: ""
+channel_verified: routed
+channel_checked: ""
 source_urls:
   - https://techcrunch.com/2026/05/19/gamified-social-media-network-status-announces-17m-funding-to-help-usher-in-new-era-of-social-networking/
 ---

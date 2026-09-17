@@ -20,11 +20,13 @@ email_pattern: ""
 email_pattern_basis: ""
 linkedin: "https://www.linkedin.com/in/coreyhoffstein/"
 phone: ""
-inbox: ""
+inbox: info@thinknewfound.com
 channel: linkedin
 channel_source: "https://www.returnstacked.com/our-team/"
 channel_verified: verified
 channel_checked: 2026-09-10
+email_source: ""
+email_verified: ""
 source_urls:
   - https://www.returnstacked.com/our-team/
   - https://blog.thinknewfound.com/author/choffstein/

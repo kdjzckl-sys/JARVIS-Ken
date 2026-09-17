@@ -24,8 +24,10 @@ phone: ""
 inbox: ""
 channel: none
 channel_source: "https://am.jpmorgan.com/us/en/asset-management/adv/bios/katie-mullen/"
-channel_verified: none
+channel_verified: pattern
 channel_checked: 2026-09-11
+email_source: ""
+email_verified: ""
 source_urls:
   - https://am.jpmorgan.com/us/en/asset-management/adv/bios/katie-mullen/
   - https://eqderivatives.com/speaker/katie-mullen

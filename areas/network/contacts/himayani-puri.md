@@ -25,6 +25,8 @@ channel: linkedin
 channel_source: "https://firstmanhattan.com/team/himayani-puri"
 channel_verified: verified
 channel_checked: 2026-09-10
+email_source: ""
+email_verified: ""
 blocked_by: dickson-pau.md
 source_urls:
   - https://firstmanhattan.com/team/research-team

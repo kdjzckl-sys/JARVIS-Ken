@@ -24,6 +24,8 @@ channel: email
 channel_source: "https://math-finance.cims.nyu.edu/team/petter-n-kolm/"
 channel_verified: verified
 channel_checked: 2026-09-10
+email_source: ""
+email_verified: ""
 source_urls:
   - https://www.herbert.miami.edu/faculty-research/academic-departments/finance/faculty.html
   - https://news.miami.edu/miamiherbert/stories/2026/05/business-school-welcomes-leading-quant-finance-expert-to-expand-ai-driven-education.html

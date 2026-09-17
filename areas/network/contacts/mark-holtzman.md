@@ -14,7 +14,7 @@ last_touch: ""
 next_touch: 2026-10-20
 priority: high
 pirate_overlap: false
-email: ""
+email: mark.holtzman@shu.edu
 email_pattern: ""
 email_pattern_basis: ""
 linkedin: ""
@@ -24,6 +24,8 @@ channel: email
 channel_source: "https://www.shu.edu/profiles/markholtzman.html"
 channel_verified: verified
 channel_checked: 2026-09-13
+email_source: "https://www.shu.edu/profiles/markholtzman.html"
+email_verified: 2026-09-17
 source_urls:
   - https://www.shu.edu/profiles/markholtzman.html
   - https://www.withum.com/our-people/mark-holtzman/

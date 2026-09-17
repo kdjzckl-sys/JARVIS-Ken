@@ -14,6 +14,19 @@ last_touch: ""
 next_touch: 2026-09-01
 priority: high
 pirate_overlap: false
+# Channel block
+email: ""
+email_source: ""
+email_verified: ""
+email_pattern: ""
+email_pattern_basis: ""
+linkedin: ""
+phone: ""
+inbox: info@triviumrea.com
+channel: unspecified
+channel_source: ""
+channel_verified: routed
+channel_checked: ""
 source_urls:
   - https://www.bisnow.com/biswire/trivium-real-estate-advisors-2026-06-25-135195
 ---

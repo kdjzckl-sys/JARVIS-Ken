@@ -16,8 +16,8 @@ next_touch: 2026-11-24
 priority: high
 pirate_overlap: false
 email: ""
-email_pattern: ""
-email_pattern_basis: ""
+email_pattern: rteeter@silvercrestgroup.com
+email_pattern_basis: "HYPOTHESIS, never observed. Format first-initial+lastname@silvercrestgroup.com established by rhough@silvercrestgroup.com (Richard R. Hough III, Chairman/CEO) and dcampbell@silvercrestgroup.com, both retrieved from Silvercrest Asset Management Group's own DEFA14A and 8-K exhibits. rhough@ recurs in 8-Ks from 2018 through March 2026, so the format is current, not legacy. His own address was NOT retrieved. | https://www.sec.gov/Archives/edgar/data/1549966/000156459020026551/samg-defa14a_20200603.htm"
 linkedin: "https://www.linkedin.com/in/rrteeter/"
 phone: ""
 inbox: ""
@@ -25,6 +25,8 @@ channel: linkedin
 channel_source: "https://www.silvercrestgroup.com/team/robert-r-teeter/"
 channel_verified: verified
 channel_checked: 2026-09-10
+email_source: ""
+email_verified: ""
 source_urls:
   - https://www.silvercrestgroup.com/team/robert-r-teeter/
   - https://www.silvercrestgroup.com/economic-review-august-2026/

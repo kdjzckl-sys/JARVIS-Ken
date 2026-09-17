@@ -15,16 +15,18 @@ next_touch: 2026-12-17  # REVIEW DATE, NOT A SEND DATE. See "Block" below.
 priority: medium
 pirate_overlap: false
 blocked_by: trade-quality
-email: ""
+email: jerry@natural.com
 email_pattern: ""
 email_pattern_basis: ""
 linkedin: ""
 phone: ""
 inbox: ""
-channel: unspecified
+channel: email
 channel_source: ""
-channel_verified: none
+channel_verified: verified
 channel_checked: 2026-09-14
+email_source: "https://thejerrylu.com/"
+email_verified: 2026-09-17
 source_urls:
   - https://maveron.com/team/
   - https://maveron.com/team/jerry-lu/

@@ -26,6 +26,8 @@ channel: unspecified
 channel_source: "NOT RETRIEVED. longtailalpha.com/about publishes no address, no phone and no LinkedIn URL; /our-team returns HTTP 404 — there is no team page."
 channel_verified: none
 channel_checked: 2026-09-12
+email_source: ""
+email_verified: ""
 source_urls:
   - https://www.longtailalpha.com/about/
   - https://www.q-group.org/Governance-and-Administration

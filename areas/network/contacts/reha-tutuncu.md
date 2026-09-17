@@ -16,8 +16,8 @@ next_touch: ""
 priority: medium
 pirate_overlap: false
 email: ""
-email_pattern: ""
-email_pattern_basis: ""
+email_pattern: reha.tutuncu@point72.com
+email_pattern_basis: "HYPOTHESIS, never observed. Format firstname.lastname@point72.com established by THREE addresses retrieved from SEC filing exhibits that are Point72 notice blocks: peter.goodwin@point72.com (Sonendo S-1 and DRS), david.schaffer@point72.com and jason.colombo@point72.com (Hertz 8-K). His own address was NOT retrieved. Title check: Head of Portfolio Research / Head of IAC Portfolio Research at Point72 since Sept 2019, still current. | https://www.sec.gov/Archives/edgar/data/1407973/000119312521295302/d203375dex43.htm"
 linkedin: "https://www.linkedin.com/in/reha-tutuncu-5bb60811"
 phone: ""
 inbox: ""
@@ -25,6 +25,8 @@ channel: linkedin
 channel_source: "https://www.linkedin.com/in/reha-tutuncu-5bb60811"
 channel_verified: verified
 channel_checked: 2026-09-10
+email_source: ""
+email_verified: ""
 blocked_by: "single-source title (SQA roster only, and SQA proved stale on petter-kolm.md this same pass) + SQA-board sequencing + co-authorship correlation with petter-kolm.md"
 source_urls:
   - https://www.sqa-us.org/leadership

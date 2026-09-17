@@ -20,11 +20,13 @@ email_pattern: ""
 email_pattern_basis: ""
 linkedin: ""
 phone: ""
-inbox: ""
+inbox: info@pzena.com
 channel: unspecified
 channel_source: ""
-channel_verified: none
+channel_verified: routed
 channel_checked: 2026-09-10
+email_source: ""
+email_verified: ""
 blocked_by: queue-over-capacity-2026-08-22
 source_urls:
   - https://www.pzena.com/americas/institutional-investors/about/our-team/
