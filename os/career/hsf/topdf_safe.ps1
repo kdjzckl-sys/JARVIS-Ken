@@ -3,11 +3,16 @@
 # SAFE variant. The naive version calls $ppt.Quit() unconditionally, which closes every
 # presentation Kenneth has open, not just ours. This one only quits PowerPoint if it was
 # not already running before we attached, and only ever closes the presentation it opened.
+#
+# -Notes exports NOTES PAGES instead of slides: each slide reduced at the top of the
+# page with its talk track printed underneath. That is the run sheet -- the paper
+# backup for a lectern that gives you a mirrored screen instead of presenter view.
 param(
   [Parameter(Mandatory = $true)][string]$Src,
   [Parameter(Mandatory = $true)][string]$Dst,
   [string]$Png,
-  [int]$Dpi = 96
+  [int]$Dpi = 96,
+  [switch]$Notes
 )
 
 $ErrorActionPreference = 'Stop'
@@ -18,7 +23,15 @@ $pres = $null
 try {
   # ReadOnly, no window, untitled=false -- never disturbs the open editing session
   $pres = $ppt.Presentations.Open($Src, $true, $false, $false)
-  $pres.SaveAs($Dst, 32)   # ppSaveAsPDF
+  if ($Notes) {
+    # ExportAsFixedFormat(Path, PDF=2, Intent Print=2, FrameSlides=msoFalse,
+    #                     HandoutOrder, OutputType NotesPages=5, PrintHidden=msoFalse)
+    # SaveAs cannot reach notes pages -- it only ever writes slides.
+    $pres.ExportAsFixedFormat($Dst, 2, 2, 0, 1, 5, 0)
+  }
+  else {
+    $pres.SaveAs($Dst, 32)   # ppSaveAsPDF
+  }
 }
 finally {
   if ($pres) { $pres.Close() }
