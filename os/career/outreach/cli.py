@@ -3,6 +3,7 @@
 
     py -3 cli.py status        # what the lane looks like against the level model
     py -3 cli.py queue         # score the live S&T outbox
+    py -3 cli.py backlog       # score every WRITTEN draft in the lane as one cohort
     py -3 cli.py templates     # score every template against its own gate
     py -3 cli.py levels        # what each seat can actually do, in work order
     py -3 cli.py freeze        # snapshot the queue's scores before sending
@@ -28,6 +29,7 @@ REPO = HERE.parents[2]
 sys.path.insert(0, str(HERE))
 
 import score as sc  # noqa: E402
+import extract as ex  # noqa: E402
 
 TEMPLATES = HERE / "templates"
 SLOT = re.compile(r"\[(?:ANCHOR:[^\]]*|[A-Z][A-Z ]+)\]")
@@ -153,15 +155,90 @@ def cmd_status(_a):
     return 0
 
 
+def cmd_backlog(a):
+    """Score every written draft in a lane as ONE cohort.
+
+    The queue holds 8 messages; the lane holds 95 written drafts against 5
+    touches ever. Scoring only the queue answers the wrong question -- the
+    backlog is the asset, and whether it is an asset at all depends on how much
+    of it would survive the gate.
+
+    Scored as one cohort on purpose: boilerplate share against 94 siblings is a
+    far harsher and more honest comparison than against 7, and it is the one the
+    recipients could actually make.
+    """
+    import statistics
+    lex, levels, th = _lex_levels()
+    lane = (a.rest[0] if a.rest else "s-and-t")
+    items = ex.lane_drafts(lane)
+    if not items:
+        print("No usable drafts in lane %s." % lane)
+        return 1
+    rows = sc.score_batch(items, lex, levels, th)
+    send = [r for r in rows if r["verdict"] == "SEND"]
+    shapes = {}
+    for it in items:
+        shapes[it["shape"]] = shapes.get(it["shape"], 0) + 1
+
+    print("BACKLOG - lane %s, %d written draft(s) scored as one cohort\n" % (lane, len(rows)))
+    print("  clear the gate : %d of %d (%.0f%%)"
+          % (len(send), len(rows), 100.0 * len(send) / len(rows)))
+    print("  draft shapes   : %s"
+          % ", ".join("%s=%d" % kv for kv in sorted(shapes.items())))
+    print("  words          : median %d (min %d, max %d)"
+          % (statistics.median(r["mass"]["words"] for r in rows),
+             min(r["mass"]["words"] for r in rows),
+             max(r["mass"]["words"] for r in rows)))
+    print("  MASS           : median %.1f" % statistics.median(r["mass"]["score"] for r in rows))
+    print("  boilerplate    : median %.0f%%  max %.0f%%"
+          % (statistics.median(r["mass"]["boilerplate_share"] for r in rows),
+             max(r["mass"]["boilerplate_share"] for r in rows)))
+
+    reasons = {}
+    for r in rows:
+        for f in r["fixes"]:
+            k = f.split(":")[0].split("(")[0].strip()
+            reasons[k] = reasons.get(k, 0) + 1
+    print("\n  WHY THEY FAIL")
+    for k, v in sorted(reasons.items(), key=lambda kv: -kv[1]):
+        print("    %-14s %3d" % (k, v))
+
+    by = {}
+    for r in rows:
+        d = by.setdefault(r["level"], [0, 0])
+        d[0] += 1
+        d[1] += 1 if r["verdict"] == "SEND" else 0
+    print("\n  BY LEVEL (resolved through aliases)")
+    for k in sorted(by, key=lambda x: -by[x][0]):
+        print("    %-12s %3d drafts, %2d clear" % (k, by[k][0], by[k][1]))
+
+    hard = [r for r in rows
+            if r["mass"]["boilerplate_share"] >= th.get("max_boilerplate", 25)
+            or r["mass"]["words"] > r["signal"]["word_band"][1]
+            or r["signal"].get("fatal")]
+    if hard:
+        print("\n  HARD FAILS (%d) - these cannot be argued out of" % len(hard))
+        for r in sorted(hard, key=lambda x: -x["mass"]["boilerplate_share"]):
+            why = []
+            if r["mass"]["boilerplate_share"] >= th.get("max_boilerplate", 25):
+                why.append("boiler %.0f%%" % r["mass"]["boilerplate_share"])
+            if r["mass"]["words"] > r["signal"]["word_band"][1]:
+                why.append("%dw over %d" % (r["mass"]["words"], r["signal"]["word_band"][1]))
+            if r["signal"].get("fatal"):
+                why.append("FATAL " + ",".join(f["id"] for f in r["signal"]["fatal"]))
+            print("    %-26s %-10s %s" % (r["id"], r["level"], "; ".join(why)))
+    return 0
+
+
 def _run(mod, args):
     return subprocess.call([sys.executable, str(HERE / mod)] + args)
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("cmd", choices=["status", "queue", "templates", "levels",
-                                    "freeze", "learn", "followups", "check",
-                                    "score"])
+    ap.add_argument("cmd", choices=["status", "queue", "backlog", "templates",
+                                    "levels", "freeze", "learn", "followups",
+                                    "check", "score"])
     ap.add_argument("rest", nargs=argparse.REMAINDER)
     a = ap.parse_args()
 
@@ -173,6 +250,8 @@ def main():
         return cmd_levels(a)
     if a.cmd == "queue":
         return _run("score.py", ["--queue"] + a.rest)
+    if a.cmd == "backlog":
+        return cmd_backlog(a)
     if a.cmd == "score":
         return _run("score.py", a.rest)
     if a.cmd == "freeze":

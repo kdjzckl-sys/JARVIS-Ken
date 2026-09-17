@@ -27,7 +27,7 @@ email_source: ""
 email_verified: ""
 inbox: ""
 channel_checked: ""
-blocked_by: "No retrieved channel. Identify on LinkedIn before any send; do NOT construct an @santander.us address."
+blocked_by: "No retrieved channel. Identify on LinkedIn before any send; an address must be RETRIEVED, never built from the firm pattern."
 source_urls:
   - https://brokercheck.finra.org/individual/summary/6657747
   - https://api.brokercheck.finra.org/search/individual/6657747?wt=json
@@ -83,7 +83,7 @@ retrieval was not obtained before this file was written.
 ## Draft — HOLD. No channel has been retrieved.
 
 **`blocked_by` is real and is the whole reason there is no dated send here.** No LinkedIn URL, no
-retrieved email. **Do not construct `gareth.davies@santander.us`** — pattern-matched is not
+retrieved email. **Do not construct a `first.last@santander.us` address for him** — pattern-matched is not
 verified, and the one genuine `@santander.us` address in this campaign was *retrieved from an SEC
 filing*, which is what made it usable.
 

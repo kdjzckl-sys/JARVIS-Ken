@@ -27,7 +27,7 @@ email_source: ""
 email_verified: ""
 inbox: ""
 channel_checked: ""
-blocked_by: "No retrieved channel. Identify on LinkedIn before any send; do NOT construct an @santander.us address."
+blocked_by: "No retrieved channel. Identify on LinkedIn before any send; an address must be RETRIEVED, never built from the firm pattern."
 source_urls:
   - https://brokercheck.finra.org/individual/summary/6811035
   - https://api.brokercheck.finra.org/search/individual/6811035?wt=json
@@ -89,7 +89,7 @@ August 2023.** These are lift-out hires, and they are FINRA-published dates, not
 
 ## Draft — HOLD. No channel retrieved.
 
-**No LinkedIn URL and no retrieved email.** ⚠ **Do not construct `molly.kramer@santander.us`.** The
+**No LinkedIn URL and no retrieved email.** ⚠ **Do not construct a `first.last@santander.us` address for her.** The
 one usable `@santander.us` address in this campaign was *retrieved verbatim from an SEC filing*;
 that is what separates it from a pattern, and no such filing has been read for her.
 

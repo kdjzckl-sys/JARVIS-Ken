@@ -27,7 +27,7 @@ email_source: ""
 email_verified: ""
 inbox: ""
 channel_checked: ""
-blocked_by: "No retrieved channel. Identify on LinkedIn before any send; do NOT construct an @santander.us address."
+blocked_by: "No retrieved channel. Identify on LinkedIn before any send; an address must be RETRIEVED, never built from the firm pattern."
 source_urls:
   - https://brokercheck.finra.org/individual/summary/5769983
   - https://api.brokercheck.finra.org/search/individual/5769983?wt=json
@@ -92,7 +92,7 @@ to him.
 
 ## Draft — HOLD. No channel retrieved.
 
-**No LinkedIn URL, no retrieved email.** ⚠ **Do not construct `richard.zobkiw@santander.us`.**
+**No LinkedIn URL, no retrieved email.** ⚠ **Do not construct a `first.last@santander.us` address for him.**
 
 **Identification first, interactively** (CLAUDE.md §6 — LinkedIn never headless).
 

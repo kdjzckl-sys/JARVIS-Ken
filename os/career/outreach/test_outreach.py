@@ -15,6 +15,8 @@ sys.path.insert(0, str(HERE))
 
 import score as sc  # noqa: E402
 
+import extract as ex  # noqa: E402
+
 import snapshot as sn  # noqa: E402
 import build_mass as bm  # noqa: E402
 
@@ -594,6 +596,75 @@ def test_the_live_lexicon_passes_its_own_validator():
     ev = (HERE / "corpus" / "mass-evidence.md").read_text(encoding="utf-8",
                                                           errors="replace")
     assert bm.problems_for(d["rules"], ev) == []
+
+
+
+# --- body extraction -------------------------------------------------------
+#
+# These exist because the first backlog audit reported that 69 of 88 drafts
+# failed on length and 69 on the ask. Both numbers were artefacts: only 15 of
+# 110 drafts use the fenced convention, and the crude extractor threw away the
+# blockquoted email and scored the surrounding provenance prose. A score over
+# the wrong text is worse than no score, because it looks like a measurement.
+
+def test_a_fenced_draft_is_read_from_the_fence():
+    body, shape = ex.body_of("christine-milano")
+    assert shape == "fenced"
+    assert "Career Center" in body
+
+
+def test_a_blockquoted_draft_is_read_from_the_quote():
+    body, shape = ex.body_of("aidan-kelly")
+    assert shape == "blockquote"
+    assert "Buccino" in body or "panel" in body
+
+
+def test_the_longest_quote_run_wins_not_the_first():
+    """These sections open with short quoted fragments of EVIDENCE before the
+    draft itself. Taking the first run would score a citation."""
+    section = ("> a short quoted fact\n\nsome prose\n\n"
+               "> the actual email body which is much longer than the fragment\n"
+               "> and continues onto a second line with the question in it\n")
+    assert "actual email body" in ex._blockquote(section)
+
+
+def test_the_subject_line_and_signature_are_not_body():
+    section = ("> **Subject:** Something\n>\n> The claim about the desk. "
+               "Which is it? This body is long enough to clear the floor and "
+               "then some, so the word count is real.\n>\n> Kenneth Lionel\n"
+               "> B.S. Mathematical Finance '29\n")
+    b = ex._blockquote(section)
+    b = ex.SUBJECT_LINE.sub("", b)
+    b = ex.SIG.sub("", b).strip()
+    assert "Subject" not in b and "Mathematical Finance" not in b
+    assert "Which is it?" in b
+
+
+def test_a_draft_too_short_to_be_an_email_is_refused():
+    assert ex.body_of("no-such-contact-at-all") == ("", "none")
+
+
+# --- tier aliases ----------------------------------------------------------
+
+def test_an_ed_or_director_tier_scores_as_the_vp_seat():
+    """levels.json labels that seat "VP / ED". An unmapped tier fell through to
+    score.py's hard-coded band and an empty allowed_asks -- wrong, and silent."""
+    r = one("A claim about their desk. Where does it break?", level="director")
+    assert r["level"] == "vp" and r["level_raw"] == "director"
+    assert r["signal"]["word_band"] == LEVELS["levels"]["vp"]["word_band"]
+
+
+def test_an_unknown_tier_still_lands_on_a_declared_level():
+    r = one("A claim about their desk. Where does it break?", level="")
+    assert r["signal"]["word_band"] == LEVELS["levels"]["unknown"]["word_band"]
+
+
+def test_there_is_no_word_floor_worth_failing_on():
+    """The floors fired on 64 of 95 real drafts. The measured prior says reply
+    rate falls monotonically with length, so there is no evidence for a floor at
+    all, and "the ask is missing" is now detected directly."""
+    for lid, lv in LEVELS["levels"].items():
+        assert lv["word_band"][0] <= 25, lid
 
 
 def _main():

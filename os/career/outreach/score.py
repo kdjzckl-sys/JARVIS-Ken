@@ -272,7 +272,13 @@ def signal_score(body, subject, level, levels, anchors, boiler):
     # labels "VP / ED", and an unmapped tier fell through to the hard-coded band
     # and an empty allowed_asks -- scored wrong, and silent about it.
     raw_level = level
-    level = levels.get("aliases", {}).get((level or "").strip().lower(), level)
+    # An EMPTY tier is not the same as a missing declaration. The CRM writes
+    # `tier: ""` deliberately for titles the sell-side ladder has no bucket for
+    # (Portfolio Manager, Quantitative Researcher, Economist) -- 11 of them in
+    # the s-and-t lane. Falling through to a hard-coded band scored those
+    # against a rule that appears nowhere in levels.json.
+    level = (level or "").strip() or "unknown"
+    level = levels.get("aliases", {}).get(level.lower(), level)
     lv = levels.get("levels", {}).get(level, {})
     asks = detect_asks(body)
     kinds = {a["kind"] for a in asks}
