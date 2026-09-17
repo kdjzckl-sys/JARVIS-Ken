@@ -22,10 +22,10 @@ email_pattern: ""
 email_pattern_basis: ""
 linkedin: ""
 phone: ""
-inbox: ""
+inbox: info@dakgroup.com
 channel: unspecified
 channel_source: ""
-channel_verified: none
+channel_verified: routed
 channel_checked: ""
 source_urls:
   - https://dakgroup.com/about-us/our-team/mark-kuehn/

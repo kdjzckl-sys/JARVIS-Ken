@@ -2,6 +2,7 @@
 name: Petter N. Kolm
 network: s-and-t
 entry: sourced
+tier: ""
 role: Professor of Professional Practice, Finance — Miami Herbert Business School, University of Miami
 firm: University of Miami, Patti and Allan Herbert Business School
 how_kenneth_knows: ""

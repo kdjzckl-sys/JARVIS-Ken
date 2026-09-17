@@ -2,6 +2,7 @@
 name: Dan Davidowitz
 network: s-and-t
 entry: sourced
+tier: ""
 role: Executive-in-Residence, Rutgers Business School (Scarlet Student Managed Fund)
 firm: Rutgers Business School — Whitcomb Center
 how_kenneth_knows: ""

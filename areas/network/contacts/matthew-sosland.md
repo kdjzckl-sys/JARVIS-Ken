@@ -2,6 +2,7 @@
 name: Matthew Sosland
 network: s-and-t
 entry: sourced
+tier: ""
 role: Portfolio Manager, CTM Asset Management (CFA)
 firm: CTM Asset Management (the CLO management business of Chatham Asset Management), Chatham, New Jersey
 how_kenneth_knows: ""

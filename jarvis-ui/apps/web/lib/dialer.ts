@@ -37,7 +37,7 @@ import {
   type Priority,
 } from "@/config/pipelines";
 import { sortLeads } from "./leadOrder.mjs";
-import { diagnosticRank, type DiagnosticFit } from "@/lib/diagnostic";
+import { diagnosticRank, type DiagnosticFit } from "@/lib/diagnosticFit";
 
 /* ────────────────────────────── calling window ────────────────────────────── */
 

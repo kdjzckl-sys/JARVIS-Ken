@@ -22,10 +22,10 @@ email_pattern: ""
 email_pattern_basis: ""
 linkedin: ""
 phone: ""
-inbox: ""
+inbox: fairfieldsmif@gmail.com
 channel: unspecified
 channel_source: ""
-channel_verified: none
+channel_verified: routed
 channel_checked: ""
 blocked_by: ""
 source_urls:

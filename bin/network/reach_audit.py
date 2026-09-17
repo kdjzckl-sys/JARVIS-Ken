@@ -6,16 +6,31 @@ NAMED-HUMAN address we can actually write to?
 
 Class C. No model, no keys, no network. Deterministic.
 
-An address is only as good as who is on the other end. Three verdicts:
+An address is only as good as who is on the other end. Four verdicts:
 
-  named     local-part matches the contact's own name -> sendable
-  generic   info@ / inquiries@ / ir@ -> a front desk, not the person
-  mismatch  local-part names a DIFFERENT human, or the domain belongs to a
-            different org -> almost always a copy-paste error in the file
+  named       a personal address for THIS person -> sendable
+  generic     info@ / inquiries@ / ir@ -> a front desk, not the person
+  mismatch    `email:` is set and its local-part names a DIFFERENT human
+              -> a copy-paste error, and the verdict that blocks a send
+  no-address  nothing personal on file
 
-`mismatch` is the verdict that matters. Sending Kenneth's letter to a stranger
-because their address got pasted into the wrong contact file is worse than
-not sending at all.
+`mismatch` is the verdict that matters, which is why it was narrowed on
+2026-09-17. It used to fire whenever a name heuristic disliked an address
+found anywhere in the file, and it was reporting 25 of them with zero real
+errors among them -- patterns re-read as claims, org inboxes quoted in
+evidence notes, and real retrieved addresses like saccomjt@shu.edu that
+simply do not look like their owner's name. A warning that cries wolf 25
+times is worse than no warning, because the reader learns to skip it.
+
+Two rules keep it honest now:
+
+  * A claim is required. When `email:` is empty nothing has been asserted,
+    so an unrelated address in the body is a quotation, not an error.
+  * Provenance outranks the heuristic. A populated `email:` was retrieved
+    from a first-party page under the CRM's own gate; where that evidence
+    and a regex disagree, the evidence wins. The one exception is a
+    local-part naming a different human, which is the actual failure mode
+    this audit exists to catch.
 
 Usage:
   python bin/network/reach_audit.py                 # all lanes, summary
@@ -36,7 +51,11 @@ PLACEHOLDER = re.compile(r"example|first\.last|@firm\.com|yourname", re.I)
 GENERIC_LOCAL = re.compile(
     r"^(info|inquiries|inquiry|contact|contactus|research|ir|admin|hello"
     r"|general|media|press|recruiting|careers|support|office|team|mail"
-    r"|sales|help|newsletter)",
+    r"|sales|help|newsletter"
+    # ADDED 2026-09-17 from org routes actually recorded in this CRM.
+    r"|clientservice|client|service|secretary|resident|business|alumni"
+    r"|investor|staff|budget|accnj|njua|gabellicenter|memberservices"
+    r"|scr|sbdc|rnsbdc|education|corporatecommunications|techunited)",
     re.I,
 )
 
@@ -178,15 +197,19 @@ def load():
             # correctly-parked patterns, not claimed addresses.
             m = re.match(r"^---\r?\n.*?\r?\n---\r?\n", text, re.S)
             body = text[m.end():] if m else text
-            banned = {frontmatter(text, "email_pattern").lower(),
-                      frontmatter(text, "inbox").lower()} - {""}
+            banned = {frontmatter(text, "email_pattern").lower()} - {""}
             seen = []
             for a in ADDR.findall(body):
                 if (not PLACEHOLDER.search(a) and a not in seen
                         and a.lower() not in banned):
                     seen.append(a)
             named = [a for a in seen if classify(a, name, firm)[0] == "named"]
-            addr = named[0] if named else (seen[0] if seen else "")
+            # `inbox:` is the recorded org route. It is not a personal address,
+            # so it never outranks a named one -- but when nothing else exists
+            # it is what the file actually holds, and reporting it as
+            # "no address" would hide a real (if weak) way to reach the org.
+            addr = named[0] if named else (seen[0] if seen
+                                           else frontmatter(text, "inbox"))
 
         rec = {
             "file": os.path.basename(path),

@@ -15,18 +15,18 @@ next_touch: ""
 priority: medium
 pirate_overlap: false
 # Channel block
-email: ""
-email_source: ""
-email_verified: ""
+email: carchig1@tcnj.edu
+email_source: "https://docs.google.com/spreadsheets/d/1yOmqT0SEDbOrqyeXeuRfr2SsMuYJRLgcGymSRWWjOqo/edit?usp=sharing"
+email_verified: 2026-09-17
 email_pattern: ""
 email_pattern_basis: ""
 linkedin: ""
 phone: ""
 inbox: ""
-channel: unspecified
+channel: email
 channel_source: ""
-channel_verified: none
-channel_checked: ""
+channel_verified: verified
+channel_checked: 2026-09-17
 blocked_by: "lane throughput — college CRM-wide sends_ever: 0, same gate as mark-kuehn.md; also no verified channel yet"
 source_urls:
   - https://www.studentfinanceboard.com/2026-2027-members.html

@@ -1,6 +1,14 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import { getVaultPath } from "@/lib/vault";
+import type { DiagnosticFit } from "@/lib/diagnosticFit";
+
+// The tier types and the sort key live in lib/diagnosticFit.ts because
+// lib/dialer.ts needs them and is reached from a CLIENT component; this
+// module imports node:fs and cannot be. Re-exported so server-side callers
+// of "@/lib/diagnostic" are unaffected.
+export type { DiagnosticTier, DiagnosticEvidence, DiagnosticFit } from "@/lib/diagnosticFit";
+export { diagnosticRank } from "@/lib/diagnosticFit";
 
 /**
  * Read side of the Cycle Diagnostic prospect sidecar
@@ -28,22 +36,7 @@ import { getVaultPath } from "@/lib/vault";
  * disagrees, and it is the only mechanism that drains UNKNOWN.
  */
 
-export type DiagnosticTier = "PASS" | "LIKELY" | "UNKNOWN" | "FAIL";
-export type DiagnosticEvidence = "asked" | "parsed";
 
-export interface DiagnosticFit {
-  tier: DiagnosticTier;
-  why: string;
-  evidence: DiagnosticEvidence;
-  /** ET date the discovery question was answered, when it was. */
-  askedOn?: string;
-  /** Opportunities opened last year, only ever present when `evidence` is "asked". */
-  opportunities?: number;
-  agents?: number;
-  offices?: number;
-  headcount?: number;
-  transactions?: number;
-}
 
 const TIERS: ReadonlySet<string> = new Set(["PASS", "LIKELY", "UNKNOWN", "FAIL"]);
 
@@ -97,15 +90,3 @@ export async function readDiagnosticFit(): Promise<Map<string, DiagnosticFit>> {
   return out;
 }
 
-/**
- * Call order within the diagnostic view. PASS before LIKELY before UNKNOWN,
- * FAIL last and never in the default cold queue.
- *
- * A firm that ANSWERED outranks an equal-tier firm that was guessed at, because
- * one is a worked record and the other is an inference waiting to be checked.
- */
-export function diagnosticRank(fit: DiagnosticFit | undefined): number {
-  if (!fit) return 0;
-  const base = { PASS: 3000, LIKELY: 2000, UNKNOWN: 1000, FAIL: 0 }[fit.tier];
-  return base + (fit.evidence === "asked" ? 500 : 0);
-}

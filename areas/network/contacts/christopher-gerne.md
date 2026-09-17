@@ -2,6 +2,7 @@
 name: Christopher Gerne
 network: s-and-t
 entry: sourced
+tier: ""
 role: "Senior Portfolio Manager, Fixed Income"
 firm: Hudson Edge Investment Partners (Jersey City, NJ)
 how_kenneth_knows: ""

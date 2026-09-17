@@ -16,8 +16,8 @@ blocked_by: ""
 priority: high
 pirate_overlap: false
 email: ""
-email_pattern: ""
-email_pattern_basis: ""
+email_pattern: jenna.sledjeski@villanova.edu
+email_pattern_basis: "HYPOTHESIS, never observed. HYPOTHESIS, NOT VERIFIED - weakest of the three patterns. Format established by a single retrieved address at the domain: shelly.howton@villanova.edu (Shelly Howton, PhD, Chair of Finance) on Villanova's own department page. That is a FACULTY address; no student address at villanova.edu was retrievable, so whether students share the firstname.lastname convention is an assumption, not a finding. villanovafinancegroup.org publishes no addresses at all - the board page links LinkedIn profiles only and the contact page is a bare form. TITLE CONFIRMED CURRENT: the club's own board page lists 'Jenna Sledjeski - Co-President of Villanova Finance Group', major Finance and Business Analytics, incoming Global Markets Sales & Trading Summer Analyst at UBS - a directly relevant S&T data point for the career lane. | https://www.villanova.edu/university/business/faculty-and-research/academic-departments/finance-real-estate.html"
 linkedin: ""
 phone: ""
 inbox: ""

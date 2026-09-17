@@ -15,18 +15,18 @@ next_touch: 2026-09-14
 priority: high
 pirate_overlap: true
 # Channel block
-email: ""
-email_source: ""
-email_verified: ""
+email: aubrey@payrio.co
+email_source: "https://payrio.co/meet-the-team/"
+email_verified: 2026-09-17
 email_pattern: ""
 email_pattern_basis: ""
 linkedin: ""
 phone: ""
 inbox: ""
-channel: unspecified
+channel: email
 channel_source: ""
-channel_verified: none
-channel_checked: ""
+channel_verified: verified
+channel_checked: 2026-09-17
 source_urls:
   - https://payrio.co/meet-the-team/
   - https://www.shu.edu/business/capital-markets-colloquium.html

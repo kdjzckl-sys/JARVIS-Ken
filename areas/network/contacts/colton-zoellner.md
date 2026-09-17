@@ -2,6 +2,7 @@
 name: Colton Zoellner
 network: s-and-t
 entry: sourced
+tier: ""
 role: Deputy Portfolio Manager (merger arbitrage / derivatives trading desk) — Alpine Associates Management Inc.
 firm: Alpine Associates Management Inc. — 249 Royal Palm Way, Suite 400, Palm Beach, FL 33480
 how_kenneth_knows: ""

@@ -2,6 +2,7 @@
 name: Dean Carl Curnutt
 network: s-and-t
 entry: sourced
+tier: ""
 role: Registered representative, Macro Risk Advisors LLC — FINRA CRD 2197606, BD scope Active but registration status CE_INACTIVE as of 2026-08-06, branch 411 Fremd Ave Suite 206, Rye, NY 10580; host of the Alpha Exchange podcast
 firm: Macro Risk Advisors LLC (FINRA firm CRD 148143)
 how_kenneth_knows: ""

@@ -18,14 +18,14 @@ pirate_overlap: false
 email: ""
 email_source: ""
 email_verified: ""
-email_pattern: ""
-email_pattern_basis: ""
+email_pattern: gabino.roche@saphyre.com
+email_pattern_basis: "HYPOTHESIS, never observed. HYPOTHESIS, NOT VERIFIED. Format established by one retrieved first-party address: the media contact on Saphyre's own PR Newswire release is Stephen Roche, stephen.roche@saphyre.com (the page serves it Cloudflare-obfuscated; decoded from the data-cfemail payload). That gives firstname.lastname@saphyre.com from a single observation, which is thin. Caveat: he is publicly 'Gabino Roche Jr.' and his brother Stephen shares the surname, so a suffix or a shortened local-part (e.g. gabino@) is plausible. saphyre.com/about and the press room publish no addresses at all; only info@saphyre.com appears as an org route. Title 'CEO & Founder' confirmed current on saphyre.com/about. | https://www.prnewswire.com/news-releases/saphyre-secures-18-7-million-in-series-a-funding-from-jp-morgan-bnp-paribas-and-hcap-partners-301507726.html"
 linkedin: ""
 phone: ""
 inbox: ""
 channel: unspecified
 channel_source: ""
-channel_verified: none
+channel_verified: pattern
 channel_checked: ""
 source_urls:
   - https://www.saphyre.com/news/halloffame

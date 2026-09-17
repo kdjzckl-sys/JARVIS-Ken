@@ -25,10 +25,10 @@ Four tiers, and the difference between the first two is the whole point:
 |---|---|---|---|---|---|
 | `s-and-t` | 28 | 45 | 24 | 50 | 147 |
 | `auctus` | 30 | 1 | 10 | 5 | 46 |
-| `college` | 9 | 0 | 0 | 10 | 19 |
+| `college` | 11 | 3 | 2 | 3 | 19 |
 | `faculty` | 17 | 1 | 0 | 0 | 18 |
 | `alt-ego` | 10 | 1 | 4 | 5 | 20 |
-| **TOTAL** | **94** | **48** | **38** | **70** | **250** |
+| **TOTAL** | **96** | **51** | **40** | **63** | **250** |
 
 ## `s-and-t`
 
@@ -269,34 +269,44 @@ Four tiers, and the difference between the first two is the whole point:
 
 ## `college`
 
-### Verified — sendable (9)
+### Verified — sendable (11)
 
 | Name | Firm | Pri | Address |
 |---|---|---|---|
+| Aubrey Amatelli | PayRio, Inc. | high | `aubrey@payrio.co` |
 | Hannah Figueroa | MidCap Advisors | high | `hannah.figueroa@midcapadvisors.com` |
 | J. Michael Fischer Jr. | DBD Investment Bank | high | `michael@dbdinvestmentbank.com` |
 | Nayeem Azan | Baruch College, Zicklin School of Business (CUNY) —  | high | `nayeem.azan@baruchimg.com` |
 | Tucker Silva | Fordham University / BTIG (Investment Banking Divisi | high | `tsilva12@fordham.edu` |
 | Aman Nimse | Stern Investment Analysis Group, NYU Stern School of | medium | `aman.nimse@stern.nyu.edu` |
+| Gianna Carchia | The College of New Jersey (TCNJ), School of Business | medium | `carchig1@tcnj.edu` |
 | Maria Scaminaci | Fordham University (graduated) — incoming analyst, B | medium | `mscaminaci@fordham.edu` |
 | Matthew Tirabasso | Fordham University / BNP Paribas (Equity Research in | medium | `mtirabasso@fordham.edu` |
 | Michael Radin | Montclair State University — Feliciano School of Bus | medium | `radinmi@montclair.edu` |
 | Rose Liao | Rutgers Business School — Whitcomb Center | medium | `rliao@rutgers.edu` |
 
-### No address found (10)
+### Pattern — hypothesis, do not send (3)
+
+| Name | Firm | Pri | Address |
+|---|---|---|---|
+| Gabino Roche Jr. | Saphyre | high | `gabino.roche@saphyre.com` |
+| Janaki Haddad | Evercore | high | `Janaki.Haddad@evercore.com` |
+| Jenna Sledjeski | Villanova Finance Group (Villanova School of Busines | high | `jenna.sledjeski@villanova.edu` |
+
+### Org inbox only — reaches the firm, not the person (2)
+
+| Name | Firm | Pri | Address |
+|---|---|---|---|
+| Madison Ryder | Fairfield University | medium | `fairfieldsmif@gmail.com` |
+| Mark Kuehn | The DAK Group | medium | `info@dakgroup.com` |
+
+### No address found (3)
 
 | Name | Firm | Pri | LinkedIn |
 |---|---|---|---|
-| Aubrey Amatelli | PayRio, Inc. | high | — |
 | Christopher John Oelz | The GMS Group, L.L.C. | high | — |
-| Gabino Roche Jr. | Saphyre | high | — |
-| Janaki Haddad | Evercore | high | — |
-| Jenna Sledjeski | Villanova Finance Group (Villanova School of Busines | high | — |
 | Andrew Mancini | ATM Capital | medium | — |
-| Gianna Carchia | The College of New Jersey (TCNJ), School of Business | medium | — |
 | Katherine Lombardi | Rutgers Business School — New Brunswick | medium | — |
-| Madison Ryder | Fairfield University | medium | — |
-| Mark Kuehn | The DAK Group | medium | — |
 
 ## `faculty`
 

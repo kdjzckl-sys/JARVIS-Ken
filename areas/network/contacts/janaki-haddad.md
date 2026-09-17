@@ -15,14 +15,14 @@ next_touch: 2026-11-04
 priority: high
 pirate_overlap: false
 email: ""
-email_pattern: ""
-email_pattern_basis: ""
+email_pattern: Janaki.Haddad@evercore.com
+email_pattern_basis: "HYPOTHESIS, never observed. HYPOTHESIS, NOT VERIFIED. Format established by 10 retrieved Evercore addresses in the TaskUs SC 13E3 Exhibit (e)(ii) on SEC EDGAR - notably Greg.Minogue@Evercore.com, who is a Vice President, the same rank as the target, plus Seth.Bergstein@, Sandeep.Sharma@, William.Anderson@, Damien.Fisher@, John.Oh@, Noah.Lin@, Tino.Majoni@, Julia.Adams@. Two legacy senior partners in the same document use surname-only (Altman@, Nataraj@, Hiltz@), so First.Last is the right analogue for a VP but the domain is not uniform. EMPLOYMENT CONFIRMED CURRENT: FINRA BrokerCheck CRD 6967333, Evercore Group L.L.C., 55 East 52nd Street NY, active since 7/10/2023 - title is not stale. Name caveat: BrokerCheck records her as also known as JANAKI SEKARAN, so a pre-marriage local-part may still be live. Evercore publishes only role inboxes (InvestorRelations@Evercore.com, Communications@Evercore.com). | https://www.sec.gov/Archives/edgar/data/1829864/000119312525153528/d947061dex99cii.htm"
 linkedin: ""
 phone: ""
 inbox: ""
 channel: linkedin
 channel_source: ""
-channel_verified: none
+channel_verified: pattern
 channel_checked: 2026-09-16
 email_source: ""
 email_verified: ""
