@@ -321,6 +321,11 @@ def mine():
                     "cohort": (r.get("source") or "").strip(),
                     "method": "logged", "confidence": "high",
                     "evidence": scrub(body),
+                    # Stated, not inferred. os/afferent.py falls back to
+                    # inferring `call-disposition` from the presence of a
+                    # `disposition` key; an inferred provenance is one rename
+                    # away from becoming an unlabelled row.
+                    "outcome_source": "call-disposition",
                 })
                 continue
 
@@ -336,6 +341,10 @@ def mine():
             "cohort": (r.get("source") or "").strip(),
             "method": "mined-prose", "confidence": conf,
             "evidence": scrub(tail),
+            # The archaeology is described by `method`; `outcome_source`
+            # describes the EVENT. A voicemail is external reality regardless of
+            # whether a regex or a keystroke recorded it.
+            "outcome_source": "call-disposition",
         })
 
     # One note per company-date is one call. The same note text is re-emitted on

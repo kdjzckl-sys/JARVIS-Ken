@@ -101,6 +101,98 @@ SOURCES = [
 # card title -> output file. Imported by pages2.py to wire the news cards.
 POST_URL = {card: out for card, _src, out, _title, _desc in SOURCES}
 
+# -- hero images -------------------------------------------------------------
+# Added 2026-09-17. SITE-NOTES section 8 shipped these ten posts without their
+# hero images because the images had never been downloaded.
+#
+# Each entry below is bound to its post by WordPress's own records, not by
+# resemblance -- see build/prep_post_images.py, which does the fetching and
+# documents the join. That script writes the assets; this table only says what
+# each one is. A post missing from this table gets no image and no placeholder.
+#
+# The alt text is written from the post's own body: for the four event flyers it
+# carries the dates, venues and honorees printed on the flyer, because for a
+# flyer that text IS the content and a sighted reader gets it for free.
+#
+# (asset, width, height, alt)  |  a list of those = a multi-image figure
+HEROES = {
+    "post-2026-luncheon.html": [
+        ("daisy.jpg", 384, 540,
+         "Daisy L. Gatson Bates, the civil rights leader honoured posthumously "
+         "at the 2026 Spirit of Maya Awards Luncheon."),
+        ("phyllis.jpg", 388, 540,
+         "Phyllis Yvonne Stickney, the actress and comedian honoured at the "
+         "2026 Spirit of Maya Awards Luncheon."),
+    ],
+    "post-2026-new-year.html": [
+        ("post-new-year-2026.jpg", 874, 492,
+         "A “Happy New Year 2026” greeting over a snow-covered forest."),
+    ],
+    "post-friendraiser-2025.html": [
+        ("post-friendraiser-2025.jpg", 1080, 1080,
+         "Flyer for the 2025 FriendRaiser and Scholarship Drive: October 9, 2025 "
+         "from 6–8pm at Trapnall Hall, 423 E. Capitol Avenue, Little Rock, "
+         "AR 72202."),
+    ],
+    "post-maya-97.html": [
+        ("post-maya-97.jpg", 864, 1100,
+         "Flyer for the 2025 Annual Spirit of Maya Awards Luncheon, themed "
+         "“Still We Rise” and celebrating Maya at 97: April 24 at "
+         "11:30am in the Great Hall of the Clinton Presidential Center, 1200 "
+         "President Clinton Avenue, Little Rock. Award recipients Korto Momolu "
+         "and Florence Price."),
+    ],
+    "post-ten-years.html": [
+        ("post-ten-years.jpg", 1100, 783,
+         "A Celebrate! Maya Project card reading “We’re Celebrating 10 "
+         "Years of Growing Dreams in Arkansas Communities”, over a "
+         "photograph of Maya Angelou laughing."),
+    ],
+    "post-maya-96.html": [
+        ("post-maya-96.jpg", 1100, 783,
+         "A Celebrate! Maya Project card reading “April is… 10-Year "
+         "Anniversary Celebration! Celebrating Maya@96, 1928–2024”, "
+         "over a photograph of Maya Angelou laughing."),
+    ],
+    "post-build-the-home.html": [
+        ("post-maya-house.jpg", 1100, 621,
+         "An architectural rendering captioned “Future Home of the "
+         "Celebrate! Maya Project of Arkansas — Planting Seeds and Growing "
+         "Dreams”, showing the renovated two-storey house on the corner of "
+         "Wolfe Street, with a school bus, a cyclist and families on the street."),
+    ],
+    "post-tracy-chiles-mcghee.html": [
+        ("post-tracy.jpg", 474, 474,
+         "Tracy Chiles McGhee, the author and advocate joining the Celebrate! "
+         "Maya Project advisory board."),
+    ],
+    "post-campaign-chair.html": [
+        ("post-rendering-2022.jpg", 1100, 558,
+         "An architectural rendering of the planned Dr. Maya Angelou House, "
+         "Museum and Education Center — the 99-year-old home in the Little "
+         "Rock Central High School district as it would look renovated."),
+    ],
+    # The sitter is not named anywhere in the source: the post carries no
+    # caption, and the media library entry has an empty title, alt and caption.
+    # So the alt describes the photograph and stops there. Naming her on a guess
+    # would put a wrong name under a real face. Flagged in SITE-NOTES for Janis.
+    "post-2021-giving-season.html": [
+        ("post-giving-2021.jpg", 366, 512,
+         "A black-and-white studio portrait of a woman, published with the "
+         "Project’s 2021 end-of-year letter."),
+    ],
+}
+
+# The 2026 luncheon post's body carries its own photo caption as a bare
+# paragraph. With no photos on the page it was an orphan sentence pointing at
+# nothing; with the photos restored it belongs under them. Moved, not rewritten
+# -- the words are the Project's own and are reported on each build.
+CAPTION_LINES = {
+    "post-2026-luncheon.html":
+        "Pictured Left: Daisy L. Gatson Bates. Pictured Right: "
+        "Phyllis Yvonne Stickney",
+}
+
 # -- paste-artifact typos, per SITE-NOTES section 2 ---------------------------
 TYPOS = {
     "ofour own": "of our own",
@@ -227,6 +319,29 @@ def render(blocks):
         else:
             out.append("<%s>%s</%s>" % (kind, linkify(esc(payload)), kind))
     return "\n    ".join(out)
+
+
+def hero(out, caption):
+    """The post's own hero image(s), above the article.
+
+    Not lazy-loaded: this is the first thing under the H1 and so is the page's
+    likely LCP element -- deferring it would be a pessimisation, not a saving.
+    Every img carries width/height so the browser reserves the box before the
+    bytes land and the text below never jumps.
+    """
+    imgs = HEROES.get(out)
+    if not imgs:
+        return ""
+    tags = "".join(
+        '<img src="assets/%s" width="%d" height="%d" decoding="async" alt="%s"'
+        ' style="border-radius:12px;width:100%%">' % (a, w, h, _html.escape(alt))
+        for a, w, h, alt in imgs)
+    if len(imgs) > 1:
+        tags = ('<div style="display:grid;grid-template-columns:1fr 1fr;'
+                'gap:16px">%s</div>' % tags)
+    cap = "<figcaption>%s</figcaption>" % esc(caption) if caption else ""
+    return ('<figure class="figure rv" style="margin:0 0 34px">%s%s</figure>'
+            % (tags, cap))
 
 
 def more_news(current):

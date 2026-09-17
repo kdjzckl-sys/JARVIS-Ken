@@ -1,0 +1,241 @@
+// @ts-check
+// Run: node --test lib/afferent.test.mjs
+//
+// These tests exist to hold three lines that a refactor would otherwise erase
+// silently, because nothing downstream errors when they break — it just returns
+// a clean, confident, wrong number:
+//
+//   1. PROVENANCE. A sibling agent's verdict must never be filed as external.
+//      `areas/learning/bmw/performance.jsonl` is 1,105 rows, 99.9% "measured",
+//      and every label is `dyno-heuristic-gate` — bmw graded on whether dyno
+//      liked the lead. It looks like the healthiest store in the fleet.
+//   2. THE NEGATIVE CLASS. A dud has to be as recordable as a win. A store that
+//      only keeps winners teaches that everything works.
+//   3. THE SCHEMA. The row has to land in the store the miner, the trainer and
+//      os/afferent.py already read. A better-shaped second store is a store
+//      nobody reads.
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import {
+  CALL_DISPOSITIONS,
+  HUMAN_ACTORS,
+  RESOLVED_STAGES,
+  SOURCE_CALL_DISPOSITION,
+  SOURCE_STAGE_HUMAN,
+  SOURCE_STAGE_PENDING,
+  WINNING_DISPOSITIONS,
+  buildCallRow,
+  buildTransitionRow,
+  jsonlLine,
+  scrubContacts,
+  transitionSource,
+  transitionValue,
+} from "./afferent.mjs";
+
+/* ───────────────────────────── 1. provenance ─────────────────────────────── */
+
+test("the provenance strings are the ones os/afferent.py declares", () => {
+  // Retyped on both sides; a rename on either is a silent reclassification.
+  assert.equal(SOURCE_CALL_DISPOSITION, "call-disposition");
+  assert.equal(SOURCE_STAGE_HUMAN, "stage-advance-human");
+  assert.equal(SOURCE_STAGE_PENDING, "stage-advance (pending)");
+});
+
+test("a dial disposition is external — the call happened outside this repo", () => {
+  const row = buildCallRow({
+    date: "2026-09-17", company: "Oxford Title Services Inc", disposition: "voicemail",
+  });
+  assert.equal(row.outcome_source, SOURCE_CALL_DISPOSITION);
+});
+
+test("only a human's stage move is external; everything else is a proxy", () => {
+  assert.equal(transitionSource("kenneth"), SOURCE_STAGE_HUMAN);
+  // The bmw bug, in one assertion: a sibling agent moving the card is this repo
+  // agreeing with itself, and must never sum with a booked meeting.
+  for (const actor of ["dyno", "bmw", "lambo", "reconciler", "cron", "", null, undefined]) {
+    assert.equal(transitionSource(actor), SOURCE_STAGE_PENDING, `actor=${actor}`);
+  }
+});
+
+test("an unknown actor fails CLOSED to proxy, never promoted by omission", () => {
+  assert.equal(HUMAN_ACTORS.has("kenneth"), true);
+  assert.equal(HUMAN_ACTORS.size, 1);
+  assert.equal(transitionSource("kenneth-bot"), SOURCE_STAGE_PENDING);
+});
+
+/* ─────────────────────────── 2. the negative class ───────────────────────── */
+
+test("every disposition writes a full row — there is no dud fast path", () => {
+  for (const d of CALL_DISPOSITIONS) {
+    const row = buildCallRow({ date: "2026-09-17", company: "Acme Realty", disposition: d });
+    assert.equal(row.disposition, d);
+    assert.equal(row.method, "logged");
+    assert.equal(row.outcome_source, SOURCE_CALL_DISPOSITION);
+  }
+});
+
+test("the disposition vocabulary matches lib/dialer.ts exactly", () => {
+  // Retyped from DISPOSITIONS in lib/dialer.ts and bin/trainer/_lib.py. All
+  // three must agree or the join between a drilled rep and a real call produces
+  // zero matches — the dead-seam failure that left lead_signals at 0 rows.
+  assert.deepEqual([...CALL_DISPOSITIONS].sort(), [
+    "bad-number", "callback", "conversation", "dnc", "gatekeeper",
+    "meeting", "no-answer", "not-interested", "voicemail",
+  ]);
+});
+
+test("the winning set is small — 7 of 9 dispositions are the negative class", () => {
+  assert.deepEqual([...WINNING_DISPOSITIONS].sort(), ["conversation", "meeting"]);
+  const duds = [...CALL_DISPOSITIONS].filter((d) => !WINNING_DISPOSITIONS.has(d));
+  assert.equal(duds.length, 7);
+});
+
+test("a call row carries no outcome_value — os/afferent.py derives the class", () => {
+  // Two class definitions in one file is how a dataset starts disagreeing with
+  // itself. The 99 existing rows have none; a new row must not either.
+  const row = buildCallRow({ date: "2026-09-17", company: "Acme", disposition: "conversation" });
+  assert.equal("outcome_value" in row, false);
+});
+
+test("a move that resolves nothing abstains from the label", () => {
+  // sourced -> contacted is forward motion and is NOT a win. Scoring it as one
+  // is how a funnel dataset ends up 100% positive and carrying zero bits.
+  assert.equal(transitionValue("contacted"), undefined);
+  assert.equal(transitionValue("replied"), undefined);
+  assert.equal(transitionValue("proposal"), undefined);
+  assert.equal(transitionValue("won"), 1);
+  assert.equal(transitionValue("meeting"), 1);
+  assert.equal(transitionValue("lost"), 0);
+  assert.equal(RESOLVED_STAGES.lost, 0);
+});
+
+test("a lost deal writes a 0 — the dud is collected on purpose", () => {
+  const row = buildTransitionRow({
+    ts: "2026-09-17T14:22:05-04:00", date: "2026-09-17", pipeline: "auctus",
+    dealId: "acme-realty", company: "Acme Realty",
+    fromStage: "contacted", toStage: "lost",
+    actor: "kenneth", surface: "/dial", trigger: "call-disposition:not-interested",
+  });
+  assert.equal(row.outcome_value, 0);
+  assert.equal(row.outcome_source, SOURCE_STAGE_HUMAN);
+});
+
+test("an unresolved move omits outcome_value entirely, not 0", () => {
+  const row = buildTransitionRow({
+    ts: "2026-09-17T14:22:05-04:00", date: "2026-09-17", pipeline: "auctus",
+    dealId: "acme-realty", company: "Acme Realty",
+    fromStage: "sourced", toStage: "contacted",
+    actor: "kenneth", surface: "/pipeline", trigger: "manual-move",
+  });
+  assert.equal("outcome_value" in row, false);
+  // ...but it still reads as an observation, so the instrument counts it.
+  assert.equal(row.outcome, "contacted");
+});
+
+/* ───────────────────────────── 3. the schema ─────────────────────────────── */
+
+test("a call row has the exact 11 keys of the 99 rows already in the store", () => {
+  const row = buildCallRow({
+    date: "2026-09-17", company: "Commonwealth Title", disposition: "gatekeeper",
+    gkOutcome: "deflect-email", hour: 14, cohort: "bmw-title-nj", evidence: "gk, send an email",
+  });
+  assert.deepEqual(Object.keys(row), [
+    "date", "company", "disposition", "gk_outcome", "objections", "segment",
+    "hour", "cohort", "method", "confidence", "evidence", "outcome_source",
+  ]);
+});
+
+test("objections and segment are left for the single Python implementation", () => {
+  const row = buildCallRow({
+    date: "2026-09-17", company: "Acme", disposition: "gatekeeper",
+    evidence: "told me to send an email",
+  });
+  // Empty, not guessed. A TS copy of the objection regexes would drift, and then
+  // an objection's count would depend on which writer produced the row.
+  assert.deepEqual(row.objections, []);
+  assert.equal(row.segment, "");
+});
+
+test("the gatekeeper axis is written on a gatekeeper call and nowhere else", () => {
+  const gk = buildCallRow({
+    date: "2026-09-17", company: "Acme", disposition: "gatekeeper", gkOutcome: "passed",
+  });
+  assert.equal(gk.gk_outcome, "passed");
+
+  // Skipping the prompt is a real answer and is recorded as one.
+  const skipped = buildCallRow({
+    date: "2026-09-17", company: "Acme", disposition: "gatekeeper", gkOutcome: null,
+  });
+  assert.equal(skipped.gk_outcome, "unknown");
+
+  // A gk key on a voicemail would read as data and mean nothing.
+  const vm = buildCallRow({
+    date: "2026-09-17", company: "Acme", disposition: "voicemail", gkOutcome: "passed",
+  });
+  assert.equal(vm.gk_outcome, "n/a");
+});
+
+test("an unknown disposition throws rather than writing an unreadable label", () => {
+  assert.throws(
+    () => buildCallRow({ date: "2026-09-17", company: "Acme", disposition: "answered" }),
+    /unknown disposition/,
+  );
+});
+
+test("a non-transition throws — a no-op move is not funnel history", () => {
+  const base = {
+    ts: "t", date: "2026-09-17", pipeline: "auctus", dealId: "a", company: "A",
+    actor: "kenneth", surface: "/pipeline", trigger: "manual-move",
+  };
+  assert.throws(() => buildTransitionRow({ ...base, fromStage: "won", toStage: "won" }),
+    /not a transition/);
+  assert.throws(() => buildTransitionRow({ ...base, fromStage: "sourced", toStage: "" }),
+    /toStage is required/);
+});
+
+test("hour is an integer or null, never a string or NaN", () => {
+  assert.equal(buildCallRow({ date: "d", company: "c", disposition: "voicemail", hour: 9 }).hour, 9);
+  assert.equal(buildCallRow({ date: "d", company: "c", disposition: "voicemail" }).hour, null);
+  assert.equal(
+    buildCallRow({ date: "d", company: "c", disposition: "voicemail", hour: NaN }).hour, null);
+});
+
+/* ───────────────────────── encoding + the BOM trap ───────────────────────── */
+
+test("a line never carries a BOM — the deals.json incident, encoded", () => {
+  // A PowerShell writer put a UTF-8 BOM on deals.json; readDeals threw, the store
+  // was rebuilt from CSV, and every phone_verified flag in the pipeline was wiped.
+  const line = jsonlLine(buildCallRow({ date: "d", company: "c", disposition: "dnc" }));
+  assert.notEqual(line.charCodeAt(0), 0xfeff);
+  assert.equal(line.charCodeAt(0), "{".charCodeAt(0));
+  assert.equal(Buffer.from(line, "utf8")[0], 0x7b);
+});
+
+test("a multi-line note cannot split a row", () => {
+  const row = buildCallRow({
+    date: "d", company: "c", disposition: "conversation",
+    evidence: "line one\nline two\r\nline three",
+  });
+  const line = jsonlLine(row);
+  assert.equal(line.split("\n").length, 2); // body + the terminator
+  assert.equal(line.endsWith("\n"), true);
+  assert.deepEqual(JSON.parse(line), row);
+});
+
+test("scrubContacts strips the three direct identifiers and nothing clever", () => {
+  const out = scrubContacts(
+    "call chris at chris@oxfordtitle.com or 973-555-0142, see https://x.co/a");
+  assert.equal(out.includes("@oxfordtitle.com"), false);
+  assert.equal(out.includes("973-555-0142"), false);
+  assert.equal(out.includes("https://"), false);
+  // Narrow on purpose: the full verb-anchored identity scrub lives in
+  // bin/trainer/_lib.py and is the only gate standing in front of egress.
+  assert.equal(out.includes("chris"), true);
+});
+
+test("scrubContacts is idempotent and safe on empty input", () => {
+  assert.equal(scrubContacts(""), "");
+  assert.equal(scrubContacts(null), "");
+  const once = scrubContacts("mail me at a@b.co");
+  assert.equal(scrubContacts(once), once);
+});

@@ -211,6 +211,13 @@ function Write-AgentUsage {
         [string]$Detail = "",
         [string]$Brief = "",
         [hashtable]$Extra = @{},
+        # Per-value cap for $Extra. 60 is right for a tag (retry=2, src=autoresearch).
+        # It is NOT right for a packed series -- eval-gate's
+        # eval_dims=hook:78,specificity:92,psychology:80,voice:85,cta:75 is 52 chars
+        # for FIVE criteria and a six-criterion rubric would be silently truncated
+        # mid-number, which is worse than not recording it. Callers writing a packed
+        # value raise this deliberately; nothing else changes.
+        [int]$ExtraMaxLen = 60,
         [string]$RepoRoot
     )
     try {
@@ -231,7 +238,7 @@ function Write-AgentUsage {
         $parts.Add("lane=$Lane")
         $parts.Add("base=$Agent")
         foreach ($k in $Extra.Keys) {
-            $v = Format-LedgerDetail ([string]$Extra[$k]) 60
+            $v = Format-LedgerDetail ([string]$Extra[$k]) $ExtraMaxLen
             if ($v) { $parts.Add("$k=$($v -replace '\s','_')") }
         }
         if ($Brief) { $parts.Add("brief=$Brief") }
