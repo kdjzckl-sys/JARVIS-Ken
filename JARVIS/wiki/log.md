@@ -4,6 +4,16 @@ Chronological, append-only. Ingests, syntheses-filed-back-from-query, and lint p
 
 Entry format — keep the `## [YYYY-MM-DD] <action> | <subject>` prefix consistent so the log stays grep-able: `grep "^## \[" log.md | tail -10`.
 
+## [2026-09-16] ingest | MiCRo: Mixture Modeling and Context-aware Routing for Personalized Preference Learning (arXiv:2505.24846)
+
+- New source page: `pages/sources/2026-09-16-micro-mixture-modeling-and-context-aware-routing-for-persona.md` — MiCRo; two-stage personalized preference learning (mixture modeling from binary preference data → context-aware routing adapts mixture weights per query); **load-bearing**: "when human preferences follow a mixture distribution of diverse subgroups, a single BT model has an irreducible error" — standard RLHF is structurally incapable of personalization; paper #140 in JARVIS cluster; Auctus delivery surface #66
+- Created: `pages/concepts/personalized-preference-learning.md` — founding concept page; BT model structural failure (irreducible error under mixture distributions); MiCRo two-stage architecture; design implication for any LLM personalizing system; links to [[alt-ego]], [[auctus-systems-and-ops]], [[pluralistic-alignment]], [[reward-model-variants]], [[llm-reward-hacking]]
+- Created: `pages/concepts/pluralistic-alignment.md` — broader problem class: aligning AI to full distribution of human values; structural argument (majority-aligned = minority-misaligned by construction); MiCRo as one technical approach; links to [[alt-ego]], [[auctus-systems-and-ops]], [[personalized-preference-learning]], [[objective-specification-problem]], [[mechanism-design-alignment]]
+- Updated: `pages/concepts/reward-model-variants.md` — added second source (arXiv:2505.24846); new "Second axis: distributional assumption" section (BT global reward vs. MiCRo mixture reward, orthogonal to ORM/PRM architecture axis); updated frontmatter (sources, last_updated, tags)
+- Updated: `pages/entities/alt-ego.md` — added source-id to frontmatter; added Sources entry with BT-irreducible-error → four-graph backbone analogy
+- Updated: `pages/entities/auctus-systems-and-ops.md` — added source-id to frontmatter; added delivery surface #66 (multi-persona Auctus builds must use mixture-model architecture, not single BT reward)
+- Updated: `index.md` — added source entry; added [[personalized-preference-learning]] and [[pluralistic-alignment]] concept entries; updated [[reward-model-variants]] from (1 source) to (2 sources) with distributional-assumption axis note
+
 ## [2026-09-16] ingest | EVINCE: Optimizing Multi-LLM Dialogues Using Conditional Statistics and Information Theory (arXiv:2408.14575)
 
 - New source page: `pages/sources/2026-09-16-evince-optimizing-multi-llm-dialogues-using-conditional-stat.md` — EVINCE framework; dual entropy optimization (perspective diversity + prior-knowledge preservation); MI/CE/WD information-theoretic steering governs contentious phase (MI low, CE+WD high) vs. conciliatory phase (CE decreasing, MI stabilizing); closes the behavior-modulation gap in existing MAD frameworks; authors' self-assessed as "highly effective" but no specific accuracy numbers in abstract; paper #139 in JARVIS cluster; Auctus delivery surface #65
