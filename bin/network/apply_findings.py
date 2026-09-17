@@ -75,6 +75,50 @@ def setkey(fm, k, v):
     return re.sub(r"^" + k + r":[ \t]*.*$", lambda _m: line, fm, count=1, flags=re.M)
 
 
+# A contact file often QUOTES an address in order to forbid it -- that is how
+# this CRM records an anti-fabrication ruling, and it is the most important
+# prose in the file.
+#
+# WHY THIS EXISTS. On 2026-09-17 the harvester promoted `sespitia@rebny.com`
+# into Sandhya Espitia's `email:`. Her file says, four words earlier: "A
+# plausible `sespitia@rebny.com` is a fabrication with a delivery mechanism
+# attached." It also promoted `troy@wallstreetbound.org`, which that file
+# records as surfacing on RocketReach and being DISCARDED, "never retrieved
+# from a first-party page. Do not use it."
+#
+# In both cases the regex matched a string the sentence around it was banning.
+# A name test cannot see a refusal; only the surrounding words can.
+REFUSAL = re.compile(
+    r"do\s*not\s+(use|construct|guess|send|email)|don'?t\s+(use|construct|guess)"
+    r"|never\s+guess|is\s+a\s+fabrication|was\s+discarded|discarded\b"
+    r"|must\s+not\s+be\s+used|is\s+a\s+guess|would\s+be\s+a\s+guess",
+    re.I)
+
+# Phrases that EXONERATE a nearby refusal -- the file is contrasting this real
+# address against a guess, not banning it. "Do not construct a pattern address;
+# use this one" is an endorsement, and reading it as a ban would throw away
+# eleven correctly-retrieved addresses.
+EXONERATE = re.compile(
+    r"not\s+(a\s+)?construct|not\s+guessed|not\s+pattern|retrieved,?\s+not"
+    r"|published,?\s+not|use\s+this\s+one|plain\s*text|first-party|plaintext",
+    re.I)
+
+
+def refused(body, addr):
+    """True if the file is quoting `addr` in order to forbid it.
+
+    Deliberately narrow. It looks only at the sentence-scale window around each
+    occurrence, and an exonerating phrase in the same window wins -- most "do
+    not" lines near an address are about the PHONE, the sender address, or
+    LinkedIn, not about the address itself.
+    """
+    for m in re.finditer(re.escape(addr), body):
+        window = body[max(0, m.start() - 220):m.end() + 160]
+        if REFUSAL.search(window) and not EXONERATE.search(window):
+            return True
+    return False
+
+
 # ---- load findings -----------------------------------------------------------
 found = {}
 for f in sorted(glob.glob(os.path.join(SP, "found-*.jsonl"))):
@@ -144,7 +188,7 @@ for path in sorted(glob.glob(os.path.join(ROOT, "areas", "network", "contacts", 
             if RA.PLACEHOLDER.search(a) or low in seen or low in banned:
                 continue
             seen.add(low)
-            if RA.classify(a, name, firm)[0] == "named":
+            if RA.classify(a, name, firm)[0] == "named" and not refused(body, a):
                 named.append(a)
         if len(named) == 1:
             fm = setkey(fm, "email", named[0])

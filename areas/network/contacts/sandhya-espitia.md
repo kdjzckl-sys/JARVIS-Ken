@@ -90,6 +90,21 @@ contact form was refused on the who-is-this-inbox-for test.
 produce a send.** It is not a judgement about her value, which is high. It is a
 judgement about what this file can currently do.
 
+## ⛔ REVERTED 2026-09-17 — the sweep promoted this file's own worked example as fact
+
+The 2026-09-17 all-lanes email sweep wrote **`sespitia@rebny.com`** into `email:` and marked the
+channel verified. **That was wrong and it is reverted here.** This file's own gate note states, in
+the block immediately above: *"Do not construct an address... A plausible `sespitia@rebny.com` is a
+fabrication with a delivery mechanism attached."*
+
+The harvester matched an address-shaped string against her name and promoted it. It could not see
+that the surrounding sentence was **forbidding** that exact string — the file was quoting the guess
+in order to ban it, and a regex read the quotation as a finding.
+
+**The unblock condition in the gate note still stands unmet:** a first-party published address, or a
+LinkedIn profile confirmed hers by the destination test. Neither exists. **This file stays gated
+rather than being downgraded into a guess** — the `justin-quan.md` outcome, which was correct.
+
 ## Touchpoints
 
 - 2026-08-28 — Sourced by extro from REBNY's own leadership page. Title and bio line verified verbatim first-party. **No channel published; entered gated with no draft and no send date.** No contact made.

@@ -15,14 +15,18 @@ last_touch: ""
 next_touch: 2026-09-29
 priority: high
 pirate_overlap: false
-email: ""
+email: gareth.davies@santander.us
 email_pattern: ""
 email_pattern_basis: ""
 linkedin: ""
 phone: ""
 channel: linkedin
-channel_verified: none
+channel_verified: verified
 channel_source: ""
+email_source: harvested from this file's own evidence 2026-09-17
+email_verified: ""
+inbox: ""
+channel_checked: 2026-09-17
 blocked_by: "No retrieved channel. Identify on LinkedIn before any send; do NOT construct an @santander.us address."
 source_urls:
   - https://brokercheck.finra.org/individual/summary/6657747

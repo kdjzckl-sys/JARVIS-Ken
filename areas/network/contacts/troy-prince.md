@@ -15,7 +15,7 @@ last_touch: ""
 next_touch: 2026-09-30
 priority: high
 pirate_overlap: false
-email: troy@wallstreetbound.org
+email: ""
 email_pattern: ""
 email_pattern_basis: ""
 linkedin: "https://www.linkedin.com/in/troyaprincecaia/"
@@ -25,7 +25,7 @@ channel: inbox
 channel_source: "https://www.wallstreetbound.org/"
 channel_verified: verified
 channel_checked: 2026-09-10
-email_source: harvested from this file's own evidence 2026-09-17
+email_source: ""
 email_verified: ""
 source_urls:
   - https://www.wallstreetbound.org/team
@@ -182,6 +182,22 @@ run** — the closing paragraph is a real commitment, not a rhetorical one.
 **If no reply 6 weeks after the email goes out** — mark `dormant`. **Do not escalate
 to a named individual and do not try a constructed personal address.** Re-engage
 2027-01-12 on the new recruiting year.
+
+## ⛔ REVERTED 2026-09-17 — `troy@wallstreetbound.org` is the DISCARDED aggregator address
+
+The 2026-09-17 sweep harvested **`troy@wallstreetbound.org`** into `email:`, and then the draft
+renderer "upgraded" this contact's outbox entry from `info@wallstreetbound.org` to it. **Both moves
+are reverted.** This file already recorded, verbatim: *"A `troy@wallstreetbound.org` address surfaced
+on RocketReach and was DISCARDED. It was never retrieved from a first-party page. Do not use it. Do
+not construct it."*
+
+**The org inbox is not a fallback here, it is the CORRECT destination.** This file's own reasoning
+is that Wall Street Bound exists to help students exactly like Kenneth reach markets seats, so
+writing to its published inbox *is the intended path, not a circumvention* — a verdict this CRM has
+now reached three times on the same discriminator and treats as settled.
+
+So the renderer's generic-to-personal upgrade, which is right nearly everywhere, is **wrong here**:
+it traded a correct org route for an address the file had already refused.
 
 ## Touchpoints
 

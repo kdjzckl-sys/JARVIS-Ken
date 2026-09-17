@@ -23,7 +23,7 @@ email_pattern_basis: ""
 linkedin: ""
 phone: ""
 inbox: ""
-channel: email
+channel: x
 channel_source: ""
 channel_verified: verified
 channel_checked: 2026-09-17
@@ -87,6 +87,17 @@ behind Bader, matching the spacing Bader's own file used behind Quan, so the
 calendar half of the gate is honest. But the **binding half is throughput** —
 six queued touches sent — because a fourth cold consumer-AI founder note from
 someone who has never sent the first three is a campaign nobody is running.
+
+## Channel corrected 2026-09-17 — `email:` is accurate, but email is NOT the channel
+
+The sweep set `channel: email` purely because `email:` had a value. **`quinten@portola.ai` is
+genuinely retrieved and stays in the field** — it is not a guess and not a gate failure. But this
+file already ruled that **X is the correct surface** ("the platform where they're actually active,
+not LinkedIn by default") and that the `alt-ego` channel rule **bars cold email to a personal
+address**. `channel` is set to `x` accordingly.
+
+A populated `email:` answers "what is their address". It does not answer "what is the right way to
+reach them", and those are different questions. Nothing should infer the second from the first.
 
 ## Touchpoints
 

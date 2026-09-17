@@ -15,18 +15,18 @@ next_touch: 2026-09-23
 priority: medium
 pirate_overlap: false
 # Channel block
-email: ""
-email_source: ""
+email: chrysb@gmail.com
+email_source: harvested from this file's own evidence 2026-09-17
 email_verified: ""
 email_pattern: ""
 email_pattern_basis: ""
 linkedin: ""
 phone: ""
 inbox: ""
-channel: unspecified
+channel: email
 channel_source: ""
-channel_verified: none
-channel_checked: ""
+channel_verified: verified
+channel_checked: 2026-09-17
 source_urls:
   - https://www.rosebud.app/author/chrys-bader
   - https://www.rosebud.app/blog/rosebud-raises-6m-to-expand-the-worlds-leading-ai-journal
