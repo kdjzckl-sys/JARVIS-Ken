@@ -220,3 +220,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-09-17 17:58] extro ran — JARVIS/wiki/raw/agents/extro/2026-09-17-santander-cib-coverage-targets.md (turns=22, cost=$3.7348)
 - [2026-09-17 17:55] clipping ingested (auto): **Social Laws for Multi-agent Coordination in Stochastic Environments**
 [2026-09-17 18:15] hunter ran — JARVIS/wiki/raw/agents/hunter/2026-09-17-the-sweeps-only-net-new-was-already-killed.md (turns=12, cost=$11.1019)
+[2026-09-17 18:15] ferrari ran — JARVIS/wiki/raw/agents/ferrari/2026-09-17-erly-format-vs-follower-count-decode.md (turns=9, cost=$6.7052)
