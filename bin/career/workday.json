@@ -1,0 +1,53 @@
+{
+  "_comment": [
+    "Workday campus-requisition watches. Read by bin/career/workday.py. Class C: no keys.",
+    "",
+    "Every tenant/site pair here was PROBED and returned a jobs array. A wrong site 404s",
+    "silently and looks like 'no openings' — run `workday.py probe <tenant>` before adding",
+    "one, exactly as boards.json requires for Greenhouse/Ashby tokens.",
+    "",
+    "WHY WORKDAY AND NOT boards.py: the banks are not on Greenhouse or Ashby. Workday",
+    "publishes a public CXS JSON endpoint per tenant and that is the whole surface.",
+    "",
+    "WHY searchText AND NOT a title filter: the search is server-side, so a narrow term",
+    "costs one request instead of paging 1,000+ reqs. The cost of a narrow term is a miss —",
+    "keep the terms BROAD and let the human read the body. 'Sophomore' alone would have",
+    "missed Santander's 2027 Summer Associate req, which is why '2027' is watched too.",
+    "",
+    "2026-09-17: santander/SantanderCareers probed OK, 1,070 reqs. searchText '2027' went",
+    "0 -> 1 inside one day and surfaced Req1613138 (2027 IB Summer Associate, New York,",
+    "posted 2026-09-17). 'Sophomore' still returns 0 — that is the one being waited on."
+  ],
+  "watches": [
+    {
+      "id": "santander-sophomore",
+      "employer": "Santander US CIB",
+      "tenant": "santander",
+      "site": "SantanderCareers",
+      "pod": "wd3",
+      "searchText": "Sophomore",
+      "note": "THE watch. areas/career/roles/santander-cib-sophomore-summer-analyst.md — window stated Sep 2026 - Oct 2026 at month granularity, no day-level date published anywhere. Returned 0 on 2026-09-17.",
+      "paused": false
+    },
+    {
+      "id": "santander-2027",
+      "employer": "Santander US CIB",
+      "tenant": "santander",
+      "site": "SantanderCareers",
+      "pod": "wd3",
+      "searchText": "2027",
+      "note": "The cycle-level watch. Santander posted its 2027 junior IB req ~5 weeks before its own published window opened (Bentley CareerEdge, 2025-12-01 against a published Jan 4 open). A published month is a hint, not a starting gun.",
+      "paused": false
+    },
+    {
+      "id": "santander-summer-analyst",
+      "employer": "Santander US CIB",
+      "tenant": "santander",
+      "site": "SantanderCareers",
+      "pod": "wd3",
+      "searchText": "Summer Analyst",
+      "note": "Catches the junior CIB Summer Analyst programme (published window Jan 2027 - Mar 2027) — the penultimate-summer flagship that INCLUDES the Markets/S&T desk. Four months out and not on the board as its own role file yet.",
+      "paused": false
+    }
+  ]
+}
