@@ -2,7 +2,7 @@
 description: The S&T outreach learning layer — score a cold message against the mass, check the ask against what that seat can actually do, and freeze the features so the lane can eventually learn. Class C, deterministic, no spend.
 ---
 
-# /pitch [status | queue | templates | levels | freeze | learn | check | score]
+# /pitch [status | queue | templates | levels | freeze | learn | followups | check | score]
 
 The measurement layer under S&T cold outreach. It answers one question — *is this
 distinguishable from the 10,000 other student emails this person gets* — with
@@ -37,8 +37,13 @@ pipeline; this owns the copy and the level model.
 6. **learn** — `py -3 cli.py learn [--power]`. What the outcome ledger knows.
    With zero sends it prints zeros and explains why; do not editorialise that
    into a hedge.
-7. **check** — `py -3 cli.py check`. Lexicon citations plus the template gate.
-8. **score** — `py -3 cli.py score <file> --level <seat>` for an ad-hoc draft.
+7. **followups** — `py -3 cli.py followups`. What is due at +5 and +10 business
+   days, and what has hit the two-follow-up cap. Record one with
+   `py -3 cli.py followups --sent <id>`. **Report the CLOSED list as a result,
+   not as a gap** — stopping at two is the finding, because the measured series
+   (4.1% → 6.6% → 6.9%) shows the third follow-up returning nothing.
+8. **check** — `py -3 cli.py check`. Lexicon citations plus the template gate.
+9. **score** — `py -3 cli.py score <file> --level <seat>` for an ad-hoc draft.
 
 ## Rules
 - **Never quote a reply rate this layer did not measure.** The published numbers

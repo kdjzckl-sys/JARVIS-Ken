@@ -94,8 +94,8 @@ def schedule(today=None):
 
     `followups_sent` is read from the outcome ledger if it is there and
     otherwise assumed zero -- the ledger records the first touch, and a
-    follow-up is recorded by re-running mark_sent with --followup. A missing
-    count reads as zero rather than as unknown, because zero is the state that
+    follow-up is recorded with `cli.py followups --sent <id>`. A missing count
+    reads as zero rather than as unknown, because zero is the state that
     produces an action and unknown produces nothing.
     """
     today = today or dt.date.today()

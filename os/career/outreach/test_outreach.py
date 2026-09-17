@@ -15,6 +15,21 @@ sys.path.insert(0, str(HERE))
 
 import score as sc  # noqa: E402
 
+import followups as fu  # noqa: E402
+
+
+def _schedule(rows, today=None):
+    """Run the scheduler against a synthetic ledger, never the real one."""
+    import datetime as _dt, json as _json, tempfile, pathlib as _pl
+    tmp = _pl.Path(tempfile.gettempdir()) / "outreach-fu-test.jsonl"
+    tmp.write_text("\n".join(_json.dumps(r) for r in rows), encoding="utf-8")
+    real, fu.OUTCOMES = fu.OUTCOMES, tmp
+    try:
+        return fu.schedule(today or _dt.date(2026, 9, 17))
+    finally:
+        fu.OUTCOMES = real
+
+
 LEX = sc.Lexicon(HERE / "mass.json")
 LEVELS = json.loads((HERE / "levels.json").read_text(encoding="utf-8"))
 TH = LEVELS["thresholds"]
@@ -228,6 +243,53 @@ def test_the_desk_phrase_survives_even_though_its_words_do_not():
     """A multi-word desk name is specific even when each word is generic."""
     a = sc.anchors_for("jody-parker")
     assert any(" " in x for x in a)
+
+
+# --- the follow-up cadence -------------------------------------------------
+
+def test_the_cadence_never_lands_on_a_weekend():
+    """+5 and +10 BUSINESS days. A calendar-day cadence puts the first follow-up
+    on a Saturday roughly two times in seven, into an inbox that does not exist
+    on a Saturday."""
+    import datetime as _dt
+    for start in (_dt.date(2026, 9, 1) + _dt.timedelta(days=i) for i in range(14)):
+        for step in (5, 10):
+            assert fu.business_days_after(start, step).weekday() < 5
+
+
+def test_the_cadence_stops_at_two():
+    """The measured series is 4.1% -> 6.6% -> 6.9%, then flat. The stop is the
+    useful half: a third follow-up is spend with no measured return."""
+    assert fu.CAP == 2
+    rows = _schedule([{"id": "x", "sent_at": "2026-08-20", "followups_sent": 2}])
+    assert rows[0]["state"] == "closed"
+    assert rows[0]["next_step"] is None
+
+
+def test_a_reply_ends_the_sequence():
+    rows = _schedule([{"id": "x", "sent_at": "2026-09-01",
+                       "replied_at": "2026-09-03"}])
+    assert rows[0]["state"] == "answered"
+
+
+def test_the_first_follow_up_comes_due_five_business_days_later():
+    rows = _schedule([{"id": "x", "sent_at": "2026-09-04"}],
+                     today=__import__("datetime").date(2026, 9, 11))
+    assert rows[0]["next_step"] == "followup-t1"
+    assert rows[0]["due"] == "2026-09-11"
+    assert rows[0]["state"] == "due"
+
+
+def test_a_follow_up_to_an_unrecorded_send_is_refused():
+    """A follow-up counted against a send with no denominator would make the
+    reply rate look better than it is."""
+    import io, contextlib
+    buf = io.StringIO()
+    with contextlib.redirect_stdout(buf):
+        rc = fu.record(["nobody-on-file"])
+    assert rc == 1
+    assert "no send on record" in buf.getvalue() or "empty" in buf.getvalue()
+
 
 def _main():
     fns = [(n, f) for n, f in sorted(globals().items())
