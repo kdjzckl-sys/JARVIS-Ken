@@ -37,6 +37,7 @@ import {
   type Priority,
 } from "@/config/pipelines";
 import { sortLeads } from "./leadOrder.mjs";
+import { diagnosticRank, type DiagnosticFit } from "@/lib/diagnostic";
 
 /* ────────────────────────────── calling window ────────────────────────────── */
 
@@ -220,6 +221,13 @@ export interface CallTarget {
    * names is a valid thing to ask for.
    */
   sharesNumberWith: string[];
+  /**
+   * Cycle Diagnostic volume fit, joined from the gate's sidecar. `undefined`
+   * means the gate has not scored this firm (it is not in the RE segment, or
+   * the gate has not run) -- which is different from UNKNOWN, where it ran and
+   * found no size signal. Absent on screen rather than guessed at.
+   */
+  diagnostic?: DiagnosticFit;
 }
 
 export interface QueueOptions {
@@ -257,6 +265,23 @@ export interface QueueOptions {
    * useful for a caller that genuinely wants one cross-stage sequence.
    */
   groupByStage?: boolean;
+  /**
+   * Restrict to one Cycle Diagnostic tier, or `"actionable"` for PASS+LIKELY.
+   *
+   * UNKNOWN is deliberately reachable as its own view: it is 433 of 488 firms
+   * and it is a CALL QUEUE, not a reject pile -- one discovery question settles
+   * each record, and that answer is the only thing that drains the tier. A
+   * filter that offered only "actionable" would quietly write off 89% of the
+   * book as if the gate had judged it, when the gate explicitly did not.
+   */
+  diagnosticTier?: "actionable" | "PASS" | "LIKELY" | "UNKNOWN" | "FAIL";
+  /**
+   * Order by diagnostic tier first. Applied as a STABLE re-sort on top of the
+   * normal order, so within a tier the existing ranking -- Kenneth's manual
+   * R/Y/G included -- is untouched. Off by default: the standing work order is
+   * not the diagnostic's to reorder.
+   */
+  diagnosticOrder?: boolean;
   limit?: number;
 }
 
@@ -300,6 +325,13 @@ export function buildQueue(
    * `main-line`; the acceptance rule lives in lib/enrichment.ts.
    */
   enrichedPhones: Map<string, { value: string; confidence: string }> = new Map(),
+  /**
+   * Cycle Diagnostic sidecar: deal id -> volume tier. Same join reason as
+   * `enrichedPhones` -- the gate never writes deals.json, so without this the
+   * tier is computed into a file nothing reads. Empty map = no badges, and the
+   * console works exactly as it did before.
+   */
+  diagnostic: Map<string, DiagnosticFit> = new Map(),
 ): CallTarget[] {
   const stages = PIPELINES.auctus.stages;
   const stageIndex = new Map(stages.map((s, i) => [s.key, i]));
@@ -371,6 +403,7 @@ export function buildQueue(
       attemptsLogged: attempts,
       tollFree: isTollFree(phone),
       sharesNumberWith: [],
+      diagnostic: diagnostic.get(deal.id),
     });
   }
 
@@ -396,6 +429,30 @@ export function buildQueue(
    * `autoPriorityScore` inside the comparator, which would run it O(n log n)
    * times for an identical answer.
    */
+  /**
+   * Cycle Diagnostic tier filter, applied BEFORE the sort so every count the
+   * console shows against a tier is exactly the rows that tier renders.
+   *
+   * A firm the gate never scored has no tier. It is dropped from a tier view
+   * rather than swept into UNKNOWN, because "the gate found no size signal" and
+   * "the gate never looked at this firm" are different facts and only one of
+   * them is a call worth making off this list.
+   */
+  if (opts.diagnosticTier) {
+    const want = opts.diagnosticTier;
+    const keep = (t: CallTarget) =>
+      want === "actionable"
+        ? t.diagnostic?.tier === "PASS" || t.diagnostic?.tier === "LIKELY"
+        : t.diagnostic?.tier === want;
+    const survivors = new Set(out.filter(keep).map((t) => t.id));
+    for (let i = out.length - 1; i >= 0; i -= 1) {
+      if (!survivors.has(out[i].id)) out.splice(i, 1);
+    }
+    for (let i = kept.length - 1; i >= 0; i -= 1) {
+      if (!survivors.has(kept[i].id)) kept.splice(i, 1);
+    }
+  }
+
   const rowById = new Map(out.map((t) => [t.id, t]));
   const ordered = sortLeads(kept, {
     hasPhone: () => true,
@@ -406,6 +463,25 @@ export function buildQueue(
     .filter((t): t is CallTarget => Boolean(t));
   out.length = 0;
   out.push(...ordered);
+
+  /**
+   * Diagnostic ordering, as a STABLE re-sort on top of the order above rather
+   * than a change to the comparator. Within a tier the existing ranking is
+   * byte-for-byte what it was, Kenneth's manual R/Y/G included -- the standing
+   * work order is not this feature's to rewrite, and a sort that quietly
+   * outranked a hand-set Red flag is exactly the drift the comparator comment
+   * above was written about.
+   */
+  if (opts.diagnosticOrder) {
+    const decorated = out.map((t, i) => ({ t, i }));
+    decorated.sort(
+      (a, b) =>
+        diagnosticRank(b.t.diagnostic) - diagnosticRank(a.t.diagnostic) || a.i - b.i,
+    );
+    const resorted = decorated.map((d) => d.t);
+    out.length = 0;
+    out.push(...resorted);
+  }
 
   /**
    * COLLAPSE SHARED SWITCHBOARDS.

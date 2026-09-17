@@ -4,7 +4,7 @@ role: Corporate & Investment Banking Sophomore Summer Analyst Program
 lane: corp-dev
 status: watch
 term: Summer 2027 — 10 weeks, paid, New York
-class_years: "stated: none on any live Santander page. GPA 3.5 floor and 4-year-undergrad language come from .edu reposts of PRIOR-cycle reqs, not from a live first-party page"
+class_years: "stated: none on any live Santander page. PRIOR-CYCLE req text (2025 sophomore, aggregator mirror) read 'four-year program with an expected graduation date between either December 2026 or May 2027' + 'Cumulative GPA is 3.5 or above'. Pattern projects to Dec 2028 / May-June 2029 for the Summer 2027 cycle - i.e. Kenneth exactly. INFERRED, not stated."
 eligible: unclear
 location: New York City (Madison Ave)
 opens: ""
@@ -27,7 +27,7 @@ ats: ""
 reviewed: ""
 sourced: 2026-08-31
 applied: ""
-revisit: 2026-09-21
+revisit: 2026-09-18
 ---
 
 # Santander US — CIB Sophomore Summer Analyst Program
@@ -118,6 +118,68 @@ opening January 2027 is Kenneth's **penultimate-summer flagship cycle**, and it 
 includes the **Markets (Sales & Trading)** desk — the compass lane. It is four months out and it
 is not on this board as its own file yet.
 
+## What the PRIOR-cycle requisition actually said
+
+Recovered 2026-09-17 from an aggregator mirror of the **2025** sophomore req (the 2026 req,
+`Req1493623`, could not be recovered — archive.org was offline all pass and every .edu mirror has
+been purged). **Verbatim Santander boilerplate, aggregator host — `inferred`, not `verified`.
+Prior cycle. This is context for what to expect, NOT this cycle's rule.**
+
+- **Graduation:** *"An undergraduate student in a four-year program with an expected graduation
+  date between either December 2026 or May 2027."*
+- **GPA:** *"Cumulative GPA is 3.5 or above."*
+- **Pay:** *"The base hourly pay range for this position is $52.88/hr."* Plus: *"our internship
+  program does not offer any relocation assistance."*
+- **Structure:** *"During our 10-week Sophomore Summer Internship Program, beginning in June
+  2025…"* Mentor pairing explicit.
+- **Coverage groups, verbatim** — the sophomore reqs publish this list and the junior reqs do not:
+  *"Consumer & Retail, Industrials, Energy and Energy Transition, Equity Capital Markets,
+  Financial Institutions, Financial Sponsors, Healthcare, Leveraged Finance, Technology, Media &
+  Telecommunications, Mergers & Acquisitions, and Real Estate, Gaming & Lodging."*
+- **Conversion to the junior class: NOT PUBLISHED.** The complete req body contains no
+  return-offer, conversion or priority sentence. The nearest language is marketing — *"Our program
+  is designed to get you on the right path to the next level"* and *"we promote internal mobility
+  both locally and globally."* **Unpublished, not denied.** Do not let a packet or an outreach
+  message imply this feeds the junior seat.
+- **No essay prompts, no HireVue, no assessment, no transcript requirement** anywhere in the body.
+
+**The class-year projection.** The 2025 sophomore req targeted Dec 2026 / May 2027 graduates; the
+2027 **junior** req targets May/June 2028. The sophomore and junior programmes recruit the same
+class one year apart. **A Summer 2027 sophomore req should therefore target Dec 2028 / May–June
+2029 graduates — Kenneth's class exactly.** `inferred` from two verified cycles. Strong pattern,
+still an inference; it does not go in a packet as a quoted requirement.
+
+## The application process — and one habit that matters more than the window
+
+**First-party, verified** (`https://www.santandercareers.com/how-to-apply`): the whole process is
+**online application → phone screen → interviews**, and *"Applications usually take about ten to
+fifteen minutes to complete."*
+
+**No HireVue. No recorded video. No timed assessment (no Suited, Pymetrics, HackerRank). No essay
+bank. No transcript requirement.** Not on the process page, and not in any of the four complete req
+bodies recovered. A ten-to-fifteen-minute application is inconsistent with an essay-gated flow.
+**Resubmission / multi-application policy: not published** — though IB-NY, IB-LA, IB-SF, Markets
+and Corporate Banking are each a separate requisition, so multi-applying is at minimum mechanically
+possible.
+
+> ### SANTANDER POSTS REQS BEFORE ITS OWN PUBLISHED WINDOW OPENS
+> The **2027 junior IB Summer Analyst** req carried a published window of **January 4 – March 13,
+> 2026**. Bentley's CareerEdge blogged the live posting on **2025-12-01** — roughly **five weeks
+> early** — and the coach's own warning was that *"it might not stay up long."*
+>
+> **So "September 2026 – October 2026" is not a starting gun, it is a hint.** The check starts now,
+> not on September 29. `revisit: 2026-09-18`, and the poll is one unauthenticated request:
+> `POST santander.wd3.myworkdayjobs.com/wday/cxs/santander/SantanderCareers/jobs` with
+> `{"searchText":"Sophomore"}` — clean JSON, no login, no render wall. **That single poll is the
+> entire monitoring solution for this role.**
+
+**One unconfirmed deadline, recorded so it is not lost and not trusted.** A search snippet for the
+**2027 Markets (S&T)** req carried *"Applications must be submitted directly in Workday by Monday,
+February 2nd at 5:00pm ET"* — which would mean the S&T lane closed ~6 weeks before santander.com's
+published March 13 date. **Snippet only; no retrievable page carries the sentence; an exact-phrase
+search returned nothing.** `unverified`. It is not on this board as a date. It matters only as a
+warning that a Santander lane can close well before the published window ends.
+
 ## Target schools and the front door
 
 **No published target-school list.** Nothing on santander.com, santandercareers.com or
@@ -184,6 +246,13 @@ against a programme page that publishes four sentences would be inventing the po
   domain, two stores, one stale. **The programme is running; the requisition is not up yet** —
   Workday returns 0 for both "Sophomore" and "2027", and both prior 2027 reqs 404. Re-laned
   `s-and-t` → `corp-dev` (sophomore programme is IB Division only). Score 62 → 66. No target-school
-  list published; no US diversity feeder; no Santander contact in a 248-file CRM. **`revisit` held
-  at 2026-09-21 and the check must be DAILY from that date** — the historical window is two weeks
-  long and no day-level date is published.
+  list published; no US diversity feeder; no Santander contact in a 248-file CRM.
+- 2026-09-17 — **Prior-cycle req text recovered; `revisit` PULLED IN 2026-09-21 → 2026-09-18.**
+  The 2025 sophomore req (aggregator mirror, `inferred`) gives grad Dec 2026/May 2027, GPA 3.5+,
+  $52.88/hr, 10 weeks from June, the full coverage-group list, **and no conversion language at
+  all.** First-party process page confirms **no HireVue, no assessment, no essays** — application
+  is 10–15 minutes. **The reason the date moved: Santander posted the 2027 junior req roughly five
+  weeks before its own published window opened** (Bentley, 2025-12-01, against a published Jan 4
+  open). A published month is a hint, not a starting gun — **poll Workday daily from now.**
+  `Req1493623` (2026 sophomore) remains unrecovered; archive.org was offline for the whole pass and
+  every .edu mirror is purged. **Retry that one lane when the Internet Archive is back.**

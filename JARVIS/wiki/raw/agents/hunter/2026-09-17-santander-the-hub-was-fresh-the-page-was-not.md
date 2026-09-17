@@ -208,18 +208,80 @@ evidence a thing is closed.** Needs one look in a real browser. `unknown`
 
 ---
 
-## 6. Application quirks
+## 6. Application quirks — answered, and the answer is "there aren't any"
 
-**Nothing is published on a live Santander page** — no essay prompts, no assessment notice, no
-resubmission policy. The detail page has no application section at all. A parallel recovery pass
-on prior-cycle requisition text was run; **archive.org was returning "Temporarily Offline" for the
-duration of this pass**, which removes the main route to retired req bodies. Anything recovered
-from aggregator copy is prior-cycle and is labelled as such in the role file rather than boarded
-as this cycle's rule. `unknown`
+**First-party, verified** (`https://www.santandercareers.com/how-to-apply`): the entire process is
+**online application → phone screen → interviews**, and *"Applications usually take about ten to
+fifteen minutes to complete."*
 
-What *is* structurally known: the application is a **public Workday submission** on tenant
-`santander`, site `SantanderCareers` — so expect a Workday account, a resume upload and Workday's
-standard question set, and expect the req URL to carry a `Req` number that can be re-verified.
+**No HireVue. No recorded video. No timed assessment — no Suited, no Pymetrics, no HackerRank. No
+essay bank. No transcript requirement.** Not on the process page, and not in any of the four
+complete requisition bodies recovered this pass. A ten-to-fifteen-minute application is
+inconsistent with an essay-gated flow, which corroborates the absence rather than merely failing
+to find one. **Resubmission / multi-application policy: not published** — though IB-NY, IB-LA,
+IB-SF, Markets and Corporate Banking are each a *separate* requisition, so multi-applying is at
+minimum mechanically possible. `verified` for the absence of assessments; `unknown` for
+resubmission policy.
+
+**This is a good finding for Kenneth specifically.** The thing that stops him applying is the
+short-answer tax, and on this employer there isn't one. The cost is a Workday account and a resume
+upload.
+
+### The habit that matters more than the window
+
+> **Santander posts requisitions before its own published window opens.**
+> The **2027 junior IB Summer Analyst** req carried a published window of **January 4 – March 13,
+> 2026**. Bentley's CareerEdge blogged the *live* posting on **2025-12-01** — about **five weeks
+> early** — with the coach's own warning that *"it might not stay up long."*
+
+So **"September 2026 – October 2026" is a hint, not a starting gun.** The monitoring changes
+accordingly: `revisit` pulled in from **2026-09-21 → 2026-09-18**, and the poll is one
+unauthenticated request that needs no browser and hits no render wall:
+
+```
+POST santander.wd3.myworkdayjobs.com/wday/cxs/santander/SantanderCareers/jobs
+{"appliedFacets":{},"limit":20,"offset":0,"searchText":"Sophomore"}
+```
+
+**That single poll is the entire monitoring solution for this role.**
+
+### One unconfirmed deadline — recorded, not trusted
+
+A search snippet for the **2027 Markets (S&T)** req carried *"Applications must be submitted
+directly in Workday by Monday, February 2nd at 5:00pm ET"* — which would mean the S&T lane closed
+**~6 weeks before** santander.com's published March 13 date. **Snippet only. No retrievable page
+carries the sentence; an exact-phrase search returned nothing.** `unverified`, **not boarded as a
+date.** It earns its place here only as a warning: a Santander lane can shut well before the
+published window ends.
+
+## 6b. What the prior-cycle requisition said
+
+The **2026** sophomore req (`Req1493623`) could **not** be recovered — archive.org returned
+"Temporarily Offline" for the entire pass and every .edu mirror (Cornell, MIT, Harvard, Kelley) is
+now 404/410. **That lane should be retried when the Internet Archive is back.**
+
+The **2025** sophomore req was recovered in full from an aggregator mirror — verbatim Santander
+boilerplate, aggregator host, so **`inferred`, prior cycle, not this cycle's rule**:
+
+- *"An undergraduate student in a four-year program with an expected graduation date between
+  either December 2026 or May 2027."*
+- *"Cumulative GPA is 3.5 or above."*
+- *"The base hourly pay range for this position is $52.88/hr."* · no relocation assistance.
+- *"During our 10-week Sophomore Summer Internship Program, beginning in June 2025…"*
+- **Coverage groups — the sophomore reqs publish this and the junior reqs don't:** *"Consumer &
+  Retail, Industrials, Energy and Energy Transition, Equity Capital Markets, Financial
+  Institutions, Financial Sponsors, Healthcare, Leveraged Finance, Technology, Media &
+  Telecommunications, Mergers & Acquisitions, and Real Estate, Gaming & Lodging."*
+- **Conversion: NOT PUBLISHED.** Two complete sophomore bodies and one complete junior body
+  contain **no** return-offer, conversion or priority sentence. The nearest language is marketing
+  — *"designed to get you on the right path to the next level."* **Unpublished, not denied** — and
+  no packet or outreach line may imply the sophomore seat feeds the junior class.
+
+**The class-year projection.** 2025 sophomore targeted Dec 2026 / May 2027 grads; the 2027 junior
+req targets May/June 2028. The two programmes recruit the same class one year apart. **A Summer
+2027 sophomore req should therefore target Dec 2028 / May–June 2029 — Kenneth's class exactly.**
+`inferred` from two verified cycles. A strong pattern, still an inference; it does not enter a
+packet as a quoted requirement.
 
 ---
 

@@ -322,7 +322,10 @@ def report_show(manifests, oid):
           + (f"   target {ns['target']}" if ns.get("target") else ""))
     if ns.get("current"):
         print(f"  current      {ns['current']}")
-    print(f"  chief of staff  {m.get('chief_of_staff') or '-- VACANT'}")
+    _cos = m.get("chief_of_staff") or "-- VACANT"
+    if m.get("chief_of_staff_acting"):
+        _cos += "  (ACTING -- covered, not filled)"
+    print(f"  chief of staff  {_cos}")
     if m.get("chief_of_staff_note"):
         print(f"      {m['chief_of_staff_note']}")
     print(f"  class        {m.get('class','?')} -- {m.get('class_reason','')}")

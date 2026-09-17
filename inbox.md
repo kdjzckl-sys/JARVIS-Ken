@@ -233,3 +233,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - [2026-09-16 20:12] feed-puller dropped 5 new clipping(s) into the triage queue
 - [2026-09-16 20:16] clipping ingested (auto): **MiCRo: Mixture Modeling and Context-aware Routing for Personalized Preference Learning**
 - [reels] Alt. Ego re-render COMPLETE: all 41 reels current, covers exported. Nothing is blocking a post. (2026-09-17)
+- [routing] RATIFY OR REJECT: `loop:enterprise-fortune-targets` has a hand-pinned `claude-sonnet-5` with no entry in `routing/policy.json` — the one drift finding from `os/registry.py check`. Staged block + both clean end states in `routing/proposals/2026-09-17-enterprise-fortune-targets.json`. Behaviourally a no-op (the pin already equals `goal-runner:default`); the risk is that the hand-pin stays behind the day the council moves that default. No agent can commit this — it needs you. (2026-09-17)

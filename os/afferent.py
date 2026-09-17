@@ -114,9 +114,19 @@ OWNER_OVERRIDE = {
     "areas/sales-trainer": "auctus",
 }
 
-# Extra stores that are not named performance.jsonl but hold outcome rows.
+# Extra stores that are not named performance.jsonl but hold decision or
+# outcome rows. The reels corpora are listed deliberately even though every
+# field in them is self-computed: a closed loop whose only input is another
+# script in the same repo is the exact shape this tool exists to make visible,
+# and leaving it out would flatter the count.
 EXTRA_STORES = [
     "areas/sales-trainer/ground-truth/calls.jsonl",
+    "areas/learning/reels/corpus.jsonl",
+    "areas/learning/brand-reels/corpus.jsonl",
+    "areas/alt-ego/pattern-library.jsonl",
+    "areas/auctus/pattern-library.jsonl",
+    "areas/learning/altego-ui/pattern-library.jsonl",
+    "areas/auctus/intent/signals.jsonl",
 ]
 
 
@@ -172,7 +182,9 @@ def measure(path, cutoff):
         "ext_pos": 0, "ext_neg": 0, "last": None, "sources": {},
     }
     for r in rows:
-        d = as_date(r.get("decided") or r.get("date") or r.get("posted"))
+        d = as_date(r.get("decided") or r.get("date") or r.get("posted")
+                    or r.get("observed") or r.get("collected")
+                    or r.get("created_at") or r.get("generated"))
         if d and (st["last"] is None or d > st["last"]):
             st["last"] = d
         in_window = d is not None and d >= cutoff
@@ -221,6 +233,13 @@ def measure(path, cutoff):
                 st["neg"] += 1
                 if is_ext:
                     st["ext_neg"] += 1
+    # A snapshot store carries no per-row date. Fall back to file mtime so a
+    # frozen corpus reports its staleness instead of reading as "never" -- a
+    # store that looks like it was never written is easy to dismiss; one that
+    # says 49 days is a finding.
+    if st["last"] is None and os.path.isfile(path):
+        st["last"] = datetime.date.fromtimestamp(os.path.getmtime(path))
+        st["mtime_only"] = True
     return st
 
 

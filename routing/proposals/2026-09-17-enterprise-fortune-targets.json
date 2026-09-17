@@ -1,0 +1,44 @@
+{
+  "_what_this_is": "A STAGED routing proposal. It is NOT live. routing/apply.ps1 never reads this directory -- it reads routing/policy.json only. Nothing here affects a dispatch until Kenneth copies the `workload` block below into policy.json's `workloads` map and runs `routing/apply.ps1` himself.",
+  "_why_it_is_not_already_in_policy_json": "CLAUDE.md section 8 and routing/COUNCIL.md: the council stages, Kenneth ratifies, no agent commits a route change. policy.json already carries ratified_by_kenneth = true, and apply.ps1 does NOT filter on a per-entry status -- it applies every entry with type 'loop' and a config path. So an entry written into policy.json by an agent would inherit the file's ratified flag and go live on the next commit run. That is precisely the thing the rule forbids, so the block sits here instead.",
+
+  "staged": "2026-09-17",
+  "staged_by": "JARVIS (kernel), from the os/registry.py check drift finding",
+  "workload_id": "loop:enterprise-fortune-targets",
+
+  "finding": {
+    "source": "python os/registry.py check",
+    "text": "loop 'enterprise-fortune-targets' (os/auctus) is goal-dispatched -- it inherits goal-runner:default (Class A), but its own pin 'claude-sonnet-5' was never put to the council",
+    "reading": "The loop is NOT ungoverned. It is goal-dispatched via goals/enterprise-fortune-targets.md, so it inherits goal-runner:default, which is itself ratified Class A. What is unratified is the model pinned inside bin/loops/configs/enterprise-fortune-targets.loop.json. Note also that this config has no .pre-sonnet5.bak sibling, unlike every other loop config in that directory -- routing/apply.ps1 has never written it. It was pinned by hand, outside the council."
+  },
+
+  "behavioural_impact_if_ratified": "NONE. The hand-pin is 'claude-sonnet-5' and goal-runner:default's current model is also 'claude-sonnet-5'. The two already agree on the value. Ratifying this changes no dispatch -- it makes an implicit pin explicit, gives it a recorded class, and clears the drift finding. If the council ever moves goal-runner:default off sonnet-5, THAT is when this matters: today the hand-pin would silently stay behind, which is the actual risk being closed.",
+
+  "workload": {
+    "loop:enterprise-fortune-targets": {
+      "type": "loop",
+      "config": "bin/loops/configs/enterprise-fortune-targets.loop.json",
+      "agent": "bmw",
+      "class": "A",
+      "class_reason": "Enterprise/Fortune target lists with named decision-makers and direct phone numbers -- prospect PII throughout. Also inherits Class A from goal-runner:default, which dispatches it.",
+      "current": { "model": "claude-sonnet-5" },
+      "route": "sonnet-5",
+      "effort": "medium",
+      "optimize": true,
+      "rationale": "Production build/list work, which routing law puts on Sonnet 5. Matches the model already pinned by hand in the config and the model goal-runner:default resolves to, so ratifying is a no-op on behaviour and a gain on traceability.",
+      "status": "staged",
+      "staged": { "date": "2026-09-17", "by": "JARVIS", "note": "Never applied. Awaiting Kenneth." }
+    }
+  },
+
+  "how_to_ratify": [
+    "1. Read the block above and decide whether sonnet-5 / effort medium is right for this loop.",
+    "2. Copy the contents of `workload` into routing/policy.json's `workloads` map.",
+    "3. Change its `status` from 'staged' to 'applied' only AFTER step 4 succeeds.",
+    "4. Run: powershell -NoProfile -ExecutionPolicy Bypass -File routing/apply.ps1   (dry-run first, then -Commit)",
+    "5. Run: python os/registry.py check --strict   -- the drift finding should be gone.",
+    "6. Delete this file, or leave it as the record of what was proposed."
+  ],
+
+  "if_rejected": "Remove the `model` key from bin/loops/configs/enterprise-fortune-targets.loop.json entirely. The loop then takes goal-runner:default at dispatch time with nothing pinned behind it, which is the other clean end state. Do NOT leave the hand-pin in place without a policy entry -- that is the current drift."
+}

@@ -30,7 +30,13 @@ is a lane inside another OS, not an OS.
 2. **A north star** — one metric it is trying to move, that belongs to it and not
    to a neighbour.
 3. **A chief of staff** — the agent that synthesizes and steers it. May be
-   vacant, and a vacancy is reported, not hidden.
+   vacant, and a vacancy is reported, not hidden. It may also be **acting** —
+   covered by an agent whose day job is elsewhere. Acting is not filled, and it
+   gets its own block in `registry.py` output rather than disappearing into the
+   filled column, because a finding that closes itself the moment someone puts a
+   name in a field is not a finding. `chief_of_staff_acting: true` is what marks
+   it. Career and Self are both acting under `chairman` as of 2026-09-17
+   (`decisions/2026-09-17-chairman-acting-cos-career-self.md`).
 4. **Its own state** — areas, stores, ledgers that are its to write.
 5. **Its own loops** — work that runs whether or not Kenneth is looking.
 
@@ -40,9 +46,9 @@ is a lane inside another OS, not an OS.
 |---|---|---|---|
 | **auctus** | Turn AI-ops work into cashflow | qualified calls / week | rolls |
 | **altego** | Build the identity-intelligence platform to beta | Instagram reach | maybach |
-| **career** | Convert the work into an S&T seat | live recruiting conversations | *vacant* |
+| **career** | Convert the work into an S&T seat | live recruiting conversations | chairman *(acting)* |
 | **forge** | Ship and gate everything the others run on | verified increments · zero P0/P1 escapes | ultron |
-| **self** | Keep the operator able to run all four | non-negotiables held / week | *vacant* |
+| **self** | Keep the operator able to run all four | non-negotiables held / week | chairman *(acting)* |
 
 ---
 
@@ -152,7 +158,20 @@ python os/health.py --os auctus       # one OS, with its agent roster
 
 # test_health.py -- pins the usage-log format and the attribution chain
 python os/test_health.py
+
+# afferent.py -- did anything COME BACK? (reads the outcome stores)
+python os/afferent.py                 # all five: wrapper / instrumented / learning
+python os/afferent.py --os auctus     # one OS's stores, with label provenance
+python os/afferent.py --strict        # exit 1 if any OS has no external signal
 ```
+
+`afferent.py` is the third question. Registry says who should be doing what;
+health says who did it and what it cost; afferent says whether reality ever
+answered. An OS can be fully declared, fully staffed, busy every day, and still
+learn nothing -- because every label it resolves was written by another agent in
+this repo. First pass on 2026-09-17: 1,586 decision rows in 30 days, 329 labeled,
+**64 labeled against anything outside this repo**, all 64 from one store that was
+mined out of old prose rather than collected. Constitution: `os/AFFERENT.md`.
 
 `runtime/agent-usage.log` has **seven writers across two languages** and no shared
 schema. A parser reading seven independent writers is the join most likely to

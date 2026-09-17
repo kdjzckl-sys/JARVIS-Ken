@@ -20,24 +20,48 @@ Constitution: `os/README.md`. Manifests: `os/<id>/os.json`.
 | `kernel` | `python os/registry.py show kernel` — what JARVIS keeps and never delegates |
 | `health` | `python os/health.py` — what actually ran, what it cost, what broke |
 | `health <os-id>` | `python os/health.py --os <id>` — one OS's agent roster, live |
+| `afferent` | `python os/afferent.py` — did anything come back? wrapper / instrumented / learning per OS |
+| `afferent <os-id>` | `python os/afferent.py --os <id>` — one OS's outcome stores, with label provenance |
 
 All Class C — no model, no key, no cost. Safe to run on every question.
 
-**`registry` and `health` answer different questions and you usually want both.**
-The registry reads the manifests — who is *supposed* to be doing what. Health
-reads `runtime/agent-usage.log` — who actually did it. A clean registry with a
-silent agent is a fleet that looks right on paper and isn't running.
+**The three answer different questions and you usually want all three.** The
+registry reads the manifests — who is *supposed* to be doing what. Health reads
+`runtime/agent-usage.log` — who actually did it, and what it cost. Afferent reads
+the outcome stores — whether anything came back. A clean registry with a silent
+agent is a fleet that looks right on paper and isn't running. A busy fleet with
+no afferent signal is a fleet talking to itself: it spends, it produces, and it
+cannot get better with use, because nothing about the world reaches it.
+
+**Afferent counts provenance, not fill rate.** The healthiest-looking store in
+the repo is 99.9% "measured" and 100% of those labels come from a sibling agent's
+gate — one model grading another. A proxy label is never summed with an external
+one, and a single-class resolved set scores INSTRUMENTED, not LEARNING, however
+large it is. Constitution: `os/AFFERENT.md`.
 
 ## How to read the output
 
-**A VACANT chief of staff is a finding, not a formatting artifact.** Auctus has
-rolls and Alt. Ego has maybach; career and self have nobody reading their agents
-together and steering them. Say it plainly when it comes up — don't let the dash
-scroll past.
+**A VACANT chief of staff is a finding, not a formatting artifact.** Say it
+plainly when it comes up — don't let the dash scroll past.
+
+**An ACTING chief of staff (`*`) is still that finding.** Auctus has rolls and
+Alt. Ego has maybach. Career and Self have `chairman` covering both inside his
+existing daily run — reading and surfacing, no second rollup, no queue edits, no
+new authority (`decisions/2026-09-17-chairman-acting-cos-career-self.md`). Cover
+is not a hire. It prints in its own **CoS ACTING (*) — covered, not filled**
+block precisely so it does not quietly retire an open question, and it stays open
+until the seat is filled or the metric is measured. Kill check 2026-11-17.
 
 **"NO AUTONOMOUS WORK" means that OS runs only when Kenneth runs it.** Today that
 is `self` — the one holding the non-negotiables the compass says he refuses to
-trade. Every other OS has automation.
+trade. Every other OS has automation. Acting cover does not change this: chairman
+reads the non-negotiables out of the daily notes, which surfaces a slip; it does
+not run anything. A reader is not a loop.
+
+**These checks run on a cadence now, not only when you type `/os`.** `/weekly`
+runs `registry.py check --strict` and `health.py --days 30`; chairman reads fleet
+health every morning at 05:00. Both Class C. Before that, the only call site was
+this command — a diagnostic you had to remember to run.
 
 **An orphan is not automatically a bug.** It may genuinely belong to the kernel.
 But it should be *said*, not left blank — that is the whole point of the check.

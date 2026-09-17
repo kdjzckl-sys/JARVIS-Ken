@@ -315,6 +315,7 @@ def build(days: int):
         out["os"][oid] = {
             "name": m.get("name", oid),
             "chief_of_staff": m.get("chief_of_staff"),
+            "chief_of_staff_acting": bool(m.get("chief_of_staff_acting")),
             "loops": len(reg.loops_of(m)),
             "runs": b["runs"], "ok": b["ok"], "error": b["error"], "other": b["other"],
             "runs_recent": b["runs_recent"], "error_recent": b["error_recent"],
@@ -422,8 +423,10 @@ def report(s, one=None):
     if not o:
         print(f"  no such OS: {one}\n")
         return
-    print(f"  {o['name']}   CoS {o['chief_of_staff'] or '-- VACANT'}   "
-          f"{o['loops']} loop(s)")
+    cos = o["chief_of_staff"] or "-- VACANT"
+    if o.get("chief_of_staff_acting"):
+        cos += " (acting)"
+    print(f"  {o['name']}   CoS {cos}   {o['loops']} loop(s)")
     print(f"  {o['runs']} runs, {o['error']} errors, ${o['spend']:.2f} "
           f"in {s['days']}d\n")
     print(f"  {'agent':<18} {'runs':>5} {'err':>4} {'last err':<12} {'spend':>9}  "
