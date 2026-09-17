@@ -93,6 +93,7 @@ def build_plan(client, model_id, target=0.50):
             })
 
     baseline = analysis["window"]["central_days"] or 0.0
+    baseline_usable = analysis["window"].get("usable_for_claims", True)
     # Efficiency order: days bought per build-day. A zero-build item is free
     # time and sorts first.
     candidates.sort(key=lambda c: (-(c["days_removed"] / max(c["build_days"], 0.25))))
@@ -120,6 +121,18 @@ def build_plan(client, model_id, target=0.50):
 
     if baseline <= 0:
         verdict, verdict_why = "NO BASELINE", "The window has no measurable cycle time yet."
+    elif not baseline_usable:
+        verdict = "NO BASELINE"
+        verdict_why = (
+            "There is no cycle time to halve yet. %s Until the curve descends, any "
+            "percentage quoted against it is a percentage of the observation horizon, "
+            "not of a cycle. The first deliverable is follow-up, not software."
+            % analysis["window"].get("why_not", ""))
+        blocked.extend({"intervention": c["intervention"], "name": c["name"],
+                        "stage": c["stage"], "reason": "no usable baseline to size against"}
+                       for c in candidates)
+        selected, committed, projected, reduction = [], 0.0, baseline, 0.0
+        removed_external = measured_days = prior_days = 0.0
     elif reduction >= target:
         verdict = "REACHABLE"
         verdict_why = ("The firm's own best quartile demonstrates %s of removable internal "
@@ -151,8 +164,10 @@ def build_plan(client, model_id, target=0.50):
         },
         "build_days_total": sum(c["build_days"] for c in selected),
         "run_cost_mo_total": sum(c["run_cost_mo"] for c in selected),
+        "baseline_usable": baseline_usable,
         "selected": selected,
         "not_selected": [c for c in candidates if c not in selected],
+        "blocked_no_entitlement": blocked,
     }
     write_json(cdir / "plan.json", plan)
     return plan
@@ -176,6 +191,8 @@ def render(p):
             c["build_days"], c["tier"],
             "  [external, not committed]" if c["external"] else "",
             "  [share scaled down]" if c["share_scaled_down"] else ""))
+    for b in p["blocked_no_entitlement"]:
+        L.append("  blocked  %-22s %-18s %s" % (b["intervention"], b["stage"], b["reason"]))
     es = p["evidence_split"]
     L.append("")
     L.append("  evidence: %s from measured effects, %s from structural priors"
@@ -186,4 +203,20 @@ def render(p):
     if es["days_from_measured_effects"] == 0:
         L.append("")
         L.append("  EVERY DAY IN THIS PLAN IS A PRIOR. It is a hypothesis with a build")
-        L.append("  attached, an
+        L.append("  attached, and the proposal must say so in those words.")
+    return "\n".join(L)
+
+
+def main():
+    ap = argparse.ArgumentParser(description="Tempo -- what to build, and whether half is real")
+    ap.add_argument("--client", required=True)
+    ap.add_argument("--model", required=True)
+    ap.add_argument("--target", type=float, default=0.50)
+    args = ap.parse_args()
+    p = build_plan(args.client, args.model, args.target)
+    print(render(p))
+    print("  -> %s" % (CLIENTS / args.client / "plan.json"))
+
+
+if __name__ == "__main__":
+    main()

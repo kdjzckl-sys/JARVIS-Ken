@@ -174,6 +174,36 @@ def card(slide, x, y, w, h, dark=False, accent=True, fill=None):
     return s
 
 
+# ---------------------------------------------------------------- presenter notes
+NOTE_SIZE = 12.5
+
+
+def notes(slide, text, size=NOTE_SIZE):
+    """Write the talk track into a slide's notes page.
+
+    Presenter view is the only surface in the deck the room never sees, so it is the
+    only place the actual teaching lives -- what to say, what to ask, when to stop.
+    A deck without it is a file; a deck with it is a session someone else could run.
+
+    Plain paragraphs, one font, no layout: presenter view reflows it anyway, and
+    anything fancier just gets harder to read at a glance under lights. A blank line
+    in `text` stays blank, which is what makes the block scannable.
+
+    Notes live on `slide.notes_slide`, a separate part from the slide itself -- they
+    add nothing to the canvas and audit.py does not see them.
+    """
+    tf = slide.notes_slide.notes_text_frame
+    tf.clear()
+    lines = str(text).strip(os.linesep).strip("\n").split("\n")
+    for i, ln in enumerate(lines):
+        p = tf.paragraphs[0] if i == 0 else tf.add_paragraph()
+        r = p.add_run()
+        r.text = smart(ln.rstrip())
+        r.font.size = Pt(size)
+        r.font.name = FONT
+    return slide
+
+
 def logo(slide, x=None, y=0.50, w=1.02, dark=False):
     if x is None:
         x = W - M - w

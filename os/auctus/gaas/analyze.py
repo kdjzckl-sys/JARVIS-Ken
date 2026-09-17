@@ -85,24 +85,45 @@ def stage_observations(model, order, per_deal, asof):
 
 
 def window_observations(model, order, per_deal, asof):
-    """KM over the whole headline window, entry stage to exit stage."""
+    """KM over the whole headline window, entry stage to exit stage.
+
+    A deal that DIED is dropped here, not censored. That is a deliberate
+    departure from the stage-level treatment and it needs saying out loud.
+
+    At stage level a dead deal is informative: it sat in that stage for at least
+    that long before it died, so it censors. At window level it is a different
+    outcome entirely. If dead deals censor here, then any firm converting under
+    50% of its leads has a median time-to-signed that is mathematically
+    unreachable -- which is true, and useless, and describes every real estate
+    firm on earth.
+
+    So the window measures time-to-signed AMONG DEALS THAT SIGN, and the
+    conversion rate is returned beside it, because a cycle time without a
+    conversion rate next to it is half a fact and the wrong half. Cutting the
+    cycle by killing marginal deals will show up in the conversion column.
+    """
     entry, exit_ = model["headline_window"]
-    out = []
+    lost = model.get("lost_stage")
+    out, n_lost, n_signed = [], 0, 0
     for did, dates in per_deal.items():
         start = dates.get(entry)
         if not start:
             continue
         end = dates.get(exit_)
+        forward = [d for st, d in dates.items()
+                   if st in order and order[st] > order[exit_] and d >= start]
         if end and end >= start:
             out.append(((end - start).days, True))
+            n_signed += 1
+        elif forward:
+            out.append(((min(forward) - start).days, True))
+            n_signed += 1
+        elif lost and dates.get(lost):
+            n_lost += 1                      # dropped, not censored -- see above
         else:
-            forward = [d for st, d in dates.items()
-                       if st in order and order[st] > order[exit_] and d >= start]
-            if forward:
-                out.append(((min(forward) - start).days, True))
-            else:
-                out.append(((asof - start).days, False))
-    return out
+            out.append(((asof - start).days, False))
+    return out, {"reached_exit": n_signed, "died_before_exit": n_lost,
+                 "still_in_flight": len(out) - n_signed}
 
 
 def central(summ):
@@ -146,10 +167,14 @@ def analyze(client, model_id):
     obs = stage_observations(model, order, per_deal, asof)
 
     entry, exit_ = model["headline_window"]
-    win_km = KM([(d, e) for d, e in window_observations(model, order, per_deal, asof)])
+    win_obs, win_flow = window_observations(model, order, per_deal, asof)
+    win_km = KM(win_obs)
     win = win_km.summary()
     win_central, win_basis = central(win)
     win_usable, win_why = usable(win)
+    denom = win_flow["reached_exit"] + win_flow["died_before_exit"]
+    win_flow["conversion_rate_of_decided"] = (
+        round(win_flow["reached_exit"] / denom, 3) if denom else None)
 
     stages = []
     in_window = False
@@ -225,6 +250,7 @@ def analyze(client, model_id):
             "central_basis": win_basis,
             "usable_for_claims": win_usable,
             "why_not": win_why,
+            "flow": win_flow,
         },
         "stages_without_entitlement": unmeasurable,
         "stage_sum_days": round(stage_sum, 1),
@@ -247,9 +273,12 @@ def render(a):
     L.append("cycle analysis -- %s / model %s / asof %s" % (a["client"], a["model"], a["asof"]))
     w = a["window"]
     L.append("  window %s -> %s" % tuple(a["headline_window"]))
-    L.append("    n=%d  left=%d  still-in-flight=%d (%.0f%% censored)"
-             % (w["km"]["n"], w["km"]["n_left_stage"], w["km"]["n_still_in_stage"],
-                100 * (w["km"]["censoring_rate"] or 0)))
+    f = w["flow"]
+    L.append("    n=%d  reached-exit=%d  in-flight=%d  died-before-exit=%d (dropped)"
+             % (w["km"]["n"], f["reached_exit"], f["still_in_flight"], f["died_before_exit"]))
+    L.append("    conversion of decided deals %s  (quote this beside the cycle time, always)"
+             % ("--" if f["conversion_rate_of_decided"] is None
+                else "%.0f%%" % (100 * f["conversion_rate_of_decided"])))
     L.append("    cycle time %s  [%s]" % (fmt_days(w["central_days"]), w["central_basis"]))
     if not w["usable_for_claims"]:
         L.append("    NOT USABLE FOR A CLAIM -- %s" % w["why_not"])

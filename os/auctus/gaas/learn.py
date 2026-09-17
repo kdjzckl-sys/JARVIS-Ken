@@ -145,6 +145,21 @@ def learn(client, model_id):
         else:
             tier, why = "learning", "gate cleared, p=%s is not below %s" % (lr["p"], ALPHA)
 
+        imb = cohort_imbalance(on_ids, off_ids, deals) if (on_ids and off_ids) else {}
+        collinear = sorted(k for k, v in imb.items() if v >= 0.99)
+        if tier == "measured" and collinear:
+            # The arm and a cohort variable are the same column wearing two
+            # names. On the first real run `intent_hot` was derived from
+            # qual.band and the cohort key `band` was the same field, so the
+            # learner "measured" a 101-day effect of a variable on itself and
+            # tiered it quotable. docs/outreach-sop.md calls this shape a
+            # tautology wearing a score. It is not a downgrade to `learning`,
+            # because more data will never fix it.
+            tier = "confounded"
+            why = ("perfectly collinear with cohort %s -- the arm and that cohort are the "
+                   "same variable, so this measures nothing. Split the arm from the cohort "
+                   "definition or drop one of them." % ", ".join(collinear))
+
         removable = removable_by_stage.get(sid)
         share = None
         if tier == "measured" and delta and removable:
@@ -174,7 +189,8 @@ def learn(client, model_id):
             "share_basis": "measured" if share is not None else iv["basis"],
             "exits_needed_total_for_2x": events_needed_for(2.0),
             "exits_have_total": x_on + x_off,
-            "cohort_imbalance": cohort_imbalance(on_ids, off_ids, deals) if (on_ids and off_ids) else {},
+            "cohort_imbalance": imb,
+            "collinear_with": collinear,
             "disproof": iv["disproof"],
             "updated": asof.isoformat(),
         }
@@ -237,6 +253,8 @@ def render(res, explain=None):
     for r in res["effects"]:
         if r["tier"] == "starved":
             L.append("  ! %-20s insufficient_data -- %s" % (r["intervention"], r["why"]))
+        elif r["tier"] == "confounded":
+            L.append("  X %-20s CONFOUNDED -- %s" % (r["intervention"], r["why"]))
         elif r["tier"] == "learning":
             need = r["exits_needed_total_for_2x"]
             L.append("  ~ %-20s %s (have %d exits, ~%d needed to resolve a 2x effect)"

@@ -1,0 +1,28 @@
+{
+  "synthetic": true,
+  "seed": 20260916,
+  "generated": "2026-09-16",
+  "warning": "Generated data. Describes no real firm. Every artefact produced from this directory carries a SYNTHETIC banner and none of it may be cited as a result, a benchmark or a case study.",
+  "ground_truth_effects": {
+    "speed_to_lead": {
+      "stage": "lead",
+      "true_reduction": 0.35
+    },
+    "ai_qualifier": {
+      "stage": "contacted",
+      "true_reduction": 0.55
+    },
+    "direct_booking": {
+      "stage": "qualified",
+      "true_reduction": 0.35
+    },
+    "launch_kit": {
+      "stage": "agreement_signed",
+      "true_reduction": 0.4
+    },
+    "tx_coordinator": {
+      "stage": "offer_accepted",
+      "true_reduction": 0.85
+    }
+  }
+}

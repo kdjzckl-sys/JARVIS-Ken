@@ -105,6 +105,8 @@ def run(client, model_id):
         per_stage[c["stage"]] = per_stage.get(c["stage"], 0.0) + c["days_removed"]
     for sid, claimed in per_stage.items():
         avail = removable.get(sid)
+        # A stage with removable=None has no entitlement, so ANY claim on it is
+        # an overclaim. That is deliberately stricter than treating None as zero.
         if avail is None or claimed > avail + 1e-6:
             overclaims.append("%s claims %.1fd of %s available"
                               % (sid, claimed, "none" if avail is None else "%.1fd" % avail))

@@ -50,6 +50,7 @@ from hsftheme import (
     NAVY, W, H, ASSET, LOGO_A,
     deck, txt, block, rect, hline,
     text_h, text_w, fit, fit_w,
+    notes as _notes,
 )
 
 # ---------------------------------------------------------------- palette
@@ -142,6 +143,21 @@ class Keynote(object):
     def page(self):
         self.n += 1
         return self.n
+
+    def notes(self, text, slide=None):
+        """Talk track for a slide. Defaults to the one most recently added.
+
+        Archetypes that build their own slide (title_slide, divider, closer) never
+        hand one back, so keying off the last slide is what lets every slide type take
+        notes the same way -- including from a single talk-track block at the end of a
+        deck script, where the whole session reads as one document.
+        """
+        if slide is None:
+            sl = list(self.prs.slides)
+            if not sl:
+                raise ValueError("notes() called before any slide was added")
+            slide = sl[-1]
+        return _notes(slide, text)
 
     def save(self, path):
         self.prs.save(path)

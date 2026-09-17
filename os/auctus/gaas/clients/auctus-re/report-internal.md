@@ -17,20 +17,20 @@ Gates: n >= 40 and exits >= 5 in both arms, alpha 0.05.
 |---|---|---|---|---:|---:|---:|
 | phone-verified | starved | 859/158 | 313/0 | +73.7 | 0.0 | 21% |
 | channel-cruise | starved | 48/2 | 1124/156 | -39.6 | 0.03965 | 23% |
-| intent-hot | measured | 353/102 | 819/56 | +101.0 | 0.0 | 100% |
+| intent-hot | confounded | 353/102 | 819/56 | +101.0 | 0.0 | 100% |
 
 - `phone-verified` — need >=40 obs and >=5 exits per arm; have on 859/158, off 313/0
 - `channel-cruise` — need >=40 obs and >=5 exits per arm; have on 48/2, off 1124/156
+- `intent-hot` — perfectly collinear with cohort band -- the arm and that cohort are the same variable, so this measures nothing. Split the arm from the cohort definition or drop one of them.
 
-Quotable to a client today: **intent-hot**
+Quotable to a client today: **nothing**
 
 ## Plan
 
-- verdict **REACHABLE** — The firm's own best quartile demonstrates 226d of removable internal days against a 364d cycle.
-- baseline 364d, committed -226d, projected 138d (62%)
+- verdict **NO BASELINE** — There is no cycle time to halve yet. insufficient follow-up: 1169 of 1172 never left the stage and the survival curve is still at 1.00 at the 365d horizon, so the median is not merely large, it is unobserved Until the curve descends, any percentage quoted against it is a percentage of the observation horizon, not of a cycle. The first deliverable is follow-up, not software.
+- baseline 364d, committed -0d, projected 364d (0%)
 - build 0 days, run $0/mo
-- measured days 101d / prior days 125d
+- measured days 0d / prior days 0d
 
 ## Not selected
 
-- `channel-cruise` at sourced — 62.4d, 0d build

@@ -1,13 +1,13 @@
-Four equipment leases hit their return-or-buyout deadline this year. Four times, nobody sent the notice before the window closed.
+Eleven invoices went out on 2/10 net 30 terms this year. Eleven times, the same customer paid on day twenty-four and still took the two percent discount.
 
-The lease contract spelled out the exact deadline in writing, a fixed 90-day window before term end, and that paperwork never got any harder to read. $46,200 in equipment rolled onto the auto-renewal rate instead of the negotiated buyout price, because that same window came and went unwatched four times running.
+The discount deadline was printed right next to the due date on every one of those invoices, and that line never got any harder to read. $16,800 in discounts nobody actually earned came straight off the remittance before the check ever cleared, because the payment date never got checked against the window it was supposed to buy.
 
-They thought they had a lease-management problem. They had a notice-timing problem.
+They thought they had a collections problem. They had a discount-enforcement problem.
 
-The window opens the moment a lease crosses 90 days from its end date, whatever month that lands in. The check that actually happens runs at the annual capex budget review, months after most of those windows already closed. Four leases crossed into notice territory before that review ever ran, and four times nobody had a reason to check contract end-dates against the calendar that same week. That's not a deadline anyone missed once. It's a check nobody was running at all, four times in a row, on the same kind of contract.
+The window closes the moment a payment posts against an invoice, ten days out, not whenever someone happens to spot-check deduction codes. Eleven payments landed past day ten before any review ever ran, and eleven times nobody had a reason to hold that remittance against the printed date the same week it arrived. That's not a discount taken once by mistake. It's a check nobody was running at all, eleven times in a row, from the same customer.
 
-We built a lease-notice agent that checks every active lease's notice-window date against the calendar the day it opens, and flags the buyout-or-return decision to procurement before the window closes.
+We built a discount-enforcement agent that checks every incoming payment's post-date against its invoice's discount window the day the payment lands, and flags the mismatch before the deduction gets applied.
 
-One year in: equipment lost to silent auto-renewal dropped from $46,200 to $3,100. That $3,100 is one lease procurement deliberately let roll month-to-month, waiting on a new equipment model due next quarter, not a window anyone missed.
+One quarter in: unearned discounts dropped from $16,800 to $1,100. That $1,100 is one shipment that left the dock four days late through no fault of the customer, so the early payment genuinely qualified, not a check anyone missed.
 
-Reply "NOTICE" and I'll walk you through the three pieces: the window-open trigger, the contract-date cross-check, and the procurement flag it fires inside, built so a lease decision gets made before the window closes, not after the renewal already hit.
+Reply "DISCOUNT" and I'll walk you through the three pieces: the payment-date check against the window, the auto-flag on a mismatched deduction, and the short list of invoices already sitting in that gap this quarter.

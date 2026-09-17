@@ -9,11 +9,9 @@
   },
   "tier_counts": {
     "starved": 2,
-    "measured": 1
+    "confounded": 1
   },
-  "quotable_to_client": [
-    "intent-hot"
-  ],
+  "quotable_to_client": [],
   "effects": [
     {
       "intervention": "phone-verified",
@@ -42,7 +40,7 @@
         "usable": true,
         "why": ""
       },
-      "stage_removable_days": 312.2,
+      "stage_removable_days": null,
       "measured_share_of_removable": null,
       "prior_share_of_removable": 0.4,
       "share_in_use": 0.4,
@@ -53,6 +51,7 @@
         "band": 0.093,
         "source": 0.214
       },
+      "collinear_with": [],
       "disproof": "Verified and unverified show the same sourced->contacted curve.",
       "updated": "2026-09-16"
     },
@@ -83,7 +82,7 @@
         "usable": true,
         "why": ""
       },
-      "stage_removable_days": 312.2,
+      "stage_removable_days": null,
       "measured_share_of_removable": null,
       "prior_share_of_removable": 0.2,
       "share_in_use": 0.2,
@@ -94,6 +93,7 @@
         "band": 0.229,
         "source": 0.06
       },
+      "collinear_with": [],
       "disproof": "The two channels show the same sourced->contacted curve.",
       "updated": "2026-09-16"
     },
@@ -104,8 +104,8 @@
       "arm_field": "intent_hot",
       "observational": true,
       "association_only": true,
-      "tier": "measured",
-      "why": "",
+      "tier": "confounded",
+      "why": "perfectly collinear with cohort band -- the arm and that cohort are the same variable, so this measures nothing. Split the arm from the cohort definition or drop one of them.",
       "n_on": 353,
       "exits_on": 102,
       "n_off": 819,
@@ -124,19 +124,28 @@
         "usable": true,
         "why": ""
       },
-      "stage_removable_days": 312.2,
-      "measured_share_of_removable": 0.324,
+      "stage_removable_days": null,
+      "measured_share_of_removable": null,
       "prior_share_of_removable": 0.25,
       "share_in_use": 0.324,
-      "share_basis": "measured",
+      "share_basis": "measured (retained from 2026-09-16)",
       "exits_needed_total_for_2x": 66,
       "exits_have_total": 158,
       "cohort_imbalance": {
         "band": 1.0,
         "source": 0.08
       },
+      "collinear_with": [
+        "band"
+      ],
       "disproof": "Banded and unbanded leads show the same curve -- which would mean the work-rank is decorative.",
-      "updated": "2026-09-16"
+      "updated": "2026-09-16",
+      "superseded_note": "a measured effect from 2026-09-16 is being retained; this run returned confounded (perfectly collinear with cohort band -- the arm and that cohort are the same variable, so this measures nothing. Split the arm from the cohort definition or drop one of them.)",
+      "retained_measured": {
+        "days_removed": 101.0,
+        "measured_share_of_removable": 0.324,
+        "updated": "2026-09-16"
+      }
     }
   ],
   "history": [
@@ -149,6 +158,14 @@
       "measured": [
         "intent-hot"
       ]
+    },
+    {
+      "ran_at": "2026-09-16",
+      "tier_counts": {
+        "starved": 2,
+        "confounded": 1
+      },
+      "measured": []
     }
   ]
 }

@@ -22,13 +22,18 @@ PY = sys.executable or "python"
 
 def step(script, args, label):
     print("\n=== %s ===" % label)
+    sys.stdout.flush()   # without this the headers land after the child output
     r = subprocess.run([PY, str(HERE / script)] + args, cwd=str(HERE))
+    sys.stdout.flush()
     return r.returncode
 
 
 def cmd_run(a):
-    rc = step("ingest.py", ["--client", a.client, "--adapter", a.adapter]
-              + (["--file", a.file] if a.file else []), "ingest")
+    if a.adapter == "synthetic":
+        rc = step("demo.py", ["--client", a.client], "generate (SYNTHETIC)")
+    else:
+        rc = step("ingest.py", ["--client", a.client, "--adapter", a.adapter]
+                  + (["--file", a.file] if a.file else []), "ingest")
     if rc:
         sys.exit(rc)
     common = ["--client", a.client, "--model", a.model]
@@ -88,7 +93,7 @@ def main():
 
     r = sub.add_parser("run", help="the full chain")
     r.add_argument("--client", required=True)
-    r.add_argument("--adapter", required=True, choices=["lambo", "csv"])
+    r.add_argument("--adapter", required=True, choices=["lambo", "csv", "synthetic"])
     r.add_argument("--model", required=True)
     r.add_argument("--file")
     r.add_argument("--target", type=float, default=0.50)

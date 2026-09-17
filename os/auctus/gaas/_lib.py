@@ -180,10 +180,18 @@ class KM:
                 break
         return out
 
-    def summary(self, horizon=365):
+    def summary(self, horizon=None):
         """`p25_reached` and `median_reached` are the two flags everything
         downstream gates on. A quantile the curve never reaches is not a large
-        number, it is an unknown one, and the difference is the whole product."""
+        number, it is an unknown one, and the difference is the whole product.
+
+        The RMST horizon defaults to the longest observation in the sample --
+        tau = max follow-up, the standard choice. A fixed horizon invents a
+        number: the first version of this file hardcoded 365 and then reported
+        a "364 day cycle" that was the horizon with a rounding error on it.
+        """
+        if horizon is None:
+            horizon = max((d for d, _ in self.obs), default=0.0)
         return {
             "n": self.n,
             "n_left_stage": self.n_events,

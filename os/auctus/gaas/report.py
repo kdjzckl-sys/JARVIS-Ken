@@ -37,12 +37,27 @@ def _load(client):
     return cdir, a, e, p, r
 
 
-def client_report(client, model_id, a, e, p, arrival):
+def client_report(client, model_id, a, e, p, arrival, synthetic=None):
     m = MODELS[model_id]
     measured = [x for x in e["effects"] if x["tier"] == "measured"]
     L = []
     L.append("# Cycle Diagnostic — %s" % client)
     L.append("")
+    if synthetic:
+        # docs/outreach-sop.md: a proof block may be cited only when marked
+        # available, and this repo has shipped fabricated figures before. A
+        # generated dataset that reaches a prospect unlabelled is a case study
+        # about a firm that does not exist.
+        L.append("> ## ⚠ SYNTHETIC — MECHANISM DEMO, NOT A CASE STUDY")
+        L.append("> Every figure below is generated from seed `%s`. It describes no real "
+                 "firm, no real engagement and no real result. It exists to show what the "
+                 "diagnostic produces, and it may not be cited as evidence of anything."
+                 % synthetic.get("seed"))
+        L.append("")
+    if p["verdict"] == "NO BASELINE":
+        L.append("> **This diagnostic returns no cycle time and therefore no reduction "
+                 "figure.** %s" % p["verdict_why"])
+        L.append("")
     L.append("*Generated %s from %d stage events across %d opportunities. "
              "Every figure below is computed from your own data; nothing is benchmarked "
              "against an industry average.*" % (p["built_at"], arrival["events_written"],
@@ -69,9 +84,14 @@ def client_report(client, model_id, a, e, p, arrival):
         if not s["in_headline_window"]:
             continue
         L.append("| %s | %s | %s | **%s** | %s |" % (
-            s["name"], fmt_days(s["central_days"]), fmt_days(s["entitlement_days"]),
-            fmt_days(s["removable_days"]),
+            s["name"], fmt_days(s["central_days"]),
+            "not yet observed" if s["entitlement_days"] is None else fmt_days(s["entitlement_days"]),
+            "no figure" if s["removable_days"] is None else fmt_days(s["removable_days"]),
             "third party" if s["external"] else "yours"))
+    L.append("")
+    for s in a["stages"]:
+        if s["in_headline_window"] and not s["usable_for_claims"]:
+            L.append("- *%s carries no removable figure: %s*" % (s["name"], s["status"]))
     L.append("")
     L.append("**Removable** is the gap between your median and your own best quartile at "
              "that same stage, floored at the physical minimum. It is not an aspiration. "
@@ -211,7 +231,9 @@ def main():
     ap.add_argument("--model", required=True)
     args = ap.parse_args()
     cdir, a, e, p, arrival = _load(args.client)
-    write_text(cdir / "report-client.md", client_report(args.client, args.model, a, e, p, arrival))
+    synthetic = read_json(cdir / "synthetic.json")
+    write_text(cdir / "report-client.md",
+               client_report(args.client, args.model, a, e, p, arrival, synthetic))
     write_text(cdir / "report-internal.md", internal_report(args.client, args.model, a, e, p, arrival))
     print("reports written")
     print("  -> %s" % (cdir / "report-client.md"))
