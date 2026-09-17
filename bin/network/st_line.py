@@ -301,10 +301,11 @@ def gate_queue(src, dry=False):
             print(f"        {f[:96]}")
     print(f"    reasons in full: {blocked}")
 
-    d["emails"] = keep
-    d["gated_by"] = "os/career/outreach"
-    d["gated_at"] = dt.datetime.now().isoformat(timespec="seconds")
-    src.write_text(json.dumps(d, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    if not dry:
+        d["emails"] = keep
+        d["gated_by"] = "os/career/outreach"
+        d["gated_at"] = dt.datetime.now().isoformat(timespec="seconds")
+        src.write_text(json.dumps(d, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     return {"kept": keep, "dropped": drop}
 
 

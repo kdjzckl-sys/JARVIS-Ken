@@ -200,13 +200,61 @@ first.
 - `ratified_by_kenneth: false` in both `mass.json` and `levels.json` until he
   says otherwise.
 
+## Where the gate actually sits
+
+```
+contact files  --(st_line queue)-->  st-emails.json
+                                          |
+                                     THE GATE  (st_line gmail)
+                                          |
+                        cleared ----------+---------- held back
+                            |                              |
+                    CDP drafter                 st-emails.blocked.json
+                            |                    (ids + scores + fixes)
+                      Gmail Drafts
+                            |
+                  Kenneth sends by hand
+```
+
+The gate runs at `gmail`, not at `queue`, because that is the last point at
+which a message is still only a file. Once it is in the Drafts folder it carries
+no score with it — the eight drafts created on 2026-09-15 were the pre-gate copy
+and nothing in the mailbox said so. **A scorer that does not sit on the path to
+the mailbox is a report, not a gate.**
+
+Held-back messages are written to `st-emails.blocked.json` with their scores and
+fix lists, and `st-emails.json` is rewritten to the cleared subset. Nothing is
+lost: the queue is derived, and `st_line.py queue` regenerates all of it from the
+contact files, which are the source of truth. `--dry-run` writes nothing.
+`--no-gate` bypasses the whole thing and says so loudly.
+
+It is **fail-closed on the messages and fail-open on the tool**: if the lab
+cannot be imported, the batch proceeds with a warning. A scoring bug must not be
+able to stop a send Kenneth has decided to make.
+
 ## Limits
 
 - The lexicon is 17 rules from one research pass. It will miss clichés it has
   never seen; a low MASS is evidence of nothing beyond "not these 17 lines."
-- The anchor test is a substring match against Kenneth's own notes. It can be
-  satisfied by pasting the desk name — it measures that a retrieved fact is
-  *present*, not that it is *interesting*.
+- **The anchor test measures that a retrieved fact is *present*, not that it is
+  *interesting*.** It was weaker than this until 2026-09-17, when three defects
+  came out of using it on real drafts: the bare word "Sales" passed as research
+  inside a sales-and-trading contact book (fixed — distinctiveness is now
+  document frequency *within the lane*, since "Sales" reads as rare across the
+  whole 254-contact book and is water inside the 150-contact S&T lane); the role
+  "ED" matched inside the word "priced" (fixed — word boundaries, five-character
+  minimum, and a rank is never a fact about a person); and a missing anchor was
+  only 25% of a weighted score, so a strong claim bought it back (fixed — hard
+  fail when there are facts on file to judge against, a score when there are
+  none). It can still be satisfied by pasting the desk name.
+- **A lane's own vocabulary moves.** The distinctiveness filter is a frequency
+  over the CRM as it stands. Source thirty securitized-product contacts and
+  "Securitized" stops being an anchor — correctly, but the threshold
+  (`GENERIC_DF = 0.08`) has never been calibrated against anything.
 - Reddit is absent from the corpus (unfetchable here), and WSO required a
   browser. The practitioner layer is thinner than the publisher layer.
+- **A typo in a contact file presents as a copy problem.** One contact's desk was
+  transcribed as "Insitutional Sales & Trading"; the email spelled it correctly,
+  the anchor match failed, and the message read as having no retrieved fact in
+  it. The gate cannot tell a data-entry error from a generic draft.
 - No part of this has seen a reply.
