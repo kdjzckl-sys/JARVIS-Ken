@@ -94,7 +94,7 @@ the ordering matters more than the volume.
 | **FINRA firm-roster enumeration, CRD 150696** | ❌ **NOT POSSIBLE.** BrokerCheck's public individual search is **name-keyed only** — `query=santander` returns people *named* Santangelo, not people *employed at* Santander. There is no firm→people endpoint. **A named individual can be verified; a roster cannot be pulled.** |
 | **`santandercib.com/about-us/our-team`** | ❌ **HTTP 403** to a plain fetch, with and without a browser UA. Interactive browser only. |
 | **`santanderus.com/leadership`** | ✅ **HTTP 200, 31 named executives and directors retrieved.** See below. |
-| **Workday reqs** | ✅ Open, and useful for a reason that is not obvious — **a live req names the group that is hiring.** `Corporate & Investment Banking – Debt Capital Markets – Director – New York` and `Investment Banking – Banker – Tech – VP` are both posted, which means **DCM and TMT coverage are actively building.** |
+| **Workday reqs** | ✅ Open, and the single most useful public surface — **a live req names the group that is hiring.** See the verified map below. |
 | **LinkedIn people search** | ⚠ **The only real surface, and it must be INTERACTIVE.** CLAUDE.md §6 hard rule: *no headless-scheduled LinkedIn actions — account risk.* This is Kenneth at his own keyboard, or `extro` interactively. **Never automated, never scheduled.** |
 
 ### The first-party leadership roster (santanderus.com/leadership, retrieved 2026-09-17)

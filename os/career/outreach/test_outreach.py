@@ -15,6 +15,32 @@ sys.path.insert(0, str(HERE))
 
 import score as sc  # noqa: E402
 
+import learn as ln  # noqa: E402
+
+
+def _learn(outcomes, scores=()):
+    """Run the join against synthetic ledgers, never the real ones.
+
+    learn.py is the most load-bearing file in the layer and, until these tests,
+    the only one that had never executed against a non-empty ledger -- it has
+    always had zero sends to read. A join that crashes or mis-splits on the
+    first real batch fails at precisely the moment the layer starts to matter,
+    which is the failure this repo has already had once with a ground-truth
+    store that sat at 0 bytes while dashboards reported on it.
+    """
+    import json as _json, tempfile, pathlib as _pl
+    d = _pl.Path(tempfile.gettempdir())
+    o, s = d / "outreach-learn-o.jsonl", d / "outreach-learn-s.jsonl"
+    o.write_text("\n".join(_json.dumps(r) for r in outcomes), encoding="utf-8")
+    s.write_text("\n".join(_json.dumps(r) for r in scores), encoding="utf-8")
+    ro, rs = ln.OUTCOMES, ln.SCORES
+    ln.OUTCOMES, ln.SCORES = o, s
+    try:
+        return ln.join()
+    finally:
+        ln.OUTCOMES, ln.SCORES = ro, rs
+
+
 import followups as fu  # noqa: E402
 
 
@@ -289,6 +315,74 @@ def test_a_follow_up_to_an_unrecorded_send_is_refused():
         rc = fu.record(["nobody-on-file"])
     assert rc == 1
     assert "no send on record" in buf.getvalue() or "empty" in buf.getvalue()
+
+
+
+# --- the learning join -----------------------------------------------------
+
+def test_the_join_carries_the_frozen_features_onto_the_outcome():
+    rows = _learn(
+        [{"id": "a", "sent_at": "2026-09-01", "replied_at": "2026-09-03",
+          "tier": "vp", "address_tier": "verified", "template": "vp-t1"}],
+        [{"id": "a", "level": "vp", "mass": 10.0, "signal": 84.0,
+          "boilerplate_share": 1.0, "ask_kind": ["reply"]}])
+    r = rows[0]
+    assert r["replied"] is True and r["scored"] is True
+    assert r["mass"] == 10.0 and r["signal"] == 84.0
+
+
+def test_a_send_with_no_frozen_score_is_marked_unscored_not_dropped():
+    """A send without features still owns a place in the denominator. Dropping it
+    would quietly inflate every rate computed from the scored subset."""
+    rows = _learn([{"id": "a", "sent_at": "2026-09-01", "tier": "md"}])
+    assert len(rows) == 1
+    assert rows[0]["scored"] is False
+    assert rows[0]["mass"] is None
+
+
+def test_the_later_snapshot_wins_when_a_message_was_rewritten():
+    rows = _learn(
+        [{"id": "a", "sent_at": "2026-09-10", "tier": "vp"}],
+        [{"id": "a", "level": "vp", "mass": 46.0, "signal": 66.0},
+         {"id": "a", "level": "vp", "mass": 10.0, "signal": 84.0}])
+    assert rows[0]["mass"] == 10.0
+
+
+def test_a_constructed_address_is_kept_separable_from_a_verified_one():
+    """The confound that would ruin the first batch: silence from a guessed
+    address may be a bounce, so copy conclusions must be drawable from the
+    verified subset alone."""
+    rows = _learn([
+        {"id": "a", "sent_at": "2026-09-01", "address_tier": "pattern", "tier": "md"},
+        {"id": "b", "sent_at": "2026-09-01", "address_tier": "verified",
+         "replied_at": "2026-09-02", "tier": "vp"}])
+    verified = [r for r in rows if r["address_tier"] == "verified"]
+    guessed = [r for r in rows if r["address_tier"] == "pattern"]
+    assert len(verified) == 1 and len(guessed) == 1
+    assert verified[0]["replied"] is True
+
+
+def test_an_unsent_row_never_enters_the_denominator():
+    rows = _learn([{"id": "a", "sent_at": None, "tier": "vp"}])
+    assert [r for r in rows if r["sent_at"]] == []
+
+
+# --- the power arithmetic --------------------------------------------------
+
+def test_a_smaller_lift_needs_a_bigger_sample():
+    assert ln.required_n(0.10, 0.05) > ln.required_n(0.10, 0.10) > ln.required_n(0.10, 0.20)
+
+
+def test_the_power_table_says_this_lane_cannot_run_a_template_ab_test():
+    """170 contacts total. Separating a 10-point difference at a 10% baseline
+    needs a few hundred sends PER ARM, which is the whole argument for a gate
+    plus per-message diagnosis instead of an experiment."""
+    assert ln.required_n(0.10, 0.10) > 170
+
+
+def test_the_band_helper_labels_every_score_including_a_missing_one():
+    assert ln.band(None) == "?"
+    assert ln.band(5) == "<20" and ln.band(50) == "<60" and ln.band(95) == ">=60"
 
 
 def _main():
