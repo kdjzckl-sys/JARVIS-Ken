@@ -69,12 +69,23 @@ def client_report(client, model_id, a, e, p, arrival, synthetic=None):
     L.append("**%s → %s: %s**" % (m["headline_window"][0], m["headline_window"][1],
                                   fmt_days(w["central_days"])))
     L.append("")
+    f = w["flow"]
+    conv = f["conversion_rate_of_decided"]
+    L.append("**Conversion of decided opportunities: %s** (%d signed, %d died before signing)."
+             % ("not yet measurable" if conv is None else "%.0f%%" % (100 * conv),
+                f["reached_exit"], f["died_before_exit"]))
+    L.append("")
+    L.append("Those two numbers are quoted together and always will be. A sales cycle "
+             "shortens beautifully if you stop working the hard deals, so a cycle time "
+             "without a conversion rate beside it is half a fact and the wrong half.")
+    L.append("")
     L.append("Measured by survival curve over %d opportunities, of which %d are still in "
              "flight. Deals still open are counted as *at least* their current age rather "
-             "than dropped. Dropping them is the standard way this number gets reported "
+             "than dropped — dropping them is the standard way this number gets reported, "
              "and it understates every cycle it touches, because the deals still open are "
-             "the slow ones."
-             % (w["km"]["n"], w["km"]["n_still_in_stage"]))
+             "the slow ones. Opportunities that died before signing are excluded from the "
+             "cycle figure entirely and counted in the conversion figure instead."
+             % (w["km"]["n"], f["still_in_flight"]))
     L.append("")
     L.append("## 2. Where the days sit")
     L.append("")

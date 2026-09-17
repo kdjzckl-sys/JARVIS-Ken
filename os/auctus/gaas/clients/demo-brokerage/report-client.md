@@ -9,7 +9,11 @@
 
 **lead → agreement_signed: 31d**
 
-Measured by survival curve over 94 opportunities, of which 13 are still in flight. Deals still open are counted as *at least* their current age rather than dropped. Dropping them is the standard way this number gets reported and it understates every cycle it touches, because the deals still open are the slow ones.
+**Conversion of decided opportunities: 20%** (81 signed, 326 died before signing).
+
+Those two numbers are quoted together and always will be. A sales cycle shortens beautifully if you stop working the hard deals, so a cycle time without a conversion rate beside it is half a fact and the wrong half.
+
+Measured by survival curve over 94 opportunities, of which 13 are still in flight. Deals still open are counted as *at least* their current age rather than dropped — dropping them is the standard way this number gets reported, and it understates every cycle it touches, because the deals still open are the slow ones. Opportunities that died before signing are excluded from the cycle figure entirely and counted in the conversion figure instead.
 
 ## 2. Where the days sit
 

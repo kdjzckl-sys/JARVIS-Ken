@@ -111,6 +111,21 @@
       "what": "the outreach SOP"
     }
   ],
+  "products": [
+    {
+      "id": "tempo",
+      "path": "os/auctus/gaas",
+      "what": "Growth-as-a-Service for real estate -- instrument a firm's sales cycle, remove the demonstrably removable days, re-measure. The Diagnostic is the entry product and it slots under the existing Response-time presentation; no new pricing ladder.",
+      "class": "A",
+      "class_reason": "clients/<id>/ holds a third party's CRM export -- named opportunities with dates. A category of PII this stack has not held before; Ultron audits before a real export lands.",
+      "engine_class": "C",
+      "engine_class_reason": "Kaplan-Meier and a log-rank test in pure Python. No model, no key, no network.",
+      "status": "built, validated on synthetic data, zero clients, no scheduled task",
+      "front_door": "/gaas",
+      "constitution": "os/auctus/gaas/README.md",
+      "note": "The dogfood instance over areas/auctus/lambo/ returns NO BASELINE -- 3 deals have ever reached meeting. That is the correct output, and it is the answer to docs/learning-layers-audit.md section 3.4: the density this learner needs is in a client's CRM, not in ours."
+    }
+  ],
   "loops": [
     {
       "id": "bmw",
@@ -166,7 +181,8 @@
     "reps",
     "primerica",
     "spotter-scan",
-    "scout"
+    "scout",
+    "gaas"
   ],
   "dashboards": [
     "/pipeline",
