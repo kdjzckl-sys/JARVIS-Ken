@@ -25,10 +25,10 @@ Four tiers, and the difference between the first two is the whole point:
 |---|---|---|---|---|---|
 | `s-and-t` | 28 | 45 | 24 | 50 | 147 |
 | `auctus` | 30 | 1 | 10 | 5 | 46 |
-| `college` | 11 | 3 | 2 | 3 | 19 |
+| `college` | 11 | 2 | 2 | 4 | 19 |
 | `faculty` | 17 | 1 | 0 | 0 | 18 |
 | `alt-ego` | 10 | 1 | 4 | 5 | 20 |
-| **TOTAL** | **96** | **51** | **40** | **63** | **250** |
+| **TOTAL** | **96** | **50** | **40** | **64** | **250** |
 
 ## `s-and-t`
 
@@ -285,13 +285,12 @@ Four tiers, and the difference between the first two is the whole point:
 | Michael Radin | Montclair State University — Feliciano School of Bus | medium | `radinmi@montclair.edu` |
 | Rose Liao | Rutgers Business School — Whitcomb Center | medium | `rliao@rutgers.edu` |
 
-### Pattern — hypothesis, do not send (3)
+### Pattern — hypothesis, do not send (2)
 
 | Name | Firm | Pri | Address |
 |---|---|---|---|
 | Gabino Roche Jr. | Saphyre | high | `gabino.roche@saphyre.com` |
 | Janaki Haddad | Evercore | high | `Janaki.Haddad@evercore.com` |
-| Jenna Sledjeski | Villanova Finance Group (Villanova School of Busines | high | `jenna.sledjeski@villanova.edu` |
 
 ### Org inbox only — reaches the firm, not the person (2)
 
@@ -300,11 +299,12 @@ Four tiers, and the difference between the first two is the whole point:
 | Madison Ryder | Fairfield University | medium | `fairfieldsmif@gmail.com` |
 | Mark Kuehn | The DAK Group | medium | `info@dakgroup.com` |
 
-### No address found (3)
+### No address found (4)
 
 | Name | Firm | Pri | LinkedIn |
 |---|---|---|---|
 | Christopher John Oelz | The GMS Group, L.L.C. | high | — |
+| Jenna Sledjeski | Villanova Finance Group (Villanova School of Busines | high | — |
 | Andrew Mancini | ATM Capital | medium | — |
 | Katherine Lombardi | Rutgers Business School — New Brunswick | medium | — |
 

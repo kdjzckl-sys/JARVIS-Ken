@@ -192,12 +192,25 @@ def cmd_scan(a):
 
 
 def cmd_watch(a):
-    """Poll, diff against last state, and note only what is NEW. Idempotent."""
+    """Poll, diff against last state, and note only what is NEW. Idempotent.
+
+    Two things this gets right that a naive diff does not:
+
+    1. **Dedupe is GLOBAL, not per-watch.** Overlapping search terms are the whole design —
+       'Sophomore' would have missed Santander's 2027 Summer Associate req, so '2027' is
+       watched too. One requisition matching three watches is still ONE line in the inbox.
+    2. **A watch's FIRST run seeds silently.** On first contact every live req is "new",
+       including ones posted 30+ days ago. Noting them would bury the one thing this tool
+       exists to catch under a backlog it had no part in finding.
+    """
     cfg = load(CONFIG, {})
     state = load(STATE, {})
     ws = watches(cfg, a.rest[0] if a.rest else None)
     today = dt.date.today().isoformat()
-    new_rows, errors = [], []
+    new_rows, errors, seeded = [], [], []
+
+    # Every req id this state file has ever seen, under any watch.
+    known = {r for v in state.values() for r in v.get("seen", [])}
 
     for w in ws:
         try:
@@ -205,11 +218,18 @@ def cmd_watch(a):
         except (Refused, urllib.error.URLError, urllib.error.HTTPError, ValueError) as e:
             errors.append((w["id"], "%s: %s" % (type(e).__name__, clean(str(e), 120))))
             continue
-        seen = set(state.get(w["id"], {}).get("seen", []))
-        fresh = [r for r in rows if r["req"] and r["req"] not in seen]
-        new_rows += fresh
+        first_run = w["id"] not in state
+        ids = {r["req"] for r in rows if r["req"]}
+        if first_run:
+            seeded.append((w["id"], len(ids)))
+        else:
+            for r in rows:
+                if r["req"] and r["req"] not in known:
+                    new_rows.append(r)
+                    known.add(r["req"])   # a req matching 3 watches is noted once
+        known |= ids
         state[w["id"]] = {
-            "seen": sorted(seen | {r["req"] for r in rows if r["req"]}),
+            "seen": sorted(set(state.get(w["id"], {}).get("seen", [])) | ids),
             "last_polled": today,
             "last_count": len(rows),
         }
@@ -221,6 +241,8 @@ def cmd_watch(a):
     # An error is NOT a zero. A tenant that 404s must never look like "nothing posted".
     for wid, msg in errors:
         print("  ERROR  %-24s %s" % (wid, msg))
+    for wid, n in seeded:
+        print("  SEEDED %-24s %d existing req(s) recorded, not noted (first run)" % (wid, n))
 
     if not new_rows:
         print("  no new requisitions across %d watch(es). state: %s"

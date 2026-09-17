@@ -256,3 +256,46 @@ against a programme page that publishes four sentences would be inventing the po
   open). A published month is a hint, not a starting gun — **poll Workday daily from now.**
   `Req1493623` (2026 sophomore) remains unrecovered; archive.org was offline for the whole pass and
   every .edu mirror is purged. **Retry that one lane when the Internet Archive is back.**
+- 2026-09-17 (second pass, same day) — **THE 2027 CAMPUS CYCLE STARTED POSTING, AND THE REQ BODY
+  PUBLISHES A CORE-SCHOOL LIST.** The morning pass recorded `searchText:"2027"` → **total 0**. A
+  re-poll the same afternoon returned **total 1**: **`2027 Investment Banking Summer Associate
+  Program - New York`, Req1613138, `postedOn: "Posted Today"`, `startDate: 2026-09-17`,
+  `endDate: 2026-12-21`.** `"Sophomore"` still returns **0** — this is the MBA associate
+  programme, not Kenneth's. **But the cycle that contains his has opened.**
+  > **The section above titled "Target schools and the front door" says "No published target-school
+  > list. Nothing on santander.com, santandercareers.com or santandercib.com names a school." That
+  > is TRUE of every careers PAGE and FALSE of the requisition BODY.** Req1613138 publishes,
+  > verbatim: *"Application Deadline Dates — **Non-Core School: Friday, November 13th**. **Core
+  > School (Chicago Booth, Cornell Johnson, NYU Stern, UVA Darden, UPenn Wharton):** Review your
+  > school's website for application deadline."*
+  >
+  > **Santander tiers schools, names the tier-one five, and publishes the tiering inside the req.**
+  > Two consequences, and the second is the good news: **(1)** the page-level sweep was looking in
+  > the wrong artifact class — **the req body is where Santander states policy.** **(2)** Non-core
+  > is **not excluded, it is LATER** — the non-core deadline is a hard published date and it sits
+  > *after* the core schools'. For a non-target that is a materially better structure than a
+  > closed list. **Seton Hall would be Non-Core.**
+  >
+  > **DO NOT read this across to the sophomore req as fact.** It is the MBA programme's rule,
+  > stated in the MBA programme's body. It is a strong prior about where the sophomore rule will be
+  > published — **in the req body, not on the hub** — and nothing more until that req posts.
+  Also confirmed verbatim in the same body and worth carrying: **no HireVue, no assessment, no
+  essay bank**, and *"Applicants must be legally authorized to work in the United States on a
+  full-time basis without requiring employer sponsorship."*
+- 2026-09-17 (second pass) — **THE MONITORING SOLUTION THIS FILE DESCRIBED NOW EXISTS.** This file
+  said of one unauthenticated POST: *"That single poll is the entire monitoring solution for this
+  role."* **Nothing was polling it.** `bin/career/workday.py` + `bin/career/workday.json` now do,
+  Class C, no keys, no login: three watches (`santander-sophomore`, `santander-2027`,
+  `santander-summer-analyst`), global req-id dedupe across overlapping search terms, silent seeding
+  on a watch's first run, and a NEW req is appended to `inbox.md` with its URL. `workday.py show`
+  prints the full posting body, because **a hit is not a verified role and the eligibility read is
+  still a human step.** `boards.py` could never have caught this — the banks are not on Greenhouse
+  or Ashby. **Run `python bin/career/workday.py watch` daily.**
+- 2026-09-17 (second pass) — **THREE NAMED, FINRA-VERIFIED INTERNAL CONTACTS NOW EXIST FOR THIS
+  EMPLOYER.** The "Referral path" section above reads *"None in CRM. 248 contact files searched."*
+  That was true of the CRM and false of Kenneth's network: **Chris Bracco** (MD, Head of
+  Institutional FX Sales, CRD 2819423 — **took Kenneth's call on 2026-01-06**), **Ryan Nuno
+  McNeilly** (CIB sub-IG coverage, CRD 7545201 — existing LinkedIn thread), **David Bradley** (MD,
+  CRD 3170349), all at **firm CRD 150696, 437 Madison Avenue**. See `areas/network/contacts/`.
+  All three outreach drafts cleared the `/pitch` gate on 2026-09-17. **`crm_link` should be filled
+  when hunter next touches this file.**

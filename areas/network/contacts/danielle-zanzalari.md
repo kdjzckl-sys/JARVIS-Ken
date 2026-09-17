@@ -12,6 +12,9 @@ first_touch: ""
 planned_first_touch: 2026-09-18
 last_touch: ""
 next_touch: 2026-09-18
+tier: faculty
+headline: "Stress-testing econometrics — where the classroom version stops"
+template: faculty-t1
 priority: high
 pirate_overlap: false
 email: danielle.zanzalari@shu.edu
@@ -76,7 +79,7 @@ fills in the address. This is a five-second browser action inside the act of sen
 not a research task. **Never LinkedIn** — a cold LinkedIn request to a professor reads as
 bizarre; this file uses school email only, per `README.md`'s standing faculty-lane rule.
 
-## Draft — first touch (email, send 2026-09-18)
+## Superseded draft — first touch, as written 2026-09-11
 
 **Channel:** Email via the one-click link on her SHU profile. ~105 words, no character
 ceiling.
@@ -161,3 +164,62 @@ not retrieved and is not asserted here).
 - Her Boston College Woods College of Advancing Studies listing and ResearchGate/Google
   Scholar profiles were surfaced in sourcing but never fetched as primary text — not a
   source for anything in this file.
+
+
+---
+
+## 2026-09-17 — SCORED THROUGH THE OUTREACH GATE. THIS IS THE SEND COPY.
+
+Run through `os/career/outreach` (`/pitch`), level `faculty`.
+
+**The 2026-09-11 copy was already the cleanest draft in the CRM on content — MASS 5.0,
+zero cliche hits, a real anchor, a question only she can answer.** It failed on one
+thing and one thing only: **116 words against a 90-word cap for this level.**
+
+What came out was 26 words of her own CV recited back to her. The original spent a
+45-word sentence restating the Boston Fed role, the stress-testing framework, the
+Citigroup move and the model-development remit. She knows all four. Only the one fact
+the question hangs on has to be in the email; the rest was proving research rather than
+using it.
+
+**Send copy, scored 2026-09-17: MASS 0.0 · SIGNAL 84.4 · 90 words · zero cliche hits ·
+zero fixes · verdict SEND.** MASS 0.0 means it matched not one of the 17 cited rules
+mined from the 22-source student-template corpus.
+
+**Subject:** Stress-testing econometrics — where the classroom version stops
+
+(The old subject, *"Econometrics for bank risk — one question from Math Finance"*, named
+the sender's major in the subject line. That is the corpus's dominant pattern — school
+or cohort plus intent — and it sorts the email into a pile before it is opened. The new
+one is the question.)
+
+## Draft — send copy
+
+```
+Professor Zanzalari —
+
+Kenneth Lionel, B.S. Mathematical Finance '29, aiming at a markets seat.
+
+You helped design the econometric evaluation framework for bank stress testing at the Boston Fed, then oversaw model development as VP of Credit and Portfolio Risk at Citigroup.
+
+One question I can't draw from a classroom: how much of that work is econometrics as taught — regressions, hypothesis testing — and how much becomes a different discipline once a bank's own risk function is the one applying it?
+
+If it's easier in office hours, I'll come to you.
+```
+
+**One honest note on the threshold.** The 90-word cap for `faculty` is tighter than the
+measured prior, which supports 100 for cold sends. It was set narrower on judgment —
+this is a note to someone in a building Kenneth stands in, not a cold email. The band
+was NOT widened to let this draft through; the draft was cut to fit it. If Kenneth wants
+`faculty` at 100 like every other level, that is his call — `levels.json` carries
+`ratified_by_kenneth: false`.
+
+**Unchanged:** address verified first-party 2026-09-17; the Citigroup / Boston Fed facts
+are corroborated on a second independent first-party page; office hours remain the
+follow-up if there is no reply, never a second cold email; nothing sends itself.
+
+### Touchpoint
+
+- 2026-09-17 — Scored through the outreach gate. Cut 116 → 90 words, subject rewritten
+  off the dominant corpus pattern. Send copy fixed at MASS 0.0 / SIGNAL 84.4. Staged
+  2026-09-18 as planned. **Still unsent.**

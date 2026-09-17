@@ -26,15 +26,18 @@ ABOUT = f"""
 <section class="band-sm">
   <div class="wrap split wide-right">
     <figure class="figure rv" style="margin:0">
-      <img src="assets/luncheon.jpg" width="1400" height="788" loading="lazy"
-        alt="Guests seated together at a Celebrate! Maya Project luncheon in Arkansas.">
+      <img src="assets/remembrance.jpg" width="640" height="480" loading="lazy"
+        alt="A Celebrate! Maya Project Day of Remembrance program on a school stage, with a large
+             portrait of Maya Angelou on an easel beside the podium and students and speakers seated behind.">
+      <figcaption>A Celebrate! Maya Project Day of Remembrance.</figcaption>
     </figure>
     <div class="prose rv">
       <h2>Who we are</h2>
       <p>Our first celebration of Maya Angelou's life and legacy was held in Stamps,
         Arkansas &mdash; the place she called home during much of her childhood. In
-        partnership with the city of Stamps, the first and only recognition of her life
-        and her passing was held at Lafayette County High School on October&nbsp;18,&nbsp;2014.
+        partnership with the city of Stamps, Arkansas' first and only recognition of
+        Dr.&nbsp;Angelou's life and contributions was held at Lafayette County High School
+        on October&nbsp;18,&nbsp;2014.
         The celebration was co-chaired by Stamps Mayor David Bright and Celebrate! Maya
         President Janis F. Kearney.</p>
       <p>In January 2015, the group applied for and became a certified exempt non-profit
@@ -140,36 +143,37 @@ ABOUT = f"""
 """
 
 # ══════════════════════════════════════════════════════════════ CAMPAIGN ═════
-PLANS = ["Three classrooms for after-school tutoring, workshops, art classes and camp sessions",
-         "A community room and learning center for intergenerational forums and presentations",
-         "An art and history gallery in honour of Maya Angelou",
-         "Two offices for administrators, part-time staff, volunteers, and board meetings",
-         "A community garden and memory park to educate on migration and sustainability",
-         "On-site recognition of donors"]
+# Janis, 2026-09-17: the Maya House initiative is now the Dr. Maya Angelou
+# Remembrance & Education Center and Outdoor Learning Pavilion & Garden, and the
+# three components below are HER OWN WORDS, carried over verbatim. The previous
+# six-item list described rooms inside a 92-year-old house that has since been
+# destroyed; it is not adapted, it is replaced.
+PLANS = [
+ ("A museum", "honoring Maya Angelou's childhood experiences in Arkansas, her literary "
+              "journey, and her many humanities, social justice, and civil rights contributions"),
+ ("A youth education annex", "for educational events and student workshops focused on "
+                             "literacy, youth leadership, arts, and cultural enrichment"),
+ ("A community events center", "designed for public programming, performances, exhibits, "
+                              "lectures, and cross-generational conversations"),
+]
+CENTER = "Dr.&nbsp;Maya Angelou Remembrance &amp; Education Center and Outdoor Learning Pavilion &amp; Garden"
+
+
+def components():
+    return "".join(f"<li><strong>{a}</strong> {b}.</li>" for a, b in PLANS)
 
 CAMPAIGN = f"""
 <section class="page-head">
   <div class="wrap">
     <p class="eyebrow">Planting Seeds and Growing Dreams</p>
-    <h1>Our capital campaign</h1>
-    <p class="lede">We are raising $600,000 to rehabilitate a 92-year-old property in the
-      historic Little Rock Central High neighbourhood &mdash; the first home the
-      Celebrate! Maya Project has ever had.</p>
+    <h1>The Dr.&nbsp;Maya Angelou Remembrance &amp; Education Center</h1>
+    <p class="lede">And Outdoor Learning Pavilion &amp; Garden &mdash; within the Little Rock
+      Central High School Historic District. The first home the Celebrate! Maya Project has
+      ever had, built from the ground up.</p>
     <div class="cta-row">
       <a class="btn btn-primary" href="donate.html">Give to the campaign</a>
-      <a class="btn btn-ghost" href="#plans">See the plans</a>
+      <a class="btn btn-ghost" href="#plans">What it will hold</a>
     </div>
-  </div>
-</section>
-
-<section class="band-sm">
-  <div class="wrap">
-    <figure class="figure rv" style="margin:0">
-      <img src="assets/rendering.jpg" width="1400" height="788" loading="lazy"
-        alt="An architectural rendering of the future Celebrate! Maya Project headquarters, displayed at a community event."
-        style="border-radius:12px;width:100%">
-      <figcaption>The rendering, shown at a Celebrate! Maya Project gathering.</figcaption>
-    </figure>
   </div>
 </section>
 
@@ -178,10 +182,13 @@ CAMPAIGN = f"""
     <h2>We need your help</h2>
     <blockquote>Never before has the Celebrate! Maya Project had a place to call our own.
       With your help, we will.</blockquote>
+    <p>We look forward to working with the state, city, Arkansas communities and corporate
+      communities as we move to our next step towards establishing the Angelou Remembrance
+      Center, and Outdoors Learning Pavilion &amp; Garden, in Fall&nbsp;2026.</p>
     <p>Since our start in 2014, the Celebrate! Maya Project has shared the life and works of
       Maya Angelou through programs that strengthen literacy among Arkansas youth. It's now
       time to plant the seeds to expand our work: we're building a Celebrate! Maya Project
-      headquarters, and we need your help.</p>
+      home, and we need your help.</p>
     <p>Our programs include history immersion projects, where high school students interview
       Arkansas historymakers and pen essays on their life &mdash; a published book of their
       work is shared with the community. Little Rock Nine member Carlotta Walls LaNier, 2019
@@ -191,12 +198,12 @@ CAMPAIGN = f"""
       <em>Maya Angelou: And Still I Rise</em>, and welcomed the film's director, Rita Coburn,
       to Little Rock for our celebration of Angelou's 90th birthday. Our partnership with the
       Coretta Scott King Center presented Little Rock Nine member Minnijean Brown Trickey. We
-      hold poetry writing contests for youth, and we've awarded fourteen scholarships,
-      helping children in the Arkansas Delta realize their college dreams.</p>
-    <p>For years our partners across the state have shared their space for our programs. Now
-      we're raising $600,000 to rehabilitate a 92-year-old property in the historic Little
-      Rock Central High neighbourhood. We selected that home because we want it to be a place
-      where all citizens within the community can come together for learning and fellowship.</p>
+      hold poetry writing contests for youth, and we've awarded 25 scholarships and 42
+      poetry awards, helping children in the Arkansas Delta realize their college dreams.</p>
+    <p>For years our partners across the state have shared their space for our programs. We
+      chose the Little Rock Central High School Historic District because we want this to be a
+      place where all citizens within the community can come together for learning and
+      fellowship.</p>
     <blockquote>The desire to reach the stars is ambitious. The desire to reach the heart is
       wise.<cite>Maya Angelou</cite></blockquote>
   </div>
@@ -206,14 +213,20 @@ CAMPAIGN = f"""
   <div class="wrap">
     <div class="band-head rv">
       <p class="eyebrow">The building</p>
-      <h2>Our plans for the 2,500-plus square feet.</h2>
+      <h2>What the Center will hold.</h2>
+      <p>The Maya Angelou Remembrance and Education Center and Outdoors Learning Pavilion
+        &amp; Garden, located within the Little Rock Central High School Historic District,
+        will include:</p>
     </div>
     <div class="prose rv mt-l" style="max-width:none">
-      <ul style="columns:2;column-gap:56px;max-width:900px">
-        {''.join(f'<li>{p}.</li>' for p in PLANS)}
+      <ul style="max-width:820px">
+        {components()}
       </ul>
-      <p style="margin-top:28px">As a thank you, your name will be recognized on the site of
-        our renovated space. Every gift makes a difference.</p>
+      <p style="margin-top:28px">Our ambitious goal is to open the Maya Angelou Remembrance
+        Center &amp; Outdoor Learning Pavilion and Garden by <strong>April 2028</strong>, to
+        coincide with the worldwide celebration of Dr.&nbsp;Maya Angelou's 100th birthday.</p>
+      <p style="margin-top:18px">As a thank you, your name will be recognized on the site.
+        Every gift makes a difference.</p>
     </div>
   </div>
 </section>
@@ -223,7 +236,9 @@ CAMPAIGN = f"""
     <p class="eyebrow">A message from our campaign chair</p>
     <h2 style="margin-top:12px">Carolyn Allen</h2>
     <p class="note" style="margin-top:6px">Chair, Celebrate! Maya Project Capital Campaign.
-      Written at the launch of the campaign, June 2022.</p>
+      Written at the launch of the campaign, June 2022, when the plan was to renovate an
+      existing house. That house has since been destroyed and the Project is now building
+      from the ground up; her letter is reproduced as she wrote it.</p>
     <p>&ldquo;The Celebrate! Maya Project embarked on a first: a launch of our first-ever
       capital campaign for our first-ever headquarters &mdash; to renovate a 92-year-old home
       in the Little Rock Central High School district, to provide a learning and training
@@ -264,7 +279,7 @@ DONATE = f"""
     <p class="eyebrow">Donate</p>
     <h1>Help support the Celebrate! Maya Project</h1>
     <p class="lede">We are asking for your help in supporting our capital campaign, so we can
-      renovate a place for the Celebrate! Maya Project to call home. With this space, we will
+      build a place for the Celebrate! Maya Project to call home. With this space, we will
       increase our outreach to youth and our contributions to the community.</p>
   </div>
 </section>
@@ -299,11 +314,13 @@ DONATE = f"""
     <div class="band-head rv">
       <p class="eyebrow">What it means</p>
       <h2>How your donation helps.</h2>
-      <p>Our plans for the 2,500-plus square feet of the renovated home include:</p>
+      <p>The Dr.&nbsp;Maya Angelou Remembrance &amp; Education Center and Outdoor Learning
+        Pavilion &amp; Garden, in the Little Rock Central High School Historic District,
+        will include:</p>
     </div>
     <div class="prose rv mt-l" style="max-width:none">
-      <ul style="columns:2;column-gap:56px;max-width:900px">
-        {''.join(f'<li>{p}.</li>' for p in PLANS)}
+      <ul style="max-width:820px">
+        {components()}
       </ul>
     </div>
     <p class="mt-l"><a class="btn btn-ghost" href="campaign.html">More about the campaign</a></p>
@@ -468,14 +485,19 @@ NEWS = f"""
 PARTNERSP = f"""
 <section class="page-head">
   <div class="wrap">
-    <p class="eyebrow">Partners &amp; sponsors</p>
-    <h1>Thank you to everyone who makes our dreams possible</h1>
-    <p class="lede">More than sixty organisations, foundations, schools, newsrooms and
-      individuals have supported this work since 2014.</p>
+    <p class="eyebrow">Funders &amp; supporters</p>
+    <h1>Our funders and supporters</h1>
+    <p class="lede">Thank you to each of our new and longtime supporters and funders. We are
+      deeply grateful for the ways you have believed in us, stood with us, and helped make
+      our work possible. We hope you will stay with us as we continue expanding our work
+      with youth and communities across Arkansas &mdash; and as we move toward the finish
+      line in creating the Dr.&nbsp;Maya Angelou Remembrance Center.</p>
   </div>
 </section>
 <section class="band-sm">
   <div class="wrap">
+    <p class="note rv" style="margin-bottom:22px">More than sixty organisations, foundations,
+      schools, newsrooms and individuals have supported this work since 2014.</p>
     <div class="partner-list rv"><ul>
       {''.join(f'<li>{p}</li>' for p in PARTNERS)}
     </ul></div>
@@ -493,8 +515,8 @@ PARTNERSP = f"""
 
 # ════════════════════════════════════════════════════════════════ PHOTOS ═════
 PHOTOSET = [
- ("poets.jpg","Young poets perform at a Celebrate! Maya Project workshop.",
-  "Three young poets in matching T-shirts perform in front of a bookshelf."),
+ ("students.jpg","Students at work in a Celebrate! Maya Project writing workshop.",
+  "Students writing at long tables, with adult volunteers working alongside them."),
  ("luncheon.jpg","Guests at a Celebrate! Maya Project luncheon.",
   "Guests seated together at purple-clothed tables during a luncheon."),
  ("award.jpg","A Spirit of Maya Award presentation.",
@@ -505,8 +527,14 @@ PHOTOSET = [
   "Young people looking into a display case of documents with a guide."),
  ("book.jpg","A book talk in progress.",
   "Two women at a table, one holding an illustrated children's book."),
- ("rendering.jpg","The rendering of the future headquarters.",
-  "An architectural rendering displayed on an easel at an outdoor gathering."),
+ ("remembrance.jpg","A Celebrate! Maya Project Day of Remembrance.",
+  "A Day of Remembrance program on a school stage, a large portrait of Maya Angelou on an easel beside the podium."),
+ ("friendraiser.jpg","The Project's first FriendRaiser.",
+  "Supporters gathered on the steps of a house for the Project's first FriendRaiser."),
+ ("writing.jpg","The Writing History project.",
+  "A student and an adult mentor reading over a manuscript together."),
+ ("scholars.jpg","Celebrate! Maya Project scholarship recipients.",
+  "Two scholarship recipients standing with a Project representative at their school."),
  ("play.jpg","<em>Life Doesn't Frighten Me</em>, 2026.",
   "Poster for the play Life Doesn't Frighten Me, adapted from Maya Angelou's poem."),
  ("janis.jpg","Janis F. Kearney, founder and president.",
@@ -670,13 +698,13 @@ PAGES = [
   ("about.html","About Us | Celebrate! Maya Project",
    "Founded in Stamps, Arkansas in 2014 to promote the life, contributions and history of Dr. Maya Angelou. Our story, our boards, and our founder Janis F. Kearney.", ABOUT, ""),
   ("campaign.html","Our Capital Campaign | Celebrate! Maya Project",
-   "Planting Seeds and Growing Dreams: a $600,000 campaign to rehabilitate a 92-year-old home in the historic Little Rock Central High neighbourhood as the Project's first permanent headquarters.", CAMPAIGN, ""),
+   "Planting Seeds and Growing Dreams: building the Dr. Maya Angelou Remembrance & Education Center and Outdoor Learning Pavilion & Garden in the Little Rock Central High School Historic District, to open by April 2028.", CAMPAIGN, ""),
   ("donate.html","Donate | Celebrate! Maya Project",
    "Support literacy and humanities programming for Arkansas youth. Celebrate! Maya Project is a 501(c)(3) nonprofit; gifts are tax-deductible.", DONATE, ""),
   ("news.html","News | Celebrate! Maya Project",
    "Announcements, campaign updates and messages from the President of the Celebrate! Maya Project.", NEWS, ""),
-  ("partners.html","Partners & Sponsors | Celebrate! Maya Project",
-   "More than sixty organisations, foundations, schools and individuals have supported the Celebrate! Maya Project since 2014.", PARTNERSP, ""),
+  ("partners.html","Funders & Supporters | Celebrate! Maya Project",
+   "Thank you to each of our new and longtime supporters and funders. More than sixty organisations, foundations, schools and individuals have supported the Celebrate! Maya Project since 2014.", PARTNERSP, ""),
   ("photos.html","Photos | Celebrate! Maya Project",
    "Workshops, luncheons, awards and the people who show up for them.", PHOTOS, ""),
   ("contact.html","Contact | Celebrate! Maya Project",

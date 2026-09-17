@@ -103,11 +103,18 @@ HOME = f"""
 
 <section class="band">
   <div class="wrap split wide-right">
-    <figure class="figure rv" style="margin:0">
-      <img src="assets/poets.jpg" width="1400" height="788" loading="lazy"
-        alt="Three young poets in matching T-shirts perform in front of a bookshelf at a Celebrate! Maya Project workshop.">
-      <figcaption>Young poets at a Celebrate! Maya Project workshop.</figcaption>
-    </figure>
+    <div class="rv" style="display:grid;gap:18px">
+      <figure class="figure" style="margin:0">
+        <img src="assets/students.jpg" width="1400" height="788" loading="lazy"
+          alt="Students writing at long tables during a Celebrate! Maya Project youth workshop, with adult volunteers working alongside them.">
+        <figcaption>Students at work in a Celebrate! Maya Project writing workshop.</figcaption>
+      </figure>
+      <figure class="figure" style="margin:0">
+        <img src="assets/friendraiser.jpg" width="1400" height="788" loading="lazy"
+          alt="Supporters of the Celebrate! Maya Project gathered on the steps of a house for the organisation's first FriendRaiser.">
+        <figcaption>Supporters at the Project&rsquo;s first FriendRaiser.</figcaption>
+      </figure>
+    </div>
     <div class="rv">
       <p class="eyebrow">Who we are</p>
       <h2 style="font-size:clamp(28px,4.2vw,46px);margin-top:12px">Taking Maya to Arkansas schools and communities.</h2>
@@ -127,10 +134,10 @@ HOME = f"""
     </div>
     <div class="cards">
       <article class="card rv">
-        <img src="assets/archive.jpg" width="900" height="675" loading="lazy"
-          alt="Students examining documents in a display case during a history immersion session.">
+        <img src="assets/writing.jpg" width="900" height="675" loading="lazy"
+          alt="A student and an adult mentor reading over a manuscript together at a Celebrate! Maya Project writing workshop.">
         <div class="card-body">
-          <p class="tag">History immersion</p>
+          <p class="tag">Writing History project</p>
           <h3>Students interview Arkansas historymakers</h3>
           <p>High school students interview Arkansas historymakers and write essays on
              their lives. Their work is published as a book and shared with the community.
@@ -140,14 +147,14 @@ HOME = f"""
         </div>
       </article>
       <article class="card rv">
-        <img src="assets/award.jpg" width="900" height="675" loading="lazy"
-          alt="Two women at a Spirit of Maya awards presentation, one holding an engraved plaque.">
+        <img src="assets/scholars.jpg" width="900" height="675" loading="lazy"
+          alt="Celebrate! Maya Project scholarship recipients standing with a Project representative at their school.">
         <div class="card-body">
-          <p class="tag">Scholarships &amp; contests</p>
-          <h3>Fourteen scholarships, and counting</h3>
+          <p class="tag">Scholarships &amp; poetry awards</p>
+          <h3>25 scholarships, 42 poetry awards &mdash; and counting</h3>
           <p>Poetry writing contests, art competitions and career-planning workshops for
-             young people &mdash; and fourteen scholarships awarded, helping children in
-             the Arkansas Delta reach their college dreams.</p>
+             young people &mdash; and 25 scholarships and 42 poetry awards to date, helping
+             children in the Arkansas Delta reach their college dreams.</p>
         </div>
       </article>
       <article class="card rv">
@@ -167,26 +174,20 @@ HOME = f"""
 </section>
 
 <section class="band band-dark">
-  <div class="wrap split wide-left">
-    <div class="rv">
+  <div class="wrap">
+    <div class="rv" style="max-width:840px">
       <p class="eyebrow">Planting Seeds and Growing Dreams</p>
-      <h2 style="font-size:clamp(28px,4.2vw,46px);margin-top:12px">Never before has the Project had a place to call our own.</h2>
-      <p style="font-size:18.5px;margin-top:20px">We are raising <strong style="color:var(--dark-ink)">$600,000</strong>
-        to rehabilitate a 92-year-old property in the historic Little Rock Central High
-        neighbourhood &mdash; classrooms, a community room, an art and history gallery in
-        honour of Maya Angelou, and a community garden.</p>
-      <p style="margin-top:20px">For years our partners across the state have shared their
-        space for our programs. It is time to plant the seeds to expand the work.</p>
+      <h2 style="font-size:clamp(28px,4.2vw,46px);margin-top:12px">The Dr.&nbsp;Maya Angelou Remembrance &amp; Education Center.</h2>
+      <p style="font-size:18.5px;margin-top:20px">And Outdoor Learning Pavilion &amp; Garden
+        &mdash; in the Little Rock Central High School Historic District. A museum, a youth
+        education annex and a community events center, built from the ground up.</p>
+      <p style="margin-top:20px">Our ambitious goal is to open by April&nbsp;2028, to coincide
+        with the worldwide celebration of Dr.&nbsp;Maya Angelou&rsquo;s 100th birthday.</p>
       <div class="cta-row">
         <a class="btn btn-primary" href="donate.html">Support the campaign</a>
         <a class="btn btn-ghost" href="campaign.html">See the plans</a>
       </div>
     </div>
-    <figure class="figure rv" style="margin:0">
-      <img src="assets/rendering.jpg" width="1400" height="788" loading="lazy"
-        alt="An architectural rendering of the future Celebrate! Maya Project headquarters displayed on an easel at an outdoor event."
-        style="border-radius:12px">
-    </figure>
   </div>
 </section>
 
@@ -237,13 +238,13 @@ HOME = f"""
 
 <section class="band-sm band-2">
   <div class="wrap center">
-    <p class="eyebrow">A few of our partners</p>
+    <p class="eyebrow">A few of our funders and supporters</p>
     <p style="color:var(--ink-2);max-width:60ch;margin:22px auto 0">
       More than sixty organisations have supported this work &mdash; among them the
       Clinton Presidential Center, the National Endowment for the Humanities, the
       Arkansas Humanities Council, the Central Arkansas Library System and
       Crystal Bridges.</p>
-    <p class="mt-m"><a class="btn btn-ghost" href="partners.html">Everyone who has helped</a></p>
+    <p class="mt-m"><a class="btn btn-ghost" href="partners.html">Our funders and supporters</a></p>
   </div>
 </section>
 
