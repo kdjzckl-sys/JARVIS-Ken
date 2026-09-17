@@ -156,11 +156,33 @@ pipeline notes. Which proves the signal is being generated and thrown away at th
 point of production. Capture dispositions at dial time (`/api/dial/disposition`
 already exists) and stage transitions as typed rows, and Auctus compounds.
 
-**forge — the cheapest fix in the fleet, and the one with no human dependency.** A
-gate either passed or it did not. That is external reality, it is free, it is
-already produced on every loop iteration, and it is currently thrown away as prose
-in a log. Forge is the proof case: if Forge is not AI-native it is pure neglect,
-because nothing is waiting on Kenneth.
+**forge — the cheapest fix in the fleet, and the only one with no human
+dependency.** A gate either passed or it did not. That is external reality, it is
+free, and it is already produced on every loop iteration — `.loops/` holds **203
+gate runs, 96 of them in the last 30 days**, each writing its verdict as prose
+into a `.log` and into no store at all. The negative class already exists: stark's
+smoke gate alone is 8 GO / 3 NO-GO. Nothing parses any of it.
+
+Three formats, no shared schema — the same failure class `os/README.md` already
+names for the seven writers of `runtime/agent-usage.log`:
+
+```
+stark   SMOKE GATE: GO   (all loopable code green)      <- reality, free
+aston   eval-gate: PASS - score=83.2/82 [hook=78 ...]   <- judge rubric, proxy
+extro   people=339/20 draftsToday=0/2                   <- volume, efferent
+dyno    106 verified-dialable / target 100 [OK]         <- volume, efferent
+```
+
+Read that block as the whole audit in four lines. One gate measures reality. One
+measures an LLM's opinion of an LLM. Two count output and call it health. Forge is
+the proof case: if Forge is not AI-native, it is neglect, because nothing here is
+waiting on Kenneth. Normalize the verdict line, parse the 203 runs into rows, and
+Forge crosses to LEARNING today.
+
+The 110 `eval-gate` score lines are worth capturing too — five scored dimensions
+per run is a real longitudinal series that would show whether aston is actually
+improving. It is proxy-grade and must be stored labeled as such. A rubric score is
+evidence about consistency, never about reception.
 
 **altego — blocked upstream, twice.** The Instagram connector is built
 (`jarvis-mcp-instagram/`, `instagram_media_insights` — its own tool description

@@ -46,27 +46,45 @@ def _prep(rows, include_unscheduled, include_zlb):
 
 
 def run(min_train: int = 60, l2: float = 2.0, half_life: float = 12.0,
-        epochs: int = 400, include_unscheduled: bool = False,
+        epochs: int = 120, include_unscheduled: bool = False,
         include_zlb: bool = True, start: str | None = None,
+        cold_every: int = 24, use: list[str] | None = None,
         verbose: bool = True) -> dict:
+    """Refit and predict, one meeting at a time, forward through history.
+
+    `use` restricts the feature set to columns whose name starts with one of the
+    given prefixes -- that is how the ablations in tune.py isolate what the macro
+    block adds on top of what the market had already priced.
+    """
     data = mx.load()
     cols = data["columns"]
+    keep = list(range(len(cols)))
+    if use:
+        keep = [j for j, c in enumerate(cols) if any(c.startswith(u) for u in use)]
+        if not keep:
+            raise SystemExit("no features matched: " + ",".join(use))
     rows = _prep(data["rows"], include_unscheduled, include_zlb)
-    n_feat = len(cols)
+    n_feat = len(keep)
+    i_mkt1y = cols.index("mkt_1y")
 
     preds = []
+    m = M.OrderedLogit(n_feat, l2=l2)
     for i in range(min_train, len(rows)):
         if start and rows[i]["date"] < start:
             continue
         train = rows[:i]
-        X_raw = [r["x"] for r in train]
+        X_raw = [[r["x"][j] for j in keep] for r in train]
         sc = mx.Scaler(n_feat).fit(X_raw)
         X = [sc.transform(x) for x in X_raw]
         y = [r["label"] for r in train]
         w = M.recency_weights([r["date"] for r in train], half_life)
 
-        m = M.OrderedLogit(n_feat, l2=l2).fit(X, y, w, epochs=epochs)
-        p = m.proba(sc.transform(rows[i]["x"]))
+        # Cold restart periodically so a warm chain cannot drift into a bad
+        # basin and stay there for the rest of the sample.
+        cold = (not preds) or (cold_every and len(preds) % cold_every == 0)
+        m.l2 = l2
+        m.fit(X, y, w, epochs=epochs * (4 if cold else 1), warm=not cold)
+        p = m.proba(sc.transform([rows[i]["x"][j] for j in keep]))
 
         preds.append({
             "date": rows[i]["date"],
@@ -77,7 +95,7 @@ def run(min_train: int = 60, l2: float = 2.0, half_life: float = 12.0,
             "exp_bp": M.expected_bp(p),
             "zlb": rows[i]["zlb"],
             # baselines, computed on the same row
-            "mkt_1y": rows[i]["x"][cols.index("mkt_1y")],
+            "mkt_1y": rows[i]["x"][i_mkt1y],
             "prev_label": rows[i - 1]["label"],
         })
         if verbose and len(preds) % 25 == 0:

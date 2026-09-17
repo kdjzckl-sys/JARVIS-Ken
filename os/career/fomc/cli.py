@@ -1,0 +1,147 @@
+"""fomc -- the front door.
+
+    python cli.py fetch          refresh the Fed calendar + every FRED series
+    python cli.py build          rebuild the labelled history and design matrix
+    python cli.py train          fit the production model on the full history
+    python cli.py backtest       walk-forward validation (the only honest score)
+    python cli.py tune           sweep L2 / half-life / feature blocks, walk-forward
+    python cli.py predict        the next scheduled meeting
+    python cli.py path [--n=4]   the next N meetings, conditional on today's data
+    python cli.py coefficients   the fitted reaction function, signed
+    python cli.py provenance     where vintage data starts, per series
+    python cli.py history [--n=20]  recent meetings and what the Fed did
+    python cli.py all            fetch -> build -> train -> backtest -> predict
+
+    --json   machine-readable output (used by the /fed dashboard route)
+
+Class C: deterministic, no model calls, no keys beyond FRED.
+"""
+
+from __future__ import annotations
+
+import json
+import sys
+
+
+def _flag(name, default=None, cast=str):
+    for a in sys.argv[1:]:
+        if a == "--" + name:
+            return True
+        if a.startswith("--" + name + "="):
+            return cast(a.split("=", 1)[1])
+    return default
+
+
+def main() -> int:
+    cmd = (sys.argv[1] if len(sys.argv) > 1 and not sys.argv[1].startswith("-")
+           else "predict")
+    as_json = bool(_flag("json", False))
+    refresh = bool(_flag("refresh", False))
+
+    if cmd in ("fetch", "all"):
+        import calendar_fed
+        import features
+        print("fetching FOMC calendar...")
+        cal = calendar_fed.refresh(verbose=False)
+        print("  %d meetings, %s -> %s" % (len(cal), cal[0]["date"], cal[-1]["date"]))
+        print("fetching FRED series...")
+        features.load_series(refresh=True, verbose=True)
+
+    if cmd in ("build", "all"):
+        import matrix
+        matrix.build(refresh=refresh)
+
+    if cmd in ("train", "all"):
+        import predict
+        predict.train(l2=float(_flag("l2", 2.0)),
+                      half_life=float(_flag("half-life", 12.0)),
+                      epochs=int(_flag("epochs", 1200)),
+                      verbose=not as_json)
+
+    if cmd in ("backtest", "all"):
+        import backtest
+        r = backtest.run(min_train=int(_flag("min-train", 60)),
+                         l2=float(_flag("l2", 2.0)),
+                         half_life=float(_flag("half-life", 12.0)),
+                         epochs=int(_flag("epochs", 400)),
+                         start=_flag("start", None),
+                         verbose=not as_json)
+        if as_json:
+            r.pop("preds", None)
+            print(json.dumps(r, indent=1))
+        else:
+            backtest.confusion(r["preds"])
+            backtest.worst(r["preds"])
+
+    if cmd in ("predict", "all"):
+        import predict
+        f = predict.forecast(refresh=refresh)
+        print(json.dumps(f, indent=1) if as_json else predict.render(f))
+
+    elif cmd == "path":
+        import predict
+        rows = predict.path_forecast(int(_flag("n", 4)), refresh=refresh)
+        if as_json:
+            print(json.dumps(rows, indent=1))
+        else:
+            print("\n  Conditional on TODAY's data -- not a rate path forecast.")
+            print("  %-12s %7s %7s %7s  %9s  %s"
+                  % ("meeting", "cut", "hold", "hike", "exp move", "implied"))
+            for f in rows:
+                print("  %-12s %6.1f%% %6.1f%% %6.1f%%  %+7.1fbp  %6.2f%%"
+                      % (f["meeting"], 100 * f["p_cut"], 100 * f["p_hold"],
+                         100 * f["p_hike"], f["expected_bp"],
+                         f["implied_target_upper"] or 0))
+
+    elif cmd == "coefficients":
+        import predict
+        pairs = predict.coefficients(int(_flag("n", 25)))
+        if as_json:
+            print(json.dumps([{"feature": c, "beta": b} for c, b in pairs], indent=1))
+        else:
+            print("\n  fitted reaction function (positive = pushes toward tightening)\n")
+            for c, b in pairs:
+                bar = ("+" if b > 0 else "-") * min(int(abs(b) * 25), 40)
+                print("    %-22s %+7.3f  %s" % (c, b, bar))
+
+    elif cmd == "tune":
+        import tune
+        tune.sweep(as_json=as_json)
+
+    elif cmd == "provenance":
+        import fred
+        import features
+        rows = [fred.provenance(s, v) for s, v in features.SERIES.items()]
+        if as_json:
+            print(json.dumps(rows, indent=1))
+        else:
+            print("\n  %-18s %6s  %-12s %-12s %6s  %s"
+                  % ("series", "n", "first obs", "vintage from", "backfl", "lag"))
+            for r in rows:
+                print("  %-18s %6d  %-12s %-12s %6s  %s"
+                      % (r["series"], r["n"], r.get("first", "-"),
+                         r.get("vintage_from") or "(never revised)",
+                         r.get("backfilled", 0), r.get("median_lag_days", "-")))
+
+    elif cmd == "history":
+        import dataset
+        rows = dataset.load()[-int(_flag("n", 20)):]
+        if as_json:
+            print(json.dumps(rows, indent=1))
+        else:
+            print("\n  %-12s %9s  %-8s %6s -> %-6s %s"
+                  % ("meeting", "move", "action", "from", "to", ""))
+            for r in rows:
+                print("  %-12s %+8.1fbp  %-8s %5.2f%% -> %5.2f%% %s"
+                      % (r["date"], r["delta_bp"], r["label_name"],
+                         r["target_before"], r["target_after"],
+                         "" if r["scheduled"] else "UNSCHEDULED"))
+
+    elif cmd not in ("fetch", "build", "train", "backtest", "predict", "all"):
+        print(__doc__)
+        return 2
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

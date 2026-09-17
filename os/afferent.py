@@ -373,6 +373,18 @@ def main():
     print("  graded by a sibling agent's gate is one model checking another.")
     print()
 
+    # Say what this instrument cannot yet see. A measurement tool that reports
+    # only what it parses will quietly recommend building what already exists.
+    runs = glob.glob(os.path.join(ROOT, ".loops", "*", "*", "gate-*.log"))
+    if runs:
+        print("  UNCOUNTED: %d loop-gate runs under .loops/ hold their verdict as"
+              % len(runs))
+        print("    prose, in at least three different formats, and are parsed by")
+        print("    nothing. A build gate passing or failing is external reality and")
+        print("    it is free -- it is already produced on every run. That is the")
+        print("    cheapest afferent channel in the repo and it is on the floor.")
+        print()
+
     if wrappers:
         print("  WRAPPER (no external signal in window): %s" % ", ".join(wrappers))
         print("    Not a judgement about the models. It means nothing about the")

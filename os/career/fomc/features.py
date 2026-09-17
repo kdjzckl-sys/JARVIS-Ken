@@ -124,20 +124,20 @@ def _taylor_r_star(data, when) -> float:
     A decade of realised real funds is regime-aware, never leaks, and moves the
     way r* is believed to have moved -- ~3% in the 1990s, ~0.5% in the 2010s.
     """
-    ff = fred.as_of(data["DFF"], when)
-    cpi = fred.as_of(data["CPIAUCSL"], when)
-    if len(ff) < 500 or len(cpi) < 24:
+    ff, cpi = data["DFF"], data["CPIAUCSL"]
+    nf, nc = ff.upto(when), cpi.upto(when)
+    if nf < 500 or nc < 24:
         return 2.0
     cut = fred.shift_days(when, -3650)
-    ffv = [o.value for o in ff if o.date >= cut]
-    if not ffv:
+    i0 = ff.upto(cut)
+    if nf <= i0:
         return 2.0
-    nominal = sum(ffv) / len(ffv)
+    nominal = sum(ff[i].value for i in range(i0, nf)) / (nf - i0)
     # average inflation over the same decade, from the monthly index
-    old = [o for o in cpi if o.date <= cut]
-    if not old:
+    j0 = cpi.upto(cut)
+    if not j0:
         return 2.0
-    infl = ((cpi[-1].value / old[-1].value) ** (1 / 10.0) - 1) * 100
+    infl = ((cpi[nc - 1].value / cpi[j0 - 1].value) ** (1 / 10.0) - 1) * 100
     return max(-1.0, min(4.0, nominal - infl))
 
 
@@ -268,13 +268,17 @@ def build_row(data: dict, meeting: dict, path: list, prev_meeting: dict | None) 
     f["vix"] = fred.avg_window(data["VIXCLS"], when, 10)
     f["nfci"] = _last(data["NFCI"], when)
 
-    eq = fred.as_of(data["NASDAQCOM"], when)
-    if eq:
-        now = eq[-1].value
-        old = [o.value for o in eq if o.date <= fred.shift_days(when, -90)]
-        f["equity_3m"] = (now / old[-1] - 1) * 100 if old else None
-        yr = [o.value for o in eq if o.date >= fred.shift_days(when, -365)]
-        peak = max(yr) if yr else None
+    # Equity block via the panel index -- the "Fed put". A 3-month drawdown is
+    # not in the dual mandate, but it moves financial conditions, and financial
+    # conditions are what the Committee says it targets.
+    eq = data["NASDAQCOM"]
+    hi = eq.upto(when)
+    if hi:
+        now = eq[hi - 1].value
+        i90 = eq.upto(fred.shift_days(when, -90))
+        f["equity_3m"] = (now / eq[i90 - 1].value - 1) * 100 if i90 else None
+        i365 = eq.upto(fred.shift_days(when, -365))
+        peak = max((eq[i].value for i in range(i365, hi)), default=None)
         f["equity_drawdown"] = (now / peak - 1) * 100 if peak else None
     else:
         f["equity_3m"] = f["equity_drawdown"] = None

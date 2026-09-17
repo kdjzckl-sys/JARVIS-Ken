@@ -84,7 +84,16 @@ class OrderedLogit:
 
     # -- fitting --
     def fit(self, X: list[list[float]], y: list[int], w: list[float] | None = None,
-            epochs: int = 600, lr: float = 0.08, verbose: bool = False) -> "OrderedLogit":
+            epochs: int = 600, lr: float = 0.08, verbose: bool = False,
+            warm: bool = False) -> "OrderedLogit":
+        """Fit by Adam on the penalised negative log-likelihood.
+
+        `warm=True` keeps the current coefficients as the starting point. The
+        walk-forward backtest uses it to carry step i-1's solution into step i,
+        which cuts the run from ~25 minutes to ~4 with no leakage: step i-1 was
+        trained on a strict subset of step i's training data, so nothing from
+        the future enters through the initialisation.
+        """
         n = len(X)
         if n == 0:
             return self
@@ -92,17 +101,18 @@ class OrderedLogit:
         wsum = sum(w)
         yi = [LABELS.index(v) for v in y]
 
-        # Start the cutpoints at the empirical cumulative log-odds so the
-        # optimiser opens from the right base rates instead of from uniform.
-        counts = [max(sum(1 for v in yi if v == k), 1) for k in range(K)]
-        tot = sum(counts)
-        cum, th0 = 0.0, []
-        for k in range(K - 1):
-            cum += counts[k] / tot
-            th0.append(math.log(cum / (1 - cum)))
-        self.a[0] = th0[0]
-        for j in range(1, K - 1):
-            self.a[j] = math.log(max(th0[j] - th0[j - 1], 1e-3))
+        if not warm:
+            # Start the cutpoints at the empirical cumulative log-odds so the
+            # optimiser opens from the right base rates instead of from uniform.
+            counts = [max(sum(1 for v in yi if v == k), 1) for k in range(K)]
+            tot = sum(counts)
+            cum, th0 = 0.0, []
+            for k in range(K - 1):
+                cum += counts[k] / tot
+                th0.append(math.log(cum / (1 - cum)))
+            self.a[0] = th0[0]
+            for j in range(1, K - 1):
+                self.a[j] = math.log(max(th0[j] - th0[j - 1], 1e-3))
 
         # Adam. Plain SGD converges here too but needs ~10x the epochs, and the
         # cutpoint and coefficient gradients live on very different scales.

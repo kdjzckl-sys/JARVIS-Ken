@@ -27,7 +27,8 @@ import time
 import bisect
 import urllib.parse
 import urllib.request
-from datetime import datetime, timedelta
+from datetime import date, datetime, timedelta
+from functools import lru_cache
 from pathlib import Path
 from typing import Iterable, NamedTuple
 
@@ -333,9 +334,13 @@ def avg_window(obs: Iterable[Obs], when: str, days: int) -> float | None:
     return sum(vals) / len(vals) if vals else None
 
 
+@lru_cache(maxsize=65536)
 def shift_days(iso: str, n: int) -> str:
-    d = datetime.strptime(iso, "%Y-%m-%d").date()
-    return (d + timedelta(days=n)).isoformat()
+    """Date arithmetic on ISO strings. Cached because the feature builder asks
+    the same few hundred (date, offset) questions thousands of times, and
+    strptime is expensive enough that it dominated the profile before this."""
+    y, m, d = int(iso[0:4]), int(iso[5:7]), int(iso[8:10])
+    return (date(y, m, d) + timedelta(days=n)).isoformat()
 
 
 if __name__ == "__main__":
