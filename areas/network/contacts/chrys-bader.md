@@ -15,18 +15,18 @@ next_touch: 2026-09-23
 priority: medium
 pirate_overlap: false
 # Channel block
-email: chrysb@gmail.com
-email_source: "https://api.github.com/repos/chrysb/alphaclaw/commits"
-email_verified: 2026-09-17
+email: ""
+email_source: ""
+email_verified: ""
 email_pattern: ""
 email_pattern_basis: ""
 linkedin: ""
 phone: ""
 inbox: ""
-channel: email
+channel: unspecified
 channel_source: ""
-channel_verified: verified
-channel_checked: 2026-09-17
+channel_verified: none
+channel_checked: ""
 source_urls:
   - https://www.rosebud.app/author/chrys-bader
   - https://www.rosebud.app/blog/rosebud-raises-6m-to-expand-the-worlds-leading-ai-journal
@@ -78,6 +78,38 @@ retention drops at the moment the product moves from reading someone to instruct
 them. Founders trade in exactly this currency, and volunteering a loss is the only
 form of it that isn't posturing. He asks for no call, no intro, no advice on his
 roadmap. This is Ferrazzi's give-first executed literally.
+
+## Email — a real address was found and deliberately NOT recorded. 2026-09-17
+
+The all-lanes email sweep retrieved **`chrysb@gmail.com`** from the author field of his own
+public git commits (`api.github.com/repos/chrysb/alphaclaw/commits`, matched on the GitHub
+author *login*, not a display name, so it is not a lookalike). It is almost certainly his.
+It was written into `email:` by the sweep and is being **removed here on purpose.**
+
+**The reason is not doubt about the address. It is what the address is.** `email:` means a
+personal address *retrieved from a first-party page* — and behind that wording is an
+assumption that the person published it **as a way to be contacted**. A git commit is not a
+page and a commit author field is not a contact route: it is a byproduct of how git records
+authorship. He published code, not an invitation. Cold-emailing a private Gmail recovered
+that way is a materially different act from emailing an address a person put on their own
+team page, and this CRM's whole discipline is refusing to let a technically-true retrieval
+stand in for a channel somebody actually opened.
+
+**Compare `daniel-reid-cahn.md`**, where the same technique produced `daniel@slingshot.xyz`
+and that one KEPT its place — a company domain is a work address, published by an employer,
+and carries no such problem. The technique is fine. The mailbox class is what differs.
+
+**The channel here was never email anyway.** The staged first touch below is a LinkedIn
+connection note or X DM for 2026-09-23, which is the right route for a consumer-AI founder.
+Nothing operational is lost by this removal.
+
+`channel_verified` is set to `none` rather than `verified` because `linkedin:` holds no
+retrieved profile URL — the social channel currently exists only in the draft prose below,
+which is precisely the "a fact written only as narrative is invisible to every consumer"
+failure this CRM has hit before. Resolving that URL is the real work on this file.
+
+**If Kenneth decides the Gmail is fair game, it is one line to restore** — it is recorded
+here in full, not discarded.
 
 ## Cadence
 

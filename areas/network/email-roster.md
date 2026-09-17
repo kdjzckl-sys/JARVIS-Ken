@@ -27,8 +27,8 @@ Four tiers, and the difference between the first two is the whole point:
 | `auctus` | 33 | 1 | 10 | 2 | 46 |
 | `college` | 11 | 2 | 2 | 4 | 19 |
 | `faculty` | 17 | 1 | 0 | 0 | 18 |
-| `alt-ego` | 12 | 1 | 5 | 2 | 20 |
-| **TOTAL** | **101** | **57** | **42** | **53** | **253** |
+| `alt-ego` | 11 | 1 | 5 | 3 | 20 |
+| **TOTAL** | **100** | **57** | **42** | **54** | **253** |
 
 ## `s-and-t`
 
@@ -166,6 +166,7 @@ Four tiers, and the difference between the first two is the whole point:
 | Christine Cappabianca | Voya Investment Management (splits time between New  | high | yes |
 | Christopher T. Bracco | Santander US Capital Markets LLC (firm CRD 150696) — | high | yes |
 | David Silber | Citadel Securities, LLC | high | yes |
+| David William Bradley | Santander US Capital Markets LLC (firm CRD 150696) — | high | yes |
 | Dickson Pau | First Manhattan (New York, NY) | high | yes |
 | Edward N.W. Aw | Bessemer Trust | high | — |
 | Erin Lyons | CreditSights | high | yes |
@@ -191,7 +192,6 @@ Four tiers, and the difference between the first two is the whole point:
 | Cesar Orosco | Vanguard (Quantitative Equity Group) — Malvern, PA | medium | — |
 | Colton Zoellner | Alpine Associates Management Inc. — 249 Royal Palm W | medium | — |
 | Dan Davidowitz | Rutgers Business School — Whitcomb Center | medium | — |
-| David William Bradley | Santander US Capital Markets LLC (firm CRD 150696) — | medium | yes |
 | Elisabeth Kirby | Tradeweb Markets (Tradeweb LLC — FINRA CRD 42759, Ac | medium | yes |
 | Himayani Puri | First Manhattan (New York, NY) | medium | yes |
 | John Ramsay | IEX Group, Inc. | medium | yes |
@@ -343,7 +343,7 @@ Four tiers, and the difference between the first two is the whole point:
 
 ## `alt-ego`
 
-### Verified — sendable (12)
+### Verified — sendable (11)
 
 | Name | Firm | Pri | Address |
 |---|---|---|---|
@@ -355,7 +355,6 @@ Four tiers, and the difference between the first two is the whole point:
 | Anne-Laure Le Cunff | Ness Labs | medium | `annelaure.lecunff@kcl.ac.uk` |
 | BJ Fogg | Stanford University | medium | `bjfogg@stanford.edu` |
 | Chris Reinberg | Mindsera (Tallinn, Estonia) | medium | `chris@mindsera.com` |
-| Chrys Bader | Rosebud (legal entity on the App Store listing: Just | medium | `chrysb@gmail.com` |
 | Jerry Lu | Maveron (consumer-only venture firm; he is based in  | medium | `jerry@natural.com` |
 | Quinten Farmer | Tolan / Portola | medium | `quinten@portola.ai` |
 | Sari Azout | Sublime (sublime.app) | medium | `sari@sublime.app` |
@@ -376,10 +375,11 @@ Four tiers, and the difference between the first two is the whole point:
 | Fai Nur | Status AI | medium | `info@wishroll.co` |
 | Dave Radparvar | Reflection.app | low | `hello@holstee.com` |
 
-### No address found (2)
+### No address found (3)
 
 | Name | Firm | Pri | LinkedIn |
 |---|---|---|---|
 | Amy Jo Kim | Game Thinking | high | — |
 | Sean Dadashi | Rosebud | high | — |
+| Chrys Bader | Rosebud (legal entity on the App Store listing: Just | medium | — |
 
