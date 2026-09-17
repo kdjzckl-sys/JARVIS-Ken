@@ -109,7 +109,7 @@ class Lexicon:
 def mass_score(body, subject, lex, boiler):
     """0-100, higher = more like everyone else's email."""
     toks = words(body)
-    hits = lex.hits(subject + "\n" + body)
+    hits = lex.hits(subject, body)
 
     # Weight by publisher count, saturating: the 6th cliche cannot count as much
     # as the 1st, same shape as bin/slop's log-compressed per-1k rate.
