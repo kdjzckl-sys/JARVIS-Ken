@@ -46,25 +46,49 @@ cleanup:
 
 ---
 
-## Build it — four clicks, no OAuth dialog
+## STATUS 2026-09-17 — staged, one consent away from done
 
-The script goes into the **existing** Apps Script project, which is already authorized for Forms,
-Sheets and Drive, so there is no "unsafe → Allow" consent screen this time.
+Driven in over CDP against the logged-in `kenneth-lionel73` Chrome profile
+(`browser-use-agent/profiles/kenneth-lionel73`), because the Claude-in-Chrome extension was not
+connected. Already done, no need to redo any of it:
 
-1. Open `https://script.google.com/home/projects/1Mz-EpG2VBGWSBpZ2xbJEcIjkfLiMREa6YkaToK2BiPwpWT8opPhjklOG/edit`
-   — signed in as **kenneth.lionel73@gmail.com**, not astanwa@. Whichever account runs it becomes
-   the permanent owner of the form and the response sheet.
-2. **+ (Files) → Script**, name it `officer-application`. Paste all of
-   `areas/unity/officer-application.gs` over the empty file. Save.
-3. Before running: set `OA_CLOSE_DATE` at the top of the file. It currently reads
-   **Sunday 27 September 2026, 11:59 PM** — the package's "~10 days after the 09-16 post." That
-   date is a guess and it appears in three places in the form.
-4. Pick `buildOfficerApplication` in the function dropdown → **Run**.
+- The builder is appended to **Code.gs** in the existing project *The Journey - Exit Survey*,
+  saved to Drive (30,726 chars: officer builder first, exit survey below it, untouched).
+- `buildOfficerApplication` is declared first **on purpose** — the IDE defaults its Run selector to
+  the first function declaration in the file, and the Run selector is currently set to it.
+- **Run has been clicked. Apps Script threw "Authorization required" and that dialog is open.**
 
-It throws a dialog with four URLs — live form, short link, edit URL, response sheet. **Paste all
-four into `areas/learning/club-events/state.md`.** They exist nowhere else once you close that box.
+**The consent is Kenneth's click, not an automation step.** Granting a script access to Drive,
+Forms and Sheets is a permission decision. The dialog is waiting in that Chrome window:
 
-Run it **once**. A second run duplicates the form and the sheet; it does not update them.
+1. **Review permissions**
+2. Pick **kenneth.lionel73@gmail.com**
+3. **Advanced → Go to The Journey - Exit Survey (unsafe)**
+4. **Allow**
+
+That warning appears for every unpublished personal Apps Script; it is asking whether you trust
+code you put there yourself. The scopes are Forms, Sheets and Drive because the function creates a
+form, creates a spreadsheet, and links them.
+
+Correction to an earlier claim in this file: the project was **not** already authorized. The
+consent left open on 2026-09-09 in `exit-survey-runbook.md` was never completed, so this is the
+first grant on the project — the same four clicks, not a skipped step.
+
+After Allow, it runs and throws a dialog with four URLs — live form, short link, edit URL, response
+sheet. **Paste all four into `areas/learning/club-events/state.md`.** They exist nowhere else once
+you close that box.
+
+**Do not click Run a second time.** A second run duplicates the form and the sheet; it does not
+update them. If the run appears to fail, check Drive for a form named
+*Unity Trendsetters — Officer Application (2026–27)* before re-running anything.
+
+### If you want to change the close date first
+
+`OA_CLOSE_DATE` at the top of Code.gs currently reads **Sunday 27 September 2026, 11:59 PM** — the
+package's "~10 days after the 09-16 post", which is my guess, not your decision. It appears in the
+form description and the confirmation message. Edit it in the editor before hitting Allow, or fix
+those two spots in the Forms UI afterwards. The form is private until you share the link, so
+nothing is public either way.
 
 ---
 
