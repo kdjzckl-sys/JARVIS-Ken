@@ -250,3 +250,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-09-17T12:11:44] [P1] chairman escalation — altego: server/.env fix (5 vars, ~30min) — Alt. Ego backend has never had a user, auth returns 503  Brief: JARVIS/wiki/raw/agents/chairman/2026-09-17-executive-brief.md
 [2026-09-17T12:11:44] [P1] chairman escalation — jarvis: Santander CIB Sophomore window Sep-Oct 2026 live now — req expected ~Sep 21-28, daily check begins 09-21  Brief: JARVIS/wiki/raw/agents/chairman/2026-09-17-executive-brief.md
 [2026-09-17T12:11:44] [P1] chairman escalation — auctus: Aston 09-15 pricing copy landed: free 20-min qualifying call site copy + MIT 2x stat post + disqualifier block — post LinkedIn Angle 1 today  Brief: JARVIS/wiki/raw/agents/chairman/2026-09-17-executive-brief.md
+[2026-09-17 12:16] chairman ran — JARVIS/wiki/raw/agents/chairman/2026-09-17-executive-brief.md (turns=34, cost=$2.227)

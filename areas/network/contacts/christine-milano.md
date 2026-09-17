@@ -12,6 +12,9 @@ first_touch: ""
 planned_first_touch: 2026-09-04
 last_touch: ""
 next_touch: 2026-09-21
+tier: career_services
+headline: "Which employers reach the Math Finance cohort through the office?"
+template: career-services-t1
 priority: medium
 pirate_overlap: false
 email: christine.milano@shu.edu
@@ -104,7 +107,7 @@ vacated by **`joseph-brecher.md`**, de-staged the same hour under the standing
 instruction left by the 2026-08-22 pass ("if the cut has not been applied,
 de-stage him and close the Trivium one-door breach"). **W36 went 5 → 4 → 5.**
 
-## Draft — first touch (email from his SHU address, send 2026-09-04)
+## Superseded draft — first touch, as written 2026-08-23
 
 **Channel:** Email. **~155 words.**
 
@@ -252,3 +255,63 @@ send.**
 - 2026-09-17 — Email address retrieved first-party and recorded. Santander rider withdrawn. Re-dated
   2026-09-04 → 2026-09-21. Priority high → medium. **Still unsent; 13 days overdue became 17, and
   the blocker that justified the first 13 no longer exists.**
+
+
+---
+
+## 2026-09-17 — SCORED THROUGH THE OUTREACH GATE. THIS IS THE SEND COPY.
+
+Run through `os/career/outreach` (`/pitch`). The 2026-08-23 copy **cleared at
+MASS 39.1 against a cap of 40** — a pass by nine tenths of a point, which is not
+a pass anyone should be comfortable with. Two rules fired on it:
+
+- **`ask-15-minutes`** (7 independent publishers teach it) — "Happy to do it in
+  15 minutes in person instead." It is the single most standardized sentence in
+  the 22-source corpus. Her own scheduler already exists; naming a duration adds
+  nothing and costs the one line that says you are not running the template.
+- **`subject-school-year-intent`** (4 publishers) — "Math Finance '29 — one
+  question about employer timelines" is the DOMINANT subject pattern in the
+  corpus: school + class year + intent. It sorts you into a pile before she
+  opens it.
+
+One thing was ADDED rather than cut: the assumption is now named as an
+assumption inside the email. The file has flagged since 2026-08-23 that the
+January-2027 read is Kenneth's working belief, not a retrieved fact — and that
+if she corrects it the correction is worth more than the rest of the email. That
+belonged in the message, not only in the notes.
+
+**Send copy, scored 2026-09-17: MASS 6.7 · SIGNAL 84.4 · 156 words · zero cliche
+hits · verdict SEND.** (Cap for this level is 160 words, the only band allowed
+past 100, because this is an internal colleague email and the length prior was
+measured on cold sends.)
+
+**Subject:** Which employers reach the Math Finance cohort through the office?
+
+## Draft — send copy
+
+```
+Christine — Kenneth Lionel, Math Finance '29. The Career Center page lists Mathematical Finance among your cohorts, so I'm writing to you directly.
+
+I'm aiming at sales and trading. My read is that the Summer 2028 cycle opens for me around January 2027 — close enough that I'd rather plan against it now than find out in October. That's my assumption, not a fact. If it's wrong, that correction is worth more to me than the rest of this email.
+
+One question: which employers currently recruit the Finance and Math Finance cohorts through the Career Center, and roughly when do their timelines open? You see that from the employer side and I can't.
+
+If it's easier said than typed, I'll book whatever slot works.
+
+One offer, and it's real: I've shipped two companies and I intern in M&A deal sourcing. If the office ever wants a first-year-facing example or a student on a panel, I'll do it.
+```
+
+**Unchanged from 2026-08-23:** the ask is one question she already holds the
+answer to; the give is concrete and unconditional; no GPA, no resume, no
+"pick your brain"; nothing is invented about her background, because the
+published record is a name, a title, a cohort list, a phone number and an
+address.
+
+**Still true:** address retrieved first-party, never constructed. Nothing sends
+itself — Kenneth sends this by hand from his SHU address.
+
+### Touchpoint
+
+- 2026-09-17 — Scored through the outreach gate. Subject rewritten, the
+  15-minute line removed, the assumption named in-message. Send copy fixed at
+  MASS 6.7 / SIGNAL 84.4. Staged 2026-09-21. **Still unsent.**

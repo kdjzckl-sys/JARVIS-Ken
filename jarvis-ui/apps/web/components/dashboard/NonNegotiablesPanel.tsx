@@ -148,7 +148,11 @@ export function NonNegotiablesPanel() {
             </span>
             <div className="flex gap-1">
               {r.grid.map((cell, i) => {
-                const future = i > todayIdx;
+                // Compare the dates, not the index. todayIdx is -1 for any week
+                // that is not the current one (the API already accepts
+                // ?week=YYYY-Www), and `i > -1` would silently disable every
+                // cell in a past week.
+                const future = week.days[i] > week.today;
                 const key = `${r.id}:${week.days[i]}`;
                 return (
                   <button

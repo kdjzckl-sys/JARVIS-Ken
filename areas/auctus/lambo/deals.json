@@ -6805,7 +6805,7 @@
       "stage": "meeting",
       "acv": null,
       "next_action": "CALL after 1pm: Richard Woodhold 551-655-4130 — confirm proposal send; he wants lead gen",
-      "next_touch": "2026-09-14",
+      "next_touch": "2026-09-17",
       "source": "bmw:master",
       "priority": "yellow",
       "qual": {
@@ -6828,7 +6828,7 @@
       },
       "notes": "Hoboken office; reach via main 201-478-6700. Email pattern needs Hunter verification. Â· Signal: 2020 NJ REALTORS Circle of Excellence Bronze recipient Â· BMW fit 4 / signal 4 / reach 4 Â· Hoboken, NJ \n\nNick Gk, Maria wasn't there yet; he'll pass my number to her.\n\n[merged 1 duplicate row(s) sharing phone 2014786700] 200 Washington Street Hoboken. Named producer roster needs NJ DOBI search. Â· Signal: Hoboken office of Halstead brand Â· src: https://www.nystatemls.com/agency/nj/hoboken/halstead-property/3215/ Â· B, 551-655-4130 Richard Woodhold, call Richard later today anytime preferably after 1pm. Good convo. Uses chatgpt, ditigal staging for sale rentals and property analysis etc. Wants lead gen because thats somethin they struggle with ",
       "created": "2026-06-30",
-      "updated": "2026-09-14"
+      "updated": "2026-09-17"
     },
     {
       "id": "coldwell-banker-realty-hoboken",
@@ -15342,7 +15342,7 @@
       "id": "stanton-company-realtors",
       "title": "Stanton Company REALTORS",
       "subtitle": "Richard Stanton Â· 3rd-Generation Broker/Owner",
-      "stage": "lost",
+      "stage": "won",
       "acv": 3000,
       "next_action": "Onboard",
       "next_touch": "2026-09-05",
@@ -15368,7 +15368,7 @@
       },
       "notes": "CLOSED 2026-08-24. ACV $3,000. First Auctus close. Board write-rename bug logged stage=proposal on 2026-08-28; restored to won by lambo:correction 2026-08-29. Independent since 1922. Office 973-746-1313; cell 917-536-8257=direct. Multi-source. Essex=master-light. NAME-ONLY (no firm-specific dated trigger). Net-new vs master. Â· Signal: name-only (no signal) - NAR/CPEA buyer-rep mandate (NJ eff Aug-2024) segment tailwind only Â· src: stantonrealtors.com + njmls.com + Yelp Â· BMW fit 5 / signal 2 / reach 5 Â· Montclair, NJ",
       "created": "2026-06-30",
-      "updated": "2026-09-16"
+      "updated": "2026-09-17"
     },
     {
       "id": "christina-gibbons-group",
@@ -26698,7 +26698,7 @@
       "stage": "meeting",
       "acv": null,
       "next_action": "CALL: Randy 609-393-5838 — capture 09-02 meeting outcome (12d unlogged); if yes -> proposal stage + draft SOW; if no -> close-lost",
-      "next_touch": "2026-09-14",
+      "next_touch": "2026-09-17",
       "source": "bmw:2026-08-27-njny-ai-investment-signal",
       "priority": "green",
       "qual": {
@@ -26721,7 +26721,7 @@
       },
       "notes": "80 Hamilton Ave Suite 100, Trenton NJ 08611 (also a DC office). Strongest signal in this batch: a named owner-operator who has already spent on AI, measured a return, and is publicly extending it into client delivery - budget precedent exists, and the owner IS the decision seat. Angle: she is productizing her internal win for clients by hand; Auctus sells that build-out layer. Â· Signal: Bought and deployed a customized AI platform holding the agency's knowledge base, workflows, financials and performance data; publicly reported a 20-22% productivity gain and said she is now extending AI-built video, content and social capabilities to clients. Called AI 'the biggest business revolution we have ever seen' on the NJBIZ AI panel. (2026-08-10) Â· BMW fit 5 / signal 5 / reach 4 Â· Trenton, \n\nMeeting Wednesday 1pm with Randy ( Head of AI)",
       "created": "2026-08-28",
-      "updated": "2026-09-14"
+      "updated": "2026-09-17"
     },
     {
       "id": "oneill-logistics",

@@ -105,9 +105,23 @@ many* drafts get written. The send-side bottleneck below is unchanged and still 
 - [x] Both tasks registered in Task Scheduler and observed firing (see §Activation)
 - [x] First real pass lands >= 5 verified people on disk
 - [x] Gate green: 20 verified people + 2 drafts on the same day
-- [ ] **Backfill `tier:` on all 121 existing `s-and-t` files** — derived from the title already
+- [x] **Backfill `tier:` on all 121 existing `s-and-t` files** — derived from the title already
       verified in each file, never guessed. Ambiguous titles get no tier rather than an invented
       one. This is the measurement baseline; the mix is unenforceable until it exists.
+      **Closed 2026-09-17.** Re-derived from disk, not trusted from any prior pass's self-report:
+      147 `s-and-t` files on disk (grown from 121 via sourcing since 09-15), and 11 of them
+      (`cheryl-glory`, `christopher-gerne`, `colton-zoellner`, `dan-davidowitz`, `dean-curnutt`,
+      `matthew-sosland`, `petter-kolm`, `roger-foltynowicz`, `samir-patel`, `tom-kosinski`,
+      `yelena-shulyatyeva`) carried **no `tier:` key at all** — the exact parser hazard the
+      09-16 pass named but left unfixed ("indistinguishable from deliberately-untierable").
+      Each title was re-checked against the seniority table in `contacts/README.md` — all 11
+      are Portfolio Manager, Registered-representative, Economist, or academic titles, none of
+      which map to the Analyst/Associate/VP/MD/Recruiter sell-side ladder — and given the
+      explicit `tier: ""` marker (the same sanctioned pattern already on `amrita-tiwari.md`),
+      never a guessed tier. Verified after write: `grep -L "^tier:"` across every
+      `network: s-and-t` file now returns zero. Distribution: 72 `md` / 30 `analyst` / 23 `vp` /
+      9 `associate` / 1 `recruiter` / 12 `""` (genuinely untierable, documented, not invented).
+      The next checklist item ("flip the lane's shape") can now be measured cleanly off disk.
 - [ ] **Flip the lane's shape:** `analyst` + `associate` + `vp` reaches >= 50% of the `s-and-t`
       lane (from ~38% today). Sourcing-side only — no drafts padded to get there.
 - [ ] **Source down five desks already covered by an MD** — for five houses where an MD/Head-of

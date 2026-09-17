@@ -48,6 +48,13 @@ function Article({ md }: { md: string }) {
       className="prose-invert max-w-none text-[13px] leading-relaxed text-[var(--text)]
                  [&_h2]:mt-3 [&_h2]:text-[13px] [&_h2]:uppercase [&_h2]:tracking-wide2 [&_h2]:text-accent
                  [&_li]:my-0.5 [&_p]:my-1.5 [&_strong]:text-accent"
+      // renderMarkdownSafe escapes the source and emits only a fixed safe-tag
+      // whitelist — the same documented resolution of the react/no-danger
+      // tripwire as InterviewConsole and the markets panels (see
+      // lib/markdown.mjs, 2026-06-09 audit). Missing here since 0746be70
+      // (2026-09-16), which failed `next build` while tsc and per-file lint
+      // both stayed green.
+      // eslint-disable-next-line react/no-danger
       dangerouslySetInnerHTML={{ __html: renderMarkdownSafe(md) }}
     />
   );

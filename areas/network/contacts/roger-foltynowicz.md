@@ -2,6 +2,7 @@
 name: Roger Foltynowicz
 network: s-and-t
 entry: sourced
+tier: ""
 role: Lead Portfolio Manager, Water Island Capital — primary focus on the merger arbitrage strategy
 firm: Water Island Capital
 how_kenneth_knows: ""

@@ -2,6 +2,7 @@
 name: Samir Popatlal Patel
 network: s-and-t
 entry: sourced
+tier: ""
 role: Registered representative, Nomura Securities International, Inc. — FINRA CRD 2901000, status Active, branch New York, NY 10019
 firm: Nomura Securities International, Inc.
 how_kenneth_knows: ""
