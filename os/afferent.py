@@ -320,10 +320,19 @@ def main():
 
     paths = sorted(glob.glob(os.path.join(ROOT, "areas", "*", "*", "performance.jsonl")))
     paths += sorted(glob.glob(os.path.join(ROOT, "areas", "*", "performance.jsonl")))
+    # A DECLARED STORE IS LISTED WHETHER OR NOT IT EXISTS YET. Skipping the
+    # missing ones is how every silent-zero failure in this repo started: the
+    # ground-truth store that sat at 0 bytes, lead_signals at 0 rows, the
+    # cross-layer join that never fired. In each case a declared input was never
+    # populated, the reader returned a clean green nothing, and nobody looked for
+    # months. A store that has never been written prints as 0 rows / "never",
+    # which is a finding; an absent line is not.
+    missing = []
     for e in EXTRA_STORES:
         p = os.path.join(ROOT, e)
-        if os.path.isfile(p):
-            paths.append(p)
+        if not os.path.isfile(p):
+            missing.append(e)
+        paths.append(p)
 
     stores = []
     for p in paths:
@@ -352,6 +361,16 @@ def main():
                 tag = ", ".join("%s=%d%s" % (k, v, "" if k in EXTERNAL else " [PROXY]")
                                 for k, v in sorted(s["sources"].items()))
                 print("    %-32s %s" % (s["path"][:32], tag))
+        shown_missing = [m for m in missing
+                         if not args.only
+                         or any(s["path"] == m and s["os"] == args.only for s in stores)]
+        if shown_missing:
+            print()
+            print("  DECLARED, NEVER WRITTEN -- the store exists in this table and")
+            print("    not on disk. Empty is a legitimate state (nothing has come")
+            print("    back yet); INVISIBLE is not, which is why it is listed:")
+            for m in shown_missing:
+                print("      %s" % m)
         print()
 
     order = ["kernel", "auctus", "altego", "career", "forge", "self"]
