@@ -128,6 +128,14 @@ def ensure(cid):
             level = fm.get("tier") or "unknown"
         if not body:
             return None
+        # Dedupe on (id, body hash), NOT on id. Keying on id alone meant that a
+        # message REWRITTEN after its first snapshot kept the old features, so a
+        # reply to the new copy would have been attributed to the score of the
+        # draft it replaced -- corrupting the ledger in the exact way this layer
+        # exists to prevent. A new body is a new row.
+        sha = hashlib.sha256(body.encode("utf-8")).hexdigest()[:16]
+        if any(r.get("id") == cid and r.get("body_sha") == sha for r in _rows()):
+            return None
         lex = sc.Lexicon(HERE / "mass.json")
         levels = sc.load_json(HERE / "levels.json", {}) or {}
         th = levels.get("thresholds", {"max_mass": 40, "min_signal": 60})

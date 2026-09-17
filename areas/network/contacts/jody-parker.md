@@ -29,8 +29,8 @@ phone: ""
 inbox: ""
 channel_source: ""
 channel_checked: ""
-headline: "Securitized product sales - Seton Hall '29"
-template: "vp-t2"
+headline: "Which accounts still own it in a drawdown"
+template: vp-t1
 queued_at: "2026-09-15"
 gmail_draft_at: "2026-09-15"
 ---
@@ -67,7 +67,7 @@ No address retrieved yet. Run:
 
 A constructed address goes in `email_pattern:`, never in `email:`.
 
-## Draft
+## Superseded draft — as written 2026-09-15
 
 **Channel:** email (constructed address — see `email_pattern:`). **Template:** `vp-t2` from `docs/ib-outreach-templates.md`.
 **Subject (42 chars):** Securitized product sales - Seton Hall '29
@@ -95,3 +95,59 @@ I'm not asking for a referral — 20 minutes on how you'd tell a sophomore to sp
 
 _Signature is appended by the transport (`signature` in st-emails.json) — it is
 deliberately NOT part of the body, or it would be sent twice._
+
+
+---
+
+## 2026-09-17 — SCORED THROUGH THE OUTREACH GATE. THIS IS THE SEND COPY.
+
+Run through `os/career/outreach` (`/pitch`), level `vp`, template `vp-t1`.
+
+**The 2026-09-15 copy failed on three counts at once**, and only one of them was wording:
+
+1. **Boilerplate share 40%.** A 40% overlap of 5-grams with the other seven messages in
+   the same batch — the identical opening sentence, the identical `Background:` line,
+   the identical closing ask. The measurement is on Kenneth's own tape: it is exactly
+   what these recipients would see if they compared notes.
+2. **Length** — over the 100-word cap for this level, against the one measured prior
+   there is (reply rate falls monotonically with length, n=6337).
+3. **The subject** — *"... - Seton Hall '29"* is the corpus's dominant subject pattern,
+   school plus cohort plus intent. It sorts the email into a pile before it opens.
+
+**What was kept.** His own second paragraph was already the right move and it survives almost intact -- *"the hard part isn't explaining a structure, it's knowing which accounts still own it in a drawdown."* That is a claim about his desk that a non-practitioner could not have written. It was buried under two paragraphs of template.
+
+**What was cut.** the generic career ask -- *"20 minutes on how you'd tell a sophomore to spend the next 18 months"* -- which any of five hundred people could answer, and which is the 15-minute cliche wearing a different number
+
+**Send copy, scored 2026-09-17: MASS 10.0 · SIGNAL 83.8 · 96 words · boilerplate 0% ·
+zero cliche hits · verdict SEND.**
+
+**Subject:** Which accounts still own it in a drawdown
+
+## Draft — send copy
+
+```
+Mr. Parker —
+
+Securitized product sales looks like the seat where structuring and distribution have to agree before anything prints. My read is that the hard part isn't explaining a structure — it's knowing which accounts still own it in a drawdown, and that's a relationship fact rather than a modelling one.
+
+Where I'd expect to be wrong: how much of that read sits in the sales seat versus the trading book.
+
+Math Finance '29 at Seton Hall. I cover a sector on our student fund and spent the summer sourcing M&A deals.
+
+Where does that break?
+```
+
+**Not asserted:** the talking point in this file (BD internship, volunteering -- basketball, baseball, football, Malaika) is Kenneth's own research, not retrieved first-party, so none of it appears in the email.
+
+### The blocker this send still has, and it is not the copy
+
+`email_status: pattern`. The address was CONSTRUCTED by
+`bin/network/email_patterns.py` and is labelled in this file's own frontmatter as a
+**HYPOTHESIS — never observed.** A perfect email to a guessed address teaches nothing:
+a non-reply may be a bounce. `learn.py` will not draw a copy conclusion from it, and
+neither should Kenneth.
+
+### Touchpoint
+
+- 2026-09-17 — Rewritten against `vp-t1` and scored. Boilerplate 40% → 0%,
+  MASS → 10.0, subject rewritten. **Still unsent; address still unverified.**

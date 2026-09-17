@@ -29,8 +29,8 @@ phone: ""
 inbox: ""
 channel_source: ""
 channel_checked: ""
-headline: "Institutional S&T - Seton Hall '29 question"
-template: "vp-t2"
+headline: "Positioning rather than valuation — is that the institutional seat?"
+template: vp-t1
 queued_at: "2026-09-15"
 gmail_draft_at: "2026-09-15"
 ---
@@ -67,7 +67,7 @@ No address retrieved yet. Run:
 
 A constructed address goes in `email_pattern:`, never in `email:`.
 
-## Draft
+## Superseded draft — as written 2026-09-15
 
 **Channel:** email (constructed address — see `email_pattern:`). **Template:** `vp-t2` from `docs/ib-outreach-templates.md`.
 **Subject (43 chars):** Institutional S&T - Seton Hall '29 question
@@ -95,3 +95,59 @@ I'm not asking for a referral — I'd like 20 minutes to hear how you'd tell a s
 
 _Signature is appended by the transport (`signature` in st-emails.json) — it is
 deliberately NOT part of the body, or it would be sent twice._
+
+
+---
+
+## 2026-09-17 — SCORED THROUGH THE OUTREACH GATE. THIS IS THE SEND COPY.
+
+Run through `os/career/outreach` (`/pitch`), level `vp`, template `vp-t1`.
+
+**The 2026-09-15 copy failed on three counts at once**, and only one of them was wording:
+
+1. **Boilerplate share 39%.** A 39% overlap of 5-grams with the other seven messages in
+   the same batch — the identical opening sentence, the identical `Background:` line,
+   the identical closing ask. The measurement is on Kenneth's own tape: it is exactly
+   what these recipients would see if they compared notes.
+2. **Length** — over the 100-word cap for this level, against the one measured prior
+   there is (reply rate falls monotonically with length, n=6337).
+3. **The subject** — *"... - Seton Hall '29"* is the corpus's dominant subject pattern,
+   school plus cohort plus intent. It sorts the email into a pile before it opens.
+
+**What was kept.** This one needed a claim, not a trim. The original's second paragraph was about KENNETH -- *"the seat I keep being told a Math Finance background prepares you for"* -- so there was nothing in it for the recipient to agree or disagree with.
+
+**What was cut.** the same generic 20-minute career ask, and the self-description that opened it
+
+**Send copy, scored 2026-09-17: MASS 5.0 · SIGNAL 93.2 · 89 words · boilerplate 0% ·
+zero cliche hits · verdict SEND.**
+
+**Subject:** Positioning rather than valuation — is that the institutional seat?
+
+## Draft — send copy
+
+```
+Mr. Bracco —
+
+In Institutional Sales & Trading the client can usually price the thing himself. So my guess is that what he's really buying is your read on who else is in the trade — positioning, not valuation.
+
+If that's right, the skill is inventory and flow rather than analysis, which is close to the opposite of what a quantitative degree trains for.
+
+I'd expect to have the split wrong. Sophomore, Mathematical Finance, class of 2029; two companies I built and still run.
+
+Which half of it is actually the job?
+```
+
+**One honest limit on this one.** The only retrieved first-party fact on file about Bracco is his desk. The talking point in this file (St. Jude fundraising) is Kenneth's own research, not a retrieved claim, so it is NOT asserted in the email -- the file's own rule. That makes the anchor here his seat rather than his work, which is a weaker anchor than Parker's by construction. **The fix is not better wording. It is retrieving one first-party fact about him, or accepting that this is the weaker of the two sends.**
+
+### The blocker this send still has, and it is not the copy
+
+`email_status: pattern`. The address was CONSTRUCTED by
+`bin/network/email_patterns.py` and is labelled in this file's own frontmatter as a
+**HYPOTHESIS — never observed.** A perfect email to a guessed address teaches nothing:
+a non-reply may be a bounce. `learn.py` will not draw a copy conclusion from it, and
+neither should Kenneth.
+
+### Touchpoint
+
+- 2026-09-17 — Rewritten against `vp-t1` and scored. Boilerplate 39% → 0%,
+  MASS → 5.0, subject rewritten. **Still unsent; address still unverified.**
