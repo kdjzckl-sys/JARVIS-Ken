@@ -2,7 +2,7 @@
 source_id: 2026-09-16-micro-mixture-modeling-and-context-aware-routing-for-persona
 clipping_path: C:\Users\lionelke\Downloads\JARVIS\JARVIS\wiki\raw\web\2026-09-16-micro-mixture-modeling-and-context-aware-routing-for-persona.md
 queued: 2026-09-16 20:16:18
-status: pending
+status: ingested
 ---
 
 # Brief: MiCRo - Personalized Preference Learning via Mixture Modeling
