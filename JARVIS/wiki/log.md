@@ -2063,3 +2063,13 @@ Third ingest of the day from the same course text. Longest chapter in the reader
 - Not updated: `pages/entities/jarvis.md` — disk full during edit; jarvis reverse link missing
 - Not updated: `index.md` — disk full; new source + [[intersectional-bias]] concept entry not added
 - §4a check: source page → [[auctus-systems-and-ops]] ✓ (entity, first Connections link); [[intersectional-bias]] → [[auctus-systems-and-ops]] ✓ (entity in Connections); [[auctus-systems-and-ops]] frontmatter + comment block ✓; [[healthcare-front-office]] frontmatter + Sources entry ✓; [[jarvis]] reverse link MISSING (disk full); [[index.md]] MISSING (disk full) — ingest is 90% complete pending disk space
+
+## [2026-09-17] ingest | Beyond Outcomes: Dual-View Relational Learning for Efficient Agent Benchmarking (arXiv:2609.18909)
+
+- New source page: `pages/sources/2026-09-17-beyond-outcomes-dual-view-relational-learning-for-efficient.md` — arXiv:2609.18909v1; DualViewEval; agent benchmark compression using outcome + process dual-view relational learning; 6 process signals from trajectory analysis; 24×–40× compression on APEX-Agents and BFCL with 20 tasks; MAE reduction 14.5%–28.2%; Kendall's τ +7.2% on SWE-bench Verified; D65 in [[agentic-evaluation]]; 24th instance of [[eval-safety-gap]]; Auctus delivery surface #67; paper #141 in JARVIS cluster.
+- Updated: `pages/concepts/agentic-evaluation.md` — source added to frontmatter; D65 section appended; last_updated 2026-09-17; benchmark compression as new evaluation-methodology axis (first cost-reduction axis in the cluster)
+- Updated: `pages/concepts/eval-safety-gap.md` — source added to frontmatter (24th); twenty-fourth instance entry appended; last_updated 2026-09-17
+- Updated: `pages/entities/auctus-systems-and-ops.md` — source added to frontmatter; HTML comment block prepended (delivery surface #67); last_updated 2026-09-17
+- Updated: `pages/entities/jarvis.md` — source added to frontmatter; last_updated 2026-09-17
+- Updated: `index.md` — new source entry prepended to Sources section
+- §4a check: source page → [[auctus-systems-and-ops]] ✓ (entity, first Connections link); [[auctus-systems-and-ops]] frontmatter + comment block ✓; [[jarvis]] frontmatter ✓; [[agentic-evaluation]] + [[eval-safety-gap]] are concepts that both link to [[auctus-systems-and-ops]] ✓; no orphans
