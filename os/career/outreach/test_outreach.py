@@ -15,6 +15,24 @@ sys.path.insert(0, str(HERE))
 
 import score as sc  # noqa: E402
 
+import snapshot as sn  # noqa: E402
+import build_mass as bm  # noqa: E402
+
+
+class _scratch_scores:
+    """Point the frozen-score ledger at a temp file for the duration of a test."""
+
+    def __enter__(self):
+        import tempfile, pathlib as _pl
+        self.p = _pl.Path(tempfile.mkdtemp(prefix="outreach-snap-")) / "scores.jsonl"
+        self.real, sn.SCORES = sn.SCORES, self.p
+        return self.p
+
+    def __exit__(self, *exc):
+        sn.SCORES = self.real
+        return False
+
+
 import gate as gt  # noqa: E402
 
 GOOD = ("Securitized product sales looks like the seat where structuring and "
@@ -499,6 +517,83 @@ def test_the_blocked_payload_carries_the_numbers_the_report_shows():
     payload = gt.blocked_payload([{"id": "mass-one"}], rows)["blocked"][0]
     for k in ("mass", "signal", "boilerplate_share", "level", "fixes"):
         assert k in payload
+
+
+
+# --- the freeze seam -------------------------------------------------------
+
+def test_a_rewritten_message_gets_a_NEW_snapshot():
+    """The live bug, found by rewriting two drafts after freezing them: ensure()
+    deduped on the contact id alone, so the rewrite kept the OLD features and a
+    reply to the new copy would have been credited to the draft it replaced.
+    Dedupe is on (id, body hash)."""
+    import json as _json
+    with _scratch_scores() as p:
+        first = sn.ensure_body("someone", "vp", "First body. Where does it break?")
+        again = sn.ensure_body("someone", "vp", "First body. Where does it break?")
+        second = sn.ensure_body("someone", "vp", "Rewritten body. Which is it?")
+    assert first is not None
+    assert again is None, "the identical body must not be frozen twice"
+    assert second is not None, "a rewritten body must get its own row"
+    assert first["body_sha"] != second["body_sha"]
+
+
+def test_a_frozen_row_carries_the_features_learn_joins_on():
+    with _scratch_scores():
+        row = sn.ensure_body("someone", "vp", "A claim about the desk. Which is it?")
+    for k in ("id", "level", "mass", "signal", "verdict", "body_sha", "words"):
+        assert k in row, k
+
+
+def test_a_solo_snapshot_records_boilerplate_as_unknown_not_zero():
+    """With no cohort there is nothing to share 5-grams with, so a 0% would be a
+    flattering artefact of the batch size rather than a measurement."""
+    with _scratch_scores():
+        row = sn.ensure_body("someone", "vp", "A claim about the desk. Which is it?")
+    assert row["boilerplate_share"] is None
+
+
+def test_ensure_never_raises_into_the_caller():
+    """mark_sent.py calls this while recording a send. A scoring failure must cost
+    one row of learning, never the denominator."""
+    real = sn.sc.score_batch
+    sn.sc.score_batch = lambda *a, **k: (_ for _ in ()).throw(RuntimeError("boom"))
+    try:
+        with _scratch_scores():
+            assert sn.ensure_body("someone", "vp", "Body. Which is it?") is None
+    finally:
+        sn.sc.score_batch = real
+
+
+# --- the citation validator ------------------------------------------------
+
+def test_the_validator_rejects_an_uncited_rule():
+    """A validator that never fails is decoration. This is what stops a cliche
+    rule being added from memory instead of from the corpus."""
+    assert bm.problems_for([{"id": "made-up", "pattern": "widget",
+                             "sources": 1, "urls": []}], "corpus text")
+
+
+def test_the_validator_rejects_a_url_that_is_not_in_the_evidence_file():
+    assert bm.problems_for([{"id": "x", "pattern": "widget", "sources": 1,
+                             "urls": ["https://example.com/not-read"]}],
+                           "corpus text with other urls")
+
+
+def test_the_validator_rejects_a_rule_that_flags_a_control_phrase():
+    """'Thanks either way' is the one closer in 22 sources that releases the
+    recipient. A lexicon punishing it would push every draft back to the mass."""
+    assert bm.problems_for([{"id": "x", "pattern": "thanks either way",
+                             "sources": 1, "urls": ["https://u"]}],
+                           "https://u")
+
+
+def test_the_live_lexicon_passes_its_own_validator():
+    import json as _json
+    d = _json.loads((HERE / "mass.json").read_text(encoding="utf-8"))
+    ev = (HERE / "corpus" / "mass-evidence.md").read_text(encoding="utf-8",
+                                                          errors="replace")
+    assert bm.problems_for(d["rules"], ev) == []
 
 
 def _main():

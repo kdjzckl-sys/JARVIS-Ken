@@ -103,34 +103,25 @@ DRAFT = re.compile(r"(?ms)^##\s+Draft\b[^\n]*\n(.*?)(?=^##\s|\Z)")
 FENCE = re.compile(r"```[a-z]*\n(.*?)```", re.S)
 
 
-def ensure(cid):
-    """Guarantee a frozen score exists for this contact. Called by mark_sent.py.
+def ensure_body(cid, level, body, stage="at-send"):
+    """Freeze ONE body's features. The testable core of ensure().
 
-    Never raises into the caller: a scoring failure must not stop a send from
-    being recorded. A missing snapshot costs one row of learning; a missing
-    outcome costs the denominator.
+    Split out from ensure() because ensure() has to go and find the body -- in
+    the queue, or in the contact file's fenced Draft block -- and that discovery
+    is what made the freeze seam untestable. The dedupe rule below was wrong
+    once and no test could have caught it.
+
+    Returns the frozen row, or None if this exact body is already on record or
+    scoring failed. Never raises: mark_sent.py calls this while recording a
+    send, and a scoring failure must cost one row of learning, never the
+    denominator.
     """
     try:
-        if any(r.get("id") == cid for r in _rows()):
-            return None
-        body = ""
-        for it in sc.from_queue():
-            if it["id"] == cid:
-                body, level = it["body"], it["level"]
-                break
-        else:
-            fm = sc.contact_fm(cid)
-            m = DRAFT.search(fm.get("_body", ""))
-            if not m:
-                return None
-            f = FENCE.search(m.group(1))
-            body = (f.group(1) if f else m.group(1)).strip()
-            level = fm.get("tier") or "unknown"
         if not body:
             return None
-        # Dedupe on (id, body hash), NOT on id. Keying on id alone meant that a
-        # message REWRITTEN after its first snapshot kept the old features, so a
-        # reply to the new copy would have been attributed to the score of the
+        # Dedupe on (id, body hash), NOT on id. Keying on id alone meant a
+        # message REWRITTEN after its first snapshot kept the OLD features, so a
+        # reply to the new copy would have been credited to the score of the
         # draft it replaced -- corrupting the ledger in the exact way this layer
         # exists to prevent. A new body is a new row.
         sha = hashlib.sha256(body.encode("utf-8")).hexdigest()[:16]
@@ -140,19 +131,47 @@ def ensure(cid):
         levels = sc.load_json(HERE / "levels.json", {}) or {}
         th = levels.get("thresholds", {"max_mass": 40, "min_signal": 60})
         rows = sc.score_batch([{"id": cid, "subject": "", "body": body,
-                                "level": level, "anchors": sc.anchors_for(cid)}],
+                                "level": level or "unknown",
+                                "anchors": sc.anchors_for(cid)}],
                               lex, levels, th)
-        # A solo snapshot has no cohort, so boilerplate share is 0 by
-        # construction -- recorded as null rather than as a flattering zero.
-        flat = _flatten(rows[0], body, "at-send")
+        flat = _flatten(rows[0], body, stage)
+        # A solo snapshot has no cohort, so a 0% boilerplate share would be an
+        # artefact of the batch size rather than a measurement. Recorded as
+        # unknown instead of as a flattering zero.
         flat["boilerplate_share"] = None
         flat["batch_n"] = 1
+        SCORES.parent.mkdir(parents=True, exist_ok=True)
         with SCORES.open("a", encoding="utf-8") as f:
             f.write(json.dumps(flat, ensure_ascii=False) + "\n")
         return flat
     except Exception as exc:  # noqa: BLE001 - see docstring
         print("  [snapshot] could not score %s: %s" % (cid, exc), file=sys.stderr)
         return None
+
+
+def _find_body(cid):
+    """The body to freeze: the queue entry if it is still queued, else the fenced
+    block under `## Draft` in the contact file."""
+    for it in sc.from_queue():
+        if it["id"] == cid:
+            return it["body"], it["level"]
+    fm = sc.contact_fm(cid)
+    m = DRAFT.search(fm.get("_body", ""))
+    if not m:
+        return "", None
+    f = FENCE.search(m.group(1))
+    return (f.group(1) if f else m.group(1)).strip(), fm.get("tier") or "unknown"
+
+
+def ensure(cid):
+    """Guarantee a frozen score exists for this contact. Called by mark_sent.py."""
+    try:
+        body, level = _find_body(cid)
+    except Exception as exc:  # noqa: BLE001
+        print("  [snapshot] could not read a draft for %s: %s" % (cid, exc),
+              file=sys.stderr)
+        return None
+    return ensure_body(cid, level, body)
 
 
 def main():

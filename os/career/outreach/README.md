@@ -24,9 +24,11 @@ py -3 test_outreach.py    # 39 tests, no network
 
 ## The honest frame, first
 
-**This lane has sent zero emails.** 250 contact files, 170 in the S&T lane, 8
-drafts queued, three first touches on record from 2025-09, 2025-12 and 2026-04
-that predate any instrumentation and cannot be backfilled. So:
+**This lane has sent zero emails since it was instrumented.** 256 contact files,
+170 in the S&T lane, 8 drafts queued, and **five** first touches on record
+(2025-09, 2025-11, 2025-12, 2026-03, 2026-04) that all predate the outcome
+ledger and cannot be honestly backfilled — no message body was kept, so no
+features can be recovered. The ledger itself does not exist yet. So:
 
 - **Nothing here predicts a reply.** Not one weight was fitted against an
   outcome. `learn.py` prints zeros and says so, and will keep saying so until

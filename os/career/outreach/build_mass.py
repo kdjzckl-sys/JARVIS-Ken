@@ -31,7 +31,6 @@ from __future__ import annotations
 import argparse
 import json
 import re
-import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -47,20 +46,17 @@ CONTROLS = [
 ]
 
 
-def main():
-    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--check", action="store_true")
-    ap.add_argument("--stats", action="store_true")
-    a = ap.parse_args()
+def problems_for(rules, evidence):
+    """Every reason these rules cannot be trusted. Pure, so it can be tested.
 
-    d = json.loads(MASS.read_text(encoding="utf-8"))
-    rules = d.get("rules", [])
-    evidence = EVIDENCE.read_text(encoding="utf-8", errors="replace") if EVIDENCE.exists() else ""
-
+    Extracted from main() because a validator nobody tests is decoration: there
+    was no assertion anywhere that it actually REJECTS an uncited rule, and that
+    rejection is the only thing standing between this lexicon and a cliché
+    someone remembered instead of read.
+    """
     problems = []
     if not evidence:
         problems.append("corpus/mass-evidence.md is missing -- no rule can be cited")
-
     for r in rules:
         rid = r.get("id", "(unnamed)")
         urls = r.get("urls", [])
@@ -83,6 +79,20 @@ def main():
             if rx.search(c):
                 problems.append("%s: flags a control phrase that is the RIGHT move -- %r"
                                 % (rid, c))
+    return problems
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("--check", action="store_true")
+    ap.add_argument("--stats", action="store_true")
+    a = ap.parse_args()
+
+    d = json.loads(MASS.read_text(encoding="utf-8"))
+    rules = d.get("rules", [])
+    evidence = (EVIDENCE.read_text(encoding="utf-8", errors="replace")
+                if EVIDENCE.exists() else "")
+    problems = problems_for(rules, evidence)
 
     if a.stats or not a.check:
         fams = {}
