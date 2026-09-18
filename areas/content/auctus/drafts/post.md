@@ -1,10 +1,10 @@
-A single clerical hire got coded under a general-labor class rate instead of an office rate, and that one wrong code cost $12,400 in workers' comp premium before anyone caught it.
+You paid workers' comp premium on a job that didn't match the paycheck for thirteen pay periods before anyone looked twice.
 
-Thirteen pay periods ran on that code before the annual audit flagged it, and the new-hire paperwork with the correct job title had been sitting in the personnel file the entire time, never any harder to read than the day it was signed.
+One clerical hire got coded under a general-labor class rate instead of an office rate at onboarding, and nobody caught it until the annual audit. The new-hire paperwork with the correct job title had been sitting in the personnel file since day one, no harder to read then than it is now. $12,400 in premium went out on the wrong rate before that mismatch got flagged.
 
 They thought they had a premium problem. They had a classification-timing problem.
 
-The class code should get set the day someone's job actually starts, not caught at the annual mod-factor audit ten or eleven months later. Thirteen pay periods ran past that hire date before any review touched the code, and thirteen times nobody had a reason to check the payroll system against the paperwork already sitting in the file. That's not a rate that got missed once. It's a check nobody was running at all, thirteen times in a row, on the same employee.
+The class code should get set the day someone's job actually starts, not caught at the annual mod-factor audit ten or eleven months later. Thirteen times nobody checked the payroll system against paperwork that was already sitting in the file. That's not a rate missed once. It's a check nobody was running at all.
 
 We built a classification-audit agent that checks every new hire's job code against their actual job description the day payroll setup happens, and flags the mismatch before the first pay period runs.
 
