@@ -64,6 +64,41 @@ project does not get him past a quant *screen*; it is the strongest thing he own
 *conversation*, which is what `os/career`'s north star actually measures. Those roles route
 to S&T, and 12 of the 18 are insight programs that read a profile rather than a page.
 
+**The Trading Floor simulator went on S&T the same day, found the same way, and that is
+the part worth remembering.** `learn.py` reported `trading` as an EVIDENCE gap on the st
+and quant niches — the word appeared **zero times** anywhere in `content.py`, on a page
+whose entire audience is a trading floor. The work existed: a two-sided limit order book
+at `Downloads/trading-floor`, shipped 2026-09-05, 17 commits, calibrated against 1.2
+million messages of real NASDAQ data, 59/60 stylized-fact checks in its own generated
+report. Twice in one day, on the same page, the EVIDENCE channel meant *not yet written
+down* rather than *does not exist*. **That is now its default reading.** It cost one size
+step (9.75 → 9.25pt) and the High Finance Club mentee bullet, and it moved `trading` out of
+EVIDENCE into PACKAGING, which is what a correct finding looks like after it is answered.
+
+**The niche classifier must not read an employer name as a desk.** `federal reserve` sat in
+the broad `st` phrase list and classified the Richmond Fed's generalist Business internship
+— supervision, research and operations, by the role file's own reading — as sales & trading,
+which is the board's only standing `cv_route` REVIEW. It bought nothing: NY Fed Markets
+Group matches `markets group` on its own, and the other two Fed roles fall back to the lane
+hunter set. Removed 2026-09-18; the board is now 42 OK / 0 REVIEW / 0 MISSING. The Fed has
+twelve reserve banks and most have no trading floor — a name is a desk signal only when the
+employer has one desk.
+
+**Two of the five per-niche verdicts rest on term sets a resume cannot answer, and that is a
+stated limit, not a bug to keep chasing.** On `am` and `quant` the distinctive terms are work
+words (`portfolio`, `asset`, `healthcare`; `quantitative`, `programming`, `mathematical`) and
+the verdicts are readable. On `st`, `ib` and `hf` roughly four of every fourteen terms are
+answerable — the rest are eligibility, scheduling and portal furniture (`november`, `est`,
+`four-year`, `virtual`, `auth`, `gated`, `linkedin`), which is why SALES "wins" the S&T niche.
+**A fourth purification pass will not fix it, and this was measured rather than assumed:** in
+the employer-voice corpus `verbatim` appears across 4 employers, `retrieved` 3, `link` 5,
+`undergraduate` 29, `september` 12 — while genuine finance terms `rates` and `asset` appear
+across 1 and 2. There is no frequency threshold that separates them, because eligibility
+language is the most common thing in a posting and hunter's audit vocabulary rides inside
+quoted spans. The separator would have to be *can a bullet answer this*, which is a lexicon,
+and the README above already records two hand-filters that over-reached. Read `st`, `ib` and
+`hf` verdicts as unscored.
+
 The 2026-09-01 superseded files stay in `resume-2026-08/archive/`; they are NOT the new S&T
 and IB pages and must never be attached.
 
