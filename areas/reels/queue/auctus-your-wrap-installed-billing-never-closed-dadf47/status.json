@@ -1,0 +1,22 @@
+{
+  "id": "auctus-your-wrap-installed-billing-never-closed-dadf47",
+  "slug": "your-wrap-installed-billing-never-closed",
+  "title": "Your wrap installed. Billing never closed.",
+  "brand": "auctus",
+  "template": "stat",
+  "platforms": [
+    "linkedin",
+    "instagram"
+  ],
+  "status": "rendered",
+  "caption": "They thought they had a shop-scheduling problem. They had an install-to-invoice seam.\nThe installer signs off the job the moment the wrap is cured, not at the shop's month-end billing run. Someone releases that fleet client's invoice five installs running after sign-off, and the job record was never missing — it was signed and sitting in the same shop-floor tablet the whole time.\n→ @auctussystemsandops (//wrapgap)",
+  "hashtags": [
+    "#fleetgraphics",
+    "#vehiclewraps",
+    "#opsautomation",
+    "#agenticAI",
+    "#shopfloor"
+  ],
+  "createdAt": "2026-09-18T15:57:22.106Z",
+  "updatedAt": "2026-09-18T15:57:22.106Z"
+}

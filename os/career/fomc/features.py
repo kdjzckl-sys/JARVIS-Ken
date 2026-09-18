@@ -29,13 +29,17 @@ Six blocks, each answering a question the Committee actually asks:
             Fed rarely surprises it at a scheduled meeting.
 
 On fed funds futures. They used to be absent entirely, with the Treasury-vs-EFFR
-spreads standing in. `futures.py` now supplies a real market-implied series --
-the Atlanta Fed's Market Probability Tracker, from CME 3-month SOFR options --
-spliced onto that same proxy for everything before 2023-03-29, which is as far
-back as any free source reaches. Those three columns are OPT-IN
-(`FOMC_FUTURES=1`, or `cli.py --futures`) because on the walk-forward record
-they did not earn their place; see the README's verdict. The default feature set
-is unchanged.
+spreads standing in for them -- the engine's biggest stated weakness.
+`futures.py` now supplies the real thing: the CME ZQ strip back to 1989, run
+through the FedWatch arithmetic (`ff_exp_move_bp`), plus option-implied cut and
+hike probabilities from 2023 (`ff_p_cut`, `ff_p_hike`). It still falls back to
+the old proxy for 37 late-month meetings after 2015 and for everything before
+1989, and `cli.py provenance` prints exactly where.
+
+These columns are ON by default because the walk-forward record says they earn
+it -- every headline metric improves and the baselines are untouched. Run
+`--no-futures` to get the old feature set back and check that claim; it writes
+to separate artefacts and cannot overwrite the published ones.
 """
 
 from __future__ import annotations

@@ -1,0 +1,22 @@
+{
+  "id": "auctus-your-scan-wrapped-the-claim-never-25496f",
+  "slug": "your-scan-wrapped-the-claim-never",
+  "title": "Your scan wrapped. The claim never moved.",
+  "brand": "auctus",
+  "template": "stat",
+  "platforms": [
+    "linkedin",
+    "instagram"
+  ],
+  "status": "rendered",
+  "caption": "They thought they had a billing-staff problem. They had a scan-to-claim seam.\nThe tech logs the visit the moment the scan is done, not at the billing office's weekly batch. Someone catches that facility's missed claim six visits running before anyone flags it, and the scan record was never missing — it was timestamped and sitting in the same visit log the whole time.\n→ @auctussystemsandops (//scangap)",
+  "hashtags": [
+    "#mobileimaging",
+    "#healthcareops",
+    "#opsautomation",
+    "#agenticAI",
+    "#revenuecycle"
+  ],
+  "createdAt": "2026-09-18T15:55:22.694Z",
+  "updatedAt": "2026-09-18T15:55:22.694Z"
+}
