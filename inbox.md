@@ -225,3 +225,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - [2026-09-17 20:25] feed-puller dropped 5 new clipping(s) into the triage queue
 - [2026-09-17 20:27] clipping ingested (auto): **ASLEval: Measuring Privacy Exposure Displacement in LLM Agent Sessions**
 - [2026-09-17 20:38] and it still depends on how it ends.
+- [2026-09-17 20:37] clipping ingested (auto): **MIRAGE: How Conversation State Shapes Historical Evidence Use in Multimodal Personal Agents**

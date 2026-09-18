@@ -2,7 +2,7 @@
 source_id: 2026-09-17-mirage-how-conversation-state-shapes-historical-evidence-use
 clipping_path: C:\Users\lionelke\Downloads\JARVIS\JARVIS\wiki\raw\web\2026-09-17-mirage-how-conversation-state-shapes-historical-evidence-use.md
 queued: 2026-09-17 20:37:59
-status: pending
+status: ingested
 ---
 
 # Brief: MIRAGE - Historical Evidence Use Under Conversation-State Variation

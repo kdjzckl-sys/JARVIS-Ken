@@ -3,10 +3,10 @@ title: Containment Verification
 type: concept
 created: 2026-07-01
 last_updated: 2026-08-24
-sources: [2026-07-01-containment-verification-ai-safety-guarantees-independent-of, 2026-08-04-labguard-grounding-natural-language-laboratory-rules-into-ru, 2026-08-19-efficient-dynamic-shielding-for-parametric-safety-specificat, 2026-08-24-aid-guard-stateful-authorization-for-delegated-agent-effects, 2026-08-28-persona-execution-separation-an-architecture-pattern-for-evo, 2026-09-01-mnemosyne-agentic-transaction-processing-for-validating-and, 2026-09-03-isolation-as-a-first-class-principle-for-llm-agent-system-sa, 2026-09-03-seerguard-a-safety-framework-for-mobile-gui-agents-via-world]
+sources: [2026-07-01-containment-verification-ai-safety-guarantees-independent-of, 2026-08-04-labguard-grounding-natural-language-laboratory-rules-into-ru, 2026-08-19-efficient-dynamic-shielding-for-parametric-safety-specificat, 2026-08-24-aid-guard-stateful-authorization-for-delegated-agent-effects, 2026-08-28-persona-execution-separation-an-architecture-pattern-for-evo, 2026-09-01-mnemosyne-agentic-transaction-processing-for-validating-and, 2026-09-03-isolation-as-a-first-class-principle-for-llm-agent-system-sa, 2026-09-03-seerguard-a-safety-framework-for-mobile-gui-agents-via-world, 2026-09-17-taming-the-agentic-ran-stability-guaranteed-arbitration-of-a]
 tags: [ai-safety, formal-verification, agentic-frameworks]
 status: stub
-last_updated: 2026-09-03
+last_updated: 2026-09-17
 ---
 
 # Containment Verification
@@ -75,6 +75,7 @@ ATP closes this gap: all LLM-generated actions are treated as **untrusted propos
 | Trust-domain isolation | [[persona-execution-separation]] (paper #108) | Instructions leak across trust domains |
 | Admission gating | [[agentic-transaction-processing]] (paper #119) | LLM proposal is well-formed but stale/infeasible/conflicting |
 | Pre-execution prevention | [[mobile-gui-agent-safety]] / SeerGuard (paper #125) | Irreversible action risks not flagged before execution begins |
+| Multi-agent resource conflict | [[agentic-resource-arbitration]] / AURA (paper #145) | Two individually-correct agents produce joint oscillation/starvation at a shared resource |
 
 Auctus delivery checklist surface #45: any multi-agent Auctus deliverable that executes real-world actions should gate LLM-generated steps through an ATP-style admission layer before execution reaches the framework boundary.
 
@@ -107,6 +108,16 @@ The pre-execution layer matters most in the **mobile GUI domain** specifically b
 
 **JARVIS implications**: the playwright MCP browser-automation agent (and any future JARVIS mobile agent) issues GUI actions that are subject to the same irreversibility risk. SeerGuard's SAWM paradigm is the design pattern for adding pre-execution risk screening to JARVIS's browser-automation surface. Auctus delivery surface #51.
 
+## Multi-agent resource conflict layer (ninth source)
+
+[[agentic-resource-arbitration]] (AURA, arXiv:2609.18857, paper #145 in the JARVIS cluster) introduces the ninth failure mode in the safety stack — and the first that does not involve a single agent misbehaving. All eight prior sources address a scenario where a *single* agent or framework component violates a safety property: the model acts outside its boundary (containment verification), the safety rule is not formalized (NL compilation), the spec goes stale (dynamic shielding), a retry produces a duplicate effect (AID-Guard), trust domains leak (PES), a proposal is stale or infeasible (ATP), a boundary is crossed (isolation taxonomy), or an irreversible action is not screened (SeerGuard). None address the case where *both* agents are correct.
+
+AURA's failure mode: two agents with individually-correct, individually-verified objectives share a resource. Each agent's correct closed-loop response to the current resource state undoes the other agent's prior action — phase opposition produces oscillation neither would generate alone. On a live O-RAN testbed: resource excursions 8.4→0.4 PRB amplitude (>10× reduction), cross-slice starvation 40-55%→0.3%.
+
+AURA's resolution: a runtime arbitration layer that admits an agent's action only when it passes three gates — (a) feasibility invariant, (b) per-variable dwell time, (c) deadband — and proves the arbitrated system converges to a feasible operating point. The key design insight: the fix is in the *arbitration layer*, not in changing either agent's objective.
+
+**Why this is a distinct safety-stack layer**: the other eight layers quantify over a single agent's behavior. AURA quantifies over the *interaction* between agents. You can have all eight prior layers fully satisfied — every agent correct, every boundary enforced, every spec current, every delivery idempotent — and still have joint instability if two correct agents share a resource without arbitration. Auctus delivery surface #71.
+
 ## Connections
 
 - [[jarvis]] — direct application: JARVIS dispatch layer and action-boundary enforcement; MCP tool calls with retry logic are in scope for effect-lifecycle binding; ATP admission pattern applies to all JARVIS agent-generated actions; isolation taxonomy is the audit vocabulary for JARVIS multi-agent architecture reviews
@@ -117,3 +128,4 @@ The pre-execution layer matters most in the **mobile GUI domain** specifically b
 - [[agentic-transaction-processing]] — the execution-layer admission paradigm; composable with containment verification
 - [[llm-agent-isolation-taxonomy]] — the cross-boundary framing layer; maps each stack layer to its boundary axis and surfaces the agent-agent and system-environment gaps
 - [[mobile-gui-agent-safety]] — the pre-execution prevention layer (SeerGuard, paper #125); upstream complement to the entire enforcement stack; highest marginal value in the mobile GUI domain
+- [[agentic-resource-arbitration]] — the ninth layer (AURA, paper #145); covers the multi-agent resource conflict failure mode (jointly-produced oscillation from individually-correct agents) that the other eight layers do not address; runtime arbitration layer with convergence proof

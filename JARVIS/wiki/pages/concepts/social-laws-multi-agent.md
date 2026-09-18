@@ -3,7 +3,7 @@ title: Social Laws for Multi-agent Systems
 type: concept
 created: 2026-09-17
 last_updated: 2026-09-17
-sources: [2026-09-17-social-laws-for-multi-agent-coordination-in-stochastic-envir]
+sources: [2026-09-17-social-laws-for-multi-agent-coordination-in-stochastic-envir, 2026-09-17-taming-the-agentic-ran-stability-guaranteed-arbitration-of-a]
 tags: [multi-agent, coordination, formal-methods, stochastic-environments]
 status: stub
 ---
@@ -39,6 +39,20 @@ JARVIS's multi-agent fleet uses coordinator-worker dispatch with implicit coordi
 
 For Auctus client deliverables deploying cooperative agent teams (parallel research agents, constraint-checking pipelines), social laws are a design-time alternative to ad-hoc prompt-level coordination rules.
 
+## Contrasting approach: runtime arbitration (AURA)
+
+(2026-09-17-taming-the-agentic-ran-stability-guaranteed-arbitration-of-a) addresses the same root problem — agent interference at shared resources — via a runtime arbitration layer rather than a pre-agreed social law. The contrast is instructive:
+
+| | Social Laws | AURA / Runtime Arbitration |
+|---|---|---|
+| When applied | Design time | Runtime |
+| Mechanism | Pre-agreed behavioral restrictions | Admission control + dwell time + deadband |
+| Guarantee | Agent utility retention (α-robustness) | System convergence to feasible point |
+| Agent cooperation | Required (all must comply) | Not required (arbitration is external) |
+| Emergent agents | Not handled (static population assumed) | Explicitly designed for run-time emergence |
+
+Social laws are the stronger design-time discipline: if a law with high α exists, each agent gives up little to participate and still gets a certified utility floor. But social laws require knowing the agent population in advance. AURA is less demanding on agent design but imposes an external arbitration layer at runtime. For multi-vendor or dynamically evolving agent populations (the O-RAN rApp scenario), AURA-style runtime arbitration is the only option. See [[agentic-resource-arbitration]] for the generalized concept.
+
 ## Related
 
 - [[alpha-robustness]] — the quantitative measure defined by this paper
@@ -46,5 +60,6 @@ For Auctus client deliverables deploying cooperative agent teams (parallel resea
 - [[multi-agent-social-emergence]] — complementary: documents governance emerging from survival pressure; this paper provides the formal design-time counterpart
 - [[continual-rl-multi-agent]] — social laws are one mechanism for bounding the peer-policy drift that makes continual RL hard
 - [[value-alignment-multi-agent]] — social laws constrain behavior; value alignment ensures the constrained behavior serves intended values
+- [[agentic-resource-arbitration]] — the runtime arbitration counterpart; AURA vs. social laws comparison above
 - [[auctus-systems-and-ops]] — coordination design for multi-agent client deliverables
 - [[jarvis]] — in-house multi-agent fleet; social-law formalism applies to dispatch coordination
