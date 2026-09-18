@@ -31,6 +31,17 @@ difference is the whole point:
   EVIDENCE  -- the claim exists nowhere in content.py. NOT a resume edit. Adding it
     would be fabrication under areas/career/ROLE-SPEC.md. It is either real work
     Kenneth has to go do, or a term that is simply not his to claim.
+
+THE BLIND SPOT IN THAT SPLIT, and it has already bitten once. "EVIDENCE" means
+"nowhere in content.py" -- NOT "nowhere in the world." On 2026-09-18 this tool
+reported quant as the largest niche on the board with every miss an EVIDENCE gap,
+and the conclusion drawn from that was "real work Kenneth has to go do." The work
+was already done: an ordered-logit FOMC reaction-function engine, ~5,800 lines,
+walk-forward against the futures strip, extracted to its own repo the SAME DAY
+precisely so it could be shown to recruiters. It had simply never been written into
+content.py. So an EVIDENCE gap is a question to ASK KENNETH -- "is there work behind
+this that the page has never carried?" -- before it is a verdict that the work does
+not exist. The tool sees one file. He sees the whole portfolio.
 """
 import argparse
 import collections

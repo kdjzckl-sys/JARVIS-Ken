@@ -1,7 +1,7 @@
 # Resume generator
 
-Four one-page resume variants, generated from one content file. **Edit `content.py` and
-regenerate — never hand-edit a `.docx`**, or the four variants fork silently.
+Seven one-page resume variants, generated from one content file. **Edit `content.py` and
+regenerate — never hand-edit a `.docx`**, or the seven variants fork silently.
 
 ```bash
 C:/Users/lionelke/AppData/Local/Python/bin/python.exe bin/resume/fit.py
@@ -49,10 +49,19 @@ is `credit`, `rates`, `capital`, `partners`; asset management's is `equity`, `po
 `asset`, `fund`, `healthcare`. He has equity evidence and zero credit or rates evidence.
 It becomes two pages the day there is credit or rates work behind it.
 
-**No quant page**, despite quant being the largest niche — the opposite result from the same
-test. Every quant miss is an EVIDENCE gap, not a PACKAGING one: no coursework line, no
-probability or stochastic-calculus record, no competition result, no quant project exists in
-`content.py`. A quant page would be AI FOUNDER with a different heading. Those roles route
+**No quant page**, despite quant being the largest niche — but the first version of this
+paragraph got the reason wrong and the correction is the more useful half. It said every
+quant miss was an EVIDENCE gap and therefore the work did not exist. Kenneth pointed at the
+FOMC engine, which did exist, had been extracted to its own repo *that same day for
+recruiting*, and had simply never been written into `content.py`. It is now on S&T, BUY SIDE
+and AI FOUNDER.
+
+What is still true is narrower and worth stating precisely: **the quant niche screens on the
+degree, not on the page.** Its distinctive posting vocabulary is `mathematics`, `degree`,
+`major`, `related`, `master`, `track` — coursework language a project cannot answer. There
+is still no probability or stochastic-calculus record and no competition result. So the
+project does not get him past a quant *screen*; it is the strongest thing he owns for the
+*conversation*, which is what `os/career`'s north star actually measures. Those roles route
 to S&T, and 12 of the 18 are insight programs that read a profile rather than a page.
 
 The 2026-09-01 superseded files stay in `resume-2026-08/archive/`; they are NOT the new S&T
@@ -93,6 +102,13 @@ A miss is sorted into **PACKAGING** (the claim is in `content.py`, just not on t
 free to fix in `make_all.py`) or **EVIDENCE** (it is nowhere in `content.py`, so adding it
 would be fabrication under `areas/career/ROLE-SPEC.md`). That line is the whole point: one is
 a composition call, the other is real work Kenneth has to go do.
+
+**EVIDENCE means "not in `content.py`", not "not in the world"** — and that distinction has
+already cost once. On 2026-09-18 the layer reported every quant miss as an EVIDENCE gap and
+the conclusion drawn was that the work did not exist. It did: the FOMC reaction-function
+engine, extracted to its own repo the same day *for recruiting*. It had just never been
+written onto a page. **Treat an EVIDENCE gap as a question for Kenneth before it is a
+verdict.**
 
 Routing is applied by `bin/career/cv_route.py`, which imports the niche function rather than
 copying it — one router, one classifier. Its `prose` verb catches packet text still naming

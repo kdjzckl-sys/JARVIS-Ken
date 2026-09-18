@@ -344,6 +344,14 @@ PROJ = {
 }
 
 SKILLS_TECHNICAL = ("Technical: ", "Financial statement analysis; valuation (DCF, comps, precedent transactions); three-statement modeling; equity research; M&A accretion/dilution; accounts payable (Banner Finance, Unimarket); Excel; Python; AI prompt engineering and LLM workflow design.")
+# NO MODELING TERMS ON THIS LINE, and it was measured, not assumed. Adding "ordered-logit
+# modeling and walk-forward backtesting" -- true, and traceable to the FOMC engine -- cost
+# a size step on MASTER, S&T, IB and BUY SIDE and made FINANCE OVERFLOW outright, because
+# this paragraph sits on a wrap boundary and one more clause is a full line on every page.
+# The minimal one-phrase version cost exactly the same. It is not worth it: the three pages
+# that carry the FOMC entry already say "ordered-logit", "walk-forward" and "ALFRED" inside
+# the bullets, where they have evidence under them, and on the pages that do not carry the
+# entry the claim would be unevidenced AND expensive. Re-measure before trying again.
 # Python added 2026-09-02: 140 commits touching .py authored by Kenneth in this repo (the evidence
 # gate, the intent layer, the resume generator itself). Hunter flagged it MISSING against Quadrillion,
 # whose first requirement names it; the claim traces to git history, so it is not padding.
