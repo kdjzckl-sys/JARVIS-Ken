@@ -5,6 +5,7 @@
     python bin/career/cv_route.py check --all    # every role regardless of status
     python bin/career/cv_route.py fix            # fill cv_variant ONLY where it is blank
     python bin/career/cv_route.py prose          # packet TEXT that names a different pdf
+    python bin/career/cv_route.py claims         # packet cites a bullet the page lacks
     python bin/career/cv_route.py retarget --from FINANCE   # after a TABLE change
     python bin/career/cv_route.py path FINANCE   # print the PDF path for a variant
 
@@ -249,6 +250,85 @@ def prose_refs(txt):
     return found
 
 
+def entry_names():
+    """Employer/org name -> the set of variants whose page actually carries it.
+
+    Built by rendering each variant to text through learn.TextResume, so it can never
+    drift from what `fit.py` ships."""
+    try:
+        import learn as L
+        import content as C
+    except Exception:
+        return {}
+    texts = L.variant_texts()
+    out = {}
+    for attr in dir(C):
+        if attr.startswith("_"):
+            continue
+        val = getattr(C, attr)
+        if not isinstance(val, dict) or "left" not in val:
+            continue
+        name = re.split(r"\s*\|", val["left"])[0].strip()
+        if len(name) < 4:
+            continue
+        out[name] = set(v for v, t in texts.items() if name in t)
+    return out
+
+
+# make_all's function names vs the pdf names they save under.
+FN_TO_PDF = {"master": "MASTER", "finance": "FINANCE", "markets": "S&T",
+             "banking": "IB", "buyside": "BUY SIDE", "sales": "SALES",
+             "founder": "AI FOUNDER"}
+BULLETS_HDR = re.compile(r"^###\s+Resume bullets.*$", re.M)
+
+
+def cmd_claims(args):
+    """Find packets whose 'Resume bullets' list names an entry the attached page
+    does not carry.
+
+    A KNOWN, ALREADY-REALISED DEFECT, not a hypothetical: the Churchill packet's
+    2026-09-12 log records exactly this -- it listed a Seton Hall Accounts Payable
+    bullet that `fit.py` had silently dropped from FINANCE to hold one page. It was
+    found by hand, one packet at a time. Any drop in `make_all.py` can cause it,
+    because the fitter removes blocks without telling the packets, and the failure is
+    the worst-shaped one on this board: Kenneth walks into a screen citing a bullet
+    the reader cannot see.
+
+    Entry membership is computed by RENDERING each variant, so this cannot drift from
+    what actually ships."""
+    names = entry_names()
+    if not names:
+        print("could not load bin/resume -- nothing checked")
+        return 1
+    hits = 0
+    for p, fm, txt in roles(args.all):
+        cur = fm.get("cv_variant", "")
+        fn = [k for k, v in FN_TO_PDF.items() if v.upper() == cur.upper()]
+        if not fn:
+            continue
+        m = BULLETS_HDR.search(txt)
+        if not m:
+            continue
+        section = txt[m.end():].split("\n### ")[0].split("\n## ")[0]
+        # LIST ITEMS ONLY. The first run of this flagged four packets and two were
+        # false: the name sat inside a `>` blockquote that ALREADY warned the bullet
+        # had been dropped from the attached page. Flagging a warning as the defect it
+        # warns about is how a checker gets ignored. A claim is a bullet; a blockquote
+        # here is an annotation about bullets.
+        claimed = "\n".join(l for l in section.splitlines()
+                            if l.lstrip().startswith(("-", "*")))
+        bad = sorted(n for n, carriers in names.items()
+                     if n in claimed and fn[0] not in carriers)
+        if not bad:
+            continue
+        hits += 1
+        print("  %-50s cv=%-10s cites %s"
+              % (os.path.basename(p)[:50], cur, "; ".join(bad)))
+    print("")
+    print("%d packet(s) cite a bullet the attached page does not carry." % hits)
+    return 0
+
+
 def cmd_prose(args):
     """Find and fix role files whose PACKET TEXT names a different resume than
     `cv_variant:` does.
@@ -303,6 +383,8 @@ def main():
     sub = ap.add_subparsers(dest="cmd", required=True)
     c = sub.add_parser("check"); c.add_argument("--all", action="store_true"); c.add_argument("-v", "--verbose", action="store_true"); c.set_defaults(fn=cmd_check)
     f = sub.add_parser("fix"); f.add_argument("--all", action="store_true"); f.set_defaults(fn=cmd_fix)
+    cl = sub.add_parser("claims"); cl.add_argument("--all", action="store_true")
+    cl.set_defaults(fn=cmd_claims)
     pr = sub.add_parser("prose"); pr.add_argument("--write", action="store_true")
     pr.add_argument("--all", action="store_true"); pr.set_defaults(fn=cmd_prose)
     t = sub.add_parser("retarget"); t.add_argument("--from", dest="frm", required=True)
