@@ -2,24 +2,24 @@
  "n": 233,
  "from": "1997-08-19",
  "to": "2026-09-16",
- "accuracy_5class": 0.7982832618025751,
- "accuracy_direction": 0.8326180257510729,
- "log_loss": 0.5198623911037629,
- "brier": 0.27846227021393105,
- "mae_bp": 7.1761811885206015,
- "baseline_always_hold": 0.6909871244635193,
- "baseline_market_direction": 0.6566523605150214,
- "baseline_persistence": 0.7939914163090128,
- "n_moves": 72,
- "move_accuracy_5class": 0.5416666666666666,
- "move_accuracy_direction": 0.6527777777777778,
- "false_alarm_rate": 0.08695652173913043,
+ "accuracy_5class": 0.7939914163090128,
+ "accuracy_direction": 0.8283261802575107,
+ "log_loss": 0.527025776868839,
+ "brier": 0.2843071290579842,
+ "mae_bp": 7.24921026616589,
+ "baseline_always_hold": 0.6866952789699571,
+ "baseline_market_direction": 0.6609442060085837,
+ "baseline_persistence": 0.7896995708154506,
+ "n_moves": 73,
+ "move_accuracy_5class": 0.5342465753424658,
+ "move_accuracy_direction": 0.6438356164383562,
+ "false_alarm_rate": 0.0875,
  "calibration": [
   {
    "bin": "0-20%",
    "n": 138,
    "predicted": 0.08003276559559629,
-   "actual": 0.07971014492753623
+   "actual": 0.08695652173913043
   },
   {
    "bin": "20-40%",
@@ -3993,8 +3993,8 @@
   },
   {
    "date": "2026-09-16",
-   "actual": 0,
-   "actual_bp": 0.0,
+   "actual": 1,
+   "actual_bp": 25.0,
    "probs": [
     8.43740899947242e-05,
     0.00149178426838008,

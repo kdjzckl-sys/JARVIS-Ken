@@ -13,11 +13,18 @@ import type { ReactNode } from "react";
 export const pct = (p: number | null | undefined) =>
   p === null || p === undefined || !Number.isFinite(p) ? "n/a" : `${(p * 100).toFixed(1)}%`;
 
-/** A signed difference of two probabilities, in percentage POINTS. */
-export const pp = (d: number | null | undefined) =>
-  d === null || d === undefined || !Number.isFinite(d)
-    ? "n/a"
-    : `${d >= 0 ? "+" : "−"}${Math.abs(d * 100).toFixed(1)}pp`;
+/**
+ * A signed difference of two probabilities, in percentage POINTS.
+ *
+ * A value that rounds to zero loses its sign: a perfectly calibrated bucket
+ * reading "−0.0pp" implies a direction the number does not have.
+ */
+export const pp = (d: number | null | undefined) => {
+  if (d === null || d === undefined || !Number.isFinite(d)) return "n/a";
+  const v = Math.abs(d * 100);
+  const sign = v < 0.05 ? "" : d > 0 ? "+" : "−";
+  return `${sign}${v.toFixed(1)}pp`;
+};
 
 /** Two decimal places, or "n/a". Never renders `NaN` or `undefined` at a user. */
 export const fx = (v: number | null | undefined) =>

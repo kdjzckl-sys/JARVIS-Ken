@@ -20,10 +20,10 @@ import dataset
 import features
 
 HERE = Path(__file__).resolve().parent
-# The opt-in futures block changes the column set, so it gets its own artefact.
-# Sharing one file would let a --futures build silently replace the matrix the
-# published scorecard was computed on.
-OUT = HERE / "data" / ("matrix.futures.json" if features.FUTURES else "matrix.json")
+# Turning the futures block off changes the column set, so that build gets its
+# own artefact. Sharing one file would let a --no-futures build silently replace
+# the matrix the published scorecard was computed on.
+OUT = HERE / "data" / ("matrix.json" if features.FUTURES else "matrix.noff.json")
 
 
 def build(refresh: bool = False, verbose: bool = True) -> dict:

@@ -123,12 +123,15 @@ export function Reliability({
               strokeWidth={1.5}
               strokeDasharray="4 4"
             />
+            {/* Parallel to the line but offset PERPENDICULAR to it, into the
+                empty lower-right quadrant. Centred on the line it collided with
+                the dashes and neither was legible. */}
             <text
-              x={x(0.62)}
-              y={y(0.62) - 8}
+              x={x(0.66) + 11}
+              y={y(0.66) + 15}
               fill="var(--text-faint)"
               fontSize={9}
-              transform={`rotate(-45 ${x(0.62)} ${y(0.62) - 8})`}
+              transform={`rotate(-45 ${x(0.66) + 11} ${y(0.66) + 15})`}
             >
               perfectly calibrated
             </text>

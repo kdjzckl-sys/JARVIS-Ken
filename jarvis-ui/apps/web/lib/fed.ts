@@ -161,7 +161,7 @@ async function runCli<T>(repo: string, args: string[], timeoutMs: number): Promi
  * spawning Python. The prediction is deterministic given the cached FRED series
  * and those refresh at most daily, so a shared 10-minute window is free.
  */
-function memo<T>(ttlMs: number, load: () => Promise<T>) {
+function memo<T>(ttlMs: number, load: () => Promise<T>, worthCaching: (v: T) => boolean) {
   let cache: { at: number; value: T } | null = null;
   let inflight: Promise<T> | null = null;
   return async (): Promise<T> => {
@@ -169,7 +169,13 @@ function memo<T>(ttlMs: number, load: () => Promise<T>) {
     if (!inflight) {
       inflight = load()
         .then((value) => {
-          cache = { at: Date.now(), value };
+          // A FAILED READ IS NEVER CACHED. The engine's Python is under active
+          // development, so `cli.py predict` failing is a transient state, not a
+          // result. Pinning it for ten minutes would leave the cockpit reading
+          // "no trained model" long after the engine came back, and the natural
+          // debugging move — reload the page — would be the one thing that
+          // could not fix it.
+          if (worthCaching(value)) cache = { at: Date.now(), value };
           return value;
         })
         .finally(() => {
@@ -231,7 +237,12 @@ async function loadFed(): Promise<FedBundle> {
   };
 }
 
-export const getFed: () => Promise<FedBundle> = memo(TTL_MS, loadFed);
+export const getFed: () => Promise<FedBundle> = memo(
+  TTL_MS,
+  loadFed,
+  // Only a bundle that actually carries a forecast is worth holding.
+  (b) => b.forecast !== null,
+);
 
 /* ── the conditional path ─────────────────────────────────────────────────── */
 
@@ -263,7 +274,11 @@ async function loadPath(n: number): Promise<FedPath> {
   return { rows, missing: null };
 }
 
-const pathMemo = memo(TTL_MS, () => loadPath(5));
+const pathMemo = memo(
+  TTL_MS,
+  () => loadPath(5),
+  (p) => p.rows.length > 0,
+);
 
 export function getFedPath(): Promise<FedPath> {
   return pathMemo();

@@ -14,6 +14,7 @@ import calendar_fed
 import dataset
 import features
 import fred
+import futures
 import matrix as mx
 import model as M
 
@@ -82,6 +83,44 @@ def main():
           nrou is not None and nrou.date <= "2000-01-01",
           str(nrou))
 
+    print("\nmarket-implied policy expectations (futures.py)")
+    # This block runs whether or not the opt-in feature is switched on: the seam
+    # has to stay honest while the columns are off, or turning them on later
+    # would be turning on something nothing has tested.
+    fpanels, fmeta = futures.load()
+    check("real futures source loads",
+          fmeta["n_real"] > 100 and fmeta["real_from"] is not None,
+          str(fmeta.get("n_real")))
+    # Same rule as every FRED series: a settlement can never be visible on or
+    # before the day it was computed from.
+    fleaks = [k for k, panel in fpanels.items()
+              if any(o.pub <= o.date for o in panel if o.date >= fmeta["real_from"])]
+    check("real futures values are stamped after their settlement date",
+          not fleaks, ",".join(fleaks))
+    keys = fpanels["exp_move_bp"].keys
+    check("panel index is monotone across the splice",
+          all(keys[i] <= keys[i + 1] for i in range(len(keys) - 1)))
+    # Before the real record exists the spliced column must be the proxy, and
+    # the probability columns must be absent rather than invented from it.
+    pre = "2015-06-01"
+    pc, ph = futures.move_probability(pre)
+    check("no probability is fabricated before the real record",
+          pc is None and ph is None, "%s / %s" % (pc, ph))
+    check("splice falls back to the proxy before %s" % fmeta["real_from"],
+          futures.source_at(pre) == "proxy"
+          and futures.expected_move_bp(pre) is not None)
+    check("splice uses real data after %s" % fmeta["real_to"],
+          futures.source_at(fmeta["real_to"]) == "mpt")
+    # A meeting must never see the tracker row that carries its own decision.
+    last_visible = fred.latest_as_of(fpanels["p_cut"], fmeta["real_to"])
+    check("a day's own row is invisible at that day's feature cutoff",
+          last_visible is not None and last_visible.date < fmeta["real_to"],
+          str(last_visible))
+    check("futures columns match the flag",
+          all((c in features.COLUMNS) == features.FUTURES
+              for c in features.FUTURES_COLUMNS),
+          "FUTURES=%s" % features.FUTURES)
+
     print("\nmatrix")
     m = mx.load()
     check("one row per decision", len(m["rows"]) == len(dec))
@@ -110,14 +149,17 @@ def main():
           M.expected_bp(hi) > 0 > M.expected_bp(lo))
 
     print("\ntrained artifact")
-    if (HERE / "models" / "current.json").exists():
-        tm, sc, meta = M.load(HERE / "models" / "current.json")
+    # predict.CURRENT tracks the feature-set flag, so a --futures run checks its
+    # own model file instead of failing against the default one.
+    import predict
+    if predict.CURRENT.exists():
+        tm, sc, meta = M.load(predict.CURRENT)
         check("saved column order matches features",
               meta["columns"] == features.COLUMNS)
         check("scaler width matches", sc.n == len(features.COLUMNS))
         check("coefficients finite", all(abs(b) < 1e6 for b in tm.beta))
     else:
-        print("  SKIP  no trained model (run: python cli.py train)")
+        print("  SKIP  no trained model at %s (run: python cli.py train)" % predict.CURRENT.name)
 
     print("\n%s" % ("ALL PASS" if not FAIL else "FAILED: " + ", ".join(FAIL)))
     return 1 if FAIL else 0

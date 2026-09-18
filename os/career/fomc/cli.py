@@ -12,7 +12,11 @@
     python cli.py history [--n=20]  recent meetings and what the Fed did
     python cli.py all            fetch -> build -> train -> backtest -> predict
 
-    --json   machine-readable output (used by the /fed dashboard route)
+    --json         machine-readable output (used by the /fed dashboard route)
+    --no-futures   drop the fed funds futures block back to the old
+                   DGS3MO-EFFR proxy. Writes *.noff artefacts and never
+                   touches the published ones, so "do futures actually help"
+                   is one command away instead of a claim in a README.
 
 Class C: deterministic, no model calls, no keys beyond FRED.
 """
@@ -39,12 +43,14 @@ def main() -> int:
     as_json = bool(_flag("json", False))
     refresh = bool(_flag("refresh", False))
 
-    # --futures turns on the opt-in market-implied block (futures.py). It has to
-    # be set before features.py is imported anywhere, which is why every import
-    # in this file is deliberately lazy. The flagged run writes to its own
-    # matrix / model / scorecard files so it cannot overwrite the default ones.
-    if _flag("futures", False):
-        os.environ["FOMC_FUTURES"] = "1"
+    # --no-futures drops the market-implied block (futures.py) back to the old
+    # DGS3MO-EFFR proxy, which is how the claim that futures help stays
+    # checkable. It has to be set before features.py is imported anywhere, which
+    # is why every import in this file is deliberately lazy. The flagged run
+    # writes to its own *.noff matrix / model / scorecard files, so it can never
+    # overwrite the published ones.
+    if _flag("no-futures", False):
+        os.environ["FOMC_FUTURES"] = "0"
 
     if cmd in ("fetch", "all"):
         import calendar_fed
@@ -155,19 +161,31 @@ def main() -> int:
             # The futures splice is the same kind of compromise as the ALFRED
             # one, so it is printed in the same place rather than buried in a
             # README paragraph nobody reads.
-            print("\n  market-implied policy expectations (futures.py)"
-                  "   [%s]" % ("ON" if features.FUTURES else "opt-in, currently OFF"))
-            print("    real source        %s" % fut["source"])
-            print("    instrument         %s" % fut["instrument"])
-            print("    real data from     %s  ->  %s   (%d obs)"
-                  % (fut["real_from"], fut["real_to"], fut["n_real"]))
-            print("    proxy before that  %s" % fut["proxy"])
-            print("    proxy covers       %s  ->  %s   (%d obs)"
-                  % (fut["proxy_from"], fut["real_from"], fut["n_proxy"]))
-            print("    ff_p_cut/ff_p_hike have NO proxy: null before %s"
-                  % fut["real_from"])
-            print("    licence            %s" % fut["licence"])
-            print("    %s" % fut["url"])
+            ov = futures.overlap_check()
+            print("\n  fed funds futures / market-implied expectations (futures.py)"
+                  "   [%s]" % ("ON" if features.FUTURES else "OFF (--no-futures)"))
+            print("    ff_exp_move_bp -- CME ZQ strip, FedWatch arithmetic")
+            print("      %-14s %s -> %s   (%s)"
+                  % ("1989-2015", fut["ns_from"], fut["ns_to"], fut["ns_cite"]))
+            print("      %-14s %s -> %s   Yahoo Finance ZQ=F front contract"
+                  % ("2000-today", fut["yahoo_from"], fut["yahoo_to"]))
+            print("      %-14s %s -> %s   %d quote days"
+                  % ("spliced", fut["strip_from"], fut["strip_to"],
+                     fut["n_quote_days"]))
+            print("      splice agreement over %d overlapping days: mean %+.2fbp,"
+                  " sd %.2fbp, %.1f%% differ by >5bp"
+                  % (ov["n"], ov["mean_bp"], ov["sd_bp"],
+                     100 * ov["share_over_5bp"]))
+            print("      %-14s %s" % ("falls back to", fut["proxy"]))
+            print("      %-14s before %s, and wherever no contract quote reaches"
+                  % ("", fut["strip_from"]))
+            print("    ff_p_cut / ff_p_hike -- option-implied, NO proxy exists")
+            print("      %-14s %s -> %s   %s"
+                  % ("", fut["mpt_from"], fut["mpt_to"], fut["mpt_source"]))
+            print("      %-14s null before %s; the imputer handles the gap"
+                  % ("", fut["mpt_from"]))
+            print("      %-14s %s" % ("licence", fut["mpt_licence"]))
+            print("      %s" % fut["mpt_url"])
 
     elif cmd == "history":
         import dataset

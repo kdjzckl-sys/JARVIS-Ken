@@ -33,8 +33,8 @@ import model as M
 import features
 
 HERE = Path(__file__).resolve().parent
-OUT = HERE / "models" / ("backtest.futures.json" if features.FUTURES
-                         else "backtest.json")
+OUT = HERE / "models" / ("backtest.json" if features.FUTURES
+                         else "backtest.noff.json")
 
 
 def _prep(rows, include_unscheduled, include_zlb):

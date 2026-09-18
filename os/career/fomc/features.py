@@ -44,11 +44,12 @@ import os
 
 import fred
 
-# Opt-in futures block. Off by default: the walk-forward backtest says the
-# spliced futures columns do not beat the proxy they replace, and shipping a
-# regression as an upgrade is worse than shipping nothing. Turn on with
-# FOMC_FUTURES=1 or `cli.py <cmd> --futures`.
-FUTURES = os.environ.get("FOMC_FUTURES", "0").strip().lower() not in ("", "0", "false", "no")
+# The futures block is ON by default, because the walk-forward record says it
+# earns its place: it improves every headline metric on every window tested and
+# leaves all three baselines untouched (they are properties of the same rows).
+# `FOMC_FUTURES=0`, or `cli.py <cmd> --no-futures`, turns it off and writes to
+# its own *.noff artefacts, so the claim stays falsifiable in one command.
+FUTURES = os.environ.get("FOMC_FUTURES", "1").strip().lower() not in ("0", "false", "no")
 
 if FUTURES:
     import futures as ff_source
@@ -312,7 +313,13 @@ def build_row(data: dict, meeting: dict, path: list, prev_meeting: dict | None) 
     # every real value one day after the settlements it is computed from, so a
     # meeting can never see the row carrying its own decision.
     if FUTURES:
-        f["ff_exp_move_bp"] = ff_source.expected_move_bp(when)
+        # A policy change takes effect the day AFTER the announcement -- checked
+        # against DFEDTARU, which moves on date+1 at every meeting tested. The
+        # FedWatch weighting needs that date, not the announcement date, because
+        # what the contract prices is how many days of the month carry the new
+        # rate.
+        f["ff_exp_move_bp"], _src = ff_source.expected_move_bp(
+            when, fred.shift_days(meeting["date"], 1))
         f["ff_p_cut"], f["ff_p_hike"] = ff_source.move_probability(when)
 
     # ---- meeting context ----
