@@ -766,3 +766,33 @@ confirmation message as plain text and does not hyperlink a URL**, which is why 
 `calendar.app.google` form of the link is the one to paste. `installInterviewInviteTrigger()` emails
 each applicant the link on submit; **built, NOT installed** — it is an outward-facing send to real
 students and that is Kenneth's call.
+
+### 2026-09-18 (later) — availability grid replaces the booking page
+
+Kenneth chose an availability grid he assigns from, over the self-serve Google booking page.
+`areas/unity/interview-scheduler.gs` is the live script; `interview-booking.gs` is marked
+SUPERSEDED and kept as the fallback. **Do not run both** — two scheduling paths is how a student
+gets two slots and you get neither.
+
+The grid wins back the two things the free booking page could not do. **`.edu` enforcement** —
+booker email verification is premium, so a booking page cannot gate on domain at all, while a Forms
+text validation can. And **reminders** — each assigned invite carries a 24-hour email reminder and
+a 30-minute popup via `addEmailReminder`, which is the `ce-0018`-`ce-0044` sweep's best-evidenced
+finding and was paywalled on the booking page.
+
+**Two Forms facts worth not rediscovering.** A checkbox grid's `setRequired(true)` means *every ROW
+needs a tick*, so rows must be DAYS and not time blocks — time blocks as rows would demand a
+student be free at all three times. And Forms pattern validation is a **contains** test unless
+anchored: an unanchored `.edu` passes `me@gmail.com.edu.evil.net`. Both verified.
+
+`previewInterviewInvites()` is a real dry run and is the first declaration in the file, so the IDE's
+Run selector defaults to the safe one. It refuses the send on any unresolved problem: an unparseable
+slot, two people in the same slot, or a student assigned to a block they did not tick. The `Invite
+sent` stamp makes re-running idempotent.
+
+Slot format is deliberately strict — `YYYY-MM-DD HH:MM`, 24-hour. `9/30 7pm` is rejected rather
+than guessed at; an invite is not where you find out the year or the AM/PM was wrong.
+
+**Still unsolved, just moved:** nothing in this flow can see the Seton Hall M365 calendar, so
+Kenneth can still assign a slot on top of his own class. Eyeballing the dates is the control.
+Google Meet is also not attachable via `CalendarApp` — needs the advanced Calendar service.

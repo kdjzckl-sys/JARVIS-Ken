@@ -1001,3 +1001,5 @@ Also overdue outside top 10: Thalle Industries (16d), Clarion Capital Partners (
 5. **Stanton Company REALTORS** (log 2026-09-17) — fragment: "Stage corrected lost->won (6th recurrence); reconcileStagesFromLog fix from 09-13 still not holding; ESCALATE Stark: staleReconcile.mjs replaying stale 09-01 lost row." Board reflects Won/$3,000 ACV. No prospect action; code bug escalated to Stark.
 
 No new objections, budget cycles named, or explicit "not now" in the contacted pool since the 09-15 sweep. Inbox: README only.
+- 2026-09-18 14:44 | [Context from JARVIS/wiki/raw/agents/chairman/2026-09-18-executive-brief.md]
+--- | slug: context-from-jarviswikirawagentschairman2026-09

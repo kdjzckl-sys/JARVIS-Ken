@@ -1,7 +1,92 @@
-# Unity Trendsetters — interview booking runbook
+# Unity Trendsetters — interview scheduling runbook
 
 Written 2026-09-18. Companion to `officer-application-runbook.md`.
-Script: `areas/unity/interview-booking.gs`.
+**Live script: `areas/unity/interview-scheduler.gs`.**
+
+---
+
+## The shape: they state availability, you assign, the invite goes out
+
+Decided 2026-09-18. The applicant ticks an availability grid on the interest form; you type one
+slot per row in the Responses sheet; a script sends the calendar invites and stamps each row so it
+can never double-send. The self-serve Google booking page below was **built and then rejected** —
+the analysis is kept because the reasons are the design constraints.
+
+### Run order
+
+| # | Function | What it does |
+|---|---|---|
+| 1 | `addAvailabilityAndEduGate()` | Patches the form: `.edu` gate + availability grid + the two helper columns. Idempotent. |
+| 2 | *(applications arrive)* | You type `Interview slot` per row as `YYYY-MM-DD HH:MM`, 24-hour. |
+| 3 | `previewInterviewInvites()` | **Dry run. Sends nothing.** Run before every send. |
+| 4 | `sendInterviewInvites()` | Sends the invites, stamps `Invite sent`. |
+
+### The `.edu` gate
+
+`requireTextIsEmail()` accepts `gmail.com`. The replacement is an anchored pattern:
+
+```
+^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.edu$
+```
+
+Verified against `k.lionel@student.shu.edu` (pass), `a@shu.edu` (pass), `me@gmail.com` (reject),
+`x@edu` (reject), and `me@gmail.com.edu.evil.net` (reject — this is why it is anchored; Forms
+pattern matching is a *contains* test unless you anchor it, and unanchored `.edu` would let that
+through).
+
+It accepts **any** `.edu`, which is what you asked for. To restrict to Seton Hall only, change the
+tail to `@(student\.)?shu\.edu$` — one line, in `addAvailabilityAndEduGate()`. Don't do it
+casually: a transfer or a dual-enrolled student with a different `.edu` is someone you probably
+still want in the room.
+
+**Say ".edu" in the recruitment post.** The form hard-rejects anything else, and a rejection at the
+last field of a two-minute form is exactly where an applicant gives up. Six words up front.
+
+### The grid
+
+Rows are **days**, columns are **time blocks** — not the other way round. On a Forms checkbox grid
+`setRequired(true)` means *every row needs a tick*; with time blocks as rows that would demand a
+student be free at all three times. Days as rows makes a blank row mean the honest thing: that day
+is out. It is left optional for the same reason.
+
+Default grid: `Tue Sep 29 / Wed Sep 30 / Thu Oct 1 / Fri Oct 2` × `6-7 / 7-8 / 8-9 PM`.
+Four columns is about the practical ceiling before a Forms grid gets unpleasant on a phone, and
+most of these students will fill it on a phone.
+
+### What `previewInterviewInvites()` catches before you send
+
+- a slot that isn't `YYYY-MM-DD HH:MM` — `9/30 7pm` is rejected, not guessed at
+- **two people assigned the same slot**
+- **a student booked into a block they did not tick**, quoting back what they actually said
+- a pre-gate row whose email isn't `.edu`
+
+Any unresolved problem makes `sendInterviewInvites()` **throw rather than send**. Fix, re-preview,
+then send.
+
+### Two things the grid quietly won it
+
+- **Reminders are back.** Each invite carries a 24-hour email reminder and a 30-minute popup, via
+  `addEmailReminder`. The free booking page could not do this at all — and reminder design is the
+  best-evidenced finding in this lane's own research sweep.
+- **You assign by seat, not by reflex.** First-come-first-served hands the good slots to whoever
+  refreshes fastest, which is uncorrelated with who should run Guest Relations.
+
+### Still true, and still yours to check
+
+The class-schedule problem did not go away — it moved. Google no longer books over a class by
+itself, but **you** can, because nothing in this flow can see Seton Hall's Microsoft 365 calendar.
+Eyeball the four dates. `setx CAL_ICS_SCHOOL "<published .ics>"` remains the fix worth doing once.
+
+**Google Meet is not attached automatically.** `CalendarApp.createEvent()` cannot create a Meet
+link; that needs the advanced Calendar service. Set `INTERVIEW_LOCATION` to a campus room, or add
+Meet by hand on the events that need it.
+
+---
+
+## REJECTED: the self-serve booking page
+
+Kept because the constraints below are real and shaped the design above.
+Script, still working, still unused: `areas/unity/interview-booking.gs`.
 
 ---
 
