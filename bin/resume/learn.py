@@ -53,24 +53,57 @@ import make_all as M
 # Ordered. First match wins, so the narrow rules come before the broad ones --
 # "Houlihan Lokey Portfolio Valuation" is asset management, not banking, and it has
 # to be caught before the `houlihan` -> ib rule ever sees it.
-NICHE_RULES = [
-    ("quant", r"quantitative|quant deve|quant resear|optiver|susquehanna|"
-              r"flow traders|jane street|hudson river|tower research|virtu|"
-              r"five rings|drw |citadel securities|anthelion|two sigma"),
-    ("am",    r"portfolio valuation|portfolio analytics|equity research|"
-              r"asset management|investment management|wealth management|t\. rowe|"
-              r"pgim|churchill|nuveen|private credit|investment analyst"),
-    ("hf",    r"point72|verition|bridgewater|garda|citadel|millennium|balyasny|"
-              r"investment associate|investment intern|trading analyst intern|hedge"),
-    ("ib",    r"investment banking|mergers|m&a|strategic advisory|moelis|"
-              r"evercore group|houlihan|truist securities|corporate & investment|"
-              r"corporate and investment|due diligence|deals -|nomura|stifel|"
-              r"bmo capital"),
-    ("st",    r"sales and trading|sales & trading|markets group|markets|equities|"
-              r"fixed income|currencies|capital markets|trading|securities|macro|"
-              r"federal reserve|goldman sachs|jpmorgan|morgan stanley|"
-              r"deutsche bank|citi|barclays|santander|standard chartered|blackstone"),
+#
+# PHRASES, NOT A HAND-WRITTEN REGEX. The first version of this was one alternation
+# string per niche and it shipped a real misroute: `virtu` (the trading firm) matched
+# inside "Moelis **Virtu**al Discovery Series", so a bulge-bracket M&A programme
+# classified as quant and would have had the wrong resume attached to it. The bug is
+# not `virtu`; the bug is that a bare alternation has no word boundaries and the next
+# firm name added would have reintroduced it. `_compile()` now puts the boundaries on
+# automatically, so a new entry is a plain phrase and cannot repeat this.
+NICHE_PHRASES = [
+    ("quant", ["quantitative", "quant deve", "quant resear", "optiver",
+               "susquehanna", "flow traders", "jane street", "hudson river",
+               "tower research", "virtu", "five rings", "drw",
+               "citadel securities", "anthelion", "two sigma"]),
+    ("am",    ["portfolio valuation", "portfolio analytics", "equity research",
+               "asset management", "investment management", "wealth management",
+               "t. rowe", "pgim", "churchill", "nuveen", "private credit",
+               "investment analyst"]),
+    ("hf",    ["point72", "verition", "bridgewater", "garda", "citadel",
+               "millennium", "balyasny", "investment associate",
+               "investment intern", "trading analyst intern", "hedge"]),
+    ("ib",    ["investment banking", "mergers", "m&a", "strategic advisory",
+               "moelis", "evercore group", "houlihan", "truist securities",
+               "corporate & investment", "corporate and investment",
+               "due diligence", "deals -", "nomura", "stifel", "bmo capital"]),
+    ("st",    ["sales and trading", "sales & trading", "markets group", "markets",
+               "equities", "fixed income", "currencies", "capital markets",
+               "trading", "securities", "macro", "federal reserve",
+               "goldman sachs", "jpmorgan", "morgan stanley", "deutsche bank",
+               "citi", "barclays", "santander", "standard chartered",
+               "blackstone"]),
 ]
+
+
+def _compile(phrases):
+    """One alternation, with a word boundary on whichever end is a word character.
+
+    The boundary is conditional because some phrases end in punctuation -- `deals -`
+    would never match if a trailing \\b were forced, since the character after the
+    hyphen is a space and two non-word characters give no boundary."""
+    alts = []
+    for ph in phrases:
+        pat = re.escape(ph).replace(r"\ ", " ")
+        if ph[0].isalnum():
+            pat = r"\b" + pat
+        if ph[-1].isalnum():
+            pat = pat + r"\b"
+        alts.append(pat)
+    return re.compile("|".join(alts))
+
+
+NICHE_RULES = [(n, _compile(p)) for n, p in NICHE_PHRASES]
 NICHE_NAME = {
     "st":    "Sales & Trading / Markets",
     "ib":    "Investment Banking / M&A",
@@ -151,7 +184,7 @@ def classify(employer, role, lane):
         return lane
     hay = (employer + " " + role).lower()
     for name, rx in NICHE_RULES:
-        if re.search(rx, hay):
+        if rx.search(hay):
             return name
     return lane or "other"
 
