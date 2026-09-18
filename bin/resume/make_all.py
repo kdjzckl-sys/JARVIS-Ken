@@ -283,7 +283,7 @@ def founder(pt=FIT_DEFAULT):
 
 
 # ------------------------------------------------------- S&T / MARKETS
-def markets(pt=FIT_DEFAULT, drop=("prim",), hsf="markets", hfc="full"):
+def markets(pt=FIT_DEFAULT, drop=(), hsf="markets", hfc="full"):
     """The 17 s-and-t roles plus the 18 quant ones: Citi Markets S&T, Evercore
     Equities, the three Fed internships, Goldman Emerging Leaders, JPM, Morgan
     Stanley Early Insights, Deutsche Bank FIC, Blackstone Future Leaders.
@@ -300,9 +300,15 @@ def markets(pt=FIT_DEFAULT, drop=("prim",), hsf="markets", hfc="full"):
     weekly published equity and macro research on rate decisions, earnings, and
     policy is the closest thing on the page to the actual job.
 
-    Accounts Payable and Primerica are dropped by default. Neither is a markets
-    fact, and the `drop` tuple exists so the next forced cut is measured through
-    the fitter rather than argued."""
+    Everything is in by default, and that is a measurement, not a preference.
+    Moving High Finance Club up out of Leadership removed a section heading -- an
+    indivisible block -- and the page went to 9.75pt with 1.00" of white, past the
+    0.75" thin-page line. Measured through Word:
+        without Primerica  9.75pt  1.00"   (thin)
+        with Primerica     9.75pt  0.35"   <- taken
+    Primerica costs no size step at all and turns a page that reads short into one
+    that reads full. It is the weakest markets fact on the page and it is still
+    worth more than an inch of dead paper."""
     r = _r(pt)
     r.header(C.NAME, C.CONTACT)
     education(r)
@@ -310,6 +316,15 @@ def markets(pt=FIT_DEFAULT, drop=("prim",), hsf="markets", hfc="full"):
     role(r, C.HSF, C.HSF_B[hsf])
     role(r, C.STILLMAN, C.STILLMAN_B["markets"])
     role(r, C.P72, C.P72_B["short"])
+    # High Finance Club sits HERE, not under a Leadership heading. The first build
+    # of this page put it under Leadership and the rendered PDF gave it away: with
+    # HSF moved up into this section, Leadership held High Finance Club alone --
+    # and "M&A Analyst, Oil & Gas; Mentorship Program Mentee" is an analyst seat and
+    # a mentee seat, neither of which is leadership. A section heading asserting
+    # otherwise is a claim, and it was not a true one. The oil & gas transaction
+    # analysis is sector investment work, so it belongs in this section on merit.
+    # Caught by rasterizing the PDF; every text-level check passed.
+    role(r, C.HFC, C.HFC_B[hfc])
     r.section("Professional Experience")
     role(r, C.ACQ, C.ACQ_B["deep"])
     role(r, C.AUCTUS, C.AUCTUS_B["short"])
@@ -318,8 +333,6 @@ def markets(pt=FIT_DEFAULT, drop=("prim",), hsf="markets", hfc="full"):
         role(r, C.PRIM, C.PRIM_B["short"])
     if "shufin" not in drop:
         role(r, C.SHU_FIN, C.SHU_FIN_B["short"])
-    r.section("Leadership")
-    role(r, C.HFC, C.HFC_B[hfc])
     skills(r, C.SKILLS_TECHNICAL)
     return r.save(os.path.join(OUT, "Lionel, Kenneth Resume - S&T.docx"))
 

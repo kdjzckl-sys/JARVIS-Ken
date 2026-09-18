@@ -316,6 +316,45 @@ def folded(text):
     return set(fold(w) for w in tokens(text))
 
 
+def first_positions(text):
+    """word -> how far down the page it first appears, as 0.0 (top) to 1.0 (bottom).
+
+    WHY THIS EXISTS. The first run of the split was measured with the bag-of-words
+    score below and it said the new pages were EQUIVALENT to the ones they split
+    from -- S&T did not beat FINANCE on the S&T niche, BUY SIDE only tied it on
+    asset management. That reading was correct and useless: all seven variants draw
+    from the same content.py, so they contain nearly the same WORDS. What a split
+    changes is which of those words a screener reads in the first third of the
+    page, and a bag of words cannot see order by construction.
+
+    So a term is scored by WHERE it lands, not merely whether it is present.
+    """
+    pos, toks = {}, tokens(text)
+    n = float(len(toks) or 1)
+    for i, w in enumerate(toks):
+        pos.setdefault(fold(w), i / n)
+    return pos
+
+
+# A resume screen is famously a few seconds top-down. A term in the top third
+# counts full; by the bottom it is worth a third of that.
+def _depth_weight(d):
+    return 1.0 if d <= 0.33 else (0.6 if d <= 0.66 else 0.33)
+
+
+def coverage_positional(terms, pos):
+    """Lift-weighted coverage, discounted by how far down the page each term sits.
+    A multiword term is scored at the depth by which ALL of its words have appeared."""
+    tot = sum(w for _, w in terms) or 1.0
+    got = 0.0
+    for t, w in terms:
+        ds = [pos.get(fold(x)) for x in t.split()]
+        if any(d is None for d in ds):
+            continue
+        got += w * _depth_weight(max(ds))
+    return 100.0 * got / tot
+
+
 def coverage(terms, hay):
     tot = sum(w for _, w in terms) or 1.0
     hit = [(t, w) for t, w in terms if covers(t, hay)]
@@ -328,6 +367,7 @@ def build_report(roles, vtext, corpus):
     for r in roles:
         by[r["niche"]].append(r)
     vfold = dict((v, folded(t)) for v, t in vtext.items())
+    vpos = dict((v, first_positions(t)) for v, t in vtext.items())
     shares = shares_by_niche(by)
     vocab = employer_vocab(roles)
     report = {"roles": len(roles), "niches": collections.OrderedDict()}
@@ -338,7 +378,8 @@ def build_report(roles, vtext, corpus):
         n = len(rs)
         terms = distinctive_terms(nid, shares, vocab)
         cov = dict((v, coverage(terms, f)[0]) for v, f in vfold.items())
-        best = max(cov, key=lambda k: cov[k])
+        top = dict((v, coverage_positional(terms, p)) for v, p in vpos.items())
+        best = max(top, key=lambda k: top[k])
         _, _, miss = coverage(terms, vfold[best])
         pack = [t for t, _ in miss if covers(t, corpus)]
         evid = [t for t, _ in miss if not covers(t, corpus)]
@@ -349,6 +390,7 @@ def build_report(roles, vtext, corpus):
             assigned=collections.Counter(
                 r["cv"] or "(none)" for r in rs).most_common(),
             coverage=dict((k, round(v, 1)) for k, v in cov.items()),
+            read_order=dict((k, round(v, 1)) for k, v in top.items()),
             best=best, terms=[t for t, _ in terms],
             packaging_gaps=pack[:16], evidence_gaps=evid[:16],
             examples=[r["employer"] + " - " + r["role"][:46]
@@ -407,20 +449,25 @@ def main():
           ", ".join("%s x%d" % kv for kv in sorted(other.items())))
 
     vs = list(vtext)
-    print("\n\nVARIANT COVERAGE OF EACH NICHE'S DISTINCTIVE LANGUAGE"
-          "  (lift-weighted %)\n")
-    print("%-6s %-36s %-6s %s" % ("NICHE", "AUDIENCE", "TERMS",
-                                  "  ".join("%-9s" % v for v in vs)))
+    print("\n\nVARIANT COVERAGE OF EACH NICHE'S DISTINCTIVE LANGUAGE\n")
+    print("Two numbers per variant, bag / top. BAG is lift-weighted coverage and is")
+    print("order-blind: it answers only 'are the words on the page at all', and since")
+    print("every variant draws from the same content.py it cannot tell them apart.")
+    print("TOP discounts each term by how far down the page it sits, which is the")
+    print("only one of the two that can see what a variant split actually changes.\n")
+    print("%-6s %-28s %s" % ("NICHE", "AUDIENCE",
+                             " ".join("%-11s" % v[:11] for v in vs)))
     for nid, d in report["niches"].items():
-        row = "  ".join("%-9s" % ("%.0f%s" % (d["coverage"][v],
-                        " *" if v == d["best"] else "")) for v in vs)
-        print("%-6s %-36s %-6d %s" % (nid, d["name"], len(d["terms"]), row))
-    print("\n* = best-covering variant today.")
+        row = " ".join("%-11s" % ("%.0f/%.0f%s" % (
+            d["coverage"][v], d["read_order"][v],
+            "*" if v == d["best"] else "")) for v in vs)
+        print("%-6s %-28s %s" % (nid, d["name"][:28], row))
+    print("\n* = best variant by read order.")
 
     print("\n\nWHAT THE BEST VARIANT STILL MISSES, PER NICHE\n")
     for nid, d in report["niches"].items():
-        print("%s  (%d roles, best = %s at %.0f%%)" % (
-            d["name"], d["roles"], d["best"], d["coverage"][d["best"]]))
+        print("%s  (%d roles, best = %s at %.0f%% read-order)" % (
+            d["name"], d["roles"], d["best"], d["read_order"][d["best"]]))
         print("  asks for: " + ", ".join(d["terms"][:14]))
         print("  PACKAGING (in content.py, off this page -- free to fix):")
         print("    " + (", ".join(d["packaging_gaps"]) or "none"))
