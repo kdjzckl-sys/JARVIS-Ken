@@ -133,7 +133,25 @@ moves, move it in the Forms UI FIRST, then in this copy.
 > Two minutes to apply. Name, which seat, and why that one.
 > https://forms.gle/44bX4S6dSUKa7hM79
 >
-> Applications close Sunday, September 27, 11:59 PM.
+> Applications close Sunday, September 27, 11:59 PM. Interviews are a 20-minute
+> conversation the week of the 29th — you'll book your own slot the moment you submit.
 
 **Image:** a recap photograph from 09-14. Not a graphic.
 **Tags:** `[every confirmed guest from 09-14 — ask permission first · John Gaiters · Unity national · Stillman]`
+
+## 2026-09-18 — interview line added
+
+The close line now carries the interview commitment. Two reasons it belongs in the post rather
+than in a later email:
+
+1. **It is a differential filter.** The `ce-0017` finding was that raising application difficulty
+   screens out wanted and unwanted applicants in equal proportion — a generic essay filters
+   backwards. An honest time cost stated up front does not. "Twenty minutes, that week" is a real
+   cost that a bored applicant discounts and a serious one schedules around.
+2. **It sets up the booking handoff.** The form's confirmation message hands over the booking link
+   at submit (`areas/unity/interview-booking.gs`). If the post never said an interview exists, the
+   thank-you screen is a surprise and the click rate drops.
+
+**Do not post this line until the appointment schedule actually exists and the link is in the
+form.** Same rule as the Eventbrite and the `[LINK]` placeholder: promising a booking step that
+isn't wired is worse than not mentioning it. Runbook: `areas/unity/interview-booking-runbook.md`.

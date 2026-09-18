@@ -56,8 +56,17 @@ HERE = os.path.dirname(os.path.abspath(__file__))          # os/auctus/rates
 # than as a crash. A fail-closed gate hides its own path bugs, so the path is
 # asserted at import time below.
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
-FOMC = os.path.join(ROOT, "os", "career", "fomc")
-BACKTEST = os.path.join(FOMC, "models", "backtest.json")
+
+# The FOMC engine left this repo on 2026-09-18 and now lives in its own
+# repository -- see decisions/2026-09-18-fomc-extracted-standalone.md. This
+# product still only ever READS its published backtest artifact; it has never
+# written to the engine and does not now. Default is a sibling checkout next to
+# this repo; FOMC_ENGINE_ROOT overrides it for any other layout. The isdir
+# assertion below is what keeps a wrong path reading as a wiring bug rather
+# than as an honest closed gate.
+FOMC = os.environ.get("FOMC_ENGINE_ROOT") or os.path.join(
+    os.path.dirname(ROOT), "fomc-engine")
+BACKTEST = os.path.join(FOMC, "engine", "models", "backtest.json")
 
 # Baselines that are NOT admissible evidence of an edge over the market, and
 # why. Adding a key here is a claim that a comparison is a strawman; removing
@@ -191,7 +200,7 @@ def evaluate(record: dict | None = None) -> Gate:
             reason=("No walk-forward record. models/backtest.json does not "
                     "exist or is incomplete, so nothing about this engine's "
                     "accuracy has been measured. Run `python cli.py backtest` "
-                    "in os/career/fomc."),
+                    "in the fomc-engine repo's engine/ directory."),
         )
 
     headline = 100.0 * r["accuracy_direction"]

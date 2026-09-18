@@ -731,3 +731,38 @@ collected against it. Trash it whenever; left in place rather than deleted witho
 
 Open seats: Executive Vice President · Secretary & Treasurer · Director of Guest Relations &
 Membership · Director of Marketing & Media · Head of Communications.
+
+### 2026-09-18 — Interview booking layer
+
+Kenneth asked for a Google appointment calendar to run the eboard interviews. **It cannot be
+created from code.** Calendar API v3 has eight resources (Acl, CalendarList, Calendars, Channels,
+Colors, Events, Freebusy, Settings) and no appointment-schedule resource; Apps Script `CalendarApp`
+has no service for it either. Booking pages are UI-only. Also checked and dead: the calendar MCP is
+**0/7 authorized** (`google-business` = kenneth.lionel73@gmail.com, `never_authorized: true`), and
+Calendly returns **401 Unauthenticated**.
+
+Runbook with the decided parameters: `areas/unity/interview-booking-runbook.md`.
+Script for the automatable half: `areas/unity/interview-booking.gs`.
+
+**The free-tier finding that shapes the whole design.** A personal Google account gets ONE booking
+page and none of the premium features: no reminder emails, no custom booking-form questions, no
+booker email verification, no buffer time, no max-bookings-per-day, no booking-window limits, and
+**no multi-calendar availability check**. That last one is the live risk — the schedule only reads
+the kenneth.lionel73 Google calendar, while the class schedule lives on Seton Hall's Microsoft 365
+(`school-outlook` unauthorized, `ics-school` has no feed URL), so Google will happily sell a slot
+on top of a class. Mitigation in the runbook is an evening-only window, flagged as a proposal.
+
+**The missing reminder email is the one that matters against this lane's own evidence** — the
+`ce-0018`–`ce-0044` sweep found reminder design the best-evidenced item in either sweep, and it is
+paywalled here. Partial free cover: the booking itself puts a calendar invite on the student's
+calendar, which fires their own default notification.
+
+Proposed: 20 min, Tue 29 Sep – Fri 2 Oct 2026, 6–9 PM, Google Meet attached. 36 slots against ~25
+expected applicants; the headroom is deliberate so the last applicants still find something.
+
+`setInterviewBookingLink()` patches the form's confirmation message to hand over the booking link at
+the moment of submit — peak intent, and the only free touchpoint. Note **Forms renders the
+confirmation message as plain text and does not hyperlink a URL**, which is why the short
+`calendar.app.google` form of the link is the one to paste. `installInterviewInviteTrigger()` emails
+each applicant the link on submit; **built, NOT installed** — it is an outward-facing send to real
+students and that is Kenneth's call.

@@ -51,7 +51,11 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
-BACKTEST = os.path.join(ROOT, "os", "career", "fomc", "models", "backtest.json")
+# The FOMC engine is a separate repository since 2026-09-18 -- see
+# decisions/2026-09-18-fomc-extracted-standalone.md. Read-only, as before.
+FOMC = os.environ.get("FOMC_ENGINE_ROOT") or os.path.join(
+    os.path.dirname(ROOT), "fomc-engine")
+BACKTEST = os.path.join(FOMC, "engine", "models", "backtest.json")
 
 DEADBAND = 0.15          # the curve rule's own deadband, from backtest._mkt_call
 P_MOVE_FIXED = 0.50      # a priori, not tuned
@@ -174,7 +178,7 @@ def evaluate_precomputed(rows, preds) -> dict:
 def run(path: str = BACKTEST) -> dict:
     if not os.path.isfile(path):
         sys.exit("no backtest artifact at %s -- run `python cli.py backtest` "
-                 "in os/career/fomc first" % path)
+                 "in the fomc-engine repo first" % path)
     with open(path, encoding="utf-8") as f:
         rec = json.load(f)
     rows = rec["preds"]
