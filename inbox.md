@@ -217,3 +217,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [?] 2026-09-18 11:05 -- ambient voice: "So we're going to move into chapters. Today we're really going to move into categories, too." (possibly on a call; no routable work intent)
 [2026-09-18 16:15] inbox-processor ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\inbox-processor\2026-09-18T16-10-35.log) (turns=10, cost=$0.8987)
 [2026-09-18 16:24] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-09-18-markets-close.md (turns=6, cost=$1.4737)
+[2026-09-18 16:27] lambo ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\lambo\2026-09-18T16-20-40.log) (turns=15, cost=$0.8873)
