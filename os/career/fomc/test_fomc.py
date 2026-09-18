@@ -102,6 +102,34 @@ def main():
           and ov["share_over_5bp"] < 0.02,
           "n=%s mean=%.2fbp sd=%.2fbp >5bp=%.3f"
           % (ov["n"], ov["mean_bp"], ov["sd_bp"], ov["share_over_5bp"]))
+    # The strip is read out of a 14-column file by an offset convention
+    # (FFE1C is the current month, FFB(k) is k months out). If that offset were
+    # wrong by one, every quote would be attributed to the wrong delivery month
+    # and nothing else here would notice. It shows up as a discontinuity: each
+    # delivery month's own quote series would jump on the day the k=1 columns
+    # hand over to the k=0 column. Measure the jump against ordinary day-to-day
+    # movement in the same series -- if the mapping is right they are the same
+    # size, and they are (median 0bp against a 0bp control).
+    hand, ctrl = [], []
+    for ym, panel in fst["by_month"].items():
+        if not ("1990-01" <= ym <= "2014-12"):
+            continue                      # the era with the full 7-contract strip
+        prev = None
+        for o in panel:
+            here = o.date[:7] == ym
+            if prev is not None:
+                (hand if prev[1] != here else ctrl if here else []).append(
+                    abs(o.value - prev[2]) * 100)
+            prev = (o.date, here, o.value)
+    hand.sort()
+    ctrl.sort()
+    check("futures strip month-offset mapping is right",
+          len(hand) > 200 and hand[len(hand) // 2] <= 1.0
+          and hand[int(0.9 * len(hand))] <= 3 * max(ctrl[int(0.9 * len(ctrl))], 1.0),
+          "n=%d median %.2fbp p90 %.2fbp vs control p90 %.2fbp"
+          % (len(hand), hand[len(hand) // 2], hand[int(0.9 * len(hand))],
+             ctrl[int(0.9 * len(ctrl))]))
+
     # Same rule as every FRED series: a quote can never be visible before the
     # day it printed. A futures price is stamped pub == date (a daily close,
     # like DGS1); the Atlanta Fed report is stamped a day later still.

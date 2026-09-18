@@ -194,8 +194,14 @@ would amplify noise tenfold, or it crosses into the following month — and in
 both cases the next month's contract is needed. Expired ZQ contracts are purged
 from Yahoo, so a *historical* forward strip cannot be rebuilt; the
 Nakamura–Steinsson strip supplied it until it ends in 2015. Those 37 rows use
-`100 · (DGS3MO − EFFR)`, exactly as before. Everything before 1989-03-27 uses it
-too. `cli.py provenance` prints the split next to the ALFRED vintage splits.
+`100 · (DGS3MO − EFFR)`, exactly as before.
+
+The proxy also covers anything before 1989-03-27, but that is dead code for this
+dataset: the labelled history starts at the February 1990 meeting, so the strip
+already reaches further back than the engine does. Those 37 late-month meetings
+are the whole of the real gap, and they sit in the most recent decade rather
+than in the distant past, which is the worse place for a gap to be.
+`cli.py provenance` prints the split next to the ALFRED vintage splits.
 
 `ff_p_cut` and `ff_p_hike` have **no proxy at all** and are simply null before
 2023-03-29. A Treasury-minus-funds spread is not a probability, and a
@@ -227,6 +233,12 @@ identical, and that identity is the check that the comparison is fair.
 metric improves, and the gain is concentrated where it should be — on the hard
 subset. Exact-size accuracy on meetings where the Fed actually moved rises 5.5
 points, and false alarms fall by a fifth.
+
+`cli.py coefficients` now puts `ff_exp_move_bp` at the top of the fitted
+reaction function at **+1.413**, nearly double the next feature. That is the
+prediction the old version of this file made about what a real futures series
+would do, and it is worth noting that it came out that way rather than quietly
+letting it pass.
 
 It is not uniform across time, and the direction of that is worth stating
 because it is the opposite of what a "more data is better" story would predict.

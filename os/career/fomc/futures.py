@@ -72,12 +72,16 @@ month with `n` days:
     =>  r_after = (R_month - (e-1)/n * r_before) * n / (n-e+1)
     expected_move_bp = 100 * (r_after - r_before)
 
-`r_before` is the trailing 5-day average effective funds rate as of the feature
-cutoff. When the meeting lands so late in the month that fewer than seven days
-carry the new rate, that division amplifies noise, so the **next** month's
-contract is used instead and read directly as `r_after` -- exact unless another
-FOMC meeting falls inside that month, which is rare and noted here rather than
-hidden.
+`r_before` is a trailing 10-day **median** of the effective funds rate as of the
+feature cutoff -- see `_r_before`, where the reason is a bug that was real.
+
+When the meeting lands so late in the month that fewer than seven days carry the
+new rate, that division amplifies noise, so the **next** month's contract is used
+instead and read directly as `r_after` -- exact unless another FOMC meeting falls
+inside that month, which is rare. After the NS strip ends in 2015 there is no
+historical next-month quote to reach for (expired contracts are purged from
+Yahoo), so 37 of 293 scheduled meetings fall back to the proxy. `cli.py
+provenance` prints that split; the README states the count.
 
 POINT-IN-TIME DISCIPLINE
 
@@ -395,13 +399,16 @@ def load(refresh: bool = False) -> dict:
     # validation test rather than thrown away.
     rows += [r for r in yahoo if r[0] > ns_last]
 
-    by_month: dict[str, list] = {}
+    # One quote per (delivery month, day). Sources can legitimately overlap --
+    # once the calendar rolls into a delivery month, the front series and that
+    # month's own listed contract are the same contract quoted twice. First
+    # writer wins, which is NS, then the front series, then per-contract.
+    by_month: dict[str, dict] = {}
     for day, ym, rate in rows:
-        by_month.setdefault(ym, []).append(fred.Obs(day, rate, day))
+        by_month.setdefault(ym, {}).setdefault(day, rate)
     panels = {}
-    for ym, obs in by_month.items():
-        obs.sort()
-        panels[ym] = fred.Panel(obs)
+    for ym, days in by_month.items():
+        panels[ym] = fred.Panel(fred.Obs(d, days[d], d) for d in sorted(days))
 
     try:
         mpt = _mpt_rows(refresh=refresh)
