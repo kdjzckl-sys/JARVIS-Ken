@@ -1,13 +1,13 @@
-Eleven invoices went out on 2/10 net 30 terms this year. Eleven times, the same customer paid on day twenty-four and still took the two percent discount.
+A single clerical hire got coded under a general-labor class rate instead of an office rate, and that one wrong code cost $12,400 in workers' comp premium before anyone caught it.
 
-The discount deadline was printed right next to the due date on every one of those invoices, and that line never got any harder to read. $16,800 in discounts nobody actually earned came straight off the remittance before the check ever cleared, because the payment date never got checked against the window it was supposed to buy.
+Thirteen pay periods ran on that code before the annual audit flagged it, and the new-hire paperwork with the correct job title had been sitting in the personnel file the entire time, never any harder to read than the day it was signed.
 
-They thought they had a collections problem. They had a discount-enforcement problem.
+They thought they had a premium problem. They had a classification-timing problem.
 
-The window closes the moment a payment posts against an invoice, ten days out, not whenever someone happens to spot-check deduction codes. Eleven payments landed past day ten before any review ever ran, and eleven times nobody had a reason to hold that remittance against the printed date the same week it arrived. That's not a discount taken once by mistake. It's a check nobody was running at all, eleven times in a row, from the same customer.
+The class code should get set the day someone's job actually starts, not caught at the annual mod-factor audit ten or eleven months later. Thirteen pay periods ran past that hire date before any review touched the code, and thirteen times nobody had a reason to check the payroll system against the paperwork already sitting in the file. That's not a rate that got missed once. It's a check nobody was running at all, thirteen times in a row, on the same employee.
 
-We built a discount-enforcement agent that checks every incoming payment's post-date against its invoice's discount window the day the payment lands, and flags the mismatch before the deduction gets applied.
+We built a classification-audit agent that checks every new hire's job code against their actual job description the day payroll setup happens, and flags the mismatch before the first pay period runs.
 
-One quarter in: unearned discounts dropped from $16,800 to $1,100. That $1,100 is one shipment that left the dock four days late through no fault of the customer, so the early payment genuinely qualified, not a check anyone missed.
+One audit cycle in: premium variance dropped from $12,400 to $800. That $800 is one warehouse hire correctly coded under the higher-risk rate for the two weeks before a permanent desk role was confirmed, not a miss.
 
-Reply "DISCOUNT" and I'll walk you through the three pieces: the payment-date check against the window, the auto-flag on a mismatched deduction, and the short list of invoices already sitting in that gap this quarter.
+Reply "CODE" and I'll walk you through the three pieces: the job-code check against payroll setup, the auto-flag on a classification mismatch, and the list of codes already out of sync this quarter.
