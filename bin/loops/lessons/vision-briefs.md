@@ -1,6 +1,6 @@
 # Lessons
 
-<!-- reflect-artifact: 2026-09-15-algorithmic-complexity-dos-parsers-work-budgets.md|46007|20260915152942 -->
+<!-- reflect-artifact: 2026-09-17-windows-scheduled-task-least-privilege-cron-surface.md|43502|20260917185736 -->
 ## Lessons (newest first)
 - [les-00012] helpful=0 harmful=0 seen=2026-09-16 [2026-09-16] Node's V8 regex engine can be preempted with a real wall-clock deadline (`worker.terminate()` at 1,017ms; `vm` `timeout` throws at 1,034ms against a catastrophic-backtrack pattern), which falsifies the widespread folklore that a runaway regex in JS/Node is uninterruptible and can only be stopped by rewriting the pattern - before trusting that claim in a security brief, test `worker_threads`/`vm` termination against the actual engine version rather than citing the folklore.
 - [les-00011] helpful=0 harmful=0 seen=2026-09-06 [2026-09-06] A validation/realism check is structurally tautological - and cannot ever fail regardless of true accuracy - when the invariant it asserts was itself hardcoded into the code path that generates the data being checked: demonstrated by `stylized.ts`'s `impactExponent` check testing the sqrt price-impact law that `value.ts`'s `applyOrderFlow` already hardcodes as its generation formula, so the check only ever confirms the engine reproduces its own assumption; the falsifiable test is to trace any "realism check" backward to the generator it's validating and confirm the asserted invariant isn't itself a constant/formula baked into that generator, not to trust that the check exists or currently passes.
