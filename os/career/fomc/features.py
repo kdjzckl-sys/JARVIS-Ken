@@ -28,16 +28,30 @@ Six blocks, each answering a question the Committee actually asks:
             it is the market's expected policy path over the next year, and the
             Fed rarely surprises it at a scheduled meeting.
 
-A note on what is deliberately NOT here: fed funds futures. CME's FedWatch is
-the proper market-implied probability and it would dominate the short horizon.
-It has no free historical API, so the Treasury-vs-EFFR spreads stand in for it.
-That substitution is the single biggest known weakness of this feature set and
-is stated again in the README rather than buried.
+On fed funds futures. They used to be absent entirely, with the Treasury-vs-EFFR
+spreads standing in. `futures.py` now supplies a real market-implied series --
+the Atlanta Fed's Market Probability Tracker, from CME 3-month SOFR options --
+spliced onto that same proxy for everything before 2023-03-29, which is as far
+back as any free source reaches. Those three columns are OPT-IN
+(`FOMC_FUTURES=1`, or `cli.py --futures`) because on the walk-forward record
+they did not earn their place; see the README's verdict. The default feature set
+is unchanged.
 """
 
 from __future__ import annotations
 
+import os
+
 import fred
+
+# Opt-in futures block. Off by default: the walk-forward backtest says the
+# spliced futures columns do not beat the proxy they replace, and shipping a
+# regression as an upgrade is worse than shipping nothing. Turn on with
+# FOMC_FUTURES=1 or `cli.py <cmd> --futures`.
+FUTURES = os.environ.get("FOMC_FUTURES", "0").strip().lower() not in ("", "0", "false", "no")
+
+if FUTURES:
+    import futures as ff_source
 
 # -- the series universe ----------------------------------------------------
 # vintage=True  -> revisable; use ALFRED initial releases + publication dates.
@@ -63,7 +77,7 @@ SERIES = {
 
 # Column order is fixed here and nowhere else. The model file stores it so a
 # saved model can never be fed a differently-ordered vector.
-COLUMNS = [
+_CORE_COLUMNS = [
     # policy state
     "level", "real_rate", "taylor_gap", "chg_12m", "months_since_move",
     "last_dir", "run_length", "zlb",
@@ -82,9 +96,17 @@ COLUMNS = [
     "mkt_3m", "mkt_1y", "mkt_2y", "slope_10y2y", "slope_10y3m",
     "d_2y_intermeeting", "credit_spread", "credit_chg", "vix", "nfci",
     "equity_3m", "equity_drawdown", "oil_yoy",
-    # meeting context
-    "is_sep", "days_since_prev",
 ]
+
+# Market-implied policy expectations from futures/options (futures.py).
+# Appended only when FUTURES is on, so the default column order -- and every
+# model saved against it -- is byte-identical to what it was before.
+FUTURES_COLUMNS = ["ff_exp_move_bp", "ff_p_cut", "ff_p_hike"]
+
+COLUMNS = (_CORE_COLUMNS
+           + (FUTURES_COLUMNS if FUTURES else [])
+           # meeting context stays last
+           + ["is_sep", "days_since_prev"])
 
 
 def load_series(refresh: bool = False, verbose: bool = False) -> dict:
@@ -283,6 +305,15 @@ def build_row(data: dict, meeting: dict, path: list, prev_meeting: dict | None) 
     else:
         f["equity_3m"] = f["equity_drawdown"] = None
     f["oil_yoy"] = _pct_change_days(data["DCOILWTICO"], when, 365)
+
+    # ---- market-implied policy expectations (opt-in) ----
+    # Real futures/options data where a free source reaches, the same
+    # DGS3MO-EFFR spread before that. futures.py owns the splice and stamps
+    # every real value one day after the settlements it is computed from, so a
+    # meeting can never see the row carrying its own decision.
+    if FUTURES:
+        f["ff_exp_move_bp"] = ff_source.expected_move_bp(when)
+        f["ff_p_cut"], f["ff_p_hike"] = ff_source.move_probability(when)
 
     # ---- meeting context ----
     f["is_sep"] = 1.0 if meeting.get("sep") else 0.0

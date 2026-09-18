@@ -201,6 +201,22 @@ html:not(.js) .nav-links[hidden]{display:flex}
 .card .tag{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);font-weight:600;margin-bottom:9px}
 .card .more{margin-top:auto;padding-top:16px}
 
+/* News-card thumbnails. Added 2026-09-18 with the post hero images.
+
+   Same 4:3 box as .card img above, so the news cards and the homepage cards
+   read as one grid -- but contain, not cover. Cover is a centre-crop: right for
+   the three programme photographs on the homepage, wrong here, because four of
+   the ten news heroes are event flyers whose margins carry the date, the venue
+   and the street address, and two are upright portraits. Cropping a square
+   flyer to 4:3 takes the address off it.
+
+   So the grid keeps one shape and the artwork keeps all of itself, letterboxed
+   on the paper stock. Nothing is re-exported: the file on disk is the same
+   uncropped hero the post page shows, which is also why clicking through to the
+   post costs no second download. */
+.card img.card-thumb{object-fit:contain;background:var(--paper-2);
+  border-bottom:1px solid var(--rule);display:block}
+
 /* ── Events ──────────────────────────────────────────────────────────────── */
 .ev{display:grid;grid-template-columns:150px 1fr auto;gap:clamp(18px,3vw,38px);
   align-items:baseline;padding:28px 0;border-top:1px solid var(--rule)}

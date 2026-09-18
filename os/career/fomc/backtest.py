@@ -30,8 +30,11 @@ from pathlib import Path
 import matrix as mx
 import model as M
 
+import features
+
 HERE = Path(__file__).resolve().parent
-OUT = HERE / "models" / "backtest.json"
+OUT = HERE / "models" / ("backtest.futures.json" if features.FUTURES
+                         else "backtest.json")
 
 
 def _prep(rows, include_unscheduled, include_zlb):

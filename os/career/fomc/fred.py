@@ -247,17 +247,21 @@ def provenance(series_id: str, vintage: bool = True) -> dict:
     if not vintage:
         return {"series": series_id, "n": len(obs), "vintage_from": None,
                 "backfilled": 0, "mode": "never revised"}
-    real = [o for o in obs if o.pub != _shift(o.date, _median_lag(obs))]
+    # _median_lag walks the whole series, so it is computed ONCE. It used to be
+    # called inside the scan below, which made this O(n^2): on DFF (14k daily
+    # observations) `cli.py provenance` never finished, and a documented front
+    # door that hangs is a broken one.
+    lag = _median_lag(obs)
     first_real = None
     for o in obs:
         # the back-filled block sits at the front and shares one exact lag
-        if o.pub != _shift(o.date, _median_lag(obs)):
+        if o.pub != _shift(o.date, lag):
             first_real = o.date
             break
     back = sum(1 for o in obs if first_real and o.date < first_real)
     return {"series": series_id, "n": len(obs), "first": obs[0].date,
             "vintage_from": first_real, "backfilled": back,
-            "median_lag_days": _median_lag(obs),
+            "median_lag_days": lag,
             "mode": "spliced" if back else "full vintage"}
 
 

@@ -23,6 +23,12 @@ os.makedirs(SITE, exist_ok=True)
 # CONFIG — the only lines anyone should need to edit
 # ══════════════════════════════════════════════════════════════════════════════
 BASE       = "https://celebratemayaproject.org"
+# Where site/assets/ ends up once this is deployed. og:image and
+# twitter:image must be absolute, so they are the only place in the build
+# that needs to know. If the images go into the WordPress media library
+# instead of being served at the domain root (HANDOFF.md section 3), this
+# is the one line to change, and it moves all 21 pages at once.
+ASSET_BASE = f"{BASE}/assets"
 EVENTBRITE = "https://www.eventbrite.com/e/1999852412400"
 PAYPAL     = "https://www.paypal.com/donate/?hosted_button_id=L29J89SCVKQ5E"
 GOFUNDME   = ("https://www.gofundme.com/f/help-build-the-dr-maya-angelou-home/donate"
@@ -67,7 +73,26 @@ def social_svg(path):
             f'<path d="{path}"/></svg>')
 
 
-def layout(slug, title, desc, body, og_image="dubois-og.jpg", extra_head=""):
+def layout(slug, title, desc, body, og_image="dubois-og.jpg", extra_head="",
+           og_w=1200, og_h=630):
+    """One head, one nav, one footer, for every page.
+
+    og_image/og_w/og_h: the social card. The eleven site pages share the
+    rendered 1200x630 dubois-og.jpg; each news post passes its OWN hero instead
+    (see build/posts.py), so a shared post link previews that post. The
+    dimensions travel with the image because declaring 1200x630 over a 366x512
+    portrait would be a plain falsehood in the markup, and some scrapers reserve
+    the box from those two numbers before the bytes arrive.
+
+    twitter:card follows from the shape. summary_large_image is a ~1.91:1
+    frame and every platform centre-crops an image that is not that shape; four
+    of these heroes are event flyers whose margins carry the date and the street
+    address, and a 1.91:1 crop of a square flyer takes both off. So a wide image
+    gets the large card and a square or upright one gets `summary`, whose
+    thumbnail is 1:1 and therefore discards less. No file is cropped on disk --
+    the rule from SITE-NOTES section 9 still holds.
+    """
+    og_card = "summary_large_image" if og_w / og_h >= 1.4 else "summary"
     nav = "".join(
         f'<a href="{h}"{" aria-current=\"page\"" if h == slug else ""}>{t}</a>'
         for h, t in NAV)
@@ -87,13 +112,13 @@ def layout(slug, title, desc, body, og_image="dubois-og.jpg", extra_head=""):
 <meta property="og:url" content="{BASE}/{slug}">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
-<meta property="og:image" content="{BASE}/assets/{og_image}">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="{ASSET_BASE}/{og_image}">
+<meta property="og:image:width" content="{og_w}">
+<meta property="og:image:height" content="{og_h}">
+<meta name="twitter:card" content="{og_card}">
 <meta name="twitter:title" content="{title}">
 <meta name="twitter:description" content="{desc}">
-<meta name="twitter:image" content="{BASE}/assets/{og_image}">
+<meta name="twitter:image" content="{ASSET_BASE}/{og_image}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap" rel="stylesheet">

@@ -20,6 +20,7 @@ Class C: deterministic, no model calls, no keys beyond FRED.
 from __future__ import annotations
 
 import json
+import os
 import sys
 
 
@@ -37,6 +38,13 @@ def main() -> int:
            else "predict")
     as_json = bool(_flag("json", False))
     refresh = bool(_flag("refresh", False))
+
+    # --futures turns on the opt-in market-implied block (futures.py). It has to
+    # be set before features.py is imported anywhere, which is why every import
+    # in this file is deliberately lazy. The flagged run writes to its own
+    # matrix / model / scorecard files so it cannot overwrite the default ones.
+    if _flag("futures", False):
+        os.environ["FOMC_FUTURES"] = "1"
 
     if cmd in ("fetch", "all"):
         import calendar_fed
@@ -131,9 +139,11 @@ def main() -> int:
     elif cmd == "provenance":
         import fred
         import features
+        import futures
         rows = [fred.provenance(s, v) for s, v in features.SERIES.items()]
+        fut = futures.provenance()
         if as_json:
-            print(json.dumps(rows, indent=1))
+            print(json.dumps({"series": rows, "futures": fut}, indent=1))
         else:
             print("\n  %-18s %6s  %-12s %-12s %6s  %s"
                   % ("series", "n", "first obs", "vintage from", "backfl", "lag"))
@@ -142,6 +152,22 @@ def main() -> int:
                       % (r["series"], r["n"], r.get("first", "-"),
                          r.get("vintage_from") or "(never revised)",
                          r.get("backfilled", 0), r.get("median_lag_days", "-")))
+            # The futures splice is the same kind of compromise as the ALFRED
+            # one, so it is printed in the same place rather than buried in a
+            # README paragraph nobody reads.
+            print("\n  market-implied policy expectations (futures.py)"
+                  "   [%s]" % ("ON" if features.FUTURES else "opt-in, currently OFF"))
+            print("    real source        %s" % fut["source"])
+            print("    instrument         %s" % fut["instrument"])
+            print("    real data from     %s  ->  %s   (%d obs)"
+                  % (fut["real_from"], fut["real_to"], fut["n_real"]))
+            print("    proxy before that  %s" % fut["proxy"])
+            print("    proxy covers       %s  ->  %s   (%d obs)"
+                  % (fut["proxy_from"], fut["real_from"], fut["n_proxy"]))
+            print("    ff_p_cut/ff_p_hike have NO proxy: null before %s"
+                  % fut["real_from"])
+            print("    licence            %s" % fut["licence"])
+            print("    %s" % fut["url"])
 
     elif cmd == "history":
         import dataset

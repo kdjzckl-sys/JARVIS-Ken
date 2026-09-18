@@ -193,6 +193,28 @@ CAPTION_LINES = {
         "Phyllis Yvonne Stickney",
 }
 
+# -- what news.html and the social scrapers read -----------------------------
+# Added 2026-09-18, the two items SITE-NOTES section 9 listed as not done.
+#
+# BOTH read HEROES above and nothing else. That matters: HEROES is the table
+# prep_post_images.py fills from WordPress's own featured_media / wp_posts rows,
+# so a thumbnail on the news page and a social card on a shared link can only
+# ever be an image WordPress itself bound to that post. Neither was re-derived
+# by looking at the pictures, and there is no second list to drift.
+#
+# Where a post has two heroes, the card and the OG image take the first, which
+# is the order they appear in that post's own stored row -- the same order its
+# own caption reads them in ("Pictured Left... Pictured Right..."). A document
+# order, not a preference between two women.
+#
+# card title -> (asset, width, height, alt)
+CARD_IMAGE = {card: HEROES[out][0]
+              for card, _s, out, _t, _d in SOURCES if out in HEROES}
+
+# output file -> (asset, width, height) for og:image / twitter:image.
+OG_IMAGE = {out: HEROES[out][0][:3] for _c, _s, out, _t, _d in SOURCES
+            if out in HEROES}
+
 # -- paste-artifact typos, per SITE-NOTES section 2 ---------------------------
 TYPOS = {
     "ofour own": "of our own",
@@ -410,7 +432,13 @@ def build():
 %s
 """ % (esc(title or page_title), credit, art, render(blocks), more_news(out))
 
-        html = layout(out, "%s | Celebrate! Maya Project" % page_title, desc, body)
+        # The social card is this post's own hero, at its own real size, rather
+        # than the shared dubois-og.jpg every page carried before. A post with
+        # no hero keeps the shared card -- all ten have one today.
+        og = OG_IMAGE.get(out)
+        kw = dict(zip(("og_image", "og_w", "og_h"), og)) if og else {}
+        html = layout(out, "%s | Celebrate! Maya Project" % page_title, desc,
+                      body, **kw)
         p = os.path.join(SITE, out)
         open(p, "w", encoding="utf-8").write(html)
         written += os.path.getsize(p)
@@ -421,6 +449,8 @@ def build():
           % (len(SOURCES), written / 1024, copy_chars))
     print("  %d of %d posts carry their own hero image (%d images total)"
           % (len(SOURCES) - len(no_hero), len(SOURCES), heroed))
+    print("  %d of %d posts carry their own og:image; %d still share dubois-og.jpg"
+          % (len(OG_IMAGE), len(SOURCES), len(SOURCES) - len(OG_IMAGE)))
     if no_hero:
         # Loud on purpose: a post with no image should be a visible gap in the
         # build log, not something you notice six months later on the live site.

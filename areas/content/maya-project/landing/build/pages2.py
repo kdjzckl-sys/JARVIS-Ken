@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """Remaining page bodies + the writer. Run: py -3.14 build/pages2.py"""
+import html as _html
 import os, shutil, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from gen_site import (layout, give_card, signup, SITE, EVENTBRITE, PAYPAL, GOFUNDME,
@@ -10,7 +11,7 @@ from pages import (HOME, DUBOIS, DUBOIS_SCHEMA, PARTNERS, EXEC_BOARD, ADVISORY,
 import posts
 import prep_post_images
 import prep_update_images
-from posts import POST_URL
+from posts import POST_URL, CARD_IMAGE
 
 # ═════════════════════════════════════════════════════════════════ ABOUT ═════
 ABOUT = f"""
@@ -451,7 +452,26 @@ def news_card(date, label, title, body):
     href, cta = POST_URL.get(title), "Read this post"
     if not href:
         href, cta = f"{BASE}/news-page/", "Read on our news page"
-    return f"""<article class="card rv"><div class="card-body">
+
+    # The thumbnail comes from posts.CARD_IMAGE, which is derived from the
+    # WordPress featured_media / wp_posts join in prep_post_images.py. Nothing
+    # is chosen here. The four posts with no rebuilt page also have no verified
+    # image, so they stay text-only rather than borrowing one -- a stand-in
+    # photo on a dated article is the exact failure SITE-NOTES section 9 was
+    # written to avoid.
+    #
+    # alt is the post page's own alt, verbatim. One image, one description: a
+    # second shorter one written for the card would be a second claim about the
+    # same photograph, and for the flyers it would have to drop the dates and
+    # the street address, which is the only content a flyer has.
+    media = ""
+    art = CARD_IMAGE.get(title)
+    if art:
+        a, w, h, alt = art
+        media = (f'<img class="card-thumb" src="assets/{a}" width="{w}"'
+                 f' height="{h}" loading="lazy" decoding="async"'
+                 f' alt="{_html.escape(alt)}">')
+    return f"""<article class="card rv">{media}<div class="card-body">
       <p class="tag">{label}</p><h3>{title}</h3><p>{body}</p>
       <p class="more"><a class="btn btn-ghost" href="{href}">{cta}</a></p>
       </div></article>"""

@@ -1,5 +1,5 @@
 {
- "built": "2026-09-17T10:52:10",
+ "built": "2026-09-18T11:27:27",
  "n": 360,
  "decisions": [
   {
@@ -4676,10 +4676,10 @@
    "sep": true,
    "days": 2,
    "target_before": 3.75,
-   "target_after": 3.75,
-   "delta_bp": 0.0,
-   "label": 0,
-   "label_name": "hold",
+   "target_after": 4.0,
+   "delta_bp": 25.0,
+   "label": 1,
+   "label_name": "hike25",
    "zlb": false
   }
  ]

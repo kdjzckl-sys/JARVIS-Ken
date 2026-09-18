@@ -399,3 +399,157 @@ Measured after this pass: **21 pages, 0 broken internal links, exactly one `<h1>
 heading-order skips, 0 images without alt text (78 images), 0 missing image files, 524 internal
 link references resolving.** Still one stylesheet and one script. Assets **2,959 KB across 33
 files** — five photos added, two retired.
+
+---
+
+## 11. News-card images and per-post social cards — added 2026-09-18
+
+The two things §9 listed as "also not done". Both are additive; §1–§10 stand
+unchanged, and no page's copy was touched.
+
+### 11.1 Nothing was re-derived
+
+This is the part that matters. Both changes read **`posts.HEROES`**, the table
+`build/prep_post_images.py` fills from the `wp/v2/posts?_embed=wp:featuredmedia`
+join and, for the two posts with `featured_media: 0`, from the post's own
+`content.rendered` row. There is no second list. A news-card thumbnail and a
+social card can therefore only ever be an image WordPress itself bound to that
+post — the FriendRaiser card shows its October 2025 flyer, not the 2023
+photograph its rendered page shows.
+
+Nothing was re-fetched either. All nine post heroes came out of
+`build/raw/posts/` (`cached` on every row of the build log), so the client's
+server was not touched, and `build/crawl.py` was not re-run — `build/crawl/*.md`
+already holds the verbatim capture.
+
+Two new tables in `build/posts.py`, both derived, neither hand-written:
+
+| Table | Read by | What it is |
+|---|---|---|
+| `CARD_IMAGE` | `pages2.news_card` | card title → that post's first hero |
+| `OG_IMAGE` | `posts.build` | output file → `(asset, width, height)` |
+
+**Where a post has two heroes, both take the first.** That is the 2026 luncheon
+post, and "first" means first in that post's own stored row — the order its own
+caption reads them in, *"Pictured Left… Pictured Right…"*. A document order, not
+a preference between two women.
+
+### 11.2 The cards: letterboxed, not cropped
+
+Ten of the fourteen cards now carry the post's hero. **The other four carry
+nothing.** Those are the four with no published body (§8), so they have no
+verified image either, and a stand-in photograph on a dated article about a real
+event is the exact failure §9 was written to avoid. They stay text-only and keep
+their outbound link.
+
+The existing `.card img` rule is `object-fit:cover` — a centre-crop. That is
+right for the three programme photographs on the homepage and wrong here: four of
+these ten are event flyers whose margins carry the date, the venue and the street
+address, and two are upright portraits. So `img.card-thumb` keeps the same 4:3
+box, so the news grid and the homepage grid read as one system, and swaps `cover`
+for `contain`: the artwork is letterboxed on the paper stock and keeps all of
+itself. Measured on the built page the box computes to 311×232 — a true 4:3 — and
+the Maya @ 97 flyer still shows "April 24 | 11:30am" and the Clinton Presidential
+Center line at card size. **One CSS rule, four lines. No file was re-exported and
+no new asset was created.**
+
+**Alt text is the post page's own alt, verbatim.** One image, one description. A
+second, shorter one written for the card would be a second claim about the same
+photograph, and for a flyer it would have to drop the dates and the address,
+which is the only content a flyer has. The cost is that `news.html` is verbose to
+a screen reader — ten full flyer descriptions down one page. That is a judgement
+call and it is reversible in one line if Janis or a reviewer would rather have
+short alt on the cards.
+
+### 11.3 The social cards
+
+Each post's `og:image` and `twitter:image` is now its own hero instead of the
+shared `dubois-og.jpg`. **Ten of ten.** The eleven site pages are untouched and
+still carry `dubois-og.jpg` at 1200×630.
+
+Three details that came with it:
+
+- **The dimensions travel with the image.** `og:image:width`/`height` were
+  hard-coded 1200/630, which is true only of the rendered `dubois-og.jpg`.
+  Declaring 1200×630 over a 366×512 portrait is a plain falsehood in the markup,
+  and some scrapers reserve the box from those two numbers before the bytes
+  arrive. They are now the file's real size.
+- **`twitter:card` follows the shape.** `summary_large_image` is a ~1.91:1 frame
+  and every platform centre-crops an image that is not that shape; a 1.91:1 crop
+  of a square flyer takes the date off the top and the address off the bottom. So
+  a wide hero gets the large card and a square or upright one gets `summary`,
+  whose thumbnail is 1:1 and discards less. The split is **5 and 5**.
+- **No meta tag can stop a platform cropping.** The only lossless option is a
+  per-post letterboxed 1200×630 card rendered from each hero — about ten new
+  files and roughly 600–700 KB of asset directory, never loaded by a page, only
+  by a crawler. **It was not built**, because the brief was to reuse the existing
+  files rather than ship second copies. It is a clean afternoon's work if the
+  social preview turns out to matter more than the asset budget.
+
+**One consequence worth Janis's attention.** `post-2021-giving-season.html`'s
+social card is now the unnamed portrait from §9. A shared link to that post will
+preview a photograph of a woman **nobody in the source names**. That is still the
+honest state of the record rather than a new problem, but it is now the first
+thing a reader sees rather than the third, which raises the value of §6's open
+question 7.
+
+### 11.4 The deployment line
+
+`og:image` must be absolute. All 21 pages build it as
+`https://celebratemayaproject.org/assets/<file>`, following the convention
+already in every `<head>`. **That resolves only if `site/assets/` is served at
+the domain root.** If the images go into the WordPress media library instead
+(`HANDOFF.md` §3), `ASSET_BASE` in `build/gen_site.py` is now the single line to
+change, and it moves all 21 pages at once.
+
+### 11.5 Measured, before and after
+
+Re-measured with an audit that reads the emitted HTML in `site/` and nothing
+else, so a bug in the generator cannot also silence the check.
+
+| | Before | After |
+|---|---|---|
+| Pages | 21 | **21** |
+| HTML total | 260 KB | **263 KB** |
+| Assets | 2,959 KB / 33 files | **2,959 KB / 33 files** |
+| Broken internal links | 0 of 524 refs | **0 of 524** |
+| Pages without exactly one `<h1>` | 0 | **0** |
+| Heading-order skips | 0 | **0** |
+| Images with no `alt` | 0 | **0** |
+| Images with empty `alt=""` | 0 | **0** |
+| Missing image files | 0 | **0** |
+| Own stylesheets / scripts | 1 / 1 | **1 / 1** |
+| News cards with an image | 0 of 14 | **10 of 14** |
+| Posts on their own `og:image` | 0 of 10 | **10 of 10** |
+
+**Zero new asset files, zero KB added to the asset directory.** The 3 KB of HTML
+growth is the ten `<img>` tags and the per-post meta values.
+
+Two honest footnotes on the numbers:
+
+- **`news.html` went from 19 KB to 881 KB** if every card image loads. All ten
+  are `loading="lazy"`, so first paint pulls only the cards in view, which puts
+  the page level with `index.html` (885 KB) and well under `photos.html`
+  (1,456 KB). Serving a 1080×1080 flyer into a ~353 px box is still oversized,
+  and the fix would be ~480 px card renditions: about ten files, ~300 KB of asset
+  directory, and roughly two-thirds off the page's full weight. **Not taken**,
+  because reuse was the instruction — and because reuse means clicking a card
+  through to the post costs no second download, the file is already in cache.
+- **This audit counts 90 `<img>` tags across the 21 pages; §9 and §10 report 78.**
+  The difference is a counting convention, not a regression — the masthead SVG
+  appears twice on every page, which is 42 of the 90 on its own. The invariant
+  that matters is unchanged and independently confirmed: **not one image on the
+  site is missing alt text.** The asset figure (2,959 KB across 33 files) matches
+  §10 exactly.
+
+### 11.6 Still not done
+
+Everything in §6, §7 and §10.7 stands. Nothing here closed any of it.
+Specifically untouched, as instructed: `dubois-landing.html`, `HANDOFF.md`, the
+funders list, the board directory, the founder portrait and the Stamps 2014
+photograph.
+
+**The review preview linked at the top of this file now predates the build.** It
+was refreshed on 2026-09-17 and does not show the news-card images or the
+per-post social cards; it needs regenerating before it is shown to anyone as
+current.
