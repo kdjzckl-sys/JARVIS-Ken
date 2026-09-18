@@ -292,6 +292,48 @@ CROWE_B = {
  ],
 }
 
+# FOMC reaction-function engine. Added 2026-09-18 -- and it is the answer to a gap
+# `bin/resume/learn.py` reported the same day: quant is the LARGEST niche on the career
+# board (18 roles) and no page carried a single quantitative research artifact. The
+# layer called that an EVIDENCE gap, meaning "nowhere in content.py." It was right about
+# content.py and wrong about the world -- the work existed, in `Downloads/fomc-engine`
+# (private, kdjzckl-sys/fomc-engine, extracted from JARVIS the same day per
+# decisions/2026-09-18-fomc-extracted-standalone.md, whose stated reason is that it is
+# "the portfolio artifact, and it was unshowable"). learn.py can only see content.py, so
+# real-but-unwritten work reads to it as a missing fact. Kenneth caught that.
+#
+# EVERY NUMBER HERE IS THE ENGINE'S OWN SCORECARD (fomc-engine/README.md, generated from
+# the backtest artifact, not hand-typed). Do not round them and do not re-state them from
+# memory -- the same README records that `os/auctus/rates` hardcoded a stale 65.3/91.7/8.7
+# into six files and it had to be found during the extraction.
+#   233 scheduled meetings, 1997-08-19 -> 2026-09-16, walk-forward and out-of-sample
+#   84.6% direction (all meetings) vs 68.7% always-hold / 79.0% repeat-last
+#   82.4% 5-class · 0.494 log loss · 6.76 bp mean absolute error
+#   on the 73 MOVES: 65.8% direction at a 6.9% false-alarm rate on holds
+#   fed funds futures strip: 90.8% direction, 83.1% on moves at 5.3% false alarms
+# DATES: os/career/fomc first appears 2026-09-17 and the extraction is 2026-09-18 (25
+# commits). "Sep 2026" is the whole truth; do not imply a longer build.
+#
+# THE SECOND BULLET IS THE POINT AND MUST NOT BE SOFTENED. The model LOSES to the futures
+# strip by 18.5 points of recall at equal false-alarm cost, and the page says so. A
+# sophomore claiming he beat the market on rates gets one follow-up question and is done;
+# a sophomore who benchmarked against what was actually priced, found he lost, and
+# published it is describing how the desk itself works. Never edit this into a win.
+# NOT claimed: that it is used by anyone, that it trades, any P&L, any publication.
+FOMC = dict(left="FOMC Reaction-Function Engine  |  Independent Research",
+            right="Sep 2026",
+            sub="Ordered-Logit Model of Federal Reserve Policy Decisions")
+FOMC_B = {
+ "full": [
+  "Built an ordered-logit model of the Federal Reserve's reaction function in dependency-free Python, fitted on 36 years of decisions and scored walk-forward across 233 scheduled meetings — 84.6% directional accuracy against a 68.7% always-hold baseline, 0.494 log loss, and 6.76 bp mean absolute error.",
+  "Benchmarked it against the fed funds futures strip rather than a baseline it could beat, and published the loss: the market prices moves 18.5 points better at equal false-alarm cost.",
+  "Closed the three leaks that inflate published Fed-prediction accuracy — point-in-time ALFRED vintages filtered on publication date, walk-forward refitting at every step, and baselines fixed before the result.",
+ ],
+ "short": [
+  "Built an ordered-logit model of the Fed's reaction function in dependency-free Python, scored walk-forward on 233 meetings — 84.6% directional accuracy against a 68.7% always-hold baseline — on point-in-time ALFRED vintages; benchmarked against the fed funds futures strip and published the loss.",
+ ],
+}
+
 PROJ = {
  "p72": ("Point72 Case Study (Oct 2025): ", "Built a three-statement model, DCF, and comparable company analysis on Li Auto Inc. in a four-person team; delivered a Buy-rated pitch grounded in valuation, sensitivity, and risk/reward analysis."),
  "crowe": ("Crowe National Case Competition (Oct 2025): ", "Developed and presented AuraFlow in a four-person team — full business model, go-to-market strategy, and a $1.1M budget plan."),

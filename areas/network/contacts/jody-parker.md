@@ -14,7 +14,7 @@ sourced: 2026-09-15
 first_touch: ""
 planned_first_touch: "2026-09-24"
 last_touch: ""
-next_touch: "2026-09-24"
+next_touch: "2026-11-04"
 priority: high
 pirate_overlap: false
 email: ""
@@ -151,3 +151,21 @@ neither should Kenneth.
 
 - 2026-09-17 — Rewritten against `vp-t1` and scored. Boilerplate 40% → 0%,
   MASS → 10.0, subject rewritten. **Still unsent; address still unverified.**
+
+## Date change — 2026-09-18 (extro daily pass)
+
+**2026-09-24 -> 2026-11-04.** Moved off a J.P. Morgan house collision, not re-prioritised.
+
+This file was the third of three consecutive-day J.P. Morgan doors — `jason-doneger.md` 09-22,
+**`anthony-rizzo.md` 09-23 (`entry: warm`, replied in eleven minutes, offered a call Kenneth
+cancelled and never rescheduled)**, this file 09-24. Two further JPM notes follow on 09-29
+(`micheal-brown`) and 09-30 (`helene-sing`): **five J.P. Morgan notes inside nine days.**
+
+**The warm door holds the date; the cold doors move.** `channel: ""`, `channel_verified: pattern`,
+and `email_pattern_basis` reads **"HYPOTHESIS — never observed"** — not sendable on 09-24 regardless.
+2026-11-04 is a free `s-and-t` weekday two days behind Doneger's new slot.
+
+Secondary benefit: 09-24 also carried `albert-savastano.md`, the only contact Kenneth has met in
+person. Clearing this file clears that day too.
+
+`planned_first_touch` left at its original value as the audit trail. Draft unchanged. Nothing sent.

@@ -14,7 +14,7 @@ sourced: 2026-09-15
 first_touch: ""
 planned_first_touch: "2026-09-22"
 last_touch: ""
-next_touch: "2026-09-22"
+next_touch: "2026-11-02"
 priority: high
 pirate_overlap: false
 email: ""
@@ -95,3 +95,21 @@ If you'd rather point me to someone on the desk, that works too.
 
 _Signature is appended by the transport (`signature` in st-emails.json) — it is
 deliberately NOT part of the body, or it would be sent twice._
+
+## Date change — 2026-09-18 (extro daily pass)
+
+**2026-09-22 -> 2026-11-02.** Moved off a J.P. Morgan house collision, not re-prioritised.
+
+`anthony-rizzo.md` — cross-asset derivatives at J.P. Morgan, `entry: warm`, a contact who replied to
+Kenneth in **eleven minutes** and offered a call that was never collected — is dated **2026-09-23**.
+This file sat the day before it and `jody-parker.md` (JPM Chase, Executive Director) the day after.
+**Three J.P. Morgan doors on three consecutive days, with the only warm one in the middle.** The
+09-17 pass ran that check on 437 Madison Avenue and never ran it on J.P. Morgan.
+
+**The warm door holds the date; the cold doors move.** This one is the cheaper side of the trade:
+`channel: ""` is empty, `channel_verified: pattern`, and `email_pattern_basis` says in terms
+**"HYPOTHESIS — never observed."** It was not sendable on 09-22 either. 2026-11-02 is the first free
+weekday in the `s-and-t` lane after Rizzo's week that carries zero other sends.
+
+`planned_first_touch` deliberately left at its original value as the audit trail. Draft unchanged.
+Nothing sent.

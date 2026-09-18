@@ -231,6 +231,7 @@ def founder(pt=FIT_DEFAULT):
     role(r, C.HSF, C.HSF_B["short"])
     role(r, C.CYC, C.CYC_B["full"])
     r.section("Projects")
+    role(r, C.FOMC, C.FOMC_B["short"])
     r.bullets_lead([C.PROJ["crowe"], C.PROJ["p72"]])
     skills(r, C.SKILLS_BUILD)
     return r.save(os.path.join(OUT, "Lionel, Kenneth Resume - AI FOUNDER.docx"))
@@ -283,7 +284,7 @@ def founder(pt=FIT_DEFAULT):
 
 
 # ------------------------------------------------------- S&T / MARKETS
-def markets(pt=FIT_DEFAULT, drop=(), hsf="markets", hfc="full"):
+def markets(pt=FIT_DEFAULT, drop=(), hsf="markets", hfc="full", fomc="full"):
     """The 17 s-and-t roles plus the 18 quant ones: Citi Markets S&T, Evercore
     Equities, the three Fed internships, Goldman Emerging Leaders, JPM, Morgan
     Stanley Early Insights, Deutsche Bank FIC, Blackstone Future Leaders.
@@ -315,6 +316,13 @@ def markets(pt=FIT_DEFAULT, drop=(), hsf="markets", hfc="full"):
     r.section("Markets & Investment Experience")
     role(r, C.HSF, C.HSF_B[hsf])
     role(r, C.STILLMAN, C.STILLMAN_B["markets"])
+    if "fomc" not in drop:
+        # The rates model leads the non-employer evidence on this page. A markets desk
+        # reads "here is a reaction function, here is what it gets wrong, and here is
+        # the baseline it has to beat" as the closest thing a sophomore can show to the
+        # actual job -- which is the stated reason it was extracted into its own repo
+        # (decisions/2026-09-18-fomc-extracted-standalone.md).
+        role(r, C.FOMC, C.FOMC_B[fomc])
     role(r, C.P72, C.P72_B["short"])
     # High Finance Club sits HERE, not under a Leadership heading. The first build
     # of this page put it under Leadership and the rendered PDF gave it away: with
@@ -382,7 +390,7 @@ def banking(pt=FIT_DEFAULT, drop=(), hfc="full"):
 
 
 # ------------------------------------------------------------ BUY SIDE
-def buyside(pt=FIT_DEFAULT, drop=("crowe",), hsf="markets"):
+def buyside(pt=FIT_DEFAULT, drop=("crowe",), hsf="markets", fomc="short"):
     """The 10 am roles AND the 7 hf roles -- one page, for the reason in the block
     comment above: the only vocabulary separating them is credit and rates, and
     there is no credit or rates evidence to write.
@@ -424,6 +432,8 @@ def buyside(pt=FIT_DEFAULT, drop=("crowe",), hsf="markets"):
     role(r, C.HSF, C.HSF_B[hsf])
     role(r, C.P72, C.P72_B["short"])
     role(r, C.HFC, C.HFC_B["full"])
+    if "fomc" not in drop:
+        role(r, C.FOMC, C.FOMC_B[fomc])
     role(r, C.STILLMAN, C.STILLMAN_B["markets"])
     if "crowe" not in drop:
         role(r, C.CROWE, C.CROWE_B["short"])

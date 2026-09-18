@@ -152,7 +152,7 @@
       "repo": "https://github.com/kdjzckl-sys/fomc-engine",
       "left": "2026-09-18",
       "decision": "decisions/2026-09-18-fomc-extracted-standalone.md",
-      "what": "The FOMC reaction-function engine -- 36 years of decisions derived from FRED's policy-target series and the Board's own meeting calendar, an ordered-logit predictor over 54 point-in-time macro/market/housing features, and a walk-forward scorecard with its baselines stated next to it.",
+      "what": "The FOMC reaction-function engine -- 36 years of decisions derived from FRED's policy-target series and the Board's own meeting calendar, an ordered-logit predictor over 57 point-in-time macro/market/housing features, and a walk-forward scorecard with its baselines stated next to it.",
       "why_external": "Class C and dependency-free, with no PII and one public-data key -- the only system here that loses nothing by leaving. It is the S&T portfolio artifact, and a private repo of its own is what makes it showable without showing JARVIS.",
       "why_career_still": "Desk-grade macro. The S&T interview is arguing a Fed call from a reaction function rather than a headline, and this is the artifact that makes that arguable.",
       "still_read_by": "os/auctus/rates (read-only, via FOMC_ENGINE_ROOT or a sibling checkout)"

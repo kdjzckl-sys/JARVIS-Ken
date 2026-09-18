@@ -30,6 +30,8 @@ source_urls:
   - https://brokercheck.finra.org/individual/summary/2819423
   - https://api.brokercheck.finra.org/search/individual/2819423?wt=json
   - https://www.linkedin.com/in/chris-bracco
+  - https://www.santander.com/en/careers/where-you-want-to-create-an-impact/santander-future-talent
+  - https://www.santander.com/en/careers/where-you-want-to-create-an-impact/santander-future-talent/us-corporate-investment-banking-sophomore-summer-analyst-program
 ---
 
 # Christopher T. Bracco
@@ -161,10 +163,53 @@ request (already 1st-degree). Do not attach a résumé.
 - ⚠ **"Opens its application window this month" is TRUE at month granularity and must not be
   sharpened.** Santander publishes *"Application date: September 2026 - October 2026."* No day-level
   date exists anywhere. **Do not write September 29.**
+
+  > ### RE-VERIFIED 2026-09-18, and the two Santander pages DISAGREE. The 09-17 instruction was right for a reason nobody had found yet.
+  >
+  > This claim is the only checkable fact in a message going to three people who work at Santander,
+  > so it was re-fetched first-party today. Both pages were retrieved:
+  >
+  > | Surface | Verbatim string |
+  > |---|---|
+  > | **Future Talents hub** — `santander.com/en/careers/where-you-want-to-create-an-impact/santander-future-talent` | **"Application date: September 2026 – October 2026"** |
+  > | **Program detail page** — `.../us-corporate-investment-banking-sophomore-summer-analyst-program` | **"September 29, 2025 - October 10, 2025"** |
+  >
+  > **The detail page is still carrying LAST cycle's window, un-refreshed.** The hub carries this
+  > cycle's, at month granularity only.
+  >
+  > **This is why "do not sharpen" was correct, and the reason is worse than the 09-17 pass knew.**
+  > The only day-level dates on Santander's own site are **2025 dates**. A pass that had "improved"
+  > the draft by writing *"the window opens September 29"* would have been quoting **last year's
+  > deadline back to three people employed there** — the single most checkable error available in
+  > this message, to the only audience that would catch it instantly.
+  >
+  > **Month granularity is not a hedge. It is the most precise claim the sources support.**
+  > Hook expiry **2026-10-31 confirmed**, off the hub string.
+- ✅ **The ask is still genuinely unanswerable from the public page, which is what makes it a fair
+  ask.** The hub lists the *Summer Analyst* program as spanning "Investment Banking, Corporate
+  Banking, Markets (Sales & Trading), and Global Transaction Banking" — but says **nothing** about
+  the division split for the **sophomore** class, which is a separate program with its own window.
+  **Kenneth cannot look this up, Bracco knows it off the top of his head, and it costs one line.**
+  That is the whole trade. Re-checked 2026-09-18 — if a future pass finds this answered on the
+  public page, the draft needs a new question, not a new date.
+- ⚠ **Do NOT read the "January 2027 – March 2027" window as this program's.** That is the separate
+  **CIB Summer Analyst** (junior) program on the same hub page. Confusing the two in a message to a
+  Santander MD is the error this note exists to prevent.
 - **Hook expiry: SOFT-then-HARD.** The congratulations works any time. The window framing dies the
   day the window closes — after **2026-10-31**, rewrite around the January junior cycle instead.
 
-**Follow-up trigger.** If no reply by **2026-10-02**, one message, then stop:
+**Follow-up trigger — REWRITTEN 2026-09-18 under `les-00020`. Anchored to the SEND, not the calendar.**
+
+The trigger previously read *"if no reply by 2026-10-02."* That date was computed off a **2026-09-18
+send that has never once executed in 53 passes.** An absolute chase date hanging off a send that
+may not happen points at a day that means nothing. It now reads:
+
+> **14 days after Kenneth actually sends the note above, and never later than 2026-10-31** (the
+> window framing dies with the window). If the note goes out 09-18, the chase is 10-02. If it goes
+> out 09-25, the chase is 10-09. **If it never goes out, there is no chase — there is nothing to
+> chase.**
+
+One message, then stop:
 
 > Chris — one line, no reply needed if it's a no: is the Santander sophomore class IB-coverage only?
 > Applied either way.
@@ -208,6 +253,61 @@ Kenneth's own guess is how the ask dies.
 - 2025-12-23 — Bracco replied, offered a call the week of Jan 5.
 - 2026-01-06 — **PHONE CALL HELD.** Kenneth thanked him and self-deferred the next touch to January 2027.
 - 2026-09-17 — Recovered into the CRM by sweeping Kenneth's LinkedIn data export. FINRA-verified to firm CRD 150696. Next touch staged 2026-09-18.
+- 2026-09-18 — **DUE TODAY.** Draft re-verified against disk and left unchanged (`/pitch`: MASS 10, SIGNAL 74, SEND). Length re-derived by `len()`: **504 characters, 84 words** — this is an in-thread LinkedIn **message**, not a connection note, so **the 300-character ceiling does not apply** (they have been 1st-degree since 2025-11-26). Chase trigger rewritten from an absolute date to a send-relative one per `les-00020`. **Dormant 255 days — 4.6x the `s-and-t` 56-day ceiling, the longest gap on any warm file in the CRM.** Nothing sent by any agent.
+
+## 437 Madison sweep, 2026-09-18 — what was found and deliberately NOT entered
+
+A full FINRA firm-filter sweep of **CRD 150696** ran this pass (**684 unique active reps**, segmented
+by exam category into a **148-person New York junior band**). Recorded here so a later pass does not
+re-derive any of it.
+
+**Entered:** `julia-grugan.md` only — first-year CMBS trading analyst, 437 Madison, ex-J.P. Morgan,
+**blocked** on an aggregator-grade title and on house order.
+
+**Cleared FINRA but FAILED the gate on field 3 — the title.** None of these enters:
+
+| Person | CRD | What is known | Failing field |
+|---|---|---|---|
+| **Micaela Emily Aaronson** | 6345841 | SanCap since 2017-08-01 through the Amherst Pierpont merger, industry entry 2015. Seat reads **"Structured Products Sales"** — **no rank word.** Ex-Citi; **BofA Merrill Global Markets Summer Analyst 2014.** | **3.** A VP-band read was *derived* from tenure plus the absence of a Series 24 — **that is an inference, not a read title.** `README`: a title that does not map cleanly to a tier is not verified enough to enter. **She is the closest miss on the board and she still does not enter.** |
+| **Wes Cronin, CFA, CA** | — | Own bio: *"I joined Santander's Leveraged Finance Origination Team in September 2023"* — the best sub-IG fit found | **3.** Rank masked; also absent from the SanCap rep roster, so likely a bank-side entity |
+| Daniel C McClafferty | 7404735 | Series 3 + 57TO + 7TO, ex-Morgan Stanley/Wells Fargo, **registered at SanCap 2026-09-09 — nine days ago** | 3, 4 |
+| Ernesto Culebras Revorio | 7150771 | Series 3 + 4, entered 2023 | 3, 4 |
+| Richard J Finn | 6762701 | Series 3/57/7, ex-Morgan Stanley | 3 — and the only title signal found reads *"Head of US Equity Derivatives"*, which would exclude him on seniority anyway |
+| Donovan Whitter | 6921698 | SanCap confirmed, NY | 3, 4 |
+| Daniel Kogan | 6706308 | Series 79, Penn State | 3, 4 |
+| **Mahika Sethi** | — | **the Seton Hall tie most wanted on this desk** | 2, 3, 4 — nothing readable |
+| Anil Lele · Lindsey Pfirrman · Aaron Wong | — | analyst titles on an aggregator | **2** — none is a SanCap registered rep; holding-company risk/capital functions, not the broker-dealer |
+
+**Confirmed senior, excluded by the `md` cap, do not re-source:** Chris Helwig (MD) and Quentin
+Robert (MD), both read off the ABS East 2026 agenda; **Kenneth Dinovo (MD, Head of Securitized
+Products Trading)** — Grugan's desk head; Roy Cantu (MD); Faisal Ahmad (Executive Director, Agency
+MBS Trader); Declan Hanlon (Chief Strategist).
+
+**Desk 1 — institutional FX / rates / macro, Bracco's own desk — produced ZERO.** No public surface
+prints a junior FX or rates title at this firm. **Sourcing down this desk from public surfaces has
+now been attempted and failed. The route is Bracco himself, after he replies — not before.**
+
+### 🏴 A real Stillman alum inside the building — and he is `pirate`'s, not extro's
+
+> **Jason Lane — Chief Compliance Officer, Santander US Capital Markets. JD, Seton Hall Law.
+> MBA in Finance, Seton Hall Stillman School.** Read **verbatim from the firm's own CFTC 1.55(k)
+> disclosure**, which is a filed document, not an aggregator.
+
+**He does not enter this CRM.** A Chief Compliance Officer maps to no enumerated `tier:`
+(`analyst | associate | vp | md | recruiter`), he is not a markets seat, and he is not a path to a
+sophomore S&T internship. **Recorded so a later pass does not "discover" him as a find.**
+
+**But he is the only verified Stillman tie at this firm and that is worth something to `pirate`** —
+a Hall Street Fund speaker or panel ask lands on a CCO as a compliment rather than a cost, and unlike
+Bracco's tie, **this one has an actual source.** ⚠ Note the standing rule: **never fire the extro ask
+and the pirate ask at the same house inside a 4-week window.** Three warm extro notes go into this
+building between 09-18 and 09-25 — **`pirate` must not approach Lane before 2026-10-23.**
+
+⚠ **One correction rides with this.** A search snippet attributed that same Seton Hall biography to
+**CFO Michael Santangelo.** It is wrong — **the bio belongs to Lane.** Reading the actual filed
+document is what caught it. **A snippet that attaches a real credential to the wrong person is the
+most dangerous class of near-miss in this CRM**, because every field looks verified and only the
+subject is wrong.
 
 ## Notes
 

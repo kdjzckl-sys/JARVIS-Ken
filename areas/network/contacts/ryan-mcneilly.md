@@ -162,8 +162,25 @@ it costs one line to answer, and it is unambiguous.**
 - **"I'm not asking you to put my name anywhere" is the line that does the work.** February's
   message was an open-ended coffee ask with no subject; this one has a subject and an explicit
   non-ask.
-- **"No follow-up from me" is a commitment. Honour it.**
+- ⚠ **CORRECTED 2026-09-18 — the annotation did not match the draft.** This line previously read
+  *"'No follow-up from me' is a commitment. Honour it."* **That sentence appears nowhere in the draft
+  body.** What the draft actually promises is *"Not asking you to put my name anywhere"* — a
+  different and narrower commitment. An annotation that quotes a line the message does not contain
+  will eventually be read as licence to send a chase the recipient was never promised freedom from.
+  **The real commitment is the non-ask, and it is honoured by not following the note with a referral
+  request.** The no-follow-up rule below stands on its own merits, not on a line in the text.
+- **Length, `len()`-derived: 433 characters, 77 words.** In-thread LinkedIn **message**, not a
+  connection note — **the 300-character ceiling does not apply** (1st-degree since 2025-09-23).
 - ⚠ **Do not write "great speaking with you last year."** It may not have happened.
+- ⚠ **Window claim re-verified first-party 2026-09-18 — see `chris-bracco.md` for the full note.**
+  Santander's Future Talents **hub** publishes *"Application date: September 2026 – October 2026"*
+  for the CIB Sophomore Summer Analyst Program. Its own **program detail page still shows last
+  cycle's window**, *"September 29, 2025 - October 10, 2025"*. **The two Santander pages disagree,
+  and only the hub is current.** Month granularity is therefore the most precise claim the sources
+  support — **never write a day-level date into this message**; the only day-level dates published
+  are 2025's, and the recipient works there. Hook expiry **2026-10-31** confirmed off the hub string.
+  Do not confuse this with the *"January 2027 – March 2027"* window on the same page — that is the
+  separate junior **CIB Summer Analyst** program.
 - **Hook expiry: HARD, 2026-10-31.** After the window closes, the congratulations is stale and the
   program framing is false. Rewrite or drop.
 
@@ -177,6 +194,7 @@ until **January 2027**, and the January re-approach should come from the Hall St
 - 2025-09-26 → 2025-10-06 — Numbers exchanged, call scheduled and rescheduled three times. **Outcome unknown.**
 - 2026-02-28 — Kenneth's check-in. **Unanswered.**
 - 2026-09-17 — Recovered into the CRM from Kenneth's LinkedIn export. FINRA re-verified: Truist → Santander US Capital Markets, registered 2025-11-21. Next touch staged 2026-09-22, behind Bracco.
+- 2026-09-18 — Draft body re-verified, unchanged. One annotation corrected (it quoted a commitment the draft does not make). Date held at 2026-09-22 — second of three doors into 437 Madison, four days behind Bracco. **Dormant 202 days on Kenneth's own unanswered ask — 3.6x the 56-day ceiling.** Nothing sent.
 
 ## Notes
 

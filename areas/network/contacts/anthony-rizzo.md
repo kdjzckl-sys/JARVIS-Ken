@@ -103,7 +103,63 @@ He may have tried it. **Do not assume the silence was disinterest until that is 
 - **Do not attach a résumé. Do not mention Santander.** Different firm, different lane.
 
 **Follow-up: NONE.** After a no-show, one message is the whole entitlement. If he does not reply,
-mark `dormant` and leave it.
+mark `dormant` and leave it. **There is no chase date to anchor, which is the one case `les-00020`
+does not apply to** — a trigger that does not exist cannot go stale.
+
+**Length, `len()`-derived: 426 characters, 76 words.** In-thread LinkedIn **message**, not a
+connection note — **the 300-character ceiling does not apply** (1st-degree since 2025-11-24).
+
+## 🚩 HOUSE COLLISION FOUND AND CLEARED 2026-09-18 — three J.P. Morgan doors in three days
+
+The 09-17 pass applied one-door-per-house rigorously to **437 Madison Avenue** and did not run the
+same check on **J.P. Morgan**. Parsed from disk today, Rizzo's 09-23 slot sat in the middle of this:
+
+| Date | File | Firm as written | Status |
+|---|---|---|---|
+| 2026-09-22 | `jason-doneger.md` | **JPMC** — Head of Americas ECM Syndicate, `md` | cold, `entry: directed` |
+| **2026-09-23** | **`anthony-rizzo.md`** | **J.P. Morgan** — cross-asset derivatives, `vp` | **warm, a yes never collected** |
+| 2026-09-24 | `jody-parker.md` | **JPM Chase** — Executive Director, Securitized Product, `vp` | cold, `entry: directed` |
+
+Two further JPM doors follow on 09-29 (`micheal-brown`) and 09-30 (`helene-sing`). **Five J.P. Morgan
+notes inside nine days, with the only warm one buried in the middle** — the exact pipeline signature
+the 437 Madison rule exists to prevent.
+
+**Resolution: the warm door holds the date, the cold doors move.** Rizzo stays **2026-09-23**.
+`jason-doneger` 09-22 -> **2026-11-02** and `jody-parker` 09-24 -> **2026-11-04**, both onto weekdays
+carrying zero other `s-and-t` sends. That was the cheap side of the trade: both are `entry: directed`
+with `channel: ""` and a `channel_verified: pattern` email explicitly labelled **HYPOTHESIS — never
+observed**, so neither was sendable on its old date anyway. **Rizzo is the only one of the three with
+a verified channel and a reply already on record.**
+
+## 🔎 Sourcing down this desk was ATTEMPTED 2026-09-18 and returned ZERO. Recorded so it is not retried.
+
+The lane's own rule is *"source down from a desk, not just across firms"* — when a contact exists at
+a house, the next one should be a junior on **that same desk**. A dedicated run tried exactly that
+against **J.P. Morgan cross-asset / equity / rates derivatives, New York**, and cleared **nobody**.
+
+**Not for lack of attempts — the surface does not exist.** Every J.P. Morgan name that appears in
+public with an **exact title** is an MD or a Global Head. Junior desk seats are deliberately
+invisible. FINRA BrokerCheck confirms employment but **has no title field**, so it can never clear
+gate field #3 on its own. Verified-but-excluded on seniority: Nkonye Okoh (MD, Head of US
+Pension/Endowment/Foundation Derivatives Sales), Julie Abbett (Head of Americas ETF Sales, Equities
+and Credit), and Rachid Alaoui / Ludovic Peiron / Arnaud Jobert (all global heads). A Risk.net team
+photo names **Blair Davis, Saad Chamich, Shmuel Sorkin and Justin Sumner** — plausibly the junior
+bench on this desk — and **prints no titles for any of them**, so all four fail the gate.
+
+> ### The conclusion that matters: on this desk, the warm contact IS the sourcing channel.
+>
+> **One question to Rizzo — "who on your desk talks to students?" — outperforms forty public
+> fetches.** It is the thing a person can do that a public surface cannot, and it is the whole
+> argument for why this 202-day-dormant thread is worth more than a week of cold sourcing.
+>
+> ⚠ **But not in this message, and not yet.** The 09-23 draft opens by owning a cancelled call.
+> **Attaching a sourcing ask to an apology converts the apology into a transaction** and destroys the
+> only thing it has going for it. **If and only if he replies**, the names ask is the natural second
+> touch — 4–8 weeks later, per the `s-and-t` ceiling.
+
+*(Dead surfaces confirmed this run, do not re-spend: Risk.net names people without junior titles;
+SRP speaker URLs 404; ZoomInfo/TheOrg are broker data and do not pass the gate; the arXiv API
+returned zero from this box.)*
 
 ## Touchpoints
 
@@ -112,6 +168,7 @@ mark `dormant` and leave it.
 - 2025-11-28 — **Kenneth cancelled. Promised time slots. Never sent them.**
 - 2026-02-28 — Templated check-in, one of five sent in nine minutes. **No reply.**
 - 2026-09-17 — Recovered into the CRM from Kenneth's LinkedIn export by `bin/network/linkedin_graph.py`.
+- 2026-09-18 — Draft re-verified against disk, unchanged. J.P. Morgan house collision found and cleared: two cold JPM doors moved off 09-22 / 09-24 so this warm one owns the week. **Dormant 202 days since Kenneth's own unanswered 02-28 check-in — 3.6x the 56-day ceiling. 294 days since the call he cancelled.** Nothing sent.
 
 ## Notes
 

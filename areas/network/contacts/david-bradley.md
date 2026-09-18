@@ -126,18 +126,32 @@ does, and **an anchor built from FINRA-published employment history** rather tha
   of this draft asked for fifteen minutes and would have failed the gate outright.
 - **The opening line is the whole draft.** Naming the April failure is the only move that makes a
   second approach to a non-replier land, and it costs Kenneth nothing he has not already lost.
-  restructuring group" or anything like it.**
 - ⚠ **"Twelve years at Jefferies" and "moved to Santander in 2024" are FINRA-published facts and are
   safe to state.** His **division and title beyond "Managing Director" are not published — do not
   write "in your restructuring group" or anything like it.**
+- **Length, `len()`-derived: 433 characters, 77 words.** In-thread LinkedIn **message**, not a
+  connection note — **the 300-character ceiling does not apply** (connection accepted 2026-04-10).
+- *(Text repair 2026-09-18: this bullet block previously carried a truncated orphan fragment —
+  `restructuring group" or anything like it.**` — dangling off the end of the preceding bullet,
+  duplicating the tail of the one below it. Removed. No claim changed.)*
 - **The question is genuinely interesting to the person being asked**, which is the only reason a
   25-year MD answers a 19-year-old. Do not water it down into "advice for a student."
+- ⚠ **Window claim re-verified first-party 2026-09-18 — see `chris-bracco.md` for the full note.**
+  Santander's Future Talents **hub** publishes *"Application date: September 2026 – October 2026"*
+  for the CIB Sophomore Summer Analyst Program. Its own **program detail page still shows last
+  cycle's window**, *"September 29, 2025 - October 10, 2025"*. **The two Santander pages disagree,
+  and only the hub is current.** Month granularity is therefore the most precise claim the sources
+  support — **never write a day-level date into this message**; the only day-level dates published
+  are 2025's, and the recipient works there. Hook expiry **2026-10-31** confirmed off the hub string.
+  Do not confuse this with the *"January 2027 – March 2027"* window on the same page — that is the
+  separate junior **CIB Summer Analyst** program.
 - **One send. No follow-up.** The draft promises that.
 
 ## Touchpoints
 
 - 2026-04-10 — Kenneth sent an outgoing connection invite with a generic coffee-ask note. **Accepted; never answered.**
 - 2026-09-17 — Recovered into the CRM from Kenneth's LinkedIn export. FINRA-verified to firm CRD 150696. **Held behind Bracco and McNeilly.**
+- 2026-09-18 — Draft re-verified, unchanged; a corrupted orphan fragment repaired in the annotations. Date held at 2026-09-25 — third and last door into 437 Madison, **exactly seven days behind Bracco**, which is the campaign's own floor and must not be compressed. **Dormant 161 days on an accepted-but-unanswered note — 2.9x the 56-day ceiling.** Nothing sent.
 
 ## Notes
 

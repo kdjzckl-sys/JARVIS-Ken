@@ -12,7 +12,7 @@ sourced: 2026-09-17
 first_touch: ""
 planned_first_touch: 2026-10-05
 last_touch: ""
-next_touch: 2026-10-05
+next_touch: 2026-10-21
 priority: high
 pirate_overlap: false
 email: ""
@@ -196,3 +196,33 @@ only on the condition written in that file.
   channel half of the same hope — the addresses in those exhibits are `[***]`-redacted. One payoff,
   not two. Closed; do not queue it again.
 
+## Date change — 2026-09-18 (extro daily pass)
+
+**2026-10-05 -> 2026-10-21, and the send is now CONDITIONAL on the three warm 437 Madison doors.**
+
+The 09-17 pass dated this note 10-05 after correctly finding that all three new Santander notes had
+been stacked onto one morning. It then applied one-door-per-house **to the cold set in isolation** —
+Kramer 10-05 -> Davies 10-30 -> Zobkiw 11-13 — as though 10-05 were the *first* note into 437 Madison.
+
+**It is the fourth.** Parsed from disk 2026-09-18, this building already carries three `entry: warm`
+doors with dated sends in front of it:
+
+| Date | File | Relationship | Dormant |
+|---|---|---|---|
+| 2026-09-18 | `chris-bracco.md` | **MD, spoke by phone 2026-01-06** | 255 d |
+| 2026-09-22 | `ryan-mcneilly.md` | analyst, warm-dormant | 202 d |
+| 2026-09-25 | `david-bradley.md` | MD, connected, never replied | 161 d |
+
+On the old date, **four notes would enter 437 Madison in eighteen days**, and the fourth would be a
+cold connection request to a stranger sent eleven days after an MD in the same building was asked a
+question. That is the pipeline signature the rule exists to prevent — the rule just never counted the
+warm doors as doors.
+
+**Condition, falsifiable and dated.** Send 2026-10-21 **only if** none of Bracco / Ryan McNeilly /
+Bradley has replied by **2026-10-19**. If any of them replies, this note is **withdrawn, not
+rescheduled**: a reply from inside the building converts into an internal referral, which is the
+thing the entire lane exists to produce, and a cold fourth note to a colleague strictly competes with
+it. Re-derive the sequence from their files at that point rather than reviving this date.
+
+Draft, gate score and the 275-character count are **unchanged** — this is a date and a condition, not
+a rewrite. Nothing sent.

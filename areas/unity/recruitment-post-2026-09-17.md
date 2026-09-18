@@ -167,3 +167,80 @@ availability grid on the form that Kenneth assigns from — see
 **"Use your .edu address" earns its place in the post.** The form hard-rejects anything else, and a
 rejection at the last field of a two-minute form is where an applicant quits. Saying it up front
 costs six words.
+
+---
+
+# 2026-09-18 (15:45) — LIVE FORM AUDIT: the interview + .edu lines are NOT postable yet
+
+Fetched the published form (`forms.gle/44bX4S6dSUKa7hM79`) and parsed `FB_PUBLIC_LOAD_DATA_`.
+What is actually live, right now:
+
+| | live form | what the post above claims |
+|---|---|---|
+| Seats | 5, correct names | ✅ matches |
+| Close date | "Sunday 27 September 2026, 11:59 PM" in the description | ✅ matches |
+| Email validation | generic `Enter a valid email address` (Forms type 102) | ❌ post implies a `.edu` gate — **gmail passes today** |
+| Availability grid | **absent** — items are: seats blurb · name · email · which seat · others · why | ❌ post says "the form asks when you're free" |
+
+**`addAvailabilityAndEduGate()` has not been run.** Until it is, two lines in the copy above are
+false on the page they point at. That is the same failure mode as the old `[LINK]` placeholder,
+one step later in the funnel.
+
+## Version A — TRUE AS OF NOW. Post this tonight if the script doesn't get run.
+
+> On Monday the 14th, thirty Seton Hall students sat across from executives in entertainment,
+> culture and business at a private members' club in Manhattan. Not a panel. Forty-five minutes,
+> one-on-one, and every student named a concrete next step before they left the room.
+>
+> We're building the board that runs the next one.
+>
+> Unity Trendsetters is opening five positions for 2026–27. Every seat owns exactly one thing and
+> is measured on exactly one number. There are no general-membership titles on this board.
+>
+> Executive Vice President
+> Secretary & Treasurer
+> Director of Guest Relations & Membership
+> Director of Marketing & Media
+> Head of Communications
+>
+> One of them decides whether the club exists. Guest Relations & Membership books the executives
+> and owns the student side end to end — no confirmed guests, no event; nobody chasing the room,
+> no room. It's the biggest seat on the board at roughly 7–9 hours a week, and we're saying that
+> before you apply rather than after.
+>
+> Two minutes to apply: your name, which seat, and why that one. Use your Seton Hall email.
+> https://forms.gle/44bX4S6dSUKa7hM79
+>
+> Applications close Sunday, September 27, 11:59 PM. Interviews are a 20-minute conversation the
+> week of the 29th — we'll email you to set a time.
+
+"We'll email you to set a time" is true with or without the grid, because the form already
+collects the email. It promises nothing the page doesn't do.
+
+## Version B — post this INSTEAD once `addAvailabilityAndEduGate()` has run
+
+Identical to Version A except the last two lines:
+
+> Two minutes to apply: your name, which seat, why that one, and when you're free that week.
+> Use your .edu address — the form only accepts one.
+> https://forms.gle/44bX4S6dSUKa7hM79
+>
+> Applications close Sunday, September 27, 11:59 PM. Interviews are a 20-minute conversation the
+> week of September 29 – October 2; you tick your availability on the form and we send the
+> calendar invite.
+
+Verify before posting B: reload the form and confirm (a) a grid titled *When are you free that
+week?* exists, and (b) `me@gmail.com` is rejected. Both were checked on 09-18 at 15:45 and both
+failed.
+
+## The recommendation
+
+Run the script — it is one idempotent function and the `.edu` gate is what keeps the responses
+sheet from filling with personal gmails you then can't verify are students. Then post B.
+**But do not let that trade another day.** The post is already four days behind the 09-14 recap
+photograph that is doing the arguing, and the form closes on the 27th. If the Apps Script consent
+is going to be a fight tonight, post A and move on — A loses nothing but the self-service
+scheduling convenience.
+
+Unchanged and still owed before either version ships: **ask each 09-14 guest for permission before
+tagging them.** Attending is not endorsing a recruitment drive.
