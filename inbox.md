@@ -222,3 +222,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-09-17 18:15] hunter ran — JARVIS/wiki/raw/agents/hunter/2026-09-17-the-sweeps-only-net-new-was-already-killed.md (turns=12, cost=$11.1019)
 [2026-09-17 18:15] ferrari ran — JARVIS/wiki/raw/agents/ferrari/2026-09-17-erly-format-vs-follower-count-decode.md (turns=9, cost=$6.7052)
 [2026-09-17 20:24] kenny ran — areas\personal\kenny\podcast-brief.md (turns=9, cost=$0.6994)
+- [2026-09-17 20:25] feed-puller dropped 5 new clipping(s) into the triage queue

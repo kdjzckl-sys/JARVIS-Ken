@@ -4,6 +4,18 @@ Chronological, append-only. Ingests, syntheses-filed-back-from-query, and lint p
 
 Entry format — keep the `## [YYYY-MM-DD] <action> | <subject>` prefix consistent so the log stays grep-able: `grep "^## \[" log.md | tail -10`.
 
+## [2026-09-17] ingest | ASLEval: Measuring Privacy Exposure Displacement in LLM Agent Sessions (arXiv:2609.18864)
+
+- New source page: `pages/sources/2026-09-17-asleval-measuring-privacy-exposure-displacement-in-llm-agent.md` — introduces privacy exposure displacement (mismatch between local evaluation proxy and target-grounded session exposure across all visible exits); ASLEval framework (pre-registered target set + visible-exit enumeration + diagnostic-only internal traces); **load-bearing**: expected-outlet-only view misses 46.9% of exposure recovered by visible-exit union; paper #143 in JARVIS cluster; Auctus delivery surface #69; D66 in [[agentic-evaluation]]; 25th instance of [[eval-safety-gap]]
+- Created: `pages/concepts/privacy-exposure-displacement.md` — founding concept page; three displacement sources; ASLEval framework; three-surface model synthesized with [[multi-agent-llm-privacy]]; privacy-utility tension; links to [[auctus-systems-and-ops]], [[jarvis]], [[multi-agent-llm-privacy]], [[eval-safety-gap]], [[llm-agent-isolation-taxonomy]]
+- Updated: `pages/concepts/multi-agent-llm-privacy.md` — added fourth source; new section "Session-boundary completeness failure (ASLEval)" + synthesized "Three-surface model" (channel leakage / retrieval-time / session-boundary); updated frontmatter (sources, tags, last_updated); added [[privacy-exposure-displacement]] and [[llm-agent-isolation-taxonomy]] to Related
+- Updated: `pages/concepts/agentic-evaluation.md` — added source-id to frontmatter sources list (D66)
+- Updated: `pages/concepts/eval-safety-gap.md` — added source-id to frontmatter sources list (25th instance)
+- Updated: `pages/entities/auctus-systems-and-ops.md` — source-id added to frontmatter; HTML comment block prepended (Auctus delivery surface #69 — visible-exit-union privacy audit required; expected-outlet-only gate is structurally incomplete)
+- Updated: `pages/entities/jarvis.md` — source-id added to frontmatter
+- Updated: `index.md` — new source entry (paper #143, newest-first above social-laws); new [[privacy-exposure-displacement]] concept entry (alphabetical under P)
+- §4a check: source page → [[auctus-systems-and-ops]] ✓ (entity, first Connections link) + [[jarvis]] ✓ (entity, second link); [[privacy-exposure-displacement]] → [[auctus-systems-and-ops]] ✓ + [[jarvis]] ✓ (entity links in Related); [[multi-agent-llm-privacy]] already linked to [[auctus-systems-and-ops]] ✓ + [[jarvis]] ✓; reverse links: both entity pages carry new source-id in frontmatter ✓; no orphans
+
 ## [2026-09-17] ingest | Social Laws for Multi-agent Coordination in Stochastic Environments (arXiv:2609.18929)
 
 - New source page: `pages/sources/2026-09-17-social-laws-for-multi-agent-coordination-in-stochastic-envir.md` — extends social-law formalism from deterministic goal-based to stochastic reward-based multi-agent environments; introduces α-robustness (guaranteed utility each agent retains under a social law assuming all comply); robustness verification reduces to solving a series of MDPs; paper #142 in JARVIS cluster; Auctus delivery surface #68

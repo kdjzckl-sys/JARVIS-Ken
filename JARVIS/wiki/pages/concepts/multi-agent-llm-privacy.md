@@ -2,11 +2,11 @@
 title: Multi-Agent LLM Privacy
 type: concept
 created: 2026-06-16
-last_updated: 2026-06-16
-sources: [2026-06-16-agentleak-a-benchmark-for-internal-channel-privacy-leakage-i, 2026-06-16-dynadebate-breaking-homogeneity-in-multi-agent-debate, 2026-06-24-privacy-preserving-rag-via-multi-agent-semantic-rewriting-ac]
-tags: [multi-agent, llm, privacy, security, rag]
+last_updated: 2026-09-17
+sources: [2026-06-16-agentleak-a-benchmark-for-internal-channel-privacy-leakage-i, 2026-06-16-dynadebate-breaking-homogeneity-in-multi-agent-debate, 2026-06-24-privacy-preserving-rag-via-multi-agent-semantic-rewriting-ac, 2026-09-17-asleval-measuring-privacy-exposure-displacement-in-llm-agent]
+tags: [multi-agent, llm, privacy, security, rag, evaluation, session-boundary]
 status: stub
-last_updated: 2026-06-24
+last_updated: 2026-09-17
 ---
 
 # Multi-Agent LLM Privacy
@@ -40,16 +40,35 @@ Proposed fix: multi-agent semantic rewriting (privacy extraction → semantic an
 1. **Retrieval-time leakage** — malicious prompts elicit PII from retrieved content → mitigate with semantic rewriting preprocessing
 2. **Channel leakage** (AgentLeak) — PII leaks through C2 inter-agent messages at 68.8% → mitigate with channel-level audit
 
+## Session-boundary completeness failure (ASLEval, 2026-09-17)
+
+arXiv:2609.18864 introduces [[privacy-exposure-displacement]]: the mismatch between a local evaluation proxy (single exit) and target-grounded session exposure across all visible exits. Core finding: **expected-outlet-only view misses 46.9% of exposure recovered by the visible-exit union**. This is the third distinct privacy surface in multi-agent systems, orthogonal to channel leakage and RAG sanitization.
+
+ASLEval's three-part design: pre-registered hidden target set (removes moving-goalposts) + enumeration of all declared visible exits (completeness gate) + internal traces reserved for diagnosis (early-warning signal). Schema-aligned internal evidence precedes visible exposure at the request/probe level — internal trace monitoring is the advance warning mechanism.
+
+Privacy-utility tradeoff confirmed: reducing model-visible returns limits exposure paths but eliminates normal task success.
+
+## Three-surface model (synthesized)
+
+1. **Channel leakage** (AgentLeak): inter-agent messages (C2) leak at 68.8% vs 27.2% final output — internal channels dominate in coordinator-worker architectures
+2. **Retrieval-time leakage** (privacy-preserving RAG): malicious prompts elicit PII from retrieved context at the RAG boundary
+3. **Session-boundary completeness failure** (ASLEval): even output-layer audits covering all final responses miss ~47% of session exposure by ignoring non-designated visible exits
+
+Each surface requires separate mitigation: channel auditing, retrieval sanitization, and visible-exit-union enumeration respectively. None substitutes for the others.
+
 ## Related
 
-- [[jarvis]] — entity; runs multi-agent coordinator-worker dispatch (Mercedes / BMW / Aston / Ultron / Ford / etc.)
-- [[auctus-systems-and-ops]] — entity; builds multi-agent client deliverables
+- [[jarvis]] — entity; JARVIS dispatch layer is a session-boundary target for all three surfaces; internal trace monitoring is the early-warning signal for channel + session-boundary leakage
+- [[auctus-systems-and-ops]] — entity; builds multi-agent client deliverables; visible-exit-union audit required on all enterprise deployments
+- [[privacy-exposure-displacement]] — founding concept for the session-boundary completeness surface; fourth source of this page
 - [[privacy-preserving-rag]] — sibling concept; covers the retrieval-time attack vector in detail
+- [[llm-agent-isolation-taxonomy]] — five-boundary taxonomy; visible exits correspond to the crossing points across those boundaries
+- [[eval-safety-gap]] — ASLEval is the 25th instance; privacy-specific proxy-target divergence (expected outlet vs. visible-exit union)
 - [[llm-sycophancy]] — sibling concept in the LLM behavioral-risk space
-- [[multi-agent-debate]] — sibling concept; DynaDebate covers the reasoning-homogeneity failure mode in the same class of systems (debate degenerates to majority voting without path diversity)
+- [[multi-agent-debate]] — sibling concept; reasoning-homogeneity failure mode in the same architectural class
 - [[2026-06-16-agentleak-a-benchmark-for-internal-channel-privacy-leakage-i]] — primary source on channel leakage (abstract only)
-- [[2026-06-16-dynadebate-breaking-homogeneity-in-multi-agent-debate]] — sibling source; different failure mode (homogeneity) in the same architectural space
 - [[2026-06-24-privacy-preserving-rag-via-multi-agent-semantic-rewriting-ac]] — second source; retrieval-time sanitization defense
+- [[2026-09-17-asleval-measuring-privacy-exposure-displacement-in-llm-agent]] — fourth source; session-boundary completeness failure + visible-exit-union requirement
 
 # TODO: source needed
-Full paper (arXiv:2602.11510) not yet clipped — abstract only. Ingest the methods and results sections for channel definitions (C3, C4, C6, C7) and per-domain breakdowns.
+Full paper AgentLeak (arXiv:2602.11510) not yet clipped — abstract only. Ingest the methods and results sections for channel definitions (C3, C4, C6, C7) and per-domain breakdowns.
