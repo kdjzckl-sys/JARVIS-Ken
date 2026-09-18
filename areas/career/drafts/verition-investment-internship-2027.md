@@ -8,10 +8,10 @@ score: 82
 closes: ""
 days_left: none stated
 apply_url: https://www.verition.com/open-positions?gh_jid=5214825007
-cv_variant: "FINANCE"
-cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - FINANCE.pdf"
+cv_variant: "BUY SIDE"
+cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - BUY SIDE.pdf"
 source_role_file: areas/career/roles/verition-investment-internship-2027.md
-generated: 2026-09-17
+generated: 2026-09-18
 review: pending
 reviewed_on: ""
 submitted: ""
@@ -28,7 +28,7 @@ _(write here - this section is yours and survives every regeneration)_
 
 ## Attach this resume
 
-- **FINANCE** - `C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - FINANCE.pdf`
+- **BUY SIDE** - `C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - BUY SIDE.pdf`
 - Routed by `bin/career/cv_route.py` from `areas/career/profile.yml`; exists on disk.
 
 ## Form answers (from profile.yml)
@@ -72,12 +72,12 @@ Norwalk, CT only if you would actually commute there) · GPA: **3.9** · Expecte
 in the sense they mean; Garda Rates/Credit are, once submitted) · Attestation: **read it and
 agree — it binds the interview stages, not the application text.**
 
-**CV to attach:** `Lionel, Kenneth Resume - FINANCE.pdf` from
+**CV to attach:** `Lionel, Kenneth Resume - BUY SIDE.pdf` from
 `C:\Users\lionelke\Downloads\resume-2026-08\`. ATS: hard checks PASS 2026-09-03 (text layer 5,059
 chars; all four contact fields parse; section order intact). 40% coverage; misses are the fund's
 own vocabulary.
 
-### Resume bullets — the FINANCE PDF carries these; read order for a PM
+### Resume bullets — the BUY SIDE PDF carries these; read order for a PM
 
 - **Co-Vice President, Hall Street Fund** (student-managed investment fund) — oversee the pitch
   process; produce healthcare-sector equity research; authored the thesis behind a **200-share

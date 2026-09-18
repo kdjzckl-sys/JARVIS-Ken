@@ -110,7 +110,7 @@ def master(pt=FIT_DEFAULT, drop=("prim",), cyc="short", unity="short", hsf="two"
 
 
 # ------------------------------------------------- FINANCE (MARKETS + IB/M&A)
-def finance(pt=FIT_DEFAULT, hfc="full", hsf="markets", drop=()):
+def finance(pt=FIT_DEFAULT, hfc="full", hsf="markets", drop=("prim",)):
     """MARKETS S&T and IB M&A merged (2026-09-01, Kenneth's call). One finance
     resume, not two.
 
@@ -284,7 +284,7 @@ def founder(pt=FIT_DEFAULT, fomc="full"):
 
 
 # ------------------------------------------------------- S&T / MARKETS
-def markets(pt=FIT_DEFAULT, drop=("shufin",), hsf="markets", hfc="full", fomc="two"):
+def markets(pt=FIT_DEFAULT, drop=("shufin", "prim"), hsf="markets", hfc="full", fomc="two"):
     """The 17 s-and-t roles plus the 18 quant ones: Citi Markets S&T, Evercore
     Equities, the three Fed internships, Goldman Emerging Leaders, JPM, Morgan
     Stanley Early Insights, Deutsche Bank FIC, Blackstone Future Leaders.
@@ -360,7 +360,7 @@ def markets(pt=FIT_DEFAULT, drop=("shufin",), hsf="markets", hfc="full", fomc="t
 
 
 # --------------------------------------------------- INVESTMENT BANKING
-def banking(pt=FIT_DEFAULT, drop=(), hfc="full"):
+def banking(pt=FIT_DEFAULT, drop=("prim",), hfc="full"):
     """The 9 ib roles: Evercore Strategic Advisory M&A, PwC Deals financial due
     diligence, Santander CIB (both), Truist Securities IB, Stifel, Nomura,
     Houlihan Lokey corp dev.

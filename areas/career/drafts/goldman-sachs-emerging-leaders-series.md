@@ -6,12 +6,12 @@ role_status: open
 eligible: yes
 score: 87
 closes: 2026-10-04
-days_left: 17
+days_left: 16
 apply_url: https://recruiting360.avature.net/candidates/Projectdetailinvitations?projectId=26455
-cv_variant: "FINANCE"
-cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - FINANCE.pdf"
+cv_variant: "S&T"
+cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - S&T.pdf"
 source_role_file: areas/career/roles/goldman-sachs-emerging-leaders-series.md
-generated: 2026-09-17
+generated: 2026-09-18
 review: pending
 reviewed_on: ""
 submitted: ""
@@ -28,7 +28,7 @@ _(write here - this section is yours and survives every regeneration)_
 
 ## Attach this resume
 
-- **FINANCE** - `C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - FINANCE.pdf`
+- **S&T** - `C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - S&T.pdf`
 - Routed by `bin/career/cv_route.py` from `areas/career/profile.yml`; exists on disk.
 
 ## Form answers (from profile.yml)
@@ -56,7 +56,7 @@ _(write here - this section is yours and survives every regeneration)_
 ### Header
 **Goldman Sachs · 2026 Emerging Leaders Series · closes Sunday 2026-10-04, 11:59pm ET · 26 days.**
 **Time to submit: ~25 minutes** — create the Avature profile (~5 min), paste the resume fields,
-upload the FINANCE PDF, select the track, paste the answers below. **The answers are the work and
+upload the S&T PDF, select the track, paste the answers below. **The answers are the work and
 they are already written.**
 
 ### Where to apply
@@ -66,7 +66,7 @@ they are already written.**
 Management. The essays below are written for that track; choosing another makes them incoherent.
 
 ### CV variant + ATS result
-**Attach `C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - FINANCE.pdf`.**
+**Attach `C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - S&T.pdf`.**
 
 **ATS: PASS (2026-09-08), exit 0.** All five hard checks green — text layer present (5,059 chars,
 1 page, via pypdf), name, email, phone and LinkedIn all readable by the parser; section structure

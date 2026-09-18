@@ -8,10 +8,10 @@ score: 85
 closes: ""
 days_left: none stated
 apply_url: https://job-boards.greenhouse.io/point72/jobs/8730093002
-cv_variant: "FINANCE"
-cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - FINANCE.pdf"
+cv_variant: "BUY SIDE"
+cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - BUY SIDE.pdf"
 source_role_file: areas/career/roles/point72-academy-coffee-chats-2029.md
-generated: 2026-09-17
+generated: 2026-09-18
 review: pending
 reviewed_on: ""
 submitted: ""
@@ -28,7 +28,7 @@ _(write here - this section is yours and survives every regeneration)_
 
 ## Attach this resume
 
-- **FINANCE** - `C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - FINANCE.pdf`
+- **BUY SIDE** - `C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - BUY SIDE.pdf`
 - Routed by `bin/career/cv_route.py` from `areas/career/profile.yml`; exists on disk.
 
 ## Form answers (from profile.yml)
@@ -70,7 +70,7 @@ definition today. **No essays, no cover letter, no short answers.**
 | Preferred First Name *(optional)* | leave blank |
 | Email | lionelke@shu.edu |
 | Phone | 917-703-1115 |
-| Resume/CV *(required, file)* | `Lionel, Kenneth Resume - FINANCE.pdf` in `C:\Users\lionelke\Downloads\resume-2026-08\` |
+| Resume/CV *(required, file)* | `Lionel, Kenneth Resume - BUY SIDE.pdf` in `C:\Users\lionelke\Downloads\resume-2026-08\` |
 | **Academic transcript** *(required, file)* | **HE MUST SUPPLY THIS — see below** |
 | Current score/GPA *(dropdown)* | 3.9 |
 | Maximum possible score/GPA *(dropdown)* | 4.0 |

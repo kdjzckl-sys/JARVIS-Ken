@@ -215,3 +215,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [?] 2026-09-17 13:32 -- chat captures: "hey jarvis, whats new" / "ok what are the status on projects, etc" (in-session questions, not routable inbox items)
 [?] 2026-09-17 20:38 -- ambient voice: "and it still depends on how it ends." (no context)
 [?] 2026-09-18 11:05 -- ambient voice: "So we're going to move into chapters. Today we're really going to move into categories, too." (possibly on a call; no routable work intent)
+[2026-09-18 16:15] inbox-processor ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\inbox-processor\2026-09-18T16-10-35.log) (turns=10, cost=$0.8987)

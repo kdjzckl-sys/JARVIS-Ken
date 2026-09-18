@@ -8,10 +8,10 @@ score: 87
 closes: ""
 days_left: none stated
 apply_url: https://hl.wd1.myworkdayjobs.com/Campus/job/New-York-NY-USA/Summer-2027-Research-Intern--Portfolio-Valuation--New-York_R3535
-cv_variant: "FINANCE"
-cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - FINANCE.pdf"
+cv_variant: "BUY SIDE"
+cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - BUY SIDE.pdf"
 source_role_file: areas/career/roles/houlihan-lokey-portfolio-valuation-intern-2027.md
-generated: 2026-09-17
+generated: 2026-09-18
 review: pending
 reviewed_on: ""
 submitted: ""
@@ -28,7 +28,7 @@ _(write here - this section is yours and survives every regeneration)_
 
 ## Attach this resume
 
-- **FINANCE** - `C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - FINANCE.pdf`
+- **BUY SIDE** - `C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - BUY SIDE.pdf`
 - Routed by `bin/career/cv_route.py` from `areas/career/profile.yml`; exists on disk.
 
 ## Form answers (from profile.yml)
@@ -60,7 +60,7 @@ setup the first time.
 **Apply at:**
 https://hl.wd1.myworkdayjobs.com/Campus/job/New-York-NY-USA/Summer-2027-Research-Intern--Portfolio-Valuation--New-York_R3535
 
-**CV to attach: `Lionel, Kenneth Resume - FINANCE.pdf`** from
+**CV to attach: `Lionel, Kenneth Resume - BUY SIDE.pdf`** from
 `C:\Users\lionelke\Downloads\resume-2026-08\`. **ATS: PASS.** **This is what the FINANCE variant
 exists for** — it leads with Acquisition Network, the Hall Street Fund and the Point72 case
 study, and it carries the Banner Finance / Unimarket line that maps onto the working-papers

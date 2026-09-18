@@ -8,10 +8,10 @@ score: 46
 closes: ""
 days_left: none stated
 apply_url: https://citi.wd5.myworkdayjobs.com/2/job/New-York-New-York-United-States/Markets---Sales-and-Trading--Summer-Analyst--New-York-City---US--2027_25928736
-cv_variant: "FINANCE"
-cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - FINANCE.pdf"
+cv_variant: "S&T"
+cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - S&T.pdf"
 source_role_file: areas/career/roles/citi-markets-sales-trading-summer-analyst-2027.md
-generated: 2026-09-17
+generated: 2026-09-18
 review: pending
 reviewed_on: ""
 submitted: ""
@@ -30,7 +30,7 @@ _(write here - this section is yours and survives every regeneration)_
 
 ## Attach this resume
 
-- **FINANCE** - `C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - FINANCE.pdf`
+- **S&T** - `C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - S&T.pdf`
 - Routed by `bin/career/cv_route.py` from `areas/career/profile.yml`; exists on disk.
 
 ## Form answers (from profile.yml)
@@ -65,11 +65,11 @@ appears and as the spine of any HireVue / recruiter screen.
 **Answers (profile.yml, verified):** Kenneth · Lionel · lionelke@shu.edu · 917-703-1115 ·
 Hoboken, NJ · https://linkedin.com/in/kenneth-lionel73 · Authorized: **Yes** · Sponsorship: **No**.
 
-**CV to attach:** `Lionel, Kenneth Resume - FINANCE.pdf` from
+**CV to attach:** `Lionel, Kenneth Resume - S&T.pdf` from
 `C:\Users\lionelke\Downloads\resume-2026-08\`. ATS: hard checks PASS 2026-09-03 (text layer 5,059
 chars; name, email, phone, LinkedIn all parse; section order intact).
 
-### Resume bullets — the FINANCE PDF already carries these; this is the read order for a Markets screener
+### Resume bullets — the S&T PDF already carries these; this is the read order for a Markets screener
 
 - **Staff Writer, Stillman Exchange** — publish equity and macro research on market-moving events
   — rate decisions, earnings, policy — as concise, thesis-driven analysis on a weekly deadline.

@@ -239,3 +239,45 @@ surveyed. You do not get it here. What you do get, free:
 - **The 6–9 PM window is a proposal** standing in for a class schedule the system cannot see.
 - **The auto-email trigger is built and not installed.** It sends outward-facing mail to students;
   that needs your word, not an inference from "add a booking calendar."
+
+---
+
+# 2026-09-18 16:20 — GRID IS LIVE ON THE FORM
+
+`addAvailabilityGrid()` ran clean against the live form. Execution log:
+`ADDED | rows=4 cols=3 | responses so far=0`. Verified independently by re-fetching
+`forms.gle/44bX4S6dSUKa7hM79` and parsing `FB_PUBLIC_LOAD_DATA_` — the grid is the last question,
+4 rows (`Tue Sep 29 / Wed Sep 30 / Thu Oct 1 / Fri Oct 2`) × 3 columns (`6:00-7:00 / 7:00-8:00 /
+8:00-9:00 PM`), optional. Zero responses existed at the time, so nobody is missing availability.
+
+## What was deliberately NOT done
+
+Scope was the grid and only the grid. Still outstanding, and the post copy must not claim either:
+
+- **The `.edu` gate is NOT applied.** The email field still carries the generic Forms email check
+  and `me@gmail.com` passes today. The post says "use your Seton Hall email" as an instruction,
+  never as a claim that the form rejects anything else.
+- **Helper columns `Interview slot` / `Invite sent` are NOT on the Responses sheet.** So
+  `sendInterviewInvites()` in `interview-scheduler.gs` will not work yet — it finds those columns
+  by header and there are none. That is fine: nothing sends until after the 27th. Run
+  `addAvailabilityAndEduGate()` before the first invite goes out, which does all three.
+
+## The function that is now in the project, and the selector gotcha it fixed
+
+A grid-only `addAvailabilityGrid()` was **prepended to Code.gs** in *The Journey - Exit Survey*
+(project `1Mz-EpG2VBGWSBpZ2xbJEcIjkfLiMREa6YkaToK2BiPwpWT8opPhjklOG`), 37,638 → 39,650 chars.
+FormApp only, so it added no OAuth scope and **no consent prompt appeared** — that is why this was
+a five-minute job rather than a blocked one. If you ever need the calendar half, that WILL re-prompt.
+
+**It was prepended, not appended, and that is the safety fix.** Before this, the first function
+declaration in Code.gs was `rebuildOfficerApplicationShort()` — which wipes and rewrites every
+item — so the IDE's Run selector defaulted to it on every page load, one misplaced click from
+destroying the form. The selector now defaults to the idempotent grid function instead. Do not
+move it back down.
+
+Driven over CDP on port 9222 against the already-open editor tab: `monaco.editor.getModels()`,
+`pushEditOperations` at (1,1), synthetic click on `[aria-label="Save project to Drive"]`,
+`location.reload()`, then confirm the selector reads `addAvailabilityGrid` before clicking
+`[aria-label="Run the selected function"]`. Plain synthetic clicks work on Apps Script, as the
+officer-application runbook already recorded. Playwright is NOT installed for this Python; raw CDP
+over the `websockets` package is what worked.

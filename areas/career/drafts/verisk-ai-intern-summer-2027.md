@@ -6,12 +6,12 @@ role_status: open
 eligible: no
 score: 52
 closes: 2026-10-02
-days_left: 15
+days_left: 14
 apply_url: https://fa-ewmy-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/4682
 cv_variant: "AI FOUNDER"
 cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - AI FOUNDER.pdf"
 source_role_file: areas/career/roles/verisk-ai-intern-summer-2027.md
-generated: 2026-09-17
+generated: 2026-09-18
 review: pending
 reviewed_on: ""
 submitted: ""
@@ -62,7 +62,7 @@ the form — **account creation is Kenneth's, by rule**). Required submission ma
 **CV to attach:** `Lionel, Kenneth Resume - AI FOUNDER.pdf` from
 `C:\Users\lionelke\Downloads\resume-2026-08\`. ATS: hard checks PASS 2026-09-03. **Why not
 FINANCE:** the task default for override packets is FINANCE, but this posting's substantive asks
-are all AI workflows and automations; the FINANCE PDF mentions Auctus in three lines and never
+are all AI workflows and automations; the AI FOUNDER PDF mentions Auctus in three lines and never
 names the stack. Coverage is identical (15%) because the posting's salient terms are process
 words. Attach AI FOUNDER.
 

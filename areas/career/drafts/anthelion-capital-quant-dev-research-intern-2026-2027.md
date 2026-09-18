@@ -8,10 +8,10 @@ score: 48
 closes: ""
 days_left: none stated
 apply_url: https://jobs.ashbyhq.com/anthelioncap/5e2ea37b-2369-474e-b717-c24c60976e96/application
-cv_variant: "FINANCE"
-cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - FINANCE.pdf"
+cv_variant: "S&T"
+cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - S&T.pdf"
 source_role_file: areas/career/roles/anthelion-capital-quant-dev-research-intern-2026-2027.md
-generated: 2026-09-17
+generated: 2026-09-18
 review: pending
 reviewed_on: ""
 submitted: ""
@@ -30,7 +30,7 @@ _(write here - this section is yours and survives every regeneration)_
 
 ## Attach this resume
 
-- **FINANCE** - `C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - FINANCE.pdf`
+- **S&T** - `C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - S&T.pdf`
 - Routed by `bin/career/cv_route.py` from `areas/career/profile.yml`; exists on disk.
 
 ## Form answers (from profile.yml)
@@ -65,15 +65,15 @@ authorization or ability to use OPT"*).
 https://linkedin.com/in/kenneth-lionel73 · Work authorization: **Yes** · Preferred term:
 **Summer 2027 (June–August)**.
 
-**CV to attach:** `Lionel, Kenneth Resume - AI FOUNDER.pdf` from
+**CV to attach:** `Lionel, Kenneth Resume - S&T.pdf` from
 `C:\Users\lionelke\Downloads\resume-2026-08\`. ATS: hard checks PASS 2026-09-03. **Why not
-FINANCE:** the task default for override packets is the FINANCE PDF, but this posting is an
+FINANCE:** the task default for override packets is the S&T PDF, but this posting is an
 engineering gate — the AI FOUNDER variant is the only one carrying *"Next.js, React, TypeScript,
 Node, Python, Postgres/Supabase; multi-agent LLM system design"* and the evidence-gate / intent-
 layer bullets. FINANCE scores 5 points higher on keyword overlap because it repeats "investment"
 and "capital"; that is vocabulary, not evidence. Attach AI FOUNDER.
 
-### Resume bullets — the AI FOUNDER PDF carries these; read order for a quant-dev screener
+### Resume bullets — the S&T PDF carries these; read order for a quant-dev screener
 
 - **Founder, Auctus Systems & Ops** — architected and shipped the outbound system on Next.js, Node
   and Postgres: a multi-agent sourcing, verification and routing pipeline that has produced

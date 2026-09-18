@@ -8,10 +8,10 @@ score: 80
 closes: ""
 days_left: none stated
 apply_url: https://www.optiver.com/join-us/jobs/institutional-sales-and-trading/chicago/quantitative-intern-summer-2027/apply
-cv_variant: "FINANCE"
-cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - FINANCE.pdf"
+cv_variant: "S&T"
+cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - S&T.pdf"
 source_role_file: areas/career/roles/optiver-quantitative-intern-s2027.md
-generated: 2026-09-17
+generated: 2026-09-18
 review: pending
 reviewed_on: ""
 submitted: ""
@@ -28,7 +28,7 @@ _(write here - this section is yours and survives every regeneration)_
 
 ## Attach this resume
 
-- **FINANCE** - `C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - FINANCE.pdf`
+- **S&T** - `C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - S&T.pdf`
 - Routed by `bin/career/cv_route.py` from `areas/career/profile.yml`; exists on disk.
 
 ## Form answers (from profile.yml)
@@ -62,7 +62,7 @@ https://www.optiver.com/join-us/jobs/institutional-sales-and-trading/chicago/qua
 *(Austin runs an identical requisition:*
 `https://www.optiver.com/join-us/jobs/institutional-sales-and-trading/austin/quantitative-intern-summer-2027/`*)*
 
-**CV to attach: `Lionel, Kenneth Resume - FINANCE.pdf`** from
+**CV to attach: `Lionel, Kenneth Resume - S&T.pdf`** from
 `C:\Users\lionelke\Downloads\resume-2026-08\`.
 **ATS: PASS (2026-08-31)** — hard checks green; text layer, name, email, phone and LinkedIn all
 parse.

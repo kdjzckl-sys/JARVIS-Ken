@@ -244,3 +244,46 @@ scheduling convenience.
 
 Unchanged and still owed before either version ships: **ask each 09-14 guest for permission before
 tagging them.** Attending is not endorsing a recruitment drive.
+
+---
+
+# 2026-09-18 16:25 — SHIP THIS. Grid is live; `.edu` gate is not.
+
+Re-audited the live form after `addAvailabilityGrid()` ran. The availability question is on the
+page (4 days × 3 evening blocks, optional, last question). The `.edu` gate was **not** applied —
+out of scope for this pass — so the copy below states the email as an instruction and never as a
+claim that the form rejects anything. Version B above is superseded by this; do not post B.
+
+> On Monday the 14th, thirty Seton Hall students sat across from executives in entertainment,
+> culture and business at a private members' club in Manhattan. Not a panel. Forty-five minutes,
+> one-on-one, and every student named a concrete next step before they left the room.
+>
+> We're building the board that runs the next one.
+>
+> Unity Trendsetters is opening five positions for 2026–27. Every seat owns exactly one thing and
+> is measured on exactly one number. There are no general-membership titles on this board.
+>
+> Executive Vice President
+> Secretary & Treasurer
+> Director of Guest Relations & Membership
+> Director of Marketing & Media
+> Head of Communications
+>
+> One of them decides whether the club exists. Guest Relations & Membership books the executives
+> and owns the student side end to end — no confirmed guests, no event; nobody chasing the room,
+> no room. It's the biggest seat on the board at roughly 7–9 hours a week, and we're saying that
+> before you apply rather than after.
+>
+> Two minutes: your name, which seat, why that one, and when you're free that week. Use your
+> Seton Hall email.
+> https://forms.gle/44bX4S6dSUKa7hM79
+>
+> Applications close Sunday, September 27, 11:59 PM. Interviews are a 20-minute conversation the
+> week of September 29 – October 2 — you tick your availability on the form and we send you the
+> invite.
+
+**Image:** a recap photograph from 09-14. Not a graphic.
+**Tags:** every confirmed 09-14 guest — **ask permission first** · John Gaiters · Unity national · Stillman.
+
+Instagram copy is unchanged from the version above except the close line, which becomes:
+`roles, hours, and what each is measured on → link in bio · closes Sun 9/27, 11:59 PM`.

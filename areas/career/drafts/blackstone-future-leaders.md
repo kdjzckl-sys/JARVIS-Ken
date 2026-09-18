@@ -6,12 +6,12 @@ role_status: open
 eligible: yes
 score: 86
 closes: 2026-10-09
-days_left: 22
+days_left: 21
 apply_url: https://blackstone.wd1.myworkdayjobs.com/Blackstone_Campus_Careers/job/New-York/XMLNAME-2026-Blackstone-US-Future-Leaders-Program_45140
-cv_variant: "FINANCE"
-cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - FINANCE.pdf"
+cv_variant: "S&T"
+cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - S&T.pdf"
 source_role_file: areas/career/roles/blackstone-future-leaders.md
-generated: 2026-09-17
+generated: 2026-09-18
 review: pending
 reviewed_on: ""
 submitted: ""
@@ -28,7 +28,7 @@ _(write here - this section is yours and survives every regeneration)_
 
 ## Attach this resume
 
-- **FINANCE** - `C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - FINANCE.pdf`
+- **S&T** - `C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - S&T.pdf`
 - Routed by `bin/career/cv_route.py` from `areas/career/profile.yml`; exists on disk.
 
 ## Form answers (from profile.yml)
@@ -60,7 +60,7 @@ is honest — see the assessment note.
 **Apply at:**
 https://blackstone.wd1.myworkdayjobs.com/Blackstone_Campus_Careers/job/New-York/XMLNAME-2026-Blackstone-US-Future-Leaders-Program_45140
 
-**CV to attach: `Lionel, Kenneth Resume - FINANCE.pdf`** from
+**CV to attach: `Lionel, Kenneth Resume - S&T.pdf`** from
 `C:\\Users\\lionelke\\Downloads\\resume-2026-08\\`. **ATS: PASS (2026-08-31)** — hard checks green.
 
 > ### ⚠ START THIS BEFORE YOU NEED TO. THE DEADLINE IS NOT THE WORK.

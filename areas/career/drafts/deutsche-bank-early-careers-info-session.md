@@ -6,12 +6,12 @@ role_status: open
 eligible: yes
 score: 74
 closes: 2026-10-07
-days_left: 20
+days_left: 19
 apply_url: https://db.recsolu.com/app/collect/event/uTnVHqbf3dEnDrzaHzD28A
-cv_variant: "FINANCE"
-cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - FINANCE.pdf"
+cv_variant: "S&T"
+cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - S&T.pdf"
 source_role_file: areas/career/roles/deutsche-bank-early-careers-info-session.md
-generated: 2026-09-17
+generated: 2026-09-18
 review: pending
 reviewed_on: ""
 submitted: ""
@@ -28,7 +28,7 @@ _(write here - this section is yours and survives every regeneration)_
 
 ## Attach this resume
 
-- **FINANCE** - `C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - FINANCE.pdf`
+- **S&T** - `C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - S&T.pdf`
 - Routed by `bin/career/cv_route.py` from `areas/career/profile.yml`; exists on disk.
 
 ## Form answers (from profile.yml)
@@ -67,7 +67,7 @@ _(write here - this section is yours and survives every regeneration)_
 | 2026-11-10, 4:00pm ET | 2026-11-09, 11:59pm EST | http://db.recsolu.com/app/collect/event/EJKrhIAlovFPiBDmNCs37A |
 | 2026-12-10, 4:00pm ET | 2026-12-09, 11:59pm EST | http://db.recsolu.com/app/collect/event/u79y511PEUz8LpfND-zZgQ |
 
-**CV if the form asks for one:** `Lionel, Kenneth Resume - FINANCE.pdf` from
+**CV if the form asks for one:** `Lionel, Kenneth Resume - S&T.pdf` from
 `C:\Users\lionelke\Downloads\resume-2026-08\`.
 
 ### The answer sheet — every field these DB forms ask, from `profile.yml`

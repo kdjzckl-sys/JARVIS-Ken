@@ -8,10 +8,10 @@ score: 30
 closes: ""
 days_left: none stated
 apply_url: https://blackstone.wd1.myworkdayjobs.com/Blackstone_Campus_Careers/job/New-York/XMLNAME-2027-Blackstone-BXPE-Summer-Analyst_44550
-cv_variant: "FINANCE"
-cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - FINANCE.pdf"
+cv_variant: "S&T"
+cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - S&T.pdf"
 source_role_file: areas/career/roles/blackstone-bxpe-summer-analyst-2027.md
-generated: 2026-09-17
+generated: 2026-09-18
 review: pending
 reviewed_on: ""
 submitted: ""
@@ -30,7 +30,7 @@ _(write here - this section is yours and survives every regeneration)_
 
 ## Attach this resume
 
-- **FINANCE** - `C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - FINANCE.pdf`
+- **S&T** - `C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - S&T.pdf`
 - Routed by `bin/career/cv_route.py` from `areas/career/profile.yml`; exists on disk.
 
 ## Form answers (from profile.yml)
@@ -192,7 +192,7 @@ Hoboken, NJ · lionelke@shu.edu · 917-703-1115.
 
 ### CV variant + ATS result
 
-**`Lionel, Kenneth Resume - FINANCE.pdf`** — `pe-vc` → FINANCE per `profile.yml resume.variants`.
+**`Lionel, Kenneth Resume - S&T.pdf`** — `pe-vc` → FINANCE per `profile.yml resume.variants`.
 
 **ATS: PASS, exit 0, all five hard checks green** — 4,815-char text layer over one page; name, email,
 phone and LinkedIn all parse; section order EDUCATION → PROFESSIONAL EXPERIENCE → EXTRACURRICULAR →

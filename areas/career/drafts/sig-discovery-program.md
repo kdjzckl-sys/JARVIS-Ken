@@ -8,10 +8,10 @@ score: 83
 closes: ""
 days_left: none stated
 apply_url: https://careers-sig.icims.com/jobs/11259/login
-cv_variant: "FINANCE"
-cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - FINANCE.pdf"
+cv_variant: "S&T"
+cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - S&T.pdf"
 source_role_file: areas/career/roles/sig-discovery-program.md
-generated: 2026-09-17
+generated: 2026-09-18
 review: pending
 reviewed_on: ""
 submitted: ""
@@ -28,7 +28,7 @@ _(write here - this section is yours and survives every regeneration)_
 
 ## Attach this resume
 
-- **FINANCE** - `C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - FINANCE.pdf`
+- **S&T** - `C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - S&T.pdf`
 - Routed by `bin/career/cv_route.py` from `areas/career/profile.yml`; exists on disk.
 
 ## Form answers (from profile.yml)
@@ -86,13 +86,13 @@ University, Stillman School of Business · Bachelor of Science, Mathematical Fin
 4.0 · Expected graduation **May 2029** · Authorized to work in the US: **Yes** · Sponsorship now
 or future: **No** · EEO self-identification, date of birth: **his to enter** (`kenneth_only`).
 
-**CV to attach:** `Lionel, Kenneth Resume - FINANCE.pdf` from
+**CV to attach:** `Lionel, Kenneth Resume - S&T.pdf` from
 `C:\Users\lionelke\Downloads\resume-2026-08\` (built 2026-09-02 23:08). **ATS 2026-09-03: hard
 checks PASS** — text layer 5,059 chars, name/email/phone/LinkedIn all parse, section order
 intact. Keyword coverage 33.3%; the misses are the posting's own nouns ("susquehanna", "sales",
 "trading", "spring") and are not claims to add.
 
-### Resume bullets — already on the FINANCE PDF, listed here so he can see what the reader sees
+### Resume bullets — already on the S&T PDF, listed here so he can see what the reader sees
 
 - Oversee the Hall Street Fund's pitch process and set the agenda for general meetings; interview incoming analysts alongside the Presidents; run its speaker events, office visits, and networking nights. *(Co-Vice President, student-managed fund)*
 - Produce healthcare-sector equity research and pitch investment ideas to the investment committee; authored the thesis behind a 200-share allocation to Merck & Co.

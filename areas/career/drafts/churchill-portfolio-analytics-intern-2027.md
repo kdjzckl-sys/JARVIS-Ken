@@ -6,12 +6,12 @@ role_status: open
 eligible: yes
 score: 84
 closes: 2026-09-23
-days_left: 6
+days_left: 5
 apply_url: https://tiaa.wd1.myworkdayjobs.com/Search/job/New-York-NY-USA/Churchill-Summer-Internship--Portfolio-Analytics_R260800505-1
-cv_variant: "FINANCE"
-cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - FINANCE.pdf"
+cv_variant: "BUY SIDE"
+cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - BUY SIDE.pdf"
 source_role_file: areas/career/roles/churchill-portfolio-analytics-intern-2027.md
-generated: 2026-09-17
+generated: 2026-09-18
 review: pending
 reviewed_on: ""
 submitted: ""
@@ -28,7 +28,7 @@ _(write here - this section is yours and survives every regeneration)_
 
 ## Attach this resume
 
-- **FINANCE** - `C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - FINANCE.pdf`
+- **BUY SIDE** - `C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - BUY SIDE.pdf`
 - Routed by `bin/career/cv_route.py` from `areas/career/profile.yml`; exists on disk.
 
 ## Form answers (from profile.yml)
@@ -60,7 +60,7 @@ it Workday account setup the first time.
 **Apply at:**
 https://tiaa.wd1.myworkdayjobs.com/Search/job/New-York-NY-USA/Churchill-Summer-Internship--Portfolio-Analytics_R260800505-1
 
-**CV to attach: `Lionel, Kenneth Resume - FINANCE.pdf`.** **ATS: PASS.**
+**CV to attach: `Lionel, Kenneth Resume - BUY SIDE.pdf`.** **ATS: PASS.**
 **Attach FINANCE and not AI FOUNDER even though the posting names Python** — FINANCE carries
 Python on its skills line *and* leads with Acquisition Network, the Hall Street Fund and the Li
 Auto model, which is what a portfolio-analytics screener is reading for. AI FOUNDER buries all

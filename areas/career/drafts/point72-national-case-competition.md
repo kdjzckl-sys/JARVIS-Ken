@@ -6,12 +6,12 @@ role_status: open
 eligible: yes
 score: 84
 closes: 2026-10-01
-days_left: 14
+days_left: 13
 apply_url: https://job-boards.greenhouse.io/point72/jobs/8726366002
-cv_variant: "FINANCE"
-cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - FINANCE.pdf"
+cv_variant: "BUY SIDE"
+cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - BUY SIDE.pdf"
 source_role_file: areas/career/roles/point72-national-case-competition.md
-generated: 2026-09-17
+generated: 2026-09-18
 review: pending
 reviewed_on: ""
 submitted: ""
@@ -28,7 +28,7 @@ _(write here - this section is yours and survives every regeneration)_
 
 ## Attach this resume
 
-- **FINANCE** - `C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - FINANCE.pdf`
+- **BUY SIDE** - `C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - BUY SIDE.pdf`
 - Routed by `bin/career/cv_route.py` from `areas/career/profile.yml`; exists on disk.
 
 ## Form answers (from profile.yml)
@@ -59,7 +59,7 @@ _(write here - this section is yours and survives every regeneration)_
 
 **Register at:** https://boards.greenhouse.io/point72/jobs/8726366002
 
-**CV to attach: `Lionel, Kenneth Resume - FINANCE.pdf`.** **ATS: PASS (2026-08-31).**
+**CV to attach: `Lionel, Kenneth Resume - BUY SIDE.pdf`.** **ATS: PASS (2026-08-31).**
 
 ### ⭐ STEP ONE, AND IT IS THE ONLY STEP THAT HAS A LEAD TIME: FIND 1–3 TEAMMATES
 

@@ -8,10 +8,10 @@ score: 82
 closes: rolling
 days_left: rolling
 apply_url: https://job-boards.greenhouse.io/gardacp/jobs/6163540004
-cv_variant: "FINANCE"
-cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - FINANCE.pdf"
+cv_variant: "BUY SIDE"
+cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - BUY SIDE.pdf"
 source_role_file: areas/career/roles/garda-credit-trading-analyst-intern-s2027.md
-generated: 2026-09-17
+generated: 2026-09-18
 review: pending
 reviewed_on: ""
 submitted: ""
@@ -28,7 +28,7 @@ _(write here - this section is yours and survives every regeneration)_
 
 ## Attach this resume
 
-- **FINANCE** - `C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - FINANCE.pdf`
+- **BUY SIDE** - `C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - BUY SIDE.pdf`
 - Routed by `bin/career/cv_route.py` from `areas/career/profile.yml`; exists on disk.
 
 ## Form answers (from profile.yml)
@@ -59,7 +59,7 @@ _(write here - this section is yours and survives every regeneration)_
 **Answers:** Kenneth · Lionel · lionelke@shu.edu · 917-703-1115 ·
 https://linkedin.com/in/kenneth-lionel73 · Website blank · Authorized **Yes** · Sponsorship **No**.
 
-**CV to attach:** `Lionel, Kenneth Resume - FINANCE.pdf` (`C:\Users\lionelke\Downloads\resume-2026-08\`).
+**CV to attach:** `Lionel, Kenneth Resume - BUY SIDE.pdf` (`C:\Users\lionelke\Downloads\resume-2026-08\`).
 
 ### Cover letter — paste
 

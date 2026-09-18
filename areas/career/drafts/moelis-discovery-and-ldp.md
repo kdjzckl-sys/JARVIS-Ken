@@ -6,12 +6,12 @@ role_status: open
 eligible: yes
 score: 58
 closes: 2026-11-13
-days_left: 57
+days_left: 56
 apply_url: https://moelis-careers.tal.net/vx/lang-en-GB/mobile-0/brand-2/candidate/jobboard/vacancy/1/adv/
-cv_variant: "FINANCE"
-cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - FINANCE.pdf"
+cv_variant: "IB"
+cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - IB.pdf"
 source_role_file: areas/career/roles/moelis-discovery-and-ldp.md
-generated: 2026-09-17
+generated: 2026-09-18
 review: pending
 reviewed_on: ""
 submitted: ""
@@ -28,7 +28,7 @@ _(write here - this section is yours and survives every regeneration)_
 
 ## Attach this resume
 
-- **FINANCE** - `C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - FINANCE.pdf`
+- **IB** - `C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - IB.pdf`
 - Routed by `bin/career/cv_route.py` from `areas/career/profile.yml`; exists on disk.
 
 ## Form answers (from profile.yml)
@@ -80,7 +80,7 @@ TalentLink candidate fields; the answers are below. Anything past them is his at
 | LinkedIn | https://linkedin.com/in/kenneth-lionel73 |
 | Work authorization | Yes; no sponsorship now or in future |
 | Sessions | Register for all seven; the four that matter are marked below |
-| Resume, if the form takes one | `Lionel, Kenneth Resume - FINANCE.pdf` (`C:\Users\lionelke\Downloads\resume-2026-08\`, ATS hard checks PASS 2026-09-03) |
+| Resume, if the form takes one | `Lionel, Kenneth Resume - IB.pdf` (`C:\Users\lionelke\Downloads\resume-2026-08\`, ATS hard checks PASS 2026-09-03) |
 | How did you hear | Moelis careers site |
 | EEO / self-ID | his to enter (`kenneth_only`) |
 
