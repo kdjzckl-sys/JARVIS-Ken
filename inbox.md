@@ -245,3 +245,5 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-09-18 14:40] chairman ran — JARVIS/wiki/raw/agents/chairman/2026-09-18-executive-brief.md (turns=28, cost=$2.0812)
 [2026-09-18 15:04] Vision→Ultron (Wire 2): allowlist-vs-denylist-fail-direction applies to jarvis, auctus, alt-ego — consider a focused mini-audit for this class. Brief: JARVIS/wiki/raw/agents/vision/2026-09-18-allowlist-vs-denylist-fail-direction.md
 [2026-09-18 15:06] vision ran — JARVIS/wiki/raw/agents/vision/2026-09-18-allowlist-vs-denylist-fail-direction.md (turns=17, cost=$5.7728)
+[2026-09-18 15:24] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-09-18-markets-preclose.md (turns=6, cost=$1.326)
+[2026-09-18 15:25] chairman SKIPPED — daily budget $2 hit (today: $2.08124235)
