@@ -12,20 +12,26 @@
  * 2026-09-18 (rev 2): TWO days only, Mon Sep 28 and Wed Sep 30, hourly 8AM-8PM.
  * AXES ARE FLIPPED from rev 1 and that is deliberate. Rows are TIME BLOCKS and
  * columns are DAYS, because 12 hourly columns is a horizontal-scroll mess on a
- * phone and these get filled on phones. 12 rows x 2 columns fits. The grid stays
+ * phone and these get filled on phones. 10 rows x 2 columns fits. The grid stays
  * OPTIONAL: on a Forms checkbox grid "required" means every ROW needs a tick, and
- * with time blocks as rows that would demand a student be free all twelve hours.
+ * with time blocks as rows that would demand a student be free every hour.
  * Anything reading the Responses sheet must expect headers of the form
  * "When are you free that week? [8-9 AM]" -- see availabilityWarning_() in
  * interview-scheduler.gs, which was rewritten to match.
+ *
+ * 2026-09-18 (rev 3): 11 AM-12 PM and 2-3 PM REMOVED. The blocks are therefore NO
+ * LONGER CONTIGUOUS -- they skip 11 and 14 on the 24-hour clock. Anything mapping a
+ * clock hour to a row label must LOOK IT UP, never index by (hour - 8); that
+ * arithmetic was correct in rev 2 and is silently wrong now. blockForHour_() in
+ * interview-scheduler.gs carries the paired GRID_BLOCK_HOURS array for this.
  */
 function addAvailabilityGrid() {
   var FORM_ID = '1xsqdBy1U-oRNpvg9_MiHoRq5VIBZNaejz4RrSFnh3zQ';
   var TITLE   = 'When are you free that week?';
   var DAYS    = ['Mon Sep 28', 'Wed Sep 30'];
-  var BLOCKS  = ['8-9 AM', '9-10 AM', '10-11 AM', '11 AM-12 PM',
-                 '12-1 PM', '1-2 PM', '2-3 PM', '3-4 PM',
-                 '4-5 PM', '5-6 PM', '6-7 PM', '7-8 PM'];
+  var BLOCKS  = ['8-9 AM', '9-10 AM', '10-11 AM',
+                 '12-1 PM', '1-2 PM',
+                 '3-4 PM', '4-5 PM', '5-6 PM', '6-7 PM', '7-8 PM'];
 
   var form = FormApp.openById(FORM_ID);
 
@@ -46,6 +52,7 @@ function addAvailabilityGrid() {
       .setRequired(false);
 
   var msg = action + ' | rows(blocks)=' + BLOCKS.length + ' cols(days)=' + DAYS.length +
+            ' | blocks=' + BLOCKS.join(', ') +
             ' | responses so far=' + form.getResponses().length +
             ' | ' + form.getPublishedUrl();
   Logger.log(msg);

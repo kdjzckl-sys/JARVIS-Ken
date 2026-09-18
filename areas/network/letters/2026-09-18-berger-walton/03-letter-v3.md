@@ -2,7 +2,7 @@ Dear Ms. Walton,
 
 There is a crystal in a warehouse outside Seattle that I think belongs in Arkansas.
 
-You have no reason to take a stranger's word about his own rocks, so let me open with what your curators can check in an afternoon. Three of my formations stand in the Hooker Hall at the Smithsonian, arranged around the Hope Diamond. The Yale Peabody holds others. I bought my first crystal in a Wyoming rock shop in 1968, on a break from medical school, and I have been at it since.
+You have no reason to take a stranger's word about his own rocks, so let me open with what your curators can check in an afternoon. Three of my formations stand in the Harry Winston Gallery at the Smithsonian, arranged around the Hope Diamond. The Yale Peabody holds others. I bought my first crystal in a Wyoming rock shop in 1968, on a break from medical school, and I have been at it since.
 
 I also know that Arkansas quartz is not news to you. The Holy Grail came onto your campus out of Garland County, and it is a larger and more famous stone than mine will ever be. I am not writing to introduce you to a mineral you already have a better example of.
 

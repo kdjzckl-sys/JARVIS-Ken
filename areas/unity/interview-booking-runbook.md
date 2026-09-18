@@ -312,3 +312,27 @@ in over the weekend.
 
 The `.edu` gate and the `Interview slot` / `Invite sent` helper columns are still NOT applied —
 unchanged from the 16:20 entry, and still required before the first invite goes out.
+
+# 2026-09-18 19:14 — REV 3: 11 AM–12 PM and 2–3 PM pulled
+
+Ten blocks now, verified on the live form:
+`8-9 AM · 9-10 AM · 10-11 AM · 12-1 PM · 1-2 PM · 3-4 PM · 4-5 PM · 5-6 PM · 6-7 PM · 7-8 PM`,
+still × `Mon Sep 28 / Wed Sep 30`, still optional, all seven questions and the 9/23 close line
+intact. Execution log: `UPDATED | rows(blocks)=10 cols(days)=2`.
+
+**The removal broke the hour→label lookup and that is now fixed.** Rev 2's `blockForHour_()`
+computed `GRID_BLOCKS[hour - 8]`, which is only correct while the blocks are contiguous. They now
+skip hours 11 and 14, so that arithmetic returns the *wrong label* for every afternoon hour —
+a 3 PM interview would have been checked against the `5-6 PM` row — and it returns it silently,
+with nothing raised. Replaced with a real lookup against a new `GRID_BLOCK_HOURS` array
+(`[8,9,10,12,13,15,16,17,18,19]`) that stays index-aligned with `GRID_BLOCKS`. An hour that is not
+offered at all now reports which blocks *are* offered instead of a misleading range.
+
+**If you pull or add another block, change both arrays.** They are paired by index and nothing
+enforces it at runtime. Both files pass `node --check`; the alignment was checked by hand
+(10 labels, 10 hours).
+
+This is the second time a grid change silently broke the invite half — the axis flip did it to
+`availabilityWarning_()`, this did it to `blockForHour_()`. The pattern is that the grid is
+cosmetic on the form and load-bearing in the sheet. Re-read `interview-scheduler.gs` on every
+grid edit; the preview will not warn you, because the failure mode is a clean pass.

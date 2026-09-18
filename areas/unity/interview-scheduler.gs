@@ -40,13 +40,17 @@ var SCHED_FORM_ID = '1xsqdBy1U-oRNpvg9_MiHoRq5VIBZNaejz4RrSFnh3zQ';
 // cell lists the DAYS ticked. availabilityWarning_() below was rewritten to match;
 // if you flip the axes back you must flip it too.
 //
-// GRID_BLOCKS must stay in hour order starting at 8AM — blockForHour_() indexes
-// into it as GRID_BLOCKS[hour - 8] rather than parsing these strings.
+// rev 3 (2026-09-18): 11 AM-12 PM and 2-3 PM removed, so the blocks SKIP hours 11
+// and 14 and are no longer contiguous. GRID_BLOCK_HOURS is the start hour of each
+// block on a 24-hour clock and must stay index-aligned with GRID_BLOCKS -- that
+// pairing is what lets blockForHour_() look a label up instead of computing it.
+// The rev-2 arithmetic (GRID_BLOCKS[hour - 8]) was correct then and would now
+// return the WRONG label for every afternoon hour without raising anything.
 var GRID_DAYS   = ['Mon Sep 28', 'Wed Sep 30'];
-var GRID_BLOCKS = ['8-9 AM', '9-10 AM', '10-11 AM', '11 AM-12 PM',
-                   '12-1 PM', '1-2 PM', '2-3 PM', '3-4 PM',
-                   '4-5 PM', '5-6 PM', '6-7 PM', '7-8 PM'];
-var GRID_FIRST_HOUR = 8;   // GRID_BLOCKS[0] starts here, 24-hour clock
+var GRID_BLOCKS = ['8-9 AM', '9-10 AM', '10-11 AM',
+                   '12-1 PM', '1-2 PM',
+                   '3-4 PM', '4-5 PM', '5-6 PM', '6-7 PM', '7-8 PM'];
+var GRID_BLOCK_HOURS = [8, 9, 10, 12, 13, 15, 16, 17, 18, 19];
 
 var INTERVIEW_MINUTES  = 20;
 var INTERVIEW_LOCATION = '';   // campus room, or leave '' and add Meet by hand
@@ -323,8 +327,8 @@ function availabilityWarning_(head, row, start) {
   var wantDay = Utilities.formatDate(start, 'America/New_York', 'EEE MMM d')
                   .replace(/ 0(\d)$/, ' $1');
   var block   = blockForHour_(start.getHours());
-  if (!block) { return 'is outside the ' + GRID_BLOCKS[0] + '–' +
-                       GRID_BLOCKS[GRID_BLOCKS.length - 1] + ' grid'; }
+  if (!block) { return 'starts at ' + start.getHours() + ':00, which is not one of the ' +
+                       'blocks offered (' + GRID_BLOCKS.join(', ') + ')'; }
 
   var col = -1;
   for (var i = 0; i < head.length; i++) {
@@ -342,12 +346,15 @@ function availabilityWarning_(head, row, start) {
   return '';
 }
 
-// Hour -> grid row label. Indexes GRID_BLOCKS rather than parsing its strings, so
-// the labels can be reworded without touching the matching logic. Returns '' for
-// any hour outside the window, which the caller reports rather than swallows.
+// Hour -> grid row label, by LOOKUP not arithmetic. The offered hours have gaps in
+// them (11 AM and 2 PM were pulled), so (hour - 8) indexes the wrong label rather
+// than failing. Returns '' for an hour that is not offered at all, which the caller
+// reports rather than swallows.
 function blockForHour_(hour) {
-  var i = hour - GRID_FIRST_HOUR;
-  return (i >= 0 && i < GRID_BLOCKS.length) ? GRID_BLOCKS[i] : '';
+  for (var i = 0; i < GRID_BLOCK_HOURS.length; i++) {
+    if (GRID_BLOCK_HOURS[i] === hour) { return GRID_BLOCKS[i]; }
+  }
+  return '';
 }
 
 function findItemByTitle_(form, title) {

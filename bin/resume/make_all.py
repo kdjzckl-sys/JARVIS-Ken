@@ -284,7 +284,7 @@ def founder(pt=FIT_DEFAULT, fomc="full"):
 
 
 # ------------------------------------------------------- S&T / MARKETS
-def markets(pt=FIT_DEFAULT, drop=("shufin", "prim"), hsf="markets", hfc="full", fomc="two",
+def markets(pt=FIT_DEFAULT, drop=("shufin", "prim"), hsf="markets", hfc="short", fomc="two",
             tfloor="short"):
     """The 17 s-and-t roles plus the 18 quant ones: Citi Markets S&T, Evercore
     Equities, the three Fed internships, Goldman Emerging Leaders, JPM, Morgan
@@ -324,7 +324,35 @@ def markets(pt=FIT_DEFAULT, drop=("shufin", "prim"), hsf="markets", hfc="full", 
         with Primerica     9.75pt  0.35"   <- taken
     Primerica costs no size step at all and turns a page that reads short into one
     that reads full. It is the weakest markets fact on the page and it is still
-    worth more than an inch of dead paper."""
+    worth more than an inch of dead paper.
+
+    THE HIGH FINANCE CLUB MENTEE BULLET CAME OFF 2026-09-18 to pay for the Trading
+    Floor entry, and it was the cheapest thing on the page by a wide margin. One
+    Trading Floor bullet costs THREE size steps unpaid (9.75 -> 9.00); every way of
+    paying for it was measured through Word:
+        no Trading Floor (baseline)          9.75pt  0.54"
+        tfloor short, nothing else cut       9.00pt  0.38"   (three steps)
+        tfloor two,   nothing else cut       8.75pt  0.74"   (floor AND thin)
+        tfloor full,  nothing else cut       8.75pt  0.47"   (floor)
+        tfloor two,   HSF -> short bullets   9.25pt  0.46"
+        tfloor short, HFC -> short bullets   9.25pt  0.46"   <- taken
+    The two 9.25pt rows measure identically, so the choice is on the merits and not
+    on the fitter. Buying a second microstructure bullet with the Hall Street Fund's
+    markets bullets trades published equity and macro research -- employer-adjacent,
+    the closest thing on the page to the job -- for more of a personal project, on the
+    one page whose docstring above says the fund research IS the pitch. The HFC bullet
+    that goes instead reads "Mentee in the club's mentorship program, coached by an
+    assigned mentor": being mentored is not evidence of work, and it was the only line
+    on the page that described something done TO Kenneth rather than by him. Note what
+    this does NOT remove -- `HFC_B["short"]` still ends "coached as a mentee on
+    financial modeling and networking", and the title line still reads "Mentorship
+    Program Mentee". The mentee fact survives as a clause; it stops being a bullet of
+    its own. The ExxonMobil/Pioneer M&A analysis -- the half of HFC that is work --
+    stays and now leads the entry alone.
+
+    NOTE the pattern, because it is now three for three: the entry that had to come off
+    was not the one that felt expendable, it was the one the fitter priced cheapest.
+    Accounts payable, the Primerica line, and now the mentee bullet."""
     r = _r(pt)
     r.header(C.NAME, C.CONTACT)
     education(r)

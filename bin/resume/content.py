@@ -382,15 +382,15 @@ TFLOOR = dict(left="Trading Floor  |  Independent Research",
 TFLOOR_B = {
  "full": [
   "Built a two-sided limit order book in TypeScript where a market-making seat and an execution seat trade one shared price-time-priority book — self-trade prevention, Hawkes-process order arrivals, power-law quote placement, and a Nasdaq-style closing auction with pro-rata rationing.",
-  "Calibrated it against 1.2 million messages of real NASDAQ order-book data across three names instead of against its own assumptions; the tape falsified five parameters and one missing mechanism, and the corrected model passes 59 of 60 stylized-fact checks across six names.",
-  "Scored the execution seat against Almgren-Chriss implementation-shortfall benchmarks after finding the original market-impact rule superadditive under order splitting — 100 child orders cost ten times one block, inverting the square-root law and teaching the seat backwards.",
+  "Calibrated it against 1.2 million messages of real NASDAQ order-book data across three names instead of against its own assumptions; the tape falsified 5 parameters and 1 missing mechanism, and the corrected model passes 59 of 60 stylized-fact checks across six names.",
+  "Scored the execution seat against Almgren-Chriss implementation-shortfall benchmarks after finding the original market-impact rule superadditive under order splitting — 100 child orders cost 10 times one block, inverting the square-root law and teaching the seat backwards.",
  ],
  "two": [
   "Built a two-sided limit order book in TypeScript where a market-making seat and an execution seat trade one shared price-time-priority book, with self-trade prevention, Hawkes-process arrivals, and a Nasdaq-style closing auction; execution is scored against Almgren-Chriss implementation-shortfall benchmarks.",
-  "Calibrated it against 1.2 million messages of real NASDAQ order-book data across three names instead of against its own assumptions; the tape falsified five parameters and one missing mechanism, and the corrected model passes 59 of 60 stylized-fact checks across six names.",
+  "Calibrated it against 1.2 million messages of real NASDAQ order-book data across three names instead of against its own assumptions; the tape falsified 5 parameters and 1 missing mechanism, and the corrected model passes 59 of 60 stylized-fact checks across six names.",
  ],
  "short": [
-  "Built a two-sided limit order book in TypeScript — market-making and execution seats on one shared price-time-priority book, Hawkes arrivals, Nasdaq-style closing auction, Almgren-Chriss execution benchmarks — and calibrated it against 1.2 million messages of real NASDAQ data, which falsified five parameters before the model reached 59 of 60 stylized-fact checks.",
+  "Built a two-sided limit order book in TypeScript — market-making and execution seats on one shared price-time-priority book, Hawkes arrivals, Nasdaq-style closing auction, Almgren-Chriss execution benchmarks — and calibrated it against 1.2 million messages of real NASDAQ data, which falsified 5 parameters before the model reached 59 of 60 stylized-fact checks.",
  ],
 }
 
