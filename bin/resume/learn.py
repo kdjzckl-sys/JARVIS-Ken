@@ -94,9 +94,16 @@ NICHE_PHRASES = [
                "moelis", "evercore group", "houlihan", "truist securities",
                "corporate & investment", "corporate and investment",
                "due diligence", "deals -", "nomura", "stifel"]),
+    # An EMPLOYER NAME is only a niche signal when the employer has one desk. The Fed
+    # has twelve reserve banks and most have no trading floor, so `federal reserve`
+    # sat here and classified Richmond's generalist Business internship -- supervision,
+    # research and operations, by the file's own reading -- as sales & trading. It
+    # bought nothing for the three Fed roles that ARE markets seats: NY Fed Markets
+    # Group matches `markets group` above, and the other two fall back to the lane
+    # hunter set (`s-and-t`), which routes to the same page. Removed 2026-09-18.
     ("st",    ["sales and trading", "sales & trading", "markets group", "markets",
                "equities", "fixed income", "currencies", "capital markets",
-               "trading", "securities", "macro", "federal reserve",
+               "trading", "securities", "macro",
                "goldman sachs", "jpmorgan", "morgan stanley", "deutsche bank",
                "citi", "barclays", "santander", "standard chartered",
                "blackstone"]),

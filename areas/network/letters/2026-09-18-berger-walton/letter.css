@@ -205,3 +205,22 @@ body {
   .sheet { width: auto; margin: 0; padding: 32pt 20pt 28pt; min-height: 100vh; box-shadow: none; }
   .body { max-width: none; }
 }
+
+/* placeholder — must be visibly unfinished so it is never mailed as-is */
+.placeholder {
+  color: #B9522F;
+  font-family: var(--sans);
+  font-size: 8.5pt;
+  letter-spacing: .04em;
+}
+
+/* ---- deliberate pagination ------------------------------------------
+   The break is a design decision, not an accident. Page one carries the
+   object, the gift, the proof and the disclosure. Page two carries the
+   ask, the reason it is her, and the signature. */
+@media print {
+  .break-here { break-before: page; }
+  .signoff    { break-inside: avoid; }
+  .body p     { break-inside: avoid; }
+  .foot       { break-inside: avoid; }
+}

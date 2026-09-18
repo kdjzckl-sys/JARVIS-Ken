@@ -281,3 +281,34 @@ Driven over CDP on port 9222 against the already-open editor tab: `monaco.editor
 `[aria-label="Run the selected function"]`. Plain synthetic clicks work on Apps Script, as the
 officer-application runbook already recorded. Playwright is NOT installed for this Python; raw CDP
 over the `websockets` package is what worked.
+
+# 2026-09-18 19:00 — REV 2: two days, hourly 8AM–8PM, AXES FLIPPED
+
+Kenneth cut the window to **Monday Sep 28 and Wednesday Sep 30 only**, hourly **8AM–8PM**.
+`addAvailabilityGrid()` re-ran: `UPDATED | rows(blocks)=12 cols(days)=2 | responses so far=0`.
+Verified on the live published form — 12 hourly rows × 2 day columns, optional, still zero
+responses so nothing was orphaned.
+
+**The axes are flipped and that was a real decision, not a typo.** Rows are now the twelve HOURS
+and columns are the two DAYS. Two days × twelve hourly columns would have been a horizontal-scroll
+mess on a phone, and the runbook's own note says four columns is about the ceiling before a Forms
+grid gets unpleasant — these get filled on phones. Twelve rows × two columns fits.
+
+**The flip silently broke the invite half, and that is now fixed.** `availabilityWarning_()` read
+the Responses sheet by looking up a column per DAY and matching a time block inside the cell.
+Under rev 2 the sheet has a column per HOUR whose cell lists the days. The old code would have
+found no matching column and returned `''` for every row — meaning `previewInterviewInvites()`
+would have reported no availability problems at all and waved every misbooked student through.
+A silent pass, not an error. Rewritten to match, plus a `blockForHour_()` helper that indexes
+`GRID_BLOCKS[hour - GRID_FIRST_HOUR]` instead of parsing the labels, so the wording can change
+without touching the matching. An hour outside 8AM–8PM now reports rather than returning clean.
+Both `interview-scheduler.gs` and `availability-grid.gs` pass `node --check`.
+
+**One thing Kenneth should look at, not a blocker.** Applications close Sunday 27th at 11:59 PM and
+the first interview slot is Monday the 28th at 8:00 AM. The earlier plan deliberately left Monday
+as the read-the-responses day. There is now no read day. Practical fix without moving anything:
+assign Monday's slots from the applications already in hand and keep Wednesday for whoever comes
+in over the weekend.
+
+The `.edu` gate and the `Interview slot` / `Invite sent` helper columns are still NOT applied —
+unchanged from the 16:20 entry, and still required before the first invite goes out.

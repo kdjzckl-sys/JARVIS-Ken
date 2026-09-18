@@ -31,10 +31,22 @@
 
 var SCHED_FORM_ID = '1xsqdBy1U-oRNpvg9_MiHoRq5VIBZNaejz4RrSFnh3zQ';
 
-// Interview window. Rows of the grid. Keep these two arrays and the real
-// calendar dates in agreement — DAY_DATES is what actually gets booked.
-var GRID_DAYS   = ['Tue Sep 29', 'Wed Sep 30', 'Thu Oct 1', 'Fri Oct 2'];
-var GRID_BLOCKS = ['6:00-7:00 PM', '7:00-8:00 PM', '8:00-9:00 PM'];
+// Interview window (rev 2, 2026-09-18): TWO days only, hourly 8AM-8PM.
+//
+// AXES ARE FLIPPED from rev 1. GRID_BLOCKS are the grid's ROWS and GRID_DAYS are
+// its COLUMNS, because 12 hourly columns is a horizontal-scroll mess on a phone
+// and that is where these get filled. Consequence for anything reading the
+// Responses sheet: the headers are now "<T_GRID> [8-9 AM]", one per HOUR, and the
+// cell lists the DAYS ticked. availabilityWarning_() below was rewritten to match;
+// if you flip the axes back you must flip it too.
+//
+// GRID_BLOCKS must stay in hour order starting at 8AM — blockForHour_() indexes
+// into it as GRID_BLOCKS[hour - 8] rather than parsing these strings.
+var GRID_DAYS   = ['Mon Sep 28', 'Wed Sep 30'];
+var GRID_BLOCKS = ['8-9 AM', '9-10 AM', '10-11 AM', '11 AM-12 PM',
+                   '12-1 PM', '1-2 PM', '2-3 PM', '3-4 PM',
+                   '4-5 PM', '5-6 PM', '6-7 PM', '7-8 PM'];
+var GRID_FIRST_HOUR = 8;   // GRID_BLOCKS[0] starts here, 24-hour clock
 
 var INTERVIEW_MINUTES  = 20;
 var INTERVIEW_LOCATION = '';   // campus room, or leave '' and add Meet by hand
@@ -82,8 +94,9 @@ function addAvailabilityAndEduGate() {
   // ---- the availability grid ----------------------------------------
   // Rows are DAYS and columns are TIME BLOCKS, not the other way round. On a
   // Forms checkbox grid, setRequired(true) means "every ROW needs a tick" — with
-  // time blocks as rows that would demand a student be free at all three times.
-  // Days as rows keeps a blank row meaning the honest thing: can't do that day.
+  // time blocks as rows that would demand a student be free all twelve hours, so
+  // this stays OPTIONAL. Rows are hours and columns are the two days; see the
+  // GRID_DAYS/GRID_BLOCKS comment for why that way round.
   var grid = findItemByTitle_(form, T_GRID);
   if (!grid) {
     grid = form.addCheckboxGridItem();
@@ -93,11 +106,11 @@ function addAvailabilityAndEduGate() {
     notes.push('availability grid updated in place');
   }
   grid.setTitle(T_GRID)
-    .setHelpText('Tick every block that works. Blank row = that day is out. ' +
-                 'The more you tick, the sooner you get a slot — we schedule ' +
-                 'the flexible people first because we can.')
-    .setRows(GRID_DAYS)
-    .setColumns(GRID_BLOCKS)
+    .setHelpText('Interviews are Monday the 28th and Wednesday the 30th. Tick ' +
+                 'every hour that works — a blank row means you cannot do that ' +
+                 'hour either day. The more you tick, the sooner you get a slot.')
+    .setRows(GRID_BLOCKS)
+    .setColumns(GRID_DAYS)
     .setRequired(false);
 
   // ---- helper columns on the Responses sheet -------------------------
@@ -300,25 +313,41 @@ function parseSlot_(raw) {
  * The grid lands in the sheet as one column per ROW, headed
  * "When are you free that week? [Tue Sep 29]".
  */
+// REWRITTEN for the rev-2 axes (2026-09-18). The sheet now has one column PER HOUR
+// ("<T_GRID> [8-9 AM]") whose cell lists the DAYS ticked — the exact transpose of
+// what this used to read. The old version looked up a column by day and matched a
+// block inside the cell; reading the new sheet that way finds no column at all and
+// returns '' for every row, i.e. it would have failed SILENTLY and passed every
+// double-booked or unavailable student straight through the preview.
 function availabilityWarning_(head, row, start) {
   var wantDay = Utilities.formatDate(start, 'America/New_York', 'EEE MMM d')
                   .replace(/ 0(\d)$/, ' $1');
+  var block   = blockForHour_(start.getHours());
+  if (!block) { return 'is outside the ' + GRID_BLOCKS[0] + '–' +
+                       GRID_BLOCKS[GRID_BLOCKS.length - 1] + ' grid'; }
+
   var col = -1;
   for (var i = 0; i < head.length; i++) {
-    if (head[i].indexOf(T_GRID) === 0 && head[i].indexOf('[' + wantDay + ']') > -1) {
+    if (head[i].indexOf(T_GRID) === 0 && head[i].indexOf('[' + block + ']') > -1) {
       col = i; break;
     }
   }
-  if (col < 0) { return ''; }                      // day outside the grid; caller's call
+  if (col < 0) { return ''; }               // hour outside the grid; caller's call
   var ticked = String(row[col] || '').trim();
-  if (!ticked) { return 'said they are NOT free ' + wantDay; }
-
-  var hour = start.getHours();
-  var block = hour < 19 ? GRID_BLOCKS[0] : (hour < 20 ? GRID_BLOCKS[1] : GRID_BLOCKS[2]);
-  if (ticked.indexOf(block) === -1) {
-    return 'is free ' + wantDay + ' but not ' + block + ' (they ticked: ' + ticked + ')';
+  if (!ticked) { return 'said they are NOT free ' + block + ' on either day'; }
+  if (ticked.indexOf(wantDay) === -1) {
+    return 'is free ' + block + ' but not on ' + wantDay +
+           ' (they ticked: ' + ticked + ')';
   }
   return '';
+}
+
+// Hour -> grid row label. Indexes GRID_BLOCKS rather than parsing its strings, so
+// the labels can be reworded without touching the matching logic. Returns '' for
+// any hour outside the window, which the caller reports rather than swallows.
+function blockForHour_(hour) {
+  var i = hour - GRID_FIRST_HOUR;
+  return (i >= 0 && i < GRID_BLOCKS.length) ? GRID_BLOCKS[i] : '';
 }
 
 function findItemByTitle_(form, title) {

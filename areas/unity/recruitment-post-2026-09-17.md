@@ -287,3 +287,22 @@ claim that the form rejects anything. Version B above is superseded by this; do 
 
 Instagram copy is unchanged from the version above except the close line, which becomes:
 `roles, hours, and what each is measured on → link in bio · closes Sun 9/27, 11:59 PM`.
+
+---
+
+# 2026-09-18 19:00 — interview window changed to TWO days; post copy updated
+
+Interviews are now **Monday September 28 and Wednesday September 30, 8AM–8PM**, hourly. The grid
+on the live form matches. Only the final two lines of the ship copy change; everything above them
+stands.
+
+> Two minutes: your name, which seat, why that one, and which hours work for you. Use your
+> Seton Hall email.
+> https://forms.gle/44bX4S6dSUKa7hM79
+>
+> Applications close Sunday, September 27, 11:59 PM. Interviews are a 20-minute conversation on
+> Monday the 28th or Wednesday the 30th — you tick your hours on the form and we send you the
+> invite.
+
+Instagram close line: `roles, hours, and what each is measured on → link in bio · closes Sun 9/27,
+11:59 PM · interviews Mon 9/28 + Wed 9/30`.
