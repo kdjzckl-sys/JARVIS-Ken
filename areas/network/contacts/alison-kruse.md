@@ -142,6 +142,20 @@ is claimed in the message; the ask is about her path, not her current seat.
 touch no earlier than 12 weeks out with a different hook (a Hall Street Fund
 event `pirate` runs, if extro is told one exists — see pirate-overlap note).
 
+
+## This file set the precedent that recovered another contact, 2026-09-18
+
+`role: Director, Sustainable Banking Solutions Group — Bank of America` carrying **`tier: vp`** is the
+in-CRM precedent for `contacts/README.md`'s mapping — ***`vp` = VP, Director, Executive Director***.
+
+A sourcing run this pass **withheld a fully-gated HSBC Securities Director** (`lauren-steiner.md`,
+signer on Netflix's $59bn "Project Noble" bridge) on the belief that *"Director sits one rung above
+the VP cap."* **There is no such rung.** This file is what settled it, and Steiner entered as `vp`.
+
+Also re-confirmed this pass from `advancement.shu.edu/about/alumni-board.html`: she is on the Seton
+Hall Alumni Board, **class of '15, tie SOURCED with a class year on a Seton Hall page.** She is not a
+new contact — **this file already existed and was already overdue (`next_touch: 2026-09-14`).**
+
 ## Touchpoints
 
 - 2026-09-11 — **First-touch draft written, 257 characters (`len()`-derived).**

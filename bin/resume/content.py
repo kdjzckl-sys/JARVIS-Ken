@@ -329,6 +329,10 @@ FOMC_B = {
   "Benchmarked it against the fed funds futures strip rather than a baseline it could beat, and published the loss: the market prices moves 18.5 points better at equal false-alarm cost.",
   "Closed the three leaks that inflate published Fed-prediction accuracy — point-in-time ALFRED vintages filtered on publication date, walk-forward refitting at every step, and baselines fixed before the result.",
  ],
+ "two": [
+  "Built an ordered-logit model of the Federal Reserve's reaction function in dependency-free Python, fitted on 36 years of decisions and scored walk-forward across 233 scheduled meetings — 84.6% directional accuracy against a 68.7% always-hold baseline, on point-in-time ALFRED vintages filtered by publication date.",
+  "Benchmarked it against the fed funds futures strip rather than a baseline it could beat, and published the loss: the market prices moves 18.5 points better at equal false-alarm cost.",
+ ],
  "short": [
   "Built an ordered-logit model of the Fed's reaction function in dependency-free Python, scored walk-forward on 233 meetings — 84.6% directional accuracy against a 68.7% always-hold baseline — on point-in-time ALFRED vintages; benchmarked against the fed funds futures strip and published the loss.",
  ],

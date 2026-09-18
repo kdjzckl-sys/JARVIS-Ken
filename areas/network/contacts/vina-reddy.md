@@ -81,7 +81,37 @@ event reads as a campaign. **Pirate's speaker ask is blocked at this person
 until 2026-09-01 or until extro's touch resolves, whichever is later.** Logged
 in both CRMs. **This collision is closed; it is not an open prerequisite.**
 
+
+## ⚠ A title-lag lead surfaced 2026-09-18 — UNSOURCED. Do not act on it.
+
+An independent sourcing run re-found her this pass on Seton Hall's own
+`advancement.shu.edu/about/alumni-board.html`, which still prints
+**"Vina (Tailor) Reddy '17 / Employer: BlackRock / Title: Associate on COO team in US Wealth
+Advisory"** — matching this file exactly. Her **2025 Many Are One Young Alumni Service/Impact Award**
+is separately confirmed on `shu.edu/many-are-one/past-honorees.html`.
+
+**But a LinkedIn search snippet — NOT fetched, LinkedIn returns HTTP 999 to every request — showed
+her headline as "Vice President, BlackRock."**
+
+**That is a snippet, not a source, and nothing here changes on it:**
+
+- **`tier:` stays `associate`**, derived from the title on Seton Hall's own page. **A snippet cannot
+  re-tier a contact.**
+- **Do not write "congratulations on the VP" or any variant.** If the snippet is stale or wrong, that
+  message is embarrassing in a way that cannot be walked back.
+- **The Seton Hall page may simply lag her current grade** — alumni-board rosters are updated on the
+  board's cycle, not the employer's. **Either way she is in band and the outreach does not change.**
+
+**What would settle it:** a fetched BlackRock-owned page, a conference bio, a fund filing naming her,
+or the alumni board roster updating. **Cheap and worth doing before the next touch, because if she
+IS a VP the tier is wrong and the `vp` band is the one this lane is short of.**
+
+**Recorded rather than acted on.** `les-00019`'s lesson generalises: a string that looks like
+verification is not verification, and the guard is asking *which surface did this come from.*
+
 ## Touchpoints
+
+- 2026-09-18 — Independently re-found by a Seton Hall sourcing sweep; the alumni-board title and the Many Are One award both re-confirmed from Seton Hall pages. **Not a new contact — this file already existed and was already overdue (`next_touch: 2026-09-03`).** An unsourced LinkedIn-snippet title-lag lead recorded above and deliberately not acted on. Nothing sent.
 - 2026-09-10 — **Dedicated email hunt run and CLOSED NEGATIVE. No address is published anywhere reachable; none constructed.** Identity re-confirmed twice — SHU Alumni Board ("Vina (Tailor) Reddy '17 ... Associate at BlackRock on the COO team in US Wealth Advisory") and the SHU Capital Markets Colloquium page. **Best technique hit of the run, and it still came back empty:** she sits on the board of MVP (Momentum & Value for People of Color) — a non-employer board, exactly the vein that usually publishes personal addresses. The live site is dead (cert error + 404); recovered via Wayback at `web.archive.org/web/20250422202259id_/https://mvpoc.org/team/`, which prints "Vina Reddy — Board Member" with a bio but carries only the org's own `miguel@mvpoc.org`. **Also checked and empty:** 100 Women in Finance mentor feature, both SHU colloquium PDFs, SEC EDGAR full-text (hard zero against a control). `inbox: alumniboard@shu.edu` reaches SHU, not her. Channel stays LinkedIn. No contact made.
 - 2026-08-28 - **BOTH CHARACTER COUNTS ON THIS FILE WERE WRONG, AND THE LIVE SEND HAS 3 CHARACTERS OF MARGIN, NOT 6.** Derived with `len()` against the file's own bytes: retired Variant A is **294** (file said 291); **THE SEND is 297** (file said 294, labelled *"machine-counted 2026-08-10"*). Both corrected in place. **Mechanism:** the 08-10 rewrite swapped an 18-character window for a 21-character one and correctly added 3 - to a baseline that had never been derived. **Right arithmetic on a wrong number.** Lesson `les-00004` recurring on the CRM's single most sendable draft, and it survived four subsequent passes because an incremented count is indistinguishable from a measured one once written down. **The message still sends; no text changed.** 29 days overdue, the oldest unsent draft in the CRM. No contact made.
 - 2026-08-27 — **VARIANT A RETIRED.** It expired 2026-08-21 and sat on for six days as the file's headline draft, with a routing table above it that had no live branch left. The durable version ("15 min in the next two weeks") is promoted to primary. **No message text changed** — this is a file-state repair so Kenneth cannot reach for the dead one. Seat not re-checked this pass (last first-party check 2026-08-24, held). Still 28 days overdue and still the oldest unsent draft in the CRM. No contact made.

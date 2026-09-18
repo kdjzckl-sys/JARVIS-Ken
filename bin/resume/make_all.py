@@ -216,7 +216,7 @@ def sales(pt=FIT_DEFAULT):
 
 
 # ------------------------------------------------------- AI / FOUNDER-EDGE
-def founder(pt=FIT_DEFAULT):
+def founder(pt=FIT_DEFAULT, fomc="full"):
     r = _r(pt)
     r.header(C.NAME, C.CONTACT)
     education(r)
@@ -231,7 +231,7 @@ def founder(pt=FIT_DEFAULT):
     role(r, C.HSF, C.HSF_B["short"])
     role(r, C.CYC, C.CYC_B["full"])
     r.section("Projects")
-    role(r, C.FOMC, C.FOMC_B["short"])
+    role(r, C.FOMC, C.FOMC_B[fomc])
     r.bullets_lead([C.PROJ["crowe"], C.PROJ["p72"]])
     skills(r, C.SKILLS_BUILD)
     return r.save(os.path.join(OUT, "Lionel, Kenneth Resume - AI FOUNDER.docx"))
@@ -284,7 +284,7 @@ def founder(pt=FIT_DEFAULT):
 
 
 # ------------------------------------------------------- S&T / MARKETS
-def markets(pt=FIT_DEFAULT, drop=(), hsf="markets", hfc="full", fomc="full"):
+def markets(pt=FIT_DEFAULT, drop=("shufin",), hsf="markets", hfc="full", fomc="two"):
     """The 17 s-and-t roles plus the 18 quant ones: Citi Markets S&T, Evercore
     Equities, the three Fed internships, Goldman Emerging Leaders, JPM, Morgan
     Stanley Early Insights, Deutsche Bank FIC, Blackstone Future Leaders.
@@ -301,7 +301,21 @@ def markets(pt=FIT_DEFAULT, drop=(), hsf="markets", hfc="full", fomc="full"):
     weekly published equity and macro research on rate decisions, earnings, and
     policy is the closest thing on the page to the actual job.
 
-    Everything is in by default, and that is a measurement, not a preference.
+    ACCOUNTS PAYABLE CAME OFF 2026-09-18 when the FOMC engine went on, and it was the
+    fitter's call. With the rates model in at three bullets the page OVERFLOWED at the
+    8.75pt floor; measured through Word:
+        fomc 3 bullets, everything in     OVERFLOWS
+        fomc 3 bullets, no Primerica      8.75pt  0.88"  (thin, at the floor)
+        fomc 3 bullets, no Prim + no AP   9.25pt  0.79"  (still thin)
+        fomc 2 bullets, everything in     8.75pt  0.42"  (at the floor)
+        fomc 2 bullets, no AP             9.25pt  0.46"  <- taken
+    Two size steps AND the fullest page, and the trade is right on the merits too:
+    invoice processing is the most clerical line on a markets page and it survives on
+    MASTER, FINANCE, IB and SALES. The bullet that came off the FOMC entry is the
+    methodology one (point-in-time vintages, walk-forward, baselines fixed first); its
+    substance is folded into the first bullet, so nothing measured is lost.
+
+    Everything else is in by default, and that is a measurement, not a preference.
     Moving High Finance Club up out of Leadership removed a section heading -- an
     indivisible block -- and the page went to 9.75pt with 1.00" of white, past the
     0.75" thin-page line. Measured through Word:
@@ -390,7 +404,7 @@ def banking(pt=FIT_DEFAULT, drop=(), hfc="full"):
 
 
 # ------------------------------------------------------------ BUY SIDE
-def buyside(pt=FIT_DEFAULT, drop=("crowe",), hsf="markets", fomc="short"):
+def buyside(pt=FIT_DEFAULT, drop=("crowe", "prim"), hsf="markets", fomc="short"):
     """The 10 am roles AND the 7 hf roles -- one page, for the reason in the block
     comment above: the only vocabulary separating them is credit and rates, and
     there is no credit or rates evidence to write.
