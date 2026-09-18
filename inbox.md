@@ -229,3 +229,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - [2026-09-17 20:46] clipping ingested (auto): **Taming the Agentic RAN: Stability-Guaranteed Arbitration of Autonomous AI Agents in O-RAN**
 - [reels] Alt. Ego re-render COMPLETE: all 41 reels current, covers exported. Nothing is blocking a post. (2026-09-18)
 - [2026-09-18 11:05] So we're going to move into chapters. Today we're really going to move into categories, too.
+[2026-09-18 11:54] pirate ran — JARVIS/wiki/raw/agents/pirate/2026-09-18-the-rest-api-retires-the-issuu-wall.md (turns=7, cost=$8.3217)
