@@ -4,6 +4,18 @@ Chronological, append-only. Ingests, syntheses-filed-back-from-query, and lint p
 
 Entry format — keep the `## [YYYY-MM-DD] <action> | <subject>` prefix consistent so the log stays grep-able: `grep "^## \[" log.md | tail -10`.
 
+## [2026-09-17] ingest | MIRAGE: How Conversation State Shapes Historical Evidence Use in Multimodal Personal Agents (arXiv:2609.19059)
+
+- New source page: `pages/sources/2026-09-17-mirage-how-conversation-state-shapes-historical-evidence-use.md` — introduces MIRAGE benchmark (conversation-state variation evaluation for multimodal personal agents); **load-bearing**: pre-compaction depth and post-compaction continuation form distinct non-monotonic failure regimes — not a single degradation curve; outcome-only evaluation overestimates evidence use; open-weight models context-continuity-dependent; retrieval pressure helps pre-compaction, fails post-compaction; paper #144 in JARVIS cluster; Auctus delivery surface #70; D67 in [[agentic-evaluation]]; 26th instance of [[eval-safety-gap]]
+- Created: `pages/entities/mirage-benchmark.md` — entity stub for MIRAGE evaluation framework; links to [[conversational-memory]], [[agentic-evaluation]], [[eval-safety-gap]], [[auctus-systems-and-ops]], [[jarvis]]
+- Updated: `pages/concepts/conversational-memory.md` — added 16th axis (session-state compaction as failure dimension, orthogonal to all 15 prior retrieval-architecture axes); added source-id to frontmatter; added [[mirage-benchmark]] to Related
+- Updated: `pages/concepts/eval-safety-gap.md` — added source-id to frontmatter (26th instance); appended twenty-fifth (ASLEval/[[privacy-exposure-displacement]] — omitted from prior ingest body) and twenty-sixth (MIRAGE/[[conversational-memory]]) connection entries to Connections section
+- Updated: `pages/concepts/agentic-evaluation.md` — added source-id to frontmatter (D67)
+- Updated: `pages/entities/auctus-systems-and-ops.md` — source-id added to frontmatter; HTML comment block prepended (Auctus delivery surface #70 — MIRAGE-style state-variation evaluation required for long-running agentic deliverables; outcome-only evaluation structurally overestimates evidence use post-compaction)
+- Updated: `pages/entities/jarvis.md` — source-id added to frontmatter
+- Updated: `index.md` — new source entry (paper #144, newest-first above ASLEval); new [[mirage-benchmark]] entity entry (under M in Entities)
+- §4a check: source page → [[auctus-systems-and-ops]] ✓ (entity, first Connections link) + [[jarvis]] ✓ (entity, second link); [[mirage-benchmark]] → [[auctus-systems-and-ops]] ✓ + [[jarvis]] ✓ (entity links in Connections); reverse links: both entity pages carry new source-id in frontmatter ✓; no orphans
+
 ## [2026-09-17] ingest | ASLEval: Measuring Privacy Exposure Displacement in LLM Agent Sessions (arXiv:2609.18864)
 
 - New source page: `pages/sources/2026-09-17-asleval-measuring-privacy-exposure-displacement-in-llm-agent.md` — introduces privacy exposure displacement (mismatch between local evaluation proxy and target-grounded session exposure across all visible exits); ASLEval framework (pre-registered target set + visible-exit enumeration + diagnostic-only internal traces); **load-bearing**: expected-outlet-only view misses 46.9% of exposure recovered by visible-exit union; paper #143 in JARVIS cluster; Auctus delivery surface #69; D66 in [[agentic-evaluation]]; 25th instance of [[eval-safety-gap]]

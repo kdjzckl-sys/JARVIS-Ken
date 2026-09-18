@@ -3,10 +3,10 @@ title: Conversational Memory
 type: concept
 created: 2026-06-15
 last_updated: 2026-08-06
-sources: [2026-06-15-verbatim-chunks-beat-extracted-artifacts, 2026-06-16-e-mem-multi-agent-based-episodic-context-reconstruction-for, 2026-06-30-optimization-dynamics-imprint-semantic-specificity-in-contra, 2026-07-14-ragu-a-multi-step-graphrag-engine-with-a-compact-domain-adap, 2026-07-30-ai-assisted-knowledge-access-for-legacy-enterprise-asset-man, 2026-07-30-multimodal-hybrid-retrieval-augmented-generation-for-scienti, 2026-07-30-retrieval-augmented-generation-in-llms-for-mental-health-qua, 2026-07-30-three-sides-of-retrieval-factorial-evidence-for-document-sid, 2026-07-30-when-thinking-before-retrieval-hurts-tracebound-diagnostics, 2026-08-06-contextual-agentic-memory-is-a-memo-not-true-memory, 2026-08-06-memfly-on-the-fly-memory-optimization-via-information-bottle, 2026-08-06-cognifold-always-on-proactive-memory-via-cognitive-folding, 2026-08-12-memory-augmented-reinforcement-learning-agent-for-cad-genera, 2026-08-18-when-context-misleads-intent-guided-decoding-for-robust-retr, 2026-08-21-the-first-drop-of-ink-nonlinear-impact-of-distracting-inform, 2026-09-02-retrieved-but-not-ranked-surface-form-bias-in-structural-ret]
+sources: [2026-06-15-verbatim-chunks-beat-extracted-artifacts, 2026-06-16-e-mem-multi-agent-based-episodic-context-reconstruction-for, 2026-06-30-optimization-dynamics-imprint-semantic-specificity-in-contra, 2026-07-14-ragu-a-multi-step-graphrag-engine-with-a-compact-domain-adap, 2026-07-30-ai-assisted-knowledge-access-for-legacy-enterprise-asset-man, 2026-07-30-multimodal-hybrid-retrieval-augmented-generation-for-scienti, 2026-07-30-retrieval-augmented-generation-in-llms-for-mental-health-qua, 2026-07-30-three-sides-of-retrieval-factorial-evidence-for-document-sid, 2026-07-30-when-thinking-before-retrieval-hurts-tracebound-diagnostics, 2026-08-06-contextual-agentic-memory-is-a-memo-not-true-memory, 2026-08-06-memfly-on-the-fly-memory-optimization-via-information-bottle, 2026-08-06-cognifold-always-on-proactive-memory-via-cognitive-folding, 2026-08-12-memory-augmented-reinforcement-learning-agent-for-cad-genera, 2026-08-18-when-context-misleads-intent-guided-decoding-for-robust-retr, 2026-08-21-the-first-drop-of-ink-nonlinear-impact-of-distracting-inform, 2026-09-02-retrieved-but-not-ranked-surface-form-bias-in-structural-ret, 2026-09-17-mirage-how-conversation-state-shapes-historical-evidence-use]
 tags: [llm, retrieval, memory, jarvis]
 status: stub
-last_updated: 2026-09-02
+last_updated: 2026-09-17
 ---
 
 # Conversational Memory
@@ -230,6 +230,32 @@ Downstream null result: oracle retrieval was indistinguishable from adversariall
 
 **Application to Auctus:** any Auctus RAG deliverable with structurally complex domain content (contract clauses, medical protocols, regulatory sections) where different phrasings map to the same legal or clinical structure is in scope. LLM reranker before generation is the validated fix.
 
+## Session-state compaction and failure regime bifurcation (2026-09-17-mirage-how-conversation-state-shapes-historical-evidence-use)
+
+A sixteenth dimension, orthogonal to all fifteen prior axes: **conversation-state compaction as a session-boundary failure driver**. All prior axes govern retrieval-architecture parameters — what to store, how to retrieve, how to compress, how to route, how to rank, how to arbitrate trust. This axis governs what the **session boundary itself** does to evidence accessibility, independent of the retrieval stack underneath.
+
+arXiv:2609.19059 (MIRAGE) introduces a controlled evaluation design: evidence objects, questions, and scoring held fixed; only conversation state varies. Evaluated across seven frontier and open-weight multimodal backbones.
+
+**load-bearing** (2026-09-17-mirage-how-conversation-state-shapes-historical-evidence-use): "pre-compaction depth and post-compaction continuation form distinct, non-monotonic failure regimes rather than a single degradation curve." Context compaction is not a gradual performance hit; it resets the agent into a qualitatively different failure mode. The operative implication: a system tuned for deep pre-compaction behavior will not generalize post-compaction — the two regimes require separate evaluation and potentially separate intervention strategies.
+
+Two additional findings:
+
+1. **Open-weight context dependence**: open-weight models rely heavily on context continuity and do not spontaneously switch to tool-mediated retrieval when provenance fails. Tool-compliant models at least attempt attribution; open-weight models accept plausible answers without source verification.
+
+2. **Retrieval-pressure asymmetry**: forcing attribution to a specific source improves evidence use in deep pre-compaction states (for tool-compliant models), but consistently regresses post-compaction — the evidence has already degraded and pressure cannot recover it.
+
+**Outcome-only evaluation fails structurally**: agents can generate plausible-looking answers even when their historical evidence access has degraded. MIRAGE's state-variation design is the corrective instrument.
+
+**Relationship to the ninth axis (CLS lookup ceiling):** the lookup ceiling (arXiv:2604.27707) is a generalization failure mode for compositionally novel tasks. The compaction failure regime is an in-distribution failure mode — the agent has the right retrieval architecture but loses access to historical evidence at a session boundary. These are independent failure modes; both apply simultaneously.
+
+**Relationship to the fourteenth axis (First Drop of Ink / hard-distractor nonlinearity):** both are in-distribution failure modes. The First Drop of Ink governs hard-distractor contamination within a context window. Compaction governs what survives *across* a context window boundary. They are orthogonal: a context window with no hard distractors can still lose critical evidence at compaction.
+
+**Relationship to the thirteenth axis (IGD trust arbitration):** IGD arbitrates trust between retrieved context and parametric memory at decode time. Compaction failure is upstream — post-compaction, the relevant context is no longer retrievable, so IGD has nothing to arbitrate. Correct sequencing: maximize compaction survival (this axis), then arbitrate trust on what survives.
+
+**Application to JARVIS:** JARVIS operates as a long-running personal agent across sessions separated by context compaction. The MIRAGE finding means: (1) evaluating JARVIS session quality on answer correctness alone overestimates evidence use — a plausible answer does not confirm historical grounding; (2) the pre-compaction deep-context behavior and the post-compaction continuation behavior are distinct failure modes requiring separate quality gates; (3) open-weight model seats in the JARVIS fleet (hermes profiles) are more vulnerable to context-continuity loss than tool-compliant seats. See [[mirage-benchmark]].
+
+**Application to Auctus:** any Auctus long-running agentic deliverable with session compaction (multi-day research agents, multi-turn intake workflows, overnight loop agents) must be evaluated under MIRAGE-style state variation. Outcome-only evaluation will overestimate evidence use post-compaction. The correct evaluation gate: hold evidence and questions fixed, vary conversation state, measure source recovery and grounded answer generation independently. See [[mirage-benchmark]].
+
 ## TODO sources
 
 - Primary benchmarks: LoCoMo and LongMemEval-S papers (for benchmark methodology).
@@ -241,3 +267,4 @@ Downstream null result: oracle retrieval was indistinguishable from adversariall
 
 - [[jarvis]] — primary entity; the recall system this concept directly informs
 - [[2026-06-15-verbatim-chunks-beat-extracted-artifacts]] — primary source anchoring this stub
+- [[mirage-benchmark]] — entity stub for the MIRAGE evaluation framework (16th axis founding source)

@@ -223,3 +223,5 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-09-17 18:15] ferrari ran — JARVIS/wiki/raw/agents/ferrari/2026-09-17-erly-format-vs-follower-count-decode.md (turns=9, cost=$6.7052)
 [2026-09-17 20:24] kenny ran — areas\personal\kenny\podcast-brief.md (turns=9, cost=$0.6994)
 - [2026-09-17 20:25] feed-puller dropped 5 new clipping(s) into the triage queue
+- [2026-09-17 20:27] clipping ingested (auto): **ASLEval: Measuring Privacy Exposure Displacement in LLM Agent Sessions**
+- [2026-09-17 20:38] and it still depends on how it ends.
