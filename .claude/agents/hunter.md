@@ -127,17 +127,27 @@ Only for `score >= 70` roles that are open now. This is the actual product — e
 
 ## The CV — it exists, pick the right variant, verify the text layer
 
-Four one-page variants are generated from `bin/resume/content.py` and live in
+Seven one-page variants are generated from `bin/resume/content.py` and live in
 `C:\Users\lionelke\Downloads\resume-2026-08\` as both `.docx` and `.pdf`:
 
 | Variant | Attach it for |
 |---|---|
 | `MASTER` | General applications, anything that doesn't fit below |
-| `FINANCE` | S&T, asset management, equity research, banking, PE/VC ops, corp dev — MARKETS S&T and IB M&A were merged into this one on 2026-09-01 (superseded files sit in `resume-2026-08/archive/`; never attach them) |
+| `S&T` | Sales & trading, markets, the Fed banks, and the quant / prop insight programs. Leads with Hall Street Fund markets research and the Stillman Exchange weekly column |
+| `IB` | Investment banking, M&A, advisory, financial due diligence. Leads with the deal seat and runs the ExxonMobil / Pioneer analysis in full |
+| `BUY SIDE` | Hedge funds **and** asset management / equity research — Point72, Verition, Bridgewater, Garda, T. Rowe, PGIM, Churchill. Leads with the Merck thesis, then the Li Auto case |
+| `FINANCE` | The general finance page: corp-dev, pe-vc, and finance-titled fit-other seats. No longer the markets page or the banking page |
 | `SALES` | SDR / BD / AE-track roles, general sales |
 | `AI FOUNDER` | VC fellowships, startups, anything with a builder gate |
 
-**Never hand-edit a `.docx`** — edit `content.py` and regenerate, or the four variants fork
+**Do not pick one by hand.** `cv_variant:` on the role file is authoritative, and it is set
+by `python bin/career/cv_route.py fix` from the niche computed in `bin/resume/learn.py`.
+`lane:` alone cannot answer this: `s-and-t` holds Citi Markets S&T, Evercore M&A, Point72
+Academy and T. Rowe equity research, which want four different pages. After any routing
+change, run `cv_route.py prose` — it catches packet text still naming the old PDF, which is
+what shipped twelve wrong attach instructions after the 2026-09-01 merge.
+
+**Never hand-edit a `.docx`** — edit `content.py` and regenerate, or the seven variants fork
 silently (`bin/resume/README.md`).
 
 ### The ATS gate — run it, quote it, before the packet ships

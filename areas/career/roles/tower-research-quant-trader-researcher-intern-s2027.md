@@ -95,12 +95,12 @@ Website: blank · Heard: LinkedIn · Government position: **No** · Family membe
 truthfully** · Authorized: **Yes** · Sponsorship: **No** · Employed before: No · Referred: **No** ·
 In US: Yes.
 
-**CV to attach:** `Lionel, Kenneth Resume - FINANCE.pdf` from
+**CV to attach:** `Lionel, Kenneth Resume - S&T.pdf` from
 `C:\Users\lionelke\Downloads\resume-2026-08\`. ATS: hard checks PASS 2026-09-03; 50% coverage
 (the highest of the seven), misses are firm nouns and "machine learning," which he does not
 claim.
 
-### Resume bullets — the FINANCE PDF carries these; read order for a quant screener
+### Resume bullets — the S&T PDF carries these; read order for a quant screener
 
 - **Founder, Auctus Systems & Ops** — shipped **8 working systems** on Node, **Python** and
   Postgres; built the outbound engine end to end — sourcing, decision-maker verification,
@@ -148,6 +148,6 @@ claim.
   internships page (HTTP 200) links `?gh_jid=8024128`; board slug `towerresearchcapital` confirmed
   on the Greenhouse boards API (posting `updated_at` 2026-08-12; 22 form questions read). Eligibility
   recorded verbatim: no class-year gate, C++/Linux preferred. Score 68 → `watch` with the packet
-  drafted anyway per the Tier-1 instruction. ATS PASS on the FINANCE PDF. CRM: phil-mackintosh is
+  drafted anyway per the Tier-1 instruction. ATS PASS on the S&T PDF. CRM: phil-mackintosh is
   a seminar guest, not a path. Not submitted.
 - 2026-09-03 — reviewer: no blocking claims; two soft overstatements fixed — '970+ verified targets' restored to 'NJ/NY targets', and '140 commits behind my consulting practice' corrected (the count includes his own tooling). Linux gap now disclosed alongside C++; simulator/hardware silence named; the generic 'why trading' answer rewritten against Tower's actual responsibilities.

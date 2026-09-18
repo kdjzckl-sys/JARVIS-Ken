@@ -11,20 +11,92 @@ C:/Users/lionelke/AppData/Local/Python/bin/python.exe bin/resume/fit.py
 Word COM, and reports the bottom slack. `make_all.py` alone still works but builds every
 variant at the `FIT_DEFAULT` fallback size, which is not what any of them should ship at.
 
-Output → `C:\Users\lionelke\Downloads\resume-2026-08\` (four `.docx` plus the matching PDFs,
+Output → `C:\Users\lionelke\Downloads\resume-2026-08\` (seven `.docx` plus the matching PDFs,
 both written by `fit.py`).
 
 | Variant | Leads with | Use for |
 |---|---|---|
 | **MASTER** | Everything, chronological | General applications, the file you keep current |
-| **FINANCE** | One "Finance & Investment Experience" block: Acquisition Network (deepest), Hall Street Fund, Stillman, Point72; Primerica below it, in Internships | S&T, asset management, equity research, banking, PE/VC ops, corp dev |
+| **S&T** | "Markets & Investment Experience": Hall Street Fund (Merck thesis, sector views), Stillman Exchange, Point72, High Finance Club | Sales & trading, markets, the Fed banks, quant / prop insight programs |
+| **IB** | Acquisition Network's deal seat, then Auctus in full; ExxonMobil/Pioneer runs full under Extracurriculars | Investment banking, M&A, advisory, financial due diligence |
+| **BUY SIDE** | "Investment Experience": the Merck thesis, then Li Auto, then ExxonMobil/Pioneer and Stillman | Hedge funds **and** asset management / equity research |
+| **FINANCE** | Standard banking-format sections, Acquisition Network first | The general finance page: corp-dev, pe-vc, finance-titled fit-other |
 | **SALES** | Primerica activity, WOW Brand outbound, Auctus sold as a business, Acquisition Network as origination | SDR / BD / AE-track roles, general sales |
 | **AI FOUNDER** | Auctus + Alt. Ego under "Founded Companies" | VC fellowships, startups, anything with a builder gate |
 
-MARKETS S&T and IB M&A were merged into FINANCE on 2026-09-01 (Kenneth's call): the
-buy-side/sell-side split sits below the level a sophomore gets read at, and two forks meant
-every content change had to land twice. The superseded files moved to
-`resume-2026-08/archive/` rather than being deleted.
+### The 2026-09-18 split — and why it is not a reversal of 2026-09-01
+
+MARKETS S&T and IB M&A were merged into FINANCE on 2026-09-01 on the argument that the
+buy-side/sell-side split sits below the level a sophomore gets read at, and that two forks
+meant every content change had to land twice. The second half of that is still true and is
+why `content.py` remains the single source; the first half was a guess, and `learn.py` now
+measures it. Across the 110 roles on the career board:
+
+| niche | roles | what it is |
+|---|---|---|
+| quant | 18 | Optiver, SIG, Flow, Jane Street, HRT, Tower, Virtu, Five Rings |
+| st | 17 | Citi Markets S&T, Evercore Equities, three Fed banks, GS, JPM, MS, DB |
+| am | 10 | T. Rowe, PGIM, Churchill, Houlihan portfolio valuation, Tulane IMO |
+| ib | 9 | Evercore M&A, PwC Deals, Santander CIB, Truist, Stifel, Nomura |
+| hf | 7 | Point72, Verition, Bridgewater, Garda, Two Sigma, Citadel |
+
+FINANCE was attached to 44 of those 61. One page cannot lead with a trading floor, a deal
+process and a stock pitch at once — it carries their intersection.
+
+**No hedge-fund page**, because the term data says a separate one would differ from BUY SIDE
+only in words Kenneth cannot honestly write: the hedge-fund postings' distinctive vocabulary
+is `credit`, `rates`, `capital`, `partners`; asset management's is `equity`, `portfolio`,
+`asset`, `fund`, `healthcare`. He has equity evidence and zero credit or rates evidence.
+It becomes two pages the day there is credit or rates work behind it.
+
+**No quant page**, despite quant being the largest niche — the opposite result from the same
+test. Every quant miss is an EVIDENCE gap, not a PACKAGING one: no coursework line, no
+probability or stochastic-calculus record, no competition result, no quant project exists in
+`content.py`. A quant page would be AI FOUNDER with a different heading. Those roles route
+to S&T, and 12 of the 18 are insight programs that read a profile rather than a page.
+
+The 2026-09-01 superseded files stay in `resume-2026-08/archive/`; they are NOT the new S&T
+and IB pages and must never be attached.
+
+## The learning layer — `learn.py`
+
+```
+python bin/resume/learn.py              # niche census + coverage + gaps
+python bin/resume/learn.py --niche am   # one audience, term by term
+python bin/resume/learn.py --json
+```
+
+Class C: no model, no keys, no network. It reads every role file on the career board,
+computes a NICHE per role from employer + title, and reports which audiences exist, which
+page covers each, and what the best page still misses. It is the reason the variant set is
+what it is, and it is what to re-run after any content change.
+
+`ats_check.py` answers "does this PDF cover this one posting," which is a per-application
+question asked *after* the variant is chosen. This answers the level above it: how many
+distinct audiences the board actually contains, and whether a page exists for each.
+
+Three things it is careful about, each learned by getting it wrong first:
+
+- **A role file is not a posting.** Everything from `## Packet` down quotes Kenneth's own
+  bullets back at him, so scoring the resume against it measures the resume against itself.
+  Frontmatter machinery is worse: it made `source urls`, `date confidence` and `https` the
+  top "shared terms" in all five niches, identically.
+- **Lift against the whole board, not against the next niche.** Pairwise margins sent S&T to
+  zero distinctive terms, because `trading` and `markets` also appear in hedge-fund and quant
+  postings. Background subtraction keeps a term two related niches share and both need.
+- **Two scores, and only one can see a split.** BAG is order-blind coverage; since every
+  variant draws from the same `content.py`, it rates all seven pages nearly equal and reports
+  that a split changed nothing. TOP discounts each term by how far down the page it sits,
+  which is the thing a split actually moves. Judge a variant on TOP.
+
+A miss is sorted into **PACKAGING** (the claim is in `content.py`, just not on that page —
+free to fix in `make_all.py`) or **EVIDENCE** (it is nowhere in `content.py`, so adding it
+would be fabrication under `areas/career/ROLE-SPEC.md`). That line is the whole point: one is
+a composition call, the other is real work Kenneth has to go do.
+
+Routing is applied by `bin/career/cv_route.py`, which imports the niche function rather than
+copying it — one router, one classifier. Its `prose` verb catches packet text still naming
+the old PDF.
 
 ## Rules
 

@@ -4,11 +4,22 @@
     python bin/career/cv_route.py check          # every open/unverified role: OK / MISSING / REVIEW
     python bin/career/cv_route.py check --all    # every role regardless of status
     python bin/career/cv_route.py fix            # fill cv_variant ONLY where it is blank
+    python bin/career/cv_route.py prose          # packet TEXT that names a different pdf
+    python bin/career/cv_route.py retarget --from FINANCE   # after a TABLE change
     python bin/career/cv_route.py path FINANCE   # print the PDF path for a variant
 
 WHY THIS EXISTS. On 2026-09-03 seven open roles had no cv_variant at all and one s-and-t
 role carried AI FOUNDER. The packet names a file to attach; if that field is blank the
 attach step is a guess made at the keyboard, which is how the wrong resume ships.
+
+2026-09-18: FINANCE SPLIT INTO S&T / IB / BUY SIDE. The split is BELOW the lane, so the
+lane table alone can no longer answer -- `s-and-t` held Citi Markets S&T, Evercore M&A,
+Point72 Academy and T. Rowe equity research, four different readers. A NICHE is computed
+from employer+title by bin/resume/learn.py (imported, never copied) and wins over the
+lane default. Two verbs came with it: `retarget`, for when the TABLE changed and every
+stored value went stale at once (which `fix` must never do on its own), and `prose`, for
+when the packet TEXT still names the old pdf -- the failure that shipped twelve wrong
+attach instructions after the 2026-09-01 merge.
 
 THE TABLE LIVES IN areas/career/profile.yml (resume.variants), not here. One source of
 truth. This tool applies it, plus ONE override that the resume README states in words:
@@ -97,19 +108,22 @@ def frontmatter(txt):
 def expected(fm, table):
     lane = fm.get("lane", "")
     blob = "%s %s" % (fm.get("employer", ""), fm.get("role", ""))
+    if lane == "pe-vc" and FELLOW_RE.search(blob):
+        return "AI FOUNDER", "pe-vc fellowship override (resume README: AI FOUNDER for VC fellowships)"
     # NICHE OVERRIDE (2026-09-18). FINANCE split into S&T / IB / BUY SIDE, and the
     # split is BELOW the lane: `s-and-t` alone held Citi Markets S&T, Evercore M&A,
     # Point72 Academy and T. Rowe equity research, which are four different readers.
     # The lane table cannot express that, so the niche is computed from employer +
-    # title and wins where it fires. Same shape as the two overrides below it --
-    # code, not table, with the reasoning written down.
-    # The classifier lives in bin/resume/learn.py and is imported, never copied:
-    # one router, one niche function. See profile.yml resume.variants.
+    # title and wins over the lane default. The classifier lives in bin/resume/learn.py
+    # and is imported, never copied: one router, one niche function.
+    #
+    # IT RUNS AFTER THE pe-vc FELLOWSHIP RULE, NOT BEFORE, and that order is load-
+    # bearing. Placed first, it took HOF Capital's "Venture Capital Investment Intern"
+    # to BUY SIDE on the phrase `investment intern` -- a VC fellowship getting the
+    # hedge-fund page. A named, reasoned override outranks a computed default.
     nid = _niche(fm.get("employer", ""), fm.get("role", ""), lane)
     if nid and nid in NICHE_VARIANT:
         return NICHE_VARIANT[nid], "niche=%s (bin/resume/learn.py)" % nid
-    if lane == "pe-vc" and FELLOW_RE.search(blob):
-        return "AI FOUNDER", "pe-vc fellowship override (resume README: AI FOUNDER for VC fellowships)"
     if lane == "fit-other" and FINANCE_RE.search(blob):
         return "FINANCE", "fit-other finance-titled override (resume README: FINANCE for banking/analyst seats)"
     fn = table.get(lane) or table.get("default")
@@ -222,6 +236,59 @@ def cmd_retarget(args):
     return 0
 
 
+VARIANTS_KNOWN = ("MASTER", "FINANCE", "S&T", "IB", "BUY SIDE", "SALES",
+                  "AI FOUNDER", "MARKETS S&T", "IB M&A")
+
+
+def prose_refs(txt):
+    """Variant names named in the BODY of a role file, not the frontmatter."""
+    body = txt.split("\n---", 2)[-1]
+    found = set(re.findall(r"Resume - ([A-Z][A-Z& ]*?)\.pdf", body))
+    found |= set(m for m in re.findall(r"\bthe ([A-Z][A-Z& ]*?) PDF", body)
+                 if m in VARIANTS_KNOWN)
+    return found
+
+
+def cmd_prose(args):
+    """Find and fix role files whose PACKET TEXT names a different resume than
+    `cv_variant:` does.
+
+    THIS IS THE RECURRING FAILURE ON THIS BOARD, not a hypothetical. The 2026-09-01
+    merge moved two variants and left twelve files still telling Kenneth to attach
+    the old ones; it was caught days later by grepping for the name. The frontmatter
+    field is what a tool reads, but the packet prose is what a HUMAN reads at the
+    keyboard at 2am, and when the two disagree the human wins and the wrong PDF
+    ships. So the check runs every time, not when someone remembers to grep.
+    """
+    _, table = load_table()
+    hits = 0
+    for p, fm, txt in roles(args.all):
+        cur = fm.get("cv_variant", "")
+        if not cur:
+            continue
+        stale = sorted(r for r in prose_refs(txt) if r.upper() != cur.upper())
+        if not stale:
+            continue
+        hits += 1
+        print("  %-52s cv=%-10s prose names %s"
+              % (os.path.basename(p)[:52], cur, ", ".join(stale)))
+        if not args.write:
+            continue
+        new = txt
+        for old in stale:
+            new = new.replace("Resume - %s.pdf" % old, "Resume - %s.pdf" % cur)
+            new = new.replace("the %s PDF" % old, "the %s PDF" % cur)
+        if new != txt:
+            nl = "\r\n" if "\r\n" in txt[:200] else "\n"
+            with io.open(p, "w", encoding="utf-8", newline=nl) as fh:
+                fh.write(new.replace("\r\n", "\n") if nl == "\n" else new)
+    print("")
+    print("%d role file(s) %s" % (hits, "rewritten" if args.write
+                                  else "disagree with their own frontmatter"
+                                       " -- re-run with --write"))
+    return 0
+
+
 def cmd_path(args):
     directory, table = load_table()
     want = args.variant.upper()
@@ -236,6 +303,8 @@ def main():
     sub = ap.add_subparsers(dest="cmd", required=True)
     c = sub.add_parser("check"); c.add_argument("--all", action="store_true"); c.add_argument("-v", "--verbose", action="store_true"); c.set_defaults(fn=cmd_check)
     f = sub.add_parser("fix"); f.add_argument("--all", action="store_true"); f.set_defaults(fn=cmd_fix)
+    pr = sub.add_parser("prose"); pr.add_argument("--write", action="store_true")
+    pr.add_argument("--all", action="store_true"); pr.set_defaults(fn=cmd_prose)
     t = sub.add_parser("retarget"); t.add_argument("--from", dest="frm", required=True)
     t.add_argument("--write", action="store_true"); t.add_argument("--all", action="store_true")
     t.set_defaults(fn=cmd_retarget)

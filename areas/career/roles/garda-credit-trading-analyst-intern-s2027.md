@@ -63,7 +63,7 @@ CRM grep 2026-09-03: **no hits** for "garda". Cold application.
 **Answers:** Kenneth · Lionel · lionelke@shu.edu · 917-703-1115 ·
 https://linkedin.com/in/kenneth-lionel73 · Website blank · Authorized **Yes** · Sponsorship **No**.
 
-**CV to attach:** `Lionel, Kenneth Resume - FINANCE.pdf` (`C:\Users\lionelke\Downloads\resume-2026-08\`).
+**CV to attach:** `Lionel, Kenneth Resume - BUY SIDE.pdf` (`C:\Users\lionelke\Downloads\resume-2026-08\`).
 
 ### Cover letter — paste
 

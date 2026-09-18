@@ -78,7 +78,7 @@ below is used.
 > Kenneth Lionel
 > 917-703-1115 · linkedin.com/in/kenneth-lionel73
 
-**Step 1 — documents.** `Lionel, Kenneth Resume - FINANCE.pdf` · unofficial transcript
+**Step 1 — documents.** `Lionel, Kenneth Resume - BUY SIDE.pdf` · unofficial transcript
 (Banner/PirateNet PDF — **Kenneth pulls it; nothing in the repo**) · cover letter below.
 
 ### Cover letter — paste

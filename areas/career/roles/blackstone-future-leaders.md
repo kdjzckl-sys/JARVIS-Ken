@@ -86,7 +86,7 @@ is honest — see the assessment note.
 **Apply at:**
 https://blackstone.wd1.myworkdayjobs.com/Blackstone_Campus_Careers/job/New-York/XMLNAME-2026-Blackstone-US-Future-Leaders-Program_45140
 
-**CV to attach: `Lionel, Kenneth Resume - FINANCE.pdf`** from
+**CV to attach: `Lionel, Kenneth Resume - S&T.pdf`** from
 `C:\\Users\\lionelke\\Downloads\\resume-2026-08\\`. **ATS: PASS (2026-08-31)** — hard checks green.
 
 > ### ⚠ START THIS BEFORE YOU NEED TO. THE DEADLINE IS NOT THE WORK.

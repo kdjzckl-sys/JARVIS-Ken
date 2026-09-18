@@ -105,7 +105,7 @@ render of the registration form — read the provenance box before you trust it.
 
 **Register at:** https://jpmc.recsolu.com/app/collect/event/HgFqy1_UgpzWpb1C54nl3g/registration
 
-**CV to attach if asked: `Lionel, Kenneth Resume - FINANCE.pdf`** from
+**CV to attach if asked: `Lionel, Kenneth Resume - S&T.pdf`** from
 `C:\Users\lionelke\Downloads\resume-2026-08\`. **ATS: PASS.**
 
 > **⚠ The registration form could not be retrieved — Yello renders entirely client-side** (529
@@ -133,7 +133,7 @@ render of the registration form — read the provenance box before you trust it.
 | LinkedIn | https://linkedin.com/in/kenneth-lionel73 |
 | Authorized to work in the US | Yes |
 | Requires sponsorship now or in future | No / No |
-| Resume | `Lionel, Kenneth Resume - FINANCE.pdf` |
+| Resume | `Lionel, Kenneth Resume - S&T.pdf` |
 
 ### If there is a "why are you interested" or "areas of interest" box — paste
 

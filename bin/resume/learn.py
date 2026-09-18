@@ -62,6 +62,12 @@ import make_all as M
 # firm name added would have reintroduced it. `_compile()` now puts the boundaries on
 # automatically, so a new entry is a plain phrase and cannot repeat this.
 NICHE_PHRASES = [
+    # Desk words that outrank a DIVISION name. Deutsche Bank files its FIC spotlight
+    # under "Investment Banking", so the `ib` rule fired on the division and a fixed
+    # income and currencies event routed to the banking page. What the event IS beats
+    # what the org chart calls the floor it sits on, so these six run first.
+    ("st",    ["sales and trading", "sales & trading", "fixed income", "currencies",
+               "markets group", "global markets", "equities"]),
     ("quant", ["quantitative", "quant deve", "quant resear", "optiver",
                "susquehanna", "flow traders", "jane street", "hudson river",
                "tower research", "virtu", "five rings", "drw",
@@ -76,7 +82,7 @@ NICHE_PHRASES = [
     ("ib",    ["investment banking", "mergers", "m&a", "strategic advisory",
                "moelis", "evercore group", "houlihan", "truist securities",
                "corporate & investment", "corporate and investment",
-               "due diligence", "deals -", "nomura", "stifel", "bmo capital"]),
+               "due diligence", "deals -", "nomura", "stifel"]),
     ("st",    ["sales and trading", "sales & trading", "markets group", "markets",
                "equities", "fixed income", "currencies", "capital markets",
                "trading", "securities", "macro", "federal reserve",

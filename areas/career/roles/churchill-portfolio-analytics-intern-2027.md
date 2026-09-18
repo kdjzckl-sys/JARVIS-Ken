@@ -116,7 +116,7 @@ it Workday account setup the first time.
 **Apply at:**
 https://tiaa.wd1.myworkdayjobs.com/Search/job/New-York-NY-USA/Churchill-Summer-Internship--Portfolio-Analytics_R260800505-1
 
-**CV to attach: `Lionel, Kenneth Resume - FINANCE.pdf`.** **ATS: PASS.**
+**CV to attach: `Lionel, Kenneth Resume - BUY SIDE.pdf`.** **ATS: PASS.**
 **Attach FINANCE and not AI FOUNDER even though the posting names Python** — FINANCE carries
 Python on its skills line *and* leads with Acquisition Network, the Hall Street Fund and the Li
 Auto model, which is what a portfolio-analytics screener is reading for. AI FOUNDER buries all

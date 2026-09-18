@@ -77,7 +77,7 @@ the form — **account creation is Kenneth's, by rule**). Required submission ma
 **CV to attach:** `Lionel, Kenneth Resume - AI FOUNDER.pdf` from
 `C:\Users\lionelke\Downloads\resume-2026-08\`. ATS: hard checks PASS 2026-09-03. **Why not
 FINANCE:** the task default for override packets is FINANCE, but this posting's substantive asks
-are all AI workflows and automations; the FINANCE PDF mentions Auctus in three lines and never
+are all AI workflows and automations; the AI FOUNDER PDF mentions Auctus in three lines and never
 names the stack. Coverage is identical (15%) because the posting's salient terms are process
 words. Attach AI FOUNDER.
 

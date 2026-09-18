@@ -90,11 +90,11 @@ appears and as the spine of any HireVue / recruiter screen.
 **Answers (profile.yml, verified):** Kenneth · Lionel · lionelke@shu.edu · 917-703-1115 ·
 Hoboken, NJ · https://linkedin.com/in/kenneth-lionel73 · Authorized: **Yes** · Sponsorship: **No**.
 
-**CV to attach:** `Lionel, Kenneth Resume - FINANCE.pdf` from
+**CV to attach:** `Lionel, Kenneth Resume - S&T.pdf` from
 `C:\Users\lionelke\Downloads\resume-2026-08\`. ATS: hard checks PASS 2026-09-03 (text layer 5,059
 chars; name, email, phone, LinkedIn all parse; section order intact).
 
-### Resume bullets — the FINANCE PDF already carries these; this is the read order for a Markets screener
+### Resume bullets — the S&T PDF already carries these; this is the read order for a Markets screener
 
 - **Staff Writer, Stillman Exchange** — publish equity and macro research on market-moving events
   — rate decisions, earnings, policy — as concise, thesis-driven analysis on a weekly deadline.
@@ -149,6 +149,6 @@ chars; name, email, phone, LinkedIn all parse; section order intact).
   Dec 31, 2025" noted as past) and the Workday cxs JSON (`canApply: true`, `endDate: None`,
   `startDate: 2025-12-24`). Eligibility recorded verbatim: class of 2028. Status `open` under the
   2026-09-03 override; score 46 stays honest. Packet drafted against `bin/resume/content.py`
-  (2026-09-02) and the FINANCE PDF; ATS PASS. CRM: dirk-willer.md is the only Citi contact —
+  (2026-09-02) and the S&T PDF; ATS PASS. CRM: dirk-willer.md is the only Citi contact —
   recorded, not handed over. Not submitted.
 - 2026-09-03 — reviewer: no unsupported claims; cut the Early-ID hedge from the third short answer (it appeared three times), replaced the generic 'rotation' sentence in Why Citi with the two Citi programmes he has actually done, added the New York line the posting asks for.

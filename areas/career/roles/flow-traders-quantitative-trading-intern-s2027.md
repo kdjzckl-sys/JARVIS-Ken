@@ -85,11 +85,11 @@ sponsorship now or in the future?
 Seton Hall University · **May 2029** · Event: leave blank · Other offers: truthfully, blank
 unless something is live · Sponsorship: **No**.
 
-**CV to attach:** `Lionel, Kenneth Resume - FINANCE.pdf` from
+**CV to attach:** `Lionel, Kenneth Resume - S&T.pdf` from
 `C:\Users\lionelke\Downloads\resume-2026-08\`. ATS: hard checks PASS 2026-09-03; 35% coverage,
 misses are the firm's own nouns.
 
-### Resume bullets — the FINANCE PDF carries these; read order for a trading screener
+### Resume bullets — the S&T PDF carries these; read order for a trading screener
 
 - **Co-Vice President, Hall Street Fund** (student-managed investment fund) — oversee the pitch
   process; healthcare equity research pitched to the investment committee; authored the thesis

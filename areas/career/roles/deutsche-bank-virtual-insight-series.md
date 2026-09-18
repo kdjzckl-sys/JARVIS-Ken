@@ -127,7 +127,7 @@ extro.
 | Corporate Cash Management | http://db.recsolu.com/app/collect/event/AQWdujo2yvzx3ZU4Z8S3DA |
 | ⏰ Early Careers Info Session — **registration closes TONIGHT, 2026-09-07 11:59pm EST**; now tracked in its own file `deutsche-bank-early-careers-info-session.md` | http://db.recsolu.com/app/collect/event/YFj83aiwLRHC8pVbk88Ynw |
 
-**CV to attach if asked: `Lionel, Kenneth Resume - FINANCE.pdf`** from
+**CV to attach if asked: `Lionel, Kenneth Resume - S&T.pdf`** from
 `C:\Users\lionelke\Downloads\resume-2026-08\`.
 
 > **⚠ The registration form itself could not be retrieved — it renders client-side (the page is a
@@ -153,7 +153,7 @@ extro.
 | LinkedIn | https://linkedin.com/in/kenneth-lionel73 |
 | Authorized to work in the US | Yes |
 | Requires sponsorship now or in future | No / No |
-| Resume | `Lionel, Kenneth Resume - FINANCE.pdf` |
+| Resume | `Lionel, Kenneth Resume - S&T.pdf` |
 
 ### If there is a free-text "why are you interested" box — paste
 

@@ -156,7 +156,7 @@ draft contained an unsupported claim and is superseded.**
 **Apply at:**
 https://evercore.tal.net/vx/lang-en-GB/mobile-0/appcentre-1/brand-6/xf-99abffff1473/candidate/so/pm/1/pl/2/opp/3220-2028-Strategic-Advisory-Mergers-Acquisitions-Summer-Analyst-Program-New-York-Generalist/en-GB
 
-**CV to attach: `Lionel, Kenneth Resume - FINANCE.pdf`.**
+**CV to attach: `Lionel, Kenneth Resume - IB.pdf`.**
 **ATS: PASS (2026-09-12)** - hard checks all green. Keyword coverage 36.7%; the misses are the firm's
 own name and page furniture (`evercore`, `strategic advisory`, `york generalist`, `applications`,
 `submit`, `chance`, `desire`). **Nothing was added to the resume to chase them.**
@@ -179,7 +179,7 @@ carry the ISI figure across.
 > every banker reading it knows the difference. **Do not claim it.** The sourcing seat is strong on
 > its own merits as *due diligence* and *industry analysis* - which the posting also lists by name.
 
-#### Tailored resume bullets - every line traces to `Lionel, Kenneth Resume - FINANCE.pdf`
+#### Tailored resume bullets - every line traces to `Lionel, Kenneth Resume - IB.pdf`
 
 - **M&A Analyst, Oil & Gas, High Finance Club** - produced the M&A analysis of **ExxonMobil's $59.5
   billion all-stock acquisition of Pioneer Natural Resources ($64.5 billion enterprise value)**;

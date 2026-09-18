@@ -190,7 +190,7 @@ no stated penalty. **Recommended priority, in order:**
 **Lower priority:** the Actuarial and Risk Management internships — eligible, but off the compass.
 
 ### CV variant + ATS result
-**Attach `C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - FINANCE.pdf`.**
+**Attach `C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - BUY SIDE.pdf`.**
 
 **ATS: PASS (2026-09-10), exit 0.** All five hard checks green — text layer (4,815 chars, 1 page),
 name, email, phone and LinkedIn all parser-readable; section order intact

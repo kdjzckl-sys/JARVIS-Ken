@@ -22,7 +22,7 @@ source_urls:
 lead_urls: []
 crm_link: ""
 packet: drafted
-cv_variant: "IB"
+cv_variant: "S&T"
 ats: "pass (2026-09-12)"
 reviewed: 2026-09-12
 sourced: 2026-09-08
@@ -151,7 +151,7 @@ any earlier version.**
 **Apply at:**
 https://evercore.tal.net/vx/lang-en-GB/mobile-0/appcentre-1/brand-6/xf-99abffff1473/candidate/so/pm/1/pl/2/opp/3260-2028-Equities-Sales-Trading-Summer-Intern-Program-New-York/en-GB
 
-**CV to attach: `Lionel, Kenneth Resume - FINANCE.pdf`** from `C:\Users\lionelke\Downloads\resume-2026-08\`.
+**CV to attach: `Lionel, Kenneth Resume - S&T.pdf`** from `C:\Users\lionelke\Downloads\resume-2026-08\`.
 **ATS: PASS (2026-09-12)** - hard checks all green, text layer 4,815 chars, name/email/phone/LinkedIn
 all parse, section order intact. Keyword coverage reads 26.7%, and **the misses are the employer's
 own name and page furniture** - `evercore`, `evercore isi`, `isi`, `trading york`, `applications`,
@@ -180,7 +180,7 @@ own name and page furniture** - `evercore`, `evercore isi`, `isi`, `trading york
 > presented in - Co-VP of Seton Hall's student-managed fund, covering healthcare, and a weekly
 > macro and policy column. What I have never done is say a view to someone who can trade against it.
 
-#### Tailored resume bullets - every line traces to `Lionel, Kenneth Resume - FINANCE.pdf`
+#### Tailored resume bullets - every line traces to `Lionel, Kenneth Resume - S&T.pdf`
 
 - **Co-Vice President, Hall Street Fund** (Seton Hall's student-managed investment fund) - **oversee
   the fund's pitch process and set the agenda for general meetings; interview incoming analysts

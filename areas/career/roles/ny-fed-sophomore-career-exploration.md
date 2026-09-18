@@ -157,7 +157,7 @@ https://rb.wd5.myworkdayjobs.com/FRS/job/New-York-NY/XMLNAME-2027-Summer-Intern-
 **Apply at (desk 2 — Corporate Group):**
 https://rb.wd5.myworkdayjobs.com/FRS/job/New-York-NY/XMLNAME-2027-Summer-Intern---Corporate-Group---Sophomore_R-0000033121
 
-**CV to attach: `Lionel, Kenneth Resume - FINANCE.pdf`.** **ATS: PASS.**
+**CV to attach: `Lionel, Kenneth Resume - S&T.pdf`.** **ATS: PASS.**
 
 > **⭐ THE cv_variant DIVERGENCE ARGUMENT, MADE AND THEN REJECTED — stated here so a future pass
 > does not re-litigate it.** The Executive Office PSA desk is the one genuine AI-lane argument on

@@ -178,7 +178,7 @@ carry was not sourced.** Recommended priority, in order:
 on the compass; applying to them to feel busy is exactly the behaviour this board exists to prevent.
 
 ### CV variant + ATS result
-**Attach `C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - FINANCE.pdf`.**
+**Attach `C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - BUY SIDE.pdf`.**
 
 **ATS: PASS (2026-09-08), exit 0.** All five hard checks green — text layer, name, email, phone,
 LinkedIn all parser-readable; section structure intact.

@@ -91,12 +91,12 @@ Norwalk, CT only if you would actually commute there) · GPA: **3.9** · Expecte
 in the sense they mean; Garda Rates/Credit are, once submitted) · Attestation: **read it and
 agree — it binds the interview stages, not the application text.**
 
-**CV to attach:** `Lionel, Kenneth Resume - FINANCE.pdf` from
+**CV to attach:** `Lionel, Kenneth Resume - BUY SIDE.pdf` from
 `C:\Users\lionelke\Downloads\resume-2026-08\`. ATS: hard checks PASS 2026-09-03 (text layer 5,059
 chars; all four contact fields parse; section order intact). 40% coverage; misses are the fund's
 own vocabulary.
 
-### Resume bullets — the FINANCE PDF carries these; read order for a PM
+### Resume bullets — the BUY SIDE PDF carries these; read order for a PM
 
 - **Co-Vice President, Hall Street Fund** (student-managed investment fund) — oversee the pitch
   process; produce healthcare-sector equity research; authored the thesis behind a **200-share
@@ -150,6 +150,6 @@ own vocabulary.
   careers page → `open-positions?gh_jid=5214825007` (HTTP 200) → Greenhouse board slug
   `veritiongroupllc` found in the page's embed script; job JSON + all 17 form questions read from
   the boards API (requisition `updated_at` 2026-09-02). Eligibility recorded verbatim: no class-year
-  gate. Score 82. Packet drafted against `bin/resume/content.py` (2026-09-02) and the FINANCE PDF;
+  gate. Score 82. Packet drafted against `bin/resume/content.py` (2026-09-02) and the BUY SIDE PDF;
   ATS PASS. CRM + alumni grep: none. Not submitted.
 - 2026-09-03 — reviewer: no unsupported claims; the letter never named Verition or used 'multi-manager' — fixed in the opening line, and the trading-simulation / intern-class element the posting emphasises is now in the close. The Stillman bullet carries no number because content.py carries none; left as the PDF states it.

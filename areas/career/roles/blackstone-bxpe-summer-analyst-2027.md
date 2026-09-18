@@ -213,7 +213,7 @@ Hoboken, NJ · lionelke@shu.edu · 917-703-1115.
 
 ### CV variant + ATS result
 
-**`Lionel, Kenneth Resume - FINANCE.pdf`** — `pe-vc` → FINANCE per `profile.yml resume.variants`.
+**`Lionel, Kenneth Resume - S&T.pdf`** — `pe-vc` → FINANCE per `profile.yml resume.variants`.
 
 **ATS: PASS, exit 0, all five hard checks green** — 4,815-char text layer over one page; name, email,
 phone and LinkedIn all parse; section order EDUCATION → PROFESSIONAL EXPERIENCE → EXTRACURRICULAR →

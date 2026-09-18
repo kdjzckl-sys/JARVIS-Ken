@@ -21,7 +21,7 @@ lead_urls:
 crm_link: ""
 packet: drafted
 cv_variant: "S&T"
-ats: "pass (2026-09-03) — hard checks pass on both variants; AI FOUNDER 55.0% vs FINANCE 60.0% coverage, but the AI FOUNDER PDF is the only one carrying the Python/Node/Postgres stack line and the evidence-gate bullet the posting is asking for — attach that one"
+ats: "pass (2026-09-03) — hard checks pass on both variants; AI FOUNDER 55.0% vs FINANCE 60.0% coverage, but the S&T PDF is the only one carrying the Python/Node/Postgres stack line and the evidence-gate bullet the posting is asking for — attach that one"
 reviewed: "2026-09-03"
 sourced: 2026-09-03
 applied: ""
@@ -80,15 +80,15 @@ authorization or ability to use OPT"*).
 https://linkedin.com/in/kenneth-lionel73 · Work authorization: **Yes** · Preferred term:
 **Summer 2027 (June–August)**.
 
-**CV to attach:** `Lionel, Kenneth Resume - AI FOUNDER.pdf` from
+**CV to attach:** `Lionel, Kenneth Resume - S&T.pdf` from
 `C:\Users\lionelke\Downloads\resume-2026-08\`. ATS: hard checks PASS 2026-09-03. **Why not
-FINANCE:** the task default for override packets is the FINANCE PDF, but this posting is an
+FINANCE:** the task default for override packets is the S&T PDF, but this posting is an
 engineering gate — the AI FOUNDER variant is the only one carrying *"Next.js, React, TypeScript,
 Node, Python, Postgres/Supabase; multi-agent LLM system design"* and the evidence-gate / intent-
 layer bullets. FINANCE scores 5 points higher on keyword overlap because it repeats "investment"
 and "capital"; that is vocabulary, not evidence. Attach AI FOUNDER.
 
-### Resume bullets — the AI FOUNDER PDF carries these; read order for a quant-dev screener
+### Resume bullets — the S&T PDF carries these; read order for a quant-dev screener
 
 - **Founder, Auctus Systems & Ops** — architected and shipped the outbound system on Next.js, Node
   and Postgres: a multi-agent sourcing, verification and routing pipeline that has produced
@@ -138,7 +138,7 @@ and "capital"; that is vocabulary, not evidence. Attach AI FOUNDER.
   job-board API for `anthelioncap` (`publishedAt` 2026-07-23; description + compensation read) and
   the application URL (HTTP 200). Eligibility recorded verbatim: December 2026–Summer 2028. Status
   `open` under the 2026-09-03 override; score 48 stays honest. Packet drafted against
-  `bin/resume/content.py` (2026-09-02) and the AI FOUNDER PDF (deviation from the FINANCE default,
+  `bin/resume/content.py` (2026-09-02) and the S&T PDF (deviation from the FINANCE default,
   reason logged above); ATS PASS on both variants. CRM: none. Not submitted.
 - 2026-09-03 — reviewer: BLOCKED on one unsupported claim — the 'what went wrong' short answer told a before/after story (confidence scores, bounce rate, throughput) that no record supports. Rewritten to the design and its reason only, with an explicit 'no clean metric' line. Also fixed 'credit' -> 'across the capital structure', removed the lead-bounce/P&L analogy, and disclosed the Dagster/Prefect/Azure gap.
 - 2026-09-06 — **`cv_variant` AI FOUNDER → FINANCE, resolving a sweep REVIEW line carried four

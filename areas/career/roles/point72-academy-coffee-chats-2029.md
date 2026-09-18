@@ -113,7 +113,7 @@ definition today. **No essays, no cover letter, no short answers.**
 | Preferred First Name *(optional)* | leave blank |
 | Email | lionelke@shu.edu |
 | Phone | 917-703-1115 |
-| Resume/CV *(required, file)* | `Lionel, Kenneth Resume - FINANCE.pdf` in `C:\Users\lionelke\Downloads\resume-2026-08\` |
+| Resume/CV *(required, file)* | `Lionel, Kenneth Resume - BUY SIDE.pdf` in `C:\Users\lionelke\Downloads\resume-2026-08\` |
 | **Academic transcript** *(required, file)* | **HE MUST SUPPLY THIS — see below** |
 | Current score/GPA *(dropdown)* | 3.9 |
 | Maximum possible score/GPA *(dropdown)* | 4.0 |

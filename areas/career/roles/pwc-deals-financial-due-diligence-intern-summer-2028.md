@@ -153,7 +153,7 @@ above) · ~24 days.**
 above and it is not the truth about this requisition.
 
 ### CV variant + ATS result
-**Attach `C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - FINANCE.pdf`.**
+**Attach `C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - IB.pdf`.**
 **ATS PASS (2026-09-08)**, all five hard checks green. **Coverage is the strongest of any packet on
 this board** — `diligence`, `acquisitions`, `deals`, `financial`, `client service`, `capital`,
 `analysis` and `finance` are already covered by the existing Acquisition Network and Hall Street

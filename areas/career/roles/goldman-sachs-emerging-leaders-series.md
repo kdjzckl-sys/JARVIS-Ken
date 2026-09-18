@@ -123,7 +123,7 @@ to a queue that has never sent makes extro's problem worse without moving this o
 ### Header
 **Goldman Sachs · 2026 Emerging Leaders Series · closes Sunday 2026-10-04, 11:59pm ET · 26 days.**
 **Time to submit: ~25 minutes** — create the Avature profile (~5 min), paste the resume fields,
-upload the FINANCE PDF, select the track, paste the answers below. **The answers are the work and
+upload the S&T PDF, select the track, paste the answers below. **The answers are the work and
 they are already written.**
 
 ### Where to apply
@@ -133,7 +133,7 @@ they are already written.**
 Management. The essays below are written for that track; choosing another makes them incoherent.
 
 ### CV variant + ATS result
-**Attach `C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - FINANCE.pdf`.**
+**Attach `C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - S&T.pdf`.**
 
 **ATS: PASS (2026-09-08), exit 0.** All five hard checks green — text layer present (5,059 chars,
 1 page, via pypdf), name, email, phone and LinkedIn all readable by the parser; section structure

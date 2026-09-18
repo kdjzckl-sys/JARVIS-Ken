@@ -78,7 +78,7 @@ correction rule.
 **Apply at:**
 https://troweprice.gr8people.com/jobs/21665/equity-research-internship-opportunity-summer-2027
 
-**CV to attach: `Lionel, Kenneth Resume - FINANCE.pdf`.** **ATS: PASS (2026-08-31).**
+**CV to attach: `Lionel, Kenneth Resume - BUY SIDE.pdf`.** **ATS: PASS (2026-08-31).**
 **This is the role the FINANCE variant was built for** — it leads with the Hall Street Fund
 research bullets and the Point72 case study rather than the founder material.
 

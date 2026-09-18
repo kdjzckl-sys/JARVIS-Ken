@@ -105,7 +105,7 @@ outreach. Extro's queue is 20+ drafts deep unsent, so no ask is being generated 
 | 2026-11-10, 4:00pm ET | 2026-11-09, 11:59pm EST | http://db.recsolu.com/app/collect/event/EJKrhIAlovFPiBDmNCs37A |
 | 2026-12-10, 4:00pm ET | 2026-12-09, 11:59pm EST | http://db.recsolu.com/app/collect/event/u79y511PEUz8LpfND-zZgQ |
 
-**CV if the form asks for one:** `Lionel, Kenneth Resume - FINANCE.pdf` from
+**CV if the form asks for one:** `Lionel, Kenneth Resume - S&T.pdf` from
 `C:\Users\lionelke\Downloads\resume-2026-08\`.
 
 ### The answer sheet — every field these DB forms ask, from `profile.yml`

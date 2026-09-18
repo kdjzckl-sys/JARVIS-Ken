@@ -58,7 +58,7 @@ Sibling postings on the same board: **Credit** (6163540004, own role file) and *
 |---|---|---|---|
 | Degree | Pursuing a Bachelor's or Master's in finance, economics, etc. | BS Mathematical Finance, exp. May 2029 | **yes** |
 | Class year | *stated: none* | Class of 2029, sophomore Fall 2026 | **not gated** |
-| Skills | Quantitative & programming (Python & SQL) | Python on resume (140 commits in-repo); Postgres on the build variant; the word SQL is **not** on the FINANCE PDF | partial — cover letter carries it |
+| Skills | Quantitative & programming (Python & SQL) | Python on resume (140 commits in-repo); Postgres on the build variant; the word SQL is **not** on the BUY SIDE PDF | partial — cover letter carries it |
 | Work auth | Authorized? / Sponsorship now or future? | Yes / No (profile.yml, confirmed 2026-08-28) | **yes** |
 | Location | New York, on-site | Hoboken | **yes** |
 
@@ -79,7 +79,7 @@ or will you in the future, require sponsorship…?" (text).
 https://linkedin.com/in/kenneth-lionel73 · Website: leave blank (ASK_KENNETH) · Authorized:
 **Yes** · Sponsorship: **No**.
 
-**CV to attach:** `Lionel, Kenneth Resume - FINANCE.pdf` from
+**CV to attach:** `Lionel, Kenneth Resume - BUY SIDE.pdf` from
 `C:\Users\lionelke\Downloads\resume-2026-08\` (built 2026-09-02 23:08). ATS: hard checks PASS
 2026-09-03 (text layer 5,059 chars; name, email, phone, LinkedIn all parse; section order intact).
 
@@ -102,5 +102,5 @@ https://linkedin.com/in/kenneth-lionel73 · Website: leave blank (ASK_KENNETH) �
   (4934006004, updated 2026-09-02). Form questions read from the boards API. LinkedIn "Apply on
   company website" resolves to a grnh.se short link → the same Greenhouse board. Packet drafted
   against `bin/resume/content.py` as of 2026-09-02 (300+/100+ Acquisition Network numbers,
-  Co-Vice President HSF title). ATS check run on the FINANCE PDF against this posting: PASS.
+  Co-Vice President HSF title). ATS check run on the BUY SIDE PDF against this posting: PASS.
   Not submitted.

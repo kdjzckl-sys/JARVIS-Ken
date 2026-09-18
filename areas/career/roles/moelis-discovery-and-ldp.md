@@ -19,7 +19,7 @@ source_urls:
 lead_urls: []
 crm_link: ""
 packet: drafted
-cv_variant: "S&T"
+cv_variant: "IB"
 ats: "pass (2026-09-03) — FINANCE PDF hard checks pass; posting is a session list, keyword coverage not meaningful"
 reviewed: 2026-09-03
 sourced: 2026-08-31
@@ -92,7 +92,7 @@ TalentLink candidate fields; the answers are below. Anything past them is his at
 | LinkedIn | https://linkedin.com/in/kenneth-lionel73 |
 | Work authorization | Yes; no sponsorship now or in future |
 | Sessions | Register for all seven; the four that matter are marked below |
-| Resume, if the form takes one | `Lionel, Kenneth Resume - FINANCE.pdf` (`C:\Users\lionelke\Downloads\resume-2026-08\`, ATS hard checks PASS 2026-09-03) |
+| Resume, if the form takes one | `Lionel, Kenneth Resume - IB.pdf` (`C:\Users\lionelke\Downloads\resume-2026-08\`, ATS hard checks PASS 2026-09-03) |
 | How did you hear | Moelis careers site |
 | EEO / self-ID | his to enter (`kenneth_only`) |
 

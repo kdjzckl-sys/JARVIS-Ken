@@ -19,7 +19,7 @@ source_urls:
 lead_urls: []
 crm_link: ""
 packet: none
-cv_variant: "S&T"
+cv_variant: "AI FOUNDER"
 ats: ""
 reviewed: ""
 sourced: 2026-09-14

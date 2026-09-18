@@ -112,13 +112,13 @@ University, Stillman School of Business · Bachelor of Science, Mathematical Fin
 4.0 · Expected graduation **May 2029** · Authorized to work in the US: **Yes** · Sponsorship now
 or future: **No** · EEO self-identification, date of birth: **his to enter** (`kenneth_only`).
 
-**CV to attach:** `Lionel, Kenneth Resume - FINANCE.pdf` from
+**CV to attach:** `Lionel, Kenneth Resume - S&T.pdf` from
 `C:\Users\lionelke\Downloads\resume-2026-08\` (built 2026-09-02 23:08). **ATS 2026-09-03: hard
 checks PASS** — text layer 5,059 chars, name/email/phone/LinkedIn all parse, section order
 intact. Keyword coverage 33.3%; the misses are the posting's own nouns ("susquehanna", "sales",
 "trading", "spring") and are not claims to add.
 
-### Resume bullets — already on the FINANCE PDF, listed here so he can see what the reader sees
+### Resume bullets — already on the S&T PDF, listed here so he can see what the reader sees
 
 - Oversee the Hall Street Fund's pitch process and set the agenda for general meetings; interview incoming analysts alongside the Presidents; run its speaker events, office visits, and networking nights. *(Co-Vice President, student-managed fund)*
 - Produce healthcare-sector equity research and pitch investment ideas to the investment committee; authored the thesis behind a 200-share allocation to Merck & Co.
@@ -193,6 +193,6 @@ referral path for a resume-only program. Apply cold; the application does not wa
   invented program facts, both cut; "derivatives get priced" corrected to sold; sophomore
   wording softened to "a sophomore this fall"; a self-commentary sentence cut; the why-markets
   answer rewritten off four lines that would paste into any prop-shop form. Reviewer also noted
-  the FINANCE PDF's first HSF bullet is an activity roster with no number and sits above the
+  the S&T PDF's first HSF bullet is an activity roster with no number and sits above the
   Merck thesis — that ordering is a content.py decision (09-01, officer line leads), left for
   Kenneth. Not submitted.

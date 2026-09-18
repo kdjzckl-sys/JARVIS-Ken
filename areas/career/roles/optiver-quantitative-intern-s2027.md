@@ -96,7 +96,7 @@ https://www.optiver.com/join-us/jobs/institutional-sales-and-trading/chicago/qua
 *(Austin runs an identical requisition:*
 `https://www.optiver.com/join-us/jobs/institutional-sales-and-trading/austin/quantitative-intern-summer-2027/`*)*
 
-**CV to attach: `Lionel, Kenneth Resume - FINANCE.pdf`** from
+**CV to attach: `Lionel, Kenneth Resume - S&T.pdf`** from
 `C:\Users\lionelke\Downloads\resume-2026-08\`.
 **ATS: PASS (2026-08-31)** — hard checks green; text layer, name, email, phone and LinkedIn all
 parse.
