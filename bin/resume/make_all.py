@@ -441,7 +441,7 @@ def banking(pt=FIT_DEFAULT, drop=("prim",), hfc="full"):
 
 
 # ------------------------------------------------------------ BUY SIDE
-def buyside(pt=FIT_DEFAULT, drop=("crowe", "prim"), hsf="markets", fomc="short"):
+def buyside(pt=FIT_DEFAULT, drop=("crowe", "prim"), hsf="buyside", fomc="short"):
     """The 10 am roles AND the 7 hf roles -- one page, for the reason in the block
     comment above: the only vocabulary separating them is credit and rates, and
     there is no credit or rates evidence to write.
@@ -496,7 +496,10 @@ def buyside(pt=FIT_DEFAULT, drop=("crowe", "prim"), hsf="markets", fomc="short")
         role(r, C.PRIM, C.PRIM_B["short"])
     if "shufin" not in drop:
         role(r, C.SHU_FIN, C.SHU_FIN_B["short"])
-    skills(r, C.SKILLS_TECHNICAL)
+    # This page runs its OWN technical line. See SKILLS_BUYSIDE in content.py: editing
+    # the shared SKILLS_TECHNICAL costs a size step on four variants at once and makes
+    # FINANCE overflow, so a buy-side-only claim gets a buy-side-only line.
+    skills(r, C.SKILLS_BUYSIDE)
     return r.save(os.path.join(OUT, "Lionel, Kenneth Resume - BUY SIDE.docx"))
 
 

@@ -384,8 +384,29 @@ def content_corpus():
     return "\n".join(out)
 
 
+def _expand(w):
+    """A hyphenated compound also answers its parts, RESUME-SIDE ONLY.
+
+    The tokenizer keeps `healthcare-sector` whole, so the asset-management niche
+    asking for `healthcare` read it as an EVIDENCE gap -- "nowhere in content.py" --
+    while the Hall Street Fund bullet had said "healthcare-sector equity research"
+    since August. That is a FALSE evidence finding, the exact failure this layer
+    exists to avoid, produced by tokenization rather than by unwritten work.
+
+    The asymmetry is the whole point and must not be removed: expanding the POSTING
+    side too would turn `four-year` into `four` and `year` and `class-year` into
+    `class`, manufacturing matches for eligibility boilerplate no bullet answers.
+    The resume containing `healthcare-sector` genuinely answers a request for
+    healthcare experience; a posting saying `four-year` is not asking for `year`.
+    Parts under three characters are dropped -- `pre-LOI` should yield `loi`, not `pre`.
+    """
+    if "-" not in w:
+        return (w,)
+    return tuple([w] + [p for p in w.split("-") if len(p) > 2])
+
+
 def folded(text):
-    return set(fold(w) for w in tokens(text))
+    return set(fold(x) for w in tokens(text) for x in _expand(w))
 
 
 def first_positions(text):
@@ -404,7 +425,10 @@ def first_positions(text):
     pos, toks = {}, tokens(text)
     n = float(len(toks) or 1)
     for i, w in enumerate(toks):
-        pos.setdefault(fold(w), i / n)
+        # Same hyphen expansion as folded(), and for the same reason -- a term the
+        # page only carries inside a compound still has a POSITION on the page.
+        for x in _expand(w):
+            pos.setdefault(fold(x), i / n)
     return pos
 
 

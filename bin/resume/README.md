@@ -75,6 +75,35 @@ down* rather than *does not exist*. **That is now its default reading.** It cost
 step (9.75 → 9.25pt) and the High Finance Club mentee bullet, and it moved `trading` out of
 EVIDENCE into PACKAGING, which is what a correct finding looks like after it is answered.
 
+**`portfolio` and `asset` went on BUY SIDE on 2026-09-18 at Kenneth's call, and they cost
+nothing.** The two words that NAME the asset-management audience appeared in no shipped
+bullet on any variant — they survived only in `content.py` comments after "Portfolio
+Manager" came off the Hall Street Fund title line on 09-01. The rule they went on under:
+**a keyword goes on the page only where it is the accurate word for work already claimed.**
+HSF is a student-managed investment *fund* and a 200-share Merck allocation is a position
+in its portfolio, so naming the portfolio adds no claim. `asset` went on a buy-side-only
+technical line as "equity and rates asset classes" — two, counted honestly, equity from
+HSF/Stillman/Li Auto and rates from the FOMC engine. Not claimed: portfolio management,
+position sizing, portfolio construction, multi-asset. The line is its own constant
+(`SKILLS_BUYSIDE`) because editing the shared `SKILLS_TECHNICAL` costs a size step on four
+variants and overflows FINANCE. BUY SIDE held 9.25pt / 0.46" — zero size cost — and its
+read-order score on its own niche went **37 → 46**, against FINANCE's 25.
+
+**A hyphenated compound answered nothing, and that was a false EVIDENCE finding.** The
+tokenizer keeps `healthcare-sector` whole, so the asset-management niche asking for
+`healthcare` read it as "nowhere in content.py" — while the HSF bullet had said
+"healthcare-sector equity research" since August. `_expand()` now also indexes the parts,
+**resume-side only**: expanding the posting side too would turn `four-year` into `four` and
+`year`, manufacturing matches for the eligibility boilerplate described above. Parts under
+three characters are dropped so `pre-LOI` yields `loi`, not `pre`. This is the one leak in
+this layer that had a structural fix rather than a lexicon.
+
+**The no-hedge-fund-page argument is now half stale.** It reads "he has equity evidence and
+zero credit or rates evidence" — written the same day the FOMC reaction-function engine went
+on the pages. The rates half is no longer true; `rates` moved out of the hf EVIDENCE list the
+moment the buy-side skills line shipped. **Credit is still genuinely absent**, so one page
+still holds, but re-read the reason before the next split rather than quoting it.
+
 **The niche classifier must not read an employer name as a desk.** `federal reserve` sat in
 the broad `st` phrase list and classified the Richmond Fed's generalist Business internship
 — supervision, research and operations, by the role file's own reading — as sales & trading,

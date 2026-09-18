@@ -6,7 +6,8 @@ Deliverables in this folder:
 
 | File | What it is |
 |---|---|
-| `04-letter-final.md` | **The letter.** Plain markdown, for pasting into email. |
+| `06-letter-v5.md` | **The letter.** Plain markdown, for pasting into email. Supersedes `04`. |
+| `04-letter-final.md` | Prior version. Strategically identical, but flatter — it never describes the crystal. Kept for comparison. |
 | `letter.html` + `letter.css` | The typeset version. Print-first, US Letter, two pages. |
 | `berger-walton-letter.pdf` | Rendered PDF, ready to print on stationery. |
 | `05-curator-route.md` | The variant aimed at the door that actually opens. **Read this before sending anything.** |
@@ -20,7 +21,7 @@ Deliverables in this folder:
 
 The letter is written in his first-person voice about his own life, so his word is the right authority for it. But four claims could not be corroborated from outside, and one of them is now the letter's lead credential.
 
-1. **The specimen's dimensions, weight, and Harvard accession number.** The letter carries a visible `[ dimensions · weight · Harvard accession no. ]` placeholder in rust red. It is deliberately impossible to miss. **The Harvard provenance is the single easiest thing for a development office to check, and the easiest to fail.** No evidence was found that Harvard's Mineralogical & Geological Museum deaccessioned Arkansas quartz around 1991 — which is not the same as evidence it did not happen; quiet deaccessions through dealers were routine in that era. Harvard runs a public specimen catalog. If Berger has a catalog card, a bill of sale, or an accession number, cite it. **If he does not, cut the Harvard sentence entirely** — an unbacked Ivy provenance line will contaminate their read of everything else in the letter.
+1. **The specimen's dimensions, weight, and Harvard accession number.** The letter carries a visible `[ size · weight · number of terminations ]` placeholder in rust red. It is deliberately impossible to miss. **The Harvard provenance is the single easiest thing for a development office to check, and the easiest to fail.** No evidence was found that Harvard's Mineralogical & Geological Museum deaccessioned Arkansas quartz around 1991 — which is not the same as evidence it did not happen; quiet deaccessions through dealers were routine in that era. Harvard runs a public specimen catalog. If Berger has a catalog card, a bill of sale, or an accession number, cite it. **If he does not, cut the Harvard sentence entirely** — an unbacked Ivy provenance line will contaminate their read of everything else in the letter.
 
 2. **"I was a medical student when I bought that first crystal. The rocks won."** Press confirms the 1968 Wyoming rock-shop purchase happened on a break from medical school, and that he went on to run galleries in Manhattan and Seattle. It does not confirm he never finished. That line is the emotional hinge of the whole letter — it is why a mineral collector is writing to a medical school — so it is worth getting exactly right rather than approximately right.
 

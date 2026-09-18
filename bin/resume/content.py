@@ -238,6 +238,30 @@ HSF_B = {
  ],
 }
 
+# HSF_B["buyside"] added 2026-09-18 (Kenneth: "I would want those words on there for
+# buyside"). learn.py reported `portfolio` and `asset` as EVIDENCE gaps on the asset
+# management / equity research niche -- the two words that NAME the audience appeared
+# in no shipped bullet on any variant, including the buy-side page. They were only ever
+# in comments here, left behind when "Portfolio Manager" came off the HSF title line on
+# 2026-09-01.
+#
+# THE RULE THIS OBEYS: a keyword goes on the page only where it is the accurate word for
+# work already claimed, never where it is the word a screener wants. Hall Street Fund is
+# a student-managed investment FUND; a 200-share allocation to Merck is a position in
+# that fund's portfolio. Naming the portfolio adds no claim -- it names the thing the
+# allocation already went into. This bullet set is otherwise byte-identical to "markets".
+#
+# NOT DONE, and deliberately: no "portfolio management", no "position sizing", no
+# "portfolio construction". He authored the thesis behind ONE allocation; he does not
+# run the book. The distance between "authored the thesis behind an allocation" and
+# "manages a portfolio" is exactly the distance a first follow-up question covers.
+HSF_B["buyside"] = [
+  HSF_B["markets"][0],
+  "Produce healthcare-sector equity research and pitch investment ideas to the investment committee; authored the thesis behind a 200-share allocation to Merck & Co. in the fund's portfolio.",
+  HSF_B["markets"][2],
+]
+
+
 # High Finance Club (Kenneth, 2026-09-02): "I was a mentee (my mentor taught me to network, how to
 # build models, etc) & M&A Analyst for Oil (did the M&A analysis of ExxonMobil & Pioneer for 59.5
 # billion dollars (65 billion including debt))." Deal figures are PUBLIC and checkable, so the
@@ -412,6 +436,33 @@ SKILLS_TECHNICAL = ("Technical: ", "Financial statement analysis; valuation (DCF
 # Python added 2026-09-02: 140 commits touching .py authored by Kenneth in this repo (the evidence
 # gate, the intent layer, the resume generator itself). Hunter flagged it MISSING against Quadrillion,
 # whose first requirement names it; the claim traces to git history, so it is not padding.
+# SKILLS_BUYSIDE -- the buy-side page's own technical line, added 2026-09-18. It exists
+# as a SEPARATE constant for a measured reason: the 2026-09-02 note above records that
+# editing SKILLS_TECHNICAL costs a size step on MASTER, S&T, IB and BUY SIDE at once and
+# makes FINANCE overflow outright, because that paragraph sits on a wrap boundary. A
+# buy-side-only line changes one page and cannot reach the other six.
+#
+# Two changes from SKILLS_TECHNICAL, both traceable:
+#   + "equity and rates asset classes" -- equity from Hall Street Fund, Stillman Exchange
+#     and the Li Auto case; rates from the FOMC reaction-function engine, which is on this
+#     page. Two asset classes is the honest count. NOT "multi-asset", NOT "cross-asset".
+#   - the accounts payable CLAUSE (Banner Finance, Unimarket) -- the most clerical item
+#     on any skills line, and the weakest thing to lead a buy-side technical line with.
+#     The clause survives on MASTER, FINANCE, IB and SALES.
+#     THIS DOES NOT REMOVE THE ENTRY. Seton Hall Accounts Payable still renders on this
+#     page under Professional Experience, which is deliberate: the entry is a real job
+#     with a measured number behind it, and a skills line is a claim list, not evidence.
+#     Whether a 3-line invoice-processing entry earns its space on a page read by an
+#     equity research or investment associate seat is a separate content call and
+#     Kenneth's -- the fitter already priced it (drop = 9.25pt / 0.74", no size gain
+#     over the Crowe cut and more white), so nothing forces the decision either way.
+#
+# NOTE FOR THE HEDGE-FUND-PAGE ARGUMENT, which this touches: the README justifies one
+# buy-side page rather than two with "he has equity evidence and zero credit or rates
+# evidence." The rates half stopped being true the same day it was written -- the FOMC
+# engine went on 2026-09-18. CREDIT is still absent, so one page still holds, but the
+# stated reason is now half stale and should be re-read before the next split.
+SKILLS_BUYSIDE = ("Technical: ", "Equity research and single-name thesis writing; valuation (DCF, comps, precedent transactions); three-statement modeling; sector and macro analysis across equity and rates asset classes; M&A accretion/dilution; Excel; Python; AI prompt engineering and LLM workflow design.")
 SKILLS_BUILD = ("Technical: ", "Next.js, React, TypeScript, Node, Python, Postgres/Supabase; multi-agent LLM system design; prompt engineering; API integration; Excel; financial statement analysis and valuation (DCF, comps).")
 SKILLS_SALES = ("Sales: ", "Outbound prospecting and list building; decision-maker research and verification; cold email sequencing and call scripts; discovery and qualification; pipeline management and CRM hygiene; positioning, pricing, and proposal writing.")
 SKILLS_SALES_TECH = ("Technical: ", "Excel; CRM and pipeline systems; AI prompt engineering and LLM workflow design; financial statement analysis; Next.js, Node, and Postgres.")

@@ -24,7 +24,7 @@
 }
 
 @page { size: 8.5in 11in; margin: 0; }
-@media print { @page { margin: 1.05in 1.25in 0.95in; } }
+@media print { @page { margin: 0.9in 1.25in 0.8in; } }
 
 * { box-sizing: border-box; }
 
@@ -106,7 +106,7 @@ body {
 
 /* ---- body ----------------------------------------------------------- */
 
-.body { max-width: 35em; }        /* ~66 characters. the measure. */
+.body { max-width: 5.9in; }   /* full printable measure, ~68 chars */        /* ~66 characters. the measure. */
 
 .salutation {
   font-size: 11.5pt;
@@ -114,10 +114,10 @@ body {
 }
 
 .body p {
-  font-size: 11pt;
-  line-height: 1.60;
-  letter-spacing: .003em;
-  margin: 0 0 13pt;
+  font-size: 10.5pt;
+  line-height: 1.55;
+  letter-spacing: .004em;
+  margin: 0 0 11pt;
   hyphens: none;
   orphans: 3;
   widows: 3;
@@ -125,10 +125,10 @@ body {
 
 /* one idea per paragraph; the lead paragraph carries the weight */
 .body p.lead {
-  font-size: 12.5pt;
-  line-height: 1.6;
+  font-size: 11.5pt;
+  line-height: 1.56;
   letter-spacing: -.002em;        /* tighter tracking at larger size */
-  margin-bottom: var(--s4);
+  margin-bottom: 18pt;
 }
 
 .body em { font-style: italic; }
@@ -156,8 +156,8 @@ body {
 
 /* ---- signature ------------------------------------------------------ */
 
-.signoff { margin-top: var(--s5); margin-bottom: var(--s6); }
-.signoff .closing { font-size: 11pt; margin: 0 0 46pt; }
+.signoff { margin-top: var(--s4); margin-bottom: var(--s5); }
+.signoff .closing { font-size: 10.5pt; margin: 0 0 40pt; }
 .signoff .name {
   font-size: 11.5pt;
   margin: 0 0 var(--s1);
