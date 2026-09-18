@@ -19,7 +19,7 @@ source_urls:
 lead_urls: []
 crm_link: ""
 packet: drafted
-cv_variant: "FINANCE"
+cv_variant: "S&T"
 ats: "pass (2026-09-08) - FINANCE variant, all 5 hard checks green, exit 0. Keyword coverage 36.7% of top-30 terms; every miss is a proper-noun or title bigram (goldman, sachs, emerging, leaders, series, undergraduate, master). No keyword added."
 reviewed: "2026-09-08"
 sourced: 2026-08-05

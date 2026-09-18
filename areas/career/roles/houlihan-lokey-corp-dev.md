@@ -18,6 +18,7 @@ lead_urls:
   - https://hl.wd1.myworkdayjobs.com/en-US/Campus/job/Corporate-Development-Intern--Summer-2027-_R3354
 crm_link: ""
 packet: none
+cv_variant: "IB"
 sourced: 2026-08-01
 applied: ""
 revisit: 2027-04-01

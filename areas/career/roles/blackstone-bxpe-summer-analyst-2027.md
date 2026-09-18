@@ -19,7 +19,7 @@ lead_urls:
   - https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4461674273
 crm_link: areas/network/contacts/ben-steiner.md
 packet: drafted
-cv_variant: "FINANCE"
+cv_variant: "S&T"
 ats: "pass (2026-09-16) — FINANCE.pdf, all five hard checks green: 4,815-char text layer, name/email/phone/LinkedIn all parse, section order intact. Keyword coverage 20.0%; every miss is Blackstone's own name, BXPE, or requisition boilerplate. private equity is a real miss and is NOT being added — he has M&A sourcing experience, not PE."
 reviewed: "2026-09-16"
 sourced: 2026-09-03

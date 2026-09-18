@@ -35,6 +35,15 @@ REPO = os.path.abspath(os.path.join(HERE, "..", ".."))
 ROLES_DIR = os.path.join(REPO, "areas", "career", "roles")
 PROFILE = os.path.join(REPO, "areas", "career", "profile.yml")
 
+sys.path.insert(0, os.path.join(REPO, "bin", "resume"))
+try:
+    from learn import classify as _niche, NICHE_VARIANT
+except Exception:          # analysis layer absent -> fall back to the lane table
+    NICHE_VARIANT = {}
+
+    def _niche(employer, role, lane):
+        return None
+
 LIVE = ("open", "unverified")
 FELLOW_RE = re.compile(r"venture|fellow|dorm room|\bvc\b|investment partner|student partner", re.I)
 FINANCE_RE = re.compile(r"financ|invest|analyst|trading|trader|banking|underwrit|equity|securities|capital|treasury|markets|research", re.I)
@@ -88,6 +97,17 @@ def frontmatter(txt):
 def expected(fm, table):
     lane = fm.get("lane", "")
     blob = "%s %s" % (fm.get("employer", ""), fm.get("role", ""))
+    # NICHE OVERRIDE (2026-09-18). FINANCE split into S&T / IB / BUY SIDE, and the
+    # split is BELOW the lane: `s-and-t` alone held Citi Markets S&T, Evercore M&A,
+    # Point72 Academy and T. Rowe equity research, which are four different readers.
+    # The lane table cannot express that, so the niche is computed from employer +
+    # title and wins where it fires. Same shape as the two overrides below it --
+    # code, not table, with the reasoning written down.
+    # The classifier lives in bin/resume/learn.py and is imported, never copied:
+    # one router, one niche function. See profile.yml resume.variants.
+    nid = _niche(fm.get("employer", ""), fm.get("role", ""), lane)
+    if nid and nid in NICHE_VARIANT:
+        return NICHE_VARIANT[nid], "niche=%s (bin/resume/learn.py)" % nid
     if lane == "pe-vc" and FELLOW_RE.search(blob):
         return "AI FOUNDER", "pe-vc fellowship override (resume README: AI FOUNDER for VC fellowships)"
     if lane == "fit-other" and FINANCE_RE.search(blob):
@@ -165,6 +185,43 @@ def cmd_fix(args):
     return 0
 
 
+def cmd_retarget(args):
+    """Rewrite cv_variant where a TABLE CHANGE made the stored value stale.
+
+    `fix` deliberately never touches a value that is already set, because a
+    divergence is usually a human decision. That rule is right and it stays. But it
+    has one blind spot: when the table itself changes, every previously-correct
+    value becomes stale at once, and reporting 44 REVIEWs that all say the same
+    thing is not a decision, it is a migration. This is that migration, kept as its
+    own verb so nothing about `fix` gets loosened.
+
+    Dry-run by default. `--from FINANCE` is required rather than optional: it scopes
+    the rewrite to values the old table produced, so a genuinely hand-set variant on
+    some other page is never swept up in it.
+    """
+    _, table = load_table()
+    rows = []
+    for p, fm, txt in roles(args.all):
+        tag, cur, exp, why = classify(fm, table)
+        if tag != "REVIEW" or cur.upper() != args.frm.upper():
+            continue
+        rows.append((os.path.basename(p), cur, exp, why))
+        if not args.write:
+            continue
+        new = re.sub(r"^cv_variant:.*$", 'cv_variant: "%s"' % exp, txt, count=1,
+                     flags=re.M)
+        if new != txt:
+            nl = "\r\n" if "\r\n" in txt[:200] else "\n"
+            with io.open(p, "w", encoding="utf-8", newline=nl) as fh:
+                fh.write(new.replace("\r\n", "\n") if nl == "\n" else new)
+    for f, cur, exp, why in rows:
+        print("  %-52s %-10s -> %-10s (%s)" % (f[:52], cur, exp, why))
+    print("")
+    print("%d role file(s) %s" % (len(rows), "retargeted" if args.write
+                                  else "would change -- re-run with --write"))
+    return 0
+
+
 def cmd_path(args):
     directory, table = load_table()
     want = args.variant.upper()
@@ -179,6 +236,9 @@ def main():
     sub = ap.add_subparsers(dest="cmd", required=True)
     c = sub.add_parser("check"); c.add_argument("--all", action="store_true"); c.add_argument("-v", "--verbose", action="store_true"); c.set_defaults(fn=cmd_check)
     f = sub.add_parser("fix"); f.add_argument("--all", action="store_true"); f.set_defaults(fn=cmd_fix)
+    t = sub.add_parser("retarget"); t.add_argument("--from", dest="frm", required=True)
+    t.add_argument("--write", action="store_true"); t.add_argument("--all", action="store_true")
+    t.set_defaults(fn=cmd_retarget)
     p = sub.add_parser("path"); p.add_argument("variant"); p.set_defaults(fn=cmd_path)
     a = ap.parse_args()
     try:

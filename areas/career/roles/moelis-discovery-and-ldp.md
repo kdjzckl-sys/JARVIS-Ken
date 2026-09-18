@@ -19,7 +19,7 @@ source_urls:
 lead_urls: []
 crm_link: ""
 packet: drafted
-cv_variant: "FINANCE"
+cv_variant: "S&T"
 ats: "pass (2026-09-03) — FINANCE PDF hard checks pass; posting is a session list, keyword coverage not meaningful"
 reviewed: 2026-09-03
 sourced: 2026-08-31

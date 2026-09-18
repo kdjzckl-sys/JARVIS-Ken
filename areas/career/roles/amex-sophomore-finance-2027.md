@@ -19,6 +19,7 @@ lead_urls:
   - https://careers.americanexpress.com/en/sites/CX_1/job/26011907/
 crm_link: ""
 packet: none
+cv_variant: "FINANCE"
 sourced: 2026-08-08
 applied: ""
 revisit: 2027-08-01

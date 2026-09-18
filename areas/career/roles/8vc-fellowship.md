@@ -18,6 +18,7 @@ source_urls:
 lead_urls: []
 crm_link: ""
 packet: none
+cv_variant: "AI FOUNDER"
 sourced: 2026-08-07
 applied: ""
 revisit: 2026-11-01

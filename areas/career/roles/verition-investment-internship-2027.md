@@ -21,7 +21,7 @@ lead_urls:
   - https://www.linkedin.com/jobs/ (Kenneth's saved jobs, "2027 Investment Internship", read 2026-09-01)
 crm_link: ""
 packet: drafted
-cv_variant: "FINANCE"
+cv_variant: "BUY SIDE"
 ats: "pass (2026-09-03) — hard checks pass; 40.0% keyword coverage, misses are 'hedge fund / multi-strategy / portfolio' — the fund's nouns, not his claims"
 reviewed: "2026-09-03"
 sourced: 2026-09-03

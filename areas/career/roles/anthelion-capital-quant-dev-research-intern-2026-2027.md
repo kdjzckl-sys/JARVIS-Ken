@@ -20,7 +20,7 @@ lead_urls:
   - https://www.linkedin.com/jobs/view/quant-developer-quant-research-intern-2026-2027-at-anthelion-capital-4444768852
 crm_link: ""
 packet: drafted
-cv_variant: "FINANCE"
+cv_variant: "S&T"
 ats: "pass (2026-09-03) — hard checks pass on both variants; AI FOUNDER 55.0% vs FINANCE 60.0% coverage, but the AI FOUNDER PDF is the only one carrying the Python/Node/Postgres stack line and the evidence-gate bullet the posting is asking for — attach that one"
 reviewed: "2026-09-03"
 sourced: 2026-09-03

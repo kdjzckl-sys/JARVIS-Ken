@@ -18,6 +18,7 @@ source_urls:
 lead_urls: []
 crm_link: ""
 packet: none
+cv_variant: "BUY SIDE"
 sourced: 2026-09-03
 applied: ""
 revisit: 2026-10-17

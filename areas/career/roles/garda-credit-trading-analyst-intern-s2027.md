@@ -20,7 +20,7 @@ lead_urls:
   - https://www.linkedin.com/jobs/view/4462464751/
 crm_link: ""
 packet: drafted
-cv_variant: "FINANCE"
+cv_variant: "BUY SIDE"
 ats: "pass (2026-09-03) — same PDF as the Rates file"
 reviewed: ""
 sourced: 2026-09-03

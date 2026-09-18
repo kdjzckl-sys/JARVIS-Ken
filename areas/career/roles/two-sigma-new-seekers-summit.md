@@ -20,6 +20,7 @@ source_urls:
 lead_urls: []
 crm_link: areas/network/contacts/abe-ejilemele.md
 packet: none
+cv_variant: "S&T"
 sourced: 2026-08-11
 applied: ""
 revisit: 2026-10-01

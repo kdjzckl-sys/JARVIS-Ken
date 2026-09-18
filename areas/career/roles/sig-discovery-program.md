@@ -21,7 +21,7 @@ source_urls:
 lead_urls: []
 crm_link: ""
 packet: drafted
-cv_variant: "FINANCE"
+cv_variant: "S&T"
 ats: "pass (2026-09-03) - hard checks pass; 33.3% keyword coverage, misses are the posting nouns (susquehanna / sales / trading / spring), not his claims"
 reviewed: 2026-09-03
 sourced: 2026-08-31

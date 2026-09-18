@@ -18,6 +18,7 @@ source_urls:
 lead_urls: []
 crm_link: ""
 packet: none
+cv_variant: "SALES"
 sourced: 2026-08-05
 applied: ""
 revisit: ""

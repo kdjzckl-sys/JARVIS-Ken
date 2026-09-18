@@ -20,6 +20,7 @@ lead_urls:
   - https://ocs.yale.edu/jobs/five-rings-capital-link-2026-software-development-intensive-program/
 crm_link: ""
 packet: none
+cv_variant: "S&T"
 sourced: 2026-08-08
 applied: ""
 revisit: 2027-02-01

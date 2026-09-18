@@ -18,7 +18,7 @@ source_urls:
 lead_urls: []
 crm_link: ""
 packet: drafted
-cv_variant: "FINANCE"
+cv_variant: "BUY SIDE"
 ats: "pass (2026-09-10) — FINANCE variant against the retrieved posting text, all 5 hard checks green, exit 0. Coverage 40.0% of top-30 terms (vs 26.7% on the credit sibling — the resume's real-estate line is doing real work). Genuine misses `argus modeling`, `property valuation`, `cash flow` deliberately NOT patched; see the note at the foot of the packet."
 reviewed: "2026-09-10"
 sourced: 2026-09-08

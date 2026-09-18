@@ -20,6 +20,7 @@ lead_urls:
   - https://careers.rutgers.edu/event/2026-sophomore-insight-program-new-york-day-3-3
 crm_link: ""
 packet: none
+cv_variant: "S&T"
 sourced: 2026-08-08
 applied: ""
 revisit: 2026-10-01

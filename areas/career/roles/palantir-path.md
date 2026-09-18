@@ -18,6 +18,7 @@ lead_urls:
   - https://www.palantir.com/careers/students/
 crm_link: ""
 packet: none
+cv_variant: "AI FOUNDER"
 sourced: 2026-08-11
 applied: ""
 revisit: ""

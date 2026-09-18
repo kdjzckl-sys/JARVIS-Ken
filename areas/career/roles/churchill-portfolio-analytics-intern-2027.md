@@ -18,7 +18,7 @@ source_urls:
 lead_urls: []
 crm_link: ""
 packet: drafted
-cv_variant: "FINANCE"
+cv_variant: "BUY SIDE"
 ats: "pass (2026-09-07) — RE-RUN against the retrieved posting text, not a standing check. FINANCE hard checks green, exit 0: text layer 5,059 chars, name/email/phone/LinkedIn all parse, section order intact. Keyword coverage 13.3% of the top 30 terms — and that number is a REPORT, not an instruction: the misses are overwhelmingly Churchill/TIAA proper nouns and benefits boilerplate (tiaa, nuveen, churchill, total rewards, accessibility support, residing california). The three genuine misses are analytics, private equity and committed. NONE were added — he has not held an analytics seat, and stuffing the posting's own job title into a resume is fabrication under ROLE-SPEC. The cover letter addresses the analytics gap in words instead."
 reviewed: "2026-09-07"
 sourced: 2026-09-06

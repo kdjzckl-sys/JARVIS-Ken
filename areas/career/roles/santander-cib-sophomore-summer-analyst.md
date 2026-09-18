@@ -22,7 +22,7 @@ lead_urls:
   - https://careeredge.bentley.edu/blog/2025/12/01/hot-opportunity-alert-santander-2027-investment-banking-summer-analyst/
 crm_link: areas/network/contacts/chris-bracco.md
 packet: none
-cv_variant: "FINANCE"
+cv_variant: "IB"
 ats: ""
 reviewed: ""
 sourced: 2026-08-31

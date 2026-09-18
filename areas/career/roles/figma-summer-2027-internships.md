@@ -21,7 +21,7 @@ lead_urls:
   - https://boards.greenhouse.io/figma/jobs/6143238004?gh_jid=6143238004
 crm_link: ""
 packet: none
-cv_variant: ""
+cv_variant: "AI FOUNDER"
 ats: ""
 reviewed: ""
 sourced: 2026-09-15

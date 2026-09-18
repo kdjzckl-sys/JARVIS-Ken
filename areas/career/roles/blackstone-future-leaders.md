@@ -18,7 +18,7 @@ source_urls:
 lead_urls: []
 crm_link: areas/network/contacts/dorothy-lee.md
 packet: drafted
-cv_variant: "FINANCE"
+cv_variant: "S&T"
 ats: "pass (2026-08-31)"
 reviewed: ""
 sourced: 2026-08-31

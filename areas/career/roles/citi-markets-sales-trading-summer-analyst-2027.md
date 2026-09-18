@@ -20,7 +20,7 @@ lead_urls:
   - https://www.linkedin.com/jobs/ (Kenneth's saved jobs, "Markets S&T Summer Analyst 2027", read 2026-09-01)
 crm_link: areas/network/contacts/dirk-willer.md
 packet: drafted
-cv_variant: "FINANCE"
+cv_variant: "S&T"
 ats: "pass (2026-09-03) — hard checks pass; 30.0% keyword coverage, misses are 'trading / institutional / york' — the posting's nouns, not his claims"
 reviewed: "2026-09-03"
 sourced: 2026-09-03

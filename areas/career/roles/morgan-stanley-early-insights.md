@@ -20,6 +20,7 @@ lead_urls:
   - https://nuplace.northeastern.edu/pipeline-programs/morgan-stanley-revenue-early-insights-program/
 crm_link: areas/network/contacts/cheryl-glory.md
 packet: none
+cv_variant: "S&T"
 sourced: 2026-08-01
 applied: ""
 revisit: 2026-09-22

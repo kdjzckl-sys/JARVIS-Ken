@@ -18,6 +18,7 @@ source_urls:
 lead_urls: []
 crm_link: areas/network/contacts/dirk-willer.md
 packet: none
+cv_variant: "S&T"
 sourced: 2026-08-24
 applied: ""
 revisit: 2026-10-15

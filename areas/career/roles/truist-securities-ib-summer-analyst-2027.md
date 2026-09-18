@@ -18,7 +18,7 @@ lead_urls:
   - https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4462440959
 crm_link: ""
 packet: none
-cv_variant: "FINANCE"
+cv_variant: "IB"
 sourced: 2026-09-03
 applied: ""
 revisit: 2026-09-30

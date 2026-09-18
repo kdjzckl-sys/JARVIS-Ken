@@ -21,7 +21,7 @@ lead_urls:
   - https://www.linkedin.com/jobs/ (Kenneth's saved jobs, "Quant Trader/Researcher Intern S27", read 2026-09-01)
 crm_link: ""
 packet: drafted
-cv_variant: "FINANCE"
+cv_variant: "S&T"
 ats: "pass (2026-09-03) — hard checks pass; 50.0% keyword coverage, misses are 'tower / trading / machine learning / engineering talent' — the firm's nouns, plus ML which he does not claim formally"
 reviewed: "2026-09-03"
 sourced: 2026-09-03

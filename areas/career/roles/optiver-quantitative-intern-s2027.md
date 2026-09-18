@@ -22,7 +22,7 @@ packet: drafted
 sourced: 2026-08-05
 applied: ""
 revisit: ""
-cv_variant: FINANCE
+cv_variant: "S&T"
 ---
 
 # Optiver — Quantitative Intern (Summer 2027)

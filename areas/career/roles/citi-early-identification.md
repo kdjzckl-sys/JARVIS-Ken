@@ -19,6 +19,7 @@ lead_urls:
   - https://jobs.citi.com/early-career-programs
 crm_link: areas/network/contacts/dirk-willer.md
 packet: none
+cv_variant: "S&T"
 sourced: 2026-08-17
 applied: ""
 revisit: 2026-11-01

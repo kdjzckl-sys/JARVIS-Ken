@@ -20,7 +20,7 @@ lead_urls:
   - https://www.linkedin.com/jobs/view/4462721993/
 crm_link: ""
 packet: drafted
-cv_variant: "FINANCE"
+cv_variant: "BUY SIDE"
 ats: "pass (2026-09-03) — hard checks pass; 36.7% keyword coverage, misses are 'trading / rates / desk' which are the posting's nouns, not his claims"
 reviewed: ""
 sourced: 2026-09-03

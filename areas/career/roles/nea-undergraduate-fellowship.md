@@ -20,6 +20,7 @@ lead_urls:
   - https://airtable.com/appZW1wQIX9ki0dUE/pagO7OJO7AH7BBdnY/form   # PRIOR CYCLE (Spring 2026) form - NOT the live apply target
 crm_link: ""
 packet: none
+cv_variant: "AI FOUNDER"
 sourced: 2026-08-09
 applied: ""
 revisit: 2026-09-29

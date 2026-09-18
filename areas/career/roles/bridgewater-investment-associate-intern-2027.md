@@ -18,7 +18,7 @@ source_urls:
 lead_urls: []
 crm_link: ""
 packet: none
-cv_variant: "FINANCE"
+cv_variant: "BUY SIDE"
 ats: ""
 reviewed: ""
 sourced: 2026-08-31

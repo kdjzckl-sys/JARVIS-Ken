@@ -252,6 +252,21 @@ def distinctive_terms(nid, shares, vocab, top=30):
     return keep[:top]
 
 
+# Which page each niche attaches. `quant` routes to S&T rather than getting its own
+# page -- see the block comment at the top of make_all.py for why (every quant gap
+# is an EVIDENCE gap, and 12 of the 18 are insight programs that read a profile
+# rather than a page).
+#
+# THIS TABLE IS READ, NOT APPLIED, HERE. `bin/career/cv_route.py` is the one router
+# on the board; it imports classify() and this dict. An earlier pass of this file
+# grew its own --route/--write and that was the wrong shape -- two writers for one
+# field is exactly the drift that left twelve role files pointing at deleted
+# variants after the 2026-09-01 merge.
+NICHE_VARIANT = {
+    "st": "S&T", "quant": "S&T", "ib": "IB", "hf": "BUY SIDE", "am": "BUY SIDE",
+}
+
+
 class TextResume(object):
     """Stands in for build_resume.Resume so a variant composes to text without
     writing a .docx. make_all._r() resolves Resume from module globals at call

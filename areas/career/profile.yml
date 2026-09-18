@@ -94,16 +94,28 @@ preferences:
 resume:
   directory: C:\Users\lionelke\Downloads\resume-2026-08
   # Pick by lane. Regenerate with bin/resume/fit.py (make_all.py alone skips the size fit) — never hand-edit a .docx.
+  #
+  # 2026-09-18: FINANCE SPLIT INTO THREE NICHE PAGES. The lane table below is now the
+  # FALLBACK, not the whole answer. `s-and-t` was carrying 46 roles that are four
+  # different readers — Citi Markets S&T, Evercore M&A, Point72 Academy and T. Rowe
+  # equity research do not want the same page — so cv_route.py computes a NICHE per
+  # role (bin/resume/learn.py: classify + NICHE_VARIANT) and that wins over the lane:
+  #     st, quant -> S&T        ib -> IB        hf, am -> BUY SIDE
+  # Lane stays exactly as hunter set it; niche is a second axis that exists only for
+  # choosing a resume. Run `python bin/resume/learn.py` for the counts behind it.
   variants:
     default: Lionel, Kenneth Resume - MASTER.pdf
-    s-and-t: Lionel, Kenneth Resume - FINANCE.pdf
+    s-and-t: Lionel, Kenneth Resume - S&T.pdf
     corp-dev: Lionel, Kenneth Resume - FINANCE.pdf
     pe-vc: Lionel, Kenneth Resume - FINANCE.pdf
     ai: Lionel, Kenneth Resume - AI FOUNDER.pdf
     founder-edge: Lionel, Kenneth Resume - AI FOUNDER.pdf
     sales: Lionel, Kenneth Resume - SALES.pdf
+  # FINANCE is not retired. 20 roles on the board are corp-dev / pe-vc / fit-other —
+  # PwC, Prudential, KPMG, PGIM Real Estate, Blackstone BXPE, Stryker, Richmond Fed —
+  # and those want a general finance page, not one of the three niche ones.
   # Gate before any attach: bin/resume/ats_check.py must exit 0.
-  ats_verified: 2026-09-02
+  ats_verified: 2026-09-18
 
 # Reusable free-text. Every claim traces to the resume or the hunter profile table.
 # Role-specific answers ("why us", "why this role") are NOT here — hunter writes those

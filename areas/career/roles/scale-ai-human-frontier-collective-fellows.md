@@ -20,7 +20,7 @@ lead_urls:
   - https://job-boards.greenhouse.io/scaleai/jobs/4565836005
 crm_link: ""
 packet: none
-cv_variant: ""
+cv_variant: "AI FOUNDER"
 ats: ""
 reviewed: ""
 sourced: 2026-09-15

@@ -19,7 +19,7 @@ source_urls:
 lead_urls: []
 crm_link: ""
 packet: drafted
-cv_variant: "FINANCE"
+cv_variant: "BUY SIDE"
 ats: "pass (2026-09-08) — FINANCE variant, all 5 hard checks green, exit 0. Coverage 26.7% of top-30 terms; `credit` and `portfolio` are genuine misses and are deliberately NOT patched — see the note at the foot of the packet."
 reviewed: ""
 sourced: 2026-09-08

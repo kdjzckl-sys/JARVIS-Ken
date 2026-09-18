@@ -19,6 +19,7 @@ lead_urls:
   - https://explainx.ai/blog/openai-student-collective-campus-leads-2026
 crm_link: ""
 packet: none
+cv_variant: "AI FOUNDER"
 sourced: 2026-08-05
 applied: ""
 revisit: 2027-06-01

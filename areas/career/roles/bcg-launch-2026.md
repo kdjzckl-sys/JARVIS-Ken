@@ -18,7 +18,7 @@ source_urls:
 lead_urls: []
 crm_link: ""
 packet: none
-cv_variant: ""
+cv_variant: "S&T"
 ats: ""
 reviewed: ""
 sourced: 2026-09-08

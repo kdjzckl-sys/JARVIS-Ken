@@ -20,7 +20,7 @@ source_urls:
 lead_urls: []
 crm_link: ""
 packet: drafted
-cv_variant: "FINANCE"
+cv_variant: "IB"
 ats: "pass (2026-09-12)"
 reviewed: 2026-09-12
 sourced: 2026-09-06

@@ -19,7 +19,7 @@ source_urls:
 lead_urls: []
 crm_link: areas/network/contacts/reha-tutuncu.md
 packet: drafted
-cv_variant: "FINANCE"
+cv_variant: "BUY SIDE"
 ats: "pass (2026-09-15)"
 reviewed: 2026-09-15
 sourced: 2026-09-15

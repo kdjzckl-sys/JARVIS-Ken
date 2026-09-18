@@ -19,7 +19,7 @@ lead_urls:
   - https://www.linkedin.com/jobs/view/4461332739/
 crm_link: ""
 packet: drafted
-cv_variant: "FINANCE"
+cv_variant: "BUY SIDE"
 sourced: 2026-09-03
 applied: ""
 revisit: 2026-09-24

@@ -20,7 +20,7 @@ lead_urls:
   - https://www.linkedin.com/jobs/ (Kenneth's saved jobs, "Quantitative Trading Intern S27", read 2026-09-01)
 crm_link: ""
 packet: none
-cv_variant: "FINANCE"
+cv_variant: "S&T"
 ats: "pass (2026-09-03) — hard checks pass; 35.0% keyword coverage, misses are 'flow traders / trading floor / trading simulations' — the posting's nouns, not his claims"
 reviewed: "2026-09-03"
 sourced: 2026-09-03
