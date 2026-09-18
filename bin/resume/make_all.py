@@ -236,7 +236,183 @@ def founder(pt=FIT_DEFAULT):
     return r.save(os.path.join(OUT, "Lionel, Kenneth Resume - AI FOUNDER.docx"))
 
 
-VARIANTS = dict(master=master, finance=finance, sales=sales, founder=founder)
+# =====================================================================
+# THE 2026-09-18 SPLIT -- three niche pages under FINANCE
+#
+# Kenneth merged MARKETS S&T and IB M&A into one FINANCE page on 2026-09-01. This
+# splits them again, and adds a third. The reason is not a preference reversal; it
+# is a measurement. `bin/resume/learn.py` reads the 110 role files on the career
+# board, computes a niche per role from employer+title (the board's own `lane:` is
+# too coarse -- `s-and-t` holds Citi Markets S&T, Evercore M&A, Point72 Academy,
+# T. Rowe equity research and Optiver quant in one bucket), and counts:
+#
+#     st     Sales & Trading / Markets            17 roles
+#     quant  Quant Trading & Research             18 roles
+#     am     Asset Management / Equity Research   10 roles
+#     ib     Investment Banking / M&A              9 roles
+#     hf     Hedge Fund / Multi-Strategy           7 roles
+#
+# FINANCE was attached to 44 of those 61. One page cannot lead with a trading floor,
+# a deal process, and a stock pitch at once -- it carries their intersection, which
+# is smaller than any of them.
+#
+# WHY THERE IS NO SEPARATE HEDGE-FUND PAGE. This was the one real question, and the
+# answer came out of the term data, not taste. The hedge-fund postings' distinctive
+# vocabulary against the board background is `credit`, `rates`, `capital`,
+# `partners`; asset management's is `equity`, `portfolio`, `asset`, `fund`,
+# `healthcare`, `private`. Kenneth has equity evidence -- Merck, healthcare
+# coverage, Li Auto -- and ZERO credit or rates evidence anywhere in content.py.
+# So a hedge-fund page would differ from an asset-management page only in the words
+# he cannot honestly write. The two get one page, BUY SIDE, which is the honest
+# shape of what he has. It becomes two pages the day there is credit or rates work
+# behind it, not before.
+#
+# WHY THERE IS NO QUANT PAGE, despite quant being the LARGEST niche at 18 roles.
+# Same test, opposite result. Its distinctive terms are `quantitative`,
+# `mathematical`, `software`, `engineering`, `field`, `major` -- and learn.py sorts
+# the misses into PACKAGING (in content.py, off this page) and EVIDENCE (nowhere in
+# content.py). Every quant miss is EVIDENCE. There is no coursework line, no
+# probability or stochastic-calculus record, no competition result, no quant
+# project in content.py -- so a quant page would be the AI FOUNDER page with a
+# different heading, and the gap is real work, not composition. Twelve of those 18
+# are insight//open-house programs anyway, which read a profile, not a page; they
+# route to S&T.
+#
+# HOW TO CHECK THIS DECISION LATER: `python bin/resume/learn.py` after any content
+# change. Coverage per niche is the number that moves.
+
+
+# ------------------------------------------------------- S&T / MARKETS
+def markets(pt=FIT_DEFAULT, drop=("shufin", "prim"), hsf="markets"):
+    """The 17 s-and-t roles plus the 18 quant ones: Citi Markets S&T, Evercore
+    Equities, the three Fed internships, Goldman Emerging Leaders, JPM, Morgan
+    Stanley Early Insights, Deutsche Bank FIC, Blackstone Future Leaders.
+
+    ONE STRUCTURAL DIFFERENCE FROM FINANCE, and it is deliberate. On 2026-09-10
+    Kenneth put Hall Street Fund under LEADERSHIP on the FINANCE page and accepted
+    the stated cost: the Merck thesis and the healthcare research land in the
+    bottom third. FINANCE is untouched here -- that call stands on that page. But
+    this page is read by a markets desk, where the fund research IS the pitch and
+    the officer seat is the supporting fact, not the other way round. So HSF leads,
+    under a Markets heading, with the markets bullet set.
+
+    Stillman Exchange earns its place here above everything else Kenneth writes:
+    weekly published equity and macro research on rate decisions, earnings, and
+    policy is the closest thing on the page to the actual job.
+
+    Accounts Payable and Primerica are dropped by default. Neither is a markets
+    fact, and the `drop` tuple exists so the next forced cut is measured through
+    the fitter rather than argued."""
+    r = _r(pt)
+    r.header(C.NAME, C.CONTACT)
+    education(r)
+    r.section("Markets & Investment Experience")
+    role(r, C.HSF, C.HSF_B[hsf])
+    role(r, C.STILLMAN, C.STILLMAN_B["markets"])
+    role(r, C.P72, C.P72_B["short"])
+    r.section("Professional Experience")
+    role(r, C.ACQ, C.ACQ_B["deep"])
+    role(r, C.AUCTUS, C.AUCTUS_B["short"])
+    role(r, C.ALTEGO, C.ALTEGO_B["short"])
+    if "prim" not in drop:
+        role(r, C.PRIM, C.PRIM_B["short"])
+    if "shufin" not in drop:
+        role(r, C.SHU_FIN, C.SHU_FIN_B["short"])
+    r.section("Leadership")
+    role(r, C.HFC, C.HFC_B["short"])
+    skills(r, C.SKILLS_TECHNICAL)
+    return r.save(os.path.join(OUT, "Lionel, Kenneth Resume - S&T.docx"))
+
+
+# --------------------------------------------------- INVESTMENT BANKING
+def banking(pt=FIT_DEFAULT, drop=("prim",), hfc="full"):
+    """The 9 ib roles: Evercore Strategic Advisory M&A, PwC Deals financial due
+    diligence, Santander CIB (both), Truist Securities IB, Stifel, Nomura,
+    Houlihan Lokey corp dev.
+
+    This page is ordered by the deal process, which is why it keeps the standard
+    banking section shape Kenneth set for FINANCE on 2026-09-10 -- that structure
+    was chosen for a banking screener in the first place, and it stays.
+
+    High Finance Club runs FULL here, not short. The ExxonMobil / Pioneer analysis
+    is the single most banking-shaped thing on any of his pages: a named, public,
+    checkable transaction at $59.5B all-stock and $64.5B enterprise value. On a
+    page read by an M&A group that is the credential; on the markets page it is a
+    sector view. Same fact, different weight, which is the whole argument for
+    splitting.
+
+    Acquisition Network leads Professional Experience on relevance rather than
+    date, exactly as on FINANCE: it is the only seat where he read CIMs, P&Ls and
+    full financial statements against a live mandate."""
+    r = _r(pt)
+    r.header(C.NAME, C.CONTACT)
+    education(r)
+    r.section("Professional Experience")
+    role(r, C.ACQ, C.ACQ_B["deep"])
+    role(r, C.AUCTUS, C.AUCTUS_B["full"])
+    role(r, C.ALTEGO, C.ALTEGO_B["short"])
+    if "prim" not in drop:
+        role(r, C.PRIM, C.PRIM_B["short"])
+    if "shufin" not in drop:
+        role(r, C.SHU_FIN, C.SHU_FIN_B["short"])
+    r.section("Extracurricular Activities & Projects")
+    role(r, C.HFC, C.HFC_B[hfc])
+    role(r, C.P72, C.P72_B["short"])
+    if "crowe" not in drop:
+        role(r, C.CROWE, C.CROWE_B["short"])
+    r.section("Leadership")
+    role(r, C.HSF, C.HSF_B["short"])
+    skills(r, C.SKILLS_TECHNICAL)
+    return r.save(os.path.join(OUT, "Lionel, Kenneth Resume - IB.docx"))
+
+
+# ------------------------------------------------------------ BUY SIDE
+def buyside(pt=FIT_DEFAULT, drop=("prim", "shufin"), hsf="markets"):
+    """The 10 am roles AND the 7 hf roles -- one page, for the reason in the block
+    comment above: the only vocabulary separating them is credit and rates, and
+    there is no credit or rates evidence to write.
+
+    Covers T. Rowe Price equity research, PGIM public and private credit, Churchill
+    portfolio analytics, Houlihan Lokey portfolio valuation, Tulane's investment
+    office, Evercore wealth management -- and Point72 Academy, Verition, Bridgewater
+    investment associate, Garda, Two Sigma, Citadel.
+
+    Built around one question a buy-side reader is actually asking: has he ever
+    formed a view on a named security, written it down, and defended it to someone
+    whose job was to break it. The answer is the Merck thesis, so it leads, and the
+    Li Auto case study sits directly under it as the second instance of the same
+    motion -- model, value, take a side, state the risk. Acquisition Network follows
+    because screening 300+ companies through CIMs and full financial statements is
+    diligence, which is the other half of the seat.
+
+    Point72 runs as a full entry rather than the one-line PROJ form: on this page
+    the valuation work is evidence, not a footnote."""
+    r = _r(pt)
+    r.header(C.NAME, C.CONTACT)
+    education(r)
+    r.section("Investment Experience")
+    role(r, C.HSF, C.HSF_B[hsf])
+    role(r, C.P72, C.P72_B["short"])
+    role(r, C.HFC, C.HFC_B["full"])
+    role(r, C.STILLMAN, C.STILLMAN_B["markets"])
+    r.section("Professional Experience")
+    role(r, C.ACQ, C.ACQ_B["deep"])
+    role(r, C.AUCTUS, C.AUCTUS_B["short"])
+    role(r, C.ALTEGO, C.ALTEGO_B["short"])
+    if "prim" not in drop:
+        role(r, C.PRIM, C.PRIM_B["short"])
+    if "shufin" not in drop:
+        role(r, C.SHU_FIN, C.SHU_FIN_B["short"])
+    skills(r, C.SKILLS_TECHNICAL)
+    return r.save(os.path.join(OUT, "Lionel, Kenneth Resume - BUY SIDE.docx"))
+
+
+# FINANCE stays. It is no longer the markets page or the banking page, but 20 roles
+# on the board are corp-dev, pe-vc or fit-other -- PwC, Prudential, KPMG, PGIM Real
+# Estate, Blackstone BXPE, Stryker, the Richmond Fed -- and those want a general
+# finance page, not one of the three niche ones.
+VARIANTS = dict(master=master, finance=finance, markets=markets, banking=banking,
+                buyside=buyside, sales=sales, founder=founder)
 
 if __name__ == "__main__":
     for f in VARIANTS.values():

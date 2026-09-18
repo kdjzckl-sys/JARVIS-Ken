@@ -7,19 +7,26 @@ description: The FOMC reaction-function engine — what the Fed does at the next
 The learning layer on 36 years of FOMC decisions, and the ordered-logit predictor
 that reads the next meeting off it. Everything is derived at run time from FRED /
 ALFRED and the Board's own meeting calendar — no hand-typed dataset, no model
-call, no spend. Constitution: `os/career/fomc/README.md`. Dashboard: `/fed`.
+call, no spend. Constitution: `../fomc-engine/README.md` (long form: `engine/README.md`).
+Dashboard: the repo's own `web/` app on :3050 -- **not** the cockpit, which no
+longer carries /fed.
 
-Owned by **career** OS: this is desk-grade macro work, and being able to argue a
+**The engine left this repo on 2026-09-18** and lives at
+`Downloads/fomc-engine` (private: github.com/kdjzckl-sys/fomc-engine). JARVIS
+reads it; it is no longer a declared career system. See
+`decisions/2026-09-18-fomc-extracted-standalone.md`.
+
+Still a **career** concern: this is desk-grade macro work, and being able to argue a
 Fed call from a reaction function rather than a headline is the S&T interview.
 
 ## Read first
-1. `os/career/fomc/README.md` — what the engine can and cannot do. The limits
+1. `../fomc-engine/README.md` — what the engine can and cannot do. The limits
    section is not boilerplate; quote it when Kenneth asks how much to trust a number.
-2. `os/career/fomc/models/backtest.json` — the walk-forward record. If it is
+2. `../fomc-engine/engine/models/backtest.json` — the walk-forward record. If it is
    missing or older than the last meeting, say so before quoting any probability.
 
 ## Steps
-1. **predict** (default) — `python cli.py predict` in `os/career/fomc`. Report the
+1. **predict** (default) — `python cli.py predict` in `../fomc-engine/engine`. Report the
    distribution, the expected move in basis points, the implied target, and the
    three or four features doing the most work on each side. Lead with the
    probability, never the argmax.

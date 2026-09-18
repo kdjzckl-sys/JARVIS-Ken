@@ -113,8 +113,7 @@
   "dashboards": [
     "/network",
     "/interview",
-    "/markets",
-    "/fed"
+    "/markets"
   ],
   "scheduled_tasks": [
     "JARVIS-Agent-Hunter",
@@ -136,16 +135,6 @@
   ],
   "systems": [
     {
-      "id": "fomc",
-      "path": "os/career/fomc",
-      "what": "The FOMC reaction-function engine -- 36 years of decisions derived from FRED's policy-target series and the Board's own meeting calendar, an ordered-logit predictor over 54 point-in-time macro/market/housing features, and a walk-forward scorecard with its baselines stated next to it.",
-      "class": "C",
-      "class_reason": "Public macro data and a public meeting calendar. No PII, no client data, no LLM in the path -- the only secret is FRED_API_KEY, reused from the markets terminal.",
-      "front_door": "/fed",
-      "why_career": "Desk-grade macro. The S&T interview is arguing a Fed call from a reaction function rather than a headline, and this is the artifact that makes that arguable.",
-      "landed": "2026-09-17"
-    },
-    {
       "id": "outreach",
       "path": "os/career/outreach",
       "what": "The S&T cold-outreach learning layer -- a cited cliche lexicon mined from the 22-source published template corpus every finance student reads, a shared-5-gram boilerplate measure computed on Kenneth's own batch, an evidence-backed model of what each seat can actually do for a sophomore at a non-target, ten level templates that clear their own gate, and a frozen-feature seam into the existing outcome ledger.",
@@ -156,5 +145,18 @@
       "honest_limit": "Zero sends means zero outcome data. Every weight is a convention, not a fitted parameter, and learn.py refuses to print a rate the ledger does not contain.",
       "landed": "2026-09-17"
     }
-  ]
+  ],
+  "external": [
+    {
+      "id": "fomc",
+      "repo": "https://github.com/kdjzckl-sys/fomc-engine",
+      "left": "2026-09-18",
+      "decision": "decisions/2026-09-18-fomc-extracted-standalone.md",
+      "what": "The FOMC reaction-function engine -- 36 years of decisions derived from FRED's policy-target series and the Board's own meeting calendar, an ordered-logit predictor over 54 point-in-time macro/market/housing features, and a walk-forward scorecard with its baselines stated next to it.",
+      "why_external": "Class C and dependency-free, with no PII and one public-data key -- the only system here that loses nothing by leaving. It is the S&T portfolio artifact, and a private repo of its own is what makes it showable without showing JARVIS.",
+      "why_career_still": "Desk-grade macro. The S&T interview is arguing a Fed call from a reaction function rather than a headline, and this is the artifact that makes that arguable.",
+      "still_read_by": "os/auctus/rates (read-only, via FOMC_ENGINE_ROOT or a sibling checkout)"
+    }
+  ],
+  "_dashboards_note": "/fed left with the engine on 2026-09-18 and is now served by the fomc-engine repo's own web/ app on :3050. The `fed` command stays here and reads that repo read-only."
 }

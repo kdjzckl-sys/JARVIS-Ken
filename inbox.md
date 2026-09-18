@@ -232,3 +232,13 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-09-18 11:54] pirate ran — JARVIS/wiki/raw/agents/pirate/2026-09-18-the-rest-api-retires-the-issuu-wall.md (turns=7, cost=$8.3217)
 
 - [reels] Alt. Ego re-render COMPLETE: all 41 reels current, covers exported. Nothing is blocking a post. (2026-09-18)
+[2026-09-18 14:38] bmw FAILED — API budget_exhausted: budget_exhausted
+[2026-09-18T14:39:12] [P0] chairman escalation — altego: Hermes Day 49: Midas + Pagani Unknown agent — Alt. Ego content chain fully dead  Brief: JARVIS/wiki/raw/agents/chairman/2026-09-18-executive-brief.md
+[2026-09-18T14:39:12] [P1] chairman escalation — jarvis: 5 OSes concurrent live errors (kernel/auctus/altego/career/forge) — P1 fleet threshold crossed; 35.5% overall rate  Brief: JARVIS/wiki/raw/agents/chairman/2026-09-18-executive-brief.md
+[2026-09-18T14:39:12] [P1] chairman escalation — auctus: EFK Randy Morales 609-393-5838: 16d past meeting (09-02), outcome unlogged — call today, proposal or close-lost  Brief: JARVIS/wiki/raw/agents/chairman/2026-09-18-executive-brief.md
+[2026-09-18T14:39:31] [P1] chairman escalation — auctus: BHS Richard Woodhold 551-655-4130: proposal built 23d ago, never sent — call + send today  Brief: JARVIS/wiki/raw/agents/chairman/2026-09-18-executive-brief.md
+[2026-09-18T14:39:31] [P1] chairman escalation — jarvis: Compass refresh due TODAY 2026-09-18 — run /compass refresh before EOD; every milestone has been missed  Brief: JARVIS/wiki/raw/agents/chairman/2026-09-18-executive-brief.md
+[2026-09-18T14:39:31] [P1] chairman escalation — altego: Post reel #1 to @altdotego — 41/41 reels current (09-18 confirmed), 10 min, no agents needed  Brief: JARVIS/wiki/raw/agents/chairman/2026-09-18-executive-brief.md
+[2026-09-18T14:39:31] [P1] chairman escalation — altego: Fix server/.env (5 vars: DATABASE_URL, AUTH_SESSION_SECRET, RESEND_API_KEY, AUTH_MAIL_FROM, APP_BASE_URL) — 18/18 tests pass, 0 users ever  Brief: JARVIS/wiki/raw/agents/chairman/2026-09-18-executive-brief.md
+[2026-09-18T14:39:31] [P1] chairman escalation — career: Submit Churchill (09-22), Prudential (09-24), NY Fed (09-28) — all have finished packets; 3-day window  Brief: JARVIS/wiki/raw/agents/chairman/2026-09-18-executive-brief.md
+[2026-09-18T14:39:31] [P1] chairman escalation — career: Anthony Rizzo (JPM, Cross Asset Derivatives): replied in 11 min, agreed call, Kenneth never sent time slots — recover today  Brief: JARVIS/wiki/raw/agents/chairman/2026-09-18-executive-brief.md
