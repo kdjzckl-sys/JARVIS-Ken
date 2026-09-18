@@ -97,3 +97,43 @@ same as endorsing a hiring drive.
 **Pull any seat that is already spoken for.** If you and your co-lead are taking two of the six,
 they come out of the post and out of the Q2 dropdown in the form before it goes live. Advertising a
 seat that is filled is the fastest way to lose the applicant who wanted it.
+
+---
+
+# 2026-09-18 — FIVE SEATS, LIVE LINK (supersedes the six-seat LinkedIn copy above)
+
+President is off the list — Kenneth is taking it. The form was rebuilt short on 09-17 and the link
+below is **live**: `https://forms.gle/44bX4S6dSUKa7hM79`. Close date is whatever the form says —
+currently **Sun 27 Sep 2026, 11:59 PM**, which was a proposed default, not a ratified date. If that
+moves, move it in the Forms UI FIRST, then in this copy.
+
+## LinkedIn
+
+> On Monday the 14th, thirty Seton Hall students sat across the table from executives in
+> entertainment, culture and business at a private members' club in Manhattan. Not a panel.
+> Forty-five minutes, one-on-one, and every student named a concrete next step before they left
+> the room.
+>
+> We're building the board that runs the next one.
+>
+> Unity Trendsetters is opening five positions for the 2026–27 year. Every seat owns exactly one
+> thing and is measured on exactly one number. There are no general-membership titles on this board.
+>
+> Executive Vice President
+> Secretary & Treasurer
+> Director of Guest Relations & Membership
+> Director of Marketing & Media
+> Head of Communications
+>
+> One of them decides whether the club exists. Guest Relations & Membership books the executives
+> and owns the student side end to end — no confirmed guests, no event; nobody chasing the room,
+> no room. It is the biggest seat on the board at roughly 7–9 hours a week, and we're saying that
+> before you apply rather than after.
+>
+> Two minutes to apply. Name, which seat, and why that one.
+> https://forms.gle/44bX4S6dSUKa7hM79
+>
+> Applications close Sunday, September 27, 11:59 PM.
+
+**Image:** a recap photograph from 09-14. Not a graphic.
+**Tags:** `[every confirmed guest from 09-14 — ask permission first · John Gaiters · Unity national · Stillman]`

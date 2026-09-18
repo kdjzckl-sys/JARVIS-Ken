@@ -226,3 +226,6 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - [2026-09-17 20:27] clipping ingested (auto): **ASLEval: Measuring Privacy Exposure Displacement in LLM Agent Sessions**
 - [2026-09-17 20:38] and it still depends on how it ends.
 - [2026-09-17 20:37] clipping ingested (auto): **MIRAGE: How Conversation State Shapes Historical Evidence Use in Multimodal Personal Agents**
+- [2026-09-17 20:46] clipping ingested (auto): **Taming the Agentic RAN: Stability-Guaranteed Arbitration of Autonomous AI Agents in O-RAN**
+- [reels] Alt. Ego re-render COMPLETE: all 41 reels current, covers exported. Nothing is blocking a post. (2026-09-18)
+- [2026-09-18 11:05] So we're going to move into chapters. Today we're really going to move into categories, too.

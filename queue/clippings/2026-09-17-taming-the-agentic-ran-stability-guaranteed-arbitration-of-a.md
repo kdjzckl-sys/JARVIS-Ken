@@ -2,7 +2,7 @@
 source_id: 2026-09-17-taming-the-agentic-ran-stability-guaranteed-arbitration-of-a
 clipping_path: C:\Users\lionelke\Downloads\JARVIS\JARVIS\wiki\raw\web\2026-09-17-taming-the-agentic-ran-stability-guaranteed-arbitration-of-a.md
 queued: 2026-09-17 20:46:32
-status: pending
+status: ingested
 ---
 
 # Brief: Taming the Agentic RAN
