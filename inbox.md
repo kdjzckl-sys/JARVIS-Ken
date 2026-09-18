@@ -242,3 +242,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-09-18T14:39:31] [P1] chairman escalation — altego: Fix server/.env (5 vars: DATABASE_URL, AUTH_SESSION_SECRET, RESEND_API_KEY, AUTH_MAIL_FROM, APP_BASE_URL) — 18/18 tests pass, 0 users ever  Brief: JARVIS/wiki/raw/agents/chairman/2026-09-18-executive-brief.md
 [2026-09-18T14:39:31] [P1] chairman escalation — career: Submit Churchill (09-22), Prudential (09-24), NY Fed (09-28) — all have finished packets; 3-day window  Brief: JARVIS/wiki/raw/agents/chairman/2026-09-18-executive-brief.md
 [2026-09-18T14:39:31] [P1] chairman escalation — career: Anthony Rizzo (JPM, Cross Asset Derivatives): replied in 11 min, agreed call, Kenneth never sent time slots — recover today  Brief: JARVIS/wiki/raw/agents/chairman/2026-09-18-executive-brief.md
+[2026-09-18 14:40] chairman ran — JARVIS/wiki/raw/agents/chairman/2026-09-18-executive-brief.md (turns=28, cost=$2.0812)

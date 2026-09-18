@@ -283,7 +283,7 @@ def founder(pt=FIT_DEFAULT):
 
 
 # ------------------------------------------------------- S&T / MARKETS
-def markets(pt=FIT_DEFAULT, drop=("shufin", "prim"), hsf="markets"):
+def markets(pt=FIT_DEFAULT, drop=("prim",), hsf="markets", hfc="full"):
     """The 17 s-and-t roles plus the 18 quant ones: Citi Markets S&T, Evercore
     Equities, the three Fed internships, Goldman Emerging Leaders, JPM, Morgan
     Stanley Early Insights, Deutsche Bank FIC, Blackstone Future Leaders.
@@ -319,13 +319,13 @@ def markets(pt=FIT_DEFAULT, drop=("shufin", "prim"), hsf="markets"):
     if "shufin" not in drop:
         role(r, C.SHU_FIN, C.SHU_FIN_B["short"])
     r.section("Leadership")
-    role(r, C.HFC, C.HFC_B["short"])
+    role(r, C.HFC, C.HFC_B[hfc])
     skills(r, C.SKILLS_TECHNICAL)
     return r.save(os.path.join(OUT, "Lionel, Kenneth Resume - S&T.docx"))
 
 
 # --------------------------------------------------- INVESTMENT BANKING
-def banking(pt=FIT_DEFAULT, drop=("prim",), hfc="full"):
+def banking(pt=FIT_DEFAULT, drop=(), hfc="full"):
     """The 9 ib roles: Evercore Strategic Advisory M&A, PwC Deals financial due
     diligence, Santander CIB (both), Truist Securities IB, Stifel, Nomura,
     Houlihan Lokey corp dev.
@@ -360,6 +360,8 @@ def banking(pt=FIT_DEFAULT, drop=("prim",), hfc="full"):
     role(r, C.P72, C.P72_B["short"])
     if "crowe" not in drop:
         role(r, C.CROWE, C.CROWE_B["short"])
+    if "stillman" not in drop:
+        role(r, C.STILLMAN, C.STILLMAN_B["full"])
     r.section("Leadership")
     role(r, C.HSF, C.HSF_B["short"])
     skills(r, C.SKILLS_TECHNICAL)
@@ -367,7 +369,7 @@ def banking(pt=FIT_DEFAULT, drop=("prim",), hfc="full"):
 
 
 # ------------------------------------------------------------ BUY SIDE
-def buyside(pt=FIT_DEFAULT, drop=("prim", "shufin"), hsf="markets"):
+def buyside(pt=FIT_DEFAULT, drop=(), hsf="markets"):
     """The 10 am roles AND the 7 hf roles -- one page, for the reason in the block
     comment above: the only vocabulary separating them is credit and rates, and
     there is no credit or rates evidence to write.
@@ -395,9 +397,11 @@ def buyside(pt=FIT_DEFAULT, drop=("prim", "shufin"), hsf="markets"):
     role(r, C.P72, C.P72_B["short"])
     role(r, C.HFC, C.HFC_B["full"])
     role(r, C.STILLMAN, C.STILLMAN_B["markets"])
+    if "crowe" not in drop:
+        role(r, C.CROWE, C.CROWE_B["short"])
     r.section("Professional Experience")
     role(r, C.ACQ, C.ACQ_B["deep"])
-    role(r, C.AUCTUS, C.AUCTUS_B["short"])
+    role(r, C.AUCTUS, C.AUCTUS_B["full"])
     role(r, C.ALTEGO, C.ALTEGO_B["short"])
     if "prim" not in drop:
         role(r, C.PRIM, C.PRIM_B["short"])

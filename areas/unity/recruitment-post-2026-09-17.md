@@ -134,7 +134,8 @@ moves, move it in the Forms UI FIRST, then in this copy.
 > https://forms.gle/44bX4S6dSUKa7hM79
 >
 > Applications close Sunday, September 27, 11:59 PM. Interviews are a 20-minute
-> conversation the week of the 29th — you'll book your own slot the moment you submit.
+> conversation the week of the 29th — the form asks when you're free and we send
+> you a calendar invite. Use your .edu address.
 
 **Image:** a recap photograph from 09-14. Not a graphic.
 **Tags:** `[every confirmed guest from 09-14 — ask permission first · John Gaiters · Unity national · Stillman]`
@@ -155,3 +156,14 @@ than in a later email:
 **Do not post this line until the appointment schedule actually exists and the link is in the
 form.** Same rule as the Eventbrite and the `[LINK]` placeholder: promising a booking step that
 isn't wired is worse than not mentioning it. Runbook: `areas/unity/interview-booking-runbook.md`.
+
+## 2026-09-18 (later) — self-booking line REPLACED
+
+The earlier line promised *"you'll book your own slot the moment you submit."* That is no longer
+true and must not be posted. The model changed from a self-serve Google booking page to an
+availability grid on the form that Kenneth assigns from — see
+`areas/unity/interview-scheduler.gs`. The student now states availability and waits for an invite.
+
+**"Use your .edu address" earns its place in the post.** The form hard-rejects anything else, and a
+rejection at the last field of a two-minute form is where an applicant quits. Saying it up front
+costs six words.

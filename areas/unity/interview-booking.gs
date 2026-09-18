@@ -1,4 +1,17 @@
 /**
+ * SUPERSEDED 2026-09-18 by areas/unity/interview-scheduler.gs.
+ *
+ * Kenneth chose an availability grid he assigns from, over a self-serve booking
+ * page. Three reasons it is the better call and not just a preference:
+ *   - a free Google booking page CANNOT gate on .edu (booker email verification
+ *     and custom booking-form questions are both premium),
+ *   - it cannot see the Seton Hall class schedule, so it books over classes,
+ *   - first-come-first-served hands the good slots to whoever refreshes fastest.
+ *
+ * Kept, not deleted: if the assign-by-hand load ever gets too heavy, this is the
+ * self-serve fallback and it still works. DO NOT run both — two scheduling paths
+ * is how a student gets two slots and you get neither.
+ *
  * Unity Trendsetters — interview booking wiring (2026-09-18)
  *
  * The appointment schedule ITSELF cannot be created from here. Google Calendar
