@@ -1,0 +1,21 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "Your wrap installed. Billing never closed.",
+  "stat": {
+    "value": "Installed ≠ Invoiced",
+    "label": "Completed fleet-wrap installs matched to a released invoice, per week",
+    "imagePrompt": "dark cinematic vehicle wrap installation bay at night, a half-wrapped commercial van under overhead work lights, minimal, no faces, moody violet lighting"
+  },
+  "outro": "Comment the last wrap that finished but never got invoiced. I'll send the install-close trigger, the invoice match, and the agent that runs it. (//wrapgap)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought they had a shop-scheduling problem. They had an install-to-invoice seam.\nThe installer signs off the job the moment the wrap is cured, not at the shop's month-end billing run. Someone releases that fleet client's invoice five installs running after sign-off, and the job record was never missing — it was signed and sitting in the same shop-floor tablet the whole time.\n→ @auctussystemsandops (//wrapgap)",
+  "hashtags": [
+    "#fleetgraphics",
+    "#vehiclewraps",
+    "#opsautomation",
+    "#agenticAI",
+    "#shopfloor"
+  ]
+}

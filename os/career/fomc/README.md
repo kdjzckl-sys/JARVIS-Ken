@@ -5,8 +5,9 @@
 
 A learning layer on 36 years of FOMC decisions, and a predictor that reads the
 next meeting off it. Everything is derived from primary sources at run time —
-FRED/ALFRED for the data, federalreserve.gov for the meeting calendar. Nothing
-is hand-typed, so nothing rots silently and nothing is remembered wrong.
+FRED/ALFRED for the macro data, federalreserve.gov for the meeting calendar, and
+the CME ZQ fed funds futures strip for what the market had actually priced.
+Nothing is hand-typed, so nothing rots silently and nothing is remembered wrong.
 
 ---
 
@@ -19,7 +20,14 @@ python cli.py backtest     # walk-forward validation (the only honest score)
 python cli.py tune         # does macro beat what the market already priced?
 python cli.py coefficients # the fitted reaction function, signed
 python cli.py provenance   # where genuine vintage data starts, per series
+
+python cli.py backtest --no-futures   # the same run without the futures block
 ```
+
+`--no-futures` drops the fed funds futures columns back to the Treasury-spread
+proxy the engine used before them, and writes to `*.noff` artefacts so it can
+never overwrite the published ones. The claim that futures help is checkable in
+one command rather than asserted in this file.
 
 ---
 
@@ -105,7 +113,7 @@ that every reported number is walk-forward.
 
 ## The features
 
-54 columns in six blocks (`features.py`), all computed as of the morning the
+57 columns in six blocks (`features.py`), all computed as of the morning the
 meeting opens.
 
 | block | what it carries |
@@ -115,7 +123,7 @@ meeting opens.
 | **labour** | unemployment, gap to CBO natural rate, 6m change, **Sahm gap**, 3m payroll pace and its change, claims YoY, vacancies-per-unemployed, participation |
 | **growth** | real GDP QoQ, industrial production, real retail sales, consumer sentiment and its change |
 | **housing** | starts (YoY, 3m annualised), permits and permits-minus-starts, new-home sales, **months' supply**, Case-Shiller, mortgage spread to 10y, 6m change in the mortgage rate |
-| **markets** | 3m/1y/2y Treasury minus effective funds (what is priced), 10y−2y and 10y−3m, intermeeting 2y move, Baa credit spread and its 3m change, VIX, Chicago Fed NFCI, equity 3m return and 1y drawdown, oil YoY |
+| **markets** | 3m/1y/2y Treasury minus effective funds, 10y−2y and 10y−3m, intermeeting 2y move, Baa credit spread and its 3m change, VIX, Chicago Fed NFCI, equity 3m return and 1y drawdown, oil YoY, **the fed funds futures expected move in bp**, and **option-implied P(cut) / P(hike)** |
 
 **On housing specifically** (it was the block the request singled out): housing is
 the transmission mechanism, not a coincident indicator. Policy reaches households

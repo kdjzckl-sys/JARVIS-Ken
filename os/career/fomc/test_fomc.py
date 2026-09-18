@@ -87,35 +87,48 @@ def main():
     # This block runs whether or not the opt-in feature is switched on: the seam
     # has to stay honest while the columns are off, or turning them on later
     # would be turning on something nothing has tested.
-    fpanels, fmeta = futures.load()
-    check("real futures source loads",
-          fmeta["n_real"] > 100 and fmeta["real_from"] is not None,
-          str(fmeta.get("n_real")))
-    # Same rule as every FRED series: a settlement can never be visible on or
-    # before the day it was computed from.
-    fleaks = [k for k, panel in fpanels.items()
-              if any(o.pub <= o.date for o in panel if o.date >= fmeta["real_from"])]
-    check("real futures values are stamped after their settlement date",
-          not fleaks, ",".join(fleaks))
-    keys = fpanels["exp_move_bp"].keys
-    check("panel index is monotone across the splice",
-          all(keys[i] <= keys[i + 1] for i in range(len(keys) - 1)))
-    # Before the real record exists the spliced column must be the proxy, and
-    # the probability columns must be absent rather than invented from it.
-    pre = "2015-06-01"
-    pc, ph = futures.move_probability(pre)
-    check("no probability is fabricated before the real record",
-          pc is None and ph is None, "%s / %s" % (pc, ph))
-    check("splice falls back to the proxy before %s" % fmeta["real_from"],
-          futures.source_at(pre) == "proxy"
-          and futures.expected_move_bp(pre) is not None)
-    check("splice uses real data after %s" % fmeta["real_to"],
-          futures.source_at(fmeta["real_to"]) == "mpt")
+    fst = futures.load()
+    fmeta = fst["meta"]
+    check("futures strip loads back to 1989",
+          fmeta["strip_from"] is not None and fmeta["strip_from"] < "1990-01-01"
+          and fmeta["n_quote_days"] > 8000,
+          "%s, %s days" % (fmeta["strip_from"], fmeta["n_quote_days"]))
+    # The splice between two independent vendors is the one place this module
+    # could be quietly wrong, so the agreement is MEASURED every run rather than
+    # trusted because a comment says so.
+    ov = futures.overlap_check()
+    check("Yahoo and Nakamura-Steinsson agree on the front contract",
+          ov["n"] > 3000 and abs(ov["mean_bp"]) < 1.0 and ov["sd_bp"] < 5.0
+          and ov["share_over_5bp"] < 0.02,
+          "n=%s mean=%.2fbp sd=%.2fbp >5bp=%.3f"
+          % (ov["n"], ov["mean_bp"], ov["sd_bp"], ov["share_over_5bp"]))
+    # Same rule as every FRED series: a quote can never be visible before the
+    # day it printed. A futures price is stamped pub == date (a daily close,
+    # like DGS1); the Atlanta Fed report is stamped a day later still.
+    fleaks = [ym for ym, panel in fst["by_month"].items()
+              if any(o.pub < o.date for o in panel)]
+    check("no futures quote is visible before it printed",
+          not fleaks, "%d delivery months leak" % len(fleaks))
+    check("option-implied probabilities are stamped after their settlement date",
+          all(o.pub > o.date for o in fst["p_cut"]))
     # A meeting must never see the tracker row that carries its own decision.
-    last_visible = fred.latest_as_of(fpanels["p_cut"], fmeta["real_to"])
-    check("a day's own row is invisible at that day's feature cutoff",
-          last_visible is not None and last_visible.date < fmeta["real_to"],
+    last_visible = fred.latest_as_of(fst["p_cut"], fmeta["mpt_to"])
+    check("a day's own tracker row is invisible at that day's cutoff",
+          last_visible is not None and last_visible.date < fmeta["mpt_to"],
           str(last_visible))
+    # Before the strip exists the column must fall back to the proxy, and the
+    # probabilities must be absent rather than invented from a yield spread.
+    pre = "1985-06-01"
+    bp_old, src_old = futures.expected_move_bp(pre, "1985-06-12")
+    check("falls back to the proxy before the strip starts",
+          src_old == "proxy" and bp_old is not None, "%s / %s" % (bp_old, src_old))
+    bp_new, src_new = futures.expected_move_bp("2022-06-14", "2022-06-16")
+    check("uses real futures where the strip reaches",
+          src_new == "futures" and bp_new is not None and bp_new > 40,
+          "%s / %s" % (bp_new, src_new))
+    pc, ph = futures.move_probability("2015-06-01")
+    check("no probability is fabricated before the option record",
+          pc is None and ph is None, "%s / %s" % (pc, ph))
     check("futures columns match the flag",
           all((c in features.COLUMNS) == features.FUTURES
               for c in features.FUTURES_COLUMNS),

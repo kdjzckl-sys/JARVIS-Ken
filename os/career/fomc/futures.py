@@ -268,7 +268,11 @@ def _yahoo_rows(refresh: bool = False) -> list[tuple[str, str, float]]:
         y, m = t // 12, t % 12 + 1
         sym = "ZQ%s%02d.CBT" % (MONTH_CODE[m - 1], y % 100)
         ym = "%04d-%02d" % (y, m)
-        for d, p in _yahoo_closes(sym, refresh):
+        try:
+            closes = _yahoo_closes(sym, refresh)
+        except RuntimeError:
+            continue          # a contract not yet listed is normal, not an error
+        for d, p in closes:
             rows.append((d, ym, 100.0 - p))
     return rows
 
@@ -542,7 +546,9 @@ def overlap_check(refresh: bool = False) -> dict:
     y = {d: 100.0 - p for d, p in _yahoo_closes(YAHOO_FRONT, refresh=refresh)}
     both = sorted(set(ns) & set(y))
     if not both:
-        return {"n": 0}
+        return {"n": 0, "from": None, "to": None, "mean_bp": float("nan"),
+                "sd_bp": float("nan"), "median_bp": float("nan"),
+                "share_over_5bp": float("nan")}
     diffs = sorted(100.0 * (y[d] - ns[d]) for d in both)     # in bp
     mean = sum(diffs) / len(diffs)
     sd = (sum((x - mean) ** 2 for x in diffs) / len(diffs)) ** 0.5

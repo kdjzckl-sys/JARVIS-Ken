@@ -17,6 +17,92 @@ at risk: <what breaks this>
 
 ## Events
 
+## 2026-09-18 — THE BINDING CONSTRAINT, IN ONE LINE
+
+**Seventh consecutive week unchanged, and it is still not a sourcing problem: the CRM now holds 55 written drafts
+against `52 drafted / 25 sourced / 0 sent`. Every event on this page is short of speakers for exactly one reason — no
+invitation has ever left Kenneth's outbox.**
+
+### What changed on the roster this run
+
+**No event gained a confirmed speaker. No event was re-dated. No event was created. No event invitation was written.**
+
+The stop rule was re-tested in both forms before anything was drafted — `grep -c 'status:[ ]se[n]t'` -> **0**, and the
+column-form `awk` tally -> **0 rows with status `sent`**. **The judge lane stays closed and the Nov 4 panel lane stays
+suspended.** The two new drafts are **BP (Maher)** and **BQ (Olaya)**, and **neither is a judge ask and neither is an
+event invitation.**
+
+### THE DELIBERATE OMISSION, RESTATED FOR A FOURTH RUN: four open Wednesdays, and nothing was written into any of them
+
+Stillman has still not programmed **Wed Oct 7, Oct 14, Nov 4 or Nov 11, 2026**. Those four evenings have been open since
+2026-07-29. **This run wrote no invitation to any of them, and that was a decision rather than an oversight.**
+**Bethany Hall 118 is still not booked**, and that was the single condition the 2026-08-31 escalation set for reviving
+the panel lane. **The list does not get longer while it is suspended.**
+
+### A CORRECTION THAT ORIGINATED ON THIS PAGE — the send queue was right and `pipeline.md` was wrong
+
+**This page has carried an eight-deep send queue since 09-16. `pipeline.md` did not agree with it.** Four rows whose
+drafts were written days or weeks ago still read `sourced`, with next-touch cells saying `fall first touch` or
+`NOT drafted`: **Mancini (BI)**, **Agudelo (BJ)**, **Muscara (BK)** and **Lovelette (BM)**. All four are corrected in
+`pipeline.md` as of 2026-09-18.
+
+**Why this matters to the roster and not just to the CRM.** The 09-16 lesson already logged here is that *a draft ages*.
+The 09-18 lesson is its twin: **a queue and a pipeline that disagree will eventually produce two invitations to one
+person, or none to someone who is owed one.** The send queue below is the calendar; the pipeline row is the record.
+**When a draft is written, both move in the same pass.**
+
+```
+### Hall Street Fund - 30-minute alumni Zoom (no room, no date dependency) - rolling
+format: 1:1 or 2-analyst Zoom
+duration: 30 minutes
+audience: TWO analysts, named in the note, not "our club"
+need: nothing institutional - this format has no room, no catering and no calendar collision
+confirmed: none
+invited: Mushock (BH, Wed 09-17) - Mancini (BI, 288/300, Wed 09-24) - Agudelo (BJ, 296/300, Wed 10-01)
+         - Makkar (BL, 291/300, Wed 10-08) - Muscara (BK, 288/300, Wed 10-15) - Lovelette (BM, 280/300, Wed 10-22)
+         - Catudal (BN, 297/300, Wed 10-29) - Cannone (BO, email to a PUBLISHED address, Wed 11-05)
+         - Maher (BP, 283/300, Wed 11-12) - Olaya (BQ, 295/300, Wed 11-19)
+at risk: nothing structural. TEN consecutive Wednesdays are now staged, one send per week,
+         no two first touches opening in the same week. The only blocker is the send verb.
+```
+
+### THE SEND QUEUE IS NOW TEN WEEKS DEEP — 2026-09-17 through 2026-11-19
+
+| Send | Draft | Who | Ask | Channel | Follow-up | Then |
+|---|---|---|---|---|---|---|
+| Wed 2026-09-17 | **BH** | Ronald Mushock '90, FGCU / the Eagle Fund | 30-min Zoom, fund-to-fund | email | BH2 Wed 10-08 | quiet |
+| Wed 2026-09-24 | **BI** | Andrew Mancini '09, ATM Capital | 30-min conversation | LinkedIn 288 | BI2 on acceptance | quiet |
+| Wed 2026-10-01 | **BJ** | Juan Sebastian Agudelo '07, Core Spaces | 30-min Zoom | LinkedIn 296 | BJ2 Wed 10-22 | quiet Wed 11-12 |
+| Wed 2026-10-08 | **BL** | Prachi Makkar '17, TPG Capital | 30-min Zoom, two analysts | LinkedIn 291 | BL2 Wed 10-29 | quiet Wed 11-19 |
+| Wed 2026-10-15 | **BK** | Alessio Muscara, BlackRock Princeton | Pathfinder half-day, Zoom fallback | LinkedIn 288 | BK2 Wed 11-05 | quiet Wed 11-26 |
+| Wed 2026-10-22 | **BM** | Stephen A. Lovelette M.B.A. '85, JMB Financial | 30-min Zoom | LinkedIn 280 | BM2 Wed 11-12 | quiet Wed 12-03 |
+| Wed 2026-10-29 | **BN** | Steven Catudal '20, Oliver Wyman | 30-min Zoom, two analysts | LinkedIn 297 | BN2 Wed 11-19 | quiet Wed 12-10 |
+| Wed 2026-11-05 | **BO** | Frank T. Cannone J.D. '91, FBT Gibbons | 30-min Zoom, two analysts | Email, published address | BO2 Wed 11-26 | quiet Wed 12-17 |
+| **Wed 2026-11-12** | **BP** | **Timothy M. Maher M.A. '07, Wealth Enhancement** | **30-min Zoom, two analysts** | **LinkedIn 283** | **BP2 Wed 12-03** | **quiet Wed 12-17** |
+| **Wed 2026-11-19** | **BQ** | **Nicole Olaya '99, Columbia Bank** | **30-min Zoom, two analysts** | **LinkedIn 295** | **BQ2 Wed 12-10** | **quiet Wed 12-24** |
+
+**Collision check, run rather than assumed.** BP shares **Wed 11-12** with BJ's `quiet` marker and BM2; BQ shares
+**Wed 11-19** with BN2 and BL's `quiet` marker. **Every collision is a follow-up or a status flip sitting next to a
+first touch, which opens no second reply thread.** **Two first touches still never share a Wednesday** — the rule holds
+ten weeks out.
+
+### THE BENCH IS NOW NEARLY EMPTY, AND THAT IS THE REAL NEWS ON THIS PAGE
+
+Of the 25 rows still `sourced` in `pipeline.md`, **after removing the Advancement-only names (O'Brien, D'Alessandro,
+Christie, Cullen), the explicit not-a-speaker-ask rows, the `lane: recruiting-2027` rows that belong to `extro`, the two
+rows deferred to spring by a dated instruction, and Rocha's contested seat — there were exactly two cold first touches
+left to write, and this run wrote both.**
+
+**Say the consequence plainly: the fund can staff roughly ten more Wednesdays from the existing pipeline, and then cold
+sourcing must produce or the Zoom lane goes quiet.** Three consecutive runs have returned **zero net-new verified**.
+**The lane's constraint is shifting from "nothing is sent" to "nothing is left to send" — and the first of those is still
+the one that matters, because ten staged invitations are worth nothing until one goes out.**
+
+**Nothing above is an event on this page.** The fund's calendar is still empty and its Zoom lane is still entirely
+prospective. **Every line in that table is a draft. Kenneth sends every one.**
+
+---
+
 ## 2026-09-16 — THE BINDING CONSTRAINT, IN ONE LINE
 
 **Unchanged for six weeks and still not a sourcing problem: the CRM now holds 53 written drafts against
