@@ -1,7 +1,8 @@
 # Lessons
 
-<!-- reflect-artifact: apply-queue.md|64246|20260916002119 -->
+<!-- reflect-artifact: apply-queue.md|65505|20260917221042 -->
 ## Lessons (newest first)
+- [les-00007] helpful=0 harmful=0 seen=2026-09-18 [2026-09-18] A packet's own inline countdown restated a duration that was frozen at draft time and silently diverged from the always-current table above it - the fix wasn't to sync the two, but to delete the duration from the packet body entirely and leave only the close DATE (non-decaying) there, with the sole time-remaining figure computed once in the table.
 - [les-00006] helpful=0 harmful=0 seen=2026-09-13 [2026-09-13] DNS resolution through the system's default resolver can silently mask a live target as dead - the sweep flagged the Anthropic form URL as `URLError` because the ISP resolver returned a non-routable address for `form.typeform.com`, while public resolvers (1.1.1.1/8.8.8.8) returned working addresses and a direct fetch against those returned HTTP 200; treat any single-resolver DEAD verdict on a URL check as inconclusive until cross-checked against a second, independent resolver, not as evidence the link or target is down.
 - [les-00005] helpful=0 harmful=0 seen=2026-09-09 [2026-09-09] A checker that keys off raw text (slug matching against prose) produced false failures against a correct queue; the fix was to make the artifact declare a machine-readable manifest block (`queue-manifest`) that the checker reads verbatim instead of pattern-matching the prose - evidenced by the `queue_query.py --check` false-FAIL postmortem in this artifact, distinct from les-00002/les-00003/les-00004 which are about severity-tiering and dead-link/fetch handling, not checker-input design.
 - [les-00004] helpful=0 harmful=0 seen=2026-09-04 [2026-09-04] You've hit your monthly spend limit raise it at claude.ai/settings/usage?from=cc_cli_limit_message your session limit resets 2:20pm (America/New_York).
