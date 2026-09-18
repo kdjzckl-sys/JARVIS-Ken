@@ -1003,3 +1003,40 @@ Also overdue outside top 10: Thalle Industries (16d), Clarion Capital Partners (
 No new objections, budget cycles named, or explicit "not now" in the contacted pool since the 09-15 sweep. Inbox: README only.
 - 2026-09-18 14:44 | [Context from JARVIS/wiki/raw/agents/chairman/2026-09-18-executive-brief.md]
 --- | slug: context-from-jarviswikirawagentschairman2026-09
+
+---
+## 2026-09-18 | Daily sweep (lambo autonomous)
+
+_Board regenerated: 1179 deals — Sourced 932, Contacted 244, Meeting 2, Won 1. Active (workable): 246._
+
+**Overdue follow-ups** — Thresholds: Meeting >0d past next_touch = overdue (stage weight 3×); Contacted >0d past next_touch = overdue (stage weight 1×). Ranked by stage weight × days overdue, capped at 10. Meeting-stage deals lead because an unlogged outcome is a blocking event:
+
+1. **EFK Group** — meeting (3×), next_touch 2026-09-17, **1d overdue**. 16d since 09-02 meeting with Randy; outcome never logged. Randy, 609-393-5838 / hello@efkgroup.com. Blocking event — pipeline integrity requires this call today.
+2. **Brown Harris Stevens NJ - Hoboken** — meeting (3×), next_touch 2026-09-17, **1d overdue**. Proposal built 23d ago (2026-08-26), never delivered. Richard Woodhold, 551-655-4130. Call after 1pm; pain explicitly named (lead gen).
+3. **VSS Capital Partners** — contacted (1×), callback pinned "tomorrow or send email" from 09-16 log = **due today**. Jackie Jacobs (COO/CCO), 212.935.4990. Note from log: "Call back tomorrow or send an email" — today is that day. CTO Randy Lehman on staff; probe AI stance early.
+4. **Blue Wolf Capital Partners LLC** — contacted (1×), next_touch 2026-08-28, **21d overdue**. (212) 488-1340. New CFO ~14 weeks in seat; buying window decaying.
+5. **Stone-Goff Partners** — contacted (1×), next_touch 2026-08-28, **21d overdue**. Dave Stone 215-805-7634 / dave@stonegoff.com. Cruise draft queued 09-10, not sent.
+6. **Atlantic Westchester, Inc.** — contacted (1×), next_touch 2026-08-28, **21d overdue**. (914) 666-2268. Do NOT ask for Bud Hammer; redirect to Thomas J. McCarthy, VP Business Operations.
+7. **The Agency Rutherford** — contacted (1×), next_touch 2026-08-30, **19d overdue**. (201) 939-7500 / justinassociates@theagencyre.com. Intent 39 — highest non-meeting intent in pipeline.
+8. **O'Neill Logistics** — contacted (1×), next_touch 2026-08-31, **18d overdue**. Email only: sreilly@oneilllogistics.com. No direct number.
+9. **MidCap Advisors, LLC** — contacted (1×), next_touch 2026-08-31, **18d overdue**. Douglas Hendrickson 212-722-6547 / douglas.hendrickson@midcapadvisors.com. Live pickup confirmed 8/28.
+10. **CSG Partners, LLC** — contacted (1×), next_touch 2026-09-01, **17d overdue**. Paul Fallon (COO), (646) 867-2783 / pfallon@csgpartners.com. Live pickup confirmed 8/28.
+
+**Stale deals** — Thresholds: Meeting >7d = stale; Contacted >7d = stale. Sourced backlog not tracked (awaiting first touch by design).
+
+- **Meeting (2 stale):** EFK Group — 16d since 09-02 meeting, outcome never logged. Brown Harris Stevens NJ - Hoboken — 23d since proposal built, never delivered. Both also captured as overdue above.
+- **Contacted stale (no-next_touch cohort), top by intent/fit:**
+  - **Ed Ryan Real Estate Group** — intent 45 HOT (fit 44), **30d stale** (last touch 2026-08-19, no next_touch). 631-647-4100 / 631-745-7018. No email.
+  - **All Island Property Options** — intent 32 HOT (fit 44), **30d stale** (last touch 2026-08-19). DM: jason@rentaloptionsmgmt.com / 631-565-7899.
+  - **Blue Island Homes** — warm (fit 50 / intent 16), **30d stale** (last touch 2026-08-19). (646) 678-2875.
+  - **Mission Realty** — warm (fit 40 / intent 20), **30d stale** (last touch 2026-08-19). info@myrealestatemission.com / 201-359-5843.
+  - **June-30 wave cluster** (Platinum Forbes, Hauss & Dwell, Coldwell Banker Hoboken, MIG, RHO, CORE): **80d stale**, all warm, no next_touch set.
+  - Total stale active deals outside the overdue set: **205** per board (board label: "…and 205 more stale active deals").
+
+**Signal changes (since 2026-09-17 sweep):**
+
+No new log entries dated 2026-09-18. One carried-forward signal requiring action today:
+
+1. **VSS Capital Partners** (log 2026-09-16) — fragment: "9/18: Call back tomorrow or send an email." Jackie Jacobs (COO/CCO), 212.935.4990. Today is the named callback day. Note: CTO Randy Lehman exists at the firm — probe AI stance early on the call; fit scored 4 not 5 because of it.
+
+No new objections, budget cycles named, decision-maker changes, or explicit "not now" in the contacted or meeting pools since the 09-17 sweep. Inbox: README only.

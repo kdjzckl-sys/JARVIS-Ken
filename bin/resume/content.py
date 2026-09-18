@@ -145,6 +145,17 @@ SHU_FIN_B = {
  ],
 }
 
+# 2026-09-18, Kenneth: "remove primerica from all my finance resumes, etc." PRIM now ships
+# on SALES ONLY -- off MASTER, FINANCE, S&T, IB, BUY SIDE and AI FOUNDER. Verified at the
+# PDF text layer, not just in the composition calls.
+# It paid for itself: FINANCE went 8.75 -> 9.25pt (off the floor), S&T 9.25 -> 9.75, IB
+# 9.25 -> 9.75. The freed room was NOT spent putting other blocks back -- measured, adding
+# the FOMC third bullet to S&T cost a size step AND left more white than leaving it out.
+# It stays on SALES because it is the only real ACTIVITY evidence Kenneth has: the D2D log
+# is empty and the speed-dial console has one logged call ever, so 10-15 appointments and
+# 100+ contacts per week are the only volume figures on that page that exist as facts.
+# The one seat this genuinely costs is Munich Re re/insurance underwriting, where life
+# pre-licensing was the most on-point line he had; that packet now carries a note saying so.
 PRIM = dict(left="Primerica  |  Hoboken, NJ", right="Aug 2026 – Present",
             sub="Financial Services Representative — Life Insurance Pre-Licensing")
 # TITLE IS DELIBERATE. Kenneth is STUDYING for the state life insurance license (stated
