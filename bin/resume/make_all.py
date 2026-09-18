@@ -369,7 +369,7 @@ def banking(pt=FIT_DEFAULT, drop=(), hfc="full"):
 
 
 # ------------------------------------------------------------ BUY SIDE
-def buyside(pt=FIT_DEFAULT, drop=(), hsf="markets"):
+def buyside(pt=FIT_DEFAULT, drop=("crowe",), hsf="markets"):
     """The 10 am roles AND the 7 hf roles -- one page, for the reason in the block
     comment above: the only vocabulary separating them is credit and rates, and
     there is no credit or rates evidence to write.
@@ -388,7 +388,22 @@ def buyside(pt=FIT_DEFAULT, drop=(), hsf="markets"):
     diligence, which is the other half of the seat.
 
     Point72 runs as a full entry rather than the one-line PROJ form: on this page
-    the valuation work is evidence, not a footnote."""
+    the valuation work is evidence, not a footnote.
+
+    CROWE IS OFF BY DEFAULT, and it was measured, not preferred. With every block
+    in, this page first fit at 8.75pt -- the floor -- while still leaving 0.69" of
+    white: the over-stuffed signature, where space is lost to indivisible page-break
+    blocks rather than to content. All four single-block cuts were measured through
+    Word:
+        as-is              8.75pt  0.69"
+        drop Primerica     9.25pt  0.74"
+        drop Accounts Pay. 9.25pt  0.74"
+        drop Crowe         9.25pt  0.60"   <- taken
+        drop Prim + AP     9.75pt  0.85"   (thin: past the 0.75" line)
+    Crowe buys the same two size steps as the other two AND leaves the least white,
+    and it is the right thing to lose here on the merits: a business-model and
+    go-to-market case competition is the one item on the page that is not an
+    investment judgement. Point72's Li Auto case does that job, and it stays."""
     r = _r(pt)
     r.header(C.NAME, C.CONTACT)
     education(r)
