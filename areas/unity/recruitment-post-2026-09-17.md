@@ -306,3 +306,32 @@ stands.
 
 Instagram close line: `roles, hours, and what each is measured on → link in bio · closes Sun 9/27,
 11:59 PM · interviews Mon 9/28 + Wed 9/30`.
+
+---
+
+# 2026-09-18 19:10 — CLOSE DATE IS NOW WEDNESDAY 23 SEPTEMBER. Final ship copy.
+
+Live form verified: description reads `Applications close Wednesday 23 September 2026, 11:59 PM`,
+grid is 12 hourly rows × Mon Sep 28 / Wed Sep 30. Everything above this line is superseded on the
+date only; the body of the post is unchanged. Final last two lines:
+
+> Two minutes: your name, which seat, why that one, and which hours work for you. Use your
+> Seton Hall email.
+> https://forms.gle/44bX4S6dSUKa7hM79
+>
+> Applications close Wednesday, September 23, 11:59 PM. Interviews are a 20-minute conversation on
+> Monday the 28th or Wednesday the 30th — you tick your hours on the form and we send you the
+> invite.
+
+Instagram close line: `roles, hours, and what each is measured on → link in bio · closes Wed 9/23,
+11:59 PM · interviews Mon 9/28 + Wed 9/30`.
+
+**The stories ladder compresses to five days.** Rewrite it against the 23rd, not the 27th:
+
+- applications for the board close Wed 9/23. 5 seats. [link]
+- 3 days. [link]
+- closes tomorrow night. [link]
+- 5 hours. [link]
+
+**Post it tonight or tomorrow morning.** A five-day window that opens on day three is a two-day
+window. This is now the binding constraint on the whole drive, not the copy.

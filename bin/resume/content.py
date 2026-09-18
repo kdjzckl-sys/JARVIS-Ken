@@ -349,6 +349,52 @@ FOMC_B = {
  ],
 }
 
+# Trading Floor order-book simulator. Added 2026-09-18, and it is the SECOND artifact
+# found the same way as FOMC on the same day -- learn.py reported `trading` as an
+# EVIDENCE gap on the st and quant niches, meaning the word appears nowhere in this
+# file. It was right about content.py and wrong about the world again: the simulator
+# shipped 2026-09-05 and lives at `Downloads/trading-floor` (17 commits, outside the
+# JARVIS tree, Next.js on :3043). Twice in one day is no longer a coincidence -- the
+# EVIDENCE channel's default reading is "not yet written down", not "does not exist".
+# Ask before concluding a gap is real. See [[project_trading_floor_sim]].
+#
+# EVERY NUMBER IS THE REPO'S OWN ARTIFACT, not memory and not a recollection:
+#   docs/realism-report.md -- "59/60 checks pass across 6 names" (SPY AAPL NVDA JPM
+#     TSLA XOM), 20-minute sessions, 5 seeds per name, generated 2026-09-05
+#   data/benchmark.json   -- AAPL 2012-06-21, 400,391 events; GOOG 624,040;
+#     INTC 147,916 = 1,172,347 messages. Source field, verbatim: "LOBSTER free
+#     sample, reconstructed from the official NASDAQ Historical TotalView-ITCH sample"
+#   cancelsPerTrade 4.98, mean touch spread 15.3 ticks -- measured, not assumed
+# DATES: shipped 2026-09-05, last commit the same day. "Sep 2026" is the whole truth.
+#
+# THE SECOND BULLET IS THE POINT, exactly as on FOMC, and for the same reason. The
+# real tape FALSIFIED five parameters and one missing mechanism in a model he had
+# already written and already tested. A sophomore who says his simulator is realistic
+# gets one follow-up and is done; a sophomore who says the real data proved his model
+# wrong in six specific places, names them, and fixed them is describing research.
+# Never edit this into "validated" or "matched real market data."
+# NOT claimed: that anyone else uses it, that it trades, any P&L, any publication,
+# any live venue connectivity. The BOOK is modelled -- no free feed carries queue
+# position -- and the page never implies otherwise.
+TFLOOR = dict(left="Trading Floor  |  Independent Research",
+              right="Sep 2026",
+              sub="Two-Sided Limit Order Book Simulator, Calibrated to NASDAQ ITCH Data")
+TFLOOR_B = {
+ "full": [
+  "Built a two-sided limit order book in TypeScript where a market-making seat and an execution seat trade one shared price-time-priority book — self-trade prevention, Hawkes-process order arrivals, power-law quote placement, and a Nasdaq-style closing auction with pro-rata rationing.",
+  "Calibrated it against 1.2 million messages of real NASDAQ order-book data across three names instead of against its own assumptions; the tape falsified five parameters and one missing mechanism, and the corrected model passes 59 of 60 stylized-fact checks across six names.",
+  "Scored the execution seat against Almgren-Chriss implementation-shortfall benchmarks after finding the original market-impact rule superadditive under order splitting — 100 child orders cost ten times one block, inverting the square-root law and teaching the seat backwards.",
+ ],
+ "two": [
+  "Built a two-sided limit order book in TypeScript where a market-making seat and an execution seat trade one shared price-time-priority book, with self-trade prevention, Hawkes-process arrivals, and a Nasdaq-style closing auction; execution is scored against Almgren-Chriss implementation-shortfall benchmarks.",
+  "Calibrated it against 1.2 million messages of real NASDAQ order-book data across three names instead of against its own assumptions; the tape falsified five parameters and one missing mechanism, and the corrected model passes 59 of 60 stylized-fact checks across six names.",
+ ],
+ "short": [
+  "Built a two-sided limit order book in TypeScript — market-making and execution seats on one shared price-time-priority book, Hawkes arrivals, Nasdaq-style closing auction, Almgren-Chriss execution benchmarks — and calibrated it against 1.2 million messages of real NASDAQ data, which falsified five parameters before the model reached 59 of 60 stylized-fact checks.",
+ ],
+}
+
+
 PROJ = {
  "p72": ("Point72 Case Study (Oct 2025): ", "Built a three-statement model, DCF, and comparable company analysis on Li Auto Inc. in a four-person team; delivered a Buy-rated pitch grounded in valuation, sensitivity, and risk/reward analysis."),
  "crowe": ("Crowe National Case Competition (Oct 2025): ", "Developed and presented AuraFlow in a four-person team — full business model, go-to-market strategy, and a $1.1M budget plan."),

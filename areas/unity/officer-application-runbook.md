@@ -203,3 +203,46 @@ append-only so a score never drifts — **do not delete rows in Responses.**
   and Treasurer may not survive contact with the charter. Confirm before publishing.
 - The recruitment post copy in §2 of the package still lists eight seats. Rewrite it to six before
   it ships.
+
+---
+
+## 2026-09-18 19:06 — CLOSE DATE MOVED to Wednesday 23 September 2026, 11:59 PM
+
+Was Sunday 27 September. Changed on Kenneth's instruction. Verified on the live published form:
+the description now reads `Applications close Wednesday 23 September 2026, 11:59 PM`, and the
+string "27 September" appears nowhere on the page. All seven items and the availability grid
+survived intact.
+
+**Done surgically, NOT by re-running the builder.** `rebuildOfficerApplicationShort()` is what
+normally writes the description and the confirmation message, but it wipes every item — running it
+would have deleted the availability grid added earlier today. Instead `setCloseDate()`
+(`areas/unity/close-date.gs`, prepended to Code.gs and now the first declaration, so the IDE's Run
+selector defaults to it) sets `form.setDescription()` and `form.setConfirmationMessage()` directly.
+FormApp only, idempotent, no new OAuth scope, no consent prompt.
+
+Both source constants were updated in the same pass so a future rebuild produces the right date:
+`SHORT_CLOSE` (used by the live short form) and `OA_CLOSE_DATE` (the old eight-question builder).
+Two occurrences swapped, zero left behind.
+
+**The confirmation message was rewritten, because the old one became wrong.** It said "we will
+reach out about next steps before <close date>" — with the close on the 23rd and interviews on the
+28th/30th, that promised contact before a date that now precedes the interviews. It now reads:
+*"Got it. Applications close Wednesday 23 September 2026, 11:59 PM. Interviews are Monday the 28th
+or Wednesday the 30th — we email you an invite."* The builder's template was updated to match.
+
+### THE FORM DOES NOT CLOSE ITSELF
+
+`isAcceptingResponses()` is **true** and there is no time-based trigger anywhere in the project —
+`newTrigger` appears nowhere in Code.gs. The date is copy, not a mechanism. **Someone has to flip
+"Accepting responses" off in the Forms UI on the night of the 23rd**, or a late applicant submits
+and either gets ghosted or blows up the schedule. Automating it needs a ScriptApp trigger, which
+adds a scope and therefore a consent prompt — worth doing, but it is a click Kenneth has to make.
+
+### What this fixed for free
+
+The earlier flag stands resolved: applications now close Wednesday the 23rd with the first
+interview Monday the 28th, so there are five days to read responses and assign slots. The previous
+setup closed Sunday 11:59 PM with the first interview at 8 AM Monday and no read day at all.
+
+The cost is a shorter application window — five days from today, fewer if the post slips. That is
+the trade and it was Kenneth's call.

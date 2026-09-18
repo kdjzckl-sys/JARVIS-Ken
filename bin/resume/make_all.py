@@ -284,7 +284,8 @@ def founder(pt=FIT_DEFAULT, fomc="full"):
 
 
 # ------------------------------------------------------- S&T / MARKETS
-def markets(pt=FIT_DEFAULT, drop=("shufin", "prim"), hsf="markets", hfc="full", fomc="two"):
+def markets(pt=FIT_DEFAULT, drop=("shufin", "prim"), hsf="markets", hfc="full", fomc="two",
+            tfloor="short"):
     """The 17 s-and-t roles plus the 18 quant ones: Citi Markets S&T, Evercore
     Equities, the three Fed internships, Goldman Emerging Leaders, JPM, Morgan
     Stanley Early Insights, Deutsche Bank FIC, Blackstone Future Leaders.
@@ -337,6 +338,14 @@ def markets(pt=FIT_DEFAULT, drop=("shufin", "prim"), hsf="markets", hfc="full", 
         # actual job -- which is the stated reason it was extracted into its own repo
         # (decisions/2026-09-18-fomc-extracted-standalone.md).
         role(r, C.FOMC, C.FOMC_B[fomc])
+    if "tfloor" not in drop:
+        # Microstructure sits directly under the rates model because the two answer
+        # the two halves of a markets interview: what the Fed does, and what happens
+        # inside the book when it does it. Added 2026-09-18; before this the word
+        # "trading" appeared ZERO times anywhere in content.py, on a page whose entire
+        # audience is a trading floor. See the TFLOOR comment in content.py for how
+        # that went unnoticed for thirteen days.
+        role(r, C.TFLOOR, C.TFLOOR_B[tfloor])
     role(r, C.P72, C.P72_B["short"])
     # High Finance Club sits HERE, not under a Leadership heading. The first build
     # of this page put it under Leadership and the rendered PDF gave it away: with
