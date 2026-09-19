@@ -12,7 +12,9 @@ Rebuild: `py -3.14 build/crawl.py` → `build/prep_site_images.py` → `build/pa
 **Review preview (all 21 pages, navigable):** https://claude.ai/artifact/7Q8tz85AHjeDj6pfM5Surm  
 Refreshed 2026-09-17 with Janis's revisions (§10) and the ten post hero images (§9), which the
 first preview predated. Private until shared from the artifact's share menu. Every give button on it points at the
-Project's own live PayPal / GoFundMe / Cash App; the Givebutter button is still the sentinel.
+Project's own live PayPal / GoFundMe / Cash App. NOTE: that preview predates the Givebutter
+URL landing (2026-09-19, §4) — its give buttons still carry the sentinel. Re-publish it from
+the current `site/` before sharing.
 
 | Page | Replaces | Note |
 |---|---|---|
@@ -102,10 +104,14 @@ already this organisation's established price point** — the 2025 "Still We Ris
 tickets were $100 each, sold through PayPal — so both the reception minimum and this default
 sit on ground their audience already knows.
 
-**Still blocked:** the Givebutter campaign URL. Every give button carries the sentinel
-`https://givebutter.com/YOUR-CAMPAIGN`, and `site.js` checks for that string and degrades to a
-plain link rather than constructing a broken `?amount=` deep link. One line in
-`build/gen_site.py`.
+**Unblocked 2026-09-19:** the Givebutter campaign URL is
+`https://givebutter.com/support-celebrate-maya-project-24liw0`,
+set in `build/gen_site.py` (and `build/build_page.py` for the standalone Du Bois page). All
+eight give buttons across `donate.html`, `campaign.html`, `dubois.html` and
+`dubois-landing.html` now point at it, and the amount selector deep-links
+`?amount=<n>` — verified 200 on both the plain and the `?amount=` form. `site.js` retains the
+`YOUR-CAMPAIGN` sentinel check as a guard, so emptying the constant degrades to a plain link
+rather than constructing a broken URL.
 
 ---
 
@@ -134,7 +140,7 @@ added in §9 and loaded only on the post that owns them. No single page loads mo
 
 ## 6. Open questions for Janis
 
-1. **The Givebutter campaign URL.** Blocks the primary donate button on three pages.
+1. ~~**The Givebutter campaign URL.**~~ Supplied 2026-09-19 and wired — see §4.
 2. **Which PO Box is correct** — 241792 or 241972.
 3. **Reception start time**, and whether $100 now admits anyone or it stays invitation-only.
 4. **The current capital-campaign target date**, since "through 2025" has passed.
@@ -391,7 +397,7 @@ one-line change; nothing was harmonised on her behalf.
 4. **Which founder portrait** — see `PHOTO-DECISIONS.jpg`.
 5. **A Stamps 2014 Day of Remembrance photograph**, if one exists outside the website.
 6. **The two archival posts that still show the house** — retire, annotate, or leave.
-7. Everything still open from §6 — the Givebutter URL, the PO Box digits (241792 vs 241972),
+7. Everything still open from §6 — the PO Box digits (241792 vs 241972),
    the reception start time, partner logo approval, the 2021 portrait's sitter, the four news
    posts with no body.
 

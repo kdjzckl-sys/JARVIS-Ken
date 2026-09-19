@@ -335,3 +335,142 @@ Instagram close line: `roles, hours, and what each is measured on → link in bi
 
 **Post it tonight or tomorrow morning.** A five-day window that opens on day three is a two-day
 window. This is now the binding constraint on the whole drive, not the copy.
+
+---
+
+# 2026-09-19 (Sat) — RE-AUDITED, STILL UNPOSTED. Page copy + the personal post + the off-feed block.
+
+Fetched and parsed `FB_PUBLIC_LOAD_DATA_` from `forms.gle/44bX4S6dSUKa7hM79` again this morning.
+Everything the 09-18 19:10 ship copy claims is true on the page:
+
+| | live form 09-19 | ship copy claims |
+|---|---|---|
+| Seats | 5, exact names, both in Q3 and Q4 | ✅ |
+| Close date | `Applications close Wednesday 23 September 2026, 11:59 PM` in the description | ✅ |
+| Availability grid | present, last question, optional, columns `Mon Sep 28` / `Wed Sep 30` | ✅ |
+| Email field | still generic Forms type-102 (`Enter a valid email address`) | ✅ copy says "use your Seton Hall email" as an instruction, never as a gate |
+
+**One drift worth recording: the grid is 10 rows, not 12.** Live rows are 8-9, 9-10, 10-11, 12-1,
+1-2, 3-4, 4-5, 5-6, 6-7, 7-8 — `11-12 AM` and `2-3 PM` are gone. So the 09-18 19:00 note's
+"8AM–8PM, hourly" is stale; it is 8AM–8PM with two hours held back. Nothing in the post states
+hours, so no copy is false, but don't quote "hourly" in an email to an applicant.
+
+## The window is now four days and the copy is not the constraint
+
+Close is Wed 9/23 11:59 PM. Posting today leaves Sat–Wed. The 09-18 note said "post tonight or
+tomorrow morning"; it is now Saturday morning and neither happened. Every further day of polish
+costs 20–25% of the window.
+
+**Saturday is not a reason to hold it.** The standard "post Tue–Thu morning" advice governs organic
+feed distribution, and this page has no feed — the launch teardown established the club page reaches
+people only through the notifications a post generates (tag notifications, Kenneth's native post,
+and the off-feed push). None of those three care what day it is. Holding until Monday to win a
+day-of-week effect the page cannot collect trades 40% of the window for nothing.
+
+## Verify one integer before you post: "thirty"
+
+The first line says *thirty Seton Hall students sat across from executives.* Thirty is the **seat
+allocation** locked on 09-02 (60 in the room, 30 Seton Hall), not a counted attendance — and this
+lane has no post-event entry at all, so actual turnout was never written down. A recruitment post
+whose opening sentence overstates attendance gets corrected by someone who was in the room, and the
+correction is the only thing anyone remembers. Either use the real number or drop the integer:
+
+> On Monday the 14th, Seton Hall students sat across from executives in entertainment, culture and
+> business at a private members' club in Manhattan.
+
+Prose survives without it. The scene is the argument, not the count.
+
+## 1 — Club page post (the artifact of record)
+
+> On Monday the 14th, [thirty] Seton Hall students sat across from executives in entertainment,
+> culture and business at a private members' club in Manhattan. Not a panel. Forty-five minutes,
+> one-on-one, and every student named a concrete next step before they left the room.
+>
+> We're building the board that runs the next one.
+>
+> Unity Trendsetters is opening five positions for 2026–27. Every seat owns exactly one thing and
+> is measured on exactly one number. There are no general-membership titles on this board.
+>
+> Executive Vice President
+> Secretary & Treasurer
+> Director of Guest Relations & Membership
+> Director of Marketing & Media
+> Head of Communications
+>
+> One of them decides whether the club exists. Guest Relations & Membership books the executives
+> and owns the student side end to end — no confirmed guests, no event; nobody chasing the room,
+> no room. It's the biggest seat on the board at roughly 7–9 hours a week, and we're saying that
+> before you apply rather than after.
+>
+> Two minutes: your name, which seat, why that one, and which hours work for you. Use your
+> Seton Hall email.
+> https://forms.gle/44bX4S6dSUKa7hM79
+>
+> Applications close Wednesday, September 23, 11:59 PM. Interviews are a 20-minute conversation on
+> Monday the 28th or Wednesday the 30th — you tick your hours on the form and we send you the
+> invite.
+
+**Image:** a 09-14 recap photograph. Not a graphic.
+**Tags:** confirmed 09-14 guests — **permission first** · John Gaiters · Unity national · Stillman.
+
+## 2 — Kenneth's personal post (this is the one that moves)
+
+Same law as `linkedin-personal-post-2026-09-08.md` §0: the page has no followers, Kenneth's profile
+has the network, so **post natively — do not lead with a reshare.** Page posts first, personal post
+~20 minutes later, reshare-with-comment the next morning. Three surfaces, one asset.
+
+It must not open with the page post's first line or the two read as one ad posted twice. It also
+carries the thing the page post deliberately doesn't: **who is taking President.** That's the
+credible, non-corporate hook, and on a personal profile it reads as leadership rather than
+promotion.
+
+> I'm taking over as president of Unity Trendsetters at Seton Hall, and the first real decision is
+> who runs it with me.
+>
+> Five seats, and I'd rather describe them honestly than sell them. Each one owns a single thing
+> and gets measured on a single number: Executive Vice President, Secretary & Treasurer, Director
+> of Guest Relations & Membership, Director of Marketing & Media, Head of Communications.
+>
+> The one I'd take if I weren't taking mine is Guest Relations & Membership. It books the
+> executives and owns the student side end to end, it's about 7–9 hours a week, and if nobody does
+> it well there is no event to market. That's the job that decides whether this club exists, so
+> it's the job I'm naming out loud instead of burying under a nicer title.
+>
+> On the 14th we put Seton Hall students across the table from executives in entertainment, culture
+> and business — forty-five minutes, one-on-one, no panel. The board we pick in the next two weeks
+> is the board that runs the next one.
+>
+> If that's a room you want to be responsible for: https://forms.gle/44bX4S6dSUKa7hM79
+> Two minutes. Closes Wednesday the 23rd, 11:59 PM.
+
+Same recap photograph, **uploaded to this post natively** — not a link preview of the page post.
+
+## 3 — The off-feed block (highest yield, zero branding)
+
+`ce-0001`: three-quarters of Gen Z decide off a friend, and group chats are where it sticks. This is
+the block every eboard member pastes — no logo, no hashtags, nothing that reads as a flyer. It is
+also the whole job description of the Head of Communications seat, so Kenneth runs it himself until
+that seat is filled.
+
+> unity trendsetters is picking its board for the year — 5 spots, apps close wednesday night
+> 11:59. it's a 2 min form (name, which seat, why) and then a 20 min conversation on the 28th or
+> the 30th. if you were at ludlow house on the 14th you already know what we're running.
+> https://forms.gle/44bX4S6dSUKa7hM79
+
+**Send it to the 09-14 attendees first.** They are the warmest applicant pool that will ever exist
+for this board — they have seen the product, and they were selected once already. Nothing in this
+thread has written that ask until now, and it outranks both LinkedIn posts on expected applications
+per minute of effort.
+
+## 4 — Stories, Sat → close (five days, one per day)
+
+- board applications are open. 5 seats. closes wednesday. [link]
+- the biggest seat on the board is guest relations & membership. 7–9 hrs/wk. it books the room. [link]
+- 2 days. [link]
+- closes tomorrow night, 11:59. [link]
+- 5 hours. [link]
+
+## Still owed, unchanged
+
+Ask each confirmed 09-14 guest for permission before tagging them. Attending is not endorsing a
+recruitment drive, and the tag list is the page post's only distribution.

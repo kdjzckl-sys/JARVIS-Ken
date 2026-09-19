@@ -9,21 +9,23 @@
 
 ---
 
-## 1. Blocked on Janis — three items, one of them blocking
+## 1. Blocked on Janis — two items
 
-**1. The Givebutter campaign URL.** This is the only genuine blocker. Kenneth's brief says
-Givebutter is the primary donate option; no campaign link was supplied. The file carries
-`https://givebutter.com/YOUR-CAMPAIGN` as a deliberate sentinel — the amount-deeplink code
-checks for the string `YOUR-CAMPAIGN` and degrades to a plain link rather than building a
-broken `?amount=` URL. Replace it in one place:
+**RESOLVED 2026-09-19 — the Givebutter campaign URL.** Supplied and wired:
 
 ```python
-# build/build_page.py
-GIVEBUTTER = "https://givebutter.com/YOUR-CAMPAIGN"   # ← this line only
+# build/build_page.py and build/gen_site.py
+GIVEBUTTER = "https://givebutter.com/support-celebrate-maya-project-24liw0"
 ```
 
-PayPal did not need asking — the backup button uses the org's own live hosted button
-(`hosted_button_id=L29J89SCVKQ5E`), lifted from the existing donate page.
+Givebutter is now the primary donate action on every give button (this page plus
+`donate.html`, `campaign.html`, `dubois.html`); PayPal stays the backup link underneath,
+using the org's own live hosted button (`hosted_button_id=L29J89SCVKQ5E`) lifted from the
+existing donate page. The amount selector now deep-links —
+`https://givebutter.com/support-celebrate-maya-project-24liw0?amount=250` — and both the plain and `?amount=` forms return 200. `site.js` keeps the
+`YOUR-CAMPAIGN` sentinel check, so if the constant is ever emptied the button degrades to a
+plain link instead of building a broken URL. Nothing else moved: GoFundMe and Cash App stay
+demoted under "Other ways to give".
 
 **2. Reception start time, and whether it is still invitation-only.** The press release
 says *"An invitation-only fundraising reception will follow at the CALS Darragh Center."*

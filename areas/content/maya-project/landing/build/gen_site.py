@@ -34,9 +34,11 @@ PAYPAL     = "https://www.paypal.com/donate/?hosted_button_id=L29J89SCVKQ5E"
 GOFUNDME   = ("https://www.gofundme.com/f/help-build-the-dr-maya-angelou-home/donate"
               "?utm_source=customer&utm_medium=copy_link_all&utm_campaign=p_cp+share-sheet")
 CASHAPP    = "https://cash.app/$CelebrateMaya"
-# NOT SUPPLIED. Sentinel on purpose: site.js checks for "YOUR-CAMPAIGN" and
-# degrades to a plain link rather than building a broken ?amount= URL.
-GIVEBUTTER = "https://givebutter.com/YOUR-CAMPAIGN"
+# Supplied 2026-09-19. The primary donate destination; PayPal is the backup.
+# site.js still carries the "YOUR-CAMPAIGN" sentinel check, so if this is ever
+# emptied or reset the amount-deeplink degrades to a plain link instead of
+# building a broken ?amount= URL.
+GIVEBUTTER = "https://givebutter.com/support-celebrate-maya-project-24liw0"
 
 EMAIL   = "celebratingmaya@gmail.com"
 EMAIL2  = "janis@celebratemayaproject.org"

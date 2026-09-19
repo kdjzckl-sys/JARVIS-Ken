@@ -22,10 +22,8 @@ OUT    = os.path.normpath(os.path.join(HERE, "..", "dubois-landing.html"))
 # ══════════════════════════════════════════════════════════════════════════
 EVENTBRITE = "https://www.eventbrite.com/e/1999852412400"
 PAYPAL     = "https://www.paypal.com/donate/?hosted_button_id=L29J89SCVKQ5E"
-# NOT YET KNOWN. Janis has not supplied the Givebutter campaign. Left as an
-# obvious sentinel rather than a guess: the amount-deeplink code checks for
-# "YOUR-CAMPAIGN" and degrades to a plain link until it is replaced.
-GIVEBUTTER = "https://givebutter.com/YOUR-CAMPAIGN"
+# Supplied 2026-09-19. Primary donate destination; PayPal is the backup.
+GIVEBUTTER = "https://givebutter.com/support-celebrate-maya-project-24liw0"
 # ══════════════════════════════════════════════════════════════════════════
 
 

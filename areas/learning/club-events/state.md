@@ -796,3 +796,38 @@ than guessed at; an invite is not where you find out the year or the AM/PM was w
 **Still unsolved, just moved:** nothing in this flow can see the Seton Hall M365 calendar, so
 Kenneth can still assign a slot on top of his own class. Eyeballing the dates is the control.
 Google Meet is also not attachable via `CalendarApp` — needs the advanced Calendar service.
+
+### 2026-09-19 — Recruitment drive: form re-audited, copy finalised, personal post + off-feed block written
+
+Re-parsed `FB_PUBLIC_LOAD_DATA_` on the live officer form. Five seats correct, close date
+`Wednesday 23 September 2026, 11:59 PM`, availability grid present with `Mon Sep 28` / `Wed Sep 30`
+columns, email still generic type-102 (no `.edu` gate). The ship copy is true on every claim.
+
+**Drift found:** the grid is **10 rows, not 12** — `11-12 AM` and `2-3 PM` are absent. The 09-18
+runbook note saying "8AM–8PM hourly" is stale. No posted copy states hours, so nothing is false, but
+don't write "hourly" to an applicant.
+
+**Three things this entry adds to the lane, not just to the post:**
+
+1. **`ce-0001` was never applied to the recruitment drive.** The Journey's highest-leverage asset was
+   the unbranded forwardable block, and the recruitment thread had written page copy and IG copy but
+   no group-chat block. Written now. **The 09-14 attendees are the warmest applicant pool that will
+   ever exist for this board** — they saw the product and were selected once already — and nobody had
+   written the direct ask to them. That outranks both LinkedIn posts on applications per minute.
+2. **The personal post was missing here too**, though `linkedin-personal-post-2026-09-08.md` §0
+   established the law: zero-follower page, real personal network, post natively and never lead with
+   a reshare. Written, with a deliberately different opening line (Kenneth taking President) so the
+   two posts don't read as one ad twice.
+3. **Day-of-week timing does not apply to a zero-follower page.** "Post Tue–Thu morning" governs
+   organic feed reach; this page's only distribution is tag notifications + the personal post + the
+   off-feed push, none of which are day-sensitive. Holding a Saturday post until Monday trades ~40%
+   of a four-day window for a reach effect the page cannot collect. New pattern candidate.
+
+**One unverified integer is blocking the first sentence.** The copy opens with "thirty Seton Hall
+students." Thirty is the 09-02 **seat allocation**, not counted attendance — and this lane has **no
+post-event entry for 09-14 at all**, so turnout, exit-survey response count, and whether the recap
+photograph exists were never logged. Either confirm the number or drop it (the prose survives). The
+missing 09-14 post-mortem is a real hole in the lane, separate from this drive.
+
+Paste-ready, zero-friction: `areas/unity/recruitment-paste-2026-09-19.txt` (5 blocks in send order).
+Full reasoning appended to `areas/unity/recruitment-post-2026-09-17.md`.
