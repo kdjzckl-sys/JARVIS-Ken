@@ -18,14 +18,32 @@
 GIVEBUTTER = "https://givebutter.com/support-celebrate-maya-project-24liw0"
 ```
 
-Givebutter is now the primary donate action on every give button (this page plus
-`donate.html`, `campaign.html`, `dubois.html`); PayPal stays the backup link underneath,
-using the org's own live hosted button (`hosted_button_id=L29J89SCVKQ5E`) lifted from the
-existing donate page. The amount selector now deep-links —
-`https://givebutter.com/support-celebrate-maya-project-24liw0?amount=250` — and both the plain and `?amount=` forms return 200. `site.js` keeps the
-`YOUR-CAMPAIGN` sentinel check, so if the constant is ever emptied the button degrades to a
-plain link instead of building a broken URL. Nothing else moved: GoFundMe and Cash App stay
-demoted under "Other ways to give".
+Givebutter is the donate action on every give button — this page plus `donate.html`,
+`campaign.html` and `dubois.html`.
+
+**Simplified later the same day (SITE-NOTES section 12).** The card was a four-tier amount
+picker that deep-linked `?amount=<n>`, with a PayPal backup link underneath. Both are gone.
+Each card is now a single **Donate via Givebutter** button pointing at the plain campaign
+URL; the amount is chosen on Givebutter's own page. The picker's tier CSS and its JavaScript
+(including the `YOUR-CAMPAIGN` sentinel, which only guarded the `?amount=` concatenation)
+were removed from `site.js` and from the one-pager's inline script. **Nothing on the site
+links to PayPal any more** — the constant is kept in `build/gen_site.py` with a comment,
+since `hosted_button_id=L29J89SCVKQ5E` is the org's own verified live button. GoFundMe and
+Cash App are unchanged under "Other ways to give" on the donate page.
+
+**Also 2026-09-19 — Janis's contact details are off the site.** Her direct line
+(501) 772-2930 and her named address janis@celebratemayaproject.org were removed from the
+footer of all 21 pages, from `contact.html`, `campaign.html` and `donate.html`, and from
+four archived news posts (via a reported `PII` scrub in `build/posts.py`). Every contact
+route now goes to `celebratingmaya@gmail.com` or the PO Box. Her name, bio, board listing
+and photo captions are untouched. Note that **the live WordPress site still publishes both**
+— this rebuild has not replaced it, so if the goal is that they stop being public, the live
+site is the thing that has to change.
+
+**STILL BLOCKED — a WordPress login.** Nothing has ever been supplied, and two deliverables
+now wait on it: the "See the new site" tab for the live site (`wp-preview-tab.html`, written
+and browser-tested, see `CONNECT-LIVE-SITE.md`), and removing Janis's contact details from
+the live pages. The rebuild side of both is done and deployed.
 
 **2. Reception start time, and whether it is still invitation-only.** The press release
 says *"An invitation-only fundraising reception will follow at the CALS Darragh Center."*

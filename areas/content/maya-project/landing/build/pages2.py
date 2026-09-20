@@ -4,13 +4,14 @@
 import html as _html
 import os, shutil, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from gen_site import (layout, give_card, signup, SITE, EVENTBRITE, PAYPAL, GOFUNDME,
-                      CASHAPP, GIVEBUTTER, EMAIL, EMAIL2, PHONE, ADDRESS, EIN, BASE)
-from pages import (HOME, DUBOIS, DUBOIS_SCHEMA, PARTNERS, EXEC_BOARD, ADVISORY,
-                   INTERNATIONAL, roster, MISSION)
+from gen_site import (layout, give_card, signup, SITE, EVENTBRITE, GOFUNDME,
+                      CASHAPP, GIVEBUTTER, EMAIL, ADDRESS, EIN, BASE)
+from pages import (HOME, DUBOIS, DUBOIS_SCHEMA, PARTNERS, SUPPORTERS, EXEC_BOARD,
+                   ADVISORY, HONORARY, roster, MISSION)
 import posts
 import prep_post_images
 import prep_update_images
+import prep_janis_photos
 from posts import POST_URL, CARD_IMAGE
 
 # ═════════════════════════════════════════════════════════════════ ABOUT ═════
@@ -28,10 +29,11 @@ ABOUT = f"""
 <section class="band-sm">
   <div class="wrap split wide-right">
     <figure class="figure rv" style="margin:0">
-      <img src="assets/remembrance.jpg" width="640" height="480" loading="lazy"
-        alt="A Celebrate! Maya Project Day of Remembrance program on a school stage, with a large
-             portrait of Maya Angelou on an easel beside the podium and students and speakers seated behind.">
-      <figcaption>A Celebrate! Maya Project Day of Remembrance.</figcaption>
+      <img src="assets/remembrance.jpg" width="1200" height="801" loading="lazy"
+        alt="The planning committee for the first Day of Remembrance, photographed outdoors in
+             Stamps, Arkansas.">
+      <figcaption>The planning committee for the first Day of Remembrance, Stamps,
+        Arkansas.</figcaption>
     </figure>
     <div class="prose rv">
       <h2>Who we are</h2>
@@ -101,7 +103,7 @@ ABOUT = f"""
 <section class="band">
   <div class="wrap split wide-right">
     <figure class="figure rv" style="margin:0">
-      <img src="assets/janis.jpg" width="533" height="800" loading="lazy"
+      <img src="assets/janis.jpg" width="800" height="795" loading="lazy"
         alt="Janis F. Kearney, founder and president of the Celebrate! Maya Project.">
     </figure>
     <div class="prose rv">
@@ -137,8 +139,8 @@ ABOUT = f"""
       {roster(ADVISORY)}
     </div>
     <div class="rv" style="margin-top:48px">
-      <h3 style="font-size:20px">International Advisors</h3>
-      {roster(INTERNATIONAL)}
+      <h3 style="font-size:20px">Honorary Members</h3>
+      {roster(HONORARY)}
     </div>
   </div>
 </section>
@@ -264,12 +266,12 @@ CAMPAIGN = f"""
       <p class="eyebrow">Ways to give</p>
       <h2 style="font-size:clamp(28px,4.2vw,46px);margin-top:12px">Every gift makes a difference.</h2>
       <p style="font-size:18px;color:var(--ink-2);margin-top:18px">Give online, by check, or
-        speak to us directly &mdash; Janis F. Kearney, {PHONE},
-        <a href="mailto:{EMAIL2}">{EMAIL2}</a>.</p>
+        write to us at <a href="mailto:{EMAIL}">{EMAIL}</a> &mdash; a campaign gift of any
+        size, or a conversation about a larger one, starts at the same address.</p>
       <p style="font-size:17px;color:var(--ink-2);margin-top:16px">By mail: Celebrate! Maya
         Project / Capital Campaign, {ADDRESS}.</p>
     </div>
-    {give_card(tiers=(100, 250, 500), featured=250, heading="Give to the campaign")}
+    {give_card(heading="Give to the campaign")}
   </div>
 </section>
 """
@@ -300,14 +302,14 @@ DONATE = f"""
         <h3>Other ways to give</h3>
         <p><strong>By check.</strong> Make it out to Celebrate! Maya Project and send to
           {ADDRESS}.</p>
-        <p><strong>By phone.</strong> Speak to Janis F. Kearney at {PHONE}, or email
-          <a href="mailto:{EMAIL2}">{EMAIL2}</a>.</p>
+        <p><strong>By email.</strong> Questions about a gift, a pledge, or a sponsorship go to
+          <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
         <p><strong>Also available:</strong>
           <a href="{GOFUNDME}" rel="noopener">GoFundMe</a> &middot;
           <a href="{CASHAPP}" rel="noopener">Cash App</a>.</p>
       </div>
     </div>
-    {give_card(tiers=(50, 100, 250, 500), featured=100, heading="Make a gift")}
+    {give_card(heading="Make a gift")}
   </div>
 </section>
 
@@ -517,10 +519,16 @@ PARTNERSP = f"""
 </section>
 <section class="band-sm">
   <div class="wrap">
-    <p class="note rv" style="margin-bottom:22px">More than sixty organisations, foundations,
-      schools, newsrooms and individuals have supported this work since 2014.</p>
+    <p class="note rv" style="margin-bottom:22px">{len(PARTNERS) + len(SUPPORTERS)} organisations,
+      foundations, schools, newsrooms, families and individuals have supported this work
+      since 2014.</p>
+    <h2 class="rv" style="font-size:20px;margin-bottom:14px">Organisations, foundations and schools</h2>
     <div class="partner-list rv"><ul>
       {''.join(f'<li>{p}</li>' for p in PARTNERS)}
+    </ul></div>
+    <h2 class="rv" style="font-size:20px;margin:48px 0 14px">Friends, funders and individual supporters</h2>
+    <div class="partner-list rv"><ul>
+      {''.join(f'<li>{p}</li>' for p in SUPPORTERS)}
     </ul></div>
   </div>
 </section>
@@ -536,8 +544,8 @@ PARTNERSP = f"""
 
 # ════════════════════════════════════════════════════════════════ PHOTOS ═════
 PHOTOSET = [
- ("students.jpg","Students at work in a Celebrate! Maya Project writing workshop.",
-  "Students writing at long tables, with adult volunteers working alongside them."),
+ ("students.jpg","A Celebrate! Maya Project youth writing project.",
+  "Students writing at a table alongside an older volunteer during a youth writing project."),
  ("luncheon.jpg","Guests at a Celebrate! Maya Project luncheon.",
   "Guests seated together at purple-clothed tables during a luncheon."),
  ("award.jpg","A Spirit of Maya Award presentation.",
@@ -548,18 +556,46 @@ PHOTOSET = [
   "Young people looking into a display case of documents with a guide."),
  ("book.jpg","A book talk in progress.",
   "Two women at a table, one holding an illustrated children's book."),
- ("remembrance.jpg","A Celebrate! Maya Project Day of Remembrance.",
-  "A Day of Remembrance program on a school stage, a large portrait of Maya Angelou on an easel beside the podium."),
- ("friendraiser.jpg","The Project's first FriendRaiser.",
-  "Supporters gathered on the steps of a house for the Project's first FriendRaiser."),
- ("writing.jpg","The Writing History project.",
-  "A student and an adult mentor reading over a manuscript together."),
- ("scholars.jpg","Celebrate! Maya Project scholarship recipients.",
-  "Two scholarship recipients standing with a Project representative at their school."),
+ ("remembrance.jpg","The planning committee for the first Day of Remembrance, Stamps, Arkansas.",
+  "The planning committee for the first Day of Remembrance, photographed outdoors in Stamps, Arkansas."),
+ ("friendraiser.jpg","The first annual CMP FriendRaiser, 2015.",
+  "Guests gathered on the steps and porch of a house for the first annual FriendRaiser in 2015."),
+ ("writing.jpg","The Chicot County youth writing project.",
+  "Students writing at a table with an older participant during the Chicot County youth writing project."),
+ ("scholars.jpg","Poetry award winners with Elliott Jones.",
+  "Celebrate! Maya Project poetry award winners seated together with Elliott Jones in a school gymnasium."),
  ("play.jpg","<em>Life Doesn't Frighten Me</em>, 2026.",
   "Poster for the play Life Doesn't Frighten Me, adapted from Maya Angelou's poem."),
  ("janis.jpg","Janis F. Kearney, founder and president.",
-  "Janis F. Kearney standing in a light-filled modern building."),
+  "A studio portrait of Janis F. Kearney, founder and president of the Celebrate! Maya Project."),
+ # ── supplied by Janis, 2026-09-18. Every caption below is her own filename and
+ # nothing added to it; where she named a person, she named them.
+ ("jp-retreat.jpg","Students and staff at the Poetry and Prose Retreat.",
+  "A large group of students and staff in matching Celebrate! Maya Project shirts, seated together outdoors."),
+ ("jp-retreat-2023.jpg","The 2023 Poetry and Prose Retreat.",
+  "Students and staff gathered inside a lodge at the 2023 Celebrate! Maya Project Poetry and Prose Retreat."),
+ ("jp-retreat-room.jpg","The Poetry and Prose Retreat.",
+  "Participants in Celebrate! Maya Project shirts standing together in a meeting room at the Poetry and Prose Retreat."),
+ ("jp-church.jpg","Maya Angelou's childhood church, Stamps, Arkansas.",
+  "A group standing outside a white clapboard church with red doors &mdash; Maya Angelou's childhood church in Stamps, Arkansas."),
+ ("jp-play.jpg","<em>Life Doesn't Frighten Me</em>.",
+  "Four people together in front of a Celebrate! Maya Project backdrop at the Life Doesn't Frighten Me play."),
+ ("jp-artist.jpg","Living artist Joelle Storet.",
+  "The artist Joelle Storet painting at an easel, palette in hand."),
+ ("jp-arts-schools.jpg","The Arts in the Schools project.",
+  "An adult and a young student standing together with the student's artwork during the Arts in the Schools project."),
+ ("jp-workshop.jpg","A Youth Writing and History Workshop.",
+  "Students gathered around a table during a Celebrate! Maya Project Youth Writing and History Workshop."),
+ ("jp-chicot.jpg","The Chicot County Writing History Project.",
+  "Two young participants standing with an older woman at the Chicot County Writing History Project."),
+ ("jp-mayor-elliott.jpg","Mayor Bright, Elliott Jones and Janis F. Kearney.",
+  "Stamps Mayor David Bright, Elliott Jones &mdash; grandson of Maya Angelou &mdash; and Janis F. Kearney together in a school gymnasium."),
+ ("jp-elliott-janis.jpg","Elliott Jones and Janis F. Kearney.",
+  "Elliott Jones and Janis F. Kearney standing together outdoors beside a lake."),
+ ("jp-elliott-mayor.jpg","Elliott Jones and the Mayor.",
+  "Elliott Jones and the Mayor photographed from behind, arms around each other, looking out over a lake."),
+ ("jp-mayor-bright.jpg","Stamps Mayor David Bright.",
+  "Stamps Mayor David Bright speaking at a podium, with Janis F. Kearney seated at the back right."),
 ]
 PHOTOS = f"""
 <section class="page-head">
@@ -599,13 +635,9 @@ CONTACT = f"""
         <h3>Email</h3>
         <p><a href="mailto:{EMAIL}">{EMAIL}</a><br>
            General enquiries and event questions.</p>
-        <p class="mt-s"><a href="mailto:{EMAIL2}">{EMAIL2}</a><br>
-           Janis F. Kearney, President &amp; Founder.</p>
       </div>
       <div class="rv">
-        <h3>Phone</h3>
-        <p>{PHONE}<br>Janis F. Kearney.</p>
-        <h3 style="margin-top:28px">Mail</h3>
+        <h3>Mail</h3>
         <p>Celebrate! Maya Project<br>PO Box 241792<br>Little Rock, AR 72223</p>
       </div>
       <div class="rv">
@@ -629,7 +661,10 @@ CONTACT = f"""
          or host a Celebrate! Maya conversation in your own community.</p>
     </div>
     <div class="cards two">
-      <article class="card rv"><div class="card-body">
+      <article class="card rv">
+        <img src="assets/volunteer.jpg" width="900" height="675" loading="lazy"
+          alt="Celebrate! Maya Project volunteers seated together at a table during a community programme.">
+        <div class="card-body">
         <p class="tag">Volunteer</p>
         <h3>Give your time</h3>
         <p>We work with parents, educators, community leaders and other nonprofits across
@@ -725,7 +760,7 @@ PAGES = [
   ("news.html","News | Celebrate! Maya Project",
    "Announcements, campaign updates and messages from the President of the Celebrate! Maya Project.", NEWS, ""),
   ("partners.html","Funders & Supporters | Celebrate! Maya Project",
-   "Thank you to each of our new and longtime supporters and funders. More than sixty organisations, foundations, schools and individuals have supported the Celebrate! Maya Project since 2014.", PARTNERSP, ""),
+   "Thank you to each of our new and longtime supporters and funders — the organisations, foundations, schools, families and individuals who have supported the Celebrate! Maya Project since 2014.", PARTNERSP, ""),
   ("photos.html","Photos | Celebrate! Maya Project",
    "Workshops, luncheons, awards and the people who show up for them.", PHOTOS, ""),
   ("contact.html","Contact | Celebrate! Maya Project",
@@ -742,6 +777,11 @@ if __name__ == "__main__":
     print()
     print("  revision-pass photos (Janis, 2026-09-17)")
     prep_update_images.main()
+    print()
+    # Runs AFTER prep_update_images on purpose: where Janis's own photograph
+    # answers a note better than the library pick, hers overwrites it.
+    print("  photos supplied by Janis (2026-09-18)")
+    prep_janis_photos.main()
     print()
 
     total = 0

@@ -118,46 +118,9 @@
     if (msg) { u.textContent = msg; u.hidden = false; }
   }
 
-  /* ── Gift amount selector ─────────────────────────────────────────────── */
-  var give = document.getElementById("giveBtn");
-  if (give) {
-    var GIVEBUTTER = give.getAttribute("data-givebutter") || "";
-    var MIN = parseInt(give.getAttribute("data-min"), 10) || 0;
-    var SUFFIX = give.getAttribute("data-suffix") || "";
-    var btns = [].slice.call(document.querySelectorAll(".amt"));
-    var custom = document.getElementById("custom");
-    var input = document.getElementById("customAmt");
-
-    var linkFor = function (amount) {
-      if (!GIVEBUTTER || GIVEBUTTER.indexOf("YOUR-CAMPAIGN") > -1) return GIVEBUTTER;
-      return GIVEBUTTER + (GIVEBUTTER.indexOf("?") > -1 ? "&" : "?") + "amount=" + amount;
-    };
-    var render = function () {
-      var sel = btns.filter(function (b) { return b.getAttribute("aria-pressed") === "true"; })[0];
-      var isOther = sel && sel.getAttribute("data-amt") === "other";
-      if (custom) custom.classList.toggle("on", !!isOther);
-      // MIN is 0 on general giving, where there is no minimum -- but "Give $0"
-      // is still not a button anyone should be able to produce, so the floor is 1.
-      var floor = MIN || 1;
-      var amount = isOther
-        ? Math.max(floor, parseInt(input.value, 10) || floor)
-        : parseInt(sel ? sel.getAttribute("data-amt") : floor, 10);
-      give.textContent = "Give $" + amount.toLocaleString() + (MIN && amount >= MIN ? SUFFIX : "");
-      give.href = linkFor(amount);
-    };
-    btns.forEach(function (b) {
-      b.addEventListener("click", function () {
-        btns.forEach(function (o) { o.setAttribute("aria-pressed", String(o === b)); });
-        render();
-        if (b.getAttribute("data-amt") === "other" && input) input.focus();
-      });
-    });
-    if (input) {
-      input.addEventListener("input", render);
-      input.addEventListener("blur", function () {
-        if ((parseInt(input.value, 10) || 0) < (MIN || 1)) { input.value = MIN || 1; render(); }
-      });
-    }
-    render();
-  }
+  /* ── Gift amount selector ── removed 2026-09-19 ──────────────────────
+     The give card is now a plain link to the Givebutter campaign, so the tier
+     buttons, the custom-amount field and the ?amount= deeplink builder all
+     went with it. The amount is chosen on Givebutter's own page. If a picker
+     is ever wanted back, it belongs here and in give_card() in gen_site.py. */
 })();

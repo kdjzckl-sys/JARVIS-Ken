@@ -276,33 +276,13 @@ section{scroll-margin-top:72px}
   box-shadow:0 1px 2px rgba(30,27,24,.06),0 12px 34px -16px rgba(30,27,24,.2);
 }
 .tier-label{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);font-weight:600}
-.amounts{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}
-@media (max-width:520px){.amounts{grid-template-columns:repeat(2,1fr)}}
-.amt{
-  display:flex;flex-direction:column;align-items:center;justify-content:center;
-  min-height:64px;border:1.5px solid var(--rule);border-radius:12px;background:#fff;
-  font-family:var(--sans);font-size:19px;font-weight:600;color:var(--ink);cursor:pointer;
-  transition:border-color .18s ease,background .18s ease;
-}
-.amt:hover{border-color:var(--accent)}
-.amt[aria-pressed="true"]{border-color:var(--accent);background:rgba(106,67,168,.07);box-shadow:inset 0 0 0 1px var(--accent)}
-.amt .tag{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-top:3px}
-.amt-other{font-size:16px}
-.custom{margin-top:12px;display:none}
-.custom.on{display:block}
-.custom label{font-size:13px;color:var(--ink-2);display:block;margin-bottom:6px}
-.custom-in{display:flex;align-items:center;border:1.5px solid var(--rule);border-radius:12px;background:#fff;padding:0 16px;min-height:52px}
-.custom-in span{color:var(--ink-3);font-size:19px;font-weight:600;margin-right:6px}
-.custom-in input{border:0;outline:0;font:inherit;font-size:19px;font-weight:600;color:var(--ink);width:100%;background:transparent;min-height:50px}
+.give-blurb{font-size:15px;color:var(--ink-2);margin-top:12px;line-height:1.6}
 .give-cta{margin-top:20px;display:grid;gap:12px}
 .btn-give{background:var(--accent);color:#fff;width:100%;min-height:54px;font-size:17px}
 .btn-give:hover{background:var(--accent-deep)}
-.backup{
-  display:flex;align-items:center;justify-content:center;gap:9px;
-  min-height:48px;border:1.5px solid var(--rule);border-radius:980px;background:#fff;
-  color:var(--ink);font-size:15px;font-weight:600;text-decoration:none;transition:border-color .2s ease;
-}
-.backup:hover{border-color:var(--ink-3)}
+.btn-alt{background:var(--card);color:var(--accent);width:100%;min-height:54px;font-size:17px;
+  border:1.5px solid var(--rule)}
+.btn-alt:hover{border-color:var(--accent);background:rgba(106,67,168,.05);color:var(--accent-deep)}
 .give-fine{font-size:13px;color:var(--ink-3);margin-top:16px;line-height:1.55}
 .give-fine a{color:var(--ink-2)}
 .min-flag{
@@ -349,6 +329,22 @@ section{scroll-margin-top:72px}
   .poster,.film-art{transform:none!important}
   *{animation-duration:.001ms!important;transition-duration:.001ms!important}
 }
+
+/* ── WordPress theme-override guard ───────────────────────────────────────
+   Only matters when this markup is embedded in celebratemayaproject.org.
+   The Caridad theme sets link colour from inside @media rules, which outrank
+   a plain class selector -- so .btn-primary and .btn-give render near-black
+   on purple (measured 2.41:1) the moment the page lives inside the theme.
+   Harmless on the standalone build, which already uses these colours.
+   Found live on /dubois/ 2026-09-20; same defect and same fix as the
+   preview tab in CONNECT-LIVE-SITE.md section 2. */
+a.btn-primary:link,a.btn-primary:visited,a.btn-primary:hover,a.btn-primary:focus,
+a.btn-give:link,a.btn-give:visited,a.btn-give:hover,a.btn-give:focus,
+a.nav-cta:link,a.nav-cta:visited,a.nav-cta:hover,a.nav-cta:focus{color:#fff!important}
+a.btn-alt:link,a.btn-alt:visited,a.btn-alt:focus{color:#6A43A8!important}
+a.btn-alt:hover{color:#523281!important}
+a.btn-ghost:link,a.btn-ghost:visited,a.btn-ghost:focus{color:#6A43A8!important}
+a.btn-ghost:hover{color:#523281!important}
 </style>
 </head>
 <body>
@@ -476,20 +472,10 @@ section{scroll-margin-top:72px}
 
     <div class="give-card rv">
       <p class="tier-label">Choose your gift</p>
-      <div class="amounts" role="group" aria-label="Choose a donation amount">
-        <button type="button" class="amt" data-amt="100" aria-pressed="false">$100<span class="tag">Minimum</span></button>
-        <button type="button" class="amt" data-amt="250" aria-pressed="true">$250<span class="tag">Most given</span></button>
-        <button type="button" class="amt" data-amt="500" aria-pressed="false">$500</button>
-        <button type="button" class="amt amt-other" data-amt="other" aria-pressed="false">Other</button>
-      </div>
-      <div class="custom" id="custom">
-        <label for="customAmt">Enter an amount</label>
-        <div class="custom-in"><span>$</span><input id="customAmt" type="number" min="100" step="10" value="100" inputmode="numeric" aria-describedby="customHelp"></div>
-        <p class="give-fine" id="customHelp">Reception admission begins at $100.</p>
-      </div>
+      <p class="give-blurb">Admission to the reception begins at $100. You choose your amount on the next screen.</p>
       <div class="give-cta">
-        <a class="btn btn-give" id="giveBtn" href="__GIVEBUTTER__">Give $250 &amp; attend</a>
-        <a class="backup" id="paypalBtn" href="__PAYPAL__">Prefer PayPal?</a>
+        <a class="btn btn-give" id="giveBtn" href="__GIVEBUTTER__" rel="noopener">Donate via Givebutter</a>
+        <a class="btn btn-alt" href="__PAYPAL__" rel="noopener">Donate via PayPal</a>
       </div>
       <p class="give-fine">
         Celebrate! Maya Project is a 501(c)(3) nonprofit. EIN 35&#8209;2547694 &mdash; your gift is tax&#8209;deductible to the extent allowed by law.
@@ -665,44 +651,11 @@ section{scroll-margin-top:72px}
     if (msg) { u.textContent = msg; u.hidden = false; }
   }
 
-  /* ── Gift amount selector ───────────────────────────────────────────── */
-  var GIVEBUTTER = "__GIVEBUTTER__";
-  var MIN = 100;
-  var btns   = [].slice.call(document.querySelectorAll(".amt"));
-  var custom = document.getElementById("custom");
-  var input  = document.getElementById("customAmt");
-  var give   = document.getElementById("giveBtn");
-
-  var linkFor = function(amount){
-    if (!GIVEBUTTER || GIVEBUTTER.indexOf("YOUR-CAMPAIGN") > -1) { return GIVEBUTTER; }
-    return GIVEBUTTER + (GIVEBUTTER.indexOf("?") > -1 ? "&" : "?") + "amount=" + amount;
-  };
-
-  var render = function(){
-    var sel = btns.filter(function(b){ return b.getAttribute("aria-pressed") === "true"; })[0];
-    var isOther = sel && sel.getAttribute("data-amt") === "other";
-    custom.classList.toggle("on", !!isOther);
-    var amount = isOther ? Math.max(MIN, parseInt(input.value, 10) || MIN)
-                         : parseInt(sel ? sel.getAttribute("data-amt") : MIN, 10);
-    give.textContent = amount >= MIN ? "Give $" + amount.toLocaleString() + " & attend"
-                                     : "Give $" + amount.toLocaleString();
-    give.href = linkFor(amount);
-  };
-
-  btns.forEach(function(b){
-    b.addEventListener("click", function(){
-      btns.forEach(function(o){ o.setAttribute("aria-pressed", String(o === b)); });
-      render();
-      if (b.getAttribute("data-amt") === "other") { input.focus(); }
-    });
-  });
-  if (input) {
-    input.addEventListener("input", render);
-    input.addEventListener("blur", function(){
-      if ((parseInt(input.value, 10) || 0) < MIN) { input.value = MIN; render(); }
-    });
-  }
-  render();
+  /* ── Gift amount selector ── removed 2026-09-19 ────────────────────
+     The give card is a plain link to the Givebutter campaign now. The tiers,
+     the custom-amount field and the ?amount= deeplink builder went with it --
+     the amount is chosen on Givebutter's own page. Same change as give_card()
+     in build/gen_site.py; keep the two in step. */
 })();
 </script>
 </body>

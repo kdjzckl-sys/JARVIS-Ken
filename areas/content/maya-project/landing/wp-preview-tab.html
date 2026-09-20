@@ -1,0 +1,132 @@
+<!-- ════════════════════════════════════════════════════════════════════════
+     Celebrate! Maya Project — "See the new site" tab
+     Paste this whole block into celebratemayaproject.org. Install routes and
+     screenshots of where each field lives: CONNECT-LIVE-SITE.md in this folder.
+
+     It adds one small tab on the right edge of every page of the live site,
+     linking to the rebuilt site at maya-project-preview.vercel.app. It touches
+     nothing else: no theme files, no existing markup, no plugin settings
+     beyond the field it is pasted into. Everything it defines is prefixed
+     cmp-nst- so it cannot collide with the Caridad theme, Elementor, GiveWP,
+     Contact Form 7 or Simple Banner.
+
+     To remove it, delete this block. There is nothing else to undo.
+
+     One line to change if the URL changes — the href on the <a> below.
+     ════════════════════════════════════════════════════════════════════════ -->
+
+<style id="cmp-nst-style">
+  .cmp-nst{
+    position:fixed; right:0; top:50%; transform:translateY(-50%);
+    z-index:99990;                 /* Simple Banner sits at 99999 — stay under it */
+    display:flex; align-items:center;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Arial,sans-serif;
+  }
+  .cmp-nst[hidden]{display:none}
+  /* The !important flags below are not laziness. This block is a guest inside
+     the Caridad theme plus Elementor, and both set link colour and decoration
+     from inside @media rules that outrank a plain class selector. Tested on
+     the live homepage: without them the tab renders near-black text on purple.
+     They are confined to the four properties the host actually fights. */
+  .cmp-nst a.cmp-nst-link,
+  .cmp-nst a.cmp-nst-link:link,
+  .cmp-nst a.cmp-nst-link:visited{
+    display:flex; align-items:center; gap:9px;
+    writing-mode:vertical-rl;      /* the tab reads bottom-to-top down the edge */
+    padding:18px 11px;
+    background:#6A43A8 !important; color:#fff !important; text-decoration:none !important;
+    font-family:inherit; font-size:13px; font-weight:600; letter-spacing:.02em; line-height:1;
+    border:0; border-radius:12px 0 0 12px;
+    box-shadow:0 2px 6px rgba(30,27,24,.18), 0 14px 34px -14px rgba(30,27,24,.55);
+    transition:background .18s ease, padding-right .18s ease;
+  }
+  .cmp-nst a.cmp-nst-link span{color:#fff !important}
+  .cmp-nst a.cmp-nst-link:hover,
+  .cmp-nst a.cmp-nst-link:focus-visible{
+    background:#523281 !important; color:#fff !important;
+    text-decoration:none !important; padding-right:15px;
+  }
+  .cmp-nst a.cmp-nst-link:focus-visible{outline:3px solid #fff; outline-offset:-5px}
+  .cmp-nst .cmp-nst-dot{
+    width:7px; height:7px; border-radius:50%; background:#fff !important; opacity:.9; flex:none;
+  }
+  .cmp-nst .cmp-nst-x{
+    position:absolute; top:-9px; right:5px;
+    width:22px; height:22px; min-width:0; min-height:0; padding:0; border:0; border-radius:50%;
+    background:#1E1B18 !important; color:#fff !important;
+    font:700 13px/22px inherit; text-align:center; text-transform:none;
+    cursor:pointer; opacity:0; transform:scale(.8);
+    transition:opacity .15s ease, transform .15s ease;
+  }
+  .cmp-nst:hover .cmp-nst-x, .cmp-nst .cmp-nst-x:focus-visible{opacity:1; transform:scale(1)}
+  .cmp-nst .cmp-nst-x:focus-visible{outline:2px solid #6A43A8; outline-offset:2px}
+
+  /* Phones: an edge tab is a thumb trap on a touch screen, so it becomes a
+     small pill above the bottom edge instead, clear of the iOS home bar. */
+  @media (max-width:781px){
+    .cmp-nst{top:auto; bottom:calc(14px + env(safe-area-inset-bottom,0px));
+             right:12px; transform:none}
+    /* The :link and :visited selectors have to be repeated here. Without them
+       the base rule above wins on specificity -- an <a> with an href matches
+       :link, so `.cmp-nst a.cmp-nst-link:link` (0,3,1) outranks a plain
+       `.cmp-nst a.cmp-nst-link` (0,2,1) no matter which comes later in the
+       sheet, and the phone layout silently never applies. Measured, not
+       guessed: at 390px the tab stayed vertical until these were added. */
+    .cmp-nst a.cmp-nst-link,
+    .cmp-nst a.cmp-nst-link:link,
+    .cmp-nst a.cmp-nst-link:visited{
+      writing-mode:horizontal-tb; padding:12px 17px;
+      border-radius:980px; font-size:13px;
+      min-height:44px; box-sizing:border-box; justify-content:center;
+    }
+    .cmp-nst a.cmp-nst-link:hover,
+    .cmp-nst a.cmp-nst-link:focus-visible{padding-right:17px}
+    .cmp-nst .cmp-nst-x{top:-8px; right:-6px; width:26px; height:26px; line-height:26px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .cmp-nst a.cmp-nst-link, .cmp-nst .cmp-nst-x{transition:none}
+  }
+  @media print{.cmp-nst{display:none}}
+</style>
+
+<div class="cmp-nst" id="cmp-nst" hidden>
+  <a class="cmp-nst-link"
+     href="https://maya-project-preview.vercel.app/"
+     target="_blank" rel="noopener"
+     aria-label="See the new Celebrate! Maya Project website — opens in a new tab">
+    <span class="cmp-nst-dot" aria-hidden="true"></span>
+    <span>See the new site</span>
+  </a>
+  <button type="button" class="cmp-nst-x" id="cmp-nst-x" aria-label="Hide this for two weeks">&times;</button>
+</div>
+
+<script id="cmp-nst-script">
+(function () {
+  "use strict";
+  var KEY  = "cmp-nst-hidden-until";
+  var DAYS = 14;                       // dismissing hides it for a fortnight, not forever
+  var el = document.getElementById("cmp-nst");
+  if (!el) { return; }
+
+  // Pasted twice (two plugins, or a duplicated snippet) shows two tabs stacked
+  // on the same edge. Keep the first, remove any later ones.
+  if (document.querySelectorAll(".cmp-nst").length > 1) { el.parentNode.removeChild(el); return; }
+
+  // localStorage throws, not returns null, in Safari private mode. A tab that
+  // cannot remember a dismissal is still a working tab, so failure just shows it.
+  var store = function (fn, fallback) {
+    try { return fn(); } catch (e) { return fallback; }
+  };
+  var until = store(function () { return parseInt(localStorage.getItem(KEY), 10); }, 0) || 0;
+  if (Date.now() < until) { return; }
+
+  el.hidden = false;
+
+  document.getElementById("cmp-nst-x").addEventListener("click", function () {
+    el.hidden = true;
+    store(function () {
+      localStorage.setItem(KEY, String(Date.now() + DAYS * 864e5));
+    });
+  });
+})();
+</script>

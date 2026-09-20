@@ -1,0 +1,55 @@
+<!--
+  Celebrate! Maya Project — sitewide event bar for the Du Bois screening.
+  INSTALLED 2026-09-20 as Elementor Custom Code snippet ID 991884,
+  title "Du Bois screening event bar", location </body> - End.
+  This file is the exact code in that snippet's _elementor_code meta.
+
+  NO JAVASCRIPT, deliberately. A static bar is a smaller change to a live
+  nonprofit site than a sitewide script injection, and it needs none:
+  the only behaviour it has is a link.
+
+  HIDDEN ON THE EVENT PAGE by `body.page-id-991881 .cmp-eb{display:none}`
+  rather than by Elementor display conditions -- conditions are not
+  writable over the REST API, the CSS rule is, and it survives a snippet
+  re-save. If the page ID ever changes, change it here too.
+
+  z-index 99990 sits deliberately UNDER the Simple Banner donation CTA
+  (99999) that already occupies the top of every page.
+
+  REMOVE: delete snippet 991884 (Elementor -> Custom Code). Nothing else to undo.
+
+  !! NO AUTO-EXPIRY. Static HTML cannot check the date. This bar will keep
+  !! advertising the screening after 9 October 2026 until someone deletes it.
+-->
+<style>
+.cmp-eb{position:fixed;left:0;right:0;bottom:0;z-index:99990;background:#1A1714;color:#EBE1CE;
+ border-top:1px solid rgba(235,225,206,.18);box-shadow:0 -6px 28px rgba(0,0,0,.28);
+ font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Arial,sans-serif;
+ padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
+.cmp-eb-w{max-width:1120px;margin:0 auto;display:flex;align-items:center;gap:12px 20px;flex-wrap:wrap}
+.cmp-eb p{flex:1 1 300px;min-width:0;margin:0;font-size:15px;line-height:1.4;color:#EBE1CE}
+.cmp-eb p b{color:#fff;font-weight:600}
+.cmp-eb .cmp-eb-tag{display:inline-block;background:#6A43A8;color:#fff;border-radius:980px;padding:3px 11px;
+ font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-right:10px}
+.cmp-eb a.cmp-eb-go{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-height:44px;
+ padding:0 22px;border-radius:980px;background:#6A43A8!important;font-size:15px;font-weight:600;white-space:nowrap}
+.cmp-eb a.cmp-eb-go:link,.cmp-eb a.cmp-eb-go:visited{color:#fff!important;text-decoration:none!important}
+.cmp-eb a.cmp-eb-go:hover{background:#523281!important;color:#fff!important;text-decoration:none!important}
+.cmp-eb a.cmp-eb-go:focus-visible{outline:3px solid #fff;outline-offset:2px}
+/* Phone: the description made the bar 157px tall -- 19% of an 844px screen, fixed and
+   undismissable on every page. Tag + title + button only below 640px. Measured in a
+   390px iframe (window resizing does not move the viewport in this environment):
+   157px -> 92px, 11% of screen, CTA still 44px, no horizontal overflow. */
+@media (max-width:640px){
+ .cmp-eb{padding-top:8px}
+ .cmp-eb-w{gap:8px}
+ .cmp-eb p{flex-basis:100%;font-size:14px}
+ .cmp-eb .cmp-eb-desc{display:none}
+ .cmp-eb a.cmp-eb-go{flex:1 1 auto}
+}
+body.page-id-991881 .cmp-eb{display:none}
+</style>
+<div class="cmp-eb" role="region" aria-label="Upcoming event"><div class="cmp-eb-w">
+<p><span class="cmp-eb-tag">Free &middot; Oct 9</span><b>W.E.B. Du Bois: Rebel with a Cause</b><span class="cmp-eb-desc"> &mdash; a free screening and live conversation with director Rita Coburn and Netflix vice president Wade Davis.</span></p>
+<a class="cmp-eb-go" href="/dubois/">See the event</a>
+</div></div>

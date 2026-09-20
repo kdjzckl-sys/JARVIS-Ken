@@ -1,6 +1,13 @@
 # Celebrate! Maya Project — the website rebuild
 
 **Status:** DRAFT. Not sent.
+**Edited 2026-09-20 — two questions removed because they were answered.** The list was six
+items; it is now four. Removed: the Givebutter campaign URL (supplied 2026-09-19, now the
+primary donate button sitewide) and the PO Box (Kenneth confirmed **241792**; the capital
+campaign page was the outlier and has been corrected on the live site). Sending the original
+would have asked Janis for two things she has already given. Item 1 below is narrower than it
+looks now — the $100-admits-anyone half is settled and on the page; only the **start time** is
+still missing.
 **To:** celebratingmaya@gmail.com (Janis F. Kearney, President)
 **Send:** today. Item 1 is a live problem on the site right now and has been since before the
 rebuild started; every day it stays up is a day someone can act on it.
@@ -74,25 +81,19 @@ The Du Bois screening leads the homepage and has its own page. The April events 
 there, under "Recently," marked as past — the live homepage is still advertising the April 16
 luncheon and the April 11–12 play as though they're upcoming.
 
-## 3. Six things only you can answer
+## 3. Four things only you can answer
 
 None of these block you from reviewing the site. All of them block publishing it.
 
-1. **The Givebutter campaign link.** You asked for Givebutter as the main way to give, and I
-   don't have the campaign URL. Until I do, the main donate button on three pages is a
-   placeholder. This is the one real blocker.
-2. **Which PO Box is right — 241792 or 241972?** Your capital campaign page says one, your
-   donate and contact pages say the other. Two digits are transposed on one of them, and it's
-   the address people mail cheques to.
-3. **The reception on October 9** — what time does it start, and does $100 now admit anyone,
+1. **The reception on October 9** — what time does it start, and does $100 now admit anyone,
    or is it still invitation-only? The press release says invitation-only; the newer
    instruction was to publicize it with a $100 minimum. I need one or the other.
-4. **The capital campaign's current target date.** Both pages say "$600,000 through 2025." I
+2. **The capital campaign's current target date.** Both pages say "$600,000 through 2025." I
    left the amount and dropped the deadline rather than invent a new one.
-5. **CALS and Netflix logo approval** — the same question that's sitting on the social posts.
+3. **CALS and Netflix logo approval** — the same question that's sitting on the social posts.
    Their marks appear on the screening page. If it isn't resolved by the time we publish, I
    delete that one row and nothing else changes.
-6. **The fundraiser copy you mentioned sending.** It drops straight into the reception
+4. **The fundraiser copy you mentioned sending.** It drops straight into the reception
    section when it arrives.
 
 ## 4. Three things I could not build

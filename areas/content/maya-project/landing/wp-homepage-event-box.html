@@ -1,0 +1,90 @@
+<!--
+  Celebrate! Maya Project — homepage event box
+  Links to the Du Bois screening landing page at /dubois/.
+  Built 2026-09-20. Self-contained: scoped CSS, no JS, no external requests.
+
+  INSTALL (pick one):
+   A. Elementor -> edit the front page -> drop an HTML widget directly under the
+      hero section -> paste this whole block -> Update.
+   B. Elementor -> Custom Code -> Add New -> Location "<body> - End",
+      Display Conditions -> Front Page only -> paste, wrapped in the injector
+      at the bottom of this file (commented out).
+
+  REMOVE: delete the widget (A) or the snippet (B). Nothing else to undo.
+  The poster image is already in the media library at the URL below.
+-->
+<style>
+.cmp-ev{--cmp-accent:#6A43A8;--cmp-deep:#523281;--cmp-ink:#1E1B18;--cmp-ink2:#645B50;
+  --cmp-paper:#F6F1E8;--cmp-rule:#DDD3C3;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Arial,sans-serif;
+  display:block;max-width:1120px;margin:0 auto;padding:clamp(24px,5vw,56px) clamp(20px,5vw,64px);box-sizing:border-box}
+.cmp-ev *{box-sizing:border-box}
+.cmp-ev-card{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:clamp(18px,3vw,34px);
+  align-items:center;background:#fff;border:1px solid var(--cmp-rule);border-radius:16px;
+  padding:clamp(18px,2.6vw,28px);text-decoration:none;color:inherit;
+  box-shadow:0 1px 2px rgba(30,27,24,.06),0 12px 34px -18px rgba(30,27,24,.28);
+  transition:box-shadow .22s ease,transform .22s ease,border-color .22s ease}
+.cmp-ev-card:hover,.cmp-ev-card:focus-visible{box-shadow:0 2px 4px rgba(30,27,24,.08),0 20px 46px -18px rgba(30,27,24,.36);
+  transform:translateY(-2px);border-color:#C9BCA6}
+.cmp-ev-card:focus-visible{outline:3px solid var(--cmp-accent);outline-offset:3px}
+.cmp-ev-poster{width:clamp(72px,9vw,104px);border-radius:8px;overflow:hidden;flex:0 0 auto;
+  box-shadow:0 1px 2px rgba(30,27,24,.16),0 10px 22px -10px rgba(30,27,24,.34)}
+.cmp-ev-poster img{display:block;width:100%;height:auto}
+.cmp-ev-kicker{display:inline-flex;align-items:center;gap:8px;font-size:11.5px;font-weight:700;
+  letter-spacing:.16em;text-transform:uppercase;color:var(--cmp-accent);margin:0 0 8px}
+.cmp-ev-dot{width:5px;height:5px;border-radius:50%;background:var(--cmp-accent);display:inline-block}
+.cmp-ev-title{font-family:"Source Serif 4",Georgia,"Times New Roman",serif;
+  font-size:clamp(21px,2.5vw,29px);font-weight:600;line-height:1.14;letter-spacing:-.015em;
+  color:var(--cmp-ink);margin:0}
+.cmp-ev-title i{font-weight:400;color:var(--cmp-ink2)}
+.cmp-ev-sub{font-size:15.5px;line-height:1.5;color:var(--cmp-ink2);margin:10px 0 0;max-width:62ch}
+.cmp-ev-meta{margin:12px 0 0;display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--cmp-ink2)}
+.cmp-ev-meta b{color:var(--cmp-ink);font-weight:600}
+.cmp-ev-go{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;
+  min-height:48px;padding:0 24px;border-radius:980px;background:var(--cmp-accent);color:#fff;
+  font-size:15.5px;font-weight:600;white-space:nowrap;transition:background .2s ease}
+.cmp-ev-card:hover .cmp-ev-go{background:var(--cmp-deep)}
+.cmp-ev-go::after{content:"\203A";margin-left:.45em;font-size:1.25em;line-height:1}
+@media (max-width:880px){
+  .cmp-ev-card{grid-template-columns:auto minmax(0,1fr);row-gap:16px}
+  .cmp-ev-go{grid-column:1 / -1;width:100%}
+}
+@media (max-width:520px){
+  .cmp-ev-card{grid-template-columns:1fr}
+  .cmp-ev-poster{width:88px}
+}
+</style>
+
+<div class="cmp-ev">
+  <a class="cmp-ev-card" href="/dubois/">
+    <span class="cmp-ev-poster">
+      <img src="https://celebratemayaproject.org/wp-content/uploads/2026/09/poster.jpg"
+           alt="" width="900" height="1125" loading="lazy" decoding="async">
+    </span>
+    <span>
+      <span class="cmp-ev-kicker"><span class="cmp-ev-dot"></span>Next event &middot; Free</span>
+      <span class="cmp-ev-title">W.E.B. Du Bois <i>Rebel with a Cause</i></span>
+      <span class="cmp-ev-sub">A free screening of the PBS <i>American Masters</i> documentary, followed by a live
+        conversation with director Rita Coburn and Netflix vice president Wade Davis.</span>
+      <span class="cmp-ev-meta">
+        <span><b>Friday, October 9</b></span>
+        <span>2&ndash;5 p.m. &middot; Doors 1:30</span>
+        <span>CALS Ron Robinson Theater</span>
+      </span>
+    </span>
+    <span class="cmp-ev-go">See the event</span>
+  </a>
+</div>
+
+<!-- Route B injector: wrap the markup above in this if using Elementor Custom Code.
+<script>
+(function(){
+  if (!document.body.classList.contains('home')) return;
+  var host = document.querySelector('.elementor-top-section:nth-of-type(3)');
+  if (!host) return;
+  var box = document.createElement('div');
+  box.innerHTML = '...markup above, escaped...';
+  host.parentNode.insertBefore(box.firstElementChild, host.nextSibling);
+})();
+</script>
+-->

@@ -4,8 +4,8 @@
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from gen_site import (layout, give_card, signup, DUBOIS_FACTS, SITE,
-                      EVENTBRITE, PAYPAL, GOFUNDME, CASHAPP, GIVEBUTTER,
-                      EMAIL, EMAIL2, PHONE, ADDRESS, EIN, BASE)
+                      EVENTBRITE, GOFUNDME, CASHAPP, GIVEBUTTER,
+                      EMAIL, ADDRESS, EIN, BASE)
 
 MISSION = ("The Celebrate! Maya Project promotes the life, contributions, and history of "
            "Dr.&nbsp;Maya Angelou through our work with children and communities of Arkansas. "
@@ -43,26 +43,77 @@ PARTNERS = [
  "Blytheville Community Samaritan Ministries","Lakeside School District, Lake Village, AR",
 ]
 
+# ── Friends & supporters ─────────────────────────────────────────────────────
+# Janis's "Add Funders and Supporters List.docx", supplied 2026-09-18. These are
+# individuals; PARTNERS above is institutions, and the two render as separate
+# groups on partners.html because that is how her document is headed
+# ("Funders/Friends/Supporters/Partners").
+#
+# HOW THIS LIST WAS READ, BECAUSE IT MATTERS ON A DONOR PAGE
+# Her document lost its column structure somewhere before it reached us: 14 of
+# its 55 lines arrive as several donors flattened into one string with single
+# spaces and no separator -- "Betty and Joe Bush Anabelle Tuck Imber" is two
+# households, not one person. Word's XML has no tab, no cell and no break to
+# recover them from, so the splits below were made BY HAND, not by an
+# algorithm, and each one was checked against a name that appears elsewhere in
+# her own material (the board roster she sent the same day) or is a documented
+# Arkansas public figure. Three cases could not be settled that way and are
+# listed in SITE-NOTES section 11.2 for her to confirm -- they are published as
+# she wrote them rather than guessed at.
+SUPPORTERS = [
+ "Robert &amp; Donna Middaugh","Jerome and Faye Kearney","Mack and Donna McLarty",
+ "Jude and Lorraine Kearney","Mr. and Mrs. Rodney Slater","Bobby &amp; Cathy Robertson",
+ "Johnathan Gaiters","Mr. &amp; Mrs. Jamil Eniola","Carolyn Henderson Allen",
+ "Denise Henderson","Jim and Audrey Evans",
+ "Betty and Joe Bush","Anabelle Tuck Imber",
+ "Jean and Rodney Block","Judy Ganson (NW)","Dr. Greenwood",
+ "Jane and Lee Gordon","Grace and Brinck Kerr","Bart &amp; Alix Stafford",
+ "Percy and Carolyn Malone","Mary Anne Salmon","Lynda Dixon",
+ "Dr. Decue Fields","Wade Davis","Marsha Scott","Judy and Carlos Kearney-Ramos",
+ "Ron and Nevada Copeland","Beverly and Curtis Morrow","Dr. Cherisse Jones Branch",
+ "Dr. Todd Shields","Sybil Hampton","Ruth Shepherd","James Lee Witt","Dr. Jim Moore",
+ "Sherman Tate","Herman &amp; Bobbette Davenport","Ruth and Jim Shephard","David Solomon",
+ "Richard and Lydia Guild Simpson","Dorothy Morrison",
+ "Clarice Miller","Kerry McCoy","Constance Stitt","Virgil Miller","Charles Stewart",
+ "Chris and Adele Holmes","Dr. Albessie Thompson","Tamika Edwards",
+ "Kara Wilkerson","Bruce Morrow","Ann Hill","Alix Stafford","Nan Camp","Karen Bryan",
+ "Esther Silver Parker",
+ "Dr. John Colbert","Kimberly Ayers Sharif","Tim &amp; Delisa Cooper",
+ "Randy Freer &amp; Pam Haering","Anne Reynolds Robertson","Gina Radke",
+ "Rupa Dash","Verna Myers","Berlinda Helms","Garbo Hearne","Dr. Ana Hunt",
+ "Janetta Kearney","Tanja Enoch","Katti Gray","Stacey McAdoo","Vincent Tolliver",
+ "Maria Hoskin","Syd Hayman","Erma Toney","Valecia Ootsey","Jack &amp; Sandy Kearney",
+ "Clinton Museum &amp; Presidential Center","Saracen Casinos","Union Pacific",
+ "Mayor Betty Copeland","AR Community Foundation","Southern Banc","Darren Peters",
+ "Jerry Webster",
+]
+
 EXEC_BOARD = [
  ("Janis F. Kearney","President &amp; Founder &middot; Little Rock, AR"),
- ("Brenda Johnson","Pine Bluff, AR"),("Cheryl Stuart","Stamps, AR"),
- ("Janetta Kearney","Hot Springs, AR"),("Ana Hunt","Little Rock, AR"),
- ("Emily Kearns","Little Rock, AR"),("Juanita Burton","Little Rock, AR"),
- ("Tanja Enoch","Little Rock, AR"),("Joyce Willis","Little Rock, AR"),
+ ("Janetta Kearney","Hot Springs, AR"),
+ ("Tanja Enoch","Little Rock, AR"),
+ ("Dr. Ana Hunt","Little Rock, AR"),
  ("Carolyn Allen","Capital Campaign Chair &middot; Fayetteville, AR"),
+ ("Maria Hoskins","Mayflower, AR"),
  ("Vincent Tolliver","Atlanta / LA"),
 ]
 ADVISORY = [
- ("Cheryl Batts","Hot Springs"),("Woodie Davis","Hot Springs"),("Adele Holmes","Benton, AR"),
- ("Betty DeLoach","Eudora, AR"),("Ethan Dunbar","Lewisville, AR"),("Erma Toney","Eudora, AR"),
- ("Kelli Kamanga","Little Rock, AR"),("Lori Ducey","Little Rock, AR"),
- ("Sydne Hayman","Little Rock, AR"),("Alberta Dunbar","Eudora, AR"),
- ("Victoria Mays","Little Rock, AR"),
+ ("Dr. Cheryl Stuart","Lewisville, AR"),
+ ("Lori Ducey","Little Rock, AR"),
+ ("Sydne Hayman","Little Rock, AR"),
+ ("Stacey McAdoo","Little Rock, AR"),
+ ("Katti Gray","Little Rock / New York"),
 ]
-INTERNATIONAL = [
- ("Lencola Sullivan","The Netherlands"),("Eartha Dunston","Washington, DC"),
- ("Donna Champ Banks","Richmond, VA"),("Tracy Chiles McGhee","Washington, DC"),
+# Janis's 2026-09-18 roster heads this group "Honorary Members", not
+# "International" -- so the heading on about.html changed with it. Two of the
+# four do not live abroad, which is presumably why she renamed it.
+HONORARY = [
+ ("Lencola Sullivan","The Netherlands"),
+ ("Eartha Dunston","Washington, DC"),
+ ("Champ Banks","Richmond, VA"),
+ ("Tracy Chiles McGhee","Baltimore, MD"),
 ]
+INTERNATIONAL = HONORARY   # back-compat for any caller not yet renamed
 
 
 def roster(items):
@@ -106,13 +157,13 @@ HOME = f"""
     <div class="rv" style="display:grid;gap:18px">
       <figure class="figure" style="margin:0">
         <img src="assets/students.jpg" width="1400" height="788" loading="lazy"
-          alt="Students writing at long tables during a Celebrate! Maya Project youth workshop, with adult volunteers working alongside them.">
-        <figcaption>Students at work in a Celebrate! Maya Project writing workshop.</figcaption>
+          alt="Students writing at a table alongside an older volunteer during a Celebrate! Maya Project youth writing project.">
+        <figcaption>Students at work in a Celebrate! Maya Project youth writing project.</figcaption>
       </figure>
       <figure class="figure" style="margin:0">
-        <img src="assets/friendraiser.jpg" width="1400" height="788" loading="lazy"
-          alt="Supporters of the Celebrate! Maya Project gathered on the steps of a house for the organisation's first FriendRaiser.">
-        <figcaption>Supporters at the Project&rsquo;s first FriendRaiser.</figcaption>
+        <img src="assets/friendraiser.jpg" width="1400" height="787" loading="lazy"
+          alt="Guests gathered on the steps and porch of a house for the first annual Celebrate! Maya Project FriendRaiser in 2015.">
+        <figcaption>The first annual Celebrate! Maya Project FriendRaiser, 2015.</figcaption>
       </figure>
     </div>
     <div class="rv">
@@ -134,8 +185,8 @@ HOME = f"""
     </div>
     <div class="cards">
       <article class="card rv">
-        <img src="assets/writing.jpg" width="900" height="675" loading="lazy"
-          alt="A student and an adult mentor reading over a manuscript together at a Celebrate! Maya Project writing workshop.">
+        <img src="assets/jp-workshop.jpg" width="640" height="480" loading="lazy"
+          alt="Students gathered around a table with a workshop leader during a Celebrate! Maya Project Youth Writing and History Workshop.">
         <div class="card-body">
           <p class="tag">Writing History project</p>
           <h3>Students interview Arkansas historymakers</h3>
@@ -148,7 +199,7 @@ HOME = f"""
       </article>
       <article class="card rv">
         <img src="assets/scholars.jpg" width="900" height="675" loading="lazy"
-          alt="Celebrate! Maya Project scholarship recipients standing with a Project representative at their school.">
+          alt="Celebrate! Maya Project poetry award winners seated together with Elliott Jones in a school gymnasium.">
         <div class="card-body">
           <p class="tag">Scholarships &amp; poetry awards</p>
           <h3>25 scholarships, 42 poetry awards &mdash; and counting</h3>
@@ -370,7 +421,7 @@ DUBOIS = f"""
         humanities programming that runs out of it.</p>
       <p style="margin-top:22px"><span class="min-flag">Minimum gift of $100 to attend</span></p>
     </div>
-    {give_card(min_amt=100, tiers=(100, 250, 500), featured=250, suffix=" &amp; attend",
+    {give_card(min_amt=100,
                fine_extra=f"Giving by check? Make it out to Celebrate! Maya Project, {ADDRESS}.")}
   </div>
 </section>

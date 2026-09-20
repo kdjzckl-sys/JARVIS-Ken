@@ -13,8 +13,9 @@ summaries -- no body was ever published -- so they keep the outbound link
 rather than getting a page invented for them.
 
 Every word below is the organisation's own, carried over from build/crawl/*.md.
-The only edits are the paste-artifact typos listed in TYPOS, which are reported
-on each run so nothing is corrected silently.
+The only edits are the paste-artifact typos listed in TYPOS and the contact
+details listed in PII, both of which are reported on each run so nothing is
+changed silently.
 
 Run: py -3.14 build/posts.py   (or it runs as part of build/pages2.py)
 """
@@ -226,6 +227,17 @@ TYPOS = {
     "opportunity announce": "opportunity to announce",
 }
 
+# -- Janis's personal contact details, removed 2026-09-19 at her request -----
+# These posts are archived newsletters and the copy is otherwise carried
+# verbatim, but her direct line and named address are the same PII that came
+# off the live pages, and leaving them in a 2024 post would have put them
+# straight back on the site. Her name, byline and authorship are untouched --
+# only the routes that reach her personally are redirected to the org address.
+PII = {
+    "janis@celebratemayaproject.org": "celebratingmaya@gmail.com",
+    ", or call us at: (501) 772-2930": "",
+}
+
 DATE_RE = re.compile(r"^[A-Z][a-z]+ \d{1,2}, \d{4}$")
 TIME_RE = re.compile(r"^\d{1,2}:\d{2} ?[ap]m$", re.I)
 MAIL_RE = re.compile(r"\b([\w.+-]+@[\w-]+\.[\w.]+)\b")
@@ -260,6 +272,11 @@ def parse(path, report):
         if bad in raw:
             raw = raw.replace(bad, good)
             report.append("%s: '%s' -> '%s'" % (os.path.basename(path), bad, good))
+    for personal, public in PII.items():
+        if personal in raw:
+            raw = raw.replace(personal, public)
+            report.append("%s: PII removed -- '%s' -> '%s'"
+                          % (os.path.basename(path), personal, public or "(dropped)"))
 
     # everything after the IMAGES marker is crawler bookkeeping, not content
     raw = raw.split("<!-- IMAGES -->")[0]

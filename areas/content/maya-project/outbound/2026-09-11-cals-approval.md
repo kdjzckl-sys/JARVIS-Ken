@@ -1,9 +1,41 @@
 # CALS — partner approval ask
 
-**Status:** DRAFT. Not sent. Needs a recipient before it can go.
+**Status:** **SUPERSEDED 2026-09-20 by `2026-09-20-cals-disclosure.md`. Do not send this file.**
+Kept as the record of what was written before the marks went public. The replacement is a
+disclosure rather than a request, which is what the situation now requires.
 **Recipient:** unknown — no CALS contact appears in any supplied file. Ask the client. See `2026-09-11-cmp-open-items.md`.
 **Send by:** Friday, Sept 11 (today). Post 1 carries the CALS mark and runs **Monday, Sept 14**.
 **From:** best sent by Celebrate! Maya Project (Janis F. Kearney or whoever owns the CALS relationship). Written in CMP's voice for that reason.
+
+
+> ## ⚠ AUDITED 2026-09-20 — DO NOT SEND AS WRITTEN
+>
+> **The premise has inverted.** This email asks CALS to review the mark
+> *before* it is published. It is already published: the CALS logo is live and
+> publicly served on **celebratemayaproject.org/dubois/**, which went up on
+> 2026-09-20 with Kenneth's explicit decision to keep the partner logos.
+> Verified the same day — the page serves `cals.png` from the organisation's own
+> media library.
+>
+> Sent as written, this tells a brand desk "we'd rather you see this before
+> anything goes up" about creative that is already on the client's website. To a
+> communications or legal reviewer that reads as careless at best and misleading
+> at worst, and it makes the relationship harder than the underlying question is.
+>
+> **Before this goes, it has to become a disclosure rather than a request:** say
+> plainly where the mark is already in use, give the URL, say what will be
+> changed or removed on request, and keep the approval ask for what is genuinely
+> still unpublished (the social posts, if they have not run).
+>
+> **How that is worded is Janis's call, not mine** — it is a disclosure to a
+> partner about use that already happened, so it is not something to redraft
+> silently.
+>
+> Also stale: "Send by Friday, Sept 11" and "first post runs Monday, Sept 14"
+> both passed. Whether Post 1 actually ran on the 14th is **not recorded
+> anywhere in this repo** — confirm before sending, because it decides whether
+> the social half is a request or a second disclosure. The Sept 25 fallback date
+> is still in the future and still workable.
 
 ---
 

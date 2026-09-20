@@ -30,21 +30,40 @@ BASE       = "https://celebratemayaproject.org"
 # is the one line to change, and it moves all 21 pages at once.
 ASSET_BASE = f"{BASE}/assets"
 EVENTBRITE = "https://www.eventbrite.com/e/1999852412400"
+# The org's own live hosted PayPal button, verified. Off the site between
+# 2026-09-19 and 2026-09-20; now the second donate button on every give card,
+# under Givebutter. Two live destinations means two things that can rot --
+# check both before a campaign push, not just the primary.
 PAYPAL     = "https://www.paypal.com/donate/?hosted_button_id=L29J89SCVKQ5E"
 GOFUNDME   = ("https://www.gofundme.com/f/help-build-the-dr-maya-angelou-home/donate"
               "?utm_source=customer&utm_medium=copy_link_all&utm_campaign=p_cp+share-sheet")
 CASHAPP    = "https://cash.app/$CelebrateMaya"
-# Supplied 2026-09-19. The primary donate destination; PayPal is the backup.
-# site.js still carries the "YOUR-CAMPAIGN" sentinel check, so if this is ever
-# emptied or reset the amount-deeplink degrades to a plain link instead of
-# building a broken ?amount= URL.
+# Supplied 2026-09-19. THE donate destination -- every give button on every
+# page is a plain link to this one URL. The amount picker that used to build
+# ?amount= deeplinks was removed the same day, so this string is no longer
+# concatenated with anything: if it is ever wrong, it is wrong in exactly one
+# place, and the button is a dead link rather than a broken URL.
 GIVEBUTTER = "https://givebutter.com/support-celebrate-maya-project-24liw0"
 
+# This build is a preview sitting beside the organisation's live WordPress
+# site. PREVIEW_RIBBON puts a small fixed pill on every page saying so, with a
+# link back to celebratemayaproject.org, so nobody who is handed the Vercel URL
+# mistakes it for the live site. Flip this to False the day it becomes the
+# live site -- one line, all 21 pages.
+PREVIEW_RIBBON = True
+LIVE_SITE      = "https://celebratemayaproject.org/"
+
 EMAIL   = "celebratingmaya@gmail.com"
-EMAIL2  = "janis@celebratemayaproject.org"
-PHONE   = "(501) 772-2930"
-# NOTE: the capital-campaign page says P.O. Box 241972; the donate and contact
-# pages both say 241792. Two of three agree, so 241792 is used. Flagged, not guessed.
+# 2026-09-19: Janis F. Kearney's direct line ((501) 772-2930) and her named
+# address (janis@celebratemayaproject.org) were pulled from every page at her
+# request. Every contact route now lands on EMAIL or the PO Box. Do not
+# reintroduce them -- posts.py carries a PII scrub (its PII dict) that strips
+# both out of the archived post copy as well, so putting them back here would
+# only restore them on half the site.
+# RESOLVED 2026-09-20: Kenneth confirmed 241792. The live capital-campaign page was
+# the single outlier at 241972 -- a digit transposition -- and was corrected on the live
+# site the same day (page 989468, in both _elementor_data and post_content). Every other
+# live surface already said 241792. This is a cheque address: do not "tidy" these digits.
 ADDRESS = "PO Box 241792, Little Rock, AR 72223"
 EIN     = "35&#8209;2547694"
 
@@ -101,6 +120,14 @@ def layout(slug, title, desc, body, og_image="dubois-og.jpg", extra_head="",
     social = "".join(
         f'<a href="{u}" aria-label="{n}" rel="noopener">{social_svg(p)}</a>'
         for n, u, p in SOCIAL)
+    # The preview pill. It is deliberately a plain link with no script behind
+    # it: a dismiss button would need state, and a preview notice that the
+    # reviewer can permanently hide is a preview notice that stops working.
+    ribbon = (f'<a class="preview-pill" href="{LIVE_SITE}" rel="noopener">'
+              f'<span class="preview-pill-k">Preview</span>'
+              f'<span class="preview-pill-t">of the redesigned site</span>'
+              f'<span class="preview-pill-a">Current site &#8594;</span></a>'
+              if PREVIEW_RIBBON else "")
     return f"""<!DOCTYPE html>
 <html lang="en-US">
 <head>
@@ -187,11 +214,12 @@ def layout(slug, title, desc, body, og_image="dubois-og.jpg", extra_head="",
     </div>
     <p class="foot-legal">
       Celebrate! Maya Project is a 501(c)(3) nonprofit organization. EIN {EIN}. {ADDRESS}.<br>
-      <a href="mailto:{EMAIL}">{EMAIL}</a> &middot; <a href="mailto:{EMAIL2}">{EMAIL2}</a> &middot; {PHONE}<br>
+      <a href="mailto:{EMAIL}">{EMAIL}</a><br>
       &copy; <span id="yr">2026</span> Celebrate! Maya Project. All rights reserved.
     </p>
   </div>
 </footer>
+{ribbon}
 <script src="assets/site.js"></script>
 </body>
 </html>
@@ -214,35 +242,34 @@ DUBOIS_FACTS = """
 """
 
 
-def give_card(min_amt=0, tiers=(50, 100, 250, 500), featured=250, suffix="",
-              heading="Choose your gift", fine_extra=""):
-    btns = ""
-    for t in tiers:
-        tag = ""
-        if min_amt and t == min_amt:
-            tag = '<span class="tag">Minimum</span>'
-        elif t == featured:
-            tag = '<span class="tag">Most given</span>'
-        btns += (f'<button type="button" class="amt" data-amt="{t}" '
-                 f'aria-pressed="{"true" if t == featured else "false"}">${t:,}{tag}</button>')
-    btns += ('<button type="button" class="amt amt-other" data-amt="other" '
-             'aria-pressed="false">Other</button>')
-    minline = (f'<p class="give-fine" id="customHelp">Reception admission begins at ${min_amt}.</p>'
-               if min_amt else '<p class="give-fine" id="customHelp">Any amount helps.</p>')
+def give_card(min_amt=0, heading="Choose your gift", fine_extra=""):
+    """Two destinations, ranked: Givebutter first, PayPal as the alternative.
+
+    2026-09-19 replaced a four-tier amount picker (which deep-linked ?amount=
+    into Givebutter) with a single plain Givebutter button; the amount is chosen
+    on Givebutter's own page, which is the only place it could be changed after
+    the click anyway. 2026-09-20 put PayPal back alongside it at Kenneth's
+    request -- not as a hidden backup link this time but as a real second
+    button, because a donor who already has a PayPal account and does not want
+    to hand card details to a service they have never heard of will otherwise
+    just leave. Givebutter stays the filled/primary button; PayPal is outlined.
+
+    Neither URL is concatenated with anything, so a wrong one is a dead link
+    rather than a malformed URL. The blurb below is the one job the picker did
+    that a plain button cannot -- it is where a page-specific minimum (the $100
+    reception) still has to be stated before the click.
+    """
+    blurb = (f"Admission to the reception begins at ${min_amt}. You choose your "
+             "amount on the next screen."
+             if min_amt else
+             "Any amount helps. You choose your amount on the next screen.")
     return f"""
     <div class="give-card rv">
       <p class="tier-label">{heading}</p>
-      <div class="amounts" role="group" aria-label="Choose a donation amount">{btns}</div>
-      <div class="custom" id="custom">
-        <label for="customAmt">Enter an amount</label>
-        <div class="custom-in"><span>$</span><input id="customAmt" type="number" min="{max(min_amt,1)}"
-          step="10" value="{max(min_amt,25)}" inputmode="numeric" aria-describedby="customHelp"></div>
-        {minline}
-      </div>
+      <p class="give-blurb">{blurb}</p>
       <div class="give-cta">
-        <a class="btn btn-give" id="giveBtn" href="{GIVEBUTTER}"
-           data-givebutter="{GIVEBUTTER}" data-min="{min_amt}" data-suffix="{suffix}">Give</a>
-        <a class="backup" href="{PAYPAL}" rel="noopener">Prefer PayPal?</a>
+        <a class="btn btn-give" id="giveBtn" href="{GIVEBUTTER}" rel="noopener">Donate via Givebutter</a>
+        <a class="btn btn-alt" href="{PAYPAL}" rel="noopener">Donate via PayPal</a>
       </div>
       <p class="give-fine">
         Celebrate! Maya Project is a 501(c)(3) nonprofit. EIN {EIN} &mdash; your gift is
@@ -253,15 +280,26 @@ def give_card(min_amt=0, tiers=(50, 100, 250, 500), featured=250, suffix="",
 
 
 def signup(context="site"):
-    """The form and its note are one block. They were previously dropped into a
-    flex row by the caller, which put 'We hate spam' beside the input instead of
-    under it."""
+    """A link to the real sign-up form, NOT a form.
+
+    Until 2026-09-20 this rendered a working-looking email field that POSTed to
+    "celebratemayaproject.org/#newsletter" -- an anchor, not an endpoint. It sat
+    on four pages (index, news, events, contact) and every address typed into it
+    went nowhere, silently, with the page appearing to succeed. A form that eats
+    submissions is worse than no form, because the visitor believes they
+    subscribed and stops trying.
+
+    The organisation already HAS a working newsletter capture: an Elementor Pro
+    form on the live WordPress site. So this sends people there instead of
+    faking a second one. If this build ever becomes the live site, replace this
+    with the real Elementor form embed -- do not reinstate an input that posts
+    to an anchor.
+
+    `context` is retained for call-site compatibility; it no longer needs to
+    disambiguate a field id, because there is no longer a field.
+    """
     return f"""
   <div class="signup-wrap">
-    <form class="signup" action="https://celebratemayaproject.org/#newsletter" method="post">
-      <label for="nl-{context}" class="sr-only">Email address</label>
-      <input id="nl-{context}" type="email" name="email" placeholder="you@example.com" required autocomplete="email">
-      <button class="btn btn-primary" type="submit">Subscribe</button>
-    </form>
-    <p class="note">We hate spam, and we respect your privacy.</p>
+    <a class="btn btn-primary" href="{LIVE_SITE}contact-us/">Subscribe to updates</a>
+    <p class="note">Opens our sign-up form. We hate spam, and we respect your privacy.</p>
   </div>"""

@@ -1,18 +1,64 @@
 # Outbound — Celebrate! Maya Project
 
-Three drafts, written 2026-09-11. **None sent as of 2026-09-12.** Each needs a recipient or a decision from
-Kenneth before it goes.
+**Nothing here has ever been sent.** Four drafts, written 2026-09-11 and 2026-09-17, all
+audited **2026-09-20**.
 
-| File | To | Blocked on | Deadline |
-|---|---|---|---|
-| `2026-09-11-cmp-open-items.md` | celebratingmaya@gmail.com | nothing — sendable now | **overdue** (was Sept 11) |
-| `2026-09-11-cals-approval.md` | CALS, **name unknown** | a contact from the client | Sept 14, unreachable over the weekend |
-| `2026-09-11-netflix-approval.md` | Netflix, **name unknown** | a contact from the client | Sept 14, unreachable over the weekend |
-| `post4-fallback-captions.md` | n/a — a caption, not an email | nothing | Sept 25 decision |
-| `../v4/out/post1-announcement-NO-PARTNER-LOGOS.png` | n/a — a contingency image | a decision on Monday's post | Sept 14 |
-| `2026-09-17-cmp-website.md` | celebratingmaya@gmail.com | **nothing — sendable now** | **today**; item 1 is a live issue |
+> **Read this first.** These drafts were written against a site and a schedule that have both
+> moved underneath them. Two of the four said things that had become false. A draft that sits
+> unsent decays against the work that continues around it — **re-read every one of these
+> against current state before it goes**, and do not trust a "sendable now" from a previous week.
 
-## The deadline moved, and it is now a weekend
+| File | To | State as of 2026-09-20 |
+|---|---|---|
+| `2026-09-17-cmp-website.md` | celebratingmaya@gmail.com | **Sendable.** Cut 6 items → 4; the Givebutter URL and PO Box questions were answered and removed |
+| `2026-09-11-cmp-open-items.md` | celebratingmaya@gmail.com | **Sendable.** Cut 5 items → 4; item 4 was moot, item 1 rewritten, item 2 re-verified still true |
+| `2026-09-20-cals-disclosure.md` | CALS, **name unknown** | **Written 2026-09-20.** Disclosure, not request. Blocked only on a recipient |
+| `2026-09-20-netflix-disclosure.md` | Netflix, **name unknown** | **Written 2026-09-20.** Disclosure, not request. Blocked only on a recipient |
+| `2026-09-11-cals-approval.md` | — | **SUPERSEDED.** Kept as record. Do not send |
+| `2026-09-11-netflix-approval.md` | — | **SUPERSEDED.** Kept as record. Do not send |
+| `post4-fallback-captions.md` | n/a — a caption | Sept 25 decision, still live |
+| `../v4/out/post1-announcement-NO-PARTNER-LOGOS.png` | n/a — contingency image | **Largely moot.** The marks are now public on the website, so a logo-free Post 1 no longer limits exposure |
+
+## The single most urgent thing is not in any of these drafts
+
+`/volunteer/` on the live site instructs people to **"Submit your application along with a
+scanned copy of your photo ID to caridad@caridad.com"** — unedited WordPress theme sample
+text pointing at a domain the Project does not control. Verified still live 2026-09-20,
+three days after it was first flagged. It is now the lead item of `2026-09-17-cmp-website.md`
+and of the open-items draft. Nothing else here outranks it.
+
+## The two partner emails were rewritten as disclosures
+
+Both were written to clear the CALS and Netflix marks *before* publication. On 2026-09-20 the
+marks went public on **celebratemayaproject.org/dubois/** — Kenneth's explicit call to keep
+them — so the approval ask is now retrospective. Sending the originals would describe
+already-published creative as unpublished. They were rewritten on 2026-09-20 as
+`2026-09-20-cals-disclosure.md` and `2026-09-20-netflix-disclosure.md`: they lead with what is
+already published, give the URL, state plainly that it went up without clearance, and offer
+same-day removal. The Netflix one also corrects the "bringing the film" line regardless of
+whether the mark is objected to, because that sentence mischaracterises a distribution
+relationship. The originals are kept as the record.
+
+### There is no partner contact anywhere, and now that is measured
+
+Every email address on celebratemayaproject.org was harvested 2026-09-20 — pages, posts and
+Elementor templates, published and draft. **13 distinct addresses, 10 real, zero belonging to
+CALS or Netflix.** Three are CMP's own (`janis@celebratemayaproject.org`,
+`celebratingmaya@gmail.com`, `email@celebratemayaproject.org`), one is a sponsorship contact
+in a published post (`adelehomes@yahoo.com`), and the remaining six are WordPress theme demo
+junk (`charity@email.com`, `johnsmith@gmail.com`, `vamtam@scuola.com`,
+`caridad@caridad.com`, `junk@vamtam.com`, `email@caridad.demo.vamtam.com`).
+
+No address for Wade Davis exists either. **Both disclosures are blocked on exactly one thing:
+a recipient Janis supplies.** Nothing was invented to fill the gap.
+
+## Unknown, and it matters
+
+**There is no record anywhere in this repo of whether Post 1 ran on Sept 14.** It decides
+whether the social half of both partner emails is a request or a second disclosure. Confirm
+before either goes.
+
+## History: the deadline moved, and it was a weekend *(2026-09-12, retained as record)*
 
 The v4 spec frames partner sign-off as a Post 4 risk, dated Sept 29. That is wrong by
 fifteen days. The `PRESENTED BY` band puts the CALS and Netflix marks on **all five
@@ -54,7 +100,5 @@ WordPress theme sample text — instructs volunteers to email a scanned governme
 with a fifteen-second fix, and it does not belong underneath five questions about a social
 post.
 
-Note also that `cmp-open-items` is now stale: it was written to send before Post 1 on
-**Sept 14**, which has passed, and per `../landing/HANDOFF.md` §2 its item 4 argues against
-publicizing the reception — a call Janis has since made the other way. Re-date it and cut
-item 4 before it goes.
+~~Note also that `cmp-open-items` is now stale...~~ **Done 2026-09-20:** item 4 cut, item 1
+rewritten, header re-dated. See the table above.

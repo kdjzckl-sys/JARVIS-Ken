@@ -1,0 +1,309 @@
+{
+ "supplied": "2026-09-18",
+ "source_dir": "C:\\Users\\lionelke\\Downloads\\JARVIS\\areas\\content\\maya-project\\landing\\build\\raw\\janis-2026-09-17",
+ "withheld": {
+  "IMG_0809 (6).JPG": "no provenance -- a camera filename. Children are identifiable and nothing in the source says what event this is. Ask Janis."
+ },
+ "images": [
+  {
+   "dest": "students.jpg",
+   "source_filename": "Youth writing project.JPG",
+   "answers": "note 2a - students working",
+   "source_sha256": "93d544bcfd8214f8e537c2d2a86a2f9e01399e6f74716c16787aec9dd1f7f79a",
+   "source_px": [
+    4496,
+    3000
+   ],
+   "out_px": [
+    1400,
+    788
+   ],
+   "out_bytes": 148996
+  },
+  {
+   "dest": "friendraiser.jpg",
+   "source_filename": "1st Annual CMP FriendRaiser - 2015.jpg",
+   "answers": "note 2a - a public/community program with adults",
+   "source_sha256": "4b18f2044724b0c44e41d53b2b897a3736b34e89633c3815b112b75283754403",
+   "source_px": [
+    5546,
+    3697
+   ],
+   "out_px": [
+    1400,
+    787
+   ],
+   "out_bytes": 220351
+  },
+  {
+   "dest": "remembrance.jpg",
+   "source_filename": "2014 Day of Remembrance Planning Committee in Stamps.jpg",
+   "answers": "note 3 - Stamps 2014, was blocked, now answered",
+   "source_sha256": "6e135c7fc68c60d29a88cdb045c940812c11e5ad10550eb92dd015264daa9de9",
+   "source_px": [
+    3500,
+    2336
+   ],
+   "out_px": [
+    1200,
+    801
+   ],
+   "out_bytes": 204982
+  },
+  {
+   "dest": "janis.jpg",
+   "source_filename": "Janis F. Kearney, founder and President, CMP.jpg",
+   "answers": "note 4 - founder portrait, was blocked, now answered",
+   "source_sha256": "e8e97910e810cfa03bd8b91b59c51b9cd28ccfa43ca66d044122770e49a05fc4",
+   "source_px": [
+    1227,
+    1220
+   ],
+   "out_px": [
+    800,
+    795
+   ],
+   "out_bytes": 67449
+  },
+  {
+   "dest": "writing.jpg",
+   "source_filename": "Chicot Co Youth writing project.JPG",
+   "answers": "note 6a - students from the Writing History project",
+   "source_sha256": "62dd8706b1c2f9f9117d093e78e4459ad2514949a6542103320ce3bea9514e19",
+   "source_px": [
+    4496,
+    3000
+   ],
+   "out_px": [
+    900,
+    675
+   ],
+   "out_bytes": 100979
+  },
+  {
+   "dest": "scholars.jpg",
+   "source_filename": "Poetry winners and Elliott.jpg",
+   "answers": "note 6b - student scholarship and poetry awardees",
+   "source_sha256": "bcc280ab492f7bc1bb7c6bf08e4c4b18cd22f330ea9ccfd15b6321332ec54158",
+   "source_px": [
+    3500,
+    2336
+   ],
+   "out_px": [
+    900,
+    675
+   ],
+   "out_bytes": 106196
+  },
+  {
+   "dest": "volunteer.jpg",
+   "source_filename": "new photo for Volunteer page.JPG",
+   "answers": "her filename - the volunteer page",
+   "source_sha256": "08990a793e25eae2804d0fdae55b146315a7fb998e355c81f9138c74a0134729",
+   "source_px": [
+    4496,
+    3000
+   ],
+   "out_px": [
+    900,
+    675
+   ],
+   "out_bytes": 97717
+  },
+  {
+   "dest": "jp-retreat.jpg",
+   "source_filename": "Students and staff at Poetry and Prose Retreat.jpg",
+   "answers": "gallery",
+   "source_sha256": "b5f0d7800e0b997b56c718f605b43bc4199ec646a7190882271480658bd3ba9b",
+   "source_px": [
+    6000,
+    4000
+   ],
+   "out_px": [
+    1100,
+    733
+   ],
+   "out_bytes": 187670
+  },
+  {
+   "dest": "jp-retreat-2023.jpg",
+   "source_filename": "2023 Celebrate Maya Project Poetry and Prose Retreat.jpeg",
+   "answers": "gallery",
+   "source_sha256": "151b2d409c068edf7b974c9bc874faaf20d09424df711275175b2897ead268a2",
+   "source_px": [
+    1337,
+    645
+   ],
+   "out_px": [
+    1100,
+    531
+   ],
+   "out_bytes": 126440
+  },
+  {
+   "dest": "jp-church.jpg",
+   "source_filename": "Maya Angelou_s childhood church, Stamps, AR.jpeg",
+   "answers": "gallery",
+   "source_sha256": "37b269aff83486ab3cc197d8eac7d0ffa8f315872a6bccb5d3330e547b84edf9",
+   "source_px": [
+    1344,
+    619
+   ],
+   "out_px": [
+    1100,
+    507
+   ],
+   "out_bytes": 166019
+  },
+  {
+   "dest": "jp-play.jpg",
+   "source_filename": "Life Doesn_t Frighten Me play.JPG",
+   "answers": "gallery",
+   "source_sha256": "ca221e3315c88f2751c466229dc17faa503c207afcbc2a1b82268bb41781e9d3",
+   "source_px": [
+    4032,
+    3024
+   ],
+   "out_px": [
+    1100,
+    825
+   ],
+   "out_bytes": 146372
+  },
+  {
+   "dest": "jp-artist.jpg",
+   "source_filename": "Living Artist Joelle Storet.jpeg",
+   "answers": "gallery",
+   "source_sha256": "fdb6f139759d99321eaa01b6fb193be8b21a89c168434d898fb02a1e8d56af9e",
+   "source_px": [
+    617,
+    626
+   ],
+   "out_px": [
+    617,
+    626
+   ],
+   "out_bytes": 59971
+  },
+  {
+   "dest": "jp-arts-schools.jpg",
+   "source_filename": "Arts in the Schools project.jpg",
+   "answers": "gallery",
+   "source_sha256": "3b10d1a153764f00a4d33b6f5d5fb37eae2457547792e969865ae5fcd8af3188",
+   "source_px": [
+    1266,
+    1710
+   ],
+   "out_px": [
+    900,
+    1216
+   ],
+   "out_bytes": 249178
+  },
+  {
+   "dest": "jp-mayor-elliott.jpg",
+   "source_filename": "Mayor Bright, Elliot Jones - grandson of Maya Angelou + Janis F. Kearney.jpg",
+   "answers": "gallery",
+   "source_sha256": "c64a69b3114abf308ebf99aa8a26cba3f6aaea8f435925748af4e4a945ff5f98",
+   "source_px": [
+    3500,
+    2336
+   ],
+   "out_px": [
+    1100,
+    734
+   ],
+   "out_bytes": 104145
+  },
+  {
+   "dest": "jp-workshop.jpg",
+   "source_filename": "Youth Writing and History Workshop.jpg",
+   "answers": "gallery",
+   "source_sha256": "44a762a99f18baeac25df38f18c2601406bcb194f06971c99bad765d6f04caf7",
+   "source_px": [
+    640,
+    480
+   ],
+   "out_px": [
+    640,
+    480
+   ],
+   "out_bytes": 65324
+  },
+  {
+   "dest": "jp-elliott-janis.jpg",
+   "source_filename": "Elliott Jones and Janis F. Kearney.jpg",
+   "answers": "gallery",
+   "source_sha256": "8c3952807573e2c22f4cdc019d33298bb97fb7cf0600ceb1d96d708f333ad049",
+   "source_px": [
+    3500,
+    2336
+   ],
+   "out_px": [
+    1100,
+    734
+   ],
+   "out_bytes": 179658
+  },
+  {
+   "dest": "jp-mayor-bright.jpg",
+   "source_filename": "Stamps Mayor David Bright, Janis F Kearney back -right.jpg",
+   "answers": "gallery",
+   "source_sha256": "e9223fe184c128729518680610fe0287f2a991dcea177b0165d696d408531815",
+   "source_px": [
+    3500,
+    2333
+   ],
+   "out_px": [
+    1100,
+    733
+   ],
+   "out_bytes": 94842
+  },
+  {
+   "dest": "jp-chicot.jpg",
+   "source_filename": "Chicot County Writing History Project.jpeg",
+   "answers": "gallery",
+   "source_sha256": "16b17d4eee5e8256e426ca6ab70ea932af6e7d48669d4d76d92dc4435bfe1034",
+   "source_px": [
+    635,
+    363
+   ],
+   "out_px": [
+    635,
+    363
+   ],
+   "out_bytes": 41816
+  },
+  {
+   "dest": "jp-retreat-room.jpg",
+   "source_filename": "Poetry and Prose Retreat.jpeg",
+   "answers": "gallery",
+   "source_sha256": "1ef8f0e42d2e3afa3b3b67350e6bd2dd63685ce7c082c05cb2f93e0b71fda478",
+   "source_px": [
+    1337,
+    645
+   ],
+   "out_px": [
+    1100,
+    531
+   ],
+   "out_bytes": 91659
+  },
+  {
+   "dest": "jp-elliott-mayor.jpg",
+   "source_filename": "Elliott-Mayor_ imagining.jpg",
+   "answers": "gallery",
+   "source_sha256": "a4208e917f012fe352d8830aba8d1590bdd1231ac7d6559935e060fcb322cd0e",
+   "source_px": [
+    3500,
+    2336
+   ],
+   "out_px": [
+    1100,
+    734
+   ],
+   "out_bytes": 139577
+  }
+ ]
+}
