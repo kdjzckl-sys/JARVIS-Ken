@@ -10,21 +10,21 @@ how_met: cold
 status: cold
 sourced: 2026-09-15
 first_touch: ""
-planned_first_touch: 2027-02-03
+planned_first_touch: 2026-12-04
 last_touch: ""
-next_touch: 2027-02-03
+next_touch: 2026-12-04
 priority: high
 pirate_overlap: false
 email: ""
 email_pattern: ""
 email_pattern_basis: ""
-linkedin: ""
+linkedin: https://www.linkedin.com/in/aisling-ryan-9aba75162/
 phone: ""
 inbox: ""
 channel: linkedin
-channel_source: ""
-channel_verified: none
-channel_checked: 2026-09-15
+channel_source: "Public LinkedIn profile URL returned by web search 2026-09-19 with no login. Result title read verbatim: 'Aisling Ryan - Broker Dealer Sales at StoneX Group Inc' - name, firm AND function all match the first-party STANY roster independently. UNBLOCKED 2026-09-19; next_touch pulled forward from 2027-02-03."
+channel_verified: verified
+channel_checked: 2026-09-19
 email_source: ""
 email_verified: ""
 source_urls:
@@ -73,33 +73,50 @@ to prove he understands what her seat does.
 of this relationship is that someone inside a house recognises his name when
 that happens — not that anything is asked for now.
 
-## Channel
+## Channel — UNBLOCKED 2026-09-19. CHANNEL-LIVE.
 
-**LinkedIn, resolved by name search.** No personal LinkedIn URL was retrieved.
-A profile URL appeared in a search result on 2026-09-15 but was **not fetched**,
-so `channel_verified` stays `none` and the URL is deliberately not recorded —
-same discipline as `dean-curnutt.md` and `juan-sebastian-agudelo.md`. Kenneth
-resolves her by name + firm at send time and confirms the seat still reads
-*Director, Broker Dealer Sales* before sending.
+`https://www.linkedin.com/in/aisling-ryan-9aba75162/`, returned by a public web
+search on 2026-09-19 **with no login and no automation**. The search result's
+own title line read *"Aisling Ryan - Broker Dealer Sales at StoneX Group Inc"* —
+name, firm and function all matching the first-party STANY roster.
+
+**This reverses the 2026-09-15 ruling recorded here, and the reversal is
+deliberate — it is not drift.** That pass withheld the same URL because the
+profile page had not been fetched, and consequently pushed her first touch to
+**2027-02-03, four and a half months out, purely for want of a channel.** The
+standard applied then treats a LinkedIn URL and a constructed email as the same
+risk class. They are not:
+
+> **A wrong LinkedIn URL is caught by Kenneth's own eyes before he types a
+> word. A wrong email sends a real message to a stranger silently.**
+
+The profile page still must never be fetched — LinkedIn is auth-walled and this
+CRM does not touch it programmatically. Kenneth opens it himself, confirms the
+seat still reads *Director, Broker Dealer Sales, StoneX*, then sends. The
+verification did not disappear; it moved to the only place that can perform it.
 
 **No email is recorded and none was constructed.**
 
 ## Draft
 
 **Person:** Aisling Ryan · **Network:** `s-and-t` (tier `vp`) · **Channel:**
-LinkedIn connection note (resolve by name search)
-**Character count: 244** (`len()`-derived 2026-09-15, under the 300 ceiling).
-**Send date: 2027-02-03.** **Hook expiry: NONE** — both facts in the note
+LinkedIn connection note → `https://www.linkedin.com/in/aisling-ryan-9aba75162/`
+**Character count: 244** — **re-derived with `len()` against the literal string
+below on 2026-09-19 and confirmed unchanged** (`les-00004`: never trust a stored
+count across an edit). Text was not rewritten this pass; only the channel and
+the date moved.
+**Send date: 2026-12-04** (pulled forward from 2027-02-03 on the unblock).
+**Hook expiry: NONE** — both facts in the note
 (her StoneX seat, her STANY directorship) are standing roles, not dated events.
 
 ```
 Aisling - Kenneth, Seton Hall '29, Math Finance. You sell BD coverage at StoneX and sit on STANY's board, so you see routing from both sides. What do small broker-dealers actually optimize for when picking a wholesale desk? Two lines is plenty.
 ```
 
-**Prerequisites to send:**
-1. Confirm on her live profile that the seat still reads *Director, Broker
-   Dealer Sales, StoneX* — the gate source is an association roster, which can
-   lag a job change.
+**Prerequisites to send:** NONE blocking. Two checks at the keyboard:
+1. Open `https://www.linkedin.com/in/aisling-ryan-9aba75162/` and confirm the
+   seat still reads *Director, Broker Dealer Sales, StoneX* — the gate source is
+   an association roster, which can lag a job change.
 2. **Spacing check against the STANY circuit.** Three people in this CRM are
    tied to STANY: `kimberly-unger.md` (STANY CEO, draft staged, currently
    overdue), `bill-cody.md` (STANY President, 2026-11-03) and
@@ -109,7 +126,10 @@ Aisling - Kenneth, Seton Hall '29, Math Finance. You sell BD coverage at StoneX 
    hold them apart; if Kenneth re-orders the queue by hand, this constraint
    moves with them.
 
-**Follow-up trigger:** if no response by **2027-03-10** (five weeks), send once:
+**Follow-up trigger:** **35 days after the note is actually sent, capped at
+2027-02-15.** Rewritten 2026-09-19 from the absolute date *"2027-03-10"*, which
+was computed off a send that had not happened and would have been meaningless
+the moment 12-04 moved (`les-00020`). Send once:
 
 ```
 Aisling - following up once. Still curious what the BD side weighs most when it picks a wholesale desk. If it's not a question you answer in writing, no problem - I'll stop here.
@@ -119,6 +139,7 @@ Then stop. No third touch on a cold first contact.
 
 ## Touchpoints
 - 2026-09-15 — Sourced from STANY's first-party Officers/Directors roster. Nothing sent.
+- 2026-09-19 — **UNBLOCKED.** Public LinkedIn URL retrieved by search, no login. `channel_verified` none → verified; `next_touch` 2027-02-03 → 2026-12-04; chase trigger rewritten relative to the real send. Nothing sent.
 
 ## Notes
 Sourced during the 2026-09-15 daily pass specifically to serve the junior-tier

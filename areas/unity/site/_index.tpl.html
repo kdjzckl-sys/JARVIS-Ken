@@ -1,0 +1,521 @@
+<title>Unity Trendsetters</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Source+Sans+3:wght@300;400;600&display=swap">
+
+<style>
+/* ===================================================================
+   Unity Trendsetters — Seton Hall.
+
+   Set as a PROGRAMME, not a landing page. The grammar is borrowed from
+   the object the club actually produces: an order of proceedings for a
+   private room. That is a deliberate rejection of the marketing-page
+   grammar this file used to carry — no uppercase micro-labels, no
+   01/02/03 chapter markers, no stat tiles, no three-up value props, no
+   hairline grid, no accent button bars.
+
+   Typography is not invented here. Instrument Serif + Source Sans 3 are
+   the faces already set on the club's own Journey flyer
+   (areas/learning/club-events/journey-flyer.html), so the page and the
+   printed piece agree. The lockup is route 03 THE SET, unchanged.
+
+   Colour is one ink on one stock. BRAND.md's Signal Deep appears only on
+   the five vacancies and on the principal item of the programme — the
+   places where gold is carrying information rather than decorating.
+
+   Measure is 34em. Plates and the reply card break it; nothing else.
+   =================================================================== */
+
+:root {
+  --stock:     #FAF7F0;   /* BRAND.md Paper */
+  --stock-in:  #F3EEE2;
+  --ink:       #101014;   /* BRAND.md Ink */
+  --ink-soft:  #4A463F;
+  --ink-faint: #746F65;
+  --gold:      #E0A400;   /* BRAND.md Signal Deep. Used three times. */
+  --rule:      rgba(16,16,20,0.24);
+  --rule-soft: rgba(16,16,20,0.13);
+  --measure:   34em;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--stock);
+  color: var(--ink);
+  font-family: 'Source Sans 3', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-weight: 300;
+  font-size: 17px;
+  line-height: 1.62;
+  -webkit-font-smoothing: antialiased;
+}
+
+.sheet { max-width: var(--measure); margin: 0 auto; padding-inline: 24px; }
+.plate-wrap, .card-wrap { max-width: 62em; margin-inline: auto; padding-inline: 24px; }
+
+h1, h2, h3, p, figure, blockquote { margin: 0; }
+
+a { color: var(--ink); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover { color: var(--gold); }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+/* ---- masthead ---------------------------------------------------- */
+
+.masthead { padding-block: clamp(40px, 7vw, 74px) 0; text-align: center; }
+.lockup { width: min(230px, 58vw); margin: 0 auto; color: var(--ink); }
+.lockup svg { display: block; width: 100%; height: auto; }
+.seat-of {
+  margin-top: 22px; font-size: 11.5px; font-weight: 600;
+  letter-spacing: 0.34em; text-indent: 0.34em; color: var(--ink-faint);
+}
+
+/* a programme's section break: a rule with a small mark riding on it */
+.break {
+  display: flex; align-items: center; gap: 14px;
+  margin-block: clamp(34px, 5vw, 52px);
+  color: var(--rule);
+}
+.break::before, .break::after { content: ""; flex: 1; height: 1px; background: currentColor; }
+.break i {
+  font-style: normal; font-family: 'Instrument Serif', Georgia, serif;
+  font-size: 13px; color: var(--ink-faint); letter-spacing: 0.26em; text-indent: 0.26em;
+}
+
+/* ---- the invitation ---------------------------------------------- */
+
+.invitation {
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-size: clamp(26px, 4.4vw, 38px);
+  line-height: 1.22; text-align: center; text-wrap: balance;
+}
+.invitation em { font-style: italic; }
+.standfirst { margin-top: 26px; text-align: center; color: var(--ink-soft); }
+
+/* ---- section headings: italic-adjacent serif, centred, quiet ------ */
+
+.head {
+  text-align: center; font-family: 'Instrument Serif', Georgia, serif;
+  font-size: clamp(23px, 3.4vw, 30px); line-height: 1.2; font-weight: 400;
+}
+.dateline {
+  text-align: center; margin-top: 10px; font-size: 13px;
+  letter-spacing: 0.1em; color: var(--ink-faint);
+}
+.note { margin-top: 22px; color: var(--ink-soft); }
+.note.centred { text-align: center; }
+
+/* ---- the order of proceedings -------------------------------------
+   Leader dots between an item and its hour. The one structural device
+   on the page, and a real convention of the object rather than a
+   decoration invented for the web. ---------------------------------- */
+
+.order { margin-top: 34px; }
+.entry { padding-block: 15px; border-top: 1px solid var(--rule-soft); }
+.entry:first-child { border-top: none; }
+.entry-line { display: flex; align-items: baseline; gap: 10px; }
+.entry-title { font-family: 'Instrument Serif', Georgia, serif; font-size: 21px; line-height: 1.25; }
+.leader { flex: 1 1 auto; min-width: 18px; border-bottom: 1px dotted var(--rule); transform: translateY(-5px); }
+.hour {
+  flex: 0 0 auto; font-family: 'Instrument Serif', Georgia, serif; font-style: italic;
+  font-size: 17px; color: var(--ink-soft); white-space: nowrap;
+}
+.entry-with { margin-top: 5px; font-size: 15px; color: var(--ink-soft); }
+.entry-with b { font-weight: 600; color: var(--ink); }
+
+/* the one-to-one is the principal item; a programme marks its principal
+   item by setting it larger, not by colouring it */
+.entry.principal .entry-title { font-size: 25px; }
+.entry.principal .entry-dur {
+  display: block; margin-top: 6px;
+  font-family: 'Instrument Serif', Georgia, serif; font-style: italic;
+  font-size: 16px; color: var(--gold);
+}
+
+.total {
+  display: flex; align-items: baseline; gap: 10px;
+  margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--rule);
+  font-size: 14px; color: var(--ink-faint);
+}
+.total b { font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; font-size: 17px; }
+
+/* ---- venue --------------------------------------------------------- */
+
+.venue { margin-top: 34px; padding-top: 22px; border-top: 1px solid var(--rule-soft); text-align: center; }
+.venue .h { font-family: 'Instrument Serif', Georgia, serif; font-size: 22px; }
+.venue .a { font-size: 15px; color: var(--ink-soft); margin-top: 5px; }
+
+/* ---- photographic plates ------------------------------------------- */
+
+.plate { margin-block: clamp(40px, 6vw, 68px); }
+.plate img { display: block; width: 100%; max-width: 100%; height: auto; background: var(--stock-in); }
+.plate.duo { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.plate figcaption {
+  margin-top: 12px; font-size: 13px; color: var(--ink-faint);
+  font-style: italic; font-family: 'Instrument Serif', Georgia, serif;
+}
+@media (max-width: 620px) { .plate.duo { grid-template-columns: 1fr; } }
+
+/* ---- the next gathering: ruled blanks ------------------------------ */
+
+.blanks { margin-top: 32px; display: grid; gap: 24px; }
+.blank { display: flex; align-items: baseline; gap: 12px; }
+.blank .k {
+  flex: 0 0 auto; font-family: 'Instrument Serif', Georgia, serif;
+  font-style: italic; font-size: 16px; color: var(--ink-soft);
+}
+.blank .rule { flex: 1 1 auto; border-bottom: 1px solid var(--rule); transform: translateY(-5px); }
+.blank .v { flex: 0 0 auto; font-family: 'Instrument Serif', Georgia, serif; font-size: 19px; color: var(--ink-faint); }
+
+/* ---- the offices ---------------------------------------------------- */
+
+.offices { margin-top: 34px; }
+.office { padding-block: 22px; border-top: 1px solid var(--rule-soft); }
+.office:first-child { border-top: none; padding-top: 0; }
+.office-line { display: flex; align-items: baseline; gap: 12px; }
+.office-name { font-family: 'Instrument Serif', Georgia, serif; font-size: 22px; line-height: 1.22; }
+.office-state {
+  flex: 0 0 auto;
+  font-family: 'Instrument Serif', Georgia, serif; font-style: italic;
+  font-size: 16px; color: var(--ink-faint);
+}
+.office.open .office-state { color: var(--gold); }
+.office-body { margin-top: 9px; font-size: 15.5px; color: var(--ink-soft); }
+.office-foot {
+  margin-top: 9px; font-size: 13.5px; color: var(--ink-faint);
+  display: flex; flex-wrap: wrap; gap: 4px 20px;
+}
+.office-foot b { font-weight: 600; color: var(--ink-soft); }
+.office.held .office-name, .office.held .office-body { color: var(--ink-faint); }
+
+.aside { margin-top: 36px; padding: 26px 28px; background: var(--stock-in); }
+.aside .lead { font-family: 'Instrument Serif', Georgia, serif; font-size: 21px; line-height: 1.28; }
+.aside p + p { margin-top: 12px; font-size: 16px; color: var(--ink-soft); }
+
+/* ---- the tipped-in reply card --------------------------------------- */
+
+.card {
+  margin-block: clamp(46px, 7vw, 76px);
+  border: 1px solid var(--ink);
+  padding: clamp(28px, 4.5vw, 44px);
+  text-align: center; background: var(--stock-in);
+}
+.card .rsvp { font-size: 11px; font-weight: 600; letter-spacing: 0.34em; text-indent: 0.34em; color: var(--ink-faint); }
+.card .ask {
+  margin-top: 16px; font-family: 'Instrument Serif', Georgia, serif;
+  font-size: clamp(24px, 3.6vw, 32px); line-height: 1.2; text-wrap: balance;
+}
+.card .terms { margin-top: 18px; font-size: 15.5px; color: var(--ink-soft); max-width: 46em; margin-inline: auto; }
+.card .terms b { font-weight: 600; color: var(--ink); }
+.card .closes { margin-top: 12px; font-size: 14px; color: var(--ink-faint); }
+
+.reply {
+  display: inline-block; margin-top: 24px;
+  font-family: 'Instrument Serif', Georgia, serif; font-size: 20px;
+  padding: 11px 30px; border: 1px solid var(--ink);
+  text-decoration: none; color: var(--ink); background: transparent;
+  transition: background 150ms ease, color 150ms ease;
+}
+.reply:hover { background: var(--ink); color: var(--stock); }
+
+/* ---- the note to pass along ------------------------------------------ */
+
+.pass-box {
+  margin-top: 20px; padding: 20px 22px;
+  border-left: 2px solid var(--rule);
+  font-size: 15.5px; line-height: 1.55; color: var(--ink-soft);
+  white-space: pre-line;
+}
+.pass-row { display: flex; flex-wrap: wrap; gap: 14px; align-items: baseline; margin-top: 16px; }
+.hand {
+  font-family: 'Source Sans 3', sans-serif; font-size: 13px; font-weight: 600;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  background: none; border: none; border-bottom: 1px solid var(--ink);
+  padding: 0 0 2px; cursor: pointer; color: var(--ink);
+}
+.hand:hover { color: var(--gold); border-bottom-color: var(--gold); }
+.handed { font-size: 14.5px; color: var(--ink-faint); font-style: italic; font-family: 'Instrument Serif', Georgia, serif; }
+
+/* ---- the colophon ----------------------------------------------------- */
+
+.colophon {
+  margin-top: clamp(50px, 7vw, 84px);
+  padding-block: 40px clamp(48px, 7vw, 72px);
+  border-top: 1px solid var(--rule);
+  text-align: center;
+}
+.colophon .org { font-family: 'Instrument Serif', Georgia, serif; font-size: 20px; }
+.colophon > p { font-size: 15px; color: var(--ink-soft); margin-top: 16px; }
+.colophon .fine { font-size: 13.5px; color: var(--ink-faint); margin-top: 26px; }
+
+.orgs { margin-top: 32px; display: grid; gap: 30px; text-align: left; }
+.org-block .n { font-family: 'Instrument Serif', Georgia, serif; font-size: 21px; }
+.org-block p { margin-top: 8px; font-size: 15px; color: var(--ink-soft); }
+.org-block .m { margin-top: 8px; font-size: 13.5px; color: var(--ink-faint); }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+
+<div class="masthead">
+  <div class="lockup" role="img" aria-label="Unity Trendsetters">
+<!--LOGO-->
+  </div>
+  <div class="seat-of">Seton Hall University</div>
+</div>
+
+<div class="sheet">
+
+  <div class="break"><i>&there4;</i></div>
+
+  <p class="invitation">Forty-five minutes across the table from <em>someone who already did it.</em></p>
+
+  <p class="standfirst">Unity has run this room for executives for years. Seton Hall is the first university chapter of it, and so far the only one. What happens here decides whether a second gets built.</p>
+
+  <div class="break"><i>I</i></div>
+
+  <h2 class="head">The Journey</h2>
+  <p class="dateline">Monday, the fourteenth of September, 2026</p>
+
+  <div class="order">
+
+    <div class="entry">
+      <div class="entry-line">
+        <span class="entry-title">Welcome and opening remarks</span>
+        <span class="leader"></span>
+        <span class="hour">Eleven o&rsquo;clock</span>
+      </div>
+    </div>
+
+    <div class="entry principal">
+      <div class="entry-line">
+        <span class="entry-title">Setting the Journey</span>
+        <span class="leader"></span>
+        <span class="hour">A quarter past</span>
+      </div>
+      <div class="entry-with"><b>Alyssa Hardy</b>, Teen Vogue
+        <span class="entry-dur">Forty-five minutes. One student, one executive, and no panel.</span>
+      </div>
+    </div>
+
+    <div class="entry">
+      <div class="entry-line">
+        <span class="entry-title">Luncheon</span>
+        <span class="leader"></span>
+        <span class="hour">Twelve o&rsquo;clock</span>
+      </div>
+    </div>
+
+    <div class="entry">
+      <div class="entry-line">
+        <span class="entry-title">Student reflection and group conversation</span>
+        <span class="leader"></span>
+        <span class="hour">Twenty past</span>
+      </div>
+      <div class="entry-with"><b>Nicole Miles</b>, Vice President, Inclusion and Community Engagement, Lazard Asset Management</div>
+    </div>
+
+    <div class="entry">
+      <div class="entry-line">
+        <span class="entry-title">The executive conversation</span>
+        <span class="leader"></span>
+        <span class="hour">A quarter to one</span>
+      </div>
+      <div class="entry-with"><b>Chris Droussiotis</b>, Kinisis Ventures and Blackhaven Capital</div>
+    </div>
+
+    <div class="entry">
+      <div class="entry-line">
+        <span class="entry-title">Closing and connections</span>
+        <span class="leader"></span>
+        <span class="hour">A quarter past one</span>
+      </div>
+    </div>
+
+    <div class="total">
+      <span>Of one hundred and forty minutes in the room, the one-to-one takes</span>
+      <span class="leader"></span>
+      <span><b>45</b></span>
+    </div>
+
+  </div>
+
+  <div class="venue">
+    <div class="h">Ludlow House</div>
+    <div class="a">139 Ludlow Street, Lower East Side, New York</div>
+  </div>
+
+</div>
+
+<!--PLATE-A-->
+
+<div class="sheet">
+
+  <div class="break"><i>II</i></div>
+
+  <h2 class="head">The next gathering</h2>
+  <p class="dateline">Unity Trendsetters and Nasdaq</p>
+
+  <p class="note centred">The same programme and the same forty-five minutes, on the other side of the tape. Three things remain to be settled, and they will be set down here first.</p>
+
+  <div class="blanks">
+    <div class="blank"><span class="k">Upon</span><span class="rule"></span><span class="v">To be announced</span></div>
+    <div class="blank"><span class="k">At</span><span class="rule"></span><span class="v">To be announced</span></div>
+    <div class="blank"><span class="k">From</span><span class="rule"></span><span class="v">To be announced</span></div>
+  </div>
+
+  <p class="note">Students apply and the room is capped by the venue rather than by us. At The Journey that meant twenty Seton Hall seats for a campus of thousands. A seat taken and not used is a seat that sits empty on the day.</p>
+
+  <div class="break"><i>III</i></div>
+
+  <h2 class="head">Officers of the chapter</h2>
+  <p class="dateline">2026&ndash;27</p>
+
+  <p class="note centred">Every office holds one thing and answers for one number. Five stand vacant.</p>
+
+  <div class="offices">
+
+    <div class="office open">
+      <div class="office-line">
+        <span class="office-name">Director of Guest Relations and Membership</span>
+        <span class="leader"></span><span class="office-state">vacant</span>
+      </div>
+      <p class="office-body">Books the executives &mdash; sources them, pitches them, confirms and briefs them &mdash; and holds the student side from the application through to the follow-up list.</p>
+      <p class="office-foot"><span>Answers for <b>confirmed guests fourteen days out</b></span><span>Seven to nine hours weekly</span></p>
+    </div>
+
+    <div class="office open">
+      <div class="office-line">
+        <span class="office-name">Executive Vice President</span>
+        <span class="leader"></span><span class="office-state">vacant</span>
+      </div>
+      <p class="office-body">Internal execution. Chairs the board meeting, holds the master calendar and every order of proceedings.</p>
+      <p class="office-foot"><span>Answers for <b>a written run of show seven days out</b></span><span>Six to eight hours weekly</span></p>
+    </div>
+
+    <div class="office open">
+      <div class="office-line">
+        <span class="office-name">Director of Marketing and Media</span>
+        <span class="leader"></span><span class="office-state">vacant</span>
+      </div>
+      <p class="office-body">Everything the outside sees. Holds the posting calendar, shoots on the day, and turns the record around by the following morning.</p>
+      <p class="office-foot"><span>Answers for <b>the recap delivered by nine the next morning</b></span><span>Hours to be set</span></p>
+    </div>
+
+    <div class="office open">
+      <div class="office-line">
+        <span class="office-name">Head of Communications</span>
+        <span class="leader"></span><span class="office-state">vacant</span>
+      </div>
+      <p class="office-body">Distribution away from the feed: group chats, faculty asks, the email list, correspondence with the University and with Unity nationally. The channel that produces the marginal attendee, and the one nobody held before this office existed.</p>
+      <p class="office-foot"><span>Answers for <b>attendees traced off-feed</b></span><span>Hours to be set</span></p>
+    </div>
+
+    <div class="office open">
+      <div class="office-line">
+        <span class="office-name">Secretary and Treasurer</span>
+        <span class="leader"></span><span class="office-state">vacant</span>
+      </div>
+      <p class="office-body">The record and the money. Minutes, roster, charter compliance, room bookings, the budget request, invoicing and reimbursements.</p>
+      <p class="office-foot"><span>Answers for <b>the charter in good standing</b></span><span>Hours to be set</span></p>
+    </div>
+
+    <div class="office held">
+      <div class="office-line">
+        <span class="office-name">President &mdash; Kenneth Lionel</span>
+        <span class="leader"></span><span class="office-state">held</span>
+      </div>
+      <p class="office-body">The relationship with Unity nationally and with the University. Sets the calendar and does not execute it.</p>
+      <p class="office-foot"><span>Answers for <b>events chartered and approved</b></span><span>Six to eight hours weekly</span></p>
+    </div>
+
+  </div>
+
+  <div class="aside">
+    <p class="lead">One of the five decides whether the chapter exists at all.</p>
+    <p>Guest Relations and Membership books the executives and holds the room. If that office goes unfilled or goes quiet, no event exists for anyone else to market or to shoot. It is the largest job on the board, and it is being said here before you apply rather than after.</p>
+  </div>
+
+</div>
+
+<!--PLATE-B-->
+
+<div class="card-wrap">
+  <div class="card">
+    <div class="rsvp">Reply</div>
+    <p class="ask">If that is a room you would be responsible for, put your name to one of the five.</p>
+    <p class="terms">Your name, which office, why that one, and which hours suit you. Two minutes. Then a twenty-minute conversation on <b>Monday the twenty-eighth</b> or <b>Wednesday the thirtieth</b>. Use your Seton Hall address.</p>
+    <a class="reply" href="https://forms.gle/44bX4S6dSUKa7hM79" target="_blank" rel="noopener">Put your name forward</a>
+    <p class="closes">Applications close Wednesday, the twenty-third of September, at 11:59 in the evening<span id="left"></span></p>
+  </div>
+</div>
+
+<div class="sheet">
+
+  <h2 class="head">The note to pass along</h2>
+  <p class="note centred">Three students in four decide off a friend rather than off a feed. This is the plain version, with nothing on it that looks like a flyer &mdash; the one that survives being pasted into a group chat.</p>
+
+  <div class="pass-box" id="pass-text">unity trendsetters is picking its board for the year &mdash; 5 spots, apps close wednesday night 11:59. it's a 2 min form (name, which seat, why) and then a 20 min conversation on the 28th or the 30th. if you were at ludlow house on the 14th you already know what we're running.
+https://forms.gle/44bX4S6dSUKa7hM79</div>
+  <div class="pass-row">
+    <button class="hand" id="pass-btn" type="button">Copy the note</button>
+    <span class="handed" id="pass-ok" hidden>Copied. Now pick the person.</span>
+  </div>
+
+  <div class="colophon">
+    <div class="org">Presented with Unity Management Co.</div>
+    <div class="org">and the Trendsetters Foundation</div>
+    <p>John Gaiters opened the room. A first-year student organisation does not get executives in entertainment, culture and business to sit down one to one in Manhattan on its own name. It gets them on his.</p>
+
+    <div class="orgs">
+      <div class="org-block">
+        <div class="n">Unity Management Co.</div>
+        <p>&ldquo;Building the next generation of leaders by reshaping the way business impacts unity and belonging.&rdquo; Founded 2022 in Fayetteville, Arkansas, by John Gaiters. Its flagship programme is The Unity Conference, run under the line <em>Grow Your Circle</em>.</p>
+        <p class="m"><a href="https://unitymanagement.co" target="_blank" rel="noopener">unitymanagement.co</a> &middot; <a href="https://www.linkedin.com/company/unity-management-inc/" target="_blank" rel="noopener">LinkedIn</a> &middot; <a href="https://www.linkedin.com/in/john-gaiters-59328378/" target="_blank" rel="noopener">John Gaiters</a></p>
+      </div>
+      <div class="org-block">
+        <div class="n">Trendsetters Foundation</div>
+        <p>&ldquo;Educating, inspiring, and promoting change.&rdquo; Founded 2018, also in Fayetteville. A civic organisation whose stated mission is to educate and unite communities around the country around the true meaning of diversity, equality and inclusion, through keynote events with social, political and economic leaders.</p>
+      </div>
+    </div>
+
+    <p class="fine">Guests are the constraint on all of this, not students. If you lead a team and would sit across from a student for forty-five minutes, say so.</p>
+  </div>
+
+</div>
+
+<script>
+/* Days remaining, set as a clause rather than a counter.
+   Wed 23 Sep 2026, 23:59 ET (EDT, UTC-4). */
+(function () {
+  var el = document.getElementById('left');
+  if (!el) return;
+  var ms = Date.parse('2026-09-24T03:59:00Z') - Date.now();
+  if (ms <= 0) { el.textContent = ' — now closed'; return; }
+  var d = Math.floor(ms / 86400000), h = Math.ceil(ms / 3600000);
+  el.textContent = d >= 1
+    ? ' — ' + d + (d === 1 ? ' day' : ' days') + ' from today'
+    : ' — ' + h + (h === 1 ? ' hour' : ' hours') + ' from now';
+})();
+
+/* The note to pass along. */
+(function () {
+  var btn = document.getElementById('pass-btn'),
+      box = document.getElementById('pass-text'),
+      ok  = document.getElementById('pass-ok');
+  if (!btn || !box) return;
+  btn.addEventListener('click', function () {
+    var text = box.textContent.trim();
+    function done() { if (ok) { ok.hidden = false; setTimeout(function () { ok.hidden = true; }, 3200); } }
+    function select() {
+      var r = document.createRange();
+      r.selectNodeContents(box);
+      var s = getSelection(); s.removeAllRanges(); s.addRange(r);
+      btn.textContent = 'Selected — press Ctrl/Cmd+C';
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, select);
+    } else { select(); }
+  });
+})();
+</script>

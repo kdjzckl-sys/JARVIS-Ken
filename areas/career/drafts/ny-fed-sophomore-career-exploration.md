@@ -6,12 +6,12 @@ role_status: open
 eligible: yes
 score: 86
 closes: 2026-09-28
-days_left: 10
+days_left: 9
 apply_url: https://rb.wd5.myworkdayjobs.com/FRS/job/New-York-NY/XMLNAME-2027-Summer-Intern---Executive-Office----Process-Simplification---Automation---Sophomore_R-0000033100
 cv_variant: "S&T"
 cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - S&T.pdf"
 source_role_file: areas/career/roles/ny-fed-sophomore-career-exploration.md
-generated: 2026-09-18
+generated: 2026-09-19
 review: pending
 reviewed_on: ""
 submitted: ""
@@ -97,9 +97,16 @@ https://rb.wd5.myworkdayjobs.com/FRS/job/New-York-NY/XMLNAME-2027-Summer-Intern-
   the half most people skip.)*
 - **Architected and shipped the outbound system end to end** — **970+ verified targets, 210+ into
   active outreach** — replacing a manual sourcing process with one that runs unattended.
-- **Business Development Intern — Outbound, WOW Brand** — **rebuilt guest acquisition from manual
-  prospecting into a systematic sourcing process**, taking the verified pool of NY small-business
-  owners from **61 to 1,100+.** *(Literally "simplify a process," done and measured.)*
+> **/!\ 2026-09-18 — THE WOW BRAND BULLET IS NOT ON THE ATTACHED PAGE, AND NEVER WAS.**
+> This packet was written against `FINANCE.pdf`, which dropped WOW Brand for fit on
+> 2026-09-01; it now attaches `S&T.pdf`, which has never carried it either — podcast guest
+> acquisition is the weakest signal on a page read by a markets desk, and it leads the SALES
+> variant instead, where outbound is the point.
+>
+> Found by `python bin/career/cv_route.py claims`, not by hand. This one is **pre-existing**:
+> it predates the 2026-09-18 variant split and had been sitting here unflagged.
+>
+> **The fact is true — say it in the letter or the interview, not as a resume line.**
 - **Investment Banking Intern — Deal Sourcing, Acquisition Network** — screened **300+** lower
   middle-market targets via CIMs, P&Ls and full financial statements; advanced **100+** to pre-LOI.
 > **/!\ 2026-09-12 - THIS BULLET IS NOT ON THE ATTACHED `FINANCE.pdf`. VERIFIED, NOT ASSUMED.**

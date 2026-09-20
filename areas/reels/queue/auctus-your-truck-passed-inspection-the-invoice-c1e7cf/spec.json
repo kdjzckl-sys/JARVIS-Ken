@@ -1,0 +1,21 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "Your truck passed inspection. The invoice didn't.",
+  "stat": {
+    "value": "Passed ≠ Invoiced",
+    "label": "Completed DOT inspections matched to fleet-client invoice, per truck",
+    "imagePrompt": "dark cinematic semi truck in an inspection bay at night with a clipboard and flashlight nearby, minimal, no faces, moody violet lighting"
+  },
+  "outro": "Comment the last inspection that passed but never made it onto an invoice. I'll send the sign-off trigger, the fleet-invoice match, and the agent that runs it. (//dotgap)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought they had an inspector problem. They had an inspection-to-invoice seam.\nThe inspector signs off the DOT sticker the moment the truck clears the bay, not at the shop's month-end billing run. Someone invoices the same regional carrier six trucks running after the sticker went on, and the inspection record was never missing — it was signed and sitting in the same compliance binder the whole time.\n→ @auctussystemsandops (//dotgap)",
+  "hashtags": [
+    "#fleetcompliance",
+    "#DOTinspection",
+    "#opsautomation",
+    "#agenticAI",
+    "#truckingops"
+  ]
+}

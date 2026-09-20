@@ -2,7 +2,7 @@
 employer: Dorm Room Fund (backed by First Round Capital)
 role: Investment Partner
 lane: pe-vc
-status: open
+status: closed
 term: Academic year 2026-27
 class_years: "stated: none — 'enrolled or on a gap from a full-time university program: college, MBA, PhD, JD, masters', MD'"
 eligible: yes
@@ -20,7 +20,7 @@ crm_link: ""
 packet: drafted
 sourced: 2026-08-07
 applied: ""
-revisit: ""
+revisit: 2027-06-15
 cv_variant: AI FOUNDER
 ---
 
@@ -403,3 +403,4 @@ application tells them.**
   > one is worse than no number: it reads as corroboration.**
   Days now live in exactly one place - the countdown table, recomputed every pass. **The packet
   header states the close DATE, which does not decay, and never a duration, which does.**
+- 2026-09-19 — CLOSED UNACTIONED. NY & Midwest deadline was 2026-09-17 11:59PM ET; it passed two days ago during the 09-18 gap. Re-retrieved join.dormroomfund.com today: HTTP 200, 35,414 bytes -- BYTE-IDENTICAL to the 09-17 retrieval, i.e. a static page nobody has updated, still printing '09/17'. The Airtable form returns HTTP 200 / 108,031 bytes, but that is an SPA shell that renders regardless of whether it still accepts input -- a 200 on a client-rendered form is NOT evidence the window is open (les-00003, inverted). West Coast remains open to 10/01 11:59PM PT; Seton Hall is NY & Midwest, so that is NOT an extension available to him. Score 89 -- the highest-scoring dated role this board has ever carried, and the SECOND to expire unactioned after Pear VC on 2026-08-09. Both were blocked on the same missing artifact: one investment pick.

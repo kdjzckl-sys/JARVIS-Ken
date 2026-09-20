@@ -46,3 +46,35 @@ The slop layer measures the density of named, published style tells. It cannot t
 `WORDINESS` is reported separately and carries zero points by design. The final letter shows 9 wordiness hits — mostly "there is" and "it is." Those are not evidence a machine wrote anything. In a letter written to sound like a man talking, they are load-bearing: *"There is no artist. There is only a thing that took a hundred million years, sitting on a table."*
 
 Reproduce: `python bin/slop/score.py areas/network/letters/2026-09-18-berger-walton/04-letter-final.md --fix`
+
+---
+
+## Second pass — 2026-09-19
+
+Two things went unmeasured in the first pass. One of them was the artifact most likely to actually be read.
+
+| Artifact | SLOP | Band | %ile | Words | What fired |
+|---|---:|---|---:|---:|---|
+| `06-letter-v5.md` | **0.0** | clean | p5 | 628 | none |
+| `07-letter-v6.md` (body) | **0.0** | clean | p5 | 667 | none |
+| **the email inside `05-curator-route.md`** | **98.8** | **heavy** | **p89** | 223 | tricolon 4.48 · em_dash 4.48 |
+| `08-email-artoffers.md` (body) | **0.0** | clean | p5 | 285 | none |
+| `09-confirmations-ask.md` (note body) | 0.0 | clean | p5 | 559 | none |
+
+**The email scored p89 — heavier than Berger's original draft at p72.** The letter got four rewrites and a measurement pass; the email got written once, in the strategy doc, and never scored. It is also the artifact with the higher probability of being read by a human being, since the letter has to survive a family-office triage first and the email goes to a mailbox whose published job is to open it.
+
+The lesson is procedural, not stylistic: **the polish followed the artifact that felt important rather than the artifact on the critical path.** Anything that gets sent gets scored.
+
+### The anaphora trap, again
+
+Fixing the email's tricolon and em-dash pushed **anaphora** from 0 to 3.51/1k — the identical detour recorded above for draft v1. Cause: removing a comma-triad turned one sentence into two, which produced three consecutive sentences opening with "I" (*I have a gem-clear… / I have attached… / I know it is not…*). The detector counts runs of three or more.
+
+In a first-person offer letter this is a standing hazard, because almost every sentence wants to start with "I." Fix was one word — *"Photographs are attached"* instead of *"I have attached photographs"* — which is also the better sentence, since it puts the object first.
+
+Reproduce:
+
+```
+python bin/slop/score.py areas/network/letters/2026-09-18-berger-walton/07-letter-v6.md --fix
+```
+
+Note that scoring a whole file in this folder measures the commentary as well as the prose. The numbers above are for the **body text only** — the part that gets sent. Split at the horizontal rule before scoring.

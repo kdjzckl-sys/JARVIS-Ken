@@ -1,0 +1,791 @@
+<title>Unity Trendsetters</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600&family=Archivo+Black&display=swap">
+
+<style>
+/* ===================================================================
+   Unity Trendsetters — Seton Hall, chapter one.
+
+   Palette and typefaces are the club's own system (BRAND.md):
+     Ink #101014 · Signal #FFC426 · Paper #FAF7F0 · Signal Deep #E0A400
+     Anton (display) · Archivo Black (headings) · Archivo (body)
+
+   Two rules that shaped this file:
+   1. BRAND.md: Signal is for SHAPES. As text on Paper it fails contrast,
+      so gold type on a light ground is always Signal Deep. Kaushan
+      Script lives only inside the lockup, never as page text.
+   2. apple-design: light is the default, dark is a purposeful exception.
+      The club's ground is Ink, which is a real conflict — resolved with
+      a cross-section THEME MORPH rather than by picking a side. Paper
+      opens and closes the page; Ink carries the two event chapters.
+
+   Motion budget is the flagship end of the surface axis: continuous
+   damped scroll-progress, one sticky-pinned scene, theme morph, ambient
+   float, scroll-driven clip-path wipe. All off under reduced motion.
+   No scroll-jacking, no smooth-scroll, no springs on scroll reveals.
+   =================================================================== */
+
+:root {
+  --paper:      #FAF7F0;
+  --paper-2:    #F1ECE0;
+  --ink:        #101014;
+  --ink-2:      #17171E;
+  --signal:     #FFC426;
+  --deep:       #E0A400;
+
+  /* set per chapter below */
+  --bg:    var(--paper);
+  --fg:    var(--ink);
+  --dim:   #56534C;
+  --gold:  var(--deep);
+  --rule:  rgba(16,16,20,0.14);
+  --rule-gold: rgba(224,164,0,0.42);
+
+  --maxw: 1080px;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: auto; }   /* apple.com lerps; it does not smooth-scroll */
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Archivo', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 17px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  transition: background 700ms cubic-bezier(.22,.61,.36,1);
+}
+body.tone-ink  { background: var(--ink); }
+body.tone-paper{ background: var(--paper); }
+
+.wrap { max-width: var(--maxw); margin: 0 auto; padding-inline: 24px; }
+
+/* ---- chapters set their own tone tokens ------------------------- */
+
+.chapter { background: var(--bg); color: var(--fg); position: relative; }
+
+.chapter[data-tone="paper"] {
+  --bg: var(--paper); --fg: var(--ink); --dim: #56534C; --gold: var(--deep);
+  --rule: rgba(16,16,20,0.14); --rule-gold: rgba(224,164,0,0.42);
+}
+.chapter[data-tone="ink"] {
+  --bg: var(--ink); --fg: var(--paper); --dim: #9A968E; --gold: var(--signal);
+  --rule: rgba(250,247,240,0.14); --rule-gold: rgba(255,196,38,0.38);
+}
+
+/* ---- nav: slim, translucent, chapter-adaptive -------------------- */
+
+.nav {
+  position: sticky;
+  top: env(safe-area-inset-top, 0px);
+  z-index: 40;
+  backdrop-filter: saturate(180%) blur(18px);
+  -webkit-backdrop-filter: saturate(180%) blur(18px);
+  background: rgba(250,247,240,0.72);
+  border-bottom: 1px solid rgba(16,16,20,0.08);
+  transition: background 700ms cubic-bezier(.22,.61,.36,1), border-color 700ms;
+}
+body.tone-ink .nav {
+  background: rgba(16,16,20,0.66);
+  border-bottom-color: rgba(250,247,240,0.10);
+}
+.nav-in {
+  max-width: var(--maxw); margin: 0 auto;
+  padding: 0 24px; height: 46px;
+  display: flex; align-items: center; gap: 22px;
+}
+.nav .brand {
+  font-family: 'Anton', Impact, sans-serif;
+  font-size: 15px; letter-spacing: 0.02em; text-transform: uppercase;
+  color: var(--ink); text-decoration: none; margin-right: auto;
+  transition: color 700ms;
+}
+body.tone-ink .nav .brand { color: var(--paper); }
+.nav .brand i { font-style: normal; color: var(--deep); }
+body.tone-ink .nav .brand i { color: var(--signal); }
+.nav a.nl {
+  font-size: 12px; letter-spacing: 0.06em; color: #56534C;
+  text-decoration: none; transition: color 700ms;
+}
+body.tone-ink .nav a.nl { color: #9A968E; }
+.nav a.nl:hover { color: var(--deep); }
+body.tone-ink .nav a.nl:hover { color: var(--signal); }
+@media (max-width: 680px) { .nav a.nl.opt { display: none; } }
+
+/* ---- type ------------------------------------------------------- */
+
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+
+.kicker {
+  font-weight: 600; font-size: 11px; letter-spacing: 0.26em;
+  text-transform: uppercase; color: var(--gold); margin: 0;
+  display: flex; align-items: center; gap: 12px;
+}
+.kicker .num {
+  font-family: 'Anton', Impact, sans-serif;
+  font-size: 13px; letter-spacing: 0.04em;
+  padding: 2px 7px; color: var(--bg); background: var(--gold);
+}
+
+h2 {
+  font-family: 'Anton', 'Archivo Black', Impact, sans-serif;
+  font-weight: 400; font-size: clamp(32px, 5.6vw, 54px);
+  line-height: 1.0; letter-spacing: 0.01em; text-transform: uppercase;
+  color: var(--fg);
+}
+
+h3 { font-family: 'Archivo Black', 'Archivo', sans-serif; font-weight: 400; font-size: 19px; line-height: 1.25; }
+
+p { margin: 0; max-width: 62ch; }
+.lede { font-size: clamp(17px, 2.1vw, 20px); color: var(--dim); max-width: 58ch; }
+
+a { color: var(--gold); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover { color: var(--fg); }
+a:focus-visible, button:focus-visible {
+  outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 2px;
+}
+
+.sec > .wrap { padding-block: clamp(64px, 9vw, 108px); }
+.sec-head { display: flex; flex-direction: column; gap: 16px; margin-bottom: 44px; }
+
+/* scroll-driven clip-path wipe — purposeful revelation, not a generic fade */
+.wipe { clip-path: inset(0 0 var(--wipe, 0%) 0); }
+
+/* ---- hero (Paper) ------------------------------------------------ */
+
+.hero > .wrap {
+  padding-block: clamp(44px, 6vw, 72px) clamp(56px, 8vw, 92px);
+  display: flex; flex-direction: column; gap: 30px;
+}
+.lockup { width: min(300px, 66vw); color: var(--ink); }
+.lockup svg { display: block; width: 100%; height: auto; }
+
+.hero h1 {
+  font-family: 'Anton', Impact, sans-serif; font-weight: 400;
+  font-size: clamp(36px, 7vw, 74px); line-height: 0.98;
+  letter-spacing: 0.005em; text-transform: uppercase;
+  max-width: 15ch;
+}
+.hero h1 em { font-style: normal; color: var(--deep); }
+
+.cta-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+
+.btn {
+  display: inline-block; font-weight: 600; font-size: 13px;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  padding: 15px 24px; text-decoration: none; cursor: pointer;
+  border: 1px solid var(--gold); background: transparent; color: var(--gold);
+  font-family: 'Archivo', sans-serif;
+  transition: background 160ms ease, color 160ms ease;
+}
+.btn-solid { background: var(--gold); color: var(--bg); }
+.btn-solid:hover { background: transparent; color: var(--gold); }
+.btn:hover { background: var(--gold); color: var(--bg); }
+
+/* countdown — real, substantiable urgency (ce-0011, ce-0008) */
+.count {
+  display: flex; align-items: baseline; gap: 10px;
+  font-variant-numeric: tabular-nums;
+}
+.count .t {
+  font-family: 'Anton', Impact, sans-serif; font-size: 26px;
+  line-height: 1; color: var(--fg);
+}
+.count .l { font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--dim); }
+
+/* the arc — the club's own spine, so it gets to be structural */
+.arc {
+  display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center;
+  padding-top: 18px; border-top: 1px solid var(--rule-gold);
+  font-weight: 600; font-size: 12px; letter-spacing: 0.2em;
+  text-transform: uppercase; color: var(--gold);
+}
+.arc s { text-decoration: none; opacity: 0.45; }
+
+/* ---- the run of show, drawn to scale ---------------------------- */
+/* This is the real product: 140 minutes, and the one-to-one block is
+   the largest thing in it. One scale, every label a value the chart
+   reaches. Bar widths are minutes/140 — not eyeballed. */
+
+.scene-wrap { height: 220vh; position: relative; }
+.scene {
+  position: sticky; top: 0; min-height: 100vh;
+  display: flex; align-items: center;
+  overflow: hidden;
+}
+.scene > .wrap { width: 100%; padding-block: 64px; }
+
+.ros { margin-top: 28px; display: grid; gap: 2px; }
+.ros-row {
+  display: grid; grid-template-columns: 74px 1fr;
+  gap: 16px; align-items: center;
+}
+.ros-row .t {
+  font-weight: 600; font-size: 12px; color: var(--gold);
+  font-variant-numeric: tabular-nums; white-space: nowrap;
+}
+.ros-bar {
+  position: relative; height: 46px;
+  background: rgba(250,247,240,0.05);
+  display: flex; align-items: center;
+}
+.ros-fill {
+  position: absolute; inset: 0 auto 0 0;
+  width: var(--w); background: rgba(250,247,240,0.10);
+  transform: scaleX(var(--p, 1)); transform-origin: left center;
+}
+.ros-row.key .ros-fill { background: var(--signal); }
+.ros-label {
+  position: relative; z-index: 1; padding-inline: 14px;
+  font-size: 14px; color: var(--paper); line-height: 1.25;
+}
+.ros-label b { font-family: 'Archivo Black', sans-serif; font-weight: 400; }
+.ros-label small { display: block; color: #9A968E; font-size: 12.5px; }
+.ros-row.key .ros-label, .ros-row.key .ros-label small { color: var(--ink); }
+.ros-min {
+  font-variant-numeric: tabular-nums; font-weight: 600; font-size: 12px;
+  color: var(--dim); padding-left: 12px; white-space: nowrap;
+}
+.ros-row.key .ros-min { color: var(--ink); }
+
+.scene-note {
+  margin-top: 26px; padding-top: 20px; border-top: 1px solid var(--rule);
+  display: flex; flex-wrap: wrap; gap: 14px 34px; align-items: baseline;
+}
+.scene-note .big {
+  font-family: 'Anton', Impact, sans-serif; font-size: clamp(30px, 4.6vw, 46px);
+  line-height: 1; color: var(--signal);
+}
+
+/* ---- guests ------------------------------------------------------ */
+
+.guests { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 0 28px; margin-top: 8px; }
+.guest { padding-top: 20px; border-top: 1px solid var(--rule-gold); }
+.guest .who { font-family: 'Archivo Black', sans-serif; font-weight: 400; font-size: 18px; }
+.guest .where { color: var(--dim); font-size: 14px; margin-top: 4px; }
+
+.venue { margin-top: 34px; font-size: 15px; color: var(--dim); }
+.venue strong { display: block; color: var(--fg); font-weight: 600; font-size: 18px; font-family: 'Archivo Black', sans-serif; }
+
+/* ---- chapter 02 — TBA slots, ambient float ----------------------- */
+
+.slots { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 26px; margin-top: 12px; }
+.slot .k { font-weight: 600; font-size: 11px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--gold); }
+.slot .v {
+  font-family: 'Anton', Impact, sans-serif; font-size: clamp(34px, 5.4vw, 48px);
+  line-height: 1; margin-top: 14px; padding-bottom: 14px;
+  border-bottom: 2px solid var(--rule-gold); color: var(--fg);
+}
+.slot .n { font-size: 14px; color: var(--dim); margin-top: 12px; }
+.float { animation: float 6.5s ease-in-out infinite alternate; }
+.float:nth-child(2) { animation-duration: 7.5s; animation-delay: -1.2s; }
+.float:nth-child(3) { animation-duration: 8.2s; animation-delay: -2.6s; }
+@keyframes float { from { transform: translateY(0); } to { transform: translateY(-7px); } }
+
+/* ---- chapter 03 — the board ------------------------------------- */
+
+.gets { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 0 30px; margin-bottom: 46px; }
+.get { padding-top: 18px; border-top: 2px solid var(--gold); }
+.get b { display: block; font-family: 'Archivo Black', sans-serif; font-weight: 400; font-size: 16px; margin-bottom: 6px; }
+.get p { font-size: 14.5px; color: var(--dim); }
+
+.seats { display: grid; }
+.seat {
+  display: grid; grid-template-columns: minmax(0,1.2fr) minmax(0,1fr) 116px;
+  gap: 12px 30px; padding-block: 28px; border-top: 1px solid var(--rule);
+}
+.seat:first-of-type { border-top: 2px solid var(--gold); }
+.seat .name { font-family: 'Archivo Black', sans-serif; font-weight: 400; font-size: 20px; line-height: 1.2; }
+.seat .owns { font-size: 15px; color: var(--dim); margin-top: 8px; }
+.seat .k { display: block; font-weight: 600; font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); margin-bottom: 6px; }
+.seat .metric { font-size: 15px; }
+.seat .hrs { font-family: 'Anton', Impact, sans-serif; font-size: 26px; line-height: 1; font-variant-numeric: tabular-nums; }
+.seat .hrs small { display: block; font-family: 'Archivo', sans-serif; font-size: 12px; color: var(--dim); margin-top: 6px; }
+.seat .hrs.pending { color: var(--dim); }
+.seat.filled { opacity: 0.6; }
+.tag { display: inline-block; font-weight: 600; font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; padding: 3px 8px; margin-left: 8px; vertical-align: 3px; background: var(--gold); color: var(--bg); }
+.tag.open { background: transparent; color: var(--gold); border: 1px solid var(--rule-gold); }
+
+.hard { margin-top: 38px; }
+.hard .q {
+  font-family: 'Anton', Impact, sans-serif; text-transform: uppercase;
+  font-size: clamp(22px, 3.2vw, 32px); line-height: 1.08; max-width: 22ch;
+}
+.hard p { margin-top: 14px; color: var(--dim); }
+
+.apply {
+  margin-top: 44px; padding-top: 32px; border-top: 1px solid var(--rule);
+  display: flex; flex-wrap: wrap; gap: 20px 32px; align-items: center;
+}
+.dates { display: grid; gap: 5px; font-size: 14px; color: var(--dim); font-variant-numeric: tabular-nums; }
+.dates b { color: var(--fg); font-weight: 600; }
+
+/* ---- the forwardable block (ce-0001) ---------------------------- */
+
+.fwd { margin-top: 44px; padding-top: 32px; border-top: 1px solid var(--rule); }
+.fwd-box {
+  margin-top: 16px; padding: 20px 22px;
+  background: var(--paper-2); border: 1px solid var(--rule);
+  font-size: 15px; line-height: 1.55; color: var(--fg);
+  max-width: 62ch;
+}
+.fwd-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 14px; }
+.fwd-ok { font-size: 13px; color: var(--gold); font-weight: 600; }
+
+/* ---- orgs -------------------------------------------------------- */
+
+.orgs { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 34px; margin-top: 8px; }
+.org { padding-top: 22px; border-top: 1px solid var(--rule-gold); }
+.org h3 { margin-bottom: 12px; }
+.org p { font-size: 15px; color: var(--dim); }
+.org dl { display: grid; grid-template-columns: auto 1fr; gap: 7px 16px; margin: 18px 0 0; font-size: 14px; }
+.org dt { color: var(--gold); font-weight: 600; font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; align-self: center; }
+.org dd { margin: 0; }
+
+.founder { margin-top: 42px; padding-top: 28px; border-top: 1px solid var(--rule); display: grid; gap: 12px; }
+.founder .nm { font-family: 'Anton', Impact, sans-serif; font-size: clamp(28px, 4.4vw, 38px); line-height: 1; text-transform: uppercase; }
+.founder .rl { font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); font-weight: 600; }
+.founder p { color: var(--dim); }
+
+/* ---- footer ------------------------------------------------------ */
+
+footer { background: var(--ink); color: var(--paper); }
+footer > .wrap { padding-block: 48px; display: flex; flex-wrap: wrap; gap: 24px 44px; justify-content: space-between; align-items: flex-end; }
+footer .mark { font-family: 'Anton', Impact, sans-serif; font-size: 22px; text-transform: uppercase; }
+footer .mark i { font-style: normal; color: var(--signal); }
+footer p { font-size: 13.5px; color: #9A968E; max-width: 46ch; margin-top: 10px; }
+footer a { color: var(--signal); }
+
+/* ---- responsive --------------------------------------------------- */
+
+@media (max-width: 900px) {
+  .seat { grid-template-columns: 1fr; gap: 14px; }
+  .orgs, .gets, .guests { grid-template-columns: 1fr; gap: 26px; }
+  .guest, .get { border-top-width: 1px; }
+}
+@media (max-width: 620px) {
+  .slots { grid-template-columns: 1fr; gap: 24px; }
+  .scene-wrap { height: auto; }
+  .scene { position: static; min-height: 0; }
+  .ros-row { grid-template-columns: 60px 1fr; gap: 10px; }
+  .ros-label { padding-inline: 10px; font-size: 13px; }
+  .ros-min { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .wipe { clip-path: none !important; }
+  .scene-wrap { height: auto; }
+  .scene { position: static; min-height: 0; }
+  .ros-fill { transform: none !important; }
+}
+</style>
+
+<nav class="nav">
+  <div class="nav-in">
+    <a class="brand" href="#top">Unity <i>Trendsetters</i></a>
+    <a class="nl opt" href="#journey">The Journey</a>
+    <a class="nl opt" href="#nasdaq">Nasdaq</a>
+    <a class="nl" href="#board">The board</a>
+    <a class="nl" href="https://forms.gle/44bX4S6dSUKa7hM79" target="_blank" rel="noopener">Apply</a>
+  </div>
+</nav>
+
+<!-- ============ HERO · Paper ============ -->
+<header class="chapter hero sec" data-tone="paper" data-morph="paper" id="top">
+  <div class="wrap">
+    <div class="lockup" role="img" aria-label="Unity Trendsetters">
+<!--LOGO-->
+    </div>
+
+    <p class="kicker">Seton Hall University &middot; Chapter one</p>
+
+    <h1>Forty-five minutes across the table from <em>someone who already did it.</em></h1>
+
+    <p class="lede">Unity has run this room for executives for years. Seton Hall is the first university chapter of it, and so far the only one. What happens here decides whether a second gets built.</p>
+
+    <div class="cta-row">
+      <a class="btn btn-solid" href="https://forms.gle/44bX4S6dSUKa7hM79" target="_blank" rel="noopener">Apply to the board</a>
+      <a class="btn" href="#journey">See what we ran</a>
+    </div>
+
+    <div class="count" id="count" aria-live="polite">
+      <span class="t" id="count-t">&mdash;</span>
+      <span class="l">until board applications close &middot; Wed Sep 23, 11:59&nbsp;PM ET</span>
+    </div>
+
+    <p class="arc"><span>Access</span><s>&rarr;</s><span>Conversation</span><s>&rarr;</s><span>Connection</span><s>&rarr;</s><span>Opportunity</span></p>
+  </div>
+</header>
+
+<!-- ============ 01 · THE JOURNEY · Ink · pinned scene ============ -->
+<section class="chapter" data-tone="ink" data-morph="ink" id="journey">
+  <div class="scene-wrap" id="scene-wrap">
+    <div class="scene">
+      <div class="wrap">
+        <div class="sec-head" style="margin-bottom:0">
+          <p class="kicker"><span class="num">01</span> Monday, September 14, 2026 &middot; shipped</p>
+          <h2 class="wipe" data-wipe>The Journey</h2>
+          <p class="lede">One hundred and forty minutes. This is where they went.</p>
+        </div>
+
+        <div class="ros" id="ros">
+          <div class="ros-row" style="--w:10.7%">
+            <span class="t">11:00 AM</span>
+            <div class="ros-bar"><div class="ros-fill"></div>
+              <span class="ros-label"><b>Welcome &amp; opening remarks</b></span>
+              <span class="ros-min">15 min</span>
+            </div>
+          </div>
+          <div class="ros-row key" style="--w:32.1%">
+            <span class="t">11:15 AM</span>
+            <div class="ros-bar"><div class="ros-fill"></div>
+              <span class="ros-label"><b>Setting the Journey &mdash; one to one</b><small>Alyssa Hardy, Teen Vogue</small></span>
+              <span class="ros-min">45 min</span>
+            </div>
+          </div>
+          <div class="ros-row" style="--w:14.3%">
+            <span class="t">12:00 PM</span>
+            <div class="ros-bar"><div class="ros-fill"></div>
+              <span class="ros-label"><b>Lunch</b></span>
+              <span class="ros-min">20 min</span>
+            </div>
+          </div>
+          <div class="ros-row" style="--w:17.9%">
+            <span class="t">12:20 PM</span>
+            <div class="ros-bar"><div class="ros-fill"></div>
+              <span class="ros-label"><b>Student reflection &amp; group conversation</b><small>Nicole Miles, Lazard Asset Management</small></span>
+              <span class="ros-min">25 min</span>
+            </div>
+          </div>
+          <div class="ros-row" style="--w:21.4%">
+            <span class="t">12:45 PM</span>
+            <div class="ros-bar"><div class="ros-fill"></div>
+              <span class="ros-label"><b>The executive conversation</b><small>Chris Droussiotis, Kinisis Ventures</small></span>
+              <span class="ros-min">30 min</span>
+            </div>
+          </div>
+          <div class="ros-row" style="--w:3.6%">
+            <span class="t">1:15 PM</span>
+            <div class="ros-bar"><div class="ros-fill"></div>
+              <span class="ros-label"><b>Closing &amp; connections</b></span>
+              <span class="ros-min">5 min</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="scene-note">
+          <span class="big">45 of 140</span>
+          <p style="max-width:44ch">The single biggest block in the programme is one student, one executive. Every other club builds a panel because a panel is easier to book.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec"><div class="wrap" style="padding-top:0">
+    <div class="guests">
+      <div class="guest"><div class="who">Alyssa Hardy</div><div class="where">Teen Vogue</div></div>
+      <div class="guest"><div class="who">Nicole Miles</div><div class="where">Vice President, Inclusion and Community Engagement &mdash; Lazard Asset Management</div></div>
+      <div class="guest"><div class="who">Chris Droussiotis</div><div class="where">Kinisis Ventures &middot; Blackhaven Capital</div></div>
+    </div>
+    <p class="venue"><strong>Ludlow House</strong>139 Ludlow Street, Lower East Side, New York. A private members' club, on a Monday morning, in the third week of the semester. Nobody drifted in.</p>
+  </div></div>
+</section>
+
+<!-- ============ 02 · NASDAQ · Ink ============ -->
+<section class="chapter sec" data-tone="ink" data-morph="ink" id="nasdaq">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker"><span class="num">02</span> Next</p>
+      <h2 class="wipe" data-wipe>Unity Trendsetters &times; Nasdaq</h2>
+      <p class="lede">Same format, other side of the tape. The room changes; the forty-five minutes do not.</p>
+    </div>
+
+    <div class="slots">
+      <div class="slot float"><div class="k">The date</div><div class="v">TBA</div><p class="n">Announced here first.</p></div>
+      <div class="slot float"><div class="k">The place</div><div class="v">TBA</div><p class="n">New York City.</p></div>
+      <div class="slot float"><div class="k">The time</div><div class="v">TBA</div><p class="n">A half day, not an evening.</p></div>
+    </div>
+
+    <p style="margin-top:34px;color:var(--dim);max-width:52ch">Students apply and the room is capped by the venue, not by us. At The Journey that meant twenty Seton Hall seats for a campus of thousands. A seat you take and skip is a seat that sits empty.</p>
+  </div>
+</section>
+
+<!-- ============ 03 · THE BOARD · Paper ============ -->
+<section class="chapter sec" data-tone="paper" data-morph="paper" id="board">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker"><span class="num">03</span> 2026&ndash;27 board &middot; five seats open</p>
+      <h2 class="wipe" data-wipe>Who runs the next one</h2>
+      <p class="lede">Every seat owns one thing and is measured on one number. No general-membership titles.</p>
+    </div>
+
+    <div class="gets">
+      <div class="get"><b>You are in the room</b><p>Not in an audience. Board members work the event they booked, beside the guests they booked.</p></div>
+      <div class="get"><b>One full cycle before November</b><p>Every seat runs a complete event end to end this term. That is the point of the calendar.</p></div>
+      <div class="get"><b>Something countable to point at</b><p>Each seat has a number attached. At the end of the year you can say what you moved, not what you attended.</p></div>
+    </div>
+
+    <div class="seats">
+
+      <div class="seat">
+        <div>
+          <div class="name">Director of Guest Relations &amp; Membership <span class="tag open">Open</span></div>
+          <p class="owns">Books the executives &mdash; sources, pitches, confirms and briefs every guest. Also owns the student side end to end: applications, the seat count, check-in, chasing no-shows, the follow-up list.</p>
+        </div>
+        <div><span class="k">Measured by</span><span class="metric">Confirmed guests 14 days out &middot; check-ins &divide; tickets issued</span></div>
+        <div><span class="k">Hours</span><span class="hrs">7&ndash;9<small>per week</small></span></div>
+      </div>
+
+      <div class="seat">
+        <div>
+          <div class="name">Executive Vice President <span class="tag open">Open</span></div>
+          <p class="owns">Internal execution. Runs the board meeting, owns the master calendar and every run of show.</p>
+        </div>
+        <div><span class="k">Measured by</span><span class="metric">Every event has a written run of show 7 days out</span></div>
+        <div><span class="k">Hours</span><span class="hrs">6&ndash;8<small>per week</small></span></div>
+      </div>
+
+      <div class="seat">
+        <div>
+          <div class="name">Director of Marketing &amp; Media <span class="tag open">Open</span></div>
+          <p class="owns">Everything the outside sees. Owns the posting calendar across Instagram and LinkedIn, shoots on event day, turns the recap around the next morning.</p>
+        </div>
+        <div><span class="k">Measured by</span><span class="metric">Recap assets delivered by 9 AM the next day &middot; reach and saves against the ~2% higher-ed benchmark</span></div>
+        <div><span class="k">Hours</span><span class="hrs pending">TBC<small>set before launch</small></span></div>
+      </div>
+
+      <div class="seat">
+        <div>
+          <div class="name">Head of Communications <span class="tag open">Open</span></div>
+          <p class="owns">Distribution off the feed: group chats, faculty asks, the email list, SGA and national correspondence. The channel that produces the marginal attendee, and the one nobody owned before this seat existed.</p>
+        </div>
+        <div><span class="k">Measured by</span><span class="metric">Attendees traced to off-feed channels</span></div>
+        <div><span class="k">Hours</span><span class="hrs pending">TBC<small>set before launch</small></span></div>
+      </div>
+
+      <div class="seat">
+        <div>
+          <div class="name">Secretary &amp; Treasurer <span class="tag open">Open</span></div>
+          <p class="owns">Records and money. Minutes, roster, charter compliance, room bookings, SGA paperwork, the budget request, sponsorship invoicing, reimbursements.</p>
+        </div>
+        <div><span class="k">Measured by</span><span class="metric">Charter in good standing &middot; budget on time &middot; zero unreimbursed members</span></div>
+        <div><span class="k">Hours</span><span class="hrs pending">TBC<small>set before launch</small></span></div>
+      </div>
+
+      <div class="seat filled">
+        <div>
+          <div class="name">President <span class="tag">Filled</span></div>
+          <p class="owns">The relationship with Unity national and with the University. Sets the calendar; does not execute it. Held by Kenneth Lionel.</p>
+        </div>
+        <div><span class="k">Measured by</span><span class="metric">Events chartered and approved &middot; the national relationship intact</span></div>
+        <div><span class="k">Hours</span><span class="hrs">6&ndash;8<small>per week</small></span></div>
+      </div>
+
+    </div>
+
+    <div class="hard">
+      <p class="q">One of these five decides whether the club exists.</p>
+      <p>Guest Relations &amp; Membership books the executives and owns the room. If that seat goes unfilled or goes quiet, no event exists for anyone else to market or shoot. It is the biggest job on the board at seven to nine hours a week, and we are telling you before you apply rather than after.</p>
+    </div>
+
+    <div class="apply">
+      <a class="btn btn-solid" href="https://forms.gle/44bX4S6dSUKa7hM79" target="_blank" rel="noopener">Apply &mdash; two minutes</a>
+      <div class="dates">
+        <span>Closes <b>Wednesday, September 23 &middot; 11:59 PM</b></span>
+        <span>Interviews are a 20-minute conversation on <b>Monday the 28th</b> or <b>Wednesday the 30th</b></span>
+        <span>Name, which seat, why that one, which hours work. Use your Seton Hall email.</span>
+      </div>
+    </div>
+
+    <div class="fwd">
+      <p class="kicker" style="margin-bottom:12px">Send it to one person</p>
+      <p style="color:var(--dim)">Three-quarters of students decide off a friend rather than a feed. This is the plain version, with nothing on it that looks like a flyer &mdash; the one that survives being pasted into a group chat.</p>
+      <div class="fwd-box" id="fwd-text">unity trendsetters is picking its board for the year &mdash; 5 spots, apps close wednesday night 11:59. it's a 2 min form (name, which seat, why) and then a 20 min conversation on the 28th or the 30th. if you were at ludlow house on the 14th you already know what we're running.
+https://forms.gle/44bX4S6dSUKa7hM79</div>
+      <div class="fwd-row">
+        <button class="btn" id="fwd-btn" type="button">Copy the block</button>
+        <span class="fwd-ok" id="fwd-ok" hidden>Copied. Now pick the person.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ UNITY · Paper ============ -->
+<section class="chapter sec" data-tone="paper" data-morph="paper" id="unity">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">Who is behind it</p>
+      <h2 class="wipe" data-wipe>Unity</h2>
+      <p class="lede">Two organisations out of Fayetteville, Arkansas, one founder, and a programme that has never had a university chapter before this one.</p>
+    </div>
+
+    <div class="orgs">
+      <div class="org">
+        <h3>Unity Management Co.</h3>
+        <p>&ldquo;Building the next generation of leaders by reshaping the way business impacts unity and belonging.&rdquo; Business consulting and professional development. Its flagship programme is <strong>The Unity Conference</strong>, run under the line <em>Grow Your Circle</em>.</p>
+        <dl>
+          <dt>Founded</dt><dd>2022</dd>
+          <dt>Based</dt><dd>Fayetteville, Arkansas</dd>
+          <dt>Founder</dt><dd>John Gaiters</dd>
+        </dl>
+        <p style="margin-top:16px;font-size:14px"><a href="https://unitymanagement.co" target="_blank" rel="noopener">unitymanagement.co</a> &middot; <a href="https://www.linkedin.com/company/unity-management-inc/" target="_blank" rel="noopener">LinkedIn</a></p>
+      </div>
+
+      <div class="org">
+        <h3>Trendsetters Foundation</h3>
+        <p>&ldquo;Educating, inspiring, and promoting change.&rdquo; A civic and social organisation whose stated mission is to educate and unite communities around the country around the true meaning of diversity, equality and inclusion. Its programme model is keynote events with social, political and economic leaders.</p>
+        <dl>
+          <dt>Founded</dt><dd>2018</dd>
+          <dt>Based</dt><dd>Fayetteville, Arkansas</dd>
+          <dt>Model</dt><dd>Keynote speaking events</dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="founder">
+      <span class="rl">Founder</span>
+      <span class="nm">John Gaiters</span>
+      <p>He opened the room. A first-year student organisation does not get executives in entertainment, culture and business to sit down one to one in Manhattan on its own name &mdash; it gets them on his. Chapter one exists because somebody who had already built the adult version decided to hand it to students.</p>
+      <p style="font-size:14px"><a href="https://www.linkedin.com/in/john-gaiters-59328378/" target="_blank" rel="noopener">John Gaiters on LinkedIn</a></p>
+    </div>
+  </div>
+</section>
+
+<footer data-morph="ink">
+  <div class="wrap">
+    <div>
+      <div class="mark">Unity <i>Trendsetters</i></div>
+      <p>Seton Hall University, chapter one. Guests are the constraint on all of this, not students. If you lead a team and would sit across from a student for forty-five minutes, get in touch.</p>
+    </div>
+    <p><a href="https://forms.gle/44bX4S6dSUKa7hM79" target="_blank" rel="noopener">Board applications</a> close Wednesday, September 23 at 11:59 PM.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---- countdown. Wed 23 Sep 2026 23:59 ET (EDT, UTC-4). ---------- */
+  var DEADLINE = Date.parse('2026-09-24T03:59:00Z');
+  var el = document.getElementById('count-t');
+  function tick() {
+    if (!el) return;
+    var ms = DEADLINE - Date.now();
+    if (ms <= 0) { el.textContent = 'Closed'; return; }
+    var d = Math.floor(ms / 86400000),
+        h = Math.floor(ms / 3600000) % 24,
+        m = Math.floor(ms / 60000) % 60;
+    el.textContent = (d > 0 ? d + 'd ' : '') + h + 'h ' + m + 'm';
+  }
+  tick();
+  setInterval(tick, 30000);
+
+  /* ---- theme morph. Discrete snap on IntersectionObserver, which is
+          the apple.com-observed default; the transition lives in CSS. -- */
+  var morphers = document.querySelectorAll('[data-morph]');
+  if ('IntersectionObserver' in window && morphers.length) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        var tone = e.target.getAttribute('data-morph');
+        document.body.classList.toggle('tone-ink', tone === 'ink');
+        document.body.classList.toggle('tone-paper', tone !== 'ink');
+      });
+    }, { rootMargin: '-45% 0px -45% 0px', threshold: 0 });
+    morphers.forEach(function (n) { io.observe(n); });
+  }
+
+  if (reduced) return;
+
+  /* ---- the engine: one lerped shadow-scroll value, one rAF loop.
+          Everything continuous on the page reads from this. ---------- */
+  function mapRange(v, a, b) { return Math.min(1, Math.max(0, (v - a) / (b - a))); }
+
+  var sceneWrap = document.getElementById('scene-wrap');
+  var rows = Array.prototype.slice.call(document.querySelectorAll('.ros-row'));
+  var wipes = Array.prototype.slice.call(document.querySelectorAll('[data-wipe]'));
+
+  var targets = { scene: 0, wipes: wipes.map(function () { return 0; }) };
+  var eased   = { scene: 0, wipes: wipes.map(function () { return 0; }) };
+  var ALPHA = 0.1;
+  var dirty = true;
+
+  function measure() {
+    var vh = window.innerHeight;
+
+    if (sceneWrap) {
+      var r = sceneWrap.getBoundingClientRect();
+      /* 0 when the pinned scene locks, 1 when it releases */
+      targets.scene = mapRange(-r.top, 0, Math.max(1, r.height - vh));
+    }
+    wipes.forEach(function (n, i) {
+      var b = n.getBoundingClientRect();
+      targets.wipes[i] = mapRange(b.top, vh * 0.92, vh * 0.58);
+    });
+    dirty = true;
+  }
+
+  function paint() {
+    var moved = false;
+
+    eased.scene += (targets.scene - eased.scene) * ALPHA;
+    if (Math.abs(targets.scene - eased.scene) > 0.0005) moved = true;
+
+    /* bars fill in sequence across the first 78% of the scene's travel,
+       each row getting its own sub-range — the staggered-children pattern */
+    var p = eased.scene;
+    for (var i = 0; i < rows.length; i++) {
+      var a = (i / rows.length) * 0.58;
+      var b = a + 0.26;
+      rows[i].querySelector('.ros-fill').style.setProperty('--p', mapRange(p, a, b).toFixed(4));
+    }
+
+    for (var j = 0; j < wipes.length; j++) {
+      eased.wipes[j] += (targets.wipes[j] - eased.wipes[j]) * ALPHA;
+      if (Math.abs(targets.wipes[j] - eased.wipes[j]) > 0.0005) moved = true;
+      wipes[j].style.setProperty('--wipe', ((1 - eased.wipes[j]) * 100).toFixed(2) + '%');
+    }
+
+    if (moved) dirty = true; else dirty = false;
+    requestAnimationFrame(paint);
+  }
+
+  measure();
+  /* settle the eased values so the page is correct at rest on first paint */
+  eased.scene = targets.scene;
+  eased.wipes = targets.wipes.slice();
+  paint();
+
+  addEventListener('scroll', measure, { passive: true });
+  addEventListener('resize', measure);
+})();
+
+/* ---- the forwardable block ---------------------------------------- */
+(function () {
+  var btn = document.getElementById('fwd-btn'),
+      box = document.getElementById('fwd-text'),
+      ok  = document.getElementById('fwd-ok');
+  if (!btn || !box) return;
+  btn.addEventListener('click', function () {
+    var text = box.textContent.trim();
+    function done() { if (ok) { ok.hidden = false; setTimeout(function () { ok.hidden = true; }, 3200); } }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, select);
+    } else { select(); }
+    function select() {
+      var r = document.createRange();
+      r.selectNodeContents(box);
+      var s = getSelection(); s.removeAllRanges(); s.addRange(r);
+      btn.textContent = 'Selected — press Ctrl/Cmd+C';
+    }
+  });
+})();
+</script>

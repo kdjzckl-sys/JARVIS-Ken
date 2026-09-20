@@ -1,0 +1,21 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "Your crew washed the lot. Billing never closed.",
+  "stat": {
+    "value": "Washed ≠ Invoiced",
+    "label": "Completed wash jobs matched to client invoice, per site",
+    "imagePrompt": "dark cinematic pressure washing crew cleaning a commercial parking structure at night, minimal, no faces, moody violet lighting, water spray backlit"
+  },
+  "outro": "Comment the last wash job that closed but never made it onto an invoice. I'll send the job-close trigger, the client-invoice match, and the agent that runs it. (//washgap)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought they had a crew problem. They had a job-close-to-invoice seam.\nThe crew logs the site clean the moment the truck pulls out, not at the office's month-end billing sweep. Someone invoices the same regional property manager five sites running after the crew left, and the job ticket was never missing — it was signed and sitting in the same route driver's app the whole time.\n→ @auctussystemsandops (//washgap)",
+  "hashtags": [
+    "#pressurewashing",
+    "#fieldservice",
+    "#opsautomation",
+    "#agenticAI",
+    "#propertymanagement"
+  ]
+}

@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Unity Trendsetters &times; Nasdaq — Save the Date</title>
+
+<meta name="hz:slide-selector" content=".flyer">
+<meta name="hz:canvas-width" content="794">
+<meta name="hz:canvas-height" content="1123">
+
+<style>
+/* Fonts are embedded woff2 (Instrument Serif + Source Sans 3), lifted verbatim
+   from journey-flyer.html. Same reason as there: a Google Fonts @import made the
+   render silently fall back to Georgia on a flaky fetch and shipped a wrong flyer. */
+/*FONTS*/
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+@page { size: 210mm 297mm; margin: 0; }
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: #22262e;
+  padding: 10mm;
+}
+
+.flyer {
+  position: relative;
+  width: 210mm;
+  height: 297mm;
+  background: #0E1526;
+  overflow: hidden;
+}
+
+/* gold wash behind the display type — the only effect on the page, same as the Journey flyer */
+.glow {
+  position: absolute;
+  top: -40mm;
+  left: -30mm;
+  width: 220mm;
+  height: 180mm;
+  background: radial-gradient(ellipse at 35% 45%, rgba(255,196,38,0.10) 0%, rgba(194,160,90,0) 62%);
+}
+
+.frame {
+  position: absolute;
+  top: 9mm; left: 9mm;
+  width: 192mm; height: 279mm;
+  border: 0.28mm solid rgba(255,196,38,0.30);
+}
+
+.eyebrow {
+  position: absolute;
+  top: 22mm; left: 20mm;
+  font-family: 'Source Sans 3', sans-serif;
+  font-weight: 600;
+  font-size: 3.1mm;
+  letter-spacing: 0.36em;
+  text-transform: uppercase;
+  color: #FFC426;
+}
+
+.rule-top {
+  position: absolute;
+  top: 30mm; left: 20mm;
+  width: 170mm; height: 0.25mm;
+  background: rgba(237,234,225,0.22);
+}
+
+.logo {
+  position: absolute;
+  top: 38.5mm; right: 20mm;
+  width: 46mm;
+  height: 28.3mm; /* 568:350 — 30 units of headroom for the I-dot */
+}
+.logo .logo-svg { display: block; width: 100%; height: 100%; }
+
+.display {
+  position: absolute;
+  top: 43mm; left: 20mm;
+  width: 122mm;
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-weight: 400;
+  font-size: 17mm;
+  line-height: 1.02;
+  color: #EDEAE1;
+  letter-spacing: 0.005em;
+}
+
+.display .word2 {
+  display: block;
+  font-style: italic;
+  color: #FFC426;
+}
+
+.deck {
+  position: absolute;
+  top: 100mm; left: 20mm;
+  width: 132mm;
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 7.2mm;
+  line-height: 1.28;
+  color: #9AA3B8;
+}
+
+.rule-mid {
+  position: absolute;
+  top: 119mm; left: 20mm;
+  width: 60mm; height: 0.25mm;
+  background: rgba(255,196,38,0.55);
+}
+
+.pitch {
+  position: absolute;
+  top: 127mm; left: 20mm;
+  width: 124mm;
+  font-family: 'Source Sans 3', sans-serif;
+  font-weight: 300;
+  font-size: 5mm;
+  line-height: 1.45;
+  color: #EDEAE1;
+}
+
+.arc {
+  position: absolute;
+  top: 151mm; left: 20mm;
+  width: 170mm;
+  font-family: 'Source Sans 3', sans-serif;
+  font-weight: 600;
+  font-size: 2.9mm;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #FFC426;
+}
+
+/* ---- the three reserved fields. The blanks ARE the content: a save-the-date
+       whose date is unset reads as an error unless the sheet shows a field
+       waiting to be filled, so each slot is ruled like a form line. ---- */
+.rule-details {
+  position: absolute;
+  top: 158mm; left: 20mm;
+  width: 170mm; height: 0.25mm;
+  background: rgba(237,234,225,0.22);
+}
+
+.fields {
+  position: absolute;
+  top: 166mm; left: 20mm;
+  width: 170mm;
+  display: flex;
+  gap: 8mm;
+}
+
+.field { flex: 1 1 0; min-width: 0; }
+
+.field .flabel {
+  font-family: 'Source Sans 3', sans-serif;
+  font-weight: 600;
+  font-size: 2.7mm;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: #FFC426;
+  margin-bottom: 4mm;
+}
+
+.field .slot {
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-size: 9mm;
+  line-height: 1;
+  color: #EDEAE1;
+  padding-bottom: 3mm;
+  border-bottom: 0.4mm solid rgba(255,196,38,0.55);
+}
+
+.field .note {
+  font-family: 'Source Sans 3', sans-serif;
+  font-weight: 300;
+  font-size: 3.4mm;
+  line-height: 1.45;
+  color: #9AA3B8;
+  margin-top: 3mm;
+}
+
+.rule-fields {
+  position: absolute;
+  top: 204mm; left: 20mm;
+  width: 170mm; height: 0.25mm;
+  background: rgba(237,234,225,0.22);
+}
+
+/* ---- who is behind it ---- */
+.col-left  { position: absolute; top: 211mm; left: 20mm;  width: 88mm; }
+.col-right { position: absolute; top: 211mm; left: 118mm; width: 72mm; }
+
+.label {
+  font-family: 'Source Sans 3', sans-serif;
+  font-weight: 600;
+  font-size: 2.7mm;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: #FFC426;
+  margin-bottom: 3mm;
+}
+
+.line-lg {
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-weight: 400;
+  font-size: 6.2mm;
+  line-height: 1.24;
+  color: #EDEAE1;
+  margin-bottom: 2mm;
+}
+
+.line-sm {
+  font-family: 'Source Sans 3', sans-serif;
+  font-weight: 300;
+  font-size: 3.7mm;
+  line-height: 1.5;
+  color: #9AA3B8;
+}
+
+.stack-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding-bottom: 2.4mm;
+  margin-bottom: 2.4mm;
+  border-bottom: 0.2mm solid rgba(237,234,225,0.14);
+}
+.stack-row .k {
+  font-family: 'Source Sans 3', sans-serif;
+  font-weight: 300; font-size: 3.5mm; color: #9AA3B8;
+}
+.stack-row .v {
+  font-family: 'Source Sans 3', sans-serif;
+  font-weight: 600; font-size: 3.7mm; color: #EDEAE1;
+  white-space: nowrap;
+}
+
+/* ---- footer ---- */
+.rule-foot {
+  position: absolute;
+  top: 260mm; left: 20mm;
+  width: 170mm; height: 0.25mm;
+  background: rgba(237,234,225,0.22);
+}
+
+.scarcity {
+  position: absolute;
+  top: 268mm; left: 20mm;
+  width: 110mm;
+  font-family: 'Source Sans 3', sans-serif;
+  font-weight: 300;
+  font-size: 3.6mm;
+  line-height: 1.5;
+  color: #9AA3B8;
+}
+.scarcity strong { font-weight: 600; color: #EDEAE1; }
+
+.cta {
+  position: absolute;
+  top: 269mm; left: 130mm;
+  width: 60mm;
+  text-align: right;
+  font-family: 'Source Sans 3', sans-serif;
+  font-weight: 600;
+  font-size: 3.6mm;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #FFC426;
+}
+
+/* print overrides live last on purpose: a media query adds no specificity, so
+   higher up they lose the cascade to the screen `body` rule above. */
+@media print {
+  html, body { width: 210mm; height: 297mm; overflow: hidden; }
+  body { display: block; padding: 0; min-height: 0; background: #0E1526; }
+  .flyer { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+</style>
+</head>
+<body>
+
+<div class="flyer" data-canvas-width="794" data-canvas-height="1123">
+
+  <div class="glow"></div>
+  <div class="frame"></div>
+
+  <div class="eyebrow">Save the Date &middot; SHU &times; Unity &middot; Trendsetters</div>
+  <div class="rule-top"></div>
+
+  <h1 class="display">Unity<br>Trendsetters<span class="word2">&times; Nasdaq</span></h1>
+
+  <div class="logo" aria-label="Unity Trendsetters">
+<!--LOGO-->
+  </div>
+
+  <p class="deck">The next room is a market that never stops pricing what people believe.</p>
+
+  <div class="rule-mid"></div>
+
+  <p class="pitch">The Journey format, moved downtown. A seat across from someone who already built the career you&rsquo;re trying to build &mdash; this time on the other side of the tape.</p>
+
+  <p class="arc">Access &rarr; Conversation &rarr; Connection &rarr; Opportunity</p>
+
+  <div class="rule-details"></div>
+
+  <div class="fields">
+    <div class="field">
+      <div class="flabel">The Date</div>
+      <div class="slot">TBA</div>
+      <div class="note">Announced here first.</div>
+    </div>
+    <div class="field">
+      <div class="flabel">The Place</div>
+      <div class="slot">TBA</div>
+      <div class="note">New York City.</div>
+    </div>
+    <div class="field">
+      <div class="flabel">The Time</div>
+      <div class="slot">TBA</div>
+      <div class="note">A half day, not an evening.</div>
+    </div>
+  </div>
+
+  <div class="rule-fields"></div>
+
+  <div class="col-left">
+    <div class="label">Presented by</div>
+    <div class="line-lg">Unity Trendsetters &middot; Seton Hall</div>
+    <div class="line-sm">The founding chapter, with Unity Management Co. and the Trendsetters Foundation &mdash; John Gaiters, founder.</div>
+  </div>
+
+  <div class="col-right">
+    <div class="label">The Format</div>
+    <div class="stack-row"><span class="k">Guests</span><span class="v">Executives, 1:1</span></div>
+    <div class="stack-row"><span class="k">Each pairing</span><span class="v">45 minutes</span></div>
+    <div class="stack-row"><span class="k">You leave with</span><span class="v">One next step</span></div>
+  </div>
+
+  <div class="rule-foot"></div>
+
+  <p class="scarcity">Seats are limited and students apply &mdash; there is no general admission.<br><strong>Date, place and time land here the day they are confirmed.</strong></p>
+
+  <div class="cta">Follow &mdash; details in bio</div>
+
+</div>
+
+</body>
+</html>

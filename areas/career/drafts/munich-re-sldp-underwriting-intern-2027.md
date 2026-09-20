@@ -11,7 +11,7 @@ apply_url: https://careers.munichre.com/en/job/princeton/summer-leadership-devel
 cv_variant: "FINANCE"
 cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - FINANCE.pdf"
 source_role_file: areas/career/roles/munich-re-sldp-underwriting-intern-2027.md
-generated: 2026-09-18
+generated: 2026-09-19
 review: pending
 reviewed_on: ""
 submitted: ""
@@ -75,9 +75,22 @@ answer truthfully).
 - **Co-Vice President, Hall Street Fund** — oversee the pitch process; interview incoming analysts
   alongside the Presidents; run speaker events, office visits and networking nights; authored the
   thesis behind a **200-share allocation to Merck & Co.**
-- **Financial Services Representative — Life Insurance Pre-Licensing, Primerica** — 10–15
-  appointments per week off 100+ outbound contacts per week; completing state life insurance
-  pre-licensing.
+> **/!\ 2026-09-18 — THE PRIMERICA BULLET IS NO LONGER ON THE ATTACHED `FINANCE.pdf`.**
+> Kenneth pulled Primerica off every finance variant on 2026-09-18; it now ships only on
+> SALES. Removing it took FINANCE from the 8.75pt floor to 9.25pt, so this is a deliberate
+> trade, not a fitter accident.
+>
+> **This costs this packet more than any other on the board** and that should be said
+> plainly: a re/insurance underwriting programme is the one seat where life-insurance
+> pre-licensing was the single most on-point line Kenneth had. It is gone from the page he
+> attaches here, and no other variant carries it except SALES, which is the wrong page for
+> an underwriting seat.
+>
+> **The fact is true and he should say it in the letter and in the interview — it is just
+> not a resume line any more.** A screener reading a bullet that is not on the PDF in front
+> of them reads a discrepancy. If Kenneth wants it back for this application specifically,
+> that is a `make_all.finance(drop=())` regeneration and his call, never a hand edit to the
+> `.docx`.
 - **Founder, Auctus Systems & Ops** — AI implementation consultancy; **8 shipped systems** on Node,
   Python and Postgres; outbound engine to **970+ verified targets**.
 - **Student Intern Worker, Seton Hall Accounts Payable** — processed **70–100 vendor invoices per

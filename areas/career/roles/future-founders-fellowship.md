@@ -224,3 +224,4 @@ matches. No ask generated; extro is 23 drafts deep unsent.
   August, now confirmed against the current cycle's dates rather than the prior one's.
 
   **`watch` / `revisit: 2026-10-06` unchanged. Score unchanged at 63.**
+- 2026-09-19 — Sweep flagged apply-URL drift (403). RE-CHECKED AND IT IS NOT DRIFT: futurefounders.com returns HTTP 403 with an identical 75,193-byte body at BOTH /fellowship/ and the bare site root, which is a domain-wide bot wall, not a dead page. A URL that 403s identically alongside its own homepage has not moved (les-00003). No demotion, no URL change. It needs a real browser render, not another fetch - same bucket as Bank of America and Nomura. Held at watch, revisit 2026-10-06.

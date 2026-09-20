@@ -1,0 +1,21 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "Your vehicle released. The storage fee didn't.",
+  "stat": {
+    "value": "Released ≠ Collected",
+    "label": "Vehicle releases matched to a collected storage fee, per week",
+    "imagePrompt": "dark cinematic vehicle impound lot at night, chain-link fence under sodium security lights, rows of towed vehicles, minimal, no faces, moody violet lighting"
+  },
+  "outro": "Comment the last vehicle release where the storage fee never got collected. I'll send the release trigger, the fee match, and the agent that runs it. (//impoundgap)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought they had a front-desk problem. They had a release-to-invoice seam.\nThe lot attendant releases the vehicle the moment the owner shows a valid ID, not at the yard's week-end reconciliation. One towing account's storage balance goes uncollected four releases running before anyone catches it, and the release slip was never missing — it was signed and sitting in the same gate-log binder the whole time.\n→ @auctussystemsandops (//impoundgap)",
+  "hashtags": [
+    "#towingindustry",
+    "#impoundlot",
+    "#opsautomation",
+    "#agenticAI",
+    "#fleetops"
+  ]
+}

@@ -11,7 +11,7 @@ apply_url: https://pru.wd5.myworkdayjobs.com/Careers/job/Newark-NJ-USA/PGIM--202
 cv_variant: "BUY SIDE"
 cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - BUY SIDE.pdf"
 source_role_file: areas/career/roles/pgim-credit-sophomore-externship-2027.md
-generated: 2026-09-18
+generated: 2026-09-19
 review: pending
 reviewed_on: ""
 submitted: ""

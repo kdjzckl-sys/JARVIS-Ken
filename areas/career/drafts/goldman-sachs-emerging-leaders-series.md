@@ -6,12 +6,12 @@ role_status: open
 eligible: yes
 score: 87
 closes: 2026-10-04
-days_left: 16
+days_left: 15
 apply_url: https://recruiting360.avature.net/candidates/Projectdetailinvitations?projectId=26455
 cv_variant: "S&T"
 cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - S&T.pdf"
 source_role_file: areas/career/roles/goldman-sachs-emerging-leaders-series.md
-generated: 2026-09-18
+generated: 2026-09-19
 review: pending
 reviewed_on: ""
 submitted: ""
@@ -54,7 +54,7 @@ _(write here - this section is yours and survives every regeneration)_
 ## Packet
 
 ### Header
-**Goldman Sachs · 2026 Emerging Leaders Series · closes Sunday 2026-10-04, 11:59pm ET · 26 days.**
+**Goldman Sachs · 2026 Emerging Leaders Series · closes Sunday 2026-10-04, 11:59pm ET.**
 **Time to submit: ~25 minutes** — create the Avature profile (~5 min), paste the resume fields,
 upload the S&T PDF, select the track, paste the answers below. **The answers are the work and
 they are already written.**
@@ -68,7 +68,7 @@ Management. The essays below are written for that track; choosing another makes 
 ### CV variant + ATS result
 **Attach `C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - S&T.pdf`.**
 
-**ATS: PASS (2026-09-08), exit 0.** All five hard checks green — text layer present (5,059 chars,
+**ATS: PASS (re-run 2026-09-19), exit 0.** All five hard checks green — text layer present (5,059 chars,
 1 page, via pypdf), name, email, phone and LinkedIn all readable by the parser; section structure
 intact. **Keyword coverage 36.7% of the top-30 posting terms, and every miss is a proper noun or
 title fragment** (`goldman`, `sachs`, `emerging`, `leaders`, `series`, `undergraduate`, `master`).

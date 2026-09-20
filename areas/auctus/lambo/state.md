@@ -1040,3 +1040,43 @@ No new log entries dated 2026-09-18. One carried-forward signal requiring action
 1. **VSS Capital Partners** (log 2026-09-16) — fragment: "9/18: Call back tomorrow or send an email." Jackie Jacobs (COO/CCO), 212.935.4990. Today is the named callback day. Note: CTO Randy Lehman exists at the firm — probe AI stance early on the call; fit scored 4 not 5 because of it.
 
 No new objections, budget cycles named, decision-maker changes, or explicit "not now" in the contacted or meeting pools since the 09-17 sweep. Inbox: README only.
+- 2026-09-19 11:12 | Daily board sweep. Two priority items: (1) EFK Group — Randy Morales 609-393-583 | slug: daily-board-sweep-two-priority-items-1-efk-group
+
+---
+## 2026-09-19 | Daily sweep (lambo autonomous)
+
+_Board regenerated: 1179 deals — Sourced 932, Contacted 244, Meeting 2, Won 1. Active (workable): 246._
+
+**Overdue follow-ups** — Thresholds: Meeting >0d past next_touch = overdue (stage weight 3×); Contacted >0d past next_touch = overdue (stage weight 1×). Ranked by stage weight × days overdue, capped at 10. Meeting-stage deals lead regardless of formula score because an unlogged outcome is a blocking event:
+
+1. **EFK Group** — meeting (3×), next_touch 2026-09-19 (updated today). 17d since 09-02 meeting with Randy; outcome never logged. Randy, 609-393-5838 / hello@efkgroup.com. BLOCKING EVENT — advance to proposal+SOW or close-lost; stage cannot move without this call.
+2. **Brown Harris Stevens NJ - Hoboken** — meeting (3×), next_touch 2026-09-19 (updated today). Proposal built 24d ago (2026-08-26), never delivered. Richard Woodhold, 551-655-4130. Call after 1pm; reconfirm interest before sending; ask for direct email. Pain explicitly named: lead gen.
+3. **Blue Wolf Capital Partners LLC** — contacted (1×), next_touch 2026-08-28, **22d overdue**. (212) 488-1340. New CFO ~15 weeks in seat; buying window decaying.
+4. **Stone-Goff Partners** — contacted (1×), next_touch 2026-08-28, **22d overdue**. Dave Stone 215-805-7634 / dave@stonegoff.com. Cruise draft queued 09-10, not sent.
+5. **Atlantic Westchester, Inc.** — contacted (1×), next_touch 2026-08-28, **22d overdue**. (914) 666-2268 / info@atlanticwestchester.com. Do NOT ask for Bud Hammer; redirect to Thomas J. McCarthy, VP Business Operations.
+6. **The Agency Rutherford** — contacted (1×), next_touch 2026-08-30, **20d overdue**. (201) 939-7500 / justinassociates@theagencyre.com. Intent 39 — highest non-meeting intent in pipeline.
+7. **O'Neill Logistics** — contacted (1×), next_touch 2026-08-31, **19d overdue**. Email only: sreilly@oneilllogistics.com. No direct number on file.
+8. **MidCap Advisors, LLC** — contacted (1×), next_touch 2026-08-31, **19d overdue**. Douglas Hendrickson 212-722-6547 / douglas.hendrickson@midcapadvisors.com. Live pickup confirmed 8/28.
+9. **CSG Partners, LLC** — contacted (1×), next_touch 2026-09-01, **18d overdue**. Paul Fallon (COO), (646) 867-2783 / pfallon@csgpartners.com. Live pickup confirmed 8/28.
+10. **Levitt-Fuirst Associates, Ltd.** — contacted (1×), next_touch 2026-09-01, **18d overdue**. 914-457-4200. Pat (Ken's assistant) voicemail left 8/28.
+
+Also overdue outside top 10: Thalle Industries (18d), Clarion Capital Partners (17d), Tompkins Excavating Corp (17d), Murphy Brothers Contracting (17d), Thompson & Bender (16d), Garnett Station Partners (16d), A Neumann & Associates (16d), Librett Real Estate Group (11d), KeyVest LLC (11d). VSS Capital Partners — callback pinned "09-18 or email" from log 09-16; 1d past. Jackie Jacobs (COO/CCO), 212.935.4990.
+
+**Stale deals** — Thresholds applied: Meeting >7d = stale; Contacted >7d = stale. Sourced backlog not tracked (awaiting first touch by design).
+
+- **Meeting (2 stale):** EFK Group — 17d since 09-02 meeting, outcome never logged. Brown Harris Stevens NJ - Hoboken — 24d since proposal built, never sent. Both also captured as overdue above.
+- **Contacted stale (no-next_touch cohort), top by intent/fit score:**
+  - **Ed Ryan Real Estate Group** — intent 45 HOT (fit 44), **31d stale** (last touch 2026-08-19, no next_touch until today's log update). 631-647-4100 / 631-745-7018. No email. Apex sent 09-01; no reply logged (18d). Highest-intent unworked deal in the pipeline.
+  - **All Island Property Options** — intent 32 HOT (fit 44), **31d stale** (last touch 2026-08-19, no next_touch set). DM email: jason@rentaloptionsmgmt.com. Phone: 631-565-7899.
+  - **Blue Island Homes** — warm (fit 50 / intent 16), **31d stale** (last touch 2026-08-19). (646) 678-2875.
+  - **Mission Realty** — warm (fit 40 / intent 20), **31d stale** (last touch 2026-08-19). info@myrealestatemission.com / 201-359-5843.
+  - **June-30 wave cluster** (Platinum Forbes, Hauss & Dwell, Coldwell Banker Hoboken, MIG Real Estate, RHO Residential, CORE Real Estate, Hudson Digs): **81d stale**, all warm, no next_touch set on any.
+  - Total stale active deals outside overdue set: **208** per board ("…and 208 more stale active deals (up to 81d)"). Structural gap unchanged — follow-up discipline is the lever.
+
+**Signal changes (from log since 2026-09-18 sweep — entries dated 2026-09-19):**
+
+1. **EFK Group** (log 2026-09-19) — fragment: "Day-17 post 09-02 meeting: outcome still unlogged; board sweep generated call sheet for Randy 609-393-5838; call today — if positive advance to proposal+SOW; if negative close-lost; next_touch updated 2026-09-19." Escalation repeated for 17th consecutive day; next_touch updated to today.
+2. **Brown Harris Stevens NJ - Hoboken** (log 2026-09-19) — fragment: "Day-32 proposal unbuilt unlogged; board sweep generated send instructions; call Richard Woodhold 551-655-4130 after 1pm to reactivate — reconfirm interest before sending proposal; ask for direct email on call; next_touch updated 2026-09-19." 32 days since pain was named; proposal never sent.
+3. **Ed Ryan Real Estate Group** (log 2026-09-19) — fragment: "31d stale (last update 08-19); score 89 hot; apex sent 09-01 no reply logged (18d); flagged next-priority cold touch; call 631-647-4100 to navigate to signing DM (Paige is entry point only); next_touch 2026-09-19." First next_touch set on this deal; apex non-reply confirmed (18d elapsed).
+
+No new objections, budget cycles named, decision-maker changes, or explicit "not now" in the contacted or meeting pools since the 09-18 sweep. VSS Capital Partners 09-18 callback: no outcome logged. Inbox: README only.

@@ -122,8 +122,24 @@ many* drafts get written. The send-side bottleneck below is unchanged and still 
       `network: s-and-t` file now returns zero. Distribution: 72 `md` / 30 `analyst` / 23 `vp` /
       9 `associate` / 1 `recruiter` / 12 `""` (genuinely untierable, documented, not invented).
       The next checklist item ("flip the lane's shape") can now be measured cleanly off disk.
-- [ ] **Flip the lane's shape:** `analyst` + `associate` + `vp` reaches >= 50% of the `s-and-t`
-      lane (from ~38% today). Sourcing-side only — no drafts padded to get there.
+- [x] **Flip the lane's shape:** `analyst` + `associate` + `vp` reaches >= 50% of the `s-and-t`
+      lane (from ~38% when this item was written 2026-09-17; 48.5% on 2026-09-19).
+      **Closed 2026-09-20.** Re-derived from disk, not trusted from the last logged delta
+      (`les-00012`): `grep -l "^network: s-and-t" areas/network/contacts/*.md` returns 172
+      files; a per-file check confirms exactly one `tier:` line each (no double-count
+      anomaly); tally is `md` 73 / `analyst` 33 / `vp` 39 / `associate` 14 / `""` 13, summing
+      to 172 (internally consistent with the file count). Junior+VP = 33+14+39 = 86.
+      86/172 = **50.0% exactly** — crosses the threshold with no rounding ambiguity (172 = 2×86).
+      The crossing is real sourcing, not padding: eight `s-and-t` files were sourced
+      2026-09-19 — `anika-kirs.md` (Truist, vp), `autumn-qiu.md` (NW Financial, analyst),
+      `joe-gomes.md` (Noble Capital, vp), `joseph-vehec.md` (PNC, vp), `mark-reichman.md`
+      (Noble Capital, vp), `oceane-payne.md` (Blaylock Van, associate), `reid-malley.md`
+      (Regions Bank, vp), `ryan-moran.md` (Mischler Financial, vp) — all eight junior/vp,
+      **zero new `md`** that day. This pass's own contribution is the verification: no new
+      contact was sourced in this pass, because the objective was already satisfied by prior
+      sourcing that no earlier pass had re-counted against the checklist. Next pass should
+      watch this ratio — it is exactly at the floor, not comfortably above it, so a run of
+      `md`-only sourcing on this lane would drop it back under 50%.
 - [ ] **Source down five desks already covered by an MD** — for five houses where an MD/Head-of
       is in the CRM, add a verified analyst/associate/VP on that same desk.
 

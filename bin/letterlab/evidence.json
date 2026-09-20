@@ -1,0 +1,150 @@
+{
+  "_comment": "Claim ledger for areas/network/letters/2026-09-18-berger-walton. Class C: deterministic, no model, no network. A claim's TIER is what a third party can verify, not how true it is.",
+  "tiers": {
+    "record": {
+      "rank": 5,
+      "gate": "pass",
+      "desc": "public institutional record the recipient can pull themselves"
+    },
+    "press": {
+      "rank": 4,
+      "gate": "pass",
+      "desc": "named publication with a date, verifiable in an archive"
+    },
+    "transcribed": {
+      "rank": 3,
+      "gate": "warn",
+      "desc": "a document retyped or photographed by the claimant; not independently verifiable as presented"
+    },
+    "self": {
+      "rank": 2,
+      "gate": "warn",
+      "desc": "the claimant's own assertion about his own life or objects"
+    },
+    "unbacked": {
+      "rank": 1,
+      "gate": "block",
+      "desc": "self-assertion about an INSTITUTION, which the recipient can check cheaply and we cannot"
+    },
+    "contradicted": {
+      "rank": 0,
+      "gate": "block",
+      "desc": "evidence in hand contradicts the sentence as written"
+    },
+    "blank": {
+      "rank": 0,
+      "gate": "block",
+      "desc": "the letter has a hole where a fact goes"
+    }
+  },
+  "claims": [
+    {
+      "id": "geology",
+      "tier": "record",
+      "text": "Ouachita orogeny, hydrothermal silica, ~300M years",
+      "artifact": "general geology",
+      "note": "uncontroversial and uncheckable in the way that matters"
+    },
+    {
+      "id": "1890s",
+      "tier": "self",
+      "text": "A man with a pick took it out of the ground in the 1890s",
+      "artifact": null
+    },
+    {
+      "id": "water_clear",
+      "tier": "self",
+      "text": "The crystals are cream and amber where iron ran through the seam, and there is one near the top you can see straight through",
+      "artifact": "plate/01-specimen.jpg",
+      "note": "v8. Rewritten to match plate/01-specimen.jpg after v7's 'It is water-clear' was contradicted by the photograph. The description now tracks what the image shows."
+    },
+    {
+      "id": "specs",
+      "tier": "blank",
+      "text": "[ size · weight · number of terminations ]",
+      "artifact": "plate/01-specimen.jpg",
+      "note": "The photograph gives scale (a hand is in frame, so the cluster reads roughly 2.5-3.5 ft across) but not numbers. Scale helps the offer; it does not fill the blank."
+    },
+    {
+      "id": "harvard",
+      "tier": "unbacked",
+      "text": "It spent most of the twentieth century in Harvard's mineralogical collection",
+      "artifact": null,
+      "note": "Nothing in the docx touches this. Harvard runs a public specimen catalog. Cheapest claim in the letter for a registrar to check and the likeliest to fail."
+    },
+    {
+      "id": "smithsonian_winston",
+      "tier": "transcribed",
+      "text": "the Smithsonian acquired pieces from me, and the curator who ran the collection wrote to me afterward that they had become some of the most familiar objects in the hall",
+      "artifact": "exhibits/post-note-2017.png",
+      "note": "v8. Softened from the v7 sentence, which asserted three formations in the Harry Winston Gallery around the Hope Diamond - none of which the Post note says. What v8 claims is what the note says, in the note's own terms."
+    },
+    {
+      "id": "smithsonian_relation",
+      "tier": "transcribed",
+      "text": "The Smithsonian holds pieces acquired from Berger and treats them as signature objects",
+      "artifact": "exhibits/post-note-2017.png",
+      "note": "Retyped quote on a grey slide, not a scan of an email. Internally datable to autumn 2017: it says 'this fall will be 20 years since we opened our Geology, Gem and Minerals Hall', and the Hooker Hall opened September 1997. Note the verb is 'acquired from you', i.e. purchase, not gift."
+    },
+    {
+      "id": "yale",
+      "tier": "self",
+      "text": "the Yale Peabody holds others",
+      "artifact": null,
+      "note": "Seattle Magazine 2017 profile, per the Ford dossier. Not in the docx."
+    },
+    {
+      "id": "wyoming_1968",
+      "tier": "press",
+      "text": "I bought my first crystal in a Wyoming rock shop in 1968",
+      "artifact": "press (Seattle Times / Seattle Magazine)"
+    },
+    {
+      "id": "med_student",
+      "tier": "self",
+      "text": "I was a medical student myself when I bought that first crystal",
+      "artifact": null,
+      "note": "Press confirms the purchase happened on a break from medical school. It does not confirm he never finished. Still item 4 of the confirmations ask."
+    },
+    {
+      "id": "holy_grail",
+      "tier": "record",
+      "text": "The Holy Grail came onto your campus out of Garland County",
+      "artifact": "Crystal Bridges public record"
+    },
+    {
+      "id": "tiffany",
+      "tier": "record",
+      "text": "You have just opened a Tiffany show ... the Arkansas Diamond",
+      "artifact": "Crystal Bridges exhibition listing",
+      "note": "Nature Adorned, 9 Oct 2026 - 29 Mar 2027"
+    },
+    {
+      "id": "art_of_healing",
+      "tier": "record",
+      "text": "Your medical students spend four years inside a thread you named the Art of Healing",
+      "artifact": "Alice L. Walton School of Medicine curriculum"
+    },
+    {
+      "id": "collection_for_sale",
+      "tier": "press",
+      "text": "my collection is looking for a permanent home and has been for years",
+      "artifact": "press (Seattle Times, CBS, KING 5, KOMO)"
+    },
+    {
+      "id": "cathedral_ton",
+      "tier": "press",
+      "text": "In June 1987 People ran a photograph of me with a one-ton quartz I had given to a cathedral in New York",
+      "artifact": "exhibits/people-weekly-1987.png",
+      "note": "People Weekly, 15 June 1987. Caption: 'Crystal dealer Richard Berger gave this one-ton quartz to a New York cathedral, which displays it to glorify God's creation.' This is a real citation an archive can settle. CUT FROM v7 for lack of evidence - the evidence now exists."
+    },
+    {
+      "id": "cathedral_named",
+      "tier": "record",
+      "text": "(cut) St. John the Divine, high altar, Arkansas origin - NOT claimed in v8",
+      "artifact": "exhibits/people-weekly-1987.png",
+      "note": "v8 reinstates only what the People caption carries: a one-ton quartz, a New York cathedral, glorify God’s creation. The three unsupported specifics stay cut. Resolved by omission."
+    }
+  ],
+  "_current_version": "13-letter-v8.md"
+}

@@ -20,7 +20,7 @@ lead_urls: []
 crm_link: ""
 packet: drafted
 cv_variant: "S&T"
-ats: "pass (2026-09-08) - FINANCE variant, all 5 hard checks green, exit 0. Keyword coverage 36.7% of top-30 terms; every miss is a proper-noun or title bigram (goldman, sachs, emerging, leaders, series, undergraduate, master). No keyword added."
+ats: "pass (2026-09-19) - S&T variant, all 5 hard checks green, exit 0. Re-run this pass; the prior note mislabelled the variant as FINANCE while the packet body documented the S&T run."
 reviewed: "2026-09-08"
 sourced: 2026-08-05
 applied: ""
@@ -121,7 +121,7 @@ to a queue that has never sent makes extro's problem worse without moving this o
 ## Packet
 
 ### Header
-**Goldman Sachs · 2026 Emerging Leaders Series · closes Sunday 2026-10-04, 11:59pm ET · 26 days.**
+**Goldman Sachs · 2026 Emerging Leaders Series · closes Sunday 2026-10-04, 11:59pm ET.**
 **Time to submit: ~25 minutes** — create the Avature profile (~5 min), paste the resume fields,
 upload the S&T PDF, select the track, paste the answers below. **The answers are the work and
 they are already written.**
@@ -135,7 +135,7 @@ Management. The essays below are written for that track; choosing another makes 
 ### CV variant + ATS result
 **Attach `C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - S&T.pdf`.**
 
-**ATS: PASS (2026-09-08), exit 0.** All five hard checks green — text layer present (5,059 chars,
+**ATS: PASS (re-run 2026-09-19), exit 0.** All five hard checks green — text layer present (5,059 chars,
 1 page, via pypdf), name, email, phone and LinkedIn all readable by the parser; section structure
 intact. **Keyword coverage 36.7% of the top-30 posting terms, and every miss is a proper noun or
 title fragment** (`goldman`, `sachs`, `emerging`, `leaders`, `series`, `undergraduate`, `master`).
@@ -328,3 +328,4 @@ it can be closed truthfully.**
   October 4 at 11:59pm ET"* and *"Undergraduate and master's students graduating between December 2028 -
   June 2029."* Avature apply URL re-checked separately: HTTP 200, 16,801 bytes, no redirect.
   **18 days. He is May 2029 — inside the stated window by seven weeks.**
+- 2026-09-19 — Deadline RE-VERIFIED first-party, HELD, and eligibility re-read. goldmansachs.com programme page (HTTP 200, 545,978 bytes) states verbatim: 'Applications are open now and will close on Sunday, October 4 at 11:59pm ET' and 'ELIGIBILITY Undergraduate and master's students graduating between December 2028 - June 2029' - HIS class, stated outright. Avature project 26455 live, titled '2026 Emerging Leaders Series'. Stripped the stale '26 days' duration from the packet header (les-00007): it was computed on 2026-09-08 and was correct then. Header now carries the close DATE only. Corrected the frontmatter `ats` note, which said 'FINANCE variant' while the packet body documented an S&T run on the same date - one of the two was mislabelled; re-ran the check today against the S&T PDF and it passes, exit 0.

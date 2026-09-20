@@ -1,0 +1,21 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "Your rig finished the well. The invoice didn't.",
+  "stat": {
+    "value": "Drilled ≠ Invoiced",
+    "label": "Completed well jobs matched to customer invoice, per rig",
+    "imagePrompt": "dark cinematic water well drilling rig at a rural site at dusk, minimal, no faces, moody violet lighting, drill tower silhouette"
+  },
+  "outro": "Comment the last well that got drilled but never made it onto an invoice. I'll send the job-close trigger, the customer-invoice match, and the agent that runs it. (//wellgap)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought they had a driller problem. They had a job-close-to-invoice seam.\nThe crew logs the well complete the moment the pump's set, not at the office's month-end billing sweep. Someone invoices the same rural water co-op five wells running after the rig packed up, and the completion ticket was never missing — it was signed and sitting in the same field-service app the whole time.\n→ @auctussystemsandops (//wellgap)",
+  "hashtags": [
+    "#welldrilling",
+    "#fieldservice",
+    "#opsautomation",
+    "#agenticAI",
+    "#contractorlife"
+  ]
+}

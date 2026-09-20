@@ -212,3 +212,6 @@ __pycache__/
 
 # DNS MX cache for bin/network/deliverability.py - derived, regenerates on demand
 bin/network/.mx-cache.json
+
+# Vercel CLI link metadata
+.vercel/

@@ -1,0 +1,21 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "Your plow route finished. Billing never closed.",
+  "stat": {
+    "value": "Plowed ≠ Invoiced",
+    "label": "Completed storm routes matched to a released invoice, per storm",
+    "imagePrompt": "dark cinematic snowplow truck at night under sodium security lights, freshly cleared commercial parking lot, minimal, no faces, moody violet lighting"
+  },
+  "outro": "Comment the last storm route that ran but never got invoiced. I'll send the route-close trigger, the invoice match, and the agent that runs it. (//plowgap)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought they had a scheduling problem. They had a route-to-invoice seam.\nThe plow driver logs the route complete the moment the last lot is cleared, not at the contractor's week-end billing run. One commercial property client's invoice sits open six storms running before anyone catches it, and the storm log never got any less clear — it was signed and sitting in the same dispatch tablet the whole time.\n→ @auctussystemsandops (//plowgap)",
+  "hashtags": [
+    "#snowandice",
+    "#contractorlife",
+    "#opsautomation",
+    "#agenticAI",
+    "#wintercontracting"
+  ]
+}

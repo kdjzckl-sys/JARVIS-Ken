@@ -1,24 +1,22 @@
 # Application drafts - review index
 
-Generated 2026-09-18 by `bin/career/drafts.py` (Class C, runs in the daily career sweep). One file per live role with a packet. **You submit; nothing here submits.**
+Generated 2026-09-19 by `bin/career/drafts.py` (Class C, runs in the daily career sweep). One file per live role with a packet. **You submit; nothing here submits.**
 
 Set `review:` and `submitted:` in the draft's frontmatter; those fields and your notes section survive regeneration. Text changes go in the role file, then rerun.
 
 | Closes | Days | Employer - role | Elig. | Score | Resume | Review | Submitted | Draft |
 |---|---|---|---|---|---|---|---|---|
-| 2026-09-17 | -1 | Dorm Room Fund (backed by First Round Capital) - Investment Partner | yes | 89 | AI FOUNDER | pending | no | [dorm-room-fund-investment-partner](dorm-room-fund-investment-partner.md) |
-| 2026-09-18 | 0 | JPMorganChase - Career.edYOU Academy | yes | 84 | S&T | pending | no | [jpmorganchase-career-edyou-academy](jpmorganchase-career-edyou-academy.md) |
-| 2026-09-23 | 5 | Churchill Asset Management (Nuveen / TIAA) - Churchill Summer Internship: Portfolio Analytics | yes | 84 | BUY SIDE | pending | no | [churchill-portfolio-analytics-intern-2027](churchill-portfolio-analytics-intern-2027.md) |
-| 2026-09-25 | 7 | Prudential Financial, Inc. - Prudential: 2027 Corporate, Finance Internship Program (FIP) | yes | 75 | FINANCE | pending | no | [prudential-finance-internship-program-2027](prudential-finance-internship-program-2027.md) |
-| 2026-09-28 | 10 | Federal Reserve Bank of New York - 2027 Summer Intern — Sophomore (Sophomore Career Exploration | yes | 86 | S&T | pending | no | [ny-fed-sophomore-career-exploration](ny-fed-sophomore-career-exploration.md) |
-| 2026-10-01 | 13 | Point72 Asset Management, L.P. - 2026 Point72 Academy National Case Competition - US | yes | 84 | BUY SIDE | pending | no | [point72-national-case-competition](point72-national-case-competition.md) |
-| 2026-10-02 | 14 | Verisk Analytics, Inc. - AI Intern / 2027 Summer Internship Program | no | 52 | AI FOUNDER | pending | no | [verisk-ai-intern-summer-2027](verisk-ai-intern-summer-2027.md) |
-| 2026-10-04 | 16 | The Goldman Sachs Group, Inc. - 2026 Emerging Leaders Series | yes | 87 | S&T | pending | no | [goldman-sachs-emerging-leaders-series](goldman-sachs-emerging-leaders-series.md) |
-| 2026-10-07 | 19 | Deutsche Bank AG (Deutsche Bank Americas) - Deutsche Bank Early Careers Recruitment Info Session | yes | 74 | S&T | pending | no | [deutsche-bank-early-careers-info-session](deutsche-bank-early-careers-info-session.md) |
-| 2026-10-09 | 21 | Blackstone Inc. - 2026 Blackstone US Future Leaders Program | yes | 86 | S&T | pending | no | [blackstone-future-leaders](blackstone-future-leaders.md) |
-| 2026-11-13 | 56 | Moelis & Company - Moelis Virtual Discovery Series | yes | 58 | IB | pending | no | [moelis-discovery-and-ldp](moelis-discovery-and-ldp.md) |
-| 2026-11-15 | 58 | Evercore Group L.L.C. (Evercore ISI) - 2028 Equities: Sales & Trading Summer Intern Program - New Y | yes | 90 | S&T | pending | no | [evercore-isi-equities-sales-trading-2028](evercore-isi-equities-sales-trading-2028.md) |
-| 2026-11-15 | 58 | Evercore Group L.L.C. - 2028 Strategic Advisory: Mergers & Acquisitions Summer Analy | yes | 88 | IB | pending | no | [evercore-summer-analyst-2028](evercore-summer-analyst-2028.md) |
+| 2026-09-23 | 4 | Churchill Asset Management (Nuveen / TIAA) - Churchill Summer Internship: Portfolio Analytics | yes | 84 | BUY SIDE | pending | no | [churchill-portfolio-analytics-intern-2027](churchill-portfolio-analytics-intern-2027.md) |
+| 2026-09-28 | 9 | Federal Reserve Bank of New York - 2027 Summer Intern — Sophomore (Sophomore Career Exploration | yes | 86 | S&T | pending | no | [ny-fed-sophomore-career-exploration](ny-fed-sophomore-career-exploration.md) |
+| 2026-09-30 | 11 | American Express (American Express Company) - Campus Undergraduate Summer Internship Program - 2027 Sophom | yes | 81 | FINANCE | pending | no | [amex-sophomore-finance-nyc-2027](amex-sophomore-finance-nyc-2027.md) |
+| 2026-10-01 | 12 | Point72 Asset Management, L.P. - 2026 Point72 Academy National Case Competition - US | yes | 84 | BUY SIDE | pending | no | [point72-national-case-competition](point72-national-case-competition.md) |
+| 2026-10-02 | 13 | Verisk Analytics, Inc. - AI Intern / 2027 Summer Internship Program | no | 52 | AI FOUNDER | pending | no | [verisk-ai-intern-summer-2027](verisk-ai-intern-summer-2027.md) |
+| 2026-10-04 | 15 | The Goldman Sachs Group, Inc. - 2026 Emerging Leaders Series | yes | 87 | S&T | pending | no | [goldman-sachs-emerging-leaders-series](goldman-sachs-emerging-leaders-series.md) |
+| 2026-10-07 | 18 | Deutsche Bank AG (Deutsche Bank Americas) - Deutsche Bank Early Careers Recruitment Info Session | yes | 74 | S&T | pending | no | [deutsche-bank-early-careers-info-session](deutsche-bank-early-careers-info-session.md) |
+| 2026-10-09 | 20 | Blackstone Inc. - 2026 Blackstone US Future Leaders Program | yes | 86 | S&T | pending | no | [blackstone-future-leaders](blackstone-future-leaders.md) |
+| 2026-11-13 | 55 | Moelis & Company - Moelis Virtual Discovery Series | yes | 58 | IB | pending | no | [moelis-discovery-and-ldp](moelis-discovery-and-ldp.md) |
+| 2026-11-15 | 57 | Evercore Group L.L.C. (Evercore ISI) - 2028 Equities: Sales & Trading Summer Intern Program - New Y | yes | 90 | S&T | pending | no | [evercore-isi-equities-sales-trading-2028](evercore-isi-equities-sales-trading-2028.md) |
+| 2026-11-15 | 57 | Evercore Group L.L.C. - 2028 Strategic Advisory: Mergers & Acquisitions Summer Analy | yes | 88 | IB | pending | no | [evercore-summer-analyst-2028](evercore-summer-analyst-2028.md) |
 | none | none stated | Quadrillion Labs - Software Engineering Intern (Summer 2027) | yes | 91 | AI FOUNDER | pending | no | [quadrillion-labs-swe-intern-s2027](quadrillion-labs-swe-intern-s2027.md) |
 | none | none stated | Houlihan Lokey, Inc. - Summer 2027 Research Intern, Portfolio Valuation, New York | yes | 87 | BUY SIDE | pending | no | [houlihan-lokey-portfolio-valuation-intern-2027](houlihan-lokey-portfolio-valuation-intern-2027.md) |
 | none | none stated | Point72 Asset Management, L.P. - Point72 Academy Coffee Chats — Class of 2029 (US) | yes | 85 | BUY SIDE | pending | no | [point72-academy-coffee-chats-2029](point72-academy-coffee-chats-2029.md) |
@@ -57,6 +55,9 @@ Set `review:` and `submitted:` in the draft's frontmatter; those fields and your
 - [anthropic-claude-builder-club](anthropic-claude-builder-club.md)
 - [bmo-capital-markets-spotlight-series-2026](bmo-capital-markets-spotlight-series-2026.md)
 - [deutsche-bank-virtual-insight-series](deutsche-bank-virtual-insight-series.md)
+- [dorm-room-fund-investment-partner](dorm-room-fund-investment-partner.md)
 - [flow-traders-quantitative-trading-intern-s2027](flow-traders-quantitative-trading-intern-s2027.md)
+- [jpmorganchase-career-edyou-academy](jpmorganchase-career-edyou-academy.md)
+- [prudential-finance-internship-program-2027](prudential-finance-internship-program-2027.md)
 - [pwc-deals-financial-due-diligence-intern-summer-2028](pwc-deals-financial-due-diligence-intern-summer-2028.md)
 - [z-fellows](z-fellows.md)

@@ -27,6 +27,8 @@ Crystal Bridges, meanwhile, publishes an open invitation for exactly this inquir
 
 ## The email
 
+> **Superseded 2026-09-19 by `08-email-artoffers.md`.** This version scored 98.8 on the slop layer (p89, heavier than Berger's own draft) and does not name the Tiffany exhibition. Kept for the audit trail. **Send the version in `08`.**
+
 **To:** artoffers@crystalbridges.org
 **Subject:** Arkansas quartz, Harvard provenance — offered as a teaching object for the Art of Healing
 

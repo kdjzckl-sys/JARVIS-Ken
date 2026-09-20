@@ -40,3 +40,4 @@
 - 2026-09-14 11:50 | [audit mode] Mini-audit (Wire 2): the attack class 'postgres-connection-manageme | slug: audit-mode-mini-audit-wire-2-the-attack-class-po
 - 2026-09-15 11:36 | [audit mode] Mini-audit (Wire 2): the attack class 'algorithmic-complexity-dos-p | slug: audit-mode-mini-audit-wire-2-the-attack-class-al
 - 2026-09-18 15:13 | [audit mode] Mini-audit (Wire 2): the attack class 'allowlist-vs-denylist-fail-d | slug: audit-mode-mini-audit-wire-2-the-attack-class-al
+- 2026-09-19 11:36 | [audit mode] Mini-audit (Wire 2): the attack class 'normalization-before-inspect | slug: audit-mode-mini-audit-wire-2-the-attack-class-no

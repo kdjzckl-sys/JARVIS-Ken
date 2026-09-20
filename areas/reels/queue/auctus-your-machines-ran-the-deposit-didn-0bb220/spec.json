@@ -1,0 +1,21 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "Your machines ran. The deposit didn't match.",
+  "stat": {
+    "value": "Collected ≠ Deposited",
+    "label": "Machine collections matched to the bank deposit, per route",
+    "imagePrompt": "dark cinematic commercial laundromat interior at night, rows of industrial washers glowing under fluorescent light, minimal, no faces, moody violet lighting"
+  },
+  "outro": "Comment the last collection route where the deposit came up short. I'll send the collection trigger, the deposit match, and the agent that runs it. (//coingap)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought they had a shrinkage problem. They had a collection-to-deposit seam.\nThe route driver counts the machine collection the moment the bag is pulled, not at the chain's week-end bank reconciliation. One location's deposit runs short five collections running before anyone catches it, and the count sheet was never missing — it was signed and sitting in the same route driver's clipboard the whole time.\n→ @auctussystemsandops (//coingap)",
+  "hashtags": [
+    "#laundromat",
+    "#multilocation",
+    "#opsautomation",
+    "#agenticAI",
+    "#cashops"
+  ]
+}

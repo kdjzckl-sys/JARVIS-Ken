@@ -2,7 +2,7 @@
 employer: Prudential Financial, Inc.
 role: "Prudential: 2027 Corporate, Finance Internship Program (FIP)"
 lane: corp-dev
-status: open
+status: closed
 term: Summer 2027 — 10-week paid internship, "Monday, June 7th, 2027 – Friday, August 13th, 2027"
 class_years: "Verbatim: \"Candidates must be enrolled in an accredited bachelor's program graduating between December 2027 and May 2029.\" · \"Preferred 3.2 GPA and above\" · \"Prudential does not provide visa sponsorship for this position. Successful candidates must possess the requisite US employment authorization to be eligible for consideration.\""
 eligible: yes
@@ -23,7 +23,7 @@ ats: "pass (2026-09-14) - FINANCE.pdf, all five hard checks green (text layer 4,
 reviewed: "2026-09-14"
 sourced: 2026-09-08
 applied: ""
-revisit: ""
+revisit: 2027-08-01
 ---
 
 # Prudential Financial — 2027 Corporate, Finance Internship Program (FIP)
@@ -413,3 +413,4 @@ later.
   > one is worse than no number: it reads as corroboration.**
   Days now live in exactly one place - the countdown table, recomputed every pass. **The packet
   header states the close DATE, which does not decay, and never a duration, which does.**
+- 2026-09-19 — CLOSED EARLY -- REQUISITION REMOVED FROM PRUDENTIAL'S OWN INDEX, SIX DAYS BEFORE ITS PUBLISHED DATE. Published close was 2026-09-25 and three convergent readings on 09-15/16/17 held it. Today, three independent signals: (1) the CXS record for R-124881 returns HTTP 403 where it returned full JSON on 09-17; (2) a search POST for `R-124881` returns HTTP 200 with total 0; (3) a search for 'Finance Internship Program' returns 8 live siblings and the FIP is absent from all of them. CONTROLS PROVE THIS IS NOT A FETCH FAILURE: the same CXS endpoint on the same tenant returned HTTP 200 + full JSON for the Actuarial req R-124791 and for PGIM Credit R-124932 in the same run, and the same search endpoint returned 11 results for 'Internship Program'. Prudential's own posting reserved this in writing: 'We review applications on a rolling basis and reserve the right to close earlier based on volume or role availability.' The board's 'work to 09-24' caution was directionally right and still not early enough. GENERALISABLE: on a rolling requisition, the published endDate is a CEILING, not a date -- the only safe read is 'gone when it's gone'.

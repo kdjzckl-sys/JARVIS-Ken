@@ -21,7 +21,7 @@ packet: none
 cv_variant: "AI FOUNDER"
 sourced: 2026-08-07
 applied: ""
-revisit: 2027-08-01
+revisit: 2026-10-15
 ---
 
 # Underscore VC — Venture Fellow
@@ -64,3 +64,4 @@ None in CRM. Not sought — the role is not actionable.
   ("2025-2026 academic year") contradicts its own "Apply by 9/25" deadline, so the date is
   recorded as `estimated`.** Scored 45. Dominated by Dorm Room Fund, which is the same role
   shape in his own region. Revisit only if a remote track is ever offered.
+- 2026-09-19 — ESTIMATE NOT CONFIRMED - and the apparent match is a coincidence, which is worth more than a confirmation would have been. underscore.vc/venture-fellow-application (HTTP 200) does state 'Apply by 9/25' and 'Deadline is September 25th' - but it carries NO YEAR, and the same page self-describes as 'The Underscore VC Venture Fellow Program runs for the 2025-2026 academic year'. Today is inside 2026-27. So the board's estimated 2026-09-25 lines up with a real first-party string that belongs to the PRIOR cycle. Treating that as corroboration would be exactly the error ROLE-SPEC was written to prevent. Held at date_confidence: estimated, revisit pushed to 2026-10-15 to see whether a 2026-2027 page replaces it. No class-year gate stated; Boston-based, ~10 hrs/week.

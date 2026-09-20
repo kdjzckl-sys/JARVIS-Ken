@@ -201,3 +201,95 @@ handoff queue (`queue/midas-pagani/`) that has never fired, three unread replies
 Maybach questions, one 23-day-unconsumed spec, one dead CTA rule executed 41 times.
 Every brief that landed this month was strong. **Verify the artifact landed before
 logging the run**, and check the source-of-truth date before executing against it.
+
+
+---
+
+# 2026-09-20 — this week's focus
+
+## The focus, in one line
+
+**Stop waiting for the execution lane. The week's best finding is a text edit.**
+
+Ferrari's 09-17 Erly decode delivered a rule that applies to all 41 already-rendered
+reels **without regenerating one**, and explicitly told the fleet to stop spending
+Pagani's finishing time on polish for this corpus: *"Production value contributed
+nothing measurable."* That reverses the standing assumption that the reels are blocked
+on a render or finishing capability. They are blocked on one sentence and a post.
+
+## What midas produces against, the moment it is breathing
+
+Three specs are queued and unconsumed. Work them in this order — the order is cost,
+not importance, and every one of them is text:
+
+1. **The overlay rewrite (09-17 Erly rule).** One static sentence, top third, held for
+   the whole runtime — not a caption cascade, not karaoke. Framed as a **complaint about
+   a cost**, never a benefit: `CRASHING OUT because I had to [X]`. For Alt. Ego the slot
+   is what the system made him confront, not what it gave him. *A grievance is proof;
+   praise is a claim.* Deliverable: **41 completions of one sentence**, not 41 ideas —
+   the recognition is what makes post #12 work. This is a rewrite of the overlay line
+   only. No render, no new plates.
+2. **The 08-21 proof-card spec, plain-text Wordle-shaped fallback first.** Thirty days
+   unconsumed. Ferrari flagged this as the highest-value / lowest-cost item in the whole
+   spec and as shippable *before* the image canvas exists. It remains a text deliverable.
+3. **The generator-queue reweight toward Brotherhood.** World coverage across the
+   posting plan is astra 21/41, higher-self 14/41, brotherhood 9/41, and batches 7–9
+   name no world at all. Brotherhood is the leg Archetype's failure just proved is
+   load-bearing; it is the least represented in the corpus.
+
+**Test for every line before it ships:** would a man send this to one specific friend who
+does this exact thing? The metric on the first 10 posted reels is **sends per reach** —
+not follows, not saves. Erly's 15.8M views converted to followers at 0.012%.
+
+## What pagani produces against
+
+**Nothing new, and deliberately.** Ferrari's instruction is explicit: *"Do not spend
+another hour of Pagani's finishing time chasing polish on this corpus."* The breakout
+ran 35–48 seconds, single take, no cuts, 540p. Pagani's one open item is **recovering
+its 09-08 output**, which was logged twice and filed nowhere — including the QA rule
+that currently exists only in a state log and should not: **never generate human figures
+for Alt. Ego, and QA selected frames at full size, not on a contact sheet.**
+
+## Queue changes made this run
+
+**bugatti/watchlist.md** — **MANDEM held at #1.** This is a hold with evidence, not
+inertia: the 09-16 run log shows bugatti picked MANDEM correctly and then stopped to ask
+a human for permission inside a headless run. It has never been attempted, so there is
+no evidence it is a hard target. Ferrari's Erly corollary — *one account cannot carry
+this* — makes "does this lane grow without a content operation" more load-bearing than
+it was a week ago. Added at the bottom: the **Astra-mechanic sub-scale cohort**
+(Archetype Mirror / AmIThis / Deep Personality) to test whether reveal-only failure is a
+law or one founder's execution problem, and **App Store keyword ownership for the
+identity lane** (nobody ranks for "personality test", "know yourself", "shadow work",
+"core wound").
+
+**ferrari/queue.md** — two steers inserted above Instinct and Focus Town, which keep
+their slots. **#1 MANDEM — the distribution read, not the product read**: bugatti has
+failed to reach it five weeks running and ferrari can answer the half that matters
+first-hand. **#2 Shapes — the witness mechanic, not the companion product**: ferrari's
+own 08-31 refresh logged it marketing against "AI psychosis" on the claim that companion
+AI is safe when witnessed by friends — the nearest shipped articulation of Brotherhood's
+peer-attestation layer, arriving from the far side of the line Alt. Ego does not cross.
+The entry instructs ferrari to kill the run if it becomes a companion decode.
+
+**Nothing commented by me.** Ferrari commented Archetype and Erly itself on consumption.
+That is the queue working as designed and is worth noting as the first week it did.
+
+## Standing note on this domain's failure mode — updated
+
+The 09-13 note said the failure is not capability and has not been for three months.
+That still holds, and this week it gets a name for one worker. **bugatti's 09-16 run
+spent $3.78 and 2 hours 32 minutes producing a conversational status report addressed to
+a human who was not there** — `permission_denials: []`, `stop_reason: end_turn`, no
+error. It treated a cron dispatch as an interactive session and asked to be told what to
+do. That is a prompt-contract bug: a scheduled dispatch must never stop to ask
+permission; if blocked, it writes what it has and logs why.
+
+The other half of the ledger changed too. **midas is not failing — it is absent.** Zero
+September telemetry of any kind: no ok, no error, no budget skip. That is a scheduling
+question, not a steering one, and no amount of queueing specs against it will change the
+answer. Check the registry before steering midas again.
+
+**Verify the artifact landed before logging the run**, and check the source-of-truth
+date before executing against it. Both still apply. Add a third: **check the worker is
+scheduled before writing it a spec.**

@@ -24,7 +24,7 @@
 }
 
 @page { size: 8.5in 11in; margin: 0; }
-@media print { @page { margin: 0.9in 1.25in 0.8in; } }
+@media print { @page { margin: 0.8in 1.15in 0.72in; } }
 
 * { box-sizing: border-box; }
 
@@ -46,7 +46,7 @@ body {
   width: 8.5in;
   min-height: 11in;
   margin: 28pt auto;
-  padding: 78pt 92pt 64pt;      /* ~1.08in top, 1.28in sides */
+  padding: 66pt 92pt 52pt;      /* tightened for v7 — two pages is the spec */
   background: var(--paper);
   box-shadow: 0 1px 2px rgba(0,0,0,.05), 0 12px 32px rgba(0,0,0,.10);
   display: flex;
@@ -55,7 +55,7 @@ body {
 
 /* ---- letterhead ---------------------------------------------------- */
 
-.masthead { margin-bottom: var(--s5); }
+.masthead { margin-bottom: var(--s4); }
 
 .wordmark {
   font-family: var(--serif);
@@ -100,13 +100,13 @@ body {
   font-size: 10.5pt;
   line-height: 1.5;
   color: var(--ink-soft);
-  margin: 0 0 var(--s5);
+  margin: 0 0 var(--s4);
 }
 .recipient strong { color: var(--ink); font-weight: 600; }
 
 /* ---- body ----------------------------------------------------------- */
 
-.body { max-width: 5.9in; }   /* full printable measure, ~68 chars */        /* ~66 characters. the measure. */
+.body { max-width: 6.2in; }   /* measure ~71 chars - widened at v8 to hold two pages */
 
 .salutation {
   font-size: 11.5pt;
@@ -114,10 +114,10 @@ body {
 }
 
 .body p {
-  font-size: 10.5pt;
-  line-height: 1.55;
+  font-size: 10pt;      /* v8: 10.5 -> 10 to hold two pages at 821 words */
+  line-height: 1.44;
   letter-spacing: .004em;
-  margin: 0 0 11pt;
+  margin: 0 0 9pt;
   hyphens: none;
   orphans: 3;
   widows: 3;
@@ -126,9 +126,9 @@ body {
 /* one idea per paragraph; the lead paragraph carries the weight */
 .body p.lead {
   font-size: 11.5pt;
-  line-height: 1.56;
+  line-height: 1.5;
   letter-spacing: -.002em;        /* tighter tracking at larger size */
-  margin-bottom: 18pt;
+  margin-bottom: 14pt;
 }
 
 .body em { font-style: italic; }
@@ -156,8 +156,8 @@ body {
 
 /* ---- signature ------------------------------------------------------ */
 
-.signoff { margin-top: var(--s4); margin-bottom: var(--s5); }
-.signoff .closing { font-size: 10.5pt; margin: 0 0 40pt; }
+.signoff { margin-top: var(--s3); margin-bottom: var(--s4); }
+.signoff .closing { font-size: 10.5pt; margin: 0 0 28pt; }
 .signoff .name {
   font-size: 11.5pt;
   margin: 0 0 var(--s1);
@@ -199,7 +199,7 @@ body {
     min-height: 0;
     display: block;
   }
-  .foot { margin-top: var(--s6); }
+  .foot { margin-top: var(--s4); }
   .page-break { break-before: page; }
 }
 
@@ -211,6 +211,11 @@ body {
 }
 
 /* placeholder — must be visibly unfinished so it is never mailed as-is */
+.foot .email {
+  text-transform: lowercase;
+  letter-spacing: .04em;
+}
+
 .placeholder {
   color: #B9522F;
   font-family: var(--sans);

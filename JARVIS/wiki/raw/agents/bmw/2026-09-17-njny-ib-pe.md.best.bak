@@ -1,0 +1,135 @@
+---
+agent: bmw
+query: NJ/NY boutique + middle-market M&A advisory, ESOP/valuation shops, and lower-mid-market PE sponsors - CIM drafting, diligence tracking, buyer-list and post-close integration ops
+date: 2026-09-17
+industry: Investment Banking + Private Equity
+sub_segment: boutique / middle-market M&A advisory, ESOP and valuation shops, lower-mid-market PE sponsors
+geo: New Jersey / New York only (hard gate)
+size_band: 10-500 headcount (Kenneth's 2026-08-27 floor override)
+pitch: CIM-drafting / diligence-tracker / buyer-list and post-close integration ops for firms whose execution capacity is behind their origination
+leads_delivered: 7
+top_signal: Soundcore Capital Partners closed Fund III oversubscribed at $450M in Feb 2026 and promoted a Partner on 2026-05-07 explicitly to expand its buy-and-build strategy - fresh capital, two platforms rolling up add-ons, and the entire ops load on one person (Art Zuckerman is Partner, COO, CFO AND CCO simultaneously)
+csv: 2026-09-17-njny-ib-pe.csv
+---
+
+# Investment Banking + Private Equity lead list: execution capacity behind origination
+
+## Scope
+
+- **Industry:** Investment Banking + Private Equity
+- **Sub-segments:** boutique / middle-market M&A advisory, ESOP and valuation shops, lower-mid-market PE sponsors
+- **Geo:** NJ / NY only, hard gate. **Delivered: 7 NY, 0 NJ.**
+- **Size band:** 10-500 headcount (Kenneth's 2026-08-27 override; every other gate check unchanged)
+- **Pitch:** a closed-deal announcement plus a same-quarter hire means execution capacity is behind origination - CIM drafting, diligence trackers, buyer lists, post-close integration
+- **Requested:** up to 15. **Delivered: 7.**
+- **Run date:** 2026-09-17 (Thursday vertical rotation)
+
+## Verification funnel
+
+**Candidates sourced: 2,095 roster rows machine-screened -> 104 firms hand-screened -> 28 taken to DM + phone verification -> 7 cleared the gate -> 7 shipped.**
+
+Machine screen: 1,053 NJ/NY SEC-registered investment advisers with 10-500 employees and at least one private fund (Form ADV bulk roster, 2026-09-01) + 1,042 NJ/NY active SEC broker-dealers (BD roster, 2026-09-01). Hand screen: 79 PE-buyout-shaped sponsors from the ADV cut + 25 named advisory/valuation/ESOP firms from directed sweeps.
+
+Cut, and why:
+
+- **6 corpus duplicates** - the headline cut. **CSG Partners, MidCap Advisors, Berkery Noyes, Empire Valuation Consultants, Oberon Securities, and Young America Capital were all already taken.** CSG Partners and MidCap were the two strongest NY advisory candidates of the entire run. CSG is an ESOP-only investment bank that opened two new geographies and launched a post-transaction service line inside eight months of 2026 - a perfect lane fit, and already in the corpus.
+- **1 no phone** - **Sica | Fletcher** (NYC, insurance-agency M&A). Five closed deals between 2026-01-09 and 2026-02-27. The loudest deal-velocity signal found anywhere in this run, and it publishes no phone number at all - contact page is a form only. Cut on gate check 3.
+- **3 no named DM in the title family** - Rodman & Renshaw (no leadership named anywhere on site), Bradley Woods & Co. (Howard Fischer described only as "one of our lead healthcare investment bankers", no formal title; team page 404s), Oaklins DeSilva+Phillips (site threw a TLS cert error, DM third-party only).
+- **1 no phone + unverified DM** - Synergy Business Brokers (New Rochelle NY); site returned 403 / connection reset on every attempt.
+- **1 out of sub-segment** - Capital Markets Advisors (Great Neck NY) is *municipal* bond advisory, not M&A. In footprint and in band, wrong lane.
+- **1 acquired and absorbed** - **TM Capital Corp.** was a strong NYC candidate until `tmcapital.com` was found 301-redirecting to Capstone Partners (Boston MA). Dead on gate check 6.
+- **7 out of footprint** - Bryant Park Capital (Blue Bell PA), SES ESOP Strategies (Philadelphia PA), ButcherJoseph (St. Louis MO), Menke & Associates (San Francisco CA), Corporate Valuations (Memphis TN), GP Bullhound (London UK), PCE Companies (Orlando FL). NY-address pages turned out to be location pages, not HQ.
+- **6 out of shape** - Solomon Partners (Natixis-owned, F500 parent), DH Capital (division of Citizens Financial), Stout (Detroit MI *and* a substantial in-house analytics practice - double fail), FE International (runs its own proprietary data platform), Drake Star Partners, The Bonadio Group (~900 heads).
+- **~1,000 ADV/BD roster rows** dropped at the machine screen for being hedge funds, credit managers, real-estate funds, wealth managers, CLO shops or fund administrators rather than M&A advisory or buyout sponsors.
+
+**NJ returned zero.** That is a finding, not an omission - see *Patterns*.
+
+## Top leads (ranked by fit x signal x reachability)
+
+1. **Soundcore Capital Partners** (New York, NY) - closed Fund III oversubscribed at $450M in Feb 2026, promoted Michael Khutorsky to Partner on 2026-05-07 explicitly to expand the buy-and-build strategy, and runs two Fund III platforms actively acquiring add-ons - while one person, Art Zuckerman, holds Partner + COO + CFO + CCO at a 15-person firm - **fit 5 / signal 5 / reach 4**
+2. **CMA (formerly Carl Marks Advisors)** (New York, NY) - rebranded and rebuilt its site on 2026-01-15, promoted a Director on 2026-02-16, closed the Edge Right / Super-Sod sale on 2026-08-13; a firm mid-rebrand is in change-tolerant mode - **fit 5 / signal 4 / reach 4**
+3. **Zenyth Partners** (New York, NY) - healthcare-services buy-and-build deploying a $375M Fund II, and the only firm in the run that staffs a genuine six-person Operating Team under a Chief Operating Partner - the ops load is already acknowledged and budgeted - **fit 5 / signal 3 / reach 3**
+4. **JEGI LEONIS** (New York, NY) - clean President & COO seat, active BD registration under Leonis Securities, mid-rebrand from jegi.com - but I could not date the rebrand, so it ships name-only - **fit 4 / signal 2 / reach 4**
+5. **Three Ocean Partners** (New York, NY) - CFO seat named, active BD registration, no dated signal - **fit 4 / signal 1 / reach 4**
+6. **Sperry, Mitchell & Company** (New York, NY) - founder-led Madison Ave M&A shop with *no ops-titled seat at all*; per the lane note that absence is itself the opener - **fit 4 / signal 1 / reach 4**
+7. **Protegrity Advisors** (Ronkonkoma, NY) - Long Island M&A + business valuation for $5M-$100M revenue businesses; DM is single-source and the only lead carrying a real personal LinkedIn URL - **fit 4 / signal 1 / reach 3**
+
+## Signals worth a same-day touch
+
+- **Soundcore Capital Partners** - Fund III closed oversubscribed at $450M ([PR Newswire, Feb 2026](https://www.prnewswire.com/news-releases/soundcore-capital-partners-closes-oversubscribed-fund-iii-at-450-million-302692517.html)); Michael Khutorsky promoted to Partner 2026-05-07 "as firm expands buy-and-build strategy" ([PR Newswire via Morningstar, 2026-05-07](https://www.morningstar.com/news/pr-newswire/20260507ny53560/soundcore-announces-michael-khutorskys-promotion-to-partner)). Reach **Art Zuckerman at (212) 812-1180**. The opener writes itself: he is Partner, COO, CFO and CCO at once, at a firm that just raised $450M to do more add-ons.
+- **CMA** - advised Edge Right on its sale to Super-Sod 2026-08-13, six months after a full rebrand ([CMA news](https://www.thecmagroup.com/news/)). Reach **Keith Daniels at 212.909.8400**.
+- **Sica | Fletcher** (NOT SHIPPED - no phone) - five closed insurance-agency deals between 2026-01-09 and 2026-02-27 ([announcements](https://www.sicafletcher.com/announcements)). A shop drowning in transaction throughput and the single best-timed target found this run. It publishes no phone, so it fails gate check 3 and cannot be dialled. If Kenneth wants it, it is an email-or-LinkedIn open and should go to **bosch** for cold-channel completion, not into the dial queue.
+
+## Patterns I noticed
+
+- **The corpus is now the binding constraint on this lane, not sourcing.** Six of the ~13 verified NY candidates were already taken, including the two best ones. 1,184 companies are in the corpus and the NJ/NY boutique-IB universe is small enough that a Thursday rotation is now re-walking ground. Next IB/PE run should apply a *fresh-name* filter before verification effort is spent, not after - real budget went into verifying CSG Partners and MidCap Advisors before the dedupe killed them.
+- **New Jersey has almost no boutique M&A advisory to find.** Only **128 NJ firms** appear on the entire SEC active broker-dealer roster, and they are overwhelmingly wealth-management, municipal-bond and proprietary-trading shops - Pershing, Lord Abbett, BNP, ADP Broker-Dealer, a long tail of one-office RIAs. There is no NJ analogue to the NYC advisory cluster. The NJ IB lane is DAK Group (taken), RRBB (taken), and a short tail. Two NJ names surfaced as next-run candidates but could not be verified in time: **Corporate Fuel Advisors (Bedminster NJ)** and **Management Planning, Inc. / MPI (Princeton NJ)** - both were misfiled as out-of-footprint by an NY-scoped sweep and are actually *in* footprint.
+- **The SEC Form ADV bulk roster is this lane's state-regulator PDF, and it should be first source every Thursday.** `ia09012026-registered.zip` from sec.gov is a 448-column CSV covering every registered adviser: principal-office state (settles the NJ/NY gate), Item 1-F(3) telephone, Item 5A employee count, private-fund counts, and latest ADV filing date (a liveness proxy). It reduced 1,053 NJ/NY firms to 79 PE-buyout-shaped candidates mechanically, in one file, for free. The paired `bd090126.txt` broker-dealer roster does the same job for the IB half and doubles as an independent liveness check - it corroborated four of the seven shipped leads. **Both are re-runnable monthly on the 1st.** The bulk files work where `reports.adviserinfo.sec.gov` 403s.
+- **A missing active-BD registration is not a liveness problem on this lane.** Sperry Mitchell, Empire Valuation, Protegrity, Soundcore and Zenyth all have none. That is normal: advisory shops transact through a third-party BD, and PE sponsors do not need one. Do not read its absence as a dead firm - read its presence as a free second source.
+- **Phone density is exactly as the 2026-08-27 lane note predicted.** Operating advisory firms published a phone 13/16 of the time; PE sponsors published one on their own site 1/2 of the time and needed Form ADV to close the gap. **Zero** aggregator-sourced numbers were used, and no number was inferred.
+
+## Where I'm uncertain
+
+- **Every phone in this CSV is a firm main line, not a direct dial.** All seven are marked `main-line`. Expect a receptionist or switchboard, which per the recovered sales tape is where 55% of connects die. There is no direct-dial data in this run.
+- **Soundcore's number is the only one corroborated twice** (firm contact page *and* SEC Form ADV Item 1-F(3)). The other six rest on a single published page each.
+- **Zenyth's number came only from Form ADV** - the firm publishes no number on its own site. It is a federal filing, so I trust it, but it is single-source and may route to a fund administrator rather than the office.
+- **Gregg Schor's CEO title at Protegrity Advisors is single-source** (LinkedIn and the firm's Facebook page; the firm's own team page 404s). Confirm the title on the call before using it.
+- **Headcount is blank for five of seven rows.** Advisory firms do not publish it and there is no ADV Item 5A for a non-adviser. Only Soundcore (15) and Zenyth (24) carry a filed number.
+- **Revenue bands are estimates, not disclosures.** No firm in this list discloses revenue; the `$5M-$250M` entries are inferences from client-size statements.
+- **Zenyth's freshest cited signal is from July 2025.** A June 2026 Gleam Dental Care platform investment appears on PitchBook and Tracxn but I did not reach a primary source for it, so it is deliberately excluded from the `signal` column. Do not quote it on a call.
+- **Email is blank on all seven rows** - a hand-off to bosch, not a miss. No address was inferred.
+- **Only one personal LinkedIn `/in/` URL was found in the entire run** (Gregg Schor's, and it surfaced in a search result rather than on a firm site). Boutique IB and PE firm sites almost never link a partner's personal profile. apex has effectively nothing to route on from this lane - the channel mix here is phone-first, and that is structural, not a gap in effort.
+
+## Sources
+
+Accessed 2026-09-17. Tiers: **primary** (SEC filing, official firm leadership/contact page), **trade** (industry press, wire release), **scraped** (third-party aggregator).
+
+### Primary directories and registries
+
+1. SEC Form ADV bulk roster, registered investment advisers, 2026-09-01 - https://www.sec.gov/files/investment/data/other/information-about-registered-investment-advisers-exempt-reporting-advisers/ia09012026-registered.zip (primary; 448 columns, Item 1-F(1) state, Item 1-F(3) telephone, Item 5A employees, Item 7B private-fund counts)
+2. SEC Form ADV bulk roster, exempt reporting advisers, 2026-09-01 - https://www.sec.gov/files/investment/data/other/information-about-registered-investment-advisers-exempt-reporting-advisers/ia09012026-exempt.zip (primary; 654 NJ/NY ERAs, screened and deprioritised - no employee-count column, and sub-$150M sponsors carry no ops seat)
+3. SEC company information about active broker-dealers, 2026-09-01 - https://www.sec.gov/files/data/broker-dealers/company-information-about-active-broker-dealers/bd090126.txt (primary; UTF-16 tab-delimited, 1,042 NJ/NY active BDs, used as liveness corroboration)
+4. SEC Investment Adviser Public Disclosure firm search API - https://api.adviserinfo.sec.gov/search/firm (primary; the `reports.adviserinfo.sec.gov` bulk compilation endpoint returns 403 and should not be retried)
+
+### Firm leadership / contact pages (primary)
+
+1. Soundcore Capital Partners team - https://soundcorecap.com/team/ (Art Zuckerman, "Partner, COO, CFO & CCO"; phone (212) 812-1180; 489 Fifth Avenue, 20th floor)
+2. Zenyth Partners team - https://www.zenythpartners.com/team-1-1 (Charlie Choi, "Chief Operating Partner"; Liam O'Sullivan, "CFO & CCO"; six-person Operating Team)
+3. CMA team and contact - https://www.thecmagroup.com/team/ and https://www.thecmagroup.com/contact/ (Keith Daniels, Managing Partner; 212.909.8400)
+4. Three Ocean Partners team - https://www.threeoceanpartners.com/team and https://www.threeoceanpartners.com/ (Allen Goldman, CFO; (212) 259-0555)
+5. Sperry, Mitchell & Company - https://www.sperrymitchell.com/ (Paul Sperry, Co-Founder & President; (212) 832-6628)
+6. JEGI LEONIS team and contact - https://www.jl-co.com/our-team/ and https://www.jl-co.com/contact/ (Doug Stowe, President & COO; +1 212 754 0710)
+7. Protegrity Advisors about - https://www.protegrityadvisors.com/about-us (phone (631) 619-6745; team page 404s)
+8. Sica | Fletcher announcements - https://www.sicafletcher.com/announcements (five 2026 closes; no phone published - lead not shipped)
+
+### Trade press / wire confirmations
+
+1. "Soundcore Capital Partners Closes Oversubscribed Fund III at $450 Million" - https://www.prnewswire.com/news-releases/soundcore-capital-partners-closes-oversubscribed-fund-iii-at-450-million-302692517.html (trade)
+2. "Soundcore Announces Michael Khutorsky's Promotion to Partner", 2026-05-07 - https://www.morningstar.com/news/pr-newswire/20260507ny53560/soundcore-announces-michael-khutorskys-promotion-to-partner (trade)
+3. "Soundcore Capital Promotes Michael Khutorsky to Partner as Firm Expands Buy-and-Build Strategy" - https://www.citybiz.co/article/843595/soundcore-capital-promotes-michael-khutorsky-to-partner-as-firm-expands-buy-and-build-strategy/ (trade)
+4. "Zenyth Partners Closes Fund II with $375 Million of Commitments" - https://www.prnewswire.com/news-releases/zenyth-partners-closes-fund-ii-with-375-million-of-commitments-302498021.html (trade)
+5. "Provident Healthcare Partners Advises OrthoNY on its Partnership with Zenyth Partners" - https://www.prnewswire.com/news-releases/provident-healthcare-partners-advises-orthony-on-its-partnership-with-zenyth-partners-302529424.html (trade)
+6. CMA news index (2026-01-15 rebrand, 2026-02-16 Funnell promotion, 2026-08-13 Edge Right / Super-Sod) - https://www.thecmagroup.com/news/ (primary)
+7. ROI-NJ finance section - https://www.roi-nj.com/category/finance/ (trade; swept for NJ deal signal. Everything current is insurance/wealth roll-up - Daybright Financial, Simplicity Group, OnePoint BFG - which are PE-backed *operating* platforms, not sponsors or advisers. Out of lane, none shipped.)
+
+### Job-board signal sources (scraped)
+
+1. None reached this run. Job postings are the strongest possible signal per the rules, but boutique IB and PE hiring in this footprint runs through recruiters and personal networks rather than public boards. Worth one dedicated pass next Thursday against firm careers pages for "operations associate" and "portfolio operations".
+
+### Email pattern verification (scraped)
+
+1. None performed. Every `email_pattern` cell ships blank by design - this lane hands off to **bosch**.
+
+### LinkedIn (scraped, profile-level)
+
+1. Gregg Schor, Protegrity Advisors - https://www.linkedin.com/in/gregg-schor-bb63281/ (the only personal `/in/` profile located in this run)
+
+### Notes on data hygiene
+
+- Axial's NJ and NY M&A advisory directories are **bot-walled**: WebFetch returns HTTP 403 and curl with a browser user-agent returns a 5.8KB challenge page rather than content. Axial is listed as primary source #2 for this lane and is effectively unreachable headless. Next run should drop it or route it through the browser-use harness.
+- `https://reports.adviserinfo.sec.gov/reports/CompilationReports/IA_FIRM_SEC_Feed_*.zip` returns 403 on every date probed. The `sec.gov/files/investment/data/other/...` bulk path is the working substitute and is better data anyway.
+- The registered and exempt ADV CSVs have **different column orders** - the registered file carries two extra early columns. Index-based parsing silently returns zero rows. Parse by header name.
+- `bd090126.txt` is **UTF-16 encoded**, tab-delimited, with no header row. Decoding as UTF-8 yields garbage.
+- `carlmarksadvisors.com` -> `thecmagroup.com`, `jegi.com` -> `jl-co.com`, and `tmcapital.com` -> `capstonepartners.com` are all live 301 redirects. The third is an acquisition and was the basis for cutting TM Capital on liveness.
+- Name-collision check: "THE DDK GROUP" surfaces in the IAPD API as an other-name of Robert W. Baird (Milwaukee WI). It is **not** The DAK Group (Rosedale NJ, already in corpus). No shipped lead is affected.
+- `areas/auctus/lambo/deals.json` keys company name on **`title`**, not `company`. Deduping on `company` silently matches nothing and hides all 1,172 deals. Corrected mid-run; the corpus used for this list is 1,184 unique names (1,114 CSV + 70 net-new from deals).

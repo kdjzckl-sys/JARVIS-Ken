@@ -1,10 +1,10 @@
 ---
 employer: American Express
-role: Campus Undergraduate Summer Internship Program - 2027 Finance, Finance - New York, NY
+role: "Campus Undergraduate Summer Internship Program - 2027 Finance, Finance - New York, NY (requisition 26011907)"
 lane: fit-other
 status: watch
 term: Summer 2027
-class_years: "Students must have a graduation date between December 2027 and June 2028."
+class_years: "Students must have a graduation date between December 2027 and June 2028"
 eligible: no
 location: New York, NY — on-site
 opens: 2026-08-03
@@ -118,3 +118,4 @@ None, and none is permitted. `status: unverified` bars a packet regardless of sc
   a known-closed door. **Deliberately did NOT drive a headless browser at the careers portal** —
   portal automation is barred by this board's hard rules, and the fact that it would have been
   convenient here is exactly when the rule matters.
+- 2026-09-19 — MIS-TRACKED, NOW SPLIT. This file's filename says 'sophomore' but its `role` held requisition **26011907**, whose stated window is 'December 2027 and June 2028' - class of 2028, correctly scored `eligible: no`. The class-year check was right; it was run against the wrong requisition. American Express runs BOTH tracks: **26011904 '2027 Sophomore Finance'** carries 'December 2028 and June 2029' = HIS class, same office, same 2026-09-30 11:55PM ET close. The eligible twin has never been on this board. It now is, at `amex-sophomore-finance-nyc-2027.md`, score 81, in the apply queue. THIS file is retained as the class-of-2028 record and re-titled with its requisition ID so the two can never be collapsed again. Close date re-verified first-party today (Oracle Recruiting, HTTP 200): ExternalPostedEndDate 2026-10-01T03:55:00Z = 2026-09-30 11:55PM ET. Oracle stores UTC - do NOT 'correct' this to 10-01.

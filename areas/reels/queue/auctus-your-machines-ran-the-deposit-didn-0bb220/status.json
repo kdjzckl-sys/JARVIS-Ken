@@ -1,0 +1,22 @@
+{
+  "id": "auctus-your-machines-ran-the-deposit-didn-0bb220",
+  "slug": "your-machines-ran-the-deposit-didn",
+  "title": "Your machines ran. The deposit didn't match.",
+  "brand": "auctus",
+  "template": "stat",
+  "platforms": [
+    "linkedin",
+    "instagram"
+  ],
+  "status": "rendered",
+  "caption": "They thought they had a shrinkage problem. They had a collection-to-deposit seam.\nThe route driver counts the machine collection the moment the bag is pulled, not at the chain's week-end bank reconciliation. One location's deposit runs short five collections running before anyone catches it, and the count sheet was never missing — it was signed and sitting in the same route driver's clipboard the whole time.\n→ @auctussystemsandops (//coingap)",
+  "hashtags": [
+    "#laundromat",
+    "#multilocation",
+    "#opsautomation",
+    "#agenticAI",
+    "#cashops"
+  ],
+  "createdAt": "2026-09-19T13:51:36.771Z",
+  "updatedAt": "2026-09-19T13:51:36.771Z"
+}

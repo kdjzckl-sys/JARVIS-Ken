@@ -154,3 +154,4 @@ align with this opportunity."*
   verbatim: *"Must be graduating in December 2027 or May/June 2028"* — class of 2028, `eligible: no`,
   `open` only under the 2026-09-03 Kenneth override. Jersey City, NJ. Requires a cover letter answering
   a stated prompt.
+- 2026-09-19 — Deadline RE-VERIFIED first-party, HELD. Verisk is NOT on Workday - it runs Oracle Recruiting Cloud at fa-ewmy-saasfaprod1.fa.ocs.oraclecloud.com (req 4682). Posting states verbatim 'Application deadline: Friday, Oct 2 @ 11:59pm ET'; the structured ExternalPostedEndDate is 2026-10-03T03:55Z, which is the same instant in UTC. Eligibility unchanged and still not his on the stated terms: 'Must be graduating in December 2027 or May/June 2028' = class of 2028. Score 52 stands (it already reflects the 2026-09-03 Kenneth override to apply regardless of the stated window).

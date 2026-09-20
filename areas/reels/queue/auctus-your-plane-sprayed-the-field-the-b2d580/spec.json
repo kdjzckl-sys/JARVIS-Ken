@@ -1,0 +1,21 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "Your plane sprayed the field. The invoice waited.",
+  "stat": {
+    "value": "Sprayed ≠ Invoiced",
+    "label": "Completed aerial applications matched to grower invoice, per field",
+    "imagePrompt": "dark cinematic crop duster aircraft on a rural airstrip at dusk, minimal, no faces, moody violet lighting, agricultural fields in soft background blur"
+  },
+  "outro": "Comment the last flight that sprayed the field but never made it onto an invoice. I'll send the flight-close trigger, the grower-invoice match, and the agent that runs it. (//cropgap)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought they had a pilot problem. They had a flight-log-to-invoice seam.\nThe pilot logs the application the moment the field's sprayed, not at the co-op's month-end billing run. Someone invoices the same 600-acre grower six flights running before anyone catches the miss, and the flight log was never missing — it was logged and sitting in the same dispatch app the whole time.\n→ @auctussystemsandops (//cropgap)",
+  "hashtags": [
+    "#agriculture",
+    "#agtech",
+    "#opsautomation",
+    "#agenticAI",
+    "#farmops"
+  ]
+}

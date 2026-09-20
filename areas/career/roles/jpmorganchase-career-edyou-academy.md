@@ -2,14 +2,14 @@
 employer: JPMorganChase
 role: Career.edYOU Academy
 lane: s-and-t
-status: open
+status: closed
 class_years: "Verbatim from the JPMC recsolu registration form: \"Career.edYOU Academy is a selective, virtual educational program designed for college sophomores (Class of 2029) currently pursuing a bachelors degree, studying in the United States, and interested in a career at JPMorganChase.\" Also: \"This experience will prepare you to succeed during the Summer 2028 Internship application process!\" NOTE: jpmorganchase.com states no class year at all - the Class of 2029 string exists ONLY on the ATS."
 eligible: yes
 term: "Semester-long, virtual, Fall 2026 — \"a syllabus of virtual sessions that will need to be completed in sequential order over the course of the semester\""
 location: Virtual
 opens: ""
-closes: 2026-09-18
-date_confidence: estimated
+closes: ""
+date_confidence: stated
 score: 84
 score_note: "Eligibility 35/35 — JPMorganChase's own page says 'designed for college sophomores in the United States' and that is the whole gate. Career vector 19/20: this is the compass north star, and the programme's stated purpose is preparation for the Summer 2028 internship application — his flagship cycle. Logistics 10/10, virtual. Timing 8/10, 12 days. CAPPED at 12/25 on edge fit and that is the honest number: 1,289 sophomores did this in 2025, it is an educational programme rather than a selective seat, and nothing about a founder profile makes him a better applicant to it. It is cheap optionality on the single most important employer on this board, not a credential."
 apply_url: https://jpmc.recsolu.com/app/collect/event/HgFqy1_UgpzWpb1C54nl3g/registration
@@ -23,7 +23,7 @@ ats: "pass (2026-09-02, standing) — FINANCE hard checks green: text layer 5,05
 reviewed: "2026-09-07"
 sourced: 2026-09-06
 applied: ""
-revisit: ""
+revisit: 2027-08-15
 ---
 
 # JPMorganChase — Career.edYOU Academy
@@ -329,3 +329,4 @@ worth less than the ten minutes it cost.**
   It stays at queue position 2 on that estimate. The honest framing is unchanged and worth
   repeating once: this is a **~6-minute registration with no cover letter and no essay**, and the
   cheapest way to stop owning an unverifiable date is to register and delete the question.
+- 2026-09-19 — CLOSED. First-party: jpmorganchase.com/careers/.../career-edyou, HTTP 200, 121,270 bytes, reads verbatim 'Registration is closed'. The registration portal (jpmc.recsolu.com) now returns a 529-byte empty Yello shell. HONEST LIMIT: the page states the STATE, not a DATE -- it publishes no close date at all, and it never did. The 2026-09-18 estimate this file carried was never corroborated first-party on any pass and CANNOT be confirmed or refuted now; all that is established is that registration was open on 09-17 and is shut on 09-19. `closes` is therefore emptied rather than back-filled with a date the source has never stated. This is the third role on this board to close inside an estimated window (PwC, Anthropic, edYOU) and the standing lesson holds: an estimated close date is a planning aid, never a deadline.

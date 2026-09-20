@@ -27,7 +27,7 @@ ats: ""
 reviewed: ""
 sourced: 2026-08-31
 applied: ""
-revisit: 2026-09-18
+revisit: 2026-09-29
 ---
 
 # Santander US — CIB Sophomore Summer Analyst Program
@@ -341,3 +341,4 @@ against a programme page that publishes four sentences would be inventing the po
   2026` while the hub serves `January 2027 - March 2027`. Two programmes, same failure, same
   domain. **Rule for this employer, now earned twice: on santander.com the Future Talents hub is
   the live store and the programme detail page is an archive.**
+- 2026-09-19 — RE-PROBED, still absent. Santander Workday {"searchText":"Sophomore"} -> total 0, second consecutive pass. CONTROL PROVES THE ENDPOINT WORKS: the same endpoint, same payload shape, returned total 105 for 'Corporate & Investment Banking' and total 2 for 'Summer Analyst' (including a live '2027 Investment Banking Summer Associate Program - New York', Req1613138). So total 0 is real absence, not a broken probe. The sophomore window is Sept-Oct 2026 and the prior cycle opened September 29 - that is now TEN days out. revisit moved to 2026-09-29, the anniversary.

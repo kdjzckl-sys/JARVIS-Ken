@@ -1,23 +1,38 @@
 # Berger → Walton letter — what changed and why
 
-**Built 2026-09-18.** Source: the forwarded chain from John Gaiters (Unity Management) carrying Richard Berger's draft letter to Alice Walton.
+**Built 2026-09-18. Continued 2026-09-19.** Source: the forwarded chain from John Gaiters (Unity Management) carrying Richard Berger's draft letter to Alice Walton.
+
+**Status: written, not sendable.** The prose is finished and measured. The send is blocked on four confirmations from Berger that nobody has asked him for yet — `10-email-gaiters.md` is that ask, send-ready as of 2026-09-20. The window that makes this approach worth anything opens **9 October 2026** and closes **29 March 2027**; the recommended send week is **13–16 October**. Working backward, Berger's answers are needed by **8 October**.
 
 Deliverables in this folder:
 
 | File | What it is |
 |---|---|
-| `06-letter-v5.md` | **The letter.** Plain markdown, for pasting into email. Supersedes `04`. |
-| `04-letter-final.md` | Prior version. Strategically identical, but flatter — it never describes the crystal. Kept for comparison. |
-| `letter.html` + `letter.css` | The typeset version. Print-first, US Letter, two pages. |
-| `berger-walton-letter.pdf` | Rendered PDF, ready to print on stationery. |
+| `10-email-gaiters.md` | **The send-ready note to John Gaiters** — subject line, recipients, plain-text body, nothing attached. Scores 0.0 on the slop layer. This is the thing to send today. |
+| `09-confirmations-ask.md` | **The blocker.** Four things Berger has to confirm, the reasoning and the per-item fallback behind `10`. **Nothing sends until this comes back.** |
+| `08-email-artoffers.md` | **The email that actually gets answered.** Dated to the Tiffany window, with the attachment gate and the follow-up sequence. Supersedes the email block inside `05`. |
+| `13-letter-v8.md` | **The letter.** v7 corrected against the three exhibits. Supersedes `11`. |
+| `plate/` + `exhibits/` | **The images**, split by job: `plate/01-specimen.jpg` is the object; `exhibits/` holds the *People* 1987 clipping and the Post note, which are evidence. |
+| `00-original-with-images.docx` | Berger's fuller draft as received, with the three exhibits embedded. The source of everything in this row block. |
+| `bin/letterlab/` | **The evidence gate.** `letterlab.py ledger` scores every claim by what the recipient can verify and exits non-zero while anything blocks. |
+| `11-letter-v7.md` | Prior version. v6 with a spine — the crystal formed unobserved, and it is being given to teach observation. Same facts, same strategy, 0.0 on the slop layer. Supersedes `07`. |
+| `12-plate-spec.md` | **The photograph plate — specified, empty.** What to ask Berger for, how it prints, and the standing rule that no substitute image is ever generated. |
+| `07-letter-v6.md` | Prior version. v5 plus one sentence naming the October exhibition. Supersedes `06`. |
+| `06-letter-v5.md` | Prior version. Identical but for that sentence; revert to it if the letter mails after ~1 November. |
+| `04-letter-final.md` | Older version. Strategically identical, but flatter — it never describes the crystal. Kept for comparison. |
+| `letter.html` + `letter.css` | The typeset version, **re-rendered to v7, dated 13 October 2026**. Print-first, US Letter, two pages. v6 kept as `letter-v6.html` + `letter-v6.css`. |
+| `berger-walton-letter.pdf` | Rendered PDF, **v7**, two pages, ready to print on stationery. v6 kept as `berger-walton-letter-v6.pdf`. |
 | `05-curator-route.md` | The variant aimed at the door that actually opens. **Read this before sending anything.** |
-| `scorecard.md` | The measurement pass — original vs. final, on the slop layer. |
+| `scorecard.md` | The measurement pass — original vs. final, on the slop layer. **Second pass appended 2026-09-19.** |
 | `01-draft-v1.md`, `02-letter.md`, `03-letter-v3.md` | Working drafts, kept for the audit trail. |
+| `00-original.md` | Berger's draft, as received. |
 | `JARVIS/wiki/raw/agents/ford/2026-09-18-alice-walton-donor-dossier.md` | The donor research this was built on. |
 
 ---
 
 ## Four things Berger has to confirm before this is mailed
+
+> **The ask is written and send-ready.** `10-email-gaiters.md` is the email itself; `09-confirmations-ask.md` carries the per-item fallback if an answer does not come back, and the 8 October deadline. What follows is the reasoning behind each of the four.
 
 The letter is written in his first-person voice about his own life, so his word is the right authority for it. But four claims could not be corroborated from outside, and one of them is now the letter's lead credential.
 
@@ -100,9 +115,82 @@ The rule applied throughout: **specifics beat adjectives.** Not "an extraordinar
 
 ---
 
-## What I would do next, if it were mine
+## The send sequence
 
-1. **Send it to a curator, not to Alice.** See `05-curator-route.md`. No documented case exists of a successful cold approach to Alice Walton personally. Crystal Bridges publishes an invited channel for exactly this inquiry. The realistic prize is a curator relationship, not a meeting with her.
-2. **Move in October.** *Nature Adorned* — the Tiffany show — runs **9 Oct 2026 to 29 Mar 2027**, on the explicit thesis of transforming "the nation's natural riches into objects of beauty and cultural significance," and it already contains the Arkansas Diamond and minerals from the permanent collection. A letter arriving in October that references that show by name was written by someone paying attention. A letter arriving in April is a cold email.
-3. **Lead with the loan, if the gift stalls.** The Zigras precedent is a private transaction plus an indefinite loan — the museum got the object without an accession decision. Crystal Bridges has already said yes to that structure once, for exactly this class of object. It has never publicly said yes to a gift of one.
-4. **Call (479) 418-5700.** There is no published gift-acceptance policy. Five minutes on the phone settles what an hour of searching could not.
+Each of these was a recommendation on 2026-09-18. Three of the four are now written; the dates are what remain.
+
+| When | Move | Where it lives | State |
+|---|---|---|---|
+| **now** | Send the confirmations ask to John Gaiters | `10-email-gaiters.md` | **send-ready, unsent — this is the blocker** |
+| **now** | **Ask John Gaiters for an introduction.** Unity is based in Fayetteville, the conference runs in Rogers, eight miles from the museum, and he is a University of Arkansas alum. Nothing else in this folder has a warm path | `10-email-gaiters.md` (same email, last paragraph) | **send-ready, unsent** |
+| **now** | Call **(479) 418-5700**. There is no published gift-acceptance policy, and five minutes on the phone settles what an hour of searching could not | — | not done |
+| **now** | One call to NMNH Mineral Sciences confirms the Smithsonian placement and the Fontainebleau record | — | not done |
+| **by 8 Oct** | Berger's four answers back; photographs and specs in hand | — | blocked |
+| 9 Oct | *Nature Adorned* opens | — | fixed date |
+| **13–16 Oct** | Email `artoffers@crystalbridges.org`, and mail the letterpress letter the same week | `08-email-artoffers.md` · `11-letter-v7.md` | ready, pending the four answers and a v7 re-render |
+| ~6 Nov | Follow-up #1 if silent | `08-email-artoffers.md` | drafted |
+| early Dec | Follow-up #2, or stop | — | — |
+| 29 Mar 2027 | The hook expires | — | fixed date |
+
+**The realistic prize is a curator relationship, not a meeting with Alice Walton.** No documented case exists of a successful cold approach to her personally. Run both channels in the same week: the email is the thing that gets answered, the letter is the thing that gets remembered if it ever reaches her.
+
+**Lead with the loan if the gift stalls.** The Zigras precedent put the Holy Grail on campus through a private transaction plus an indefinite loan, with no accession decision required. Crystal Bridges has said yes to that structure once for exactly this class of object. It has never publicly said yes to a gift of one.
+
+---
+
+## The blanks — what is filled and what is not
+
+| Blank | State | Source |
+|---|---|---|
+| `[ mailing address ]` | **filled** — Alice L. Walton Foundation, P.O. Box 1860, Bentonville, Arkansas 72712 | ALWF Form 990 address, corroborated on Cause IQ and GuideStar. Foundation phone (479) 464-1570 |
+| `[ email ]` | **filled** — rb.masterpiecesoftheearth@gmail.com | Footer of Berger's own site, `masterpiecesoftheearth.world/legacy/`. Rendered lowercase; the footer is otherwise uppercase |
+| `[ telephone ]` | **still blank** | No phone published on either of his domains. His to supply, and not something to source from a people-search |
+| `[ size · weight · number of terminations ]` | **still blank, deliberately** | Only Berger has these. Inventing plausible numbers for a specific physical object in a gift offer is the one thing this whole folder exists to prevent |
+
+Two notes on what got filled.
+
+**The domain checks out.** `masterpiecesoftheearth.world` is live and is his. The splash page is thin, but `/legacy/` carries the collection and the contact address, and a second domain, `TheRichardBergerCollection.com`, is referenced from it.
+
+**The address is correct and is still a triage door.** P.O. Box 1860 is the address the Alice L. Walton Foundation publishes, and the foundation declines unsolicited proposals as stated policy; her personal giving routes through Walton Personal Philanthropy Group. Mailing there is right — it is her published address and the letter has to go somewhere — but it is the reason the email to `artoffers@crystalbridges.org` runs the same week and is the channel with the real odds. The museum's own street address, **600 Museum Way, Bentonville, AR 72712**, is the alternate if you would rather the letter land on the campus than in a foundation mailbox.
+
+---
+
+## What changed on 2026-09-19
+
+1. **The October hook is in the letter.** One sentence in the Holy Grail paragraph now names the Tiffany show and the Arkansas Diamond. It is the cheapest available proof that the writer read past the museum's front page, and it pre-argues the letter's own thesis in the museum's words rather than Berger's. `07-letter-v6.md` carries a tense table — the sentence has a shelf life and reverts to v5 after about 1 November.
+2. **The email was rewritten and, for the first time, measured.** The version drafted inside `05-curator-route.md` scored **98.8 on the slop layer, p89 — sloppier than Berger's own original draft**. The letter had been polished to 0.0 across four rewrites; the email, which is the artifact with the higher chance of reaching a human, had never been scored at all. It is now 0.0. See the second pass in `scorecard.md`.
+3. **The blocker became a document.** The four unconfirmed claims sat in this README as analysis for a day. They are now a note addressed to the person who can resolve them, with a deadline and a written fallback for each, so that a thin answer produces a cut rather than a delay.
+4. **The typeset letter and PDF were re-rendered to v6**, dated 13 October 2026, still two pages.
+6. **John Gaiters' contact went in, and with it the one warm path in the whole approach.** His direct line is `john@unitymanagement.co`. More usefully: Unity Management is headquartered in Fayetteville and ran its 2024 conference in Rogers, eight miles from Crystal Bridges, and he is a University of Arkansas alum. The plan up to now was a cold letter to a foundation that declines unsolicited proposals plus a cold email to a staff mailbox. The note to him now asks whether he knows anyone at the museum, the foundation or the medical school. Adjacency is not access and an Arkansas degree is not a relationship with Alice Walton — but it costs one sentence to ask.
+5. **Two of the four blanks were filled from primary sources** — the recipient address and Berger's email. The telephone and the specimen's numbers remain blank and remain his to supply. See the table above.
+
+---
+
+## What changed on 2026-09-20
+
+1. **The blocker became an email.** `09-confirmations-ask.md` held the note to John Gaiters inside a page of analysis, which is not a thing you can send. `10-email-gaiters.md` is the email on its own — recipients, subject, plain-text body, no attachment — and `09` is now the reasoning behind it. Nothing in the substance changed. **It is still unsent, and it is still the only thing standing between this folder and a mailed letter.**
+2. **It was scored before it went out, not after.** 757 words, **0.0 on the slop layer, p5, zero tells firing** — level with the letter and the artoffers email. Four wordiness hits, which are reported and not scored. The 09-19 lesson was that the artifact with the best chance of reaching a human had never been measured; this one was measured first.
+3. **Nothing else moved.** The three phone calls are still not made, and Berger has still not been asked. **18 days to the 8 October deadline.**
+
+---
+
+## What changed on 2026-09-20 — second pass
+
+1. **v7: the letter got the spine it was missing.** v6 opened on a crystal that grew in the dark with nobody watching and closed on a man who did not become a doctor. Those are the same idea and the letter never said so. v7 braids them: *"The thing grew for three hundred million years with nobody watching it. It would be a fair ending if what it did with the rest of its time was teach people how to look."* One other line does real work — **"A patient does not arrive with wall text either"** — which lands in six words an analogy v6 spent a sentence gesturing at. `Here is what mine is for.` was cut as scaffolding.
+2. **No facts moved.** Every credential, the blank, the disclosure, the Holy Grail concession, the Bentonville offer, the tense table — identical to v6. **730 words, 0.0 on the slop layer, p5, zero tells.** Lexical variety rose against the other artifacts in the folder (distinct-2 0.90).
+3. **The photographs do not exist.** No images have been supplied, and none were invented. `12-plate-spec.md` specifies the five shots, the plate, and the wiring, and carries the standing rule: **no generated or substitute image, ever.** A rendered crystal inside an offer of a real crystal would undo the reason this folder was rebuilt. The enclosure line at the foot of v7 is conditional and is cut with the plate if the photographs never come.
+4. **The PDF and the typeset HTML were re-rendered to v7**, still dated 13 October, still two pages. v6 is kept beside them as `letter-v6.html`, `letter-v6.css` and `berger-walton-letter-v6.pdf`.
+5. **v7 first rendered to three pages, and the fix was typographic rather than editorial.** Body leading went 1.55 → 1.48, paragraph spacing 11pt → 9pt, lead paragraph 1.56 → 1.5 and its trailing space 18pt → 14pt. No prose was cut to make it fit. **Note for anyone editing this stylesheet: the `.sheet` padding does nothing in print** — the print media query zeroes it and `@page { margin: 0.9in 1.25in 0.8in }` governs the printed margin. Leading and paragraph spacing are the only real levers.
+
+---
+
+## What changed on 2026-09-20 — third pass, and the one that mattered
+
+**Three exhibits arrived**, embedded in a fuller version of Berger's own draft (`00-original-with-images.docx`). They are now split by job: the specimen photograph is a **plate** image, the other two are **evidence**. They moved the blocking count from five to two — and they caught a sentence four rounds of polish had missed.
+
+1. **"It is water-clear" was false, and it was in paragraph two.** `plate/01-specimen.jpg` shows a cream-to-amber cluster, iron-stained through the seam, internally fractured, with frosted faces. One point near the top is genuinely transparent. The mass of the piece is not. **"Water-clear" is a term of art and a curator comparing the letter to the enclosed photograph would have caught it in four seconds.** v8 describes what the photograph shows instead. This is the whole argument for the plate: the picture disciplines the prose.
+2. **The cathedral is back, and it is now the best-sourced sentence in the letter.** It was cut in v4 for having no evidence. *People Weekly*, 15 June 1987 — "Crystal dealer Richard Berger gave this one-ton quartz to a New York cathedral, which displays it to 'glorify God's creation.'" **The evidence had existed the whole time.** Reinstated as only what the caption carries: not St. John the Divine, not a high altar, not Arkansas — those three stay cut.
+3. **The Smithsonian sentence came down to what the Post note says.** The note is real but it is a retyped quote on a grey slide, not a scan, and it is internally datable to autumn 2017. It does not say three, does not say Harry Winston Gallery, does not say Hope Diamond. It says the Smithsonian **acquired** pieces from him and they became "some of the most familiar and favorite icons for our millions of annual visitors." v8 claims that and no more.
+4. **The specimen is large.** A hand is in frame — the cluster reads roughly 2.5–3.5 feet across. Not a cabinet specimen. That supports the Bonhams comparable and it is why "I will bring it to Bentonville" is a real offer with real freight behind it. **It still does not fill the blank.**
+5. **Harvard is now the only unbacked institutional claim left**, and nothing in the docx touches it. The gate reads NOT SENDABLE on two items: the Harvard line and the empty specs.
+6. **The letter is 10pt now, and that was a tradeoff, not a preference.** v8 runs 821 words against v7's 726. It went to three pages and four separate typographic passes did not pull it back — the letter was already at the ceiling of two pages. Shortening the cathedral paragraph (the evidence moved to the plate, where it belongs) recovered some of it; the last of it came from 10.5pt → 10pt. **Three live alternatives if that reads too dense: accept three pages, cut ~80 words, or go back to 10.5pt and let it run long.**

@@ -1,6 +1,6 @@
 # Lessons
 
-<!-- reflect-artifact: 2026-09-14-map-is-not-the-territory-model-failure-modes.md|26467|20260914145934 -->
+<!-- reflect-artifact: 2026-09-18-alice-walton-donor-dossier.md.best.bak|10421|20260918230702 -->
 ## Lessons (newest first)
 - [les-00005] helpful=0 harmful=0 seen=2026-09-09 [2026-09-09] Financial dossiers on companies that report in a non-USD currency or a non-calendar fiscal year should carry an explicit normalization note stated before any figures, naming the specific comparison error it prevents - evidenced by the BMO brief's "Currency note" (all figures CAD) and "Fiscal year note" (FY ends Oct 31; "do not compare BMO's 2025 to a US bank's calendar 2025 without saying so out loud"), both placed immediately after the title and before the first data table.
 - [les-00004] helpful=0 harmful=0 seen=2026-09-06 [2026-09-06] Reference-quality items in an agent brief should be split by verification tier (Bloomberg-published doc vs teaching materials vs unconfirmed), with the unconfirmed ones named as such rather than silently omitted or asserted - evidenced by 2a's three-way split of Bloomberg mnemonics, where `QR`, `VAP`, `BLOT`, `IOIA`, `MSG` are explicitly listed as "could NOT verify - do not present as fact" alongside the confirmed and teaching-source tiers, rather than being dropped or blended into the verified table.

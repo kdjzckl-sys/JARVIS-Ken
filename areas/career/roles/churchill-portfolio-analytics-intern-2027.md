@@ -412,3 +412,4 @@ returned.** Do not paper over it — they will find out in fifteen seconds.
   > one is worse than no number: it reads as corroboration.**
   Days now live in exactly one place - the countdown table, recomputed every pass. **The packet
   header states the close DATE, which does not decay, and never a duration, which does.**
+- 2026-09-19 — Deadline RE-VERIFIED first-party, HELD — FOURTH convergent reading. TIAA Workday CXS (HTTP 200, 12,723 bytes): endDate **2026-09-23**, unchanged across 09-15 / 09-16 / 09-17 / 09-19, and the countdown widget now reads **'3 days left to apply'**, which from today resolves to **2026-09-22**. canApply: true. The two artifacts have now disagreed by exactly one day on four consecutive readings, which is the ordinary Workday end-of-window-exclusive offset and not a moving date. **Work to 09-22.** This is now the nearest live item on the board and the only one inside a week.

@@ -1,0 +1,21 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "Your tech fixed the cooler. Billing never closed.",
+  "stat": {
+    "value": "Repaired ≠ Invoiced",
+    "label": "Completed cooler repairs matched to client invoice, per unit",
+    "imagePrompt": "dark cinematic technician servicing a commercial walk-in cooler compressor unit at night, minimal, no faces, moody violet lighting, tablet on cart nearby"
+  },
+  "outro": "Comment the last cooler repair that closed but never got billed. I'll send the ticket-close trigger, the invoice match, and the agent that runs it. (//coolergap)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought they had a technician problem. They had a repair-close-to-invoice seam.\nThe tech closes the repair ticket the moment the cooler's running again, not at the shop's month-end reconciliation. Someone invoices the same regional grocery chain seven repairs running after the ticket closed, and the repair note was never missing — it was logged and sitting in the same service-tech tablet the whole time.\n→ @auctussystemsandops (//coolergap)",
+  "hashtags": [
+    "#commercialrefrigeration",
+    "#fieldservice",
+    "#opsautomation",
+    "#agenticAI",
+    "#restaurantequipment"
+  ]
+}
