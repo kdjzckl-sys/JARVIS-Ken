@@ -269,3 +269,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-09-21 10:21] structuro ran — JARVIS/wiki/raw/agents/structuro/2026-09-21-weekly-review.md (turns=17, cost=$0.6559)
 [2026-09-21 10:26] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-09-21-markets-open.md (turns=8, cost=$1.5636)
 [2026-09-21 10:29] ford ran — JARVIS/wiki/raw/agents/ford/2026-09-21-stoicism-vs-existentialism-agency.md (turns=7, cost=$5.6752)
+- [2026-09-21 11:03] We say the internal converges to.
