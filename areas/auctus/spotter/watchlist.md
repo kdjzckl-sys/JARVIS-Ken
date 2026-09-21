@@ -23,7 +23,7 @@ Sean Purvis / Sureflow Automation — @seanpurvis.ai · sureflowautomation.com �
 # Artisan AI (artisan.co) — AI BDR "Ava" / AI employees for DFY outbound sales automation; $250/mo+; $35M raised; Jordan Belfort partnership — COVERED 2026-08-17
 # Liam Ottley / Morningside AI (@liamottley, morningside.ai) — DFY AI agent builds for businesses; 200K+ YouTube subs teaching AI automation agency building; hands-on delivery agency — COVERED 2026-08-24
 
-Vendasta (vendasta.com) — AI Workforce + white-label DFY digital services platform for local businesses through agency partners; 250+ rebrandable services
+# # Vendasta (vendasta.com) — AI Workforce + white-label DFY digital services platform for local businesses through agency partners; 250+ rebrandable services — COVERED 2026-09-21 — COVERED 2026-09-21
 
 ## Auto-refilled 2026-08-24
 GoHighLevel (gohighlevel.com) — white-label CRM + AI automation platform powering thousands of DFY agency deliveries; $1.4B valuation; the dominant infrastructure layer every peer in this queue either builds on or competes against

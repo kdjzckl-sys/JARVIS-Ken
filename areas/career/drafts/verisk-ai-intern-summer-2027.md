@@ -6,12 +6,12 @@ role_status: open
 eligible: no
 score: 52
 closes: 2026-10-02
-days_left: 13
+days_left: 11
 apply_url: https://fa-ewmy-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/4682
 cv_variant: "AI FOUNDER"
 cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - AI FOUNDER.pdf"
 source_role_file: areas/career/roles/verisk-ai-intern-summer-2027.md
-generated: 2026-09-19
+generated: 2026-09-21
 review: pending
 reviewed_on: ""
 submitted: ""

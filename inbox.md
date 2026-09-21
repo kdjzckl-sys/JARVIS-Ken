@@ -290,3 +290,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-09-21 12:19] vision ran — JARVIS/wiki/raw/agents/vision/2026-09-21-judge-pipeline-injection-fencing-role-separation.md (turns=17, cost=$6.1777)
 - [morning-digest] JARVIS/wiki/raw/agents/chairman/morning-digest-2026-09-21.md — overnight fleet rollup
 [2026-09-21 13:35] chairman ran — JARVIS/wiki/raw/agents/chairman/morning-digest-2026-09-21.md (turns=18, cost=$0.967)
+- [2026-09-21] **MODEL PIN DEAD.** DEAD SEATS: nissan, aston, extro, pagani, mercedes, lambo, kenny, bolt - these Hermes seats have no working model. Run /models probe then /models bench. Detail: runtime/modellab/pin-check.log

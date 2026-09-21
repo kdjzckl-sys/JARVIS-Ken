@@ -11,7 +11,7 @@ apply_url: https://jobs.ashbyhq.com/newform/c3902487-fecc-4a9d-a7da-ee13f82161e4
 cv_variant: "SALES"
 cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - SALES.pdf"
 source_role_file: areas/career/roles/newform-bd-intern.md
-generated: 2026-09-19
+generated: 2026-09-21
 review: pending
 reviewed_on: ""
 submitted: ""

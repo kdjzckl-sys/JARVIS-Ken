@@ -11,7 +11,7 @@ apply_url: https://job-boards.greenhouse.io/gardacp/jobs/6163540004
 cv_variant: "BUY SIDE"
 cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - BUY SIDE.pdf"
 source_role_file: areas/career/roles/garda-credit-trading-analyst-intern-s2027.md
-generated: 2026-09-19
+generated: 2026-09-21
 review: pending
 reviewed_on: ""
 submitted: ""

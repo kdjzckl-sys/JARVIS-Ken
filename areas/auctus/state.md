@@ -54,3 +54,13 @@ _lambo update 2026-09-11_
 
 ## Recent context (added)
 2026-09-11 — Keel Phase-0 dial window closed. Gate scoring deferred to Kenneth Mon 09-14. Scorecard in lambo log.csv row 09-11.
+
+---
+_inbox-processor update 2026-09-21_
+
+## Open threads (added)
+- **All Jersey MLS public Broker Search** — `alljerseymls.com/broker-search/` exposes named brokers against firms, no auth. Highest-value unworked source in the real-estate lane (same class as Realtor-board "Our Leadership" rosters). Worth a one-time scraper pass, not a per-run sweep. Note from 2026-09-21 BMW RE run.
+- **NY zero structural cap** — `appsext.dos.ny.gov` (NY DOS licence search) is Imperva-blocked from this box, same shape as NJ REC/DOBI. Every vertical needing a licensee registry is NJ-only until the browser-use harness covers both. Not a bad-run artefact — a structural footprint cap on the NY half.
+
+## Recent context (added)
+2026-09-21 — BMW RE lane overran its $8/day sub-budget (~$20/run, cause: discovery fan-out with two parallel subagents). Lane shipped 7/15 leads. Decide: cap fan-out or raise sub-budget (see inbox [DECIDE]).
