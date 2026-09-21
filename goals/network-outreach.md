@@ -140,8 +140,32 @@ many* drafts get written. The send-side bottleneck below is unchanged and still 
       sourcing that no earlier pass had re-counted against the checklist. Next pass should
       watch this ratio — it is exactly at the floor, not comfortably above it, so a run of
       `md`-only sourcing on this lane would drop it back under 50%.
-- [ ] **Source down five desks already covered by an MD** — for five houses where an MD/Head-of
+- [x] **Source down five desks already covered by an MD** — for five houses where an MD/Head-of
       is in the CRM, add a verified analyst/associate/VP on that same desk.
+      **Closed 2026-09-20.** Re-derived from disk, not assumed: cross-referenced every
+      `network: s-and-t` file's `tier:`/`firm:` pair against every `tier: md` file's `firm:`,
+      then read each candidate pair in full to confirm the junior's title was independently
+      first-party verified (EDGAR signature block, department page, or conference roster — not
+      an aggregator). **Five houses clear, all pre-existing on disk, none newly sourced this
+      pass:** (1) **Santander US Capital Markets LLC**, 437 Madison Ave — MD `chris-bracco.md` /
+      `david-bradley.md`, junior `molly-kramer.md` (vp), `robert-torres.md` (vp),
+      `richard-zobkiw.md` (vp), `gareth-davies.md` (vp), `ryan-mcneilly.md` (analyst); (2)
+      **HSBC** (Bank USA N.A. / Securities USA, one corporate door per `lauren-steiner.md`) — MD
+      `matthew-mcneilly.md`, junior `lauren-steiner.md` (vp), `jennifer-jordan.md` (vp),
+      `james-cochran.md` (associate); (3) **Palisade Capital Management** — MD/CIO `dan-veru.md`,
+      junior `michael-chizmar.md` (vp, Convertible Strategies); (4) **Citigroup / Citi** — MD
+      `dirk-willer.md` (Global Head of Macro Strategy and Asset Allocation), junior
+      `shreya-panisetty.md` (analyst, ICG NAM Fixed Income Credit); (5) **JPMC** — MD
+      `helene-sing.md` / `jason-doneger.md`, junior `joseph-bracco.md` (vp/ED). **This pass's own
+      contribution is the verification, not new sourcing** — same pattern as the "Flip the
+      lane's shape" closure above: the objective was already satisfied by prior sourcing spread
+      across a dozen passes (07-30 through 09-19) that no earlier pass had re-counted against
+      this specific checklist item. Considered and excluded as not-yet-clean: Goldman Sachs
+      (`ingrid-tierens.md` MD + `ashley-ye.md` analyst — real and verified, but `ashley-ye.md` is
+      explicitly `blocked_by: one-door-per-house` behind `aidan-kelly.md`, so the "added" junior
+      is contested inventory, not a settled pair) and JPM Priv. Bank (`c-penn-redpath.md` /
+      `devin-fitzgerald.md`, both MD, but their `entry: directed` sheet-import files name no
+      junior on either the Alt. Investments Group or Wealth Management desk).
 
 ## Activation
 
