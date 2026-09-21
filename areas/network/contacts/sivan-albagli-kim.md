@@ -9,9 +9,9 @@ how_met: school
 status: cold
 sourced: 2026-09-06
 first_touch: ""
-planned_first_touch: ""
+planned_first_touch: 2027-02-01
 last_touch: ""
-next_touch: ""
+next_touch: 2027-02-01
 priority: high
 pirate_overlap: false
 # Channel block
@@ -36,14 +36,10 @@ source_urls:
 
 # Sivan Albagli-Kim
 
-> **STAGED — NO DRAFT.** `blocked_by: channel-unsolved` — a different block than the
-> rest of `faculty` (`send-queue-throughput`). Per `goals/network-outreach.md` §Read
-> First (33)'s standing rule, a newly-sourced person gets a first-touch draft same
-> pass (not padding, since the backlog can't grow from someone who didn't exist in
-> the CRM an hour ago) — but that rule presumes a real channel exists to draft
-> *into*. Hers doesn't, yet: no plain-text email found anywhere first-party (see
-> Channel below). Drafting into an unconfirmed channel would mean guessing an
-> address to send the draft to, which `README.md` forbids outright. Not drafted.
+> **DRAFTED 2026-09-20.** Channel unblocked 2026-09-17 (see ✅ UNBLOCKED below);
+> first touch written this pass — see §Draft. `Channel — NOT SOLVED` below is
+> kept as-is for audit (it documents real retrieval attempts before the
+> Cloudflare decode), not because it is still true.
 
 ## Gate fields — all five PASS.
 
@@ -138,6 +134,82 @@ three SHU addresses in 14 that break that format. The block was correct to refus
 **No draft exists yet** — the file was never drafted precisely because there was nothing to draft
 into. That is now the open work.
 
+## Draft — first touch (email, send 2027-02-01)
+
+**Channel:** `sivan.albaglikim@shu.edu` — decoded 2026-09-17 from the Cloudflare
+`data-cfemail` payload on her own SHU profile (`shu.edu/profiles/albaglsi.html`),
+per `les-00016`. First-party, not constructed, not an aggregator guess.
+Body is 88 words (`len(text.split())`-derived, per `les-00021` — recomputed
+from the literal string below, not eyeballed), no character ceiling.
+
+**Hook expiry: NONE.** The hook is her stated research area (knowledge-graph
+frameworks that surface decision-support questions while keeping a human in
+final control) — a structural fact about her current research line, not an
+event or a decaying counting number. **Re-verify her SHU profile before sending
+if this slips past 2027-06-01** (semester-shaped currency line, same standard
+as `adam-warner.md`).
+
+**Prerequisites to send: NONE.** Channel resolved above; no address to
+construct, no platform choice (faculty channel is always school email, never
+LinkedIn, per `README.md`). No Seton Hall degree found for her in any source —
+she joined as faculty, not as an alumna — so no `pirate` alumni-ask collision;
+`pirate_overlap: false` already reflects this.
+
+**Evidence:**
+
+- research pattern — "the framework only suggests questions based on a mass of
+  data points and the physician must then make the ultimate decision" —
+  `shu.edu/arts-sciences/news/artificial-intelligence-scholar-joins-seton-hall-faculty.html`
+  (retrieved 2026-09-06)
+- open to undergrad collaboration — same page, "welcomes collaborations with...
+  undergraduate students" (retrieved 2026-09-06)
+
+**Subject:** A question about keeping the human in control of a knowledge graph's suggestions
+
+> Professor Albagli-Kim —
+>
+> Kenneth Lionel, B.S. Mathematical Finance, class of '29. I read the Seton
+> Hall announcement on your work building knowledge-graph frameworks that
+> surface questions from messy data while leaving the final call to the human
+> in the loop — the physician example specifically.
+>
+> One question, from someone interested in decision-support more broadly: how
+> do you decide which questions the framework surfaces, so the person stays
+> genuinely deciding rather than just confirming what the graph already
+> implies? I'd rather hear the real tradeoff from you than guess at it.
+>
+> Kenneth Lionel
+> B.S. Mathematical Finance '29
+
+**Trade check.** One question about her own research design, answerable in a
+few sentences, no meeting ask, no recommendation ask — same shape as
+`adam-warner.md`. Hook quarantine held: no mention of Auctus or Alt. Ego on
+touch one, per this file's own Notes section below.
+
+**Honesty check.** Both claims (the human-in-the-loop framework description,
+the undergrad-collaboration invitation) are verbatim off the one first-party
+announcement page fetched 2026-09-06. Nothing about her unpublished work,
+specific datasets, or current projects is claimed.
+
+**Why 2027-02-01:** `faculty` cadence is semester-shaped, not elapsed-days
+(`README.md`) — never at finals (mid-December), never over winter break, early
+in a term. Spring 2027 classes begin **Wednesday, January 20, 2027** (verified
+first-party: `shu.edu/academics/academic-calendar.html`, fetched 2026-09-20).
+2027-02-01 is 12 days into the term — clear of first-week add/drop churn,
+well before midterms or spring registration. Full `faculty`-lane `next_touch`
+sweep at write time (`les-00011`): 09-21 (Milano), 09-28 (Schild), 10-06 (Xu),
+10-13 (Saccoman), 10-20 (Holtzman), 11-03 (Kahl), 11-17 (Scherreik), 12-01
+(Warner), 12-15 (Viswanathan, latest) — 2027-02-01 is 48 days clear of the
+latest fall date, no collision.
+
+## Follow-up trigger
+
+**No chase email** — `faculty` lane rule, no exceptions (same as every other
+faculty file). If no reply within 10 days, no second message; a future pass
+can note office hours if a schedule is ever published.
+
+**If she replies:** 24-hour rule.
+
 ## Touchpoints
 
 - 2026-09-06 — Sourced by extro. Department roster then her own SHU profile then
@@ -152,6 +224,13 @@ into. That is now the open work.
   redacted-guess address explicitly rejected. **Still `blocked_by:
   channel-unsolved` — genuinely no published channel exists, not a Kenneth-side
   call.**
+- 2026-09-17 — Channel unblocked: Cloudflare `data-cfemail` payload on her own
+  SHU profile decoded to `sivan.albaglikim@shu.edu` (`les-00016`). No draft
+  written yet this pass.
+- 2026-09-20 (goal-run pass) — Drafted first touch. Verified Spring 2027 term
+  start first-party (`shu.edu/academics/academic-calendar.html`) rather than
+  assuming a date, ran the full faculty-lane `next_touch` collision sweep, and
+  staged the message for 2027-02-01. No contact made; nothing sent.
 
 ## Notes
 
