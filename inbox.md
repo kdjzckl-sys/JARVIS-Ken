@@ -265,3 +265,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-09-20 19:24] learned ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\learned\2026-09-20T19-05-52.log) (turns=12, cost=$0.9963)
 - [2026-09-21 09:18] Next station is New York Broad Street. I'm leaving the train. Please watch the gap.
 [2026-09-21 10:18] extro FAILED — no deliverable at JARVIS/wiki/raw/agents/extro (cost $2.27, turns=3, see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\extro\2026-09-21T09-25-35.log)
+[2026-09-21 10:18] pirate FAILED — no deliverable at JARVIS/wiki/raw/agents/pirate (cost $1.64, turns=4, see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\pirate\2026-09-21T09-35-41.log)
