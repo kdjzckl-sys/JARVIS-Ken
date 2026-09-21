@@ -291,7 +291,8 @@ def markets(pt=FIT_DEFAULT, drop=("shufin", "prim", "stillman"), hsf="markets",
     Stanley Early Insights, Deutsche Bank FIC, Blackstone Future Leaders.
 
     RESTRUCTURED 2026-09-21 (Kenneth) to two content sections: Professional
-    Experience, then Projects & Extracurricular Activities. This replaces the
+    Experience, then Extracurricular Activities & Projects -- the same two headings,
+    spelled the same way, as FINANCE and IB. This replaces the
     relevance-grouped layout that led with "Markets & Investment Experience" --
     one heading over Hall Street Fund, the FOMC model, the trading-floor sim,
     Point72 and High Finance Club, none of which are employers. The new shape is
@@ -380,19 +381,37 @@ def markets(pt=FIT_DEFAULT, drop=("shufin", "prim", "stillman"), hsf="markets",
         role(r, C.PRIM, C.PRIM_B["short"])
     if "shufin" not in drop:
         role(r, C.SHU_FIN, C.SHU_FIN_B["short"])
-    r.section("Projects & Extracurricular Activities")
+    # Heading spelled exactly as on FINANCE and IB. It read "Projects &
+    # Extracurricular Activities" until 2026-09-21; the same section under two names
+    # across three pages is the kind of drift a screener reading two of them notices.
+    r.section("Extracurricular Activities & Projects")
     # HSF leads this section for the reason in the docstring: on a markets page the
     # fund research is the pitch. It lost the top of the page in the 09-21 restructure;
-    # it did not lose the top of its own section.
+    # it did not lose the top of its own section. It is the one entry here placed
+    # against its date -- High Finance Club starts a month later -- and the officer
+    # seat plus the fund research is why.
     role(r, C.HSF, C.HSF_B[hsf])
+    # Ongoing organizations, then dated one-off work, newest first. Same shape as the
+    # FINANCE and IB pages so the three read as one set.
+    #
+    # High Finance Club sits HERE, not under a Leadership heading. The first build
+    # of this page put it under Leadership and the rendered PDF gave it away: with
+    # HSF moved up into this section, Leadership held High Finance Club alone --
+    # and "M&A Analyst, Oil & Gas; Mentorship Program Mentee" is an analyst seat and
+    # a mentee seat, neither of which is leadership. A section heading asserting
+    # otherwise is a claim, and it was not a true one. The oil & gas transaction
+    # analysis is sector investment work, so it belongs in this section on merit.
+    # Caught by rasterizing the PDF; every text-level check passed.
+    role(r, C.HFC, C.HFC_B[hfc])
     if "stillman" not in drop:
         role(r, C.STILLMAN, C.STILLMAN_B["markets"])
     if "fomc" not in drop:
-        # The rates model leads the non-employer evidence on this page. A markets desk
-        # reads "here is a reaction function, here is what it gets wrong, and here is
-        # the baseline it has to beat" as the closest thing a sophomore can show to the
-        # actual job -- which is the stated reason it was extracted into its own repo
-        # (decisions/2026-09-18-fomc-extracted-standalone.md).
+        # The rates model leads the DATED work on this page -- it led the whole
+        # non-employer block before the 09-21 restructure put the ongoing seats above
+        # it. A markets desk reads "here is a reaction function, here is what it gets
+        # wrong, and here is the baseline it has to beat" as the closest thing a
+        # sophomore can show to the actual job -- which is the stated reason it was
+        # extracted into its own repo (decisions/2026-09-18-fomc-extracted-standalone.md).
         role(r, C.FOMC, C.FOMC_B[fomc])
     if "tfloor" not in drop:
         # Microstructure sits directly under the rates model because the two answer
@@ -403,15 +422,6 @@ def markets(pt=FIT_DEFAULT, drop=("shufin", "prim", "stillman"), hsf="markets",
         # that went unnoticed for thirteen days.
         role(r, C.TFLOOR, C.TFLOOR_B[tfloor])
     role(r, C.P72, C.P72_B["short"])
-    # High Finance Club sits HERE, not under a Leadership heading. The first build
-    # of this page put it under Leadership and the rendered PDF gave it away: with
-    # HSF moved up into this section, Leadership held High Finance Club alone --
-    # and "M&A Analyst, Oil & Gas; Mentorship Program Mentee" is an analyst seat and
-    # a mentee seat, neither of which is leadership. A section heading asserting
-    # otherwise is a claim, and it was not a true one. The oil & gas transaction
-    # analysis is sector investment work, so it belongs in this section on merit.
-    # Caught by rasterizing the PDF; every text-level check passed.
-    role(r, C.HFC, C.HFC_B[hfc])
     skills(r, C.SKILLS_TECHNICAL)
     return r.save(os.path.join(OUT, "Lionel, Kenneth Resume - S&T.docx"))
 
@@ -447,13 +457,17 @@ def banking(pt=FIT_DEFAULT, drop=("prim",), hfc="full"):
         role(r, C.PRIM, C.PRIM_B["short"])
     if "shufin" not in drop:
         role(r, C.SHU_FIN, C.SHU_FIN_B["short"])
+    # Ongoing organizations, then dated one-off work -- identical order to FINANCE.
+    # Stillman ran LAST here until 2026-09-21, below two Oct 2025 case studies while
+    # the same entry ran second on FINANCE. Nothing argued for the difference; it was
+    # drift, and a reader holding both pages sees it.
     r.section("Extracurricular Activities & Projects")
     role(r, C.HFC, C.HFC_B[hfc])
+    if "stillman" not in drop:
+        role(r, C.STILLMAN, C.STILLMAN_B["full"])
     role(r, C.P72, C.P72_B["short"])
     if "crowe" not in drop:
         role(r, C.CROWE, C.CROWE_B["short"])
-    if "stillman" not in drop:
-        role(r, C.STILLMAN, C.STILLMAN_B["full"])
     r.section("Leadership")
     role(r, C.HSF, C.HSF_B["short"])
     skills(r, C.SKILLS_TECHNICAL)

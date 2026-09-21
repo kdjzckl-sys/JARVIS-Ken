@@ -17,7 +17,7 @@ both written by `fit.py`).
 | Variant | Leads with | Use for |
 |---|---|---|
 | **MASTER** | Everything, chronological | General applications, the file you keep current |
-| **S&T** | Professional Experience (Acquisition Network, Auctus, Alt. Ego), then "Projects & Extracurricular Activities": Hall Street Fund (Merck thesis, sector views), the FOMC engine, Trading Floor, Point72, High Finance Club | Sales & trading, markets, the Fed banks, quant / prop insight programs |
+| **S&T** | Professional Experience (Acquisition Network, Auctus, Alt. Ego), then "Extracurricular Activities & Projects": Hall Street Fund (Merck thesis, sector views), High Finance Club, the FOMC engine, Trading Floor, Point72 | Sales & trading, markets, the Fed banks, quant / prop insight programs |
 | **IB** | Acquisition Network's deal seat, then Auctus in full; ExxonMobil/Pioneer runs full under Extracurriculars | Investment banking, M&A, advisory, financial due diligence |
 | **BUY SIDE** | "Investment Experience": the Merck thesis, then Li Auto, then ExxonMobil/Pioneer and Stillman | Hedge funds **and** asset management / equity research |
 | **FINANCE** | Standard banking-format sections, Acquisition Network first | The general finance page: corp-dev, pe-vc, finance-titled fit-other |
@@ -27,7 +27,7 @@ both written by `fit.py`).
 ### 2026-09-21 — S&T restructured to the standard two-section shape
 
 Kenneth's call, direct instruction, not a fit trade: the S&T page now runs **Professional
-Experience** then **Projects & Extracurricular Activities**, and **Stillman Exchange is off it**.
+Experience** then **Extracurricular Activities & Projects**, and **Stillman Exchange is off it**.
 
 The old layout led with one "Markets & Investment Experience" heading over Hall Street Fund,
 Stillman, the FOMC engine, Trading Floor, Point72 and High Finance Club — none of which are
