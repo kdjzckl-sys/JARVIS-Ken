@@ -15,7 +15,7 @@
 # [done 2026-08-02] Expected value vs. ergodicity (Ole Peters) — why time-averages diverge from ensemble-averages
 # [done 2026-08-09] Antifragility (Taleb) — convexity, optionality, and the barbell strategy
 # [done 2026-09-14] The map is not the territory (Korzybski) — mental models and their failure modes
-Stoicism vs. existentialism on agency — a practical synthesis for high-pressure decisions
+# [done 2026-09-21] Stoicism vs. existentialism on agency — a practical synthesis for high-pressure decisions
 
 ## Auto-refilled 2026-09-14
 Bayesian reasoning as a decision discipline — priors, updating, and where practitioners misapply it
