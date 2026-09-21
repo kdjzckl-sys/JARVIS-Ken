@@ -193,6 +193,12 @@ autoresearch siblings. Verify with `Get-ScheduledTask -TaskName 'JARVIS-Agent-Ex
   already-drafted, already-verified messages sitting in the queue, or he explicitly tells
   extro to keep padding lanes past their unsent-throughput ceiling anyway.** Not a sourcing
   problem, not a verification gap — a send-side bottleneck the loop cannot self-resolve.
+  **Re-confirmed fresh 2026-09-21:** swept every `blocked_by`-empty, channel-verified contact
+  (36 files) plus every "channel only" block — every reachable candidate already carries a
+  dated draft, and every remaining undrafted candidate is gated on lane-throughput/one-door
+  (this pass's own guard) or on a logged-in LinkedIn identification only Kenneth can do at
+  the keyboard (not a research task). `draftsToday=0/2` today is a true reading, not a stall —
+  see `areas/network/extro/state.md`, 2026-09-21 entry. Same two unblocks, unchanged.
 - **Naming `entry: known` contacts.** Five+ weeks running, `0/120` contacts are `entry:
   known` — every file is a cold `entry: sourced` stranger. By design (`areas/network/contacts/README.md`)
   extro cannot fill this tier itself: no web enrichment, no inference, "the source is
