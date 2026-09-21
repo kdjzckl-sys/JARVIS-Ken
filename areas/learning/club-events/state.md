@@ -831,3 +831,50 @@ missing 09-14 post-mortem is a real hole in the lane, separate from this drive.
 
 Paste-ready, zero-friction: `areas/unity/recruitment-paste-2026-09-19.txt` (5 blocks in send order).
 Full reasoning appended to `areas/unity/recruitment-post-2026-09-17.md`.
+
+### 2026-09-21 — hours closed on all five seats, page republished, copy retimed to Monday
+
+Two days to close. Three things shipped.
+
+**The role page is complete.** The three `Hours to be set` seats now carry figures, so the
+sentence every post has made since 09-08 — *roles, hours, and what each seat is measured on* —
+is finally true. Marketing & Media **5–7 plus the whole of an event day**, Head of
+Communications **4–6**, Secretary & Treasurer **4–5**. **Kenneth set none of these.** They were
+derived from the 8-seat table in `unity-positions-package-2026-09-08.md` using the same ~30%
+overlap discount already applied to Guest Relations & Membership (9–13 raw → 7–9 published),
+which is also what keeps "GR&M is the largest job on the board" true on the page. Arithmetic is
+in `areas/unity/site/README.md`; one word from Kenneth overrides any of the three. Republished
+to the same artifact URL as **version 4** — `https://claude.ai/artifact/3TpJ7GrE9ZeDGzqPzrnhVy`.
+
+**The page is still private, and that is now the one blocking item in the drive.** Every block
+in the new paste file that carries the page link is dead copy until Share → *anyone with the
+link* is set. That is Kenneth's click; nothing here can do it.
+
+**Form re-verified live today**, and it contradicts a line the campaign has been shipping.
+Close date `Wednesday 23 September 2026, 11:59 PM`, five seats, `Mon Sep 28` / `Wed Sep 30`
+columns, accepting responses — all confirmed. But the email field carries **only Google's
+generic email-format check**: no `.edu` regex, no domain gate, no sign-in. The 09-18 design note
+claimed a Forms pattern validation was the thing the booking page could not do, and on this form
+it was never installed. *"Use your Seton Hall email"* is an instruction we give, not a rule the
+form enforces, and no copy may say otherwise. Separately: the applicant-visible title is
+**"Eboard Interest (2026–27)"** while the internal document name still says *Officer
+Application* — harmless, but don't quote the internal one at a student.
+
+**New paste file: `areas/unity/recruitment-paste-2026-09-21.txt`**, superseding the 09-19 one.
+It splits into TRACK A (nothing posted yet — launch + personal post) and TRACK B (the Saturday
+blocks already went out — a 48-hour post on a different angle, because in overlapping feeds a
+repeat reads as one ad posted twice). Shared blocks run either way. Net-new since 09-19: an
+**off-feed email block for faculty / advisor / SGA / the email list** — the Head of
+Communications channel, written for the seat that does not exist yet, and the one the lane's own
+evidence says produces the marginal attendee.
+
+**Documentation drift fixed.** `site/README.md` described a dark-first page in Anton/Archivo
+with hours marked TBC, and `AUDIT-2026-09-20.md` reviews a v2 draft that was replaced. Both now
+say what is actually live: Paper ground, Instrument Serif + Source Sans 3, programme grammar.
+The audit's pattern-library and slop findings still bind; its §3/§4 description of the page does
+not. **An audit outlives the draft it audited — date the artefact it reviewed, not just the
+review.**
+
+**Still open, unchanged and still the highest-value item:** there is no 09-14 photograph, and no
+post-mortem entry for 09-14 at all. `site/build.py` will splice plates from `site/photos/` the
+moment one exists.
