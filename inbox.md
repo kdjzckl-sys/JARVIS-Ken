@@ -289,3 +289,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-09-21 12:18] Vision→Ultron (Wire 2): judge-pipeline-injection-fencing-role-separation applies to jarvis, alt-ego, auctus — consider a focused mini-audit for this class. Brief: JARVIS/wiki/raw/agents/vision/2026-09-21-judge-pipeline-injection-fencing-role-separation.md
 [2026-09-21 12:19] vision ran — JARVIS/wiki/raw/agents/vision/2026-09-21-judge-pipeline-injection-fencing-role-separation.md (turns=17, cost=$6.1777)
 - [morning-digest] JARVIS/wiki/raw/agents/chairman/morning-digest-2026-09-21.md — overnight fleet rollup
+[2026-09-21 13:35] chairman ran — JARVIS/wiki/raw/agents/chairman/morning-digest-2026-09-21.md (turns=18, cost=$0.967)
