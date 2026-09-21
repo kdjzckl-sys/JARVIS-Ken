@@ -144,6 +144,18 @@
       "why_career": "The north star is live recruiting conversations per week, and the binding constraint is that 170 sourced contacts have produced zero sends. This is the gate that decides which of them is worth sending.",
       "honest_limit": "Zero sends means zero outcome data. Every weight is a convention, not a fitted parameter, and learn.py refuses to print a rate the ledger does not contain.",
       "landed": "2026-09-17"
+    },
+    {
+      "id": "student-stock",
+      "path": "os/career/student-stock",
+      "what": "The Student as a Stock Idea -- an equity-research terminal that underwrites a student as a security. Seven weighted factors (academic engine, experience capital, proof of work, distribution, technical depth, compounding rate, optionality) feed one human-capital DCF: entry comp from a track-weighted composite percentile, a career beta adjusted for optionality, PV of lifetime earnings over the working span. Outputs a rating against the COHORT price for the school tier (not against zero), bull/base/bear scenarios, a comps table that reprices six archetypes on the same track, an Item 1A risk engine that fires on the user's own numbers, a catalyst calendar back-solved from the graduation year, and a tornado ranking every factor by dollars of lifetime value per hour of effort.",
+      "class": "C",
+      "class_reason": "One static HTML file. Deterministic arithmetic in the browser, no model call, no key, no network. State is localStorage on the viewer's device.",
+      "front_door": "os/career/student-stock/index.html; published privately as a claude.ai artifact",
+      "why_career": "It answers the north-star question quantitatively -- which factor is furthest behind its cohort, and which hour of effort moves the seat. It is also a showable S&T artifact: a valuation argued from a stated reaction function rather than a vibe.",
+      "honest_limit": "The absolute price is fiction. Base comp figures and the hours-per-ten-points denominators are conventions, not surveys, and the factor weights encode a view. Only the ORDERING -- which gap is binding, which hour pays most -- is worth trusting. Compounding Rate and Optionality are the only factors that move the growth rate rather than the level, so they lead the tornado by construction in any long-horizon DCF; the growth band was narrowed to 6-16% to keep that from swamping the other five.",
+      "pii_note": "Ships with Kenneth's profile seeded as the default (school, GPA, class year, contact count). That is Class A data sitting in a Class C artifact -- it stays compliant only because a claude.ai artifact is Anthropic-hosted and private by default. Sharing the link shares the seeded profile; switch to a preset or the blank profile before sending it to anyone.",
+      "landed": "2026-09-21"
     }
   ],
   "external": [

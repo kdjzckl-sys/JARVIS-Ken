@@ -277,7 +277,7 @@ const FACTORS = [
   score:p=> 35*lg(p.contacts,500) + 40*clamp(p.warm/15,0,1) + 25*lg(p.audience,25000)},
  {id:'tech', label:'Technical Depth',   hrs:200, blurb:'Depth of the deepest skill, breadth, licences',
   score:p=> 50*(p.depth/10) + 30*clamp(p.breadth/6,0,1) + 20*clamp(p.creds/3,0,1)},
- {id:'comp', label:'Compounding Rate',  hrs: 40, blurb:'Deliberate hours, consistency, feedback speed',
+ {id:'comp', label:'Compounding Rate',  hrs: 80, blurb:'Deliberate hours, consistency, feedback speed',
   score:p=> 40*clamp(p.hours/30,0,1) + 30*(p.consistency/10) + 30*(p.feedback/10)},
  {id:'opt',  label:'Optionality',       hrs:250, blurb:'Doors still open, capital, mobility',
   score:p=> 45*clamp(p.doors/4,0,1) + 30*(p.capital/10) + 25*(p.mobility/10)}
@@ -297,8 +297,8 @@ function valuate(scores, p, opts){
   const composite = FACTORS.reduce((a,f)=> a + t.w[f.id]*clamp(scores[f.id],0,100), 0);
   const pct = 1/(1+Math.exp(-(composite-52)/13));
   const E0 = t.base * (0.42 + 1.35*Math.pow(pct,1.25));
-  let g1 = 0.045 + 0.13*(clamp(scores.comp,0,100)/100) + 0.04*(clamp(scores.opt,0,100)/100);
-  g1 = Math.min(g1,0.24) * (opts.gMul==null?1:opts.gMul);
+  let g1 = 0.060 + 0.075*(clamp(scores.comp,0,100)/100) + 0.025*(clamp(scores.opt,0,100)/100);
+  g1 = Math.min(g1,0.18) * (opts.gMul==null?1:opts.gMul);
   const beta = t.beta * (1.25 - 0.35*(clamp(scores.opt,0,100)/100));
   const idio = 0.025 * (1 - composite/100);
   const r = clamp(p.rf/100 + beta*(p.erp/100) + idio + (opts.rAdd||0), 0.03, 0.40);
@@ -348,20 +348,20 @@ function fullModel(p){
   const totalHrs = Math.max(1, p.hours + p.schoolHours + p.jobHours);
   const insider = p.hours/totalHrs;
 
-  let rating, tone;
-  if(upside>=0.35){rating='STRONG BUY';tone='up';}
-  else if(upside>=0.15){rating='BUY';tone='up';}
-  else if(upside>=-0.05){rating='HOLD';tone='flat';}
-  else if(upside>=-0.20){rating='UNDERWEIGHT';tone='down';}
-  else {rating='SELL';tone='down';}
+  let rating, tone, band;
+  if(upside>=1.50){rating='STRONG BUY';tone='up';band='≥ +150% to cohort';}
+  else if(upside>=0.60){rating='BUY';tone='up';band='+60% to +150%';}
+  else if(upside>=-0.10){rating='HOLD';tone='flat';band='−10% to +60%';}
+  else if(upside>=-0.40){rating='UNDERWEIGHT';tone='down';band='−40% to −10%';}
+  else {rating='SELL';tone='down';band='< −40%';}
 
   const flags = redFlags(p,s,base);
   const highs = flags.filter(f=>f.sev==='HIGH').length;
   let capped=false;
-  if(highs>=3 && (rating==='STRONG BUY'||rating==='BUY')){rating='HOLD';tone='flat';capped=true;}
+  if(highs>=3 && (rating==='STRONG BUY'||rating==='BUY')){rating='HOLD';tone='flat';band='capped on risk';capped=true;}
 
   return {p,s,base,bull,bear,market,book,pt,upside,sens,eps,bvps,roic,insider,
-          valueCreatedPerYr,investedCap,rating,tone,flags,capped,totalHrs};
+          valueCreatedPerYr,investedCap,rating,tone,band,flags,capped,totalHrs};
 }
 
 /* ---------------- Item 1A ---------------- */
@@ -433,10 +433,15 @@ function catalysts(p){
     push(p.classYear-2, 7,'Accelerator summer batch deadline','moderate');
   }
   push(p.classYear, 4,'Graduation — coverage transfers to full-time','high');
+  (p.custom||[]).forEach((c,i)=>{
+    const d=new Date(c.date+'T00:00:00');
+    if(isNaN(d)) return;
+    out.push({y:d.getFullYear(), m:d.getMonth(), label:c.label, weight:c.weight||'yours',
+              custom:true, idx:i});
+  });
   const now = NOW_YEAR*12 + NOW.getMonth();
-  return out.map(c=>({...c, past:(c.y*12+c.m) < now}))
-            .sort((a,b)=> (a.y*12+a.m)-(b.y*12+b.m))
-            .concat((p.custom||[]).map(c=>({custom:true,...c})));
+  return out.map(c=>Object.assign({},c,{past:(c.y*12+c.m) < now}))
+            .sort((a,b)=> (a.y*12+a.m)-(b.y*12+b.m));
 }
 
 /* ---------------- formatting ---------------- */
@@ -644,14 +649,15 @@ function buildFilings(){
     });
     d.appendChild(body); host.appendChild(d);
   });
-  host.addEventListener('input', onEdit);
-  host.addEventListener('change', onEdit);
 }
 function onEdit(e){
   const el=e.target; const k=el.dataset && el.dataset.key; if(!k) return;
   const t=el.dataset.type;
   if(t==='text') P[k]=el.value;
-  else { let v=parseFloat(el.value); if(isNaN(v)) v=0; P[k]=v; }
+  else {
+    const v=parseFloat(el.value);
+    P[k] = (isNaN(v) || (t==='sel' && String(v)!==String(el.value))) ? el.value : v;
+  }
   const lbl=$('[data-val="'+k+'"]');
   if(lbl){ const f=SCHEMA.flatMap(g=>g.fields).find(x=>x.k===k);
     lbl.textContent = f && f.d ? Number(P[k]).toFixed(f.d) : String(P[k]); }
@@ -871,6 +877,16 @@ function tornadoChart(host,M){
 }
 
 /* ---------------- thesis prose ---------------- */
+/* Compare the best hour against the worst hour that still has room to move.
+   A factor already at 100 has no marginal value and would produce a nonsense multiple. */
+function ratio(M){
+  const live=M.sens.filter(r=>!r.capped && r.perHr>0);
+  if(live.length<2) return null;
+  const w=live[live.length-1], b=live[0];
+  const n=b.perHr/w.perHr;
+  if(!isFinite(n)||n<1.5) return null;
+  return {n:n>=10?Math.round(n):n.toFixed(1), label:w.label};
+}
 function thesis(M){
   const p=M.p, t=TRACKS[p.track], top=M.sens[0];
   const lead = FACTORS.map(f=>({f,contrib:t.w[f.id]*M.s[f.id]}))
@@ -896,9 +912,10 @@ function thesis(M){
   s += ' Earnings compound at <b>'+pct1(M.base.g1)+'</b> through the first decade against a '+
     pct1(M.base.gT)+' terminal, discounted at <b>'+pct1(M.base.r)+'</b> on a career beta of '+
     r1(M.base.beta)+'.';
+  const rat=ratio(M);
   s += ' The highest marginal return on effort is <span class="hl"><b>'+esc(top.label)+
-    '</b></span> at <b>'+usd(top.perHr)+' of lifetime value per hour</b> — '+
-    Math.round(top.perHr/Math.max(1,M.sens[M.sens.length-1].perHr))+'× the weakest use of the same hour.';
+    '</b></span> at <b>'+usd(top.perHr)+' of lifetime value per hour</b>'+
+    (rat? ' — '+rat.n+'× what the same hour buys in '+esc(rat.label)+'.' : '.');
   if(M.capped) s += ' <b>Rating capped at HOLD</b> on three or more high-severity items in Risk.';
   return s;
 }
@@ -910,10 +927,10 @@ function paneSheet(M){
   const top3=M.sens.slice(0,3);
   return (seeded?'<div class="banner no-print"><span>▲</span><span>Seeded from your JARVIS profile — GPA, school, class year, contacts and shipped count. Revenue and audience are set to zero because no figure is on file, not because none exists. Correct anything wrong in <b>Filings</b>; everything recomputes.</span></div>':'')
   + '<div class="verdict">'
-  + vc('Rating', M.rating, M.tone, TRACKS[p.track].label+' coverage')
+  + vc('Rating', M.rating, M.tone, M.band)
   + vc('Price target', px2(M.pt), '', '0.25 bull / 0.50 base / 0.25 bear')
   + vc('Cohort price', px2(M.market.price), '', 'tier '+p.tier+' default mark')
-  + vc('Upside', signPct(M.upside), M.upside>=0?'up':'down', 'to fair value')
+  + vc('Upside', signPct(M.upside), M.upside>=0?'up':'down', 'fair value over cohort')
   + vc('Market cap', usd(M.base.mc), '', 'PV of lifetime earnings')
   + '</div>'
   + '<div class="sec"><div class="sec-h"><span>Thesis</span><span class="num">'+
@@ -945,10 +962,16 @@ function paneSheet(M){
       usd(r.dMc)+'</b> of lifetime value for roughly '+r.hrs+' hours of work.'+
       (r.capped?' Only '+r0(r.headroom)+' points of headroom remain.':'')+
       '</div></div><span class="vv">'+usd(r.perHr)+'<div style="font-size:10px;color:var(--ink-3);font-weight:400">per hour</div></span></div>').join('')
-  + '<p class="note" style="margin-top:12px">Full ranking, with the hours assumption behind each, is in <b>Effort allocation</b>.</p></div>';
+  + '<p class="note" style="margin-top:12px">Full ranking, with the hours assumption behind each, is in <b>Effort allocation</b>.</p></div>'
+  + '<div class="sec"><div class="sec-h"><span>How to read the rating</span></div>'
+  + '<p class="note">Upside is one forty-year present value divided by another, so it spans a far wider range '
+  + 'than an equity would: a cohort-average profile sits at 0%, and a genuinely strong one clears +150%. '
+  + 'The bands are <b>STRONG BUY</b> ≥ +150% · <b>BUY</b> +60 to +150% · <b>HOLD</b> −10 to +60% · '
+  + '<b>UNDERWEIGHT</b> −40 to −10% · <b>SELL</b> below −40%. '
+  + 'Three or more high-severity risk items cap the rating at HOLD whatever the arithmetic says.</p></div>';
 }
 function vc(k,v,tone,s){
-  return '<div class="vc"><div class="k">'+esc(k)+'</div><div class="v'+(tone?' '+tone:'')+'" style="'+
+  return '<div class="vc"><div class="k">'+esc(k)+'</div><div class="v" style="'+
     (tone==='up'?'color:var(--up)':tone==='down'?'color:var(--down)':'')+'">'+esc(v)+
     '</div><div class="s">'+esc(s)+'</div></div>';
 }
@@ -1008,7 +1031,6 @@ function paneComps(M){
     return {name:PRESETS[k].__label, tier:pp.tier, m:mm};
   });
   const cohort = (()=>{ const pp=Object.assign({},p);
-    const mm={p:pp, s:flat(COHORT[p.tier])};
     const v=valuate(flat(COHORT[p.tier]),pp);
     return {name:'Cohort median — tier '+p.tier, tier:p.tier, synthetic:true, v};
   })();
@@ -1057,13 +1079,17 @@ function paneRisk(M){
   + '<p class="note" style="margin-top:14px">Every item above is a rule fired by your own inputs, not a judgement. '
   + 'Each names the two numbers that triggered it so you can check whether the number is wrong or the risk is real.</p></div>'
   + '<div class="sec"><div class="sec-h"><span>Catalyst calendar</span><span>derived from graduation '+p.classYear+'</span></div>'
-  + cats.map(c=>{
-      const d = c.custom ? esc(c.date||'') : MONTHS[c.m]+' '+c.y;
-      const lbl = c.custom ? esc(c.label) : esc(c.label);
-      return '<div class="cat" style="'+(c.past?'opacity:.45':'')+'"><span class="d num">'+d+
-        '</span><span class="l">'+lbl+(c.past?' <span style="color:var(--ink-3);font-size:11px">· passed</span>':'')+
-        '</span><span class="w">'+esc(c.weight||'')+'</span></div>';
-    }).join('')
+  + cats.map(c=>
+      '<div class="cat" style="'+(c.past?'opacity:.45':'')+'"><span class="d num">'+MONTHS[c.m]+' '+c.y+
+      '</span><span class="l">'+esc(c.label)+
+      (c.past?' <span style="color:var(--ink-3);font-size:11px">· passed</span>':'')+
+      '</span><span class="w">'+(c.custom
+        ? '<button class="ghost no-print" data-rmcat="'+c.idx+'" type="button" style="padding:2px 7px">Remove</button>'
+        : esc(c.weight||''))+'</span></div>').join('')
+  + '<div class="row no-print" style="margin-top:14px;gap:8px">'
+  + '<input type="date" id="cat-date" aria-label="Catalyst date" style="width:auto;min-width:150px">'
+  + '<input type="text" id="cat-label" aria-label="Catalyst" placeholder="Hall Street Fund pitch night" style="flex:1;min-width:190px">'
+  + '<button class="ghost" id="cat-add" type="button">Add catalyst</button></div>'
   + '<p class="note" style="margin-top:14px">Dates are the standard cycle for a '+esc(TRACKS[p.track].label)+
     ' seat, back-solved from a '+p.classYear+' graduation. They are the cycle, not a promise — confirm each against the actual employer.</p></div>'
   + '<div class="sec"><div class="sec-h"><span>Float &amp; ownership</span></div>'
@@ -1079,15 +1105,14 @@ function paneRisk(M){
 }
 
 function paneEffort(M){
-  const rows=M.sens;
-  const worst=rows[rows.length-1];
+  const rows=M.sens, rat=ratio(M);
   return '<div class="sec"><div class="sec-h"><span>Value created per hour of effort</span><span>+10 points on each factor</span></div>'
   + '<div class="chart" id="c-tornado"></div>'
   + '<p class="note" style="margin-top:12px">Each bar re-runs the entire DCF with that one factor raised ten points, '
   + 'takes the change in lifetime value, and divides by the hours it realistically costs a student to move it. '
-  + 'Faded bars have under ten points of headroom left — the marginal return is real but the runway is not. '
-  + '<b>'+esc(rows[0].label)+'</b> pays '+Math.round(rows[0].perHr/Math.max(1,worst.perHr))+
-    '× what <b>'+esc(worst.label)+'</b> pays for the same hour.</p></div>'
+  + 'Faded bars have under ten points of headroom left — the marginal return is real but the runway is not.'
+  + (rat? ' <b>'+esc(rows[0].label)+'</b> pays '+rat.n+'× what <b>'+esc(rat.label)+
+      '</b> pays for the same hour.' : '')+'</p></div>'
   + '<div class="sec"><div class="sec-h"><span>Full ranking</span></div><div class="tw"><table>'
   + '<thead><tr><th>Factor</th><th>Score</th><th>Headroom</th><th>Track weight</th><th>Hours per +10</th>'
   + '<th>Value of +10</th><th>Per hour</th></tr></thead><tbody>'
@@ -1099,7 +1124,7 @@ function paneEffort(M){
   + '<p class="note">These are the denominators. They are conventions, not measurements — if one is wrong for you, '
   + 'the ranking is wrong with it, and the honest fix is to change it rather than to trust the chart.</p>'
   + '<div class="tw" style="margin-top:12px"><table><thead><tr><th>Factor</th><th>Hours per +10</th><th>What that buys</th></tr></thead><tbody>'
-  + '<tr><td>Compounding Rate</td><td class="n">40h</td><td style="text-align:left">A habit change held for a term. Cheapest lever on the board and the one most people skip.</td></tr>'
+  + '<tr><td>Compounding Rate</td><td class="n">80h</td><td style="text-align:left">A habit change held for a full term, not started. It is the only factor that moves the growth rate rather than the level, which is why it pays what it does.</td></tr>'
   + '<tr><td>Distribution</td><td class="n">60h</td><td style="text-align:left">Roughly sixty conversations, or one that converts into six warm intros.</td></tr>'
   + '<tr><td>Academic Engine</td><td class="n">120h</td><td style="text-align:left">A semester of moving a GPA that is already averaged over prior terms.</td></tr>'
   + '<tr><td>Proof of Work</td><td class="n">150h</td><td style="text-align:left">One thing shipped to real users, start to finish.</td></tr>'
@@ -1158,6 +1183,23 @@ function render(keepFilings){
   pane.innerHTML = html;
   drawCharts(M);
   if(TAB==='data') wireData();
+  if(TAB==='risk') wireRisk();
+}
+function wireRisk(){
+  const add=$('#cat-add'); if(!add) return;
+  add.addEventListener('click',()=>{
+    const d=$('#cat-date').value, l=$('#cat-label').value.trim();
+    if(!d || !l) return;
+    if(!Array.isArray(P.custom)) P.custom=[];
+    P.custom.push({date:d, label:l});
+    seeded=false; save(); render();
+  });
+  document.querySelectorAll('[data-rmcat]').forEach(b=>{
+    b.addEventListener('click',()=>{
+      P.custom.splice(Number(b.dataset.rmcat),1);
+      save(); render();
+    });
+  });
 }
 function drawCharts(M){
   const f=$('#c-factor'); if(f) factorChart(f,M);
@@ -1217,7 +1259,10 @@ function wireData(){
   });
   let rz; window.addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{
     const M=fullModel(P); drawCharts(M);},160);});
-  window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>render());
+  try{ window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>render()); }catch(e){}
+  const fh=$('#filings');
+  fh.addEventListener('input', onEdit);
+  fh.addEventListener('change', onEdit);
   buildFilings(); render();
 })();
 </script>
