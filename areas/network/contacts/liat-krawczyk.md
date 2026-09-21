@@ -9,9 +9,9 @@ how_met: cold
 status: cold
 sourced: 2026-08-05
 first_touch: ""
-planned_first_touch: ""
+planned_first_touch: 2026-10-02
 last_touch: ""
-next_touch: ""
+next_touch: 2026-10-02
 blocked_by: ""
 priority: high
 pirate_overlap: false
@@ -34,8 +34,11 @@ source_urls:
 
 # Liat Krawczyk
 
-> **STAGED — NO DRAFT.** `blocked_by: retrieved-channel`. `njaihub.org` returns
-> **HTTP 403** to retrieval, so no published address or form could be confirmed.
+> **DRAFTED 2026-09-20 — staged for 2026-10-02, unsent.** Channel unblocked
+> 2026-09-17 (see below); seat re-verified 2026-09-20 against a June 2026
+> source before drafting (see Notes). This banner replaces the original
+> `STAGED — NO DRAFT` note, which described a `blocked_by: retrieved-channel`
+> state that no longer applies.
 
 ## Gate fields
 
@@ -47,7 +50,7 @@ source_urls:
 | Why-them | She runs the **NJ AI Hub Accelerator**, which the Hub awarded to Plug and Play to operate — serving NJ AI startups and higher-ed-affiliated entrepreneurs with mentors, investors and industry partners — and the Hub also runs the **NJ AI Library Learning Network**, statewide small-business AI education. **She convenes the single largest concentration of NJ AI-adoption buyers and builders in the state.** |
 | Source URL | `princeton.edu/news/2025/12/15/nj-ai-hub-selects-plug-and-play-operate-its-regional-ai-accelerator` (retrieved 2026-08-05) |
 
-## Why there is no draft
+## Why there was no draft (historical — resolved 2026-09-17/2026-09-20, kept for the record)
 
 **`blocked_by: retrieved-channel`.** `njaihub.org` returns **HTTP 403** to
 automated retrieval, and `citp.princeton.edu` does the same. **No email, no contact
@@ -102,19 +105,32 @@ a person."* It was cleared with a real browser (playwright, public page, no logg
 which is the mechanical resolution the file anticipated. The address is `@princeton.edu`, the exact
 domain the unblock condition named as the routable surface.
 
-**No draft exists yet.** Clearing the block makes this file draftable; it does not make it sent.
+Clearing the block made this file draftable. See the draft below — written 2026-09-20, still unsent.
+
+## Draft — first touch (email, 2026-09-20)
+
+**To:** liat@princeton.edu
+**Subject:** The "now build it" half of the AI Library Learning Network
+
+> Liat — I run Auctus Systems & Ops, an AI-implementation firm working with NJ/NY small businesses. Saw your quote in Town Topics this June on public libraries as an access point for AI — the Library Learning Network's small-business track solves the "what AI can do" half. The businesses that actually act on it usually get stuck on the "now build it" half.
+>
+> Would a referral conversation with whoever runs the small-business track be useful — a place to point a participant who's ready to implement, no cost to the Hub? Open to a 15-minute call the week of October 6 if that gap is real, or tell me it's already covered.
+>
+> Kenneth
+
+113 words (`wc -w`, re-derived against the literal string, not stored — `les-00004`/`les-00021`). Aimed narrowly at the **Library Learning Network** program per this file's own ICP note — no mention of the accelerator half, no "pick your brain," one ask, one date window, easy out named explicitly. Hook is the direct Town Topics quote she gave in June 2026, not the December 2025 announcement, so it reads as current rather than a skimmed press release.
+
+**Next-touch trigger:** if no reply within 10 business days of send (Kenneth's actual send date, not this staged date — `les-00020`), the follow-up is a shorter one-liner: "Following up in case this landed in a busy inbox — still happy to do the 15 minutes if useful, otherwise no worries either way."
 
 ## Touchpoints
 
 - 2026-08-05 — Sourced by extro from Princeton's own newsroom (seat verbatim, accelerator operator award, partnership composition). **Gated on channel retrieval. No contact.**
+- 2026-09-17 — Channel unblocked: `liat@princeton.edu` retrieved from `njaihub.org/about/leadership` via a real browser fetch (page 403s to automated retrieval), corroborated by three other `@princeton.edu` addresses on the same roster. No contact yet.
+- 2026-09-20 — Seat re-verified against a fresher, independent source (Town Topics, 2026-06-24 — Krawczyk quoted directly on the Library Learning Network, still titled executive director) before drafting, per this file's own currency-watch note. Confirmed the program's phase-1 library systems and three tracks (NJ State Library press release) to make sure the draft's hook is accurate. No dedicated program-level contact exists beyond the general leadership email already verified. First touch drafted, staged `next_touch: 2026-10-02`. **Not sent — Kenneth sends every message himself.**
 
 ## Notes
 
-- **Currency watch.** The seat rests on a **single source, dated 2025-12-15**. It is
-  inside the 18-month line but it is one source, and an executive-director
-  appointment at a two-year-old organisation is exactly the kind of seat that moves.
-  **Re-verify before any message.** This is the Brian Steele / Quentin Murray /
-  John W. Kennedy pattern and this board has been burned by it four times.
+- **Currency watch — re-verified 2026-09-20, closed for this draft.** The original seat source was a single Princeton newsroom item dated 2025-12-15. This pass found an independent, fresher, first-party-adjacent source — Town Topics, 2026-06-24, Krawczyk quoted in her own words as executive director, specifically about the Library Learning Network — which both confirms the seat and gives the draft a better, more current hook than the original announcement. The Brian Steele / Quentin Murray / John W. Kennedy stale-seat pattern does not apply here: this is now two independent sources six months apart agreeing, not one aging source.
 - **`njaihub.org` and `citp.princeton.edu` both 403 to retrieval.** Record alongside
   CFA Society NY, FIASI, MetLife IM, Cohen & Steers and NYLIM. **Unlike those, this
   one is worth a manual check** — the organisation is too valuable to write off on a
