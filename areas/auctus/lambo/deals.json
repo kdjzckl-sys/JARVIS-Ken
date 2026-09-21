@@ -37960,6 +37960,697 @@
       "notes": "name-only (no signal): no dated 2026 buying signal found. Firm's own news archive tops out at a 2024 SOFIE Biosciences investment; a PitchBook item referencing an operating-partner hire (Michel Léonard) could not be dated (403 on source, and firm's own news page doesn't carry it). No personal LinkedIn found for Attie after two search passes — left blank rather than guessed. Alt DMs: Danny James (CEO), Charlie Ayres (Chairman). · BMW fit 3 / signal 1 / reach 3 · New York, NY",
       "created": "2026-09-20",
       "updated": "2026-09-20"
+    },
+    {
+      "id": "silvera-realty-co",
+      "title": "Silvera Realty Co.",
+      "subtitle": "Esther Silvera · CEO / Founder / Broker of Record",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-09-21-njny-real-estate",
+      "priority": null,
+      "qual": {
+        "fit": 50,
+        "intent": 0,
+        "score": 50,
+        "band": "warm",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "email": "esther@silverarealtyco.com",
+        "phone": "(347) 697-0010"
+      },
+      "notes": "Phone and email both caught on the firm's own agents/contact pages. Office line (732) 705-9070 also published; (347) 697-0010 is the line Esther publishes for herself. 176 Monmouth Rd Oakhurst NJ 07755. Community pages cover Long Branch / Eatontown / West Long Branch / Deal / Allenhurst - the exact ordinance footprint. Signal is town-level regulatory, not firm-level press; firms this size issue no press. · Signal: Firm farms Eatontown and Long Branch. Eatontown Ord. 17-2026 (adopted 2026-08-26) rewrote all 14 sections of Ch. 116 Certificates of Occupancy - CO now required on every rent / re-rent / transfer with the 'agent/broker' named as a liable party, plus new 116-4 filing-on-vacancy and 116-12 monthly AND quarterly landlord reporting. Long Branch Ord. O-16-26 (adopted 2026-07-22) bans rentals of 1-4 family dwellings under 60 days and makes the CO tenant-specific. (2026-08-26) · src: https://ecode360.com/7639663 + https://ecode360.com/LO1625/laws/LF2772701.pdf · BMW fit 5 / signal 5 / reach 5 · Oakhurst, NJ",
+      "created": "2026-09-21",
+      "updated": "2026-09-21"
+    },
+    {
+      "id": "partners-realty-group",
+      "title": "Partners Realty Group",
+      "subtitle": "Dan Lombardi · Broker/Owner",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-09-21-njny-real-estate",
+      "priority": null,
+      "qual": {
+        "fit": 48,
+        "intent": 0,
+        "score": 48,
+        "band": "warm",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "email": "danl@njhomepartners.com",
+        "phone": "732-762-1582"
+      },
+      "notes": "Direct dial and email both printed on njhomepartners.com/our-associates/ next to the Broker/Owner title. 321 Main St Woodbridge NJ 07095. Second partner Frank Glaush (Owner/Broker-Associate, 732-734-6334, frankg@njhomepartners.com) is a fallback DM and sits as a Middlesex County MLS + Middlesex County Association of Realtors Director. Non-franchise, self-declared. · Signal: South Amboy Ord. 2026-10 (adopted 2026-06-17) added Ch. 116 Lead-Based Paint Inspections requiring a lead inspection at EVERY tenant turnover for all single-family, two-family and multiple rental dwellings - the ordinance text names the 'owner, landlord, and/or agent' as the party required to comply. Firm runs leasing and management alongside sales across Middlesex. (2026-06-17) · src: https://ecode360.com/SO0670/laws/LF2754877.pdf · BMW fit 5 / signal 4 / reach 5 · Woodbridge, NJ",
+      "created": "2026-09-21",
+      "updated": "2026-09-21"
+    },
+    {
+      "id": "rise-real-estate",
+      "title": "Rise Real Estate",
+      "subtitle": "Debra Brus · Broker/Owner",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-09-21-njny-real-estate",
+      "priority": null,
+      "qual": {
+        "fit": 40,
+        "intent": 0,
+        "score": 40,
+        "band": "warm",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "email": "dbrus@riserealestatenj.com",
+        "phone": "732.841.3168"
+      },
+      "notes": "Mobile (printed as C:) and email both on riserealestatenj.com/our-agents next to her Broker/Owner title; office line 732.374.3838. HQ AMBIGUOUS - the site lists 231 Atlantic St Keyport NJ 07735 and 168 E Spring Valley Ave Maywood NJ 07607; a third-party source said Morganville, which I could NOT confirm on-site. Both confirmed addresses are NJ so the footprint gate holds either way. Confirm which office she sits in before using the office line. · Signal: South Amboy Ord. 2026-10 (adopted 2026-06-17) added Ch. 116 Lead-Based Paint Inspections - inspection at every tenant turnover, 'owner, landlord, and/or agent' liable. The firm's own site states it serves Monmouth, Ocean, Middlesex and Hudson counties, i.e. it farms the South Amboy / Sayreville corridor. (2026-06-17) · src: https://ecode360.com/SO0670/laws/LF2754877.pdf · BMW fit 4 / signal 3 / reach 5 · Keyport, NJ",
+      "created": "2026-09-21",
+      "updated": "2026-09-21"
+    },
+    {
+      "id": "jersey-property-group-realty",
+      "title": "Jersey Property Group Realty",
+      "subtitle": "Lisa English · Broker Associate; Monmouth Ocean Regional REALTORS 2028 Term Director",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-09-21-njny-real-estate",
+      "priority": null,
+      "qual": {
+        "fit": 46,
+        "intent": 0,
+        "score": 46,
+        "band": "warm",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "(732) 800-1767",
+        "linkedin": "https://www.linkedin.com/in/lisaenglishrealtor/"
+      },
+      "notes": "DM corroborated on two independent sources: the MORR 2026 Officers and Directors roster (2028 Term Director for 'Jersey Property Group Realty, Neptune') and the firm's own team page. GAP: the firm labels no Broker of Record anywhere on its site - Gary Mawson and Jennifer Mawson are the featured Broker Associates and are the likely owners, unconfirmed. Lisa is a senior association-level seat, not confirmed as the economic buyer. Phone is the firm main line; no DM direct dial published. LinkedIn URL is search-result sourced (result title matched name + firm); the profile page itself was not loaded. Firm general inbox Sellyourhomenj@gmail.com is NOT her address - email left blank rather than guessed. 1142 Corlies Ave Neptune City NJ 07753. · Signal: The firm's own community pages cover Eatontown and Howell Township. Eatontown Ord. 17-2026 (adopted 2026-08-26) rewrote Ch. 116 Certificates of Occupancy end to end - agent/broker named liable, new monthly and quarterly landlord reporting duty at 116-12. Howell Ord. O-26-16 (adopted 2026-06-23) authorised PER-DAY fines on continuing violations of the Township's rental-property ordinances (Ch. 178, sections 178-18 and 178-30), removing the old $2,000 aggregate cap. (2026-08-26) · src: https://ecode360.com/7639663 + https://ecode360.com/HO2064/laws/LF2751702.pdf · BMW fit 5 / signal 5 / reach 3 · Neptune City, NJ",
+      "created": "2026-09-21",
+      "updated": "2026-09-21"
+    },
+    {
+      "id": "raritan-bay-realty",
+      "title": "Raritan Bay Realty",
+      "subtitle": "Christine Luisi-Shwartz · Broker of Record / Owner",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-09-21-njny-real-estate",
+      "priority": null,
+      "qual": {
+        "fit": 40,
+        "intent": 0,
+        "score": 40,
+        "band": "warm",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "(908) 278-0430"
+      },
+      "notes": "Mobile and office ((732) 654-0090) both printed on her firm-branded agent page along with NJ licence #1120313. 1314 Englishtown Road Old Bridge NJ 08857. NAME-COLLISION FLAG: a LinkedIn profile lists Kathy Stanavitch as 'Broker of Record at Raritan Bay Realty' - conflicting. The firm's own page prints Christine as Broker of Record with a licence number, which is the stronger source, but confirm on the call. No email published anywhere - shipped as (no email found), bosch owns that gap. Headcount is aggregator-sourced and unverified. · Signal: South Amboy Ord. 2026-10 (adopted 2026-06-17) added Ch. 116 Lead-Based Paint Inspections - lead inspection at every tenant turnover on all 1-2 family and multiple rental dwellings, with 'owner, landlord, and/or agent' named as the party that must comply. Old Bridge sits directly adjacent to South Amboy and Sayreville and shares the same rental stock. (2026-06-17) · src: https://ecode360.com/SO0670/laws/LF2754877.pdf · BMW fit 4 / signal 4 / reach 4 · Old Bridge, NJ",
+      "created": "2026-09-21",
+      "updated": "2026-09-21"
+    },
+    {
+      "id": "meyer-real-estate-agency-llc",
+      "title": "Meyer Real Estate Agency, LLC",
+      "subtitle": "Meyer Edery · Broker/Owner",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-09-21-njny-real-estate",
+      "priority": null,
+      "qual": {
+        "fit": 32,
+        "intent": 0,
+        "score": 32,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "732-870-6666"
+      },
+      "notes": "Name, title and phone all appear in the firm's own site title element (meyerrealestateagency.com). The agents roster is JavaScript-rendered and would not load, so HEADCOUNT IS UNCONFIRMED - it may fall below the 8-agent floor. No email published. Confirm agent count on the call before pitching a multi-seat deployment. · Signal: Oakhurst / Ocean Township sits inside the Eatontown-Long Branch corridor. Eatontown Ord. 17-2026 (adopted 2026-08-26) rewrote Ch. 116 Certificates of Occupancy with the agent/broker named liable and new monthly + quarterly landlord reporting; Long Branch Ord. O-16-26 (adopted 2026-07-22) imposed a 60-day minimum rental term on 1-4 family dwellings and made the CO tenant-specific. (2026-08-26) · src: https://ecode360.com/7639663 + https://ecode360.com/LO1625/laws/LF2772701.pdf · BMW fit 3 / signal 4 / reach 3 · Oakhurst, NJ",
+      "created": "2026-09-21",
+      "updated": "2026-09-21"
+    },
+    {
+      "id": "nelson-realtors",
+      "title": "Nelson Realtors",
+      "subtitle": "Cindy Nelson · Broker",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-09-21-njny-real-estate",
+      "priority": null,
+      "qual": {
+        "fit": 28,
+        "intent": 0,
+        "score": 28,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "732-774-4499"
+      },
+      "notes": "Name, the 'Broker' title and the phone all appear in the firm's own site title element (nelsonrealtors.net). The site body is a JavaScript shell - no team page, no address, no email rendered - so HEADCOUNT AND OFFICE ADDRESS ARE UNCONFIRMED and this is likely a very small shop, possibly below the 8-agent floor. Weakest signal link in the set: no firm-owned town page confirms she farms Eatontown or Howell specifically. Ranks last deliberately. · Signal: Monmouth County-wide brokerage. Eatontown Ord. 17-2026 (adopted 2026-08-26) rewrote Ch. 116 Certificates of Occupancy - agent/broker named as a liable party, new 116-12 monthly and quarterly landlord reporting duty. Howell Ord. O-26-16 (adopted 2026-06-23) put per-day fines on continuing rental-ordinance violations. (2026-08-26) · src: https://ecode360.com/7639663 · BMW fit 3 / signal 2 / reach 3 · Neptune, NJ",
+      "created": "2026-09-21",
+      "updated": "2026-09-21"
+    },
+    {
+      "id": "bogota-savings-bank-bogota-financial-corp",
+      "title": "Bogota Savings Bank (Bogota Financial Corp.)",
+      "subtitle": "Kevin Pace · President & Chief Executive Officer",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-09-20-njny-financial-services",
+      "priority": null,
+      "qual": {
+        "fit": 48,
+        "intent": 0,
+        "score": 48,
+        "band": "warm",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": true
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "(201) 862-0660",
+        "linkedin": "https://www.linkedin.com/in/kevin-pace-81959516/"
+      },
+      "notes": "TOP OF LIST - the exact lane pattern: a newly created COO seat at a bank closing an acquisition the same quarter. Pace came up through compliance/ops/IT (EVP & Chief Risk Officer 2020-2023 with oversight of compliance, operations and IT), so he speaks ops natively. Two thrift cores to reconcile at close. 819 Teaneck Road, Teaneck NJ 07666. Ask for Pace by name now; ask for Giancola once the deal closes. GLBA-covered - pitch on-prem / retrieval-bounded, never 'send us your customer file'. No email found - hands to bosch. · Signal: Merger agreement with GSL Savings Bank (Guttenberg NJ) announced 6/1/2026, closing H2 2026, ~$1.0B combined bank. GSL President/CEO Frank Giancola becomes EVP & Chief Operating Officer of Bogota post-close - a COO seat that did not exist at Bogota before this deal. (2026-06) · src: https://njbiz.com/bogota-gsl-merger-1b-bank/ · BMW fit 5 / signal 5 / reach 4 · Teaneck, NJ",
+      "created": "2026-09-21",
+      "updated": "2026-09-21"
+    },
+    {
+      "id": "esquire-financial-holdings-inc-esquire-bank-na",
+      "title": "Esquire Financial Holdings, Inc. (Esquire Bank, N.A.)",
+      "subtitle": "Eric S. Bader · Executive Vice President & Chief Operating Officer",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-09-20-njny-financial-services",
+      "priority": null,
+      "qual": {
+        "fit": 48,
+        "intent": 0,
+        "score": 48,
+        "band": "warm",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": true
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "(516) 535-2002",
+        "linkedin": "https://www.linkedin.com/in/eric-s-bader/"
+      },
+      "notes": "Closed seven weeks ago - the integration window is open right now. Bader has been COO since 2018 and was CFO before that, so he owns both the ops and the numbers. Second valid DM in the title family at the same firm: Martin Korn, EVP Chief Technology & Operations Officer - arguably the better technical buyer. Ann Marie Tarantino is SVP Chief Compliance & Risk Officer. Secondary context (NOT a 2026 signal): the 50,000 sq ft HQ lease at 300 Jericho Quadrangle was announced 8/8/2025 - only the physical move lands in late 2026, so do not open on it. CAUTION: they carry a Chief Innovation Officer (Kyall Mai) - probe in-house build capacity before pitching. No email found - hands to bosch. · Signal: Completed the acquisition of Signature Bancorporation, Inc. (Chicago) effective 8/1/2026, announced 8/3/2026 - a ~$348M all-stock deal taking the combined bank to ~$4.8B in assets and bolting a Chicago commercial-banking franchise onto Esquire's national litigation and merchant-services verticals. Deal announced 3/12/2026. (2026-08) · BMW fit 5 / signal 5 / reach 4 · Jericho, NY",
+      "created": "2026-09-21",
+      "updated": "2026-09-21"
+    },
+    {
+      "id": "onepoint-bfg-wealth-partners-fka-bleakley-financial-group",
+      "title": "OnePoint BFG Wealth Partners (fka Bleakley Financial Group)",
+      "subtitle": "Andy Schwartz · Chief Executive Officer & Co-Founder",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-09-20-njny-financial-services",
+      "priority": null,
+      "qual": {
+        "fit": 48,
+        "intent": 0,
+        "score": 48,
+        "band": "warm",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "(973) 575-4180",
+        "linkedin": "https://www.linkedin.com/in/andyschwartz-onepointbfg/"
+      },
+      "notes": "Ten days old. Serial acquirer and still INDEPENDENT - not an aggregator subsidiary, which is why it survived a screen that killed roughly fifteen other NJ/NY RIAs. 16+ office phone numbers published, i.e. 16+ local ops stacks to reconcile. Alex Mostovoi joined as CFO Dec 2025. Co-founded 1985 by twins Scott and Andy Schwartz. HQ listed as Parsippany on their own contact page while trade press still says Fairfield NJ - confirm which office Schwartz sits in before calling. SEC-registered and GLBA-covered: pitch retrieval-bounded architecture. No email found - hands to bosch. · Signal: Acquired Bast Financial Group (Tampa FL, ~$400M AUM, 7-person team) - announced 9/10/2026, assets measured as of 9/4/2026. Takes OnePoint BFG past $18B in advisory assets; third tuck-in of 2026 after Voyage Wealth Architects. (2026-09) · BMW fit 5 / signal 5 / reach 4 · Parsippany, NJ",
+      "created": "2026-09-21",
+      "updated": "2026-09-21"
+    },
+    {
+      "id": "bcb-bancorp-inc-bcb-community-bank",
+      "title": "BCB Bancorp, Inc. (BCB Community Bank)",
+      "subtitle": "Ryan Blake · Executive Vice President, Chief Operating Officer & Corporate Secretary",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-09-20-njny-financial-services",
+      "priority": null,
+      "qual": {
+        "fit": 46,
+        "intent": 0,
+        "score": 46,
+        "band": "warm",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": true
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "(201) 823-0700"
+      },
+      "notes": "A turnaround CEO arriving in June means every ops line is being re-examined right now, and Blake is the person who held the chair through the gap - he knows exactly where the manual work is. Blake has been at BCB since 2008, made COO in 2021, joined the board in 2022 (youngest C-suite banker in NJ per ROI-NJ, which named him to its 2026 Banking Power List in March). Second DM option: Thomas M. O'Brien, President & CEO. HQ 104-110 Avenue C, Bayonne NJ 07002; toll-free alternative 1-800-680-6872. No personal LinkedIn /in/ profile surfaced - left BLANK rather than guessed. No email found - hands to bosch. · Signal: Full C-suite turnover in one quarter: CEO Michael Shriner exited 5/21/2026 and Blake (COO) was named interim President & CEO; Thomas M. O'Brien - a known bank-turnaround CEO - was then appointed President & CEO effective 6/1/2026. (2026-06) · BMW fit 5 / signal 5 / reach 3 · Bayonne, NJ",
+      "created": "2026-09-21",
+      "updated": "2026-09-21"
+    },
+    {
+      "id": "marshall-sterling-insurance",
+      "title": "Marshall+Sterling Insurance",
+      "subtitle": "Jim Dahoney · Executive Vice President & Chief Operating Officer",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-09-20-njny-financial-services",
+      "priority": null,
+      "qual": {
+        "fit": 46,
+        "intent": 0,
+        "score": 46,
+        "band": "warm",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": true
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "800-333-3766"
+      },
+      "notes": "100% employee-owned and independent - no PE parent dictating the tech stack, so Dahoney can actually buy. Three books of business absorbed in nine months across 36+ offices is a real integration backlog. Second DM in the family: Eric Diamond, President & CEO. Also runs a wealth division (Craig Pesce, President Wealth Advisors) and an equine specialty line (Don Graves). Heather Wargo is VP/CIO - probe internal build capacity. Toll-free is the only published number; no direct dial found. No personal LinkedIn /in/ confirmed. No email found - hands to bosch. · Signal: Three acquisitions in 2026: Sidle Insurance (Montour Falls NY) announced 1/7/2026; HorseWorks Insurance Specialists effective 6/1/2026; Jacob J Katz & Company, opening a Rockland County presence. 36+ locations. (2026-06) · src: https://marshallsterling.com/marshall-sterling-acquires-sidle-insurance/ · BMW fit 5 / signal 5 / reach 3 · Poughkeepsie, NY",
+      "created": "2026-09-21",
+      "updated": "2026-09-21"
+    },
+    {
+      "id": "hanover-bancorp-inc-hanover-bank",
+      "title": "Hanover Bancorp, Inc. (Hanover Bank)",
+      "subtitle": "Kevin O'Connor · President, Hanover Bancorp, Inc. & Hanover Community Bank",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-09-20-njny-financial-services",
+      "priority": null,
+      "qual": {
+        "fit": 46,
+        "intent": 0,
+        "score": 46,
+        "band": "warm",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": true
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "(516) 548-8500",
+        "linkedin": "https://www.linkedin.com/in/kevin-o-connor-73567812/"
+      },
+      "notes": "Eight weeks in the seat with a growth mandate and 194 people to deliver it with - a buyer inside his own 90-day window to name his problems. Michael P. Puorro remains Chairman & CEO. Earlier 2026 hire: William J. Newham III, EVP Chief CRE Lending Officer (1/29/2026). HQ 80 East Jericho Turnpike, Mineola NY 11501. 516.548.8500 is the corporate/IR line; 877.548.8880 is the 24/7 RETAIL line - do not use the retail line for this call. No email found - hands to bosch. · Signal: Appointed President effective 7/27/2026 (announced 7/20/2026), hired explicitly to drive Long Island expansion. Former CEO of Dime Community Bank and Bridgehampton National Bank; most recently Long Island Market President at Valley Bank. (2026-07) · src: https://hanoverbank.com/hanover-bancorp-inc-appoints-kevin-oconnor-president/ · BMW fit 5 / signal 4 / reach 4 · Mineola, NY",
+      "created": "2026-09-21",
+      "updated": "2026-09-21"
+    },
+    {
+      "id": "sterlingrisk-insurance",
+      "title": "SterlingRisk Insurance",
+      "subtitle": "John Beres · Chief Operating Officer",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-09-20-njny-financial-services",
+      "priority": null,
+      "qual": {
+        "fit": 40,
+        "intent": 0,
+        "score": 40,
+        "band": "warm",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": true
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "(516) 487-0300"
+      },
+      "notes": "Independently owned with an unusually deep 13-person C-suite for a brokerage this size - which means a named owner for every workflow. Beres is the operations buyer; David Sterling is CEO and Marci Waterman Esq. is Deputy CEO if Beres screens. CAUTION: they already have a CIO (Scott Chirls) - probe internal build capacity. National HQ 135 Crossways Park Drive Suite 300, Woodbury NY 11797. Headcount and revenue NOT verified - confirm before sizing a proposal. No email found - hands to bosch. · Signal: Acquired ASZ International Inc. (Westchester County transportation-insurance specialist) effective 2/1/2026, reported 2/18/2026. Also added Zachary Diamond as Chief Marketing Officer / EVP. (2026-02) · src: https://www.insurancejournal.com/news/east/2026/02/18/858419.htm · BMW fit 4 / signal 4 / reach 4 · Woodbury, NY",
+      "created": "2026-09-21",
+      "updated": "2026-09-21"
+    },
+    {
+      "id": "summit-financial-llc",
+      "title": "Summit Financial, LLC",
+      "subtitle": "Stan Gregor · Chairman, Chief Executive Officer & Executive Managing Partner",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-09-20-njny-financial-services",
+      "priority": null,
+      "qual": {
+        "fit": 40,
+        "intent": 0,
+        "score": 40,
+        "band": "warm",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "(973) 285-3600",
+        "linkedin": "https://www.linkedin.com/in/stan-gregor-2113465/"
+      },
+      "notes": "Gregor is quoted by name on the deal and gave the AUA figure himself, so he is personally close to the integration math. The partner-practice model (SummitVantage advisor solution suite, Merchant Investment Management partnership) means every incoming practice arrives with its own CRM and its own process - the reconciliation pain is structural, not incidental. Michael Bremer is reported as COO but ONLY on scraped org-chart sites (TheOrg / Zippia) - verify before using him as the DM. 4 Campus Drive, Parsippany NJ 07054. No email found - hands to bosch. · Signal: Took a minority stake in Signet Financial Management ($1.2B RIA), reported 3/19/2026; Signet joined Summit's ADV in February 2026, taking Summit to just over $27B in client assets under administration. Further practice integrations reported through 2026. (2026-03) · BMW fit 4 / signal 4 / reach 4 · Parsippany, NJ",
+      "created": "2026-09-21",
+      "updated": "2026-09-21"
+    },
+    {
+      "id": "lawley",
+      "title": "Lawley",
+      "subtitle": "Christopher D. Ross · Principal",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-09-20-njny-financial-services",
+      "priority": null,
+      "qual": {
+        "fit": 38,
+        "intent": 0,
+        "score": 38,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": true
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "(716) 849-8618"
+      },
+      "notes": "Independent regional firm with family principals (Bill Lawley and Mike Lawley also Principals). At ~600 associates this sits at the very TOP of the widened headcount band - confirm the number before treating it as in-shape; the 600 figure is trade press, not a first-party page. Signal is January, so the integration is nine months cold - ranks below the Q2/Q3 deals. 361 Delaware Ave, Buffalo NY 14202; toll free 800-860-5741. No email found - hands to bosch. · Signal: Merger with Witkin Scott Associates (Williamsville NY) effective 1/1/2026, announced 1/5/2026. Ross is the named Lawley principal quoted on the deal. 18 locations across NY / CT / NJ / FL. (2026-01) · BMW fit 4 / signal 4 / reach 3 · Buffalo, NY",
+      "created": "2026-09-21",
+      "updated": "2026-09-21"
+    },
+    {
+      "id": "ponce-financial-group-inc-ponce-bank",
+      "title": "Ponce Financial Group, Inc. (Ponce Bank)",
+      "subtitle": "Luis Gerardo Gonzalez, Jr. · Executive Vice President & Chief Operating Officer",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-09-20-njny-financial-services",
+      "priority": null,
+      "qual": {
+        "fit": 38,
+        "intent": 0,
+        "score": 38,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": true
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "(718) 931-9000"
+      },
+      "notes": "A BDD designation is a regulatory commitment - state money arrives with lending and reporting obligations in an underserved district, and that compliance workload lands on the COO. Gonzalez came from 15+ years at the OCC as a National Bank Examiner, so he thinks in controls and documentation: pitch the audit trail, not the automation. Carlos P. Naudon is President & CEO; Steven A. Tsavaris is Executive Chairman. 13 branches across Bronx/Brooklyn/Queens/Manhattan and NJ. HQ 2244 Westchester Ave, Bronx NY 10462. PHONE CAVEAT: sourced from aggregator listings cross-checked against the Bronx Chamber directory, not a first-party Ponce page - verify on dial. No personal LinkedIn /in/ found. No email found - hands to bosch. · Signal: NYS Comptroller DiNapoli and DFS Acting Superintendent Asrow designated Community District 12 a Banking Development District and placed a $35M state deposit into Ponce Bank's Inwood branch (3876 Ninth Ave), announced September 2026. (2026-09) · src: https://www.osc.ny.gov/press/releases/2026/09/ · BMW fit 4 / signal 4 / reach 3 · Bronx, NY",
+      "created": "2026-09-21",
+      "updated": "2026-09-21"
+    },
+    {
+      "id": "americu-credit-union",
+      "title": "AmeriCU Credit Union",
+      "subtitle": "Ron Belle · President & Chief Executive Officer",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-09-20-njny-financial-services",
+      "priority": null,
+      "qual": {
+        "fit": 38,
+        "intent": 0,
+        "score": 38,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": true
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "1-800-388-2000"
+      },
+      "notes": "Eight ops-layer seats filled in a single announcement is a staffing-up-to-absorb-a-merger signal, not a routine promotion cycle. 25 locations, 200,000+ members, 470 employees across Central and Northern New York. Belle is the ONLY executive AmeriCU names publicly - no COO is published, so he is the entry point. Phone is the member contact center published on americu.org; the 315-356-3000 Rome corporate number appears only on aggregators and is NOT used here. HQ 1916 Black River Blvd N, Rome NY 13440. NCUA-supervised, GLBA-covered. No email found - hands to bosch. · Signal: Announced eight simultaneous VP/AVP appointments on 5/26/2026 following the Mountain Valley Federal Credit Union merger - including an AVP of Technology Support and a VP of Specialty Banking & Fraud Prevention, plus a regional director explicitly credited with supporting the merger integration. (2026-05) · BMW fit 4 / signal 4 / reach 3 · Rome, NY",
+      "created": "2026-09-21",
+      "updated": "2026-09-21"
+    },
+    {
+      "id": "otterstedt-insurance-agency",
+      "title": "Otterstedt Insurance Agency",
+      "subtitle": "Bob Casazza · President",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-09-20-njny-financial-services",
+      "priority": null,
+      "qual": {
+        "fit": 32,
+        "intent": 0,
+        "score": 32,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "(201) 227-1800"
+      },
+      "notes": "NAME-ONLY - ships last and is a name, not a meeting. Independent family-controlled agency since 1955, 103 employees across 7 locations, still its own boss in a segment being rolled up hard - which is itself the reason to call, just not a dated event. No 2026 item found on Insurance Journal or NJBIZ. NAME-COLLISION WARNING: a ZoomInfo listing names 'Joseph Gentile' as President and claims $118.7M revenue - both contradict the firm's own site and both are unverified third-party data. Trust otterstedt.com; re-confirm the president's name on dial. 540 Sylvan Avenue, Englewood Cliffs NJ 07632. No email found - hands to bosch. · Signal: name-only (no signal) · src: https://www.otterstedt.com/about/ · BMW fit 4 / signal 1 / reach 3 · Englewood Cliffs, NJ",
+      "created": "2026-09-21",
+      "updated": "2026-09-21"
+    },
+    {
+      "id": "carver-federal-savings-bank-carver-bancorp",
+      "title": "Carver Federal Savings Bank (Carver Bancorp)",
+      "subtitle": "Donald Felix · President & Chief Executive Officer",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-09-20-njny-financial-services",
+      "priority": null,
+      "qual": {
+        "fit": 38,
+        "intent": 0,
+        "score": 38,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": true
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "1-855-217-3373"
+      },
+      "notes": "Smallest institution on this list and the one with the least slack - 96 people running a $658M bank means every back-office process is somebody's second job. Size and employee count are FDIC BankFind cert 30394 at report date 6/30/2026, not an estimate. Felix's title read verbatim off the PR Newswire release. Also unverified in 2026: a March 16 trust-preferred interest-cancellation agreement and a contested annual meeting with a director slate - if true, that is balance-sheet and governance pressure on top of the CFO change; confirm before using either as an opener. Harlem MDI, GLBA-covered. No personal LinkedIn /in/ found. No email found - hands to bosch. · Signal: Lisa Robinson Smith appointed Chief Financial Officer, 3/23/2026 - a new finance chief at a 96-person Harlem MDI. (2026-03) · BMW fit 4 / signal 4 / reach 3 · New York, NY",
+      "created": "2026-09-21",
+      "updated": "2026-09-21"
+    },
+    {
+      "id": "the-bank-of-greene-county-greene-county-bancorp",
+      "title": "The Bank of Greene County (Greene County Bancorp)",
+      "subtitle": "Donald E. Gibson · President & Chief Executive Officer",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-09-20-njny-financial-services",
+      "priority": null,
+      "qual": {
+        "fit": 38,
+        "intent": 0,
+        "score": 38,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "518-943-2600"
+      },
+      "notes": "Two days old. A bank adding a business-banking team leader, a cash-management officer and an HR director inside nine months is scaling its middle layer - that is where process debt shows up first. SINGLE-SOURCE DM: Gibson's President & CEO title came from search snippets quoting the bank's own releases, not a page opened directly - re-confirm on dial before using the title. Phone read off the bank's press page. Note the holding company runs a second charter, Greene County Commercial Bank (FDIC cert 57710, $1.32B), same HQ city - one leadership team, two cores. No personal LinkedIn /in/ found. No email found - hands to bosch. · Signal: Three dated 2026 staffing events off the bank's own press index: new officer appointment plus a VP promotion 1/23/2026 (Megan Zahn to VP Director of Human Resources; Keith DeMichele to Corporate Cash Management Officer); further promotions announced 7/23/2026; Amy Anderson named VP Business Banking Team Leader 9/18/2026. (2026-09) · src: https://www.thebankofgreenecounty.com/about/press/ · BMW fit 4 / signal 4 / reach 3 · Catskill, NY",
+      "created": "2026-09-21",
+      "updated": "2026-09-21"
+    },
+    {
+      "id": "unity-bank-unity-bancorp",
+      "title": "Unity Bank (Unity Bancorp)",
+      "subtitle": "George Boyan · President",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-09-20-njny-financial-services",
+      "priority": null,
+      "qual": {
+        "fit": 36,
+        "intent": 0,
+        "score": 36,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": true
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "800-618-2265"
+      },
+      "notes": "A CFO moving into the President seat is the best kind of ops buyer - he already knows what every process costs. Corroborated on GlobeNewswire plus the 8-K (https://www.sec.gov/Archives/edgar/data/920427/000092042725000081/unty-20251120x8k.htm). Size and FTE are FDIC BankFind cert 33503 at 6/30/2026. TITLE CAUTION: Boyan is President, NOT confirmed as CEO - do not address him as CEO on the call. Signal is January-effective and announced in late 2025, so it is the coldest trigger on this list - ranks accordingly. Their /about-us/contact-us path 404s; 800.618.2265 is the homepage main line. No personal LinkedIn /in/ found. No email found - hands to bosch. · Signal: Seated as President effective 1/1/2026, promoted from EVP & Chief Financial Officer; James Davies succeeded him as CFO. Announcement dated 11/20/2025, appointment effective 2026. (2026-01) · BMW fit 4 / signal 3 / reach 3 · Clinton, NJ",
+      "created": "2026-09-21",
+      "updated": "2026-09-21"
     }
   ]
 }
