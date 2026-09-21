@@ -1,0 +1,1223 @@
+<title>The Student as a Stock Idea</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+<style>
+:root{
+  --ground:#EBECEE; --surface:#FBFBFC; --surface-2:#F3F4F6; --sunken:#E3E5E8;
+  --ink:#14171C; --ink-2:#4B535E; --ink-3:#79818D;
+  --rule:#D5D8DD; --rule-2:#C2C7CE;
+  --accent:#A85A11; --accent-soft:rgba(168,90,17,.13); --accent-ink:#8A4A0D;
+  --series2:#2C5FB0; --series2-soft:rgba(44,95,176,.12);
+  --up:#0C6B49; --down:#A82218; --warn:#8A6300;
+  --up-bg:rgba(12,107,73,.11); --down-bg:rgba(168,34,24,.10); --warn-bg:rgba(138,99,0,.12);
+  --shadow:0 1px 2px rgba(20,23,28,.06),0 6px 20px -12px rgba(20,23,28,.22);
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --sans:"IBM Plex Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --serif:"Newsreader",Georgia,"Times New Roman",serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --ground:#0B0E13; --surface:#13171E; --surface-2:#191E26; --sunken:#0A0D11;
+  --ink:#E6E9ED; --ink-2:#9BA5B2; --ink-3:#6E7885;
+  --rule:#262C36; --rule-2:#333B47;
+  --accent:#D08630; --accent-soft:rgba(208,134,48,.16); --accent-ink:#E3A155;
+  --series2:#3F9BE0; --series2-soft:rgba(63,155,224,.15);
+  --up:#3FBE8A; --down:#F0705F; --warn:#D9B23A;
+  --up-bg:rgba(63,190,138,.13); --down-bg:rgba(240,112,95,.13); --warn-bg:rgba(217,178,58,.13);
+  --shadow:0 1px 2px rgba(0,0,0,.5),0 8px 26px -14px rgba(0,0,0,.8);
+}}
+:root[data-theme="dark"]{
+  --ground:#0B0E13; --surface:#13171E; --surface-2:#191E26; --sunken:#0A0D11;
+  --ink:#E6E9ED; --ink-2:#9BA5B2; --ink-3:#6E7885;
+  --rule:#262C36; --rule-2:#333B47;
+  --accent:#D08630; --accent-soft:rgba(208,134,48,.16); --accent-ink:#E3A155;
+  --series2:#3F9BE0; --series2-soft:rgba(63,155,224,.15);
+  --up:#3FBE8A; --down:#F0705F; --warn:#D9B23A;
+  --up-bg:rgba(63,190,138,.13); --down-bg:rgba(240,112,95,.13); --warn-bg:rgba(217,178,58,.13);
+  --shadow:0 1px 2px rgba(0,0,0,.5),0 8px 26px -14px rgba(0,0,0,.8);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ground);color:var(--ink);font:400 14px/1.5 var(--sans);
+  -webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:3px}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+
+/* ---------- tape ---------- */
+.tape{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;background:var(--surface);
+  border-bottom:1px solid var(--rule-2)}
+.tape-in{max-width:1480px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.tick{display:flex;align-items:baseline;gap:10px;min-width:0}
+.tick .sym{font-family:var(--mono);font-weight:600;font-size:22px;letter-spacing:.06em}
+.tick .nm{font-family:var(--serif);font-size:15px;color:var(--ink-2);white-space:nowrap;overflow:hidden;
+  text-overflow:ellipsis;max-width:min(42vw,300px)}
+.px{display:flex;align-items:baseline;gap:8px}
+.px .last{font-family:var(--mono);font-size:22px;font-weight:600}
+.px .chg{font-family:var(--mono);font-size:13px;font-weight:600;padding:2px 7px;border-radius:3px}
+.up{color:var(--up);background:var(--up-bg)} .down{color:var(--down);background:var(--down-bg)}
+.flat{color:var(--ink-2);background:var(--surface-2)}
+.rating{font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.12em;
+  padding:5px 11px;border-radius:3px;border:1px solid currentColor}
+.tape-spacer{flex:1 1 auto;min-width:0}
+.tape-tools{display:flex;gap:6px;align-items:center}
+.ghost{background:none;border:1px solid var(--rule-2);border-radius:4px;padding:6px 10px;
+  font-size:12px;font-weight:500;color:var(--ink-2);cursor:pointer;white-space:nowrap}
+.ghost:hover{border-color:var(--accent);color:var(--accent)}
+
+/* ---------- layout ---------- */
+.wrap{max-width:1480px;margin:0 auto;padding:16px;padding-block:16px 48px}
+.cols{display:grid;grid-template-columns:330px minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:1040px){.cols{grid-template-columns:1fr}}
+.panel{background:var(--surface);border:1px solid var(--rule);border-radius:6px;box-shadow:var(--shadow)}
+.rail{position:sticky;top:calc(env(safe-area-inset-top,0px) + 64px);max-height:calc(100vh - 86px);
+  overflow:auto;overscroll-behavior:contain}
+@media (max-width:1040px){.rail{position:static;max-height:none;overflow:visible}}
+.rail-head{padding:12px 14px;border-bottom:1px solid var(--rule);display:flex;gap:8px;align-items:center;
+  position:sticky;top:0;background:var(--surface);z-index:2}
+.eyebrow{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3)}
+select,input[type=text],input[type=number],input[type=date]{width:100%;background:var(--surface-2);
+  border:1px solid var(--rule);border-radius:4px;padding:6px 8px;font-size:13px}
+input[type=range]{width:100%;accent-color:var(--accent);height:20px}
+fieldset{border:0;margin:0;padding:0}
+
+/* filings groups */
+details.grp{border-bottom:1px solid var(--rule)}
+details.grp>summary{list-style:none;cursor:pointer;padding:11px 14px;display:flex;align-items:center;gap:10px;
+  font-size:13px;font-weight:600}
+details.grp>summary::-webkit-details-marker{display:none}
+details.grp>summary::before{content:"";width:0;height:0;border-left:5px solid var(--ink-3);
+  border-top:4px solid transparent;border-bottom:4px solid transparent;transition:transform .15s;flex:none}
+details.grp[open]>summary::before{transform:rotate(90deg)}
+.grp-score{margin-left:auto;font-family:var(--mono);font-size:11px;font-weight:600;color:var(--accent);
+  background:var(--accent-soft);padding:2px 6px;border-radius:3px;flex:none}
+.grp-body{padding:2px 14px 14px;display:flex;flex-direction:column;gap:11px}
+.fld label{display:flex;justify-content:space-between;align-items:baseline;gap:8px;
+  font-size:12px;color:var(--ink-2);margin-bottom:3px}
+.fld .val{font-family:var(--mono);font-size:12px;font-weight:600;color:var(--ink)}
+.hint{font-size:11px;color:var(--ink-3);margin-top:3px;line-height:1.4}
+
+/* tabs */
+.tabs{display:flex;gap:2px;border-bottom:1px solid var(--rule);padding:0 6px;overflow-x:auto;
+  background:var(--surface);border-radius:6px 6px 0 0}
+.tab{background:none;border:0;border-bottom:2px solid transparent;padding:12px 13px;font-size:13px;
+  font-weight:500;color:var(--ink-2);cursor:pointer;white-space:nowrap}
+.tab[aria-selected=true]{color:var(--ink);border-bottom-color:var(--accent);font-weight:600}
+.pane{padding:20px}
+@media (max-width:560px){.pane{padding:16px 14px}}
+
+/* type */
+h1,h2,h3{margin:0;text-wrap:balance}
+.sec-h{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--ink-3);border-bottom:1px solid var(--rule);padding-bottom:6px;margin-bottom:14px;
+  display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.sec{margin-top:30px}
+.sec:first-child{margin-top:0}
+.thesis{font-family:var(--serif);font-size:17.5px;line-height:1.62;max-width:66ch;color:var(--ink)}
+.thesis b{font-weight:600}
+.thesis .hl{background:var(--accent-soft);padding:0 3px;border-radius:2px}
+
+/* verdict */
+.verdict{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;
+  background:var(--rule);border:1px solid var(--rule);border-radius:5px;overflow:hidden;margin-bottom:22px}
+.vc{background:var(--surface);padding:13px 14px}
+.vc .k{font-family:var(--mono);font-size:10px;letter-spacing:.11em;text-transform:uppercase;color:var(--ink-3)}
+.vc .v{font-family:var(--mono);font-size:24px;font-weight:600;margin-top:5px;line-height:1.1}
+.vc .s{font-size:11.5px;color:var(--ink-3);margin-top:4px;line-height:1.35}
+
+/* metric grid */
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:10px}
+.m{border:1px solid var(--rule);border-radius:5px;padding:10px 11px;background:var(--surface-2)}
+.m .k{font-size:11px;color:var(--ink-3);display:flex;justify-content:space-between;gap:6px}
+.m .v{font-family:var(--mono);font-size:17px;font-weight:600;margin-top:4px}
+.m .s{font-size:10.5px;color:var(--ink-3);margin-top:2px}
+
+/* tables */
+.tw{overflow-x:auto;border:1px solid var(--rule);border-radius:5px}
+table{border-collapse:collapse;width:100%;font-size:12.5px;min-width:520px}
+th,td{padding:8px 11px;text-align:right;border-bottom:1px solid var(--rule);white-space:nowrap}
+th{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);
+  font-weight:500;background:var(--surface-2);position:sticky;top:0}
+td:first-child,th:first-child{text-align:left}
+tbody tr:last-child td{border-bottom:0}
+td.n{font-family:var(--mono)}
+tr.me td{background:var(--accent-soft);font-weight:600}
+tr.me td:first-child::before{content:"▸ ";color:var(--accent)}
+
+/* flags */
+.flag{display:grid;grid-template-columns:auto 1fr;gap:12px;padding:12px 13px;border:1px solid var(--rule);
+  border-radius:5px;margin-bottom:8px;background:var(--surface-2);align-items:start}
+.sev{font-family:var(--mono);font-size:9.5px;font-weight:600;letter-spacing:.1em;padding:3px 6px;
+  border-radius:3px;margin-top:1px;white-space:nowrap}
+.sev.high{color:var(--down);background:var(--down-bg)}
+.sev.med{color:var(--warn);background:var(--warn-bg)}
+.sev.low{color:var(--ink-2);background:var(--sunken)}
+.flag .ttl{font-weight:600;font-size:13px;margin-bottom:3px}
+.flag .bd{font-size:12.5px;color:var(--ink-2);line-height:1.5}
+.clean{padding:14px;border:1px dashed var(--rule-2);border-radius:5px;color:var(--ink-2);font-size:13px}
+
+/* charts */
+.chart{width:100%;position:relative}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:11.5px;color:var(--ink-2);margin-bottom:10px}
+.legend i{display:inline-block;width:16px;height:0;border-top-width:2.5px;border-top-style:solid;
+  vertical-align:middle;margin-right:6px}
+.tip{position:absolute;pointer-events:none;background:var(--surface);border:1px solid var(--rule-2);
+  border-radius:4px;padding:7px 9px;font-size:11.5px;box-shadow:var(--shadow);z-index:5;
+  white-space:nowrap;opacity:0;transition:opacity .09s;line-height:1.5}
+.tip.on{opacity:1}
+.tip b{font-family:var(--mono);font-weight:600}
+
+/* catalysts */
+.cat{display:grid;grid-template-columns:96px 1fr auto;gap:12px;align-items:baseline;padding:10px 0;
+  border-bottom:1px solid var(--rule)}
+.cat:last-child{border-bottom:0}
+.cat .d{font-family:var(--mono);font-size:11.5px;color:var(--accent);font-weight:600}
+.cat .l{font-size:13px}
+.cat .w{font-size:11px;color:var(--ink-3);font-family:var(--mono)}
+
+.note{font-size:11.5px;color:var(--ink-3);line-height:1.55;max-width:70ch}
+.banner{display:flex;gap:10px;align-items:baseline;background:var(--accent-soft);border:1px solid var(--rule);
+  border-left:3px solid var(--accent);border-radius:4px;padding:9px 12px;font-size:12px;color:var(--ink-2);
+  margin-bottom:18px;line-height:1.5}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+textarea{width:100%;min-height:150px;font-family:var(--mono);font-size:11.5px;background:var(--surface-2);
+  border:1px solid var(--rule);border-radius:4px;padding:10px;resize:vertical}
+.act{display:grid;grid-template-columns:auto 1fr auto;gap:12px;padding:11px 0;border-bottom:1px solid var(--rule);
+  align-items:baseline}
+.act:last-child{border-bottom:0}
+.act .rk{font-family:var(--mono);font-size:11px;color:var(--accent);font-weight:600}
+.act .bd{font-size:12.5px;color:var(--ink-2);line-height:1.5}
+.act .bd b{color:var(--ink)}
+.act .vv{font-family:var(--mono);font-size:13px;font-weight:600;text-align:right}
+@media print{
+  .tape-tools,.rail,.tabs,.no-print{display:none!important}
+  .cols{grid-template-columns:1fr}
+  body{background:#fff}
+  .panel{box-shadow:none;border:0}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+
+<header class="tape">
+  <div class="tape-in">
+    <div class="tick"><span class="sym" id="t-sym">—</span><span class="nm" id="t-nm">—</span></div>
+    <div class="px"><span class="last num" id="t-last">—</span><span class="chg num flat" id="t-chg">—</span></div>
+    <span class="rating num" id="t-rating">—</span>
+    <span class="tape-spacer"></span>
+    <div class="tape-tools">
+      <button class="ghost" id="btn-theme" type="button">Theme</button>
+      <button class="ghost" id="btn-print" type="button">Print tearsheet</button>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="cols">
+
+    <aside class="panel rail">
+      <div class="rail-head">
+        <span class="eyebrow">Filings</span>
+        <select id="preset" aria-label="Load a profile" style="width:auto;flex:1;margin-left:auto"></select>
+      </div>
+      <div id="filings"></div>
+    </aside>
+
+    <main class="panel">
+      <div class="tabs" role="tablist">
+        <button class="tab" role="tab" data-tab="sheet" aria-selected="true">Tearsheet</button>
+        <button class="tab" role="tab" data-tab="model" aria-selected="false">Model</button>
+        <button class="tab" role="tab" data-tab="comps" aria-selected="false">Comps</button>
+        <button class="tab" role="tab" data-tab="risk" aria-selected="false">Risk &amp; catalysts</button>
+        <button class="tab" role="tab" data-tab="effort" aria-selected="false">Effort allocation</button>
+        <button class="tab" role="tab" data-tab="data" aria-selected="false">Data</button>
+      </div>
+      <section class="pane" id="p-sheet" role="tabpanel"></section>
+      <section class="pane" id="p-model" role="tabpanel" hidden></section>
+      <section class="pane" id="p-comps" role="tabpanel" hidden></section>
+      <section class="pane" id="p-risk" role="tabpanel" hidden></section>
+      <section class="pane" id="p-effort" role="tabpanel" hidden></section>
+      <section class="pane" id="p-data" role="tabpanel" hidden></section>
+    </main>
+
+  </div>
+</div>
+
+<script>
+"use strict";
+const NOW = new Date(); const NOW_YEAR = NOW.getFullYear();
+const SHARES = 100000;
+const $ = (s,r)=> (r||document).querySelector(s);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const lg=(v,max)=>clamp(Math.log10(1+Math.max(0,v))/Math.log10(1+max),0,1);
+
+/* ---------------- model constants ---------------- */
+const TRACKS = {
+  st   :{label:'Sales & Trading',      base:185000, beta:1.35, w:{acad:.18,exp:.20,proof:.10,dist:.22,tech:.15,comp:.12,opt:.03}},
+  ib   :{label:'Investment Banking',   base:190000, beta:1.15, w:{acad:.22,exp:.26,proof:.08,dist:.20,tech:.12,comp:.09,opt:.03}},
+  pe   :{label:'Private Equity / VC',  base:200000, beta:1.25, w:{acad:.20,exp:.28,proof:.10,dist:.22,tech:.12,comp:.06,opt:.02}},
+  quant:{label:'Quant Research',       base:300000, beta:1.45, w:{acad:.26,exp:.14,proof:.18,dist:.06,tech:.30,comp:.06,opt:.00}},
+  swe  :{label:'Software Engineering', base:165000, beta:0.95, w:{acad:.10,exp:.18,proof:.32,dist:.08,tech:.24,comp:.08,opt:.00}},
+  cons :{label:'Consulting',           base:130000, beta:0.90, w:{acad:.22,exp:.22,proof:.08,dist:.20,tech:.10,comp:.12,opt:.06}},
+  found:{label:'Founder',              base: 60000, beta:2.10, w:{acad:.04,exp:.10,proof:.34,dist:.22,tech:.12,comp:.12,opt:.06}}
+};
+const TIER = {1:1.00,2:0.70,3:0.42,4:0.25};
+const TIER_LBL = {1:'target',2:'semi-target',3:'non-target',4:'regional'};
+const COHORT = {1:62,2:52,3:44,4:38};
+
+/* Each factor: score 0-100 from raw inputs, plus the hours it realistically
+   costs a student to move that score by 10 points. hrs drives $/hour ranking. */
+const FACTORS = [
+ {id:'acad', label:'Academic Engine',   hrs:120, blurb:'GPA, quant rigour, school signal',
+  score:p=> 45*clamp((p.gpa-2.5)/1.5,0,1) + 30*(p.rigor/10) + 25*TIER[p.tier]},
+ {id:'exp',  label:'Experience Capital',hrs:400, blurb:'Internships, brand, relevance, escalation',
+  score:p=> 40*clamp(p.interns/3,0,1) + 30*TIER[p.brand] + 20*(p.relevance/10) + 10*(p.progression?1:0)},
+ {id:'proof',label:'Proof of Work',     hrs:150, blurb:'Things shipped, revenue, users reached',
+  score:p=> 35*clamp(p.shipped/5,0,1) + 35*lg(p.revenue,250000) + 30*lg(p.users,10000)},
+ {id:'dist', label:'Distribution',      hrs: 60, blurb:'Contacts, warm intros, audience',
+  score:p=> 35*lg(p.contacts,500) + 40*clamp(p.warm/15,0,1) + 25*lg(p.audience,25000)},
+ {id:'tech', label:'Technical Depth',   hrs:200, blurb:'Depth of the deepest skill, breadth, licences',
+  score:p=> 50*(p.depth/10) + 30*clamp(p.breadth/6,0,1) + 20*clamp(p.creds/3,0,1)},
+ {id:'comp', label:'Compounding Rate',  hrs: 40, blurb:'Deliberate hours, consistency, feedback speed',
+  score:p=> 40*clamp(p.hours/30,0,1) + 30*(p.consistency/10) + 30*(p.feedback/10)},
+ {id:'opt',  label:'Optionality',       hrs:250, blurb:'Doors still open, capital, mobility',
+  score:p=> 45*clamp(p.doors/4,0,1) + 30*(p.capital/10) + 25*(p.mobility/10)}
+];
+const FBY = Object.fromEntries(FACTORS.map(f=>[f.id,f]));
+const TANGIBLE = ['acad','exp','tech'];   // already on the balance sheet
+const INTANGIBLE = ['proof','dist','comp','opt']; // goodwill
+
+function scoresOf(p){
+  const s={}; FACTORS.forEach(f=> s[f.id]=clamp(f.score(p),0,100)); return s;
+}
+
+/* ---------------- the DCF ---------------- */
+function valuate(scores, p, opts){
+  opts = opts||{};
+  const t = TRACKS[p.track];
+  const composite = FACTORS.reduce((a,f)=> a + t.w[f.id]*clamp(scores[f.id],0,100), 0);
+  const pct = 1/(1+Math.exp(-(composite-52)/13));
+  const E0 = t.base * (0.42 + 1.35*Math.pow(pct,1.25));
+  let g1 = 0.045 + 0.13*(clamp(scores.comp,0,100)/100) + 0.04*(clamp(scores.opt,0,100)/100);
+  g1 = Math.min(g1,0.24) * (opts.gMul==null?1:opts.gMul);
+  const beta = t.beta * (1.25 - 0.35*(clamp(scores.opt,0,100)/100));
+  const idio = 0.025 * (1 - composite/100);
+  const r = clamp(p.rf/100 + beta*(p.erp/100) + idio + (opts.rAdd||0), 0.03, 0.40);
+  const gT = 0.032;
+  const y2g = Math.max(0, p.classYear - NOW_YEAR);
+  const entryAge = clamp(p.age + y2g, 18, 70);
+  const N = Math.max(1, p.retireAge - entryAge);
+  let E = E0, mc = 0; const path=[];
+  for(let k=1;k<=N;k++){
+    let g = k<=10 ? g1 : (k<=25 ? g1 + (gT-g1)*((k-10)/15) : gT);
+    if(k>1) E *= (1+g);
+    const pv = E/Math.pow(1+r, k-1+y2g);
+    mc += pv;
+    path.push({k, age:entryAge+k-1, year:NOW_YEAR+y2g+k-1, E, pv, g});
+  }
+  return {composite,pct,E0,g1,beta,r,gT,N,entryAge,y2g,mc,price:mc/SHARES,path};
+}
+const flat=(v)=>Object.fromEntries(FACTORS.map(f=>[f.id,v]));
+
+function fullModel(p){
+  const s = scoresOf(p);
+  const base   = valuate(s,p);
+  const bull   = valuate(s,p,{gMul:1.30, rAdd:-0.010});
+  const bear   = valuate(s,p,{gMul:0.62, rAdd: 0.018});
+  const market = valuate(flat(COHORT[p.tier]), p);           // what the cohort is priced at
+  const bookS  = Object.fromEntries(FACTORS.map(f=>[f.id, TANGIBLE.includes(f.id)? s[f.id] : 15]));
+  const book   = valuate(bookS, p);                          // tangible book: credentials only
+  const pt     = 0.25*bull.price + 0.50*base.price + 0.25*bear.price;
+  const upside = market.price>0 ? pt/market.price - 1 : 0;
+
+  // sensitivity: +10 points on each factor, priced in dollars of lifetime value and per hour
+  const sens = FACTORS.map(f=>{
+    const up = valuate(Object.assign({},s,{[f.id]:clamp(s[f.id]+10,0,100)}),p);
+    const dMc = up.mc - base.mc;
+    const head = 100 - s[f.id];                       // how much room is left
+    return {id:f.id,label:f.label,hrs:f.hrs,blurb:f.blurb,score:s[f.id],
+            weight:TRACKS[p.track].w[f.id], dMc, perHr: dMc/f.hrs, headroom:head,
+            capped: head < 10};
+  }).sort((a,b)=> b.perHr - a.perHr);
+
+  const eps = base.E0/SHARES;
+  const bvps = book.price;
+  const investedCap = Math.max(1, p.hours*50*25);            // hours x weeks x $25 opportunity wage
+  const stall = valuate(s,p,{gMul: base.g1>0 ? base.gT/base.g1 : 1});
+  const valueCreatedPerYr = (base.mc - stall.mc)/Math.max(1,base.N);
+  const roic = valueCreatedPerYr/investedCap;
+  const totalHrs = Math.max(1, p.hours + p.schoolHours + p.jobHours);
+  const insider = p.hours/totalHrs;
+
+  let rating, tone;
+  if(upside>=0.35){rating='STRONG BUY';tone='up';}
+  else if(upside>=0.15){rating='BUY';tone='up';}
+  else if(upside>=-0.05){rating='HOLD';tone='flat';}
+  else if(upside>=-0.20){rating='UNDERWEIGHT';tone='down';}
+  else {rating='SELL';tone='down';}
+
+  const flags = redFlags(p,s,base);
+  const highs = flags.filter(f=>f.sev==='HIGH').length;
+  let capped=false;
+  if(highs>=3 && (rating==='STRONG BUY'||rating==='BUY')){rating='HOLD';tone='flat';capped=true;}
+
+  return {p,s,base,bull,bear,market,book,pt,upside,sens,eps,bvps,roic,insider,
+          valueCreatedPerYr,investedCap,rating,tone,flags,capped,totalHrs};
+}
+
+/* ---------------- Item 1A ---------------- */
+function redFlags(p,s,v){
+  const out=[]; const add=(sev,ttl,bd)=>out.push({sev,ttl,bd});
+  const markets = ['st','ib','pe','cons'].includes(p.track);
+  if(s.acad>=70 && s.proof<30)
+    add('HIGH','Credential earnings, no cash conversion',
+      'Academic Engine is '+r0(s.acad)+'/100 against Proof of Work at '+r0(s.proof)+'. The transcript is an asset that has never been monetised. Desks underwrite what you have shipped, not what you have been graded on.');
+  if(s.dist<35 && markets)
+    add('HIGH','No distribution',
+      'Distribution scores '+r0(s.dist)+'/100 and carries '+pct0(TRACKS[p.track].w.dist)+' of the weighting for this track. A '+TIER_LBL[p.tier]+' profile without a channel does not reach the seat, however good the product is.');
+  if(p.tier>=3 && s.dist<50 && markets)
+    add('HIGH','Channel risk — the school is not a channel',
+      'At tier '+p.tier+' the alumni network will not carry the introduction for you. Below 50 on Distribution this is a cold-call business with a cold-call conversion rate.');
+  if(s.comp<40)
+    add('HIGH','Reinvestment rate below replacement',
+      'Compounding Rate is '+r0(s.comp)+'/100, which sets growth at '+pct1(v.g1)+' against a '+pct1(v.gT)+' terminal. Nearly all of the valuation is terminal value and nothing is funding the path to it.');
+  if(s.proof>=60 && s.dist<30)
+    add('MED','Product with no go-to-market',
+      'Proof of Work at '+r0(s.proof)+' with Distribution at '+r0(s.dist)+'. Things are getting built and nobody who can hire or buy is seeing them.');
+  if(s.exp>=60 && s.tech<30)
+    add('MED','Roll-up with no integration',
+      'Titles are accumulating ('+r0(s.exp)+'/100) faster than capability ('+r0(s.tech)+'/100). The résumé reads better than the interview will.');
+  if(s.opt>=70 && Math.max(s.tech,s.proof)<45)
+    add('MED','Conglomerate discount',
+      'Optionality is '+r0(s.opt)+'/100 with no controlling stake in any single thing. Breadth without depth trades below the sum of its parts.');
+  if(p.hours>55 && p.consistency<5)
+    add('MED','High capex, low yield',
+      p.hours+' deliberate hours a week at a consistency of '+p.consistency+'/10. Hours are being booked, not compounded — this is capital expenditure that never reaches the asset.');
+  if(p.revenue>0 && p.revenue<5000 && p.shipped>=1)
+    add('LOW','Ventures carried at cost',
+      '$'+fmt0(p.revenue)+' of lifetime revenue across '+p.shipped+' shipped things. Not impaired, not proven. An auditor would ask when it gets written down.');
+  if(p.revenue===0 && p.shipped>=3)
+    add('MED','Capitalised R&D, never impaired',
+      p.shipped+' shipped projects and zero recorded revenue or users. Either the number is missing from the filing or the portfolio has not been tested against a market.');
+  if(p.creds===0 && ['st','ib'].includes(p.track))
+    add('LOW','No licensure path started',
+      'No SIE, CFA Level I or equivalent on file. Cheap, unambiguous signal that is currently unclaimed.');
+  if(p.warm<5 && markets)
+    add('MED','Referral base too thin to matter',
+      'Only '+p.warm+' people would take a referral ask. Below roughly five, the network is not yet a mechanism.');
+  const order = {HIGH:0,MED:1,LOW:2};
+  return out.sort((a,b)=>order[a.sev]-order[b.sev]);
+}
+
+/* ---------------- catalysts ---------------- */
+function catalysts(p){
+  const out=[]; const t=p.track;
+  const saYear = p.classYear-1;              // the summer analyst season before graduation
+  const push=(y,m,label,weight)=>out.push({y,m,label,weight});
+  if(['st','ib','pe'].includes(t)){
+    push(p.classYear-3, 2,'Sophomore / early-insight programmes open','moderate');
+    push(p.classYear-2, 3,'Summer '+saYear+' SA applications open','high');
+    push(p.classYear-2, 8,'SA superdays and HireVues','high');
+    push(p.classYear-1, 5,'Summer '+saYear+' analyst seat begins','high');
+    push(p.classYear-1, 8,'Return-offer decision','high');
+  } else if(t==='quant'||t==='swe'){
+    push(p.classYear-2, 8,'Quant / SWE intern applications open','high');
+    push(p.classYear-2,10,'Technical screens and onsites','high');
+    push(p.classYear-1, 5,'Summer '+saYear+' internship begins','high');
+    push(p.classYear-1, 8,'Return-offer decision','high');
+  } else if(t==='cons'){
+    push(p.classYear-2, 7,'Consulting SA applications open','high');
+    push(p.classYear-2, 9,'Case interview rounds','high');
+    push(p.classYear-1, 5,'Summer '+saYear+' consultant seat begins','high');
+  } else {
+    push(p.classYear-2, 0,'Accelerator winter batch deadline','moderate');
+    push(p.classYear-2, 7,'Accelerator summer batch deadline','moderate');
+  }
+  push(p.classYear, 4,'Graduation — coverage transfers to full-time','high');
+  const now = NOW_YEAR*12 + NOW.getMonth();
+  return out.map(c=>({...c, past:(c.y*12+c.m) < now}))
+            .sort((a,b)=> (a.y*12+a.m)-(b.y*12+b.m))
+            .concat((p.custom||[]).map(c=>({custom:true,...c})));
+}
+
+/* ---------------- formatting ---------------- */
+const MONTHS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function usd(v){
+  const s = v<0?'-':''; const a=Math.abs(v);
+  if(a>=1e6) return s+'$'+(a/1e6).toFixed(a>=1e7?1:2)+'M';
+  if(a>=1e3) return s+'$'+Math.round(a/1e3)+'k';
+  return s+'$'+Math.round(a);
+}
+const px2=v=>'$'+v.toFixed(2);
+const fmt0=v=>Math.round(v).toLocaleString('en-US');
+const r0=v=>Math.round(v);
+const r1=v=>v.toFixed(1);
+const pct0=v=>Math.round(v*100)+'%';
+const pct1=v=>(v*100).toFixed(1)+'%';
+const signPct=v=>(v>=0?'+':'')+(v*100).toFixed(1)+'%';
+const CSS=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function tickerOf(name){
+  const parts=String(name||'').trim().split(/\s+/).filter(Boolean);
+  if(!parts.length) return 'XXXX';
+  const first=parts[0][0]||'X';
+  const last=(parts[parts.length-1]||'').toUpperCase();
+  const cons=last.replace(/[^A-Z]/g,'').replace(/[AEIOU]/g,'');
+  const tail=(cons.length>=3?cons:last.replace(/[^A-Z]/g,'')).slice(0,3);
+  return (first.toUpperCase()+tail).padEnd(3,'X').slice(0,4);
+}
+
+/* ---------------- profiles ---------------- */
+const BASE_P = {
+  name:'', school:'', tier:3, major:'', age:19, classYear:NOW_YEAR+3, track:'st',
+  gpa:3.40, rigor:5,
+  interns:1, brand:3, relevance:5, progression:0,
+  shipped:1, revenue:0, users:0,
+  contacts:60, warm:4, audience:0,
+  depth:5, breadth:3, creds:0,
+  hours:15, consistency:5, feedback:5,
+  doors:2, capital:3, mobility:6,
+  schoolHours:25, jobHours:10,
+  rf:4.15, erp:5.00, retireAge:65,
+  custom:[]
+};
+const PRESETS = {
+  kenneth:{__label:'Kenneth L. — seeded',
+    name:'Kenneth Lionel', school:'Seton Hall University', tier:3, major:'Mathematical Finance',
+    age:19, classYear:2029, track:'st',
+    gpa:3.90, rigor:8, interns:2, brand:3, relevance:8, progression:1,
+    shipped:5, revenue:0, users:0, contacts:145, warm:5, audience:0,
+    depth:8, breadth:6, creds:0, hours:35, consistency:7, feedback:5,
+    doors:4, capital:3, mobility:7, schoolHours:25, jobHours:20},
+  target:{__label:'Target-school IB track',
+    name:'Avery Chen', school:'Target university', tier:1, major:'Economics',
+    age:20, classYear:NOW_YEAR+2, track:'ib',
+    gpa:3.72, rigor:6, interns:3, brand:1, relevance:9, progression:1,
+    shipped:1, revenue:0, users:0, contacts:310, warm:18, audience:0,
+    depth:5, breadth:4, creds:1, hours:20, consistency:7, feedback:6,
+    doors:3, capital:7, mobility:8, schoolHours:28, jobHours:12},
+  grinder:{__label:'Non-target grinder',
+    name:'Sam Ortiz', school:'State university', tier:3, major:'Finance',
+    age:20, classYear:NOW_YEAR+2, track:'ib',
+    gpa:3.95, rigor:7, interns:1, brand:4, relevance:6, progression:0,
+    shipped:1, revenue:0, users:0, contacts:70, warm:3, audience:0,
+    depth:5, breadth:3, creds:1, hours:32, consistency:8, feedback:4,
+    doors:2, capital:2, mobility:5, schoolHours:30, jobHours:14},
+  quant:{__label:'Technical quant',
+    name:'Rina Patel', school:'Semi-target', tier:2, major:'Mathematics',
+    age:21, classYear:NOW_YEAR+1, track:'quant',
+    gpa:3.88, rigor:10, interns:2, brand:2, relevance:9, progression:1,
+    shipped:6, revenue:0, users:900, contacts:90, warm:6, audience:1800,
+    depth:9, breadth:7, creds:1, hours:34, consistency:8, feedback:8,
+    doors:3, capital:4, mobility:7, schoolHours:26, jobHours:8},
+  founder:{__label:'Student founder',
+    name:'Jonah Reed', school:'State university', tier:3, major:'Computer Science',
+    age:20, classYear:NOW_YEAR+2, track:'found',
+    gpa:3.10, rigor:5, interns:1, brand:4, relevance:4, progression:0,
+    shipped:7, revenue:84000, users:5200, contacts:260, warm:16, audience:14000,
+    depth:7, breadth:7, creds:0, hours:45, consistency:8, feedback:9,
+    doors:4, capital:5, mobility:9, schoolHours:14, jobHours:0},
+  connector:{__label:'Well-connected generalist',
+    name:'Maya Lindqvist', school:'Semi-target', tier:2, major:'Political Science',
+    age:20, classYear:NOW_YEAR+2, track:'cons',
+    gpa:3.55, rigor:3, interns:2, brand:2, relevance:6, progression:1,
+    shipped:0, revenue:0, users:0, contacts:480, warm:26, audience:3200,
+    depth:3, breadth:3, creds:0, hours:14, consistency:6, feedback:6,
+    doors:4, capital:6, mobility:9, schoolHours:24, jobHours:16},
+  blank:{__label:'Blank — start from scratch'}
+};
+function makeProfile(key){
+  const src = key==='blank' ? {} : PRESETS[key];
+  const p = Object.assign({}, BASE_P, src||{});
+  delete p.__label; p.custom = (src && src.custom) ? src.custom.slice() : [];
+  return p;
+}
+
+/* ---------------- filings schema ---------------- */
+const SCHEMA = [
+ {g:'Identity & coverage', fields:[
+   {k:'name',t:'text',l:'Name'},
+   {k:'school',t:'text',l:'School'},
+   {k:'tier',t:'sel',l:'School tier',opts:[[1,'1 — Target'],[2,'2 — Semi-target'],[3,'3 — Non-target'],[4,'4 — Regional']]},
+   {k:'major',t:'text',l:'Major'},
+   {k:'age',t:'num',l:'Age now',min:15,max:45},
+   {k:'classYear',t:'num',l:'Graduation year',min:NOW_YEAR,max:NOW_YEAR+10},
+   {k:'track',t:'sel',l:'Coverage track',opts:Object.keys(TRACKS).map(k=>[k,TRACKS[k].label])}
+ ]},
+ {g:'Academic Engine',f:'acad',fields:[
+   {k:'gpa',t:'rng',l:'GPA',min:2,max:4,step:.01,d:2},
+   {k:'rigor',t:'rng',l:'Quant rigour of coursework',min:0,max:10,step:1,
+    h:'0 = survey courses · 10 = real analysis, stochastic calculus, proof-based'}
+ ]},
+ {g:'Experience Capital',f:'exp',fields:[
+   {k:'interns',t:'rng',l:'Internships completed',min:0,max:6,step:1},
+   {k:'brand',t:'sel',l:'Best employer brand',opts:[[1,'1 — Bulge / MBB / FAANG'],[2,'2 — Strong middle market'],[3,'3 — Boutique / regional'],[4,'4 — Local / unbranded']]},
+   {k:'relevance',t:'rng',l:'Relevance to the track',min:0,max:10,step:1},
+   {k:'progression',t:'sel',l:'Roles escalated',opts:[[1,'Yes — each seat was bigger'],[0,'No — lateral or repeated']]}
+ ]},
+ {g:'Proof of Work',f:'proof',fields:[
+   {k:'shipped',t:'rng',l:'Things shipped to real users',min:0,max:12,step:1,
+    h:'Products, live models, published research, competition finishes. Not coursework.'},
+   {k:'revenue',t:'num',l:'Lifetime revenue generated ($)',min:0,max:100000000},
+   {k:'users',t:'num',l:'Users / customers reached',min:0,max:10000000}
+ ]},
+ {g:'Distribution',f:'dist',fields:[
+   {k:'contacts',t:'num',l:'Professional contacts',min:0,max:20000},
+   {k:'warm',t:'rng',l:'People who would take a referral ask',min:0,max:40,step:1,
+    h:'The only distribution number that converts. Contacts are inventory; this is pipeline.'},
+   {k:'audience',t:'num',l:'Public audience (followers / subs)',min:0,max:10000000}
+ ]},
+ {g:'Technical Depth',f:'tech',fields:[
+   {k:'depth',t:'rng',l:'Depth of your deepest skill',min:0,max:10,step:1,
+    h:'10 = you are the person others escalate to.'},
+   {k:'breadth',t:'rng',l:'Tools / stacks used in anger',min:0,max:12,step:1},
+   {k:'creds',t:'rng',l:'Licences & certifications',min:0,max:6,step:1,h:'SIE, CFA level, Series 7/63, cloud certs.'}
+ ]},
+ {g:'Compounding Rate',f:'comp',fields:[
+   {k:'hours',t:'rng',l:'Deliberate hours / week',min:0,max:70,step:1,h:'Hours spent getting better, not hours spent busy.'},
+   {k:'consistency',t:'rng',l:'Consistency of the habit',min:0,max:10,step:1},
+   {k:'feedback',t:'rng',l:'Speed of real feedback',min:0,max:10,step:1,
+    h:'10 = reality grades you within days. 0 = you find out in a year.'}
+ ]},
+ {g:'Optionality',f:'opt',fields:[
+   {k:'doors',t:'rng',l:'Distinct viable tracks still open',min:0,max:6,step:1},
+   {k:'capital',t:'rng',l:'Capital / runway access',min:0,max:10,step:1},
+   {k:'mobility',t:'rng',l:'Geographic mobility',min:0,max:10,step:1}
+ ]},
+ {g:'Float & ownership',fields:[
+   {k:'schoolHours',t:'rng',l:'Hours / week — school',min:0,max:80,step:1},
+   {k:'jobHours',t:'rng',l:'Hours / week — job & obligations',min:0,max:80,step:1}
+ ]},
+ {g:'Model assumptions',fields:[
+   {k:'rf',t:'rng',l:'Risk-free rate (%)',min:0,max:8,step:.05,d:2},
+   {k:'erp',t:'rng',l:'Equity risk premium (%)',min:2,max:9,step:.05,d:2},
+   {k:'retireAge',t:'rng',l:'Retirement age',min:45,max:75,step:1}
+ ]}
+];
+
+/* ---------------- state ---------------- */
+const KEY='sasi.v1';
+let P = load() || makeProfile('kenneth');
+let seeded = !load();
+let TAB = 'sheet';
+
+function load(){ try{ const raw=localStorage.getItem(KEY); if(!raw) return null;
+  return Object.assign({}, BASE_P, JSON.parse(raw)); }catch(e){ return null; } }
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(P)); }catch(e){} }
+
+/* ---------------- filings UI ---------------- */
+function buildFilings(){
+  const host=$('#filings'); host.innerHTML='';
+  const M = fullModel(P);
+  SCHEMA.forEach((grp,gi)=>{
+    const d=document.createElement('details'); d.className='grp'; d.open = gi<2;
+    const sum=document.createElement('summary');
+    sum.innerHTML='<span>'+esc(grp.g)+'</span>'+
+      (grp.f? '<span class="grp-score num" data-score="'+grp.f+'">'+r0(M.s[grp.f])+'</span>':'');
+    d.appendChild(sum);
+    const body=document.createElement('div'); body.className='grp-body';
+    grp.fields.forEach(f=>{
+      const w=document.createElement('div'); w.className='fld';
+      const id='f-'+f.k;
+      const dec = f.d||0;
+      const shown = f.t==='rng' ? (dec? Number(P[f.k]).toFixed(dec) : String(P[f.k]))
+                  : f.t==='num' && f.k!=='age' && f.k!=='classYear' ? fmt0(P[f.k]) : '';
+      w.innerHTML='<label for="'+id+'">'+esc(f.l)+
+        (f.t==='rng'?'<span class="val" data-val="'+f.k+'">'+shown+'</span>':'')+'</label>';
+      let el;
+      if(f.t==='sel'){
+        el=document.createElement('select');
+        f.opts.forEach(o=>{const op=document.createElement('option');op.value=o[0];op.textContent=o[1];
+          if(String(P[f.k])===String(o[0])) op.selected=true; el.appendChild(op);});
+      } else if(f.t==='rng'){
+        el=document.createElement('input'); el.type='range';
+        el.min=f.min; el.max=f.max; el.step=f.step||1; el.value=P[f.k];
+      } else if(f.t==='num'){
+        el=document.createElement('input'); el.type='number';
+        el.min=f.min; el.max=f.max; el.value=P[f.k];
+      } else {
+        el=document.createElement('input'); el.type='text'; el.value=P[f.k]||'';
+      }
+      el.id=id; el.dataset.key=f.k; el.dataset.type=f.t;
+      w.appendChild(el);
+      if(f.h){const h=document.createElement('div');h.className='hint';h.textContent=f.h;w.appendChild(h);}
+      body.appendChild(w);
+    });
+    d.appendChild(body); host.appendChild(d);
+  });
+  host.addEventListener('input', onEdit);
+  host.addEventListener('change', onEdit);
+}
+function onEdit(e){
+  const el=e.target; const k=el.dataset && el.dataset.key; if(!k) return;
+  const t=el.dataset.type;
+  if(t==='text') P[k]=el.value;
+  else { let v=parseFloat(el.value); if(isNaN(v)) v=0; P[k]=v; }
+  const lbl=$('[data-val="'+k+'"]');
+  if(lbl){ const f=SCHEMA.flatMap(g=>g.fields).find(x=>x.k===k);
+    lbl.textContent = f && f.d ? Number(P[k]).toFixed(f.d) : String(P[k]); }
+  seeded=false; save(); render(true);
+}
+function refreshScores(M){
+  document.querySelectorAll('[data-score]').forEach(el=>{
+    el.textContent = r0(M.s[el.dataset.score]);
+  });
+}
+
+/* ---------------- charts ---------------- */
+function svgEl(tag,attrs){const e=document.createElementNS('http://www.w3.org/2000/svg',tag);
+  for(const k in attrs) e.setAttribute(k,attrs[k]); return e;}
+
+/* Fan chart: nominal annual earnings, bear–bull band, base line vs cohort line */
+function earningsChart(host,M){
+  const W = Math.max(320, host.clientWidth||620), H = 320;
+  const L=62,R=Math.min(96,Math.max(58,W*0.16)),T=16,B=36;
+  const iw=Math.max(40,W-L-R), ih=H-T-B;
+  const base=M.base.path, bull=M.bull.path, bear=M.bear.path, mkt=M.market.path;
+  const n=base.length;
+  const maxY = Math.max.apply(null, bull.map(d=>d.E));
+  const niceMax = niceCeil(maxY);
+  const x=i=> L + (n<=1?0:(i/(n-1))*iw);
+  const y=v=> T + ih - (clamp(v,0,niceMax)/niceMax)*ih;
+  const svg=svgEl('svg',{viewBox:'0 0 '+W+' '+H,role:'img',
+    'aria-label':'Projected annual earnings from age '+M.base.entryAge+' to '+(M.base.entryAge+n-1)+
+    ', base case peaking near '+usd(maxY)});
+  const ink=CSS('--ink-2'), ink3=CSS('--ink-3'), rule=CSS('--rule'),
+        acc=CSS('--accent'), s2=CSS('--series2'), accSoft=CSS('--accent-soft');
+
+  // y grid + ticks
+  const steps=5;
+  for(let i=0;i<=steps;i++){
+    const v=niceMax*i/steps, yy=y(v);
+    svg.appendChild(svgEl('line',{x1:L,x2:L+iw,y1:yy,y2:yy,stroke:rule,'stroke-width':1}));
+    const tx=svgEl('text',{x:L-9,y:yy+4,'text-anchor':'end','font-size':11,fill:ink3,
+      'font-family':'var(--mono)'}); tx.textContent=usd(v); svg.appendChild(tx);
+  }
+  // x ticks every ~8 years
+  const stepX=Math.max(1,Math.round(n/6));
+  for(let i=0;i<n;i+=stepX){
+    const xx=x(i);
+    svg.appendChild(svgEl('line',{x1:xx,x2:xx,y1:T+ih,y2:T+ih+5,stroke:rule,'stroke-width':1}));
+    const tx=svgEl('text',{x:xx,y:T+ih+20,'text-anchor':'middle','font-size':11,fill:ink3,
+      'font-family':'var(--mono)'}); tx.textContent=base[i].age; svg.appendChild(tx);
+  }
+  const axl=svgEl('text',{x:L+iw/2,y:H-3,'text-anchor':'middle','font-size':10.5,fill:ink3});
+  axl.textContent='age'; svg.appendChild(axl);
+
+  // uncertainty band bear→bull
+  let dUp='', dDn='';
+  bull.forEach((d,i)=> dUp += (i?'L':'M')+x(i)+' '+y(d.E));
+  for(let i=n-1;i>=0;i--) dDn += 'L'+x(i)+' '+y(bear[i].E);
+  svg.appendChild(svgEl('path',{d:dUp+dDn+'Z',fill:accSoft,stroke:'none'}));
+
+  const line=(arr,color,dash,wdt)=>{
+    let d=''; arr.forEach((p,i)=> d += (i?'L':'M')+x(i)+' '+y(p.E));
+    const pe=svgEl('path',{d,fill:'none',stroke:color,'stroke-width':wdt||2,
+      'stroke-linejoin':'round','stroke-linecap':'round'});
+    if(dash) pe.setAttribute('stroke-dasharray',dash);
+    svg.appendChild(pe); return pe;
+  };
+  line(mkt,s2,'5 4',2);
+  line(base,acc,null,2.5);
+
+  // direct labels, staggered so they never collide
+  const endB=y(base[n-1].E), endM=y(mkt[n-1].E);
+  let yB=endB, yM=endM;
+  if(Math.abs(yB-yM)<15){ if(yB<=yM){yB-=8;yM+=8;} else {yB+=8;yM-=8;} }
+  const lab=(yy,txt,color,sub)=>{
+    yy=clamp(yy,T+10,T+ih-4);
+    const g=svgEl('g',{});
+    const t1=svgEl('text',{x:L+iw+8,y:yy-2,'font-size':11.5,fill:color,'font-weight':600});
+    t1.textContent=txt; g.appendChild(t1);
+    const t2=svgEl('text',{x:L+iw+8,y:yy+12,'font-size':10.5,fill:ink3,'font-family':'var(--mono)'});
+    t2.textContent=sub; g.appendChild(t2);
+    svg.appendChild(g);
+  };
+  lab(yB,'You',acc,usd(base[n-1].E));
+  lab(yM,'Cohort',s2,usd(mkt[n-1].E));
+
+  // hover layer
+  const hover=svgEl('g',{}); hover.setAttribute('opacity','0');
+  const vline=svgEl('line',{y1:T,y2:T+ih,stroke:CSS('--ink-3'),'stroke-width':1,'stroke-dasharray':'3 3'});
+  const d1=svgEl('circle',{r:4.5,fill:acc,stroke:CSS('--surface'),'stroke-width':2});
+  const d2=svgEl('circle',{r:4.5,fill:s2,stroke:CSS('--surface'),'stroke-width':2});
+  hover.appendChild(vline);hover.appendChild(d1);hover.appendChild(d2);svg.appendChild(hover);
+  const hit=svgEl('rect',{x:L,y:T,width:iw,height:ih,fill:'transparent'});
+  svg.appendChild(hit);
+  host.innerHTML=''; host.appendChild(svg);
+  const tip=document.createElement('div'); tip.className='tip'; host.appendChild(tip);
+  const move=(ev)=>{
+    const rb=svg.getBoundingClientRect();
+    const cx=((ev.touches?ev.touches[0].clientX:ev.clientX)-rb.left)*(W/rb.width);
+    const i=clamp(Math.round((cx-L)/(iw/Math.max(1,n-1))),0,n-1);
+    hover.setAttribute('opacity','1');
+    vline.setAttribute('x1',x(i));vline.setAttribute('x2',x(i));
+    d1.setAttribute('cx',x(i));d1.setAttribute('cy',y(base[i].E));
+    d2.setAttribute('cx',x(i));d2.setAttribute('cy',y(mkt[i].E));
+    tip.innerHTML='<div style="color:var(--ink-3)">Age '+base[i].age+' · '+base[i].year+'</div>'+
+      '<div style="color:var(--accent)">You <b>'+usd(base[i].E)+'</b></div>'+
+      '<div style="color:var(--series2)">Cohort <b>'+usd(mkt[i].E)+'</b></div>'+
+      '<div style="color:var(--ink-3)">Range '+usd(bear[i].E)+' – '+usd(bull[i].E)+'</div>';
+    tip.classList.add('on');
+    const px=(x(i)/W)*host.clientWidth;
+    tip.style.left=clamp(px+12,4,Math.max(4,host.clientWidth-180))+'px';
+    tip.style.top=((y(base[i].E)/H)*(host.clientHeight||H))+'px';
+  };
+  hit.addEventListener('mousemove',move);
+  hit.addEventListener('touchmove',e=>{move(e);},{passive:true});
+  const out=()=>{hover.setAttribute('opacity','0');tip.classList.remove('on');};
+  hit.addEventListener('mouseleave',out); hit.addEventListener('touchend',out);
+}
+function niceCeil(v){
+  if(v<=0) return 1;
+  const mag=Math.pow(10,Math.floor(Math.log10(v)));
+  const n=v/mag;
+  const m = n<=1?1: n<=1.5?1.5 : n<=2?2 : n<=2.5?2.5 : n<=3?3 : n<=4?4 : n<=5?5 : n<=7.5?7.5 : 10;
+  return m*mag;
+}
+
+/* Factor scorecard: bar + cohort median reference tick */
+function factorChart(host,M){
+  const rows=FACTORS.map(f=>({id:f.id,label:f.label,v:M.s[f.id],
+    w:TRACKS[M.p.track].w[f.id],blurb:f.blurb}));
+  const W=Math.max(320,host.clientWidth||620);
+  const rowH=34, T=22, B=8, L=Math.min(170,Math.max(104,W*0.27)), R=54;
+  const H=T+rows.length*rowH+B, iw=Math.max(40,W-L-R);
+  const med=COHORT[M.p.tier];
+  const svg=svgEl('svg',{viewBox:'0 0 '+W+' '+H,role:'img',
+    'aria-label':'Factor scores out of 100 against a cohort median of '+med});
+  const ink=CSS('--ink'), ink3=CSS('--ink-3'), rule=CSS('--rule'), acc=CSS('--accent'), s2=CSS('--series2');
+  [0,25,50,75,100].forEach(t=>{
+    const xx=L+(t/100)*iw;
+    svg.appendChild(svgEl('line',{x1:xx,x2:xx,y1:T-4,y2:H-B,stroke:rule,'stroke-width':1}));
+    const tx=svgEl('text',{x:xx,y:T-9,'text-anchor':'middle','font-size':10,fill:ink3,
+      'font-family':'var(--mono)'}); tx.textContent=t; svg.appendChild(tx);
+  });
+  rows.forEach((r,i)=>{
+    const yy=T+i*rowH+9, bh=14;
+    const tl=svgEl('text',{x:L-10,y:yy+11,'text-anchor':'end','font-size':12,fill:ink});
+    tl.textContent=r.label; svg.appendChild(tl);
+    svg.appendChild(svgEl('rect',{x:L,y:yy,width:iw,height:bh,rx:2,fill:CSS('--sunken')}));
+    const bw=Math.max(2,(r.v/100)*iw);
+    svg.appendChild(svgEl('rect',{x:L,y:yy,width:bw,height:bh,rx:2,fill:acc}));
+    const mx=L+(med/100)*iw;
+    svg.appendChild(svgEl('line',{x1:mx,x2:mx,y1:yy-3,y2:yy+bh+3,stroke:s2,'stroke-width':2.5,
+      'stroke-linecap':'round'}));
+    const vt=svgEl('text',{x:L+iw+8,y:yy+11,'font-size':11.5,fill:ink,'font-weight':600,
+      'font-family':'var(--mono)'}); vt.textContent=r0(r.v); svg.appendChild(vt);
+    const hit=svgEl('rect',{x:0,y:yy-6,width:W,height:rowH,fill:'transparent'});
+    hit.style.cursor='default'; svg.appendChild(hit);
+    hit.addEventListener('mouseenter',()=>{
+      tip.innerHTML='<div style="font-weight:600">'+esc(r.label)+' <b>'+r0(r.v)+'</b>/100</div>'+
+        '<div style="color:var(--ink-3)">'+esc(r.blurb)+'</div>'+
+        '<div style="color:var(--ink-3)">Track weight <b>'+pct0(r.w)+'</b> · cohort median <b>'+med+'</b></div>';
+      tip.classList.add('on');
+      tip.style.left=clamp(L*0.5,4,Math.max(4,host.clientWidth-230))+'px';
+      tip.style.top=((yy+rowH)/H)*(host.clientHeight||H)+'px';
+    });
+    hit.addEventListener('mouseleave',()=>tip.classList.remove('on'));
+  });
+  host.innerHTML=''; host.appendChild(svg);
+  const tip=document.createElement('div'); tip.className='tip'; host.appendChild(tip);
+}
+
+/* Tornado: lifetime value created per hour of effort, sorted */
+function tornadoChart(host,M){
+  const rows=M.sens.slice();
+  const W=Math.max(320,host.clientWidth||620);
+  const rowH=40, T=24, B=10, L=Math.min(170,Math.max(104,W*0.27)), R=88;
+  const H=T+rows.length*rowH+B, iw=Math.max(40,W-L-R);
+  const max=Math.max.apply(null,rows.map(r=>Math.max(0,r.perHr)).concat([1]));
+  const nm=niceCeil(max);
+  const svg=svgEl('svg',{viewBox:'0 0 '+W+' '+H,role:'img',
+    'aria-label':'Lifetime value created per hour of effort by factor, led by '+rows[0].label});
+  const ink=CSS('--ink'), ink3=CSS('--ink-3'), rule=CSS('--rule'), acc=CSS('--accent');
+  for(let i=0;i<=4;i++){
+    const v=nm*i/4, xx=L+(i/4)*iw;
+    svg.appendChild(svgEl('line',{x1:xx,x2:xx,y1:T-4,y2:H-B,stroke:rule,'stroke-width':1}));
+    const tx=svgEl('text',{x:xx,y:T-9,'text-anchor':'middle','font-size':10,fill:ink3,
+      'font-family':'var(--mono)'}); tx.textContent=usd(v).replace('$',''); svg.appendChild(tx);
+  }
+  const unit=svgEl('text',{x:L,y:11,'font-size':10,fill:ink3,'font-family':'var(--mono)','text-anchor':'start'});
+  unit.textContent='$ of lifetime value per hour invested'; svg.appendChild(unit);
+  rows.forEach((r,i)=>{
+    const yy=T+i*rowH+10, bh=18;
+    const tl=svgEl('text',{x:L-10,y:yy+9,'text-anchor':'end','font-size':12,fill:ink});
+    tl.textContent=r.label; svg.appendChild(tl);
+    const sub=svgEl('text',{x:L-10,y:yy+22,'text-anchor':'end','font-size':10,fill:ink3,
+      'font-family':'var(--mono)'});
+    sub.textContent=r0(r.score)+'/100 · '+r.hrs+'h per +10'; svg.appendChild(sub);
+    svg.appendChild(svgEl('rect',{x:L,y:yy,width:iw,height:bh,rx:2,fill:CSS('--sunken')}));
+    const bw=Math.max(2,(Math.max(0,r.perHr)/nm)*iw);
+    svg.appendChild(svgEl('rect',{x:L,y:yy,width:bw,height:bh,rx:3,
+      fill:acc,opacity: i===0?1:(r.capped?0.35:0.72)}));
+    const vt=svgEl('text',{x:L+iw+8,y:yy+13,'font-size':12,fill:ink,'font-weight':600,
+      'font-family':'var(--mono)'});
+    vt.textContent=usd(r.perHr)+'/h'; svg.appendChild(vt);
+    const hit=svgEl('rect',{x:0,y:yy-8,width:W,height:rowH,fill:'transparent'});
+    svg.appendChild(hit);
+    hit.addEventListener('mouseenter',()=>{
+      tip.innerHTML='<div style="font-weight:600">'+esc(r.label)+'</div>'+
+        '<div>+10 points adds <b>'+usd(r.dMc)+'</b> of lifetime value</div>'+
+        '<div style="color:var(--ink-3)">Costs roughly <b>'+r.hrs+'h</b> → <b>'+usd(r.perHr)+'</b> per hour</div>'+
+        (r.capped?'<div style="color:var(--warn)">Only '+r0(r.headroom)+' points of headroom left</div>':'');
+      tip.classList.add('on');
+      tip.style.left=clamp(L*0.5,4,Math.max(4,host.clientWidth-250))+'px';
+      tip.style.top=((yy+rowH)/H)*(host.clientHeight||H)+'px';
+    });
+    hit.addEventListener('mouseleave',()=>tip.classList.remove('on'));
+  });
+  host.innerHTML=''; host.appendChild(svg);
+  const tip=document.createElement('div'); tip.className='tip'; host.appendChild(tip);
+}
+
+/* ---------------- thesis prose ---------------- */
+function thesis(M){
+  const p=M.p, t=TRACKS[p.track], top=M.sens[0];
+  const lead = FACTORS.map(f=>({f,contrib:t.w[f.id]*M.s[f.id]}))
+                      .sort((a,b)=>b.contrib-a.contrib)[0];
+  const lag  = FACTORS.map(f=>({f,gap:t.w[f.id]*(COHORT[p.tier]-M.s[f.id])}))
+                      .sort((a,b)=>b.gap-a.gap)[0];
+  const dir = M.upside>=0 ? 'above' : 'below';
+  const sym = tickerOf(p.name);
+  const yrs = Math.max(0,p.classYear-NOW_YEAR);
+  const when = yrs===0 ? 'graduating this year' : 'graduating in '+yrs+' year'+(yrs===1?'':'s');
+  let s = '<b>'+esc(sym)+'</b> is a '+esc(p.major||'undeclared')+' student at '+
+    esc(p.school||'an unnamed school')+' ('+TIER_LBL[p.tier]+'), '+when+
+    ', underwritten against a <b>'+esc(t.label)+'</b> seat. The cohort trades at <b>'+px2(M.market.price)+
+    '</b> a share — that is what the market pays by default for this school tier in this track. '+
+    'We carry fair value at <span class="hl"><b>'+px2(M.pt)+'</b></span>, <b>'+signPct(M.upside)+
+    '</b> '+dir+' it, on a probability-weighted bull / base / bear.';
+  s += ' The rating rests on <b>'+esc(lead.f.label)+'</b> at '+r0(M.s[lead.f.id])+'/100 — '+
+    pct0(t.w[lead.f.id])+' of the weighting for this track.';
+  if(lag.gap>0.5) s += ' It is held back by <b>'+esc(lag.f.label)+'</b> at '+r0(M.s[lag.f.id])+
+    ' against a cohort median of '+COHORT[p.tier]+'; that single gap costs roughly '+
+    usd(Math.abs(M.sens.find(x=>x.id===lag.f.id).dMc*(COHORT[p.tier]-M.s[lag.f.id])/10))+
+    ' of lifetime value at current weights.';
+  s += ' Earnings compound at <b>'+pct1(M.base.g1)+'</b> through the first decade against a '+
+    pct1(M.base.gT)+' terminal, discounted at <b>'+pct1(M.base.r)+'</b> on a career beta of '+
+    r1(M.base.beta)+'.';
+  s += ' The highest marginal return on effort is <span class="hl"><b>'+esc(top.label)+
+    '</b></span> at <b>'+usd(top.perHr)+' of lifetime value per hour</b> — '+
+    Math.round(top.perHr/Math.max(1,M.sens[M.sens.length-1].perHr))+'× the weakest use of the same hour.';
+  if(M.capped) s += ' <b>Rating capped at HOLD</b> on three or more high-severity items in Risk.';
+  return s;
+}
+
+/* ---------------- panes ---------------- */
+function paneSheet(M){
+  const p=M.p;
+  const flagsHigh=M.flags.filter(f=>f.sev==='HIGH').length;
+  const top3=M.sens.slice(0,3);
+  return (seeded?'<div class="banner no-print"><span>▲</span><span>Seeded from your JARVIS profile — GPA, school, class year, contacts and shipped count. Revenue and audience are set to zero because no figure is on file, not because none exists. Correct anything wrong in <b>Filings</b>; everything recomputes.</span></div>':'')
+  + '<div class="verdict">'
+  + vc('Rating', M.rating, M.tone, TRACKS[p.track].label+' coverage')
+  + vc('Price target', px2(M.pt), '', '0.25 bull / 0.50 base / 0.25 bear')
+  + vc('Cohort price', px2(M.market.price), '', 'tier '+p.tier+' default mark')
+  + vc('Upside', signPct(M.upside), M.upside>=0?'up':'down', 'to fair value')
+  + vc('Market cap', usd(M.base.mc), '', 'PV of lifetime earnings')
+  + '</div>'
+  + '<div class="sec"><div class="sec-h"><span>Thesis</span><span class="num">'+
+      NOW.toISOString().slice(0,10)+'</span></div><p class="thesis">'+thesis(M)+'</p></div>'
+  + '<div class="sec"><div class="sec-h"><span>Factor scorecard</span><span>out of 100</span></div>'
+  + '<div class="legend"><span><i style="border-color:var(--accent)"></i>Your score</span>'
+  + '<span><i style="border-color:var(--series2)"></i>Cohort median ('+COHORT[p.tier]+') — tier '+p.tier+'</span></div>'
+  + '<div class="chart" id="c-factor"></div>'
+  + '<p class="note" style="margin-top:12px">Weights are track-specific. A '+TRACKS[p.track].label+
+    ' seat weights Distribution at '+pct0(TRACKS[p.track].w.dist)+' and Proof of Work at '+
+    pct0(TRACKS[p.track].w.proof)+'; a Software seat inverts that. Change the track in Filings to see the same person repriced.</p></div>'
+  + '<div class="sec"><div class="sec-h"><span>Key metrics</span></div><div class="mgrid">'
+  + m('Entry comp', usd(M.base.E0), 'all-in, year one')
+  + m('EPS', px2(M.eps), 'entry comp / '+fmt0(SHARES)+' sh')
+  + m('P/E', (M.base.price/Math.max(.01,M.eps)).toFixed(1)+'×', 'price to current earnings')
+  + m('Book value', px2(M.bvps), 'credentials only')
+  + m('P/B', (M.base.price/Math.max(.01,M.bvps)).toFixed(2)+'×', 'premium over the diploma')
+  + m('Growth (yr 1–10)', pct1(M.base.g1), 'then fades to '+pct1(M.base.gT))
+  + m('Discount rate', pct1(M.base.r), 'β '+r1(M.base.beta)+' · ERP '+p.erp+'%')
+  + m('Composite', r1(M.base.composite)+'/100', pct0(M.base.pct)+'th percentile')
+  + m('ROIC on time', M.roic.toFixed(2)+'×', usd(M.valueCreatedPerYr)+'/yr on '+usd(M.investedCap))
+  + m('Insider ownership', pct0(M.insider), p.hours+'h of '+M.totalHrs+'h committed')
+  + m('Risk items', String(M.flags.length), flagsHigh+' high severity')
+  + m('Career span', M.base.N+' yrs', 'entry at '+M.base.entryAge+', retire '+p.retireAge)
+  + '</div></div>'
+  + '<div class="sec"><div class="sec-h"><span>Where the next hour goes</span><span>top three</span></div>'
+  + top3.map((r,i)=>'<div class="act"><span class="rk">'+(i+1)+'</span><div><div style="font-weight:600;font-size:13px">'+
+      esc(r.label)+'</div><div class="bd">'+esc(r.blurb)+'. At <b>'+r0(r.score)+'/100</b>, ten more points is worth <b>'+
+      usd(r.dMc)+'</b> of lifetime value for roughly '+r.hrs+' hours of work.'+
+      (r.capped?' Only '+r0(r.headroom)+' points of headroom remain.':'')+
+      '</div></div><span class="vv">'+usd(r.perHr)+'<div style="font-size:10px;color:var(--ink-3);font-weight:400">per hour</div></span></div>').join('')
+  + '<p class="note" style="margin-top:12px">Full ranking, with the hours assumption behind each, is in <b>Effort allocation</b>.</p></div>';
+}
+function vc(k,v,tone,s){
+  return '<div class="vc"><div class="k">'+esc(k)+'</div><div class="v'+(tone?' '+tone:'')+'" style="'+
+    (tone==='up'?'color:var(--up)':tone==='down'?'color:var(--down)':'')+'">'+esc(v)+
+    '</div><div class="s">'+esc(s)+'</div></div>';
+}
+function m(k,v,s){return '<div class="m"><div class="k"><span>'+esc(k)+'</span></div><div class="v">'+
+  esc(v)+'</div><div class="s">'+esc(s)+'</div></div>';}
+
+function paneModel(M){
+  const p=M.p, b=M.base;
+  const rows=b.path.filter((d,i)=> i<3 || d.k%5===0 || i===b.path.length-1);
+  return '<div class="sec"><div class="sec-h"><span>Human-capital DCF</span><span class="num">'+
+    fmt0(SHARES)+' shares outstanding</span></div>'
+  + '<div class="mgrid" style="margin-bottom:22px">'
+  + m('Entry comp (E₀)', usd(b.E0), TRACKS[p.track].label+' base '+usd(TRACKS[p.track].base))
+  + m('Years to entry', String(b.y2g), 'graduates '+p.classYear)
+  + m('Growth yr 1–10', pct1(b.g1), 'from Compounding + Optionality')
+  + m('Terminal growth', pct1(b.gT), 'wage drift, yrs 26+')
+  + m('Career beta', r1(b.beta), 'track '+r1(TRACKS[p.track].beta)+', adj. for optionality')
+  + m('Discount rate', pct1(b.r), p.rf+'% + β·'+p.erp+'% + '+pct1(0.025*(1-b.composite/100))+' idio')
+  + '</div>'
+  + '<div class="legend"><span><i style="border-color:var(--accent)"></i>Base case — your compounding rate</span>'
+  + '<span><i style="border-color:var(--series2);border-top-style:dashed"></i>Cohort default (tier '+p.tier+')</span>'
+  + '<span><i style="border-top:10px solid var(--accent-soft);border-color:var(--accent-soft)"></i>Bear–bull range</span></div>'
+  + '<div class="chart" id="c-earn"></div>'
+  + '<p class="note" style="margin-top:10px">Nominal annual earnings, not discounted. Growth holds at '+
+    pct1(b.g1)+' for a decade, fades linearly to '+pct1(b.gT)+' by year 25, and stays there. '+
+    'Bull applies 1.3× growth and 100bp off the discount rate; bear applies 0.62× growth and 180bp on.</p></div>'
+  + '<div class="sec"><div class="sec-h"><span>Scenario table</span></div><div class="tw"><table>'
+  + '<thead><tr><th>Scenario</th><th>Weight</th><th>Growth yr 1–10</th><th>Discount</th><th>Market cap</th><th>Price</th><th>vs cohort</th></tr></thead><tbody>'
+  + scRow('Bull', '25%', M.bull, M.market) + scRow('Base', '50%', M.base, M.market)
+  + scRow('Bear', '25%', M.bear, M.market)
+  + '<tr class="me"><td>Weighted target</td><td class="n">100%</td><td class="n">—</td><td class="n">—</td><td class="n">'+
+      usd(M.pt*SHARES)+'</td><td class="n">'+px2(M.pt)+'</td><td class="n" style="color:'+
+      (M.upside>=0?'var(--up)':'var(--down)')+'">'+signPct(M.upside)+'</td></tr>'
+  + '</tbody></table></div></div>'
+  + '<div class="sec"><div class="sec-h"><span>Earnings schedule</span><span>base case</span></div><div class="tw"><table>'
+  + '<thead><tr><th>Yr</th><th>Age</th><th>Calendar</th><th>Growth</th><th>Earnings</th><th>Discount factor</th><th>PV</th><th>Cum. PV</th></tr></thead><tbody>'
+  + (()=>{let cum=0,out='';b.path.forEach(d=>{cum+=d.pv;
+      if(rows.indexOf(d)>=0) out+='<tr><td class="n">'+d.k+'</td><td class="n">'+d.age+'</td><td class="n">'+d.year+
+      '</td><td class="n">'+pct1(d.g)+'</td><td class="n">'+usd(d.E)+'</td><td class="n">'+
+      (1/Math.pow(1+b.r,d.k-1+b.y2g)).toFixed(3)+'</td><td class="n">'+usd(d.pv)+'</td><td class="n">'+usd(cum)+'</td></tr>';});
+      return out;})()
+  + '</tbody></table></div><p class="note" style="margin-top:10px">Showing the first three years, every fifth year, and the final year. '+
+    'Total PV '+usd(b.mc)+' over '+b.N+' working years.</p></div>';
+}
+function scRow(name,w,v,mkt){
+  const up = mkt.price>0? v.price/mkt.price-1 : 0;
+  return '<tr><td>'+name+'</td><td class="n">'+w+'</td><td class="n">'+pct1(v.g1)+'</td><td class="n">'+
+    pct1(v.r)+'</td><td class="n">'+usd(v.mc)+'</td><td class="n">'+px2(v.price)+'</td><td class="n" style="color:'+
+    (up>=0?'var(--up)':'var(--down)')+'">'+signPct(up)+'</td></tr>';
+}
+
+function paneComps(M){
+  const p=M.p;
+  const peers = Object.keys(PRESETS).filter(k=>k!=='blank' && k!=='kenneth').map(k=>{
+    const pp=makeProfile(k); pp.track=p.track; pp.retireAge=p.retireAge; pp.rf=p.rf; pp.erp=p.erp;
+    const mm=fullModel(pp);
+    return {name:PRESETS[k].__label, tier:pp.tier, m:mm};
+  });
+  const cohort = (()=>{ const pp=Object.assign({},p);
+    const mm={p:pp, s:flat(COHORT[p.tier])};
+    const v=valuate(flat(COHORT[p.tier]),pp);
+    return {name:'Cohort median — tier '+p.tier, tier:p.tier, synthetic:true, v};
+  })();
+  const row=(nm,tier,composite,E0,g,beta,price,pe,pb,me)=>
+    '<tr'+(me?' class="me"':'')+'><td>'+esc(nm)+'</td><td class="n">'+tier+'</td><td class="n">'+
+    r1(composite)+'</td><td class="n">'+usd(E0)+'</td><td class="n">'+pct1(g)+'</td><td class="n">'+
+    r1(beta)+'</td><td class="n">'+px2(price)+'</td><td class="n">'+pe+'</td><td class="n">'+pb+'</td></tr>';
+  let body = row(esc(p.name||'You')+' ('+tickerOf(p.name)+')', p.tier, M.base.composite, M.base.E0,
+    M.base.g1, M.base.beta, M.base.price, (M.base.price/Math.max(.01,M.eps)).toFixed(1)+'×',
+    (M.base.price/Math.max(.01,M.bvps)).toFixed(2)+'×', true);
+  body += row(cohort.name, cohort.tier, cohort.v.composite, cohort.v.E0, cohort.v.g1, cohort.v.beta,
+    cohort.v.price, (cohort.v.price/Math.max(.01,cohort.v.E0/SHARES)).toFixed(1)+'×','—');
+  peers.forEach(pr=>{
+    body += row(pr.name, pr.tier, pr.m.base.composite, pr.m.base.E0, pr.m.base.g1, pr.m.base.beta,
+      pr.m.base.price, (pr.m.base.price/Math.max(.01,pr.m.eps)).toFixed(1)+'×',
+      (pr.m.base.price/Math.max(.01,pr.m.bvps)).toFixed(2)+'×');
+  });
+  return '<div class="sec"><div class="sec-h"><span>Comparable profiles</span><span>all repriced on the '+
+    esc(TRACKS[p.track].label)+' track</span></div>'
+  + '<div class="tw"><table><thead><tr><th>Profile</th><th>Tier</th><th>Composite</th><th>Entry comp</th>'
+  + '<th>Growth</th><th>β</th><th>Price</th><th>P/E</th><th>P/B</th></tr></thead><tbody>'+body+'</tbody></table></div>'
+  + '<p class="note" style="margin-top:12px">Every peer is run through the same engine on <b>your</b> track, '
+  + 'discount rate and retirement age, so the only thing differing across rows is the profile itself. '
+  + 'Switch the track in Filings and the whole table reprices — that is the point: the archetype that wins on a '
+  + 'Quant Research track loses on Sales &amp; Trading, because the weights move.</p></div>'
+  + '<div class="sec"><div class="sec-h"><span>Factor detail</span></div><div class="tw"><table>'
+  + '<thead><tr><th>Profile</th>'+FACTORS.map(f=>'<th>'+f.label.split(' ')[0]+'</th>').join('')+'</tr></thead><tbody>'
+  + '<tr class="me"><td>'+esc(p.name||'You')+'</td>'+FACTORS.map(f=>'<td class="n">'+r0(M.s[f.id])+'</td>').join('')+'</tr>'
+  + '<tr><td>Cohort median</td>'+FACTORS.map(()=>'<td class="n">'+COHORT[p.tier]+'</td>').join('')+'</tr>'
+  + peers.map(pr=>'<tr><td>'+esc(pr.name)+'</td>'+FACTORS.map(f=>'<td class="n">'+r0(pr.m.s[f.id])+'</td>').join('')+'</tr>').join('')
+  + '</tbody></table></div>'
+  + '<p class="note" style="margin-top:12px">Track weighting applied to these rows: '
+  + FACTORS.map(f=>f.label+' '+pct0(TRACKS[p.track].w[f.id])).join(' · ')+'.</p></div>';
+}
+
+function paneRisk(M){
+  const p=M.p;
+  const cats=catalysts(p);
+  const flags = M.flags.length ? M.flags.map(f=>
+    '<div class="flag"><span class="sev '+f.sev.toLowerCase()+'">'+f.sev+'</span><div><div class="ttl">'+
+    esc(f.ttl)+'</div><div class="bd">'+f.bd+'</div></div></div>').join('')
+    : '<div class="clean">No triggered risk items at these inputs. That is unusual — check that Filings reflects reality rather than the version of it you would like to underwrite.</div>';
+  return '<div class="sec"><div class="sec-h"><span>Item 1A — Risk factors</span><span>'+
+    M.flags.length+' triggered</span></div>'+flags
+  + (M.capped?'<div class="banner" style="margin-top:14px;border-left-color:var(--down)"><span>▲</span><span>Three or more high-severity items force the rating down to <b>HOLD</b> regardless of computed upside. A profile this exposed does not get a BUY on model output alone.</span></div>':'')
+  + '<p class="note" style="margin-top:14px">Every item above is a rule fired by your own inputs, not a judgement. '
+  + 'Each names the two numbers that triggered it so you can check whether the number is wrong or the risk is real.</p></div>'
+  + '<div class="sec"><div class="sec-h"><span>Catalyst calendar</span><span>derived from graduation '+p.classYear+'</span></div>'
+  + cats.map(c=>{
+      const d = c.custom ? esc(c.date||'') : MONTHS[c.m]+' '+c.y;
+      const lbl = c.custom ? esc(c.label) : esc(c.label);
+      return '<div class="cat" style="'+(c.past?'opacity:.45':'')+'"><span class="d num">'+d+
+        '</span><span class="l">'+lbl+(c.past?' <span style="color:var(--ink-3);font-size:11px">· passed</span>':'')+
+        '</span><span class="w">'+esc(c.weight||'')+'</span></div>';
+    }).join('')
+  + '<p class="note" style="margin-top:14px">Dates are the standard cycle for a '+esc(TRACKS[p.track].label)+
+    ' seat, back-solved from a '+p.classYear+' graduation. They are the cycle, not a promise — confirm each against the actual employer.</p></div>'
+  + '<div class="sec"><div class="sec-h"><span>Float &amp; ownership</span></div>'
+  + '<div class="mgrid">'
+  + m('Deliberate hours', p.hours+'h/wk', 'the only hours that compound')
+  + m('School', p.schoolHours+'h/wk', pct0(p.schoolHours/M.totalHrs)+' of committed time')
+  + m('Job & obligations', p.jobHours+'h/wk', pct0(p.jobHours/M.totalHrs)+' of committed time')
+  + m('Insider ownership', pct0(M.insider), M.insider<0.30?'below control threshold':'you hold the controlling stake')
+  + '</div>'
+  + '<p class="note" style="margin-top:12px">Insider ownership is the share of your committed week that you direct. '
+  + 'Below roughly 30% the calendar is owned by other people and the compounding rate above is aspirational — '
+  + 'it assumes hours you do not control.</p></div>';
+}
+
+function paneEffort(M){
+  const rows=M.sens;
+  const worst=rows[rows.length-1];
+  return '<div class="sec"><div class="sec-h"><span>Value created per hour of effort</span><span>+10 points on each factor</span></div>'
+  + '<div class="chart" id="c-tornado"></div>'
+  + '<p class="note" style="margin-top:12px">Each bar re-runs the entire DCF with that one factor raised ten points, '
+  + 'takes the change in lifetime value, and divides by the hours it realistically costs a student to move it. '
+  + 'Faded bars have under ten points of headroom left — the marginal return is real but the runway is not. '
+  + '<b>'+esc(rows[0].label)+'</b> pays '+Math.round(rows[0].perHr/Math.max(1,worst.perHr))+
+    '× what <b>'+esc(worst.label)+'</b> pays for the same hour.</p></div>'
+  + '<div class="sec"><div class="sec-h"><span>Full ranking</span></div><div class="tw"><table>'
+  + '<thead><tr><th>Factor</th><th>Score</th><th>Headroom</th><th>Track weight</th><th>Hours per +10</th>'
+  + '<th>Value of +10</th><th>Per hour</th></tr></thead><tbody>'
+  + rows.map((r,i)=>'<tr'+(i===0?' class="me"':'')+'><td>'+esc(r.label)+'</td><td class="n">'+r0(r.score)+
+    '</td><td class="n">'+r0(r.headroom)+'</td><td class="n">'+pct0(r.weight)+'</td><td class="n">'+r.hrs+
+    'h</td><td class="n">'+usd(r.dMc)+'</td><td class="n">'+usd(r.perHr)+'</td></tr>').join('')
+  + '</tbody></table></div></div>'
+  + '<div class="sec"><div class="sec-h"><span>How the hours assumption was set</span></div>'
+  + '<p class="note">These are the denominators. They are conventions, not measurements — if one is wrong for you, '
+  + 'the ranking is wrong with it, and the honest fix is to change it rather than to trust the chart.</p>'
+  + '<div class="tw" style="margin-top:12px"><table><thead><tr><th>Factor</th><th>Hours per +10</th><th>What that buys</th></tr></thead><tbody>'
+  + '<tr><td>Compounding Rate</td><td class="n">40h</td><td style="text-align:left">A habit change held for a term. Cheapest lever on the board and the one most people skip.</td></tr>'
+  + '<tr><td>Distribution</td><td class="n">60h</td><td style="text-align:left">Roughly sixty conversations, or one that converts into six warm intros.</td></tr>'
+  + '<tr><td>Academic Engine</td><td class="n">120h</td><td style="text-align:left">A semester of moving a GPA that is already averaged over prior terms.</td></tr>'
+  + '<tr><td>Proof of Work</td><td class="n">150h</td><td style="text-align:left">One thing shipped to real users, start to finish.</td></tr>'
+  + '<tr><td>Technical Depth</td><td class="n">200h</td><td style="text-align:left">A licence sat, or a stack taken from working to fluent.</td></tr>'
+  + '<tr><td>Optionality</td><td class="n">250h</td><td style="text-align:left">Opening a genuinely new track — the credential plus the first proof point in it.</td></tr>'
+  + '<tr><td>Experience Capital</td><td class="n">400h</td><td style="text-align:left">A full internship. High absolute value, worst rate per hour, and largely not in your control.</td></tr>'
+  + '</tbody></table></div></div>';
+}
+
+function paneData(M){
+  return '<div class="sec"><div class="sec-h"><span>Profile JSON</span></div>'
+  + '<p class="note" style="margin-bottom:10px">Copy this to keep a snapshot, or paste one in and load it. '
+  + 'The browser also keeps your last state automatically — it lives on this device only.</p>'
+  + '<textarea id="jsonbox" spellcheck="false" aria-label="Profile JSON">'+esc(JSON.stringify(P,null,2))+'</textarea>'
+  + '<div class="row" style="margin-top:10px"><button class="ghost" id="btn-load" type="button">Load pasted JSON</button>'
+  + '<button class="ghost" id="btn-copy" type="button">Copy to clipboard</button>'
+  + '<button class="ghost" id="btn-reset" type="button">Reset to seeded profile</button>'
+  + '<span id="datamsg" class="note"></span></div></div>'
+  + '<div class="sec"><div class="sec-h"><span>What this model is, and is not</span></div>'
+  + '<div class="thesis" style="font-size:15.5px">'
+  + '<p>Every number on this page comes from the seven factor scores and the track weights, run through one '
+  + 'discounted cash-flow. Nothing is sampled, fitted, or fetched. Change an input and watch the whole sheet move — '
+  + 'that transparency is the point.</p>'
+  + '<p>The base compensation figures are order-of-magnitude conventions for entry-level seats, not a survey. '
+  + 'The hours-per-ten-points denominators are conventions too. The factor weights encode a view about what each '
+  + 'seat actually screens for, and reasonable people would set them differently.</p>'
+  + '<p>So the absolute price is fiction. The <i>ordering</i> is the output worth trusting: which factor is furthest '
+  + 'behind its cohort, which hour of effort pays the most, and which risk item fires on your own numbers. '
+  + 'A model that tells you your Distribution is the binding constraint is useful even if the dollar figure attached '
+  + 'to it is off by a factor of two.</p>'
+  + '<p>It will also tell you things you do not want to hear. A 3.9 with nothing shipped and five warm contacts '
+  + 'prices below a 3.1 with revenue and a network, on most tracks. That is not a bug in the weights.</p>'
+  + '</div></div>';
+}
+
+/* ---------------- render ---------------- */
+function render(keepFilings){
+  const M = fullModel(P);
+  const sym = tickerOf(P.name);
+  $('#t-sym').textContent = sym;
+  $('#t-nm').textContent = P.name || 'Unnamed profile';
+  $('#t-last').textContent = px2(M.pt);
+  const chg=$('#t-chg');
+  chg.textContent = signPct(M.upside);
+  chg.className = 'chg num ' + (M.upside>0.005?'up':M.upside<-0.005?'down':'flat');
+  const rt=$('#t-rating'); rt.textContent=M.rating;
+  rt.style.color = M.tone==='up'?'var(--up)':M.tone==='down'?'var(--down)':'var(--ink-2)';
+  rt.style.background = M.tone==='up'?'var(--up-bg)':M.tone==='down'?'var(--down-bg)':'var(--surface-2)';
+  document.title = sym+' — The Student as a Stock Idea';
+
+  if(keepFilings) refreshScores(M);
+
+  const html = TAB==='sheet'?paneSheet(M) : TAB==='model'?paneModel(M) : TAB==='comps'?paneComps(M)
+             : TAB==='risk'?paneRisk(M) : TAB==='effort'?paneEffort(M) : paneData(M);
+  const pane = $('#p-'+TAB);
+  pane.innerHTML = html;
+  drawCharts(M);
+  if(TAB==='data') wireData();
+}
+function drawCharts(M){
+  const f=$('#c-factor'); if(f) factorChart(f,M);
+  const e=$('#c-earn');   if(e) earningsChart(e,M);
+  const t=$('#c-tornado');if(t) tornadoChart(t,M);
+}
+function wireData(){
+  const box=$('#jsonbox'), msg=$('#datamsg');
+  $('#btn-load').addEventListener('click',()=>{
+    try{
+      const o=JSON.parse(box.value);
+      P=Object.assign({},BASE_P,o); if(!Array.isArray(P.custom)) P.custom=[];
+      seeded=false; save(); buildFilings(); render();
+      msg.textContent='Loaded.'; msg.style.color='var(--up)';
+    }catch(err){ msg.textContent='That is not valid JSON — check for a trailing comma.'; msg.style.color='var(--down)'; }
+  });
+  $('#btn-copy').addEventListener('click',async()=>{
+    try{ await navigator.clipboard.writeText(box.value); msg.textContent='Copied.'; msg.style.color='var(--up)'; }
+    catch(err){ box.select(); msg.textContent='Select-all is ready — press Ctrl/Cmd+C.'; msg.style.color='var(--ink-3)'; }
+  });
+  $('#btn-reset').addEventListener('click',()=>{
+    P=makeProfile('kenneth'); seeded=true; save(); buildFilings(); render();
+    msg.textContent='Reset.'; msg.style.color='var(--ink-3)';
+  });
+}
+
+/* ---------------- boot ---------------- */
+(function boot(){
+  const sel=$('#preset');
+  Object.keys(PRESETS).forEach(k=>{
+    const o=document.createElement('option'); o.value=k; o.textContent=PRESETS[k].__label; sel.appendChild(o);
+  });
+  sel.value='kenneth';
+  sel.addEventListener('change',()=>{
+    P=makeProfile(sel.value); seeded=(sel.value==='kenneth'); save(); buildFilings(); render();
+  });
+  document.querySelectorAll('.tab').forEach(b=>{
+    b.addEventListener('click',()=>{
+      document.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected','false'));
+      b.setAttribute('aria-selected','true');
+      document.querySelectorAll('.pane').forEach(p=>p.hidden=true);
+      TAB=b.dataset.tab; $('#p-'+TAB).hidden=false; render();
+    });
+  });
+  $('#btn-theme').addEventListener('click',()=>{
+    const cur=document.documentElement.getAttribute('data-theme');
+    const sysDark=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;
+    const next = cur ? (cur==='dark'?'light':'dark') : (sysDark?'light':'dark');
+    document.documentElement.setAttribute('data-theme',next);
+    try{localStorage.setItem(KEY+'.theme',next);}catch(e){}
+    render();
+  });
+  try{ const th=localStorage.getItem(KEY+'.theme'); if(th) document.documentElement.setAttribute('data-theme',th); }catch(e){}
+  $('#btn-print').addEventListener('click',()=>{
+    if(TAB!=='sheet'){ document.querySelector('.tab[data-tab="sheet"]').click(); setTimeout(()=>window.print(),120); }
+    else window.print();
+  });
+  let rz; window.addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{
+    const M=fullModel(P); drawCharts(M);},160);});
+  window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>render());
+  buildFilings(); render();
+})();
+</script>

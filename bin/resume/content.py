@@ -499,7 +499,16 @@ SKILLS_BUYSIDE = ("Technical: ", "Equity research and single-name thesis writing
 SKILLS_BUILD = ("Technical: ", "Next.js, React, TypeScript, Node, Python, Postgres/Supabase; multi-agent LLM system design; prompt engineering; API integration; Excel; financial statement analysis and valuation (DCF, comps).")
 SKILLS_SALES = ("Sales: ", "Outbound prospecting and list building; decision-maker research and verification; cold email sequencing and call scripts; discovery and qualification; pipeline management and CRM hygiene; positioning, pricing, and proposal writing.")
 SKILLS_SALES_TECH = ("Technical: ", "Excel; CRM and pipeline systems; AI prompt engineering and LLM workflow design; financial statement analysis; Next.js, Node, and Postgres.")
-CERTS = ("Certifications & Training: ", "Strategy Consulting (BCG); Markets & Securities Services (Citi); Envestnet on Campus; Forage virtual programs — Bank of America Global Markets S&T, Citi Markets Quantitative Analysis, J.P. Morgan Risk Management, CBRE Commercial Real Estate.")
+# FORAGE TRIMMED 4 -> 2, 2026-09-21 (Kenneth: weight everything, keep what separates
+# him). Nothing here is a credential a reader competes for -- Forage programs are free,
+# open to anyone, and take an afternoon, so a list of four reads as volume, and volume
+# on a credentials line reads as padding. The two kept are the two that match the pages
+# that carry this line (Global Markets S&T, Markets Quantitative Analysis). J.P. Morgan
+# Risk Management and CBRE Commercial Real Estate came off -- neither points at a seat
+# he is applying to. This is a CUT on a wrap-boundary paragraph, so it can only free
+# space, never cost a size step; see the SKILLS_TECHNICAL note above for why additions
+# here are expensive and removals are not.
+CERTS = ("Certifications & Training: ", "Strategy Consulting (BCG); Markets & Securities Services (Citi); Envestnet on Campus; Forage virtual programs — Bank of America Global Markets S&T, Citi Markets Quantitative Analysis.")
 LANGS = ("Languages: ", "English (fluent), Tamil (fluent), Spanish (elementary).")
 # "2x high school champion" was dropped here — it already appears under Honors & Awards.
 INTERESTS = ("Interests: ", "Basketball, strength training, competitive chess, trumpet, reading in psychology and philosophy, Indian classical dance and music.")

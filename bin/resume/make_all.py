@@ -38,7 +38,7 @@ def skills(r, technical, include_interests=True, extra=()):
 
 
 # ---------------------------------------------------------------- MASTER
-def master(pt=FIT_DEFAULT, drop=("prim", "hfc"), cyc="short", unity="short",
+def master(pt=FIT_DEFAULT, drop=("prim", "hfc", "crowe", "tfloor", "p72"), cyc="short", unity="short",
            hsf="two", auctus="full"):
     """TWO-BULLET MINIMUM, 2026-09-21 (Kenneth): "make sure everything I did has 2
     bullet points minimum: this goes for all my resumes not just S&T." Every one-bullet
@@ -126,14 +126,22 @@ def master(pt=FIT_DEFAULT, drop=("prim", "hfc"), cyc="short", unity="short",
         # single line cannot carry two bullets, and two bullets minimum is the rule as of
         # 2026-09-21 (Kenneth). Costs vertical space on the page with the least of it.
         r.section("Projects")
+        # 2026-09-21: the two original research artifacts were ABSENT from the master
+        # page while two team case studies held the section. On the page whose whole job
+        # is completeness, the two strongest things he has built were the two missing.
+        # Crowe came off to pay for them; Point72 stays as the valuation credential.
+        role(r, C.FOMC, C.FOMC_B["short"])
+        if "tfloor" not in drop:
+            role(r, C.TFLOOR, C.TFLOOR_B["short"])
         role(r, C.P72, C.P72_B["short"])
-        role(r, C.CROWE, C.CROWE_B["short"])
+        if "crowe" not in drop:
+            role(r, C.CROWE, C.CROWE_B["short"])
     skills(r, C.SKILLS_TECHNICAL)
     return r.save(os.path.join(OUT, "Lionel, Kenneth Resume - MASTER.docx"))
 
 
 # ------------------------------------------------- FINANCE (MARKETS + IB/M&A)
-def finance(pt=FIT_DEFAULT, hfc="full", hsf="markets", drop=("prim",)):
+def finance(pt=FIT_DEFAULT, hfc="full", hsf="markets", drop=("prim", "crowe")):
     """MARKETS S&T and IB M&A merged (2026-09-01, Kenneth's call). One finance
     resume, not two.
 
@@ -188,6 +196,11 @@ def finance(pt=FIT_DEFAULT, hfc="full", hsf="markets", drop=("prim",)):
     if "stillman" not in drop:
         role(r, C.STILLMAN, C.STILLMAN_B["markets"])
     role(r, C.P72, C.P72_B["short"])
+    # 2026-09-21: Crowe out, the FOMC engine in. A business-model and go-to-market case
+    # competition is the one item on a finance page that is not finance work; the rates
+    # model is the only item on any page a screener has not seen from someone else.
+    if "fomc" not in drop:
+        role(r, C.FOMC, C.FOMC_B["short"])
     if "crowe" not in drop:
         role(r, C.CROWE, C.CROWE_B["short"])
     r.section("Leadership")
@@ -225,8 +238,8 @@ def sales(pt=FIT_DEFAULT):
     role(r, C.WOW, C.WOW_B["full"])
     role(r, C.AUCTUS, C.AUCTUS_B["sales"])
     role(r, C.ACQ, C.ACQ_B["full"])
-    r.section("Internships & Part-Time Experience")
-    role(r, C.SHU_FIN, C.SHU_FIN_B["short"])
+    # Accounts Payable came off 2026-09-21: it was a whole section heading carrying one
+    # clerical entry on a page selling outbound. It survives on MASTER and FINANCE.
     r.section("Professional Experience")
     role(r, C.ALTEGO, C.ALTEGO_B["short"])
     r.section("Leadership")
@@ -239,7 +252,7 @@ def sales(pt=FIT_DEFAULT):
 
 
 # ------------------------------------------------------- AI / FOUNDER-EDGE
-def founder(pt=FIT_DEFAULT, drop=("shufin", "p72"), fomc="full", auctus="tech"):
+def founder(pt=FIT_DEFAULT, drop=("shufin", "p72", "crowe"), fomc="full", auctus="tech"):
     """TWO-BULLET MINIMUM, 2026-09-21 (Kenneth). This page took the hardest hit of the
     seven: it carried FOUR one-bullet entries (Accounts Payable, Acquisition Network,
     Hall Street Fund, CYC) plus the two one-line PROJ stubs, so the rule added six
@@ -284,7 +297,12 @@ def founder(pt=FIT_DEFAULT, drop=("shufin", "p72"), fomc="full", auctus="tech"):
     if "cyc" not in drop:
         role(r, C.CYC, C.CYC_B["full"])
     r.section("Projects")
+    # 2026-09-21: the order-book simulator joined the rates engine here and Crowe came
+    # off. On a page behind a builder gate a TypeScript matching engine and a
+    # dependency-free Python model ARE the portfolio; a business-model case is not code.
     role(r, C.FOMC, C.FOMC_B[fomc])
+    if "tfloor" not in drop:
+        role(r, C.TFLOOR, C.TFLOOR_B["short"])
     if "crowe" not in drop:
         role(r, C.CROWE, C.CROWE_B["short"])
     if "p72" not in drop:
@@ -340,8 +358,8 @@ def founder(pt=FIT_DEFAULT, drop=("shufin", "p72"), fomc="full", auctus="tech"):
 
 
 # ------------------------------------------------------- S&T / MARKETS
-def markets(pt=FIT_DEFAULT, drop=("shufin", "prim", "stillman"), hsf="markets",
-            hfc="short", fomc="two", tfloor="short"):
+def markets(pt=FIT_DEFAULT, drop=("shufin", "prim", "stillman"),
+            hsf="markets", hfc="short", fomc="full", tfloor="full"):
     """The 17 s-and-t roles plus the 18 quant ones: Citi Markets S&T, Evercore
     Equities, the three Fed internships, Goldman Emerging Leaders, JPM, Morgan
     Stanley Early Insights, Deutsche Bank FIC, Blackstone Future Leaders.
@@ -441,49 +459,37 @@ def markets(pt=FIT_DEFAULT, drop=("shufin", "prim", "stillman"), hsf="markets",
     # Extracurricular Activities" until 2026-09-21; the same section under two names
     # across three pages is the kind of drift a screener reading two of them notices.
     r.section("Extracurricular Activities & Projects")
-    # HSF leads this section for the reason in the docstring: on a markets page the
-    # fund research is the pitch. It lost the top of the page in the 09-21 restructure;
-    # it did not lose the top of its own section. It is the one entry here placed
-    # against its date -- High Finance Club starts a month later -- and the officer
-    # seat plus the fund research is why.
-    role(r, C.HSF, C.HSF_B[hsf])
-    # Ongoing organizations, then dated one-off work, newest first. Same shape as the
-    # FINANCE and IB pages so the three read as one set.
-    #
-    # High Finance Club sits HERE, not under a Leadership heading. The first build
-    # of this page put it under Leadership and the rendered PDF gave it away: with
-    # HSF moved up into this section, Leadership held High Finance Club alone --
-    # and "M&A Analyst, Oil & Gas; Mentorship Program Mentee" is an analyst seat and
-    # a mentee seat, neither of which is leadership. A section heading asserting
-    # otherwise is a claim, and it was not a true one. The oil & gas transaction
-    # analysis is sector investment work, so it belongs in this section on merit.
-    # Caught by rasterizing the PDF; every text-level check passed.
-    role(r, C.HFC, C.HFC_B[hfc])
-    if "stillman" not in drop:
-        role(r, C.STILLMAN, C.STILLMAN_B["markets"])
+    # 2026-09-21, on Kenneth's instruction to weight every page by what actually
+    # separates him. THE TWO RESEARCH ARTIFACTS LEAD THIS SECTION. They were third and
+    # fourth in it, below two student organizations, in the bottom third of the page.
+    # On a page read by a trading desk they are the only two items no other sophomore
+    # applicant is holding: an ordered-logit reaction function scored walk-forward on
+    # 233 meetings, and a limit order book calibrated against 1.2 million real ITCH
+    # messages. Both now run their FULL bullet sets -- the third bullet on each is the
+    # methodology bullet, which is the part that reads as research rather than as a
+    # project. HSF follows, and still leads every non-project entry.
     if "fomc" not in drop:
-        # The rates model leads the DATED work on this page -- it led the whole
-        # non-employer block before the 09-21 restructure put the ongoing seats above
-        # it. A markets desk reads "here is a reaction function, here is what it gets
-        # wrong, and here is the baseline it has to beat" as the closest thing a
-        # sophomore can show to the actual job -- which is the stated reason it was
-        # extracted into its own repo (decisions/2026-09-18-fomc-extracted-standalone.md).
         role(r, C.FOMC, C.FOMC_B[fomc])
     if "tfloor" not in drop:
         # Microstructure sits directly under the rates model because the two answer
         # the two halves of a markets interview: what the Fed does, and what happens
-        # inside the book when it does it. Added 2026-09-18; before this the word
-        # "trading" appeared ZERO times anywhere in content.py, on a page whose entire
-        # audience is a trading floor. See the TFLOOR comment in content.py for how
-        # that went unnoticed for thirteen days.
+        # inside the book when it does it.
         role(r, C.TFLOOR, C.TFLOOR_B[tfloor])
-    role(r, C.P72, C.P72_B["short"])
+    # The officer seat and the fund research. Placed against its date on purpose --
+    # High Finance Club started a month later -- and it outranks it on both counts.
+    role(r, C.HSF, C.HSF_B[hsf])
+    if "stillman" not in drop:
+        role(r, C.STILLMAN, C.STILLMAN_B["markets"])
+    if "hfc" not in drop:
+        role(r, C.HFC, C.HFC_B[hfc])
+    if "p72" not in drop:
+        role(r, C.P72, C.P72_B["short"])
     skills(r, C.SKILLS_TECHNICAL)
     return r.save(os.path.join(OUT, "Lionel, Kenneth Resume - S&T.docx"))
 
 
 # --------------------------------------------------- INVESTMENT BANKING
-def banking(pt=FIT_DEFAULT, drop=("prim",), hfc="full"):
+def banking(pt=FIT_DEFAULT, drop=("prim", "crowe"), hfc="full", hsf="full"):
     """The 9 ib roles: Evercore Strategic Advisory M&A, PwC Deals financial due
     diligence, Santander CIB (both), Truist Securities IB, Stifel, Nomura,
     Houlihan Lokey corp dev.
@@ -525,13 +531,13 @@ def banking(pt=FIT_DEFAULT, drop=("prim",), hfc="full"):
     if "crowe" not in drop:
         role(r, C.CROWE, C.CROWE_B["short"])
     r.section("Leadership")
-    role(r, C.HSF, C.HSF_B["short"])
+    role(r, C.HSF, C.HSF_B[hsf])
     skills(r, C.SKILLS_TECHNICAL)
     return r.save(os.path.join(OUT, "Lionel, Kenneth Resume - IB.docx"))
 
 
 # ------------------------------------------------------------ BUYSIDE-SELLSIDE
-def buyside(pt=FIT_DEFAULT, drop=("crowe", "prim"), hsf="buyside", fomc="short"):
+def buyside(pt=FIT_DEFAULT, drop=("crowe", "prim", "shufin"), hsf="buyside", fomc="full"):
     """The 10 am roles AND the 7 hf roles -- one page, for the reason in the block
     comment above: the only vocabulary separating them is credit and rates, and
     there is no credit or rates evidence to write.
