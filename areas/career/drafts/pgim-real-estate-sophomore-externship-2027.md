@@ -8,8 +8,8 @@ score: 83
 closes: rolling
 days_left: rolling
 apply_url: https://pru.wd5.myworkdayjobs.com/Careers/job/Newark-NJ-USA/PGIM--2027-Real-Estate--Sophomore-Externship-Program_R-124904-2
-cv_variant: "BUY SIDE"
-cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - BUY SIDE.pdf"
+cv_variant: "BUYSIDE-SELLSIDE"
+cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - BUYSIDE-SELLSIDE.pdf"
 source_role_file: areas/career/roles/pgim-real-estate-sophomore-externship-2027.md
 generated: 2026-09-21
 review: pending
@@ -28,7 +28,7 @@ _(write here - this section is yours and survives every regeneration)_
 
 ## Attach this resume
 
-- **BUY SIDE** - `C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - BUY SIDE.pdf`
+- **BUYSIDE-SELLSIDE** - `C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - BUYSIDE-SELLSIDE.pdf`
 - Routed by `bin/career/cv_route.py` from `areas/career/profile.yml`; exists on disk.
 
 ## Form answers (from profile.yml)
@@ -88,7 +88,7 @@ no stated penalty. **Recommended priority, in order:**
 **Lower priority:** the Actuarial and Risk Management internships — eligible, but off the compass.
 
 ### CV variant + ATS result
-**Attach `C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - BUY SIDE.pdf`.**
+**Attach `C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - BUYSIDE-SELLSIDE.pdf`.**
 
 **ATS: PASS (2026-09-10), exit 0.** All five hard checks green — text layer (4,815 chars, 1 page),
 name, email, phone and LinkedIn all parser-readable; section order intact

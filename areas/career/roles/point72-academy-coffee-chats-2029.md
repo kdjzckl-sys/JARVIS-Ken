@@ -19,7 +19,7 @@ source_urls:
 lead_urls: []
 crm_link: areas/network/contacts/reha-tutuncu.md
 packet: drafted
-cv_variant: "BUY SIDE"
+cv_variant: "BUYSIDE-SELLSIDE"
 ats: "pass (2026-09-15)"
 reviewed: 2026-09-15
 sourced: 2026-09-15
@@ -113,7 +113,7 @@ definition today. **No essays, no cover letter, no short answers.**
 | Preferred First Name *(optional)* | leave blank |
 | Email | lionelke@shu.edu |
 | Phone | 917-703-1115 |
-| Resume/CV *(required, file)* | `Lionel, Kenneth Resume - BUY SIDE.pdf` in `C:\Users\lionelke\Downloads\resume-2026-08\` |
+| Resume/CV *(required, file)* | `Lionel, Kenneth Resume - BUYSIDE-SELLSIDE.pdf` in `C:\Users\lionelke\Downloads\resume-2026-08\` |
 | **Academic transcript** *(required, file)* | **HE MUST SUPPLY THIS — see below** |
 | Current score/GPA *(dropdown)* | 3.9 |
 | Maximum possible score/GPA *(dropdown)* | 4.0 |

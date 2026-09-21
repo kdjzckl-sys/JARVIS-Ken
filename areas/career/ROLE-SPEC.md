@@ -61,7 +61,7 @@ source_urls: [<first-party, retrieved>]
 lead_urls: []
 crm_link: ""                       # areas/network/contacts/<file>.md
 packet: none | drafted
-cv_variant: MASTER | FINANCE | "S&T" | IB | "BUY SIDE" | SALES | "AI FOUNDER"
+cv_variant: MASTER | FINANCE | "S&T" | IB | "BUYSIDE-SELLSIDE" | SALES | "AI FOUNDER"
                                   # 2026-09-18: FINANCE split into three niche pages. The value is
                                   # computed from employer+title by bin/resume/learn.py, not from `lane`
                                   # alone -- `s-and-t` holds four different readers. cv_route.py check

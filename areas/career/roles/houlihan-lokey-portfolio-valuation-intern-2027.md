@@ -18,7 +18,7 @@ source_urls:
 lead_urls: []
 crm_link: ""
 packet: drafted
-cv_variant: "BUY SIDE"
+cv_variant: "BUYSIDE-SELLSIDE"
 ats: "pass (2026-09-02, standing) — FINANCE hard checks green: text layer 5,059 chars, all four contact fields parse, section order intact."
 reviewed: ""
 sourced: 2026-09-06
@@ -95,7 +95,7 @@ setup the first time.
 **Apply at:**
 https://hl.wd1.myworkdayjobs.com/Campus/job/New-York-NY-USA/Summer-2027-Research-Intern--Portfolio-Valuation--New-York_R3535
 
-**CV to attach: `Lionel, Kenneth Resume - BUY SIDE.pdf`** from
+**CV to attach: `Lionel, Kenneth Resume - BUYSIDE-SELLSIDE.pdf`** from
 `C:\Users\lionelke\Downloads\resume-2026-08\`. **ATS: PASS.** **This is what the FINANCE variant
 exists for** — it leads with Acquisition Network, the Hall Street Fund and the Point72 case
 study, and it carries the Banner Finance / Unimarket line that maps onto the working-papers

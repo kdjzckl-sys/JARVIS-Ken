@@ -19,7 +19,7 @@ lead_urls:
   - https://www.linkedin.com/jobs/view/4461332739/
 crm_link: ""
 packet: drafted
-cv_variant: "BUY SIDE"
+cv_variant: "BUYSIDE-SELLSIDE"
 sourced: 2026-09-03
 applied: ""
 revisit: 2026-09-24
@@ -78,7 +78,7 @@ below is used.
 > Kenneth Lionel
 > 917-703-1115 · linkedin.com/in/kenneth-lionel73
 
-**Step 1 — documents.** `Lionel, Kenneth Resume - BUY SIDE.pdf` · unofficial transcript
+**Step 1 — documents.** `Lionel, Kenneth Resume - BUYSIDE-SELLSIDE.pdf` · unofficial transcript
 (Banner/PirateNet PDF — **Kenneth pulls it; nothing in the repo**) · cover letter below.
 
 ### Cover letter — paste

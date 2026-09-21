@@ -19,7 +19,7 @@ source_urls:
 lead_urls: []
 crm_link: ""
 packet: drafted
-cv_variant: "BUY SIDE"
+cv_variant: "BUYSIDE-SELLSIDE"
 ats: "pass (2026-09-08) — FINANCE variant, all 5 hard checks green, exit 0. Coverage 26.7% of top-30 terms; `credit` and `portfolio` are genuine misses and are deliberately NOT patched — see the note at the foot of the packet."
 reviewed: ""
 sourced: 2026-09-08
@@ -178,7 +178,7 @@ carry was not sourced.** Recommended priority, in order:
 on the compass; applying to them to feel busy is exactly the behaviour this board exists to prevent.
 
 ### CV variant + ATS result
-**Attach `C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - BUY SIDE.pdf`.**
+**Attach `C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - BUYSIDE-SELLSIDE.pdf`.**
 
 **ATS: PASS (2026-09-08), exit 0.** All five hard checks green — text layer, name, email, phone,
 LinkedIn all parser-readable; section structure intact.

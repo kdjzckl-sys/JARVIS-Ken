@@ -13,7 +13,7 @@ WHY THIS EXISTS. On 2026-09-03 seven open roles had no cv_variant at all and one
 role carried AI FOUNDER. The packet names a file to attach; if that field is blank the
 attach step is a guess made at the keyboard, which is how the wrong resume ships.
 
-2026-09-18: FINANCE SPLIT INTO S&T / IB / BUY SIDE. The split is BELOW the lane, so the
+2026-09-18: FINANCE SPLIT INTO S&T / IB / BUYSIDE-SELLSIDE. The split is BELOW the lane, so the
 lane table alone can no longer answer -- `s-and-t` held Citi Markets S&T, Evercore M&A,
 Point72 Academy and T. Rowe equity research, four different readers. A NICHE is computed
 from employer+title by bin/resume/learn.py (imported, never copied) and wins over the
@@ -111,7 +111,7 @@ def expected(fm, table):
     blob = "%s %s" % (fm.get("employer", ""), fm.get("role", ""))
     if lane == "pe-vc" and FELLOW_RE.search(blob):
         return "AI FOUNDER", "pe-vc fellowship override (resume README: AI FOUNDER for VC fellowships)"
-    # NICHE OVERRIDE (2026-09-18). FINANCE split into S&T / IB / BUY SIDE, and the
+    # NICHE OVERRIDE (2026-09-18). FINANCE split into S&T / IB / BUYSIDE-SELLSIDE, and the
     # split is BELOW the lane: `s-and-t` alone held Citi Markets S&T, Evercore M&A,
     # Point72 Academy and T. Rowe equity research, which are four different readers.
     # The lane table cannot express that, so the niche is computed from employer +
@@ -120,7 +120,7 @@ def expected(fm, table):
     #
     # IT RUNS AFTER THE pe-vc FELLOWSHIP RULE, NOT BEFORE, and that order is load-
     # bearing. Placed first, it took HOF Capital's "Venture Capital Investment Intern"
-    # to BUY SIDE on the phrase `investment intern` -- a VC fellowship getting the
+    # to BUYSIDE-SELLSIDE on the phrase `investment intern` -- a VC fellowship getting the
     # hedge-fund page. A named, reasoned override outranks a computed default.
     nid = _niche(fm.get("employer", ""), fm.get("role", ""), lane)
     if nid and nid in NICHE_VARIANT:
@@ -237,7 +237,7 @@ def cmd_retarget(args):
     return 0
 
 
-VARIANTS_KNOWN = ("MASTER", "FINANCE", "S&T", "IB", "BUY SIDE", "SALES",
+VARIANTS_KNOWN = ("MASTER", "FINANCE", "S&T", "IB", "BUYSIDE-SELLSIDE", "SALES",
                   "AI FOUNDER", "MARKETS S&T", "IB M&A")
 
 
@@ -256,7 +256,7 @@ def bare_attach_refs(txt):
 
     Added 2026-09-21 because this form is invisible to both patterns above, and it is
     the one that reached the TOP OF THE QUEUE. The Churchill packet -- queue item 1,
-    closing the next day -- read 'CV to attach: ...BUY SIDE.pdf' on one line and
+    closing the next day -- read 'CV to attach: ...BUYSIDE-SELLSIDE.pdf' on one line and
     'Attach FINANCE' on the next. `prose` reported ZERO disagreements on that file,
     because it only ever looked for the filename form. A human reading two
     contradictory sentences picks one, and there is no reason it will be the right one.
@@ -294,7 +294,7 @@ def entry_names():
 
 # make_all's function names vs the pdf names they save under.
 FN_TO_PDF = {"master": "MASTER", "finance": "FINANCE", "markets": "S&T",
-             "banking": "IB", "buyside": "BUY SIDE", "sales": "SALES",
+             "banking": "IB", "buyside": "BUYSIDE-SELLSIDE", "sales": "SALES",
              "founder": "AI FOUNDER"}
 BULLETS_HDR = re.compile(r"^###\s+Resume bullets.*$", re.M)
 

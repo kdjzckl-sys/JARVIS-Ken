@@ -19,8 +19,8 @@ source_urls:
 lead_urls: []
 crm_link: ""
 packet: drafted
-cv_variant: "BUY SIDE"
-ats: "pass (2026-09-19) - BUY SIDE variant, all 5 hard checks green, exit 0."
+cv_variant: "BUYSIDE-SELLSIDE"
+ats: "pass (2026-09-19) - BUYSIDE-SELLSIDE variant, all 5 hard checks green, exit 0."
 reviewed: "2026-09-19"
 sourced: 2026-08-31
 applied: ""
@@ -91,7 +91,7 @@ ten-minute task.**
 
 **Register at:** https://job-boards.greenhouse.io/point72/jobs/8726366002
 
-**CV to attach: `Lionel, Kenneth Resume - BUY SIDE.pdf`.** **ATS: PASS 2026-09-19, exit 0** — all
+**CV to attach: `Lionel, Kenneth Resume - BUYSIDE-SELLSIDE.pdf`.** **ATS: PASS 2026-09-19, exit 0** — all
 five hard checks green (text layer 5,204 chars/1 page; name, email, phone, LinkedIn
 parser-readable). Keyword coverage 16.7%; the misses are a mix of HTML artifacts (`nbsp`), dates,
 proper nouns, and **generic competition vocabulary (`case competition`, `presentation`, `submit`,

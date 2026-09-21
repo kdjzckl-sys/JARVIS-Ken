@@ -76,8 +76,11 @@ ACQ_B = {
   "Advanced 100+ opportunities to the pre-LOI stage by synthesizing diligence findings, weighing downside and upside drivers, and prioritizing the pipeline against mandate criteria.",
   "Held the sector-level view behind sourcing decisions — where fragmentation, succession risk, and multiple spreads made a vertical worth working — and translated it into the week's target list.",
  ],
+ # TWO BULLETS MINIMUM (Kenneth, 2026-09-21) -- this was one sentence with a semicolon
+ # joining the two claims already in "full". Split back apart; no claim added.
  "short": [
-  "Screened 300+ lower middle-market targets across manufacturing, automotive, transportation, and legacy industrials via CIMs, P&Ls, and full financial statements; advanced 100+ to the pre-LOI stage.",
+  "Screened 300+ lower middle-market targets across manufacturing, automotive, transportation, and legacy industrials via CIMs, P&Ls, and full financial statements.",
+  "Advanced 100+ opportunities to the pre-LOI stage, prioritizing the pipeline against mandate criteria.",
  ],
 }
 
@@ -89,7 +92,8 @@ WOW_B = {
   "Built the packaging process behind 1,100+ individually researched outreach packets — invite email plus call script, each grounded in a specific detail about that owner's business — replacing the generic-template motion the team ran by hand.",
  ],
  "short": [
-  "Rebuilt guest acquisition from manual prospecting into a systematic process, growing the verified NY owner pool from 61 to 1,100+, each with an individually researched outreach packet.",
+  "Rebuilt guest acquisition from manual prospecting into a systematic sourcing process, growing the verified pool of NY small-business owners from 61 to 1,100+.",
+  "Built the packaging behind 1,100+ individually researched outreach packets — invite email plus call script, each grounded in a specific detail about that owner's business.",
  ],
 }
 
@@ -118,7 +122,8 @@ UNITY_B = {
   "Founding Father of the Seton Hall chapter, the program's first, and carrying it through the university's chartering process.",
  ],
  "short": [
-  "Triage the executive task list into immediate versus deferred work, concentrating leadership attention on the expansion into university chartered clubs; Founding Father of the Seton Hall chapter, the program's first.",
+  "Triage the executive task list into immediate versus deferred work, focusing leadership attention on the expansion into university chartered clubs.",
+  "Founding Father of the Seton Hall chapter, the program's first, and carrying it through the university's chartering process.",
  ],
 }
 
@@ -141,12 +146,13 @@ SHU_FIN_B = {
   "Ran document control for the invoice cycle — filing, printing, and collating the paperwork supporting each payment.",
  ],
  "short": [
-  "Processed 70–100 vendor invoices per day through Accounts Payable, inbound and outbound, in Unimarket and Banner Finance; ran the document control — filing, printing, collating — behind each payment.",
+  "Processed 70–100 vendor invoices per day through Accounts Payable, inbound and outbound, in Unimarket and Banner Finance.",
+  "Ran document control for the invoice cycle — filing, printing, and collating the paperwork behind each payment.",
  ],
 }
 
 # 2026-09-18, Kenneth: "remove primerica from all my finance resumes, etc." PRIM now ships
-# on SALES ONLY -- off MASTER, FINANCE, S&T, IB, BUY SIDE and AI FOUNDER. Verified at the
+# on SALES ONLY -- off MASTER, FINANCE, S&T, IB, BUYSIDE-SELLSIDE and AI FOUNDER. Verified at the
 # PDF text layer, not just in the composition calls.
 # It paid for itself: FINANCE went 8.75 -> 9.25pt (off the floor), S&T 9.25 -> 9.75, IB
 # 9.25 -> 9.75. The freed room was NOT spent putting other blocks back -- measured, adding
@@ -178,7 +184,8 @@ PRIM_B = {
   "Generate that appointment flow personally at 100+ outbound contacts per week, while completing state life insurance pre-licensing.",
  ],
  "short": [
-  "Present personal finance and financial-literacy education across a self-sourced warm market — 10–15 appointments per week off 100+ outbound contacts per week; completing state life insurance pre-licensing.",
+  "Present personal finance and financial-literacy education across a self-sourced warm market — 10–15 appointments per week.",
+  "Generate that appointment flow personally at 100+ outbound contacts per week, while completing state life insurance pre-licensing.",
  ],
 }
 
@@ -189,7 +196,8 @@ ALTEGO_B = {
   "Own product strategy, AI workflow design, and go-to-market; architected the Node and Postgres stack and shipped a V1 web app whose LLM mentor runs a tool-calling layer that schedules focus blocks and regenerates a user's weekly plan.",
  ],
  "short": [
-  "Building a consumer identity-intelligence platform (self-assessment, structured development, community) toward a 2026 beta; own product strategy, AI workflow design, and go-to-market.",
+  "Building a consumer identity-intelligence platform — self-assessment, structured development, and community — toward a 2026 beta.",
+  "Own product strategy, AI workflow design, and go-to-market; architected the Node and Postgres stack behind the V1 web app.",
  ],
 }
 
@@ -233,8 +241,12 @@ HSF_B = {
   "Produce healthcare-sector equity research and pitch investment ideas to the investment committee; authored the thesis behind a 200-share allocation to Merck & Co.",
   "Develop sector views from company filings, sell-side estimates, and macro data, and defend them against committee challenge.",
  ],
+ # The officer bullet alone left this entry at ONE bullet on IB, SALES and AI FOUNDER.
+ # The second bullet is "full"[1] verbatim -- the Merck evidence, which is the reason
+ # the entry is on a finance page at all. Nothing new is claimed.
  "short": [
   "Oversee the fund's pitch process and general-meeting programming, interview incoming analysts alongside the Presidents, and run its speaker events, office visits, and networking nights.",
+  "Produce healthcare-sector equity research and pitch investment ideas to the investment committee; authored the thesis behind a 200-share allocation to Merck & Co.",
  ],
 }
 
@@ -278,15 +290,28 @@ HFC_B = {
   "Mentee in the club's mentorship program, coached by an assigned mentor on building financial models and networking.",
  ],
  "short": [
-  "Produced the M&A analysis of ExxonMobil's $59.5 billion all-stock acquisition of Pioneer Natural Resources ($64.5 billion enterprise value); coached as a mentee on financial modeling and networking.",
+  "Produced the M&A analysis of ExxonMobil's $59.5 billion all-stock acquisition of Pioneer Natural Resources ($64.5 billion enterprise value).",
+  "Coached as a mentee in the club's mentorship program on financial modeling and networking.",
  ],
 }
 
 STILLMAN = dict(left="Stillman Exchange  |  South Orange, NJ", right="Aug 2025 – Present",
                 sub="Staff Writer")
+# TWO BULLETS MINIMUM (Kenneth, 2026-09-21). Each list below is the SAME approved
+# sentence split at its own hinge -- what is covered, then what is produced from it.
+# Nothing was added: this entry has exactly two stated facts (a staff-writer beat in
+# equity and macro, and a weekly thesis-driven output), and it now shows both. Do NOT
+# pad it with a publication description, a readership, or an article count -- none of
+# those are sourced anywhere, and this is the thinnest entry on any page.
 STILLMAN_B = {
- "full": ["Publish equity and macro research on market-moving events, translating corporate and economic developments into concise, thesis-driven analysis."],
- "markets": ["Publish equity and macro research on market-moving events — rate decisions, earnings, and policy — translating them into concise, thesis-driven analysis on a weekly deadline."],
+ "full": [
+  "Publish equity and macro research on market-moving corporate and economic developments.",
+  "Translate each into concise, thesis-driven analysis carrying an explicit view.",
+ ],
+ "markets": [
+  "Publish equity and macro research on market-moving events — rate decisions, earnings, and policy.",
+  "Translate each into concise, thesis-driven analysis on a weekly deadline.",
+ ],
 }
 
 CYC = dict(left="Consult Your Community  |  South Orange, NJ", right="Aug 2025 – Present",
@@ -299,22 +324,31 @@ CYC = dict(left="Consult Your Community  |  South Orange, NJ", right="Aug 2025 �
 # interview answer; it lives in areas/career/profile.yml under blurbs.auctus_origin). Not
 # claimed: that the client adopted the recommendation -- he has not said so.
 CYC_B = {
- "full": ["Structure client analysis and brand-strategy recommendations for the Cramer Connect engagement, turning qualitative findings into frameworks and data-informed decisions — the consulting work that led directly to founding Auctus."],
- "short": ["Structure client analysis and brand-strategy recommendations for Cramer Connect — the consulting work that led directly to founding Auctus."],
+ # TWO BULLETS MINIMUM (Kenneth, 2026-09-21): split at the em-dash that already joined
+ # the analysis claim to the Auctus-origin claim. Same two facts, now two bullets.
+ "full": [
+  "Structure client analysis for the Cramer Connect engagement, turning qualitative findings into frameworks and data-informed decisions.",
+  "Build the brand-strategy recommendations behind that engagement — the consulting work that led directly to founding Auctus.",
+ ],
+ "short": [
+  "Structure client analysis for Cramer Connect, turning qualitative findings into data-informed recommendations.",
+  "Build the brand-strategy recommendations behind the engagement — the consulting work that led directly to founding Auctus.",
+ ],
 }
 
-# Point72 and Crowe exist in two shapes on purpose. PROJ (below) is the one-line
-# lead-bullet form used where a variant only has room for a Projects stub. P72 / CROWE
-# (here) are full entries -- left/right/sub plus bullets -- used by FINANCE, which as of
-# 2026-09-10 carries a real "Extracurricular Activities & Projects" section (Kenneth's
-# restructure to the standard banking format). Do not let the two shapes drift: the facts
-# are the same, only the packaging differs.
+# Point72 and Crowe used to exist in TWO shapes -- these full entries, and a one-line
+# `PROJ` lead-bullet stub for variants with no room. PROJ was DELETED 2026-09-21 when the
+# two-bullet minimum went in: a one-line project stub cannot carry two bullets, so the
+# stub shape is unrepresentable under the rule. Every variant now uses the entry shape
+# below. This also permanently resolves the drift risk the old comment here warned about,
+# since there is only one shape left. Do not reintroduce a one-line project form.
 P72 = dict(left="Point72 Equity Research Case Study  |  Seton Hall University",
            right="Oct 2025",
            sub="Team of Four — Li Auto Inc. (NASDAQ: LI)")
 P72_B = {
  "short": [
-  "Built a three-statement model, DCF, and comparable company analysis; delivered a Buy-rated pitch grounded in valuation, sensitivity, and an explicit risk/reward case.",
+  "Built a three-statement model, DCF, and comparable company analysis on Li Auto Inc. in a four-person team.",
+  "Delivered a Buy-rated pitch grounded in valuation, sensitivity, and an explicit risk/reward case.",
  ],
 }
 
@@ -323,7 +357,8 @@ CROWE = dict(left="Crowe National Case Competition  |  Seton Hall University",
              sub="Team of Four — AuraFlow")
 CROWE_B = {
  "short": [
-  "Developed and presented AuraFlow — full business model, go-to-market strategy, and a $1.1 million budget plan.",
+  "Developed AuraFlow's full business model and go-to-market strategy for the national case competition.",
+  "Built and presented the $1.1 million budget plan behind it in a four-person team.",
  ],
 }
 
@@ -369,7 +404,8 @@ FOMC_B = {
   "Benchmarked it against the fed funds futures strip rather than a baseline it could beat, and published the loss: the market prices moves 18.5 points better at equal false-alarm cost.",
  ],
  "short": [
-  "Built an ordered-logit model of the Fed's reaction function in dependency-free Python, scored walk-forward on 233 meetings — 84.6% directional accuracy against a 68.7% always-hold baseline — on point-in-time ALFRED vintages; benchmarked against the fed funds futures strip and published the loss.",
+  "Built an ordered-logit model of the Fed's reaction function in dependency-free Python, scored walk-forward on 233 meetings — 84.6% directional accuracy against a 68.7% always-hold baseline — on point-in-time ALFRED vintages.",
+  "Benchmarked it against the fed funds futures strip rather than a baseline it could beat, and published the loss: the market prices moves 18.5 points better at equal false-alarm cost.",
  ],
 }
 
@@ -414,20 +450,17 @@ TFLOOR_B = {
   "Calibrated it against 1.2 million messages of real NASDAQ order-book data across three names instead of against its own assumptions; the tape falsified 5 parameters and 1 missing mechanism, and the corrected model passes 59 of 60 stylized-fact checks across six names.",
  ],
  "short": [
-  "Built a two-sided limit order book in TypeScript — market-making and execution seats on one shared price-time-priority book, Hawkes arrivals, Nasdaq-style closing auction, Almgren-Chriss execution benchmarks — and calibrated it against 1.2 million messages of real NASDAQ data, which falsified 5 parameters before the model reached 59 of 60 stylized-fact checks.",
+  "Built a two-sided limit order book in TypeScript — market-making and execution seats on one shared price-time-priority book, Hawkes arrivals, Nasdaq-style closing auction, Almgren-Chriss execution benchmarks.",
+  "Calibrated it against 1.2 million messages of real NASDAQ data, which falsified 5 parameters before the corrected model reached 59 of 60 stylized-fact checks.",
  ],
 }
 
 
-PROJ = {
- "p72": ("Point72 Case Study (Oct 2025): ", "Built a three-statement model, DCF, and comparable company analysis on Li Auto Inc. in a four-person team; delivered a Buy-rated pitch grounded in valuation, sensitivity, and risk/reward analysis."),
- "crowe": ("Crowe National Case Competition (Oct 2025): ", "Developed and presented AuraFlow in a four-person team — full business model, go-to-market strategy, and a $1.1M budget plan."),
-}
 
 SKILLS_TECHNICAL = ("Technical: ", "Financial statement analysis; valuation (DCF, comps, precedent transactions); three-statement modeling; equity research; M&A accretion/dilution; accounts payable (Banner Finance, Unimarket); Excel; Python; AI prompt engineering and LLM workflow design.")
 # NO MODELING TERMS ON THIS LINE, and it was measured, not assumed. Adding "ordered-logit
 # modeling and walk-forward backtesting" -- true, and traceable to the FOMC engine -- cost
-# a size step on MASTER, S&T, IB and BUY SIDE and made FINANCE OVERFLOW outright, because
+# a size step on MASTER, S&T, IB and BUYSIDE-SELLSIDE and made FINANCE OVERFLOW outright, because
 # this paragraph sits on a wrap boundary and one more clause is a full line on every page.
 # The minimal one-phrase version cost exactly the same. It is not worth it: the three pages
 # that carry the FOMC entry already say "ordered-logit", "walk-forward" and "ALFRED" inside
@@ -438,7 +471,7 @@ SKILLS_TECHNICAL = ("Technical: ", "Financial statement analysis; valuation (DCF
 # whose first requirement names it; the claim traces to git history, so it is not padding.
 # SKILLS_BUYSIDE -- the buy-side page's own technical line, added 2026-09-18. It exists
 # as a SEPARATE constant for a measured reason: the 2026-09-02 note above records that
-# editing SKILLS_TECHNICAL costs a size step on MASTER, S&T, IB and BUY SIDE at once and
+# editing SKILLS_TECHNICAL costs a size step on MASTER, S&T, IB and BUYSIDE-SELLSIDE at once and
 # makes FINANCE overflow outright, because that paragraph sits on a wrap boundary. A
 # buy-side-only line changes one page and cannot reach the other six.
 #

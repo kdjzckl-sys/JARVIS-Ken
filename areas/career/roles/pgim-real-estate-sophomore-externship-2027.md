@@ -18,7 +18,7 @@ source_urls:
 lead_urls: []
 crm_link: ""
 packet: drafted
-cv_variant: "BUY SIDE"
+cv_variant: "BUYSIDE-SELLSIDE"
 ats: "pass (2026-09-10) — FINANCE variant against the retrieved posting text, all 5 hard checks green, exit 0. Coverage 40.0% of top-30 terms (vs 26.7% on the credit sibling — the resume's real-estate line is doing real work). Genuine misses `argus modeling`, `property valuation`, `cash flow` deliberately NOT patched; see the note at the foot of the packet."
 reviewed: "2026-09-10"
 sourced: 2026-09-08
@@ -190,7 +190,7 @@ no stated penalty. **Recommended priority, in order:**
 **Lower priority:** the Actuarial and Risk Management internships — eligible, but off the compass.
 
 ### CV variant + ATS result
-**Attach `C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - BUY SIDE.pdf`.**
+**Attach `C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - BUYSIDE-SELLSIDE.pdf`.**
 
 **ATS: PASS (2026-09-10), exit 0.** All five hard checks green — text layer (4,815 chars, 1 page),
 name, email, phone and LinkedIn all parser-readable; section order intact

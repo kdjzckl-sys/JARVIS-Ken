@@ -19,7 +19,7 @@ lead_urls:
   - bin/career/sweep.py 2026-09-19 net-new row
 crm_link: ""
 packet: none
-cv_variant: "BUY SIDE"
+cv_variant: "BUYSIDE-SELLSIDE"
 ats: ""
 reviewed: ""
 sourced: 2026-09-19

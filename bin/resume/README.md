@@ -4,8 +4,14 @@ Seven one-page resume variants, generated from one content file. **Edit `content
 regenerate — never hand-edit a `.docx`**, or the seven variants fork silently.
 
 ```bash
-C:/Users/lionelke/AppData/Local/Python/bin/python.exe bin/resume/fit.py
+C:/Users/lionelke/AppData/Local/Python/bin/python.exe bin/resume/bullet_check.py   # gate, no Word
+C:/Users/lionelke/AppData/Local/Python/bin/python.exe bin/resume/fit.py            # fit + build + PDF
 ```
+
+`bullet_check.py` enforces the two-bullet minimum (below). It builds every variant in
+memory — no Word, no COM, no PDF — so it costs nothing and should run before the fitter;
+`--sets` also gates every bullet list in `content.py`, which is what you want when adding
+a new key rather than a new page.
 
 `fit.py` is the entry point: it sizes each variant, builds the `.docx`, exports the PDF via
 Word COM, and reports the bottom slack. `make_all.py` alone still works but builds every
@@ -16,13 +22,73 @@ both written by `fit.py`).
 
 | Variant | Leads with | Use for |
 |---|---|---|
-| **MASTER** | Everything, chronological | General applications, the file you keep current |
+| **MASTER** | Everything, chronological (High Finance Club came off 2026-09-21 — see the two-bullet note) | General applications, the file you keep current |
 | **S&T** | Professional Experience (Acquisition Network, Auctus, Alt. Ego), then "Extracurricular Activities & Projects": Hall Street Fund (Merck thesis, sector views), High Finance Club, the FOMC engine, Trading Floor, Point72 | Sales & trading, markets, the Fed banks, quant / prop insight programs |
 | **IB** | Acquisition Network's deal seat, then Auctus in full; ExxonMobil/Pioneer runs full under Extracurriculars | Investment banking, M&A, advisory, financial due diligence |
-| **BUY SIDE** | "Investment Experience": the Merck thesis, then Li Auto, then ExxonMobil/Pioneer and Stillman | Hedge funds **and** asset management / equity research |
+| **BUYSIDE-SELLSIDE** | "Investment Experience": the Merck thesis, then Li Auto, then ExxonMobil/Pioneer and Stillman | Hedge funds **and** asset management / equity research |
 | **FINANCE** | Standard banking-format sections, Acquisition Network first | The general finance page: corp-dev, pe-vc, finance-titled fit-other |
 | **SALES** | Primerica activity, WOW Brand outbound, Auctus sold as a business, Acquisition Network as origination | SDR / BD / AE-track roles, general sales |
-| **AI FOUNDER** | Auctus + Alt. Ego under "Founded Companies" | VC fellowships, startups, anything with a builder gate |
+| **AI FOUNDER** | Auctus + Alt. Ego under "Founded Companies" (Accounts Payable and Point72 came off 2026-09-21) | VC fellowships, startups, anything with a builder gate |
+
+### 2026-09-21 — two bullets minimum, on every entry, on every page
+
+Kenneth: *"make sure everything I did has 2 bullet points minimum: this goes for all my
+resumes not just S&T."* Enforced by `bullet_check.py`, which fails the build on a
+one-bullet entry.
+
+**Before:** 34 entry instances across the seven pages rendered with a single bullet, from
+13 one-bullet lists in `content.py` plus the one-line `PROJ` project stub. **After:** zero.
+
+**How the bullets were written matters more than the count.** Every one of the 14 rewritten
+lists is an already-approved sentence *split at its own hinge* — the semicolon or em-dash that
+was already joining two claims. No new claim, no new number, nothing sourced from outside
+`content.py`. A `short` list was never shorter *content*, it was the `full` list's two bullets
+jammed into one sentence to save a wrapped line, so splitting them back apart is a reversal,
+not an addition. Two lists needed slightly more care and are commented in place: `HSF_B["short"]`
+took `full[1]` verbatim (the Merck evidence), and `STILLMAN_B` — the thinnest entry on any
+page — was split into exactly its two stated facts with an explicit note *not* to pad it with a
+publication description, a readership, or an article count, none of which are sourced anywhere.
+
+**`PROJ` is deleted.** The one-line lead-bullet project stub is one line per project by
+construction, so it cannot satisfy the rule. Every variant now uses the full `P72` / `CROWE`
+entry shape. This also permanently kills the two-shapes drift risk `content.py` used to warn
+about, since there is only one shape left. `bullet_check.py` flags any attempt to reintroduce it.
+
+**THE RULE COSTS ENTRIES, NOT BULLETS — that is the thing to understand.** Adding a bullet to
+a page that is already at the 8.75pt floor does not shrink type, it overflows the page, and the
+only currency left is a whole entry. It charged two pages immediately:
+
+| Page | Before | After | What it cost |
+|---|---|---|---|
+| MASTER | 9.25pt / 0.44" | **8.75pt / 0.44"** | High Finance Club |
+| FINANCE | 9.25pt / 0.47" | 9.00pt / 0.40" | — |
+| S&T | 9.75pt / 0.54" | 9.75pt / 0.40" | — |
+| IB | 9.75pt / 0.36" | 9.25pt / 0.47" | — |
+| BUYSIDE-SELLSIDE | 9.25pt / 0.46" | 9.00pt / 0.38" | — |
+| SALES | 9.25pt / 0.36" | **8.75pt / 0.50"** | — |
+| AI FOUNDER | 8.75pt / 0.40" | 8.75pt / 0.54" | Accounts Payable **and** Point72 |
+
+MASTER's cut, measured through Word: as-is overflows; drop Projects → 9.25pt but 0.75" (right
+on the thin line) and it costs Point72 *and* Crowe; drop CYC → 8.75pt / 0.44"; drop High Finance
+Club → 8.75pt / 0.44"; drop both → 9.25pt / 0.49". CYC and HFC **measure identically**, so the
+choice was on the merits: HFC still ships on four other pages, CYC would have been down to SALES
+alone. Taking the two-entry cut for two size steps was rejected on the standing precedent that
+MASTER's job is completeness, so it is back at the floor.
+
+AI FOUNDER took the worst of it — four one-bullet entries plus both `PROJ` stubs meant six new
+bullets at once, and it needed **two** cuts. Every pair measured identically (8.75pt / 0.54"),
+so again the fitter was silent and the merits decided: Accounts Payable is the least
+builder-shaped line on a page read behind a builder gate, and a Li Auto equity pitch is
+investment work, not building. Crowe stayed — a business model, a go-to-market and a budget is
+founder-shaped. Trimming the 4-bullet Auctus `tech` list instead was measured and does **not**
+work: `auctus full` overflows with or without a second cut. The tech list *is* the page.
+
+`founder()` gained a `drop` tuple today; it had no cut lever before, which is why the first
+measurement round could only find one combination that fit.
+
+Verified on the rendered PDFs, not the source: all seven are one page, and the bullet count in
+each PDF's text layer matches exactly what the builder emitted (21/21/18/20/21/19/19). All seven
+pass `ats_check.py` hard checks.
 
 ### 2026-09-21 — S&T restructured to the standard two-section shape
 
@@ -42,7 +108,7 @@ stub.
 Stillman Exchange came off on instruction. Worth naming the cost, because the page's own
 docstring had argued the opposite: weekly published equity and macro research on rate decisions,
 earnings, and policy was the closest thing on the page to the actual job. It still ships on
-FINANCE and BUY SIDE.
+FINANCE and BUYSIDE-SELLSIDE.
 
 The fitter priced the freed block at **two size steps**: S&T went 9.25pt / 0.46" → **9.75pt /
 0.54"**, still inside the 0.35–0.75" full-page band. The size tables in the `markets()` docstring
@@ -67,7 +133,7 @@ measures it. Across the 110 roles on the career board:
 FINANCE was attached to 44 of those 61. One page cannot lead with a trading floor, a deal
 process and a stock pitch at once — it carries their intersection.
 
-**No hedge-fund page**, because the term data says a separate one would differ from BUY SIDE
+**No hedge-fund page**, because the term data says a separate one would differ from BUYSIDE-SELLSIDE
 only in words Kenneth cannot honestly write: the hedge-fund postings' distinctive vocabulary
 is `credit`, `rates`, `capital`, `partners`; asset management's is `equity`, `portfolio`,
 `asset`, `fund`, `healthcare`. He has equity evidence and zero credit or rates evidence.
@@ -77,7 +143,7 @@ It becomes two pages the day there is credit or rates work behind it.
 paragraph got the reason wrong and the correction is the more useful half. It said every
 quant miss was an EVIDENCE gap and therefore the work did not exist. Kenneth pointed at the
 FOMC engine, which did exist, had been extracted to its own repo *that same day for
-recruiting*, and had simply never been written into `content.py`. It is now on S&T, BUY SIDE
+recruiting*, and had simply never been written into `content.py`. It is now on S&T, BUYSIDE-SELLSIDE
 and AI FOUNDER.
 
 What is still true is narrower and worth stating precisely: **the quant niche screens on the
@@ -99,7 +165,7 @@ down* rather than *does not exist*. **That is now its default reading.** It cost
 step (9.75 → 9.25pt) and the High Finance Club mentee bullet, and it moved `trading` out of
 EVIDENCE into PACKAGING, which is what a correct finding looks like after it is answered.
 
-**`portfolio` and `asset` went on BUY SIDE on 2026-09-18 at Kenneth's call, and they cost
+**`portfolio` and `asset` went on BUYSIDE-SELLSIDE on 2026-09-18 at Kenneth's call, and they cost
 nothing.** The two words that NAME the asset-management audience appeared in no shipped
 bullet on any variant — they survived only in `content.py` comments after "Portfolio
 Manager" came off the Hall Street Fund title line on 09-01. The rule they went on under:
@@ -110,7 +176,7 @@ technical line as "equity and rates asset classes" — two, counted honestly, eq
 HSF/Stillman/Li Auto and rates from the FOMC engine. Not claimed: portfolio management,
 position sizing, portfolio construction, multi-asset. The line is its own constant
 (`SKILLS_BUYSIDE`) because editing the shared `SKILLS_TECHNICAL` costs a size step on four
-variants and overflows FINANCE. BUY SIDE held 9.25pt / 0.46" — zero size cost — and its
+variants and overflows FINANCE. BUYSIDE-SELLSIDE held 9.25pt / 0.46" — zero size cost — and its
 read-order score on its own niche went **37 → 46**, against FINANCE's 25.
 
 **A hyphenated compound answered nothing, and that was a false EVIDENCE finding.** The

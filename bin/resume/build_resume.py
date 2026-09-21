@@ -2,7 +2,7 @@
 """Render Kenneth Lionel's resume variants to .docx, matching the original's look:
 Garamond, letter, 0.2" top/bottom + 0.5" side margins, small-caps bold section
 headers with a bottom rule, right-tabbed dates, hanging bullets."""
-import copy, os, re
+import copy, os, re, time
 from docx import Document
 from docx.shared import Pt, Inches, RGBColor
 from docx.enum.text import WD_ALIGN_PARAGRAPH, WD_TAB_ALIGNMENT
@@ -192,5 +192,20 @@ class Resume:
             _runs(p, rest, self.body_pt)
 
     def save(self, path):
-        self.doc.save(path)
-        return path
+        # Retry on a transient lock. fit.py re-saves the SAME path once per size step
+        # and opens it in Word between steps to count pages; Word's Close is not always
+        # synchronous, so the next save can land while the handle is still held and
+        # python-docx raises PermissionError. It is a race, not a real conflict -- the
+        # file is free again within a second. Word genuinely open on the file (Kenneth
+        # reading a variant) outlasts the retries and still raises, which is correct:
+        # that one needs a human to close it, and the message says which file.
+        last = None
+        for attempt in range(6):
+            try:
+                self.doc.save(path)
+                return path
+            except PermissionError as e:
+                last = e
+                time.sleep(0.4 * (attempt + 1))
+        raise PermissionError(
+            "%s is locked after 6 attempts -- close it in Word and re-run" % path) from last

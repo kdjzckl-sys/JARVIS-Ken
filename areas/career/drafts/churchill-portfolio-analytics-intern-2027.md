@@ -8,8 +8,8 @@ score: 84
 closes: 2026-09-22
 days_left: 1
 apply_url: https://tiaa.wd1.myworkdayjobs.com/Search/job/New-York-NY-USA/Churchill-Summer-Internship--Portfolio-Analytics_R260800505-1
-cv_variant: "BUY SIDE"
-cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - BUY SIDE.pdf"
+cv_variant: "BUYSIDE-SELLSIDE"
+cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - BUYSIDE-SELLSIDE.pdf"
 source_role_file: areas/career/roles/churchill-portfolio-analytics-intern-2027.md
 generated: 2026-09-21
 review: pending
@@ -28,7 +28,7 @@ _(write here - this section is yours and survives every regeneration)_
 
 ## Attach this resume
 
-- **BUY SIDE** - `C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - BUY SIDE.pdf`
+- **BUYSIDE-SELLSIDE** - `C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - BUYSIDE-SELLSIDE.pdf`
 - Routed by `bin/career/cv_route.py` from `areas/career/profile.yml`; exists on disk.
 
 ## Form answers (from profile.yml)
@@ -60,17 +60,17 @@ it Workday account setup the first time.
 **Apply at:**
 https://tiaa.wd1.myworkdayjobs.com/Search/job/New-York-NY-USA/Churchill-Summer-Internship--Portfolio-Analytics_R260800505-1
 
-**CV to attach: `Lionel, Kenneth Resume - BUY SIDE.pdf`.** **ATS: PASS — re-run 2026-09-21 on
-BUY SIDE itself**, all five hard checks green, exit 0.
+**CV to attach: `Lionel, Kenneth Resume - BUYSIDE-SELLSIDE.pdf`.** **ATS: PASS — re-run 2026-09-21 on
+BUYSIDE-SELLSIDE itself**, all five hard checks green, exit 0.
 
 > **⚠ 2026-09-21 — THIS PACKET CARRIED TWO CONTRADICTORY ATTACH INSTRUCTIONS AND THE GATE HAD NEVER
-> BEEN RUN ON THE SHIPPED FILE.** The line above said BUY SIDE; the sentence that used to follow it
+> BEEN RUN ON THE SHIPPED FILE.** The line above said BUYSIDE-SELLSIDE; the sentence that used to follow it
 > issued a bare imperative naming the FINANCE page instead. `cv_variant` is authoritative
-> and says **BUY SIDE** — and the `ats:` verdict
+> and says **BUYSIDE-SELLSIDE** — and the `ats:` verdict
 > this packet was quoting had been measured on **FINANCE.pdf** on 09-07, before the routing moved.
-> Both are fixed: the FINANCE sentence is deleted and the gate was re-run against BUY SIDE today.
+> Both are fixed: the FINANCE sentence is deleted and the gate was re-run against BUYSIDE-SELLSIDE today.
 
-**Why BUY SIDE and not AI FOUNDER even though the posting names Python** — BUY SIDE carries Python on
+**Why BUYSIDE-SELLSIDE and not AI FOUNDER even though the posting names Python** — BUYSIDE-SELLSIDE carries Python on
 its skills line *and* leads with the Merck thesis, Acquisition Network and the Li Auto model, which is
 what a portfolio-analytics screener is reading for. AI FOUNDER buries all three under founder material.
 

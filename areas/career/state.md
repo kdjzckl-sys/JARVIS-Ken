@@ -159,9 +159,9 @@ CTA lives on `/fellowship/`. Recorded for the October revisit.
 This is the defect of the pass, and it was found on the item closing tomorrow.
 
 **The Churchill packet carried two contradictory attach instructions on consecutive lines** — the
-header said `BUY SIDE.pdf`, the next sentence issued a bare imperative naming FINANCE. Worse, the
+header said `BUYSIDE-SELLSIDE.pdf`, the next sentence issued a bare imperative naming FINANCE. Worse, the
 `ats: "pass"` verdict it was quoting had been **measured on `FINANCE.pdf` on 2026-09-07**, before
-`cv_route.py fix` re-pointed the role to BUY SIDE.
+`cv_route.py fix` re-pointed the role to BUYSIDE-SELLSIDE.
 
 > ### 'ATS: PASS' in a packet is a claim about one specific PDF. When the PDF changes underneath it, the claim stops being about anything.
 >
@@ -173,7 +173,7 @@ header said `BUY SIDE.pdf`, the next sentence issued a bare imperative naming FI
 
 | Role | Variant re-run | Result | Coverage |
 |---|---|---|---|
-| Churchill | **BUY SIDE** | all 5 hard checks green, **exit 0** | 13.3% |
+| Churchill | **BUYSIDE-SELLSIDE** | all 5 hard checks green, **exit 0** | 13.3% |
 | NY Fed | **S&T** | all 5 hard checks green, **exit 0** | **40.0%** |
 
 **NY Fed's coverage rose to 40.0% on S&T** — evidence the FINANCE→S&T re-route was *correct*, not

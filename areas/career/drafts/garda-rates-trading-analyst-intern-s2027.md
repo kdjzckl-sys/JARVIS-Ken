@@ -8,8 +8,8 @@ score: 84
 closes: rolling
 days_left: rolling
 apply_url: https://job-boards.greenhouse.io/gardacp/jobs/4934006004
-cv_variant: "BUY SIDE"
-cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - BUY SIDE.pdf"
+cv_variant: "BUYSIDE-SELLSIDE"
+cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - BUYSIDE-SELLSIDE.pdf"
 source_role_file: areas/career/roles/garda-rates-trading-analyst-intern-s2027.md
 generated: 2026-09-21
 review: pending
@@ -28,7 +28,7 @@ _(write here - this section is yours and survives every regeneration)_
 
 ## Attach this resume
 
-- **BUY SIDE** - `C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - BUY SIDE.pdf`
+- **BUYSIDE-SELLSIDE** - `C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - BUYSIDE-SELLSIDE.pdf`
 - Routed by `bin/career/cv_route.py` from `areas/career/profile.yml`; exists on disk.
 
 ## Form answers (from profile.yml)
@@ -62,7 +62,7 @@ or will you in the future, require sponsorship…?" (text).
 https://linkedin.com/in/kenneth-lionel73 · Website: leave blank (ASK_KENNETH) · Authorized:
 **Yes** · Sponsorship: **No**.
 
-**CV to attach:** `Lionel, Kenneth Resume - BUY SIDE.pdf` from
+**CV to attach:** `Lionel, Kenneth Resume - BUYSIDE-SELLSIDE.pdf` from
 `C:\Users\lionelke\Downloads\resume-2026-08\` (built 2026-09-02 23:08). ATS: hard checks PASS
 2026-09-03 (text layer 5,059 chars; name, email, phone, LinkedIn all parse; section order intact).
 

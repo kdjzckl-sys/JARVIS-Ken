@@ -8,8 +8,8 @@ score: 74
 closes: ""
 days_left: none stated
 apply_url: https://tulane-ibqejb.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2/job/1838
-cv_variant: "BUY SIDE"
-cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - BUY SIDE.pdf"
+cv_variant: "BUYSIDE-SELLSIDE"
+cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - BUYSIDE-SELLSIDE.pdf"
 source_role_file: areas/career/roles/tulane-imo-summer-investment-analyst-2027.md
 generated: 2026-09-21
 review: pending
@@ -28,7 +28,7 @@ _(write here - this section is yours and survives every regeneration)_
 
 ## Attach this resume
 
-- **BUY SIDE** - `C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - BUY SIDE.pdf`
+- **BUYSIDE-SELLSIDE** - `C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - BUYSIDE-SELLSIDE.pdf`
 - Routed by `bin/career/cv_route.py` from `areas/career/profile.yml`; exists on disk.
 
 ## Form answers (from profile.yml)
@@ -67,7 +67,7 @@ below is used.
 > Kenneth Lionel
 > 917-703-1115 · linkedin.com/in/kenneth-lionel73
 
-**Step 1 — documents.** `Lionel, Kenneth Resume - BUY SIDE.pdf` · unofficial transcript
+**Step 1 — documents.** `Lionel, Kenneth Resume - BUYSIDE-SELLSIDE.pdf` · unofficial transcript
 (Banner/PirateNet PDF — **Kenneth pulls it; nothing in the repo**) · cover letter below.
 
 ### Cover letter — paste

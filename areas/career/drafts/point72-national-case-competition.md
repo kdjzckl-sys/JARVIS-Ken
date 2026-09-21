@@ -8,8 +8,8 @@ score: 84
 closes: 2026-10-01
 days_left: 10
 apply_url: https://job-boards.greenhouse.io/point72/jobs/8726366002
-cv_variant: "BUY SIDE"
-cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - BUY SIDE.pdf"
+cv_variant: "BUYSIDE-SELLSIDE"
+cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - BUYSIDE-SELLSIDE.pdf"
 source_role_file: areas/career/roles/point72-national-case-competition.md
 generated: 2026-09-21
 review: pending
@@ -28,7 +28,7 @@ _(write here - this section is yours and survives every regeneration)_
 
 ## Attach this resume
 
-- **BUY SIDE** - `C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - BUY SIDE.pdf`
+- **BUYSIDE-SELLSIDE** - `C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - BUYSIDE-SELLSIDE.pdf`
 - Routed by `bin/career/cv_route.py` from `areas/career/profile.yml`; exists on disk.
 
 ## Form answers (from profile.yml)
@@ -60,7 +60,7 @@ ten-minute task.**
 
 **Register at:** https://job-boards.greenhouse.io/point72/jobs/8726366002
 
-**CV to attach: `Lionel, Kenneth Resume - BUY SIDE.pdf`.** **ATS: PASS 2026-09-19, exit 0** — all
+**CV to attach: `Lionel, Kenneth Resume - BUYSIDE-SELLSIDE.pdf`.** **ATS: PASS 2026-09-19, exit 0** — all
 five hard checks green (text layer 5,204 chars/1 page; name, email, phone, LinkedIn
 parser-readable). Keyword coverage 16.7%; the misses are a mix of HTML artifacts (`nbsp`), dates,
 proper nouns, and **generic competition vocabulary (`case competition`, `presentation`, `submit`,

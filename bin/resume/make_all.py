@@ -38,7 +38,26 @@ def skills(r, technical, include_interests=True, extra=()):
 
 
 # ---------------------------------------------------------------- MASTER
-def master(pt=FIT_DEFAULT, drop=("prim",), cyc="short", unity="short", hsf="two", auctus="full"):
+def master(pt=FIT_DEFAULT, drop=("prim", "hfc"), cyc="short", unity="short",
+           hsf="two", auctus="full"):
+    """TWO-BULLET MINIMUM, 2026-09-21 (Kenneth): "make sure everything I did has 2
+    bullet points minimum: this goes for all my resumes not just S&T." Every one-bullet
+    set in content.py was split into two, and the one-line PROJ project stub was deleted
+    outright -- a one-line project cannot carry two bullets. MASTER, which had no headroom
+    at all, OVERFLOWED the page at the 8.75pt floor. The rule converts what used to be a
+    bullet trim into an ENTRY cut, and this is the first one it charged. Measured:
+        as-is                     OVERFLOWS at the floor
+        drop Projects (P72+Crowe) 9.25pt  0.75"  (right on the thin line)
+        drop CYC                  8.75pt  0.44"
+        drop High Finance Club    8.75pt  0.44"  <- taken
+        drop CYC + HFC            9.25pt  0.49"  (two steps, but two entries)
+    CYC and HFC measure IDENTICALLY, so the choice is on the merits. HFC went because it
+    still ships on FINANCE, S&T, IB and BUY SIDE -- four pages -- while CYC would have been
+    down to SALES alone once AI FOUNDER was cut below (it is not, see founder()). Taking
+    the two-entry cut for two size steps was rejected on this page specifically, on the
+    standing precedent below: MASTER's job is being the complete chronological page, so
+    completeness outranks a size step here. MASTER is back AT the 8.75pt floor.
+    """
     # 2026-09-02 (Kenneth): "master resume looks good, I would like to remove Primerica from there."
     # Primerica is OFF MASTER (still on FINANCE and SALES). Measured through Word what the freed
     # block buys: approved content as-is -> 9.25pt / 0.44"; + HSF third bullet -> 9.00pt; + Unity
@@ -103,8 +122,12 @@ def master(pt=FIT_DEFAULT, drop=("prim",), cyc="short", unity="short", hsf="two"
     # Dropping it alone left 0.72" of white at the floor -- the pushed-block signature -- so the
     # space went straight back into HSF's third bullet rather than being left as dead page.
     if "projects" not in drop:
+        # Full entry shape, not the old one-line lead-bullet form: a project listed as a
+        # single line cannot carry two bullets, and two bullets minimum is the rule as of
+        # 2026-09-21 (Kenneth). Costs vertical space on the page with the least of it.
         r.section("Projects")
-        r.bullets_lead([C.PROJ["p72"], C.PROJ["crowe"]])
+        role(r, C.P72, C.P72_B["short"])
+        role(r, C.CROWE, C.CROWE_B["short"])
     skills(r, C.SKILLS_TECHNICAL)
     return r.save(os.path.join(OUT, "Lionel, Kenneth Resume - MASTER.docx"))
 
@@ -210,29 +233,62 @@ def sales(pt=FIT_DEFAULT):
     role(r, C.CYC, C.CYC_B["full"])
     role(r, C.HSF, C.HSF_B["short"])
     r.section("Projects")
-    r.bullets_lead([C.PROJ["crowe"]])
+    role(r, C.CROWE, C.CROWE_B["short"])
     skills(r, C.SKILLS_SALES, extra=[C.SKILLS_SALES_TECH])
     return r.save(os.path.join(OUT, "Lionel, Kenneth Resume - SALES.docx"))
 
 
 # ------------------------------------------------------- AI / FOUNDER-EDGE
-def founder(pt=FIT_DEFAULT, fomc="full"):
+def founder(pt=FIT_DEFAULT, drop=("shufin", "p72"), fomc="full", auctus="tech"):
+    """TWO-BULLET MINIMUM, 2026-09-21 (Kenneth). This page took the hardest hit of the
+    seven: it carried FOUR one-bullet entries (Accounts Payable, Acquisition Network,
+    Hall Street Fund, CYC) plus the two one-line PROJ stubs, so the rule added six
+    bullets at once and it OVERFLOWED at the floor. It needed TWO entry cuts, and this
+    is where the `drop` tuple comes from -- founder() had no cut lever before today.
+
+    Every pair measured IDENTICALLY through Word -- 8.75pt, 0.54" -- so the fitter is
+    silent here and the choice is entirely on the merits:
+        -shufin -p72      8.75pt  0.54"   <- taken
+        -shufin -crowe    8.75pt  0.54"
+        -shufin -cyc      8.75pt  0.54"
+        -p72 -crowe       8.75pt  0.54"
+        -cyc -p72         8.75pt  0.54"
+    Trimming Auctus from the 4-bullet "tech" list instead of cutting an entry was also
+    measured and does NOT work: `auctus full` OVERFLOWS with or without a second cut.
+    The tech list is the page.
+
+    WHY THESE TWO, on a page read by VC fellowships and startups behind a builder gate:
+      Accounts Payable -- invoice processing is the most clerical line here and the
+        least builder-shaped thing on the page. It survives on MASTER, FINANCE, IB,
+        BUY SIDE and SALES.
+      Point72 -- a Li Auto equity pitch is investment work, not building. It survives
+        on MASTER, FINANCE, S&T, IB and BUY SIDE.
+    What this deliberately KEEPS: Crowe (a business model, a go-to-market, and a budget
+    is founder-shaped work, unlike the equity pitch) and CYC (cutting it here would have
+    left it on SALES alone, since MASTER was cut the same day and HFC was the entry that
+    went there instead)."""
     r = _r(pt)
     r.header(C.NAME, C.CONTACT)
     education(r)
     r.section("Founded Companies")
-    role(r, C.AUCTUS, C.AUCTUS_B["tech"])
+    role(r, C.AUCTUS, C.AUCTUS_B[auctus])
     role(r, C.ALTEGO, C.ALTEGO_B["full"])
     r.section("Internships & Part-Time Experience")
     role(r, C.WOW, C.WOW_B["full"])
-    role(r, C.SHU_FIN, C.SHU_FIN_B["short"])
-    role(r, C.ACQ, C.ACQ_B["short"])
+    if "shufin" not in drop:
+        role(r, C.SHU_FIN, C.SHU_FIN_B["short"])
+    if "acq" not in drop:
+        role(r, C.ACQ, C.ACQ_B["short"])
     r.section("Leadership")
     role(r, C.HSF, C.HSF_B["short"])
-    role(r, C.CYC, C.CYC_B["full"])
+    if "cyc" not in drop:
+        role(r, C.CYC, C.CYC_B["full"])
     r.section("Projects")
     role(r, C.FOMC, C.FOMC_B[fomc])
-    r.bullets_lead([C.PROJ["crowe"], C.PROJ["p72"]])
+    if "crowe" not in drop:
+        role(r, C.CROWE, C.CROWE_B["short"])
+    if "p72" not in drop:
+        role(r, C.P72, C.P72_B["short"])
     skills(r, C.SKILLS_BUILD)
     return r.save(os.path.join(OUT, "Lionel, Kenneth Resume - AI FOUNDER.docx"))
 
@@ -264,7 +320,7 @@ def founder(pt=FIT_DEFAULT, fomc="full"):
 # `healthcare`, `private`. Kenneth has equity evidence -- Merck, healthcare
 # coverage, Li Auto -- and ZERO credit or rates evidence anywhere in content.py.
 # So a hedge-fund page would differ from an asset-management page only in the words
-# he cannot honestly write. The two get one page, BUY SIDE, which is the honest
+# he cannot honestly write. The two get one page, BUYSIDE-SELLSIDE, which is the honest
 # shape of what he has. It becomes two pages the day there is credit or rates work
 # behind it, not before.
 #
@@ -315,7 +371,7 @@ def markets(pt=FIT_DEFAULT, drop=("shufin", "prim", "stillman"), hsf="markets",
     fit trade. Note what it costs, because the previous docstring argued the
     opposite and the argument was not wrong: weekly published equity and macro
     research on rate decisions, earnings, and policy was the closest thing on the
-    page to the actual job. It still ships on FINANCE and BUY SIDE. The freed
+    page to the actual job. It still ships on FINANCE and BUYSIDE-SELLSIDE. The freed
     block goes back to the fitter; see the size table below, which predates the
     cut and is now a floor, not a ceiling.
 
@@ -474,7 +530,7 @@ def banking(pt=FIT_DEFAULT, drop=("prim",), hfc="full"):
     return r.save(os.path.join(OUT, "Lionel, Kenneth Resume - IB.docx"))
 
 
-# ------------------------------------------------------------ BUY SIDE
+# ------------------------------------------------------------ BUYSIDE-SELLSIDE
 def buyside(pt=FIT_DEFAULT, drop=("crowe", "prim"), hsf="buyside", fomc="short"):
     """The 10 am roles AND the 7 hf roles -- one page, for the reason in the block
     comment above: the only vocabulary separating them is credit and rates, and
@@ -534,7 +590,7 @@ def buyside(pt=FIT_DEFAULT, drop=("crowe", "prim"), hsf="buyside", fomc="short")
     # the shared SKILLS_TECHNICAL costs a size step on four variants at once and makes
     # FINANCE overflow, so a buy-side-only claim gets a buy-side-only line.
     skills(r, C.SKILLS_BUYSIDE)
-    return r.save(os.path.join(OUT, "Lionel, Kenneth Resume - BUY SIDE.docx"))
+    return r.save(os.path.join(OUT, "Lionel, Kenneth Resume - BUYSIDE-SELLSIDE.docx"))
 
 
 # FINANCE stays. It is no longer the markets page or the banking page, but 20 roles

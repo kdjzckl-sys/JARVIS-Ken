@@ -320,7 +320,7 @@ def distinctive_terms(nid, shares, vocab, top=30):
 # field is exactly the drift that left twelve role files pointing at deleted
 # variants after the 2026-09-01 merge.
 NICHE_VARIANT = {
-    "st": "S&T", "quant": "S&T", "ib": "IB", "hf": "BUY SIDE", "am": "BUY SIDE",
+    "st": "S&T", "quant": "S&T", "ib": "IB", "hf": "BUYSIDE-SELLSIDE", "am": "BUYSIDE-SELLSIDE",
 }
 
 
@@ -414,7 +414,7 @@ def first_positions(text):
 
     WHY THIS EXISTS. The first run of the split was measured with the bag-of-words
     score below and it said the new pages were EQUIVALENT to the ones they split
-    from -- S&T did not beat FINANCE on the S&T niche, BUY SIDE only tied it on
+    from -- S&T did not beat FINANCE on the S&T niche, BUYSIDE-SELLSIDE only tied it on
     asset management. That reading was correct and useless: all seven variants draw
     from the same content.py, so they contain nearly the same WORDS. What a split
     changes is which of those words a screener reads in the first third of the

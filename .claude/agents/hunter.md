@@ -135,7 +135,7 @@ Seven one-page variants are generated from `bin/resume/content.py` and live in
 | `MASTER` | General applications, anything that doesn't fit below |
 | `S&T` | Sales & trading, markets, the Fed banks, and the quant / prop insight programs. Leads with Hall Street Fund markets research and the Stillman Exchange weekly column |
 | `IB` | Investment banking, M&A, advisory, financial due diligence. Leads with the deal seat and runs the ExxonMobil / Pioneer analysis in full |
-| `BUY SIDE` | Hedge funds **and** asset management / equity research — Point72, Verition, Bridgewater, Garda, T. Rowe, PGIM, Churchill. Leads with the Merck thesis, then the Li Auto case |
+| `BUYSIDE-SELLSIDE` | Hedge funds **and** asset management / equity research — Point72, Verition, Bridgewater, Garda, T. Rowe, PGIM, Churchill. Leads with the Merck thesis, then the Li Auto case |
 | `FINANCE` | The general finance page: corp-dev, pe-vc, and finance-titled fit-other seats. No longer the markets page or the banking page |
 | `SALES` | SDR / BD / AE-track roles, general sales |
 | `AI FOUNDER` | VC fellowships, startups, anything with a builder gate |

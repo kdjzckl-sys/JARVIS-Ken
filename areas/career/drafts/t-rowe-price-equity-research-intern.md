@@ -8,8 +8,8 @@ score: 82
 closes: ""
 days_left: none stated
 apply_url: https://troweprice.gr8people.com/jobs/21665/equity-research-internship-opportunity-summer-2027
-cv_variant: "BUY SIDE"
-cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - BUY SIDE.pdf"
+cv_variant: "BUYSIDE-SELLSIDE"
+cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - BUYSIDE-SELLSIDE.pdf"
 source_role_file: areas/career/roles/t-rowe-price-equity-research-intern.md
 generated: 2026-09-21
 review: pending
@@ -28,7 +28,7 @@ _(write here - this section is yours and survives every regeneration)_
 
 ## Attach this resume
 
-- **BUY SIDE** - `C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - BUY SIDE.pdf`
+- **BUYSIDE-SELLSIDE** - `C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - BUYSIDE-SELLSIDE.pdf`
 - Routed by `bin/career/cv_route.py` from `areas/career/profile.yml`; exists on disk.
 
 ## Form answers (from profile.yml)
@@ -59,7 +59,7 @@ _(write here - this section is yours and survives every regeneration)_
 **Apply at:**
 https://troweprice.gr8people.com/jobs/21665/equity-research-internship-opportunity-summer-2027
 
-**CV to attach: `Lionel, Kenneth Resume - BUY SIDE.pdf`.** **ATS: PASS (2026-08-31).**
+**CV to attach: `Lionel, Kenneth Resume - BUYSIDE-SELLSIDE.pdf`.** **ATS: PASS (2026-08-31).**
 **This is the role the FINANCE variant was built for** — it leads with the Hall Street Fund
 research bullets and the Point72 case study rather than the founder material.
 

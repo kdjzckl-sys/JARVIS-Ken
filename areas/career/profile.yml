@@ -100,7 +100,7 @@ resume:
   # different readers — Citi Markets S&T, Evercore M&A, Point72 Academy and T. Rowe
   # equity research do not want the same page — so cv_route.py computes a NICHE per
   # role (bin/resume/learn.py: classify + NICHE_VARIANT) and that wins over the lane:
-  #     st, quant -> S&T        ib -> IB        hf, am -> BUY SIDE
+  #     st, quant -> S&T        ib -> IB        hf, am -> BUYSIDE-SELLSIDE
   # Lane stays exactly as hunter set it; niche is a second axis that exists only for
   # choosing a resume. Run `python bin/resume/learn.py` for the counts behind it.
   variants:
