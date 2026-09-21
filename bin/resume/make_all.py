@@ -38,7 +38,7 @@ def skills(r, technical, include_interests=True, extra=()):
 
 
 # ---------------------------------------------------------------- MASTER
-def master(pt=FIT_DEFAULT, drop=("prim", "hfc", "crowe", "p72"), cyc="short", unity="short",
+def master(pt=FIT_DEFAULT, drop=("prim", "hfc", "crowe", "tfloor", "p72"), cyc="short", unity="short",
            hsf="two", auctus="full"):
     """TWO-BULLET MINIMUM, 2026-09-21 (Kenneth): "make sure everything I did has 2
     bullet points minimum: this goes for all my resumes not just S&T." Every one-bullet
