@@ -263,3 +263,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-09-20 18:58] maybach ran — JARVIS/wiki/raw/agents/maybach/2026-09-20-altego-rollup.md (turns=34, cost=$3.3492)
 - [learned] journal/learned/ledger.md — weekly knowledge review logged (2026-09-14→2026-09-20)
 [2026-09-20 19:24] learned ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\learned\2026-09-20T19-05-52.log) (turns=12, cost=$0.9963)
+- [2026-09-21 09:18] Next station is New York Broad Street. I'm leaving the train. Please watch the gap.
