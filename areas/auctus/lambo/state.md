@@ -1080,3 +1080,42 @@ Also overdue outside top 10: Thalle Industries (18d), Clarion Capital Partners (
 3. **Ed Ryan Real Estate Group** (log 2026-09-19) — fragment: "31d stale (last update 08-19); score 89 hot; apex sent 09-01 no reply logged (18d); flagged next-priority cold touch; call 631-647-4100 to navigate to signing DM (Paige is entry point only); next_touch 2026-09-19." First next_touch set on this deal; apex non-reply confirmed (18d elapsed).
 
 No new objections, budget cycles named, decision-maker changes, or explicit "not now" in the contacted or meeting pools since the 09-18 sweep. VSS Capital Partners 09-18 callback: no outcome logged. Inbox: README only.
+
+---
+## 2026-09-21 | Daily sweep (lambo autonomous)
+
+_Board regenerated: 1242 deals — Sourced 995, Contacted 244, Meeting 2, Won 1. Active (workable): 246._
+
+**Overdue follow-ups** — Thresholds: Meeting >0d past next_touch = overdue (stage weight 3×); Contacted >0d past next_touch = overdue (stage weight 1×). Ranked by stage weight × days overdue, capped at 10. Meeting-stage deals lead regardless of formula score because an unlogged outcome is a blocking event:
+
+1. **EFK Group** — meeting (3×), next_touch 2026-09-19, **2d overdue** (19d since 09-02 meeting with Randy; outcome never logged). Randy, 609-393-5838 / hello@efkgroup.com. BLOCKING EVENT — pipeline integrity requires a call today: advance to proposal+SOW or close-lost. Score: 3×2=6.
+2. **Brown Harris Stevens NJ - Hoboken** — meeting (3×), next_touch 2026-09-19, **2d overdue**. Proposal built 26d ago (2026-08-26), never delivered. Richard Woodhold, 551-655-4130. Call after 1pm; reconfirm interest before sending proposal; ask for direct email. Pain explicitly named: lead gen, uses ChatGPT. Score: 3×2=6.
+3. **Blue Wolf Capital Partners LLC** — contacted (1×), next_touch 2026-08-28, **24d overdue**. Note 8/28: "Dialed twice, no one picked up, left voicemail." (212) 488-1340. New CFO ~17 weeks in seat — buying window decaying.
+4. **Stone-Goff Partners** — contacted (1×), next_touch 2026-08-28, **24d overdue**. Note 8/28: "Dialed, was busy, left voicemail." Dave Stone, 215-805-7634 / dave@stonegoff.com. True direct dial and real email (verified on firm's own contact page).
+5. **Atlantic Westchester, Inc.** — contacted (1×), next_touch 2026-08-28, **24d overdue**. Note 8/28: "Bud isn't there with them anymore, left info." Do NOT ask for Bud Hammer; redirect to Thomas J. McCarthy, VP Business Operations. (914) 666-2268 / info@atlanticwestchester.com.
+6. **The Agency Rutherford** — contacted (1×), next_touch 2026-08-30, **22d overdue**. Intent 39 (highest non-meeting intent in pipeline). Email: justinassociates@theagencyre.com. Phone: (201) 939-7500.
+7. **O'Neill Logistics** — contacted (1×), next_touch 2026-08-31, **21d overdue**. Note 8/28: "No direct number." Email only: sreilly@oneilllogistics.com.
+8. **MidCap Advisors, LLC** — contacted (1×), next_touch 2026-08-31, **21d overdue**. Live pickup 8/28 confirms number works. Douglas Hendrickson, 212-722-6547 / douglas.hendrickson@midcapadvisors.com.
+9. **CSG Partners, LLC** — contacted (1×), next_touch 2026-09-01, **20d overdue**. Live pickup 8/28 confirms number works. Paul Fallon (COO), (646) 867-2783 / pfallon@csgpartners.com.
+10. **Levitt-Fuirst Associates, Ltd.** — contacted (1×), next_touch 2026-09-01, **20d overdue**. Note 8/28: "Dialed, left Pat (Ken's assistant) voicemail." Phone: 914-457-4200.
+
+Also overdue outside top 10: Thalle Industries (20d), Clarion Capital Partners (19d), Tompkins Excavating Corp (19d), Murphy Brothers Contracting (19d), Thompson & Bender (18d), Garnett Station Partners (18d), A Neumann & Associates (18d), Librett Real Estate Group (13d), KeyVest LLC (13d), Ed Ryan Real Estate Group (2d — next_touch set 09-19, score 89 HOT, highest intent in contacted pool).
+
+**Stale deals** — Thresholds: Meeting >7d = stale; Contacted >7d = stale. Sourced backlog not tracked (awaiting first touch by design).
+
+- **Meeting (2 stale):** EFK Group — 19d since 09-02 meeting, outcome never logged. Brown Harris Stevens NJ - Hoboken — 26d since proposal built, never delivered. Both also captured as overdue above.
+- **Contacted stale (no-next_touch cohort), top by intent/fit score:**
+  - **All Island Property Options** — intent 32 HOT (fit 44), **33d stale** (last touch 2026-08-19, no next_touch set). DM email: jason@rentaloptionsmgmt.com. Phone: 631-565-7899.
+  - **Blue Island Homes** — warm (fit 50 / intent 16), **33d stale** (last touch 2026-08-19). (646) 678-2875.
+  - **Mission Realty** — warm (fit 40 / intent 20), **33d stale** (last touch 2026-08-19). info@myrealestatemission.com / 201-359-5843.
+  - **June-30 wave cluster** (Platinum Forbes, Hauss & Dwell, Coldwell Banker Hoboken, MIG Real Estate, RHO Residential, CORE Real Estate, Hudson Digs) — **83d stale**, all warm, no next_touch set on any.
+  - Total stale active deals outside the overdue set: **208** per board. Structural gap unchanged — follow-up discipline is the lever.
+
+**Signal changes (since 2026-09-19 sweep):**
+
+No new log entries dated 2026-09-20 or 2026-09-21 in the active deal pool. No new prospect signals, objections, budget cycles named, decision-maker changes, or explicit "not now." Pipeline has been silent for 2 days since the last lambo sweep.
+
+Carried-forward unactioned signals from prior sweeps:
+1. **EFK Group** (log 2026-09-19) — fragment: "Day-17 post 09-02 meeting: outcome still unlogged; board sweep generated call sheet for Randy 609-393-5838; call today — if positive advance to proposal+SOW; if negative close-lost." 19d elapsed since the meeting with no outcome captured.
+2. **Brown Harris Stevens NJ - Hoboken** (log 2026-09-19) — fragment: "Day-32 proposal unbuilt unlogged; board sweep generated send instructions; call Richard Woodhold 551-655-4130 after 1pm to reactivate — reconfirm interest before sending proposal; ask for direct email on call." 26d since proposal was built; never sent.
+3. **VSS Capital Partners** (log 2026-09-16) — fragment: "9/18: Call back tomorrow or send an email." Jackie Jacobs (COO/CCO), 212.935.4990. 3d past the named callback date; no outcome logged.
