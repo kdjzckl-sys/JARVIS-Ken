@@ -6,7 +6,7 @@ Set `review:` and `submitted:` in the draft's frontmatter; those fields and your
 
 | Closes | Days | Employer - role | Elig. | Score | Resume | Review | Submitted | Draft |
 |---|---|---|---|---|---|---|---|---|
-| 2026-09-23 | 2 | Churchill Asset Management (Nuveen / TIAA) - Churchill Summer Internship: Portfolio Analytics | yes | 84 | BUY SIDE | pending | no | [churchill-portfolio-analytics-intern-2027](churchill-portfolio-analytics-intern-2027.md) |
+| 2026-09-22 | 1 | Churchill Asset Management (Nuveen / TIAA) - Churchill Summer Internship: Portfolio Analytics | yes | 84 | BUY SIDE | pending | no | [churchill-portfolio-analytics-intern-2027](churchill-portfolio-analytics-intern-2027.md) |
 | 2026-09-28 | 7 | Federal Reserve Bank of New York - 2027 Summer Intern — Sophomore (Sophomore Career Exploration | yes | 86 | S&T | pending | no | [ny-fed-sophomore-career-exploration](ny-fed-sophomore-career-exploration.md) |
 | 2026-09-30 | 9 | American Express (American Express Company) - Campus Undergraduate Summer Internship Program - 2027 Sophom | yes | 81 | FINANCE | pending | no | [amex-sophomore-finance-nyc-2027](amex-sophomore-finance-nyc-2027.md) |
 | 2026-10-01 | 10 | Point72 Asset Management, L.P. - 2026 Point72 Academy National Case Competition - US | yes | 84 | BUY SIDE | pending | no | [point72-national-case-competition](point72-national-case-competition.md) |
@@ -18,13 +18,11 @@ Set `review:` and `submitted:` in the draft's frontmatter; those fields and your
 | 2026-11-15 | 55 | Evercore Group L.L.C. (Evercore ISI) - 2028 Equities: Sales & Trading Summer Intern Program - New Y | yes | 90 | S&T | pending | no | [evercore-isi-equities-sales-trading-2028](evercore-isi-equities-sales-trading-2028.md) |
 | 2026-11-15 | 55 | Evercore Group L.L.C. - 2028 Strategic Advisory: Mergers & Acquisitions Summer Analy | yes | 88 | IB | pending | no | [evercore-summer-analyst-2028](evercore-summer-analyst-2028.md) |
 | none | none stated | Quadrillion Labs - Software Engineering Intern (Summer 2027) | yes | 91 | AI FOUNDER | pending | no | [quadrillion-labs-swe-intern-s2027](quadrillion-labs-swe-intern-s2027.md) |
-| none | none stated | Houlihan Lokey, Inc. - Summer 2027 Research Intern, Portfolio Valuation, New York | yes | 87 | BUY SIDE | pending | no | [houlihan-lokey-portfolio-valuation-intern-2027](houlihan-lokey-portfolio-valuation-intern-2027.md) |
 | none | none stated | Point72 Asset Management, L.P. - Point72 Academy Coffee Chats — Class of 2029 (US) | yes | 85 | BUY SIDE | pending | no | [point72-academy-coffee-chats-2029](point72-academy-coffee-chats-2029.md) |
 | none | none stated | Susquehanna International Group (SIG) - Discovery Program: Capital Markets (On-site) | yes | 83 | S&T | pending | no | [sig-discovery-program](sig-discovery-program.md) |
 | none | none stated | T. Rowe Price - Equity Research Internship Opportunity - Summer 2027 | yes | 82 | BUY SIDE | pending | no | [t-rowe-price-equity-research-intern](t-rowe-price-equity-research-intern.md) |
 | none | none stated | Verition Fund Management LLC - 2027 Investment Internship (US) | yes | 82 | BUY SIDE | pending | no | [verition-investment-internship-2027](verition-investment-internship-2027.md) |
 | none | none stated | Mercatus Center at George Mason University - Emergent Ventures | yes | 81 | AI FOUNDER | pending | no | [emergent-ventures](emergent-ventures.md) |
-| none | none stated | Optiver - Quantitative Intern (Summer 2027) | yes | 80 | S&T | pending | no | [optiver-quantitative-intern-s2027](optiver-quantitative-intern-s2027.md) |
 | none | none stated | Simular - GTM Intern, Growth Operations | yes | 78 | SALES | pending | no | [simular-gtm-intern-growth-ops](simular-gtm-intern-growth-ops.md) |
 | none | none stated | Revise Robotics - Business Development Intern – Summer/Fall 2026 | yes | 74 | SALES | pending | no | [revise-robotics-bd-intern](revise-robotics-bd-intern.md) |
 | none | none stated | Tulane University — Investment Management Office - Summer Investment Analyst - Investment Management Office | unclear | 74 | BUY SIDE | pending | no | [tulane-imo-summer-investment-analyst-2027](tulane-imo-summer-investment-analyst-2027.md) |
@@ -57,7 +55,9 @@ Set `review:` and `submitted:` in the draft's frontmatter; those fields and your
 - [deutsche-bank-virtual-insight-series](deutsche-bank-virtual-insight-series.md)
 - [dorm-room-fund-investment-partner](dorm-room-fund-investment-partner.md)
 - [flow-traders-quantitative-trading-intern-s2027](flow-traders-quantitative-trading-intern-s2027.md)
+- [houlihan-lokey-portfolio-valuation-intern-2027](houlihan-lokey-portfolio-valuation-intern-2027.md)
 - [jpmorganchase-career-edyou-academy](jpmorganchase-career-edyou-academy.md)
+- [optiver-quantitative-intern-s2027](optiver-quantitative-intern-s2027.md)
 - [prudential-finance-internship-program-2027](prudential-finance-internship-program-2027.md)
 - [pwc-deals-financial-due-diligence-intern-summer-2028](pwc-deals-financial-due-diligence-intern-summer-2028.md)
 - [z-fellows](z-fellows.md)

@@ -11,7 +11,7 @@ opens: 2026-07-29
 closes: rolling
 date_confidence: stated
 score: 75
-score_note: New York market-making trading floor, $150,000 prorated base stated, no experience required, and the class line is "Class of 2028, preferred" — a preference, not a gate. Capped because the preference is real (2029 will be read against it), the final round is an in-person superday, and the required 100–250-word essay is explicitly screened for AI use — it must be his own hand. "Once all positions are filled, the recruitment process will close" and the process runs 5–10 weeks: a rolling seat that argues for now.
+score_note: "New York market-making trading floor, $150,000 prorated base stated, no experience required, and the class line is \"Class of 2028, preferred\" — a preference, not a gate. Capped because the preference is real (2029 will be read against it), the final round is an in-person superday, and the required 100–250-word essay is explicitly screened for AI use — it must be his own hand. \"Once all positions are filled, the recruitment process will close\" and the process runs 5–10 weeks: a rolling seat that argues for now."
 apply_url: https://job-boards.greenhouse.io/flowtraders/jobs/8047166
 source_urls:
   - https://job-boards.greenhouse.io/flowtraders/jobs/8047166

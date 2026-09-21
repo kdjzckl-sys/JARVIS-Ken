@@ -11,7 +11,7 @@ opens: ""
 closes: ""
 date_confidence: estimated
 score: 0
-score_note: KILLED 2026-08-31 - the program does not exist. Regex-checked the fully rendered DOM across all three of Palantir's student program tabs: zero matches for "Path". Same failure class as citadel-launch. Palantir's real internship is class-of-2028-only AND final-internship-only, so class of 2029 is barred twice over.
+score_note: "KILLED 2026-08-31 - the program does not exist. Regex-checked the fully rendered DOM across all three of Palantir's student program tabs: zero matches for \"Path\". Same failure class as citadel-launch. Palantir's real internship is class-of-2028-only AND final-internship-only, so class of 2029 is barred twice over."
 apply_url: ""
 source_urls: []
 lead_urls:

@@ -11,7 +11,7 @@ opens: ""
 closes: rolling
 date_confidence: stated
 score: 70
-score_note: Clears the ≥70 bar on eligibility alone — remote, part-time-eligible, quota-carrying, zero class-year gate. Held at watch anyway: career vector scores 6/20 because it duplicates a credential he already owns (WOW, D2D, quota-carrying) and spends the one resource he is actually short of. Packet-eligible is permission, not obligation.
+score_note: "Clears the ≥70 bar on eligibility alone — remote, part-time-eligible, quota-carrying, zero class-year gate. Held at watch anyway: career vector scores 6/20 because it duplicates a credential he already owns (WOW, D2D, quota-carrying) and spends the one resource he is actually short of. Packet-eligible is permission, not obligation."
 apply_url: https://job-boards.greenhouse.io/spothopper/jobs/4006553009
 source_urls:
   - https://job-boards.greenhouse.io/spothopper/jobs/4006553009

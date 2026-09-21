@@ -11,7 +11,7 @@ opens: ""
 closes: "stated: none"
 date_confidence: stated
 score: 65
-score_note: The class gate is genuinely absent from this requisition and the term is Summer 2027 — his real cycle — at a major market maker paying $5,000-5,800/week. Held at watch rather than promoted because the silence is far more likely a drafting omission than an invitation: Virtu's sibling SWE req on the same board explicitly gates to rising juniors, and screening opens with a HackerRank test that makes an unprepared attempt costly rather than free.
+score_note: "The class gate is genuinely absent from this requisition and the term is Summer 2027 — his real cycle — at a major market maker paying $5,000-5,800/week. Held at watch rather than promoted because the silence is far more likely a drafting omission than an invitation: Virtu's sibling SWE req on the same board explicitly gates to rising juniors, and screening opens with a HackerRank test that makes an unprepared attempt costly rather than free."
 apply_url: https://job-boards.greenhouse.io/virtu/jobs/8142539002
 source_urls:
   - https://job-boards.greenhouse.io/virtu/jobs/8142539002

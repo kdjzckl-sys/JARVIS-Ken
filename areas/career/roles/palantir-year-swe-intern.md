@@ -11,7 +11,7 @@ opens: ""
 closes: ""
 date_confidence: estimated
 score: 52
-score_note: DEMOTED 71 -> 52. Class-year eligibility re-confirmed verbatim and it is genuinely open to sophomores - that is not the issue. The issue is the commitment: Palantir's own page defines this as "a full-year internship for students who want to take TIME AWAY FROM SCHOOL." That is a leave of absence from a 3.9 Math Finance track, not an application. Logistics and timing both floor out. Held as a decision Kenneth can revisit, not a packet.
+score_note: "DEMOTED 71 -> 52. Class-year eligibility re-confirmed verbatim and it is genuinely open to sophomores - that is not the issue. The issue is the commitment: Palantir's own page defines this as \"a full-year internship for students who want to take TIME AWAY FROM SCHOOL.\" That is a leave of absence from a 3.9 Math Finance track, not an application. Logistics and timing both floor out. Held as a decision Kenneth can revisit, not a packet."
 apply_url: https://jobs.lever.co/palantir/655f9937-a4ce-4e7d-80e2-a6659af07329/apply
 source_urls:
   - https://api.lever.co/v0/postings/palantir/655f9937-a4ce-4e7d-80e2-a6659af07329?mode=json

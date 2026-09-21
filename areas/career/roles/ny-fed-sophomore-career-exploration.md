@@ -21,7 +21,7 @@ lead_urls: []
 crm_link: areas/network/contacts/
 packet: drafted
 cv_variant: "S&T"
-ats: "pass (2026-09-02, standing) — FINANCE hard checks green: text layer 5,059 chars, all four contact fields parse, section order intact. FINANCE and not AI FOUNDER even for the PSA desk — see the divergence note in the packet."
+ats: "pass (2026-09-21) — RE-RUN ON THE VARIANT ACTUALLY ATTACHED. Prior verdict had been measured on FINANCE/AI FOUNDER; `cv_variant` is S&T and nothing had re-run the gate after the re-route. S&T hard checks green, exit 0: text layer 5,179 chars over 1 page, name/email/phone/LinkedIn all parse, section order EDUCATION -> MARKETS & INVESTMENT EXPERIENCE -> PROFESSIONAL EXPERIENCE -> SKILLS intact. Keyword coverage 40.0% of the top 30 — the re-route to S&T MEASURABLY IMPROVED coverage; it covers federal reserve, process automation, system, bank. Misses are NY-Fed proper nouns plus 'sophomore' and 'citizen developer'. NONE added. Posting text: areas/career/postings/ny-fed-psa-sophomore.txt"
 reviewed: ""
 sourced: 2026-08-31
 applied: ""
@@ -499,3 +499,13 @@ not a hidden condition.
   Days now live in exactly one place - the countdown table, recomputed every pass. **The packet
   header states the close DATE, which does not decay, and never a duration, which does.**
 - 2026-09-19 — Deadline RE-VERIFIED first-party, HELD — and the cohort method corroborated it a second time. The PSA requisition R-0000033100 (HTTP 200, 16,457 bytes) STILL publishes no structured date at all — `endDate: null`, `timeLeftToApply: null`, `canApply: true` — with its only date a prose sentence, retrieved verbatim today: *'To Apply: The application deadline is September 28th, 2026 (11:59 PM EST).'* The sibling Corporate Group requisition R-0000033121 (HTTP 200, 19,530 bytes) carries endDate **2026-09-29** and a countdown reading **'9 days left to apply'** — which from 2026-09-19 resolves to **exactly 2026-09-28**, the same date the countdown resolved to from 2026-09-17 when it read '11 days'. **Two readings taken two days apart, on a widget that decrements daily, both landing on 09-28.** That is a genuinely independent confirmation rather than a re-read of the same artifact. 09-28 stands.
+- 2026-09-21 — **RE-VERIFIED FIRST-PARTY, FOURTH CONVERGENT READING.** The PSA requisition
+  (R-0000033100) still publishes **no structured date** — `endDate: null`, `timeLeftToApply: null`,
+  `canApply: true`. Its only date remains the prose *"September 28th, 2026 (11:59 PM EST)"*. The
+  sibling Corporate Group requisition (R-0000033121) returns `endDate: 2026-09-29` with
+  **`timeLeftToApply: "7 days left to apply"`** — and 09-21 + 7 = **09-28**. That widget read
+  **"11 days"** on 09-17 and **"9 days"** on 09-19. **Three readings on a daily-decrementing control,
+  four days apart, all resolving to 2026-09-28.** HELD.
+- 2026-09-21 — **ATS gate re-run on S&T**, the variant `cv_variant` names. Hard checks pass, exit 0,
+  and coverage rose to **40.0%** — evidence the FINANCE->S&T re-route was correct, not just different.
+

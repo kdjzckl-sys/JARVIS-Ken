@@ -247,7 +247,24 @@ def prose_refs(txt):
     found = set(re.findall(r"Resume - ([A-Z][A-Z& ]*?)\.pdf", body))
     found |= set(m for m in re.findall(r"\bthe ([A-Z][A-Z& ]*?) PDF", body)
                  if m in VARIANTS_KNOWN)
+    found |= bare_attach_refs(txt)
     return found
+
+
+def bare_attach_refs(txt):
+    """The BARE IMPERATIVE form: 'Attach FINANCE' -- no '.pdf', no 'the ... PDF'.
+
+    Added 2026-09-21 because this form is invisible to both patterns above, and it is
+    the one that reached the TOP OF THE QUEUE. The Churchill packet -- queue item 1,
+    closing the next day -- read 'CV to attach: ...BUY SIDE.pdf' on one line and
+    'Attach FINANCE' on the next. `prose` reported ZERO disagreements on that file,
+    because it only ever looked for the filename form. A human reading two
+    contradictory sentences picks one, and there is no reason it will be the right one.
+    """
+    body = txt.split("\n---", 2)[-1]
+    alts = "|".join(sorted((re.escape(v) for v in VARIANTS_KNOWN), key=len, reverse=True))
+    pat = r"(?i)\battach(?:ing)?\s+(?:the\s+)?(%s)\b(?!\.pdf)(?!\s+PDF)" % alts
+    return set(m.upper() for m in re.findall(pat, body))
 
 
 def entry_names():
@@ -355,6 +372,15 @@ def cmd_prose(args):
         if not args.write:
             continue
         new = txt
+        bare = bare_attach_refs(txt) - {cur.upper()}
+        if bare:
+            # DELIBERATELY NOT AUTO-REWRITTEN. The bare form lives inside a reasoning
+            # sentence ("Attach FINANCE and not AI FOUNDER because...") and a blind
+            # substitution turns it into a contradiction that still reads as fluent
+            # prose -- which is worse than leaving it, because it stops being visible.
+            # Report it; a human rewrites the argument.
+            print("      ^ bare 'Attach %s' -- NOT auto-fixed, rewrite the sentence"
+                  % ", ".join(sorted(bare)))
         for old in stale:
             new = new.replace("Resume - %s.pdf" % old, "Resume - %s.pdf" % cur)
             new = new.replace("the %s PDF" % old, "the %s PDF" % cur)
@@ -367,6 +393,44 @@ def cmd_prose(args):
                                   else "disagree with their own frontmatter"
                                        " -- re-run with --write"))
     return 0
+
+
+def cmd_ats(args):
+    """Find role files whose `ats:` verdict was MEASURED ON A DIFFERENT PDF than
+    `cv_variant:` now names.
+
+    Added 2026-09-21. `prose` checks what the packet TELLS Kenneth to attach. Nothing
+    checked whether the GATE had ever been run on the file he actually attaches -- and
+    after `cv_route.py fix` re-points `cv_variant`, the stored `ats:` line keeps the old
+    verdict and keeps reading 'pass'. Nine open roles were in that state when this was
+    written, TWO OF THEM IN THE LIVE QUEUE, including the item closing the next day.
+
+    'ATS: PASS' in a packet is a claim about a specific PDF. When the PDF changes
+    underneath it, the claim is no longer about anything.
+    """
+    _, table = load_table()
+    hits = 0
+    for p, fm, _txt in roles(args.all):
+        cur = (fm.get("cv_variant") or "").strip().upper()
+        ats = fm.get("ats") or ""
+        if not cur or not ats:
+            continue
+        named = set()
+        for v in VARIANTS_KNOWN:
+            if re.search(r"(?<![A-Za-z])%s(?![A-Za-z])" % re.escape(v), ats, re.I):
+                named.add(v.upper())
+        if named and cur not in named:
+            hits += 1
+            print("  %-52s cv=%-11s ATS was measured on %s"
+                  % (os.path.basename(p)[:52], cur, ", ".join(sorted(named))))
+    print("")
+    if hits:
+        print("%d role file(s) carry an ATS verdict for a PDF they no longer attach." % hits)
+        print("Re-run bin/resume/ats_check.py against the CURRENT variant before the")
+        print("packet ships. A hard-check failure BLOCKS the packet (hunter.md).")
+    else:
+        print("0 role file(s) -- every stored ATS verdict names the attached variant.")
+    return 1 if hits else 0
 
 
 def cmd_path(args):
@@ -390,6 +454,8 @@ def main():
     t = sub.add_parser("retarget"); t.add_argument("--from", dest="frm", required=True)
     t.add_argument("--write", action="store_true"); t.add_argument("--all", action="store_true")
     t.set_defaults(fn=cmd_retarget)
+    at = sub.add_parser("ats"); at.add_argument("--all", action="store_true")
+    at.set_defaults(fn=cmd_ats)
     p = sub.add_parser("path"); p.add_argument("variant"); p.set_defaults(fn=cmd_path)
     a = ap.parse_args()
     try:

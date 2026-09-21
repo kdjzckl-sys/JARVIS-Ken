@@ -23,7 +23,7 @@ ats: ""
 reviewed: ""
 sourced: 2026-09-06
 applied: ""
-revisit: 2026-09-20
+revisit: 2026-10-05
 ---
 
 # Anysphere (Cursor) — Cursor Ambassadors
@@ -111,3 +111,17 @@ acknowledgement.
   unless Kenneth has submitted at least one application by then.** The form is a single application
   page with a Code of Conduct acknowledgement - it is a short packet and it will not be the
   bottleneck when it is written.
+- 2026-09-21 — **REVISIT CAME DUE 09-20 AND IS ACTIONED, NOT SILENTLY RE-DATED.**
+  `cursor.com/ambassadors` re-verified first-party: **HTTP 200, 158,319 bytes.** The programme is
+  live, rolling, and class-agnostic. `status: open`, score **77**, unchanged.
+
+  **Still deliberately `packet: none`, and the reason is now the board's constraint rather than
+  Cursor's.** The blocker this file was deferring to (the Anthropic Claude Builder Club conflict)
+  dissolved on 09-14. What replaced it is arithmetic: **the queue cap is five and all five slots
+  hold dated items closing inside 13 days**, while this one is rolling with no deadline at all.
+  **Writing packet #38 against a rolling deadline, while 37 finished packets sit unsubmitted, moves
+  the only number that matters by zero.** It costs nothing to wait and it cannot expire.
+
+  **`revisit: 2026-10-05`** — the day after Goldman closes, when the September crunch has cleared and
+  a rolling role can actually take a queue slot instead of being deferred into one.
+

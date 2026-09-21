@@ -226,3 +226,23 @@ Drawn only from `bin/resume/content.py`. Every number traces to that file.
 ## Log
 - 2026-09-19 — **CREATED, `open`, score 81, enters the apply queue at 11 days out.** Found by enumerating American Express's Oracle Recruiting requisitions by ID rather than by title. **The board has held an `eligible: no` / score-30 Amex file since 2026-08-03 whose `role:` field carries requisition 26011907 (grad Dec 2027–June 2028, class of 2028) under a filename naming the sophomore programme.** The genuinely eligible twin — 26011904, grad **December 2028 – June 2029** — had never been scored. Both close 2026-09-30 11:55PM ET (Oracle stores `ExternalPostedEndDate` in UTC as 2026-10-01T03:55Z; **do not "correct" this to 10-01**). ATS PASS on the FINANCE variant, exit 0, 40.0% keyword coverage — the highest on the board.
 - 2026-09-19 — REVIEWED + REVISED. reviewer: removed 'Roughly a third of the pipeline advanced to pre-LOI on that screen' and the claim that he reordered the screening criteria - the verified bullet says he advanced 100+ by synthesizing diligence findings against mandate criteria, NOT that he redesigned an intern workflow, and the causal story was invented; cut 'for a year' (no duration is supported for either role); fixed British 'organisation' on a New York requisition; REPLACED the weakness answer, which claimed he had 'never had my work checked against a professional standard' on the same page as an investment banking internship - a screener reads one of the two as false, and it hands them a clean reason to defer him a year, which is the exact decision this application exists to prevent; cut the orphan 'develop sector views' bullet that restated the Hall Street Fund bullet above it; cut the verbatim lift of the posting's own 'analyze and manipulate large amounts of data' qualification, which was keyword insertion in prose in a packet that boasts of adding none. ADDED what the posting asks for and the draft had omitted: the Stillman Exchange weekly column (the only evidence for 'synthesizing data into an easy-to-understand story'), the Point72 four-person case study (the only modeling artifact and the only team evidence), the full Co-VP line (interpersonal / 'leading with courage'), Python as an explicit technical claim ('Programming skills a plus'), the work-authorization answer, and the Hoboken/NY commute. REWROTE the statement of interest, which the reviewer correctly said would survive being pasted into a Capital One application unchanged - it now leads on the closed-loop issuer/network/acquirer structure and why Global Merchant and Network Finance exists as a line on this posting. Also pre-empted the 970+ follow-up in the build answer rather than walking him into it. REVIEWER FINDINGS REJECTED: the 'deterministic evidence gate' and the Next.js/Node/Postgres attribution were flagged as unsupported; both are verbatim in content.py:57-58.
+- 2026-09-21 — **THE SWEEP'S 404 ON THIS FILE IS A FALSE POSITIVE, AND THREE CONTROLS SETTLE IT.**
+  This mattered more than any other drift line: a 404 on a requisition that was live two days ago is
+  the exact Prudential shape, and Prudential turned out to be real. **This one is not.**
+
+  1. **First-party record HTTP 200.** The Oracle CXS record for **26011904** returns full JSON with
+     `ExternalPostedEndDate: 2026-10-01T03:55:00+00:00` — **unchanged**, and stored in UTC, so it
+     lands **2026-09-30 11:55PM ET**. Do not "correct" it to 10-01.
+  2. **Amex's own search index still holds it.** A live query of the same tenant for
+     `keyword="Sophomore"` returns **TotalJobsCount = 1**, and the one result is **26011904**. That
+     is the inverse of the Prudential signal, where a search for its requisition returned `total: 0`.
+  3. **The 404 is a property of the eightfold surface, not of the requisition.** `apply_url` 404s —
+     **and so does the sibling 26011907** (byte-identical 3,541), **and so does a bare `/careers`
+     with no pid** (3,545), **and so does a nonsense pid** (3,606). Four URLs, four 404s, one of them
+     a page that unquestionably exists. **The eightfold front end does not serve a non-browser
+     fetch.**
+
+  > **HELD. Closes 2026-09-30 11:55PM ET.** Recorded so the sweep's next 404 on this file is not
+  > re-litigated: **`aexp.eightfold.ai` will always 404 to `sweep.py`. Verify Amex against the Oracle
+  > CXS record, never against the apply URL.**
+

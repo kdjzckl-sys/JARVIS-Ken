@@ -2,7 +2,7 @@
 employer: Houlihan Lokey, Inc.
 role: Summer 2027 Research Intern, Portfolio Valuation, New York
 lane: s-and-t
-status: open
+status: closed
 term: Summer 2027
 class_years: "\"A B.A./B.S./B.B.A. candidate— Finance, Accounting, or Economic majors with a graduation date between December 2027 and June 2029\""
 eligible: yes
@@ -11,7 +11,7 @@ opens: 2026-09-01
 closes: ""
 date_confidence: stated
 score: 87
-score_note: "Eligibility 35/35 — the stated graduation window is 'December 2027 and June 2029' and he is May 2029, INSIDE it. This is a PAID Summer 2027 seat at a major investment bank whose own posting names his graduation year, which is rarer than every insight day on this board combined. Career vector 18/20 — Houlihan Lokey is the No.1 global M&A fairness opinion advisor over 25 years by LSEG's own ranking, and portfolio valuation is real valuation reps. CAPPED at 15/25 on edge fit, honestly: the role responsibilities are 'observe', 'shadow', 'help with data entry and organizing documents' — his founder and AI profile buys him nothing here, and his Acquisition Network screening and Hall Street Fund research are what carry it. He is a good applicant, not a top-decile one."
+score_note: "Was 87 — the highest-scoring undated qualifier on the board. Retained as the historical record; requisition R3535 is GONE from Houlihan Lokey's own Campus board as of 2026-09-21 and the role is closed. Never submitted."
 apply_url: https://hl.wd1.myworkdayjobs.com/Campus/job/New-York-NY-USA/Summer-2027-Research-Intern--Portfolio-Valuation--New-York_R3535
 source_urls:
   - https://hl.wd1.myworkdayjobs.com/wday/cxs/hl/Campus/job/New-York-NY-USA/Summer-2027-Research-Intern--Portfolio-Valuation--New-York_R3535
@@ -23,7 +23,7 @@ ats: "pass (2026-09-02, standing) — FINANCE hard checks green: text layer 5,05
 reviewed: ""
 sourced: 2026-09-06
 applied: ""
-revisit: 2026-09-20
+revisit: 2027-08-15   # HL reposts Campus requisitions annually; the Dec-2027-to-Jun-2029 window is the one to look for
 ---
 
 # Houlihan Lokey — Summer 2027 Research Intern, Portfolio Valuation, New York
@@ -230,3 +230,27 @@ bullet.
 - 2026-09-12 - **Same resume-bullet defect as Churchill and NY Fed, same fix.** The Seton Hall
   Accounts Payable entry is **not on the shipped `FINANCE.pdf`**; flagged in-place, resume not
   regenerated.
+- 2026-09-21 — **CLOSED. THE REVISIT DATE THIS FILE SET FOR 09-20 WENT UNREAD FOR A DAY AND THE
+  ROLE DIED INSIDE IT.** `les-00003` forbids demoting on a 403 alone, so the Prudential control
+  structure was run in full:
+
+  1. **Target.** The CXS detail record for **R3535** returns **HTTP 403**.
+  2. **CONTROL — same endpoint, same tenant, same board.** Two sibling Campus requisitions
+     (**R3496**, **R2915**) return **HTTP 200 with full JSON**, `canApply: true`. **The endpoint works.**
+  3. **CONTROL — the search index.** A query for `R3535` returns **HTTP 200 with `total: 0`**, while
+     `"Research Intern"` returns **total: 9** and an empty query returns **total: 29**.
+     **The index works.**
+
+  **Three convergent signals with two working controls. The requisition is gone.**
+
+  > **Fifth role to die on this board with a finished packet and zero submissions** — after Pear VC,
+  > Dorm Room Fund, Prudential FIP and Optiver. **It scored 87, the highest of the 20 undated
+  > qualifiers.** Its only defect was publishing no close date, which made it unqueueable under a
+  > date-ordered cap.
+- 2026-09-21 — **And the replacement seats do not take his class year.** Houlihan Lokey labels class
+  year **in the requisition title**: the live Summer 2027 campus set reads *"Summer 2027 Financial
+  Analyst **(Class of 2028)**"* and *"2027 Summer Financial Analyst — General Partner Advisory
+  **(Class of 2028)**"*. **R3535 was the only HL seat whose stated window (Dec 2027 – Jun 2029)
+  contained his May 2029.** There is nothing here to re-source this cycle, and recording that is the
+  point — no future pass should spend on the HL Campus board before ~August 2027.
+

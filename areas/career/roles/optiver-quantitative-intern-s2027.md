@@ -2,7 +2,7 @@
 employer: Optiver
 role: Quantitative Intern (Summer 2027)
 lane: s-and-t
-status: open
+status: closed
 term: Summer 2027
 class_years: "Expected graduation between December 2027 and June 2029, with sophomore standing or higher"
 eligible: yes
@@ -11,7 +11,7 @@ opens: ""
 closes: ""
 date_confidence: stated
 score: 80
-score_note: Eligibility re-confirmed VERBATIM and it is the cleanest class-year fit in the s-and-t lane: "Expected graduation between December 2027 and June 2029, with sophomore standing or higher." May 2029 sits inside the window; sophomore standing is exactly what he will have. Capped only by Chicago/Austin location - there is no NY seat on this requisition.
+score_note: "Was 80 — eligibility clean, strong quant/builder fit. Score retained as the historical record; the requisition is GONE from Optiver's own index as of 2026-09-21 and the role is closed. Never submitted."
 apply_url: https://www.optiver.com/join-us/jobs/institutional-sales-and-trading/chicago/quantitative-intern-summer-2027/apply
 source_urls:
   - https://www.optiver.com/join-us/jobs/institutional-sales-and-trading/chicago/quantitative-intern-summer-2027/
@@ -21,7 +21,7 @@ crm_link: ""
 packet: drafted
 sourced: 2026-08-05
 applied: ""
-revisit: ""
+revisit: 2027-07-01   # Optiver reposts the US Quantitative Intern seats annually; check next cycle
 cv_variant: "S&T"
 ---
 
@@ -260,3 +260,24 @@ parse.
   carve-out is known not to replicate across Optiver's own board. An unprepared attempt closes
   this door until ~April 2027.
 - 2026-08-24 - Re-verified LIVE first-party. **Eligibility unchanged and re-quoted verbatim: "Expected graduation between December 2027 and June 2029, with sophomore standing or higher."** The sophomore carve-out holds for a fourth consecutive pass and remains **one requisition, not a pattern.** No application deadline stated. Apply URL re-read and **CONFIRMED CORRECT** (`.../quantitative-intern-summer-2027/apply`) - it was already the application path rather than the posting path. Score unchanged at **79**; still deferred pending `belfort`, because the 8-month cool-off means an unprepared attempt closes this until ~April 2027.
+- 2026-09-21 — **CLOSED. THE 404 WAS REAL AND THE CONTROLS PROVE IT.** The sweep flagged apply-URL
+  drift; `les-00003` forbids demoting on a failed fetch alone, so three checks were run:
+
+  1. **Chicago** posting and its `/apply` child both return **HTTP 404**, identical 4,146-byte body.
+  2. **Austin** — the sibling requisition and this file's second `source_url` — returns the
+     **same HTTP 404, byte-identical.**
+  3. **CONTROL:** `https://www.optiver.com/join-us/jobs/` returns **HTTP 200, 165,660 bytes**, and a
+     sibling posting on the identical path shape
+     (`/join-us/jobs/trading/shanghai/2027-shanghai-performance-researcher-summer-internship/`)
+     returns **HTTP 200, 99,003 bytes.**
+
+  **The domain serves. The path shape serves. These two requisitions do not.** Optiver's own jobs
+  index now lists exactly **one** internship slug and it is the Shanghai Performance Researcher seat
+  — **no US Quantitative Intern Summer 2027 requisition remains anywhere on Optiver's site.**
+
+  > **This is the fourth role to die on this board with a finished packet and no submission**, after
+  > Pear VC, Dorm Room Fund and Prudential FIP. It scored 80, he was eligible, and it published no
+  > close date — which is exactly why it was never queueable. **The undated-qualifier surface has
+  > now cost a real role, not just visibility.** That item has been on the next-pass list for seven
+  > consecutive passes.
+

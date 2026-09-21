@@ -5,8 +5,8 @@ lane: s-and-t
 role_status: open
 eligible: yes
 score: 84
-closes: 2026-09-23
-days_left: 2
+closes: 2026-09-22
+days_left: 1
 apply_url: https://tiaa.wd1.myworkdayjobs.com/Search/job/New-York-NY-USA/Churchill-Summer-Internship--Portfolio-Analytics_R260800505-1
 cv_variant: "BUY SIDE"
 cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - BUY SIDE.pdf"
@@ -54,17 +54,25 @@ _(write here - this section is yours and survives every regeneration)_
 ## Packet
 
 **Employer:** Churchill Asset Management (Nuveen/TIAA) · **Role:** Churchill Summer Internship:
-Portfolio Analytics · **Closes 2026-09-23 (work to 09-22)** · **Time to submit: ~20 minutes**, most of
+Portfolio Analytics · **Closes 2026-09-22 (Workday countdown; the published endDate 09-23 is a ceiling)** · **Time to submit: ~20 minutes**, most of
 it Workday account setup the first time.
 
 **Apply at:**
 https://tiaa.wd1.myworkdayjobs.com/Search/job/New-York-NY-USA/Churchill-Summer-Internship--Portfolio-Analytics_R260800505-1
 
-**CV to attach: `Lionel, Kenneth Resume - BUY SIDE.pdf`.** **ATS: PASS.**
-**Attach FINANCE and not AI FOUNDER even though the posting names Python** — FINANCE carries
-Python on its skills line *and* leads with Acquisition Network, the Hall Street Fund and the Li
-Auto model, which is what a portfolio-analytics screener is reading for. AI FOUNDER buries all
-three under founder material.
+**CV to attach: `Lionel, Kenneth Resume - BUY SIDE.pdf`.** **ATS: PASS — re-run 2026-09-21 on
+BUY SIDE itself**, all five hard checks green, exit 0.
+
+> **⚠ 2026-09-21 — THIS PACKET CARRIED TWO CONTRADICTORY ATTACH INSTRUCTIONS AND THE GATE HAD NEVER
+> BEEN RUN ON THE SHIPPED FILE.** The line above said BUY SIDE; the sentence that used to follow it
+> issued a bare imperative naming the FINANCE page instead. `cv_variant` is authoritative
+> and says **BUY SIDE** — and the `ats:` verdict
+> this packet was quoting had been measured on **FINANCE.pdf** on 09-07, before the routing moved.
+> Both are fixed: the FINANCE sentence is deleted and the gate was re-run against BUY SIDE today.
+
+**Why BUY SIDE and not AI FOUNDER even though the posting names Python** — BUY SIDE carries Python on
+its skills line *and* leads with the Merck thesis, Acquisition Network and the Li Auto model, which is
+what a portfolio-analytics screener is reading for. AI FOUNDER buries all three under founder material.
 
 > **⚠ TIAA's Workday needs an account. Hunter never creates one.** You create it, you attach the
 > PDF, you click submit.

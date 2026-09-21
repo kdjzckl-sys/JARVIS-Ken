@@ -7,9 +7,9 @@ term: "year-long program"
 class_years: "\"open to 18 to 30 year-olds\" · \"School enrollment is not a factor in Fellowship eligibility\""
 eligible: yes
 location: Remote — "Our Fellowship is mostly virtual, so you can participate from anywhere"
-opens: ""
+opens: 2026-10-01   # "Applications Open October 2026" — the page's own Program Timeline. Month only; no day published.
 closes: ""
-date_confidence: estimated   # no close date published; "opens September 2026" is the page's own wording and it did not hold
+date_confidence: stated   # 2026-09-21: the 403 cleared and the page now states its own timeline first-party. Day-of-month still unpublished.
 score: 63
 score_note: "CORRECTED DOWN 79 -> 63 on 2026-08-12. The 79 rested on 'remote, school enrollment is not a factor'. The prior-cycle page (/fellowship-3/) publishes the operational terms the overview page omits: TWO multi-day in-person retreats in CHICAGO (one mid-fall-semester), weekly fixed-time sessions Tuesdays 4pm CT, and a demonstrated-traction bar (revenue/customers/partnerships). Same defect class as the Susa kill - disqualifying logistics living on a subpage. Not killed: Auctus gives real traction and two retreats a year is survivable where Susa's biweekly SF travel was not."
 apply_url: https://www.futurefounders.com/fellowship-interest/
@@ -225,3 +225,31 @@ matches. No ask generated; extro is 23 drafts deep unsent.
 
   **`watch` / `revisit: 2026-10-06` unchanged. Score unchanged at 63.**
 - 2026-09-19 — Sweep flagged apply-URL drift (403). RE-CHECKED AND IT IS NOT DRIFT: futurefounders.com returns HTTP 403 with an identical 75,193-byte body at BOTH /fellowship/ and the bare site root, which is a domain-wide bot wall, not a dead page. A URL that 403s identically alongside its own homepage has not moved (les-00003). No demotion, no URL change. It needs a real browser render, not another fetch - same bucket as Bank of America and Nomura. Held at watch, revisit 2026-10-06.
+- 2026-09-21 — **THE BOT WALL CLEARED AND THE PAGE READ FIRST-PARTY FOR THE FIRST TIME.**
+  `futurefounders.com/fellowship/` returned **HTTP 200** today (it returned 403 with a domain-wide
+  identical body on 09-19, correctly recorded then as an inconclusive fetch artifact under
+  `les-00003` rather than a demotion). **Holding it open was the right call and this is the payoff.**
+
+  Verbatim from the page:
+
+  > *"Applications for the Fellowship are **currently closed**. Join our waitlist to be the first to
+  > know when **applications reopen in October 2026**."*
+
+  And its published **Program Timeline**:
+
+  > *"Applications Open **October 2026** · Founder Interviews **January – February 2027** · Program
+  > Dates **March – November 2027** · Weekly Sessions Tuesdays 4pm CT on Zoom · In-Person Retreats
+  > April & November 2027"*
+
+  The board had been carrying "opens September 2026" as an `estimated` date that **did not hold**.
+  It is now replaced by the employer's own words. Status stays **`watch`, score 63** — unchanged,
+  and the reason is unchanged and now better evidenced: **this is a nine-month commitment
+  (March–November 2027), weekly on Tuesdays at 4:00pm CT, with two mandatory Chicago retreats.**
+  That runs straight through his sophomore spring, his summer internship and his junior fall. The
+  logistics cap is real, not a guess.
+- 2026-09-21 — **`apply_url` flagged as a likely silent failure (`les-00001`).** It points at
+  `/fellowship-interest/`, which renders **2,775 characters** of text whose only form is captioned
+  **"School Workshop Inquiry"** — not a fellowship waitlist. The "Join Waitlist" CTA lives on
+  `/fellowship/`. **Not corrected blind**, because the CTA target was not resolved this pass; recorded
+  so the October revisit fixes the link before anything is submitted into it.
+

@@ -11,7 +11,7 @@ opens: rolling
 closes: ""
 date_confidence: stated
 score: 81
-score_note: Held at 81. Rolling and genuinely open - the only stated eligibility is being 13 or older, and "we probably don't care much about your formal education, credentials, or awards" inverts every other bar on this board. Application constraints newly captured this pass and they change the packet: 1500-word cap, NO PDF uploads accepted, and a mandated four-part proposal structure with a deliberate trick question.
+score_note: "Held at 81. Rolling and genuinely open - the only stated eligibility is being 13 or older, and \"we probably don't care much about your formal education, credentials, or awards\" inverts every other bar on this board. Application constraints newly captured this pass and they change the packet: 1500-word cap, NO PDF uploads accepted, and a mandated four-part proposal structure with a deliberate trick question."
 apply_url: https://mercatus.tfaforms.net/5099527
 source_urls:
   - https://www.mercatus.org/emergent-ventures

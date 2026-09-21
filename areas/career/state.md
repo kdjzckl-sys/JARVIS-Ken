@@ -1,14 +1,14 @@
 ---
 area: career
 owner: hunter
-last_pass: 2026-09-19
-last_verified: 2026-09-19
-next_pass: 2026-09-20
+last_pass: 2026-09-21
+last_verified: 2026-09-21
+next_pass: 2026-09-22
 board_status: live
-roles_total: 113
+roles_total: 116
 queue_live: 5
-queue_method: bin/career/queue_query.py (query, not hand-assembled) — --check PASS 2026-09-19, exit 0
-sweep_status: 2026-09-19 11:55 — 25 boards, 5,847 postings, 110 student-relevant, net-new 2 (1 killed on first read, 1 filed watch), URL drift 1 (false positive — domain-wide bot wall), CV missing 0
+queue_method: bin/career/queue_query.py (query, not hand-assembled) — --check PASS 2026-09-21, exit 0, now including the les-00007 decaying-duration scan
+sweep_status: 2026-09-21 13:58 — 25 boards, 5,854 postings, 113 student-relevant, net-new 3 (all 3 killed on first read), URL drift 3 (1 false positive on a bot-wall surface, 1 real closure, 1 real closure), CV missing 0
 ---
 
 # Career — opportunity board
@@ -19,298 +19,324 @@ Hunter owns openings. Extro owns people. `belfort` owns interview prep once some
 
 # 0. 🔻 THE ONLY NUMBER THAT MATTERS: **0 SUBMITTED**
 
-**37 packets drafted · 37 pending review · 0 approved · 0 submitted · 11 passes.**
+**35 packets live · 35 pending review · 0 approved · 0 submitted · 12 passes.**
 
-**On 2026-09-17 a role scoring 89 expired unactioned.** Dorm Room Fund had been item 1 for four
-consecutive passes, was class-agnostic, selected explicitly for the founder profile he has, and
-needed 25 minutes. **It is the second 85+ role to die this way**, after Pear VC on 2026-08-09, and
-**both were blocked on the same missing artifact: one investment pick.**
+*(Was 37. It is 35 because **two of the missing packets belong to roles that died this week**, not because anything shipped.)*
 
-> **Inventory is not the deliverable. A submitted application is.**
-> This pass deliberately added **one** new role to the queue and **killed** the other net-new lead
-> on first read. Nothing on the board is blocked on hunter — every queue item has a finished
-> packet, a verified deadline, a named resume that passes its ATS gate, and pre-written answers.
-> **All five are blocked on one click each.**
+**Churchill closes tomorrow, 2026-09-22.** That is not the published `endDate` — it is what
+Workday's own countdown resolves to, read twice, two days apart. It needs **~20 minutes**, most of
+which is creating a TIAA Workday account.
 
-**The 09-18 pass did not run.** This pass recovered a two-day gap in which three of five queue
-items died.
-
----
-
-# 1. 🔴 THREE OF FIVE QUEUE ITEMS ARE DEAD. ONE CLOSED SIX DAYS EARLY AND THAT IS THE FINDING.
-
-| Item | Published close | What actually happened |
-|---|---|---|
-| **Dorm Room Fund** (89) | 2026-09-17 11:59PM ET | **Expired unactioned** during the gap |
-| **JPMorganChase edYOU** (84) | *estimated* 2026-09-18 | **Closed** — page now reads *"Registration is closed"* |
-| **Prudential FIP** (75) | **2026-09-25** | **Gone from Prudential's own index — six days early** |
-
-## Prudential is the one worth generalising, because a 403 alone would have proved nothing
-
-Three independent signals, taken today:
-
-1. The CXS record for **R-124881** returns **HTTP 403**, where on 09-17 it returned full JSON.
-2. A search POST for `R-124881` returns **HTTP 200 with `total: 0`**.
-3. A search for *"Finance Internship Program"* returns **8 live siblings** and the FIP is in none.
-
-**On its own, signal 1 is worthless** — `les-00003` says a 403 is an inconclusive fetch artifact,
-never evidence of absence. **What makes this conclusive is the controls.** The same CXS endpoint on
-the same tenant returned HTTP 200 and full JSON for **two sibling requisitions in the same run**
-(Actuarial R-124791; PGIM Credit R-124932), and the same search endpoint returned **11 results**
-for a control query. The endpoint works. The requisition is gone.
-
-> **Prudential reserved this in writing:** *"We review applications on a rolling basis and reserve
-> the right to close earlier based on volume or role availability."*
+> **Nothing on this board is blocked on hunter.** Every queue item has a finished packet, a
+> first-party verified deadline, a named resume whose ATS gate was **re-run this pass against that
+> resume**, and pre-written short answers. **All five are blocked on one click each.**
 >
-> ### The board's "work to 09-24" caution was directionally right and still not early enough.
-> **On a rolling requisition the published `endDate` is a ceiling, not a date.** Three convergent
-> readings on 09-15, 09-16 and 09-17 all said 09-25, and all three were true and useless. **A date
-> that has held for three days is not a date that will hold for six.**
+> **Seven roles have now expired unactioned. Two of them died this week.**
 
-## And the edYOU estimate can now never be settled, which is its own lesson
-
-JPMorganChase's own page (HTTP 200, 121,270 bytes) reads **"Registration is closed."** That is a
-**state**, not a date — the page publishes no close date and never did. All that is established is
-that registration was open on 09-17 and shut on 09-19. **The 2026-09-18 estimate this board carried
-for weeks was never corroborated first-party and cannot now be confirmed or refuted.** `closes:` was
-emptied rather than back-filled with a plausible number.
-
-**Third role to close inside an estimated window** (PwC, Anthropic, edYOU). **An estimated close
-date is a planning aid. It is never a deadline.**
+**The 2026-09-20 pass did not run.** Every countdown in `apply-queue.md` was 48 hours stale when
+this pass opened. **Re-verification, not sourcing, was the whole job — and it found two deaths, one
+false alarm, and a gate that had never been run on the file Kenneth attaches.**
 
 ---
 
-# 2. 🆕 THE FIND OF THE PASS: AN ELIGIBLE 81-SCORING SEAT HAD BEEN ON THE BOARD, MIS-TRACKED, FOR SIX WEEKS
+# 1. 🔴 TWO MORE ROLES DIED. BOTH HAD FINISHED PACKETS. NEITHER HAD A CLOSE DATE.
 
-**American Express runs two near-identical requisitions** — same function, same New York office,
-posted the same day, closing the same night:
-
-| Req | Title | Graduation window | His? |
-|---|---|---|---|
-| **26011907** | Campus Undergraduate Summer Internship Program — **2027 Finance** | Dec 2027 – Jun 2028 | **No** — class of 2028 |
-| **26011904** | Campus Undergraduate Summer Internship Program — **2027 *Sophomore* Finance** | **Dec 2028 – Jun 2029** | **YES** |
-
-`amex-sophomore-finance-2027.md` has existed since **2026-08-03** at `eligible: no`, score 30,
-`revisit: 2027-08-01`. **Its `role:` field carries the title of 26011907** — the one he cannot apply
-to — **under a filename naming the sophomore programme.**
-
-> ### The class-year check was performed correctly, against the wrong requisition.
-> That is a harder failure than getting the class year wrong, because every downstream check agrees
-> with itself. **One word — *Sophomore* — separates the two titles, and a board that reads titles
-> rather than requisition IDs collapses them.**
->
-> **New rule: when an employer runs a sophomore track and a junior track of one programme, assume
-> BOTH requisitions exist and enumerate them by ID before scoring either.**
-
-**The eligible twin is now `amex-sophomore-finance-nyc-2027.md` — score 81, `open`, packet written,
-ATS PASS (FINANCE, 40.0% coverage — the highest on this board), reviewed, and in the queue at 11
-days out.** The old file is retained as the class-of-2028 record and re-titled with its requisition
-ID so the two can never be collapsed again.
-
----
-
-# 3. ✅ SIX DEADLINES RE-VERIFIED BEFORE ANYTHING WAS SOURCED. TWO GAINED A FOURTH CONVERGENT READING.
-
-| Employer | Evidence today | Verdict |
+| Role | Score | Evidence |
 |---|---|---|
-| **Churchill** | `endDate` **09-23** (4th consecutive) + countdown **"3 days left"** → 09-22 | **HELD** — work to 09-22 |
-| **NY Fed** | prose *"September 28th, 2026 (11:59 PM EST)"* + sibling countdown **"9 days"** → 09-28 | **HELD** |
-| **Goldman** | *"will close on Sunday, October 4 at 11:59pm ET"* | **HELD** |
-| **Point72 case comp** | *"The deadline for registration is October 1, 2026"* + timeline row | **HELD** |
-| **Blackstone** | *"The deadline to apply is 11:59PM EST on Friday, October 9, 2026"* | **HELD** |
-| **Deutsche Bank** | *"Registration Deadline: 11:59pm EST, October 7th, 2026"* | **HELD** |
-| **Verisk** | *"Application deadline: Friday, Oct 2 @ 11:59pm ET"* | **HELD** |
-| **Amex** | `ExternalPostedEndDate` 2026-10-01T03:55**Z** = 09-30 11:55PM **ET** | **HELD** |
+| **Houlihan Lokey — Portfolio Valuation Research Intern (R3535)** | **87** | Detail record **403**; two siblings on the **same endpoint 200**; search for its req ID **`total: 0`** against controls returning **9** and **29** |
+| **Optiver — Quantitative Intern, Summer 2027** | **80** | **Chicago and Austin both 404**, byte-identical; jobs index **200**; a sibling on the identical path shape **200** |
 
-## The NY Fed countdown is now genuinely independent, not a re-read
+**Neither was demoted on a failed fetch.** `les-00003` forbids that, and it is the reason the
+Future Founders 403 was correctly *held* on 09-19 and has now been vindicated (§4). What makes
+these two conclusive is the **controls**: in both cases the endpoint, the tenant and the path shape
+were proven to work on the same run, against sibling records that returned full JSON.
 
-The PSA requisition still publishes **no structured date of any kind** — `endDate: null`. Its only
-date is one prose sentence. The corroboration comes from the sibling Corporate Group requisition,
-whose countdown read **"11 days"** on 09-17 and **"9 days"** today. **Two readings, two days apart,
-on a widget that decrements daily, both resolving to exactly 2026-09-28.** That is a different
-quality of evidence than reading the same artifact twice.
+## The finding is not that they closed. It is *which* roles closed.
 
-## Two method corrections worth keeping
+> ### Both were in the 20 undated qualifiers. Houlihan Lokey was the highest-scoring of them.
+>
+> Neither published a close date. A date-ordered queue cannot rank an undated role, so neither was
+> ever surfaced, so neither was ever submitted. **"Build the second surface for the 20 undated
+> qualifiers" has been on the next-pass list for seven consecutive passes.**
+>
+> **It has now cost an 87 and an 80.** That is no longer a visibility complaint — it is a measured
+> loss, and it is the single highest-value unbuilt thing on this board. **A 91 (Quadrillion Labs),
+> an 87 (PGIM Credit) and an 85 (Point72 coffee chats) are sitting in the same blind spot right
+> now.**
 
-- **Neither Verisk nor Amex is on Workday.** Both run **Oracle Recruiting Cloud**, where
-  `endDate` / `timeLeftToApply` / `canApply` do not exist. `verisk.wd1` and `aexp.wd1` return 422 —
-  and a **control against a known-good Workday tenant returned 200 with 2,000 postings**, proving
-  the payload shape was fine and the 422 was a wrong-tenant signal, not a broken method.
-- **Both Oracle end-dates are stored UTC** and land ~03:55 the next day. **Do not "correct" Amex to
-  10-01 or Verisk to 10-03.**
-- **`db.recsolu.com/external/*` is an auth wall**, not a closed event — it 302s to a CAS login, and
-  a control on `/external/jobs` redirects identically. The public surface is the `careers.db.com`
-  calendar, which is client-rendered and **defaults to the current month**; it must be advanced to
-  October 2026 before the instance appears.
+**And Houlihan Lokey's replacement seats do not take his class year.** HL labels class year *in the
+requisition title*: the live Summer 2027 campus set reads *"Summer 2027 Financial Analyst **(Class
+of 2028)**"*. R3535's window (Dec 2027 – Jun 2029) was the only one containing his May 2029.
+**Recorded so no pass re-sources the HL Campus board before ~August 2027.**
 
 ---
 
-# 4. 🔍 THE SWEEP'S TWO NET-NEW ROWS: ONE KILLED ON FIRST READ, ONE FILED AS THE BOARD'S ONLY NON-BLOCKING "2027"
+# 2. 🟢 THE AMEX 404 WAS A FALSE ALARM, AND THE CONTROLS ARE WHY WE KNOW
 
-**The path-exists test ran before any scoring, on both.** `perplexity` → no file (genuinely new).
-`point72` → two existing files, neither this requisition (genuinely new). **Neither was a
-re-surfaced kill, so `sweep.py` defect 7 did not bite this pass** — but it is still unfixed and it
-consumed the entire net-new budget on 09-17.
+This was the drift line that mattered most: **a 404 on a requisition that was live two days ago is
+the exact Prudential shape**, and Prudential turned out to be real. This one is not.
 
-## Perplexity — **KILLED, score 9**, on the posting's own words
-
-> *"Note: this is not a new grad posting. **1+ years of professional software engineering
-> experience are expected for all applicants to this role (not including internships).**"*
-
-Full-time, permanent, San Francisco. The parenthetical forecloses the obvious argument — founder
-work is not employment. **Recorded so no future pass re-sources it: an "Early Career" title at an AI
-lab is not a student seat.**
-
-## Point72 "2027 Investment Services Internship — PIPELINE" — **`watch`, score 67**
-
-The brief flagged this as probable class-of-2028. **It is not, and that matters.** The complete
-stated requirement is *"Currently pursuing a bachelor's degree."* **No graduation window, no class
-year, nothing.** Per the gate, eligibility is recorded **as stated and never inferred**.
-
-> **This is the only "2027" posting on the board that does not class-year-block him.**
-> It is a `watch` because **Investment Services is explicitly the non-investing half of the firm**
-> and *"you will be considered for a variety of teams based on... our business needs"* — he cannot
-> pick. **Off-compass, not ineligible.** Those are different reasons and the file says which.
-
-## The 403 that was not drift
-
-`future-founders-fellowship.md` was flagged by the sweep. **futurefounders.com returns HTTP 403 with
-an identical 75,193-byte body at both `/fellowship/` and the bare site root** — a domain-wide bot
-wall. **A URL that 403s identically alongside its own homepage has not moved.** No demotion. It
-joins Bank of America and Nomura in the needs-a-real-browser bucket.
-
----
-
-# 5. 🧪 THE REVIEWER PASS EARNED ITS COST — AND EXPOSED A DEFECT IN HOW HUNTER BRIEFS IT
-
-**Three packets were reviewed from fresh context. All three came back blocked.** The catches were
-real:
-
-| Packet | The catch that mattered |
+| Check | Result |
 |---|---|
-| **Blackstone** | *"I've heard 'no' from operators a lot"* — **unsupported** against a standing record of ~0 sends and ~1 call. Also carried **two different numbers for one claim** — "300+" in a bullet and "150-plus" in the spine, the latter a figure `content.py` **superseded on 2026-09-02**. |
-| **Point72** | The entire differentiator was *"rather than picking a company he has never followed"* — **the posting says "Research a company selected by Point72"**. The case is **assigned**. And the packet **omitted the "publicly available sources only" rule, stated twice**, while telling him to lean on AI tooling. |
-| **Amex** | *"Roughly a third of the pipeline advanced to pre-LOI on that screen"* — the arithmetic works but the **causal authorship was invented**. And a weakness answer claiming he'd *"never had my work checked against a professional standard"* **on the same page as an investment banking internship**. |
+| Oracle CXS record for **26011904** | **HTTP 200**, `ExternalPostedEndDate: 2026-10-01T03:55Z` — **unchanged** |
+| Amex's own search index, `keyword="Sophomore"` | **`TotalJobsCount: 1`** — and it **is** 26011904 |
+| `apply_url` (eightfold) | 404 |
+| **CONTROL** — sibling **26011907** on the same surface | **404**, byte-identical (3,541) |
+| **CONTROL** — bare `/careers`, no pid | **404** (3,545) |
+| **CONTROL** — nonsense pid | **404** (3,606) |
 
-## But four findings across three reviews were FALSE, and all four trace to one cause
+**Four URLs, four 404s, one of them a page that unquestionably exists.** The eightfold front end
+does not serve a non-browser fetch at all.
 
-The reviewers flagged *"healthcare-sector equity research"*, *"investment committee"*, *"a
-deterministic evidence gate"* and the *Next.js/Node/Postgres* attribution as fabrications.
-**All four are verbatim lines in `bin/resume/content.py` (228, 57, 58) and ship on his actual
-resume.**
-
-> ### The defect is in hunter's reviewer brief, not in the packets.
-> The brief hands the reviewer a **hand-summarised fact list**, and a summary that omits a resume
-> line makes every use of that line look invented. **A reviewer cannot distinguish "unsupported" from
-> "absent from the list I was given."**
+> **Standing note so this is never re-litigated: `aexp.eightfold.ai` will always 404 to `sweep.py`.
+> Verify Amex against the Oracle CXS record, never against the apply URL.**
 >
-> **Fix, applied from the Amex review onward: ship the relevant `content.py` block verbatim as the
-> fact list, never a paraphrase of it.** The Amex review was run that way and still produced two
-> false positives, because the block shipped was the wrong variant. **Next pass: ship the whole
-> block.** An unreviewed false positive costs a correct claim — which is worse than a missed one,
-> because it makes the packet weaker and the pass feels productive while doing it.
+> Note the contrast with Prudential, which is what makes this trustworthy rather than convenient:
+> there, the search for the requisition returned `total: 0`. **Here it returns the requisition.**
+> Same method, opposite answer.
 
-**Nothing was "fixed" on a false finding.** Each rejection is recorded in the role file's log with
-the `content.py` line number.
+**HELD. Closes 2026-09-30 11:55PM ET** (the Oracle date is stored UTC and lands 03:55 the next day —
+do not "correct" it to 10-01).
 
 ---
 
-# 6. ✅ THE STALE-COUNTDOWN DEFECT IS NOW CHECKED MECHANICALLY, NOT PROMISED
+# 3. 🔵 THE DEADLINE FIELD THIS BOARD HAS BEEN READING IS THE WRONG ONE
 
-`les-00007` was fixed by hand on 09-17. This pass **scanned all six queue-bound packets** for any
-surviving `N days` / `TONIGHT` / `~N HOURS` string. **All six clean.** Three more were stripped in
-the process: Blackstone *"39 DAYS"*, Point72 *"31 DAYS"*, Goldman *"26 days"* — **every one correct
-on its drafting day and wrong today.**
+Churchill's Workday record publishes `endDate: 2026-09-23` and a countdown reading **"1 day left to
+apply."** On 09-19 that same widget read **"3 days left."** Two readings, two days apart, on a
+control that decrements daily — **both resolve to 2026-09-22.**
 
-The regex is three lines and it should live in `queue_query.py --check`. **It is still not there.**
+Then the same pattern appeared on a **second, independent tenant**: the NY Fed Corporate Group
+requisition publishes `endDate: 2026-09-29` with **`timeLeftToApply: "7 days left"` = 09-28.**
+
+| Tenant | `endDate` | countdown resolves to | gap |
+|---|---|---|---|
+| TIAA (Churchill) | 2026-09-23 | **2026-09-22** | −1 day |
+| NY Fed (Corporate Group) | 2026-09-29 | **2026-09-28** | −1 day |
+
+> ### New standing rule: where Workday publishes both, the countdown is the deadline and `endDate` is the ceiling.
+> The board had been carrying "work to 09-22" on Churchill as a *caution*. **It is a date.** The
+> error was conservative by one day and cost nothing here — but it is the same shape as the
+> Prudential failure, where a published `endDate` was trusted as a date and the requisition vanished
+> six days early.
+
+**Four deadlines re-verified and HELD**, each on the source's own words: NY Fed **09-28** (fourth
+convergent reading), Amex **09-30**, Point72 **10-01** (*"The deadline for registration is October 1,
+2026"*, structurally corroborated by a published assignment date of October 2), Goldman **10-04**
+(*"will close on Sunday, October 4 at 11:59pm ET"*, stated identically on the Avature project page
+**and** the programme page).
 
 ---
 
-# 7. 📊 BOARD
+# 4. ✅ THE FUTURE FOUNDERS 403 CLEARED — AND HOLDING IT OPEN WAS THE RIGHT CALL
 
-**113 role files · 37 `open` · 46 `watch` · 13 `killed` · 13 `closed` · 1 `applied` · 3 `unverified` ·
-queue 5/5 · `--check` PASS exit 0 · `cv_route check` **missing=0** · overdue revisits **0**.**
+`futurefounders.com/fellowship/` returned **HTTP 200** today. On 09-19 it returned 403 with a
+domain-wide identical body, and the pass **refused to demote on it** under `les-00003`. This is the
+payoff for that discipline, and it is worth naming because the same restraint was applied to two
+roles today and produced the opposite verdict.
+
+Verbatim, now first-party:
+
+> *"Applications for the Fellowship are **currently closed**. Join our waitlist to be the first to
+> know when **applications reopen in October 2026**."*
+>
+> *"Applications Open **October 2026** · Founder Interviews **January – February 2027** · Program
+> Dates **March – November 2027** · Weekly Sessions Tuesdays 4pm CT · Retreats April & November 2027"*
+
+The board's `estimated` "opens September 2026" **did not hold** and is now replaced by the
+employer's own words. **Stays `watch`, score 63** — unchanged, and now better evidenced: a
+**nine-month commitment, weekly on Tuesdays at 4:00pm CT, with two mandatory Chicago retreats**,
+running through his sophomore spring, his summer internship and his junior fall.
+
+**One silent-failure risk flagged, not fixed blind** (`les-00001`): `apply_url` points at
+`/fellowship-interest/`, whose only form is captioned **"School Workshop Inquiry."** The waitlist
+CTA lives on `/fellowship/`. Recorded for the October revisit.
+
+---
+
+# 5. 🧪 THE ATS GATE HAD NEVER BEEN RUN ON THE FILE KENNETH ATTACHES
+
+This is the defect of the pass, and it was found on the item closing tomorrow.
+
+**The Churchill packet carried two contradictory attach instructions on consecutive lines** — the
+header said `BUY SIDE.pdf`, the next sentence issued a bare imperative naming FINANCE. Worse, the
+`ats: "pass"` verdict it was quoting had been **measured on `FINANCE.pdf` on 2026-09-07**, before
+`cv_route.py fix` re-pointed the role to BUY SIDE.
+
+> ### 'ATS: PASS' in a packet is a claim about one specific PDF. When the PDF changes underneath it, the claim stops being about anything.
+>
+> **Nine open roles were in that state. Two were in the live queue.** `cv_route.py prose` could not
+> see it — it only ever matched the `Resume - X.pdf` filename form and the `the X PDF` form, and
+> the Churchill defect used neither.
+
+**Both queue items re-gated today, against posting text retrieved this pass:**
+
+| Role | Variant re-run | Result | Coverage |
+|---|---|---|---|
+| Churchill | **BUY SIDE** | all 5 hard checks green, **exit 0** | 13.3% |
+| NY Fed | **S&T** | all 5 hard checks green, **exit 0** | **40.0%** |
+
+**NY Fed's coverage rose to 40.0% on S&T** — evidence the FINANCE→S&T re-route was *correct*, not
+merely different. No keyword was added to either resume; the misses are proper nouns and benefits
+boilerplate, and coverage is a report, never an instruction.
+
+## Three checks added so this is caught mechanically, not by grep
+
+1. **`cv_route.py prose` now detects the bare imperative form** (`Attach FINANCE`). It **reports and
+   deliberately does not auto-rewrite** it — the bare form lives inside a reasoning sentence, and a
+   blind substitution turns it into a contradiction that still reads as fluent prose, which is worse
+   than leaving it because it stops being visible.
+2. **`cv_route.py ats` is new**: it flags every role whose stored `ats:` verdict names a different
+   PDF than `cv_variant:` does. **6 remain** (was 9), none in the queue — listed in §8.
+3. **`queue_query.py --check` now runs the `les-00007` decaying-duration scan.** Promised for three
+   passes, three lines, done. **Verified against a deliberately corrupted copy of the queue**: it
+   caught `"4 days left"` and `"TONIGHT"`, and the queue was restored. Not a no-op.
+
+---
+
+# 6. 🧱 14 ROLE FILES WERE NOT STRICT-YAML-PARSEABLE AND NOTHING NOTICED
+
+A YAML scalar containing a colon-space is a mapping, not a string. So:
+
+```
+location: New York, NY (posting: "excited to work in our New York office")
+```
+
+is a **parse error no one ever sees**, because `queue_query.py` and `cv_route.py` both use a lenient
+line-splitter. Anything reaching for `yaml.safe_load` raises, and in the usual `try/except` silently
+skips the entire role.
+
+**14 of 116 files were in that state — including the board's top-scoring role (Quadrillion Labs, 91)
+and the Citi Markets S&T seat.** The board looked complete because every tool that reads it happens
+to be lenient. **This is the same defect class as the JARVIS workflows bug**, where an unquoted `: `
+in a `description:` field silently unregistered agents.
+
+Fixed by `bin/career/yaml_quote_fix.py` (new, mechanical, `--write`-gated). **Proven lossless:
+`queue_query.py --check` and `cv_route.py check` produce byte-identical output before and after.**
+**0 strict-YAML failures remain.**
+
+---
+
+# 7. 🔍 THE SWEEP'S THREE NET-NEW ROWS — ALL THREE KILLED ON FIRST READ
+
+The path-exists test ran before any scoring on all three; none was a re-surfaced kill, so
+`sweep.py` defect 7 did not bite. **Three fetches, zero board additions, and that is the correct
+outcome when the leads are genuinely bad.**
+
+| Lead | Score | The posting's own words |
+|---|---|---|
+| **Figma — PhD Intern, Data Science (2027)** | **8** | *"**Currently pursuing a PhD** … with demonstrated experience conducting independent research (e.g. thesis or equivalent research milestone)"* |
+| **Jane Street — Dean of Students, AMP** | **5** | *"NYC, **Full-Time: Experienced**"* |
+| **Jane Street — Teaching Assistant, AMP** | **5** | *"NYC, **Full-Time: New Grad**"* |
+
+**AMP is a programme Jane Street runs *for* high-school students; these two are the staff who run
+it.** And **"New Grad" is a class-year statement in disguise** — the application form asks *"What
+year did you graduate from high school?"*, a question for someone whose schooling is behind them.
+
+**Recorded so no future pass re-sources them:** an *"Intern (2027)"* title at an AI company is not
+evidence of a student seat — read the degree line. Same class of error as the Perplexity kill on
+09-19, where *"Early Career"* fronted a role requiring 1+ years of professional experience.
+
+## Bank of America: the render worked, the probe did not, and the control is why I know
+
+**First real browser render of BofA's student surface** (a fetch has never been able to see it —
+the page is 7,870 characters of client-rendered text). Result: `careers.bankofamerica.com/en-us/
+students/programs` contains **no occurrence of "sophomore" at all**; it is organised by line of
+business, not class year.
+
+**But the job-search probe is INCONCLUSIVE and is recorded as such.** A query of
+`?search=sophomore` returned *"0 relevant jobs"* — **and so did the control, `?search=summer
+analyst`.** A control that returns zero proves the query parameter is wrong, not that the roles are
+absent. **This is the Santander test failing where Santander passed it** (there, a control returned
+105 results, which is what made the zero real).
+
+**Next pass: type the term into the search box rather than passing `?search=`.** Do not record a
+BofA absence on the current evidence. BofA stays in the needs-a-real-browser bucket alongside
+Nomura.
+
+---
+
+# 8. 📊 BOARD
+
+**116 role files · 35 `open` · 46 `watch` · 16 `killed` · 15 `closed` · 1 `applied` · 3 `unverified` ·
+queue 5/5 · `queue_query --check` PASS exit 0 · `cv_route check` missing=0 · overdue revisits 0 ·
+strict-YAML failures 0.**
 
 | Status | Count | Δ today |
 |---|---|---|
-| Live queue (dated, ≤5) | **5** | **3 replaced** |
-| `open` | 37 | −2 |
-| Deferred, dated, above cap | 4 | −2 |
-| Undated qualifiers (≥70, unrankable) | **20** | — |
-| `watch` | **46** | **+1** (Point72 Investment Services) |
-| `killed` | **13** | **+1** (Perplexity) |
-| `closed` | **13** | **+3** (DRF, edYOU, Prudential) |
+| Live queue (dated, ≤5) | **5** | — (same five; all re-verified) |
+| `open` | **35** | **−2** (HL, Optiver → closed) |
+| Deferred, dated, above cap | 4 | — |
+| Undated qualifiers (≥70, unrankable) | **18** | **−2 — and both losses were deaths, not promotions** |
+| `watch` | 46 | — |
+| `killed` | **16** | **+3** (Figma, 2× Jane Street AMP) |
+| `closed` | **15** | **+2** (Houlihan Lokey, Optiver) |
 | `applied` | 1 | — (Jane Street Bridge, 2026-08-28) |
 
-**Open roles by lane:** `s-and-t` 19 · `ai` 4 · `sales` 3 · `pe-vc` 3 · `fit-other` 3 ·
-`corp-dev` 3 · **`founder-edge` 2.**
+**Open roles by lane:** `s-and-t` 17 · `ai` 4 · `corp-dev` 3 · `pe-vc` 3 · `fit-other` 3 ·
+`sales` 3 · **`founder-edge` 2.**
 
-## Why almost nothing was sourced, stated plainly
+## Roles whose stored ATS verdict names a PDF they no longer attach (6, none in the queue)
 
-`founder-edge` is still the thinnest lane and the sophomore early-insight peer set remains
-**~saturated at 23 employers**. **Santander re-probed: `{"searchText":"Sophomore"}` → total 0 for a
-second consecutive pass** — and the **control proves the probe works**, since the same endpoint
-returned **105** results for "Corporate & Investment Banking". Real absence, not a broken query.
-The sophomore window is Sept–Oct 2026 and the prior cycle opened **September 29 — ten days out.**
-`revisit` moved to the anniversary.
+`blackstone-bxpe-summer-analyst-2027` · `deutsche-bank-early-careers-info-session` ·
+`moelis-discovery-and-ldp` · `pgim-credit-sophomore-externship-2027` ·
+`pgim-real-estate-sophomore-externship-2027` · `sig-discovery-program`
 
-**`archive.org` is still blocked** on the Req1493623 recovery, but the failure changed: it was
-**offline** on 09-17 and returns **HTTP 429 rate-limited** today, on both the availability API and a
-CDX fallback. **Reachable but throttled is a different state than down**; retry next pass.
+**Re-run `ats_check.py` on each before it ships.** `cv_route.py ats` now lists them on demand.
 
-**Underscore VC is the honest non-result.** Its page does state *"Apply by 9/25"* — with **no year**,
-on a page that self-describes as *"the 2025-2026 academic year"*. The board's estimated 2026-09-25
-matches a real string belonging to the **prior cycle**. **Treating that as corroboration would be
-exactly the error the gate exists to prevent.** Held `estimated`.
+## Why nothing was sourced, stated plainly
+
+**Sourcing was deliberately near-zero and the 09-19 saturation judgment stands.** The sophomore
+early-insight peer set remains ~saturated at 23 employers; the sweep surfaced three net-new rows
+and all three were bad on first read. **The pass was spent on re-verification, and re-verification
+is what produced every finding above.** Two deaths, one false alarm corrected, one 403 vindicated,
+one gate hole closed, 14 silently-broken files repaired.
+
+## The `drafts.py` "hunter owes these" list is wrong and should be ignored
+
+`areas/career/drafts/README.md` lists **3 live roles with no packet** as debts. They score **65, 28
+and 0.** ROLE-SPEC gates packets at **≥70**. **All three are correctly packet-less**, and a
+generated index that reads "hunter owes these" about deliberately-skipped sub-threshold roles
+manufactures work. Fix the wording in `drafts.py` or filter by score.
 
 ---
 
-# 8. 🤝 REFERRAL PATHS — THE CRM HAS NAMES AND NOT ONE OF THEM IS WARM
+# 9. 🤝 REFERRAL PATHS — UNCHANGED, AND STILL NOT WARM
 
 Cross-referenced for all five queue items. Matches exist at **Goldman** (`ashley-ye`, `aidan-kelly`,
-`ingrid-tierens`), **Blackstone** (`ben-steiner`, `mark-janiak`), **Point72** (`reha-tutuncu`),
-**Nuveen/Churchill** (`stephen-liberatore`) and **NY Fed** (`jeff-garofano`, `julian-gonzalez-murphy`,
-plus three research analysts).
+`ingrid-tierens`), **Point72** (`reha-tutuncu`) and **NY Fed** (`jeff-garofano`,
+`julian-gonzalez-murphy`). **Every one is `status: cold`, `entry: sourced`, no email, no recorded
+touch, empty `last_touch`.**
 
-**Every single one checked is `status: cold`, `entry: sourced`, with no email, no recorded touch and
-an empty `last_touch`.** `mark-janiak`'s `planned_first_touch` is **2026-12-10** — two months after
-the Blackstone deadline and a week after the programme ends.
+**A sourced name is not a relationship.** No packet describes any of them as a referral path; each
+application goes in cold and stands on its own.
 
-> ### The Blackstone packet called two of them "a referral path." That was false and it is corrected.
-> **A sourced name is not a relationship.** Every affected packet now says the application goes in
-> cold and should stand on its own.
-
-**Zero new referral asks handed to extro, for the second consecutive pass, and the reason is
-unchanged:** the single outstanding ask — `dorothy-lee.md`, the Stillman Executive Mentorship
-Program — **has been overdue since 2026-09-02 and is still unactioned.** Extro's constraint is
-Kenneth's send action, not draft availability. **Adding a fourth ask to an unsent pile would worsen
-the exact bottleneck this board is trying not to worsen.**
+**Zero new referral asks handed to extro, for the third consecutive pass.** The single outstanding
+ask — `dorothy-lee.md`, Stillman Executive Mentorship — **has been overdue since 2026-09-02, now 19
+days, and is still unactioned.** Extro's constraint is Kenneth's send action, not draft
+availability. Adding a fourth ask to an unsent pile of 23+ would worsen the exact bottleneck this
+board exists not to worsen.
 
 ---
 
 # Next pass — in priority order
 
-1. **Get one application submitted.** Churchill closes in four days and is the only item inside a
-   week. **And pull the transcript PDF** — three minutes, possibly required by three queue items.
-2. **Start Blackstone's written half even though it is not in the five.** Its Pymetrics + digital
-   interview cannot be done on the last evening, and a date-ordered queue will never surface it in
-   time. This is the one case where the cap is the wrong instrument.
-3. **Ship `content.py` verbatim as the reviewer fact list.** Four false findings in three reviews,
-   one cause. **A false positive is worse than a missed one** — it deletes a true claim.
-4. **Put the stale-duration regex into `queue_query.py --check`.** Three more dead countdowns found
-   by hand this pass. It is three lines.
-5. **Fix `sweep.py` defect 7** — read `status: killed` out of `roles/`. Didn't bite today; cost the
-   whole net-new budget on 09-17.
+1. **Churchill closed last night. Confirm whether he submitted, and set `applied:` either way.**
+   If it expired, that is the eighth unactioned expiry and the third this week.
+2. **Build the second surface for the 18 undated qualifiers.** Eighth consecutive pass, and it has
+   now cost an 87 and an 80 in seven days. **A 91, an 87 and an 85 are in the same blind spot.**
+   This outranks everything else on this list.
+3. **Start Blackstone's written half.** Pymetrics + digital interview cannot be done on the last
+   evening, and a date-ordered queue will never surface it in time (closes 10-09).
+4. **Re-run `ats_check.py` on the 6 roles in §8** before any of them ships.
+5. **Re-probe Bank of America by typing into the search box.** The `?search=` parameter is proven
+   not to work — the control returned zero.
 6. **Poll Santander on 09-29.** Prior cycle opened that date; window is live now.
-7. **Enumerate sophomore/junior requisition PAIRS at every employer already on the board.** Amex
-   proved one exists. **PGIM, Point72, Citi and Stifel all run split tracks** and none has been
-   checked for a second requisition ID.
-8. **Build the second surface for the 20 undated qualifiers.** Seventh consecutive pass — a 91, an
-   87 and an 85 with finished packets are invisible purely for lack of a parseable date.
-9. **Bank of America needs a real browser render.** Largest employer with no file; a fetch cannot
-   see it. Same bucket now holds Future Founders and Nomura.
-10. **Retry `archive.org`** for Req1493623 — throttled today, not down.
-11. **Ask Kenneth about Anthropic** (Claude Builder Club closed 09-15): did he submit? Correct
-    `applied:` either way. **Carried, unanswered, third pass.**
-12. **Decide the `content.py` line 42 wording.** A cold reader read *"sold on a build fee plus a
+7. **Enumerate sophomore/junior requisition PAIRS** at PGIM, Point72, Citi and Stifel. Amex proved
+   one exists and none of these has been checked for a second requisition ID (`les-00008`).
+8. **Fix `sweep.py` defect 7** — read `status: killed` out of `roles/`. Didn't bite today.
+9. **Retry `archive.org`** for Req1493623 — 429 rate-limited on 09-19, offline on 09-17.
+10. **Ask Kenneth about Anthropic** (Claude Builder Club closed 09-15): did he submit? **Carried,
+    unanswered, fourth pass.**
+11. **Decide the `content.py` line 42 wording.** A cold reader read *"sold on a build fee plus a
     monthly retainer"* as a delivering book of business. Ships on ~30 packets. **Kenneth's call.**

@@ -11,7 +11,7 @@ opens: ""
 closes: ""
 date_confidence: stated
 score: 66
-score_note: The ONLY role found in either lane that actually fits a 10-20 hour school-year schedule - it runs on his own campus, flexes around classes, and gives him a real book of business. That is a genuine gap-filler. Held down by commission-only pay, explicitly "not a guaranteed-pay position", and by a credential ceiling: campus merch sales does not move the S&T compass.
+score_note: "The ONLY role found in either lane that actually fits a 10-20 hour school-year schedule - it runs on his own campus, flexes around classes, and gives him a real book of business. That is a genuine gap-filler. Held down by commission-only pay, explicitly \"not a guaranteed-pay position\", and by a credential ceiling: campus merch sales does not move the S&T compass."
 apply_url: https://apply.freshprints.com/fresh-prints-campus-manager-application-2026/
 source_urls:
   - https://job-boards.greenhouse.io/freshprints/jobs/6002965004

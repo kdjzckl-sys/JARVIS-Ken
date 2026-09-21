@@ -267,8 +267,30 @@ def main():
                       f"{(TODAY - r['_revisit']).days}d overdue, score {r['_score']})")
             rc = 1
 
+        # les-00007: a duration frozen into a packet body at drafting time is WRONG on every
+        # later day, and it sits next to a countdown table that is always right. Two numbers
+        # disagree and the reader has no way to tell which decayed. The fix was to delete
+        # durations from packet bodies entirely and keep the single computed figure in the
+        # table. That fix was applied by HAND on 09-17 and re-applied by HAND on 09-19, which
+        # is not a fix -- it is a chore someone will eventually skip. Three lines, mechanical.
+        DURATION = re.compile(
+            r"(?i)(?<!\w)(\d+\s*(?:days?|hours?|weeks?)\s*(?:left|remaining|out|to go)"
+            r"|TONIGHT|~\s*\d+\s*(?:HOURS?|DAYS?)|closes in \d+)")
+        body = q.split("```", 2)[-1] if "```" in q else q
+        table_end = body.find("\n# 1. ")
+        packets = body[table_end:] if table_end > 0 else body
+        decayed = sorted(set(m.group(0).strip() for m in DURATION.finditer(packets)))
+        if decayed:
+            print(f"\nFAIL: {len(decayed)} decaying duration string(s) below the countdown table.")
+            print("  A packet body states the close DATE. The single time-remaining figure")
+            print("  belongs in the countdown table and nowhere else (les-00007).")
+            for x in decayed[:12]:
+                print(f"  - {x!r}")
+            rc = 1
+
         if rc == 0:
             print("\nPASS: queue manifest matches the top-5 query result.")
+            print("      No decaying duration strings in any packet body.")
         return rc
     return 0
 

@@ -11,7 +11,7 @@ opens: ""
 closes: ""
 date_confidence: estimated
 score: 74
-score_note: PROMOTED from unverified — the program verified first-party via Morgan Stanley's own ATS and it explicitly carries a Sales & Trading track for first- and second-year students, which is the compass. Capped by timing: the 2026 cycle is closed and the 2027 cycle has not posted, so there is nothing to apply to today.
+score_note: "PROMOTED from unverified — the program verified first-party via Morgan Stanley's own ATS and it explicitly carries a Sales & Trading track for first- and second-year students, which is the compass. Capped by timing: the 2026 cycle is closed and the 2027 cycle has not posted, so there is nothing to apply to today."
 apply_url: ""
 source_urls:
   - https://morganstanley.tal.net/vx/lang-en-GB/mobile-0/brand-2/candidate/so/pm/1/pl/2/opp/20971-2026-Morgan-Stanley-Early-Insights-Series/en-GB

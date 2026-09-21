@@ -8,8 +8,8 @@ class_years: "Verbatim from careers.tiaa.org and the TIAA Workday CXS JSON: \"Pr
 eligible: yes
 location: New York, NY, USA
 opens: 2026-08-28
-closes: 2026-09-23
-date_confidence: stated
+closes: 2026-09-22
+date_confidence: stated   # endDate 09-23; Workday countdown resolves to 09-22 and the countdown is the operative last day
 score: 84
 score_note: "Eligibility 35/35 — 'Class of 2029' appears verbatim and 'rising Junior' is exactly what he is next summer; it is a PREFERENCE, not a gate, which is looser still. Edge fit 19/25 — 'Strong technical skills with SQL, Python, and/or Power BI' is a direct hit on BS Mathematical Finance plus the Python he added to content.py on 09-02, and private credit is adjacent to the M&A screening he already did. Career vector 15/20 — private credit at a Nuveen/TIAA affiliate is real buy-side reps but is not markets. Timing 10/10 (17 days, stated end date), logistics 10/10 (New York). Held one under NY Fed on vector."
 apply_url: https://tiaa.wd1.myworkdayjobs.com/Search/job/New-York-NY-USA/Churchill-Summer-Internship--Portfolio-Analytics_R260800505-1
@@ -19,7 +19,7 @@ lead_urls: []
 crm_link: ""
 packet: drafted
 cv_variant: "BUY SIDE"
-ats: "pass (2026-09-07) — RE-RUN against the retrieved posting text, not a standing check. FINANCE hard checks green, exit 0: text layer 5,059 chars, name/email/phone/LinkedIn all parse, section order intact. Keyword coverage 13.3% of the top 30 terms — and that number is a REPORT, not an instruction: the misses are overwhelmingly Churchill/TIAA proper nouns and benefits boilerplate (tiaa, nuveen, churchill, total rewards, accessibility support, residing california). The three genuine misses are analytics, private equity and committed. NONE were added — he has not held an analytics seat, and stuffing the posting's own job title into a resume is fabrication under ROLE-SPEC. The cover letter addresses the analytics gap in words instead."
+ats: "pass (2026-09-21) — RE-RUN ON THE VARIANT ACTUALLY ATTACHED. The 09-07 run scored FINANCE.pdf; `cv_variant` has since been BUY SIDE and nothing re-ran the gate. BUY SIDE hard checks green, exit 0: text layer 5,204 chars over 1 page, name/email/phone/LinkedIn all parse, section order EDUCATION -> INVESTMENT EXPERIENCE -> PROFESSIONAL EXPERIENCE -> SKILLS intact. Keyword coverage 13.3% of the top 30 — a REPORT, not an instruction; the misses are Churchill/TIAA proper nouns and total-rewards boilerplate. The three real misses are analytics, private equity, committed. NONE added — he has not held an analytics seat and stuffing the posting title is fabrication under ROLE-SPEC. Posting text: areas/career/postings/churchill-portfolio-analytics.txt"
 reviewed: "2026-09-07"
 sourced: 2026-09-06
 applied: ""
@@ -110,17 +110,25 @@ Westchester Capital — asset managers, none with a line into Churchill. **Not h
 ## Packet
 
 **Employer:** Churchill Asset Management (Nuveen/TIAA) · **Role:** Churchill Summer Internship:
-Portfolio Analytics · **Closes 2026-09-23 (work to 09-22)** · **Time to submit: ~20 minutes**, most of
+Portfolio Analytics · **Closes 2026-09-22 (Workday countdown; the published endDate 09-23 is a ceiling)** · **Time to submit: ~20 minutes**, most of
 it Workday account setup the first time.
 
 **Apply at:**
 https://tiaa.wd1.myworkdayjobs.com/Search/job/New-York-NY-USA/Churchill-Summer-Internship--Portfolio-Analytics_R260800505-1
 
-**CV to attach: `Lionel, Kenneth Resume - BUY SIDE.pdf`.** **ATS: PASS.**
-**Attach FINANCE and not AI FOUNDER even though the posting names Python** — FINANCE carries
-Python on its skills line *and* leads with Acquisition Network, the Hall Street Fund and the Li
-Auto model, which is what a portfolio-analytics screener is reading for. AI FOUNDER buries all
-three under founder material.
+**CV to attach: `Lionel, Kenneth Resume - BUY SIDE.pdf`.** **ATS: PASS — re-run 2026-09-21 on
+BUY SIDE itself**, all five hard checks green, exit 0.
+
+> **⚠ 2026-09-21 — THIS PACKET CARRIED TWO CONTRADICTORY ATTACH INSTRUCTIONS AND THE GATE HAD NEVER
+> BEEN RUN ON THE SHIPPED FILE.** The line above said BUY SIDE; the sentence that used to follow it
+> issued a bare imperative naming the FINANCE page instead. `cv_variant` is authoritative
+> and says **BUY SIDE** — and the `ats:` verdict
+> this packet was quoting had been measured on **FINANCE.pdf** on 09-07, before the routing moved.
+> Both are fixed: the FINANCE sentence is deleted and the gate was re-run against BUY SIDE today.
+
+**Why BUY SIDE and not AI FOUNDER even though the posting names Python** — BUY SIDE carries Python on
+its skills line *and* leads with the Merck thesis, Acquisition Network and the Li Auto model, which is
+what a portfolio-analytics screener is reading for. AI FOUNDER buries all three under founder material.
 
 > **⚠ TIAA's Workday needs an account. Hunter never creates one.** You create it, you attach the
 > PDF, you click submit.
@@ -413,3 +421,17 @@ returned.** Do not paper over it — they will find out in fifteen seconds.
   Days now live in exactly one place - the countdown table, recomputed every pass. **The packet
   header states the close DATE, which does not decay, and never a duration, which does.**
 - 2026-09-19 — Deadline RE-VERIFIED first-party, HELD — FOURTH convergent reading. TIAA Workday CXS (HTTP 200, 12,723 bytes): endDate **2026-09-23**, unchanged across 09-15 / 09-16 / 09-17 / 09-19, and the countdown widget now reads **'3 days left to apply'**, which from today resolves to **2026-09-22**. canApply: true. The two artifacts have now disagreed by exactly one day on four consecutive readings, which is the ordinary Workday end-of-window-exclusive offset and not a moving date. **Work to 09-22.** This is now the nearest live item on the board and the only one inside a week.
+- 2026-09-21 — **RE-VERIFIED FIRST-PARTY, AND THE DATE TIGHTENED BY ONE DAY.** TIAA's Workday CXS
+  record returns HTTP 200: `endDate: 2026-09-23`, **`timeLeftToApply: "1 day left to apply"`**,
+  `canApply: true`. **On 09-19 the same widget read "3 days left"; today it reads "1 day left."
+  Two readings two days apart on a control that decrements daily, both resolving to 2026-09-22.**
+  `closes:` moved 09-23 -> 09-22. The board's "work to 09-22" caution is now a measured date, not a
+  caution. **This is the last full day.**
+- 2026-09-21 — **The same one-day offset is confirmed on an independent tenant.** The NY Fed
+  Corporate Group requisition publishes `endDate: 2026-09-29` with `timeLeftToApply: "7 days left"`
+  = 09-28. **Workday's `endDate` is one day later than its own countdown on both tenants**, so the
+  countdown is the field to trust and `endDate` is the ceiling.
+- 2026-09-21 — **ATS gate re-run on BUY SIDE** (the variant actually attached) against the posting
+  text retrieved today. Hard checks pass, exit 0. **The prior verdict had been measured on FINANCE.**
+- 2026-09-21 — **Contradictory attach instruction removed** from the packet body.
+

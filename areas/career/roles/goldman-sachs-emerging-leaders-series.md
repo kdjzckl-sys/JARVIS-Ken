@@ -329,3 +329,9 @@ it can be closed truthfully.**
   June 2029."* Avature apply URL re-checked separately: HTTP 200, 16,801 bytes, no redirect.
   **18 days. He is May 2029 — inside the stated window by seven weeks.**
 - 2026-09-19 — Deadline RE-VERIFIED first-party, HELD, and eligibility re-read. goldmansachs.com programme page (HTTP 200, 545,978 bytes) states verbatim: 'Applications are open now and will close on Sunday, October 4 at 11:59pm ET' and 'ELIGIBILITY Undergraduate and master's students graduating between December 2028 - June 2029' - HIS class, stated outright. Avature project 26455 live, titled '2026 Emerging Leaders Series'. Stripped the stale '26 days' duration from the packet header (les-00007): it was computed on 2026-09-08 and was correct then. Header now carries the close DATE only. Corrected the frontmatter `ats` note, which said 'FINANCE variant' while the packet body documented an S&T run on the same date - one of the two was mislabelled; re-ran the check today against the S&T PDF and it passes, exit 0.
+- 2026-09-21 — **RE-VERIFIED FIRST-PARTY ON BOTH SURFACES. HELD.** The Avature project page
+  (projectId=26455) and Goldman's own programme page both return HTTP 200 and both state
+  *"Applications are open now and will **close on Sunday, October 4 at 11:59pm ET**."* The programme
+  page additionally restates eligibility as *"Undergraduate and master's students graduating between
+  **December 2028 - June 2029**"* — **his May 2029 sits inside it**, re-confirmed rather than assumed.
+

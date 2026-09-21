@@ -11,7 +11,7 @@ opens: ""
 closes: ""
 date_confidence: stated
 score: 64
-score_note: Genuinely nothing in the posting excludes him - a full read of a 12,000-character page returned no class-year, GPA or graduation bar at all, and the comp is stated at $71,000 for eight weeks plus housing. Held at watch rather than promoted because it is CONVENTION-blocked rather than TEXT-blocked: Bridgewater's IA intern class is in practice a penultimate-year seat, and scoring silence as permission is the exact error this board killed Amex for.
+score_note: "Genuinely nothing in the posting excludes him - a full read of a 12,000-character page returned no class-year, GPA or graduation bar at all, and the comp is stated at $71,000 for eight weeks plus housing. Held at watch rather than promoted because it is CONVENTION-blocked rather than TEXT-blocked: Bridgewater's IA intern class is in practice a penultimate-year seat, and scoring silence as permission is the exact error this board killed Amex for."
 apply_url: https://job-boards.greenhouse.io/bridgewatercampusrecruiting/jobs/8457683002
 source_urls:
   - https://job-boards.greenhouse.io/bridgewatercampusrecruiting/jobs/8457683002

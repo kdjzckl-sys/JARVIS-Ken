@@ -1,7 +1,7 @@
 ---
 area: career
 owner: hunter
-generated: 2026-09-19
+generated: 2026-09-21
 method: packets extracted VERBATIM from areas/career/roles/ - order and cap produced by bin/career/queue_query.py, not by hand
 cap: 5
 ---
@@ -21,69 +21,100 @@ goldman-sachs-emerging-leaders-series
 
 ---
 
-# THE COUNTDOWN - COMPUTED ONCE, TODAY, 2026-09-19
+# THE COUNTDOWN - COMPUTED ONCE, TODAY, 2026-09-21
 
-**Every number below appears exactly once in this file.** That sentence was false for weeks and was
-fixed on 09-17 by deleting the duration from every packet body. **It was re-checked mechanically
-this pass:** all six queue-bound packets were scanned for any surviving `N days` / `TONIGHT` string
-and all six came back clean. A packet header states the close **date**, which does not decay. The
-duration lives here and only here.
+**Every number below appears exactly once in this file.** All five packets were re-scanned
+mechanically this pass for any surviving `N days` / `TONIGHT` / `~N HOURS` string; **all five came
+back clean.** A packet header states the close **date**, which does not decay. The duration lives
+here and only here.
 
 | # | Item | Closes | Days | Score | Time to submit |
 |---|---|---|---|---|---|
-| **1** | **Churchill Asset Management - Portfolio Analytics** | 2026-09-23 *(work to 09-22)* | **4** | 84 | ~20 min |
-| **2** | **Federal Reserve Bank of New York - Sophomore Career Exploration** | 2026-09-28 11:59PM EST | **9** | 86 | ~25 min + ~8 min |
-| **3** | **American Express - 2027 Sophomore Finance, New York** (NEW) | 2026-09-30 11:55PM ET | **11** | 81 | ~20 min |
-| **4** | **Point72 - Academy National Case Competition** | 2026-10-01 | **12** | 84 | ~10 min form |
-| **5** | **Goldman Sachs - 2026 Emerging Leaders Series** | 2026-10-04 11:59pm ET | **15** | 87 | ~25 min |
+| **1** | **Churchill Asset Management - Portfolio Analytics** | **2026-09-22** | **1** | 84 | ~20 min |
+| **2** | **Federal Reserve Bank of New York - Sophomore Career Exploration** | 2026-09-28 11:59PM EST | **7** | 86 | ~25 min + ~8 min |
+| **3** | **American Express - 2027 Sophomore Finance, New York** | 2026-09-30 11:55PM ET | **9** | 81 | ~20 min |
+| **4** | **Point72 - Academy National Case Competition** | 2026-10-01 | **10** | 84 | ~10 min form |
+| **5** | **Goldman Sachs - 2026 Emerging Leaders Series** | 2026-10-04 11:59pm ET | **13** | 87 | ~25 min |
 
-**All five re-verified first-party today. All five are inside 14 days**, which has never happened
-on this board before.
-
-> ### THREE OF YESTERDAY'S FIVE ARE GONE. TWO EXPIRED UNACTIONED AND ONE CLOSED EARLY.
->
-> | Was | What happened |
-> |---|---|
-> | **Dorm Room Fund** (89) | **Closed 2026-09-17 11:59PM ET - expired unactioned.** Item 1 for four consecutive passes. |
-> | **JPMorganChase edYOU** (84) | **Closed.** Its own page now reads *"Registration is closed."* |
-> | **Prudential FIP** (75) | **Pulled from Prudential's own index - six days before its published 09-25 date.** |
->
-> **Dorm Room Fund is the second 85+ role to expire unactioned on this board**, after Pear VC on
-> 2026-08-09. Both were blocked on the same missing artifact: **one investment pick.**
-
-> ### WHY ITEM 3 IS NEW, AND WHY THAT IS UNCOMFORTABLE
-> American Express runs **two** near-identical requisitions - same function, same New York office,
-> posted the same day, closing the same night. **26011907** requires graduation **Dec 2027 - Jun
-> 2028**. **26011904** requires **Dec 2028 - Jun 2029.** The board has tracked the first since
-> 2026-08-03 as `eligible: no` - **correctly scored, wrong requisition** - under a filename that
-> named the second. **An eligible, 81-scoring seat sat unscored for six weeks and surfaced with 11
-> days left.** When an employer runs a sophomore track and a junior track of one programme,
-> enumerate both by requisition ID before scoring either.
+**All five re-verified first-party today.** The 2026-09-20 pass did not run, so every countdown in
+this file was 48 hours stale when this pass opened.
 
 ---
 
-# DEFERRED ABOVE THE CAP - AND ONE OF THEM NEEDS TO START ANYWAY
+# 🔴 ITEM 1 CLOSES TOMORROW. IT MOVED IN BY ONE DAY AND THE MOVE IS MEASURED, NOT ASSUMED.
+
+Churchill's Workday record publishes `endDate: 2026-09-23`. Its countdown widget reads
+**"1 day left to apply."** On 09-19 the same widget read **"3 days left."** Two readings, two days
+apart, on a control that decrements daily, **both resolving to 2026-09-22.**
+
+The board had been carrying "work to 09-22" as a *caution*. **It is now a date.**
+
+> ### The same one-day offset is confirmed on a second, independent Workday tenant.
+> The NY Fed Corporate Group requisition publishes `endDate: 2026-09-29` with
+> **`timeLeftToApply: "7 days left"`** = **09-28**. Churchill: endDate 09-23, countdown 09-22.
+> **On both tenants Workday's `endDate` is one day later than its own countdown.**
+>
+> **New standing rule: where Workday publishes both, the countdown is the deadline and `endDate`
+> is the ceiling.** This board has been reading the wrong field. It cost nothing here because the
+> error was conservative by one day - but it is the same shape as the Prudential failure, where a
+> published `endDate` was treated as a date and the requisition vanished six days early.
+
+**~20 minutes, and most of it is creating the TIAA Workday account.** The writing is done.
+
+---
+
+# 🟡 TWO ROLES DIED THIS PASS. BOTH HAD FINISHED PACKETS. NEITHER HAD A CLOSE DATE.
+
+| Role | Score | What happened |
+|---|---|---|
+| **Houlihan Lokey - Portfolio Valuation Research Intern** | **87** | **Gone from HL's own Campus board.** Detail record 403s while two sibling requisitions on the same endpoint return 200, and a search for its req ID returns `total: 0` against a control returning 29. |
+| **Optiver - Quantitative Intern, Summer 2027** | **80** | **404 on Chicago AND Austin**, against a jobs index returning HTTP 200 and a sibling posting on the identical path shape returning 200. Optiver's own index now lists one internship worldwide, in Shanghai. |
+
+> ### These are the fourth and fifth roles to die on this board with a finished packet and zero
+> ### submissions - after Pear VC, Dorm Room Fund and Prudential FIP.
+>
+> **Both were in the 20 undated qualifiers.** Houlihan Lokey was the **highest-scoring** of them.
+> Neither published a close date, so neither could ever be ranked into a date-ordered queue, so
+> neither was ever surfaced. **Building the second surface for undated qualifiers has been item 8
+> on the next-pass list for seven consecutive passes. It has now cost an 87 and an 80.**
+>
+> That is no longer a visibility complaint. It is a measured loss, and it is the single highest-value
+> unbuilt thing on this board.
+
+---
+
+# DEFERRED ABOVE THE CAP - AND ONE OF THEM STILL NEEDS TO START
 
 Four roles qualify (open, dated, score >= 70) and sit above the 5-item cap. Named, with the reason:
 
 | Role | Closes | Score | Why deferred |
 |---|---|---|---|
-| **Deutsche Bank - Early Careers Info Session** | 2026-10-07 | 74 | Lowest score of the six, and it is a **registration for an info session, not an application**. The series recurs - further instances **2026-11-10** and **2026-12-10**, each with its own deadline. Missing the October instance costs one month, not one cycle. |
-| **Blackstone - US Future Leaders** | 2026-10-09 | 86 | Sixth by close date. **See the warning below - deferring this one by date is the wrong instinct.** |
-| **Evercore ISI - Equities S&T Summer 2028** | 2026-11-15 | 90 | 57 days. Highest score on the board; enters the queue as the September items clear. |
-| **Evercore - M&A Summer Analyst 2028** | 2026-11-15 | 88 | 57 days. Same. |
+| **Deutsche Bank - Early Careers Info Session** | 2026-10-07 | 74 | Lowest score of the six, and it is a **registration for an info session, not an application**. The series recurs - **2026-11-10** and **2026-12-10**. Missing October costs one month, not one cycle. |
+| **Blackstone - US Future Leaders** | 2026-10-09 | 86 | Sixth by close date. **See below - deferring this one by date is the wrong instinct.** |
+| **Evercore ISI - Equities S&T Summer 2028** | 2026-11-15 | 90 | Highest score on the board; enters the queue as the September items clear. |
+| **Evercore - M&A Summer Analyst 2028** | 2026-11-15 | 88 | Same. |
 
-> ### BLACKSTONE IS DEFERRED BY DATE, AND ITS WORK IS NOT DEFERRABLE
-> Blackstone requires **Pymetrics Games and a Digital Interview COMPLETE by the deadline** - its
-> posting says *"your application is not considered complete until all steps above have been
-> actioned."* That is roughly 45 minutes of timed assessment that cannot be done on the final
-> evening. **A queue ordered by close date will always push it down, and by the time it reaches the
-> top the assessments will be the constraint rather than the writing.**
->
-> **Its packet is finished, reviewed and in the role file** at
-> `areas/career/roles/blackstone-future-leaders.md`. **Start the written half in the next ten days
-> even though it is not in the five below.** This is the one place where the cap and the work
-> genuinely disagree, and the cap is not the thing to trust.
+> ### BLACKSTONE IS DEFERRED BY DATE AND ITS WORK IS NOT DEFERRABLE
+> Blackstone requires **Pymetrics Games and a Digital Interview COMPLETE by the deadline** -
+> *"your application is not considered complete until all steps above have been actioned."* That is
+> ~45 minutes of timed assessment that cannot be done on the final evening. **A date-ordered queue
+> will never surface it in time.** Its packet is finished and reviewed at
+> `areas/career/roles/blackstone-future-leaders.md`. **Start the written half in the next ten days.**
+> This is the one place where the cap and the work genuinely disagree, and the cap is not the thing
+> to trust.
+
+---
+
+# ⚫ THE ONLY NUMBER THAT MATTERS: **0 SUBMITTED**
+
+**35 packets live · 35 pending review · 0 approved · 0 submitted · 12 passes.**
+
+*(Was 37. It is 35 because **two of the missing packets belong to roles that died this week**, not because anything shipped.)*
+
+**Nothing on this board is blocked on hunter.** Every item below has a verified deadline, a finished
+packet, a named resume whose ATS gate was re-run this pass against *that* resume, and pre-written
+short answers. **All five are blocked on one click each.** Seven roles have now expired unactioned;
+two of them died this week.
 
 ---
 
@@ -92,17 +123,25 @@ Four roles qualify (open, dated, score >= 70) and sit above the 5-item cap. Name
 *Packet reproduced verbatim from `areas/career/roles/churchill-portfolio-analytics-intern-2027.md`. The close date and days-remaining for this item are in the countdown table above and nowhere else.*
 
 **Employer:** Churchill Asset Management (Nuveen/TIAA) · **Role:** Churchill Summer Internship:
-Portfolio Analytics · **Closes 2026-09-23 (work to 09-22)** · **Time to submit: ~20 minutes**, most of
+Portfolio Analytics · **Closes 2026-09-22 (Workday countdown; the published endDate 09-23 is a ceiling)** · **Time to submit: ~20 minutes**, most of
 it Workday account setup the first time.
 
 **Apply at:**
 https://tiaa.wd1.myworkdayjobs.com/Search/job/New-York-NY-USA/Churchill-Summer-Internship--Portfolio-Analytics_R260800505-1
 
-**CV to attach: `Lionel, Kenneth Resume - BUY SIDE.pdf`.** **ATS: PASS.**
-**Attach FINANCE and not AI FOUNDER even though the posting names Python** — FINANCE carries
-Python on its skills line *and* leads with Acquisition Network, the Hall Street Fund and the Li
-Auto model, which is what a portfolio-analytics screener is reading for. AI FOUNDER buries all
-three under founder material.
+**CV to attach: `Lionel, Kenneth Resume - BUY SIDE.pdf`.** **ATS: PASS — re-run 2026-09-21 on
+BUY SIDE itself**, all five hard checks green, exit 0.
+
+> **⚠ 2026-09-21 — THIS PACKET CARRIED TWO CONTRADICTORY ATTACH INSTRUCTIONS AND THE GATE HAD NEVER
+> BEEN RUN ON THE SHIPPED FILE.** The line above said BUY SIDE; the sentence that used to follow it
+> issued a bare imperative naming the FINANCE page instead. `cv_variant` is authoritative
+> and says **BUY SIDE** — and the `ats:` verdict
+> this packet was quoting had been measured on **FINANCE.pdf** on 09-07, before the routing moved.
+> Both are fixed: the FINANCE sentence is deleted and the gate was re-run against BUY SIDE today.
+
+**Why BUY SIDE and not AI FOUNDER even though the posting names Python** — BUY SIDE carries Python on
+its skills line *and* leads with the Merck thesis, Acquisition Network and the Li Auto model, which is
+what a portfolio-analytics screener is reading for. AI FOUNDER buries all three under founder material.
 
 > **⚠ TIAA's Workday needs an account. Hunter never creates one.** You create it, you attach the
 > PDF, you click submit.
@@ -843,28 +882,3 @@ parser is fabrication under ROLE-SPEC. **The gap is closed in the statement and 
 it can be closed truthfully.**
 
 ---
-
-# THE NUMBER THAT MATTERS: 0 SUBMITTED
-
-**37 packets drafted - 37 pending review - 0 approved - 0 submitted - 11 passes.**
-
-That is the metric. Not roles tracked, not packets written, not deadlines verified. **A 89-scoring
-role expired unactioned two days ago and it is the second one to do so.** Inventory is not the
-deliverable; a submitted application is.
-
-**Nothing on this board is blocked on hunter.** Every item above has a finished packet, a verified
-deadline, a named resume that passes its ATS gate, and pre-written answers. **All five are blocked
-on one click each.**
-
-## Cheapest first, if only some of it happens
-
-1. **Churchill - roughly 20 minutes, and it is the only item inside a week.** Work to 09-22, not 09-23.
-2. **The transcript PDF - roughly 3 minutes.** One unofficial PirateNet export. It has been
-   `ASK_KENNETH` since 2026-08-28 and may be asked for by items 2, 3 and 5.
-3. **Amex - roughly 20 minutes.** Newest item, and the answers are written. **Check the requisition
-   reads "2027 Sophomore Finance" before submitting.**
-4. **Point72 teammates - the form is 10 minutes, the team is not.** Two or three Seton Hall
-   first- or second-years, and registration shuts 10-01.
-5. **The investment pick - roughly 10 minutes, and it is not on this queue.** It blocked Pear VC in
-   August and Dorm Room Fund on Wednesday. One company, one number, one thing that would make him
-   wrong. **Until it exists, every VC fellowship on this board will keep expiring.**

@@ -71,7 +71,7 @@ FINANCE:** the task default for override packets is the S&T PDF, but this postin
 engineering gate — the AI FOUNDER variant is the only one carrying *"Next.js, React, TypeScript,
 Node, Python, Postgres/Supabase; multi-agent LLM system design"* and the evidence-gate / intent-
 layer bullets. FINANCE scores 5 points higher on keyword overlap because it repeats "investment"
-and "capital"; that is vocabulary, not evidence. Attach AI FOUNDER.
+and "capital"; that is vocabulary, not evidence. **Attach `Lionel, Kenneth Resume - S&T.pdf`** — `cv_variant` is authoritative and says S&T. *(2026-09-21: this sentence issued a bare imperative naming the AI FOUNDER page, a variant the frontmatter has not named since the routing merge. Corrected. The `ats:` verdict below was also measured on AI FOUNDER/FINANCE, never on S&T — re-run the gate before this one ships.)*
 
 ### Resume bullets — the S&T PDF carries these; read order for a quant-dev screener
 

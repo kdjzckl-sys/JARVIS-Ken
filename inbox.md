@@ -235,3 +235,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - [2026-09-21 14:25] feed-puller dropped 5 new clipping(s) into the triage queue
 - [2026-09-21 14:29] [CLIP-DEFER] **Planetary Prediction Engine: Autonomous Geospatial Prediction via Intelligent Data Selection and Foundation Model Embeddings** -- brief at queue/clippings/2026-09-21-planetary-prediction-engine-autonomous-geospatial-prediction.md
 [2026-09-21 14:34] mercedes ran — JARVIS/wiki/raw/agents/mercedes/2026-09-21-njny-pm-beachhead.md (turns=5, cost=$5.6344)
+[2026-09-21 14:35] ferrari SKIPPED — daily budget $30 hit (today: $35.5034162)

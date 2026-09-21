@@ -11,7 +11,7 @@ opens: rolling
 closes: ""
 date_confidence: stated
 score: 91
-score_note: Held at 91 - the highest score on the board and the only posting that names his class year as a PREFERENCE rather than a hurdle. Re-verified live: "We prefer sophomores and juniors but are open to frosh." Summer 2027 is his cycle exactly. $4K-$6K/week. Capped only by the Python-primacy line and 12-person-company variance.
+score_note: "Held at 91 - the highest score on the board and the only posting that names his class year as a PREFERENCE rather than a hurdle. Re-verified live: \"We prefer sophomores and juniors but are open to frosh.\" Summer 2027 is his cycle exactly. $4K-$6K/week. Capped only by the Python-primacy line and 12-person-company variance."
 apply_url: https://jobs.ashbyhq.com/quadrillion-labs/a4acc44c-31ce-41a0-ab44-2500487b4d05/application
 source_urls:
   - https://jobs.ashbyhq.com/quadrillion-labs/a4acc44c-31ce-41a0-ab44-2500487b4d05

@@ -6,7 +6,7 @@ status: open
 term: Summer 2027 (10 weeks, New York)
 class_years: "\"currently pursuing a Bachelor's degree (graduating in Fall 2027 or Spring 2028)\" · \"GPA of 3.3 or above\""
 eligible: no                      # KENNETH OVERRIDE 2026-09-03 — applying regardless of the stated graduation window
-location: New York, NY (posting: "excited to work in our New York office"; LinkedIn lists Hybrid)
+location: "New York, NY (posting: \"excited to work in our New York office\"; LinkedIn lists Hybrid)"
 opens: 2025-12-24
 closes: ""
 date_confidence: stated

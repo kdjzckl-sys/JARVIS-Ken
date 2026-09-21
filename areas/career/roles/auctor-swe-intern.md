@@ -11,7 +11,7 @@ opens: ""
 closes: ""
 date_confidence: stated
 score: 72
-score_note: DEMOTED 74 -> 72. Re-verified live and unchanged; no class-year bar. Two strong facts newly captured ($80/hour, housing provided). What still caps it is unchanged and is the reason it stays out of the queue: on-site NYC 5 days/week, season never stated for a fourth consecutive pass, so it collides head-on with a full sophomore courseload.
+score_note: "DEMOTED 74 -> 72. Re-verified live and unchanged; no class-year bar. Two strong facts newly captured ($80/hour, housing provided). What still caps it is unchanged and is the reason it stays out of the queue: on-site NYC 5 days/week, season never stated for a fourth consecutive pass, so it collides head-on with a full sophomore courseload."
 apply_url: https://jobs.ashbyhq.com/auctor/9d67c881-3ca7-4616-a059-e94c03e19607/application
 source_urls:
   - https://api.ashbyhq.com/posting-api/job-board/auctor?includeCompensation=true
