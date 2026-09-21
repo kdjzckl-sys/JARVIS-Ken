@@ -284,23 +284,39 @@ def founder(pt=FIT_DEFAULT, fomc="full"):
 
 
 # ------------------------------------------------------- S&T / MARKETS
-def markets(pt=FIT_DEFAULT, drop=("shufin", "prim"), hsf="markets", hfc="short", fomc="two",
-            tfloor="short"):
+def markets(pt=FIT_DEFAULT, drop=("shufin", "prim", "stillman"), hsf="markets",
+            hfc="short", fomc="two", tfloor="short"):
     """The 17 s-and-t roles plus the 18 quant ones: Citi Markets S&T, Evercore
     Equities, the three Fed internships, Goldman Emerging Leaders, JPM, Morgan
     Stanley Early Insights, Deutsche Bank FIC, Blackstone Future Leaders.
 
-    ONE STRUCTURAL DIFFERENCE FROM FINANCE, and it is deliberate. On 2026-09-10
-    Kenneth put Hall Street Fund under LEADERSHIP on the FINANCE page and accepted
-    the stated cost: the Merck thesis and the healthcare research land in the
-    bottom third. FINANCE is untouched here -- that call stands on that page. But
-    this page is read by a markets desk, where the fund research IS the pitch and
-    the officer seat is the supporting fact, not the other way round. So HSF leads,
-    under a Markets heading, with the markets bullet set.
+    RESTRUCTURED 2026-09-21 (Kenneth) to two content sections: Professional
+    Experience, then Projects & Extracurricular Activities. This replaces the
+    relevance-grouped layout that led with "Markets & Investment Experience" --
+    one heading over Hall Street Fund, the FOMC model, the trading-floor sim,
+    Point72 and High Finance Club, none of which are employers. The new shape is
+    the one a markets screener expects, and it matches FINANCE and IB.
 
-    Stillman Exchange earns its place here above everything else Kenneth writes:
-    weekly published equity and macro research on rate decisions, earnings, and
-    policy is the closest thing on the page to the actual job.
+    THE COST, stated at decision time and accepted: the fund research -- the
+    Merck thesis, the healthcare coverage, the sector views -- no longer leads.
+    It sits under the second heading, below the employer block. On a page read by
+    a trading desk that research IS the pitch, and the previous layout existed
+    specifically to put it first. Hall Street Fund still leads its own section, so
+    it is the first thing under that heading, not buried inside it. Do not reverse
+    this without asking.
+
+    There is deliberately NO Leadership section here. HSF's Co-VP seat is the one
+    officer fact on the page and it ships inside the entry's title line; a third
+    heading holding one entry is a stub, and the fund's research is why it is on a
+    markets page at all.
+
+    STILLMAN EXCHANGE CAME OFF 2026-09-21 (Kenneth, direct instruction) -- not a
+    fit trade. Note what it costs, because the previous docstring argued the
+    opposite and the argument was not wrong: weekly published equity and macro
+    research on rate decisions, earnings, and policy was the closest thing on the
+    page to the actual job. It still ships on FINANCE and BUY SIDE. The freed
+    block goes back to the fitter; see the size table below, which predates the
+    cut and is now a floor, not a ceiling.
 
     ACCOUNTS PAYABLE CAME OFF 2026-09-18 when the FOMC engine went on, and it was the
     fitter's call. With the rates model in at three bullets the page OVERFLOWED at the
@@ -356,9 +372,21 @@ def markets(pt=FIT_DEFAULT, drop=("shufin", "prim"), hsf="markets", hfc="short",
     r = _r(pt)
     r.header(C.NAME, C.CONTACT)
     education(r)
-    r.section("Markets & Investment Experience")
+    r.section("Professional Experience")
+    role(r, C.ACQ, C.ACQ_B["deep"])
+    role(r, C.AUCTUS, C.AUCTUS_B["short"])
+    role(r, C.ALTEGO, C.ALTEGO_B["short"])
+    if "prim" not in drop:
+        role(r, C.PRIM, C.PRIM_B["short"])
+    if "shufin" not in drop:
+        role(r, C.SHU_FIN, C.SHU_FIN_B["short"])
+    r.section("Projects & Extracurricular Activities")
+    # HSF leads this section for the reason in the docstring: on a markets page the
+    # fund research is the pitch. It lost the top of the page in the 09-21 restructure;
+    # it did not lose the top of its own section.
     role(r, C.HSF, C.HSF_B[hsf])
-    role(r, C.STILLMAN, C.STILLMAN_B["markets"])
+    if "stillman" not in drop:
+        role(r, C.STILLMAN, C.STILLMAN_B["markets"])
     if "fomc" not in drop:
         # The rates model leads the non-employer evidence on this page. A markets desk
         # reads "here is a reaction function, here is what it gets wrong, and here is
@@ -384,14 +412,6 @@ def markets(pt=FIT_DEFAULT, drop=("shufin", "prim"), hsf="markets", hfc="short",
     # analysis is sector investment work, so it belongs in this section on merit.
     # Caught by rasterizing the PDF; every text-level check passed.
     role(r, C.HFC, C.HFC_B[hfc])
-    r.section("Professional Experience")
-    role(r, C.ACQ, C.ACQ_B["deep"])
-    role(r, C.AUCTUS, C.AUCTUS_B["short"])
-    role(r, C.ALTEGO, C.ALTEGO_B["short"])
-    if "prim" not in drop:
-        role(r, C.PRIM, C.PRIM_B["short"])
-    if "shufin" not in drop:
-        role(r, C.SHU_FIN, C.SHU_FIN_B["short"])
     skills(r, C.SKILLS_TECHNICAL)
     return r.save(os.path.join(OUT, "Lionel, Kenneth Resume - S&T.docx"))
 

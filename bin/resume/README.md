@@ -17,12 +17,36 @@ both written by `fit.py`).
 | Variant | Leads with | Use for |
 |---|---|---|
 | **MASTER** | Everything, chronological | General applications, the file you keep current |
-| **S&T** | "Markets & Investment Experience": Hall Street Fund (Merck thesis, sector views), Stillman Exchange, Point72, High Finance Club | Sales & trading, markets, the Fed banks, quant / prop insight programs |
+| **S&T** | Professional Experience (Acquisition Network, Auctus, Alt. Ego), then "Projects & Extracurricular Activities": Hall Street Fund (Merck thesis, sector views), the FOMC engine, Trading Floor, Point72, High Finance Club | Sales & trading, markets, the Fed banks, quant / prop insight programs |
 | **IB** | Acquisition Network's deal seat, then Auctus in full; ExxonMobil/Pioneer runs full under Extracurriculars | Investment banking, M&A, advisory, financial due diligence |
 | **BUY SIDE** | "Investment Experience": the Merck thesis, then Li Auto, then ExxonMobil/Pioneer and Stillman | Hedge funds **and** asset management / equity research |
 | **FINANCE** | Standard banking-format sections, Acquisition Network first | The general finance page: corp-dev, pe-vc, finance-titled fit-other |
 | **SALES** | Primerica activity, WOW Brand outbound, Auctus sold as a business, Acquisition Network as origination | SDR / BD / AE-track roles, general sales |
 | **AI FOUNDER** | Auctus + Alt. Ego under "Founded Companies" | VC fellowships, startups, anything with a builder gate |
+
+### 2026-09-21 — S&T restructured to the standard two-section shape
+
+Kenneth's call, direct instruction, not a fit trade: the S&T page now runs **Professional
+Experience** then **Projects & Extracurricular Activities**, and **Stillman Exchange is off it**.
+
+The old layout led with one "Markets & Investment Experience" heading over Hall Street Fund,
+Stillman, the FOMC engine, Trading Floor, Point72 and High Finance Club — none of which are
+employers. That grouping existed for a reason and the reason was not wrong: on a page read by a
+trading desk, the fund research *is* the pitch, and leading with it put the Merck thesis in the
+top third. **That is what the restructure costs.** The research now sits under the second
+heading, below the employer block. Hall Street Fund still leads its own section, so it is the
+first thing under that heading rather than buried inside it. There is deliberately no Leadership
+section — the Co-VP seat ships inside the HSF title line, and a third heading over one entry is a
+stub.
+
+Stillman Exchange came off on instruction. Worth naming the cost, because the page's own
+docstring had argued the opposite: weekly published equity and macro research on rate decisions,
+earnings, and policy was the closest thing on the page to the actual job. It still ships on
+FINANCE and BUY SIDE.
+
+The fitter priced the freed block at **two size steps**: S&T went 9.25pt / 0.46" → **9.75pt /
+0.54"**, still inside the 0.35–0.75" full-page band. The size tables in the `markets()` docstring
+predate the cut — read them as a floor, not a ceiling. No other variant moved.
 
 ### The 2026-09-18 split — and why it is not a reversal of 2026-09-01
 
