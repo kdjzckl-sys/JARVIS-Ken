@@ -142,7 +142,7 @@ def master(pt=FIT_DEFAULT, drop=("prim", "hfc", "crowe", "tfloor", "p72"), cyc="
 
 
 # ------------------------------------------------- FINANCE (MARKETS + IB/M&A)
-def finance(pt=FIT_DEFAULT, hfc="full", hsf="markets", drop=("prim", "crowe")):
+def finance(pt=FIT_DEFAULT, hfc="full", hsf="markets", drop=("prim", "crowe", "stillman")):
     """MARKETS S&T and IB M&A merged (2026-09-01, Kenneth's call). One finance
     resume, not two.
 
@@ -490,7 +490,7 @@ def markets(pt=FIT_DEFAULT, drop=("shufin", "prim", "stillman"),
 
 
 # --------------------------------------------------- INVESTMENT BANKING
-def banking(pt=FIT_DEFAULT, drop=("prim", "crowe"), hfc="full", hsf="full"):
+def banking(pt=FIT_DEFAULT, drop=("prim", "crowe", "stillman"), hfc="full", hsf="full"):
     """The 9 ib roles: Evercore Strategic Advisory M&A, PwC Deals financial due
     diligence, Santander CIB (both), Truist Securities IB, Stifel, Nomura,
     Houlihan Lokey corp dev.
@@ -538,7 +538,8 @@ def banking(pt=FIT_DEFAULT, drop=("prim", "crowe"), hfc="full", hsf="full"):
 
 
 # ------------------------------------------------------------ BUYSIDE-SELLSIDE
-def buyside(pt=FIT_DEFAULT, drop=("crowe", "prim", "shufin"), hsf="buyside", fomc="full"):
+def buyside(pt=FIT_DEFAULT, drop=("crowe", "prim", "shufin", "stillman"),
+            hsf="buyside", fomc="two"):
     """The 10 am roles AND the 7 hf roles -- one page, for the reason in the block
     comment above: the only vocabulary separating them is credit and rates, and
     there is no credit or rates evidence to write.
@@ -577,12 +578,27 @@ def buyside(pt=FIT_DEFAULT, drop=("crowe", "prim", "shufin"), hsf="buyside", fom
     r.header(C.NAME, C.CONTACT)
     education(r)
     r.section("Investment Experience")
-    role(r, C.HSF, C.HSF_B[hsf])
+    # 2026-09-21 (Kenneth): Hall Street Fund and the FOMC engine both cut to TWO bullets
+    # on this page. HSF loses "Develop sector views ..." -- the officer bullet and the
+    # Merck thesis are the two that carry the seat. FOMC runs its "two" list, which keeps
+    # the model and the published loss to the futures strip and drops the leak-closing
+    # methodology bullet.
+    role(r, C.HSF, C.HSF_B[hsf][:2])
     role(r, C.P72, C.P72_B["short"])
-    role(r, C.HFC, C.HFC_B["full"])
+    # The buy-side mentorship bullet: modeling, pitch decks, presentation, equity research.
+    role(r, C.HFC, C.HFC_B["buyside"])
     if "fomc" not in drop:
         role(r, C.FOMC, C.FOMC_B[fomc])
-    role(r, C.STILLMAN, C.STILLMAN_B["markets"])
+    if "tfloor" not in drop:
+        # Added 2026-09-21, and the rename is what justifies it. This page covers the
+        # SELL side now, and a two-sided limit order book with a market-making seat and
+        # an execution seat scored against Almgren-Chriss IS sell-side trading -- it was
+        # off a page called BUY SIDE for a reason that stopped applying the day the page
+        # changed name. It also refills the three cuts made the same day (Stillman off,
+        # HSF and FOMC to two bullets), which left 1.04" of white at 9.75pt.
+        role(r, C.TFLOOR, C.TFLOOR_B["two"])
+    if "stillman" not in drop:
+        role(r, C.STILLMAN, C.STILLMAN_B["markets"])
     if "crowe" not in drop:
         role(r, C.CROWE, C.CROWE_B["short"])
     r.section("Professional Experience")

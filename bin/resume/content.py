@@ -295,6 +295,31 @@ HFC_B = {
  ],
 }
 
+# HFC_B["buyside"] added 2026-09-21 (Kenneth, direct instruction): on the buy-side /
+# sell-side page the mentorship bullet "should be about build financial models, creating
+# a pitch deck, presentation skills, equity research, etc."
+#
+# PROVENANCE. The original bullet carried only what he stated on 2026-09-02 -- "my mentor
+# taught me to network, how to build models" -- and the note above this block records
+# what was therefore NOT claimed. Pitch decks, presentation delivery and equity research
+# are NEW facts, and they are sourced the same way every other number on these pages is:
+# Kenneth stated them himself, 2026-09-21. Same provenance class as the Acquisition
+# Network 300+/100+ figures. They are not inferred from what a mentorship program
+# usually covers, and they must not be extended past the four he named.
+#
+# STILL NOT CLAIMED: whose deck, whether any of it was presented to an audience, who the
+# mentor is, any selection process, or a coverage universe. "Coached on" is the verb --
+# he was taught these, he is not claiming a delivered work product beyond the oil & gas
+# analysis in the first bullet.
+#
+# Networking came off THIS list only, and deliberately: it is on the four other pages
+# that run "short"/"full", and on a page read by an equity research or investment seat
+# the four skills he named are the ones that read. Do not delete it from the other lists.
+HFC_B["buyside"] = [
+  HFC_B["full"][0],
+  "Coached through the club's mentorship program on financial modeling, pitch-deck construction, presentation delivery, and equity research.",
+]
+
 STILLMAN = dict(left="Stillman Exchange  |  South Orange, NJ", right="Aug 2025 – Present",
                 sub="Staff Writer")
 # TWO BULLETS MINIMUM (Kenneth, 2026-09-21). Each list below is the SAME approved
