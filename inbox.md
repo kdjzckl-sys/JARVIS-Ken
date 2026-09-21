@@ -237,3 +237,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-09-21 14:34] mercedes ran — JARVIS/wiki/raw/agents/mercedes/2026-09-21-njny-pm-beachhead.md (turns=5, cost=$5.6344)
 [2026-09-21 14:35] ferrari SKIPPED — daily budget $30 hit (today: $35.5034162)
 [2026-09-21 14:54] hunter ran — JARVIS/wiki/raw/agents/hunter/2026-09-21-two-deaths-one-false-alarm-and-a-gate-that-never-ran.md (turns=2, cost=$11.645)
+[2026-09-21 15:06] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-09-21-markets-preclose.md (turns=3, cost=$1.3334)

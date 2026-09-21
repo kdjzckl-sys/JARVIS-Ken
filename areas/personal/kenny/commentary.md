@@ -1,31 +1,46 @@
-# Markets read — 2026-09-21 pre-close
+# Markets read — 2026-09-21 close
 
-_As of ~14:55 ET._
+_As of 16:15 ET._
 
 ## Tape
 
-Risk-on session extending cleanly from the open — the single variable is Thursday's Trump-Xi White House bilateral (Sept. 24), and the market is getting there with a second tailwind: oil. WTI opened at $92.28 (−3.96%) and has held the sub-$100 level through the day, making this a 4th consecutive down session for crude and removing the energy-CPI fuse that haunted October hike odds through August and September. The summit's agenda — tariff truce extension, AI safety framework, tech CEOs (Huang, Altman, Bezos, Pichai, Cook, Musk) at the state dinner — is pricing directly into the silicon and hyperscaler complex. Nasdaq extended from +1.38% at the open to +2.28% now; the move has been grinding higher, not fading. VIX at 15.00 is UP +1.28% on a +1.61% SPX tape — that is event-vol buying, not fear, and it tells you the market sees Thursday as genuinely two-sided. Power hour question: who's defending versus lightening ahead of a summit that hasn't delivered anything yet.
+Clean risk-on session. The single variable was China — tech circles the Xi dinner slated for later this week and bet that AI-chip diplomacy is back on the table, lit a 3%+ bid under semiconductors that dragged the Nasdaq to a new all-time high (+2.26% to 27,122). The S&P put in a solid +1.49% to 7,764; Dow lagged at +0.71%, consistent with a growthy/tech-tilted day rather than a macro broadside. Oil's retreat below $100 (Iran-US talks signal) stripped the one headwind and gave the move room; that combination — cheaper energy + chip re-rating + Meta momentum — is the cleanest read on today. The 10Y still sits at 5.01%, the yield curve still weighs on long-duration multiples, but the market decided not to care for one session.
 
 ## Moves that matter
 
-- **SPX 7,773 (+1.61%) / Nasdaq 27,126 (+2.28%) / Dow 52,106 (+0.82%) / RUT 2,881 (+0.72%)** (Yahoo Finance live, accessed 2026-09-21): Broad breadth — all four green, Nasdaq leading, Russell not lagging. This is not a narrow mega-cap float; it has weight behind it.
-- **AMD ~$560 (+8%, ~$1T market cap milestone)** (Yahoo Finance, accessed 2026-09-21): Started the session at +2.7% and has run. Summit optimism plus Helios AI data-center cycle. The trillion-dollar milestone is a positioning narrative that will attract MOC buy flow. Watch whether it holds $1T into the bell or distributes.
-- **INTC $120.79 (+11.22%)** (FX Leaders / StocksToTrade, accessed 2026-09-21): Tigress Financial raised PT to $145, SK Hynix Ohio fab partnership talks in the tape. Foundry credibility story finally getting priced; largest single-name gain on the tape today and AI-infra read-through.
-- **WTI ~$92 (4th consecutive down session, sub-$100)** (Yahoo Finance open data, accessed 2026-09-21 10:19 ET): US-Iran diplomatic resumption is the driver. Removes October CPI energy pre-load; softens the probability argument for a December hike.
-- **10Y UST ~4.94%** (open read context; Fed H.15 Sep 18 close: 5.004%, eased ~6–7bps today on risk-on / oil relief): Holding below the 5% psychological ceiling for the second straight session. 2s10s ~+27bps per open read. The fact that the 10Y is not spiking on a +2% Nasdaq day tells you rates are not the day's friction.
-- **Gold $4,360 (−0.5% from Sep 18 close)** (Fortune, accessed 2026-09-21 ~09:00 ET): Mild safe-haven unwind but far from a rout. Investors keeping the geopolitical hedge into a summit they haven't yet trusted.
+- **Nasdaq Composite** 27,122 (+2.26%, new ATH): chip rally magnitude only happens when there's a macro narrative attached, not just earnings. The Xi dinner framing is the thesis; a non-event on that meeting is a fast unwind.
+- **NVDA** ~$225–228 range intraday (+~3%): opened at $222.88, tagged $227.67 as semiconductor sector ran 3%+. AMD crossed the $1 trillion market cap threshold today for the first time (unverified — single source, Motley Fool angle on chip re-rating). Intel +12% — that's the tell; Intel doesn't move 12% on NVDA momentum, it moves on a re-opening/re-sourcing read-through (Yahoo Finance live markets, accessed 16:15 ET 2026-09-21).
+- **WTI crude** below $100/bbl (retreating from ~$101 pivot): Iran-US diplomatic channel reopening per market commentary. Energy stocks dragged; the oil print providing relief to margins and softening the CPI-via-energy path is the constructive read for equities (Yahoo Finance live markets, accessed 2026-09-21).
+- **GEV** $938.04 (+1.42%, range $926–$949): held the move cleanly; power/grid names are still bid on AI-energy demand even as oil softens. This is a different thesis than WTI — grid infrastructure for data centers doesn't care where crude trades (CNBC real-time, accessed 2026-09-21).
+- **LLY** $1,152.93 (+0.04%): flat, essentially unchanged. GLP-1 thesis isn't the story today — this session belonged entirely to silicon, not pharma. MRK $146.87 also quiet (unverified — aggregated from search result snippets, Sep 21, 2026).
+- **BLK** $1,071.71: largely uninvolved — in a chip-driven session BlackRock doesn't lead, but it holds. No catalyst-specific move to flag (unverified — single source, Sep 21, 2026).
 
 ## AI-infra basket
 
-Silicon is today's alpha center — AMD +8% to $1T, INTC +12% on SK Hynix foundry read-through, ARM +10% on the same summit thesis. META +11% (hyperscaler Compute cloud franchise re-rating) is the large-cap anchor. NVDA opened flat (−0.13% at $219.05) against a +2% SOX session — notable underperformance at the open that either caught up intraday or represents the market saying the Jensen White House dinner catalyst is already priced into the specific name. GEV held $938+ at the open (+1.42%) on the broad AI-infra bid with no specific catalyst; the stock needs to close above $950 to signal a structural re-rate above the post-August compression band. Physical layer (ANET, VRT) and power/grid (CEG was actually −2.08% at the open — nuclear underperforming compute) are quieter. The Trump-Xi AI cooperation framework, if announced Thursday, is as bullish for data-center construction and interconnect demand as any single catalyst could be.
+The silicon leg ran hard on Xi-dinner optionality. The power/grid side (GEV +1.4%, VST ex-div $0.23 today at ~$152, CEG ~$299) tracked constructively but underperformed the compute names — the day's narrative was re-opening-trade on chips, not power demand, so the ratio of silicon-to-grid outperformance is exactly what you'd expect. Nscale's S-1 public filing (Sep 18) is the basket's structural read: $103.4B contracted, $1.02B net loss in H1, yet seeking $35B valuation — the market is pricing AI-infra revenue velocity at any margin cost. (Motley Fool/Yahoo Finance/Silicon Republic, accessed 2026-09-21.)
 
 ## Deals & IPOs
 
-- **Nscale (NSCL) S-1** — NVIDIA/Anthropic-backed data center operator at $44.6B valuation, filed Sept. 18. Timing alongside the summit is deliberate; expect it to price when the risk-on wave is highest.
-- **ProEnergy IPO** — targeting ~$50B valuation, pipeline live.
-- **2 IPO pricings Tuesday Sept. 22** (Yahoo Finance IPO calendar), 1 on Wednesday Sept. 23.
-- **Blackstone / Flow Control Holdings** (data center liquid cooling, closed Sept. 10): Most relevant AI-infra M&A signal from prior week; no new material deals announced today.
+**Nscale (NSCL)** filed its public S-1 Sep 18; NVIDIA-backed UK AI data-center provider, targeting NYSE. Contracted TCV hit $103.4B (+172% from year-end 2025); H1 2026 revenue $140.6M (+1,252% YoY) against a $1.02B net loss. Goldman/JPM/Morgan Stanley bookrunning. Valuation target ~$35B. The loss is structural — they're burning capital to lock multi-year hyperscaler contracts. Watch for roadshow date. (Bloomberg, CNBC, Runtime Wire, accessed 2026-09-21.)
+
+**ProEnergy** (ECP-backed power generation): seeking up to $50B valuation in a US IPO, working Morgan Stanley + JPMorgan. Filed Sep 18; timing undisclosed. At $50B this would be the largest energy-sector IPO in years — it prices the power-to-AI infrastructure thesis directly. (Bloomberg, The Star, accessed 2026-09-21.)
+
+Blackstone acquisition of Flow Control Holdings (data-center liquid cooling, Sep 10) is still the live M&A frame in the basket — buyout shops are picking off picks-and-shovels names while they're still private.
 
 ## The sensitivity
 
-Thursday's Trump-Xi White House bilateral is the flip. Joint AI safety framework + tariff truce extension = SOX extends +3–5% into Friday's close, AMD holds $1T, NVDA breaks back above $222, GEV re-rates toward $960–975. Summit breakdown, Taiwan escalation, or Xi walking back any chip-export commitment = the entire geopolitical bid unwinds, VIX recaptures 17–18, silicon gives back today's full move plus more, WTI snaps back above $100, and the Fed's 3.75–4.00% rate with 16/18 dots pointing at another hike becomes the dominant narrative with no geopolitical offset. The VIX call skew you're seeing right now is pricing exactly that binary. Nothing in after-hours earnings tonight changes this vector — Thursday is the only variable that matters for the next 72 hours.
+The Xi dinner is the fulcrum. If AI-chip export restrictions stay locked or the meeting produces no concrete policy language, the semiconductor leg — NVDA, AMD, Intel — gives back a meaningful share of today's 3%+ move in a single session. Magnitude: SOX down 4–6% on a blank outcome, NVDA back to the $210–215 range, Nasdaq retracing roughly half today's gain (back toward 26,700). The secondary lever is the 10Y at 5.01% — any CPI upside in the next print (or Fed speak that revives hike optionality) compresses tech multiples from the top while the Xi trade compresses them from the bottom simultaneously. That double-compression is the tail that matters for the week.
+
+---
+
+**Sources accessed 2026-09-21:**
+- [Stock market today — Yahoo Finance live markets](https://finance.yahoo.com/markets/live/stock-market-today-monday-september-21-dow-sp-500-nasdaq-080214605.html) — index closing levels, intraday drivers
+- [GEV real-time quote — CNBC](https://www.cnbc.com/quotes/GEV) — GEV closing level
+- [US Treasury H.15 — Federal Reserve](https://www.federalreserve.gov/releases/h15/) — yield curve (last published Sep 18, 2026; Monday Sep 21 print not yet released at time of this read)
+- [DXY — TradingEconomics](https://tradingeconomics.com/dxy:cur) — dollar index level
+- [Gold prices today — Yahoo Finance/Fortune](https://fortune.com/article/current-price-of-gold-09-21-2026/) — gold spot
+- [Commodity levels — KuCoin futures](https://www.kucoin.com/news/flash/commodity-support-and-resistance-levels-for-precious-metals-energy-and-agricultural-futures-on-2026-09-21) — WTI, copper
+- [Vistra vs Constellation — Motley Fool/Yahoo Finance](https://finance.yahoo.com/energy/articles/constellation-energy-vs-vistra-2-164500823.html) — VST/CEG levels and context
+- [Nscale IPO filing — Bloomberg](https://www.bloomberg.com/news/articles/2026-09-18/nvidia-backed-data-center-firm-nscale-files-publicly-for-us-ipo), [CNBC](https://www.cnbc.com/2026/09/18/nscale-ai-cloud-provider-ipo-nscl.html), [Runtime Wire](https://runtimewire.com/article/nscale-us-ipo-josh-payne-ai-infrastructure-loss)
+- [ProEnergy IPO — Bloomberg](https://www.bloomberg.com/news/articles/2026-09-18/ecp-backed-proenergy-said-to-seek-up-to-50-billion-value-in-ipo), [The Star](https://www.thestar.com.my/business/business-news/2026/09/21/proenergy-eyes-us50bil-ipo-valuation)
+- [HY OAS — TradingEconomics/FRED](https://tradingeconomics.com/united-states/bofa-merrill-lynch-us-high-yield-option-adjusted-spread-fed-data.html) — HY spread ~270bps September 2026
