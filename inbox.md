@@ -270,3 +270,7 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-09-21 10:26] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-09-21-markets-open.md (turns=8, cost=$1.5636)
 [2026-09-21 10:29] ford ran — JARVIS/wiki/raw/agents/ford/2026-09-21-stoicism-vs-existentialism-agency.md (turns=7, cost=$5.6752)
 - [2026-09-21 11:03] We say the internal converges to.
+
+- 2026-09-21 — bmw-nightly (Real Estate) **overran its $8.00/day sub-budget: ~$20 for one run.** Cause was discovery fan-out (two parallel research subagents), not the verification work. The lane shipped 7/15 asked. Decide: cap the fan-out, or raise bmw's sub-budget to match what a real verified sweep costs.
+- 2026-09-21 — bmw lane finding, unmined: **All Jersey MLS exposes a public Broker Search at `alljerseymls.com/broker-search/`** — named brokers against firms, no auth. Highest-value unworked source in the real-estate lane. Same class as the local Realtor-board "Our Leadership" rosters (Monmouth Ocean Regional printed 21 humans + their firms for 2026). Worth a one-time scraper, not a per-run sweep.
+- 2026-09-21 — **NY produced ZERO on the real-estate lane**: `appsext.dos.ny.gov` (NY DOS licence search) is unreachable from this box, same shape as the Imperva block on NJ REC/DOBI. Every NJ/NY vertical that needs a licensee registry is NJ-only until the browser-use harness covers both. That's a structural cap on the NY half of the footprint, not a bad night.
