@@ -2,7 +2,7 @@
 title: Stateful Authorization-to-Effect Binding
 type: concept
 created: 2026-08-24
-last_updated: 2026-08-24
+last_updated: 2026-09-21
 sources: [2026-08-24-aid-guard-stateful-authorization-for-delegated-agent-effects]
 tags: [ai-safety, agentic-frameworks, authorization, tool-use, idempotency, stripe, mcp]
 status: stub
@@ -47,10 +47,17 @@ The strict exact-manifest profile reduced benign utility by 35.4–43.8 percenta
 
 **JARVIS MCP tool calls**: Any MCP verb with a real-world side effect (calendar creates, Resend sends, Stripe mutations, future Twilio SMS) is subject to the effect-lifecycle problem under retry. AID-Guard provides the lifecycle framework; the Python/SQLite prototype is a reference implementation.
 
+## Adjacent concept: acquisition-lifecycle authorization
+
+[[post-fulfillment-activation-gap]] (arXiv:2609.14744, paper #147) closes a different but adjacent gap. AID-Guard (this page) covers the *delivery* lifecycle: one approved action must produce at most one real-world effect despite retry/crash. The post-fulfillment activation gap covers the *acquisition* lifecycle: a resource acquired via legitimate transaction must not activate with capabilities above the agent's mandate.
+
+The two failure modes are orthogonal and both can be present simultaneously. An agent can have perfect delivery idempotency (AID-Guard) while acquired resources carry excess capabilities (activation gap), and vice versa. A complete authorization stack needs both.
+
 ## Connections
 
-- [[jarvis]] — JARVIS MCP dispatch layer with retry-capable tool calls is in scope
+- [[jarvis]] — JARVIS MCP dispatch layer with retry-capable tool calls is in scope for delivery-lifecycle binding; MCP resource returns also carry the activation gap risk (see [[post-fulfillment-activation-gap]])
 - [[auctus-systems-and-ops]] — Stripe integration in the Auctus client portal is a live instance; delivery checklist surface #23
 - [[containment-verification]] — 4th source; AID-Guard adds the delivery/retry layer to the safety stack
 - [[nl-runtime-safety-compilation]] — adjacent safety layer (NL spec → runtime monitor); orthogonal axis
 - [[dynamic-safety-shielding]] — adjacent safety layer (runtime spec adaptation); orthogonal axis
+- [[post-fulfillment-activation-gap]] — adjacent but orthogonal: acquisition-lifecycle authorization vs. delivery-lifecycle idempotency; both needed for complete coverage
