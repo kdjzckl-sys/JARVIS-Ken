@@ -6805,7 +6805,7 @@
       "stage": "meeting",
       "acv": null,
       "next_action": "CALL after 1pm: Richard Woodhold 551-655-4130 — send proposal; confirmed lead gen interest 09-19; get direct email on call",
-      "next_touch": "2026-09-21",
+      "next_touch": "2026-09-22",
       "source": "bmw:master",
       "priority": "yellow",
       "qual": {
@@ -19960,7 +19960,7 @@
       "stage": "contacted",
       "acv": null,
       "next_action": "COLD CALL 631-647-4100 — navigate to signing DM (Paige Ryan is entry point only); qualify: Budget + Timeline; score 89 hot",
-      "next_touch": "2026-09-19",
+      "next_touch": "2026-09-22",
       "source": "bmw:2026-07-28-njny-boutique-brokerage-towndesk",
       "priority": null,
       "qual": {
@@ -26697,8 +26697,8 @@
       "subtitle": "Eleanor Kubacki Â· Founder, President & CEO",
       "stage": "meeting",
       "acv": null,
-      "next_action": "CALL: Randy Morales 609-393-5838 — capture 09-02 meeting outcome (19d unlogged — CALL TODAY); if positive -> proposal + draft SOW; if negative -> close-lost",
-      "next_touch": "2026-09-21",
+      "next_action": "CALL: Randy Morales 609-393-5838 — capture 09-02 meeting outcome (20d unlogged — CALL TODAY); if positive -> draft proposal+SOW immediately; if negative -> close-lost",
+      "next_touch": "2026-09-22",
       "source": "bmw:2026-08-27-njny-ai-investment-signal",
       "priority": "green",
       "qual": {

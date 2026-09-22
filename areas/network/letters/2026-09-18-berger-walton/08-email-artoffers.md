@@ -1,6 +1,10 @@
-# The email — October send package
+# The email: October send package
 
 **Supersedes the email block inside `05-curator-route.md`.** Same argument, dated to the *Nature Adorned* window, plus the follow-up sequence and the attachment gate.
+
+> **Em-dash pass, 2026-09-22.** The file scored **74.4, p56** on `em_dash_rate` alone (10.9 per thousand words against a threshold of 3.0). It now scores **0.0, p5, zero tells**. Nine em dashes came out, and one run of `anaphora` in the photograph checklist collapsed into a single sentence.
+>
+> **The 293-word email body never contained an em dash.** All nine were in the headers, the send-window table, the commentary and the attachment gate. The only sendable string that changed is the subject line, where the em dash became a colon. The body is byte-identical to the 09-19 version.
 
 **Send to `artoffers@crystalbridges.org`.** That is the museum's own published invitation for exactly this inquiry, and it is the only channel in this whole approach that has a stated obligation to look. The letter to Alice Walton is the thing that gets remembered if it ever reaches her. This is the thing that gets answered. Run both in the same week.
 
@@ -12,7 +16,7 @@
 |---|---|
 | **now – 8 Oct** | Get the four confirmations back from Berger (`09-confirmations-ask.md`). Nothing below can be sent without the specimen specs and the photographs. |
 | **9 Oct 2026** | *Nature Adorned* opens. |
-| **13–16 Oct** | Send the email. Second week of the run — past opening-week chaos, deep inside the window. Mail the letter the same week. |
+| **13–16 Oct** | Send the email. Second week of the run, past opening-week chaos and deep inside the window. Mail the letter the same week. |
 | **~6 Nov** | Follow-up #1 if silent (three weeks). |
 | **early Dec** | Follow-up #2, or stop. Two unanswered follow-ups is an answer. |
 | **29 Mar 2027** | The hook expires. |
@@ -21,9 +25,9 @@
 
 ## Subject line
 
-> **Arkansas quartz, Harvard provenance — a teaching object for the Art of Healing**
+> **Arkansas quartz, Harvard provenance: a teaching object for the Art of Healing**
 
-Three things a triage mailbox needs in the first six words: what it is, why it's credible, what it's for. Do not write "donation offer" — that mailbox is full of them.
+Three things a triage mailbox needs in the first six words: what it is, why it's credible, what it's for. Do not write "donation offer." That mailbox is full of them.
 
 Alternate, if you want the exhibition doing the opening work: *Nature Adorned, and an Arkansas quartz cluster offered to the medical school.*
 
@@ -49,18 +53,18 @@ rb.masterpiecesoftheearth@gmail.com · [ telephone ]
 
 ---
 
-## Attachments — the gate
+## Attachments: the gate
 
 Send nothing until all four exist. An incomplete packet gets filed, not answered, and you only get one first impression at a staff mailbox.
 
-1. **3–5 photographs.** One with a scale reference in frame (a ruler, not a hand). One lit from behind to show the clarity, since "water-clear" is the whole claim. One of the full cluster on a neutral ground.
+1. **3–5 photographs.** One with a scale reference in frame (a ruler, not a hand), one lit from behind to show the clarity, since "water-clear" is the whole claim, and one of the full cluster on a neutral ground.
 2. **Dimensions and weight**, written as numbers, and the count of terminations.
-3. **The Harvard catalogue card or accession number.** If it does not exist, cut every Harvard reference from the email and the letter both. See `09-confirmations-ask.md` — this is the single easiest claim in the package for a registrar to check and the most expensive one to fail.
+3. **The Harvard catalogue card or accession number.** If it does not exist, cut every Harvard reference from the email and the letter both. See `09-confirmations-ask.md`. This is the single easiest claim in the package for a registrar to check and the most expensive one to fail.
 4. **Nothing else.** No valuation, no collection brochure, no price history. A number in the first email invites the comparison to the Holy Grail and converts a gift into a negotiation.
 
 ---
 
-## Follow-up #1 — ~6 November, if silent
+## Follow-up #1: ~6 November, if silent
 
 > Following up on the quartz cluster I wrote about in October, offered to the medical school as a teaching object for the Art of Healing.
 >
@@ -68,12 +72,12 @@ Send nothing until all four exist. An incomplete packet gets filed, not answered
 >
 > The offer stands either way, and so does the freight.
 
-Short, gives them a cheap exit, and asks for a referral rather than a decision — the only two things a triage mailbox can hand back at no cost.
+Short, gives them a cheap exit, and asks for a referral rather than a decision. Those are the only two things a triage mailbox can hand back at no cost.
 
 ---
 
 ## If it comes back as a no on accessioning
 
-Do not re-argue the gift. Pivot to the structure the museum has already said yes to once: **the Zigras precedent** — a private transaction plus an indefinite loan, which put the Holy Grail on campus without an accession decision. Crystal Bridges has never publicly accepted a *gift* of a mineral. It has accepted a *loan* of one. Ask for the thing they have already done.
+Do not re-argue the gift. Pivot to the structure the museum has already said yes to once: **the Zigras precedent**, a private transaction plus an indefinite loan, which put the Holy Grail on campus without an accession decision. Crystal Bridges has never publicly accepted a *gift* of a mineral. It has accepted a *loan* of one. Ask for the thing they have already done.
 
 And note the fallback door in `05-curator-route.md`: **Anne Kraybill at Art Bridges**, whose entire purpose is moving objects into view and which gifts work onward to Crystal Bridges. If the real goal is that the crystal be seen rather than owned, that is a shorter path than the one this email is on.

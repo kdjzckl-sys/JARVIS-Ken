@@ -1,5 +1,7 @@
 # The note to John Gaiters — send-ready
 
+> **SUPERSEDED 2026-09-22 by `14-email-gaiters-v2.md`. Do not send this version.** It was written before the three exhibits arrived and it is now wrong in three places: it asks Berger to confirm a Smithsonian sentence that is no longer in the letter, it asks him for a cathedral photograph he had already supplied, and it calls "water-clear" the entire claim when his own photograph disproved it. It also fails the writing gate on re-measure (65.8, p36, em-dash rate 7.9/1k against a 3.0 threshold). Kept for the audit trail.
+
 **To:** john@unitymanagement.co
 **Cc:** contact@unitymanagement.co *(general line — only if the direct one goes quiet)*
 **Subject:** Berger letter — four things I need from him before it goes out

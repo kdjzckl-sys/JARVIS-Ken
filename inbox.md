@@ -246,3 +246,7 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - [2026-09-21 20:12] clipping ingested (auto): **On the Limitations of Large Language Models for Conceptual Database Modeling**
 - [2026-09-21 20:20] clipping ingested (auto): **Runtime Authorization for Resources Acquired by AI Agents**
 - [reels] Alt. Ego re-render COMPLETE: all 41 reels current, covers exported. Nothing is blocking a post. (2026-09-22)
+[2026-09-22T09:40:33] [P1] chairman escalation — career: Churchill (TIAA) closes TODAY 09-22 — 20 min Workday account + submit BUY SIDE packet  Brief: JARVIS/wiki/raw/agents/chairman/2026-09-22-executive-brief.md
+[2026-09-22T09:40:40] [P1] chairman escalation — jarvis: Extro 15 errors in 7d + mass loop failure 09-21 09:17 (0x800710E0, 13 agents) — fleet degradation  Brief: JARVIS/wiki/raw/agents/chairman/2026-09-22-executive-brief.md
+[2026-09-22T09:40:52] [P1] chairman escalation — auctus: EFK 19d + BHS 32d — both near cold; mercedes PM entry brief landed yesterday (296 NYC firms, phone enrichment dispatched to BMW)  Brief: JARVIS/wiki/raw/agents/chairman/2026-09-22-executive-brief.md
+[2026-09-22T09:40:52] [P1] chairman escalation — career: Rizzo next_touch is tomorrow 09-23 (294d since cancelled call), Bracco overdue since 09-18 — extro draft backlog 23+ unsent  Brief: JARVIS/wiki/raw/agents/chairman/2026-09-22-executive-brief.md

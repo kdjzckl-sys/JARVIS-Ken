@@ -1,15 +1,16 @@
 # Berger → Walton letter — what changed and why
 
-**Built 2026-09-18. Continued 2026-09-19.** Source: the forwarded chain from John Gaiters (Unity Management) carrying Richard Berger's draft letter to Alice Walton.
+**Built 2026-09-18. Continued 2026-09-19, 09-20, and 09-22.** Source: the forwarded chain from John Gaiters (Unity Management) carrying Richard Berger's draft letter to Alice Walton.
 
-**Status: written, not sendable.** The prose is finished and measured. The send is blocked on four confirmations from Berger that nobody has asked him for yet — `10-email-gaiters.md` is that ask, send-ready as of 2026-09-20. The window that makes this approach worth anything opens **9 October 2026** and closes **29 March 2027**; the recommended send week is **13–16 October**. Working backward, Berger's answers are needed by **8 October**.
+**Status: written, not sendable.** The prose is finished and measured. The send is blocked on **two** claims Berger has to resolve, and he still has not been asked — `14-email-gaiters-v2.md` is that ask, send-ready as of 2026-09-22 and corrected against the exhibits. (`10` was the 09-20 version and asked for four; the exhibits resolved or moved two of them.) The window that makes this approach worth anything opens **9 October 2026** and closes **29 March 2027**; the recommended send week is **13–16 October**. Working backward, Berger's answers are needed by **8 October**.
 
 Deliverables in this folder:
 
 | File | What it is |
 |---|---|
-| `10-email-gaiters.md` | **The send-ready note to John Gaiters** — subject line, recipients, plain-text body, nothing attached. Scores 0.0 on the slop layer. This is the thing to send today. |
-| `09-confirmations-ask.md` | **The blocker.** Four things Berger has to confirm, the reasoning and the per-item fallback behind `10`. **Nothing sends until this comes back.** |
+| `14-email-gaiters-v2.md` | **The send-ready note to John Gaiters** — subject line, recipients, plain-text body, nothing attached. Corrected against the three exhibits and against v8. **988 words, 0.0 on the slop layer, p5.** This is the thing to send today. Supersedes `10`. |
+| `09-confirmations-ask.md` | **The blocker.** The reasoning and the per-item fallback behind the ask. Written when the count was four; **two of the four now block and two are downgraded to questions** — see the 09-22 pass below. **Nothing sends until the two come back.** |
+| `10-email-gaiters.md` | Prior version of the ask, **superseded and not sendable** — wrong in three places after the exhibits arrived. Kept for the audit trail. |
 | `08-email-artoffers.md` | **The email that actually gets answered.** Dated to the Tiffany window, with the attachment gate and the follow-up sequence. Supersedes the email block inside `05`. |
 | `13-letter-v8.md` | **The letter.** v7 corrected against the three exhibits. Supersedes `11`. |
 | `plate/` + `exhibits/` | **The images**, split by job: `plate/01-specimen.jpg` is the object; `exhibits/` holds the *People* 1987 clipping and the Post note, which are evidence. |
@@ -121,13 +122,13 @@ Each of these was a recommendation on 2026-09-18. Three of the four are now writ
 
 | When | Move | Where it lives | State |
 |---|---|---|---|
-| **now** | Send the confirmations ask to John Gaiters | `10-email-gaiters.md` | **send-ready, unsent — this is the blocker** |
-| **now** | **Ask John Gaiters for an introduction.** Unity is based in Fayetteville, the conference runs in Rogers, eight miles from the museum, and he is a University of Arkansas alum. Nothing else in this folder has a warm path | `10-email-gaiters.md` (same email, last paragraph) | **send-ready, unsent** |
+| **now** | Send the confirmations ask to John Gaiters | `14-email-gaiters-v2.md` | **send-ready, unsent — this is the blocker** |
+| **now** | **Ask John Gaiters for an introduction.** Unity is based in Fayetteville, the conference runs in Rogers, eight miles from the museum, and he is a University of Arkansas alum. Nothing else in this folder has a warm path | `14-email-gaiters-v2.md` (same email, second-to-last paragraph) | **send-ready, unsent** |
 | **now** | Call **(479) 418-5700**. There is no published gift-acceptance policy, and five minutes on the phone settles what an hour of searching could not | — | not done |
 | **now** | One call to NMNH Mineral Sciences confirms the Smithsonian placement and the Fontainebleau record | — | not done |
-| **by 8 Oct** | Berger's four answers back; photographs and specs in hand | — | blocked |
+| **by 8 Oct** | Berger's answers back. **Hard: the specimen's numbers, and Harvard paper or a cut.** Soft: medical school, the cathedral's name, a stronger Smithsonian source | — | blocked |
 | 9 Oct | *Nature Adorned* opens | — | fixed date |
-| **13–16 Oct** | Email `artoffers@crystalbridges.org`, and mail the letterpress letter the same week | `08-email-artoffers.md` · `11-letter-v7.md` | ready, pending the four answers and a v7 re-render |
+| **13–16 Oct** | Email `artoffers@crystalbridges.org`, and mail the letterpress letter the same week | `08-email-artoffers.md` · `13-letter-v8.md` | letter and PDF **are rendered to v8**; `08` is clean at 0.0; pending the two blocking answers, and `08` still carries three claims v8 corrected |
 | ~6 Nov | Follow-up #1 if silent | `08-email-artoffers.md` | drafted |
 | early Dec | Follow-up #2, or stop | — | — |
 | 29 Mar 2027 | The hook expires | — | fixed date |
@@ -194,3 +195,19 @@ Two notes on what got filled.
 4. **The specimen is large.** A hand is in frame — the cluster reads roughly 2.5–3.5 feet across. Not a cabinet specimen. That supports the Bonhams comparable and it is why "I will bring it to Bentonville" is a real offer with real freight behind it. **It still does not fill the blank.**
 5. **Harvard is now the only unbacked institutional claim left**, and nothing in the docx touches it. The gate reads NOT SENDABLE on two items: the Harvard line and the empty specs.
 6. **The letter is 10pt now, and that was a tradeoff, not a preference.** v8 runs 821 words against v7's 726. It went to three pages and four separate typographic passes did not pull it back — the letter was already at the ceiling of two pages. Shortening the cathedral paragraph (the evidence moved to the plate, where it belongs) recovered some of it; the last of it came from 10.5pt → 10pt. **Three live alternatives if that reads too dense: accept three pages, cut ~80 words, or go back to 10.5pt and let it run long.**
+
+---
+
+## What changed on 2026-09-22
+
+The exhibits landed on 09-20 and rewrote the letter the same afternoon. **They did not rewrite the ask, and the ask is the only thing standing between this folder and a mailed letter.** So `10` had been sitting there send-ready and wrong for two days.
+
+1. **`14-email-gaiters-v2.md` replaces `10`.** `10` was written before the images and had gone wrong in three places. It asked Berger to confirm "three of my formations stand in the Harry Winston Gallery, arranged around the Hope Diamond," a sentence v8 no longer contains. It asked him for a cathedral photograph, which is what the *People* clipping he already sent **is**. And it told him that "water-clear is the entire claim and a photograph is the only thing that settles it" — the photograph did settle it, against the letter. Sending that note would have told him nobody read what he mailed.
+2. **The blocking count in the ask is now two, and the note says which two.** The specimen's numbers and the Harvard provenance stop the mail. Medical school, the cathedral's name, and a better Smithsonian source are questions that improve the letter and do not hold it. The 09-20 version gave four items equal weight, which is how a deadline gets missed on the one that matters. The numbers are the only item with no fallback: Harvard can be cut, the Smithsonian sentence is already softened to what the Post note carries, and the medical-school line works either way.
+3. **The v2 note also carries the thing that discipline bought.** The first three paragraphs tell Berger that his own photograph caught an error in paragraph two of the letter, and that the clipping he sent restored a story cut four drafts ago for lack of evidence. That is worth saying to the man being asked for more material.
+4. **The "0.0 on the slop layer" claims for both emails were stale.** Re-measured 2026-09-22: the `10` body scored **65.8, p36**, and `08-email-artoffers.md` scored **74.4, p56**, both on one rule, `em_dash_rate`, at 7.9 and 10.9 per thousand words against a threshold of 3.0. **The v8 letter body scores 0.0 and contains no em dashes at all.** The discipline was applied to the letter across five rewrites and to neither email. `14` was written to the letter's standard instead: **988 words, zero em dashes, 0.0, p5, zero tells, 3 wordiness hits reported and not scored.** Getting there took two passes — the first draft came back at 63.6 on em dashes, the second at 53.8 on `anaphora`, three consecutive sentences opening with "It" in the Smithsonian paragraph.
+5. **`08-email-artoffers.md` had the pass, and the finding was that the sent text was never the problem.** It now scores **0.0, p5** (from 74.4). But all nine em dashes sat in the headers, the send-window table, the commentary and the attachment gate: **the 293-word email body has never contained one.** The only sendable string that changed is the subject line, where the em dash became a colon, and the body is byte-identical to 09-19. The 74.4 was measuring the scaffolding around the email, not the email. **A whole-file slop score on a file that is mostly commentary reads as an indictment of the artifact when it is not one** — score the sent body separately or the number misdirects the next pass.
+6. **The gate is unchanged: `NOT SENDABLE`, 16 claims, 2 block, 6 warn, 8 pass.** Verified by re-running `python bin/letterlab/letterlab.py ledger`. The blocks are the blank specs and the Harvard line, exactly as v8 left them.
+7. **Also corrected in this README:** the send-sequence table still said the 13–16 October row was "pending a v7 re-render." `letter.html`, `letter.css` and `berger-walton-letter.pdf` have carried v8 since 09-20 17:49 — checked against the rendered text, which reads "cream and amber" and carries the one-ton cathedral quartz.
+
+**16 days to the 8 October deadline. Berger still has not been asked, and the three phone calls are still not made.**
