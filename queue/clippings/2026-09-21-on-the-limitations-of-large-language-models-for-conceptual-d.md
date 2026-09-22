@@ -2,7 +2,7 @@
 source_id: 2026-09-21-on-the-limitations-of-large-language-models-for-conceptual-d
 clipping_path: C:\Users\lionelke\Downloads\JARVIS\JARVIS\wiki\raw\web\2026-09-21-on-the-limitations-of-large-language-models-for-conceptual-d.md
 queued: 2026-09-21 20:12:11
-status: pending
+status: ingested
 ---
 
 # Brief: On the Limitations of Large Language Models for Conceptual Database Modeling
