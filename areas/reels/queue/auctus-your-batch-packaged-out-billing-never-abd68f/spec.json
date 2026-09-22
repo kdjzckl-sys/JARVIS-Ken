@@ -1,0 +1,21 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "Your batch packaged out. Billing never followed.",
+  "stat": {
+    "value": "Packaged ≠ Invoiced",
+    "label": "Completed co-pack runs matched to client invoice",
+    "imagePrompt": "dark cinematic brewery canning line at night, stainless steel tanks, minimal, no faces, moody violet lighting"
+  },
+  "outro": "Comment the last run that packaged clean but never made it onto the client's invoice. I'll send the completion trigger, the client-invoice match, and the agent that runs it. (//packrun)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought they had a packaging problem. They had a run-to-invoice seam.\nThe line logs the run complete the moment the last pallet is wrapped, not at the co-packer's month-end billing cycle. Someone invoices the same regional beverage brand five runs running after the pallet count closed, and the run record was never missing — it was logged and sitting in the same line supervisor's production log the whole time.\n→ @auctussystemsandops (//packrun)",
+  "hashtags": [
+    "#craftbeverage",
+    "#copacking",
+    "#opsautomation",
+    "#agenticAI",
+    "#beverageops"
+  ]
+}

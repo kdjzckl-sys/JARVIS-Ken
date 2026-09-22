@@ -241,3 +241,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-09-21 16:21] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-09-21-markets-close.md (turns=10, cost=$1.3312)
 [2026-09-21 18:43] kenny ran — areas\personal\kenny\podcast-brief.md (turns=14, cost=$0.7894)
 - [2026-09-21 20:06] feed-puller dropped 5 new clipping(s) into the triage queue
+- [2026-09-21 20:07] [CLIP-REVIEW] **Fraglingo: Molecular Design via Attachment-Aware Autoregressive Fragment Generation** -- auto-ingest returned no verdict (`SKIPPED — outside all live threads (computational chemistry / drug discovery has zero relevance to Auctus, Alt. Ego, S&T, or any domain Kenneth tracks; cs.AI auto-feed noise)`), run `/ingest 2026-09-21-fraglingo-molecular-design-via-attachment-aware-autoregressi` manually

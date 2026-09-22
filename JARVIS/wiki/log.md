@@ -2121,3 +2121,5 @@ Third ingest of the day from the same course text. Longest chapter in the reader
 - Updated: `pages/entities/jarvis.md` — source added to frontmatter; last_updated 2026-09-17
 - Updated: `index.md` — new source entry prepended to Sources section
 - §4a check: source page → [[auctus-systems-and-ops]] ✓ (entity, first Connections link); [[auctus-systems-and-ops]] frontmatter + comment block ✓; [[jarvis]] frontmatter ✓; [[agentic-evaluation]] + [[eval-safety-gap]] are concepts that both link to [[auctus-systems-and-ops]] ✓; no orphans
+
+## [2026-09-21] skip | Frontier AI on Your Own Hardware — failed web clip; body captured as "Comments" only, zero article content to ingest

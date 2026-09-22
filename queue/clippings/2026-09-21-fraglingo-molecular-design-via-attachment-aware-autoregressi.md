@@ -2,7 +2,7 @@
 source_id: 2026-09-21-fraglingo-molecular-design-via-attachment-aware-autoregressi
 clipping_path: C:\Users\lionelke\Downloads\JARVIS\JARVIS\wiki\raw\web\2026-09-21-fraglingo-molecular-design-via-attachment-aware-autoregressi.md
 queued: 2026-09-21 20:07:26
-status: pending
+status: ingest-error
 ---
 
 # Brief: Fraglingo — Autoregressive Molecular Generation from Fragments
