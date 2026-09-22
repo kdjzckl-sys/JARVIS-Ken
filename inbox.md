@@ -240,3 +240,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-09-21 15:06] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-09-21-markets-preclose.md (turns=3, cost=$1.3334)
 [2026-09-21 16:21] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-09-21-markets-close.md (turns=10, cost=$1.3312)
 [2026-09-21 18:43] kenny ran — areas\personal\kenny\podcast-brief.md (turns=14, cost=$0.7894)
+- [2026-09-21 20:06] feed-puller dropped 5 new clipping(s) into the triage queue

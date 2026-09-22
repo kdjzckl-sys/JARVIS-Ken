@@ -4,6 +4,8 @@ Chronological, append-only. Ingests, syntheses-filed-back-from-query, and lint p
 
 Entry format — keep the `## [YYYY-MM-DD] <action> | <subject>` prefix consistent so the log stays grep-able: `grep "^## \[" log.md | tail -10`.
 
+## [2026-09-21] skip | Fraglingo: Molecular Design via Attachment-Aware Autoregressive Fragment Generation — outside all of Kenneth's live threads (Auctus, Alt. Ego, S&T, finance, personal dev); cs.AI auto-feed noise; no connection to any existing wiki entity
+
 ## [2026-09-17] ingest | Taming the Agentic RAN: Stability-Guaranteed Arbitration of Autonomous AI Agents in O-RAN (arXiv:2609.18857)
 
 - New source page: `pages/sources/2026-09-17-taming-the-agentic-ran-stability-guaranteed-arbitration-of-a.md` — AURA arbitration layer for O-RAN multi-agent control plane; **load-bearing**: two individually-correct agents (latency SLA protection + energy efficiency) jointly drive oscillation neither produces alone — agent-level correctness does not imply system-level stability; AURA three-gate admission (feasibility invariant + per-variable dwell time + deadband) proves convergence; reduces excursions 8.4→0.4 PRB (>10×), starvation 40-55%→0.3%; paper #145 in JARVIS cluster; Auctus delivery surface #71

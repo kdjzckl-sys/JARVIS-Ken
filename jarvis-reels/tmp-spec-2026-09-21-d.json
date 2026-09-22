@@ -1,0 +1,15 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "Your tech replaced the glass. Billing didn't.",
+  "stat": {
+    "value": "Replaced ≠ Invoiced",
+    "label": "Completed jobs matched to insurer invoice, per tech",
+    "imagePrompt": "dark cinematic mobile auto glass van at night, windshield replacement tools laid out, minimal, no faces, moody violet lighting"
+  },
+  "outro": "Comment the last job that finished clean but never made it onto the insurer's invoice. I'll send the completion trigger, the insurer-invoice match, and the agent that runs it. (//glassgap)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought they had a tech problem. They had a job-to-invoice seam.\nThe tech logs the job complete the moment the glass sets, not at the shop's month-end billing run. Someone invoices the same regional fleet account six jobs running after the job closed, and the mobile-tablet log was never anything but clear — the completion record was never missing, it was signed and sitting in the same tech's tablet the whole time.\n→ @auctussystemsandops (//glassgap)",
+  "hashtags": ["#autoglass", "#mobilefleet", "#opsautomation", "#agenticAI", "#fieldservice"]
+}
