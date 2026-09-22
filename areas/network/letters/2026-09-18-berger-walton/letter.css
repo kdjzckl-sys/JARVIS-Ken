@@ -36,7 +36,7 @@
 
   /* Figure width. Swept against the renderer, not chosen by eye: see the
      note on .figure. */
-  --figw: 4.0in;
+  --figw: 4.6in;
 }
 
 @page { size: 8.5in 11in; margin: 0; }
@@ -161,15 +161,26 @@ body {
    3.25pt against a legibility floor of roughly 6pt: a grey rectangle with
    marks on it. Kenneth: make them visible.
 
-   Width is what sets legibility, not area, so each figure now runs the
-   full 5.0in measure and they stack. At 5.0in the Post note's quoted text
-   prints at about 9pt, which is readable at arm's length, and reading it
-   is the entire reason for putting it on the page.
+   Width is what sets legibility, not area, so each figure now runs nearly
+   the full measure and they stack, one under the sentence that describes it.
+   At 4.6in the Post note's typing prints at about 8.4pt -- 2.6x v10, and
+   comfortably above the floor. Reading it is the whole reason it is here.
 
-   Each figure lands directly under the sentence that describes it, and
-   break-inside: avoid keeps a photograph from being cut by a page edge.
-   Nothing is cropped, retouched or colour-corrected; all three files are
-   Berger's own, and the captions say so. */
+   4.6in was swept against the renderer, not chosen by eye. break-inside:
+   avoid means a figure that will not fit the remainder of a page jumps to
+   the next one and leaves a hole behind it, so the measurement that matters
+   is not the page count, it is the largest hole. Holes at 4.60in: 0.24,
+   0.08, 0.13in, measured by measure-holes.py, which render.ps1 runs. At 4.70in the specimen stops fitting page one and the letter
+   goes to five pages with a 3.8in hole in the middle of it. The cliff is at
+   4.65in; this sits one notch under it so a font-metric difference on
+   another machine cannot silently push it over.
+
+   Nothing is cropped, retouched or colour-corrected. The one exception is
+   the Post note, whose blank margin was trimmed -- it is a slide Berger
+   retyped, not a document, the trim removed 0.94in of invisible white
+   between the image and its caption rule, and nothing inside the panel was
+   touched. The original is kept at exhibits/post-note-2017.png and the
+   caption on the page says the margin was trimmed. */
 
 .figure {
   margin: 13pt 0 15pt;
@@ -257,30 +268,15 @@ body {
   margin: 0;
 }
 
-/* ---- running head, print only ---------------------------------------
-   v9 dropped these because no arrangement of labelled breaks fitted four
-   pages. At the full measure the reader is holding a genuine stack, and a
-   stack should say which sheet is which and how many there are. One
-   .running element sits at the top of each page after the first. */
-
-.running { display: none; }
-
-@media print {
-  .running {
-    display: flex;
-    justify-content: space-between;
-    font-family: var(--sans);
-    font-size: 7pt;
-    letter-spacing: .14em;
-    text-transform: uppercase;
-    color: var(--ink-faint);
-    border-bottom: .5pt solid var(--rule);
-    padding-bottom: 5pt;
-    margin: 0 0 15pt;
-    break-before: page;
-    max-width: var(--measure);
-  }
-}
+/* ---- no running head ------------------------------------------------
+   v9 dropped the running head because no arrangement of labelled breaks
+   fitted four pages. v11 does not bring it back, for a harder reason: the
+   only way to place one per sheet in this markup is an element carrying
+   break-before: page, which means choosing the breaks by hand. The breaks
+   Chrome finds on its own leave holes of 0.24, 0.08 and 0.13in. Any hand
+   placement measured worse. A folio is not worth a 2in hole, so the rule
+   is deleted rather than kept: unlike .placeholder and .dateline, it is not
+   a mechanism waiting for its next use, it is one that cannot be used. */
 
 /* ---- footer --------------------------------------------------------- */
 

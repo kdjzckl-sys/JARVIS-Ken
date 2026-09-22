@@ -8,11 +8,19 @@
 #
 #   pwsh -File render.ps1
 #
-# letter.html   -- the letter, both photographs set inline at the text measure
-# plate.html    -- the same two images as standalone enclosure sheets (the alternative)
+# letter.html   -- the letter, all three images set inline at 4.6in
+# plate.html    -- the same three images as standalone enclosure sheets (the alternative)
 #
-# Page counts are asserted, not hoped for: the letter is 3 pages and the
-# enclosures are 2. A change that breaks either is a change worth seeing.
+# Page counts are asserted, not hoped for: the letter is 4 pages and the
+# enclosures are 3. A change that breaks either is a change worth seeing.
+#
+# The page count is the coarse check and it is not enough on its own. The
+# fine one is the size of the white hole left above each page break, because
+# break-inside: avoid on a figure buys a clean photograph at the cost of a
+# gap: the letter can go to five pages and open a 3.8in hole in the middle
+# of itself without the page-count assertion firing, because five is still
+# a number. measure-holes.py is that check and this script runs it.
+# Reference at --figw: 4.6in -- 0.24, 0.08, 0.13in.
 
 $ErrorActionPreference = 'Stop'
 $here = Split-Path -Parent $MyInvocation.MyCommand.Path
@@ -26,7 +34,7 @@ $chrome = @(
 if (-not $chrome) { throw "Chrome not found. It is the renderer; nothing else here produces the PDF." }
 
 $jobs = @(
-  @{ Src = 'letter.html'; Out = 'berger-walton-letter.pdf';     Pages = 2 },
+  @{ Src = 'letter.html'; Out = 'berger-walton-letter.pdf';     Pages = 4 },
   @{ Src = 'plate.html';  Out = 'berger-walton-enclosures.pdf'; Pages = 3 }
 )
 
@@ -53,6 +61,23 @@ foreach ($j in $jobs) {
   }
 }
 
+# ---- the hole check -------------------------------------------------------
+# Chrome is the renderer; this is the measurement on top of it. A missing
+# pypdfium2 warns and does not fail the render.
+
+$py = @(
+  "$env:LOCALAPPDATA\Python\pythoncore-3.14-64\python.exe",
+  "$env:LOCALAPPDATA\Programs\Python\Python313\python.exe",
+  "python"
+) | Where-Object { $_ -eq 'python' -or (Test-Path $_) } | Select-Object -First 1
+
 Write-Host ""
-Write-Host "The letter carries both photographs inline. berger-walton-enclosures.pdf is the
-alternative: prose-only letter plus the images as separate plates. Print one or the other."
+& $py (Join-Path $here 'measure-holes.py') (Join-Path $here 'berger-walton-letter.pdf')
+if ($LASTEXITCODE -ne 0) {
+  Write-Warning "A figure is jumping a page break. Re-sweep --figw in letter.css before printing."
+}
+
+Write-Host ""
+Write-Host "The letter carries all three images inline at 4.6in. berger-walton-enclosures.pdf
+is the alternative: the same three as full-width plates behind a prose-only letter.
+Print one or the other. berger-walton-letter-v10-2pp.pdf is the two-page setting."

@@ -46,9 +46,25 @@ Ask for the largest files his camera made. Not screenshots, not anything that ha
 
 **The enclosure line at the foot of the letter is now true**, and `letter.html` carries it: *Plate I — the specimen. Exhibit A — People Weekly, 15 June 1987.* If Berger never sends the remaining shots the plate still prints. If he sends nothing further at all, cut the plate and cut that line together, exactly as before.
 
+## The inline figures, 2026-09-22 (eighth pass) — sizes, and why these sizes
+
+**All three images sit in the letter at 4.6in wide**, stacked, each under the sentence that describes it. The width was swept against the renderer, not picked by eye, and it is capped by one thing: **the specimen figure has to fit on page one.** At 4.70in it does not, the letter goes to five pages, and a 3.8in hole opens in the middle of it. The cliff is 4.65in; 4.6in sits one notch under it.
+
+**Width is the legibility number, not area.** The Post note's typing prints at about **8.4pt at 4.6in**, against 3.25pt in the three-across row the seventh pass used. The *People* caption is a different matter: at any width that fits this page it prints under 4pt, so **its words are transcribed verbatim into the figure caption** and the caption says so. When printing inside an image cannot be set large enough to read, transcribe it — do not just make the image bigger and hope.
+
+**The Post note is the one image that was altered, and only in the margin.** `exhibits/post-note-2017-trimmed.png` is `post-note-2017.png` with the blank white band above and below the grey panel cropped off — 1584 × 1224 down to 1584 × 852, the panel bounds measured rather than eyeballed. On the page that band was 0.94in of invisible dead space between the image and its caption rule. **Nothing inside the panel was touched.** It is a slide Berger retyped, not a scanned document, which is why this is a margin trim rather than tampering with evidence.
+
+Three things keep that honest, and all three must stay true:
+
+- **The original stays on disk** at `exhibits/post-note-2017.png`
+- **`bin/letterlab/evidence.json` still points at the original**, not the trim
+- **Exhibit B on the enclosure sheets still uses the original**, and the letter's caption states the margin was trimmed
+
+**The other two images are untouched** and their captions still read *reproduced as supplied — not cropped, not retouched, not colour-corrected.* That sentence is now doing real work, because one image in the set is no longer in that category. Do not let it drift onto the note.
+
 ## Re-rendering
 
-`pwsh -File render.ps1` rebuilds both PDFs and asserts the page counts — the letter is 3 pages, the enclosures 2. Chrome headless is the renderer; re-running it against the v8 sources reproduced the old PDF byte for byte, so the pipeline is verified rather than assumed.
+`pwsh -File render.ps1` rebuilds both PDFs and asserts the page counts — the letter is 4 pages, the enclosures 3. **The page count is the coarse check.** The fine one is the white hole left above each page break, because `break-inside: avoid` on a figure buys a clean photograph at the cost of a gap, and a five-page letter with two half-empty sheets passes a page-count assertion without complaint. Measured at 4.6in: 0.24, 0.08, 0.13in. Move a figure or change a font and re-measure. Chrome headless is the renderer; re-running it against the v8 sources reproduced the old PDF byte for byte, so the pipeline is verified rather than assumed.
 
 ## Still outstanding
 
