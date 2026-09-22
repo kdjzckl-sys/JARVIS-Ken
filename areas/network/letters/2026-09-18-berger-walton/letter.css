@@ -155,7 +155,10 @@ body {
 
 .figure-row {
   display: flex;
-  align-items: flex-end;
+  align-items: flex-start;   /* the images are a common height, so aligning tops
+                                aligns their bottoms and starts both captions on
+                                one line; flex-end aligned the captions instead
+                                and staggered the photographs by 14px */
   gap: 20pt;
   margin: 10pt 0 12pt;
   break-inside: avoid;
