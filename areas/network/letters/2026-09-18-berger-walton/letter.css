@@ -162,7 +162,7 @@ body {
   border-top: .5pt solid var(--rule);
   max-width: 5.0in;
 }
-.enclosures .k { color: var(--quartz); }
+.enclosures .k { color: var(--quartz); letter-spacing: .18em; }
 
 /* ---- signature ------------------------------------------------------ */
 
@@ -229,8 +229,10 @@ body {
 .placeholder {
   color: #B9522F;
   font-family: var(--sans);
-  font-size: 8.5pt;
-  letter-spacing: .04em;
+  font-size: 9.5pt;          /* v9: 8.5 -> 9.5 so it sits on the serif baseline
+                                instead of punching a hole in the line */
+  letter-spacing: .02em;
+  white-space: nowrap;
 }
 
 /* ---- deliberate pagination ------------------------------------------

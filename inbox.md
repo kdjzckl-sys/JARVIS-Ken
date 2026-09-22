@@ -233,3 +233,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [?] 2026-09-21 11:58 -- voice fragment mid-lecture: "which is the important part here. When we take the region we see that okay patient just direct anyone's neurod" (truncated math/lecture; no work intent)
 [2026-09-22 10:14] inbox-processor ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\inbox-processor\2026-09-22T10-05-36.log) (turns=5, cost=$0.999)
 [2026-09-22 10:16] bmw FAILED — API budget_exhausted: budget_exhausted
+[2026-09-22 10:29] dyno ran — JARVIS/wiki/raw/agents/dyno/routing-2026-09-22-1025.md (turns=36, cost=$4.2181)
