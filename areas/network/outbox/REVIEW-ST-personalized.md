@@ -3,6 +3,12 @@
 35 drafts, all cleared `os/career/outreach`. Mean boilerplate share **5.1%**,
 down from **29%** on the batch of 8 that was sitting in Gmail.
 
+> **34 sendable, 1 held.** `micheal-brown` came out of the cold lane on 2026-09-22:
+> Kenneth knows Dale, one of the two mutuals in his own note — Dale was his
+> professor and is still on campus. That is a referral, not a cold email. The ask
+> to Dale is at `areas/network/outbox/dale-referral-ask.md` and the cold draft is
+> now the fallback. Do not send it in wave 4.
+
 Source sheet: `C:\Users\lionelke\Downloads\S&T Networking.xlsx`
 Queue: `areas/network/outbox/st-emails.json` · regenerate with `py -3 bin/network/st_line.py queue`
 Backups: `areas/network/contacts-backup-2026-09-22/` · `S&T Networking.predupe-2026-09-22.xlsx`
@@ -189,11 +195,11 @@ URL**, and the previous drafts ignored all ten of them. They're used now, but:
 - **Aadi Thayyar — "From Chennai, Tamil Nadu."** This is the single best hook in
   the entire lane and you're fluent in Tamil. Confirm where you read it before
   sending; the draft states it as fact about him.
-- **Micheal Brown — "Friends with Hank & Dale."** **Not used.** Naming a third
-  party's friendships in a cold email is a misfire. More importantly: if you
-  actually know Hank or Dale, this is not a cold email at all — it's a warm
-  intro, and it should route through `paddock`, not `cruise`. That changes the
-  message completely. Worth thirty seconds of thought.
+- ~~**Micheal Brown — "Friends with Hank & Dale."**~~ **RESOLVED 2026-09-22.**
+  Dale was Kenneth's professor and is still on campus. This contact is HELD and
+  routed to `paddock`. The ask is in `dale-referral-ask.md` and it is made in
+  person, not by email. **Hank remains unexamined** — if Kenneth knows him too,
+  that is a second door, worked separately and never in the same conversation.
 - **Jason Doneger** — your note says *"Head of Cash Sales trading"*; the sheet's
   Group column says *"Head of Americas ECM Syndicate."* These conflict. The draft
   uses the Group column. Confirm the seat.
@@ -237,7 +243,7 @@ a cold start is not a plan.
 | **1** | this week | owen-engbretson · ken-freeman · kimberly-unger · jessica-rabe · edward-zychowicz | strongest hooks, verified addresses, four different ask shapes — the widest read on what works |
 | **2** | +1 week | the 5 remaining analysts + 3 faculty | 15-minute ask, highest reply likelihood |
 | **3** | +2 weeks | the verified VPs and MDs | questions and the four verified HSF invitations |
-| **4** | **after address verification** | the 8 JPM | do not send these blind |
+| **4** | **after address verification** | the 7 remaining JPM | do not send these blind. **Micheal Brown is HELD** — he is a referral now, not a cold send. |
 
 **Cadence.** The standing cap is 2 sends/week. I'd raise it to 5 for this batch
 and say why: the cap was set when every message shared a scaffold with seven
