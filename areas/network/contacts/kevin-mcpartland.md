@@ -30,6 +30,8 @@ email_verified: ""
 source_urls:
   - https://www.greenwich.com/member/kevin-mcpartland
   - https://kevinonthestreet.com/
+headline: "An RPI CS degree on a quant finance advisory board"
+queued_at: "2026-09-22"
 ---
 
 # Kevin McPartland
@@ -108,65 +110,25 @@ mediocre ones destroy.
 
 - 2026-08-27 — Sourced by extro. Seat verified **verbatim** on the firm's own member page; personal site independently confirms firm and role and carries the email in plaintext. All five gate fields pass, channel retrieved first-party. **Staged 2026-12-15 — see the staging note below; this is the only one of five contacts sourced today to receive a date.** No contact.
 
-## Draft — first touch (email, send 2026-12-15)
+## Draft - first touch (personalized batch, 2026-09-22)
 
-**Channel:** Email to `kevin@kevinonthestreet.com`. Send from Kenneth's **Seton Hall
-address** — this is a student writing to a researcher about research, and the school address
-is the honest framing. Do not send from the Auctus address; this has nothing to do with
-Auctus and mixing them makes the note look like business development.
+**Subject:** An RPI CS degree on a quant finance advisory board
 
-**~120 words.** Email, so no character ceiling applies.
+**Personal hook:** Coalition Greenwich bio: BS Computer Science, Rensselaer Polytechnic Institute, 1999; sits on the advisory board for RPI's MS in Quantitative Finance and Risk Analytics. Forbes contributor. NOTE: kevinonthestreet.com is purely professional - its /about-2/ 404s. Phrase the board seat as a standing role, not a claim about this semester.
 
-✅ **Hook expiry: NONE — derived, not asserted.** Checked against the literal string below:
-**no month, no week, no year, no named event, no statistic.** The hook is his *seat* and his
-*subject*, both of which are durable by construction. The availability line is relative and
-exact at the moment of sending.
+**Hook source:** https://www.greenwich.com/member/kevin-mcpartland
 
-> **This file was written on the day extro fixed six drafts that had expired on dates extro
-> itself wrote into them.** It is anchored accordingly. **Do not add a date to this draft.**
+```
+Kevin -
 
-**Prerequisites to send: ONE, and it is real work, not a click.** Kenneth must actually read
-two or three pieces on `kevinonthestreet.com` and have a specific reaction to one of them.
-**The bracketed slot below is not a placeholder to be filled with anything convenient — it is
-the entire message.** Without it this is a generic student email and should not be sent at
-all. **This is the give, and it is the only one available.**
+You took a computer science degree out of Rensselaer in 1999 and now sit on the advisory board for RPI's quantitative finance master's. That is the exact seam I am standing on - Math Finance at Seton Hall, and two AI systems I built and run.
 
-**Evidence:**
+The board question, not the career one: when you advise that curriculum, what does the Coalition Greenwich research say the academics keep getting wrong?
 
-- role — "Head of Research for Market Structure & Technology" at Coalition Greenwich — https://www.greenwich.com/member/kevin-mcpartland (retrieved 2026-08-27)
-- work — Founded and led TABB Group's fixed-income research practice; previously Director, Electronic Trading and Market Structure at BlackRock — https://www.greenwich.com/member/kevin-mcpartland (retrieved 2026-08-27)
-- self-description — Describes himself as "a financial services market structure strategist" on his own site — https://kevinonthestreet.com/ (retrieved 2026-08-27)
+I would rather know what is missing before I finish paying for it. One line is plenty.
+```
 
-**Subject:** A market-structure question from a Seton Hall sophomore
-
-> Kevin —
->
-> Cold email, no mutual connection, so I'll be direct about why I'm writing.
->
-> I'm a sophomore at Seton Hall doing Mathematical Finance, aiming at a trading seat
-> rather than a research one. I read your site because market structure is the part of
-> this business I can actually study now, without a desk and without a Bloomberg.
->
-> One question, and it's a real one rather than a way of starting a conversation:
-> [ONE SPECIFIC QUESTION ABOUT SOMETHING HE ACTUALLY WROTE — name the piece, state
-> what he argued, and say what Kenneth doesn't follow or disagrees with.]
->
-> Happy with a two-sentence answer. If it's the kind of thing that's easier said than
-> typed, I'd take fifteen minutes any week that suits you.
->
-> Kenneth Lionel
-> Seton Hall '29
-
-**Trade check.** The ask is **one question, answerable in two sentences**, with the meeting
-offered as the *optional* upgrade rather than the demand. That ordering matters: a first touch
-that opens with "do you have 30 minutes" asks a stranger to spend the most expensive thing he
-owns before Kenneth has demonstrated anything. **Here the reading is done first, visibly, and
-the meeting is his to escalate to.** This is the fair version of the two-currency rule — the
-attention Kenneth spends is the payment.
-
-**Honesty check.** *"I read your site"* must be true before this sends. *"Aiming at a trading
-seat rather than a research one"* is honest and slightly against interest, which is why it
-belongs — it tells him Kenneth is not angling for a job at Coalition Greenwich.
+**Gate:** cleared `os/career/outreach` on 2026-09-22 as part of a 35-message batch (mean boilerplate share 5.1%).
 
 ## Follow-up trigger
 

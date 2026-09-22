@@ -30,6 +30,8 @@ email_verified: ""
 blocked_by: yelena-shulyatyeva.md
 source_urls:
   - https://www.conference-board.org/bio/dana-peterson
+headline: "Your Econ 101 professor, and mine"
+queued_at: "2026-09-22"
 ---
 
 # Dana M. Peterson
@@ -83,3 +85,23 @@ are on record before the Summer-2028 window opens.
 ## Touchpoints
 
 - 2026-08-11 — Sourced by extro from her first-party Conference Board bio page. All five gate fields pass. **Entered GATED on one-door collision (`yelena-shulyatyeva.md`) AND on trade quality; no draft written.** No contact made.
+## Draft - first touch (personalized batch, 2026-09-22)
+
+**Subject:** Your Econ 101 professor, and mine
+
+**Personal hook:** UW alumni magazine, her own words: sophomore-year Economics 101 and 'Professor Miller ... was amazing' as the inspiration. And: 'Economics is a very simplistic way to explain very complex concepts. It's a science but also an art - a way to enumerate sentiments and behaviors.' WARNING: the book 'Mad World' is NOT hers - a search engine conflated her with another author.
+
+**Hook source:** https://www.uwalumni.com/news/dana-m-peterson/
+
+```
+Dana -
+
+You told Wisconsin's alumni magazine that a sophomore Economics 101 course and one professor are the reason you have this career. I am a sophomore right now, in Math Finance at Seton Hall, and I am at exactly that fork.
+
+You also said economics is a science but also an art - a way to enumerate sentiments and behaviours. That is the half my degree does not teach.
+
+How do you learn the art part deliberately at somewhere like The Conference Board, rather than by accident? One line is plenty.
+```
+
+**Gate:** cleared `os/career/outreach` on 2026-09-22 as part of a 35-message batch (mean boilerplate share 5.1%).
+

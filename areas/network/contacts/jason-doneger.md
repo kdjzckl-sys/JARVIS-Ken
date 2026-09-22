@@ -29,7 +29,7 @@ phone: ""
 inbox: ""
 channel_source: ""
 channel_checked: ""
-headline: "ECM syndicate question - Seton Hall '29"
+headline: "Would you tell 20 students how a book actually prices"
 template: "md-t3"
 queued_at: "2026-09-15"
 gmail_draft_at: "2026-09-15"
@@ -67,34 +67,31 @@ No address retrieved yet. Run:
 
 A constructed address goes in `email_pattern:`, never in `email:`.
 
-## Draft
+## Draft - first touch (personalized batch, 2026-09-22)
 
-**Channel:** email (constructed address — see `email_pattern:`). **Template:** `md-t3` from `docs/ib-outreach-templates.md`.
-**Subject (39 chars):** ECM syndicate question - Seton Hall '29
-**Body: 109 words.** Target for this template: 75–90.
-**Send:** 2026-09-22, after 4:30pm ET. Never during market hours.
+**Subject:** Would you tell 20 students how a book actually prices
 
-> **VERIFY BEFORE SENDING:** The sheet lists TWO seats for him: 'Head of Americas ECM Syndicate' and a talking point saying 'Head of Cash Sales trading'. Those are different desks. Confirm which is current before sending — the whole email is built on syndicate.
+**Personal hook:** KENNETH'S OWN NOTE (sheet row 5): 'Head of Cash Sales trading, build a convo out of sales'. Sheet Group column says 'Head of Americas ECM Syndicate' - these CONFLICT. *** Kenneth: confirm which seat he actually holds before sending; the draft uses the Group column. *** HSF invitation (one of the top few). Address CONSTRUCTED.
 
-> The observation in the opening sentence is written in Kenneth's voice but was
-> drafted, not formed by him. It is the sentence he will be asked to defend if
-> this person replies. Read it and either own it or change it — do not send a
-> view you cannot hold for ten minutes on a call.
+**Hook source:** Kenneth's hand-typed column, S&T Networking.xlsx row 5 - NO source URL
+
+> [!warning] ADDRESS IS CONSTRUCTED, NOT VERIFIED
+> `jason.doneger@jpmorgan.com` was built from a published firm format and has never been
+> observed. Confirm it before sending. A non-reply from a guessed address
+> may be a bounce, and a bounce scored as a rejection teaches the outreach
+> ledger the wrong thing about the message.
 
 ```
-Mr. Doneger —
+Jason -
 
-Syndicate looks from outside like a pricing function. Running Americas ECM, I'd guess most of it is the gap between what the book says demand is and what it still is the morning after the deal frees to trade.
+Cold note. I am co-vice president of the Hall Street Fund, Seton Hall's student investment fund. We have 20 analysts who have all built a DCF and not one who has watched a deal price.
 
-Sophomore at Seton Hall (Stillman), Math Finance '29 — sector coverage on our student fund, M&A deal sourcing at Acquisition Network. Summer 2028 Markets is the target.
+Would you speak to them on Americas ECM syndicate - specifically the gap between what the book says demand is and what it still is the morning after the deal frees to trade? Forty minutes, your format, on campus or remote.
 
-Not asking for a referral or a résumé read — 15 minutes on how much of that call is data and how much is knowing the accounts.
-
-If you'd rather point me to someone on the desk, that works too.
+If syndicate is the wrong seat for that, one line pointing me right is plenty.
 ```
 
-_Signature is appended by the transport (`signature` in st-emails.json) — it is
-deliberately NOT part of the body, or it would be sent twice._
+**Gate:** cleared `os/career/outreach` on 2026-09-22 as part of a 35-message batch (mean boilerplate share 5.1%).
 
 ## Date change — 2026-09-18 (extro daily pass)
 

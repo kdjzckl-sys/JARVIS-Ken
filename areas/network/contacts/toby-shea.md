@@ -31,6 +31,8 @@ blocked_by: one-door-fiasi-liberatore-2026-08-26
 source_urls:
   - https://fiasi.org/the-nuclear-renaissance-financing-the-global-expansion/
   - https://fiasi.org/events/event/2026-09-25-the-nuclear-renaissance-financing-the-global-expansion-2/
+headline: "Chemical engineering, Fletcher, then utilities credit"
+queued_at: "2026-09-22"
 ---
 
 # Toby Shea
@@ -79,3 +81,23 @@ has explained most of credit analysis on the way through.
 - 2026-08-26 — Sourced. Seat and panel retrieved first-party by extro via `curl` (WebFetch 403s `fiasi.org` — a **UA block, not a wall**; do not add it to the walled list). **Single-source; a second URL is required before staging.** Deliberately not staged — one-door rule, FIASI Sept 25, door held by `stephen-liberatore.md`. Channel unresolved and not inferred. No draft written. No contact made.
 
 > **Tier corrected 2026-09-15 (extro daily pass).** `tier:` was `md`; re-derived to `vp` from the title ALREADY verified in this file — no new guess, no new source. Reason: "Vice President, Global Project and Infrastructure Finance" is a plain VP-band seat: no Head-of, Chief, Partner or desk-head component. See `areas/network/contacts/README.md` §`s-and-t` seniority for the tier definitions.
+## Draft - first touch (personalized batch, 2026-09-22)
+
+**Subject:** Chemical engineering, Fletcher, then utilities credit
+
+**Personal hook:** Moody's own event speaker bio: 'B.S. in Chemical Engineering from Johns Hopkins University' and 'M.A. in International Relations from Tufts University's Fletcher School.' 15+ years energy/commodities credit risk. SAME-NAME RISK confirmed - anchored to Moody's domain.
+
+**Hook source:** https://events.moodys.com/2022-miu17239-utilities-roundtable
+
+```
+Toby -
+
+Johns Hopkins chemical engineering, then the Fletcher School, then rating utilities at Moody's. Three fields that do not normally sit in one person.
+
+When you rate a grid asset, which training does more work - the engineering that tells you what the plant physically does, or the international relations that tells you what the regulator will let it earn?
+
+I am a Math Finance sophomore at Seton Hall and my instinct says the second, which is probably why I should ask. Two lines is a complete answer.
+```
+
+**Gate:** cleared `os/career/outreach` on 2026-09-22 as part of a 35-message batch (mean boilerplate share 5.1%).
+

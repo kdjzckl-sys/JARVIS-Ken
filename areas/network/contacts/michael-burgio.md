@@ -31,6 +31,8 @@ blocked_by: ryuta-makino.md
 source_urls:
   - https://gabelli.com/podcast/power-by-the-hour-a-revolutionary-aviation-agreement/
   - https://gabelli.com/contact/
+headline: "Aerospace and defense, from the outside"
+queued_at: "2026-09-22"
 ---
 
 # Michael Burgio
@@ -83,3 +85,23 @@ is not to be used until it is read off a gabelli.com page.** LinkedIn otherwise.
 
 - Whitepaper link as printed on the podcast page: `https://www.gabelli.com/funds/insights/32938e4e-9759-4218-8629-455daafe24ca` — retrieve and read before any draft.
 - Nothing from any aggregator was used.
+## Draft - first touch (personalized batch, 2026-09-22)
+
+**Subject:** Aerospace and defense, from the outside
+
+**Personal hook:** NONE personal found. Boston College Carroll School BS Finance, joined GAMCO 2022, covers Aerospace & Defense and Environmental Services. Possible Barclays S&T internship UNVERIFIED - not used.
+
+**Hook source:** https://www.gabelli.com/funds/analysts/48
+
+```
+Michael -
+
+You cover Aerospace & Defense at Gabelli Funds and moderate the A&D symposium sessions, so you sit through more of these pitches than almost anyone.
+
+My read from outside: in A&D the backlog number gets treated as the thesis, and the thing that actually moves is whether the programme survives a budget cycle. I would guess you think that is only half right.
+
+Sophomore, Math Finance, Seton Hall - I wrote the healthcare allocation on our student fund. Which half is wrong?
+```
+
+**Gate:** cleared `os/career/outreach` on 2026-09-22 as part of a 35-message batch (mean boilerplate share 5.1%).
+

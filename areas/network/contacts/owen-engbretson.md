@@ -30,6 +30,8 @@ email_verified: ""
 blocked_by: ""
 source_urls:
   - https://libertystreeteconomics.newyorkfed.org/2026/04/the-fed-has-two-tools-to-influence-money-market-conditions/
+headline: "Liberty lacrosse, and a repo question"
+queued_at: "2026-09-22"
 ---
 
 # Owen Engbretson
@@ -101,47 +103,25 @@ nothing; queuing them costs the one thing this lane is actually short of, which 
 `s-and-t` — 4–8 week minimum gap. One follow-up maximum, then park. **If he replies, the
 ceiling stops applying** — a research analyst is a peer-adjacent contact, not a gatekeeper.
 
-## Draft — first touch (LinkedIn connection note, send 2026-09-11)
+## Draft - first touch (personalized batch, 2026-09-22)
 
-**Channel:** LinkedIn connection request with note. **286 characters** (limit 300),
-machine-counted against the literal string with `len()` on 2026-09-08 — derived, not
-asserted (`les-00004`).
+**Subject:** Liberty lacrosse, and a repo question
 
-**Hook expiry: NONE — durable.** The hook is a **published, dated paper** and two numbers
-printed in it. A paper does not decay: on any future date it remains true that he
-co-authored it and that it reported those figures. This is the `will-aarons.md` /
-`katie-kolchin.md` construction, not the `dean-curnutt.md` one (a bare live number that
-counts down). **No seasonal or term-bound phrasing appears in the body** — checked against
-`les-00006`, which is the failure mode where an undated expiry clock ("this fall", "the
-spring calendar") hides in a sentence a date-parser would pass.
+**Personal hook:** Played boys lacrosse for Liberty HS, Hillsboro OR - named in the Hillsboro News-Times, 22 May 2019. Kenneth plays lacrosse.
 
-**Prerequisites to send: NONE.**
+**Hook source:** https://hillsboronewstimes.com/2019/05/22/liberty-drops-playoff-game-to-lake-oswego-18-6/
 
-**Evidence:**
+```
+Owen -
 
-- work — Co-authored "The Fed Has Two Tools to Influence Money Market Conditions" with Adam Copeland, published 2026-04-06 on Liberty Street Economics — https://libertystreeteconomics.newyorkfed.org/2026/04/the-fed-has-two-tools-to-influence-money-market-conditions/ (retrieved 2026-09-08)
-- work — The post's central estimate, verbatim: "a one standard deviation increase in IORB, or 226 basis points, drives up the liquidity risk premium by 2.1 to 3.5 basis points" — https://libertystreeteconomics.newyorkfed.org/2026/04/the-fed-has-two-tools-to-influence-money-market-conditions/ (retrieved 2026-09-08)
-- work — And the benchmark it should be read against, verbatim: "the average spread dealers charge clients to intermediate funding in the sample period is 7.5 basis points" — https://libertystreeteconomics.newyorkfed.org/2026/04/the-fed-has-two-tools-to-influence-money-market-conditions/ (retrieved 2026-09-08)
-- role — "Owen Engbretson is a research analyst in the Federal Reserve Bank of New York's Research and Statistics Group", printed as his author bio on that post — https://libertystreeteconomics.newyorkfed.org/2026/04/the-fed-has-two-tools-to-influence-money-market-conditions/ (retrieved 2026-09-08)
+Cold note. I play lacrosse, so finding Liberty in Hillsboro behind a Federal Reserve Bank of New York repo paper is what made me actually read the paper.
 
-> Owen — cold note, no mutual. Seton Hall '29, Math Finance, aiming at rates. Your April 6 piece put a 226bp IORB move at only 2.1–3.5bp on the liquidity risk premium, against a 7.5bp average dealer spread. Is that small because dealers absorb it, or because clients can't switch? Kenneth
+Your April piece with Adam Copeland splits the two tools into rate and quantity. What I cannot see from outside: day to day, which one does the desk reason in first?
 
-**Honesty check.** Four claims, all verified against one page extro fetched itself: that the
-post ran 2026-04-06 (it did), that it estimates 2.1–3.5bp off a 226bp IORB move (verbatim),
-that the average dealer spread is 7.5bp (verbatim), and that the note is cold with no mutual
-(stated outright). **It does not claim Kenneth has read the underlying staff report, has
-data, or knows anyone at the Bank.** It does not name Copeland as though Kenneth knows him.
-The juxtaposition of the two numbers is Kenneth's own reading, and it is offered as a
-question, not asserted as a finding.
+I built two companies and cover a sector on our student fund. 15 minutes if that is easier than typing. One line is plenty if not.
+```
 
-**Why 2026-09-11:** per-date sweep run 2026-09-08 across all 180 contact files
-(`les-00011` — a per-date *and* per-week sweep, not an exact-date collision check).
-**Zero Federal Reserve contacts fall in the week of 09-07 to 09-13.** The one other `s-and-t`
-touch on 09-11 is `gabe-russell.md`, a different circuit entirely (market structure), and
-the four `s-and-t` touches on 09-08 are all market-structure names. The Fed circuit then runs
-09-11 (this file) → 09-16 (`jeff-garofano.md`, Markets Group) → 09-22 (`henry-dyer.md`, ex-Fed)
-→ 09-29 (`will-aarons.md`, R&S) — four different people, four different groups or
-affiliations, minimum five days apart.
+**Gate:** cleared `os/career/outreach` on 2026-09-22 as part of a 35-message batch (mean boilerplate share 5.1%).
 
 ## Follow-up trigger
 

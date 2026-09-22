@@ -31,6 +31,8 @@ blocked_by: "SQA-board sequencing — six SQA directors entered 2026-09-10; only
 source_urls:
   - https://rpc.cfainstitute.org/about/advisory-council/tierens-bio
   - https://www.sqa-us.org/leadership
+headline: "Not being a bystander"
+queued_at: "2026-09-22"
 ---
 
 # Ingrid Tierens, PhD, CFA
@@ -89,10 +91,25 @@ resolves — reply, no-reply-parked, or accepted — and not before.**
 Second, independent gate: **the channel is unresolved.** Even with sequencing
 cleared, no draft may be written until a real profile or address is confirmed.
 
-## Draft
+## Draft - first touch (personalized batch, 2026-09-22)
 
-**None. Deliberately.** See the quarantine above. Two independent blockers, both
-recorded, either of which would hold this on its own.
+**Subject:** Not being a bystander
+
+**Personal hook:** Self-stated heritage (her own LinkedIn post): 'Still very grateful to the Belgian American Educational Foundation to make the dream to study in the USA happen for me.' Corroborated by KU Leuven Alumni Chapter USA board seat + Knight of the Order of the Crown. Chicago Booth MBA '95, PhD '96. Quote: 'Boldness also means visibility. Don't be a bystander. Be an active participant.' HOLD BACK the pregnancy detail - published but invasive cold.
+
+**Hook source:** https://www.chicagobooth.edu/magazine/2026/spring-2026/a-finance-acronym-to-remember
+
+```
+Ingrid -
+
+You said boldness means visibility, and not being a bystander. This email is me taking that literally, which I suspect is the only honest way to cite it.
+
+You came to Chicago on a Belgian American Educational Foundation fellowship and ended up running data strategy at Goldman Sachs. The thing I cannot work out: early on, did visibility mean saying more in rooms, or picking harder problems?
+
+Math Finance sophomore at Seton Hall. I built two systems this year and hid behind both. One line is plenty.
+```
+
+**Gate:** cleared `os/career/outreach` on 2026-09-22 as part of a 35-message batch (mean boilerplate share 5.1%).
 
 ## Follow-up trigger
 

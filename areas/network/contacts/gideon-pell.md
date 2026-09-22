@@ -1,7 +1,7 @@
 ---
 name: Gideon Pell
 network: s-and-t
-tier: vp
+tier: "faculty"
 entry: sourced
 role: Interim Director, Subotnick Financial Services Center, Zicklin School of Business; Lecturer, Paul H. Chook Department of Information Systems & Statistics
 firm: Baruch College, Zicklin School of Business (CUNY)
@@ -30,6 +30,9 @@ email_verified: ""
 source_urls:
   - https://zicklin.baruch.cuny.edu/faculty-research/centers-institutes/subotnick-financial-services-center/
   - https://zicklin.baruch.cuny.edu/faculty-profile/gideon-pell/
+headline: "Maths degree to chief risk officer"
+tier_basis: "corrected from md/vp 2026-09-22 -- Lecturer, Baruch/Zicklin; Interim Director of the Subotnick Financial Services Center."
+queued_at: "2026-09-22"
 ---
 
 # Gideon Pell
@@ -79,68 +82,25 @@ calendar applies as a secondary constraint: mid-October is mid-semester and fine
 
 - 2026-08-05 — Sourced by extro from the Subotnick Center's own page (seat, phone, email, named assets) cross-confirmed against his Zicklin faculty profile (lecturer appointment, department, expertise). No contact yet.
 
-## Draft — first touch (email, send 2026-10-14)
+## Draft - first touch (personalized batch, 2026-09-22)
 
-**Channel:** **Email** — `Gideon.Pell@baruch.cuny.edu`. **Published in readable
-text on both retrieved pages**; not a guessed pattern, not obfuscated, nothing to
-decode. Phone `646-312-1545` is published on the same line and is **not** the
-channel — do not cold-call a director.
+**Subject:** Maths degree to chief risk officer
 
-**Hook expiry: 2026-12-31 (soft, page-state).** The note asserts *"the Subotnick Center page lists"* the Options Data Warehouse and the Stock Market Challenge — a claim about a **live page's current contents**, true until the page is edited. Retrieved 08-05; send 10-14. **The sharper risk is the seat, not the hook:** "Interim Director" is load-bearing and is deliberately never used in the message. **Re-verify the seat before any 2027 touch** — an interim title is the likeliest in the CRM to change.
+**Personal hook:** Baruch/Zicklin profile: BSc Mathematics, Imperial College London. Created New York Life's ERM programme from scratch; CRO NY Life Investments. Forbes contributor - topics per Baruch's own profile (Wirecard, Colonial Pipeline). DO NOT quote a Forbes headline not opened.
 
-**Prerequisites to send: NONE.**
+**Hook source:** https://zicklin.baruch.cuny.edu/faculty-profile/gideon-pell/
 
-**Evidence:**
+```
+Gideon -
 
-- work — The Subotnick Center "houses the Baruch Options Data Warehouse, which maintains historical equities and equity options data from the US markets" — https://zicklin.baruch.cuny.edu/faculty-research/centers-institutes/subotnick-financial-services-center/ (retrieved 2026-08-10)
-- work — The Center also operates the Bert W. and Sandra Wasserman Trading Floor, "a fully equipped, simulated trading environment featuring 55 high-end, dual-screen workstations" running Bloomberg, FactSet and LSEG — https://zicklin.baruch.cuny.edu/faculty-research/centers-institutes/subotnick-financial-services-center/ (retrieved 2026-08-10)
-- interest — Stated expertise spans Risk and Capital Management, Financial Technology, Cyber Security, Operational Risk, Quantitative Modeling and Risk Culture and Ethics — https://zicklin.baruch.cuny.edu/faculty-profile/gideon-pell/ (retrieved 2026-08-10)
-- role — Interim Director of the Subotnick Financial Services Center and Lecturer in the Paul H. Chook Department of Information Systems and Statistics — https://zicklin.baruch.cuny.edu/faculty-profile/gideon-pell/ (retrieved 2026-08-10)
+Imperial maths, then building New York Life's enterprise risk programme from nothing, and now writing publicly on Wirecard and Colonial Pipeline rather than retiring quietly.
 
-*(Note, 2026-08-10 — the Center page states "Students enrolled in undergraduate or
-graduate degree programs at Baruch College are allowed access to the Center."
-That pre-answers the question for *physical* access, which is why the draft asks
-specifically about the data, not the room. Do not broaden it back out.)*
+What I want to ask is about the building-from-nothing part. When there was no function yet, what did you measure first - and was it the right thing?
 
-**Subject:** Options Data Warehouse — access question from a Seton Hall Math Finance student
+I am a Math Finance sophomore at Seton Hall and I run an AI infrastructure business, so I keep shipping controls after the fact. 15 minutes, or one line.
+```
 
-> Mr. Pell —
->
-> Kenneth Lionel, B.S. Mathematical Finance, Seton Hall '29. Cold email, no
-> mutual, and the relevant thing up front: I don't go to Baruch.
->
-> The Subotnick Center page lists two things I can't find an equivalent of
-> anywhere in New Jersey — the Options Data Warehouse and the Stock Market
-> Challenge.
->
-> One question, and it's a yes or no: is either of them reachable by a student
-> outside CUNY? If it's no on both, that's a complete answer, I'll take it, and
-> I won't write again.
->
-> If it's yes on the data, I'll tell you what I did with it.
->
-> Kenneth Lionel
-> B.S. Mathematical Finance '29, Seton Hall University
-
-**Length:** ~110 words.
-
-**Why 2026-10-14:** the week of 10-12 otherwise carries only Joseph Sellitto
-(10-13), who has **no draft**, so this is the week's single real send. It sits a
-week clear of `dean-curnutt.md` (10-07) so two `s-and-t` touches don't land
-together, and four weeks clear of `ken-freeman.md` (09-15), which is the same
-*category* of contact — see the saturation note below.
-
-**Trade check:** one binary question, an explicit and cheap exit, and a small
-reciprocal offer that costs Kenneth work rather than Pell. No meeting, no tour, no
-resume, no referral. This is Patrick McKenzie's cold-email template executed
-straight: named relevance, specific ask, easy out.
-
-**Honesty check.** The note asserts exactly two things and both are retrieved:
-that the Subotnick page lists those two assets, and that Kenneth is not a Baruch
-student. **It does not claim he has used the data, visited the floor, or entered
-the Challenge.** Do not upgrade it. In particular, **do not assert that either
-asset is open to outsiders** — whether it is is the entire question, and nothing
-retrieved states an answer.
+**Gate:** cleared `os/career/outreach` on 2026-09-22 as part of a 35-message batch (mean boilerplate share 5.1%).
 
 ## Follow-up trigger
 

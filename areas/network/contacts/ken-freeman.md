@@ -1,7 +1,7 @@
 ---
 name: Ken Freeman
 network: s-and-t
-tier: md
+tier: "faculty"
 entry: sourced
 role: Assistant Professor of Professional Practice, Finance & Economics, Rutgers Business School; Managing Director (full-time), Road to Wall Street program; Founder, The Road to Wall Street LLC
 firm: Rutgers Business School / The Road to Wall Street LLC
@@ -32,6 +32,9 @@ source_urls:
   - https://www.business.rutgers.edu/news/road-wall-street-gets-realignment
   - https://www.business.rutgers.edu/faculty/kenneth-freeman
   - https://www.theroadtowallstreet.com/
+headline: "The philosophy minor under the 4.0"
+tier_basis: "corrected from md/vp 2026-09-22 -- Assistant Professor of Professional Practice, Rutgers Business School; runs the Road to Wall Street programme."
+queued_at: "2026-09-22"
 ---
 
 # Ken Freeman
@@ -146,45 +149,25 @@ about third parties and it is not corroborated anywhere. **Do not repeat his
 client list back to him.** The thesis sentence is his own words about his own
 belief and is safe; the client roster is a claim about other firms and is not.
 
-## Draft — first touch (LinkedIn connection note, send 2026-09-15)
+## Draft - first touch (personalized batch, 2026-09-22)
 
-**Channel:** LinkedIn connection request with note to
-**`https://www.linkedin.com/in/freemankenneth/`** — retrieved, first-party,
-published by his own company. **296 characters** (limit 300).
+**Subject:** The philosophy minor under the 4.0
 
-**Hook expiry: NONE — durable.** The hook is his own published sentence about training that shouldn't require already having the job. A quote doesn't expire. The disclaimer carrying the trade (*not a Rutgers student, not asking for a place in RWS*) is likewise timeless. **This is the best-constructed hook in the CRM on the decay axis**, and worth copying.
+**Personal hook:** His own Rutgers CV: 'Major: Finance / Supporting Areas of Emphasis: Minor in Philosophy', GPA 4.00 summa cum laude. Plus the non-target quote: 'The Rutgers student is perfect for Wall Street. We expect to work.' Matches Kenneth's stated long-term thesis (philosophy + finance) AND his non-target position.
 
-**Prerequisites to send: NONE.**
+**Hook source:** https://www.business.rutgers.edu/sites/default/files/documents/faculty/cv-kenneth-freeman.pdf
 
-**Evidence:**
+```
+Professor Freeman -
 
-- interest — States the premise of his own program verbatim: "The training that Wall Street firms pay to have delivered to their own analysts should not require you to already have the job." — https://www.theroadtowallstreet.com/ (retrieved 2026-08-10)
-- move — Became program director when Road to Wall Street moved from Rutgers Career Services into Rutgers Business School, per an RBS news item dated 2019-02-18 — https://www.business.rutgers.edu/news/road-wall-street-gets-realignment (retrieved 2026-08-10)
-- interest — On widening the program's intake: "We want that diversity to be represented in the program" — targeting computer science and math students and underrepresented groups — https://www.business.rutgers.edu/news/road-wall-street-gets-realignment (retrieved 2026-08-10)
-- work — Founder of The Road to Wall Street LLC, teaching DCF, LBO, comps and M&A modeling as lead trainer for analyst and associate programs across 30+ institutions — https://www.theroadtowallstreet.com/ (retrieved 2026-08-10)
+Your CV lists a philosophy minor under a 4.00 finance degree. I am trying to build the same pair on purpose - Math Finance at Seton Hall, and philosophy because I think the two explain each other.
 
-*(Note, 2026-08-10 — do not cite a career-length number for him. RBS's 2019 item
-says three years in investment banking and five in hedge funds; his own site says
-"20+ years on Wall Street as an M&A Investment Banker." The two do not reconcile,
-so neither number appears in the draft or the evidence.)*
+You also said the Rutgers student is perfect for Wall Street because we expect to work. Seton Hall is on no bank's target list either.
 
-> Ken — cold note. Seton Hall '29, Math Finance, aiming at S&T. I'm not a Rutgers student and I'm not asking for a place in Road to Wall Street. Your line — that the training shouldn't require you to already have the job — is the whole problem I have. One question: what does RWS teach in week one?
+So: what did the philosophy actually buy you on a desk? 15 minutes, or one line.
+```
 
-**Why 2026-09-15:** his own file already argued September, not later — under the
-corrected December-2026 clock he is the contact where lateness costs most. The
-week of 09-14 otherwise carries only Alison Kruse (09-14), who has **no draft**,
-so this is the week's single real send.
-
-**Trade check.** The disclaimer is the give. Every other person who writes to
-Freeman wants into his program; Kenneth opens by removing that suspicion in one
-sentence, which costs him nothing and buys the entire rest of the note. The ask is
-one question, answerable in a line, and it is a question he has answered a hundred
-times and enjoys answering. No meeting, no resume, no referral.
-
-**Honesty check.** Three claims, all verified: that Kenneth is not a Rutgers
-student (true), that the quoted line is Freeman's (verbatim from his own site),
-and nothing else. It does **not** claim Kenneth has taken his course, watched his
-videos, or been referred. **Do not upgrade it.**
+**Gate:** cleared `os/career/outreach` on 2026-09-22 as part of a 35-message batch (mean boilerplate share 5.1%).
 
 ## Follow-up trigger
 

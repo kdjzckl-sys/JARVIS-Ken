@@ -29,6 +29,8 @@ email_source: ""
 email_verified: ""
 source_urls:
   - https://cfany.org/new-jersey-group/
+headline: "You built the NJ room - I am in it"
+queued_at: "2026-09-22"
 ---
 
 # Jodie Gunzberg
@@ -61,23 +63,25 @@ source_urls:
 
 `s-and-t` - 4-8 week minimum gap. One follow-up maximum, then park.
 
-## Draft - first touch (LinkedIn connection note, send 2026-12-09)
+## Draft - first touch (personalized batch, 2026-09-22)
 
-**Channel:** LinkedIn connection request with note. **280 characters** (limit 300) - derived with `len()` against the literal string below, after this file was written, per `les-00004`. Never incremented from a prior number.
+**Subject:** You built the NJ room - I am in it
 
-**Hook expiry: NONE.** Derived by reading the literal string, not asserted (`les-00005`, `les-00006`): no absolute date, no month, no named week, no season, no term-bound phrase and no counting number pegged to now. Every fact used is biographical and remains true on any future date.
+**Personal hook:** Founded the New Jersey Interest Group of CFA Society New York. BS Mathematics, Emory; MBA Chicago Booth; CFA. Former MD & Head of US Equities at S&P DJI (S&P 500, the Dow). CROSS-LINK: sits on the Hofstra Finance Dept advisory board that Zychowicz chairs - do not send identical letters. VERIFY current employer (S&P DJI -> Morgan Stanley -> CoinDesk -> InFi).
 
-**Prerequisites to send:** NONE.
+**Hook source:** https://cfany.org/new-jersey-group/
 
-**Evidence:**
+```
+Jodie -
 
-- tie - "She earned her M.B.A. from the University of Chicago Booth School of Business and a B.S. in Mathematics from Emory University" - a mathematics undergraduate degree into a markets career, the same starting point as Kenneth's - https://cfany.org/new-jersey-group/ (retrieved 2026-09-08)
-- work - "Jodie was Managing Director and Head of U.S. Equities at S&P Dow Jones Indices, overseeing the S&P 500 and Dow indices" - https://cfany.org/new-jersey-group/ (retrieved 2026-09-08)
-- interest - "founded the CFA New Jersey Group of CFA Society New York" and chairs it; "she is on the Advisory Boards for Bayes Business School, City, University of London, Hofstra University's Department of Finance, and the Global Commodities Applied Research Digest" - https://cfany.org/new-jersey-group/ (retrieved 2026-09-08)
+Two things overlap and neither is a coincidence. You founded CFA Society New York's New Jersey Interest Group because New Jersey finance people deserved their own room. And your undergraduate degree is mathematics, not finance - which is the degree I am taking at Seton Hall.
 
-> Jodie - cold note, no mutual. Stillman '29, Math Finance, New Jersey. You went from a mathematics degree to running U.S. equities at S&P Dow Jones Indices, which is the version of my own path I keep trying to find. One question: which part of index construction is actually maths?
+Would you speak to the Hall Street Fund, our student investment fund? Indexing and commodities are two things our 20 analysts have never heard from a practitioner.
 
-**Trade check:** one question with a one- or two-sentence answer. No meeting, no resume, no referral, no introduction requested. That is a fair trade for a cold approach.
+If not, one line and I will stop.
+```
+
+**Gate:** cleared `os/career/outreach` on 2026-09-22 as part of a 35-message batch (mean boilerplate share 5.1%).
 
 ## Follow-up trigger
 

@@ -23,7 +23,7 @@ ats: "pass (2026-09-10) — FINANCE variant against the retrieved posting text, 
 reviewed: "2026-09-10"
 sourced: 2026-09-08
 applied: ""
-revisit: 2026-09-22
+revisit: 2026-10-13
 ---
 
 # PGIM Real Estate — 2027 Sophomore Externship Program
@@ -411,3 +411,15 @@ estate?" answer names the missing discipline out loud rather than papering over 
   sell-side estimates, and macro data" are both **verbatim on the resume** (`content.py` lines
   217-218), and the ATS section-order line was in the tool output. **The lossy fact list is the
   cause, it was a solved problem, and it cost a review cycle.**
+- 2026-09-22 - **REVISIT DUE TODAY, ACTIONED. HELD.** Workday CXS record **HTTP 200**,
+  `jobReqId R-124904`, `canApply: true`, `endDate: None`, `timeLeftToApply: None` - **no close date
+  published, confirming `closes: rolling` first-party.** `startDate 2026-08-31`, board reads
+  *"Posted 22 Days Ago"* - unchanged, and **not** re-posted, unlike its Credit sibling.
+  **Eligibility unchanged.** A tenant-wide `searchText` probe for *"Externship"* returns **total = 2**:
+  this seat and the Credit seat. **There is no third PGIM sophomore externship**, which closes the
+  PGIM half of the `les-00008` pair-enumeration task.
+  **And the probe found the real hazard:** five *"PGIM/Prudential: 2027 ... Internship Program"*
+  requisitions, four posted in the last 48 hours, all stating **"graduating between December 2027 and
+  May 2028"**. All five killed - `roles/pgim-prudential-2027-internship-cohort.md`.
+  **One word in the title separates his track from theirs.**
+  `revisit: 2026-10-13`.

@@ -27,7 +27,7 @@ if (-not $chrome) { throw "Chrome not found. It is the renderer; nothing else he
 
 $jobs = @(
   @{ Src = 'letter.html'; Out = 'berger-walton-letter.pdf';     Pages = 2 },
-  @{ Src = 'plate.html';  Out = 'berger-walton-enclosures.pdf'; Pages = 2 }
+  @{ Src = 'plate.html';  Out = 'berger-walton-enclosures.pdf'; Pages = 3 }
 )
 
 foreach ($j in $jobs) {

@@ -29,7 +29,7 @@ phone: ""
 inbox: ""
 channel_source: ""
 channel_checked: ""
-headline: "Inst. FI sales to private bank - Stillman '29"
+headline: "Lehman institutional FI into private wealth"
 template: "md-t3"
 queued_at: "2026-09-15"
 gmail_draft_at: "2026-09-15"
@@ -67,31 +67,29 @@ No address retrieved yet. Run:
 
 A constructed address goes in `email_pattern:`, never in `email:`.
 
-## Draft
+## Draft - first touch (personalized batch, 2026-09-22)
 
-**Channel:** email (constructed address — see `email_pattern:`). **Template:** `md-t3` from `docs/ib-outreach-templates.md`.
-**Subject (45 chars):** Inst. FI sales to private bank - Stillman '29
-**Body: 97 words.** Target for this template: 75–90.
-**Send:** 2026-10-08, after 4:30pm ET. Never during market hours.
+**Subject:** Lehman institutional FI into private wealth
 
-> **VERIFY BEFORE SENDING:** The Lehman institutional-fixed-income detail is from your sheet and is UNVERIFIED. The email's whole hook is that career move. Confirm it on his LinkedIn before sending — if it's wrong, the email is worse than generic.
+**Personal hook:** KENNETH'S OWN NOTE (sheet row 8): 'Did institutional fixed income sales at Lehman brothers'. *** UNSOURCED - confirm the Lehman detail; naming a defunct employer wrongly is memorable for the wrong reason. *** Address CONSTRUCTED.
 
-> The observation in the opening sentence is written in Kenneth's voice but was
-> drafted, not formed by him. It is the sentence he will be asked to defend if
-> this person replies. Read it and either own it or change it — do not send a
-> view you cannot hold for ten minutes on a call.
+**Hook source:** Kenneth's hand-typed column, S&T Networking.xlsx row 8 - NO source URL
+
+> [!warning] ADDRESS IS CONSTRUCTED, NOT VERIFIED
+> `devin.fitzgerald@jpmorgan.com` was built from a published firm format and has never been
+> observed. Confirm it before sending. A non-reply from a guessed address
+> may be a bounce, and a bounce scored as a rejection teaches the outreach
+> ledger the wrong thing about the message.
 
 ```
-Mr. Fitzgerald —
+Mr Fitzgerald -
 
-The move from institutional fixed income sales into private wealth is the one I understand least — the product knowledge carries over, but the client's constraint changes from a mandate to a lifetime.
+Cold note. You sold institutional fixed income at Lehman and now run wealth management money. The product knowledge carries; the client's constraint does not - a mandate has a benchmark and a lifetime does not.
 
-Sophomore at Seton Hall (Stillman), Math Finance '29 — sector coverage on our student fund, M&A deal sourcing at Acquisition Network. Summer 2028 Markets is the target.
+My assumption is that the analysis stayed and the persuasion had to be rebuilt from scratch. I would guess that is backwards.
 
-Not asking for a referral or a résumé read — 15 minutes on what transferred from the institutional seat and what didn't.
-
-If someone else at the Bank is better placed, that works too.
+Seton Hall, Math Finance '29, aiming at markets. Which half actually transferred? Two lines and I will stop asking.
 ```
 
-_Signature is appended by the transport (`signature` in st-emails.json) — it is
-deliberately NOT part of the body, or it would be sent twice._
+**Gate:** cleared `os/career/outreach` on 2026-09-22 as part of a 35-message batch (mean boilerplate share 5.1%).
+

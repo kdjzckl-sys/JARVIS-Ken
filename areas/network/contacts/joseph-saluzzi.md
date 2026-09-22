@@ -30,6 +30,8 @@ email_verified: ""
 blocked_by: ""
 source_urls:
   - http://www.themistrading.com/management
+headline: "Broken Markets, thirteen years on"
+queued_at: "2026-09-22"
 ---
 
 # Joseph Saluzzi
@@ -113,53 +115,25 @@ This is the Brindisi rule applied to a co-founder.
 
 `s-and-t` — 4 to 8 weeks, **one** follow-up maximum, then park.
 
-## Draft — first touch (email, send 2026-09-08)
+## Draft - first touch (personalized batch, 2026-09-22)
 
-> **RE-DATED 2026-08-31** from 2026-08-25, fourteen days unexecuted. **Body unchanged.**
-> Every fact in it is biographical — nine years running equity sales and trading at
-> Instinet, the move into market-structure research, Themis's Chatham NJ address — and
-> the file already recorded `Hook expiry: NONE`. The follow-up windows below are written
-> relative to the send moment, not as absolute dates, so they re-date themselves. **This
-> is the cheapest kind of file to reschedule, and that is a property of how it was
-> written, not luck.**
+**Subject:** Broken Markets, thirteen years on
 
-**Channel:** Email to `jsaluzzi@ThemisTrading.com` — published first-party, retrieved
-2026-08-18. **~95 words.**
+**Personal hook:** Co-author of 'Broken Markets' (FT Press, 2012, foreword by Sen. Ted Kaufman). Runs the Substack 'Market Structure Thoughts'. Themis Trading, Chatham NJ - local to Seton Hall. Testified to House Financial Services 2017. WARNING: the UNC Chapel Hill MBA is NOT basketball evidence. WARNING: 'Saluzzi + music' returns Dino Saluzzi, a different person.
 
-**Hook expiry: NONE.** Every fact used is biographical — Instinet, the move into
-market-structure research, the firm's agency model. Nothing counts up, nothing goes
-stale.
+**Hook source:** https://joesaluzzi.substack.com/
 
-**Prerequisites to send: NONE.** Address retrieved, no platform choice, no pirate
-overlap, no house collision.
+```
+Joe -
 
-**Evidence:**
+Broken Markets came out in 2012 and you are still writing Market Structure Thoughts, which means either the argument held or it got more complicated.
 
-- role — "Partner & Co-Founder"; co-founder and head of Equity Market Structure Research; co-head of Equity Trading — http://www.themistrading.com/management (retrieved 2026-08-18)
-- tie — Previously led equity sales and trading at Instinet for 9+ years — http://www.themistrading.com/management (retrieved 2026-08-18)
-- education — MBA from UNC Chapel Hill; Bachelor's in Finance from NYU — http://www.themistrading.com/management (retrieved 2026-08-18)
-- firm — Themis Trading LLC, independent institutional agency brokerage specialising in equities, Chatham, New Jersey — http://www.themistrading.com/management (retrieved 2026-08-18)
+I am co-vice president of the Hall Street Fund at Seton Hall, 25 minutes from Chatham. Would you speak to our analysts on what you would revise in that book now? Students get taught the efficient version of this market and never hear from someone who testified about the other one.
 
-**Subject:** One question on execution quality, from a Seton Hall sophomore
+Your call on format. If it is a no, one line and I am gone.
+```
 
-> Joe — cold email, no mutual, and no ask for a meeting.
->
-> I'm Kenneth Lionel, Stillman '29, Math Finance, twenty-five minutes down the road in South Orange. You ran equity sales and trading at Instinet for nine years and then built the research seat that argues about how that trading actually works. That order interests me more than the destination does.
->
-> One question: for someone coming at this from the maths side first, what is the part of execution quality the models genuinely cannot see — the part you only learn from sitting on a desk?
->
-> Kenneth Lionel
-
-**Trade check.** No meeting, no resume, no referral, no "how do I break in." One
-narrow question inside his stated specialty that costs him a paragraph and that he
-is unusually well placed to answer. The geography line is true and does real work:
-local student, not mass mailing.
-
-**Honesty check.** Three claims, all from the page — he led equity sales and trading
-at Instinet for 9+ years, he heads Themis's market-structure research, and Themis is
-in Chatham NJ. **No book title, no talk, no article and no mutual connection is
-claimed.** "Twenty-five minutes down the road" is a statement about distance between
-South Orange and Chatham, not a claim to have visited.
+**Gate:** cleared `os/career/outreach` on 2026-09-22 as part of a 35-message batch (mean boilerplate share 5.1%).
 
 ## Follow-up trigger
 

@@ -30,6 +30,8 @@ email_verified: ""
 blocked_by: ""
 source_urls:
   - https://datatrekresearch.com/about/
+headline: "Risk management at 13,000 feet"
+queued_at: "2026-09-22"
 ---
 
 # Jessica Rabe
@@ -72,42 +74,25 @@ interesting to give. No meeting, no resume, no referral.
 `s-and-t` — 4–8 weeks minimum gap, one follow-up maximum. If she replies, the correct
 second move is a specific reaction to a Morning Briefing item, not an ask.
 
-## Draft — first touch (LinkedIn connection note, send 2026-11-05)
+## Draft - first touch (personalized batch, 2026-09-22)
 
-**289 characters**, re-derived with `len()` against the literal string below on
-2026-09-05. **Limit 300.**
+**Subject:** Risk management at 13,000 feet
 
-**Hook expiry: NONE.** Derived from the string: no date, no season, no counting number,
-no term-bound word. "at 19" is a fact inside her biography, not a clock on the message.
+**Personal hook:** Her own DataTrek piece: 'I like pastimes that push limits and require intense mental focus.' and 'Managing risk, sticking to a process, and knowing your limits are the keys to success.' Licensed skydiver, repeated on Bloomberg Radio. Started college at 16, BA in 2.5 yrs, Wall Street desk at 19. Already published a career-advice piece for students. DO NOT cite a jump count (perishable).
 
-**Prerequisites to send: NONE.**
+**Hook source:** https://datatrekresearch.com/skydiving-lessons-for-investors-2/
 
-**⚠ One phrasing rule on this file.** The draft says *"roughly where I'm standing"* and
-**must not** say Kenneth's age. His age is not recorded in this CRM and inventing one —
-even a plausible one — about himself in a message he sends by hand is the same class of
-error as inventing a fact about her. If Kenneth wants to state his age, he edits it in
-himself and re-counts the string.
+```
+Jessica -
 
-**Evidence:**
+You wrote that skydiving and investing share the same three things - managing risk, sticking to a process, knowing your limits. I want to push on the third one, because it is the only one a 19-year-old cannot fake.
 
-- seat — "Jessica Rabe, Co-Founder" — https://datatrekresearch.com/about/ (retrieved 2026-09-05)
-- hook — "Jessica started her career on Wall Street working as a research associate for a NYC brokerage firm when she was 19." — same page (retrieved 2026-09-05)
-- path — Vice President of Market Strategy at Convergex prior to founding DataTrek; co-author of *Alts Democratized* (Wiley Finance, 2014); BA in economics, Gordon College, summa cum laude — same page (retrieved 2026-09-05)
+You were on a research desk at 19 yourself. How did you know where your limits were before you had been wrong enough times to find out?
 
-> Jessica — cold note, no mutual. Kenneth Lionel, Math Finance '29 at Seton Hall, sophomore. Your bio says you started on Wall Street as a research associate at 19 — roughly where I'm standing. One question: what could you do on day one that made a desk hand that seat to someone that young?
+Seton Hall, Math Finance, co-VP of our student fund. I read your DataTrek Research career piece first. One line is plenty.
+```
 
-**Trade check.** One question, about her, answerable in a line, and flattering only in
-the sense that it takes her seriously. Nothing is asked of her calendar and nothing is
-asked of DataTrek.
-
-**Honesty check.** "cold note, no mutual" — true. "sophomore" — true; class of '29.
-The "research associate at 19" clause is her page's own wording. Nothing is claimed
-about her city, her current coverage, or DataTrek's subscriber base.
-
-**Why 2026-11-05:** a Thursday carrying zero staged touches. The week of 11-02 holds
-one other `s-and-t` send (Cody, 11-03). Held a full ten days clear of `peter-tchir.md`
-(10-26), also sourced this pass, so that two independent-research/strategy asks do not
-land in the same window — `les-00007`.
+**Gate:** cleared `os/career/outreach` on 2026-09-22 as part of a 35-message batch (mean boilerplate share 5.1%).
 
 ## Follow-up trigger
 

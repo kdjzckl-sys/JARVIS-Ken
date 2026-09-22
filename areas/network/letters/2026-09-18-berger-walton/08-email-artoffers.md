@@ -59,7 +59,7 @@ I should also say plainly that my collection is looking for a permanent home and
 
 Richard Berger
 Masterpieces of the Earth · Seattle
-rb.masterpiecesoftheearth@gmail.com · [ telephone ]
+rb.masterpiecesoftheearth@gmail.com
 
 ---
 

@@ -1,7 +1,7 @@
 ---
 name: Edward J. Zychowicz
 network: s-and-t
-tier: md
+tier: "faculty"
 entry: sourced
 role: Professor of Finance; Lawrence A. Stessin Distinguished Professor in Business; Academic Co-Director, Martin B. Greenberg Trading Room; Chief Faculty Advisor, Student Managed Investment Fund
 firm: Hofstra University, Frank G. Zarb School of Business
@@ -30,6 +30,9 @@ email_source: ""
 email_verified: ""
 source_urls:
   - https://www.hofstra.edu/business/finance/trading-room/
+headline: "Hofstra SMIF to Hall Street Fund - one process question"
+tier_basis: "corrected from md/vp 2026-09-22 -- Professor of Finance, Hofstra; chief faculty advisor to Hofstra's Student Managed Investment Fund."
+queued_at: "2026-09-22"
 ---
 
 # Edward J. Zychowicz
@@ -122,3 +125,23 @@ turnover. Target early in a term.
 - The 34-terminal figure comes from the retrieved page and is safe context. It
   should **not** appear in a message — quoting a facility's spec back at the person
   who runs it reads as a lookup.
+## Draft - first touch (personalized batch, 2026-09-22)
+
+**Subject:** Hofstra SMIF to Hall Street Fund - one process question
+
+**Personal hook:** Chief Faculty Advisor to Hofstra's Student Managed Investment Fund; faculty mentor for CFA Institute Research Challenge teams. Kenneth is Co-VP of the Hall Street Fund (Stillman SMIF). Peer-institution, same-role.
+
+**Hook source:** https://news.hofstra.edu/2018/05/11/zychowitz-named-distinguished-professor-of-business/
+
+```
+Professor Zychowicz -
+
+You are chief faculty advisor to Hofstra's Student Managed Investment Fund. I am co-vice president of the Hall Street Fund at Seton Hall, so this is a same-job question rather than a student one.
+
+How does a pitch get killed in your fund? Not approved - killed, and by whom. Ours dies by drift rather than by decision, and I would rather copy a structure that works than keep improvising.
+
+Happy to send our process first. 15 minutes whenever suits.
+```
+
+**Gate:** cleared `os/career/outreach` on 2026-09-22 as part of a 35-message batch (mean boilerplate share 5.1%).
+

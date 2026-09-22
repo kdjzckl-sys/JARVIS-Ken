@@ -286,3 +286,13 @@ a large round one.**
   budget figures). A rolling item with a personal blocker should not hold a slot while a 31-day
   clock is running. **It is one pull away** - see the pull rule in `apply-queue.md`.
 - 2026-08-24 - Re-verified LIVE - the Mercatus application form at `mercatus.tfaforms.net/5099527` renders and **every field label is unchanged**, including the two that are Kenneth's own blocker (**Estimated Budget**, **Breakdown of Expenses**). Eligibility re-quoted verbatim: **"To be eligible for an EV grant, all applicants must be 13 years of age or older."** New first-party detail captured today: **"Responses are typically sent within a week."** No deadline stated - still `rolling`. Apply URL re-read and **CONFIRMED CORRECT**. Score unchanged at **81**, pull #1.
+- 2026-09-22 - **RE-VERIFIED, HELD.** `mercatus.tfaforms.net/5099527` **HTTP 200**,
+  title *"Emergent Ventures Grant Application"*, live POST form to the FormAssembly workflow processor with
+  an enabled submit button. **Control: `mercatus.tfaforms.net/9999999` returned 404**, so the host
+  discriminates. `mercatus.org/emergent-ventures` also 200 with an "Apply Now" CTA.
+  **Eligibility verbatim:** *"To be eligible for an EV grant, all applicants must be 13 years of age or
+  older."* and *"We encourage applications from all ages and all parts of the world."* **No class-year,
+  enrolment or student-status requirement is stated anywhere** - which is the entire reason this scores 81
+  for a sophomore.
+  **No deadline is stated - and, recorded precisely, the page does not say "rolling" either.** `closes: ""`
+  with nothing inferred in either direction. 22 days stale before this check.

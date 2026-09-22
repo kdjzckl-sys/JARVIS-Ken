@@ -29,7 +29,7 @@ phone: ""
 inbox: ""
 channel_source: ""
 channel_checked: ""
-headline: "Equity derivatives sales - Seton Hall '29"
+headline: "Would you teach 20 students what a derivatives client is really buying"
 template: "md-t3"
 queued_at: "2026-09-15"
 gmail_draft_at: "2026-09-15"
@@ -67,31 +67,29 @@ No address retrieved yet. Run:
 
 A constructed address goes in `email_pattern:`, never in `email:`.
 
-## Draft
+## Draft - first touch (personalized batch, 2026-09-22)
 
-**Channel:** email (constructed address — see `email_pattern:`). **Template:** `md-t3` from `docs/ib-outreach-templates.md`.
-**Subject (41 chars):** Equity derivatives sales - Seton Hall '29
-**Body: 107 words.** Target for this template: 75–90.
-**Send:** 2026-09-16, after 4:30pm ET. Never during market hours.
+**Subject:** Would you teach 20 students what a derivatives client is really buying
 
-> **VERIFY BEFORE SENDING:** No verification blocker. Your sheet says 'very knowledgable of products, lean into that' — this email does exactly that and stakes a view she can push back on. Be ready to defend it on the call.
+**Personal hook:** KENNETH'S OWN NOTE (sheet row 11): 'Very knowledgable of products, lean into that. Talk about your knowledge of FS & Fintech prods.' Converted from a 15-min ask (forbidden at md) to an HSF speaker invitation - one of the top few. Address CONSTRUCTED.
 
-> The observation in the opening sentence is written in Kenneth's voice but was
-> drafted, not formed by him. It is the sentence he will be asked to defend if
-> this person replies. Read it and either own it or change it — do not send a
-> view you cannot hold for ten minutes on a call.
+**Hook source:** Kenneth's hand-typed column, S&T Networking.xlsx row 11 - NO source URL
+
+> [!warning] ADDRESS IS CONSTRUCTED, NOT VERIFIED
+> `cate.clancy@jpmorgan.com` was built from a published firm format and has never been
+> observed. Confirm it before sending. A non-reply from a guessed address
+> may be a bounce, and a bounce scored as a rejection teaches the outreach
+> ledger the wrong thing about the message.
 
 ```
-Ms. Clancy —
+Cate -
 
-Equity derivatives sales looks to me like the one seat where product knowledge is the relationship — a client who can price it themselves is buying your read on flow, not your pricing.
+Cold note. Equity derivatives sales looks like the one seat where product knowledge is the relationship - a client who can price it himself is buying your read on flow, not your pricing.
 
-Sophomore at Seton Hall (Stillman), Math Finance '29 — sector coverage on our student fund, and two companies I built across financial services and fintech. Summer 2028 Markets is the target.
+I run the Hall Street Fund with one other student. Our analysts have priced an option in a spreadsheet and not one of them has had to sell one to somebody who did not want it.
 
-Not asking for a referral or a résumé read — 15 minutes on how much of the job is the product and how much is the flow.
-
-If you'd rather point me to someone on the desk, that works too.
+Would you be willing to speak to them about that gap? Any format, any month. A single line closes it if not.
 ```
 
-_Signature is appended by the transport (`signature` in st-emails.json) — it is
-deliberately NOT part of the body, or it would be sent twice._
+**Gate:** cleared `os/career/outreach` on 2026-09-22 as part of a 35-message batch (mean boilerplate share 5.1%).
+

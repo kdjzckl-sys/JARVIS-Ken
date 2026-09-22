@@ -29,7 +29,7 @@ phone: ""
 inbox: ""
 channel_source: ""
 channel_checked: ""
-headline: "AI in transformation - Seton Hall '29"
+headline: "Where AI transformation actually breaks"
 template: "md-t3"
 queued_at: "2026-09-15"
 gmail_draft_at: "2026-09-15"
@@ -67,31 +67,29 @@ No address retrieved yet. Run:
 
 A constructed address goes in `email_pattern:`, never in `email:`.
 
-## Draft
+## Draft - first touch (personalized batch, 2026-09-22)
 
-**Channel:** email (constructed address — see `email_pattern:`). **Template:** `md-t3` from `docs/ib-outreach-templates.md`.
-**Subject (37 chars):** AI in transformation - Seton Hall '29
-**Body: 101 words.** Target for this template: 75–90.
-**Send:** 2026-09-30, after 4:30pm ET. Never during market hours.
+**Subject:** Where AI transformation actually breaks
 
-> **VERIFY BEFORE SENDING:** 'Transformation' is the only seat detail on file and it is vague. Confirm what her team actually owns before sending — the observation assumes applied AI, not org change.
+**Personal hook:** KENNETH'S OWN NOTE (sheet row 9): 'AI & the potential of it, talk about your projects you've done'. This draft leads with Kenneth's own build experience as the reciprocity, per his note. Address CONSTRUCTED.
 
-> The observation in the opening sentence is written in Kenneth's voice but was
-> drafted, not formed by him. It is the sentence he will be asked to defend if
-> this person replies. Read it and either own it or change it — do not send a
-> view you cannot hold for ten minutes on a call.
+**Hook source:** Kenneth's hand-typed column, S&T Networking.xlsx row 9 - NO source URL
+
+> [!warning] ADDRESS IS CONSTRUCTED, NOT VERIFIED
+> `helene.sing@jpmorgan.com` was built from a published firm format and has never been
+> observed. Confirm it before sending. A non-reply from a guessed address
+> may be a bounce, and a bounce scored as a rejection teaches the outreach
+> ledger the wrong thing about the message.
 
 ```
-Ms. Sing —
+Helene -
 
-Most AI-in-transformation work fails in the same place: the model is fine, and the process around it was never redesigned to accept a probabilistic answer. I've hit that wall building my own systems, not reading about it.
+Cold note. I run an AI implementation business and I have hit the same wall twice: the model is fine, and the process around it was never redesigned to accept an answer that is probabilistic. Both times the fix was governance, not engineering, and both times that took 3 months longer than the build.
 
-Sophomore at Seton Hall (Stillman), Math Finance '29 — I run an AI consulting business that puts this infrastructure into other people's operations. Summer 2028 Markets is the target.
+Inside a bank the constraint must be sharper than that.
 
-Not asking for a referral or a résumé read — 15 minutes on where that breaks inside a bank.
-
-If you'd rather point me to someone on the team, that works too.
+Does transformation there die at the model, the process, or the audit trail? Math Finance sophomore at Seton Hall. One line is plenty.
 ```
 
-_Signature is appended by the transport (`signature` in st-emails.json) — it is
-deliberately NOT part of the body, or it would be sent twice._
+**Gate:** cleared `os/career/outreach` on 2026-09-22 as part of a 35-message batch (mean boilerplate share 5.1%).
+

@@ -1,0 +1,157 @@
+---
+name: Stephen M. Liberatore, CFA
+network: s-and-t
+tier: md
+entry: sourced
+role: "TITLE CONTESTED — see gate table. FIASI prints: Senior Managing Director/Head of ESG/Impact, Global Fixed Income, Nuveen. A second source reports Nuveen's own page prints: Portfolio Manager, Head of ESG/Impact, Global Fixed Income. NOT RESOLVED."
+firm: Nuveen
+how_kenneth_knows: ""
+how_met: cold
+status: cold
+sourced: 2026-08-26
+first_touch: ""
+planned_first_touch: 2026-09-08
+last_touch: ""
+next_touch: 2026-09-08
+priority: high
+pirate_overlap: false
+email: ""
+email_pattern: ""
+email_pattern_basis: ""
+linkedin: "https://www.linkedin.com/in/stephen-m-liberatore-cfa-837b45233/"
+phone: ""
+inbox: media-inquiries@nuveen.com
+channel: linkedin
+channel_source: "https://www.linkedin.com/in/stephen-m-liberatore-cfa-837b45233/"
+channel_verified: verified
+channel_checked: 2026-09-10
+email_source: ""
+email_verified: ""
+source_urls:
+  - https://fiasi.org/the-nuclear-renaissance-financing-the-global-expansion/
+  - https://fiasi.org/events/event/2026-09-25-the-nuclear-renaissance-financing-the-global-expansion-2/
+---
+
+# Stephen M. Liberatore, CFA
+
+## Gate fields
+
+| Field | Value |
+|---|---|
+| Full name | Stephen M. Liberatore, CFA |
+| Current firm | Nuveen |
+| Current seat | ⛔ **CONTESTED — two sources, two strings, and extro could not resolve it.** See below. |
+| Why-them | He is on a **named panel at a dated NYC event on September 25, 2026** — FIASI's *"The Nuclear Renaissance: Financing the Global Expansion,"* Panel II, *"Assessment of Material ESG Considerations."* He holds a genuine global fixed-income seat at a top-tier manager, which is the category the `s-and-t` lane is thinnest in, and the panel topic is a real capital-allocation problem a student can engage on its merits rather than as a career ask. |
+| Source URL | `https://fiasi.org/the-nuclear-renaissance-financing-the-global-expansion/` (agenda + roster, **retrieved by extro 2026-08-26**, page `dateModified: 2026-08-20`) + `https://fiasi.org/events/event/2026-09-25-the-nuclear-renaissance-financing-the-global-expansion-2/` (date + venue, retrieved 2026-08-26) |
+
+### ⛔ THE TITLE IS CONTESTED AND THE DRAFT ASSERTS NO TITLE AT ALL
+
+| Source | String |
+|---|---|
+| **FIASI agenda page**, retrieved by extro 2026-08-26, verbatim | *"Stephen Liberatore, CFA, **Senior Managing Director/Head of ESG/Impact, Global Fixed Income**, Nuveen"* |
+| **`nuveen.com/en-us/about-us/profiles/l/stephen-m-liberatore`**, reported by the sourcing pass as carrying a JSON-LD `jobTitle` | *"**Portfolio Manager**, Head of ESG/Impact, Global Fixed Income"* |
+
+**Extro attempted to corroborate the Nuveen page directly on 2026-08-26 and could not.**
+The page is a JS shell; a `curl` for `"jobTitle"` in the raw HTML **returned nothing**.
+**So the second string is reported, not retrieved by extro, and is recorded that way.**
+
+> **The two strings disagree on the most load-bearing word: "Senior Managing Director"
+> versus "Portfolio Manager."** Those are different jobs. This is the same failure class as
+> the Princeton Capital `Joseph N. Cajigal` / `Joseph A. Cajigal` conflict and the MBCNY
+> Stephen Siegel club-office trap — **a real person, real first-party pages, and a seat
+> string that would have been fabricated by picking one.**
+>
+> **The resolution is not to pick. It is to assert neither.** The draft below references
+> **the panel he is on**, which is printed unambiguously on a page extro retrieved itself,
+> and **names no title whatsoever.** This is the reference-the-remit-not-the-title
+> technique — fourth application, and the strongest case for it yet.
+
+**Event, verbatim, extro-retrieved 2026-08-26:**
+*"September 25, 2026"* · *"Time: 8:30 am – 1:00 pm"* · *"Location: Fordham University,
+McNally Amphitheater, 140 W 62nd St, NYC"* · *"Panel II: Assessment of Material ESG
+Considerations."*
+
+**Channel: none retrieved.** No email, dial or profile URL on either page. **Not inferred.**
+
+⚠ **`fiasi.org` returns HTTP 403 to WebFetch and HTTP 200 to `curl` with a browser
+user-agent.** It is a **UA block, not a wall.** Do not add it to the walled list —
+`sec.gov`, `cfany.org`, `ramirezam.com`, `guggenheiminvestments.com`, `sdmmag.com`,
+`globest.com` and `roi-nj.com` belong there; this one does not.
+
+## Why this person matters
+
+The `s-and-t` lane holds 62 files and remains structurally short of one thing: **people
+who currently manage money and trade it.** Liberatore is a fixed-income seat at Nuveen,
+and the panel he is on is about **how you underwrite a fifteen-year construction program
+in a bond that has to price today** — which is a real, hard, unsolved question rather
+than a career-advice question.
+
+**That distinction is the whole trade.** Every other cold `s-and-t` note in this CRM asks
+a senior person to explain their own career. This one asks about a live analytical problem
+they are about to stand on a stage and argue about. **A person answering the second
+question is thinking, not doing a favour.**
+
+## One-door check
+
+- **Nuveen: not in this CRM.** Clean.
+- **He holds the FIASI September 25 door.** `toby-shea.md` (Moody's Ratings) is on the same
+  agenda, on Panel I, and is entered `blocked_by: one-door-fiasi-liberatore-2026-08-26`
+  with no date. **Two cold notes into one four-and-a-half-hour room of roughly ten
+  panellists is the STANY mistake**, and it is being refused before it is made rather than
+  documented three passes later.
+
+## Touchpoints
+- 2026-08-26 — Sourced. Event date, venue and panel title retrieved first-party by extro via `curl` (WebFetch 403s this host). **Seat NOT resolved — two conflicting strings, recorded and unreconciled.** Draft written to assert no title. Channel unresolved and not inferred. Staged 2026-09-08. No contact made.
+
+## Draft — first touch (LinkedIn connection note, send 2026-09-08)
+
+**Channel: LinkedIn connection note. 286 characters** — derived with `len()` against the
+literal string below on 2026-08-26, before this number was typed.
+
+**Prerequisite to send: resolve the channel.** Find his profile via LinkedIn search. **Do
+not construct an `@nuveen.com` address.**
+
+⛔ **HARD CONSTRAINT ON ANY EDIT TO THIS DRAFT: do not add his title.** The note deliberately
+says *"you're on the ESG panel"* and nothing else. Two first-party-grade sources disagree on
+his title and the person most certain to notice a wrong one is him.
+
+**Why 2026-09-08 and not later.** The panel is **September 25**. Seventeen days out is far
+enough ahead that he is preparing rather than travelling, and it leaves room for a reply
+before the event.
+
+**Hook expiry: 2026-09-25 — HARD.** The note says *"Saw you're on the ESG panel at FIASI's
+nuclear financing session Sept 25"* — present tense, false the day after. **Practical
+send-by: 2026-09-19.** If it slips past that, do not send as written: the post-event version
+below is better anyway.
+
+**Follow-up trigger: no reply by 2026-09-25 → do not chase before the event.** Use the
+post-event note on **2026-10-01**.
+
+⛔ **SEND-BLOCKER FOUND 2026-09-08 — the note calls Kenneth a "Seton Hall freshman" and the
+CRM's own most-recently-derived fact says he is not.** `vina-reddy.md` records, first-party
+from `shu.edu/academics/academic-calendar.html` retrieved 2026-08-30, that **SHU classes began
+Monday 2026-08-31** and that *"second year"* is *"exactly true from 2026-08-31."* Kenneth is
+class of 2029. Two live drafts in this CRM therefore make contradictory claims about the same
+person on the same date, and both cannot be right.
+
+This file does **not** resolve it, because the resolution is Kenneth's: `CLAUDE.md` still
+describes him as a freshman, and an agent must not overwrite a self-description on inference.
+**But the word may not go out unexamined** — it is the second clause of the note, to a Senior
+Managing Director, and being wrong about your own year is the cheapest possible way to look
+careless. **Before sending: confirm the word, and if it changes, re-derive the character count
+against the new string (`les-00004`) — the current 286 has 14 characters of margin, and
+"sophomore" is one character shorter than "freshman" plus nothing else moves.**
+
+The rest of the note is unaffected: the panel reference, the question and the easy out all
+stand.
+
+> Stephen - cold note, no mutual. Seton Hall freshman, math finance. Saw you're on the ESG panel at FIASI's nuclear financing session Sept 25. The part I can't resolve on my own: how do you underwrite 15-year construction risk in a tenor that has to price today? Not asking for a meeting.
+
+### Post-event note — send 2026-10-01 if quiet, or use instead if the send slipped past 09-19
+
+> Stephen — I read the FIASI nuclear financing agenda rather than attending. The question I
+> was left with is the one Panel II seemed built around: whether a fifteen-year construction
+> program can be underwritten in a tenor that prices today, or whether the market is just
+> pricing the sponsor. If there's a short answer, I'd take it.
+>
+> Kenneth

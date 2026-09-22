@@ -30,6 +30,8 @@ email_verified: ""
 source_urls:
   - https://gabelli.com/team/ryuta-makino/
   - https://gabelli.com/contact/
+headline: "Semis: the capex question"
+queued_at: "2026-09-22"
 ---
 
 # Ryuta Makino
@@ -69,48 +71,25 @@ address. Direct line also published there: (914) 921-8382 — do not call before
 an email has gone out. LinkedIn is the fallback, not the default, because a
 retrieved address exists.
 
-## Draft — first touch (email, send 2026-09-09)
+## Draft - first touch (personalized batch, 2026-09-22)
 
-**Hook expiry: NONE.** Derived from the string: no month, no week, no event, no
-counting number. "Four years" is computed from a 2022 join date printed on his
-page and stays true through 2026.
+**Subject:** Semis: the capex question
 
-**Prerequisites to send: NONE.**
+**Personal hook:** NONE personal found. BA economics cum laude NYU, joined Gabelli 2022. WARNING: the Japan research whitepaper is a coverage assignment, NOT a heritage signal - never used as one.
 
-**Evidence:**
+**Hook source:** https://gabelli.com/team/ryuta-makino/
 
-- role — "Research Analyst", technology sector, semiconductors and software — https://gabelli.com/team/ryuta-makino/ (retrieved 2026-09-02)
-- work — Joined Gabelli in 2022; previously an intern at ARGA investment management — https://gabelli.com/team/ryuta-makino/ (retrieved 2026-09-02)
-- education — BA in economics, New York University, cum laude — https://gabelli.com/team/ryuta-makino/ (retrieved 2026-09-02)
-- channel — RMakino@gabelli.com and (914) 921-8382 printed on the same page — https://gabelli.com/team/ryuta-makino/ (retrieved 2026-09-02)
+```
+Ryuta -
 
-**Subject:** NYU econ to a Gabelli research seat — one question from a Seton Hall sophomore
+You cover semiconductors and semi cap equipment at Gabelli Funds, which means you have had to price the CHIPS Act twice - once as a subsidy and once as a capacity problem.
 
-> Ryuta —
->
-> Cold email, no mutual. Kenneth Lionel, B.S. Mathematical Finance at Seton Hall, class of '29, aiming at a markets seat — trading, or research on the buy side.
->
-> Your Gabelli page has you going NYU econ, an ARGA internship, then a research analyst seat covering semis and software in 2022. That's four years into exactly the seat I'm working toward, from someone close enough to remember how it happened.
->
-> One question, answerable in a line: what did you do in your second year that turned out to matter for landing the ARGA internship? If the honest answer is "nothing, the interview did the work," that's useful too.
->
-> No ask for time. A one-line reply beats a paragraph.
->
-> Kenneth Lionel
-> B.S. Mathematical Finance '29, Seton Hall
+The part I cannot resolve as a student: does domestic fab capacity change the cycle, or just change who owns the bottom of it?
 
-**Length:** ~120 words.
+Seton Hall, Math Finance, class of 2029. I backtested a 12-month momentum screen on the SOX this summer and it told me nothing useful, which is why I am asking a person. One line is plenty.
+```
 
-**Why 2026-09-09:** the day after the four s-and-t sends staged for 09-08
-(`jonathan-berg`, `joseph-saluzzi`, `phil-mackintosh`, `stephen-liberatore`) and
-clear of `michael-gormally` (09-05). No other cold s-and-t touch shares the day.
-
-**Trade check:** one question, about his path, sized to a sentence. Explicit
-"no ask for time." Fair.
-
-**Honesty check:** every fact is quoted from his own page. Claims no mutual, no
-event, no reading of his research (none was retrieved — do not add "I read your
-semis note" unless Kenneth actually has).
+**Gate:** cleared `os/career/outreach` on 2026-09-22 as part of a 35-message batch (mean boilerplate share 5.1%).
 
 ## Follow-up trigger
 

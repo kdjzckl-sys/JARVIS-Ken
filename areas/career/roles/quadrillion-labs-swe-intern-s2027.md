@@ -346,3 +346,11 @@ nobody tells you.** Live since **2026-07-24 — 38 days.**
   failure as a board that misses a deadline, in the other direction.** Nothing to do here.
 - 2026-09-06 - Re-verified live: Ashby `isListed: true`, published 2026-07-24 - **44 days live**
   at a twelve-person company filling one seat. Apply URL HTTP 200, canonical `applyUrl` matches.
+- 2026-09-22 - **RE-VERIFIED FIRST-PARTY, HELD - and it was checked because the new undated surface
+  flagged it.** `api.ashbyhq.com/posting-api/job-board/quadrillion-labs` returned **HTTP 200, 8 jobs**;
+  posting ID `a4acc44c-31ce-41a0-ab44-2500487b4d05` resolves with **`isListed: true`**, title
+  *"Software Engineering Intern (Summer 2027)"*, New York City. No close date published; unchanged.
+  > **This is the board's top-scoring role at 91 and it had gone 16 days with nobody opening the file.**
+  > That is the exact profile of Houlihan Lokey (87) and Optiver (80), both of which died unsurfaced in
+  > the prior week. It is fine. It was fine by luck, not by process, and `bin/career/undated.py` is the
+  > process.

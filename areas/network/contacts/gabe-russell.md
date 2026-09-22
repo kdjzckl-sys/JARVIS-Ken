@@ -31,6 +31,8 @@ blocked_by: ""
 source_urls:
   - https://roberts-ryan.com/gabe-russell/
   - https://roberts-ryan.com/roberts-ryan-team/
+headline: "Sociology into equity research"
+queued_at: "2026-09-22"
 ---
 
 # Gabe Russell
@@ -69,43 +71,25 @@ referral asked.
 `s-and-t` — 4–8 weeks, never faster. One follow-up maximum. If he replies,
 convert to a coffee — Red Bank is 50 minutes from campus, New York is a train.
 
-## Draft — first touch (email to the published address, send 2026-09-11)
+## Draft - first touch (personalized batch, 2026-09-22)
 
-**128 words.** **Hook expiry: NONE** — no date, no event, no counting number.
-**Prerequisites to send: NONE.** From Kenneth's Seton Hall address.
+**Subject:** Sociology into equity research
 
-**Evidence:**
+**Personal hook:** Firm bio: 'He earned a bachelor's degree in Sociology from Columbia University.' Began career in the firm's internship programme. USMC veteran (do not lead with service).
 
-- role — "Analyst", expertise "Research" — roberts-ryan.com/roberts-ryan-team/ and roberts-ryan.com/gabe-russell/ (retrieved 2026-09-04)
-- tie — "He began his career in the internship program at Roberts & Ryan." — his bio page (retrieved 2026-09-04)
-- work — USMC, then bachelor's in Sociology, Columbia University — his bio page (retrieved 2026-09-04)
-- channel — grussell@roberts-ryan.com printed on his bio page (retrieved 2026-09-04)
+**Hook source:** https://roberts-ryan.com/gabe-russell/
 
-**Subject:** Roberts & Ryan internship → analyst — one question from a Seton Hall sophomore
+```
+Gabe -
 
-> Gabe —
-> 
-> Cold email, no mutual. Kenneth Lionel, B.S. Mathematical Finance at Seton Hall, class of '29, aiming at a markets seat.
-> 
-> Your Roberts & Ryan page has you starting in the firm's internship program and now an Analyst on the research side, after the Marine Corps and Columbia. That's the one route into a broker-dealer that starts exactly where I'm standing.
-> 
-> One question, answerable in a line: what did you do inside the internship that made the analyst seat happen — or did the seat open first and the work followed? If the honest answer is "showed up and did the job," that's useful too.
-> 
-> If the next two weeks are crunched, no reply needed. I'll follow up once in a month and then leave it.
-> 
-> Kenneth
+A Columbia sociology degree under an equity research seat at Roberts & Ryan is not a combination I have run into before, and I am a Math Finance student who keeps being told the quantitative training is the whole job.
 
-**Why 2026-09-11:** a Friday with zero other touches staged (per-date sweep
-2026-09-04). Clear of the 09-08 cluster (5) and the 09-09/09-10 sends (Makino,
-Burns — both junior-band s-and-t touches; three junior-band asks in one week
-would read as a campaign if any two of them ever compared notes).
+So: did the sociology change how you read a management team, or is that a story people tell afterwards?
 
-**Trade check:** one question, about his path not his firm's business. No ask
-for time. The "no reply needed" line is a specific out, not a soft one.
+I am a sophomore at Seton Hall and I covered 10 names on our student fund. One line is plenty. 15 minutes if the answer is longer than that.
+```
 
-**Honesty check:** "no mutual" — true. "Marine Corps and Columbia" — both
-printed on his page. "Analyst on the research side" — the page's own words.
-"Sophomore" — Kenneth, class of '29, Fall 2026.
+**Gate:** cleared `os/career/outreach` on 2026-09-22 as part of a 35-message batch (mean boilerplate share 5.1%).
 
 ## Follow-up trigger
 

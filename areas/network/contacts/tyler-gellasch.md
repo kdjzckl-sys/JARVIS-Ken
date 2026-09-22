@@ -30,6 +30,8 @@ email_verified: ""
 source_urls:
   - https://healthymarkets.org/tyler-gellasch
   - https://healthymarkets.org/archives/3031
+headline: "Webster, and why market structure"
+queued_at: "2026-09-22"
 ---
 
 # Tyler Gellasch
@@ -112,40 +114,25 @@ the trade is honestly weak**, not because the person is uninteresting.
 
 - 2026-08-27 — Sourced by extro. Seat **"President and CEO"** verbatim from the org's own bio page and confirmed on a second page of the same site; prior roles (US Senate counsel, counsel to SEC Commissioner Kara M. Stein) recorded from the same page. ⛔ **Stale third-party title caught and rejected at sourcing** (a conference speaker page prints "Executive Director"). All five gate fields pass. **Channel not retrieved — unstaged deliberately** (`next_touch: ""`). No contact.
 
-## Draft — first touch (LinkedIn connection note) — UNSTAGED
+## Draft - first touch (personalized batch, 2026-09-22)
 
-**Channel:** LinkedIn connection request with note. **Prerequisite: Kenneth confirms the
-profile by name + organisation. Do NOT route via the Healthy Markets general inbox.**
+**Subject:** Webster, and why market structure
 
-**273 characters** (limit 300 including the note) — **derived with `len()` against the literal
-string below on 2026-08-27, before this number was typed.**
+**Personal hook:** Self-authored campaign bio: raised Webster NY; mother worked for the NY State Department of Labor for decades; father a Marine who struggled to find work as the region declined. Case Western BA 2000, Duke JD + MA Economics. Senate counsel to Sen. Carl Levin; helped draft Dodd-Frank. Coaches soccer. SOURCE IS A PARTISAN CAMPAIGN BIO - use the biography, stay entirely off the politics.
 
-✅ **Hook expiry: NONE — derived.** No month, no week, no year, no event, no statistic. The
-hook is **a thing he said**, and — as this CRM established fixing `peter-wakiyama.md` —
-**a thing someone said stays said.** This is now the default construction and it is used here
-by design rather than by repair.
+**Hook source:** https://uscdemocrats.com/category/committee/
 
-**Prerequisites to send: ONE** — the profile check. Both quoted fragments are his own published
-words on his own organisation's site.
+```
+Tyler -
 
-**Evidence:**
+You wrote that your mother spent decades at the New York State Department of Labor getting people work, in a region where your father could not find any. And then you left private practice for Senate staff after 2008.
 
-- seat — "President and CEO" of Healthy Markets Association — https://healthymarkets.org/tyler-gellasch (retrieved 2026-08-27)
-- work — Drafted key Dodd-Frank provisions as US Senate counsel; served as counsel to SEC Commissioner Kara M. Stein; launched Healthy Markets in 2015 — https://healthymarkets.org/tyler-gellasch (retrieved 2026-08-27)
-- view — On market-data latency and access: "Milliseconds matter in modern markets, and the president's social media posts move markets," and "When you have a market that looks like that, it looks rigged." — https://healthymarkets.org/archives/3031 (retrieved 2026-08-27)
-- ⚠ authorship — The organisation's publications page lists **no author names**. Do not attribute a report to him.
+Most people explain a market structure career with an intellectual answer. Yours is not that, which is why I believe it.
 
-> Tyler — Seton Hall '29, Math Finance, aiming at a markets seat. You said milliseconds matter and a market that looks like that looks rigged. I want to understand the mechanics well enough to have my own view rather than borrow yours. One question — two sentences is plenty.
+The question: does the Webster version of the argument ever actually land in a room at the Healthy Markets Association, or do you have to translate it? Two lines is plenty.
+```
 
-**Trade check.** **No time ask, no meeting, no intro.** And the note does something deliberate:
-it **quotes his position and then declines to adopt it.** *"Have my own view rather than borrow
-yours"* is the opposite of flattery and it is the strongest thing in the message — it signals a
-reader rather than a fan, which is what an advocate with a public position actually values and
-almost never receives from a student.
-
-**Honesty check.** Both quoted fragments are verbatim from his organisation's own site. **No
-mutual is claimed, no shared event, no school tie, no political alignment asserted.** The
-approach is cold and reads cold.
+**Gate:** cleared `os/career/outreach` on 2026-09-22 as part of a 35-message batch (mean boilerplate share 5.1%).
 
 ## Follow-up trigger
 

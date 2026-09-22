@@ -29,6 +29,8 @@ email_source: "https://amerivetsecurities.com/team-members/anselmo-reyes/"
 email_verified: 2026-09-17
 source_urls:
   - https://amerivetsecurities.com/team-members/anselmo-reyes/
+headline: "Free diving next to a Treasury algo desk"
+queued_at: "2026-09-22"
 ---
 
 # Anselmo Reyes
@@ -67,35 +69,25 @@ the hook; the service is context Kenneth holds and does not deploy.
 so `channel_verified: none`. AmeriVet's bio page prints no email and **none was
 constructed.** Kenneth resolves him by name + firm at send time.
 
-## Draft
+## Draft - first touch (personalized batch, 2026-09-22)
 
-**Person:** Anselmo Reyes · **Network:** `s-and-t` (tier `analyst`) ·
-**Channel:** LinkedIn connection note (resolve by name search)
-**Character count: 286** (`len()`-derived 2026-09-15, under the 300 ceiling).
-**Send date: 2027-03-03.** **Hook expiry: NONE** — the seat and the 2024
-graduation are standing facts, not a dated event. The phrase "two years out"
-is derived from a fixed date (May 2024) and is accurate through mid-2027;
-**if this slips past 2027-06, change it to "three years out."**
+**Subject:** Free diving next to a Treasury algo desk
+
+**Personal hook:** Firm bio states he enjoys 'fishing, hunting, kayaking, and free diving' and plays soccer, golf and tennis. USMC veteran, Long Island.
+
+**Hook source:** https://amerivetsecurities.com/team-members/anselmo-reyes/
 
 ```
-Anselmo - Kenneth, Seton Hall '29, Math Finance. You're two years out of undergrad and already on a Treasuries and algo desk at AmeriVet. That's the seat I'm aiming at for 2028. What actually got you there - the licenses, the degree, or something nobody advertises? Two lines is plenty.
+Anselmo -
+
+Your AmeriVet bio puts free diving beside algorithmic Treasury trading, which is a stranger pairing than most bios manage.
+
+The question I have is about the second one. On Treasuries, how much of the algorithm's job is executing and how much is deciding not to trade? From outside it looks like the second, and I expect that is wrong.
+
+Math Finance sophomore at Seton Hall. I ran a 10-name sector book this year. Two words back is a complete answer, or 15 minutes if you would rather talk.
 ```
 
-**Prerequisites to send:**
-1. Confirm the seat still reads *Trading Analyst, U.S. Treasuries and
-   Algorithmic Trading* — a two-years-out analyst is the most likely person in
-   this CRM to have moved.
-2. **One-door-per-house.** `jason-wong.md` is also at AmeriVet and is
-   deliberately **blocked behind this contact**. Reyes goes first; Wong does
-   not open until this thread has resolved one way or the other.
-
-**Follow-up trigger:** if no response by **2027-04-07** (five weeks), send once:
-
-```
-Anselmo - one follow-up and then I'll leave it. Still interested in how the Treasuries seat actually opened up for you. If it's easier to say "it was luck," that's a real answer too.
-```
-
-Then stop.
+**Gate:** cleared `os/career/outreach` on 2026-09-22 as part of a 35-message batch (mean boilerplate share 5.1%).
 
 ## Touchpoints
 - 2026-09-15 — Sourced from AmeriVet's own team page. Nothing sent.

@@ -434,4 +434,19 @@ returned.** Do not paper over it — they will find out in fifteen seconds.
 - 2026-09-21 — **ATS gate re-run on BUYSIDE-SELLSIDE** (the variant actually attached) against the posting
   text retrieved today. Hard checks pass, exit 0. **The prior verdict had been measured on FINANCE.**
 - 2026-09-21 — **Contradictory attach instruction removed** from the packet body.
-
+- 2026-09-22 - **STILL SUBMITTABLE TODAY. The countdown reads `"12 hours left to apply"` and
+  `canApply: true`.** Retrieved this morning from the TIAA Workday CXS record, the same field read on 09-19
+  (*"3 days left"*) and 09-21 (*"1 day left"*). `endDate` is unchanged at **2026-09-23**.
+  > ### The one-day offset is no longer a rule of thumb. It has a mechanism, and the mechanism is midnight.
+  > The 09-21 pass adopted *"where Workday publishes both, the countdown is the deadline and `endDate` is
+  > the ceiling"* from two same-direction observations on two tenants. **Today's reading explains why.**
+  > A countdown of **12 hours** against an `endDate` of **2026-09-23** means the requisition expires
+  > around **23:00-24:00 ET on 2026-09-22** - i.e. `endDate` is the MIDNIGHT BOUNDARY that opens 09-23,
+  > so the last day on which a human can actually submit is the day before it.
+  >
+  > **That converts an empirical offset into a derivation**, and a derived rule survives a tenant that
+  > publishes only `endDate`: read it as midnight-opening, and the operative last day is `endDate - 1`.
+  > The board had been carrying this as a caution, then as a date. **It is now a reason.**
+  **Third convergent reading, three separate days, on a control that decrements.** Nothing moved.
+  **This is the eighth-day-of-life item and it is blocked on one click.** ~20 minutes, most of which is
+  creating the TIAA Workday account.

@@ -1,0 +1,126 @@
+---
+name: Océane Payne
+network: s-and-t
+tier: associate
+entry: sourced
+role: Assistant Vice President, Municipal Finance, Blaylock Van, LLC
+firm: Blaylock Van, LLC (New York, NY)
+how_kenneth_knows: ""
+how_met: cold
+status: cold
+sourced: 2026-09-19
+first_touch: ""
+planned_first_touch: 2026-12-14
+last_touch: ""
+next_touch: 2026-12-14
+priority: medium
+pirate_overlap: false
+email: ""
+email_pattern: ""
+email_pattern_basis: ""
+linkedin: https://www.linkedin.com/in/oceane-payne/
+phone: ""
+inbox: ""
+channel: linkedin
+channel_source: "Public LinkedIn profile URL returned by web search 2026-09-19 with no login. Result title read verbatim: 'Oceane Payne - Analyst - Blaylock Van, LLC' - name and firm match the first-party roster."
+channel_verified: verified
+channel_checked: 2026-09-19
+email_source: ""
+email_verified: ""
+source_urls:
+  - https://blaylockvan.com/about-us/
+---
+
+# Océane Payne
+
+## Gate fields - all five PASS
+
+| Field | Value |
+|---|---|
+| Full name | Océane Payne |
+| Current firm | Blaylock Van, LLC - New York, NY |
+| Current seat | **"Assistant Vice President"**, listed under **Municipal Finance** - verbatim from Blaylock Van's own About Us roster, retrieved 2026-09-19. |
+| Why-them | Blaylock Van is **the oldest continuously operating African-American-owned banking firm in the US** and runs municipal, debt and equity underwriting alongside sales and trading out of one small New York shop. She is one of only two sub-VP seats the firm prints on its entire municipal desk. A junior on a boutique syndicate desk can answer the exact question a league table never will - why an issuer hires a boutique at all. |
+| Source URL | `https://blaylockvan.com/about-us/` - first-party, retrieved 2026-09-19, prints name + rank + group together. |
+
+## Tier derivation - the AVP problem, derived DOWNWARD
+
+Her printed rank is **Assistant Vice President**, which `contacts/README.md`
+does not enumerate. Per the standing rule, derived **downward**: AVP is
+explicitly *assistant to* the VP rank, not a variant of it, so she enters
+`associate`, not `vp`. This matches the ruling already recorded in `state.md`
+for `mark-janiak.md`.
+
+**Corroborating, not contradicting:** the public LinkedIn result title reads
+"Analyst", one rung below the firm's own printed AVP. Both readings are junior;
+`tier: associate` sits between a printed AVP and a self-described Analyst, and
+**neither rank is asserted in the outgoing note.**
+
+## Channel - CHANNEL-LIVE
+
+`https://www.linkedin.com/in/oceane-payne/`, returned by public web search
+2026-09-19, **no login, no automation**. Profile page deliberately not fetched;
+Kenneth confirms the seat with his own eyes at send time.
+
+**No email recorded, none constructed.** Aggregator pages surfaced a
+`***@brv-llc.com` shape for several Blaylock Van staff. **That is a pattern, not
+a retrieval, and it does not enter this file in any field** (`les-00019`).
+
+## Why this person matters
+
+**The trade.** One question, two lines, no calendar time, no ask for status.
+Kenneth gives a question that only makes sense if he already understands what a
+boutique syndicate desk does differently - which is the whole point.
+
+**Honest lane note.** Municipal finance at a boutique is not a bulge-bracket
+trading floor and she cannot advocate into one. The value is a genuine
+junior-tier relationship in New York fixed income that compounds over a decade.
+
+## Draft
+
+**Person:** Océane Payne - **Network:** `s-and-t` (tier `associate`) -
+**Channel:** LinkedIn connection note - **Character count: 267**
+(`len()`-derived against the literal string below on 2026-09-19).
+**Send date: 2026-12-14.** **Hook expiry: NONE.**
+
+```
+Oceane - Kenneth, Seton Hall '29, Math Finance. You're on Blaylock Van's municipal finance desk. I want to understand why an issuer picks a boutique over a bulge syndicate, and I'd rather ask someone doing the work than read another league table. Two lines is plenty.
+```
+
+The note addresses her **desk, not her rank** - deliberate, because the firm
+roster and her own profile disagree by one rung and getting a title wrong in a
+cold note is unrecoverable. The unaccented "Oceane" is used because the LinkedIn
+compose box mangles diacritics inconsistently; Kenneth may restore the accent by
+hand if the profile shows it.
+
+**Prerequisites to send:** NONE.
+
+**Follow-up trigger:** **21 days after the note is actually sent, capped at
+2027-01-25** (`les-00020`).
+
+```
+Oceane - following up once. Still curious what tips an issuer toward a boutique syndicate. If that's not something you put in writing, no problem, I'll stop here.
+```
+
+Then stop.
+
+## Touchpoints
+- 2026-09-19 - Sourced from Blaylock Van's first-party About Us roster; public LinkedIn URL retrieved by search, no login. Nothing sent.
+
+## Notes
+
+**Same-house rule.** Blaylock Van gets one door and this is it. Rejected on the
+same roster and recorded so a later pass does not re-spend: **Anesi Ojior**
+(`Analyst`, Municipal Finance) - clean gate and a public LinkedIn URL exists,
+but search placed him in **Oakland, CA**, a materially worse fit than a New York
+seat for a NJ student, and the house was already spent; **Timothy O'Brien**
+(`Executive Director, Fixed Income Sales & Trading`) and the twelve
+`Senior Vice President` seats on the Sales & Trading desk - all `vp`-or-above
+with no retrievable channel; the Corporate Strategic Advisory analysts
+(Thakkar, Nyakundi, Tendwa, Louis, Mugo, Deshraju) - advisory, not markets.
+
+**Blaylock Van prints zero email addresses on its roster.** The one channel into
+this house is the one above.
+
+**Spacing:** ten weeks behind `autumn-qiu.md`, the other municipal junior
+sourced the same day, so the two notes never co-occur (`les-00007`).

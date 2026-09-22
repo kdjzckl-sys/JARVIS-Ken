@@ -24,7 +24,7 @@ ats: "pass (2026-09-08) — FINANCE variant, all 5 hard checks green, exit 0. Co
 reviewed: ""
 sourced: 2026-09-08
 applied: ""
-revisit: 2026-09-22
+revisit: 2026-10-13
 ---
 
 # PGIM — 2027 Public and Private Credit, Sophomore Externship Program
@@ -313,3 +313,16 @@ the reason he is applying rather than as experience he already has.
   approves from, and it was written for a **recorded** answer that cannot be retracted.
 - 2026-09-10 — **Requisition re-verified first-party.** HTTP 200, `canApply: true`, `endDate` still
   null. Nothing moved on dates or eligibility.
+- 2026-09-22 - **REVISIT DUE TODAY, ACTIONED - AND THE REQUISITION WAS RE-POSTED YESTERDAY.**
+  Workday CXS record **HTTP 200**, `jobReqId R-124932`, `canApply: true`, `endDate: None`,
+  `timeLeftToApply: None` - **no close date published, confirming `closes: rolling` first-party.**
+  > ### `startDate` moved from 2026-08-31 to **2026-09-21**, and the board reads *"Posted Yesterday."*
+  > Same requisition ID, new start date. **A re-post three weeks into a window usually means the
+  > first round did not fill** - which is good news for a rolling application and is the single most
+  > actionable fact on this file. It also means the role is fresher, not staler, than its 12-day
+  > staleness reading suggested.
+  **Eligibility unchanged and still his**; this is the *Sophomore Externship* track, not the
+  *Internship Program* track that closes next week for the class of 2028 - see
+  `roles/pgim-prudential-2027-internship-cohort.md`, where five sibling requisitions were killed
+  today on a graduation window one year off his.
+  `revisit: 2026-10-13`.

@@ -29,6 +29,8 @@ email_source: "https://www.clking.com/fixed-income/syndicate/"
 email_verified: 2026-09-17
 source_urls:
   - https://www.clking.com/about/team/
+headline: "Siena, First Albany, C.L. King - the whole career in one region"
+queued_at: "2026-09-22"
 ---
 
 # Laurie McMullen
@@ -86,35 +88,25 @@ is not decided by a thousand-résumé screen.
 so `channel_verified: none`. C.L. King's team page publishes **no individual
 email addresses and no direct phones** — and **none was constructed**.
 
-## Draft
+## Draft - first touch (personalized batch, 2026-09-22)
 
-**Person:** Laurie McMullen · **Network:** `s-and-t` (tier `vp`) ·
-**Channel:** LinkedIn connection note (resolve by name search)
-**Character count: 282** (`len()`-derived 2026-09-16, under the 300 ceiling).
-**Send date: 2027-05-12.** **Hook expiry: NONE** — Siena, the syndicate seat
-and the 2015 start date are standing facts, not a dated event.
+**Subject:** Siena, First Albany, C.L. King - the whole career in one region
 
-```
-Laurie - Kenneth, Seton Hall '29, Math Finance. Siena into fixed income sales and trading, now running CL King's FI syndicate - that's a non-target path onto a desk, which is the one I'm on. I'm aiming at S&T for Summer 2028. What got you taken seriously early? Two lines is plenty.
-```
+**Personal hook:** Firm bio, complete: '25+ years fixed income sales and trading, joining CL King in 2015. Former salesperson and trader at Raymond James and First Albany Capital. BS in Finance from Siena College.' NOTE: Siena is a MAAC basketball school but she has NEVER mentioned basketball - do not imply it.
 
-**Prerequisites to send:**
-1. **Re-confirm the printed title before sending.** It is the only field in the
-   gate that is not self-evidently durable, and the send date is eight months
-   out.
-2. **One-door-per-house.** C.L. King is a **free house** as of 2026-09-16 — no
-   other contact in the CRM carries it. Two other C.L. King people were
-   deliberately left out to preserve that (see Notes). Neither opens until
-   this thread has resolved one way or the other.
-
-**Follow-up trigger:** if no response by **2027-06-16** (five weeks), send once
-(167 characters):
+**Hook source:** https://www.clking.com/about/team/
 
 ```
-Laurie - one more and then I'll stop. Still interested in what made the difference early, coming from a school nobody was recruiting at. Even one line is worth having.
+Laurie -
+
+Siena to First Albany to C.L. King is an entire fixed income career inside the Capital Region, which is rarer than it sounds - most of the people I read about treat Albany as a stop.
+
+The question that interests me: does staying in one market change who picks up the phone, or is that sentimental?
+
+Math Finance sophomore at Seton Hall, class of 2029, aiming at a sales and trading seat. I would rather understand the relationship half early. One line is plenty, and no reply needed if it is a bad week.
 ```
 
-Then stop.
+**Gate:** cleared `os/career/outreach` on 2026-09-22 as part of a 35-message batch (mean boilerplate share 5.1%).
 
 ## ⚠ Date placement — the open question, NOT resolved here
 

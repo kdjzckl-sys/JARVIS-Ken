@@ -259,4 +259,13 @@ is a form and a conversation.
   unchanged and corroborates it: case assigned **October 2, 2026**, presentations due **October 12,
   2026**, finalists notified **October 26, 2026**. A registration deadline sitting one day before a
   published assignment date is structurally self-consistent, which is stronger than a bare date.
-
+- 2026-09-22 - **HELD. Re-verified first-party from Point72's own Greenhouse record**
+  (`boards-api.greenhouse.io/v1/boards/point72/jobs/8726366002`, **HTTP 200**, `updated_at 2026-09-15`).
+  Verbatim: *"The deadline for registration is **October 1, 2026**."*
+  **Eligibility re-read, and it is doubly explicit:** *"All team members must be in their first or second
+  year of university (no third-year or higher students are eligible)."* and *"Students graduating outside
+  the December 2028-July 2030 eligibility window are not eligible."* He is a second-year graduating May
+  2029. Clears both.
+  **Also re-confirmed, and it is the part that actually costs time:** *"Teams must submit their presentation
+  by **October 12, 2026**."* **Registration is the 10-01 deadline; the work is the 10-12 one**, and the real
+  lead time on this item is recruiting two to four Seton Hall teammates, not filling in the form.

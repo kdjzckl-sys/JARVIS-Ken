@@ -237,3 +237,8 @@ deliberate — the posting names HubSpot/Salesforce/Zapier/Airtable and he has u
   Alto-vs-New-Jersey location, and a why-Simular paragraph. **F-1 answer changed "Not sure" →
   "No"** — the reviewer was right that "Not sure" from someone who is sure is the only one of
   the three that is actually false. Revised once and shipped.
+- 2026-09-22 - **RE-VERIFIED, HELD.** Ashby board 200 / 22 jobs; ID
+  `0597dd82-d5e7-4d3d-b434-7396a81c91d4` **`isListed: true`**, *"GTM Intern, Growth Operations"*, Palo Alto.
+  **Matched by ID, not by title, and that mattered:** the same board also lists a *"GTM Intern, Strategy &
+  ..."* seat. Two near-identical intern titles on one board is precisely the shape of `les-00008`, where a
+  lookalike requisition silently absorbs another's filing.

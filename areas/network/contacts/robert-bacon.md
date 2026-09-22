@@ -30,6 +30,8 @@ email_verified: 2026-09-22
 source_urls:
   - https://www.castleoaklp.com/team/robert-bacon
   - https://www.castleoaklp.com/sitemap.xml
+headline: "Leaving UBS GCM for a boutique"
+queued_at: "2026-09-22"
 ---
 
 # Robert Bacon
@@ -106,48 +108,25 @@ technical specialism a sophomore can ask a real question about, and (b) Howard
 University, not a target school — he is likelier than most EVPs to answer a kid
 from Seton Hall.
 
-## Draft
+## Draft - first touch (personalized batch, 2026-09-22)
 
-**Person:** Robert Bacon — **Network:** `s-and-t` (tier `md`) — **Channel:**
-**EMAIL** to `rbacon@castleoaklp.com` (not LinkedIn — no profile was retrieved,
-and a first-party published address is the better door). **Not a LinkedIn
-connection note, so the 300-character ceiling does not apply.** Body is
-**109 words / 676 characters**, both recomputed with `len()` against the literal
-string below on 2026-09-22 *after* the last edit to that string (`les-00021` —
-a printed count is only true if it was re-derived from the text as it now stands).
-**Send date: 2026-10-16.** **Hook expiry: NONE** — every fact referenced is a
-standing line in his own bio, with no dated event and no seasonal clock.
+**Subject:** Leaving UBS GCM for a boutique
 
-**Subject:** `Funding-side question from a Seton Hall sophomore`
+**Personal hook:** Firm bio: 'Bachelors Degree in Finance from Howard University'; 20+ years; Director at UBS Investment Bank, Global Capital Markets - Treasury/Funding; joined CastleOak as MD Head of Capital Markets & Syndicate, made Partner/EVP 2022. NOTE: Howard is an HBCU but attending it is NOT a self-identification statement - not used as one. SEVERE same-name risk (a congressman, others).
+
+**Hook source:** https://www.castleoaklp.com/team/robert-bacon
 
 ```
-Robert —
+Robert -
 
-Kenneth Lionel, Seton Hall '29, Math Finance. Cold note, no mutual connection, and nothing attached to it.
+You ran treasury and funding inside UBS's global capital markets and then went to CastleOak Securities to head capital markets and syndicate. People usually describe that move in terms of what they gave up.
 
-Your bio says most of your career was spent on the funding side for North American financial institutions — treasury and funding strategy, structured products, debt repurchases — before capital markets and syndicate at CastleOak. That corner of markets is in none of my coursework and none of the interview guides.
+What I want to know is the other direction: what can that seat do that the bulge-bracket one could not?
 
-One question: what does a bank's own funding decision actually hinge on that people outside the treasury desk consistently get wrong?
-
-Two or three sentences whenever you have them is plenty. I'm two years out from applying anywhere.
-
-Kenneth
+I am a Math Finance sophomore at Seton Hall aiming at sales and trading, and every piece of advice I get assumes bigger is the goal. One line is plenty and it would change how I think about it.
 ```
 
-**Prerequisites to send:** NONE. The address is retrieved, the seat is
-first-party, the hook does not expire.
-
-**Follow-up trigger:** **21 days after the email is actually sent, capped at
-2026-11-20.** Written relative to the real send event, never to the planned
-date (`les-00020`) — if 10-16 slips, the chase slips with it and dies at the cap.
-
-```
-Robert — one follow-up and then I'll stop. Still curious what outsiders get wrong about a bank's funding decision. If it isn't a question you'd answer in writing, no problem at all.
-
-Kenneth
-```
-
-Then stop. No third touch on a cold first contact.
+**Gate:** cleared `os/career/outreach` on 2026-09-22 as part of a 35-message batch (mean boilerplate share 5.1%).
 
 ## Touchpoints
 - 2026-09-22 — Sourced from CastleOak's first-party bio page. Title and bio read verbatim; email read out of the page's own JSON-LD. Nothing sent.

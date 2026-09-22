@@ -1,0 +1,121 @@
+---
+name: Matthew Burns, CFA
+network: s-and-t
+tier: analyst
+entry: sourced
+role: Fixed Income Analyst — Hamlin Capital Management (high-yield municipal bonds)
+firm: Hamlin Capital Management, LLC (New York, NY)
+how_kenneth_knows: ""
+how_met: cold
+status: cold
+sourced: 2026-09-02
+first_touch: ""
+planned_first_touch: 2026-09-10
+last_touch: ""
+next_touch: 2026-09-10
+priority: medium
+pirate_overlap: false
+email: mburns@hamlincm.com
+email_pattern: ""
+email_pattern_basis: ""
+linkedin: ""
+phone: (212) 752-8777
+inbox: ""
+channel: email
+channel_source: "https://hamlincm.com/about/team/"
+channel_verified: verified
+channel_checked: 2026-09-10
+email_source: ""
+email_verified: ""
+source_urls:
+  - https://hamlincm.com/about/team/
+  - https://hamlincm.com/contact/
+---
+
+# Matthew Burns, CFA
+
+## Gate fields — all five PASS
+
+| Field | Value |
+|---|---|
+| Full name | Matthew Burns, CFA |
+| Current firm | Hamlin Capital Management, LLC — 640 Fifth Avenue, 11th Floor, New York, NY 10019 (contact page, retrieved 2026-09-02) |
+| Current seat | **"Fixed Income Analyst"** — verbatim from the firm's team page, retrieved 2026-09-02; bio: *"joined Hamlin in June 2024. His responsibilities at Hamlin include credit analysis on existing and prospective fixed income investments, as well as research and monitoring of municipal credit sectors."* |
+| Why-them | Two years into a high-yield municipal credit seat at a boutique buy-side manager in Manhattan, with the CFA already held — the junior credit band the lane lacks, and the closest live analogue to the credit thread `chris-droussiotis.md` opens on campus. |
+| Source URL | `hamlincm.com/about/team/` (retrieved 2026-09-02; bios inline, names do not link to separate pages) + `hamlincm.com/contact/` (retrieved 2026-09-02) |
+
+## Why this person matters
+
+Hamlin runs equity-income and high-yield municipal strategies from 640 Fifth
+Avenue. Its fixed-income team lists four analysts; Burns is the most recent hire
+(June 2024) with a CFA, which means he came in with credit work already behind
+him — the question that matters to a sophomore is which of those two things got
+him the seat. The trade: one question that costs a sentence and that a
+two-years-in analyst rarely gets asked. No time requested.
+
+## Cadence
+
+`s-and-t` — 4–8 weeks. One follow-up maximum.
+
+## Channel
+
+**LinkedIn connection note.** Hamlin publishes no individual emails; **do not
+construct a `@hamlincm.com` pattern.** Firm switchboard, first-party:
+(212) 752-8777. Destination test: "Matthew Burns" is a common name — **confirm
+"Hamlin Capital Management" and "CFA" on the profile before sending.** That is a
+one-glance check, but it is the one place a wrong click is possible.
+
+## Draft — first touch (LinkedIn connection note, send 2026-09-10)
+
+**277 characters** (limit 300) — derived with `len()` against the literal string
+below on 2026-09-02, before this number was written.
+
+**Hook expiry: NONE.** Derived from the string: "June 2024" is a printed join
+date, not a window; "two years out" is computed from it and stays true through
+mid-2027 — re-check the phrase if this is still unsent in 2027.
+
+**Prerequisites to send: NONE.**
+
+**Evidence:**
+
+- role — "Fixed Income Analyst"; joined June 2024; credit analysis and municipal credit sector monitoring — https://hamlincm.com/about/team/ (retrieved 2026-09-02)
+- firm — 640 Fifth Avenue, 11th Floor, New York, NY 10019 — https://hamlincm.com/contact/ (retrieved 2026-09-02)
+- team — Fixed-income team listed as Joseph J. Bridy (Partner and PM), Parker B. Stitzer (Partner and Analyst), Dennis Lam, Nathaniel P. Fierstein, Parker E. Stitzer, Matthew Burns — https://hamlincm.com/about/team/ (retrieved 2026-09-02)
+
+> Matthew — cold note, no mutual. Stillman '29, Math Finance, NJ, aiming at fixed income. You joined Hamlin's high-yield muni team in June 2024 with the CFA already done. One question: for someone two years out, is the charter what got you the seat, or the credit work before it?
+
+**Why 2026-09-10:** the day after `ryuta-makino` (09-09) and two days after the
+four s-and-t sends on 09-08. No other cold s-and-t touch shares the day.
+
+**Trade check:** one question, about his path, answerable in a line. No meeting,
+no referral. Fair.
+
+**Honesty check:** "with the CFA already done" is inferred from the CFA
+designation printed beside his name and a June 2024 join date — the page does not
+state when he earned it. If Kenneth wants zero inference, cut to "with the CFA."
+Claims no mutual, no event, no prior contact.
+
+## Follow-up trigger
+
+**If the connection is accepted and no reply 14 days after the note goes out**,
+one DM (≤100 words), then stop:
+
+> Matthew — following up once, then I'll leave it. Narrower: is there one thing
+> a second-year should be doing now that shows up later in a credit interview, or
+> is it all the internship? If it's the internship, I'd rather know and stop
+> optimising the rest.
+
+**If not accepted 6 weeks after the note goes out** — do not re-request. Park.
+
+**If he replies:** 24-hour rule, then a six-week update on what Kenneth did with
+it. Coffee near 57th and Fifth is the conversion.
+
+## Touchpoints
+
+- 2026-09-02 — Sourced by extro from Hamlin's own team page (seat verbatim, bio inline) and contact page (address). All five gate fields pass. LinkedIn note written, 277 characters by `len()`, staged 2026-09-10, `Prerequisites: NONE`, `Hook expiry: NONE`. No contact made.
+
+## Notes
+
+- ⛔ **One door per house — Hamlin Capital Management.** Recorded, not entered: Parker E. Stitzer (Fixed Income Analyst, June 2023 — shares a surname with the managing partner and a partner-analyst; the why-them is weaker), Ross B. Gabrielson, CFA (Equity Analyst, April 2024, ex-BBH PM — not the junior band), Riggs McDermott, CFA (Associate, equity team, Dec 2019). Do not approach any of them until this thread resolves.
+- Do not assert AUM or fund performance — none retrieved first-party.
+- Nothing from any aggregator was used.

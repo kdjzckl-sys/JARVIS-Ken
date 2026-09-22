@@ -306,3 +306,19 @@ and retrieval layer"* and *"Built the agent and retrieval layers myself"* (no re
   unchanged and complete. **Still OFF the queue under the 08-12 pull rule** - no submission
   since the last pass, so the pull did not fire.
 - 2026-08-24 - Re-verified LIVE first-party on the Workstream posting. Still open, no deadline stated, title and location unchanged. Requirements re-quoted verbatim and unchanged: **"Currently enrolled at a top-tier university"** and **"Experience building software applications/infrastructure and/or AI/ML models."** Class-year language re-confirmed **absent** (`stated: none`). **Apply URL CORRECTED per lesson les-00001** - the board carried the posting URL; the application form is `.../apply?locale=en`. Score unchanged at **80**, pull #3.
+- 2026-09-22 - **RE-VERIFIED WITH TWO CONTROLS, HELD - and it pays,
+  which was not previously on this file.** The Workstream posting returns **HTTP 200** with the embedded
+  position object reading **`"status":"published"`, `"access":"public"`, and
+  `"rate_of_pay":"$1000.00 - $6000.00 per month"`**; the full application form renders (resume upload,
+  essay questions, academic history, submit).
+  **Controls, in both directions:** the same URL with a corrupted digest key returns a 10,131-byte page
+  reading *"This position is no longer available"* - so **the site HAS explicit closure copy and this
+  posting is not showing it**; and the HOF careers index `workstream.us/j/b3ae1199/hof-capital` **HTTP 200
+  lists this exact role** alongside "Venture Capital Analyst".
+  **One honest caveat, unresolved:** the title says **Fall 2026** and it is 2026-09-22, so the term is
+  already underway. **The page states no deadline and shows no closure state, so nothing is inferred** - but
+  "published" is not the same as "still recruiting for this term". That is his risk to take on a rolling
+  form. **Worth the fifteen minutes; not worth a queue slot.**
+  *(A token scan found the strings "expired." and "position is closed" in the raw HTML. Both are inert
+  entries in Workstream's i18n translation dictionary, not live page state. Recorded so a future pass does
+  not rediscover them and mis-read them as a closure.)*

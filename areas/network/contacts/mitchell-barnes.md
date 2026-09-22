@@ -30,6 +30,8 @@ email_verified: ""
 blocked_by: yelena-shulyatyeva.md
 source_urls:
   - https://www.conference-board.org/bio/mitchell-barnes
+headline: "The CFA that went to Brookings instead"
+queued_at: "2026-09-22"
 ---
 
 # Mitchell Barnes
@@ -93,3 +95,23 @@ students do not.
 ## Touchpoints
 
 - 2026-08-11 — Sourced by extro from his first-party Conference Board bio page. All five gate fields pass. **Entered GATED on one-door collision with `yelena-shulyatyeva.md`; no draft written.** No contact made.
+## Draft - first touch (personalized batch, 2026-09-22)
+
+**Subject:** The CFA that went to Brookings instead
+
+**Personal hook:** NONE personal found. BS Finance + MA International Business (Florida), MS Applied Economics (GWU), CFA. Hamilton Project then Conference Board. Unmined surface: X @MitchellLBarnes (402).
+
+**Hook source:** https://www.hamiltonproject.org/people/mitchell-barnes/
+
+```
+Mitchell -
+
+You earned the CFA inside regulatory policy at Bank of America and then went to the Hamilton Project and The Conference Board rather than to a desk. I am a Math Finance sophomore deciding between exactly those two directions, so I would rather ask you than guess.
+
+Narrow version: does the charter do any work in a policy seat, or is it a credential you stopped using the day you got there?
+
+One line is a complete answer.
+```
+
+**Gate:** cleared `os/career/outreach` on 2026-09-22 as part of a 35-message batch (mean boilerplate share 5.1%).
+

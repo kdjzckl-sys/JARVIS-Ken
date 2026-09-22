@@ -145,7 +145,7 @@ Each of these was a recommendation on 2026-09-18. Three of the four are now writ
 |---|---|---|
 | `[ mailing address ]` | **filled** — Alice L. Walton Foundation, P.O. Box 1860, Bentonville, Arkansas 72712 | ALWF Form 990 address, corroborated on Cause IQ and GuideStar. Foundation phone (479) 464-1570 |
 | `[ email ]` | **filled** — rb.masterpiecesoftheearth@gmail.com | Footer of Berger's own site, `masterpiecesoftheearth.world/legacy/`. Rendered lowercase; the footer is otherwise uppercase |
-| `[ telephone ]` | **still blank** | No phone published on either of his domains. His to supply, and not something to source from a people-search |
+| `[ telephone ]` | **removed from the letter, 2026-09-22** | No phone published on either domain or in the press, and not something to source from a people-search. Rather than mail a visible hole, the line came out of the footer. Goes back if he supplies one |
 | `[ size · weight · number of terminations ]` | **still blank, deliberately** | Only Berger has these. Inventing plausible numbers for a specific physical object in a gift offer is the one thing this whole folder exists to prevent |
 
 Two notes on what got filled.
@@ -247,3 +247,42 @@ Kenneth read both PDFs and called it: **the photographs belong in the letter, no
 5. **The letter PDF is 5.9MB now**, because the clipping is a 5MB PNG. That is fine for printing and it is the reason the email gate in `08-email-artoffers.md` still says attach nothing to the first email.
 
 **The package is one document: four pages, both photographs on it.** The gate is unchanged — `NOT SENDABLE` on the specimen's numbers and the Harvard line — and the blank now shows in two places on the page, in the second paragraph and under the photograph of the object it describes.
+
+---
+
+## What changed on 2026-09-22 — fourth pass, back to two pages
+
+Kenneth: **make it 2 pages.** It is two pages, with both photographs still on it. Here is exactly what that cost, because it is not free and the folder should not pretend otherwise.
+
+1. **The measure went back to 91 characters.** v9 set the letter at 11pt on a 5.0in column, measured at **67 characters per line** — the band that reads comfortably. Two pages carrying two photographs does not leave room for that column. v10 is 10pt on 6.2in, which measures **91**. That is the whole of the cost and it is a real one: it is the same setting the 09-22 README called "a business memo, not correspondence," and that sentence was accurate. **Nothing was cut from the letter to reach two pages** — all 815 words are intact, and so are both images.
+2. **The photographs sit side by side now, not stacked.** Measured by binary search against the renderer: two pages at 10pt leave **2.86in** of vertical room. Stacked at the measure the two figures need **5.9in**. Side by side they need 2.6in. There was no third option that kept both images and two pages.
+3. **The images are set to a common height, not a common width.** 1.85in each — the largest that holds two pages, found by sweep, not by eye. Their aspect ratios differ (1368×1026 and 2016×1314), so matching widths would have staggered them. Widths are stated in the stylesheet rather than inferred, so each caption rule stops where its photograph stops.
+4. **One word again.** *"The clipping is below"* became *"The clipping is above"* — the row now sits early, under the paragraph that describes the crystal, so the cathedral paragraph refers back to it. Third wording of that clause in one day, each time because the layout moved and the sentence had to stay true.
+5. **Three versions are now on disk, and they are genuinely different letters to look at.** `berger-walton-letter.pdf` is this one: two pages, both photographs, 91-character lines. `berger-walton-letter-v9-illustrated-4pp.pdf` is four pages, photographs large and inline, 67-character lines. `berger-walton-letter-v8.pdf` is two pages, no photographs, 91-character lines. Sources kept beside each: `letter-v9.html` / `letter-v9.css`, `letter-v8.html` / `letter-v8.css`.
+
+**My read, since you will ask.** The four-page version is the better-looking document by a wide margin, and the one I would send if the only constraint were how it reads. The two-page version is the better *letter* to mail cold: a stranger's four-page envelope gets skimmed, and the photographs still do their work at 1.85in because the crystal is the point, not the print quality. The typography is the price. You have all three.
+
+---
+
+## What changed on 2026-09-22 — sixth pass, the telephone
+
+Kenneth: **remove the telephone fill-in.** Done, in the letter footer and in the signature block of `08-email-artoffers.md`. The letterhead now carries his email and his website. Two items, one at each end of the rule, which reads as a finished footer rather than an unfinished one.
+
+**One consequence worth stating plainly, because it cuts against this folder's main safety mechanism.** `letter.html` now contains **zero** rust-red placeholders. That red was the tell — the thing that made it impossible to print the letter and mail it by accident while a fact was still missing. The letter now *looks* finished and **is not**: `python bin/letterlab/letterlab.py ledger` still reads `NOT SENDABLE`, 2 block, on the 1890s date and the Harvard line. Neither of those was ever a placeholder, so neither was ever visible on the page. **The gate is now the only thing standing between this folder and a premature mailing. Run it before printing.**
+
+The `.placeholder` rule in `letter.css` is kept even though nothing uses it any more. It is the standing mechanism for the next blank, not decoration — unlike the `.specimen` block that was deleted in v9 for having never been used at all.
+
+---
+
+## What changed on 2026-09-22 — seventh pass, the date, the box, and Jeff's note
+
+Three instructions, two cuts and one addition. All three are done and the letter is still two pages.
+
+1. **The dateline is gone.** `13 October 2026` came off the letterhead. Two things follow that are worth knowing before it prints. A development office files correspondence by date, and an undated gift offer is marginally harder for them to track. And the October send window was built on the letter reading as though it were written during the *Nature Adorned* run — without a date on the page, the **postmark is the only thing carrying that signal**, so the mailing week now matters more than it did, not less.
+2. **The box number is gone.** The address block reads Ms. Alice L. Walton, c/o Alice L. Walton Foundation, Bentonville, Arkansas 72712. The ZIP still routes it; the envelope carries the box.
+3. **Jeff's note is in the letter**, as the third figure beside the specimen and the clipping. Caption: *Dr Jeffrey E. Post · Smithsonian, autumn 2017 · Retyped, not a scan.* The disclosure rides with the image rather than being left for a curator to work out.
+4. **It is not readable at that size, and you should decide whether that matters.** Measured: the note prints **1.79 × 1.38in**, which puts the quoted text at **3.25pt on paper** against a floor of about 6pt. It reads as a grey rectangle with typing on it. Three images across a 6.2in measure is what two pages allows — width, not page count, is the binding constraint now. **Its words are already in the letter's prose**, and it prints readable on the enclosure sheet, so nothing is lost except the ability to read it in place. Three ways to change that if you want it legible in the letter itself: drop the clipping from the row and give the note the space, accept a third page, or leave it as the receipt it currently is.
+5. **The note is also Exhibit B on the enclosure sheets**, full width, with the operative sentence transcribed and the internal dating explained. `berger-walton-enclosures.pdf` is three sheets now. `12-plate-spec.md` records the reversal — it had argued for keeping the note out of the package entirely.
+6. **`.dateline` joins `.placeholder` as a rule nothing uses.** Both are kept as standing mechanisms rather than deleted, unlike `.specimen`, which went in v9 because no version of the letter had ever used it.
+
+**Gate unchanged: `NOT SENDABLE`, 18 claims, 2 block** — the 1890s date and the Harvard line. Both are still ordinary-looking sentences with nothing red on the page to flag them.

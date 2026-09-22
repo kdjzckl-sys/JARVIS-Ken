@@ -29,6 +29,8 @@ email_source: https://noblecapitalmarkets.com/research/
 email_verified: 2026-09-19
 source_urls:
   - https://noblecapitalmarkets.com/research/
+headline: "Agricultural economics to a 16-name generalist book"
+queued_at: "2026-09-22"
 ---
 
 # Joe Gomes, CFA
@@ -85,47 +87,25 @@ notice that three analysts have sectors and one does not.
 S&T seat that will still answer a sophomore in writing, and Noble is small
 enough that the reply comes from the analyst rather than an inbox.
 
-## Draft
+## Draft - first touch (personalized batch, 2026-09-22)
 
-**Person:** Joe Gomes, CFA - **Network:** `s-and-t` (tier `vp`) - **Channel:**
-**email** to `jgomes@noblecapitalmarkets.com` (not LinkedIn - the address is
-published and an email to a published research address is the expected route).
-**Length: ~135 words.** **Send date: 2026-12-07.**
-**Hook expiry: NONE** - the four-analyst team structure is a standing fact. If
-the research page changes before send, re-read it first.
+**Subject:** Agricultural economics to a 16-name generalist book
 
-**Subject:** `Generalist coverage at a four-analyst shop - one question`
+**Personal hook:** Firm bio: 'BS in Agricultural Economics from Cornell University' plus MBA Finance, Pace. CFA. 25+ years generalist small/mid-cap. Also: previously at C.L. King - Laurie McMullen's current firm (do not send identical letters).
+
+**Hook source:** https://noblecapitalmarkets.com/es/portfolio/joe-gomes-senior-generalist-equity-analyst/
 
 ```
-Joe - Kenneth Lionel, Seton Hall '29, Math Finance.
+Joe -
 
-Noble's research page lists four analysts: media, life sciences, natural
-resources, and you as the generalist. Everyone else owns a sector. You own
-the rest of the market, which is the part I don't understand - how you decide
-what's worth a model when your universe isn't bounded by a sector.
+A Cornell agricultural economics degree under a generalist small-cap book is the most unusual thing on Noble Capital Markets' analyst page, and I do not think it is an accident.
 
-So, one question, and I'll keep it to one: when a name turns up outside
-anyone else's coverage, what makes you stop and build the model instead of
-moving on?
+Ag econ is supply, storage and a cycle nobody can hurry. That sounds like the right training for small caps and the wrong training for momentum.
 
-If the next few weeks are crunched, no reply needed - I'll try again after
-earnings season.
-
-Kenneth
+Am I wrong? I cover a sector on our student fund at Seton Hall and I keep defaulting to the momentum version. One line back would fix a real gap.
 ```
 
-**Prerequisites to send:** NONE.
-
-**Follow-up trigger:** **28 days after the email is actually sent, capped at
-2027-01-25** (`les-00020` - relative to the real send, not to 12-07).
-
-```
-Joe - following up once. Still curious how an unbounded coverage universe gets
-narrowed to the names that earn a model. If that's not a question you answer by
-email, no problem - I'll leave it there.
-```
-
-Then stop.
+**Gate:** cleared `os/career/outreach` on 2026-09-22 as part of a 35-message batch (mean boilerplate share 5.1%).
 
 ## Touchpoints
 - 2026-09-19 - Sourced from Noble Capital Markets' first-party Equity Research page; email retrieved from the page itself. Nothing sent.

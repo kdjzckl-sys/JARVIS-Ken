@@ -508,4 +508,18 @@ not a hidden condition.
   four days apart, all resolving to 2026-09-28.** HELD.
 - 2026-09-21 — **ATS gate re-run on S&T**, the variant `cv_variant` names. Hard checks pass, exit 0,
   and coverage rose to **40.0%** — evidence the FINANCE->S&T re-route was correct, not just different.
-
+- 2026-09-22 - **RE-VERIFIED, HELD at 2026-09-28 - and one thing on this file needs saying out loud.**
+  The Corporate Group requisition (`R-0000033121`) returns **`endDate: 2026-09-29`** with
+  **`timeLeftToApply: "6 days left to apply"`**. On 09-21 the same field read *"7 days left."* Both resolve
+  to **2026-09-28**, which is a fourth and fifth convergent reading and holds the date.
+  > ### The requisition `apply_url` actually points at publishes NO deadline at all.
+  > The Executive Office / Process Simplification & Automation seat (`R-0000033100`) - **the one with the
+  > strongest edge fit on this file, and the one the apply link opens** - returns
+  > **`endDate: None` and `timeLeftToApply: None`**, with `startDate 2026-09-01` and `canApply: true`.
+  >
+  > **So the 09-28 on this board is a SIBLING's date being applied to his requisition.** That is very
+  > probably right - the twelve reqs are one cohort programme with one stated window - but it is an
+  > inference, and this board has a standing rule against carrying an inferred date as a stated one.
+  > **It is recorded as such rather than quietly corrected**, because the inference is almost certainly
+  > correct and the alternative (blanking the date) would drop a live 86 out of the deadline sort entirely.
+  > **Work to 09-28 and do not treat the extra day as real.**

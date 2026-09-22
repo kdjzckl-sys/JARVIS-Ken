@@ -334,4 +334,14 @@ it can be closed truthfully.**
   *"Applications are open now and will **close on Sunday, October 4 at 11:59pm ET**."* The programme
   page additionally restates eligibility as *"Undergraduate and master's students graduating between
   **December 2028 - June 2029**"* — **his May 2029 sits inside it**, re-confirmed rather than assumed.
-
+- 2026-09-22 - **HELD. Re-verified first-party on the Avature project page (HTTP 200, 16,837 bytes,
+  2,771 characters of rendered text).** Verbatim: *"Applications are open now and will close on **Sunday,
+  October 4 at 11:59pm ET**."*
+  **Eligibility verbatim:** *"Undergraduate and master's students graduating between **December 2028 - June
+  2029**"*, corroborated by the record's own `Event Audience Grad Year: 2028, 2029`. May 2029 sits inside it.
+  **Track list re-confirmed and it still opens with *"FICC and Equities (Sales and Trading)"***, which is the
+  compass. `Event Location - City: Virtual and potential in-person component`. `Venue Dress Code: Business
+  Formal`.
+  **Note on the fetch:** `goldmansachs.com/careers/...` returned **403 to WebFetch and a 14-byte body to a
+  browser-UA curl** - a client-rendered shell. **Not treated as evidence of anything** (`les-00003`); the
+  Avature project page is the first-party surface that renders, and it is what the date comes from.

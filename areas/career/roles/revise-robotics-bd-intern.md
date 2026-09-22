@@ -190,3 +190,6 @@ to the company, not a referral ask — extro is not involved.
   pipeline..."). The reviewer further found the posting's explicit culture screen — climate /
   digital equity — was never addressed, and neither was availability, so both are now in the
   essay, the mission one **without inventing a conviction he has not recorded**. Revised once.
+- 2026-09-22 - **RE-VERIFIED, HELD.** Ashby board 200 / 2 jobs; ID
+  `406e99a2-51df-4229-adb9-451755691e77` **`isListed: true`**,
+  *"Business Development Intern - Summer/Fall 2026"*, New York City.

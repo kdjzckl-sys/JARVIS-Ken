@@ -30,6 +30,8 @@ email_verified: 2026-09-17
 source_urls:
   - https://www.bestexresearch.com/about
   - https://marketswiki.com/wiki/BestEx_Research
+headline: "Computer science first, finance second"
+queued_at: "2026-09-22"
 ---
 
 # Hitesh Mittal
@@ -98,40 +100,25 @@ it. There is no other currency available and the draft does not invent one.
 
 - 2026-08-27 — Sourced by extro. Seat **"Founder & CEO"** verbatim from the firm's own page and independently confirmed on MarketsWiki. Prior roles (AQR global trading desk, ITG algorithmic trading business) recorded from the firm's about page. All five gate fields pass. ⛔ **Channel not retrieved — unstaged deliberately** (`next_touch: ""`). No contact.
 
-## Draft — first touch (LinkedIn connection note) — UNSTAGED
+## Draft - first touch (personalized batch, 2026-09-22)
 
-**Channel:** LinkedIn connection request with note. **Prerequisite: Kenneth confirms the
-profile by name + firm.**
+**Subject:** Computer science first, finance second
 
-**276 characters** (limit 300 including the note) — **derived with `len()` against the literal
-string below on 2026-08-27, before this number was typed.**
+**Personal hook:** Firm About page (his own copy): 'Bachelor of Engineering in Computer Science from JNV University, India' and MBA in Finance from NYU. *** JNV University is in Jodhpur, RAJASTHAN - northwest India, NOT South India. NO Tamil/Malayalam/South Indian identification exists in any source. Never imply heritage beyond 'studied engineering in India'. *** Effectively NONE FOUND on hobbies.
 
-✅ **Hook expiry: NONE — derived.** No month, no week, no year, no event. The PFOF paper is
-referenced **as a firm publication he can name**, and a published paper does not decay — it
-becomes older, not wrong.
+**Hook source:** https://www.bestexresearch.com/about
 
-**Prerequisites to send: TWO.** (1) The profile check. (2) **Kenneth has actually read the PFOF
-paper.** The note says so. It is free and public. **If he hasn't read it, he must not send
-this** — and unlike most prerequisites in this CRM, this one is twenty minutes of reading, not
-a lookup.
+```
+Hitesh -
 
-**Evidence:**
+Engineering degree in computer science, then an NYU finance MBA, then running trading at AQR, then founding BestEx Research. The CS came first and everything after it is downstream of that ordering.
 
-- seat — "Founder & CEO" of BestEx Research — https://www.bestexresearch.com/about (retrieved 2026-08-27), corroborated at https://marketswiki.com/wiki/BestEx_Research (retrieved 2026-08-27)
-- work — Ran AQR Capital's global trading desk and built ITG's algorithmic trading business before founding BestEx Research in 2017 — https://www.bestexresearch.com/about (retrieved 2026-08-27)
-- research — The firm publishes a standing open research library including "The Good, The Bad & The Ugly of Payment for Order Flow" and "The Playbook for Curating Liquidity in US Equity ATSs" — https://www.bestexresearch.com/about (retrieved 2026-08-27). ⚠ **No per-paper author attribution is published; do not assign authorship.**
+I am doing the reverse - Math Finance at Seton Hall while building and running two AI systems on the side - and I cannot tell whether the sequencing matters or whether I am rationalising.
 
-> Hitesh — Stillman '29, Math Finance. I read BestEx's PFOF paper — it's the first thing that made execution cost feel like a real number rather than a footnote. I'm aiming at a trading seat and want to understand this side properly. One question, two-sentence answer is plenty.
+Did the engineering training do work at AQR that a finance degree would not have? One line is plenty.
+```
 
-**Trade check.** **No time ask, no meeting, no intro.** A two-sentence reply is offered as
-enough. The note's entire weight rests on a demonstrated fact — he read the paper and it
-changed how he thinks about a number. **Note the phrasing: "BestEx's PFOF paper," not "your
-paper."** The quarantine is enforced inside the draft, not just in a note above it.
-
-**Honesty check.** *"The first thing that made execution cost feel like a real number rather
-than a footnote"* is a statement about Kenneth and must be true when sent. **No mutual, no
-shared event, no fake warmth.** The note does not flatter the firm and does not call the paper
-"great" — it says what it did to him, which is more specific and harder to fake.
+**Gate:** cleared `os/career/outreach` on 2026-09-22 as part of a 35-message batch (mean boilerplate share 5.1%).
 
 ## Follow-up trigger
 

@@ -14,6 +14,7 @@ score: 83
 score_note: Exact class-year match, stated verbatim, at a top-tier markets firm in New York - and it is explicitly the on-ramp to the Summer 2028 cycle, which IS his flagship. Capped only by "invitation-only" on the Quant Trading track (11148 - the phrase is NOT on Capital Markets, corrected 2026-09-03) and by the fact that Capital Markets publishes no deadline while its siblings close 2026-11-16.
 apply_url: https://careers-sig.icims.com/jobs/11259/login
 source_urls:
+  - https://careers.sig.com/api/jobs          # 2026-09-22: the surface that ANSWERS; the iCIMS apply host is WAF-walled and 405s on every path
   - https://careers.sig.com/jobs/11259?lang=en-us
   - https://careers.sig.com/jobs/11148?lang=en-us
   - https://careers.sig.com/jobs/11150?lang=en-us
@@ -196,3 +197,20 @@ referral path for a resume-only program. Apply cold; the application does not wa
   the S&T PDF's first HSF bullet is an activity roster with no number and sits above the
   Merck thesis — that ordering is a content.py decision (09-01, officer line leads), left for
   Kenneth. Not submitted.
+- 2026-09-22 - **RE-VERIFIED LIVE VIA SIG'S OWN API, AND THE iCIMS 405 IS AN
+  ARTIFACT (`les-00003`).** `careers-sig.icims.com` returns **HTTP 405 behind an AWS WAF human-verification
+  page on EVERY path** - the target, a known-good sibling (11258) and the board index all returned
+  **byte-identical 2,115-byte CAPTCHA responses**. That is a bot wall, not a closure, and it was not treated
+  as one.
+  **First-party confirmation came from SIG's own careers site instead:** `careers.sig.com/api/jobs`
+  **HTTP 200, 263 records**; req **11259** present as *"Discovery Program: Capital Markets (On-site)"*,
+  New York, `employment_type INTERN`, `searchable true`, `applyable true`, `posted_date 2026-08-06`,
+  `jps_is_public true`, tagged `Discovery Program 2027` - and its own `apply_url` is exactly the iCIMS link
+  already on file. **`source_urls` now carries the API**, because it is the surface that actually answers.
+  **Eligibility verbatim:** *"This opportunity is open to students who are planning to graduate in the
+  winter of 2028 or the spring of 2029."* He is spring 2029. Clears.
+  > **The 2026-11-16 date stays OFF the `closes:` field, and this check is why.** The string *"Applications
+  > will close November 16, 2026."* appears **three times in the entire 263-job payload - on reqs 11148,
+  > 11150 and 11491 only.** 11259 states no close date, and neither do siblings 11191 and 11264.
+  > **Copying a sibling's deadline onto this requisition would have been a fabricated date.** `revisit:
+  > 2026-11-09` stands as a hedge and is labelled as one.

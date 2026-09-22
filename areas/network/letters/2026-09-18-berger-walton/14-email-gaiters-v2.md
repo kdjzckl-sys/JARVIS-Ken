@@ -1,5 +1,7 @@
 # The note to John Gaiters — v2, send-ready
 
+> **SUPERSEDED 2026-09-22 by `15-email-gaiters-v3.md`.** It asks Berger for dimensions that turned out to be published on his own website, and it does not carry the date conflict those dimensions exposed. Kept for the audit trail.
+
 **Supersedes `10-email-gaiters.md`.** Rewritten 2026-09-22 against `13-letter-v8.md` and the three exhibits.
 
 **To:** john@unitymanagement.co

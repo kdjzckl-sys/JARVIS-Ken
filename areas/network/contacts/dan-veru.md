@@ -30,6 +30,8 @@ email_source: ""
 email_verified: ""
 source_urls:
   - https://palisadecapital.com/people/dennison-t-veru
+headline: "You already do this for Ivey students"
+queued_at: "2026-09-22"
 ---
 
 # Dennison T. Veru ("Dan Veru")
@@ -100,29 +102,25 @@ Palisade is an NJ boutique and Veru is the investment voice behind its public co
 
 He is not a recruiter and not a placement program director. He is the first touch in a longer game: a market question answered is evidence Kenneth engaged with his work, which is the only thing that converts a cold note into a recalled name at a later point.
 
-## Draft — first touch (LinkedIn connection note)
+## Draft - first touch (personalized batch, 2026-09-22)
 
-**Channel:** LinkedIn connection request with note to `https://www.linkedin.com/in/danveru/`
+**Subject:** You already do this for Ivey students
 
-**250 characters** (limit 300, counted 2026-08-16).
+**Personal hook:** Presented 'Small & Mid Cap Stocks: The Overlooked Asset Class' to Dr. Athanassakos's value investing classes at the Ben Graham Centre, Ivey Business School, 2026-02-27. BA Government and English, Franklin & Marshall (humanities degree for a CIO); F&M President's Council; Museum of American Finance trustee since 2022. Fort Lee NJ - local.
 
-**Evidence:**
+**Hook source:** https://www.ivey.uwo.ca/bengrahaminvesting/news/2025/02/dennison-veru/
 
-- work — "Senior Partner, Chief Investment Officer" — verbatim from `palisadecapital.com/people/dennison-t-veru` (retrieved 2026-08-16)
-- interest — Published "Short Duration Bonds: A Compelling Alternative to Traditional Fixed Income" — firm news page at `palisadecapital.com` (retrieved 2026-08-16); active investment thesis
-- interest — Published "Tariffs and Continued Market Uncertainty" dated April 8, 2026 — firm news page at `palisadecapital.com` (retrieved 2026-08-16)
+```
+Dennison -
 
-> Dan — Kenneth Lionel, Seton Hall '29, Math Finance. Your short-duration bonds argument and tariff commentary both landed for me. One question: is tariff-driven vol confirming the short-duration case or complicating it? No meeting ask — just the view.
+You took the SMID case to the value investing classes at Ivey's Ben Graham Centre - the overlooked asset class, your framing, and Palisade Capital Management owns them.
 
-**Hook expiry: NONE.** The question asks about his current positioning relative to his own published thesis — not dated to any event. The short-duration / tariff-vol question is structural enough not to expire. Re-verify the commentary is still live on `palisadecapital.com` before sending.
+I run Seton Hall's student fund. We are 30 minutes from Fort Lee, and our 20 analysts have never heard why small caps get ignored from someone who actually holds them.
 
-**Prerequisites to send: NONE.** LinkedIn URL confirmed, no pirate overlap, one door at Palisade (two associates surfaced in a 07-31 pass were rejected on missing bio URLs — Veru is the first Palisade contact).
+Would you be willing to give them that argument? If the timing is wrong, one line is plenty.
+```
 
-**Staged: 2026-10-28.** The week of 10-26 is clear in the send queue (Kuehn 10-21 and Ejilemele 10-20 are the prior week; Mlenak 11-04 is the following).
-
-**Trade check.** Kenneth engages with his published commentary and asks one small, answerable question. No meeting, no resume, no career ask. A public market commentator who appears on CNBC is publishing to generate exactly this conversation.
-
-**Honesty check.** Asserts two pieces he published, both on the firm's own site, retrieved. The question is about his current view as informed by those pieces. No claim of prior relationship, event attendance, or mutual.
+**Gate:** cleared `os/career/outreach` on 2026-09-22 as part of a 35-message batch (mean boilerplate share 5.1%).
 
 ## Follow-up trigger
 

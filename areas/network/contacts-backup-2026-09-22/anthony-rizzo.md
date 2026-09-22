@@ -1,0 +1,196 @@
+---
+name: Anthony Rizzo
+network: s-and-t
+tier: vp
+entry: warm
+role: Cross Asset Derivatives Trader — J.P. Morgan
+firm: J.P. Morgan (LinkedIn-stated; NOT found in FINRA BrokerCheck — see the verification note)
+how_kenneth_knows: "LinkedIn 1st-degree since 2025-11-24. Replied in ELEVEN MINUTES, offered a call, and a time was agreed. Kenneth cancelled it and never rescheduled."
+how_met: cold-converted
+status: warm-lapsed
+sourced: 2026-09-17
+first_touch: 2025-11-24
+last_touch: 2026-02-28
+next_touch: 2026-09-23
+priority: high
+pirate_overlap: true
+email: ""
+linkedin: https://www.linkedin.com/in/kenneth-lionel73
+phone: ""
+channel: linkedin
+channel_verified: verified
+channel_source: "Kenneth's own LinkedIn data export, Connections.csv + messages.csv, Complete_LinkedInDataExport_09-06-2026"
+email_source: ""
+email_verified: ""
+email_pattern: ""
+email_pattern_basis: ""
+inbox: ""
+channel_checked: ""
+source_urls: []
+---
+
+# Anthony Rizzo
+
+## Why this is the most recoverable relationship in the CRM
+
+**A cross-asset derivatives trader at J.P. Morgan answered Kenneth's cold message in eleven minutes,
+offered him a call unprompted, and agreed a time. Kenneth cancelled it and never sent the
+replacement slots he promised.**
+
+That is not a cold contact, a dead lead, or a rejection. **It is a yes that was never collected.**
+
+## ⚠ Verification — the seat is LinkedIn-only and must not be over-claimed
+
+**A full FINRA BrokerCheck sweep on "Rizzo" returns no Anthony Rizzo at any J.P. Morgan entity.**
+The Rizzos on file are at HSBC Securities (Radnor/Malvern PA and New York) and Morgan Stanley
+(Naples FL) — **none of them him.**
+
+**That is not evidence against him.** A derivatives trader in a non-registered function does not
+appear in BrokerCheck, and this repo already holds two such cases (Donelan and Salzillo, both
+absent from BrokerCheck, both real). But it means the honest label is:
+
+> **Seat: stated on LinkedIn, in Kenneth's own connections export, current as of 2026-09-06.
+> NOT independently verified. Do not write it into a brief as a confirmed seat, and do not
+> describe his desk in a message beyond what he himself said.**
+
+**Seton Hall:** Kenneth's opener said *"Your journey from Seton Hall into the IB space."*
+**Kenneth's claim, uncorrected, unverified** — the same handling as `chris-bracco.md`.
+No class year, no degree, in any message.
+
+## The thread — verbatim, from Kenneth's own export
+
+| Date | Who | What |
+|---|---|---|
+| **2025-11-24 18:50** | Kenneth | Cold opener (the standard template + one Seton Hall line) |
+| **2025-11-24 19:01** | **Rizzo** | **Eleven minutes later:** *"hi kenneth. Sure give me a ring on Friday should be a slower day. What works for you in the morning?"* |
+| 2025-11-24 21:21 | Kenneth | *"I can do 11 am if that works for you"* |
+| **2025-11-27** | **Rizzo** | *"Hey man 11am works for me"* |
+| **2025-11-28 16:12** | Kenneth | *"something popped up and I'll be preoccupied for the rest of the day. We can reschedule for next week or the week after. **I'll send timeslots of when I'm available.** Sorry for the inconvenience"* |
+| 2025-11-28 16:22 | **Rizzo** | *"No worries man"* |
+| **2026-02-28 17:46** | Kenneth | The batch check-in. **No reply.** |
+
+**The timeslots were never sent.** Three months later Kenneth sent a templated availability line
+that went to four other people in the same nine-minute window (see the brief). **Rizzo did not
+answer it, and neither did any of the other three finance contacts who got the same text.**
+
+## 🚩 The message has to open with the cancellation, and it has to be specific
+
+He will remember. Eleven-minute replies and *"Hey man 11am works for me"* are not from someone
+being polite — he cleared a Friday morning. **A check-in that does not name the no-show reads as a
+person who did not notice, which is worse than one who did.**
+
+**And the phone number Kenneth gave him was wrong.** *"this is my number 917703115"* — nine digits.
+He may have tried it. **Do not assume the silence was disinterest until that is ruled out.**
+
+## Draft — LinkedIn message. Send 2026-09-23.
+
+> Anthony — Kenneth Lionel. Last November you offered me a Friday call, I cancelled two days
+> before, said I would send times, and then never did. That was on me.
+>
+> I'm a sophomore now and still aiming at markets. If that offer is dead, fair enough.
+>
+> One question either way, since you sit on cross-asset derivatives: what separates a sophomore who
+> reads about the desk from one a desk would actually take? Blunt is fine.
+>
+> Kenneth
+
+- **The apology is specific, dated and unqualified.** No "things got busy." He cancelled, he
+  promised times, he didn't send them. **Naming it exactly is the entire reason this can be sent.**
+- **The ask is a question, not a rescheduled call.** He offered a call once and it was wasted; asking
+  for another one before re-earning it is the wrong order. **If he re-offers, that is his to offer.**
+- **"Blunt is fine" is the line that makes it easy to answer.** He writes like someone who would
+  rather be blunt.
+- **Do not attach a résumé. Do not mention Santander.** Different firm, different lane.
+
+**Follow-up: NONE.** After a no-show, one message is the whole entitlement. If he does not reply,
+mark `dormant` and leave it. **There is no chase date to anchor, which is the one case `les-00020`
+does not apply to** — a trigger that does not exist cannot go stale.
+
+**Length, `len()`-derived: 426 characters, 76 words.** In-thread LinkedIn **message**, not a
+connection note — **the 300-character ceiling does not apply** (1st-degree since 2025-11-24).
+
+## 🚩 HOUSE COLLISION FOUND AND CLEARED 2026-09-18 — three J.P. Morgan doors in three days
+
+The 09-17 pass applied one-door-per-house rigorously to **437 Madison Avenue** and did not run the
+same check on **J.P. Morgan**. Parsed from disk today, Rizzo's 09-23 slot sat in the middle of this:
+
+| Date | File | Firm as written | Status |
+|---|---|---|---|
+| 2026-09-22 | `jason-doneger.md` | **JPMC** — Head of Americas ECM Syndicate, `md` | cold, `entry: directed` |
+| **2026-09-23** | **`anthony-rizzo.md`** | **J.P. Morgan** — cross-asset derivatives, `vp` | **warm, a yes never collected** |
+| 2026-09-24 | `jody-parker.md` | **JPM Chase** — Executive Director, Securitized Product, `vp` | cold, `entry: directed` |
+
+Two further JPM doors follow on 09-29 (`micheal-brown`) and 09-30 (`helene-sing`). **Five J.P. Morgan
+notes inside nine days, with the only warm one buried in the middle** — the exact pipeline signature
+the 437 Madison rule exists to prevent.
+
+**Resolution: the warm door holds the date, the cold doors move.** Rizzo stays **2026-09-23**.
+`jason-doneger` 09-22 -> **2026-11-02** and `jody-parker` 09-24 -> **2026-11-04**, both onto weekdays
+carrying zero other `s-and-t` sends. That was the cheap side of the trade: both are `entry: directed`
+with `channel: ""` and a `channel_verified: pattern` email explicitly labelled **HYPOTHESIS — never
+observed**, so neither was sendable on its old date anyway. **Rizzo is the only one of the three with
+a verified channel and a reply already on record.**
+
+## 🔎 Sourcing down this desk was ATTEMPTED 2026-09-18 and returned ZERO. Recorded so it is not retried.
+
+The lane's own rule is *"source down from a desk, not just across firms"* — when a contact exists at
+a house, the next one should be a junior on **that same desk**. A dedicated run tried exactly that
+against **J.P. Morgan cross-asset / equity / rates derivatives, New York**, and cleared **nobody**.
+
+**Not for lack of attempts — the surface does not exist.** Every J.P. Morgan name that appears in
+public with an **exact title** is an MD or a Global Head. Junior desk seats are deliberately
+invisible. FINRA BrokerCheck confirms employment but **has no title field**, so it can never clear
+gate field #3 on its own. Verified-but-excluded on seniority: Nkonye Okoh (MD, Head of US
+Pension/Endowment/Foundation Derivatives Sales), Julie Abbett (Head of Americas ETF Sales, Equities
+and Credit), and Rachid Alaoui / Ludovic Peiron / Arnaud Jobert (all global heads). A Risk.net team
+photo names **Blair Davis, Saad Chamich, Shmuel Sorkin and Justin Sumner** — plausibly the junior
+bench on this desk — and **prints no titles for any of them**, so all four fail the gate.
+
+> ### The conclusion that matters: on this desk, the warm contact IS the sourcing channel.
+>
+> **One question to Rizzo — "who on your desk talks to students?" — outperforms forty public
+> fetches.** It is the thing a person can do that a public surface cannot, and it is the whole
+> argument for why this 202-day-dormant thread is worth more than a week of cold sourcing.
+>
+> ⚠ **But not in this message, and not yet.** The 09-23 draft opens by owning a cancelled call.
+> **Attaching a sourcing ask to an apology converts the apology into a transaction** and destroys the
+> only thing it has going for it. **If and only if he replies**, the names ask is the natural second
+> touch — 4–8 weeks later, per the `s-and-t` ceiling.
+
+*(Dead surfaces confirmed this run, do not re-spend: Risk.net names people without junior titles;
+SRP speaker URLs 404; ZoomInfo/TheOrg are broker data and do not pass the gate; the arXiv API
+returned zero from this box.)*
+
+## Touchpoints
+
+- 2025-11-24 — Kenneth cold opener. **Rizzo replied in 11 minutes and offered a call.**
+- 2025-11-27 — 11am Friday agreed.
+- 2025-11-28 — **Kenneth cancelled. Promised time slots. Never sent them.**
+- 2026-02-28 — Templated check-in, one of five sent in nine minutes. **No reply.**
+- 2026-09-17 — Recovered into the CRM from Kenneth's LinkedIn export by `bin/network/linkedin_graph.py`.
+- 2026-09-18 — Draft re-verified against disk, unchanged. J.P. Morgan house collision found and cleared: two cold JPM doors moved off 09-22 / 09-24 so this warm one owns the week. **Dormant 202 days since Kenneth's own unanswered 02-28 check-in — 3.6x the 56-day ceiling. 294 days since the call he cancelled.** Nothing sent.
+
+## Notes
+
+- **The phone number Kenneth sent him is nine digits: `917703115`.** He gave Chris Bracco
+  `917-703-1115` and Ryan McNeilly `917-704-4995`. **Three variants across three threads.**
+  **Resolve the live number before any of these moves to phone** — this one is provably malformed.
+- **`pirate_overlap: true`** on the unverified Seton Hall tie only. **The fund cannot lead with it.**
+
+### ✅ Gate-cleared — `/pitch` score, 2026-09-17
+
+| | MASS | boilerplate | SIGNAL | ask cost | verdict |
+|---|---|---|---|---|---|
+| **This draft** | **8** | 0% | **74** | **1 min** | **SEND** |
+
+*(`py -3 os/career/outreach/score.py <file> --level vp`)*
+
+**Compare to what Kenneth actually sent him on 2026-02-28** — *"Hey Anthony, how are things going?
+How's your availability for a call/coffee chat this upcoming week? I'm typically available Monday
+through Friday from 12:00–1:00 PM and 4:00–5:00 PM"* — **which went verbatim to four other people
+inside nine minutes and got zero replies from the finance half of that batch.**
+
+That message asked a trader who had already cleared a Friday morning for **another** unbounded
+time commitment, named no reason, and referenced nothing that had happened between them.
+**The draft above asks for one line and opens by admitting the no-show.** That is the difference the
+gate is measuring.

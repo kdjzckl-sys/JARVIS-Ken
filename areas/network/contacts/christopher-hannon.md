@@ -31,6 +31,8 @@ blocked_by: gabe-russell.md
 source_urls:
   - https://roberts-ryan.com/christopher-hannon/
   - https://roberts-ryan.com/roberts-ryan-team/
+headline: "A history degree in distressed"
+queued_at: "2026-09-22"
 ---
 
 # Christopher Hannon
@@ -75,3 +77,23 @@ after its 8-week clock).
 
 - Unblock condition: Russell replies (then this is a warm intro, not a cold email), or Russell is parked after 8 weeks (then this is a cold email, one question, the HY/distressed-sales path).
 - Nothing about the firm's AUM, flow, or client list was retrieved — do not cite.
+## Draft - first touch (personalized batch, 2026-09-22)
+
+**Subject:** A history degree in distressed
+
+**Personal hook:** Firm bio: 'a graduate of Fordham University, where he received his BA in History.' High-yield desks at KeyBanc, BBVA, Canaccord, Stifel, FTN, Spear Leeds; MD US High Yield & Distressed Sales at R.W. Pressprich. *** DO NOT congratulate him on military service. *** Roberts & Ryan is a Service-Disabled-Veteran-Owned BD but HIS OWN service is nowhere published. Also: the 'Mindset Matters Podcast with Christopher Hannon' is a DIFFERENT person.
+
+**Hook source:** https://roberts-ryan.com/christopher-hannon/
+
+```
+Christopher -
+
+A Fordham history degree under U.S. high yield and distressed sales is the most interesting line on Roberts & Ryan's team page. Distressed is the one corner of credit where the question is how a thing actually fell apart, which is what a historian is trained to ask.
+
+Is that real, or is it a story you assembled later? I ask because I am building the same mismatch on purpose - Math Finance plus philosophy at Seton Hall.
+
+One line is a complete answer.
+```
+
+**Gate:** cleared `os/career/outreach` on 2026-09-22 as part of a 35-message batch (mean boilerplate share 5.1%).
+

@@ -1,0 +1,156 @@
+---
+name: Sarah Hart
+network: s-and-t
+tier: analyst
+entry: sourced
+role: Global Finance and Business Management Analyst, JPMorgan Chase
+firm: JPMorgan Chase
+how_kenneth_knows: ""
+how_met: school
+status: cold
+sourced: 2026-09-08
+first_touch: ""
+planned_first_touch: 2026-10-16
+last_touch: ""
+next_touch: 2026-10-16
+priority: high
+pirate_overlap: true
+email: ""
+email_pattern: "sarah.hart@jpmorgan.com"
+email_pattern_basis: "jpmorgan published format (medium confidence), constructed 2026-09-15 by bin/network/email_patterns.py. HYPOTHESIS — never observed."
+linkedin: "https://www.linkedin.com/in/sarahhart33"
+phone: ""
+inbox: ""
+channel: linkedin
+channel_source: "https://www.linkedin.com/in/sarahhart33"
+channel_verified: verified
+channel_checked: 2026-09-10
+email_source: ""
+email_verified: ""
+blocked_by: ""
+source_urls:
+  - https://www.shu.edu/news/celebrating-the-class-of-2026.html
+---
+
+# Sarah Hart
+
+## Gate fields — all five PASS.
+
+| Field | Value |
+|---|---|
+| Full name | Sarah Hart |
+| Current firm | **JPMorgan Chase** |
+| Current seat | **"joined JPMorgan Chase as a full-time global finance and business management analyst"** — verbatim from Seton Hall's Class of 2026 feature, retrieved 2026-09-08 by extro directly, not relayed |
+| Why-them | **She held the exact student seat Kenneth is trying to win, three years before him, and it took her to JPMorgan.** Seton Hall's own page: she "served as the senior portfolio manager for the Student Managed Investment Fund (SMIF) and presented the fund's portfolio performance directly to the University's Board of Regents", a triple major in finance, economics and wealth management at a 3.7 GPA, with internships at **Blue Owl Capital** and **JPMorgan Chase**. JPMorgan is on the career board (`jpmorganchase-fellowship-program.md`, `jpmorganchase-career-edyou-academy.md`) with **no door in the CRM until this file**. |
+| Source URL | `https://www.shu.edu/news/celebrating-the-class-of-2026.html` (retrieved 2026-09-08, article published 2026-05-14) |
+
+## Channel — LinkedIn connection note. NO email exists for this file.
+
+Seton Hall's news page publishes **no email and no phone**. JPMorgan publishes no
+staff directory. **No address was retrieved, so none exists for this file — do not
+construct an `@jpmchase.com` or `@jpmorgan.com` address.**
+
+**PREREQUISITE TO SEND — one, and it is binding.** "Sarah Hart" is a common name. The
+profile must show **both** Seton Hall University **and** JPMorgan Chase. One signal is
+not enough — **do not send on a partial match.**
+
+## Why this person matters
+
+This is the closest thing in the CRM to talking to Kenneth's own near future.
+
+She graduated three years ahead of him from the same school and the same building,
+ran the **Student Managed Investment Fund** — the fund Kenneth should be in and the
+one `pirate` works institutionally as the Hall Street Fund — and converted that into a
+full-time seat at a bank on the career board. Everything about her path is
+reproducible by him, which is not true of a single MD in this lane.
+
+**The trade, and why it is unusually fair.** She is roughly four months into a
+first analyst seat. She has no hiring authority, no gate to guard, and no reason to
+be defensive. What she does have is a very fresh memory of exactly how she got the
+SMIF seat, which is a question nobody has asked her since she left. Kenneth gives her
+the small pleasure of being the person who already made it, and asks for one line
+back. There is no referral ask, no meeting ask, and no resume attached.
+
+**What she is worth later.** In 2029, when Kenneth recruits full-time, she is a
+three-years-in JPMorgan analyst — the exact seniority that gets asked to refer
+candidates. Forming this relationship now, while she is four months in and flattered
+to be asked, costs a fraction of what it costs in three years.
+
+## Cadence
+
+`s-and-t` — 4–8 week minimum gap. One follow-up maximum, then park. **If she replies,
+the ceiling stops applying** — she is a near-peer alum, not a managed cold sequence.
+
+## Draft — first touch (LinkedIn connection note, send 2026-10-16)
+
+**Channel:** LinkedIn connection request with note. **276 characters** (limit 300),
+machine-counted against the literal string 2026-09-08 (`len()`, not asserted).
+
+**Hook expiry: NONE — durable.** The hook is a **completed, published past fact** —
+she ran SMIF and presented to the Board of Regents. That does not decay. **The one
+soft edge is her seat**, not the hook: she started at JPMorgan in 2026 and analyst
+seats move. See the re-verify note below.
+
+**PREREQUISITE TO SEND: the two-signal profile check above. Not optional.**
+
+**Evidence:**
+
+- tie — Seton Hall Class of 2026, Stillman School of Business, triple major in finance, economics and wealth management at a 3.7 GPA — https://www.shu.edu/news/celebrating-the-class-of-2026.html (retrieved 2026-09-08, published 2026-05-14)
+- work — "served as the senior portfolio manager for the Student Managed Investment Fund (SMIF)" and "presented the fund's portfolio performance directly to the University's Board of Regents" — https://www.shu.edu/news/celebrating-the-class-of-2026.html (retrieved 2026-09-08)
+- move — Interned at Blue Owl Capital and JPMorgan Chase, then "joined JPMorgan Chase as a full-time global finance and business management analyst" — https://www.shu.edu/news/celebrating-the-class-of-2026.html (retrieved 2026-09-08)
+
+> Sarah — Stillman '29, Math Finance. Cold note, no mutual. You ran SMIF as senior PM and took the portfolio to the Board of Regents. I'm trying to get into that fund. One question: what actually got you the seat — the pitch, the coursework, or someone on the committee? Kenneth
+
+**Honesty check.** Every claim is verified against one retrieved page: the SMIF senior
+PM role, the Board of Regents presentation, and that Kenneth is a Stillman '29 Math
+Finance student. "Cold note, no mutual" is stated outright. **It does not claim
+Kenneth is in the fund** — he says he is trying to get in, which is true. It does not
+mention JPMorgan, Blue Owl, or her GPA: naming her employer in a first note from a
+stranger reads as targeting the firm rather than the person, and the SMIF question is
+the honest reason to write. The third option in the question ("someone on the
+committee") is deliberate — it gives her permission to say the unflattering true
+answer, which is what makes the question worth answering.
+
+**Why 2026-10-16:** per-date sweep run 2026-09-08 — **zero touches of any lane on
+10-16.** Clear of the whole SHU Alumni Board circuit (Kruse 09-14, Agudelo 09-21,
+Mancini 10-05, Reddy overdue), which she is not part of but which shares a room with
+people who know her.
+
+## Follow-up trigger
+
+**If no reply or accept by 2026-11-20** (5 weeks), send once, only if accepted:
+
+> Sarah — following up once, then I'll stop. Easier version: is SMIF worth chasing hard, or is it a line on a resume that mattered less than the internships did? If it's the second I'd rather hear it now than after two years on the committee.
+
+**Nothing by 2026-12-25** — park to 2027-02-15. **Do not send a third message.**
+
+**If she replies:** 24-hour rule. She is a near-peer — the correct second move is a
+real conversation about the fund, not a second interrogation.
+
+## Touchpoints
+
+- 2026-09-08 — Sourced by extro from Seton Hall's Class of 2026 feature; page fetched directly and the SMIF role, the Board of Regents line, the majors, the GPA, the internships and the JPMorgan seat all read verbatim rather than taken from a relay. All five gate fields pass. Channel resolved to LinkedIn; no email published, none constructed. Binding two-signal profile prerequisite recorded because the name is common. Draft staged 2026-10-16. No contact made.
+
+## Notes
+
+- **This file is the JPMorgan door.** Before this pass the CRM held zero contacts at
+  JPMorgan while the career board carried two live JPMorgan items. Do not spend the
+  thread on a low-value ask.
+- **`pirate_overlap: true`.** She is a former **SMIF senior portfolio manager**, which
+  makes her simultaneously an extro career contact and a Hall Street Fund alumni
+  contact. **The split is by ask:** extro owns the 1:1 question about how she got the
+  seat; `pirate` owns any institutional invitation to speak or judge. **Do not send
+  both in the same month** — coordinate before pirate touches her.
+- **Her seat must be re-verified before sending.** The source is from 2026-05-14, five
+  months before the send date, and describes a role she was *about to start*. If a
+  fresher first-party source cannot be found on send day, the note is still safe: it
+  **does not mention JPMorgan at all**, by design. That was the reason for leaving the
+  employer out, not merely a style choice.
+- **Professor Jennifer Itzkowitz** is named on the same page as her research
+  collaborator. That is a **faculty**-lane lead, not an s-and-t one, and it is
+  recorded here rather than entered — a professor who supervises undergraduate finance
+  research is a high-value `faculty` contact and should be sourced properly on a
+  faculty pass.
+- Her GPA, her internship dates, and what she covers at JPMorgan are **verified,
+  unverified and unverified respectively**. Only the first may ever be referenced, and
+  the draft deliberately references none of them.

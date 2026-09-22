@@ -117,3 +117,17 @@ rather than a cycle to wonder.
   accounting/CPA. **Zero Summer 2027 and zero Summer 2028 internships live.** Its two sophomore
   doors (Early Internship Application, Global Advantage) are both downstream of a 2027 requisition
   that does not exist yet. `revisit: 2026-11-03`.
+- 2026-09-22 - **RE-VERIFIED, HELD, AND RE-LABELLED FOR WHAT IT
+  ACTUALLY IS.** `kpmgcampus.avature.net/advisorytalentprogram` **HTTP 200** (control:
+  `/thisdoesnotexist12345` -> **404**, so the host discriminates). The interest form is live and functional:
+  School Email `@.edu`, Personal Email, School State, Current School, Major, Graduation Date, Submit.
+  **KPMG's own words:** *"The 2026 Advisory Talent Program application is now closed."* ·
+  *"The application closed on March 9, 2026."* · *"To be notified when the 2027 program application
+  launches, please complete the form below."*
+  > **Submitting this produces an email notification, not a candidacy.** That is already in the role title
+  > and it is restated here so the 71 is never mistaken for an open application.
+  **No 2027 open or close date is published**, so there is nothing to put in `closes:`.
+  **One gap recorded rather than guessed:** the page says *"Please review the program qualifications to
+  ensure you are eligible to apply"* - **and there is no link behind that sentence.** The page's only
+  outbound hrefs are KPMG legal and privacy. Eligibility for the 2027 cycle is therefore **unstated**, which
+  makes `eligible: unclear` correct rather than lazy.

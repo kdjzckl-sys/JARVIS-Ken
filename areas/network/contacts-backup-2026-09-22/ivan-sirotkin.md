@@ -1,0 +1,96 @@
+---
+name: Ivan Sirotkin
+network: s-and-t
+tier: analyst
+entry: sourced
+role: Sales and Trading Analyst, BNP Paribas (BBA Baruch College '26; former VP/COO, Baruch Investment Management Group)
+firm: BNP Paribas
+how_kenneth_knows: ""
+how_met: cold
+status: cold
+sourced: 2026-08-13
+first_touch: ""
+planned_first_touch: 2026-09-23
+last_touch: ""
+next_touch: 2026-09-23
+priority: medium
+pirate_overlap: false
+email: ""
+email_pattern: "ivan.sirotkin@us.bnpparibas.com"
+email_pattern_basis: "bnp paribas published format (low confidence), constructed 2026-09-15 by bin/network/email_patterns.py. HYPOTHESIS — never observed."
+linkedin: "https://www.linkedin.com/in/ivan-sirotkin"
+phone: ""
+inbox: ""
+channel: linkedin
+channel_source: "https://www.linkedin.com/in/ivan-sirotkin"
+channel_verified: verified
+channel_checked: 2026-09-10
+email_source: ""
+email_verified: ""
+blocked_by: ""
+source_urls:
+  - https://www.linkedin.com/in/ivan-sirotkin/
+  - https://zicklin.baruch.cuny.edu/zicklin_news/meet-the-zicklin-school-prodigies-investing-over-1-million-of-baruchs-endowment/
+---
+
+# Ivan Sirotkin
+
+## Gate fields
+
+| Field | Value |
+|---|---|
+| Full name | Ivan Sirotkin |
+| Current firm | BNP Paribas — from search result summary citing his LinkedIn profile directly: "accepted an offer to join BNP Paribas as a Sales and Trading Analyst for Summer 2026." BBA Baruch '26, graduated May 2026. "Summer 2026" most likely = full-time analyst start (not internship) given graduation month. **Requires direct LinkedIn verification before send — see prerequisite.** |
+| Current seat | Sales and Trading Analyst, BNP Paribas — per above. Note: his LinkedIn snippet in the search showed the older title "Student-Athlete at Baruch College," which the search summary overrides with the BNP S&T claim attributed to his LinkedIn profile. Verify directly. |
+| Why-them | Managed real endowment money ($1M+) at Baruch IMG and went to **sell-side S&T**, not IB — the less common path from a student fund. Graduated only two years before Kenneth enters the market, so he remembers sophomore/junior S&T recruiting with precision. The question Kenneth needs answered: does real-money fund management translate specifically to S&T recruiting, or is it the IB path it more commonly opens? |
+| Source URL | `https://www.linkedin.com/in/ivan-sirotkin/` — confirmed in direct search result (retrieved 2026-08-13). Zicklin article: `https://zicklin.baruch.cuny.edu/zicklin_news/meet-the-zicklin-school-prodigies-investing-over-1-million-of-baruchs-endowment/` — first-party Baruch College source confirming Baruch IMG manages $1M+ of endowment and naming him as a member. |
+
+## Channel — SOLVED (with verify prerequisite)
+
+**LinkedIn connection request** to `linkedin.com/in/ivan-sirotkin/` — URL confirmed from search result.
+
+## Draft — first touch (LinkedIn connection note, send 2026-09-23)
+
+**Channel:** LinkedIn connection request with note to `linkedin.com/in/ivan-sirotkin/`. **286 characters** (limit 300).
+
+**Hook expiry: NONE — durable** once role is confirmed. "Student fund → sell-side S&T" references a completed credential that doesn't expire. The Zicklin article is a historical fact.
+
+**Prerequisites to send: Verify current role on LinkedIn (`linkedin.com/in/ivan-sirotkin/`) before sending.** The BNP Paribas S&T claim comes from a search-result AI summary citing his LinkedIn profile — one level of mediation. If his current role at BNP Paribas S&T is confirmed, send as-is. If his role differs (different firm, different function), update the hook before sending. Do not send with an incorrect firm claim.
+
+**Evidence:**
+
+- work — Member of Baruch Investment Management Group, which manages $1M+ of Baruch College's endowment — https://zicklin.baruch.cuny.edu/zicklin_news/meet-the-zicklin-school-prodigies-investing-over-1-million-of-baruchs-endowment/ (first-party Baruch College article; article names him, confirms $1M+ real-money fund — retrieved via search 2026-08-13)
+- move — Accepted offer to join BNP Paribas as Sales and Trading Analyst for Summer 2026 — https://www.linkedin.com/in/ivan-sirotkin/ (per search result summary attributing explicitly to his LinkedIn profile — retrieved 2026-08-13; **verify directly before send**)
+
+> Ivan — cold note, no mutual. Seton Hall '29, Math Finance, S&T target. Found you through the Zicklin piece on Baruch IMG. One question: student fund → sell-side S&T. How much did the real-money experience actually move recruiters? Run an ops consultancy. Won't follow up more than once.
+
+**Character count: 286.** (Machine-counted.)
+
+**Honesty check.** Cold note with no mutual (true). Seton Hall '29, Math Finance, S&T target (true). Found via Zicklin article (true). "Student fund → sell-side S&T" — verified pending LinkedIn check. "real-money experience" = $1M+ confirmed from Zicklin article (true). "Run an ops consultancy" = Auctus (true). Follow-up cap explicit.
+
+**Trade check.** One question answerable in a line. No meeting, no referral, no résumé. The give-back (ops consultancy) is real, conditional, unforced.
+
+**Register note.** He is two years older and a working professional, but only just. Peer register (first name, no honorific) — same call as Tucker Silva and Will Gildea.
+
+**⚠ Send queue check.** 2026-09-23 is provisional — the week of 09-21 was open as of the queue read in the 08-11 pass. Verify before finalizing.
+
+## Follow-up trigger
+
+**If no reply / no accept by 2026-10-21** (4 weeks after send), send once — and only if the connection was accepted:
+
+> Ivan — following up once, then done. Shorter version: if a rising sophomore Math Finance major asked you what to actually do first, what would you tell them? One line is plenty. I'll stop either way.
+
+Nothing by 2026-11-11 → park. Do not send a third message.
+
+## Notes
+
+- **⚠ ONE DOOR PER SURFACE — Baruch IMG gets exactly one draft, and this is it.** No other Baruch IMG member should be drafted.
+- **VP/COO title from ZoomInfo** — ZoomInfo confirmed "Vice President - Chief Operating Officer" at Baruch IMG. Not used in the draft (aggregator source). The draft uses "student fund" and "Baruch IMG" — both verifiable from the Zicklin article (first-party). Do not upgrade to VP/COO without a first-party confirmation.
+- **Prior Wells Fargo IB claim** — search results mention him as "Incoming Investment Banking Analyst at Wells Fargo," which may have been an IB offer he received before switching to BNP Paribas S&T. Do not mention Wells Fargo or IB in any message — the hook is the S&T path, not the IB one.
+- **Centerbridge Partners, Wilton Re claims** — from ZoomInfo. Aggregator-only; not used.
+- **"Summer 2026" ambiguity** — could be a summer 2026 internship (converting to full-time) or a full-time start in summer 2026 after May graduation. Either way the S&T hook holds; the uncertainty doesn't change the draft. Verify role on LinkedIn.
+- **Not a college peer — s-and-t lane.** He graduated May 2026; the peer-register applies by age proximity, not by student status.
+
+## Touchpoints
+
+- 2026-08-13 — Sourced by extro from the Zicklin article (Baruch IMG and $1M+ confirmed first-party) and LinkedIn URL (confirmed in search result). BNP Paribas S&T role attributed to his LinkedIn per search summary — requires direct LinkedIn verify before send. Draft written, staged 2026-09-23 (provisional — queue-check and LinkedIn verify before send). No contact made.

@@ -31,6 +31,8 @@ source_urls:
   - https://stany.org/board
   - https://stany.org/about
   - https://stany.org/contact.php
+headline: "Human UPtions lists Seton Hall - so here I am"
+queued_at: "2026-09-22"
 ---
 
 # Kimberly Unger
@@ -81,59 +83,25 @@ the whole point.
 
 - 2026-07-30 — Sourced by extro from STANY's own officers page; student membership categories and mission language confirmed on stany.org/about; office contact confirmed on stany.org/contact.php. No contact yet.
 
-## Draft — first touch (email, send 2026-08-24)
+## Draft - first touch (personalized batch, 2026-09-22)
 
-**Channel:** Email, from Kenneth's Seton Hall address, via **STANY's published
-contact form** at stany.org/contact.php. Her email address is **obfuscated on the
-page — do not guess it and do not guess a pattern.** Published office: 301 E. 75th
-Street, 3J, New York, NY 10021 · 212.344.0410. LinkedIn is not the channel here;
-this is an institutional membership enquiry.
+**Subject:** Human UPtions lists Seton Hall - so here I am
 
-**Hook expiry: 2026-12-01.** The email asks *"which STANY events this fall are worth an undergraduate coming into the city for"* — "this fall" stops parsing once the term ends. Send 08-24 gives a wide margin. The membership-application half is durable (the application is standing, not seasonal). **The follow-up's "October meeting" reference sits inside the same fall window and is consistent.**
+**Personal hook:** Co-founded Human UPtions (2017, with Kamina Singh); its published school list explicitly names Seton Hall alongside Rutgers, Hofstra, Columbia, Cornell, CUNYs. CEO of STANY since 2011. HOLD BACK the grandfather/ALS detail - real and published, but leading with a family illness is a misread.
 
-**Prerequisites to send: NONE.** Reviewed 2026-08-04 against the definition-of-
-done rule. The destination is a **named form URL** — `https://stany.org/contact.php`
-— which the rule accepts explicitly. Her personal address is obfuscated on the
-page and **extro will not decode it**; the form is the intended and faster path,
-and it is not a lookup task. Nothing here says "check X before sending."
+**Hook source:** https://www.humanuptions.com/aboutpage
 
-**Evidence:**
+```
+Kimberly -
 
-- work — STANY publishes four membership tracks, including a dedicated "Student Membership Application - Undergraduate" — the reason this outreach opens with joining rather than asking — https://stany.org/about (retrieved 2026-08-10)
-- role — Chief Executive Officer of STANY since 2011 and Executive Director since 1996; also leads The STANY Foundation since 1999 — https://stany.org/board (retrieved 2026-08-10)
-- interest — STANY's stated purpose includes "To encourage high standards of conduct and ethical practice in the trading division of the investment, security, and banking business." — https://stany.org/about (retrieved 2026-08-10)
-- tie — The 2026 officer slate is Bill Cody (President), David Weisberger (First VP), Jeff Mendl (Second VP), Joseph Sellitto (Secretary) and Mark Davies (Treasurer) — https://stany.org/board (retrieved 2026-08-10)
+You co-founded Human UPtions to put students in front of industry people, and Seton Hall is on its published list of schools. So this is structurally the thing you built it for.
 
-**Subject:** Undergraduate student membership — Stillman '29, and one question
+I am co-vice president of the Hall Street Fund, Seton Hall's student investment fund. Would you speak to our members - on market structure, or on how the Security Traders Association of New York actually gets built?
 
-> Ms. Unger —
->
-> I'm a Mathematical Finance undergraduate at Seton Hall's Stillman School, class
-> of 2029, aiming at sales and trading. STANY publishes an undergraduate student
-> membership application, so I'd like to start there — I'm applying.
->
-> Two short questions before I do:
->
-> 1. What does STANY actually want from a student member? I'd rather do something
->    useful for the association than be a name on a roster, and I don't know
->    whether that's turning up at meetings, helping run events, or something else.
-> 2. Once the fall calendar is set, which STANY events are worth an undergraduate
->    coming into the city for?
->
-> I'm not asking for an introduction or a referral. I'm asking how to be a member
-> who's worth having.
->
-> Kenneth Lionel
-> Stillman '29, B.S. Mathematical Finance, Seton Hall University
+Your format, your date. If it is not a fit, one line closes it.
+```
 
-**Why 2026-08-24:** a week after the Gormally send (08-17) and well clear of the
-five touches queued 07-29 → 08-03. It also lands just before the fall event
-calendar gets set, which is when an offer of help is most useful to her.
-
-**Trade check:** Kenneth is paying dues and offering labour before asking for
-anything. Under Ferrazzi this is the cleanest give-before-ask in the entire CRM,
-and it is the only `s-and-t` first touch here where the ask costs the recipient
-essentially nothing.
+**Gate:** cleared `os/career/outreach` on 2026-09-22 as part of a 35-message batch (mean boilerplate share 5.1%).
 
 ## Follow-up trigger
 

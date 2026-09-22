@@ -245,4 +245,11 @@ Drawn only from `bin/resume/content.py`. Every number traces to that file.
   > **HELD. Closes 2026-09-30 11:55PM ET.** Recorded so the sweep's next 404 on this file is not
   > re-litigated: **`aexp.eightfold.ai` will always 404 to `sweep.py`. Verify Amex against the Oracle
   > CXS record, never against the apply URL.**
-
+- 2026-09-22 - **HELD, verified against the Oracle CXS record per the standing rule, NOT against the
+  apply URL.** `ExternalPostedEndDate: 2026-10-01T03:55:00+00:00` - **byte-identical to the 09-21 reading**,
+  `RequisitionId 300001695601551`, title unchanged, `PrimaryLocation "New York, NY, United States"`,
+  **HTTP 200**. Stored UTC; lands **2026-09-30 11:55PM ET**. Do not "correct" it to 10-01.
+  **Today's sweep flagged the eightfold apply URL as a 404 again, and it is again a non-event.** The 09-21
+  pass proved with four controls that `aexp.eightfold.ai` 404s to every non-browser fetch including pages
+  that unquestionably exist. **The drift line was confirmed and not re-litigated**, which is the whole point
+  of having written it down.

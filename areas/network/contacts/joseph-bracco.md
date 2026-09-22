@@ -29,7 +29,7 @@ phone: ""
 inbox: ""
 channel_source: ""
 channel_checked: ""
-headline: "Positioning rather than valuation — is that the institutional seat?"
+headline: "Positioning rather than valuation"
 template: vp-t1
 queued_at: "2026-09-15"
 gmail_draft_at: "2026-09-15"
@@ -123,35 +123,31 @@ zero cliche hits · verdict SEND.**
 
 **Subject:** Positioning rather than valuation — is that the institutional seat?
 
-## Draft — send copy
+## Draft - first touch (personalized batch, 2026-09-22)
+
+**Subject:** Positioning rather than valuation
+
+**Personal hook:** KENNETH'S OWN NOTE (sheet row 10): 'He does fundraising for St. Jude's'. *** NOT USED as the opener. A children's-cancer charity is not a networking hook and using it to warm up a cold email would read badly. Keep it as second-conversation context if he raises it. *** This draft was already passing the gate at SIGNAL 93 - kept close to the original. Address CONSTRUCTED.
+
+**Hook source:** Kenneth's hand-typed column, S&T Networking.xlsx row 10 - NO source URL
+
+> [!warning] ADDRESS IS CONSTRUCTED, NOT VERIFIED
+> `joseph.bracco@jpmorgan.com` was built from a published firm format and has never been
+> observed. Confirm it before sending. A non-reply from a guessed address
+> may be a bounce, and a bounce scored as a rejection teaches the outreach
+> ledger the wrong thing about the message.
 
 ```
-Mr. Bracco —
+Joseph -
 
-In Institutional Sales & Trading the client can usually price the thing himself. So my guess is that what he's really buying is your read on who else is in the trade — positioning, not valuation.
+Cold note. In institutional sales and trading the client can usually price the thing himself, so my guess is what he is actually buying is your read on who else is in the trade - positioning, not valuation.
 
-If that's right, the skill is inventory and flow rather than analysis, which is close to the opposite of what a quantitative degree trains for.
+If that is right, the skill is inventory and flow rather than analysis, which is roughly the opposite of what a quantitative degree trains for.
 
-I'd expect to have the split wrong. Sophomore, Mathematical Finance, class of 2029; two companies I built and still run.
-
-Which half of it is actually the job?
+Sophomore, Mathematical Finance, class of 2029; I built and still run two companies. Which half is actually the job?
 ```
 
-**One honest limit on this one.** The only retrieved first-party fact on file about Bracco is his desk. The talking point in this file (St. Jude fundraising) is Kenneth's own research, not a retrieved claim, so it is NOT asserted in the email -- the file's own rule. That makes the anchor here his seat rather than his work, which is a weaker anchor than Parker's by construction. **The fix is not better wording. It is retrieving one first-party fact about him, or accepting that this is the weaker of the two sends.**
-
-### The blocker this send still has, and it is not the copy
-
-`email_status: pattern`. The address was CONSTRUCTED by
-`bin/network/email_patterns.py` and is labelled in this file's own frontmatter as a
-**HYPOTHESIS — never observed.** A perfect email to a guessed address teaches nothing:
-a non-reply may be a bounce. `learn.py` will not draw a copy conclusion from it, and
-neither should Kenneth.
-
-### Touchpoint
-
-- 2026-09-17 — Rewritten against `vp-t1` and scored. Boilerplate 39% → 0%,
-  MASS → 5.0, subject rewritten. **Still unsent; address still unverified.**
-
+**Gate:** cleared `os/career/outreach` on 2026-09-22 as part of a 35-message batch (mean boilerplate share 5.1%).
 
 ## 2026-09-17 — `group` SPELLING CORRECTED: "Insitutional" → "Institutional"
 

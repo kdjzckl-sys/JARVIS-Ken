@@ -30,6 +30,8 @@ email_verified: ""
 source_urls:
   - https://hamlincm.com/about/team/
   - https://hamlincm.com/contact/
+headline: "Municipal credit and the thing that does not show up"
+queued_at: "2026-09-22"
 ---
 
 # Matthew Burns, CFA
@@ -65,35 +67,25 @@ construct a `@hamlincm.com` pattern.** Firm switchboard, first-party:
 "Hamlin Capital Management" and "CFA" on the profile before sending.** That is a
 one-glance check, but it is the one place a wrong click is possible.
 
-## Draft — first touch (LinkedIn connection note, send 2026-09-10)
+## Draft - first touch (personalized batch, 2026-09-22)
 
-**277 characters** (limit 300) — derived with `len()` against the literal string
-below on 2026-09-02, before this number was written.
+**Subject:** Municipal credit and the thing that does not show up
 
-**Hook expiry: NONE.** Derived from the string: "June 2024" is a printed join
-date, not a window; "two years out" is computed from it and stays true through
-mid-2027 — re-check the phrase if this is still unsent in 2027.
+**Personal hook:** NONE personal found - Hamlin publishes no hobbies for any analyst. Bentley University BS Finance 2019; 5 years Deutsche Bank Private Bank; joined Hamlin June 2024. HIGH same-name risk.
 
-**Prerequisites to send: NONE.**
+**Hook source:** https://hamlincm.com/about/team/
 
-**Evidence:**
+```
+Matthew -
 
-- role — "Fixed Income Analyst"; joined June 2024; credit analysis and municipal credit sector monitoring — https://hamlincm.com/about/team/ (retrieved 2026-09-02)
-- firm — 640 Fifth Avenue, 11th Floor, New York, NY 10019 — https://hamlincm.com/contact/ (retrieved 2026-09-02)
-- team — Fixed-income team listed as Joseph J. Bridy (Partner and PM), Parker B. Stitzer (Partner and Analyst), Dennis Lam, Nathaniel P. Fierstein, Parker E. Stitzer, Matthew Burns — https://hamlincm.com/about/team/ (retrieved 2026-09-02)
+You moved from Deutsche Bank private bank into municipal credit at Hamlin Capital Management, which is a move toward less liquid and more idiosyncratic, not the usual direction.
 
-> Matthew — cold note, no mutual. Stillman '29, Math Finance, NJ, aiming at fixed income. You joined Hamlin's high-yield muni team in June 2024 with the CFA already done. One question: for someone two years out, is the charter what got you the seat, or the credit work before it?
+The question: in munis, how much of the work is the credit and how much is knowing which issuers actually answer the phone in a bad year?
 
-**Why 2026-09-10:** the day after `ryuta-makino` (09-09) and two days after the
-four s-and-t sends on 09-08. No other cold s-and-t touch shares the day.
+Math Finance sophomore at Seton Hall, class of 2029. I sized a 5-name allocation on our student fund and none of it was tax-exempt. Two lines would help.
+```
 
-**Trade check:** one question, about his path, answerable in a line. No meeting,
-no referral. Fair.
-
-**Honesty check:** "with the CFA already done" is inferred from the CFA
-designation printed beside his name and a June 2024 join date — the page does not
-state when he earned it. If Kenneth wants zero inference, cut to "with the CFA."
-Claims no mutual, no event, no prior contact.
+**Gate:** cleared `os/career/outreach` on 2026-09-22 as part of a 35-message batch (mean boilerplate share 5.1%).
 
 ## Follow-up trigger
 

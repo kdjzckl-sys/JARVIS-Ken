@@ -1,0 +1,155 @@
+---
+name: Aidan Kelly
+network: s-and-t
+tier: analyst
+entry: sourced
+role: Analyst, Goldman Sachs Asset Management XIG
+firm: Goldman Sachs Asset Management
+how_kenneth_knows: ""
+how_met: school
+status: cold
+sourced: 2026-09-08
+first_touch: ""
+planned_first_touch: 2026-09-25
+last_touch: ""
+next_touch: 2026-09-25
+priority: high
+pirate_overlap: false
+email: ""
+email_pattern: aidan.kelly@gs.com
+email_pattern_basis: ingrid.tierens@gs.com is published first-party on atlanticcouncil.org for a GS MD - confirms a first.last@gs.com format but not his local part
+linkedin: "https://www.linkedin.com/in/aidan-a-kelly"
+phone: ""
+inbox: ""
+channel: linkedin
+channel_source: "https://www.linkedin.com/in/aidan-a-kelly"
+channel_verified: verified
+channel_checked: 2026-09-10
+email_source: ""
+email_verified: ""
+blocked_by: ""
+source_urls:
+  - https://www.shu.edu/continuing-education/news/buccino-panel-discussion-hosts-leadership-alumni.html
+---
+
+# Aidan Kelly
+
+## Gate fields — all five PASS.
+
+| Field | Value |
+|---|---|
+| Full name | Aidan Kelly |
+| Current firm | **Goldman Sachs Asset Management** |
+| Current seat | **"an Analyst with Goldman Sachs Asset Management XIG"** — verbatim from Seton Hall's own news page, retrieved 2026-09-08 by extro directly, not relayed. *(The page prints "XIG" and does not expand it. **Do not expand the acronym in any message** — nothing retrieved says what it stands for.)* |
+| Why-them | **He is the single best-matched contact this CRM has ever held on all three of the criteria at once: Seton Hall, junior, and at a firm Kenneth is applying to.** Class of 2024 — two years ahead, at Goldman Sachs Asset Management, which appears on the career board (`goldman-sachs-emerging-leaders-series.md`) with **no door in the CRM until this file**. He returned to campus voluntarily to sit on the Buccino Leadership Institute alumni panel on **Friday, April 4, 2025**, where students asked him, verbatim: *"What advice would you give to current students who are struggling to get their foot in the door of competitive industries?"* A person who flies back to answer that question is a person who answers a note asking it again. |
+| Source URL | `https://www.shu.edu/continuing-education/news/buccino-panel-discussion-hosts-leadership-alumni.html` (retrieved 2026-09-08; panel dated 2025-04-04, article published 2025-05-13) |
+
+## Channel — LinkedIn connection note. NO email exists for this file.
+
+Seton Hall's news page publishes **no email and no phone** for any panelist. Goldman
+Sachs publishes no staff directory. **No address was retrieved, so none exists for
+this file — do not construct an `@gs.com` address.** The Goldman pattern is guessable,
+which is exactly why it is forbidden.
+
+**PREREQUISITE TO SEND — one, and it is binding.** "Aidan Kelly" is a common name and
+name-plus-employer alone is **not** sufficient here. The profile must show **both**
+Seton Hall University **and** Goldman Sachs Asset Management. If it shows only one,
+it is a different Aidan Kelly — **do not send.** This is the `justin-quan.md` case, not
+the `christopher-oelz.md` case, and it is written as a prerequisite rather than a
+note for that reason.
+
+## Why this person matters
+
+Two facts sit on top of each other here and the combination is what makes him high
+priority rather than merely useful.
+
+**First, he closes a structural hole.** The 2026-09-08 join of the career board
+against this CRM found that **68 of 78 board employers have no contact at all**, and
+Goldman Sachs was one of them. He is the door.
+
+**Second, he is two years ahead on the identical path** — Stillman undergraduate to a
+markets-adjacent seat — which is the band this lane has repeatedly recorded itself as
+missing. He is close enough to remember recruiting, junior enough to have no gate to
+guard, and senior enough that in 2029, when Kenneth recruits full-time, he will be a
+five-years-in analyst who has been asked "know anyone good?" more than once.
+
+**The trade.** He is not asked for a referral, a meeting, or his time in the abstract.
+He is asked to answer the same question a room of students asked him eighteen months
+ago, now that he has eighteen more months of evidence. That is flattering, cheap, and
+genuinely interesting to answer. Kenneth gives him the recognition that someone read
+the recap of a panel he probably assumed nobody read.
+
+## Cadence
+
+`s-and-t` — 4–8 week minimum gap. One follow-up maximum, then park. **If he replies,
+the ceiling stops applying** — an alum two years out is a peer relationship, not a
+managed cold sequence, and the correct next move is coffee in the city.
+
+## Draft — first touch (LinkedIn connection note, send 2026-09-25)
+
+**Channel:** LinkedIn connection request with note. **272 characters** (limit 300),
+machine-counted against the literal string 2026-09-08 (`len()`, not asserted).
+
+**Hook expiry: NONE — durable.** The hook is a **dated past event** (the 2025-04-04
+panel) and a **verbatim published question**. Neither decays: on any future date it
+remains true that the panel happened and that he was asked that. This is the
+`katie-kolchin.md` construction. The phrase "two years in" is the one soft edge — it
+is true through roughly mid-2027 and the send is 2026-09-25, so it holds with margin.
+
+**PREREQUISITE TO SEND: the two-signal profile check above. Not optional.**
+
+**Evidence:**
+
+- tie — Seton Hall Class of 2024, named panelist at the Buccino Leadership Institute alumni panel held Friday, April 4, 2025: "The five panelists included Aidan Kelly – a 2024 business graduate, who is an Analyst with Goldman Sachs Asset Management XIG" — https://www.shu.edu/continuing-education/news/buccino-panel-discussion-hosts-leadership-alumni.html (retrieved 2026-09-08)
+- event — At that panel the audience asked, verbatim: "What advice would you give to current students who are struggling to get their foot in the door of competitive industries?" — https://www.shu.edu/continuing-education/news/buccino-panel-discussion-hosts-leadership-alumni.html (retrieved 2026-09-08)
+- role — "an Analyst with Goldman Sachs Asset Management XIG", printed by Seton Hall — https://www.shu.edu/continuing-education/news/buccino-panel-discussion-hosts-leadership-alumni.html (retrieved 2026-09-08)
+
+> Aidan — Stillman '29, Math Finance, aiming at markets. Cold note, no mutual. I read the recap of the April 2025 Buccino panel — you got asked what you'd tell students struggling to get a foot in the door. Two years into GSAM, would you answer that differently now? Kenneth
+
+**Honesty check.** Every claim is verified against one retrieved page: that the panel
+happened in April 2025 (it did, 04-04), that the question was asked (verbatim on the
+page), and that he is at GSAM (the page says so). "Cold note, no mutual" is stated
+outright. **It does not claim Kenneth attended the panel** — he says he read the
+recap, which is what actually happened. It does not name the XIG acronym's meaning,
+claim to know what he covers, or imply a Buccino tie Kenneth does not have.
+
+**Why 2026-09-25:** per-date sweep run 2026-09-08 — **zero `s-and-t` touches on 09-25**
+and one unrelated `college` touch. Deliberately spaced from `alison-kruse.md` (09-14),
+the other Buccino-affiliated contact in the lane: eleven days apart, different
+graduating decade, different firm.
+
+## Follow-up trigger
+
+**If no reply or accept by 2026-10-30** (5 weeks), send once, only if accepted:
+
+> Aidan — following up once, then I'll stop. Narrower and easier: what got you the GSAM seat out of Seton Hall — the Buccino line on the resume, a specific internship, or someone who made a call? If it was luck, say luck and I'll stop looking for a system.
+
+**Nothing by 2026-12-04** — park to 2027-02-01. **Do not send a third message.**
+
+**If he replies:** 24-hour rule. He is a two-years-out alum, not a gatekeeper — the
+correct second move is coffee in the city, not another question.
+
+## Touchpoints
+
+- 2026-09-08 — Sourced by extro from Seton Hall's own news page; the page was fetched directly and the panelist line, the panel date and the audience questions were all read verbatim rather than taken from a relay. All five gate fields pass. Channel resolved to LinkedIn; no email published, none constructed. A binding two-signal profile prerequisite was recorded because the name is common. Draft staged 2026-09-25. No contact made.
+
+## Notes
+
+- **This file is the Goldman Sachs door.** Before this pass the CRM held zero contacts
+  at Goldman Sachs while the career board carried a live Goldman item. Treat the
+  thread accordingly — do not spend it on a low-value ask.
+- **Class year is verified (2024); years-in-seat is NOT.** The page says he was an
+  analyst as of the April 2025 panel. It does not say when he started, whether he
+  interned there, or what he covers. **None of that may appear in a message**, and the
+  draft's "two years into GSAM" is deliberately phrased about elapsed time since the
+  panel-era fact, not about a start date.
+- **His seat may have changed.** The source fact is from 2025-04-04, roughly seventeen
+  months before this file. Analyst seats move. **Re-verify before sending** — the note
+  asserts he is at GSAM, and he is the one person guaranteed to notice if he is not.
+  If a fresher first-party source cannot be found on send day, soften to the past
+  tense rather than dropping the send.
+- Other panelists from the same event, recorded not entered (none in a target seat):
+  Mason Walszak '24 (Emergency Room Nurse, RWJBH/Somerset), Wesley Kopituk '21 (Talent
+  Acquisition Specialist, TAQA Group, Abu Dhabi), Audrey Pennington '22 (Senior Post
+  Support Technician, NBCUniversal), Lauren Aranguren '09 (Deputy Attorney General, NJ
+  Office of the Insurance Fraud Prosecutor).

@@ -83,3 +83,6 @@ application lands on the same candidate record as the first — that is normal, 
 - 2026-09-03 — Sourced from the LinkedIn "Finance Intern" alert (job 4462464751). Description and
   form read first-party from Greenhouse `gardacp` 6163540004 (first published 2026-09-02).
   Packet drafted against `bin/resume/content.py` as of 2026-09-02. Not submitted.
+- 2026-09-22 - **RE-VERIFIED, HELD.** Greenhouse
+  `.../gardacp/jobs/6163540004` **HTTP 200**, *"Trading Analyst Intern, Credit"*, `updated_at 2026-09-14`.
+  Rolling. 19 days stale before this check.

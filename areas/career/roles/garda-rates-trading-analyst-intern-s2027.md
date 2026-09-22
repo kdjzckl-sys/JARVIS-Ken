@@ -104,3 +104,7 @@ https://linkedin.com/in/kenneth-lionel73 Â· Website: leave blank (ASK_KENNETH) Â
   against `bin/resume/content.py` as of 2026-09-02 (300+/100+ Acquisition Network numbers,
   Co-Vice President HSF title). ATS check run on the BUYSIDE-SELLSIDE PDF against this posting: PASS.
   Not submitted.
+- 2026-09-22 - **RE-VERIFIED, HELD.** Greenhouse board API
+  `boards-api.greenhouse.io/v1/boards/gardacp/jobs/4934006004` **HTTP 200**, title
+  *"Trading Analyst Intern, Rates"*, `updated_at 2026-09-14`. Rolling, no close date. 19 days stale
+  before this check.

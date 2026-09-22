@@ -224,3 +224,6 @@ No ask generated; extro is 23 drafts deep unsent.
   left blank** - which means the board cannot rule out that it is the same conflict. A seasonless
   on-site 5-day requisition is not a neutral unknown; it is an unpriced risk.
 - 2026-08-24 - Re-verified LIVE via the Ashby job-board API; **"Software Engineering Intern" still listed**, New York. **Still seasonless** - re-confirmed first-party that the posting carries **no class year and no term or season**, only *"Join us in New York City for 10-12 weeks and help build the next generation of AI-powered workflow tools."* That is the third consecutive pass with no season stated, and **the September demotion decision stands**: a seasonless intern requisition at a startup is as likely to be a Fall 2026 seat colliding with his semester as a Summer 2027 one, and a packet cannot resolve which. **Apply URL CORRECTED per lesson les-00001** to `.../9d67c881-3ca7-4616-a059-e94c03e19607/application`. Score unchanged at **74**.
+- 2026-09-22 - **RE-VERIFIED, HELD.** Ashby board 200 / 12 jobs; ID
+  `9d67c881-3ca7-4616-a059-e94c03e19607` **`isListed: true`**, *"Software Engineering Intern"*, New York.
+  **22 days since the last touch** - joint-stalest row on the undated surface, and clean.

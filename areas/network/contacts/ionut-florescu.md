@@ -1,7 +1,7 @@
 ---
 name: Ionut Florescu
 network: s-and-t
-tier: md
+tier: "faculty"
 entry: sourced
 role: Research Professor; Director, Financial Technology and Analytics program; Director, Hanlon Financial Systems Lab; Editor-in-Chief, High Frequency
 firm: Stevens Institute of Technology, School of Business (Hoboken, NJ)
@@ -31,6 +31,9 @@ email_verified: ""
 source_urls:
   - https://www.stevens.edu/profile/ifloresc
   - http://personal.stevens.edu/~ifloresc/
+headline: "Same toolkit, ocean to order book"
+tier_basis: "corrected from md/vp 2026-09-22 -- Research Professor and Director of Financial Technology (Hanlon Labs), Stevens Institute."
+queued_at: "2026-09-22"
 ---
 
 # Ionut Florescu
@@ -90,42 +93,25 @@ Florescu's send date is **provisional at 2026-11-17**, based on:
 
 `s-and-t` — 4–8 weeks once opened. Academic calendar applies: never at finals.
 
-## Draft — first touch (email, provisional send 2026-11-17)
+## Draft - first touch (personalized batch, 2026-09-22)
 
-**Channel:** Email to `ifloresc@stevens.edu` — published in plain text on his
-personal site, retrieved 2026-08-08. No construction.
+**Subject:** Same toolkit, ocean to order book
 
-**Hook expiry: NONE — durable.** The hook is his named, ongoing editorial role. An
-Editor-in-Chief position does not expire: on any future send date it will remain true
-that he holds this role and edits this journal.
+**Personal hook:** Own faculty profile lists cross-domain modelling: 'Computer Vision, Cryptography, Geophysical Studies, Ocean studies, Weather forecasting, Biomedical Engineering'. Author of 4 books incl. Probability and Stochastic Processes (Wiley). Romanian degrees are credentials, NOT a heritage claim.
 
-**Prerequisites to send: NONE.** Address confirmed first-party. No pirate collision.
-No unresolved channel question. No event or podcast requiring Kenneth's time first.
+**Hook source:** https://www.stevens.edu/profile/ifloresc
 
-**Evidence:**
+```
+Professor Florescu -
 
-- work — Editor-in-Chief of the journal *High Frequency*, plus the advisory board of The Journal of Financial Data Science and associate editorships at three more journals — https://www.stevens.edu/profile/ifloresc (retrieved 2026-08-10)
-- event — Organized multiple Conference on Modeling High Frequency Data in Finance events across 2009–2013 — https://www.stevens.edu/profile/ifloresc (retrieved 2026-08-10)
-- tie — Trained University of Bucharest (BS Mathematics 1996, MS Stochastic Processes 1997) then Purdue (MS Computational Finance Dec. 2001, PhD Statistics Dec. 2004) — the same math-into-finance route Kenneth is on — https://www.stevens.edu/profile/ifloresc (retrieved 2026-08-10)
-- interest — Research areas listed as Probability and Statistics, Mathematics of Finance, Stochastic Processes, Stochastic Volatility Models and Reinforcement Learning — https://www.stevens.edu/profile/ifloresc (retrieved 2026-08-10)
+Your Stevens profile says you apply the same stochastic modelling to computer vision, geophysics, ocean studies and weather. Most people in market microstructure arrived from finance and stayed.
 
-**Subject:** High Frequency / market-ready Math Finance question — Seton Hall '29
+The question: which of those domains transferred least well, and what did failing there teach you about markets?
 
-> Ionut — cold email, no mutual. Kenneth Lionel, Seton Hall '29, Math Finance, targeting an S&T seat.
->
-> You edit *High Frequency* and run the HF Finance & Data Analytics conference — which puts you at the intersection I'm trying to navigate. One question: what does a Math Finance undergrad actually need to add, beyond stochastic calculus and time-series methods, before that training is useful on a live desk rather than staying purely academic?
->
-> Kenneth Lionel | Auctus Systems & Ops | Seton Hall '29
+I am a Math Finance sophomore at Seton Hall, 30 minutes down the road from Hoboken - I built two production systems this year and keep finding the model was never the hard part. 15 minutes would be worth a lot.
+```
 
-**Trade check.** He gets: a specific, honest question about the gap between academic
-training and desk-ready skill — from a sophomore twenty minutes away who is actually
-taking the coursework. Kenneth gives: he is the ask, and the give is that he has
-found the right person to ask. The time cost on his end is two lines. No meeting
-request, no resume, no request to join the lab.
-
-**Honesty check.** Three claims: cold email, no mutual (true); Math Finance at Seton
-Hall targeting S&T (true); he edits High Frequency and runs the HF conference (true —
-verbatim from his profile). Nothing fabricated about a prior connection.
+**Gate:** cleared `os/career/outreach` on 2026-09-22 as part of a 35-message batch (mean boilerplate share 5.1%).
 
 ## Follow-up trigger
 

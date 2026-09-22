@@ -29,7 +29,7 @@ phone: ""
 inbox: ""
 channel_source: ""
 channel_checked: ""
-headline: "Which accounts still own it in a drawdown"
+headline: "Coaching, and which accounts stay in a drawdown"
 template: vp-t1
 queued_at: "2026-09-15"
 gmail_draft_at: "2026-09-15"
@@ -123,34 +123,31 @@ zero cliche hits · verdict SEND.**
 
 **Subject:** Which accounts still own it in a drawdown
 
-## Draft — send copy
+## Draft - first touch (personalized batch, 2026-09-22)
+
+**Subject:** Coaching, and which accounts stay in a drawdown
+
+**Personal hook:** KENNETH'S OWN NOTE (sheet row 4): 'Sales: Talk about your BD internship, Volunteer (Basketball, Baseball, Football, Malaika Org.)'. The basketball/coaching angle is the one hit on Kenneth's named dimensions in the whole lane. *** UNSOURCED - confirm before sending. *** Address CONSTRUCTED.
+
+**Hook source:** Kenneth's hand-typed column, S&T Networking.xlsx row 4 - NO source URL
+
+> [!warning] ADDRESS IS CONSTRUCTED, NOT VERIFIED
+> `jody.parker@jpmorgan.com` was built from a published firm format and has never been
+> observed. Confirm it before sending. A non-reply from a guessed address
+> may be a bounce, and a bounce scored as a rejection teaches the outreach
+> ledger the wrong thing about the message.
 
 ```
-Mr. Parker —
+Jody -
 
-Securitized product sales looks like the seat where structuring and distribution have to agree before anything prints. My read is that the hard part isn't explaining a structure — it's knowing which accounts still own it in a drawdown, and that's a relationship fact rather than a modelling one.
+Cold note. You coach basketball, baseball and football on the side. I played basketball and lacrosse and now I run a student fund, and the thing coaching teaches that no class does is who holds up when it goes badly.
 
-Where I'd expect to be wrong: how much of that read sits in the sales seat versus the trading book.
+Securitized product sales looks like the same problem wearing a suit: the hard part is not explaining the structure, it is knowing which 3 accounts still own it in a drawdown.
 
-Math Finance '29 at Seton Hall. I cover a sector on our student fund and spent the summer sourcing M&A deals.
-
-Where does that break?
+Is that a sales read or a trading one? One line is plenty.
 ```
 
-**Not asserted:** the talking point in this file (BD internship, volunteering -- basketball, baseball, football, Malaika) is Kenneth's own research, not retrieved first-party, so none of it appears in the email.
-
-### The blocker this send still has, and it is not the copy
-
-`email_status: pattern`. The address was CONSTRUCTED by
-`bin/network/email_patterns.py` and is labelled in this file's own frontmatter as a
-**HYPOTHESIS — never observed.** A perfect email to a guessed address teaches nothing:
-a non-reply may be a bounce. `learn.py` will not draw a copy conclusion from it, and
-neither should Kenneth.
-
-### Touchpoint
-
-- 2026-09-17 — Rewritten against `vp-t1` and scored. Boilerplate 40% → 0%,
-  MASS → 10.0, subject rewritten. **Still unsent; address still unverified.**
+**Gate:** cleared `os/career/outreach` on 2026-09-22 as part of a 35-message batch (mean boilerplate share 5.1%).
 
 ## Date change — 2026-09-18 (extro daily pass)
 

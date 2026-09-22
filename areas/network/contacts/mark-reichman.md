@@ -30,6 +30,8 @@ email_source: https://noblecapitalmarkets.com/research/
 email_verified: 2026-09-19
 source_urls:
   - https://noblecapitalmarkets.com/research/
+headline: "An international affairs degree under critical minerals"
+queued_at: "2026-09-22"
 ---
 
 # Mark Reichman
@@ -88,3 +90,23 @@ Third in line at this house, and recorded so the order is not lost: Robert
 LeBoyer (`Senior Life Sciences Analyst`, email printed on the same page) is the
 next door after this one. Michael Kupinski (`Director of Research`) is `md` tier
 and stays out while the lane's `md` share sits above target.
+## Draft - first touch (personalized batch, 2026-09-22)
+
+**Subject:** An international affairs degree under critical minerals
+
+**Personal hook:** Firm bio lists BA Westminster College, MBA Missouri, MA International Affairs WashU. Forbes Best Brokerage Analysts 2009/2010. WARNING: do NOT confuse with Marek Reichman (Aston Martin design chief, a published watch collector) - different person.
+
+**Hook source:** https://noblecapitalmarkets.com/portfolio/mark-reichman-senior-research-analyst-natural-resources/
+
+```
+Mark -
+
+You hold an MA in International Affairs from Washington University and you cover natural resources and mining at Noble Capital Markets. Rare earths are a geopolitics story wearing a commodity costume, so that degree looks less like a detour than like the actual qualification.
+
+How much of your coverage is genuinely supply chain politics rather than geology and price?
+
+Sophomore, Math Finance, Seton Hall. I modelled a 3-name miner screen and the politics was the part I could not price. One line back would help.
+```
+
+**Gate:** cleared `os/career/outreach` on 2026-09-22 as part of a 35-message batch (mean boilerplate share 5.1%).
+

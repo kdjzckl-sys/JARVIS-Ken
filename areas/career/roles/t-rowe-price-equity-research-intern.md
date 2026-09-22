@@ -177,3 +177,15 @@ research bullets and the Point72 case study rather than the founder material.
   both. Work-authorization line quoted and cleared. **No deadline stated** — recorded blank, not
   "rolling," per this pass's correction. Full packet drafted on the FINANCE variant,
   ATS PASS. **Queued #4.**
+- 2026-09-22 - **RE-VERIFIED FIRST-PARTY WITH A THREE-WAY CONTROL, HELD.**
+  `troweprice.gr8people.com/jobs/21665/...` **HTTP 200**, server-rendered JobPosting JSON-LD,
+  `datePosted 2026-03-11`, `identifier 80630`, Baltimore MD. **Controls: `/jobs/99999/...` and
+  `/jobs/21666/...` both 404; `/jobs/21664/...` returned 200** carrying a different live title. The endpoint
+  discriminates, so the 200 is real.
+  **Eligibility re-read verbatim and it still clears:** *"Full time student pursing a bachelor's degree with
+  an expected graduation date of December 2027 - May/June 2029."* and *"Minimum GPA: 3.5 Overall"* - the 3.8
+  on the shipped resume clears it. Also stated: *"Rising juniors will be eligible for return internship
+  offers for the following summer pending strong performance."*
+  **No close date is published anywhere on the page and there is no `validThrough` field** - so `closes: ""`
+  is a first-party ABSENCE, not an omission. **22 days stale before this check; joint-stalest on the board,
+  and the second-highest scorer among them.**
