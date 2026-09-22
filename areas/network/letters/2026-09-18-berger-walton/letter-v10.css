@@ -1,0 +1,316 @@
+/* Masterpieces of the Earth — correspondence stylesheet
+   Print-first. US Letter. Editorial serif, Apple spacing discipline.
+   "The Apple feel in text is 80% spacing discipline." */
+
+@import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,300..600;1,8..60,300..500&display=swap');
+
+:root {
+  /* Ink & paper — warm, not clinical. Semantic names, not literal hex use. */
+  --paper:        #FCFBF8;
+  --paper-print:  #FFFFFF;
+  --ink:          #1C1C1E;   /* Apple `label` in light mode */
+  --ink-soft:     #4A4A4F;   /* `secondaryLabel` */
+  --ink-faint:    #8A8681;   /* `tertiaryLabel`, warmed */
+  --rule:         #DAD5CA;   /* warm stone hairline */
+  --quartz:       #6E7B86;   /* the one accent. smoke-quartz grey-blue. */
+
+  /* 8-point grid, expressed in points for print fidelity */
+  --s1: 4pt;  --s2: 8pt;  --s3: 16pt; --s4: 24pt;
+  --s5: 32pt; --s6: 48pt; --s7: 64pt; --s8: 96pt;
+
+  --serif: "New York", ui-serif, "Source Serif 4", "Iowan Old Style",
+           "Palatino Linotype", Palatino, Georgia, serif;
+  --sans:  -apple-system, system-ui, "SF Pro Text", "Segoe UI", Helvetica, Arial, sans-serif;
+}
+
+@page { size: 8.5in 11in; margin: 0; }
+/* v9: side margins widened to 1.75in so the measure lands at 5.0in, about 70
+   characters at 11pt. The old 1.15in margins gave a 6.2in column, which is about
+   95 characters: a business memo, not correspondence. Generous margins are the
+   cheapest luxury signal on a page and they cost nothing but a third sheet. */
+/* v10: back to a 6.2in column, because two pages with two photographs on them
+   does not leave room for a 5.0in one. Measured: 91 characters per line here
+   against 67 at 5.0in. That is the cost of the page count, and it is the whole
+   of the cost -- nothing was cut from the letter to reach it. */
+@media print { @page { margin: 0.7in 1.15in 0.6in; } }
+
+* { box-sizing: border-box; }
+
+html { background: #EDEAE3; }
+
+body {
+  margin: 0;
+  background: #EDEAE3;
+  font-family: var(--serif);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  font-variant-numeric: oldstyle-num proportional-nums;
+  font-feature-settings: "kern" 1, "liga" 1, "onum" 1;
+  hanging-punctuation: first last;   /* Safari only; harmless elsewhere */
+}
+
+/* ---- the sheet ---------------------------------------------------- */
+
+.sheet {
+  width: 8.5in;
+  min-height: 11in;
+  margin: 28pt auto;
+  padding: 50pt 83pt 43pt;      /* v10: 83pt = 1.15in, matching the print margin */
+  background: var(--paper);
+  box-shadow: 0 1px 2px rgba(0,0,0,.05), 0 12px 32px rgba(0,0,0,.10);
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---- letterhead ---------------------------------------------------- */
+
+.masthead { margin-bottom: 16pt; }
+
+.wordmark {
+  font-family: var(--serif);
+  font-size: 14pt;
+  font-weight: 400;
+  letter-spacing: .32em;        /* loose tracking at small size — Apple's rule */
+  text-transform: uppercase;
+  color: var(--ink);
+  margin: 0;
+  line-height: 1;
+}
+
+.wordmark .of { color: var(--ink-faint); }
+
+.masthead .rule {
+  height: 0;
+  border: 0;
+  border-top: .5pt solid var(--rule);
+  margin: var(--s3) 0 var(--s2);
+}
+
+.masthead .origin {
+  font-family: var(--sans);
+  font-size: 7.5pt;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  margin: 0;
+}
+
+/* ---- date & recipient ---------------------------------------------- */
+
+.dateline {
+  font-family: var(--sans);
+  font-size: 8.5pt;
+  letter-spacing: .06em;
+  color: var(--ink-faint);
+  margin: 0 0 14pt;
+}
+
+.recipient {
+  font-size: 10pt;
+  line-height: 1.4;
+  color: var(--ink-soft);
+  margin: 0 0 16pt;
+}
+.recipient strong { color: var(--ink); font-weight: 600; }
+
+/* ---- body ----------------------------------------------------------- */
+
+.body { max-width: 6.2in; }   /* v10: about 91 characters. See the @page note. */
+
+.salutation {
+  font-size: 11pt;
+  margin: 0 0 10pt;
+}
+
+.body p {
+  font-size: 10pt;      /* v10: back to 10pt. Two pages carrying two photographs. */
+  line-height: 1.40;
+  letter-spacing: .004em;
+  margin: 0 0 7pt;
+  hyphens: none;
+  orphans: 3;
+  widows: 3;
+  text-wrap: pretty;    /* Chrome 117+: better rag, no one-word last lines */
+}
+
+/* one idea per paragraph; the lead paragraph carries the weight */
+.body p.lead {
+  font-size: 11.5pt;
+  line-height: 1.44;
+  letter-spacing: -.003em;        /* tighter tracking at larger size */
+  margin-bottom: 10pt;
+}
+
+.body em { font-style: italic; }
+
+/* ---- the figure row ------------------------------------------------
+   Two pages carrying two photographs is 2.86in of vertical room, measured
+   by binary search against the renderer. Stacked at the measure the two
+   figures need 5.9in, so they sit side by side instead.
+
+   The images are set to a common HEIGHT, not a common width, so their
+   bottoms align and the captions start on one line. Their aspect ratios
+   differ; matching widths would stagger them. Nothing is cropped. */
+
+.figure-row {
+  display: flex;
+  align-items: flex-start;   /* the images are a common height, so aligning tops
+                                aligns their bottoms and starts both captions on
+                                one line; flex-end aligned the captions instead
+                                and staggered the photographs by 14px */
+  gap: 14pt;
+  margin: 10pt 0 12pt;
+  break-inside: avoid;
+}
+
+/* Widths are the image heights times their aspect ratios, stated rather than
+   inferred, so the caption rule stops where the photograph stops instead of
+   stretching to fit its own text. 1368x1026 and 2016x1314 at 1.85in tall. */
+.figure-row figure { margin: 0; }
+.figure-row figure:nth-child(1) { width: 1.84in; }   /* 1368x1026 */
+.figure-row figure:nth-child(2) { width: 2.12in; }   /* 2016x1314 */
+.figure-row figure:nth-child(3) { width: 1.79in; }   /* 1584x1224 */
+
+.figure-row img {
+  display: block;
+  height: 1.38in;          /* three images across a 6.2in measure. Width is the
+                              binding constraint now, not the page: 1.38 x (1.333 +
+                              1.534 + 1.294) + two 14pt gaps = 6.13in. */
+  width: auto;
+  max-width: 100%;
+}
+
+.figure-row figcaption {
+  font-family: var(--sans);
+  font-size: 6.5pt;
+  letter-spacing: .09em;
+  line-height: 1.75;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  margin-top: 5pt;
+  padding-top: 5pt;
+  border-top: .5pt solid var(--rule);
+}
+
+.figure-row figcaption .k { color: var(--quartz); letter-spacing: .16em; }
+.figure-row figcaption .placeholder { text-transform: none; font-size: 7pt; }
+
+/* ---- deliberate pagination -----------------------------------------
+   v9 carried a running head and a folio on every page after the first.
+   The illustrated letter cannot: no arrangement of three labelled breaks
+   fits in four pages, and a head on two pages out of four is worse than
+   none. The breaks themselves stay deliberate -- the specimen opens page
+   two, the disclosure opens page three -- they are simply not captioned.
+   (This block also replaces the v8 `.specimen` rules, which were dead CSS:
+   no element in the letter ever carried that class.) */
+
+.pagebreak { display: none; }
+
+/* ---- enclosures ----------------------------------------------------- */
+
+.enclosures {
+  font-family: var(--sans);
+  font-size: 7.5pt;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  line-height: 1.75;
+  margin: var(--s4) 0 0;
+  padding-top: var(--s2);
+  border-top: .5pt solid var(--rule);
+  max-width: 5.0in;
+}
+.enclosures .k { color: var(--quartz); letter-spacing: .18em; }
+
+/* ---- signature ------------------------------------------------------ */
+
+.signoff { margin-top: 12pt; margin-bottom: 14pt; }
+.signoff .closing { font-size: 10.5pt; margin: 0 0 20pt; }
+.signoff .name {
+  font-size: 11.5pt;
+  margin: 0 0 var(--s1);
+}
+.signoff .title {
+  font-family: var(--sans);
+  font-size: 8.5pt;
+  line-height: 1.55;
+  letter-spacing: .04em;
+  color: var(--ink-faint);
+  margin: 0;
+}
+
+/* ---- footer --------------------------------------------------------- */
+
+.foot {
+  margin-top: auto;
+  padding-top: 10pt;
+  font-family: var(--sans);
+  font-size: 7pt;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  border-top: .5pt solid var(--rule);
+  display: flex;
+  justify-content: space-between;
+}
+
+/* ---- print ---------------------------------------------------------- */
+
+@media print {
+  html, body { background: #fff; }
+  .sheet {
+    margin: 0;
+    padding: 0;
+    box-shadow: none;
+    background: var(--paper-print);
+    width: auto;
+    min-height: 0;
+    display: block;
+  }
+  .foot { margin-top: var(--s4); }
+  .page-break { break-before: page; }
+}
+
+/* ---- screen, small ---------------------------------------------------- */
+
+@media screen and (max-width: 8.9in) {
+  .sheet { width: auto; margin: 0; padding: 32pt 20pt 28pt; min-height: 100vh; box-shadow: none; }
+  .body { max-width: none; }
+}
+
+/* placeholder — must be visibly unfinished so it is never mailed as-is */
+.foot .email {
+  text-transform: lowercase;
+  letter-spacing: .04em;
+}
+
+.placeholder {
+  color: #B9522F;
+  font-family: var(--sans);
+  font-size: 9.5pt;          /* v9: 8.5 -> 9.5 so it sits on the serif baseline
+                                instead of punching a hole in the line */
+  letter-spacing: .02em;
+  white-space: nowrap;
+}
+
+/* ---- deliberate pagination ------------------------------------------
+   The break is a design decision, not an accident. Page one carries the
+   object, the gift, the proof and the disclosure. Page two carries the
+   ask, the reason it is her, and the signature. */
+@media print {
+  .break-here { break-before: page; }
+  .signoff    { break-inside: avoid; }
+  .foot       { break-inside: avoid; }
+}
+
+/* ---- running head, print only --------------------------------------- */
+
+@media print {
+  .pagebreak { display: block; break-before: page; height: 0; }
+}
+
+@media screen and (max-width: 8.9in) {
+  .body p { font-size: 11.5pt; line-height: 1.58; }
+  .enclosures, .body { max-width: none; }
+}

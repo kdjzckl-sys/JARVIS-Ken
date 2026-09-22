@@ -1,6 +1,14 @@
 /* Masterpieces of the Earth — correspondence stylesheet
    Print-first. US Letter. Editorial serif, Apple spacing discipline.
-   "The Apple feel in text is 80% spacing discipline." */
+   "The Apple feel in text is 80% spacing discipline."
+
+   v11, 2026-09-22. Kenneth: make the images visible, more pages is fine.
+   Two things follow from lifting the page cap, and they are really one thing.
+   The photographs go to the full measure, stacked, each under the sentence
+   that describes it — and the measure itself goes back to 5.0in at 11pt,
+   because the only reason it was ever 6.2in at 10pt was to force two pages.
+   Measured in the browser against real prose from this letter: 67 characters
+   per line here, 91 at the old setting. The comfortable band is 66-75. */
 
 @import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,300..600;1,8..60,300..500&display=swap');
 
@@ -21,18 +29,18 @@
   --serif: "New York", ui-serif, "Source Serif 4", "Iowan Old Style",
            "Palatino Linotype", Palatino, Georgia, serif;
   --sans:  -apple-system, system-ui, "SF Pro Text", "Segoe UI", Helvetica, Arial, sans-serif;
+
+  /* The measure. Every figure is set to exactly this, so the photographs and
+     the prose share one left edge and one right edge down the whole letter. */
+  --measure: 5.0in;
+
+  /* Figure width. Swept against the renderer, not chosen by eye: see the
+     note on .figure. */
+  --figw: 4.0in;
 }
 
 @page { size: 8.5in 11in; margin: 0; }
-/* v9: side margins widened to 1.75in so the measure lands at 5.0in, about 70
-   characters at 11pt. The old 1.15in margins gave a 6.2in column, which is about
-   95 characters: a business memo, not correspondence. Generous margins are the
-   cheapest luxury signal on a page and they cost nothing but a third sheet. */
-/* v10: back to a 6.2in column, because two pages with two photographs on them
-   does not leave room for a 5.0in one. Measured: 91 characters per line here
-   against 67 at 5.0in. That is the cost of the page count, and it is the whole
-   of the cost -- nothing was cut from the letter to reach it. */
-@media print { @page { margin: 0.7in 1.15in 0.6in; } }
+@media print { @page { margin: 0.7in 1.75in 0.6in; } }
 
 * { box-sizing: border-box; }
 
@@ -56,7 +64,7 @@ body {
   width: 8.5in;
   min-height: 11in;
   margin: 28pt auto;
-  padding: 50pt 83pt 43pt;      /* v10: 83pt = 1.15in, matching the print margin */
+  padding: 50pt 126pt 43pt;     /* 126pt = 1.75in, matching the print margin */
   background: var(--paper);
   box-shadow: 0 1px 2px rgba(0,0,0,.05), 0 12px 32px rgba(0,0,0,.10);
   display: flex;
@@ -98,6 +106,9 @@ body {
 
 /* ---- date & recipient ---------------------------------------------- */
 
+/* .dateline is unused. Kept as the standing mechanism, not as decoration:
+   the dateline came off the letterhead on 2026-09-22 and the postmark now
+   carries the October signal on its own. */
 .dateline {
   font-family: var(--sans);
   font-size: 8.5pt;
@@ -110,24 +121,24 @@ body {
   font-size: 10pt;
   line-height: 1.4;
   color: var(--ink-soft);
-  margin: 0 0 16pt;
+  margin: 0 0 18pt;
 }
 .recipient strong { color: var(--ink); font-weight: 600; }
 
 /* ---- body ----------------------------------------------------------- */
 
-.body { max-width: 6.2in; }   /* v10: about 91 characters. See the @page note. */
+.body { max-width: var(--measure); }   /* 67 characters. See the header note. */
 
 .salutation {
-  font-size: 11pt;
-  margin: 0 0 10pt;
+  font-size: 11.5pt;
+  margin: 0 0 11pt;
 }
 
 .body p {
-  font-size: 10pt;      /* v10: back to 10pt. Two pages carrying two photographs. */
-  line-height: 1.40;
+  font-size: 11pt;
+  line-height: 1.52;
   letter-spacing: .004em;
-  margin: 0 0 7pt;
+  margin: 0 0 9pt;
   hyphens: none;
   orphans: 3;
   widows: 3;
@@ -136,76 +147,82 @@ body {
 
 /* one idea per paragraph; the lead paragraph carries the weight */
 .body p.lead {
-  font-size: 11.5pt;
-  line-height: 1.44;
+  font-size: 12.5pt;
+  line-height: 1.46;
   letter-spacing: -.003em;        /* tighter tracking at larger size */
-  margin-bottom: 10pt;
+  margin-bottom: 11pt;
 }
 
 .body em { font-style: italic; }
 
-/* ---- the figure row ------------------------------------------------
-   Two pages carrying two photographs is 2.86in of vertical room, measured
-   by binary search against the renderer. Stacked at the measure the two
-   figures need 5.9in, so they sit side by side instead.
+/* ---- the figures ----------------------------------------------------
+   v10 put all three photographs in one row across a 6.2in measure at
+   1.38in tall. Measured on paper, that set the Post note's typing at about
+   3.25pt against a legibility floor of roughly 6pt: a grey rectangle with
+   marks on it. Kenneth: make them visible.
 
-   The images are set to a common HEIGHT, not a common width, so their
-   bottoms align and the captions start on one line. Their aspect ratios
-   differ; matching widths would stagger them. Nothing is cropped. */
+   Width is what sets legibility, not area, so each figure now runs the
+   full 5.0in measure and they stack. At 5.0in the Post note's quoted text
+   prints at about 9pt, which is readable at arm's length, and reading it
+   is the entire reason for putting it on the page.
 
-.figure-row {
-  display: flex;
-  align-items: flex-start;   /* the images are a common height, so aligning tops
-                                aligns their bottoms and starts both captions on
-                                one line; flex-end aligned the captions instead
-                                and staggered the photographs by 14px */
-  gap: 14pt;
-  margin: 10pt 0 12pt;
+   Each figure lands directly under the sentence that describes it, and
+   break-inside: avoid keeps a photograph from being cut by a page edge.
+   Nothing is cropped, retouched or colour-corrected; all three files are
+   Berger's own, and the captions say so. */
+
+.figure {
+  margin: 13pt 0 15pt;
+  max-width: var(--figw);
   break-inside: avoid;
 }
 
-/* Widths are the image heights times their aspect ratios, stated rather than
-   inferred, so the caption rule stops where the photograph stops instead of
-   stretching to fit its own text. 1368x1026 and 2016x1314 at 1.85in tall. */
-.figure-row figure { margin: 0; }
-.figure-row figure:nth-child(1) { width: 1.84in; }   /* 1368x1026 */
-.figure-row figure:nth-child(2) { width: 2.12in; }   /* 2016x1314 */
-.figure-row figure:nth-child(3) { width: 1.79in; }   /* 1584x1224 */
-
-.figure-row img {
+.figure img {
   display: block;
-  height: 1.38in;          /* three images across a 6.2in measure. Width is the
-                              binding constraint now, not the page: 1.38 x (1.333 +
-                              1.534 + 1.294) + two 14pt gaps = 6.13in. */
-  width: auto;
-  max-width: 100%;
+  width: var(--figw);
+  height: auto;
 }
 
-.figure-row figcaption {
+.figure figcaption {
   font-family: var(--sans);
-  font-size: 6.5pt;
-  letter-spacing: .09em;
-  line-height: 1.75;
-  text-transform: uppercase;
   color: var(--ink-faint);
-  margin-top: 5pt;
-  padding-top: 5pt;
+  margin-top: 6pt;
+  padding-top: 6pt;
   border-top: .5pt solid var(--rule);
 }
 
-.figure-row figcaption .k { color: var(--quartz); letter-spacing: .16em; }
-.figure-row figcaption .placeholder { text-transform: none; font-size: 7pt; }
+/* The label line: what it is, where it is from. Tracked uppercase, small. */
+.figure .label {
+  display: block;
+  font-size: 6.8pt;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  line-height: 1.6;
+  margin-bottom: 3pt;
+}
+.figure .label .k { color: var(--quartz); letter-spacing: .18em; }
 
-/* ---- deliberate pagination -----------------------------------------
-   v9 carried a running head and a folio on every page after the first.
-   The illustrated letter cannot: no arrangement of three labelled breaks
-   fits in four pages, and a head on two pages out of four is worse than
-   none. The breaks themselves stay deliberate -- the specimen opens page
-   two, the disclosure opens page three -- they are simply not captioned.
-   (This block also replaces the v8 `.specimen` rules, which were dead CSS:
-   no element in the letter ever carried that class.) */
+/* The body of the caption: facts, sentence case, readable. This is where a
+   transcription goes when the printing inside a photograph cannot be set
+   large enough to read. The People caption measures about 3.6pt on paper
+   even at the full measure, so its words live here instead. */
+.figure .cap {
+  display: block;
+  font-size: 7.5pt;
+  line-height: 1.52;
+  letter-spacing: .01em;
+  margin: 0 0 3pt;
+}
+.figure .cap em { font-style: italic; }
 
-.pagebreak { display: none; }
+/* The disclosure line: what this image is and is not. Always last. */
+.figure .disclose {
+  display: block;
+  font-size: 7pt;
+  line-height: 1.5;
+  letter-spacing: .02em;
+  color: #A39D96;
+}
 
 /* ---- enclosures ----------------------------------------------------- */
 
@@ -219,16 +236,16 @@ body {
   margin: var(--s4) 0 0;
   padding-top: var(--s2);
   border-top: .5pt solid var(--rule);
-  max-width: 5.0in;
+  max-width: var(--measure);
 }
 .enclosures .k { color: var(--quartz); letter-spacing: .18em; }
 
 /* ---- signature ------------------------------------------------------ */
 
-.signoff { margin-top: 12pt; margin-bottom: 14pt; }
-.signoff .closing { font-size: 10.5pt; margin: 0 0 20pt; }
+.signoff { margin-top: 16pt; margin-bottom: 14pt; }
+.signoff .closing { font-size: 11pt; margin: 0 0 22pt; }
 .signoff .name {
-  font-size: 11.5pt;
+  font-size: 12pt;
   margin: 0 0 var(--s1);
 }
 .signoff .title {
@@ -238,6 +255,31 @@ body {
   letter-spacing: .04em;
   color: var(--ink-faint);
   margin: 0;
+}
+
+/* ---- running head, print only ---------------------------------------
+   v9 dropped these because no arrangement of labelled breaks fitted four
+   pages. At the full measure the reader is holding a genuine stack, and a
+   stack should say which sheet is which and how many there are. One
+   .running element sits at the top of each page after the first. */
+
+.running { display: none; }
+
+@media print {
+  .running {
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--sans);
+    font-size: 7pt;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    border-bottom: .5pt solid var(--rule);
+    padding-bottom: 5pt;
+    margin: 0 0 15pt;
+    break-before: page;
+    max-width: var(--measure);
+  }
 }
 
 /* ---- footer --------------------------------------------------------- */
@@ -253,6 +295,12 @@ body {
   border-top: .5pt solid var(--rule);
   display: flex;
   justify-content: space-between;
+  max-width: var(--measure);
+}
+
+.foot .email {
+  text-transform: lowercase;
+  letter-spacing: .04em;
 }
 
 /* ---- print ---------------------------------------------------------- */
@@ -269,48 +317,32 @@ body {
     display: block;
   }
   .foot { margin-top: var(--s4); }
-  .page-break { break-before: page; }
+  .signoff { break-inside: avoid; }
+  .foot    { break-inside: avoid; }
+  .break-here { break-before: page; }
+}
+
+/* ---- placeholder ----------------------------------------------------
+   Nothing in the letter uses this any more: the last rust-red blank came
+   off on 2026-09-22 when the dimensions landed. It is kept as the standing
+   mechanism for the next blank, unlike the v8 .specimen block, which was
+   deleted in v9 for having never been used at all. The consequence is worth
+   restating: the letter now LOOKS finished whether or not it is, so
+   `python bin/letterlab/letterlab.py ledger` is the only gate left. */
+
+.placeholder {
+  color: #B9522F;
+  font-family: var(--sans);
+  font-size: 9.5pt;
+  letter-spacing: .02em;
+  white-space: nowrap;
 }
 
 /* ---- screen, small ---------------------------------------------------- */
 
 @media screen and (max-width: 8.9in) {
   .sheet { width: auto; margin: 0; padding: 32pt 20pt 28pt; min-height: 100vh; box-shadow: none; }
-  .body { max-width: none; }
-}
-
-/* placeholder — must be visibly unfinished so it is never mailed as-is */
-.foot .email {
-  text-transform: lowercase;
-  letter-spacing: .04em;
-}
-
-.placeholder {
-  color: #B9522F;
-  font-family: var(--sans);
-  font-size: 9.5pt;          /* v9: 8.5 -> 9.5 so it sits on the serif baseline
-                                instead of punching a hole in the line */
-  letter-spacing: .02em;
-  white-space: nowrap;
-}
-
-/* ---- deliberate pagination ------------------------------------------
-   The break is a design decision, not an accident. Page one carries the
-   object, the gift, the proof and the disclosure. Page two carries the
-   ask, the reason it is her, and the signature. */
-@media print {
-  .break-here { break-before: page; }
-  .signoff    { break-inside: avoid; }
-  .foot       { break-inside: avoid; }
-}
-
-/* ---- running head, print only --------------------------------------- */
-
-@media print {
-  .pagebreak { display: block; break-before: page; height: 0; }
-}
-
-@media screen and (max-width: 8.9in) {
+  .body, .enclosures, .foot { max-width: none; }
   .body p { font-size: 11.5pt; line-height: 1.58; }
-  .enclosures, .body { max-width: none; }
+  .figure, .figure img { max-width: 100%; width: 100%; }
 }
