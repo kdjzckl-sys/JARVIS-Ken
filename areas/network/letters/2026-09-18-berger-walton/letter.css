@@ -28,7 +28,11 @@
    characters at 11pt. The old 1.15in margins gave a 6.2in column, which is about
    95 characters: a business memo, not correspondence. Generous margins are the
    cheapest luxury signal on a page and they cost nothing but a third sheet. */
-@media print { @page { margin: 0.85in 1.75in 0.75in; } }
+/* v10: back to a 6.2in column, because two pages with two photographs on them
+   does not leave room for a 5.0in one. Measured: 91 characters per line here
+   against 67 at 5.0in. That is the cost of the page count, and it is the whole
+   of the cost -- nothing was cut from the letter to reach it. */
+@media print { @page { margin: 0.7in 1.15in 0.6in; } }
 
 * { box-sizing: border-box; }
 
@@ -52,7 +56,7 @@ body {
   width: 8.5in;
   min-height: 11in;
   margin: 28pt auto;
-  padding: 66pt 126pt 54pt;     /* v9: 126pt = 1.75in, matching the print margin */
+  padding: 50pt 83pt 43pt;      /* v10: 83pt = 1.15in, matching the print margin */
   background: var(--paper);
   box-shadow: 0 1px 2px rgba(0,0,0,.05), 0 12px 32px rgba(0,0,0,.10);
   display: flex;
@@ -61,7 +65,7 @@ body {
 
 /* ---- letterhead ---------------------------------------------------- */
 
-.masthead { margin-bottom: var(--s4); }
+.masthead { margin-bottom: 16pt; }
 
 .wordmark {
   font-family: var(--serif);
@@ -99,31 +103,31 @@ body {
   font-size: 8.5pt;
   letter-spacing: .06em;
   color: var(--ink-faint);
-  margin: 0 0 var(--s4);
+  margin: 0 0 14pt;
 }
 
 .recipient {
-  font-size: 10.5pt;
-  line-height: 1.5;
+  font-size: 10pt;
+  line-height: 1.4;
   color: var(--ink-soft);
-  margin: 0 0 var(--s4);
+  margin: 0 0 16pt;
 }
 .recipient strong { color: var(--ink); font-weight: 600; }
 
 /* ---- body ----------------------------------------------------------- */
 
-.body { max-width: 5.0in; }   /* v9: about 70 characters at 11pt. See the @page note. */
+.body { max-width: 6.2in; }   /* v10: about 91 characters. See the @page note. */
 
 .salutation {
-  font-size: 12pt;
-  margin: 0 0 var(--s3);
+  font-size: 11pt;
+  margin: 0 0 10pt;
 }
 
 .body p {
-  font-size: 11pt;      /* v9: 10 -> 11. The two-page ceiling was costing legibility. */
-  line-height: 1.52;
-  letter-spacing: .002em;
-  margin: 0 0 10pt;
+  font-size: 10pt;      /* v10: back to 10pt. Two pages carrying two photographs. */
+  line-height: 1.40;
+  letter-spacing: .004em;
+  margin: 0 0 7pt;
   hyphens: none;
   orphans: 3;
   widows: 3;
@@ -132,46 +136,59 @@ body {
 
 /* one idea per paragraph; the lead paragraph carries the weight */
 .body p.lead {
-  font-size: 12.5pt;
-  line-height: 1.5;
-  letter-spacing: -.004em;        /* tighter tracking at larger size */
-  margin-bottom: 16pt;
+  font-size: 11.5pt;
+  line-height: 1.44;
+  letter-spacing: -.003em;        /* tighter tracking at larger size */
+  margin-bottom: 10pt;
 }
 
 .body em { font-style: italic; }
 
-/* ---- figures, in the body of the letter ----------------------------
-   Set to the text measure, not breaking out of it. The column is the
-   design; an image that ignores it reads as a paste-up. No border and no
-   shadow -- the white of the sheet is the frame. */
+/* ---- the figure row ------------------------------------------------
+   Two pages carrying two photographs is 2.86in of vertical room, measured
+   by binary search against the renderer. Stacked at the measure the two
+   figures need 5.9in, so they sit side by side instead.
 
-.figure {
-  margin: 12pt auto;
-  max-width: 4.4in;          /* both figures the same width: they read as a pair,
-                                centred in the 5.0in measure */
+   The images are set to a common HEIGHT, not a common width, so their
+   bottoms align and the captions start on one line. Their aspect ratios
+   differ; matching widths would stagger them. Nothing is cropped. */
+
+.figure-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 20pt;
+  margin: 10pt 0 12pt;
   break-inside: avoid;
 }
 
-.figure img {
+/* Widths are the image heights times their aspect ratios, stated rather than
+   inferred, so the caption rule stops where the photograph stops instead of
+   stretching to fit its own text. 1368x1026 and 2016x1314 at 1.85in tall. */
+.figure-row figure { margin: 0; }
+.figure-row figure:nth-child(1) { width: 2.47in; }
+.figure-row figure:nth-child(2) { width: 2.84in; }
+
+.figure-row img {
   display: block;
-  width: 100%;
-  height: auto;
+  height: 1.85in;          /* the largest that holds two pages; found by sweep */
+  width: auto;
+  max-width: 100%;
 }
 
-.figure figcaption {
+.figure-row figcaption {
   font-family: var(--sans);
-  font-size: 7.5pt;
-  letter-spacing: .1em;
-  line-height: 1.8;
+  font-size: 6.5pt;
+  letter-spacing: .09em;
+  line-height: 1.75;
   text-transform: uppercase;
   color: var(--ink-faint);
-  margin-top: var(--s2);
-  padding-top: var(--s2);
+  margin-top: 5pt;
+  padding-top: 5pt;
   border-top: .5pt solid var(--rule);
 }
 
-.figure figcaption .k { color: var(--quartz); letter-spacing: .18em; }
-.figure figcaption .placeholder { text-transform: none; font-size: 8pt; }
+.figure-row figcaption .k { color: var(--quartz); letter-spacing: .16em; }
+.figure-row figcaption .placeholder { text-transform: none; font-size: 7pt; }
 
 /* ---- deliberate pagination -----------------------------------------
    v9 carried a running head and a folio on every page after the first.
@@ -202,8 +219,8 @@ body {
 
 /* ---- signature ------------------------------------------------------ */
 
-.signoff { margin-top: var(--s3); margin-bottom: var(--s4); }
-.signoff .closing { font-size: 10.5pt; margin: 0 0 28pt; }
+.signoff { margin-top: 12pt; margin-bottom: 14pt; }
+.signoff .closing { font-size: 10.5pt; margin: 0 0 20pt; }
 .signoff .name {
   font-size: 11.5pt;
   margin: 0 0 var(--s1);
@@ -221,7 +238,7 @@ body {
 
 .foot {
   margin-top: auto;
-  padding-top: var(--s3);
+  padding-top: 10pt;
   font-family: var(--sans);
   font-size: 7pt;
   letter-spacing: .12em;
