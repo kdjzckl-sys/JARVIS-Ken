@@ -252,3 +252,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-09-22T09:40:52] [P1] chairman escalation — career: Rizzo next_touch is tomorrow 09-23 (294d since cancelled call), Bracco overdue since 09-18 — extro draft backlog 23+ unsent  Brief: JARVIS/wiki/raw/agents/chairman/2026-09-22-executive-brief.md
 [2026-09-22 09:51] kenny FAILED — no deliverable at JARVIS/wiki/raw/agents/kenny (cost $1.23, turns=3, see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\kenny\2026-09-22T09-45-17.log)
 [2026-09-22 05:47] Vision→Ultron (Wire 2): 2026-09-22-least-privilege-secret-loading-in-process applies to jarvis, alt-ego, auctus — consider a focused mini-audit for this class. Brief: JARVIS/wiki/raw/agents/vision/2026-09-22-least-privilege-secret-loading-in-process.md
+[2026-09-22 09:56] vision ran — JARVIS/wiki/raw/agents/vision/2026-09-22-least-privilege-secret-loading-in-process.md (turns=14, cost=$5.405)
