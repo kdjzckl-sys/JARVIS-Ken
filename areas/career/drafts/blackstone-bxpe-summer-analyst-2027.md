@@ -11,7 +11,7 @@ apply_url: https://blackstone.wd1.myworkdayjobs.com/Blackstone_Campus_Careers/jo
 cv_variant: "S&T"
 cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - S&T.pdf"
 source_role_file: areas/career/roles/blackstone-bxpe-summer-analyst-2027.md
-generated: 2026-09-21
+generated: 2026-09-22
 review: pending
 reviewed_on: ""
 submitted: ""

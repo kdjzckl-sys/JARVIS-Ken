@@ -6,12 +6,12 @@ role_status: open
 eligible: yes
 score: 87
 closes: 2026-10-04
-days_left: 13
+days_left: 12
 apply_url: https://recruiting360.avature.net/candidates/Projectdetailinvitations?projectId=26455
 cv_variant: "S&T"
 cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - S&T.pdf"
 source_role_file: areas/career/roles/goldman-sachs-emerging-leaders-series.md
-generated: 2026-09-21
+generated: 2026-09-22
 review: pending
 reviewed_on: ""
 submitted: ""

@@ -2,8 +2,6 @@
 
 _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing note._
 
-- [morning-digest] JARVIS/wiki/raw/agents/chairman/morning-digest-2026-09-22.md — overnight fleet rollup
-
 ## For your task tool
 
 - [P0] **Stanton Company REALTORS** — 48 days at proposal, ACV null, no next touch. Chairman final escalation (2026-08-18, 12th and last flag). Price it (give a number + a close date) or mark close-lost today. Phone: 917-536-8257 / office: 973-746-1313. Brief: `JARVIS/wiki/raw/agents/chairman/2026-08-07-executive-brief.md`
@@ -148,6 +146,7 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - [P1] **security-ledger.md: revolver guard.mjs Unicode-normalization entry measured STALE (2026-09-19)** — Vision confirmed fix f4efb26a closes all 6 original bypasses; three narrower defects now replace it (NFKC/strip order, deconfuse-on-raw, view fan-out). Correct the open P1 in `areas/learning/security-ledger.md`. Distinct from the Stripe webhook ledger entry. Brief: `JARVIS/wiki/raw/agents/vision/2026-09-19-normalization-before-inspection.md`
 - [P2] **Vision→Ultron Wire 2: normalization-before-inspection** — applies to jarvis, alt-ego, auctus; focused mini-audit needed. Brief: `JARVIS/wiki/raw/agents/vision/2026-09-19-normalization-before-inspection.md`
 - [P2] **Vision→Ultron Wire 2: judge-pipeline-injection-fencing-role-separation** — applies to jarvis, alt-ego, auctus; focused mini-audit needed. Brief: `JARVIS/wiki/raw/agents/vision/2026-09-21-judge-pipeline-injection-fencing-role-separation.md`
+- [P2] **Vision→Ultron Wire 2: least-privilege-secret-loading-in-process (2026-09-22)** — applies to jarvis, alt-ego, auctus; focused mini-audit needed. Brief: `JARVIS/wiki/raw/agents/vision/2026-09-22-least-privilege-secret-loading-in-process.md`
 
 ---
 
@@ -232,27 +231,3 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [?] 2026-09-21 11:03 -- voice fragment: "We say the internal converges to." (math/lecture fragment; no context)
 [?] 2026-09-21 11:43 -- ambient voice: "This one. Yeah." (no context)
 [?] 2026-09-21 11:58 -- voice fragment mid-lecture: "which is the important part here. When we take the region we see that okay patient just direct anyone's neurod" (truncated math/lecture; no work intent)
-[2026-09-21 14:18] inbox-processor ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\inbox-processor\2026-09-21T13-35-43.log) (turns=10, cost=$1.67)
-[2026-09-21 14:23] lambo ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\lambo\2026-09-21T14-20-41.log) (turns=19, cost=$1.1764)
-- [2026-09-21 14:25] feed-puller dropped 5 new clipping(s) into the triage queue
-- [2026-09-21 14:29] [CLIP-DEFER] **Planetary Prediction Engine: Autonomous Geospatial Prediction via Intelligent Data Selection and Foundation Model Embeddings** -- brief at queue/clippings/2026-09-21-planetary-prediction-engine-autonomous-geospatial-prediction.md
-[2026-09-21 14:34] mercedes ran — JARVIS/wiki/raw/agents/mercedes/2026-09-21-njny-pm-beachhead.md (turns=5, cost=$5.6344)
-[2026-09-21 14:35] ferrari SKIPPED — daily budget $30 hit (today: $35.5034162)
-[2026-09-21 14:54] hunter ran — JARVIS/wiki/raw/agents/hunter/2026-09-21-two-deaths-one-false-alarm-and-a-gate-that-never-ran.md (turns=2, cost=$11.645)
-[2026-09-21 15:06] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-09-21-markets-preclose.md (turns=3, cost=$1.3334)
-[2026-09-21 16:21] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-09-21-markets-close.md (turns=10, cost=$1.3312)
-[2026-09-21 18:43] kenny ran — areas\personal\kenny\podcast-brief.md (turns=14, cost=$0.7894)
-- [2026-09-21 20:06] feed-puller dropped 5 new clipping(s) into the triage queue
-- [2026-09-21 20:07] [CLIP-REVIEW] **Fraglingo: Molecular Design via Attachment-Aware Autoregressive Fragment Generation** -- auto-ingest returned no verdict (`SKIPPED — outside all live threads (computational chemistry / drug discovery has zero relevance to Auctus, Alt. Ego, S&T, or any domain Kenneth tracks; cs.AI auto-feed noise)`), run `/ingest 2026-09-21-fraglingo-molecular-design-via-attachment-aware-autoregressi` manually
-- [2026-09-21 20:09] [CLIP-REVIEW] **Frontier AI on Your Own Hardware** -- auto-ingest returned no verdict (`SKIPPED — failed web clip, body is "Comments" only, zero article content to ingest`), run `/ingest 2026-09-21-frontier-ai-on-your-own-hardware` manually
-- [2026-09-21 20:12] clipping ingested (auto): **On the Limitations of Large Language Models for Conceptual Database Modeling**
-- [2026-09-21 20:20] clipping ingested (auto): **Runtime Authorization for Resources Acquired by AI Agents**
-- [reels] Alt. Ego re-render COMPLETE: all 41 reels current, covers exported. Nothing is blocking a post. (2026-09-22)
-[2026-09-22T09:40:33] [P1] chairman escalation — career: Churchill (TIAA) closes TODAY 09-22 — 20 min Workday account + submit BUY SIDE packet  Brief: JARVIS/wiki/raw/agents/chairman/2026-09-22-executive-brief.md
-[2026-09-22T09:40:40] [P1] chairman escalation — jarvis: Extro 15 errors in 7d + mass loop failure 09-21 09:17 (0x800710E0, 13 agents) — fleet degradation  Brief: JARVIS/wiki/raw/agents/chairman/2026-09-22-executive-brief.md
-[2026-09-22T09:40:52] [P1] chairman escalation — auctus: EFK 19d + BHS 32d — both near cold; mercedes PM entry brief landed yesterday (296 NYC firms, phone enrichment dispatched to BMW)  Brief: JARVIS/wiki/raw/agents/chairman/2026-09-22-executive-brief.md
-[2026-09-22T09:40:52] [P1] chairman escalation — career: Rizzo next_touch is tomorrow 09-23 (294d since cancelled call), Bracco overdue since 09-18 — extro draft backlog 23+ unsent  Brief: JARVIS/wiki/raw/agents/chairman/2026-09-22-executive-brief.md
-[2026-09-22 09:51] kenny FAILED — no deliverable at JARVIS/wiki/raw/agents/kenny (cost $1.23, turns=3, see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\kenny\2026-09-22T09-45-17.log)
-[2026-09-22 05:47] Vision→Ultron (Wire 2): 2026-09-22-least-privilege-secret-loading-in-process applies to jarvis, alt-ego, auctus — consider a focused mini-audit for this class. Brief: JARVIS/wiki/raw/agents/vision/2026-09-22-least-privilege-secret-loading-in-process.md
-[2026-09-22 09:56] vision ran — JARVIS/wiki/raw/agents/vision/2026-09-22-least-privilege-secret-loading-in-process.md (turns=14, cost=$5.405)
-[2026-09-22 09:57] chairman ran — JARVIS/wiki/raw/agents/chairman/morning-digest-2026-09-22.md (turns=14, cost=$0.6722)

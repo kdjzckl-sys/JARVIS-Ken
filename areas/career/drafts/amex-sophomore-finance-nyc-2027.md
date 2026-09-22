@@ -6,12 +6,12 @@ role_status: open
 eligible: yes
 score: 81
 closes: 2026-09-30
-days_left: 9
+days_left: 8
 apply_url: https://aexp.eightfold.ai/careers/job?domain=aexp.com&pid=26011904
 cv_variant: "FINANCE"
 cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - FINANCE.pdf"
 source_role_file: areas/career/roles/amex-sophomore-finance-nyc-2027.md
-generated: 2026-09-21
+generated: 2026-09-22
 review: pending
 reviewed_on: ""
 submitted: ""
