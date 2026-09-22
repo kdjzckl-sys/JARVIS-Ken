@@ -243,3 +243,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-09-22 11:44] hunter ran — JARVIS/wiki/raw/agents/hunter/2026-09-22-undated-surface-shipped.md (turns=10, cost=$22.1427)
 [2026-09-22 16:10] aston SKIPPED — daily budget $30 hit (today: $45.26164995)
 [2026-09-22 16:18] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-09-22-markets-close.md (turns=13, cost=$2.1227)
+[2026-09-22 16:18] autoresearch improved kenny: 15/20 -> 16/20 (2 iters, $2.12)
