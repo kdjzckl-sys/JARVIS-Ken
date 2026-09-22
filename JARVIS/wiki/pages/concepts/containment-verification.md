@@ -3,10 +3,10 @@ title: Containment Verification
 type: concept
 created: 2026-07-01
 last_updated: 2026-08-24
-sources: [2026-07-01-containment-verification-ai-safety-guarantees-independent-of, 2026-08-04-labguard-grounding-natural-language-laboratory-rules-into-ru, 2026-08-19-efficient-dynamic-shielding-for-parametric-safety-specificat, 2026-08-24-aid-guard-stateful-authorization-for-delegated-agent-effects, 2026-08-28-persona-execution-separation-an-architecture-pattern-for-evo, 2026-09-01-mnemosyne-agentic-transaction-processing-for-validating-and, 2026-09-03-isolation-as-a-first-class-principle-for-llm-agent-system-sa, 2026-09-03-seerguard-a-safety-framework-for-mobile-gui-agents-via-world, 2026-09-17-taming-the-agentic-ran-stability-guaranteed-arbitration-of-a]
+sources: [2026-07-01-containment-verification-ai-safety-guarantees-independent-of, 2026-08-04-labguard-grounding-natural-language-laboratory-rules-into-ru, 2026-08-19-efficient-dynamic-shielding-for-parametric-safety-specificat, 2026-08-24-aid-guard-stateful-authorization-for-delegated-agent-effects, 2026-08-28-persona-execution-separation-an-architecture-pattern-for-evo, 2026-09-01-mnemosyne-agentic-transaction-processing-for-validating-and, 2026-09-03-isolation-as-a-first-class-principle-for-llm-agent-system-sa, 2026-09-03-seerguard-a-safety-framework-for-mobile-gui-agents-via-world, 2026-09-17-taming-the-agentic-ran-stability-guaranteed-arbitration-of-a, 2026-09-21-runtime-authorization-for-resources-acquired-by-ai-agents]
 tags: [ai-safety, formal-verification, agentic-frameworks]
 status: stub
-last_updated: 2026-09-17
+last_updated: 2026-09-21
 ---
 
 # Containment Verification
@@ -76,6 +76,7 @@ ATP closes this gap: all LLM-generated actions are treated as **untrusted propos
 | Admission gating | [[agentic-transaction-processing]] (paper #119) | LLM proposal is well-formed but stale/infeasible/conflicting |
 | Pre-execution prevention | [[mobile-gui-agent-safety]] / SeerGuard (paper #125) | Irreversible action risks not flagged before execution begins |
 | Multi-agent resource conflict | [[agentic-resource-arbitration]] / AURA (paper #145) | Two individually-correct agents produce joint oscillation/starvation at a shared resource |
+| Resource acquisition authorization | [[post-fulfillment-activation-gap]] (paper #147) | Agent acquires resource via legitimate transaction; returned resource carries capabilities above mandate |
 
 Auctus delivery checklist surface #45: any multi-agent Auctus deliverable that executes real-world actions should gate LLM-generated steps through an ATP-style admission layer before execution reaches the framework boundary.
 
@@ -120,12 +121,13 @@ AURA's resolution: a runtime arbitration layer that admits an agent's action onl
 
 ## Connections
 
-- [[jarvis]] — direct application: JARVIS dispatch layer and action-boundary enforcement; MCP tool calls with retry logic are in scope for effect-lifecycle binding; ATP admission pattern applies to all JARVIS agent-generated actions; isolation taxonomy is the audit vocabulary for JARVIS multi-agent architecture reviews
-- [[auctus-systems-and-ops]] — tenth surface on Auctus multi-agent delivery checklist (formal proof); surface #23 (effect-lifecycle binding for Stripe/Resend provider calls); surface #45 (ATP admission gating for real-world action execution); surface #50 (isolation taxonomy — audit all five boundary axes on every multi-agent Auctus deliverable)
+- [[jarvis]] — direct application: JARVIS dispatch layer and action-boundary enforcement; MCP tool calls with retry logic are in scope for effect-lifecycle binding; ATP admission pattern applies to all JARVIS agent-generated actions; isolation taxonomy is the audit vocabulary for JARVIS multi-agent architecture reviews; MCP returns carrying resource handles are in scope for activation-gap protection
+- [[auctus-systems-and-ops]] — tenth surface on Auctus multi-agent delivery checklist (formal proof); surface #23 (effect-lifecycle binding for Stripe/Resend provider calls); surface #45 (ATP admission gating for real-world action execution); surface #50 (isolation taxonomy — audit all five boundary axes on every multi-agent Auctus deliverable); surface #73 (resource acquisition authorization — OAuth credential activation gap in Auctus agent workflows)
 - [[pocketflow]] — the minimalist agentic LLM framework instantiated and verified in the founding source
 - [[nl-runtime-safety-compilation]] — the upstream NL specification input layer that feeds this verification paradigm
-- [[stateful-authorization-effects]] — the concept page for the effect-lifecycle binding layer added by AID-Guard
+- [[stateful-authorization-effects]] — the concept page for the effect-lifecycle binding layer added by AID-Guard; orthogonal to the activation-gap layer (delivery vs. acquisition lifecycle)
 - [[agentic-transaction-processing]] — the execution-layer admission paradigm; composable with containment verification
 - [[llm-agent-isolation-taxonomy]] — the cross-boundary framing layer; maps each stack layer to its boundary axis and surfaces the agent-agent and system-environment gaps
 - [[mobile-gui-agent-safety]] — the pre-execution prevention layer (SeerGuard, paper #125); upstream complement to the entire enforcement stack; highest marginal value in the mobile GUI domain
 - [[agentic-resource-arbitration]] — the ninth layer (AURA, paper #145); covers the multi-agent resource conflict failure mode (jointly-produced oscillation from individually-correct agents) that the other eight layers do not address; runtime arbitration layer with convergence proof
+- [[post-fulfillment-activation-gap]] — the tenth layer (arXiv:2609.14744, paper #147); resource-acquisition authorization; closes the gap between transaction fulfillment and capability activation; orthogonal to AID-Guard's delivery-lifecycle binding
