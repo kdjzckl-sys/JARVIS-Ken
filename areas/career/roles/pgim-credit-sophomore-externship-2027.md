@@ -20,7 +20,7 @@ lead_urls: []
 crm_link: ""
 packet: drafted
 cv_variant: "BUYSIDE-SELLSIDE"
-ats: "pass (2026-09-08) — FINANCE variant, all 5 hard checks green, exit 0. Coverage 26.7% of top-30 terms; `credit` and `portfolio` are genuine misses and are deliberately NOT patched — see the note at the foot of the packet."
+ats: "pass (2026-09-22) - RE-RUN ON THE VARIANT ACTUALLY ATTACHED. The prior verdict was measured on FINANCE.pdf on 2026-09-08, before cv_route re-pointed this role to BUYSIDE-SELLSIDE; an ats: pass that names a different PDF is a claim about nothing. BUYSIDE-SELLSIDE hard checks all green, exit 0: text layer 5,490 chars over 1 page, name/email/phone/LinkedIn all parse, section order EDUCATION -> INVESTMENT EXPERIENCE -> PROFESSIONAL EXPERIENCE -> SKILLS intact. Coverage 30.0% of top-30, up from 26.7% on FINANCE - the re-route measurably improved it. credit and private credit remain genuine misses and are STILL deliberately not patched: he has M&A sourcing and equity research, not credit. Posting text retrieved this pass: areas/career/postings/pgim-credit-externship.txt"
 reviewed: ""
 sourced: 2026-09-08
 applied: ""

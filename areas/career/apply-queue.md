@@ -1,8 +1,8 @@
 ---
 area: career
 owner: hunter
-generated: 2026-09-21
-method: packets extracted VERBATIM from areas/career/roles/ - order and cap produced by bin/career/queue_query.py, not by hand
+generated: 2026-09-22
+method: packets extracted VERBATIM from areas/career/roles/ - order and cap produced by bin/career/queue_query.py; the undated section below is produced by bin/career/undated.py. Neither is hand-assembled.
 cap: 5
 ---
 
@@ -21,75 +21,103 @@ goldman-sachs-emerging-leaders-series
 
 ---
 
-# THE COUNTDOWN - COMPUTED ONCE, TODAY, 2026-09-21
+# THE COUNTDOWN - COMPUTED ONCE, TODAY, 2026-09-22
 
-**Every number below appears exactly once in this file.** All five packets were re-scanned
-mechanically this pass for any surviving `N days` / `TONIGHT` / `~N HOURS` string; **all five came
-back clean.** A packet header states the close **date**, which does not decay. The duration lives
-here and only here.
+**Every number below appears exactly once in this file.** A packet header states the close **date**,
+which does not decay. The duration lives here and only here (`les-00007`, enforced by
+`queue_query.py --check`).
 
 | # | Item | Closes | Days | Score | Time to submit |
 |---|---|---|---|---|---|
-| **1** | **Churchill Asset Management - Portfolio Analytics** | **2026-09-22** | **1** | 84 | ~20 min |
-| **2** | **Federal Reserve Bank of New York - Sophomore Career Exploration** | 2026-09-28 11:59PM EST | **7** | 86 | ~25 min + ~8 min |
-| **3** | **American Express - 2027 Sophomore Finance, New York** | 2026-09-30 11:55PM ET | **9** | 81 | ~20 min |
-| **4** | **Point72 - Academy National Case Competition** | 2026-10-01 | **10** | 84 | ~10 min form |
-| **5** | **Goldman Sachs - 2026 Emerging Leaders Series** | 2026-10-04 11:59pm ET | **13** | 87 | ~25 min |
+| **1** | **Churchill Asset Management - Portfolio Analytics** | **2026-09-22 — TODAY** | **0** | 84 | ~20 min |
+| **2** | **Federal Reserve Bank of New York - Sophomore Career Exploration** | 2026-09-28 | **6** | 86 | ~25 min + ~8 min |
+| **3** | **American Express - 2027 Sophomore Finance, New York** | 2026-09-30 11:55PM ET | **8** | 81 | ~20 min |
+| **4** | **Point72 - Academy National Case Competition** | 2026-10-01 | **9** | 84 | ~10 min form |
+| **5** | **Goldman Sachs - 2026 Emerging Leaders Series** | 2026-10-04 11:59pm ET | **12** | 87 | ~25 min |
 
-**All five re-verified first-party today.** The 2026-09-20 pass did not run, so every countdown in
-this file was 48 hours stale when this pass opened.
-
----
-
-# 🔴 ITEM 1 CLOSES TOMORROW. IT MOVED IN BY ONE DAY AND THE MOVE IS MEASURED, NOT ASSUMED.
-
-Churchill's Workday record publishes `endDate: 2026-09-23`. Its countdown widget reads
-**"1 day left to apply."** On 09-19 the same widget read **"3 days left."** Two readings, two days
-apart, on a control that decrements daily, **both resolving to 2026-09-22.**
-
-The board had been carrying "work to 09-22" as a *caution*. **It is now a date.**
-
-> ### The same one-day offset is confirmed on a second, independent Workday tenant.
-> The NY Fed Corporate Group requisition publishes `endDate: 2026-09-29` with
-> **`timeLeftToApply: "7 days left"`** = **09-28**. Churchill: endDate 09-23, countdown 09-22.
-> **On both tenants Workday's `endDate` is one day later than its own countdown.**
->
-> **New standing rule: where Workday publishes both, the countdown is the deadline and `endDate`
-> is the ceiling.** This board has been reading the wrong field. It cost nothing here because the
-> error was conservative by one day - but it is the same shape as the Prudential failure, where a
-> published `endDate` was treated as a date and the requisition vanished six days early.
-
-**~20 minutes, and most of it is creating the TIAA Workday account.** The writing is done.
+**All five re-verified first-party this morning.** Nothing moved.
 
 ---
 
-# 🟡 TWO ROLES DIED THIS PASS. BOTH HAD FINISHED PACKETS. NEITHER HAD A CLOSE DATE.
+# 🔴 ITEM 1 IS STILL SUBMITTABLE. IT CLOSES TONIGHT.
 
-| Role | Score | What happened |
-|---|---|---|
-| **Houlihan Lokey - Portfolio Valuation Research Intern** | **87** | **Gone from HL's own Campus board.** Detail record 403s while two sibling requisitions on the same endpoint return 200, and a search for its req ID returns `total: 0` against a control returning 29. |
-| **Optiver - Quantitative Intern, Summer 2027** | **80** | **404 on Chicago AND Austin**, against a jobs index returning HTTP 200 and a sibling posting on the identical path shape returning 200. Optiver's own index now lists one internship worldwide, in Shanghai. |
+**Churchill's Workday countdown reads `"12 hours left to apply"` and `canApply: true`**, retrieved
+this morning. It is open. It closes at end of day.
 
-> ### These are the fourth and fifth roles to die on this board with a finished packet and zero
-> ### submissions - after Pear VC, Dorm Room Fund and Prudential FIP.
+> ### The one-day offset is no longer a rule of thumb. It has a mechanism, and the mechanism is midnight.
+> The board adopted *"where Workday publishes both, the countdown is the deadline and `endDate` is
+> the ceiling"* on 09-21, from two same-direction observations on two tenants. **Today's reading
+> explains why it is true.** A countdown of **12 hours** against a published `endDate` of
+> **2026-09-23** means the requisition expires around **23:00-24:00 ET tonight** — so `endDate` is
+> the **midnight boundary that opens 09-23**, and the last day a human can actually submit is the
+> day before it.
 >
-> **Both were in the 20 undated qualifiers.** Houlihan Lokey was the **highest-scoring** of them.
-> Neither published a close date, so neither could ever be ranked into a date-ordered queue, so
-> neither was ever surfaced. **Building the second surface for undated qualifiers has been item 8
-> on the next-pass list for seven consecutive passes. It has now cost an 87 and an 80.**
+> **That turns an empirical offset into a derivation**, which matters because a derivation survives
+> a tenant that publishes only `endDate`: read it as midnight-opening and the operative last day is
+> `endDate - 1`. Three readings on three separate days (09-19 *"3 days left"*, 09-21 *"1 day left"*,
+> 09-22 *"12 hours left"*) all resolve to **2026-09-22**.
+
+**~20 minutes, and most of it is creating the TIAA Workday account.** The writing below is done.
+
+---
+
+# 🟡 ONE MORE ROLE DIED, AND THE NEW SURFACE IS WHAT FOUND IT
+
+**NewForm - Business Development Intern (score 70) is gone from NewForm's own Ashby board.**
+Posting ID `c3902487-...` is absent from a board endpoint that returned **HTTP 200 with 22 live
+jobs** on the same request, while **five sibling boards queried in the same run each resolved their
+exact target ID with `isListed: true`**. Nothing 403'd; the endpoint answered, and the answer was
+that the requisition no longer exists.
+
+> ### That is the SIXTH role to die on this board carrying a finished packet and zero submissions
+> — after Pear VC, Dorm Room Fund, Prudential FIP, Houlihan Lokey and Optiver. **Three of the six
+> died in the last eight days, and all three were undated.**
 >
-> That is no longer a visibility complaint. It is a measured loss, and it is the single highest-value
-> unbuilt thing on this board.
+> **It is also the first one that was caught rather than discovered.** NewForm was checked *because*
+> the undated-qualifier surface shipped today flagged it at **16 days without a touch**, on the
+> surface's first run. The three before it were found by accident, weeks late.
+
+**Also killed today, before any of it cost him an application:**
+
+| Killed | Why, in the employer's own words |
+|---|---|
+| **IMC Trading - 2026 Chess Academy ANZ** (the sweep's only net-new row) | *"Currently enrolled as a full-time undergraduate or postgraduate student at an **Australian or New Zealand** college or university"* |
+| **PGIM / Prudential - FIVE 2027 Internship Program requisitions**, four posted in the last 48h, two of them **sales** seats | *"Candidates must be enrolled in an accredited bachelor's program graduating between **December 2027 and May 2028**"* — the class of 2028, not his |
+
+> **The PGIM five are the dangerous kind.** PGIM runs two parallel 2027 tracks whose titles differ
+> by **one word** — *"Sophomore **Externship** Program"* (Dec 2028–May 2029, **his**, and already on
+> this board at 87 and 83) versus *"**Internship** Program"* (Dec 2027–May 2028, not his). Same
+> `PGIM: 2027` prefix, same Newark location, same Workday tenant, graduation windows a year apart.
+> **Scoring by employer and programme name would have put a class-of-2028 seat in this queue.**
+
+---
+
+# 🟢 AND ONE FALSE ALARM, CAUGHT BY A CONTROL
+
+**Verition - 2027 Investment Internship (82) is alive.** A probe returned
+`{"status":404,"error":"Job not found"}` — the Optiver shape exactly — and it was wrong. Verition's
+real Greenhouse token is `veritiongroupllc`; on that board the index returns **HTTP 200 with 29
+jobs** and the requisition resolves.
+
+**The defect was hunter's, and it is worth stating because the fix is free:** the token was guessed
+from the employer name after reading `apply_url`, **while `source_urls` on that same role file
+already carried the correct one.** A pass that reads `apply_url` and not `source_urls` re-derives
+what the gate already verified.
+
+The control is what stopped a false death: **all four guessed tokens 404'd on the BOARD INDEX, not
+just on the job.** A 404 under a token whose index also 404s proves nothing. Same discipline that
+cleared Amex, applied one level up.
 
 ---
 
 # DEFERRED ABOVE THE CAP - AND ONE OF THEM STILL NEEDS TO START
 
-Four roles qualify (open, dated, score >= 70) and sit above the 5-item cap. Named, with the reason:
+**Five** roles qualify (open, dated, score >= 70) and sit above the 5-item cap. Named, with the reason:
 
 | Role | Closes | Score | Why deferred |
 |---|---|---|---|
-| **Deutsche Bank - Early Careers Info Session** | 2026-10-07 | 74 | Lowest score of the six, and it is a **registration for an info session, not an application**. The series recurs - **2026-11-10** and **2026-12-10**. Missing October costs one month, not one cycle. |
+| **🆕 Bain & Company - Consulting Kickstart** | **2026-10-05** | **79** | **Sixth by close date TODAY and FIFTH tomorrow** — it is behind the cap only because Churchill occupies slot 1 and closes tonight. **Do not wait for the queue to catch up: it is ~10 minutes and it closes in 13 days.** Packet inline at `areas/career/roles/bain-consulting-kickstart-2026.md`. |
+| **Deutsche Bank - Early Careers Info Session** | 2026-10-07 | 74 | Lowest score of the seven, and it is a **registration for an info session, not an application**. The series recurs - **2026-11-10** and **2026-12-10**. Missing October costs one month, not one cycle. |
 | **Blackstone - US Future Leaders** | 2026-10-09 | 86 | Sixth by close date. **See below - deferring this one by date is the wrong instinct.** |
 | **Evercore ISI - Equities S&T Summer 2028** | 2026-11-15 | 90 | Highest score on the board; enters the queue as the September items clear. |
 | **Evercore - M&A Summer Analyst 2028** | 2026-11-15 | 88 | Same. |
@@ -99,22 +127,78 @@ Four roles qualify (open, dated, score >= 70) and sit above the 5-item cap. Name
 > *"your application is not considered complete until all steps above have been actioned."* That is
 > ~45 minutes of timed assessment that cannot be done on the final evening. **A date-ordered queue
 > will never surface it in time.** Its packet is finished and reviewed at
-> `areas/career/roles/blackstone-future-leaders.md`. **Start the written half in the next ten days.**
-> This is the one place where the cap and the work genuinely disagree, and the cap is not the thing
-> to trust.
+> `areas/career/roles/blackstone-future-leaders.md`. **Start the written half this week.** This is
+> the one place where the cap and the work genuinely disagree, and the cap is not the thing to trust.
+
+---
+
+# 🆕 THE REVISIT MECHANISM CAUGHT A SOPHOMORE-ONLY PROGRAMME ON ITS OPENING DAY
+
+**Bain Consulting Kickstart was parked at `watch` on 09-08** with one line — *"the highest-urgency
+watch on the board: a sophomore programme that RUNS IN OCTOBER and whose cycle is pending in
+September"* — and `revisit: 2026-09-22`. **The date came due today. The cycle is open.**
+
+> *"We welcome **second-year (sophomore) undergraduate students attending a four-year university in
+> the United States or Canada**."* · *"Submit your application by **Monday, October 5th at 11:59pm
+> PST**."*
+
+**Promoted `watch` → `open`, rescored 64 → 79, packet written.** It is one of very few items on this
+board that names his **class standing** and attaches nothing else — no GPA gate, no major gate, no
+graduation window to interpret.
+
+**And the source URL on file was a 404, which nearly buried it.**
+`bain.com/careers/find-a-role/campus-programs/` returns **HTTP 404** against **controls at
+`/careers/find-a-role/` and `/careers/` returning 200** — a real 404, not a bot wall. Bain moved
+campus programmes to a new path; the live page was found through Bain's own `sitemap.xml`.
+**`les-00001` exactly: a wrong apply link fails silent**, and a pass that read the 404 as "not open
+yet" would have re-dated the revisit and missed a 13-day sophomore window.
+
+**Two other `watch` revisits fell due today and were actioned:** Morgan Stanley Early Insights →
+**closed** (*"This program is no longer active"* — and it was an **EMEA / United Kingdom** requisition
+all along, carried at 74 for eleven passes without that ever being recorded). Contrary Venture
+Partner → **promoted to `open` at a reduced 75**, see below.
+
+---
+
+# 🟠 CONTRARY: TWO OF THEIR OWN SURFACES DISAGREE, AND NEITHER IS DISMISSABLE
+
+The published deadline **passed nine days ago** (*"We have a final deadline of Sunday, September 13th
+at 11:59pm PT"*). **The application is still live** — `applications.contrary.com` shows a status
+badge reading **"Open"**, and the Typeform serves a working "Begin Application" screen, not
+Typeform's closed screen.
+
+> **The correct response to two contradictory first-party surfaces is not to pick one.** Killing it
+> ignores a live form their own dashboard calls Open; queueing it with a 09-13 date puts an expired
+> deadline on this page. **So: `status: open`, `closes: ""`, score 80 → 75 (only the timing dimension
+> moved), and it lands in the undated block below** — which is the exact case that surface was built
+> for, shipped this morning. **This is its first live use.**
+
+**Packet written, and the form resolved an eligibility question the prose could not:** *"What year do
+you graduate?"* offers **2027 | 2028 | 2029 | 2030+**. **2029 is a selectable option.**
+
+**~20 minutes. This is the one lane where being a sophomore founder is an advantage rather than
+something to apologise for.**
 
 ---
 
 # ⚫ THE ONLY NUMBER THAT MATTERS: **0 SUBMITTED**
 
-**35 packets live · 35 pending review · 0 approved · 0 submitted · 12 passes.**
+**35 packets live · 35 pending review · 0 approved · 0 submitted · 13 passes.**
 
-*(Was 37. It is 35 because **two of the missing packets belong to roles that died this week**, not because anything shipped.)*
+> **That 35 is a different 35 than yesterday's, and yesterday's was wrong.** `drafts.py` counted a
+> packet by the presence of a `## Packet` heading — so two role files whose entire packet body was a
+> paragraph *explaining why no packet had been written* were exported as finished drafts and counted.
+> **The real figure yesterday was 33.** One of the two phantoms, **Cursor Ambassadors, scores above
+> the ≥70 packet gate and had been counted as done for fifteen days.** Fixed: `drafts.py` now trusts
+> the frontmatter `packet:` field. **Today's 35 is 33 real ones plus two written this pass** (Cursor,
+> Contrary).
 
-**Nothing on this board is blocked on hunter.** Every item below has a verified deadline, a finished
-packet, a named resume whose ATS gate was re-run this pass against *that* resume, and pre-written
-short answers. **All five are blocked on one click each.** Seven roles have now expired unactioned;
-two of them died this week.
+**Nothing in this queue is blocked on hunter.** Every item below has a first-party verified
+deadline, a finished packet, a named resume whose ATS gate was run against *that* resume, and
+pre-written short answers. **All five are blocked on one click each.**
+
+**Churchill is open for another twelve hours.** If it closes unsubmitted it is the eighth
+unactioned expiry.
 
 ---
 
@@ -882,3 +966,54 @@ parser is fabrication under ROLE-SPEC. **The gap is closed in the statement and 
 it can be closed truthfully.**
 
 ---
+
+---
+
+<!-- UNDATED-SURFACE:START -->
+
+# THE UNDATED QUALIFIERS — 18 roles the deadline sort CANNOT see
+
+*Generated by `bin/career/undated.py` (Class C, deterministic, $0) — 2026-09-22.*
+
+**These are NOT queue items and they do not count against the cap of five.** Every row is
+`status: open`, scores **≥70**, and publishes **no close date**, so `queue_query.py` — which
+sorts by deadline — can never rank one. They were printed to stdout and rendered nowhere.
+
+> **What that cost, measured:** Houlihan Lokey R3535 (**87**, the highest-scoring undated
+> role on this board) and Optiver Quantitative Intern (**80**) both died unsurfaced in the
+> week of 2026-09-21. Both had finished packets. Neither was ever ranked, because neither
+> had a date. This block is the fix.
+
+**Ranked by score, then by staleness** — an undated role's only real urgency is *decay
+risk*: it can close with no announcement. `stale` is days since a pass last opened the file
+and wrote down what it found. **A high score nobody has looked at in three weeks is the
+dangerous row**, and the sort says so.
+
+| # | Score | Stale | Employer — role | Lane | Closes | Packet | Resume |
+|---|---|---|---|---|---|---|---|
+| 1 | **91** | 0d | Quadrillion Labs — Software Engineering Intern (Summer 2027) | `ai` | (empty) | ✅ ready | AI FOUNDER |
+| 2 | **87** | 0d | PGIM (the asset management business of Prudential Financial, Inc.) — PGIM: 20… | `s-and-t` | rolling | ✅ ready | BUYSIDE-SELLSIDE |
+| 3 | **85** | 6d | Point72 Asset Management, L.P. — Point72 Academy Coffee Chats — Class of 2029… | `s-and-t` | (empty) | ✅ ready | BUYSIDE-SELLSIDE |
+| 4 | **84** | 0d | Garda Capital Partners — Trading Analyst Intern, Rates | `s-and-t` | rolling | ✅ ready | BUYSIDE-SELLSIDE |
+| 5 | **83** | 0d | PGIM Real Estate (a business of PGIM / Prudential Financial, Inc.) — PGIM: 20… | `pe-vc` | rolling | ✅ ready | BUYSIDE-SELLSIDE |
+| 6 | **83** | 0d | Susquehanna International Group (SIG) — Discovery Program: Capital Markets (O… | `s-and-t` | (empty) | ✅ ready | S&T |
+| 7 | **82** | 0d | Garda Capital Partners — Trading Analyst Intern, Credit | `s-and-t` | rolling | ✅ ready | BUYSIDE-SELLSIDE |
+| 8 | **82** | 0d | T. Rowe Price — Equity Research Internship Opportunity - Summer 2027 | `s-and-t` | (empty) | ✅ ready | BUYSIDE-SELLSIDE |
+| 9 | **82** | 0d | Verition Fund Management LLC — 2027 Investment Internship (US) | `s-and-t` | (empty) | ✅ ready | BUYSIDE-SELLSIDE |
+| 10 | **81** | 0d | Mercatus Center at George Mason University — Emergent Ventures | `founder-edge` | (empty) | ✅ ready | AI FOUNDER |
+| 11 | **80** | 0d | HOF Capital — Venture Capital Investment Intern Fall 2026 | `pe-vc` | rolling | ✅ ready | AI FOUNDER |
+| 12 | **78** | 0d | Simular — GTM Intern, Growth Operations | `sales` | (empty) | ✅ ready | SALES |
+| 13 | **75** | 0d | Contrary (Contrary Capital) — Venture Partner | `pe-vc` | (empty) | ✅ ready | AI FOUNDER |
+| 14 | **74** | 0d | Revise Robotics — Business Development Intern – Summer/Fall 2026 | `sales` | (empty) | ✅ ready | SALES |
+| 15 | **72** | 0d | Auctor — Software Engineering Intern | `ai` | (empty) | ✅ ready | AI FOUNDER |
+| 16 | **71** | 0d | Anysphere, Inc. (Cursor) — Cursor Ambassadors | `founder-edge` | rolling | ✅ ready | AI FOUNDER |
+| 17 | **71** | 0d | KPMG LLP (US) — KPMG Advisory Talent Program — 2027 cycle interest form | `corp-dev` | rolling | ✅ ready | FINANCE |
+| 18 | **70** | 0d | Junior (Junior AI) — Software Engineering Intern — Fall 2026 | `ai` | (empty) | ✅ ready | AI FOUNDER |
+
+**How to use this block.** Work the five dated items first — they expire. When a slot clears,
+pull the top row here whose packet reads `✅ ready`; its full packet is in its role file and
+its review draft is at `areas/career/drafts/<slug>.md`. **Nothing here is inlined on purpose:**
+the five dated packets stay inline because they are today's work, and reproducing eighteen more
+would turn the action file back into the wall of text that produced 0 sent from 23 drafted.
+
+<!-- UNDATED-SURFACE:END -->

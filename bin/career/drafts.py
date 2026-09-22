@@ -204,7 +204,19 @@ def main():
             continue
         slug = os.path.splitext(os.path.basename(p))[0]
         packet = packet_section(txt)
-        if not packet:
+        # A `## Packet` HEADING IS NOT A PACKET, and keying off the heading inflated this
+        # index for weeks. On 2026-09-22 two live role files carried a `## Packet` section
+        # whose entire body was a paragraph explaining why no packet had been written --
+        # cursor-ambassadors ("None this pass, and the reason is above") at score 77, and
+        # richmond-fed ("None. It scores below the packet bar at 69"). Both were exported as
+        # finished review drafts and both were counted in "35 live roles have a packet".
+        # Cursor sat that way for fifteen days at a score ABOVE the >=70 packet gate.
+        #
+        # The frontmatter `packet:` field is the authoritative answer -- ROLE-SPEC defines it
+        # as `none | drafted` and hunter sets it deliberately. Trust the field, not the
+        # heading. The heading scan still runs, because it is what EXTRACTS the body; this
+        # only decides whether the body counts.
+        if str(fm.get("packet", "")).strip() != "drafted" or not packet:
             no_packet.append((slug, fm))
             continue
         cv_name = fm.get("cv_variant") or cv_route.expected(fm, table)[0]
@@ -248,14 +260,38 @@ def main():
             fm.get("closes", "") or "none", days_left(fm.get("closes", "")),
             fm.get("employer", "").replace("|", "/"), fm.get("role", "")[:60].replace("|", "/"), fm.get("eligible", ""), fm.get("score", ""),
             cv_name, state["review"], state["submitted"] or "no", slug, slug))
-    if no_packet:
-        idx += ["", "## Live roles with NO packet yet (hunter owes these)", ""]
-        for slug, fm in sorted(no_packet, key=lambda x: -int(x[1].get("score") or 0)):
-            idx.append("- %s - %s (score %s, eligible %s, closes %s) - `areas/career/roles/%s.md`" % (
-                fm.get("employer", ""), fm.get("role", "")[:60], fm.get("score", ""), fm.get("eligible", ""),
-                fm.get("closes", "") or "none", slug))
+    # Split the no-packet list by the ROLE-SPEC packet gate (>=70) instead of calling all of
+    # it a debt. The old wording said "hunter owes these" about roles scoring 65, 28 and 0 --
+    # roles the spec says must NOT have packets. A generated index that reports deliberate,
+    # correct decisions as outstanding work manufactures work, and it buries the one line that
+    # is a real debt underneath three that are not.
+    def _score(fm):
+        try:
+            return int(str(fm.get("score", "")).strip() or -1)
+        except ValueError:
+            return -1
+
+    def _row(slug, fm):
+        return "- %s - %s (score %s, eligible %s, closes %s) - `areas/career/roles/%s.md`" % (
+            fm.get("employer", ""), fm.get("role", "")[:60], fm.get("score", ""),
+            fm.get("eligible", ""), fm.get("closes", "") or "none", slug)
+
+    owed = sorted([x for x in no_packet if _score(x[1]) >= 70], key=lambda x: -_score(x[1]))
+    below = sorted([x for x in no_packet if _score(x[1]) < 70], key=lambda x: -_score(x[1]))
+    if owed:
+        idx += ["", "## Live roles scoring >=70 with NO packet (hunter owes these)", ""]
+        idx += [_row(s, f) for s, f in owed]
+    if below:
+        idx += ["", "## Live roles with no packet BY DESIGN (score <70 -- ROLE-SPEC gates packets at 70)", "",
+                "These are not a debt. They are tracked, deadline-monitored, and deliberately un-packeted.", ""]
+        idx += [_row(s, f) for s, f in below]
     if retired:
-        idx += ["", "## Retired (role no longer open/unverified; file kept)", ""]
+        # NOT only "role closed". This bucket is "a draft file exists that this run did not
+        # regenerate", which also covers a role that is still OPEN but whose packet was
+        # withdrawn -- e.g. richmond-fed on 2026-09-22, whose `## Packet` section turned out
+        # to be a refusal note and which correctly stopped producing a draft. Naming the
+        # bucket after only one of its two causes made the other look like a bug.
+        idx += ["", "## Retired drafts (this run produced no draft: role closed, OR its packet was withdrawn)", ""]
         idx += ["- [%s](%s.md)" % (s, s) for s in sorted(retired)]
     idx.append("")
     if not a.dry_run:

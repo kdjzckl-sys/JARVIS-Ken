@@ -2,7 +2,7 @@
 employer: Morgan Stanley
 role: Early Insights Program
 lane: s-and-t
-status: watch
+status: closed
 term: Academic year 2026-27 (2027 cycle not yet posted)
 class_years: "2025 cycle stated: 'Open to all. First and second year students graduating between December 2026 and June 2028.'"
 eligible: yes
@@ -23,7 +23,7 @@ packet: none
 cv_variant: "S&T"
 sourced: 2026-08-01
 applied: ""
-revisit: 2026-09-22
+revisit: "2027-01-05"   # if a US/Americas equivalent exists it would open in the new year; the EMEA one is not his
 ---
 
 # Morgan Stanley — Early Insights Program
@@ -153,3 +153,29 @@ an application logistics question.
   action that would unblock four passes of ECONNRESET/403 failures** — exactly as the Avature
   hostname unblocked Goldman today. `revisit: 2026-09-22`. Score 74 and `watch` held unchanged; **no
   conclusion drawn from the failed fetch.**
+- 2026-09-22 - **REVISIT DUE TODAY, ACTIONED. CLOSED - and it was never his to begin with, which
+  this file never recorded.** The requisition returns **HTTP 200, 42,044 bytes, fully server-rendered**
+  (no CAPTCHA, no empty shell), and states at its foot, verbatim: **"This program is no longer
+  active."** **Control:** the Morgan Stanley Global Programs board on the same host returns HTTP 200
+  with live results across EMEA (72), Americas (36), Non-Japan Asia (14) and Japan (2) - **the
+  platform is serving live requisitions**, so the closed status is the page's own statement and not a
+  fetch artifact.
+  **The stated deadline had already passed by seven months:** *"Due to exceptionally high demand, we
+  will be closing registration earlier than planned. The new deadline to submit your registration is
+  **Thursday, 12 February 2026 at 23:59**."*
+  > ### The finding that matters is not that it closed. It is that this was an EMEA requisition and the board scored it 74 for eleven passes.
+  > The requisition metadata reads **Region: "Europe, Middle East, Africa"** and **Event - Location:
+  > "United Kingdom"**, and the sessions ran *"10:00 - 11:00 GMT"*. **None of that was on this file.**
+  > It was carried as a live 74 - the fourth-highest `watch` on the board - for a UK-scoped virtual
+  > series he could not have attended in his own timezone.
+  >
+  > **A `tal.net` URL ending `/en-GB` is a region tell, and it was read as a locale string.** Recorded
+  > so no future pass repeats it: on Morgan Stanley's platform, check `Region` and `Event - Location`
+  > in the requisition metadata BEFORE scoring, not the programme name.
+  **One more inconsistency, recorded because it is the employer's, not ours:** the stated eligibility
+  reads *"You are a student in your first year of a 3-year degree or **second year of a 4-year
+  degree**"* while the requisition's own `Audience` tag reads **"Freshmen/1st Year, Pre-university"**.
+  **The page disagrees with itself.** Irrelevant now; relevant if a US equivalent is ever found.
+  **OPEN QUESTION, carried deliberately:** the Americas board shows **36 live results** and whether a
+  US/Americas Early Insights equivalent exists **was not checked**. That is a cheap, concrete
+  next-pass item, not a guess. `revisit: 2027-01-05`.
