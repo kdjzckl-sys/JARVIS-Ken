@@ -245,3 +245,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - [2026-09-21 20:09] [CLIP-REVIEW] **Frontier AI on Your Own Hardware** -- auto-ingest returned no verdict (`SKIPPED — failed web clip, body is "Comments" only, zero article content to ingest`), run `/ingest 2026-09-21-frontier-ai-on-your-own-hardware` manually
 - [2026-09-21 20:12] clipping ingested (auto): **On the Limitations of Large Language Models for Conceptual Database Modeling**
 - [2026-09-21 20:20] clipping ingested (auto): **Runtime Authorization for Resources Acquired by AI Agents**
+- [reels] Alt. Ego re-render COMPLETE: all 41 reels current, covers exported. Nothing is blocking a post. (2026-09-22)

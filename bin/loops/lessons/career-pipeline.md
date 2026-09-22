@@ -1,6 +1,6 @@
 # Lessons
 
-<!-- reflect-artifact: apply-queue.md|56323|20260919193923 -->
+<!-- reflect-artifact: apply-queue.md|57044|20260921204634 -->
 ## Lessons (newest first)
 - [les-00008] helpful=0 harmful=0 seen=2026-09-20 [2026-09-20] When a static employer eligibility filter is scored once and cached (e.g. `eligible: no` on a requisition ID), a lookalike requisition posted by the same employer on the same day for the same role can silently absorb that filing while itself never being enumerated - the fix demonstrated here is to key eligibility scoring on requisition ID, not on employer+role name, whenever an employer is suspected of running parallel class-year tracks of one programme.
 - [les-00007] helpful=0 harmful=0 seen=2026-09-18 [2026-09-18] A packet's own inline countdown restated a duration that was frozen at draft time and silently diverged from the always-current table above it - the fix wasn't to sync the two, but to delete the duration from the packet body entirely and leave only the close DATE (non-decaying) there, with the sole time-remaining figure computed once in the table.

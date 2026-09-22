@@ -1,0 +1,132 @@
+---
+name: Edward Graber
+network: s-and-t
+tier: vp
+entry: sourced
+role: Senior Vice President, Commercial Banking — M&T Bank, National Association (title read first-party from an SEC-filed signature block, dated the day before sourcing; corroborated independently on his public LinkedIn listing)
+firm: M&T Bank, National Association
+how_kenneth_knows: ""
+how_met: cold
+status: cold
+sourced: 2026-09-22
+first_touch: ""
+planned_first_touch: 2027-01-07
+last_touch: ""
+next_touch: 2027-01-07
+priority: medium
+pirate_overlap: false
+email: ""
+email_pattern: ""
+email_pattern_basis: ""
+linkedin: https://www.linkedin.com/in/edward-graber-8a7b602b/
+phone: ""
+channel: linkedin
+channel_verified: verified
+channel_source: "https://www.linkedin.com/in/edward-graber-8a7b602b/ (public search-indexed listing — 'Senior Vice President Commercial Banking at M&T Bank' matches the SEC signature block title and firm verbatim; corroborated a second time by a ZoomInfo listing reading 'Vice President - M&T Bank'; not fetched while logged in, no scrape)"
+email_source: ""
+email_verified: ""
+inbox: ""
+channel_checked: 2026-09-22
+source_urls:
+  - https://www.sec.gov/Archives/edgar/data/1005229/000119312526397298/d166585dex101.htm
+  - https://www.linkedin.com/in/edward-graber-8a7b602b/
+---
+
+# Edward Graber
+
+## Gate fields — all five PASS
+
+| Field | Value | Source |
+|---|---|---|
+| Full name | **Edward Graber** (signature reads "Edward J. Graber") | SEC-filed signature block + public LinkedIn listing (name matches on both) |
+| Current firm | **M&T Bank, National Association** | same |
+| Current title | **Senior Vice President** | read verbatim off the signature page, filed 2026-09-22 for a document dated 2026-09-21 — the freshest-dated title this CRM has ever sourced; LinkedIn's public listing independently reads "Senior Vice President Commercial Banking at M&T Bank" |
+| Why-them | **He signed for M&T Bank as a Lender on Columbus McKinnon Corp's First Amendment to Credit Agreement**, dated September 21, 2026 — a live, one-day-old relationship-banking credit facility, not an archival filing | same |
+| Source URL | SEC EDGAR exhibit, fetched and read in full 2026-09-22; LinkedIn public listing, read from search results only (no login, no scrape); ZoomInfo listing read as a second, independent corroboration | above |
+
+**Title read verbatim, fetched on this box 2026-09-22:**
+
+> `M&T BANK, as a Lender`
+> `By: /s/ Edward J. Graber / Name: Edward J. Graber / Title: Senior Vice President`
+> — *Columbus McKinnon Corporation, First Amendment to Credit Agreement, dated as of September 21, 2026*
+
+The signature appears twice in the exhibit (once per signature page convention on this filing type) — both instances read identically.
+
+## Why-them — a same-week deal, not an archival find
+
+Every other EDGAR-sourced `s-and-t` file in this CRM (`james-cochran`, `joseph-vehec`, `anika-kirs`,
+`reid-malley`) reads a signature dated weeks to months before sourcing. This one was filed the same
+day it was sourced, for a document signed the day before — the shortest signature-to-sourcing gap in
+the CRM. The hook is the deal itself: a straight lender signature (not agent/arranger) on a
+first-amendment credit facility, which is the plainest version of the relationship-banking credit
+seat Kenneth hasn't yet had a contact in.
+
+## Honest desk-fit note — say this, don't paper over it
+
+This is M&T's **commercial banking / relationship credit** seat — same category discipline already
+applied to `james-cochran.md` (HSBC loan capital markets/agency), `joseph-vehec.md` (PNC corporate
+banking/syndication), `anika-kirs.md` (Truist loan agency) and `reid-malley.md` (Regions commercial
+lending). It is **not** sales & trading and the draft below does not imply otherwise — it asks about
+the credit desk specifically, not "trading."
+
+## Tier — `vp`
+
+"Senior Vice President" maps to the `vp` tier per `contacts/README.md` (same mapping already used
+for `michael-distenfeld.md`, `paul-duffy.md`, and now the fourth EDGAR-sourced commercial-credit VP
+in this lane). Not `md` — M&T's Managing Director titles on comparable large-syndicate deals (see
+the other names on this same filing's signature pages) sit a level above a single-bank lender
+signature.
+
+**Seton Hall tie: none found.** LinkedIn lists Western New York Commercial Banking and prior work in
+Special Assets and Canadian banking groups — do not invent a school tie; the hook is the deal, not
+geography or alma mater.
+
+## House note — first M&T Bank contact in this CRM
+
+Checked the full `firm:` sweep before sourcing — zero prior M&T Bank entries. Opens a new house
+rather than sourcing down an existing one, continuing the same-desk-type diversification this lane
+has been running across PNC / HSBC / Truist / Regions / Santander.
+
+## Draft — first touch (LinkedIn connection note, planned send 2027-01-07)
+
+**281 characters** (limit 300) — derived with `len()` against the literal string below on
+2026-09-22, before this number was written.
+
+**Hook expiry: NONE.** Derived from the string: "Columbus McKinnon's First Amendment to Credit
+Agreement" is a dated, signed, filed fact and stays true indefinitely — it recedes in relevance over
+time (a "this week" framing will read oddly if unsent past ~2027-Q2) but never becomes false.
+Re-check the "this week" phrasing specifically if still unsent past 2027-03-01 — soften it to "this
+fall" rather than resending the literal string.
+
+**Prerequisites to send: NONE.** Channel is live (LinkedIn), corroborated by a second independent
+source (ZoomInfo) — Kenneth can send this one without an intermediate identification step, subject
+to his own glance to confirm the profile matches (three "Graber" LinkedIn results surfaced during
+sourcing — Robert Graber, Matthew Graber, and a second, lower-confidence "Edward Graber — Relationship
+Manager at M&T Bank" listing; the profile linked above is the one whose title text matches the EDGAR
+signature verbatim, but a common-surname collision risk is real here and worth naming, unlike
+Vehec's low-collision name).
+
+**Note text:**
+
+> Hi Edward — Stillman sophomore (Math Finance), doing M&A sourcing this summer. Saw you signed for
+> M&T on Columbus McKinnon's First Amendment to Credit Agreement this week — curious how a
+> relationship bank's credit desk works a deal like that. Open to five minutes if you have them.
+
+## Touchpoints
+
+_(none — never contacted)_
+
+## Send date — why 2027-01-07
+
+Swept `next_touch` across all `s-and-t` files with quotes stripped first (the parser bug logged in
+`james-cochran.md`: 32% of the CRM quotes the field, and a naive regex skips them). The latest
+currently-scheduled `s-and-t` send in the immediate tail is 2026-12-22 (`ryan-moran.md`); the next
+block after that is 2027-01-06 (`christine-cappabianca.md`). Deliberately did **not** land on
+2026-12-23–2026-12-30 — the dead week between Christmas and New Year's, the same low-engagement
+caution already applied to Thanksgiving/Black Friday in prior passes — and did not stack onto
+2027-01-05, which already carries three same-lane sends (`leah-traub.md`, `michael-gormally.md`,
+`robert-teeter.md`). 2027-01-07 is the next open weekday: one business day clear of Cappabianca, no
+same-day collision, no M&T house to collide with (first contact at this firm). Same caveat as every
+recent addition to this lane: the `s-and-t` calendar is booked solid from early October through
+mid-January on sends that have not yet gone out — dating this correctly is arithmetic, not progress
+on the actual bottleneck, which is send-side (see `goals/network-outreach.md` §Kenneth's hands).
