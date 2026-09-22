@@ -1,13 +1,15 @@
-You paid a vendor's list-price rate for eight months after your own purchase volume had already crossed their contract's next discount tier, because half of that volume was posting to a second vendor record for the same company.
+You held inventory through a manufacturer's price cut nine separate times this year and never filed a single price-protection credit for any of it.
 
-Someone set up a new vendor record two years ago instead of finding the existing one left over from before that vendor's name change. Every purchase order after that point posted to whichever record the buyer happened to pick. Combined spend crossed the 250-unit-per-quarter discount tier in month three. Accounts payable never saw it, because neither record on its own ever crossed the line.
+A distributor's supplier drops list price on a product line, on-hand stock from before the drop qualifies for a credit back to the new price, and the manufacturer gives thirty days from the bulletin date to file it, not thirty days from whenever the quarterly inventory count happens to run.
 
-They thought they had a pricing problem. They had a vendor-master problem.
+They thought they had a pricing problem. They had a price-protection-filing problem.
 
-Nobody reconciles vendor records against each other before a contract renewal, only within a single record. The rate schedule was sitting in the same contract PDF both records were billing against, printed in black and white, the whole time. Fourteen purchase orders posted at the higher rate before the two records ever got compared side by side, and the discount schedule itself never got any harder to read in that stretch. Every one of them would have qualified for the lower tier the day volume combined.
+Same manufacturer line, nine bulletins in nine months, and the thirty-day window printed at the top of the bulletin was never shorter or harder to read on bulletin nine than it was on bulletin one.
 
-We built a vendor-consolidation agent that matches vendor records by tax ID and remit-to address, flags a split before the next PO cuts against it, and checks combined volume against every discount tier in the contract.
+Nobody had to build anything to catch this. The bulletin lands in the inbox with the effective date and the account number already on it. The only step that never happened was matching it against the on-hand count that same day.
 
-Ninety days in: overpaid spend on that one vendor relationship dropped from $19,800 to $1,200. That $1,200 is one purchase order that legitimately predates the tier crossing.
+We built a price-protection agent that reads every manufacturer bulletin against the account, snapshots on-hand quantity for the affected SKUs on the effective date, and files the claim inside the window instead of after it closes.
 
-Reply "TIER" and I'll walk you through the three pieces: the tax-ID match that catches a duplicate record, the volume rollup across matched records, and the list of vendors already split in your own AP file right now.
+Lost price-protection credit on that one manufacturer relationship dropped from $23,700 to $2,300 over the same nine-bulletin stretch. The $2,300 is one bulletin where the on-hand count on the effective date was genuinely zero, audited, not missed.
+
+Reply "BULLETIN" and I'll walk you through the three pieces: the bulletin-to-account match, the on-hand snapshot taken the same day, and the list of price cuts already sitting inside your current filing window.
