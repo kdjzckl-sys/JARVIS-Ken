@@ -2123,3 +2123,14 @@ Third ingest of the day from the same course text. Longest chapter in the reader
 - §4a check: source page → [[auctus-systems-and-ops]] ✓ (entity, first Connections link); [[auctus-systems-and-ops]] frontmatter + comment block ✓; [[jarvis]] frontmatter ✓; [[agentic-evaluation]] + [[eval-safety-gap]] are concepts that both link to [[auctus-systems-and-ops]] ✓; no orphans
 
 ## [2026-09-21] skip | Frontier AI on Your Own Hardware — failed web clip; body captured as "Comments" only, zero article content to ingest
+
+## [2026-09-21] ingest | On the Limitations of Large Language Models for Conceptual Database Modeling (arXiv:2605.11986)
+
+- New source page: `pages/sources/2026-09-21-on-the-limitations-of-large-language-models-for-conceptual-d.md` — arXiv:2605.11986v2; LLM evaluation for ER diagram generation from NL requirements; three LLMs × three prompting techniques (Zero-Shot, CoT, CoT+Verifier); progressive complexity; **load-bearing**: "the cost of validation may offset the apparent productivity gains"; reliability degrades systematically with complexity; D68 in [[agentic-evaluation]]; 27th instance of [[eval-safety-gap]]; Auctus delivery surface #72; paper #146 in JARVIS cluster.
+- Created: `pages/concepts/er-diagram-generation.md` — founding concept page; LLM capability profile for NL-to-ER-diagram generation; complexity-dependent reliability degradation; CoT+Verifier is best technique but doesn't close gap at high complexity; links to [[auctus-systems-and-ops]], [[eval-safety-gap]], [[agentic-evaluation]].
+- Updated: `pages/concepts/agentic-evaluation.md` — source added to frontmatter; D68 section appended (first dimension for software-engineering structured-output generation); last_updated 2026-09-21. Note: D66 and D67 body sections are absent from this page (sources appear in frontmatter from prior ingests but body sections were never written); no action taken on those gaps in this ingest.
+- Updated: `pages/concepts/eval-safety-gap.md` — source added to frontmatter (27th); twenty-seventh instance entry appended; last_updated 2026-09-21.
+- Updated: `pages/entities/auctus-systems-and-ops.md` — source added to frontmatter; HTML comment block prepended (delivery surface #72); last_updated 2026-09-21.
+- Updated: `pages/entities/jarvis.md` — source added to frontmatter; last_updated 2026-09-21.
+- Updated: `index.md` — new source entry prepended to Sources section; new concept entry prepended to Concepts section.
+- §4a check: source page → [[auctus-systems-and-ops]] ✓ (entity, first Connections link); [[auctus-systems-and-ops]] frontmatter + comment block ✓; [[jarvis]] frontmatter ✓; [[er-diagram-generation]] → [[auctus-systems-and-ops]] ✓ (entity in Connections); [[agentic-evaluation]] and [[eval-safety-gap]] both link to [[auctus-systems-and-ops]] ✓; no orphans.

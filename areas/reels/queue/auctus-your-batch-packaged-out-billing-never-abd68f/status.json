@@ -1,0 +1,22 @@
+{
+  "id": "auctus-your-batch-packaged-out-billing-never-abd68f",
+  "slug": "your-batch-packaged-out-billing-never",
+  "title": "Your batch packaged out. Billing never followed.",
+  "brand": "auctus",
+  "template": "stat",
+  "platforms": [
+    "linkedin",
+    "instagram"
+  ],
+  "status": "rendered",
+  "caption": "They thought they had a packaging problem. They had a run-to-invoice seam.\nThe line logs the run complete the moment the last pallet is wrapped, not at the co-packer's month-end billing cycle. Someone invoices the same regional beverage brand five runs running after the pallet count closed, and the run record was never missing — it was logged and sitting in the same line supervisor's production log the whole time.\n→ @auctussystemsandops (//packrun)",
+  "hashtags": [
+    "#craftbeverage",
+    "#copacking",
+    "#opsautomation",
+    "#agenticAI",
+    "#beverageops"
+  ],
+  "createdAt": "2026-09-22T00:13:05.020Z",
+  "updatedAt": "2026-09-22T00:13:05.020Z"
+}

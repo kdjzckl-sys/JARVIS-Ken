@@ -1,0 +1,22 @@
+{
+  "id": "auctus-your-tech-replaced-the-glass-billing-1736ae",
+  "slug": "your-tech-replaced-the-glass-billing",
+  "title": "Your tech replaced the glass. Billing didn't.",
+  "brand": "auctus",
+  "template": "stat",
+  "platforms": [
+    "linkedin",
+    "instagram"
+  ],
+  "status": "rendered",
+  "caption": "They thought they had a tech problem. They had a job-to-invoice seam.\nThe tech logs the job complete the moment the glass sets, not at the shop's month-end billing run. Someone invoices the same regional fleet account six jobs running after the job closed, and the mobile-tablet log was never anything but clear — the completion record was never missing, it was signed and sitting in the same tech's tablet the whole time.\n→ @auctussystemsandops (//glassgap)",
+  "hashtags": [
+    "#autoglass",
+    "#mobilefleet",
+    "#opsautomation",
+    "#agenticAI",
+    "#fieldservice"
+  ],
+  "createdAt": "2026-09-22T00:17:21.305Z",
+  "updatedAt": "2026-09-22T00:17:21.305Z"
+}

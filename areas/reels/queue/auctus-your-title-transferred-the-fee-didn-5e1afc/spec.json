@@ -1,0 +1,21 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "Your title transferred. The fee didn't post.",
+  "stat": {
+    "value": "Transferred ≠ Invoiced",
+    "label": "Completed transactions matched to dealer invoice, per title",
+    "imagePrompt": "dark cinematic DMV tag agency counter at night, stack of title folders, minimal, no faces, moody violet lighting"
+  },
+  "outro": "Comment the last title that transferred clean but never made it onto the dealer's invoice. I'll send the completion trigger, the dealer-invoice match, and the agent that runs it. (//tagturn)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought they had a paperwork problem. They had a transfer-to-invoice seam.\nThe agent logs the transfer complete the moment the title clears the state system, not at the agency's month-end billing run. Someone invoices the same regional dealer group five titles running after the transfer closed, and the processing log never got any less clear — the completion record was never missing, it was stamped and sitting in the same agent's log the whole time.\n→ @auctussystemsandops (//tagturn)",
+  "hashtags": [
+    "#dealerops",
+    "#titleprocessing",
+    "#opsautomation",
+    "#agenticAI",
+    "#dmvservices"
+  ]
+}

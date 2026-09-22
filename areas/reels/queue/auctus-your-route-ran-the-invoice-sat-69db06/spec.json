@@ -1,0 +1,21 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "Your route ran. The invoice sat.",
+  "stat": {
+    "value": "Picked Up ≠ Invoiced",
+    "label": "Completed pickup routes matched to property invoice",
+    "imagePrompt": "dark cinematic apartment complex hallway at night, trash carts lined up, minimal, no faces, moody violet lighting"
+  },
+  "outro": "Comment the last pickup route that ran clean but never made it onto the property's invoice. I'll send the completion trigger, the property-invoice match, and the agent that runs it. (//trashroute)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought they had a staffing problem. They had a pickup-to-invoice seam.\nThe crew logs the route complete the moment the last door is cleared, not at the management company's month-end billing run. Someone invoices the same regional property manager seven routes running after the route closed, and the completion record was never missing — it was logged and sitting in the same crew lead's route app the whole time.\n→ @auctussystemsandops (//trashroute)",
+  "hashtags": [
+    "#propertymanagement",
+    "#multifamily",
+    "#opsautomation",
+    "#agenticAI",
+    "#fieldservice"
+  ]
+}
