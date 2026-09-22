@@ -14,7 +14,7 @@ CONTACT = "Hoboken, NJ  |  917-703-1115  |  lionelke@shu.edu  |  linkedin.com/in
 EDU = dict(
     left="Seton Hall University, Stillman School of Business  |  South Orange, NJ",
     right="Expected May 2029",
-    sub="Bachelor of Science in Mathematical Finance  |  GPA: 3.9 / 4.0",
+    sub="Bachelor of Science in Mathematical Finance  |  GPA: 3.8 / 4.0",
     honors="Business and Service Leadership Scholarship; 2x High School Chess Champion",
 )
 

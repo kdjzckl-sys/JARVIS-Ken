@@ -140,13 +140,49 @@ body {
 
 .body em { font-style: italic; }
 
-/* ---- the running head, pages two and three ------------------------
-   A letter that runs past one sheet should say so. Screen keeps one
-   continuous column; print gets the head and the folio.
-   (Replaces the v8 `.specimen` block, which was dead CSS: no element in
-   the letter ever carried that class.) */
+/* ---- figures, in the body of the letter ----------------------------
+   Set to the text measure, not breaking out of it. The column is the
+   design; an image that ignores it reads as a paste-up. No border and no
+   shadow -- the white of the sheet is the frame. */
 
-.continuation { display: none; }
+.figure {
+  margin: 12pt auto;
+  max-width: 4.4in;          /* both figures the same width: they read as a pair,
+                                centred in the 5.0in measure */
+  break-inside: avoid;
+}
+
+.figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.figure figcaption {
+  font-family: var(--sans);
+  font-size: 7.5pt;
+  letter-spacing: .1em;
+  line-height: 1.8;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  margin-top: var(--s2);
+  padding-top: var(--s2);
+  border-top: .5pt solid var(--rule);
+}
+
+.figure figcaption .k { color: var(--quartz); letter-spacing: .18em; }
+.figure figcaption .placeholder { text-transform: none; font-size: 8pt; }
+
+/* ---- deliberate pagination -----------------------------------------
+   v9 carried a running head and a folio on every page after the first.
+   The illustrated letter cannot: no arrangement of three labelled breaks
+   fits in four pages, and a head on two pages out of four is worse than
+   none. The breaks themselves stay deliberate -- the specimen opens page
+   two, the disclosure opens page three -- they are simply not captioned.
+   (This block also replaces the v8 `.specimen` rules, which were dead CSS:
+   no element in the letter ever carried that class.) */
+
+.pagebreak { display: none; }
 
 /* ---- enclosures ----------------------------------------------------- */
 
@@ -248,26 +284,7 @@ body {
 /* ---- running head, print only --------------------------------------- */
 
 @media print {
-  .continuation {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    break-before: page;
-    font-family: var(--sans);
-    font-size: 7pt;
-    letter-spacing: .14em;
-    text-transform: uppercase;
-    color: var(--ink-faint);
-    border-bottom: .5pt solid var(--rule);
-    padding-bottom: var(--s2);
-    margin: 0 0 var(--s3);
-  }
-  .continuation .folio {
-    font-variant-numeric: lining-nums;
-    letter-spacing: .06em;
-    color: var(--quartz);
-  }
-  .enclosures { break-inside: avoid; }
+  .pagebreak { display: block; break-before: page; height: 0; }
 }
 
 @media screen and (max-width: 8.9in) {

@@ -8,6 +8,9 @@
 #
 #   pwsh -File render.ps1
 #
+# letter.html   -- the letter, both photographs set inline at the text measure
+# plate.html    -- the same two images as standalone enclosure sheets (the alternative)
+#
 # Page counts are asserted, not hoped for: the letter is 3 pages and the
 # enclosures are 2. A change that breaks either is a change worth seeing.
 
@@ -23,7 +26,7 @@ $chrome = @(
 if (-not $chrome) { throw "Chrome not found. It is the renderer; nothing else here produces the PDF." }
 
 $jobs = @(
-  @{ Src = 'letter.html'; Out = 'berger-walton-letter.pdf';     Pages = 3 },
+  @{ Src = 'letter.html'; Out = 'berger-walton-letter.pdf';     Pages = 4 },
   @{ Src = 'plate.html';  Out = 'berger-walton-enclosures.pdf'; Pages = 2 }
 )
 
@@ -51,4 +54,5 @@ foreach ($j in $jobs) {
 }
 
 Write-Host ""
-Write-Host "Print both on the same stock. Letter first, plates behind it, nothing on the verso."
+Write-Host "The letter carries both photographs inline. berger-walton-enclosures.pdf is the
+alternative: prose-only letter plus the images as separate plates. Print one or the other."
