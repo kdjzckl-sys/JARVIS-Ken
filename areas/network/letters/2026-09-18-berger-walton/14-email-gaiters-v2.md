@@ -11,7 +11,7 @@ Body is everything between the rules. Send as plain text.
 
 > **Why v1 could not be sent.** `10` asked for four confirmations, all written before the images arrived. Three of the four have since moved. The specimen photograph resolved the description and contradicted a sentence in the letter. The Post note downgraded the Smithsonian claim rather than confirming it. The *People* clipping put the cathedral back in. Sending `10` would have asked Berger to confirm a sentence that is no longer in the letter, and to hunt for evidence he had already supplied. **Blocking count is two, not four.**
 >
-> **Second reason for a rewrite: `10` does not pass the writing gate any more.** Re-measured 2026-09-22, the `10` body scores **65.8, p36, on em-dash rate alone** at 7.9 per thousand words against a threshold of 3.0. `08-email-artoffers.md` scores **74.4** the same way. The v8 letter body scores **0.0** and contains no em dashes at all. The discipline was applied to the letter and never to the emails. **This body: 988 words, zero em dashes, 0.0, p5, zero tells firing, 3 wordiness hits reported and not scored.**
+> **Second reason for a rewrite: `10` does not pass the writing gate any more.** Re-measured 2026-09-22, the `10` body scores **65.8, p36, on em-dash rate alone** at 7.9 per thousand words against a threshold of 3.0. `08-email-artoffers.md` scores **74.4** the same way. The v8 letter body scores **0.0** at 2 em dashes across 829 words, a rate of 2.41 per 1k against the 3.0 threshold. The letter was under the line; both emails were three to four times over it. **This body: 988 words, zero em dashes, 0.0, p5, zero tells firing, 3 wordiness hits reported and not scored.**
 
 ---
 

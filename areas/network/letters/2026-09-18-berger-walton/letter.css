@@ -24,7 +24,11 @@
 }
 
 @page { size: 8.5in 11in; margin: 0; }
-@media print { @page { margin: 0.8in 1.15in 0.72in; } }
+/* v9: side margins widened to 1.75in so the measure lands at 5.0in, about 70
+   characters at 11pt. The old 1.15in margins gave a 6.2in column, which is about
+   95 characters: a business memo, not correspondence. Generous margins are the
+   cheapest luxury signal on a page and they cost nothing but a third sheet. */
+@media print { @page { margin: 0.85in 1.75in 0.75in; } }
 
 * { box-sizing: border-box; }
 
@@ -38,6 +42,8 @@ body {
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   font-variant-numeric: oldstyle-num proportional-nums;
+  font-feature-settings: "kern" 1, "liga" 1, "onum" 1;
+  hanging-punctuation: first last;   /* Safari only; harmless elsewhere */
 }
 
 /* ---- the sheet ---------------------------------------------------- */
@@ -46,7 +52,7 @@ body {
   width: 8.5in;
   min-height: 11in;
   margin: 28pt auto;
-  padding: 66pt 92pt 52pt;      /* tightened for v7 — two pages is the spec */
+  padding: 66pt 126pt 54pt;     /* v9: 126pt = 1.75in, matching the print margin */
   background: var(--paper);
   box-shadow: 0 1px 2px rgba(0,0,0,.05), 0 12px 32px rgba(0,0,0,.10);
   display: flex;
@@ -59,9 +65,9 @@ body {
 
 .wordmark {
   font-family: var(--serif);
-  font-size: 13pt;
+  font-size: 14pt;
   font-weight: 400;
-  letter-spacing: .30em;        /* loose tracking at small size — Apple's rule */
+  letter-spacing: .32em;        /* loose tracking at small size — Apple's rule */
   text-transform: uppercase;
   color: var(--ink);
   margin: 0;
@@ -106,53 +112,57 @@ body {
 
 /* ---- body ----------------------------------------------------------- */
 
-.body { max-width: 6.2in; }   /* measure ~71 chars - widened at v8 to hold two pages */
+.body { max-width: 5.0in; }   /* v9: about 70 characters at 11pt. See the @page note. */
 
 .salutation {
-  font-size: 11.5pt;
+  font-size: 12pt;
   margin: 0 0 var(--s3);
 }
 
 .body p {
-  font-size: 10pt;      /* v8: 10.5 -> 10 to hold two pages at 821 words */
-  line-height: 1.44;
-  letter-spacing: .004em;
-  margin: 0 0 9pt;
+  font-size: 11pt;      /* v9: 10 -> 11. The two-page ceiling was costing legibility. */
+  line-height: 1.52;
+  letter-spacing: .002em;
+  margin: 0 0 10pt;
   hyphens: none;
   orphans: 3;
   widows: 3;
+  text-wrap: pretty;    /* Chrome 117+: better rag, no one-word last lines */
 }
 
 /* one idea per paragraph; the lead paragraph carries the weight */
 .body p.lead {
-  font-size: 11.5pt;
+  font-size: 12.5pt;
   line-height: 1.5;
-  letter-spacing: -.002em;        /* tighter tracking at larger size */
-  margin-bottom: 14pt;
+  letter-spacing: -.004em;        /* tighter tracking at larger size */
+  margin-bottom: 16pt;
 }
 
 .body em { font-style: italic; }
 
-/* the specimen note — a quiet aside, set apart by whitespace not by a box */
-.specimen {
-  margin: var(--s4) 0 var(--s4);
-  padding-left: var(--s3);
-  border-left: .75pt solid var(--quartz);
-}
-.specimen p {
-  font-size: 10pt;
-  line-height: 1.62;
-  color: var(--ink-soft);
-  margin: 0 0 var(--s1);
-}
-.specimen .label {
+/* ---- the running head, pages two and three ------------------------
+   A letter that runs past one sheet should say so. Screen keeps one
+   continuous column; print gets the head and the folio.
+   (Replaces the v8 `.specimen` block, which was dead CSS: no element in
+   the letter ever carried that class.) */
+
+.continuation { display: none; }
+
+/* ---- enclosures ----------------------------------------------------- */
+
+.enclosures {
   font-family: var(--sans);
-  font-size: 7pt;
-  letter-spacing: .16em;
+  font-size: 7.5pt;
+  letter-spacing: .12em;
   text-transform: uppercase;
-  color: var(--quartz);
-  margin-bottom: var(--s2);
+  color: var(--ink-faint);
+  line-height: 1.75;
+  margin: var(--s4) 0 0;
+  padding-top: var(--s2);
+  border-top: .5pt solid var(--rule);
+  max-width: 5.0in;
 }
+.enclosures .k { color: var(--quartz); }
 
 /* ---- signature ------------------------------------------------------ */
 
@@ -231,4 +241,34 @@ body {
   .break-here { break-before: page; }
   .signoff    { break-inside: avoid; }
   .foot       { break-inside: avoid; }
+}
+
+/* ---- running head, print only --------------------------------------- */
+
+@media print {
+  .continuation {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    break-before: page;
+    font-family: var(--sans);
+    font-size: 7pt;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    border-bottom: .5pt solid var(--rule);
+    padding-bottom: var(--s2);
+    margin: 0 0 var(--s3);
+  }
+  .continuation .folio {
+    font-variant-numeric: lining-nums;
+    letter-spacing: .06em;
+    color: var(--quartz);
+  }
+  .enclosures { break-inside: avoid; }
+}
+
+@media screen and (max-width: 8.9in) {
+  .body p { font-size: 11.5pt; line-height: 1.58; }
+  .enclosures, .body { max-width: none; }
 }

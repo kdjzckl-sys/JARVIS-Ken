@@ -1,0 +1,118 @@
+/* Masterpieces of the Earth — enclosure plates
+   Loaded AFTER letter.css, which it inherits from. Only two things change:
+   the page margins open up so the images can breathe, and the sheet becomes
+   a plate rather than a column of prose. */
+
+@media print { @page { margin: 0.9in 0.9in 0.8in; } }
+
+.plate {
+  width: 8.5in;
+  min-height: 11in;
+  margin: 28pt auto;
+  padding: 65pt 65pt 58pt;
+  background: var(--paper);
+  box-shadow: 0 1px 2px rgba(0,0,0,.05), 0 12px 32px rgba(0,0,0,.10);
+  display: flex;
+  flex-direction: column;
+}
+
+.plate + .plate { break-before: page; }
+
+/* ---- plate head ------------------------------------------------------ */
+
+.plate-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  border-bottom: .5pt solid var(--rule);
+  padding-bottom: var(--s2);
+  margin-bottom: var(--s5);
+}
+
+.plate-head .mark {
+  font-family: var(--serif);
+  font-size: 9pt;
+  letter-spacing: .28em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+.plate-head .designation {
+  font-family: var(--sans);
+  font-size: 8pt;
+  letter-spacing: .20em;
+  text-transform: uppercase;
+  color: var(--quartz);
+}
+
+/* ---- the image -------------------------------------------------------
+   No border, no shadow, no rounded corner. A frame around a photograph of
+   an object reads as a listing. The white of the sheet is the frame. */
+
+.frame {
+  margin: 0 auto;
+  text-align: center;
+}
+
+.frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0 auto;
+}
+
+/* ---- one caption, at the foot, once ---------------------------------- */
+
+.plate-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;   /* the air splits above and below the plate,
+                                rather than pooling under the image */
+}
+
+.caption {
+  margin-top: var(--s5);
+  padding-top: var(--s3);
+  border-top: .5pt solid var(--rule);   /* spans the image, not the text measure */
+}
+.caption .line, .caption .note { max-width: 5.6in; }
+
+.caption .line {
+  font-family: var(--serif);
+  font-size: 9.5pt;
+  line-height: 1.55;
+  color: var(--ink-soft);
+  margin: 0 0 var(--s1);
+  font-variant-numeric: oldstyle-num;
+}
+
+.caption .line:first-child { color: var(--ink); }
+
+.caption .note {
+  font-family: var(--sans);
+  font-size: 7pt;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  margin: var(--s2) 0 0;
+}
+
+.caption q { font-style: italic; }
+
+@media print {
+  html, body { background: #fff; }
+  .plate {
+    margin: 0; padding: 0; box-shadow: none;
+    background: var(--paper-print);
+    width: auto; min-height: 0;
+    display: flex; flex-direction: column;
+    min-height: 9.3in;          /* content box, so the caption sits at the foot */
+  }
+  .plate-head, .caption, .frame { break-inside: avoid; }
+}
+
+@media screen and (max-width: 8.9in) {
+  .plate { width: auto; margin: 0; padding: 28pt 18pt; min-height: 0; box-shadow: none; }
+  .caption .line, .caption .note { max-width: none; }
+}
