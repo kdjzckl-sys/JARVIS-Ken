@@ -1,15 +1,15 @@
-You held inventory through a manufacturer's price cut nine separate times this year and never filed a single price-protection credit for any of it.
+You ran the co-op ads, paid for them out of pocket, and let the reimbursement claim miss the deadline seven times before anyone noticed the manufacturer never sent a check.
 
-A distributor's supplier drops list price on a product line, on-hand stock from before the drop qualifies for a credit back to the new price, and the manufacturer gives thirty days from the bulletin date to file it, not thirty days from whenever the quarterly inventory count happens to run.
+A distributor runs local ads a manufacturer co-funds under a marketing development program. The manufacturer reimburses half the spend, but only inside a 60-day window from the ad's run date, not 60 days from whenever the marketing budget gets reconciled.
 
-They thought they had a pricing problem. They had a price-protection-filing problem.
+They thought they had a marketing-budget problem. They had a claims-filing-timing problem.
 
-Same manufacturer line, nine bulletins in nine months, and the thirty-day window printed at the top of the bulletin was never shorter or harder to read on bulletin nine than it was on bulletin one.
+Same manufacturer program, seven claims in seven months, and the 60-day window printed on the co-op agreement was never shorter or harder to read on claim seven than it was on claim one.
 
-Nobody had to build anything to catch this. The bulletin lands in the inbox with the effective date and the account number already on it. The only step that never happened was matching it against the on-hand count that same day.
+Nobody had to build anything to catch this. The ad invoice with the run date already lands in the inbox the week the ad runs. The only step that never happened was starting the clock against it.
 
-We built a price-protection agent that reads every manufacturer bulletin against the account, snapshots on-hand quantity for the affected SKUs on the effective date, and files the claim inside the window instead of after it closes.
+We built a co-op-claim agent that reads every ad invoice against the program, starts the reimbursement countdown from the run date, and files the claim before the window closes instead of after.
 
-Lost price-protection credit on that one manufacturer relationship dropped from $23,700 to $2,300 over the same nine-bulletin stretch. The $2,300 is one bulletin where the on-hand count on the effective date was genuinely zero, audited, not missed.
+Expired co-op claims on that one manufacturer relationship dropped from $26,100 to $1,800 over the same seven-claim stretch. The $1,800 is one claim held back on purpose, waiting on ad-proof from the print vendor, not a miss.
 
-Reply "BULLETIN" and I'll walk you through the three pieces: the bulletin-to-account match, the on-hand snapshot taken the same day, and the list of price cuts already sitting inside your current filing window.
+Reply "COOP" and I'll walk you through the three pieces: the invoice-to-program match, the 60-day countdown starting the same day, and the list of claims already sitting inside your current window.

@@ -15,7 +15,7 @@ next_touch: 2026-09-23
 priority: high
 pirate_overlap: true
 email: ""
-linkedin: https://www.linkedin.com/in/kenneth-lionel73
+linkedin: ""   # CLEARED 2026-09-23. Held `linkedin.com/in/kenneth-lionel73`, which is KENNETH'S OWN profile (matches his kenneth.lionel73 handle), almost certainly the export owner's URL written in by the 09-17 import. Rizzo's own profile URL is not on file. The channel still works: reply inside the existing 1st-degree thread.
 phone: ""
 channel: linkedin
 channel_verified: verified
@@ -169,6 +169,7 @@ returned zero from this box.)*
 - 2026-02-28 — Templated check-in, one of five sent in nine minutes. **No reply.**
 - 2026-09-17 — Recovered into the CRM from Kenneth's LinkedIn export by `bin/network/linkedin_graph.py`.
 - 2026-09-18 — Draft re-verified against disk, unchanged. J.P. Morgan house collision found and cleared: two cold JPM doors moved off 09-22 / 09-24 so this warm one owns the week. **Dormant 202 days since Kenneth's own unanswered 02-28 check-in — 3.6x the 56-day ceiling. 294 days since the call he cancelled.** Nothing sent.
+- 2026-09-23 — Gone-quiet sweep: bucket (b), Kenneth-sent thread lapsed. **`linkedin:` held Kenneth's own profile URL (`/in/kenneth-lionel73`), not Rizzo's.** Cleared. The import that wrote it (`linkedin_graph.py`, 09-17) was checked against the other four recovered files: McNeilly, Bracco and Bradley carry their own URLs, Savastano carries none. Draft unchanged, due today, durable hook. Nothing sent.
 
 ## Notes
 
