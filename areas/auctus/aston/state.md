@@ -130,3 +130,4 @@ agen | slug: context-from-jarviswikirawagentsrolls2026-08-27
 
 2026-09-22 | Vendasta pricing reframe — 3 LinkedIn posts (consumption pricing / DFY vs custom / operations layer) | LinkedIn | Angle 1 (retainer reframe) | slug: 2026-09-22-vendasta-pricing-reframe
 - 2026-09-22 09:57 | [Context from JARVIS/wiki/raw/agents/spotter/2026-09-21-sureflow-diff-vendasta.m | slug: context-from-jarviswikirawagentsspotter2026-09-2
+2026-09-22 | Vendasta metered AI pricing reframe, NJ/NY PM vertical (autoresearch iter 1 rewrite) | LinkedIn x2 + email/DM x2 | Angle 1: 11pm leak thread priced three ways | slug: 2026-09-22-vendasta-pricing-reframe
