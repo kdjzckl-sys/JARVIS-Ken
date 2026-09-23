@@ -1,0 +1,21 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "Your nurse ran the infusion. Billing didn't.",
+  "stat": {
+    "value": "Completed ≠ Invoiced",
+    "label": "Completed IV visits matched to client invoice",
+    "imagePrompt": "dark cinematic mobile IV hydration clinic van at dusk, medical case silhouette, minimal, no faces, moody violet lighting"
+  },
+  "outro": "Comment the last IV visit that finished clean but never made it onto the invoice. I'll send the visit-completion trigger, the visit-to-invoice match, and the agent that runs it. (//ivgap)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought they had a staffing problem. They had a visit-to-invoice seam.\nThe nurse closes the visit the moment the infusion ends, not at the office's week-end billing run. Someone invoices the same regional concierge-membership account five visits running after the visit closes, and the visit record was never missing — it was logged and sitting in the same nurse's tablet the whole time.\n→ @auctussystemsandops (//ivgap)",
+  "hashtags": [
+    "#mobilehealth",
+    "#wellness",
+    "#opsautomation",
+    "#agenticAI",
+    "#fieldservice"
+  ]
+}
