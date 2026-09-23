@@ -249,3 +249,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-09-23 17:39] aston ran — JARVIS/wiki/raw/agents/aston/2026-09-22-vendasta-pricing-reframe.md (turns=7, cost=$1.9925)
 [2026-09-23 17:44] kenny ran — areas\personal\kenny\podcast-brief.md (turns=9, cost=$0.7773)
 [2026-09-23 17:45] aston ran — JARVIS/wiki/raw/agents/aston/2026-09-22-vendasta-pricing-reframe.md (turns=4, cost=$1.9438)
+[2026-09-23 17:59] extro FAILED — no deliverable at JARVIS/wiki/raw/agents/extro (cost $17.83, turns=5, see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\extro\2026-09-23T17-33-49.log)
