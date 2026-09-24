@@ -265,3 +265,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-09-24 17:25] Vision→Ultron (Wire 2): webhook-exactly-once-claim-vs-lease-ack-semantics applies to auctus, jarvis — consider a focused mini-audit for this class. Brief: JARVIS/wiki/raw/agents/vision/2026-09-24-webhook-exactly-once-claim-vs-lease-ack-semantics.md
 [2026-09-24 13:25] chairman SKIPPED — daily budget $2 hit (today: $2.3718519)
 [2026-09-24 13:27] vision ran — JARVIS/wiki/raw/agents/vision/2026-09-24-webhook-exactly-once-claim-vs-lease-ack-semantics.md (turns=11, cost=$3.5242)
+[2026-09-24T13:32:22] [P1] ultron escalation — auctus-portal: charge.refunded permanently dropped when it arrives before checkout.session.completed — refund invisible to portal  Brief: JARVIS/wiki/raw/agents/vision/2026-09-24-webhook-exactly-once-claim-vs-lease-ack-semantics.md
