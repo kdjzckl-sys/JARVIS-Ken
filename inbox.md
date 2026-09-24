@@ -236,3 +236,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [?] 2026-09-21 11:43 -- ambient voice: "This one. Yeah." (no context)
 [?] 2026-09-21 11:58 -- voice fragment mid-lecture: "which is the important part here. When we take the region we see that okay patient just direct anyone's neurod" (truncated math/lecture; no work intent)
 [?] 2026-09-23 18:08 -- ambient voice: "inches. I feel like a... Let it out." (ambient; no work content)
+[2026-09-24 13:35] inbox-processor ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\inbox-processor\2026-09-24T13-30-32.log) (turns=16, cost=$1.1754)

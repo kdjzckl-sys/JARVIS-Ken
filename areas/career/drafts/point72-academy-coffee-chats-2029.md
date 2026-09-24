@@ -11,7 +11,7 @@ apply_url: https://job-boards.greenhouse.io/point72/jobs/8730093002
 cv_variant: "BUYSIDE-SELLSIDE"
 cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - BUYSIDE-SELLSIDE.pdf"
 source_role_file: areas/career/roles/point72-academy-coffee-chats-2029.md
-generated: 2026-09-22
+generated: 2026-09-24
 review: pending
 reviewed_on: ""
 submitted: ""
