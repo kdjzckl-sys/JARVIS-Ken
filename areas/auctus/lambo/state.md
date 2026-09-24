@@ -1159,3 +1159,4 @@ Also overdue outside top 10: Levitt-Fuirst (21d), Thalle Industries (21d), Clari
 4. **VSS Capital Partners** (log 2026-09-16, Kenneth) — fragment: "9/18: Call back tomorrow or send an email." Jackie Jacobs (COO/CCO), 212.935.4990. Callback pinned 09-17; now 6d overdue. No outcome logged. No email on file — phone or a guessed email via pattern; neither verified.
 5. **Librett Real Estate Group / KeyVest LLC** (board) — next_touch notes for both reference "Keel Phase-0 operator conversation Day 7" — signal is STALE. Keel Phase-0 formally killed 09-14 (yes=0/12 threshold). Both deals need a plain Auctus cold pitch on next touch; Keel angle must not be used.
 
+- 2026-09-24 13:23 | Daily sweep 2026-09-24. Call sheet: (1) EFK — Randy Morales 609-393-5838, meetin | slug: daily-sweep-2026-09-24-call-sheet-1-efk-randy-mo
