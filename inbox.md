@@ -253,3 +253,5 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - [2026-09-23 18:08] inches. I feel like a... Let it out.
 [2026-09-24 12:49] kenny ran — areas\personal\kenny\podcast-brief.md (turns=9, cost=$0.7155)
 [2026-09-24 12:53] bugatti ran — JARVIS/wiki/raw/agents/bugatti/2026-09-24-mandem-deep-map.md (turns=7, cost=$1.847)
+
+- [reels] Alt. Ego re-render COMPLETE: all 41 reels current, covers exported. Nothing is blocking a post. (2026-09-24)
