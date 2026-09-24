@@ -1,6 +1,6 @@
 {
   "pipeline": "auctus",
-  "updated": "2026-09-22",
+  "updated": "2026-09-24",
   "deals": [
     {
       "id": "bond-new-york",
@@ -6805,7 +6805,7 @@
       "stage": "meeting",
       "acv": null,
       "next_action": "CALL after 1pm: Richard Woodhold 551-655-4130 — send proposal; confirmed lead gen interest 09-19; get direct email on call",
-      "next_touch": "2026-09-22",
+      "next_touch": "2026-09-24",
       "source": "bmw:master",
       "priority": "yellow",
       "qual": {
@@ -6828,7 +6828,7 @@
       },
       "notes": "Hoboken office; reach via main 201-478-6700. Email pattern needs Hunter verification. Â· Signal: 2020 NJ REALTORS Circle of Excellence Bronze recipient Â· BMW fit 4 / signal 4 / reach 4 Â· Hoboken, NJ \n\nNick Gk, Maria wasn't there yet; he'll pass my number to her.\n\n[merged 1 duplicate row(s) sharing phone 2014786700] 200 Washington Street Hoboken. Named producer roster needs NJ DOBI search. Â· Signal: Hoboken office of Halstead brand Â· src: https://www.nystatemls.com/agency/nj/hoboken/halstead-property/3215/ Â· B, 551-655-4130 Richard Woodhold, call Richard later today anytime preferably after 1pm. Good convo. Uses chatgpt, ditigal staging for sale rentals and property analysis etc. Wants lead gen because thats somethin they struggle with ",
       "created": "2026-06-30",
-      "updated": "2026-09-21"
+      "updated": "2026-09-24"
     },
     {
       "id": "coldwell-banker-realty-hoboken",
@@ -26698,7 +26698,7 @@
       "stage": "meeting",
       "acv": null,
       "next_action": "CALL: Randy Morales 609-393-5838 — capture 09-02 meeting outcome (20d unlogged — CALL TODAY); if positive -> draft proposal+SOW immediately; if negative -> close-lost",
-      "next_touch": "2026-09-22",
+      "next_touch": "2026-09-24",
       "source": "bmw:2026-08-27-njny-ai-investment-signal",
       "priority": "green",
       "qual": {
@@ -26721,7 +26721,7 @@
       },
       "notes": "80 Hamilton Ave Suite 100, Trenton NJ 08611 (also a DC office). Strongest signal in this batch: a named owner-operator who has already spent on AI, measured a return, and is publicly extending it into client delivery - budget precedent exists, and the owner IS the decision seat. Angle: she is productizing her internal win for clients by hand; Auctus sells that build-out layer. Â· Signal: Bought and deployed a customized AI platform holding the agency's knowledge base, workflows, financials and performance data; publicly reported a 20-22% productivity gain and said she is now extending AI-built video, content and social capabilities to clients. Called AI 'the biggest business revolution we have ever seen' on the NJBIZ AI panel. (2026-08-10) Â· BMW fit 5 / signal 5 / reach 4 Â· Trenton, \n\nMeeting Wednesday 1pm with Randy ( Head of AI)",
       "created": "2026-08-28",
-      "updated": "2026-09-21"
+      "updated": "2026-09-24"
     },
     {
       "id": "oneill-logistics",
