@@ -255,3 +255,9 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-09-24 12:53] bugatti ran — JARVIS/wiki/raw/agents/bugatti/2026-09-24-mandem-deep-map.md (turns=7, cost=$1.847)
 
 - [reels] Alt. Ego re-render COMPLETE: all 41 reels current, covers exported. Nothing is blocking a post. (2026-09-24)
+[2026-09-24T13:20:27] [P1] chairman escalation — jarvis: Fleet: 4 OSes with simultaneous live errors (career/auctus/altego/forge) — P1 multi-OS condition. extro 17/40 in 7d exceeds threshold.  Brief: JARVIS/wiki/raw/agents/chairman/2026-09-24-executive-brief.md
+[2026-09-24T13:20:27] [P1] chairman escalation — career: Churchill (TIAA) deadline was 2026-09-22 — today is 09-24. Role is likely dead. 7th finished-packet death without submission across 13 hunter passes.  Brief: JARVIS/wiki/raw/agents/chairman/2026-09-24-executive-brief.md
+[2026-09-24T13:20:27] [P1] chairman escalation — career: Anthony Rizzo (JPM Cross Asset Derivatives Trader) next_touch was 09-23 — 1 day overdue. Draft exists in areas/network/contacts/. Window still live.  Brief: JARVIS/wiki/raw/agents/chairman/2026-09-24-executive-brief.md
+[2026-09-24T13:20:27] [P1] chairman escalation — jarvis: Compass refresh 6 days overdue (due 2026-09-18). 90-day signals: 2/3 false, 1/3 unverifiable. Current milestones are fiction for both businesses.  Brief: JARVIS/wiki/raw/agents/chairman/2026-09-24-executive-brief.md
+[2026-09-24T13:20:27] [P1] chairman escalation — altego: Reel #1 still unposted — 57 days postable, confirmed ready again 09-24. .env fix (5 vars) blocks first user. Both are Kenneth-only 10-min actions.  Brief: JARVIS/wiki/raw/agents/chairman/2026-09-24-executive-brief.md
+[2026-09-24T13:20:27] [P2] chairman escalation — altego: midas SILENT 58 days (last ran 2026-07-28). Has a scheduled task. Likely has no cron entry or cron is dead. Stark must verify.  Brief: JARVIS/wiki/raw/agents/chairman/2026-09-24-executive-brief.md
