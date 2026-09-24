@@ -252,3 +252,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-09-23 17:59] extro FAILED — no deliverable at JARVIS/wiki/raw/agents/extro (cost $17.83, turns=5, see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\extro\2026-09-23T17-33-49.log)
 - [2026-09-23 18:08] inches. I feel like a... Let it out.
 [2026-09-24 12:49] kenny ran — areas\personal\kenny\podcast-brief.md (turns=9, cost=$0.7155)
+[2026-09-24 12:53] bugatti ran — JARVIS/wiki/raw/agents/bugatti/2026-09-24-mandem-deep-map.md (turns=7, cost=$1.847)
