@@ -42,3 +42,4 @@
 - 2026-09-18 15:13 | [audit mode] Mini-audit (Wire 2): the attack class 'allowlist-vs-denylist-fail-d | slug: audit-mode-mini-audit-wire-2-the-attack-class-al
 - 2026-09-19 11:36 | [audit mode] Mini-audit (Wire 2): the attack class 'normalization-before-inspect | slug: audit-mode-mini-audit-wire-2-the-attack-class-no
 - 2026-09-22 10:02 | [audit mode] Mini-audit (Wire 2): the attack class 'least-privilege-secret-loadi | slug: audit-mode-mini-audit-wire-2-the-attack-class-le
+- 2026-09-24 13:34 | [audit mode] Mini-audit (Wire 2): the attack class 'webhook-exactly-once-claim-v | slug: audit-mode-mini-audit-wire-2-the-attack-class-we

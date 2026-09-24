@@ -235,38 +235,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [?] 2026-09-21 11:03 -- voice fragment: "We say the internal converges to." (math/lecture fragment; no context)
 [?] 2026-09-21 11:43 -- ambient voice: "This one. Yeah." (no context)
 [?] 2026-09-21 11:58 -- voice fragment mid-lecture: "which is the important part here. When we take the region we see that okay patient just direct anyone's neurod" (truncated math/lecture; no work intent)
-[2026-09-22 10:14] inbox-processor ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\inbox-processor\2026-09-22T10-05-36.log) (turns=5, cost=$0.999)
-[2026-09-22 10:16] bmw FAILED — API budget_exhausted: budget_exhausted
-[2026-09-22 10:29] dyno ran — JARVIS/wiki/raw/agents/dyno/routing-2026-09-22-1025.md (turns=36, cost=$4.2181)
-[2026-09-22 10:33] lambo ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\lambo\2026-09-22T10-25-43.log) (turns=12, cost=$0.7356)
-[2026-09-22 11:02] extro ran — JARVIS/wiki/raw/agents/extro/2026-09-22-daily-networking-pass.md (turns=11, cost=$34.6396)
-- [2026-09-22 11:05] feed-puller dropped 5 new clipping(s) into the triage queue
-[2026-09-22 11:13] pirate SKIPPED — daily budget $30 hit (today: $45.26164995)
-
-- **[defect, pre-existing] `test_industry_words_are_not_anchors_inside_their_own_lane` fails — the anchor rarity threshold is a fixed constant against a moving denominator.** `score.GENERIC_DF` is 0.08; `df("sales")` inside the s-and-t lane is now **0.0795** (14/176), so "Sales" is once again accepted as a recipient-specific anchor — the exact thing that test was written to prevent. It drifted under as the lane diversified into economists, professors and ratings analysts, none of whose roles contain the word. Confirmed pre-existing (identical result against `areas/network/contacts-backup-2026-09-22`, taken before the 2026-09-22 rewrite). "Product" (0.017) and "Executive" (0.074) are under it too. **No draft in the 35-message 2026-09-22 batch passes the anchor test on a generic word alone**, so nothing shipped on it — but the gate is one contact away from letting one through. Fix is a decision, not a patch: a fixed threshold, a percentile, or a floor on absolute count. Changing it touches a ratified gate — Kenneth's call.
-[2026-09-22 11:44] hunter ran — JARVIS/wiki/raw/agents/hunter/2026-09-22-undated-surface-shipped.md (turns=10, cost=$22.1427)
-[2026-09-22 16:10] aston SKIPPED — daily budget $30 hit (today: $45.26164995)
-[2026-09-22 16:18] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-09-22-markets-close.md (turns=13, cost=$2.1227)
-[2026-09-22 16:18] autoresearch improved kenny: 15/20 -> 16/20 (2 iters, $2.12)
-- [2026-09-23 17:27] feed-puller dropped 5 new clipping(s) into the triage queue
-[2026-09-23 17:36] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-09-23-markets-postclose.md (turns=5, cost=$1.4681)
-[2026-09-23 17:39] aston ran — JARVIS/wiki/raw/agents/aston/2026-09-22-vendasta-pricing-reframe.md (turns=7, cost=$1.9925)
-[2026-09-23 17:44] kenny ran — areas\personal\kenny\podcast-brief.md (turns=9, cost=$0.7773)
-[2026-09-23 17:45] aston ran — JARVIS/wiki/raw/agents/aston/2026-09-22-vendasta-pricing-reframe.md (turns=4, cost=$1.9438)
-[2026-09-23 17:59] extro FAILED — no deliverable at JARVIS/wiki/raw/agents/extro (cost $17.83, turns=5, see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\extro\2026-09-23T17-33-49.log)
-- [2026-09-23 18:08] inches. I feel like a... Let it out.
-[2026-09-24 12:49] kenny ran — areas\personal\kenny\podcast-brief.md (turns=9, cost=$0.7155)
-[2026-09-24 12:53] bugatti ran — JARVIS/wiki/raw/agents/bugatti/2026-09-24-mandem-deep-map.md (turns=7, cost=$1.847)
-
-- [reels] Alt. Ego re-render COMPLETE: all 41 reels current, covers exported. Nothing is blocking a post. (2026-09-24)
-[2026-09-24T13:20:27] [P1] chairman escalation — jarvis: Fleet: 4 OSes with simultaneous live errors (career/auctus/altego/forge) — P1 multi-OS condition. extro 17/40 in 7d exceeds threshold.  Brief: JARVIS/wiki/raw/agents/chairman/2026-09-24-executive-brief.md
-[2026-09-24T13:20:27] [P1] chairman escalation — career: Churchill (TIAA) deadline was 2026-09-22 — today is 09-24. Role is likely dead. 7th finished-packet death without submission across 13 hunter passes.  Brief: JARVIS/wiki/raw/agents/chairman/2026-09-24-executive-brief.md
-[2026-09-24T13:20:27] [P1] chairman escalation — career: Anthony Rizzo (JPM Cross Asset Derivatives Trader) next_touch was 09-23 — 1 day overdue. Draft exists in areas/network/contacts/. Window still live.  Brief: JARVIS/wiki/raw/agents/chairman/2026-09-24-executive-brief.md
-[2026-09-24T13:20:27] [P1] chairman escalation — jarvis: Compass refresh 6 days overdue (due 2026-09-18). 90-day signals: 2/3 false, 1/3 unverifiable. Current milestones are fiction for both businesses.  Brief: JARVIS/wiki/raw/agents/chairman/2026-09-24-executive-brief.md
-[2026-09-24T13:20:27] [P1] chairman escalation — altego: Reel #1 still unposted — 57 days postable, confirmed ready again 09-24. .env fix (5 vars) blocks first user. Both are Kenneth-only 10-min actions.  Brief: JARVIS/wiki/raw/agents/chairman/2026-09-24-executive-brief.md
-[2026-09-24T13:20:27] [P2] chairman escalation — altego: midas SILENT 58 days (last ran 2026-07-28). Has a scheduled task. Likely has no cron entry or cron is dead. Stark must verify.  Brief: JARVIS/wiki/raw/agents/chairman/2026-09-24-executive-brief.md
-[2026-09-24 13:20] chairman ran — JARVIS/wiki/raw/agents/chairman/2026-09-24-executive-brief.md (turns=34, cost=$2.3719)
-[2026-09-24 17:25] Vision→Ultron (Wire 2): webhook-exactly-once-claim-vs-lease-ack-semantics applies to auctus, jarvis — consider a focused mini-audit for this class. Brief: JARVIS/wiki/raw/agents/vision/2026-09-24-webhook-exactly-once-claim-vs-lease-ack-semantics.md
-[2026-09-24 13:25] chairman SKIPPED — daily budget $2 hit (today: $2.3718519)
-[2026-09-24 13:27] vision ran — JARVIS/wiki/raw/agents/vision/2026-09-24-webhook-exactly-once-claim-vs-lease-ack-semantics.md (turns=11, cost=$3.5242)
-[2026-09-24T13:32:22] [P1] ultron escalation — auctus-portal: charge.refunded permanently dropped when it arrives before checkout.session.completed — refund invisible to portal  Brief: JARVIS/wiki/raw/agents/vision/2026-09-24-webhook-exactly-once-claim-vs-lease-ack-semantics.md
+[?] 2026-09-23 18:08 -- ambient voice: "inches. I feel like a... Let it out." (ambient; no work content)
