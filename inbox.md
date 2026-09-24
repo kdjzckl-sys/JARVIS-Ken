@@ -147,6 +147,8 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - [P2] **Vision→Ultron Wire 2: normalization-before-inspection** — applies to jarvis, alt-ego, auctus; focused mini-audit needed. Brief: `JARVIS/wiki/raw/agents/vision/2026-09-19-normalization-before-inspection.md`
 - [P2] **Vision→Ultron Wire 2: judge-pipeline-injection-fencing-role-separation** — applies to jarvis, alt-ego, auctus; focused mini-audit needed. Brief: `JARVIS/wiki/raw/agents/vision/2026-09-21-judge-pipeline-injection-fencing-role-separation.md`
 - [P2] **Vision→Ultron Wire 2: least-privilege-secret-loading-in-process (2026-09-22)** — applies to jarvis, alt-ego, auctus; focused mini-audit needed. Brief: `JARVIS/wiki/raw/agents/vision/2026-09-22-least-privilege-secret-loading-in-process.md`
+- [P1] **auctus-portal: charge.refunded permanently dropped when it arrives before checkout.session.completed** — Ultron (2026-09-24): refund event arrives before the session event; handler drops the refund permanently as unrecognised — refund invisible to portal admin. Brief: `JARVIS/wiki/raw/agents/vision/2026-09-24-webhook-exactly-once-claim-vs-lease-ack-semantics.md`
+- [P2] **Vision→Ultron Wire 2: webhook-exactly-once-claim-vs-lease-ack-semantics (2026-09-24)** — applies to auctus, jarvis; focused mini-audit needed. Brief: `JARVIS/wiki/raw/agents/vision/2026-09-24-webhook-exactly-once-claim-vs-lease-ack-semantics.md`
 
 ---
 
@@ -187,6 +189,8 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [DECIDE] **BMW RE lane: raise sub-budget or restructure fan-out (2026-09-21)** — BMW ran at ~$20 on 09-21 vs the $8/day sub-budget; cause was discovery fan-out (two parallel research subagents), not verification work. Lane shipped 7/15 leads. Options: (A) cap the fan-out in the discovery phase; (B) raise the sub-budget to match what a full verified sweep costs. Edit `bin/loops/nightly-vertical.py`. Brief: `JARVIS/wiki/raw/agents/bmw/2026-09-21-njny-real-estate.md`
 
 [DECIDE] **BMW autoresearch loop vs rotation (2026-09-19)** — The 09-19 autoresearch improvement run claimed the VC+Startups vertical rotation slot to rebuild the 09-17 IB/PE brief (7→26 leads). VC/Startups is now 1 rotation stale (last: 09-12). Decide: should the improvement loop preempt the scheduled vertical, or should both run alongside? Right now it silently skips a vertical. Edit `bin/loops/nightly-vertical.py`.
+
+[DECIDE] **extro anchor-rarity threshold drifted — "Sales" / "Product" / "Executive" eligible as anchors again (2026-09-22, pre-existing)** — `test_industry_words_are_not_anchors_inside_their_own_lane` now fails: `GENERIC_DF` is fixed at 0.08 but `df("sales")` inside the S&T lane is 0.0795 (14/176) and `df("Product")` (0.017) / `df("Executive")` (0.074) are under it too. No draft in the 09-22 batch was approved on a generic word alone — the gate held — but one more contact in the lane and it fails open. Fix is a decision: fixed threshold vs percentile vs absolute-count floor. Changing it touches a ratified gate, not a patch call. Source: extro 2026-09-22 run; verified pre-existing against `areas/network/contacts-backup-2026-09-22`.
 
 ---
 
