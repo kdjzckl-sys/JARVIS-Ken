@@ -1,0 +1,22 @@
+{
+  "id": "auctus-your-claim-got-approved-payout-didn-50fbcb",
+  "slug": "your-claim-got-approved-payout-didn",
+  "title": "Your claim got approved. Payout didn't.",
+  "brand": "auctus",
+  "template": "stat",
+  "platforms": [
+    "linkedin",
+    "instagram"
+  ],
+  "status": "rendered",
+  "caption": "They thought they had an approvals problem. They had an approval-to-payout seam.\nThe adjuster approves the claim the moment the repair order closes, not at the batch payout run two weeks later. Someone approves the same regional dealer group's claims four cycles running before payout catches up, and the claims process never got any less clear — the payout was never missing, the approval was signed and sitting in the same adjuster's claims system the whole time.\n→ @auctussystemsandops (//warrantygap)",
+  "hashtags": [
+    "#autowarranty",
+    "#dealerops",
+    "#opsautomation",
+    "#agenticAI",
+    "#backoffice"
+  ],
+  "createdAt": "2026-09-23T22:08:21.279Z",
+  "updatedAt": "2026-09-23T22:08:21.279Z"
+}

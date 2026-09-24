@@ -6,7 +6,7 @@
      spotify show search: "The Breakdown Blockworks David Canellis".
      Kenny OVERWRITES this file each run. Do not hand-edit. -->
 
-**Source:** The Breakdown (Blockworks · David Canellis) · **Pulled:** 2026-09-23 · **Latest episode:** 2026-07-06
+**Source:** The Breakdown (Blockworks · David Canellis) · **Pulled:** 2026-09-24 · **Latest episode:** 2026-07-06
 
 ## The through-line
 
@@ -47,11 +47,11 @@ The Binance MiCA episode's ~33% spot-share figure for Binance is the template: w
 
 ## Gaps / honesty
 
-- **This is the nineteenth consecutive pull returning the same 5 episodes** (confirmed again with two differently-phrased searches on 2026-09-23). Prior stale pulls on 2026-08-27, 2026-08-28, 2026-08-31, 2026-09-01, 2026-09-02, 2026-09-05, 2026-09-06, 2026-09-08, 2026-09-10, 2026-09-13, 2026-09-14, 2026-09-15, 2026-09-16, 2026-09-17, 2026-09-19, 2026-09-20, 2026-09-21, 2026-09-22.
-  The Spotify episode index has not advanced past **2026-07-06** in 79 days. Either the index is lagging for this show specifically, or the connector is caching an old result set. Kenny re-pulls each run and this header date will move when fresher audio lands.
-- Content in the analysis sections above is updated from the 2026-07-28 original write where the 2026-06-29 (Binance) episode returned richer show notes this pull — the prior write used a shorter description. The Blockworks Research ~33% figure, the "Arena" app name, and the "Kaoshi" platform name are sourced directly from the 2026-09-23 pull's show notes for that episode.
+- **This is the twentieth consecutive pull returning the same 5 episodes** (confirmed again with two differently-phrased searches on 2026-09-24). Prior stale pulls on 2026-08-27, 2026-08-28, 2026-08-31, 2026-09-01, 2026-09-02, 2026-09-05, 2026-09-06, 2026-09-08, 2026-09-10, 2026-09-13, 2026-09-14, 2026-09-15, 2026-09-16, 2026-09-17, 2026-09-19, 2026-09-20, 2026-09-21, 2026-09-22, 2026-09-23.
+  The Spotify episode index has not advanced past **2026-07-06** in 80 days. Either the index is lagging for this show specifically, or the connector is caching an old result set. Kenny re-pulls each run and this header date will move when fresher audio lands.
+- Content in the analysis sections above is sourced from the episodes' own show notes. The Blockworks Research ~33% figure, the "Arena" app name, and the "Kaoshi" platform name are sourced directly from the show notes for the 2026-06-29 episode.
 - **Model name caveat:** The 2026-06-29 episode description references "Anthropic's Mythos 5" and "GPT-V.Sol" as specific model names involved in the US government whitelist regime. Neither matches currently known model IDs in this environment. These are reproduced as stated in the show notes only — attributed to the show, not independently verified. Could be real future models, show notes errors, or updated third-party data that predates this system's knowledge. Do not trade the model-name specifics; trade the regulatory-structure claim.
-- **"Kaoshi" vs. "Kalshi":** The 2026-06-29 show notes spell the prediction-market platform "Kaoshi." Prior brief used "Kalshi." Reproducing the show's spelling — if this is a transcription error in the show notes, the intended reference is almost certainly Kalshi.
+- **"Kaoshi" vs. "Kalshi":** The 2026-06-29 show notes spell the prediction-market platform "Kaoshi." Reproducing the show's spelling — if this is a transcription error in the show notes, the intended reference is almost certainly Kalshi.
 - Two episodes (2026-06-26 "Strategy insiders", 2026-06-24 "EF Cash") returned only boilerplate disclaimer text in their descriptions. The bullets for those episodes are inferred from the episode title only — no show notes content.
 - These reads are built from **episode titles and show notes (description fields)** returned by the Spotify MCP, not from transcripts. No numbers or claims are invented beyond what the show notes stated.
 - The Breakdown is crypto-first. It is a **market-structure** input to the terminal, not a broad-macro one. Don't let it drive an equity view alone.

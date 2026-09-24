@@ -1,15 +1,14 @@
 {
+  "id": "auctus-your-route-read-the-meter-billing-a4e145",
+  "slug": "your-route-read-the-meter-billing",
+  "title": "Your route read the meter. Billing didn't.",
   "brand": "auctus",
   "template": "stat",
-  "hook": "Your route read the meter. Billing didn't.",
-  "stat": {
-    "value": "Read ≠ Billed",
-    "label": "Completed meter reads matched to utility invoice",
-    "imagePrompt": "dark cinematic utility meter reader at dusk, handheld scanner silhouette, suburban street, minimal, no faces, moody violet lighting"
-  },
-  "outro": "Comment the last meter route that closed clean but never made it onto the utility's invoice. I'll send the read-completion trigger, the route-to-invoice match, and the agent that runs it. (//meterread)",
-  "kicker": "Auctus Systems & Ops",
-  "secondsPerCard": 5,
+  "platforms": [
+    "linkedin",
+    "instagram"
+  ],
+  "status": "rendered",
   "caption": "They thought they had a data problem. They had a read-to-invoice seam.\nThe reader closes the route the moment the last meter scans, not at the utility's month-end billing cycle. Someone invoices the same regional water co-op seven routes running after the scan closes, and the route process never got any less clear — the read was never missing, it was logged and sitting in the same reader's handheld device the whole time.\n→ @auctussystemsandops (//meterread)",
   "hashtags": [
     "#utilities",
@@ -17,5 +16,7 @@
     "#opsautomation",
     "#agenticAI",
     "#municipal"
-  ]
+  ],
+  "createdAt": "2026-09-23T22:04:05.601Z",
+  "updatedAt": "2026-09-23T22:04:05.601Z"
 }
