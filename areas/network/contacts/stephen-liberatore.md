@@ -12,7 +12,7 @@ sourced: 2026-08-26
 first_touch: ""
 planned_first_touch: 2026-09-08
 last_touch: ""
-next_touch: 2026-09-08
+next_touch: 2026-10-02  # POST-EVENT REWRITE 2026-09-25 is the live send. Was 2026-09-08; hook died 2026-09-25.
 priority: high
 pirate_overlap: false
 email: ""
@@ -102,6 +102,40 @@ question is thinking, not doing a favour.**
 
 ## Touchpoints
 - 2026-08-26 — Sourced. Event date, venue and panel title retrieved first-party by extro via `curl` (WebFetch 403s this host). **Seat NOT resolved — two conflicting strings, recorded and unreconciled.** Draft written to assert no title. Channel unresolved and not inferred. Staged 2026-09-08. No contact made.
+- 2026-09-25 — Gone-quiet audit: **class 4, hook expired** (`next_touch: 2026-09-08`, draft hook "Sept 25" present tense, send-by 09-19 missed). Post-event connection note written: 289 ch by `len()`, `/pitch` SEND, "freshman" corrected to "sophomore" (flagged for Kenneth). Re-dated 2026-10-02. Nothing sent.
+
+## Draft — POST-EVENT REWRITE 2026-09-25. THIS IS THE LIVE SEND. Send 2026-10-02 (Friday).
+
+**The 09-08 connection note below is DEAD — do not send it.** Its hook was *"Saw you're on the ESG
+panel at FIASI's nuclear financing session Sept 25"*: present tense, hard expiry **2026-09-25
+(today)**, practical send-by 2026-09-19. It went 17 days overdue and never left. The file's own
+post-event note (below) was the right idea but **is not sendable as written**: it is an in-thread
+message with no character count, and Kenneth is **not connected** to him — the first touch has to
+be a connection note under 300.
+
+**Also fixed:** the old note called Kenneth a *"Seton Hall freshman."* SHU classes began
+2026-08-31 and he is class of 2029 — **sophomore**. Kenneth: confirm the word; `CLAUDE.md`
+still says freshman and this file will not overwrite a self-description silently.
+
+**Channel:** LinkedIn connection note to
+`https://www.linkedin.com/in/stephen-m-liberatore-cfa-837b45233/` (in frontmatter,
+`channel_verified: verified`, checked 2026-09-10). **The old "resolve the channel" prerequisite is
+already met** — it was never cleared from the draft text.
+**Length, `len()`-derived against the literal string: 289 characters, 49 words** (11 under the ceiling).
+**`/pitch` 2026-09-25:** `--level md` -> MASS 10 · boilerplate 0% · SIGNAL 84 · ask 2m · **SEND**.
+**Title rule held:** the note still carries no title (his title is contested between two sources).
+**Hook expiry: NONE** — a past agenda is a permanent artifact; nothing in the note is tense-bound.
+
+> Stephen - cold note, no mutual. Seton Hall sophomore, math finance. I read the agenda for FIASI's Sept 25 nuclear financing session. What I can't resolve: can a 15-year construction program be underwritten in a tenor that prices today, or is the market pricing the sponsor? No meeting ask.
+
+**Follow-up — only if he accepts and does not reply: 28 days after the actual send, capped
+2026-11-30.** One in-thread line, then stop:
+
+> Stephen — thanks for connecting. If the construction-tenor question has a one-line answer I'd
+> take it; if not, no reply needed.
+
+**Why 10-02:** a week after the event, while the session is still recent. 10-02 carries one other
+`s-and-t` touch (`mehmet-kinak`, different house). Nuveen has no other file in the CRM.
 
 ## Draft — first touch (LinkedIn connection note, send 2026-09-08)
 

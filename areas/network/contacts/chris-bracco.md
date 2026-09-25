@@ -11,7 +11,7 @@ status: spoke
 sourced: 2026-09-17
 first_touch: 2025-12-02
 last_touch: 2026-01-06
-next_touch: 2026-09-18
+next_touch: 2026-09-28  # REWRITE 2026-09-25 is the live send. Was 2026-09-18, never sent (7 days overdue at audit).
 priority: high
 pirate_overlap: true
 email: ""
@@ -112,6 +112,41 @@ one who changed them.**
 > **So "you've moved since we spoke" is not a pretext. It is the single most reconnectable fact
 > available, it is public, and it is genuinely news to Kenneth.** It resets the clock without
 > Kenneth having to pretend he forgot what he said.
+
+## Draft — REWRITE 2026-09-25. THIS IS THE LIVE SEND. Send 2026-09-28 (Monday).
+
+**Supersedes the 2026-09-18 draft below — do not send that one.** Two defects found in the
+gone-quiet audit, both in the old text:
+
+1. **A dated clause about to die.** *"opens its window this month"* was true only through
+   **2026-09-30**. Sent any day in October it states the wrong month to someone who works there.
+   Now *"takes applications September through October"* — the hub's own month-granularity string
+   (`"Application date: September 2026 - October 2026"`), true on every date through 2026-10-31.
+2. **A factual error about him.** The old draft said *"Wells Fargo when we talked in January."*
+   This file's own evidence says Wells Fargo ended **2025-09-24** and Santander began
+   **2026-02-17** — **he was between firms on the 2026-01-06 call.** The rewrite no longer names
+   his employer at the time of the call.
+
+**Channel:** LinkedIn, reply inside the existing thread (1st-degree). Not a connection note.
+**Length, `len()`-derived against the literal string below: 478 characters, 76 words.**
+**`/pitch` 2026-09-25:** `py -3 os/career/outreach/score.py <file> --level md` -> MASS 10 ·
+boilerplate 0% · SIGNAL 74 · ask 1m · **SEND**.
+**Hook expiry: HARD 2026-10-31** (the programme window). After that, rewrite or drop.
+**Follow-up: NONE.** One question to an MD is the whole entitlement; if he answers, the next
+move is his.
+
+> Chris — Kenneth Lionel. I said I'd circle back in January. I'm early, so I'll say why.
+>
+> You've landed at Santander since we spoke in January — institutional FX sales. Congratulations.
+>
+> Santander's CIB sophomore summer analyst program takes applications September through October, and I'm the class it targets, so I'm applying through the portal regardless.
+>
+> One question you can answer in a line: is that sophomore class IB-coverage only, or does Markets ever take one?
+>
+> Kenneth
+
+**Sequence at 437 Madison (unchanged order, new dates):** Bracco **09-28** -> Ryan McNeilly
+**10-05** -> David Bradley **10-12**. Seven-day floor between doors at one house preserved.
 
 ## Draft — LinkedIn message. Send 2026-09-18 (Friday).
 
@@ -254,6 +289,7 @@ Kenneth's own guess is how the ask dies.
 - 2026-01-06 — **PHONE CALL HELD.** Kenneth thanked him and self-deferred the next touch to January 2027.
 - 2026-09-17 — Recovered into the CRM by sweeping Kenneth's LinkedIn data export. FINRA-verified to firm CRD 150696. Next touch staged 2026-09-18.
 - 2026-09-18 — **DUE TODAY.** Draft re-verified against disk and left unchanged (`/pitch`: MASS 10, SIGNAL 74, SEND). Length re-derived by `len()`: **504 characters, 84 words** — this is an in-thread LinkedIn **message**, not a connection note, so **the 300-character ceiling does not apply** (they have been 1st-degree since 2025-11-26). Chase trigger rewritten from an absolute date to a send-relative one per `les-00020`. **Dormant 255 days — 4.6x the `s-and-t` 56-day ceiling, the longest gap on any warm file in the CRM.** Nothing sent by any agent.
+- 2026-09-25 — Gone-quiet audit: **class 1, drafted never sent** (`next_touch: 2026-09-18`, `last_touch: 2026-01-06`). Draft REWRITTEN: "this month" clause would have died 2026-09-30, and the old text wrongly placed him at Wells Fargo on the 01-06 call (his FINRA dates put him between firms). 478 ch / 76 words by `len()`, `/pitch` SEND. Re-dated 2026-09-28. Nothing sent.
 
 ## 437 Madison sweep, 2026-09-18 — what was found and deliberately NOT entered
 

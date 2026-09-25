@@ -12,7 +12,7 @@ sourced: 2026-07-28
 first_touch: ""
 planned_first_touch: 2026-07-30
 last_touch: ""
-next_touch: 2026-09-03
+next_touch: 2026-10-07  # Re-dated 2026-09-25 — Variant B unchanged (297 ch), send as-is. Was 2026-09-03, 22 days overdue.
 priority: high
 pirate_overlap: true
 email: ""
@@ -119,6 +119,7 @@ verification is not verification, and the guard is asking *which surface did thi
 
 - 2026-07-28 — Sourced by extro from the SHU Alumni Board roster, cross-confirmed against the Feb 2026 colloquium speaker list. No contact yet.
 - 2026-08-24 — **SEAT RE-VERIFIED first-party, HELD.** `https://advancement.shu.edu/about/alumni-board.html`, retrieved 2026-08-24: **"Vina (Tailor) Reddy '17 — Associate at BlackRock on the COO team in US Wealth Advisory."** Verbatim match to this file's `role`/`firm` fields, unchanged since sourcing on 2026-07-28 (27 days). Independently corroborated via a public LinkedIn result confirming she still lists BlackRock. No contact. Re-checked because she was named in the 2026-08-19 pass's "22+ days unverified" danger list and had never been re-checked since sourcing.
+- 2026-09-25 — Gone-quiet audit: **class 1, drafted never sent** (`next_touch: 2026-09-03`, 22 days overdue; `first_touch: ""`). Live Variant B re-read: "in the next two weeks" is relative, no dead clause; 297 ch, 3 of margin, do not edit without re-counting. Re-dated 2026-10-07. Nothing sent.
 
 ## Draft — first touch, VARIANT A — ⛔ RETIRED 2026-08-27. DO NOT SEND. Kept for the diff only.
 

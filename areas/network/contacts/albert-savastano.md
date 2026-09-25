@@ -11,13 +11,13 @@ status: met-in-person
 sourced: 2026-09-17
 first_touch: 2026-03-17
 last_touch: 2026-03-19
-next_touch: 2026-09-24
+next_touch: 2026-09-30  # Re-dated 2026-09-25 — Draft B unchanged, send as-is. Was 2026-09-24, never sent.
 priority: high
 pirate_overlap: true
 email: ""
 linkedin: ""
 phone: "(973) 819-2755 — HE VOLUNTEERED IT IN WRITING, 2026-03-17"
-channel: phone
+channel: linkedin  # corrected 2026-09-25: Draft B says "Channel: LinkedIn. Not the mobile." Field said phone.
 channel_verified: verified
 channel_source: "Kenneth's own LinkedIn data export, messages.csv, Complete_LinkedInDataExport_09-06-2026"
 email_source: ""
@@ -198,6 +198,7 @@ student who pings him twice for a one-line answer has misread what he already sp
 - 2026-03-19 → 2026-09-17 — **Nothing. Six months.**
 - 2026-09-17 — Recovered into the CRM from Kenneth's LinkedIn export by `bin/network/linkedin_graph.py`.
 - 2026-09-18 — **Draft B written** — the send-ready, no-slot version the 09-17 pass named and did not write. `tier: director` -> `vp`, re-derived from the title in the file. `next_touch` held at **2026-09-24** and is now actually sendable on that date. **Dormant 183 days — 3.3x the 56-day `s-and-t` ceiling.** Nothing sent.
+- 2026-09-25 — Gone-quiet audit: **class 1, drafted never sent** (`next_touch: 2026-09-24`, Draft B send-ready since 09-18; last touch his 2026-03-19 meeting, 190 days). `channel: phone` corrected to `linkedin` to match Draft B's own instruction. Re-dated 2026-09-30. Nothing sent.
 
 ## Notes
 
