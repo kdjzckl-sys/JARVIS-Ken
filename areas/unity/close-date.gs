@@ -1,5 +1,5 @@
 /**
- * Unity Trendsetters -- move the application close date (2026-09-18 rev, close 9/23).
+ * Unity Trendsetters -- move the application close date (2026-09-25 rev, close 9/27 -- extended from 9/23).
  *
  * SURGICAL ON PURPOSE. The close date lives in the live form's description and its
  * confirmation message, and rebuildOfficerApplicationShort() is the only thing that
@@ -12,7 +12,7 @@
  */
 function setCloseDate() {
   var FORM_ID = '1xsqdBy1U-oRNpvg9_MiHoRq5VIBZNaejz4RrSFnh3zQ';
-  var CLOSE   = 'Wednesday 23 September 2026, 11:59 PM';
+  var CLOSE   = 'Sunday 27 September 2026, 11:59 PM';
 
   var form = FormApp.openById(FORM_ID);
   var beforeDesc = form.getDescription();

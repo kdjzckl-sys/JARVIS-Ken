@@ -246,3 +246,21 @@ setup closed Sunday 11:59 PM with the first interview at 8 AM Monday and no read
 
 The cost is a shorter application window — five days from today, fewer if the post slips. That is
 the trade and it was Kenneth's call.
+
+---
+
+## 2026-09-25 — CLOSE DATE EXTENDED to Sunday 27 September 2026, 11:59 PM
+
+Extended from Wed 23 on Kenneth's instruction. Edited directly in the Forms editor (description +
+Settings → Presentation → confirmation message), not via Apps Script. Verified on the public
+`forms.gle/44bX4S6dSUKa7hM79`: every close line reads Sunday 27, and the form is accepting responses.
+It had stayed open after the 23rd with nobody flipping it off. 4 responses in at the time of the change.
+
+`close-date.gs` CLOSE constant updated to match. `SHORT_CLOSE` / `OA_CLOSE_DATE` already said Sunday 27.
+
+**Still true: the form does not close itself.** Forms now has a native *Published → Set close date or
+response limit* control. Automation could not open it; it's a 10-second manual click.
+The confirmation message still promises Mon 28 / Wed 30 interviews, so Monday has no read day again
+(same trade the 09-18 note flagged the other way).
+The role page (`site/index.html`, artifact 3TpJ7GrE9ZeDGzqPzrnhVy) still says Wed 23 and its countdown
+reads "now closed". It was NOT republished, because a republish ships the page PRIVATE and would break the shared link.

@@ -240,3 +240,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-09-24 13:53] dyno ran — JARVIS/wiki/raw/agents/dyno/routing-2026-09-24-1352.md (turns=13, cost=$1.1045)
 [2026-09-25 12:45] lambo ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\lambo\2026-09-24T13-55-34.log) (turns=13, cost=$0.6963)
 [2026-09-25 12:50] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-09-25-markets-midday.md (turns=6, cost=$1.7175)
+[2026-09-25 12:52] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-09-25-markets-midday.md (turns=7, cost=$2.1243)
