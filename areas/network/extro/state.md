@@ -682,3 +682,6 @@ Nothing sent, queued, scheduled or automated on any channel. decisions.json, com
 
 - 2026-09-22 11:00 | sourced 7 / drafted 7 | slug: extro-daily
 <!-- draft-count: 7 -->
+
+- 2026-09-25 13:10 | sourced 1 / drafted 4 | slug: extro-daily (autoresearch iter 1: gone-quiet audit named all 69 overdue by failure class — 42 never-sent / 2 sent-no-reply / 21 blocked / 2 hook-expired / 2 data-error; rewrote bracco, mcneilly, liberatore; sourced destiny-hance; sourcing UNDER quota 1/5)
+<!-- draft-count: 4 -->

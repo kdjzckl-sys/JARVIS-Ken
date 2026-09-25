@@ -1,441 +1,394 @@
 ---
 agent: extro
-mode: campaign
-date: 2026-09-22
+mode: weekly
+date: 2026-09-25
 network: mixed
-people_count: 7
-top_priority: Dennis Santangelo — Director, Trading, Titan Partners Securities (the most on-target S&T seat sourced in weeks)
+people_count: 70
+top_priority: Christopher Bracco — MD, Head of Institutional FX Sales, Santander (warm, spoke 2026-01-06; Santander sophomore window closes end of October)
 ---
 
-# Daily networking pass — 2026-09-22
+# Daily networking pass — 2026-09-25
 
-**Sourced 7 · drafted 7 · four lanes · one `md` (justified) · sent nothing.**
+**Gone-quiet audit: 69 named · rewritten 3 · re-dated 7 · sourced 1 · drafted 4 · sent nothing.**
 
 Private to Kenneth. Do not surface any name below outside this brief.
 
----
-
-## 1. What moved
-
-| | 09-19 pass | this pass |
-|---|---|---|
-| net-new contacts | 5 | **7** |
-| drafts written | 4 | **7** |
-| entered `channel_verified: none` | 0 | **0** |
-| entered `blocked` | 1 | **0** |
-| lanes touched | 1 (all `s-and-t`) | **4** |
-| `md` added | 0 | **1**, capped and justified |
-| junior share of new `s-and-t` | 100% | **67%** (1 `vp`, 1 `analyst`, 1 `md`) |
-
-Sourcing and drafting moved **1:1 for the first time**. That is the whole
-point of running channel-retrievability as a sourcing filter rather than a
-post-check: a person you cannot reach is not a contact, and four prior passes
-proved it the expensive way.
-
-**CRM after this pass, re-derived from disk at write time:** 285 contact files ·
-`s-and-t` 176 / `auctus` 47 / `alt-ego` 22 / `college` 21 / `faculty` 18 ·
-`work` and `personal` still **zero** · `s-and-t` tier split **md 74 (42.0%) |
-vp 41 | analyst 34 | associate 14 | empty 13**, junior band **50.6%**.
-
-⚠ A **second `extro` instance ran concurrently** for this whole pass. Every count
-here was re-derived from the directory at write time, not carried forward.
+This pass overwrites the 2026-09-22 brief. That brief reported "55 overdue, all drafted" as one
+count. This one names every overdue contact and says which touchpoint failed, taken from each
+contact's own file.
 
 ---
 
-## 2. This week's outbound — the seven, in send order
+## 1. Gone quiet — named, per contact
 
-Every draft below is send-ready. Kenneth sends each one by hand. Character and
-word counts were recomputed with `len()` against the literal string **after** its
-final edit — never copied from a previous version.
+**Scope.** Every file in `areas/network/contacts/` with `next_touch` before 2026-09-25, parsed
+from frontmatter on disk at the start of the pass (284 files). **69 contacts qualify, not the 55
+carried in `state.md` on 09-22**, which is 14 more. **None of the 69 has a logged send after its
+due date.** `first_touch` is empty on 65 of them. On the other 4 (Bracco, Rizzo, R. McNeilly,
+Savastano) `last_touch` falls before `next_touch`. The outbox receipt log
+(`outbox/st-emails.receipt.jsonl`) shows Gmail *drafts* saved for Clancy and J. Bracco on
+2026-09-15. It shows no sends. Nothing was treated as sent unless a file or receipt says so.
+
+### Failure-class breakdown
+
+| Class | Definition | Count | Share | Who (short) |
+|---|---|---|---|---|
+| **1** | Drafted, never sent. Kenneth-side send gap: draft on file, `first_touch: ""` | **42** | 61% | Traub, Gildea, Russo, Kirkos, Ndoro … (table rows 1–42) |
+| **2** | Sent, no reply past cadence | **2** | 3% | Rizzo, R. McNeilly. Both unanswered 2026-02-28 check-ins, **209 days** |
+| **3** | Blocked by unmet prerequisite | **21** | 30% | 7 `routed`, 4 `pattern`, 5 `none`, plus 5 named prerequisites (Figueroa, Sirotkin, Dyer, Chen, D. Lee) |
+| **4** | Hook expired | **2** | 3% | Liberatore (FIASI "Sept 25" panel), Droussiotis (email hook died 09-08) |
+| **5** | Cadence/data error | **2** | 3% | Brescia (`channel: phone` vs LinkedIn draft), Freeman (`tier: faculty` in `s-and-t`) |
+
+### The pattern, in numbers
+
+- **42 of 69 (61%) are one missing action: the send.** Their median lateness is 11 days. The
+  oldest is **Leah Traub** (Lord Abbett, `next_touch: 2026-08-10`, **46 days**), then **Will
+  Gildea** (CJS Securities, 44) and **Anthony Russo** (CIANJ, 36). Only 3 of the 69 are more than
+  30 days late. 21 are 7 days or less. This queue fills up in weeks. It did not pile up over months.
+- **Median days overdue across all 69: 11. Mean 13.2. 29 are past 14 days.**
+- **By lane:** `s-and-t` 35 (22 class 1 · 8 class 3 · 2 class 2 · 2 class 5 · 1 class 4) ·
+  `auctus` 16 (11 · 5 class 3) · `college` 8 (**5 of 8 are class 3**, the worst-blocked lane) ·
+  `alt-ego` 6 · `faculty` 4.
+- **By tier (`s-and-t` 35):** md 12 · vp 9 · analyst 9 · associate 4 · faculty 1. **The junior
+  band makes up 22 of 35 overdue S&T touches.** These are the high-reply seats, and they are
+  sitting unsent.
+- **By channel:** email 29 · LinkedIn 21 · `unspecified` 11 · inbox 4 · phone 2 · blank 2. **Every
+  one of the 13 `unspecified` or blank files is class 3.** A missing channel means a missing
+  person to send to, not a missing draft.
+- **Firm clusters:** Santander 437 Madison (Bracco, R. McNeilly, plus Bradley due today, so three
+  doors at one house). J.P. Morgan (Rizzo warm, plus Clancy and J. Bracco on *constructed*
+  addresses). NY Fed Markets/Research (Engbretson, Garofano). NJ chambers/SBDC (Russo, Kirkos,
+  Saul, Ndoro, Rosario: 5 of the 16 overdue `auctus`, all class 1). Seton Hall faculty (D. Lee,
+  Zanzalari, Milano, Droussiotis).
+- **The outbox did not unstick anything.** 9 of the 69 carry `queued_at: 2026-09-22`
+  (Saluzzi, Makino, Burns, Russell, Engbretson, Unger, Freeman, Clancy, J. Bracco). Being queued
+  did not change their state. They are still class 1 or 3.
+- **Warm relationships are the smallest group and the most valuable.** 4 of the 69 involve a person
+  who has replied to Kenneth. Kenneth let all four lapse himself: a cancelled call with Rizzo, an
+  unanswered check-in with McNeilly, his own self-deferral with Bracco, and a six-month silence
+  after the meeting with Savastano.
+
+### The 5 highest-value gone-quiet contacts for Summer 2028 advocacy — and the move
+
+**1 · Christopher Bracco — MD, Head of Institutional FX Sales, Santander US Capital Markets · class 1 · REWRITE (done) · send 2026-09-28.**
+He replied to a cold note, then took Kenneth's call on 2026-01-06. Of the 69 he is the one most
+likely to speak up inside a firm: an MD who has already spent 30 minutes on Kenneth, at a house
+whose **CIB sophomore window runs September–October 2026** (Santander Future Talents hub,
+verbatim *"Application date: September 2026 – October 2026"*). **Two defects in the 09-18 draft:**
+*"opens its window this month"* dies on 09-30, and *"Wells Fargo when we talked in January"* is
+wrong. His file records Wells Fargo ending 2025-09-24 and Santander starting 2026-02-17, so he was
+between firms on the call. Both are fixed below.
+
+**2 · Ryan McNeilly — Sub-IG Coverage, Santander (tier `analyst`), ex-SHU SMIF · class 2 · REWRITE (done) · send 2026-10-05.**
+He is the junior seat at the house where Kenneth has the most warmth, and he rescheduled three
+times for Kenneth in 2025, which shows good will. Kenneth's 2026-02-28 check-in went unanswered.
+**Defects in the 09-18 draft:** the same dying *"this month"* clause, and *"Last time we spoke"*,
+a call his file says is **unverifiable** (*"Do not assert in a message that they spoke"*). The
+rewrite fixes both and **shares zero four-word sequences with Bracco's** (the first version
+shared 16). Both notes land at 437 Madison seven days apart.
+
+**3 · Anthony Rizzo — Cross Asset Derivatives Trader, J.P. Morgan (tier `vp`) · class 2 · RESEND AS-IS · send 2026-09-28.**
+He answered Kenneth's cold note **in 11 minutes** and cleared a Friday morning. Kenneth cancelled,
+promised times, never sent them, and his 02-28 templated check-in went unanswered. The 09-23 draft
+opens by naming the no-show (*"I cancelled two days before, said I would send times, and then
+never did. That was on me."*). It has no dated clause. 426 characters, in-thread. **No rewrite
+needed.** The only failure is the send. **There is no follow-up after this one. If he stays silent,
+mark him dormant.**
+
+**4 · Albert Savastano — Director, Financials Research, Lazard Asset Management (tier `vp`) · class 1 · RESEND AS-IS · send 2026-09-30.**
+He is **the only person in the CRM Kenneth has met in person** (30 Rockefeller Center,
+2026-03-19). There have been 190 days of silence since. Draft B (2026-09-18, 603 ch, in-thread)
+admits the silence and asks one buy-side question. It needs nothing filled in. **Corrected this
+pass:** frontmatter said `channel: phone` while Draft B says *"Channel: LinkedIn. Not the
+mobile."* The field is now `linkedin`. Do **not** send Draft A. It is a template with an unfilled
+slot.
+
+**5 · Vina Reddy — Associate, BlackRock (US Wealth Advisory COO team), SHU '17, SHU Alumni Board · class 1 · RESEND AS-IS · send 2026-10-07.**
+She is the SHU alum on this list most clearly willing to talk to Seton Hall students: she came
+back to speak at the 2026-02-11 Capital Markets Colloquium. Variant B is live (297 ch, **3
+characters of margin**, *"in the next two weeks"* is relative). It is 22 days overdue for no
+reason in the file. `pirate`'s speaker ask stays blocked at her (resolved 2026-08-04). **Do not
+edit the note without re-counting it.**
+
+**Considered and not in the five:** Will Gildea (CJS, associate, 44 days) is sendable and should
+go next week, but no path to an advocate at CJS is visible. Ivan Sirotkin (BNP S&T analyst) is
+exactly the right seat but class 3. His BNP seat rests on a search summary, and **the move is to
+verify his LinkedIn before anything else.** Stephen Liberatore (Nuveen) was rewritten this pass
+because his hook died, but he is `md`, public finance/ESG, and his title is contested.
+
+### Full table — all 69, sorted by class then days overdue
+
+"Days over" is counted from the original `next_touch` to 2026-09-25. Evidence quotes the file.
+Rows marked † were rewritten or re-dated this pass. Their new dates are in §2.
+
+| # | Name | Firm | Seat | Tier | Lane | Due | Days over | Channel | Class | Evidence (quoted from file) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | Leah G. Traub | Lord Abbett | Partner and Portfolio Manager — heads the global rates and l | md | s-and-t | 2026-08-10 | 46 | linkedin | 1 | `first_touch: ""`, `last_touch: ""`, draft on file — oldest in set; seat re-verified 2026-08-25 |
+| 2 | William Joseph Gildea IV | CJS Securities, Inc. | Equity Research Associate, CJS Securities, Inc. — FINRA CRD  | associate | s-and-t | 2026-08-12 | 44 | linkedin | 1 | `first_touch: ""`, `last_touch: ""`, draft on file — seat re-verified 2026-08-25 (FINRA CRD 7803912) |
+| 3 | Anthony Russo | Commerce and Industry Association of New | President, Commerce and Industry Association of New Jersey ( | — | auctus | 2026-08-20 | 36 | email | 1 | `first_touch: ""`, `last_touch: ""`, draft on file |
+| 4 | Jim Kirkos | Meadowlands Chamber | President / CEO, Meadowlands Chamber | — | auctus | 2026-08-27 | 29 | email | 1 | `first_touch: ""`, `last_touch: ""`, draft on file — hook "is running ThoughtLeaders Conference 2026" — re-checked meadowlands.org 2026-09-25: still promoted, undated |
+| 5 | Tendai Ndoro, PhD | NJSBDC at Rutgers University–Newark | Regional Director, America's SBDC at Rutgers Newark (New Jer | — | auctus | 2026-09-02 | 23 | email | 1 | `first_touch: ""`, `last_touch: ""`, draft on file — orig hook expired 2026-08-28; 08-27 durable rewrite is live |
+| 6 | Carlos Merino | New Jersey Innovation and Technology All | Founder & Executive Director, New Jersey Innovation and Tech | — | auctus | 2026-09-03 | 22 | email | 1 | `first_touch: ""`, `last_touch: ""`, draft on file |
+| 7 | Michael Chizmar | Palisade Capital Management | Vice President, Convertible Strategies, Palisade Capital Man | vp | s-and-t | 2026-09-03 | 22 | linkedin | 1 | `first_touch: ""`, `last_touch: ""`, draft on file |
+| 8 | Vina (Tailor) Reddy † | BlackRock | Associate, COO team — US Wealth Advisory, BlackRock | associate | s-and-t | 2026-09-03 | 22 | linkedin | 1 | `first_touch: ""`, `last_touch: ""`, draft on file — Variant A expired 08-21; Variant B live, 297 ch |
+| 9 | Andres Falcon Gimenez | Belle Haven Investments, L.P. | Associate Analyst, Credit Research — Belle Haven Investments | associate | s-and-t | 2026-09-04 | 21 | linkedin | 1 | `first_touch: ""`, `last_touch: ""`, draft on file — blocks `kevin-beneventine` (one door, Belle Haven) |
+| 10 | Christopher L. Stout | Rosenberg Rich Baker Berman, P.A. | Partner, CPA, MSA — Audit + Assurance Services; SEC + Public | — | auctus | 2026-09-04 | 21 | email | 1 | `first_touch: ""`, `last_touch: ""`, draft on file |
+| 11 | Jonathan Berg | CrossingBridge Advisors, LLC | Head Trader and Senior Analyst, CrossingBridge Advisors, LLC | analyst | s-and-t | 2026-09-08 | 17 | linkedin | 1 | `first_touch: ""`, `last_touch: ""`, draft on file |
+| 12 | Joseph Saluzzi | Themis Trading LLC | Partner & Co-Founder; head of Equity Market Structure Resear | md | s-and-t | 2026-09-08 | 17 | email | 1 | `first_touch: ""`, `last_touch: ""`, draft on file — `queued_at: 2026-09-22` |
+| 13 | Phil Mackintosh | Nasdaq, Inc. | Chief Economist and Senior Vice President — Nasdaq, Inc. | md | s-and-t | 2026-09-08 | 17 | linkedin | 1 | `first_touch: ""`, `last_touch: ""`, draft on file |
+| 14 | Daniel Reid Cahn | Slingshot AI | Co-Founder & CEO, Slingshot AI (maker of Ash) | — | alt-ego | 2026-09-09 | 16 | email | 1 | `first_touch: ""`, `last_touch: ""`, draft on file |
+| 15 | Laurence Saul | Princeton Mercer Regional Chamber of Com | President & CEO, Princeton Mercer Regional Chamber of Commer | — | auctus | 2026-09-09 | 16 | email | 1 | `first_touch: ""`, `last_touch: ""`, draft on file — `Hook expiry: SOFT` — cut "ninety seconds" framing if unsent by 2026-11-15 |
+| 16 | Ryuta Makino | Gabelli Funds / GAMCO Investors, Inc. | Research Analyst — Gabelli Funds / GAMCO Investors (technolo | analyst | s-and-t | 2026-09-09 | 16 | email | 1 | `first_touch: ""`, `last_touch: ""`, draft on file — `queued_at: 2026-09-22`; blocks `michael-burgio` (one door) |
+| 17 | Matthew Burns, CFA | Hamlin Capital Management, LLC | Fixed Income Analyst — Hamlin Capital Management (high-yield | analyst | s-and-t | 2026-09-10 | 15 | email | 1 | `first_touch: ""`, `last_touch: ""`, draft on file — `queued_at: 2026-09-22` |
+| 18 | Gabe Russell | Roberts & Ryan, Inc. | Analyst (Research) — Roberts & Ryan, Inc. | analyst | s-and-t | 2026-09-11 | 14 | email | 1 | `first_touch: ""`, `last_touch: ""`, draft on file — `queued_at: 2026-09-22`; blocks `christopher-hannon` (one door) |
+| 19 | Owen Engbretson | Federal Reserve Bank of New York | Research Analyst, Research and Statistics Group | analyst | s-and-t | 2026-09-11 | 14 | email | 1 | `first_touch: ""`, `last_touch: ""`, draft on file — `queued_at: 2026-09-22` |
+| 20 | Alison Kruse | Bank of America | Director, Sustainable Banking Solutions Group — Bank of Amer | vp | s-and-t | 2026-09-14 | 11 | linkedin | 1 | `first_touch: ""`, `last_touch: ""`, draft on file |
+| 21 | Aubrey Amatelli | PayRio, Inc. | Founder and CEO, PayRio, Inc. | — | college | 2026-09-14 | 11 | email | 1 | `first_touch: ""`, `last_touch: ""`, draft on file — Variant A retired 08-27; durable version live |
+| 22 | Kimberly Unger | Security Traders Association of New York | Chief Executive Officer and Executive Director, Security Tra | md | s-and-t | 2026-09-14 | 11 | email | 1 | `first_touch: ""`, `last_touch: ""`, draft on file — `queued_at: 2026-09-22`; rewritten durable |
+| 23 | Katie Kolchin, CFA | SIFMA | Managing Director, Equity and Options Market Structure — SIF | md | s-and-t | 2026-09-15 | 10 | inbox | 1 | `first_touch: ""`, `last_touch: ""`, draft on file — `Hook expiry: ~2026-10-15` (SIFMA 2Q26 data) — send by ~10-10 or rewrite off 3Q26 |
+| 24 | Saeid Fard | Dimensional | Co-Founder & CEO — Dimensional (personality-science app) | — | alt-ego | 2026-09-15 | 10 | linkedin | 1 | `first_touch: ""`, `last_touch: ""`, draft on file |
+| 25 | Eric H. Waser | Peapack Private Bank & Trust | EVP / Head of Peapack Private Investment Banking | — | auctus | 2026-09-16 | 9 | email | 1 | `first_touch: ""`, `last_touch: ""`, draft on file |
+| 26 | J. Michael Fischer Jr. | DBD Investment Bank | Managing Director, DBD Investment Bank — concurrently an off | — | college | 2026-09-16 | 9 | email | 1 | `first_touch: ""`, `last_touch: ""`, draft on file |
+| 27 | Kevin Flanagan | WisdomTree Asset Management | Head of Fixed Income Strategy | md | s-and-t | 2026-09-17 | 8 | linkedin | 1 | `first_touch: ""`, `last_touch: ""`, draft on file |
+| 28 | Kristina Ruggeri | Argus Research | Analyst — Industrial sector coverage | analyst | s-and-t | 2026-09-17 | 8 | linkedin | 1 | `first_touch: ""`, `last_touch: ""`, draft on file |
+| 29 | Christopher T. Bracco † | Santander US Capital Markets LLC | Head of Institutional FX Sales · Managing Director, Corporat | md | s-and-t | 2026-09-18 | 7 | linkedin | 1 | `first_touch: ""`, `last_touch: "2026-01-06"`, draft on file — `status: spoke`, `last_touch: 2026-01-06`; draft had a dying "this month" clause — REWRITTEN |
+| 30 | Danielle Zanzalari, Ph.D. | Seton Hall University | Assistant Professor of Economics — Department of Economics a | faculty | faculty | 2026-09-18 | 7 | email | 1 | `first_touch: ""`, `last_touch: ""`, draft on file |
+| 31 | Michael Perilli | MacKay Shields LLC | Managing Director; portfolio manager and trader, municipal b | md | s-and-t | 2026-09-18 | 7 | linkedin | 1 | `first_touch: ""`, `last_touch: ""`, draft on file |
+| 32 | Christine Milano | Seton Hall University | Assistant Director, The Career Center, Seton Hall University | career_services | faculty | 2026-09-21 | 4 | email | 1 | `first_touch: ""`, `last_touch: ""`, draft on file — `tier: career_services` on a faculty file (cosmetic) |
+| 33 | Michael Radin | Montclair State University | Professor Michael Radin – Faculty director" (Red Hawk Studen | — | college | 2026-09-21 | 4 | email | 1 | `first_touch: ""`, `last_touch: ""`, draft on file |
+| 34 | Andy Matuschak | Independent | Applied researcher (self-described: \"I'm an applied researc | — | alt-ego | 2026-09-22 | 3 | email | 1 | `first_touch: ""`, `last_touch: ""`, draft on file |
+| 35 | Kenneth D. McPherson III | McCarter & English, LLP | Special Counsel — Land Use/Zoning and Real Estate Redevelopm | — | auctus | 2026-09-22 | 3 | email | 1 | `first_touch: ""`, `last_touch: ""`, draft on file |
+| 36 | Melissa Rosario | NJSBDC at William Paterson University | Regional Director, New Jersey Small Business Development Cen | — | auctus | 2026-09-22 | 3 | email | 1 | `first_touch: ""`, `last_touch: ""`, draft on file |
+| 37 | Chrys Bader | Rosebud | Co-founder & CEO, Rosebud — "a therapist-backed interactive  | — | alt-ego | 2026-09-23 | 2 | email | 1 | `first_touch: ""`, `last_touch: ""`, draft on file |
+| 38 | Matt Kirnan | Bolivar HR Consulting LLC | Managing Member | — | auctus | 2026-09-23 | 2 | email | 1 | `first_touch: ""`, `last_touch: ""`, draft on file |
+| 39 | Michael Distenfeld | Odeon Capital Group LLC | Senior Vice-President, RMBS Sales & Trading — Odeon Capital  | vp | s-and-t | 2026-09-23 | 2 | inbox | 1 | `first_touch: ""`, `last_touch: ""`, draft on file — `channel: inbox`, `channel_verified: verified` |
+| 40 | Albert Savastano, CFA, CPA † | Lazard Asset Management | Director — Financials Research, Lazard Asset Management | vp | s-and-t | 2026-09-24 | 1 | phone → linkedin (corrected 09-25) | 1 | `first_touch: ""`, `last_touch: "2026-03-19"`, draft on file — `status: met-in-person`, `last_touch: 2026-03-19`; Draft B send-ready since 09-18 |
+| 41 | Jason Philosophos | Sidoti & Company, LLC | Director of Sales and Marketing — Sidoti & Company, LLC | vp | s-and-t | 2026-09-24 | 1 | linkedin | 1 | `first_touch: ""`, `last_touch: ""`, draft on file |
+| 42 | Peter T. Wakiyama | Flaster Greenberg PC | Shareholder; Leader, AI Privacy and Cybersecurity Practice G | — | auctus | 2026-09-24 | 1 | email | 1 | `first_touch: ""`, `last_touch: ""`, draft on file — Variant A hook died 2026-08-19; the bottom REWRITE is live and durable |
+| 43 | Ryan Nuno McNeilly † | Santander US Capital Markets LLC | Corporate & Investment Banking — Sub-Investment Grade Covera | analyst | s-and-t | 2026-09-22 | 3 | linkedin | 2 | `last_touch: 2026-02-28` — Kenneth's check-in unanswered (209 d); 09-22 re-engage unsent |
+| 44 | Anthony Rizzo † | J.P. Morgan | Cross Asset Derivatives Trader — J.P. Morgan | vp | s-and-t | 2026-09-23 | 2 | linkedin | 2 | `last_touch: 2026-02-28` — Kenneth's templated check-in, no reply (209 d); 09-23 re-engage draft also unsent |
+| 45 | Hannah Figueroa | MidCap Advisors | Originations Associate, MidCap Advisors | — | college | 2026-08-26 | 30 | email | 3 | `blocked_by: insufficient-public-record` |
+| 46 | Emily L. Wood | Trivium Real Estate Advisors | Chief Operating Officer, Trivium Real Estate Advisors | — | auctus | 2026-09-01 | 24 | unspecified | 3 | `channel_verified: routed` (file: "Prerequisites NONE" — conflicts with the field) |
+| 47 | Dorothy Lee | Seton Hall University | Director of Volunteer and Strategic Engagement — Seton Hall  | — | faculty | 2026-09-02 | 23 | email | 3 | "Prerequisites to send: the application, and nothing else" — Kenneth has not applied; `Hook expiry: UNBOUNDED-UNKNOWN` |
+| 48 | Gabino Roche Jr. | Saphyre | CEO and Founder, Saphyre (co-founded 2017 with twin brother  | — | college | 2026-09-02 | 23 | unspecified | 3 | `channel_verified: pattern` — `email_pattern_basis: "HYPOTHESIS, never observed"` |
+| 49 | Kris Laskarzewski | Integris | Chief Transformation Officer — Integris (Cranbury, NJ) | — | auctus | 2026-09-02 | 23 | unspecified | 3 | `channel_verified: routed` |
+| 50 | Fai Nur | Status AI | Chief Executive Officer and co-founder, Status AI | — | alt-ego | 2026-09-03 | 22 | unspecified | 3 | `channel_verified: routed`, `channel: unspecified` |
+| 51 | Michael Gormally | PGIM | Credit Executive Director, Portfolio Manager and Trader — PG | vp | s-and-t | 2026-09-05 | 20 | unspecified | 3 | `channel_verified: none`, `channel: unspecified` |
+| 52 | Matt Schlindwein | Greek Real Estate Partners | President of Development and Construction, Greek Real Estate | — | auctus | 2026-09-08 | 17 | unspecified | 3 | `channel_verified: none`, `channel: unspecified` |
+| 53 | Madison Ryder | Fairfield University | Leadership, Fairfield University Student Managed Investment  | — | college | 2026-09-09 | 16 | unspecified | 3 | `channel_verified: routed`; fairfield.edu verification failed at sourcing |
+| 54 | Christopher John Oelz | The GMS Group, L.L.C. | VP, The GMS Group — municipal bond dealer, East Hanover, NJ. | — | college | 2026-09-10 | 15 | unspecified | 3 | `channel_verified: none`; draft also asserts "I'm applying this fall" (Kenneth-side fact) |
+| 55 | Katherine Lombardi | Rutgers Business School | Past Co-President (2023–2024), Little Investment Bankers of  | — | college | 2026-09-14 | 11 | unspecified | 3 | `channel_verified: none`; seat is "Past Co-President (2023–2024)" |
+| 56 | Reid Noch | TD Securities | Vice President, Sales & Trading — TD Securities | vp | s-and-t | 2026-09-14 | 11 | unspecified | 3 | `channel_verified: pattern`, `channel: unspecified` |
+| 57 | Abe Kasbo | Verasoni | Founder and CEO, Verasoni; Board of Advisors member (and imm | — | auctus | 2026-09-16 | 9 | unspecified | 3 | `channel_verified: none`, `channel: unspecified` |
+| 58 | Cate Clancy | JPMC | MD | md | s-and-t | 2026-09-16 | 9 | blank | 3 | `channel_verified: pattern`; "ADDRESS IS CONSTRUCTED, NOT VERIFIED"; `gmail_draft_at: 2026-09-15` |
+| 59 | Daniel W. Chen | Life Note | Founder — Life Note (mylifenote.ai) | — | alt-ego | 2026-09-16 | 9 | email | 3 | "Channel — UNRESOLVED, and resolvable in one click" (field says `channel_verified: verified` — conflict) |
+| 60 | Jeff Garofano | Federal Reserve Bank of New York | Capital markets trading associate, Markets Group | associate | s-and-t | 2026-09-16 | 9 | inbox | 3 | `channel_verified: routed`, `channel: inbox` (NY Fed) |
+| 61 | Joseph Bracco | JPMC | ED | vp | s-and-t | 2026-09-17 | 8 | blank | 3 | `channel_verified: pattern`; "ADDRESS IS CONSTRUCTED, NOT VERIFIED"; `gmail_draft_at: 2026-09-15` |
+| 62 | Joti Balani | Freshriver.ai | Founder & CEO — Freshriver.ai (agentic-AI platform / service | — | auctus | 2026-09-21 | 4 | linkedin | 3 | `channel_verified: routed`, `email: ""`, `linkedin: ""` |
+| 63 | Juan Sebastian Agudelo | Core Spaces | Managing Director, Institutional Capital Raising — Core Spac | md | s-and-t | 2026-09-21 | 4 | inbox | 3 | `channel_verified: routed` + "Prerequisites to send: ONE — Kenneth confirms extro leads before pirate" |
+| 64 | Henry Dyer | MIT Sloan School of Management | Master's in Finance candidate, MIT Sloan School of Managemen | analyst | s-and-t | 2026-09-22 | 3 | linkedin | 3 | "PREREQUISITE TO SEND — one, and it is binding: the LinkedIn profile must show" the matching paper |
+| 65 | Ivan Sirotkin | BNP Paribas | Sales and Trading Analyst, BNP Paribas (BBA Baruch College ' | analyst | s-and-t | 2026-09-23 | 2 | linkedin | 3 | "Prerequisites to send: Verify current role on LinkedIn" — BNP seat rests on a search-summary |
+| 66 | Stephen M. Liberatore, CFA † | Nuveen | TITLE CONTESTED — see gate table. FIASI prints: Senior Manag | md | s-and-t | 2026-09-08 | 17 | linkedin | 4 | draft hook "Saw you're on the ESG panel at FIASI's nuclear financing session Sept 25" — `Hook expiry: 2026-09-25 — HARD`, send-by 09-19 |
+| 67 | Christakis "Chris" Droussiotis | Seton Hall University / Kinisis Ventures | Instructor of Finance, Seton Hall University (Dept. of Finan | — | faculty | 2026-09-23 | 2 | email | 4 | `planned_first_touch: 2026-09-23  # ... Email draft RETIRED 2026-09-14 — hook expired 09-08`; in-person replacement on 09-23 has no logged outcome |
+| 68 | Nicolle Brescia | Municipal Bond Club of New York / Trumid | Chairman of Education and Networking Programs, Municipal Bon | md | s-and-t | 2026-09-02 | 23 | phone | 5 | `channel: phone` while the live draft is a LinkedIn note (`linkedin:` set) — phone is not a first-touch channel |
+| 69 | Ken Freeman | Rutgers Business School / The Road to Wa | Assistant Professor of Professional Practice, Finance & Econ | faculty | s-and-t | 2026-09-15 | 10 | linkedin | 5 | `tier: faculty` in an `s-and-t` file — not in the tier enum (Rutgers professor) |
+
+### Class 3 detail: what unblocks each
+
+- **`routed` (7). No personal channel, only an org inbox or name search:** Emily Wood (Trivium),
+  Kris Laskarzewski (Integris), Fai Nur (Status AI), Madison Ryder (Fairfield SMIF), Jeff Garofano
+  (NY Fed), Joti Balani (Freshriver.ai), Juan Sebastian Agudelo (Core Spaces). Agudelo also needs
+  **Kenneth's call on extro vs `pirate`**. His pirate overlap is marked *"OPEN, not resolved."*
+- **`pattern` (4). Only an address hypothesis:** Gabino Roche (Saphyre), Reid Noch (TD
+  Securities), Cate Clancy and Joseph Bracco (JPMC). The Clancy and J. Bracco files both say
+  *"ADDRESS IS CONSTRUCTED, NOT VERIFIED"*, and both already have Gmail drafts saved (2026-09-15).
+  **Do not send those Gmail drafts.**
+- **`none` (5):** Michael Gormally (PGIM), Matt Schlindwein (Greek RE), Christopher Oelz (GMS
+  Group), Katherine Lombardi (Rutgers LIBOR, seat "Past Co-President (2023–2024)"), Abe Kasbo
+  (Verasoni).
+- **Named prerequisite (5):** Hannah Figueroa (`blocked_by: insufficient-public-record`). Ivan
+  Sirotkin (verify BNP role on LinkedIn). Henry Dyer (LinkedIn profile must match the paper).
+  Daniel W. Chen (one-click channel check on mylifenote.ai/creator; his file contradicts itself
+  with `channel_verified: verified`). Dorothy Lee (Kenneth must submit the Stillman mentorship
+  application first; page re-checked 09-08, still *"currently open"*, no deadline).
+
+**Two field conflicts to fix by hand:** Emily Wood (`routed` while her draft says
+"Prerequisites NONE") and Daniel W. Chen (`verified` while his draft says "UNRESOLVED"). The CRM
+disagrees with itself on these two.
+
+### Class 1 caveats: the draft is fine, but check the clock
+
+- **Katie Kolchin (SIFMA):** the hook cites SIFMA's 2Q26 quarterly. Send by ~2026-10-10 or rewrite
+  it off 3Q26.
+- **Jim Kirkos (Meadowlands Chamber):** the hook says the chamber *"is running"* ThoughtLeaders
+  Conference 2026. **Re-checked meadowlands.org today: the conference is still promoted and still
+  undated.** It is not expired, but it is present tense with no date. Send soon.
+- **Laurence Saul (Princeton Mercer):** soft hook, "new in the seat". Cut that framing if unsent
+  by 2026-11-15.
+- **Peter Wakiyama, Tendai Ndoro, Vina Reddy, Aubrey Amatelli:** each file still contains a
+  dead variant marked do-not-send. Send only the durable rewrite named in each file.
 
 ---
 
-### 1 · Christopher Salvato — `college` — send 2026-10-01
+## 2. The sends, in send order, with full draft text
 
-**President, Rowan Student Investment Group** · Rohrer College of Business, Rowan
-University · file `areas/network/contacts/christopher-salvato.md`
+Kenneth sends every message by hand. Every count was taken with `len()` on the literal string
+**read back from the file after its final edit**. Nothing was carried over from an earlier count.
+**Collision sweep:** every date was checked against `next_touch` across all 285 files, by date and
+by week. Every week in October already holds 3–6 `s-and-t` touches. Each date below has at most
+one other `s-and-t` touch that day, and none at the same house. **Phrase check (`les-00022`):**
+pairwise four-word overlap across the four new texts. Bracco vs McNeilly **0** after the rewrite
+(16 before). Liberatore vs Hance **6**, all from the standard opener *"cold note, no mutual.
+Seton Hall sophomore, math finance"*. That overlap was accepted because the recipients are at
+unrelated houses (Nuveen, Ladenburg) 17 days apart. Every other pair: 0.
 
-**Why him.** He took the RSIG presidency **this fall**, with the faculty advisor
-turning over at the same time, in the same year Rohrer stood up a new School of
-Financial Planning off a **$10M commitment from Edelman Financial Engines**
-(ROI-NJ, 2026-04-17). A brand-new student-fund president rebuilding a group
-inside a college that just had $10M pointed at finance.
+⚠ **Two of the new texts say "sophomore."** SHU classes began 2026-08-31 and Kenneth is class of
+2029. `CLAUDE.md` still says freshman. Kenneth: confirm the word.
 
-**Currency — the strongest in the CRM.** The roster page is undated, so it was
-diffed against the Wayback CDX index rather than trusted: Dec 2024 → Tyler Burke;
-Sep 2025 and Jun 2026 → Andrew Aeillo; **live today → Christopher Salvato**, with
-HTTP `Last-Modified: Tue, 22 Sep 2026`. The page demonstrably turns over every
-academic year and this edit landed between mid-June and today.
+### 09-28 · Christopher Bracco — REWRITE — `s-and-t` / `md` — LinkedIn, reply in the existing thread
 
-**Channel:** email `salvat97@rowan.edu`, printed as the `mailto:` anchor on his
-own name on rowan.edu. **Send from Kenneth's Seton Hall address, not an Auctus
-one** — student to student.
-**109 words / 604 characters.** **Hook expiry: SOFT — rewrite the opening if this
-has not gone out by 2026-12-05.**
-
-**Subject:** `RSIG — from a Stillman sophomore`
+**478 characters, 76 words.** `/pitch --level md`: MASS 10 · SIGNAL 74 · **SEND**. Hook expiry
+**2026-10-31**. File: `areas/network/contacts/chris-bracco.md`.
 
 ```
-Chris —
+Chris — Kenneth Lionel. I said I'd circle back in January. I'm early, so I'll say why.
 
-Kenneth Lionel, Seton Hall '29, Math Finance. Cold email, no mutual connection.
+You've landed at Santander since we spoke in January — institutional FX sales. Congratulations.
 
-You took the president seat at RSIG in the same year Rohrer got $10M pointed at a new School of Financial Planning. That is an unusual moment to be running a student fund — new money landing in the college, and you deciding what the group actually does with the semester.
+Santander's CIB sophomore summer analyst program takes applications September through October, and I'm the class it targets, so I'm applying through the portal regardless.
 
-One question, peer to peer: what is the first thing you changed when you took over?
-
-I'll trade you straight. I'll tell you what has worked and what has fallen flat on the Seton Hall side, including the parts I would do differently.
+One question you can answer in a line: is that sophomore class IB-coverage only, or does Markets ever take one?
 
 Kenneth
 ```
 
-**Chase:** 10 days after the real send, capped 2026-10-30. Ten, not twenty-one —
-a student inbox runs on a semester clock and a month-late chase lands after
-midterms.
+**Follow-up: none.** One question is all an MD gets. If he answers, the next move is his.
 
----
+### 09-28 · Anthony Rizzo — RESEND AS-IS — `s-and-t` / `vp` — LinkedIn, existing thread
 
-### 2 · Danielle Grayson — `auctus` — send 2026-10-05
+426 characters (in-thread, from the file). The draft is in `anthony-rizzo.md` §Draft, unchanged.
+It opens with the November cancellation. **Follow-up: none.** Silence means dormant. Different
+house from Bracco, so no correlation between the two same-day sends.
 
-**Director of Events & Programs; LEAD Morris Program Director** · Morris County
-Chamber of Commerce, Florham Park NJ · file
-`areas/network/contacts/danielle-grayson.md`
+### 09-30 · Albert Savastano — RESEND AS-IS (Draft B) — `s-and-t` / `vp` — LinkedIn, existing thread
 
-**Why her.** She runs **LEAD Morris**, and the chamber publishes the curriculum
-by day — Municipal Day, Economic Development Day, the Picatinny Arsenal tour —
-while actively recruiting the Class of 2027. She is the single seat that decides
-who gets in front of a room of Morris County business leaders. **A referral node,
-not a prospect.**
+603 characters, 117 words (a post-meeting follow-up, allowed up to 200 words). File:
+`albert-savastano.md` §Draft B. **Follow-up: none written in the file. Let him answer.**
 
-**Channel:** email `danielle@morrischamber.org`. The page prints the literal
-string `[email protected]` — the Cloudflare placeholder `les-00016` exists to
-catch. Decoded from `data-cfemail` and **independently re-decoded from a fresh
-raw fetch**. Her direct line is on file but is deliberately not the channel.
+### 10-02 · Stephen Liberatore — POST-EVENT REWRITE — `s-and-t` / `md` — LinkedIn connection note
 
-**121 words / 702 characters.** **Hook expiry: NONE** — the curriculum days are
-standing program items. The 2026 session dates (Jan 22 / Feb 25 / Mar 19 /
-Apr 14 / May 27) have already passed and are deliberately **not** referenced.
-
-**Subject:** `LEAD Morris — something I can hand you, no ask attached`
+**289 characters, 49 words** (11 under the ceiling). `/pitch --level md`: MASS 10 · SIGNAL 84 ·
+**SEND**. Hook expiry: **none**. A past agenda does not expire. Profile URL in frontmatter
+(`channel_verified: verified`, 2026-09-10). His title is contested, so the note deliberately
+carries none. File: `stephen-liberatore.md`.
 
 ```
-Danielle —
+Stephen - cold note, no mutual. Seton Hall sophomore, math finance. I read the agenda for FIASI's Sept 25 nuclear financing session. What I can't resolve: can a 15-year construction program be underwritten in a tenor that prices today, or is the market pricing the sponsor? No meeting ask.
+```
 
-Kenneth Lionel. I run Auctus Systems & Ops, an AI-operations shop working with small and mid-market NJ businesses, and I'm a Seton Hall student. Cold note, no mutual connection.
+**Follow-up:** only if he accepts and doesn't reply. Send it **28 days after the actual send,
+capped at 2026-11-30**:
 
-I've been through the LEAD Morris curriculum — Municipal Day, Economic Development Day, the Picatinny tour. It is the most operations-literate program I have found in this state, which is why I'm writing to you and not to a member.
+```
+Stephen — thanks for connecting. If the construction-tenor question has a one-line answer I'd take it; if not, no reply needed.
+```
 
-The offer is the whole message: I'll write you a two-page, plain-English map of where AI is actually saving ops-heavy NJ businesses time right now, and where it is quietly wasting their money. No charge, no pitch, yours to use or bin.
+### 10-05 · Ryan McNeilly — REWRITE — `s-and-t` / `analyst` — LinkedIn, existing thread
 
-Want it? One word back is enough.
+**409 characters, 72 words.** `/pitch --level analyst`: MASS 8 · SIGNAL 74 · **SEND**. Hook
+expiry **2026-10-31**. File: `ryan-mcneilly.md`. Seven days behind Bracco at the same house.
+
+```
+Ryan — Kenneth. When I first wrote you I was asking about Truist, which by then was already the wrong firm. Congrats on the Santander move.
+
+I'm applying to the sophomore analyst program before its window closes in October. Not asking you to put my name anywhere.
+
+One question instead: what does sub-investment grade coverage actually do day to day? The group wasn't on my map until I looked you up.
 
 Kenneth
 ```
 
-⚠ **The offer is real. Do not send this as a device** — if it lands, Kenneth
-writes the two-pager.
+**Follow-up: none.** This is Kenneth's third consecutive message into the thread. After it,
+Ryan is dormant until 2027-01, and that re-approach goes through `pirate`.
 
-**Chase:** 14 days after the real send, capped 2026-11-02. Faster than the career
-lanes because `auctus` runs a 2–4 week cadence.
+### 10-07 · Vina Reddy — RESEND AS-IS (Variant B) — `s-and-t` / `associate` — LinkedIn connection note
+
+297 characters (from the file; 3 of margin). File: `vina-reddy.md` Variant B. **Do not edit it
+without re-running `len()`.**
+
+### 10-12 · David Bradley — RE-SEQUENCED, draft unchanged — `s-and-t` / `md` — LinkedIn, existing thread
+
+Not overdue, but due today. He was queued as the third Santander door behind Bracco (09-18) and
+McNeilly (09-22), neither of which went out. He moves to 10-12 to keep the seven-day gap. His
+draft says *"this fall"*, which holds through October.
+
+### 10-19 · Destiny Hance — NET-NEW COLD — `s-and-t` / `vp` — LinkedIn connection note
+
+**288 characters, 48 words.** `/pitch --level vp`: MASS 0 · SIGNAL 84 · **SEND**. Hook expiry:
+none. File: `destiny-hance.md`.
+
+```
+Destiny - cold note, no mutual. Seton Hall sophomore, math finance. Your Ladenburg bio reads intern in 2017, then associate, senior associate, VP, and now Associate Director running medtech research. One question: what did the intern do that made the firm keep her? Two years out, no ask.
+```
+
+**Follow-up:** only if she accepts and doesn't reply. Send it **21 days after the actual send,
+capped at 2026-11-20**:
+
+```
+Destiny — thanks for connecting. If the intern question has a one-line answer, I'd take it. If not, no reply needed.
+```
 
 ---
 
-### 3 · Avi Schiffmann — `alt-ego` — send 2026-10-13
+## 3. Sourced and rejected
 
-**Founder, friend.com** · San Francisco · file
-`areas/network/contacts/avi-schiffmann.md`
+**Sourced: 1 net-new, against a 5–10 target. That is the real number.**
 
-**Why him.** In **Friend 2.0** he removed the user's ability to name their AI
-companion — names are randomised. His own reason, quoted verbatim in the SF
-Standard (2026-08-02, fetched and confirmed): **"No, you don't pick anything,
-because that would strip the agency away."** That is the *opposite answer* to the
-question Alt. Ego's three worlds have to settle — does the user author the
-identity, or does the system assign it and make them earn it?
+| Name | Firm | Seat (verbatim) | Tier | Why her | Source | Channel |
+|---|---|---|---|---|---|---|
+| **Destiny Hance** | Ladenburg Thalmann & Co. Inc., 640 5th Ave, NYC | "Associate Director of Equity Research" | `vp` | Joined *"as an intern in 2017"*, then *"promoted multiple times: first to Associate … then to Senior Associate, and then Vice President"*. The full intern-to-director ladder at one house. | https://www.ladenburg.com/destiny-hance (fetched and raw-curled 2026-09-25) | LinkedIn `linkedin.com/in/destinyahance`, **linked in the raw HTML of her firm bio** |
 
-**Channel:** public LinkedIn profile URL, retrieved with no login. His personal
-site publishes no email and none was constructed.
+**Quota check:** 1 of 1 new `s-and-t` is junior-band (`vp`). **Zero `md` added.** No Seton Hall
+tie was found on any surface. `grep -ril ladenburg` over `contacts/` and `alumni/` returned 0, so
+this is a new house. **Honest limit:** she is equity research, not a trading desk.
 
-**LinkedIn connection note — 278 characters**, under the 300 ceiling.
-**Hook expiry: SOFT — re-check the current Friend version if unsent by
-2026-12-13.**
+**Why only one.** A single sweep of about 40 web calls across research and trading boutiques not
+yet mined produced one person who clears the gate. Most boutiques no longer publish analyst bios.
+The rest print only role inboxes.
 
-```
-Avi - Kenneth, 19, building Alt. Ego (identity app, beta 2026). Friend 2.0 randomises the companion's name to protect its agency. I'm building the opposite bet: the user authors the identity, then has to earn it. Which way would you push if you started again? Cold note, no ask.
-```
+**Rejected, with the field that failed:**
 
-**Chase: NONE, deliberately.** A connection note to a high-profile founder either
-lands or it doesn't; a chase costs standing and adds nothing. **An accept without
-a reply is a success** — log it and let the relationship sit until Kenneth has
-something real to show.
-
----
-
-### 4 · Robert Bacon — `s-and-t`, tier `md` — send 2026-10-16
-
-**Executive Vice President, Head of Capital Markets & Syndicate** · CastleOak
-Securities, L.P. · file `areas/network/contacts/robert-bacon.md`
-
-**Why him.** His own bio: he *"spent the majority of his career advising North
-American financial institutions in raising capital and liquidity,"* and at UBS
-Global Capital Markets *"assisted Treasury/Funding teams with strategic funding
-initiatives, derivative risk management, structured products and debt
-repurchases."* **Bank liability management is the least-taught corner of markets
-for a Math Finance undergrad** — not in a Stillman course, not in an interview
-guide. BS Finance, Howard University: he came up through a non-target pipeline
-himself.
-
-**⚠ This spends the pass's one `md` slot**, and the README condition was tested
-before it was claimed: CastleOak's `sitemap.xml` enumerates **exactly 15**
-`/team/` pages, all fifteen leadership bios, and both `/entry-level-programs` and
-`/current-opportunities` print **only** the generic `info@` inbox. No junior and
-no named recruiter is reachable at that house from any public surface.
-
-**Channel:** email `rbacon@castleoaklp.com`, published by CastleOak in the
-schema.org `Person` JSON-LD on **his own bio page** — retrieved, not constructed.
-
-**109 words / 676 characters.** **Hook expiry: NONE.**
-
-**Subject:** `Funding-side question from a Seton Hall sophomore`
-
-```
-Robert —
-
-Kenneth Lionel, Seton Hall '29, Math Finance. Cold note, no mutual connection, and nothing attached to it.
-
-Your bio says most of your career was spent on the funding side for North American financial institutions — treasury and funding strategy, structured products, debt repurchases — before capital markets and syndicate at CastleOak. That corner of markets is in none of my coursework and none of the interview guides.
-
-One question: what does a bank's own funding decision actually hinge on that people outside the treasury desk consistently get wrong?
-
-Two or three sentences whenever you have them. I'm two years out from applying anywhere.
-
-Kenneth
-```
-
-**Chase:** 21 days after the real send, capped 2026-11-20.
+- **Theodore R. O'Neill** (Litchfield Hills Research). His seat is verified: *"Analyst"* on the
+  15 Sept. 2026 Lesaka note (hillsresearch.com PDF). **Rejected on channel.** The only address,
+  `theodore.oneill@gmail.com`, is attached to the site's section header and is not printed as his
+  contact. The page is Cloudflare-walled to a raw fetch, so the bytes could not be checked
+  (`les-00019`). Office city was also unconfirmed.
+- **Daniel Munro** (Ladenburg, "Vice President, Trading"). This is the better S&T seat at that
+  house, but it rests on an **undated** press release, and `/daniel-munro` resolves to the
+  homepage. **Rejected on currency.** He is named in Hance's file as the next door once she
+  resolves.
+- **Christopher Nolan, CFA** (Ladenburg, "Managing Director, Equity Research"): `md`, second door.
+- **Mickey Legg** (StoneX, ex-Benchmark): no channel on his bio, and StoneX already holds
+  `aisling-ryan.md`. **Benchmark now redirects to StoneX. Treat it as a closed door.**
+- **Barry M. Sine, CFA, CMT** (Litchfield Hills): no channel in his 2026-08-13 Usio note; same
+  house as O'Neill.
+- **Freedom Capital Markets** (Maguire, Collier, Silver, McKay, Mannheimer, Hinton, Clarke): roster
+  with no emails or LinkedIn links.
+- **Brownstone Investment Group** (Lowey, McDevitt, Stevens, Sablowsky): no channel, all senior.
+- **Siebert Williams Shank · Compass Point · Tigress (Nina Caldarone) · A.G.P. · Taglich
+  Brothers:** no named individual with a first-party channel. Taglich's analyst pages return 404.
 
 ---
 
-### 5 · Dennis Santangelo — `s-and-t`, tier `vp` — send 2026-10-27 — **TOP PRIORITY**
+## 4. What Kenneth should decide
 
-**Director, Trading** (filed by the firm under *Sales & Trading*) · Titan Partners
-Securities LLC, 4 World Trade Center · file
-`areas/network/contacts/dennis-santangelo.md`
-
-**Why he is the priority.** Most of the `s-and-t` lane is research, public finance
-and capital markets — adjacent to the objective, not the objective. **This is the
-desk.** His first-party bio: *"over 11 years at Cantor Fitzgerald, where he held
-roles including Director and Vice President of Institutional Equity Trading. He
-began his career at Morgan Stanley… holds Series 4, 7, 24, 57, and 63 FINRA
-licenses."* The **Series 57** is the Securities Trader registration — he is a
-licensed trader, not a trading-adjacent manager. That is the exact career arc
-Kenneth is aiming at, in reverse.
-
-**Taken over a better-credentialed runner-up on purpose.** Kyle Bauser, Ph.D.
-(Economics, CUNY Graduate Center; B.A. Mathematical Economics; named CapsoVision
-initiation) is at the same house with a printed email and a stronger intellectual
-overlap. **The seat outranks the resume for this objective**, and one-door-per-house
-allows only one. Bauser is named in the file as the one to take next at Titan.
-
-**Channel:** email `dsantangelo@titanpartnersgrp.com`, printed in plaintext in
-his own bio block.
-
-**108 words / 607 characters.** **Hook expiry: NONE.**
-
-**Subject:** `One question about the boutique trading seat`
-
-```
-Dennis —
-
-Kenneth Lionel, Seton Hall '29, Math Finance. Cold email, no mutual connection, and no ask beyond the question below.
-
-Your bio reads Morgan Stanley, then eleven years of institutional equity trading at Cantor, now running the desk at Titan. I'm aiming at a sales and trading seat, and every account I get of that job comes from people who have only ever worked at one size of firm.
-
-One question: what does a trader actually see at a boutique that you could not see at Cantor?
-
-Two sentences whenever you have them. I'm two years out from applying anywhere, so nothing is riding on this.
-
-Kenneth
-```
-
-**Chase:** 21 days after the real send, capped 2026-12-04.
-
----
-
-### 6 · Constantin Radoi — "J. Constantine" — `alt-ego` — send 2026-11-06
-
-**Founder & Lead Developer, MainQuest** (a product of EndSpec, Bucharest) · file
-`areas/network/contacts/constantin-radoi.md`
-
-**Why him.** He has **already shipped the mechanic layer Higher-Self and
-Brotherhood need.** MainQuest's live feature list carries 24 shipped systems
-including Class System, XP & Leveling, Skill Mastery — and under a Social
-heading, **"Accountability Pact"** and **"Friends & Revival."** That pair *is*
-Brotherhood's prove-yourself loop, already in users' hands.
-
-**Currency:** Apple's public app record shows `currentVersionReleaseDate
-2026-09-02`, `releaseDate 2026-07-15`, seller `CONSTANTIN IULIAN RADOI`. A solo
-builder actively shipping.
-
-**Channel: X DM to `@constships`**, published on his own author page. The only
-addresses on his domain are `press@` and `support@` — org inboxes, wrong door,
-and constructing a personal address is barred. **`channel: x` is a value
-`CRM-SPEC.md` does not enumerate** — flagged in-file, same handling as the
-out-of-enum `entry: directed`.
-
-**285 characters.** **Hook expiry: NONE.**
-**⚠ Prerequisite: confirm the X DM is open.** If closed, fall back to LinkedIn —
-**not** `press@mainquest.net`.
-
-```
-You shipped Accountability Pact and Friends & Revival in MainQuest - that's the exact loop I'm building for Alt. Ego's Brotherhood world, beta 2026. One question: did the pact mechanic hold people, or churn the ones who broke it? Cold DM, no ask - happy to trade what I hit on my side.
-```
-
-**Chase:** 14 days after the real send, capped 2026-12-04.
-
----
-
-### 7 · Tom Kerr, CFA — `s-and-t`, tier `analyst` — send 2026-11-12
-
-**Zacks Small-Cap Research**, 101 N. Wacker Drive, Chicago · file
-`areas/network/contacts/tom-kerr.md`
-
-**Why him.** He authored the **2026-06-24 Zacks SCR initiation on T3 Defense
-(Nasdaq: DFNS)**. The report's own summary box prints `5-Yr. Historical Growth
-Rates — Sales % N/A, EPS % N/A` and `P/E using 2026 Estimate N/A` against a
-`$0.19` price and `Beta 5.31` — and he still lands on a **$1.50 valuation** off
-*"a discounted cash flow calculation using conservative estimates."* Valuing a
-company with no usable history is a real modelling problem and a live question a
-Math Finance sophomore can genuinely ask.
-
-**⚠ Soft field — the seat.** Zacks renders **no title** beside his name anywhere.
-The only firm-authored rank string is the URL slug
-`senior-analyst--Tom-Kerr-CFA`. He entered as `analyst` by **deriving downward**,
-with the gap written into his file. **This is the judgement call in this pass most
-worth re-examining.** Also honest: Chicago, not NY/NJ, and independent research
-is not a trading desk.
-
-**Channel:** email `tkerr@zacks.com`, extracted by decompressing the report PDF's
-own content streams — the contact block reads
-`Zacks Small-Cap Research  Tom Kerr  312-265-9147  tkerr@zacks.com  …  June 24, 2026`.
-
-**107 words / 599 characters.** **Hook expiry: NONE** — a dated report is a
-permanent artifact.
-
-**Subject:** `Your DFNS initiation — one question about the DCF`
-
-```
-Tom —
-
-Kenneth Lionel, Seton Hall '29, Math Finance. Cold email, no mutual connection.
-
-I read your June 24 initiation on T3 Defense. What stuck with me is that every historical growth line in the summary box reads N/A, and every P/E line reads N/A, and you still landed on $1.50 a share off a discounted cash flow.
-
-One question: with no operating history to anchor on, what do you hold constant in that model, and what do you let the acquisition pipeline drive?
-
-Two or three sentences whenever you have them. I'm two years out from applying anywhere, so nothing else is attached to this.
-
-Kenneth
-```
-
-⚠ **Prerequisite that is not procedural: actually open the report first.** The
-entire trade here is proof-of-reading, and it collapses on the first follow-up
-question Kenneth cannot answer.
-
-**Chase:** 21 days after the real send, capped 2026-12-18.
-
----
-
-## 3. Overdue follow-ups — nothing to write, and that is the finding
-
-**55 contacts are past `next_touch`. All 55 already carry a written `## Draft`.**
-
-A separate scan of **every fenced draft block** in those 55 files for a calendar
-date now in the past returned **zero genuine expiries**. The single apparent hit
-— `christine-milano.md`, "January 20" — is a regex artifact of the string
-"January 2027"; that draft is healthy and correctly staged.
-
-**No follow-up draft was written this pass, deliberately.** Adding to a pile of
-55 unsent drafts is padding, not output. The constraint is unchanged and it is
-not draft supply.
-
----
-
-## 4. Rejected — recorded so no later pass re-spends the budget
-
-### Rejected on the channel filter, before any gate field was checked
-
-| House | What it printed | Verdict |
-|---|---|---|
-| **Roosevelt & Cross** | 19 named people with real S&T titles, **phone numbers only** | Published phones are barred as a channel by `fatal_rules` |
-| **SumRidge Partners** (Jersey City) | Full roster, real seats (`Credit Sales / Director`, `High Yield Trading / Associate`), **zero emails** | Channel fail **and** currency fail — undated roster, newest referenced event Nov 2019, one member's title since changed |
-| **Stern Brothers · Bancroft · Drexel Hamilton · Penserra · Chardan · Cabrera · Brean · Seaport Global · Clear Street · Maxim · Dawson James · Kingswood · Spartan · Northcoast · Lucid · Bernardi · Diamond Equity · Water Tower Research** | `info@` / `careers@` aliases only | No personal channel |
-| **STANY · CFA Society NY · FINRA advisory rosters** | 403, JS-only, or names without titles | No yield |
-| **SEO (Sponsors for Educational Opportunity)** | `seo.career@seo-usa.org` and other **role inboxes only** | Deliberate `recruiter`-tier attempt; a role inbox does not clear the named-person gate. `recruiter` stays the emptiest tier |
-
-### Rejected on currency
-
-- **Loop Capital** — 37 individual bio pages, three with a personal email, but
-  the site footer reads **"© 2022 Loop Capital"** and an independent check on one
-  of the three found a title that has since changed. Rejected on **roster
-  currency, not channel** — the cleanest-looking trap of the pass.
-- **Ahmed Shehata**, President, Saint Peter's University SMIF — roster is the
-  **Class of '21**.
-- **Manhattan University Investment Club** — footer "©2023", empty events module,
-  generic `mcic@manhattan.edu`; 2026-27 currency unprovable.
-- **Gamification Europe speaker roster** — latest edition Utrecht 2023, page
-  still reads "Speakers will be announced very soon!"
-
-### Rejected on the five-field gate
-
-- **Andrzej Marczewski** (HEXAD user types, Gamified UK) — ⚠ **worth ten minutes
-  of Kenneth's own check.** His channel is clean (`andrzej@gamified.uk`, decoded
-  from his own about page). He failed **gate field 3 only**: his site names no
-  current employer and secondary sources conflict. HEXAD is the third leg of the
-  stool whose other two (`yu-kai-chou`, `amy-jo-kim`) are already in the CRM — if
-  Kenneth confirms a current seat himself, he enters immediately with the channel
-  already solved.
-- **Brendan McCarthy, CFA** (Sidoti) — authored Sidoti's 2026-05-28 Forum Markets
-  initiation, but Sidoti's analyst directory is a JS app that renders nothing and
-  no Sidoti surface states his title.
-- **Brian Lantier, CFA** (Zacks SCR) — `blantier@zacks.com` printed on his
-  2026-08-06 note, but Zacks states **no** title for him anywhere, not even a URL
-  slug. A harder fail than Kerr's.
-- **Lucas Ward** (Ascendiant) — printed email, but every publicly posted
-  Ascendiant initiation is authored by someone else. No artifact attributable
-  to him.
-- **Sophie Ryan**, Director of Corporate Contacts, Business Today (Princeton) —
-  **best peer fit found all pass** and currency solid, dropped **purely** on
-  channel: businesstoday.org prints no personal address.
-
-### Rejected on house rules
-
-- **Dan Neville**, Director of Safety & Labor Management, **UTCA-NJ** — fully
-  gated, `dan@utcanj.org` retrieved first-party. **Rejected on
-  one-door-per-house**: `dave-rible.md` (UTCA's CEO) already holds that door with
-  an unsent 2026-12-08 touch. The pass's cleanest save.
-- **Saeid Fard** (Dimensional, Toronto) — surfaced as a fresh `alt-ego` find; he
-  has been `saeid-fard.md` since an earlier pass. Caught by a `firm:` sweep
-  before any drafting budget went in.
-- **Jenny Mu, CFA** (Gabelli/GAMCO) — Gabelli already holds three files, and no
-  2026-dated Gabelli item names her.
-- **Kyle Bauser · Adam Kelsey · Matthew Sica · Max Orwicz · Justin Cabanas**
-  (all Titan Partners) — same house as Santangelo. **Bauser is named in-file as
-  the one to take next.**
-- **Scott Buck** (Titan, Managing Director) — `md` tier, cap already spent.
-
----
-
-## 5. What Kenneth should decide
-
-1. **Send order is set and spaced.** Salvato 10-01 → Grayson 10-05 →
-   Schiffmann 10-13 → Bacon 10-16 → **Santangelo 10-27** → Radoi 11-06 →
-   Kerr 11-12. No two share a week within a lane, and the three `s-and-t` notes
-   ask three structurally different questions 11 and 16 days apart.
-2. **Two carry a real commitment, not just a send.** Grayson's two-pager and
-   Kerr's proof-of-reading. Both collapse if bluffed.
-3. **One needs a check first:** is `@constships` open to DMs?
-4. **`work` and `personal` are still empty after 57 passes.** Three fields and
-   five minutes of Kenneth's time, not a sourcing problem. This remains the
-   oldest unaddressed structural gap on the board.
-5. **The send hand is still the constraint.** 55 overdue, 55 drafted, 0 sent by
-   this agent ever.
+1. **Send the two Santander rewrites before October ends.** Bracco on 09-28. The hook expires
+   2026-10-31.
+2. **Clear 42 class-1 sends, oldest first:** Traub, Gildea, Russo. Each needs no research, only
+   the send.
+3. **Settle three questions only Kenneth can answer:** "sophomore" vs "freshman"; extro vs
+   `pirate` on Agudelo; whether he is applying to the Stillman mentorship program (this unblocks
+   Dorothy Lee and conditions Oelz).
+4. **Delete or ignore the Clancy and J. Bracco Gmail drafts.** Both addresses are constructed.
+5. **`work` and `personal` still hold zero files.** Adding them needs three fields and five
+   minutes of Kenneth's time.
