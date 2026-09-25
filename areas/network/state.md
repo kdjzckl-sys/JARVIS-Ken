@@ -1,28 +1,28 @@
 ---
 area: network
 owner: extro
-last_pass: 2026-09-22
-next_pass: 2026-09-23
+last_pass: 2026-09-25
+next_pass: 2026-09-26
 crm_status: live
 frontmatter_note: "TERMINATED 2026-09-18. This file opened with `---` on line 1 and had NO closing delimiter - `grep '^---$'` returned only line 1 and line 4798, and 4798 is a horizontal rule inside a prose section. **This file has never had parseable frontmatter.** Every number below has been read by agents as prose and by no parser at all, which is exactly how a wrong `sends_ever` sat here unchallenged. The closing `---` was added this pass."
-contacts_total: 285     # RE-COUNTED FROM DISK 2026-09-22 at write time. 275 -> 285. **Only 7 of the +10 are this pass's.** `edward-graber` (M&T Bank, sourced AND drafted 2026-09-22) plus two others were written by unlogged passes between 09-19 and now - `les-00012` live for a second consecutive pass. Never compute this as "last pass + delta"; re-list the directory.
+contacts_total: 285     # RE-COUNTED FROM DISK 2026-09-25 at write time: 284 contact files before this pass (the 09-22 figure of 285 included README.md or a since-removed file) + 1 net-new (`destiny-hance`) = 285.
 sends_ever_by_extro: 0   # Messages DRAFTED BY THIS AGENT that Kenneth has sent: ZERO, after 55 passes. Only Kenneth's hand changes this. THIS is what the old `sends_ever: 0` was actually measuring.
 sends_ever_by_kenneth: 5 # Messages KENNETH SENT HIMSELF that are recorded in this CRM: FIVE. Re-derived from disk 2026-09-18 - `first_touch` is non-empty on albert-savastano, anthony-rizzo, chris-bracco, david-bradley, ryan-mcneilly. **The single `sends_ever: 0` field was REPLACED by these two because one number cannot carry both meanings and the collapse produced a FALSE BRIEF.** The 09-17 comment read "0 of 247 files carry a non-empty `first_touch`" while `contacts_total` in the same block read 257 - a copied-forward 09-11 denominator asserted as a fresh re-derivation (les-00012). Timestamps pin it: the five files were written 2026-09-17 11:40; the brief denying they exist was written 2026-09-17 17:56. Six hours apart, same day, same agent. From that false zero the brief derived "no contact can have lapsed", which is why a 255-day-dormant Santander MD who had taken Kenneth's phone call appeared on no overdue list.
-overdue: 55          # RE-DERIVED by parsing `next_touch` across all 285 files at write time, quotes stripped (`les-00013`). 51 -> 55. **ALL 55 already carry a written `## Draft`** - confirmed file by file this pass, and a separate scan found **zero** expired dated hooks inside those 55 draft blocks (the one apparent hit, `christine-milano.md` "January 20", is a regex artifact of "January 2027"). The follow-up half of the queue is not under-written; it is unsent.
-sendable_now: 54     # overdue AND `blocked_by` empty. All carry a draft. **Ninth consecutive pass in which draft supply is not the constraint.**
-dated_touches: 208   # files carrying a parseable `next_touch`. 197 -> 208. 208 + 77 undated = 285 and CLOSES against `contacts_total`.
-undated: 77          # re-derived from disk. 78 -> 77.
-blocked: 110         # `blocked_by` non-empty, RE-DERIVED FROM DISK 2026-09-22. 109 -> 110. **ZERO of this pass's seven net-new entered `blocked`** - every one was channel-cleared before research budget was committed. Second consecutive pass at zero.
-lane_distribution: "s-and-t 176 | auctus 47 | alt-ego 22 | college 21 | faculty 18"  # recounted from disk 2026-09-22. **This pass finally spread: 3 s-and-t, 2 alt-ego, 1 auctus, 1 college - four lanes in one pass, against 5-of-5 into one lane last pass.** `work` and `personal` still at ZERO for a 57th pass.
-reachable: 194       # ALL LANES, `channel_verified` RE-DERIVED FROM DISK 2026-09-22: verified 194 | routed 33 | pattern 20 | none 37, over 285 files. **All seven net-new entered `verified`. ZERO entered `none` - second consecutive pass.**
+overdue: 63          # RE-DERIVED 2026-09-25 from `next_touch` across all 285 files. Audit found **69** overdue at the start of the pass (not the 55 carried on 09-22). 6 were re-dated with live drafts (Bracco, McNeilly, Liberatore, Rizzo, Savastano, Reddy) -> 63. **Failure classes for the 69: 42 drafted-never-sent | 2 sent-no-reply | 21 blocked by prerequisite | 2 hook expired | 2 data error.** Full named table in the 2026-09-25 brief.
+sendable_now: 41     # 63 overdue, minus 21 class-3 (unmet prerequisite: 16 with `channel_verified` routed/pattern/none, 5 with a named prerequisite) and 1 class-4 still open (droussiotis). A bare "overdue" count overstates what can go out (`les-00014`).
+dated_touches: 209   # re-derived 2026-09-25.
+undated: 76          # 285 - 209.
+blocked: 109         # `blocked_by` non-empty, re-derived 2026-09-25.
+lane_distribution: "s-and-t 177 | auctus 47 | alt-ego 22 | college 21 | faculty 18"  # re-derived 2026-09-25. `work` and `personal` still ZERO.
+reachable: 195       # `channel_verified: verified` re-derived 2026-09-25: verified 195 | routed 33 | pattern 20 | none 37.
 reachable_email: 106 # Frontmatter-scoped count of non-empty `email:`, RE-DERIVED FROM DISK 2026-09-22. 101 -> 106. Five of this pass's seven carry a retrieved personal address; the other two are a public LinkedIn profile URL and a published X handle.
-st_tier_split: "md 74 (42.0%) | vp 41 | analyst 34 | associate 14 | empty 13"  # RE-DERIVED FROM DISK 2026-09-22 across all 176 s-and-t files. **Junior mix (analyst+associate+vp) = 50.6%, holding above target for a second pass.** md share 42.4% -> 42.0%. **The one-md cap was SPENT this pass** after four passes of leaving it unspent - the README justification was tested before it was claimed. See READ FIRST (56).
+st_tier_split: "md 71 (40.1%) | vp 41 | analyst 34 | associate 14 | faculty 4 | empty 13"  # RE-DERIVED 2026-09-25, first `tier:` occurrence per file. **4 s-and-t files carry `tier: faculty`, which is not in the README enum (e.g. `ken-freeman.md`), so they are a data error, not a tier.** Junior band (analyst+associate+vp) 50.3%.
 entry_split: "sourced 275 | directed 10 | warm 6"  # RE-DERIVED FROM DISK 2026-09-22. All seven net-new entered `sourced`. **16 files still carry an `entry:` value `CRM-SPEC.md` does not declare** (`directed`, `warm`); one file carries no `entry:` at all, so this line does not sum to `contacts_total` - re-derive before quoting it. Spec lagging practice, Kenneth's call.
 entry_known: 0       # STILL ZERO after 55 passes (les-00002, first raised 2026-08-24). Unchanged and unadjudicated.
 work_personal_lanes: absent  # `work` and `personal` have never held a single file. Kenneth has professors, a WOW sales team, a manager, teammates and classmates. None is in this CRM. Oldest unaddressed structural gap on the board; three fields and five minutes of his time, not a sourcing problem.
 channel_pass: 2026-09-22  # Channel-retrievability applied as a SOURCING FILTER for the second consecutive pass. Its value showed up this pass as ABANDONMENT SPEED - four whole houses died before a gate field was ever checked.
-drafts_this_pass: 7  # 2026-09-22: `robert-bacon` (EMAIL, 109w), `dennis-santangelo` (EMAIL, 108w), `tom-kerr` (EMAIL, 107w), `danielle-grayson` (EMAIL, 121w), `christopher-salvato` (EMAIL, 109w), `avi-schiffmann` (LinkedIn note, **278 ch**), `constantin-radoi` (X DM, **285 ch**). **7 sourced, 7 drafted - 1:1 for the first time.** Every count `len()`-derived against the literal string AFTER its final edit (`les-00021`), never copied forward.
-date_moves_this_pass: 0  # 2026-09-22: no existing contact was re-dated. Fifty-five overdue files sit on dates that never fired; shuffling them would hide the send-side bottleneck rather than surface it.
+drafts_this_pass: 4  # 2026-09-25: REWRITES `chris-bracco` (LinkedIn in-thread, 478 ch), `ryan-mcneilly` (LinkedIn in-thread, 409 ch), `stephen-liberatore` (post-event connection note, 289 ch); COLD `destiny-hance` (connection note, 288 ch). All counts `len()`-derived from the file bytes after the final edit. All four scored SEND on `/pitch`.
+date_moves_this_pass: 7  # 2026-09-25: bracco 09-18->09-28, rizzo 09-23->09-28, savastano 09-24->09-30, liberatore 09-08->10-02, mcneilly 09-22->10-05, reddy 09-03->10-07, bradley 09-25->10-12 (re-sequenced behind the two Santander doors that never went out).
 most_saturated_house: "J.P. Morgan, 10 files"  # NEW FIELD 2026-09-18, counted from disk. The 09-17 brief called 437 Madison Avenue "the most saturated house in the CRM at seven files." **It is the most saturated ADDRESS, not house.** J.P. Morgan holds 10 (12 folding in `JPM Priv. Bank`), NY Fed 7, Santander 8 and HSBC 3 as of this pass, NYC Comptroller 6. **J.P. Morgan had ZERO house-level spacing applied until this pass.**
 tier_enum_too_narrow: "FOUR non-enumerated ranks hit in two days."  # NEW FIELD 2026-09-18. `contacts/README.md` enumerates `analyst | associate | vp | md | recruiter`. Titles actually sourced do not fit it: `ed` (09-17, 3 files, repaired to vp) | `director` (09-18, albert-savastano, repaired to vp) | `Portfolio Analyst` at TWELVE years tenure (michael-porcaro - title says analyst-grade, tenure says senior) | `AVP` / Assistant Vice President (mark-janiak - explicitly *assistant to* the VP rank, not a variant of it). **Standing rule applied in every case: derive DOWNWARD from the verified title and record the gap. Deriving upward infers a seniority the source does not state.** Every one of these is currently being patched by hand in an individual file's prose, which does not survive into any rollup. **This belongs in `contacts/README.md` as a documented mapping table.** Kenneth's call, not extro's.
 near_loss_this_pass: "A fully-gated candidate was almost discarded by a rule that was never written."  # NEW FIELD 2026-09-18. A sourcing run withheld `lauren-steiner` - Director at HSBC Securities (USA), title read VERBATIM from two SEC signature blocks, signer on Netflix's $59.0bn "Project Noble" bridge - as "one rung above your VP cap." **There is no such rung: README says `vp` = VP, Director, Executive Director, and `alison-kruse.md` has carried `tier: vp` off a Director title since an earlier pass.** She entered as `vp`. **Lesson: when a tier looks out of band, re-read the table before dropping the person.**
@@ -30,6 +30,38 @@ pirate_handoff_pending: "Jason Lane - CCO, Santander US Capital Markets. JD Seto
 ---
 
 # Network
+
+## READ FIRST (57) - the gone-quiet audit, named. 69 overdue, not 55, and 42 of them are one missing hand. 2026-09-25.
+
+**Sourced 1, drafted 4 (3 re-engage rewrites + 1 cold), sent NOTHING.**
+
+The 09-22 pass reported "55 overdue, all drafted" as a count and nothing else. Re-derived from disk
+today: **69** past `next_touch`, and **none** has a logged send after its due date. Each was
+classified from its own file:
+
+| Class | What failed | Count |
+|---|---|---|
+| 1 | Drafted, never sent (Kenneth-side send gap) | **42** |
+| 2 | Sent, no reply past cadence | **2** (Rizzo, R. McNeilly: 02-28 check-ins, 209 days) |
+| 3 | Blocked by unmet prerequisite | **21** (7 routed, 4 pattern, 5 none, 5 named prerequisites) |
+| 4 | Hook expired | **2** (Liberatore: FIASI "Sept 25" panel; Droussiotis: email hook died 09-08, in-person replacement unlogged) |
+| 5 | Cadence/data error | **2** (Brescia `channel: phone` vs LinkedIn draft; Freeman `tier: faculty`) |
+
+**Real finds, not re-counts:** both Santander warm drafts said *"opens this month"*. That clause
+dies 2026-09-30, and Bracco's also placed him at Wells Fargo on a call where FINRA puts him between
+firms. Both rewritten. McNeilly's asserted a call his own file calls unverifiable. Rewritten, and
+worded to share zero 4-grams with Bracco's (same house, a week apart). Liberatore's hook died today.
+Post-event connection note written. Savastano's `channel: phone` contradicted his own Draft B.
+Corrected.
+
+**Send order:** Bracco 09-28 · Rizzo 09-28 · Savastano 09-30 · Liberatore 10-02 · McNeilly 10-05 ·
+Reddy 10-07 · Bradley 10-12 · Hance 10-19.
+
+**Sourcing came in at 1 against a 5-10 target, and that is the honest number.** One sweep of
+research boutiques (Ladenburg, Litchfield Hills, StoneX/Benchmark, Freedom, Brownstone, SWS,
+Compass Point, Tigress, A.G.P., Taglich) produced a single gate-clean person. Rejected:
+Theodore O'Neill (Litchfield Hills). The only address was a gmail string attached to a page
+section header, not printed as his contact, and the page is Cloudflare-walled to raw fetch.
 
 ## READ FIRST (56) - four lanes in one pass, the md cap was spent on purpose, and four whole houses died on the channel filter before a gate field was checked. 2026-09-22.
 

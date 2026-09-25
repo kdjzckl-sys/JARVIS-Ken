@@ -125,16 +125,18 @@ touch than the Bracco one.
 
 **Supersedes the 2026-09-18 draft below — do not send that one.** Two defects in the old text:
 
-1. *"opens this month"* died on **2026-09-30** for any October send. Now *"takes applications
-   September through October"* — the Santander hub's month-granularity string, true through
-   2026-10-31.
+1. *"opens this month"* died on **2026-09-30** for any October send. Now *"before its window
+   closes in October"* — consistent with the Santander hub's month-granularity string
+   (`"Application date: September 2026 - October 2026"`), true through 2026-10-31. Worded
+   differently from Bracco's rewrite on purpose: the first version of this rewrite shared 16
+   four-word sequences with his, and both land at 437 Madison a week apart (`les-00022`).
 2. **It asserted a call this file says may never have happened.** The old opener was *"Last time
    we spoke I was asking you about Truist."* This file's own annotation: *"Whether the 2025-10-07
    call actually happened is not determinable from the export ... Do not assert in a message that
    they spoke."* Now *"When I first wrote you"* — true from the 2025-09-23 export line.
 
 **Channel:** LinkedIn, existing thread (1st-degree since 2025-09-23). Never text.
-**Length, `len()`-derived: 462 characters, 79 words** (55-100 band for `analyst`).
+**Length, `len()`-derived: 409 characters, 72 words** (55-100 band for `analyst`).
 **`/pitch` 2026-09-25:** `--level analyst` -> MASS 8 · boilerplate 0% · SIGNAL 74 · ask 1m · **SEND**.
 **Hook expiry: HARD 2026-10-31.**
 **Follow-up: NONE** — this is Kenneth's third consecutive send into this thread; cadence ceiling
@@ -142,7 +144,7 @@ reached. Dormant to 2027-01, and that re-approach comes from `pirate`, not Kenne
 
 > Ryan — Kenneth. When I first wrote you I was asking about Truist, which by then was already the wrong firm. Congrats on the Santander move.
 >
-> Their CIB sophomore summer analyst program takes applications September through October, and I'm the class it targets, so I'm applying. Not asking you to put my name anywhere.
+> I'm applying to the sophomore analyst program before its window closes in October. Not asking you to put my name anywhere.
 >
 > One question instead: what does sub-investment grade coverage actually do day to day? The group wasn't on my map until I looked you up.
 >
@@ -225,7 +227,7 @@ until **January 2027**, and the January re-approach should come from the Hall St
 - 2026-02-28 — Kenneth's check-in. **Unanswered.**
 - 2026-09-17 — Recovered into the CRM from Kenneth's LinkedIn export. FINRA re-verified: Truist → Santander US Capital Markets, registered 2025-11-21. Next touch staged 2026-09-22, behind Bracco.
 - 2026-09-18 — Draft body re-verified, unchanged. One annotation corrected (it quoted a commitment the draft does not make). Date held at 2026-09-22 — second of three doors into 437 Madison, four days behind Bracco. **Dormant 202 days on Kenneth's own unanswered ask — 3.6x the 56-day ceiling.** Nothing sent.
-- 2026-09-25 — Gone-quiet audit: **class 2, sent / no reply past cadence** (Kenneth's 2026-02-28 check-in unanswered, 209 days) and the 09-22 re-engage also unsent. Draft REWRITTEN: "opens this month" dies 09-30; opener asserted a call the file says is unverifiable. 462 ch / 79 words by `len()`, `/pitch` SEND. Re-dated 2026-10-05. Nothing sent.
+- 2026-09-25 — Gone-quiet audit: **class 2, sent / no reply past cadence** (Kenneth's 2026-02-28 check-in unanswered, 209 days) and the 09-22 re-engage also unsent. Draft REWRITTEN: "opens this month" dies 09-30; opener asserted a call the file says is unverifiable. 409 ch / 72 words by `len()`, `/pitch` SEND. Re-dated 2026-10-05. Nothing sent.
 
 ## Notes
 

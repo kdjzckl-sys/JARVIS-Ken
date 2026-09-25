@@ -1,0 +1,95 @@
+---
+name: Destiny Hance
+network: s-and-t
+tier: vp
+entry: sourced
+role: Associate Director of Equity Research — Ladenburg Thalmann & Co. Inc.
+firm: Ladenburg Thalmann & Co. Inc. (an Osaic Advantage Company) — 640 5th Ave., 4th Floor, New York, NY 10019
+how_kenneth_knows: ""
+how_met: cold
+status: cold
+sourced: 2026-09-25
+first_touch: ""
+planned_first_touch: 2026-10-19
+last_touch: ""
+next_touch: 2026-10-19
+priority: medium
+pirate_overlap: false
+email: ""
+email_source: ""
+email_verified: ""
+email_pattern: ""
+email_pattern_basis: ""
+linkedin: https://www.linkedin.com/in/destinyahance/
+phone: ""
+inbox: ""
+channel: linkedin
+channel_source: https://www.ladenburg.com/destiny-hance
+channel_verified: verified
+channel_checked: 2026-09-25
+blocked_by: ""
+source_urls:
+  - https://www.ladenburg.com/destiny-hance
+---
+
+# Destiny Hance
+
+## Gate fields
+
+| Field | Value |
+|---|---|
+| Full name | Destiny Hance |
+| Current firm | Ladenburg Thalmann & Co. Inc., New York (640 5th Ave.) |
+| Current seat | **"Associate Director of Equity Research"** — verbatim from her own bio page on ladenburg.com, raw HTML retrieved 2026-09-25 |
+| Why-them | The bio states she joined **"as an intern in 2017"** and has been **"promoted multiple times: first to Associate, where she served for over three years, then to Senior Associate, and then Vice President"** before the current seat. Coverage per the same page: public healthcare — *"orthopedics, spine, energy delivery (stimulation, radiation), visualization, imaging, robotics, and cardiology."* The complete intern-to-director ladder at one house, written down by the firm. |
+| Source URL | https://www.ladenburg.com/destiny-hance (retrieved 2026-09-25 by fetch and again as raw bytes with curl) |
+| Channel | LinkedIn `linkedin.com/in/destinyahance` — the link is **in the raw HTML of her own firm bio page**, confirmed in the bytes, not inferred. No email is printed and none was constructed. |
+
+**Tier: `vp`.** The table maps VP / Director / ED to `vp`. Her bio says she was promoted *from*
+Vice President *to* Associate Director, so the seat is at least VP. Derived downward, no higher
+rank inferred.
+
+**Uniqueness:** `grep -ril ladenburg areas/network/contacts/ areas/network/alumni/` returned 0
+before this file was written. **New house.** No Seton Hall tie on any surface; none claimed.
+
+## Why this person matters
+
+She is equity research, not a trading desk. That is the honest limit. What makes her worth a
+door is the ladder: at one firm, the intern seat was the entry point to everything after it, and
+she can say what actually decided that. For a sophomore two years from an SA application, that
+is the question worth asking. It costs her one line and she is the rare person who has
+lived all five rungs. **Trade:** the note gives her specific attention to a path her firm chose to
+publish. It does not flatter her coverage, because Kenneth has not read her research.
+
+**Next door at this house, when this thread resolves:** a press release names **Daniel Munro,
+Vice President, Trading**. That is a real S&T seat, but the release is undated and no bio page
+resolves (`/daniel-munro` returns the homepage). He has not entered. Re-check before taking him.
+**Christopher Nolan, CFA** (Managing Director, Equity Research) is also at Ladenburg: `md`,
+one-door rule, not entered.
+
+## Draft — first touch (LinkedIn connection note). Send 2026-10-19.
+
+**Channel:** LinkedIn connection note.
+**Length, `len()`-derived against the literal string below: 288 characters, 48 words.**
+**Hook expiry: NONE.** It describes a published career history. No date, no count, no season.
+**Prerequisites to send: NONE.** The profile URL comes from her firm's own page.
+⚠ **Kenneth: "sophomore" is the SHU-calendar-correct word as of 2026-08-31. `CLAUDE.md` still says freshman.**
+
+> Destiny - cold note, no mutual. Seton Hall sophomore, math finance. Your Ladenburg bio reads intern in 2017, then associate, senior associate, VP, and now Associate Director running medtech research. One question: what did the intern do that made the firm keep her? Two years out, no ask.
+
+**Follow-up:** only if she accepts and does not reply. Send it **21 days after the actual send,
+capped at 2026-11-20**, then stop:
+
+> Destiny — thanks for connecting. If the intern question has a one-line answer, I'd take it. If not, no reply needed.
+
+If she does not accept, send nothing. A second connection request is never sent.
+
+**Why 10-19:** the collision sweep over `next_touch` shows every week in October holding 3–6
+`s-and-t` touches. 10-19 carries one (`matthew-sosland`, a different house). No other Ladenburg file
+exists.
+
+## Touchpoints
+- 2026-09-25 — Sourced from her own ladenburg.com bio (seat verbatim, LinkedIn link in the raw HTML). All five gate fields plus channel pass. Connection note drafted, 288 ch by `len()`. Staged 2026-10-19. Nothing sent.
+
+## Notes
+- Series 7, 86 and 87; BS Lynn University; MBA University of Florida (same bio page). Do not use these in a message. They are context, not hooks.
