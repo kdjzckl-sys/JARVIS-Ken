@@ -238,3 +238,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [?] 2026-09-23 18:08 -- ambient voice: "inches. I feel like a... Let it out." (ambient; no work content)
 [2026-09-24 13:35] inbox-processor ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\inbox-processor\2026-09-24T13-30-32.log) (turns=16, cost=$1.1754)
 [2026-09-24 13:53] dyno ran — JARVIS/wiki/raw/agents/dyno/routing-2026-09-24-1352.md (turns=13, cost=$1.1045)
+[2026-09-25 12:45] lambo ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\lambo\2026-09-24T13-55-34.log) (turns=13, cost=$0.6963)
