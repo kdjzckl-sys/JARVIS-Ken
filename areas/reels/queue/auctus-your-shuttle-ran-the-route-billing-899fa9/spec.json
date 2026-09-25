@@ -1,0 +1,21 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "Your shuttle ran the route. Billing didn't.",
+  "stat": {
+    "value": "Run ≠ Invoiced",
+    "label": "Completed shuttle routes matched to contract invoice",
+    "imagePrompt": "dark cinematic corporate campus shuttle bus at dusk, empty parking loop silhouette, minimal, no faces, moody violet lighting"
+  },
+  "outro": "Comment the last route that ran clean but never made it onto the contract invoice. I'll send the route-close trigger, the route-to-invoice match, and the agent that runs it. (//shuttlegap)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought they had a scheduling problem. They had a route-to-invoice seam.\nThe driver closes the route the moment the last stop clears, not at the operator's month-end contract billing run. Someone invoices the same regional tech campus six routes running after the route closes, and the route record was never missing — it was logged and sitting in the same driver's route app the whole time.\n→ @auctussystemsandops (//shuttlegap)",
+  "hashtags": [
+    "#corporatetransportation",
+    "#campusops",
+    "#opsautomation",
+    "#agenticAI",
+    "#fleetmanagement"
+  ]
+}

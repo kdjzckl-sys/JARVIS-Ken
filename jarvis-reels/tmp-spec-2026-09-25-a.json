@@ -1,0 +1,15 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "Your tech fixed the machine. Billing didn't.",
+  "stat": {
+    "value": "Repaired ≠ Invoiced",
+    "label": "Completed repair tickets matched to gym-chain invoice",
+    "imagePrompt": "dark cinematic gym equipment repair bay at night, dumbbell rack silhouette, minimal, no faces, moody violet lighting"
+  },
+  "outro": "Comment the last repair ticket that closed clean but never made it onto the invoice. I'll send the repair-completion trigger, the ticket-to-invoice match, and the agent that runs it. (//gymgap)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought they had a maintenance problem. They had a repair-to-invoice seam.\nThe tech closes the ticket the moment the machine's back online, not at the vendor's month-end billing run. Someone invoices the same regional gym chain six tickets running after the repair closes, and the repair record was never missing — it was logged and sitting in the same tech's service app the whole time.\n→ @auctussystemsandops (//gymgap)",
+  "hashtags": ["#fitnessindustry", "#gymops", "#opsautomation", "#agenticAI", "#fieldservice"]
+}

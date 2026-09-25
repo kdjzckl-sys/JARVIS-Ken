@@ -1,0 +1,21 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "Your board approved the repair. Billing didn't.",
+  "stat": {
+    "value": "Approved ≠ Invoiced",
+    "label": "Approved violation fees matched to owner invoice",
+    "imagePrompt": "dark cinematic suburban HOA clubhouse office at dusk, ledger binder silhouette, minimal, no faces, moody violet lighting"
+  },
+  "outro": "Comment the last violation that got board sign-off but never made it onto the assessment invoice. I'll send the approval trigger, the sign-off-to-invoice match, and the agent that runs it. (//hoagap)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought they had a compliance problem. They had an approval-to-invoice seam.\nThe manager closes the violation the moment the board signs off, not at the association's month-end assessment run. Someone invoices the same regional HOA portfolio five violations running after sign-off, and the approval record was never missing — it was signed and sitting in the same manager's compliance log the whole time.\n→ @auctussystemsandops (//hoagap)",
+  "hashtags": [
+    "#communitymanagement",
+    "#hoaindustry",
+    "#opsautomation",
+    "#agenticAI",
+    "#propertyops"
+  ]
+}

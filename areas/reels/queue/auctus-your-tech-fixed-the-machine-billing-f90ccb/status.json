@@ -1,0 +1,22 @@
+{
+  "id": "auctus-your-tech-fixed-the-machine-billing-f90ccb",
+  "slug": "your-tech-fixed-the-machine-billing",
+  "title": "Your tech fixed the machine. Billing didn't.",
+  "brand": "auctus",
+  "template": "stat",
+  "platforms": [
+    "linkedin",
+    "instagram"
+  ],
+  "status": "rendered",
+  "caption": "They thought they had a maintenance problem. They had a repair-to-invoice seam.\nThe tech closes the ticket the moment the machine's back online, not at the vendor's month-end billing run. Someone invoices the same regional gym chain six tickets running after the repair closes, and the repair record was never missing — it was logged and sitting in the same tech's service app the whole time.\n→ @auctussystemsandops (//gymgap)",
+  "hashtags": [
+    "#fitnessindustry",
+    "#gymops",
+    "#opsautomation",
+    "#agenticAI",
+    "#fieldservice"
+  ],
+  "createdAt": "2026-09-25T17:39:51.163Z",
+  "updatedAt": "2026-09-25T17:39:51.163Z"
+}

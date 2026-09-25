@@ -8,7 +8,7 @@
     "linkedin",
     "instagram"
   ],
-  "status": "render_failed",
+  "status": "rendered",
   "caption": "They thought they had a staffing problem. They had a visit-to-invoice seam.\nThe nurse closes the visit the moment the infusion ends, not at the office's week-end billing run. Someone invoices the same regional concierge-membership account five visits running after the visit closes, and the visit record was never missing — it was logged and sitting in the same nurse's tablet the whole time.\n→ @auctussystemsandops (//ivgap)",
   "hashtags": [
     "#mobilehealth",
@@ -17,6 +17,6 @@
     "#agenticAI",
     "#fieldservice"
   ],
-  "createdAt": "2026-09-24T16:30:55.592Z",
-  "updatedAt": "2026-09-24T16:30:55.592Z"
+  "createdAt": "2026-09-25T17:28:35.461Z",
+  "updatedAt": "2026-09-25T17:28:35.461Z"
 }
