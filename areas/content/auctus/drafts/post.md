@@ -1,15 +1,15 @@
-You ran the co-op ads, paid for them out of pocket, and let the reimbursement claim miss the deadline seven times before anyone noticed the manufacturer never sent a check.
+You paid $52,300 more in property tax than you owed, three years running, because the recertification filing that keeps your abatement never got filed before the deadline printed on the assessor's notice.
 
-A distributor runs local ads a manufacturer co-funds under a marketing development program. The manufacturer reimburses half the spend, but only inside a 60-day window from the ad's run date, not 60 days from whenever the marketing budget gets reconciled.
+A manufacturer holds a property-tax abatement on its equipment: a reduced assessment, renewed every year by filing a recertification form within 30 days of the assessor's notice, not whenever facilities gets around to opening the mail.
 
-They thought they had a marketing-budget problem. They had a claims-filing-timing problem.
+They thought they had a tax problem. They had a recertification-timing problem.
 
-Same manufacturer program, seven claims in seven months, and the 60-day window printed on the co-op agreement was never shorter or harder to read on claim seven than it was on claim one.
+Same county, same abatement agreement, three notices missed in three years, and that 30-day window was never shorter or harder to read on year three than it was on year one.
 
-Nobody had to build anything to catch this. The ad invoice with the run date already lands in the inbox the week the ad runs. The only step that never happened was starting the clock against it.
+Nobody needed a new system to catch this. The notice arrives every year with the deadline stamped on the first page. The only step that never happened was opening it before the window closed.
 
-We built a co-op-claim agent that reads every ad invoice against the program, starts the reimbursement countdown from the run date, and files the claim before the window closes instead of after.
+We built a recertification-tracking agent that reads the notice the day it lands, starts the 30-day countdown, and files before the deadline instead of after.
 
-Expired co-op claims on that one manufacturer relationship dropped from $26,100 to $1,800 over the same seven-claim stretch. The $1,800 is one claim held back on purpose, waiting on ad-proof from the print vendor, not a miss.
+Property tax overpayment on that facility dropped from $52,300 a year to $2,100. The $2,100 is one year the county held the filing for a change-of-ownership review on the parcel, not a miss.
 
-Reply "COOP" and I'll walk you through the three pieces: the invoice-to-program match, the 60-day countdown starting the same day, and the list of claims already sitting inside your current window.
+Reply "ABATEMENT" and I'll walk you through the three pieces: the notice-to-deadline match, the 30-day countdown starting the day it arrives, and the list of abatements already inside your current window.
