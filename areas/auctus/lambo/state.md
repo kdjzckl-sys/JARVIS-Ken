@@ -1160,3 +1160,32 @@ Also overdue outside top 10: Levitt-Fuirst (21d), Thalle Industries (21d), Clari
 5. **Librett Real Estate Group / KeyVest LLC** (board) — next_touch notes for both reference "Keel Phase-0 operator conversation Day 7" — signal is STALE. Keel Phase-0 formally killed 09-14 (yes=0/12 threshold). Both deals need a plain Auctus cold pitch on next touch; Keel angle must not be used.
 
 - 2026-09-24 13:23 | Daily sweep 2026-09-24. Call sheet: (1) EFK — Randy Morales 609-393-5838, meetin | slug: daily-sweep-2026-09-24-call-sheet-1-efk-randy-mo
+
+---
+## 2026-09-25 | Daily sweep (lambo autonomous)
+
+**Overdue follow-ups** — 20 explicit next_touch dates in the past. Top 10 by (stage urgency x days overdue):
+
+1. **EFK Group** — meeting, next_touch 2026-09-24, **1d overdue**. Randy Morales 609-393-5838. 09-02 meeting held; outcome still unlogged 23 days later. Call today: positive = draft proposal+SOW immediately; negative = close-lost.
+2. **Brown Harris Stevens NJ - Hoboken** — meeting, next_touch 2026-09-24, **1d overdue**. Richard Woodhold 551-655-4130 (call after 1pm). Interest confirmed 09-19; wants lead gen; proposal not yet sent. Get direct email on call, send proposal same day.
+3. **Ed Ryan Real Estate Group** — contacted, next_touch 2026-09-22, **3d overdue**. Score 89 HOT (fit 44 / intent 45). 631-647-4100. Navigate past Paige Ryan to signing DM; qualify budget+timeline. Apex sent 09-01, no reply logged (24d).
+4. **Blue Wolf Capital Partners LLC** — contacted, next_touch 2026-08-28, **28d overdue**. Fit 48 / intent 0. (212) 488-1340.
+5. **Stone-Goff Partners** — contacted, next_touch 2026-08-28, **28d overdue**. Fit 48 / intent 0. 215-805-7634 / dave@stonegoff.com.
+6. **Atlantic Westchester, Inc.** — contacted, next_touch 2026-08-28, **28d overdue**. Fit 48 / intent 0. (914) 666-2268.
+7. **The Agency Rutherford** — contacted, next_touch 2026-08-30, **26d overdue**. Fit 7 / intent 39. (201) 939-7500.
+8. **O'Neill Logistics** — contacted, next_touch 2026-08-31, **25d overdue**. Fit 48 / intent 0. 732-340-1200.
+9. **MidCap Advisors, LLC** — contacted, next_touch 2026-08-31, **25d overdue**. Fit 48 / intent 0. 212-722-6547.
+10. **CSG Partners, LLC** — contacted, next_touch 2026-09-01, **24d overdue**. Fit 48 / intent 0. (646) 867-2783.
+
+**Stale deals** — Thresholds applied: Meeting >7d = stale; Contacted >7d = stale. Sourced backlog not tracked (awaiting first touch by design).
+
+- **Meeting (2 of 2):** Both EFK Group (23d since 09-02 meeting, outcome never logged) and Brown Harris Stevens (proposal built 09-02, confirmed interest 09-19, still unsent) are stale and captured above.
+- **Contacted (221+ active):** All 244 contacted deals are stale per board (>7d since last touch). Top priority no-next_touch cohort: All Island Property Options (HOT, 37d stale, 631-565-7899), Blue Island Homes (warm, 37d, (646) 678-2875), Mission Realty (warm, 37d, 201-359-5843). June-30 wave cluster (87d stale, 7+ deals) remains structurally unworked. Structural gap unchanged: no follow-up booking discipline in the contacted pool.
+
+**Signal changes (since 2026-09-21 sweep):**
+
+1. **EFK Group** (board + log 2026-09-24) — fragment: "capture 09-02 meeting outcome (20d unlogged — CALL TODAY)." Now 23d unlogged. No new activity since 09-22 lambo note. Pipeline integrity: this is a live meeting-stage deal with zero post-meeting capture. Every day without a logged outcome is drift.
+2. **Brown Harris Stevens NJ - Hoboken** (board + log 2026-09-24) — fragment: "confirmed lead gen interest 09-19; get direct email on call." Interest reconfirmed on 09-19; proposal still unsent as of today. No new log entry since 09-22 lambo note.
+3. **VSS Capital Partners** (deal note, log 2026-09-16) — fragment: "9/18: Call back tomorrow or send an email." Jackie Jacobs (COO/CCO). Callback promised for 09-17 — now 7d elapsed with no follow-up logged. Phone 212.935.4990. No email verified on file.
+4. **Primary Venture Partners** (deal note, log 2026-09-16) — fragment: "9/18: Dialed, left voicemail." No callback received as of today (7d). Phone (425) 922-8539 (note: SEC ADV-filed number, may route to CCO/compliance, not front desk — open cautiously).
+5. **Librett RE Group / KeyVest LLC** (board, 17d overdue) — board notes still reference "Keel Phase-0 operator conversation Day 7" — that angle is dead (Keel killed 09-14). Plain Auctus pitch on next touch; Keel angle must not be used.
