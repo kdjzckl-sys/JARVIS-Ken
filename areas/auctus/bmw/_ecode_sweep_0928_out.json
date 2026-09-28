@@ -1480,7 +1480,8 @@
 "Township of Lumberton": {
 "code": "LU1362",
 "hits": [],
-"n_rows": 0
+"n_rows": 0,
+"status": 200
 },
 "Township of Lyndhurst": {
 "code": "LY4106",
@@ -1506,7 +1507,8 @@
 "Township of Manalapan": {
 "code": "MA0726",
 "hits": [],
-"n_rows": 0
+"n_rows": 0,
+"status": 200
 },
 "Borough of Manasquan": {
 "code": "MA0368",
@@ -1521,7 +1523,8 @@
 "Township of Mannington": {
 "code": "MA1835",
 "hits": [],
-"n_rows": 0
+"n_rows": 0,
+"status": 200
 },
 "Township of Mansfield": {
 "code": "MA2843",
@@ -1541,7 +1544,8 @@
 "Borough of Manville": {
 "code": "MA4094",
 "hits": [],
-"n_rows": 0
+"n_rows": 0,
+"status": 200
 },
 "Township of Maple Shade": {
 "code": "MA0445",
@@ -1566,7 +1570,8 @@
 "Borough of Matawan": {
 "code": "MA1543",
 "hits": [],
-"n_rows": 0
+"n_rows": 0,
+"status": 200
 },
 "Township of Maurice River": {
 "code": "MA4032",
@@ -1586,7 +1591,8 @@
 "Borough of Medford Lakes": {
 "code": "ME1961",
 "hits": [],
-"n_rows": 0
+"n_rows": 0,
+"status": 200
 },
 "Borough of Mendham": {
 "code": "ME0530",
@@ -1606,7 +1612,8 @@
 "Borough of Merchantville": {
 "code": "ME0068",
 "hits": [],
-"n_rows": 0
+"n_rows": 0,
+"status": 200
 },
 "Borough of Metuchen": {
 "code": "ME1460",
@@ -1637,7 +1644,8 @@
 "Borough of Milford": {
 "code": "MI0903",
 "hits": [],
-"n_rows": 0
+"n_rows": 0,
+"status": 200
 },
 "Township of Millburn": {
 "code": "MI4080",
@@ -1652,7 +1660,8 @@
 "Borough of Millstone": {
 "code": "MI4042",
 "hits": [],
-"n_rows": 0
+"n_rows": 0,
+"status": 200
 },
 "Borough of Milltown": {
 "code": "MI0642",
@@ -1679,31 +1688,38 @@
 "Township of Mine Hill": {
 "code": "MI3185",
 "hits": [],
-"n_rows": 0
+"n_rows": 0,
+"status": 200
 },
 "County of Monmouth": {
 "code": "MO4033",
 "hits": [],
-"n_rows": 0
+"n_rows": 0,
+"status": 200
 },
 "Borough of Monmouth Beach": {
 "code": "MO3812",
-"err": "('Connection aborted.', ConnectionAbortedError(10053, 'An established connection was aborted by the software in your host machine', None, 10053, None))"
+"hits": [],
+"n_rows": 0,
+"status": 200
 },
 "Township of Monroe": {
 "code": "MO0544",
 "hits": [],
-"n_rows": 0
+"n_rows": 0,
+"status": 200
 },
 "Township of Montague": {
 "code": "MO0624",
 "hits": [],
-"n_rows": 0
+"n_rows": 0,
+"status": 200
 },
 "Township of Montclair": {
 "code": "MO0769",
 "hits": [],
-"n_rows": 0
+"n_rows": 0,
+"status": 200
 },
 "Township of Montgomery": {
 "code": "MO4095",
@@ -1743,17 +1759,20 @@
 "Town of Morristown": {
 "code": "MO0747",
 "hits": [],
-"n_rows": 0
+"n_rows": 0,
+"status": 200
 },
 "Borough of Mount Arlington": {
 "code": "MO1481",
 "hits": [],
-"n_rows": 0
+"n_rows": 0,
+"status": 200
 },
 "Borough of Mount Ephraim": {
 "code": "MO0405",
 "hits": [],
-"n_rows": 0
+"n_rows": 0,
+"status": 200
 },
 "Township of Mount Holly": {
 "code": "MO1235",
@@ -1768,7 +1787,8 @@
 "Township of Mount Olive": {
 "code": "MO0360",
 "hits": [],
-"n_rows": 0
+"n_rows": 0,
+"status": 200
 },
 "Borough of Mountain Lakes": {
 "code": "MO1514",
@@ -1798,34 +1818,44 @@
 "Township of New Hanover": {
 "code": "NE1374",
 "hits": [],
-"n_rows": 0
+"n_rows": 0,
+"status": 200
 },
 "Municipal Clerks of New Jersey Desk Reference": {
 "code": "MU4129",
 "hits": [],
-"n_rows": 0
+"n_rows": 0,
+"status": 200
 },
 "NJLM Ordinance and Shared Services Library": {
 "code": "NE3548",
 "hits": [],
-"n_rows": 0
+"n_rows": 0,
+"status": 200
 },
 "Borough of New Milford": {
 "code": "NE0287",
 "hits": [],
-"n_rows": 0
+"n_rows": 0,
+"status": 200
 },
 "Borough of New Providence": {
 "code": "NE1158",
-"err": "HTTPSConnectionPool(host='ecode360.com', port=443): Max retries exceeded with url: /NE1158/laws (Caused by SSLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1081)')))"
+"hits": [],
+"n_rows": 8,
+"status": 200
 },
 "City of Newark": {
 "code": "NE4043",
-"err": "('Connection aborted.', ConnectionAbortedError(10053, 'An established connection was aborted by the software in your host machine', None, 10053, None))"
+"hits": [],
+"n_rows": 0,
+"status": 200
 },
 "Borough of Newfield": {
 "code": "NE0351",
-"err": "HTTPSConnectionPool(host='ecode360.com', port=443): Max retries exceeded with url: /NE0351/laws (Caused by SSLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1081)')))"
+"hits": [],
+"n_rows": 1,
+"status": 200
 },
 "Town of Newton": {
 "code": "NE2921",
@@ -1851,7 +1881,8 @@
 "Borough of North Caldwell": {
 "code": "NO0390",
 "hits": [],
-"n_rows": 0
+"n_rows": 0,
+"status": 200
 },
 "Borough of North Haledon": {
 "code": "NO1017",
@@ -1861,7 +1892,8 @@
 "Borough of North Plainfield": {
 "code": "NO4107",
 "hits": [],
-"n_rows": 0
+"n_rows": 0,
+"status": 200
 },
 "City of North Wildwood": {
 "code": "NO0238",
@@ -1882,12 +1914,14 @@
 "Borough of Northvale": {
 "code": "NO0335",
 "hits": [],
-"n_rows": 0
+"n_rows": 0,
+"status": 200
 },
 "Borough of Norwood": {
 "code": "NO1735",
 "hits": [],
-"n_rows": 0
+"n_rows": 0,
+"status": 200
 },
 "Township of Nutley": {
 "code": "NU0665",
@@ -1897,12 +1931,14 @@
 "Borough of Oakland": {
 "code": "OA0088",
 "hits": [],
-"n_rows": 0
+"n_rows": 0,
+"status": 200
 },
 "Borough of Oaklyn": {
 "code": "OA0494",
 "hits": [],
-"n_rows": 0
+"n_rows": 0,
+"status": 200
 },
 "Township of Ocean": {
 "code": "OC2941",
@@ -1912,12 +1948,14 @@
 "Ocean City": {
 "code": "OC4044",
 "hits": [],
-"n_rows": 0
+"n_rows": 0,
+"status": 200
 },
 "Borough of Ocean Gate": {
 "code": "OC1114",
 "hits": [],
-"n_rows": 0
+"n_rows": 0,
+"status": 200
 },
 "Borough of Oceanport": {
 "code": "OC0304",
@@ -1932,7 +1970,8 @@
 "Township of Old Bridge": {
 "code": "OL0845",
 "hits": [],
-"n_rows": 0
+"n_rows": 0,
+"status": 200
 },
 "Borough of Old Tappan": {
 "code": "OL1906",
@@ -1942,7 +1981,8 @@
 "Township of Oldmans": {
 "code": "OL1609",
 "hits": [],
-"n_rows": 0
+"n_rows": 0,
+"status": 200
 },
 "Borough of Oradell": {
 "code": "OR1088",
@@ -1972,7 +2012,8 @@
 "Borough of Paramus": {
 "code": "PA1376",
 "hits": [],
-"n_rows": 0
+"n_rows": 0,
+"status": 200
 },
 "Borough of Park Ridge": {
 "code": "PA0433",
@@ -1982,12 +2023,14 @@
 "Township of Parsippany-Troy Hills": {
 "code": "PA0882",
 "hits": [],
-"n_rows": 0
+"n_rows": 0,
+"status": 200
 },
 "City of Passaic": {
 "code": "PA1001",
 "hits": [],
-"n_rows": 0
+"n_rows": 1,
+"status": 200
 },
 "City of Paterson": {
 "code": "PA1437",
@@ -1997,17 +2040,20 @@
 "Borough of Paulsboro": {
 "code": "PA0266",
 "hits": [],
-"n_rows": 0
+"n_rows": 0,
+"status": 200
 },
 "Borough of Peapack & Gladstone": {
 "code": "PE4110",
 "hits": [],
-"n_rows": 0
+"n_rows": 0,
+"status": 200
 },
 "Borough of Pemberton": {
 "code": "PE0435",
 "hits": [],
-"n_rows": 0
+"n_rows": 0,
+"status": 200
 },
 "Township of Pemberton": {
 "code": "PE0869",
@@ -2017,7 +2063,8 @@
 "Borough of Pennington": {
 "code": "PE1744",
 "hits": [],
-"n_rows": 0
+"n_rows": 0,
+"status": 200
 },
 "Borough of Penns Grove": {
 "code": "PE0949",
@@ -2027,7 +2074,8 @@
 "Township of Pennsauken": {
 "code": "PE0635",
 "hits": [],
-"n_rows": 0
+"n_rows": 0,
+"status": 200
 },
 "Township of Pequannock": {
 "code": "PE0939",
@@ -2062,7 +2110,8 @@
 "Township of Piscataway": {
 "code": "PI0646",
 "hits": [],
-"n_rows": 0
+"n_rows": 8,
+"status": 200
 },
 "Borough of Pitman": {
 "code": "PI1553",
@@ -2077,32 +2126,38 @@
 "City of Plainfield": {
 "code": "PL4085",
 "hits": [],
-"n_rows": 0
+"n_rows": 0,
+"status": 200
 },
 "Township of Plainsboro": {
 "code": "PL1612",
 "hits": [],
-"n_rows": 0
+"n_rows": 0,
+"status": 200
 },
 "City of Pleasantville": {
 "code": "PL0754",
 "hits": [],
-"n_rows": 0
+"n_rows": 0,
+"status": 200
 },
 "Township of Plumsted": {
 "code": "PL4047",
 "hits": [],
-"n_rows": 0
+"n_rows": 0,
+"status": 200
 },
 "Township of Pohatcong": {
 "code": "PO0416",
 "hits": [],
-"n_rows": 0
+"n_rows": 0,
+"status": 200
 },
 "Borough of Point Pleasant": {
 "code": "PO0252",
 "hits": [],
-"n_rows": 0
+"n_rows": 0,
+"status": 200
 },
 "Borough of Point Pleasant Beach": {
 "code": "PO4112",
@@ -2112,16 +2167,20 @@
 "Borough of Pompton Lakes": {
 "code": "PO0300",
 "hits": [],
-"n_rows": 0
+"n_rows": 0,
+"status": 200
 },
 "City of Port Republic": {
 "code": "PO0875",
 "hits": [],
-"n_rows": 0
+"n_rows": 2,
+"status": 200
 },
 "Municipality of Princeton": {
 "code": "PR4086",
-"err": "('Connection aborted.', ConnectionAbortedError(10053, 'An established connection was aborted by the software in your host machine', None, 10053, None))"
+"hits": [],
+"n_rows": 0,
+"status": 200
 },
 "Borough of Prospect Park": {
 "code": "PR0441",
@@ -2151,7 +2210,8 @@
 "Borough of Raritan": {
 "code": "RA0205",
 "hits": [],
-"n_rows": 0
+"n_rows": 0,
+"status": 200
 },
 "Township of Readington": {
 "code": "RE0849",
@@ -2166,12 +2226,14 @@
 "Borough of Ridgefield": {
 "code": "RI0243",
 "hits": [],
-"n_rows": 0
+"n_rows": 0,
+"status": 200
 },
 "Village of Ridgefield Park": {
 "code": "RI0926",
 "hits": [],
-"n_rows": 0
+"n_rows": 0,
+"status": 200
 },
 "Village of Ridgewood": {
 "code": "RI1200",
@@ -2181,29 +2243,38 @@
 "Borough of Ringwood": {
 "code": "RI4114",
 "hits": [],
-"n_rows": 0
+"n_rows": 0,
+"status": 200
 },
 "Borough of River Edge": {
 "code": "RI1557",
-"err": "HTTPSConnectionPool(host='ecode360.com', port=443): Max retries exceeded with url: /RI1557/laws (Caused by SSLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1081)')))"
+"hits": [],
+"n_rows": 0,
+"status": 200
 },
 "Township of River Vale": {
 "code": "RI0164",
-"err": "HTTPSConnectionPool(host='ecode360.com', port=443): Max retries exceeded with url: /RI0164/laws (Caused by SSLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1081)')))"
+"hits": [],
+"n_rows": 19,
+"status": 200
 },
 "Borough of Riverdale": {
 "code": "RI0995",
-"err": "HTTPSConnectionPool(host='ecode360.com', port=443): Max retries exceeded with url: /RI0995/laws (Caused by SSLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1081)')))"
+"hits": [],
+"n_rows": 2,
+"status": 200
 },
 "Township of Riverside": {
 "code": "RI1446",
 "hits": [],
-"n_rows": 0
+"n_rows": 0,
+"status": 200
 },
 "Riverside Sewerage Authority": {
 "code": "RI1638",
 "hits": [],
-"n_rows": 0
+"n_rows": 0,
+"status": 200
 },
 "Borough of Riverton": {
 "code": "RI0487",
@@ -2218,7 +2289,8 @@
 "Township of Rochelle Park": {
 "code": "RO0961",
 "hits": [],
-"n_rows": 0
+"n_rows": 0,
+"status": 200
 },
 "Borough of Rockaway": {
 "code": "RO1087",
@@ -2233,7 +2305,8 @@
 "Borough of Rockleigh": {
 "code": "RO0434",
 "hits": [],
-"n_rows": 0
+"n_rows": 0,
+"status": 200
 },
 "Borough of Rocky Hill": {
 "code": "RO1951",
@@ -2243,12 +2316,14 @@
 "Borough of Roosevelt": {
 "code": "RO4034",
 "hits": [],
-"n_rows": 0
+"n_rows": 0,
+"status": 200
 },
 "Borough of Roseland": {
 "code": "RO4067",
 "hits": [],
-"n_rows": 0
+"n_rows": 0,
+"status": 200
 },
 "Borough of Roselle": {
 "code": "RO0497",
@@ -2258,30 +2333,38 @@
 "Borough of Roselle Park": {
 "code": "RO0437",
 "hits": [],
-"n_rows": 0
+"n_rows": 30,
+"status": 200
 },
 "Township of Roxbury": {
 "code": "RO4096",
-"err": "HTTPSConnectionPool(host='ecode360.com', port=443): Max retries exceeded with url: /RO4096/laws (Caused by SSLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1081)')))"
+"hits": [],
+"n_rows": 7,
+"status": 200
 },
 "Borough of Rumson": {
 "code": "RU4115",
-"err": "HTTPSConnectionPool(host='ecode360.com', port=443): Max retries exceeded with url: /RU4115/laws (Caused by SSLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1081)')))"
+"hits": [],
+"n_rows": 0,
+"status": 200
 },
 "Borough of Runnemede": {
 "code": "RU0329",
 "hits": [],
-"n_rows": 0
+"n_rows": 0,
+"status": 200
 },
 "Borough of Rutherford": {
 "code": "RU0183",
 "hits": [],
-"n_rows": 0
+"n_rows": 0,
+"status": 200
 },
 "Township of Saddle Brook": {
 "code": "SA0582",
 "hits": [],
-"n_rows": 0
+"n_rows": 0,
+"status": 200
 },
 "Borough of Saddle River": {
 "code": "SA0707",
@@ -2302,12 +2385,14 @@
 "Township of Sandyston": {
 "code": "SA1004",
 "hits": [],
-"n_rows": 0
+"n_rows": 0,
+"status": 200
 },
 "Township of Scotch Plains": {
 "code": "SC0174",
 "hits": [],
-"n_rows": 0
+"n_rows": 0,
+"status": 200
 },
 "Borough of Sea Bright": {
 "code": "SE1643",
@@ -2327,7 +2412,8 @@
 "Borough of Seaside Heights": {
 "code": "SE1678",
 "hits": [],
-"n_rows": 0
+"n_rows": 11,
+"status": 200
 },
 "Borough of Seaside Park": {
 "code": "SE0265",
@@ -2859,4 +2945,3 @@
 "Township of Wyckoff": {
 "code": "WY0919",
 "hits": [],
-"
