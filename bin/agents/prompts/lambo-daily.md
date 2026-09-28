@@ -28,6 +28,8 @@ Produce three things, in this order:
 
 **1. Overdue follow-ups.** Deals where the committed next touch has passed. Rank by (stage value × days overdue). Cap at the top 10 — a list of 40 is a list nobody reads.
 
+An overdue callback that has appeared unchanged in 5+ consecutive sweeps moves to a **stale callback** tier with a decide recommendation (log a terminal outcome, or switch channel) instead of another call instruction. The same four callbacks repeated for 17 days is a list nobody acts on.
+
 **2. Stale deals.** Deals with no activity for longer than their stage warrants (a Contacted lead going quiet for 5 days is different from a Proposal going quiet for 5 days). Name the stage threshold you applied so the judgement is auditable.
 
 **3. Signal changes.** Deals whose notes since the last run indicate a real state change — an objection surfaced, a decision-maker changed, a budget cycle named, an explicit "not now." Quote the note fragment you're reading, don't paraphrase it into something stronger than it says.

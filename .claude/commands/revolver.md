@@ -52,6 +52,8 @@ powershell -NoProfile -ExecutionPolicy Bypass -File bin/revolver/judge.ps1 -Eval
 ```
 Free chambers do the work; one anonymized Opus pass scores the rubric tasks. Report the deterministic pass rates and the judge scores separately — they measure different things and averaging them hides which one moved.
 
+Before a judge's stated reason moves a rank, mechanically verify any checkable fact it asserts (bytes, sections, JSON validity, length). The rubric must state that non-ASCII typography is valid output — an LLM judge has penalized valid Unicode before.
+
 ### `rank`
 `node bin/revolver/rank.mjs --eval-dir <stamp>` — stages a proposed firing order.
 

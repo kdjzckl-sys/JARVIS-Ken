@@ -18,6 +18,8 @@ The last mile, and the one that's hard to take back. `/predeploy` is the gate th
 2. Dispatch `stark` to verify env parity — every var the build needs exists in the target, no secret missing, no local-only value assumed. Mismatch = stop.
 3. Run the deploy (the target's real command — `vercel`, edge function deploy, etc.). Migrations against production run only if explicitly part of the go and confirmed separately.
 4. Post-deploy smoke check — hit the live surface, confirm the critical path works, watch for errors in the first minutes.
+   - Exit 0 means the upload succeeded, not that the change shipped. Resolve the user-facing hostname back to a deployment id and confirm it matches the new deployment and is ready.
+   - Verify as the audience: run the smoke check unauthenticated, with no cookies and no admin session. When an unprivileged probe disagrees with a privileged one, the unprivileged one wins. Re-run it before anything external claims the surface is public.
 5. Report: what shipped, the live URL, smoke-check result, and how to roll back if it goes wrong.
 
 ## Rules

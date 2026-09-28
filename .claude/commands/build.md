@@ -18,6 +18,8 @@ The builder's entry point. Ultron audits; this builds. Take a spec or a feature 
 1. Decompose the spec into vertical slices. State the slice list up front — what gets built, in what order. If it's one slice, say so and just build it (`/feature` territory — this skill is for multi-slice or spec-driven builds).
 2. Build each slice across every layer it needs, matching existing patterns. Secure by default: auth at the top of every route, parameterized queries, validate at the boundary, no secret in the client bundle, RLS policy in the same change as any new table.
 3. Run it after each slice — `rtk tsc`, `rtk lint`, the relevant test, and exercise the path (start the app or run the test). Show actual output; "should work" is not built.
+   - Before any end-to-end check, rebuild after the last source edit in one chained command (clean, build, start, test) — never reuse an earlier build. If a CLI path and the server disagree on config, prove they're running the same build before debugging either.
+   - Free the port by owner PID (`Get-NetTCPConnection`), not by process-name match. Grep the server log for its ready line and for `EADDRINUSE`, and assert one fingerprint only the new build has before taking any reading — the server you measured must be the server you built.
 4. Inventory the security-sensitive surfaces you touched — auth, payments, secrets, RLS, new third-party integration. Hand that scoped surface to Ultron via `/audit`. Ultron's pass is required; don't self-certify security.
 5. Report: what shipped, what's green (with the run output), what Ultron cleared or flagged, and the single next step. If anything is half-built, say so explicitly.
 

@@ -200,6 +200,12 @@ act of memory.
    If it fires, increment past all existing numbers and re-check (and log a
    meta-observation — it signals a parallel-session collision).
 
+   Compute the number inside the same write. Read the max, compute
+   `PROPOSED` and append in one script, with the entry text templated on
+   `${PROPOSED}` — never hardcode a number computed in an earlier tool call;
+   the gap between calls is exactly where a parallel writer lands. Step 3
+   stays as the backstop.
+
 3. *Post-write verification:* after appending, count occurrences of the
    number; if >1, a parallel writer collided between check and write —
    renumber YOUR entry to max+1. Identify your entry from your own append

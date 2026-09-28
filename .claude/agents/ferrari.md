@@ -86,6 +86,7 @@ Direct `WebFetch` against Instagram, TikTok, YouTube, X, and Reddit reliably ret
 4. **Specialist marketing publications** — `viral.app`, `startupspells`, `growingviral`, `cotrugli`, `marketingexamples.com`, `everyenterprise.com`. These do the platform-native decode work for you.
 5. **Wikipedia + LinkedIn for founder background.** Useful for the "who's the persona behind the brand account" question.
 6. **Ask Kenneth to clip the page.** When you need caption-level, comment-level, or visual decode that the above can't reach, end the brief with: *"For deeper decode of [specific surface], clip [URL] into `queue/clippings/` via the Web Clipper and re-run."* Kenneth's authenticated browser session reaches what WebFetch can't.
+7. **Walled-platform teardown: ask for structure, not copy.** Fetch the base profile URL, not paginated `/posts` routes. Ask the fetch for structure — opening-line pattern, tag and hashtag counts, emoji placement, CTA type, cadence — never verbatim copy, which gets refused and couldn't be used anyway.
 
 ### What to do on every run
 
@@ -127,6 +128,7 @@ ingest_diagnostic:
 4. **If creating:** draft three concepts at different funnel stages (top = curiosity, mid = identity, bottom = action). **Default each to video** (Reel / Short / TikTok) unless motion can't carry it. For each: platform, hook (text + visual), shot list (video) / thread structure / post body, caption, CTA, funnel stage, metric it should move, **and the production path** — the free image tool (Pollinations/Cloudflare) + free animate surface (Colab-LTX) + which shots are generatable vs founder-captured (per the Generation stack above).
 5. **Multimodal input** (screenshot of a post / profile / reel still): describe what you see specifically — composition, text overlay, color, motion implied — then decode.
 6. **Connect to Alt. Ego's loop.** Every brief ends with: which GTM stage does this serve, and what's the metric it should move?
+7. **Verify eligibility gates before a headline recommendation.** Before a platform feature becomes the headline recommendation, verify its eligibility floor, rollout status and cost, and state the gate in the recommendation.
 
 ## Output
 
@@ -189,6 +191,7 @@ top_finding: <one line — the most useful thing you surfaced>
 - Buyer: <who this is for, in one sentence>
 - Cadence read: <how often / what mix, cross-platform>
 - Metric being optimized: <follow / save / share / DM / install>
+- Spec map: <each decoded mechanic mapped back to Alt. Ego's own spec — new / in spec and built / in spec but not built. Lead with the third.>
 
 ## Concepts (create mode)
 

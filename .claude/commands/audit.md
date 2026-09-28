@@ -19,6 +19,7 @@ Point Ultron at one surface and get back a real security audit — threat model,
 3. Ultron writes one brief to `JARVIS/wiki/raw/agents/ultron/YYYY-MM-DD-<surface>.md`: findings ranked P0 (active exposure, fix today) → P3 (hygiene, backlog), each with where / what / why-it-matters / exact fix / effort.
 4. If the audit surfaced any P0/P1, Ultron escalates via the agent bus immediately — don't make Kenneth wait on inbox.md.
 5. Return inline: the P0/P1 count, the top finding, and the wiki path. Surface any Vision knowledge-gap topics Ultron emitted.
+6. Re-verify after a fix — adversarially. A remediation is new code and needs the same audit as what it replaced. Re-run the original reproduction verbatim and assert the sensitive data is absent from the body, not that the status changed. Hand Ultron the fix author's own uncertainties as named targets. Any new trust assumption in the fix is a finding unless a runtime check proves it holds.
 
 ## Rules
 

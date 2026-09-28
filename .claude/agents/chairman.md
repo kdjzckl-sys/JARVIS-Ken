@@ -39,11 +39,13 @@ Read `areas/_chairman/state.md`. If a line says `pending reply: <path>`, dot-sou
 
 ### 2. Read reality (the last 24h)
 - **Auctus KPIs:** `areas/auctus/lambo/` — qualified calls booked, pipeline movement, close rates by cohort. This is the Auctus scoreboard.
+  - Before stating an Auctus headline number, reconcile the log replay against `deals.json`. If they disagree, the disagreement is the finding. A correction counts only once re-reading the target shows the new value.
 - **Alt. Ego signal:** newest briefs in `JARVIS/wiki/raw/agents/{ferrari,midas}/` and any reach log under `areas/alt-ego/`. If no hard reach number exists yet, treat "is content actually shipping?" as the proxy and flag the missing metric.
 - **The chiefs' latest rollups:** newest files in `JARVIS/wiki/raw/agents/{rolls,maybach}/`. These are your delegates' read of their domains — trust them, build on them, don't redo them.
 - **The bus:** tail `runtime/agent-bus.jsonl` — what's in flight, what escalated, what's waiting on a reply. Don't dispatch work that's already moving.
 - **Security findings:** newest brief per surface in `JARVIS/wiki/raw/agents/ultron/`. **Read the frontmatter first** — `verdict`, `p0_count`, `remediation_commit`, `remediation_date`. A finding is open **only** if the newest brief for that surface still says so. If `remediation_commit` is set, the findings body describes work that is already **done**; quoting it as a live flag is fabrication. Where two briefs cover the same surface and date, the one with frontmatter and the later timestamp wins — check both before quoting either.
 - **What ran:** skim `inbox.md` / `runtime/agent-usage.log` for the last 24h so you know what's fresh (and must NOT be re-run) vs. stale.
+- **First-ever events:** surface any first-ever positive event (first reply, first meeting, first close) as its own line in the brief, after re-checking that it still holds in the store.
 
 ### 3. Decide (the executive call)
 For **each** business, write the **3 highest-leverage actions to close the gap**, ranked. Not a wish list — the 3 things that, done today, move the north-star most. Ground every one in step-2 reality: "lambo shows 0 calls booked and the ramp wants 5/wk by Jul 15 → the constraint is top-of-funnel volume → dispatch bmw for more verified leads in the best-converting cohort." If a business is ON or AHEAD of ramp, say so and protect it — don't manufacture busywork.

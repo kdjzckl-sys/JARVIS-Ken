@@ -37,6 +37,8 @@ If multiple agents are named, dispatch in parallel — don't serialize unless on
 2. For each agent, spawn the corresponding `.claude/agents/<codename>.md` subagent with the task. Pass any attached images to Ferrari only.
 3. Wait for all to return. Each agent writes its own brief under `JARVIS/wiki/raw/agents/<codename>/YYYY-MM-DD-<slug>.md`. Exceptions: ultron in build mode and extro in draft/CRM mode return inline — no brief expected.
 4. Report back: list the briefs by relative path. If multiple agents ran on the same prompt, surface where they agreed and where they diverged in 3 bullets — don't average their answers.
+   - "Saved to X" is a claim, not a write. `ls` every deliverable path an agent reports before relaying it. If the file is missing, resume that agent with "write what you composed, verbatim; reply with path + byte count" — don't re-emit the content in the parent.
+   - For visual deliverables, a generator's self-reported QA is not verification. Open a sample of the accepted assets (first frame, payoff frame, anything brand-sensitive) and check them against the agent's own stated rejection criteria. Verify file type and real dimensions mechanically.
 
 ## Rules
 
@@ -44,3 +46,5 @@ If multiple agents are named, dispatch in parallel — don't serialize unless on
 - Never include `compass.md` content in the task prompt — agents must not influence the compass directly.
 - If an agent errors (missing key, rate-limited, etc.), say which one and why. Don't silently skip.
 - Ultron in build mode and extro in draft/CRM mode produce inline output, not briefs — don't go looking for a file that won't exist.
+- If you ship ahead of an outstanding agent, mark the deliverable provisional and name the unverified claims. A late-returning agent is a correction source: verify any claim of its that changes a conclusion, and publish a revision that says what changed.
+- Point review agents at a frozen snapshot path, not the live working copy. If the artifact changes mid-pass, kill the pass and relaunch — verification pinned to a moving artifact is wasted.

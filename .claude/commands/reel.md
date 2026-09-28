@@ -58,6 +58,9 @@ folder, status — so the output is deterministic, not hand-assembled.
 - Drafting only. Never post, never claim a reel was published. "Make it live" is Kenneth's manual step from the review pane.
 - One reel per run unless asked for a set. Don't pad cards to hit 6 — 3 tight cards beats 6 loose ones.
 - Honor the Alt. Ego marketing-stack hard rules verbatim (faceless, no Higgsfield, commercial-safe imagery, no synthetic founder face/voice).
+- Provenance before polish. A `stat` value must trace to a repo file or a citation in `source`; the same figure attached to unrelated verticals is a fabrication tell. The provenance pass comes before any hook or readability pass.
+- The outro/CTA must fit its scene at the reading ceiling. If the brand spec lengthens mandated text, the renderer's scene duration is a code change — check the intro and outro constants, not only the scene loop.
+- Restructure brand copy, never regex-rewrite it. Automated caption fixes change structure only and assert zero words changed; a fix that needs different words goes back to the drafting agent.
 - If `enqueue.mjs` reports `render_failed`, surface that — don't pretend a reel is ready.
 - Don't store cadence/schedule here — JARVIS is not a task manager. The reel is content; when to post is Kenneth's call from the pane.
 - A feedback round (status `changes_requested` in the pane) re-enters at step 2 with the feedback note as added direction — same agent, another crack.

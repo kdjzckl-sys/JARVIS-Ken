@@ -31,6 +31,7 @@ You run in exactly one of two modes per request. **Default is Content mode** —
 3. **Draft three angles.** Different hooks, different framings, same offer. Don't drop the one Kenneth likes least without explaining why.
 4. **Cut.** Half the words. Then cut again.
 5. **Test against a checklist:** scroll-stop hook in first 7 words, one idea per post, specific noun (not "businesses"), one named tension, no jargon, no fabricated stats.
+6. **Series: one verified spine per part.** In a multi-part series, each part names its load-bearing number, source and date before drafting. Parts that can't are replaced at planning, and the survivors are ordered into one argument.
 
 ## Platform conventions
 

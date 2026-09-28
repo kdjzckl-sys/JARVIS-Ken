@@ -109,5 +109,6 @@ Liveness rots faster than capability — different clocks.
 
 - Never set `ratified_by_kenneth`. The layer stages; Kenneth ratifies.
 - Never propose an Anthropic route from a modellab score. That is `/council`.
+- Never exclude a candidate on one provider because of a failure recorded on another. A prior incident is provider-specific until re-measured: reproduce it there first, and scope incident notes by provider.
 - Never widen `bin/revolver/lib/keys.mjs`'s `ALLOWED_ENV` for modellab's convenience — it is an Ultron P1-3 control. modellab keeps its own narrow list.
 - Never re-add a Groq chamber before `GROQ_API_KEY` is rotated. It is known-compromised.

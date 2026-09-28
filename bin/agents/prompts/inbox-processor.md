@@ -17,6 +17,8 @@ You are running in autonomous mode (no human reviewer this turn). Kenneth set up
 
 These are the bulk of the backlog. Removing them is the point — do it first, in one pass.
 
+**Agent escalation lines are not automatically noise.** For escalation lines (`[Pn] <agent> escalation —`): dedupe P0/P1 lines dated within the last 7 days against `## For your task tool`, promote unmatched tasks there and new decision choices as `[DECIDE]`, then delete the raw line. P2 lines and anything older than 7 days are deleted (consistent with the stale-status hard rule below).
+
 ## Then: classify each remaining (human-authored) item
 
 Classify into one of:

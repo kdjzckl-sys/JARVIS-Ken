@@ -28,6 +28,8 @@ The second failure mode is the opposite one. Extro sits at **23 drafts / 0 sent*
    >
    > **Every packet names its resume.** Set `cv_variant` in the role frontmatter from the table in `areas/career/profile.yml` (`resume.variants`): s-and-t / pe-vc / corp-dev / finance-titled seats → FINANCE; ai / founder-edge / VC fellowships → AI FOUNDER; sales → SALES; otherwise MASTER. Run `python bin/career/cv_route.py check` before you finish and leave zero MISSING. If you deliberately diverge from the table, say why in the file.
    >
+   > **Packets must match the current resume.** Before you finish, also run `python bin/career/cv_route.py claims` and `python bin/career/cv_route.py prose`. Any packet citing a superseded number, title or claim has its `packet:` field set from `drafted` to `drafted-stale` (drafts.py only surfaces `drafted`, so it drops out of Kenneth's review folder until rebuilt). Each packet records `resume_as_of:`.
+   >
    > Then WRITE: role files under `areas/career/roles/`, the refreshed `areas/career/apply-queue.md`, and `areas/career/state.md`. Writing is the deliverable — a pass that returns prose but leaves no files behind did not happen. Finish with `python bin/career/drafts.py` so `areas/career/drafts/` carries one review file per packet — that folder is what Kenneth reads and approves; the submit click stays his."
 
 2. When the subagent returns, verify it actually wrote files. Append a marker to `areas/career/hunter/state.md`:

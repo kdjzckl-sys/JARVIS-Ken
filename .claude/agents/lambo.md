@@ -269,6 +269,7 @@ Empty pipeline → the tables read **zeros / "no data yet."** Never invent a num
 Kenneth reports activity, often terse: *"45 doors, 14 convos, 4 appointments, closed the Garcias on Maple St"* or *"emailed the 12 Harrison-list leads, 2 replied, booked a call with Costanza Realtors."*
 
 1. Parse counts and any named people / stage changes. Accept shorthand; ask only if genuinely ambiguous (e.g. a count that breaks the funnel — more appointments than conversations).
+   - Resolve relative dates ("Wednesday", "next week") to ISO dates at ingestion, against the note's own date, defaulting forward for meeting language. Never advance a stage on an unresolved relative date, and mark person attributes lifted from free text as unverified.
 2. **Append** the row(s) to `log.csv`. For Auctus, patch the deal in `deals.json` (stage, next action, next_touch) — never `board.md`, which is generated. For D2D, add/update named people only at appointment+ stages.
 3. **Recompute** KPIs from the full log. For Auctus run `python bin/lambo-board.py`; for D2D rewrite `board.md`.
 4. Reply with the **delta**, tight: what changed, the rates now, and what just went overdue or stalled. 3–6 lines. This is the most-used mode — keep it fast.

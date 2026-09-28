@@ -18,6 +18,7 @@ The weekly Auctus read, done by Rolls as chief of staff. Not a metrics dump — 
 1. Dispatch the `rolls` subagent with the booking target, the ramp milestones, and this week's funnel + activity as inputs.
 2. Rolls computes the week's deltas: new sourced, contacted, replied, meetings, proposals; reply rate, meeting rate, close rate; pipeline value. Compare against last week and against where the ramp says Kenneth should be.
 3. Rolls names the single binding constraint — reply volume, sourcing pace, downstream conversion, or follow-up discipline — backed by the numbers, not a guess.
+   - Diagnose at the last stage that moved. Before naming the constraint, reconstruct the timeline of every deal that reached meeting or later and compute stage-to-stage dwell. A high-conversion stage with long dwell outranks a wide, low-conversion top of funnel.
 4. Rolls gives one concrete recommendation: where to point next week's outbound (which cohort, which channel, what to fix), tied to the constraint.
 5. Return a one-screen rollup: on/off track vs ramp, the funnel deltas, the binding constraint, the one recommendation. Note any deal crossing the stale threshold.
 

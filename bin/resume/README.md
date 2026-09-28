@@ -279,6 +279,7 @@ the old PDF.
   - **These drift.** Re-count them before every regeneration; as of 2026-08-31 the
     shipped resumes said 860/169/960+, which were the 2026-08-27 figures, and on
     2026-09-02 they said 940+/200+/1,070+ against 972/214/1,109.
+  - **Single-record claims get a per-record assertion.** A claim that rests on one record (a won deal, a title, a named allocation) is asserted against that record before every regeneration — aggregate recounts don't catch one row flipping state, which is exactly how the Stanton line below went stale.
   - **No client has ever been signed.** Stanton Company REALTORS flipped `won` → `lost` on
     2026-09-01 and Kenneth confirmed on 09-02: "I didn't sign my first client yet." The
     "closed the first paying client" line is off every variant. What replaced it is the

@@ -78,6 +78,15 @@ this command — a diagnostic you had to remember to run.
 **An orphan is not automatically a bug.** It may genuinely belong to the kernel.
 But it should be *said*, not left blank — that is the whole point of the check.
 
+**A passing `check` proves the declarations are well-formed, not correct.**
+Spot-check declared containers whose children belong to different OSes, and
+report "the owner has no mechanism to act on this" as a separate finding.
+
+**Define "filled in" before measuring a store.** State the emptiness predicate
+first, and measure at the authorship boundary — per section or field, with
+machine-written and hand-written parts counted separately. When parallel
+auditors disagree, resolve the definition instead of voting.
+
 **SILENT and NEVER RUN are different findings.** Silent means something broke;
 never-run means it was never turned on. Don't collapse them into "not working."
 

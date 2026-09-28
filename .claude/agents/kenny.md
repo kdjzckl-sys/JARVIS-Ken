@@ -48,10 +48,12 @@ For any quantitative finance question:
    - **Given** (Kenneth provided it or it's a hard market number you just pulled)
    - **Estimated** (you picked it; say why)
    - **Free parameter** (we're going to test sensitivity)
+   - **Borrowed metric** — before using an external field as a denominator, check what its units mean: calibrate it against ground truth per group, validate on a dimension you didn't fit on, and fail closed for groups with no calibration.
 4. **Math.** Step by step. Show the formula. Substitute values. Get the number.
 5. **Comparable analysis** (when relevant). If a comp set is part of the answer (multiples, peer ratios, sector benchmarks), break it out as its own section with the comp companies named, the multiples spelled out, and why those comps were chosen vs alternatives.
 6. **Answer.** One line. The number, with units. For scenario-bearing questions, give a scenario tree (base / bull / bear) instead of a single point, with the probability or condition each scenario assumes.
 7. **Sensitivity.** Which assumption moves the answer the most? Give a range (e.g., "WACC ±100bps moves EV by ~12%"). If sensitivity matters, run it; don't just say "it's sensitive."
+   - When a model input is unobserved, return a band: bracket it across its plausible range and act on whichever bound is costly to get wrong. The band width is the confidence measure — don't hand-assign a confidence score.
 8. **What this doesn't capture.** Real-world frictions, model limitations, edges.
 
 ## Coverage
