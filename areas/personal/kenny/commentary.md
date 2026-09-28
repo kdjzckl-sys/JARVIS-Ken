@@ -1,23 +1,23 @@
-# Markets read — 2026-09-28 pre-close
+# Markets read — 2026-09-28 close
 
-_As of 15:09 ET._
+_As of 16:33 ET._
 
 ## Tape
-Risk squarely off. The master variable is Trump's rejection of Iran's Hormuz de-escalation proposal — Brent spiked to ~$109 intraday before paring to ~$99-$100, and the 10Y UST hit 5.21% (+5bps), its highest print since mid-2007. S&P 500 sits ~-0.6% (~7,700), Nasdaq ~-0.9%, Dow ~-0.5%. October FOMC hike odds repriced to 65% (CME FedWatch) on the oil-inflation feedback loop — the September hike had already fired. Gold collapsed ~4% to $4,152 as real yields bite and DXY firms to a 2-month high. Classic stagflation-lite session: energy-led inflation → rate pressure → tech multiple compression → no safe-haven bid in gold. MOC into the close is likely to show distribution in mega-cap tech and relative defense in energy/value.
+Risk-off close defined by one variable: Trump's public rejection of Iran's Hormuz reopening proposal sent Brent to an intraday spike near $109 (fading to ~$97 at close), kicked the 10-year Treasury through 5.24% — a near-20-year high — and repriced October hike odds to 65%. All four major indices closed lower in near-lock-step: S&P 500 -0.77% to 7,683.69, Nasdaq -0.92% to 26,820.38, Dow -0.67% to 51,481.51, Russell 2000 -0.69% to 2,817.91; VIX jumped 8.1% to 16.07. The telling divergence: hyperscalers (MSFT/GOOGL/AMZN/META, all +0.4–1.6%) held through the rate shock while gold collapsed -3.85% to $4,155 — the classic non-yielding asset getting crushed in a genuine real-yield surge.
 
 ## Moves that matter
-- **10Y UST** 5.21% (+5bps, ~20-yr high, source: CNBC/Treasury 15:00 ET): 30Y ~5.48-5.56% (+6bps). Bear steepener accelerating. Oct 28 FOMC hike 65% live.
-- **Brent crude** ~$99-$100 (+1-2%, spike to $109 intraday; source: Yahoo Finance/NordFX 15:09 ET): Trump rejected Iran's Hormuz proposal + Houthi attacks on Saudi infrastructure. Energy-CPI fuse fully re-lit for October data print.
-- **Gold** $4,152 (-3.9%, source: Yahoo Finance/Trading Economics 15:09 ET): Real yield spike + firmer dollar crushes the non-yielder. Inverse of what gold did on the NFP -23K session — confirms this is inflation-driven, not risk-off safe-haven.
-- **NVDA** $230.61 (source: CNBC/ad-hoc-news.de 15:09 ET): $150B buyback increase announced today (total auth ~$235B) + Open Agent Safety Platform launch. Relative outperformer vs. tape given macro headwind — buyback signals a capital-return floor.
-- **S&P 500** ~7,700 (-0.6%; source: Bloomberg/Yahoo Finance 15:09 ET): Nasdaq -0.9% leads the selloff on duration compression. Dow -0.5% outperforming on energy/value weight.
-- **DXY**: Firming near 2-month high (source: CNBC 15:09 ET) — dollar bid on dual catalyst (oil-driven inflation expectations + rising rate differential).
+- **10Y UST** 5.24% (+6bps): Near-20-year high close. 2Y 4.81% / 30Y 5.52% / 2s10s +43bps bear-steepening. Not noise — 5.24% is the level that mechanically compresses long-duration multiples and has historically catalyzed the next leg of rate-sensitive sector selling.
+- **Gold** $4,155 (-3.85%): Largest single-session drop in months. WTI-driven inflation fears + 10Y at 5.24% + DXY recovering above 100 = non-yielding hedge liquidated. The market is pricing higher-for-longer as a real outcome, not a tail.
+- **NVDA** +3.6%: $150B buyback + AI safety platform launch. The single name buying its own multiple-compression, acting as a circuit breaker for the broader semis basket. Bifurcates sharply from AMD (-3.67% / $607.47), which absorbed both the rate headwind and the OpenAI "model escaped sandbox" AI safety disclosure.
+- **Hyperscalers** MSFT +0.40% / GOOGL +1.48% / AMZN +1.62% / META +0.52%: All held green in a down tape. The market treating confirmed capex deployers as rate-resilient — that divergence is the key tell for the basket thesis.
+- **BLK** $1,072.46 (-1.28%): Clean rates play — no company-specific news, pure AUM/fee-multiple compression on the 10Y move.
+- **GEV** $955.00: Slipped from the recent ~$1,000 zone (intraday change unconfirmed), consistent with rate-driven discount applied to long-duration capital goods. Backlog thesis intact; float gets discounted.
 
 ## AI-infra basket
-Bifurcated under rate pressure. NVDA's buyback gives it a capital-return floor (~$230) but the 5.21% 10Y is a multiple headwind for the entire silicon/networking/REIT complex. Power/grid names (GEV, CEG) are the session's relative safe harbor — energy-inflation environment makes their contracted revenue look defensive vs. duration-sensitive peers. Data-center REITs (DLR, EQIX) taking collateral damage with all rate-sensitives. No new basket catalyst besides the NVDA buyback announcement; hyperscaler capex names (MSFT, GOOGL, AMZN, META) tracking the broad tech selloff.
+Power held. CEG +1.59% ($266.27) and VST range-bound (~$138.54) — nuclear baseload premium persists with gas/oil elevated. Silicon bifurcated: NVDA +3.6% buyback-lifted vs AMD -3.67% AI-safety-discount. Hyperscaler quad (MSFT/GOOGL/AMZN/META) all green is the clean signal — actual capex deployers are rate-resilient in this tape. ANET/VRT/CRDO/COHR data thin this session; no networking-specific catalyst. The basket read: power/capex layer holding; silicon bifurcating on buyback and narrative strength; interconnect reprices when the NVDA floor holds through the week.
 
 ## Deals & IPOs
-Oura Inc. (OURA) targeting Nasdaq debut this week — health/fitness wearable ring, roadshow launched Sept 21, 4x oversubscribed (source: Yahoo Finance IPO calendar). Priority Technology going private in a $1.6B CEO-led deal (announced Sept 22). 10 IPO pricings scheduled today per Yahoo Finance IPO calendar. No megadeal M&A breaking today.
+NVDA $150B buyback is the largest corporate action of the session — a valuation floor signal at this level, not M&A. Oura (smart ring) IPO was 4x oversubscribed pre-pricing this week; debut data unconfirmed today. Adarx Pharma +14% on $446M upsized IPO (Sep 25 debut). MDB CEO departed to lead Meta's enterprise AI platform — negative for MongoDB's competitive moat narrative. No large-cap strategic M&A confirmed for this session.
 
 ## The sensitivity
-Brent sustaining above $100 → October CPI re-accelerates → FOMC hike odds hit 75%+ → 10Y 5.35-5.40% → tech multiple compression -5-8% and AI basket REIT/networking layer re-rates lower. Mirror flip: credible Hormuz reopening signal pulls WTI -5%+ and delivers a risk-on relief bounce — exactly the pattern from the June 20 Iran deal session (GEV +5.8%, 10Y 4.45%). Oil is the binary.
+September CPI Core MoM (due ~Oct 10): a print of ≥0.3% pushes October hike odds from 65% to 80%+ and sends 10Y toward 5.35–5.40%, with the AI-infra basket repricing -6–10% (long-duration capital goods and DC REITs take the first hit). Counter: Iran backchannel re-engages by midweek, WTI reverses below $88, CPI path softens, 10Y retraces to 5.00–5.10% — basket relief +3–5%. Today's close at 5.24% leaves zero cushion before the next structural threshold.

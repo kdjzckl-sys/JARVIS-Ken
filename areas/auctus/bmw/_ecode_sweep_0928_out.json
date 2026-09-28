@@ -2856,7 +2856,8 @@
 "Township of West Windsor": {
 "code": "WE1666",
 "hits": [],
-"n_rows": 0
+"n_rows": 0,
+"status": 200
 },
 "Township of Westampton": {
 "code": "WE0355",
@@ -2877,12 +2878,14 @@
 "Borough of Westville": {
 "code": "WE0471",
 "hits": [],
-"n_rows": 0
+"n_rows": 0,
+"status": 200
 },
 "Borough of Westwood": {
 "code": "WE0157",
 "hits": [],
-"n_rows": 0
+"n_rows": 0,
+"status": 200
 },
 "Township of Weymouth": {
 "code": "WE1472",
@@ -2902,7 +2905,8 @@
 "City of Wildwood": {
 "code": "WI2993",
 "hits": [],
-"n_rows": 0
+"n_rows": 0,
+"status": 200
 },
 "Borough of Wildwood Crest": {
 "code": "WI0226",
@@ -2934,12 +2938,14 @@
 "Borough of Wood-Ridge": {
 "code": "WO1036",
 "hits": [],
-"n_rows": 0
+"n_rows": 0,
+"status": 200
 },
 "Borough of Woodbine": {
 "code": "WO4121",
 "hits": [],
-"n_rows": 0
+"n_rows": 0,
+"status": 200
 },
 "Township of Woodbridge": {
 "code": "WO0861",
@@ -2949,21 +2955,26 @@
 "Borough of Woodbury Heights": {
 "code": "WO0450",
 "hits": [],
-"n_rows": 0
+"n_rows": 0,
+"status": 200
 },
 "Borough of Woodcliff Lake": {
 "code": "WO0158",
 "hits": [],
-"n_rows": 0
+"n_rows": 0,
+"status": 200
 },
 "Borough of Woodland Park": {
 "code": "WO4046",
 "hits": [],
-"n_rows": 0
+"n_rows": 5,
+"status": 200
 },
 "Borough of Woodlynne": {
 "code": "WO0631",
-"err": "HTTPSConnectionPool(host='ecode360.com', port=443): Max retries exceeded with url: /WO0631/laws (Caused by SSLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1081)')))"
+"hits": [],
+"n_rows": 0,
+"status": 200
 },
 "Borough of Woodstown": {
 "code": "WO0363",
@@ -2973,7 +2984,8 @@
 "Township of Woolwich": {
 "code": "WO1602",
 "hits": [],
-"n_rows": 0
+"n_rows": 0,
+"status": 200
 },
 "Borough of Wrightstown": {
 "code": "WR1798",
@@ -2983,6 +2995,7 @@
 "Township of Wyckoff": {
 "code": "WY0919",
 "hits": [],
-"n_rows": 0
+"n_rows": 0,
+"status": 200
 }
 }

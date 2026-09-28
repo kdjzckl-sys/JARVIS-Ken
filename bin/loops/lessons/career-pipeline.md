@@ -1,7 +1,8 @@
 # Lessons
 
-<!-- reflect-artifact: apply-queue.md|67614|20260922154113 -->
+<!-- reflect-artifact: apply-queue.md|55224|20260928190745 -->
 ## Lessons (newest first)
+- [les-00009] helpful=0 harmful=0 seen=2026-09-28 [2026-09-28] Churchill (real death): a control search on TIAA's own index for `"Portfolio Analytics"` returned 11 live matches, and this requisition wasn't among them.
 - [les-00008] helpful=0 harmful=0 seen=2026-09-20 [2026-09-20] When a static employer eligibility filter is scored once and cached (e.g. `eligible: no` on a requisition ID), a lookalike requisition posted by the same employer on the same day for the same role can silently absorb that filing while itself never being enumerated - the fix demonstrated here is to key eligibility scoring on requisition ID, not on employer+role name, whenever an employer is suspected of running parallel class-year tracks of one programme.
 - [les-00007] helpful=0 harmful=0 seen=2026-09-18 [2026-09-18] A packet's own inline countdown restated a duration that was frozen at draft time and silently diverged from the always-current table above it - the fix wasn't to sync the two, but to delete the duration from the packet body entirely and leave only the close DATE (non-decaying) there, with the sole time-remaining figure computed once in the table.
 - [les-00006] helpful=0 harmful=0 seen=2026-09-13 [2026-09-13] DNS resolution through the system's default resolver can silently mask a live target as dead - the sweep flagged the Anthropic form URL as `URLError` because the ISP resolver returned a non-routable address for `form.typeform.com`, while public resolvers (1.1.1.1/8.8.8.8) returned working addresses and a direct fetch against those returned HTTP 200; treat any single-resolver DEAD verdict on a URL check as inconclusive until cross-checked against a second, independent resolver, not as evidence the link or target is down.
