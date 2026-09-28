@@ -33,6 +33,7 @@ source_urls:
   - https://www.linkedin.com/in/jason-bram-52a53810
 headline: "Manhattan rents, No. 115, and one question"
 queued_at: "2026-09-28"
+gmail_draft_at: "2026-09-28"
 ---
 
 # Jason Bram

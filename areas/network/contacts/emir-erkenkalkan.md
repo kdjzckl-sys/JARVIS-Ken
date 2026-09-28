@@ -31,6 +31,7 @@ source_urls:
   - https://www.royceinvest.com/people/emir-erkenkalkan
 headline: "RBC summer, Manning & Napier, Royce: one question"
 queued_at: "2026-09-28"
+gmail_draft_at: "2026-09-28"
 ---
 
 # Emir Erkenkalkan

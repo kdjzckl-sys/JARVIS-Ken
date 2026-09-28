@@ -32,6 +32,7 @@ source_urls:
   - https://www.sifma.org/research/statistics/research-quarterly-equity-and-related
 headline: "Options ADV +27.3% vs equities +9.9% in 2Q26"
 queued_at: "2026-09-28"
+gmail_draft_at: "2026-09-28"
 ---
 
 # Katie Kolchin, CFA

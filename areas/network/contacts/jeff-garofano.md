@@ -32,6 +32,7 @@ source_urls:
   - https://libertystreeteconomics.newyorkfed.org/2026/06/synthetic-stablecoins-and-financial-stability/
 headline: "Positive funding and the October 2025 unwind"
 queued_at: "2026-09-28"
+gmail_draft_at: "2026-09-28"
 ---
 
 # Jeff Garofano

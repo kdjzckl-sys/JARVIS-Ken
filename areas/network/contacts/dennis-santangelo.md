@@ -31,6 +31,7 @@ source_urls:
   - https://titanpartnersgrp.com/team
 headline: "Morgan Stanley, Cantor, Titan: a trader's view"
 queued_at: "2026-09-28"
+gmail_draft_at: "2026-09-28"
 ---
 
 # Dennis Santangelo

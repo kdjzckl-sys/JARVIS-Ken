@@ -34,6 +34,7 @@ source_urls:
   - https://securitytraders.org/women-in-finance/changing-the-face-of-financial-services-katie-mullen-jpmorgan-asset-management/
 headline: "Industrial engineering, then equity vol at PIMCO"
 queued_at: "2026-09-28"
+gmail_draft_at: "2026-09-28"
 ---
 
 # Katie Mullen

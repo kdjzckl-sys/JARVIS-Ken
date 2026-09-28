@@ -33,6 +33,7 @@ source_urls:
   - https://www.linkedin.com/in/elena-khoziaeva-cfa-58a54326
 headline: "Best execution versus the backtest, at Bridgeway"
 queued_at: "2026-09-28"
+gmail_draft_at: "2026-09-28"
 ---
 
 # Elena Khoziaeva, CFA

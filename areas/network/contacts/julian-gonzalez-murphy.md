@@ -32,6 +32,7 @@ source_urls:
   - https://libertystreeteconomics.newyorkfed.org/2026/04/a-closer-look-at-emerging-market-resilience-during-recent-shocks/
 headline: "Core vs Periphery EMs from a country risk seat"
 queued_at: "2026-09-28"
+gmail_draft_at: "2026-09-28"
 ---
 
 # Julian Gonzalez-Murphy

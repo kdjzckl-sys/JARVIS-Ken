@@ -33,6 +33,7 @@ source_urls:
   - https://api.brokercheck.finra.org/search/individual?query=Dirk%20Willer&wt=json
 headline: "Quant Macro versus theme calls: a Seton Hall question"
 queued_at: "2026-09-28"
+gmail_draft_at: "2026-09-28"
 ---
 
 # Dirk Willer

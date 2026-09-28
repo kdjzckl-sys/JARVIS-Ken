@@ -31,6 +31,7 @@ source_urls:
   - https://simonquickadvisors.com/wp-content/uploads/2026/03/SIMON-QUICK-ADVISORS-LLC-ADV-PART-2B.pdf
 headline: "Seton Hall '76 to HSBC's markets committee"
 queued_at: "2026-09-28"
+gmail_draft_at: "2026-09-28"
 ---
 
 # Joseph Belfatto

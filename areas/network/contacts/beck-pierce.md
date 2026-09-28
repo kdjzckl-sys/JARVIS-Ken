@@ -32,6 +32,7 @@ source_urls:
   - https://libertystreeteconomics.newyorkfed.org/2026/05/same-shock-different-roads-a-k-shaped-pattern-at-the-pump/
 headline: "The K-shaped pump paper: a Math Finance question"
 queued_at: "2026-09-28"
+gmail_draft_at: "2026-09-28"
 ---
 
 # Beck Pierce
