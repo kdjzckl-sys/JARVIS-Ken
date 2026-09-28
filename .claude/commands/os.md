@@ -13,7 +13,8 @@ Each OS has a codename, declared in its manifest's `identity` block (codename,
 tagline, why, accent): **TORQUE** (auctus) · **PRISM** (altego) · **OUTCRY**
 (career) · **ANVIL** (forge) · **BALLAST** (self). The id stays canonical
 everywhere a path, a routing record or the registry needs it. The codename is
-for people. Accept either as the argument.
+for people. Accept either as the argument. Each codename is also its own
+read-only front door: `/torque` · `/prism` · `/outcry` · `/anvil` · `/ballast`.
 
 **Consoles:** `/os` in the cockpit (:3001) lists all five; `/os/<id>` (or
 `/os/<codename>`, which redirects) is one OS: north star, live roster from

@@ -65,7 +65,7 @@
 
   "goals": ["ultralearning"],
 
-  "commands": ["habit", "deep", "explain", "learn", "learned", "book", "breakdown", "earnings"],
+  "commands": ["ballast", "habit", "deep", "explain", "learn", "learned", "book", "breakdown", "earnings"],
 
   "dashboards": ["/train", "/learn"],
 

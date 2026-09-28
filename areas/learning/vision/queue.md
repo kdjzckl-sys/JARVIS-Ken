@@ -97,7 +97,7 @@
 # Distributed rate limiting — why in-memory counters silently multiply by instance count, and the atomic token-bucket/sliding-window designs (Redis/Upstash Lua) that survive horizontal scale  [done 2026-08-12]
 # Structured logging with PII and secret redaction by construction — field allowlists vs regex scrubbing, error-response hygiene, and keeping credentials out of disk logs and stack traces  [done 2026-09-11]
 # OAuth 2.0 scope design and token lifetime as the real trust boundary — least-privilege scope selection, why an in-process `writable:false` flag is not a boundary when the refresh token holds write scope, and revocation/rotation mechanics  [done 2026-09-12]
-# Content Security Policy on the Next.js App Router — nonce-based strict-dynamic CSP, what it actually stops after output encoding, and the report-only rollout path
+# Content Security Policy on the Next.js App Router — nonce-based strict-dynamic CSP, what it actually stops after output encoding, and the report-only rollout path  [done 2026-09-13]
 # Postgres connection management under serverless/edge — PgBouncer transaction vs session pooling, prepared-statement incompatibility, and connection exhaustion in Next.js route handlers  [done 2026-09-14]
 # Algorithmic-complexity denial of service in parsers — expansion bombs, quadratic paths, and why an input-size cap is not a complexity bound; per-document budgets and wall-clock assertions as the real fix  [done 2026-09-15]
 # Scheduled-task and service-account least privilege on Windows — task ACLs, stored credential scope, script integrity on the cron surface, and what an attacker who can write one .ps1 actually gets  [done 2026-09-17]
@@ -108,3 +108,16 @@
 # Exactly-once processing for at-least-once webhook delivery — why an insert-based "claim" is not idempotency, how a claim differs from a lease, and why the acknowledgement on a duplicate must depend on whether the original attempt completed [ultron auctus-portal 2026-08-22 P1]  [done 2026-09-24]
 Forward-migration defaults in jsonb document stores — separating shape defaults from capability defaults, and the rule that an absent permission field always resolves to deny [ultron auctus-portal 2026-08-22 P1]
 What makes an e-signature survive a hostile challenge under ESIGN/UETA — which audit fields must be server-authoritative, and the signed-nonce pattern for a provable client-observed timestamp [ultron auctus-portal 2026-08-22 P2]
+
+## Auto-refilled 2026-09-28
+
+Magic-link and passwordless auth threat model — token entropy and lifetime, single-use burn vs mail-scanner prefetch, binding the link to the requesting browser, and why the inbox becomes the root of trust (Alt. Ego auth.js, Auctus portal)
+Next.js Server Actions as public POST endpoints — action-ID exposure, closure-captured values and their encryption, why every action needs its own authz + input validation, and the dead-code-elimination guarantees Next actually makes
+Cookie security attributes in depth — __Host-/__Secure- prefixes, Domain scoping and subdomain takeover, Partitioned (CHIPS), and session fixation: rotating the session identifier on every privilege change
+Timing and response-shape side channels in auth flows — user enumeration via latency and error text on login/magic-link endpoints, what timingSafeEqual does not cover (length, early return), and constant-work response design
+Postgres row locking as a concurrency primitive — SELECT ... FOR UPDATE / NOWAIT / SKIP LOCKED, advisory locks vs row locks, and building a correct job queue on Postgres without a lost or double-run job
+MCP authorization spec in depth — OAuth 2.1 for MCP servers, RFC 8707 resource indicators and audience binding, and why token passthrough turns an MCP server into a confused deputy (JARVIS MCP fleet)
+Capacitor/WebView bridge security — which native plugins web content can call, allowNavigation and remote-content risk, deep-link/custom-scheme hijacking, and what the shipped bundle leaks to a device owner (Alt. Ego mobile)
+Securing Python/Streamlit client deliverables — unauthenticated-by-default hosting, st.secrets and session-state leakage between users, unsafe deserialization (pickle/joblib), and a minimum hardening checklist for Auctus handoffs
+Postgres backup, point-in-time recovery, and restore drills — RPO/RTO as numbers, Neon branching/PITR vs pg_dump, and why an untested restore is not a backup (ties to the repo-restore wipe)
+Property-based testing and fuzzing for validators and parsers — fast-check / Hypothesis, stating invariants instead of examples, shrinking, and where it finds the bugs example-based regression tests structurally miss

@@ -192,6 +192,7 @@
     "enterprise-fortune-targets"
   ],
   "commands": [
+    "torque",
     "target",
     "enrich",
     "sequence",

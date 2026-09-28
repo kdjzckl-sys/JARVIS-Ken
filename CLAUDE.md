@@ -38,7 +38,7 @@ JARVIS is the **kernel**. Under it run five operating systems. Constitution: `os
 | **forge** | ANVIL | ship and gate what the others run on | verified increments · zero P0/P1 escapes | ultron |
 | **self** | BALLAST | keep the operator able to run all four | non-negotiables held / week | chairman *(acting)* |
 
-Codenames live in each manifest's `identity` block. The **id** stays canonical for paths, routing and the registry; the codename is for people.
+Codenames live in each manifest's `identity` block. The **id** stays canonical for paths, routing and the registry; the codename is for people. Each codename is a read-only front door: `/torque` `/prism` `/outcry` `/anvil` `/ballast` (Class C; owned by its OS).
 
 - **Owner vs operator.** Every loop and system carries `os` (whose north star it moves — ownership) and `operator` (which agent runs it — staffing). `rev-engine` is operated by stark and owned by auctus. Forge agents appear as operators throughout the other four; that is Forge doing its job, not losing its work.
 - **The kernel is never delegated.** `compass.md`, `memory.md`, `decisions/`, `board/`, `routing/`, `goals/`, `journal/`, `wiki/`, `inbox.md`. An OS reads the compass; it does not edit it. It proposes a decision; it does not append one.

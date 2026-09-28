@@ -49,7 +49,7 @@
 
   "goals": ["altego-content"],
 
-  "commands": ["altego", "drop", "growth-loop", "landscape", "positioning", "raise", "reel", "posted", "mobile"],
+  "commands": ["prism", "altego", "drop", "growth-loop", "landscape", "positioning", "raise", "reel", "posted", "mobile"],
 
   "dashboards": ["/reels", "/studio"],
 
