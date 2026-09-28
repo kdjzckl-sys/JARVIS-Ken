@@ -32,6 +32,7 @@ source_urls:
   - https://comptroller.nyc.gov/newsroom/newsletter/new-york-by-the-numbers-monthly-economic-and-fiscal-outlook-no-115-july-2026/
 headline: "The budget side of New York by the Numbers"
 queued_at: "2026-09-28"
+gmail_draft_at: "2026-09-28"
 ---
 
 # Krista Olson

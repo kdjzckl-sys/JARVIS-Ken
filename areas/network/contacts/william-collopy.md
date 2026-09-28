@@ -33,6 +33,7 @@ source_urls:
   - https://www.royceinvest.com/people/william-collopy
 headline: "Allianz distribution into Royce research"
 queued_at: "2026-09-28"
+gmail_draft_at: "2026-09-28"
 ---
 
 # William M. Collopy

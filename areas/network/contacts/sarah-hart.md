@@ -32,6 +32,7 @@ source_urls:
   - https://www.shu.edu/news/celebrating-the-class-of-2026.html
 headline: "Hall Street Fund, three years behind you"
 queued_at: "2026-09-28"
+gmail_draft_at: "2026-09-28"
 ---
 
 # Sarah Hart

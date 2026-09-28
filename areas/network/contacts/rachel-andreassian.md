@@ -33,6 +33,7 @@ source_urls:
   - https://fixtrading.org/event/americas2026/
 headline: "Rutgers to Barclays to stock loan: one question"
 queued_at: "2026-09-28"
+gmail_draft_at: "2026-09-28"
 ---
 
 # Rachel Andreassian

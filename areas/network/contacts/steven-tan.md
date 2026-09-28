@@ -32,6 +32,7 @@ source_urls:
   - https://www.virtus.com/investment-partners/westchester-capital-management-llc
 headline: "Dresdner M&A to merger arb: one question"
 queued_at: "2026-09-28"
+gmail_draft_at: "2026-09-28"
 ---
 
 # Steven V. Tan

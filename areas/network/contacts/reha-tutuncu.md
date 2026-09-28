@@ -33,6 +33,7 @@ source_urls:
   - https://math-finance.cims.nyu.edu/team/petter-n-kolm/
 headline: "Which chapter of the optimization book broke first?"
 queued_at: "2026-09-28"
+gmail_draft_at: "2026-09-28"
 ---
 
 # Reha Tutuncu

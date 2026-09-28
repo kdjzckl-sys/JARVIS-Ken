@@ -2,6 +2,18 @@
 
 > One block per weekly steer. Newest on top. What the fleet should produce against next week, and why — grounded in that week's results. Workers read this for intent; the watchlist/queue carry the literal picks.
 
+## 2026-09-28: MANDEM is closed. There's no alternative channel. Prep the reels, fix the plumbing.
+
+**Focus.** Bugatti and ferrari each confirmed that MANDEM is a page with no product behind it: no store listing, no funnel, no script tags, no MX record. The "store/word of mouth instead of content" branch is closed, and nothing has replaced it. Focustown (+7.2% ratings in 8 days, social presence as accountability) is now the one live test of whether a Brotherhood-adjacent loop grows and where that growth comes from. Bugatti maps the product and funding (Wed). Ferrari decodes the content trail (Thu). The two cross-check, the same way they did on MANDEM.
+
+**Ferrari's second job this week is prep, not research.** It drafts the 41 overlay lines (Erly rule: one static top-third sentence, framed as a grievance, same stem across all 41, text-and-cover only) so that Option 3 on Kenneth's open question takes no work the day he answers. These are drafts only.
+
+**What midas produces against, once it has a trigger.** It can't run right now. There's no `JARVIS-Agent-Midas` task, and autoresearch skips it for `brief_too_old`, which is a deadlock. When stark fixes that, the first midas job is the posting sequence for reels 1–10 using ferrari's overlay lines. For each reel: overlay line, cover frame, caption, first-comment prompt, and a send-first CTA. The metric to instrument is **sends per reach**, not follows. Don't invent new concepts until the first ten are posted.
+
+**What pagani produces against.** Nothing new. Once midas lands a brief, the watcher fires pagani for cover frames and the overlay text layer on already-rendered files. That's no regeneration and no human figures, with QA at full size, never on a contact sheet (the 09-08 rule, which until now lived only in `pagani/state.md`).
+
+**Bugatti.** Top of the list: Focus Town, then Habit Doom. If a run can't finish, it writes what it has, logs `partial` with the reason, and never asks for a "go."
+
 ## 2026-08-16 — The wedge passed two falsification tests. The channel is still at zero. Stop researching positioning.
 
 **The positioning question is closed for now, and it closed in Alt. Ego's favour — twice, independently.** Bugatti's 08-12 proov teardown ran the 07-29 re-anchor's own falsification test and returned a clean negative: proov is a ten-week-old single Next.js page on Vercel with one API route, run by one private German individual with no company, no VAT ID, no app on either store, a six-member Discord named PEEKABOO, a TikTok handle that does not exist, and a hero "screenshot" that is a Strava screen with a mockup pasted on it. Its own GDPR disclosure names two processors and "email address" as the sole data category — a live photo-vote beta cannot lawfully sit behind that. Peer-attested group status at scale is **vacant**. Separately, bugatti's 08-08 Google Health Coach map found the biggest possible incumbent walking into the AI-accountability wedge *and deleting its entire social/status layer on the way in* — badges, groups, community feed, DMs, custom identity, all removed, none restored by the 39-item post-backlash roadmap. Read those together: AI guidance is now commodity (Google gives it away at $0 to Pro/Ultra), and the status/social layer Alt. Ego is built on was just vacated by the one player who could have owned it by default.

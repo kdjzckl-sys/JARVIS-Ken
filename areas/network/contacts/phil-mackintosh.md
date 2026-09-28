@@ -33,6 +33,7 @@ source_urls:
   - https://tower-research.com/seminar-recap-market-structure-and-trading-trends-with-nasdaqs-phil-mackintosh/
 headline: "From KPMG chartered accountant to Nasdaq"
 queued_at: "2026-09-28"
+gmail_draft_at: "2026-09-28"
 ---
 
 # Phil Mackintosh

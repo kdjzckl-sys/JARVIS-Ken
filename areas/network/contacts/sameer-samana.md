@@ -33,6 +33,7 @@ source_urls:
   - https://www.wellsfargoadvisors.com/research-analysis/strategists/sameer-samana.htm
 headline: "Fixed income trader to equity strategist"
 queued_at: "2026-09-28"
+gmail_draft_at: "2026-09-28"
 ---
 
 # Sameer Samana, CFA

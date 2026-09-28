@@ -32,6 +32,7 @@ source_urls:
   - https://www.shu.edu/business/capital-markets-colloquium.html
 headline: "Seton Hall '29, writing to a Seton Hall '17"
 queued_at: "2026-09-28"
+gmail_draft_at: "2026-09-28"
 ---
 
 # Vina (Tailor) Reddy

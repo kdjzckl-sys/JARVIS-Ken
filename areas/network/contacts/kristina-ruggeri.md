@@ -32,6 +32,7 @@ source_urls:
   - https://www.argusresearch.com/AboutUs/OurPeople.aspx
 headline: "Industrials at Argus, and conflicting signals"
 queued_at: "2026-09-28"
+gmail_draft_at: "2026-09-28"
 ---
 
 # Kristina Ruggeri
