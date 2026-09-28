@@ -301,4 +301,5 @@ One line per autonomous run. Newest at bottom.
 - 2026-09-25 12:41 | midday read: 10Y 5.12% sticky above 5%, bear flattening (2s10s +22bps from +34bps Sep 23), Brent $105.30 easing from $108+ high, LLY +2.68% FDA Onswik, GEV +1.42% power/grid leads AI-infra, gold $4,265 (-0.55%) real-yield suppressed | slug: markets-midday
 - 2026-09-25 18:15 | podcast read: regulatory/structural plumbing repricing faster than assets — policy risk not beta (Spotify index frozen at 2026-07-06, 21st consecutive stale pull) | slug: markets-podcast
 - 2026-09-28 12:50 | midday read: Trump-Xi tariff underwhelm + Brent $107 + 10Y 5.21% through re-rating threshold; NVDA $150B buyback lone circuit breaker | slug: markets-midday
+- 2026-09-28 15:09 | preclose read: Trump rejects Hormuz deal, Brent $99+ (spike $109), 10Y 5.21% 20-yr high, S&P -0.6%/Nasdaq -0.9%, NVDA $150B buyback floor, Oct hike 65% | slug: markets-preclose
 - 2026-09-28 18:15 | podcast read: regulatory/structural plumbing repricing faster than assets — governance forks, MiCA venue-share, AI-model whitelist regime parallel | slug: markets-podcast
