@@ -2717,27 +2717,32 @@
 "Borough of Victory Gardens": {
 "code": "VI4119",
 "hits": [],
-"n_rows": 0
+"n_rows": 0,
+"status": 200
 },
 "City of Vineland": {
 "code": "VI0225",
 "hits": [],
-"n_rows": 0
+"n_rows": 0,
+"status": 200
 },
 "Borough of Waldwick": {
 "code": "WA0296",
 "hits": [],
-"n_rows": 0
+"n_rows": 0,
+"status": 200
 },
 "Township of Wall": {
 "code": "WA1959",
 "hits": [],
-"n_rows": 0
+"n_rows": 0,
+"status": 200
 },
 "Borough of Wallington": {
 "code": "WA1327",
 "hits": [],
-"n_rows": 0
+"n_rows": 16,
+"status": 200
 },
 "Borough of Wanaque": {
 "code": "WA0388",
@@ -2747,7 +2752,8 @@
 "Township of Wantage": {
 "code": "WA4089",
 "hits": [],
-"n_rows": 0
+"n_rows": 0,
+"status": 200
 },
 "Township of Warren": {
 "code": "WA4051",
@@ -2767,7 +2773,8 @@
 "Borough of Watchung": {
 "code": "WA0392",
 "hits": [],
-"n_rows": 0
+"n_rows": 0,
+"status": 200
 },
 "Township of Waterford": {
 "code": "WA0490",
@@ -2793,17 +2800,20 @@
 "Borough of Wenonah": {
 "code": "WE0212",
 "hits": [],
-"n_rows": 0
+"n_rows": 0,
+"status": 200
 },
 "Township of West Amwell": {
 "code": "WE0827",
 "hits": [],
-"n_rows": 0
+"n_rows": 0,
+"status": 200
 },
 "Township of West Caldwell": {
 "code": "WE0897",
 "hits": [],
-"n_rows": 0
+"n_rows": 0,
+"status": 200
 },
 "Borough of West Cape May": {
 "code": "WE4103",
@@ -2813,12 +2823,14 @@
 "Township of West Deptford": {
 "code": "WE0745",
 "hits": [],
-"n_rows": 0
+"n_rows": 0,
+"status": 200
 },
 "Borough of West Long Branch": {
 "code": "WE4027",
 "hits": [],
-"n_rows": 0
+"n_rows": 15,
+"status": 200
 },
 "Township of West Milford": {
 "code": "WE2651",
@@ -2828,7 +2840,8 @@
 "Town of West New York": {
 "code": "WE0486",
 "hits": [],
-"n_rows": 0
+"n_rows": 0,
+"status": 200
 },
 "Township of West Orange": {
 "code": "WE2734",

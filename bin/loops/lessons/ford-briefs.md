@@ -1,6 +1,6 @@
 # Lessons
 
-<!-- reflect-artifact: 2026-09-21-stoicism-vs-existentialism-agency.md|42182|20260921142825 -->
+<!-- reflect-artifact: 2026-09-28-bayesian-reasoning-decision-discipline.md|24948|20260928175343 -->
 ## Lessons (newest first)
 - [les-00007] helpful=0 harmful=0 seen=2026-09-21 [2026-09-21] Dossiers built around a principal's public reversal on a philosophical/theoretical position should quote the reversal with a page-cited primary source at the exact point it's invoked, not just assert "X changed their mind" - evidenced by the Sartre 1943->1960 reversal, which is backed by two page-cited quotes from the *Critique of Dialectical Reason* ("p. 578" and "p. 332") placed directly where the reversal claim is made, rather than a general citation to the book.
 - [les-00006] helpful=0 harmful=0 seen=2026-09-21 [2026-09-21] For dossiers built to support a cold approach or pitch to a specific person, name the plausible-sounding factual traps that would mark the writer as having skipped diligence to an insider recipient - not just get the facts right, call out the trap explicitly - evidenced by the "Two geography traps" section, which flags "Crystal Bridges is named for Crystal Spring, not quartz" and "Ozark is not Ouachita" as errors that would themselves "mark the writer as someone who did not read the FAQ," rather than folding those facts silently into the narrative prose.
