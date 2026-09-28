@@ -32,6 +32,7 @@ source_urls:
   - https://www.silvercrestgroup.com/economic-review-august-2026/
 headline: "Your August 2026 Review: +9.1% beats, +2.8% moves"
 queued_at: "2026-09-28"
+gmail_draft_at: "2026-09-28"
 ---
 
 # Robert R. Teeter

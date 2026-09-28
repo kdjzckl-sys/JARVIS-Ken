@@ -31,6 +31,7 @@ source_urls:
   - https://www.conference-board.org/research/labor-markets-briefs/jobs-report-insights-june-2026
 headline: "57k, three sectors: late-cycle or not?"
 queued_at: "2026-09-28"
+gmail_draft_at: "2026-09-28"
 ---
 
 # Yelena Shulyatyeva

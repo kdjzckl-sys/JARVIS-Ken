@@ -1,0 +1,21 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "Your yacht sold. The commission didn't split.",
+  "stat": {
+    "value": "Sold ≠ Settled",
+    "label": "Closed consignment boat sales matched to a released seller payout",
+    "imagePrompt": "dark cinematic marina at night, a yacht for sale at the dock under dim pier lighting, minimal, no faces, moody violet lighting"
+  },
+  "outro": "Comment the last consignment sale that closed but sat unsplit. I'll send the closing trigger, the payout match, and the agent that runs it. (//brokergap)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought they had a paperwork problem. They had a closing-to-payout seam.\nThe broker signs the bill of sale the moment the buyer's funds clear, not at the brokerage's month-end settlement run. Someone releases that consignor's payout seven closings running after sign-off, for the same regional yacht club's brokerage desk, and the sale was never missing — it was signed and sitting in the same closing binder the whole time.\n→ @auctussystemsandops (//brokergap)",
+  "hashtags": [
+    "#yachtbrokerage",
+    "#boatbrokers",
+    "#opsautomation",
+    "#agenticAI",
+    "#marinesales"
+  ]
+}

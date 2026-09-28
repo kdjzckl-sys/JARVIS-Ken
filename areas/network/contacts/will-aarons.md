@@ -31,6 +31,7 @@ source_urls:
   - https://libertystreeteconomics.newyorkfed.org/2026/07/effect-of-tariffs-on-u-s-small-businesses/
 headline: "Tariff pass-through in NJ small businesses"
 queued_at: "2026-09-28"
+gmail_draft_at: "2026-09-28"
 ---
 
 # Will Aarons

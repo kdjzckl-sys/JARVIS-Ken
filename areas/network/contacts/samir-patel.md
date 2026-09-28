@@ -33,6 +33,7 @@ source_urls:
   - https://podcasts.apple.com/us/podcast/alpha-exchange/id1442284870
 headline: "Your June Alpha Exchange episode, one question"
 queued_at: "2026-09-28"
+gmail_draft_at: "2026-09-28"
 ---
 
 # Samir Popatlal Patel

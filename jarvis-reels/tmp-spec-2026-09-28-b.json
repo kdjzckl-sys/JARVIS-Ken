@@ -1,0 +1,21 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "Your setup passed. Billing waited on the CO.",
+  "stat": {
+    "value": "Set ≠ Invoiced",
+    "label": "Completed manufactured-home setups matched to a released final invoice",
+    "imagePrompt": "dark cinematic manufactured home lot at dusk, a home mid-setup on piers with a crew truck nearby, minimal, no faces, moody violet lighting"
+  },
+  "outro": "Comment the last home setup that passed but sat unbilled behind the CO. I'll send the setup-sign-off trigger, the CO match, and the agent that runs it. (//setupgap)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought they had a permitting problem. They had a setup-to-invoice seam.\nThe crew levels and skirts the home the moment the final walk sign-off happens, not at the company's month-end billing run. Someone releases that buyer's final invoice five setups running after sign-off, for the same regional manufactured-home community developer, and the CO was never missing — it was signed and sitting in the same crew lead's tablet the whole time.\n→ @auctussystemsandops (//setupgap)",
+  "hashtags": [
+    "#manufacturedhousing",
+    "#mobilehomesetup",
+    "#opsautomation",
+    "#agenticAI",
+    "#fieldservice"
+  ]
+}

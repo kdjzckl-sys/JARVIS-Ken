@@ -32,6 +32,7 @@ source_urls:
   - https://scr.zacks.com/research-reports/companies-by-analyst/senior-analyst--Tom-Kerr-CFA/default.aspx
 headline: "DFNS: a DCF with no history to anchor it"
 queued_at: "2026-09-28"
+gmail_draft_at: "2026-09-28"
 ---
 
 # Tom Kerr, CFA
