@@ -270,3 +270,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-09-28 18:32] kenny FAILED — no deliverable at areas\personal\kenny\podcast-brief.md (cost $0.36, turns=6, see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\kenny\2026-09-28T18-29-45.log)
 [2026-09-28 18:35] Vision->Ultron (Wire 2): 2026-09-28-forward-migration-defaults-absent-permission-deny applies to auctus, alt-ego, jarvis - consider a focused mini-audit for this class. Brief: JARVIS/wiki/raw/agents/vision/2026-09-28-forward-migration-defaults-absent-permission-deny.md
 [2026-09-28 18:36] vision ran — JARVIS/wiki/raw/agents/vision/2026-09-28-forward-migration-defaults-absent-permission-deny.md (turns=15, cost=$2.8598)
+- [morning-digest] JARVIS/wiki/raw/agents/chairman/morning-digest-2026-09-28.md — overnight fleet rollup
