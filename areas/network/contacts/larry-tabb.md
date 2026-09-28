@@ -29,6 +29,8 @@ email_source: ""
 email_verified: ""
 source_urls:
   - https://www.johnlothiannews.com/bloomberg-intelligences-tabb-sees-ai-reshaping-research-record-volumes-rewriting-market-rules/
+headline: "Liquidity gets liquidity, and the overnight session"
+queued_at: "2026-09-28"
 ---
 
 # Larry Tabb
@@ -167,3 +169,25 @@ said, and do not convert it into a meeting ask.
 - **Re-verify the seat before sending.** If a first-party Bloomberg page becomes
   retrievable before 2026-09-29, record the string. If the seat has moved, the quote
   hook still works — that is the advantage of quoting rather than titling.
+
+## Draft - first touch (volume batch, 2026-09-28)
+
+**Subject:** Liquidity gets liquidity, and the overnight session
+
+**Personal hook:** His verbatim 'liquidity gets liquidity' remark on 24-hour US trading at FIA Global Cleared Markets, April 2026.
+
+**Hook source:** https://www.johnlothiannews.com/bloomberg-intelligences-tabb-sees-ai-reshaping-research-record-volumes-rewriting-market-rules/ (retrieved 2026-08-31)
+
+**VERIFY:** Title is trade-press only (Bloomberg bio 403s), so the note names the firm but not his title. Address is a pattern guess (ltabb@bloomberg.net, LOW confidence, never observed). A LinkedIn note (2026-09-29) exists in this file: one channel only.
+
+```
+Larry -
+
+At FIA's Global Cleared Markets conference in April you said "liquidity gets liquidity" about London and Europe wanting to trade the US complex around the clock. I'm a Seton Hall sophomore in Math Finance, and 24-hour trading is the change I'd most like to understand from the Bloomberg Intelligence side.
+
+Does a longer session genuinely spread volume, or does it still pile into the same few hours with a thin tail overnight?
+
+Curious which way you'd bet.
+
+Kenneth
+```

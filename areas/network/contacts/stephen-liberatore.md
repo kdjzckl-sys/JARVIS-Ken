@@ -30,6 +30,7 @@ email_verified: ""
 source_urls:
   - https://fiasi.org/the-nuclear-renaissance-financing-the-global-expansion/
   - https://fiasi.org/events/event/2026-09-25-the-nuclear-renaissance-financing-the-global-expansion-2/
+headline: "FIASI's nuclear panel: tenor versus sponsor"
 ---
 
 # Stephen M. Liberatore, CFA
@@ -189,3 +190,23 @@ stand.
 > pricing the sponsor. If there's a short answer, I'd take it.
 >
 > Kenneth
+
+## Draft - first touch (volume batch, 2026-09-28)
+
+**Subject:** FIASI's nuclear panel: tenor versus sponsor
+
+**Personal hook:** Panelist, FIASI 'The Nuclear Renaissance: Financing the Global Expansion', Panel II 'Assessment of Material ESG Considerations', 2026-09-25, Fordham, for Nuveen.
+
+**Hook source:** https://fiasi.org/the-nuclear-renaissance-financing-the-global-expansion/
+
+**VERIFY:** Title CONTESTED between two sources (Senior Managing Director vs Portfolio Manager); body names no title - keep it that way. Address stephen.liberatore@nuveen.com is a pattern, MEDIUM confidence, never observed. File also holds a LinkedIn post-event note staged 2026-10-02; send one channel, not both. Body says Kenneth did not attend.
+
+```
+Stephen -
+
+I read the agenda for FIASI's September 25 session on financing the nuclear buildout, where you were on the panel on material ESG considerations for Nuveen. I didn't attend, so this comes from the agenda, not the room.
+
+Can a fifteen-year construction program really be underwritten in a bond that has to price today, or is the market mostly pricing the sponsor behind it? I'm a Math Finance sophomore at Seton Hall and couldn't settle it on my own.
+
+Kenneth
+```

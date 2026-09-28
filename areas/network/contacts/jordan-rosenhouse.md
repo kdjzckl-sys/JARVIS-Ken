@@ -30,6 +30,7 @@ email_verified: ""
 blocked_by: michael-gormally.md
 source_urls:
   - https://www.pgim.com/us/en/institutional/about/biographies/fixed-income/jordan-rosenhouse.html
+headline: "Four seats at PGIM, EM to CLO tranches"
 ---
 
 # Jordan Rosenhouse
@@ -164,3 +165,23 @@ kinship), and does not reference the internship program.
 - **No Seton Hall tie exists at PGIM** in any of the 516 bios retrieved. The NJ-school
   angle (Rutgers, TCNJ) is the closest available and is weaker — **do not overstate it,
   and the draft above deliberately does not use it.**
+
+## Draft - first touch (volume batch, 2026-09-28)
+
+**Subject:** Four seats at PGIM, EM to CLO tranches
+
+**Personal hook:** His PGIM bio: supported EM portfolio managers, moved to Securitized Products in the Portfolio Analysis Group, now Junior PM on CLO Tranche Investing; joined 2018.
+
+**Hook source:** https://www.pgim.com/us/en/institutional/about/biographies/fixed-income/jordan-rosenhouse.html
+
+**VERIFY:** ORDERING HOLD: blocked_by michael-gormally.md (PGIM treated as one house; ken-dsouza.md is also PGIM in this batch). Address jordan.rosenhouse@pgim.com is a pattern, MEDIUM confidence, never observed; file notes PGIM publishes essentially no personal emails and said not to construct one. File also holds a LinkedIn note (held); send one channel, not both. Rutgers deliberately not mentioned.
+
+```
+Jordan -
+
+Your PGIM bio reads like four jobs: supporting the EM portfolio managers, then the Portfolio Analysis Group, then Securitized Products, and now junior PM on CLO tranche investing. I'm a Math Finance sophomore at Seton Hall, and Newark is the nearest real markets floor to me, which is part of why I noticed.
+
+Did PAG create that mobility, or did you have to ask for every move? Even a one-line answer helps.
+
+Kenneth
+```

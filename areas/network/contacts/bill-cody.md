@@ -30,6 +30,8 @@ email_verified: ""
 blocked_by: kimberly-unger.md
 source_urls:
   - https://stany.org/board
+headline: "Sales coverage at Cboe vs the trading half"
+queued_at: "2026-09-28"
 ---
 
 # Bill Cody
@@ -102,3 +104,27 @@ August, it is a student who hasn't done the work.
   wrong in front of its president is an unforced error.
 - Cboe is an exchange operator, not a bank or an asset manager. Do not describe
   him as being "on a desk."
+
+## Draft - first touch (volume batch, 2026-09-28)
+
+**Subject:** Sales coverage at Cboe vs the trading half
+
+**Personal hook:** His seat: Director of Sales & Institutional Relationship Management at Cboe Global Markets -- the sales half of S&T the CRM otherwise lacks.
+
+**Hook source:** https://stany.org/board (Gate fields / Why-them)
+
+**VERIFY:** ORDERING HOLD in file: blocked_by kimberly-unger.md; file sequence Unger -> Sellitto -> Cody, and its condition 2 (open with something learned from an earlier conversation) is NOT met by this draft. Do not describe him as 'on a desk' and do not mix up his STANY President role with Unger's CEO role (neither is used here). Address is a guessed pattern, HIGH confidence.
+
+```
+Bill -
+
+Most of the markets people I have read about sit on the trading side. Your seat, running sales and institutional relationship management at Cboe, is the other half, and it is the half nobody explains to students.
+
+I'm a Math Finance sophomore at Seton Hall and, until recently, assumed S&T was one job.
+
+From where you sit, what tells you early that someone belongs in sales coverage rather than trading?
+
+Two lines would settle an argument I'm having with myself.
+
+Kenneth
+```

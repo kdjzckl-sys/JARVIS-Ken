@@ -27,6 +27,8 @@ email_pattern_basis: "jpmorgan published format (medium confidence), constructed
 inbox: ""
 channel_checked: ""
 source_urls: []
+headline: "The Friday call I cancelled last November"
+queued_at: "2026-09-28"
 ---
 
 # Anthony Rizzo
@@ -196,3 +198,27 @@ That message asked a trader who had already cleared a Friday morning for **anoth
 time commitment, named no reason, and referenced nothing that had happened between them.
 **The draft above asks for one line and opens by admitting the no-show.** That is the difference the
 gate is measuring.
+
+## Draft - first touch (volume batch, 2026-09-28)
+
+**Subject:** The Friday call I cancelled last November
+
+**Personal hook:** The thread itself: he replied in 11 minutes on 2025-11-24, agreed an 11am Friday call, Kenneth cancelled on the day and never sent the promised times. Seat is his own LinkedIn-stated Cross Asset Derivatives Trader at J.P. Morgan.
+
+**Hook source:** Kenneth's LinkedIn export (## The thread -- verbatim); role from frontmatter
+
+**VERIFY:** WARM-LAPSED, not cold. The verified channel is the existing 1st-degree LinkedIn thread -- prefer sending the LinkedIn version already in the file over this email. Email is a guessed pattern, MEDIUM confidence. Seat is LinkedIn-only, not in BrokerCheck -- do not over-claim it. Note: the older LinkedIn draft says he cancelled 'two days before'; the thread shows the cancel came at 16:12 on the Friday itself, so that line is wrong -- this email says 'on the day'. Do not also send both versions.
+
+```
+Anthony -
+
+Last November you offered me a Friday call, I backed out on the day, said I would send new times, and never did. That was on me.
+
+I'm a sophomore now, still aiming at markets, and covering a sector on Seton Hall's student fund.
+
+One question either way, since you trade cross-asset derivatives at J.P. Morgan: what separates a student who reads about the desk from one a desk would actually take?
+
+Blunt is fine.
+
+Kenneth
+```

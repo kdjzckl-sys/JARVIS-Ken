@@ -30,6 +30,8 @@ email_verified: ""
 source_urls:
   - https://www.iex.io/about/leadership/john-ramsay
   - https://stany.org/Speaker_Bios_Annual_Conference_2025
+headline: "Square Edge 2019: the 1,800% markup, seven years on"
+queued_at: "2026-09-28"
 ---
 
 # John Ramsay
@@ -167,3 +169,25 @@ not a new ask.
   location. First-party page does not state a city but the 646 main line and NYSE
   conference appearances are consistent with NY. Do not assert a specific office
   address.
+
+## Draft - first touch (volume batch, 2026-09-28)
+
+**Subject:** Square Edge 2019: the 1,800% markup, seven years on
+
+**Personal hook:** His 2019 IEX Square Edge piece putting market-data markups up to 1,800% and connectivity past 4,000%.
+
+**Hook source:** https://www.iex.io/article/iex-is-all-in-on-pricing-transparency (retrieved 2026-08-10)
+
+**VERIFY:** Address is a pattern guess (john.ramsay@iextrading.com, LOW confidence, never observed). Never describe him as a trader. A LinkedIn note (2026-10-14) exists in this file: one channel only.
+
+```
+Mr. Ramsay -
+
+Your 2019 IEX Square Edge piece put exchange market-data markups near 1,800% and connectivity fees past 4,000%. I'm a Mathematical Finance sophomore at Seton Hall, trying to understand what market structure costs a desk before I recruit for trading.
+
+Seven years on, has that gap actually narrowed, or has it just shifted which desks absorb it?
+
+A one-line answer is complete.
+
+Kenneth
+```

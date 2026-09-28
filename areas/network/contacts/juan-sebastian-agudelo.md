@@ -29,6 +29,8 @@ email_source: ""
 email_verified: ""
 source_urls:
   - https://advancement.shu.edu/about/alumni-board.html
+headline: "PGIM Private Alternatives, then capital raising"
+queued_at: "2026-09-28"
 ---
 
 # Juan Sebastian Agudelo
@@ -160,3 +162,27 @@ unlike Reddy, no decision has been logged yet.
 - Core Spaces is a student-housing / residential developer-operator — relevant
   to Auctus's real-estate lane as well, but that is a much later conversation
   and should not appear anywhere near the first touch.
+
+## Draft - first touch (volume batch, 2026-09-28)
+
+**Subject:** PGIM Private Alternatives, then capital raising
+
+**Personal hook:** SHU Alumni Board bio: Bridge Investment Group and PGIM Private Alternatives, now MD of Institutional Capital Raising at Core Spaces. Gormally/PGIM bridge deliberately not mentioned.
+
+**Hook source:** https://advancement.shu.edu/about/alumni-board.html (Gate fields / Why this person matters)
+
+**VERIFY:** OPEN pirate overlap: Kenneth must decide extro leads before pirate (Hall Street Fund ask) on this contact -- do not run both. Alumni Board sequencing: Reddy -> Kruse -> Agudelo. Address is a guessed pattern, LOW confidence; alumniboard@shu.edu is NOT the channel.
+
+```
+Juan Sebastian -
+
+Seton Hall's alumni board page traces your path from Bridge Investment Group to PGIM Private Alternatives and now institutional capital raising at Core Spaces.
+
+I'm a Stillman sophomore in Math Finance, and I have only seen private alternatives from the investing side of the pitch, never from the person raising the money.
+
+What does raising institutional capital teach you about how allocators actually decide?
+
+Answering in a line is plenty.
+
+Kenneth
+```

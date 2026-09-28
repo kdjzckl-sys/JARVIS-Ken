@@ -31,6 +31,7 @@ blocked_by: "NARROWED 2026-09-17. No longer a research block - a 60-second ident
 source_urls:
   - https://brokercheck.finra.org/individual/summary/5769983
   - https://api.brokercheck.finra.org/search/individual/5769983?wt=json
+headline: "Santander since 2012, through the SanCap merger"
 ---
 
 # Richard Nicholas Zobkiw, Jr.
@@ -150,3 +151,23 @@ reply, consider moving him up rather than waiting on the date.
   gets a channel retrieved first, **he is arguably the best conversation of the set** — the DCM angle
   also connects to `matthew-mcneilly.md` (HSBC DCM) and `ryan-mcneilly.md` (sub-IG coverage), which
   is the corner of the market Kenneth's Santander contacts already cluster in.
+
+## Draft - first touch (volume batch, 2026-09-28)
+
+**Subject:** Santander since 2012, through the SanCap merger
+
+**Personal hook:** FINRA BrokerCheck: Santander Investment Securities from 2012-02-23, continuous through the 2023 re-registration at Santander US Capital Markets after the Amherst Pierpont merger.
+
+**Hook source:** https://brokercheck.finra.org/individual/summary/5769983
+
+**VERIFY:** Title and group (Executive Director, DCM/syndicate) NOT confirmed; body names neither. Address richard.zobkiw@santander.us is a pattern, LOW confidence, never observed; Santander filings redact notice addresses. No LinkedIn identified yet. ORDERING HOLD: 437 Madison building order Kramer (10-05) -> Davies (10-30) -> Zobkiw; file's staged date 2026-11-13.
+
+```
+Richard -
+
+FINRA's record has you at Santander Investment Securities from 2012, then straight through the 2023 merger with Amherst Pierpont that created Santander US Capital Markets. Most of the people I can find there joined after the rebuild; you were there before it.
+
+I'm studying Math Finance at Seton Hall, a sophomore. From inside, what actually changed about the US business through that merger, and what stayed the same? A line or two is plenty.
+
+Kenneth
+```

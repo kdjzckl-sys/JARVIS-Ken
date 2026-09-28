@@ -30,6 +30,8 @@ email_verified: ""
 blocked_by: "single-source first-party title (SQA roster only; trade-press corroboration not treated as first-party) + SQA-board sequencing + no channel"
 source_urls:
   - https://www.sqa-us.org/leadership
+headline: "SQA treasurer, and the PM seat at Principal"
+queued_at: "2026-09-28"
 ---
 
 # Yesim Tokat-Acikel, Ph.D.
@@ -98,3 +100,27 @@ Not applicable.
 - ⛔ **Do not draft to this file while `ken-dsouza.md` has a live unresolved thread.** Shared team history at PGIM Quantitative Solutions. Hold at least 8 weeks past whichever resolves first, and neither message may reference the other person or the team.
 - The *Pensions & Investments* career detail (Vanguard → AllianceBernstein → PGIM → Principal, dynamic-risk team lead, Ph.D. Economics, UC Santa Barbara) is recorded for context and **must not be repeated as fact in a draft** until confirmed first-party.
 - Nothing from any aggregator (ZoomInfo, RocketReach, Citywire) was used. No LinkedIn fetch was attempted.
+
+## Draft - first touch (volume batch, 2026-09-28)
+
+**Subject:** SQA treasurer, and the PM seat at Principal
+
+**Personal hook:** SQA board roster lists her as Treasurer and as 'Managing Director, Portfolio Management, Principal Asset Management'. Vanguard/AB/PGIM career (trade press only) deliberately NOT used.
+
+**Hook source:** https://www.sqa-us.org/leadership (Gate fields)
+
+**VERIFY:** ORDERING HOLD in file: 'do not draft while ken-dsouza.md has a live unresolved thread' (D'Souza staged 2026-10-12, unsent) -- hold at least 8 weeks past his resolution per the file; SQA-board sequencing (Kolm, D'Souza first). Title is SINGLE-SOURCE (SQA roster) -- confirm on a Principal page before sending. Address is a guessed reversed pattern (lastname.firstname@principal.com), never observed.
+
+```
+Dr. Tokat-Acikel -
+
+The Society of Quantitative Analysts lists you as its Treasurer and as Managing Director, Portfolio Management at Principal Asset Management.
+
+I'm a Math Finance sophomore at Seton Hall trying to work out where quantitative research ends and running the portfolio begins.
+
+In your seat, which decisions still come down to judgment once the models have run?
+
+Any length of answer is welcome.
+
+Kenneth
+```

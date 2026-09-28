@@ -31,6 +31,8 @@ email_verified: ""
 source_urls:
   - https://corporate.vanguard.com/content/corporatesite/us/en/corp/articles/machine-learning-role-in-hunt-alpha.html
   - https://www.q-group.org/Governance-and-Administration
+headline: "Machine learning in the hunt for alpha at Vanguard"
+queued_at: "2026-09-28"
 ---
 
 # Cesar Orosco
@@ -118,3 +120,25 @@ Not applicable — nothing is scheduled to send.
 - **Kenneth Blay (Invesco) was found on the same Q Group roster and rejected at the gate.** Public sources conflict on his current title — some print "Head of Research - Global Thought Leadership," his own LinkedIn headline reads "Head of Strategic Research - Strategy &..." — and no first-party Invesco page confirming either was retrieved. Title in dispute, so he does not enter. Do not re-source him without an Invesco-published bio.
 - **Greg van Inwegen was also rejected**: the Q Group board prints "Vanco Global Advisors," the SQA honorary board prints "Global Head of Quantitative Research and Asset Allocation, Citigroup." Two first-party society pages, two different employers. Unresolvable without a third source.
 - No aggregator was used for any field in this file. No LinkedIn fetch was attempted.
+
+## Draft - first touch (volume batch, 2026-09-28)
+
+**Subject:** Machine learning in the hunt for alpha at Vanguard
+
+**Personal hook:** Contributor to Vanguard's article on machine learning's role in the hunt for alpha, bylined to the Quantitative Equity Group.
+
+**Hook source:** https://corporate.vanguard.com/content/corporatesite/us/en/corp/articles/machine-learning-role-in-hunt-alpha.html (retrieved 2026-09-12)
+
+**VERIFY:** Title is from an April 2024 byline (2.5 years old): the draft names no title on purpose; confirm he is still at Vanguard QEG (Q Group board roster says firm, not seat). File was blocked on retrieved-channel; address is a pattern guess (cesar_orosco@vanguard.com, LOW confidence, never observed). Kenneth should read the Vanguard article before sending, since the note points at it.
+
+```
+Mr. Orosco -
+
+Vanguard published a piece on machine learning's role in the hunt for alpha, with you contributing from the Quantitative Equity Group. I'm a Math Finance sophomore at Seton Hall, and the gap between a model that fits and one that earns is exactly what my coursework skips.
+
+On an alpha equity book, where does machine learning earn its place today: finding the factor, or combining and sizing the ones you already trust?
+
+A couple of sentences is a full answer.
+
+Kenneth
+```

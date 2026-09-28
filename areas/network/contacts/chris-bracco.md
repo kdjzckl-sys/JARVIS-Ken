@@ -32,6 +32,7 @@ source_urls:
   - https://www.linkedin.com/in/chris-bracco
   - https://www.santander.com/en/careers/where-you-want-to-create-an-impact/santander-future-talent
   - https://www.santander.com/en/careers/where-you-want-to-create-an-impact/santander-future-talent/us-corporate-investment-banking-sophomore-summer-analyst-program
+headline: "Santander FX sales, and the sophomore class"
 ---
 
 # Christopher T. Bracco
@@ -357,3 +358,27 @@ subject is wrong.
 - **He and Ryan McNeilly sit at the same address** — 437 Madison Avenue. Two verified Santander CIB
   contacts, one building. **Do not send both the same week and do not mention either to the other**
   unless Kenneth knows they know each other.
+
+## Draft - first touch (volume batch, 2026-09-28)
+
+**Subject:** Santander FX sales, and the sophomore class
+
+**Personal hook:** WARM, not cold: they spoke by phone 2026-01-06; he joined Santander US Capital Markets (institutional FX sales) 2026-02-17, after the call.
+
+**Hook source:** Kenneth's LinkedIn export thread (file: The thread so far) + FINRA CRD 2819423; program window from the Santander Future Talents hub ('September 2026 - October 2026')
+
+**VERIFY:** This is the email version of the LIVE LinkedIn in-thread rewrite dated 2026-09-25 (send 2026-09-28). Send ONE channel, not both. The workbook marks this contact 'sent': if the LinkedIn reply already went out, do NOT send this email. Address christopher.bracco@santander.us is a PATTERN, low confidence. Hook expires 2026-10-31 with the program window. Never write a day-level date for the window.
+
+```
+Chris -
+
+Kenneth Lionel. When we spoke in January I said I'd circle back next January. I'm early, and here's why.
+
+You've landed at Santander since then, in institutional FX sales. Congratulations.
+
+Santander's CIB sophomore summer analyst program takes applications September through October, and I'm the class it targets, so I'm applying through the portal regardless.
+
+One question you can answer in a line: is that sophomore class IB coverage only, or does Markets ever take one?
+
+Kenneth
+```

@@ -30,6 +30,8 @@ email_verified: ""
 blocked_by: ""
 source_urls:
   - https://www.hcwco.com/services/research/meet-our-analysts/
+headline: "Modelling miners at Wainwright: which line breaks?"
+queued_at: "2026-09-28"
 ---
 
 # Mike Colonnese
@@ -178,3 +180,27 @@ reply-triggered text — standing rule 2.)*
 - ⚠ **Lane concentration:** see the note in `justin-schack.md`. This contact does
   *not* add to the market-structure over-index — it is deliberately a different kind
   of seat.
+
+## Draft - first touch (volume batch, 2026-09-28)
+
+**Subject:** Modelling miners at Wainwright: which line breaks?
+
+**Personal hook:** H.C. Wainwright analyst directory: Head of Crypto & Digital Infrastructure, Senior Technology Analyst, on a research bench that is otherwise mostly healthcare.
+
+**Hook source:** https://www.hcwco.com/services/research/meet-our-analysts/ (Gate fields)
+
+**VERIFY:** File refused the broker-published hcwco.com pattern ('no address may be constructed'); this address is the tool's guessed pattern, MEDIUM confidence -- Kenneth's call whether to use email or the LinkedIn note already in the file. Use 'Mike', not Michael; he is a sector head, not an MD. Career history is quarantined and not used.
+
+```
+Mike -
+
+You head crypto and digital infrastructure coverage at H.C. Wainwright, one of the few seats on that research bench outside healthcare.
+
+It's the sector I can actually model as a Math Finance sophomore at Seton Hall, because the inputs are power cost and utilization rather than a story.
+
+When you model a miner, which line do people outside the coverage get most wrong?
+
+Short is perfect.
+
+Kenneth
+```

@@ -30,6 +30,7 @@ email_verified: ""
 blocked_by: rose-liao.md
 source_urls:
   - https://www.business.rutgers.edu/whitcomb-center/student-managed-fund
+headline: "The Scarlet Fund gift, from the Hall Street Fund side"
 ---
 
 # Dan Davidowitz
@@ -98,3 +99,23 @@ None set. Downstream of `rose-liao.md`, which is itself downstream of
   catches).
 - The gift is dated **2025** and sized **$1 million**. Both are fixed
   historical facts and do not decay — safe to cite verbatim, unlike current AUM.
+
+## Draft - first touch (volume batch, 2026-09-28)
+
+**Subject:** The Scarlet Fund gift, from the Hall Street Fund side
+
+**Personal hook:** He gave the $1 million in 2025 that created Rutgers' Scarlet Student Managed Fund and stayed to teach in it as Executive-in-Residence.
+
+**Hook source:** https://www.business.rutgers.edu/whitcomb-center/student-managed-fund
+
+**VERIFY:** ORDERING HOLD: blocked_by rose-liao.md (Liao is the Scarlet Fund faculty advisor and the Rutgers door; ken-freeman.md holds Rutgers Business School ahead of her). File was gated 'no draft' on ordering, not on do-not-contact. Address ddavidowitz@polencapital.com is a pattern, LOW confidence, never observed, and his Polen Capital affiliation is NOT verified in this file (only a channel_source URL) - confirm he is at Polen before using that address. Body asserts only the gift and the teaching role.
+
+```
+Dan -
+
+You gave the $1 million in 2025 that started Rutgers' Scarlet Student Managed Fund, then stayed to teach in it. I cover a sector on Seton Hall's Hall Street Fund, so I'm on the receiving end of exactly that kind of bet.
+
+Seeing it from the classroom now, what do students running real money get wrong that you didn't expect when you funded it? A sentence from you would help more than you'd guess.
+
+Kenneth
+```

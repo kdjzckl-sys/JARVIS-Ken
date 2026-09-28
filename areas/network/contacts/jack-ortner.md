@@ -30,6 +30,8 @@ channel_checked: ""
 blocked_by: "No channel retrieved. The Lazard bio page carries title, tenure, prior firm and school but NO email, no phone and no LinkedIn link. Prerequisite before send: identify ONE LinkedIn profile matching Jack Ortner + Lazard Asset Management + New York + BMO Capital Markets before 2024 + Tufts. That is a 60-second identification Kenneth does at the keyboard, not a research task. Do NOT construct an email pattern - no Lazard address format has ever been observed by this CRM."
 source_urls:
   - https://www.lazardassetmanagement.com/us/en_us/about/our-people/jack-ortner
+headline: "BMO cross-asset to Lazard hedged convertibles"
+queued_at: "2026-09-28"
 ---
 
 # Jack Ortner
@@ -102,3 +104,25 @@ is the wrong order. **If Savastano replies, re-derive this from his answer rathe
 
 - **Lazard's `sitemap.xml` is the productive surface here, not the directory page** — it exposed 11
   bio pages the directory hides, including this one. Worth reusing on other asset managers.
+
+## Draft - first touch (volume batch, 2026-09-28)
+
+**Subject:** BMO cross-asset to Lazard hedged convertibles
+
+**Personal hook:** Lazard bio: Global Markets Analyst in equity derivatives and cross-asset solutions at BMO Capital Markets, now Portfolio Analyst on global hedged convertibles.
+
+**Hook source:** https://www.lazardassetmanagement.com/us/en_us/about/our-people/jack-ortner (retrieved 2026-09-18)
+
+**VERIFY:** File said no Lazard address format has been observed; the generated pattern (jack.ortner@lazard.com, HIGH confidence per the pattern table) is still never observed. Confirm the address, or identify his LinkedIn (Lazard + BMO + Tufts) first. Send order: file stages this behind the Albert Savastano re-engagement at Lazard; never mention Savastano.
+
+```
+Jack -
+
+Lazard's bio has you moving from equity derivatives and cross-asset solutions at BMO Capital Markets to the global hedged convertibles strategies. Convertibles are the product I understand least and most want to understand.
+
+I'm a Seton Hall sophomore in Math Finance, heading toward a markets seat.
+
+Coming from the derivatives side, what took longest to click about a hedged convertible book compared with the work at BMO?
+
+Kenneth
+```

@@ -30,6 +30,7 @@ channel_checked: ""
 blocked_by: "No channel retrieved - the Lazard bio page carries no email, phone or LinkedIn link. Prerequisite before send: identify ONE LinkedIn profile matching Sean Maguire + Lazard Asset Management + New York + Villanova. Do NOT construct an email pattern; no Lazard address format has ever been observed by this CRM. ALSO one-door-per-house: he is the second Lazard AM convertibles door behind jack-ortner.md (2026-10-21) and the third Lazard door behind albert-savastano.md (2026-09-24)."
 source_urls:
   - https://www.lazardassetmanagement.com/us/en_us/about/our-people/sean-maguire
+headline: "RFP specialist to hedged convertibles at Lazard"
 ---
 
 # Sean Maguire
@@ -98,3 +99,25 @@ sitting unsent.** See `blocked_by`.
 ## Touchpoints
 
 - 2026-09-18 — Sourced from the Lazard Asset Management public bio roster (via `sitemap.xml`, which exposes 11 bios the rendered directory page hides). Five-field gate cleared on a retrieved firm-owned page. Entered blocked on channel + house order, staged 2026-11-16. Nothing sent.
+
+## Draft - first touch (volume batch, 2026-09-28)
+
+**Subject:** RFP specialist to hedged convertibles at Lazard
+
+**Personal hook:** Moved internally from RFP Specialist (International Equity, Multi-Asset, Alternatives platforms) to VP and Portfolio Analyst on Lazard's global hedged convertibles strategies; Villanova BBA in Marketing and Real Estate.
+
+**Hook source:** https://www.lazardassetmanagement.com/us/en_us/about/our-people/sean-maguire (retrieved 2026-09-18)
+
+**VERIFY:** ORDERING HOLD: third Lazard AM door, behind albert-savastano.md (warm) and jack-ortner.md (2026-10-21); staged 2026-11-16. Never mention Savastano. Address sean.maguire@lazard.com is a PATTERN, high confidence, still never observed.
+
+```
+Sean -
+
+Your Lazard bio publishes a side door most firms keep quiet: RFP specialist on the international equity and multi-asset platforms, then Portfolio Analyst on the global hedged convertibles strategies.
+
+I'm a Seton Hall sophomore in Mathematical Finance, which is a different starting point from a marketing and real estate degree, and I'd like to know which one the convertibles work actually rewards.
+
+What did you have to learn first after moving from the RFP side to the investment team? Two lines is enough.
+
+Kenneth
+```

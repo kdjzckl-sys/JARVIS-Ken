@@ -29,6 +29,7 @@ email_source: ""
 email_verified: ""
 source_urls:
   - https://www.hennionandwalsh.com/press-releases/hennion-walsh-hires-industry-veteran-james-pruskowski/
+headline: "BlackRock munis to a Parsippany boutique"
 ---
 
 # James Pruskowski
@@ -61,3 +62,25 @@ One door per house: Hennion & Walsh has no prior CRM contact.
 **Character count: 222 / 300**
 
 **Follow-up trigger:** No reply by 2026-11-25 → one follow-up. No reply by 2026-12-09 → log `quiet`, next touch spring.
+
+## Draft - first touch (volume batch, 2026-09-28)
+
+**Subject:** BlackRock munis to a Parsippany boutique
+
+**Personal hook:** Former MD and Head of Municipal Bonds for Institutional and Wealth Management at BlackRock, hired as MD by Hennion & Walsh, a Parsippany NJ muni specialist.
+
+**Hook source:** https://www.hennionandwalsh.com/press-releases/hennion-walsh-hires-industry-veteran-james-pruskowski/ (retrieved 2026-08-22)
+
+**VERIFY:** MD tier: the ask is a one-line reply, not time (levels.json forbids a call ask at md). Press release date not recorded; confirm he is still at Hennion & Walsh. Address jpruskowski@hennionandwalsh.com is a PATTERN, low confidence.
+
+```
+Mr. Pruskowski -
+
+You ran municipal bonds for BlackRock's institutional and wealth management business, then joined Hennion & Walsh, a municipal specialist in Parsippany. That move is the one nobody explains at a campus info session.
+
+I'm a Seton Hall sophomore in Math Finance, based in New Jersey, working toward a markets seat.
+
+What can a boutique do in municipals that a platform the size of BlackRock can't? A line or two would be plenty.
+
+Kenneth
+```

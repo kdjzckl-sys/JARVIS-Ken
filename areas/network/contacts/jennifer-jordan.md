@@ -30,6 +30,8 @@ channel_checked: ""
 blocked_by: "Two blocks. (1) Channel - no address retrieved, no HSBC pattern ever observed, les-00019 bars constructing one. (2) RECENCY - the only retrieved signature is dated 2025-02-28, nineteen months old. Confirm she is still in the seat before any send. Review 2026-11-03."
 source_urls:
   - https://www.sec.gov/Archives/edgar/data/929008/000119312525048516/d861758dex102.htm
+headline: "WESCO receivables program, from the purchaser's seat"
+queued_at: "2026-09-28"
 ---
 
 # Jennifer Jordan
@@ -64,3 +66,27 @@ the last of the HSBC batch to be sent**, which is why it sits at 2026-11-17, beh
 ## Touchpoints
 
 _(none — never contacted)_
+
+## Draft - first touch (volume batch, 2026-09-28)
+
+**Subject:** WESCO receivables program, from the purchaser's seat
+
+**Personal hook:** She signed as Vice President for HSBC Bank USA as Committed Purchaser on WESCO International's receivables purchase agreement amendment (2025-02-28), with HSBC Securities as Purchaser Agent.
+
+**Hook source:** https://www.sec.gov/Archives/edgar/data/929008/000119312525048516/d861758dex102.htm (Gate fields)
+
+**VERIFY:** RECENCY: the only signature is dated 2025-02-28, nineteen months old -- confirm she is still in the seat before sending. Channel block in file: no HSBC address pattern ever observed; this address is a guessed pattern, LOW confidence.
+
+```
+Jennifer -
+
+You signed for HSBC as Committed Purchaser on the WESCO receivables purchase agreement amendment in February 2025, with HSBC Securities as purchaser agent.
+
+I'm a Math Finance sophomore at Seton Hall trying to understand where the bank balance sheet ends and markets begin, and receivables programs sit right on that line.
+
+On a program like that, what does the committed purchaser actually watch month to month?
+
+A sentence would do it.
+
+Kenneth
+```

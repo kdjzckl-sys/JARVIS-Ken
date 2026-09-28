@@ -30,6 +30,7 @@ email_verified: ""
 source_urls:
   - https://www.wallstreetbound.org/team
   - https://www.wallstreetbound.org/
+headline: "Which desks open sophomore pipelines first?"
 ---
 
 # Troy Prince
@@ -223,3 +224,25 @@ it traded a correct org route for an address the file had already refused.
   retrieved first-party. The draft asks; it does not claim.
 - **Not a `pirate` overlap** — Wall Street Bound is not a Seton Hall body and this is
   not a Hall Street Fund speaker ask.
+
+## Draft - first touch (volume batch, 2026-09-28)
+
+**Subject:** Which desks open sophomore pipelines first?
+
+**Personal hook:** Founder/CEO of Wall Street Bound, a nonprofit whose published purpose is routing college students into markets seats; printed bio cites 20+ years of buy and sell side trading.
+
+**Hook source:** https://www.wallstreetbound.org/team + https://www.wallstreetbound.org/ (retrieved 2026-08-24)
+
+**VERIFY:** SEND TO info@wallstreetbound.org, NOT the email_pattern troy@wallstreetbound.org: the file records that address as RocketReach-sourced and DISCARDED. Chris Riggs (Program Coordinator) may be the better reader; if he replies, the thread moves to him. Timing framing weakens if unsent by 2026-12-15.
+
+```
+Mr. Prince and the Wall Street Bound team -
+
+Your organization exists to get college students into markets seats, and your own bio describes twenty-plus years of buy and sell side trading behind it.
+
+I'm a Math Finance sophomore at Seton Hall aiming at the Summer 2028 sales and trading cycle.
+
+Which desks open their sophomore pipelines first, and how far ahead of the posting does a relationship need to exist? If there's a program I should apply to instead, tell me and I'll apply.
+
+Kenneth
+```

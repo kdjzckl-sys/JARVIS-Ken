@@ -31,6 +31,7 @@ blocked_by: undated-source
 blocked_review: 2026-12-08
 source_urls:
   - https://www.business.rutgers.edu/quantitative-finance/alumni-board
+headline: "Structuring and Trading at LoanCore, after Moody's"
 ---
 
 # Ankit Srivastava
@@ -102,3 +103,25 @@ rank gate and both carry the same **undated-roster** problem. Yang is
 specifically worth a later pass on geography: Prudential/PGIM in Newark is the
 largest buy-side employer within a short drive of South Orange, and the CRM
 already holds four PGIM contacts to triangulate against.
+
+## Draft - first touch (volume batch, 2026-09-28)
+
+**Subject:** Structuring and Trading at LoanCore, after Moody's
+
+**Personal hook:** Rutgers MQF 2019 -> Moody's Analytics -> Associate on LoanCore Capital's Structuring and Trading desk; sits on the MQF Alumni Board whose stated job includes helping students.
+
+**Hook source:** https://www.business.rutgers.edu/quantitative-finance/alumni-board (retrieved 2026-09-15)
+
+**VERIFY:** File is blocked_by undated-source (review 2026-12-08): the roster is undated, so the LoanCore seat may be stale. Confirm the Structuring and Trading seat on a dated source or his profile before sending. He is Rutgers, not Seton Hall; no shared-school claim is made. Address asrivastava@loancore.com is a PATTERN, low confidence.
+
+```
+Ankit -
+
+Rutgers MQF, then Moody's Analytics, now the Structuring and Trading desk at LoanCore Capital. The MQF alumni board page says the board exists partly to help students, so I'm taking it at its word, even though I'm at Seton Hall, not Rutgers.
+
+I study Mathematical Finance and intern in M&A deal sourcing.
+
+On your desk, how much of structuring is building the model, and how much is deciding what the trading side can actually sell? Two lines would help a lot.
+
+Kenneth
+```

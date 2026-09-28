@@ -30,6 +30,7 @@ email_verified: ""
 blocked_by: "single-source title (SQA roster only, and SQA proved stale on petter-kolm.md this same pass) + SQA-board sequencing + 'Ben Steiner' is a high-collision name with no confirmed channel"
 source_urls:
   - https://www.sqa-us.org/leadership
+headline: "Quant work at a firm whose assets don't trade"
 ---
 
 # Ben Steiner
@@ -99,3 +100,25 @@ Not applicable.
 - **This is the weakest of the six SQA entries and is recorded as such on purpose.** If a later pass has to drop one for lane hygiene, drop this one first.
 - Do not assert a team, strategy, or asset class at Blackstone. The roster prints "Principal" and nothing more.
 - Nothing from any aggregator was used. No LinkedIn fetch was attempted.
+
+## Draft - first touch (volume batch, 2026-09-28)
+
+**Subject:** Quant work at a firm whose assets don't trade
+
+**Personal hook:** The only private-markets director on the Society of Quantitative Analysts board (listed as Principal, Blackstone, next to AllianceBernstein, Fidelity, Ares directors).
+
+**Hook source:** https://www.sqa-us.org/leadership (retrieved 2026-09-10)
+
+**VERIFY:** Title is SINGLE-SOURCE (SQA roster, a source class that proved stale on petter-kolm.md). 'Ben Steiner' is a high-collision name: confirm Blackstone + a quant/systematic role (ideally the SQA directorship) on his profile before sending. Address ben.steiner@blackstone.com is a PATTERN, medium confidence; a wrong Ben Steiner at Blackstone is a real risk. SQA-board sequencing (Kolm, D'Souza first) still applies.
+
+```
+Ben -
+
+The Society of Quantitative Analysts board lists you as a Principal at Blackstone, seated next to directors from AllianceBernstein, Fidelity and Ares. You're the one private-markets seat on that list, which is why this went to you.
+
+I'm a Math Finance sophomore at Seton Hall, and everything I've read about systematic methods assumes a price every day.
+
+What does quantitative work look like inside a firm whose core assets don't trade? One line is plenty.
+
+Kenneth
+```

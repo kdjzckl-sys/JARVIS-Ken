@@ -29,6 +29,8 @@ email_source: ""
 email_verified: ""
 source_urls:
   - https://stany.org/board
+headline: "Wholesale routing, seen from StoneX and STANY"
+queued_at: "2026-09-28"
 ---
 
 # Aisling Ryan
@@ -157,3 +159,25 @@ Maldonado ("Senior Manager of Client Experience" — rank-ambiguous), Alexa Koik
 ("Sales & Operations Lead" — rank-ambiguous), Alexandra Reisinger (firm only, no
 title). Patricia Koetzner and Lisa Utasi are both clean but are **MD-tier and
 were deliberately skipped** — the `md` cap for this pass was already spent.
+
+## Draft - first touch (volume batch, 2026-09-28)
+
+**Subject:** Wholesale routing, seen from StoneX and STANY
+
+**Personal hook:** Director, Broker Dealer Sales at StoneX while also an elected Director on the STANY board: both sides of the routing decision.
+
+**Hook source:** https://stany.org/board (retrieved 2026-09-15); file section Gate fields
+
+**VERIFY:** Address is a pattern guess (aisling.ryan@stonex.com, MEDIUM confidence, never observed). Seat comes from an association roster that can lag a job change: confirm on her LinkedIn that it still reads Broker Dealer Sales at StoneX. STANY spacing: kimberly-unger, bill-cody and amy-reichard sit on the same board, so do not send to two of them in the same month.
+
+```
+Aisling -
+
+You sell broker-dealer coverage at StoneX and sit on the STANY board, which puts you on both sides of the routing conversation. I'm a Math Finance sophomore at Seton Hall trying to understand execution before I recruit for a markets seat.
+
+When a small broker-dealer chooses a wholesale desk, what does it actually weigh most: price improvement, fill quality, or the relationship?
+
+Two lines would fully answer it.
+
+Kenneth
+```

@@ -32,6 +32,8 @@ source_urls:
   - https://www.alpineassociatesmanagement.com/team
   - https://www.alpineassociatesmanagement.com/about
   - https://www.alpineassociatesmanagement.com/contact
+headline: "Two years from research to Alpine's arb desk"
+queued_at: "2026-09-28"
 ---
 
 # Colton Zoellner
@@ -147,3 +149,27 @@ zone is Eastern either way, so a call is genuinely easy for both.
 - ⛔ **One door per house — Alpine Associates Management.** **Recorded not entered:** Brad Cohen (Portfolio Manager & Senior Research Analyst, joined 2008, antitrust/regulatory and cross-border), Judey A. Delgado (Senior Research Analyst, joined 1999, legal/financing/proxy), Robert Boiardi (Senior Trader, joined 1994), Gary Moorman (Trader, rejoined 2023; B.A. Mathematics, Houghton College, MBA Finance, Columbia). **Moorman is the better second door if Zoellner goes silent** — a mathematics degree into a merger-arb trading seat is the closest analogue to Kenneth's own major on this roster.
 - `ir@alpineassociates.com` is an investor relations address. **It is recorded here so a future pass does not "discover" it and mistake it for a channel.** It is not one.
 - His page does not state where he sits, what he trades today, or who he reports to. **None of that may appear in a message.**
+
+## Draft - first touch (volume batch, 2026-09-28)
+
+**Subject:** Two years from research to Alpine's arb desk
+
+**Personal hook:** Alpine team page: joined 2018 as a research analyst, moved to the trading desk in 2020, domestic merger arbitrage and derivatives. Poli-sci degree deliberately left out.
+
+**Hook source:** https://www.alpineassociatesmanagement.com/team (Gate fields)
+
+**VERIFY:** Address is a guessed pattern, LOW confidence. Never use ir@alpineassociates.com (investor relations). No NJ/Hackensack reference -- firm prints Palm Beach.
+
+```
+Colton -
+
+Your Alpine bio has you joining as a research analyst in 2018 and moving to the trading desk in 2020 to work domestic merger arbitrage and derivatives.
+
+I sit on the other end of those deals: I source M&A targets as an intern at Acquisition Network while studying Math Finance at Seton Hall.
+
+What did two years of research give you that the desk actually needed on day one?
+
+A couple of sentences covers it.
+
+Kenneth
+```

@@ -29,6 +29,7 @@ email_source: ""
 email_verified: ""
 source_urls:
   - https://www.nwfinancial.com/about-the-firm/professionals/
+headline: "Public finance in Hoboken: what you model by hand"
 ---
 
 # Autumn Qiu
@@ -121,3 +122,23 @@ this pass was run under.
 `oceane-payne.md` (Blaylock Van, municipal finance, New York) is the same pitch
 shape to the same kind of seat. The two are deliberately staged **ten weeks
 apart** (10-05 vs 12-14) so they never read as one campaign (`les-00007`).
+
+## Draft - first touch (volume batch, 2026-09-28)
+
+**Subject:** Public finance in Hoboken: what you model by hand
+
+**Personal hook:** NW Financial's own Professionals roster lists her as Analyst, Public Finance group; NJ municipal shop about 25 minutes from Seton Hall.
+
+**Hook source:** https://www.nwfinancial.com/about-the-firm/professionals/
+
+**VERIFY:** Address aqiu@nwfinancial.com is a pattern, LOW confidence, never observed. File also holds a LinkedIn connection note staged 2026-10-05; send one channel, not both. Confirm she still reads Analyst at NW Financial.
+
+```
+Autumn -
+
+NW Financial's roster lists you as an analyst in Public Finance, and a municipal shop in Hoboken is about the closest real bond business to my campus. I'm a Math Finance sophomore at Seton Hall and cover a sector on our student fund, but muni deals are a genuine blind spot for me.
+
+On a live deal, what ends up being modeled by hand that no textbook mentions? A couple of lines would be more than enough.
+
+Kenneth
+```

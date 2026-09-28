@@ -31,6 +31,7 @@ blocked_by: andres-falcon-gimenez.md
 source_urls:
   - https://bellehaven.com/team
   - https://www.bellehaven.com/contact
+headline: "Year one as APM on Belle Haven's taxable book"
 ---
 
 # Kevin Beneventine
@@ -76,3 +77,25 @@ one.** Firm switchboard (914) 816-4633.
 
 - Same page, same house as `andres-falcon-gimenez.md`. Re-verify both against `bellehaven.com/team` in one retrieval.
 - Nothing from any aggregator was used.
+
+## Draft - first touch (volume batch, 2026-09-28)
+
+**Subject:** Year one as APM on Belle Haven's taxable book
+
+**Personal hook:** Stepped into Assistant Portfolio Manager in 2026, focused on Belle Haven's taxable strategies (support PM, research, risk, client comms).
+
+**Hook source:** https://bellehaven.com/team (retrieved 2026-09-02)
+
+**VERIFY:** ORDERING HOLD: blocked_by andres-falcon-gimenez.md (one door per house at Belle Haven); send only after that thread resolves. Address beneventinek@bellehaven.com is a PATTERN, low confidence.
+
+```
+Kevin -
+
+Belle Haven's team page says you stepped into Assistant Portfolio Manager in 2026, focused on the firm's taxable strategies.
+
+I'm a Seton Hall sophomore in Mathematical Finance, and the handoff from research to an actual portfolio is the part of fixed income I understand least.
+
+What does a PM hand an APM in the first year that an analyst never touches? Two lines is enough.
+
+Kenneth
+```

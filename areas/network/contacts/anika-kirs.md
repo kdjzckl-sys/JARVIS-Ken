@@ -30,6 +30,7 @@ channel_checked: 2026-09-19
 blocked_by: "Channel only. No personal LinkedIn URL retrieved — only a third-party aggregator page (Wiza) restates the same title, which is not a first-party source and is not being treated as one. No Truist email pattern has ever been observed by this CRM — les-00019 bars constructing one. Every gate field is cleared and the why-them is dated and checkable. Release on channel (a 60-second logged-in LinkedIn identification Kenneth does at the keyboard, not a research task)."
 source_urls:
   - https://www.sec.gov/Archives/edgar/data/46619/000121390026069674/ea029469601ex10-1.htm
+headline: "HEICO's revolver, from the agent's chair"
 ---
 
 # Anika Kirs
@@ -103,3 +104,23 @@ next open weekday with no same-day collision and, since this opens a new house, 
 constraint to satisfy. Same standing caveat as every recent addition: this date is arithmetically
 correct and not a proxy for progress on the actual bottleneck, which is send-side — see
 `goals/network-outreach.md` §Kenneth's hands.
+
+## Draft - first touch (volume batch, 2026-09-28)
+
+**Subject:** HEICO's revolver, from the agent's chair
+
+**Personal hook:** She signed as Director for Truist Bank as Administrative Agent and Lender on HEICO's Fourth Amendment to Revolving Credit Agreement, dated 2026-06-11.
+
+**Hook source:** https://www.sec.gov/Archives/edgar/data/46619/000121390026069674/ea029469601ex10-1.htm
+
+**VERIFY:** Address anika.kirs@truist.com is a pattern, LOW confidence, never observed (file previously barred constructing a Truist pattern under les-00019). File was blocked on channel: no LinkedIn identified; do a logged-in LinkedIn check first. Loan agency / corporate banking seat, not S&T; body does not claim otherwise. File's staged date was 2026-12-18.
+
+```
+Anika -
+
+Your signature is on HEICO's Fourth Amendment to its revolving credit agreement this June, with Truist as administrative agent rather than one lender in the syndicate. I'm a Math Finance sophomore at Seton Hall, and I can follow the document itself; what I can't picture is the agency work that follows it.
+
+Between an amendment like that and maturity, what does the agent actually do day to day, and which part would surprise a student? Two lines would fully answer it.
+
+Kenneth
+```

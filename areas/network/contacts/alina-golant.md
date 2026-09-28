@@ -29,6 +29,7 @@ email_source: ""
 email_verified: ""
 source_urls:
   - https://fiasi.org/2025-2026-board-of-directors-biographies/
+headline: "Desk strategist: what the HY desk asks for"
 ---
 
 # Alina Golant
@@ -95,3 +96,25 @@ Her path is also a straight sell-side research career - *"Prior to her role at S
 
 - Nothing sent, queued, scheduled or automated. No LinkedIn action of any kind was taken to create this file.
 - Send date chosen after a per-date `next_touch` sweep across every contact file (`les-00011`): no other `s-and-t` touch shares this date, and the week it sits in is at the light end of the board.
+
+## Draft - first touch (volume batch, 2026-09-28)
+
+**Subject:** Desk strategist: what the HY desk asks for
+
+**Personal hook:** Moved from leading high yield research at UBS's Chief Investment Office to Senior Credit Analyst / Desk Strategist writing trade ideas for SMBC's high yield trading desk.
+
+**Hook source:** https://fiasi.org/2025-2026-board-of-directors-biographies/ (retrieved 2026-09-08; file Gate fields + Evidence)
+
+**VERIFY:** Seat comes from a FIASI 2025-2026 board bio, not an SMBC page; confirm SMBC still shows on her profile before sending. Address alina_golant@smbcgroup.com is a PATTERN, medium confidence, never observed.
+
+```
+Alina -
+
+You went from leading high yield research at the UBS Chief Investment Office to writing trade ideas for SMBC's high yield trading desk as a desk strategist. That seat is the one I can't find described anywhere public.
+
+I'm a Math Finance sophomore at Seton Hall aiming at markets, and the sector work I do for our student fund is written for a PM, never a trader.
+
+What does a trading desk ask a strategist for that a research client never would? Two lines is a complete answer.
+
+Kenneth
+```

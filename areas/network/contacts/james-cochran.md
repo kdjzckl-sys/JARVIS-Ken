@@ -32,6 +32,7 @@ source_urls:
   - https://www.sec.gov/Archives/edgar/data/1673358/000119312526336485/yumc-ex10_1.htm
   - https://www.sec.gov/Archives/edgar/data/2098/000119312526310329/acu-ex10_1.htm
   - https://www.sec.gov/Archives/edgar/data/2098/000119312526310329/acu-ex10_4.htm
+headline: "Yum China's bridge, from the agent side"
 ---
 
 # James Cochran
@@ -123,3 +124,23 @@ one-week-per-house rule — and **2026-11-26 / 11-27**, which are **Thanksgiving
 > not names and it is not drafts — it is that 45 overdue, unblocked, already-written notes are
 > sitting in this CRM unsent.** If Kenneth clears any of them, this date should move forward, not be
 > respected.
+
+## Draft - first touch (volume batch, 2026-09-28)
+
+**Subject:** Yum China's bridge, from the agent side
+
+**Personal hook:** He signed as Associate for HSBC Bank USA as Administrative Agent on Yum China's Bridge Credit Agreement dated 2026-07-31 (also Acme United, 2026-07-15).
+
+**Hook source:** https://www.sec.gov/Archives/edgar/data/1673358/000119312526336485/yumc-ex10_1.htm
+
+**VERIFY:** ORDERING HOLD: one door per house - matthew-mcneilly.md (HSBC MD, dated 2026-10-01) goes first; lauren-steiner.md is the other HSBC file in this batch. Address james.cochran@us.hsbc.com is a pattern, LOW confidence, never observed (file previously barred constructing an HSBC pattern under les-00019). File was blocked on channel; no LinkedIn identified. Loan agency seat, not DCM or S&T; body does not claim either. File's staged date was 2026-12-03.
+
+```
+James -
+
+Your name is on the signature page of Yum China's July bridge credit agreement, with HSBC Bank USA as administrative agent. I study Math Finance at Seton Hall and intern in M&A deal sourcing, so I see how acquisitions get financed on paper but not what the agency seat does once it's signed.
+
+A bridge is built to be taken out. Until that refinancing lands, what does the agent's work actually look like? Two lines would cover it.
+
+Kenneth
+```

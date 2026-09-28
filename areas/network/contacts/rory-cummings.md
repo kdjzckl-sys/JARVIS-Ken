@@ -30,6 +30,8 @@ email_verified: ""
 blocked_by: "one-door-per-house — michael-gormally.md (PGIM) is staged and unsent"
 source_urls:
   - https://www.pgim.com/no/en/intermediary/about-us/biographies/investments/rory-cummings-cfa
+headline: "Client relations to PGIM multi-asset PM"
+queued_at: "2026-09-28"
 ---
 
 # Rory Cummings, CFA
@@ -149,3 +151,27 @@ Not applicable — nothing has been sent and nothing is staged.
   hits on some firm sites. **His seat could not be verified first-party and he does not
   enter.** He is the desk-level VP the 08-27 pass asked for, and the retrieval failed;
   that is the honest record.
+
+## Draft - first touch (volume batch, 2026-09-28)
+
+**Subject:** Client relations to PGIM multi-asset PM
+
+**Personal hook:** PGIM bio: BA in finance from Seton Hall, Client Relations Specialist covering institutional clients, now Managing Director and Portfolio Manager on the PGIM Quantitative Solutions Multi-Asset team.
+
+**Hook source:** https://www.pgim.com/no/en/intermediary/about-us/biographies/investments/rory-cummings-cfa (Gate fields)
+
+**VERIFY:** ORDERING HOLD in file: one-door-per-house behind michael-gormally.md (PGIM, unsent) -- do not send the same day as Gormally. OPEN pirate overlap (Hall Street Fund speaker target) -- decide extro leads first. Bio came from PGIM's Norway path; re-verify on a US path if reachable. Address is a guessed pattern, MEDIUM confidence.
+
+```
+Rory -
+
+PGIM's bio has you going from a Seton Hall finance degree to client relations specialist to managing director and portfolio manager on the Quantitative Solutions multi-asset team.
+
+I'm a Seton Hall Math Finance sophomore, and I have assumed a markets seat is entered from research or trading.
+
+What did covering institutional clients teach you that made you a better portfolio manager?
+
+A couple of lines is all I'm after.
+
+Kenneth
+```

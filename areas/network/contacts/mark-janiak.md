@@ -30,6 +30,8 @@ channel_checked: ""
 blocked_by: "NOT a research block. Same routing as marcelo-espana.md: go through the Stillman Executive Mentorship Program, do not cold-message a listed mentor. ALSO: the group inside Blackstone is not published anywhere and must not be guessed - see the tier and anchor notes below."
 source_urls:
   - https://advancement.shu.edu/get-involved/business-mentorship-program.html
+headline: "A Stillman mentor at Blackstone: which business?"
+queued_at: "2026-09-28"
 ---
 
 # Mark Janiak
@@ -102,3 +104,25 @@ would invent a group.**
 ## Touchpoints
 
 - 2026-09-18 — Sourced from the Stillman School of Business Executive Mentorship Program roster on Seton Hall's own domain. Five-field gate cleared; `AVP` recorded as a non-enumerated rank and derived downward to `associate`. Entered routed-to-program, staged 2026-12-10. Nothing sent.
+
+## Draft - first touch (volume batch, 2026-09-28)
+
+**Subject:** A Stillman mentor at Blackstone: which business?
+
+**Personal hook:** Listed volunteer mentor, 'AVP / Blackstone', on the Stillman School of Business Executive Mentorship Program roster. His group is unpublished, so the note asks rather than guesses.
+
+**Hook source:** https://advancement.shu.edu/get-involved/business-mentorship-program.html (Gate fields)
+
+**VERIFY:** ROUTING HOLD in file: he is a listed program mentor -- the file says go through the Stillman Executive Mentorship Program, not a cold email; Kenneth should check whether the program can make the match first. No group published -- never add one. Class year unknown. Spacing: marcelo-espana.md (same roster) goes first. Address is a guessed pattern, MEDIUM confidence.
+
+```
+Mark -
+
+Your name is on the Stillman Executive Mentorship Program roster as an AVP at Blackstone. I'm a Math Finance sophomore at Stillman aiming at markets, and I'd rather ask than guess which part of the firm you work in.
+
+Which Blackstone business do you sit in, and what would you tell a sophomore to read about it first?
+
+Glad to go through the program if that's the better door.
+
+Kenneth
+```

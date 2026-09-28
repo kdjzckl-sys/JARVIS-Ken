@@ -29,6 +29,8 @@ email_source: ""
 email_verified: ""
 source_urls:
   - https://math.nyu.edu/dynamic/undergrad/ba-cas/alumni/profiles/
+headline: "Courant math into a Barclays S&T seat"
+queued_at: "2026-09-28"
 ---
 
 # Ishan Deshpande
@@ -149,3 +151,25 @@ Not entered from that page this pass: **Shriram Chandra** (JP Morgan — house
 already holds ten contacts, saturated), **Kai Fong** (BlackRock — occupied),
 **Hongyi Zheng** (Akuna Capital, *Quantitative Strategist* — rejected at the
 gate, the title carries no rank and does not map to a tier).
+
+## Draft - first touch (volume batch, 2026-09-28)
+
+**Subject:** Courant math into a Barclays S&T seat
+
+**Personal hook:** NYU Courant math alumni page lists him, class of 2024, as 'S&T Analyst, Barclays' -- the math-undergrad-to-desk path.
+
+**Hook source:** https://math.nyu.edu/dynamic/undergrad/ba-cas/alumni/profiles/ (Gate fields)
+
+**VERIFY:** Source page is undated and the title is two years old as printed -- confirm he is still at Barclays (BrokerCheck CRD 7785668 is a pointer, not retrieved). Address is a guessed pattern, HIGH confidence.
+
+```
+Ishan -
+
+NYU Courant's math alumni page lists you, class of 2024, as an S&T Analyst at Barclays. Math undergrad straight onto a desk is the path I'm trying to take from Seton Hall, where I study Math Finance and cover a sector on our student fund.
+
+What did the math actually buy you on the floor, and what did you have to learn from zero?
+
+Whatever you'd tell your younger self in two lines works.
+
+Kenneth
+```

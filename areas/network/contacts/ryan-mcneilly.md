@@ -32,6 +32,8 @@ source_urls:
   - https://api.brokercheck.finra.org/search/individual/7545201?wt=json
   - https://www.linkedin.com/in/ryan-mcneilly-b44b23122
   - https://shupirates.com/sports/mens-cross-country/roster/ryan-mcneilly/3001
+headline: "Truist then, Santander sub-IG coverage now"
+queued_at: "2026-09-28"
 ---
 
 # Ryan Nuno McNeilly
@@ -242,3 +244,25 @@ until **January 2027**, and the January re-approach should come from the Hall St
   name for not holding a markets seat. **He runs Debt Capital Markets at HSBC.** That row needs
   correcting by `pirate`; extro does not own it.
 - Kenneth gave Ryan `917-704-4995` and gave Chris Bracco `917-703-1115`. **Resolve which is live.**
+
+## Draft - first touch (volume batch, 2026-09-28)
+
+**Subject:** Truist then, Santander sub-IG coverage now
+
+**Personal hook:** FINRA: left Truist Securities 2025-06-13, registered at Santander US Capital Markets 2025-11-21; Kenneth's 2025-09-23 message asked about Truist.
+
+**Hook source:** https://api.brokercheck.finra.org/search/individual/7545201 + Kenneth's LinkedIn export (messages.csv)
+
+**VERIFY:** WARM contact, not a cold first touch: the live send is the 2026-09-25 LinkedIn rewrite in this file (dated 2026-10-05). Send ONE channel, never both; this email is the fallback if Kenneth prefers email. Workbook marks stage 'sent': confirm nothing has gone out. Third consecutive Kenneth send, no follow-up after it. Hook expires HARD 2026-10-31 (the October application window). Address is a pattern guess (ryan.mcneilly@santander.us, LOW confidence, never observed). Never mention Matthew McNeilly.
+
+```
+Ryan -
+
+When I first wrote you last September I asked about Truist, which by then was already the wrong firm. Congrats on the move to Santander US Capital Markets.
+
+I'm applying to Santander's sophomore analyst program before its window closes in October. Not asking you to put my name anywhere.
+
+One question instead: what does sub-investment grade coverage actually do day to day? The group wasn't on my map until I looked you up.
+
+Kenneth
+```

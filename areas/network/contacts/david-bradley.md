@@ -30,6 +30,7 @@ source_urls:
   - https://brokercheck.finra.org/individual/summary/3170349
   - https://api.brokercheck.finra.org/search/individual/3170349?wt=json
   - https://www.linkedin.com/in/david-bradley-23b84a11
+headline: "Twelve years at Jefferies, then Santander"
 ---
 
 # David William Bradley
@@ -163,3 +164,25 @@ does, and **an anchor built from FINRA-published employment history** rather tha
   re-source him. He is **São Paulo and Brasil-entity**, so he is not a path to a US CIB sophomore
   seat — but he is a genuine markets seat and a legitimate future S&T conversation. **Not entered,
   not drafted, not cold-opened during this window.**
+
+## Draft - first touch (volume batch, 2026-09-28)
+
+**Subject:** Twelve years at Jefferies, then Santander
+
+**Personal hook:** FINRA career: UBS, Blackstone Advisory Partners, twelve years at Jefferies (2011-2023), Santander US Capital Markets from July 2024. Accepted Kenneth's April note, never replied.
+
+**Hook source:** https://brokercheck.finra.org/individual/summary/3170349 + Kenneth's LinkedIn export (file: What actually happened)
+
+**VERIFY:** Email version of the existing LinkedIn in-thread draft; send ONE channel. House order at 437 Madison: Bracco -> McNeilly -> Bradley (staged 2026-10-12), keep 7 days between doors. The workbook marks him 'sent': check nothing already went out. Division is unpublished, do not add one. Address david.bradley@santander.us is a PATTERN, low confidence.
+
+```
+Mr. Bradley -
+
+Kenneth Lionel. I sent you a generic LinkedIn note in April and you were right to ignore it. This one is specific.
+
+Blackstone advisory, twelve years at Jefferies, then Santander in 2024. I'm a Seton Hall sophomore applying to Santander's CIB sophomore program this fall.
+
+One question, answerable in a line: what is Santander building on the US platform that a mid-cap advisory shop could not?
+
+Kenneth
+```

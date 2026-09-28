@@ -32,6 +32,7 @@ source_urls:
   - https://www.sec.gov/Archives/edgar/data/1065280/000119312525308651/d65144dex101.htm
   - https://www.sec.gov/Archives/edgar/data/1065280/000119312526015951/d37713dex101.htm
   - https://api.brokercheck.finra.org/search/individual/5714994?wt=json
+headline: "Netflix's bridge: why $59bn stepped down to $34bn"
 ---
 
 # Lauren Marissa Steiner
@@ -118,3 +119,23 @@ wearing a question mark.
 - **The FINRA firm-filter works here too:** `firm=19585` returns **1,343 active HSBC Securities (USA)
   Inc. registrants** with branch city/state and industry-entry date — a clean seniority-by-tenure
   proxy, though FINRA never prints a title.
+
+## Draft - first touch (volume batch, 2026-09-28)
+
+**Subject:** Netflix's bridge: why $59bn stepped down to $34bn
+
+**Personal hook:** She signed for HSBC Securities and HSBC Bank USA on Netflix's Project Noble bridge commitment letter (2025-12-04, $59.0bn, later $34.0bn) and the 2026-01-19 Incremental Commitments Agreement.
+
+**Hook source:** https://www.sec.gov/Archives/edgar/data/1065280/000119312525308651/d65144dex101.htm
+
+**VERIFY:** ORDERING HOLD: house order - matthew-mcneilly.md (HSBC MD, 2026-10-01) goes first; james-cochran.md is also HSBC. Address lauren.steiner@us.hsbc.com is a pattern, LOW confidence, never observed (file barred constructing an HSBC pattern). No LinkedIn identified: confirm one profile matching HSBC Securities + New York + 2009 start. Title is internally inconsistent in the file (signature block read 'Vice President', filed as Director); body names no title. Deal figures are from the filings; the question is about the step-down, not the size.
+
+```
+Lauren -
+
+Your signature is on HSBC Securities' commitment letter for Netflix's Project Noble bridge, and again on the January incremental commitments agreement. The headline number isn't what caught me; the step-down from $59 billion to $34 billion is. I'm a Math Finance sophomore at Seton Hall and I can see that it shrank, not why.
+
+When a committed bridge gets cut that far, is the bank mostly following the borrower's plan or managing its own exposure? A line or two would teach me plenty.
+
+Kenneth
+```

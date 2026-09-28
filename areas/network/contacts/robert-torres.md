@@ -31,6 +31,7 @@ blocked_by: "CONDITIONAL HOLD, not a gate failure. All six fields PASS and the d
 source_urls:
   - https://www.sec.gov/Archives/edgar/data/1050446/000105044626000031/salesagreementex101-finalt.htm
   - https://brokercheck.finra.org/individual/summary/2760602
+headline: "The Strategy Inc ATM, between issuance notices"
 ---
 
 # Robert Frank Torres
@@ -108,3 +109,25 @@ that does not answer a sophomore is answering. Chasing it costs more than it can
   was read on the same signature page. The `md` cap holds: a new MD enters only when no junior on
   that desk was reachable, and **two `vp`-tier contacts on that desk are already in the CRM** (Kramer,
   Torres). Recorded so a later pass does not re-derive him as a find.
+
+## Draft - first touch (volume batch, 2026-09-28)
+
+**Subject:** The Strategy Inc ATM, between issuance notices
+
+**Personal hook:** Signed the Strategy Inc omnibus at-the-market sales agreement for Santander US Capital Markets and is named as a notice contact on it.
+
+**Hook source:** https://www.sec.gov/Archives/edgar/data/1050446/000105044626000031/salesagreementex101-finalt.htm (retrieved 2026-09-17)
+
+**VERIFY:** ORDERING HOLD: second ECM door at 437 Madison, released only if molly-kramer.md was sent 2026-10-05 AND no reply by 2026-10-26 (then send 2026-11-16); if Kramer replies, do not send. File says no address is constructible (SEC notice email redacted): robert.torres@santander.us is an unobserved PATTERN, low confidence. No follow-up for him.
+
+```
+Mr. Torres -
+
+Your signature is on the Strategy Inc omnibus sales agreement for Santander US Capital Markets, an at-the-market program across its preferred series, with you named as a notice contact.
+
+I'm a Seton Hall sophomore in Math Finance, and my M&A deal-sourcing internship has only shown me the advisory end of a capital raise.
+
+What does the desk actually do on a live ATM between issuance notices? One line is plenty.
+
+Kenneth
+```

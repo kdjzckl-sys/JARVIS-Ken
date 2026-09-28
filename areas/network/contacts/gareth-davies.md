@@ -31,6 +31,7 @@ blocked_by: "NARROWED 2026-09-17. No longer a research block - a 60-second ident
 source_urls:
   - https://brokercheck.finra.org/individual/summary/6657747
   - https://api.brokercheck.finra.org/search/individual/6657747?wt=json
+headline: "HSBC Securities to Santander in April 2024"
 ---
 
 # Gareth John Davies
@@ -142,3 +143,25 @@ better-verified note goes into a shared building first.
   Fargo → Feb 2026), Ryan McNeilly (Truist → Nov 2025). **Santander US CIB was built by lift-out
   after David Hermer arrived in August 2023.** Every one of these people *chose* Santander recently
   — which is why "why Santander" is a live question to them and not a generic one.
+
+## Draft - first touch (volume batch, 2026-09-28)
+
+**Subject:** HSBC Securities to Santander in April 2024
+
+**Personal hook:** FINRA: HSBC Securities (USA) from 2016, Santander US Capital Markets from 2024-04-02, 437 Madison. Title deliberately NOT used.
+
+**Hook source:** https://brokercheck.finra.org/individual/summary/6657747 (file: Gate fields)
+
+**VERIFY:** Title (ED, Structured Finance & Advisory) is unconfirmed and is kept out of the body. 'Gareth Davies' is a common name: confirm Santander + New York + HSBC on his profile first. File says HSBC ended 2021-06-09, so do not claim continuous years at HSBC. File also says Santander redacts personal notice addresses: gareth.davies@santander.us is a PATTERN, low confidence. House order: Kramer 10-05 before Davies (staged 10-30).
+
+```
+Gareth -
+
+HSBC Securities from 2016, then Santander US Capital Markets in April 2024. You chose a US platform that was still growing over one that was finished.
+
+I'm studying Math Finance at Seton Hall and sourcing M&A deals as an intern, and I'm trying to understand how people weigh an established desk against a newer one.
+
+What does a platform that's still being assembled let you do that an established one doesn't? One line is plenty.
+
+Kenneth
+```

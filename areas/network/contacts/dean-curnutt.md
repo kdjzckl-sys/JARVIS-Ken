@@ -31,6 +31,8 @@ source_urls:
   - https://api.brokercheck.finra.org/search/individual/2197606
   - https://www.macroriskadvisors.com/
   - https://podcasts.apple.com/us/podcast/alpha-exchange/id1442284870
+headline: "Alpha Exchange guests who have lived a blow-up"
+queued_at: "2026-09-28"
 ---
 
 # Dean Carl Curnutt
@@ -261,3 +263,23 @@ not a new ask.
   FINRA BrokerCheck respectively); their provenance is those surfaces, not the
   podcast, and their touches are spaced far behind this one.
 - **One door per house.** Macro Risk Advisors gets exactly one contact.
+
+## Draft - first touch (volume batch, 2026-09-28)
+
+**Subject:** Alpha Exchange guests who have lived a blow-up
+
+**Personal hook:** Hosts Alpha Exchange, 260+ episodes on institutional risk, with a stated scope that keeps the show off politics and single stocks.
+
+**Hook source:** https://podcasts.apple.com/us/podcast/alpha-exchange/id1442284870 (retrieved 2026-08-10)
+
+**VERIFY:** tier is empty in frontmatter (Founder/CEO is quarantined, never stated). BrokerCheck discrepancies in the file (CE_INACTIVE vs Active, firm CRD 148143 vs 67973) are unresolved; none appear in the note. Address is a pattern guess (dean@macroriskadvisors.com, LOW confidence, never observed). A LinkedIn note (throughput-gated, 2026-10-07) exists in this file: send one channel only.
+
+```
+Dean -
+
+Alpha Exchange is past 260 episodes with people who take institutional risk for a living, and it deliberately stays off politics and single names. I study Mathematical Finance at Seton Hall and want a trading seat, so that archive is the closest thing to a risk desk I can sit on.
+
+Across your guests, what do the ones who have lived through a blow-up say differently from the ones who haven't?
+
+Kenneth
+```

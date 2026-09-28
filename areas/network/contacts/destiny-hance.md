@@ -30,6 +30,7 @@ channel_checked: 2026-09-25
 blocked_by: ""
 source_urls:
   - https://www.ladenburg.com/destiny-hance
+headline: "Intern in 2017 to Associate Director at Ladenburg"
 ---
 
 # Destiny Hance
@@ -93,3 +94,23 @@ exists.
 
 ## Notes
 - Series 7, 86 and 87; BS Lynn University; MBA University of Florida (same bio page). Do not use these in a message. They are context, not hooks.
+
+## Draft - first touch (volume batch, 2026-09-28)
+
+**Subject:** Intern in 2017 to Associate Director at Ladenburg
+
+**Personal hook:** Her Ladenburg bio: joined as an intern in 2017, promoted to Associate, Senior Associate, VP, now Associate Director of Equity Research covering healthcare/medtech.
+
+**Hook source:** https://www.ladenburg.com/destiny-hance
+
+**VERIFY:** Address dhance@ladenburg.com is a pattern, LOW confidence, never observed. File also holds a LinkedIn connection note staged 2026-10-19; send one channel, not both.
+
+```
+Destiny -
+
+Your Ladenburg bio traces a whole ladder at one firm: intern in 2017, then associate, senior associate, VP, and now Associate Director covering medtech. It's rare to see that path written down.
+
+I'm a Seton Hall sophomore in Math Finance, roughly two years from applying for a summer seat. What did the intern version of you do that made the firm want to keep her? One line would genuinely do it.
+
+Kenneth
+```

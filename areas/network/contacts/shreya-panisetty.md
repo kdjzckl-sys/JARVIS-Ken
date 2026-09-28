@@ -29,6 +29,8 @@ email_source: ""
 email_verified: ""
 source_urls:
   - https://www.business.rutgers.edu/news/young-alumni-are-celebrated-rising-stars-business
+headline: "Rutgers 2024 to Citi's NAM credit desk"
+queued_at: "2026-09-28"
 ---
 
 # Shreya Panisetty
@@ -110,3 +112,25 @@ Also on this same Rutgers page and **not** entered: **Olivia Waaben**,
 *"Associate, Goldman Sachs Asset Management"* (2019) — a clean gate pass, held
 back only because `aidan-kelly.md` already occupies the Goldman Sachs Asset
 Management door. Worth entering on a later pass once that door resolves.
+
+## Draft - first touch (volume batch, 2026-09-28)
+
+**Subject:** Rutgers 2024 to Citi's NAM credit desk
+
+**Personal hook:** Rutgers Business School rising-stars page (2026-03-16): class of 2024, now ICG analyst, NAM Fixed Income Credit, Citi.
+
+**Hook source:** https://www.business.rutgers.edu/news/young-alumni-are-celebrated-rising-stars-business (retrieved 2026-09-15)
+
+**VERIFY:** Source is from March 2026: confirm she is still on the NAM Fixed Income Credit desk. Do not imply any Rutgers connection. Address is a pattern guess (shreya.panisetty@citi.com, HIGH confidence, never observed). A LinkedIn note (2027-04-14) exists in this file: one channel only.
+
+```
+Shreya -
+
+Rutgers Business School's rising-stars page has you going from the class of 2024 to NAM Fixed Income Credit in Citi's Institutional Clients Group. A New Jersey school to a named credit desk is exactly the route I'm trying to run from Seton Hall.
+
+I'm a Math Finance sophomore aiming at Summer 2028.
+
+What does a credit desk look for in a summer analyst that the resume screen misses?
+
+Kenneth
+```

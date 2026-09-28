@@ -31,6 +31,8 @@ source_urls:
   - https://www.returnstacked.com/our-team/
   - https://blog.thinknewfound.com/author/choffstein/
   - https://podcasts.apple.com/us/podcast/flirting-with-models/id1402620531
+headline: "Rebalance timing luck: noise or a disclosed cost?"
+queued_at: "2026-09-28"
 ---
 
 # Corey Hoffstein
@@ -173,3 +175,25 @@ with what Kenneth did with the answer.
   2/week cap, W51 went to `kevin-mcpartland.md` (the only contact sourced today with a
   retrieved channel), and this file has no channel. **A date here would be a date on a message
   with nowhere to send it.**
+
+## Draft - first touch (volume batch, 2026-09-28)
+
+**Subject:** Rebalance timing luck: noise or a disclosed cost?
+
+**Personal hook:** His Newfound research piece 'Rebalance Timing Luck' (author archive), the work Flirting with Models grew out of.
+
+**Hook source:** https://blog.thinknewfound.com/author/choffstein/ (retrieved 2026-08-27)
+
+**VERIFY:** Kenneth must actually read 'Rebalance Timing Luck' before sending; the note characterises its point. Title deliberately omitted (Newfound CEO/CIO vs Return Stacked, two hats). No channel was ever retrieved: address is a pattern guess (corey@thinknewfound.com, LOW confidence, never observed). An unstaged LinkedIn note exists in this file: one channel only.
+
+```
+Corey -
+
+Your Newfound piece on rebalance timing luck makes a point no class of mine has: two portfolios running identical rules can diverge purely on the day they rebalance. I'm a Seton Hall sophomore in Math Finance, working toward a trading seat.
+
+Once you have sized that luck, do you treat it as noise to diversify away across rebalance dates, or as a cost a manager should disclose?
+
+Two sentences would do it.
+
+Kenneth
+```

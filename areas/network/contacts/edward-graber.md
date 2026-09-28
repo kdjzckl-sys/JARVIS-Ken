@@ -30,6 +30,8 @@ channel_checked: 2026-09-22
 source_urls:
   - https://www.sec.gov/Archives/edgar/data/1005229/000119312526397298/d166585dex101.htm
   - https://www.linkedin.com/in/edward-graber-8a7b602b/
+headline: "Columbus McKinnon's amendment, from the lender side"
+queued_at: "2026-09-28"
 ---
 
 # Edward Graber
@@ -130,3 +132,27 @@ same-day collision, no M&T house to collide with (first contact at this firm). S
 recent addition to this lane: the `s-and-t` calendar is booked solid from early October through
 mid-January on sends that have not yet gone out — dating this correctly is arithmetic, not progress
 on the actual bottleneck, which is send-side (see `goals/network-outreach.md` §Kenneth's hands).
+
+## Draft - first touch (volume batch, 2026-09-28)
+
+**Subject:** Columbus McKinnon's amendment, from the lender side
+
+**Personal hook:** He signed for M&T Bank as a Lender on Columbus McKinnon's First Amendment to Credit Agreement, dated 2026-09-21 (SEC exhibit, verbatim).
+
+**Hook source:** https://www.sec.gov/Archives/edgar/data/1005229/000119312526397298/d166585dex101.htm (Gate fields)
+
+**VERIFY:** Same-surname collision risk (three Graber LinkedIn results) -- confirm the profile before sending. Commercial banking/credit seat, not S&T; the note asks about the credit side only. Address is a guessed pattern, LOW confidence.
+
+```
+Edward -
+
+Your signature is on Columbus McKinnon's First Amendment to Credit Agreement for M&T, dated September 21.
+
+I study Math Finance at Seton Hall and source M&A deals as an intern, so I see companies before they need financing, never the lender deciding whether to amend a facility.
+
+When M&T signs an amendment like that, what gets re-underwritten from scratch and what gets waved through?
+
+Even a one-word answer would help.
+
+Kenneth
+```

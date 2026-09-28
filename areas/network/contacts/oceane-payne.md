@@ -29,6 +29,7 @@ email_source: ""
 email_verified: ""
 source_urls:
   - https://blaylockvan.com/about-us/
+headline: "Why an issuer hires a boutique syndicate"
 ---
 
 # Océane Payne
@@ -124,3 +125,25 @@ this house is the one above.
 
 **Spacing:** ten weeks behind `autumn-qiu.md`, the other municipal junior
 sourced the same day, so the two notes never co-occur (`les-00007`).
+
+## Draft - first touch (volume batch, 2026-09-28)
+
+**Subject:** Why an issuer hires a boutique syndicate
+
+**Personal hook:** On Blaylock Van's municipal finance team (one of two sub-VP seats on the muni desk) at a small NY firm underwriting alongside larger banks.
+
+**Hook source:** https://blaylockvan.com/about-us/ (retrieved 2026-09-19)
+
+**VERIFY:** Rank disagreement (firm prints AVP, her profile says Analyst): no rank is used in the body, keep it that way. Address opayne@blaylockvan.com is a PATTERN, low confidence; the file notes aggregators show a @brv-llc.com shape for Blaylock Van staff, so the domain itself is unconfirmed.
+
+```
+Oceane -
+
+You work in municipal finance at Blaylock Van, a small New York firm that underwrites alongside banks many times its size.
+
+I'm a Math Finance student at Seton Hall. League tables tell me who won a mandate and never why.
+
+Why does an issuer pick a boutique like Blaylock Van over a bulge-bracket syndicate? Two lines is plenty.
+
+Kenneth
+```

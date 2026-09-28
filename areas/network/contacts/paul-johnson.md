@@ -31,6 +31,8 @@ email_verified: ""
 source_urls:
   - https://www.fordhamgabellicenter.org/about-the-center/center-leadership
   - https://www.fordhamgabellicenter.org/advisors/fellows
+headline: "Pitch the Perfect Investment, from a student fund"
+queued_at: "2026-09-28"
 ---
 
 # Paul Johnson
@@ -117,3 +119,25 @@ and must never be the stated ask.**
   founder/MD-tier, which is the exact oversaturation this CRM already has too much
   of.** One door per roster, and the Executive Director is the door.
 - **One door per house.** Fordham gets exactly one contact.
+
+## Draft - first touch (volume batch, 2026-09-28)
+
+**Subject:** Pitch the Perfect Investment, from a student fund
+
+**Personal hook:** He co-authored Pitch the Perfect Investment (with Paul Sonkin, 2017) and is listed as Executive Director of Fordham's Gabelli Center for Global Security Analysis.
+
+**Hook source:** https://www.fordhamgabellicenter.org/about-the-center/center-leadership + /advisors/fellows (Gate fields)
+
+**VERIFY:** ORDERING HOLD in file: blocked_by gideon-pell.md (category saturation). File's stronger version waits for Kenneth to read the book and raise one specific disagreement -- if he has, replace the question with it. The note does NOT claim he has read it. Do not cite the April 2026 stock pitch competition (past). Address is a guessed pattern, LOW confidence; gabellicenter@fordham.edu is the published route.
+
+```
+Professor Johnson -
+
+You co-wrote Pitch the Perfect Investment with Paul Sonkin and lead the Gabelli Center at Fordham. I cover a sector on Seton Hall's student-managed Hall Street Fund, which is roughly the room that book was written for.
+
+What mistake do you see most often from students pitching a stock for the first time?
+
+A single line would be a real help.
+
+Kenneth
+```

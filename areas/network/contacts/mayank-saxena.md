@@ -31,6 +31,7 @@ email_verified: ""
 source_urls:
   - https://www.alphaevents.com/events-futurealphaglobal/advisory-board
   - https://www.rebellionresearch.com/cornell-financial-engineering-manhattan-2026-future-of-finance-ai-conference-september-11-2026
+headline: "Beyond Barra: which data set moved the hedge"
 ---
 
 # Mayank Saxena
@@ -87,3 +88,23 @@ published topic, and answerable in a line.
 - **One door per house — Societe Generale.** This file holds it.
 
 > **Tier corrected 2026-09-15 (extro daily pass).** `tier:` was `md`; re-derived to `vp` from the title ALREADY verified in this file — no new guess, no new source. Reason: "Vice President - Hybrid Derivatives Trader (QIS)" is a plain VP-band seat: no Head-of, Chief, Partner or desk-head component. See `areas/network/contacts/README.md` §`s-and-t` seniority for the tier definitions.
+
+## Draft - first touch (volume batch, 2026-09-28)
+
+**Subject:** Beyond Barra: which data set moved the hedge
+
+**Personal hook:** Named panelist, Cornell Financial Engineering Manhattan 2026, 'Beyond Barra - Hedging macro risks in 2026: Building Models From Real World Data Sets' (2026-09-11); VP Hybrid Derivatives Trader (QIS), Societe Generale.
+
+**Hook source:** https://www.rebellionresearch.com/cornell-financial-engineering-manhattan-2026-future-of-finance-ai-conference-september-11-2026
+
+**VERIFY:** Address mayank.saxena@sgcib.com is a pattern, MEDIUM confidence, never observed (file said no SG sample on file, do not construct). blocked_by retrieved-channel, review 2026-10-06; no LinkedIn identified. Seat is from two third-party pages only (no SG page); body does not state his title. Body says Kenneth did not attend - keep it that way. Rutgers education claim unverified and not used.
+
+```
+Mayank -
+
+I read the agenda for Cornell FE Manhattan's September panel, "Beyond Barra," on hedging macro risks with models built from real-world data, and saw you listed from Societe Generale's hybrid derivatives side. I didn't attend, so I only have the title, but it names the thing my Math Finance coursework skips: where factor models stop working.
+
+Which real-world data set actually changed how you hedge, compared with what a Barra-style model would have told you? One line is enough.
+
+Kenneth
+```

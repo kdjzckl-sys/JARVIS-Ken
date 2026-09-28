@@ -30,6 +30,8 @@ email_verified: ""
 blocked_by: dean-curnutt.md
 source_urls:
   - https://www.sifma.org/people/dave-silber
+headline: "Client derivatives at a market maker, not a bank"
+queued_at: "2026-09-28"
 ---
 
 # David Silber
@@ -123,3 +125,27 @@ Only then write the draft, and build it on what he said, not on his title.
   house" is not breached, but the two touches must not land in the same month.
   With this file gated behind Curnutt (10-07 at the earliest), that is already
   satisfied by a wide margin.
+
+## Draft - first touch (volume batch, 2026-09-28)
+
+**Subject:** Client derivatives at a market maker, not a bank
+
+**Personal hook:** SIFMA bio: Head of Institutional Equity Derivatives at Citadel Securities, previously co-managed the Americas Equity Derivatives business at Deutsche Bank (dates NOT used -- aggregator-only).
+
+**Hook source:** https://www.sifma.org/people/dave-silber (Gate fields / Why this person matters)
+
+**VERIFY:** ORDERING HOLD in file: blocked_by dean-curnutt.md (Alpha Exchange host goes first). File's un-gate also wants Kenneth to listen to the 2026-07-10 Alpha Exchange episode and build the note on something he said -- if Kenneth has, swap the first paragraph for that. Seat read 2026-07-31; re-check. Address is a guessed pattern, LOW confidence (file notes the scraper pattern is a guess).
+
+```
+David -
+
+You run Institutional Equity Derivatives at Citadel Securities, after co-managing the Americas equity derivatives business at Deutsche Bank.
+
+I'm a Math Finance sophomore at Seton Hall aiming at a markets seat, and I can't yet tell how a client derivatives franchise changes when the firm behind it is a market maker instead of a bank.
+
+What changes for the client when the balance sheet on the other side is Citadel's rather than a dealer bank's?
+
+A line or two would be plenty.
+
+Kenneth
+```

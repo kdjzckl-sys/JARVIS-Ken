@@ -30,6 +30,8 @@ email_source: ""
 email_verified: ""
 source_urls:
   - https://math.nyu.edu/dynamic/undergrad/ba-cas/alumni/profiles/
+headline: "NYU Courant math, class of 2026, to commodities"
+queued_at: "2026-09-28"
 ---
 
 # Ashley Ye
@@ -96,3 +98,25 @@ Freshness caveat on the source page is identical to `ishan-deshpande.md`: the
 page carries **no date stamp**, but her own class-of-2026 entry is the evidence
 that it was maintained within the last four months. For her specifically the
 caveat is weakest — she is the newest cohort on the page.
+
+## Draft - first touch (volume batch, 2026-09-28)
+
+**Subject:** NYU Courant math, class of 2026, to commodities
+
+**Personal hook:** NYU Courant math alumni page lists her as class of 2026, now a commodities trading analyst at Goldman Sachs.
+
+**Hook source:** https://math.nyu.edu/dynamic/undergrad/ba-cas/alumni/profiles/ (retrieved 2026-09-16)
+
+**VERIFY:** ORDERING HOLD: file is blocked_by one-door-per-house (Goldman is held by aidan-kelly.md and ingrid-tierens.md, neither sent). Volume cadence lets it be drafted; Kenneth decides whether to open a third Goldman door now. Source page is undated: confirm the commodities seat on LinkedIn before sending. Address is a pattern guess (ashley.ye@gs.com, HIGH confidence, never observed).
+
+```
+Ashley -
+
+NYU's math department lists you as class of 2026 and now a commodities trading analyst at Goldman Sachs. You ran the recruiting process a couple of cycles before I will, which makes your read the freshest one I can get.
+
+I'm a Seton Hall sophomore in Mathematical Finance, aiming at a markets seat for Summer 2028.
+
+Which part of the math degree has actually shown up on the commodities desk so far, and which part hasn't?
+
+Kenneth
+```

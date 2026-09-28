@@ -32,6 +32,8 @@ source_urls:
   - https://api.brokercheck.finra.org/search/individual/7929266?hl=true&includePrevious=true&wt=json
   - https://theorg.com/org/santander-us/org-chart/julia-grugan
   - https://theorg.com/org/santander-us/org-chart/kenneth-dinovo
+headline: "J.P. Morgan to Santander in your first year"
+queued_at: "2026-09-28"
 ---
 
 # Julia Grugan
@@ -137,3 +139,25 @@ student's networking note.**
   filer-side for CIK 1465857 is nothing but X-17A-5 annual financials; `santandercib.com` has no team
   roster; NY Fed FX Committee and TMPG rosters print names and titles but **Santander is not a
   member**; Seton Hall's own alumni and colloquium pages return **zero Santander**.
+
+## Draft - first touch (volume batch, 2026-09-28)
+
+**Subject:** J.P. Morgan to Santander in your first year
+
+**Personal hook:** FINRA BrokerCheck: J.P. Morgan Securities Feb to Jun 2025, then Santander US Capital Markets from 2025-06-30.
+
+**Hook source:** https://api.brokercheck.finra.org/search/individual/7929266 (FINRA, first-party)
+
+**VERIFY:** ORDERING HOLD: eighth file at 437 Madison; file says if any warm door there (Bracco, Ryan McNeilly, Bradley) replies, drop this and route via the warm reply. Title 'CMBS Trading Analyst' is aggregator-only (theorg), so the note names no desk. File said never construct a Santander address: pattern julia.grugan@santander.us is LOW confidence, never observed.
+
+```
+Julia -
+
+You went from J.P. Morgan Securities to Santander US Capital Markets within your first few months in the industry. That's a fast call to make as a first-year, and you made it about three years before I'll be making mine.
+
+I'm a Math Finance sophomore at Seton Hall aiming at a markets desk for Summer 2028.
+
+What did you know by month four that made the move the right one?
+
+Kenneth
+```

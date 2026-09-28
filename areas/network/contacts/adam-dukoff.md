@@ -29,6 +29,8 @@ email_source: ""
 email_verified: ""
 source_urls:
   - https://www.thirdave.com/our-team/adam-dukoff
+headline: "Six years at DB, then deep value at Third Avenue"
+queued_at: "2026-09-28"
 ---
 
 # Adam Dukoff
@@ -102,3 +104,27 @@ Then stop.
 Third Avenue's roster index is at `https://www.thirdave.com/thirdave-team`;
 individual bios are `/our-team/<slug>`. **`https://thirdave.com/our-team/` on its
 own 404s** — recorded so a later pass does not re-spend on the wrong path.
+
+## Draft - first touch (volume batch, 2026-09-28)
+
+**Subject:** Six years at DB, then deep value at Third Avenue
+
+**Personal hook:** Six years in Deutsche Bank's Real Estate, Gaming, Lodging and Leisure IB group before joining Third Avenue's Real Estate team as a research analyst (employer bio, verbatim).
+
+**Hook source:** https://www.thirdave.com/our-team/adam-dukoff (Gate fields / Why-them)
+
+**VERIFY:** Address is a guessed pattern, LOW confidence (email_pattern_basis). Confirm he is still on the Third Avenue Real Estate team (bio retrieved 2026-09-15). Kenneth must be able to stand behind the Acquisition Network line (same open question as mark-kuehn.md).
+
+```
+Adam -
+
+Deutsche Bank's real estate, gaming and lodging group for six years, then research on Third Avenue's Real Estate team. That is the move from advising on a deal to living with the position.
+
+I source M&A deals as an intern at Acquisition Network and study Math Finance at Seton Hall, so I only ever see the first half of that.
+
+What did the sell side teach you that stopped being useful once Third Avenue owned the stock?
+
+Two lines is a complete answer.
+
+Kenneth
+```

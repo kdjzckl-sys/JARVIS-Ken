@@ -30,6 +30,7 @@ email_verified: ""
 source_urls:
   - https://www.pgim.com/us/en/individual/about-us/biographies/investments/ken-dsouza-cfa
   - https://www.sqa-us.org/leadership
+headline: "Georgia Tech engineering to quant equity at PGIM"
 ---
 
 # Ken D'Souza, CFA
@@ -133,3 +134,23 @@ did with the answer — that update is the relationship, not the first note.
 - ⛔ **SQA-board cross-cutting rule, new this pass.** Six contacts entered 2026-09-10 (D'Souza, Kolm, Tierens, Tutuncu, Steiner, Tokat-Acikel) sit on the **same** Society of Quantitative Analysts board and know each other by name. They are at six different firms, so one-door-per-house does not bind on firm — but the *society* is the house. **No two SQA-board first touches inside the same calendar week, and no message may mention SQA.** Only two of the six carry a send date today (Kolm 2026-09-28, D'Souza 2026-10-12); the other four are entered undated on purpose.
 - Do not assert PGIM Quantitative Solutions AUM. Third-party pages claim "$51 billion" and "$60 billion" on the Quantitative Equity platform; PGIM's own page states no figure. Nothing from any aggregator (ZoomInfo, RocketReach, Wiza, success.ai) was used anywhere in this file.
 - ⛔ One door per house — PGIM. `pgim.com` already appears in 12 prior source URLs across this CRM. Check the existing PGIM references before opening a second live thread into the firm.
+
+## Draft - first touch (volume batch, 2026-09-28)
+
+**Subject:** Georgia Tech engineering to quant equity at PGIM
+
+**Personal hook:** PGIM bio: BS chemical engineering Georgia Tech, MS Stanford, MBA Chicago, now MD/PM overseeing the analysts on PGIM Quantitative Solutions' Quantitative Equity team.
+
+**Hook source:** https://www.pgim.com/us/en/individual/about-us/biographies/investments/ken-dsouza-cfa
+
+**VERIFY:** ORDERING HOLD: PGIM one-door rule (michael-gormally.md; jordan-rosenhouse.md also PGIM) and SQA-board spacing (no two SQA-board first touches in one week; Kolm is 2026-09-28). Address ken.dsouza@pgim.com is a pattern, MEDIUM confidence, never observed; file said not to construct an @pgim.com address. File also holds a LinkedIn note staged 2026-10-12; send one channel, not both. SQA deliberately not mentioned.
+
+```
+Ken -
+
+Your PGIM bio runs from chemical engineering at Georgia Tech, through Stanford and Booth, to overseeing the analysts on the Quantitative Equity team. I'm a Seton Hall sophomore in Math Finance, and my coursework keeps splitting into math that feels load-bearing and finance that feels like vocabulary.
+
+In your seat, did the engineering training do the real work, or was it the MBA that opened the door? A sentence is all I'm after.
+
+Kenneth
+```

@@ -30,6 +30,8 @@ email_verified: ""
 source_urls:
   - https://bellehaven.com/team
   - https://www.bellehaven.com/contact
+headline: "Intern to ops to credit research at Belle Haven"
+queued_at: "2026-09-28"
 ---
 
 # Andres Falcon Gimenez
@@ -129,3 +131,25 @@ Brook is the conversion, not another question.
 - The team page prints bios inline; there are no per-person URLs, so the single page is the source for every field. Re-verify against the same page.
 - Do not describe Belle Haven's AUM or strategy performance — nothing was retrieved first-party.
 - Nothing from any aggregator was used; ZoomInfo/fintrx surfaced in search and were discarded.
+
+## Draft - first touch (volume batch, 2026-09-28)
+
+**Subject:** Intern to ops to credit research at Belle Haven
+
+**Personal hook:** His own Belle Haven bio: intern, then Trading Operations, then Associate Analyst on Credit Research, joined 2023.
+
+**Hook source:** https://bellehaven.com/team (retrieved 2026-09-02)
+
+**VERIFY:** Address is a pattern guess (gimeneza@bellehaven.com, LOW confidence, never observed); the file originally said no Belle Haven address should be constructed, so bounce risk is real. One-door hold: kevin-beneventine.md is blocked_by this file, so only this one goes out at Belle Haven. A LinkedIn note (255 ch) for the same person is already staged in this file: send one channel, not both.
+
+```
+Andres -
+
+Belle Haven's team page has you going from intern to Trading Operations to the Credit Research team in about three years. That path is rarer than it should be, and it's roughly the one I'd like to run.
+
+I'm studying Mathematical Finance at Seton Hall and cover a sector on our student-managed fund.
+
+What did the ops seat teach you that you now use every day in credit research?
+
+Kenneth
+```

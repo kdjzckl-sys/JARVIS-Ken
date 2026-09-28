@@ -30,6 +30,7 @@ email_verified: ""
 blocked_by: kimberly-unger.md
 source_urls:
   - https://stany.org/board
+headline: "Why a Susquehanna affiliate runs its own broker"
 ---
 
 # Joseph Sellitto
@@ -106,3 +107,25 @@ reasoning documented in `joseph-brecher.md`.
   Do not reference one in a message until it has been confirmed from SIG's own
   careers page, and if it is verified it belongs in
   `areas/network/internship-monitor.md` as well.
+
+## Draft - first touch (volume batch, 2026-09-28)
+
+**Subject:** Why a Susquehanna affiliate runs its own broker
+
+**Personal hook:** President and CEO of Global Execution Brokers, described as an affiliate of Susquehanna International Group.
+
+**Hook source:** https://stany.org/board (retrieved 2026-07-30)
+
+**VERIFY:** ORDERING HOLD: blocked_by kimberly-unger.md. Sequence is Unger -> Sellitto (staged 2026-10-13) -> Cody; send only after the Unger thread resolves (reply, or her 2026-10-05 stop date passes). Body opens on SIG, not STANY, per the file rule. He runs an AFFILIATE, never say he works at Susquehanna. Address jsellitto@sig.com is a PATTERN, low confidence, and he may sit on a Global Execution Brokers domain instead.
+
+```
+Mr. Sellitto -
+
+You run Global Execution Brokers, an affiliate of Susquehanna International Group. An execution broker sitting next to one of the biggest proprietary trading houses is a structure I haven't seen explained anywhere.
+
+I'm a Math Finance sophomore at Seton Hall, and trading firms are the corner of the industry I most want to understand before any recruiting cycle opens.
+
+What does an affiliated execution broker do for its clients that the trading side itself can't? Two lines is a complete answer.
+
+Kenneth
+```

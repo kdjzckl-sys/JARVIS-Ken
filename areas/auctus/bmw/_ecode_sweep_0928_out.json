@@ -938,5 +938,1050 @@
 "code": "HA0682",
 "hits": [],
 "n_rows": 9
+},
+"Borough of Hampton": {
+"code": "HA1350",
+"hits": [],
+"n_rows": 10
+},
+"Township of Hampton": {
+"code": "HA0425",
+"hits": [],
+"n_rows": 19
+},
+"Township of Hanover": {
+"code": "HA1010",
+"hits": [],
+"n_rows": 16
+},
+"Township of Harding": {
+"code": "HA0992",
+"hits": [],
+"n_rows": 0
+},
+"Township of Hardwick": {
+"code": "HA4041",
+"hits": [],
+"n_rows": 0
+},
+"Township of Hardyston": {
+"code": "HA1815",
+"hits": [],
+"n_rows": 16
+},
+"Township of Harmony": {
+"code": "HA1060",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Harrington Park": {
+"code": "HA0263",
+"hits": [],
+"n_rows": 10
+},
+"Township of Harrison": {
+"code": "HA1928",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Harvey Cedars": {
+"code": "HA6631",
+"hits": [],
+"n_rows": 20
+},
+"Borough of Hasbrouck Heights": {
+"code": "HA1233",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Haworth": {
+"code": "HA4079",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Hawthorne": {
+"code": "HA0182",
+"hits": [],
+"n_rows": 8
+},
+"Township of Hazlet": {
+"code": "HA0969",
+"hits": [],
+"n_rows": 10
+},
+"Borough of High Bridge": {
+"code": "HI1180",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Highland Park": {
+"code": "HI2786",
+"hits": [
+{
+"ord": "Ord. No. 26-2132",
+"adopted": "2026-07-07",
+"subject": "Building Construction: Uniform Construction Code Amendment; Housing and Property Maintenance Amendment; Property Maintenance: Lead"
+}
+],
+"n_rows": 3
+},
+"Borough of Highlands": {
+"code": "HI4100",
+"hits": [],
+"n_rows": 20
+},
+"Borough of Hightstown": {
+"code": "HI1169",
+"hits": [],
+"n_rows": 5
+},
+"Township of Hillsborough": {
+"code": "HI0602",
+"hits": [],
+"n_rows": 7
+},
+"Borough of Hillsdale": {
+"code": "HI1394",
+"hits": [],
+"n_rows": 5
+},
+"Township of Hillside": {
+"code": "HI1422",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Ho-Ho-Kus": {
+"code": "HO0180",
+"hits": [],
+"n_rows": 5
+},
+"City of Hoboken": {
+"code": "HO0741",
+"hits": [],
+"n_rows": 0
+},
+"Township of Holland": {
+"code": "HO1127",
+"hits": [],
+"n_rows": 0
+},
+"Township of Holmdel": {
+"code": "HO0333",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Hopatcong": {
+"code": "HO0258",
+"hits": [
+{
+"ord": "Ord. No. 25-2026",
+"adopted": "2026-09-16",
+"subject": "Short-Term Rentals Amendment Ch 189"
+}
+],
+"n_rows": 12
+},
+"Township of Hope": {
+"code": "HO4092",
+"hits": [],
+"n_rows": 0
+},
+"Township of Hopewell": {
+"code": "HO4061",
+"hits": [],
+"n_rows": 23
+},
+"Borough of Hopewell": {
+"code": "HO4030",
+"hits": [],
+"n_rows": 0
+},
+"Township of Howell": {
+"code": "HO2064",
+"hits": [],
+"n_rows": 11
+},
+"Hudson County": {
+"code": "HU2724",
+"hits": [],
+"n_rows": 0
+},
+"Township of Independence": {
+"code": "IN0858",
+"hits": [],
+"n_rows": 6
+},
+"Borough of Interlaken": {
+"code": "IN4101",
+"hits": [],
+"n_rows": 1
+},
+"Township of Irvington": {
+"code": "IR0792",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Island Heights": {
+"code": "IS0521",
+"hits": [],
+"n_rows": 16
+},
+"Township of Jackson": {
+"code": "JA0364",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Jamesburg": {
+"code": "JA4104",
+"hits": [],
+"n_rows": 5
+},
+"Township of Jefferson": {
+"code": "JE0145",
+"hits": [],
+"n_rows": 2
+},
+"Borough of Keansburg": {
+"code": "KE4105",
+"hits": [],
+"n_rows": 0
+},
+"Town of Kearny": {
+"code": "KE0411",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Kenilworth": {
+"code": "KE0695",
+"hits": [],
+"n_rows": 1
+},
+"Borough of Keyport": {
+"code": "KE3913",
+"hits": [],
+"n_rows": 0
+},
+"Township of Kingwood": {
+"code": "KI0708",
+"hits": [],
+"n_rows": 5
+},
+"Borough of Kinnelon": {
+"code": "KI0423",
+"hits": [],
+"n_rows": 13
+},
+"Township of Knowlton": {
+"code": "KN1730",
+"hits": [],
+"n_rows": 48
+},
+"Township of Lacey": {
+"code": "LA0472",
+"hits": [],
+"n_rows": 8
+},
+"Township of Lafayette": {
+"code": "LA4083",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Lake Como": {
+"code": "LA4102",
+"hits": [],
+"n_rows": 11
+},
+"Borough of Lakehurst": {
+"code": "LA4045",
+"hits": [],
+"n_rows": 44
+},
+"Township of Lakewood": {
+"code": "LA4064",
+"hits": [],
+"n_rows": 9
+},
+"City of Lambertville": {
+"code": "LA4026",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Laurel Springs": {
+"code": "LA0432",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Lavallette": {
+"code": "LA0248",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Lawnside": {
+"code": "LA0603",
+"hits": [],
+"n_rows": 0
+},
+"Township of Lawrence": {
+"code": "LA1498",
+"hits": [],
+"n_rows": 0
+},
+"Township of Lebanon": {
+"code": "LE2241",
+"hits": [],
+"n_rows": 9
+},
+"Borough of Leonia": {
+"code": "LE0835",
+"hits": [],
+"n_rows": 24
+},
+"Township of Liberty": {
+"code": "LI0991",
+"hits": [],
+"n_rows": 3
+},
+"Borough of Lincoln Park": {
+"code": "LI0914",
+"hits": [],
+"n_rows": 3
+},
+"City of Linden": {
+"code": "LI4062",
+"hits": [
+{
+"ord": "Ord. No. 70-49",
+"adopted": "2026-08-18",
+"subject": "Property Maintenance for Nonresidential Properties: Business Property Maintenance Code Amendment Ch 12 Art I"
+}
+],
+"n_rows": 51
+},
+"Borough of Lindenwold": {
+"code": "LI0801",
+"hits": [],
+"n_rows": 18
+},
+"City of Linwood": {
+"code": "LI0186",
+"hits": [],
+"n_rows": 3
+},
+"Township of Little Egg Harbor": {
+"code": "LI2070",
+"hits": [],
+"n_rows": 9
+},
+"Township of Little Falls": {
+"code": "LI2066",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Little Ferry": {
+"code": "LI0718",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Little Silver": {
+"code": "LI4031",
+"hits": [],
+"n_rows": 0
+},
+"Township of Livingston": {
+"code": "LI1238",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Lodi": {
+"code": "LO0288",
+"hits": [],
+"n_rows": 0
+},
+"Township of Logan": {
+"code": "LO0702",
+"err": "HTTPSConnectionPool(host='ecode360.com', port=443): Max retries exceeded with url: /LO0702/laws (Caused by SSLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1081)')))"
+},
+"Township of Long Beach": {
+"code": "LO1479",
+"err": "HTTPSConnectionPool(host='ecode360.com', port=443): Max retries exceeded with url: /LO1479/laws (Caused by SSLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1081)')))"
+},
+"City of Long Branch": {
+"code": "LO1625",
+"err": "('Connection aborted.', ConnectionAbortedError(10053, 'An established connection was aborted by the software in your host machine', None, 10053, None))"
+},
+"Township of Long Hill": {
+"code": "PA0262",
+"err": "HTTPSConnectionPool(host='ecode360.com', port=443): Max retries exceeded with url: /PA0262/laws (Caused by SSLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1081)')))"
+},
+"Borough of Longport": {
+"code": "LO0700",
+"hits": [],
+"n_rows": 16
+},
+"Township of Lopatcong": {
+"code": "LO0488",
+"hits": [],
+"n_rows": 0
+},
+"Township of Lower": {
+"code": "LO2036",
+"hits": [],
+"n_rows": 0
+},
+"Township of Lumberton": {
+"code": "LU1362",
+"hits": [],
+"n_rows": 0
+},
+"Township of Lyndhurst": {
+"code": "LY4106",
+"hits": [
+{
+"ord": "Ord. No. 3271-26",
+"adopted": "2026-07-21",
+"subject": "Building and Housing Amendment Ch 8"
+}
+],
+"n_rows": 5
+},
+"Borough of Madison": {
+"code": "MA0608",
+"hits": [],
+"n_rows": 7
+},
+"Township of Mahwah": {
+"code": "MA0529",
+"hits": [],
+"n_rows": 23
+},
+"Township of Manalapan": {
+"code": "MA0726",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Manasquan": {
+"code": "MA0368",
+"hits": [],
+"n_rows": 1
+},
+"Township of Manchester": {
+"code": "MA0531",
+"hits": [],
+"n_rows": 4
+},
+"Township of Mannington": {
+"code": "MA1835",
+"hits": [],
+"n_rows": 0
+},
+"Township of Mansfield": {
+"code": "MA2843",
+"hits": [],
+"n_rows": 9
+},
+"Borough of Mantoloking": {
+"code": "MA4063",
+"hits": [],
+"n_rows": 3
+},
+"Township of Mantua": {
+"code": "MA0594",
+"hits": [],
+"n_rows": 3
+},
+"Borough of Manville": {
+"code": "MA4094",
+"hits": [],
+"n_rows": 0
+},
+"Township of Maple Shade": {
+"code": "MA0445",
+"hits": [],
+"n_rows": 10
+},
+"Township of Maplewood": {
+"code": "MA1203",
+"hits": [],
+"n_rows": 7
+},
+"Margate City": {
+"code": "MA0562",
+"hits": [],
+"n_rows": 13
+},
+"Township of Marlboro": {
+"code": "MA0373",
+"hits": [],
+"n_rows": 1
+},
+"Borough of Matawan": {
+"code": "MA1543",
+"hits": [],
+"n_rows": 0
+},
+"Township of Maurice River": {
+"code": "MA4032",
+"hits": [],
+"n_rows": 2
+},
+"Borough of Maywood": {
+"code": "MA0956",
+"hits": [],
+"n_rows": 10
+},
+"Township of Medford": {
+"code": "ME0295",
+"hits": [],
+"n_rows": 2
+},
+"Borough of Medford Lakes": {
+"code": "ME1961",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Mendham": {
+"code": "ME0530",
+"hits": [],
+"n_rows": 18
+},
+"Township of Mendham": {
+"code": "ME2252",
+"hits": [],
+"n_rows": 10
+},
+"County of Mercer": {
+"code": "ME2189",
+"hits": [],
+"n_rows": 2
+},
+"Borough of Merchantville": {
+"code": "ME0068",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Metuchen": {
+"code": "ME1460",
+"hits": [],
+"n_rows": 3
+},
+"Township of Middle": {
+"code": "MI1250",
+"hits": [],
+"n_rows": 4
+},
+"Borough of Middlesex": {
+"code": "MI0188",
+"hits": [
+{
+"ord": "Ord. No. 2174",
+"adopted": "2026-07-14",
+"subject": "Certificates, Birth, Death and Marriage Amendment Ch 154"
+}
+],
+"n_rows": 16
+},
+"Borough of Midland Park": {
+"code": "MI0485",
+"hits": [],
+"n_rows": 11
+},
+"Borough of Milford": {
+"code": "MI0903",
+"hits": [],
+"n_rows": 0
+},
+"Township of Millburn": {
+"code": "MI4080",
+"hits": [],
+"n_rows": 39
+},
+"Township of Millstone": {
+"code": "MI0357",
+"hits": [],
+"n_rows": 5
+},
+"Borough of Millstone": {
+"code": "MI4042",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Milltown": {
+"code": "MI0642",
+"hits": [
+{
+"ord": "Ord. No. 26-1590",
+"adopted": "2026-07-20",
+"subject": "Building and Housing Amendment Ch 15"
+}
+],
+"n_rows": 11
+},
+"City of Millville": {
+"code": "MI1908",
+"hits": [
+{
+"ord": "Ord. No. 64-2026",
+"adopted": "2026-09-01",
+"subject": "Appropriation (NCM) Res. No. 212-2026 pdf 2026-09-01 Authorizing Tax and Utility Adjustments (NCM) Res. No. 213-2026 pdf 2026-09-0"
+}
+],
+"n_rows": 9
+},
+"Township of Mine Hill": {
+"code": "MI3185",
+"hits": [],
+"n_rows": 0
+},
+"County of Monmouth": {
+"code": "MO4033",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Monmouth Beach": {
+"code": "MO3812",
+"err": "('Connection aborted.', ConnectionAbortedError(10053, 'An established connection was aborted by the software in your host machine', None, 10053, None))"
+},
+"Township of Monroe": {
+"code": "MO0544",
+"hits": [],
+"n_rows": 0
+},
+"Township of Montague": {
+"code": "MO0624",
+"hits": [],
+"n_rows": 0
+},
+"Township of Montclair": {
+"code": "MO0769",
+"hits": [],
+"n_rows": 0
+},
+"Township of Montgomery": {
+"code": "MO4095",
+"hits": [],
+"n_rows": 1
+},
+"Borough of Montvale": {
+"code": "MO0150",
+"hits": [],
+"n_rows": 4
+},
+"Township of Montville": {
+"code": "MO0752",
+"hits": [],
+"n_rows": 22
+},
+"Borough of Moonachie": {
+"code": "MO4066",
+"hits": [],
+"n_rows": 1
+},
+"Township of Moorestown": {
+"code": "MO1116",
+"hits": [],
+"n_rows": 3
+},
+"Township of Morris": {
+"code": "MO0306",
+"hits": [],
+"n_rows": 10
+},
+"Borough of Morris Plains": {
+"code": "MO0731",
+"hits": [],
+"n_rows": 2
+},
+"Town of Morristown": {
+"code": "MO0747",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Mount Arlington": {
+"code": "MO1481",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Mount Ephraim": {
+"code": "MO0405",
+"hits": [],
+"n_rows": 0
+},
+"Township of Mount Holly": {
+"code": "MO1235",
+"hits": [],
+"n_rows": 1
+},
+"Township of Mount Laurel": {
+"code": "MO0794",
+"hits": [],
+"n_rows": 6
+},
+"Township of Mount Olive": {
+"code": "MO0360",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Mountain Lakes": {
+"code": "MO1514",
+"hits": [],
+"n_rows": 5
+},
+"Township of Mullica": {
+"code": "MU0269",
+"hits": [],
+"n_rows": 5
+},
+"Township of Neptune": {
+"code": "NE0517",
+"hits": [],
+"n_rows": 27
+},
+"Borough of Neptune City": {
+"code": "NE0577",
+"hits": [],
+"n_rows": 1
+},
+"Borough of Netcong": {
+"code": "NE0413",
+"hits": [],
+"n_rows": 3
+},
+"Township of New Hanover": {
+"code": "NE1374",
+"hits": [],
+"n_rows": 0
+},
+"Municipal Clerks of New Jersey Desk Reference": {
+"code": "MU4129",
+"hits": [],
+"n_rows": 0
+},
+"NJLM Ordinance and Shared Services Library": {
+"code": "NE3548",
+"hits": [],
+"n_rows": 0
+},
+"Borough of New Milford": {
+"code": "NE0287",
+"hits": [],
+"n_rows": 0
+},
+"Borough of New Providence": {
+"code": "NE1158",
+"err": "HTTPSConnectionPool(host='ecode360.com', port=443): Max retries exceeded with url: /NE1158/laws (Caused by SSLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1081)')))"
+},
+"City of Newark": {
+"code": "NE4043",
+"err": "('Connection aborted.', ConnectionAbortedError(10053, 'An established connection was aborted by the software in your host machine', None, 10053, None))"
+},
+"Borough of Newfield": {
+"code": "NE0351",
+"err": "HTTPSConnectionPool(host='ecode360.com', port=443): Max retries exceeded with url: /NE0351/laws (Caused by SSLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1081)')))"
+},
+"Town of Newton": {
+"code": "NE2921",
+"hits": [
+{
+"ord": "Ord. No. 2026-15",
+"adopted": "2026-08-10",
+"subject": "Property Maintenance: Property Maintenance Board of Appeals Ch 213"
+}
+],
+"n_rows": 2
+},
+"Borough of North Arlington": {
+"code": "NO0519",
+"hits": [],
+"n_rows": 7
+},
+"Township of North Brunswick": {
+"code": "NO0467",
+"hits": [],
+"n_rows": 13
+},
+"Borough of North Caldwell": {
+"code": "NO0390",
+"hits": [],
+"n_rows": 0
+},
+"Borough of North Haledon": {
+"code": "NO1017",
+"hits": [],
+"n_rows": 10
+},
+"Borough of North Plainfield": {
+"code": "NO4107",
+"hits": [],
+"n_rows": 0
+},
+"City of North Wildwood": {
+"code": "NO0238",
+"hits": [],
+"n_rows": 1
+},
+"City of Northfield": {
+"code": "NO0505",
+"hits": [
+{
+"ord": "Ord. No. 13-2026",
+"adopted": "2026-07-14",
+"subject": "Construction Codes, Uniform: General. Amendment; Rental Unit Registration Amendment Ch 128 Art I , Ch 275"
+}
+],
+"n_rows": 5
+},
+"Borough of Northvale": {
+"code": "NO0335",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Norwood": {
+"code": "NO1735",
+"hits": [],
+"n_rows": 0
+},
+"Township of Nutley": {
+"code": "NU0665",
+"hits": [],
+"n_rows": 16
+},
+"Borough of Oakland": {
+"code": "OA0088",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Oaklyn": {
+"code": "OA0494",
+"hits": [],
+"n_rows": 0
+},
+"Township of Ocean": {
+"code": "OC2941",
+"hits": [],
+"n_rows": 1
+},
+"Ocean City": {
+"code": "OC4044",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Ocean Gate": {
+"code": "OC1114",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Oceanport": {
+"code": "OC0304",
+"hits": [],
+"n_rows": 5
+},
+"Borough of Ogdensburg": {
+"code": "OG4109",
+"hits": [],
+"n_rows": 1
+},
+"Township of Old Bridge": {
+"code": "OL0845",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Old Tappan": {
+"code": "OL1906",
+"hits": [],
+"n_rows": 1
+},
+"Township of Oldmans": {
+"code": "OL1609",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Oradell": {
+"code": "OR1088",
+"hits": [],
+"n_rows": 19
+},
+"Orange Township": {
+"code": "OR0804",
+"hits": [],
+"n_rows": 20
+},
+"Township of Oxford": {
+"code": "OX0459",
+"hits": [],
+"n_rows": 3
+},
+"Borough of Palisades Park": {
+"code": "PA1089",
+"hits": [],
+"n_rows": 1
+},
+"Borough of Palmyra": {
+"code": "PA0254",
+"hits": [],
+"n_rows": 2
+},
+"Borough of Paramus": {
+"code": "PA1376",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Park Ridge": {
+"code": "PA0433",
+"hits": [],
+"n_rows": 5
+},
+"Township of Parsippany-Troy Hills": {
+"code": "PA0882",
+"hits": [],
+"n_rows": 0
+},
+"City of Passaic": {
+"code": "PA1001",
+"hits": [],
+"n_rows": 0
+},
+"City of Paterson": {
+"code": "PA1437",
+"hits": [],
+"n_rows": 4
+},
+"Borough of Paulsboro": {
+"code": "PA0266",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Peapack & Gladstone": {
+"code": "PE4110",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Pemberton": {
+"code": "PE0435",
+"hits": [],
+"n_rows": 0
+},
+"Township of Pemberton": {
+"code": "PE0869",
+"hits": [],
+"n_rows": 2
+},
+"Borough of Pennington": {
+"code": "PE1744",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Penns Grove": {
+"code": "PE0949",
+"hits": [],
+"n_rows": 86
+},
+"Township of Pennsauken": {
+"code": "PE0635",
+"hits": [],
+"n_rows": 0
+},
+"Township of Pequannock": {
+"code": "PE0939",
+"hits": [],
+"n_rows": 14
+},
+"City of Perth Amboy": {
+"code": "PE0514",
+"hits": [],
+"n_rows": 7
+},
+"Town of Phillipsburg": {
+"code": "PH0098",
+"hits": [],
+"n_rows": 9
+},
+"Township of Pilesgrove": {
+"code": "PI0253",
+"hits": [],
+"n_rows": 18
+},
+"Borough of Pine Beach": {
+"code": "PI1165",
+"hits": [],
+"n_rows": 4
+},
+"Borough of Pine Hill": {
+"code": "PI4111",
+"hits": [],
+"n_rows": 14
+},
+"Township of Piscataway": {
+"code": "PI0646",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Pitman": {
+"code": "PI1553",
+"hits": [],
+"n_rows": 3
+},
+"Township of Pittsgrove": {
+"code": "PI0863",
+"hits": [],
+"n_rows": 1
+},
+"City of Plainfield": {
+"code": "PL4085",
+"hits": [],
+"n_rows": 0
+},
+"Township of Plainsboro": {
+"code": "PL1612",
+"hits": [],
+"n_rows": 0
+},
+"City of Pleasantville": {
+"code": "PL0754",
+"hits": [],
+"n_rows": 0
+},
+"Township of Plumsted": {
+"code": "PL4047",
+"hits": [],
+"n_rows": 0
+},
+"Township of Pohatcong": {
+"code": "PO0416",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Point Pleasant": {
+"code": "PO0252",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Point Pleasant Beach": {
+"code": "PO4112",
+"hits": [],
+"n_rows": 15
+},
+"Borough of Pompton Lakes": {
+"code": "PO0300",
+"hits": [],
+"n_rows": 0
+},
+"City of Port Republic": {
+"code": "PO0875",
+"hits": [],
+"n_rows": 0
+},
+"Municipality of Princeton": {
+"code": "PR4086",
+"err": "('Connection aborted.', ConnectionAbortedError(10053, 'An established connection was aborted by the software in your host machine', None, 10053, None))"
+},
+"Borough of Prospect Park": {
+"code": "PR0441",
+"hits": [],
+"n_rows": 71
+},
+"Township of Quinton": {
+"code": "QU1271",
+"hits": [],
+"n_rows": 6
 }
 }

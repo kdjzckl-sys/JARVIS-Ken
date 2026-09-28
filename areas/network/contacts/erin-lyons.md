@@ -29,6 +29,7 @@ email_source: ""
 email_verified: ""
 source_urls:
   - https://fiasi.org/2025-2026-board-of-directors-biographies/
+headline: "Analyst, strategist, PM: which seat teaches first"
 ---
 
 # Erin Lyons
@@ -97,3 +98,23 @@ She is also the only person in this CRM who has held every seat on the ladder: *
 
 - Nothing sent, queued, scheduled or automated. No LinkedIn action of any kind was taken to create this file.
 - Send date chosen after a per-date `next_touch` sweep across every contact file (`les-00011`): no other `s-and-t` touch shares this date, and the week it sits in is at the light end of the board.
+
+## Draft - first touch (volume batch, 2026-09-28)
+
+**Subject:** Analyst, strategist, PM: which seat teaches first
+
+**Personal hook:** FIASI board bio: fundamental analyst, strategist and PM on both buy side and sell side; Co-Head of CreditSights; guest-lectures undergraduates on fixed income.
+
+**Hook source:** https://fiasi.org/2025-2026-board-of-directors-biographies/
+
+**VERIFY:** Address elyons@creditsights.com is a pattern, LOW confidence, never observed. Common name: confirm CreditSights on her profile before sending. File also holds a LinkedIn note staged 2026-11-12; send one channel, not both.
+
+```
+Erin -
+
+Your FIASI board bio has you as a fundamental analyst, a strategist and a portfolio manager, on both sides of the street, before co-heading CreditSights. You also guest-lecture undergraduates on fixed income, so I hope a student question isn't unwelcome.
+
+I'm a Math Finance sophomore at Seton Hall. Of those three seats, which one teaches the most in the first two years, and would you still pick it today? A short answer is plenty.
+
+Kenneth
+```

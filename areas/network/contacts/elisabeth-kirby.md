@@ -31,6 +31,8 @@ blocked_by: katie-kolchin.md
 source_urls:
   - https://www.tradeweb.com/newsroom/media-center/news-releases/tradeweb-facilitates-landmark-on-chain-u.s.-treasuries-transaction-on-the-canton-network
   - https://www.cftc.gov/About/CFTCCommittees/MarketRiskAdvisoryCommittee/mrac_members.html
+headline: "Canton Treasuries versus the clearing mandate"
+queued_at: "2026-09-28"
 ---
 
 # Elisabeth Kirby
@@ -121,3 +123,25 @@ send a note built on a stale market event.
 - 2026-08-02 — Sourced from a Tradeweb first-party release and the CFTC's MRAC
   roster. Entered gated, no draft, behind an already-saturated market-structure
   category. No contact made.
+
+## Draft - first touch (volume batch, 2026-09-28)
+
+**Subject:** Canton Treasuries versus the clearing mandate
+
+**Personal hook:** Tradeweb facilitated the on-chain US Treasuries transaction on the Canton Network (release 2026-07-01); she sits on the CFTC's Market Risk Advisory Committee.
+
+**Hook source:** https://www.tradeweb.com/newsroom/media-center/news-releases/tradeweb-facilitates-landmark-on-chain-u.s.-treasuries-transaction-on-the-canton-network + https://www.cftc.gov/About/CFTCCommittees/MarketRiskAdvisoryCommittee/mrac_members.html
+
+**VERIFY:** ORDERING HOLD: blocked_by katie-kolchin.md (market-structure category saturation; release no earlier than 2026-11-09). Hook decays: the Canton trade is from July 2026, re-check it is still the live story. Spelling is Elisabeth (Tradeweb's), not Elizabeth (CFTC's). Address is a pattern guess (elisabeth.kirby@tradeweb.com, LOW confidence, never observed).
+
+```
+Elisabeth -
+
+Tradeweb ran the on-chain US Treasuries transaction on the Canton Network this summer, with the Treasury clearing mandate still ahead of the market. I'm a sophomore in Math Finance at Seton Hall, and market structure is the part of trading I most want to understand before recruiting.
+
+From your seat on the CFTC's Market Risk Advisory Committee, which of the two changes how a Treasury trade settles sooner?
+
+A line or two is plenty.
+
+Kenneth
+```

@@ -30,6 +30,7 @@ email_verified: ""
 blocked_by: retrieved-channel
 source_urls:
   - https://www.silvercrestgroup.com/team/
+headline: "Global Equity Analyst at Silvercrest: coverage split"
 ---
 
 # Lila Barker
@@ -96,3 +97,25 @@ None while gated. `s-and-t` 4 to 8 weeks once a channel exists.
 - Also on the roster and verified but not entered: Chad Kusserow, Adam Dahms (CFA), Alexander Dardi (CFA), Adam W. Snyder (all "Senior Equity Analyst"); Liliana V. Capatori (CFA, CPA), Robert Nguyen, Marcus Viscichini (all "Senior Analyst").
 - **Do not construct an address.** Silvercrest publishes none, anywhere on that page.
 - **Do not infer a LinkedIn handle.** `justin-quan.md` was withdrawn for exactly that. Pau's handle is usable only because his employer printed it.
+
+## Draft - first touch (volume batch, 2026-09-28)
+
+**Subject:** Global Equity Analyst at Silvercrest: coverage split
+
+**Personal hook:** Listed as Global Equity Analyst, the only equity seat on Silvercrest's roster printed without a Senior, Director or MD prefix (thin, roster-derived).
+
+**Hook source:** https://www.silvercrestgroup.com/team/ (retrieved 2026-08-19)
+
+**VERIFY:** File was blocked_by retrieved-channel: Silvercrest publishes no individual address. lbarker@silvercrestgroup.com is a PATTERN, medium confidence, never observed. Why-them is thin (roster only). One door per house at Silvercrest.
+
+```
+Lila -
+
+Silvercrest's team page lists you as Global Equity Analyst. I'm writing because that is the seat I understand least from the outside: global mandate, one analyst title.
+
+I'm a sophomore at Seton Hall studying Math Finance, and so far I've only covered companies one sector at a time.
+
+On a global equity team, how is coverage split between analysts: by region, by sector, or by whatever the PM needs that week?
+
+Kenneth
+```

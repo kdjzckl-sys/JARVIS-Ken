@@ -31,6 +31,8 @@ blocked_by: "Channel only. No personal LinkedIn profile URL retrieved by search.
 source_urls:
   - https://www.sec.gov/Archives/edgar/data/1295810/000119312526342819/d371597dex101.htm
   - https://www.sec.gov/Archives/edgar/data/1728951/000172895126000066/ex101-8thamendcreditagreem.htm
+headline: "Essential Properties and Sunstone, lender side"
+queued_at: "2026-09-28"
 ---
 
 # Reid Malley
@@ -105,3 +107,23 @@ circuit (`les-00007` governs same-lane collisions). Since this opens a new house
 house-spacing constraint applies either. Same standing caveat as every recent addition: this date
 is arithmetically correct and not a proxy for progress on the actual bottleneck, which is
 send-side — see `goals/network-outreach.md` §Kenneth's hands.
+
+## Draft - first touch (volume batch, 2026-09-28)
+
+**Subject:** Essential Properties and Sunstone, lender side
+
+**Personal hook:** Signed as Regions Bank, as a Lender, Vice President, on Sunstone Hotel Partnership's First Amendment (filed 2026-08-11) and Essential Properties Realty Trust's Eighth Amendment (filed 2026-09-16).
+
+**Hook source:** https://www.sec.gov/Archives/edgar/data/1295810/000119312526342819/d371597dex101.htm + https://www.sec.gov/Archives/edgar/data/1728951/000172895126000066/ex101-8thamendcreditagreem.htm
+
+**VERIFY:** ADDRESS IS WRONG FIRM: email_pattern reads reid-malley@ubs.com (UBS, medium confidence) but he is at Regions Bank. Do NOT send to it. ZoomInfo shows a masked r***@regions.com and a conflicting undated title (Credit Products Analyst); two SEC signature blocks say Vice President. Channel still blocked; commercial lending seat, never describe as S&T.
+
+```
+Reid -
+
+Your signature is on Regions Bank's lender page for both the Sunstone Hotel Partnership credit agreement amendment in August and Essential Properties Realty Trust's eighth amendment in September. I'm a Math Finance sophomore at Seton Hall and intern in M&A deal sourcing, so I usually see companies before they borrow, not after.
+
+On a REIT revolver amendment, what is the lender actually pushing hardest on right now?
+
+Kenneth
+```

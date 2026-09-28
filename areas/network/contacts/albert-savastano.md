@@ -27,6 +27,7 @@ email_pattern_basis: "lazard asset management published format (high confidence)
 inbox: ""
 channel_checked: ""
 source_urls: []
+headline: "30 Rock in March, and the report-back I owe you"
 ---
 
 # Albert "Al" Savastano, CFA, CPA
@@ -223,3 +224,23 @@ student who pings him twice for a one-line answer has misread what he already sp
   move, not a research task, and it belongs after the report-back lands, not before.
 - ⚠ **His mobile is in this file because he published it to Kenneth in writing.** It is **not** a
   channel for anyone or anything else, and it does not go into any tool, list or export.
+
+## Draft - first touch (volume batch, 2026-09-28)
+
+**Subject:** 30 Rock in March, and the report-back I owe you
+
+**Personal hook:** Warm: met in person at his 30 Rockefeller Center office 2026-03-19; Kenneth promised to adjust on his advice and never reported back. Lazard buy-side financials seat (LinkedIn-stated).
+
+**Hook source:** File sections 'This is the only contact in the CRM Kenneth has actually MET' and 'THE 24-HOUR RULE WAS HONOURED AND THE PROMISE WAS NOT' (LinkedIn export messages.csv); email version of Draft B.
+
+**VERIFY:** WARM contact, not cold. This is an email version of Draft B (LinkedIn, in-thread, re-dated 2026-09-30). Send ONE, not both; LinkedIn is the file's preferred channel. Workbook Stage column reads 'sent' while the file says nothing sent as of 09-25: confirm Draft B has not already gone out before using this. Address albert.savastano@lazard.com is a pattern (high confidence, never observed). Title/firm are LinkedIn-stated only; the body names Lazard but no title. Unsourced Seton Hall-alum claim deliberately not used.
+
+```
+Al -
+
+We met at your office at 30 Rock in March, and I said I'd adjust based on your advice. I owe you the honest version: I can't point to one clean change, and I'd rather say that than invent one. Where I am now is sophomore year, still Math Finance, and aimed at markets rather than coverage.
+
+One question, since you read financials for Lazard from the buy side: what does your seat see in a bank's print that the desk trading it misses? One line is plenty.
+
+Kenneth
+```

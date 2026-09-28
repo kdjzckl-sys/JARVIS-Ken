@@ -30,6 +30,8 @@ email_verified: ""
 source_urls:
   - https://fixtrading.org/americas2026speakers/
   - https://fixtrading.org/event/americas2026/
+headline: "Creation baskets, ahead of FIX Americas on Oct 29"
+queued_at: "2026-09-28"
 ---
 
 # Kimberly Russell
@@ -130,3 +132,27 @@ the event than before it.
 > and I assume they aren't.
 >
 > Kenneth
+
+## Draft - first touch (volume batch, 2026-09-28)
+
+**Subject:** Creation baskets, ahead of FIX Americas on Oct 29
+
+**Personal hook:** She speaks at the FIX Americas Trading Conference, 2026-10-29, as VP, ETF Capital Markets & Head of Market Structure Strategy at State Street Investment Management.
+
+**Hook source:** https://fixtrading.org/americas2026speakers/ + https://fixtrading.org/event/americas2026/ (Gate fields)
+
+**VERIFY:** HOOK EXPIRES 2026-10-29 (hard). If unsent by 2026-10-20, drop the FIX sentence and lead with the question. Seat read 2026-08-26. Address is a guessed pattern, HIGH confidence. STA committees must not be mentioned (not used).
+
+```
+Kimberly -
+
+You're speaking at FIX Americas on October 29 from the ETF capital markets and market structure seat at State Street Investment Management.
+
+I'm a Math Finance sophomore at Seton Hall reading into ETF market structure, and most of what I find treats the creation basket as a formality.
+
+What does everyone outside ETF capital markets get wrong about how a creation basket gets priced?
+
+One line would be generous.
+
+Kenneth
+```

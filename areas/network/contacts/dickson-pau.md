@@ -30,6 +30,7 @@ email_verified: ""
 source_urls:
   - https://firstmanhattan.com/team/research-team
   - https://firstmanhattan.com/team/pau-dickson
+headline: "Large-cap tech on an eight-person bench"
 ---
 
 # Dickson Pau
@@ -197,3 +198,25 @@ relationship; it is a cold note with a deadline behind it.
 - First Manhattan's named research team, retrieved 2026-08-19: Himayani Puri (Partner, Portfolio Manager, Head of Research); Anna Baghdasaryan, Eric Beardsley (CFA), Frank Han, Christopher Noelcke, Daniel Ryu, Anand Yegya-Raman (all "Managing Director, Research Analyst"); Dickson Pau ("Research Associate"). **Do not source a second one while this door is open.**
 - **No individual email addresses are published anywhere on First Manhattan's team pages.** Do not construct one. See `justin-quan.md`.
 - The direct dial **212.756.3395** is recorded for completeness only. It is not the channel.
+
+## Draft - first touch (volume batch, 2026-09-28)
+
+**Subject:** Large-cap tech on an eight-person bench
+
+**Personal hook:** Research Associate covering Large-Cap Technology, the only one of eight named First Manhattan research team members not titled Partner or MD.
+
+**Hook source:** https://firstmanhattan.com/team/research-team + https://firstmanhattan.com/team/pau-dickson (retrieved 2026-08-19)
+
+**VERIFY:** One door per house: himayani-puri.md is gated behind him, do not send both. Address dpau@firstmanhattan.com is a PATTERN, low confidence; the file notes First Manhattan publishes no individual emails.
+
+```
+Dickson -
+
+First Manhattan's research page lists eight people, and you're the one covering large-cap technology as a Research Associate. On a bench that size, the sector is actually yours.
+
+I'm studying Mathematical Finance at Seton Hall and pitching names for our student-managed fund, which is the amateur version of your job.
+
+What does owning a single sector consist of week to week that the student version misses completely? Two lines is a full answer.
+
+Kenneth
+```

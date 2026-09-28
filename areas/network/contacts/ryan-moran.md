@@ -29,6 +29,7 @@ email_source: ""
 email_verified: ""
 source_urls:
   - https://mischlerfinancial.com/veteran-owned-broker-dealer-minority-bd-mischler/executive-team-disabled-veteran-minority-broker-dealer/
+headline: "ECM and the equities desk at Mischler"
 ---
 
 # Ryan P Moran
@@ -127,3 +128,23 @@ questions to two New York equity people inside one month is a campaign
 signature created by co-occurrence (`les-00007`); 18 days and two different
 firms is the minimum gap, and the two notes ask structurally different
 questions.
+
+## Draft - first touch (volume batch, 2026-09-28)
+
+**Subject:** ECM and the equities desk at Mischler
+
+**Personal hook:** Mischler's own team page prints him as 'Director Equity Capital Markets | Equities Trading' - one person across the deal and the desk.
+
+**Hook source:** https://mischlerfinancial.com/veteran-owned-broker-dealer-minority-bd-mischler/executive-team-disabled-veteran-minority-broker-dealer/
+
+**VERIFY:** Address ryan@mischlerfinancial.com is a first-name-only pattern, MEDIUM confidence, never observed (Mischler printed no address for him; file said do not assemble one). Two Ryan Morans exist (NL Financial is the wrong one); confirm Mischler. File also holds a LinkedIn note staged 2026-12-22; send one channel, not both. Keep spacing from aisling-ryan.md (StoneX, similar question).
+
+```
+Ryan -
+
+Mischler's team page puts you across both equity capital markets and equities trading, so you see a deal priced and then see how it actually trades. Most people sit on one side of that line.
+
+I'm a Math Finance sophomore at Seton Hall and work on our student investment fund. Between the book on a deal and its first days of trading, which tells you more about how a name will hold up? Short is perfect.
+
+Kenneth
+```

@@ -31,6 +31,8 @@ blocked_by: campaign-signature
 blocked_review: 2027-03-10
 source_urls:
   - https://stany.org/board
+headline: "Buy-side post-trade: what still runs on people?"
+queued_at: "2026-09-28"
 ---
 
 # Amy Elizabeth Reichard
@@ -90,3 +92,27 @@ Angle held for the eventual draft: *which part of the buy-side trade lifecycle
 still runs on people rather than systems.* One question, answerable in a line,
 no calendar ask. Verify the seat before using it — the gate source is an
 association roster, which lags job changes.
+
+## Draft - first touch (volume batch, 2026-09-28)
+
+**Subject:** Buy-side post-trade: what still runs on people?
+
+**Personal hook:** Her seat: Vice President, N.A. Buyside Account Management at Broadridge (STANY roster, verbatim). STANY itself deliberately NOT used.
+
+**Hook source:** https://stany.org/board (Gate fields); angle from ## Notes
+
+**VERIFY:** ORDERING HOLD in file: blocked_by campaign-signature behind aisling-ryan.md (STANY circuit), review 2027-03-10 -- volume decision overrides, but do not send the same week as Ryan, Unger, Sellitto or Cody. Seat source is an association roster that lags job changes -- confirm she is still at Broadridge in that seat. Address is a guessed pattern, HIGH confidence.
+
+```
+Amy -
+
+You run North American buy-side account management at Broadridge, so you hear what asset managers complain about in post-trade before anyone publishes it.
+
+I'm a Math Finance sophomore at Seton Hall aiming at a markets seat, and most of what I read treats the trade lifecycle as solved plumbing.
+
+Which part of it still runs on people rather than systems at your clients?
+
+A one-line answer would teach me more than the white papers.
+
+Kenneth
+```

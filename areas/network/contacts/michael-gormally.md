@@ -29,6 +29,7 @@ email_source: ""
 email_verified: ""
 source_urls:
   - https://www.pgim.com/us/en/individual/about-us/biographies/investments/michael-gormally
+headline: "From PGIM's portfolio-analyst team to the HY book"
 ---
 
 # Michael Gormally
@@ -161,3 +162,25 @@ third unprompted message.
   and this file's own log says the block is Kenneth clicking send, not
   verification. Rolling it a fourth time is the mechanism that produced 145
   contacts and zero sends. It stays overdue until it is sent or dropped.
+
+## Draft - first touch (volume batch, 2026-09-28)
+
+**Subject:** From PGIM's portfolio-analyst team to the HY book
+
+**Personal hook:** Ran PGIM's High Yield portfolio-analyst team, built the PM trading tools and attribution models, then moved into the combined PM-and-trader seat on the U.S. High Yield Bond Team.
+
+**Hook source:** https://www.pgim.com/us/en/individual/about-us/biographies/investments/michael-gormally (re-verified 2026-08-29)
+
+**VERIFY:** The body restates his PGIM bio to him: re-check the page on send day. Do not mention the PGIM sophomore externship and do not assert Newark. Address michael.gormally@pgim.com is a PATTERN, medium confidence.
+
+```
+Michael -
+
+Your PGIM bio has you running the High Yield portfolio-analyst team and building the trading tools and attribution models, then moving into the portfolio manager and trader seat on the U.S. High Yield Bond Team.
+
+I'm a Seton Hall sophomore in Math Finance, and a combined PM-and-trader seat is the one I most want to understand.
+
+What does the trader see that the analyst who built the tools didn't? Two sentences would answer it.
+
+Kenneth
+```

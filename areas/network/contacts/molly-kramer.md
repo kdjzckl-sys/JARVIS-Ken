@@ -33,6 +33,8 @@ source_urls:
   - https://api.brokercheck.finra.org/search/individual/6811035?wt=json
   - https://efts.sec.gov/LATEST/search-index?q=%22Molly%20Deale%20Kramer%22
   - https://www.sec.gov/Archives/edgar/data/2079173/000119312525203772/d38750dex11.htm
+headline: "Credit Suisse to Santander, three weeks apart"
+queued_at: "2026-09-28"
 ---
 
 # Molly Deale Kramer
@@ -226,3 +228,25 @@ it. Re-derive the sequence from their files at that point rather than reviving t
 
 Draft, gate score and the 275-character count are **unchanged** — this is a date and a condition, not
 a rewrite. Nothing sent.
+
+## Draft - first touch (volume batch, 2026-09-28)
+
+**Subject:** Credit Suisse to Santander, three weeks apart
+
+**Personal hook:** FINRA: Credit Suisse Securities 2018-08-06 to 2023-08-21, registered at Santander US Capital Markets 2023-09-09.
+
+**Hook source:** https://brokercheck.finra.org/individual/summary/6811035 (FINRA, first-party)
+
+**VERIFY:** ORDERING HOLD: conditional send, only if none of Bracco / Ryan McNeilly / Bradley at 437 Madison has replied by 2026-10-19; if one has, withdraw. File says an email address is unavailable by design (EDGAR redacts): pattern molly.kramer@santander.us is LOW confidence, never observed. Her FINRA name is Molly Deale Kramer; confirm identity. Title and desk intentionally not stated.
+
+```
+Molly -
+
+You moved from Credit Suisse to Santander US Capital Markets in 2023, with about three weeks between the two seats. I'm a sophomore at Seton Hall studying Mathematical Finance, and I'm trying to understand how people weigh an established platform against one that is still growing.
+
+What made Santander the better bet at that point than staying put?
+
+I'm not asking for a meeting; a sentence back would be generous.
+
+Kenneth
+```

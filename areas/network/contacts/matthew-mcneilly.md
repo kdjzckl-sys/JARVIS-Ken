@@ -30,6 +30,8 @@ channel_checked: ""
 blocked_by: "Kenneth to confirm whether he is related to Ryan Nuno McNeilly before any message references the other"
 source_urls:
   - https://web.archive.org/web/20240511134625id_/https://blogs.shu.edu/magazine/files/2011/01/2006-winter-magazine.pdf
+headline: "Pulled sub-IG deals, from the HSBC DCM side"
+queued_at: "2026-09-28"
 ---
 
 # Matthew McNeilly
@@ -193,3 +195,25 @@ Ryan"* to a DCM MD who does not.
 **Cleared, and still held.** A gate score says the message is not mass mail; it does not say the
 contact is ready. **This one is blocked on a question Kenneth has not answered yet** (`blocked_by`),
 and a clean score is not a reason to jump the queue ahead of five warmer threads.
+
+## Draft - first touch (volume batch, 2026-09-28)
+
+**Subject:** Pulled sub-IG deals, from the HSBC DCM side
+
+**Personal hook:** 1st-degree LinkedIn connection since 2025-12-04, never messaged; seat Managing Director, Debt Capital Markets, HSBC Securities.
+
+**Hook source:** Kenneth's LinkedIn connections export (2026-09-06); file section Gate fields
+
+**VERIFY:** ORDERING HOLD: blocked_by the Ryan McNeilly relation question; the note mentions neither Ryan nor a class year. Seat is LinkedIn-stated only (not in BrokerCheck, expected for DCM). Address is a pattern guess (matthew.mcneilly@us.hsbc.com, LOW confidence, never observed); since he is already a connection, an in-thread LinkedIn message is the safer route. The LinkedIn draft in this file covers the same question: one channel only.
+
+```
+Matthew -
+
+We've been connected on LinkedIn since last December and I never wrote, which I should have. I'm a Math Finance sophomore at Seton Hall, reading debt capital markets from the outside while I work toward a markets seat, and your HSBC Securities DCM desk is the view I don't have.
+
+A question I can't answer from out here: when a sub-investment grade deal gets pulled late, is that usually a market call or a client call?
+
+One line is plenty.
+
+Kenneth
+```
