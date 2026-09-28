@@ -256,3 +256,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-09-28T13:28:30] [P0] ultron escalation — auctus-site: Auctus auto-send: send_cdp.py transmits any forged *.authorized.json (no provenance/suppression/CAN-SPAM/voice/cap re-check); latent until physical_address is set - do not set it before the fix  Brief: JARVIS/wiki/raw/agents/ultron/2026-09-28-auctus-autosend-cdp.md
 [2026-09-28 13:34] bugatti FAILED — no deliverable at JARVIS/wiki/raw/agents/bugatti (cost $0.91, turns=7, see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\bugatti\2026-09-28T12-50-52.log)
 [2026-09-28 13:34] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-09-28-markets-midday.md (turns=3, cost=$1.7922)
+[2026-09-28 14:07] structuro ran — JARVIS/wiki/raw/agents/structuro/2026-09-28-weekly-review.md (turns=12, cost=$0.5825)

@@ -1,5 +1,15 @@
 # Rolls -- Auctus directives log
 
+## W39 directive -- 2026-09-28
+
+**This week's Auctus focus: turn what is already on disk into sendable rows, and don't source anything new.** Stanton is LOST (Kenneth, 09-28), so there are zero wins and zero references. Email auto-send is ratified (decisions/2026-09-28-auctus-email-auto-send.md) but gated on a null physical_address. The PM chain has failed on the lead link four weeks running, and bmw's 09-22 attempt left ~72 named firms in `wiki/raw/agents/bmw/_pm/batch0-8.md` with no phones.
+
+**BMW should:** run NO new PM sourcing sweep this week. Ship the ~72 `_pm` firms as a CSV with the named HPD agent contact + DOS corporate broker, and hand the phone gap to bosch. Cap any single rotation run below the daily budget. The 09-22 run spent $30.42 and starved aston. For NJ PM named-DM volume use NJ Div of Revenue entity filings (your own 09-21 note), not firm websites.
+**Aston should:** strip every "one brokerage reference / Stanton" claim from live drafts. It's false as of 09-28. Stop producing new PM angles until leads exist behind the three you already have. Help cruise redraft under bin/outbound/human_voice.py, which denies all 65 current drafts.
+**Lambo should:** keep BHS (proposal unsent 26d) and EFK (meeting outcome unlogged 26d) at the top of every sheet, with a close-lost recommendation if nothing moves by 10-02. Keep Stanton lost.
+**Mercedes queue:** `[chairman 2026-09-24]` HPD deliverable stays top. Its output (agent -> address, registration_end_date, expired>1yr) already exists in bmw's `_pm` batches, so reformat those and retire the entry rather than spending a Monday run on it.
+**Everyone:** a run ending in OAuth/api_error/budget_exhausted at $0 or with no brief must write a failure line to state.md. Today's OAuth expiry killed bmw, chairman and (inference) mercedes with no state line, which repeats W38.
+
 ## W38 directive -- 2026-09-20
 
 **This week's Auctus focus: make the fleet's own failures visible, then aim the surviving budget at PM.** Last week's steer produced nothing, not because it was wrong but because three links failed silently and nobody saw it for six days -- mercedes's 09-14 cron died on ENOTFOUND at $0 spent, the rolls->bmw dispatch timed out at 600s, and both retries of it terminated `budget_exhausted`. Meanwhile BMW's nightly rotation ran perfectly well and spent the week's budget on accounting, IB/PE and financial services. **The single most valuable thing anyone can do this week is make a $0 no-output run impossible to miss.** Everything else here is second.
