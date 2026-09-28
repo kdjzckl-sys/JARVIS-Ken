@@ -32,6 +32,7 @@ source_urls:
   - https://www.shu.edu/continuing-education/news/buccino-panel-discussion-hosts-leadership-alumni.html
 headline: "The Buccino panel question, eighteen months on"
 queued_at: "2026-09-28"
+gmail_draft_at: "2026-09-28"
 ---
 
 # Aidan Kelly

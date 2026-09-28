@@ -32,6 +32,7 @@ source_urls:
   - https://comptroller.nyc.gov/newsroom/newsletter/new-york-by-the-numbers-monthly-economic-and-fiscal-outlook-no-114-june-2026/
 headline: "New York by the Numbers, seen from the analyst seat"
 queued_at: "2026-09-28"
+gmail_draft_at: "2026-09-28"
 ---
 
 # Aliyah Sahqani

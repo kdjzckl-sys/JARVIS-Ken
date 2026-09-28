@@ -31,6 +31,7 @@ source_urls:
   - https://advancement.shu.edu/about/alumni-board.html
 headline: "HSBC capital markets to BofA: a Stillman '29 question"
 queued_at: "2026-09-28"
+gmail_draft_at: "2026-09-28"
 ---
 
 # Alison Kruse

@@ -33,6 +33,7 @@ source_urls:
   - https://www.rbccm.com/en/insights/strategy-economics
 headline: "A published rates call: model or desk?"
 queued_at: "2026-09-28"
+gmail_draft_at: "2026-09-28"
 ---
 
 # Blake Gwinn
