@@ -15,8 +15,8 @@ next_touch: 2026-09-28  # REWRITE 2026-09-25 is the live send. Was 2026-09-18, n
 priority: high
 pirate_overlap: true
 email: ""
-email_pattern: ""
-email_pattern_basis: ""
+email_pattern: "christopher.bracco@santander.us"
+email_pattern_basis: "santander us capital markets published format (low confidence), constructed 2026-09-28 by bin/network/email_patterns.py. HYPOTHESIS — never observed."
 linkedin: https://www.linkedin.com/in/chris-bracco
 phone: ""
 channel: linkedin

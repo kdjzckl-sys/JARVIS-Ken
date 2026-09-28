@@ -18,8 +18,8 @@ pirate_overlap: false
 email: ""
 email_source: ""
 email_verified: ""
-email_pattern: ""
-email_pattern_basis: ""
+email_pattern: "dhance@ladenburg.com"
+email_pattern_basis: "ladenburg thalmann published format (low confidence), constructed 2026-09-28 by bin/network/email_patterns.py. HYPOTHESIS — never observed."
 linkedin: https://www.linkedin.com/in/destinyahance/
 phone: ""
 inbox: ""

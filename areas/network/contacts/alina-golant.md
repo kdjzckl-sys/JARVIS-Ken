@@ -16,8 +16,8 @@ next_touch: 2026-10-27
 priority: high
 pirate_overlap: false
 email: ""
-email_pattern: ""
-email_pattern_basis: ""
+email_pattern: "alina_golant@smbcgroup.com"
+email_pattern_basis: "smbc published format (medium confidence), constructed 2026-09-28 by bin/network/email_patterns.py. HYPOTHESIS — never observed."
 linkedin: "https://www.linkedin.com/in/alinagolant"
 phone: ""
 inbox: nauser@fiasi.org

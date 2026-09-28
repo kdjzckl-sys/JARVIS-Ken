@@ -16,8 +16,8 @@ next_touch: 2026-11-09
 priority: medium
 pirate_overlap: false
 email: ""
-email_pattern: ""
-email_pattern_basis: ""
+email_pattern: "aseelaus@rseelaus.com"
+email_pattern_basis: "r. seelaus & co. published format (low confidence), constructed 2026-09-28 by bin/network/email_patterns.py. HYPOTHESIS — never observed."
 linkedin: "https://www.linkedin.com/in/annie-seelaus-bb042717/"
 phone: ""
 inbox: contact@rseelaus.com

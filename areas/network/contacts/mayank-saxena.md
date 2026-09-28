@@ -17,8 +17,8 @@ blocked_by: retrieved-channel  # DATED CONDITION, review 2026-10-06. next_touch 
 priority: medium
 pirate_overlap: false
 email: ""
-email_pattern: ""
-email_pattern_basis: ""
+email_pattern: "mayank.saxena@sgcib.com"
+email_pattern_basis: "societe generale published format (medium confidence), constructed 2026-09-28 by bin/network/email_patterns.py. HYPOTHESIS — never observed."
 linkedin: ""
 phone: ""
 inbox: ""

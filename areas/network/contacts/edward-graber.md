@@ -16,8 +16,8 @@ next_touch: 2027-01-07
 priority: medium
 pirate_overlap: false
 email: ""
-email_pattern: ""
-email_pattern_basis: ""
+email_pattern: "egraber@mtb.com"
+email_pattern_basis: "m&t bank published format (low confidence), constructed 2026-09-28 by bin/network/email_patterns.py. HYPOTHESIS — never observed."
 linkedin: https://www.linkedin.com/in/edward-graber-8a7b602b/
 phone: ""
 channel: linkedin

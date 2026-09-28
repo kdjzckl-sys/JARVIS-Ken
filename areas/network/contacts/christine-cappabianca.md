@@ -16,8 +16,8 @@ next_touch: 2027-01-06
 priority: high
 pirate_overlap: false
 email: ""
-email_pattern: ""
-email_pattern_basis: ""
+email_pattern: "christine.cappabianca@voya.com"
+email_pattern_basis: "voya investment management published format (high confidence), constructed 2026-09-28 by bin/network/email_patterns.py. HYPOTHESIS — never observed."
 linkedin: "https://www.linkedin.com/in/christine-cappabianca-b55b2913"
 phone: ""
 inbox: ""

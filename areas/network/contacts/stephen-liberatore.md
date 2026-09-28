@@ -16,8 +16,8 @@ next_touch: 2026-10-02  # POST-EVENT REWRITE 2026-09-25 is the live send. Was 20
 priority: high
 pirate_overlap: false
 email: ""
-email_pattern: ""
-email_pattern_basis: ""
+email_pattern: "stephen.liberatore@nuveen.com"
+email_pattern_basis: "nuveen published format (medium confidence), constructed 2026-09-28 by bin/network/email_patterns.py. HYPOTHESIS — never observed."
 linkedin: "https://www.linkedin.com/in/stephen-m-liberatore-cfa-837b45233/"
 phone: ""
 inbox: media-inquiries@nuveen.com

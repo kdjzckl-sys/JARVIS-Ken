@@ -16,8 +16,8 @@ next_touch: 2026-11-11
 priority: medium
 pirate_overlap: false
 email: ""
-email_pattern: ""
-email_pattern_basis: ""
+email_pattern: "jpruskowski@hennionandwalsh.com"
+email_pattern_basis: "hennion & walsh published format (low confidence), constructed 2026-09-28 by bin/network/email_patterns.py. HYPOTHESIS — never observed."
 linkedin: "https://www.linkedin.com/in/jamespruskowski/"
 phone: ""
 inbox: info@hennionandwalsh.com

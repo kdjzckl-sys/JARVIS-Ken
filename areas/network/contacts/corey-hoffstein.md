@@ -16,8 +16,8 @@ next_touch: 2026-10-09
 priority: high
 pirate_overlap: false
 email: ""
-email_pattern: ""
-email_pattern_basis: ""
+email_pattern: "corey@thinknewfound.com"
+email_pattern_basis: "newfound research published format (low confidence), constructed 2026-09-28 by bin/network/email_patterns.py. HYPOTHESIS — never observed."
 linkedin: "https://www.linkedin.com/in/coreyhoffstein/"
 phone: ""
 inbox: info@thinknewfound.com

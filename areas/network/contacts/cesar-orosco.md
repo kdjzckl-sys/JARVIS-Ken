@@ -17,8 +17,8 @@ blocked_by: retrieved-channel
 priority: medium
 pirate_overlap: false
 email: ""
-email_pattern: ""
-email_pattern_basis: ""
+email_pattern: "cesar_orosco@vanguard.com"
+email_pattern_basis: "vanguard published format (low confidence), constructed 2026-09-28 by bin/network/email_patterns.py. HYPOTHESIS — never observed."
 linkedin: ""
 phone: ""
 inbox: ""

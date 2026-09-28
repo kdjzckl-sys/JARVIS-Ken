@@ -402,5 +402,541 @@
 "code": "CH1594",
 "hits": [],
 "n_rows": 7
+},
+"Township of Chesterfield": {
+"code": "CH1100",
+"hits": [],
+"n_rows": 5
+},
+"Township of Cinnaminson": {
+"code": "CI0302",
+"hits": [],
+"n_rows": 0
+},
+"Township of Clark": {
+"code": "CL2905",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Clayton": {
+"code": "CL0489",
+"hits": [],
+"n_rows": 16
+},
+"Borough of Clementon": {
+"code": "CL0179",
+"hits": [],
+"n_rows": 2
+},
+"Borough of Cliffside Park": {
+"code": "CL4038",
+"hits": [],
+"n_rows": 0
+},
+"City of Clifton": {
+"code": "CL0966",
+"hits": [],
+"n_rows": 14
+},
+"Town of Clinton": {
+"code": "CL0749",
+"hits": [],
+"n_rows": 0
+},
+"Township of Clinton": {
+"code": "CL1920",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Closter": {
+"code": "CL0218",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Collingswood": {
+"code": "CO0317",
+"hits": [],
+"n_rows": 0
+},
+"Township of Colts Neck": {
+"code": "CO0256",
+"hits": [],
+"n_rows": 0
+},
+"Township of Commercial": {
+"code": "CO2750",
+"hits": [],
+"n_rows": 5
+},
+"City of Corbin": {
+"code": "CO0876",
+"hits": [
+{
+"ord": "Ord. No. 6-2026",
+"adopted": "2026-09-14",
+"subject": "Property Maintenance Standards Amendment Ch 64"
+}
+],
+"n_rows": 6
+},
+"Township of Cranbury": {
+"code": "CR0758",
+"hits": [],
+"n_rows": 0
+},
+"Township of Cranford": {
+"code": "CR1142",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Cresskill": {
+"code": "CR0806",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Deal": {
+"code": "DE4069",
+"hits": [],
+"n_rows": 0
+},
+"Township of Deerfield": {
+"code": "DE0850",
+"hits": [],
+"n_rows": 0
+},
+"Delanco Sewerage Authority": {
+"code": "DE2618",
+"hits": [],
+"n_rows": 0
+},
+"Township of Delanco": {
+"code": "DE0379",
+"hits": [],
+"n_rows": 0
+},
+"Township of Delaware": {
+"code": "DE2728",
+"hits": [],
+"n_rows": 0
+},
+"Township of Delran": {
+"code": "DE1570",
+"hits": [],
+"n_rows": 1
+},
+"Borough of Demarest": {
+"code": "DE0832",
+"hits": [],
+"n_rows": 53
+},
+"Township of Dennis": {
+"code": "DE1245",
+"hits": [],
+"n_rows": 0
+},
+"Township of Denville": {
+"code": "DE3650",
+"hits": [],
+"n_rows": 16
+},
+"Township of Deptford": {
+"code": "DE0193",
+"hits": [],
+"n_rows": 372
+},
+"Town of Dover": {
+"code": "DO1378",
+"hits": [],
+"n_rows": 82
+},
+"Borough of Dumont": {
+"code": "DU0888",
+"hits": [
+{
+"ord": "Ord. No. 1673",
+"adopted": "2026-09-01",
+"subject": "Affordable Housing Amendment Ch 98"
+}
+],
+"n_rows": 4
+},
+"Borough of Dunellen": {
+"code": "DU0547",
+"hits": [
+{
+"ord": "Ord. No. 2026-18",
+"adopted": "2026-09-08",
+"subject": "Property Maintenance Amendment Ch 217"
+}
+],
+"n_rows": 3
+},
+"Township of Eagleswood": {
+"code": "EA0480",
+"hits": [],
+"n_rows": 4
+},
+"Township of East Amwell": {
+"code": "EA1837",
+"hits": [],
+"n_rows": 31
+},
+"Township of East Brunswick": {
+"code": "EA0493",
+"hits": [],
+"n_rows": 2
+},
+"Township of East Hanover": {
+"code": "EA0822",
+"hits": [],
+"n_rows": 12
+},
+"Borough of East Newark": {
+"code": "EA4039",
+"hits": [],
+"n_rows": 0
+},
+"City of East Orange": {
+"code": "EA0647",
+"hits": [],
+"n_rows": 0
+},
+"Borough of East Rutherford": {
+"code": "EA1769",
+"hits": [],
+"n_rows": 0
+},
+"Township of East Windsor": {
+"code": "EA4077",
+"hits": [],
+"n_rows": 0
+},
+"Township of Eastampton": {
+"code": "EA0462",
+"hits": [],
+"n_rows": 8
+},
+"Borough of Eatontown": {
+"code": "EA0040",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Edgewater": {
+"code": "ED0532",
+"hits": [],
+"n_rows": 0
+},
+"Township of Edgewater Park": {
+"code": "ED3219",
+"hits": [],
+"n_rows": 4
+},
+"Township of Edison": {
+"code": "ED0440",
+"hits": [
+{
+"ord": "Ord. No. O.2285-2026",
+"adopted": "2026-09-09",
+"subject": "Housing Amendment Ch 17"
+}
+],
+"n_rows": 2
+},
+"Egg Harbor City": {
+"code": "EG0268",
+"hits": [],
+"n_rows": 0
+},
+"Township of Egg Harbor": {
+"code": "EG0915",
+"hits": [],
+"n_rows": 1
+},
+"Township of Elk": {
+"code": "EL0633",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Elmer": {
+"code": "EL4070",
+"hits": [],
+"n_rows": 4
+},
+"Borough of Elmwood Park": {
+"code": "EL0259",
+"hits": [],
+"n_rows": 13
+},
+"Township of Elsinboro": {
+"code": "EL6582",
+"hits": [],
+"n_rows": 11
+},
+"Borough of Emerson": {
+"code": "EM0160",
+"hits": [],
+"n_rows": 0
+},
+"City of Englewood": {
+"code": "EN2705",
+"hits": [],
+"n_rows": 21
+},
+"Borough of Englewood Cliffs": {
+"code": "EN4071",
+"hits": [
+{
+"ord": "Ord. No. 26-15",
+"adopted": "2026-09-09",
+"subject": "Property Maintenance Code Amendment Ch 10"
+}
+],
+"n_rows": 7
+},
+"Borough of Englishtown": {
+"code": "EN0842",
+"hits": [],
+"n_rows": 1
+},
+"Essex County": {
+"code": "ES1525",
+"hits": [],
+"n_rows": 6
+},
+"Borough of Essex Fells": {
+"code": "ES2826",
+"hits": [],
+"n_rows": 0
+},
+"City of Estell Manor": {
+"code": "ES0890",
+"hits": [],
+"n_rows": 0
+},
+"Township of Evesham": {
+"code": "EV0481",
+"hits": [],
+"n_rows": 0
+},
+"Township of Ewing": {
+"code": "EW1628",
+"hits": [],
+"n_rows": 1
+},
+"Borough of Fair Haven": {
+"code": "FA4060",
+"hits": [],
+"n_rows": 12
+},
+"Borough of Fair Lawn": {
+"code": "FA1754",
+"hits": [],
+"n_rows": 0
+},
+"Township of Fairfield": {
+"code": "FA0184",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Fairview": {
+"code": "FA4029",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Fanwood": {
+"code": "FA0422",
+"hits": [],
+"n_rows": 39
+},
+"Borough of Farmingdale": {
+"code": "FA4091",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Flemington": {
+"code": "FL4073",
+"hits": [],
+"n_rows": 0
+},
+"Township of Florence": {
+"code": "FL0864",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Florham Park": {
+"code": "FL0846",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Folsom": {
+"code": "FO2033",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Fort Lee Board of Health": {
+"code": "FO1867",
+"hits": [],
+"n_rows": 15
+},
+"Borough of Fort Lee": {
+"code": "FO1867",
+"hits": [],
+"n_rows": 15
+},
+"Township of Frankford": {
+"code": "FR4040",
+"hits": [],
+"n_rows": 4
+},
+"Township of Franklin": {
+"code": "FR1054",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Franklin": {
+"code": "FR1843",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Franklin Lakes": {
+"code": "FR0465",
+"hits": [],
+"n_rows": 0
+},
+"Township of Fredon": {
+"code": "FR1914",
+"hits": [],
+"n_rows": 3
+},
+"Township of Freehold": {
+"code": "FR2121",
+"hits": [
+{
+"ord": "Ord. No. O-26-22",
+"adopted": "2026-07-14",
+"subject": "Rent Control: Rental Increases and Surcharge Amendment Ch 261 Art IV"
+}
+],
+"n_rows": 1
+},
+"Township of Frelinghuysen": {
+"code": "FR4078",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Frenchtown": {
+"code": "FR0843",
+"hits": [],
+"n_rows": 0
+},
+"Township of Galloway": {
+"code": "GA0362",
+"hits": [],
+"n_rows": 0
+},
+"City of Garfield": {
+"code": "GA0711",
+"hits": [],
+"n_rows": 28
+},
+"Borough of Garwood": {
+"code": "GA1932",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Gibbsboro": {
+"code": "GI0721",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Glassboro": {
+"code": "GL0316",
+"hits": [],
+"n_rows": 8
+},
+"Borough of Glen Gardner": {
+"code": "GL1524",
+"hits": [],
+"n_rows": 2
+},
+"Borough of Glen Rock": {
+"code": "GL0868",
+"hits": [],
+"n_rows": 20
+},
+"Township of Gloucester": {
+"code": "GL0340",
+"hits": [],
+"n_rows": 0
+},
+"Gloucester City": {
+"code": "GL0338",
+"hits": [],
+"n_rows": 9
+},
+"Township of Green": {
+"code": "GR0626",
+"hits": [],
+"n_rows": 1
+},
+"Township of Green Brook": {
+"code": "GR1909",
+"hits": [],
+"n_rows": 12
+},
+"Township of Greenwich": {
+"code": "GR1667",
+"hits": [],
+"n_rows": 1
+},
+"Town of Guttenberg": {
+"code": "GU4099",
+"hits": [],
+"n_rows": 0
+},
+"City of Hackensack": {
+"code": "HA0454",
+"hits": [],
+"n_rows": 0
+},
+"Hackensack Boards and Committees": {
+"code": "HA0454",
+"hits": [],
+"n_rows": 0
+},
+"Township of Haddon": {
+"code": "HA0576",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Haddon Heights": {
+"code": "HA0470",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Haddonfield": {
+"code": "HA2005",
+"hits": [],
+"n_rows": 10
+},
+"Township of Hainesport": {
+"code": "HA0621",
+"hits": [],
+"n_rows": 3
+},
+"Borough of Haledon": {
+"code": "HA0911",
+"hits": [],
+"n_rows": 7
+},
+"Borough of Hamburg": {
+"code": "HA1889",
+"hits": [],
+"n_rows": 4
+},
+"Township of Hamilton": {
+"code": "HA0682",
+"hits": [],
+"n_rows": 9
 }
 }

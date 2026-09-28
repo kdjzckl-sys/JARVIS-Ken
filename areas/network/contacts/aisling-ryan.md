@@ -16,8 +16,8 @@ next_touch: 2026-12-04
 priority: high
 pirate_overlap: false
 email: ""
-email_pattern: ""
-email_pattern_basis: ""
+email_pattern: "aisling.ryan@stonex.com"
+email_pattern_basis: "stonex group published format (medium confidence), constructed 2026-09-28 by bin/network/email_patterns.py. HYPOTHESIS — never observed."
 linkedin: https://www.linkedin.com/in/aisling-ryan-9aba75162/
 phone: ""
 inbox: ""

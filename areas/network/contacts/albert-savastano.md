@@ -22,8 +22,8 @@ channel_verified: verified
 channel_source: "Kenneth's own LinkedIn data export, messages.csv, Complete_LinkedInDataExport_09-06-2026"
 email_source: ""
 email_verified: ""
-email_pattern: ""
-email_pattern_basis: ""
+email_pattern: "albert.savastano@lazard.com"
+email_pattern_basis: "lazard asset management published format (high confidence), constructed 2026-09-28 by bin/network/email_patterns.py. HYPOTHESIS — never observed."
 inbox: ""
 channel_checked: ""
 source_urls: []

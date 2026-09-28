@@ -16,8 +16,8 @@ next_touch: 2026-10-05
 priority: high
 pirate_overlap: false
 email: ""
-email_pattern: ""
-email_pattern_basis: ""
+email_pattern: "aqiu@nwfinancial.com"
+email_pattern_basis: "nw financial group published format (low confidence), constructed 2026-09-28 by bin/network/email_patterns.py. HYPOTHESIS — never observed."
 linkedin: https://www.linkedin.com/in/autumnqiu/
 phone: ""
 inbox: ""

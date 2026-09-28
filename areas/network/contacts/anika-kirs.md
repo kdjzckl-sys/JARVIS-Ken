@@ -16,8 +16,8 @@ next_touch: 2026-12-18
 priority: medium
 pirate_overlap: false
 email: ""
-email_pattern: ""
-email_pattern_basis: ""
+email_pattern: "anika.kirs@truist.com"
+email_pattern_basis: "truist securities published format (low confidence), constructed 2026-09-28 by bin/network/email_patterns.py. HYPOTHESIS — never observed."
 linkedin: ""
 phone: ""
 channel: unspecified

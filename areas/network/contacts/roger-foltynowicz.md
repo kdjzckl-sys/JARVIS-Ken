@@ -16,8 +16,8 @@ next_touch: ""
 priority: medium
 pirate_overlap: false
 email: ""
-email_pattern: ""
-email_pattern_basis: ""
+email_pattern: "r-foltynowicz@waterislandcapital.com"
+email_pattern_basis: "water island capital published format (low confidence), constructed 2026-09-28 by bin/network/email_patterns.py. HYPOTHESIS — never observed."
 linkedin: "https://www.linkedin.com/in/roger-p-foltynowicz-cfa-caia-msc-a89745203"
 phone: ""
 inbox: ""

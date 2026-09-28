@@ -16,8 +16,8 @@ next_touch: ""
 priority: medium
 pirate_overlap: false
 email: ""
-email_pattern: ""
-email_pattern_basis: ""
+email_pattern: "beneventinek@bellehaven.com"
+email_pattern_basis: "belle haven investments published format (low confidence), constructed 2026-09-28 by bin/network/email_patterns.py. HYPOTHESIS — never observed."
 linkedin: "https://www.linkedin.com/in/kevin-beneventine-98a0ab137/"
 phone: ""
 inbox: service@bellehaven.com

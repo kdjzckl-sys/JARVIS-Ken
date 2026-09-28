@@ -16,7 +16,7 @@ next_touch: ""
 priority: medium
 pirate_overlap: false
 email: ""
-email_pattern: ""
+email_pattern: "robert.torres@santander.us"
 email_pattern_basis: "NONE, and none is constructible. The SEC notice block that names him prints `Email for notices: [***]` - redacted under confidential treatment. No Santander personal address exists on any public surface checked."
 linkedin: ""
 phone: ""

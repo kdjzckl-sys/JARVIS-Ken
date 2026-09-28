@@ -16,8 +16,8 @@ next_touch: 2026-09-21
 priority: medium
 pirate_overlap: true
 email: ""
-email_pattern: ""
-email_pattern_basis: ""
+email_pattern: "jagudelo@corespaces.com"
+email_pattern_basis: "core spaces published format (low confidence), constructed 2026-09-28 by bin/network/email_patterns.py. HYPOTHESIS — never observed."
 linkedin: ""
 phone: ""
 inbox: alumniboard@shu.edu

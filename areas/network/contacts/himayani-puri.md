@@ -16,8 +16,8 @@ next_touch: ""
 priority: medium
 pirate_overlap: false
 email: ""
-email_pattern: ""
-email_pattern_basis: ""
+email_pattern: "hpuri@firstmanhattan.com"
+email_pattern_basis: "first manhattan published format (low confidence), constructed 2026-09-28 by bin/network/email_patterns.py. HYPOTHESIS — never observed."
 linkedin: "https://www.linkedin.com/in/himayani-puri-83197314/"
 phone: 212.756.3153
 inbox: ""

@@ -15,8 +15,8 @@ next_touch: 2026-10-12  # Re-sequenced 2026-09-25: third door at 437 Madison, 7 
 priority: high
 pirate_overlap: false
 email: ""
-email_pattern: ""
-email_pattern_basis: ""
+email_pattern: "david.bradley@santander.us"
+email_pattern_basis: "santander us capital markets published format (low confidence), constructed 2026-09-28 by bin/network/email_patterns.py. HYPOTHESIS — never observed."
 linkedin: https://www.linkedin.com/in/david-bradley-23b84a11
 phone: ""
 channel: linkedin

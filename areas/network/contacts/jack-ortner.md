@@ -16,8 +16,8 @@ next_touch: 2026-10-21
 priority: high
 pirate_overlap: false
 email: ""
-email_pattern: ""
-email_pattern_basis: ""
+email_pattern: "jack.ortner@lazard.com"
+email_pattern_basis: "lazard asset management published format (high confidence), constructed 2026-09-28 by bin/network/email_patterns.py. HYPOTHESIS — never observed."
 linkedin: ""
 phone: ""
 channel: unspecified

@@ -16,8 +16,8 @@ next_touch: ""
 priority: high
 pirate_overlap: false
 email: ""
-email_pattern: ""
-email_pattern_basis: ""
+email_pattern: "david.silber@citadelsecurities.com"
+email_pattern_basis: "citadel securities published format (low confidence), constructed 2026-09-28 by bin/network/email_patterns.py. HYPOTHESIS — never observed."
 linkedin: "https://www.linkedin.com/in/david-silber-272a162/"
 phone: ""
 inbox: ""

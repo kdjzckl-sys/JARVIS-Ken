@@ -16,8 +16,8 @@ next_touch: 2026-09-04
 priority: high
 pirate_overlap: false
 email: ""
-email_pattern: ""
-email_pattern_basis: ""
+email_pattern: "gimeneza@bellehaven.com"
+email_pattern_basis: "belle haven investments published format (low confidence), constructed 2026-09-28 by bin/network/email_patterns.py. HYPOTHESIS — never observed."
 linkedin: "https://www.linkedin.com/in/andres-falcon-gimenez-a7abb41b8/"
 phone: ""
 inbox: service@bellehaven.com

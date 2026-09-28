@@ -16,8 +16,8 @@ next_touch: 2026-10-14
 priority: medium
 pirate_overlap: false
 email: ""
-email_pattern: ""
-email_pattern_basis: ""
+email_pattern: "john.ramsay@iextrading.com"
+email_pattern_basis: "iex group published format (low confidence), constructed 2026-09-28 by bin/network/email_patterns.py. HYPOTHESIS — never observed."
 linkedin: "https://www.linkedin.com/in/john-ramsay-8b37239b/"
 phone: ""
 inbox: ""
