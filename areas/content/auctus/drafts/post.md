@@ -1,15 +1,15 @@
-You paid $52,300 more in property tax than you owed, three years running, because the recertification filing that keeps your abatement never got filed before the deadline printed on the assessor's notice.
+You paid $41,700 in penalties and interest to the same state, three years running, because nobody registered for sales tax until the state sent the notice first.
 
-A manufacturer holds a property-tax abatement on its equipment: a reduced assessment, renewed every year by filing a recertification form within 30 days of the assessor's notice, not whenever facilities gets around to opening the mail.
+A distributor crosses a state's economic nexus threshold, $100,000 in sales, and owes sales tax registration the day that threshold is crossed, not at the next quarterly tax review.
 
-They thought they had a tax problem. They had a recertification-timing problem.
+They thought they had a tax problem. They had a threshold-monitoring problem.
 
-Same county, same abatement agreement, three notices missed in three years, and that 30-day window was never shorter or harder to read on year three than it was on year one.
+Same state, three consecutive years the threshold was crossed before Labor Day, and the number the state publishes never moved, never got smaller, never got harder to find on year three than it was on year one.
 
-Nobody needed a new system to catch this. The notice arrives every year with the deadline stamped on the first page. The only step that never happened was opening it before the window closed.
+Nobody needed new data to catch this. The state posts its own threshold on its own website, and the company's own sales ledger already had the running total with a date on every invoice. The only step that never happened was checking one against the other.
 
-We built a recertification-tracking agent that reads the notice the day it lands, starts the 30-day countdown, and files before the deadline instead of after.
+We built a nexus-monitoring agent that checks cumulative revenue by state against the published threshold every week, flags the day it's crossed, and files the registration before the state's letter arrives instead of after.
 
-Property tax overpayment on that facility dropped from $52,300 a year to $2,100. The $2,100 is one year the county held the filing for a change-of-ownership review on the parcel, not a miss.
+Penalties and interest on that account dropped from $41,700 a year to $1,600. The $1,600 is one state that granted retroactive amnesty because the company self-reported before the state's audit division flagged it, not a miss.
 
-Reply "ABATEMENT" and I'll walk you through the three pieces: the notice-to-deadline match, the 30-day countdown starting the day it arrives, and the list of abatements already inside your current window.
+Reply "NEXUS" and I'll walk you through the three pieces: the threshold-monitoring check by state, the flag that fires the day it's crossed, and the list of states already near or past their current threshold.
