@@ -110,7 +110,18 @@ a human's click would wedge it shut through one busy week. Submissions are track
 - [x] Task registered in Task Scheduler and observed firing (see §Activation) — REGISTERED: `JARVIS-Agent-Hunter` confirmed in Task Scheduler (State: Ready, daily 08:00 + up to 15 min jitter, StartWhenAvailable: true). FIRES: LastRunTime 2026-08-16 13:36 confirms the trigger works. CAVEAT: scheduled runs exit 0xC0000142 (DLL-init cluster crash — same fleet-wide issue in `project_overnight_loops_wake_fix.md`) before writing state.md, causing staleness gate failures. Hunter runs correctly when triggered directly (confirmed this pass). **Kenneth must fix the 0xC0000142 cluster crash** for the scheduled runs to complete — staggering task start times or adding a `sleep` delay in `_runner.ps1` before spawning are the candidate fixes.
 - [x] Morgan Stanley Early Insights verified first-party (**P0** — his live S&T window)
 - [x] `ai`, `sales`, `founder-edge` lanes swept at least once (currently zero coverage) — VERIFIED 2026-09-28: no longer zero coverage. `ai` 15 roles tracked (5 packets drafted: auctor, junior-swe, quadrillion-labs, verisk-ai, plus killed/watch entries), `sales` 6 roles (3 packets drafted: newform-bd [since closed], revise-robotics, simular-gtm), `founder-edge` 10 roles (3 packets drafted: anthropic-claude-builder-club, cursor-ambassadors, emergent-ventures). Confirmed via `grep lane:` across `areas/career/roles/*.md` — this item predates the 13 subsequent passes that filled it in; closing it now that the evidence is unambiguous.
-- [ ] First application actually submitted
+- [ ] First application actually submitted — **BLOCKED ON KENNETH, confirmed 2026-09-28.** Hard
+  rule (line 83 above): hunter never submits, ever — no auto-apply, no portal form-filling, no
+  account creation. Verified today: `applied:` is non-empty on exactly one role file,
+  `jane-street-bridge.md` (2026-08-28) — but its own log is explicit that this was a
+  **notification-list signup, not an application** ("the board's headline is not '1 application
+  submitted.' It is: 0 applications submitted"). No role file shows a real submission. The queue
+  in `apply-queue.md` (as of last pass, 2026-09-22 — now 6 days stale against this goal's own
+  `-MaxStaleDays 3` gate) has 5 fully-finished packets sitting on a one-click block each
+  (Churchill, NY Fed, Amex, Point72, Goldman). This is the only remaining checklist item and it
+  cannot be closed by any agent pass — it needs Kenneth to open Workday/Eightfold/Avature and
+  click submit. **Next hunter pass should run a fresh sweep first** (staleness gate is failing) and
+  re-verify which of the 5 dated packets are still open before Kenneth acts on a stale list.
 
 ## Activation
 
