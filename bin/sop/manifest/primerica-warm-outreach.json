@@ -42,7 +42,7 @@
       "kind": "env_set",
       "var": "AUCTUS_ALLOW_SEND",
       "why": "unset, so every authorization drops to dry-run.",
-      "unblock": "setx AUCTUS_ALLOW_SEND 1  (last, after the template and list are real)",
+      "unblock": "PER PROCESS only, last, after the template and list are real: $env:AUCTUS_ALLOW_SEND=1 in the sending shell. NEVER setx (arms every agent machine-wide; Ultron 2026-09-28).",
       "scope": "the 7-person EMAIL lane only. It cannot explain booked=0: 41 people already replied and the setter queue is the step that converts them."
     },
     {

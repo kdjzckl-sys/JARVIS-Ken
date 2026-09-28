@@ -181,24 +181,32 @@ def launch_chrome(headed: bool = False) -> subprocess.Popen:
         port_file.unlink()
     except FileNotFoundError:
         pass
+    # --disable-extensions (re-audit N-1): the profile carries 18 extensions,
+    # two with the `debugger` permission and several that read every page. None
+    # of them belongs inside a session that is about to click Send.
     args = [str(CHROME), f"--user-data-dir={PROFILE_DIR}", "--remote-debugging-port=0",
-            "--no-first-run", "--no-default-browser-check", "about:blank"]
+            "--disable-extensions", "--no-first-run", "--no-default-browser-check", "about:blank"]
     if not headed:
         args.insert(1, "--headless=new")
     proc = subprocess.Popen(args, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-    for _ in range(40):
-        time.sleep(0.5)
-        if proc.poll() is not None:
-            raise sg.Refused("Chrome exited at launch: the profile is probably open in another "
-                             "Chrome. Close it (including any window started on port 9222) and re-run.")
-        if port_file.exists():
-            first = port_file.read_text(encoding="utf-8").splitlines()[:1]
-            if first and first[0].strip().isdigit():
-                CDP = f"http://127.0.0.1:{int(first[0])}"
-                json.loads(http("GET", "/json/version", timeout=6))
-                return proc
-    proc.kill()
-    raise sg.Refused("Chrome did not publish a DevTools port within 20s; refusing.")
+    # Re-audit N-2: any failure between Popen and return must not leave a
+    # headless Chrome with an open debug port behind.
+    try:
+        for _ in range(40):
+            time.sleep(0.5)
+            if proc.poll() is not None:
+                raise sg.Refused("Chrome exited at launch: the profile is probably open in another "
+                                 "Chrome. Close it and re-run.")
+            if port_file.exists():
+                first = port_file.read_text(encoding="utf-8").splitlines()[:1]
+                if first and first[0].strip().isdigit():
+                    CDP = f"http://127.0.0.1:{int(first[0])}"
+                    json.loads(http("GET", "/json/version", timeout=6))
+                    return proc
+        raise sg.Refused("Chrome did not publish a DevTools port within 20s; refusing.")
+    except BaseException:
+        stop_chrome(proc)
+        raise
 
 
 def stop_chrome(proc: subprocess.Popen | None) -> None:
@@ -436,7 +444,7 @@ async def run(args) -> int:
     def before_click(m: dict) -> None:
         row = {"to": m["to"], "subject": m["subject"], "lead": m.get("lead_slug"),
                "ts": sg.now().isoformat()}
-        sg.audit({"batch": batch_id, "decision": "CLICKING", "to": m["to"],
+        sg.audit({"batch": batch_id, "decision": "CLICKING", "to": m["to"], "subject": m["subject"],
                   "lead": m.get("lead_slug"), "live": True, "reasons": [], "transport": "cdp"})
         rec["clicking"].append(row)
         write_receipt(path, batch_id, rec)
@@ -508,7 +516,10 @@ async def run(args) -> int:
 
 
 def main(argv: list[str]) -> int:
-    ap = argparse.ArgumentParser(description="Gmail-over-CDP transport for gate-authorized mail.")
+    # allow_abbrev=False (re-audit N-4): '--liv' must not mean '--live' and slip
+    # past string-matched deny rules.
+    ap = argparse.ArgumentParser(description="Gmail-over-CDP transport for gate-authorized mail.",
+                                 allow_abbrev=False)
     ap.add_argument("--authorized", required=True)
     ap.add_argument("--live", action="store_true")
     ap.add_argument("--headed", action="store_true", help="show the Chrome window (supervised runs)")

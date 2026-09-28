@@ -213,8 +213,18 @@ def _transmit(a, batch: str, out: Path, keep: list[dict], titles: dict) -> int:
         return 2
 
     tx = [str(VENV_PY), str(HERE / "send_cdp.py"), "--authorized", str(auth), "--live"]
-    p = subprocess.run(tx, capture_output=True, text=True, encoding="utf-8", timeout=5 * 3600)
-    print(p.stdout, p.stderr)
+    # Re-audit N-2: subprocess.run's timeout kills only the python child and
+    # orphans the headless Chrome it launched (debug port still open). Kill the
+    # whole tree instead.
+    proc = subprocess.Popen(tx, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, encoding="utf-8")
+    try:
+        out_s, err_s = proc.communicate(timeout=5 * 3600)
+    except subprocess.TimeoutExpired:
+        subprocess.run(["taskkill", "/PID", str(proc.pid), "/T", "/F"], capture_output=True, timeout=30)
+        out_s, err_s = proc.communicate()
+        err_s += "\ntransport killed after 5h timeout (process tree)."
+    print(out_s, err_s)
+    p = subprocess.CompletedProcess(tx, proc.returncode, out_s, err_s)
 
     receipt = auth.with_name(auth.name.replace(".authorized.json", ".sent.json"))
     if not receipt.exists():
@@ -272,11 +282,17 @@ def cmd_replies(a) -> int:
         print(f"dry run: would search the inbox for replies from {len(sent)} emailed address(es).")
         return 0
     import send_cdp as tx
-    who = asyncio.run(tx.signed_in_as())
-    if who != cfg()["sender_identity"].lower():
-        print(f"REFUSED: profile signed in as {who!r}")
-        return 2
-    rows = asyncio.run(_inbox_senders(sorted(sent)))
+    # Re-audit N-3: this path never launched Chrome, so CDP was "" and reply
+    # capture (the kill-condition metric) was dead. Own Chrome, same as sends.
+    chrome = tx.launch_chrome()
+    try:
+        who = asyncio.run(tx.signed_in_as())
+        if who != cfg()["sender_identity"].lower():
+            print(f"REFUSED: profile signed in as {who!r}")
+            return 2
+        rows = asyncio.run(_inbox_senders(sorted(sent)))
+    finally:
+        tx.stop_chrome(chrome)
     titles = deal_titles()
     have = replied_companies()
     supp = suppressed()
@@ -304,6 +320,73 @@ def cmd_replies(a) -> int:
     return 0
 
 
+# ------------------------------------------------------------------ watch
+
+async def _sent_rows() -> list[dict]:
+    import send_cdp as tx
+    import urllib.parse
+    import websockets
+    q = "in:sent newer_than:3d"
+    tid, wsurl = await tx.open_tab("https://mail.google.com/mail/u/0/#search/" + urllib.parse.quote(q))
+    try:
+        async with websockets.connect(wsurl, max_size=None, open_timeout=30) as ws:
+            p = tx.Page(ws)
+            expr = ("(function(){return [].slice.call(document.querySelectorAll('tr.zA')).map("
+                    "function(x){var s=x.querySelector('.bog');"
+                    "var to=[].slice.call(x.querySelectorAll('span[email]')).map(function(e){"
+                    "return (e.getAttribute('email')||'').toLowerCase();});"
+                    "return {subject:s?s.innerText:'',to:to};});})()")
+            for _ in range(8):
+                await asyncio.sleep(3)
+                rows = await p.ev(expr) or []
+                if rows:
+                    return rows
+            return []
+    finally:
+        tx.close_tab(tid)
+
+
+def cmd_watch(a) -> int:
+    """Ultron re-audit R-1 mitigation: the logged-in profile can be driven by any
+    local process, so detect what the gate cannot prevent. Any mail in the Sent
+    folder to an Auctus lead address that has no CLICKING row in audit.jsonl
+    was sent OUTSIDE the transport: drop the KILLSWITCH and escalate.
+    Kenneth's personal mail (recipients not in the lead store) is ignored."""
+    import send_cdp as tx
+    import send_gate as gate
+    leads = set(gate.load_verified_recipients("auctus"))
+    known: set[str] = set()
+    for line in AUDIT.read_text(encoding="utf-8").splitlines() if AUDIT.exists() else []:
+        try:
+            r = json.loads(line)
+        except Exception:
+            continue
+        if r.get("decision") == "CLICKING" and r.get("subject"):
+            known.add(re.sub(r"\W+", " ", r["subject"]).strip().lower())
+    chrome = tx.launch_chrome()
+    try:
+        who = asyncio.run(tx.signed_in_as())
+        if who != cfg()["sender_identity"].lower():
+            print(f"REFUSED: profile signed in as {who!r}")
+            return 2
+        rows = asyncio.run(_sent_rows())
+    finally:
+        tx.stop_chrome(chrome)
+    rogue = [r for r in rows
+             if set(r.get("to") or []) & leads
+             and re.sub(r"\W+", " ", r.get("subject") or "").strip().lower() not in known]
+    print(f"sent rows checked: {len(rows)}   to Auctus leads without a transport record: {len(rogue)}")
+    if rogue:
+        (HERE / "KILLSWITCH").write_text(
+            f"{dt.datetime.now().isoformat()} watch: {len(rogue)} sent message(s) to Auctus leads "
+            "with no CLICKING record. Mail left this account outside the transport.\n", encoding="utf-8")
+        for r in rogue:
+            print(f"  P0 ROGUE SEND -> {', '.join(r['to'])} | {r['subject']}")
+        print("KILLSWITCH written. Investigate before removing it.")
+        return 3
+    return 0
+
+
 # ------------------------------------------------------------------ status
 
 def cmd_status(a) -> int:
@@ -327,16 +410,19 @@ def cmd_status(a) -> int:
 
 
 def main(argv: list[str]) -> int:
-    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    # allow_abbrev=False everywhere (re-audit N-4): '--liv' must not mean '--live'.
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0], allow_abbrev=False)
     sub = ap.add_subparsers(dest="cmd", required=True)
-    r = sub.add_parser("run")
+    r = sub.add_parser("run", allow_abbrev=False)
     r.add_argument("--outbox", required=True)
     r.add_argument("--live", action="store_true")
-    q = sub.add_parser("replies")
+    q = sub.add_parser("replies", allow_abbrev=False)
     q.add_argument("--live", action="store_true")
-    sub.add_parser("status")
+    sub.add_parser("watch", allow_abbrev=False)
+    sub.add_parser("status", allow_abbrev=False)
     a = ap.parse_args(argv)
-    return {"run": cmd_run, "replies": cmd_replies, "status": cmd_status}[a.cmd](a)
+    return {"run": cmd_run, "replies": cmd_replies, "watch": cmd_watch,
+            "status": cmd_status}[a.cmd](a)
 
 
 if __name__ == "__main__":

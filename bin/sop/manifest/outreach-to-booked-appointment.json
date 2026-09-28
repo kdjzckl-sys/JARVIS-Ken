@@ -19,7 +19,7 @@
       "kind": "env_set",
       "var": "AUCTUS_ALLOW_SEND",
       "why": "unset, so the gate forces dry-run regardless of --live.",
-      "unblock": "setx AUCTUS_ALLOW_SEND 1   (open a new shell; do this LAST, after the Ultron audit)"
+      "unblock": "PER PROCESS only: $env:AUCTUS_ALLOW_SEND=1 in the one shell/task that runs the batch. NEVER setx: machine-wide arms every agent on the box (Ultron re-audit 2026-09-28)."
     },
     {
       "id": "smtp.app_password",

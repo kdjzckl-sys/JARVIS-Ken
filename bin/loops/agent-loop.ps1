@@ -92,7 +92,7 @@ $guardObj = @{
   hooks = @{
     PreToolUse = @(
       @{
-        matcher = "Write|Edit|Bash"
+        matcher = "Write|Edit|Bash|PowerShell"
         hooks   = @(
           @{ type = "command"; command = "powershell -NoProfile -ExecutionPolicy Bypass -File `"$GuardScript`"" }
         )

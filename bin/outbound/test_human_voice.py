@@ -45,6 +45,12 @@ class TestCheckVoice(unittest.TestCase):
                 + "\n\nKenneth" + FOOTER)
         self.assertTrue(hv.check_voice("Tuesday?", body, ADDR))
 
+    def test_stacked_unsubscribe_lines_do_not_hide_body(self):
+        # Ultron re-audit N-5: every trailing line carried "unsubscribe".
+        slop = "\n".join(f"We leverage seamless ops — line {i}, unsubscribe any time." for i in range(15))
+        body = "Frank,\n\nAre you free Tuesday at 2?\n" + slop + FOOTER
+        self.assertTrue(hv.check_voice("Tuesday?", body, ADDR))
+
     def test_batch_of_one_is_compared_to_history(self):
         self.assertGreater(hv.batch_boilerplate([TEMPLATE], ADDR, history=[TEMPLATE])[0],
                            hv.MAX_BATCH_SHARE)

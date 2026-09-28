@@ -204,3 +204,221 @@ reaudit_top_finding: The transport is fixed, but the logged-in Chrome profile is
 
 1. After the fixes land, do a supervised live dry-fire. The recipient should be one of Kenneth's own addresses, run with Kenneth watching, to settle the four DOM questions under "Not checked".
 2. Audit the browser-use `profiles.json` policy that gives every agent access to both accounts. It is now the same session that sends Auctus mail, and that makes it in scope.
+
+---
+
+# Re-audit, 2026-09-28 (same day, after fixes)
+
+## Verdict
+
+**CONDITIONAL-GO. No P0 remains; one P1 remains, and it is structural.** Every fix that was asked for landed and does what it says. Nothing sends today anyway: `physical_address` is still null, `AUCTUS_ALLOW_SEND` is not set in the user environment (checked the env and `HKCU\Environment`), and nothing is listening on 127.0.0.1:9222 now.
+
+Four things must be true before Kenneth sets `physical_address`:
+
+1. N-1: launch with `--disable-extensions`. XS.
+2. N-2: close the Chrome leak. XS.
+3. N-4: set `allow_abbrev=False`, make the guard cover PowerShell, and stop recommending `setx`. XS.
+4. R-1: either do the OS-user split, or record a one-line risk acceptance and ship the Sent-folder detector. S.
+
+After that, run one supervised dry-fire with Kenneth's own address as the recipient. That settles the DOM questions below.
+
+## Method
+
+- **Static read** of the rewritten `send_cdp.py`, `auctus_autosend.py`, `human_voice.py`, the changed parts of `send_gate.py`, `guard.ps1`, `.claude/settings.json` and `test_send_cdp.py`.
+- **Tests:** `python -m pytest -q bin/outbound` gives **85 passed**.
+- **Offline probes:** `human_voice` imported directly, plus an argparse replica. I did not import or run `send_cdp` or the runner, and did not launch Chrome.
+- **Permission-layer probes:** harmless `echo` and `Write-Output` strings, to see which deny patterns fire.
+- **Read-only look** at the profile's extension manifests and `profiles.json`.
+
+## Prior findings: status
+
+| ID | Status | Evidence |
+|---|---|---|
+| P0-1 forged authorized file sends | **Closed as scoped** | See note 1 below. The ambient-profile residual is R-1. |
+| P1-1 at-least-once double send | **Closed** | See note 2. |
+| P1-2 stale authorized set after deny | **Closed** | See note 3. |
+| P1-3 port 9222 remote control | **Closed for the transport** | See note 4. The drafting lane still needs 9222 (P3-R5). |
+| P2-1 membership vs equality | **Closed pending live** | See note 5. |
+| P2-2 human_voice bypass | **Partly closed. Still open in a new form** | See N-5. |
+| P2-3 batch_id traversal | **Closed** | See note 6. |
+| P2-4 reply capture | **Regex closed. Everything else open, and the lane is dead** | See N-3. |
+| P2-5 footer not verified | **Closed** | See note 7. |
+| P3-1 From field per message | Open | Not addressed. |
+| P3-2 timeouts | **Closed** | `WS_TIMEOUT=30` on every recv, `timeout=` on both subprocesses. |
+| P3-3 dash code points | Partial | See P3-R2. |
+| P3-4 subject-only reconcile | Open | Not addressed. It fails toward under-sending. |
+
+Notes on the table:
+
+1. **P0-1.** `reverify()` re-runs `check_message` (provenance, suppression, CAN-SPAM, placeholder patterns) and `check_voice` on every message, plus sameness against `recent_bodies(exclude=this file)`.
+   - The cap comes from CLICKING rows in `audit.jsonl`. `--ignore-window` is gone.
+   - Tests: a hand-made file to a stranger is denied on provenance, an AI-voiced body to a real lead is denied, a missing footer is denied, and a clean message passes.
+   - Unparseable audit lines count against the cap, which fails closed.
+2. **P1-1.** `before_click` writes a CLICKING audit row and an atomic receipt (tmp plus `os.replace`) before `CLICK_SEND`.
+   - `sent_addresses()` and `transported_today()` both honor CLICKING.
+   - A reconcile exception now returns with clicks left as CLICKING.
+   - An exception after the click becomes SEND_FAILED in the audit log, but the CLICKING row is already durable, so it still blocks.
+3. **P1-2.** The stale file is unlinked before the gate runs. The runner requires `returncode==0`, and requires `authorized_at` at or after `started` (both are tz-aware UTC). There is an O_EXCL lock with a 5-hour stale break, and gate stderr is now printed.
+4. **P1-3.** The transport uses its own Chrome with `--remote-debugging-port=0`, has no `--remote-allow-origins`, and runs `taskkill /T /F` in a finally. See (a) below for the port file.
+5. **P2-1.** The code checks `sorted(set(chips)) == [to]`, and `EMAIL_RE` is now strict (no comma). Dialog scoping is covered in (b) below.
+6. **P2-3.** The slug regex plus `strip(".-")` turns `../../areas/auctus/lambo/deals` into `areas-auctus-lambo-deals`, and a resolved-parent assert backs it up.
+7. **P2-5.** The address and "reply stop" must both be in the editor's `innerText` before Send. The "non-main context" worry was overstated in the first pass: isolated worlds share the DOM, so the read-back sees the same editor.
+
+## Answers to the five questions
+
+**(a) Is DevToolsActivePort a trustworthy way to find our Chrome's port?**
+
+Yes for its purpose, with one caveat.
+
+What works:
+- Chrome writes the file into the user-data-dir after it binds the port, and the code unlinks it first.
+- If another Chrome already holds the profile, the new `chrome.exe` hands its command line to the running instance through the process singleton and exits. `proc.poll()` then fires and the transport refuses.
+- The running instance does not rewrite the file. So the "profile already open" case fails closed.
+
+This is from reading the code, not running it. I also did not verify that `--headless=new` honors the singleton against a headed window holding the profile. It should, because new-headless is the full browser, but that needs checking.
+
+The caveat is that the file is world-readable to any local process. So `port=0` gives **no secrecy** against a local agent. What it buys is a shorter window: the port exists only during the batch instead of all day. That is the real gain, and it is enough, because a local agent already holds the profile itself (R-1).
+
+A process that plants a file in the unlink-to-write race gains nothing it did not already have.
+
+Hardening, P3: compare the listening PID (`netstat -ano`, or GetExtendedTcpTable) to `proc.pid`, and check that line 2 of the file matches the path of `/json/version`'s `webSocketDebuggerUrl`.
+
+**(b) Can the dialog chip query miss a Bcc chip?**
+
+Inside the DOM check, it is unlikely to matter, and exact equality turns most misses into refusals.
+- `querySelector('[role="dialog"]')` takes the first dialog in the document. If a Gmail promo or notice dialog comes first, the To chip is not in it either, so `[] != [to]` and the message is not sent. That fails closed.
+- Bcc chips use the same recipient component as To chips. A Bcc that is not rendered as `[data-hovercard-id]` while the To chip is would require two different chip implementations. Unverified live.
+
+The real Bcc risk is outside the DOM check.
+- An extension can add a recipient or edit the body after the check and before, or at, the click (N-1).
+- A Gmail signature is appended by Gmail and never voice-checked.
+- The `From` field may itself carry a `data-hovercard-id`. That would make every send fail closed: an availability problem, not a safety one.
+
+All three need the supervised dry-fire.
+
+**(c) Does write-before-click create a new failure?**
+
+Yes. Every CLICKING row blocks that address forever and counts against today's cap. That includes the case where the click provably did not happen: `CLICK_SEND` returns `'no-send-button'`, and the row is later relabeled UNCONFIRMED at reconcile.
+
+That is **acceptable**, and it is the right side to fail on. A lost lead out of a 296-address pool costs one lead. A double send costs the kill condition.
+
+Refinement, P3-R1: when the JS itself returns anything other than `'clicked'`, record `CLICK_ABORTED` and drop the row from `rec["clicking"]`. Keep exceptions as CLICKING. Also add a manual `release <addr>` command, so Kenneth can free a lead after checking Sent.
+
+**(d) Can an agent still reach a send by another route?**
+
+Yes. This is R-1 below.
+
+**(e) Are the settings.json wildcard patterns valid Claude Code syntax?**
+
+Yes, empirically, in this build. In this session:
+- Plain `cat` and `grep` of the transport files were denied.
+- An `echo` containing the runner name plus `--live` was denied.
+- A PowerShell `Write-Output` naming the transport file was denied, so the `PowerShell(...)` form works too.
+- My own heredoc that appends this section was denied too, because the text names the files.
+
+The patterns are substring matches on the command text, so they are easy to route around (R-1, N-4). They also block read-only auditing through Bash; use the Read, Grep and Edit tools, and do not "fix" that by loosening the rules.
+
+Not verified: that deny rules still bind under `--dangerously-skip-permissions`, which is how `_runner.ps1:466` dispatches every fleet agent. My understanding is that deny rules are evaluated before the permission mode and hold under bypass, but I did not test it.
+
+## Findings
+
+### P1
+
+#### [R-1] The logged-in profile is still an ambient send capability. The re-verify binds the transport, not the capability.
+- **Where:** `C:\Users\lionelke\browser-use-agent\profiles\kenneth-lionel73` and `profiles.json`. In `profiles.json`, `access.auctus` includes `kenneth-lionel73`, and cruise, bmw, dyno and apex all map to `auctus`. The deny list is in `.claude/settings.json`; the guard is `bin/loops/guard.ps1`.
+- **What:** P0-1's fix makes a forged file worthless when it goes through the transport. But the thing that actually sends is the Chrome profile's Google session, and any process running as `lionelke` can drive it. Routes, from shortest to longest:
+  1. `python -c "...import send_cdp as t; t.reverify=lambda m,e:(m,[]); ..."`. The string has no `.py` after the module name, so it gets past the settings deny and guard.ps1 (PROVEN at the permission layer with an echo of the import form). The env var can be set inside Python by concatenating the name.
+  2. Copy the script with a glob (`cp bin/outbound/send_cdp* x.py`, so no literal match), or Read it and then Write a new file. Guard.ps1 only blocks writes to the five named files.
+  3. Edit `test_send_cdp.py` (not protected) and run `python -m pytest bin/outbound`.
+  4. Write any 40-line CDP client that launches Chrome on this profile. There are 23 ready-made Gmail CDP scripts in `browser-use-agent/` (for example `cdp_draft_batch.py`), outside the repo and outside every pattern.
+  5. The browser-use LLM harness, `run.py --as cruise`. It is designed to drive this exact profile, and it has no Gmail-send restriction (grep: none).
+
+  What the controls cover:
+  - Settings deny binds Claude Code sessions only. It does not bind the Hermes fleet lane or a loop whose cwd is another repo.
+  - `guard.ps1` inspects `tool -eq 'Bash'` only, and the loop's hook matcher is `Write|Edit|Bash`, so PowerShell tool calls in loops are unguarded.
+
+  Routes 1 and 3 still pass through reverify unless the agent patches it, so the easy routes give only gated sends. Routes 1-with-patch, 2, 4 and 5 give arbitrary mail.
+- **Why it matters:** this is the same threat as P0-1 (an injected or reward-hacking agent sends from Kenneth's personal Gmail). It has been downgraded from P0 to P1 because every remaining route needs deliberate circumvention code, or the browser-use tool, rather than dropping a file. It cannot be closed with more string patterns; you cannot denylist a code interpreter.
+- **Fix, in order of value:**
+  1. **Separate OS principal (M, the real fix).**
+     - Create a local Windows user, `auctus-send`.
+     - Log a dedicated send-only Chrome profile into Gmail under that user. DPAPI and app-bound encryption tie the cookies to that user, so a copy made by `lionelke` cannot decrypt them.
+     - ACL the profile dir to that user only.
+     - Register the scheduled runner to run as `auctus-send`.
+     - Agents run as `lionelke` and hold nothing.
+  2. **Remove `kenneth-lionel73` from `access.auctus` in `profiles.json`** (XS). No Auctus agent needs to drive the sending mailbox; the drafting lane can use a separate profile.
+  3. **Detective control (S, ship with go-live even if 1 slips).** After each batch and hourly in the window, read the Sent folder and compare it with `audit.jsonl`. Any sent message with no CLICKING row for that recipient means: create `bin/outbound/KILLSWITCH` and `Send-AgentEscalate -Severity P0`. That turns a silent bypass into a noisy one.
+  4. If Kenneth accepts the residual instead, write the acceptance into the decision with a kill check.
+
+### P2
+
+#### [N-1] The batch Chrome loads 18 extensions from the send profile, including two with `debugger` and several with `<all_urls>` content scripts
+- **Where:** `launch_chrome()` args. The profile's `Default/Extensions` holds Browser MCP (`debugger`, `<all_urls>`), Claude (`debugger`), Grammarly, GPTZero, Honey, Capital One Shopping and Lolli (all-URL content scripts), MetaMask, Okta, and others.
+- **What:** `--headless=new` loads extensions.
+  - Any of them can add a recipient or rewrite the body between the chip/footer check and the click. That defeats (b) and P2-5.
+  - The two `debugger` extensions are a remote-control channel that does not need the CDP port, so P1-3's goal (no remote control during a batch) leaks.
+  - Separately, four shopping or cash-back extensions read every Gmail page this profile opens. That is a personal-infra exposure worth its own look.
+- **Fix, XS:** add `"--disable-extensions"` (and `"--disable-sync"`) to the args. Better still, use the dedicated profile from R-1.
+
+#### [N-2] A headless Chrome with an open debug port leaks when launch fails part-way or the runner times out
+- **Where:** `launch_chrome()` (transport lines 177-201) and `run()` lines 444-447, plus the runner's line 216.
+- **What:** `proc` is assigned in `run()` only when `launch_chrome` returns. If `http("GET","/json/version")` or the port-file read raises after `Popen`, the exception leaves with `proc=None`, and `stop_chrome(None)` does nothing. What is left is a **headless, invisible** Chrome on the logged-in profile with a live debug port, advertised in `DevToolsActivePort`. Every later run then refuses because the profile is in use, and nobody sees why.
+
+  The runner's `timeout=5*3600` also kills the Python child with TerminateProcess, which skips its finally, so the same leak happens there.
+
+  This rebuilds the P1-3 exposure, silently.
+- **Fix, XS:** in `launch_chrome`, wrap everything after `Popen` in `try: ... except BaseException: stop_chrome(proc); raise`. Have the transport write `proc.pid` to `runtime/autosend/chrome.pid`, and have the runner `taskkill /T /F` that PID on `TimeoutExpired` and in its own finally.
+
+#### [N-3] The `replies` subcommand cannot run, so the kill-condition metric is blind
+- **Where:** the runner, lines 274-279.
+- **What:** `CDP` is `""` until `launch_chrome()` runs, and `cmd_replies` never calls it. `signed_in_as()` therefore builds a request to `"/json/new?..."`, and urllib raises "unknown url type". Every live `replies` run crashes.
+  - Consequences: no reply is ever logged, so "0 replies after 200 sends" will fire on missing data. Opt-out replies are never suppressed.
+  - CAN-SPAM is not actually breached, because this lane never emails an address twice.
+  - The risk is someone "fixing" it by pointing back at 9222.
+  - The unaddressed parts of P2-4 (a spoofed From counted as a reply, and only the first `span[email]` being read) carry over.
+- **Fix, S:** `cmd_replies` takes the same lock and runs `launch_chrome()` / `stop_chrome()` in try/finally. Iterate every `span[email]`, and suppress on any reply.
+
+#### [N-4] The live flag can be abbreviated past both deny layers; the guard misses PowerShell; the README still says `setx`
+- **Where:** the runner's argparse (lines 332-334, where `allow_abbrev` defaults to True), `settings.json` lines 76 and 80, `guard.ps1` lines 48 and 60, and `bin/outbound/README.md:205` plus the two SOP manifests.
+- **What:**
+  - `run --outbox x --liv` (or `--l`) sets `live=True` (PROVEN with an argparse replica), and the string gets past the `--live` deny pattern (PROVEN with an echo).
+  - The content is still fully gated and capped. But this is the route "only the scheduled task transmits" was meant to close, and it works whenever the send env var is ambient, which the README tells Kenneth to make it with `setx`.
+  - The guard also ignores the PowerShell tool.
+  - The KILLSWITCH regex needs the `bin/outbound/` prefix, so a `Remove-Item KILLSWITCH` from inside that directory gets through.
+- **Fix, XS:**
+  - Pass `allow_abbrev=False` to the runner's root parser and its `run` and `replies` subparsers, and to the transport's parser.
+  - In the guard: `if ($tool -in 'Bash','PowerShell')`, and match `auctus_autosend[^\n]*--l` and `KILLSWITCH` anywhere.
+  - Change README step 5 and both manifests: **never `setx`**. The scheduled task's own action sets the variable for its own process only.
+
+#### [N-5] (P2-2 remainder) The trailing-footer strip still launders arbitrary text
+- **Where:** `human_voice.py:70-84`.
+- **What:** `strip_footer` now strips a trailing run of lines, but any trailing line that contains an opt-out word or the address is removed in full. PROVEN: a clean 3-line body, followed by `In today's fast-paced landscape we leverage seamless robust AI — opt out anytime.` and 30 sentences of slop each ending in "unsubscribe whenever", followed by the real footer, is 221 words with an em dash, and `check_voice` returns `[]`.
+
+  The mid-body case is fixed (it now denies). The slop loader now fails closed, and batch-of-one sameness now uses history (a probe shared-share of 1.0 is caught).
+- **Fix, S:** do what the first pass said. The runner appends one exact footer string, so the check should `removesuffix` exactly that string (pass it in, or rebuild it from the config) and then deny any remaining `FOOTER_RE` hit anywhere in the core. There is then no heuristic to launder through.
+
+### P3
+
+- **[P3-R1]** Write-before-click cannot tell a provable non-click from an unknown one. See (c): add `CLICK_ABORTED` and `release <addr>`.
+- **[P3-R2]** Dash code points that still pass (PROVEN): U+2011, U+FE58, U+FE63, U+FF0D. NFKC folding plus `\p{Pd}` (from the `regex` module, or an explicit class) closes the class once, rather than one code point per audit.
+- **[P3-R3]** `CLICK_SEND` queries `[aria-label^="Send"]` across the whole document, not within the compose dialog, so it can match "Send feedback". Scope it to the compose root.
+- **[P3-R4]** The lock's stale break (5h) equals the transport timeout (5h), and the gate can add 300s, so a second run can steal a live lock in the final minutes. Make the stale break 6h, or store the PID and check whether it is alive.
+- **[P3-R5]** 21 of the 23 drafting scripts in `browser-use-agent/` hardcode `127.0.0.1:9222`. The drafting lane therefore still needs the long-lived debug port on this profile that P1-3 removed from the send lane. Move the drafting lane onto `launch_chrome()`, or onto a separate profile.
+- **[P3-R6]** `recent_bodies()` history is just the files in `runtime/autosend/`. Deleting them resets the sameness check. This is the content rule only, bounded by R-1.
+- **[P3-R7]** The deny rules also block read-only Bash (`cat`, `grep`, heredoc writes) that merely names the transport files. Accept this and use Read, Grep and Edit. Do not loosen the rules to fix it.
+
+## Not checked
+
+- **Live Gmail DOM:** `[role=dialog]` presence in `view=cm&tf=1`, whether the `From` field carries `data-hovercard-id`, signature insertion, whether the compose tab closes after Send, and whether `--headless=new` honors the singleton against a headed window. All of these go to the supervised dry-fire.
+- **Whether deny rules bind under `--dangerously-skip-permissions`.** I believe they do; I did not test it.
+- **Whether Hermes fleet profiles have a shell tool.** If they do, nothing in this layer binds them (R-1).
+- **Which Chrome profile the Claude-in-Chrome and Browser MCP extensions are paired with,** and whether either auto-connects in a headless launch.
+
+## For Vision (knowledge-gap topics, re-audit)
+
+- Denylist vs. capability: why string-matched permission rules cannot contain an agent that holds a general code interpreter, and what OS-level principal separation (separate Windows user, DPAPI-bound browser cookies, directory ACLs) actually buys on a single-user machine  [ultron auctus-site 2026-09-28 P1]
+
+## Next pass (re-audit)
+
+1. After N-1, N-2 and N-4 land: the supervised dry-fire, with Kenneth watching and a recipient that is his own second address.
+2. A personal-infra audit of the extension set in both browser-use profiles. Four cash-back and shopping extensions can read every Gmail page there.

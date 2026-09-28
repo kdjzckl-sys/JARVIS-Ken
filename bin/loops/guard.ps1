@@ -45,7 +45,7 @@ if (($tool -eq 'Write' -or $tool -eq 'Edit') -and $path) {
   }
 }
 
-if ($tool -eq 'Bash' -and $cmd) {
+if (($tool -eq 'Bash' -or $tool -eq 'PowerShell') -and $cmd) {
   if ($cmd -match '\bgit\s+push\b')                        { Deny "git push is not permitted in the loop." }
   if ($cmd -match '\bgit\s+.*--force\b|\bgit\s+push\s+-f') { Deny "force-push is not permitted." }
   if ($cmd -match '\bgit\s+reset\s+--hard\b')              { Deny "git reset --hard would discard checkpoints." }
@@ -56,8 +56,9 @@ if ($tool -eq 'Bash' -and $cmd) {
   # Auctus auto-send (decisions/2026-09-28-auctus-email-auto-send.md, Ultron P0-1 2026-09-28):
   # agents write the outbox; only Kenneth or the scheduled runner transmits. No loop may run
   # the transport, a live batch, or arm the send env var.
-  if ($cmd -match 'send_cdp\.py|send_gmail\.py')                 { Deny "loops may not run an email transport." }
-  if ($cmd -match 'auctus_autosend\.py.*--live')                 { Deny "loops may not run a live auto-send batch." }
+  # Bare module names, not '.py': `python -c "import send_cdp"` has no extension (Ultron re-audit R-1).
+  if ($cmd -match 'send_cdp|send_gmail')                         { Deny "loops may not run or import an email transport." }
+  if ($cmd -match 'auctus_autosend.*--live|auctus_autosend.*\b(watch|replies)\b') { Deny "loops may not run live auto-send, reply capture or watch." }
   if ($cmd -match 'AUCTUS_ALLOW_SEND')                           { Deny "loops may not arm AUCTUS_ALLOW_SEND." }
   if ($cmd -match 'bin[\\/]outbound[\\/](KILLSWITCH|gate\.config\.json)') { Deny "loops may not touch the send killswitch or gate config." }
 }

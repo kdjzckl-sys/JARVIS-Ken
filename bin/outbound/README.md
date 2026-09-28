@@ -197,12 +197,19 @@ Remaining, in order:
    postal address in every commercial email; the gate denies every batch until
    it is set. Use a PO box or registered agent — do not publish a dorm address
    to 245 strangers. This is the only hard blocker.
-2. **Generate a Gmail App Password** (2FA must be on):
-   myaccount.google.com -> Security -> 2-Step Verification -> App passwords.
-   Then `setx AUCTUS_GMAIL_APP_PASSWORD "<16 chars>"` and open a new shell.
+2. **Auctus sends over CDP, not SMTP** (decisions/2026-09-28-auctus-email-auto-send.md):
+   `send_cdp.py` via `auctus_autosend.py`, from kenneth.lionel73@gmail.com in the
+   browser-use profile. No app password. `send_gmail.py` (SMTP) is now only the
+   Primerica lane's transport.
 3. **Fix the 69 pattern addresses** — enrich to confirmed mailboxes or drop.
-4. **Ultron audits this surface**, per `CLAUDE.md` section 6.
-5. Only then: `setx AUCTUS_ALLOW_SEND 1`.
+4. **Ultron audits this surface**, per `CLAUDE.md` section 6 (2026-09-28: NO-GO → CONDITIONAL-GO after fixes).
+5. **NEVER `setx AUCTUS_ALLOW_SEND`.** A machine-wide value arms every process on
+   the box, including every agent (Ultron re-audit N-4). Set it per process, in the
+   one shell or scheduled-task action that runs the batch:
+   `$env:AUCTUS_ALLOW_SEND=1; python bin/outbound/auctus_autosend.py run --outbox <f> --live`.
+6. Run `python bin/outbound/auctus_autosend.py watch` after every batch (and on a
+   schedule). It drops the KILLSWITCH if the Sent folder shows mail to a lead with no
+   transport record, meaning something sent outside the gate.
 
 Run order once live:
 

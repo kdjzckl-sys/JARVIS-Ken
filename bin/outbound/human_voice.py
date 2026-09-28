@@ -38,7 +38,9 @@ SHINGLE_N = 5
 MAX_BATCH_SHARE = 0.30   # >30% of a message's 5-grams shared with the batch = template
 
 # Characters a person typing a cold email in Gmail almost never produces.
-DASHES = ("—", "–", "‒", "―", "−", " -- ")
+DASHES = ("—", "–", "‒", "―", "−", "‑", "﹘", "﹣", "－", " -- ")
+FOOTER_MAX_WORDS = 20
+FOOTER_MAX_LINES = 3
 
 # Short-email tells that the fleet-calibrated slop lexicon does not carry
 # (it was tuned on 900 long agent briefs, not 80-word emails). Each one either
@@ -72,13 +74,21 @@ def strip_footer(body: str, physical_address: str = "") -> str:
     carry an opt-out phrase, or carry the postal address. Only the end of the
     body counts. An 'opt out' line mid-body must not hide what follows it
     (Ultron P2 2026-09-28: a 400-word body passed that way)."""
+    # Re-audit N-5: stacking "unsubscribe" onto every trailing line hid a 221-word
+    # body. A footer line is now SHORT (<= FOOTER_MAX_WORDS) and there are at most
+    # FOOTER_MAX_LINES of them; anything else is body and gets scored. The runner's
+    # real footer is 2 lines, both short.
     lines = body.rstrip().splitlines()
     addr = physical_address.strip().lower()
-    cut = len(lines)
+    cut, taken = len(lines), 0
     for i in range(len(lines) - 1, -1, -1):
         low = lines[i].strip().lower()
-        if not low or FOOTER_RE.search(low) or (addr and addr in low):
+        if not low:
             cut = i
+            continue
+        is_footer = (FOOTER_RE.search(low) or (addr and addr in low)) and len(words(low)) <= FOOTER_MAX_WORDS
+        if is_footer and taken < FOOTER_MAX_LINES:
+            cut, taken = i, taken + 1
             continue
         break
     return "\n".join(lines[:cut]).rstrip()
