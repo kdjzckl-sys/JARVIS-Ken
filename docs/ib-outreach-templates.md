@@ -269,8 +269,9 @@ no mail-merge tool.**
 written.** Campaigns under 50 contacts reply at 5.8% vs 2.1% at 500–1,000+.
 Volume across time, not volume per batch.
 
-**Never two people on the same desk in the same week.** *"The analysts talk to
-each other."* Contacting multiple people at one organization does lift response
+**Never two people on the same desk on the same day.** *"The analysts talk to
+each other."* (Was "same week"; relaxed 2026-09-28 for volume — see
+`decisions/2026-09-28-st-outreach-volume-cadence.md`.) Contacting multiple people at one organization does lift response
 (+93%) — but across *teams*, spaced in *time*. Same desk, same week, same opening
 sentence is the one failure mode that is actively detected by humans rather than
 passively ignored.

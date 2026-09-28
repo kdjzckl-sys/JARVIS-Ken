@@ -31,6 +31,7 @@ source_urls:
   - https://cfany.org/new-jersey-group/
 headline: "You built the NJ room - I am in it"
 queued_at: "2026-09-22"
+gmail_draft_at: "2026-09-28"
 ---
 
 # Jodie Gunzberg

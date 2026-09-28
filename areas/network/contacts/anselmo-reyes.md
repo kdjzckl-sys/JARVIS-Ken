@@ -31,6 +31,7 @@ source_urls:
   - https://amerivetsecurities.com/team-members/anselmo-reyes/
 headline: "Free diving next to a Treasury algo desk"
 queued_at: "2026-09-22"
+gmail_draft_at: "2026-09-28"
 ---
 
 # Anselmo Reyes

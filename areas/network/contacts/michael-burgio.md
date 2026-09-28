@@ -33,6 +33,7 @@ source_urls:
   - https://gabelli.com/contact/
 headline: "Aerospace and defense, from the outside"
 queued_at: "2026-09-22"
+gmail_draft_at: "2026-09-28"
 ---
 
 # Michael Burgio

@@ -34,6 +34,7 @@ source_urls:
 headline: "Same toolkit, ocean to order book"
 tier_basis: "corrected from md/vp 2026-09-22 -- Research Professor and Director of Financial Technology (Hanlon Labs), Stevens Institute."
 queued_at: "2026-09-22"
+gmail_draft_at: "2026-09-28"
 ---
 
 # Ionut Florescu

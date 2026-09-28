@@ -9,12 +9,24 @@ Argument: `$ARGUMENTS`
 JARVIS is the kernel. Under it: **auctus · altego · career · forge · self**.
 Constitution: `os/README.md`. Manifests: `os/<id>/os.json`.
 
+Each OS has a codename, declared in its manifest's `identity` block (codename,
+tagline, why, accent): **TORQUE** (auctus) · **PRISM** (altego) · **OUTCRY**
+(career) · **ANVIL** (forge) · **BALLAST** (self). The id stays canonical
+everywhere a path, a routing record or the registry needs it. The codename is
+for people. Accept either as the argument.
+
+**Consoles:** `/os` in the cockpit (:3001) lists all five; `/os/<id>` (or
+`/os/<codename>`, which redirects) is one OS: north star, live roster from
+`health.py`, loops, copyable commands, dashboards, hard rules. JSON at
+`/api/os[?id=<id|codename>]`. Same Class C sources as below, rendered.
+
 ## Route on the argument
 
 | Argument | What to do |
 |---|---|
 | *(empty)* | `python os/registry.py` — all five, health, vacancies, coverage |
-| `<os-id>` | `python os/registry.py show <id>` — one OS in full |
+| `<os-id>` or codename | `python os/registry.py show <id>` — one OS in full (map a codename to its id first) |
+| `ui` / `ui <os>` | Point to `http://127.0.0.1:3001/os` or `/os/<id>` — the console |
 | `check` | `python os/registry.py check` — orphans, conflicts, ghosts, routing drift |
 | `who <thing>` | `python os/registry.py who <thing>` — which OS owns an agent / loop / area / goal |
 | `kernel` | `python os/registry.py show kernel` — what JARVIS keeps and never delegates |

@@ -28,15 +28,17 @@ Kenneth carries multiple concurrent roles — founder, student, client work, clu
 
 ## 1a. The OS layer — who owns what
 
-JARVIS is the **kernel**. Under it run five operating systems. Constitution: `os/README.md`. Front door: `/os`. Registry: `os/registry.py` (Class C).
+JARVIS is the **kernel**. Under it run five operating systems. Constitution: `os/README.md`. Front door: `/os`. Registry: `os/registry.py` (Class C). Consoles: cockpit `/os` and `/os/<id>` (codenames redirect).
 
-| OS | Mission | North star | CoS |
-|---|---|---|---|
-| **auctus** | AI-ops work → cashflow | qualified calls / week | rolls |
-| **altego** | the identity platform → beta | Instagram reach | maybach |
-| **career** | the work → an S&T seat | live recruiting conversations | chairman *(acting)* |
-| **forge** | ship and gate what the others run on | verified increments · zero P0/P1 escapes | ultron |
-| **self** | keep the operator able to run all four | non-negotiables held / week | chairman *(acting)* |
+| OS | Codename | Mission | North star | CoS |
+|---|---|---|---|---|
+| **auctus** | TORQUE | AI-ops work → cashflow | qualified calls / week | rolls |
+| **altego** | PRISM | the identity platform → beta | Instagram reach | maybach |
+| **career** | OUTCRY | the work → an S&T seat | live recruiting conversations | chairman *(acting)* |
+| **forge** | ANVIL | ship and gate what the others run on | verified increments · zero P0/P1 escapes | ultron |
+| **self** | BALLAST | keep the operator able to run all four | non-negotiables held / week | chairman *(acting)* |
+
+Codenames live in each manifest's `identity` block. The **id** stays canonical for paths, routing and the registry; the codename is for people.
 
 - **Owner vs operator.** Every loop and system carries `os` (whose north star it moves — ownership) and `operator` (which agent runs it — staffing). `rev-engine` is operated by stark and owned by auctus. Forge agents appear as operators throughout the other four; that is Forge doing its job, not losing its work.
 - **The kernel is never delegated.** `compass.md`, `memory.md`, `decisions/`, `board/`, `routing/`, `goals/`, `journal/`, `wiki/`, `inbox.md`. An OS reads the compass; it does not edit it. It proposes a decision; it does not append one.

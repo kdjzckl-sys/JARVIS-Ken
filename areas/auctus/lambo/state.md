@@ -1189,3 +1189,8 @@ Also overdue outside top 10: Levitt-Fuirst (21d), Thalle Industries (21d), Clari
 3. **VSS Capital Partners** (deal note, log 2026-09-16) — fragment: "9/18: Call back tomorrow or send an email." Jackie Jacobs (COO/CCO). Callback promised for 09-17 — now 7d elapsed with no follow-up logged. Phone 212.935.4990. No email verified on file.
 4. **Primary Venture Partners** (deal note, log 2026-09-16) — fragment: "9/18: Dialed, left voicemail." No callback received as of today (7d). Phone (425) 922-8539 (note: SEC ADV-filed number, may route to CCO/compliance, not front desk — open cautiously).
 5. **Librett RE Group / KeyVest LLC** (board, 17d overdue) — board notes still reference "Keel Phase-0 operator conversation Day 7" — that angle is dead (Keel killed 09-14). Plain Auctus pitch on next touch; Keel angle must not be used.
+
+---
+## 2026-09-28 | STANDING FACT (Kenneth) — Stanton Company REALTORS is LOST
+
+Kenneth confirmed 2026-09-28: **Stanton is lost.** The won→lost board moves on 09-01, 09-15 and 09-16 were his real input, not the stage-reconcile bug. The lost→won "correction" rows from 08-29 to 09-17 were wrong, and the "escalate to Stark" notes on them are void. **Do not correct Stanton back to won.** A won→lost move made on the board is Kenneth's call unless he says otherwise. **The pipeline now has 0 closed-won deals.**

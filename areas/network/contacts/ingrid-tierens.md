@@ -33,6 +33,7 @@ source_urls:
   - https://www.sqa-us.org/leadership
 headline: "Not being a bystander"
 queued_at: "2026-09-22"
+gmail_draft_at: "2026-09-28"
 ---
 
 # Ingrid Tierens, PhD, CFA

@@ -1,6 +1,13 @@
 {
   "id": "auctus",
   "name": "Auctus OS",
+  "identity": {
+    "codename": "TORQUE",
+    "tagline": "Work in, cashflow out.",
+    "why": "Torque is the force that turns a shaft -- effort converted into rotation. This OS converts AI-ops work into cash, and it is the engine the parent company runs on while Alt. Ego is built. Fits the fleet car vocabulary (rolls, bmw, dyno, lambo).",
+    "accent": "#e0913f",
+    "console": "/os/auctus"
+  },
   "mission": "Turn AI-operations work for small and mid-market firms into cashflow.",
   "north_star": {
     "metric": "qualified calls per week",

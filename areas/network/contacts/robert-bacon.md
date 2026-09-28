@@ -32,6 +32,7 @@ source_urls:
   - https://www.castleoaklp.com/sitemap.xml
 headline: "Leaving UBS GCM for a boutique"
 queued_at: "2026-09-22"
+gmail_draft_at: "2026-09-28"
 ---
 
 # Robert Bacon

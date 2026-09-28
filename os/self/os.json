@@ -1,6 +1,13 @@
 {
   "id": "self",
   "name": "Self OS",
+  "identity": {
+    "codename": "BALLAST",
+    "tagline": "The weight that keeps the rest upright.",
+    "why": "Ballast is the mass low in the hull that lets a ship carry sail without capsizing. Sleep, training, reading and people are what let the other four carry load -- and every other OS borrows against it. (Not KEEL: that name is taken by the EA product under Auctus.)",
+    "accent": "#6fd1a6",
+    "console": "/os/self"
+  },
   "mission": "Keep the operator able to run the other four -- body, mind, money, people.",
   "north_star": {
     "metric": "non-negotiables held per week",

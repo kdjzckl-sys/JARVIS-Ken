@@ -15342,9 +15342,9 @@
       "id": "stanton-company-realtors",
       "title": "Stanton Company REALTORS",
       "subtitle": "Richard Stanton Â· 3rd-Generation Broker/Owner",
-      "stage": "won",
+      "stage": "lost",
       "acv": 3000,
-      "next_action": "Onboard",
+      "next_action": "",
       "next_touch": "2026-09-05",
       "source": "bmw:2026-06-06-nj-nymetro-re-expansion-dated-signals-50",
       "priority": null,
@@ -15368,7 +15368,7 @@
       },
       "notes": "CLOSED 2026-08-24. ACV $3,000. First Auctus close. Board write-rename bug logged stage=proposal on 2026-08-28; restored to won by lambo:correction 2026-08-29. Independent since 1922. Office 973-746-1313; cell 917-536-8257=direct. Multi-source. Essex=master-light. NAME-ONLY (no firm-specific dated trigger). Net-new vs master. Â· Signal: name-only (no signal) - NAR/CPEA buyer-rep mandate (NJ eff Aug-2024) segment tailwind only Â· src: stantonrealtors.com + njmls.com + Yelp Â· BMW fit 5 / signal 2 / reach 5 Â· Montclair, NJ",
       "created": "2026-06-30",
-      "updated": "2026-09-17"
+      "updated": "2026-09-28"
     },
     {
       "id": "christina-gibbons-group",

@@ -32,6 +32,7 @@ source_urls:
   - https://datatrekresearch.com/about/
 headline: "Risk management at 13,000 feet"
 queued_at: "2026-09-22"
+gmail_draft_at: "2026-09-28"
 ---
 
 # Jessica Rabe

@@ -31,6 +31,7 @@ source_urls:
   - https://www.clking.com/about/team/
 headline: "Siena, First Albany, C.L. King - the whole career in one region"
 queued_at: "2026-09-22"
+gmail_draft_at: "2026-09-28"
 ---
 
 # Laurie McMullen

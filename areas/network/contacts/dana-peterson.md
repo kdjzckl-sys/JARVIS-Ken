@@ -32,6 +32,7 @@ source_urls:
   - https://www.conference-board.org/bio/dana-peterson
 headline: "Your Econ 101 professor, and mine"
 queued_at: "2026-09-22"
+gmail_draft_at: "2026-09-28"
 ---
 
 # Dana M. Peterson

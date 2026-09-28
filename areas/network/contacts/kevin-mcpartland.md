@@ -32,6 +32,7 @@ source_urls:
   - https://kevinonthestreet.com/
 headline: "An RPI CS degree on a quant finance advisory board"
 queued_at: "2026-09-22"
+gmail_draft_at: "2026-09-28"
 ---
 
 # Kevin McPartland

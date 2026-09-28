@@ -32,6 +32,7 @@ source_urls:
   - https://marketswiki.com/wiki/BestEx_Research
 headline: "Computer science first, finance second"
 queued_at: "2026-09-22"
+gmail_draft_at: "2026-09-28"
 ---
 
 # Hitesh Mittal

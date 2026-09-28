@@ -33,6 +33,7 @@ source_urls:
 headline: "Maths degree to chief risk officer"
 tier_basis: "corrected from md/vp 2026-09-22 -- Lecturer, Baruch/Zicklin; Interim Director of the Subotnick Financial Services Center."
 queued_at: "2026-09-22"
+gmail_draft_at: "2026-09-28"
 ---
 
 # Gideon Pell

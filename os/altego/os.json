@@ -1,6 +1,13 @@
 {
   "id": "altego",
   "name": "Alt. Ego OS",
+  "identity": {
+    "codename": "PRISM",
+    "tagline": "One identity, three worlds.",
+    "why": "A prism takes one beam and shows what it was made of. Alt. Ego takes one person and splits them into Astra, Higher-Self and Brotherhood. Violet is the ratified Alt. Ego accent.",
+    "accent": "#9d7bff",
+    "console": "/os/altego"
+  },
   "mission": "Build the identity-intelligence platform -- Astra, Higher-Self, Brotherhood -- to a beta users actually want.",
   "north_star": {
     "metric": "Instagram reach, climbing",

@@ -103,9 +103,11 @@ Bank secure email gateways **quarantine rather than reject**: the gateway answer
 1. **Unique headline per contact, enforced in code.** `queue` refuses a contact
    whose subject duplicates another in the batch. A repeated subject is the
    clearest tell of a mass mail.
-2. **Never two people on the same desk in the same week.** The analysts talk to
-   each other. Spacing is set by `planned_first_touch` at draft time, ~2 sends a
-   week; the first JPM batch runs 09-16 → 10-08.
+2. **Never two people on the same desk on the same day.** The analysts talk to
+   each other. There is **no weekly send cap** — the lane runs at volume
+   (`decisions/2026-09-28-st-outreach-volume-cadence.md` supersedes the old ~2/week).
+   What stays: unique subject, individually written body, and the per-person
+   4–8 week gap between touches to the *same* contact.
 
 Send **Tue / Wed / Thu, after 4:30pm ET.** Never during market hours — it is the
 only timing rule with a real mechanism, and obeying it is itself a competence

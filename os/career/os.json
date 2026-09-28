@@ -1,6 +1,13 @@
 {
   "id": "career",
   "name": "Career OS",
+  "identity": {
+    "codename": "OUTCRY",
+    "tagline": "The seat is won in conversation.",
+    "why": "Open outcry is how trading floors ran before screens -- deals done out loud, person to person. The north star is live recruiting conversations per week, and the channel is people, not portals.",
+    "accent": "#4ea4ff",
+    "console": "/os/career"
+  },
   "mission": "Convert the work, the network and the coursework into an S&T seat.",
   "north_star": {
     "metric": "live recruiting conversations per week",

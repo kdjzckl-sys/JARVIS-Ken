@@ -33,6 +33,7 @@ source_urls:
   - https://fiasi.org/events/event/2026-09-25-the-nuclear-renaissance-financing-the-global-expansion-2/
 headline: "Chemical engineering, Fletcher, then utilities credit"
 queued_at: "2026-09-22"
+gmail_draft_at: "2026-09-28"
 ---
 
 # Toby Shea

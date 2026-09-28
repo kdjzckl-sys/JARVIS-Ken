@@ -33,6 +33,7 @@ source_urls:
   - https://roberts-ryan.com/roberts-ryan-team/
 headline: "A history degree in distressed"
 queued_at: "2026-09-22"
+gmail_draft_at: "2026-09-28"
 ---
 
 # Christopher Hannon

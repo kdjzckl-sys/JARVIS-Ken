@@ -1,6 +1,13 @@
 {
   "id": "forge",
   "name": "Forge OS",
+  "identity": {
+    "codename": "ANVIL",
+    "tagline": "Nothing ships until it has been struck.",
+    "why": "The forge heats; the anvil is where the work is tested under the hammer. Forge owns the gate -- zero P0/P1 escapes -- and ultron chairs it by holding that gate, not by synthesizing.",
+    "accent": "#ff6a3d",
+    "console": "/os/forge"
+  },
   "mission": "Ship and gate everything the other four run on -- and incubate the products that have no OS of their own yet.",
   "north_star": {
     "metric": "verified increments shipped per week, at zero P0/P1 escapes",

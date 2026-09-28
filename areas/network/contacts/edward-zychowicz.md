@@ -33,6 +33,7 @@ source_urls:
 headline: "Hofstra SMIF to Hall Street Fund - one process question"
 tier_basis: "corrected from md/vp 2026-09-22 -- Professor of Finance, Hofstra; chief faculty advisor to Hofstra's Student Managed Investment Fund."
 queued_at: "2026-09-22"
+gmail_draft_at: "2026-09-28"
 ---
 
 # Edward J. Zychowicz

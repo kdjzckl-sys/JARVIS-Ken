@@ -33,6 +33,7 @@ source_urls:
   - https://roberts-ryan.com/roberts-ryan-team/
 headline: "Sociology into equity research"
 queued_at: "2026-09-22"
+gmail_draft_at: "2026-09-28"
 ---
 
 # Gabe Russell

@@ -32,6 +32,7 @@ source_urls:
   - https://www.conference-board.org/bio/mitchell-barnes
 headline: "The CFA that went to Brookings instead"
 queued_at: "2026-09-22"
+gmail_draft_at: "2026-09-28"
 ---
 
 # Mitchell Barnes

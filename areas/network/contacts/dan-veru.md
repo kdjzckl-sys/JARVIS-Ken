@@ -32,6 +32,7 @@ source_urls:
   - https://palisadecapital.com/people/dennison-t-veru
 headline: "You already do this for Ivey students"
 queued_at: "2026-09-22"
+gmail_draft_at: "2026-09-28"
 ---
 
 # Dennison T. Veru ("Dan Veru")

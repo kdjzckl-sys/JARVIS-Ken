@@ -31,6 +31,7 @@ source_urls:
   - https://noblecapitalmarkets.com/research/
 headline: "Agricultural economics to a 16-name generalist book"
 queued_at: "2026-09-22"
+gmail_draft_at: "2026-09-28"
 ---
 
 # Joe Gomes, CFA

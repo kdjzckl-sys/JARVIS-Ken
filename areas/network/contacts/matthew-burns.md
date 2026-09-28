@@ -32,6 +32,7 @@ source_urls:
   - https://hamlincm.com/contact/
 headline: "Municipal credit and the thing that does not show up"
 queued_at: "2026-09-22"
+gmail_draft_at: "2026-09-28"
 ---
 
 # Matthew Burns, CFA

@@ -32,6 +32,7 @@ source_urls:
   - https://noblecapitalmarkets.com/research/
 headline: "An international affairs degree under critical minerals"
 queued_at: "2026-09-22"
+gmail_draft_at: "2026-09-28"
 ---
 
 # Mark Reichman

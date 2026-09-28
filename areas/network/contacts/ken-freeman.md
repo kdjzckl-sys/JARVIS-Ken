@@ -35,6 +35,7 @@ source_urls:
 headline: "The philosophy minor under the 4.0"
 tier_basis: "corrected from md/vp 2026-09-22 -- Assistant Professor of Professional Practice, Rutgers Business School; runs the Road to Wall Street programme."
 queued_at: "2026-09-22"
+gmail_draft_at: "2026-09-28"
 ---
 
 # Ken Freeman
