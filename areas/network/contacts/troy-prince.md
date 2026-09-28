@@ -15,7 +15,7 @@ last_touch: ""
 next_touch: 2026-09-30
 priority: high
 pirate_overlap: false
-email: ""
+email: "info@wallstreetbound.org"
 email_pattern: "troy@wallstreetbound.org"
 email_pattern_basis: "wall street bound published format (low confidence), constructed 2026-09-28 by bin/network/email_patterns.py. HYPOTHESIS — never observed."
 linkedin: "https://www.linkedin.com/in/troyaprincecaia/"
@@ -25,7 +25,7 @@ channel: inbox
 channel_source: "https://www.wallstreetbound.org/"
 channel_verified: verified
 channel_checked: 2026-09-10
-email_source: ""
+email_source: "https://www.wallstreetbound.org/ (front page, per file CHANNEL section)"
 email_verified: ""
 source_urls:
   - https://www.wallstreetbound.org/team

@@ -33,6 +33,7 @@ source_urls:
   - https://www.business.rutgers.edu/quantitative-finance/alumni-board
 headline: "Structuring and Trading at LoanCore, after Moody's"
 queued_at: "2026-09-28"
+gmail_draft_at: "2026-09-28"
 ---
 
 # Ankit Srivastava

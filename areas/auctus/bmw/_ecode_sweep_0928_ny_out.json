@@ -1,0 +1,628 @@
+{
+"City of Brentwood": {
+"code": "BR4906",
+"skip": "New Laws - City of Brentwood, CA"
+},
+"City of Oakdale": {
+"code": "OA4108",
+"skip": "New Laws - City of Oakdale, CA"
+},
+"Town of East Hampton": {
+"code": "EA2236",
+"skip": "New Laws - Town of East Hampton, CT"
+},
+"City of Middletown": {
+"code": "MI1935",
+"skip": "New Laws - City of Middletown, CT"
+},
+"Town of Monroe": {
+"code": "MO0637",
+"skip": "New Laws - Town of Monroe, CT"
+},
+"Town of Somers": {
+"code": "SO1554",
+"skip": "New Laws - Town of Somers, CT"
+},
+"Town of Woodbury": {
+"code": "WO3765",
+"skip": "Just a moment..."
+},
+"Town of Middletown": {
+"code": "MI1569",
+"skip": "New Laws - Town of Middletown, DE"
+},
+"Town of Brentwood": {
+"code": "BR1018",
+"skip": "New Laws - Town of Brentwood, MD"
+},
+"Town of New Windsor": {
+"code": "NE0978",
+"skip": "New Laws - Town of New Windsor, MD"
+},
+"Town of Kingston": {
+"code": "KI4017",
+"skip": "New Laws - Town of Kingston, MA"
+},
+"Town of Southampton": {
+"code": "SO4282",
+"skip": "New Laws - Town of Southampton, MA"
+},
+"City of Monroe": {
+"code": "MO1856",
+"skip": "New Laws - City of Monroe, MI"
+},
+"City of Mount Vernon": {
+"code": "MO3369",
+"skip": "New Laws - City of Mount Vernon, MO"
+},
+"City of Pleasant Valley": {
+"code": "PL3408",
+"skip": "New Laws - City of Pleasant Valley, MO"
+},
+"Town of Bedford": {
+"code": "BE2952",
+"skip": "Just a moment..."
+},
+"Town of Rye": {
+"code": "RY3900",
+"skip": "New Laws - Town of Rye, NH"
+},
+"Village of Amityville": {
+"code": "AM0762",
+"hits": [],
+"n_rows": 9
+},
+"Town of Babylon": {
+"code": "BA0924",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Village of Babylon": {
+"code": "BA0592",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"City of Beacon": {
+"code": "BE0803",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Village of Bellport": {
+"code": "BE0526",
+"hits": [],
+"n_rows": 1
+},
+"Village of Briarcliff Manor": {
+"code": "BR1701",
+"hits": [],
+"n_rows": 6
+},
+"Village of Brightwaters": {
+"code": "BR0326",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Village of Bronxville": {
+"code": "BR1468",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Town of Brookhaven": {
+"code": "BR0012",
+"hits": [],
+"n_rows": 1
+},
+"Village of Cedarhurst": {
+"code": "CE1549",
+"skip": "Just a moment..."
+},
+"Town of Chester": {
+"code": "CH0648",
+"hits": [],
+"n_rows": 1
+},
+"Village of Chester": {
+"code": "CH0667",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Town of Clarkstown": {
+"code": "CL0028",
+"hits": [],
+"n_rows": 2
+},
+"Town of Cornwall": {
+"code": "CO0034",
+"hits": [],
+"n_rows": 23
+},
+"Village of East Hampton": {
+"code": "EA0361",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Village of East Hills": {
+"code": "EA0847",
+"hits": [],
+"n_rows": 1
+},
+"Village of East Rockaway": {
+"code": "EA0899",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Village of Farmingdale": {
+"code": "FA0311",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Town of Fishkill": {
+"code": "FI0709",
+"hits": [],
+"n_rows": 1
+},
+"Village of Fishkill": {
+"code": "FI0778",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Village of Floral Park": {
+"code": "FL0046",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Village of Freeport": {
+"code": "FR0651",
+"skip": "Just a moment..."
+},
+"Village of Garden City": {
+"code": "GA0634",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"City of Glen Cove": {
+"code": "GL1564",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Village of Great Neck": {
+"code": "GR0590",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Town of Haverstraw": {
+"code": "HA0214",
+"skip": "Just a moment..."
+},
+"Village of Haverstraw": {
+"code": "HA0171",
+"hits": [],
+"n_rows": 2
+},
+"Town of Hempstead": {
+"code": "HE0207",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Village of Hempstead": {
+"code": "HE0909",
+"hits": [],
+"n_rows": 2
+},
+"Town of Huntington": {
+"code": "HU0566",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Village of Islandia": {
+"code": "IS1122",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Town of Islip": {
+"code": "IS0324",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"City of Kingston": {
+"code": "KI0280",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Village of Lawrence": {
+"code": "LA1034",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Village of Lindenhurst": {
+"code": "LI0062",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Village of Lynbrook": {
+"code": "LY0558",
+"skip": "Just a moment..."
+},
+"Village of Malverne": {
+"code": "MA0211",
+"hits": [],
+"n_rows": 44
+},
+"Town of Mamaroneck": {
+"code": "MA0239",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Village of Mamaroneck": {
+"code": "MA0954",
+"hits": [],
+"n_rows": 2
+},
+"Village of Massapequa Park": {
+"code": "MA0905",
+"hits": [],
+"n_rows": 2
+},
+"Village of Millbrook": {
+"code": "MI1586",
+"hits": [],
+"n_rows": 10
+},
+"Village of Mineola": {
+"code": "MI0069",
+"hits": [],
+"n_rows": 2
+},
+"Village of Monroe": {
+"code": "MO0222",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Village of New Hempstead": {
+"code": "NE1212",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Village of New Hyde Park": {
+"code": "NE1037",
+"hits": [
+{
+"ord": "L.L. No. 4-2026",
+"adopted": "2026-08-20",
+"subject": "Rental Dwelling Units, Licensing of: Rental Occupancy Permit Amendment Ch 196 Art II"
+},
+{
+"ord": "L.L. No. 5-2026",
+"adopted": "2026-08-20",
+"subject": "Rental Dwelling Units, Licensing of: Rental Occupancy Permit Amendment Ch 196 Art II"
+}
+],
+"n_rows": 3
+},
+"Town of New Paltz": {
+"code": "NE1058",
+"skip": "Just a moment..."
+},
+"Village of New Paltz": {
+"code": "NE0076",
+"hits": [],
+"n_rows": 1
+},
+"City of New Rochelle": {
+"code": "NE0964",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"City of Newburgh": {
+"code": "NE1082",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Town of Newburgh": {
+"code": "NE0074",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Town of North Hempstead": {
+"code": "NO0081",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Village of Northport": {
+"code": "NO0083",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Village of Nyack": {
+"code": "NY0087",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Village of Ocean Beach": {
+"code": "OC0808",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Town of Orangetown": {
+"code": "OR0091",
+"hits": [],
+"n_rows": 2
+},
+"Town of Ossining": {
+"code": "OS0797",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Village of Ossining": {
+"code": "OS1500",
+"hits": [],
+"n_rows": 1
+},
+"Town of Oyster Bay": {
+"code": "OY1221",
+"hits": [],
+"n_rows": 29
+},
+"Village of Patchogue": {
+"code": "PA0323",
+"skip": "Just a moment..."
+},
+"Town of Pawling": {
+"code": "PA0446",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"City of Peekskill": {
+"code": "PE0161",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Village of Pelham": {
+"code": "PE0553",
+"hits": [],
+"n_rows": 1
+},
+"Town of Pleasant Valley": {
+"code": "PL0575",
+"hits": [],
+"n_rows": 3
+},
+"Village of Port Jefferson": {
+"code": "PO0346",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"City of Poughkeepsie": {
+"code": "PO1408",
+"hits": [],
+"n_rows": 5
+},
+"Town of Poughkeepsie": {
+"code": "PO1462",
+"hits": [
+{
+"ord": "L.L. No. 7-2026",
+"adopted": "2026-06-03",
+"subject": "Affordable and Workforce Housing; Zoning Amendment Ch 210"
+}
+],
+"n_rows": 4
+},
+"Town of Putnam Valley": {
+"code": "PU0242",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Town of Ramapo": {
+"code": "RA0101",
+"hits": [],
+"n_rows": 12
+},
+"Town of Rhinebeck": {
+"code": "RH0960",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Village of Rhinebeck": {
+"code": "RH1002",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Town of Riverhead": {
+"code": "RI0508",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Village of Rockville Centre": {
+"code": "RO0303",
+"skip": "Just a moment..."
+},
+"City of Rye": {
+"code": "RY0730",
+"skip": "Just a moment..."
+},
+"Village of Rye Brook": {
+"code": "RY1192",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Town of Saugerties": {
+"code": "SA2874",
+"hits": [],
+"n_rows": 12
+},
+"Village of Saugerties": {
+"code": "SA0824",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Village of Scarsdale": {
+"code": "SC0993",
+"skip": "Just a moment..."
+},
+"Town of Smithtown": {
+"code": "SM0115",
+"hits": [],
+"n_rows": 3
+},
+"Village of Southampton": {
+"code": "SO0841",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Town of Southold": {
+"code": "SO0452",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Town of Stony Point": {
+"code": "ST0120",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Village of Suffern": {
+"code": "SU0121",
+"hits": [],
+"n_rows": 6
+},
+"Village of Tuckahoe": {
+"code": "TU1441",
+"skip": "Just a moment..."
+},
+"Village of Valley Stream": {
+"code": "VA0219",
+"hits": [],
+"n_rows": 2
+},
+"Village of Walden": {
+"code": "WA0823",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Town of Wallkill": {
+"code": "WA0513",
+"hits": [],
+"n_rows": 6
+},
+"Village of Wappingers Falls": {
+"code": "WA0129",
+"skip": "Just a moment..."
+},
+"Town of Warwick": {
+"code": "WA1027",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Village of Warwick": {
+"code": "WA0539",
+"hits": [],
+"n_rows": 2
+},
+"Village of Westbury": {
+"code": "WE0136",
+"hits": [],
+"n_rows": 6
+},
+"Village of Westhampton Beach": {
+"code": "WE0779",
+"skip": "Just a moment..."
+},
+"Village of Williston Park": {
+"code": "WI1739",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Village of Woodbury": {
+"code": "WO2925",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"City of Yonkers": {
+"code": "YO0144",
+"skip": "Just a moment..."
+},
+"City of Chester": {
+"code": "CH6779",
+"skip": "New Laws - City of Chester, PA"
+},
+"City of Hempstead": {
+"code": "HE6339",
+"skip": "New Laws - City of Hempstead, TX"
+},
+"City of Plainview": {
+"code": "PL6447",
+"skip": "New Laws - City of Plainview, TX"
+},
+"City of Huntington": {
+"code": "HU4729",
+"skip": "New Laws - City of Huntington, UT"
+},
+"City of Deer Park": {
+"code": "DE4407",
+"skip": "Just a moment..."
+},
+"Village of Baldwin": {
+"code": "BA3011",
+"skip": "New Laws - Village of Baldwin, WI"
+},
+"Town of Lawrence": {
+"code": "LA3514",
+"skip": "New Laws - Town of Lawrence, WI"
+},
+"City of Port Washington": {
+"code": "PO3582",
+"skip": "Just a moment..."
+},
+"Village of Somers": {
+"code": "SO4253",
+"skip": "New Laws - Village of Somers, WI"
+}
+}

@@ -32,6 +32,7 @@ source_urls:
   - https://www.bellehaven.com/contact
 headline: "Intern to ops to credit research at Belle Haven"
 queued_at: "2026-09-28"
+gmail_draft_at: "2026-09-28"
 ---
 
 # Andres Falcon Gimenez

@@ -308,13 +308,20 @@ def match_firm(firm):
     'jpmorganchase' beats 'chase'.
     """
     flat = _flat(firm)
+    # Short keys must match a whole word: flattened substring matching sent
+    # "Regions Financial Corporation SUBSidiary" to UBS (2026-09-28).
+    words = set(re.findall(r"[a-z0-9]+", firm.lower()))
+
+    def hit(k):
+        return (k in words) if len(k) <= 4 else (k in flat)
+
     best = None
     for alias, key in ALIASES.items():
-        if alias in flat and (best is None or len(alias) > len(best[0])):
+        if hit(alias) and (best is None or len(alias) > len(best[0])):
             best = (alias, key)
     for key in FIRMS:
         k = _flat(key)
-        if k in flat and (best is None or len(k) > len(best[0])):
+        if hit(k) and (best is None or len(k) > len(best[0])):
             best = (k, key)
     return best[1] if best else None
 

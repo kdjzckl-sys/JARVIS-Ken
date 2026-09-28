@@ -16,8 +16,8 @@ next_touch: 2026-12-21
 priority: medium
 pirate_overlap: false
 email: ""
-email_pattern: "reid-malley@ubs.com"
-email_pattern_basis: "ubs published format (medium confidence), constructed 2026-09-28 by bin/network/email_patterns.py. HYPOTHESIS — never observed."
+email_pattern: ""
+email_pattern_basis: "CLEARED 2026-09-28: was reid-malley@ubs.com from a matcher bug (sUBSidiary -> UBS). He is at Regions Bank; no Regions format on file."
 linkedin: ""
 phone: ""
 channel: unspecified
