@@ -30,6 +30,7 @@ email_verified: ""
 source_urls:
   - https://www.pgim.com/us/en/individual/about-us/biographies/investments/michael-gormally
 headline: "From PGIM's portfolio-analyst team to the HY book"
+queued_at: "2026-09-28"
 ---
 
 # Michael Gormally

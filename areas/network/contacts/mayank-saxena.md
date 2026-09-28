@@ -32,6 +32,7 @@ source_urls:
   - https://www.alphaevents.com/events-futurealphaglobal/advisory-board
   - https://www.rebellionresearch.com/cornell-financial-engineering-manhattan-2026-future-of-finance-ai-conference-september-11-2026
 headline: "Beyond Barra: which data set moved the hedge"
+queued_at: "2026-09-28"
 ---
 
 # Mayank Saxena

@@ -31,6 +31,7 @@ source_urls:
   - https://fiasi.org/the-nuclear-renaissance-financing-the-global-expansion/
   - https://fiasi.org/events/event/2026-09-25-the-nuclear-renaissance-financing-the-global-expansion-2/
 headline: "FIASI's nuclear panel: tenor versus sponsor"
+queued_at: "2026-09-28"
 ---
 
 # Stephen M. Liberatore, CFA

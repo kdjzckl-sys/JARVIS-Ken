@@ -32,6 +32,7 @@ source_urls:
   - https://brokercheck.finra.org/individual/summary/5769983
   - https://api.brokercheck.finra.org/search/individual/5769983?wt=json
 headline: "Santander since 2012, through the SanCap merger"
+queued_at: "2026-09-28"
 ---
 
 # Richard Nicholas Zobkiw, Jr.

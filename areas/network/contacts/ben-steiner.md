@@ -31,6 +31,7 @@ blocked_by: "single-source title (SQA roster only, and SQA proved stale on pette
 source_urls:
   - https://www.sqa-us.org/leadership
 headline: "Quant work at a firm whose assets don't trade"
+queued_at: "2026-09-28"
 ---
 
 # Ben Steiner

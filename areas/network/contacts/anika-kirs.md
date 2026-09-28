@@ -31,6 +31,7 @@ blocked_by: "Channel only. No personal LinkedIn URL retrieved — only a third-p
 source_urls:
   - https://www.sec.gov/Archives/edgar/data/46619/000121390026069674/ea029469601ex10-1.htm
 headline: "HEICO's revolver, from the agent's chair"
+queued_at: "2026-09-28"
 ---
 
 # Anika Kirs

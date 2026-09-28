@@ -31,6 +31,7 @@ blocked_by: "No channel retrieved - the Lazard bio page carries no email, phone 
 source_urls:
   - https://www.lazardassetmanagement.com/us/en_us/about/our-people/sean-maguire
 headline: "RFP specialist to hedged convertibles at Lazard"
+queued_at: "2026-09-28"
 ---
 
 # Sean Maguire

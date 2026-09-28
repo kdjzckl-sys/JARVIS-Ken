@@ -30,6 +30,7 @@ email_verified: ""
 source_urls:
   - https://mischlerfinancial.com/veteran-owned-broker-dealer-minority-bd-mischler/executive-team-disabled-veteran-minority-broker-dealer/
 headline: "ECM and the equities desk at Mischler"
+queued_at: "2026-09-28"
 ---
 
 # Ryan P Moran

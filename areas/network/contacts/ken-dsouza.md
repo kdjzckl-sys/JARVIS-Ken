@@ -31,6 +31,7 @@ source_urls:
   - https://www.pgim.com/us/en/individual/about-us/biographies/investments/ken-dsouza-cfa
   - https://www.sqa-us.org/leadership
 headline: "Georgia Tech engineering to quant equity at PGIM"
+queued_at: "2026-09-28"
 ---
 
 # Ken D'Souza, CFA

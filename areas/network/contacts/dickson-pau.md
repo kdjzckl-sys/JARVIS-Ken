@@ -31,6 +31,7 @@ source_urls:
   - https://firstmanhattan.com/team/research-team
   - https://firstmanhattan.com/team/pau-dickson
 headline: "Large-cap tech on an eight-person bench"
+queued_at: "2026-09-28"
 ---
 
 # Dickson Pau

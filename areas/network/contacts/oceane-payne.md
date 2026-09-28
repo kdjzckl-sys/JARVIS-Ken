@@ -30,6 +30,7 @@ email_verified: ""
 source_urls:
   - https://blaylockvan.com/about-us/
 headline: "Why an issuer hires a boutique syndicate"
+queued_at: "2026-09-28"
 ---
 
 # Océane Payne

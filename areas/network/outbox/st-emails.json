@@ -1,5 +1,5 @@
 {
- "generated": "2026-09-28T16:17:53",
+ "generated": "2026-09-28T16:19:19",
  "signature": "Kenneth Lionel\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
  "emails": [
   {
@@ -43,6 +43,26 @@
    "planned": "2026-12-04"
   },
   {
+   "id": "albert-savastano",
+   "name": "Albert Savastano, CFA, CPA",
+   "to": "albert.savastano@lazard.com",
+   "subject": "30 Rock in March, and the report-back I owe you",
+   "body": "Al -\n\nWe met at your office at 30 Rock in March, and I said I'd adjust based on your advice. I owe you the honest version: I can't point to one clean change, and I'd rather say that than invent one. Where I am now is sophomore year, still Math Finance, and aimed at markets rather than coverage.\n\nOne question, since you read financials for Lazard from the buy side: what does your seat see in a bank's print that the desk trading it misses? One line is plenty.\n\nKenneth",
+   "tier": "vp",
+   "email_status": "pattern",
+   "planned": "2026-09-30"
+  },
+  {
+   "id": "alina-golant",
+   "name": "Alina Golant",
+   "to": "alina_golant@smbcgroup.com",
+   "subject": "Desk strategist: what the HY desk asks for",
+   "body": "Alina -\n\nYou went from leading high yield research at the UBS Chief Investment Office to writing trade ideas for SMBC's high yield trading desk as a desk strategist. That seat is the one I can't find described anywhere public.\n\nI'm a Math Finance sophomore at Seton Hall aiming at markets, and the sector work I do for our student fund is written for a PM, never a trader.\n\nWhat does a trading desk ask a strategist for that a research client never would? Two lines is a complete answer.\n\nKenneth",
+   "tier": "analyst",
+   "email_status": "pattern",
+   "planned": "2026-10-27"
+  },
+  {
    "id": "alison-kruse",
    "name": "Alison Kruse",
    "to": "alison.kruse@bofa.com",
@@ -83,6 +103,26 @@
    "planned": "2026-09-04"
   },
   {
+   "id": "anika-kirs",
+   "name": "Anika Kirs",
+   "to": "anika.kirs@truist.com",
+   "subject": "HEICO's revolver, from the agent's chair",
+   "body": "Anika -\n\nYour signature is on HEICO's Fourth Amendment to its revolving credit agreement this June, with Truist as administrative agent rather than one lender in the syndicate. I'm a Math Finance sophomore at Seton Hall, and I can follow the document itself; what I can't picture is the agency work that follows it.\n\nBetween an amendment like that and maturity, what does the agent actually do day to day, and which part would surprise a student? Two lines would fully answer it.\n\nKenneth",
+   "tier": "vp",
+   "email_status": "pattern",
+   "planned": "2026-12-18"
+  },
+  {
+   "id": "ankit-srivastava",
+   "name": "Ankit Srivastava",
+   "to": "asrivastava@loancore.com",
+   "subject": "Structuring and Trading at LoanCore, after Moody's",
+   "body": "Ankit -\n\nRutgers MQF, then Moody's Analytics, now the Structuring and Trading desk at LoanCore Capital. The MQF alumni board page says the board exists partly to help students, so I'm taking it at its word, even though I'm at Seton Hall, not Rutgers.\n\nI study Mathematical Finance and intern in M&A deal sourcing.\n\nOn your desk, how much of structuring is building the model, and how much is deciding what the trading side can actually sell? Two lines would help a lot.\n\nKenneth",
+   "tier": "associate",
+   "email_status": "pattern",
+   "planned": ""
+  },
+  {
    "id": "anselmo-reyes",
    "name": "Anselmo Reyes",
    "to": "areyes@amerivetsecurities.com",
@@ -113,12 +153,32 @@
    "planned": ""
   },
   {
+   "id": "autumn-qiu",
+   "name": "Autumn Qiu",
+   "to": "aqiu@nwfinancial.com",
+   "subject": "Public finance in Hoboken: what you model by hand",
+   "body": "Autumn -\n\nNW Financial's roster lists you as an analyst in Public Finance, and a municipal shop in Hoboken is about the closest real bond business to my campus. I'm a Math Finance sophomore at Seton Hall and cover a sector on our student fund, but muni deals are a genuine blind spot for me.\n\nOn a live deal, what ends up being modeled by hand that no textbook mentions? A couple of lines would be more than enough.\n\nKenneth",
+   "tier": "analyst",
+   "email_status": "pattern",
+   "planned": "2026-10-05"
+  },
+  {
    "id": "beck-pierce",
    "name": "Beck Pierce",
    "to": "beck.pierce@ny.frb.org",
    "subject": "The K-shaped pump paper: a Math Finance question",
    "body": "Beck -\n\nYour Liberty Street post on the K-shaped pattern at the pump caught me because it treats one energy price shock as several different shocks, depending on who is paying. I'm a sophomore at Seton Hall studying Math Finance, aiming at sales and trading.\n\nA question only someone in Research and Statistics can answer: when a piece like that gets built, how much of the analyst's time goes to getting the household data clean versus the actual modelling?\n\nTwo lines is a complete answer. I'm not after anything beyond that.\n\nKenneth",
    "tier": "analyst",
+   "email_status": "pattern",
+   "planned": ""
+  },
+  {
+   "id": "ben-steiner",
+   "name": "Ben Steiner",
+   "to": "ben.steiner@blackstone.com",
+   "subject": "Quant work at a firm whose assets don't trade",
+   "body": "Ben -\n\nThe Society of Quantitative Analysts board lists you as a Principal at Blackstone, seated next to directors from AllianceBernstein, Fidelity and Ares. You're the one private-markets seat on that list, which is why this went to you.\n\nI'm a Math Finance sophomore at Seton Hall, and everything I've read about systematic methods assumes a price every day.\n\nWhat does quantitative work look like inside a firm whose core assets don't trade? One line is plenty.\n\nKenneth",
+   "tier": "vp",
    "email_status": "pattern",
    "planned": ""
   },
@@ -163,6 +223,16 @@
    "planned": "2026-10-21"
   },
   {
+   "id": "chris-bracco",
+   "name": "Christopher T. Bracco",
+   "to": "christopher.bracco@santander.us",
+   "subject": "Santander FX sales, and the sophomore class",
+   "body": "Chris -\n\nKenneth Lionel. When we spoke in January I said I'd circle back next January. I'm early, and here's why.\n\nYou've landed at Santander since then, in institutional FX sales. Congratulations.\n\nSantander's CIB sophomore summer analyst program takes applications September through October, and I'm the class it targets, so I'm applying through the portal regardless.\n\nOne question you can answer in a line: is that sophomore class IB coverage only, or does Markets ever take one?\n\nKenneth",
+   "tier": "md",
+   "email_status": "pattern",
+   "planned": "2026-09-28"
+  },
+  {
    "id": "christopher-gerne",
    "name": "Christopher Gerne",
    "to": "cgerne@hudsonedgeip.com",
@@ -203,6 +273,16 @@
    "planned": "2026-10-09"
   },
   {
+   "id": "dan-davidowitz",
+   "name": "Dan Davidowitz",
+   "to": "ddavidowitz@polencapital.com",
+   "subject": "The Scarlet Fund gift, from the Hall Street Fund side",
+   "body": "Dan -\n\nYou gave the $1 million in 2025 that started Rutgers' Scarlet Student Managed Fund, then stayed to teach in it. I cover a sector on Seton Hall's Hall Street Fund, so I'm on the receiving end of exactly that kind of bet.\n\nSeeing it from the classroom now, what do students running real money get wrong that you didn't expect when you funded it? A sentence from you would help more than you'd guess.\n\nKenneth",
+   "tier": "",
+   "email_status": "pattern",
+   "planned": ""
+  },
+  {
    "id": "dan-veru",
    "name": "Dennison T. Veru",
    "to": "dveru@palcap.com",
@@ -221,6 +301,16 @@
    "tier": "md",
    "email_status": "verified",
    "planned": ""
+  },
+  {
+   "id": "david-bradley",
+   "name": "David William Bradley",
+   "to": "david.bradley@santander.us",
+   "subject": "Twelve years at Jefferies, then Santander",
+   "body": "Mr. Bradley -\n\nKenneth Lionel. I sent you a generic LinkedIn note in April and you were right to ignore it. This one is specific.\n\nBlackstone advisory, twelve years at Jefferies, then Santander in 2024. I'm a Seton Hall sophomore applying to Santander's CIB sophomore program this fall.\n\nOne question, answerable in a line: what is Santander building on the US platform that a mid-cap advisory shop could not?\n\nKenneth",
+   "tier": "md",
+   "email_status": "pattern",
+   "planned": "2026-10-12"
   },
   {
    "id": "david-silber",
@@ -253,6 +343,16 @@
    "planned": "2026-10-27"
   },
   {
+   "id": "destiny-hance",
+   "name": "Destiny Hance",
+   "to": "dhance@ladenburg.com",
+   "subject": "Intern in 2017 to Associate Director at Ladenburg",
+   "body": "Destiny -\n\nYour Ladenburg bio traces a whole ladder at one firm: intern in 2017, then associate, senior associate, VP, and now Associate Director covering medtech. It's rare to see that path written down.\n\nI'm a Seton Hall sophomore in Math Finance, roughly two years from applying for a summer seat. What did the intern version of you do that made the firm want to keep her? One line would genuinely do it.\n\nKenneth",
+   "tier": "vp",
+   "email_status": "pattern",
+   "planned": "2026-10-19"
+  },
+  {
    "id": "devin-fitzgerald",
    "name": "Devin Fitzgerald",
    "to": "devin.fitzgerald@jpmorgan.com",
@@ -261,6 +361,16 @@
    "tier": "md",
    "email_status": "pattern",
    "planned": "2026-10-08"
+  },
+  {
+   "id": "dickson-pau",
+   "name": "Dickson Pau",
+   "to": "dpau@firstmanhattan.com",
+   "subject": "Large-cap tech on an eight-person bench",
+   "body": "Dickson -\n\nFirst Manhattan's research page lists eight people, and you're the one covering large-cap technology as a Research Associate. On a bench that size, the sector is actually yours.\n\nI'm studying Mathematical Finance at Seton Hall and pitching names for our student-managed fund, which is the amateur version of your job.\n\nWhat does owning a single sector consist of week to week that the student version misses completely? Two lines is a full answer.\n\nKenneth",
+   "tier": "associate",
+   "email_status": "pattern",
+   "planned": "2026-12-02"
   },
   {
    "id": "dirk-willer",
@@ -323,6 +433,16 @@
    "planned": "2027-03-17"
   },
   {
+   "id": "erin-lyons",
+   "name": "Erin Lyons",
+   "to": "elyons@creditsights.com",
+   "subject": "Analyst, strategist, PM: which seat teaches first",
+   "body": "Erin -\n\nYour FIASI board bio has you as a fundamental analyst, a strategist and a portfolio manager, on both sides of the street, before co-heading CreditSights. You also guest-lecture undergraduates on fixed income, so I hope a student question isn't unwelcome.\n\nI'm a Math Finance sophomore at Seton Hall. Of those three seats, which one teaches the most in the first two years, and would you still pick it today? A short answer is plenty.\n\nKenneth",
+   "tier": "md",
+   "email_status": "pattern",
+   "planned": "2026-11-12"
+  },
+  {
    "id": "gabe-russell",
    "name": "Gabe Russell",
    "to": "grussell@roberts-ryan.com",
@@ -331,6 +451,16 @@
    "tier": "analyst",
    "email_status": "verified",
    "planned": "2026-09-11"
+  },
+  {
+   "id": "gareth-davies",
+   "name": "Gareth John Davies",
+   "to": "gareth.davies@santander.us",
+   "subject": "HSBC Securities to Santander in April 2024",
+   "body": "Gareth -\n\nHSBC Securities from 2016, then Santander US Capital Markets in April 2024. You chose a US platform that was still growing over one that was finished.\n\nI'm studying Math Finance at Seton Hall and sourcing M&A deals as an intern, and I'm trying to understand how people weigh an established desk against a newer one.\n\nWhat does a platform that's still being assembled let you do that an established one doesn't? One line is plenty.\n\nKenneth",
+   "tier": "vp",
+   "email_status": "pattern",
+   "planned": "2026-10-30"
   },
   {
    "id": "gideon-pell",
@@ -421,6 +551,26 @@
    "tier": "analyst",
    "email_status": "pattern",
    "planned": "2026-10-21"
+  },
+  {
+   "id": "james-cochran",
+   "name": "James Cochran",
+   "to": "james.cochran@us.hsbc.com",
+   "subject": "Yum China's bridge, from the agent side",
+   "body": "James -\n\nYour name is on the signature page of Yum China's July bridge credit agreement, with HSBC Bank USA as administrative agent. I study Math Finance at Seton Hall and intern in M&A deal sourcing, so I see how acquisitions get financed on paper but not what the agency seat does once it's signed.\n\nA bridge is built to be taken out. Until that refinancing lands, what does the agent's work actually look like? Two lines would cover it.\n\nKenneth",
+   "tier": "associate",
+   "email_status": "pattern",
+   "planned": "2026-12-03"
+  },
+  {
+   "id": "james-pruskowski",
+   "name": "James Pruskowski",
+   "to": "jpruskowski@hennionandwalsh.com",
+   "subject": "BlackRock munis to a Parsippany boutique",
+   "body": "Mr. Pruskowski -\n\nYou ran municipal bonds for BlackRock's institutional and wealth management business, then joined Hennion & Walsh, a municipal specialist in Parsippany. That move is the one nobody explains at a campus info session.\n\nI'm a Seton Hall sophomore in Math Finance, based in New Jersey, working toward a markets seat.\n\nWhat can a boutique do in municipals that a platform the size of BlackRock can't? A line or two would be plenty.\n\nKenneth",
+   "tier": "md",
+   "email_status": "pattern",
+   "planned": "2026-11-11"
   },
   {
    "id": "jason-bram",
@@ -533,6 +683,16 @@
    "planned": ""
   },
   {
+   "id": "jordan-rosenhouse",
+   "name": "Jordan Rosenhouse",
+   "to": "jordan.rosenhouse@pgim.com",
+   "subject": "Four seats at PGIM, EM to CLO tranches",
+   "body": "Jordan -\n\nYour PGIM bio reads like four jobs: supporting the EM portfolio managers, then the Portfolio Analysis Group, then Securitized Products, and now junior PM on CLO tranche investing. I'm a Math Finance sophomore at Seton Hall, and Newark is the nearest real markets floor to me, which is part of why I noticed.\n\nDid PAG create that mobility, or did you have to ask for every move? Even a one-line answer helps.\n\nKenneth",
+   "tier": "associate",
+   "email_status": "pattern",
+   "planned": ""
+  },
+  {
    "id": "joseph-belfatto",
    "name": "Joseph Belfatto",
    "to": "jbelfatto@simonquickadvisors.com",
@@ -561,6 +721,16 @@
    "tier": "md",
    "email_status": "verified",
    "planned": "2026-09-08"
+  },
+  {
+   "id": "joseph-sellitto",
+   "name": "Joseph Sellitto",
+   "to": "jsellitto@sig.com",
+   "subject": "Why a Susquehanna affiliate runs its own broker",
+   "body": "Mr. Sellitto -\n\nYou run Global Execution Brokers, an affiliate of Susquehanna International Group. An execution broker sitting next to one of the biggest proprietary trading houses is a structure I haven't seen explained anywhere.\n\nI'm a Math Finance sophomore at Seton Hall, and trading firms are the corner of the industry I most want to understand before any recruiting cycle opens.\n\nWhat does an affiliated execution broker do for its clients that the trading side itself can't? Two lines is a complete answer.\n\nKenneth",
+   "tier": "md",
+   "email_status": "pattern",
+   "planned": "2026-10-13"
   },
   {
    "id": "juan-sebastian-agudelo",
@@ -613,6 +783,16 @@
    "planned": "2026-09-29"
   },
   {
+   "id": "ken-dsouza",
+   "name": "Ken D'Souza, CFA",
+   "to": "ken.dsouza@pgim.com",
+   "subject": "Georgia Tech engineering to quant equity at PGIM",
+   "body": "Ken -\n\nYour PGIM bio runs from chemical engineering at Georgia Tech, through Stanford and Booth, to overseeing the analysts on the Quantitative Equity team. I'm a Seton Hall sophomore in Math Finance, and my coursework keeps splitting into math that feels load-bearing and finance that feels like vocabulary.\n\nIn your seat, did the engineering training do the real work, or was it the MBA that opened the door? A sentence is all I'm after.\n\nKenneth",
+   "tier": "md",
+   "email_status": "pattern",
+   "planned": "2026-10-12"
+  },
+  {
    "id": "ken-freeman",
    "name": "Ken Freeman",
    "to": "ken.freeman@rutgers.edu",
@@ -621,6 +801,16 @@
    "tier": "faculty",
    "email_status": "verified",
    "planned": "2026-09-15"
+  },
+  {
+   "id": "kevin-beneventine",
+   "name": "Kevin Beneventine",
+   "to": "beneventinek@bellehaven.com",
+   "subject": "Year one as APM on Belle Haven's taxable book",
+   "body": "Kevin -\n\nBelle Haven's team page says you stepped into Assistant Portfolio Manager in 2026, focused on the firm's taxable strategies.\n\nI'm a Seton Hall sophomore in Mathematical Finance, and the handoff from research to an actual portfolio is the part of fixed income I understand least.\n\nWhat does a PM hand an APM in the first year that an analyst never touches? Two lines is enough.\n\nKenneth",
+   "tier": "associate",
+   "email_status": "pattern",
+   "planned": ""
   },
   {
    "id": "kevin-mcpartland",
@@ -683,6 +873,16 @@
    "planned": "2026-09-29"
   },
   {
+   "id": "lauren-steiner",
+   "name": "Lauren Marissa Steiner",
+   "to": "lauren.steiner@us.hsbc.com",
+   "subject": "Netflix's bridge: why $59bn stepped down to $34bn",
+   "body": "Lauren -\n\nYour signature is on HSBC Securities' commitment letter for Netflix's Project Noble bridge, and again on the January incremental commitments agreement. The headline number isn't what caught me; the step-down from $59 billion to $34 billion is. I'm a Math Finance sophomore at Seton Hall and I can see that it shrank, not why.\n\nWhen a committed bridge gets cut that far, is the bank mostly following the borrower's plan or managing its own exposure? A line or two would teach me plenty.\n\nKenneth",
+   "tier": "vp",
+   "email_status": "pattern",
+   "planned": "2026-11-23"
+  },
+  {
    "id": "laurie-mcmullen",
    "name": "Laurie McMullen",
    "to": "Laurie.McMullen@clking.com",
@@ -691,6 +891,16 @@
    "tier": "vp",
    "email_status": "verified",
    "planned": "2027-05-12"
+  },
+  {
+   "id": "lila-barker",
+   "name": "Lila Barker",
+   "to": "lbarker@silvercrestgroup.com",
+   "subject": "Global Equity Analyst at Silvercrest: coverage split",
+   "body": "Lila -\n\nSilvercrest's team page lists you as Global Equity Analyst. I'm writing because that is the seat I understand least from the outside: global mandate, one analyst title.\n\nI'm a sophomore at Seton Hall studying Math Finance, and so far I've only covered companies one sector at a time.\n\nOn a global equity team, how is coverage split between analysts: by region, by sector, or by whatever the PM needs that week?\n\nKenneth",
+   "tier": "analyst",
+   "email_status": "pattern",
+   "planned": ""
   },
   {
    "id": "mark-janiak",
@@ -743,6 +953,16 @@
    "planned": "2026-10-23"
   },
   {
+   "id": "mayank-saxena",
+   "name": "Mayank Saxena",
+   "to": "mayank.saxena@sgcib.com",
+   "subject": "Beyond Barra: which data set moved the hedge",
+   "body": "Mayank -\n\nI read the agenda for Cornell FE Manhattan's September panel, \"Beyond Barra,\" on hedging macro risks with models built from real-world data, and saw you listed from Societe Generale's hybrid derivatives side. I didn't attend, so I only have the title, but it names the thing my Math Finance coursework skips: where factor models stop working.\n\nWhich real-world data set actually changed how you hedge, compared with what a Barra-style model would have told you? One line is enough.\n\nKenneth",
+   "tier": "vp",
+   "email_status": "pattern",
+   "planned": "2026-10-06"
+  },
+  {
    "id": "michael-burgio",
    "name": "Michael Burgio",
    "to": "mburgio@gabelli.com",
@@ -761,6 +981,16 @@
    "tier": "vp",
    "email_status": "pattern",
    "planned": "2026-09-03"
+  },
+  {
+   "id": "michael-gormally",
+   "name": "Michael Gormally",
+   "to": "michael.gormally@pgim.com",
+   "subject": "From PGIM's portfolio-analyst team to the HY book",
+   "body": "Michael -\n\nYour PGIM bio has you running the High Yield portfolio-analyst team and building the trading tools and attribution models, then moving into the portfolio manager and trader seat on the U.S. High Yield Bond Team.\n\nI'm a Seton Hall sophomore in Math Finance, and a combined PM-and-trader seat is the one I most want to understand.\n\nWhat does the trader see that the analyst who built the tools didn't? Two sentences would answer it.\n\nKenneth",
+   "tier": "vp",
+   "email_status": "pattern",
+   "planned": "2026-08-17"
   },
   {
    "id": "michael-perilli",
@@ -811,6 +1041,16 @@
    "tier": "vp",
    "email_status": "pattern",
    "planned": "2026-10-05"
+  },
+  {
+   "id": "oceane-payne",
+   "name": "Océane Payne",
+   "to": "opayne@blaylockvan.com",
+   "subject": "Why an issuer hires a boutique syndicate",
+   "body": "Oceane -\n\nYou work in municipal finance at Blaylock Van, a small New York firm that underwrites alongside banks many times its size.\n\nI'm a Math Finance student at Seton Hall. League tables tell me who won a mandate and never why.\n\nWhy does an issuer pick a boutique like Blaylock Van over a bulge-bracket syndicate? Two lines is plenty.\n\nKenneth",
+   "tier": "associate",
+   "email_status": "pattern",
+   "planned": "2026-12-14"
   },
   {
    "id": "owen-engbretson",
@@ -923,6 +1163,16 @@
    "planned": "2026-09-14"
   },
   {
+   "id": "richard-zobkiw",
+   "name": "Richard Nicholas Zobkiw, Jr.",
+   "to": "richard.zobkiw@santander.us",
+   "subject": "Santander since 2012, through the SanCap merger",
+   "body": "Richard -\n\nFINRA's record has you at Santander Investment Securities from 2012, then straight through the 2023 merger with Amherst Pierpont that created Santander US Capital Markets. Most of the people I can find there joined after the rebuild; you were there before it.\n\nI'm studying Math Finance at Seton Hall, a sophomore. From inside, what actually changed about the US business through that merger, and what stayed the same? A line or two is plenty.\n\nKenneth",
+   "tier": "vp",
+   "email_status": "pattern",
+   "planned": "2026-11-13"
+  },
+  {
    "id": "robert-bacon",
    "name": "Robert Bacon",
    "to": "rbacon@castleoaklp.com",
@@ -943,6 +1193,16 @@
    "planned": "2026-11-24"
   },
   {
+   "id": "robert-torres",
+   "name": "Robert Frank Torres",
+   "to": "robert.torres@santander.us",
+   "subject": "The Strategy Inc ATM, between issuance notices",
+   "body": "Mr. Torres -\n\nYour signature is on the Strategy Inc omnibus sales agreement for Santander US Capital Markets, an at-the-market program across its preferred series, with you named as a notice contact.\n\nI'm a Seton Hall sophomore in Math Finance, and my M&A deal-sourcing internship has only shown me the advisory end of a capital raise.\n\nWhat does the desk actually do on a live ATM between issuance notices? One line is plenty.\n\nKenneth",
+   "tier": "vp",
+   "email_status": "pattern",
+   "planned": ""
+  },
+  {
    "id": "rory-cummings",
    "name": "Rory Cummings",
    "to": "rory.cummings@pgim.com",
@@ -961,6 +1221,16 @@
    "tier": "analyst",
    "email_status": "pattern",
    "planned": "2026-10-05"
+  },
+  {
+   "id": "ryan-moran",
+   "name": "Ryan P Moran",
+   "to": "ryan@mischlerfinancial.com",
+   "subject": "ECM and the equities desk at Mischler",
+   "body": "Ryan -\n\nMischler's team page puts you across both equity capital markets and equities trading, so you see a deal priced and then see how it actually trades. Most people sit on one side of that line.\n\nI'm a Math Finance sophomore at Seton Hall and work on our student investment fund. Between the book on a deal and its first days of trading, which tells you more about how a name will hold up? Short is perfect.\n\nKenneth",
+   "tier": "vp",
+   "email_status": "pattern",
+   "planned": "2026-12-22"
   },
   {
    "id": "ryuta-makino",
@@ -1003,6 +1273,16 @@
    "planned": "2026-10-16"
   },
   {
+   "id": "sean-maguire",
+   "name": "Sean Maguire",
+   "to": "sean.maguire@lazard.com",
+   "subject": "RFP specialist to hedged convertibles at Lazard",
+   "body": "Sean -\n\nYour Lazard bio publishes a side door most firms keep quiet: RFP specialist on the international equity and multi-asset platforms, then Portfolio Analyst on the global hedged convertibles strategies.\n\nI'm a Seton Hall sophomore in Mathematical Finance, which is a different starting point from a marketing and real estate degree, and I'd like to know which one the convertibles work actually rewards.\n\nWhat did you have to learn first after moving from the RFP side to the investment team? Two lines is enough.\n\nKenneth",
+   "tier": "vp",
+   "email_status": "pattern",
+   "planned": "2026-11-16"
+  },
+  {
    "id": "shreya-panisetty",
    "name": "Shreya Panisetty",
    "to": "shreya.panisetty@citi.com",
@@ -1033,6 +1313,16 @@
    "planned": ""
   },
   {
+   "id": "stephen-liberatore",
+   "name": "Stephen M. Liberatore, CFA",
+   "to": "stephen.liberatore@nuveen.com",
+   "subject": "FIASI's nuclear panel: tenor versus sponsor",
+   "body": "Stephen -\n\nI read the agenda for FIASI's September 25 session on financing the nuclear buildout, where you were on the panel on material ESG considerations for Nuveen. I didn't attend, so this comes from the agenda, not the room.\n\nCan a fifteen-year construction program really be underwritten in a bond that has to price today, or is the market mostly pricing the sponsor behind it? I'm a Math Finance sophomore at Seton Hall and couldn't settle it on my own.\n\nKenneth",
+   "tier": "md",
+   "email_status": "pattern",
+   "planned": "2026-09-08"
+  },
+  {
    "id": "steven-tan",
    "name": "Steven V. Tan",
    "to": "stan@mergerfund.com",
@@ -1061,6 +1351,16 @@
    "tier": "analyst",
    "email_status": "verified",
    "planned": "2026-11-12"
+  },
+  {
+   "id": "troy-prince",
+   "name": "Troy Prince",
+   "to": "troy@wallstreetbound.org",
+   "subject": "Which desks open sophomore pipelines first?",
+   "body": "Mr. Prince and the Wall Street Bound team -\n\nYour organization exists to get college students into markets seats, and your own bio describes twenty-plus years of buy and sell side trading behind it.\n\nI'm a Math Finance sophomore at Seton Hall aiming at the Summer 2028 sales and trading cycle.\n\nWhich desks open their sophomore pipelines first, and how far ahead of the posting does a relationship need to exist? If there's a program I should apply to instead, tell me and I'll apply.\n\nKenneth",
+   "tier": "md",
+   "email_status": "pattern",
+   "planned": "2026-09-30"
   },
   {
    "id": "tyler-gellasch",

@@ -33,6 +33,7 @@ source_urls:
   - https://www.santander.com/en/careers/where-you-want-to-create-an-impact/santander-future-talent
   - https://www.santander.com/en/careers/where-you-want-to-create-an-impact/santander-future-talent/us-corporate-investment-banking-sophomore-summer-analyst-program
 headline: "Santander FX sales, and the sophomore class"
+queued_at: "2026-09-28"
 ---
 
 # Christopher T. Bracco

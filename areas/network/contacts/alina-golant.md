@@ -30,6 +30,7 @@ email_verified: ""
 source_urls:
   - https://fiasi.org/2025-2026-board-of-directors-biographies/
 headline: "Desk strategist: what the HY desk asks for"
+queued_at: "2026-09-28"
 ---
 
 # Alina Golant

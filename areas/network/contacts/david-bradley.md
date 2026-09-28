@@ -31,6 +31,7 @@ source_urls:
   - https://api.brokercheck.finra.org/search/individual/3170349?wt=json
   - https://www.linkedin.com/in/david-bradley-23b84a11
 headline: "Twelve years at Jefferies, then Santander"
+queued_at: "2026-09-28"
 ---
 
 # David William Bradley

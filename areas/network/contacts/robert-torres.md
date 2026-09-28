@@ -32,6 +32,7 @@ source_urls:
   - https://www.sec.gov/Archives/edgar/data/1050446/000105044626000031/salesagreementex101-finalt.htm
   - https://brokercheck.finra.org/individual/summary/2760602
 headline: "The Strategy Inc ATM, between issuance notices"
+queued_at: "2026-09-28"
 ---
 
 # Robert Frank Torres

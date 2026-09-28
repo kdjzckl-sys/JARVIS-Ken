@@ -33,6 +33,7 @@ source_urls:
   - https://www.sec.gov/Archives/edgar/data/1065280/000119312526015951/d37713dex101.htm
   - https://api.brokercheck.finra.org/search/individual/5714994?wt=json
 headline: "Netflix's bridge: why $59bn stepped down to $34bn"
+queued_at: "2026-09-28"
 ---
 
 # Lauren Marissa Steiner
