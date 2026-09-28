@@ -1,0 +1,406 @@
+{
+"Township of Aberdeen": {
+"code": "AB4052",
+"hits": [
+{
+"ord": "Ord. No. 18-2026",
+"adopted": "2026-09-03",
+"subject": "Property Maintenance Amendment Ch 13"
+}
+],
+"n_rows": 20
+},
+"City of Absecon": {
+"code": "AB0281",
+"hits": [],
+"n_rows": 212
+},
+"Township of Alexandria": {
+"code": "AL1642",
+"hits": [],
+"n_rows": 1
+},
+"Township of Allamuchy": {
+"code": "AL0810",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Allendale": {
+"code": "AL0255",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Allenhurst": {
+"code": "AL4036",
+"hits": [],
+"n_rows": 10
+},
+"Borough of Allentown": {
+"code": "AL0466",
+"hits": [],
+"n_rows": 0
+},
+"Township of Alloway": {
+"code": "AL0617",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Alpha": {
+"code": "AL0476",
+"hits": [],
+"n_rows": 3
+},
+"Borough of Alpine": {
+"code": "AL1893",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Andover": {
+"code": "AN0940",
+"hits": [],
+"n_rows": 5
+},
+"Township of Andover": {
+"code": "AN2011",
+"hits": [],
+"n_rows": 0
+},
+"City of Asbury Park": {
+"code": "AS4053",
+"hits": [],
+"n_rows": 6
+},
+"Atlantic County": {
+"code": "AT0854",
+"hits": [],
+"n_rows": 0
+},
+"Atlantic City": {
+"code": "AT0848",
+"hits": [],
+"n_rows": 5
+},
+"Borough of Atlantic Highlands": {
+"code": "AT0153",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Avalon": {
+"code": "AV0783",
+"hits": [],
+"n_rows": 2
+},
+"Borough of Avon-by-the-Sea": {
+"code": "AV0655",
+"hits": [],
+"n_rows": 6
+},
+"Township of Barnegat": {
+"code": "BA0366",
+"hits": [],
+"n_rows": 10
+},
+"Borough of Barnegat Light": {
+"code": "BA1585",
+"hits": [],
+"n_rows": 4
+},
+"Borough of Barrington": {
+"code": "BA0713",
+"hits": [],
+"n_rows": 24
+},
+"Borough of Bay Head": {
+"code": "BA1546",
+"hits": [],
+"n_rows": 0
+},
+"City of Bayonne": {
+"code": "BA2788",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Beach Haven": {
+"code": "BE0382",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Beachwood": {
+"code": "BE0372",
+"hits": [
+{
+"ord": "Ord. No. 2026-20",
+"adopted": "2026-09-16",
+"subject": "Building and Housing Amendment Ch 10"
+}
+],
+"n_rows": 24
+},
+"Township of Bedminster": {
+"code": "BE4090",
+"hits": [],
+"n_rows": 16
+},
+"Township of Belleville": {
+"code": "BE4059",
+"hits": [],
+"n_rows": 21
+},
+"Borough of Bellmawr": {
+"code": "BE0365",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Belmar": {
+"code": "BE4028",
+"hits": [],
+"n_rows": 7
+},
+"Town of Belvidere": {
+"code": "BE0829",
+"hits": [],
+"n_rows": 1
+},
+"Borough of Bergenfield": {
+"code": "BE1383",
+"hits": [],
+"n_rows": 0
+},
+"Township of Berkeley": {
+"code": "BE0455",
+"hits": [],
+"n_rows": 1
+},
+"Borough of Berlin": {
+"code": "BE0276",
+"hits": [],
+"n_rows": 17
+},
+"Township of Berlin": {
+"code": "BE0574",
+"hits": [
+{
+"ord": "Ord. No. 2026-6",
+"adopted": "2026-07-20",
+"subject": "General Provisions Amendment; Police Department Amendment; Abandoned and Vacant Properties Amendment; Alcoholic Beverages Amendmen"
+}
+],
+"n_rows": 6
+},
+"Township of Bernards": {
+"code": "BE1659",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Bernardsville": {
+"code": "BE0284",
+"hits": [],
+"n_rows": 12
+},
+"Township of Bethlehem": {
+"code": "BE1218",
+"hits": [],
+"n_rows": 4
+},
+"City of Beverly": {
+"code": "BE3153",
+"hits": [],
+"n_rows": 0
+},
+"Township of Blairstown": {
+"code": "BL1895",
+"hits": [],
+"n_rows": 3
+},
+"Township of Bloomfield": {
+"code": "BL0918",
+"hits": [
+{
+"ord": "Ord. No. 26-30",
+"adopted": "2026-07-13",
+"subject": "Requring All-Gender Signage gor Single-Occupancy Restrooms in Places of Public Accommodation and Municipal Buildings Open to the P"
+}
+],
+"n_rows": 31
+},
+"Borough of Bloomingdale": {
+"code": "BL0149",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Bloomsbury": {
+"code": "BL2976",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Bogota": {
+"code": "BO4055",
+"hits": [],
+"n_rows": 15
+},
+"Town of Boonton": {
+"code": "BO1912",
+"hits": [],
+"n_rows": 5
+},
+"Township of Boonton": {
+"code": "BO1072",
+"hits": [],
+"n_rows": 0
+},
+"City of Bordentown": {
+"code": "BO1079",
+"hits": [],
+"n_rows": 7
+},
+"Township of Bordentown": {
+"code": "BO3500",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Bound Brook": {
+"code": "BO3867",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Bradley Beach": {
+"code": "BR2100",
+"hits": [],
+"n_rows": 15
+},
+"Township of Branchburg": {
+"code": "BR4037",
+"hits": [],
+"n_rows": 8
+},
+"Borough of Branchville": {
+"code": "BR0917",
+"hits": [],
+"n_rows": 0
+},
+"Township of Brick": {
+"code": "BR0201",
+"hits": [],
+"n_rows": 22
+},
+"City of Bridgeton": {
+"code": "BR1941",
+"hits": [],
+"n_rows": 0
+},
+"Township of Bridgewater": {
+"code": "BR0606",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Brielle": {
+"code": "BR0342",
+"hits": [],
+"n_rows": 6
+},
+"City of Brigantine": {
+"code": "BR1062",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Brooklawn": {
+"code": "BR0898",
+"hits": [],
+"n_rows": 1
+},
+"Borough of Buena": {
+"code": "BU0877",
+"hits": [],
+"n_rows": 13
+},
+"Township of Buena Vista": {
+"code": "BU0613",
+"hits": [],
+"n_rows": 0
+},
+"City of Burlington": {
+"code": "BU2898",
+"hits": [],
+"n_rows": 3
+},
+"Township of Burlington": {
+"code": "BU2696",
+"hits": [],
+"n_rows": 15
+},
+"Township of Byram": {
+"code": "BY0627",
+"hits": [],
+"n_rows": 4
+},
+"Borough of Caldwell": {
+"code": "CA1417",
+"hits": [],
+"n_rows": 0
+},
+"City of Camden": {
+"code": "CA1078",
+"hits": [],
+"n_rows": 0
+},
+"City of Cape May": {
+"code": "CA1942",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Cape May Point": {
+"code": "CA0524",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Carlstadt": {
+"code": "CA2026",
+"hits": [],
+"n_rows": 0
+},
+"Township of Carneys Point": {
+"code": "CA0753",
+"hits": [],
+"n_rows": 18
+},
+"Borough of Carteret": {
+"code": "CA1020",
+"hits": [],
+"n_rows": 0
+},
+"Township of Cedar Grove": {
+"code": "CE0630",
+"hits": [],
+"n_rows": 12
+},
+"Borough of Chatham": {
+"code": "CH0482",
+"hits": [],
+"n_rows": 9
+},
+"Township of Chatham": {
+"code": "CH4056",
+"hits": [],
+"n_rows": 0
+},
+"Township of Cherry Hill": {
+"code": "CH2673",
+"hits": [],
+"n_rows": 8
+},
+"Borough of Chesilhurst": {
+"code": "CH2676",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Chester": {
+"code": "CH1917",
+"hits": [],
+"n_rows": 0
+},
+"Township of Chester": {
+"code": "CH1594",
+"hits": [],
+"n_rows": 7
+}
+}
