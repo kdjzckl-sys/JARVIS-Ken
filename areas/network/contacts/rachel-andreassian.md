@@ -31,6 +31,7 @@ blocked_by: one-door-fix-americas-russell-2026-08-26
 source_urls:
   - https://fixtrading.org/americas2026speakers/
   - https://fixtrading.org/event/americas2026/
+headline: "Rutgers to Barclays to stock loan: one question"
 ---
 
 # Rachel Andreassian
@@ -72,3 +73,25 @@ curious about the part nobody talks about.**
 
 ## Touchpoints
 - 2026-08-26 — Sourced. Seat re-retrieved first-party by extro; FIX committee office recorded separately from the firm title, deliberately. **Deliberately not staged** — one-door rule, FIX Americas Oct 29. Channel unresolved: firm team page 404s. No draft written. No contact made.
+
+## Draft - first touch (volume batch, 2026-09-28)
+
+**Subject:** Rutgers to Barclays to stock loan: one question
+
+**Personal hook:** Rutgers B.S. -> Barclays Electronic Trading -> Liquidnet -> securities-finance product seat at Provable Markets
+
+**Hook source:** https://fixtrading.org/americas2026speakers/ (retrieved 2026-08-26) - file Gate fields
+
+**VERIFY:** File holds her behind the one-door rule (kimberly-russell.md holds FIX Americas Oct 29); do not send before Russell resolves, and the message deliberately never mentions FIX or the conference. Address rachel@provablemarkets.com is a pattern and the firm does not normalize first names consistently.
+
+```
+Rachel -
+
+You went from a Rutgers B.S. through Barclays Electronic Trading and Liquidnet into securities finance. I am NJ-based too, a Math Finance sophomore at Seton Hall (Stillman), class of '29, aiming at a trading seat, and stock loan is the part of the market I understand least.
+
+One question: for someone who wants to trade, what does working on securities lending teach you about the market that an execution desk never would?
+
+Two lines is a complete answer.
+
+Kenneth
+```

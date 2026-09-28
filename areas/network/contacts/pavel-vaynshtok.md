@@ -31,6 +31,7 @@ email_verified: ""
 source_urls:
   - https://www.sqa-us.org/leadership
   - https://jlem.com/
+headline: "A Florham Park question from a Seton Hall '29"
 ---
 
 # Pavel Vaynshtok
@@ -146,3 +147,25 @@ has — across 22 sources, not one template is addressed to that seat.
 A mis-tier is also a learning-layer defect: `learn.py` reports reply rate BY
 LEVEL, and one wrong label silently moves an outcome into a cohort it does not
 belong to.
+
+## Draft - first touch (volume batch, 2026-09-28)
+
+**Subject:** A Florham Park question from a Seton Hall '29
+
+**Personal hook:** Jacobs Levy is a quantitative U.S. equity firm in Florham Park, about 25 minutes from campus; his seat is client-facing (Portfolio Specialist)
+
+**Hook source:** https://jlem.com/ (firm location, U.S. equity since 1986) + https://www.sqa-us.org/leadership (seat) - file Gate fields
+
+**VERIFY:** Title is single-source (SQA roster, society-published; SQA proved stale on petter-kolm). Confirm 'Portfolio Specialist, Jacobs Levy' via ADV Part 2B or another employer-side page before sending. SQA-board sequencing hold: do not send while edward-aw (2026-11-05) is unresolved, and not within 8 weeks of another SQA director. Address pavel.vaynshtok@jlem.com is a pattern; the file separately says not to construct one - confirm or route via LinkedIn. Message deliberately never mentions SQA.
+
+```
+Pavel -
+
+Jacobs Levy runs quantitative U.S. equity out of Florham Park, about 25 minutes from my campus. I am a Math Finance sophomore at Seton Hall (Stillman), class of '29, and I cover a sector on our student-managed fund.
+
+One question about your seat: when a client pushes back on a quant portfolio, what does a portfolio specialist have to be able to explain that the model itself cannot?
+
+Two lines is a complete answer.
+
+Kenneth
+```

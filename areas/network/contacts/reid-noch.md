@@ -29,6 +29,7 @@ email_source: ""
 email_verified: ""
 source_urls:
   - https://www.tdsecurities.com/ca/en/bid-out-episode-84
+headline: "If Rule 611 goes, what changes for a sales-trader"
 ---
 
 # Reid Noch
@@ -159,3 +160,25 @@ said, and do **not** convert the reply into a meeting ask on the spot.
 - No email retrieved; **none may be guessed.**
 
 > **Tier corrected 2026-09-15 (extro daily pass).** `tier:` was `md`; re-derived to `vp` from the title ALREADY verified in this file — no new guess, no new source. Reason: "Vice President, Sales & Trading" is a plain VP-band seat: no Head-of, Chief, Partner or desk-head component. See `areas/network/contacts/README.md` §`s-and-t` seniority for the tier definitions.
+
+## Draft - first touch (volume batch, 2026-09-28)
+
+**Subject:** If Rule 611 goes, what changes for a sales-trader
+
+**Personal hook:** Guest on TD Securities' Bid Out episode 84 on the SEC proposal to eliminate Rule 611 (does not claim Kenneth listened)
+
+**Hook source:** https://www.tdsecurities.com/ca/en/bid-out-episode-84 (retrieved 2026-08-31)
+
+**VERIFY:** Address reid.noch@tdsecurities.com is tool-constructed; the file says no TD address was retrieved and none may be built - confirm or use the staged LinkedIn note instead. Check the 2026-09-14 LinkedIn note was not already sent; one channel only. Never call him a market-structure head (that title is the host's).
+
+```
+Reid -
+
+TD's Bid Out episode 84 had you on the SEC's proposal to eliminate Rule 611. I am a Math Finance sophomore at Seton Hall (Stillman), class of '29, aiming at sales and trading, and this is the one piece of that debate I cannot settle from reading.
+
+If the Order Protection Rule goes away, does a sales-trader's job get harder, or just different?
+
+Two lines is a complete answer, and I know it reads best after the close.
+
+Kenneth
+```

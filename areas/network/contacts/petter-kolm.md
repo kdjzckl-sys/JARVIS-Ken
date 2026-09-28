@@ -32,6 +32,7 @@ source_urls:
   - https://news.miami.edu/miamiherbert/stories/2026/05/business-school-welcomes-leading-quant-finance-expert-to-expand-ai-driven-education.html
   - https://math-finance.cims.nyu.edu/team/petter-n-kolm/
   - https://www.sqa-us.org/leadership
+headline: "Courant to Miami: the one thing to derive by hand"
 ---
 
 # Petter N. Kolm
@@ -175,3 +176,25 @@ a question into a relationship.
 - Kolm's NYU publication list (retrieved 2026-09-10) shows a 2014 co-authorship with **Reha Tutuncu** and Frank Fabozzi — "60 years of Portfolio Optimization: Practical Challenges and Current Trends." That is why `reha-tutuncu.md` is entered undated: two co-authors, two cold first touches, close together, is exactly the correlation `les-00007` names.
 - Do not assert a chaired professorship, a program directorship at Miami, or an endowed title. Miami Herbert's listing says "Professor Prof. Practice" and nothing more; the newsroom piece describes intent, not an appointed role.
 - Nothing from LinkedIn was used. No profile fetch was attempted.
+
+## Draft - first touch (volume batch, 2026-09-28)
+
+**Subject:** Courant to Miami: the one thing to derive by hand
+
+**Personal hook:** Two decades running Courant's Math in Finance program, now building quant finance at Miami Herbert; his May 2026 newsroom quote on tools vs understanding
+
+**Hook source:** https://news.miami.edu/miamiherbert/stories/2026/05/business-school-welcomes-leading-quant-finance-expert-to-expand-ai-driven-education.html
+
+**VERIFY:** Supersedes the ~165-word draft above; send only one. Co-author of reha-tutuncu (2014 paper) - hold Tutuncu at least 8 weeks after this goes out.
+
+```
+Professor Kolm -
+
+After nearly two decades running Courant's Mathematics in Finance program, you are building quantitative finance at Miami Herbert from a blank page. In May you told Miami's newsroom that "just because a tool can give you an answer, it does not mean you understand it."
+
+I am a Math Finance sophomore at Seton Hall (Stillman), and that is my exact problem. For an undergraduate in 2026, what is the one thing you should be able to derive by hand that no model should ever do for you?
+
+A one-line answer is complete.
+
+Kenneth
+```

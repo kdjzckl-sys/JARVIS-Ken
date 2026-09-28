@@ -31,6 +31,7 @@ blocked_by: one-door-fix-americas-russell-2026-08-26
 source_urls:
   - https://fixtrading.org/americas2026speakers/
   - https://fixtrading.org/event/americas2026/
+headline: "Trading U.S. equities overnight: one question"
 ---
 
 # Raisa Ojeda
@@ -89,3 +90,25 @@ occupied by `phil-mackintosh.md`).
 initiatives *"supporting early-career talent."* **That is a route into this ecosystem that
 does not require cold-writing anyone**, and it should be checked before a third note is ever
 sent into this roster.
+
+## Draft - first touch (volume batch, 2026-09-28)
+
+**Subject:** Trading U.S. equities overnight: one question
+
+**Personal hook:** Trader at Peak6 specialising in overnight U.S. equities, after an institutional seat at Penserra
+
+**Hook source:** https://fixtrading.org/americas2026speakers/ (retrieved 2026-08-26) - file Gate fields
+
+**VERIFY:** Held behind the one-door rule (kimberly-russell.md holds FIX Americas Oct 29; Ojeda is second attempt if Russell is silent by 2026-11-05). Message never mentions FIX. Confirm the 'overnight U.S. equities' and Penserra details on the speaker page before send - the file records them in Why-them but only the seat string is quoted verbatim. Address rojeda@peak6.com is a 2016-17 vintage pattern. Chicago-based: no coffee ask.
+
+```
+Raisa -
+
+You trade overnight U.S. equities at Peak6, after an institutional seat at Penserra. It is a session most people never think about trading, which is why I am writing to you.
+
+I am a Math Finance sophomore at Seton Hall (Stillman), class of '29, aiming at a trading seat. One question: who is actually on the other side of your trades at 2am, and does that change how you size?
+
+Two lines is a complete answer.
+
+Kenneth
+```

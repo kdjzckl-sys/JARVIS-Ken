@@ -31,6 +31,7 @@ blocked_by: ""
 source_urls:
   - https://academysecurities.com/about/leadership/
   - https://academysecurities.com/advisory/macro-strategy-insights/
+headline: "Provocative vs. wrong: a question on macro calls"
 ---
 
 # Peter Tchir
@@ -136,3 +137,25 @@ his desk has actually published.
 - **Do not use the firm's veteran-owned identity as a hook.** It is the firm's, not his, and Kenneth has no service tie. Same rule already recorded on `gabe-russell.md`.
 - The leadership page publishes **no individual bio pages and no email addresses**. Per `les-00001`, do not spend retrieval effort trying to recover a channel from this firm on a future pass.
 - `academysecurities.com/market-commentary/` returns **404**. The working surface is `academysecurities.com/advisory/macro-strategy-insights/`. Do not re-run the 404.
+
+## Draft - first touch (volume batch, 2026-09-28)
+
+**Subject:** Provocative vs. wrong: a question on macro calls
+
+**Personal hook:** Academy's Macro Strategy page says the department he leads analyzes developments 'in a provocative way'
+
+**Hook source:** https://academysecurities.com/advisory/macro-strategy-insights/ (retrieved 2026-09-05)
+
+**VERIFY:** Address ptchir@academysecurities.com is a pattern from 2017 filings and he joined after them; confirm before sending. File's staged channel was a LinkedIn note on 2026-10-26 - send one channel, not both.
+
+```
+Peter -
+
+Academy's Macro Strategy page says the department you lead exists to analyze developments "in a provocative way." That is an unusual thing for a research desk to put in writing.
+
+I am a Math Finance sophomore at Seton Hall (Stillman), class of '29, aiming at a Markets seat. My question is about method: before the tape settles it, how do you tell a provocative call from one that is simply wrong?
+
+Two lines is a complete answer, and I would read it gladly after the close.
+
+Kenneth
+```

@@ -31,6 +31,7 @@ source_urls:
   - https://www.sifma.org/people/phil-mackintosh
   - https://www.lebow.drexel.edu/affiliate-bios/phil-mackintosh
   - https://tower-research.com/seminar-recap-market-structure-and-trading-trends-with-nasdaqs-phil-mackintosh/
+headline: "From KPMG chartered accountant to Nasdaq"
 ---
 
 # Phil Mackintosh
@@ -183,3 +184,25 @@ unprompted message.
 - The Tower Research recap also records him on retail vs institutional order-flow
   routing (wholesalers vs ATSs) and 0DTE options growth. Both are live backup hooks if
   the 24-hour trading angle turns out to be stale.
+
+## Draft - first touch (volume batch, 2026-09-28)
+
+**Subject:** From KPMG chartered accountant to Nasdaq
+
+**Personal hook:** Improbable path: began as a Chartered Accountant at KPMG, then trading strategy at Credit Suisse and KCG/Virtu, now Nasdaq chief economist
+
+**Hook source:** https://www.sifma.org/people/phil-mackintosh (retrieved 2026-08-10)
+
+**VERIFY:** Address phil.mackintosh@nasdaq.com is a pattern; Nasdaq uses preferred first names, so phil. vs philip. is unresolved. File's staged channel was a LinkedIn note (2026-09-08) - check it was not already sent; one channel only.
+
+```
+Phil -
+
+Chartered Accountant at KPMG, then trading strategy at Credit Suisse and KCG, then chief economist at Nasdaq. That is not the usual road into market structure.
+
+I am a Math Finance sophomore at Seton Hall (Stillman), class of '29, aiming at S&T. My question: does the auditor's training still do real work when you read the tape, or was it something you had to unlearn?
+
+Two lines is a complete answer.
+
+Kenneth
+```

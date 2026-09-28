@@ -31,6 +31,7 @@ email_verified: ""
 source_urls:
   - https://www.wellsfargoadvisors.com/research-analysis/our-strategists.htm
   - https://www.wellsfargoadvisors.com/research-analysis/strategists/sameer-samana.htm
+headline: "Fixed income trader to equity strategist"
 ---
 
 # Sameer Samana, CFA
@@ -106,3 +107,25 @@ a send date.
   will fail for all twelve; test it once, on this file, and if WFII is
   channel-dead record the whole roster as such rather than re-checking names
   one at a time.
+
+## Draft - first touch (volume batch, 2026-09-28)
+
+**Subject:** Fixed income trader to equity strategist
+
+**Personal hook:** His WFII bio: prior seat as fixed income trader, now tactical allocation, equities, real assets and technical analysis
+
+**Hook source:** https://www.wellsfargoadvisors.com/research-analysis/strategists/sameer-samana.htm (retrieved 2026-09-14)
+
+**VERIFY:** File is blocked on retrieved-channel and says do not construct a @wellsfargo.com address; sameer.samana@wellsfargo.com is a low-confidence tool pattern. Confirm an address or LinkedIn profile before sending. Charlotte-based: remote only.
+
+```
+Sameer -
+
+Your Wells Fargo Investment Institute bio has you starting out as a fixed income trader and now leading global equities and real assets, with technical analysis in the mandate. I am a Math Finance sophomore at Seton Hall (Stillman), class of '29, aiming at a trading seat, so the desk-to-strategy path is the one I most want to understand.
+
+One question: what habit from the trading desk still shows up in how you build a tactical allocation call?
+
+Two lines is a complete answer.
+
+Kenneth
+```

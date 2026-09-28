@@ -31,6 +31,7 @@ blocked_by: david-silber.md
 source_urls:
   - https://api.brokercheck.finra.org/search/individual?query=Samir%20Patel&wt=json
   - https://podcasts.apple.com/us/podcast/alpha-exchange/id1442284870
+headline: "Your June Alpha Exchange episode, one question"
 ---
 
 # Samir Popatlal Patel
@@ -114,3 +115,25 @@ never what he *is*.
   is the door and guests come after. Colin Lancaster (Schonfeld), Franklin
   Parlamis (Aequim), Alec Litowitz (Magnetar) and Aaron Brown were surfaced from
   the same listing and deliberately not entered.
+
+## Draft - first touch (volume batch, 2026-09-28)
+
+**Subject:** Your June Alpha Exchange episode, one question
+
+**Personal hook:** Guest on the 2026-06-22 Alpha Exchange episode; FINRA-registered at Nomura (CRD 2901000). Title deliberately not named
+
+**Hook source:** https://podcasts.apple.com/us/podcast/alpha-exchange/id1442284870 + FINRA BrokerCheck CRD 2901000 (retrieved 2026-07-31)
+
+**VERIFY:** File is gated behind david-silber.md (itself behind dean-curnutt.md) - do not send before both resolve. Kenneth should listen to the 2026-06-22 episode first and ideally swap in one thing Samir said. 'Global Head of Global Market Sales' is podcast-attributed only and is NOT in the email. Common name: confirm the recipient matches CRD 2901000. Address samir.patel@nomura.com is tool-constructed; file says never guess one.
+
+```
+Samir -
+
+I found you through your June 2026 Alpha Exchange episode. Institutional sales is the seat a lot of first-year markets analysts start in, and it is the one I understand least. I am a Math Finance sophomore at Seton Hall (Stillman), class of '29, aiming at S&T.
+
+One question: what does a first-year on a markets sales desk get wrong in their first six months that you wish they had known on day one?
+
+Two lines is a complete answer.
+
+Kenneth
+```

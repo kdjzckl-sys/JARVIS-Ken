@@ -30,6 +30,7 @@ email_verified: ""
 blocked_by: ""
 source_urls:
   - https://www.shu.edu/news/celebrating-the-class-of-2026.html
+headline: "Hall Street Fund, three years behind you"
 ---
 
 # Sarah Hart
@@ -154,3 +155,25 @@ real conversation about the fund, not a second interrogation.
 - Her GPA, her internship dates, and what she covers at JPMorgan are **verified,
   unverified and unverified respectively**. Only the first may ever be referenced, and
   the draft deliberately references none of them.
+
+## Draft - first touch (volume batch, 2026-09-28)
+
+**Subject:** Hall Street Fund, three years behind you
+
+**Personal hook:** Shared fund: she was senior PM of SHU's student-managed fund and presented it to the Board of Regents; Kenneth now covers a sector on it
+
+**Hook source:** https://www.shu.edu/news/celebrating-the-class-of-2026.html (retrieved 2026-09-08)
+
+**VERIFY:** pirate_overlap: true - confirm pirate has no institutional ask to her in the same month. Address sarah.hart@jpmorgan.com is tool-constructed and the file says none may be built; common name, so confirm the profile shows both Seton Hall and JPMorgan. Email deliberately omits JPMorgan (seat source is from May 2026). Supersedes the LinkedIn note above, which predates Kenneth joining the fund.
+
+```
+Sarah -
+
+I cover a sector on the Hall Street Fund now, so I have spent this fall inside the fund you ran as senior PM. I am a Math Finance sophomore at Stillman, class of '29, aiming at S&T.
+
+One question from someone three years behind you: if you were a sophomore sector analyst again, what would you do this year to be the one presenting the portfolio to the Board of Regents in 2028?
+
+Two lines is a complete answer, though I would enjoy comparing notes on the fund anytime.
+
+Kenneth
+```

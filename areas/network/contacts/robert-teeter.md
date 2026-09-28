@@ -30,6 +30,7 @@ email_verified: ""
 source_urls:
   - https://www.silvercrestgroup.com/team/robert-r-teeter/
   - https://www.silvercrestgroup.com/economic-review-august-2026/
+headline: "Your August 2026 Review: +9.1% beats, +2.8% moves"
 ---
 
 # Robert R. Teeter
@@ -102,3 +103,25 @@ The CRM has no Silvercrest contact. One door, this is it.
 ## Touchpoints
 
 - 2026-08-15 — Sourced from silvercrestgroup.com/team/robert-r-teeter/ and silvercrestgroup.com/economic-review-august-2026/. All five gate fields pass. Channel confirmed from search results (LinkedIn URL alongside name and title). Draft written and staged 2026-11-24. No contact made.
+
+## Draft - first touch (volume batch, 2026-09-28)
+
+**Subject:** Your August 2026 Review: +9.1% beats, +2.8% moves
+
+**Personal hook:** His August 2026 Economic Review: tech +9.1% earnings upside vs +2.8% price reaction, 'already mostly priced in'
+
+**Hook source:** https://www.silvercrestgroup.com/economic-review-august-2026/ (retrieved 2026-08-15)
+
+**VERIFY:** Address rteeter@silvercrestgroup.com is a pattern (format current per 2026 8-K). File staged a LinkedIn note for 2026-11-24 - one channel only.
+
+```
+Robert -
+
+Your August 2026 Economic Review had tech beating earnings expectations by 9.1% while the stocks moved only 2.8%, and your read was that good news and future expectations were already mostly priced in.
+
+I am a Math Finance sophomore at Seton Hall (Stillman), class of '29, aiming at a markets seat. The part I am trying to learn to see: in a sector with margins already above last year, what tells you the good news is priced before the price does?
+
+Two lines is a complete answer.
+
+Kenneth
+```

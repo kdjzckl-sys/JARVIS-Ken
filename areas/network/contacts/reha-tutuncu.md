@@ -31,6 +31,7 @@ blocked_by: "single-source title (SQA roster only, and SQA proved stale on pette
 source_urls:
   - https://www.sqa-us.org/leadership
   - https://math-finance.cims.nyu.edu/team/petter-n-kolm/
+headline: "Which chapter of the optimization book broke first?"
 ---
 
 # Reha Tutuncu
@@ -103,3 +104,25 @@ Not applicable.
 - ⛔ **Do not draft to this file and `petter-kolm.md` in the same quarter.** They have a joint publication. If both are ever live, hold them at least 8 weeks apart and make sure neither message mentions the other or the paper.
 - Aggregator listings for him carry the variant title "Head of IAC Portfolio Research at Point72." **Not used.** It is a secondhand LinkedIn-headline scrape and this CRM's standing discipline (`les-00009`) is that a third-party claim yields to a first-party page or is discarded — never split the difference. If a first-party page ever confirms "IAC," update this file to it.
 - Do not assert AUM, strategy, or team size at Point72 — nothing retrieved first-party.
+
+## Draft - first touch (volume batch, 2026-09-28)
+
+**Subject:** Which chapter of the optimization book broke first?
+
+**Personal hook:** Academic path: Carnegie Mellon associate professor and co-author of Optimization Methods in Finance, then GSAM and AQR before Point72
+
+**Hook source:** https://www.sqa-us.org/leadership (retrieved 2026-09-10) - file Gate fields
+
+**VERIFY:** Title single-source (SQA roster only) - the email avoids naming his title, but confirm the Carnegie Mellon / GSAM / AQR path and the book co-authorship first-party before send. Co-author of petter-kolm (drafted same batch): hold at least 8 weeks after Kolm's send, and never mention Kolm, the 2014 paper, or SQA. Address reha.tutuncu@point72.com is a pattern; file says do not construct one.
+
+```
+Reha -
+
+You taught optimization at Carnegie Mellon, co-wrote Optimization Methods in Finance, and then applied it at Goldman Sachs Asset Management and AQR before Point72. Very few people have written the theory and then run it on a real book.
+
+I am a Math Finance sophomore at Seton Hall (Stillman), class of '29. One question: which part of the textbook treatment of portfolio optimization stopped holding up first once real money was on it?
+
+Two lines is a complete answer.
+
+Kenneth
+```
