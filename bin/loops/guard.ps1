@@ -53,6 +53,21 @@ if ($tool -eq 'Bash' -and $cmd) {
   foreach ($p in $protected) {
     if ($cmd -match [regex]::Escape($p)) { Deny "command touches protected path '$p'." }
   }
+  # Auctus auto-send (decisions/2026-09-28-auctus-email-auto-send.md, Ultron P0-1 2026-09-28):
+  # agents write the outbox; only Kenneth or the scheduled runner transmits. No loop may run
+  # the transport, a live batch, or arm the send env var.
+  if ($cmd -match 'send_cdp\.py|send_gmail\.py')                 { Deny "loops may not run an email transport." }
+  if ($cmd -match 'auctus_autosend\.py.*--live')                 { Deny "loops may not run a live auto-send batch." }
+  if ($cmd -match 'AUCTUS_ALLOW_SEND')                           { Deny "loops may not arm AUCTUS_ALLOW_SEND." }
+  if ($cmd -match 'bin[\\/]outbound[\\/](KILLSWITCH|gate\.config\.json)') { Deny "loops may not touch the send killswitch or gate config." }
+}
+
+# Agents may not rewrite the send gate, the voice rule, or the transport to get mail through.
+if (($tool -eq 'Write' -or $tool -eq 'Edit') -and $path) {
+  $n = $path -replace '\\', '/'
+  if ($n -match 'bin/outbound/(send_gate|human_voice|send_cdp|send_gmail|auctus_autosend)\.py$|bin/outbound/(gate\.config\.json|KILLSWITCH)$') {
+    Deny "write to the auto-send gate/transport '$path' is not permitted in the loop."
+  }
 }
 
 exit 0

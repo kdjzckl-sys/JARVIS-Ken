@@ -16,8 +16,8 @@ next_touch: 2027-04-28
 priority: high
 pirate_overlap: false
 email: ""
-email_pattern: ""
-email_pattern_basis: ""
+email_pattern: "ishan.deshpande@barclays.com"
+email_pattern_basis: "barclays published format (high confidence), constructed 2026-09-28 by bin/network/email_patterns.py. HYPOTHESIS — never observed."
 linkedin: ""
 phone: ""
 inbox: ""

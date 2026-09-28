@@ -22,8 +22,8 @@ channel_verified: verified
 channel_source: "Kenneth's own LinkedIn data export, Connections.csv + messages.csv, Complete_LinkedInDataExport_09-06-2026"
 email_source: ""
 email_verified: ""
-email_pattern: ""
-email_pattern_basis: ""
+email_pattern: "anthony.rizzo@jpmorgan.com"
+email_pattern_basis: "jpmorgan published format (medium confidence), constructed 2026-09-28 by bin/network/email_patterns.py. HYPOTHESIS — never observed."
 inbox: ""
 channel_checked: ""
 source_urls: []
