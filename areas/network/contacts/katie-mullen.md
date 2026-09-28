@@ -32,6 +32,7 @@ source_urls:
   - https://am.jpmorgan.com/us/en/asset-management/adv/bios/katie-mullen/
   - https://eqderivatives.com/speaker/katie-mullen
   - https://securitytraders.org/women-in-finance/changing-the-face-of-financial-services-katie-mullen-jpmorgan-asset-management/
+headline: "Industrial engineering, then equity vol at PIMCO"
 ---
 
 # Katie Mullen
@@ -94,3 +95,23 @@ follow-up maximum, then park for a term.
 - The EQDerivatives page lists her at **Global EQD 2026 (May 20–21, 2026)** but **does not name her session topic.** Do not claim what she spoke on.
 - The STA Women in Finance interview is dated **2024-11-11**. Her Forte Prep board service (a Queens charter school) appears only there and is **not re-confirmed as current** — do not reference it.
 - **One door per house — J.P. Morgan Asset Management.** This file holds the door. No second JPMAM name has been sourced; if one is, it is `blocked_by` this file. **That block must carry a date**, per the reasoning above — the existing one-door blocks in this CRM say "until this thread resolves," and since no thread has ever been opened, none of them can ever clear.
+
+## Draft - first touch (volume batch, 2026-09-28)
+
+**Subject:** Industrial engineering, then equity vol at PIMCO
+
+**Personal hook:** JPMAM bio: BSE Industrial & Operations Engineering (Michigan); volatility trader at Titan Capital Group; at PIMCO co-managed a $400mm equity-volatility hedge fund portfolio and a $40bn enhanced equity derivative overlay; now ED, PM in the Asset Management Derivatives Group.
+
+**Hook source:** https://am.jpmorgan.com/us/en/asset-management/adv/bios/katie-mullen/ (file: Gate fields)
+
+**VERIFY:** File is `blocked_by: retrieved-channel` with a review date of 2026-09-29: no personal channel was ever published, and katie.mullen@jpmorgan.com is a constructed pattern the file says must never be treated as verified. Kenneth decides whether to send to the guessed address. Do NOT use the '$3.5 billion' figure (search snippet only).
+
+```
+Katie -
+
+Your J.P. Morgan bio runs Industrial and Operations Engineering at Michigan, vol trading at Titan Capital, then co-managing a $400mm equity-volatility portfolio and a $40bn enhanced equity derivative overlay at PIMCO. An engineering degree is not the usual door onto a derivatives book, which is why I'm writing to you.
+
+I'm a Seton Hall sophomore in Math Finance aiming at markets. Which part of the IOE training still does real work on an overlay, and which part did the desk replace? Whatever fits in a reply is plenty.
+
+Kenneth
+```

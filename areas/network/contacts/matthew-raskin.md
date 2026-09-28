@@ -30,6 +30,7 @@ email_verified: ""
 blocked_by: ""
 source_urls:
   - https://www.dbresearch.com/PROD/IE-PROD/All_Expert_Voices/RI_EXP.alias
+headline: "Mester on Fed frameworks, and the front end"
 ---
 
 # Matthew Raskin
@@ -169,3 +170,23 @@ like a pretext.
   university only."* **Kenneth's route into DB is the ungated virtual doors**, not a
   campus event — again hunter's item, recorded here because it changes what this
   relationship can and cannot do.
+
+## Draft - first touch (volume batch, 2026-09-28)
+
+**Subject:** Mester on Fed frameworks, and the front end
+
+**Personal hook:** Co-hosts Deutsche Bank Research's Macro MATTers; 2026-08-31 episode 'A conversation with Loretta Mester on the Fed's inflation frameworks'. US Head of Rates Research.
+
+**Hook source:** https://www.dbresearch.com/PROD/IE-PROD/All_Expert_Voices/RI_EXP.alias (file: Gate fields + Draft evidence)
+
+**VERIFY:** Kenneth should listen to the 2026-08-31 episode before sending; the question is built on it. Do NOT mention DB's 2028 FIC Sales, Trading and Structuring program (file forbids it). File says no @db.com address may be constructed and names LinkedIn as the channel; the email_pattern is a guess. Senior contact: treat 8 weeks as the follow-up gap.
+
+```
+Matthew -
+
+Your August 31 Macro MATTers with Loretta Mester took on the Fed's inflation frameworks, the part of policy I find hardest to translate into prices. I'm a Seton Hall sophomore studying Math Finance and working toward a markets seat.
+
+When the Fed reviews its framework, does the front end actually trade differently, or does the review mostly change how moves get explained afterward? One line back would be more than enough.
+
+Kenneth
+```

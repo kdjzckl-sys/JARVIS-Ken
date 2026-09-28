@@ -30,6 +30,7 @@ email_source: ""
 email_verified: ""
 source_urls:
   - https://www.argusresearch.com/AboutUs/OurPeople.aspx
+headline: "Industrials at Argus, and conflicting signals"
 ---
 
 # Kristina Ruggeri
@@ -279,3 +280,23 @@ that each believed they had partly closed it.
   FIASI and MetLife IM.**
 
 - 2026-09-11 — **UNBLOCKED, SEAT CORRECTED, FIRST DRAFT WRITTEN.** `blocked_by: retrieved-channel` cleared against evidence re-retrieved today: the MoneyShow expert page publishes her LinkedIn URL verbatim, and the Argus People page re-confirms Argus itself publishes nothing for anyone. Clearing it immediately exposed a second defect — the `role:` field claimed **Portfolio Manager, Argus High-Yield and Mid-Cap theme portfolios** and **neither retrieved source carries that title**; corrected to **Analyst, Industrial coverage**, which is what MoneyShow and the Argus roster actually print. `next_touch` set to **2026-09-17** — the first date this file has ever carried; it was empty for 37 days and invisible to every queue the board draws. LinkedIn note drafted, **287 ch re-counted with `len()`**, `Hook expiry: NONE`, `Prerequisites to send: NONE`. No contact made.
+
+## Draft - first touch (volume batch, 2026-09-28)
+
+**Subject:** Industrials at Argus, and conflicting signals
+
+**Personal hook:** Argus People page lists her on Industrial coverage; MoneyShow expert page lists 'Kristina Ruggeri, Analyst, Argus Research' and a session titled 'Navigating Mixed Signals: Where Do We Invest from Here'.
+
+**Hook source:** https://www.argusresearch.com/AboutUs/OurPeople.aspx + https://www.moneyshow.com/expert/a9175233d0df441da2166cb13b859937/kristina-ruggeri/ (file: Block cleared + Draft evidence)
+
+**VERIFY:** Seat: address her only as an Industrials analyst. The 'Portfolio Manager, Argus High-Yield and Mid-Cap' title is NOT supported by retrieved sources and must not be used. Tier says analyst, but the file's 08-06 correction (unverified sources) suggests ~20 years' experience, so she is not peer-tier. Email is a pattern derived from two Argus analyst addresses.
+
+```
+Kristina -
+
+Argus lists you on Industrials, and your MoneyShow page carries a session called Navigating Mixed Signals, which is the right name for a sector where orders, backlog and margins can point three ways at once. I'm a sophomore at Seton Hall in Math Finance aiming at markets, and I cover a sector on our student fund.
+
+When an industrial name's data conflict, which one do you trust first, before you touch the model? A sentence or two is enough.
+
+Kenneth
+```

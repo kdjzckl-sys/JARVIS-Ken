@@ -31,6 +31,7 @@ blocked_by: one-door-per-house
 blocked_review: 2027-04-21
 source_urls:
   - https://www.royceinvest.com/people/william-collopy
+headline: "Allianz distribution into Royce research"
 ---
 
 # William M. Collopy
@@ -82,3 +83,25 @@ Angle held for the eventual draft: the three years he spent on the Allianz
 distribution side before moving to research — specifically, what selling the
 product taught him that reading about it would not have. That is a question he
 is very unlikely to have been asked by a student before.
+
+## Draft - first touch (volume batch, 2026-09-28)
+
+**Subject:** Allianz distribution into Royce research
+
+**Personal hook:** Royce bio path: Associate, then Internal Investment Consultant at Allianz Global Investors (2017-2020), research analyst at Lisanti Capital Growth (2020-2025), Royce 2025. Distribution side into small-cap research.
+
+**Hook source:** https://www.royceinvest.com/people/william-collopy
+
+**VERIFY:** File is `blocked_by: one-door-per-house` behind `emir-erkenkalkan.md` (Royce, send 2027-03-17), review 2027-04-21. Do not send before then. Email `wcollopy@` is a pattern guess that stands or falls with Erkenkalkan's.
+
+```
+William -
+
+Royce's page traces your route: associate and then internal investment consultant at Allianz Global Investors, five years as a research analyst at Lisanti Capital Growth, then Royce. Sales and client service into small-cap research is a path almost nobody describes to students.
+
+Me: Seton Hall sophomore in Math Finance, working toward markets. One question: what did selling the product at Allianz teach you that reading about it never would have?
+
+Two sentences would more than cover it.
+
+Kenneth
+```

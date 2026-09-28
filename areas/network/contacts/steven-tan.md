@@ -30,6 +30,7 @@ email_verified: ""
 blocked_by: ""
 source_urls:
   - https://www.virtus.com/investment-partners/westchester-capital-management-llc
+headline: "Dresdner M&A to merger arb: one question"
 ---
 
 # Steven V. Tan
@@ -129,3 +130,25 @@ earlier than 2027-02-08, and only with a real trigger.
 - ⛔ **One door per house — Westchester Capital Management.** **Recorded not entered:** Roy D. Behren (Co-President and Co-Chief Investment Officer; joined 1994 as a research analyst, previously an SEC enforcement attorney for seven years) and Michael T. Shannon, CFA (Co-President and Co-Chief Investment Officer; joined 1996 from J.P. Morgan). Behren is the stronger second door if Tan goes silent — his own entry was as a research analyst.
 - `westchestercapital.com/team` returns **404**; `virtus.com/investment-partners/westchester-capital-management-llc` is the working surface. Do not re-run the 404 on a future pass.
 - His bio names board seats and prior employers only. It says nothing about what he covers today. **Do not reference any current position, deal or view.**
+
+## Draft - first touch (volume batch, 2026-09-28)
+
+**Subject:** Dresdner M&A to merger arb: one question
+
+**Personal hook:** Bio path verbatim: M&A analyst at Dresdner Kleinwort Wasserstein, VP/senior analyst in Avenue Capital's event-driven then HY/distressed groups, Westchester since 2012; B.A. math and economics, Wesleyan.
+
+**Hook source:** https://www.virtus.com/investment-partners/westchester-capital-management-llc
+
+**VERIFY:** Email `stan@mergerfund.com` is derived from the firm schema, never observed. File also stages a LinkedIn note for 2026-10-08; send on one channel only, not both.
+
+```
+Steven -
+
+Your path runs from M&A analyst at Dresdner Kleinwort Wasserstein, to Avenue's event-driven and distressed groups, to credit research at Westchester, on a math and economics degree. I'm on a similar first leg: Math Finance sophomore at Seton Hall, interning in M&A deal sourcing at Acquisition Network.
+
+One question: what did the sell-side deal work teach you that actually mattered once you were pricing arb spreads, and what did you have to unlearn?
+
+One sentence is a full answer. I'm not asking for anything beyond it.
+
+Kenneth
+```

@@ -30,6 +30,7 @@ email_verified: ""
 blocked_by: ""
 source_urls:
   - https://libertystreeteconomics.newyorkfed.org/2026/06/synthetic-stablecoins-and-financial-stability/
+headline: "Positive funding and the October 2025 unwind"
 ---
 
 # Jeff Garofano
@@ -164,3 +165,23 @@ second question.
   inside September rather than October: if Kenneth applies, a live application is a
   legitimate second touch later. **Do not mention the application in the first note** —
   it converts a peer question into an ask.
+
+## Draft - first touch (volume batch, 2026-09-28)
+
+**Subject:** Positive funding and the October 2025 unwind
+
+**Personal hook:** Co-authored 'Synthetic Stablecoins and Financial Stability' with Pablo D. Azar (Liberty Street Economics, 2026-06-23): the hedge depends on continuous derivatives liquidity and a consistently positive funding rate; worked example is the 2025-10-10 USDe unwind.
+
+**Hook source:** https://libertystreeteconomics.newyorkfed.org/2026/06/synthetic-stablecoins-and-financial-stability/ (file: Gate fields + Draft evidence)
+
+**VERIFY:** The file says in bold 'DO NOT construct an @ny.frb.org address' and names LinkedIn as the channel; the frontmatter email_pattern (jeff.garofano@ny.frb.org) is a guess against that rule, and Jeff vs Jeffrey is unresolved. Kenneth decides: send via LinkedIn instead, or accept the guessed address knowingly. Year is written out ('October 2025') per the file's year-elision fix.
+
+```
+Jeff -
+
+Your June piece with Pablo Azar rests synthetic stablecoins on one condition: continuous liquidity in derivatives and a funding rate that stays positive. I'm a sophomore at Seton Hall in Math Finance, working toward a markets seat, and the October 2025 USDe episode is where my question sits.
+
+In that unwind, was the perp basis moving before redemptions started, or only after? If the honest answer is a sentence, that is all I need.
+
+Kenneth
+```

@@ -44,6 +44,9 @@ for _stream in (sys.stdout, sys.stderr):
 REPO = Path(__file__).resolve().parents[2]
 HERE = Path(__file__).resolve().parent
 
+sys.path.insert(0, str(HERE))
+from human_voice import MAX_BATCH_SHARE, batch_boilerplate, check_voice  # noqa: E402
+
 # Self-test mode lets the suite point at a fixture config. It is deliberately
 # NOT a general config override: it requires its own env var AND it forces
 # dry-run, so it can never become a path to authorizing a real send.
@@ -397,11 +400,28 @@ def cmd_authorize(args) -> int:
     denied: list[tuple[int, list[str]]] = []
     warned: list[tuple[int, list[str]]] = []
 
+    # The human-voice rule (Kenneth 2026-09-28, decisions/2026-09-28-auctus-email-auto-send.md):
+    # auto-send is allowed, reading like AI is not. Auctus lane only; the
+    # Primerica lane sends compliance-cleared templates by design.
+    voice_on = lane == "auctus"
+    addr = str(cfg.get("physical_address") or "")
+    shares = (batch_boilerplate([str(m.get("body", "")) if isinstance(m, dict) else ""
+                                 for m in messages], addr)
+              if voice_on else [0.0] * len(messages))
+
     for idx, msg in enumerate(messages):
         if not isinstance(msg, dict):
             ok, reasons, warnings = False, ["message is not an object"], []
         else:
             ok, reasons, warnings = check_message(msg, idx, cfg, suppressed, verified)
+            if voice_on:
+                voice = check_voice(str(msg.get("subject", "")), str(msg.get("body", "")), addr)
+                if shares[idx] > MAX_BATCH_SHARE:
+                    voice.append(f"{shares[idx]:.0%} of this message is shared with others in "
+                                 f"the batch (max {MAX_BATCH_SHARE:.0%}): reads as a template")
+                if voice:
+                    ok = False
+                    reasons = reasons + [f"reads like AI: {v}" for v in voice]
 
         if ok and is_live and len(allowed) >= remaining:
             ok = False

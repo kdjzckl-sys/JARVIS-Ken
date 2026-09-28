@@ -29,6 +29,7 @@ email_source: ""
 email_verified: ""
 source_urls:
   - https://libertystreeteconomics.newyorkfed.org/2026/07/effect-of-tariffs-on-u-s-small-businesses/
+headline: "Tariff pass-through in NJ small businesses"
 ---
 
 # Will Aarons
@@ -167,3 +168,25 @@ Nothing by 2026-12-08 → park to 2027-02-02. **Do not send a third message.**
   research analyst … is a Ph.D. candidate at Princeton University."* First-party, and
   first-party says he is gone. Recorded because it is a clean example of the surface
   working correctly: **the same bio line that verifies a seat also retires one.**
+
+## Draft - first touch (volume batch, 2026-09-28)
+
+**Subject:** Tariff pass-through in NJ small businesses
+
+**Personal hook:** His 2026-07-09 Liberty Street post with Asani Sarkar: ~80% of goods and retail firms passed some tariff cost through; Second District (NY/NJ/CT) firms cited tariff challenges more than national. Kenneth runs an ops consultancy for NJ small businesses.
+
+**Hook source:** https://libertystreeteconomics.newyorkfed.org/2026/07/effect-of-tariffs-on-u-s-small-businesses/
+
+**VERIFY:** Address local part is uncertain (william. vs will.), and the file says no NY Fed address is published and not to construct one. The file's primary channel is a LinkedIn note staged 2026-09-29; send on one channel only.
+
+```
+Will -
+
+Your July piece with Asani Sarkar reads the Small Business Credit Survey for New York, New Jersey and Connecticut: about 80% of goods and retail firms passed at least some tariff cost to customers, and Second District firms reported tariff challenges more often than the national sample.
+
+I run an ops consultancy for New Jersey small businesses, so I'm working inside that sample. Did pass-through differ by firm size, or does the survey not cut it that way?
+
+Seton Hall sophomore, Math Finance, aiming at markets. Even "the survey doesn't split it" is a useful answer.
+
+Kenneth
+```

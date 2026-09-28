@@ -30,6 +30,7 @@ email_verified: ""
 blocked_by: jason-bram.md
 source_urls:
   - https://comptroller.nyc.gov/newsroom/newsletter/new-york-by-the-numbers-monthly-economic-and-fiscal-outlook-no-115-july-2026/
+headline: "Committing a monthly view on the NYC economy"
 ---
 
 # Jonathan Siegel
@@ -85,3 +86,23 @@ None set. Re-evaluate only if `jason-bram.md` resolves and produces no reply.
   that Manhattan **June 2026 rents were up nearly 6% year-over-year and are
   roughly 35% above pre-pandemic levels**. Cite the issue and its date, never
   "your latest newsletter."
+
+## Draft - first touch (volume batch, 2026-09-28)
+
+**Subject:** Committing a monthly view on the NYC economy
+
+**Personal hook:** Named Chief Economist on the New York by the Numbers masthead (No. 115, 2026-07-15); he owns the office's published economic view.
+
+**Hook source:** https://comptroller.nyc.gov/newsroom/newsletter/new-york-by-the-numbers-monthly-economic-and-fiscal-outlook-no-115-july-2026/ (file: Gate fields)
+
+**VERIFY:** One door per house. File is `blocked_by: jason-bram.md` and is ranked second choice at this office; Bram and Olson were drafted in this same batch off the same masthead. Send at most ONE of the three. Do NOT confuse with Jeremy Siegel (Wharton). Email is a guessed pattern.
+
+```
+Jonathan -
+
+Your name heads the economics side of the New York by the Numbers masthead, which makes you the person who signs the city's monthly economic view. I'm a Seton Hall sophomore (Math Finance, class of 2029) headed for a markets seat, and most of the macro I read is written for traders, not for a city.
+
+When an issue has to commit to a view, which city indicator do you trust least? Even one sentence back would help.
+
+Kenneth
+```

@@ -30,6 +30,7 @@ email_verified: ""
 blocked_by: ""
 source_urls:
   - https://www.nylim.com/who-we-are/our-leaders/portfolio-managers/michael-perilli
+headline: "TCNJ accounting to a MacKay Shields muni book"
 ---
 
 # Michael Perilli, CFA
@@ -122,3 +123,23 @@ thing he said. The conversion is a 15-minute call in a named week, asked in the
 - **One door per house — MacKay Shields.** Do not enter a second MacKay name until this thread resolves. Names seen only in a search snippet (DePalma, Musmanno, Tan, Aronson — "joined as portfolio managers since May 2023") were **not** retrieved first-party and are recorded here only so nobody re-runs the search.
 - Fund AUM, performance and MacKay's total AUM were not retrieved — do not cite any number.
 - `kristina-ruggeri.md` mentions "MacKay Shields / NYLIM" in passing (line 149) — a different context, not a contact at the house. Checked 2026-09-04.
+
+## Draft - first touch (volume batch, 2026-09-28)
+
+**Subject:** TCNJ accounting to a MacKay Shields muni book
+
+**Personal hook:** NYLIM profile: BS Accounting, The College of New Jersey, 2007; municipal SMA trader 2011-2014; PM and trader on BlackRock's municipal mutual fund desk; joined MacKay Shields 2023, now MD and PM/trader on three muni funds.
+
+**Hook source:** https://www.nylim.com/who-we-are/our-leaders/portfolio-managers/michael-perilli (file: Gate fields)
+
+**VERIFY:** File says no @mackayshields.com address may be constructed and names LinkedIn as the channel; the email_pattern is a guess.
+
+```
+Michael -
+
+The College of New Jersey for accounting, a municipal SMA trading desk, BlackRock's muni fund desk, and now PM and trader at MacKay Shields. That is a New Jersey route onto a desk that almost nobody writes down, and as an NJ student at Seton Hall (Math Finance, class of 2029) I'm trying to walk a version of it toward markets.
+
+What does a muni desk select for that the accounting degree didn't teach you? Even a one-line answer would be useful.
+
+Kenneth
+```

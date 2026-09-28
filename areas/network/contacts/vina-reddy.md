@@ -30,6 +30,7 @@ email_verified: ""
 source_urls:
   - https://advancement.shu.edu/about/alumni-board.html
   - https://www.shu.edu/business/capital-markets-colloquium.html
+headline: "Seton Hall '29, writing to a Seton Hall '17"
 ---
 
 # Vina (Tailor) Reddy
@@ -355,3 +356,25 @@ send moment and neither contains an absolute date.
   it: `shu.edu/academics/academic-calendar.html`, retrieved 2026-08-30, prints
   **"August 31 Monday Classes Begin"** and **"September 8 Tuesday Add/Drop and Late
   Registration End."** "Second year" is true from tomorrow.
+
+## Draft - first touch (volume batch, 2026-09-28)
+
+**Subject:** Seton Hall '29, writing to a Seton Hall '17
+
+**Personal hook:** Shared school: Seton Hall '17, sits on the SHU Alumni Board (still gives time to SHU students), Seton-Hall-to-BlackRock path.
+
+**Hook source:** https://advancement.shu.edu/about/alumni-board.html
+
+**VERIFY:** Title: caller reports VP; the only first-party source (SHU Alumni Board roster) still prints Associate, COO team, US Wealth Advisory, and the VP line on file is an unfetched LinkedIn snippet. The email deliberately names no title; do not add one. Email `vina.reddy@blackrock.com` is a pattern guess. File also stages a LinkedIn note for 2026-10-07 and a pirate HSF speaker ask; send one channel only and keep the HSF ask out of this window.
+
+```
+Vina -
+
+Seton Hall to Seton Hall: I'm a Math Finance sophomore at Stillman, class of '29, and you're the most direct Seton-Hall-to-BlackRock path I can find. You also still give time to SHU students through the Alumni Board, which is why I'm writing to you first.
+
+I'm aimed at markets rather than wealth, so I'll say that up front. The question I can't answer from here: which parts of your Seton Hall years actually mattered when BlackRock was deciding, and which turned out not to?
+
+Typing two lines back works. So does 15 minutes, if that's easier.
+
+Kenneth
+```

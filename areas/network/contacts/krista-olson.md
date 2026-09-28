@@ -30,6 +30,7 @@ email_verified: ""
 blocked_by: jason-bram.md
 source_urls:
   - https://comptroller.nyc.gov/newsroom/newsletter/new-york-by-the-numbers-monthly-economic-and-fiscal-outlook-no-115-july-2026/
+headline: "The budget side of New York by the Numbers"
 ---
 
 # Krista Olson
@@ -81,3 +82,23 @@ None set.
   from this masthead.** Either resolve the office's contact path once — which
   unblocks all five at once and is the highest-leverage single retrieval
   available in the `s-and-t` lane — or close the vein.
+
+## Draft - first touch (volume batch, 2026-09-28)
+
+**Subject:** The budget side of New York by the Numbers
+
+**Personal hook:** Named Deputy Comptroller for Budget on the New York by the Numbers masthead (No. 115, 2026-07-15); the file frames her seat as public finance adjacent to municipal credit.
+
+**Hook source:** https://comptroller.nyc.gov/newsroom/newsletter/new-york-by-the-numbers-monthly-economic-and-fiscal-outlook-no-115-july-2026/ (file: Gate fields + Why this person matters)
+
+**VERIFY:** One door per house, and the file ranks her the weakest lane fit of the Comptroller contacts. `blocked_by: jason-bram.md`; Bram and Siegel were drafted in this same batch off the same masthead. Send at most ONE of the three, and this one last. Email is a guessed pattern.
+
+```
+Krista -
+
+Municipal credit is the corner of markets I understand least, and you run the budget side of the office that publishes New York by the Numbers, which is where that credit story starts. I study Math Finance at Seton Hall, class of 2029, and I'm working toward a markets seat.
+
+If a student wanted to understand how the bond market reads New York, which single line in the city's budget would you tell him to watch? A line or two is all I'm hoping for.
+
+Kenneth
+```

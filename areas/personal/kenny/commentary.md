@@ -1,74 +1,63 @@
-# Markets read — 2026-09-25 midday
+# Markets read — 2026-09-28 midday
 
-_As of 12:41 ET._
+_As of 12:50 ET._
 
 ## Tape
 
-Risk-neutral with a rate-anchored ceiling — the Sep 23 thesis is confirming, not breaking. S&P 500 ~7,704 (flat, -0.02%), Nasdaq ~26,939 (flat, +0.01%), Dow ~51,350 (-0.31%), Russell ~2,836 (-0.10%), VIX 15.61 (-0.38%). The number that owns the session is the 10Y at 5.12%, holding above the psychological 5% level for a second consecutive session since the Sep 23 PMI-driven break — the first close above 5% since 2007. The long end is not recovering; equities are not collapsing. That range-bound flatness is the tell: the tape has priced the rate regime but hasn't decided whether to fight it. The front-end is quietly doing more damage — the 2Y is at 4.90%, up 13bps since the Sep 23 close of 4.77%, driven by Governor Barr's Wednesday support for an October hike and today's durable goods beat (0.0% vs -0.3% est). The result is a bear flattening: 2s10s compressed from +34bps on Sep 23 to +22bps midday — near-term rate risk is being repriced into the front end faster than long-end premium is expanding. Oil is providing a partial offset: Brent easing to $105.30 (-1.2%) from the $108+ intraday high on Thursday, on Iran truce-talk speculation, though Houthi strikes on Saudi infrastructure keep a floor. LLY (+2.68%) is the single-stock catalyst of the session on FDA Onswik approval. The session is a grind, not a pivot.
+The Trump-Xi summit resolved the Sep 22 binary — and resolved it into a grind, not a relief rally. The joint release published this morning listed $60B of tariff cuts on non-sensitive goods (microwave ovens, fish hooks, artificial flowers, weighing scales) while soybeans and LNG — the metrics agricultural and energy traders were watching — stayed blocked. Bloomberg headlined it "Leaves Agricultural Markets Wanting More" and the tape confirms: S&P 500 ~7,710 (-0.41%), Dow ~51,560 (-0.52%), Nasdaq -0.78%, VIX 15.8 (+1pt). The session driver is the 10Y at 5.21% — up 25bps from the 4.96% Sep 22 close and through the 5% re-rating threshold Kenneth has tracked all month. The 30Y is at 5.49%, 1bp from 5.50%, a level that mechanically compresses duration-sensitive assets (long-duration tech, data-center REITs, IG bonds). Brent is at $106.89 (+2.46%) as Houthi drones targeted Saudi Aramco facilities in Abha, Jazan, and Khamis Mushait today, with the Hormuz US-Iran framework still in "phased arrangement" language — meaning the October CPI energy fuse is loading before September's print is even filed. Gold is bleeding at $4,149 (-3.17%): DXY at 101.11 is part of it, but the real driver is a 10Y real yield now at approximately 2.7% (5.21% nominal minus ~2.5% breakevens) — the opportunity cost of holding non-yielding bullion at a decade-plus high. The lone circuit breaker is NVDA, which opened +3.19% on the largest share buyback authorization in corporate history ($150B increase, total $235B) plus the launch of the Open Agent Safety Platform — but that is an idiosyncratic company-specific event, not a macro tell. There is no clean afternoon catalyst to reverse the tape. This is a lunch lull inside a regime shift.
 
 ## Moves that matter
 
-- **10Y UST 5.12% / 2Y 4.90% / 2s10s +22bps**: Bear flattening in progress. 2Y rose 13bps since Sep 23 close while 10Y added only 1bp — market front-loading October hike risk, not pricing a long-end blow-up. 2s10s +22bps vs +34bps at Sep 23 is the structural shift. If the 30Y at 5.40% starts moving with the 2Y, that is a different, uglier regime. (tradingeconomics.com / TreasuryDirect, accessed 2026-09-25)
+- **10Y UST 5.21% / 30Y 5.49% / 2s10s ~+40bps**: Up 25bps from the 4.96% Sep 22 close, through the first sustained break above 5% since 2007. Bear steepening: the long end is now the site of the move (30Y +23bps since Sep 25's 5.26%) while the 2Y eases slightly to 4.81% from 4.90%. At ~25x forward P/E on the S&P, a 50bp move in the risk-free rate compresses fair P/E ~1.5-2 turns — S&P 7,100-7,300 range enters the frame if the 10Y settles here and earnings estimates hold. (TreasuryDirect / tradingeconomics.com, accessed 2026-09-28)
 
-- **Brent $105.30 (-1.2%) / WTI $92.55 (-2.2%)**: Off the $108+ Thursday high on Iran truce speculation vs Houthi attacks on Saudi facilities — two-sided market. Brent-WTI spread $12.68, widest since May, reflecting the geopolitical logistics premium on Middle East barrels. At $105, Brent is still $2+ above the Sep 23 close of $103, so the October CPI energy fuse is loaded, just not accelerating. (The National News, accessed 2026-09-25)
+- **Brent $106.89 (+2.46%) / WTI $95.11 (+2.92%)**: Houthi drones targeted Riyadh + Saudi Aramco energy facilities (Abha, Jazan, Khamis Mushait alerts issued); Saudi East-West pipeline resumed post-repairs but capacity disrupted; Hormuz US-Iran "phased arrangement" talks unresolved. At $107, Brent is $14+ above the Sep 3 close and $2 above the $105 that was already flagged as "Oct CPI fuse loaded." Each $10/bbl sustained increase adds ~0.08% MoM to headline CPI (BLS energy ~7% basket weight). October CPI energy contribution is already pre-loaded at +0.10%+ before the month starts. (tradingeconomics.com / Fortune, accessed 2026-09-28)
 
-- **Gold $4,265 (-0.55%) / Silver $63.60 (-1.10%)**: Both falling despite DXY only fractionally stronger (-0.23% to 101.06). The driver is elevated real yields, not the dollar: 10Y nominal at 5.12% minus ~2.5% breakeven inflation implies a real rate of approximately 2.6%. At that level, the opportunity cost of holding a non-yielding asset is the highest in over a decade, and it overrides the modest dollar tailwind. Gold is correctly moving lower here. (riotimesonline.com, accessed 2026-09-25)
+- **Gold $4,149 (-3.17%)**: Down from $4,265 on Sep 25 and $4,307 on Sep 22. DXY 101.11 is supportive but not the main driver — the 10Y real yield at ~2.7% is. Non-yielding bullion with a 2.7% real opportunity cost is correctly repricing lower. This is confirmation, not a contrarian signal. (tradingeconomics.com, accessed 2026-09-28)
 
-- **LLY $1,167+ (+2.68%)**: FDA approved Onswik, a once-weekly basal insulin for type 2 diabetes. Expands LLY's diabetes franchise beyond GLP-1 agonists into once-weekly basal coverage — fewer injections, larger addressable adherence pool. Cleanest positive catalyst in the watchlist today. (financialcontent.com / tradingkey.com, accessed 2026-09-25)
+- **NVDA ~$228-232 (+1.5-3.2%)**: $150B buyback increase brings total authorization to $235B — largest single repurchase authorization in corporate history. Paired with the Open Agent Safety Platform (OpenShell + Nvidia Sentry, confirmed partners: Anthropic, Cisco, CrowdStrike, Dell, JPMorgan Chase, Microsoft, Palantir, ServiceNow, SpaceX). Bucking the tape completely. This is a capital-return signal in a high-rate environment, not a demand catalyst. AVGO -1.25% and AMD -2.67% confirm semis broadly are rate-exposed; NVDA is decoupled by event, not by macro. (Yahoo Finance / TipRanks / ZeroHedge, accessed 2026-09-28)
 
-- **GEV $938.04 (+1.42%)**: Intraday range $926.57-$949.51. No fresh catalyst — contracted power backlog structure is insulating from 10Y duration repricing. Market rotating into earnings visibility over multiple expansion when rates are at 5.12%. Same pattern as Aug 18-19 when semis sold off and power/grid held. (CNBC / Google Finance, accessed 2026-09-25)
+- **GEV $951.78 (-0.61%)**: Prev close $957.63. Below $1,000 again. No fresh catalyst. The contracted-backlog insulation that held it through prior duration selloffs remains, but 5.21% on the 10Y is a new level of pressure even on contracted earnings. Watching for the Aug 18-19 and Sep 25 pattern to repeat: when rates stabilize, power/grid is the relative outperformer vs semis. (stockanalysis.com / investing.com, accessed 2026-09-28)
 
-- **NVDA $224.58 (~+1.6% from Thursday's $221)**: Recovering from Jensen Huang CEO-comment selloff on Sep 24 — caution on infrastructure costs and regulatory scrutiny sent it to $221. No new negative catalyst today. Q2 FY27 $96.2B revenue (+106% YoY, $89B data center) was priced-in and digested. At $224, NVDA is a stabilizer today, not a driver. (FX Leaders / Yahoo Finance, accessed 2026-09-25)
+- **MRK $111.90 (+2.37%)**: Outperforming on risk-off rotation into value/healthcare. No fresh catalyst; pure defensive relative rotation. The pattern from Aug and Sep holds — when rates spike and semis sell, MRK and LLY attract the defensive bid. (Google Finance, accessed 2026-09-28)
 
 ## AI-infra basket
 
-Power/grid leads. GEV +1.42% is the cleanest outperformer — contracted backlog, no chip-tariff exposure, no TIPS duration problem. NVDA recovering to $224.58 from yesterday's $221 dip is stabilization, not a re-rate. AVGO $355.14 (-0.1%) and TSM +0.46% are flat. The physical-layer names (GEV, ETN, PWR) are outperforming silicon in a high-rate session — same as the Aug 18-19 pattern. Networking (ANET) and data-center REITs (DLR, EQIX) carry direct duration headwinds at 5.12% 10Y; no confirmed intraday prints this run but the mechanical cap-rate re-rating pressure is structural. Demand thesis is intact: NVDA Q2 $96.2B / data center $89B confirms the capex cycle is running. The ceiling is the rate regime, not the demand.
+NVDA is the only green name in the basket on buyback/safety platform news, but this is not a demand-cycle signal — it is capital return in a high-rate environment where the stock was drifting lower. Semis broadly offered: AVGO -1.25%, AMD -2.67%. Power/grid names (GEV, VST, CEG) have no confirmed intraday prints this run outside of GEV at $951 (-0.61%), but the Aug 18-19 and Sep 25 pattern is consistent — contracted power outperforms rate-exposed silicon on long-end spikes. Data-center REITs (DLR, EQIX) face direct cap-rate compression at 5.49% on the 30Y; structural headwind, no fresh catalyst. Demand thesis intact: NVDA Q2 $96.2B data-center print, MSFT Azure $100B, AMZN AWS $220B capex are still in force. The ceiling today is the rate regime at the 30Y, not demand.
 
 ## Deals & IPOs
 
-- **LLY / FDA Onswik** — once-weekly basal insulin T2D approved. Largest single-stock catalyst in the watchlist today.
-- **Bridgepoint / Altano Group** — majority stake in 110-location equine clinics network, ~1,000 vets, Europe/North America/Oceania. Sep 25 close. (The Middle Market, accessed 2026-09-25)
-- **Priority Technology** — $1.6B CEO-led go-private (Sep 22). (The Middle Market, accessed 2026-09-25)
-- **Telix / ITM** — $1.65B radiopharmaceutical merger (Sep 21). (dealroom.net, accessed 2026-09-25)
-- **IPO calendar** — 7 pricings scheduled today. YTD US IPO volume: 109 deals / $146.5B raised, up ~400% vs same period 2025. Nscale (NSCL S-1 filed Sep 18) remains pre-roadshow. (USNews / Yahoo Finance IPO calendar, accessed 2026-09-25)
+- **Trump-Xi tariff deal (the session's macro catalyst)**: $30B US imports / $30B Chinese imports covered; 77 Chinese goods + 1,600+ US products on the non-sensitive list. Soybeans and LNG absent. Working group on agricultural trade launches before year-end. This is diplomatic progress, not the broad structural relief that was priced. Markets reading it as a floor under tariff escalation, not a ceiling on repricing. (Bloomberg / CNBC / Al Jazeera / Axios, accessed 2026-09-28)
+
+- **NVDA $150B buyback + Open Agent Safety Platform**: Confirmed via 8-K. Total $235B authorization, largest in corporate history. Partners include Anthropic, JPMorgan Chase, Microsoft, Palantir, SpaceX, CrowdStrike, ServiceNow. (Yahoo Finance / SEC EDGAR, accessed 2026-09-28)
+
+- **Oura (OURA) IPO**: Debuting on Nasdaq this week, priced at $40-44/share ($15.6B fully diluted valuation). 4x oversubscribed. Revenue $1.21B for 9 months ended Jun 30 (+74% YoY), subscription revenue +121% YoY, 55% gross margin. LLY anchor order ($100M). This is the week's most-watched IPO — pharma x wearable health x AI biometrics thesis. (Yahoo Finance / TechCrunch / GuruFocus, accessed 2026-09-28)
+
+- **10 IPO pricings scheduled today** per Yahoo Finance calendar. No single transformative deal outside Oura.
 
 ## The sensitivity
 
-**Variable: 10Y yield close above or below 5.15%, driven by whether the durable goods beat + Barr pushes the October hike from majority to consensus.**
+**Variable: 30Y UST holding at or above 5.50%, driven by whether the Brent $107 + tariff-underwhelm combo reinforces October hike consensus.**
 
-October hike odds are at 73% per CME FedWatch (CNBC, accessed 2026-09-25). That is a majority bet, not consensus. Near-certainty is 90%+. The 27% tail — softer core PCE (due October 31, day before FOMC) or a sub-consensus CPI on October 15 — is not negligible and is the route back below 5%.
+The 30Y is at 5.49% — 1bp from the 5.50% level. At 5.50%+, term premium is fully in force and duration-sensitive assets re-rate mechanically. The math: at 25x forward P/E and a 5.50% risk-free rate, fair value on the S&P compresses to approximately 7,000-7,200 (vs ~7,710 current) — a 6-10% draw from here assuming earnings estimates hold. Earnings estimates do not hold in a sustained Brent $107 scenario: each $10/bbl oil at the pump for 6+ weeks adds ~0.08% MoM headline CPI, and at $107 today vs $95 on Sep 22, October CPI is pre-loaded for +0.10% energy contribution before the month starts.
 
-**Energy-CPI contribution (the arithmetic):**
-- BLS energy weight in CPI: ~7% total (energy commodities ~4.2%, energy services ~2.8%)
-- Brent-to-gasoline passthrough: each $10/bbl sustained increase in crude raises retail gasoline by approximately $0.08-0.10/gallon over 4-6 weeks (EIA refinery margin plus distribution lag)
-- Gasoline weight in CPI: ~3.6% of total basket
-- Impact per $10/bbl: $0.09/gal ÷ $3.85/gal baseline = 2.3% price increase × 3.6% basket weight = +0.08% MoM headline CPI contribution
-- Brent today ($105.30) vs mid-September baseline (~$97): +$8/bbl above baseline → $8 ÷ $10 × 0.08% = approximately +0.065% MoM headline CPI contribution from crude alone
-- That $0.065% is small in isolation. Stacked on top of PMI composite 58.4 (Sep 23 beat) and Barr's explicit October hike language, it tips October hike pricing from "live" to "majority bet." It does not tip it to near-certainty — a single softer core services print can move 73% back below 60%.
+The flip scenario: Iran Hormuz deal signed (the "phased arrangement" language is closer than the prior "maximalist conditions" phase) → WTI drops $10-15/bbl in a session → October CPI energy fuse defused → 10Y retraces 15-20bps below 5% → 30Y pulls below 5.30% → full basket lifts 5-8%. The June 20-21 Hormuz MOU playbook showed GEV +18% week / SOX +6.4% on a single oil-deescalation leg. That playbook does not activate until a credible signed deal — the source data today shows "exploring a phased arrangement," not a signed accord.
 
-**Directional magnitude from the 10Y:**
-- 10Y holds 5.10-5.15% → equities grind sideways; no multiple expansion, no collapse
-- 10Y closes above 5.20% → multiple compression. At ~25x forward P/E on S&P, a 50bp increase in the risk-free rate from here compresses fair P/E by approximately 1.5-2 turns, implying S&P $7,100-$7,200 (~6-8% drawdown from current levels)
-- 10Y falls back below 5.00% → Sep 19 post-FOMC relief trade repeats. That session saw S&P +1.14% / Nasdaq +1.69% on 10Y pulling from 5.004% to 4.939%. Same playbook: hike odds drop, gold bids, full basket lifts
-
-Gold is pinned to this read: if 10Y drops below 5% and real yields compress (nominal falls, breakevens hold), gold reverses from $4,265 sharply. If 10Y holds above 5.10%, real yields stay ~2.5-2.6% and gold stays capped. Today's $4,265 (-0.55%) is a confirmation of the real-yield pressure, not a contrarian signal.
+**Afternoon note**: No Fed speakers or Treasury auctions scheduled this session per available sources. The tape holds on tariff-underwhelm + oil + rates until the close.
 
 ---
 
-**Sources accessed 2026-09-25:**
-- [vittarthi.com — US Market](https://vittarthi.com/markets/us) — S&P 7,704.13 (-0.02%), Dow 51,350 (-0.31%), Nasdaq 26,939.37 (+0.01%), VIX 15.61 (-0.38%)
-- [tradingeconomics.com — 2Y yield](https://tradingeconomics.com/united-states/2-year-note-yield) — 2Y 4.90%
-- [tradingeconomics.com — 10Y yield](https://tradingeconomics.com/united-states/government-bond-yield) — 10Y 5.12%, 5Y 5.00%, 30Y 5.40%
-- [The National News — oil Sep 25](https://www.thenationalnews.com/business/energy/2026/09/25/oil-prices-waver-in-face-of-iran-war-truce-and-houthi-attacks/) — Brent $105.30 (-1.2%), WTI $92.55 (-2.18%), Brent-WTI spread $12.68
-- [riotimesonline.com — Gold & Silver Sep 25](https://www.riotimesonline.com/gold-silver-precious-metals-friday-september-25-2026) — Gold $4,265.09 (-0.55%), Silver $63.60 (-1.10%)
-- [tradingeconomics.com — DXY](https://tradingeconomics.com/dxy:cur) — DXY 101.06 (-0.23%)
-- [tradingeconomics.com — FX](https://tradingeconomics.com/united-states/currency) — EUR/USD 1.1400, USD/JPY 158.19, GBP/USD 1.3237
-- [tradingeconomics.com — Copper](https://tradingeconomics.com/commodity/copper) — Copper $6.69/lb (-0.47%)
-- [tradingeconomics.com — Natural Gas](https://tradingeconomics.com/commodity/natural-gas) — Nat Gas $3.19/MMBtu (-3.38%)
-- [CNBC / Google Finance — GEV](https://www.cnbc.com/quotes/GEV) — GEV $938.04 (+1.42%), range $926.57-$949.51
-- [FX Leaders — NVDA Sep 24](https://www.fxleaders.com/news/2026/09/24/the-nvda-stock-support-comes-under-pressure-after-nvidias-ceo-comments-on-ai/) — NVDA $224.58 recovery
-- [financialcontent.com — LLY Sep 24-25](https://markets.financialcontent.com/stocks/article/stockstory-2026-9-24-eli-lilly-lly-stock-is-up-what-you-need-to-know) — LLY +2.68%, FDA Onswik
-- [convextrade.com — HY OAS](https://convextrade.com/metrics/bamlh0a0hym2) — HY OAS 266bps Sep 21 (most recent confirmed)
-- [CNBC — Fed hike odds / Barr](https://www.cnbc.com/2026/09/23/market-sees-next-fed-hike-in-october-following-barr-comments-hot-inflation.html) — October hike 73% CME FedWatch
-- [investing.com — Durable Goods Sep 25](https://www.investing.com/news/economic-indicators/durable-goods-orders-flatline-missing-forecasts-and-previous-gains-93CH-4917496) — 0.0% vs -0.3% est (beat)
-- [macroradar.io — VIX](https://www.macroradar.io/vix) — VIX 15.61 Sep 2026
+**Sources accessed 2026-09-28:**
+- [Yahoo Finance / GuruFocus — S&P, Dow, Nasdaq, VIX](https://www.gurufocus.com/news/9100038/us-markets-dip-as-nvidia-nvda-climbs-amid-mixed-sentiment-on-september-28-2026) — S&P ~7,710 (-0.41%), Dow ~51,560 (-0.52%), Nasdaq -0.78%, VIX 15.8
+- [tradingeconomics.com — 10Y/30Y yields](https://tradingeconomics.com/united-states/government-bond-yield) — 10Y 5.21%, 30Y 5.49%
+- [TreasuryDirect / FRED — 2Y yield](https://fred.stlouisfed.org/series/DGS2) — 2Y 4.81%
+- [tradingeconomics.com — Brent / WTI](https://tradingeconomics.com/commodity/brent-crude-oil) — Brent $106.89 (+2.46%), WTI $95.11 (+2.92%)
+- [tradingeconomics.com — Gold](https://tradingeconomics.com/commodity/gold) — Gold $4,149.19 (-3.17%)
+- [tradingeconomics.com — DXY](https://tradingeconomics.com/dxy:cur) — DXY 101.11 (+0.08%)
+- [stockanalysis.com / investing.com — GEV](https://stockanalysis.com/stocks/gev/) — GEV $951.78 (prev close $957.63)
+- [Google Finance — MRK](https://www.google.com/finance/quote/MRK:NYSE) — MRK $111.90 (+2.37%)
+- [Yahoo Finance / TipRanks — NVDA, AVGO, AMD](https://www.tipranks.com/news/why-are-semiconductor-stocks-nvidia-avgo-amd-and-mrvl-down-in-pre-market-today-sept-28) — NVDA +3.19% open, AVGO -1.25%, AMD -2.67%
+- [Yahoo Finance / ZeroHedge — NVDA buyback](https://www.zerohedge.com/markets/nvidia-launches-new-system-shut-down-rogue-agents-unveils-150-billion-stock-buyback-largest) — $150B buyback, $235B total, Open Agent Safety Platform
+- [Bloomberg — Trump-Xi tariff deal](https://www.bloomberg.com/news/articles/2026-09-28/us-releases-details-on-30-billion-of-goods-with-tariff-cuts) — $60B non-sensitive goods; soybeans/LNG absent
+- [CNBC — Trump-Xi analysis](https://www.cnbc.com/2026/09/28/trump-xi-summit-tangible-outcomes-us-china-truce.html) — "tangible outcomes needed for truce to hold"
+- [Yahoo Finance / TechCrunch — Oura IPO](https://techcrunch.com/2026/09/21/ouras-2-2b-ipo-is-mostly-a-payday-for-existing-shareholders/) — $15.6B valuation, 4x oversubscribed, Lilly $100M anchor
+- [Fortune — oil price Sep 28](https://fortune.com/article/price-of-oil-09-28-2026/) — Brent $104.46 at 11 AM ET (alternate source; tradingeconomics confirms $106.89)

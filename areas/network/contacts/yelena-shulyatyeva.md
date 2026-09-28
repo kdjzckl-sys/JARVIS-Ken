@@ -29,6 +29,7 @@ email_source: ""
 email_verified: ""
 source_urls:
   - https://www.conference-board.org/research/labor-markets-briefs/jobs-report-insights-june-2026
+headline: "57k, three sectors: late-cycle or not?"
 ---
 
 # Yelena Shulyatyeva
@@ -162,3 +163,25 @@ as a coffee chat that converts to nothing.
   (published 2026-07-02, retrieved 2026-08-09). Full name, exact byline title and a
   verbatim analytical sentence all taken from that single first-party page. No
   contact made.
+
+## Draft - first touch (volume batch, 2026-09-28)
+
+**Subject:** 57k, three sectors: late-cycle or not?
+
+**Personal hook:** Her 2026-07-02 Conference Board jobs brief: weaker-than-consensus 57k, three sectors still driving gains, layoffs concentrated in tech, finance and federal government.
+
+**Hook source:** https://www.conference-board.org/research/labor-markets-briefs/jobs-report-insights-june-2026
+
+**VERIFY:** File stages a LinkedIn note for 2026-10-22 on the same hook; send on one channel only. Address `yshulyatyeva@tcb.org` is recorded against her Conference Board bio PDF but `email_verified` is blank; confirm before sending.
+
+```
+Yelena -
+
+Your July 2 jobs brief called the 57k print weaker than consensus, with three sectors still carrying the monthly gains while layoffs stayed concentrated in tech, finance and federal government.
+
+I'm a second-year Math Finance student at Seton Hall heading toward markets, and I can't decide which way to read that. Is breadth this narrow a late-cycle signal you'd act on by itself, or does it only matter once the revisions confirm it?
+
+A one-line answer is all I'm after.
+
+Kenneth
+```

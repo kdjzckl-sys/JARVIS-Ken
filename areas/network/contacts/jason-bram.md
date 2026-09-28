@@ -31,6 +31,7 @@ blocked_by: aliyah-sahqani.md
 source_urls:
   - https://comptroller.nyc.gov/newsroom/newsletter/new-york-by-the-numbers-monthly-economic-and-fiscal-outlook-no-115-july-2026/
   - https://www.linkedin.com/in/jason-bram-52a53810
+headline: "Manhattan rents, No. 115, and one question"
 ---
 
 # Jason Bram
@@ -134,3 +135,23 @@ None set until `blocked_by: aliyah-sahqani.md` clears.
 - Usable dated hook when the channel resolves: No. 115 reports Manhattan
   **June 2026 rents up nearly 6% year-over-year and roughly 35% above
   pre-pandemic levels**. Anchor to the dated issue, never to "your latest brief."
+
+## Draft - first touch (volume batch, 2026-09-28)
+
+**Subject:** Manhattan rents, No. 115, and one question
+
+**Personal hook:** New York by the Numbers No. 115 (2026-07-15): Manhattan June 2026 rents up nearly 6% Y/Y and ~35% above pre-pandemic; he is the named Director of Economic Research on the masthead.
+
+**Hook source:** https://comptroller.nyc.gov/newsroom/newsletter/new-york-by-the-numbers-monthly-economic-and-fiscal-outlook-no-115-july-2026/ (file: Gate fields + Notes)
+
+**VERIFY:** One door per house. This file is `blocked_by: aliyah-sahqani.md` (Comptroller's office gets exactly one live contact), and jonathan-siegel.md and krista-olson.md were also drafted in this same batch off the same masthead. Send at most ONE of Bram / Siegel / Olson, and only if the Sahqani door is resolved or deliberately overridden. Email is a guessed pattern (single tayodel@ sample).
+
+```
+Jason -
+
+New York by the Numbers No. 115 had Manhattan June rents up nearly 6% year over year and roughly 35% above pre-pandemic levels. I'm a sophomore at Seton Hall studying Math Finance, aiming at a markets seat, and I cover a sector on our student-run fund, so the number I wanted to split was the cause.
+
+How much of that gap does your team put on thin inventory versus return-to-office demand? A two-line answer would be plenty.
+
+Kenneth
+```

@@ -29,6 +29,7 @@ email_source: ""
 email_verified: ""
 source_urls:
   - https://palisadecapital.com/people/michael-chizmar
+headline: "CooperNeff convert arb to the Palisade book"
 ---
 
 # Michael Chizmar
@@ -170,3 +171,21 @@ update on something he suggested, never a new ask.
 - Do not pitch Auctus or Alt. Ego here. This is a recruiting-lane relationship.
 
 > **Tier corrected 2026-09-15 (extro daily pass).** `tier:` was `md`; re-derived to `vp` from the title ALREADY verified in this file — no new guess, no new source. Reason: "Vice President, Convertible Strategies" is a plain VP-band seat: no Head-of, Chief, Partner or desk-head component. See `areas/network/contacts/README.md` §`s-and-t` seniority for the tier definitions.
+
+## Draft - first touch (volume batch, 2026-09-28)
+
+**Subject:** CooperNeff convert arb to the Palisade book
+
+**Personal hook:** Palisade bio: junior trader in the convertible arbitrage group (and risk analyst in equity derivatives) at BNP Paribas/CooperNeff; joined Palisade 2006; now VP, Convertible Strategies, overseeing all convertible securities trading.
+
+**Hook source:** https://palisadecapital.com/people/michael-chizmar (file: Gate fields + Draft evidence)
+
+```
+Michael -
+
+Palisade's bio has you starting as a junior trader in CooperNeff's convertible arbitrage group, joining Palisade in 2006, and now overseeing all of its convertible trading. I'm a Stillman sophomore in Math Finance, class of 2029, and converts are the one desk where the optionality, volatility and credit I'm studying is the job itself.
+
+What did you have to learn on that desk that the math never covered? A couple of lines would be generous, and Fort Lee is close enough that 15 minutes in person is easy on my end.
+
+Kenneth
+```

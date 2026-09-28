@@ -4,3 +4,4 @@
 {"decision": "REFUSED", "reasons": ["not a gate-authorized set: fixture.json. This adapter transmits only files named '*.authorized.json' written by send_gate.py. Run the gate."], "live": false, "ts": "2026-08-23T18:55:48.567905+00:00", "gate_version": 1}
 {"decision": "REFUSED", "reasons": ["authorized set is 120 min old (max 30). Re-run the gate — suppression and cap state may have changed since."], "live": false, "ts": "2026-08-23T18:55:50.228935+00:00", "gate_version": 1}
 {"ts": "2026-09-06T17:48:07.897207+00:00", "decision": "DENY_ALL", "reasons": ["physical_address is unset. CAN-SPAM requires a valid physical postal address in every commercial email. Set it in gate.config.json."], "live": false, "gate_version": 1}
+{"decision": "REFUSED", "reasons": ["physical_address is unset in gate.config.json (CAN-SPAM)"], "live": false, "transport": "cdp", "ts": "2026-09-28T17:02:26.119664+00:00", "gate_version": 1}

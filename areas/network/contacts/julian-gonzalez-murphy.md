@@ -30,6 +30,7 @@ email_verified: ""
 blocked_by: jeff-garofano.md
 source_urls:
   - https://libertystreeteconomics.newyorkfed.org/2026/04/a-closer-look-at-emerging-market-resilience-during-recent-shocks/
+headline: "Core vs Periphery EMs from a country risk seat"
 ---
 
 # Julian Gonzalez-Murphy
@@ -93,3 +94,23 @@ None. He is blocked. No cadence applies to a contact with no live touch.
   "economic policy advisor in the Federal Reserve Bank of New York's Research and
   Statistics Group" — are **senior R&S staff, behind the `will-aarons.md` door**, and
   are recorded here only so a later pass does not re-source them as new.
+
+## Draft - first touch (volume batch, 2026-09-28)
+
+**Subject:** Core vs Periphery EMs from a country risk seat
+
+**Personal hook:** Co-authored 'A Closer Look at Emerging Market Resilience During Recent Shocks' (Liberty Street Economics, 2026-04-09): 22 Core MSCI EMs doubled their share of the world economy over 25 years while 92 Periphery economies stayed stagnant.
+
+**Hook source:** https://libertystreeteconomics.newyorkfed.org/2026/04/a-closer-look-at-emerging-market-resilience-during-recent-shocks/ (file: Gate fields)
+
+**VERIFY:** `blocked_by: jeff-garofano.md` (same Markets Group, one door per group). File designates him the second attempt ONLY if the Garofano thread dies without reply by 2026-11-25, dated no earlier than 2027-01-25. Do not send both. File also says do NOT construct an @ny.frb.org address; the email_pattern is a guess (hyphenated surname handling unverified).
+
+```
+Julian -
+
+The April post you co-wrote splits 22 Core emerging markets from 92 Periphery economies and finds the Core doubled its share of world output over twenty-five years while the Periphery stood still. I'm a Seton Hall sophomore in Math Finance aiming at a markets seat, and that split cuts against treating EM as one trade.
+
+From a country risk seat, does the Core and Periphery line show up in how markets price a shock, or mainly in the growth data? Any short answer helps.
+
+Kenneth
+```

@@ -30,6 +30,7 @@ email_verified: ""
 blocked_by: aliyah-sahqani.md
 source_urls:
   - https://comptroller.nyc.gov/newsroom/newsletter/new-york-by-the-numbers-monthly-economic-and-fiscal-outlook-no-114-june-2026/
+headline: "New York by the Numbers: the analyst's share"
 ---
 
 # Stephen Corson
@@ -71,3 +72,25 @@ Channel is also **unretrieved** for him. Opening this file does not skip that st
 - 2026-08-09 — Sourced from the same first-party masthead as `aliyah-sahqani.md`.
   All five gate fields pass. **Entered gated on one-door-per-house; no draft.** No
   contact made.
+
+## Draft - first touch (volume batch, 2026-09-28)
+
+**Subject:** New York by the Numbers: the analyst's share
+
+**Personal hook:** Listed as Senior Research Analyst on the masthead of the Comptroller's New York by the Numbers (No. 114, June 2026). No finding attributed to him, per the file's quarantine.
+
+**Hook source:** https://comptroller.nyc.gov/newsroom/newsletter/new-york-by-the-numbers-monthly-economic-and-fiscal-outlook-no-114-june-2026/
+
+**VERIFY:** File is `blocked_by: aliyah-sahqani.md` (one door per house at the Comptroller's bureau). Send only if her thread is dead, never both. Email is a pattern guess (`scorson@`).
+
+```
+Stephen -
+
+Your name is on the masthead of New York by the Numbers, the Comptroller's monthly economic and fiscal outlook, as one of the few analyst seats in a list of directors and chiefs.
+
+I study Math Finance at Seton Hall, second year, headed for markets, and I'm curious how a monthly outlook actually gets built. On an issue like No. 114, what does the senior research analyst own: the data, the forecast, or the first draft of the argument?
+
+A line or two back would be plenty.
+
+Kenneth
+```

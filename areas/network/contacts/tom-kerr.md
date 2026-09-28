@@ -30,6 +30,7 @@ channel_checked: 2026-09-22
 source_urls:
   - https://s27.q4cdn.com/906368049/files/News/2026/Zacks_SCR_Research_06242026_DFNS_Kerr.pdf
   - https://scr.zacks.com/research-reports/companies-by-analyst/senior-analyst--Tom-Kerr-CFA/default.aspx
+headline: "DFNS: a DCF with no history to anchor it"
 ---
 
 # Tom Kerr, CFA
@@ -180,3 +181,25 @@ touches that day *or that week* (week of 11-09 holds `annie-seelaus` md,
 `justin-schack` md, `james-pruskowski` md, `erin-lyons` md, `richard-zobkiw` vp
 and `joanna-wang` college). Verified by a per-date and per-week `next_touch`
 sweep across all contact files on 2026-09-22 (`les-00011` / `les-00007`).
+
+## Draft - first touch (volume batch, 2026-09-28)
+
+**Subject:** DFNS: a DCF with no history to anchor it
+
+**Personal hook:** His 2026-06-24 Zacks SCR initiation on T3 Defense (DFNS): summary box shows N/A for 5-yr growth and P/E, yet a $1.50 DCF valuation.
+
+**Hook source:** https://s27.q4cdn.com/906368049/files/News/2026/Zacks_SCR_Research_06242026_DFNS_Kerr.pdf
+
+**VERIFY:** Kenneth must actually open the report before sending; the whole trade is proof-of-reading. Seat title is soft (URL slug only). This supersedes the older in-file draft for the same touch; send one, not both.
+
+```
+Tom -
+
+I read your June 24 initiation on T3 Defense. Every historical growth line and every P/E line in the summary box reads N/A, and the model still lands on $1.50 a share off a DCF.
+
+With no operating history to anchor on, what do you hold fixed, and how much of the value do you let the acquisition pipeline carry?
+
+Context on me: sophomore at Seton Hall, Math Finance, covering a sector on our student-managed fund, so this is the exact problem I'd hit first. Two or three sentences whenever you have them.
+
+Kenneth
+```

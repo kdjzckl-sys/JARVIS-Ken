@@ -30,6 +30,7 @@ email_verified: ""
 blocked_by: owen-engbretson.md
 source_urls:
   - https://libertystreeteconomics.newyorkfed.org/2026/09/are-central-banks-moving-out-of-dollar-assets/
+headline: "Dollar reserves fell to 56%, so who moved?"
 ---
 
 # Sneha Parthasarathy
@@ -151,3 +152,25 @@ reports the aggregate and the tails but not the median.
 - **⛔ Her co-author Oliver Hannaoui is a "former research analyst" on that same post — do not
   contact him.** He is the live example of why a current byline is not evidence of current
   employment at this institution.
+
+## Draft - first touch (volume batch, 2026-09-28)
+
+**Subject:** Dollar reserves fell to 56%, so who moved?
+
+**Personal hook:** Her 2026-09-02 Liberty Street post with Linda Goldberg: reserve share 64% to 56%, but roughly equal numbers of countries added and cut dollars; decline driven by a few large holders.
+
+**Hook source:** https://libertystreeteconomics.newyorkfed.org/2026/09/are-central-banks-moving-out-of-dollar-assets/
+
+**VERIFY:** File is `blocked_by: owen-engbretson.md` (NY Fed R&S one-door rule, two live threads max). Do not send until that block is released. File also says no NY Fed address is published and not to construct one; the `email_pattern` is a guess. Confirm the recipient is the NY Fed Sneha Parthasarathy (common surname).
+
+```
+Sneha -
+
+Your September piece with Linda Goldberg has the dollar's reserve share falling from 64% to 56%, yet roughly equal numbers of countries added and cut dollars. The decline comes from a few large holders, China and Russia leading.
+
+That gap is the part I keep coming back to. Does the median reserve manager's dollar allocation move at all over the decade, or is this almost entirely a story about two or three balance sheets?
+
+I'm a Math Finance sophomore at Seton Hall aiming at markets. Two lines is a complete answer.
+
+Kenneth
+```

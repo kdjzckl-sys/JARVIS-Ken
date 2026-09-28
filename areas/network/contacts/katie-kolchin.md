@@ -30,6 +30,7 @@ email_verified: ""
 source_urls:
   - https://www.sifma.org/news/press-releases/sifmas-katie-kolchin-cfa-appointed-managing-director-equity-and-options-market-structure
   - https://www.sifma.org/research/statistics/research-quarterly-equity-and-related
+headline: "Options ADV +27.3% vs equities +9.9% in 2Q26"
 ---
 
 # Katie Kolchin, CFA
@@ -157,3 +158,23 @@ send a third unprompted message.
 - **Not a STANY conflict.** STANY (Unger, Sellitto, Cody) and SIFMA are different
   organisations with different rosters. But both first touches are association plays
   of a similar shape, so they are spaced: Kolchin 08-19, Unger 08-24.
+
+## Draft - first touch (volume batch, 2026-09-28)
+
+**Subject:** Options ADV +27.3% vs equities +9.9% in 2Q26
+
+**Personal hook:** SIFMA 2Q26 Research Quarterly (2026-07-16): options ADV +27.3% Y/Y vs equity ADV +9.9%; she is staff advisor to both the Equity Markets and Trading Committee and the Listed Options Committee.
+
+**Hook source:** https://www.sifma.org/research/statistics/research-quarterly-equity-and-related + https://www.sifma.org/news/press-releases/sifmas-katie-kolchin-cfa-appointed-managing-director-equity-and-options-market-structure (file: Why this person matters)
+
+**VERIFY:** Hook has a hard stop: if SIFMA's 3Q26 Research Quarterly has published (expected ~mid-October, file says do not send as written past ~2026-10-10), rewrite the numbers off 3Q26. Her live title is 'Managing Director, Head of Equity & Options Market Structure'; the draft deliberately names her committees, not her title. Email is a guessed pattern.
+
+```
+Katie -
+
+SIFMA's 2Q26 Research Quarterly has options ADV up 27.3% year over year against 9.9% for equity volume. You advise both the Equity Markets and Trading Committee and the Listed Options Committee, so you are the one person who hears both rooms react to that gap.
+
+I'm studying Math Finance at Seton Hall, class of 2029, and aiming at a markets seat. Does the divergence change what the equity side argues for, or are those still separate conversations? Two lines would fully answer it.
+
+Kenneth
+```

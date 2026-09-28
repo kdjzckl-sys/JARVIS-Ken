@@ -31,6 +31,7 @@ blocked_by: ""
 source_urls:
   - https://sidoti.com/management
   - https://sidoti.com/
+headline: "Midwest and New York accounts, from 2005 on"
 ---
 
 # Jason Philosophos
@@ -129,3 +130,21 @@ another question in the thread.
 - ⛔ **One door per house — Sidoti & Company.** Others printed on the same management page, **recorded not entered**: Peter Sidoti (Founder, Chairman and CEO), John DeBono (Head of Company Sponsored Research), Bob Power (Senior Advisor / Business Development), Marie Terzuoli (Director of Technology). None enters the CRM until this thread resolves.
 - His page does not state his education, his age, his city, or which accounts he covers. **None of that may appear in a message.**
 - `portal.sidoti.com/analysts` is a client portal. It was not opened and is not a sourcing surface — do not re-run it on a future pass.
+
+## Draft - first touch (volume batch, 2026-09-28)
+
+**Subject:** Midwest and New York accounts, from 2005 on
+
+**Personal hook:** Sidoti management page: started at Sidoti in 2005 as an institutional salesman covering the Midwest and New York; now Head of the Institutional Sales and Marketing teams while still covering accounts.
+
+**Hook source:** https://sidoti.com/management (file: Gate fields)
+
+```
+Jason -
+
+Sidoti's management page has you starting in 2005 as an institutional salesman covering the Midwest and New York, and today heading the institutional sales and marketing teams while still covering accounts yourself. Twenty-one years at one small-cap shop is a path I'd rather hear about from the person who walked it.
+
+I'm a Math Finance sophomore at Seton Hall aiming at sales and trading. What did year one on that territory actually consist of? A short answer is a complete one.
+
+Kenneth
+```

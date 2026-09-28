@@ -29,6 +29,7 @@ email_source: ""
 email_verified: ""
 source_urls:
   - https://simonquickadvisors.com/wp-content/uploads/2026/03/SIMON-QUICK-ADVISORS-LLC-ADV-PART-2B.pdf
+headline: "Seton Hall '76 to HSBC's markets committee"
 ---
 
 # Joseph Belfatto
@@ -97,3 +98,23 @@ Firm switchboard, first-party from the same filing: **(973) 525-1000**, 360 Moun
 
 - Nothing sent, queued, scheduled or automated. No LinkedIn action of any kind was taken to create this file.
 - Send date chosen after a per-date `next_touch` sweep across every contact file (`les-00011`): no other `s-and-t` touch shares this date, and the week it sits in is at the light end of the board.
+
+## Draft - first touch (volume batch, 2026-09-28)
+
+**Subject:** Seton Hall '76 to HSBC's markets committee
+
+**Personal hook:** His own Form ADV Part 2B: Seton Hall BA Economics 1976, HBS MBA 1978, SEVP at HSBC and member of the Executive Committee for Corporate, Investment Banking, and Markets; joined Simon Quick 2007, now Managing Partner.
+
+**Hook source:** https://simonquickadvisors.com/wp-content/uploads/2026/03/SIMON-QUICK-ADVISORS-LLC-ADV-PART-2B.pdf (file: Why this person matters)
+
+**VERIFY:** Email pattern rests on a SINGLE observed sample (spisano@, the CCO); file says confirm via the firm line 973-525-1000 before emailing. Channel of record is LinkedIn.
+
+```
+Mr. Belfatto -
+
+Your Form ADV supplement is how I found you: Seton Hall economics in 1976, Harvard Business School, then HSBC's executive committee for corporate, investment banking and markets before Simon Quick. I'm a Stillman sophomore in Math Finance, class of 2029, aiming at a markets desk, and you are the only Seton Hall graduate I've found who sat on a committee like that.
+
+What did the markets side teach you that you still use on the wealth side? Two sentences would more than answer it.
+
+Kenneth
+```
