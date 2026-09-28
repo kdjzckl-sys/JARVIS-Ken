@@ -57,8 +57,12 @@ CONFIG = HERE / "gate.config.json"
 VENV_PY = Path(r"C:\Users\lionelke\browser-use-agent\.venv\Scripts\python.exe")
 WORK = REPO / "runtime" / "autosend"
 
-OPT_OUT_RE = re.compile(r"\b(unsubscribe|remove me|take me off|stop emailing|not interested|"
-                        r"do not (contact|email)|don't (contact|email)|^stop\b)", re.I)
+# Tuned for recall: a missed opt-out is a CAN-SPAM breach, a false one only
+# costs a lead (Ultron P2 2026-09-28 found "please stop", "remove us", "unsub",
+# "no thanks" slipping through).
+OPT_OUT_RE = re.compile(r"\b(unsub\w*|remove (me|us)|take (me|us) off|stop (emailing|contacting|sending)|"
+                        r"please stop|not interested|no thanks|no thank you|do not (contact|email)|"
+                        r"don'?t (contact|email)|opt(ed)?[- ]?out|stop)\b", re.I)
 
 
 def today() -> str:
@@ -101,7 +105,9 @@ def sent_addresses() -> dict[str, dict]:
             r = json.loads(line)
         except Exception:
             continue
-        if r.get("decision") in ("SENT", "UNCONFIRMED") and r.get("to"):
+        # CLICKING = a Send click may have happened. Treat it as emailed, forever:
+        # the double-send is the worse failure (Ultron P1-1 2026-09-28).
+        if r.get("decision") in ("CLICKING", "SENT", "UNCONFIRMED") and r.get("to"):
             out[str(r["to"]).lower()] = r
     return out
 
@@ -133,7 +139,9 @@ def cmd_run(a) -> int:
         return 2
     src = Path(a.outbox)
     ob = json.loads(src.read_text(encoding="utf-8-sig"))
-    batch = str(ob.get("batch_id") or src.stem)
+    # batch_id becomes a filename: a '../' in it could overwrite any .json in the
+    # repo (Ultron P2 2026-09-28). Keep it to a plain slug.
+    batch = re.sub(r"[^A-Za-z0-9._-]+", "-", str(ob.get("batch_id") or src.stem)).strip(".-")[:80] or "batch"
     already, supp = sent_addresses(), suppressed()
     replied = replied_companies()
     titles = deal_titles()
@@ -158,21 +166,54 @@ def cmd_run(a) -> int:
         return 0
 
     WORK.mkdir(parents=True, exist_ok=True)
-    out = WORK / f"{batch}.json"
+    out = (WORK / f"{batch}.json").resolve()
+    if out.parent != WORK.resolve():
+        print("REFUSED: batch path escapes runtime/autosend.")
+        return 2
+
+    # One run at a time (Ultron P1-2). A lock older than any possible run is a crash.
+    lock = WORK / ".lock"
+    try:
+        if lock.exists() and dt.datetime.now().timestamp() - lock.stat().st_mtime > 5 * 3600:
+            lock.unlink()
+        fd = os.open(lock, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+        os.write(fd, str(os.getpid()).encode())
+        os.close(fd)
+    except FileExistsError:
+        print(f"REFUSED: another auto-send run holds {lock}.")
+        return 2
+    try:
+        return _transmit(a, batch, out, keep, titles)
+    finally:
+        lock.unlink(missing_ok=True)
+
+
+def _transmit(a, batch: str, out: Path, keep: list[dict], titles: dict) -> int:
     out.write_text(json.dumps({"batch_id": batch, "messages": keep}, indent=2, ensure_ascii=False),
                    encoding="utf-8")
+    auth = out.with_suffix(".authorized.json")
+    # A denied run must never fall through to the PREVIOUS approval (Ultron P1-2).
+    auth.unlink(missing_ok=True)
+    started = dt.datetime.now(dt.timezone.utc)
 
     gate = [sys.executable, str(HERE / "send_gate.py"), "authorize", "--outbox", str(out)]
     if a.live:
         gate.append("--live")
-    print(subprocess.run(gate, capture_output=True, text=True, encoding="utf-8").stdout)
-    auth = out.with_suffix(".authorized.json")
-    if not a.live or not auth.exists():
-        print("no live authorized set; stopping before transport.")
+    g = subprocess.run(gate, capture_output=True, text=True, encoding="utf-8", timeout=300)
+    print(g.stdout, g.stderr)
+    if not a.live:
+        print("dry run: stopping before transport.")
         return 0
+    if g.returncode != 0 or not auth.exists():
+        print(f"gate did not authorize (exit {g.returncode}); stopping before transport.")
+        return 2
+    stamp = json.loads(auth.read_text(encoding="utf-8")).get("authorized_at", "")
+    if not stamp or dt.datetime.fromisoformat(stamp) < started:
+        print("authorized set predates this run; refusing it.")
+        return 2
 
     tx = [str(VENV_PY), str(HERE / "send_cdp.py"), "--authorized", str(auth), "--live"]
-    p = subprocess.run(tx, capture_output=True, text=True, encoding="utf-8")
+    p = subprocess.run(tx, capture_output=True, text=True, encoding="utf-8", timeout=5 * 3600)
     print(p.stdout, p.stderr)
 
     receipt = auth.with_name(auth.name.replace(".authorized.json", ".sent.json"))

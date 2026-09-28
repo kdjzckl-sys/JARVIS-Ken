@@ -1,0 +1,143 @@
+{
+  "generated": "2026-09-28T13:38:59",
+  "why": "Held back by os/career/outreach. Rewrite the draft in the contact file, re-run `st_line.py queue`, then `gmail`.",
+  "blocked": [
+    {
+      "id": "aidan-kelly",
+      "level": "analyst",
+      "mass": 43.6,
+      "boilerplate_share": 23.7,
+      "signal": 78.8,
+      "fixes": [
+        "CLICHE (7 publishers teach it): \"15 min\" -- THE most standardized sentence in the entire corpus -- every source read asks for time in minutes. Ask a question they can answer in one line instead; the call is what they offer you, not what you request.",
+        "LENGTH (hard fail): 101 words, cap 100. Reply rate falls monotonically with length in the one measured dataset there is (n=6337) -- cut 1 words."
+      ]
+    },
+    {
+      "id": "blake-gwinn",
+      "level": "md",
+      "mass": 14.4,
+      "boilerplate_share": 27.0,
+      "signal": 83.8,
+      "fixes": [
+        "BOILERPLATE: 27% of this message is shared verbatim with the rest of the batch. Rewrite the shared credential sentence per person, or cut it.",
+        "LENGTH (hard fail): 104 words, cap 100. Reply rate falls monotonically with length in the one measured dataset there is (n=6337) -- cut 4 words."
+      ]
+    },
+    {
+      "id": "dirk-willer",
+      "level": "md",
+      "mass": 12.8,
+      "boilerplate_share": 27.1,
+      "signal": 40.0,
+      "fixes": [
+        "ASK: no ask detected -- the recipient does not know what to do",
+        "BOILERPLATE: 27% of this message is shared verbatim with the rest of the batch. Rewrite the shared credential sentence per person, or cut it."
+      ]
+    },
+    {
+      "id": "ibrahima-diagne",
+      "level": "analyst",
+      "mass": 12.6,
+      "boilerplate_share": 14.6,
+      "signal": 58.8,
+      "fixes": [
+        "ANCHOR (hard fail): nothing here is true only of this person. Add one retrieved, checkable fact about their desk, product or published work -- or do not send it."
+      ]
+    },
+    {
+      "id": "ivan-sirotkin",
+      "level": "analyst",
+      "mass": 31.5,
+      "boilerplate_share": 13.1,
+      "signal": 40.0,
+      "fixes": [
+        "ASK: no ask detected -- the recipient does not know what to do",
+        "CLICHE (4 publishers teach it): \"\" -- the DOMINANT subject pattern in the corpus -- school + class year + intent. It tells the recipient which pile you are in before they open it. Put the substance of the question in the subject instead and leave the school to the signature."
+      ]
+    },
+    {
+      "id": "jeff-garofano",
+      "level": "associate",
+      "mass": 8.4,
+      "boilerplate_share": 9.6,
+      "signal": 15.0,
+      "fixes": [
+        "ASK: no ask detected -- the recipient does not know what to do",
+        "ANCHOR (hard fail): nothing here is true only of this person. Add one retrieved, checkable fact about their desk, product or published work -- or do not send it."
+      ]
+    },
+    {
+      "id": "jonathan-siegel",
+      "level": "md",
+      "mass": 5.6,
+      "boilerplate_share": 6.5,
+      "signal": 58.8,
+      "fixes": [
+        "ANCHOR (hard fail): nothing here is true only of this person. Add one retrieved, checkable fact about their desk, product or published work -- or do not send it."
+      ]
+    },
+    {
+      "id": "matthew-raskin",
+      "level": "md",
+      "mass": 9.2,
+      "boilerplate_share": 7.1,
+      "signal": 59.4,
+      "fixes": [
+        "ANCHOR (hard fail): nothing here is true only of this person. Add one retrieved, checkable fact about their desk, product or published work -- or do not send it."
+      ]
+    },
+    {
+      "id": "robert-teeter",
+      "level": "md",
+      "mass": 10.1,
+      "boilerplate_share": 19.3,
+      "signal": 58.8,
+      "fixes": [
+        "ANCHOR (hard fail): nothing here is true only of this person. Add one retrieved, checkable fact about their desk, product or published work -- or do not send it."
+      ]
+    },
+    {
+      "id": "samir-patel",
+      "level": "unknown",
+      "mass": 14.8,
+      "boilerplate_share": 25.0,
+      "signal": 59.4,
+      "fixes": [
+        "ANCHOR (hard fail): nothing here is true only of this person. Add one retrieved, checkable fact about their desk, product or published work -- or do not send it.",
+        "BOILERPLATE: 25% of this message is shared verbatim with the rest of the batch. Rewrite the shared credential sentence per person, or cut it."
+      ]
+    },
+    {
+      "id": "tom-kerr",
+      "level": "analyst",
+      "mass": 6.8,
+      "boilerplate_share": 5.3,
+      "signal": 58.8,
+      "fixes": [
+        "ANCHOR (hard fail): nothing here is true only of this person. Add one retrieved, checkable fact about their desk, product or published work -- or do not send it."
+      ]
+    },
+    {
+      "id": "will-aarons",
+      "level": "analyst",
+      "mass": 0.7,
+      "boilerplate_share": 2.1,
+      "signal": 58.8,
+      "fixes": [
+        "ANCHOR (hard fail): nothing here is true only of this person. Add one retrieved, checkable fact about their desk, product or published work -- or do not send it."
+      ]
+    },
+    {
+      "id": "yelena-shulyatyeva",
+      "level": "unknown",
+      "mass": 5.0,
+      "boilerplate_share": 0.0,
+      "signal": 58.8,
+      "fixes": [
+        "FATAL (channel_migration): \"signal\" -- asks the recipient to move off their firm's archived channel -- the exact off-channel fact pattern behind $2bn+ in SEC penalties. Corporate email is the SAFE channel for them; never offer an alternative to it.",
+        "ANCHOR (hard fail): nothing here is true only of this person. Add one retrieved, checkable fact about their desk, product or published work -- or do not send it."
+      ]
+    }
+  ]
+}

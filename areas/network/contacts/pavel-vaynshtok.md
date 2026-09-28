@@ -32,6 +32,7 @@ source_urls:
   - https://www.sqa-us.org/leadership
   - https://jlem.com/
 headline: "A Florham Park question from a Seton Hall '29"
+queued_at: "2026-09-28"
 ---
 
 # Pavel Vaynshtok

@@ -1,40 +1,42 @@
 #!/usr/bin/env python3
 """Gmail-over-CDP transport: sends gate-authorized Auctus mail from
-kenneth.lionel73@gmail.com by driving the logged-in browser-use Chrome profile.
+kenneth.lionel73@gmail.com by driving the browser-use Chrome profile.
 
 Why this exists: Kenneth, 2026-09-28, ruled that auto-send is acceptable and
 that the mailbox is kenneth.lionel73@gmail.com driven through the headless
 browser profile, with no app password (decisions/2026-09-28-auctus-email-auto-send.md).
 send_gmail.py (SMTP + app password) is therefore not the transport.
 
-This adapter DECIDES NOTHING. send_gate.py authorizes; this transmits exactly
-the authorized set or refuses. It shares send_gmail.py's contract and reuses
-its checks: only '*.authorized.json', max 30 minutes old, killswitch re-read
-before every message, idempotent receipt, every outcome in audit.jsonl.
+TRUST MODEL (rebuilt after Ultron's 2026-09-28 NO-GO,
+JARVIS/wiki/raw/agents/ultron/2026-09-28-auctus-autosend-cdp.md):
 
-Checks this transport adds, because a browser is not an SMTP login:
-  * ACCOUNT CHECK. Before any send, the Gmail tab must show the configured
-    sender_identity. The profile directory could hold another account; a
-    mismatch refuses the whole batch.
-  * RECIPIENT + SUBJECT CHECK, per message, in the compose window itself: the
-    To chip must carry exactly the authorized address and the subject box
-    exactly the authorized subject. Otherwise that message is not sent.
-  * SENT-FOLDER RECONCILE. A clicked Send button is a proxy (the draft driver
-    reported 8/8 ok with 2 landed). Only messages found in the Sent folder
-    are receipted as sent; anything else is recorded UNCONFIRMED and stays
-    out of the receipt, so a re-run would retry it.
-    Double-send risk is the reverse failure, so an UNCONFIRMED message is
-    NOT retried automatically: it is written to the receipt's `unconfirmed`
-    list, and a re-run skips it until a human clears it.
-  * SEND WINDOW + HUMAN PACING. Weekdays 08:30-17:30 America/New_York only,
-    45-150s jittered gaps. 25 emails at 3 a.m., four seconds apart, reads as
-    a tool, and "can't read like AI" covers timing as much as prose.
+  * P0-1: the authorized set is NOT trusted. The SMTP transport had a secret
+    (the app password) that agents did not hold; this one drives a logged-in
+    session, so a hand-made '*.authorized.json' would otherwise be a full send
+    capability. Every message is re-run through the gate's own checks (lead
+    provenance, suppression, CAN-SPAM, guessed patterns) and the human-voice
+    rule immediately before it is sent. The daily cap is re-counted from
+    transport records that actually went out (CLICKING/SENT/UNCONFIRMED), not
+    from gate ALLOWs. There is no flag that skips the send window.
+  * P1-1: a CLICKING record is written to the audit log AND the receipt
+    (atomically) BEFORE the Send click. A crash, kill or reconcile failure
+    after a click can therefore never lead to a second send: every later run
+    treats CLICKING as already emailed.
+  * P1-3: the transport launches its OWN Chrome for each batch, on a random
+    port chosen by Chrome (--remote-debugging-port=0, read back from the
+    profile's DevToolsActivePort file that this process's Chrome wrote), with
+    no --remote-allow-origins, and kills it when the batch ends. It never
+    attaches to a Chrome someone else left listening on 9222. If the profile is
+    already open in another Chrome, it refuses.
+
+Per message, in the compose window itself: the To field must hold EXACTLY the
+authorized address and nothing else; the subject box must match; the body in
+the editor must contain the physical address and the opt-out line. Otherwise
+it is not sent. After the batch, the Sent folder is the fact: a click only
+counts as SENT once the subject is found there.
 
 Run with the browser-use venv (it has `websockets`):
   C:\\Users\\lionelke\\browser-use-agent\\.venv\\Scripts\\python.exe bin/outbound/send_cdp.py --authorized <f.authorized.json> [--live]
-
-Chrome must be up with the profile and debug port (the script prints the
-command if it is not).
 """
 
 from __future__ import annotations
@@ -46,7 +48,9 @@ import json
 import os
 import random
 import re
+import subprocess
 import sys
+import time
 import urllib.parse
 import urllib.request
 from pathlib import Path
@@ -54,6 +58,8 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import send_gmail as sg  # noqa: E402  (shared contract: config, authorized set, audit, receipt)
+import send_gate as gate  # noqa: E402  (the gate's own checks, re-run per message)
+from human_voice import MAX_BATCH_SHARE, batch_boilerplate, check_voice  # noqa: E402
 
 try:
     import websockets
@@ -66,12 +72,18 @@ for _s in (sys.stdout, sys.stderr):
     except Exception:
         pass
 
-CDP = "http://127.0.0.1:9222"
 # The system proxy intercepts localhost; an explicit empty ProxyHandler is the
 # only reliable way to reach the debug port on this box.
 OPENER = urllib.request.build_opener(urllib.request.ProxyHandler({}))
 PROFILE_DIR = Path(r"C:\Users\lionelke\browser-use-agent\profiles\kenneth-lionel73")
+CHROME = Path(r"C:\Program Files\Google\Chrome\Application\chrome.exe")
+CDP = ""  # set by launch_chrome(); never a fixed port
 
+WINDOW = (dt.time(8, 30), dt.time(17, 30))
+GAP_SEC = (45, 150)
+WS_TIMEOUT = 30
+# Transport records that mean "this address may have received mail".
+TX_DECISIONS = ("CLICKING", "SENT", "UNCONFIRMED")
 
 
 def _nth_sunday(year: int, month: int, n: int) -> dt.date:
@@ -89,8 +101,10 @@ def to_eastern(t: dt.datetime) -> dt.datetime:
     off = -4 if start <= u < end else -5
     return u.astimezone(dt.timezone(dt.timedelta(hours=off)))
 
-WINDOW = (dt.time(8, 30), dt.time(17, 30))
-GAP_SEC = (45, 150)
+
+def in_window(now: dt.datetime | None = None) -> bool:
+    t = to_eastern(now or dt.datetime.now(dt.timezone.utc))
+    return t.weekday() < 5 and WINDOW[0] <= t.time() <= WINDOW[1]
 
 
 def http(method: str, path: str, timeout: int = 25) -> str:
@@ -98,12 +112,7 @@ def http(method: str, path: str, timeout: int = 25) -> str:
     return OPENER.open(req, timeout=timeout).read().decode("utf-8", "replace")
 
 
-def in_window(now: dt.datetime | None = None) -> bool:
-    t = to_eastern(now or dt.datetime.now(dt.timezone.utc))
-    return t.weekday() < 5 and WINDOW[0] <= t.time() <= WINDOW[1]
-
-
-def preflight(requested_live: bool, ignore_window: bool = False) -> tuple[bool, list[str]]:
+def preflight(requested_live: bool) -> tuple[bool, list[str]]:
     blockers: list[str] = []
     if not requested_live:
         blockers.append("--live not passed")
@@ -113,9 +122,93 @@ def preflight(requested_live: bool, ignore_window: bool = False) -> tuple[bool, 
         blockers.append("killswitch present")
     if websockets is None:
         blockers.append("websockets missing (run with browser-use-agent\\.venv python)")
-    if not ignore_window and not in_window():
+    if not in_window():
         blockers.append("outside send window (weekdays 08:30-17:30 ET)")
     return (not blockers), blockers
+
+
+# ------------------------------------------------------------ P0-1 re-verify
+
+def transported_today() -> int:
+    """Messages that may actually have gone out today, from transport records."""
+    n, stamp = 0, sg.now().date().isoformat()
+    if not sg.AUDIT_LOG.exists():
+        return 0
+    for line in sg.AUDIT_LOG.read_text(encoding="utf-8").splitlines():
+        try:
+            r = json.loads(line)
+        except Exception:
+            n += 1  # unparseable counts against the cap
+            continue
+        if r.get("decision") == "CLICKING" and str(r.get("ts", "")).startswith(stamp):
+            n += 1
+    return n
+
+
+def reverify(messages: list[dict], exclude: Path) -> tuple[list[dict], list[tuple[dict, list[str]]]]:
+    """Re-run the gate's checks and the voice rule on every message. The
+    authorized file proves nothing on its own. History excludes this batch's
+    own file, or every message would match itself."""
+    cfg = gate.load_config()                       # raises Denied on null address
+    suppressed = gate.load_suppression()
+    verified = gate.load_verified_recipients("auctus")
+    addr = str(cfg.get("physical_address") or "")
+    shares = batch_boilerplate([str(m.get("body", "")) for m in messages], addr,
+                               history=gate.recent_bodies(exclude=exclude))
+    ok: list[dict] = []
+    bad: list[tuple[dict, list[str]]] = []
+    for i, m in enumerate(messages):
+        if not isinstance(m, dict):
+            bad.append(({}, ["not an object"]))
+            continue
+        allowed, reasons, _ = gate.check_message(m, i, cfg, suppressed, verified)
+        voice = check_voice(str(m.get("subject", "")), str(m.get("body", "")), addr)
+        if shares[i] > MAX_BATCH_SHARE:
+            voice.append(f"{shares[i]:.0%} shared with this batch or recent batches")
+        if allowed and not voice:
+            ok.append(m)
+        else:
+            bad.append((m, reasons + [f"reads like AI: {v}" for v in voice]))
+    return ok, bad
+
+
+# ------------------------------------------------------------ P1-3 own Chrome
+
+def launch_chrome(headed: bool = False) -> subprocess.Popen:
+    global CDP
+    port_file = PROFILE_DIR / "DevToolsActivePort"
+    try:
+        port_file.unlink()
+    except FileNotFoundError:
+        pass
+    args = [str(CHROME), f"--user-data-dir={PROFILE_DIR}", "--remote-debugging-port=0",
+            "--no-first-run", "--no-default-browser-check", "about:blank"]
+    if not headed:
+        args.insert(1, "--headless=new")
+    proc = subprocess.Popen(args, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    for _ in range(40):
+        time.sleep(0.5)
+        if proc.poll() is not None:
+            raise sg.Refused("Chrome exited at launch: the profile is probably open in another "
+                             "Chrome. Close it (including any window started on port 9222) and re-run.")
+        if port_file.exists():
+            first = port_file.read_text(encoding="utf-8").splitlines()[:1]
+            if first and first[0].strip().isdigit():
+                CDP = f"http://127.0.0.1:{int(first[0])}"
+                json.loads(http("GET", "/json/version", timeout=6))
+                return proc
+    proc.kill()
+    raise sg.Refused("Chrome did not publish a DevTools port within 20s; refusing.")
+
+
+def stop_chrome(proc: subprocess.Popen | None) -> None:
+    if proc is None:
+        return
+    try:
+        subprocess.run(["taskkill", "/PID", str(proc.pid), "/T", "/F"],
+                       capture_output=True, timeout=20)
+    except Exception:
+        proc.kill()
 
 
 class Page:
@@ -127,7 +220,7 @@ class Page:
         mid = self.i
         await self.ws.send(json.dumps({"id": mid, "method": method, "params": params or {}}))
         while True:
-            m = json.loads(await self.ws.recv())
+            m = json.loads(await asyncio.wait_for(self.ws.recv(), WS_TIMEOUT))
             if m.get("method") == "Runtime.executionContextCreated":
                 self.ctx.append(m["params"]["context"])
             if m.get("id") == mid:
@@ -158,11 +251,11 @@ def close_tab(tid: str) -> None:
 
 
 async def signed_in_as() -> str:
-    """The account Gmail shows in this profile, read from the tab title
+    """The account Gmail shows, read from the tab title
     ('Inbox (3) - someone@gmail.com - Gmail')."""
     tid, wsurl = await open_tab("https://mail.google.com/mail/u/0/#inbox")
     try:
-        async with websockets.connect(wsurl, max_size=None, open_timeout=30) as ws:
+        async with websockets.connect(wsurl, max_size=None, open_timeout=WS_TIMEOUT) as ws:
             p = Page(ws)
             for _ in range(20):
                 await asyncio.sleep(1.5)
@@ -179,13 +272,14 @@ PROBE = ("(function(){try{var ce=document.querySelector("
          "'[contenteditable=\"true\"],[contenteditable=\"plaintext-only\"]');"
          "return (!!ce||document.designMode==='on');}catch(e){return false}})()")
 
-
-def verify_expr(to: str, subject: str) -> str:
-    return ("(function(){var s=document.querySelector('input[name=\"subjectbox\"]');"
-            "var chips=[].slice.call(document.querySelectorAll('[data-hovercard-id]'))"
-            ".map(function(x){return (x.getAttribute('data-hovercard-id')||'').toLowerCase();});"
-            "return {subject:s?s.value:null, chips:chips};})()")
-
+# Every recipient chip in the compose dialog (To, Cc and Bcc all render as
+# [data-hovercard-id] chips inside the dialog), plus the subject box.
+FIELDS = ("(function(){var d=document.querySelector('[role=\"dialog\"]')||document;"
+          "var s=d.querySelector('input[name=\"subjectbox\"]');"
+          "var chips=[].slice.call(d.querySelectorAll('[data-hovercard-id]'))"
+          ".map(function(x){return (x.getAttribute('data-hovercard-id')||'').toLowerCase();})"
+          ".filter(function(x){return x.indexOf('@')>0;});"
+          "return {subject:s?s.value:null, chips:chips};})()")
 
 CLICK_SEND = r"""(function(){
   var b=document.querySelector('[role="button"][aria-label^="Send"]');
@@ -193,12 +287,16 @@ CLICK_SEND = r"""(function(){
   b.click();return'clicked';})()"""
 
 
-async def send_one(m: dict) -> dict:
+def _squash(s: str) -> str:
+    return " ".join(s.split()).lower()
+
+
+async def send_one(m: dict, address: str, before_click) -> dict:
     url = "https://mail.google.com/mail/u/0/?" + urllib.parse.urlencode(
         {"view": "cm", "tf": "1", "to": m["to"], "su": m["subject"]})
     tid, wsurl = await open_tab(url)
     try:
-        async with websockets.connect(wsurl, max_size=None, open_timeout=30) as ws:
+        async with websockets.connect(wsurl, max_size=None, open_timeout=WS_TIMEOUT) as ws:
             p = Page(ws)
             await p.cmd("Runtime.enable")
             for _ in range(30):
@@ -207,12 +305,12 @@ async def send_one(m: dict) -> dict:
                 await asyncio.sleep(1)
             await asyncio.sleep(2)
 
-            v = await p.ev(verify_expr(m["to"], m["subject"])) or {}
+            v = await p.ev(FIELDS) or {}
             if (v.get("subject") or "").strip() != m["subject"].strip():
                 return {"status": "not-sent", "why": f"subject box mismatch: {v.get('subject')!r}"}
-            chips = [c for c in (v.get("chips") or []) if c]
-            if m["to"].lower() not in chips:
-                return {"status": "not-sent", "why": f"To chip mismatch: {chips}"}
+            chips = sorted(set(c for c in (v.get("chips") or []) if c))
+            if chips != [m["to"].lower()]:
+                return {"status": "not-sent", "why": f"recipients are not exactly the one authorized address: {chips}"}
 
             target = None
             for c in p.ctx:
@@ -227,19 +325,20 @@ async def send_one(m: dict) -> dict:
                    "||document.body;ce.focus();"
                    "document.execCommand('insertText',false,%s);"
                    "return (ce.innerText||'');})()" % json.dumps(m["body"]))
-            filled = await p.ev(inj, target) or ""
-            # The body must be in the editor before Send. Compare on a prefix of
-            # words so Gmail's own whitespace handling does not fail a real fill.
-            want = " ".join(m["body"].split())[:60]
-            if want not in " ".join(filled.split()):
+            filled = _squash(await p.ev(inj, target) or "")
+            # The whole body must be in the editor, and the CAN-SPAM footer with it.
+            if _squash(m["body"])[:60] not in filled:
                 return {"status": "not-sent", "why": "body did not land in the editor"}
+            if _squash(address) not in filled or "reply stop" not in filled:
+                return {"status": "not-sent", "why": "compliance footer missing in the editor"}
 
             await asyncio.sleep(random.uniform(2, 5))
             if sg.KILLSWITCH.exists():
                 return {"status": "not-sent", "why": "killswitch appeared before Send"}
+            before_click(m)            # P1-1: durable record BEFORE the click
             clicked = await p.ev(CLICK_SEND)
             if clicked != "clicked":
-                return {"status": "not-sent", "why": clicked}
+                return {"status": "click-failed", "why": clicked}
             for _ in range(20):
                 await asyncio.sleep(1)
                 if await p.ev("!!document.querySelector('input[name=\"subjectbox\"]')") is False:
@@ -253,7 +352,7 @@ async def send_one(m: dict) -> dict:
 async def sent_folder_subjects() -> list[str]:
     tid, wsurl = await open_tab("https://mail.google.com/mail/u/0/#sent")
     try:
-        async with websockets.connect(wsurl, max_size=None, open_timeout=30) as ws:
+        async with websockets.connect(wsurl, max_size=None, open_timeout=WS_TIMEOUT) as ws:
             p = Page(ws)
             expr = ("(function(){return [].slice.call(document.querySelectorAll('tr.zA'))"
                     ".map(function(x){var s=x.querySelector('.bog');return s?s.innerText:'';});})()")
@@ -271,23 +370,27 @@ def norm(s: str) -> str:
     return re.sub(r"\W+", " ", s).strip().lower()
 
 
+# ------------------------------------------------------------ receipt (atomic)
+
 def load_receipt(path: Path) -> dict:
     rp = sg.receipt_path(path)
     if not rp.exists():
-        return {"sent": [], "unconfirmed": []}
+        return {"sent": [], "unconfirmed": [], "clicking": []}
     try:
         data = json.loads(rp.read_text(encoding="utf-8-sig"))
     except Exception:
         raise sg.Refused(f"receipt exists but is unreadable: {rp}. Refusing to re-send.")
-    data.setdefault("sent", [])
-    data.setdefault("unconfirmed", [])
+    for k in ("sent", "unconfirmed", "clicking"):
+        data.setdefault(k, [])
     return data
 
 
 def write_receipt(path: Path, batch_id: str, data: dict) -> Path:
     rp = sg.receipt_path(path)
-    rp.write_text(json.dumps({"batch_id": batch_id, "transport": "cdp", **data},
-                             indent=2, ensure_ascii=False), encoding="utf-8")
+    tmp = rp.with_suffix(".tmp")
+    tmp.write_text(json.dumps({**data, "batch_id": batch_id, "transport": "cdp"},
+                              indent=2, ensure_ascii=False), encoding="utf-8")
+    os.replace(tmp, rp)
     return rp
 
 
@@ -298,105 +401,124 @@ async def run(args) -> int:
         path = sg.REPO / path
     batch_id, messages = sg.load_authorized(path)
     rec = load_receipt(path)
-    skip = {str(r["to"]).lower() for r in rec["sent"] + rec["unconfirmed"]}
-    is_live, blockers = preflight(args.live, args.ignore_window)
+    skip = {str(r["to"]).lower() for k in ("sent", "unconfirmed", "clicking") for r in rec[k]}
+    is_live, blockers = preflight(args.live)
+
+    # P0-1: nothing in the authorized file is trusted until it passes again.
+    good, bad = reverify([m for m in messages if str(m.get("to", "")).lower() not in skip], path)
+    for m, reasons in bad:
+        sg.audit({"batch": batch_id, "decision": "REVERIFY_DENY", "to": m.get("to"),
+                  "live": False, "reasons": reasons, "transport": "cdp"})
 
     print(f"batch     : {batch_id}")
-    print(f"sender    : {cfg['sender_identity']}  (Gmail over CDP)")
-    print(f"messages  : {len(messages)}  (skipping {len(skip)} already sent/unconfirmed)")
+    print(f"sender    : {cfg['sender_identity']}  (Gmail over CDP, own Chrome per batch)")
+    print(f"messages  : {len(messages)}  skip {len(skip)} already transported, "
+          f"{len(bad)} failed re-verification, {len(good)} to send")
+    for m, reasons in bad:
+        print(f"  DENIED {m.get('to')}: {'; '.join(reasons)}")
     print(f"mode      : {'LIVE' if is_live else 'DRY RUN'}")
     for b in blockers:
         print(f"  dry-run because: {b}")
 
-    todo = [m for m in messages if str(m.get("to", "")).lower() not in skip]
+    cap_left = max(0, int(cfg.get("daily_cap", 0)) - transported_today())
+    todo = good[:cap_left]
+    if len(good) > cap_left:
+        print(f"daily cap : {cap_left} left today; holding {len(good) - cap_left} for tomorrow")
     if not todo:
-        print("nothing left to send.")
+        print("nothing to send.")
         return 0
     if not is_live:
         for m in todo:
             print(f"  WOULD SEND -> {m['to']}  |  {m['subject']}")
-        print("\ndry run: no browser touched, nothing transmitted.")
+        print("\ndry run: no browser launched, nothing transmitted.")
         return 0
 
-    try:
-        json.loads(http("GET", "/json/version", timeout=6))
-    except Exception:
-        raise sg.Refused(
-            "CDP not reachable on 127.0.0.1:9222. Start Chrome with:\n"
-            f'  chrome.exe --user-data-dir="{PROFILE_DIR}" --remote-debugging-port=9222 '
-            "--remote-allow-origins=*")
-
-    who = await signed_in_as()
-    if who != cfg["sender_identity"].lower():
-        raise sg.Refused(f"profile is signed in as {who or 'nobody'!r}, not "
-                         f"{cfg['sender_identity']!r}. Refusing the batch.")
-    print(f"account   : {who} (verified)")
-
-    clicked: list[dict] = []
-    for i, m in enumerate(todo):
-        if sg.KILLSWITCH.exists() or not in_window() and not args.ignore_window:
-            why = "killswitch" if sg.KILLSWITCH.exists() else "send window closed"
-            print(f"stopping mid-batch: {why}")
-            sg.audit({"batch": batch_id, "decision": "ABORT", "live": True, "reasons": [why]})
-            break
-        try:
-            res = await send_one(m)
-        except Exception as exc:
-            res = {"status": "not-sent", "why": repr(exc)}
-        if res["status"] == "clicked":
-            clicked.append({**m, "_clicked_at": sg.now().isoformat()})
-            print(f"  clicked send -> {m['to']}")
-        else:
-            sg.audit({"batch": batch_id, "decision": "SEND_FAILED", "to": m["to"],
-                      "lead": m.get("lead_slug"), "live": True, "reasons": [res.get("why", "")],
-                      "transport": "cdp"})
-            print(f"  NOT SENT -> {m['to']}: {res.get('why')}", file=sys.stderr)
-        if i < len(todo) - 1:
-            await asyncio.sleep(random.uniform(*GAP_SEC))
-
-    if not clicked:
-        print("\nnothing was clicked; receipt unchanged.")
-        return 1
-
-    # Reconcile against the Sent folder. The folder is the fact.
-    await asyncio.sleep(5)
-    sent_subjects = {norm(s) for s in await sent_folder_subjects()}
-    confirmed, unconfirmed = [], []
-    for m in clicked:
+    def before_click(m: dict) -> None:
         row = {"to": m["to"], "subject": m["subject"], "lead": m.get("lead_slug"),
-               "ts": m["_clicked_at"]}
-        (confirmed if norm(m["subject"]) in sent_subjects else unconfirmed).append(row)
-    for r in confirmed:
-        sg.audit({"batch": batch_id, "decision": "SENT", "to": r["to"], "lead": r["lead"],
-                  "live": True, "reasons": [], "transport": "cdp"})
-    for r in unconfirmed:
-        sg.audit({"batch": batch_id, "decision": "UNCONFIRMED", "to": r["to"], "lead": r["lead"],
-                  "live": True, "transport": "cdp",
-                  "reasons": ["Send clicked but subject not found in Sent folder; not retried "
-                              "automatically (double-send risk). Check Gmail, then clear."]})
-    rec["sent"] += confirmed
-    rec["unconfirmed"] += unconfirmed
+               "ts": sg.now().isoformat()}
+        sg.audit({"batch": batch_id, "decision": "CLICKING", "to": m["to"],
+                  "lead": m.get("lead_slug"), "live": True, "reasons": [], "transport": "cdp"})
+        rec["clicking"].append(row)
+        write_receipt(path, batch_id, rec)
+
+    proc = None
+    clicked: list[dict] = []
+    try:
+        proc = launch_chrome(args.headed)
+        who = await signed_in_as()
+        if who != cfg["sender_identity"].lower():
+            raise sg.Refused(f"profile is signed in as {who or 'nobody'!r}, not "
+                             f"{cfg['sender_identity']!r}. Refusing the batch.")
+        print(f"account   : {who} (verified)")
+
+        for i, m in enumerate(todo):
+            if sg.KILLSWITCH.exists() or not in_window():
+                why = "killswitch" if sg.KILLSWITCH.exists() else "send window closed"
+                print(f"stopping mid-batch: {why}")
+                sg.audit({"batch": batch_id, "decision": "ABORT", "live": True, "reasons": [why]})
+                break
+            try:
+                res = await send_one(m, cfg["physical_address"], before_click)
+            except Exception as exc:
+                res = {"status": "error", "why": repr(exc)}
+            if res["status"] == "clicked":
+                clicked.append(m)
+                print(f"  clicked send -> {m['to']}")
+            else:
+                sg.audit({"batch": batch_id, "decision": "SEND_FAILED", "to": m["to"],
+                          "lead": m.get("lead_slug"), "live": True,
+                          "reasons": [f"{res['status']}: {res.get('why', '')}"], "transport": "cdp"})
+                print(f"  NOT SENT -> {m['to']}: {res.get('why')}", file=sys.stderr)
+            if i < len(todo) - 1:
+                await asyncio.sleep(random.uniform(*GAP_SEC))
+
+        # Reconcile against the Sent folder. The folder is the fact. A failure
+        # here leaves every click as CLICKING, which later runs treat as sent.
+        subjects: set[str] = set()
+        if rec["clicking"]:
+            await asyncio.sleep(5)
+            try:
+                subjects = {norm(s) for s in await sent_folder_subjects()}
+            except Exception as exc:
+                print(f"Sent-folder reconcile failed ({exc!r}); clicks stay CLICKING.", file=sys.stderr)
+                return 1
+    finally:
+        stop_chrome(proc)
+
+    still = []
+    for r in rec["clicking"]:
+        if norm(r["subject"]) in subjects:
+            rec["sent"].append(r)
+            sg.audit({"batch": batch_id, "decision": "SENT", "to": r["to"], "lead": r["lead"],
+                      "live": True, "reasons": [], "transport": "cdp"})
+        elif subjects:
+            rec["unconfirmed"].append(r)
+            sg.audit({"batch": batch_id, "decision": "UNCONFIRMED", "to": r["to"], "lead": r["lead"],
+                      "live": True, "transport": "cdp",
+                      "reasons": ["Send clicked but subject not found in Sent folder; never "
+                                  "retried automatically (double-send risk). Check Gmail."]})
+        else:
+            still.append(r)
+    rec["clicking"] = still
     rp = write_receipt(path, batch_id, rec)
-    print(f"\nSent folder confirms {len(confirmed)} of {len(clicked)} clicked.")
-    if unconfirmed:
-        print(f"UNCONFIRMED ({len(unconfirmed)}): {', '.join(r['to'] for r in unconfirmed)}")
+    print(f"\nconfirmed in Sent: {len(rec['sent'])}   unconfirmed: {len(rec['unconfirmed'])}   "
+          f"still clicking: {len(still)}")
     print(f"receipt: {rp}")
-    return 0 if confirmed else 1
+    return 0 if rec["sent"] else 1
 
 
 def main(argv: list[str]) -> int:
     ap = argparse.ArgumentParser(description="Gmail-over-CDP transport for gate-authorized mail.")
     ap.add_argument("--authorized", required=True)
     ap.add_argument("--live", action="store_true")
-    ap.add_argument("--ignore-window", action="store_true",
-                    help="send outside weekdays 08:30-17:30 ET (manual runs only)")
+    ap.add_argument("--headed", action="store_true", help="show the Chrome window (supervised runs)")
     return asyncio.run(run(ap.parse_args(argv)))
 
 
 if __name__ == "__main__":
     try:
         sys.exit(main(sys.argv[1:]))
-    except sg.Refused as exc:
+    except (sg.Refused, gate.Denied) as exc:
         print(f"REFUSED: {exc}", file=sys.stderr)
         sg.audit({"decision": "REFUSED", "reasons": [str(exc)], "live": False, "transport": "cdp"})
         sys.exit(2)

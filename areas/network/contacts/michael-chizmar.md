@@ -30,6 +30,7 @@ email_verified: ""
 source_urls:
   - https://palisadecapital.com/people/michael-chizmar
 headline: "CooperNeff convert arb to the Palisade book"
+queued_at: "2026-09-28"
 ---
 
 # Michael Chizmar

@@ -32,6 +32,7 @@ source_urls:
   - https://bridgeway.com/perspectives/bridgeway-capital-management-names-elena-khoziaeva-and-jacob-pozharny-co-chief-investment-officers-alongside-founder-john-montgomery/
   - https://www.linkedin.com/in/elena-khoziaeva-cfa-58a54326
 headline: "Best execution versus the backtest, at Bridgeway"
+queued_at: "2026-09-28"
 ---
 
 # Elena Khoziaeva, CFA

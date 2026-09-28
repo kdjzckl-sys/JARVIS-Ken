@@ -32,6 +32,7 @@ source_urls:
   - https://www.rbccm.com/en/insights/outlook-2026
   - https://www.rbccm.com/en/insights/strategy-economics
 headline: "Rates calls after Barron's Live: Seton Hall '29"
+queued_at: "2026-09-28"
 ---
 
 # Blake Gwinn

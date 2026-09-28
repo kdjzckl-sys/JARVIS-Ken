@@ -189,7 +189,20 @@ def stage_queue(dry: bool) -> dict:
             continue
         seen_subjects[norm] = path.stem
         txt = path.read_text(encoding="utf-8-sig", errors="replace")
-        m = re.search(r"(?m)^##\s+Draft\b[^\n]*\n", txt)
+        # A file can hold several drafts (a LinkedIn note, a retired variant, a
+        # rewrite) and file order is not reliable. Ignore LinkedIn/retired ones,
+        # then ship the heading with the latest WRITTEN date -- "send <date>" is
+        # a schedule, not a vintage, and would otherwise outrank today's draft.
+        # Undated headings rank lowest; the later heading wins a tie.
+        ms = [mm for mm in re.finditer(r"(?m)^##\s+Draft\b[^\n]*\n", txt)
+              if not re.search(r"(?i)linkedin|retired|do not send", mm.group(0))]
+
+        def _dated(mm):
+            h = re.sub(r"(?i)send\s+\d{4}-\d{2}-\d{2}", "", mm.group(0))
+            ds = re.findall(r"\d{4}-\d{2}-\d{2}", h)
+            return max(ds) if ds else ""
+
+        m = max(reversed(ms), key=_dated) if ms else None
         section = re.split(r"(?m)^##\s", txt[m.end():])[0] if m else ""
         # The fenced block IS the email — everything outside it is metadata for
         # Kenneth (channel, word count, VERIFY notes) that must never ship. Fall

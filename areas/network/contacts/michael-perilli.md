@@ -31,6 +31,7 @@ blocked_by: ""
 source_urls:
   - https://www.nylim.com/who-we-are/our-leaders/portfolio-managers/michael-perilli
 headline: "TCNJ accounting to a MacKay Shields muni book"
+queued_at: "2026-09-28"
 ---
 
 # Michael Perilli, CFA

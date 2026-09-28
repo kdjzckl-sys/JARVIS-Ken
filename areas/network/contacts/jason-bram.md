@@ -32,6 +32,7 @@ source_urls:
   - https://comptroller.nyc.gov/newsroom/newsletter/new-york-by-the-numbers-monthly-economic-and-fiscal-outlook-no-115-july-2026/
   - https://www.linkedin.com/in/jason-bram-52a53810
 headline: "Manhattan rents, No. 115, and one question"
+queued_at: "2026-09-28"
 ---
 
 # Jason Bram

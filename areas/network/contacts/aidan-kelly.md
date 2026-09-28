@@ -31,6 +31,7 @@ blocked_by: ""
 source_urls:
   - https://www.shu.edu/continuing-education/news/buccino-panel-discussion-hosts-leadership-alumni.html
 headline: "Stillman '24 to GSAM: a Buccino panel follow-up"
+queued_at: "2026-09-28"
 ---
 
 # Aidan Kelly

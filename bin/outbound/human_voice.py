@@ -38,7 +38,7 @@ SHINGLE_N = 5
 MAX_BATCH_SHARE = 0.30   # >30% of a message's 5-grams shared with the batch = template
 
 # Characters a person typing a cold email in Gmail almost never produces.
-DASHES = ("—", "–", " -- ")
+DASHES = ("—", "–", "‒", "―", "−", " -- ")
 
 # Short-email tells that the fleet-calibrated slop lexicon does not carry
 # (it was tuned on 900 long agent briefs, not 80-word emails). Each one either
@@ -68,16 +68,19 @@ def words(text: str) -> list[str]:
 
 
 def strip_footer(body: str, physical_address: str = "") -> str:
-    """Drop the compliance footer: every line from the first opt-out or
-    address line to the end, and any line that is the address."""
-    lines = body.splitlines()
+    """Drop the compliance footer: the TRAILING run of lines that are blank,
+    carry an opt-out phrase, or carry the postal address. Only the end of the
+    body counts. An 'opt out' line mid-body must not hide what follows it
+    (Ultron P2 2026-09-28: a 400-word body passed that way)."""
+    lines = body.rstrip().splitlines()
     addr = physical_address.strip().lower()
     cut = len(lines)
-    for i, ln in enumerate(lines):
-        low = ln.strip().lower()
-        if FOOTER_RE.search(low) or (addr and addr in low):
+    for i in range(len(lines) - 1, -1, -1):
+        low = lines[i].strip().lower()
+        if not low or FOOTER_RE.search(low) or (addr and addr in low):
             cut = i
-            break
+            continue
+        break
     return "\n".join(lines[:cut]).rstrip()
 
 
@@ -99,7 +102,8 @@ def _slop_rules():
 def slop_hits(text: str) -> list[str]:
     loaded = _slop_rules()
     if loaded is None:
-        return []
+        # Fail CLOSED: a missing lexicon must deny, not silently pass everything.
+        return ["slop lexicon failed to load; cannot prove the message is clean"]
     rules, defang, lex = loaded
     hits, _ = rules.scan(defang(text))
     out = []
@@ -148,7 +152,8 @@ def _shingles(text: str) -> set[tuple]:
     return {tuple(w[i:i + SHINGLE_N]) for i in range(len(w) - SHINGLE_N + 1)}
 
 
-def batch_boilerplate(bodies: list[str], physical_address: str = "") -> list[float]:
+def batch_boilerplate(bodies: list[str], physical_address: str = "",
+                      history: list[str] | None = None) -> list[float]:
     """For each body, the share of its 5-grams that appear in any OTHER body in
     the batch. Greeting and sign-off lines are excluded: 'Kenneth Lionel' on
     every message is a signature, not a template."""
@@ -162,12 +167,15 @@ def batch_boilerplate(bodies: list[str], physical_address: str = "") -> list[flo
         return "\n".join(lines)
 
     sets = [_shingles(core(b)) for b in bodies]
+    # History = bodies already authorized in earlier batches. Without it a batch
+    # of ONE defeats the sameness check (Ultron P2 2026-09-28).
+    past = set().union(*(_shingles(core(h)) for h in (history or []))) if history else set()
     out = []
     for i, s in enumerate(sets):
         if not s:
             out.append(0.0)
             continue
-        others = set().union(*(t for j, t in enumerate(sets) if j != i)) if len(sets) > 1 else set()
+        others = past.union(*(t for j, t in enumerate(sets) if j != i))
         out.append(len(s & others) / len(s))
     return out
 

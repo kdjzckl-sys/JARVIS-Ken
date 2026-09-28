@@ -31,6 +31,7 @@ source_urls:
   - https://www.sifma.org/news/press-releases/sifmas-katie-kolchin-cfa-appointed-managing-director-equity-and-options-market-structure
   - https://www.sifma.org/research/statistics/research-quarterly-equity-and-related
 headline: "Options ADV +27.3% vs equities +9.9% in 2Q26"
+queued_at: "2026-09-28"
 ---
 
 # Katie Kolchin, CFA

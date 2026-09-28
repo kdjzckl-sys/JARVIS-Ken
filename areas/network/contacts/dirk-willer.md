@@ -32,6 +32,7 @@ source_urls:
   - https://www.citigroup.com/global/insights/markets-edition-how-to-navigate-2026
   - https://api.brokercheck.finra.org/search/individual?query=Dirk%20Willer&wt=json
 headline: "Quant Macro versus theme calls: a Seton Hall question"
+queued_at: "2026-09-28"
 ---
 
 # Dirk Willer

@@ -31,6 +31,7 @@ blocked_by: owen-engbretson.md
 source_urls:
   - https://libertystreeteconomics.newyorkfed.org/2026/09/are-central-banks-moving-out-of-dollar-assets/
 headline: "Dollar reserves fell to 56%, so who moved?"
+queued_at: "2026-09-28"
 ---
 
 # Sneha Parthasarathy

@@ -31,6 +31,7 @@ email_verified: ""
 source_urls:
   - https://libertystreeteconomics.newyorkfed.org/2026/03/the-new-york-fed-dsge-model-forecast-march-2026/
 headline: "The March DSGE forecast: one research analyst question"
+queued_at: "2026-09-28"
 ---
 
 # Ibrahima Diagne

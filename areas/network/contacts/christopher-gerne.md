@@ -31,6 +31,7 @@ source_urls:
   - https://hudsonedgeip.com/christopher-gerne
   - https://hudsonedgeip.com/investment-management
 headline: "Short Duration at Hudson Edge: one credit question"
+queued_at: "2026-09-28"
 ---
 
 # Christopher Gerne

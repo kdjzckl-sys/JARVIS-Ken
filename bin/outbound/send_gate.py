@@ -79,7 +79,10 @@ WARM_LIST = REPO / "areas" / "primerica" / "warm-list.json"
 # by undoing the firewall, which is the wrong half to give up.
 LANES = ("auctus", "primerica")
 
-EMAIL_RE = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
+# Strict on purpose: one plain address, no commas, spaces or display names. A
+# looser pattern let "x@y.com,z" through, and Gmail's To field reads a comma
+# as a second recipient (Ultron P2 2026-09-28).
+EMAIL_RE = re.compile(r"^[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}$")
 
 # A body must contain an opt-out mechanism. These are the accepted signals.
 UNSUB_SIGNALS = ("unsubscribe", "opt out", "opt-out", "reply stop", "reply 'stop'")
@@ -368,6 +371,26 @@ def check_message(msg: dict, idx: int, cfg: dict, suppressed: set[str],
 # ---------------------------------------------------------------- commands
 
 
+AUTOSEND_DIR = REPO / "runtime" / "autosend"
+
+
+def recent_bodies(days: int = 30, exclude: Path | None = None) -> list[str]:
+    """Bodies authorized in earlier Auctus batches, so a batch of one is still
+    compared against what already went out."""
+    out: list[str] = []
+    if not AUTOSEND_DIR.exists():
+        return out
+    cutoff = dt.datetime.now().timestamp() - days * 86400
+    for f in AUTOSEND_DIR.glob("*.authorized.json"):
+        if f.stat().st_mtime < cutoff or (exclude and f.resolve() == Path(exclude).resolve()):
+            continue
+        try:
+            out += [str(m.get("body", "")) for m in json.loads(f.read_text(encoding="utf-8")).get("messages", [])]
+        except Exception:
+            continue
+    return out
+
+
 def cmd_authorize(args) -> int:
     lane = getattr(args, "lane", "auctus")
     cfg = load_config()
@@ -406,7 +429,7 @@ def cmd_authorize(args) -> int:
     voice_on = lane == "auctus"
     addr = str(cfg.get("physical_address") or "")
     shares = (batch_boilerplate([str(m.get("body", "")) if isinstance(m, dict) else ""
-                                 for m in messages], addr)
+                                 for m in messages], addr, history=recent_bodies())
               if voice_on else [0.0] * len(messages))
 
     for idx, msg in enumerate(messages):

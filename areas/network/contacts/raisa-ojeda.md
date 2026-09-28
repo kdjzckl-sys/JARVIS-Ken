@@ -32,6 +32,7 @@ source_urls:
   - https://fixtrading.org/americas2026speakers/
   - https://fixtrading.org/event/americas2026/
 headline: "Trading U.S. equities overnight: one question"
+queued_at: "2026-09-28"
 ---
 
 # Raisa Ojeda

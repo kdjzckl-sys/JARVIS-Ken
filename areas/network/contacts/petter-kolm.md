@@ -33,6 +33,7 @@ source_urls:
   - https://math-finance.cims.nyu.edu/team/petter-n-kolm/
   - https://www.sqa-us.org/leadership
 headline: "Courant to Miami: the one thing to derive by hand"
+queued_at: "2026-09-28"
 ---
 
 # Petter N. Kolm

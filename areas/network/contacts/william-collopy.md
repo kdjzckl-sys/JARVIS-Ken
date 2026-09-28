@@ -32,6 +32,7 @@ blocked_review: 2027-04-21
 source_urls:
   - https://www.royceinvest.com/people/william-collopy
 headline: "Allianz distribution into Royce research"
+queued_at: "2026-09-28"
 ---
 
 # William M. Collopy

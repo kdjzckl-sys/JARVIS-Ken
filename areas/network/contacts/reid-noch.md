@@ -30,6 +30,7 @@ email_verified: ""
 source_urls:
   - https://www.tdsecurities.com/ca/en/bid-out-episode-84
 headline: "If Rule 611 goes, what changes for a sales-trader"
+queued_at: "2026-09-28"
 ---
 
 # Reid Noch

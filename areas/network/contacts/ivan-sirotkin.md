@@ -32,6 +32,7 @@ source_urls:
   - https://www.linkedin.com/in/ivan-sirotkin/
   - https://zicklin.baruch.cuny.edu/zicklin_news/meet-the-zicklin-school-prodigies-investing-over-1-million-of-baruchs-endowment/
 headline: "Baruch IMG to BNP S&T: a student-fund question"
+queued_at: "2026-09-28"
 ---
 
 # Ivan Sirotkin

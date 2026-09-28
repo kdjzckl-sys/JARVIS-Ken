@@ -36,8 +36,26 @@ class TestCheckVoice(unittest.TestCase):
 
     def test_footer_is_not_scored(self):
         # The law requires the footer; it must not trip length or phrase checks.
-        body = "Frank,\n\nAre you free Tuesday at 2?\n\nKenneth" + FOOTER + "\n" + ("word " * 200)
+        body = "Frank,\n\nAre you free Tuesday at 2?\n\nKenneth" + FOOTER
         self.assertEqual(hv.check_voice("Tuesday?", body, ADDR), [])
+
+    def test_opt_out_line_mid_body_does_not_hide_the_rest(self):
+        # Ultron P2 2026-09-28: an 'opt out' line early made everything after it unscored.
+        body = ("Frank,\n\nYou can opt out any time.\n\n" + ("We leverage seamless ops. " * 40)
+                + "\n\nKenneth" + FOOTER)
+        self.assertTrue(hv.check_voice("Tuesday?", body, ADDR))
+
+    def test_batch_of_one_is_compared_to_history(self):
+        self.assertGreater(hv.batch_boilerplate([TEMPLATE], ADDR, history=[TEMPLATE])[0],
+                           hv.MAX_BATCH_SHARE)
+
+    def test_missing_lexicon_fails_closed(self):
+        orig = hv._slop_rules
+        hv._slop_rules = lambda: None
+        try:
+            self.assertTrue(hv.slop_hits("perfectly plain text"))
+        finally:
+            hv._slop_rules = orig
 
     def test_markdown_denied(self):
         self.assertTrue(hv.check_voice("hi", "Frank,\n\n- one\n- two\n\nKenneth", ADDR))
