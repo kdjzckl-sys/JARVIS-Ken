@@ -2428,7 +2428,8 @@
 "Township of Shamong": {
 "code": "SH2016",
 "hits": [],
-"n_rows": 0
+"n_rows": 0,
+"status": 200
 },
 "Borough of Ship Bottom": {
 "code": "SH4188",
@@ -2443,7 +2444,8 @@
 "Borough of Somerdale": {
 "code": "SO0443",
 "hits": [],
-"n_rows": 0
+"n_rows": 0,
+"status": 200
 },
 "City of Somers Point": {
 "code": "SO0221",
@@ -2474,22 +2476,26 @@
 "Borough of South Bound Brook": {
 "code": "SO4087",
 "hits": [],
-"n_rows": 0
+"n_rows": 0,
+"status": 200
 },
 "Township of South Hackensack": {
 "code": "SO0510",
 "hits": [],
-"n_rows": 0
+"n_rows": 0,
+"status": 200
 },
 "Township of South Harrison": {
 "code": "SO1812",
 "hits": [],
-"n_rows": 0
+"n_rows": 0,
+"status": 200
 },
 "Borough of South Plainfield": {
 "code": "SO0812",
 "hits": [],
-"n_rows": 0
+"n_rows": 0,
+"status": 200
 },
 "Borough of South River": {
 "code": "SO0444",
@@ -2504,7 +2510,8 @@
 "Township of Southampton": {
 "code": "SO3594",
 "hits": [],
-"n_rows": 0
+"n_rows": 0,
+"status": 200
 },
 "Township of Sparta": {
 "code": "SP2716",
@@ -2519,7 +2526,8 @@
 "Borough of Spring Lake": {
 "code": "SP0178",
 "hits": [],
-"n_rows": 0
+"n_rows": 1,
+"status": 200
 },
 "Borough of Spring Lake Heights": {
 "code": "SP0147",
@@ -2529,7 +2537,8 @@
 "Township of Springfield": {
 "code": "SP1128",
 "hits": [],
-"n_rows": 0
+"n_rows": 0,
+"status": 200
 },
 "Township of Stafford": {
 "code": "ST0825",
@@ -2539,22 +2548,26 @@
 "Borough of Stanhope": {
 "code": "ST0538",
 "hits": [],
-"n_rows": 0
+"n_rows": 0,
+"status": 200
 },
 "Township of Stillwater": {
 "code": "ST0862",
 "hits": [],
-"n_rows": 0
+"n_rows": 0,
+"status": 200
 },
 "Borough of Stone Harbor": {
 "code": "ST2163",
 "hits": [],
-"n_rows": 0
+"n_rows": 0,
+"status": 200
 },
 "City of Summit": {
 "code": "SU4097",
 "hits": [],
-"n_rows": 0
+"n_rows": 0,
+"status": 200
 },
 "Borough of Surf City": {
 "code": "SU4035",
@@ -2569,27 +2582,32 @@
 "Borough of Swedesboro": {
 "code": "SW0669",
 "hits": [],
-"n_rows": 0
+"n_rows": 0,
+"status": 200
 },
 "Township of Tabernacle": {
 "code": "TA4117",
 "hits": [],
-"n_rows": 0
+"n_rows": 0,
+"status": 200
 },
 "Township of Teaneck": {
 "code": "TE0774",
 "hits": [],
-"n_rows": 0
+"n_rows": 0,
+"status": 200
 },
 "Borough of Tenafly": {
 "code": "TE0169",
 "hits": [],
-"n_rows": 0
+"n_rows": 0,
+"status": 200
 },
 "Borough of Teterboro": {
 "code": "TE1761",
 "hits": [],
-"n_rows": 0
+"n_rows": 0,
+"status": 200
 },
 "Borough of Tinton Falls": {
 "code": "TI0772",
@@ -2616,7 +2634,8 @@
 "Borough of Totowa": {
 "code": "TO0453",
 "hits": [],
-"n_rows": 0
+"n_rows": 0,
+"status": 200
 },
 "City of Trenton": {
 "code": "TR0722",
@@ -2626,7 +2645,8 @@
 "Borough of Tuckerton": {
 "code": "TU0477",
 "hits": [],
-"n_rows": 0
+"n_rows": 0,
+"status": 200
 },
 "Township of Union": {
 "code": "UN1023",
@@ -2647,12 +2667,14 @@
 "Borough of Union Beach": {
 "code": "UN4050",
 "hits": [],
-"n_rows": 0
+"n_rows": 0,
+"status": 200
 },
 "Union City": {
 "code": "UN2203",
 "hits": [],
-"n_rows": 0
+"n_rows": 0,
+"status": 200
 },
 "Township of Upper": {
 "code": "UP4118",
@@ -2662,12 +2684,14 @@
 "Township of Upper Deerfield": {
 "code": "UP0623",
 "hits": [],
-"n_rows": 0
+"n_rows": 0,
+"status": 200
 },
 "Township of Upper Freehold": {
 "code": "UP0585",
 "hits": [],
-"n_rows": 0
+"n_rows": 0,
+"status": 200
 },
 "Borough of Upper Saddle River": {
 "code": "UP0941",
@@ -2687,7 +2711,8 @@
 "Township of Verona": {
 "code": "VE0815",
 "hits": [],
-"n_rows": 0
+"n_rows": 0,
+"status": 200
 },
 "Borough of Victory Gardens": {
 "code": "VI4119",
@@ -2945,3 +2970,6 @@
 "Township of Wyckoff": {
 "code": "WY0919",
 "hits": [],
+"n_rows": 0
+}
+}
