@@ -78,6 +78,10 @@
     {
       "path": "bin/sheets",
       "what": "the recruiting command sheet (Apps Script); sync preserves your columns by KEY, not row"
+    },
+    {
+      "path": "bin/letterlab",
+      "what": "the claim-by-claim evidence gate for a high-stakes letter (areas/network/letters/); `ledger` exits non-zero while any claim blocks. Class C."
     }
   ],
   "loops": [
