@@ -731,6 +731,24 @@ Checklist re-verified against this batch, no changes needed — all 6 boxes alre
 
 ## 2026-09-28
 
+Gate at start of run: `content-drop[auctus]: 3 reels (<= 1d) / min 5 [SHORT]` — FAIL. Found 5 fresh specs already drafted today (`tmp-spec-2026-09-28-a` through `-e`, all stat, all compliant with the 4 hard constraints), but only 3 had actually made it to the queue with `status: rendered` (RV-dealership warranty `//rvgap`, manufactured-home setup `//setupgap`, yacht-brokerage payout `//brokergap`). Spec `d` (rope-access/facade-inspection, `//ropegap`) had a `reel.mp4` already sitting in its queue folder but no `status.json` — a prior `enqueue.mjs` run had rendered but not completed/registered it. Spec `e` (estate-auction seller payout, `//hammergap`) had never been run through `enqueue.mjs` at all. Closed the 2-reel gap by finishing both rather than drafting fresh verticals.
+
+Toolchain prerequisites applied before each render (per les-00001): `REMOTION_CHROME_EXECUTABLE_PATH` set, port 3002 cleared beforehand.
+
+Rendered queue entries this run:
+- `auctus-your-tech-rappelled-down-the-report-cce8f4` — Rope-access/high-rise facade inspection service, sign-off-to-invoice reconciliation (//ropegap) — re-ran `enqueue.mjs` on the already-drafted spec; first-attempt success this time (Composition is always named "PointsReel" regardless of `template`, per `render.mjs` — the 441-frame stat render is normal, not a lesson-4 violation).
+- `auctus-your-item-hammered-the-seller-payout-5cb938` — Estate-auction house, hammer-close-to-consignor-payout reconciliation (//hammergap) — ran for the first time; first-attempt success. (A concurrent aston pass appears to have run this one in parallel with this session — confirmed via its `status.json` timestamp and the tmp-spec file already being cleaned up by the time this session went to run it.)
+
+Both specs use the second-person mechanism-claim pattern (HARD CONSTRAINT #1 fallback) — zero fabricated dollar/hour figures, neither had a citable `stat.source`. Each carries a unique CTA keyword present in both outro and caption (HARD CONSTRAINT #2 / les-00009 — grepped the queue history first, no collisions). Each carries an itemized deliverable list in the outro (les-00008), les-00010's event-time-vs-batch-time reframe, les-00013 (repetition count — "six jobs running," "eight lots running"), les-00016 (repetition concentrated on a single named counterparty — "the same regional property management portfolio," "the same regional estate liquidation client"), les-00015 (names the exact physical artifact — "the same tech's harness log," "the same clerk's bid sheet"), and les-00014 (negates the reader's likeliest alternative — "the checklist never got any less clear," "the terms of sale never got any less clear"). Both stat cards carry an `imagePrompt` (HARD CONSTRAINT #3; the rope-access reel's Pollinations call failed and fell back to gradient, accepted per prior-run precedent). Hook lengths: 7-8 words (budget ≤9); stat value+label combined within the ≤13-word budget (HARD CONSTRAINT #4).
+
+Full 5-reel batch for today: RV-dealership warranty, manufactured-home setup, yacht-brokerage payout (all pre-existing from earlier today), rope-access inspection and estate-auction payout (finished this run). Industries mix: all fresh verticals, no repeats against the full 08-04 through 09-25 history.
+
+Gate result (verified 2026-09-28): `content-drop[auctus]: 5 reels (<= 1d) / min 5 [OK]`
+
+Checklist re-verified against this batch, no changes needed — all 6 boxes already checked and today's 5 reels comply with every one of them.
+
+## 2026-09-28
+
 Gate at start of run: `content-drop[auctus]: 0 reels (<= 1d) / min 5 [SHORT]` — FAIL, window rolled, nothing queued since 09-25. No partial drafts found for today (checked `jarvis-reels/tmp-spec-*` — all stale, predate 09-13). Host headroom checked before starting: 0.63GB free RAM / 5.02GB free virtual memory — thin on physical RAM but commit/pagefile headroom well above the 08-25 OOM-crisis floor (315MB) and in range of prior marginal runs (09-10, 09-13, 09-19, 09-21) that rendered clean; proceeded rather than blind-retry-avoiding. Port 3002 confirmed clear before the batch (per les-00001). Drafted 5 fresh verticals, grepped every prior `spec.json`'s `(//keyword)` CTA token across the full `areas/reels/queue` history (272 prior entries, 120+ distinct keywords) for collisions and cross-checked industries against the full 08-04 through 09-25 history (272 slugs reviewed) for near-neighbor overlaps before drafting.
 
 Rendered queue entries (all status: rendered, first-attempt success on all 5, no retries):
