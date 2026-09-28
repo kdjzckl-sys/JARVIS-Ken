@@ -26,7 +26,7 @@ Sean Purvis / Sureflow Automation — @seanpurvis.ai · sureflowautomation.com �
 # # Vendasta (vendasta.com) — AI Workforce + white-label DFY digital services platform for local businesses through agency partners; 250+ rebrandable services — COVERED 2026-09-21 — COVERED 2026-09-21
 
 ## Auto-refilled 2026-08-24
-GoHighLevel (gohighlevel.com) — white-label CRM + AI automation platform powering thousands of DFY agency deliveries; $1.4B valuation; the dominant infrastructure layer every peer in this queue either builds on or competes against
+# GoHighLevel (gohighlevel.com) — white-label CRM + AI automation platform powering thousands of DFY agency deliveries; $1.4B valuation; the dominant infrastructure layer every peer in this queue either builds on or competes against — COVERED 2026-09-28
 Instantly.ai (instantly.ai) — AI-powered cold email + outbound platform with a DFY services arm; 15K+ agency clients; competes directly on AI outbound automation layer; closest infrastructure comp to Auctus's cruise channel
 Clay (clay.com) — AI data enrichment + GTM orchestration platform; agencies build DFY outbound packages on it; ~$500M valuation; widely used by the done-for-you outbound automation market
 Relevance AI (relevanceai.com) — no-code AI agent builder with explicit agency/white-label tier; $24M Series A 2024; operators sell AI agent workflow installs built on their platform
