@@ -259,3 +259,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-09-28 14:07] structuro ran — JARVIS/wiki/raw/agents/structuro/2026-09-28-weekly-review.md (turns=12, cost=$0.5825)
 [2026-09-28 14:13] kenny ran — areas\personal\kenny\podcast-brief.md (turns=9, cost=$0.6819)
 [2026-09-28 14:31] learned ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\learned\2026-09-28T14-26-41.log) (turns=14, cost=$0.899)
+- [2026-09-28 15:02] So we will also chat for eight, here's your screen.

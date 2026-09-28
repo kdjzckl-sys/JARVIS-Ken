@@ -2,7 +2,7 @@
 employer: Churchill Asset Management (Nuveen / TIAA)
 role: "Churchill Summer Internship: Portfolio Analytics"
 lane: s-and-t
-status: open
+status: closed
 term: Summer internship, New York
 class_years: "Verbatim from careers.tiaa.org and the TIAA Workday CXS JSON: \"Preferred candidate will be a rising Junior or rising Senior (Class of 2028 or 2029) expected to graduate with a Bachelor's Degree in Finance, Computational Finance, Economics, Accounting or other quantitively focused curriculum\". CORRECTED 2026-09-10 - the board previously carried \"Class of 2027 or 2028\", which came from aggregator summaries, not first-party."
 eligible: yes
@@ -25,6 +25,25 @@ sourced: 2026-09-06
 applied: ""
 revisit: ""
 ---
+
+> ## 🔴 2026-09-28 — EXPIRED UNSUBMITTED. THE EIGHTH UNACTIONED EXPIRY.
+> **Conclusive, with controls, re-verified today.** The direct CXS job endpoint 403s. A control
+> search on TIAA's own board index for the exact substring `"Portfolio Analytics"` returns **11
+> real, live matches** — proving the search index works — and this requisition is not among them.
+> `"Churchill Portfolio Analytics"` and `"Churchill Responsible Investing"` both return **0**. The
+> `careers.tiaa.org` mirror 404s. **Four independent signals, one control that proves the method
+> isn't just failing blind.** `status: open` → `closed`; `applied` stays `""` — it was never
+> submitted.
+>
+> Countdown read **"12 hours left to apply"** on 2026-09-22, the morning it was queue slot 1 with a
+> finished packet and nothing left but the click. It expired that night. **Same shape as Pear VC,
+> Dorm Room Fund, Prudential FIP, Houlihan Lokey, Optiver and NewForm** — a finished packet, zero
+> submission, an expiry nobody actioned in time.
+>
+> `bin/career/queue_query.py --check` already drops this role from the live queue on its own
+> (`closes` is in the past), so the fix here is only the role file's own status — the manifest fix
+> is in `apply-queue.md`, replacing this slot with `bain-consulting-kickstart-2026` per the query's
+> own ranked output.
 
 # Churchill Asset Management — Summer Internship: Portfolio Analytics
 
