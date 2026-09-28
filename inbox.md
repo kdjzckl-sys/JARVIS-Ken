@@ -267,3 +267,5 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - [reels] Alt. Ego re-render COMPLETE: all 41 reels current, covers exported. Nothing is blocking a post. (2026-09-28)
 [2026-09-28 16:47] bmw ran — JARVIS/wiki/raw/agents/bmw/2026-09-28-njny-real-estate.md (turns=4, cost=$6.9477)
 [2026-09-28 18:24] vision auto-refilled queue (+10 topics, 41/50)
+[2026-09-28 18:32] kenny FAILED — no deliverable at areas\personal\kenny\podcast-brief.md (cost $0.36, turns=6, see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\kenny\2026-09-28T18-29-45.log)
+[2026-09-28 18:35] Vision->Ultron (Wire 2): 2026-09-28-forward-migration-defaults-absent-permission-deny applies to auctus, alt-ego, jarvis - consider a focused mini-audit for this class. Brief: JARVIS/wiki/raw/agents/vision/2026-09-28-forward-migration-defaults-absent-permission-deny.md
