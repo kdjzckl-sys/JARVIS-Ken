@@ -1,15 +1,14 @@
 {
+  "id": "auctus-your-tech-rappelled-down-the-report-cce8f4",
+  "slug": "your-tech-rappelled-down-the-report",
+  "title": "Your tech rappelled down. The report sat unbilled.",
   "brand": "auctus",
   "template": "stat",
-  "hook": "Your tech rappelled down. The report sat unbilled.",
-  "stat": {
-    "value": "Inspected ≠ Invoiced",
-    "label": "Completed rope-access inspections matched to a released client report",
-    "imagePrompt": "dark cinematic high-rise facade at night, a rope-access technician rappelling with a headlamp, minimal, distant silhouette not a face, moody violet lighting"
-  },
-  "outro": "Comment the last rope-access job that closed out but sat unbilled. I'll send the sign-off trigger, the report match, and the agent that runs it. (//ropegap)",
-  "kicker": "Auctus Systems & Ops",
-  "secondsPerCard": 5,
+  "platforms": [
+    "linkedin",
+    "instagram"
+  ],
+  "status": "rendered",
   "caption": "They thought they had a scheduling problem. They had a sign-off-to-invoice seam.\nThe technician logs the descent the moment the structure clears inspection, not at the firm's month-end billing run. Someone releases that facade client's invoice six jobs running after sign-off, for the same regional property management portfolio, and the report was never missing — it was signed and sitting in the same tech's harness log the whole time, and the checklist never got any less clear.\n→ @auctussystemsandops (//ropegap)",
   "hashtags": [
     "#ropeaccess",
@@ -17,5 +16,7 @@
     "#opsautomation",
     "#agenticAI",
     "#fieldservice"
-  ]
+  ],
+  "createdAt": "2026-09-28T18:55:31.748Z",
+  "updatedAt": "2026-09-28T18:55:31.748Z"
 }

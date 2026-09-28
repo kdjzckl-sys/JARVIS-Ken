@@ -1,0 +1,21 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "Your item hammered. The seller payout didn't.",
+  "stat": {
+    "value": "Hammered ≠ Paid",
+    "label": "Closed auction lots matched to a released seller payout",
+    "imagePrompt": "dark cinematic auction house floor at night, a gavel and bid sheets on a podium under a single spotlight, minimal, no faces, moody violet lighting"
+  },
+  "outro": "Comment the last lot that hammered but sat unpaid. I'll send the hammer-close trigger, the payout match, and the agent that runs it. (//hammergap)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought they had a cash-flow problem. They had a hammer-to-payout seam.\nThe auctioneer closes the lot the moment the gavel falls, not at the house's month-end settlement run. Someone releases that consignor's payout eight lots running after the gavel, for the same regional estate liquidation client, and the sale was never missing — it was logged and sitting in the same clerk's bid sheet the whole time, and the terms of sale never got any less clear.\n→ @auctussystemsandops (//hammergap)",
+  "hashtags": [
+    "#estatesales",
+    "#auctionhouse",
+    "#opsautomation",
+    "#agenticAI",
+    "#consignment"
+  ]
+}
