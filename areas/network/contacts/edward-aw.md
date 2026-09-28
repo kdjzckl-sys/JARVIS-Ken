@@ -31,6 +31,8 @@ email_verified: ""
 source_urls:
   - https://www.bessemertrust.com/people/edward-nw-aw
   - https://www.sqa-us.org/leadership
+headline: "Deutsche Bank quant to Bessemer, plus the classroom"
+queued_at: "2026-09-28"
 ---
 
 # Edward N.W. Aw
@@ -165,3 +167,25 @@ not construct an email address. Mark `status: dormant` and leave the file.
 - **Do NOT reference a specific paper.** The bio names the two journals but names no paper. Citing "your JPM paper on X" would be fabrication. If a specific paper is ever wanted, retrieve it first.
 - **Do NOT reference SQA.** See the sequencing section above. This is the single most likely way this file gets damaged by a future pass.
 - Goldman Sachs appears in his history and `ingrid-tierens` currently sits at Goldman. Historical employment is not a door and creates no collision, but do not use "we both know people at Goldman" — Kenneth knows no one there.
+
+## Draft - first touch (volume batch, 2026-09-28)
+
+**Subject:** Deutsche Bank quant to Bessemer, plus the classroom
+
+**Personal hook:** Bessemer's own bio: MD and Head of Quantitative Strategies at Bessemer Trust, adjunct professor at Fordham and Hofstra, previously a quantitative analyst at Deutsche Bank.
+
+**Hook source:** https://www.bessemertrust.com/people/edward-nw-aw
+
+**VERIFY:** Address is a low-confidence pattern (aw@bessemer.com, never observed) and looks wrong: bessemer.com may not be Bessemer Trust's mail domain. File says channel unresolved and do not construct an address; Kenneth locates LinkedIn by hand. SQA sequencing hold: send no earlier than ~3 weeks after ken-dsouza (10-12); never mention SQA.
+
+```
+Dr. Aw -
+
+You run Quantitative Strategies at Bessemer Trust and still teach undergraduates at Fordham and Hofstra, so you see both ends of the question I'm stuck on.
+
+Coming from a quantitative analyst seat at Deutsche Bank, what part of the sell-side toolkit stopped mattering once the client was a private-wealth portfolio instead of a trading book?
+
+I'm a Math Finance sophomore at Seton Hall choosing between those two worlds for 2028. A couple of lines would help more than you'd think.
+
+Kenneth
+```

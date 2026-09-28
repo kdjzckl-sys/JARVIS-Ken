@@ -33,6 +33,8 @@ source_urls:
   - https://www.rebellionresearch.com/amrita-g-tiwari-new-york-life-investment-analytics
   - https://www.alphaevents.com/events-futurealphaglobal/advisory-board
   - https://www.rebellionresearch.com/cornell-financial-engineering-manhattan-2026-future-of-finance-ai-conference-september-11-2026
+headline: "UBS execution to NYLI analytics: what carried over"
+queued_at: "2026-09-28"
 ---
 
 # Amrita G. Tiwari, CFA
@@ -104,3 +106,25 @@ than by accident:
 - Her prior-firm path (UBS, Vanguard, Fidelity, Citadel, BlackRock) is on the retrieved Rebellion Research profile and is safe to reference. Precise dates and titles at each are **not** verified — do not build a timeline.
 
 > **Tier corrected 2026-09-15 (extro daily pass).** `tier:` was `md`; re-derived to `(empty — untierable)` from the title ALREADY verified in this file — no new guess, no new source. Reason: This file's own `role:` records that her employer's page prints NO title ("Investment Analytics" is a function, not a rank). Per the README rule that a title which does not map cleanly to a tier is not verified enough to carry one, `tier:` is left EMPTY rather than asserted. It was previously `md`, which the file's own note contradicts. See `areas/network/contacts/README.md` §`s-and-t` seniority for the tier definitions.
+
+## Draft - first touch (volume batch, 2026-09-28)
+
+**Subject:** UBS execution to NYLI analytics: what carried over
+
+**Personal hook:** Her published path: UBS US equities/electronic trading, Vanguard quant research, algo trading/TCA at Fidelity and Citadel, BlackRock trading, now investment analytics at New York Life Investments.
+
+**Hook source:** https://www.rebellionresearch.com/amrita-g-tiwari-new-york-life-investment-analytics (+ employer newsroom page in file)
+
+**VERIFY:** Address is a high-confidence pattern (amrita_tiwari@newyorklife.com) but never observed; file is blocked_by retrieved-channel with review 2026-10-13. Never route via the press desk (Kevin_B_Maher@). She has NO rank on any page: do not add one. Spacing hold behind michael-perilli.md (MacKay Shields, same NY Life parent).
+
+```
+Amrita -
+
+Your path reads like a map of the whole trade: electronic trading at UBS, quant research at Vanguard, algo trading and TCA at Fidelity and Citadel, trading at BlackRock, and now investment analytics at New York Life Investments.
+
+Of everything from the execution years, what still does the most work for you in an analytics seat on the buy side?
+
+I'm a Math Finance sophomore at Seton Hall deciding which end of that path to start from. A couple of lines would settle a lot.
+
+Kenneth
+```

@@ -158,7 +158,7 @@ better-verified note goes into a shared building first.
 ```
 Gareth -
 
-HSBC Securities from 2016, then Santander US Capital Markets in April 2024. You chose a US platform that was still growing over one that was finished.
+HSBC Securities from 2016, then Santander US Capital Markets in April 2024.
 
 I'm studying Math Finance at Seton Hall and sourcing M&A deals as an intern, and I'm trying to understand how people weigh an established desk against a newer one.
 

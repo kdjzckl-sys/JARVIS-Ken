@@ -31,6 +31,8 @@ blocked_by: matthew-sosland.md
 source_urls:
   - https://www.rseelaus.com/team/
   - https://www.rseelaus.com/about/
+headline: "The analyst development program at R. Seelaus"
+queued_at: "2026-09-28"
 ---
 
 # Annie Seelaus
@@ -123,3 +125,25 @@ lane with six dead drafts and no relationships, which is worse than having two.
   neither is current.
 - No email address is known and none may be guessed. Channel is LinkedIn for the
   first touch; the firm also publishes a contact form.
+
+## Draft - first touch (volume batch, 2026-09-28)
+
+**Subject:** The analyst development program at R. Seelaus
+
+**Personal hook:** R. Seelaus's own About page lists 'analyst development programs' under Seelaus Asset Management, next to a Summit NJ fixed income floor (munis, MBS/ABS, credit, rates).
+
+**Hook source:** https://www.rseelaus.com/about/
+
+**VERIFY:** Ordering hold: blocked_by matthew-sosland.md (send after the Sosland touch resolves). Address is a low-confidence pattern (aseelaus@rseelaus.com, never observed). File suggests Benjamin Seelaus (COO) may be the better door if his ex-Morgan Stanley govt desk history verifies first-party.
+
+```
+Ms. Seelaus -
+
+R. Seelaus lists analyst development programs under Seelaus Asset Management, sitting next to a fixed income floor in Summit that runs munis, MBS/ABS, credit and rates.
+
+Does an analyst in that program ever rotate onto the trading side, or stay on the asset management bench?
+
+I study Math Finance at Seton Hall, about half an hour from your office, and cover a sector on our student-managed fund. One line is a full answer.
+
+Kenneth
+```

@@ -31,6 +31,8 @@ source_urls:
   - https://www.voya.com/news/2026/06/christine-cappabianca-joins-voya-investment-management-head-systematic-equities
   - https://www.businesswire.com/news/home/20260603881764/en/Christine-Cappabianca-joins-Voya-Investment-Management-as-head-of-Systematic-Equities
   - https://www.linkedin.com/in/christine-cappabianca-b55b2913
+headline: "Merging Voya's Machine Intelligence and Quant suites"
+queued_at: "2026-09-28"
 ---
 
 # Christine Cappabianca
@@ -164,3 +166,25 @@ re-verify the seat before any further contact.
   Management**; earlier, **BNY Mellon Investment Management** and **The Boston
   Company**. Not used in the draft — referencing a prior employer in a cold
   first touch reads as a background check, not a question.
+
+## Draft - first touch (volume batch, 2026-09-28)
+
+**Subject:** Merging Voya's Machine Intelligence and Quant suites
+
+**Personal hook:** Voya's 2026-06-03 release: she took the new head of Systematic Equities seat, owning the combined Machine Intelligence and Quantitative Equity suites.
+
+**Hook source:** https://www.voya.com/news/2026/06/christine-cappabianca-joins-voya-investment-management-head-systematic-equities
+
+**VERIFY:** Address is a high-confidence pattern (christine.cappabianca@voya.com) but never observed. Her LinkedIn headline is stale (pre-Voya): title comes from Voya's release only. Originally staged 2027-01-06; one Voya door only.
+
+```
+Christine -
+
+Voya's June release put the Machine Intelligence and Quantitative Equity suites under one owner, and that owner is you.
+
+When two systematic equity lines merge, what gives way first: the factor models, the machine learning models, or the risk framework that has to sit over both?
+
+I'm a Math Finance sophomore at Seton Hall aiming at markets. On paper the two approaches look like they should compose cleanly, and I suspect they don't. Two lines is plenty.
+
+Kenneth
+```

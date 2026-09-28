@@ -1983,5 +1983,127 @@
 "code": "QU1271",
 "hits": [],
 "n_rows": 6
+},
+"City of Rahway": {
+"code": "RA0816",
+"hits": [],
+"n_rows": 8
+},
+"Borough of Ramsey": {
+"code": "RA2820",
+"hits": [],
+"n_rows": 32
+},
+"Township of Raritan": {
+"code": "RA0805",
+"hits": [],
+"n_rows": 7
+},
+"Borough of Raritan": {
+"code": "RA0205",
+"hits": [],
+"n_rows": 0
+},
+"Township of Readington": {
+"code": "RE0849",
+"hits": [],
+"n_rows": 2
+},
+"Borough of Red Bank": {
+"code": "RE2655",
+"hits": [],
+"n_rows": 3
+},
+"Borough of Ridgefield": {
+"code": "RI0243",
+"hits": [],
+"n_rows": 0
+},
+"Village of Ridgefield Park": {
+"code": "RI0926",
+"hits": [],
+"n_rows": 0
+},
+"Village of Ridgewood": {
+"code": "RI1200",
+"hits": [],
+"n_rows": 23
+},
+"Borough of Ringwood": {
+"code": "RI4114",
+"hits": [],
+"n_rows": 0
+},
+"Borough of River Edge": {
+"code": "RI1557",
+"err": "HTTPSConnectionPool(host='ecode360.com', port=443): Max retries exceeded with url: /RI1557/laws (Caused by SSLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1081)')))"
+},
+"Township of River Vale": {
+"code": "RI0164",
+"err": "HTTPSConnectionPool(host='ecode360.com', port=443): Max retries exceeded with url: /RI0164/laws (Caused by SSLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1081)')))"
+},
+"Borough of Riverdale": {
+"code": "RI0995",
+"err": "HTTPSConnectionPool(host='ecode360.com', port=443): Max retries exceeded with url: /RI0995/laws (Caused by SSLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1081)')))"
+},
+"Township of Riverside": {
+"code": "RI1446",
+"hits": [],
+"n_rows": 0
+},
+"Riverside Sewerage Authority": {
+"code": "RI1638",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Riverton": {
+"code": "RI0487",
+"hits": [],
+"n_rows": 22
+},
+"Township of Robbinsville": {
+"code": "WA0755",
+"hits": [],
+"n_rows": 1
+},
+"Township of Rochelle Park": {
+"code": "RO0961",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Rockaway": {
+"code": "RO1087",
+"hits": [],
+"n_rows": 1
+},
+"Township of Rockaway": {
+"code": "RO0312",
+"hits": [],
+"n_rows": 19
+},
+"Borough of Rockleigh": {
+"code": "RO0434",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Rocky Hill": {
+"code": "RO1951",
+"hits": [],
+"n_rows": 1
+},
+"Borough of Roosevelt": {
+"code": "RO4034",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Roseland": {
+"code": "RO4067",
+"hits": [],
+"n_rows": 0
+},
+"Borough of Roselle": {
+"code": "RO0497",
+"hits": [],
+"n_rows": 2
 }
 }

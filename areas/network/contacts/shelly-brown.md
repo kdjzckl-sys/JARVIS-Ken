@@ -31,6 +31,8 @@ blocked_by: kimberly-unger.md
 source_urls:
   - https://www.miaxglobal.com/company/about/leadership
   - https://www.miaxglobal.com/company/about/leadership/shelly-brown
+headline: "Susquehanna, PHLX, Nasdaq, PEAK6, then MIAX"
+queued_at: "2026-09-28"
 ---
 
 # Shelly Brown
@@ -135,3 +137,25 @@ is not a current page, and a conference bio is neither* — after the Brian Stee
 - 2026-08-02 — Sourced from MIAX's first-party leadership pages; Princeton NJ HQ
   and November-2025 title confirmed. Entered gated, no draft, by design — the
   STANY path is worth more than a cold note. No contact made.
+
+## Draft - first touch (volume batch, 2026-09-28)
+
+**Subject:** Susquehanna, PHLX, Nasdaq, PEAK6, then MIAX
+
+**Personal hook:** MIAX's own leadership page: EVP and Chief Strategy Officer since Nov 2025, CEO of MIAX Futures; career across Susquehanna, PHLX, Nasdaq OMX and PEAK6; Princeton HQ.
+
+**Hook source:** https://www.miaxglobal.com/company/about/leadership/shelly-brown
+
+**VERIFY:** Ordering hold: blocked_by kimberly-unger.md. File says do NOT cold-draft until the STANY path resolves (in-person meeting at a STANY event, or Unger thread dead + Kenneth a STANY member, no earlier than 2026-10-15). Address is a medium-confidence pattern (sbrown@miaxglobal.com, never observed); media@ inbox is press, do not use.
+
+```
+Mr. Brown -
+
+Susquehanna, PHLX, Nasdaq OMX, PEAK6 and now strategy at MIAX: you have seen options from the market maker, the exchange and the prop shop without ever leaving the product.
+
+Which of those seats taught you the most about how an options exchange competes for order flow?
+
+I'm a Math Finance sophomore at Seton Hall, under an hour from your Princeton office, and exchanges are the part of market structure I know least. Two lines is a full answer.
+
+Kenneth
+```

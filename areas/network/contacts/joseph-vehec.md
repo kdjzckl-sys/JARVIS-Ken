@@ -30,6 +30,8 @@ channel_checked: 2026-09-19
 source_urls:
   - https://www.sec.gov/Archives/edgar/data/785786/000078578626000038/exhibit101-2026secondarcre.htm
   - https://www.linkedin.com/in/joseph-vehec-48164529/
+headline: "PNC's bookrunner seat on the Plexus revolver"
+queued_at: "2026-09-28"
 ---
 
 # Joseph Vehec
@@ -115,3 +117,25 @@ recent addition to this lane: the `s-and-t` calendar is booked solid from early 
 mid-December on sends that have not yet gone out — dating this correctly is arithmetic, not
 progress on the actual bottleneck, which is send-side (see `goals/network-outreach.md` §Kenneth's
 hands).
+
+## Draft - first touch (volume batch, 2026-09-28)
+
+**Subject:** PNC's bookrunner seat on the Plexus revolver
+
+**Personal hook:** He signed for PNC Bank (Senior Vice President) on Plexus Corp's Second Amended and Restated Credit Agreement, 2026-06-05, where PNC was co-syndication agent and a joint lead arranger/bookrunner.
+
+**Hook source:** https://www.sec.gov/Archives/edgar/data/785786/000078578626000038/exhibit101-2026secondarcre.htm
+
+**VERIFY:** Address is a high-confidence pattern (joseph.vehec@pnc.com) but never observed. Seat is corporate banking/syndication, not S&T: never describe it as trading. Originally staged 2026-12-17.
+
+```
+Joseph -
+
+PNC signed Plexus Corp's amended credit agreement in June as co-syndication agent and one of three joint lead arrangers, and your name is on that signature page.
+
+How much of a bookrunner's work on a facility like that is pricing it, versus knowing which lenders will actually take an allocation?
+
+I'm a Math Finance sophomore at Seton Hall. My internship is M&A deal sourcing, so loan syndication is a part of the deal I've never seen from inside. One line would teach me something.
+
+Kenneth
+```

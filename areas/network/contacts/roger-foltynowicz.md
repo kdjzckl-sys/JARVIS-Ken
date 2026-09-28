@@ -30,6 +30,8 @@ email_verified: ""
 blocked_by: queue-over-capacity-2026-08-24
 source_urls:
   - https://waterislandcapital.com/team
+headline: "Antitrust risk inside a Water Island deal spread"
+queued_at: "2026-09-28"
 ---
 
 # Roger Foltynowicz
@@ -134,3 +136,25 @@ him.
 - **Do not describe Water Island as a hedge fund.** It is an employee-owned
   event-driven investment manager. **Do not assert AUM** — none was retrieved.
 - **Do not pitch Auctus or Alt. Ego here.**
+
+## Draft - first touch (volume batch, 2026-09-28)
+
+**Subject:** Antitrust risk inside a Water Island deal spread
+
+**Personal hook:** Water Island's team page: Lead Portfolio Manager with a primary focus on the merger arbitrage strategy.
+
+**Hook source:** https://waterislandcapital.com/team
+
+**VERIFY:** Ordering hold: blocked_by queue-over-capacity-2026-08-24. File says no email may be constructed; the address is a low-confidence pattern (r-foltynowicz@waterislandcapital.com, never observed, format looks unusual). Re-retrieve the team page before sending. Do not call Water Island a hedge fund or cite AUM.
+
+```
+Roger -
+
+You lead the merger arbitrage strategy at Water Island Capital, the one corner of markets where a probability class maps straight onto a live book.
+
+How much of a typical deal spread is antitrust risk you can actually underwrite, and how much is the part you just size around?
+
+I'm a Math Finance sophomore at Seton Hall and intern in M&A deal sourcing, so I only see deals before the announcement, never while the spread is trading. Two sentences would answer it.
+
+Kenneth
+```

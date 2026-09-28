@@ -136,7 +136,7 @@ Lauren -
 
 Your signature is on HSBC Securities' commitment letter for Netflix's Project Noble bridge, and again on the January incremental commitments agreement. The headline number isn't what caught me; the step-down from $59 billion to $34 billion is. I'm a Math Finance sophomore at Seton Hall and I can see that it shrank, not why.
 
-When a committed bridge gets cut that far, is the bank mostly following the borrower's plan or managing its own exposure? A line or two would teach me plenty.
+When a committed bridge gets cut that far, how much of it is the borrower's plan and how much is the bank managing its own exposure? A line or two would teach me plenty.
 
 Kenneth
 ```

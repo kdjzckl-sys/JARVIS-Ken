@@ -30,6 +30,8 @@ channel_checked: ""
 blocked_by: "No channel retrieved - the Lazard bio page carries no email, phone or LinkedIn link. Prerequisite before send: identify ONE profile matching Michael Porcaro + CFA + Lazard Asset Management + New York + Marist College. Do NOT construct an email pattern. ALSO one-door-per-house: FOURTH Lazard AM door, behind albert-savastano (09-24), jack-ortner (10-21) and sean-maguire (11-16). If any of those three replies, DROP this file rather than sending it."
 source_urls:
   - https://www.lazardassetmanagement.com/us/en_us/about/our-people/michael-porcaro
+headline: "Three seats inside Lazard, ending in convertibles"
+queued_at: "2026-09-28"
 ---
 
 # Michael Porcaro, CFA
@@ -100,3 +102,25 @@ unblocked, already-drafted contacts sit unsent**. The bottleneck is not drafting
 ## Touchpoints
 
 - 2026-09-18 — Sourced from the Lazard Asset Management public bio roster via `sitemap.xml`. Five-field gate cleared on a retrieved firm-owned page. Entered blocked on channel + house order, staged 2026-11-19 as an explicit drop candidate. Nothing sent.
+
+## Draft - first touch (volume batch, 2026-09-28)
+
+**Subject:** Three seats inside Lazard, ending in convertibles
+
+**Personal hook:** Lazard's own bio: marketing associate on the Product team, then portfolio analyst on U.S. Fixed Income, then portfolio analyst on global hedged convertibles.
+
+**Hook source:** https://www.lazardassetmanagement.com/us/en_us/about/our-people/michael-porcaro
+
+**VERIFY:** Ordering hold: FOURTH Lazard AM door behind albert-savastano, jack-ortner and sean-maguire; file says DROP rather than send if any of those three replies. Never mention Savastano. File says do not construct an email; the address is a high-confidence pattern (michael.porcaro@lazard.com) but never observed. Channel otherwise unresolved.
+
+```
+Michael -
+
+Lazard's bio traces your route: marketing associate on the Product team, then portfolio analyst on U.S. Fixed Income, then the global hedged convertibles strategies.
+
+When you moved from Product into a portfolio seat, what made the investment team take the move seriously?
+
+I'm a Math Finance sophomore at Seton Hall, and nobody on campus talks about moving seats inside one firm, which I suspect is the more common path. A line or two is plenty.
+
+Kenneth
+```

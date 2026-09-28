@@ -207,7 +207,7 @@ Stephen -
 
 I read the agenda for FIASI's September 25 session on financing the nuclear buildout, where you were on the panel on material ESG considerations for Nuveen. I didn't attend, so this comes from the agenda, not the room.
 
-Can a fifteen-year construction program really be underwritten in a bond that has to price today, or is the market mostly pricing the sponsor behind it? I'm a Math Finance sophomore at Seton Hall and couldn't settle it on my own.
+Can a fifteen-year construction program really be underwritten in a bond that has to price today, or would you say the market is mostly pricing the sponsor behind it? I'm a Math Finance sophomore at Seton Hall and couldn't settle it on my own.
 
 Kenneth
 ```

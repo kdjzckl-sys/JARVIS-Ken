@@ -113,7 +113,7 @@ is the wrong order. **If Savastano replies, re-derive this from his answer rathe
 
 **Hook source:** https://www.lazardassetmanagement.com/us/en_us/about/our-people/jack-ortner (retrieved 2026-09-18)
 
-**VERIFY:** File said no Lazard address format has been observed; the generated pattern (jack.ortner@lazard.com, HIGH confidence per the pattern table) is still never observed. Confirm the address, or identify his LinkedIn (Lazard + BMO + Tufts) first. Send order: file stages this behind the Albert Savastano re-engagement at Lazard; never mention Savastano.
+**VERIFY:** File said no Lazard address format has been observed; the generated pattern (jack.ortner@lazard.com, HIGH confidence per the pattern table) is still never observed. Confirm the address, or identify his LinkedIn (Lazard + BMO + Tufts) first. Send order: file stages this behind the Albert Savastano re-engagement at Lazard; never mention Savastano. Same-desk hold: sean-maguire.md (Lazard hedged convertibles, drafted in this batch by another agent) is ordered BEHIND this file; do not send both in the same stretch.
 
 ```
 Jack -

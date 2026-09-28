@@ -30,6 +30,8 @@ email_verified: ""
 blocked_by: dickson-pau.md
 source_urls:
   - https://firstmanhattan.com/team/research-team
+headline: "Three hats at First Manhattan: PM, partner, research"
+queued_at: "2026-09-28"
 ---
 
 # Himayani Puri
@@ -86,3 +88,25 @@ end, and it would land on the same two desks.
 
 - **No individual email addresses are published anywhere on First Manhattan's team pages.** Her individual bio may publish a direct dial and a LinkedIn URL, as Pau's does — unverified, because the page was not retrieved. Do not assume it, and do not construct anything.
 - The other six research-team members are all titled "Managing Director, Research Analyst": Anna Baghdasaryan, Eric Beardsley (CFA), Frank Han, Christopher Noelcke, Daniel Ryu, Anand Yegya-Raman. **They are not entered.** Six more gated files at one firm would be inventory, which is the exact problem the 2026-08-19 pass exists to argue against.
+
+## Draft - first touch (volume batch, 2026-09-28)
+
+**Subject:** Three hats at First Manhattan: PM, partner, research
+
+**Personal hook:** Verbatim title on First Manhattan's research-team page: Partner, Portfolio Manager, Head of Research.
+
+**Hook source:** https://firstmanhattan.com/team/research-team
+
+**VERIFY:** Ordering hold: blocked_by dickson-pau.md (one door per house; send after Pau's touch resolves). Address is a low-confidence pattern (hpuri@firstmanhattan.com, never observed). Hook is title-only: her individual bio page was never retrieved.
+
+```
+Ms. Puri -
+
+At First Manhattan you carry three jobs on one title line: Partner, Portfolio Manager and Head of Research.
+
+When a name your research team believes in doesn't fit the portfolio you run, which hat wins?
+
+I'm a Math Finance sophomore at Seton Hall and cover a sector on our student-managed fund, where the handoff from analyst pitch to position is the part nobody explains. One line is a full answer.
+
+Kenneth
+```

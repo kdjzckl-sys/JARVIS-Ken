@@ -31,6 +31,8 @@ blocked_by: one-door-per-house
 blocked_review: 2027-04-07
 source_urls:
   - https://amerivetsecurities.com/team-members/jason-wong/
+headline: "Building a muni desk from zero at Tribal"
+queued_at: "2026-09-28"
 ---
 
 # Jason Wong
@@ -88,3 +90,25 @@ and is the reason it will get answered.
 **Do not open on William Paterson.** The school tie is Kenneth's reason for
 choosing him; naming it in a cold note reads as "I searched for someone from a
 school like mine," which is exactly what it is.
+
+## Draft - first touch (volume batch, 2026-09-28)
+
+**Subject:** Building a muni desk from zero at Tribal
+
+**Personal hook:** AmeriVet's own bio: he built out the municipal department at Tribal Capital Markets as Director of Fixed Income, now VP Municipal Sales at AmeriVet.
+
+**Hook source:** https://amerivetsecurities.com/team-members/jason-wong/
+
+**VERIFY:** Ordering hold: blocked_by one-door-per-house behind anselmo-reyes.md (AmeriVet, 2027-03-03; review 2027-04-07). Address is a low-confidence pattern (jwong@amerivetsecurities.com, never observed). Do not add William Paterson to the note.
+
+```
+Jason -
+
+AmeriVet's bio says you built out the municipal department at Tribal Capital Markets before moving into municipal sales at AmeriVet.
+
+When a desk has no franchise yet, what does it need first: issuer relationships, buy-side accounts, or a trader who can price the paper?
+
+I'm a Math Finance sophomore at Seton Hall, and my internship is building a deal pipeline from nothing, so the question isn't abstract for me. Two lines is plenty.
+
+Kenneth
+```

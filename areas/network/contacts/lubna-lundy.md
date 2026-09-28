@@ -29,6 +29,8 @@ email_source: ""
 email_verified: ""
 source_urls:
   - https://www.stjohns.edu/news-media/news/2026-06-23/40-under-40-honorees
+headline: "Storytelling and investment product at Fidelity"
+queued_at: "2026-09-28"
 ---
 
 # Lubna Lundy
@@ -119,3 +121,25 @@ Other finance names on the same page, not entered this pass:
   management technology. A plausible **`alt-ego`** peer entry. Held this pass
   because the `alt-ego` slot was spent on a rejection (see state.md) and
   because her company could not be verified beyond this page.
+
+## Draft - first touch (volume batch, 2026-09-28)
+
+**Subject:** Storytelling and investment product at Fidelity
+
+**Personal hook:** St. John's 40 Under 40 citation (2026-06-23): Director of Investment Product at Fidelity; builds investment solutions; uses creative storytelling and social media to introduce underrepresented communities to investing.
+
+**Hook source:** https://www.stjohns.edu/news-media/news/2026-06-23/40-under-40-honorees
+
+**VERIFY:** Address is a medium-confidence pattern (lubna.lundy@fmr.com, never observed); no channel retrieved. File's draft review date was 2026-10-28 pending the tail-placement ruling (now superseded by the volume decision).
+
+```
+Lubna -
+
+Your St. John's 40 Under 40 citation says you build investment solutions at Fidelity and use storytelling and social media to bring underrepresented communities into investing.
+
+In product, where does that storytelling show up: in how a fund gets designed, or only in how it gets explained once it exists?
+
+I'm a Math Finance sophomore at Seton Hall and founded a consumer app, so the gap between building a thing and explaining it is one I live in. Two lines would be generous.
+
+Kenneth
+```

@@ -31,6 +31,8 @@ email_verified: ""
 source_urls:
   - https://www.thetradenews.com/jonestrading-bolsters-outsourced-trading-team-with-clear-street-appointment/
   - https://www.thetradenews.com/people-moves-roundup-rothschild-co-jonestrading-rbc-capital-markets/
+headline: "Back on JonesTrading's outsourced trading desk"
+queued_at: "2026-09-28"
 ---
 
 # Paul Duffy
@@ -87,3 +89,25 @@ firms. It is flattering without flattery, answerable in three lines, and costs h
 - **One door per house — JonesTrading.** This file holds it. No second name sourced.
 
 > **Tier corrected 2026-09-15 (extro daily pass).** `tier:` was `md`; re-derived to `vp` from the title ALREADY verified in this file — no new guess, no new source. Reason: "Trader and Senior Vice President" is an SVP-band seat, not MD / desk head / Global Head / Partner / CIO. See `areas/network/contacts/README.md` §`s-and-t` seniority for the tier definitions.
+
+## Draft - first touch (volume batch, 2026-09-28)
+
+**Subject:** Back on JonesTrading's outsourced trading desk
+
+**Personal hook:** TheTRADE, 2026-05-21 and 05-26: he rejoined JonesTrading's outsourced trading desk in New York as trader and SVP after Clear Street.
+
+**Hook source:** https://www.thetradenews.com/jonestrading-bolsters-outsourced-trading-team-with-clear-street-appointment/
+
+**VERIFY:** Address is a low-confidence pattern (pduffy@jonestrading.com, never observed); file blocked_by retrieved-channel, review 2026-10-08. Trade-press sourced (two articles), no employer page. Do not speculate why he returned.
+
+```
+Paul -
+
+TheTRADE reported in May that you moved back to JonesTrading's outsourced trading desk after your years at Clear Street.
+
+On a normal day, are you mostly executing orders for managers without a desk of their own, or acting as their trader, views and all?
+
+I'm a Math Finance sophomore at Seton Hall and cover a sector on our student fund, but execution is the piece I've only read about. Two lines is a complete answer.
+
+Kenneth
+```

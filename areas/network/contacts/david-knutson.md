@@ -29,6 +29,8 @@ email_source: ""
 email_verified: ""
 source_urls:
   - https://fiasi.org/2025-2026-board-of-directors-biographies/
+headline: "BofA credit analyst to S&P Global Industry Outreach"
+queued_at: "2026-09-28"
 ---
 
 # David Knutson
@@ -97,3 +99,25 @@ Ranked `medium` rather than `high` on purpose: the seat is outreach, not a desk.
 
 - Nothing sent, queued, scheduled or automated. No LinkedIn action of any kind was taken to create this file.
 - Send date chosen after a per-date `next_touch` sweep across every contact file (`les-00011`): no other `s-and-t` touch shares this date, and the week it sits in is at the light end of the board.
+
+## Draft - first touch (volume batch, 2026-09-28)
+
+**Subject:** BofA credit analyst to S&P Global Industry Outreach
+
+**Personal hook:** FIASI board bio: started as a credit analyst at Bank of America, Head of Credit Research at Schroders, now Global Head of Industry Outreach at S&P Global.
+
+**Hook source:** https://fiasi.org/2025-2026-board-of-directors-biographies/
+
+**VERIFY:** Common name: confirm this is the S&P Global David Knutson (CFA/FRM/CMT) before sending. Address is a medium-confidence pattern (david.knutson@spglobal.com, never observed). The FIASI inbox in the file is a society address, not his.
+
+```
+David -
+
+You started as a credit analyst at Bank of America, ran credit research at Schroders, and now hold the Global Head of Industry Outreach seat at S&P Global.
+
+What does a credit analyst learn in the first two years that never makes it into the published research?
+
+I'm a Math Finance sophomore at Seton Hall covering a sector for our student fund, trying to learn what the write-up leaves out. Two lines is a complete answer.
+
+Kenneth
+```

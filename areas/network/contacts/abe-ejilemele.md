@@ -29,6 +29,8 @@ email_source: ""
 email_verified: ""
 source_urls:
   - https://www.twosigma.com/articles/how-new-seekers-summit-kick-started-one-quantitative-researchers-career-at-two-sigma/
+headline: "Phenomenon or paper, year one at Two Sigma"
+queued_at: "2026-09-28"
 ---
 
 # Abe Ejilemele
@@ -166,3 +168,25 @@ Nothing by 2026-12-29 → park to 2027-02-16. **Do not send a third message.**
 - **Rejected on the same sweep — Point72 Academy.** The programme pages describe the
   Academy in detail and publish compensation, but **no named associate profile was
   retrieved.** Fields 1–4 unavailable. Recoverable if a named story page ever surfaces.
+
+## Draft - first touch (volume batch, 2026-09-28)
+
+**Subject:** Phenomenon or paper, year one at Two Sigma
+
+**Personal hook:** His own quote in Two Sigma's 2026-04-16 profile: research starts from a phenomenon in the data or a paper that inspires you; plus his no-PhD route quote.
+
+**Hook source:** https://www.twosigma.com/articles/how-new-seekers-summit-kick-started-one-quantitative-researchers-career-at-two-sigma/
+
+**VERIFY:** Address is a low-confidence pattern (abe.ejilemele@twosigma.com, never observed); this file originally said do NOT construct a @twosigma.com address and routed him to LinkedIn, so confirm the address or send the same text as a LinkedIn note. Two Sigma one-door: this is the door. Do not state tenure.
+
+```
+Abe -
+
+Two Sigma's April profile of you has a line I keep coming back to: research starts either from a phenomenon in the data or from a paper that inspires you.
+
+In your first year as a Quantitative Researcher, which of those two actually started more of your work?
+
+I'm a Math Finance sophomore at Seton Hall aiming at markets, and the no-PhD route you described is the one I can actually walk. Two lines is a complete answer.
+
+Kenneth
+```

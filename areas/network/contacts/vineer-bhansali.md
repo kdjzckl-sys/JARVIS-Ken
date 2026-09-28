@@ -31,6 +31,8 @@ email_verified: ""
 source_urls:
   - https://www.longtailalpha.com/about/
   - https://www.q-group.org/Governance-and-Administration
+headline: "Tail risk frameworks, from PIMCO to LongTail Alpha"
+queued_at: "2026-09-28"
 ---
 
 # Vineer Bhansali
@@ -103,3 +105,25 @@ Not applicable — nothing is scheduled to send.
 - **Do not assert a fund, a strategy name, or AUM.** None of those were retrieved.
 - No aggregator was used for any field. No LinkedIn fetch was attempted.
 - He is the **second** Q Group board member entered this pass (`cesar-orosco` is the first). Two from one board is the ceiling — a third would make the board look like a list being worked, which is the `les-00007` failure. If more Q Group names are ever wanted, space them by months, not days.
+
+## Draft - first touch (volume batch, 2026-09-28)
+
+**Subject:** Tail risk frameworks, from PIMCO to LongTail Alpha
+
+**Personal hook:** LongTail Alpha's own About page: founder (2015), over 15 years managing portfolios at PIMCO, credited with developing many of the tail risk management frameworks in use today.
+
+**Hook source:** https://www.longtailalpha.com/about/
+
+**VERIFY:** Address is a low-confidence pattern (vbhansali@longtailalpha.com, never observed); file blocked_by retrieved-channel, review 2026-11-16, and says drop if no route is found. Title is Founder only: never add CIO.
+
+```
+Dr. Bhansali -
+
+LongTail Alpha's own page credits you with building many of the tail risk management frameworks the industry still uses, after more than fifteen years at PIMCO.
+
+When you founded LongTail Alpha, what changed about tail hedging once it was the whole product rather than one piece of a bigger portfolio?
+
+I'm a Math Finance sophomore at Seton Hall, and tail risk is where my probability coursework and markets meet most directly. Two lines is plenty.
+
+Kenneth
+```

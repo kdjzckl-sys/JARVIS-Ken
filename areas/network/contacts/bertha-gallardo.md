@@ -30,6 +30,8 @@ channel_checked: ""
 blocked_by: "Two blocks. (1) No channel retrieved, and her CITY is not confirmed - she is not in FINRA BrokerCheck (expected for a bank-side, non-registered role), so no branch address exists on any surface. Do NOT assume New York. (2) DESK FIT - see the honest assessment below; this file may be a drop candidate rather than a send. Review 2026-11-30."
 source_urls:
   - https://www.sec.gov/Archives/edgar/data/103145/000110465925095312/tm2527554d1_ex10-1.htm
+headline: "Agent work on a facility after it closes"
+queued_at: "2026-09-28"
 ---
 
 # Bertha Gallardo
@@ -102,3 +104,25 @@ No channel, no confirmed city, and an anchor that does not support a message wor
   Altongy, Managing Director, in essentially every underwriting and pricing agreement.** Steiner and
   Gallardo are the only two non-MD HSBC signers found in two years. **This surface is exhausted for
   this firm.**
+
+## Draft - first touch (volume batch, 2026-09-28)
+
+**Subject:** Agent work on a facility after it closes
+
+**Personal hook:** She signed for HSBC Bank USA, N.A. as administrative and collateral agent (title: Vice President) on Veeco's Fifth Amendment to Loan and Security Agreement, 2025-09-30.
+
+**Hook source:** https://www.sec.gov/Archives/edgar/data/103145/000110465925095312/tm2527554d1_ex10-1.htm
+
+**VERIFY:** File flags her as a probable DROP (drop review 2026-11-30; loan agency seat, weak desk fit) and ranks her third of three HSBC doors behind matthew-mcneilly and lauren-steiner: drop rather than send if either replies. File says never construct an HSBC pattern; the address is a low-confidence pattern (bertha.gallardo@us.hsbc.com, never observed). City unconfirmed.
+
+```
+Ms. Gallardo -
+
+Your name is on HSBC Bank USA's signature block for Veeco's loan amendment last September, as administrative and collateral agent. From the outside it looks like a bank's work on a facility ends at closing; the agent role says otherwise.
+
+Once a deal is signed, what fills most of an agency team's week: covenant tracking, collateral, or managing the lender group?
+
+I'm a Math Finance sophomore at Seton Hall and intern in M&A deal sourcing, which ends right where your part begins. Two lines would fill a real gap.
+
+Kenneth
+```

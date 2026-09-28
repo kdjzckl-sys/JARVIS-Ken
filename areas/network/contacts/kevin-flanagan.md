@@ -29,6 +29,8 @@ email_source: ""
 email_verified: ""
 source_urls:
   - https://resources.wisdomtree.com/2025economicmarketoutlook/authors
+headline: "Power Your Advice: rates as 'historical normalcy'"
+queued_at: "2026-09-28"
 ---
 
 # Kevin Flanagan
@@ -111,3 +113,25 @@ the parser correctly refused to guess which text goes out.)*
 - **Do not assert geography.** His current office city is not published on the retrieved page and should not be asserted.
 - **Do not assert his age or career length** in a message. The "30 years" is from his LinkedIn bio summary, returned in a search snippet. Use it as context for the why-them, not as a claim in the draft.
 - **Do not fabricate a specific article.** WisdomTree's blog is 403 to retrieval. No specific article has been read; no specific article should be cited. The draft references his Morgan Stanley career and his current seat — both verified facts — without claiming to have read a specific piece.
+
+## Draft - first touch (volume batch, 2026-09-28)
+
+**Subject:** Power Your Advice: rates as 'historical normalcy'
+
+**Personal hook:** His 2026-07-31 Power Your Advice episode: rates as 'a return to historical normalcy', and a Fed cycle with 'less forward guidance and less emphasis on tools such as the dot plot'.
+
+**Hook source:** https://poweryouradvicepodcast.blubrry.net/2026/07/31/fixed-income-for-a-new-fed-era-with-kevin-flanagan/
+
+**VERIFY:** Address is a high-confidence pattern (kflanagan@wisdomtree.com) but never observed. Do not state his Morgan Stanley tenure (snippet-sourced). Original LinkedIn send date 2026-09-17 passed unsent.
+
+```
+Kevin -
+
+On Power Your Advice in July you called this rate environment a return to historical normalcy, with less forward guidance and less weight on the dot plot.
+
+If the Fed is telling the market less, what replaces that guidance when you set a duration view as Head of Fixed Income Strategy at WisdomTree?
+
+I'm a Math Finance sophomore at Seton Hall aiming at a markets seat, and I cover a sector for our student-managed fund. A line or two is a complete answer.
+
+Kenneth
+```
