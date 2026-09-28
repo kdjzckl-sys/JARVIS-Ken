@@ -10,6 +10,14 @@ p2_count: 5
 p3_count: 4
 vision_topics: 2
 top_finding: send_cdp.py transmits any file named *.authorized.json with a fresh timestamp. Moving from SMTP to CDP dropped the only credential an agent did not already hold, so the gate no longer binds any caller that has Bash.
+reaudit_date: 2026-09-28
+reaudit_verdict: CONDITIONAL-GO
+reaudit_p0_count: 0
+reaudit_p1_count: 1
+reaudit_p2_count: 5
+reaudit_p3_count: 7
+reaudit_vision_topics: 1
+reaudit_top_finding: The transport is fixed, but the logged-in Chrome profile is still an ambient send capability. An agent can reach Gmail around send_cdp's re-verify (import and monkeypatch, copy the script, its own CDP client, or the browser-use harness that grants every Auctus agent this profile). Command-string deny rules cannot close that; only a separate OS principal can.
 ---
 
 # Auctus auto-send over CDP: security audit, 2026-09-28
