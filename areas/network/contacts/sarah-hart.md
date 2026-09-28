@@ -169,7 +169,7 @@ real conversation about the fund, not a second interrogation.
 ```
 Sarah -
 
-I cover a sector on the Hall Street Fund now, so I have spent this fall inside the fund you ran as senior PM. I am a Math Finance sophomore at Stillman, class of '29, aiming at S&T.
+I cover a sector on the Hall Street Fund, so I work inside the fund you ran as senior PM. I am a Math Finance sophomore at Stillman, class of '29, aiming at S&T.
 
 One question from someone three years behind you: if you were a sophomore sector analyst again, what would you do this year to be the one presenting the portfolio to the Board of Regents in 2028?
 

@@ -30,6 +30,7 @@ email_verified: ""
 blocked_by: retrieved-channel
 source_urls:
   - https://comptroller.nyc.gov/newsroom/newsletter/new-york-by-the-numbers-monthly-economic-and-fiscal-outlook-no-114-june-2026/
+headline: "New York by the Numbers, seen from the analyst seat"
 ---
 
 # Aliyah Sahqani
@@ -153,3 +154,26 @@ and it is the highest-value thing on this file.
   still barred by `README.md`. **No new channel found; `blocked_by:
   retrieved-channel` unchanged, still genuinely unresolved, not a Kenneth-side
   call.** No contact made.
+
+
+## Draft - first touch (volume batch, 2026-09-28)
+
+**Subject:** New York by the Numbers, seen from the analyst seat
+
+**Personal hook:** Named 'Economic Research Analyst' on the masthead of NYC Comptroller's New York by the Numbers No. 114 (June 2026); references the publication's consumer-confidence line, never her authorship.
+
+**Hook source:** https://comptroller.nyc.gov/newsroom/newsletter/new-york-by-the-numbers-monthly-economic-and-fiscal-outlook-no-114-june-2026/
+
+**VERIFY:** Identity/destination UNRESOLVED (file blocked_by: retrieved-channel). The LinkedIn under this name shows S&P Global / White House CEA, not the Comptroller; LinkedIn lists 2 profiles. Confirm she is still on the current Comptroller masthead before sending. Address asahqan@comptroller.nyc.gov is a guessed pattern from one staff sample. Never credit her with any line in the newsletter.
+
+```
+Aliyah -
+
+I found your name on the masthead of the Comptroller's New York by the Numbers. The June issue (No. 114) had metro consumer confidence running roughly 20 points above the national average for two months, which is a local read I don't get from bank research. I'm a Seton Hall sophomore, Math Finance '29, aiming at markets.
+
+My question is about the seat, not the numbers: what does an economic research analyst in a city budget office do in a normal week that a bank analyst never would?
+
+A couple of lines is plenty.
+
+Kenneth
+```

@@ -29,6 +29,7 @@ channel_verified: verified
 channel_checked: 2026-09-22
 source_urls:
   - https://titanpartnersgrp.com/team
+headline: "Morgan Stanley, Cantor, Titan: a trader's view"
 ---
 
 # Dennis Santangelo
@@ -160,3 +161,24 @@ across the lane by design (`les-00022`).
 tier `analyst`, a different tier and a different house — and **zero** other `vp`
 or `md` touches that day. Verified by a per-date and per-week `next_touch` sweep
 across all contact files on 2026-09-22 (`les-00011` / `les-00007`).
+
+
+## Draft - first touch (volume batch, 2026-09-28)
+
+**Subject:** Morgan Stanley, Cantor, Titan: a trader's view
+
+**Personal hook:** Titan team-page bio: began at Morgan Stanley, 11+ years institutional equity trading at Cantor Fitzgerald, now Director of Trading at Titan.
+
+**Hook source:** https://titanpartnersgrp.com/team
+
+```
+Dennis -
+
+Cold email, no mutual connection. Your Titan bio runs Morgan Stanley, then more than eleven years of institutional equity trading at Cantor, now Director of Trading at a boutique. I'm a Seton Hall sophomore, Math Finance '29, aiming at a sales and trading seat, and most accounts of the job I hear come from people who have only worked at one size of firm.
+
+What does a trader see at a boutique that the Cantor desk kept out of view?
+
+Two sentences whenever you have them. I'm two years from applying, so nothing rides on it.
+
+Kenneth
+```

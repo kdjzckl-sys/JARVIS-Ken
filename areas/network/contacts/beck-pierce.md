@@ -30,6 +30,7 @@ email_source: ""
 email_verified: ""
 source_urls:
   - https://libertystreeteconomics.newyorkfed.org/2026/05/same-shock-different-roads-a-k-shaped-pattern-at-the-pump/
+headline: "The K-shaped pump paper: a Math Finance question"
 ---
 
 # Beck Pierce
@@ -88,3 +89,26 @@ around the time Kenneth recruits full-time.
   **excluded on the destination test alone** — the `justin-quan.md` line.
 - **Years-in-seat NOT verified** (`newyorkfed.org/research/careers/research_analysts/`
   returns **403**). Never assert a tenure figure.
+
+
+## Draft - first touch (volume batch, 2026-09-28)
+
+**Subject:** The K-shaped pump paper: a Math Finance question
+
+**Personal hook:** Co-author of Liberty Street Economics 'Same Shock, Different Roads? A K-Shaped Pattern at the Pump' (2026-05-06).
+
+**Hook source:** https://libertystreeteconomics.newyorkfed.org/2026/05/same-shock-different-roads-a-k-shaped-pattern-at-the-pump/
+
+**VERIFY:** Same house as owen-engbretson / will-aarons / ibrahima-diagne (NY Fed R&S): per the 2026-09-28 volume decision, do not send two into this group the same day. Seat source is May 2026; confirm still at the NY Fed. Address beck.pierce@ny.frb.org is a guessed pattern and 'Beck' may be a short form of the legal first name.
+
+```
+Beck -
+
+Your Liberty Street post on the K-shaped pattern at the pump caught me because it treats one energy price shock as several different shocks, depending on who is paying. I'm a sophomore at Seton Hall studying Math Finance, aiming at sales and trading.
+
+A question only someone in Research and Statistics can answer: when a piece like that gets built, how much of the analyst's time goes to getting the household data clean versus the actual modelling?
+
+Two lines is a complete answer. I'm not after anything beyond that.
+
+Kenneth
+```

@@ -29,6 +29,7 @@ email_source: ""
 email_verified: ""
 source_urls:
   - https://www.royceinvest.com/people/emir-erkenkalkan
+headline: "RBC summer, Manning & Napier, Royce: one question"
 ---
 
 # Emir Erkenkalkan
@@ -115,3 +116,26 @@ Lucas, Nick Spiezio and James Tyler — **rank-unmappable, so none of them may
 enter** until a ranked title is published. Dan O'Byrne is *Head of Trading,
 Principal, Vice President* — carries VP but is a Head-of, so `md` band and
 outside this pass's cap.
+
+
+## Draft - first touch (volume batch, 2026-09-28)
+
+**Subject:** RBC summer, Manning & Napier, Royce: one question
+
+**Personal hook:** Royce bio ladder: RBC Capital Markets IB Summer Analyst (2023), Equity Research Associate at Manning & Napier (2024-2026), Royce Small-Cap Quality Value Team (2026).
+
+**Hook source:** https://www.royceinvest.com/people/emir-erkenkalkan
+
+**VERIFY:** SURNAME SPELLING contested on Royce's own page (heading 'Erkrenkalkan', body 'Erkenkalkan'); confirm before sending, it also changes the guessed address eerkenkalkan@royceinvest.com. Confirm still at Royce. william-collopy.md is blocked behind this door.
+
+```
+Emir -
+
+Royce's bio lays out a sequence I'm about to start: an RBC investment banking summer in 2023, equity research at Manning & Napier, then the small-cap quality value team. I'm a Seton Hall sophomore, Math Finance '29, recruiting for Summer 2028, and I cover a sector on our student fund, so research is where I spend my time now.
+
+Did two years of research make you better at the things the summer analyst process graded, or at completely different things?
+
+A two-line answer is plenty.
+
+Kenneth
+```

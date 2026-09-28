@@ -31,6 +31,7 @@ blocked_by: kenneth-confirmation
 source_urls:
   - https://www.citigroup.com/global/insights/markets-edition-how-to-navigate-2026
   - https://api.brokercheck.finra.org/search/individual?query=Dirk%20Willer&wt=json
+headline: "Quant Macro versus theme calls: a Seton Hall question"
 ---
 
 # Dirk Willer
@@ -155,3 +156,26 @@ This should also propagate to `hunter` and to
 - 2026-08-02 — Sourced from a first-party Citi insights page and confirmed via
   FINRA CRD 5030637. Entered gated on a single unresolved Kenneth-side fact. No
   contact made.
+
+
+## Draft - first touch (volume batch, 2026-09-28)
+
+**Subject:** Quant Macro versus theme calls: a Seton Hall question
+
+**Personal hook:** Citi bio: develops broad macro themes, asset allocation views and trade ideas across asset classes, and directs the Quant Macro Team.
+
+**Hook source:** https://www.citigroup.com/global/insights/markets-edition-how-to-navigate-2026
+
+**VERIFY:** File was blocked_by: kenneth-confirmation over which Citi Forage simulation Kenneth completed; this draft deliberately OMITS the simulation. If Kenneth confirms it was 'Markets Sales & Trading', it can be added. Address dirk.willer@citi.com is a guessed pattern and a rival SOEID format exists at Citi. Source page dated 2025-12-09; confirm seat is current.
+
+```
+Mr. Willer -
+
+Your Citi bio has you developing broad macro themes and trade ideas across asset classes while also directing the Quant Macro Team. From outside, those look like two different ways of being right, and I'm curious which one wins when they disagree.
+
+I'm a Math Finance sophomore at Seton Hall, cover a sector on our student fund, and intern in M&A deal sourcing at Acquisition Network. Summer 2028 Markets is the goal.
+
+No referral request here. If a strategist on your team is the right person for this, a pointer is just as useful.
+
+Kenneth Lionel
+```

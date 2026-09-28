@@ -29,6 +29,7 @@ email_source: ""
 email_verified: ""
 source_urls:
   - https://advancement.shu.edu/about/alumni-board.html
+headline: "HSBC capital markets to BofA: a Stillman '29 question"
 ---
 
 # Alison Kruse
@@ -180,3 +181,26 @@ should sit outside a 4-week radius of that date.
 - Sustainable Banking Solutions is a coverage/solutions group, not a trading
   desk. Do not describe her to herself as being "in markets" — describe the
   capital-markets *start* accurately and ask about the transition.
+
+
+## Draft - first touch (volume batch, 2026-09-28)
+
+**Subject:** HSBC capital markets to BofA: a Stillman '29 question
+
+**Personal hook:** SHU Alumni Board bio: '15, started in capital markets at HSBC, now Director, Sustainable Banking Solutions Group at BofA.
+
+**Hook source:** https://advancement.shu.edu/about/alumni-board.html
+
+**VERIFY:** pirate_overlap: true - confirm no Hall Street Fund speaker ask to her within 4 weeks of send. Address is a guessed alison.kruse@bofa.com pattern (medium confidence). Do not describe her current group as a trading desk.
+
+```
+Alison -
+
+Your alumni board bio has you starting in capital markets at HSBC and now a Director in Sustainable Banking Solutions at Bank of America. I'm a Stillman sophomore, Math Finance '29, working toward sales and trading for Summer 2028, so the first half of that path is the part I'm studying.
+
+One question: what did the HSBC capital markets seat teach you in the first two years that you still use in a coverage and solutions role?
+
+Two lines would answer it. I'm not asking for a referral.
+
+Kenneth
+```

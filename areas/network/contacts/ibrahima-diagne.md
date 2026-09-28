@@ -30,6 +30,7 @@ email_source: ""
 email_verified: ""
 source_urls:
   - https://libertystreeteconomics.newyorkfed.org/2026/03/the-new-york-fed-dsge-model-forecast-march-2026/
+headline: "The March DSGE forecast: one research analyst question"
 ---
 
 # Ibrahima Diagne
@@ -96,3 +97,26 @@ resolves.
 - **Held in reserve on the same roster, never both:** **Elena Elbarmi** and **Michael
   Pham** (same DSGE paper), **Thu Pham** and **Beck Pierce** (the May 2026 K-shaped
   pump piece). See `will-aarons.md` for the full disposition of all seven names.
+
+
+## Draft - first touch (volume batch, 2026-09-28)
+
+**Subject:** The March DSGE forecast: one research analyst question
+
+**Personal hook:** Co-author of Liberty Street Economics 'The New York Fed DSGE Model Forecast - March 2026' (2026-03-20).
+
+**Hook source:** https://libertystreeteconomics.newyorkfed.org/2026/03/the-new-york-fed-dsge-model-forecast-march-2026/
+
+**VERIFY:** Same house as owen-engbretson / will-aarons / beck-pierce (NY Fed R&S): do not send two into this group the same day, and do not also contact Elbarmi or Michael Pham (same paper). Seat source is March 2026; confirm still at the NY Fed. Address ibrahima.diagne@ny.frb.org is a guessed pattern.
+
+```
+Ibrahima -
+
+I found you through the March 2026 DSGE forecast post, which is the closest thing at the New York Fed to what my Math Finance coursework is building toward. I'm a sophomore at Seton Hall, aiming at markets.
+
+My question is about the job rather than the model: when the forecast gets updated, what share of a research analyst's work is running and checking the model, and what share is explaining its output to people who didn't build it?
+
+Two lines is plenty.
+
+Kenneth
+```

@@ -31,6 +31,7 @@ blocked_by: ""
 source_urls:
   - https://www.linkedin.com/in/ivan-sirotkin/
   - https://zicklin.baruch.cuny.edu/zicklin_news/meet-the-zicklin-school-prodigies-investing-over-1-million-of-baruchs-endowment/
+headline: "Baruch IMG to BNP S&T: a student-fund question"
 ---
 
 # Ivan Sirotkin
@@ -94,3 +95,26 @@ Nothing by 2026-11-11 → park. Do not send a third message.
 ## Touchpoints
 
 - 2026-08-13 — Sourced by extro from the Zicklin article (Baruch IMG and $1M+ confirmed first-party) and LinkedIn URL (confirmed in search result). BNP Paribas S&T role attributed to his LinkedIn per search summary — requires direct LinkedIn verify before send. Draft written, staged 2026-09-23 (provisional — queue-check and LinkedIn verify before send). No contact made.
+
+
+## Draft - first touch (volume batch, 2026-09-28)
+
+**Subject:** Baruch IMG to BNP S&T: a student-fund question
+
+**Personal hook:** Baruch Investment Management Group member (Zicklin article: IMG manages $1M+ of Baruch's endowment), then Sales and Trading Analyst at BNP Paribas.
+
+**Hook source:** https://zicklin.baruch.cuny.edu/zicklin_news/meet-the-zicklin-school-prodigies-investing-over-1-million-of-baruchs-endowment/
+
+**VERIFY:** BNP Paribas S&T seat comes from a search summary of his LinkedIn, one level mediated: confirm on linkedin.com/in/ivan-sirotkin before sending. Address ivan.sirotkin@us.bnpparibas.com is a LOW-confidence guessed pattern. Never mention VP/COO, Wells Fargo or IB.
+
+```
+Ivan -
+
+Student fund to student fund: you ran money with Baruch IMG, and I cover a sector on the Hall Street Fund at Seton Hall, where I'm a Math Finance sophomore aiming at S&T for Summer 2028. I found you through the Zicklin piece on IMG managing part of the endowment.
+
+You took sales and trading at BNP Paribas rather than banking. Did the real-money fund work actually move the S&T interviews, or did something else carry them?
+
+One line on that is plenty.
+
+Kenneth
+```

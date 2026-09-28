@@ -30,6 +30,7 @@ email_verified: ""
 source_urls:
   - https://hudsonedgeip.com/christopher-gerne
   - https://hudsonedgeip.com/investment-management
+headline: "Short Duration at Hudson Edge: one credit question"
 ---
 
 # Christopher Gerne
@@ -97,3 +98,26 @@ The Short Duration Fixed Income focus is also the rate-market strategy most rele
 - Roster-link test passed: individual bios hyperlink from the team page; email and LinkedIn both on bio page — no guesswork.
 - Do not assert specific career history (none retrieved); do not use cell phone from bio page in any message.
 - NJ/NY footprint: Jersey City, NJ ✓
+
+
+## Draft - first touch (volume batch, 2026-09-28)
+
+**Subject:** Short Duration at Hudson Edge: one credit question
+
+**Personal hook:** His Hudson Edge bio puts security selection, credit research, trading execution and portfolio implementation in one seat; manages the Short Duration Fixed Income strategy.
+
+**Hook source:** https://hudsonedgeip.com/christopher-gerne
+
+**VERIFY:** tier is blank in the file; Senior Portfolio Manager read as vp-band, confirm. Address is verified (printed on his bio).
+
+```
+Christopher -
+
+Your bio puts security selection, credit research, trade execution and portfolio implementation for the Short Duration strategy in one seat. At a large manager that is four people. I'm a Seton Hall sophomore, Math Finance '29, a short drive away in New Jersey, and aiming at a markets seat for Summer 2028.
+
+Question: inside a short-duration mandate, where does most of the excess return actually come from for you, the credit pick or the execution?
+
+Two lines is a full answer, or 15 minutes after the close if that's easier.
+
+Kenneth
+```

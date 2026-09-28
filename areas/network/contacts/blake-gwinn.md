@@ -31,6 +31,7 @@ email_verified: ""
 source_urls:
   - https://www.rbccm.com/en/insights/outlook-2026
   - https://www.rbccm.com/en/insights/strategy-economics
+headline: "Rates calls after Barron's Live: Seton Hall '29"
 ---
 
 # Blake Gwinn
@@ -113,3 +114,26 @@ must not be read by any queue as a send date.
   with titles but do not hyperlink to individual bios. That is the structural
   reason no channel is recoverable here, and it was predictable before the
   search was run.
+
+
+## Draft - first touch (volume batch, 2026-09-28)
+
+**Subject:** Rates calls after Barron's Live: Seton Hall '29
+
+**Personal hook:** RBC's own Strategy & Economics hub lists his Barron's Live conversation on the rates outlook, dated 2026-09-01. Episode content NOT heard; the draft only references that it happened.
+
+**Hook source:** https://www.rbccm.com/en/insights/strategy-economics (retrieved 2026-09-28)
+
+**VERIFY:** File was blocked_by: retrieved-channel; blake.gwinn@rbccm.com is a guessed pattern (file warns a wrong bank address bounces to a monitored gateway). Kenneth should listen to the 09-01 Barron's Live episode before sending and may swap in one thing Gwinn actually said.
+
+```
+Mr. Gwinn -
+
+RBC's strategy page lists your September 1 Barron's Live conversation on where rates go next. What I can't see from outside is the layer underneath a published rates call: how much of it is the model, and how much is what you hear from the trading desk that week.
+
+I'm a Math Finance sophomore at Seton Hall, cover a sector on our student fund, and intern in M&A deal sourcing at Acquisition Network. Summer 2028 Markets is the target.
+
+Not asking for a referral. If someone on your team is better placed to answer, pointing me there works.
+
+Kenneth Lionel
+```

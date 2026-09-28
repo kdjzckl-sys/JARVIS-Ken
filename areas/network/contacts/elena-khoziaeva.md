@@ -31,6 +31,7 @@ source_urls:
   - https://bridgeway.com/perspectives/people/elena-khoziaeva/
   - https://bridgeway.com/perspectives/bridgeway-capital-management-names-elena-khoziaeva-and-jacob-pozharny-co-chief-investment-officers-alongside-founder-john-montgomery/
   - https://www.linkedin.com/in/elena-khoziaeva-cfa-58a54326
+headline: "Best execution versus the backtest, at Bridgeway"
 ---
 
 # Elena Khoziaeva, CFA
@@ -152,3 +153,26 @@ two notes are structurally different questions. No campaign signature.
   so the firm is re-mineable later if this door resolves.
 - Bridgeway publishes individual bios but **no email addresses**. Do not
   construct one.
+
+
+## Draft - first touch (volume batch, 2026-09-28)
+
+**Subject:** Best execution versus the backtest, at Bridgeway
+
+**Personal hook:** Bridgeway bio: oversight of research, portfolio management, trading and investment systems; Chair of the Best Execution Committee.
+
+**Hook source:** https://bridgeway.com/perspectives/people/elena-khoziaeva/
+
+**VERIFY:** Address ekhoziaeva@bridgeway.com is a guessed firstinitial+lastname pattern (3 observed samples, never her own). Houston-based.
+
+```
+Ms. Khoziaeva -
+
+A backtest assumes the fill. Your Bridgeway bio puts research, portfolio management, trading and investment systems under your oversight, and you chair the Best Execution Committee, so you see both sides of that assumption.
+
+I'm a Seton Hall sophomore studying Math Finance, cover a sector on our student fund, and target a markets seat for Summer 2028.
+
+One question: what does a best-execution review catch that a backtest never will? Two lines would fully answer it, or send me to whoever on the trading side owns it day to day.
+
+Kenneth Lionel
+```
