@@ -130,11 +130,11 @@ never what he *is*.
 ```
 Samir -
 
-I found you through your June 2026 Alpha Exchange episode. Institutional sales is the seat a lot of first-year markets analysts start in, and it is the one I understand least. I am a Math Finance sophomore at Seton Hall (Stillman), class of '29, aiming at S&T.
+I found you through your June 2026 Alpha Exchange episode. On a floor like Nomura's, institutional sales is the seat a lot of first-year analysts start in, and it is the one I understand least.
 
-One question: what does a first-year on a markets sales desk get wrong in their first six months that you wish they had known on day one?
+What does a first-year on a sales desk get wrong in their first six months that you wish they had known on day one?
 
-Two lines is a complete answer.
+I'm a Seton Hall sophomore in Math Finance aiming at S&T for Summer 2028. A line or two is plenty.
 
 Kenneth
 ```

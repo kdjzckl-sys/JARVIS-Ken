@@ -118,11 +118,11 @@ The CRM has no Silvercrest contact. One door, this is it.
 ```
 Robert -
 
-Your August 2026 Economic Review had tech beating earnings expectations by 9.1% while the stocks moved only 2.8%, and your read was that good news and future expectations were already mostly priced in.
+Your August 2026 Economic Review for Silvercrest had tech beating earnings expectations by 9.1% while the stocks moved only 2.8%, and your read was that good news and future expectations were already mostly priced in.
 
-I am a Math Finance sophomore at Seton Hall (Stillman), class of '29, aiming at a markets seat. The part I am trying to learn to see: in a sector with margins already above last year, what tells you the good news is priced before the price does?
+The part I am trying to learn to see: in a sector with margins already above last year, what tells you the good news is priced before the price does?
 
-Two lines is a complete answer.
+I cover one sector for our student fund at Seton Hall, so this is the question I keep running into. Two lines is a complete answer.
 
 Kenneth
 ```

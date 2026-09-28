@@ -178,9 +178,9 @@ as a coffee chat that converts to nothing.
 ```
 Yelena -
 
-Your July 2 jobs brief called the 57k print weaker than consensus, with three sectors still carrying the monthly gains while layoffs stayed concentrated in tech, finance and federal government.
+Your July 2 Conference Board jobs brief called the 57k print weaker than consensus, with three sectors still carrying the monthly gains while layoffs stayed concentrated in tech, finance and federal government.
 
-I'm a second-year Math Finance student at Seton Hall heading toward markets, and I can't decide which way to read that. Is breadth this narrow a late-cycle signal you'd act on by itself, or does it only matter once the revisions confirm it?
+I'm a second-year Math Finance student at Seton Hall heading toward markets, and I can't decide which way to read that. Is breadth this narrow a late-cycle warning you'd act on by itself, or does it only matter once the revisions confirm it?
 
 A one-line answer is all I'm after.
 

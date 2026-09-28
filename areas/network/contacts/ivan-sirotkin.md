@@ -31,7 +31,7 @@ blocked_by: ""
 source_urls:
   - https://www.linkedin.com/in/ivan-sirotkin/
   - https://zicklin.baruch.cuny.edu/zicklin_news/meet-the-zicklin-school-prodigies-investing-over-1-million-of-baruchs-endowment/
-headline: "Baruch IMG to BNP S&T: a student-fund question"
+headline: "Baruch IMG to BNP: did the fund work matter?"
 queued_at: "2026-09-28"
 ---
 
@@ -100,7 +100,7 @@ Nothing by 2026-11-11 → park. Do not send a third message.
 
 ## Draft - first touch (volume batch, 2026-09-28)
 
-**Subject:** Baruch IMG to BNP S&T: a student-fund question
+**Subject:** Baruch IMG to BNP: did the fund work matter?
 
 **Personal hook:** Baruch Investment Management Group member (Zicklin article: IMG manages $1M+ of Baruch's endowment), then Sales and Trading Analyst at BNP Paribas.
 
@@ -111,11 +111,11 @@ Nothing by 2026-11-11 → park. Do not send a third message.
 ```
 Ivan -
 
-Student fund to student fund: you ran money with Baruch IMG, and I cover a sector on the Hall Street Fund at Seton Hall, where I'm a Math Finance sophomore aiming at S&T for Summer 2028. I found you through the Zicklin piece on IMG managing part of the endowment.
+I found you through the Zicklin piece on Baruch IMG managing over $1 million of the college's endowment. I cover a sector on the Hall Street Fund at Seton Hall, so the student-fund route is the one I'm on.
 
-You took sales and trading at BNP Paribas rather than banking. Did the real-money fund work actually move the S&T interviews, or did something else carry them?
+You went to sales and trading at BNP Paribas rather than banking. Did the real-money fund work actually move your S&T interviews, or did something else carry them?
 
-One line on that is plenty.
+Math Finance sophomore, aiming at Summer 2028. One line is plenty.
 
 Kenneth
 ```

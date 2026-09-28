@@ -101,9 +101,11 @@ None set. Re-evaluate only if `jason-bram.md` resolves and produces no reply.
 ```
 Jonathan -
 
-Your name heads the economics side of the New York by the Numbers masthead, which makes you the person who signs the city's monthly economic view. I'm a Seton Hall sophomore (Math Finance, class of 2029) headed for a markets seat, and most of the macro I read is written for traders, not for a city.
+You're listed as Chief Economist on the Comptroller's New York by the Numbers masthead, including No. 115 dated July 15, which makes you the person who signs the office's monthly economic view.
 
 When an issue has to commit to a view, which city indicator do you trust least? Even one sentence back would help.
+
+Seton Hall, class of 2029, headed for a markets seat. Most of the macro I read is written for traders, not for a city.
 
 Kenneth
 ```

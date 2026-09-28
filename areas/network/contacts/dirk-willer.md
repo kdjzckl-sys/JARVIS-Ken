@@ -172,11 +172,11 @@ This should also propagate to `hunter` and to
 ```
 Mr. Willer -
 
-Your Citi bio has you developing broad macro themes and trade ideas across asset classes while also directing the Quant Macro Team. From outside, those look like two different ways of being right, and I'm curious which one wins when they disagree.
+Your Citi bio has you developing broad macro themes and trade ideas across asset classes while also directing the Quant Macro Team. From outside, those look like two different ways of being right.
 
-I'm a Math Finance sophomore at Seton Hall, cover a sector on our student fund, and intern in M&A deal sourcing at Acquisition Network. Summer 2028 Markets is the goal.
+When the theme view and the quant model disagree on a trade, which one usually wins?
 
-No referral request here. If a strategist on your team is the right person for this, a pointer is just as useful.
+For context, I cover a sector for the Hall Street Fund, the student-managed fund at Seton Hall, where I'm a Math Finance sophomore. If a strategist on your team is better placed for this, a pointer is just as useful.
 
 Kenneth Lionel
 ```

@@ -185,9 +185,11 @@ like a pretext.
 ```
 Matthew -
 
-Your August 31 Macro MATTers with Loretta Mester took on the Fed's inflation frameworks, the part of policy I find hardest to translate into prices. I'm a Seton Hall sophomore studying Math Finance and working toward a markets seat.
+Your August 31 Macro MATTers for Deutsche Bank Research, with Loretta Mester on the Fed's inflation frameworks, took on the part of policy I find hardest to translate into prices.
 
 When the Fed reviews its framework, does the front end actually trade differently, or does the review mostly change how moves get explained afterward? One line back would be more than enough.
+
+I study Math Finance at Seton Hall and I'm aiming at a rates seat.
 
 Kenneth
 ```

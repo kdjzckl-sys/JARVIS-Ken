@@ -196,11 +196,11 @@ sweep across all contact files on 2026-09-22 (`les-00011` / `les-00007`).
 ```
 Tom -
 
-I read your June 24 initiation on T3 Defense. Every historical growth line and every P/E line in the summary box reads N/A, and the model still lands on $1.50 a share off a DCF.
+I read your June 24 Zacks initiation on T3 Defense. Every historical growth line and every P/E line in the summary box reads N/A, and the model still lands on $1.50 a share off a DCF.
 
 With no operating history to anchor on, what do you hold fixed, and how much of the value do you let the acquisition pipeline carry?
 
-Context on me: sophomore at Seton Hall, Math Finance, covering a sector on our student-managed fund, so this is the exact problem I'd hit first. Two or three sentences whenever you have them.
+I cover a sector on Seton Hall's student-managed fund, so this is the exact problem I'd hit first. Two or three sentences whenever you have them.
 
 Kenneth
 ```

@@ -31,7 +31,7 @@ email_verified: ""
 source_urls:
   - https://www.rbccm.com/en/insights/outlook-2026
   - https://www.rbccm.com/en/insights/strategy-economics
-headline: "Rates calls after Barron's Live: Seton Hall '29"
+headline: "A published rates call: model or desk?"
 queued_at: "2026-09-28"
 ---
 
@@ -119,7 +119,7 @@ must not be read by any queue as a send date.
 
 ## Draft - first touch (volume batch, 2026-09-28)
 
-**Subject:** Rates calls after Barron's Live: Seton Hall '29
+**Subject:** A published rates call: model or desk?
 
 **Personal hook:** RBC's own Strategy & Economics hub lists his Barron's Live conversation on the rates outlook, dated 2026-09-01. Episode content NOT heard; the draft only references that it happened.
 
@@ -130,11 +130,11 @@ must not be read by any queue as a send date.
 ```
 Mr. Gwinn -
 
-RBC's strategy page lists your September 1 Barron's Live conversation on where rates go next. What I can't see from outside is the layer underneath a published rates call: how much of it is the model, and how much is what you hear from the trading desk that week.
+RBC's Strategy & Economics page lists your September 1 Barron's Live conversation on where rates go next. What I can't see from outside is the layer underneath a published rates call: how much of it is the model, and how much is what you hear from the trading desk that week?
 
-I'm a Math Finance sophomore at Seton Hall, cover a sector on our student fund, and intern in M&A deal sourcing at Acquisition Network. Summer 2028 Markets is the target.
+I study Math Finance at Seton Hall and intern in M&A deal sourcing, so rates is the part of markets I'm learning from the outside in.
 
-Not asking for a referral. If someone on your team is better placed to answer, pointing me there works.
+If someone on your team is better placed to answer, pointing me there works.
 
 Kenneth Lionel
 ```

@@ -180,9 +180,11 @@ second question.
 ```
 Jeff -
 
-Your June piece with Pablo Azar rests synthetic stablecoins on one condition: continuous liquidity in derivatives and a funding rate that stays positive. I'm a sophomore at Seton Hall in Math Finance, working toward a markets seat, and the October 2025 USDe episode is where my question sits.
+Your June piece with Pablo Azar rests synthetic stablecoins on one condition: continuous liquidity in derivatives and a funding rate that stays positive. The October 2025 USDe unwind, when it briefly printed $0.65 on Binance, is where my question sits.
 
-In that unwind, was the perp basis moving before redemptions started, or only after? If the honest answer is a sentence, that is all I need.
+From your seat as a trading associate in the Markets Group: was the perp basis moving before redemptions started, or only after? If the honest answer is a sentence, that is all I need.
+
+I'm a sophomore at Seton Hall in Math Finance, working toward a markets seat.
 
 Kenneth
 ```

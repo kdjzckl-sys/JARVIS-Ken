@@ -183,11 +183,11 @@ Nothing by 2026-12-08 → park to 2027-02-02. **Do not send a third message.**
 ```
 Will -
 
-Your July piece with Asani Sarkar reads the Small Business Credit Survey for New York, New Jersey and Connecticut: about 80% of goods and retail firms passed at least some tariff cost to customers, and Second District firms reported tariff challenges more often than the national sample.
+Your July piece with Asani Sarkar reads the Small Business Credit Survey for the Second Federal Reserve District: about 80% of goods and retail firms passed at least some tariff cost to customers, and firms in New York, New Jersey and Connecticut reported tariff challenges more often than the national sample.
 
-I run an ops consultancy for New Jersey small businesses, so I'm working inside that sample. Did pass-through differ by firm size, or does the survey not cut it that way?
+I founded an ops consultancy that works with New Jersey small businesses, so I'm inside that sample. Did pass-through differ by firm size, or does the survey not cut it that way?
 
-Seton Hall sophomore, Math Finance, aiming at markets. Even "the survey doesn't split it" is a useful answer.
+Seton Hall sophomore. Even "the survey doesn't split it" is a useful answer.
 
 Kenneth
 ```

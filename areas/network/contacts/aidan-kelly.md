@@ -30,7 +30,7 @@ email_verified: ""
 blocked_by: ""
 source_urls:
   - https://www.shu.edu/continuing-education/news/buccino-panel-discussion-hosts-leadership-alumni.html
-headline: "Stillman '24 to GSAM: a Buccino panel follow-up"
+headline: "The Buccino panel question, eighteen months on"
 queued_at: "2026-09-28"
 ---
 
@@ -159,7 +159,7 @@ correct second move is coffee in the city, not another question.
 
 ## Draft - first touch (volume batch, 2026-09-28)
 
-**Subject:** Stillman '24 to GSAM: a Buccino panel follow-up
+**Subject:** The Buccino panel question, eighteen months on
 
 **Personal hook:** Seton Hall Class of 2024 panelist at the 2025-04-04 Buccino alumni panel; the audience question he was asked, verbatim on SHU's recap.
 
@@ -170,11 +170,11 @@ correct second move is coffee in the city, not another question.
 ```
 Aidan -
 
-I'm a Math Finance sophomore at Stillman, class of '29, aiming at markets for Summer 2028. Cold email, no mutual.
+Cold email, no mutual. I read Seton Hall's recap of the April 2025 Buccino alumni panel, where someone asked what you'd tell students struggling to get a foot in the door of competitive industries.
 
-I read Seton Hall's recap of the April 2025 Buccino alumni panel. Someone asked what you'd tell students struggling to get a foot in the door of competitive industries. With another year and a half at Goldman Sachs Asset Management behind you, would your answer change?
+With another year and a half at Goldman Sachs Asset Management behind you, would your answer change?
 
-I cover a sector on the Hall Street Fund and intern in M&A deal sourcing at Acquisition Network. Two lines answers it; 15 minutes after the close if you'd rather talk.
+I'm at Stillman now, Math Finance, class of 2029, so the question is live for me. One line back answers it.
 
 Kenneth
 ```

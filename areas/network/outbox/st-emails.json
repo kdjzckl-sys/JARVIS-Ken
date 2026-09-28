@@ -1,678 +1,806 @@
 {
-  "generated": "2026-09-28T13:38:24",
-  "signature": "Kenneth Lionel\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
-  "emails": [
-    {
-      "id": "aadi-thayyar",
-      "name": "Aadi Thayyar",
-      "to": "aadi.thayyar@jpmorgan.com",
-      "subject": "Chennai, and a sponsorship question",
-      "body": "Aadi -\n\nCold note, no mutual. I am Tamil, and Chennai sitting on a JPM Asset Management technology profile is not something I was going to scroll past.\n\nI am co-vice president of the Hall Street Fund at Seton Hall, and I build AI systems - two of them, running in production, not coursework.\n\nWould you speak to our analysts about what equities technology actually decides? And separately, if JPM sponsors student funds, I would like to know who owns that.\n\nIf neither is yours, one line pointing me elsewhere is plenty.",
-      "tier": "md",
-      "email_status": "pattern",
-      "planned": "2026-10-06"
-    },
-    {
-      "id": "alison-kruse",
-      "name": "Alison Kruse",
-      "to": "alison.kruse@bofa.com",
-      "subject": "HSBC capital markets to BofA: a Stillman '29 question",
-      "body": "Alison -\n\nYour alumni board bio has you starting in capital markets at HSBC and now a Director in Sustainable Banking Solutions at Bank of America. I'm a Stillman sophomore, Math Finance '29, working toward sales and trading for Summer 2028, so the first half of that path is the part I'm studying.\n\nOne question: what did the HSBC capital markets seat teach you in the first two years that you still use in a coverage and solutions role?\n\nTwo lines would answer it. I'm not asking for a referral.\n\nKenneth",
-      "tier": "vp",
-      "email_status": "pattern",
-      "planned": "2026-09-14"
-    },
-    {
-      "id": "aliyah-sahqani",
-      "name": "Aliyah Sahqani",
-      "to": "asahqan@comptroller.nyc.gov",
-      "subject": "New York by the Numbers, seen from the analyst seat",
-      "body": "Aliyah -\n\nI found your name on the masthead of the Comptroller's New York by the Numbers. The June issue (No. 114) had metro consumer confidence running roughly 20 points above the national average for two months, which is a local read I don't get from bank research. I'm a Seton Hall sophomore, Math Finance '29, aiming at markets.\n\nMy question is about the seat, not the numbers: what does an economic research analyst in a city budget office do in a normal week that a bank analyst never would?\n\nA couple of lines is plenty.\n\nKenneth",
-      "tier": "analyst",
-      "email_status": "pattern",
-      "planned": ""
-    },
-    {
-      "id": "anselmo-reyes",
-      "name": "Anselmo Reyes",
-      "to": "areyes@amerivetsecurities.com",
-      "subject": "Free diving next to a Treasury algo desk",
-      "body": "Anselmo -\n\nYour AmeriVet bio puts free diving beside algorithmic Treasury trading, which is a stranger pairing than most bios manage.\n\nThe question I have is about the second one. On Treasuries, how much of the algorithm's job is executing and how much is deciding not to trade? From outside it looks like the second, and I expect that is wrong.\n\nMath Finance sophomore at Seton Hall. I ran a 10-name sector book this year. Two words back is a complete answer, or 15 minutes if you would rather talk.",
-      "tier": "analyst",
-      "email_status": "verified",
-      "planned": "2027-03-03"
-    },
-    {
-      "id": "beck-pierce",
-      "name": "Beck Pierce",
-      "to": "beck.pierce@ny.frb.org",
-      "subject": "The K-shaped pump paper: a Math Finance question",
-      "body": "Beck -\n\nYour Liberty Street post on the K-shaped pattern at the pump caught me because it treats one energy price shock as several different shocks, depending on who is paying. I'm a sophomore at Seton Hall studying Math Finance, aiming at sales and trading.\n\nA question only someone in Research and Statistics can answer: when a piece like that gets built, how much of the analyst's time goes to getting the household data clean versus the actual modelling?\n\nTwo lines is a complete answer. I'm not after anything beyond that.\n\nKenneth",
-      "tier": "analyst",
-      "email_status": "pattern",
-      "planned": ""
-    },
-    {
-      "id": "cate-clancy",
-      "name": "Cate Clancy",
-      "to": "cate.clancy@jpmorgan.com",
-      "subject": "Would you teach 20 students what a derivatives client is really buying",
-      "body": "Cate -\n\nCold note. Equity derivatives sales looks like the one seat where product knowledge is the relationship - a client who can price it himself is buying your read on flow, not your pricing.\n\nI run the Hall Street Fund with one other student. Our analysts have priced an option in a spreadsheet and not one of them has had to sell one to somebody who did not want it.\n\nWould you be willing to speak to them about that gap? Any format, any month. A single line closes it if not.",
-      "tier": "md",
-      "email_status": "pattern",
-      "planned": "2026-09-16"
-    },
-    {
-      "id": "christopher-gerne",
-      "name": "Christopher Gerne",
-      "to": "cgerne@hudsonedgeip.com",
-      "subject": "Short Duration at Hudson Edge: one credit question",
-      "body": "Christopher -\n\nYour bio puts security selection, credit research, trade execution and portfolio implementation for the Short Duration strategy in one seat. At a large manager that is four people. I'm a Seton Hall sophomore, Math Finance '29, a short drive away in New Jersey, and aiming at a markets seat for Summer 2028.\n\nQuestion: inside a short-duration mandate, where does most of the excess return actually come from for you, the credit pick or the execution?\n\nTwo lines is a full answer, or 15 minutes after the close if that's easier.\n\nKenneth",
-      "tier": "",
-      "email_status": "verified",
-      "planned": "2026-11-18"
-    },
-    {
-      "id": "christopher-hannon",
-      "name": "Christopher Hannon",
-      "to": "channon@roberts-ryan.com",
-      "subject": "A history degree in distressed",
-      "body": "Christopher -\n\nA Fordham history degree under U.S. high yield and distressed sales is the most interesting line on Roberts & Ryan's team page. Distressed is the one corner of credit where the question is how a thing actually fell apart, which is what a historian is trained to ask.\n\nIs that real, or is it a story you assembled later? I ask because I am building the same mismatch on purpose - Math Finance plus philosophy at Seton Hall.\n\nOne line is a complete answer.",
-      "tier": "md",
-      "email_status": "verified",
-      "planned": ""
-    },
-    {
-      "id": "dan-veru",
-      "name": "Dennison T. Veru",
-      "to": "dveru@palcap.com",
-      "subject": "You already do this for Ivey students",
-      "body": "Dennison -\n\nYou took the SMID case to the value investing classes at Ivey's Ben Graham Centre - the overlooked asset class, your framing, and Palisade Capital Management owns them.\n\nI run Seton Hall's student fund. We are 30 minutes from Fort Lee, and our 20 analysts have never heard why small caps get ignored from someone who actually holds them.\n\nWould you be willing to give them that argument? If the timing is wrong, one line is plenty.",
-      "tier": "md",
-      "email_status": "verified",
-      "planned": ""
-    },
-    {
-      "id": "dana-peterson",
-      "name": "Dana M. Peterson",
-      "to": "dpeterson@tcb.org",
-      "subject": "Your Econ 101 professor, and mine",
-      "body": "Dana -\n\nYou told Wisconsin's alumni magazine that a sophomore Economics 101 course and one professor are the reason you have this career. I am a sophomore right now, in Math Finance at Seton Hall, and I am at exactly that fork.\n\nYou also said economics is a science but also an art - a way to enumerate sentiments and behaviours. That is the half my degree does not teach.\n\nHow do you learn the art part deliberately at somewhere like The Conference Board, rather than by accident? One line is plenty.",
-      "tier": "md",
-      "email_status": "verified",
-      "planned": ""
-    },
-    {
-      "id": "dennis-santangelo",
-      "name": "Dennis Santangelo",
-      "to": "dsantangelo@titanpartnersgrp.com",
-      "subject": "Morgan Stanley, Cantor, Titan: a trader's view",
-      "body": "Dennis -\n\nCold email, no mutual connection. Your Titan bio runs Morgan Stanley, then more than eleven years of institutional equity trading at Cantor, now Director of Trading at a boutique. I'm a Seton Hall sophomore, Math Finance '29, aiming at a sales and trading seat, and most accounts of the job I hear come from people who have only worked at one size of firm.\n\nWhat does a trader see at a boutique that the Cantor desk kept out of view?\n\nTwo sentences whenever you have them. I'm two years from applying, so nothing rides on it.\n\nKenneth",
-      "tier": "vp",
-      "email_status": "verified",
-      "planned": "2026-10-27"
-    },
-    {
-      "id": "devin-fitzgerald",
-      "name": "Devin Fitzgerald",
-      "to": "devin.fitzgerald@jpmorgan.com",
-      "subject": "Lehman institutional FI into private wealth",
-      "body": "Mr Fitzgerald -\n\nCold note. You sold institutional fixed income at Lehman and now run wealth management money. The product knowledge carries; the client's constraint does not - a mandate has a benchmark and a lifetime does not.\n\nMy assumption is that the analysis stayed and the persuasion had to be rebuilt from scratch. I would guess that is backwards.\n\nSeton Hall, Math Finance '29, aiming at markets. Which half actually transferred? Two lines and I will stop asking.",
-      "tier": "md",
-      "email_status": "pattern",
-      "planned": "2026-10-08"
-    },
-    {
-      "id": "edward-zychowicz",
-      "name": "Edward J. Zychowicz",
-      "to": "Edward.J.Zychowicz@hofstra.edu",
-      "subject": "Hofstra SMIF to Hall Street Fund - one process question",
-      "body": "Professor Zychowicz -\n\nYou are chief faculty advisor to Hofstra's Student Managed Investment Fund. I am co-vice president of the Hall Street Fund at Seton Hall, so this is a same-job question rather than a student one.\n\nHow does a pitch get killed in your fund? Not approved - killed, and by whom. Ours dies by drift rather than by decision, and I would rather copy a structure that works than keep improvising.\n\nHappy to send our process first. 15 minutes whenever suits.",
-      "tier": "faculty",
-      "email_status": "verified",
-      "planned": ""
-    },
-    {
-      "id": "elena-khoziaeva",
-      "name": "Elena Khoziaeva, CFA",
-      "to": "ekhoziaeva@bridgeway.com",
-      "subject": "Best execution versus the backtest, at Bridgeway",
-      "body": "Ms. Khoziaeva -\n\nA backtest assumes the fill. Your Bridgeway bio puts research, portfolio management, trading and investment systems under your oversight, and you chair the Best Execution Committee, so you see both sides of that assumption.\n\nI'm a Seton Hall sophomore studying Math Finance, cover a sector on our student fund, and target a markets seat for Summer 2028.\n\nOne question: what does a best-execution review catch that a backtest never will? Two lines would fully answer it, or send me to whoever on the trading side owns it day to day.\n\nKenneth Lionel",
-      "tier": "md",
-      "email_status": "pattern",
-      "planned": "2027-01-20"
-    },
-    {
-      "id": "emir-erkenkalkan",
-      "name": "Emir Erkenkalkan",
-      "to": "eerkenkalkan@royceinvest.com",
-      "subject": "RBC summer, Manning & Napier, Royce: one question",
-      "body": "Emir -\n\nRoyce's bio lays out a sequence I'm about to start: an RBC investment banking summer in 2023, equity research at Manning & Napier, then the small-cap quality value team. I'm a Seton Hall sophomore, Math Finance '29, recruiting for Summer 2028, and I cover a sector on our student fund, so research is where I spend my time now.\n\nDid two years of research make you better at the things the summer analyst process graded, or at completely different things?\n\nA two-line answer is plenty.\n\nKenneth",
-      "tier": "analyst",
-      "email_status": "pattern",
-      "planned": "2027-03-17"
-    },
-    {
-      "id": "gabe-russell",
-      "name": "Gabe Russell",
-      "to": "grussell@roberts-ryan.com",
-      "subject": "Sociology into equity research",
-      "body": "Gabe -\n\nA Columbia sociology degree under an equity research seat at Roberts & Ryan is not a combination I have run into before, and I am a Math Finance student who keeps being told the quantitative training is the whole job.\n\nSo: did the sociology change how you read a management team, or is that a story people tell afterwards?\n\nI am a sophomore at Seton Hall and I covered 10 names on our student fund. One line is plenty. 15 minutes if the answer is longer than that.",
-      "tier": "analyst",
-      "email_status": "verified",
-      "planned": "2026-09-11"
-    },
-    {
-      "id": "gideon-pell",
-      "name": "Gideon Pell",
-      "to": "Gideon.Pell@baruch.cuny.edu",
-      "subject": "Maths degree to chief risk officer",
-      "body": "Gideon -\n\nImperial maths, then building New York Life's enterprise risk programme from nothing, and now writing publicly on Wirecard and Colonial Pipeline rather than retiring quietly.\n\nWhat I want to ask is about the building-from-nothing part. When there was no function yet, what did you measure first - and was it the right thing?\n\nI am a Math Finance sophomore at Seton Hall and I run an AI infrastructure business, so I keep shipping controls after the fact. 15 minutes, or one line.",
-      "tier": "faculty",
-      "email_status": "verified",
-      "planned": "2026-10-14"
-    },
-    {
-      "id": "helene-sing",
-      "name": "Helene Sing",
-      "to": "helene.sing@jpmorgan.com",
-      "subject": "Where AI transformation actually breaks",
-      "body": "Helene -\n\nCold note. I run an AI implementation business and I have hit the same wall twice: the model is fine, and the process around it was never redesigned to accept an answer that is probabilistic. Both times the fix was governance, not engineering, and both times that took 3 months longer than the build.\n\nInside a bank the constraint must be sharper than that.\n\nDoes transformation there die at the model, the process, or the audit trail? Math Finance sophomore at Seton Hall. One line is plenty.",
-      "tier": "md",
-      "email_status": "pattern",
-      "planned": "2026-09-30"
-    },
-    {
-      "id": "hitesh-mittal",
-      "name": "Hitesh Mittal",
-      "to": "hitesh@bestexresearch.com",
-      "subject": "Computer science first, finance second",
-      "body": "Hitesh -\n\nEngineering degree in computer science, then an NYU finance MBA, then running trading at AQR, then founding BestEx Research. The CS came first and everything after it is downstream of that ordering.\n\nI am doing the reverse - Math Finance at Seton Hall while building and running two AI systems on the side - and I cannot tell whether the sequencing matters or whether I am rationalising.\n\nDid the engineering training do work at AQR that a finance degree would not have? One line is plenty.",
-      "tier": "md",
-      "email_status": "verified",
-      "planned": "2026-10-15"
-    },
-    {
-      "id": "ingrid-tierens",
-      "name": "Ingrid Tierens, PhD, CFA",
-      "to": "ingrid.tierens@gs.com",
-      "subject": "Not being a bystander",
-      "body": "Ingrid -\n\nYou said boldness means visibility, and not being a bystander. This email is me taking that literally, which I suspect is the only honest way to cite it.\n\nYou came to Chicago on a Belgian American Educational Foundation fellowship and ended up running data strategy at Goldman Sachs. The thing I cannot work out: early on, did visibility mean saying more in rooms, or picking harder problems?\n\nMath Finance sophomore at Seton Hall. I built two systems this year and hid behind both. One line is plenty.",
-      "tier": "md",
-      "email_status": "verified",
-      "planned": ""
-    },
-    {
-      "id": "ionut-florescu",
-      "name": "Ionut Florescu",
-      "to": "ifloresc@stevens.edu",
-      "subject": "Same toolkit, ocean to order book",
-      "body": "Professor Florescu -\n\nYour Stevens profile says you apply the same stochastic modelling to computer vision, geophysics, ocean studies and weather. Most people in market microstructure arrived from finance and stayed.\n\nThe question: which of those domains transferred least well, and what did failing there teach you about markets?\n\nI am a Math Finance sophomore at Seton Hall, 30 minutes down the road from Hoboken - I built two production systems this year and keep finding the model was never the hard part. 15 minutes would be worth a lot.",
-      "tier": "faculty",
-      "email_status": "verified",
-      "planned": "2026-11-17"
-    },
-    {
-      "id": "jason-bram",
-      "name": "Jason Bram",
-      "to": "jbram@comptroller.nyc.gov",
-      "subject": "Manhattan rents, No. 115, and one question",
-      "body": "Jason -\n\nNew York by the Numbers No. 115 had Manhattan June rents up nearly 6% year over year and roughly 35% above pre-pandemic levels. I'm a sophomore at Seton Hall studying Math Finance, aiming at a markets seat, and I cover a sector on our student-run fund, so the number I wanted to split was the cause.\n\nHow much of that gap does your team put on thin inventory versus return-to-office demand? A two-line answer would be plenty.\n\nKenneth",
-      "tier": "vp",
-      "email_status": "pattern",
-      "planned": ""
-    },
-    {
-      "id": "jason-doneger",
-      "name": "Jason Doneger",
-      "to": "jason.doneger@jpmorgan.com",
-      "subject": "Would you tell 20 students how a book actually prices",
-      "body": "Jason -\n\nCold note. I am co-vice president of the Hall Street Fund, Seton Hall's student investment fund. We have 20 analysts who have all built a DCF and not one who has watched a deal price.\n\nWould you speak to them on Americas ECM syndicate - specifically the gap between what the book says demand is and what it still is the morning after the deal frees to trade? Forty minutes, your format, on campus or remote.\n\nIf syndicate is the wrong seat for that, one line pointing me right is plenty.",
-      "tier": "md",
-      "email_status": "pattern",
-      "planned": "2026-09-22"
-    },
-    {
-      "id": "jason-philosophos",
-      "name": "Jason Philosophos",
-      "to": "jphilosophos@sidoti.com",
-      "subject": "Midwest and New York accounts, from 2005 on",
-      "body": "Jason -\n\nSidoti's management page has you starting in 2005 as an institutional salesman covering the Midwest and New York, and today heading the institutional sales and marketing teams while still covering accounts yourself. Twenty-one years at one small-cap shop is a path I'd rather hear about from the person who walked it.\n\nI'm a Math Finance sophomore at Seton Hall aiming at sales and trading. What did year one on that territory actually consist of? A short answer is a complete one.\n\nKenneth",
-      "tier": "vp",
-      "email_status": "pattern",
-      "planned": "2026-09-24"
-    },
-    {
-      "id": "jessica-rabe",
-      "name": "Jessica Rabe",
-      "to": "jessica@datatrekresearch.com",
-      "subject": "Risk management at 13,000 feet",
-      "body": "Jessica -\n\nYou wrote that skydiving and investing share the same three things - managing risk, sticking to a process, knowing your limits. I want to push on the third one, because it is the only one a 19-year-old cannot fake.\n\nYou were on a research desk at 19 yourself. How did you know where your limits were before you had been wrong enough times to find out?\n\nSeton Hall, Math Finance, co-VP of our student fund. I read your DataTrek Research career piece first. One line is plenty.",
-      "tier": "md",
-      "email_status": "verified",
-      "planned": "2026-11-05"
-    },
-    {
-      "id": "jodie-gunzberg",
-      "name": "Jodie Gunzberg",
-      "to": "jodie@infistrategies.com",
-      "subject": "You built the NJ room - I am in it",
-      "body": "Jodie -\n\nTwo things overlap and neither is a coincidence. You founded CFA Society New York's New Jersey Interest Group because New Jersey finance people deserved their own room. And your undergraduate degree is mathematics, not finance - which is the degree I am taking at Seton Hall.\n\nWould you speak to the Hall Street Fund, our student investment fund? Indexing and commodities are two things our 20 analysts have never heard from a practitioner.\n\nIf not, one line and I will stop.",
-      "tier": "md",
-      "email_status": "verified",
-      "planned": "2026-12-09"
-    },
-    {
-      "id": "jody-parker",
-      "name": "Jody Parker",
-      "to": "jody.parker@jpmorgan.com",
-      "subject": "Coaching, and which accounts stay in a drawdown",
-      "body": "Jody -\n\nCold note. You coach basketball, baseball and football on the side. I played basketball and lacrosse and now I run a student fund, and the thing coaching teaches that no class does is who holds up when it goes badly.\n\nSecuritized product sales looks like the same problem wearing a suit: the hard part is not explaining the structure, it is knowing which 3 accounts still own it in a drawdown.\n\nIs that a sales read or a trading one? One line is plenty.",
-      "tier": "vp",
-      "email_status": "pattern",
-      "planned": "2026-09-24"
-    },
-    {
-      "id": "joe-gomes",
-      "name": "Joe Gomes",
-      "to": "jgomes@noblecapitalmarkets.com",
-      "subject": "Agricultural economics to a 16-name generalist book",
-      "body": "Joe -\n\nA Cornell agricultural economics degree under a generalist small-cap book is the most unusual thing on Noble Capital Markets' analyst page, and I do not think it is an accident.\n\nAg econ is supply, storage and a cycle nobody can hurry. That sounds like the right training for small caps and the wrong training for momentum.\n\nAm I wrong? I cover a sector on our student fund at Seton Hall and I keep defaulting to the momentum version. One line back would fix a real gap.",
-      "tier": "vp",
-      "email_status": "verified",
-      "planned": "2026-12-07"
-    },
-    {
-      "id": "joseph-belfatto",
-      "name": "Joseph Belfatto",
-      "to": "jbelfatto@simonquickadvisors.com",
-      "subject": "Seton Hall '76 to HSBC's markets committee",
-      "body": "Mr. Belfatto -\n\nYour Form ADV supplement is how I found you: Seton Hall economics in 1976, Harvard Business School, then HSBC's executive committee for corporate, investment banking and markets before Simon Quick. I'm a Stillman sophomore in Math Finance, class of 2029, aiming at a markets desk, and you are the only Seton Hall graduate I've found who sat on a committee like that.\n\nWhat did the markets side teach you that you still use on the wealth side? Two sentences would more than answer it.\n\nKenneth",
-      "tier": "md",
-      "email_status": "pattern",
-      "planned": "2026-10-06"
-    },
-    {
-      "id": "joseph-bracco",
-      "name": "Joseph Bracco",
-      "to": "joseph.bracco@jpmorgan.com",
-      "subject": "Positioning rather than valuation",
-      "body": "Joseph -\n\nCold note. In institutional sales and trading the client can usually price the thing himself, so my guess is what he is actually buying is your read on who else is in the trade - positioning, not valuation.\n\nIf that is right, the skill is inventory and flow rather than analysis, which is roughly the opposite of what a quantitative degree trains for.\n\nSophomore, Mathematical Finance, class of 2029; I built and still run two companies. Which half is actually the job?",
-      "tier": "vp",
-      "email_status": "pattern",
-      "planned": "2026-09-17"
-    },
-    {
-      "id": "joseph-saluzzi",
-      "name": "Joseph Saluzzi",
-      "to": "jsaluzzi@ThemisTrading.com",
-      "subject": "Broken Markets, thirteen years on",
-      "body": "Joe -\n\nBroken Markets came out in 2012 and you are still writing Market Structure Thoughts, which means either the argument held or it got more complicated.\n\nI am co-vice president of the Hall Street Fund at Seton Hall, 25 minutes from Chatham. Would you speak to our analysts on what you would revise in that book now? Students get taught the efficient version of this market and never hear from someone who testified about the other one.\n\nYour call on format. If it is a no, one line and I am gone.",
-      "tier": "md",
-      "email_status": "verified",
-      "planned": "2026-09-08"
-    },
-    {
-      "id": "julian-gonzalez-murphy",
-      "name": "Julian Gonzalez-Murphy",
-      "to": "julian.gonzalez-murphy@ny.frb.org",
-      "subject": "Core vs Periphery EMs from a country risk seat",
-      "body": "Julian -\n\nThe April post you co-wrote splits 22 Core emerging markets from 92 Periphery economies and finds the Core doubled its share of world output over twenty-five years while the Periphery stood still. I'm a Seton Hall sophomore in Math Finance aiming at a markets seat, and that split cuts against treating EM as one trade.\n\nFrom a country risk seat, does the Core and Periphery line show up in how markets price a shock, or mainly in the growth data? Any short answer helps.\n\nKenneth",
-      "tier": "associate",
-      "email_status": "pattern",
-      "planned": ""
-    },
-    {
-      "id": "katie-kolchin",
-      "name": "Katie Kolchin, CFA",
-      "to": "kkolchin@sifma.org",
-      "subject": "Options ADV +27.3% vs equities +9.9% in 2Q26",
-      "body": "Katie -\n\nSIFMA's 2Q26 Research Quarterly has options ADV up 27.3% year over year against 9.9% for equity volume. You advise both the Equity Markets and Trading Committee and the Listed Options Committee, so you are the one person who hears both rooms react to that gap.\n\nI'm studying Math Finance at Seton Hall, class of 2029, and aiming at a markets seat. Does the divergence change what the equity side argues for, or are those still separate conversations? Two lines would fully answer it.\n\nKenneth",
-      "tier": "md",
-      "email_status": "pattern",
-      "planned": "2026-09-15"
-    },
-    {
-      "id": "katie-mullen",
-      "name": "Katie Mullen",
-      "to": "katie.mullen@jpmorgan.com",
-      "subject": "Industrial engineering, then equity vol at PIMCO",
-      "body": "Katie -\n\nYour J.P. Morgan bio runs Industrial and Operations Engineering at Michigan, vol trading at Titan Capital, then co-managing a $400mm equity-volatility portfolio and a $40bn enhanced equity derivative overlay at PIMCO. An engineering degree is not the usual door onto a derivatives book, which is why I'm writing to you.\n\nI'm a Seton Hall sophomore in Math Finance aiming at markets. Which part of the IOE training still does real work on an overlay, and which part did the desk replace? Whatever fits in a reply is plenty.\n\nKenneth",
-      "tier": "vp",
-      "email_status": "pattern",
-      "planned": "2026-09-29"
-    },
-    {
-      "id": "ken-freeman",
-      "name": "Ken Freeman",
-      "to": "ken.freeman@rutgers.edu",
-      "subject": "The philosophy minor under the 4.0",
-      "body": "Professor Freeman -\n\nYour CV lists a philosophy minor under a 4.00 finance degree. I am trying to build the same pair on purpose - Math Finance at Seton Hall, and philosophy because I think the two explain each other.\n\nYou also said the Rutgers student is perfect for Wall Street because we expect to work. Seton Hall is on no bank's target list either.\n\nSo: what did the philosophy actually buy you on a desk? 15 minutes, or one line.",
-      "tier": "faculty",
-      "email_status": "verified",
-      "planned": "2026-09-15"
-    },
-    {
-      "id": "kevin-mcpartland",
-      "name": "Kevin McPartland",
-      "to": "kevin@kevinonthestreet.com",
-      "subject": "An RPI CS degree on a quant finance advisory board",
-      "body": "Kevin -\n\nYou took a computer science degree out of Rensselaer in 1999 and now sit on the advisory board for RPI's quantitative finance master's. That is the exact seam I am standing on - Math Finance at Seton Hall, and two AI systems I built and run.\n\nThe board question, not the career one: when you advise that curriculum, what does the Coalition Greenwich research say the academics keep getting wrong?\n\nI would rather know what is missing before I finish paying for it. One line is plenty.",
-      "tier": "md",
-      "email_status": "verified",
-      "planned": "2026-12-15"
-    },
-    {
-      "id": "kimberly-unger",
-      "name": "Kimberly Unger",
-      "to": "kimu@stany.org",
-      "subject": "Human UPtions lists Seton Hall - so here I am",
-      "body": "Kimberly -\n\nYou co-founded Human UPtions to put students in front of industry people, and Seton Hall is on its published list of schools. So this is structurally the thing you built it for.\n\nI am co-vice president of the Hall Street Fund, Seton Hall's student investment fund. Would you speak to our members - on market structure, or on how the Security Traders Association of New York actually gets built?\n\nYour format, your date. If it is not a fit, one line closes it.",
-      "tier": "md",
-      "email_status": "verified",
-      "planned": "2026-09-14"
-    },
-    {
-      "id": "krista-olson",
-      "name": "Krista Olson",
-      "to": "kolson@comptroller.nyc.gov",
-      "subject": "The budget side of New York by the Numbers",
-      "body": "Krista -\n\nMunicipal credit is the corner of markets I understand least, and you run the budget side of the office that publishes New York by the Numbers, which is where that credit story starts. I study Math Finance at Seton Hall, class of 2029, and I'm working toward a markets seat.\n\nIf a student wanted to understand how the bond market reads New York, which single line in the city's budget would you tell him to watch? A line or two is all I'm hoping for.\n\nKenneth",
-      "tier": "vp",
-      "email_status": "pattern",
-      "planned": ""
-    },
-    {
-      "id": "kristina-ruggeri",
-      "name": "Kristina Ruggeri",
-      "to": "kruggeri@argusresearch.com",
-      "subject": "Industrials at Argus, and conflicting signals",
-      "body": "Kristina -\n\nArgus lists you on Industrials, and your MoneyShow page carries a session called Navigating Mixed Signals, which is the right name for a sector where orders, backlog and margins can point three ways at once. I'm a sophomore at Seton Hall in Math Finance aiming at markets, and I cover a sector on our student fund.\n\nWhen an industrial name's data conflict, which one do you trust first, before you touch the model? A sentence or two is enough.\n\nKenneth",
-      "tier": "analyst",
-      "email_status": "pattern",
-      "planned": "2026-09-17"
-    },
-    {
-      "id": "laurie-mcmullen",
-      "name": "Laurie McMullen",
-      "to": "Laurie.McMullen@clking.com",
-      "subject": "Siena, First Albany, C.L. King - the whole career in one region",
-      "body": "Laurie -\n\nSiena to First Albany to C.L. King is an entire fixed income career inside the Capital Region, which is rarer than it sounds - most of the people I read about treat Albany as a stop.\n\nThe question that interests me: does staying in one market change who picks up the phone, or is that sentimental?\n\nMath Finance sophomore at Seton Hall, class of 2029, aiming at a sales and trading seat. I would rather understand the relationship half early. One line is plenty, and no reply needed if it is a bad week.",
-      "tier": "vp",
-      "email_status": "verified",
-      "planned": "2027-05-12"
-    },
-    {
-      "id": "mark-reichman",
-      "name": "Mark Reichman",
-      "to": "mreichman@noblecapitalmarkets.com",
-      "subject": "An international affairs degree under critical minerals",
-      "body": "Mark -\n\nYou hold an MA in International Affairs from Washington University and you cover natural resources and mining at Noble Capital Markets. Rare earths are a geopolitics story wearing a commodity costume, so that degree looks less like a detour than like the actual qualification.\n\nHow much of your coverage is genuinely supply chain politics rather than geology and price?\n\nSophomore, Math Finance, Seton Hall. I modelled a 3-name miner screen and the politics was the part I could not price. One line back would help.",
-      "tier": "vp",
-      "email_status": "verified",
-      "planned": "2027-01-11"
-    },
-    {
-      "id": "matthew-burns",
-      "name": "Matthew Burns, CFA",
-      "to": "mburns@hamlincm.com",
-      "subject": "Municipal credit and the thing that does not show up",
-      "body": "Matthew -\n\nYou moved from Deutsche Bank private bank into municipal credit at Hamlin Capital Management, which is a move toward less liquid and more idiosyncratic, not the usual direction.\n\nThe question: in munis, how much of the work is the credit and how much is knowing which issuers actually answer the phone in a bad year?\n\nMath Finance sophomore at Seton Hall, class of 2029. I sized a 5-name allocation on our student fund and none of it was tax-exempt. Two lines would help.",
-      "tier": "analyst",
-      "email_status": "verified",
-      "planned": "2026-09-10"
-    },
-    {
-      "id": "michael-burgio",
-      "name": "Michael Burgio",
-      "to": "mburgio@gabelli.com",
-      "subject": "Aerospace and defense, from the outside",
-      "body": "Michael -\n\nYou cover Aerospace & Defense at Gabelli Funds and moderate the A&D symposium sessions, so you sit through more of these pitches than almost anyone.\n\nMy read from outside: in A&D the backlog number gets treated as the thesis, and the thing that actually moves is whether the programme survives a budget cycle. I would guess you think that is only half right.\n\nSophomore, Math Finance, Seton Hall - I wrote the healthcare allocation on our student fund. Which half is wrong?",
-      "tier": "analyst",
-      "email_status": "verified",
-      "planned": ""
-    },
-    {
-      "id": "michael-chizmar",
-      "name": "Michael Chizmar",
-      "to": "mchizmar@palcap.com",
-      "subject": "CooperNeff convert arb to the Palisade book",
-      "body": "Michael -\n\nPalisade's bio has you starting as a junior trader in CooperNeff's convertible arbitrage group, joining Palisade in 2006, and now overseeing all of its convertible trading. I'm a Stillman sophomore in Math Finance, class of 2029, and converts are the one desk where the optionality, volatility and credit I'm studying is the job itself.\n\nWhat did you have to learn on that desk that the math never covered? A couple of lines would be generous, and Fort Lee is close enough that 15 minutes in person is easy on my end.\n\nKenneth",
-      "tier": "vp",
-      "email_status": "pattern",
-      "planned": "2026-09-03"
-    },
-    {
-      "id": "michael-perilli",
-      "name": "Michael Perilli",
-      "to": "michael.perilli@mackayshields.com",
-      "subject": "TCNJ accounting to a MacKay Shields muni book",
-      "body": "Michael -\n\nThe College of New Jersey for accounting, a municipal SMA trading desk, BlackRock's muni fund desk, and now PM and trader at MacKay Shields. That is a New Jersey route onto a desk that almost nobody writes down, and as an NJ student at Seton Hall (Math Finance, class of 2029) I'm trying to walk a version of it toward markets.\n\nWhat does a muni desk select for that the accounting degree didn't teach you? Even a one-line answer would be useful.\n\nKenneth",
-      "tier": "md",
-      "email_status": "pattern",
-      "planned": "2026-09-18"
-    },
-    {
-      "id": "micheal-brown",
-      "name": "Micheal Brown",
-      "to": "micheal.brown@jpmorgan.com",
-      "subject": "Who holds the servicing call when a pool breaks",
-      "body": "Mr Brown -\n\nCold note. Resi structured finance post-2008 gets taught as risk moving off bank balance sheets, which is the version that fits in one slide.\n\nMy guess is the sharper change is who holds the servicing decision when a pool starts to break - and that this is the part nobody writes down.\n\nSophomore at Seton Hall, Math Finance, class of 2029. I sourced 100 deals to pre-LOI as an M&A intern and the servicer was never in the model.\n\nWhere does that guess break?",
-      "tier": "md",
-      "email_status": "pattern",
-      "planned": "2026-10-06"
-    },
-    {
-      "id": "mitchell-barnes",
-      "name": "Mitchell Barnes",
-      "to": "mbarnes@tcb.org",
-      "subject": "The CFA that went to Brookings instead",
-      "body": "Mitchell -\n\nYou earned the CFA inside regulatory policy at Bank of America and then went to the Hamilton Project and The Conference Board rather than to a desk. I am a Math Finance sophomore deciding between exactly those two directions, so I would rather ask you than guess.\n\nNarrow version: does the charter do any work in a policy seat, or is it a credential you stopped using the day you got there?\n\nOne line is a complete answer.",
-      "tier": "analyst",
-      "email_status": "verified",
-      "planned": ""
-    },
-    {
-      "id": "owen-engbretson",
-      "name": "Owen Engbretson",
-      "to": "owen.engbretson@ny.frb.org",
-      "subject": "Liberty lacrosse, and a repo question",
-      "body": "Owen -\n\nCold note. I play lacrosse, so finding Liberty in Hillsboro behind a Federal Reserve Bank of New York repo paper is what made me actually read the paper.\n\nYour April piece with Adam Copeland splits the two tools into rate and quantity. What I cannot see from outside: day to day, which one does the desk reason in first?\n\nI built two companies and cover a sector on our student fund. 15 minutes if that is easier than typing. One line is plenty if not.",
-      "tier": "analyst",
-      "email_status": "verified",
-      "planned": "2026-09-11"
-    },
-    {
-      "id": "pavel-vaynshtok",
-      "name": "Pavel Vaynshtok",
-      "to": "pavel.vaynshtok@jlem.com",
-      "subject": "A Florham Park question from a Seton Hall '29",
-      "body": "Pavel -\n\nJacobs Levy runs quantitative U.S. equity out of Florham Park, about 25 minutes from my campus. I am a Math Finance sophomore at Seton Hall (Stillman), class of '29, and I cover a sector on our student-managed fund.\n\nOne question about your seat: when a client pushes back on a quant portfolio, what does a portfolio specialist have to be able to explain that the model itself cannot?\n\nTwo lines is a complete answer.\n\nKenneth",
-      "tier": "",
-      "email_status": "pattern",
-      "planned": "2026-11-19"
-    },
-    {
-      "id": "peter-tchir",
-      "name": "Peter Tchir",
-      "to": "ptchir@academysecurities.com",
-      "subject": "Provocative vs. wrong: a question on macro calls",
-      "body": "Peter -\n\nAcademy's Macro Strategy page says the department you lead exists to analyze developments \"in a provocative way.\" That is an unusual thing for a research desk to put in writing.\n\nI am a Math Finance sophomore at Seton Hall (Stillman), class of '29, aiming at a Markets seat. My question is about method: before the tape settles it, how do you tell a provocative call from one that is simply wrong?\n\nTwo lines is a complete answer, and I would read it gladly after the close.\n\nKenneth",
-      "tier": "md",
-      "email_status": "pattern",
-      "planned": "2026-10-26"
-    },
-    {
-      "id": "petter-kolm",
-      "name": "Petter N. Kolm",
-      "to": "pxk583@miami.edu",
-      "subject": "Courant to Miami: the one thing to derive by hand",
-      "body": "Professor Kolm -\n\nAfter nearly two decades running Courant's Mathematics in Finance program, you are building quantitative finance at Miami Herbert from a blank page. In May you told Miami's newsroom that \"just because a tool can give you an answer, it does not mean you understand it.\"\n\nI am a Math Finance sophomore at Seton Hall (Stillman), and that is my exact problem. For an undergraduate in 2026, what is the one thing you should be able to derive by hand that no model should ever do for you?\n\nA one-line answer is complete.\n\nKenneth",
-      "tier": "",
-      "email_status": "verified",
-      "planned": "2026-09-28"
-    },
-    {
-      "id": "phil-mackintosh",
-      "name": "Phil Mackintosh",
-      "to": "phil.mackintosh@nasdaq.com",
-      "subject": "From KPMG chartered accountant to Nasdaq",
-      "body": "Phil -\n\nChartered Accountant at KPMG, then trading strategy at Credit Suisse and KCG, then chief economist at Nasdaq. That is not the usual road into market structure.\n\nI am a Math Finance sophomore at Seton Hall (Stillman), class of '29, aiming at S&T. My question: does the auditor's training still do real work when you read the tape, or was it something you had to unlearn?\n\nTwo lines is a complete answer.\n\nKenneth",
-      "tier": "md",
-      "email_status": "pattern",
-      "planned": "2026-09-08"
-    },
-    {
-      "id": "rachel-andreassian",
-      "name": "Rachel Andreassian",
-      "to": "rachel@provablemarkets.com",
-      "subject": "Rutgers to Barclays to stock loan: one question",
-      "body": "Rachel -\n\nYou went from a Rutgers B.S. through Barclays Electronic Trading and Liquidnet into securities finance. I am NJ-based too, a Math Finance sophomore at Seton Hall (Stillman), class of '29, aiming at a trading seat, and stock loan is the part of the market I understand least.\n\nOne question: for someone who wants to trade, what does working on securities lending teach you about the market that an execution desk never would?\n\nTwo lines is a complete answer.\n\nKenneth",
-      "tier": "md",
-      "email_status": "pattern",
-      "planned": ""
-    },
-    {
-      "id": "raisa-ojeda",
-      "name": "Raisa Ojeda",
-      "to": "rojeda@peak6.com",
-      "subject": "Trading U.S. equities overnight: one question",
-      "body": "Raisa -\n\nYou trade overnight U.S. equities at Peak6, after an institutional seat at Penserra. It is a session most people never think about trading, which is why I am writing to you.\n\nI am a Math Finance sophomore at Seton Hall (Stillman), class of '29, aiming at a trading seat. One question: who is actually on the other side of your trades at 2am, and does that change how you size?\n\nTwo lines is a complete answer.\n\nKenneth",
-      "tier": "analyst",
-      "email_status": "pattern",
-      "planned": ""
-    },
-    {
-      "id": "reha-tutuncu",
-      "name": "Reha Tutuncu",
-      "to": "reha.tutuncu@point72.com",
-      "subject": "Which chapter of the optimization book broke first?",
-      "body": "Reha -\n\nYou taught optimization at Carnegie Mellon, co-wrote Optimization Methods in Finance, and then applied it at Goldman Sachs Asset Management and AQR before Point72. Very few people have written the theory and then run it on a real book.\n\nI am a Math Finance sophomore at Seton Hall (Stillman), class of '29. One question: which part of the textbook treatment of portfolio optimization stopped holding up first once real money was on it?\n\nTwo lines is a complete answer.\n\nKenneth",
-      "tier": "md",
-      "email_status": "pattern",
-      "planned": ""
-    },
-    {
-      "id": "reid-noch",
-      "name": "Reid Noch",
-      "to": "reid.noch@tdsecurities.com",
-      "subject": "If Rule 611 goes, what changes for a sales-trader",
-      "body": "Reid -\n\nTD's Bid Out episode 84 had you on the SEC's proposal to eliminate Rule 611. I am a Math Finance sophomore at Seton Hall (Stillman), class of '29, aiming at sales and trading, and this is the one piece of that debate I cannot settle from reading.\n\nIf the Order Protection Rule goes away, does a sales-trader's job get harder, or just different?\n\nTwo lines is a complete answer, and I know it reads best after the close.\n\nKenneth",
-      "tier": "vp",
-      "email_status": "pattern",
-      "planned": "2026-09-14"
-    },
-    {
-      "id": "robert-bacon",
-      "name": "Robert Bacon",
-      "to": "rbacon@castleoaklp.com",
-      "subject": "Leaving UBS GCM for a boutique",
-      "body": "Robert -\n\nYou ran treasury and funding inside UBS's global capital markets and then went to CastleOak Securities to head capital markets and syndicate. People usually describe that move in terms of what they gave up.\n\nWhat I want to know is the other direction: what can that seat do that the bulge-bracket one could not?\n\nI am a Math Finance sophomore at Seton Hall aiming at sales and trading, and every piece of advice I get assumes bigger is the goal. One line is plenty and it would change how I think about it.",
-      "tier": "md",
-      "email_status": "verified",
-      "planned": "2026-10-16"
-    },
-    {
-      "id": "ryuta-makino",
-      "name": "Ryuta Makino",
-      "to": "RMakino@gabelli.com",
-      "subject": "Semis: the capex question",
-      "body": "Ryuta -\n\nYou cover semiconductors and semi cap equipment at Gabelli Funds, which means you have had to price the CHIPS Act twice - once as a subsidy and once as a capacity problem.\n\nThe part I cannot resolve as a student: does domestic fab capacity change the cycle, or just change who owns the bottom of it?\n\nSeton Hall, Math Finance, class of 2029. I backtested a 12-month momentum screen on the SOX this summer and it told me nothing useful, which is why I am asking a person. One line is plenty.",
-      "tier": "analyst",
-      "email_status": "verified",
-      "planned": "2026-09-09"
-    },
-    {
-      "id": "sameer-samana",
-      "name": "Sameer Samana, CFA",
-      "to": "sameer.samana@wellsfargo.com",
-      "subject": "Fixed income trader to equity strategist",
-      "body": "Sameer -\n\nYour Wells Fargo Investment Institute bio has you starting out as a fixed income trader and now leading global equities and real assets, with technical analysis in the mandate. I am a Math Finance sophomore at Seton Hall (Stillman), class of '29, aiming at a trading seat, so the desk-to-strategy path is the one I most want to understand.\n\nOne question: what habit from the trading desk still shows up in how you build a tactical allocation call?\n\nTwo lines is a complete answer.\n\nKenneth",
-      "tier": "md",
-      "email_status": "pattern",
-      "planned": "2026-12-10"
-    },
-    {
-      "id": "sarah-hart",
-      "name": "Sarah Hart",
-      "to": "sarah.hart@jpmorgan.com",
-      "subject": "Hall Street Fund, three years behind you",
-      "body": "Sarah -\n\nI cover a sector on the Hall Street Fund, so I work inside the fund you ran as senior PM. I am a Math Finance sophomore at Stillman, class of '29, aiming at S&T.\n\nOne question from someone three years behind you: if you were a sophomore sector analyst again, what would you do this year to be the one presenting the portfolio to the Board of Regents in 2028?\n\nTwo lines is a complete answer, though I would enjoy comparing notes on the fund anytime.\n\nKenneth",
-      "tier": "analyst",
-      "email_status": "pattern",
-      "planned": "2026-10-16"
-    },
-    {
-      "id": "sneha-parthasarathy",
-      "name": "Sneha Parthasarathy",
-      "to": "sneha.parthasarathy@ny.frb.org",
-      "subject": "Dollar reserves fell to 56%, so who moved?",
-      "body": "Sneha -\n\nYour September piece with Linda Goldberg has the dollar's reserve share falling from 64% to 56%, yet roughly equal numbers of countries added and cut dollars. The decline comes from a few large holders, China and Russia leading.\n\nThat gap is the part I keep coming back to. Does the median reserve manager's dollar allocation move at all over the decade, or is this almost entirely a story about two or three balance sheets?\n\nI'm a Math Finance sophomore at Seton Hall aiming at markets. Two lines is a complete answer.\n\nKenneth",
-      "tier": "analyst",
-      "email_status": "pattern",
-      "planned": ""
-    },
-    {
-      "id": "stephen-corson",
-      "name": "Stephen Corson",
-      "to": "scorson@comptroller.nyc.gov",
-      "subject": "New York by the Numbers: the analyst's share",
-      "body": "Stephen -\n\nYour name is on the masthead of New York by the Numbers, the Comptroller's monthly economic and fiscal outlook, as one of the few analyst seats in a list of directors and chiefs.\n\nI study Math Finance at Seton Hall, second year, headed for markets, and I'm curious how a monthly outlook actually gets built. On an issue like No. 114, what does the senior research analyst own: the data, the forecast, or the first draft of the argument?\n\nA line or two back would be plenty.\n\nKenneth",
-      "tier": "analyst",
-      "email_status": "pattern",
-      "planned": ""
-    },
-    {
-      "id": "steven-tan",
-      "name": "Steven V. Tan",
-      "to": "stan@mergerfund.com",
-      "subject": "Dresdner M&A to merger arb: one question",
-      "body": "Steven -\n\nYour path runs from M&A analyst at Dresdner Kleinwort Wasserstein, to Avenue's event-driven and distressed groups, to credit research at Westchester, on a math and economics degree. I'm on a similar first leg: Math Finance sophomore at Seton Hall, interning in M&A deal sourcing at Acquisition Network.\n\nOne question: what did the sell-side deal work teach you that actually mattered once you were pricing arb spreads, and what did you have to unlearn?\n\nOne sentence is a full answer. I'm not asking for anything beyond it.\n\nKenneth",
-      "tier": "md",
-      "email_status": "pattern",
-      "planned": "2026-10-08"
-    },
-    {
-      "id": "toby-shea",
-      "name": "Toby Shea",
-      "to": "toby.shea@moodys.com",
-      "subject": "Chemical engineering, Fletcher, then utilities credit",
-      "body": "Toby -\n\nJohns Hopkins chemical engineering, then the Fletcher School, then rating utilities at Moody's. Three fields that do not normally sit in one person.\n\nWhen you rate a grid asset, which training does more work - the engineering that tells you what the plant physically does, or the international relations that tells you what the regulator will let it earn?\n\nI am a Math Finance sophomore at Seton Hall and my instinct says the second, which is probably why I should ask. Two lines is a complete answer.",
-      "tier": "vp",
-      "email_status": "verified",
-      "planned": ""
-    },
-    {
-      "id": "tyler-gellasch",
-      "name": "Tyler Gellasch",
-      "to": "ty@healthymarkets.org",
-      "subject": "Webster, and why market structure",
-      "body": "Tyler -\n\nYou wrote that your mother spent decades at the New York State Department of Labor getting people work, in a region where your father could not find any. And then you left private practice for Senate staff after 2008.\n\nMost people explain a market structure career with an intellectual answer. Yours is not that, which is why I believe it.\n\nThe question: does the Webster version of the argument ever actually land in a room at the Healthy Markets Association, or do you have to translate it? Two lines is plenty.",
-      "tier": "md",
-      "email_status": "verified",
-      "planned": "2026-10-29"
-    },
-    {
-      "id": "vina-reddy",
-      "name": "Vina (Tailor) Reddy",
-      "to": "vina.reddy@blackrock.com",
-      "subject": "Seton Hall '29, writing to a Seton Hall '17",
-      "body": "Vina -\n\nSeton Hall to Seton Hall: I'm a Math Finance sophomore at Stillman, class of '29, and you're the most direct Seton-Hall-to-BlackRock path I can find. You also still give time to SHU students through the Alumni Board, which is why I'm writing to you first.\n\nI'm aimed at markets rather than wealth, so I'll say that up front. The question I can't answer from here: which parts of your Seton Hall years actually mattered when BlackRock was deciding, and which turned out not to?\n\nTyping two lines back works. So does 15 minutes, if that's easier.\n\nKenneth",
-      "tier": "associate",
-      "email_status": "pattern",
-      "planned": "2026-07-30"
-    },
-    {
-      "id": "william-collopy",
-      "name": "William M. Collopy",
-      "to": "wcollopy@royceinvest.com",
-      "subject": "Allianz distribution into Royce research",
-      "body": "William -\n\nRoyce's page traces your route: associate and then internal investment consultant at Allianz Global Investors, five years as a research analyst at Lisanti Capital Growth, then Royce. Sales and client service into small-cap research is a path almost nobody describes to students.\n\nMe: Seton Hall sophomore in Math Finance, working toward markets. One question: what did selling the product at Allianz teach you that reading about it never would have?\n\nTwo sentences would more than cover it.\n\nKenneth",
-      "tier": "analyst",
-      "email_status": "pattern",
-      "planned": ""
-    }
-  ],
-  "gated_by": "os/career/outreach",
-  "gated_at": "2026-09-28T13:38:59"
+ "generated": "2026-09-28T14:06:12",
+ "signature": "Kenneth Lionel\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "emails": [
+  {
+   "id": "aadi-thayyar",
+   "name": "Aadi Thayyar",
+   "to": "aadi.thayyar@jpmorgan.com",
+   "subject": "Chennai, and a sponsorship question",
+   "body": "Aadi -\n\nCold note, no mutual. I am Tamil, and Chennai sitting on a JPM Asset Management technology profile is not something I was going to scroll past.\n\nI am co-vice president of the Hall Street Fund at Seton Hall, and I build AI systems - two of them, running in production, not coursework.\n\nWould you speak to our analysts about what equities technology actually decides? And separately, if JPM sponsors student funds, I would like to know who owns that.\n\nIf neither is yours, one line pointing me elsewhere is plenty.",
+   "tier": "md",
+   "email_status": "pattern",
+   "planned": "2026-10-06"
+  },
+  {
+   "id": "aidan-kelly",
+   "name": "Aidan Kelly",
+   "to": "aidan.kelly@gs.com",
+   "subject": "The Buccino panel question, eighteen months on",
+   "body": "Aidan -\n\nCold email, no mutual. I read Seton Hall's recap of the April 2025 Buccino alumni panel, where someone asked what you'd tell students struggling to get a foot in the door of competitive industries.\n\nWith another year and a half at Goldman Sachs Asset Management behind you, would your answer change?\n\nI'm at Stillman now, Math Finance, class of 2029, so the question is live for me. One line back answers it.\n\nKenneth",
+   "tier": "analyst",
+   "email_status": "pattern",
+   "planned": "2026-09-25"
+  },
+  {
+   "id": "alison-kruse",
+   "name": "Alison Kruse",
+   "to": "alison.kruse@bofa.com",
+   "subject": "HSBC capital markets to BofA: a Stillman '29 question",
+   "body": "Alison -\n\nYour alumni board bio has you starting in capital markets at HSBC and now a Director in Sustainable Banking Solutions at Bank of America. I'm a Stillman sophomore, Math Finance '29, working toward sales and trading for Summer 2028, so the first half of that path is the part I'm studying.\n\nOne question: what did the HSBC capital markets seat teach you in the first two years that you still use in a coverage and solutions role?\n\nTwo lines would answer it. I'm not asking for a referral.\n\nKenneth",
+   "tier": "vp",
+   "email_status": "pattern",
+   "planned": "2026-09-14"
+  },
+  {
+   "id": "aliyah-sahqani",
+   "name": "Aliyah Sahqani",
+   "to": "asahqan@comptroller.nyc.gov",
+   "subject": "New York by the Numbers, seen from the analyst seat",
+   "body": "Aliyah -\n\nI found your name on the masthead of the Comptroller's New York by the Numbers. The June issue (No. 114) had metro consumer confidence running roughly 20 points above the national average for two months, which is a local read I don't get from bank research. I'm a Seton Hall sophomore, Math Finance '29, aiming at markets.\n\nMy question is about the seat, not the numbers: what does an economic research analyst in a city budget office do in a normal week that a bank analyst never would?\n\nA couple of lines is plenty.\n\nKenneth",
+   "tier": "analyst",
+   "email_status": "pattern",
+   "planned": ""
+  },
+  {
+   "id": "anselmo-reyes",
+   "name": "Anselmo Reyes",
+   "to": "areyes@amerivetsecurities.com",
+   "subject": "Free diving next to a Treasury algo desk",
+   "body": "Anselmo -\n\nYour AmeriVet bio puts free diving beside algorithmic Treasury trading, which is a stranger pairing than most bios manage.\n\nThe question I have is about the second one. On Treasuries, how much of the algorithm's job is executing and how much is deciding not to trade? From outside it looks like the second, and I expect that is wrong.\n\nMath Finance sophomore at Seton Hall. I ran a 10-name sector book this year. Two words back is a complete answer, or 15 minutes if you would rather talk.",
+   "tier": "analyst",
+   "email_status": "verified",
+   "planned": "2027-03-03"
+  },
+  {
+   "id": "beck-pierce",
+   "name": "Beck Pierce",
+   "to": "beck.pierce@ny.frb.org",
+   "subject": "The K-shaped pump paper: a Math Finance question",
+   "body": "Beck -\n\nYour Liberty Street post on the K-shaped pattern at the pump caught me because it treats one energy price shock as several different shocks, depending on who is paying. I'm a sophomore at Seton Hall studying Math Finance, aiming at sales and trading.\n\nA question only someone in Research and Statistics can answer: when a piece like that gets built, how much of the analyst's time goes to getting the household data clean versus the actual modelling?\n\nTwo lines is a complete answer. I'm not after anything beyond that.\n\nKenneth",
+   "tier": "analyst",
+   "email_status": "pattern",
+   "planned": ""
+  },
+  {
+   "id": "blake-gwinn",
+   "name": "Blake Gwinn",
+   "to": "blake.gwinn@rbccm.com",
+   "subject": "A published rates call: model or desk?",
+   "body": "Mr. Gwinn -\n\nRBC's Strategy & Economics page lists your September 1 Barron's Live conversation on where rates go next. What I can't see from outside is the layer underneath a published rates call: how much of it is the model, and how much is what you hear from the trading desk that week?\n\nI study Math Finance at Seton Hall and intern in M&A deal sourcing, so rates is the part of markets I'm learning from the outside in.\n\nIf someone on your team is better placed to answer, pointing me there works.\n\nKenneth Lionel",
+   "tier": "md",
+   "email_status": "pattern",
+   "planned": "2026-12-03"
+  },
+  {
+   "id": "cate-clancy",
+   "name": "Cate Clancy",
+   "to": "cate.clancy@jpmorgan.com",
+   "subject": "Would you teach 20 students what a derivatives client is really buying",
+   "body": "Cate -\n\nCold note. Equity derivatives sales looks like the one seat where product knowledge is the relationship - a client who can price it himself is buying your read on flow, not your pricing.\n\nI run the Hall Street Fund with one other student. Our analysts have priced an option in a spreadsheet and not one of them has had to sell one to somebody who did not want it.\n\nWould you be willing to speak to them about that gap? Any format, any month. A single line closes it if not.",
+   "tier": "md",
+   "email_status": "pattern",
+   "planned": "2026-09-16"
+  },
+  {
+   "id": "christopher-gerne",
+   "name": "Christopher Gerne",
+   "to": "cgerne@hudsonedgeip.com",
+   "subject": "Short Duration at Hudson Edge: one credit question",
+   "body": "Christopher -\n\nYour bio puts security selection, credit research, trade execution and portfolio implementation for the Short Duration strategy in one seat. At a large manager that is four people. I'm a Seton Hall sophomore, Math Finance '29, a short drive away in New Jersey, and aiming at a markets seat for Summer 2028.\n\nQuestion: inside a short-duration mandate, where does most of the excess return actually come from for you, the credit pick or the execution?\n\nTwo lines is a full answer, or 15 minutes after the close if that's easier.\n\nKenneth",
+   "tier": "",
+   "email_status": "verified",
+   "planned": "2026-11-18"
+  },
+  {
+   "id": "christopher-hannon",
+   "name": "Christopher Hannon",
+   "to": "channon@roberts-ryan.com",
+   "subject": "A history degree in distressed",
+   "body": "Christopher -\n\nA Fordham history degree under U.S. high yield and distressed sales is the most interesting line on Roberts & Ryan's team page. Distressed is the one corner of credit where the question is how a thing actually fell apart, which is what a historian is trained to ask.\n\nIs that real, or is it a story you assembled later? I ask because I am building the same mismatch on purpose - Math Finance plus philosophy at Seton Hall.\n\nOne line is a complete answer.",
+   "tier": "md",
+   "email_status": "verified",
+   "planned": ""
+  },
+  {
+   "id": "dan-veru",
+   "name": "Dennison T. Veru",
+   "to": "dveru@palcap.com",
+   "subject": "You already do this for Ivey students",
+   "body": "Dennison -\n\nYou took the SMID case to the value investing classes at Ivey's Ben Graham Centre - the overlooked asset class, your framing, and Palisade Capital Management owns them.\n\nI run Seton Hall's student fund. We are 30 minutes from Fort Lee, and our 20 analysts have never heard why small caps get ignored from someone who actually holds them.\n\nWould you be willing to give them that argument? If the timing is wrong, one line is plenty.",
+   "tier": "md",
+   "email_status": "verified",
+   "planned": ""
+  },
+  {
+   "id": "dana-peterson",
+   "name": "Dana M. Peterson",
+   "to": "dpeterson@tcb.org",
+   "subject": "Your Econ 101 professor, and mine",
+   "body": "Dana -\n\nYou told Wisconsin's alumni magazine that a sophomore Economics 101 course and one professor are the reason you have this career. I am a sophomore right now, in Math Finance at Seton Hall, and I am at exactly that fork.\n\nYou also said economics is a science but also an art - a way to enumerate sentiments and behaviours. That is the half my degree does not teach.\n\nHow do you learn the art part deliberately at somewhere like The Conference Board, rather than by accident? One line is plenty.",
+   "tier": "md",
+   "email_status": "verified",
+   "planned": ""
+  },
+  {
+   "id": "dennis-santangelo",
+   "name": "Dennis Santangelo",
+   "to": "dsantangelo@titanpartnersgrp.com",
+   "subject": "Morgan Stanley, Cantor, Titan: a trader's view",
+   "body": "Dennis -\n\nCold email, no mutual connection. Your Titan bio runs Morgan Stanley, then more than eleven years of institutional equity trading at Cantor, now Director of Trading at a boutique. I'm a Seton Hall sophomore, Math Finance '29, aiming at a sales and trading seat, and most accounts of the job I hear come from people who have only worked at one size of firm.\n\nWhat does a trader see at a boutique that the Cantor desk kept out of view?\n\nTwo sentences whenever you have them. I'm two years from applying, so nothing rides on it.\n\nKenneth",
+   "tier": "vp",
+   "email_status": "verified",
+   "planned": "2026-10-27"
+  },
+  {
+   "id": "devin-fitzgerald",
+   "name": "Devin Fitzgerald",
+   "to": "devin.fitzgerald@jpmorgan.com",
+   "subject": "Lehman institutional FI into private wealth",
+   "body": "Mr Fitzgerald -\n\nCold note. You sold institutional fixed income at Lehman and now run wealth management money. The product knowledge carries; the client's constraint does not - a mandate has a benchmark and a lifetime does not.\n\nMy assumption is that the analysis stayed and the persuasion had to be rebuilt from scratch. I would guess that is backwards.\n\nSeton Hall, Math Finance '29, aiming at markets. Which half actually transferred? Two lines and I will stop asking.",
+   "tier": "md",
+   "email_status": "pattern",
+   "planned": "2026-10-08"
+  },
+  {
+   "id": "dirk-willer",
+   "name": "Dirk Willer",
+   "to": "dirk.willer@citi.com",
+   "subject": "Quant Macro versus theme calls: a Seton Hall question",
+   "body": "Mr. Willer -\n\nYour Citi bio has you developing broad macro themes and trade ideas across asset classes while also directing the Quant Macro Team. From outside, those look like two different ways of being right.\n\nWhen the theme view and the quant model disagree on a trade, which one usually wins?\n\nFor context, I cover a sector for the Hall Street Fund, the student-managed fund at Seton Hall, where I'm a Math Finance sophomore. If a strategist on your team is better placed for this, a pointer is just as useful.\n\nKenneth Lionel",
+   "tier": "md",
+   "email_status": "pattern",
+   "planned": ""
+  },
+  {
+   "id": "edward-zychowicz",
+   "name": "Edward J. Zychowicz",
+   "to": "Edward.J.Zychowicz@hofstra.edu",
+   "subject": "Hofstra SMIF to Hall Street Fund - one process question",
+   "body": "Professor Zychowicz -\n\nYou are chief faculty advisor to Hofstra's Student Managed Investment Fund. I am co-vice president of the Hall Street Fund at Seton Hall, so this is a same-job question rather than a student one.\n\nHow does a pitch get killed in your fund? Not approved - killed, and by whom. Ours dies by drift rather than by decision, and I would rather copy a structure that works than keep improvising.\n\nHappy to send our process first. 15 minutes whenever suits.",
+   "tier": "faculty",
+   "email_status": "verified",
+   "planned": ""
+  },
+  {
+   "id": "elena-khoziaeva",
+   "name": "Elena Khoziaeva, CFA",
+   "to": "ekhoziaeva@bridgeway.com",
+   "subject": "Best execution versus the backtest, at Bridgeway",
+   "body": "Ms. Khoziaeva -\n\nA backtest assumes the fill. Your Bridgeway bio puts research, portfolio management, trading and investment systems under your oversight, and you chair the Best Execution Committee, so you see both sides of that assumption.\n\nI'm a Seton Hall sophomore studying Math Finance, cover a sector on our student fund, and target a markets seat for Summer 2028.\n\nOne question: what does a best-execution review catch that a backtest never will? Two lines would fully answer it, or send me to whoever on the trading side owns it day to day.\n\nKenneth Lionel",
+   "tier": "md",
+   "email_status": "pattern",
+   "planned": "2027-01-20"
+  },
+  {
+   "id": "emir-erkenkalkan",
+   "name": "Emir Erkenkalkan",
+   "to": "eerkenkalkan@royceinvest.com",
+   "subject": "RBC summer, Manning & Napier, Royce: one question",
+   "body": "Emir -\n\nRoyce's bio lays out a sequence I'm about to start: an RBC investment banking summer in 2023, equity research at Manning & Napier, then the small-cap quality value team. I'm a Seton Hall sophomore, Math Finance '29, recruiting for Summer 2028, and I cover a sector on our student fund, so research is where I spend my time now.\n\nDid two years of research make you better at the things the summer analyst process graded, or at completely different things?\n\nA two-line answer is plenty.\n\nKenneth",
+   "tier": "analyst",
+   "email_status": "pattern",
+   "planned": "2027-03-17"
+  },
+  {
+   "id": "gabe-russell",
+   "name": "Gabe Russell",
+   "to": "grussell@roberts-ryan.com",
+   "subject": "Sociology into equity research",
+   "body": "Gabe -\n\nA Columbia sociology degree under an equity research seat at Roberts & Ryan is not a combination I have run into before, and I am a Math Finance student who keeps being told the quantitative training is the whole job.\n\nSo: did the sociology change how you read a management team, or is that a story people tell afterwards?\n\nI am a sophomore at Seton Hall and I covered 10 names on our student fund. One line is plenty. 15 minutes if the answer is longer than that.",
+   "tier": "analyst",
+   "email_status": "verified",
+   "planned": "2026-09-11"
+  },
+  {
+   "id": "gideon-pell",
+   "name": "Gideon Pell",
+   "to": "Gideon.Pell@baruch.cuny.edu",
+   "subject": "Maths degree to chief risk officer",
+   "body": "Gideon -\n\nImperial maths, then building New York Life's enterprise risk programme from nothing, and now writing publicly on Wirecard and Colonial Pipeline rather than retiring quietly.\n\nWhat I want to ask is about the building-from-nothing part. When there was no function yet, what did you measure first - and was it the right thing?\n\nI am a Math Finance sophomore at Seton Hall and I run an AI infrastructure business, so I keep shipping controls after the fact. 15 minutes, or one line.",
+   "tier": "faculty",
+   "email_status": "verified",
+   "planned": "2026-10-14"
+  },
+  {
+   "id": "helene-sing",
+   "name": "Helene Sing",
+   "to": "helene.sing@jpmorgan.com",
+   "subject": "Where AI transformation actually breaks",
+   "body": "Helene -\n\nCold note. I run an AI implementation business and I have hit the same wall twice: the model is fine, and the process around it was never redesigned to accept an answer that is probabilistic. Both times the fix was governance, not engineering, and both times that took 3 months longer than the build.\n\nInside a bank the constraint must be sharper than that.\n\nDoes transformation there die at the model, the process, or the audit trail? Math Finance sophomore at Seton Hall. One line is plenty.",
+   "tier": "md",
+   "email_status": "pattern",
+   "planned": "2026-09-30"
+  },
+  {
+   "id": "hitesh-mittal",
+   "name": "Hitesh Mittal",
+   "to": "hitesh@bestexresearch.com",
+   "subject": "Computer science first, finance second",
+   "body": "Hitesh -\n\nEngineering degree in computer science, then an NYU finance MBA, then running trading at AQR, then founding BestEx Research. The CS came first and everything after it is downstream of that ordering.\n\nI am doing the reverse - Math Finance at Seton Hall while building and running two AI systems on the side - and I cannot tell whether the sequencing matters or whether I am rationalising.\n\nDid the engineering training do work at AQR that a finance degree would not have? One line is plenty.",
+   "tier": "md",
+   "email_status": "verified",
+   "planned": "2026-10-15"
+  },
+  {
+   "id": "ibrahima-diagne",
+   "name": "Ibrahima Diagne",
+   "to": "ibrahima.diagne@ny.frb.org",
+   "subject": "The March DSGE forecast: one research analyst question",
+   "body": "Ibrahima -\n\nI found you through the March 2026 DSGE forecast you co-authored for the Research and Statistics Group. A structural macro model is the closest thing at the New York Fed to what my Math Finance coursework is building toward.\n\nMy question is about the job rather than the model: when the forecast gets updated, what share of a research analyst's work is running and checking the model, and what share is explaining its output to people who didn't build it?\n\nSeton Hall sophomore, aiming at markets. Two lines is plenty.\n\nKenneth",
+   "tier": "analyst",
+   "email_status": "pattern",
+   "planned": ""
+  },
+  {
+   "id": "ingrid-tierens",
+   "name": "Ingrid Tierens, PhD, CFA",
+   "to": "ingrid.tierens@gs.com",
+   "subject": "Not being a bystander",
+   "body": "Ingrid -\n\nYou said boldness means visibility, and not being a bystander. This email is me taking that literally, which I suspect is the only honest way to cite it.\n\nYou came to Chicago on a Belgian American Educational Foundation fellowship and ended up running data strategy at Goldman Sachs. The thing I cannot work out: early on, did visibility mean saying more in rooms, or picking harder problems?\n\nMath Finance sophomore at Seton Hall. I built two systems this year and hid behind both. One line is plenty.",
+   "tier": "md",
+   "email_status": "verified",
+   "planned": ""
+  },
+  {
+   "id": "ionut-florescu",
+   "name": "Ionut Florescu",
+   "to": "ifloresc@stevens.edu",
+   "subject": "Same toolkit, ocean to order book",
+   "body": "Professor Florescu -\n\nYour Stevens profile says you apply the same stochastic modelling to computer vision, geophysics, ocean studies and weather. Most people in market microstructure arrived from finance and stayed.\n\nThe question: which of those domains transferred least well, and what did failing there teach you about markets?\n\nI am a Math Finance sophomore at Seton Hall, 30 minutes down the road from Hoboken - I built two production systems this year and keep finding the model was never the hard part. 15 minutes would be worth a lot.",
+   "tier": "faculty",
+   "email_status": "verified",
+   "planned": "2026-11-17"
+  },
+  {
+   "id": "ivan-sirotkin",
+   "name": "Ivan Sirotkin",
+   "to": "ivan.sirotkin@us.bnpparibas.com",
+   "subject": "Baruch IMG to BNP: did the fund work matter?",
+   "body": "Ivan -\n\nI found you through the Zicklin piece on Baruch IMG managing over $1 million of the college's endowment. I cover a sector on the Hall Street Fund at Seton Hall, so the student-fund route is the one I'm on.\n\nYou went to sales and trading at BNP Paribas rather than banking. Did the real-money fund work actually move your S&T interviews, or did something else carry them?\n\nMath Finance sophomore, aiming at Summer 2028. One line is plenty.\n\nKenneth",
+   "tier": "analyst",
+   "email_status": "pattern",
+   "planned": "2026-09-23"
+  },
+  {
+   "id": "jason-bram",
+   "name": "Jason Bram",
+   "to": "jbram@comptroller.nyc.gov",
+   "subject": "Manhattan rents, No. 115, and one question",
+   "body": "Jason -\n\nNew York by the Numbers No. 115 had Manhattan June rents up nearly 6% year over year and roughly 35% above pre-pandemic levels. I'm a sophomore at Seton Hall studying Math Finance, aiming at a markets seat, and I cover a sector on our student-run fund, so the number I wanted to split was the cause.\n\nHow much of that gap does your team put on thin inventory versus return-to-office demand? A two-line answer would be plenty.\n\nKenneth",
+   "tier": "vp",
+   "email_status": "pattern",
+   "planned": ""
+  },
+  {
+   "id": "jason-doneger",
+   "name": "Jason Doneger",
+   "to": "jason.doneger@jpmorgan.com",
+   "subject": "Would you tell 20 students how a book actually prices",
+   "body": "Jason -\n\nCold note. I am co-vice president of the Hall Street Fund, Seton Hall's student investment fund. We have 20 analysts who have all built a DCF and not one who has watched a deal price.\n\nWould you speak to them on Americas ECM syndicate - specifically the gap between what the book says demand is and what it still is the morning after the deal frees to trade? Forty minutes, your format, on campus or remote.\n\nIf syndicate is the wrong seat for that, one line pointing me right is plenty.",
+   "tier": "md",
+   "email_status": "pattern",
+   "planned": "2026-09-22"
+  },
+  {
+   "id": "jason-philosophos",
+   "name": "Jason Philosophos",
+   "to": "jphilosophos@sidoti.com",
+   "subject": "Midwest and New York accounts, from 2005 on",
+   "body": "Jason -\n\nSidoti's management page has you starting in 2005 as an institutional salesman covering the Midwest and New York, and today heading the institutional sales and marketing teams while still covering accounts yourself. Twenty-one years at one small-cap shop is a path I'd rather hear about from the person who walked it.\n\nI'm a Math Finance sophomore at Seton Hall aiming at sales and trading. What did year one on that territory actually consist of? A short answer is a complete one.\n\nKenneth",
+   "tier": "vp",
+   "email_status": "pattern",
+   "planned": "2026-09-24"
+  },
+  {
+   "id": "jeff-garofano",
+   "name": "Jeff Garofano",
+   "to": "jeff.garofano@ny.frb.org",
+   "subject": "Positive funding and the October 2025 unwind",
+   "body": "Jeff -\n\nYour June piece with Pablo Azar rests synthetic stablecoins on one condition: continuous liquidity in derivatives and a funding rate that stays positive. The October 2025 USDe unwind, when it briefly printed $0.65 on Binance, is where my question sits.\n\nFrom your seat as a trading associate in the Markets Group: was the perp basis moving before redemptions started, or only after? If the honest answer is a sentence, that is all I need.\n\nI'm a sophomore at Seton Hall in Math Finance, working toward a markets seat.\n\nKenneth",
+   "tier": "associate",
+   "email_status": "pattern",
+   "planned": "2026-09-16"
+  },
+  {
+   "id": "jessica-rabe",
+   "name": "Jessica Rabe",
+   "to": "jessica@datatrekresearch.com",
+   "subject": "Risk management at 13,000 feet",
+   "body": "Jessica -\n\nYou wrote that skydiving and investing share the same three things - managing risk, sticking to a process, knowing your limits. I want to push on the third one, because it is the only one a 19-year-old cannot fake.\n\nYou were on a research desk at 19 yourself. How did you know where your limits were before you had been wrong enough times to find out?\n\nSeton Hall, Math Finance, co-VP of our student fund. I read your DataTrek Research career piece first. One line is plenty.",
+   "tier": "md",
+   "email_status": "verified",
+   "planned": "2026-11-05"
+  },
+  {
+   "id": "jodie-gunzberg",
+   "name": "Jodie Gunzberg",
+   "to": "jodie@infistrategies.com",
+   "subject": "You built the NJ room - I am in it",
+   "body": "Jodie -\n\nTwo things overlap and neither is a coincidence. You founded CFA Society New York's New Jersey Interest Group because New Jersey finance people deserved their own room. And your undergraduate degree is mathematics, not finance - which is the degree I am taking at Seton Hall.\n\nWould you speak to the Hall Street Fund, our student investment fund? Indexing and commodities are two things our 20 analysts have never heard from a practitioner.\n\nIf not, one line and I will stop.",
+   "tier": "md",
+   "email_status": "verified",
+   "planned": "2026-12-09"
+  },
+  {
+   "id": "jody-parker",
+   "name": "Jody Parker",
+   "to": "jody.parker@jpmorgan.com",
+   "subject": "Coaching, and which accounts stay in a drawdown",
+   "body": "Jody -\n\nCold note. You coach basketball, baseball and football on the side. I played basketball and lacrosse and now I run a student fund, and the thing coaching teaches that no class does is who holds up when it goes badly.\n\nSecuritized product sales looks like the same problem wearing a suit: the hard part is not explaining the structure, it is knowing which 3 accounts still own it in a drawdown.\n\nIs that a sales read or a trading one? One line is plenty.",
+   "tier": "vp",
+   "email_status": "pattern",
+   "planned": "2026-09-24"
+  },
+  {
+   "id": "joe-gomes",
+   "name": "Joe Gomes",
+   "to": "jgomes@noblecapitalmarkets.com",
+   "subject": "Agricultural economics to a 16-name generalist book",
+   "body": "Joe -\n\nA Cornell agricultural economics degree under a generalist small-cap book is the most unusual thing on Noble Capital Markets' analyst page, and I do not think it is an accident.\n\nAg econ is supply, storage and a cycle nobody can hurry. That sounds like the right training for small caps and the wrong training for momentum.\n\nAm I wrong? I cover a sector on our student fund at Seton Hall and I keep defaulting to the momentum version. One line back would fix a real gap.",
+   "tier": "vp",
+   "email_status": "verified",
+   "planned": "2026-12-07"
+  },
+  {
+   "id": "jonathan-siegel",
+   "name": "Jonathan Siegel",
+   "to": "jsiegel@comptroller.nyc.gov",
+   "subject": "Committing a monthly view on the NYC economy",
+   "body": "Jonathan -\n\nYou're listed as Chief Economist on the Comptroller's New York by the Numbers masthead, including No. 115 dated July 15, which makes you the person who signs the office's monthly economic view.\n\nWhen an issue has to commit to a view, which city indicator do you trust least? Even one sentence back would help.\n\nSeton Hall, class of 2029, headed for a markets seat. Most of the macro I read is written for traders, not for a city.\n\nKenneth",
+   "tier": "md",
+   "email_status": "pattern",
+   "planned": ""
+  },
+  {
+   "id": "joseph-belfatto",
+   "name": "Joseph Belfatto",
+   "to": "jbelfatto@simonquickadvisors.com",
+   "subject": "Seton Hall '76 to HSBC's markets committee",
+   "body": "Mr. Belfatto -\n\nYour Form ADV supplement is how I found you: Seton Hall economics in 1976, Harvard Business School, then HSBC's executive committee for corporate, investment banking and markets before Simon Quick. I'm a Stillman sophomore in Math Finance, class of 2029, aiming at a markets desk, and you are the only Seton Hall graduate I've found who sat on a committee like that.\n\nWhat did the markets side teach you that you still use on the wealth side? Two sentences would more than answer it.\n\nKenneth",
+   "tier": "md",
+   "email_status": "pattern",
+   "planned": "2026-10-06"
+  },
+  {
+   "id": "joseph-bracco",
+   "name": "Joseph Bracco",
+   "to": "joseph.bracco@jpmorgan.com",
+   "subject": "Positioning rather than valuation",
+   "body": "Joseph -\n\nCold note. In institutional sales and trading the client can usually price the thing himself, so my guess is what he is actually buying is your read on who else is in the trade - positioning, not valuation.\n\nIf that is right, the skill is inventory and flow rather than analysis, which is roughly the opposite of what a quantitative degree trains for.\n\nSophomore, Mathematical Finance, class of 2029; I built and still run two companies. Which half is actually the job?",
+   "tier": "vp",
+   "email_status": "pattern",
+   "planned": "2026-09-17"
+  },
+  {
+   "id": "joseph-saluzzi",
+   "name": "Joseph Saluzzi",
+   "to": "jsaluzzi@ThemisTrading.com",
+   "subject": "Broken Markets, thirteen years on",
+   "body": "Joe -\n\nBroken Markets came out in 2012 and you are still writing Market Structure Thoughts, which means either the argument held or it got more complicated.\n\nI am co-vice president of the Hall Street Fund at Seton Hall, 25 minutes from Chatham. Would you speak to our analysts on what you would revise in that book now? Students get taught the efficient version of this market and never hear from someone who testified about the other one.\n\nYour call on format. If it is a no, one line and I am gone.",
+   "tier": "md",
+   "email_status": "verified",
+   "planned": "2026-09-08"
+  },
+  {
+   "id": "julian-gonzalez-murphy",
+   "name": "Julian Gonzalez-Murphy",
+   "to": "julian.gonzalez-murphy@ny.frb.org",
+   "subject": "Core vs Periphery EMs from a country risk seat",
+   "body": "Julian -\n\nThe April post you co-wrote splits 22 Core emerging markets from 92 Periphery economies and finds the Core doubled its share of world output over twenty-five years while the Periphery stood still. I'm a Seton Hall sophomore in Math Finance aiming at a markets seat, and that split cuts against treating EM as one trade.\n\nFrom a country risk seat, does the Core and Periphery line show up in how markets price a shock, or mainly in the growth data? Any short answer helps.\n\nKenneth",
+   "tier": "associate",
+   "email_status": "pattern",
+   "planned": ""
+  },
+  {
+   "id": "katie-kolchin",
+   "name": "Katie Kolchin, CFA",
+   "to": "kkolchin@sifma.org",
+   "subject": "Options ADV +27.3% vs equities +9.9% in 2Q26",
+   "body": "Katie -\n\nSIFMA's 2Q26 Research Quarterly has options ADV up 27.3% year over year against 9.9% for equity volume. You advise both the Equity Markets and Trading Committee and the Listed Options Committee, so you are the one person who hears both rooms react to that gap.\n\nI'm studying Math Finance at Seton Hall, class of 2029, and aiming at a markets seat. Does the divergence change what the equity side argues for, or are those still separate conversations? Two lines would fully answer it.\n\nKenneth",
+   "tier": "md",
+   "email_status": "pattern",
+   "planned": "2026-09-15"
+  },
+  {
+   "id": "katie-mullen",
+   "name": "Katie Mullen",
+   "to": "katie.mullen@jpmorgan.com",
+   "subject": "Industrial engineering, then equity vol at PIMCO",
+   "body": "Katie -\n\nYour J.P. Morgan bio runs Industrial and Operations Engineering at Michigan, vol trading at Titan Capital, then co-managing a $400mm equity-volatility portfolio and a $40bn enhanced equity derivative overlay at PIMCO. An engineering degree is not the usual door onto a derivatives book, which is why I'm writing to you.\n\nI'm a Seton Hall sophomore in Math Finance aiming at markets. Which part of the IOE training still does real work on an overlay, and which part did the desk replace? Whatever fits in a reply is plenty.\n\nKenneth",
+   "tier": "vp",
+   "email_status": "pattern",
+   "planned": "2026-09-29"
+  },
+  {
+   "id": "ken-freeman",
+   "name": "Ken Freeman",
+   "to": "ken.freeman@rutgers.edu",
+   "subject": "The philosophy minor under the 4.0",
+   "body": "Professor Freeman -\n\nYour CV lists a philosophy minor under a 4.00 finance degree. I am trying to build the same pair on purpose - Math Finance at Seton Hall, and philosophy because I think the two explain each other.\n\nYou also said the Rutgers student is perfect for Wall Street because we expect to work. Seton Hall is on no bank's target list either.\n\nSo: what did the philosophy actually buy you on a desk? 15 minutes, or one line.",
+   "tier": "faculty",
+   "email_status": "verified",
+   "planned": "2026-09-15"
+  },
+  {
+   "id": "kevin-mcpartland",
+   "name": "Kevin McPartland",
+   "to": "kevin@kevinonthestreet.com",
+   "subject": "An RPI CS degree on a quant finance advisory board",
+   "body": "Kevin -\n\nYou took a computer science degree out of Rensselaer in 1999 and now sit on the advisory board for RPI's quantitative finance master's. That is the exact seam I am standing on - Math Finance at Seton Hall, and two AI systems I built and run.\n\nThe board question, not the career one: when you advise that curriculum, what does the Coalition Greenwich research say the academics keep getting wrong?\n\nI would rather know what is missing before I finish paying for it. One line is plenty.",
+   "tier": "md",
+   "email_status": "verified",
+   "planned": "2026-12-15"
+  },
+  {
+   "id": "kimberly-unger",
+   "name": "Kimberly Unger",
+   "to": "kimu@stany.org",
+   "subject": "Human UPtions lists Seton Hall - so here I am",
+   "body": "Kimberly -\n\nYou co-founded Human UPtions to put students in front of industry people, and Seton Hall is on its published list of schools. So this is structurally the thing you built it for.\n\nI am co-vice president of the Hall Street Fund, Seton Hall's student investment fund. Would you speak to our members - on market structure, or on how the Security Traders Association of New York actually gets built?\n\nYour format, your date. If it is not a fit, one line closes it.",
+   "tier": "md",
+   "email_status": "verified",
+   "planned": "2026-09-14"
+  },
+  {
+   "id": "krista-olson",
+   "name": "Krista Olson",
+   "to": "kolson@comptroller.nyc.gov",
+   "subject": "The budget side of New York by the Numbers",
+   "body": "Krista -\n\nMunicipal credit is the corner of markets I understand least, and you run the budget side of the office that publishes New York by the Numbers, which is where that credit story starts. I study Math Finance at Seton Hall, class of 2029, and I'm working toward a markets seat.\n\nIf a student wanted to understand how the bond market reads New York, which single line in the city's budget would you tell him to watch? A line or two is all I'm hoping for.\n\nKenneth",
+   "tier": "vp",
+   "email_status": "pattern",
+   "planned": ""
+  },
+  {
+   "id": "kristina-ruggeri",
+   "name": "Kristina Ruggeri",
+   "to": "kruggeri@argusresearch.com",
+   "subject": "Industrials at Argus, and conflicting signals",
+   "body": "Kristina -\n\nArgus lists you on Industrials, and your MoneyShow page carries a session called Navigating Mixed Signals, which is the right name for a sector where orders, backlog and margins can point three ways at once. I'm a sophomore at Seton Hall in Math Finance aiming at markets, and I cover a sector on our student fund.\n\nWhen an industrial name's data conflict, which one do you trust first, before you touch the model? A sentence or two is enough.\n\nKenneth",
+   "tier": "analyst",
+   "email_status": "pattern",
+   "planned": "2026-09-17"
+  },
+  {
+   "id": "laurie-mcmullen",
+   "name": "Laurie McMullen",
+   "to": "Laurie.McMullen@clking.com",
+   "subject": "Siena, First Albany, C.L. King - the whole career in one region",
+   "body": "Laurie -\n\nSiena to First Albany to C.L. King is an entire fixed income career inside the Capital Region, which is rarer than it sounds - most of the people I read about treat Albany as a stop.\n\nThe question that interests me: does staying in one market change who picks up the phone, or is that sentimental?\n\nMath Finance sophomore at Seton Hall, class of 2029, aiming at a sales and trading seat. I would rather understand the relationship half early. One line is plenty, and no reply needed if it is a bad week.",
+   "tier": "vp",
+   "email_status": "verified",
+   "planned": "2027-05-12"
+  },
+  {
+   "id": "mark-reichman",
+   "name": "Mark Reichman",
+   "to": "mreichman@noblecapitalmarkets.com",
+   "subject": "An international affairs degree under critical minerals",
+   "body": "Mark -\n\nYou hold an MA in International Affairs from Washington University and you cover natural resources and mining at Noble Capital Markets. Rare earths are a geopolitics story wearing a commodity costume, so that degree looks less like a detour than like the actual qualification.\n\nHow much of your coverage is genuinely supply chain politics rather than geology and price?\n\nSophomore, Math Finance, Seton Hall. I modelled a 3-name miner screen and the politics was the part I could not price. One line back would help.",
+   "tier": "vp",
+   "email_status": "verified",
+   "planned": "2027-01-11"
+  },
+  {
+   "id": "matthew-burns",
+   "name": "Matthew Burns, CFA",
+   "to": "mburns@hamlincm.com",
+   "subject": "Municipal credit and the thing that does not show up",
+   "body": "Matthew -\n\nYou moved from Deutsche Bank private bank into municipal credit at Hamlin Capital Management, which is a move toward less liquid and more idiosyncratic, not the usual direction.\n\nThe question: in munis, how much of the work is the credit and how much is knowing which issuers actually answer the phone in a bad year?\n\nMath Finance sophomore at Seton Hall, class of 2029. I sized a 5-name allocation on our student fund and none of it was tax-exempt. Two lines would help.",
+   "tier": "analyst",
+   "email_status": "verified",
+   "planned": "2026-09-10"
+  },
+  {
+   "id": "matthew-raskin",
+   "name": "Matthew Raskin",
+   "to": "matthew.raskin@db.com",
+   "subject": "Mester on Fed frameworks, and the front end",
+   "body": "Matthew -\n\nYour August 31 Macro MATTers for Deutsche Bank Research, with Loretta Mester on the Fed's inflation frameworks, took on the part of policy I find hardest to translate into prices.\n\nWhen the Fed reviews its framework, does the front end actually trade differently, or does the review mostly change how moves get explained afterward? One line back would be more than enough.\n\nI study Math Finance at Seton Hall and I'm aiming at a rates seat.\n\nKenneth",
+   "tier": "md",
+   "email_status": "pattern",
+   "planned": "2026-10-23"
+  },
+  {
+   "id": "michael-burgio",
+   "name": "Michael Burgio",
+   "to": "mburgio@gabelli.com",
+   "subject": "Aerospace and defense, from the outside",
+   "body": "Michael -\n\nYou cover Aerospace & Defense at Gabelli Funds and moderate the A&D symposium sessions, so you sit through more of these pitches than almost anyone.\n\nMy read from outside: in A&D the backlog number gets treated as the thesis, and the thing that actually moves is whether the programme survives a budget cycle. I would guess you think that is only half right.\n\nSophomore, Math Finance, Seton Hall - I wrote the healthcare allocation on our student fund. Which half is wrong?",
+   "tier": "analyst",
+   "email_status": "verified",
+   "planned": ""
+  },
+  {
+   "id": "michael-chizmar",
+   "name": "Michael Chizmar",
+   "to": "mchizmar@palcap.com",
+   "subject": "CooperNeff convert arb to the Palisade book",
+   "body": "Michael -\n\nPalisade's bio has you starting as a junior trader in CooperNeff's convertible arbitrage group, joining Palisade in 2006, and now overseeing all of its convertible trading. I'm a Stillman sophomore in Math Finance, class of 2029, and converts are the one desk where the optionality, volatility and credit I'm studying is the job itself.\n\nWhat did you have to learn on that desk that the math never covered? A couple of lines would be generous, and Fort Lee is close enough that 15 minutes in person is easy on my end.\n\nKenneth",
+   "tier": "vp",
+   "email_status": "pattern",
+   "planned": "2026-09-03"
+  },
+  {
+   "id": "michael-perilli",
+   "name": "Michael Perilli",
+   "to": "michael.perilli@mackayshields.com",
+   "subject": "TCNJ accounting to a MacKay Shields muni book",
+   "body": "Michael -\n\nThe College of New Jersey for accounting, a municipal SMA trading desk, BlackRock's muni fund desk, and now PM and trader at MacKay Shields. That is a New Jersey route onto a desk that almost nobody writes down, and as an NJ student at Seton Hall (Math Finance, class of 2029) I'm trying to walk a version of it toward markets.\n\nWhat does a muni desk select for that the accounting degree didn't teach you? Even a one-line answer would be useful.\n\nKenneth",
+   "tier": "md",
+   "email_status": "pattern",
+   "planned": "2026-09-18"
+  },
+  {
+   "id": "micheal-brown",
+   "name": "Micheal Brown",
+   "to": "micheal.brown@jpmorgan.com",
+   "subject": "Who holds the servicing call when a pool breaks",
+   "body": "Mr Brown -\n\nCold note. Resi structured finance post-2008 gets taught as risk moving off bank balance sheets, which is the version that fits in one slide.\n\nMy guess is the sharper change is who holds the servicing decision when a pool starts to break - and that this is the part nobody writes down.\n\nSophomore at Seton Hall, Math Finance, class of 2029. I sourced 100 deals to pre-LOI as an M&A intern and the servicer was never in the model.\n\nWhere does that guess break?",
+   "tier": "md",
+   "email_status": "pattern",
+   "planned": "2026-10-06"
+  },
+  {
+   "id": "mitchell-barnes",
+   "name": "Mitchell Barnes",
+   "to": "mbarnes@tcb.org",
+   "subject": "The CFA that went to Brookings instead",
+   "body": "Mitchell -\n\nYou earned the CFA inside regulatory policy at Bank of America and then went to the Hamilton Project and The Conference Board rather than to a desk. I am a Math Finance sophomore deciding between exactly those two directions, so I would rather ask you than guess.\n\nNarrow version: does the charter do any work in a policy seat, or is it a credential you stopped using the day you got there?\n\nOne line is a complete answer.",
+   "tier": "analyst",
+   "email_status": "verified",
+   "planned": ""
+  },
+  {
+   "id": "owen-engbretson",
+   "name": "Owen Engbretson",
+   "to": "owen.engbretson@ny.frb.org",
+   "subject": "Liberty lacrosse, and a repo question",
+   "body": "Owen -\n\nCold note. I play lacrosse, so finding Liberty in Hillsboro behind a Federal Reserve Bank of New York repo paper is what made me actually read the paper.\n\nYour April piece with Adam Copeland splits the two tools into rate and quantity. What I cannot see from outside: day to day, which one does the desk reason in first?\n\nI built two companies and cover a sector on our student fund. 15 minutes if that is easier than typing. One line is plenty if not.",
+   "tier": "analyst",
+   "email_status": "verified",
+   "planned": "2026-09-11"
+  },
+  {
+   "id": "pavel-vaynshtok",
+   "name": "Pavel Vaynshtok",
+   "to": "pavel.vaynshtok@jlem.com",
+   "subject": "A Florham Park question from a Seton Hall '29",
+   "body": "Pavel -\n\nJacobs Levy runs quantitative U.S. equity out of Florham Park, about 25 minutes from my campus. I am a Math Finance sophomore at Seton Hall (Stillman), class of '29, and I cover a sector on our student-managed fund.\n\nOne question about your seat: when a client pushes back on a quant portfolio, what does a portfolio specialist have to be able to explain that the model itself cannot?\n\nTwo lines is a complete answer.\n\nKenneth",
+   "tier": "",
+   "email_status": "pattern",
+   "planned": "2026-11-19"
+  },
+  {
+   "id": "peter-tchir",
+   "name": "Peter Tchir",
+   "to": "ptchir@academysecurities.com",
+   "subject": "Provocative vs. wrong: a question on macro calls",
+   "body": "Peter -\n\nAcademy's Macro Strategy page says the department you lead exists to analyze developments \"in a provocative way.\" That is an unusual thing for a research desk to put in writing.\n\nI am a Math Finance sophomore at Seton Hall (Stillman), class of '29, aiming at a Markets seat. My question is about method: before the tape settles it, how do you tell a provocative call from one that is simply wrong?\n\nTwo lines is a complete answer, and I would read it gladly after the close.\n\nKenneth",
+   "tier": "md",
+   "email_status": "pattern",
+   "planned": "2026-10-26"
+  },
+  {
+   "id": "petter-kolm",
+   "name": "Petter N. Kolm",
+   "to": "pxk583@miami.edu",
+   "subject": "Courant to Miami: the one thing to derive by hand",
+   "body": "Professor Kolm -\n\nAfter nearly two decades running Courant's Mathematics in Finance program, you are building quantitative finance at Miami Herbert from a blank page. In May you told Miami's newsroom that \"just because a tool can give you an answer, it does not mean you understand it.\"\n\nI am a Math Finance sophomore at Seton Hall (Stillman), and that is my exact problem. For an undergraduate in 2026, what is the one thing you should be able to derive by hand that no model should ever do for you?\n\nA one-line answer is complete.\n\nKenneth",
+   "tier": "",
+   "email_status": "verified",
+   "planned": "2026-09-28"
+  },
+  {
+   "id": "phil-mackintosh",
+   "name": "Phil Mackintosh",
+   "to": "phil.mackintosh@nasdaq.com",
+   "subject": "From KPMG chartered accountant to Nasdaq",
+   "body": "Phil -\n\nChartered Accountant at KPMG, then trading strategy at Credit Suisse and KCG, then chief economist at Nasdaq. That is not the usual road into market structure.\n\nI am a Math Finance sophomore at Seton Hall (Stillman), class of '29, aiming at S&T. My question: does the auditor's training still do real work when you read the tape, or was it something you had to unlearn?\n\nTwo lines is a complete answer.\n\nKenneth",
+   "tier": "md",
+   "email_status": "pattern",
+   "planned": "2026-09-08"
+  },
+  {
+   "id": "rachel-andreassian",
+   "name": "Rachel Andreassian",
+   "to": "rachel@provablemarkets.com",
+   "subject": "Rutgers to Barclays to stock loan: one question",
+   "body": "Rachel -\n\nYou went from a Rutgers B.S. through Barclays Electronic Trading and Liquidnet into securities finance. I am NJ-based too, a Math Finance sophomore at Seton Hall (Stillman), class of '29, aiming at a trading seat, and stock loan is the part of the market I understand least.\n\nOne question: for someone who wants to trade, what does working on securities lending teach you about the market that an execution desk never would?\n\nTwo lines is a complete answer.\n\nKenneth",
+   "tier": "md",
+   "email_status": "pattern",
+   "planned": ""
+  },
+  {
+   "id": "raisa-ojeda",
+   "name": "Raisa Ojeda",
+   "to": "rojeda@peak6.com",
+   "subject": "Trading U.S. equities overnight: one question",
+   "body": "Raisa -\n\nYou trade overnight U.S. equities at Peak6, after an institutional seat at Penserra. It is a session most people never think about trading, which is why I am writing to you.\n\nI am a Math Finance sophomore at Seton Hall (Stillman), class of '29, aiming at a trading seat. One question: who is actually on the other side of your trades at 2am, and does that change how you size?\n\nTwo lines is a complete answer.\n\nKenneth",
+   "tier": "analyst",
+   "email_status": "pattern",
+   "planned": ""
+  },
+  {
+   "id": "reha-tutuncu",
+   "name": "Reha Tutuncu",
+   "to": "reha.tutuncu@point72.com",
+   "subject": "Which chapter of the optimization book broke first?",
+   "body": "Reha -\n\nYou taught optimization at Carnegie Mellon, co-wrote Optimization Methods in Finance, and then applied it at Goldman Sachs Asset Management and AQR before Point72. Very few people have written the theory and then run it on a real book.\n\nI am a Math Finance sophomore at Seton Hall (Stillman), class of '29. One question: which part of the textbook treatment of portfolio optimization stopped holding up first once real money was on it?\n\nTwo lines is a complete answer.\n\nKenneth",
+   "tier": "md",
+   "email_status": "pattern",
+   "planned": ""
+  },
+  {
+   "id": "reid-noch",
+   "name": "Reid Noch",
+   "to": "reid.noch@tdsecurities.com",
+   "subject": "If Rule 611 goes, what changes for a sales-trader",
+   "body": "Reid -\n\nTD's Bid Out episode 84 had you on the SEC's proposal to eliminate Rule 611. I am a Math Finance sophomore at Seton Hall (Stillman), class of '29, aiming at sales and trading, and this is the one piece of that debate I cannot settle from reading.\n\nIf the Order Protection Rule goes away, does a sales-trader's job get harder, or just different?\n\nTwo lines is a complete answer, and I know it reads best after the close.\n\nKenneth",
+   "tier": "vp",
+   "email_status": "pattern",
+   "planned": "2026-09-14"
+  },
+  {
+   "id": "robert-bacon",
+   "name": "Robert Bacon",
+   "to": "rbacon@castleoaklp.com",
+   "subject": "Leaving UBS GCM for a boutique",
+   "body": "Robert -\n\nYou ran treasury and funding inside UBS's global capital markets and then went to CastleOak Securities to head capital markets and syndicate. People usually describe that move in terms of what they gave up.\n\nWhat I want to know is the other direction: what can that seat do that the bulge-bracket one could not?\n\nI am a Math Finance sophomore at Seton Hall aiming at sales and trading, and every piece of advice I get assumes bigger is the goal. One line is plenty and it would change how I think about it.",
+   "tier": "md",
+   "email_status": "verified",
+   "planned": "2026-10-16"
+  },
+  {
+   "id": "robert-teeter",
+   "name": "Robert R. Teeter",
+   "to": "rteeter@silvercrestgroup.com",
+   "subject": "Your August 2026 Review: +9.1% beats, +2.8% moves",
+   "body": "Robert -\n\nYour August 2026 Economic Review for Silvercrest had tech beating earnings expectations by 9.1% while the stocks moved only 2.8%, and your read was that good news and future expectations were already mostly priced in.\n\nThe part I am trying to learn to see: in a sector with margins already above last year, what tells you the good news is priced before the price does?\n\nI cover one sector for our student fund at Seton Hall, so this is the question I keep running into. Two lines is a complete answer.\n\nKenneth",
+   "tier": "md",
+   "email_status": "pattern",
+   "planned": "2026-11-24"
+  },
+  {
+   "id": "ryuta-makino",
+   "name": "Ryuta Makino",
+   "to": "RMakino@gabelli.com",
+   "subject": "Semis: the capex question",
+   "body": "Ryuta -\n\nYou cover semiconductors and semi cap equipment at Gabelli Funds, which means you have had to price the CHIPS Act twice - once as a subsidy and once as a capacity problem.\n\nThe part I cannot resolve as a student: does domestic fab capacity change the cycle, or just change who owns the bottom of it?\n\nSeton Hall, Math Finance, class of 2029. I backtested a 12-month momentum screen on the SOX this summer and it told me nothing useful, which is why I am asking a person. One line is plenty.",
+   "tier": "analyst",
+   "email_status": "verified",
+   "planned": "2026-09-09"
+  },
+  {
+   "id": "sameer-samana",
+   "name": "Sameer Samana, CFA",
+   "to": "sameer.samana@wellsfargo.com",
+   "subject": "Fixed income trader to equity strategist",
+   "body": "Sameer -\n\nYour Wells Fargo Investment Institute bio has you starting out as a fixed income trader and now leading global equities and real assets, with technical analysis in the mandate. I am a Math Finance sophomore at Seton Hall (Stillman), class of '29, aiming at a trading seat, so the desk-to-strategy path is the one I most want to understand.\n\nOne question: what habit from the trading desk still shows up in how you build a tactical allocation call?\n\nTwo lines is a complete answer.\n\nKenneth",
+   "tier": "md",
+   "email_status": "pattern",
+   "planned": "2026-12-10"
+  },
+  {
+   "id": "samir-patel",
+   "name": "Samir Popatlal Patel",
+   "to": "samir.patel@nomura.com",
+   "subject": "Your June Alpha Exchange episode, one question",
+   "body": "Samir -\n\nI found you through your June 2026 Alpha Exchange episode. On a floor like Nomura's, institutional sales is the seat a lot of first-year analysts start in, and it is the one I understand least.\n\nWhat does a first-year on a sales desk get wrong in their first six months that you wish they had known on day one?\n\nI'm a Seton Hall sophomore in Math Finance aiming at S&T for Summer 2028. A line or two is plenty.\n\nKenneth",
+   "tier": "",
+   "email_status": "pattern",
+   "planned": ""
+  },
+  {
+   "id": "sarah-hart",
+   "name": "Sarah Hart",
+   "to": "sarah.hart@jpmorgan.com",
+   "subject": "Hall Street Fund, three years behind you",
+   "body": "Sarah -\n\nI cover a sector on the Hall Street Fund, so I work inside the fund you ran as senior PM. I am a Math Finance sophomore at Stillman, class of '29, aiming at S&T.\n\nOne question from someone three years behind you: if you were a sophomore sector analyst again, what would you do this year to be the one presenting the portfolio to the Board of Regents in 2028?\n\nTwo lines is a complete answer, though I would enjoy comparing notes on the fund anytime.\n\nKenneth",
+   "tier": "analyst",
+   "email_status": "pattern",
+   "planned": "2026-10-16"
+  },
+  {
+   "id": "sneha-parthasarathy",
+   "name": "Sneha Parthasarathy",
+   "to": "sneha.parthasarathy@ny.frb.org",
+   "subject": "Dollar reserves fell to 56%, so who moved?",
+   "body": "Sneha -\n\nYour September piece with Linda Goldberg has the dollar's reserve share falling from 64% to 56%, yet roughly equal numbers of countries added and cut dollars. The decline comes from a few large holders, China and Russia leading.\n\nThat gap is the part I keep coming back to. Does the median reserve manager's dollar allocation move at all over the decade, or is this almost entirely a story about two or three balance sheets?\n\nI'm a Math Finance sophomore at Seton Hall aiming at markets. Two lines is a complete answer.\n\nKenneth",
+   "tier": "analyst",
+   "email_status": "pattern",
+   "planned": ""
+  },
+  {
+   "id": "stephen-corson",
+   "name": "Stephen Corson",
+   "to": "scorson@comptroller.nyc.gov",
+   "subject": "New York by the Numbers: the analyst's share",
+   "body": "Stephen -\n\nYour name is on the masthead of New York by the Numbers, the Comptroller's monthly economic and fiscal outlook, as one of the few analyst seats in a list of directors and chiefs.\n\nI study Math Finance at Seton Hall, second year, headed for markets, and I'm curious how a monthly outlook actually gets built. On an issue like No. 114, what does the senior research analyst own: the data, the forecast, or the first draft of the argument?\n\nA line or two back would be plenty.\n\nKenneth",
+   "tier": "analyst",
+   "email_status": "pattern",
+   "planned": ""
+  },
+  {
+   "id": "steven-tan",
+   "name": "Steven V. Tan",
+   "to": "stan@mergerfund.com",
+   "subject": "Dresdner M&A to merger arb: one question",
+   "body": "Steven -\n\nYour path runs from M&A analyst at Dresdner Kleinwort Wasserstein, to Avenue's event-driven and distressed groups, to credit research at Westchester, on a math and economics degree. I'm on a similar first leg: Math Finance sophomore at Seton Hall, interning in M&A deal sourcing at Acquisition Network.\n\nOne question: what did the sell-side deal work teach you that actually mattered once you were pricing arb spreads, and what did you have to unlearn?\n\nOne sentence is a full answer. I'm not asking for anything beyond it.\n\nKenneth",
+   "tier": "md",
+   "email_status": "pattern",
+   "planned": "2026-10-08"
+  },
+  {
+   "id": "toby-shea",
+   "name": "Toby Shea",
+   "to": "toby.shea@moodys.com",
+   "subject": "Chemical engineering, Fletcher, then utilities credit",
+   "body": "Toby -\n\nJohns Hopkins chemical engineering, then the Fletcher School, then rating utilities at Moody's. Three fields that do not normally sit in one person.\n\nWhen you rate a grid asset, which training does more work - the engineering that tells you what the plant physically does, or the international relations that tells you what the regulator will let it earn?\n\nI am a Math Finance sophomore at Seton Hall and my instinct says the second, which is probably why I should ask. Two lines is a complete answer.",
+   "tier": "vp",
+   "email_status": "verified",
+   "planned": ""
+  },
+  {
+   "id": "tom-kerr",
+   "name": "Tom Kerr, CFA",
+   "to": "tkerr@zacks.com",
+   "subject": "DFNS: a DCF with no history to anchor it",
+   "body": "Tom -\n\nI read your June 24 Zacks initiation on T3 Defense. Every historical growth line and every P/E line in the summary box reads N/A, and the model still lands on $1.50 a share off a DCF.\n\nWith no operating history to anchor on, what do you hold fixed, and how much of the value do you let the acquisition pipeline carry?\n\nI cover a sector on Seton Hall's student-managed fund, so this is the exact problem I'd hit first. Two or three sentences whenever you have them.\n\nKenneth",
+   "tier": "analyst",
+   "email_status": "verified",
+   "planned": "2026-11-12"
+  },
+  {
+   "id": "tyler-gellasch",
+   "name": "Tyler Gellasch",
+   "to": "ty@healthymarkets.org",
+   "subject": "Webster, and why market structure",
+   "body": "Tyler -\n\nYou wrote that your mother spent decades at the New York State Department of Labor getting people work, in a region where your father could not find any. And then you left private practice for Senate staff after 2008.\n\nMost people explain a market structure career with an intellectual answer. Yours is not that, which is why I believe it.\n\nThe question: does the Webster version of the argument ever actually land in a room at the Healthy Markets Association, or do you have to translate it? Two lines is plenty.",
+   "tier": "md",
+   "email_status": "verified",
+   "planned": "2026-10-29"
+  },
+  {
+   "id": "vina-reddy",
+   "name": "Vina (Tailor) Reddy",
+   "to": "vina.reddy@blackrock.com",
+   "subject": "Seton Hall '29, writing to a Seton Hall '17",
+   "body": "Vina -\n\nSeton Hall to Seton Hall: I'm a Math Finance sophomore at Stillman, class of '29, and you're the most direct Seton-Hall-to-BlackRock path I can find. You also still give time to SHU students through the Alumni Board, which is why I'm writing to you first.\n\nI'm aimed at markets rather than wealth, so I'll say that up front. The question I can't answer from here: which parts of your Seton Hall years actually mattered when BlackRock was deciding, and which turned out not to?\n\nTyping two lines back works. So does 15 minutes, if that's easier.\n\nKenneth",
+   "tier": "associate",
+   "email_status": "pattern",
+   "planned": "2026-07-30"
+  },
+  {
+   "id": "will-aarons",
+   "name": "Will Aarons",
+   "to": "william.aarons@ny.frb.org",
+   "subject": "Tariff pass-through in NJ small businesses",
+   "body": "Will -\n\nYour July piece with Asani Sarkar reads the Small Business Credit Survey for the Second Federal Reserve District: about 80% of goods and retail firms passed at least some tariff cost to customers, and firms in New York, New Jersey and Connecticut reported tariff challenges more often than the national sample.\n\nI founded an ops consultancy that works with New Jersey small businesses, so I'm inside that sample. Did pass-through differ by firm size, or does the survey not cut it that way?\n\nSeton Hall sophomore. Even \"the survey doesn't split it\" is a useful answer.\n\nKenneth",
+   "tier": "analyst",
+   "email_status": "pattern",
+   "planned": "2026-09-29"
+  },
+  {
+   "id": "william-collopy",
+   "name": "William M. Collopy",
+   "to": "wcollopy@royceinvest.com",
+   "subject": "Allianz distribution into Royce research",
+   "body": "William -\n\nRoyce's page traces your route: associate and then internal investment consultant at Allianz Global Investors, five years as a research analyst at Lisanti Capital Growth, then Royce. Sales and client service into small-cap research is a path almost nobody describes to students.\n\nMe: Seton Hall sophomore in Math Finance, working toward markets. One question: what did selling the product at Allianz teach you that reading about it never would have?\n\nTwo sentences would more than cover it.\n\nKenneth",
+   "tier": "analyst",
+   "email_status": "pattern",
+   "planned": ""
+  },
+  {
+   "id": "yelena-shulyatyeva",
+   "name": "Yelena Shulyatyeva",
+   "to": "yshulyatyeva@tcb.org",
+   "subject": "57k, three sectors: late-cycle or not?",
+   "body": "Yelena -\n\nYour July 2 Conference Board jobs brief called the 57k print weaker than consensus, with three sectors still carrying the monthly gains while layoffs stayed concentrated in tech, finance and federal government.\n\nI'm a second-year Math Finance student at Seton Hall heading toward markets, and I can't decide which way to read that. Is breadth this narrow a late-cycle warning you'd act on by itself, or does it only matter once the revisions confirm it?\n\nA one-line answer is all I'm after.\n\nKenneth",
+   "tier": "",
+   "email_status": "verified",
+   "planned": "2026-10-22"
+  }
+ ]
 }

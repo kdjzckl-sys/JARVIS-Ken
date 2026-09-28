@@ -113,11 +113,11 @@ resolves.
 ```
 Ibrahima -
 
-I found you through the March 2026 DSGE forecast post, which is the closest thing at the New York Fed to what my Math Finance coursework is building toward. I'm a sophomore at Seton Hall, aiming at markets.
+I found you through the March 2026 DSGE forecast you co-authored for the Research and Statistics Group. A structural macro model is the closest thing at the New York Fed to what my Math Finance coursework is building toward.
 
 My question is about the job rather than the model: when the forecast gets updated, what share of a research analyst's work is running and checking the model, and what share is explaining its output to people who didn't build it?
 
-Two lines is plenty.
+Seton Hall sophomore, aiming at markets. Two lines is plenty.
 
 Kenneth
 ```
