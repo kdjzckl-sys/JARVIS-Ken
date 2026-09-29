@@ -224,3 +224,9 @@ Subject: A year after General Securities
 >
 > Kenneth
 
+
+## Calendar check (2026-09-29)
+Checked all 24 offered slots against the class calendar for Oct 5-9. 9 collided with lectures
+(MATH1511 MWF 11:00-12:15, PHYS1001 MW 14:00-15:15, ECON1403 TR 12:30-13:45, BITM2701 TR 14:00-15:15).
+Moved to free windows; emails 10 and 11 had BOTH slots in class. Original kept as outbox.pre-calendar.json.
+Assumes 1-4 = PM. BITM2701 Exam 1 falls this week (date unresolved on calendar).

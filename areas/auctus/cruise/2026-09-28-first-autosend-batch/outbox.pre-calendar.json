@@ -1,0 +1,89 @@
+{
+ "batch_id": "2026-09-28-first-autosend-batch",
+ "messages": [
+  {
+   "lead_slug": "jamie-pavlis-real-estate-inc",
+   "to": "jpavlis732@aol.com",
+   "subject": "Eatontown's CO rewrite and your rental book",
+   "body": "Jamie,\n\nEatontown replaced its Certificate of Occupancy chapter on August 26. Section 116-4 puts a filing window on every turnover, 30 days before to 10 days after a tenant leaves, and 116-2 names the broker firm if a unit is leased without a CO.\n\nYou're headquartered in town and Danielle and Amanda run rentals for absentee owners, so that window hits every unit you manage. I build small automations for NJ brokerages, and this one is simple: a move-out date triggers the CO filing reminder, the owner notice and a deadline check.\n\nAre you free Monday the 5th at 10 or Wednesday the 7th at 3 to see if it fits your PM side?\n\nKenneth",
+   "template": "ordinance-trigger"
+  },
+  {
+   "lead_slug": "silvera-realty-co",
+   "to": "esther@silverarealtyco.com",
+   "subject": "Long Branch and Eatontown rental rules",
+   "body": "Esther,\n\nTwo of the towns on your community pages changed their rental rules this summer. Long Branch now bars 1 to 4 family rentals under 60 days and ties each CO to a specific tenant. Eatontown's August rewrite adds monthly and quarterly landlord reporting and names the agent as a liable party.\n\nFor an Oakhurst office working both towns, that's a lot of dates per lease to keep straight. I build simple systems for small brokerages that pull those dates off each lease and flag them to whoever owns the unit before anything slips.\n\nCould we talk Tuesday the 6th at 11 or Thursday the 8th at 4?\n\nKenneth",
+   "template": "ordinance-trigger"
+  },
+  {
+   "lead_slug": "cornell-pace-inc",
+   "to": "cvasquez@cornellpace.com",
+   "subject": "Your vacant unit lead testing program",
+   "body": "Celeste,\n\nYour bio mentions the voluntary lead testing you set up for every vacant apartment before re-rental. That was ahead of Albany. The state registry's final regs came out in April and 10801 is one of four Westchester ZIPs it covers, so testing you already do now has to be certified and redone every three years, with penalties for being late.\n\nThe part that usually breaks is the tracking, not the testing: which units are due, which certificates expire when, which tenant notices went out. I'd like to show you a way to run that off the Yardi data you already have.\n\nWould Tuesday the 6th at 2 or Friday the 9th at 10 work for a call?\n\nKenneth",
+   "template": "own-workflow"
+  },
+  {
+   "lead_slug": "librett-real-estate-group",
+   "to": "Steve@Librett.com",
+   "subject": "Lead registry and 3,000 units",
+   "body": "Steve,\n\nWith roughly 3,000 units and your office sitting in 10801, the state lead registry probably landed on your desk this spring. Every pre-1980 building with two or more units has to be entered in Lead Safe NY, tenants notified, a county inspection booked, a certificate issued, and then the whole cycle again in three years.\n\nAt that door count the risk is one missed building, not the work itself. I can set up a tracker that pulls your building list, flags what's pre-1980, and chases each step until the certificate is on file.\n\nCould I walk you through it Monday the 5th at 1 or Thursday the 8th at 10?\n\nKenneth",
+   "template": "ordinance-trigger"
+  },
+  {
+   "lead_slug": "katora-realty",
+   "to": "Katora@KatoraRealty.com",
+   "subject": "Bradley Beach lead ordinance, annual rentals only",
+   "body": "Katora,\n\nI read Bradley Beach Ord. 2026-25 after seeing your rentals page. Your summer book is mostly exempt under 274-2(C)(4), but the year-round units aren't. Those need an inspection every three years, and after the 30 day cure period it's up to $1,000 a week.\n\nBecause the exemption turns on lease length and renewals, somebody has to sort which units count every season. I build small tools for NJ brokers that do that sort from your lease records and keep inspection dates in front of you.\n\nHow many annual rentals are you carrying right now? Happy to go through it Wednesday the 7th at 10 or Friday the 9th at 1.\n\nKenneth",
+   "template": "exemption-carveout"
+  },
+  {
+   "lead_slug": "partners-realty-group",
+   "to": "danl@njhomepartners.com",
+   "subject": "South Amboy turnover inspections",
+   "body": "Dan,\n\nSouth Amboy adopted Ord. 2026-10 in June, and it requires a lead inspection at every tenant turnover in single family, two family and multifamily rentals. The text names the owner, landlord or agent as responsible, so on the units Partners leases and manages it can land on you.\n\nTurnover inspections are easy to miss when a lease ends early or a renewal falls through. I build setups where a lease end date books the inspection and tells the owner on its own, which matters more the more doors you and Frank run.\n\nDo you have time Tuesday the 6th at 9:30 or Thursday the 8th at 2?\n\nKenneth",
+   "template": "ordinance-trigger"
+  },
+  {
+   "lead_slug": "stone-goff-partners",
+   "to": "dave@stonegoff.com",
+   "subject": "5Q and One11 on the same close",
+   "body": "Dave,\n\nI left you a voicemail in late August and figured email was easier. Congrats on the move to Principal in January. Getting 5Q Partners and the One11 Advisors add-on in the same close is a lot of integration for a portfolio ops seat without an engineering team behind it.\n\nWhat I do is the unglamorous part after a close: pulling reporting, client data and recurring workflows from two companies into one process that runs without someone rebuilding it every month.\n\nI'd like to hear how you're handling the 5Q integration. Are you around Wednesday the 7th at 11 or Friday the 9th at 3?\n\nKenneth",
+   "template": "post-close-integration"
+  },
+  {
+   "lead_slug": "midcap-advisors-llc",
+   "to": "douglas.hendrickson@midcapadvisors.com",
+   "subject": "Three sell-side closings since March",
+   "body": "Douglas,\n\nASZ to Sterling Risk in March, then the Gulf Coast agency to Third Wave and the psychiatric care deal with Health Catalyst Capital in July. That's three CIMs, three buyer lists and three diligence rooms on a 28 person bench, and I couldn't find anyone on the team page whose job is operations.\n\nI build the internal plumbing that banks your size usually do by hand: buyer list tracking, data room indexing, and first drafts of CIM sections from the client's own financials, all kept inside your systems.\n\nI called the office in August and missed you. Would Monday the 5th at 3 or Wednesday the 7th at 1 be better?\n\nKenneth",
+   "template": "deal-velocity"
+  },
+  {
+   "lead_slug": "csg-partners-llc",
+   "to": "pfallon@csgpartners.com",
+   "subject": "Post-transaction ESOP work after April",
+   "body": "Patrick,\n\nThe post-transaction ESOP line you launched in April changes the kind of work CSG does. A deal ends. Supporting an employee-owned company across its whole lifecycle comes back every year, for every client, and Steve Suckow's team now owns that load.\n\nAs COO you're the one deciding how that scales. I build the recurring side of a practice like this: intake, document collection and reminders that run per client, so headcount doesn't have to grow with the client list.\n\nCould we find 20 minutes Tuesday the 6th at 10 or Thursday the 8th at 3?\n\nKenneth",
+   "template": "new-service-line"
+  },
+  {
+   "lead_slug": "oneill-logistics",
+   "to": "sreilly@oneilllogistics.com",
+   "subject": "The Carter robots going live this quarter",
+   "body": "Stephen,\n\nI read your quote in the Carter announcement about wanting automation that makes associates more productive without adding complexity to the floor. With 24 Carter units going live in Monroe and Savannah this quarter, the complexity tends to show up off the floor instead: WMS handoffs, labor planning around the robots, and exception handling the vendor doesn't cover.\n\nThat gap between the robot vendor and your own systems is what I work on, and I'm based in NJ. I'd like to hear how you plan to handle exceptions once they're running.\n\nAre you around Monday the 5th at 11 or Thursday the 8th at 1?\n\nKenneth",
+   "template": "automation-go-live"
+  },
+  {
+   "lead_slug": "botwinick-company-llc",
+   "to": "SteveB@Botwinick.com",
+   "subject": "Abrams and McKeever plus Boca Raton",
+   "body": "Steve,\n\nI tried your office on September 1 and left a voicemail. Between bringing Abrams & McKeever into Rochelle Park and opening Boca Raton, Botwinick now runs two practices' worth of client files across two states. The merge usually happens on paper well before it shows up in the day to day work.\n\nI build back office automation for accounting firms: client intake, engagement letters and document chasing during tax season, set up once so the new partners' clients go through the same process as yours.\n\nWould you have time Wednesday the 7th at 2 or Friday the 9th at 11?\n\nKenneth",
+   "template": "merger-integration"
+  },
+  {
+   "lead_slug": "chelsea-financial-services",
+   "to": "jpisapia@chfs.com",
+   "subject": "A year after General Securities",
+   "body": "John,\n\nIt's almost a year since Chelsea took on General Securities' customer accounts, and your release framed it as part of a national expansion. With the back office on Hilltop's Momentum platform, I'd guess what stayed in house is advisor onboarding, account transfers and the supervision records that come with a new group of reps.\n\nI build automations for small broker-dealers around exactly that: onboarding paperwork, transfer tracking and review logs that are ready when an examiner asks. No change to your clearing setup.\n\nIf you're still recruiting, I'd like to compare notes. Does Tuesday the 6th at 3:30 or Friday the 9th at 9 work?\n\nKenneth",
+   "template": "acquisition-integration"
+  }
+ ]
+}
