@@ -271,3 +271,5 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-09-28 18:35] Vision->Ultron (Wire 2): 2026-09-28-forward-migration-defaults-absent-permission-deny applies to auctus, alt-ego, jarvis - consider a focused mini-audit for this class. Brief: JARVIS/wiki/raw/agents/vision/2026-09-28-forward-migration-defaults-absent-permission-deny.md
 [2026-09-28 18:36] vision ran — JARVIS/wiki/raw/agents/vision/2026-09-28-forward-migration-defaults-absent-permission-deny.md (turns=15, cost=$2.8598)
 - [morning-digest] JARVIS/wiki/raw/agents/chairman/morning-digest-2026-09-28.md — overnight fleet rollup
+[2026-09-28 19:14] spotter ran — JARVIS/wiki/raw/agents/spotter/2026-09-28-sureflow-diff-gohighlevel-decode.md (turns=6, cost=$1.4444)
+- [2026-09-29] **MODEL PIN DEAD.** DEAD SEATS: nissan, aston, extro, pagani, mercedes, lambo, kenny, bolt, midas, ultron, structuro, ferrari, bugatti, bmw, ford, vision - these Hermes seats have no working model. Run /models probe then /models bench. Detail: runtime/modellab/pin-check.log

@@ -35,6 +35,7 @@ source_urls:
   - https://www.rebellionresearch.com/cornell-financial-engineering-manhattan-2026-future-of-finance-ai-conference-september-11-2026
 headline: "UBS execution to NYLI analytics: what carried over"
 queued_at: "2026-09-28"
+gmail_draft_at: "2026-09-28"
 ---
 
 # Amrita G. Tiwari, CFA

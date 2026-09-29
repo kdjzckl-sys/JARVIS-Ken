@@ -31,6 +31,7 @@ source_urls:
   - https://stany.org/board
 headline: "Wholesale routing, seen from StoneX and STANY"
 queued_at: "2026-09-28"
+gmail_draft_at: "2026-09-28"
 ---
 
 # Aisling Ryan
