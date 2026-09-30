@@ -20,6 +20,7 @@ source_urls:
 lead_urls: []
 crm_link: ""
 packet: drafted
+resume_as_of: 2026-09-22
 cv_variant: "AI FOUNDER"
 ats: "pass (2026-09-22) — AI FOUNDER variant against the retrieved posting text, all 5 hard checks green, exit 0: text layer 5,562 chars over 1 page, name/email/phone/LinkedIn all parse, section order EDUCATION -> FOUNDED COMPANIES -> INTERNSHIPS -> LEADERSHIP -> PROJECTS -> SKILLS intact. Keyword coverage 10.0% of the top 30 — REPORTED, NOT ACTED ON, and here it is genuinely meaningless: every miss is Cursor's own proper nouns and site chrome (cursor, ambassador, code conduct, slack group, grok bot, enterprise pricing). Posting text: areas/career/postings/cursor-ambassadors.txt"
 reviewed: "2026-09-22"

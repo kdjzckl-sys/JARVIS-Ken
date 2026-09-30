@@ -1,18 +1,18 @@
 {
-  "updated": "2026-09-21T18:25:10.309Z",
+  "updated": "2026-09-30T20:00:14.158Z",
   "window": {
     "stages": [
       "sourced",
       "contacted"
     ],
-    "leads_in_window": 1239
+    "leads_in_window": 1271
   },
-  "verified": 457,
-  "blocked": 782,
+  "verified": 471,
+  "blocked": 800,
   "handed_to_lambo": 0,
   "routed": {
     "cruise": {
-      "count": 326,
+      "count": 337,
       "leads": [
         "bond-new-york",
         "core-real-estate",
@@ -67,7 +67,7 @@
       ]
     },
     "apex": {
-      "count": 269,
+      "count": 275,
       "leads": [
         "core-real-estate",
         "the-modlin-group",
@@ -19868,13 +19868,524 @@
       "channels": [],
       "followup": false,
       "blocked_reason": "unreachable"
+    },
+    {
+      "lead_id": "fleetwood-realty",
+      "checks": {
+        "icp": "pass",
+        "email": "pass",
+        "phone": "pass",
+        "social": "pass",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": true,
+      "channels": [
+        "cruise",
+        "apex"
+      ],
+      "followup": false,
+      "blocked_reason": null
+    },
+    {
+      "lead_id": "double-c-realty",
+      "checks": {
+        "icp": "pass",
+        "email": "pass",
+        "phone": "pass",
+        "social": "pass",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": true,
+      "channels": [
+        "cruise",
+        "apex"
+      ],
+      "followup": false,
+      "blocked_reason": null
+    },
+    {
+      "lead_id": "shaw-properties",
+      "checks": {
+        "icp": "pass",
+        "email": "pass",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": true,
+      "channels": [
+        "cruise"
+      ],
+      "followup": false,
+      "blocked_reason": null
+    },
+    {
+      "lead_id": "dalling-dalling-real-estate-inc",
+      "checks": {
+        "icp": "pass",
+        "email": "pass",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": true,
+      "channels": [
+        "cruise"
+      ],
+      "followup": false,
+      "blocked_reason": null
+    },
+    {
+      "lead_id": "jane-mosello-real-estate",
+      "checks": {
+        "icp": "pass",
+        "email": "fail",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "unreachable"
+    },
+    {
+      "lead_id": "john-j-lease-realtors-inc",
+      "checks": {
+        "icp": "pass",
+        "email": "fail",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "unreachable"
+    },
+    {
+      "lead_id": "joncar-realty-inc",
+      "checks": {
+        "icp": "pass",
+        "email": "pass",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": true,
+      "channels": [
+        "cruise"
+      ],
+      "followup": false,
+      "blocked_reason": null
+    },
+    {
+      "lead_id": "artisan-realty-inc",
+      "checks": {
+        "icp": "pass",
+        "email": "fail",
+        "phone": "pass",
+        "social": "pass",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": true,
+      "channels": [
+        "apex"
+      ],
+      "followup": false,
+      "blocked_reason": null
+    },
+    {
+      "lead_id": "kfortuna-all-aspects-realty",
+      "checks": {
+        "icp": "pass",
+        "email": "fail",
+        "phone": "pass",
+        "social": "pass",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": true,
+      "channels": [
+        "apex"
+      ],
+      "followup": false,
+      "blocked_reason": null
+    },
+    {
+      "lead_id": "berardi-realty",
+      "checks": {
+        "icp": "pass",
+        "email": "pass",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": true,
+      "channels": [
+        "cruise"
+      ],
+      "followup": false,
+      "blocked_reason": null
+    },
+    {
+      "lead_id": "first-flag-realty-inc",
+      "checks": {
+        "icp": "pass",
+        "email": "fail",
+        "phone": "pass",
+        "social": "pass",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": true,
+      "channels": [
+        "apex"
+      ],
+      "followup": false,
+      "blocked_reason": null
+    },
+    {
+      "lead_id": "mcniff-real-estate-ltd",
+      "checks": {
+        "icp": "pass",
+        "email": "fail",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "unreachable"
+    },
+    {
+      "lead_id": "amodio-real-estate-and-properties-llc",
+      "checks": {
+        "icp": "pass",
+        "email": "pass",
+        "phone": "pass",
+        "social": "pass",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": true,
+      "channels": [
+        "cruise",
+        "apex"
+      ],
+      "followup": false,
+      "blocked_reason": null
+    },
+    {
+      "lead_id": "connie-francisco-real-estate-group",
+      "checks": {
+        "icp": "pass",
+        "email": "fail",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "unreachable"
+    },
+    {
+      "lead_id": "impact-real-estate-management",
+      "checks": {
+        "icp": "pass",
+        "email": "fail",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "unreachable"
+    },
+    {
+      "lead_id": "tkr-property-services-inc",
+      "checks": {
+        "icp": "pass",
+        "email": "fail",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "unreachable"
+    },
+    {
+      "lead_id": "harlem-property-management",
+      "checks": {
+        "icp": "pass",
+        "email": "fail",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "unreachable"
+    },
+    {
+      "lead_id": "j-m-realty-services-corp",
+      "checks": {
+        "icp": "pass",
+        "email": "fail",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "unreachable"
+    },
+    {
+      "lead_id": "cobble-hill-management",
+      "checks": {
+        "icp": "pass",
+        "email": "fail",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "unreachable"
+    },
+    {
+      "lead_id": "choice-new-york-management",
+      "checks": {
+        "icp": "pass",
+        "email": "fail",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "unreachable"
+    },
+    {
+      "lead_id": "kaled-management-corporation",
+      "checks": {
+        "icp": "pass",
+        "email": "pass",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": true,
+      "channels": [
+        "cruise"
+      ],
+      "followup": false,
+      "blocked_reason": null
+    },
+    {
+      "lead_id": "ra-cohen-associates-inc",
+      "checks": {
+        "icp": "pass",
+        "email": "fail",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "unreachable"
+    },
+    {
+      "lead_id": "sunrise-real-estate-corp",
+      "checks": {
+        "icp": "pass",
+        "email": "fail",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "unreachable"
+    },
+    {
+      "lead_id": "gumley-haft",
+      "checks": {
+        "icp": "pass",
+        "email": "pass",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": true,
+      "channels": [
+        "cruise"
+      ],
+      "followup": false,
+      "blocked_reason": null
+    },
+    {
+      "lead_id": "matthew-adam-properties",
+      "checks": {
+        "icp": "pass",
+        "email": "pass",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": true,
+      "channels": [
+        "cruise"
+      ],
+      "followup": false,
+      "blocked_reason": null
+    },
+    {
+      "lead_id": "blue-owl-management-llc",
+      "checks": {
+        "icp": "pass",
+        "email": "pass",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": true,
+      "channels": [
+        "cruise"
+      ],
+      "followup": false,
+      "blocked_reason": null
+    },
+    {
+      "lead_id": "dawning-real-estate-inc",
+      "checks": {
+        "icp": "pass",
+        "email": "fail",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "unreachable"
+    },
+    {
+      "lead_id": "dome-property-management-inc",
+      "checks": {
+        "icp": "pass",
+        "email": "fail",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "unreachable"
+    },
+    {
+      "lead_id": "hertz-herson-cpa-llp",
+      "checks": {
+        "icp": "pass",
+        "email": "fail",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "unreachable"
+    },
+    {
+      "lead_id": "lutz-selig-zeronda-cpas-llp",
+      "checks": {
+        "icp": "pass",
+        "email": "fail",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "unreachable"
+    },
+    {
+      "lead_id": "wei-wei-co-llp",
+      "checks": {
+        "icp": "pass",
+        "email": "fail",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "unreachable"
+    },
+    {
+      "lead_id": "baratz-associates",
+      "checks": {
+        "icp": "pass",
+        "email": "fail",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "unreachable"
     }
   ],
   "_engine": {
     "mode": "heuristic-local",
     "blocked_reasons": {
       "icp": 412,
-      "unreachable": 368,
+      "unreachable": 386,
       "compliance": 2
     },
     "note": "Heuristic gate from deal channels/qual/notes — no live deliverability/identity/consent verification (needs enrichment). Nothing was sent."

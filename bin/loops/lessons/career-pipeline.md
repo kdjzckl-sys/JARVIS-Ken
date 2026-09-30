@@ -1,7 +1,8 @@
 # Lessons
 
-<!-- reflect-artifact: apply-queue.md|55224|20260928190745 -->
+<!-- reflect-artifact: apply-queue.md|44626|20260929190548 -->
 ## Lessons (newest first)
+- [les-00010] helpful=0 harmful=0 seen=2026-09-30 [2026-09-30] When a packet hinges on a near-identical sibling posting, put the discriminator and its consequence at the top of the packet. Name the exact title string to confirm and the exact result if it differs. Amex shows this: "Confirm the title reads '2027 Sophomore Finance'. If it reads '2027 Finance' without the word Sophomore, it is the sibling requisition, it closes the same night, and he is not eligible for it." Every other check in the queue is about the deadline or link being live, and none of them would catch a live link to the wrong requisition.
 - [les-00009] helpful=0 harmful=0 seen=2026-09-28 [2026-09-28] Churchill (real death): a control search on TIAA's own index for `"Portfolio Analytics"` returned 11 live matches, and this requisition wasn't among them.
 - [les-00008] helpful=0 harmful=0 seen=2026-09-20 [2026-09-20] When a static employer eligibility filter is scored once and cached (e.g. `eligible: no` on a requisition ID), a lookalike requisition posted by the same employer on the same day for the same role can silently absorb that filing while itself never being enumerated - the fix demonstrated here is to key eligibility scoring on requisition ID, not on employer+role name, whenever an employer is suspected of running parallel class-year tracks of one programme.
 - [les-00007] helpful=0 harmful=0 seen=2026-09-18 [2026-09-18] A packet's own inline countdown restated a duration that was frozen at draft time and silently diverged from the always-current table above it - the fix wasn't to sync the two, but to delete the duration from the packet body entirely and leave only the close DATE (non-decaying) there, with the sole time-remaining figure computed once in the table.

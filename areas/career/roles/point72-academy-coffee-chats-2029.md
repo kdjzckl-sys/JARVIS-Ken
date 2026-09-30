@@ -19,6 +19,7 @@ source_urls:
 lead_urls: []
 crm_link: areas/network/contacts/reha-tutuncu.md
 packet: drafted
+resume_as_of: 2026-09-22
 cv_variant: "BUYSIDE-SELLSIDE"
 ats: "pass (2026-09-15)"
 reviewed: 2026-09-15
@@ -202,3 +203,4 @@ the Hall Street Fund committee work than from door-to-door reps, and the page ha
   action. Live content confirmed at the new host (HTTP 200, 106,316 bytes) and on Greenhouse's own
   board API (`updated_at 2026-09-15T17:33:58-04:00`, title unchanged verbatim). `apply_url` moved to
   the canonical host. **Posting unchanged, eligibility unchanged, no deadline.**
+- 2026-09-30 - re-verified: Greenhouse API 8730093002 HTTP 200, live. Sweep TimeoutError was transient.

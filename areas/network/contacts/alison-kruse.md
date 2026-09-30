@@ -160,6 +160,7 @@ Hall Alumni Board, **class of '15, tie SOURCED with a class year on a Seton Hall
 new contact — **this file already existed and was already overdue (`next_touch: 2026-09-14`).**
 
 ## Touchpoints
+- 2026-09-30 — Currency check (daily pass): STILL-CURRENT. FINRA BrokerCheck public API: CRD 6564015, Active, BofA Securities, Inc. (New York). Draft sends as written.
 
 - 2026-09-11 — **First-touch draft written, 257 characters (`len()`-derived).**
   Retired the "wait for Reddy's reply" precondition — `sends_ever: 0`

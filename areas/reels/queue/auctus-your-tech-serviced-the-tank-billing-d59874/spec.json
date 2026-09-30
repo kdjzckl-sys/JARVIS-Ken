@@ -1,0 +1,21 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "Your tech serviced the tank. Billing never closed.",
+  "stat": {
+    "value": "Serviced ≠ Invoiced",
+    "label": "Completed tank service visits matched to a closed invoice",
+    "imagePrompt": "dark cinematic large commercial aquarium at night, glowing blue tank light, service equipment and clipboard on a stand nearby, moody, no faces, minimal"
+  },
+  "outro": "Comment the last tank visit that got serviced but never billed. I'll send the service-log trigger, the invoice match, and the agent that runs it. (//tankgap)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought they had a churn problem. They had a service-to-invoice seam.\nThe tech closes the visit the moment the water tests clean, not at the office's month-end billing run. Someone closes that client's invoice seven visits running, for the same regional restaurant group's lobby tanks, and the visit was never missing — it was logged and sitting in the same tech's service app the whole time, and the water-test log never got any less clear.\n→ @auctussystemsandops (//tankgap)",
+  "hashtags": [
+    "#aquariumservice",
+    "#aquariummaintenance",
+    "#opsautomation",
+    "#agenticAI",
+    "#fieldservice"
+  ]
+}

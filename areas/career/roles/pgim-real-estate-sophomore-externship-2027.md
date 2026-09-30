@@ -18,6 +18,7 @@ source_urls:
 lead_urls: []
 crm_link: ""
 packet: drafted
+resume_as_of: 2026-09-22
 cv_variant: "BUYSIDE-SELLSIDE"
 ats: "pass (2026-09-22) - RE-RUN ON THE VARIANT ACTUALLY ATTACHED (prior verdict was FINANCE.pdf, 2026-09-10). BUYSIDE-SELLSIDE hard checks all green, exit 0: text layer 5,490 chars over 1 page, all four contact fields parse, section order intact. Coverage 33.3% of top-30 - RECORDED HONESTLY, this is DOWN from 40.0% on FINANCE. Coverage is a report, never a routing input; profile.yml and cv_route.py are authoritative, and the FINANCE page stopped being the general finance page at the 2026-09-18 niche split. Noted rather than used to argue a re-route. argus modeling, property valuation and cash flow remain genuine misses, deliberately not patched. Posting text: areas/career/postings/pgim-real-estate-externship.txt"
 reviewed: "2026-09-10"

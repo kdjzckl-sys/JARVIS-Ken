@@ -22,6 +22,12 @@
   "new_work_lands_in": "os/auctus/",
   "agents": [
     {
+      "id": "torque",
+      "role": "the OS AI -- its own identity, memory (os/auctus/MEMORY.md) and write walls; Kenneth delegates here",
+      "interactive": true,
+      "interactive_why": "Opened by Kenneth (`torque` in a terminal / the Claude app); never dispatched headlessly."
+    },
+    {
       "id": "rolls",
       "role": "chief of staff -- weekly rollup, steers the worker queues"
     },

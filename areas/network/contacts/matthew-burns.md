@@ -104,6 +104,7 @@ one DM (≤100 words), then stop:
 it. Coffee near 57th and Fifth is the conversion.
 
 ## Touchpoints
+- 2026-09-30 — Currency check (daily pass): STILL-CURRENT. hamlincm.com/about/team retrieved: 'Matthew Burns, CFA Fixed Income Analyst', joined June 2024; mburns@hamlincm.com printed. Draft sends as written.
 
 - 2026-09-02 — Sourced by extro from Hamlin's own team page (seat verbatim, bio inline) and contact page (address). All five gate fields pass. LinkedIn note written, 277 characters by `len()`, staged 2026-09-10, `Prerequisites: NONE`, `Hook expiry: NONE`. No contact made.
 

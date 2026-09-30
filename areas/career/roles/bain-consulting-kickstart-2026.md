@@ -18,6 +18,7 @@ source_urls:
 lead_urls: []
 crm_link: ""
 packet: drafted
+resume_as_of: 2026-09-22
 cv_variant: "MASTER"   # DELIBERATE DIVERGENCE from profile.yml resume.variants[corp-dev]=FINANCE.
                        # cv_route.py check reports this as REVIEW, not MISSING, and it stays.
                        # Reason, measured not asserted: both variants were run through
@@ -185,11 +186,7 @@ If the portal asks for a short background summary rather than a file. All from t
 
 ### Where this sits in the queue, honestly
 
-**Sixth by close date today, and fifth tomorrow.** It closes **2026-10-05**, one day after Goldman.
-The five-item cap is full only because **Churchill occupies slot 1 and closes tonight** — when that
-clears, this enters the live queue automatically on the next `queue_query.py` run.
-
-**It does not need to wait for that.** It is ~10 minutes and it closes in 13 days.
+**Fourth in the live queue as of 2026-09-29**, closes **2026-10-05**, one day after Goldman. ~10 minutes.
 
 ## Log
 - 2026-09-08 — Sourced. Scored **64**, parked at `watch` because the 2025 cycle had closed and the
@@ -211,3 +208,5 @@ clears, this enters the live queue automatically on the next `queue_query.py` ru
   **Deadline, eligibility and format all retrieved verbatim from the live page.** ATS run on MASTER
   (pass, exit 0) with FINANCE as a control (also pass). **`apply_url` set for the first time** —
   this file had an empty one since 09-08.
+- 2026-09-29 — re-verified on Bain's own page: sophomore-only, *"Submit your application by Monday, October 5th at 11:59pm PST"*, registration page HTTP 200. Stale queue-position paragraph (still said Churchill held slot 1) rewritten; nothing else in the packet changed.
+- 2026-09-30 - re-verified bain.com: "Submit your application by Monday, October 5th at 11:59pm PST", unchanged. **cv_variant held at MASTER deliberately** - sweep flags lane corp-dev -> FINANCE, but Consulting Kickstart is a strategy-consulting insight program, not a finance seat; the FINANCE page leads with corp-dev/PE framing and MASTER is the general page. Lane label is the mismatch, not the resume.

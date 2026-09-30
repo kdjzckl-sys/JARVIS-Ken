@@ -20,41 +20,92 @@
   "class": "A",
   "class_reason": "Proprietary Alt. Ego source and product architecture. Never leaves Anthropic.",
   "new_work_lands_in": "os/altego/",
-
   "agents": [
-    { "id": "maybach", "role": "chief of staff -- weekly rollup, steers bugatti/ferrari/midas/pagani" },
-    { "id": "bugatti", "role": "research -- consumer-AI / persona / gamified self-dev landscape and VC" },
-    { "id": "ferrari", "role": "marketing strategy -- GTM, growth loops, competitor teardowns" },
-    { "id": "midas", "role": "marketing execution -- ships the multi-platform drop" },
-    { "id": "pagani", "role": "video production -- free-first generation, Canva/CapCut finish" }
+    {
+      "id": "prism",
+      "role": "the OS AI -- its own identity, memory (os/altego/MEMORY.md) and write walls; Kenneth delegates here",
+      "interactive": true,
+      "interactive_why": "Opened by Kenneth (`prism` in a terminal / the Claude app); never dispatched headlessly."
+    },
+    {
+      "id": "maybach",
+      "role": "chief of staff -- weekly rollup, steers bugatti/ferrari/midas/pagani"
+    },
+    {
+      "id": "bugatti",
+      "role": "research -- consumer-AI / persona / gamified self-dev landscape and VC"
+    },
+    {
+      "id": "ferrari",
+      "role": "marketing strategy -- GTM, growth loops, competitor teardowns"
+    },
+    {
+      "id": "midas",
+      "role": "marketing execution -- ships the multi-platform drop"
+    },
+    {
+      "id": "pagani",
+      "role": "video production -- free-first generation, Canva/CapCut finish"
+    }
   ],
-
   "areas": [
     "areas/alt-ego",
     "areas/reels",
     "areas/content",
     "areas/studio"
   ],
-
   "bins": [
-    { "path": "bin/reels", "what": "the reel factory: draft -> preview -> approve -> render" },
-    { "path": "bin/demo-video", "what": "demo/product video assembly" }
+    {
+      "path": "bin/reels",
+      "what": "the reel factory: draft -> preview -> approve -> render"
+    },
+    {
+      "path": "bin/demo-video",
+      "what": "demo/product video assembly"
+    }
   ],
-
   "loops": [
-    { "id": "altego-content", "operator": "ferrari", "config": "bin/loops/configs/altego-content.loop.json" },
-    { "id": "altego-mobile", "operator": "stark", "config": "bin/loops/configs/altego-mobile.loop.json", "note": "Operated by Forge (stark); owned here -- it ships the Capacitor app, which is Alt. Ego's surface." },
-    { "id": "studio-content-engine", "operator": "pagani", "config": "bin/loops/configs/studio-content-engine.loop.json" }
+    {
+      "id": "altego-content",
+      "operator": "ferrari",
+      "config": "bin/loops/configs/altego-content.loop.json"
+    },
+    {
+      "id": "altego-mobile",
+      "operator": "stark",
+      "config": "bin/loops/configs/altego-mobile.loop.json",
+      "note": "Operated by Forge (stark); owned here -- it ships the Capacitor app, which is Alt. Ego's surface."
+    },
+    {
+      "id": "studio-content-engine",
+      "operator": "pagani",
+      "config": "bin/loops/configs/studio-content-engine.loop.json"
+    }
   ],
-
-  "goals": ["altego-content"],
-
-  "commands": ["prism", "altego", "drop", "growth-loop", "landscape", "positioning", "raise", "reel", "posted", "mobile"],
-
-  "dashboards": ["/reels", "/studio"],
-
-  "scheduled_tasks": ["JARVIS-Agent-Maybach", "JARVIS-Agent-Bugatti", "JARVIS-Agent-Ferrari"],
-
+  "goals": [
+    "altego-content"
+  ],
+  "commands": [
+    "prism",
+    "altego",
+    "drop",
+    "growth-loop",
+    "landscape",
+    "positioning",
+    "raise",
+    "reel",
+    "posted",
+    "mobile"
+  ],
+  "dashboards": [
+    "/reels",
+    "/studio"
+  ],
+  "scheduled_tasks": [
+    "JARVIS-Agent-Maybach",
+    "JARVIS-Agent-Bugatti",
+    "JARVIS-Agent-Ferrari"
+  ],
   "hard_rules": [
     "Kenneth builds the reels himself. Agents support; they do not replace him on camera.",
     "Nothing auto-posts. Every export is published by hand.",

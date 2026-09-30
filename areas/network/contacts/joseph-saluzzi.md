@@ -153,6 +153,7 @@ thing he said, and do **not** convert the reply into a meeting ask on the spot.
 date in any reply-triggered text — standing rule 2.)*
 
 ## Touchpoints
+- 2026-09-30 — Currency check (daily pass): STILL-CURRENT. FINRA BrokerCheck public API: CRD 1806970, Active, Themis Trading LLC (Chatham). Draft sends as written.
 
 - 2026-08-31 — **RE-DATED. Send moves 2026-08-25 → 2026-09-08.** Fourteen days overdue. **Nothing else changed, and nothing else needed to.** Every claim in the body is biographical (nine years running equity sales and trading at Instinet, the market-structure research seat, Chatham NJ), the file already carried `Hook expiry: NONE`, and every follow-up window is written relative to the send moment rather than as an absolute date — so the follow-ups re-dated themselves. Cheapest reschedule on the board, by construction. No contact made.
 - 2026-08-18 — Sourced by extro from Themis Trading's own management page. Title, bio and plaintext email all retrieved first-party in a single fetch. Two additional partners recorded and deliberately not entered under the one-door rule. Sal Arnuk attribution refused as unsupported by the first-party page. No contact yet.

@@ -41,6 +41,178 @@ Never guess an email. Never invent a class year.
 
 ---
 
+## 2026-09-30 — TWO VERIFIED FROM A NEW VEIN (firm-hosted 2B supplements), BOTH WEALTH SEATS; THE TWO BEST UNDRAFTED MARKETS SEATS ARE NOW DRAFTED
+
+**Binding constraint, stated once: `grep -c 'status:[ ]se[n]t'` = 0. Column-form tally across the whole file: **55 `drafted` / 26 `sourced` / 0 `sent` before this run → 57 / 26 / 0 after** (Khalil and Motta move
+to `drafted`; Weidner and Pecoraro enter as `sourced`).
+Tenth consecutive week with nothing sent.** Since 09-21, three more send dates went by with nothing sent: **BT (Reddy) Tue 09-22, BI (Mancini) Thu 09-24, BU
+(Harnischfeger) Tue 09-29.** Under the 2026-09-03 stop rule, **none of them is re-dated.**
+
+### NET-NEW VERIFIED: TWO. Both are wealth seats (tier 3), both came from one new vein, and one is 15 minutes from campus.
+
+| Name | Firm | Seat | SHU tie | Status | Last touch | Next touch | Source |
+|---|---|---|---|---|---|---|---|
+| **Jerry Weidner, CFA** — net-new verified 2026-09-30 | **Wilmington Trust, N.A.** (M&T Bank) — supplement lists him at **350 Fore Street, Portland, ME**; supervised under both Wilmington Trust Investment Management, LLC and Wilmington Trust Investment Advisors, Inc. | **Vice President — Wealth Investment Advisor**, 2022–present. Prior: **Client Portfolio Manager, People's United Bank, 2019–2022**; **JPMorgan Asset Management, 2010–2019** (nine years; the role title is not printed). **Seat honesty: tier 3 (wealth), remote-capable only, not NJ/NY.** His nine years at JPMAM make him more useful than the title suggests | **B.A., Finance, Seton Hall University. PRINTED by the firm** in its own Form ADV Part 2B. **Year of birth 1987, PRINTED.** **Approximate class year ~2009–2010, DERIVED, NOT PRINTED:** born 1987, first employer JPMAM from 2010. Two firm-printed anchors that agree, which is stronger than the single joined-in anchor behind Harnischfeger or Mak. **NO DRAFT ASSERTS A YEAR** | sourced | — | Not drafted this run (see below). Cheapest fit: a **30-min Zoom on the buy-side-to-wealth path**, spring 2027 | https://www.wilmingtontrust.com/content/dam/wtb-web/sec-filings/wtia-form-adv-part-2b-supplement.pdf (dated **18 Aug 2026**) · also https://www.wilmingtontrust.com/content/dam/wtb-web/sec-filings/wtim-sma-program-adv-part2b-biological-supplement.pdf (dated **6 Aug 2026**) |
+| **Joseph R. Pecoraro, CFP** — net-new verified 2026-09-30 | **Beacon Pointe Advisors, LLC** — **47 Maple Street, Suite 306, Summit, NJ 07901** (the Summit office; corporate HQ Newport Beach, CA). **About 15 minutes from campus, the second-closest verified seat in the CRM after PGIM Newark** | **Wealth Advisor, 2020–present**; also Agent, Beacon Pointe Insurance Services, 2023–present. CFP. **Seat honesty: tier 3 (wealth/planning). Not a markets seat.** He is here for geography: he is close enough to walk into the trading room | **BS, Business Administration, Finance, Seton Hall University. PRINTED by the firm** in its Part 2B (revised **June 2026**). **Year of birth 1991, PRINTED.** **Approximate class year ~2013, band ~2012–2014, DERIVED FROM THE BIRTH YEAR ALONE, NOT PRINTED.** The 2B lists only 2020 onward, so there is no career-start anchor. **This is the weakest derivation of the two and is flagged as such. NO DRAFT ASSERTS A YEAR** | sourced | — | Not drafted this run. Best future use: **one in-person seat on a spring 2027 careers-night or networking night**, once a room exists. He is the cheapest "yes, I'll come to campus" in the file | https://beaconpointe.com/wp-content/uploads/2026/06/B011_NYNJ_ADV2B_06292026.pdf |
+
+**How the year was handled.** This is the 2026-09-21 working standard, not a new one. A class year is accepted when it is **derived from an anchor the
+firm itself printed**, the band is written into the row, and **no draft asserts it**. Weidner has two printed anchors that agree (birth year and first employer).
+Pecoraro has one (birth year). **Neither row relies on a search-engine assertion, a regulator record, or a surname match.**
+
+### THE VEIN: firm-hosted and sponsor-hosted Form ADV Part 2B supplements. Three sponsor directories now have real indexes, where before they had filename guesses.
+
+The 2026-09-03 block said the wirehouse ADV repositories could only be worked by **guessing filenames**, and named UBS, Wells Fargo and Merrill as
+unprobed. This run found **three directories with published indexes** and worked them in full:
+
+| Directory | Files | Seton Hall hits | Verdict |
+|---|---|---|---|
+| **Wilmington Trust's own 2B supplements** (WTIM SMA Program, WTIA; 3 editions, Oct 2025 to Aug 2026) | 3 PDFs, ~31 supervised persons each | **1: Weidner** | **Found by one search result. It prints YEAR OF BIRTH for every person, which is what makes the vein useful.** Closed |
+| **Beacon Pointe Advisors**, all offices, via the WordPress media API (`/wp-json/wp/v2/media?search=ADV2B`) | **361 files → latest per office → 60 office supplements**, 1.8M chars | **2 hits: Pecoraro (Summit NJ), plus one trap (below)** | **Closed.** The same API trick worked on `blogs.shu.edu` on 09-18. **It works on any RIA that uploads 2Bs to WordPress.** Re-run it only against new upload dates |
+| **Baird's other-manager ADV directory** (`bairdwealth.com/careers-and-more/retailinvestor/other-manager-adv-brochures/`) | **29 manager ADVs/2Bs**, including AllianceBernstein, Allspring, Franklin, Loomis, **Neuberger**, Nuveen, PIMCO, Parametric, Kayne | **0** | **Closed.** Neuberger, which no sitemap could reach on 09-21, is now closed at the 2B level for its SMA teams |
+| **Chase / J.P. Morgan single-manager-strategies index** (`chase.com/personal/investments/advisory-program/single-manager-strategies`) | **51 manager ADVs**, a real index replacing the 09-03 filename probe | **1: James P. Cullen, already banked** (Schafer Cullen 2B, "born 1938") | **Closed.** The known positive came back, which means the method works; it simply has no new names |
+
+**THE TRAP, and it is a new costume for the affiliate trap: `Seton Hall Preparatory School`.** Beacon Pointe's Roseland, NJ supplement prints
+*"Full-Time Student, Seton Hall Preparatory School, 2018–2022"* for an Associate Wealth Advisor whose degree is from **Elon University**. `grep -i
+"seton hall"` matches it. **He is not a Seton Hall University alumnus and is not recorded as a lead.** Seton Hall Prep is in West Orange, next to
+campus, so NJ firms will keep printing it. **Every future grep hit is checked for "Preparatory" before it is read as a tie.**
+
+### SURFACES CLOSED THIS RUN (clean negatives, content verified each time rather than assumed)
+
+| Surface | Bios | SHU | Note |
+|---|---|---|---|
+| **MetLife Investment Management** (Whippany NJ), `metlife.com/investments/global/about-us/leadership/` via sitemap | **212** | **0** | Server-rendered. Positive control: bios print full education (e.g. Michigan / Columbia). A real zero |
+| **Nuveen** (NYC), `nuveen.com/en-us/about-us/<name>` via sitemap | **266** | **0** | Server-rendered, education printed. Real zero |
+| **Invesco** US `our-people` via sitemap | **115** | **0** | Server-rendered. Real zero |
+| **Focus Partners Wealth**, `focuspartners.com/people/` via sitemap | **1,314** | **1: Salotti → `unverified.md`** | 337 pages returned HTTP 429 on the first pass. **All 337 were re-fetched slowly with 0 errors and 0 new hits.** `wealth.focuspartners.com` is the same roster. Focus publishes only its 2A; its 2Bs are per-client, so no year is available for Salotti |
+| **Wealthspire Advisors** (NYC), `our-team` via sitemap | **373** | **0** | Real zero |
+| **Cerity Partners** (NYC, NJ offices), `team/` via sitemap | **1,601 enumerated** | **NOT CLOSED** | **Aborted.** The first 301 fetches **all timed out** (30s cap) on ~1.5MB pages under 12 threads, which looks like throttling. Two individual pages rendered fine in the positive control (e.g. *"BA in Finance from Siena College"*). **A timeout is not a negative.** Re-run single-threaded with a longer timeout |
+| **StoneX Prime Services**, meet-the-team (Khalil's own page family) | **26** | **only Khalil (banked)** | Cloudflare blocks curl; read through WebFetch. Most leadership bios print **no education at all**, so this is a **weak** zero, not a strong one |
+| **PGIM US biography sitemap, diffed against the 09-21 snapshot** | **503** | **no bios added or removed** | Horbacz is not in the US sitemap and was not in it on 09-21 either. His only live URL is a JS-shell `borrower` path, so **his current seat still cannot be read. Not promoted** |
+| Phrase-first search ("graduated from Seton Hall University" + seat) | — | — | **Ninth documented failure.** It surfaced eight bio pages (Invesco, BMO, Chevy Chase Trust, Focus, Clearstead, HB Wealth, Outset, twst). **On primary read, NONE of them prints "Seton Hall"**, or they 404. The search engine's summaries claimed ties that are not on the page. Refused, and none recorded |
+
+### WHAT WAS DRAFTED: BV (Khalil) and BW (Motta). Both were flagged "draft next run" by the 09-21 run. They are the two best-matched undrafted seats in the file.
+
+**Why these two and not today's finds.** The pipeline does not need more names. It needs one reply. Khalil and Motta are **tier 1**: a discretionary
+global-macro trader and a securitized-products PM who also trades. Weidner and Pecoraro are **tier 3**. A first reply from a markets seat is worth more
+to the fund than one from a wealth seat, and both drafts are just as cheap to send. **No event on `events.md` is live.** The room is still unbooked,
+the panel lane is suspended and the judge lane is closed. So both asks are the standing **30-minute alumni Zoom**, which depends on no room and no date.
+
+**The one-first-touch-per-week rule stays suspended** (09-21 ruling: suspended until a `sent` status exists). Both dates are still spaced a week apart,
+because that costs nothing.
+
+---
+
+### DRAFT BV — Joseph Khalil · StoneX Financial Inc., Global Macro Trading · COLD FIRST TOUCH
+
+- **Channel:** LinkedIn connection note. **272 / 300 characters**, counted with `len()`. **No email is published for him, so none will be constructed.**
+- **Send:** **Tue 2026-10-06.**
+- **Event:** Hall Street Fund 30-minute alumni Zoom. **Thu Oct 22 or Tue Oct 27, 6:00pm ET**, 30 minutes.
+- **Who's in the room:** **two** Hall Street Fund analysts. Kenneth plus one named analyst goes in the post-acceptance message.
+- **Why him, in one line:** a **Seton Hall B.S. in Mathematics**, and he took it to discretionary macro at **Soros, Graham and Laurion**. Kenneth is a
+  Mathematical Finance major writing on behalf of a fund, and **this is the only discretionary global-macro trading seat in the CRM.**
+- **Fallback (cheaper yes):** **15 minutes**, in the note itself ("15 works too").
+- **The out:** *"No is fine."*
+- **Follow-up trigger:** no acceptance or reply by **Tue 2026-10-27** → send **BV2** (188/300). Nothing by **Tue 2026-11-17** → `quiet`, next touch spring 2027.
+- **Freshness check before send:** confirm he is still on `stonex.com/en-us/business/prime-services/meet-the-team/`.
+
+```
+Joseph - Kenneth Lionel, analyst and PM at the Hall Street Fund, Seton Hall's student investment fund. You took a Seton Hall math degree to macro trading at Soros and Graham. 30 min on Zoom with two of our analysts, Thu Oct 22 or Tue Oct 27, 6pm? 15 works too. No is fine.
+```
+
+**BV-A — the message after he accepts (LinkedIn message, no character cap; send within 48h of acceptance):**
+
+```
+Joseph - thanks for connecting.
+
+The ask, concretely: 30 minutes on Zoom, Thursday Oct 22 or Tuesday Oct 27 at 6:00pm ET, whichever is easier, or another evening that week. It would be me and one other Hall Street Fund analyst. We run an equity long-only book against the S&P 500 and report to the University's Board of Regents twice a year. Nobody in the room has ever sized a macro trade, which is exactly why we're asking you.
+
+One question we'd bring: how you decide position size when a macro view and the tape disagree.
+
+If 30 minutes is too much, 15 works, or a two-line answer to that question by message. If it's a no, that's completely fine. Thank you either way.
+
+Kenneth Lionel
+Equity Research Analyst & Portfolio Manager, Hall Street Fund
+Stillman School of Business, Seton Hall University
+```
+
+**BV2 — follow-up. LinkedIn, 188 / 300. Send Tue 2026-10-27 only if BV is unanswered.**
+
+```
+Joseph - one follow-up on the 30-minute Zoom with two Hall Street Fund analysts. 15 minutes any evening in November works too. If now is the wrong time, I will ask once more in the spring.
+```
+
+**What BV does NOT say.** No class year: his band (~2006–2010) is the widest in the file. No AUM (the $155k vs $630k conflict is unresolved). No terminal
+count, no headcount. It says **"a Seton Hall math degree"**, not "B.S. Mathematics '08". The degree is printed by his employer; the year is not.
+
+---
+
+### DRAFT BW — Scott J. Motta, CFA, FRM · PGIM Fixed Income, Securitized Products, Newark · COLD FIRST TOUCH
+
+- **Channel:** LinkedIn connection note. **266 / 300 characters.** No email is published on his PGIM page, so none will be constructed. That is the 09-21
+  guardrail: the `firstname.lastname@pgim.com` pattern appears only on PGIM *Real Estate* pages and is not to be extended.
+- **Send:** **Tue 2026-10-13.**
+- **Event:** Hall Street Fund 30-minute alumni Zoom. **Thu Oct 29 or Tue Nov 3, 6:00pm ET**, 30 minutes.
+- **Who's in the room:** **two** Hall Street Fund analysts.
+- **Why him, in one line:** he **trades ABS and non-agency mortgages as well as managing them**, and his page's header calls the seat *"Credit Portfolio
+  Manager, Securitized Products."* He is a **double Seton Hall alumnus** (BA/MBA joint degree) sitting at 655 Broad Street, about 20 minutes from campus.
+  **The fund has never had a structured-credit book explained to it by someone who runs one.**
+- **Fallback (cheaper yes):** 15 minutes, in the note. **The bigger version is held back:** a **half-day Pathfinder desk visit for two analysts at 655
+  Broad Street** goes in the *second* message, and only if he engages. Same rule as BU.
+- **The out:** *"No is fine."*
+- **Follow-up trigger:** no reply by **Tue 2026-11-03** → **BW2** (187/300). Nothing by **Tue 2026-11-24** → `quiet`, next touch spring 2027.
+
+> **PGIM ONE-NOTE LOCK. Kenneth sends BU (Harnischfeger) OR BW (Motta), and not the second one until the first has either a reply or a `quiet`.**
+> BU's Tue 09-29 date passed unsent and is **not re-dated** (stop rule). So in practice: **if BU was never sent, BW is the PGIM first touch**. If Kenneth
+> did send BU, hold BW until BU resolves. **Two cold notes landing on one Newark desk in the same fortnight read as a mail merge, because that is what they are.**
+
+```
+Scott - Kenneth Lionel, analyst and PM at the Hall Street Fund, Seton Hall's student investment fund. You trade ABS and non-agency mortgages at PGIM, 20 min from campus. 30 min on Zoom with two of our analysts, Thu Oct 29 or Tue Nov 3, 6pm? 15 works too. No is fine.
+```
+
+**BW-A — the message after he accepts (LinkedIn message; send within 48h of acceptance):**
+
+```
+Scott - thanks for connecting.
+
+The ask, concretely: 30 minutes on Zoom, Thursday Oct 29 or Tuesday Nov 3 at 6:00pm ET, or another evening that week. It would be me and one other Hall Street Fund analyst. We run an equity long-only book against the S&P 500 and report to the University's Board of Regents twice a year. None of us has ever looked inside a securitized-products book, and you both trade and manage one.
+
+One question we'd bring: what you look at first when a non-agency deal reprices and the collateral hasn't changed.
+
+If 30 minutes is too much, 15 works. If it's a no, that's completely fine. Thank you either way.
+
+Kenneth Lionel
+Equity Research Analyst & Portfolio Manager, Hall Street Fund
+Stillman School of Business, Seton Hall University
+```
+
+**BW-B — only if the Zoom happens and goes well (the Pathfinder ask, the expensive one, earned rather than opened with):**
+
+```
+Scott - thank you again for Tuesday. One bigger ask, and a no costs nothing: Seton Hall's Pathfinder program runs half-day job shadows. If PGIM allows it, two of our analysts would value a half day at 655 Broad Street this spring, any date that suits the desk. Pathfinder handles the paperwork.
+```
+
+**BW2 — follow-up. LinkedIn, 187 / 300. Send Tue 2026-11-03 only if BW is unanswered.**
+
+```
+Scott - one follow-up on the 30-minute Zoom with two Hall Street Fund analysts. 15 minutes any evening in November works too. If now is the wrong time, I will ask once more in the spring.
+```
+
+**What BW does NOT say.** No class year (derived ~2000/~2001, not printed). No AUM, no terminal count, no headcount. It doesn't mention Harnischfeger or
+say "your colleague". A cold note that names a colleague implies a relationship that does not exist.
+
+---
+
+### NOT DRAFTED THIS RUN, AND WHY
+
+- **Weidner, Pecoraro:** tier 3. They go in the queue behind every tier-1 and tier-2 name. **Pecoraro is earmarked for the first in-person
+  networking night that has a booked room**, because Summit is 15 minutes away.
+- **Mak (PGIM EM debt):** PGIM one-note lock. He is the third PGIM name and waits until BU or BW resolves.
+- **The lapsed sends (BT, BI, BU):** not re-dated, not rewritten. The stop rule stands.
+
+**Auctus / Alt. Ego:** nothing in either draft, and nothing in any row.
+
+---
+
 ## 2026-09-21 — THE GATE HELD, A NEW DISCOVERY METHOD OPENED, AND THE QUEUE'S OWN ORDERING RULE IS NOW WHAT BLOCKS THE WARMEST NAME IN THE FILE
 
 **Stop rule re-tested, both forms, before anything was written. `grep -c 'status:[ ]se[n]t'` → 0 (exit 1). Column-form `awk`
@@ -263,8 +435,8 @@ Kenneth sending BT on Tuesday.**
 |---|---|---|---|---|---|---|---|
 | **Johnny Mak** — net-new verified 2026-09-21 | **PGIM** (Prudential Financial's asset-management arm) — Prudential Tower, **655 Broad Street, Newark NJ**; the closest verified seat in this CRM to campus | **Executive Director and Portfolio Manager, PGIM Credit — Emerging Markets Debt team.** Regional portfolio manager for **Non-Japan Asia**, responsible for analysis and management of **hard- and local-currency EM debt**, and portfolio manager for the EM sleeves of multi-sector and insurance portfolios. Previously an analyst in the Portfolio Analysis Group for EM and non-dollar fixed income — trade strategy, risk analysis, performance attribution. **TITLE CONFLICT ACROSS THE FIRM'S OWN PAGES, LOGGED NOT RESOLVED:** the `/intermediary/` page actually read this run prints *"Executive Director and Portfolio Manager … PGIM Credit"*; a search surface quotes a `/fixed-income/` variant as *"Principal and portfolio manager … PGIM Fixed Income."* **The page that was read is the one recorded. Re-check the title in the week of send.** | **B.S. Finance, with a focus on Asian Studies and International Business, Seton Hall University — PRINTED by the employer.** **Approximate class year ~1997 — DERIVED, NOT PRINTED:** the same page prints *"Mr. Mak joined the Firm in 1997"*, and the first role recorded is an analyst track. One step off a printed employment anchor — the Saltaformaggio handling. **NO DRAFT ASSERTS A YEAR** | sourced | — | **NOT drafted this run, deliberately** — one net-new cold touch was the cap and it went to Harnischfeger on geography. **Most senior of the three undrafted PGIM seats; draft next run** | https://www.pgim.com/us/en/intermediary/about-us/biographies/investments/johnny-mak |
 | **Andrew Harnischfeger, CFA** — net-new verified 2026-09-21 | **PGIM Fixed Income** — Prudential Tower, **655 Broad Street, Newark NJ** | **Vice President and Portfolio Manager, Agency MBS Team**, where he *"actively trades and manages the MBS exposures across our client portfolios."* Previously an Associate in the Portfolio Analysis Group running a team of four analysts supporting the **U.S. Rates and Securitized Products Team** — daily risk and portfolio-management analysis and performance attribution, multi-sector focus; also supported the **relative-value hedge funds**. **A seat that both trades and manages risk — the fund's #1 target band** | **B.S. Finance, Seton Hall University — PRINTED by the employer.** **Approximate class year ~2007 — DERIVED, NOT PRINTED:** the page prints *"He joined the Firm in 2007"* and the first role recorded is an analyst-support/Associate track. **Honest band ~2005–2007. NO DRAFT ASSERTS A YEAR** | drafted | — | Kenneth to send (**Draft BU** — cold first touch, 30-min Zoom with two analysts, **LinkedIn 286/300**, **Tue 2026-09-29**; **BU2** 141/300 **Tue 2026-10-20**; `quiet` **Tue 2026-11-10**). Pathfinder half-day desk visit is the **second-message fallback, not in the note.** **Re-check firm and title in the week of send** | https://www.pgim.com/us/en/institutional/about/biographies/fixed-income/andrew-harnischfeger-cfa |
-| **Scott J. Motta, CFA, FRM** — net-new verified 2026-09-21; **DOUBLE ALUMNUS** | **PGIM Fixed Income** — Prudential Tower, **655 Broad Street, Newark NJ** | **Vice President, Securitized Products Team** — responsible for **Asset-Backed Securities (ABS) and non-agency mortgage portfolio management *and trading*.** Prior to that, **student-loan ABS credit research**. The firm's own page-header seat line reads **"Credit Portfolio Manager, Securitized Products."** **Portfolio management, trading and credit research in one chair — tiers 1 and 2 simultaneously, and the best structural match in this CRM to what a Hall Street analyst actually does** | **B.A. Political Science *and* M.B.A. Finance, both with honours, through Seton Hall's BA/MBA joint-degree programme — PRINTED by the employer.** **Approximate class year ~2000 (B.A.) / ~2001 (M.B.A.) — DERIVED, NOT PRINTED:** the page prints *"joined the team in 2007 following six years working in other roles in Fixed Income and the Firm"* → a firm start of ~2001, which a joint BA/MBA closes immediately before. **NO DRAFT ASSERTS A YEAR** | sourced | — | **NOT drafted this run, deliberately** (one-net-new cap). **Best-matched undrafted seat in the file. Draft next run** | https://www.pgim.com/us/en/institutional/about/biographies/fixed-income/scott-motta-cfa-frm |
-| **Joseph Khalil** — net-new verified 2026-09-21; **TRIPLE ALUMNUS** | **StoneX Financial Inc.** (StoneX Group, New York) — **FINRA CRD 7611336, `bc_scope` Active, current employment STONEX FINANCIAL INC.**, first registration 2022-09-05. Firm and seat corroborated by a regulator record *and* by the firm's own page | **Global Macro Trading, StoneX Prime Services.** The firm's own page: *"an experienced macro trader with over 12 years of buyside experience … held several senior trading roles globally (in New York and Hong Kong), including a number of years at **Soros**, **Laurion Capital**, and **Graham Capital** … expertise across fixed income, currencies, commodities, and equities."* Series 7, 3, 63 and 57; Financial Engineering Graduate Certificate, Stevens Institute. **The only discretionary global-macro trading seat in this CRM** | **B.S. Mathematics, M.B.A. Finance, *and* M.A. Diplomacy and International Relations — all three from Seton Hall University, all three PRINTED by the employer.** Three printed degrees is the strongest tie evidence in the file. **Approximate class year: band ~2006–2010 — DERIVED, NOT PRINTED, AND THE WIDEST BAND IN THIS FILE.** The only anchors are an *undated* *"over 12 years of buyside experience"* and a 2022 first registration that post-dates the buy-side career; there is **no printed birth year and no printed joined-in date.** **FLAGGED: the weakest year field in the CRM. NO DRAFT MAY ASSERT A YEAR, and one question from Kenneth closes it.** **The B.S. Mathematics is Kenneth's own degree family and is the single best "why them" hook in the file** | sourced | — | **NOT drafted this run.** Tier 1 on seat. **Draft next run unless the year band is challenged first** | https://www.stonex.com/en-us/business/prime-services/meet-the-team/joseph-khalil/ · https://api.brokercheck.finra.org/search/individual?query=joseph%20khalil&wt=json |
+| **Scott J. Motta, CFA, FRM** — net-new verified 2026-09-21; **DOUBLE ALUMNUS** | **PGIM Fixed Income** — Prudential Tower, **655 Broad Street, Newark NJ** | **Vice President, Securitized Products Team** — responsible for **Asset-Backed Securities (ABS) and non-agency mortgage portfolio management *and trading*.** Prior to that, **student-loan ABS credit research**. The firm's own page-header seat line reads **"Credit Portfolio Manager, Securitized Products."** **Portfolio management, trading and credit research in one chair — tiers 1 and 2 simultaneously, and the best structural match in this CRM to what a Hall Street analyst actually does** | **B.A. Political Science *and* M.B.A. Finance, both with honours, through Seton Hall's BA/MBA joint-degree programme — PRINTED by the employer.** **Approximate class year ~2000 (B.A.) / ~2001 (M.B.A.) — DERIVED, NOT PRINTED:** the page prints *"joined the team in 2007 following six years working in other roles in Fixed Income and the Firm"* → a firm start of ~2001, which a joint BA/MBA closes immediately before. **NO DRAFT ASSERTS A YEAR** | drafted | — | Kenneth to send (**Draft BW**, 2026-09-30 — cold first touch, 30-min Zoom with two analysts, **LinkedIn 266/300**, **Tue 2026-10-13**; **BW2** 187/300 **Tue 2026-11-03**; `quiet` **Tue 2026-11-24**). **PGIM ONE-NOTE LOCK: BU (Harnischfeger) or BW, never both open at once** — see the 2026-09-30 block. Page re-read 2026-09-30: title and bio unchanged | https://www.pgim.com/us/en/institutional/about/biographies/fixed-income/scott-motta-cfa-frm |
+| **Joseph Khalil** — net-new verified 2026-09-21; **TRIPLE ALUMNUS** | **StoneX Financial Inc.** (StoneX Group, New York) — **FINRA CRD 7611336, `bc_scope` Active, current employment STONEX FINANCIAL INC.**, first registration 2022-09-05. Firm and seat corroborated by a regulator record *and* by the firm's own page | **Global Macro Trading, StoneX Prime Services.** The firm's own page: *"an experienced macro trader with over 12 years of buyside experience … held several senior trading roles globally (in New York and Hong Kong), including a number of years at **Soros**, **Laurion Capital**, and **Graham Capital** … expertise across fixed income, currencies, commodities, and equities."* Series 7, 3, 63 and 57; Financial Engineering Graduate Certificate, Stevens Institute. **The only discretionary global-macro trading seat in this CRM** | **B.S. Mathematics, M.B.A. Finance, *and* M.A. Diplomacy and International Relations — all three from Seton Hall University, all three PRINTED by the employer.** Three printed degrees is the strongest tie evidence in the file. **Approximate class year: band ~2006–2010 — DERIVED, NOT PRINTED, AND THE WIDEST BAND IN THIS FILE.** The only anchors are an *undated* *"over 12 years of buyside experience"* and a 2022 first registration that post-dates the buy-side career; there is **no printed birth year and no printed joined-in date.** **FLAGGED: the weakest year field in the CRM. NO DRAFT MAY ASSERT A YEAR, and one question from Kenneth closes it.** **The B.S. Mathematics is Kenneth's own degree family and is the single best "why them" hook in the file** | drafted | — | Kenneth to send (**Draft BV**, 2026-09-30 — cold first touch, 30-min Zoom with two analysts, **LinkedIn 272/300**, **Tue 2026-10-06**; **BV2** 188/300 **Tue 2026-10-27**; `quiet` **Tue 2026-11-17**). Still listed on StoneX Prime Services' live team page 2026-09-30. **NO DRAFT ASSERTS A YEAR** | https://www.stonex.com/en-us/business/prime-services/meet-the-team/joseph-khalil/ · https://api.brokercheck.finra.org/search/individual?query=joseph%20khalil&wt=json |
 | Jim O'Brien | Napier Park Global Capital (a First Eagle company) | Senior Managing Partner; prior 19 yrs Morgan Stanley Fixed Income — MD, co-head Global Corporate Credit, head of Global Cash Corporate Trading, head of Global Credit Research | B.S. Finance, '82 | sourced | — | route via Stillman, not cold | https://www.shu.edu/business/alumni-jim-obrien.html |
 | Cheryl Glory | Morgan Stanley | Managing Director | B.S., '91 | drafted | — | Kenneth to send (see drafts) | https://www.shu.edu/business/capital-markets-colloquium.html |
 | Alison Kruse | Bank of America | Director, Sustainable Banking Solutions Group, Global Corporate & Investment Bank; prior HSBC capital markets / DCM | '15 | drafted | — | Kenneth to send (Draft Q) — **SUPERSEDED 2026-08-10 by the evidence-backed rewrite at the top of this file; send that version** — **upgraded 2026-08-02: sat on Seton Hall's virtual alumni panel, March 13 2026.** Demonstrated recent yes to the exact format the fund sells | https://advancement.shu.edu/about/alumni-board.html · https://www.shu.edu/leadership/news/the-buccino-leadership-institute-connects-students-with-alum.html |

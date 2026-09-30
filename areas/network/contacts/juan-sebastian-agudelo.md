@@ -142,6 +142,7 @@ means to a different end.
 touch no earlier than 12 weeks out, different hook.
 
 ## Touchpoints
+- 2026-09-30 — Currency check (daily pass): UNVERIFIABLE for 2026. Latest dated public source is still the 2025-10-23 Business Wire appointment release (MD, Institutional Capital Raising, Core Spaces); no BrokerCheck registration. No contrary signal.
 
 - 2026-09-15 — **First-touch draft written, 256 characters (`len()`-derived).** Channel resolved to LinkedIn name-search (no personal URL on file; SHU inbox is a routed fallback, not the send channel — same finding as `dean-curnutt.md`). One open prerequisite recorded: Kenneth must confirm extro leads before pirate on this contact (unresolved, unlike Reddy). No contact made, nothing sent. Staged send date unchanged (2026-09-21).
 - 2026-07-28 — Sourced by extro from the SHU Alumni Board roster. No contact yet. First touch staged for 2026-09-21.

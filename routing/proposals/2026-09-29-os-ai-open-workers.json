@@ -1,0 +1,158 @@
+{
+  "_what_this_is": "A STAGED routing proposal. It is NOT live. routing/apply.ps1 never reads this directory. Nothing here affects a dispatch until Kenneth ratifies.",
+  "staged": "2026-09-29",
+  "staged_by": "JARVIS (kernel), from Kenneth's call: OS AIs stay on Claude, non-sensitive grunt work goes to open models",
+  "kenneth_call": "2026-09-29 -- asked for every OS on an open-source model; chose 'Claude brain + open workers' after the Class A constraint was laid out. The OS AIs (torque/prism/outcry/anvil/ballast) themselves stay Class A on Claude.",
+  "what_it_changes": "Nine on-demand Class B workloads (two per OS, one for auctus), each routed to the revolver. None is a loop; all are invoked by the OS AI in-session.",
+  "what_it_does_not_change": "No Class A workload moves. The revolver's two gates (class allowlist defaulting to A, egress guard on literal bytes) still decide every firing.",
+  "preconditions": [
+    "The revolver pool is cold until Kenneth runs: node bin/revolver/cli.mjs ratify --commit",
+    "torque:template-variants additionally waits on revolver P1-1 (identity denylist from areas/network/) -- REVOLVER.md: must land before the first Auctus-adjacent workload",
+    "Open: P1-4 rotate GROQ_API_KEY (compromised) before any chamber using it is live"
+  ],
+  "workload": {
+    "torque:template-variants": {
+      "type": "on-demand",
+      "agent": "torque",
+      "os": "auctus",
+      "class": "B",
+      "class_reason": "cold-email template variants written from cohort statistics only -- no lead, firm, person or place",
+      "lane": "revolver",
+      "route": "rev-draft",
+      "status": "staged",
+      "blocked_on": "the egress guard's identity gap (revolver P1-1: company + owner name passes) must be closed before ANY Auctus-adjacent payload -- REVOLVER.md says so explicitly",
+      "staged": {
+        "date": "2026-09-29",
+        "by": "JARVIS",
+        "note": "Never applied. Awaiting Kenneth."
+      }
+    },
+    "prism:hooks": {
+      "type": "on-demand",
+      "agent": "prism",
+      "os": "altego",
+      "class": "B",
+      "class_reason": "hook / caption / title variants for PUBLIC Alt. Ego marketing, from a concept Kenneth already published or approved -- no product source, no user data",
+      "lane": "revolver",
+      "route": "rev-draft",
+      "status": "staged",
+      "staged": {
+        "date": "2026-09-29",
+        "by": "JARVIS",
+        "note": "Never applied. Awaiting Kenneth."
+      }
+    },
+    "prism:landscape": {
+      "type": "on-demand",
+      "agent": "prism",
+      "os": "altego",
+      "class": "B",
+      "class_reason": "summarize PUBLIC competitor pages already fetched (the bugatti split: findings are B, the Alt. Ego implications stay on Claude)",
+      "lane": "revolver",
+      "route": "rev-long",
+      "status": "staged",
+      "staged": {
+        "date": "2026-09-29",
+        "by": "JARVIS",
+        "note": "Never applied. Awaiting Kenneth."
+      }
+    },
+    "outcry:drill": {
+      "type": "on-demand",
+      "agent": "outcry",
+      "os": "career",
+      "class": "B",
+      "class_reason": "generic S&T / IB technical questions and model answers -- never Kenneth's story, resume or a contact",
+      "lane": "revolver",
+      "route": "rev-reason",
+      "status": "staged",
+      "staged": {
+        "date": "2026-09-29",
+        "by": "JARVIS",
+        "note": "Never applied. Awaiting Kenneth."
+      }
+    },
+    "outcry:markets": {
+      "type": "on-demand",
+      "agent": "outcry",
+      "os": "career",
+      "class": "B",
+      "class_reason": "summarize PUBLIC market news already fetched",
+      "lane": "revolver",
+      "route": "rev-draft",
+      "status": "staged",
+      "staged": {
+        "date": "2026-09-29",
+        "by": "JARVIS",
+        "note": "Never applied. Awaiting Kenneth."
+      }
+    },
+    "anvil:pulse": {
+      "type": "on-demand",
+      "agent": "anvil",
+      "os": "forge",
+      "class": "B",
+      "class_reason": "summarize PUBLIC technical sources: docs, RFCs, CVE advisories (vision:pulse, B by construction)",
+      "lane": "revolver",
+      "route": "rev-long",
+      "status": "staged",
+      "staged": {
+        "date": "2026-09-29",
+        "by": "JARVIS",
+        "note": "Never applied. Awaiting Kenneth."
+      }
+    },
+    "anvil:snippet": {
+      "type": "on-demand",
+      "agent": "anvil",
+      "os": "forge",
+      "class": "B",
+      "class_reason": "generic code snippets against public APIs -- never paste repo source, config, keys or paths",
+      "lane": "revolver",
+      "route": "rev-code",
+      "status": "staged",
+      "staged": {
+        "date": "2026-09-29",
+        "by": "JARVIS",
+        "note": "Never applied. Awaiting Kenneth."
+      }
+    },
+    "ballast:learn": {
+      "type": "on-demand",
+      "agent": "ballast",
+      "os": "self",
+      "class": "B",
+      "class_reason": "summarize PUBLIC research on training, nutrition, sleep, philosophy (ford:pulse / playground, B)",
+      "lane": "revolver",
+      "route": "rev-long",
+      "status": "staged",
+      "staged": {
+        "date": "2026-09-29",
+        "by": "JARVIS",
+        "note": "Never applied. Awaiting Kenneth."
+      }
+    },
+    "ballast:template": {
+      "type": "on-demand",
+      "agent": "ballast",
+      "os": "self",
+      "class": "B",
+      "class_reason": "generic program or habit templates -- never Kenneth's weight, lifts, body fat or schedule",
+      "lane": "revolver",
+      "route": "rev-draft",
+      "status": "staged",
+      "staged": {
+        "date": "2026-09-29",
+        "by": "JARVIS",
+        "note": "Never applied. Awaiting Kenneth."
+      }
+    }
+  },
+  "how_to_ratify": [
+    "1. Read each class_reason; strike any you would not send to a hosted free model.",
+    "2. Copy the kept entries into routing/policy.json 'workloads' (or open_lane_candidates if you want them listed but not live).",
+    "3. Ratify the pool: node bin/revolver/cli.mjs ratify --commit",
+    "4. Run python os/registry.py check --strict.",
+    "5. Until then the OS AIs get exit 3 from the pool and do the work on Claude -- nothing breaks."
+  ]
+}

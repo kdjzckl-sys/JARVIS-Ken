@@ -17,7 +17,8 @@ source_urls:
   - https://troweprice.gr8people.com/jobs/21665/equity-research-internship-opportunity-summer-2027
 lead_urls: []
 crm_link: ""
-packet: drafted
+packet: drafted-stale
+resume_as_of: 2026-09-22
 cv_variant: "BUYSIDE-SELLSIDE"
 ats: "pass (2026-08-31)"
 reviewed: ""
@@ -189,3 +190,4 @@ research bullets and the Point72 case study rather than the founder material.
   **No close date is published anywhere on the page and there is no `validThrough` field** - so `closes: ""`
   is a first-party ABSENCE, not an omission. **22 days stale before this check; joint-stalest on the board,
   and the second-highest scorer among them.**
+- 2026-09-29 — cv_route.py claims: packet cites Stillman Exchange, which the attached BUYSIDE-SELLSIDE page does not carry (Stillman came off S&T by Kenneth's instruction 2026-09-21, bin/resume/README.md; the fitter does not ship it on BUYSIDE-SELLSIDE either). packet -> `drafted-stale` (Stillman cited in bullets and/or short answers; rebuild needed, not a one-line cut). Undated and not in the live queue, so no deadline is lost.

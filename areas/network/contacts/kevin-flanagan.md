@@ -104,6 +104,7 @@ the parser correctly refused to guess which text goes out.)*
 **If still nothing by 2026-11-26** — park to 2027-02-25. Next touch only on a specific published piece Kenneth has read.
 
 ## Touchpoints
+- 2026-09-30 — Currency check (daily pass): UNVERIFIABLE, possible TITLE DRIFT. wisdomtree.com returned 403 to a direct fetch. A search summary of his WisdomTree contributor page reads 'Head of Investment and Fixed Income Strategy', broader than this file's 'Head of Fixed Income Strategy' (from a 2025 outlook page). Draft does not state his title, so it holds; do not add one without a first-party read.
 
 - 2026-08-08 — Sourced from WisdomTree's 2025 Economic & Market Outlook authors page (title stated verbatim). LinkedIn profile confirmed from a direct search result. Morgan Stanley career (30 years, MD, Chief Fixed Income Strategist) confirmed from LinkedIn profile description returned in the same search. Draft written, staged 2026-09-17. No contact yet.
 

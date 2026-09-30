@@ -12,6 +12,7 @@ import { ReelsPanel } from "@/components/ReelsPanel";
 import { Heartbeat } from "@/components/Heartbeat";
 import { HudFrame } from "@/components/HudFrame";
 import { SystemLine } from "@/components/SystemLine";
+import { OsSystemsPanel } from "@/components/OsSystemsPanel";
 
 export const dynamic = "force-dynamic";
 
@@ -80,6 +81,8 @@ export default function Page() {
               The Fleet panel is shrink-0 so the full 16-agent roster is never
               the thing that gets compressed. */}
           <aside className="pointer-events-auto flex w-[300px] shrink-0 flex-col gap-2 min-h-0 overflow-y-auto overflow-x-hidden pr-1 rail-scroll">
+            {/* The five OSes -- each row opens that OS's own bridge. */}
+            <OsSystemsPanel />
             <MissionPanel />
             <AgentFleetPanel />
             <TokenUsagePanel />

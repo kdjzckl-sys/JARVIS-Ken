@@ -19117,5 +19117,452 @@
   "notes": "A CFO moving into the President seat is the best kind of ops buyer - he already knows what every process costs. Corroborated on GlobeNewswire plus the 8-K (https://www.sec.gov/Archives/edgar/data/920427/000092042725000081/unty-20251120x8k.htm). Size and FTE are FDIC BankFind cert 33503 at 6/30/2026. TITLE CAUTION: Boyan is President, NOT confirmed as CEO - do not address him as CEO on the call. Signal is January-effective and announced in late 2025, so it is the coldest trigger on this list - ranks accordingly. Their /about-us/contact-us path 404s; 800.618.2265 is the homepage main line. No personal LinkedIn /in/ found. No email found - hands to bosch. \u00b7 Signal: Seated as President effective 1/1/2026, promoted from EVP & Chief Financial Officer; James Davies succeeded him as CFO. Announcement dated 11/20/2025, appointment effective 2026. (2026-01) \u00b7 BMW fit 4 / signal 3 / reach 3 \u00b7 Clinton, NJ",
   "created": "2026-09-21",
   "updated": "2026-09-21"
+ },
+ {
+  "id": "fleetwood-realty",
+  "title": "Fleetwood Realty",
+  "subtitle": "Linda Rose \u00b7 Principal Broker / Owner",
+  "stage": "sourced",
+  "acv": null,
+  "next_action": "Work / contact",
+  "next_touch": "",
+  "source": "bmw:2026-09-28-njny-real-estate",
+  "priority": null,
+  "qual": {
+   "fit": 48,
+   "intent": 0,
+   "score": 48,
+   "band": "warm",
+   "checklist": {
+    "budget": false,
+    "authority": true,
+    "need": true,
+    "timeline": false
+   },
+   "disqualified": false,
+   "reason": ""
+  },
+  "channels": {
+   "email": "LRose@fleetwoodrealty.com",
+   "phone": "(914) 447-2975",
+   "linkedin": "https://www.linkedin.com/in/linda-rose-31908a21/"
+  },
+  "notes": "Cell and email are both printed next to 'LINDA ROSE Principal Broker' on fleetwoodrealty.com. Office (914) 664-5000. 19 W Grand St, Mount Vernon NY 10552. NY DOS: Fleetwood Realty LLC broker licence 49RO0945226 in her name. Owned since May 2000 and established 1988. The office is in ZIP 10552 (the covered ZIP is 10550), so the firm's Mount Vernon rental book, not its office, is what's exposed. \u00b7 Signal: NYS Lead Rental Registry: Westchester County press release (2026-08-12) tells landlords in Mount Vernon to register every pre-1980 2+ unit rental at Lead Safe NY and pass a lead inspection (visual + dust wipe) every three years; covered ZIPs are Mount Vernon 10550, New Rochelle 10801, Yonkers 10701/10705. The firm lists its own rental complexes (Lindenview Terrace) and Linda Rose ran co-op conversions of rental buildings in lower Westchester. (2026-08-12) \u00b7 BMW fit 5 / signal 4 / reach 5 \u00b7 Mount Vernon, NY",
+  "created": "2026-09-29",
+  "updated": "2026-09-29"
+ },
+ {
+  "id": "double-c-realty",
+  "title": "Double C Realty",
+  "subtitle": "Carmela Ceraolo \u00b7 Broker/Owner",
+  "stage": "sourced",
+  "acv": null,
+  "next_action": "Work / contact",
+  "next_touch": "",
+  "source": "bmw:2026-09-28-njny-real-estate",
+  "priority": null,
+  "qual": {
+   "fit": 40,
+   "intent": 0,
+   "score": 40,
+   "band": "warm",
+   "checklist": {
+    "budget": false,
+    "authority": true,
+    "need": true,
+    "timeline": false
+   },
+   "disqualified": false,
+   "reason": ""
+  },
+  "channels": {
+   "email": "doublecrealty@aol.com",
+   "phone": "(914) 776-1670",
+   "linkedin": "https://www.linkedin.com/in/carmela-ceraolo-8a208689"
+  },
+  "notes": "doublecrealty.com lists 'Carmela Ceraolo Broker/Owner 914-776-1670', which is the office line. A cell (914) 525-9821 appears only in a search-engine snippet and is NOT confirmed on a first-party page, so it was not shipped. The email is the firm's generic address. 1075 Yonkers Ave, Yonkers NY 10704. NY DOS: Double C Realty corporate broker 31CE0831895. In business 20+ years. \u00b7 Signal: NYS Lead Rental Registry: Westchester County press release (2026-08-12) tells landlords in Yonkers to register every pre-1980 2+ unit rental at Lead Safe NY and pass a lead inspection (visual + dust wipe) every three years; covered ZIPs are Mount Vernon 10550, New Rochelle 10801, Yonkers 10701/10705. The firm runs MLS Rentals + Office Rentals tabs and farms Yonkers, the Bronx and Westchester. (2026-08-12) \u00b7 BMW fit 4 / signal 4 / reach 4 \u00b7 Yonkers, NY",
+  "created": "2026-09-29",
+  "updated": "2026-09-29"
+ },
+ {
+  "id": "shaw-properties",
+  "title": "Shaw Properties",
+  "subtitle": "Duwayne Shaw \u00b7 Broker, Owner",
+  "stage": "sourced",
+  "acv": null,
+  "next_action": "Work / contact",
+  "next_touch": "",
+  "source": "bmw:2026-09-28-njny-real-estate",
+  "priority": null,
+  "qual": {
+   "fit": 40,
+   "intent": 0,
+   "score": 40,
+   "band": "warm",
+   "checklist": {
+    "budget": false,
+    "authority": true,
+    "need": true,
+    "timeline": false
+   },
+   "disqualified": false,
+   "reason": ""
+  },
+  "channels": {
+   "email": "shawsold@gmail.com",
+   "phone": "(914) 377-2371"
+  },
+  "notes": "shawmetro.com/team: 'Duwayne Shaw License #37SH1038306 Broker, Owner (914) 377-2371'. The same number is the firm contact line, so it is marked main-line. Email decoded from the page's Cloudflare-protected mailto next to his entry; the firm generic is info@shawmetro.com. 381 McLean Ave, Yonkers NY 10705. Former Coldwell Banker franchisee, now independent: confirm that before pitching. \u00b7 Signal: NYS Lead Rental Registry: Westchester County press release (2026-08-12) tells landlords in Yonkers to register every pre-1980 2+ unit rental at Lead Safe NY and pass a lead inspection (visual + dust wipe) every three years; covered ZIPs are Mount Vernon 10550, New Rochelle 10801, Yonkers 10701/10705. The office itself sits in covered ZIP 10705. (2026-08-12) \u00b7 BMW fit 4 / signal 4 / reach 4 \u00b7 Yonkers, NY",
+  "created": "2026-09-29",
+  "updated": "2026-09-29"
+ },
+ {
+  "id": "dalling-dalling-real-estate-inc",
+  "title": "Dalling & Dalling Real Estate Inc",
+  "subtitle": "Trevor Dalling \u00b7 Broker / Founder",
+  "stage": "sourced",
+  "acv": null,
+  "next_action": "Work / contact",
+  "next_touch": "",
+  "source": "bmw:2026-09-28-njny-real-estate",
+  "priority": null,
+  "qual": {
+   "fit": 36,
+   "intent": 0,
+   "score": 36,
+   "band": "cold",
+   "checklist": {
+    "budget": false,
+    "authority": true,
+    "need": true,
+    "timeline": false
+   },
+   "disqualified": false,
+   "reason": ""
+  },
+  "channels": {
+   "email": "dallingrealestate@gmail.com",
+   "phone": "(914) 525-2777"
+  },
+  "notes": "dallingrealestate.com/agent/trevor-dalling: MOBILE (914)-525-2777, licence 10311207168 (matches the NY DOS corporate-broker licence). Office (914) 663-9780. 136 Stevens Ave, Mount Vernon NY 10550. Est. 1993. At the 8-licensee floor; rental volume unconfirmed. \u00b7 Signal: NYS Lead Rental Registry: Westchester County press release (2026-08-12) tells landlords in Mount Vernon to register every pre-1980 2+ unit rental at Lead Safe NY and pass a lead inspection (visual + dust wipe) every three years; covered ZIPs are Mount Vernon 10550, New Rochelle 10801, Yonkers 10701/10705. The office is in covered ZIP 10550. The firm works REO, short-sale and investor buyers, so it touches pre-1980 multifamily. (2026-08-12) \u00b7 BMW fit 3 / signal 4 / reach 5 \u00b7 Mount Vernon, NY",
+  "created": "2026-09-29",
+  "updated": "2026-09-29"
+ },
+ {
+  "id": "jane-mosello-real-estate",
+  "title": "Jane Mosello Real Estate",
+  "subtitle": "Jane Mosello \u00b7 Owner / Broker",
+  "stage": "sourced",
+  "acv": null,
+  "next_action": "Work / contact",
+  "next_touch": "",
+  "source": "bmw:2026-09-28-njny-real-estate",
+  "priority": null,
+  "qual": {
+   "fit": 30,
+   "intent": 0,
+   "score": 30,
+   "band": "cold",
+   "checklist": {
+    "budget": false,
+    "authority": true,
+    "need": true,
+    "timeline": false
+   },
+   "disqualified": false,
+   "reason": ""
+  },
+  "channels": {
+   "phone": "(914) 803-0100"
+  },
+  "notes": "The phone is on janemosellorealestate.com/contact. NY DOS: Jane Mosello Real Estate tradename broker 37MO1041096 in her name. BBB lists her as owner, started 2011. 874 McLean Ave, Yonkers NY 10704. That ZIP is NOT one of the covered ones, so the signal hits the rental book she works, not her office. No email found. \u00b7 Signal: NYS Lead Rental Registry: Westchester County press release (2026-08-12) tells landlords in Yonkers to register every pre-1980 2+ unit rental at Lead Safe NY and pass a lead inspection (visual + dust wipe) every three years; covered ZIPs are Mount Vernon 10550, New Rochelle 10801, Yonkers 10701/10705. The firm does residential sales AND rentals plus investment property in Yonkers. (2026-08-12) \u00b7 BMW fit 3 / signal 3 / reach 3 \u00b7 Yonkers, NY",
+  "created": "2026-09-29",
+  "updated": "2026-09-29"
+ },
+ {
+  "id": "john-j-lease-realtors-inc",
+  "title": "John J. Lease Realtors Inc",
+  "subtitle": "John J. Lease III \u00b7 Principal / Corporate Broker (both entities)",
+  "stage": "sourced",
+  "acv": null,
+  "next_action": "Work / contact",
+  "next_touch": "",
+  "source": "bmw:2026-09-28-njny-real-estate",
+  "priority": null,
+  "qual": {
+   "fit": 44,
+   "intent": 0,
+   "score": 44,
+   "band": "warm",
+   "checklist": {
+    "budget": false,
+    "authority": true,
+    "need": true,
+    "timeline": false
+   },
+   "disqualified": false,
+   "reason": ""
+  },
+  "channels": {
+   "phone": "(845) 565-2800"
+  },
+  "notes": "NY DOS lists LEASE JOHN III as the corporate broker for BOTH John J Lease Realtors Inc (31LE0907340) and John J Lease Management Inc (31LE1141061), 5020 Rt 9W, Newburgh NY 12550. The firm's own agent page for John Lease is keyed to 8455652800, and search listings show the same number. Yelp shows 17 N Plank Rd / (845) 565-8700 for the management arm. Offices also in Middletown and Highland. johnjleaseonline.com returned 403 to both fetch methods, so liveness rests on active DOS licences and 2026 directory listings. No email. \u00b7 Signal: Both of its home cities, Newburgh and Middletown, are on the NYS Lead Rental Registry's communities-of-concern list: pre-1980 2+ unit rentals must register and be lead-certified every three years starting 2026. Both cities are also Good Cause Eviction opt-ins in DHCR's notice updated 2026-05-04. The firm runs a separate licensed management company. (2026-05-04) \u00b7 BMW fit 5 / signal 4 / reach 3 \u00b7 Newburgh, NY",
+  "created": "2026-09-29",
+  "updated": "2026-09-29"
+ },
+ {
+  "id": "joncar-realty-inc",
+  "title": "JonCar Realty Inc",
+  "subtitle": "Jonathan Miller \u00b7 Principal Broker",
+  "stage": "sourced",
+  "acv": null,
+  "next_action": "Work / contact",
+  "next_touch": "",
+  "source": "bmw:2026-09-28-njny-real-estate",
+  "priority": null,
+  "qual": {
+   "fit": 44,
+   "intent": 0,
+   "score": 44,
+   "band": "warm",
+   "checklist": {
+    "budget": false,
+    "authority": true,
+    "need": true,
+    "timeline": false
+   },
+   "disqualified": false,
+   "reason": ""
+  },
+  "channels": {
+   "email": "joncarrealty@yahoo.com",
+   "phone": "(845) 453-8049"
+  },
+  "notes": "joncarrealty.com/agents/jonathan-miller: '845.453.8049 845.831.3331 ... Principal Broker', specialties Property Management and Landlord. The email is shown obfuscated as joncarrealty(at)yahoo(dotted)com. NY DOS: Joncar Realty Inc corporate broker 31MI0887079. 451 Main St, Beacon NY 12508. Beacon is NOT a lead-registry community; GCE predates 2026, so timing is weak. \u00b7 Signal: City of Beacon is a Good Cause Eviction opt-in (345% FMR threshold) in DHCR's notice updated 2026-05-04. Landlords there need a stated good cause to evict or refuse renewal and face the rent-increase cap. The firm lists Property Management and Landlord as specialties. (2026-05-04) \u00b7 BMW fit 5 / signal 2 / reach 5 \u00b7 Beacon, NY",
+  "created": "2026-09-29",
+  "updated": "2026-09-29"
+ },
+ {
+  "id": "artisan-realty-inc",
+  "title": "Artisan Realty Inc",
+  "subtitle": "Erin Connolly-Mathes \u00b7 Broker/Owner",
+  "stage": "sourced",
+  "acv": null,
+  "next_action": "Work / contact",
+  "next_touch": "",
+  "source": "bmw:2026-09-28-njny-real-estate",
+  "priority": null,
+  "qual": {
+   "fit": 34,
+   "intent": 0,
+   "score": 34,
+   "band": "cold",
+   "checklist": {
+    "budget": false,
+    "authority": true,
+    "need": true,
+    "timeline": true
+   },
+   "disqualified": false,
+   "reason": ""
+  },
+  "channels": {
+   "phone": "(845) 721-2058",
+   "linkedin": "https://www.linkedin.com/in/erin-connolly-artisanrealty/"
+  },
+  "notes": "artisanrealtyny.com agent page: 'Erin Connolly - BROKER/ OWNER ... Cell 845-721-2058', office 845-668-9045. The site nav shows 'We're Hiring' (undated). NY DOS lists the broker as CONNOLLY-MATHES ERIN K (licence exp. 2028-06-08); she trades as Erin Connolly. Since 1996, with a property-management and appraisal background. At the 8-licensee floor. The signal is a pending draft: confirm adoption before leading with it. No email. \u00b7 Signal: Town of Stony Point draft Local Law adding Ch. 162 Property Rental Registration (draft dated 2026-08-31, released for public comment and NOT yet adopted). It requires a certificate of registration and inspection for every rental unit, and any owner who does not live or keep an office in Rockland County must designate a local managing agent. Fines run $500-$1,000 on a first offense up to $3,000-$5,000 on a third, and units cannot be offered for rent after day 60. Artisan is the in-town brokerage. (2026-08-31) \u00b7 BMW fit 3 / signal 4 / reach 4 \u00b7 Stony Point, NY",
+  "created": "2026-09-29",
+  "updated": "2026-09-29"
+ },
+ {
+  "id": "kfortuna-all-aspects-realty",
+  "title": "KFortuna All Aspects Realty",
+  "subtitle": "Shawn Pitcher \u00b7 Broker / Owner",
+  "stage": "sourced",
+  "acv": null,
+  "next_action": "Work / contact",
+  "next_touch": "",
+  "source": "bmw:2026-09-28-njny-real-estate",
+  "priority": null,
+  "qual": {
+   "fit": 38,
+   "intent": 0,
+   "score": 38,
+   "band": "cold",
+   "checklist": {
+    "budget": false,
+    "authority": true,
+    "need": true,
+    "timeline": false
+   },
+   "disqualified": false,
+   "reason": ""
+  },
+  "channels": {
+   "phone": "(845) 453-6486",
+   "linkedin": "https://www.linkedin.com/in/shawn-pitcher-370a1a16"
+  },
+  "notes": "The firm's own site title carries 'Shawn Pitcher | Poughkeepsie, NY Real Estate | 845-453-6486'; a directory lists main 845-867-4046. NY DOS: KFortuna All Aspects Realty corporate broker 10311208201, 21 Davis Ave, Poughkeepsie NY 12603. It shares the KFortuna name with Kevin Fortuna's separate KFortuna Realty Referrals Inc (Fishkill) and a Georgia affiliate, so confirm it is independently owned before pitching. No email. \u00b7 Signal: City of Poughkeepsie (ZIP 12601) is a NYS Lead Rental Registry community. Dutchess County's program page says pre-1980 2+ unit rentals must register and renew a lead-safety certificate with inspection every three years. Poughkeepsie is also a Good Cause Eviction opt-in in DHCR's notice updated 2026-05-04. (2026-05-04) \u00b7 BMW fit 4 / signal 3 / reach 4 \u00b7 Poughkeepsie, NY",
+  "created": "2026-09-29",
+  "updated": "2026-09-29"
+ },
+ {
+  "id": "berardi-realty",
+  "title": "Berardi Realty",
+  "subtitle": "Greg Berardi \u00b7 Broker / Owner",
+  "stage": "sourced",
+  "acv": null,
+  "next_action": "Work / contact",
+  "next_touch": "",
+  "source": "bmw:2026-09-28-njny-real-estate",
+  "priority": null,
+  "qual": {
+   "fit": 38,
+   "intent": 0,
+   "score": 38,
+   "band": "cold",
+   "checklist": {
+    "budget": false,
+    "authority": true,
+    "need": true,
+    "timeline": false
+   },
+   "disqualified": false,
+   "reason": ""
+  },
+  "channels": {
+   "email": "gregberardi@berardirealty.com",
+   "phone": "(845) 201-1111"
+  },
+  "notes": "berardirealty.com/agents/greg-berardi: 'Greg Berardi Broker | Owner ... Primary Phone (845) 201-1111 ... License Number #10991234246'. The same number is the firm's contact line, hence main-line. Email decoded from the page's Cloudflare-protected mailto. NY DOS: Berardi Realty corporate broker 10311209045. 389 Washington Ave, Kingston NY 12401. Opened March 2021 after 24 years at Win Morrison Realty. \u00b7 Signal: City of Kingston is a NYS Lead Rental Registry community (2+ unit pre-1980 rentals, lead certificate every 3 years from 2026) and a Good Cause Eviction opt-in at a 300% FMR threshold (DHCR notice updated 2026-05-04). The firm lists Residential Rentals and Commercial Rentals. (2026-05-04) \u00b7 BMW fit 4 / signal 3 / reach 4 \u00b7 Kingston, NY",
+  "created": "2026-09-29",
+  "updated": "2026-09-29"
+ },
+ {
+  "id": "first-flag-realty-inc",
+  "title": "First Flag Realty Inc",
+  "subtitle": "John Varghese \u00b7 Broker / Principal",
+  "stage": "sourced",
+  "acv": null,
+  "next_action": "Work / contact",
+  "next_touch": "",
+  "source": "bmw:2026-09-28-njny-real-estate",
+  "priority": null,
+  "qual": {
+   "fit": 38,
+   "intent": 0,
+   "score": 38,
+   "band": "cold",
+   "checklist": {
+    "budget": false,
+    "authority": true,
+    "need": true,
+    "timeline": false
+   },
+   "disqualified": false,
+   "reason": ""
+  },
+  "channels": {
+   "phone": "(347) 247-2011",
+   "linkedin": "https://www.linkedin.com/in/john-varghese-11a578190"
+  },
+  "notes": "VLS broker page (vlshomes.com/brokers/FIFL): 'John Varghese Broker 516-673-4388 x105 347-247-2011'. NY DOS: First Flag Realty Inc corporate broker 31VA0977103, 1315 Jericho Tpke, New Hyde Park NY 11040. That address is on Jericho Tpke and may sit outside the incorporated Village, so the signal hits the village rentals the firm farms, not necessarily its office. No email (ZoomInfo shows a masked j***@firstflagrealty.com, which was not shipped). \u00b7 Signal: Village of New Hyde Park L.L. 4-2026 and L.L. 5-2026, both passed 2026-08-20. L.L. 4 bars any rental occupancy permit for a transient rental property. L.L. 5 makes every rental occupancy permit a one-year permit renewable annually with re-inspection against s.196-8, so every rental in the village now carries an annual renewal cycle. (2026-08-20) \u00b7 BMW fit 4 / signal 3 / reach 4 \u00b7 New Hyde Park, NY",
+  "created": "2026-09-29",
+  "updated": "2026-09-29"
+ },
+ {
+  "id": "mcniff-real-estate-ltd",
+  "title": "McNiff Real Estate Ltd",
+  "subtitle": "Edwin McNiff Jr. \u00b7 Owner / Broker (2nd generation)",
+  "stage": "sourced",
+  "acv": null,
+  "next_action": "Work / contact",
+  "next_touch": "",
+  "source": "bmw:2026-09-28-njny-real-estate",
+  "priority": null,
+  "qual": {
+   "fit": 36,
+   "intent": 0,
+   "score": 36,
+   "band": "cold",
+   "checklist": {
+    "budget": false,
+    "authority": true,
+    "need": true,
+    "timeline": false
+   },
+   "disqualified": false,
+   "reason": ""
+  },
+  "channels": {
+   "phone": "(845) 473-4240"
+  },
+  "notes": "The phone is on mcniffrealestate.com/contact. NY DOS: McNiff Real Estate Ltd corporate broker 10311209184, holder MCNIFF EDWIN J, 823 Main St, Poughkeepsie NY 12603. Established 1978. A gmail address appears in a search snippet but not on a first-party page, so it was not shipped. \u00b7 Signal: City of Poughkeepsie (12601) NYS Lead Rental Registry community: pre-1980 2+ unit rentals register and renew a lead-safety certificate every three years (Dutchess County program). Also a Good Cause Eviction opt-in (DHCR notice updated 2026-05-04). The firm's site says it helps clients 'buy, sell, and rent residential and commercial property across Poughkeepsie'. (2026-05-04) \u00b7 BMW fit 4 / signal 3 / reach 3 \u00b7 Poughkeepsie, NY",
+  "created": "2026-09-29",
+  "updated": "2026-09-29"
+ },
+ {
+  "id": "amodio-real-estate-and-properties-llc",
+  "title": "Amodio Real Estate and Properties LLC",
+  "subtitle": "Eliana Amodio \u00b7 Broker / Owner",
+  "stage": "sourced",
+  "acv": null,
+  "next_action": "Work / contact",
+  "next_touch": "",
+  "source": "bmw:2026-09-28-njny-real-estate",
+  "priority": null,
+  "qual": {
+   "fit": 32,
+   "intent": 0,
+   "score": 32,
+   "band": "cold",
+   "checklist": {
+    "budget": false,
+    "authority": true,
+    "need": true,
+    "timeline": false
+   },
+   "disqualified": false,
+   "reason": ""
+  },
+  "channels": {
+   "email": "amodiorealestate@gmail.com",
+   "phone": "(845) 514-2669",
+   "instagram": "@hudsonvalley_realestate"
+  },
+  "notes": "Phone and email are both on amodiorealestate.com. NY DOS: Amodio Real Estate and Properties LLC, LLC broker 10491210737 in her name, 325 Wall St, Kingston NY 12401. Her Instagram is titled 'Eliana Amodio (@hudsonvalley_realestate) Kingston, NY'. A (561) Florida cell appears on aggregators and was not shipped. Rental volume unconfirmed. \u00b7 Signal: City of Kingston is a NYS Lead Rental Registry community (lead certificate every 3 years from 2026) and a Good Cause Eviction opt-in at a 300% FMR threshold (DHCR notice updated 2026-05-04). (2026-05-04) \u00b7 BMW fit 3 / signal 3 / reach 4 \u00b7 Kingston, NY",
+  "created": "2026-09-29",
+  "updated": "2026-09-29"
+ },
+ {
+  "id": "connie-francisco-real-estate-group",
+  "title": "Connie Francisco Real Estate Group",
+  "subtitle": "Connie Francisco \u00b7 Broker / Owner",
+  "stage": "sourced",
+  "acv": null,
+  "next_action": "Work / contact",
+  "next_touch": "",
+  "source": "bmw:2026-09-28-njny-real-estate",
+  "priority": null,
+  "qual": {
+   "fit": 36,
+   "intent": 0,
+   "score": 36,
+   "band": "cold",
+   "checklist": {
+    "budget": false,
+    "authority": true,
+    "need": true,
+    "timeline": false
+   },
+   "disqualified": false,
+   "reason": ""
+  },
+  "channels": {
+   "phone": "(516) 328-0668"
+  },
+  "notes": "The phone is on connierealestategroup.com (home + contact pages); the Jackson Heights office is (718) 709-0504. NY DOS: Connie Francisco Real Estate Group, LLC broker 10491212291 in her name, 1019 Jericho Tpke, New Hyde Park NY 11040. One aggregator still calls her a 'licensed salesperson'; the DOS roster (pulled today) is primary and shows the broker licence. A gmail address appears only in a search snippet and was not shipped. \u00b7 Signal: Village of New Hyde Park L.L. 4-2026 (no rental occupancy permit for transient rentals) and L.L. 5-2026 (rental occupancy permits now one-year, renewable annually with re-inspection), both passed 2026-08-20. (2026-08-20) \u00b7 BMW fit 4 / signal 3 / reach 3 \u00b7 New Hyde Park, NY",
+  "created": "2026-09-29",
+  "updated": "2026-09-29"
  }
 ]

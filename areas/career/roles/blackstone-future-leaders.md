@@ -18,6 +18,7 @@ source_urls:
 lead_urls: []
 crm_link: ""
 packet: drafted
+resume_as_of: 2026-09-22
 cv_variant: "S&T"
 ats: "pass (2026-09-19) - S&T variant, all 5 hard checks green, exit 0. Coverage 13.3%; 4 substantive misses named in the packet and deliberately NOT added."
 reviewed: "2026-09-19"
@@ -129,8 +130,6 @@ May 2029. This programme names his class in its own eligibility line.**
   mid-market businesses; architected and shipped the outbound system end to end
   (**970+ verified targets**) and shipped eight working systems behind it, including an M&A
   deal-origination platform and a client portal with Stripe billing.
-- **Staff Writer, Stillman Exchange** — publish weekly equity and macro research on rate
-  decisions, earnings and policy.
 - **BS Mathematical Finance, Seton Hall University**, GPA **3.9/4.0**, expected **May 2029** —
   current sophomore.
 
@@ -263,3 +262,5 @@ after this deadline and a week after the programme itself ends.
   hunter names exactly one ask this pass and it is **Prudential** — the same dorothy-lee form, 9 days
   instead of 23. **Blackstone is the second ask on that thread.**
 - 2026-09-19 — REVIEWED + REVISED, queue-eligible. Deadline re-verified first-party (Workday CXS, HTTP 200, 9,745 bytes): 'The deadline to apply is 11:59PM EST on Friday, October 9, 2026' - HELD. Eligibility verbatim: 'open to current sophomores graduating between Fall 2028 - Spring 2029' = HIS CLASS, stated outright. reviewer: cut the stale '39 DAYS' header duration (les-00007); removed 'I have heard no from operators a lot' as unsupported against a standing record of ~0 sends and ~1 call, replaced with the evidence-gate story which IS supported (content.py:58); corrected the superseded '150-plus companies screened' to 300+ - content.py replaced 150+/70+ on 2026-09-02 and this packet was carrying BOTH numbers in one document, which is the same two-stores-of-one-state defect class as the dead countdowns; DOWNGRADED the referral claim - ben-steiner and mark-janiak are both status:cold / entry:sourced with no email, no LinkedIn and no recorded touch, and mark-janiak's planned_first_touch is 2026-12-10, two months AFTER this deadline, so 'two named Blackstone contacts already in the CRM' read as warm and was false; added a named alternatives business to the 'why financial services' answer and restored the 4 substantive ATS keyword misses the packet had waved off as boilerplate, which matters because the posting states it runs an AI resume screen. REVIEWER FINDINGS REJECTED: 'healthcare-sector equity research' and 'investment committee' were flagged as fabrications; both are verbatim resume lines (content.py:228).
+- 2026-09-29 — cv_route.py claims: packet cites Stillman Exchange, which the attached S&T page does not carry (Stillman came off S&T by Kenneth's instruction 2026-09-21, bin/resume/README.md; the fitter does not ship it on BUYSIDE-SELLSIDE either). Fixed in place: the Stillman bullet removed from the tailored-bullet list; nothing else in the packet cited it. packet stays `drafted`, resume_as_of 2026-09-22. Workday re-verified: canApply true, closes 2026-10-09.
+- 2026-09-30 - re-verified: Workday CXS: title "2026 Blackstone US Future Leaders Program", canApply true, no end date published in the CXS record; 2026-10-09 close carried from the posting body.

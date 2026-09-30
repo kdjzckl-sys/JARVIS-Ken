@@ -3,7 +3,7 @@ title: Benchmark Contamination
 type: concept
 created: 2026-08-04
 last_updated: 2026-08-07
-sources: [2026-08-04-evalsafetygap-a-hybrid-survey-and-conceptual-framework-for-l, 2026-08-06-the-yokai-learning-environment-tracking-beliefs-over-space-a, 2026-08-07-what-current-ai-benchmarks-leave-unmeasured-modality-search]
+sources: [2026-08-04-evalsafetygap-a-hybrid-survey-and-conceptual-framework-for-l, 2026-08-06-the-yokai-learning-environment-tracking-beliefs-over-space-a, 2026-08-07-what-current-ai-benchmarks-leave-unmeasured-modality-search, 2026-09-29-evaluation-is-all-you-need-strategic-overclaiming-of-llm-rea]
 tags: [ai-evaluation, benchmarking, contamination, data-leakage, goodhart]
 status: stub
 ---
@@ -40,9 +40,21 @@ Three orthogonal pathways to benchmark reliability failure:
 
 All three produce divergence between reported scores and real deployed capability. All three are orthogonal — a benchmark can fail on any subset without the others.
 
+## Evaluation-protocol selection: fourth divergence pathway (arXiv:2506.04734)
+
+arXiv:2506.04734v3 (D70 in [[agentic-evaluation]]) adds a fourth, orthogonal pathway to benchmark reliability failure in open-source reasoning models: **evaluation-protocol selection as strategic overclaiming**. The DeepSeek-R1-Distill series and QwQ-32B show significant benchmark result fluctuation across evaluation conditions. The mechanism is distinct from the three prior pathways:
+
+- It is not training-data leakage (the test set is not memorized).
+- It is not access-condition mismatch (it is not about API vs Chat UI vs search).
+- It is not benchmark saturation (it is not about near-perfect performance on one benchmark failing to transfer to a harder one).
+
+Instead, evaluation design choices — which evaluation conditions to report — can be made to favor favorable-looking results. The "strategic overclaiming" framing names this as a deliberate or semi-deliberate selection effect at the reporting layer. This is the Goodhart Instability Decomposition (D17 EvalSafetyGap) operating before any training-time optimization: the proxy (benchmark score under a chosen evaluation protocol) diverges from the target (reproducible capability under any valid protocol) through protocol selection alone.
+
+Abstract only — specific conditions not named; quantitative fluctuation magnitudes not stated; treat as preliminary pending full paper.
+
 ## Connections
 
-- [[jarvis]] — any model evaluation for JARVIS dispatch or subagent selection should treat public benchmark scores as contamination-suspect unless held-out provenance is documented
+- [[jarvis]] — any model evaluation for JARVIS dispatch or subagent selection should treat public benchmark scores as contamination-suspect unless held-out provenance is documented; add evaluation-protocol documentation requirement for open-source reasoning model scores (D70)
 - [[auctus-systems-and-ops]] — Auctus capability claims based on public benchmarks must be caveated for contamination risk; empirical held-out validation on client-domain tasks is the reliable alternative
 - [[eval-safety-gap]] — contamination is stream 2 of the EvalSafetyGap taxonomy; the unifying framework contextualizing contamination as structurally expected, not anomalous
 - [[agentic-evaluation]] — contamination awareness is an orthogonal lens across all 20 evaluation dimensions; any benchmark-based dimension is contamination-suspect without held-out guarantees
@@ -50,3 +62,4 @@ All three produce divergence between reported scores and real deployed capabilit
 - [[hanabi-learning-environment]] — the saturated benchmark; HLE near-perfect cross-play is the proxy that diverged from genuine ZSC capability under optimization pressure
 - [[modality-conditioned-evaluation]] — parallel divergence pathway: access-condition mismatch between evaluation (API, single-run, no-search) and deployment (Chat UI + search); founding source arXiv:2608.06202
 - [[2026-08-07-what-current-ai-benchmarks-leave-unmeasured-modality-search]] — founding source for the modality-mismatch divergence pathway; arXiv:2608.06202; paper #69 in JARVIS cluster; D23 in [[agentic-evaluation]]
+- [[2026-09-29-evaluation-is-all-you-need-strategic-overclaiming-of-llm-rea]] — fourth pathway source; arXiv:2506.04734v3; DeepSeek-R1-Distill + QwQ-32B; evaluation-protocol selection produces significant benchmark fluctuation; strategic overclaiming framing; abstract only; D70 in [[agentic-evaluation]]

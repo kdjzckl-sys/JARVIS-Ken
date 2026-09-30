@@ -21,7 +21,7 @@ email_pattern_basis: ""
 linkedin: "https://www.linkedin.com/in/nicollebrescia/"
 phone: (516) 314-7112
 inbox: secretary@mbcny.org
-channel: phone
+channel: linkedin
 channel_source: "https://www.munibondclubny.org/Board-of-Governors"
 channel_verified: verified
 channel_checked: 2026-09-10
@@ -167,6 +167,7 @@ he actually did about it, never a new ask.
 ## Touchpoints
 
 - 2026-08-24 — Sourced by extro from the Municipal Bond Club of New York's own Board of Governors page. **The page was re-retrieved directly by extro to settle whether the printed titles were club offices or firm job titles — they are club offices**, which corrected the sourcing pass's reading and prevented a fabricated firm seat entering the CRM. All five gate fields pass; channel retrieved (published direct line). Staged 2026-09-02. No contact.
+- 2026-09-29 — **Data-error fix.** Frontmatter `channel:` read `phone`, contradicting this file's own §CHANNEL section, which has said since 08-24 that the primary channel is a LinkedIn connection note and the retrieved phone number is a post-reply fallback only. Corrected `channel:` to `linkedin` to match the draft that was already written and staged. No new research, no field re-verified, no draft text changed — a metadata/prose mismatch flagged by the 2026-09-25 rollup (READ FIRST 57, class-5 "cadence/data error") and left unfixed until now.
 
 ## Notes
 

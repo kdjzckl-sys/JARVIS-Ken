@@ -1,0 +1,40 @@
+{
+  "batch_id": "2026-09-29-ny-boutique-brokerages-5-leads",
+  "messages": [
+    {
+      "lead_slug": "fleetwood-realty",
+      "to": "LRose@fleetwoodrealty.com",
+      "subject": "Lindenview Terrace and the lead registry",
+      "body": "Linda,\n\nLindenview Terrace is in 10550, one of the four ZIP codes under the new state lead rental registry. The Westchester rollout covers every pre-1980 building with two or more units: inspection on entry, a certified lead report every three years, and penalties for missing the cycle.\n\nYour office is in 10552, so the county notice probably read Yonkers and skipped you. But the covered zone starts at your rental book, not your front door.\n\nI set up trackers for firms like this: which buildings are due, when the next cycle opens, and who gets the reminder. Are you free Tuesday the 7th at 10 or Wednesday the 8th at 3:30?\n\nKenneth",
+      "template": "lead-registry-coverage"
+    },
+    {
+      "lead_slug": "amodio-real-estate-and-properties-llc",
+      "to": "amodiorealestate@gmail.com",
+      "subject": "Kingston rentals got two new rules",
+      "body": "Eliana,\n\nKingston picked up two rental rules this year that work differently. The lead registry requires a certified inspection on every pre-1980 two-plus unit building every three years. Good Cause Eviction caps rent increases above a county threshold and requires a written reason to refuse a renewal.\n\nThe first is a tracking problem. The second is a documentation problem. Neither replaces the other, and landlords asking about renewals right now do not always know they have both to think about.\n\nI help small brokerages in the Hudson Valley build the back end for both. Could we talk Wednesday the 8th at 9 or Friday the 10th at 2?\n\nKenneth",
+      "template": "dual-compliance"
+    },
+    {
+      "lead_slug": "berardi-realty",
+      "to": "gregberardi@berardirealty.com",
+      "subject": "Commercial rentals and the Kingston registry",
+      "body": "Greg,\n\nThe lead registry hit Kingston in 2026. Commercial rentals are not exempt: any building from before 1980 with two or more apartments has to be registered, inspected and re-certified on a three-year cycle. Good Cause Eviction came in the same year, adding a rent cap and notice requirement on renewals.\n\nYou opened Berardi Realty in 2021 after 24 years at Win Morrison. Win Morrison had all of this built in. Running your own shop means both of these land on your desk without a compliance team behind them.\n\nI track both for independent Hudson Valley brokerages. Do you have time Tuesday the 7th at 3:30 or Thursday the 9th at 10?\n\nKenneth",
+      "template": "post-franchise-compliance"
+    },
+    {
+      "lead_slug": "shaw-properties",
+      "to": "shawsold@gmail.com",
+      "subject": "Yonkers rentals and the lead registry",
+      "body": "Duwayne,\n\n381 McLean Ave is inside ZIP 10705, one of four addresses the Westchester lead rental registry targets directly. Every pre-1980 two-plus unit building in that zone has to be registered and inspected, and the certificate re-issued every three years.\n\nFor a Yonkers-based broker without franchise ops support, this one lands without a team behind you. Your clients' buildings need the tracking; you are the one they call when a certificate lapses.\n\nI set this up for independent brokers in covered markets: one place where building status, inspection dates and notice deadlines live together. Are you free Monday the 6th at 9:30 or Thursday the 9th at 3:30?\n\nKenneth",
+      "template": "covered-zip-independent"
+    },
+    {
+      "lead_slug": "joncar-realty-inc",
+      "to": "joncarrealty@yahoo.com",
+      "subject": "Beacon PM book and good cause",
+      "body": "Jonathan,\n\nBeacon opted into the Good Cause Eviction law in May. Every landlord you manage for now has to give a stated reason to refuse a renewal and stay under the rent increase cap tied to the county FMR.\n\nMost of the risk in a PM book is not knowing the status of each lease: when the renewal window opens, what the cap is for that unit, and whether a notice went out on time.\n\nI build the lease tracking layer for PM-heavy brokerages so that information is current without a spreadsheet check before every expiration. Does Tuesday the 7th at 11 or Friday the 10th at 1 work?\n\nKenneth",
+      "template": "pm-good-cause"
+    }
+  ]
+}

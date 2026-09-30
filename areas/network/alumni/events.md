@@ -17,6 +17,59 @@ at risk: <what breaks this>
 
 ## Events
 
+## 2026-09-30 — THE BINDING CONSTRAINT, IN ONE LINE
+
+**Tenth consecutive week unchanged: `grep -c 'status:[ ]se[n]t'` = 0. Every event on this page is short for one reason: no invitation has left Kenneth's
+outbox.** Since the last entry, **three more send dates passed with nothing sent: BT Reddy (Tue 09-22), BI Mancini (Thu 09-24), BU Harnischfeger (Tue
+09-29).** None is re-dated (2026-09-03 stop rule).
+
+### What changed on the roster this run
+
+**No event gained a speaker, was re-dated, or was created.** **Bethany Hall 118 is still not booked** (seventh consecutive run), so Oct 7, Oct 14, Nov 4
+and Nov 11 stay empty and the panel lane stays **suspended**. The judge lane stays **closed**. **Oct 7 is one week out, so it is now effectively gone
+for this semester.** No invitation can be written, sent, accepted and scheduled in seven days from a standing start.
+
+**Two asks were added to the rolling 30-minute Zoom lane.** Every date was checked against a calendar.
+
+```
+### Hall Street Fund - 30-minute alumni Zoom (no room, no date dependency) - rolling
+format: 1:1 or 2-analyst Zoom
+duration: 30 minutes (15-minute fallback offered in every note)
+audience: TWO analysts
+need: nothing institutional
+confirmed: none
+lapsed unsent, NOT re-dated: Mushock (BH, Thu 09-17) - Reddy (BT, Tue 09-22) - Mancini (BI, Thu 09-24) - Harnischfeger (BU, Tue 09-29)
+invited: NEW - Khalil (BV, LinkedIn 272/300, TUE 2026-10-06; Zoom offered Thu 10-22 or Tue 10-27, 6pm ET)
+         NEW - Motta (BW, LinkedIn 266/300, TUE 2026-10-13; Zoom offered Thu 10-29 or Tue 11-03, 6pm ET) - PGIM ONE-NOTE LOCK with BU
+         then, unchanged: Agudelo (BJ, Thu 10-01) - Makkar (BL, Thu 10-08) - Muscara (BK, Thu 10-15) - Lovelette (BM, Thu 10-22)
+         - Catudal (BN, Thu 10-29) - Cannone (BO, Thu 11-05) - Maher (BP, Thu 11-12) - Olaya (BQ, Thu 11-19) - Guevara (BR, Wed 12-02) - Kelly (BS, Wed 12-09)
+at risk: the send verb, as it has been every week.
+```
+
+| Send | Draft | Who | Ask | Channel | Follow-up | Then |
+|---|---|---|---|---|---|---|
+| **TUE 2026-10-06** | **BV** | **Joseph Khalil, StoneX (global macro trading); B.S. Mathematics, SHU** | 30-min Zoom, two analysts, Thu 10-22 or Tue 10-27 6pm | LinkedIn 272/300 | **BV2 Tue 2026-10-27** | quiet Tue 2026-11-17 |
+| **TUE 2026-10-13** | **BW** | **Scott J. Motta, PGIM Fixed Income (ABS / non-agency PM and trader), Newark** | 30-min Zoom, two analysts, Thu 10-29 or Tue 11-03 6pm | LinkedIn 266/300 | **BW2 Tue 2026-11-03** | quiet Tue 2026-11-24 |
+
+**Collision check, run and not assumed:** BV (Tue 10-06) shares the week of Mon 10-05 with BL (Thu 10-08). BW (Tue 10-13) shares the week of
+Mon 10-12 with BK (Thu 10-15). **Both are deliberate under the 09-21 suspension of the one-per-week rule.** The rule
+snaps back on at the first `sent`. **BO2 still lands on Thanksgiving (Thu 11-26)**; that's Kenneth's call, and this is the fifth run to flag it.
+
+### A standing format this page now has a named person for
+
+```
+### Hall Street Fund - in-person alumni networking night - spring 2027, date open
+format: networking-night (needs a booked room)
+duration: 90 minutes
+audience: Hall Street Fund analysts and PMs
+need: 3-4 alumni who can physically come to South Orange
+confirmed: none
+earmarked (NOT invited): Joseph R. Pecoraro, CFP, Beacon Pointe, Summit NJ (~15 min away) - verified 2026-09-30
+at risk: no room is booked. Nothing is sent until one is.
+```
+
+---
+
 ## 2026-09-21 — THE BINDING CONSTRAINT, IN ONE LINE
 
 **Ninth consecutive week unchanged, and it is still not a sourcing problem: the CRM now holds 58 written drafts

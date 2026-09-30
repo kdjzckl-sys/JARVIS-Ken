@@ -19,6 +19,7 @@ source_urls:
 lead_urls: []
 crm_link: ""
 packet: drafted
+resume_as_of: 2026-09-22
 cv_variant: "SALES"
 ats: "pass (2026-09-06) — hard checks green on SALES; text layer 4,889 chars, all four contact fields parse, section order intact. Coverage SALES 30.0% > AI FOUNDER 26.7% = MASTER 26.7% — the best coverage of the three sales postings, and the table and the measurement agree."
 reviewed: "2026-09-06"

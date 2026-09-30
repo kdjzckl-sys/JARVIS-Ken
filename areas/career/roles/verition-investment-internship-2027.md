@@ -20,7 +20,8 @@ source_urls:
 lead_urls:
   - https://www.linkedin.com/jobs/ (Kenneth's saved jobs, "2027 Investment Internship", read 2026-09-01)
 crm_link: ""
-packet: drafted
+packet: drafted-stale
+resume_as_of: 2026-09-22
 cv_variant: "BUYSIDE-SELLSIDE"
 ats: "pass (2026-09-03) — hard checks pass; 40.0% keyword coverage, misses are 'hedge fund / multi-strategy / portfolio' — the fund's nouns, not his claims"
 reviewed: "2026-09-03"
@@ -170,3 +171,4 @@ own vocabulary.
   > INDEX, not just on the job.** A 404 on a job under a token whose index also 404s proves nothing at all.
   > **The control must return 200 before the failure means anything** - the discipline that cleared Amex and
   > condemned Houlihan Lokey, applied one level up, to the board rather than the requisition.
+- 2026-09-29 — cv_route.py claims: packet cites Stillman Exchange, which the attached BUYSIDE-SELLSIDE page does not carry (Stillman came off S&T by Kenneth's instruction 2026-09-21, bin/resume/README.md; the fitter does not ship it on BUYSIDE-SELLSIDE either). packet -> `drafted-stale` (Stillman cited in bullets and/or short answers; rebuild needed, not a one-line cut). Undated and not in the live queue, so no deadline is lost.

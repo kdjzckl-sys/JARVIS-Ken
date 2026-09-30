@@ -19,6 +19,7 @@ source_urls:
 lead_urls: []
 crm_link: ""
 packet: drafted
+resume_as_of: 2026-09-22
 cv_variant: "FINANCE"
 ats: "n/a — a notification form is not parsed against a job description."
 reviewed: "n/a — no persuasive claim for a reviewer to falsify"

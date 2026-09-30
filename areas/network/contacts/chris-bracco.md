@@ -284,6 +284,7 @@ alone** — it does not need him to be an alum, and claiming he is one to his fa
 Kenneth's own guess is how the ask dies.
 
 ## Touchpoints
+- 2026-09-30 — Currency check (daily pass): STILL-CURRENT. FINRA BrokerCheck public API: CRD 2819423, Active, Santander US Capital Markets. The 09-25 reconnect rewrite is honest framing (last real touch 2026-01-06, ~9 months), not a 'following up' note, and sends as written before its 2026-10-31 hook expiry. Now 2 days late.
 
 - 2025-11-26 — LinkedIn connection established.
 - 2025-12-02 — Kenneth cold opener (LinkedIn). **Kenneth's own send.**

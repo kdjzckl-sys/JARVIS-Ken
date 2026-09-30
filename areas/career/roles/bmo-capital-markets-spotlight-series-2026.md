@@ -18,12 +18,13 @@ source_urls:
 lead_urls: []
 crm_link: ""
 packet: drafted
+resume_as_of: 2026-09-22
 cv_variant: "S&T"
 ats: "n/a — event registration, not a parsed application. A keyword score against an events page would be theatre."
 reviewed: "n/a — registration form only; no persuasive claim for a reviewer to falsify"
 sourced: 2026-09-08
 applied: ""
-revisit: 2026-09-23
+revisit: 2026-11-02
 ---
 
 # BMO Capital Markets — Fall 2026 Virtual Spotlight Series
@@ -169,3 +170,4 @@ what he takes out of it.**
   prose asserting a status, served to a non-browser client, with no error code attached.**
   **Verification did not complete this pass. Recorded as UNRESOLVED rather than guessed in either
   direction.** If it is live it is a ~3-minute registration; the next pass owes it a browser render.
+- 2026-09-29 — revisit came due. BMO's US student-events page (HTTP 200) no longer lists any second-year / Summer 2028 Spotlight session. Stays `closed`; revisit 2026-11-02 for the next series.

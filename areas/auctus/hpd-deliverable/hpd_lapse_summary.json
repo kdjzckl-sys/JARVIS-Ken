@@ -1,0 +1,56 @@
+{
+  "as_of": "2026-09-29",
+  "band": [
+    10,
+    99
+  ],
+  "pulled": {
+    "tesw-yqqr": "2026-09-29T11:25:09",
+    "feu5-w2e2": "2026-09-29T11:26:29"
+  },
+  "raw_rows": {
+    "tesw-yqqr": 203887,
+    "feu5-w2e2_agent": 161136
+  },
+  "citywide_buildings": 203811,
+  "citywide_expired_any": 180251,
+  "citywide_expired_over_1yr": 49562,
+  "distinct_agent_keys": 78007,
+  "band_all": {
+    "firms": 1374,
+    "buildings": 34664,
+    "expired_any": 29372,
+    "expired_over_1yr": 2847,
+    "firms_with_any_over_1yr": 572
+  },
+  "band_corporate": {
+    "firms": 864,
+    "buildings": 24112,
+    "expired_any": 20981,
+    "expired_over_1yr": 1998,
+    "firms_with_any_over_1yr": 380
+  },
+  "band_individual": {
+    "firms": 510,
+    "buildings": 10552,
+    "expired_any": 8391,
+    "expired_over_1yr": 849,
+    "firms_with_any_over_1yr": 192
+  },
+  "band_corporate_ex_servicer": {
+    "firms": 859,
+    "buildings": 23902,
+    "expired_any": 20772,
+    "expired_over_1yr": 1848,
+    "firms_with_any_over_1yr": 375
+  },
+  "corp_10_99": {
+    "firms": 864,
+    "buildings": 24112,
+    "expired_any": 20981,
+    "expired_over_1yr": 1998,
+    "firms_with_any_over_1yr": 380
+  },
+  "corp_10_99_currently_filing": 285,
+  "partial": false
+}

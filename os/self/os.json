@@ -24,14 +24,30 @@
   "class": "A",
   "class_reason": "Health, financial and family data. Never leaves Anthropic.",
   "new_work_lands_in": "os/self/",
-
   "agents": [
-    { "id": "bolt", "role": "athletic performance -- gym, basketball skill, sprint work, vertical, and the recomp nutrition under it" },
-    { "id": "structuro", "role": "habit architecture -- identity, stacks anchored to real routines, 2-minute versions, environment design" },
-    { "id": "ford", "role": "personal research -- philosophy, psychology, finance, and how they connect" },
-    { "id": "berkshire", "role": "investment + venture scout -- four lanes, a bear case and a kill condition on every idea" }
+    {
+      "id": "ballast",
+      "role": "the OS AI -- its own identity, memory (os/self/MEMORY.md) and write walls; Kenneth delegates here",
+      "interactive": true,
+      "interactive_why": "Opened by Kenneth (`ballast` in a terminal / the Claude app); never dispatched headlessly."
+    },
+    {
+      "id": "bolt",
+      "role": "athletic performance -- gym, basketball skill, sprint work, vertical, and the recomp nutrition under it"
+    },
+    {
+      "id": "structuro",
+      "role": "habit architecture -- identity, stacks anchored to real routines, 2-minute versions, environment design"
+    },
+    {
+      "id": "ford",
+      "role": "personal research -- philosophy, psychology, finance, and how they connect"
+    },
+    {
+      "id": "berkshire",
+      "role": "investment + venture scout -- four lanes, a bear case and a kill condition on every idea"
+    }
   ],
-
   "areas": [
     "areas/health",
     "areas/training",
@@ -41,10 +57,8 @@
     "areas/finances",
     "areas/family"
   ],
-
   "bins": [],
   "bins_note": "No bin/ tooling of its own. As of 2026-09-17 it has one system under os/self/ (see `systems`), which is the new-convention location; the original finding -- that the OS holding the non-negotiables had no automation at all -- is narrowed, not closed, because an instrument that reads a series is not a loop that produces one.",
-
   "systems": [
     {
       "id": "nonneg",
@@ -56,21 +70,34 @@
       "store": "os/self/data/checkins.jsonl",
       "provenance": "checkin -- operator self-report, already declared EXTERNAL in os/afferent.py",
       "landed": "2026-09-17",
-      "open": "NOT YET REGISTERED in os/afferent.py EXTRA_STORES, so the store does not yet count toward Self's afferent verdict. Deferred to avoid a write conflict while the forge lane was editing that file."
+      "open": "Registered in os/afferent.py EXTRA_STORES (verified 2026-09-29). The gap is now coverage, not wiring: 1 day recorded out of 9 as of 2026-09-29 (`nonneg.py status`)."
     }
   ],
-
   "loops": [],
   "loops_note": "ZERO. Nothing here runs unless Kenneth runs it.",
-
-  "goals": ["ultralearning"],
-
-  "commands": ["ballast", "habit", "deep", "explain", "learn", "learned", "book", "breakdown", "earnings"],
-
-  "dashboards": ["/train", "/learn"],
-
-  "scheduled_tasks": ["JARVIS-Agent-Structuro", "JARVIS-Agent-Ford", "JARVIS-Agent-Berkshire"],
-
+  "goals": [
+    "ultralearning"
+  ],
+  "commands": [
+    "ballast",
+    "habit",
+    "deep",
+    "explain",
+    "learn",
+    "learned",
+    "book",
+    "breakdown",
+    "earnings"
+  ],
+  "dashboards": [
+    "/train",
+    "/learn"
+  ],
+  "scheduled_tasks": [
+    "JARVIS-Agent-Structuro",
+    "JARVIS-Agent-Ford",
+    "JARVIS-Agent-Berkshire"
+  ],
   "hard_rules": [
     "bolt programs and adjusts; it does not track daily completion. structuro designs the architecture; it does not nag.",
     "Never invent numbers Kenneth has not given -- no fabricated lifts, weights, or sessions.",

@@ -1,49 +1,48 @@
 [auctus · board mode]
 
-_Generated 2026-09-25 by `bin/lambo-board.py` from deals.json (updated 2026-09-24, 1242 tracked leads). Deterministic projection — edit deals.json, not this file._
+_Generated 2026-09-30 by `bin/lambo-board.py` from deals.json (updated 2026-09-29, 1270 tracked leads). Deterministic projection — edit deals.json, not this file._
 
 ## Funnel
-* **sourced**: 995
+* **sourced**: 1023
 * **contacted**: 244
-* **won**: 1
-* **meeting**: 2
+* **lost**: 2
+* **meeting**: 1
 
-Active (workable): **246** · Sourced backlog (not yet contacted): **995**
+Active (workable): **245** · Sourced backlog (not yet contacted): **1023**
 
 ## ⚠ Needs Action
-* **Blue Wolf Capital Partners LLC** — *contacted*, next_touch 2026-08-28 is **28d overdue**. Work / contact
-* **Stone-Goff Partners** — *contacted*, next_touch 2026-08-28 is **28d overdue**. Work / contact
-* **Atlantic Westchester, Inc.** — *contacted*, next_touch 2026-08-28 is **28d overdue**. Work / contact
-* **The Agency Rutherford** — *contacted*, next_touch 2026-08-30 is **26d overdue**. Work / contact
-* **O'Neill Logistics** — *contacted*, next_touch 2026-08-31 is **25d overdue**. Work / contact
-* **MidCap Advisors, LLC** — *contacted*, next_touch 2026-08-31 is **25d overdue**. Work / contact
-* **CSG Partners, LLC** — *contacted*, next_touch 2026-09-01 is **24d overdue**. Work / contact
-* **Levitt-Fuirst Associates, Ltd.** — *contacted*, next_touch 2026-09-01 is **24d overdue**. Work / contact
-* **Thalle Industries, Inc.** — *contacted*, next_touch 2026-09-01 is **24d overdue**. Work / contact
-* **Clarion Capital Partners, LLC** — *contacted*, next_touch 2026-09-02 is **23d overdue**. Work / contact
-* **Tompkins Excavating Corp.** — *contacted*, next_touch 2026-09-02 is **23d overdue**. Work / contact
-* **Murphy Brothers Contracting, Inc.** — *contacted*, next_touch 2026-09-02 is **23d overdue**. Work / contact
-* **Thompson & Bender** — *contacted*, next_touch 2026-09-03 is **22d overdue**. Work / contact
-* **Garnett Station Partners** — *contacted*, next_touch 2026-09-03 is **22d overdue**. Work / contact
-* **A Neumann & Associates, LLC** — *contacted*, next_touch 2026-09-03 is **22d overdue**. Work / contact
-* **Librett Real Estate Group** — *contacted*, next_touch 2026-09-08 is **17d overdue**. Dial Steve Librett 914-636-6100 - NYS Lead Rental Registry HQ ZIP signal (decays today) - Keel Phase-0 operator conversation Day 7
-* **KeyVest LLC** — *contacted*, next_touch 2026-09-08 is **17d overdue**. Dial Thomas Santoro 732-597-1840 - Long Branch Ord O-16-26 CO angle (decays today) - Keel Phase-0 operator conversation Day 7
-* **Ed Ryan Real Estate Group** — *contacted*, next_touch 2026-09-22 is **3d overdue**. COLD CALL 631-647-4100 — navigate to signing DM (Paige Ryan is entry point only); qualify: Budget + Timeline; score 89 hot
-* **Brown Harris Stevens NJ - Hoboken** — *meeting*, next_touch 2026-09-24 is **1d overdue**. CALL after 1pm: Richard Woodhold 551-655-4130 — send proposal; confirmed lead gen interest 09-19; get direct email on call
-* **EFK Group** — *meeting*, next_touch 2026-09-24 is **1d overdue**. CALL: Randy Morales 609-393-5838 — capture 09-02 meeting outcome (20d unlogged — CALL TODAY); if positive -> draft proposal+SOW immediately; if negative -> close-lost
-* **All Island Property Options** — *contacted*, hot (fit 44 / intent 32), **37 days stale** (last touch 2026-08-19, no next_touch set). Work / contact
-* **Blue Island Homes** — *contacted*, warm (fit 50 / intent 16 via expansion), **37 days stale** (last touch 2026-08-19, no next_touch set). Work / contact
-* **Mission Realty** — *contacted*, warm (fit 40 / intent 20), **37 days stale** (last touch 2026-08-19, no next_touch set). Work / contact
-* **Platinum Forbes Global Properties** — *contacted*, warm (fit 46 / intent 11 via expansion), **87 days stale** (last touch 2026-06-30, no next_touch set). Work / contact
-* **Hauss & Dwell Real Estate** — *contacted*, warm (fit 50 / intent 7 via bmw_signal_note), **87 days stale** (last touch 2026-06-30, no next_touch set). Work / contact
-* **Coldwell Banker Realty - Hoboken** — *contacted*, warm (fit 50 / intent 7 via inbound_reply), **87 days stale** (last touch 2026-06-30, no next_touch set). Work / contact
-* **MIG Real Estate** — *contacted*, warm (fit 50 / intent 7 via bmw_signal_note), **87 days stale** (last touch 2026-06-30, no next_touch set). Work / contact
-* **RHO Residential** — *contacted*, warm (fit 48 / intent 8 via news_mention), **87 days stale** (last touch 2026-06-30, no next_touch set). Work / contact
-* **CORE Real Estate** — *contacted*, warm (fit 44 / intent 11 via news_mention), **87 days stale** (last touch 2026-06-30, no next_touch set). Work / contact
-* **Hudson Digs Realty LLC** — *contacted*, warm (fit 48 / intent 7 via bmw_signal_note), **87 days stale** (last touch 2026-06-30, no next_touch set). Work / contact
-* _…and **211** more stale active deals (up to 87d), ranked below. None has a next_touch booked._
+* **Blue Wolf Capital Partners LLC** — *contacted*, next_touch 2026-08-28 is **33d overdue**. Work / contact
+* **Stone-Goff Partners** — *contacted*, next_touch 2026-08-28 is **33d overdue**. Work / contact
+* **Atlantic Westchester, Inc.** — *contacted*, next_touch 2026-08-28 is **33d overdue**. Work / contact
+* **The Agency Rutherford** — *contacted*, next_touch 2026-08-30 is **31d overdue**. Work / contact
+* **O'Neill Logistics** — *contacted*, next_touch 2026-08-31 is **30d overdue**. Work / contact
+* **MidCap Advisors, LLC** — *contacted*, next_touch 2026-08-31 is **30d overdue**. Work / contact
+* **CSG Partners, LLC** — *contacted*, next_touch 2026-09-01 is **29d overdue**. Work / contact
+* **Levitt-Fuirst Associates, Ltd.** — *contacted*, next_touch 2026-09-01 is **29d overdue**. Work / contact
+* **Thalle Industries, Inc.** — *contacted*, next_touch 2026-09-01 is **29d overdue**. Work / contact
+* **Clarion Capital Partners, LLC** — *contacted*, next_touch 2026-09-02 is **28d overdue**. Work / contact
+* **Tompkins Excavating Corp.** — *contacted*, next_touch 2026-09-02 is **28d overdue**. Work / contact
+* **Murphy Brothers Contracting, Inc.** — *contacted*, next_touch 2026-09-02 is **28d overdue**. Work / contact
+* **Thompson & Bender** — *contacted*, next_touch 2026-09-03 is **27d overdue**. Work / contact
+* **Garnett Station Partners** — *contacted*, next_touch 2026-09-03 is **27d overdue**. Work / contact
+* **A Neumann & Associates, LLC** — *contacted*, next_touch 2026-09-03 is **27d overdue**. Work / contact
+* **Librett Real Estate Group** — *contacted*, next_touch 2026-09-08 is **22d overdue**. Dial Steve Librett 914-636-6100 - NYS Lead Rental Registry HQ ZIP signal (decays today) - Keel Phase-0 operator conversation Day 7
+* **KeyVest LLC** — *contacted*, next_touch 2026-09-08 is **22d overdue**. Dial Thomas Santoro 732-597-1840 - Long Branch Ord O-16-26 CO angle (decays today) - Keel Phase-0 operator conversation Day 7
+* **Ed Ryan Real Estate Group** — *contacted*, next_touch 2026-09-22 is **8d overdue**. COLD CALL 631-647-4100 — navigate to signing DM (Paige Ryan is entry point only); qualify: Budget + Timeline; score 89 hot
+* **Brown Harris Stevens NJ - Hoboken** — *meeting*, next_touch 2026-09-29 is **1d overdue**. CALL after 1pm: Richard Woodhold 551-655-4130 — send proposal; confirmed lead gen interest 09-19; get direct email on call
+* **All Island Property Options** — *contacted*, hot (fit 44 / intent 32), **42 days stale** (last touch 2026-08-19, no next_touch set). Work / contact
+* **Blue Island Homes** — *contacted*, warm (fit 50 / intent 16 via expansion), **42 days stale** (last touch 2026-08-19, no next_touch set). Work / contact
+* **Mission Realty** — *contacted*, warm (fit 40 / intent 20), **42 days stale** (last touch 2026-08-19, no next_touch set). Work / contact
+* **Platinum Forbes Global Properties** — *contacted*, warm (fit 46 / intent 11 via expansion), **92 days stale** (last touch 2026-06-30, no next_touch set). Work / contact
+* **Hauss & Dwell Real Estate** — *contacted*, warm (fit 50 / intent 7 via bmw_signal_note), **92 days stale** (last touch 2026-06-30, no next_touch set). Work / contact
+* **Coldwell Banker Realty - Hoboken** — *contacted*, warm (fit 50 / intent 7 via inbound_reply), **92 days stale** (last touch 2026-06-30, no next_touch set). Work / contact
+* **MIG Real Estate** — *contacted*, warm (fit 50 / intent 7 via bmw_signal_note), **92 days stale** (last touch 2026-06-30, no next_touch set). Work / contact
+* **RHO Residential** — *contacted*, warm (fit 48 / intent 8 via news_mention), **92 days stale** (last touch 2026-06-30, no next_touch set). Work / contact
+* **CORE Real Estate** — *contacted*, warm (fit 44 / intent 11 via news_mention), **92 days stale** (last touch 2026-06-30, no next_touch set). Work / contact
+* **Hudson Digs Realty LLC** — *contacted*, warm (fit 48 / intent 7 via bmw_signal_note), **92 days stale** (last touch 2026-06-30, no next_touch set). Work / contact
+* _…and **216** more stale active deals (up to 92d), ranked below. None has a next_touch booked._
 
-## Sourced backlog (995)
+## Sourced backlog (1023)
 Not individually listed — BMW-sourced leads awaiting a first touch (they move to Contacted on outreach). Full detail in deals.json; ranked call order in cold-call-queue.csv.
 
 ## Contacted (244)
@@ -292,18 +291,18 @@ Not individually listed — BMW-sourced leads awaiting a first touch (they move 
 * **Carolinas Dynamic Realty** — cold (fit 0 / intent 12)
 * **Victor Capital Partners** — cold (fit 0 / intent 0) · phone (212) 202-3340
 
-## Won (1)
+## Lost (2)
 * **Stanton Company REALTORS** — hot (fit 44 / intent 50) · email info@stantonrealtors.com · phone (917) 536-8257
   * CLOSED 2026-08-24. ACV $3,000. First Auctus close. Board write-rename bug logged stage=proposal on 2026-08-28; restored to won by lambo:correction 2026-08-29. Independent since 1922. Office 973-746-1313; cell 917-536-8257=direct. Multi-source. Essex=master-light. NAME-ONLY (no firm-specific dated trigger). Net-new vs master. Â· Signal: name-only (no signal) - NAR/CPEA buyer-rep mandate (NJ eff Aug-2024) segment tailwind only Â· src: stantonrealtors.com + njmls.com + Yelp Â· BMW fit 5 / signal 2 / reach 5 Â· Montclair, NJ
-
-## Meeting (2)
 * **EFK Group** — hot (fit 48 / intent 35) · email hello@efkgroup.com · phone 609-393-5838
   * 80 Hamilton Ave Suite 100, Trenton NJ 08611 (also a DC office). Strongest signal in this batch: a named owner-operator who has already spent on AI, measured a return, and is publicly extending it into client delivery - budget precedent exists, and the owner IS the decision seat. Angle: she is productizing her internal win for clients by hand; Auctus sells that build-out layer. Â· Signal: Bought and deployed a customized AI platform holding the agency's knowledge base, workflows, financials and performance data; publicly reported a 20-22% productivity gain and said she is now extending AI-built video, content and social capabilities to clients. Called AI 'the biggest business revolution we have ever seen' on the NJBIZ AI panel. (2026-08-10) Â· BMW fit 5 / signal 5 / reach 4 Â· Trenton, 
 
-Meeting Wednesday 1pm with Randy ( Head of AI)
+Meeting Wednesday 1pm with Randy ( Head of AI) · CLOSE-LOST 2026-09-29: 09-02 1pm meeting with Randy (Head of AI) held; outcome never logged 27d later; presumed cold. Close-lost per dispatch 09-29.
+
+## Meeting (1)
 * **Brown Harris Stevens NJ - Hoboken** — cold (fit 7 / intent 22) · email maria.oblow@bhsusa.com · phone 201-478-6700
   * Hoboken office; reach via main 201-478-6700. Email pattern needs Hunter verification. Â· Signal: 2020 NJ REALTORS Circle of Excellence Bronze recipient Â· BMW fit 4 / signal 4 / reach 4 Â· Hoboken, NJ 
 
 Nick Gk, Maria wasn't there yet; he'll pass my number to her.
 
-[merged 1 duplicate row(s) sharing phone 2014786700] 200 Washington Street Hoboken. Named producer roster needs NJ DOBI search. Â· Signal: Hoboken office of Halstead brand Â· src: https://www.nystatemls.com/agency/nj/hoboken/halstead-property/3215/ Â· B, 551-655-4130 Richard Woodhold, call Richard later today anytime preferably after 1pm. Good convo. Uses chatgpt, ditigal staging for sale rentals and property analysis etc. Wants lead gen because thats somethin they struggle with
+[merged 1 duplicate row(s) sharing phone 2014786700] 200 Washington Street Hoboken. Named producer roster needs NJ DOBI search. Â· Signal: Hoboken office of Halstead brand Â· src: https://www.nystatemls.com/agency/nj/hoboken/halstead-property/3215/ Â· B, 551-655-4130 Richard Woodhold, call Richard later today anytime preferably after 1pm. Good convo. Uses chatgpt, ditigal staging for sale rentals and property analysis etc. Wants lead gen because thats somethin they struggle with  · 09-29 CALL TODAY: 40d since warm convo 08-20; proposal built never sent; call Richard Woodhold 551-655-4130 after 1pm to reactivate and send proposal. Confirmed pain: lead gen. Uses ChatGPT.

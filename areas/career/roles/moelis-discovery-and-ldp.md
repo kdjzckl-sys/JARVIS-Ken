@@ -19,6 +19,7 @@ source_urls:
 lead_urls: []
 crm_link: ""
 packet: drafted
+resume_as_of: 2026-09-22
 cv_variant: "IB"
 ats: "pass (2026-09-03) — FINANCE PDF hard checks pass; posting is a session list, keyword coverage not meaningful"
 reviewed: 2026-09-03

@@ -93,3 +93,5 @@ Would you be willing to speak to them about that gap? Any format, any month. A s
 
 **Gate:** cleared `os/career/outreach` on 2026-09-22 as part of a 35-message batch (mean boilerplate share 5.1%).
 
+## Touchpoints
+- 2026-09-30 — Currency check (daily pass): STILL-CURRENT. FINRA BrokerCheck public API: Catherine Clancy CRD 5178166, Active, J.P. Morgan Securities LLC.

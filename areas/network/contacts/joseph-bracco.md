@@ -161,3 +161,6 @@ contact file's own fields. The email spelled the desk correctly, the CRM did not
 so the match failed and the message read as having no anchor at all — a data-entry
 typo presenting as a copy problem. **If a re-import from the spreadsheet ever
 reintroduces it, fix the spreadsheet, not this file.**
+
+## Touchpoints
+- 2026-09-30 — Currency check (daily pass): STILL-CURRENT. FINRA BrokerCheck public API: CRD 4544260, Active, J.P. Morgan Securities LLC.

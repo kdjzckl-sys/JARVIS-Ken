@@ -18,6 +18,7 @@ source_urls:
 lead_urls: []
 crm_link: ""
 packet: drafted
+resume_as_of: 2026-09-22
 cv_variant: "S&T"
 ats: "pass (2026-09-02, standing) — FINANCE hard checks green: text layer 5,059 chars, name/email/phone/LinkedIn all parse, section order intact. No keyword run: this is an event registration, not a parsed requisition, and a coverage number here would be theatre."
 reviewed: "2026-09-07"

@@ -31,7 +31,7 @@ const MIN_SEGMENT_S = 0.2;
  * voice bleeding into the mic can't trigger a feedback loop. Tap the orb to
  * cut off the current reply.
  */
-export function OrbStage() {
+export function OrbStage({ color }: { color?: string } = {}) {
   const [state, setState] = useState<OrbState>("idle");
   const [amp, setAmp] = useState(0);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
@@ -130,6 +130,7 @@ export function OrbStage() {
       amplitude={amp}
       onActivate={activate}
       errorMessage={errorMessage}
+      color={color}
     />
   );
 }

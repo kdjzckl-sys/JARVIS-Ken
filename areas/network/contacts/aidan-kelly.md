@@ -133,6 +133,7 @@ graduating decade, different firm.
 correct second move is coffee in the city, not another question.
 
 ## Touchpoints
+- 2026-09-30 — Currency check (daily pass): UNVERIFIABLE via FINRA. FINRA BrokerCheck public API shows no Aidan Kelly at any Goldman Sachs entity (hits at Schwab, J.P. Morgan Securities and Fidelity are other people or unpinned). GSAM staff may simply be unregistered; no move is established. Re-check the source page before send.
 
 - 2026-09-08 — Sourced by extro from Seton Hall's own news page; the page was fetched directly and the panelist line, the panel date and the audience questions were all read verbatim rather than taken from a relay. All five gate fields pass. Channel resolved to LinkedIn; no email published, none constructed. A binding two-signal profile prerequisite was recorded because the name is common. Draft staged 2026-09-25. No contact made.
 

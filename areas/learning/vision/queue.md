@@ -107,11 +107,11 @@
 # Least-privilege for secret loading inside a process — why "load the whole .env" widens blast radius, how a template-expansion feature turns an in-memory secret table into an exfiltration primitive, and the capability-confinement patterns that prevent it [ultron jarvis 2026-08-17 P1]  [done 2026-09-22]
 # Exactly-once processing for at-least-once webhook delivery — why an insert-based "claim" is not idempotency, how a claim differs from a lease, and why the acknowledgement on a duplicate must depend on whether the original attempt completed [ultron auctus-portal 2026-08-22 P1]  [done 2026-09-24]
 # Forward-migration defaults in jsonb document stores — separating shape defaults from capability defaults, and the rule that an absent permission field always resolves to deny [ultron auctus-portal 2026-08-22 P1]  [done 2026-09-28]
-What makes an e-signature survive a hostile challenge under ESIGN/UETA — which audit fields must be server-authoritative, and the signed-nonce pattern for a provable client-observed timestamp [ultron auctus-portal 2026-08-22 P2]
+# What makes an e-signature survive a hostile challenge under ESIGN/UETA — which audit fields must be server-authoritative, and the signed-nonce pattern for a provable client-observed timestamp [ultron auctus-portal 2026-08-22 P2]  [done 2026-09-29]
 
 ## Auto-refilled 2026-09-28
 
-Magic-link and passwordless auth threat model — token entropy and lifetime, single-use burn vs mail-scanner prefetch, binding the link to the requesting browser, and why the inbox becomes the root of trust (Alt. Ego auth.js, Auctus portal)
+# Magic-link and passwordless auth threat model — token entropy and lifetime, single-use burn vs mail-scanner prefetch, binding the link to the requesting browser, and why the inbox becomes the root of trust (Alt. Ego auth.js, Auctus portal)  [done 2026-09-30]
 Next.js Server Actions as public POST endpoints — action-ID exposure, closure-captured values and their encryption, why every action needs its own authz + input validation, and the dead-code-elimination guarantees Next actually makes
 Cookie security attributes in depth — __Host-/__Secure- prefixes, Domain scoping and subdomain takeover, Partitioned (CHIPS), and session fixation: rotating the session identifier on every privilege change
 Timing and response-shape side channels in auth flows — user enumeration via latency and error text on login/magic-link endpoints, what timingSafeEqual does not cover (length, early return), and constant-work response design

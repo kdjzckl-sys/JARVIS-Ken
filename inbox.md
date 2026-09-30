@@ -149,6 +149,18 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - [P2] **Vision→Ultron Wire 2: least-privilege-secret-loading-in-process (2026-09-22)** — applies to jarvis, alt-ego, auctus; focused mini-audit needed. Brief: `JARVIS/wiki/raw/agents/vision/2026-09-22-least-privilege-secret-loading-in-process.md`
 - [P1] **auctus-portal: charge.refunded permanently dropped when it arrives before checkout.session.completed** — Ultron (2026-09-24): refund event arrives before the session event; handler drops the refund permanently as unrecognised — refund invisible to portal admin. Brief: `JARVIS/wiki/raw/agents/vision/2026-09-24-webhook-exactly-once-claim-vs-lease-ack-semantics.md`
 - [P2] **Vision→Ultron Wire 2: webhook-exactly-once-claim-vs-lease-ack-semantics (2026-09-24)** — applies to auctus, jarvis; focused mini-audit needed. Brief: `JARVIS/wiki/raw/agents/vision/2026-09-24-webhook-exactly-once-claim-vs-lease-ack-semantics.md`
+- [P0] **Auctus auto-send: send_cdp.py transmits any forged *.authorized.json** — no provenance/suppression/CAN-SPAM/voice/cap re-check; latent until physical_address is set — do NOT set physical_address before the fix. (Ultron 2026-09-28) Brief: `JARVIS/wiki/raw/agents/ultron/2026-09-28-auctus-autosend-cdp.md`
+- [P1] **Auctus auto-send: CONDITIONAL-GO — logged-in Chrome profile is ambient Gmail send capability reachable around re-verify (R-1)** — (Ultron 2026-09-28) Brief: `JARVIS/wiki/raw/agents/ultron/2026-09-28-auctus-autosend-cdp.md`
+- [P0] **JARVIS fleet: OAuth session expired — re-auth immediately** — 18 agents died 09-28 12:12 ET; tonight's crons will fail again if session not renewed. (Chairman 2026-09-29) Brief: `JARVIS/wiki/raw/agents/chairman/2026-09-29-executive-brief.md`
+- [P0] **Auctus: BHS proposal 26d unsent + EFK outcome 26d unlogged** — only two live deals in a 0-win pipeline; both near cold threshold. Call BHS Woodhold 551-655-4130 + log EFK Group Randy meeting outcome today. (Chairman 2026-09-29) Brief: `JARVIS/wiki/raw/agents/chairman/2026-09-29-executive-brief.md`
+- [P1] **Auctus: physical_address null blocks email auto-send** — ratified 09-28; PO box is the only unblock. Set physical_address before enabling auto-send. (Chairman 2026-09-29) Brief: `JARVIS/wiki/raw/agents/chairman/2026-09-29-executive-brief.md`
+- [P1] **JARVIS: extro 10 live errors / 7d (worst in fleet) + pirate error 09-29** — career OS at 0 external conversations. (Chairman 2026-09-29) Brief: `JARVIS/wiki/raw/agents/chairman/2026-09-29-executive-brief.md`
+- [P0] **Career: Amex sophomore application closes TONIGHT 11:55pm ET (Oracle req 26011904) + Rizzo time slots overdue** — 20 min to submit (score 81); send Rizzo available time slots now. (Chairman 2026-09-30) Brief: `JARVIS/wiki/raw/agents/chairman/2026-09-30-executive-brief.md`
+- [P2] **Vision→Ultron Wire 2: forward-migration-defaults-absent-permission-deny (2026-09-28)** — applies to auctus, alt-ego, jarvis; focused mini-audit needed. Brief: `JARVIS/wiki/raw/agents/vision/2026-09-28-forward-migration-defaults-absent-permission-deny.md`
+- [P2] **Vision→Ultron Wire 2: esign-audit-field-provenance-signed-nonce (2026-09-29)** — applies to auctus (auctus-portal signing rail); focused mini-audit needed. Brief: `JARVIS/wiki/raw/agents/vision/2026-09-29-esign-audit-field-provenance-signed-nonce.md`
+- [P1] **Career: Point72 closes 10-01 (TOMORROW), Goldman 10-04, Bain 10-05** — three applications inside 6 days; finished packets exist for all three. (Chairman 2026-09-30) Brief: `JARVIS/wiki/raw/agents/chairman/2026-09-30-executive-brief.md`
+- [P1] **JARVIS 4 OSes live errors (2026-09-30 update): Aston at 50% failure rate (6/12 in 7d)** — Auctus/AltEgo/Career/Forge all live; Aston failure rate new fleet floor. (Chairman 2026-09-30) Brief: `JARVIS/wiki/raw/agents/chairman/2026-09-30-executive-brief.md`
+- **Manual ingest needed: FlyAOC** — Auto-ingest errored (CLIP-REVIEW); run `/ingest 2026-09-29-flyaoc-evaluating-agentic-ontology-curation-of-drosophila-sc` manually. File: `queue/clippings/2026-09-29-flyaoc-evaluating-agentic-ontology-curation-of-drosophila-sc.md`
 
 ---
 
@@ -191,6 +203,10 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [DECIDE] **BMW autoresearch loop vs rotation (2026-09-19)** — The 09-19 autoresearch improvement run claimed the VC+Startups vertical rotation slot to rebuild the 09-17 IB/PE brief (7→26 leads). VC/Startups is now 1 rotation stale (last: 09-12). Decide: should the improvement loop preempt the scheduled vertical, or should both run alongside? Right now it silently skips a vertical. Edit `bin/loops/nightly-vertical.py`.
 
 [DECIDE] **extro anchor-rarity threshold drifted — "Sales" / "Product" / "Executive" eligible as anchors again (2026-09-22, pre-existing)** — `test_industry_words_are_not_anchors_inside_their_own_lane` now fails: `GENERIC_DF` is fixed at 0.08 but `df("sales")` inside the S&T lane is 0.0795 (14/176) and `df("Product")` (0.017) / `df("Executive")` (0.074) are under it too. No draft in the 09-22 batch was approved on a generic word alone — the gate held — but one more contact in the lane and it fails open. Fix is a decision: fixed threshold vs percentile vs absolute-count floor. Changing it touches a ratified gate, not a patch call. Source: extro 2026-09-22 run; verified pre-existing against `areas/network/contacts-backup-2026-09-22`.
+
+[DECIDE] **forge/git: Strip large files from git history to unblock origin push** — `areas/auctus/bmw/_pm/contacts.json` (149.6 MB), `bldgs.json` (56.5 MB), `dos.json` (49.8 MB) landed in 70+ unpushed commits; origin push blocked since ≥09-23; 37 autostash entries churn on every pull-rebase. Backup branch `backup/pre-pm-purge-2026-09-28` exists. Fix = strip the three files from unpushed history + gitignore them (all re-downloadable via `_pm/pull.py`). Kenneth runs the rewrite — agent was denied the destructive git command. (2026-09-28)
+
+[DECIDE] **BMW accounting lane: move to monthly rotation** — 09-30 run yielded 4/64 (5th sweep in 29 days; independent NJ/NY mid-market exhausted). BMW recommends monthly cadence; run cost $8.80, over the $8/day sub-budget. Edit `bin/loops/nightly-vertical.py`. (BMW 2026-09-30) Brief: `JARVIS/wiki/raw/agents/bmw/2026-09-30-njny-accounting.md`
 
 ---
 
@@ -236,40 +252,18 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [?] 2026-09-21 11:43 -- ambient voice: "This one. Yeah." (no context)
 [?] 2026-09-21 11:58 -- voice fragment mid-lecture: "which is the important part here. When we take the region we see that okay patient just direct anyone's neurod" (truncated math/lecture; no work intent)
 [?] 2026-09-23 18:08 -- ambient voice: "inches. I feel like a... Let it out." (ambient; no work content)
-[2026-09-24 13:35] inbox-processor ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\inbox-processor\2026-09-24T13-30-32.log) (turns=16, cost=$1.1754)
-[2026-09-24 13:53] dyno ran — JARVIS/wiki/raw/agents/dyno/routing-2026-09-24-1352.md (turns=13, cost=$1.1045)
-[2026-09-25 12:45] lambo ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\lambo\2026-09-24T13-55-34.log) (turns=13, cost=$0.6963)
-[2026-09-25 12:50] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-09-25-markets-midday.md (turns=6, cost=$1.7175)
-[2026-09-25 12:52] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-09-25-markets-midday.md (turns=7, cost=$2.1243)
-[2026-09-25 12:55] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-09-25-markets-midday.md (turns=6, cost=$1.9766)
-[2026-09-25 13:03] kenny ran — areas\personal\kenny\podcast-brief.md (turns=9, cost=$0.6959)
-[2026-09-25 13:06] ferrari ran — JARVIS/wiki/raw/agents/ferrari/2026-09-25-mandem-distribution-decode.md (turns=5, cost=$2.2866)
-[2026-09-25 13:09] extro ran — JARVIS/wiki/raw/agents/extro/2026-09-22-daily-networking-pass.md (turns=7, cost=$7.4507)
-
-- [reels] Alt. Ego re-render COMPLETE: all 41 reels current, covers exported. Nothing is blocking a post. (2026-09-25)
-[2026-09-28 12:11] kenny FAILED — API unknown: Failed to authenticate: OAuth session expired and could not be refreshed
-[2026-09-28 12:11] bmw FAILED — API unknown: Failed to authenticate: OAuth session expired and could not be refreshed
-[2026-09-28 12:15] chairman FAILED — API unknown: Failed to authenticate: OAuth session expired and could not be refreshed
-[2026-09-28 12:36] aston ran — JARVIS/wiki/raw/agents/aston/2026-09-28-nyc-window-guard-notice-cycle.md (turns=5, cost=$2.0036)
-- [forge/git] DECISION: origin push blocked since ≥09-23. `JARVIS/wiki/raw/agents/bmw/_pm/contacts.json` (149.6 MB, over GitHub's 100 MB hard limit) plus bldgs.json 56.5 MB and dos.json 49.8 MB are in 70+ unpushed commits. That is the root of the pull-rebase stall and autostash churn (37 stashes). Fix = strip the three from unpushed history + gitignore them (re-downloadable via _pm/pull.py). Backup branch `backup/pre-pm-purge-2026-09-28` exists. The agent was denied the history rewrite; Kenneth runs it. (2026-09-28)
-- [routing] /council: loop `enterprise-fortune-targets` (auctus) pins `claude-sonnet-5` but is goal-dispatched and inherits goal-runner:default. The pin was never put to the council, so `registry.py check --strict` fails on DRIFT. Routing wins; ratify or drop the pin. (2026-09-28)
-[2026-09-28T13:28:30] [P0] ultron escalation — auctus-site: Auctus auto-send: send_cdp.py transmits any forged *.authorized.json (no provenance/suppression/CAN-SPAM/voice/cap re-check); latent until physical_address is set - do not set it before the fix  Brief: JARVIS/wiki/raw/agents/ultron/2026-09-28-auctus-autosend-cdp.md
-[2026-09-28 13:34] bugatti FAILED — no deliverable at JARVIS/wiki/raw/agents/bugatti (cost $0.91, turns=7, see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\bugatti\2026-09-28T12-50-52.log)
-[2026-09-28 13:34] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-09-28-markets-midday.md (turns=3, cost=$1.7922)
-[2026-09-28 14:07] structuro ran — JARVIS/wiki/raw/agents/structuro/2026-09-28-weekly-review.md (turns=12, cost=$0.5825)
-[2026-09-28 14:13] kenny ran — areas\personal\kenny\podcast-brief.md (turns=9, cost=$0.6819)
-[2026-09-28 14:31] learned ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\learned\2026-09-28T14-26-41.log) (turns=14, cost=$0.899)
-- [2026-09-28 15:02] So we will also chat for eight, here's your screen.
-[2026-09-28 15:51] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-09-28-markets-preclose.md (turns=20, cost=$1.8123)
-[2026-09-28T15:55:43] [P1] ultron escalation — auctus-site: Auto-send re-audit CONDITIONAL-GO: transport fixed, but the logged-in Chrome profile is still an ambient Gmail send capability reachable around re-verify (R-1)  Brief: JARVIS/wiki/raw/agents/ultron/2026-09-28-auctus-autosend-cdp.md
-[2026-09-28 16:39] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-09-28-markets-close.md (turns=6, cost=$1.1872)
-
-- [reels] Alt. Ego re-render COMPLETE: all 41 reels current, covers exported. Nothing is blocking a post. (2026-09-28)
-[2026-09-28 16:47] bmw ran — JARVIS/wiki/raw/agents/bmw/2026-09-28-njny-real-estate.md (turns=4, cost=$6.9477)
-[2026-09-28 18:24] vision auto-refilled queue (+10 topics, 41/50)
-[2026-09-28 18:32] kenny FAILED — no deliverable at areas\personal\kenny\podcast-brief.md (cost $0.36, turns=6, see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\kenny\2026-09-28T18-29-45.log)
-[2026-09-28 18:35] Vision->Ultron (Wire 2): 2026-09-28-forward-migration-defaults-absent-permission-deny applies to auctus, alt-ego, jarvis - consider a focused mini-audit for this class. Brief: JARVIS/wiki/raw/agents/vision/2026-09-28-forward-migration-defaults-absent-permission-deny.md
-[2026-09-28 18:36] vision ran — JARVIS/wiki/raw/agents/vision/2026-09-28-forward-migration-defaults-absent-permission-deny.md (turns=15, cost=$2.8598)
-- [morning-digest] JARVIS/wiki/raw/agents/chairman/morning-digest-2026-09-28.md — overnight fleet rollup
-[2026-09-28 19:14] spotter ran — JARVIS/wiki/raw/agents/spotter/2026-09-28-sureflow-diff-gohighlevel-decode.md (turns=6, cost=$1.4444)
-- [2026-09-29] **MODEL PIN DEAD.** DEAD SEATS: nissan, aston, extro, pagani, mercedes, lambo, kenny, bolt, midas, ultron, structuro, ferrari, bugatti, bmw, ford, vision - these Hermes seats have no working model. Run /models probe then /models bench. Detail: runtime/modellab/pin-check.log
+[?] 2026-09-28 15:02 -- "So we will also chat for eight, here's your screen." (garbled voice capture; no work content)
+[?] 2026-09-30 11:09 -- "or do buy XDS depending upon the access work." (garbled voice capture; no work content)
+[2026-09-30 11:20] inbox-processor ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\inbox-processor\2026-09-30T11-15-32.log) (turns=11, cost=$0.9753)
+[2026-09-30 15:20] Vision→Ultron (Wire 2): magic-link-passwordless-threat-model applies to alt-ego, auctus — consider a focused mini-audit for this class. Brief: JARVIS/wiki/raw/agents/vision/2026-09-30-magic-link-passwordless-threat-model.md
+[2026-09-30 11:21] vision ran — JARVIS/wiki/raw/agents/vision/2026-09-30-magic-link-passwordless-threat-model.md (turns=8, cost=$3.5451)
+[2026-09-30 11:22] extro FAILED — no deliverable at JARVIS/wiki/raw/agents/extro (cost $10.33, turns=3, see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\extro\2026-09-30T10-05-19.log)
+[2026-09-30 11:32] lambo ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\lambo\2026-09-30T11-30-42.log) (turns=10, cost=$0.819)
+[2026-09-30 11:35] bugatti ran — JARVIS/wiki/raw/agents/bugatti/2026-09-30-focus-town-deep-map.md (turns=6, cost=$2.7156)
+- [2026-09-30 11:35] feed-puller dropped 5 new clipping(s) into the triage queue
+[2026-09-30 12:10] hunter ran — JARVIS/wiki/raw/agents/hunter/2026-09-30-hunter-daily.md (turns=4, cost=$8.5875)
+[2026-09-30 12:12] pirate ran — JARVIS/wiki/raw/agents/pirate/2026-09-30-firm-hosted-2b-supplements-and-the-prep-school-trap.md (turns=4, cost=$8.3304)
+[2026-09-30 12:15] aston ran — JARVIS/wiki/raw/agents/aston/2026-09-30-ghl-distinction-one-liner.md (turns=7, cost=$2.0825)
+[2026-09-30 12:53] bugatti FAILED — no deliverable at JARVIS/wiki/raw/agents/bugatti (cost $1.97, turns=3, see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\bugatti\2026-09-30T12-11-08.log)
+[2026-09-30 12:59] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-09-30-markets-midday.md (turns=21, cost=$2.2864)
+[2026-09-30 16:22] kenny FAILED — no deliverable at JARVIS/wiki/raw/agents/kenny (cost $1.8, turns=3, see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\kenny\2026-09-30T16-16-29.log)

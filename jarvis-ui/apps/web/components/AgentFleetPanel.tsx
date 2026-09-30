@@ -29,8 +29,16 @@ function dotStyle(codename: string, state: string, fallback: string): React.CSSP
  * rows, so the grid scrolls inside a bounded box instead of pushing the panels
  * below it off-screen.
  */
-export function AgentFleetPanel() {
-  const [agents, setAgents] = useState<AgentActivity[]>([]);
+export function AgentFleetPanel({
+  only,
+  title = "AI Ops · Fleet",
+}: {
+  /** Restrict the grid to these codenames (an OS roster). Home passes nothing. */
+  only?: string[];
+  title?: string;
+} = {}) {
+  const [all, setAgents] = useState<AgentActivity[]>([]);
+  const agents = only ? all.filter((a) => only.includes(a.codename)) : all;
 
   useEffect(() => {
     let cancel = false;
@@ -62,7 +70,7 @@ export function AgentFleetPanel() {
     <div className="cmd-panel shrink-0 p-2.5">
       <div className="mb-1.5 flex items-center justify-between">
         <span className="cmd-head flex items-center gap-2">
-          <span className="live-dot" /> AI Ops · Fleet
+          <span className="live-dot" /> {title}
         </span>
         <span className="flex gap-2 text-[10px] uppercase tracking-wide2">
           <span className="text-[var(--text-faint)]">{agents.length}</span>

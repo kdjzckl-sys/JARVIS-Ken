@@ -1,0 +1,21 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "Your florist struck the install. Billing didn't.",
+  "stat": {
+    "value": "Struck ≠ Invoiced",
+    "label": "Completed event teardowns matched to a closed client invoice",
+    "imagePrompt": "dark cinematic wedding venue ballroom at night after the event, floral arrangements being struck under a single spotlight, moody violet tones, no faces, minimal"
+  },
+  "outro": "Comment the last event that struck clean but sat unbilled. I'll send the teardown trigger, the invoice match, and the agent that runs it. (//floralgap)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought they had a scheduling problem. They had a teardown-to-invoice seam.\nThe crew closes the event the moment the last arrangement is struck, not at the studio's month-end billing run. Someone closes that venue's invoice five events running, for the same regional wedding venue, and the strike was never missing — it was logged and sitting in the same lead designer's checklist the whole time, and the walkthrough sign-off never got any less clear. One contract — signed but the deposit not yet reconciled — correctly sat open, which is the one case the check should leave alone.\n→ @auctussystemsandops (//floralgap)",
+  "hashtags": [
+    "#eventflorist",
+    "#weddingindustry",
+    "#opsautomation",
+    "#agenticAI",
+    "#eventproduction"
+  ]
+}

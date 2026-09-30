@@ -9,7 +9,9 @@ that reads the next meeting off it. Everything is derived at run time from FRED 
 ALFRED and the Board's own meeting calendar — no hand-typed dataset, no model
 call, no spend. Constitution: `../fomc-engine/README.md` (long form: `engine/README.md`).
 Dashboard: the repo's own `web/` app on :3050 -- **not** the cockpit, which no
-longer carries /fed.
+longer carries /fed. Deployed at https://fomc-dashboard-sigma.vercel.app, refreshed
+by `.github/workflows/refresh.yml` (weekdays 22:30 UTC + Sundays); the page shows
+`generated_at` -- if it is more than ~3 days old, the job has stalled.
 
 **The engine left this repo on 2026-09-18** and lives at
 `Downloads/fomc-engine` (private: github.com/kdjzckl-sys/fomc-engine). JARVIS
@@ -49,14 +51,18 @@ Fed call from a reaction function rather than a headline is the S&T interview.
   answer. "Hold" is a lossy summary of it.
 - **Always state the baseline.** The Fed holds ~71% of scheduled meetings. Any
   accuracy figure quoted without that is misleading, including by omission.
-- **Name the missing input when it matters.** There are no fed funds futures in
-  the model — Treasury-vs-effective-funds spreads stand in for CME pricing. At a
-  meeting inside two weeks, real FedWatch pricing is better than this model and
-  Kenneth should be told so rather than sold the output.
+- **Name what beats it when it matters.** The model carries a reconstructed fed
+  funds futures strip, but on the walk-forward record the raw futures column
+  beats the model on direction (90.8% vs 84.5%). At a meeting inside two weeks,
+  live FedWatch pricing is better than this model and Kenneth should be told so
+  rather than sold the output.
 - **Never fabricate a number the engine did not produce.** If a command fails or
   an artifact is missing, say which one and which command rebuilds it.
-- **It is a prior, not a call.** No statement language, no dot plot, no press
-  conference. At an ambiguous meeting the text is usually the whole story and
-  this model cannot see it.
+- **It is a prior, not a call.** The published model reads no statement language,
+  dots, news or shock gauges. Those blocks exist (`--with-news`, `--with-text`,
+  `--with-shock`) and were measured on 2026-09-30: news + shock call up to 6 more
+  of 233 meetings right but worsen log loss at every L2 tested, so they are off.
+  Quote that record, not "it has no text", when asked. The live meeting's own
+  words are never readable by construction.
 - Class C. If anything in this lane ever wants an LLM, that is a routing change
   and goes through `/council`, not through this command.

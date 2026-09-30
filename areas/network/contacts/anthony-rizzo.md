@@ -165,6 +165,7 @@ SRP speaker URLs 404; ZoomInfo/TheOrg are broker data and do not pass the gate; 
 returned zero from this box.)*
 
 ## Touchpoints
+- 2026-09-30 — Currency check (daily pass): UNVERIFIABLE (identity). FINRA BrokerCheck public API shows an ANTHONY RIZZO, CRD 6800098, Active at J.P. Morgan Securities LLC, which contradicts this file's 'not in BrokerCheck' line, but there are four Anthony Rizzos and nothing pins this CRD to him. Do not cite it. The warm-lapsed apology draft (last touch 2026-02-28, 7 months) is honest reconnect framing and sends as written.
 
 - 2025-11-24 — Kenneth cold opener. **Rizzo replied in 11 minutes and offered a call.**
 - 2025-11-27 — 11am Friday agreed.

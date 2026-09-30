@@ -3,7 +3,7 @@ name: Kristina Ruggeri
 network: s-and-t
 tier: analyst
 entry: sourced
-role: Analyst — Industrial sector coverage  # CORRECTED 2026-09-11: the prior value also claimed "Portfolio Manager, Argus High-Yield and Mid-Cap theme portfolios". NEITHER retrieved source supports that half. See the SEAT CORRECTION section. Do not restore it without a first-party page.
+role: Analyst - Industrial sector coverage; Portfolio Manager, Argus High-Yield and Mid-Cap theme portfolios   # RESTORED 2026-09-30 from argusresearch.com/AboutUs/OurPeople.aspx (first-party, verbatim). The 2026-09-11 "correction" that removed the PM half was wrong.
 firm: Argus Research
 how_kenneth_knows: ""
 how_met: cold
@@ -210,6 +210,7 @@ what she actually said, not the queued one above.
 
 
 ## Touchpoints
+- 2026-09-30 — **CURRENCY CHECK: STILL-CURRENT, and the FILE was wrong, not the world.** `argusresearch.com/AboutUs/OurPeople.aspx` retrieved 2026-09-30 prints verbatim: 'Kristina covers Industrial stocks for Argus. She is also the Portfolio Manager for the Argus High-Yield and Mid-Cap theme portfolios.' This file's own gate table already quoted that text, yet the 09-11 pass struck the PM half as unsupported. `role:` restored. The draft does not use the PM title and sends as written.
 
 - 2026-08-05 — Sourced by extro from Argus Research's own People page (seat, both portfolio mandates, tenure, prior employer, credentials, all verbatim). **Gated on channel. No contact.**
 

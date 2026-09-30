@@ -252,4 +252,4 @@ matches. No ask generated; extro is 23 drafts deep unsent.
   **"School Workshop Inquiry"** — not a fellowship waitlist. The "Join Waitlist" CTA lives on
   `/fellowship/`. **Not corrected blind**, because the CTA target was not resolved this pass; recorded
   so the October revisit fixes the link before anything is submitted into it.
-
+- 2026-09-30 - re-verified: sweep 403 is a bot wall: non-browser fetch of futurefounders.com/fellowship/ returned HTTP 200 today (les-00003). No change.

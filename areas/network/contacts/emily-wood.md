@@ -79,6 +79,7 @@ observation about multifamily investment-sales ops — offered with an explicit
 first two touches should land inside two weeks of each other.
 
 ## Touchpoints
+- 2026-09-30 — Stale self-description fixed in the staged note: 'freshman' -> 'sophomore' (class year rolled in September). Seat not re-checked this pass.
 - 2026-08-26 — **CLASSIFIED `NEW LIVE EVENT` in the event-decay sweep — and it supersedes the staged hook.** Two public facts about her existed before she was sourced (2026-07-28) and neither is in this file. **(1) She hosts a podcast**, *"Closing the Deal, Opening Up | Uncovering the Foundations of Commercial Real Estate's Visionaries"* — confirmed on three independent surfaces retrieved 2026-08-26: Apple Podcasts (`podcasts.apple.com/na/podcast/closing-the-deal-opening-up-uncovering-the/id1793776036`), Spotify (`open.spotify.com/show/6JLQC7rtAQaNE62CZkGR8r`), and its own feed page (`closing-the-deal.captivate.fm`, which states "Launching January 2025"). The show's stated episode structure is *"The Art of the Deal / The Art of Doing / The Art of Living."* **(2) She founded Huntington Creative and LØFTEN**, advisory platforms for CRE and proptech growth, and is a **GlobeSt. ELITE Women of Influence 2026** honoree. ⚠ **No specific episode date was retrieved** — the captivate landing page carries no episode list, and both first-party confirmations failed: `roi-nj.com` returned **HTTP 403** and `globest.com/2026/04/13/...` returned **HTTP 403**. Her GlobeSt 2026 speaker page (`event.globest.com/WomenOfInfluence/speaker/1270702/emily-wood`) now **301-redirects to the event landing** — the individual page is gone. **The podcast is the new hook and it is durable; the award is corroborating, not load-bearing.** Draft 3 written below. Seat NOT re-verified this pass — still no first-party Trivium page has ever been retrieved for her COO seat, now a 29-day-old gap. No contact made.
 
 - 2026-07-28 — Sourced by extro from the Bisnow appointment release. No contact yet.
@@ -293,7 +294,7 @@ show's stated framing only, which is what this note does.
 
 **Suggested send: 2026-09-01.** **Follow-up trigger: connection accepted and no message by 2026-09-15 -> the DM below.**
 
-> Emily - cold note, no mutual. I'm a Seton Hall freshman running an AI ops shop in NJ. Found Closing the Deal, Opening Up while reading up on Trivium - the Art of Doing framing is what proptech pitches always skip. Building the same muscle at much smaller scale. Following, not asking.
+> Emily - cold note, no mutual. I'm a Seton Hall sophomore running an AI ops shop in NJ. Found Closing the Deal, Opening Up while reading up on Trivium - the Art of Doing framing is what proptech pitches always skip. Building the same muscle at much smaller scale. Following, not asking.
 
 ### Follow-up DM - send 2026-09-15 if accepted and quiet
 

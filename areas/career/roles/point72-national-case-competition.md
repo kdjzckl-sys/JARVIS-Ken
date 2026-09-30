@@ -19,6 +19,7 @@ source_urls:
 lead_urls: []
 crm_link: ""
 packet: drafted
+resume_as_of: 2026-09-22
 cv_variant: "BUYSIDE-SELLSIDE"
 ats: "pass (2026-09-19) - BUYSIDE-SELLSIDE variant, all 5 hard checks green, exit 0."
 reviewed: "2026-09-19"
@@ -269,3 +270,4 @@ is a form and a conversation.
   **Also re-confirmed, and it is the part that actually costs time:** *"Teams must submit their presentation
   by **October 12, 2026**."* **Registration is the 10-01 deadline; the work is the 10-12 one**, and the real
   lead time on this item is recruiting two to four Seton Hall teammates, not filling in the form.
+- 2026-09-30 - re-verified: Greenhouse API 8726366002 live; posting still reads "The deadline for registration is October 1, 2026" and case assignment October 2. Sweep TimeoutError was transient.

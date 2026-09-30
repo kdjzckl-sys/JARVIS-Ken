@@ -1194,3 +1194,84 @@ Also overdue outside top 10: Levitt-Fuirst (21d), Thalle Industries (21d), Clari
 ## 2026-09-28 | STANDING FACT (Kenneth) — Stanton Company REALTORS is LOST
 
 Kenneth confirmed 2026-09-28: **Stanton is lost.** The won→lost board moves on 09-01, 09-15 and 09-16 were his real input, not the stage-reconcile bug. The lost→won "correction" rows from 08-29 to 09-17 were wrong, and the "escalate to Stark" notes on them are void. **Do not correct Stanton back to won.** A won→lost move made on the board is Kenneth's call unless he says otherwise. **The pipeline now has 0 closed-won deals.**
+- 2026-09-29 13:36 | [Context from JARVIS/wiki/raw/agents/chairman/2026-09-29-executive-brief.md]
+--- | slug: context-from-jarviswikirawagentschairman2026-09
+
+---
+## 2026-09-29 | Daily sweep (lambo autonomous)
+
+_Board regenerated: 1256 deals — Sourced 1009, Contacted 244, Lost 2, Meeting 1. Active (workable): 245. 0 closed-won deals (Stanton confirmed lost 09-28)._
+
+**Overdue follow-ups** — Thresholds: Meeting >0d past next_touch = overdue (stage weight 3×); Contacted >0d past next_touch = overdue (stage weight 1×). Ranked by stage weight × days overdue, capped at 10.
+
+1. **Brown Harris Stevens NJ - Hoboken** — meeting (3×), next_touch 2026-09-29 (today). 40d since warm convo 08-20; proposal built never sent. Richard Woodhold, 551-655-4130 (call after 1pm). Pain confirmed: lead gen / ChatGPT. Get direct email on call, send proposal same day. Only live meeting in pipeline. Score: 3×5=15.
+2. **Blue Wolf Capital Partners LLC** — contacted (1×), next_touch 2026-08-28, **32d overdue**. (212) 488-1340. No email draft queued. No interaction since voicemail 08-28. → **STALE CALLBACK (7+ sweeps):** log terminal outcome or send email.
+3. **Stone-Goff Partners** — contacted (1×), next_touch 2026-08-28, **32d overdue**. Dave Stone 215-805-7634 / dave@stonegoff.com. Cruise draft queued 09-28 — email channel now active; monitor for reply. → **STALE CALLBACK (7+ sweeps).**
+4. **Atlantic Westchester, Inc.** — contacted (1×), next_touch 2026-08-28, **32d overdue**. (914) 666-2268 / info@atlanticwestchester.com. Cruise draft queued 09-10. Do NOT ask for Bud Hammer; redirect to Thomas J. McCarthy VP Biz Ops. → **STALE CALLBACK (7+ sweeps).**
+5. **The Agency Rutherford** — contacted (1×), next_touch 2026-08-30, **30d overdue**. Intent 39 (highest non-meeting intent in pipeline). (201) 939-7500 / justinassociates@theagencyre.com. → **STALE CALLBACK (7+ sweeps):** try email or log terminal.
+6. **O'Neill Logistics** — contacted (1×), next_touch 2026-08-31, **29d overdue**. Email only: sreilly@oneilllogistics.com. Cruise draft queued 09-28. → **STALE CALLBACK (7+ sweeps):** monitor for email reply.
+7. **MidCap Advisors, LLC** — contacted (1×), next_touch 2026-08-31, **29d overdue**. Douglas Hendrickson 212-722-6547 / douglas.hendrickson@midcapadvisors.com. Cruise draft queued 09-28. → **STALE CALLBACK (7+ sweeps):** monitor for reply.
+8. **CSG Partners, LLC** — contacted (1×), next_touch 2026-09-01, **28d overdue**. Paul Fallon (COO) (646) 867-2783 / pfallon@csgpartners.com. Cruise draft queued 09-28. → **STALE CALLBACK (7+ sweeps):** monitor for reply.
+9. **Levitt-Fuirst Associates, Ltd.** — contacted (1×), next_touch 2026-09-01, **28d overdue**. 914-457-4200. No email on file, no cruise draft queued. → **STALE CALLBACK (7+ sweeps):** log terminal outcome (phone-only, no reply since 08-28 voicemail).
+10. **Ed Ryan Real Estate Group** — contacted (1×), next_touch 2026-09-22, **7d overdue**. Score 89 HOT (fit 44 / intent 45). 631-647-4100. Navigate past Paige Ryan to signing DM; qualify budget + timeline. 41d stale (last touch 08-19); apex sent 09-01, no reply (28d).
+
+Also overdue outside top 10: Thalle Industries (28d), Clarion Capital Partners (27d), Tompkins Excavating Corp (27d), Murphy Brothers Contracting (27d), Thompson & Bender (26d), Garnett Station Partners (26d), A Neumann & Associates (26d), Librett Real Estate Group (21d — plain Auctus pitch only, Keel angle dead 09-14), KeyVest LLC (21d — same).
+
+**Stale callback tier (5+ consecutive sweeps — decide recommended):**
+Blue Wolf, Stone-Goff, Atlantic Westchester, The Agency Rutherford, O'Neill Logistics, MidCap Advisors, CSG Partners, Levitt-Fuirst. All appeared unchanged in every sweep 09-13 through 09-25 (7 sweeps minimum). Stone-Goff / MidCap / CSG / O'Neill now have cruise drafts queued 09-28 — email channel active, monitor for reply. Blue Wolf / Agency Rutherford / Atlantic Westchester / Levitt-Fuirst need a decision: log terminal outcome or switch to email before the next sweep.
+
+**Stale deals** — Thresholds applied: Meeting >7d = stale; Contacted >7d = stale. Sourced backlog not tracked (awaiting first touch by design).
+
+- **Meeting (1):** Brown Harris Stevens NJ - Hoboken — 40d since warm convo 08-20, proposal never delivered. Captured as overdue above.
+- **Contacted stale (no-next_touch cohort), top by score:**
+  - **All Island Property Options** — HOT intent 32 (fit 44), **41d stale** (last touch 08-19, no next_touch). jason@rentaloptionsmgmt.com / 631-565-7899.
+  - **Blue Island Homes** — warm (fit 50 / intent 16), **41d stale** (last touch 08-19). (646) 678-2875.
+  - **Mission Realty** — warm (fit 40 / intent 20), **41d stale** (last touch 08-19). info@myrealestatemission.com / 201-359-5843.
+  - **June-30 wave cluster** (Platinum Forbes, Hauss & Dwell, Coldwell Banker Hoboken, MIG Real Estate, RHO Residential, CORE Real Estate, Hudson Digs) — **91d stale**, all warm, no next_touch set on any.
+  - Board flags 216 more stale active deals (up to 91d). Structural gap unchanged — follow-up booking is the lever.
+
+**Signal changes (since 2026-09-25 sweep):**
+
+1. **EFK Group** (log 2026-09-29) — fragment: "27d post 09-02 meeting with Randy (Head of AI 609-393-5838); outcome never logged; presumed cold; close-lost per dispatch 09-29." Moves to Lost. The 27-day blocking event that led every call sheet since 09-02 is now closed. Pipeline has no remaining meeting-stage deals with an unresolved outcome.
+2. **Stanton Company REALTORS** (log 2026-09-28, Kenneth) — fragment: "Kenneth confirmed 2026-09-28: Stanton is LOST. The board moves to lost (09-01, 09-15, 09-16) were Kenneth's real input, not the reconcile bug." Pipeline has 0 closed-won deals. Lost count now 2.
+3. **Brown Harris Stevens NJ - Hoboken** (log 2026-09-29) — fragment: "Day-40 post warm convo 08-20: proposal built never sent; next_touch updated 2026-09-29; call Richard Woodhold 551-655-4130 after 1pm." This is the only remaining live opportunity in the pipeline; action window is today.
+4. **Cruise first autosend batch (09-28):** Stone-Goff, MidCap, CSG, O'Neill, and 8 other deals now have email drafts queued/sent via the new auto-send gate. These stale-callback deals now have an active email channel; phone is secondary until a reply comes or doesn't.
+
+---
+## 2026-09-30 | Daily sweep (lambo autonomous)
+
+_Board regenerated: 1270 deals — Sourced 1023, Contacted 244, Lost 2, Meeting 1. Active (workable): 245. 0 closed-won deals._
+
+**Overdue follow-ups** — Thresholds: Meeting >0d past next_touch = overdue (stage weight 3×); Contacted >0d past next_touch = overdue (stage weight 1×). Ranked by stage weight × days overdue, capped at 10.
+
+1. **Brown Harris Stevens NJ - Hoboken** — meeting (3×), next_touch 2026-09-29, **1d overdue**. The only live meeting and the only live opportunity in the pipeline. Richard Woodhold, 551-655-4130 (call after 1pm). Pain confirmed: lead gen / ChatGPT. Proposal built ~35d ago, never sent. Confirmed interest 09-19. Get direct email on call, send proposal same day. Score: 3×1=3.
+2. **Ed Ryan Real Estate Group** — contacted (1×), next_touch 2026-09-22, **8d overdue**. Score 89 HOT (fit 44 / intent 45). 631-647-4100. Navigate past Paige Ryan to signing DM; qualify budget+timeline. Last touch 08-19 (42d stale); apex sent 09-01, no reply (29d).
+3. **Blue Wolf Capital Partners LLC** — contacted (1×), next_touch 2026-08-28, **33d overdue**. (212) 488-1340. No email channel opened; no reply since 08-28 voicemail. → **STALE CALLBACK (8+ sweeps):** log terminal outcome or open email channel.
+4. **Stone-Goff Partners** — contacted (1×), next_touch 2026-08-28, **33d overdue**. Dave Stone 215-805-7634 / dave@stonegoff.com. Cruise draft queued 09-28 — email channel now active; monitor for reply.
+5. **Atlantic Westchester, Inc.** — contacted (1×), next_touch 2026-08-28, **33d overdue**. (914) 666-2268 / info@atlanticwestchester.com. Cruise draft queued 09-10. Do NOT ask for Bud Hammer; redirect to Thomas J. McCarthy VP Biz Ops.
+6. **The Agency Rutherford** — contacted (1×), next_touch 2026-08-30, **31d overdue**. Intent 39 (highest non-meeting intent in pipeline). (201) 939-7500 / justinassociates@theagencyre.com. → **STALE CALLBACK (8+ sweeps):** log terminal or switch to email.
+7. **O'Neill Logistics** — contacted (1×), next_touch 2026-08-31, **30d overdue**. Email: sreilly@oneilllogistics.com. Cruise draft queued 09-28 — email channel now active; monitor for reply.
+8. **MidCap Advisors, LLC** — contacted (1×), next_touch 2026-08-31, **30d overdue**. Douglas Hendrickson 212-722-6547 / douglas.hendrickson@midcapadvisors.com. Cruise draft queued 09-28 — email channel now active; monitor for reply.
+9. **CSG Partners, LLC** — contacted (1×), next_touch 2026-09-01, **29d overdue**. Paul Fallon (COO), (646) 867-2783 / pfallon@csgpartners.com. Cruise draft queued 09-28 — email channel now active; monitor for reply.
+10. **Levitt-Fuirst Associates, Ltd.** — contacted (1×), next_touch 2026-09-01, **29d overdue**. 914-457-4200. Phone-only, no reply since 08-28 voicemail. No email on file. → **STALE CALLBACK (8+ sweeps):** log terminal outcome (phone exhausted, no alternative channel).
+
+Also overdue outside top 10: Thalle Industries (29d), Clarion Capital Partners (28d), Tompkins Excavating Corp (28d), Murphy Brothers Contracting (28d), Thompson & Bender (27d), Garnett Station Partners (27d), A Neumann & Associates (27d), Librett Real Estate Group (22d — plain Auctus pitch only, Keel angle dead 09-14), KeyVest LLC (22d — same).
+
+**Stale callback tier (8+ consecutive sweeps — decide recommended):**
+Blue Wolf, Stone-Goff, Atlantic Westchester, The Agency Rutherford, O'Neill Logistics, MidCap Advisors, CSG Partners, Levitt-Fuirst. Stone-Goff / MidCap / CSG / O'Neill: cruise drafts queued 09-28 — email channel active, monitor for reply. Blue Wolf / Agency Rutherford / Atlantic Westchester / Levitt-Fuirst: no alternative channel open. Decide: log terminal outcome on these four, or open an email channel this week.
+
+**Stale deals** — Thresholds applied: Meeting >7d = stale; Contacted >7d = stale. Sourced backlog not tracked (awaiting first touch by design).
+
+- **Meeting (1 stale):** Brown Harris Stevens NJ - Hoboken — 41d since warm convo 08-20, proposal never delivered. Also captured as overdue above.
+- **Contacted stale (no-next_touch cohort), top by score:**
+  - **All Island Property Options** — HOT intent 32 (fit 44), **42d stale** (last touch 08-19, no next_touch). jason@rentaloptionsmgmt.com / 631-565-7899.
+  - **Blue Island Homes** — warm (fit 50 / intent 16), **42d stale** (last touch 08-19). (646) 678-2875.
+  - **Mission Realty** — warm (fit 40 / intent 20), **42d stale** (last touch 08-19). info@myrealestatemission.com / 201-359-5843.
+  - **June-30 wave cluster** (Platinum Forbes, Hauss & Dwell, Coldwell Banker Hoboken, MIG Real Estate, RHO Residential, CORE Real Estate, Hudson Digs) — **92d stale**, all warm, no next_touch set on any.
+  - Board flags 216 more stale active deals (up to 92d). Structural gap unchanged — follow-up booking is the lever.
+
+**Signal changes (since 2026-09-29 sweep — log entries dated 2026-09-29):**
+
+1. **EFK Group** (log 2026-09-29) — fragment: "27d post 09-02 meeting with Randy (Head of AI 609-393-5838); outcome never logged; presumed cold; close-lost per dispatch 09-29." Moved to Lost. The blocking event that led every call sheet since 09-02 is now resolved. No outstanding unlogged meetings remain.
+2. **Brown Harris Stevens NJ - Hoboken** (log 2026-09-29) — fragment: "Day-40 post warm convo 08-20: proposal built never sent; next_touch updated 2026-09-29; call Richard Woodhold 551-655-4130 after 1pm to confirm interest and send proposal; pain confirmed = lead gen." 1d past next_touch, still unactioned. Only live opportunity in pipeline.
+3. **Cruise autosend batch (09-29):** Fleetwood Realty, Amodio Real Estate, Berardi Realty, Shaw Properties, JonCar Realty — 5 new sourced leads now have cruise drafts queued. Apex drafts queued for 29 additional sourced leads (various PE/advisory/brokerage). No sourced-to-contacted stage transitions logged.

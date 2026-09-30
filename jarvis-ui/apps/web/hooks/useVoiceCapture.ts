@@ -39,6 +39,9 @@ export function useVoiceCapture({ onUtterance, onSpeechStart }: Options) {
         const { MicVAD } = await import("@ricky0123/vad-web");
         const instance = await MicVAD.new({
           baseAssetPath: "/",
+          // Absolute, not the default page-relative path: on a nested route
+          // (/os/auctus) ort fetched /os/ort-wasm-*.wasm and VAD failed to init.
+          onnxWASMBasePath: "/",
           minSpeechMs: 384,
           positiveSpeechThreshold: 0.55,
           negativeSpeechThreshold: 0.4,

@@ -18,6 +18,7 @@ source_urls:
 lead_urls: []
 crm_link: ""
 packet: drafted
+resume_as_of: 2026-09-22
 cv_variant: "BUYSIDE-SELLSIDE"
 ats: "pass (2026-09-02, standing) — FINANCE hard checks green: text layer 5,059 chars, all four contact fields parse, section order intact."
 reviewed: ""

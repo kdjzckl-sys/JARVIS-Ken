@@ -109,6 +109,7 @@ reference; six-week update on what Kenneth did with it. Coffee in Rye is the
 conversion.
 
 ## Touchpoints
+- 2026-09-30 — Currency check (daily pass): STILL-CURRENT. FINRA BrokerCheck public API: CRD 7630880, Active, G.distributors, LLC (Rye), the Gabelli broker-dealer. Draft sends as written.
 
 - 2026-09-02 — Sourced by extro from his own gabelli.com team page (seat verbatim, email and phone published) and the firm contact page (Rye office address). All five gate fields pass. Email draft written, staged 2026-09-09, `Prerequisites: NONE`, `Hook expiry: NONE`. No contact made.
 

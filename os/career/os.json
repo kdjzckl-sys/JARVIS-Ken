@@ -23,6 +23,12 @@
   "new_work_lands_in": "os/career/",
   "agents": [
     {
+      "id": "outcry",
+      "role": "the OS AI -- its own identity, memory (os/career/MEMORY.md) and write walls; Kenneth delegates here",
+      "interactive": true,
+      "interactive_why": "Opened by Kenneth (`outcry` in a terminal / the Claude app); never dispatched headlessly."
+    },
+    {
       "id": "hunter",
       "role": "opportunity monitor + application engine; six role families, five-field gate. Never submits."
     },

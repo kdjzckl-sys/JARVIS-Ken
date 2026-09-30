@@ -1,28 +1,28 @@
 ---
 area: network
 owner: extro
-last_pass: 2026-09-25
-next_pass: 2026-09-26
+last_pass: 2026-09-30
+next_pass: 2026-10-01
 crm_status: live
 frontmatter_note: "TERMINATED 2026-09-18. This file opened with `---` on line 1 and had NO closing delimiter - `grep '^---$'` returned only line 1 and line 4798, and 4798 is a horizontal rule inside a prose section. **This file has never had parseable frontmatter.** Every number below has been read by agents as prose and by no parser at all, which is exactly how a wrong `sends_ever` sat here unchallenged. The closing `---` was added this pass."
-contacts_total: 285     # RE-COUNTED FROM DISK 2026-09-25 at write time: 284 contact files before this pass (the 09-22 figure of 285 included README.md or a since-removed file) + 1 net-new (`destiny-hance`) = 285.
+contacts_total: 292     # RE-COUNTED FROM DISK 2026-09-30 (README.md excluded): 289 + 3 net-new (ashley-teti, brandon-vazquez, matthew-shea).
 sends_ever_by_extro: 0   # Messages DRAFTED BY THIS AGENT that Kenneth has sent: ZERO, after 55 passes. Only Kenneth's hand changes this. THIS is what the old `sends_ever: 0` was actually measuring.
 sends_ever_by_kenneth: 5 # Messages KENNETH SENT HIMSELF that are recorded in this CRM: FIVE. Re-derived from disk 2026-09-18 - `first_touch` is non-empty on albert-savastano, anthony-rizzo, chris-bracco, david-bradley, ryan-mcneilly. **The single `sends_ever: 0` field was REPLACED by these two because one number cannot carry both meanings and the collapse produced a FALSE BRIEF.** The 09-17 comment read "0 of 247 files carry a non-empty `first_touch`" while `contacts_total` in the same block read 257 - a copied-forward 09-11 denominator asserted as a fresh re-derivation (les-00012). Timestamps pin it: the five files were written 2026-09-17 11:40; the brief denying they exist was written 2026-09-17 17:56. Six hours apart, same day, same agent. From that false zero the brief derived "no contact can have lapsed", which is why a 255-day-dormant Santander MD who had taken Kenneth's phone call appeared on no overdue list.
-overdue: 63          # RE-DERIVED 2026-09-25 from `next_touch` across all 285 files. Audit found **69** overdue at the start of the pass (not the 55 carried on 09-22). 6 were re-dated with live drafts (Bracco, McNeilly, Liberatore, Rizzo, Savastano, Reddy) -> 63. **Failure classes for the 69: 42 drafted-never-sent | 2 sent-no-reply | 21 blocked by prerequisite | 2 hook expired | 2 data error.** Full named table in the 2026-09-25 brief.
+overdue: 71          # RE-DERIVED 2026-09-30 from `next_touch` < 2026-09-30. Was 73 at pass start (69 + four 09-29 dates); ivan-sirotkin and katie-kolchin re-dated after currency rewrites. 71 of the 73 were unsent FIRST touches; only chris-bracco and anthony-rizzo ever had a real touch.
 sendable_now: 41     # 63 overdue, minus 21 class-3 (unmet prerequisite: 16 with `channel_verified` routed/pattern/none, 5 with a named prerequisite) and 1 class-4 still open (droussiotis). A bare "overdue" count overstates what can go out (`les-00014`).
-dated_touches: 209   # re-derived 2026-09-25.
+dated_touches: 213   # 209 (re-derived 2026-09-25) + 4 net-new 2026-09-29, all dated. Not re-derived whole this pass.
 undated: 76          # 285 - 209.
-blocked: 109         # `blocked_by` non-empty, re-derived 2026-09-25.
-lane_distribution: "s-and-t 177 | auctus 47 | alt-ego 22 | college 21 | faculty 18"  # re-derived 2026-09-25. `work` and `personal` still ZERO.
-reachable: 195       # `channel_verified: verified` re-derived 2026-09-25: verified 195 | routed 33 | pattern 20 | none 37.
+blocked: 110         # 109 (re-derived 2026-09-25) + john-panin (house-order behind gabe-russell), 2026-09-29.
+lane_distribution: "s-and-t 182 | auctus 47 | alt-ego 23 | college 22 | faculty 18"  # re-derived 2026-09-30. ivan-sirotkin re-laned s-and-t -> college (FINRA: IB rep at Wells Fargo Securities). `work` and `personal` still ZERO.
+reachable: 199       # `channel_verified: verified` re-derived 2026-09-29: verified 199 | routed 33 | pattern 20 | none 37. All 4 net-new entered verified.
 reachable_email: 106 # Frontmatter-scoped count of non-empty `email:`, RE-DERIVED FROM DISK 2026-09-22. 101 -> 106. Five of this pass's seven carry a retrieved personal address; the other two are a public LinkedIn profile URL and a published X handle.
-st_tier_split: "md 71 (40.1%) | vp 41 | analyst 34 | associate 14 | faculty 4 | empty 13"  # RE-DERIVED 2026-09-25, first `tier:` occurrence per file. **4 s-and-t files carry `tier: faculty`, which is not in the README enum (e.g. `ken-freeman.md`), so they are a data error, not a tier.** Junior band (analyst+associate+vp) 50.3%.
+st_tier_split: "md 71 (39.0%) | vp 43 | analyst 37 | associate 14 | faculty 4 | empty 13"  # RE-DERIVED 2026-09-30. +1 vp, +2 analyst net-new; -1 analyst (sirotkin re-laned). Junior band 51.6%.
 entry_split: "sourced 275 | directed 10 | warm 6"  # RE-DERIVED FROM DISK 2026-09-22. All seven net-new entered `sourced`. **16 files still carry an `entry:` value `CRM-SPEC.md` does not declare** (`directed`, `warm`); one file carries no `entry:` at all, so this line does not sum to `contacts_total` - re-derive before quoting it. Spec lagging practice, Kenneth's call.
 entry_known: 0       # STILL ZERO after 55 passes (les-00002, first raised 2026-08-24). Unchanged and unadjudicated.
 work_personal_lanes: absent  # `work` and `personal` have never held a single file. Kenneth has professors, a WOW sales team, a manager, teammates and classmates. None is in this CRM. Oldest unaddressed structural gap on the board; three fields and five minutes of his time, not a sourcing problem.
 channel_pass: 2026-09-22  # Channel-retrievability applied as a SOURCING FILTER for the second consecutive pass. Its value showed up this pass as ABANDONMENT SPEED - four whole houses died before a gate field was ever checked.
-drafts_this_pass: 4  # 2026-09-25: REWRITES `chris-bracco` (LinkedIn in-thread, 478 ch), `ryan-mcneilly` (LinkedIn in-thread, 409 ch), `stephen-liberatore` (post-event connection note, 289 ch); COLD `destiny-hance` (connection note, 288 ch). All counts `len()`-derived from the file bytes after the final edit. All four scored SEND on `/pitch`.
-date_moves_this_pass: 7  # 2026-09-25: bracco 09-18->09-28, rizzo 09-23->09-28, savastano 09-24->09-30, liberatore 09-08->10-02, mcneilly 09-22->10-05, reddy 09-03->10-07, bradley 09-25->10-12 (re-sequenced behind the two Santander doors that never went out).
+drafts_this_pass: 5  # 2026-09-30: RE-ENGAGE/REWRITE `ivan-sirotkin` (MOVED; LinkedIn note 279 ch, send 10-07), `katie-kolchin` (NEW-HOOK; email to research@sifma.org, send 10-06). COLD `ashley-teti` (email, 522 ch, 10-20), `brandon-vazquez` (454 ch, 10-27), `matthew-shea` (445 ch, 11-04). Text fixes (not new drafts): kimberly-russell, emily-wood, nayeem-azan.
+date_moves_this_pass: 2  # 2026-09-30: ivan-sirotkin 09-23 -> 10-07, katie-kolchin 09-15 -> 10-06, both on rewrite.
 most_saturated_house: "J.P. Morgan, 10 files"  # NEW FIELD 2026-09-18, counted from disk. The 09-17 brief called 437 Madison Avenue "the most saturated house in the CRM at seven files." **It is the most saturated ADDRESS, not house.** J.P. Morgan holds 10 (12 folding in `JPM Priv. Bank`), NY Fed 7, Santander 8 and HSBC 3 as of this pass, NYC Comptroller 6. **J.P. Morgan had ZERO house-level spacing applied until this pass.**
 tier_enum_too_narrow: "FOUR non-enumerated ranks hit in two days."  # NEW FIELD 2026-09-18. `contacts/README.md` enumerates `analyst | associate | vp | md | recruiter`. Titles actually sourced do not fit it: `ed` (09-17, 3 files, repaired to vp) | `director` (09-18, albert-savastano, repaired to vp) | `Portfolio Analyst` at TWELVE years tenure (michael-porcaro - title says analyst-grade, tenure says senior) | `AVP` / Assistant Vice President (mark-janiak - explicitly *assistant to* the VP rank, not a variant of it). **Standing rule applied in every case: derive DOWNWARD from the verified title and record the gap. Deriving upward infers a seniority the source does not state.** Every one of these is currently being patched by hand in an individual file's prose, which does not survive into any rollup. **This belongs in `contacts/README.md` as a documented mapping table.** Kenneth's call, not extro's.
 near_loss_this_pass: "A fully-gated candidate was almost discarded by a rule that was never written."  # NEW FIELD 2026-09-18. A sourcing run withheld `lauren-steiner` - Director at HSBC Securities (USA), title read VERBATIM from two SEC signature blocks, signer on Netflix's $59.0bn "Project Noble" bridge - as "one rung above your VP cap." **There is no such rung: README says `vp` = VP, Director, Executive Director, and `alison-kruse.md` has carried `tier: vp` off a Director title since an earlier pass.** She entered as `vp`. **Lesson: when a tier looks out of band, re-read the table before dropping the person.**
@@ -30,6 +30,64 @@ pirate_handoff_pending: "Jason Lane - CCO, Santander US Capital Markets. JD Seto
 ---
 
 # Network
+
+## READ FIRST (59) - currency check on 28 staged drafts: 1 wrong seat, and it was never right. The world held; our inputs didn't. 2026-09-30.
+
+**Hit rate: 1 of 28 staged S&T drafts named a seat the person does not hold (3.6%); 2 of 28 needed a rewrite.** 20 STILL-CURRENT, 6 UNVERIFIABLE, 1 MOVED, 1 NEW-HOOK. Every seat read off a firm bio page or FINRA held. The one miss came from a search snippet.
+
+| Case | Class | Finding | Action |
+|---|---|---|---|
+| `ivan-sirotkin` | MOVED / never was | FINRA CRD 8122424: **Wells Fargo Securities, Investment Banking Representative, registered 2026-08-13**, Series 79TO. No BNP record. The BNP S&T seat came from a search summary of his LinkedIn. | Re-laned to `college`; BNP pattern cleared; LinkedIn rewrite 279 ch, send 10-07. **Kenneth: delete the 09-28 Gmail draft to the BNP address.** |
+| `katie-kolchin` | NEW-HOOK | SIFMA 2026-08-17 Rule 611 rescission comment release quotes her; SEC options roundtable panelist 2026-04-16. The 2Q26-stat draft was dying ~10-10. | Email rewrite to `research@sifma.org`, send 10-06. **Delete the 09-28 Gmail draft to guessed `kkolchin@`.** |
+| `kristina-ruggeri` | FILE-WRONG | Argus People page prints "Portfolio Manager, Argus High-Yield and Mid-Cap theme portfolios"; the 09-11 pass struck it as unsupported. | `role:` restored; draft unchanged. |
+
+**Three systemic findings.** (1) An unresolved "verify before send" prerequisite did not stop the 09-28 volume batch from staging a Gmail draft. (2) **55 of 88 `gmail_draft_at` contacts have only a guessed `email_pattern`, no printed `email:`**, so a hypothesis is now a To: line. (3) **Kenneth's own seat went stale:** `kimberly-russell` and `emily-wood` said "freshman" and `nayeem-azan`'s follow-up said "no fund experience". All fixed.
+
+**Sourced 3, all junior, 0 `md`:** `ashley-teti` (vp, Piper Sandler, Director Equity Sales / head of electronic sales), `brandon-vazquez` (analyst, William Blair healthcare), `matthew-shea` (analyst, Needham digital health). Each has a printed email and a FINRA match. **Three more passed the gate but were HELD for no retrievable channel:** Nick Anderson (Roth, Director Research Analyst, CRD 7077671), Jinjoo Hong (Wedbush, SVP Global Equities, CRD 6505364), Michael Tamas (Oppenheimer, Director and Senior Analyst, CRD 5931090). None entered. Brief: `JARVIS/wiki/raw/agents/extro/2026-09-30-daily-pass.md`.
+
+## READ FIRST (58) - four sourced, zero `md`, every one with a first-party channel and a FINRA currency check. Below the 5-10 target, and that is the honest number. 2026-09-29.
+
+**Sourced 4, drafted 4 (all cold), sent NOTHING.**
+
+| File | Lane / tier | House | Channel | Send |
+|---|---|---|---|---|
+| `matthew-raab.md` | `s-and-t` / `analyst` | Craig-Hallum (Minneapolis), associate analyst on CEO Steve Dyer's coverage | printed email | 2026-11-02 |
+| `liam-coohill.md` | `s-and-t` / `analyst` | Hovde Group (FIG research); moved from Raymond James 2026-08-06 | printed email | 2026-10-30 |
+| `john-panin.md` | `s-and-t` / `vp` | Roberts & Ryan, Director NYSE S&T; ex floor clerk at Goldman | printed email | 2026-11-19 **behind `gabe-russell`** |
+| `cameron-berg.md` | `alt-ego` | Reciprocal Research (founder); ex-Truity psychometrics data scientist | LinkedIn URL on his org's own site | 2026-10-08 |
+
+**Quota: met.** 3 `s-and-t`, all junior band (2 analyst, 1 vp), **0 `md`**. Lane `md` share 40.1% -> 39.4%.
+
+**New method that worked: FINRA BrokerCheck's public JSON API as the currency check.** Every S&T seat was
+cross-checked against `api.brokercheck.finra.org` (no login, no scraping of a logged-in page). It confirmed all three
+current employers, and it produced Coohill's real why-them: Raymond James 2022-05-23 to 2026-07-30, Hovde from
+2026-08-06. An undated team page no longer has to carry currency on its own. **Limit, stated in his file:** BrokerCheck
+proves registration, not seat. The draft claims "four years at Raymond James" and nothing about the role.
+
+**Surfaces worth re-using:** Craig-Hallum's research page prints a direct email for ~15 associate analysts (one per
+senior analyst). Hovde's team page prints emails for its whole S&T and research roster. One door per house was taken
+from each.
+
+**Tried and dropped (so a later pass does not re-spend):**
+- **Blaylock Van, Tiantian Wu** (AVP, Sales & Trading): real junior S&T seat, no channel anywhere. Blaylock already holds `oceane-payne` (public finance).
+- **Odeon Capital, Miron Nissim** (SVP Municipal S&T, started as trader assistant at Safra): no email, no per-person page. `michael-distenfeld` already holds Odeon.
+- **Stevens SSMIF, Nicolas Marchisio** (Head of SSMIF per Stevens' 2026 25-Under-25 page, Truist ER summer analyst): strong `college` fit, no retrievable channel, and the Head seat may have rotated. Not entered.
+- **Hovde, Rich Gerdy** (VP, Capital Markets/ES&T, email printed): closer to a desk than Coohill, but the page gives nothing specific to him. Failed why-them. Next Hovde door if one opens.
+- Northland (JS-rendered, no roster in bytes), Needham (no emails), R. Seelaus (SPA, only `contact@`), Lake Street (TLS error), Academy Securities (403), Truity team as an alt-ego surface (Berg was the only fit).
+- **`auctus` and `college` got nothing this pass.** Greater Bergen Realtors' staff directory renders by JS. Say it plainly: two of four lanes were not touched.
+
+**Pirate handoff (not an extro contact):** **Mark A. DeVito, MD, Roberts & Ryan** (IB & Capital Markets, ex-BofA /
+Merrill / Lehman), bio reads *"a graduate of Seton Hall University, where he received a BA in Finance."*
+`mdevito@roberts-ryan.com` printed. Not in `alumni/pipeline.md`. Hall Street Fund speaker ask is legitimate. **Must
+not land within 4 weeks of any extro note into Roberts & Ryan** (Gabe Russell, then Panin).
+
+**Follow-ups: none written, on purpose.** 69 overdue, re-derived today. Every one already carries a draft, and the
+09-25 audit found the binding constraint is Kenneth's send hand (42 drafted-never-sent), not missing copy. A fifth
+re-engage draft on top of that pile would be padding. The only time-sensitive item is unchanged: **Bracco and Rizzo
+(Santander) were staged for 09-28 and are now one day overdue**; Bracco's rewrite has no dated clause, so it still
+sends as written.
+
+**Send order, next 8 weeks (this pass only):** Berg 10-08 · Coohill 10-30 · Raab 11-02 · Panin 11-19 (only if Gabe Russell has gone out by 10-22).
 
 ## READ FIRST (57) - the gone-quiet audit, named. 69 overdue, not 55, and 42 of them are one missing hand. 2026-09-25.
 

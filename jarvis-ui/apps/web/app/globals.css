@@ -715,3 +715,19 @@ textarea.nx-input { height: auto; padding: 8px 11px; line-height: 1.55; resize: 
   stroke-linejoin: round;
   fill: none;
 }
+
+/* ── OS bridges (/os/[id]) ─────────────────────────────────────────────
+   The bridge overrides --accent* on its <main>. Tailwind's `accent` colors are
+   hard-coded hex in tailwind.config.ts, so re-point those utilities at the
+   variable inside .os-bridge only. Home never carries the class: unchanged. */
+.os-bridge .text-accent,
+.os-bridge .hover\:text-accent:hover { color: var(--accent); }
+.os-bridge .text-accent\/70 { color: color-mix(in srgb, var(--accent) 70%, transparent); }
+.os-bridge .bg-accent { background-color: var(--accent); }
+.os-bridge .hover\:text-accent-dim:hover { color: var(--accent-dim); }
+.os-bridge .focus-visible\:ring-accent:focus-visible { --tw-ring-color: var(--accent); }
+.os-bridge .cmd-panel {
+  box-shadow:
+    0 0 22px color-mix(in srgb, var(--accent) 6%, transparent),
+    inset 0 1px 0 rgba(255, 255, 255, 0.03);
+}

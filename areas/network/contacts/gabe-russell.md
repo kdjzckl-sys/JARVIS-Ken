@@ -107,6 +107,7 @@ which is the natural second email anyway).
 question.
 
 ## Touchpoints
+- 2026-09-30 — Currency check (daily pass): STILL-CURRENT. FINRA BrokerCheck public API: Gabriel Russell CRD 8132503, Active, Roberts & Ryan. Draft sends as written; still the R&R door ahead of john-panin.
 
 - 2026-09-04 — Sourced by extro from the firm's team page and his own bio page (both first-party, retrieved today). All five gate fields pass; channel solved by a published email, nothing guessed. Email drafted, 128 words, staged 2026-09-11, `Prerequisites: NONE`, `Hook expiry: NONE`. No contact made.
 

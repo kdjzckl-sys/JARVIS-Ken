@@ -18,6 +18,7 @@ source_urls:
 lead_urls: []
 crm_link: ""
 packet: drafted
+resume_as_of: 2026-09-22
 cv_variant: "FINANCE"
 ats: "pass (2026-09-19) - FINANCE variant, all 5 hard checks green, exit 0. Keyword coverage 40.0% of top-30 terms, the highest on this board. No keyword added."
 reviewed: "2026-09-19"
@@ -253,3 +254,5 @@ Drawn only from `bin/resume/content.py`. Every number traces to that file.
   pass proved with four controls that `aexp.eightfold.ai` 404s to every non-browser fetch including pages
   that unquestionably exist. **The drift line was confirmed and not re-litigated**, which is the whole point
   of having written it down.
+- 2026-09-29 — re-verified against the Oracle REST requisition (per the 09-21 standing note): 26011904 live, ExternalPostedEndDate 2026-10-01T03:55Z = **2026-09-30 11:55 PM ET, unchanged**. sweep.py's eightfold 404 is the known non-browser artifact, again a non-event. apply_url unchanged (briefly repointed then reverted this pass — the note at the eightfold lines above already settles it).
+- 2026-09-30 - re-verified: Oracle REST req 26011904 live, title "2027 Sophomore Finance", ExternalPostedEndDate 2026-10-01T03:55Z = **tonight 2026-09-30 11:55 PM ET, unchanged**. Sweep 404 on eightfold is the known non-browser artifact.

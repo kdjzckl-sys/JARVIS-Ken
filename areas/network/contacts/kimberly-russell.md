@@ -100,6 +100,7 @@ replies, the second touch is another question, not an ask. The ask lives in 2027
   `rachel-andreassian.md` are on the same roster and are entered `blocked_by` her.
 
 ## Touchpoints
+- 2026-09-30 — **CURRENCY CHECK: STILL-CURRENT seat, STALE SELF-DESCRIPTION fixed.** FINRA BrokerCheck CRD 5366638, Active, State Street Global Advisors Funds Distributors, LLC (New York). The draft called Kenneth a 'freshman' (wrong since September) and spent characters on a sprinter/lacrosse clause (hobby hooks: 0/27 in the S&T hook-yield read). Now 'Seton Hall sophomore, math finance.' Note is 252 chars. FIX Americas 10-29 hook still live.
 - 2026-08-26 — Sourced. Seat re-retrieved first-party by extro on the conference's own speaker page; event date confirmed independently against the event page and its schema.org `startDate`. Channel unresolved and deliberately not inferred. Staged 2026-09-29. No contact made.
 
 ## Draft — first touch (LinkedIn connection note, send 2026-09-29)
@@ -123,7 +124,7 @@ the question, which stands on its own.
 conference.** Wait until **2026-11-05** and use the follow-up below, which is better after
 the event than before it.
 
-> Kimberly - cold, no mutual. Seton Hall freshman, math finance, sprinter and lacrosse player. Reading into ETF market structure ahead of FIX Americas on Oct 29. One question, one line: what does everyone outside ETF capital markets get wrong about how a creation basket gets priced?
+> Kimberly - cold, no mutual. Seton Hall sophomore, math finance. Reading into ETF market structure ahead of FIX Americas on Oct 29. One question, one line: what does everyone outside ETF capital markets get wrong about how a creation basket gets priced?
 
 ### Follow-up — send 2026-11-05 if connected and quiet
 

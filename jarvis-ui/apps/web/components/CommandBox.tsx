@@ -39,7 +39,11 @@ function replyText(r: HandleResult): string {
   return "Done.";
 }
 
-export function CommandBox() {
+export function CommandBox({ scope }: { scope?: string } = {}) {
+  // OS bridges pass their codename. The tag rides IN the utterance ("[TORQUE] …")
+  // so /api/handle and the daemon contract stay untouched; home sends raw text.
+  const tag = scope ? `[${scope}] ` : "";
+  const who = scope ?? "JARVIS";
   const [text, setText] = useState("");
   const [busy, setBusy] = useState(false);
   const [log, setLog] = useState<Turn[]>([]);
@@ -61,7 +65,7 @@ export function CommandBox() {
         // x-jarvis-cockpit forces a CORS preflight so a cross-origin page can't
         // drive this route (CSRF defense — see the route handler).
         headers: { "content-type": "application/json", "x-jarvis-cockpit": "1" },
-        body: JSON.stringify({ text: t }),
+        body: JSON.stringify({ text: tag + t }),
       });
       const data = (await res.json()) as HandleResult;
       const reply = data.ok ? replyText(data) : data.error || "Something went wrong.";
@@ -92,7 +96,7 @@ export function CommandBox() {
                     turn.role === "you" ? "var(--text-dim)" : "var(--accent)",
                 }}
               >
-                {turn.role === "you" ? "you" : "jarvis"}
+                {turn.role === "you" ? "you" : who.toLowerCase()}
               </span>
               <span className="mx-1.5 text-[var(--text-faint)]">·</span>
               <span className="whitespace-pre-wrap text-[var(--text)]">
@@ -110,8 +114,8 @@ export function CommandBox() {
           onKeyDown={(e) => {
             if (e.key === "Enter") onSend();
           }}
-          placeholder="talk to JARVIS…"
-          aria-label="Talk to JARVIS"
+          placeholder={`talk to ${who}…`}
+          aria-label={`Talk to ${who}`}
           className="flex-1 rounded-lg border bg-transparent px-3 py-2 text-[13px] text-[var(--text)] outline-none placeholder:text-[var(--text-faint)]"
           style={{ background: "var(--bg-raised)", borderColor: "var(--accent-edge)" }}
         />

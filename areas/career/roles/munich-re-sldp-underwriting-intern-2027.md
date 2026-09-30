@@ -20,6 +20,7 @@ lead_urls:
   - https://www.linkedin.com/jobs/ (Kenneth's saved jobs, "Summer Leadership Dev — Underwriting", read 2026-09-01)
 crm_link: ""
 packet: drafted
+resume_as_of: 2026-09-22
 cv_variant: "FINANCE"
 ats: "pass (2026-09-03) — hard checks pass; 25.0% keyword coverage, misses are 'sldp / reinsurance / cpt opt' — programme and visa nouns, not his claims"
 reviewed: "2026-09-03"

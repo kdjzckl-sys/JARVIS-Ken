@@ -6,12 +6,12 @@ role_status: open
 eligible: yes
 score: 74
 closes: 2026-10-07
-days_left: 13
+days_left: 7
 apply_url: https://db.recsolu.com/app/collect/event/uTnVHqbf3dEnDrzaHzD28A
 cv_variant: "S&T"
 cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - S&T.pdf"
 source_role_file: areas/career/roles/deutsche-bank-early-careers-info-session.md
-generated: 2026-09-24
+generated: 2026-09-30
 review: pending
 reviewed_on: ""
 submitted: ""
@@ -54,12 +54,12 @@ _(write here - this section is yours and survives every regeneration)_
 ## Packet
 
 **Employer:** Deutsche Bank AG · **Role:** Early Careers Recruitment Info Session ·
-**Registration for the 09-08 session closes 2026-09-07, 11:59pm EST — TODAY** ·
+**Registration for the 2026-10-08 (4:00pm ET, virtual) session closes 2026-10-07, 11:59pm EST** ·
 **Time to submit: ~2 minutes.**
 
-**Register:** http://db.recsolu.com/app/collect/event/YFj83aiwLRHC8pVbk88Ynw
+**Register:** http://db.recsolu.com/app/collect/event/uTnVHqbf3dEnDrzaHzD28A
 
-**If tonight is gone, these are the same session later — same link pattern, same content:**
+**If October is missed, these are the same session later — each a separate registration:**
 
 | Session date | Registration closes | Register |
 |---|---|---|

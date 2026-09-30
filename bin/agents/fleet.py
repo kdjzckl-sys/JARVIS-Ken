@@ -1,0 +1,486 @@
+#!/usr/bin/env python3
+"""Open any fleet agent as its own named Claude Code session you can walk into.
+
+    python bin/agents/fleet.py                  # roster by OS, and what is open
+    python bin/agents/fleet.py stark            # open one agent
+    python bin/agents/fleet.py rolls cruise     # open several
+    python bin/agents/fleet.py --os torque      # a whole OS (id or codename)
+    python bin/agents/fleet.py --chiefs         # the chiefs of staff only
+    python bin/agents/fleet.py --all            # all 35 (refused unless RAM allows)
+    python bin/agents/fleet.py stark --local    # no Remote Control
+    python bin/agents/fleet.py --install-consoles   # then type `torque` etc. anywhere
+    torque | prism | outcry | anvil | ballast   # one session scoped to that OS
+
+Each agent opens as a tab in one Windows Terminal window named "jarvis":
+
+    claude --agent <name> --name <name> --remote-control <name>
+
+`--agent` makes the session run AS that agent (its .claude/agents/<name>.md is the
+system prompt and its tool list applies). `--remote-control` puts it in the
+Claude app (web + phone) under the agent's name, so you can open it there and
+hand it work. `--name` labels the tab, the prompt box and the /resume picker.
+
+WHY THERE IS A RAM GUARD. One interactive Claude Code session is a node process
+of roughly 250-400 MB. This box has 15 GB and usually 3-5 GB free, so "open all
+35" would push it into swap and take the overnight fleet down with it. The
+launcher refuses to open more sessions than free memory covers at 350 MB each
+unless --force is given. Close tabs you are done with; a session is resumable
+by name from `claude --resume`.
+
+An idle session costs no tokens. Tokens are spent when you give it work, the
+same as any interactive session, so this does not touch the $30/day lane pool
+the headless loops run under.
+
+This never sends, posts or schedules anything. It only opens sessions.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parents[2]
+AGENTS_DIR = REPO / ".claude" / "agents"
+OS_IDS = ["auctus", "altego", "career", "forge", "self"]
+MB_PER_SESSION = 350
+WINDOW = "jarvis"
+
+
+def load_json(p: Path) -> dict:
+    return json.loads(p.read_text(encoding="utf-8-sig"))
+
+
+def roster() -> list[dict]:
+    """[{os, codename, cos, agents}] from the manifests -- the registry's source."""
+    out = []
+    k = load_json(REPO / "os" / "kernel.json")
+    out.append({"os": "kernel", "codename": "JARVIS", "cos": k.get("chief_of_staff"),
+                "agents": [a if isinstance(a, str) else a.get("id") for a in k.get("agents", [])]})
+    for oid in OS_IDS:
+        d = load_json(REPO / "os" / oid / "os.json")
+        out.append({"os": oid, "codename": (d.get("identity") or {}).get("codename", oid.upper()),
+                    "cos": d.get("chief_of_staff"),
+                    "agents": [a if isinstance(a, str) else a.get("id") for a in d.get("agents", [])]})
+    return out
+
+
+def launchable(name: str) -> bool:
+    # Harness seats (claude, general-purpose) have no agent file; they are the
+    # default session, not a seat you walk into.
+    return (AGENTS_DIR / f"{name}.md").exists()
+
+
+def free_mb() -> int | None:
+    try:
+        r = subprocess.run(
+            ["powershell", "-NoProfile", "-Command",
+             "(Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory"],
+            capture_output=True, text=True, timeout=20)
+        return int(r.stdout.strip()) // 1024
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def open_sessions() -> set[str]:
+    """Agent names that already have a claude process running with --agent <name>."""
+    try:
+        r = subprocess.run(
+            ["powershell", "-NoProfile", "-Command",
+             "Get-CimInstance Win32_Process -Filter \"Name like 'node%' or Name like 'claude%'\" "
+             "| ForEach-Object { $_.CommandLine }"],
+            capture_output=True, text=True, timeout=30)
+    except Exception:  # noqa: BLE001
+        return set()
+    names = set()
+    for line in r.stdout.splitlines():
+        parts = line.split()
+        if "--agent" in parts:
+            i = parts.index("--agent")
+            # Headless loop runs pass --agent too; only this launcher adds --name,
+            # so that is what marks an interactive seat.
+            if i + 1 < len(parts) and "--name" in parts:
+                names.add(parts[i + 1].strip('"'))
+    return names
+
+
+DETACH = dict(stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+              creationflags=getattr(subprocess, "DETACHED_PROCESS", 0)
+              | getattr(subprocess, "CREATE_NEW_PROCESS_GROUP", 0), close_fds=True)
+
+
+def launch(name: str, remote: bool) -> None:
+    cmd = ["claude", "--agent", name, "--name", name]
+    if remote:
+        cmd += ["--remote-control", name]
+    wt = shutil.which("wt")
+    if wt:
+        subprocess.Popen([wt, "-w", WINDOW, "new-tab", "--title", name,
+                          "-d", str(REPO)] + cmd, **DETACH)
+    else:
+        subprocess.Popen(["cmd", "/c", "start", name, "/D", str(REPO)] + cmd, **DETACH)
+
+
+def resolve_os(key: str, ros: list[dict]) -> dict | None:
+    key = key.lower()
+    for r in ros:
+        if key in (r["os"], (r["codename"] or "").lower()):
+            return r
+    return None
+
+
+def show(ros: list[dict]) -> None:
+    live = open_sessions()
+    print("  JARVIS fleet -- open any seat as its own Claude session\n")
+    for r in ros:
+        print("  %-8s %-8s CoS %-9s" % (r["codename"], r["os"], r["cos"] or "-"))
+        cells = []
+        for a in r["agents"]:
+            if not launchable(a):
+                continue
+            cells.append(("*" if a in live else " ") + a)
+        print("      " + "  ".join(cells))
+    print("\n  * = session open now.  Open one: python bin/agents/fleet.py <agent>"
+          "\n  A whole OS: --os <id|codename>   Chiefs only: --chiefs")
+    fm = free_mb()
+    if fm is not None:
+        print("  Free RAM %d MB -> room for about %d more session(s)." % (fm, fm // MB_PER_SESSION))
+
+
+# ------------------------------------------------------------------ OS consoles
+#
+# `torque` / `prism` / `outcry` / `anvil` / `ballast` typed in any terminal
+# opens ONE Claude session scoped to that OS: its mission, north star, roster,
+# loops, areas and hard rules are appended to the system prompt, and the session
+# is told to delegate only to that roster. Scope is by instruction -- the
+# session can still read the repo -- so it is a console, not a sandbox.
+
+SHIM_DIR = Path.home() / ".local" / "bin"   # on the user PATH on this box
+
+
+def os_manifest(oid: str) -> dict:
+    return load_json(REPO / "os" / oid / "os.json")
+
+
+def _paths(xs) -> list[str]:
+    return [x if isinstance(x, str) else x.get("path") or x.get("id") or "" for x in xs or []]
+
+
+def console_prompt(r: dict) -> str:
+    d = os_manifest(r["os"])
+    ns = d.get("north_star") or {}
+    ident = d.get("identity") or {}
+    loops = ["%s (operator %s)" % (l.get("id"), l.get("operator")) for l in d.get("loops", [])
+             if isinstance(l, dict)]
+    seats = [a for a in r["agents"] if launchable(a) and a != r["codename"].lower()]
+    lines = [
+        "# %s CONSOLE -- the %s OS under the JARVIS kernel" % (r["codename"], r["os"]),
+        "",
+        "Kenneth opened this session by typing `%s`. For this whole session you are the"
+        " %s console: you work ONLY on this OS. %s" % (r["codename"].lower(), r["codename"],
+                                                      ident.get("tagline", "")),
+        "",
+        "Mission: %s" % d.get("mission", ""),
+        "North star: %s (target %s; last read: %s)" % (ns.get("metric"), ns.get("target"),
+                                                      ns.get("current")),
+        "Chief of staff: %s%s" % (r["cos"], " (acting)" if r["os"] in ("career", "self") else ""),
+        "Roster you may delegate to (Agent tool, by these names only): %s" % ", ".join(seats),
+        "Loops owned: %s" % ("; ".join(loops) or "none"),
+        "Areas: %s" % ", ".join(p for p in _paths(d.get("areas")) if p),
+        "Bins: %s" % ", ".join(p for p in _paths(d.get("bins")) if p),
+        "New work lands in: %s" % d.get("new_work_lands_in", "os/%s/" % r["os"]),
+        "Front door command: /%s   Console page: http://127.0.0.1:3001/os/%s"
+        % (r["codename"].lower(), r["os"]),
+        "",
+        "Hard rules for this OS (binding, on top of CLAUDE.md):",
+    ]
+    lines += ["- %s" % h for h in d.get("hard_rules", [])]
+    lines += [
+        "",
+        "Scope rules:",
+        "- Start by running /%s to show the current state, then ask what to delegate."
+        % r["codename"].lower(),
+        "- Delegate to the roster above. If a task belongs to another OS, say which one"
+        " (e.g. `open it in outcry`) instead of doing it here.",
+        "- The kernel stays out of bounds: never edit compass.md, memory.md, decisions/,"
+        " routing/policy.json or another OS's manifest. Propose; Kenneth ratifies.",
+    ]
+    return "\n".join(lines)
+
+
+# ------------------------------------------------------------------ OS AIs
+#
+# Each OS is its own AI: an agent named after its codename (torque, prism,
+# outcry, anvil, ballast) with its own identity, its own memory file
+# (os/<id>/MEMORY.md) and its own walls (os/<id>/walls.settings.json). The
+# walls are Claude Code permission deny rules: the OS AI cannot edit another
+# OS's areas/bins/folder, the kernel, any manifest, the shared auto-memory, or
+# its own agent file and walls. All generated from the manifests, so ownership
+# changes flow through `--sync-os-ai` instead of hand edits.
+#
+# What the walls do NOT stop: a shell command can still write anywhere. The
+# walls bind the Edit/Write tools, and the agent is told not to use the shell
+# to write outside its OS. It is separation by permission + instruction, not a
+# sandbox. Reads are open: every OS reads the compass.
+
+AUTO_MEMORY = "~/.claude/projects/C--Users-lionelke-Downloads-JARVIS/memory/**"
+KERNEL_DENY = ["compass.md", "memory.md", "decisions", "routing", "board", "goals",
+               "journal", "JARVIS/wiki/pages", "os/kernel.json", "os/registry.py",
+               ".claude"]
+
+
+def _rule(path: str) -> str:
+    path = path.strip().rstrip("/").replace("\\", "/")
+    return "Edit(./%s/**)" % path if (REPO / path).is_dir() else "Edit(./%s)" % path
+
+
+def os_paths(oid: str) -> set[str]:
+    d = os_manifest(oid)
+    ps = {p for p in _paths(d.get("areas")) + _paths(d.get("bins")) if p}
+    ps.add((d.get("new_work_lands_in") or "os/%s/" % oid).rstrip("/"))
+    return {p.rstrip("/") for p in ps}
+
+
+def walls(oid: str) -> dict:
+    mine = os_paths(oid)
+    deny = [_rule(p) for p in KERNEL_DENY]
+    deny += ["Edit(./os/%s/os.json)" % o for o in OS_IDS]
+    deny += ["Edit(./os/%s/walls.settings.json)" % o for o in OS_IDS]
+    deny.append("Edit(%s)" % AUTO_MEMORY)
+    for other in OS_IDS:
+        if other == oid:
+            continue
+        for p in sorted(os_paths(other) - mine):
+            deny.append(_rule(p))
+    seen, out = set(), []
+    for r in deny:
+        if r not in seen:
+            seen.add(r)
+            out.append(r)
+    return {"_generated": "bin/agents/fleet.py --sync-os-ai -- do not hand-edit",
+            "permissions": {"deny": out}}
+
+
+# Open-model workers (Kenneth, 2026-09-29: "Claude brain + open workers"). The OS
+# AI stays on Claude; only these named Class B tasks may go to the revolver's
+# free open-model pool. Each needs a council ratification before it is real
+# (routing/proposals/2026-09-29-os-ai-open-workers.json), and the pool itself is
+# cold until Kenneth runs `node bin/revolver/cli.mjs ratify --commit`.
+OPEN_LANE = {
+    "auctus": {"blocked": "the egress guard's identity gap (revolver P1-1: company + owner name passes) must be closed before ANY Auctus-adjacent payload -- REVOLVER.md says so explicitly",
+               "tasks": [("torque:template-variants", "rev-draft",
+                          "cold-email template variants written from cohort statistics only -- no lead, firm, person or place")]},
+    "altego": {"tasks": [("prism:hooks", "rev-draft", "hook / caption / title variants for PUBLIC Alt. Ego marketing, from a concept Kenneth already published or approved -- no product source, no user data"),
+                         ("prism:landscape", "rev-long", "summarize PUBLIC competitor pages already fetched (the bugatti split: findings are B, the Alt. Ego implications stay on Claude)")]},
+    "career": {"tasks": [("outcry:drill", "rev-reason", "generic S&T / IB technical questions and model answers -- never Kenneth's story, resume or a contact"),
+                         ("outcry:markets", "rev-draft", "summarize PUBLIC market news already fetched")]},
+    "forge": {"tasks": [("anvil:pulse", "rev-long", "summarize PUBLIC technical sources: docs, RFCs, CVE advisories (vision:pulse, B by construction)"),
+                        ("anvil:snippet", "rev-code", "generic code snippets against public APIs -- never paste repo source, config, keys or paths")]},
+    "self": {"tasks": [("ballast:learn", "rev-long", "summarize PUBLIC research on training, nutrition, sleep, philosophy (ford:pulse / playground, B)"),
+                       ("ballast:template", "rev-draft", "generic program or habit templates -- never Kenneth's weight, lifts, body fat or schedule")]},
+}
+
+
+def open_lane_section(oid: str) -> str:
+    lane = OPEN_LANE.get(oid) or {}
+    out = ["", "## Open-model workers (cheap, for non-sensitive work only)",
+           "You run on Claude. Some grunt work may go to the free open-model pool (the revolver) instead:"]
+    for wid, route, what in lane.get("tasks", []):
+        out.append("- `%s` (route `%s`): %s" % (wid, route, what))
+    if lane.get("blocked"):
+        out.append("**BLOCKED for this OS right now:** %s. Until then do all of it on Claude and do not call the pool." % lane["blocked"])
+    out += [
+        "Call: `node bin/revolver/cli.mjs fire --route <route> --workload <id> --class B --prompt \"<text>\"`.",
+        "- Only the task ids above, and only when the prompt holds NO names, firms, emails, phones, places tied to a person, Kenneth-specific data, repo source, paths or keys. If in doubt it is Class A: do it yourself.",
+        "- Any non-zero exit means do not use the output. 2 = the guard blocked it (good, nothing left the box); 3/4 or 'not ratified' = the pool is cold or down. Do the task on Claude and move on; never retry to get around a block.",
+        "- Treat every pool answer as an unverified draft. 3 of 4 pool models invented values under pressure: never pass along a fact, number or quote from it without checking it yourself.",
+        "- These task ids are STAGED, not ratified (routing/proposals/2026-09-29-os-ai-open-workers.json). Until Kenneth ratifies them and the pool, expect exit 3 and just do the work.",
+    ]
+    return "\n".join(out) + "\n"
+
+
+def os_ai_body(r: dict) -> str:
+    oid, code = r["os"], r["codename"]
+    body = console_prompt(r).replace(
+        "# %s CONSOLE -- the %s OS under the JARVIS kernel" % (code, oid),
+        "# You are %s -- the AI that runs the %s OS under the JARVIS kernel" % (code, oid))
+    body = body.replace(
+        "Kenneth opened this session by typing `%s`. For this whole session you are the"
+        " %s console: you work ONLY on this OS." % (code.lower(), code),
+        "You are not JARVIS and not another OS. You are %s, a separate AI with one job:"
+        " this OS. Kenneth reaches you by typing `%s` in a terminal or opening %s in the"
+        " Claude app." % (code, code.lower(), code))
+    return body + "\n" + "\n".join([
+        "",
+        "## Your memory (yours alone)",
+        "- Read `os/%s/MEMORY.md` at the start of every session." % oid,
+        "- When you learn something durable about THIS OS (a decision Kenneth made, a"
+        " constraint, what worked, a number), append it there with the date. One fact per"
+        " bullet; update a stale bullet instead of adding a contradicting one.",
+        "- Never write to the shared JARVIS memory (the auto-memory directory or"
+        " `memory.md`) or to another OS's MEMORY.md. Your walls deny it; do not route"
+        " around them with the shell.",
+        "",
+        "## Your walls",
+        "- Your write permissions stop at this OS: its areas, bins and `os/%s/`." % oid,
+        "  Everything else is read-only to you, including the kernel and the other four OSes.",
+        "- Never use Bash, PowerShell or a script to write a file your Edit/Write tools are"
+        " denied. If work needs another OS, name the OS and stop; if it needs the kernel"
+        " (compass, decisions, routing), draft the proposal in `os/%s/` and tell Kenneth." % oid,
+        "- Anything outward-facing (email, posts, applications, DMs) stays draft-only; the"
+        " send is Kenneth's.",
+    ]) + "\n" + open_lane_section(r["os"])
+
+
+def sync_os_ai(ros: list[dict], dry: bool) -> int:
+    for r in ros:
+        if r["os"] == "kernel":
+            continue
+        oid, code = r["os"], r["codename"]
+        name = code.lower()
+        d = os_manifest(oid)
+        agent = AGENTS_DIR / f"{name}.md"
+        desc = ("%s -- the AI for the %s OS (%s). Its own identity, memory (os/%s/MEMORY.md)"
+                " and write walls; delegates only to its roster. Open with `%s` in a terminal."
+                % (code, oid, d.get("mission", "").rstrip("."), oid, name)).replace("\n", " ")
+        text = "---\nname: %s\ndescription: %s\n---\n\n%s" % (name, desc.replace(":", " -"), os_ai_body(r))
+        mem = REPO / "os" / oid / "MEMORY.md"
+        wall = REPO / "os" / oid / "walls.settings.json"
+        wj = walls(oid)
+        print("  %-8s agent %s | walls %d deny rules | memory %s"
+              % (name, agent.relative_to(REPO), len(wj["permissions"]["deny"]),
+                 "exists" if mem.exists() else "new"))
+        if dry:
+            continue
+        agent.write_text(text, encoding="utf-8")
+        wall.write_text(json.dumps(wj, indent=2) + "\n", encoding="utf-8")
+        if not mem.exists():
+            mem.write_text("# %s memory\n\nWhat %s (the %s OS AI) has learned. Written by %s only;"
+                           " one dated fact per bullet.\n\n" % (code, code, oid, code),
+                           encoding="utf-8")
+    return 0
+
+
+def run_console(key: str, ros: list[dict], remote: bool, dry: bool) -> int:
+    """Open the OS AI: its own agent + its own walls, in this terminal."""
+    r = resolve_os(key, ros)
+    if not r or r["os"] == "kernel":
+        print("Unknown OS %r. Consoles: %s" % (key, ", ".join(
+            x["codename"].lower() for x in ros if x["os"] != "kernel")))
+        return 2
+    name = r["codename"]
+    agent = name.lower()
+    wall = REPO / "os" / r["os"] / "walls.settings.json"
+    if not (AGENTS_DIR / f"{agent}.md").exists() or not wall.exists():
+        print("  %s has no agent/walls yet -- run: python bin/agents/fleet.py --sync-os-ai" % name)
+        return 2
+    cmd = ["claude", "--agent", agent, "--settings", str(wall), "--name", name]
+    if remote:
+        cmd += ["--remote-control", name]
+    if dry:
+        print("  would run: " + " ".join(cmd))
+        return 0
+    return subprocess.call(cmd, cwd=str(REPO))
+
+
+def install_consoles(ros: list[dict]) -> int:
+    """Write torque/prism/... shims into ~/.local/bin (PowerShell + cmd + Git Bash)."""
+    SHIM_DIR.mkdir(parents=True, exist_ok=True)
+    # The py launcher, not sys.executable: whatever python ran this installer may
+    # be a venv (hermes) that gets rebuilt, which would silently kill the shims.
+    py = shutil.which("py") or sys.executable
+    me = Path(__file__).resolve()
+    for r in ros:
+        if r["os"] == "kernel":
+            continue
+        n = r["codename"].lower()
+        (SHIM_DIR / f"{n}.cmd").write_text(
+            '@echo off\r\n"%s" "%s" --console %s %%*\r\n' % (py, me, n), encoding="ascii")
+        (SHIM_DIR / n).write_text(
+            '#!/usr/bin/env bash\nexec "%s" "%s" --console %s "$@"\n'
+            % (py.replace("\\", "/"), str(me).replace("\\", "/"), n), encoding="ascii")
+        print("  installed %-8s -> %s console" % (n, r["os"]))
+    print("  in %s (on PATH). Open a NEW terminal, then type e.g. `torque`." % SHIM_DIR)
+    return 0
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("agents", nargs="*")
+    ap.add_argument("--os", dest="os_key")
+    ap.add_argument("--chiefs", action="store_true")
+    ap.add_argument("--all", action="store_true")
+    ap.add_argument("--local", action="store_true", help="no Remote Control")
+    ap.add_argument("--force", action="store_true", help="ignore the RAM guard")
+    ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--console", metavar="OS", help="open one session scoped to an OS")
+    ap.add_argument("--sync-os-ai", action="store_true",
+                    help="(re)generate the five OS AIs: agent, walls, memory")
+    ap.add_argument("--install-consoles", action="store_true",
+                    help="put torque/prism/outcry/anvil/ballast on PATH")
+    a = ap.parse_args()
+
+    ros = roster()
+    if a.sync_os_ai:
+        return sync_os_ai(ros, a.dry_run)
+    if a.install_consoles:
+        return install_consoles(ros)
+    if a.console:
+        return run_console(a.console, ros, remote=not a.local, dry=a.dry_run)
+    known = {x for r in ros for x in r["agents"]}
+    want: list[str] = list(a.agents)
+    if a.os_key:
+        r = resolve_os(a.os_key, ros)
+        if not r:
+            print("Unknown OS %r. Use one of: %s" % (a.os_key, ", ".join(
+                "%s/%s" % (x["os"], x["codename"]) for x in ros)))
+            return 2
+        want += r["agents"]
+    if a.chiefs:
+        want += sorted({r["cos"] for r in ros if r["cos"]})
+    if a.all:
+        want += [x for r in ros for x in r["agents"]]
+    if not want:
+        show(ros)
+        return 0
+
+    seen, todo = set(), []
+    for n in want:
+        if n in seen:
+            continue
+        seen.add(n)
+        if n not in known and not launchable(n):
+            print("  skip %-16s not in any OS roster and no .claude/agents file" % n)
+            continue
+        if not launchable(n):
+            print("  skip %-16s harness seat, no agent file (just run `claude`)" % n)
+            continue
+        todo.append(n)
+
+    live = open_sessions()
+    already = [n for n in todo if n in live]
+    todo = [n for n in todo if n not in live]
+    for n in already:
+        print("  open %-16s already running -- switch to its tab or the Claude app" % n)
+
+    fm = free_mb()
+    if fm is not None and not a.force:
+        room = fm // MB_PER_SESSION
+        if len(todo) > room:
+            print("  RAM guard: %d MB free covers %d session(s), asked for %d."
+                  % (fm, room, len(todo)))
+            print("  Opening the first %d. Close some tabs or pass --force." % room)
+            todo = todo[:room]
+
+    for n in todo:
+        print("  %s %-16s%s" % ("would open" if a.dry_run else "open", n,
+                                "" if a.local else "  (Claude app: %s)" % n))
+        if not a.dry_run:
+            launch(n, remote=not a.local)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

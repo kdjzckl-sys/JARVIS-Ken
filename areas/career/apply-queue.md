@@ -1,7 +1,7 @@
 ---
 area: career
 owner: hunter
-generated: 2026-09-28
+generated: 2026-09-30
 method: packets extracted VERBATIM from areas/career/roles/ - order and cap produced by bin/career/queue_query.py; the undated section below is produced by bin/career/undated.py. Neither is hand-assembled.
 cap: 5
 ---
@@ -12,359 +12,77 @@ cap: 5
 Kenneth submits every one of these himself. Nothing here has been or will be auto-submitted.
 
 ```queue-manifest
-ny-fed-sophomore-career-exploration
 amex-sophomore-finance-nyc-2027
 point72-national-case-competition
 goldman-sachs-emerging-leaders-series
 bain-consulting-kickstart-2026
+deutsche-bank-early-careers-info-session
 ```
 
 ---
 
-# THE COUNTDOWN - COMPUTED ONCE, TODAY, 2026-09-28
+# THE COUNTDOWN - COMPUTED ONCE, TODAY, 2026-09-30
 
-**Every number below appears exactly once in this file.** A packet header states the close **date**,
-which does not decay. The duration lives here and only here (`les-00007`, enforced by
-`queue_query.py --check`).
+**Every number below appears exactly once in this file.** Packet headers state the close **date**;
+the duration lives here only (`les-00007`).
 
 | # | Item | Closes | Days | Score | Time to submit |
 |---|---|---|---|---|---|
-| **1** | **Federal Reserve Bank of New York - Sophomore Career Exploration** | 2026-09-28 — TODAY, 11:59 PM EST | **0** | 86 | ~25 min + ~8 min |
-| **2** | **American Express - 2027 Sophomore Finance, New York** | 2026-09-30 11:55PM ET | **2** | 81 | ~20 min |
-| **3** | **Point72 - Academy National Case Competition** | 2026-10-01 | **3** | 84 | ~10 min form |
-| **4** | **Goldman Sachs - 2026 Emerging Leaders Series** | 2026-10-04 11:59pm ET | **6** | 87 | ~25 min |
-| **5** | **Bain & Company - Consulting Kickstart** | 2026-10-05 11:59pm PST | **7** | 79 | ~10 min |
+| **1** | **American Express - 2027 Sophomore Finance, New York** | 2026-09-30 11:55PM ET | **0 - TONIGHT** | 81 | ~20 min |
+| **2** | **Point72 - Academy National Case Competition** | 2026-10-01 | **1** | 84 | ~10 min form (teammates first) |
+| **3** | **Goldman Sachs - 2026 Emerging Leaders Series** | 2026-10-04 11:59pm ET | **4** | 87 | ~25 min |
+| **4** | **Bain & Company - Consulting Kickstart** | 2026-10-05 11:59pm PST | **5** | 79 | ~10 min |
+| **5** | **Deutsche Bank - Early Careers Info Session (10-08 session)** | 2026-10-07 11:59pm EST | **7** | 74 | ~2 min |
 
-**Re-verified first-party today (2026-09-28).** Churchill (slot 1 as of the last pass) expired
-unsubmitted on 2026-09-22 and is dropped — see the note below. Bain enters the cap-5 queue in its
-place, per `queue_query.py`'s own ranked output. NY Fed's two Workday requisitions were misread as
-CLOSED on a first pass today; re-fetched for the raw JSON fields, both read `"canApply":true` /
-`"posted":true` — they are live and close tonight. Nothing else moved.
+**All five re-verified first-party today (2026-09-30):** Amex via the Oracle REST requisition
+(26011904, title "2027 Sophomore Finance", end 2026-10-01T03:55Z = tonight 11:55 PM ET, unchanged);
+Point72 Greenhouse API live, posting still reads *"The deadline for registration is October 1, 2026"*;
+Goldman's own page still reads *"will close on Sunday, October 4 at 11:59pm ET"*; Bain's own page still
+reads *"Submit your application by Monday, October 5th at 11:59pm PST"*; Deutsche Bank's events feed
+still lists the 10-08 session and its registration link returns 200.
 
----
-
-# 🔴 CHURCHILL EXPIRED UNSUBMITTED — THE EIGHTH UNACTIONED EXPIRY
-
-**Churchill Asset Management — Portfolio Analytics closed on 2026-09-22 with the packet finished and
-nothing left but the click.** Re-verified today with controls: the direct Workday job endpoint 403s;
-a control search on TIAA's own board index for `"Portfolio Analytics"` returns 11 real, live matches
-and this requisition is not among them (proving the index works, not just failing blind); the
-`careers.tiaa.org` mirror 404s. **Same shape as Pear VC, Dorm Room Fund, Prudential FIP, Houlihan
-Lokey, Optiver and NewForm.** Full detail in `areas/career/roles/churchill-portfolio-analytics-intern-2027.md`.
+**Total time to clear the whole queue: ~67 minutes.** Amex dies at 11:55 PM tonight. Point72 dies
+tomorrow and needs teammates before the form - if there is no team by tonight, let it go and say so.
 
 ---
 
-# 🟡 ONE MORE ROLE DIED, AND THE NEW SURFACE IS WHAT FOUND IT
+# DID AMEX AND NY FED GET SUBMITTED?
 
-**NewForm - Business Development Intern (score 70) is gone from NewForm's own Ashby board.**
-Posting ID `c3902487-...` is absent from a board endpoint that returned **HTTP 200 with 22 live
-jobs** on the same request, while **five sibling boards queried in the same run each resolved their
-exact target ID with `isListed: true`**. Nothing 403'd; the endpoint answered, and the answer was
-that the requisition no longer exists.
-
-> ### That is the SIXTH role to die on this board carrying a finished packet and zero submissions
-> — after Pear VC, Dorm Room Fund, Prudential FIP, Houlihan Lokey and Optiver. **Three of the six
-> died in the last eight days, and all three were undated.**
->
-> **It is also the first one that was caught rather than discovered.** NewForm was checked *because*
-> the undated-qualifier surface shipped today flagged it at **16 days without a touch**, on the
-> surface's first run. The three before it were found by accident, weeks late.
-
-**Also killed today, before any of it cost him an application:**
-
-| Killed | Why, in the employer's own words |
-|---|---|
-| **IMC Trading - 2026 Chess Academy ANZ** (the sweep's only net-new row) | *"Currently enrolled as a full-time undergraduate or postgraduate student at an **Australian or New Zealand** college or university"* |
-| **PGIM / Prudential - FIVE 2027 Internship Program requisitions**, four posted in the last 48h, two of them **sales** seats | *"Candidates must be enrolled in an accredited bachelor's program graduating between **December 2027 and May 2028**"* — the class of 2028, not his |
-
-> **The PGIM five are the dangerous kind.** PGIM runs two parallel 2027 tracks whose titles differ
-> by **one word** — *"Sophomore **Externship** Program"* (Dec 2028–May 2029, **his**, and already on
-> this board at 87 and 83) versus *"**Internship** Program"* (Dec 2027–May 2028, not his). Same
-> `PGIM: 2027` prefix, same Newark location, same Workday tenant, graduation windows a year apart.
-> **Scoring by employer and programme name would have put a class-of-2028 seat in this queue.**
+`applied:` is empty on both. NY Fed closed 2026-09-28 and is recorded as the ninth unactioned
+expiry. **If either was submitted, say so and the file gets corrected** - the board cannot see the
+submit click, and a wrong "expired" is as bad as a wrong deadline.
 
 ---
 
-# 🟢 AND ONE FALSE ALARM, CAUGHT BY A CONTROL
+# BUILT THIS PASS
 
-**Verition - 2027 Investment Internship (82) is alive.** A probe returned
-`{"status":404,"error":"Job not found"}` — the Optiver shape exactly — and it was wrong. Verition's
-real Greenhouse token is `veritiongroupllc`; on that board the index returns **HTTP 200 with 29
-jobs** and the requisition resolves.
-
-**The defect was hunter's, and it is worth stating because the fix is free:** the token was guessed
-from the employer name after reading `apply_url`, **while `source_urls` on that same role file
-already carried the correct one.** A pass that reads `apply_url` and not `source_urls` re-derives
-what the gate already verified.
-
-The control is what stopped a false death: **all four guessed tokens 404'd on the BOARD INDEX, not
-just on the job.** A 404 under a token whose index also 404s proves nothing. Same discipline that
-cleared Amex, applied one level up.
+- **NEA Undergraduate Fellowship** - packet drafted, ATS PASS, reviewed, revised. Deadline
+  Friday 2026-10-16. The Airtable form's questions were not read (no browser against application
+  portals); the packet says so at the top and pre-answers the standard set.
+- **Lazard AM - 2027 Portfolio Manager Summer Internship** - packet drafted, ATS PASS, reviewed,
+  revised. Rolling review, names the class of 2029. **Referral path: Albert Savastano (Lazard AM,
+  met in person) - handed to extro as the single ask of this pass.** Undated, so it sits at the top
+  of the undated list below, not in the dated five.
+- **Lazard AM - AI & Data Transformation Intern DEMOTED to watch (80 -> 35).** The full posting reads
+  *"For rising seniors (Class of 2028)"*. Yesterday's gate recorded `stated: none` from a truncated
+  read. The reviewed draft is parked in the role file in case you want to apply regardless.
 
 ---
 
 # DEFERRED ABOVE THE CAP
 
-**Four** roles qualify (open, dated, score >= 70) and sit above the 5-item cap now that Bain has
-entered the live queue in Churchill's place. Named, with the reason:
-
-| Role | Closes | Score | Why deferred |
-|---|---|---|---|
-| **Deutsche Bank - Early Careers Info Session** | 2026-10-07 | 74 | Lowest score of the four, and it is a **registration for an info session, not an application**. The series recurs - **2026-11-10** and **2026-12-10**. Missing October costs one month, not one cycle. |
-| **Blackstone - US Future Leaders** | 2026-10-09 | 86 | Sixth by close date. **See below - deferring this one by date is the wrong instinct.** |
-| **Evercore ISI - Equities S&T Summer 2028** | 2026-11-15 | 90 | Highest score on the board; enters the queue as the September items clear. |
-| **Evercore - M&A Summer Analyst 2028** | 2026-11-15 | 88 | Same. |
-
-> ### BLACKSTONE IS DEFERRED BY DATE AND ITS WORK IS NOT DEFERRABLE
-> Blackstone requires **Pymetrics Games and a Digital Interview COMPLETE by the deadline** -
-> *"your application is not considered complete until all steps above have been actioned."* That is
-> ~45 minutes of timed assessment that cannot be done on the final evening. **A date-ordered queue
-> will never surface it in time.** Its packet is finished and reviewed at
-> `areas/career/roles/blackstone-future-leaders.md`. **Start the written half this week.** This is
-> the one place where the cap and the work genuinely disagree, and the cap is not the thing to trust.
+| Role | Closes | Days | Score | Why deferred |
+|---|---|---|---|---|
+| **Blackstone - US Future Leaders** | 2026-10-09 | 9 | 86 | Sixth by date. **Its work is not deferrable** - Pymetrics + a digital interview must be complete by the deadline (~45 min timed). Packet finished at `areas/career/roles/blackstone-future-leaders.md`. Start the assessments this week, whatever the cap says. |
+| **NEA - Undergraduate Fellowship (Spring 2027)** | 2026-10-16 | 16 | 82 | Seventh by date. **Packet now finished** at `areas/career/roles/nea-undergraduate-fellowship.md`. Enters the queue when Amex and Point72 clear tomorrow. |
+| **Evercore ISI - Equities S&T Summer 2028** | 2026-11-15 | 46 | 90 | Enters as the October items clear. Re-verify tal.net in a browser first. |
+| **Evercore - M&A Summer Analyst 2028** | 2026-11-15 | 46 | 88 | Same. |
 
 ---
 
-# 🆕 THE REVISIT MECHANISM CAUGHT A SOPHOMORE-ONLY PROGRAMME ON ITS OPENING DAY
+# 1. American Express - 2027 Sophomore Finance, New York
 
-**Bain Consulting Kickstart was parked at `watch` on 09-08** with one line — *"the highest-urgency
-watch on the board: a sophomore programme that RUNS IN OCTOBER and whose cycle is pending in
-September"* — and `revisit: 2026-09-22`. **The date came due today. The cycle is open.**
-
-> *"We welcome **second-year (sophomore) undergraduate students attending a four-year university in
-> the United States or Canada**."* · *"Submit your application by **Monday, October 5th at 11:59pm
-> PST**."*
-
-**Promoted `watch` → `open`, rescored 64 → 79, packet written.** It is one of very few items on this
-board that names his **class standing** and attaches nothing else — no GPA gate, no major gate, no
-graduation window to interpret.
-
-**And the source URL on file was a 404, which nearly buried it.**
-`bain.com/careers/find-a-role/campus-programs/` returns **HTTP 404** against **controls at
-`/careers/find-a-role/` and `/careers/` returning 200** — a real 404, not a bot wall. Bain moved
-campus programmes to a new path; the live page was found through Bain's own `sitemap.xml`.
-**`les-00001` exactly: a wrong apply link fails silent**, and a pass that read the 404 as "not open
-yet" would have re-dated the revisit and missed a 13-day sophomore window.
-
-**Two other `watch` revisits fell due today and were actioned:** Morgan Stanley Early Insights →
-**closed** (*"This program is no longer active"* — and it was an **EMEA / United Kingdom** requisition
-all along, carried at 74 for eleven passes without that ever being recorded). Contrary Venture
-Partner → **promoted to `open` at a reduced 75**, see below.
-
----
-
-# 🟠 CONTRARY: TWO OF THEIR OWN SURFACES DISAGREE, AND NEITHER IS DISMISSABLE
-
-The published deadline **passed nine days ago** (*"We have a final deadline of Sunday, September 13th
-at 11:59pm PT"*). **The application is still live** — `applications.contrary.com` shows a status
-badge reading **"Open"**, and the Typeform serves a working "Begin Application" screen, not
-Typeform's closed screen.
-
-> **The correct response to two contradictory first-party surfaces is not to pick one.** Killing it
-> ignores a live form their own dashboard calls Open; queueing it with a 09-13 date puts an expired
-> deadline on this page. **So: `status: open`, `closes: ""`, score 80 → 75 (only the timing dimension
-> moved), and it lands in the undated block below** — which is the exact case that surface was built
-> for, shipped this morning. **This is its first live use.**
-
-**Packet written, and the form resolved an eligibility question the prose could not:** *"What year do
-you graduate?"* offers **2027 | 2028 | 2029 | 2030+**. **2029 is a selectable option.**
-
-**~20 minutes. This is the one lane where being a sophomore founder is an advantage rather than
-something to apologise for.**
-
----
-
-# ⚫ THE ONLY NUMBER THAT MATTERS: **0 SUBMITTED**
-
-**35 packets live · 35 pending review · 0 approved · 0 submitted · 14 passes.**
-
-> **That 35 is a different 35 than the 09-22 pass's, and it is now 34 real ones**, not because a
-> new packet died but because Churchill's finished packet is no longer a queue item — the role is
-> `closed`, confirmed with controls today (see above). `drafts.py` count is unchanged for the rest
-> of the board; this pass touched Churchill's status only.
-
-**Nothing in this queue is blocked on hunter.** Every item below has a first-party verified
-deadline, a finished packet, a named resume whose ATS gate was run against *that* resume, and
-pre-written short answers. **All five are blocked on one click each.**
-
-**NY Fed closes TONIGHT, 2026-09-28, 11:59 PM EST.** Re-verified this morning — both desks read
-`canApply: true`. If it closes unsubmitted, that is the ninth unactioned expiry (after Churchill).
-
----
-
-# 1. Federal Reserve Bank of New York - Sophomore Career Exploration
-
-*Packet reproduced verbatim from `areas/career/roles/ny-fed-sophomore-career-exploration.md`. The close date and days-remaining for this item are in the countdown table above and nowhere else.*
-
-**Employer:** Federal Reserve Bank of New York · **Role:** 2027 Summer Intern — Sophomore ·
-**Closes 2026-09-28, 11:59 PM EST** · **Time to submit: ~25 minutes for the first
-desk, ~8 for the second.**
-
-**Apply at (desk 1 — Executive Office, PSA):**
-https://rb.wd5.myworkdayjobs.com/FRS/job/New-York-NY/XMLNAME-2027-Summer-Intern---Executive-Office----Process-Simplification---Automation---Sophomore_R-0000033100
-
-**Apply at (desk 2 — Corporate Group):**
-https://rb.wd5.myworkdayjobs.com/FRS/job/New-York-NY/XMLNAME-2027-Summer-Intern---Corporate-Group---Sophomore_R-0000033121
-
-**CV to attach: `Lionel, Kenneth Resume - S&T.pdf`.** **ATS: PASS.**
-
-> **⭐ THE cv_variant DIVERGENCE ARGUMENT, MADE AND THEN REJECTED — stated here so a future pass
-> does not re-litigate it.** The Executive Office PSA desk is the one genuine AI-lane argument on
-> this board: RPA, automation strategy, UiPath. **AI FOUNDER would read better to that hiring
-> manager.** It is still FINANCE, for two reasons. **(1)** This is one application into a single
-> **cohort programme** — the same recruiting team screens all twelve desks, and eleven of them are
-> Statistics, Supervision, Risk, Research, Audit and Legal, where a founder-first resume reads as
-> off-target. **(2)** The FINANCE variant already carries *Python* on its skills line (added
-> 2026-09-02) and the eight-shipped-systems bullet, so the automation evidence is present without
-> reorganising the whole document around it. **The cover letter carries the automation argument
-> instead. `profile.yml` s-and-t → FINANCE stands.**
-
-> **⚠ Workday needs an account. Hunter never creates one.** You create it, attach the PDF, submit.
-
-### The one-liner to lead with — Executive Office / PSA
-
-> Math Finance sophomore who builds process automation commercially — I run an AI implementation
-> consultancy whose entire product is taking a manual business process apart and shipping the
-> version that runs without a person in it.
-
-### Resume bullets — Executive Office / PSA desk
-
-- **Founder, Auctus Systems & Ops** — AI implementation consultancy building **custom software,
-  automations and agent systems** for operators across M&A, real estate, capital markets and
-  consumer products. **Shipped eight working systems** — an M&A deal-origination platform, a
-  real-estate distress-scoring engine, a client portal with Stripe billing, and an
-  agent-orchestration layer — on Node, **Python** and Postgres backends.
-- **Built a deterministic evidence gate** that scores and filters every record before an automated
-  process is allowed to act on it, plus an **intent layer** that ranks a pipeline on observed
-  signals rather than static attributes. *(This is the governance half of automation, and it is
-  the half most people skip.)*
-- **Architected and shipped the outbound system end to end** — **970+ verified targets, 210+ into
-  active outreach** — replacing a manual sourcing process with one that runs unattended.
-> **/!\ 2026-09-18 — THE WOW BRAND BULLET IS NOT ON THE ATTACHED PAGE, AND NEVER WAS.**
-> This packet was written against `FINANCE.pdf`, which dropped WOW Brand for fit on
-> 2026-09-01; it now attaches `S&T.pdf`, which has never carried it either — podcast guest
-> acquisition is the weakest signal on a page read by a markets desk, and it leads the SALES
-> variant instead, where outbound is the point.
->
-> Found by `python bin/career/cv_route.py claims`, not by hand. This one is **pre-existing**:
-> it predates the 2026-09-18 variant split and had been sitting here unflagged.
->
-> **The fact is true — say it in the letter or the interview, not as a resume line.**
-- **Investment Banking Intern — Deal Sourcing, Acquisition Network** — screened **300+** lower
-  middle-market targets via CIMs, P&Ls and full financial statements; advanced **100+** to pre-LOI.
-> **/!\ 2026-09-12 - THIS BULLET IS NOT ON THE ATTACHED `FINANCE.pdf`. VERIFIED, NOT ASSUMED.**
-> The shipped FINANCE variant (built 2026-09-10) contains **no Seton Hall Accounts Payable entry** -
-> only the skills-line mention *"accounts payable (Banner Finance, Unimarket)"*. `make_all.finance()`
-> builds the entry by default, so **`fit.py` dropped it silently to hold one page**, along with
-> **Primerica** and **Crowe/AuraFlow**.
->
-> **The fact is true and you may say it in a letter or an interview. Do not present it as a resume
-> line** - a screener reading a bullet that is not on the PDF in front of them reads a discrepancy,
-> not a detail. **Regenerating the resume is your call, not this board's**; `bin/resume/README.md`
-> forbids hand-editing the `.docx`, and changing the file mid-cycle is a decision, not a fix.
-
-- **Student Intern Worker, Seton Hall Accounts Payable** — processed **70–100 vendor invoices per
-  day** in Unimarket and Banner Finance and ran the document control behind each payment.
-  *(Deliberate: this is the manual, high-volume, error-prone process type the PSA team exists to
-  automate, and he has done it by hand.)*
-- **BS Mathematical Finance, Seton Hall University**, **GPA 3.9/4.0**, expected **May 2029.**
-
-### Cover letter — Executive Office / PSA — paste
-
-> I'm applying to the Process Simplification & Automation team because taking a manual process
-> apart and shipping the version that runs without a person in it is what I actually do for money.
->
-> I'm a Mathematical Finance sophomore at Seton Hall with a 3.9. I founded an AI implementation
-> consultancy that builds custom software, automations and agent systems for operating businesses,
-> and I've shipped eight working systems on Node, Python and Postgres. The piece I'd want to talk
-> about isn't the automation, it's the gate in front of it: nothing in my pipeline is allowed to
-> act on a record unless a specific, checkable piece of evidence exists for it. I built that
-> because automated output is plausible whether or not it's correct, and plausible output is the
-> kind people stop checking. In a bank, that's the difference between an automation that saves
-> time and one that quietly does the wrong thing at scale.
->
-> I've also been on the other end of it. At Seton Hall's Accounts Payable office I processed 70 to
-> 100 vendor invoices a day and ran the filing and collation behind each payment. I know what a
-> process feels like from inside when nobody has mapped it.
->
-> What I want from ten weeks here is the institutional version: how a process gets documented,
-> challenged and controlled somewhere the cost of being wrong is public.
-
-*(~240 words. Every figure traces to `bin/resume/content.py`.)*
-
-### Cover letter — Corporate Group — paste
-
-> I'm applying to the Corporate Group because the work you describe — procurement value
-> management, vendor governance, business technology and data management — is the operating layer
-> of an institution, and it is the layer I've spent this year building from the outside.
->
-> I'm a Mathematical Finance sophomore at Seton Hall with a 3.9. I founded an AI implementation
-> consultancy that sells into exactly this problem: businesses whose vendor spend, internal data
-> and manual processes have grown faster than anyone's map of them. I've shipped eight working
-> systems, and I've sat on the buyer's side too — at Seton Hall's Accounts Payable office I
-> processed 70 to 100 vendor invoices a day in Banner Finance and Unimarket.
->
-> The financial side is real as well. At Acquisition Network I screened over 300 lower
-> middle-market companies through CIMs, P&Ls and full financial statements and advanced 100-plus
-> to pre-LOI, and on our student-managed fund I cover healthcare and wrote the thesis behind our
-> Merck position.
->
-> What I want is the standard. Everything I've built, I also set the requirements for. I'd like to
-> see what "total cost of ownership" and "risk-adjusted vendor governance" mean when the
-> institution is the New York Fed and someone else wrote the rules.
-
-*(~215 words.)*
-
-### Short-answer bank — the questions this application and its screen will ask
-
-**Why the Federal Reserve Bank of New York, and not a bank?**
-> Because the incentive is different and I want to see what that does to the work. Everywhere I've
-> been — a sourcing desk, a student fund, my own company — the answer is ultimately measured by
-> whether someone makes money. Here the measure is whether the system holds. I want to know
-> whether that changes how carefully people actually reason, or whether it's the same reasoning
-> with a different scoreboard. I don't know the answer and that's why I'm applying rather than
-> assuming.
-
-**"Someone who is curious, self-propelled and genuine" — make the case.**
-> Self-propelled I can evidence rather than assert: nobody asked me to build a verification
-> standard into the WOW Brand list, and the list went from 61 verified owners to over 1,100
-> because I did. Curious is the one I'd rather demonstrate than claim — I read filings for a
-> sector I don't get graded on, and I write market research on a weekly deadline for the Stillman
-> Exchange because it forces me to have a view before I'm ready.
-
-**Ten weeks full-time onsite in New York. Can you do it?**
-> Yes, and the logistics are unusually easy for me — I'm in Hoboken, so your housing note doesn't
-> apply. I'd be there five days.
-
-**What would you want to have automated by the end of the summer?** ⚠ **Partly yours.**
-> The honest structure: don't name a Fed process you've never seen. Say what you'd look for — a
-> process that is high-volume, rule-based, currently owned by a person who is the single point of
-> failure, and where the output is checkable. **Then say what would stop you: that the hard part
-> is never the bot, it's agreeing what "correct" means with the team that owns the process.**
-> That answer is true, it's yours, and it will separate you from everyone who names a tool.
-
-**Tell me about a time an automation you built was wrong.** ⚠ **YOURS, and prepare it.**
-> This is the question the PSA desk should ask and the one your profile invites. **Answer it with
-> a real instance from your own systems** — the evidence gate exists because something got through
-> that shouldn't have, and that story is the most credible thing you own for this desk. **Hunter
-> is not writing it: the specifics are yours and a borrowed version dies on the follow-up.**
-
-### What's missing — you must supply
-
-1. **A Workday account on `rb.wd5.myworkdayjobs.com`.** Hunter never creates accounts.
-2. **How many desks to apply to.** Twelve are open. **Two is the recommendation** — Executive
-   Office first, Corporate Group second. Twelve is spraying and the same recruiting team sees all
-   of them.
-3. **The "automation that was wrong" story.** Yours, and it is the strongest thing you have for
-   the PSA desk.
-4. **Your transcript**, if the portal asks. **Fifth item on this board threatened by it.**
-5. **A ten-week full-time summer decision.** Cheap to apply, not cheap to accept.
-
----
-
-# 2. American Express - 2027 Sophomore Finance, New York
-
-*Packet reproduced verbatim from `areas/career/roles/amex-sophomore-finance-nyc-2027.md`. The close date and days-remaining for this item are in the countdown table above and nowhere else.*
+*Packet reproduced verbatim from `areas/career/roles/amex-sophomore-finance-nyc-2027.md`. The days-remaining for this item are in the countdown table above and nowhere else.*
 
 **Employer:** American Express · **Role:** Campus Undergraduate Summer Internship Program - 2027
 Sophomore Finance, Finance - New York, NY · **Closes 2026-09-30, 11:55PM ET** ·
@@ -508,9 +226,9 @@ Drawn only from `bin/resume/content.py`. Every number traces to that file.
 
 ---
 
-# 3. Point72 - Academy National Case Competition
+# 2. Point72 - Academy National Case Competition
 
-*Packet reproduced verbatim from `areas/career/roles/point72-national-case-competition.md`. The close date and days-remaining for this item are in the countdown table above and nowhere else.*
+*Packet reproduced verbatim from `areas/career/roles/point72-national-case-competition.md`. The days-remaining for this item are in the countdown table above and nowhere else.*
 
 **Employer:** Point72 Asset Management, L.P. · **Role:** 2026 Point72 Academy National Case
 Competition - US · **Registration closes 2026-10-01** ·
@@ -641,9 +359,9 @@ is a form and a conversation.
 
 ---
 
-# 4. Goldman Sachs - 2026 Emerging Leaders Series
+# 3. Goldman Sachs - 2026 Emerging Leaders Series
 
-*Packet reproduced verbatim from `areas/career/roles/goldman-sachs-emerging-leaders-series.md`. The close date and days-remaining for this item are in the countdown table above and nowhere else.*
+*Packet reproduced verbatim from `areas/career/roles/goldman-sachs-emerging-leaders-series.md`. The days-remaining for this item are in the countdown table above and nowhere else.*
 
 ### Header
 **Goldman Sachs · 2026 Emerging Leaders Series · closes Sunday 2026-10-04, 11:59pm ET.**
@@ -786,13 +504,154 @@ it can be closed truthfully.**
 
 ---
 
+# 4. Bain & Company - Consulting Kickstart
+
+*Packet reproduced verbatim from `areas/career/roles/bain-consulting-kickstart-2026.md`. The days-remaining for this item are in the countdown table above and nowhere else.*
+
+**Where to apply:** https://careers.bain.com/rsvp/Registration?folderId=109301 — **Job ID 109301**,
+reached from the "Apply now" button on the programme page.
+
+**Resume:** `Lionel, Kenneth Resume - MASTER.pdf`. ATS run 2026-09-22 against the retrieved posting
+text: **all five hard checks green, exit 0.** FINANCE was measured as a control and also passed;
+MASTER covers one substantive term FINANCE misses and is the better reader for a management
+consulting programme. **This diverges from the routing table on purpose** - `profile.yml` routes
+`corp-dev` to FINANCE, and `cv_route.py check` therefore reports this file as **REVIEW, not
+MISSING**. The reason is recorded in the frontmatter.
+
+**Time to submit: ~10 minutes**, and **most of it is creating the Bain RSVP account.** The portal
+is a login / "CREATE ACCOUNT" screen before any form is visible.
+
+---
+
+### ⚠ What hunter cannot pre-fill, and will not invent
+
+**The registration form's fields sit behind account creation, which hunter does not do** — no
+account creation is a hard rule, and the submit click is his. So **the field list below is not
+claimed to be retrieved**; it is what this registration type asks and what to have ready. **Nothing
+here is presented as a quote from a form hunter has seen.**
+
+Have ready: name · `lionelke@shu.edu` · phone · Seton Hall University · Stillman School of Business
+· BS Mathematical Finance · expected graduation **May 2029** · current year **sophomore** ·
+office preference · resume PDF.
+
+**Office preference, if asked: New York.** It is on Bain's listed location set for this programme
+and it is 20 minutes from Hoboken.
+
+---
+
+### If the registration offers a free-text "why this program" field
+
+Most RSVP portals include one optional box. If it appears, this is the answer — it is ~90 words
+because a webinar registration is not a cover letter and a long answer to a short question reads as
+noise.
+
+> I found consulting by doing it. I've spent the last year on the Cramer Connect engagement with
+> Consult Your Community, structuring client analysis and building the brand-strategy
+> recommendations — and that work is what led me to found Auctus, an AI implementation consultancy
+> where I now build the systems for operators across M&A, real estate and capital markets. So I
+> know the work from the inside of a small shop. What I don't know is what it looks like at Bain's
+> scale, or how the recruiting process actually runs, and both of those are what I'm registering
+> for.
+
+**Every clause is on the MASTER resume.** Consult Your Community, the Cramer Connect engagement,
+the brand-strategy recommendations, and the explicit line that the engagement *"led directly to
+founding Auctus"* are all resume text, not inference.
+
+---
+
+### Tailored resume bullets
+
+If the portal asks for a short background summary rather than a file. All from the MASTER page.
+
+- Business Analyst on the ex-IMPACT team at Consult Your Community, structuring client analysis for
+  the Cramer Connect engagement and turning qualitative findings into frameworks and data-informed
+  decisions.
+- Founder of Auctus Systems & Ops, an AI implementation consultancy building custom software,
+  automations and agent systems for operators across M&A, real estate, capital markets and consumer
+  products.
+- Investment Banking Intern at Acquisition Network: screened 300+ lower middle-market targets across
+  manufacturing, automotive, transportation and legacy industrials via CIMs, P&Ls and full financial
+  statements, advancing 100+ to the pre-LOI stage.
+- Co-Vice President of the Hall Street Fund, overseeing the pitch process and general-meeting
+  programming and interviewing incoming analysts alongside the Presidents.
+
+---
+
+### What's missing — his to supply
+
+1. **Bain RSVP account.** Account creation is his; hunter does not create accounts.
+2. **Office preference**, if it is a required field. Recommendation above; the choice is his.
+3. **October availability.** Three webinars across October, against a sophomore courseload plus
+   Auctus, Alt. Ego, the Hall Street Fund and WOW Brand. **The session schedule is only released
+   after registration** (*"Once you've registered, you'll receive full details on the session
+   schedule"*), so nobody can check the conflict in advance — including him. **Register anyway; the
+   schedule is the thing registration buys.**
+
+---
+
+### Where this sits in the queue, honestly
+
+**Fourth in the live queue as of 2026-09-29**, closes **2026-10-05**, one day after Goldman. ~10 minutes.
+
+---
+
+# 5. Deutsche Bank - Early Careers Info Session (10-08 session)
+
+*Packet reproduced verbatim from `areas/career/roles/deutsche-bank-early-careers-info-session.md`. The days-remaining for this item are in the countdown table above and nowhere else.*
+
+**Employer:** Deutsche Bank AG · **Role:** Early Careers Recruitment Info Session ·
+**Registration for the 2026-10-08 (4:00pm ET, virtual) session closes 2026-10-07, 11:59pm EST** ·
+**Time to submit: ~2 minutes.**
+
+**Register:** http://db.recsolu.com/app/collect/event/uTnVHqbf3dEnDrzaHzD28A
+
+**If October is missed, these are the same session later — each a separate registration:**
+
+| Session date | Registration closes | Register |
+|---|---|---|
+| 2026-10-08, 4:00pm ET | 2026-10-07, 11:59pm EST | http://db.recsolu.com/app/collect/event/uTnVHqbf3dEnDrzaHzD28A |
+| 2026-11-10, 4:00pm ET | 2026-11-09, 11:59pm EST | http://db.recsolu.com/app/collect/event/EJKrhIAlovFPiBDmNCs37A |
+| 2026-12-10, 4:00pm ET | 2026-12-09, 11:59pm EST | http://db.recsolu.com/app/collect/event/u79y511PEUz8LpfND-zZgQ |
+
+**CV if the form asks for one:** `Lionel, Kenneth Resume - S&T.pdf` from
+`C:\Users\lionelke\Downloads\resume-2026-08\`.
+
+### The answer sheet — every field these DB forms ask, from `profile.yml`
+
+- **Name:** Kenneth Lionel
+- **Email:** lionelke@shu.edu
+- **Phone:** 917-703-1115
+- **School:** Seton Hall University
+- **Major:** Mathematical Finance
+- **Expected graduation:** May 2029
+- **GPA:** 3.9 / 4.0
+- **LinkedIn:** https://linkedin.com/in/kenneth-lionel73
+- **Work authorization:** authorized to work in the United States
+- **Class year:** Sophomore (Class of 2029)
+
+### The two questions to ask on the call
+
+These exist because an attendee-driven Q&A rewards the person who brings a real question, and
+because both answers are things this board currently cannot resolve from any public page.
+
+1. *"Your campus feed says you're seeking Class of 2029 sophomores for Summer 2028 — but the
+   resume-submission links are attached to specific campus visits. What's the route for a
+   sophomore at a school that isn't on that list?"*
+2. *"For FIC Sales, Trading and Structuring specifically, does the 2028 process open on the same
+   timeline as IBCM Coverage, or later?"*
+
+### What's missing — you must supply
+
+**Nothing.** Every field resolves from `profile.yml`. There are no `ASK_KENNETH` fields, no essay,
+no transcript, no portfolio link. **This is a two-minute form with zero blockers.**
+
 ---
 
 <!-- UNDATED-SURFACE:START -->
 
-# THE UNDATED QUALIFIERS — 18 roles the deadline sort CANNOT see
+# THE UNDATED QUALIFIERS — 20 roles the deadline sort CANNOT see
 
-*Generated by `bin/career/undated.py` (Class C, deterministic, $0) — 2026-09-28.*
+*Generated by `bin/career/undated.py` (Class C, deterministic, $0) — 2026-09-30.*
 
 **These are NOT queue items and they do not count against the cap of five.** Every row is
 `status: open`, scores **≥70**, and publishes **no close date**, so `queue_query.py` — which
@@ -810,24 +669,29 @@ dangerous row**, and the sort says so.
 
 | # | Score | Stale | Employer — role | Lane | Closes | Packet | Resume |
 |---|---|---|---|---|---|---|---|
-| 1 | **91** | 6d | Quadrillion Labs — Software Engineering Intern (Summer 2027) | `ai` | (empty) | ✅ ready | AI FOUNDER |
-| 2 | **87** | 6d | PGIM (the asset management business of Prudential Financial, Inc.) — PGIM: 20… | `s-and-t` | rolling | ✅ ready | BUYSIDE-SELLSIDE |
-| 3 | **85** | 12d | Point72 Asset Management, L.P. — Point72 Academy Coffee Chats — Class of 2029… | `s-and-t` | (empty) | ✅ ready | BUYSIDE-SELLSIDE |
-| 4 | **84** | 6d | Garda Capital Partners — Trading Analyst Intern, Rates | `s-and-t` | rolling | ✅ ready | BUYSIDE-SELLSIDE |
-| 5 | **83** | 6d | PGIM Real Estate (a business of PGIM / Prudential Financial, Inc.) — PGIM: 20… | `pe-vc` | rolling | ✅ ready | BUYSIDE-SELLSIDE |
-| 6 | **83** | 6d | Susquehanna International Group (SIG) — Discovery Program: Capital Markets (O… | `s-and-t` | (empty) | ✅ ready | S&T |
-| 7 | **82** | 6d | Garda Capital Partners — Trading Analyst Intern, Credit | `s-and-t` | rolling | ✅ ready | BUYSIDE-SELLSIDE |
-| 8 | **82** | 6d | T. Rowe Price — Equity Research Internship Opportunity - Summer 2027 | `s-and-t` | (empty) | ✅ ready | BUYSIDE-SELLSIDE |
-| 9 | **82** | 6d | Verition Fund Management LLC — 2027 Investment Internship (US) | `s-and-t` | (empty) | ✅ ready | BUYSIDE-SELLSIDE |
-| 10 | **81** | 6d | Mercatus Center at George Mason University — Emergent Ventures | `founder-edge` | (empty) | ✅ ready | AI FOUNDER |
-| 11 | **80** | 6d | HOF Capital — Venture Capital Investment Intern Fall 2026 | `pe-vc` | rolling | ✅ ready | AI FOUNDER |
-| 12 | **78** | 6d | Simular — GTM Intern, Growth Operations | `sales` | (empty) | ✅ ready | SALES |
-| 13 | **75** | 6d | Contrary (Contrary Capital) — Venture Partner | `pe-vc` | (empty) | ✅ ready | AI FOUNDER |
-| 14 | **74** | 6d | Revise Robotics — Business Development Intern – Summer/Fall 2026 | `sales` | (empty) | ✅ ready | SALES |
-| 15 | **72** | 6d | Auctor — Software Engineering Intern | `ai` | (empty) | ✅ ready | AI FOUNDER |
-| 16 | **71** | 6d | Anysphere, Inc. (Cursor) — Cursor Ambassadors | `founder-edge` | rolling | ✅ ready | AI FOUNDER |
-| 17 | **71** | 6d | KPMG LLP (US) — KPMG Advisory Talent Program — 2027 cycle interest form | `corp-dev` | rolling | ✅ ready | FINANCE |
-| 18 | **70** | 6d | Junior (Junior AI) — Software Engineering Intern — Fall 2026 | `ai` | (empty) | ✅ ready | AI FOUNDER |
+| 1 | **91** | 8d | Quadrillion Labs — Software Engineering Intern (Summer 2027) | `ai` | (empty) | ✅ ready | AI FOUNDER |
+| 2 | **87** | 8d | PGIM (the asset management business of Prudential Financial, Inc.) — PGIM: 20… | `s-and-t` | rolling | ✅ ready | BUYSIDE-SELLSIDE |
+| 3 | **85** | 0d | Point72 Asset Management, L.P. — Point72 Academy Coffee Chats — Class of 2029… | `s-and-t` | (empty) | ✅ ready | BUYSIDE-SELLSIDE |
+| 4 | **84** | 8d | Garda Capital Partners — Trading Analyst Intern, Rates | `s-and-t` | rolling | ✅ ready | BUYSIDE-SELLSIDE |
+| 5 | **83** | 8d | PGIM Real Estate (a business of PGIM / Prudential Financial, Inc.) — PGIM: 20… | `pe-vc` | rolling | ✅ ready | BUYSIDE-SELLSIDE |
+| 6 | **83** | 1d | Susquehanna International Group (SIG) — Discovery Program: Capital Markets (O… | `s-and-t` | (empty) | **none** | S&T |
+| 7 | **82** | 8d | Garda Capital Partners — Trading Analyst Intern, Credit | `s-and-t` | rolling | ✅ ready | BUYSIDE-SELLSIDE |
+| 8 | **82** | 1d | T. Rowe Price — Equity Research Internship Opportunity - Summer 2027 | `s-and-t` | (empty) | **none** | BUYSIDE-SELLSIDE |
+| 9 | **82** | 1d | Verition Fund Management LLC — 2027 Investment Internship (US) | `s-and-t` | (empty) | **none** | BUYSIDE-SELLSIDE |
+| 10 | **82** | 0d | Lazard Asset Management LLC — 2027 Portfolio Manager Summer Internship | `s-and-t` | rolling | ✅ ready | BUYSIDE-SELLSIDE |
+| 11 | **81** | 8d | Mercatus Center at George Mason University — Emergent Ventures | `founder-edge` | (empty) | ✅ ready | AI FOUNDER |
+| 12 | **80** | 8d | HOF Capital — Venture Capital Investment Intern Fall 2026 | `pe-vc` | rolling | ✅ ready | AI FOUNDER |
+| 13 | **78** | 8d | Simular — GTM Intern, Growth Operations | `sales` | (empty) | ✅ ready | SALES |
+| 14 | **75** | 8d | Contrary (Contrary Capital) — Venture Partner | `pe-vc` | (empty) | ✅ ready | AI FOUNDER |
+| 15 | **74** | 8d | Revise Robotics — Business Development Intern – Summer/Fall 2026 | `sales` | (empty) | ✅ ready | SALES |
+| 16 | **74** | 0d | Rilla — Generalist Intern, 2027 | `sales` | (empty) | **none** | SALES |
+| 17 | **72** | 8d | Auctor — Software Engineering Intern | `ai` | (empty) | ✅ ready | AI FOUNDER |
+| 18 | **71** | 8d | Anysphere, Inc. (Cursor) — Cursor Ambassadors | `founder-edge` | rolling | ✅ ready | AI FOUNDER |
+| 19 | **71** | 8d | KPMG LLP (US) — KPMG Advisory Talent Program — 2027 cycle interest form | `corp-dev` | rolling | ✅ ready | FINANCE |
+| 20 | **70** | 8d | Junior (Junior AI) — Software Engineering Intern — Fall 2026 | `ai` | (empty) | ✅ ready | AI FOUNDER |
+
+**4 row(s) score ≥70 and carry NO packet:** `sig-discovery-program`, `t-rowe-price-equity-research-intern`, `verition-investment-internship-2027`, `rilla-generalist-intern-2027`. A `## Packet` heading is not a packet —
+the `packet:` field is what this reads.
 
 **How to use this block.** Work the five dated items first — they expire. When a slot clears,
 pull the top row here whose packet reads `✅ ready`; its full packet is in its role file and

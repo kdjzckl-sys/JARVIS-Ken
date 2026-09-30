@@ -33,6 +33,7 @@ const OrbStage = dynamic(
   },
 );
 
-export function OrbStageLazy() {
-  return <OrbStage />;
+/** `color` tints the core (OS bridges); omitted on home, which stays gold. */
+export function OrbStageLazy({ color }: { color?: string } = {}) {
+  return <OrbStage color={color} />;
 }

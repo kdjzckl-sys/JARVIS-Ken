@@ -2,28 +2,31 @@
 employer: New Enterprise Associates (NEA)
 role: NEA Undergraduate Fellowship
 lane: pe-vc
-status: watch
-term: Spring 2027 cohort (next cycle)
-class_years: "Current undergraduate students (graduating Spring 2026 or after)."
+status: open
+term: Spring 2027 cohort
+class_years: "Current undergraduate students (graduating Spring 2027 or after)."
 eligible: yes
 location: Remote
 opens: ""
-closes: 2026-11-06
-date_confidence: estimated
+closes: 2026-10-16
+date_confidence: stated
 score: 82
-score_note: Eligibility floor points the right direction and he clears it by three years; remote at about one day per week makes it the most courseload-compatible program on the entire board — lighter than DRF's 10-15 hours. Capped only because the live page is last cycle's and the next window is roughly three months out.
-apply_url: ""
+score_note: "Eligibility floor (graduating Spring 2027 or after) cleared by two years; selects for campus-venture involvement OR engineering/product background and he is both; remote ~1 day/week is the most courseload-compatible VC seat on the board. Deadline stated first-party: Friday, October 16, 11:59pm PT."
+apply_url: https://airtable.com/appZW1wQIX9ki0dUE/pagtT0idgPmbZyNSY/form
 source_urls:
   - https://neafellowship.com/
   - https://neafellowship.com/faq
 lead_urls:
   - https://airtable.com/appZW1wQIX9ki0dUE/pagO7OJO7AH7BBdnY/form   # PRIOR CYCLE (Spring 2026) form - NOT the live apply target
 crm_link: ""
-packet: none
+packet: drafted
 cv_variant: "AI FOUNDER"
 sourced: 2026-08-09
 applied: ""
-revisit: 2026-09-29
+revisit: ""
+ats: "pass (2026-09-30)"
+reviewed: "2026-09-30"
+resume_as_of: 2026-09-30
 ---
 
 # New Enterprise Associates — NEA Undergraduate Fellowship
@@ -33,7 +36,7 @@ revisit: 2026-09-29
 NEA is one of the largest venture firms in the world (~$28B AUM). The fellowship's eligibility,
 verbatim:
 
-> **"Current undergraduate students (graduating Spring 2026 or after)."**
+> **"Current undergraduate students (graduating Spring 2027 or after)."**
 
 This is the **student-VC eligibility direction** the board identified on 2026-08-08, stated
 about as clearly as it gets: the bar is a *floor* on how recently you graduate, with **no
@@ -64,28 +67,91 @@ lacking authorization.
 
 ## Eligibility check
 
-**Eligible, comfortably.** *"Current undergraduate students (graduating Spring 2026 or after)"*
+**Eligible, comfortably.** *"Current undergraduate students (graduating Spring 2027 or after)"*
 — he graduates Spring 2029. No class-year ceiling, no major requirement, no GPA bar stated.
 
 ## Dates — read the confidence flag
 
-The live page shows the **prior** cycle: *"Spring 2026 Cohort"*, *"Applications are open until
-Friday, November 7 at 11:59pm PT"*, with the FAQ pinning it to *"Friday, November 7, 2025 at
-11:59pm PT."* So the site is displaying a cycle whose deadline has passed.
-
-Observed cycle shape: applications open in the **early fall**, close **early November**, cohort
-runs the following **spring**.
-
-`closes: 2026-11-06` is that pattern rolled forward and is **`date_confidence: estimated`** —
-not a stated date, and it must not be planned around as one.
-
-**`revisit: 2026-09-15`**, then every two weeks. `neafellowship.com` is a single-page site that
-will flip to the Spring 2027 cohort in place, so the cohort label changing is the whole signal.
+**Stated, first-party, 2026-09-30:** neafellowship.com - *"Applications are open until Friday, October 16 at 11:59pm PT"*; FAQ - *"The deadline for submission is Friday, October 16 at 11:59pm PT."* October 16, 2026 is a Friday, so this is the live 2027-cohort cycle, not a stale page. The earlier 2026-11-06 estimate is superseded (see Log 2026-09-29).
 
 ## Referral path
 
 **None in CRM.** 74 files in `areas/network/contacts/` grepped for "NEA" and "New Enterprise
 Associates" — zero matches. No ask generated; extro is 23 drafts deep unsent.
+
+## Packet
+
+**Employer:** New Enterprise Associates (NEA) · **Role:** NEA Undergraduate Fellowship (2027 cohort, spring semester) ·
+**Closes 2026-10-16, 11:59pm PT** · **Time to submit: ~20 minutes** once you have the form open -
+the answers below are written; the form itself has not been read.
+
+**Apply at:** https://airtable.com/appZW1wQIX9ki0dUE/pagtT0idgPmbZyNSY/form (the "Apply here" link on neafellowship.com).
+
+> **The form's questions were NOT read by hunter** - it is a JavaScript-rendered Airtable form and
+> hunter does not drive a browser against application portals. The answers below cover the
+> questions a venture fellowship form almost always asks. **Open the form first, spend one minute
+> reading its questions, and paste the matching answers.** If it asks something not covered here,
+> that is the only writing left.
+
+**CV to attach: `Lionel, Kenneth Resume - AI FOUNDER.pdf`** from `C:\Users\lionelke\Downloads\resume-2026-08\`.
+**ATS: PASS 2026-09-30, exit 0 - all five hard checks green (text layer 5,562 chars, 1 page, contact fields readable). Keyword coverage 6.7% - meaningless here: the only first-party text is a marketing homepage and FAQ ("fellows faq", "friday october"), not a job description. No keyword added.**
+
+**Referral path:** none in CRM - `areas/network/contacts/` has no NEA or New Enterprise Associates
+contact. Cold application.
+
+### The strategy, in one line
+
+NEA says it wants *"students who are involved in their campus venture and entrepreneurship
+ecosystem or who have backgrounds in engineering, product, or design."* **He is both halves of
+that "or".** Lead with the two companies and what he shipped; the fund work proves he can think
+like an investor.
+
+### Resume bullets - use as-is (all on the attached page)
+
+- Founded Auctus Systems & Ops (Jan 2026), an AI implementation consultancy building custom software, automations and agent systems for operators across M&A, real estate, capital markets and consumer products.
+- Shipped 8 working systems, including an M&A deal-origination platform, a real-estate distress-scoring engine and a client portal with Stripe billing, on Node, Python and Postgres.
+- Founded Alt. Ego, a consumer identity-intelligence platform targeting a 2026 beta; own product strategy and go-to-market, and shipped a V1 web app whose LLM mentor schedules focus blocks and regenerates a user's weekly plan.
+- Co-Vice President of the Hall Street Fund, Seton Hall's student-managed investment fund; run its speaker events, office visits and networking nights and authored the thesis behind a 200-share Merck allocation.
+- Screened 300+ lower middle-market companies at Acquisition Network through CIMs and full financials; advanced 100+ to pre-LOI.
+
+### Statement of interest - paste if the form asks "why NEA / why this fellowship" (~200 words)
+
+I run two companies and co-lead a student investment fund, and the fellowship is the chance to see the decision from the investor's side of the table.
+
+Auctus Systems & Ops is an AI implementation consultancy; I have shipped 8 working systems for it, including an M&A deal-origination platform and a multi-agent pipeline that has produced 970+ verified targets. Alt. Ego is a consumer identity-intelligence platform I am taking to a beta this year. Building both has taught me how long it takes to find a first customer, and how easy it is to mistake a busy pipeline for a real one.
+
+NEA invests across technology and healthcare, from seed to IPO. I build in the first and research the second: as Co-Vice President of the Hall Street Fund, Seton Hall's student-managed fund, I wrote the healthcare thesis behind the fund's 200-share Merck position. The market map is where I would put both to work. I would start with AI tooling for lower middle-market operators and deal origination - the market I sell into at Auctus, and the one I saw from the buy side screening 300+ companies at Acquisition Network.
+
+I study Mathematical Finance at Seton Hall and graduate in 2029.
+
+Kenneth Lionel
+
+### Short-answer bank - paste the ones the form asks
+
+**Tell us about something you have built.**
+The outbound engine behind Auctus. It is a multi-agent pipeline that sources prospects, verifies each record, and routes it to an outreach channel. The core is a deterministic evidence gate every record must pass before anyone can contact it, because a pipeline that looks full but is wrong costs more than an empty one. It has produced 970+ verified targets and moved 210+ into active outreach, on Next.js, Node and Postgres.
+
+**Describe your involvement in the venture / entrepreneurship ecosystem.**
+I founded two companies in January 2026: Auctus Systems & Ops, an AI implementation consultancy, and Alt. Ego, a consumer platform heading to beta. On campus I am Co-Vice President of the Hall Street Fund, where I run the speaker events, office visits and networking nights that bring practitioners to Seton Hall, and I work as a business analyst with Consult Your Community - the client work that led directly to founding Auctus. [Kenneth: if you are part of any Seton Hall founder or entrepreneurship programme, add one line here. NEA's first criterion is campus venture involvement and this answer is thin on it.]
+
+**What is a market or company you would invest in, and why?**
+[Kenneth: pick ONE company you would defend in an interview and write this yourself - hunter will not state facts about a startup it has not verified.] A market thesis you can defend from your own work, if the form allows it: AI-assisted deal origination for the lower middle market. At Acquisition Network I screened 300+ lower middle-market companies from CIMs, and most of the work was sorting, not judging - exactly the part software can take over. Tools that do that sorting well could sit in front of search funds and independent sponsors, and that is also the market map I would build first.
+
+**Why you / what would you contribute?**
+A builder's read in founder meetings. I have shipped 8 systems for my consultancy and I am still closing the gap between a working demo and a product someone depends on, so I know what to ask about it. Add the diligence habit from screening 300+ companies at an M&A sourcing firm, and a healthcare equity thesis from the student fund for NEA's other half.
+
+**Hours / availability.**
+The fellowship is about one day per week, remote. [Kenneth: confirm the honest number of hours you can give in the spring alongside both companies and your courses.]
+
+**Sector for your market map (the fellowship's core deliverable).**
+AI tooling for lower middle-market operations and deal origination. It is the market I sell into at Auctus, and I have seen its buyers from the other side at Acquisition Network.
+
+### What's missing - you must supply
+
+- **Read the Airtable form's questions first** - not captured by hunter.
+- **The company pick** for the "what would you invest in" question, in your own words.
+- **Honest spring hours** number.
+- **LinkedIn / GitHub / personal site** links if the form asks.
 
 ## Log
 - 2026-08-09 — **Sourced and verified first-party at `neafellowship.com` and its FAQ.**
@@ -116,3 +182,6 @@ Associates" — zero matches. No ask generated; extro is 23 drafts deep unsent.
   cohort and recording it would repeat the DRF Airtable failure of 08-17 exactly. Held at **82,
   `watch`.** **`revisit: 2026-09-29`** - biweekly as specified, and the thing being watched is a page
   refresh, not a date.
+- 2026-09-29 - **DEADLINE MOVED EARLIER; caught on the due revisit.** neafellowship.com has flipped to the 2027 cohort: *"Applications are open until Friday, October 16 at 11:59pm PT"*; FAQ: *"The deadline for submission is Friday, October 16 at 11:59pm PT"*, eligibility *"Current undergraduate students (graduating Spring 2027 or after)"*, *"remote for the 2027 cohort"*, about 1 day/week. The board carried `closes: 2026-11-06` (estimated from last cycle); the real date is **three weeks earlier**. Promoted `watch` -> `open`, `date_confidence: stated`, apply_url set to the Airtable form linked from NEA's own page. Score 82 holds. **Packet owed**: the Airtable form's questions do not render to a non-browser fetch; someone has to open the form in a browser before the short-answer bank can be pre-answered.
+- 2026-09-30 - re-verified neafellowship.com + FAQ: "open until Friday, October 16 at 11:59pm PT", unchanged. Packet built: draft -> ATS PASS (AI FOUNDER, exit 0; 6.7% coverage meaningless against a marketing page) -> fresh-context review -> revised once. Airtable form questions NOT read (JS form, no browser against application portals) - packet says so at the top.
+- 2026-09-30 - reviewer: blocked four overstatements - "sell one of them" (read as an exit), "something a customer relies on", a verification detail borrowed from the WOW bullet, and an unsourced owner-succession market claim - all cut or reworded; statement now has a why-NEA (tech + healthcare, his Merck thesis) and names a market-map sector, the fellowship's core deliverable; availability promise removed from the statement until he confirms hours.

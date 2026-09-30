@@ -1,0 +1,21 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "Your tire tech finished the call. Billing sat.",
+  "stat": {
+    "value": "Finished ≠ Invoiced",
+    "label": "Completed roadside calls matched to a released fleet invoice",
+    "imagePrompt": "dark cinematic highway shoulder at night, a service truck with work lights repairing a semi-truck tire, moody amber lighting, no faces, minimal"
+  },
+  "outro": "Comment the last roadside call that got fixed but never billed. I'll send the service-ticket trigger, the invoice match, and the agent that runs it. (//tiregap)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought they had a driver-downtime problem. They had a call-to-invoice seam.\nThe tech closes the ticket the moment the truck rolls, not at the yard's week-end billing run. Someone releases that fleet's invoice six calls running, for the same regional trucking carrier, and the call was never missing — it was signed and sitting in the same tech's tablet the whole time, and the service ticket never got any less clear.\n→ @auctussystemsandops (//tiregap)",
+  "hashtags": [
+    "#fleetmaintenance",
+    "#roadsideservice",
+    "#opsautomation",
+    "#agenticAI",
+    "#trucking"
+  ]
+}

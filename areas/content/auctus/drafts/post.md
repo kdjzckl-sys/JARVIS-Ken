@@ -1,15 +1,11 @@
-You paid $41,700 in penalties and interest to the same state, three years running, because nobody registered for sales tax until the state sent the notice first.
+Three trucks sold three years ago are still on the books at this fleet's insurance carrier. $14,200 in premium this year, on trucks somebody else owns now.
 
-A distributor crosses a state's economic nexus threshold, $100,000 in sales, and owes sales tax registration the day that threshold is crossed, not at the next quarterly tax review.
+The renewal notice is the only time anyone lines the policy schedule up against the asset ledger, once a year, so a truck that leaves the fleet in January can ride the schedule for eleven months before anyone notices it's gone.
 
-They thought they had a tax problem. They had a threshold-monitoring problem.
+This fleet's renewal notice came and went three times with the same three VINs still on it, because whoever signs the check every year is anchored on the total due, not the forty-plus rows underneath it. The invoice looks right every time. A wrong VIN inside a right-looking total doesn't stand out on its own.
 
-Same state, three consecutive years the threshold was crossed before Labor Day, and the number the state publishes never moved, never got smaller, never got harder to find on year three than it was on year one.
+We built an agent that runs the VIN-to-ledger match monthly instead of waiting on the renewal quote. It pulls the current asset ledger, checks every VIN still on the policy schedule against it, and flags anything sold but never dropped.
 
-Nobody needed new data to catch this. The state posts its own threshold on its own website, and the company's own sales ledger already had the running total with a date on every invoice. The only step that never happened was checking one against the other.
+At the next renewal, premium on dead VINs dropped from $14,200 to under $300. The $300 was one truck mid-sale, contract signed but not yet closed, correctly still on the books.
 
-We built a nexus-monitoring agent that checks cumulative revenue by state against the published threshold every week, flags the day it's crossed, and files the registration before the state's letter arrives instead of after.
-
-Penalties and interest on that account dropped from $41,700 a year to $1,600. The $1,600 is one state that granted retroactive amnesty because the company self-reported before the state's audit division flagged it, not a miss.
-
-Reply "NEXUS" and I'll walk you through the three pieces: the threshold-monitoring check by state, the flag that fires the day it's crossed, and the list of states already near or past their current threshold.
+If your fleet schedule hasn't been checked against your asset ledger since the last renewal, reply SCHEDULE and I'll send you the monthly match spec.

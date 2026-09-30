@@ -21,7 +21,8 @@ source_urls:
   - https://careers.sig.com/jobs/11264?lang=en-us
 lead_urls: []
 crm_link: ""
-packet: drafted
+packet: drafted-stale
+resume_as_of: 2026-09-22
 cv_variant: "S&T"
 ats: "pass (2026-09-03) - hard checks pass; 33.3% keyword coverage, misses are the posting nouns (susquehanna / sales / trading / spring), not his claims"
 reviewed: 2026-09-03
@@ -214,3 +215,4 @@ referral path for a resume-only program. Apply cold; the application does not wa
   > 11150 and 11491 only.** 11259 states no close date, and neither do siblings 11191 and 11264.
   > **Copying a sibling's deadline onto this requisition would have been a fabricated date.** `revisit:
   > 2026-11-09` stands as a hedge and is labelled as one.
+- 2026-09-29 — cv_route.py claims: packet cites Stillman Exchange, which the attached S&T page does not carry (Stillman came off S&T by Kenneth's instruction 2026-09-21, bin/resume/README.md; the fitter does not ship it on BUYSIDE-SELLSIDE either). packet -> `drafted-stale` (Stillman cited in bullets and/or short answers; rebuild needed, not a one-line cut). Undated and not in the live queue, so no deadline is lost.

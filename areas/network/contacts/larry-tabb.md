@@ -156,6 +156,7 @@ name that Kenneth has actually read, or a conference where both are present.
 said, and do not convert it into a meeting ask.
 
 ## Touchpoints
+- 2026-09-30 — Currency check (daily pass): UNVERIFIABLE. No 2026 public source found for his Bloomberg Intelligence seat in one search. Re-check before send.
 
 - 2026-08-31 — Sourced by extro from a John Lothian News report of his 2026-04-10 FIA Global Cleared Markets remarks, retrieved and verified first-hand the same day. **Entered with an explicit verification limit: the seat string is trade press, not a firm bio page** — Bloomberg's own bio surface 403s to retrieval. The draft therefore never states his title and quotes him instead. The `@ltabb` X account seen in search listings was **not** confirmed (HTTP 402) and is not recorded as a channel. Draft written, staged 2026-09-29. No contact made.
 

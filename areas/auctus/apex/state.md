@@ -12,3 +12,5 @@
 - 2026-08-29 05:46 | Draft human-paced connection requests + first-touch DMs for the dyno-cleared, so | slug: draft-human-paced-connection-requests-first-touc
 - 2026-09-02 14:12 | Draft human-paced connection requests + first-touch DMs for the dyno-cleared, so | slug: draft-human-paced-connection-requests-first-touc
 - 2026-09-17 17:58 | Stage human-paced LinkedIn connection requests + first-touch DMs for the 14 apex | slug: stage-human-paced-linkedin-connection-requests-f
+- 2026-09-29 14:29 | Stage human-paced connection requests + first-touch DMs for the 6 apex-cleared l | slug: stage-human-paced-connection-requests-first-touc
+- 2026-09-29 14:44 | RE-DISPATCH #2 (orphaned 7 days): the 09-24 re-dispatch 20260924-135200-dyno-0 e | slug: re-dispatch-2-orphaned-7-days-the-09-24-re-dispa

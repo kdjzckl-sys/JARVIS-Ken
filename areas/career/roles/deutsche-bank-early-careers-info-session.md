@@ -19,6 +19,7 @@ source_urls:
 lead_urls: []
 crm_link: ""
 packet: drafted
+resume_as_of: 2026-09-22
 cv_variant: "S&T"
 ats: "pass (2026-09-02, standing) — FINANCE hard checks green. No keyword check: an event registration is not parsed against a job description, so a coverage number here would be theatre."
 reviewed: "2026-09-07 — n/a: form answer sheet only, no persuasive claim for a reviewer to falsify"
@@ -92,12 +93,12 @@ outreach. Extro's queue is 20+ drafts deep unsent, so no ask is being generated 
 ## Packet
 
 **Employer:** Deutsche Bank AG · **Role:** Early Careers Recruitment Info Session ·
-**Registration for the 09-08 session closes 2026-09-07, 11:59pm EST — TODAY** ·
+**Registration for the 2026-10-08 (4:00pm ET, virtual) session closes 2026-10-07, 11:59pm EST** ·
 **Time to submit: ~2 minutes.**
 
-**Register:** http://db.recsolu.com/app/collect/event/YFj83aiwLRHC8pVbk88Ynw
+**Register:** http://db.recsolu.com/app/collect/event/uTnVHqbf3dEnDrzaHzD28A
 
-**If tonight is gone, these are the same session later — same link pattern, same content:**
+**If October is missed, these are the same session later — each a separate registration:**
 
 | Session date | Registration closes | Register |
 |---|---|---|
@@ -188,3 +189,5 @@ to the October instance.
   > shell this pass cannot read. **The date stays, `date_confidence` stays `estimated`, and it is
   > flagged here rather than quietly promoted to stated.**
 - 2026-09-19 — Deadline RE-VERIFIED first-party, HELD. The 2026-10-08 instance registration page states verbatim 'Registration Deadline: 11:59pm EST, October 7th, 2026' and the Register button is live. METHOD NOTE for future passes: db.recsolu.com/external/events is an AUTH WALL - it 302s to p-sso.recsolu.com/cas/login, and a control fetch on /external/jobs redirects identically, so that redirect is evidence about the path, not about the event (les-00003). The public surface is the careers.db.com events calendar, which is client-rendered and defaults to the CURRENT month - it must be advanced to October 2026 before the instance appears. A stale August event on the same system reads 'External registration is not enabled for this event', which is what a genuinely closed instance looks like.
+- 2026-09-29 — re-verified in DB's own events feed: the 2026-10-08 session (uTnVHqbf3dEnDrzaHzD28A) still listed, registration link HTTP 200. Packet header still pointed at the dead 09-08 link and said TODAY — corrected to the October instance before this entered the live queue (slot 5, replacing NY Fed).
+- 2026-09-30 - re-verified: events feed still lists session uTnVHqbf3dEnDrzaHzD28A; registration link HTTP 200.

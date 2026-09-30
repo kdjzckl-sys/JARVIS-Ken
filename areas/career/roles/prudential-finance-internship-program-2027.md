@@ -18,6 +18,7 @@ source_urls:
 lead_urls: []
 crm_link: areas/network/contacts/dorothy-lee.md
 packet: drafted
+resume_as_of: 2026-09-22
 cv_variant: "FINANCE"
 ats: "pass (2026-09-14) - FINANCE.pdf, all five hard checks green (text layer 4,815 chars, name/email/phone/LinkedIn parse), soft checks ok, section order intact. Keyword coverage 20.0% of the top 30 posting terms - REPORTED, NOT ACTED ON: the misses are corporate finance, FIP, FLDP, accounting, Prudential. He has not worked in corporate finance and the words do not go on the page."
 reviewed: "2026-09-14"

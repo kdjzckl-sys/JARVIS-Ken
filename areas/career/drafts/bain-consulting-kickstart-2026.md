@@ -6,12 +6,12 @@ role_status: open
 eligible: yes
 score: 79
 closes: 2026-10-05
-days_left: 11
+days_left: 5
 apply_url: https://careers.bain.com/rsvp/Registration?folderId=109301
 cv_variant: "MASTER"
 cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - MASTER.pdf"
 source_role_file: areas/career/roles/bain-consulting-kickstart-2026.md
-generated: 2026-09-24
+generated: 2026-09-30
 review: pending
 reviewed_on: ""
 submitted: ""
@@ -136,8 +136,4 @@ If the portal asks for a short background summary rather than a file. All from t
 
 ### Where this sits in the queue, honestly
 
-**Sixth by close date today, and fifth tomorrow.** It closes **2026-10-05**, one day after Goldman.
-The five-item cap is full only because **Churchill occupies slot 1 and closes tonight** — when that
-clears, this enters the live queue automatically on the next `queue_query.py` run.
-
-**It does not need to wait for that.** It is ~10 minutes and it closes in 13 days.
+**Fourth in the live queue as of 2026-09-29**, closes **2026-10-05**, one day after Goldman. ~10 minutes.

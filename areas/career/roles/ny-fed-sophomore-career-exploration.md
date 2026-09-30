@@ -2,7 +2,7 @@
 employer: Federal Reserve Bank of New York
 role: 2027 Summer Intern — Sophomore (Sophomore Career Exploration Program, 12 open requisitions)
 lane: s-and-t
-status: open
+status: closed
 term: "Ten weeks, Summer 2027 — \"Sophomore interns work in one specific business area or function for ten weeks\""
 class_years: "\"Expected graduation between Winter 2028 & Spring 2029\" — verbatim, on every requisition"
 eligible: yes
@@ -20,6 +20,7 @@ source_urls:
 lead_urls: []
 crm_link: areas/network/contacts/
 packet: drafted
+resume_as_of: 2026-09-22
 cv_variant: "S&T"
 ats: "pass (2026-09-21) — RE-RUN ON THE VARIANT ACTUALLY ATTACHED. Prior verdict had been measured on FINANCE/AI FOUNDER; `cv_variant` is S&T and nothing had re-run the gate after the re-route. S&T hard checks green, exit 0: text layer 5,179 chars over 1 page, name/email/phone/LinkedIn all parse, section order EDUCATION -> MARKETS & INVESTMENT EXPERIENCE -> PROFESSIONAL EXPERIENCE -> SKILLS intact. Keyword coverage 40.0% of the top 30 — the re-route to S&T MEASURABLY IMPROVED coverage; it covers federal reserve, process automation, system, bank. Misses are NY-Fed proper nouns plus 'sophomore' and 'citizen developer'. NONE added. Posting text: areas/career/postings/ny-fed-psa-sophomore.txt"
 reviewed: ""
@@ -523,3 +524,4 @@ not a hidden condition.
   > **It is recorded as such rather than quietly corrected**, because the inference is almost certainly
   > correct and the alternative (blanking the date) would drop a live 86 out of the deadline sort entirely.
   > **Work to 09-28 and do not treat the extra day as real.**
+- 2026-09-29 — CLOSED. Deadline was 2026-09-28 11:59 PM EST. Both Workday cxs endpoints now return no jobPostingInfo (posting withdrawn). `applied` stays "" — no submission recorded. Ninth unactioned expiry.

@@ -19,6 +19,7 @@ source_urls:
 lead_urls: []
 crm_link: ""
 packet: drafted
+resume_as_of: 2026-09-22
 cv_variant: "S&T"
 ats: "pass (2026-09-19) - S&T variant, all 5 hard checks green, exit 0. Re-run this pass; the prior note mislabelled the variant as FINANCE while the packet body documented the S&T run."
 reviewed: "2026-09-08"
@@ -345,3 +346,4 @@ it can be closed truthfully.**
   **Note on the fetch:** `goldmansachs.com/careers/...` returned **403 to WebFetch and a 14-byte body to a
   browser-UA curl** - a client-rendered shell. **Not treated as evidence of anything** (`les-00003`); the
   Avature project page is the first-party surface that renders, and it is what the date comes from.
+- 2026-09-30 - re-verified: own page: "Applications are open now and will close on Sunday, October 4 at 11:59pm ET", unchanged.

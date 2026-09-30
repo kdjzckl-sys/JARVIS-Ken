@@ -19,6 +19,7 @@ source_urls:
 lead_urls: []
 crm_link: ""
 packet: drafted
+resume_as_of: 2026-09-22
 cv_variant: "S&T"
 ats: "pass (2026-09-02, standing) — FINANCE hard checks green. No keyword check run: an event registration is not parsed against a job description, so a coverage number here would be theatre."
 reviewed: ""

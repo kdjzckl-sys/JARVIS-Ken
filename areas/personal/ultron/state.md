@@ -43,3 +43,5 @@
 - 2026-09-19 11:36 | [audit mode] Mini-audit (Wire 2): the attack class 'normalization-before-inspect | slug: audit-mode-mini-audit-wire-2-the-attack-class-no
 - 2026-09-22 10:02 | [audit mode] Mini-audit (Wire 2): the attack class 'least-privilege-secret-loadi | slug: audit-mode-mini-audit-wire-2-the-attack-class-le
 - 2026-09-24 13:34 | [audit mode] Mini-audit (Wire 2): the attack class 'webhook-exactly-once-claim-v | slug: audit-mode-mini-audit-wire-2-the-attack-class-we
+- 2026-09-29 14:03 | [audit mode] Mini-audit (Wire 2): the attack class '2026-09-29-esign-audit-field | slug: audit-mode-mini-audit-wire-2-the-attack-class-20
+- 2026-09-30 11:30 | [audit mode] Mini-audit (Wire 2): the attack class 'magic-link-passwordless-thre | slug: audit-mode-mini-audit-wire-2-the-attack-class-ma

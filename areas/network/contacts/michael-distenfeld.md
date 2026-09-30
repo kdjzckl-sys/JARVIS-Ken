@@ -143,6 +143,7 @@ call the desk line. Park him. Re-open only on a real trigger: Odeon publishing
 securitized research under his name, or an event where he is present.
 
 ## Touchpoints
+- 2026-09-30 — Currency check (daily pass): STILL-CURRENT. odeoncap.com/team.html retrieved: 'Senior Vice-President, RMBS Sales & Trading'; FINRA BrokerCheck public API CRD 4987805 Active at Odeon. Draft sends as written.
 
 - 2026-08-24 — Sourced by extro from Odeon Capital Group's own team page, **re-retrieved directly by extro the same day** to confirm the seat verbatim and to establish that no individual channel is published. All five gate fields pass; channel resolves via a single named LinkedIn search step. Staged 2026-09-23. No contact.
 

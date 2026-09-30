@@ -10,9 +10,9 @@ how_met: cold
 status: cold
 sourced: 2026-07-31
 first_touch: ""
-planned_first_touch: 2026-09-15
+planned_first_touch: 2026-10-06
 last_touch: ""
-next_touch: 2026-09-15
+next_touch: 2026-10-06
 priority: high
 pirate_overlap: false
 email: ""
@@ -28,9 +28,11 @@ channel_checked: 2026-09-10
 email_source: ""
 email_verified: ""
 source_urls:
+  - https://www.sifma.org/news/press-releases/sifma-comments-on-sec-proposal-to-rescind-rule-611
+  - https://www.newsfilecorp.com/release/291096/SEC-Announces-Agenda-and-Panelists-for-Roundtable-on-Options-Market-Structure
   - https://www.sifma.org/news/press-releases/sifmas-katie-kolchin-cfa-appointed-managing-director-equity-and-options-market-structure
   - https://www.sifma.org/research/statistics/research-quarterly-equity-and-related
-headline: "Options ADV +27.3% vs equities +9.9% in 2Q26"
+headline: "Disconnecting from venues after Rule 611"
 queued_at: "2026-09-28"
 gmail_draft_at: "2026-09-28"
 ---
@@ -81,6 +83,7 @@ quarterly stays the current edition until roughly mid-October, which is the natu
 freshness window on this hook.
 
 ## Touchpoints
+- 2026-09-30 — **CURRENCY CHECK: NEW-HOOK.** Seat unchanged. Two public events since the draft was staged, both retrieved: (1) **SIFMA press release 2026-08-17, 'SIFMA Comments on SEC Proposal to Rescind Rule 611'**, quoting her as 'Managing Director and Head of Equity and Options Market Structure'; the letter asks the SEC and FINRA for joint guidance that a broker may reasonably disconnect from a venue without presumptively violating best execution, before rescission takes effect, plus NBBO minimum-volume/accessibility thresholds. (2) **SEC Options Market Structure Roundtable, 2026-04-16**: panelist on Panel One, 'Facilitating Competition in a Quote Driven Market' (SEC agenda release 2026-04-02 via newsfilecorp). The staged 2Q26-statistics draft had a hard stop ~2026-10-10 (3Q26 quarterly) and is RETIRED. Replacement below, to the verified `research@sifma.org` inbox, NOT the guessed `kkolchin@` pattern the 09-28 Gmail draft used. Send 2026-10-06.
 - 2026-08-31 — **RE-DATED. Send moves 2026-08-19 → 2026-09-15; follow-up 09-23 → 10-20; park-date 11-02 → 11-30.** Twelve days overdue. **Body unchanged, but this is the one re-date today that cost something real.** The note cites SIFMA's 2Q26 Research Quarterly, which 3Q26 supersedes around mid-October: the original send had roughly eight weeks of hook runway, the new one has about four. **Hard stop now written into the draft — if this slips past ~2026-10-10 it must not be sent as written; rewrite the hook off the 3Q26 edition instead.** Character count re-derived with `len()` against file bytes today: **272**, matching the stored figure, 28 under the limit. No contact made.
 - 2026-08-26 — **CLASSIFIED `HELD` in the event-decay sweep — with a title drift that would have put a stale string in a live note.** ✅ **Hook verified live.** `sifma.org/research/statistics/research-quarterly-equity-and-related/` retrieved 2026-08-26: the most recent edition is still **2Q26, published 2026-07-16**, and **no 3Q26 report exists yet**. The draft's citation is current, and this file's ~2026-10-15 expiry estimate is holding exactly as written. ⚠ **Her title has gained a word since the source press release.** This file records *"Managing Director, Equity and Options Market Structure"* from SIFMA's 2025-06-26 release. `sifma.org/people/katie-kolchin`, retrieved 2026-08-26, prints **"Managing Director, Head of Equity & Options Market Structure"**, and her bio opens *"Katie Kolchin is Head of Equity & Options Market Structure at SIFMA."* **Not a seat move — a refinement, and upward.** Recorded rather than corrected in the draft, because the draft references her remit rather than asserting her title string (the reference-the-remit-not-the-title habit, working as designed). **If any future draft names her title, use the live string.** ⛔ `events.sifma.org/listed-options` returns **HTTP 404** — a surface worth knowing is dead before someone builds a conference hook on it. No contact made.
 
@@ -180,3 +183,28 @@ I'm studying Math Finance at Seton Hall, class of 2029, and aiming at a markets 
 
 Kenneth
 ```
+
+
+## Draft — REWRITE 2026-09-30 (NEW-HOOK). THIS IS THE LIVE SEND. Supersedes the 2Q26 drafts above.
+
+**Network:** `s-and-t` / `md`. **Channel:** email to the verified inbox `research@sifma.org`, subject addressed to her (the personal address is a guessed pattern and is not used). **Send:** 2026-10-06 (Tue).
+
+**Subject:** For Katie Kolchin: disconnecting from venues after Rule 611
+
+```
+Katie -
+
+Cold note, no mutual. I'm a Math Finance sophomore at Seton Hall, aiming at a markets seat.
+
+SIFMA's August 17 letter on rescinding Rule 611, the release that quotes you, asks the SEC and FINRA for guidance that a broker can disconnect from a venue without presumptively breaching best execution. That reads like the piece of the repeal that actually changes a trader's routing table.
+
+One question, answerable in a line: if that guidance lands, do brokers drop the thin venues first or the expensive ones?
+
+Kenneth
+```
+
+**Honesty check.** Date, subject and the disconnect-guidance ask are from the SIFMA release. It says "the release that quotes you", not "your letter". The roundtable is deliberately NOT used: one hook per note.
+**Trade check.** One question, one line, no meeting.
+**Follow-up trigger:** no reply by 2026-11-03 -> one bump: "Katie - narrower: does the NBBO minimum-size threshold in the letter matter more to the options side or the equity side?" Nothing by 2026-12-01 -> close.
+**House note:** `reid-noch` (TD) also carries a Rule 611 hook. Different house, no spacing rule, but do not send both the same day.
+**Kenneth: delete the 09-28 Gmail draft to kkolchin@sifma.org (guessed address, retired hook).**

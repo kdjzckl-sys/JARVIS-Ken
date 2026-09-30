@@ -123,6 +123,7 @@ thing he said; then a six-week update on what Kenneth did with it. Coffee in Rye
 Brook is the conversion, not another question.
 
 ## Touchpoints
+- 2026-09-30 — Currency check (daily pass): STILL-CURRENT. bellehaven.com/team: 'Associate Analyst, Credit Research'; FINRA BrokerCheck public API CRD 7805247 Active at Belle Haven. Draft sends as written.
 
 - 2026-09-02 — Sourced by extro from Belle Haven's own team page (bio inline; seat verbatim) and contact page (address). All five gate fields pass. LinkedIn note written, 255 characters by `len()`, staged 2026-09-04, `Prerequisites: NONE`, `Hook expiry: NONE`. No contact made.
 

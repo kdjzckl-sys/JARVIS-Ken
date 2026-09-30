@@ -79,6 +79,7 @@ relationship with a natural, non-transactional contact rhythm (events), which is
 the whole point.
 
 ## Touchpoints
+- 2026-09-30 — Currency check (daily pass): STILL-CURRENT. stany.org/board retrieved: 'CEO/Executive Director Kimberly Unger, CAE'. Draft sends as written.
 
 - 2026-08-24 — ✅ **SEAT RE-VERIFIED FIRST-PARTY ON THE DAY OF SEND. HELD.** `stany.org/board`, retrieved 2026-08-24: **"CEO/Executive Director"** — verbatim, unchanged. The full officer slate also re-confirmed: Bill Cody (President), David Weisberger (First VP), Jeff Mendl (Second VP), Joseph Sellitto (Secretary), Mark Davies (Treasurer), Brian Kennedy (Past President). **`stany.org/about` remains dead** — it was checked yesterday and is not re-listed as evidence; `stany.org/board` is the only live first-party proof of her seat and is the page to re-check before any future touch. `Prerequisites to send: NONE`; destination is the named form `https://stany.org/contact.php`. **Sendable today, unchanged.** No contact.
 

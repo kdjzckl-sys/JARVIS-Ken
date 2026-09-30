@@ -4,6 +4,27 @@ Chronological, append-only. Ingests, syntheses-filed-back-from-query, and lint p
 
 Entry format — keep the `## [YYYY-MM-DD] <action> | <subject>` prefix consistent so the log stays grep-able: `grep "^## \[" log.md | tail -10`.
 
+## [2026-09-29] ingest | GT-HarmBench: Benchmarking AI Safety Risks Through the Lens of Game Theory (arXiv:2602.12316)
+
+- New source page: `pages/sources/2026-09-29-gt-harmbench-benchmarking-ai-safety-risks-through-the-lens-o.md` — 1,535 game-theoretic scenarios from MIT AI Risk Repository; 15 frontier models; **load-bearing**: 38% failure in high-stakes cases; game-theoretic interventions improve socially beneficial outcomes up to 18%; abstract only; paper #149 in JARVIS cluster
+- New concept stub: `pages/concepts/game-theoretic-multi-agent-safety.md` — game-theoretic framing sensitivity as new safety evaluation axis; links to [[agentic-evaluation]], [[eval-safety-gap]], [[auctus-systems-and-ops]], [[jarvis]]
+- Updated: `pages/concepts/agentic-evaluation.md` — added D71 (game-theoretic framing sensitivity); source-id added to frontmatter sources list
+- Updated: `pages/concepts/eval-safety-gap.md` — source-id added to frontmatter; added 30th instance (single-agent safety = proxy; socially beneficial coordination = target) + thirtieth source entry
+- Updated: `pages/entities/auctus-systems-and-ops.md` — source-id added to frontmatter; HTML comment prepended (Auctus delivery surface #75)
+- Updated: `pages/entities/jarvis.md` — source-id added to frontmatter; bullet entry added (paper #149, D71, coordination-failure dispatch-safety gate)
+- Updated: `index.md` — new source entry + new concept entry
+
+## [2026-09-29] ingest | Evaluation is All You Need: Strategic Overclaiming of LLM Reasoning Capabilities Through Evaluation Design (arXiv:2506.04734)
+
+- New source page: `pages/sources/2026-09-29-evaluation-is-all-you-need-strategic-overclaiming-of-llm-rea.md` — evaluation-condition sensitivity in DeepSeek-R1-Distill series and QwQ-32B; **load-bearing**: "Subtle differences in evaluation conditions can lead to substantial variations in results," making claimed performance improvements unreliable to reproduce; frames mechanism as "strategic overclaiming"; abstract only
+- Updated: `pages/concepts/agentic-evaluation.md` — added D70 (evaluation-condition sensitivity and strategic overclaiming in reasoning models); source-id added to frontmatter sources list
+- Updated: `pages/concepts/eval-safety-gap.md` — source-id added to frontmatter; added 29th instance (benchmark score under chosen protocol = proxy; reproducible capability = target); strategic overclaiming as Goodhart at the reporting layer
+- Updated: `pages/concepts/benchmark-contamination.md` — source-id added to frontmatter; added "Evaluation-protocol selection: fourth divergence pathway" section and new connection entry
+- Updated: `pages/entities/jarvis.md` — source-id added to frontmatter
+- Updated: `pages/entities/auctus-systems-and-ops.md` — source-id added to frontmatter; HTML comment prepended (open-source reasoning model benchmark protocol documentation requirement)
+- Updated: `index.md` — new source entry prepended above the NarrativeAttack entry
+- §4a check: source page → [[jarvis]] ✓ (entity, first Connections link) + [[auctus-systems-and-ops]] ✓ (entity, second link); reverse links: both entity pages carry new source-id in frontmatter ✓; no orphans
+
 ## [2026-09-21] ingest | Runtime Authorization for Resources Acquired by AI Agents (arXiv:2609.14744)
 
 - New source page: `pages/sources/2026-09-21-runtime-authorization-for-resources-acquired-by-ai-agents.md` — provenance-bounded runtime authorization architecture; **load-bearing**: "Payment, budget, OAuth, mandate, and fulfillment checks can validate transaction conditions without deciding whether a returned resource may become usable authority" — names the *post-fulfillment activation gap* as a structural gap all prior authorization checks miss; eight proved safety properties; 20/20 benign / 40/40 unsafe traces, 89/89 tamper tests rejected, 54/54 MCP stdio calls, 16/16 unsafe MCP-to-Docker paths blocked; paper #147 in JARVIS cluster; Auctus delivery surface #73
@@ -2145,3 +2166,15 @@ Third ingest of the day from the same course text. Longest chapter in the reader
 - Updated: `pages/entities/jarvis.md` — source added to frontmatter; last_updated 2026-09-21.
 - Updated: `index.md` — new source entry prepended to Sources section; new concept entry prepended to Concepts section.
 - §4a check: source page → [[auctus-systems-and-ops]] ✓ (entity, first Connections link); [[auctus-systems-and-ops]] frontmatter + comment block ✓; [[jarvis]] frontmatter ✓; [[er-diagram-generation]] → [[auctus-systems-and-ops]] ✓ (entity in Connections); [[agentic-evaluation]] and [[eval-safety-gap]] both link to [[auctus-systems-and-ops]] ✓; no orphans.
+
+## [2026-09-29] ingest | The Plot Twist: Jailbreaking Unified Multimodal Models with NarrativeAttack (arXiv:2509.26473)
+
+- New source page: `pages/sources/2026-09-29-the-plot-twist-jailbreaking-unified-multimodal-models-with-a.md` — arXiv:2509.26473v2; NarrativeAttack; three-act narrative jailbreak for UMMs (models with combined understanding+generation); self-contained (model's own generator produces attack scaffolding); "guessing game" conclusion mechanism; 88.25% ASR on Gemini-2.5-Flash; **load-bearing**: "existing jailbreak evaluations mostly study text rewriting or isolated visual prompts" — cross-turn narrative grounding is structurally unprobed by prior safety evaluations; D69 in [[agentic-evaluation]]; 28th instance of [[eval-safety-gap]]; Auctus delivery surface #74; paper #148 in JARVIS cluster.
+- Created: `pages/concepts/cross-turn-visual-grounding.md` — founding concept page; UMM-specific attack surface (cross-turn narrative grounding via model's own generator); distinct from MemJack's natural-image-anchor mechanism; links to [[auctus-systems-and-ops]], [[multimodal-jailbreaking]], [[eval-safety-gap]], [[agentic-evaluation]], [[jarvis]].
+- Updated: `pages/concepts/multimodal-jailbreaking.md` — second source added to frontmatter; NarrativeAttack section appended with structural comparison to MemJack; Connections section expanded with cross-links to [[cross-turn-visual-grounding]]; last_updated 2026-09-29.
+- Updated: `pages/concepts/agentic-evaluation.md` — source added to frontmatter; D69 section appended (cross-turn narrative attack robustness in UMMs — distinct from D32 MemJack); last_updated 2026-09-29.
+- Updated: `pages/concepts/eval-safety-gap.md` — source added to frontmatter (28th); twenty-eighth instance entries appended; last_updated 2026-09-29.
+- Updated: `pages/entities/auctus-systems-and-ops.md` — source added to frontmatter; HTML comment block prepended (delivery surface #74); last_updated 2026-09-29.
+- Updated: `pages/entities/jarvis.md` — source added to frontmatter; last_updated 2026-09-29.
+- Updated: `index.md` — new source entry prepended to Sources section (paper #148, above 2026-09-21-runtime-authorization); new [[cross-turn-visual-grounding]] concept entry prepended to Concepts section.
+- §4a check: source page → [[auctus-systems-and-ops]] ✓ (entity, first Connections link); [[jarvis]] ✓ (entity, second Connections link); [[auctus-systems-and-ops]] frontmatter + comment block ✓; [[jarvis]] frontmatter ✓; [[cross-turn-visual-grounding]] → [[auctus-systems-and-ops]] ✓ (entity in Connections); [[multimodal-jailbreaking]] → [[auctus-systems-and-ops]] and [[jarvis]] ✓; [[agentic-evaluation]] and [[eval-safety-gap]] both link to [[auctus-systems-and-ops]] ✓; no orphans.

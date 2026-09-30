@@ -1,23 +1,23 @@
 ---
 name: Ivan Sirotkin
-network: s-and-t
-tier: analyst
+network: college
+tier: analyst   # RE-LANED 2026-09-30 s-and-t -> college (IB/M&A network): FINRA shows an Investment Banking Representative registration, not S&T
 entry: sourced
-role: Sales and Trading Analyst, BNP Paribas (BBA Baruch College '26; former VP/COO, Baruch Investment Management Group)
-firm: BNP Paribas
+role: Registered representative (Investment Banking Representative), Wells Fargo Securities, LLC - FINRA CRD 8122424, registered 2026-08-13 (BBA Baruch College '26; Baruch Investment Management Group alum)
+firm: Wells Fargo Securities, LLC (500 W 33rd St / 30 Hudson Yards, New York)
 how_kenneth_knows: ""
 how_met: cold
 status: cold
 sourced: 2026-08-13
 first_touch: ""
-planned_first_touch: 2026-09-23
+planned_first_touch: 2026-10-07
 last_touch: ""
-next_touch: 2026-09-23
+next_touch: 2026-10-07
 priority: medium
 pirate_overlap: false
 email: ""
-email_pattern: "ivan.sirotkin@us.bnpparibas.com"
-email_pattern_basis: "bnp paribas published format (low confidence), constructed 2026-09-15 by bin/network/email_patterns.py. HYPOTHESIS — never observed."
+email_pattern: ""   # CLEARED 2026-09-30: the BNP pattern pointed at a firm he is not registered at
+email_pattern_basis: "cleared 2026-09-30 (see currency note)"
 linkedin: "https://www.linkedin.com/in/ivan-sirotkin"
 phone: ""
 inbox: ""
@@ -29,9 +29,10 @@ email_source: ""
 email_verified: ""
 blocked_by: ""
 source_urls:
+  - https://api.brokercheck.finra.org/search/individual/8122424?hl=true&includePrevious=true&wt=json
   - https://www.linkedin.com/in/ivan-sirotkin/
   - https://zicklin.baruch.cuny.edu/zicklin_news/meet-the-zicklin-school-prodigies-investing-over-1-million-of-baruchs-endowment/
-headline: "Baruch IMG to BNP: did the fund work matter?"
+headline: "Baruch IMG to Wells Fargo Securities: did the fund work carry it?"
 queued_at: "2026-09-28"
 gmail_draft_at: "2026-09-28"
 ---
@@ -95,6 +96,7 @@ Nothing by 2026-11-11 → park. Do not send a third message.
 - **Not a college peer — s-and-t lane.** He graduated May 2026; the peer-register applies by age proximity, not by student status.
 
 ## Touchpoints
+- 2026-09-30 — **CURRENCY CHECK: MOVED (or never was). Both staged drafts are WRONG and must not send.** FINRA BrokerCheck public API, CRD 8122424, retrieved 2026-09-30: current employment **WELLS FARGO SECURITIES, LLC**, 500 W 33rd St / 30 Hudson Yards, New York; registration begin **8/13/2026**; FINRA category **Investment Banking Representative**; exams SIE 3/25/2026, Series 63 5/19/2026, **Series 79TO 8/13/2026**. No BNP Paribas employment on record. The 'BNP Paribas S&T' seat came from a search-result summary of his LinkedIn (one level mediated) and was never first-party verified; the file's own prerequisite said verify before send, and the 09-28 volume batch staged a Gmail draft anyway, to `ivan.sirotkin@us.bnpparibas.com`, a guessed address at a firm he is not at. **Kenneth: delete that Gmail draft (gmail_draft_at 2026-09-28).** Re-laned `s-and-t` -> `college` (IB/M&A peer, two years older). The old 'Wells Fargo IB offer' line in ## Notes was the true signal and was told to be ignored. Replacement LinkedIn note below, send 2026-10-07.
 
 - 2026-08-13 — Sourced by extro from the Zicklin article (Baruch IMG and $1M+ confirmed first-party) and LinkedIn URL (confirmed in search result). BNP Paribas S&T role attributed to his LinkedIn per search summary — requires direct LinkedIn verify before send. Draft written, staged 2026-09-23 (provisional — queue-check and LinkedIn verify before send). No contact made.
 
@@ -120,3 +122,14 @@ Math Finance sophomore, aiming at Summer 2028. One line is plenty.
 
 Kenneth
 ```
+
+
+## Draft — REWRITE 2026-09-30 (MOVED). THIS IS THE LIVE SEND. Supersedes both drafts above.
+
+**Network:** `college` (IB/M&A peer). **Channel:** LinkedIn connection note to `linkedin.com/in/ivan-sirotkin/` (the only non-guessed channel). **279 characters** (limit 300). **Send:** 2026-10-07 (Wed).
+
+> Ivan - cold note, no mutual. Seton Hall '29, math finance. Found you via the Zicklin piece on Baruch IMG running $1M+ of endowment money. You took that into Wells Fargo Securities. I cover a sector on our student fund: did the fund work carry your interviews? One line is plenty.
+
+**Honesty check.** Zicklin article names him and the $1M+ endowment (first-party). "Wells Fargo Securities" = FINRA registration, first-party. The note does NOT say banking, IB, analyst or any title, and does NOT mention BNP or an exam: only the firm the regulator shows. "I cover a sector on our student fund" = Hall Street Fund, as stated in the 09-28 batch and 09-29 drafts; **if that is not yet true, cut the clause (note stays under 300).**
+
+**Follow-up trigger:** accepted but silent by 2026-10-28 -> send once: "Ivan - one line, then I'll leave it: what would you tell a sophomore on a student fund to do first?" Nothing by 2026-11-18 -> park.

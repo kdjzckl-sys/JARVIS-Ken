@@ -1,1 +1,220 @@
-[]
+[
+ {
+  "id": "fleetwood-realty",
+  "title": "Fleetwood Realty",
+  "subtitle": "Linda Rose \u00b7 Principal Broker / Owner",
+  "stage": "sourced",
+  "source": "bmw:2026-09-28-njny-real-estate",
+  "fit": 48,
+  "band": "warm",
+  "channels": {
+   "email": "LRose@fleetwoodrealty.com",
+   "phone": "(914) 447-2975",
+   "linkedin": "https://www.linkedin.com/in/linda-rose-31908a21/"
+  },
+  "routed_to": [
+   "apex"
+  ],
+  "drops": [
+   [
+    "cruise",
+    "email-provenance-unstated (no first-party observation claimed)"
+   ]
+  ],
+  "footprint": "OK",
+  "loc": "Mount Vernon, NY"
+ },
+ {
+  "id": "double-c-realty",
+  "title": "Double C Realty",
+  "subtitle": "Carmela Ceraolo \u00b7 Broker/Owner",
+  "stage": "sourced",
+  "source": "bmw:2026-09-28-njny-real-estate",
+  "fit": 40,
+  "band": "warm",
+  "channels": {
+   "email": "doublecrealty@aol.com",
+   "phone": "(914) 776-1670",
+   "linkedin": "https://www.linkedin.com/in/carmela-ceraolo-8a208689"
+  },
+  "routed_to": [
+   "apex"
+  ],
+  "drops": [
+   [
+    "cruise",
+    "email-provenance-unstated (no first-party observation claimed)"
+   ]
+  ],
+  "footprint": "OK",
+  "loc": "Yonkers, NY"
+ },
+ {
+  "id": "shaw-properties",
+  "title": "Shaw Properties",
+  "subtitle": "Duwayne Shaw \u00b7 Broker, Owner",
+  "stage": "sourced",
+  "source": "bmw:2026-09-28-njny-real-estate",
+  "fit": 40,
+  "band": "warm",
+  "channels": {
+   "email": "shawsold@gmail.com",
+   "phone": "(914) 377-2371"
+  },
+  "routed_to": [],
+  "drops": [
+   [
+    "cruise",
+    "email-provenance-unstated (no first-party observation claimed)"
+   ]
+  ],
+  "footprint": "OK",
+  "loc": "Yonkers, NY"
+ },
+ {
+  "id": "dalling-dalling-real-estate-inc",
+  "title": "Dalling & Dalling Real Estate Inc",
+  "subtitle": "Trevor Dalling \u00b7 Broker / Founder",
+  "stage": "sourced",
+  "source": "bmw:2026-09-28-njny-real-estate",
+  "fit": 36,
+  "band": "cold",
+  "channels": {
+   "email": "dallingrealestate@gmail.com",
+   "phone": "(914) 525-2777"
+  },
+  "routed_to": [],
+  "drops": [
+   [
+    "cruise",
+    "email-provenance-unstated (no first-party observation claimed)"
+   ]
+  ],
+  "footprint": "OK",
+  "loc": "Mount Vernon, NY"
+ },
+ {
+  "id": "joncar-realty-inc",
+  "title": "JonCar Realty Inc",
+  "subtitle": "Jonathan Miller \u00b7 Principal Broker",
+  "stage": "sourced",
+  "source": "bmw:2026-09-28-njny-real-estate",
+  "fit": 44,
+  "band": "warm",
+  "channels": {
+   "email": "joncarrealty@yahoo.com",
+   "phone": "(845) 453-8049"
+  },
+  "routed_to": [],
+  "drops": [
+   [
+    "cruise",
+    "email-provenance-unstated (no first-party observation claimed)"
+   ]
+  ],
+  "footprint": "OK",
+  "loc": "Beacon, NY"
+ },
+ {
+  "id": "artisan-realty-inc",
+  "title": "Artisan Realty Inc",
+  "subtitle": "Erin Connolly-Mathes \u00b7 Broker/Owner",
+  "stage": "sourced",
+  "source": "bmw:2026-09-28-njny-real-estate",
+  "fit": 34,
+  "band": "cold",
+  "channels": {
+   "phone": "(845) 721-2058",
+   "linkedin": "https://www.linkedin.com/in/erin-connolly-artisanrealty/"
+  },
+  "routed_to": [
+   "apex"
+  ],
+  "drops": [],
+  "footprint": "OK",
+  "loc": "Stony Point, NY"
+ },
+ {
+  "id": "kfortuna-all-aspects-realty",
+  "title": "KFortuna All Aspects Realty",
+  "subtitle": "Shawn Pitcher \u00b7 Broker / Owner",
+  "stage": "sourced",
+  "source": "bmw:2026-09-28-njny-real-estate",
+  "fit": 38,
+  "band": "cold",
+  "channels": {
+   "phone": "(845) 453-6486",
+   "linkedin": "https://www.linkedin.com/in/shawn-pitcher-370a1a16"
+  },
+  "routed_to": [
+   "apex"
+  ],
+  "drops": [],
+  "footprint": "OK",
+  "loc": "Poughkeepsie, NY"
+ },
+ {
+  "id": "berardi-realty",
+  "title": "Berardi Realty",
+  "subtitle": "Greg Berardi \u00b7 Broker / Owner",
+  "stage": "sourced",
+  "source": "bmw:2026-09-28-njny-real-estate",
+  "fit": 38,
+  "band": "cold",
+  "channels": {
+   "email": "gregberardi@berardirealty.com",
+   "phone": "(845) 201-1111"
+  },
+  "routed_to": [],
+  "drops": [
+   [
+    "cruise",
+    "email-provenance-unstated (no first-party observation claimed)"
+   ]
+  ],
+  "footprint": "OK",
+  "loc": "Kingston, NY"
+ },
+ {
+  "id": "first-flag-realty-inc",
+  "title": "First Flag Realty Inc",
+  "subtitle": "John Varghese \u00b7 Broker / Principal",
+  "stage": "sourced",
+  "source": "bmw:2026-09-28-njny-real-estate",
+  "fit": 38,
+  "band": "cold",
+  "channels": {
+   "phone": "(347) 247-2011",
+   "linkedin": "https://www.linkedin.com/in/john-varghese-11a578190"
+  },
+  "routed_to": [
+   "apex"
+  ],
+  "drops": [],
+  "footprint": "OK",
+  "loc": "New Hyde Park, NY"
+ },
+ {
+  "id": "amodio-real-estate-and-properties-llc",
+  "title": "Amodio Real Estate and Properties LLC",
+  "subtitle": "Eliana Amodio \u00b7 Broker / Owner",
+  "stage": "sourced",
+  "source": "bmw:2026-09-28-njny-real-estate",
+  "fit": 32,
+  "band": "cold",
+  "channels": {
+   "email": "amodiorealestate@gmail.com",
+   "phone": "(845) 514-2669",
+   "instagram": "@hudsonvalley_realestate"
+  },
+  "routed_to": [],
+  "drops": [
+   [
+    "cruise",
+    "email-provenance-unstated (no first-party observation claimed)"
+   ]
+  ],
+  "footprint": "OK",
+  "loc": "Kingston, NY"
+ }
+]

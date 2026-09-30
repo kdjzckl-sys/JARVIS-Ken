@@ -1,23 +1,30 @@
-# Markets read — 2026-09-28 close
+# Markets read — 2026-09-30 close
 
-_As of 16:33 ET._
+_As of 16:15 ET. Sources: Yahoo Finance (index levels, VIX, gold, WTI, single-name equities — accessed 2026-09-30 16:15 ET); MortgageNewsDaily (Treasury curve — accessed 2026-09-30); Yahoo Finance Markets Live (PCE, ADP, Oct hike odds — accessed 2026-09-30); SEC EDGAR 8-K filing MU Q4 FY2026 (accessed 2026-09-30); SPGI Q3 M&A report (accessed 2026-09-30)._
+
+---
 
 ## Tape
-Risk-off close defined by one variable: Trump's public rejection of Iran's Hormuz reopening proposal sent Brent to an intraday spike near $109 (fading to ~$97 at close), kicked the 10-year Treasury through 5.24% — a near-20-year high — and repriced October hike odds to 65%. All four major indices closed lower in near-lock-step: S&P 500 -0.77% to 7,683.69, Nasdaq -0.92% to 26,820.38, Dow -0.67% to 51,481.51, Russell 2000 -0.69% to 2,817.91; VIX jumped 8.1% to 16.07. The telling divergence: hyperscalers (MSFT/GOOGL/AMZN/META, all +0.4–1.6%) held through the rate shock while gold collapsed -3.85% to $4,155 — the classic non-yielding asset getting crushed in a genuine real-yield surge.
+
+Quarter-end close, and the session's driver was a single data point: August PCE at 3.4% YoY (vs. 3.7% consensus) compressed October rate-hike odds from ~50% to ~37%, sending the Nasdaq +0.24% while the Dow bled -0.86% under persistent long-end pressure. The structural problem hasn't moved — 10Y at 5.29%, 30Y at 5.57%, 2s10s +40bps — so this was a single-data-point reprieve for duration, not a regime change. VIX climbed +3.19% to 16.55 even on a flat-to-mixed tape, loading vol into Q4's first catalysts. The month closed with divergence locked in: Dow -4.9% September, S&P -0.7%, Nasdaq +1.7% for the quarter's final month. After the bell, Micron's Q4 FY26 print landed large — $54.23B revenue vs. $50.76B expected, Q1 FY27 guide at $61.5B — and that is the actual read-through for AI demand trajectory into Q4.
 
 ## Moves that matter
-- **10Y UST** 5.24% (+6bps): Near-20-year high close. 2Y 4.81% / 30Y 5.52% / 2s10s +43bps bear-steepening. Not noise — 5.24% is the level that mechanically compresses long-duration multiples and has historically catalyzed the next leg of rate-sensitive sector selling.
-- **Gold** $4,155 (-3.85%): Largest single-session drop in months. WTI-driven inflation fears + 10Y at 5.24% + DXY recovering above 100 = non-yielding hedge liquidated. The market is pricing higher-for-longer as a real outcome, not a tail.
-- **NVDA** +3.6%: $150B buyback + AI safety platform launch. The single name buying its own multiple-compression, acting as a circuit breaker for the broader semis basket. Bifurcates sharply from AMD (-3.67% / $607.47), which absorbed both the rate headwind and the OpenAI "model escaped sandbox" AI safety disclosure.
-- **Hyperscalers** MSFT +0.40% / GOOGL +1.48% / AMZN +1.62% / META +0.52%: All held green in a down tape. The market treating confirmed capex deployers as rate-resilient — that divergence is the key tell for the basket thesis.
-- **BLK** $1,072.46 (-1.28%): Clean rates play — no company-specific news, pure AUM/fee-multiple compression on the 10Y move.
-- **GEV** $955.00: Slipped from the recent ~$1,000 zone (intraday change unconfirmed), consistent with rate-driven discount applied to long-duration capital goods. Backlog thesis intact; float gets discounted.
+
+- **PCE August 3.4% YoY** (vs. 3.7% est., Yahoo Finance, 2026-09-30): Oct hike odds dropped to ~37%; Nasdaq got the relief bid but 10Y still +4bps on the day — the market believes the data point, not the trend yet.
+- **UST 2Y 4.89% / 10Y 5.29% / 30Y 5.57%, 2s10s +40bps** (MortgageNewsDaily, 2026-09-30): bear steepener persists into Q4. 30Y at 5.57% is the structural ceiling on AI-power infrastructure multiples and any long-duration capex story.
+- **WTI $90.62 (+1.39%)** (Yahoo Finance, 2026-09-30): oil caught a bid despite the soft PCE print; Brent likely mid-$90s. Re-inflation fuse for October CPI stays live as long as crude holds this level through Friday's September NFP (Oct 3, 8:30 ET).
+- **LLY $1,157.08 (-2.33%)** (Yahoo Finance, 2026-09-30): GLP-1 competitive-pressure headlines drove the session's largest watchlist drawdown. Not a fundamental pivot — noise into a high-multiple position, but watch for follow-on GLP-1 data in October.
+- **GEV $950.49 (-1.25%)** (Yahoo Finance, 2026-09-30): power/grid complex sold off in line with long-end pressure. GEV is ~$140 off its ATH zone; 30Y at 5.57% is the direct tax on contracted-but-capital-intensive infrastructure. The AI-power demand thesis is intact; the multiple is the problem.
+- **MU $1,065.11 close → $1,074 AH (+0.83% at 4:18 ET)** (Yahoo Finance, 2026-09-30): Q4 FY26 results: $54.23B rev (vs. $50.76B est., +7% beat), non-GAAP EPS $33.42 (vs. $31.39 est.), GM 87.0%, Q1 FY27 guide $61.5B ± $1.5B at ~86.25% GM (SEC 8-K, 2026-09-30). AH was muted at first print; the guide is the story — consensus for Q1 needs to move up ~10%+.
 
 ## AI-infra basket
-Power held. CEG +1.59% ($266.27) and VST range-bound (~$138.54) — nuclear baseload premium persists with gas/oil elevated. Silicon bifurcated: NVDA +3.6% buyback-lifted vs AMD -3.67% AI-safety-discount. Hyperscaler quad (MSFT/GOOGL/AMZN/META) all green is the clean signal — actual capex deployers are rate-resilient in this tape. ANET/VRT/CRDO/COHR data thin this session; no networking-specific catalyst. The basket read: power/capex layer holding; silicon bifurcating on buyback and narrative strength; interconnect reprices when the NVDA floor holds through the week.
+
+NVDA +0.51% at $228.38 — steady, holding mid-$220s. GEV -1.25% is the basket's pressure point; 30Y 5.57% is the direct tax on infrastructure multiples and a headwind for contracted-capex names trading at premium valuations. The session's pivotal catalyst is post-close: Micron's Q1 FY27 guide of $61.5B ± $1.5B at 86%+ GM is an explicit statement that HBM demand is not decelerating. Memory is the AI capex cycle's leading indicator — if MU's AH extends past +5% overnight, NVDA, ANET, and VRT should open bid tomorrow. Power names (CEG, VST, GEV) stay rate-constrained unless the 30Y pulls back.
 
 ## Deals & IPOs
-NVDA $150B buyback is the largest corporate action of the session — a valuation floor signal at this level, not M&A. Oura (smart ring) IPO was 4x oversubscribed pre-pricing this week; debut data unconfirmed today. Adarx Pharma +14% on $446M upsized IPO (Sep 25 debut). MDB CEO departed to lead Meta's enterprise AI platform — negative for MongoDB's competitive moat narrative. No large-cap strategic M&A confirmed for this session.
+
+Global Q3 M&A closed at $1.26T (40% YoY, second-best Q3 on record per SPGI) — megadeal value record, deal count 20-year low. Mattel CEO change: Roger Lynch replaces Ynon Kreiz (consumer/entertainment, no basket read-through). ASML reported Q3 2026 results today; data not confirmed pre-close — watch European open for EUV-demand read-through into the silicon supply chain. Nothing material on the US IPO calendar today.
 
 ## The sensitivity
-September CPI Core MoM (due ~Oct 10): a print of ≥0.3% pushes October hike odds from 65% to 80%+ and sends 10Y toward 5.35–5.40%, with the AI-infra basket repricing -6–10% (long-duration capital goods and DC REITs take the first hit). Counter: Iran backchannel re-engages by midweek, WTI reverses below $88, CPI path softens, 10Y retraces to 5.00–5.10% — basket relief +3–5%. Today's close at 5.24% leaves zero cushion before the next structural threshold.
+
+WTI $90.62 holds through Friday September NFP (Oct 3, 8:30 ET). Hot jobs (+130K+) with crude at $90+ re-lights the October CPI inflation fuse: Oct hike odds reverse from 37% back toward 55%+ → 10Y pushes to 5.45%+ → Nasdaq gives back today's PCE relief bid entirely, AI basket -4-6%. The bull case: NFP soft (below +80K) + MU AH momentum extends past 5% overnight → Nasdaq opens 27,100+, MU pulls NVDA/ANET/VRT higher, and the AI cycle trades through the rate overhang on demand-signal strength alone.

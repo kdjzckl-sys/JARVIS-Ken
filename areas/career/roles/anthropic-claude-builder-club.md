@@ -19,6 +19,7 @@ source_urls:
 lead_urls: []
 crm_link: ""
 packet: drafted
+resume_as_of: 2026-09-22
 cv_variant: "AI FOUNDER"
 ats: "pass (2026-09-06) — hard checks green on AI FOUNDER; text layer 4,773 chars, all four contact fields parse, section order intact. Coverage AI FOUNDER 10.0% vs MASTER 6.7%; every miss is the programme's own proper nouns (claude, anthropic, stipend, ambassador, builder club). Nothing to add."
 reviewed: "2026-09-06"

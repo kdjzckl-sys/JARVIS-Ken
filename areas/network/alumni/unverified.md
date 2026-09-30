@@ -7,6 +7,34 @@ source — they never enter `pipeline.md` and are never drafted to.
 **Gate:** full name + current firm + current title/seat + Seton Hall tie (degree +
 approx. class year) + public source URL. All five, or it stays here.
 
+## 2026-09-30 — ONE ROW ADDED (Salotti), ONE PREP-SCHOOL TRAP REFUSED, HORBACZ RE-TESTED AND NOT UNBLOCKED
+
+**Net-new verified into `pipeline.md` this run: TWO** (Weidner, Pecoraro), both from firm-hosted Form ADV Part 2B supplements. **Net-new unverified: ONE.**
+
+| Name | What's known | Missing field(s) | Source |
+|---|---|---|---|
+| **Matthew Salotti, CFA** | **Managing Director, Research, Focus Partners Wealth** at **599 Lexington Ave, 14th Floor, New York, NY 10022**. *"leads the institutional diversifying strategies team and is responsible for all public and private market credit, fixed income, intellectual property royalty, real asset, and specialty finance investments globally … directly involved in the management of several institutional client portfolios."* Prior: **Managing Director, New Providence Asset Management** (an OCIO shop, merged into Focus in 2021); associate, corporate advisory services, **Thomson Financial**; associate, Financial Services group, **Navigant Consulting**. CFA; member, CFA Society New York. *"Matthew earned a Bachelor of Science in Finance from Seton Hall University."* **A tier-1/2 buy-side research-and-PM seat in Manhattan. The best seat found this run, and it is blocked on one field.** The page also **publishes a work email**. It is recorded as published, and **no pattern is extended from it to anyone else** | **SHU class year.** No birth year, no graduation year, no dated first role anywhere on the page. Focus publishes only its **Part 2A** (`focus-financial.files.svdcdn.com/…/Focus-Partners-Wealth-ADV-Part-2A-05.11.26.pdf`), and its 2Bs are delivered per client. **Checked and absent:** the 624-page SHU news corpus, the SHU magazine posts JSON, the events archive. A search-engine summary calls him *"Principal and Senior Portfolio Manager of the Diversifying Strategies Portfolio"*. **That is an older title and is not used.** The live page, read 2026-09-30, is what's recorded. **Closer:** one Kenneth question, or any SHU publication naming him with a year | https://www.focuspartners.com/people/matthew-salotti |
+
+### REFUSED — Seton Hall PREPARATORY School is not Seton Hall University (affiliate trap, tenth instance, new costume)
+
+Beacon Pointe's **Roseland, NJ** Part 2B (July 2026) prints, for **David "Jake" Aranowitz, Associate Wealth Advisor, b. 2004**, the line *"Full-Time
+Student, Seton Hall Preparatory School, 2018–2022"*. His degree is **BSBA Finance, Elon University.** A case-insensitive `grep "seton hall"` matches
+him. **He is not an alumnus, has no row in either file, and must not be re-derived.** Seton Hall Prep is in West Orange and feeds NJ firms heavily, so
+**every future grep hit is read for "Preparatory" before it counts as a tie.**
+
+### RE-TESTED AND NOT UNBLOCKED
+
+- **Gary Horbacz, CFA:** the PGIM US biography sitemap was diffed against the 09-21 snapshot: **503 bios, none added, none removed**. Horbacz is **not in it
+  and never was.** His only live URL is `pgim.com/global/en/borrower/about/biographies/fixed-income/gary-horbacz-cfa.html`, a JS shell. Both
+  `/us/en/institutional/` and `/us/en/intermediary/` variants return **HTTP 404**. **His current seat cannot be read, so he stays here.** Separately, the
+  404 on both US paths is weak evidence he may have left PGIM. **Do not assert his seat in any message.**
+- **Derek Godwin, John Maxwell:** US institutional pages re-read 2026-09-30. Seat and tie are unchanged, and there is still **no year and no first-role
+  anchor.** Godwin joined PGIM in 2014 after GSAM, W.R. Huff and Deloitte; Maxwell joined in 2015 after Jefferies and Merrill. **Neither join date is a
+  first job, so neither derives a class year.** Held. The 09-21 proposed ruling (tie provenance instead of year presence) is **still Kenneth's call and
+  still not enacted.**
+
+---
+
 ## 2026-09-21 — SIX ROWS ADDED, FOUR OF THEM BLOCKED ON THE SAME SINGLE FIELD, AND A RULING IS PROPOSED ABOUT IT
 
 **Net-new verified into `pipeline.md` this run: FOUR** (Mak, Harnischfeger, Motta, Khalil) — the zero-verified streak

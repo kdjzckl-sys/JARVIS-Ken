@@ -1,0 +1,21 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "Your tanker filled the fleet yard. The invoice didn't.",
+  "stat": {
+    "value": "Filled ≠ Invoiced",
+    "label": "Fleet fuel drops matched to a released customer invoice",
+    "imagePrompt": "dark cinematic fuel tanker truck at a construction site yard at night, hose connected to an equipment tank, single work light, moody amber and violet tones, no faces, minimal"
+  },
+  "outro": "Comment the last fuel drop that filled the tank but never made it to an invoice. I'll send the drop-ticket trigger, the invoice match, and the agent that runs it. (//fueldrop)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought they had a fuel-theft problem. They had a drop-to-invoice seam.\nThe driver logs the drop the moment the hose disconnects, not at the week's fuel-reconciliation run. Someone releases that customer's invoice six drops running, for the same regional paving contractor, and the ticket was never missing — it was signed and sitting in the same driver's tablet the whole time, and the meter reading never got any less clear.\n→ @auctussystemsandops (//fueldrop)",
+  "hashtags": [
+    "#fleetfuel",
+    "#bulkfuel",
+    "#opsautomation",
+    "#agenticAI",
+    "#fieldservice"
+  ]
+}

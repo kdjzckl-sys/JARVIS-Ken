@@ -18,6 +18,7 @@ source_urls:
 lead_urls: []
 crm_link: ""
 packet: drafted
+resume_as_of: 2026-09-22
 sourced: 2026-08-07
 applied: ""
 revisit: 2027-06-15

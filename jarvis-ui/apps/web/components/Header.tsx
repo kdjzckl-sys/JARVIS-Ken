@@ -2,8 +2,26 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import type { ReactNode } from "react";
 
-export function Header() {
+const HOME_LINKS = [
+  { href: "/dash", label: "agents" },
+  { href: "/interview", label: "interview" },
+  { href: "/network", label: "network" },
+  { href: "/studio", label: "studio" },
+  { href: "/trainer", label: "reps" },
+  { href: "/train", label: "training" },
+];
+
+/** Home renders the defaults. An OS bridge swaps the brand for its codename
+ *  and the nav for its sibling bridges; clock + sync stay identical. */
+export function Header({
+  brand,
+  links = HOME_LINKS,
+}: {
+  brand?: ReactNode;
+  links?: { href: string; label: string }[];
+} = {}) {
   const [now, setNow] = useState<Date | null>(null);
 
   useEffect(() => {
@@ -29,45 +47,18 @@ export function Header() {
   return (
     <header className="relative z-20 flex items-center justify-between px-8 py-4 text-[12px] tracking-wide2 uppercase">
       <div className="text-accent font-medium text-[15px] tracking-wide2">
-        JARVIS
+        {brand ?? "JARVIS"}
       </div>
       <div className="flex items-center gap-6 text-text-dim">
-        <Link
-          href="/dash"
-          className="text-text-dim hover:text-accent transition-colors"
-        >
-          agents
-        </Link>
-        <Link
-          href="/interview"
-          className="text-text-dim hover:text-accent transition-colors"
-        >
-          interview
-        </Link>
-        <Link
-          href="/network"
-          className="text-text-dim hover:text-accent transition-colors"
-        >
-          network
-        </Link>
-        <Link
-          href="/studio"
-          className="text-text-dim hover:text-accent transition-colors"
-        >
-          studio
-        </Link>
-        <Link
-          href="/trainer"
-          className="text-text-dim hover:text-accent transition-colors"
-        >
-          reps
-        </Link>
-        <Link
-          href="/train"
-          className="text-text-dim hover:text-accent transition-colors"
-        >
-          training
-        </Link>
+        {links.map((l) => (
+          <Link
+            key={l.href}
+            href={l.href}
+            className="text-text-dim hover:text-accent transition-colors"
+          >
+            {l.label}
+          </Link>
+        ))}
         <span suppressHydrationWarning>{date}</span>
         <span suppressHydrationWarning>{time}</span>
         <span className="flex items-center gap-2">

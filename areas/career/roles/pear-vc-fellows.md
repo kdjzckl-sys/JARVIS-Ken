@@ -19,6 +19,7 @@ lead_urls:
   - https://superscout.co/fellowships
 crm_link: ""
 packet: drafted
+resume_as_of: 2026-09-22
 cv_variant: "AI FOUNDER"
 sourced: 2026-08-01
 applied: ""

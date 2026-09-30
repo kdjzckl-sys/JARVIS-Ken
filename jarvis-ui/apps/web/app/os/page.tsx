@@ -13,59 +13,61 @@ export default async function OsIndexPage() {
   const err = all[0]?.healthError;
 
   return (
-    <main className="min-h-screen w-full overflow-x-hidden">
-      <header className="mx-auto flex max-w-5xl items-center justify-between px-5 py-4">
+    <main className="flex min-h-screen w-full flex-col overflow-x-hidden lg:h-dvh lg:overflow-hidden">
+      <header className="flex items-center justify-between gap-4 px-5 py-3">
         <Link href="/" className="text-[13px] text-[var(--text-dim)] hover:text-accent">
           ‹ Bridge
         </Link>
+        <h1 className="hidden text-[13px] text-[var(--text-dim)] sm:block">
+          <span className="text-accent">JARVIS</span> is the kernel. Five systems run under it.
+        </h1>
         <span className="text-[12px] text-[var(--text-faint)]">
           {all[0]?.generated ? `Health as of ${all[0].generated}, last 30 days` : "Health unavailable"}
         </span>
       </header>
 
-      <section className="mx-auto max-w-5xl px-5 pb-6 pt-4">
-        <h1 className="text-[15px] text-[var(--text-dim)]">
-          <span className="text-accent">JARVIS</span> is the kernel. Five systems run under it.
-        </h1>
-        {err ? (
-          <p className="mt-2 text-[13px] text-[#ff8a7a]">
-            Couldn&rsquo;t read fleet health ({err}). Run <code>python os/health.py</code> to see why.
-          </p>
-        ) : null}
-      </section>
+      {err ? (
+        <p className="px-5 pb-2 text-[13px] text-[#ff8a7a]">
+          Couldn&rsquo;t read fleet health ({err}). Run <code>python os/health.py</code> to see why.
+        </p>
+      ) : null}
 
-      <ol className="mx-auto max-w-5xl px-5 pb-24">
+      <ol className="grid min-h-0 flex-1 grid-cols-1 border-t border-white/10 sm:grid-cols-2 lg:grid-cols-5">
         {all.map(({ manifest: m, health: h }, i) => {
           const idle = m.loops.length === 0;
           return (
-            <li key={m.id} style={{ "--os": m.identity.accent } as CSSProperties}>
+            <li
+              key={m.id}
+              className="min-h-0 border-b border-white/10 sm:border-r lg:border-b-0 lg:last:border-r-0"
+              style={{ "--os": m.identity.accent } as CSSProperties}
+            >
               <Link
                 href={`/os/${m.id}`}
-                className="group grid grid-cols-1 gap-x-10 gap-y-3 border-t border-white/10 py-7 outline-none transition-colors hover:bg-white/[0.02] focus-visible:bg-white/[0.03] md:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]"
+                className="group flex h-full flex-col justify-between gap-6 border-t-2 border-transparent px-5 py-6 outline-none transition-colors hover:border-[var(--os)] hover:bg-white/[0.02] focus-visible:border-[var(--os)] focus-visible:bg-white/[0.03]"
               >
-                <div className="border-l-2 border-transparent pl-4 transition-colors group-hover:border-[var(--os)] group-focus-visible:border-[var(--os)]">
+                <div>
                   <div
-                    className="text-[clamp(44px,8vw,84px)] leading-[0.9] text-[var(--os)]"
+                    className="text-[clamp(34px,3.4vw,56px)] leading-[0.9] text-[var(--os)]"
                     style={osFace}
                   >
                     {m.identity.codename}
                   </div>
-                  <div className="mt-2 text-[14px] text-[var(--text)]">{m.identity.tagline}</div>
-                  <div className="mt-1 text-[12.5px] text-[var(--text-faint)]">
+                  <div className="mt-3 text-[14px] leading-snug text-[var(--text)]">{m.identity.tagline}</div>
+                  <div className="mt-2 text-[12.5px] text-[var(--text-faint)]">
                     {m.name} · run by {m.chief_of_staff}
                     {m.chief_of_staff_acting ? " (acting)" : ""}
                   </div>
                 </div>
 
-                <div className="self-end pl-4 md:pl-0">
+                <div>
                   <div className="text-[13px] text-[var(--text-dim)]">North star</div>
-                  <div className="text-[17px] leading-snug text-[var(--text)]">{m.north_star.metric}</div>
+                  <div className="text-[16px] leading-snug text-[var(--text)]">{m.north_star.metric}</div>
                   {now[i] ? (
                     <div className="mt-1 text-[13px] text-[var(--text-dim)]">Now: {now[i]}</div>
                   ) : (
                     <div className="mt-1 text-[13px] text-[#ffb86b]">Not measured yet</div>
                   )}
-                  <dl className="mt-3 grid grid-cols-4 gap-3 text-[12px] text-[var(--text-faint)]">
+                  <dl className="mt-4 grid grid-cols-2 gap-x-3 gap-y-3 text-[12px] text-[var(--text-faint)]">
                     <Stat k="Agents" v={String(m.agents.length)} />
                     <Stat k="Loops" v={String(m.loops.length)} warn={idle} />
                     <Stat k="Runs (7d)" v={h ? String(h.runs_recent) : "–"} />

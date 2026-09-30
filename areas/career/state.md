@@ -1,101 +1,84 @@
 ---
 area: career
 owner: hunter
-last_pass: 2026-09-28
-last_verified: 2026-09-28
-next_pass: 2026-09-29
+last_pass: 2026-09-30
+last_verified: 2026-09-30
+next_pass: 2026-10-01
 board_status: live
-roles_total: 118
+roles_total: 128
 queue_live: 5
-queue_method: bin/career/queue_query.py (query, not hand-assembled) — --check PASS 2026-09-28, exit 0. bin/career/undated.py renders the undated qualifiers as a second surface; --check PASS.
-sweep_status: 2026-09-28 — re-verification pass only, no new sourcing sweep run. All 5 dated queue items re-checked first-party plus the two revisit-due items (Bain, and NY Fed's two desks). No net-new postings pulled this pass.
+queue_method: bin/career/queue_query.py --check PASS 2026-09-30; bin/career/undated.py --check PASS (20 roles).
+sweep_status: 2026-09-30 - sweep.py read first (2 net-new, 6 URL drift all artifacts, 1 routing review held); all dated open roles re-verified first-party; 2 packets built + 1 drafted-and-parked; web sourcing subagent run for own-portal employers.
 ---
 
-# Career — opportunity board
+# Career - opportunity board
 
 Hunter owns openings. Extro owns people. `belfort` owns interview prep once something converts.
 
 ---
 
-# 0. 🔻 THE ONLY NUMBER THAT MATTERS: **0 SUBMITTED**
+# 0. THE ONLY NUMBER THAT MATTERS: **0 SUBMITTED**
 
-**34 packets live · 34 pending review · 0 approved · 0 submitted · 14 passes.**
+**31 packets live - 31 pending review - 0 approved - 0 submitted - 16 passes.**
 
-**Churchill expired unsubmitted overnight — the eighth unactioned expiry.** It was open with 12
-hours left when the 09-22 pass ran; nobody clicked submit. Re-verified today with controls (direct
-Workday endpoint 403s, a control search on TIAA's own board index for `"Portfolio Analytics"`
-returns 11 real matches and this requisition is not among them, `careers.tiaa.org` mirror 404s) —
-conclusive, not `les-00003` territory. `status: open` → `closed` in
-`areas/career/roles/churchill-portfolio-analytics-intern-2027.md`; `applied` stays `""`.
+**Amex closes TONIGHT, 2026-09-30 11:55 PM ET** (0 days). Point72's case competition registration
+closes tomorrow (1 day). The whole five-item queue is ~67 minutes of work.
 
-**Bain & Company — Consulting Kickstart takes Churchill's slot** in the cap-5 queue, per
-`queue_query.py`'s own ranked output (closes 2026-10-05, score 79).
-
-> **NY Fed closes TONIGHT, 2026-09-28, 11:59 PM EST — re-verified this morning, both desks read
-> `canApply: true`.** If it closes unsubmitted, that is the ninth unactioned expiry.
-
-> **Nothing in the queue is blocked on hunter.** All five have a first-party verified deadline, a
-> finished packet, a named resume whose ATS gate ran against *that* resume, and pre-written short
-> answers. **All five are blocked on one click each.**
+> **Gate miss caught: Lazard AM AI & Data Transformation was class-year blocked all along.** The full
+> posting reads *"For rising seniors (Class of 2028)"*; yesterday's pass recorded `stated: none`
+> from a truncated read and scored it 80. Demoted to watch at 35. The reviewer pass surfaced it.
+> Rule going forward: read the WHOLE posting text before writing `class_years`.
 
 ---
 
-# 1. 📊 BOARD — ONE STATUS CHANGE TODAY
+# 1. BOARD
 
-Only Churchill moved (`open` → `closed`). Everything else on the board is unchanged from the
-09-22 pass; this was a re-verification pass on the live queue, not a sourcing sweep.
-
-| Status | Count | Δ today |
+| Status | Count | Change today |
 |---|---|---|
-| Live queue (dated, ≤5) | **5** | Churchill dropped, Bain entered |
-| `open` | **35** | **−1** (Churchill → closed) |
-| Deferred, dated, above cap | **4** | **−1** (Bain moved from deferred into the live queue) |
-| `watch` | **43** | — |
-| `killed` | **18** | — |
-| `closed` | **18** | **+1** (Churchill) |
-| `applied` | 1 | — (Jane Street Bridge, 2026-08-28 — a notification-list signup, not an application) |
+| Live queue (dated, <=5) | **5** | unchanged: Amex, Point72, Goldman, Bain, Deutsche Bank |
+| `open` | **37** | -1 (Lazard AI & Data demoted) |
+| Deferred, dated, above cap | **4** | Blackstone 10-09, NEA 10-16 (packet now built), Evercore x2 11-15 |
+| `watch` | **46** | +2 (Garda Trading Assistant 58, Lazard AI & Data 35) |
+| `killed` | **22** | +1 (Robinhood Data Science - graduate students only) |
+| `closed` | **19** | - |
+| `unverified` | 3 | - |
+| `applied` | 1 | (Jane Street Bridge - a notification signup, not an application) |
 
-**118 role files · queue 5/5 · `queue_query --check` PASS exit 0 · `undated --check` PASS.**
+**128 role files.**
 
----
-
-# 2. What this pass actually verified
-
-- **Churchill** — expired unsubmitted, confirmed closed with four independent signals (see §0).
-- **NY Fed, both desks** — re-fetched raw Workday JSON; a first read this morning misread both as
-  closed, the re-fetch shows `"canApply":true"` / `"posted":true"` on both. Live, closes tonight.
-- **Amex, Point72, Goldman** — re-verified, nothing moved.
-- **Bain** — its `revisit: 2026-09-22` date came due; still open, closes 2026-10-05, promoted from
-  the deferred-above-cap list into the live 5-slot queue in Churchill's place.
-
-**Not run this pass:** a new sourcing sweep (no net-new roles pulled), the reviewer against the
-Contrary packet, `ats_check.py` re-run on the 4 roles flagged in the 09-22 pass whose stored ATS
-verdict names a PDF they no longer attach.
+## By lane, net of this pass
+- **ai / founder-edge / VC:** NEA (82, 10-16) now has a reviewed packet - the best edge seat on the
+  board with a date. Lazard AI & Data fell out (class of 2028). Student VC scout programmes remain
+  shut for the fall.
+- **s-and-t:** Lazard AM Portfolio Manager (82, rolling, names class of 2029) has a reviewed packet
+  and the board's only met-in-person referral path (Savastano). The bulge-bracket sophomore wave
+  (Lazard/Nomura/Jefferies advisory) opens Jan-Feb. Garda Trading Assistant is ops in Minnesota - watch.
+- **sales:** Rilla Generalist (74) - packet still owed.
 
 ---
 
-# 3. Gate status
+# 2. What this pass verified
 
-`bin/loops/gates/career-pipeline.ps1 -MinRoles 5 -MinLivePackets 1 -MaxStaleDays 3` — was failing
-on staleness only (`state.md` last touched 09-22, 6 days stale against the 3-day ceiling) despite
-`apply-queue.md` and the Churchill role file already carrying today's re-verification. This file
-write closes that gap. Re-run after this write to confirm PASS.
+- Queue five re-verified first-party: Amex (Oracle REST, end unchanged tonight 11:55 PM ET), Point72
+  (Greenhouse, "deadline for registration is October 1, 2026"), Goldman (own page, Oct 4), Bain
+  (own page, Oct 5), Deutsche Bank (events feed, 10-08 session, link 200).
+- Deferred: Blackstone (Workday canApply true), NEA (own page + FAQ, Oct 16), Verisk (Oracle, 10-02
+  11:55 PM ET, still class-mismatched).
+- All six sweep drift flags resolved as fetch artifacts: Point72 x3 and Guidepoint Greenhouse API 200;
+  Future Founders 200 non-browser; Amex eightfold 404 is the known artifact.
+- Sweep net-new: Garda Trading Assistant Intern (watch 58), Robinhood Data Science Intern (killed).
+- `cv_route.py check`: 0 MISSING. `claims`: no new stale packets (the four known Stillman packets
+  stay `drafted-stale`). `prose`: 0 disagreements. Bain held at MASTER deliberately (consulting
+  program, not a finance seat) - reason in its Log.
 
 ---
 
-# Next pass — in priority order
+# Next pass - in priority order
 
-1. **Did NY Fed get submitted?** It closes tonight, 2026-09-28, 11:59 PM EST. Set `applied:`
-   either way. If it expired, that is the ninth unactioned expiry.
-2. **Did Bain, Amex, Point72, or Goldman get submitted?** Set `applied:` on whichever moved.
-3. **Run a real sourcing sweep** — this pass was re-verification only; the last net-new sweep was
-   09-22.
-4. **Re-run `ats_check.py`** on the 4 roles whose stored ATS verdict names a PDF they no longer
-   attach (`blackstone-bxpe-summer-analyst-2027`, `deutsche-bank-early-careers-info-session`,
-   `moelis-discovery-and-ldp`, `sig-discovery-program`).
-5. **Run the reviewer on the Contrary packet** with the verbatim resume text layer, not a summary
-   — attack the 970+/210+ figures and "live clients" first.
-6. **Start Blackstone's written half** (closes 10-09) — Pymetrics + digital interview cannot be
-   done on the last evening.
-7. **Ask Kenneth about Anthropic** (Claude Builder Club, closed 09-15): did he submit? Carried,
-   unanswered, sixth pass.
+1. **Did Amex get submitted?** Closed tonight. Set `applied:` either way. Same question for NY Fed.
+2. **NEA enters the queue** when Amex and Point72 clear - open its Airtable form once to read the questions.
+3. **Blackstone Pymetrics + digital interview** - must be complete by 10-09.
+4. **Lazard PM** - extro's Savastano touch should carry the requisition; then Kenneth submits.
+5. Build the Rilla packet; rebuild the four `drafted-stale` packets without the Stillman citation.
+6. Re-verify Evercore x2 with a browser pass before they enter the queue.
+7. Ask Kenneth about Anthropic (Claude Builder Club, closed 09-15): did he submit? Eighth pass carried.

@@ -19,7 +19,8 @@ source_urls:
 lead_urls:
   - https://www.linkedin.com/jobs/ (Kenneth's saved jobs, "Markets S&T Summer Analyst 2027", read 2026-09-01)
 crm_link: areas/network/contacts/dirk-willer.md
-packet: drafted
+packet: drafted-stale
+resume_as_of: 2026-09-22
 cv_variant: "S&T"
 ats: "pass (2026-09-03) — hard checks pass; 30.0% keyword coverage, misses are 'trading / institutional / york' — the posting's nouns, not his claims"
 reviewed: "2026-09-03"
@@ -152,3 +153,4 @@ chars; name, email, phone, LinkedIn all parse; section order intact).
   (2026-09-02) and the S&T PDF; ATS PASS. CRM: dirk-willer.md is the only Citi contact —
   recorded, not handed over. Not submitted.
 - 2026-09-03 — reviewer: no unsupported claims; cut the Early-ID hedge from the third short answer (it appeared three times), replaced the generic 'rotation' sentence in Why Citi with the two Citi programmes he has actually done, added the New York line the posting asks for.
+- 2026-09-29 — cv_route.py claims: packet cites Stillman Exchange, which the attached S&T page does not carry (Stillman came off S&T by Kenneth's instruction 2026-09-21, bin/resume/README.md; the fitter does not ship it on BUYSIDE-SELLSIDE either). packet -> `drafted-stale` (Stillman cited in bullets and/or short answers; rebuild needed, not a one-line cut). Undated and not in the live queue, so no deadline is lost.

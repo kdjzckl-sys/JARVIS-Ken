@@ -85,6 +85,7 @@ IMG touch later, Demchuk is the next name, sourced but not filed.
 6–10 weeks until he replies once, same convention as `tucker-silva.md`.
 
 ## Touchpoints
+- 2026-09-30 — Follow-up text fixed: it described Kenneth as 'a freshman with no fund experience', contradicted by his Hall Street Fund sector coverage (named in the 09-28/09-29 drafts). Now 'a sophomore just starting on a student fund'. First-touch note unchanged (it refers to Nayeem's own freshman year).
 
 - 2026-09-07 — Sourced by extro from the Baruch IMG leadership page (title,
   major, class year, internship history, and org email all retrieved
@@ -154,7 +155,7 @@ fellow undergraduate. Same register as `tucker-silva.md`.
 
 **If no reply by 2026-10-23** (4 weeks): send once, and only once:
 
-> Nayeem — following up once, then I'll leave it. Shorter version: if a freshman with no fund experience asked you what actually gets someone a seat that early, what's the one thing you'd tell them to do first?
+> Nayeem — following up once, then I'll leave it. Shorter version: if a sophomore just starting on a student fund asked you what actually gets someone a seat that early, what's the one thing you'd tell them to do first?
 
 Nothing by 2026-11-13 → park. Do not send a third message.
 

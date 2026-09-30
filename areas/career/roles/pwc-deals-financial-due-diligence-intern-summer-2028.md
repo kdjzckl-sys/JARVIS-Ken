@@ -20,6 +20,7 @@ source_urls:
 lead_urls: []
 crm_link: ""
 packet: drafted
+resume_as_of: 2026-09-22
 cv_variant: "IB"
 ats: "pass (2026-09-08) — FINANCE variant, all 5 hard checks green. Coverage is unusually strong for this board: `diligence`, `acquisitions`, `deals`, `financial`, `client service` and `capital` are all already covered by the Acquisition Network bullets. Nothing added."
 reviewed: ""

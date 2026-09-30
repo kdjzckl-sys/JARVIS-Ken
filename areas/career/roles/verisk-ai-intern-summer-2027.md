@@ -20,6 +20,7 @@ lead_urls:
   - https://www.linkedin.com/jobs/ (Kenneth's saved jobs, "AI Intern, Summer Program", read 2026-09-01)
 crm_link: ""
 packet: drafted
+resume_as_of: 2026-09-22
 cv_variant: "AI FOUNDER"
 ats: "pass (2026-09-03) — hard checks pass on both variants; 15.0% coverage on each (the posting's salient terms are process nouns — 'zip file', 'get know', 'visa sponsorship'); AI FOUNDER attached because the posting's only substantive asks are AI workflows/automations, which only that variant describes"
 reviewed: "2026-09-03"
@@ -155,3 +156,4 @@ align with this opportunity."*
   `open` only under the 2026-09-03 Kenneth override. Jersey City, NJ. Requires a cover letter answering
   a stated prompt.
 - 2026-09-19 — Deadline RE-VERIFIED first-party, HELD. Verisk is NOT on Workday - it runs Oracle Recruiting Cloud at fa-ewmy-saasfaprod1.fa.ocs.oraclecloud.com (req 4682). Posting states verbatim 'Application deadline: Friday, Oct 2 @ 11:59pm ET'; the structured ExternalPostedEndDate is 2026-10-03T03:55Z, which is the same instant in UTC. Eligibility unchanged and still not his on the stated terms: 'Must be graduating in December 2027 or May/June 2028' = class of 2028. Score 52 stands (it already reflects the 2026-09-03 Kenneth override to apply regardless of the stated window).
+- 2026-09-30 - re-verified: Oracle REST req 4682 live, ExternalPostedEndDate 2026-10-03T03:55Z = 2026-10-02 11:55 PM ET, unchanged. Still class-year mismatched (Dec 2027/May-Jun 2028) and not queue-eligible.

@@ -18,6 +18,7 @@ source_urls:
 lead_urls: []
 crm_link: ""
 packet: drafted
+resume_as_of: 2026-09-22
 cv_variant: "BUYSIDE-SELLSIDE"
 ats: "pass (2026-09-21) — RE-RUN ON THE VARIANT ACTUALLY ATTACHED. The 09-07 run scored FINANCE.pdf; `cv_variant` has since been BUYSIDE-SELLSIDE and nothing re-ran the gate. BUYSIDE-SELLSIDE hard checks green, exit 0: text layer 5,204 chars over 1 page, name/email/phone/LinkedIn all parse, section order EDUCATION -> INVESTMENT EXPERIENCE -> PROFESSIONAL EXPERIENCE -> SKILLS intact. Keyword coverage 13.3% of the top 30 — a REPORT, not an instruction; the misses are Churchill/TIAA proper nouns and total-rewards boilerplate. The three real misses are analytics, private equity, committed. NONE added — he has not held an analytics seat and stuffing the posting title is fabrication under ROLE-SPEC. Posting text: areas/career/postings/churchill-portfolio-analytics.txt"
 reviewed: "2026-09-07"

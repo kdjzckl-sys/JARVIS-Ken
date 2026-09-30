@@ -19,10 +19,11 @@ lead_urls:
   - https://www.linkedin.com/jobs/view/4461332739/
 crm_link: ""
 packet: drafted
+resume_as_of: 2026-09-22
 cv_variant: "BUYSIDE-SELLSIDE"
 sourced: 2026-09-03
 applied: ""
-revisit: 2026-09-24
+revisit: 2026-10-13
 ---
 
 # Tulane University — Summer Investment Analyst, Investment Management Office (Summer 2027)
@@ -111,3 +112,4 @@ below is used.
 - 2026-09-10 - **Revisit moved to 2026-09-24 with the reason recorded rather than left to expire
   again.** Re-dating a revisit is legitimate; letting it lapse silently is the failure this board
   keeps reproducing.
+- 2026-09-29 — revisit came due. Oracle REST requisition 1838 (site CX_2) still live, posted 2026-09-02, ExternalPostedEndDate null — no deadline. The open question that caps it at `unverified` (whether a non-Tulane student can apply through Tulane's student portal) is not answerable from the posting; still `unverified`, not promoted. Next revisit 2026-10-13.

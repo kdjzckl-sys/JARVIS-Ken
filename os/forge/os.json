@@ -26,6 +26,12 @@
   "new_work_lands_in": "os/forge/",
   "agents": [
     {
+      "id": "anvil",
+      "role": "the OS AI -- its own identity, memory (os/forge/MEMORY.md) and write walls; Kenneth delegates here",
+      "interactive": true,
+      "interactive_why": "Opened by Kenneth (`anvil` in a terminal / the Claude app); never dispatched headlessly."
+    },
+    {
       "id": "stark",
       "role": "the builder -- scaffold / build / fix across Next.js + Node + Postgres. Never self-certifies security.",
       "interactive": true,
@@ -150,7 +156,8 @@
     "models",
     "revolver",
     "token",
-    "slop"
+    "slop",
+    "fleet"
   ],
   "dashboards": [
     "/dash (fleet + loops)"

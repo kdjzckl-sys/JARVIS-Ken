@@ -142,3 +142,9 @@ CRM lives at `areas/network/alumni/`. Briefs at `JARVIS/wiki/raw/agents/pirate/`
 - 2026-09-19 11:45 | sourced 0 / drafted 4 | slug: pirate-alumni
 
 <!-- draft-count: 4 -->
+
+- 2026-09-30 11:55 | sourced 2 verified (Jerry Weidner CFA, Wilmington Trust, off Wilmington's own ADV 2B, b.1987 + JPMAM 2010 -> ~2009-10 derived; Joseph R. Pecoraro CFP, Beacon Pointe Summit NJ, off Beacon Pointe's 2B via WP media API, b.1991 -> ~2013 derived, weaker) + 1 unverified (Matthew Salotti CFA, MD Research Focus Partners NYC, no year anywhere) + 1 trap refused (Seton Hall PREPARATORY School, 10th affiliate-trap instance) / drafted 2 (BV Khalil 272/300 Tue 10-06, BW Motta 266/300 Tue 10-13, each with -A post-acceptance and -2 follow-up; PGIM one-note lock BU-or-BW) / closed with real zeros: MIM 212, Nuveen 266, Invesco 115, Wealthspire 373, Focus 1,314 (1 hit), Baird ADV dir 29, Chase/JPM ADV index 51 (only Cullen, banked), StoneX Prime 26 (weak zero); PGIM US sitemap unchanged vs 09-21; Cerity NOT closed (301/301 timeouts, aborted); phrase-first search failed 9th time (8 search-claimed ties, 0 on primary read); tally 55/26/0 -> 57/26/0, still 0 sent, BT/BI/BU lapsed unsent, not re-dated | slug: firm-hosted-2b-supplements-and-the-prep-school-trap
+
+<!-- draft-count: 2 -->
+- 2026-09-30 12:12 | sourced 2 / drafted 2 | slug: pirate-alumni
+<!-- draft-count: 2 -->

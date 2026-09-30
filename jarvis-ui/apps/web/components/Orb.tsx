@@ -31,6 +31,9 @@ interface Props {
   amplitude?: number;
   onActivate?: () => void;
   errorMessage?: string | null;
+  /** Optional core hue (hex). Home omits it and keeps the bat-gold core; the
+   *  OS bridges pass their manifest accent. Agent dispatch palettes still win. */
+  color?: string;
 }
 
 /**
@@ -436,6 +439,7 @@ export function Orb({
   amplitude = 0,
   onActivate,
   errorMessage = null,
+  color,
 }: Props) {
   const amp = Math.max(0, Math.min(1, amplitude));
   const interactive = !!onActivate;
@@ -458,7 +462,7 @@ export function Orb({
   // color so listening / thinking / talking are visually distinct.
   const palette: OrbPalette = dispatched
     ? AGENTS[dispatched].orbPalette
-    : { primary: ORB_BLUE };
+    : { primary: color || ORB_BLUE };
 
   const [reducedMotion, setReducedMotion] = useState(false);
   useEffect(() => {

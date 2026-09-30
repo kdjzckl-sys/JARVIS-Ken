@@ -20,6 +20,7 @@ lead_urls:
   - https://www.linkedin.com/jobs/view/4462721993/
 crm_link: ""
 packet: drafted
+resume_as_of: 2026-09-22
 cv_variant: "BUYSIDE-SELLSIDE"
 ats: "pass (2026-09-03) — hard checks pass; 36.7% keyword coverage, misses are 'trading / rates / desk' which are the posting's nouns, not his claims"
 reviewed: ""
