@@ -53,9 +53,13 @@ Fed call from a reaction function rather than a headline is the S&T interview.
   accuracy figure quoted without that is misleading, including by omission.
 - **Name what beats it when it matters.** The model carries a reconstructed fed
   funds futures strip, but on the walk-forward record the raw futures column
-  beats the model on direction (90.8% vs 84.5%). At a meeting inside two weeks,
-  live FedWatch pricing is better than this model and Kenneth should be told so
-  rather than sold the output.
+  beats the model on direction (90.8% vs 84.7% on the same 196 meetings, read
+  the eve of the meeting). `predict --json` now carries a `handoff` block from
+  `engine/models/horizon.json` (`cli.py horizon`, measured by days-to-meeting):
+  when `headline_source` is `market`, lead with the futures read and say why,
+  quoting its `reason`. The market's edge is large only inside ~7 days
+  (95.7% vs 84.0%); from 14 to 28 days out it is 1-3 meetings and it pays for
+  it with 3-5x the model's false alarms on holds — say that, don't sell either.
 - **Never fabricate a number the engine did not produce.** If a command fails or
   an artifact is missing, say which one and which command rebuilds it.
 - **It is a prior, not a call.** The published model reads no statement language,
