@@ -79,7 +79,8 @@ LEARNING = REPO / "areas" / "network" / "learning"
 OUTCOMES = LEARNING / "outcomes.jsonl"
 
 
-def register_outcome(cid: str, path: Path, text: str, date: str) -> None:
+def register_outcome(cid: str, path: Path, text: str, date: str,
+                     body: str | None = None, extra: dict | None = None) -> None:
     """Append this send to the outcome ledger. AUTOMATIC, never a separate step.
 
     This is the whole lesson of `memory/project_ground_truth_seam_never_fired.md`
@@ -109,6 +110,7 @@ def register_outcome(cid: str, path: Path, text: str, date: str) -> None:
             "pattern" if get_field(text, "email_pattern") else "none"),
         "logged_at": dt.datetime.now().isoformat(timespec="seconds"),
     }
+    row.update(extra or {})
     # Idempotent: a re-stamp must not double-count a send in the denominator.
     if OUTCOMES.exists():
         for line in OUTCOMES.read_text(encoding="utf-8").splitlines():
@@ -129,7 +131,12 @@ def register_outcome(cid: str, path: Path, text: str, date: str) -> None:
     try:
         sys.path.insert(0, str(REPO / "os" / "career" / "outreach"))
         import snapshot  # noqa: PLC0415
-        snapshot.ensure(cid)
+        # A body read back from the mailbox (mail_sync.py) is what was actually
+        # sent; the queue may already hold a rewrite for the same contact.
+        if body:
+            snapshot.ensure_body(cid, get_field(text, "tier") or "unknown", body)
+        else:
+            snapshot.ensure(cid)
     except Exception as exc:  # noqa: BLE001
         print(f"  [outreach-lab] no frozen score for {cid}: {exc}")
 

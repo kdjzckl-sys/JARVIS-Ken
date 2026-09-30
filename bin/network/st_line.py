@@ -13,7 +13,8 @@ next command. That is the whole design.
 
     sourced  --resolve-->  addressed  --draft-->  drafted
              --queue-->    queued     --gmail-->  in-gmail
-             (Kenneth sends by hand)  --sent-->   sent  --learn-->  scored
+             (Kenneth sends by hand)  --sync-->   sent / replied / bounced
+             --learn-->  scored
 
 INTERPRETER: openpyxl lives only under the py launcher on this box.
 
@@ -409,7 +410,7 @@ def cmd_learn() -> None:
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("stage", choices=["status", "resolve", "draft", "queue",
-                                      "gmail", "learn"])
+                                      "gmail", "sync", "learn"])
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--limit", type=int, default=25)
     ap.add_argument("--no-gate", action="store_true",
@@ -452,6 +453,11 @@ def main() -> int:
                 print(f"    - {slug}: {why}")
     elif a.stage == "gmail":
         return stage_gmail(a.dry_run, a.limit, gate=not a.no_gate)
+    elif a.stage == "sync":
+        # Reads Gmail Sent + replies + bounces back into the ledger. Writes
+        # unless --dry-run, mirroring every other stage here.
+        cmd = [sys.executable, str(HERE / "mail_sync.py")]
+        return subprocess.call(cmd if a.dry_run else cmd + ["--apply"])
     elif a.stage == "learn":
         cmd_learn()
     return 0
