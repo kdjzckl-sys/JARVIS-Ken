@@ -324,6 +324,12 @@ def apply(hits: dict[str, dict], write: bool) -> dict:
                                    "bounced_at": bounced[0] if bounced else None})
         if bounced:
             rep["bounced"].append((cid, bounced[0]))
+            if write and path.exists():
+                text, bom = mark_sent.read(path)
+                if not mark_sent.get_field(text, "email_bounced"):
+                    dead = next(iter(sorted(c["addresses"])), "")
+                    text, _ = mark_sent.set_field(text, "email_bounced", f'"{dead} {bounced[0]}"')
+                    mark_sent.write(path, text, bom)
         replies = sorted((r for r in c["replies"] if r["date"]), key=lambda r: r["date"])
         if replies:
             rep["replied"].append((cid, replies[0]["date"], replies[0]["snippet"]))

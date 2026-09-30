@@ -169,7 +169,7 @@ def stage_draft_report() -> dict:
     return {"waiting": waiting, "ready": ready, "no_channel": no_channel}
 
 
-def stage_queue(dry: bool) -> dict:
+def stage_queue(dry: bool, include_pattern: bool = False) -> dict:
     """Drafted + addressed contacts -> outbox/emails.json for the Gmail step.
 
     Refuses a contact whose headline is not unique across the queue: a repeated
@@ -177,11 +177,26 @@ def stage_queue(dry: bool) -> dict:
     stated requirement is a unique headline per person.
     """
     OUTBOX.mkdir(parents=True, exist_ok=True)
-    items, skipped = [], []
+    items, skipped, held = [], [], []
     seen_subjects = {}
     for path, fm in lane_files():
         addr, status = email_status(fm)
         if status == "none" or not has_draft_section(path) or not fm.get("headline"):
+            continue
+        # Already emailed: the next message is a follow-up in that thread, never
+        # a second first touch. Queueing these is how aadi-thayyar and
+        # micheal-brown were set to be cold-emailed twice (found 2026-09-30).
+        if fm.get("first_touch"):
+            skipped.append((path.stem, f"already sent {fm['first_touch']} -- follow up in-thread"))
+            continue
+        if fm.get("email_bounced"):
+            skipped.append((path.stem, f"address bounced: {fm['email_bounced']}"))
+            continue
+        # A constructed address is a hypothesis. Sent history: 20% of finance and
+        # 41% of Auctus cold mail bounced, and jpmorgan's published format failed
+        # outright. Guessed addresses wait until confirmed or --include-pattern.
+        if status == "pattern" and not include_pattern:
+            held.append(path.stem)
             continue
         subject = fm["headline"].strip()
         norm = re.sub(r"\W+", " ", subject.lower()).strip()
@@ -242,7 +257,7 @@ def stage_queue(dry: bool) -> dict:
             json.dumps(payload, indent=1, ensure_ascii=False), encoding="utf-8")
         for it in items:
             set_field(CONTACTS / f"{it['id']}.md", "queued_at", TODAY)
-    return {"queued": items, "skipped": skipped}
+    return {"queued": items, "skipped": skipped, "held": held}
 
 
 LAB = REPO / "os" / "career" / "outreach"
@@ -417,6 +432,8 @@ def main() -> int:
                                       "gmail", "sync", "learn"])
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--limit", type=int, default=25)
+    ap.add_argument("--include-pattern", action="store_true",
+                    help="queue guessed (email_pattern) addresses too")
     ap.add_argument("--no-gate", action="store_true",
                     help="skip the outreach gate on `gmail` (says so loudly)")
     a = ap.parse_args()
@@ -446,7 +463,7 @@ def main() -> int:
             print(f"  - {slug:<28} {tier:<10} {status:<9} {addr}")
         print(f"NO CHANNEL  : {len(r['no_channel'])} (no address AND no LinkedIn)")
     elif a.stage == "queue":
-        r = stage_queue(a.dry_run)
+        r = stage_queue(a.dry_run, a.include_pattern)
         verb = "would queue" if a.dry_run else "queued"
         print(f"QUEUE: {verb} {len(r['queued'])} -> {OUTBOX / 'st-emails.json'}")
         for it in r["queued"]:
@@ -455,6 +472,9 @@ def main() -> int:
             print(f"\n  SKIPPED ({len(r['skipped'])}):")
             for slug, why in r["skipped"]:
                 print(f"    - {slug}: {why}")
+        if r["held"]:
+            print(f"\n  HELD ({len(r['held'])}) -- guessed address, not queued. "
+                  "Confirm the address (set `email:`) or pass --include-pattern.")
     elif a.stage == "gmail":
         return stage_gmail(a.dry_run, a.limit, gate=not a.no_gate)
     elif a.stage == "sync":

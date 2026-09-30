@@ -33,6 +33,7 @@ headline: "Who holds the servicing call when a pool breaks"
 template: "md-t3"
 queued_at: "2026-09-15"
 gmail_draft_at: "2026-09-15"
+email_bounced: "micheal.brown@jpmorgan.com 2026-09-21 (550 User unknown)"
 ---
 
 # Micheal Brown
