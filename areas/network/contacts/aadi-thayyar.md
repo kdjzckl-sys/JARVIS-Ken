@@ -11,9 +11,9 @@ how_met: cold
 status: cold
 source: kenneth-sheet
 sourced: 2026-09-15
-first_touch: ""
+first_touch: 2026-09-21
 planned_first_touch: "2026-10-06"
-last_touch: ""
+last_touch: 2026-09-21
 next_touch: "2026-10-06"
 priority: high
 pirate_overlap: false
@@ -95,3 +95,6 @@ If neither is yours, one line pointing me elsewhere is plenty.
 
 **Gate:** cleared `os/career/outreach` on 2026-09-22 as part of a 35-message batch (mean boilerplate share 5.1%).
 
+## Touchpoints
+
+- 2026-09-21 - **First touch SENT** by Kenneth (email, "Loyola College Laila"). Read back from Gmail Sent by `bin/network/mail_sync.py`.

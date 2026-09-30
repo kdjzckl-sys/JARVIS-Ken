@@ -128,6 +128,10 @@ def fact_text(fm: dict, body: str) -> str:
     for head, txt in sections(body).items():
         if head.startswith(FACT_SECTIONS):
             parts.append(txt)
+    # Research that extro files INSIDE a draft section as a labelled line is a fact
+    # about the contact, not draft prose ("**Personal hook:** Played boys lacrosse
+    # for Liberty HS ... Kenneth plays lacrosse." -- the Kenneth sentence drops below).
+    parts += [m.group(2) for m in re.finditer(r"\*\*(Personal hook|Anchor|Hook source):\*\*\s*([^\n]+)", body)]
     raw = re.sub(r"[*`>_]", "", "\n".join(p for p in parts if p))
     frags = re.split(r"(?<=[.!?])\s+|\n|\|", raw)
     return "\n".join(f for f in frags if f.strip() and not re.search(r"\bKenneth", f))
@@ -163,7 +167,18 @@ def firm_key(firm: str) -> str:
     f = re.sub(r"[^a-z0-9 ]", " ", f)
     f = re.sub(r"\b(llc|inc|lp|l p|co|corp|group|the|plc|na|n a|us|usa|securities|"
                r"capital markets|asset management|am|bank|chase)\b", " ", f)
-    return " ".join(f.split())
+    f = " ".join(f.split())
+    for pat, canon in FIRM_ALIASES:
+        if re.fullmatch(pat, f):
+            return canon
+    return f
+
+
+# One firm, many spellings in the LinkedIn export and the CRM.
+FIRM_ALIASES = [(r"jpmorganchase|jpmorgan|j p morgan|jp morgan|jpmorgan chase", "jpmorgan"),
+                (r"of america|bofa|bofa securities|merrill|merrill lynch", "bank of america"),
+                (r"citi|citigroup|citibank", "citi"),
+                (r"goldman sachs|goldman", "goldman sachs")]
 
 
 def tier_from_title(title: str) -> str:
@@ -222,6 +237,11 @@ def detect(fm: dict, body: str, profile: dict, known_firms: dict) -> dict:
 
     for aff in profile["affinities"]:
         m = find(aff["match"], facts)
+        # "Siena is a MAAC basketball school": a school's programme is never the
+        # person's interest (memory/project_st_personal_hook_yield).
+        if m and re.search(r"(MAAC|NCAA|Division I|Big East|conference|school's|university's)\W+(\w+\W+){0,2}$",
+                           facts[max(0, m.start() - 40):m.start()], re.I):
+            m = None
         if m:
             ev["affinity"].append({"id": aff["id"], "evidence": _snip(facts, m)})
 

@@ -11,9 +11,9 @@ how_met: "referral path — Kenneth knows Dale (former professor); see HOLD belo
 status: held
 source: kenneth-sheet
 sourced: 2026-09-15
-first_touch: ""
+first_touch: 2026-09-21
 planned_first_touch: ""   # HELD — do not cold-send; the referral is live
-last_touch: ""
+last_touch: 2026-09-21
 next_touch: "2026-10-06"  # re-decide after the ask to Dale resolves
 priority: high
 pirate_overlap: false
@@ -122,3 +122,6 @@ Where does that guess break?
 
 **Gate:** cleared `os/career/outreach` on 2026-09-22 as part of a 35-message batch (mean boilerplate share 5.1%).
 
+## Touchpoints
+
+- 2026-09-21 - **First touch SENT** by Kenneth (email, "Quick Question - Residential Structured Finance"). Read back from Gmail Sent by `bin/network/mail_sync.py`.

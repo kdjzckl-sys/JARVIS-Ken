@@ -382,11 +382,15 @@ def cmd_learn() -> None:
                     rows.append(json.loads(line))
                 except json.JSONDecodeError:
                     pass
-    sent = [r for r in rows if r.get("sent_at")]
+    # A bounced send never reached a reader, so it cannot be in a reply-rate
+    # denominator. It is counted, and it is a deliverability number instead.
+    bounced = [r for r in rows if r.get("sent_at") and r.get("bounced_at")]
+    sent = [r for r in rows if r.get("sent_at") and not r.get("bounced_at")]
     replied = [r for r in rows if r.get("replied_at")]
     print(f"LEARNING LEDGER — {ledger}")
     print(f"  outcomes recorded : {len(rows)}")
-    print(f"  sent              : {len(sent)}")
+    print(f"  bounced           : {len(bounced)}  (excluded from reply rates)")
+    print(f"  delivered         : {len(sent)}")
     print(f"  replied           : {len(replied)}")
     if not sent:
         print("\n  Nothing has been sent, so there is NOTHING TO LEARN FROM YET.")

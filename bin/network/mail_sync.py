@@ -316,7 +316,10 @@ def apply(hits: dict[str, dict], write: bool) -> dict:
                         mark_sent.write(path, text, bom)
                         mark_sent.register_outcome(
                             cid, path, text, first["date"], body=first["body"],
+                            # headline/template on the contact describe whatever is
+                            # queued NOW; this row must describe what went out.
                             extra={"source": "mail_sync", "subject": first["subject"],
+                                   "headline": first["subject"], "template": "manual-unqueued",
                                    "sent_to": first["to"], "touches": len(sends),
                                    "bounced_at": bounced[0] if bounced else None})
         if bounced:

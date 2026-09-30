@@ -11,8 +11,8 @@ The claude.ai Gmail connector is NOT Kenneth's mailbox (it reads stan34657@gmail
 |---|---|---|---|---|---|---|
 | 2026-01-02/06 "Introduction - Kenneth Lionel" | 41 | 143 | **96%** | 9 | 1 (decline) | 0 |
 | 2026-01-13 "Quick Call? / Coffee Chat?" | 7 | 159 | 65% | 0 | 0 | 0 |
-| 2026-09-21 JPM (hybrid-format precursors) | 2 | 86 | n/a | 0 hard | 0 | 0 |
-| **total** | **50** | | | **9 (18%)** | **1 / 41 delivered** | **0** |
+| 2026-09-21 JPM (hybrid-format precursors) | 2 | 86 | n/a | 1 (micheal.brown: 550 User unknown, notice was in Spam) | 0 | 0 |
+| **total** | **50** | | | **10 (20%)** | **1 / 40 delivered** | **0** |
 
 Follow-ups sent across all 50: **0.**
 
