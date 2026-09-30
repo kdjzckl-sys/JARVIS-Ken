@@ -184,5 +184,61 @@ class Freeze(unittest.TestCase):
                 connect.PATHS, connect.LEARNING, bridges.CONTACTS = old
 
 
+class DailyLoop(unittest.TestCase):
+    """The background loop: queue -> extro drafts -> sheet, in a sandbox."""
+
+    def setUp(self):
+        import daily  # noqa: PLC0415
+        import datetime as dt  # noqa: PLC0415
+        self.daily, self.dt = daily, dt
+        self.tmp = tempfile.TemporaryDirectory()
+        d = Path(self.tmp.name)
+        self.saved = {k: getattr(daily, k) for k in ("OUT", "QUEUE", "SERVED", "TODAY", "DRAFTS", "DAILY")}
+        daily.OUT, daily.QUEUE, daily.SERVED = d, d / "queue.json", d / "served.jsonl"
+        daily.TODAY, daily.DRAFTS, daily.DAILY = d / "today.md", d / "drafts", d / "journal"
+        self.saved_fu = daily.due_followups
+        daily.due_followups = lambda: []
+        cdir = d / "contacts"
+        cdir.mkdir()
+        for i in range(6):
+            slug, text = contact("k%d" % i, {"name": "Known %d" % i, "status": "spoke", "firm": "F%d" % i})
+            (cdir / (slug + ".md")).write_text(text, encoding="utf-8")
+        self.rows = bridges.scan(cdir, PROFILE, graph=False)
+
+    def tearDown(self):
+        for k, v in self.saved.items():
+            setattr(self.daily, k, v)
+        self.daily.due_followups = self.saved_fu
+        self.tmp.cleanup()
+
+    def test_daily_cap_and_rotation(self):
+        day1 = self.dt.date(2026, 10, 1)
+        q1 = self.daily.build_queue(day1, self.rows)
+        self.assertEqual(len(q1["moves"]), self.daily.DAY_CAPS["report_back"])
+        self.daily.QUEUE.write_text(json.dumps(q1), encoding="utf-8")
+        self.daily.cmd_sheet(day1)
+        q2 = self.daily.build_queue(self.dt.date(2026, 10, 2), self.rows)
+        self.assertFalse({m["id"] for m in q1["moves"]} & {m["id"] for m in q2["moves"]})
+
+    def test_sheet_merges_drafts_and_keeps_the_note(self):
+        day = self.dt.date(2026, 10, 1)
+        q = self.daily.build_queue(day, self.rows)
+        self.daily.QUEUE.write_text(json.dumps(q), encoding="utf-8")
+        first = q["moves"][0]["id"]
+        self.daily.DRAFTS.mkdir()
+        (self.daily.DRAFTS / "2026-10-01.md").write_text(
+            "## %s\n\n**Channel:** LinkedIn\n\n> Hello there.\n" % first, encoding="utf-8")
+        self.daily.DAILY.mkdir()
+        note = self.daily.DAILY / "2026-10-01.md"
+        note.write_text("# 2026-10-01\n\n## Top 3\n\nmine\n", encoding="utf-8")
+        self.daily.cmd_sheet(day)
+        self.daily.cmd_sheet(day)
+        text = note.read_text(encoding="utf-8")
+        self.assertIn("mine", text)
+        self.assertEqual(text.count("JARVIS:CONNECT:END"), 1)
+        self.assertIn("> Hello there.", self.daily.TODAY.read_text(encoding="utf-8"))
+        self.assertEqual(len(connect.read_jsonl(self.daily.SERVED)), len(q["moves"]))
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=1)

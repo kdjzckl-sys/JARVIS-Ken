@@ -144,7 +144,9 @@
     "JARVIS-Agent-Kenny-Preclose",
     "JARVIS-Agent-Kenny-Close",
     "JARVIS-Agent-Kenny-Postclose",
-    "JARVIS-Agent-Kenny-Podcast"
+    "JARVIS-Agent-Kenny-Podcast",
+    "JARVIS-Connect-Queue",
+    "JARVIS-Connect-Sheet"
   ],
   "hard_rules": [
     "Kenneth submits every application himself. hunter never auto-submits, never creates an account, never automates a portal.",
@@ -170,10 +172,11 @@
       "what": "The path layer under networking. For every CRM contact and every finance-firm LinkedIn connection not yet in the CRM, the warmest honest path (known / intro / connected / institution / affinity / substance / cold), with cited evidence, and the one move that fits: report-back, named intro, hand-sent LinkedIn note, office hours, Stillman Exchange feature, give-first artifact, or an HSF invitation via pirate. A learning seam in bin/network/mark_sent.py freezes the rung at send time so outcomes can be joined by path.",
       "class": "C",
       "class_reason": "Deterministic and offline -- no model call, no key, no egress. Reads the Class A CRM and Kenneth's own LinkedIn export on disk; writes only areas/network/learning/paths.jsonl.",
-      "front_door": "/connect",
+      "front_door": "journal/daily/<date>.md CONNECT block -> areas/network/connect/today.md (background); /connect for ad-hoc reads",
       "why_career": "The north star is live recruiting conversations per week. On the tape, LinkedIn threads Kenneth opened replied 89/213 (42%) while cold email produced 0 calls from 66 delivered -- and 224 of 293 CRM files were sourced cold. This is the layer that routes work to the rungs that convert.",
       "honest_limit": "The LinkedIn rate is self-selected and mixes channel with relationship; warm paths have no recorded denominator. The ladder order is a prior from the backfill until the paths ledger reaches n>=20 per rung.",
-      "landed": "2026-09-30"
+      "landed": "2026-09-30",
+      "loop": "Background, no model: JARVIS-Connect-Queue 09:30 writes areas/network/connect/queue.json; extro's existing 10:00 pass drafts it first (bin/agents/prompts/extro-daily.md part 0) into areas/network/connect/drafts/<date>.md; JARVIS-Connect-Sheet 12:30 + 17:00 writes areas/network/connect/today.md and a CONNECT block in journal/daily/<date>.md. Installer: bin/loops/install-connect-cron.ps1. Kenneth's only step is the send."
     },
     {
       "id": "student-stock",

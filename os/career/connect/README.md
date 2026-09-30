@@ -112,6 +112,18 @@ Without those rules, "Seton Hall" matched **234 of 293** files. The calibration 
 | extro's framing | a headline read as a fact |
 | megabank intro | one JPMorgan analyst treated as an intro to all of JPMorgan |
 
+## The background loop (runs without Kenneth)
+
+| when | what | model | writes |
+|---|---|---|---|
+| 09:30 | `JARVIS-Connect-Queue` → `daily.py queue` | none | `areas/network/connect/queue.json`: today's capped moves (≤8), 14-day cooldown, due follow-ups minus bounces |
+| 10:00 | `JARVIS-Agent-Extro` (existing) drafts the queue **first**, part 0 of `bin/agents/prompts/extro-daily.md` | extro's existing route | `areas/network/connect/drafts/<date>.md`, one `## <id>` section per move; new contact files for LinkedIn people |
+| 12:30, 17:00 | `JARVIS-Connect-Sheet` → `daily.py sheet` | none | `areas/network/connect/today.md` (paste-ready send sheet) + a `JARVIS:CONNECT` block in `journal/daily/<date>.md` |
+
+Kenneth's only step is the send, and then `mark_sent.py <slug>`, which freezes the rung for `learn`. Sending stays manual by rule (CLAUDE.md §6: nothing auto-sends, LinkedIn is never automated). The daily cap exists because sends are the constraint, not drafts: 373 unsent drafts were already on file.
+
+Installer: `bin/loops/install-connect-cron.ps1` (idempotent). Log: `runtime/logs/connect-daily.log`. No new LLM spend. Extro's pass was already scheduled, and part 0 replaces half of its cold sourcing (10 people cut to 3–5).
+
 ## The learning seam
 
 `bin/network/mark_sent.py` already freezes the copy score when a send is recorded. It now also calls `connect.freeze()`, which writes the person's rung and move to `areas/network/learning/paths.jsonl` at that moment. The first freeze wins; a later one would describe a different relationship. `learn` joins this to `outcomes.jsonl` and prints per-rung reply and call rates, with the Wilson interval, or the rule of three at zero events.
