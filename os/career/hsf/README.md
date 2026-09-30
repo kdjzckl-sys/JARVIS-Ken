@@ -17,7 +17,8 @@ here, in git.
 |---|---|---|---|
 | **Intro / GBM** | `decks/gbm_intro_REFERENCE.py` | Recruit. Introduce people, structure, and the pitch. | First GBM, interest meetings, anything selling the fund |
 | **Workshop** | `workshop.py` | Teach one method to a room that will be asked to go do it. | Skills sessions, teach-ins, sector training |
-| **Keynote** | `keynote.py` | Persuade. One idea per slide, carried by type and space. | Pitches, guest-facing sessions, anything that has to land rather than instruct |
+| **Keynote** | `keynote.py` | Persuade. One idea per slide, carried by type and space. | Guest-facing sessions, anything that has to land rather than instruct |
+| **Pitchbook** | `pitchbook.py` | Read like a bank. White pages, one color, exhibits with units and sources. | Stock pitches and checkpoints: anything judged as analyst work |
 
 All three sit on `hsftheme.py` — the same 13.333×7.5 canvas, the same font-aware
 measurement helpers, the same HSF navy. Intro and Workshop share the full navy/paper/blue
@@ -97,6 +98,21 @@ UI Light is ~8% narrower than Regular at the same size, so measuring the wrong f
 every wrap count wrong.
 
 ---
+
+## What the Pitchbook template adds
+
+Derived from `learning/pitchbook/RULES.md`, which measured 191 pages of real bank board
+decks (Goldman, Morgan Stanley, J.P. Morgan, Evercore, Centerview, Lazard, Moelis, BofA)
+filed with the SEC. Rule of thumb: if it does not appear in the corpus, the template does
+not offer it. That means no dark slides, no cards, no tracked all-caps labels, no
+full-bleed photos, and one color.
+
+Archetypes: `cover` · `page` (title, grey takeaway subtitle, rule, logo, footer) ·
+`exhibit` (bold navy title over a thin rule) · `table` (native, editable, hairline rows,
+shaded subject-company row) · `bullets` (bold lead-ins) · `photos` (small captioned
+product shots, pre-cropped) · `figure` (one contained photo with caption and credit
+under it; refuses a slot outside the margins) · `source` (Source/Note block above the footer). Draft
+placeholders use banker convention `[•]`; fill-in guidance lives in the notes page.
 
 ## The talk track
 
@@ -218,6 +234,7 @@ handoff.** A clean audit is not a design review — it only proves nothing is br
 |---|---|---|---|
 | `decks/gbm_intro_REFERENCE.py` | 2026-09-10 | Intro | "Welcome to Hall Street", 27 slides. Headshot assets are NOT in this folder — they live with the round-4 scratchpad. |
 | `decks/research_101.py` | 2026-09-17 | Workshop | "How to Research a Company", 26 slides, six modules. |
+| `decks/noc_checkpoint_one.py` | 2026-09-30 | Pitchbook | Northrop Grumman first review (`NOC_First_Review.pptx`), 7 pages, plain-English titles, no program admin on slides. Placeholders for the team; filed numbers from the FY25 10-K and Q2'26 8-K. Photos on 3 of 7 pages (p2 Webb at Redondo Beach, p3 four programs, p5 B-21), above the corpus's 1% at Kenneth's ask; all public domain or CC BY, credits and URLs in the script docstring. |
 | `decks/research_101_keynote.py` | 2026-09-17 | Keynote | The same session, same numbers, 38 slides. Content held constant on purpose — a template comparison is only readable if the content does not move. |
 
 ### research_101 sourcing

@@ -1,2 +1,4 @@
 __pycache__/
 *.pyc
+# pitchbook._crop() cache, regenerated on build
+*_crop[0-9]*.*

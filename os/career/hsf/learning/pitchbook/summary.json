@@ -1,0 +1,186 @@
+{
+ "corpus": {
+  "pages": 191,
+  "dark_bg_share": 0.04,
+  "median_accent_hues": 1,
+  "pages_with_photo(>10%)": 0.01,
+  "median_ink": 0.215,
+  "median_words_body": 219.0,
+  "source_line_share_body": 0.6,
+  "note_share_body": 0.41,
+  "units_line_share_body": 0.23,
+  "em_dashes_per_body_page": 0.03,
+  "top_accent_colors": [
+   [
+    "203A6D",
+    16
+   ],
+   [
+    "013D79",
+    16
+   ],
+   [
+    "0067A4",
+    12
+   ],
+   [
+    "032169",
+    8
+   ],
+   [
+    "232D68",
+    7
+   ],
+   [
+    "7399C6",
+    4
+   ],
+   [
+    "FEFF99",
+    4
+   ],
+   [
+    "01437E",
+    4
+   ],
+   [
+    "113F35",
+    3
+   ],
+   [
+    "305078",
+    3
+   ],
+   [
+    "1F396C",
+    2
+   ],
+   [
+    "AC0000",
+    2
+   ]
+  ]
+ },
+ "decks": {
+  "goldman_covetrus_2022": {
+   "pages": 8,
+   "dark_bg_share": 0.12,
+   "median_accent_hues": 0.0,
+   "pages_with_photo(>10%)": 0.0,
+   "median_ink": 0.251,
+   "median_words_body": 87.5,
+   "source_line_share_body": 0.0,
+   "note_share_body": 0.0,
+   "units_line_share_body": 0.0,
+   "em_dashes_per_body_page": 0.0
+  },
+  "lazard_covetrus_2022": {
+   "pages": 38,
+   "dark_bg_share": 0.0,
+   "median_accent_hues": 1.0,
+   "pages_with_photo(>10%)": 0.0,
+   "median_ink": 0.2,
+   "median_words_body": 209.0,
+   "source_line_share_body": 0.87,
+   "note_share_body": 0.4,
+   "units_line_share_body": 0.43,
+   "em_dashes_per_body_page": 0.0
+  },
+  "morganstanley_manitex_2024": {
+   "pages": 13,
+   "dark_bg_share": 0.23,
+   "median_accent_hues": 1,
+   "pages_with_photo(>10%)": 0.0,
+   "median_ink": 0.252,
+   "median_words_body": 186.5,
+   "source_line_share_body": 0.38,
+   "note_share_body": 0.38,
+   "units_line_share_body": 0.0,
+   "em_dashes_per_body_page": 0.5
+  },
+  "jpmorgan_inovalon_2021": {
+   "pages": 18,
+   "dark_bg_share": 0.06,
+   "median_accent_hues": 5.5,
+   "pages_with_photo(>10%)": 0.0,
+   "median_ink": 0.331,
+   "median_words_body": 268,
+   "source_line_share_body": 0.38,
+   "note_share_body": 0.31,
+   "units_line_share_body": 0.23,
+   "em_dashes_per_body_page": 0.0
+  },
+  "evercore_continental_2022": {
+   "pages": 21,
+   "dark_bg_share": 0.0,
+   "median_accent_hues": 0,
+   "pages_with_photo(>10%)": 0.05,
+   "median_ink": 0.252,
+   "median_words_body": 388.0,
+   "source_line_share_body": 0.78,
+   "note_share_body": 0.28,
+   "units_line_share_body": 0.72,
+   "em_dashes_per_body_page": 0.0
+  },
+  "centerview_wba_2025": {
+   "pages": 14,
+   "dark_bg_share": 0.0,
+   "median_accent_hues": 0.0,
+   "pages_with_photo(>10%)": 0.0,
+   "median_ink": 0.165,
+   "median_words_body": 255,
+   "source_line_share_body": 0.2,
+   "note_share_body": 0.6,
+   "units_line_share_body": 0.0,
+   "em_dashes_per_body_page": 0.0
+  },
+  "centerview_endeavor_2024": {
+   "pages": 24,
+   "dark_bg_share": 0.0,
+   "median_accent_hues": 0.0,
+   "pages_with_photo(>10%)": 0.0,
+   "median_ink": 0.225,
+   "median_words_body": 123.5,
+   "source_line_share_body": 0.71,
+   "note_share_body": 0.62,
+   "units_line_share_body": 0.0,
+   "em_dashes_per_body_page": 0.0
+  },
+  "moelis_astra_2024": {
+   "pages": 22,
+   "dark_bg_share": 0.05,
+   "median_accent_hues": 1.0,
+   "pages_with_photo(>10%)": 0.0,
+   "median_ink": 0.178,
+   "median_words_body": 401.0,
+   "source_line_share_body": 0.5,
+   "note_share_body": 0.5,
+   "units_line_share_body": 0.0,
+   "em_dashes_per_body_page": 0.0
+  },
+  "bofa_sisecam_2023": {
+   "pages": 30,
+   "dark_bg_share": 0.03,
+   "median_accent_hues": 1.0,
+   "pages_with_photo(>10%)": 0.0,
+   "median_ink": 0.214,
+   "median_words_body": 280,
+   "source_line_share_body": 0.57,
+   "note_share_body": 0.39,
+   "units_line_share_body": 0.17,
+   "em_dashes_per_body_page": 0.0
+  },
+  "goldman_janus_2026": {
+   "pages": 3,
+   "dark_bg_share": 0.0,
+   "median_accent_hues": 0,
+   "pages_with_photo(>10%)": 0.0,
+   "median_ink": 0.245,
+   "median_words_body": 369,
+   "source_line_share_body": 0.33,
+   "note_share_body": 0.33,
+   "units_line_share_body": 0.0,
+   "em_dashes_per_body_page": 0.0
+  }
+ }
+}
