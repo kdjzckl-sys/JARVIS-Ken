@@ -140,6 +140,16 @@ def register_outcome(cid: str, path: Path, text: str, date: str,
     except Exception as exc:  # noqa: BLE001
         print(f"  [outreach-lab] no frozen score for {cid}: {exc}")
 
+    # And the PATH it went down (known / intro / connected / institution / ...).
+    # The copy score says what kind of message; the rung says what kind of
+    # relationship. os/career/connect/learn joins outcomes on this. Never raises.
+    try:
+        sys.path.insert(0, str(REPO / "os" / "career" / "connect"))
+        import connect  # noqa: PLC0415
+        connect.freeze([cid], date)
+    except Exception as exc:  # noqa: BLE001
+        print(f"  [connect] no frozen rung for {cid}: {exc}")
+
 
 def main() -> int:
     ap = argparse.ArgumentParser()

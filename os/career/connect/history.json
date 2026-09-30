@@ -3,18 +3,38 @@
   "source": "os/career/outreach/sent-history-2026-09-30.md",
   "recorded": "2026-09-30",
   "cold": {
-    "finance": {"sent": 50, "bounced": 9, "delivered": 41, "replies": 1, "calls": 0,
-                "note": "Jan 2026 batch median 5-gram boilerplate 96%; the one reply was a decline from a senior-only firm. Follow-ups sent: 0."},
-    "auctus":  {"sent": 44, "bounced": 18, "delivered": 26, "replies": 3, "calls": 0,
-                "note": "The one Auctus call (MerchantFlow) came through a named intro with the introducer cc'd. It is counted under warm, not here."}
+    "finance": {
+      "sent": 50,
+      "bounced": 10,
+      "delivered": 40,
+      "replies": 1,
+      "calls": 0,
+      "note": "Jan 2026 batch median 5-gram boilerplate 96%; the one reply was a decline from a senior-only firm. Follow-ups sent: 0. Corrected 2026-09-30 by mail_sync: one 2026-09-21 JPM send hard-bounced (550 User unknown; the notice sat in Spam)."
+    },
+    "auctus": {
+      "sent": 44,
+      "bounced": 18,
+      "delivered": 26,
+      "replies": 3,
+      "calls": 0,
+      "note": "The one Auctus call (MerchantFlow) came through a named intro with the introducer cc'd. It is counted under warm, not here."
+    }
   },
   "warm": {
     "booked_calls": 1,
     "replies": 1,
     "denominator": null,
     "events": [
-      {"what": "MerchantFlow booked call", "path": "intro", "via": "named intro, introducer cc'd"},
-      {"what": "Corcoran reply", "path": "met_in_person", "via": "met in person before the email"}
+      {
+        "what": "MerchantFlow booked call",
+        "path": "intro",
+        "via": "named intro, introducer cc'd"
+      },
+      {
+        "what": "Corcoran reply",
+        "path": "met_in_person",
+        "via": "met in person before the email"
+      }
     ],
     "quote": "Every call on record came from a warm path (in-person meeting, named intro)."
   }

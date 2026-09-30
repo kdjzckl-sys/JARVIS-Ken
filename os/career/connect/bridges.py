@@ -11,7 +11,7 @@ mail. The ladder, warmest first:
                    referral path is on file -> ask for the intro
     2 connected    already a LinkedIn 1st-degree connection; never messaged or
                    no reply yet. Kenneth-opened LinkedIn threads replied 89/213
-                   (42%) against 4/67 delivered cold emails -- the channel he
+                   (42%) against 4/66 delivered cold emails -- the channel he
                    already owns is the one that works
     3 institution  a shared institution in THEIR record (Seton Hall alum or
                    faculty, the Hall Street Fund, Acquisition Network)
@@ -23,7 +23,7 @@ mail. The ladder, warmest first:
 
 WHY A LADDER AND NOT A SCORE BLEND
   On the tape (sent-history-2026-09-30 + the LinkedIn export), every call and
-  meeting came from rungs 0-2 and cold email produced 0 calls from 67 delivered.
+  meeting came from rungs 0-2 and cold email produced 0 calls from 66 delivered.
   A blended score lets a pretty cold message outrank an ugly warm one. The rung
   decides the order; the other factors only sort within a rung.
 
