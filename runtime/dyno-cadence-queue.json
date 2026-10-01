@@ -19119,136 +19119,6 @@
   "updated": "2026-09-21"
  },
  {
-  "id": "fleetwood-realty",
-  "title": "Fleetwood Realty",
-  "subtitle": "Linda Rose \u00b7 Principal Broker / Owner",
-  "stage": "sourced",
-  "acv": null,
-  "next_action": "Work / contact",
-  "next_touch": "",
-  "source": "bmw:2026-09-28-njny-real-estate",
-  "priority": null,
-  "qual": {
-   "fit": 48,
-   "intent": 0,
-   "score": 48,
-   "band": "warm",
-   "checklist": {
-    "budget": false,
-    "authority": true,
-    "need": true,
-    "timeline": false
-   },
-   "disqualified": false,
-   "reason": ""
-  },
-  "channels": {
-   "email": "LRose@fleetwoodrealty.com",
-   "phone": "(914) 447-2975",
-   "linkedin": "https://www.linkedin.com/in/linda-rose-31908a21/"
-  },
-  "notes": "Cell and email are both printed next to 'LINDA ROSE Principal Broker' on fleetwoodrealty.com. Office (914) 664-5000. 19 W Grand St, Mount Vernon NY 10552. NY DOS: Fleetwood Realty LLC broker licence 49RO0945226 in her name. Owned since May 2000 and established 1988. The office is in ZIP 10552 (the covered ZIP is 10550), so the firm's Mount Vernon rental book, not its office, is what's exposed. \u00b7 Signal: NYS Lead Rental Registry: Westchester County press release (2026-08-12) tells landlords in Mount Vernon to register every pre-1980 2+ unit rental at Lead Safe NY and pass a lead inspection (visual + dust wipe) every three years; covered ZIPs are Mount Vernon 10550, New Rochelle 10801, Yonkers 10701/10705. The firm lists its own rental complexes (Lindenview Terrace) and Linda Rose ran co-op conversions of rental buildings in lower Westchester. (2026-08-12) \u00b7 BMW fit 5 / signal 4 / reach 5 \u00b7 Mount Vernon, NY",
-  "created": "2026-09-29",
-  "updated": "2026-09-29"
- },
- {
-  "id": "double-c-realty",
-  "title": "Double C Realty",
-  "subtitle": "Carmela Ceraolo \u00b7 Broker/Owner",
-  "stage": "sourced",
-  "acv": null,
-  "next_action": "Work / contact",
-  "next_touch": "",
-  "source": "bmw:2026-09-28-njny-real-estate",
-  "priority": null,
-  "qual": {
-   "fit": 40,
-   "intent": 0,
-   "score": 40,
-   "band": "warm",
-   "checklist": {
-    "budget": false,
-    "authority": true,
-    "need": true,
-    "timeline": false
-   },
-   "disqualified": false,
-   "reason": ""
-  },
-  "channels": {
-   "email": "doublecrealty@aol.com",
-   "phone": "(914) 776-1670",
-   "linkedin": "https://www.linkedin.com/in/carmela-ceraolo-8a208689"
-  },
-  "notes": "doublecrealty.com lists 'Carmela Ceraolo Broker/Owner 914-776-1670', which is the office line. A cell (914) 525-9821 appears only in a search-engine snippet and is NOT confirmed on a first-party page, so it was not shipped. The email is the firm's generic address. 1075 Yonkers Ave, Yonkers NY 10704. NY DOS: Double C Realty corporate broker 31CE0831895. In business 20+ years. \u00b7 Signal: NYS Lead Rental Registry: Westchester County press release (2026-08-12) tells landlords in Yonkers to register every pre-1980 2+ unit rental at Lead Safe NY and pass a lead inspection (visual + dust wipe) every three years; covered ZIPs are Mount Vernon 10550, New Rochelle 10801, Yonkers 10701/10705. The firm runs MLS Rentals + Office Rentals tabs and farms Yonkers, the Bronx and Westchester. (2026-08-12) \u00b7 BMW fit 4 / signal 4 / reach 4 \u00b7 Yonkers, NY",
-  "created": "2026-09-29",
-  "updated": "2026-09-29"
- },
- {
-  "id": "shaw-properties",
-  "title": "Shaw Properties",
-  "subtitle": "Duwayne Shaw \u00b7 Broker, Owner",
-  "stage": "sourced",
-  "acv": null,
-  "next_action": "Work / contact",
-  "next_touch": "",
-  "source": "bmw:2026-09-28-njny-real-estate",
-  "priority": null,
-  "qual": {
-   "fit": 40,
-   "intent": 0,
-   "score": 40,
-   "band": "warm",
-   "checklist": {
-    "budget": false,
-    "authority": true,
-    "need": true,
-    "timeline": false
-   },
-   "disqualified": false,
-   "reason": ""
-  },
-  "channels": {
-   "email": "shawsold@gmail.com",
-   "phone": "(914) 377-2371"
-  },
-  "notes": "shawmetro.com/team: 'Duwayne Shaw License #37SH1038306 Broker, Owner (914) 377-2371'. The same number is the firm contact line, so it is marked main-line. Email decoded from the page's Cloudflare-protected mailto next to his entry; the firm generic is info@shawmetro.com. 381 McLean Ave, Yonkers NY 10705. Former Coldwell Banker franchisee, now independent: confirm that before pitching. \u00b7 Signal: NYS Lead Rental Registry: Westchester County press release (2026-08-12) tells landlords in Yonkers to register every pre-1980 2+ unit rental at Lead Safe NY and pass a lead inspection (visual + dust wipe) every three years; covered ZIPs are Mount Vernon 10550, New Rochelle 10801, Yonkers 10701/10705. The office itself sits in covered ZIP 10705. (2026-08-12) \u00b7 BMW fit 4 / signal 4 / reach 4 \u00b7 Yonkers, NY",
-  "created": "2026-09-29",
-  "updated": "2026-09-29"
- },
- {
-  "id": "dalling-dalling-real-estate-inc",
-  "title": "Dalling & Dalling Real Estate Inc",
-  "subtitle": "Trevor Dalling \u00b7 Broker / Founder",
-  "stage": "sourced",
-  "acv": null,
-  "next_action": "Work / contact",
-  "next_touch": "",
-  "source": "bmw:2026-09-28-njny-real-estate",
-  "priority": null,
-  "qual": {
-   "fit": 36,
-   "intent": 0,
-   "score": 36,
-   "band": "cold",
-   "checklist": {
-    "budget": false,
-    "authority": true,
-    "need": true,
-    "timeline": false
-   },
-   "disqualified": false,
-   "reason": ""
-  },
-  "channels": {
-   "email": "dallingrealestate@gmail.com",
-   "phone": "(914) 525-2777"
-  },
-  "notes": "dallingrealestate.com/agent/trevor-dalling: MOBILE (914)-525-2777, licence 10311207168 (matches the NY DOS corporate-broker licence). Office (914) 663-9780. 136 Stevens Ave, Mount Vernon NY 10550. Est. 1993. At the 8-licensee floor; rental volume unconfirmed. \u00b7 Signal: NYS Lead Rental Registry: Westchester County press release (2026-08-12) tells landlords in Mount Vernon to register every pre-1980 2+ unit rental at Lead Safe NY and pass a lead inspection (visual + dust wipe) every three years; covered ZIPs are Mount Vernon 10550, New Rochelle 10801, Yonkers 10701/10705. The office is in covered ZIP 10550. The firm works REO, short-sale and investor buyers, so it touches pre-1980 multifamily. (2026-08-12) \u00b7 BMW fit 3 / signal 4 / reach 5 \u00b7 Mount Vernon, NY",
-  "created": "2026-09-29",
-  "updated": "2026-09-29"
- },
- {
   "id": "jane-mosello-real-estate",
   "title": "Jane Mosello Real Estate",
   "subtitle": "Jane Mosello \u00b7 Owner / Broker",
@@ -19311,166 +19181,6 @@
   "updated": "2026-09-29"
  },
  {
-  "id": "joncar-realty-inc",
-  "title": "JonCar Realty Inc",
-  "subtitle": "Jonathan Miller \u00b7 Principal Broker",
-  "stage": "sourced",
-  "acv": null,
-  "next_action": "Work / contact",
-  "next_touch": "",
-  "source": "bmw:2026-09-28-njny-real-estate",
-  "priority": null,
-  "qual": {
-   "fit": 44,
-   "intent": 0,
-   "score": 44,
-   "band": "warm",
-   "checklist": {
-    "budget": false,
-    "authority": true,
-    "need": true,
-    "timeline": false
-   },
-   "disqualified": false,
-   "reason": ""
-  },
-  "channels": {
-   "email": "joncarrealty@yahoo.com",
-   "phone": "(845) 453-8049"
-  },
-  "notes": "joncarrealty.com/agents/jonathan-miller: '845.453.8049 845.831.3331 ... Principal Broker', specialties Property Management and Landlord. The email is shown obfuscated as joncarrealty(at)yahoo(dotted)com. NY DOS: Joncar Realty Inc corporate broker 31MI0887079. 451 Main St, Beacon NY 12508. Beacon is NOT a lead-registry community; GCE predates 2026, so timing is weak. \u00b7 Signal: City of Beacon is a Good Cause Eviction opt-in (345% FMR threshold) in DHCR's notice updated 2026-05-04. Landlords there need a stated good cause to evict or refuse renewal and face the rent-increase cap. The firm lists Property Management and Landlord as specialties. (2026-05-04) \u00b7 BMW fit 5 / signal 2 / reach 5 \u00b7 Beacon, NY",
-  "created": "2026-09-29",
-  "updated": "2026-09-29"
- },
- {
-  "id": "artisan-realty-inc",
-  "title": "Artisan Realty Inc",
-  "subtitle": "Erin Connolly-Mathes \u00b7 Broker/Owner",
-  "stage": "sourced",
-  "acv": null,
-  "next_action": "Work / contact",
-  "next_touch": "",
-  "source": "bmw:2026-09-28-njny-real-estate",
-  "priority": null,
-  "qual": {
-   "fit": 34,
-   "intent": 0,
-   "score": 34,
-   "band": "cold",
-   "checklist": {
-    "budget": false,
-    "authority": true,
-    "need": true,
-    "timeline": true
-   },
-   "disqualified": false,
-   "reason": ""
-  },
-  "channels": {
-   "phone": "(845) 721-2058",
-   "linkedin": "https://www.linkedin.com/in/erin-connolly-artisanrealty/"
-  },
-  "notes": "artisanrealtyny.com agent page: 'Erin Connolly - BROKER/ OWNER ... Cell 845-721-2058', office 845-668-9045. The site nav shows 'We're Hiring' (undated). NY DOS lists the broker as CONNOLLY-MATHES ERIN K (licence exp. 2028-06-08); she trades as Erin Connolly. Since 1996, with a property-management and appraisal background. At the 8-licensee floor. The signal is a pending draft: confirm adoption before leading with it. No email. \u00b7 Signal: Town of Stony Point draft Local Law adding Ch. 162 Property Rental Registration (draft dated 2026-08-31, released for public comment and NOT yet adopted). It requires a certificate of registration and inspection for every rental unit, and any owner who does not live or keep an office in Rockland County must designate a local managing agent. Fines run $500-$1,000 on a first offense up to $3,000-$5,000 on a third, and units cannot be offered for rent after day 60. Artisan is the in-town brokerage. (2026-08-31) \u00b7 BMW fit 3 / signal 4 / reach 4 \u00b7 Stony Point, NY",
-  "created": "2026-09-29",
-  "updated": "2026-09-29"
- },
- {
-  "id": "kfortuna-all-aspects-realty",
-  "title": "KFortuna All Aspects Realty",
-  "subtitle": "Shawn Pitcher \u00b7 Broker / Owner",
-  "stage": "sourced",
-  "acv": null,
-  "next_action": "Work / contact",
-  "next_touch": "",
-  "source": "bmw:2026-09-28-njny-real-estate",
-  "priority": null,
-  "qual": {
-   "fit": 38,
-   "intent": 0,
-   "score": 38,
-   "band": "cold",
-   "checklist": {
-    "budget": false,
-    "authority": true,
-    "need": true,
-    "timeline": false
-   },
-   "disqualified": false,
-   "reason": ""
-  },
-  "channels": {
-   "phone": "(845) 453-6486",
-   "linkedin": "https://www.linkedin.com/in/shawn-pitcher-370a1a16"
-  },
-  "notes": "The firm's own site title carries 'Shawn Pitcher | Poughkeepsie, NY Real Estate | 845-453-6486'; a directory lists main 845-867-4046. NY DOS: KFortuna All Aspects Realty corporate broker 10311208201, 21 Davis Ave, Poughkeepsie NY 12603. It shares the KFortuna name with Kevin Fortuna's separate KFortuna Realty Referrals Inc (Fishkill) and a Georgia affiliate, so confirm it is independently owned before pitching. No email. \u00b7 Signal: City of Poughkeepsie (ZIP 12601) is a NYS Lead Rental Registry community. Dutchess County's program page says pre-1980 2+ unit rentals must register and renew a lead-safety certificate with inspection every three years. Poughkeepsie is also a Good Cause Eviction opt-in in DHCR's notice updated 2026-05-04. (2026-05-04) \u00b7 BMW fit 4 / signal 3 / reach 4 \u00b7 Poughkeepsie, NY",
-  "created": "2026-09-29",
-  "updated": "2026-09-29"
- },
- {
-  "id": "berardi-realty",
-  "title": "Berardi Realty",
-  "subtitle": "Greg Berardi \u00b7 Broker / Owner",
-  "stage": "sourced",
-  "acv": null,
-  "next_action": "Work / contact",
-  "next_touch": "",
-  "source": "bmw:2026-09-28-njny-real-estate",
-  "priority": null,
-  "qual": {
-   "fit": 38,
-   "intent": 0,
-   "score": 38,
-   "band": "cold",
-   "checklist": {
-    "budget": false,
-    "authority": true,
-    "need": true,
-    "timeline": false
-   },
-   "disqualified": false,
-   "reason": ""
-  },
-  "channels": {
-   "email": "gregberardi@berardirealty.com",
-   "phone": "(845) 201-1111"
-  },
-  "notes": "berardirealty.com/agents/greg-berardi: 'Greg Berardi Broker | Owner ... Primary Phone (845) 201-1111 ... License Number #10991234246'. The same number is the firm's contact line, hence main-line. Email decoded from the page's Cloudflare-protected mailto. NY DOS: Berardi Realty corporate broker 10311209045. 389 Washington Ave, Kingston NY 12401. Opened March 2021 after 24 years at Win Morrison Realty. \u00b7 Signal: City of Kingston is a NYS Lead Rental Registry community (2+ unit pre-1980 rentals, lead certificate every 3 years from 2026) and a Good Cause Eviction opt-in at a 300% FMR threshold (DHCR notice updated 2026-05-04). The firm lists Residential Rentals and Commercial Rentals. (2026-05-04) \u00b7 BMW fit 4 / signal 3 / reach 4 \u00b7 Kingston, NY",
-  "created": "2026-09-29",
-  "updated": "2026-09-29"
- },
- {
-  "id": "first-flag-realty-inc",
-  "title": "First Flag Realty Inc",
-  "subtitle": "John Varghese \u00b7 Broker / Principal",
-  "stage": "sourced",
-  "acv": null,
-  "next_action": "Work / contact",
-  "next_touch": "",
-  "source": "bmw:2026-09-28-njny-real-estate",
-  "priority": null,
-  "qual": {
-   "fit": 38,
-   "intent": 0,
-   "score": 38,
-   "band": "cold",
-   "checklist": {
-    "budget": false,
-    "authority": true,
-    "need": true,
-    "timeline": false
-   },
-   "disqualified": false,
-   "reason": ""
-  },
-  "channels": {
-   "phone": "(347) 247-2011",
-   "linkedin": "https://www.linkedin.com/in/john-varghese-11a578190"
-  },
-  "notes": "VLS broker page (vlshomes.com/brokers/FIFL): 'John Varghese Broker 516-673-4388 x105 347-247-2011'. NY DOS: First Flag Realty Inc corporate broker 31VA0977103, 1315 Jericho Tpke, New Hyde Park NY 11040. That address is on Jericho Tpke and may sit outside the incorporated Village, so the signal hits the village rentals the firm farms, not necessarily its office. No email (ZoomInfo shows a masked j***@firstflagrealty.com, which was not shipped). \u00b7 Signal: Village of New Hyde Park L.L. 4-2026 and L.L. 5-2026, both passed 2026-08-20. L.L. 4 bars any rental occupancy permit for a transient rental property. L.L. 5 makes every rental occupancy permit a one-year permit renewable annually with re-inspection against s.196-8, so every rental in the village now carries an annual renewal cycle. (2026-08-20) \u00b7 BMW fit 4 / signal 3 / reach 4 \u00b7 New Hyde Park, NY",
-  "created": "2026-09-29",
-  "updated": "2026-09-29"
- },
- {
   "id": "mcniff-real-estate-ltd",
   "title": "McNiff Real Estate Ltd",
   "subtitle": "Edwin McNiff Jr. \u00b7 Owner / Broker (2nd generation)",
@@ -19498,39 +19208,6 @@
    "phone": "(845) 473-4240"
   },
   "notes": "The phone is on mcniffrealestate.com/contact. NY DOS: McNiff Real Estate Ltd corporate broker 10311209184, holder MCNIFF EDWIN J, 823 Main St, Poughkeepsie NY 12603. Established 1978. A gmail address appears in a search snippet but not on a first-party page, so it was not shipped. \u00b7 Signal: City of Poughkeepsie (12601) NYS Lead Rental Registry community: pre-1980 2+ unit rentals register and renew a lead-safety certificate every three years (Dutchess County program). Also a Good Cause Eviction opt-in (DHCR notice updated 2026-05-04). The firm's site says it helps clients 'buy, sell, and rent residential and commercial property across Poughkeepsie'. (2026-05-04) \u00b7 BMW fit 4 / signal 3 / reach 3 \u00b7 Poughkeepsie, NY",
-  "created": "2026-09-29",
-  "updated": "2026-09-29"
- },
- {
-  "id": "amodio-real-estate-and-properties-llc",
-  "title": "Amodio Real Estate and Properties LLC",
-  "subtitle": "Eliana Amodio \u00b7 Broker / Owner",
-  "stage": "sourced",
-  "acv": null,
-  "next_action": "Work / contact",
-  "next_touch": "",
-  "source": "bmw:2026-09-28-njny-real-estate",
-  "priority": null,
-  "qual": {
-   "fit": 32,
-   "intent": 0,
-   "score": 32,
-   "band": "cold",
-   "checklist": {
-    "budget": false,
-    "authority": true,
-    "need": true,
-    "timeline": false
-   },
-   "disqualified": false,
-   "reason": ""
-  },
-  "channels": {
-   "email": "amodiorealestate@gmail.com",
-   "phone": "(845) 514-2669",
-   "instagram": "@hudsonvalley_realestate"
-  },
-  "notes": "Phone and email are both on amodiorealestate.com. NY DOS: Amodio Real Estate and Properties LLC, LLC broker 10491210737 in her name, 325 Wall St, Kingston NY 12401. Her Instagram is titled 'Eliana Amodio (@hudsonvalley_realestate) Kingston, NY'. A (561) Florida cell appears on aggregators and was not shipped. Rental volume unconfirmed. \u00b7 Signal: City of Kingston is a NYS Lead Rental Registry community (lead certificate every 3 years from 2026) and a Good Cause Eviction opt-in at a 300% FMR threshold (DHCR notice updated 2026-05-04). (2026-05-04) \u00b7 BMW fit 3 / signal 3 / reach 4 \u00b7 Kingston, NY",
   "created": "2026-09-29",
   "updated": "2026-09-29"
  },
@@ -19564,5 +19241,567 @@
   "notes": "The phone is on connierealestategroup.com (home + contact pages); the Jackson Heights office is (718) 709-0504. NY DOS: Connie Francisco Real Estate Group, LLC broker 10491212291 in her name, 1019 Jericho Tpke, New Hyde Park NY 11040. One aggregator still calls her a 'licensed salesperson'; the DOS roster (pulled today) is primary and shows the broker licence. A gmail address appears only in a search snippet and was not shipped. \u00b7 Signal: Village of New Hyde Park L.L. 4-2026 (no rental occupancy permit for transient rentals) and L.L. 5-2026 (rental occupancy permits now one-year, renewable annually with re-inspection), both passed 2026-08-20. (2026-08-20) \u00b7 BMW fit 4 / signal 3 / reach 3 \u00b7 New Hyde Park, NY",
   "created": "2026-09-29",
   "updated": "2026-09-29"
+ },
+ {
+  "id": "impact-real-estate-management",
+  "title": "Impact Real Estate Management",
+  "subtitle": "Gregory Cohen \u00b7 President",
+  "stage": "sourced",
+  "acv": null,
+  "next_action": "Work / contact",
+  "next_touch": "",
+  "source": "bmw:2026-09-29-nyc-residential-pm",
+  "priority": null,
+  "qual": {
+   "fit": 46,
+   "intent": 0,
+   "score": 46,
+   "band": "warm",
+   "checklist": {
+    "budget": false,
+    "authority": true,
+    "need": true,
+    "timeline": false
+   },
+   "disqualified": false,
+   "reason": ""
+  },
+  "channels": {
+   "phone": "(718) 898-0190"
+  },
+  "notes": "Firm site impactremgt.com lists 30-30 Northern Blvd Suite 402, LIC, the same as the HPD agent business address, so the identity is resolved. The site's main line is (877) 898-0190; (718) 898-0190 is on Habitat. DM corroborated by Habitat resource page + Cooperator profile (Cooperator is dated). Principal Stuart Halper is the alternate. HPD agent contacts George Schatiloff and Felicia Hampton are likely staff. Generic info@impactremgt.com. Co-op/condo/rental fee manager since 1997. (no DM email found) \u00b7 Signal: NYC HPD: the firm is managing agent of record on 28 buildings; 21 of them have a registration that expired 1-3 years ago (ended 2023-09-01 to 2025-09-01) and was not renewed. Under MDL s.325 an unregistered building cannot recover rent in a nonpayment case until it re-registers. Examples: 189-30 37 AVENUE, Queens NY 11358 (reg 430371, ended 2025-09-01); 87-02 57 AVENUE, Queens NY 11373 (reg 422409, ended 2024-09-30). (2025-09-01) \u00b7 BMW fit 5 / signal 5 / reach 3 \u00b7 Long Island City, NY",
+  "created": "2026-09-29",
+  "updated": "2026-09-29"
+ },
+ {
+  "id": "tkr-property-services-inc",
+  "title": "TKR Property Services, Inc.",
+  "subtitle": "Howard L. Mandel \u00b7 President",
+  "stage": "sourced",
+  "acv": null,
+  "next_action": "Work / contact",
+  "next_touch": "",
+  "source": "bmw:2026-09-29-nyc-residential-pm",
+  "priority": null,
+  "qual": {
+   "fit": 46,
+   "intent": 0,
+   "score": 46,
+   "band": "warm",
+   "checklist": {
+    "budget": false,
+    "authority": true,
+    "need": true,
+    "timeline": false
+   },
+   "disqualified": false,
+   "reason": ""
+  },
+  "channels": {
+   "phone": "(718) 788-7900"
+  },
+  "notes": "9920 4th Ave, Brooklyn 11209. President per Habitat management roundtable. NY DOS corporate broker licence for TKR Property Services is in his name. Second office line (718) 788-7880. A search snippet names Marc Kurs as President (unconfirmed); HPD contact Jordan Kurs may be family. Stack: Concierge Plus portal + ClickPay. Generic info@tkrmgmt.com. (no DM email found) \u00b7 Signal: NYC HPD: the firm is managing agent of record on 90 buildings; 13 of them have a registration that expired 1-3 years ago (ended 2023-09-01 to 2025-09-01) and was not renewed (16 expired >1yr in total). Under MDL s.325 an unregistered building cannot recover rent in a nonpayment case until it re-registers. Examples: 3178 NOSTRAND AVENUE, Brooklyn NY 11229 (reg 365550, ended 2025-09-01); 53 BOERUM PLACE, Brooklyn NY 11201 (reg 378887, ended 2025-09-01). (2025-09-01) \u00b7 BMW fit 5 / signal 5 / reach 3 \u00b7 Brooklyn, NY",
+  "created": "2026-09-29",
+  "updated": "2026-09-29"
+ },
+ {
+  "id": "harlem-property-management",
+  "title": "Harlem Property Management",
+  "subtitle": "Robert (Robb) D. Pair \u00b7 Founder",
+  "stage": "sourced",
+  "acv": null,
+  "next_action": "Work / contact",
+  "next_touch": "",
+  "source": "bmw:2026-09-29-nyc-residential-pm",
+  "priority": null,
+  "qual": {
+   "fit": 42,
+   "intent": 0,
+   "score": 42,
+   "band": "warm",
+   "checklist": {
+    "budget": false,
+    "authority": true,
+    "need": true,
+    "timeline": false
+   },
+   "disqualified": false,
+   "reason": ""
+  },
+  "channels": {
+   "phone": "(212) 280-6823"
+  },
+  "notes": "270 Malcolm X Blvd (Lenox Ave), NY 10027. NY DOS broker Robert D. Pair; Crunchbase, StreetEasy and UHAB vendor page. Co-op/condo/HDFC fee manager since 1999. Stack: FrontSteps. An aggregator-only cell and email were NOT shipped (not on a primary page). Generic info@harlempm.com. \u00b7 Signal: NYC HPD: the firm is managing agent of record on 89 buildings; 3 of them have a registration that expired 1-3 years ago (ended 2023-09-01 to 2025-09-01) and was not renewed (5 expired >1yr in total). Under MDL s.325 an unregistered building cannot recover rent in a nonpayment case until it re-registers. Examples: 170 DUANE STREET, Manhattan NY 10013 (reg 140829, ended 2025-09-01); 2305 ADAM C POWELL BOULEVARD, Manhattan NY 10030 (reg 121329, ended 2025-09-01). (2025-09-01) \u00b7 BMW fit 5 / signal 3 / reach 3 \u00b7 New York, NY",
+  "created": "2026-09-29",
+  "updated": "2026-09-29"
+ },
+ {
+  "id": "j-m-realty-services-corp",
+  "title": "J & M Realty Services Corp",
+  "subtitle": "Jerry Edelman \u00b7 Founder / Owner",
+  "stage": "sourced",
+  "acv": null,
+  "next_action": "Work / contact",
+  "next_touch": "",
+  "source": "bmw:2026-09-29-nyc-residential-pm",
+  "priority": null,
+  "qual": {
+   "fit": 42,
+   "intent": 0,
+   "score": 42,
+   "band": "warm",
+   "checklist": {
+    "budget": false,
+    "authority": true,
+    "need": true,
+    "timeline": false
+   },
+   "disqualified": false,
+   "reason": ""
+  },
+  "channels": {
+   "phone": "(212) 721-0424"
+  },
+  "notes": "343 St Nicholas Ave, NY 10027. The firm site names Edelman as founder and he holds the NY DOS corporate broker licence (2 sources). The phone is also on ProvenExpert. Stack: Rent Manager (jmrs.twa.rentmanager.com), a cohort flag. Generic info@jmrealty.org. (no DM email found) \u00b7 Signal: NYC HPD: the firm is managing agent of record on 40 buildings; 3 of them have a registration that expired 1-3 years ago (ended 2023-09-01 to 2025-09-01) and was not renewed (4 expired >1yr in total). Under MDL s.325 an unregistered building cannot recover rent in a nonpayment case until it re-registers. Examples: 705 9 AVENUE, Manhattan NY 10019 (reg 118531, ended 2025-09-01); 135 WEST 17 STREET, Manhattan NY 10011 (reg 140106, ended 2024-09-30). (2025-09-01) \u00b7 BMW fit 5 / signal 3 / reach 3 \u00b7 New York, NY",
+  "created": "2026-09-29",
+  "updated": "2026-09-29"
+ },
+ {
+  "id": "cobble-hill-management",
+  "title": "Cobble Hill Management",
+  "subtitle": "Alex Horn \u00b7 Partner (co-founder)",
+  "stage": "sourced",
+  "acv": null,
+  "next_action": "Work / contact",
+  "next_touch": "",
+  "source": "bmw:2026-09-29-nyc-residential-pm",
+  "priority": null,
+  "qual": {
+   "fit": 36,
+   "intent": 0,
+   "score": 36,
+   "band": "cold",
+   "checklist": {
+    "budget": false,
+    "authority": true,
+    "need": true,
+    "timeline": false
+   },
+   "disqualified": false,
+   "reason": ""
+  },
+  "channels": {
+   "phone": "(917) 464-7353"
+  },
+  "notes": "580 8th Ave Fl 14, NY 10018, which matches the HPD agent business address. Partner on the firm's 'who we are' page and HPD agent contact (Alexander Horn), so 2 sources. His co-founder role comes from a search summary. Other partners: Sam Kooris, James Rohrbach. Founded 2013; multifamily fee manager with in-house accounting. Generic hello@cobblehillmanagement.com. \u00b7 Signal: NYC HPD: the firm is managing agent of record on 35 buildings; 3 of them have a registration that expired 1-3 years ago (ended 2023-09-01 to 2025-09-01) and was not renewed. Under MDL s.325 an unregistered building cannot recover rent in a nonpayment case until it re-registers. Examples: 298 ST NICHOLAS AVENUE, Brooklyn NY 11237 (reg 822127, ended 2025-09-01); 414 LINDEN STREET, Brooklyn NY 11237 (reg 389753, ended 2025-09-01). (2025-09-01) \u00b7 BMW fit 4 / signal 3 / reach 3 \u00b7 New York, NY",
+  "created": "2026-09-29",
+  "updated": "2026-09-29"
+ },
+ {
+  "id": "choice-new-york-management",
+  "title": "Choice New York Management",
+  "subtitle": "Adam Lichtenstein \u00b7 Principal",
+  "stage": "sourced",
+  "acv": null,
+  "next_action": "Work / contact",
+  "next_touch": "",
+  "source": "bmw:2026-09-29-nyc-residential-pm",
+  "priority": null,
+  "qual": {
+   "fit": 30,
+   "intent": 0,
+   "score": 30,
+   "band": "cold",
+   "checklist": {
+    "budget": false,
+    "authority": true,
+    "need": true,
+    "timeline": false
+   },
+   "disqualified": false,
+   "reason": ""
+  },
+  "channels": {
+   "phone": "212-982-3600"
+  },
+  "notes": "254 W 31st St 6th Fl, NY 10001, which matches HPD. Principal per Mann Report (2020) and HPD agent contact, so 2 sources, but the title is dated. Co-founder Michael Feldman is the alternate. Upper edge of the size band and acquisitive (KW PM NY 2018, Goldin 2019). Fit 3 for scale. Generic info@choicenewyork.com. \u00b7 Signal: NYC HPD: the firm is managing agent of record on 44 buildings; 3 of them have a registration that expired 1-3 years ago (ended 2023-09-01 to 2025-09-01) and was not renewed (5 expired >1yr in total). Under MDL s.325 an unregistered building cannot recover rent in a nonpayment case until it re-registers. Examples: 324 EAST 93 STREET, Manhattan NY 10128 (reg 145044, ended 2025-09-01); 302 EAST 50 STREET, Manhattan NY 10022 (reg 131183, ended 2024-09-30). (2025-09-01) \u00b7 BMW fit 3 / signal 3 / reach 3 \u00b7 New York, NY",
+  "created": "2026-09-29",
+  "updated": "2026-09-29"
+ },
+ {
+  "id": "kaled-management-corporation",
+  "title": "Kaled Management Corporation",
+  "subtitle": "Jordan Platt \u00b7 Vice President of Operations",
+  "stage": "sourced",
+  "acv": null,
+  "next_action": "Work / contact",
+  "next_touch": "",
+  "source": "bmw:2026-09-29-nyc-residential-pm",
+  "priority": null,
+  "qual": {
+   "fit": 38,
+   "intent": 0,
+   "score": 38,
+   "band": "cold",
+   "checklist": {
+    "budget": false,
+    "authority": true,
+    "need": true,
+    "timeline": false
+   },
+   "disqualified": false,
+   "reason": ""
+  },
+  "channels": {
+   "email": "jordan@kaled.com",
+   "phone": "516-876-4800"
+  },
+  "notes": "7001 Brush Hollow Rd, Westbury NY; NYC office at 143-08 Roosevelt Ave, Flushing. VP Ops on kaled.com/about and HPD agent contact, so 2 sources. Owner-level DM is Edward Kalikow, President (ed@kaled.com, verified on the same page). Peter Lehr, Director of Property Management, is the alternate. Affiliated with the Kalikow Group, but Kaled runs a real third-party book. \u00b7 Signal: NYC HPD: the firm is managing agent of record on 52 buildings; 2 of them have a registration that expired 1-3 years ago (ended 2023-09-01 to 2025-09-01) and was not renewed. Under MDL s.325 an unregistered building cannot recover rent in a nonpayment case until it re-registers. Examples: 58 3 AVENUE, Manhattan NY 10003 (reg 136898, ended 2024-09-30); 64 3 AVENUE, Manhattan NY 10003 (reg 141592, ended 2024-09-30). (2024-09-30) \u00b7 BMW fit 4 / signal 3 / reach 4 \u00b7 Westbury, NY",
+  "created": "2026-09-29",
+  "updated": "2026-09-29"
+ },
+ {
+  "id": "ra-cohen-associates-inc",
+  "title": "R.A. Cohen & Associates, Inc.",
+  "subtitle": "Ralph Della Cava \u00b7 President & Principal",
+  "stage": "sourced",
+  "acv": null,
+  "next_action": "Work / contact",
+  "next_touch": "",
+  "source": "bmw:2026-09-29-nyc-residential-pm",
+  "priority": null,
+  "qual": {
+   "fit": 30,
+   "intent": 0,
+   "score": 30,
+   "band": "cold",
+   "checklist": {
+    "budget": false,
+    "authority": true,
+    "need": true,
+    "timeline": false
+   },
+   "disqualified": false,
+   "reason": ""
+  },
+  "channels": {
+   "phone": "212.972.5900"
+  },
+  "notes": "250 Park Ave Ste 1901, NY. racohen.com/team + Pincus company profile. CEO/founder Robert A. Cohen is the alternate; HPD contact Dustin Zucker is a VP. Hybrid: owns ~16 buildings and also runs a third-party book, hence fit 3. Stack: ClickPay. (no DM email found) \u00b7 Signal: NYC HPD: the firm is managing agent of record on 46 buildings; 2 of them have a registration that expired 1-3 years ago (ended 2023-09-01 to 2025-09-01) and was not renewed (3 expired >1yr in total). Under MDL s.325 an unregistered building cannot recover rent in a nonpayment case until it re-registers. Examples: 107 WEST 10 STREET, Manhattan NY 10011 (reg 610829, ended 2023-09-01); 111 WEST 10 STREET, Manhattan NY 10011 (reg 610831, ended 2023-09-01). Also: $18.7M purchase of 279 W 11th St, Aug 2026 (pincusco.com). (2023-09-01) \u00b7 BMW fit 3 / signal 3 / reach 3 \u00b7 New York, NY",
+  "created": "2026-09-29",
+  "updated": "2026-09-29"
+ },
+ {
+  "id": "sunrise-real-estate-corp",
+  "title": "Sunrise Real Estate Corp",
+  "subtitle": "Jon Poler \u00b7 Broker of record (NY DOS corporate broker); title not published",
+  "stage": "sourced",
+  "acv": null,
+  "next_action": "Work / contact",
+  "next_touch": "",
+  "source": "bmw:2026-09-29-nyc-residential-pm",
+  "priority": null,
+  "qual": {
+   "fit": 40,
+   "intent": 0,
+   "score": 40,
+   "band": "warm",
+   "checklist": {
+    "budget": false,
+    "authority": true,
+    "need": true,
+    "timeline": false
+   },
+   "disqualified": false,
+   "reason": ""
+  },
+  "channels": {
+   "phone": "(718) 355-9117"
+  },
+  "notes": "247 Prospect Ave, Brooklyn 11215, which matches HPD. NY DOS corporate broker licence + press-release contact (abnewswire, 2025-06-16), so 2 sources; confirm his title on the call. No-contract boutique fee manager. Generic admin@sunriserealtyny.com. (no DM email found) \u00b7 Signal: NYC HPD: the firm is managing agent of record on 58 buildings; 1 of them have a registration that expired 1-3 years ago (ended 2023-09-01 to 2025-09-01) and was not renewed (3 expired >1yr in total). Under MDL s.325 an unregistered building cannot recover rent in a nonpayment case until it re-registers. Examples: 45 HINSDALE STREET, Brooklyn NY 11207 (reg 317957, ended 2024-09-30). (2024-09-30) \u00b7 BMW fit 5 / signal 2 / reach 3 \u00b7 Brooklyn, NY",
+  "created": "2026-09-29",
+  "updated": "2026-09-29"
+ },
+ {
+  "id": "gumley-haft",
+  "title": "Gumley Haft",
+  "subtitle": "Daniel J. Wollman \u00b7 CEO / Managing Director",
+  "stage": "sourced",
+  "acv": null,
+  "next_action": "Work / contact",
+  "next_touch": "",
+  "source": "bmw:2026-09-29-nyc-residential-pm",
+  "priority": null,
+  "qual": {
+   "fit": 36,
+   "intent": 0,
+   "score": 36,
+   "band": "cold",
+   "checklist": {
+    "budget": false,
+    "authority": true,
+    "need": true,
+    "timeline": false
+   },
+   "disqualified": false,
+   "reason": ""
+  },
+  "channels": {
+   "email": "dwollman@gumleyhaft.com",
+   "phone": "212-371-3010"
+  },
+  "notes": "1501 Broadway Ste 1001, NY 10036. CPA; CEO since 1996. Firm site + Habitat + Cooperator + NY DOS broker. Email is published on Habitat. Stack: Domecile + BCS COI (COI tracking already solved, so lead with the registration and notice calendar). Co-op/condo heavy. \u00b7 Signal: NYC HPD: the firm is managing agent of record on 58 buildings; 1 of them have a registration that expired 1-3 years ago (ended 2023-09-01 to 2025-09-01) and was not renewed (2 expired >1yr in total). Under MDL s.325 an unregistered building cannot recover rent in a nonpayment case until it re-registers. Examples: 325 EAST 72 STREET, Manhattan NY 10021 (reg 118073, ended 2025-09-01). (2025-09-01) \u00b7 BMW fit 4 / signal 2 / reach 4 \u00b7 New York, NY",
+  "created": "2026-09-29",
+  "updated": "2026-09-29"
+ },
+ {
+  "id": "matthew-adam-properties",
+  "title": "Matthew Adam Properties",
+  "subtitle": "Ira M. Meister \u00b7 President",
+  "stage": "sourced",
+  "acv": null,
+  "next_action": "Work / contact",
+  "next_touch": "",
+  "source": "bmw:2026-09-29-nyc-residential-pm",
+  "priority": null,
+  "qual": {
+   "fit": 36,
+   "intent": 0,
+   "score": 36,
+   "band": "cold",
+   "checklist": {
+    "budget": false,
+    "authority": true,
+    "need": true,
+    "timeline": false
+   },
+   "disqualified": false,
+   "reason": ""
+  },
+  "channels": {
+   "email": "imeister@matthewadam.com",
+   "phone": "(212) 699-8900"
+  },
+  "notes": "375 Pearl St, NY 10038. Habitat + NYREJ + NY DOS broker. The 2015 NYREJ item also calls him CEO. Email is published on Habitat and may be stale. Resident/board-packager portal (vendor unidentified). \u00b7 Signal: NYC HPD: the firm is managing agent of record on 53 buildings; 1 of them have a registration that expired 1-3 years ago (ended 2023-09-01 to 2025-09-01) and was not renewed. Under MDL s.325 an unregistered building cannot recover rent in a nonpayment case until it re-registers. Examples: 12 WEST 18 STREET, Manhattan NY 10011 (reg 140185, ended 2023-09-01). (2023-09-01) \u00b7 BMW fit 4 / signal 2 / reach 4 \u00b7 New York, NY",
+  "created": "2026-09-29",
+  "updated": "2026-09-29"
+ },
+ {
+  "id": "blue-owl-management-llc",
+  "title": "Blue Owl Management LLC",
+  "subtitle": "Dion Fotopoulos \u00b7 Principal (co-founder)",
+  "stage": "sourced",
+  "acv": null,
+  "next_action": "Work / contact",
+  "next_touch": "",
+  "source": "bmw:2026-09-29-nyc-residential-pm",
+  "priority": null,
+  "qual": {
+   "fit": 42,
+   "intent": 0,
+   "score": 42,
+   "band": "warm",
+   "checklist": {
+    "budget": false,
+    "authority": true,
+    "need": true,
+    "timeline": false
+   },
+   "disqualified": false,
+   "reason": ""
+  },
+  "channels": {
+   "email": "dion@blueowlglobal.com",
+   "phone": "718-701-4600 x5"
+  },
+  "notes": "HPD agent address 36-36 33rd St, Astoria; Habitat lists 47-09 30th St Ste 604, LIC, and that address also appears on one HPD agent row. Habitat resource page + HPD agent contact, so 2 sources; title inferred from 'founded by two property managers'. DOS broker Dominic V. Martorana is the other principal (unconfirmed). Not Blue Owl Capital. Site returned 403. \u00b7 Signal: NYC HPD: the firm is managing agent of record on 46 buildings; 1 of them have a registration that expired 1-3 years ago (ended 2023-09-01 to 2025-09-01) and was not renewed. Under MDL s.325 an unregistered building cannot recover rent in a nonpayment case until it re-registers. Examples: 49 WEST 24 STREET, Manhattan NY 10010 (reg 611292, ended 2024-09-30). (2024-09-30) \u00b7 BMW fit 5 / signal 2 / reach 4 \u00b7 Long Island City, NY",
+  "created": "2026-09-29",
+  "updated": "2026-09-29"
+ },
+ {
+  "id": "dawning-real-estate-inc",
+  "title": "Dawning Real Estate Inc",
+  "subtitle": "Dawn M. Carpenter, CPM \u00b7 President & Corporate Broker",
+  "stage": "sourced",
+  "acv": null,
+  "next_action": "Work / contact",
+  "next_touch": "",
+  "source": "bmw:2026-09-29-nyc-residential-pm",
+  "priority": null,
+  "qual": {
+   "fit": 34,
+   "intent": 0,
+   "score": 34,
+   "band": "cold",
+   "checklist": {
+    "budget": false,
+    "authority": true,
+    "need": true,
+    "timeline": false
+   },
+   "disqualified": false,
+   "reason": ""
+  },
+  "channels": {
+   "phone": "(718) 556-9100"
+  },
+  "notes": "IREM bio + NYREJ + NY DOS corporate broker, so 2+ sources. IREM NYC AMO of the Year 2024; IREM 2025 global President (Jan 2025, irem.org), which makes her a busy, high-profile target. Addresses vary: HPD 600 Hylan Blvd; others 1150 South Ave. (no DM email found) \u00b7 Signal: NYC HPD: the firm is managing agent of record on 14 buildings; 1 of them have a registration that expired 1-3 years ago (ended 2023-09-01 to 2025-09-01) and was not renewed (2 expired >1yr in total). Under MDL s.325 an unregistered building cannot recover rent in a nonpayment case until it re-registers. Examples: 1241 67 STREET, Brooklyn NY 11219 (reg 362239, ended 2025-09-01). Also: Carpenter became IREM President (Jan 2025). (2025-09-01) \u00b7 BMW fit 4 / signal 2 / reach 3 \u00b7 Staten Island, NY",
+  "created": "2026-09-29",
+  "updated": "2026-09-29"
+ },
+ {
+  "id": "dome-property-management-inc",
+  "title": "Dome Property Management, Inc.",
+  "subtitle": "Michael J. Motelson \u00b7 Broker of record (NY DOS); named contact on chamber listing",
+  "stage": "sourced",
+  "acv": null,
+  "next_action": "Work / contact",
+  "next_touch": "",
+  "source": "bmw:2026-09-29-nyc-residential-pm",
+  "priority": null,
+  "qual": {
+   "fit": 34,
+   "intent": 0,
+   "score": 34,
+   "band": "cold",
+   "checklist": {
+    "budget": false,
+    "authority": true,
+    "need": true,
+    "timeline": false
+   },
+   "disqualified": false,
+   "reason": ""
+  },
+  "channels": {
+   "phone": "(718) 605-2500"
+  },
+  "notes": "109 Winant Pl, SI 10309, which matches HPD. Staten Island Chamber listing (member since 1992, managing since 1987) + NY DOS broker licence, so 2 sources. The phone comes from the chamber listing via search (a direct page fetch redirect-looped); confirm on dial. Title not published. (no DM email found) \u00b7 Signal: NYC HPD: the firm is managing agent of record on 24 buildings; 1 of them have a registration that expired 1-3 years ago (ended 2023-09-01 to 2025-09-01) and was not renewed. Under MDL s.325 an unregistered building cannot recover rent in a nonpayment case until it re-registers. Examples: 53 SETH COURT, Staten Island NY 10301 (reg 501625, ended 2025-09-01). (2025-09-01) \u00b7 BMW fit 4 / signal 2 / reach 3 \u00b7 Staten Island, NY",
+  "created": "2026-09-29",
+  "updated": "2026-09-29"
+ },
+ {
+  "id": "hertz-herson-cpa-llp",
+  "title": "Hertz Herson CPA LLP",
+  "subtitle": "James S. Pellen \u00b7 Managing Partner",
+  "stage": "sourced",
+  "acv": null,
+  "next_action": "Work / contact",
+  "next_touch": "",
+  "source": "bmw:2026-09-30-njny-accounting",
+  "priority": null,
+  "qual": {
+   "fit": 38,
+   "intent": 0,
+   "score": 38,
+   "band": "cold",
+   "checklist": {
+    "budget": false,
+    "authority": true,
+    "need": true,
+    "timeline": true
+   },
+   "disqualified": false,
+   "reason": ""
+  },
+  "channels": {
+   "phone": "212-686-7160"
+  },
+  "notes": "single-source DM (firm announcement names Pellen as Managing Partner; partner roster on same site). Independent - BDO Alliance USA is a referral alliance not ownership. Also White Plains office 914-831-1800. Prior tuck-in Richard J. Lynne CPA 2025-01-01. No email found (bosch). \u00b7 Signal: Buyer-side merger: merged in Coopersmith Simon & Vogel (Uniondale NY) effective 2026-01-01; CSV team relocating to a new Garden City LI office - two client-file systems and two staffs to integrate across 3 offices (2026-01-01) \u00b7 src: https://hertzherson.com/hertz-herson-cpa-llp-welcomes-csv/ \u00b7 BMW fit 4 / signal 4 / reach 3 \u00b7 New York, NY",
+  "created": "2026-09-30",
+  "updated": "2026-09-30"
+ },
+ {
+  "id": "lutz-selig-zeronda-cpas-llp",
+  "title": "Lutz, Selig & Zeronda, CPAs, L.L.P.",
+  "subtitle": "Jeffrey R. Klahr \u00b7 Managing Partner",
+  "stage": "sourced",
+  "acv": null,
+  "next_action": "Work / contact",
+  "next_touch": "",
+  "source": "bmw:2026-09-30-njny-accounting",
+  "priority": null,
+  "qual": {
+   "fit": 38,
+   "intent": 0,
+   "score": 38,
+   "band": "cold",
+   "checklist": {
+    "budget": false,
+    "authority": true,
+    "need": true,
+    "timeline": true
+   },
+   "disqualified": false,
+   "reason": ""
+  },
+  "channels": {
+   "phone": "(518) 783-7200"
+  },
+  "notes": "DM on firm leadership page + quoted by title in the move announcement (both firm-owned; no independent 2nd source). Alt champion: Christopher M. Dowgos, Director of Operations (firm page; prospeo lists him as Director of IT). Offices Albany / Amsterdam 518-773-2267 / NYC co-working 212-297-6204. Integra International = alliance not ownership. Headcount floor is (inference) from 10-partner leverage - verify on the call. Email pattern mixed across two domains - left blank. \u00b7 Signal: HQ relocated Latham -> 2 Winners Circle Albany on 2026-05-18 citing 'continued growth' and 'improve efficiency' (Klahr quoted); Albany Business Review 2026-04-23 'moving to larger Capital Region HQ'; returning principal Doug Nielsen hired 2026-03-18 (2026-04-30) \u00b7 BMW fit 4 / signal 4 / reach 3 \u00b7 Albany, NY",
+  "created": "2026-09-30",
+  "updated": "2026-09-30"
+ },
+ {
+  "id": "wei-wei-co-llp",
+  "title": "Wei, Wei & Co., LLP",
+  "subtitle": "Liren Wei \u00b7 Managing Partner",
+  "stage": "sourced",
+  "acv": null,
+  "next_action": "Work / contact",
+  "next_touch": "",
+  "source": "bmw:2026-09-30-njny-accounting",
+  "priority": null,
+  "qual": {
+   "fit": 32,
+   "intent": 0,
+   "score": 32,
+   "band": "cold",
+   "checklist": {
+    "budget": false,
+    "authority": true,
+    "need": true,
+    "timeline": false
+   },
+   "disqualified": false,
+   "reason": ""
+  },
+  "channels": {
+   "phone": "718-445-6308"
+  },
+  "notes": "DM corroborated: firm bio (weiweico.com/team-our-partners-liren-wei) + NYSSCPA release naming him state society president 2023-06-05. PCAOB-registered SEC auditor; offices Flushing / Los Angeles / China. BDO Alliance member (alliance not ownership). No dated 2025-07+ event found - ranks last. \u00b7 Signal: name-only (no signal) \u00b7 BMW fit 4 / signal 1 / reach 3 \u00b7 Flushing, NY",
+  "created": "2026-09-30",
+  "updated": "2026-09-30"
+ },
+ {
+  "id": "baratz-associates",
+  "title": "Baratz & Associates",
+  "subtitle": "Raymond M. Giunta \u00b7 Managing Partner",
+  "stage": "sourced",
+  "acv": null,
+  "next_action": "Work / contact",
+  "next_touch": "",
+  "source": "bmw:2026-09-30-njny-accounting",
+  "priority": null,
+  "qual": {
+   "fit": 32,
+   "intent": 0,
+   "score": 32,
+   "band": "cold",
+   "checklist": {
+    "budget": false,
+    "authority": true,
+    "need": true,
+    "timeline": false
+   },
+   "disqualified": false,
+   "reason": ""
+  },
+  "channels": {
+   "phone": "856-985-5688"
+  },
+  "notes": "Title from trade/third-party snippets (ROI-NJ, my-cpe); listed first on firm's Marlton partners page without title - confirm title on the call. Independent serial buyer (Renzi Bernardi Suarez 2024-01, Metter & Co 2021-12) - both outside the signal window. Fort Washington PA branch; HQ NJ. Generic info@baratzcpa.com only. \u00b7 Signal: name-only (no signal) \u00b7 BMW fit 4 / signal 1 / reach 3 \u00b7 Marlton, NJ",
+  "created": "2026-09-30",
+  "updated": "2026-09-30"
  }
 ]
