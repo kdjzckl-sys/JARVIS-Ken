@@ -14,7 +14,7 @@ sourced: 2026-09-15
 first_touch: 2026-09-21
 planned_first_touch: "2026-10-06"
 last_touch: 2026-09-21
-next_touch: "2026-10-06"
+next_touch: 2026-10-09  # re-dated 2026-10-01 connect-queue pass
 priority: high
 pirate_overlap: false
 email: ""
@@ -98,3 +98,25 @@ If neither is yours, one line pointing me elsewhere is plenty.
 ## Touchpoints
 
 - 2026-09-21 - **First touch SENT** by Kenneth (email, "Loyola College Laila"). Read back from Gmail Sent by `bin/network/mail_sync.py`.
+
+## 2026-10-01: followup-t1, staged 2026-10-09
+
+**State:** first touch SENT 2026-09-21 to `aadi.thayyar@jpmorgan.com` (subject "Loyola College Laila", Gmail thread `1a0a628299d9d68f`, per `areas/network/learning/mail-sync.jsonl`). The address is a **pattern**, never printed. mail_sync logged **no bounce** through 2026-09-30, which is weak evidence of delivery. Not proof.
+
+**Limit, stated:** the sent body could not be read here. The Gmail connector is a different mailbox from the one that sent it, and the draft in this file has a different subject, so it may not be the text that went out. The follow-up therefore does not restate the question. It goes as a **reply inside that Sent thread**, so the question sits directly below it.
+
+**New information (followup-t1 rule):** the FOMC reaction-function engine, "36y walk-forward, ordered logit" (`os/career/connect/profile.json` gives.fomc -> `os/career/os.json external.fomc`). Framed as "one thing I left out", not "since", because it predates 09-21.
+
+**Channel:** email reply in thread `1a0a628299d9d68f` (Kenneth's own Sent). Gate `--level md`: MASS 10, SIGNAL 69.4, SEND.
+
+> Aadi, following up on my note from 21 September with one thing I left out: I built a Fed reaction-function model, an ordered logit walk-forward tested across 36 years of FOMC meetings, and it refreshes on its own schedule. Same question stands, and the answer is still one line.
+>
+> Kenneth Lionel
+
+**followup-t2 (the release), if silent 10 business days after this one goes out:**
+
+> Last one from me on this. I'll assume it's a bad stretch rather than a no. If the question is ever worth two lines, my inbox is open; either way I'm helping run the Hall Street Fund this year as co-VP.
+
+**MD note:** any further ask to this seat is `pirate`'s (md-t1). Extro stops after t2.
+
+- 2026-10-01: followup-t1 staged 2026-10-09 (11 days past its 09-28 due date), t2 written. Nothing sent.

@@ -11,7 +11,7 @@ status: warm-dormant
 sourced: 2026-09-17
 first_touch: 2025-09-23
 last_touch: 2026-02-28
-next_touch: 2026-10-05  # REWRITE 2026-09-25 is the live send. Was 2026-09-22, never sent. Second door at 437 Madison, 7 days behind Bracco.
+next_touch: 2026-10-05  # re-dated 2026-10-01 connect-queue pass
 priority: high
 pirate_overlap: true
 email: ""
@@ -266,3 +266,19 @@ One question instead: what does sub-investment grade coverage actually do day to
 
 Kenneth
 ```
+
+## 2026-10-01: REPORT-BACK REWRITE. THIS SUPERSEDES THE 2026-09-25 DRAFT. Send 2026-10-05.
+
+**Why the 09-25 draft must not send:** it says *"I'm applying to the sophomore analyst program before its window closes in October."* `areas/career/roles/santander-cib-sophomore-summer-analyst.md` reads `status: watch`, `applied: ""`, `apply_url: ""`. No requisition exists and Kenneth has not applied. That is a claim about Kenneth the repo cannot back.
+
+**Report-back finding:** the thread holds no advice to report on. The 2025-10-07 call is unverifiable and the 2026-02-28 ask is unanswered. So the message reports what Kenneth *did* since, from sourced facts only: co-VP of the Hall Street Fund as of 2026-09-01, and 300+ LMM targets screened at Acquisition Network (both `memory/user_education_recruiting_facts.md`). "You had already left" Truist = FINRA CRD 7545201 (left 2025-06-13).
+
+**Channel:** LinkedIn, existing thread. **467 ch / 79 words.** Gate `--level analyst`: MASS 5.7, SIGNAL 74.4, SEND (anchor cannot be judged in stdin mode).
+
+> Ryan, I owe you an update more than a question. I wrote you last September asking about Truist, which you had already left. Since then I was elected co-VP of the Hall Street Fund, and my Acquisition Network internship is past 300 lower-middle-market targets screened. One thing I still can't see from outside: what does sub-investment grade coverage decide that a generalist coverage team doesn't? One line is plenty, and no reply needed if it's a heavy week.
+>
+> Kenneth
+
+**Follow-up: none.** Third consecutive Kenneth send into the thread. Dormant to 2027-01 if silent.
+
+- 2026-10-01: Connect-queue pass. 09-25 draft retired (unsourced "applying" clause). Report-back rewrite staged 2026-10-05. Nothing sent.

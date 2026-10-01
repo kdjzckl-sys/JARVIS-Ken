@@ -12,7 +12,7 @@ sourced: 2026-09-08
 first_touch: ""
 planned_first_touch: 2026-10-16
 last_touch: ""
-next_touch: 2026-10-16
+next_touch: 2026-10-16  # re-dated 2026-10-01 connect-queue pass
 priority: high
 pirate_overlap: true
 email: ""
@@ -179,3 +179,17 @@ Two lines is a complete answer, though I would enjoy comparing notes on the fund
 
 Kenneth
 ```
+
+## 2026-10-01: STILLMAN EXCHANGE FEATURE ASK. SUPERSEDES BOTH DRAFTS ABOVE. Send 2026-10-16.
+
+The 09-28 volume email said *"I cover a sector on the Hall Street Fund"* and went to a constructed `@jpmorgan.com` address the file forbids. Both are retired. Kenneth's seat is now stated as **co-VP of the Hall Street Fund** (`memory/user_education_recruiting_facts.md`, effective 2026-09-01) and **Stillman Exchange staff** (`os/career/connect/profile.json` gives.exchange_feature; `memory/project_resume_variant_system.md`). The ask is to *pitch the editors*, which a staff writer can promise. Publication is the editors' call, and the draft doesn't promise it.
+
+**Channel:** LinkedIn connection request with note, https://www.linkedin.com/in/sarahhart33. **Identity check before send:** the profile must show Seton Hall AND JPMorgan (common name). That checks who she is, not any claim in the note. **285 ch / 57 words.** Gate `--level analyst`: MASS 5.0, SIGNAL 63.8, SEND.
+
+> Sarah, you ran SMIF as senior PM and took it to the Board of Regents. I'm co-VP of the Hall Street Fund now and on the Stillman Exchange staff. Could I pitch the editors a feature on your path from the fund to your first seat, Class of 2026? Totally fine if the answer is no.
+>
+> Kenneth Lionel, Stillman '29
+
+**Follow-up:** accepted but silent by 2026-11-13 -> once: "Sarah, one line and I'll leave it: is SMIF worth chasing hard as a sophomore, or did the internships matter more?" Nothing by 2026-12-11 -> park to 2027-02. pirate coordination unchanged (no institutional ask the same month).
+
+- 2026-10-01: Feature-ask rewrite staged 2026-10-16; volume email and its constructed address retired. Nothing sent.

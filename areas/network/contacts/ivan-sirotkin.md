@@ -133,3 +133,15 @@ Kenneth
 **Honesty check.** Zicklin article names him and the $1M+ endowment (first-party). "Wells Fargo Securities" = FINRA registration, first-party. The note does NOT say banking, IB, analyst or any title, and does NOT mention BNP or an exam: only the firm the regulator shows. "I cover a sector on our student fund" = Hall Street Fund, as stated in the 09-28 batch and 09-29 drafts; **if that is not yet true, cut the clause (note stays under 300).**
 
 **Follow-up trigger:** accepted but silent by 2026-10-28 -> send once: "Ivan - one line, then I'll leave it: what would you tell a sophomore on a student fund to do first?" Nothing by 2026-11-18 -> park.
+
+## 2026-10-01: FINAL. The student-fund clause is RESOLVED, not conditional. Send 2026-10-07.
+
+The 09-30 note carried *"I cover a sector on our student fund... if that is not yet true, cut the clause."* Resolved from evidence: `memory/user_education_recruiting_facts.md` records **Co-Vice President of the Hall Street Fund as of 2026-09-01**. That is the claim the note now makes. The opening was rebuilt so it no longer shares the "cold note, no mutual" skeleton. **Supersedes the 09-30 note.**
+
+**Channel:** LinkedIn connection request with note. **281 ch / 52 words** (limit 300). Gate `--level analyst`: SIGNAL 63.8, SEND.
+
+> Ivan, Zicklin's piece on Baruch IMG running $1M+ of the college's endowment is how I found you; you're at Wells Fargo Securities now. I'm co-VP of Seton Hall's student fund. Did the fund work carry your interviews, or was it a resume line? No worries if this lands in a busy week.
+
+Follow-up unchanged (accepted but silent by 2026-10-28 -> one line; nothing by 2026-11-18 -> park).
+
+- 2026-10-01: Clause resolved from the memory file, opening rebuilt, final note staged 2026-10-07. Nothing sent.

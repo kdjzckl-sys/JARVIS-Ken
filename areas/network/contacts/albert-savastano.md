@@ -11,7 +11,7 @@ status: met-in-person
 sourced: 2026-09-17
 first_touch: 2026-03-17
 last_touch: 2026-03-19
-next_touch: 2026-09-30  # Re-dated 2026-09-25 — Draft B unchanged, send as-is. Was 2026-09-24, never sent.
+next_touch: 2026-10-02  # re-dated 2026-10-01 connect-queue pass
 priority: high
 pirate_overlap: true
 email: ""
@@ -246,3 +246,15 @@ One question, since you read financials for Lazard from the buy side: what does 
 
 Kenneth
 ```
+
+## 2026-10-01: Draft B re-dated to 2026-10-02. Plus a SECOND message, gated on his reply.
+
+Draft B (LinkedIn, in-thread) is unchanged and still the live send. It was due 2026-09-30 and wasn't sent. **Re-dated 2026-10-02 (Fri).**
+
+**Conditional, from the connect queue (`li:nelson-pea`, ask_for_intro):** send ONLY after Al replies to Draft B, and no sooner than 2026-10-19. A first message in six months must not carry an ask. Draft B gives; this asks. Gate `--level vp`: SIGNAL 64.4, SEND.
+
+> Al, one more, and only if it's easy. Nelson Peña trades equities at Lazard; we've been connected since 13 April but have never spoken. Would you ask him whether he'd take one question from me about the buy-side trading seat? If he says yes I'll write him myself. If this isn't something you'd want to ask him, that's the end of it.
+>
+> Thanks, Kenneth
+
+- 2026-10-01: Draft B re-dated 10-02. Nelson Peña intro ask appended, gated on Al's reply (`nelson-pena.md`). Nothing sent.

@@ -271,3 +271,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-09-30 18:38] kenny SKIPPED — daily budget $7 hit (today: $8.14046095)
 
 - [reels] Alt. Ego re-render COMPLETE: all 41 reels current, covers exported. Nothing is blocking a post. (2026-10-01)
+[2026-10-01 00:29] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-09-30-markets-postclose.md (turns=19, cost=$1.312)
