@@ -1,0 +1,618 @@
+"""Build the S&T recruiting workbook. Deterministic, Class C, no model, no network.
+
+    python os/career/st-workbook/build.py            -> os/career/st-workbook/ST-Recruiting-Workbook.xlsx
+
+Sources (read-only):
+  areas/network/contacts/*.md                      CRM (frontmatter)
+  areas/network/outbox/st-emails*.json, emails.json drafted emails (sendable / held)
+  areas/network/outbox/st-emails.in-gmail-*.tsv     drafts already sitting in Gmail
+  areas/network/connect/queue.json                  today's connect-ladder moves
+  ~/Downloads/Complete_LinkedInDataExport_*         LinkedIn connections + messages (via bin/network/linkedin_graph.py)
+
+Re-running overwrites the workbook. The input columns (yellow) are Kenneth's: if you have
+filled them in, copy them out first, or rename the file you are working in.
+"""
+import datetime as dt
+import glob
+import json
+import os
+import re
+import sys
+
+from openpyxl import Workbook
+from openpyxl.comments import Comment
+from openpyxl.formatting.rule import CellIsRule, FormulaRule
+from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
+from openpyxl.utils import get_column_letter
+from openpyxl.worksheet.datavalidation import DataValidation
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
+sys.path.insert(0, os.path.join(REPO, "bin", "network"))
+sys.path.insert(0, HERE)
+import linkedin_graph as lg  # noqa: E402
+import content as C  # noqa: E402
+
+OUT = os.path.join(HERE, "ST-Recruiting-Workbook.xlsx")
+TODAY = dt.date.today()
+
+# ---------------------------------------------------------------- styles
+F = "Arial"
+H_FILL = PatternFill("solid", fgColor="1F2937")
+H_FONT = Font(name=F, bold=True, color="FFFFFF", size=10)
+BODY = Font(name=F, size=10)
+BOLD = Font(name=F, size=10, bold=True)
+TITLE = Font(name=F, size=16, bold=True)
+SUB = Font(name=F, size=10, italic=True, color="555555")
+INPUT_FILL = PatternFill("solid", fgColor="FFF2CC")
+SECTION_FILL = PatternFill("solid", fgColor="DCE6F1")
+THIN = Side(style="thin", color="D0D0D0")
+BOX = Border(left=THIN, right=THIN, top=THIN, bottom=THIN)
+WRAP = Alignment(wrap_text=True, vertical="top")
+DATE_FMT = "yyyy-mm-dd"
+
+
+def d(s):
+    """Parse the date shapes these sources use; '' / junk -> None."""
+    s = (s or "").strip().strip('"')
+    if not s:
+        return None
+    for fmt, n in (("%Y-%m-%d", 10), ("%d %b %Y", None)):
+        try:
+            return dt.datetime.strptime(s[:n] if n else s, fmt).date()
+        except ValueError:
+            pass
+    return None
+
+
+def frontmatter(path):
+    t = open(path, encoding="utf-8").read()
+    m = re.match(r"---\n(.*?)\n---", t, re.S)
+    out = {}
+    if not m:
+        return out
+    for line in m.group(1).splitlines():
+        mm = re.match(r"^(\w+):\s*(.*)$", line)
+        if mm:
+            v = mm.group(2).split("  #")[0].strip().strip('"')
+            out[mm.group(1)] = v
+    return out
+
+
+def name_slug(full):
+    parts = re.sub(r"\(.*?\)", "", full).replace(",", " ").split()
+    if not parts:
+        return ""
+    return lg.slug(parts[0], " ".join(parts[1:]))
+
+
+def header(ws, row, cols, widths=None):
+    for i, c in enumerate(cols, 1):
+        cell = ws.cell(row=row, column=i, value=c)
+        cell.font, cell.fill, cell.border = H_FONT, H_FILL, BOX
+        cell.alignment = Alignment(wrap_text=True, vertical="center")
+    if widths:
+        for i, w in enumerate(widths, 1):
+            ws.column_dimensions[get_column_letter(i)].width = w
+    ws.row_dimensions[row].height = 30
+
+
+def body(ws, r1, r2, ncol, wrap_cols=(), date_cols=(), input_cols=()):
+    for r in range(r1, r2 + 1):
+        for c in range(1, ncol + 1):
+            cell = ws.cell(row=r, column=c)
+            cell.font, cell.border = BODY, BOX
+            cell.alignment = WRAP if c in wrap_cols else Alignment(vertical="top")
+            if c in date_cols:
+                cell.number_format = DATE_FMT
+            if c in input_cols:
+                cell.fill = INPUT_FILL
+
+
+def dv_list(ws, rng, items):
+    v = DataValidation(type="list", formula1='"%s"' % ",".join(items), allow_blank=True)
+    ws.add_data_validation(v)
+    v.add(rng)
+
+
+# ---------------------------------------------------------------- load data
+def load_crm():
+    rows = {}
+    for p in sorted(glob.glob(os.path.join(REPO, "areas", "network", "contacts", "*.md"))):
+        key = os.path.basename(p)[:-3]
+        if key.lower() == "readme":
+            continue
+        fm = frontmatter(p)
+        if fm.get("name"):
+            fm["_file"] = os.path.relpath(p, REPO).replace("\\", "/")
+            rows[key] = fm
+    return rows
+
+
+def load_drafts():
+    ob = os.path.join(REPO, "areas", "network", "outbox")
+    drafts = {}
+
+    def take(fname, state):
+        p = os.path.join(ob, fname)
+        if not os.path.exists(p):
+            return
+        for e in json.load(open(p, encoding="utf-8")).get("emails", []):
+            drafts.setdefault(e["id"], {"state": state, "subject": e.get("subject", ""),
+                                        "to": e.get("to", ""), "planned": e.get("planned", ""),
+                                        "email_status": e.get("email_status", "")})
+
+    take("st-emails.json", "Email draft - sendable (verified)")
+    take("st-emails.held.json", "Email draft - held")
+    take("emails.json", "Email draft")
+    in_gmail = set()
+    for tsv in glob.glob(os.path.join(ob, "st-emails.in-gmail-*.tsv")):
+        for line in open(tsv, encoding="utf-8"):
+            parts = line.rstrip("\n").split("\t")
+            if parts and parts[0]:
+                in_gmail.add(parts[0])
+    return drafts, in_gmail
+
+
+def load_linkedin():
+    path = lg.find_export(None)
+    conns, msgs = lg.load(path)
+    threads = {}
+    for m in msgs:
+        when = (m.get("DATE") or "")[:10]
+        frm = (m.get("FROM") or "").strip()
+        for who in ((m.get("TO") or "").strip(), frm):
+            if not who or who == lg.ME:
+                continue
+            t = threads.setdefault(who, {"n": 0, "first": None, "first_from": "", "last": None,
+                                         "last_from": "", "replied": False})
+            t["n"] += 1
+            day = d(when)
+            if day and (t["first"] is None or day < t["first"]):
+                t["first"], t["first_from"] = day, frm
+            if day and (t["last"] is None or day >= t["last"]):
+                t["last"], t["last_from"] = day, frm
+            if frm == who:
+                t["replied"] = True
+    graph = lg.build(path)
+    return threads, graph, os.path.basename(path), len(conns)
+
+
+# ---------------------------------------------------------------- sheets
+def readme(wb, stats):
+    ws = wb.active
+    ws.title = "README"
+    ws.column_dimensions["A"].width = 28
+    ws.column_dimensions["B"].width = 110
+    ws["A1"] = "S&T Recruiting Workbook"
+    ws["A1"].font = TITLE
+    ws["A2"] = "Built %s by os/career/st-workbook/build.py from the CRM, outbox and LinkedIn export. Re-run to refresh (it overwrites)." % TODAY
+    ws["A2"].font = SUB
+    rows = [
+        ("TAB", "PURPOSE"),
+        ("Dashboard", "North-star numbers, computed live from Outreach Tracker. Nothing to type here."),
+        ("Outreach Tracker", "Every person you have drafted, emailed or messaged on LinkedIn (CRM + LinkedIn DM history). One row per person. Yellow columns are yours."),
+        ("Connections - Help Now", "Your 1st-degree LinkedIn connections at banks/funds/market makers + warm CRM contacts, ranked by evidence (a reply beats a title), with the move for each."),
+        ("Networking Playbook", "The move for each relationship state, message skeletons, and follow-up cadence."),
+        ("Question Bank", "%d S&T interview questions with answer keys. Write your answer, score it on the 4-axis rubric, the sheet grades it." % len(C.QUESTIONS)),
+        ("Rubric", "Scoring axes, weights (editable) and per-category averages."),
+        ("KB - Seats / Products / Trader Types / Calendar / Formulas / Glossary / Firms", "Everything to know about S&T. General knowledge only - no live market levels (those go stale; read them from :3001/markets the morning of)."),
+        ("", ""),
+        ("COLOR KEY", ""),
+        ("Yellow fill", "Input cells - type here. Everything else is data from the sources or a formula."),
+        ("Dates", "yyyy-mm-dd. Formulas use TODAY(), so stages and due dates move on their own."),
+        ("", ""),
+        ("HARD RULES", ""),
+        ("Nothing sends", "Every draft is sent by you, by hand. This workbook tracks; it never sends."),
+        ("Class year", "Apply regardless of class year; record eligible: no where it applies. Never fake a grad date."),
+        ("", ""),
+        ("DATA AS OF", ""),
+        ("CRM contacts", str(stats["crm"])),
+        ("LinkedIn export", "%s (%d connections, %d DM threads). Older than a month = request a new export." % (stats["export"], stats["conns"], stats["threads"])),
+        ("Jan-2026 cold email batch", "50 finance cold emails (Jan 2 - Jan 13) live only as aggregates in os/career/outreach/sent-history-2026-09-30.md: 10 bounced, 1 reply (decline), 0 calls, 0 follow-ups. Names are not in the repo, so they are not rows here."),
+    ]
+    for i, (a, b) in enumerate(rows, 4):
+        ws.cell(row=i, column=1, value=a).font = BOLD if a.isupper() or i == 4 else BODY
+        ws.cell(row=i, column=2, value=b).font = BODY
+        ws.cell(row=i, column=2).alignment = WRAP
+        if a in ("TAB", "COLOR KEY", "HARD RULES", "DATA AS OF"):
+            ws.cell(row=i, column=1).fill = SECTION_FILL
+            ws.cell(row=i, column=2).fill = SECTION_FILL
+        if a == "Yellow fill":
+            ws.cell(row=i, column=1).fill = INPUT_FILL
+
+
+OT_COLS = ["Key", "Name", "Firm", "Role", "Lane", "Tier", "Priority", "Channel", "Email",
+           "Email confidence", "LinkedIn", "Hook / subject", "Draft status", "Planned send",
+           "LI first msg", "LI msgs", "LI last msg", "LI last from", "Date sent", "Replied?",
+           "Reply date", "Call booked?", "Call date", "Follow-ups sent", "Next follow-up due",
+           "Stage", "Days since last touch", "Notes", "CRM file"]
+OT_W = [16, 22, 26, 30, 10, 9, 9, 10, 28, 14, 30, 38, 26, 12, 12, 8, 12, 18, 12, 10, 12, 11, 12, 10, 14, 18, 11, 40, 30]
+LANE_ORDER = {"s-and-t": 0, "faculty": 1, "college": 2, "linkedin": 3, "auctus": 4, "alt-ego": 5}
+PRI = {"high": 0, "medium": 1, "low": 2}
+
+
+def outreach(wb, crm, drafts, in_gmail, threads):
+    ws = wb.create_sheet("Outreach Tracker")
+    header(ws, 1, OT_COLS, OT_W)
+    rows = []
+    matched = set()
+    for key, c in crm.items():
+        t = None
+        for who, th in threads.items():
+            if name_slug(who) == key.lower():
+                t, _ = th, matched.add(who)
+                break
+        dr = drafts.get(key, {})
+        email = c.get("email") or dr.get("to", "")
+        conf = c.get("email_verified") and "verified %s" % c.get("email_verified") or dr.get("email_status", "")
+        if not email and c.get("email_pattern"):
+            email, conf = c["email_pattern"], "PATTERN - unverified"
+        if key in in_gmail:
+            dstate = "In Gmail drafts - ready"
+        elif dr:
+            dstate = dr["state"]
+        elif c.get("planned_first_touch") or c.get("headline"):
+            dstate = "Draft in CRM file"
+        else:
+            dstate = "None"
+        sent = d(c.get("first_touch"))
+        if not sent and t and t["first_from"] == lg.ME:
+            sent = t["first"]
+        rows.append({
+            "key": key, "name": c.get("name"), "firm": c.get("firm", ""), "role": c.get("role", ""),
+            "lane": c.get("network", ""), "tier": c.get("tier", ""), "priority": c.get("priority", ""),
+            "channel": c.get("channel", ""), "email": email, "conf": conf,
+            "li": c.get("linkedin", ""), "hook": dr.get("subject") or c.get("headline", ""),
+            "dstate": dstate, "planned": d(dr.get("planned") or c.get("planned_first_touch") or c.get("next_touch")),
+            "t": t, "sent": sent, "file": c["_file"], "status": c.get("status", ""),
+        })
+    for who, t in threads.items():
+        if who in matched:
+            continue
+        rows.append({"key": "li:" + name_slug(who), "name": who, "firm": "", "role": "", "lane": "linkedin",
+                     "tier": "", "priority": "", "channel": "linkedin", "email": "", "conf": "", "li": "",
+                     "hook": "", "dstate": "None", "planned": None, "t": t,
+                     "sent": t["first"] if t["first_from"] == lg.ME else None, "file": "", "status": ""})
+    rows.sort(key=lambda r: (LANE_ORDER.get(r["lane"], 9), PRI.get(r["priority"], 3),
+                             0 if r["t"] and r["t"]["replied"] else 1, r["name"] or ""))
+
+    for i, r in enumerate(rows, 2):
+        t = r["t"] or {}
+        replied = ("Yes" if t.get("replied") else "No") if r["sent"] else None
+        reply_date = t.get("last") if replied == "Yes" and t.get("last_from") != lg.ME else None
+        if t and not r["sent"] and t.get("first_from") and t.get("first_from") != lg.ME and r["dstate"] == "None":
+            r["dstate"] = "Inbound - they messaged first"
+        vals = [r["key"], r["name"], r["firm"], r["role"], r["lane"], r["tier"], r["priority"], r["channel"],
+                r["email"], r["conf"], r["li"], r["hook"], r["dstate"], r["planned"],
+                t.get("first"), t.get("n"), t.get("last"), t.get("last_from"),
+                r["sent"], replied, reply_date, None, None, 0 if r["sent"] else None]
+        for c, v in enumerate(vals, 1):
+            ws.cell(row=i, column=c, value=v)
+        ws.cell(row=i, column=25, value=(
+            '=IF(OR(S{r}="",T{r}="Yes",V{r}="Yes"),"",IF(N(X{r})>=2,"done",WORKDAY(S{r},IF(N(X{r})=0,5,10))))'
+        ).format(r=i))
+        ws.cell(row=i, column=26, value=(
+            '=IF(V{r}="Yes","Call booked",IF(T{r}="Yes","Replied",IF(S{r}<>"",'
+            'IF(AND(ISNUMBER(Y{r}),Y{r}<=TODAY()),"Follow-up due",IF(Y{r}="done","Closed - no reply","Sent - waiting")),'
+            'IF(M{r}<>"None","Drafted - not sent","Sourced"))))'
+        ).format(r=i))
+        ws.cell(row=i, column=27, value='=IF(MAX(S{r},U{r},Q{r},W{r})=0,"",TODAY()-MAX(S{r},U{r},Q{r},W{r}))'.format(r=i))
+        ws.cell(row=i, column=29, value=r["file"])
+    last = len(rows) + 1
+    body(ws, 2, last, len(OT_COLS), wrap_cols=(4, 12), date_cols=(14, 15, 17, 19, 21, 23, 25),
+         input_cols=(19, 20, 21, 22, 23, 24, 28))
+    dv_list(ws, "T2:T%d" % last, ["Yes", "No"])
+    dv_list(ws, "V2:V%d" % last, ["Yes", "No"])
+    dv_list(ws, "X2:X%d" % last, ["0", "1", "2"])
+    ws.conditional_formatting.add("Z2:Z%d" % last, FormulaRule(formula=['Z2="Follow-up due"'], fill=PatternFill("solid", fgColor="F8CBAD")))
+    ws.conditional_formatting.add("Z2:Z%d" % last, FormulaRule(formula=['OR(Z2="Replied",Z2="Call booked")'], fill=PatternFill("solid", fgColor="C6EFCE")))
+    ws.freeze_panes = "C2"
+    ws.auto_filter.ref = "A1:%s%d" % (get_column_letter(len(OT_COLS)), last)
+    ws["S1"].comment = Comment("Prefilled from the CRM first_touch, or the first LinkedIn message when YOU opened the thread. Edit freely.", "OUTCRY")
+    ws["Y1"].comment = Comment("Follow-up 1 = 5 business days after send, follow-up 2 = 10 business days after send. Two follow-ups max, then the row closes. Assumption set by OUTCRY; change the 5/10 in the formula if you want.", "OUTCRY")
+    return last
+
+
+def dashboard(wb, last):
+    ws = wb.create_sheet("Dashboard", 1)
+    ws.column_dimensions["A"].width = 38
+    for col in "BCDEFG":
+        ws.column_dimensions[col].width = 15
+    ws["A1"] = "Outreach Dashboard"
+    ws["A1"].font = TITLE
+    ws["A2"] = "North star: live recruiting conversations per week. Target: Summer 2028 SA, JPM / JPM AM S&T."
+    ws["A2"].font = SUB
+    T = "'Outreach Tracker'!"
+    rng = lambda col: "%s$%s$2:$%s$%d" % (T, col, col, last)  # noqa: E731
+    kpis = [
+        ("People tracked", "=COUNTA(%s)" % rng("B")),
+        ("Drafted, not sent", '=COUNTIF(%s,"Drafted - not sent")' % rng("Z")),
+        ("Sent (all time)", "=COUNT(%s)" % rng("S")),
+        ("Sent - last 7 days", '=COUNTIFS(%s,">="&(TODAY()-7))' % rng("S")),
+        ("Replies (all time)", '=COUNTIF(%s,"Yes")' % rng("T")),
+        ("Reply rate", "=IFERROR(B9/B7,0)"),
+        ("Calls booked (all time)", '=COUNTIF(%s,"Yes")' % rng("V")),
+        ("Reply -> call conversion", "=IFERROR(B11/B9,0)"),
+        ("LIVE CONVERSATIONS - last 7 days (north star)", '=COUNTIFS(%s,">="&(TODAY()-7))+COUNTIFS(%s,">="&(TODAY()-7))' % (rng("U"), rng("W"))),
+        ("Follow-ups due now", '=COUNTIF(%s,"Follow-up due")' % rng("Z")),
+        ("Gmail drafts ready to send", '=COUNTIF(%s,"In Gmail drafts - ready")' % rng("M")),
+    ]
+    header(ws, 4, ["Metric", "Value"])
+    ws.column_dimensions["A"].width = 46
+    for i, (k, f) in enumerate(kpis, 5):
+        ws.cell(row=i, column=1, value=k)
+        ws.cell(row=i, column=2, value=f)
+        if k in ("Reply rate", "Reply -> call conversion"):
+            ws.cell(row=i, column=2).number_format = "0.0%"
+    body(ws, 5, 4 + len(kpis), 2)
+    ws.cell(row=13, column=1).font = BOLD
+    ws.cell(row=13, column=2).font = Font(name=F, size=12, bold=True, color="0000AA")
+
+    r0 = 18
+    ws.cell(row=r0 - 1, column=1, value="By lane").font = BOLD
+    header(ws, r0, ["Lane", "Tracked", "Drafted", "Sent", "Replies", "Calls", "Reply rate"])
+    for i, lane in enumerate(["s-and-t", "faculty", "college", "linkedin", "auctus", "alt-ego"], r0 + 1):
+        ws.cell(row=i, column=1, value=lane)
+        ws.cell(row=i, column=2, value='=COUNTIF(%s,A%d)' % (rng("E"), i))
+        ws.cell(row=i, column=3, value='=COUNTIFS(%s,A%d,%s,"Drafted - not sent")' % (rng("E"), i, rng("Z")))
+        ws.cell(row=i, column=4, value='=COUNTIFS(%s,A%d,%s,"<>")' % (rng("E"), i, rng("S")))
+        ws.cell(row=i, column=5, value='=COUNTIFS(%s,A%d,%s,"Yes")' % (rng("E"), i, rng("T")))
+        ws.cell(row=i, column=6, value='=COUNTIFS(%s,A%d,%s,"Yes")' % (rng("E"), i, rng("V")))
+        ws.cell(row=i, column=7, value="=IFERROR(E%d/D%d,0)" % (i, i))
+        ws.cell(row=i, column=7).number_format = "0.0%"
+    body(ws, r0 + 1, r0 + 6, 7)
+
+    r1 = r0 + 9
+    ws.cell(row=r1 - 1, column=1, value="Benchmark (from os/career/outreach/sent-history-2026-09-30.md)").font = BOLD
+    header(ws, r1, ["Historical batch", "Sent", "Bounced", "Replies", "Calls"])
+    hist = [("Finance cold email, Jan-Sep 2026", 50, 10, 1, 0), ("Auctus cold email, Jun-Aug 2026", 44, 18, 3, 1)]
+    for i, h in enumerate(hist, r1 + 1):
+        for c, v in enumerate(h, 1):
+            ws.cell(row=i, column=c, value=v)
+    body(ws, r1 + 1, r1 + 2, 5)
+    ws.cell(row=r1 + 3, column=1, value="Source: Kenneth's Gmail Sent folder backfill, 2026-09-30. Every call on record came from a warm path.").font = SUB
+
+
+def connections(wb, graph, crm, threads, queue):
+    ws = wb.create_sheet("Connections - Help Now")
+    cols = ["Rank", "Priority", "Name", "Firm", "Position", "Desk fit", "JPM?", "Thread state",
+            "Msgs", "Last msg", "Last msg from", "Connected on", "In CRM", "Can help with",
+            "Recommended move", "Today's connect-ladder move", "Next action date", "Done?", "Outcome / notes", "LinkedIn"]
+    header(ws, 1, cols, [6, 8, 24, 26, 36, 12, 6, 15, 6, 11, 16, 12, 8, 30, 55, 40, 12, 8, 30, 34])
+    qmap = {m["name"]: m for m in queue.get("moves", [])}
+    jpm = re.compile(r"j\.?\s?p\.?\s?morgan|jpmorgan|chase", re.I)
+    recruit = re.compile(r"recruit|campus|talent|university relations", re.I)
+    out = []
+    for g in graph:
+        th = threads.get(g["name"], {})
+        out.append(dict(g, last=th.get("last"), last_from=th.get("last_from", ""), src="LinkedIn"))
+    seen = {name_slug(x["name"]) for x in out}
+    for key, c in crm.items():
+        warm = c.get("status", "cold") not in ("cold", "dropped", "") or c.get("how_met") in ("school", "mutual", "cold-converted")
+        if not warm or key.lower() in seen or name_slug(c["name"]) in seen or c.get("network") not in ("s-and-t", "faculty", "college"):
+            continue
+        out.append({"name": c["name"], "company": c.get("firm", ""), "position": c.get("role", ""),
+                    "connected": "", "url": c.get("linkedin", ""), "in_crm": True,
+                    "state": "CRM warm: " + (c.get("status") if c.get("status") not in ("cold", "", None) else "met via " + c.get("how_met", "")), "msgs": 0, "markets": c.get("network") == "s-and-t",
+                    "senior": c.get("tier") in ("md", "vp"), "last": None, "last_from": "", "src": "CRM"})
+
+    def score(x):
+        s = 0
+        s += {"REPLIED": 100, "SENT-NO-REPLY": 40}.get(x["state"], 60 if x["state"].startswith("CRM") else 0)
+        s += 30 if x["markets"] else 0
+        s += 15 if x["senior"] else 0
+        s += 25 if jpm.search(x["company"] or "") else 0
+        s += 20 if recruit.search(x["position"] or "") else 0
+        s += 50 if x["name"] in qmap else 0
+        return s
+
+    out.sort(key=lambda x: (-score(x), x["name"]))
+    for i, x in enumerate(out, 2):
+        pos = x["position"] or ""
+        is_rec = bool(recruit.search(pos))
+        is_jpm = bool(jpm.search(x["company"] or ""))
+        sc = score(x)
+        pri = "A" if sc >= 100 else ("B" if sc >= 45 else "C")
+        if is_rec:
+            helps = "Program timelines, sophomore/insight events, getting your resume read"
+        elif x["senior"]:
+            helps = "Referral weight; an intro to the desk head or the analyst class"
+        elif x["markets"]:
+            helps = "Real desk day-to-day, what the interview tests, a resume flag to HR"
+        else:
+            helps = "A redirect to a markets colleague at their firm"
+        st = x["state"]
+        days = (TODAY - x["last"]).days if x.get("last") else None
+        if st == "REPLIED":
+            move = ("REPORT BACK + ASK. They answered before - you have standing. Tell them one concrete thing you did since (HSF pitch, FOMC post, sector book), "
+                    "then one specific question about their seat, then offer two dates for 15 min.")
+            if days and days > 90:
+                move += " Thread is %d days cold: open with the report-back, not the ask." % days
+        elif st == "SENT-NO-REPLY":
+            move = ("ONE FOLLOW-UP WITH NEW VALUE. Do not re-send the same ask. Lead with something new (a post, a pitch, a result), one question, no call ask. "
+                    "If no answer in 10 business days, stop.")
+        elif "strained" in st:
+            move = "REPAIR FIRST. Read the CRM file before touching this one; no ask until the relationship is level again."
+        elif st.startswith("CRM"):
+            move = "WARM CONTACT - use the existing relationship: report back on what you've done, then ask for one introduction to a markets seat."
+        elif x["markets"] or is_rec:
+            move = ("FIRST MESSAGE. They accepted your connection, so this is not cold. One line on who you are (Math Finance '29, Hall Street Fund), "
+                    "one specific question about their desk. No call ask in message one.")
+        else:
+            move = "LOW PRIORITY. Only after you've worked A/B rows: ask who on their firm's markets floor would be worth 10 minutes."
+        if is_jpm:
+            move += " JPM = target firm: ask specifically about the S&T SA program and which desks take sophomores to events."
+        q = qmap.get(x["name"])
+        vals = [i - 1, pri, x["name"], x["company"], pos,
+                "Markets seat" if x["markets"] else ("Senior" if x["senior"] else "Other"),
+                "Yes" if is_jpm else "", st, x["msgs"], x.get("last"), x.get("last_from"),
+                d(x.get("connected")), "Yes" if x["in_crm"] else "No", helps, move,
+                ("%s: %s" % (q["move"], q["do"])) if q else "", None, None, None, x.get("url")]
+        for c, v in enumerate(vals, 1):
+            ws.cell(row=i, column=c, value=v)
+    last = len(out) + 1
+    body(ws, 2, last, len(cols), wrap_cols=(5, 14, 15, 16, 19), date_cols=(10, 12, 17), input_cols=(17, 18, 19))
+    dv_list(ws, "R2:R%d" % last, ["Yes", "No"])
+    for p, color in (("A", "C6EFCE"), ("B", "FFEB9C")):
+        ws.conditional_formatting.add("B2:B%d" % last, CellIsRule(operator="equal", formula=['"%s"' % p], fill=PatternFill("solid", fgColor=color)))
+    ws.freeze_panes = "D2"
+    ws.auto_filter.ref = "A1:%s%d" % (get_column_letter(len(cols)), last)
+    ws["B1"].comment = Comment("A = replied before / today's connect move / JPM markets seat. B = markets seat or sent-no-reply. C = everything else. "
+                               "Ranking: a reply outranks every title (it is the only evidence someone will engage).", "OUTCRY")
+    return len(out)
+
+
+def playbook(wb):
+    ws = wb.create_sheet("Networking Playbook")
+    header(ws, 1, ["Relationship state", "The move", "Message skeleton (fill the [brackets] with real facts only)", "Follow-up cadence", "Never do"],
+           [24, 40, 80, 30, 40])
+    rows = [
+        ("Replied before (warm)", "Report back, then ask.",
+         "Hi [first name] - you told me [their specific advice] back in [month]. I [did X], and [result]. One question as I go into [program/season]: [specific question about their desk]. Would 15 minutes on [day] or [day] work?",
+         "Once at 7 business days, then let it rest 30 days.", "Open with the ask. Pretend you forgot what they said."),
+        ("Connected, never messaged", "First message is a question, not a call ask.",
+         "Hi [first name] - thanks for connecting. I'm a Math Finance student at Seton Hall ('29) running [HSF role/sector]. I've been reading about [their product/desk]; how much of [specific desk question] is [option A] vs [option B] day to day?",
+         "If they answer: ask for 15 min in reply #2. If not: one nudge at 10 business days.", "Paste the same note to 30 people. Ask for a referral in message one."),
+        ("Messaged, no reply", "One follow-up carrying something new.",
+         "Hi [first name] - following my note from [date]. Since then I [published / pitched / built X] ([link]). Still curious about [one question].",
+         "One follow-up. Then stop.", "'Just bumping this.' A third message."),
+        ("Cold (email)", "Specific hook from their own public words + one question + two dates.",
+         "Subject: [their topic], seen from [your angle]. Body: their public fact (1 line) -> who you are (1 line) -> one question -> 15 minutes, [day] or [day]?",
+         "T+5 and T+10 business days, then close.", "Guessed addresses on a sendable draft. Self-first opener ('My name is...')."),
+        ("After a call", "Thank-you within 24h, then report back in 4-6 weeks.",
+         "Thank you for [specific thing they said]. I'm going to [action]. [Optional: Would you be open to me reaching out when the [program] application opens?]",
+         "Report back once per quarter.", "Ask for a referral on the thank-you note."),
+        ("Recruiter / campus team", "Ask about process, not a job.",
+         "Hi [first name] - I'm a Math Finance sophomore at Seton Hall targeting the [program]. Are there [sophomore/insight] events this [season] I should be applying to?",
+         "One follow-up at 10 business days.", "Lie about grad year. Apply regardless; mark eligible: no where it applies."),
+    ]
+    for i, r in enumerate(rows, 2):
+        for c, v in enumerate(r, 1):
+            ws.cell(row=i, column=c, value=v)
+    body(ws, 2, len(rows) + 1, 5, wrap_cols=(1, 2, 3, 4, 5))
+    n = len(rows) + 3
+    ws.cell(row=n, column=1, value="What the data says").font = BOLD
+    facts = [
+        "Every call on record came from a warm path (in-person or named intro). Cold email: 0 calls from ~67 delivered across both lanes (sent-history-2026-09-30).",
+        "LinkedIn beats cold email (connect path layer: 89 of 213 LinkedIn-opened vs 0 calls from 66 cold emails).",
+        "Hobby hooks: 0/27. The hook that works is the improbable academic path (S&T personal-hook yield).",
+        "Zero follow-ups were sent on the 50 Jan finance emails. A follow-up is the cheapest untested lever you have.",
+    ]
+    for i, f in enumerate(facts, n + 1):
+        ws.cell(row=i, column=1, value="-")
+        ws.cell(row=i, column=2, value=f).alignment = WRAP
+        ws.merge_cells(start_row=i, start_column=2, end_row=i, end_column=5)
+        ws.cell(row=i, column=2).font = BODY
+
+
+def qbank(wb):
+    ws = wb.create_sheet("Question Bank")
+    cols = ["#", "Category", "Difficulty", "Question", "What they're testing", "A strong answer hits",
+            "Red flags", "Your answer", "Technical (1-5)", "Structure (1-5)", "Market (1-5)", "Delivery (1-5)",
+            "Weighted score", "Verdict", "Last attempt", "Attempts", "Re-drill?", "Grader notes"]
+    header(ws, 1, cols, [5, 12, 9, 40, 30, 60, 30, 60, 10, 10, 10, 10, 10, 12, 12, 9, 10, 40])
+    for i, q in enumerate(C.QUESTIONS, 2):
+        cat, diff, qq, test, hit, red = q
+        for c, v in enumerate([i - 1, cat, diff, qq, test, hit, red], 1):
+            ws.cell(row=i, column=c, value=v)
+        ws.cell(row=i, column=13, value="=IF(COUNT(I{r}:L{r})<4,\"\",I{r}*Rubric!$B$3+J{r}*Rubric!$B$4+K{r}*Rubric!$B$5+L{r}*Rubric!$B$6)".format(r=i))
+        ws.cell(row=i, column=13).number_format = "0.00"
+        ws.cell(row=i, column=14, value='=IF(M{r}="","",IF(M{r}>=4.5,"Hire",IF(M{r}>=3.75,"Strong",IF(M{r}>=3,"Borderline","No hire"))))'.format(r=i))
+        ws.cell(row=i, column=17, value='=IF(M{r}="","Not tried",IF(M{r}<3.75,"Yes",IF(AND(ISNUMBER(O{r}),TODAY()-O{r}>21),"Refresh","No")))'.format(r=i))
+    last = len(C.QUESTIONS) + 1
+    body(ws, 2, last, len(cols), wrap_cols=(4, 5, 6, 7, 8, 18), date_cols=(15,), input_cols=(8, 9, 10, 11, 12, 15, 16, 18))
+    v = DataValidation(type="whole", operator="between", formula1="1", formula2="5", allow_blank=True)
+    ws.add_data_validation(v)
+    v.add("I2:L%d" % last)
+    for txt, color in (("Hire", "C6EFCE"), ("Strong", "E2EFDA"), ("Borderline", "FFEB9C"), ("No hire", "F8CBAD")):
+        ws.conditional_formatting.add("N2:N%d" % last, CellIsRule(operator="equal", formula=['"%s"' % txt], fill=PatternFill("solid", fgColor=color)))
+    ws.freeze_panes = "E2"
+    ws.auto_filter.ref = "A1:R%d" % last
+    ws["H1"].comment = Comment("Write the answer the way you'd SAY it - out loud first, then type it. "
+                               "To get it graded as a trader would: paste the row into /grill (kenny) or belfort and put the scores they give you in I-L.", "OUTCRY")
+    return last
+
+
+def rubric(wb, qlast):
+    ws = wb.create_sheet("Rubric")
+    ws["A1"] = "Scoring rubric"
+    ws["A1"].font = TITLE
+    header(ws, 2, ["Axis", "Weight", "1 - weak", "3 - fine", "5 - desk-ready"], [22, 10, 40, 40, 50])
+    for i, (ax, w, one, three, five) in enumerate(C.RUBRIC, 3):
+        for c, v in enumerate([ax, w, one, three, five], 1):
+            ws.cell(row=i, column=c, value=v)
+        ws.cell(row=i, column=2).number_format = "0%"
+    ws.cell(row=7, column=1, value="Total (must = 100%)")
+    ws.cell(row=7, column=2, value="=SUM(B3:B6)")
+    ws.cell(row=7, column=2).number_format = "0%"
+    body(ws, 3, 7, 5, wrap_cols=(3, 4, 5), input_cols=(2,))
+    ws["B3"].comment = Comment("Weights are an OUTCRY assumption (technical heaviest because a wrong answer ends the interview). Edit B3:B6; keep the total at 100%.", "OUTCRY")
+    ws.cell(row=8, column=1, value="Verdict bands: >= 4.5 Hire / >= 3.75 Strong / >= 3.0 Borderline / below = No hire. Re-drill anything under 3.75, refresh after 21 days.").font = SUB
+
+    ws.cell(row=10, column=1, value="Example scored answer (format reference)").font = BOLD
+    header(ws, 11, ["Question", "Answer given", "Tech", "Struct", "Market", "Delivery", "Score", "Why"])
+    ex = ["A bond has modified duration 7. Yields rise 50bp. Roughly what happens to price?",
+          "Down about 3.5%, 7 times 0.5. A bit less in practice because of convexity.", 5, 5, 3, 5, None,
+          "Right and complete; market axis is 3 because the question didn't need a level."]
+    for c, v in enumerate(ex, 1):
+        ws.cell(row=12, column=c, value=v)
+    ws.cell(row=12, column=7, value="=C12*$B$3+D12*$B$4+E12*$B$5+F12*$B$6")
+    ws.cell(row=12, column=7).number_format = "0.00"
+    body(ws, 12, 12, 8, wrap_cols=(1, 2, 8))
+
+    ws.cell(row=14, column=1, value="Progress by category").font = BOLD
+    header(ws, 15, ["Category", "Questions", "Attempted", "Avg score", "Below 3.75"])
+    cats = []
+    for q in C.QUESTIONS:
+        if q[0] not in cats:
+            cats.append(q[0])
+    QB = "'Question Bank'!"
+    for i, cat in enumerate(cats, 16):
+        ws.cell(row=i, column=1, value=cat)
+        ws.cell(row=i, column=2, value='=COUNTIF(%s$B$2:$B$%d,A%d)' % (QB, qlast, i))
+        ws.cell(row=i, column=3, value='=COUNTIFS(%s$B$2:$B$%d,A%d,%s$M$2:$M$%d,">0")' % (QB, qlast, i, QB, qlast))
+        ws.cell(row=i, column=4, value='=IFERROR(AVERAGEIFS(%s$M$2:$M$%d,%s$B$2:$B$%d,A%d),"")' % (QB, qlast, QB, qlast, i))
+        ws.cell(row=i, column=4).number_format = "0.00"
+        ws.cell(row=i, column=5, value='=COUNTIFS(%s$B$2:$B$%d,A%d,%s$M$2:$M$%d,"<3.75")' % (QB, qlast, i, QB, qlast))
+    body(ws, 16, 15 + len(cats), 5)
+
+
+def kb(wb, title, cols, widths, rows):
+    ws = wb.create_sheet(title)
+    header(ws, 1, cols, widths)
+    for i, r in enumerate(rows, 2):
+        for c, v in enumerate(r, 1):
+            ws.cell(row=i, column=c, value=v)
+    body(ws, 2, len(rows) + 1, len(cols), wrap_cols=tuple(range(1, len(cols) + 1)))
+    ws.freeze_panes = "B2"
+    ws.auto_filter.ref = "A1:%s%d" % (get_column_letter(len(cols)), len(rows) + 1)
+
+
+def main():
+    crm = load_crm()
+    drafts, in_gmail = load_drafts()
+    threads, graph, export, nconn = load_linkedin()
+    queue = json.load(open(os.path.join(REPO, "areas", "network", "connect", "queue.json"), encoding="utf-8"))
+    wb = Workbook()
+    readme(wb, {"crm": len(crm), "export": export, "conns": nconn, "threads": len(threads)})
+    last = outreach(wb, crm, drafts, in_gmail, threads)
+    dashboard(wb, last)
+    ncon = connections(wb, graph, crm, threads, queue)
+    playbook(wb)
+    qlast = qbank(wb)
+    rubric(wb, qlast)
+    kb(wb, "KB - Seats", ["Seat", "What they do", "Skills", "Day shape", "Paid on", "Interview angle"], [24, 50, 34, 34, 30, 40], C.SEATS)
+    kb(wb, "KB - Products", ["Asset class", "Product", "What it is", "How it's quoted", "Key risk / measure", "What moves it", "Desk at a bank"], [12, 28, 44, 24, 24, 40, 26], C.PRODUCTS)
+    kb(wb, "KB - Trader Types", ["Type", "What they do", "Where they sit"], [26, 60, 44], C.TRADER_TYPES)
+    kb(wb, "KB - Calendar", ["Release / event", "When (typical, ET)", "Why it matters", "Most sensitive"], [34, 40, 40, 30], C.CALENDAR)
+    kb(wb, "KB - Formulas", ["Concept", "Formula", "Use"], [28, 50, 50], C.FORMULAS)
+    kb(wb, "KB - Glossary", ["Term", "Meaning"], [30, 90], C.GLOSSARY)
+    kb(wb, "KB - Firms", ["Firm / division", "What to know", "Verify at"], [36, 90, 44], C.FIRM_NOTES)
+    wb.calculation.fullCalcOnLoad = True  # no cached values from openpyxl; Excel computes on open
+    wb.save(OUT)
+    print("wrote %s  outreach=%d connections=%d questions=%d" % (OUT, last - 1, ncon, len(C.QUESTIONS)))
+
+
+if __name__ == "__main__":
+    main()
