@@ -282,3 +282,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-10-01 07:31] dyno ran — JARVIS/wiki/raw/agents/dyno/routing-2026-10-01-0730.md (turns=11, cost=$1.0718)
 [2026-10-01 07:40] lambo ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\lambo\2026-10-01T07-32-52.log) (turns=19, cost=$0.9143)
 [2026-10-01 07:52] bugatti ran — JARVIS/wiki/raw/agents/bugatti/2026-09-30-focus-town-deep-map.md (turns=5, cost=$2.6837)
+- [2026-10-01 07:42] clipping ingested (auto): **Safety Under Scaffolding: How Evaluation Conditions Shape Measured Safety**

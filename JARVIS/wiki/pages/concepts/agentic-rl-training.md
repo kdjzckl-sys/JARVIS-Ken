@@ -3,10 +3,10 @@ title: Agentic RL Training
 type: concept
 created: 2026-07-01
 last_updated: 2026-09-04
-sources: [2026-07-01-literesearcher-a-scalable-agentic-rl-training-framework-for, 2026-08-03-role-agent-bootstrapping-llm-agents-via-dual-role-evolution, 2026-08-11-acevo-adversarial-co-evolution-of-problem-distributions-and, 2026-08-12-cusearch-curriculum-rollout-sampling-via-search-depth-for-ag, 2026-08-12-memory-augmented-reinforcement-learning-agent-for-cad-genera, 2026-08-18-listen-reason-and-segment-aligning-lalms-with-editorial-judg, 2026-08-25-reinforcing-the-worlds-edge-a-continual-learning-problem-in, 2026-09-04-coral-towards-autonomous-multi-agent-evolution-for-open-ende, 2026-09-07-a-verifier-guided-explainable-reasoning-framework-with-gold]
+sources: [2026-07-01-literesearcher-a-scalable-agentic-rl-training-framework-for, 2026-08-03-role-agent-bootstrapping-llm-agents-via-dual-role-evolution, 2026-08-11-acevo-adversarial-co-evolution-of-problem-distributions-and, 2026-08-12-cusearch-curriculum-rollout-sampling-via-search-depth-for-ag, 2026-08-12-memory-augmented-reinforcement-learning-agent-for-cad-genera, 2026-08-18-listen-reason-and-segment-aligning-lalms-with-editorial-judg, 2026-08-25-reinforcing-the-worlds-edge-a-continual-learning-problem-in, 2026-09-04-coral-towards-autonomous-multi-agent-evolution-for-open-ende, 2026-09-07-a-verifier-guided-explainable-reasoning-framework-with-gold, 2026-10-01-skillmaster-toward-autonomous-skill-mastery-in-llm-agents]
 tags: [reinforcement-learning, llm-agents, deep-research, training-paradigm]
 status: stub
-last_updated: 2026-09-07
+last_updated: 2026-10-01
 ---
 
 # Agentic RL Training
@@ -136,6 +136,7 @@ Ninth axis: RLVR where the reward signal is constructed from symbolic domain ver
 - [[2026-08-25-reinforcing-the-worlds-edge-a-continual-learning-problem-in]] — invariant core + survival horizon; formal degradation theory for RL structures in decentralized Markov games; conditioning theorem (sharp bound ε/p₀); two registered 64-stream studies; abstract only
 - [[2026-09-04-coral-towards-autonomous-multi-agent-evolution-for-open-ende]] — CORAL autonomous multi-agent evolution; NOT gradient-based RL — pure LLM-based inference-time evolution with shared persistent memory; SOTA on 10 tasks; 3-10× improvement over fixed evolutionary baselines; 1363→1103 on Anthropic kernel task; the cluster's strongest positive result for persistent-memory multi-agent coordination; abstract only
 - [[2026-09-07-a-verifier-guided-explainable-reasoning-framework-with-gold]] — verifier-guided RLVR; symbolic verifiers as reward signal; P1/P2/P3 evaluation decomposition; RLVR +21.52pp on reasoning depth, symbolic verification provides answer-reliability gain; gold-anchored QLoRA initialization; abstract only
+- [[2026-10-01-skillmaster-toward-autonomous-skill-mastery-in-llm-agents]] — SkillMaster; DualAdv-GRPO for autonomous skill mastery; trajectory-informed review + counterfactual utility on probe tasks; +8.8% ALFWorld / +9.3% WebShop vs. SOTA; agents become self-improving skill managers; abstract only
 
 ## Eighth axis: CORAL — Autonomous Multi-Agent Evolution (2026-09-04)
 
@@ -155,6 +156,30 @@ CORAL diverges from every prior axis in this cluster: it is not reinforcement le
 
 Abstract only — treat quantitative results as preliminary pending full paper. See [[autonomous-multi-agent-evolution]] for the concept hub and [[open-ended-discovery]] for the problem class.
 
+## Tenth axis: SkillMaster — Autonomous Skill Mastery via DualAdv-GRPO (2026-10-01)
+
+SkillMaster diverges from the prior nine axes in what it trains: not *how* an agent searches, reasons, or retrieves — but *how* an agent manages its own skill repertoire. Prior axes improve task execution; SkillMaster improves the skill library the agent uses for task execution.
+
+**What SkillMaster adds**: all prior axes treat skill management as external — governed by teachers, auxiliary modules, or the researcher's design. SkillMaster is the first axis where the agent itself is trained to create, refine, and select skills from trajectory evidence alone.
+
+**Three mechanisms**:
+1. **Trajectory-informed skill review** — after each episode, the agent proposes/updates/retains skills from episode evidence. The training signal comes from the agent's own execution trace, not from an external evaluator.
+2. **Counterfactual utility** — each candidate skill edit is evaluated on related probe tasks before commitment, providing a direct, targeted learning signal rather than using overall task success as a noisy proxy.
+3. **DualAdv-GRPO** — separate advantage estimation for task-solving actions vs. skill-editing decisions. Without the separation, GRPO's single advantage estimate conflates the two objectives and training destabilizes.
+
+**Results**: +8.8% ALFWorld / +9.3% WebShop vs. SOTA baselines; best among all compared methods. Post-training analysis: agents identify skill failures, refine procedural knowledge from trajectory evidence, and transfer improvements to future tasks — with limited skill-bank edits. A smaller, higher-quality library, not unconstrained accumulation.
+
+**Positioning against prior axes**:
+- All nine prior axes address the *quality or efficiency of task solving* (environment stability, reward signals, batch sampling, retrieval policy, cross-modal generality, formal degradation, inference-time evolution, verifier-grounded reward).
+- SkillMaster addresses *skill repertoire management as a trainable capability* — orthogonal to all nine.
+
+**Relationship to SkillRevise and Gavel**:
+- [[llm-agent-skill-revision]] (SkillRevise): revises skill *artifacts* post-hoc from execution traces — the repair loop runs after training, outside the agent.
+- [[frozen-llm-skill-routing]] (Gavel): routes among skills at inference time by probing frozen LLM activations.
+- SkillMaster: trains the agent to do what SkillRevise does, intrinsically, during task solving. The three compose: SkillMaster → SkillRevise → Gavel.
+
+Abstract only — treat quantitative results as preliminary. See [[autonomous-skill-mastery]] for the concept hub.
+
 ## Related
 
 - [[jarvis]] — runs Claude-based research agents; Claude-4.5 Sonnet is a comparison baseline in the LiteResearcher paper
@@ -172,3 +197,5 @@ Abstract only — treat quantitative results as preliminary pending full paper. 
 - [[autonomous-multi-agent-evolution]] — concept hub for the CORAL eighth axis; founding source arXiv:2604.01658
 - [[open-ended-discovery]] — problem class for the CORAL eighth axis; best-known score as target; knowledge accumulation as structural requirement
 - [[library-drift-governance]] — governance-side failure mode that the invariant-core expiry bound explains from first principles
+- [[autonomous-skill-mastery]] — concept hub for the tenth axis (SkillMaster); founding source arXiv:2605.08693
+- [[frozen-llm-skill-routing]] — skill selection at inference time; pairs with SkillMaster (create/refine) as complementary lifecycle layers

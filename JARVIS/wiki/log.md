@@ -4,6 +4,17 @@ Chronological, append-only. Ingests, syntheses-filed-back-from-query, and lint p
 
 Entry format — keep the `## [YYYY-MM-DD] <action> | <subject>` prefix consistent so the log stays grep-able: `grep "^## \[" log.md | tail -10`.
 
+## [2026-10-01] ingest | SkillMaster: Toward Autonomous Skill Mastery in LLM Agents (arXiv:2605.08693)
+
+- New source page: `pages/sources/2026-10-01-skillmaster-toward-autonomous-skill-mastery-in-llm-agents.md` — arXiv:2605.08693v3; DualAdv-GRPO + trajectory-informed skill review + counterfactual utility on probe tasks; **load-bearing**: "SkillMaster moves LLM agents beyond mere skill use toward self-improving agents capable of developing, adapting, and applying their own skill repertoires"; +8.8% ALFWorld / +9.3% WebShop vs. SOTA; abstract only; paper #152 in JARVIS cluster; Auctus delivery surface #78
+- New concept stub: `pages/concepts/autonomous-skill-mastery.md` — training-time internalization of skill management; three-mechanism summary (trajectory review / counterfactual utility / DualAdv-GRPO); skill lifecycle table (SkillMaster → SkillRevise → Gavel → fleet governance); links to [[agentic-rl-training]], [[llm-agent-skill-revision]], [[frozen-llm-skill-routing]], [[library-drift-governance]], [[auctus-systems-and-ops]], [[jarvis]]
+- Updated: `pages/concepts/agentic-rl-training.md` — added 10th axis (SkillMaster — autonomous skill mastery via DualAdv-GRPO); source-id added to frontmatter sources list; `last_updated: 2026-10-01`; added [[autonomous-skill-mastery]] and [[frozen-llm-skill-routing]] to Related section
+- Updated: `pages/concepts/llm-agent-skill-revision.md` — added "SkillMaster: training-time complement" section explaining artifact-level vs. training-time distinction and full skill lifecycle table; source-id added to frontmatter; `last_updated: 2026-10-01`
+- Updated: `pages/entities/auctus-systems-and-ops.md` — source-id added to frontmatter sources list
+- Updated: `pages/entities/jarvis.md` — source-id added to frontmatter sources list
+- Updated: `index.md` — new source entry prepended (Sources section); new concept entry prepended (Concepts section)
+- §4a check: source page → [[auctus-systems-and-ops]] ✓ (entity, first Connections link) + [[jarvis]] ✓ (entity, second link); autonomous-skill-mastery stub → [[auctus-systems-and-ops]] ✓ (entity, in Related) + [[jarvis]] ✓; reverse links: both entity pages carry new source-id in frontmatter ✓; no orphans
+
 ## [2026-10-01] ingest | Evaluating Agents Across Runtime Contracts: When Mismatch Costs Efficiency or Quality (arXiv:2603.01209)
 
 - New source page: `pages/sources/2026-10-01-evaluating-agents-across-runtime-contracts-when-mismatch-cos.md` — arXiv:2603.01209v3; CodeAct runtime contract transfer study; Qwen3-8B; four training-deployment combinations; **load-bearing**: "Evaluations of trace-fine-tuned agents should specify episode limits, test runtime transfer across caps, and report cost alongside quality"; 25 calls/turn mismatch = 0.07 vs. 0.66 matched; 80 calls/turn mismatch = 0.61 vs. 0.77 matched + 4.4× tokens; abstract only; paper #150 in JARVIS cluster

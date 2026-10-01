@@ -2,8 +2,8 @@
 title: LLM Agent Skill Revision
 type: concept
 created: 2026-06-18
-last_updated: 2026-07-31
-sources: [2026-06-18-skillrevise-improving-llm-authored-agent-skills-via-trace-co, 2026-07-31-library-drift-diagnosing-and-fixing-a-silent-failure-mode-in]
+last_updated: 2026-10-01
+sources: [2026-06-18-skillrevise-improving-llm-authored-agent-skills-via-trace-co, 2026-07-31-library-drift-diagnosing-and-fixing-a-silent-failure-mode-in, 2026-10-01-skillmaster-toward-autonomous-skill-mastery-in-llm-agents]
 tags: [jarvis, agent-skills, llm-agents, skill-revision, skill-lifecycle]
 status: stub
 ---
@@ -36,9 +36,33 @@ When LLM agents accumulate skills without outcome-driven retirement or populatio
 
 The complete skill lifecycle is therefore: per-skill iterative revision (SkillRevise — this page) **+** fleet-level retirement + cap + authoring prior ([[library-drift-governance]]). Neither alone is sufficient at scale.
 
+## SkillMaster: training-time complement (2026-10-01)
+
+[[autonomous-skill-mastery]] (SkillMaster, arXiv:2605.08693) is a training-time complement to SkillRevise. The two are not the same approach:
+
+- **SkillRevise** (this page): an *artifact-level* loop that runs outside the agent — diagnose defects from execution traces → retrieve repair principles → apply targeted edits to the skill file → verify. The agent is fixed; the skill artifact is improved post-hoc by a separate process.
+- **SkillMaster**: a *training-time* internalization — the agent itself is trained (via DualAdv-GRPO + trajectory-informed review + counterfactual utility on probe tasks) to propose, update, and select skills during task solving. The agent becomes a skill manager; no external artifact-editing loop is needed.
+
+Results: SkillMaster +8.8% ALFWorld / +9.3% WebShop vs. SOTA baselines.
+
+The two compose: SkillRevise is still valuable for cold-start (an initial skill artifact gives the agent something to improve from), and for agent architectures where training-time skill internalization is not available. SkillMaster is the training-time upstream; SkillRevise is the deployment-time fallback.
+
+The full skill lifecycle (three complementary layers):
+
+| Layer | Mechanism | Timing |
+|---|---|---|
+| Create/Refine/Select | SkillMaster ([[autonomous-skill-mastery]]) | Training-time |
+| Revise artifacts | SkillRevise (this concept) | Post-hoc |
+| Route at inference | Gavel ([[frozen-llm-skill-routing]]) | Inference-time |
+| Fleet governance | Library Drift ([[library-drift-governance]]) | Ongoing |
+
+Source: [[2026-10-01-skillmaster-toward-autonomous-skill-mastery-in-llm-agents]].
+
 ## Related
 
 - [[jarvis]] — entity; JARVIS skill files are the artifact class
 - [[library-drift-governance]] — concept; fleet-level skill lifecycle governance (retirement, active-cap, meta-skill prior)
 - [[runtime-agent-adaptation]] — complementary: runtime config adaptation vs offline skill revision
 - [[agentic-evaluation]] — complementary: output evaluation vs skill improvement
+- [[autonomous-skill-mastery]] — concept hub for SkillMaster (training-time complement)
+- [[frozen-llm-skill-routing]] — concept; inference-time routing layer completing the skill lifecycle

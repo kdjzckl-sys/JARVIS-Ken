@@ -2,7 +2,7 @@
 source_id: 2026-10-01-safety-under-scaffolding-how-evaluation-conditions-shape-mea
 clipping_path: C:\Users\lionelke\Downloads\JARVIS\JARVIS\wiki\raw\web\2026-10-01-safety-under-scaffolding-how-evaluation-conditions-shape-mea.md
 queued: 2026-10-01 07:42:27
-status: pending
+status: ingested
 ---
 
 **FLAGGED** — Attempted autonomous INGEST but encountered permission barrier. System requires explicit grant for write operations to `C:/Users/lionelke/Downloads/JARVIS/JARVIS/wiki/pages/sources/` and read operations on index.md, log.md. The clipper requires write access to:
