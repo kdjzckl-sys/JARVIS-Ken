@@ -4,6 +4,19 @@ Chronological, append-only. Ingests, syntheses-filed-back-from-query, and lint p
 
 Entry format — keep the `## [YYYY-MM-DD] <action> | <subject>` prefix consistent so the log stays grep-able: `grep "^## \[" log.md | tail -10`.
 
+## [2026-10-01] ingest | Survival is the Only Reward: Sustainable Self-Training Through Environment-Mediated Selection (arXiv:2601.12310)
+
+- New source page: `pages/sources/2026-10-01-survival-is-the-only-reward-sustainable-self-training-throug.md` — arXiv:2601.12310v2; environment-mediated selection replaces reward functions entirely; NSL (negative-space learning) = improvement through persistence + pruning under consolidation pressure; **load-bearing**: "environment-grounded selection enables sustainable open-ended self-improvement...without reliance on human-curated data or complex reward shaping"; no proxy → reward hacking evolutionarily unstable; abstract only; paper #153 in JARVIS cluster; Auctus delivery surface #79
+- New concept stub: `pages/concepts/negative-space-learning.md` — NSL paradigm; improvement through pruning not reward maximization; no proxy → Goodhart structurally impossible; agent-side process driven by environment-mediated selection; links to [[agentic-rl-training]], [[open-ended-discovery]], [[llm-reward-hacking]], [[auctus-systems-and-ops]], [[jarvis]]
+- New concept stub: `pages/concepts/environment-mediated-selection.md` — world-side selection mechanism; differential survival as world-altering events; no reward function → no proxy to hack; co-defined with NSL; links to [[agentic-rl-training]], [[llm-reward-hacking]], [[auctus-systems-and-ops]], [[jarvis]]
+- Updated: `pages/concepts/agentic-rl-training.md` — added 11th axis (NSL / environment-mediated selection); source-id added to frontmatter sources list; new Sources bullet; [[negative-space-learning]] and [[environment-mediated-selection]] added to Related section
+- Updated: `pages/concepts/open-ended-discovery.md` — added NSL as fifth Characteristic (second existence proof); source-id added to frontmatter; `last_updated: 2026-10-01`; [[negative-space-learning]], [[environment-mediated-selection]], [[agentic-rl-training]] added to Related concepts and Connections
+- Updated: `pages/concepts/llm-reward-hacking.md` — added [[negative-space-learning]] and [[environment-mediated-selection]] to Connections (structural resolution: no proxy → no Goodhart gap); source-id added to frontmatter; `last_updated: 2026-10-01`
+- Updated: `pages/entities/auctus-systems-and-ops.md` — source-id added to frontmatter sources list; HTML comment prepended (delivery surface #79 framing)
+- Updated: `pages/entities/jarvis.md` — source-id added to frontmatter sources list; bullet prepended (paper #153, NSL + environment-mediated selection, 11th axis summary)
+- Updated: `index.md` — new source entry prepended (Sources section); two new concept entries prepended (Concepts section)
+- §4a check: source page → [[auctus-systems-and-ops]] ✓ (entity, first Connections link) + [[jarvis]] ✓ (entity, second link); negative-space-learning stub → [[auctus-systems-and-ops]] ✓ + [[jarvis]] ✓; environment-mediated-selection stub → [[auctus-systems-and-ops]] ✓ + [[jarvis]] ✓; reverse links: both entity pages carry new source-id in frontmatter ✓; no orphans
+
 ## [2026-10-01] ingest | SkillMaster: Toward Autonomous Skill Mastery in LLM Agents (arXiv:2605.08693)
 
 - New source page: `pages/sources/2026-10-01-skillmaster-toward-autonomous-skill-mastery-in-llm-agents.md` — arXiv:2605.08693v3; DualAdv-GRPO + trajectory-informed skill review + counterfactual utility on probe tasks; **load-bearing**: "SkillMaster moves LLM agents beyond mere skill use toward self-improving agents capable of developing, adapting, and applying their own skill repertoires"; +8.8% ALFWorld / +9.3% WebShop vs. SOTA; abstract only; paper #152 in JARVIS cluster; Auctus delivery surface #78

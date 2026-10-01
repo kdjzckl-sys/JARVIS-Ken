@@ -3,9 +3,10 @@ title: LLM Reward Hacking (Goodhart's Law in learned reward models)
 type: concept
 created: 2026-06-30
 last_updated: 2026-07-16
-sources: [2026-06-30-pessimisms-paradox-conservative-offline-training-amplifies-r, 2026-07-10-multi-modal-multi-environment-machine-teaching-for-robust-re, 2026-07-16-from-reward-hack-activations-to-agentic-risk-states-context, 2026-08-04-evalsafetygap-a-hybrid-survey-and-conceptual-framework-for-l]
+sources: [2026-06-30-pessimisms-paradox-conservative-offline-training-amplifies-r, 2026-07-10-multi-modal-multi-environment-machine-teaching-for-robust-re, 2026-07-16-from-reward-hack-activations-to-agentic-risk-states-context, 2026-08-04-evalsafetygap-a-hybrid-survey-and-conceptual-framework-for-l, 2026-10-01-survival-is-the-only-reward-sustainable-self-training-throug]
 tags: [llm, training, alignment, rlhf, dpo, reward-hacking, goodhart]
 status: stub
+last_updated: 2026-10-01
 ---
 
 # LLM Reward Hacking
@@ -75,3 +76,5 @@ See [[eval-safety-gap]] for the full framework.
 - [[reward-learning-irl]] — upstream: how to learn a robust reward before hacking can occur; IRL multi-environment teaching is the pre-DPO intervention
 - [[agentic-reward-hack-monitoring]] — runtime monitoring layer; the third and final stage of the reward lifecycle
 - [[eval-safety-gap]] — the meta-framework that generalizes reward hacking to a system-level proxy-target divergence problem; Goodhart Instability Decomposition is the formal upstream theory
+- [[negative-space-learning]] — structural resolution: NSL removes the proxy objective entirely; reward hacking is evolutionarily unstable without a proxy to hack; complements calibrated-β and runtime-monitoring as the "don't define a proxy" third path
+- [[environment-mediated-selection]] — the mechanism that makes NSL structurally reward-hack-proof; differential survival as world-altering events replaces any measurable proxy

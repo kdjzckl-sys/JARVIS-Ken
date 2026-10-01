@@ -3,7 +3,7 @@ title: Agentic RL Training
 type: concept
 created: 2026-07-01
 last_updated: 2026-09-04
-sources: [2026-07-01-literesearcher-a-scalable-agentic-rl-training-framework-for, 2026-08-03-role-agent-bootstrapping-llm-agents-via-dual-role-evolution, 2026-08-11-acevo-adversarial-co-evolution-of-problem-distributions-and, 2026-08-12-cusearch-curriculum-rollout-sampling-via-search-depth-for-ag, 2026-08-12-memory-augmented-reinforcement-learning-agent-for-cad-genera, 2026-08-18-listen-reason-and-segment-aligning-lalms-with-editorial-judg, 2026-08-25-reinforcing-the-worlds-edge-a-continual-learning-problem-in, 2026-09-04-coral-towards-autonomous-multi-agent-evolution-for-open-ende, 2026-09-07-a-verifier-guided-explainable-reasoning-framework-with-gold, 2026-10-01-skillmaster-toward-autonomous-skill-mastery-in-llm-agents]
+sources: [2026-07-01-literesearcher-a-scalable-agentic-rl-training-framework-for, 2026-08-03-role-agent-bootstrapping-llm-agents-via-dual-role-evolution, 2026-08-11-acevo-adversarial-co-evolution-of-problem-distributions-and, 2026-08-12-cusearch-curriculum-rollout-sampling-via-search-depth-for-ag, 2026-08-12-memory-augmented-reinforcement-learning-agent-for-cad-genera, 2026-08-18-listen-reason-and-segment-aligning-lalms-with-editorial-judg, 2026-08-25-reinforcing-the-worlds-edge-a-continual-learning-problem-in, 2026-09-04-coral-towards-autonomous-multi-agent-evolution-for-open-ende, 2026-09-07-a-verifier-guided-explainable-reasoning-framework-with-gold, 2026-10-01-skillmaster-toward-autonomous-skill-mastery-in-llm-agents, 2026-10-01-survival-is-the-only-reward-sustainable-self-training-throug]
 tags: [reinforcement-learning, llm-agents, deep-research, training-paradigm]
 status: stub
 last_updated: 2026-10-01
@@ -137,6 +137,7 @@ Ninth axis: RLVR where the reward signal is constructed from symbolic domain ver
 - [[2026-09-04-coral-towards-autonomous-multi-agent-evolution-for-open-ende]] — CORAL autonomous multi-agent evolution; NOT gradient-based RL — pure LLM-based inference-time evolution with shared persistent memory; SOTA on 10 tasks; 3-10× improvement over fixed evolutionary baselines; 1363→1103 on Anthropic kernel task; the cluster's strongest positive result for persistent-memory multi-agent coordination; abstract only
 - [[2026-09-07-a-verifier-guided-explainable-reasoning-framework-with-gold]] — verifier-guided RLVR; symbolic verifiers as reward signal; P1/P2/P3 evaluation decomposition; RLVR +21.52pp on reasoning depth, symbolic verification provides answer-reliability gain; gold-anchored QLoRA initialization; abstract only
 - [[2026-10-01-skillmaster-toward-autonomous-skill-mastery-in-llm-agents]] — SkillMaster; DualAdv-GRPO for autonomous skill mastery; trajectory-informed review + counterfactual utility on probe tasks; +8.8% ALFWorld / +9.3% WebShop vs. SOTA; agents become self-improving skill managers; abstract only
+- [[2026-10-01-survival-is-the-only-reward-sustainable-self-training-throug]] — "Survival is the Only Reward"; environment-mediated selection replaces reward function entirely; NSL (negative-space learning) = improvement through persistence + pruning under consolidation pressure; no proxy → reward hacking evolutionarily unstable; meta-learning strategies emerge without explicit instruction; abstract only
 
 ## Eighth axis: CORAL — Autonomous Multi-Agent Evolution (2026-09-04)
 
@@ -180,6 +181,23 @@ SkillMaster diverges from the prior nine axes in what it trains: not *how* an ag
 
 Abstract only — treat quantitative results as preliminary. See [[autonomous-skill-mastery]] for the concept hub.
 
+## Eleventh axis: NSL — Environment-Mediated Selection for Reward-Free Self-Training (2026-10-01)
+
+This axis diverges from all ten prior axes in one fundamental way: it removes the reward function entirely. Every prior axis assumes some optimization signal — GRPO, curriculum signals, verifier feedback, counterfactual utility, survival horizon bounds. This paper argues the signal itself is the problem.
+
+**What this axis adds**: environment-mediated selection as a mechanism where differential survival as world-altering events replaces any reward proxy. The agent-side process is **negative-space learning (NSL)**: improvement through persistence + pruning under consolidation pressure, not reward maximization.
+
+**Why reward hacking is evolutionarily unstable here**: Goodhart's Law operates when there is a measurable proxy separate from the true objective. Environment-mediated selection defines no proxy — only survival. There is nothing to hack.
+
+**Meta-learning without explicit instruction**: meta-learning strategies emerge under environment-mediated selection without being explicitly taught — a structural consequence of sustained selection pressure rather than a designed objective.
+
+**Positioning against prior ten axes**:
+- Axes 1–10 all define some optimization signal (reward, GRPO objective, verifier score, curriculum signal, counterfactual utility, survival horizon) and improve how well the agent optimizes it.
+- This axis removes the signal. The improvement mechanism is not "better optimization" but "survival under selection."
+- Orthogonal to all ten prior axes — not a competing method but a different regime entirely.
+
+One source only, abstract only — treat all claims as preliminary. See [[negative-space-learning]] for the agent-side process and [[environment-mediated-selection]] for the selection mechanism.
+
 ## Related
 
 - [[jarvis]] — runs Claude-based research agents; Claude-4.5 Sonnet is a comparison baseline in the LiteResearcher paper
@@ -199,3 +217,5 @@ Abstract only — treat quantitative results as preliminary. See [[autonomous-sk
 - [[library-drift-governance]] — governance-side failure mode that the invariant-core expiry bound explains from first principles
 - [[autonomous-skill-mastery]] — concept hub for the tenth axis (SkillMaster); founding source arXiv:2605.08693
 - [[frozen-llm-skill-routing]] — skill selection at inference time; pairs with SkillMaster (create/refine) as complementary lifecycle layers
+- [[negative-space-learning]] — concept hub for the 11th axis; improvement through pruning under consolidation pressure, not reward maximization; founding source arXiv:2601.12310
+- [[environment-mediated-selection]] — concept hub for the 11th axis; world-side selection mechanism; no proxy → reward hacking evolutionarily unstable; founding source arXiv:2601.12310
