@@ -1,11 +1,11 @@
-Three trucks sold three years ago are still on the books at this fleet's insurance carrier. $14,200 in premium this year, on trucks somebody else owns now.
+You paid $9,600 in late fees and reinstatement costs to the same city, three years running, because nobody renewed the business license until the city's own inspector taped a notice to the door.
 
-The renewal notice is the only time anyone lines the policy schedule up against the asset ledger, once a year, so a truck that leaves the fleet in January can ride the schedule for eleven months before anyone notices it's gone.
+The expiration date was never hidden. It's printed right on the certificate, framed on the wall behind the register at that location, the same piece of paper the city itself issued. Renewal only happens when someone else forces the question, an inspector, a landlord, a vendor's insurance audit, because reading a date off a framed certificate isn't a job anyone owns, it's a thing that's supposed to just get remembered.
 
-This fleet's renewal notice came and went three times with the same three VINs still on it, because whoever signs the check every year is anchored on the total due, not the forty-plus rows underneath it. The invoice looks right every time. A wrong VIN inside a right-looking total doesn't stand out on its own.
+Three years running, the same city, the same location, and the certificate's expiration date never got smaller or harder to read the third year than it was the first.
 
-We built an agent that runs the VIN-to-ledger match monthly instead of waiting on the renewal quote. It pulls the current asset ledger, checks every VIN still on the policy schedule against it, and flags anything sold but never dropped.
+We built an agent that pulls the expiration date off every license across every location monthly and starts a 30-day countdown before the deadline, not after a notice shows up.
 
-At the next renewal, premium on dead VINs dropped from $14,200 to under $300. The $300 was one truck mid-sale, contract signed but not yet closed, correctly still on the books.
+This year: $9,600 down to $400. The $400 was one renewal filed nine days ahead of the deadline, application submitted but not yet approved when the monthly check ran, correctly left open instead of flagged as missed.
 
-If your fleet schedule hasn't been checked against your asset ledger since the last renewal, reply SCHEDULE and I'll send you the monthly match spec.
+If any of your locations are running on a license you haven't personally checked the date on this year, reply LICENSE and I'll send the expiration pull, the 30-day countdown, and the list of licenses already inside that window.
