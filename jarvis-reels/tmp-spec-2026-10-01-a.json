@@ -1,0 +1,21 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "Your route ran the pump-out. Billing never closed.",
+  "stat": {
+    "value": "Pumped ≠ Invoiced",
+    "label": "Service-route pump-outs matched to a closed site invoice",
+    "imagePrompt": "dark cinematic construction site at dusk, row of portable sanitation units along a chain-link fence, service truck idling, moody low light, no faces, minimal"
+  },
+  "outro": "Comment the last pump-out route that ran clean but sat unbilled. I'll send the route trigger, the site match, and the agent that runs it. (//johnroute)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought they had a route problem. They had a service-to-invoice seam.\nThe driver closes the ticket the moment the tank is pumped, not at the yard's week-end billing run. One site's ticket clears six routes running for the same regional general contractor, and the service record was never missing — it was signed and sitting in the same driver's route app the whole time, and the site log never got any less clear.\n→ @auctussystemsandops (//johnroute)",
+  "hashtags": [
+    "#portablesanitation",
+    "#constructionservices",
+    "#fieldservice",
+    "#opsautomation",
+    "#agenticAI"
+  ]
+}

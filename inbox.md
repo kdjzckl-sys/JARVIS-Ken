@@ -290,3 +290,8 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-10-01 13:06] bmw SKIPPED — daily budget $8 hit (today: $12.726082)
 
 - [reels] Alt. Ego re-render COMPLETE: all 41 reels current, covers exported. Nothing is blocking a post. (2026-10-01)
+[2026-10-01T13:36:24] [P1] chairman escalation — auctus: physical_address null blocks email auto-send — ratified 09-28, PO box is the only remaining gate; strip Stanton reference from drafts first  Brief: JARVIS/wiki/raw/agents/chairman/2026-10-01-executive-brief.md
+[2026-10-01T13:36:25] [P1] chairman escalation — alt-ego: Reel #1 unposted 65d + server/.env 5 vars block first user — both are 10-min Kenneth-only actions, no agents needed  Brief: JARVIS/wiki/raw/agents/chairman/2026-10-01-executive-brief.md
+[2026-10-01T13:36:26] [P1] chairman escalation — alt-ego: Midas SILENT 65d — no JARVIS-Agent-Midas scheduled task; autoresearch deadlocked by 48h freshness gate  Brief: JARVIS/wiki/raw/agents/chairman/2026-10-01-executive-brief.md
+[2026-10-01T13:36:27] [P1] chairman escalation — jarvis: Compass refresh 13d overdue (was due 09-18) — Auctus and Alt-Ego ramp targets are both fiction  Brief: JARVIS/wiki/raw/agents/chairman/2026-10-01-executive-brief.md
+[2026-10-01T13:36:28] [P1] chairman escalation — alt-ego: Creator network question open 11d (09-20) — ferrari next queue entry blocked; yes or no determines owned-account vs creator-farm strategy  Brief: JARVIS/wiki/raw/agents/chairman/2026-10-01-executive-brief.md

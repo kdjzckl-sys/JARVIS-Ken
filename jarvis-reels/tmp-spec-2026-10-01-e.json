@@ -1,0 +1,21 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "Your hives moved to the orchard. Billing never followed.",
+  "stat": {
+    "value": "Placed ≠ Invoiced",
+    "label": "Hive placements matched to a closed grower invoice",
+    "imagePrompt": "dark cinematic almond orchard at dusk, rows of beehive boxes stacked on a flatbed trailer, single work light, moody amber tones, no faces, minimal"
+  },
+  "outro": "Comment the last hive placement that closed before the grower invoice matched it. I'll send the placement trigger, the invoice match, and the agent that runs it. (//hivegap)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought they had a logistics problem. They had a placement-to-invoice seam.\nThe crew logs the hive count the moment the trailer's unloaded, not at the operator's season-end billing run. One grower's invoice misses five placements running, for the same regional almond co-op, and the placement count was never missing — it was logged and sitting in the same crew lead's tablet the whole time, and the stocking density never got any less clear. One pending contract — hives delivered but the acreage not yet confirmed — correctly sat open, which is the one case the check should leave alone.\n→ @auctussystemsandops (//hivegap)",
+  "hashtags": [
+    "#commercialbeekeeping",
+    "#agriculture",
+    "#cropservices",
+    "#opsautomation",
+    "#agenticAI"
+  ]
+}

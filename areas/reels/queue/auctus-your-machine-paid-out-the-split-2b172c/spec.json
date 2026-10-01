@@ -1,0 +1,21 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "Your machine paid out. The split never posted.",
+  "stat": {
+    "value": "Collected ≠ Split",
+    "label": "Location collections matched to the venue's commission statement",
+    "imagePrompt": "dark cinematic dive bar at night, pool table and jukebox under a single hanging lamp, coin box open on a nearby stool, moody violet light, no faces, minimal"
+  },
+  "outro": "Comment the last collection that ran before the venue's split got posted. I'll send the collection trigger, the commission match, and the agent that runs it. (//routesplit)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought they had a shrinkage problem. They had a collection-to-split seam.\nThe route tech counts the box the moment it's pulled, not at the operator's month-end statement run. One venue's split runs short five collections running, for the same regional bar group, and the count sheet was never missing — it was logged and sitting in the same route tech's clipboard the whole time.\n→ @auctussystemsandops (//routesplit)",
+  "hashtags": [
+    "#amusementroute",
+    "#vendingindustry",
+    "#opsautomation",
+    "#agenticAI",
+    "#smallbusiness"
+  ]
+}
