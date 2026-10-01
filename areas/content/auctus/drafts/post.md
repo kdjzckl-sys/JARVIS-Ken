@@ -1,13 +1,13 @@
-A local retailer paid $9,600 in late fees and reinstatement costs this year because its business license lapsed before anyone renewed it.
+Fourteen invoices went out at the old rate after a price increase took effect, and the company left $22,300 in signed revenue on the table before anyone caught it.
 
-The miss isn't a compliance problem, it's a timing problem: the only time anyone checks the license is the annual facilities walk-through, not the day the certificate's printed expiration date actually arrives.
+The price increase was signed and dated the day the customer signed the amendment. The billing system's rate table only gets refreshed during the quarterly pricing review, so anything signed between reviews runs on the old number until the next one happens to catch it.
 
-The license lapsed three years running. The expiration date never got smaller or harder to read the third year than it was the first.
+Fourteen invoices in a row went out at the old rate. The signed amendment sitting in the contract file never got harder to find on invoice fourteen than it was on invoice one.
 
-The date was never missing information. It's printed on the certificate itself, framed on the wall behind the register, the same document the city issued at approval.
+The new rate was never missing paperwork, it was sitting in a signed PDF in the contract folder the whole time.
 
-We built an agent that checks the expiration date against today's date every month and starts a 30-day countdown before the deadline, not after the city's inspector finds it first.
+We built an agent that checks every active contract's signed rate against what the billing system is actually charging the day a new invoice goes out, not at the next quarterly review.
 
-This year: $9,600 down to $400. The $400 was one renewal filed nine days ahead of the deadline, application submitted but not yet approved when the monthly check ran, correctly left open instead of flagged as missed.
+This year: $22,300 in missed billing caught and corrected down to $400. The $400 was one invoice issued during the amendment's five-day signature-countersignature window, correctly billed at the old rate because the new one hadn't taken effect yet.
 
-If your license renewal only gets checked at the annual facilities walk-through, reply LICENSE and I'll send the monthly expiration check, the 30-day countdown trigger, and the list of licenses already inside that window.
+If your billing system's rate table only updates on a quarterly cycle, reply RATE and I'll send the contract-to-invoice match, the same-day flag, and the list of contracts already running on a stale rate.
