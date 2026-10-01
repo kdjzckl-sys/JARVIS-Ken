@@ -41,6 +41,147 @@ Never guess an email. Never invent a class year.
 
 ---
 
+## 2026-10-01 — TWO VERIFIED, BOTH MARKETS-FACING, ONE OF THEM TIER 1; A NEW ANCHOR DOOR (THE EMPLOYER'S OWN BIO API)
+
+**Binding constraint, stated once: `grep -c 'status:[ ]se[n]t'` = 0, eleventh consecutive week.** Tally **57 drafted / 26 sourced / 0 sent → 59 / 26 / 0**
+(Scott and Furey enter as `drafted`: sourced and drafted this run). **Today, Thu 2026-10-01, is BJ (Agudelo)'s send date.** Next in the queue: BV
+(Khalil) Tue 10-06, BL (Makkar) Thu 10-08.
+
+### NET-NEW VERIFIED: TWO
+
+| Name | Firm | Seat | SHU tie | Status | Last touch | Next touch | Source |
+|---|---|---|---|---|---|---|---|
+| **Matthew Scott** — net-new verified 2026-10-01 | **AllianceBernstein (AB)**, location printed as **New York** | **Senior Vice President, Head of Core Fixed Income and Multi-Asset Trading.** A trader since 2007; trades **interest-rate and inflation derivatives, government bonds (incl. TIPS) and securitizations**. Earlier: portfolio assistant on high-grade bond portfolios, then derivative investment shared services. AB firm start **06/12/2004** (printed in AB's bio API). **Seat honesty: tier 1, a buy-side rates/inflation trading head in Manhattan. The best seat-fit this CRM has added since Khalil** | **"He holds a BS in finance and an MBA in finance, both from Seton Hall University" — PRINTED by the employer.** Checked for "Preparatory": absent. **Approximate BS class year ~2000–2001, DERIVED, NOT PRINTED**, from AB's own structured field `yrsOfExperience: 01/01/2001` (industry start, year precision only). The MBA year is later and unknown. **NO DRAFT ASSERTS A YEAR** | drafted | — | **Draft BX**, LinkedIn 293/300, **send Tue 2026-10-20** | https://www.alliancebernstein.com/us/en-us/investments/bio.matthew-scott.html · structured fields: https://www.alliancebernstein.com/services/commons/bio-api.matthew-scott.en-us.json |
+| **James P. Furey** — net-new verified 2026-10-01 | **Piper Sandler & Co.**: bio lists a **+1 212** (NYC) number; FINRA branch of record **1 Greenwich Plaza, Greenwich, CT** | **Managing Director, Financial Services capital raising** (Investment Banking, Financing): structures and executes debt and equity capital-markets transactions for financial institutions, "working with issuers and investors". Joined **Sandler O'Neill + Partners in June 2009** (into Piper Sandler via the 2020 acquisition). There he did **post-crisis bank recapitalizations** and **advised the U.S. Treasury on the disposal of ~$4.0 billion in TARP assets**. **Seat honesty: tier 4 (IB), but the capital-markets / investor-facing half of it. NJ/NY/CT, Manhattan-reachable** | **"Furey graduated cum laude from Seton Hall University with a bachelor's degree in finance" — PRINTED by the employer.** **Approximate class year ~2009 (band 2008–2009), DERIVED, NOT PRINTED.** Two anchors agree: (1) the firm prints a **June 2009 join** with no earlier employer; (2) FINRA BrokerCheck **CRD 5446500 (JAMES PAUL FUREY)** shows **one employer ever** (Sandler O'Neill, from 10/6/2009) and his **Series 7 on 10/5/2009**, the classic new-grad analyst sequence. **NO DRAFT ASSERTS A YEAR** | drafted | — | **Draft BY**, email to the **firm-published** address, **send Wed 2026-10-21** | https://www.pipersandler.com/about/people/james-furey · FINRA: https://brokercheck.finra.org/individual/summary/5446500 |
+
+**Identity check on Furey (a surname trap, refused):** Marketscreener's "JAMES HAMILTON FUREY" (Princeton '83, Furey Research Partners, ex-Neuberger)
+is a **different man**. His record is not used anywhere. The BrokerCheck record matches on firm, prior firm and dates, and that is the identity used.
+
+### THE DOOR: the employer's own bio API carries a dated anchor the rendered page doesn't show
+
+AB's bio pages render client-side. The HTML holds no bio text (and WebFetch fails on a header overflow). But each page names its data source,
+`data-bioapi="/services/commons/bio-api.<slug>.en-us.json"`, and that JSON returns **`yrsOfExperience` (industry start) and `firmExperience` (firm
+start)** for every person. **That's a firm-printed career-start date, i.e. a class-year anchor, sitting under a page that shows nothing.**
+**AB: 255 bio slugs from 65 regional sitemaps → 246 JSON records → 233 print education → 1 Seton Hall (Scott). Closed.** Next run: look for the same
+`data-*api` pattern on other JS-shell asset-manager sites (Franklin Templeton/Fiduciary Trust are the obvious candidates; see below).
+
+### SURFACES CLOSED THIS RUN (positive control on each: bios print education)
+
+| Surface | Bios | Edu printed | SHU | Verdict |
+|---|---|---|---|---|
+| **Piper Sandler** `/about/people/` via sitemap | 616 | 596 | **1: Furey** | Closed |
+| **AllianceBernstein** bio API | 246 | 233 | **1: Scott** | Closed |
+| **PJT Partners** `/people/` | 333 | 260 | 0 | Closed |
+| **Lincoln International** people sitemap | 380 | 332 | 0 | Closed |
+| **Blue Owl** `/our-team/` | 538 | 515 | 1, **Kirshenbaum, already excluded 09-10** | Closed |
+| **Bessemer Trust** `/people/` (Woodbridge NJ HQ) | 327 | 321 | 2, **both excluded on seat** (see `unverified.md`) | Closed |
+| **J.P. Morgan Private Bank** NAM `/people/` | 332 | 304 | 0 | Closed |
+| **Hamilton Lane** `/our-team/` | 268 | 247 | 0 | Closed |
+| **Janney Montgomery Scott** `/meet-janney/people/` | 947 of 953 | **40** | 0 | **Weak zero.** FA pages rarely print education |
+| SHU sitemap **diff vs the 09-19 snapshot** (40,329 → 40,630 URLs, 323 new) | — | — | 0 markets | Closed for the delta. New Buccino *In Focus* (Jessica Moran '23) is a KPMG auditor; the ROTC alumni page is military/judicial |
+
+**NOT closed. Each is blocked, not a zero:**
+- **Cerity Partners:** the WP-Engine/Cloudflare WAF now returns **"Sorry, you have been blocked"** on the REST endpoint, and robots.txt sets `Crawl-delay: 10`,
+  so 1,601 bios is ~4.5h at the polite rate. **Not bypassed.** Park it unless a slow overnight lane exists.
+- **Evercore, Moelis, Boenning & Scattergood:** 0-byte responses (bot-blocked). **Houlihan Lokey:** Incapsula. **Fiduciary Trust International:** Angular
+  shell, 109 profiles with no text in HTML. Try the API-pattern trick next run.
+- **FINRA BrokerCheck API** reset the connection after ~5 queries. Riggi, Guevara and Ken Nguyen returned **no matching registration**, so FINRA gives no anchor for them.
+
+**Phrase-first search failed a tenth time.** "Seton Hall" queries surfaced PGIM pages for **Kenneth Moore** (no Seton Hall on primary read) and **Jeffrey
+Becker** (404), plus W&M's *D2W* panelist PDFs (0 hits). All refused.
+
+### DRAFTS WRITTEN: BX (Scott) and BY (Furey). Both are cold first touches for the two names verified today.
+
+**Why these and not a warm re-engage.** No one in this file has replied, spoken or judged for the fund, because nothing has been sent. The warm
+drafts that exist (BG Hart, BH Mushock, BT Reddy) lapsed unsent and the stop rule forbids re-dating them. **No event on `events.md` is live:**
+the room is unbooked, the panel lane is suspended and the judge lane is closed. So both asks are the **standing 30-minute alumni Zoom**. Scott is the
+best tier-1 seat added since Khalil. Furey is the first name in the file who can explain **bank capital raising from the placement side**.
+
+### DRAFT BX — Matthew Scott · AllianceBernstein, Core Fixed Income & Multi-Asset Trading (NYC) · COLD FIRST TOUCH
+
+- **Channel:** LinkedIn connection note, **293 / 300** (`len()`). AB publishes **no email** for him, so none will be constructed.
+- **Send:** **Tue 2026-10-20.**
+- **Event:** Hall Street Fund 30-minute alumni Zoom, **Thu Nov 5 or Tue Nov 10, 6:00pm ET**, 30 minutes.
+- **Who's in the room:** **two** Hall Street Fund analysts (Kenneth + one, named in BX-A).
+- **Why him:** both his degrees are Seton Hall finance, and he runs a **rates and inflation trading** desk at a major asset manager. The fund runs a
+  long-only equity book, so **nobody in it has seen how a buy-side desk trades TIPS against inflation derivatives**. That's a Math Finance question
+  he answers every day.
+- **Fallback:** 15 minutes, in the note. **The out:** "No is fine."
+- **Follow-up trigger:** no acceptance by **Tue 2026-11-10** → **BX2** (197/300). Nothing by **Tue 2026-12-01** → `quiet`, next touch spring 2027.
+- **Freshness check before send:** the AB bio URL above still resolves with the same title.
+
+```
+Matthew - Kenneth Lionel, analyst and PM at the Hall Street Fund, Seton Hall's student investment fund. Two Seton Hall finance degrees, now running core fixed income and multi-asset trading at AB. 30 min on Zoom with two of our analysts, Thu Nov 5 or Tue Nov 10, 6pm? 15 works too. No is fine.
+```
+
+**BX-A — after he accepts (LinkedIn message; within 48h):**
+
+```
+Matthew - thanks for connecting.
+
+The ask, concretely: 30 minutes on Zoom, Thursday Nov 5 or Tuesday Nov 10 at 6:00pm ET, or another evening that week. It would be me and one other Hall Street Fund analyst. We run a long-only equity book against the S&P 500 and report to the University's Board of Regents twice a year. None of us has ever watched a rates desk work, and you run one.
+
+One question we'd bring: when you want inflation exposure, what makes you reach for TIPS over an inflation swap, or the other way round?
+
+If 30 minutes is too much, 15 works, or a two-line answer by message. If it's a no, that's completely fine. Thank you either way.
+
+Kenneth Lionel
+Equity Research Analyst & Portfolio Manager, Hall Street Fund
+Stillman School of Business, Seton Hall University
+```
+
+**BX2 — follow-up. LinkedIn, 197 / 300. Send Tue 2026-11-10 only if BX is unanswered.**
+
+```
+Matthew - one follow-up on the 30-minute Zoom with two Hall Street Fund analysts. 15 minutes any evening before Thanksgiving works too. If now is the wrong time, I will ask once more in the spring.
+```
+
+**What BX does NOT say:** no class year, no AUM, no headcount, no "fellow Pirate". It says "two Seton Hall finance degrees" because AB prints exactly that.
+
+### DRAFT BY — James P. Furey · Piper Sandler, Financial Services Capital Raising · COLD FIRST TOUCH (EMAIL)
+
+- **Channel:** email to **james.furey@psc.com**. **That address is printed on his own Piper Sandler bio page, not constructed.** The `@psc.com` pattern
+  is **not** to be extended to anyone else.
+- **Send:** **Wed 2026-10-21.**
+- **Event:** Hall Street Fund 30-minute alumni Zoom, **Thu Nov 12 or Tue Nov 17, 6:00pm ET**, 30 minutes.
+- **Who's in the room:** **two** Hall Street Fund analysts.
+- **Why him:** a decade of **post-crisis bank recapitalizations** and the **Treasury TARP disposals**, and now the person who **structures and places** bank
+  capital raises. Student analysts only see a bank raise as a headline and a price move.
+- **Fallback:** 15 minutes, or a two-line reply to one question. **The out:** a one-word reply, and a promise of no more than one follow-up.
+- **Follow-up trigger:** no reply by **Tue 2026-11-17** → **BY2** (reply on the same thread). Nothing by **Tue 2026-12-08** → `quiet`, next touch spring 2027.
+
+```
+Subject: Hall Street Fund (Seton Hall): 30 minutes on bank capital raising, Nov 12 or 17?
+
+Mr. Furey,
+
+I'm Kenneth Lionel, an equity research analyst and portfolio manager at the Hall Street Fund, the student-managed investment fund at Seton Hall's Stillman School of Business. We run a long-only equity book against the S&P 500 and report to the University's Board of Regents twice a year.
+
+The ask: 30 minutes on Zoom with two of our analysts, Thursday, November 12 or Tuesday, November 17 at 6:00pm ET, or another evening that week if neither works.
+
+Why you: you're a Seton Hall finance graduate who spent ten years at Sandler O'Neill recapitalizing banks after the crisis and advising the Treasury on its TARP disposals, and you now structure and place capital raises for financial institutions at Piper Sandler. Our analysts only see a bank raise from the outside, as a headline and a price move. None of us has heard from the person who builds one.
+
+One question we'd bring: when a bank needs capital, how do you choose between common, preferred and subordinated debt, and how much do the investor conversations change that answer?
+
+If 30 minutes is too much, 15 works, or a two-line reply to that question. If it's a no, a one-word reply is completely fine, and I won't follow up more than once.
+
+Kenneth Lionel
+Equity Research Analyst & Portfolio Manager, Hall Street Fund
+Stillman School of Business, Seton Hall University
+```
+
+**BY2 — follow-up. Same email thread. Send Tue 2026-11-17 only if BY is unanswered.**
+
+```
+Mr. Furey - one follow-up on my note of Oct 21. If 30 minutes is too much, 15 minutes any evening before Thanksgiving works, or a two-line reply to the question by email. If the timing is wrong, I will ask once more in the spring and not before.
+```
+
+**What BY does NOT say:** no class year, no "cum laude" (it's flattery he didn't ask to have quoted back), no AUM, no headcount.
+
+**Auctus / Alt. Ego:** nothing in either draft, and nothing in either row.
+
+---
+
 ## 2026-09-30 — TWO VERIFIED FROM A NEW VEIN (firm-hosted 2B supplements), BOTH WEALTH SEATS; THE TWO BEST UNDRAFTED MARKETS SEATS ARE NOW DRAFTED
 
 **Binding constraint, stated once: `grep -c 'status:[ ]se[n]t'` = 0. Column-form tally across the whole file: **55 `drafted` / 26 `sourced` / 0 `sent` before this run → 57 / 26 / 0 after** (Khalil and Motta move

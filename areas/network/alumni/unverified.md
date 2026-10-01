@@ -7,6 +7,31 @@ source — they never enter `pipeline.md` and are never drafted to.
 **Gate:** full name + current firm + current title/seat + Seton Hall tie (degree +
 approx. class year) + public source URL. All five, or it stays here.
 
+## 2026-10-01 — NO ROWS ADDED; FIVE NAMES REFUSED OR EXCLUDED SO NO FUTURE RUN RE-DERIVES THEM
+
+**Net-new verified into `pipeline.md` this run: TWO** (Matthew Scott, AB; James P. Furey, Piper Sandler). Both went **straight to the pipeline**: each
+cleared the gate on first read plus one anchor, so neither passed through this page. **Net-new unverified: ZERO.** No row on this page was promoted.
+
+### EXCLUDED OR REFUSED (no rows; recorded so nobody re-derives them)
+
+| Name | Why not | Source |
+|---|---|---|
+| **James Hamilton Furey** | **Surname trap.** Princeton BA '83 / Tuck MBA '88, founder of Furey Research Partners, ex-Neuberger/Lehman/JPM. **Not** James P. Furey (Seton Hall, Piper Sandler). Never merge the two | https://it.marketscreener.com/insider/JAMES-HAMILTON-FUREY-A0GHLA/ |
+| **Clare Donnelly** | Gate-complete on tie (B.S. secondary special education and English, SHU) but **out of scope on seat**: AVP, Philanthropy and Family Governance Analyst, Bessemer Trust | https://www.bessemertrust.com/people/clare-donnelly |
+| **Mary Pat Moriarty** | Tie is **Seton Hall LAW (J.D.)**, not Stillman (the Kitaigorovski rule). Seat: VP, Real Estate Asset Manager, Bessemer Trust (trust real property). Out of scope | https://www.bessemertrust.com/people/mary-pat-moriarty |
+| **Jessica Moran '23** | Gate-complete, **out of scope on seat**: senior audit associate, KPMG. Buccino *In the Lead* Fall 2026 | https://www.shu.edu/leadership/news/in-focus-with-jessica-moran.html |
+| **Kenneth Moore** (PGIM) | **Phrase-first false positive, tenth instance.** Search claimed a Seton Hall tie; the live PGIM US bio, read 2026-10-01, contains no "Seton". Jeffrey Becker (PGIM), surfaced by the same query, returns 404 | https://www.pgim.com/us/en/institutional/about/biographies/corporate/kenneth-moore |
+
+### RE-TESTED AND NOT UNBLOCKED
+
+- **Joseph "Joe" Riggi (Napier Park), Eric Guevara (Seix), Ken Nguyen (FSP):** FINRA BrokerCheck search, 2026-10-01. **No registration matches** any of
+  them (the near-hits were Riggio, Riggs and other Nguyens at unrelated firms). **No anchor available from FINRA.** Riggi's best closer is still one question
+  to Jim O'Brien's office. (Guevara already holds a `pipeline.md` row from an earlier promotion. His old row on this page is history. The FINRA
+  miss changes nothing for him.)
+- **Matthew Salotti (Focus Partners):** no new source. One Kenneth question still closes it.
+
+---
+
 ## 2026-09-30 — ONE ROW ADDED (Salotti), ONE PREP-SCHOOL TRAP REFUSED, HORBACZ RE-TESTED AND NOT UNBLOCKED
 
 **Net-new verified into `pipeline.md` this run: TWO** (Weidner, Pecoraro), both from firm-hosted Form ADV Part 2B supplements. **Net-new unverified: ONE.**

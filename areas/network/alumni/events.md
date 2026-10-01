@@ -17,6 +17,49 @@ at risk: <what breaks this>
 
 ## Events
 
+## 2026-10-01 — THE BINDING CONSTRAINT, IN ONE LINE
+
+**Eleventh consecutive week: `grep -c 'status:[ ]se[n]t'` = 0. No event on this page is short of speakers for any reason except that no invitation
+has left Kenneth's outbox.** Today, **Thu 2026-10-01, is BJ (Agudelo)'s send date.**
+
+### What changed on the roster this run
+
+**No event gained a speaker, was re-dated, or was created.** **Bethany Hall 118 is still unbooked (eighth run).** **Oct 7 is six days out and gone for
+this semester.** No dated event exists that a new invitation could fill, so **no event gap set this run's priority.** Seat quality did: the two new
+drafts go to the best tier-1 seat verified since Khalil, and to the first bank capital-markets placement seat in the file. **No tentative date was
+invented.** Oct 14 / Nov 4 / Nov 11 stay where earlier runs left them, all dependent on the room.
+
+**Two asks were added to the rolling 30-minute Zoom lane.** Weekdays checked against a calendar.
+
+```
+### Hall Street Fund - 30-minute alumni Zoom (no room, no date dependency) - rolling
+format: 1:1 or 2-analyst Zoom
+duration: 30 minutes (15-minute fallback offered in every ask)
+audience: TWO analysts
+need: nothing institutional
+confirmed: none
+lapsed unsent, NOT re-dated: Mushock (BH, Thu 09-17) - Reddy (BT, Tue 09-22) - Mancini (BI, Thu 09-24) - Harnischfeger (BU, Tue 09-29)
+due TODAY: Agudelo (BJ, Thu 10-01)
+invited (queue, unchanged): Khalil (BV, Tue 10-06) - Makkar (BL, Thu 10-08) - Motta (BW, Tue 10-13) - Muscara (BK, Thu 10-15)
+         NEW - Scott (BX, LinkedIn 293/300, TUE 2026-10-20; Zoom offered Thu 11-05 or Tue 11-10, 6pm ET)
+         NEW - Furey (BY, email to firm-published address, WED 2026-10-21; Zoom offered Thu 11-12 or Tue 11-17, 6pm ET)
+         then: Lovelette (BM, Thu 10-22) - Catudal (BN, Thu 10-29) - Cannone (BO, Thu 11-05) - Maher (BP, Thu 11-12) - Olaya (BQ, Thu 11-19)
+         - Guevara (BR, Wed 12-02) - Kelly (BS, Wed 12-09)
+at risk: the send verb.
+```
+
+| Send | Draft | Who | Ask | Channel | Follow-up | Then |
+|---|---|---|---|---|---|---|
+| **TUE 2026-10-20** | **BX** | **Matthew Scott, AllianceBernstein, Head of Core Fixed Income & Multi-Asset Trading (NYC); BS + MBA finance, SHU** | 30-min Zoom, two analysts, Thu 11-05 or Tue 11-10 6pm | LinkedIn 293/300 | **BX2 Tue 2026-11-10** (197/300) | quiet Tue 2026-12-01 |
+| **WED 2026-10-21** | **BY** | **James P. Furey, Piper Sandler, MD Financial Services capital raising; BS finance, SHU** | 30-min Zoom, two analysts, Thu 11-12 or Tue 11-17 6pm | email (firm-published) | **BY2 Tue 2026-11-17** | quiet Tue 2026-12-08 |
+
+**Collision check, run:** BX (Tue 10-20) and BY (Wed 10-21) share the week of Mon 10-19 with BM (Thu 10-22). That's three first touches in a week,
+which is allowed only because the one-per-week rule is suspended until the first `sent`. **The day a `sent` exists, BY slides to the next open week.**
+Scott's offered Thu 11-05 overlaps Cannone's send date (BO), which is a send, not a meeting, so there is no conflict. **BO2 still lands on Thanksgiving
+(Thu 11-26), flagged for the sixth run.**
+
+---
+
 ## 2026-09-30 — THE BINDING CONSTRAINT, IN ONE LINE
 
 **Tenth consecutive week unchanged: `grep -c 'status:[ ]se[n]t'` = 0. Every event on this page is short for one reason: no invitation has left Kenneth's
