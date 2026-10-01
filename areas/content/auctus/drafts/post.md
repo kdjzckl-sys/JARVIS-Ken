@@ -1,6 +1,6 @@
-Fourteen invoices went out at the old rate before anyone caught it, and the company never collected the $22,300 difference, because nobody checked the billing system's rate table against the signed contract until the next quarterly pricing review.
+Fourteen invoices went out at the old rate before anyone caught it. The company never collected the $22,300 difference, because the billing system's rate table didn't get checked against the signed contract until the next quarterly pricing review.
 
-The new rate was signed the day the customer signed the amendment, and it sat in the contract folder from that moment on. The billing system's rate table only refreshes at the quarterly pricing review, so any contract signed between reviews bills at the old rate until the next one happens to catch it. Nobody missed it because nobody was careless. They missed it because the only scheduled check ran four months after the rate changed, and that $22,300 was already uncollectible by the time anyone saw it.
+The new rate was signed the day the customer signed the amendment, and it sat in the contract folder from that moment on. The billing system's rate table only refreshes at the quarterly pricing review, so any contract signed between reviews bills at the old rate until the next one happens to catch it. The scheduled check that would have caught it sooner didn't run until four months after the rate changed, by which point the $22,300 was already uncollectible.
 
 We built an agent that checks every active contract's signed rate against what the invoice actually bills, the day it goes out, not at the next quarterly review. No new system to build: the right rate was already sitting in the contract folder the whole time.
 
