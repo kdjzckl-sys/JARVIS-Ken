@@ -4,6 +4,6 @@ The new rate was signed the day the customer signed the amendment. It sat in the
 
 We built an agent that checks every active contract's signed rate against what the invoice actually bills, the day it goes out, not at the next quarterly review. No new system to build: the right rate was already sitting in the contract folder the whole time.
 
-Since it went live: $31,900 in rate mismatches caught across six contracts, down to one $400 invoice still billed at the old rate, correctly. That invoice went out during a different amendment's five-day signature window, before the new rate had taken effect.
+Before the agent: $22,300 lost across fourteen invoices, caught only when the next quarterly review ran. After: $400, one invoice, correctly billed at the old rate because the new one hadn't taken effect yet when it went out.
 
 If your billing system's rate table only updates on a quarterly cycle, reply RATE and I'll send the contract-to-invoice match, the same-day flag, and the list of contracts already running on a stale rate.
