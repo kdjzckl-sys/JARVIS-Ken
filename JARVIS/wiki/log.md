@@ -4,6 +4,17 @@ Chronological, append-only. Ingests, syntheses-filed-back-from-query, and lint p
 
 Entry format — keep the `## [YYYY-MM-DD] <action> | <subject>` prefix consistent so the log stays grep-able: `grep "^## \[" log.md | tail -10`.
 
+## [2026-10-01] ingest | Evaluating Agents Across Runtime Contracts: When Mismatch Costs Efficiency or Quality (arXiv:2603.01209)
+
+- New source page: `pages/sources/2026-10-01-evaluating-agents-across-runtime-contracts-when-mismatch-cos.md` — arXiv:2603.01209v3; CodeAct runtime contract transfer study; Qwen3-8B; four training-deployment combinations; **load-bearing**: "Evaluations of trace-fine-tuned agents should specify episode limits, test runtime transfer across caps, and report cost alongside quality"; 25 calls/turn mismatch = 0.07 vs. 0.66 matched; 80 calls/turn mismatch = 0.61 vs. 0.77 matched + 4.4× tokens; abstract only; paper #150 in JARVIS cluster
+- New concept stub: `pages/concepts/runtime-contract-transfer.md` — names the persistent-trained × stateless-deployed failure mode; quantified cap-sensitivity table; JARVIS fleet relevance; links to [[auctus-systems-and-ops]], [[agentic-evaluation]], [[eval-safety-gap]], [[jarvis]]
+- Updated: `pages/concepts/agentic-evaluation.md` — added D72 (runtime-contract transfer axis); source-id added to frontmatter sources list; `last_updated: 2026-10-01`
+- Updated: `pages/concepts/eval-safety-gap.md` — source-id added to frontmatter; added 31st instance (fixed-runtime score = proxy; runtime-transfer quality + cost = target) + thirty-first source entry; `last_updated: 2026-10-01`
+- Updated: `pages/entities/auctus-systems-and-ops.md` — source-id added to frontmatter; HTML comment prepended (Auctus delivery surface #76); `last_updated: 2026-10-01`
+- Updated: `pages/entities/jarvis.md` — source-id added to frontmatter; bullet entry added (paper #150, D72, runtime-contract mismatch is an active fleet risk for fine-tuned seats); `last_updated: 2026-10-01`
+- Updated: `index.md` — new source entry prepended (Sources section); new concept entry prepended (Concepts section)
+- §4a check: source page → [[auctus-systems-and-ops]] ✓ (entity, first Connections link) + [[jarvis]] ✓ (entity, second link); runtime-contract-transfer stub → [[auctus-systems-and-ops]] ✓ (entity, first Connections link); reverse links: both entity pages carry new source-id in frontmatter ✓; no orphans
+
 ## [2026-09-29] ingest | GT-HarmBench: Benchmarking AI Safety Risks Through the Lens of Game Theory (arXiv:2602.12316)
 
 - New source page: `pages/sources/2026-09-29-gt-harmbench-benchmarking-ai-safety-risks-through-the-lens-o.md` — 1,535 game-theoretic scenarios from MIT AI Risk Repository; 15 frontier models; **load-bearing**: 38% failure in high-stakes cases; game-theoretic interventions improve socially beneficial outcomes up to 18%; abstract only; paper #149 in JARVIS cluster
