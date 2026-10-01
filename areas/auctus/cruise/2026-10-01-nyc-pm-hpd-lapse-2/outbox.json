@@ -1,0 +1,19 @@
+{
+  "batch_id": "2026-10-01-nyc-pm-hpd-lapse-2",
+  "messages": [
+    {
+      "lead_slug": "gumley-haft",
+      "to": "dwollman@gumleyhaft.com",
+      "subject": "325 East 72nd and the HPD gap",
+      "body": "Daniel,\n\n325 East 72nd went off the HPD books on September first of last year. Under MDL s.325 the building cannot move on a nonpayment case until it re-registers, so any rent arrears that came in after that date has a gap in the record.\n\nWith 58 buildings your registration calendar probably runs in a spreadsheet or in Domecile alongside the COI side. The HPD lapse list is public but it does not push to whoever owns the calendar.\n\nI set up the renewal-reminder layer for managing agents. Are you free Tuesday the 6th at 10 or Thursday the 8th at 11?\n\nKenneth",
+      "template": "hpd-lapse-notice-calendar"
+    },
+    {
+      "lead_slug": "matthew-adam-properties",
+      "to": "imeister@matthewadam.com",
+      "subject": "18th Street off HPD three years",
+      "body": "Ira,\n\n12 West 18th has not had an active HPD registration since September 2023. That is two years without a renewed registration on a Manhattan building MDL s.325 treats as rent-ineligible in any nonpayment case.\n\nThe tenant database does not show this. The public HPD lapse list does.\n\nMatthew Adam manages 53 buildings. A two-year gap on one of them suggests the calendar for the others may not have a prompt on expiration, either.\n\nI build the renewal-tracking layer for managing agents here. Does Wednesday the 7th at 10 or Friday the 9th at 2 work?\n\nKenneth",
+      "template": "hpd-lapse-notice-calendar"
+    }
+  ]
+}

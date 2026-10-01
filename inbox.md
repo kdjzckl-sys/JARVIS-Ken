@@ -279,3 +279,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-10-01 00:47] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-09-30-markets-postclose.md (turns=27, cost=$1.8412)
 - [2026-10-01 00:51] feed-puller dropped 5 new clipping(s) into the triage queue
 - [2026-10-01 01:25] [CLIP-REVIEW] **Co-Evolving Agents: Learning from Failures as Hard Negatives** -- auto-ingest errored, run `/ingest 2026-10-01-co-evolving-agents-learning-from-failures-as-hard-negatives` manually
+[2026-10-01 07:31] dyno ran — JARVIS/wiki/raw/agents/dyno/routing-2026-10-01-0730.md (turns=11, cost=$1.0718)
