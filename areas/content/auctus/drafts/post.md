@@ -1,8 +1,8 @@
 You shipped $24,000 worth of product with no authorization to ship it. Forty units over, six straight orders, same customer, same blanket PO. Nobody checked the running total against the authorized quantity until the quarterly contract reconciliation already had the number locked in.
 
-The overage sat on the pick ticket next to the authorized quantity every time, through all six sign-offs. Nobody added it to the running total until the reconciliation did.
+The overage sat on the pick ticket next to the authorized quantity every time. Nobody added it to the running total until the reconciliation did.
 
-Six sign-offs missed the same number in a row, which is harder to excuse than one.
+Each sign-off compared the new order to last month's shipment, which was also over, not to the number on the original PO. The error looked normal because it was being checked against itself.
 
 We built an agent that checks the running total against the blanket PO's authorized quantity the instant an order ships, instead of waiting for the next quarterly reconciliation.
 
