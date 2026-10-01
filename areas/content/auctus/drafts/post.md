@@ -6,4 +6,4 @@ We built an agent that checks every active contract's signed rate against what t
 
 Of that $22,300: $21,900 was real underbilling, corrected and rebilled across thirteen invoices. The other $400 was one invoice that had actually been billed correctly, during the amendment's five-day signature window, before the new rate had legally started.
 
-That gap doesn't close itself. Every contract signed since the last quarterly review is running on the same clock, and nobody finds out which ones until the next review happens to catch them. If your billing system's rate table only updates on a quarterly cycle, reply RATE and I'll send the contract-to-invoice match, the same-day flag, and the list of contracts already running on a stale rate.
+If your billing system's rate table only updates on a quarterly cycle, reply RATE and I'll send the contract-to-invoice match, the same-day flag, and the list of contracts already running on a stale rate.
