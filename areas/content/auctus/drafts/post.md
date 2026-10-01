@@ -1,6 +1,6 @@
 A multi-location retailer paid $9,600 in late fees and reinstatement costs to the same city, three years running, because nobody renewed the business license until the city's own inspector taped a notice to the door.
 
-The expiration date was never hidden. It's printed right on the certificate, framed on the wall behind the register at that location, the same piece of paper the city itself issued, and it never got smaller or harder to read the third year than it was the first. Renewal only happens when someone else forces the question, an inspector, a landlord, a vendor's insurance audit, because reading a date off a framed certificate isn't a job anyone owns, it's a thing that's supposed to just get remembered.
+The expiration date was never hidden. It's printed on the certificate, framed on the wall behind the register. That date never got smaller or harder to read the third year than it was the first. The real problem isn't a compliance gap, it's a timing gap: the only time anyone checks a license is the annual facilities walk-through, and a license doesn't wait for that walk-through to expire.
 
 We built an agent that pulls the expiration date off every license across every location monthly and starts a 30-day countdown before the deadline, not after a notice shows up.
 
