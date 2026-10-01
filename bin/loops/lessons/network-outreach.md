@@ -1,6 +1,6 @@
 # Lessons
 
-<!-- reflect-artifact: 2026-09-04-daily-networking-pass.md|14737|20260906010100 -->
+<!-- reflect-artifact: 2026-09-05-daily-networking-pass.md.best.bak|21133|20260906010100 -->
 ## Lessons (newest first)
 - [les-00032] helpful=0 harmful=0 seen=2026-10-01 [2026-10-01] When the pass inherits a stale recorded number or trigger, recompute it from the literal string or source before trusting it, and put the corrected value and the fix in the contact file's changelog. The inherited value must be fixed in the file itself, not just noted in the brief. Evidence: Roche's recorded count of 280 was recomputed with `len()` and came out at 286, and the file was corrected. Droussiotis's chase trigger, "if no reply by 2026-09-04", was an absolute date keyed to a send that never happened. It was rewritten as "3 days after send, capped 09-07".
 - [les-00031] helpful=0 harmful=0 seen=2026-09-30 [2026-09-30] Before drafting each first-touch, verify the person's title, location and seat against the employer's own page rather than a third-party or event page, then record the discrepancy and how it changed the draft. Evidence: in the 09-05 pass, Van Ter Sluis's title was corrected from NJBIA's "VP for Strategic Partnerships & Entrepreneurship" to NJII's "Vice President, Entrepreneurship," which would otherwise have been the message's first line. Alpine's NJ/Hackensack claim was discarded because the firm's contact page prints Palm Beach, FL. That removed the geographic hook and cut Zoellner's priority from high to medium.
