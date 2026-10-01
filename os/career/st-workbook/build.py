@@ -378,7 +378,7 @@ def dashboard(wb, last):
 
 def connections(wb, graph, crm, threads, queue):
     ws = wb.create_sheet("Connections - Help Now")
-    cols = ["Rank", "Priority", "Name", "Firm", "Position", "Desk fit", "JPM?", "Thread state",
+    cols = ["Rank", "Priority", "Name", "Firm", "Position", "Desk fit", "Target", "Thread state",
             "Msgs", "Last msg", "Last msg from", "Connected on", "In CRM", "Can help with",
             "Recommended move", "Today's connect-ladder move", "Next action date", "Done?", "Outcome / notes", "LinkedIn"]
     header(ws, 1, cols, [6, 8, 24, 26, 36, 12, 6, 15, 6, 11, 16, 12, 8, 30, 55, 40, 12, 8, 30, 34])
