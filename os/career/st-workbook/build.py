@@ -32,6 +32,7 @@ sys.path.insert(0, os.path.join(REPO, "bin", "network"))
 sys.path.insert(0, HERE)
 import linkedin_graph as lg  # noqa: E402
 import content as C  # noqa: E402
+import banks_content as B  # noqa: E402
 
 OUT = os.path.join(HERE, "ST-Recruiting-Workbook.xlsx")
 TODAY = dt.date.today()
@@ -196,6 +197,7 @@ def readme(wb, stats):
         ("Networking Playbook", "The move for each relationship state, message skeletons, and follow-up cadence."),
         ("Question Bank", "%d S&T interview questions with answer keys. Write your answer, score it on the 4-axis rubric, the sheet grades it." % len(C.QUESTIONS)),
         ("Rubric", "Scoring axes, weights (editable) and per-category averages."),
+        ("Banks - Interview Intel", "%d banks, asset managers and market makers: what each is known for, what makes it different, interview style, your angle, a smart question, what to avoid, and live counts of YOUR connections there. Write and score your Why-this-firm per bank." % len(B.BANKS)),
         ("KB - Seats / Products / Trader Types / Calendar / Formulas / Glossary / Firms", "Everything to know about S&T. General knowledge only - no live market levels (those go stale; read them from :3001/markets the morning of)."),
         ("", ""),
         ("COLOR KEY", ""),
@@ -578,6 +580,39 @@ def rubric(wb, qlast):
     body(ws, 16, 15 + len(cats), 5)
 
 
+def banks(wb, conn_last, ot_last):
+    ws = wb.create_sheet("Banks - Interview Intel")
+    cols = ["Firm", "Type", "HQ", "Known for in markets", "Unique things to say", "Recent context (verify week-of)",
+            "Interview / culture", "Your angle", "Smart question to ask them", "Avoid",
+            "Your connections (LinkedIn + warm)", "Replied before", "In outreach tracker",
+            "Your 'Why this firm' answer", "Score (1-5)", "Verify at"]
+    header(ws, 1, cols, [26, 18, 16, 38, 60, 36, 32, 34, 40, 28, 12, 10, 12, 50, 9, 36])
+    CN = "'Connections - Help Now'!"
+    OT = "'Outreach Tracker'!"
+    for i, b in enumerate(B.BANKS, 2):
+        firm, typ, hq, known, uniq, ctx, cult, angle, ask, avoid, keys, verify = b
+        for c, v in enumerate([firm, typ, hq, known, uniq, ctx, cult, angle, ask, avoid], 1):
+            ws.cell(row=i, column=c, value=v)
+        ws.cell(row=i, column=11, value="=" + "+".join(
+            'COUNTIF(%s$D$2:$D$%d,"%s")' % (CN, conn_last, k) for k in keys))
+        ws.cell(row=i, column=12, value="=" + "+".join(
+            'COUNTIFS(%s$D$2:$D$%d,"%s",%s$H$2:$H$%d,"REPLIED")' % (CN, conn_last, k, CN, conn_last) for k in keys))
+        ws.cell(row=i, column=13, value="=" + "+".join(
+            'COUNTIF(%s$C$2:$C$%d,"%s")' % (OT, ot_last, k) for k in keys))
+        ws.cell(row=i, column=16, value=verify)
+    last = len(B.BANKS) + 1
+    body(ws, 2, last, len(cols), wrap_cols=(1, 4, 5, 6, 7, 8, 9, 10, 14, 16), input_cols=(14, 15))
+    v = DataValidation(type="whole", operator="between", formula1="1", formula2="5", allow_blank=True)
+    ws.add_data_validation(v)
+    v.add("O2:O%d" % last)
+    ws.freeze_panes = "B2"
+    ws.auto_filter.ref = "A1:P%d" % last
+    ws["E1"].comment = Comment("Durable facts only. Anything marked (verify) is time-sensitive: check the firm's latest earnings "
+                               "release and news the week of the interview. Never quote a revenue figure or ranking you haven't checked that week.", "OUTCRY")
+    ws["K1"].comment = Comment("Live counts by firm-name wildcard match against the Connections and Outreach tabs. Approximate: name variants differ.", "OUTCRY")
+    ws["N1"].comment = Comment("Your 60-second 'Why [firm]'. Score it on the Question Bank rubric. It should name someone you actually spoke to there.", "OUTCRY")
+
+
 def kb(wb, title, cols, widths, rows):
     ws = wb.create_sheet(title)
     header(ws, 1, cols, widths)
@@ -602,6 +637,7 @@ def main():
     playbook(wb)
     qlast = qbank(wb)
     rubric(wb, qlast)
+    banks(wb, ncon + 1, last)
     kb(wb, "KB - Seats", ["Seat", "What they do", "Skills", "Day shape", "Paid on", "Interview angle"], [24, 50, 34, 34, 30, 40], C.SEATS)
     kb(wb, "KB - Products", ["Asset class", "Product", "What it is", "How it's quoted", "Key risk / measure", "What moves it", "Desk at a bank"], [12, 28, 44, 24, 24, 40, 26], C.PRODUCTS)
     kb(wb, "KB - Trader Types", ["Type", "What they do", "Where they sit"], [26, 60, 44], C.TRADER_TYPES)
