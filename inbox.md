@@ -287,3 +287,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - [2026-10-01 10:57] clipping ingested (auto): **Survival is the Only Reward: Sustainable Self-Training Through Environment-Mediated Selection**
 [2026-10-01 12:42] pirate ran — JARVIS/wiki/raw/agents/pirate/2026-10-01-the-bio-api-anchor-and-a-rates-desk-head.md (turns=4, cost=$8.0767)
 [2026-10-01 12:44] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-10-01-markets-midday.md (turns=7, cost=$1.4931)
+[2026-10-01 13:06] bmw SKIPPED — daily budget $8 hit (today: $12.726082)
