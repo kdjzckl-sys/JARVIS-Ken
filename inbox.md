@@ -269,3 +269,5 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-09-30 16:22] kenny FAILED — no deliverable at JARVIS/wiki/raw/agents/kenny (cost $1.8, turns=3, see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\kenny\2026-09-30T16-16-29.log)
 [2026-09-30 17:53] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-09-30-markets-postclose.md (turns=4, cost=$1.6069)
 [2026-09-30 18:38] kenny SKIPPED — daily budget $7 hit (today: $8.14046095)
+
+- [reels] Alt. Ego re-render COMPLETE: all 41 reels current, covers exported. Nothing is blocking a post. (2026-10-01)
