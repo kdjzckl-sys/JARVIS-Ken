@@ -2,7 +2,7 @@
 source_id: 2026-10-01-survival-is-the-only-reward-sustainable-self-training-throug
 clipping_path: C:\Users\lionelke\Downloads\JARVIS\JARVIS\wiki\raw\web\2026-10-01-survival-is-the-only-reward-sustainable-self-training-throug.md
 queued: 2026-10-01 10:57:10
-status: pending
+status: ingested
 ---
 
 # Brief: Survival is the Only Reward

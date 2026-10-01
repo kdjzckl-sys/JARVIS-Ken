@@ -284,3 +284,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-10-01 07:52] bugatti ran — JARVIS/wiki/raw/agents/bugatti/2026-09-30-focus-town-deep-map.md (turns=5, cost=$2.6837)
 - [2026-10-01 07:42] clipping ingested (auto): **Safety Under Scaffolding: How Evaluation Conditions Shape Measured Safety**
 - [2026-10-01 10:45] clipping ingested (auto): **SkillMaster: Toward Autonomous Skill Mastery in LLM Agents**
+- [2026-10-01 10:57] clipping ingested (auto): **Survival is the Only Reward: Sustainable Self-Training Through Environment-Mediated Selection**
