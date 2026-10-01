@@ -323,7 +323,7 @@ def dashboard(wb, last):
         ws.column_dimensions[col].width = 15
     ws["A1"] = "Outreach Dashboard"
     ws["A1"].font = TITLE
-    ws["A2"] = "North star: live recruiting conversations per week. Target: Summer 2028 SA, JPM / JPM AM S&T."
+    ws["A2"] = "North star: live recruiting conversations per week. Target: Summer 2028 SA, JPM / JPM AM S&T; JPM peers on the list: GS, MS, BofA, Citi."
     ws["A2"].font = SUB
     T = "'Outreach Tracker'!"
     rng = lambda col: "%s$%s$2:$%s$%d" % (T, col, col, last)  # noqa: E731
@@ -381,9 +381,11 @@ def connections(wb, graph, crm, threads, queue):
     cols = ["Rank", "Priority", "Name", "Firm", "Position", "Desk fit", "Target", "Thread state",
             "Msgs", "Last msg", "Last msg from", "Connected on", "In CRM", "Can help with",
             "Recommended move", "Today's connect-ladder move", "Next action date", "Done?", "Outcome / notes", "LinkedIn"]
-    header(ws, 1, cols, [6, 8, 24, 26, 36, 12, 6, 15, 6, 11, 16, 12, 8, 30, 55, 40, 12, 8, 30, 34])
+    header(ws, 1, cols, [6, 8, 24, 26, 36, 12, 9, 15, 6, 11, 16, 12, 8, 30, 55, 40, 12, 8, 30, 34])
     qmap = {m["name"]: m for m in queue.get("moves", [])}
     jpm = re.compile(r"j\.?\s?p\.?\s?morgan|jpmorgan|chase", re.I)
+    # JPM peers: the other US bulge brackets with a full FICC + equities flow franchise.
+    peer = re.compile(r"goldman|morgan stanley|bank of america|\bbofa\b|merrill|\bciti(group|bank)?\b", re.I)
     recruit = re.compile(r"recruit|campus|talent|university relations", re.I)
     out = []
     for g in graph:
@@ -404,7 +406,7 @@ def connections(wb, graph, crm, threads, queue):
         s += {"REPLIED": 100, "SENT-NO-REPLY": 40}.get(x["state"], 60 if x["state"].startswith("CRM") else 0)
         s += 30 if x["markets"] else 0
         s += 15 if x["senior"] else 0
-        s += 25 if jpm.search(x["company"] or "") else 0
+        s += 25 if jpm.search(x["company"] or "") else (15 if peer.search(x["company"] or "") else 0)
         s += 20 if recruit.search(x["position"] or "") else 0
         s += 50 if x["name"] in qmap else 0
         return s
@@ -414,6 +416,7 @@ def connections(wb, graph, crm, threads, queue):
         pos = x["position"] or ""
         is_rec = bool(recruit.search(pos))
         is_jpm = bool(jpm.search(x["company"] or ""))
+        is_peer = not is_jpm and bool(peer.search(x["company"] or ""))
         sc = score(x)
         pri = "A" if sc >= 100 else ("B" if sc >= 45 else "C")
         if is_rec:
@@ -445,10 +448,12 @@ def connections(wb, graph, crm, threads, queue):
             move = "LOW PRIORITY. Only after you've worked A/B rows: ask who on their firm's markets floor would be worth 10 minutes."
         if is_jpm:
             move += " JPM = target firm: ask specifically about the S&T SA program and which desks take sophomores to events."
+        elif is_peer:
+            move += " JPM peer = target firm: ask about their sophomore / early-insight program and when the S&T SA application opens."
         q = qmap.get(x["name"])
         vals = [i - 1, pri, x["name"], x["company"], pos,
                 "Markets seat" if x["markets"] else ("Senior" if x["senior"] else "Other"),
-                "Yes" if is_jpm else "", st, x["msgs"], x.get("last"), x.get("last_from"),
+                "JPM" if is_jpm else ("JPM peer" if is_peer else ""), st, x["msgs"], x.get("last"), x.get("last_from"),
                 d(x.get("connected")), "Yes" if x["in_crm"] else "No", helps, move,
                 ("%s: %s" % (q["move"], q["do"])) if q else "", None, None, None, x.get("url")]
         for c, v in enumerate(vals, 1):
@@ -460,7 +465,7 @@ def connections(wb, graph, crm, threads, queue):
         ws.conditional_formatting.add("B2:B%d" % last, CellIsRule(operator="equal", formula=['"%s"' % p], fill=PatternFill("solid", fgColor=color)))
     ws.freeze_panes = "D2"
     ws.auto_filter.ref = "A1:%s%d" % (get_column_letter(len(cols)), last)
-    ws["B1"].comment = Comment("A = replied before / today's connect move / JPM markets seat. B = markets seat or sent-no-reply. C = everything else. "
+    ws["B1"].comment = Comment("A = replied before / today's connect move / JPM or JPM-peer markets seat (peers = GS, MS, BofA, Citi). B = markets seat or sent-no-reply. C = everything else. "
                                "Ranking: a reply outranks every title (it is the only evidence someone will engage).", "OUTCRY")
     return len(out)
 
@@ -580,37 +585,52 @@ def rubric(wb, qlast):
     body(ws, 16, 15 + len(cats), 5)
 
 
+TARGET_TIER = {
+    "J.P. Morgan": "#1 target",
+    "J.P. Morgan Asset Management": "#2 target",
+    # JPM peers: the other US bulge brackets with a full FICC + equities flow franchise.
+    "Goldman Sachs": "JPM peer",
+    "Morgan Stanley": "JPM peer",
+    "Bank of America": "JPM peer",
+    "Citi": "JPM peer",
+}
+
+
 def banks(wb, conn_last, ot_last):
     ws = wb.create_sheet("Banks - Interview Intel")
-    cols = ["Firm", "Type", "HQ", "Known for in markets", "Unique things to say", "Recent context (verify week-of)",
+    cols = ["Firm", "Target", "Type", "HQ", "Known for in markets", "Unique things to say", "Recent context (verify week-of)",
             "Interview / culture", "Your angle", "Smart question to ask them", "Avoid",
             "Your connections (LinkedIn + warm)", "Replied before", "In outreach tracker",
             "Your 'Why this firm' answer", "Score (1-5)", "Verify at"]
-    header(ws, 1, cols, [26, 18, 16, 38, 60, 36, 32, 34, 40, 28, 12, 10, 12, 50, 9, 36])
+    header(ws, 1, cols, [26, 11, 18, 16, 38, 60, 36, 32, 34, 40, 28, 12, 10, 12, 50, 9, 36])
     CN = "'Connections - Help Now'!"
     OT = "'Outreach Tracker'!"
     for i, b in enumerate(B.BANKS, 2):
         firm, typ, hq, known, uniq, ctx, cult, angle, ask, avoid, keys, verify = b
-        for c, v in enumerate([firm, typ, hq, known, uniq, ctx, cult, angle, ask, avoid], 1):
+        for c, v in enumerate([firm, TARGET_TIER.get(firm, ""), typ, hq, known, uniq, ctx, cult, angle, ask, avoid], 1):
             ws.cell(row=i, column=c, value=v)
-        ws.cell(row=i, column=11, value="=" + "+".join(
-            'COUNTIF(%s$D$2:$D$%d,"%s")' % (CN, conn_last, k) for k in keys))
         ws.cell(row=i, column=12, value="=" + "+".join(
-            'COUNTIFS(%s$D$2:$D$%d,"%s",%s$H$2:$H$%d,"REPLIED")' % (CN, conn_last, k, CN, conn_last) for k in keys))
+            'COUNTIF(%s$D$2:$D$%d,"%s")' % (CN, conn_last, k) for k in keys))
         ws.cell(row=i, column=13, value="=" + "+".join(
+            'COUNTIFS(%s$D$2:$D$%d,"%s",%s$H$2:$H$%d,"REPLIED")' % (CN, conn_last, k, CN, conn_last) for k in keys))
+        ws.cell(row=i, column=14, value="=" + "+".join(
             'COUNTIF(%s$C$2:$C$%d,"%s")' % (OT, ot_last, k) for k in keys))
-        ws.cell(row=i, column=16, value=verify)
+        ws.cell(row=i, column=17, value=verify)
     last = len(B.BANKS) + 1
-    body(ws, 2, last, len(cols), wrap_cols=(1, 4, 5, 6, 7, 8, 9, 10, 14, 16), input_cols=(14, 15))
+    body(ws, 2, last, len(cols), wrap_cols=(1, 5, 6, 7, 8, 9, 10, 11, 15, 17), input_cols=(15, 16))
     v = DataValidation(type="whole", operator="between", formula1="1", formula2="5", allow_blank=True)
     ws.add_data_validation(v)
-    v.add("O2:O%d" % last)
-    ws.freeze_panes = "B2"
-    ws.auto_filter.ref = "A1:P%d" % last
-    ws["E1"].comment = Comment("Durable facts only. Anything marked (verify) is time-sensitive: check the firm's latest earnings "
+    v.add("P2:P%d" % last)
+    for txt, color in (("#1 target", "C6EFCE"), ("#2 target", "C6EFCE"), ("JPM peer", "DDEBF7")):
+        ws.conditional_formatting.add("B2:B%d" % last, CellIsRule(operator="equal", formula=['"%s"' % txt], fill=PatternFill("solid", fgColor=color)))
+    ws.freeze_panes = "C2"
+    ws.auto_filter.ref = "A1:Q%d" % last
+    ws["B1"].comment = Comment("Target list. #1 = JPM, #2 = JPM AM, JPM peer = the other US bulge brackets with a full FICC + equities flow franchise "
+                               "(GS, MS, BofA, Citi). Filter on this column to work the target list.", "OUTCRY")
+    ws["F1"].comment = Comment("Durable facts only. Anything marked (verify) is time-sensitive: check the firm's latest earnings "
                                "release and news the week of the interview. Never quote a revenue figure or ranking you haven't checked that week.", "OUTCRY")
-    ws["K1"].comment = Comment("Live counts by firm-name wildcard match against the Connections and Outreach tabs. Approximate: name variants differ.", "OUTCRY")
-    ws["N1"].comment = Comment("Your 60-second 'Why [firm]'. Score it on the Question Bank rubric. It should name someone you actually spoke to there.", "OUTCRY")
+    ws["L1"].comment = Comment("Live counts by firm-name wildcard match against the Connections and Outreach tabs. Approximate: name variants differ.", "OUTCRY")
+    ws["O1"].comment = Comment("Your 60-second 'Why [firm]'. Score it on the Question Bank rubric. It should name someone you actually spoke to there.", "OUTCRY")
 
 
 def kb(wb, title, cols, widths, rows):

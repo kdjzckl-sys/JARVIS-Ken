@@ -1,8 +1,8 @@
 You shipped $24,000 worth of product with no authorization to ship it. Forty units over, six straight orders, same customer, same blanket PO. Nobody checked the running total against the authorized quantity until the quarterly contract reconciliation already had the number locked in.
 
-The overage sat on the pick ticket next to the authorized quantity every time. It was there to see on order one. It was still there to see on order six.
+The overage sat on the pick ticket next to the authorized quantity every time, through all six sign-offs. Nobody added it to the running total until the reconciliation did.
 
-Six separate order sign-offs, and the running total never got checked against the PO on any of them.
+Six sign-offs missed the same number in a row, which is harder to excuse than one.
 
 We built an agent that checks the running total against the blanket PO's authorized quantity the instant an order ships, instead of waiting for the next quarterly reconciliation.
 
