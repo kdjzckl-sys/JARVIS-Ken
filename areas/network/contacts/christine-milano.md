@@ -11,7 +11,7 @@ sourced: 2026-08-23
 first_touch: ""
 planned_first_touch: 2026-09-04
 last_touch: ""
-next_touch: 2026-09-21
+next_touch: 2026-10-08  # office_hours, connect queue 2026-10-01
 tier: career_services
 headline: "Which employers reach the Math Finance cohort through the office?"
 template: career-services-t1
@@ -363,3 +363,17 @@ model where asking for time is the *correct* move rather than a tolerated one.
 > demote this email — it returned it to the question that makes her the most valuable contact on the
 > board, which is the January 2027 junior cycle, not a sophomore window Kenneth can already reach
 > three ways.
+
+## 2026-10-01: OFFICE HOURS, NOT EMAIL. Supersedes every email draft above.
+
+The connect queue's move for this seat is `office_hours`: walk in, no cold email. The Career Center publishes **no walk-in or drop-in hours**, only office hours ("Monday - Friday, 8:45 a.m. - 4:45 p.m.", Bayley Hall Room 209) and booking through **Compass (via PirateNet)** or (973) 761-9355 (https://www.shu.edu/career-center/, retrieved 2026-10-01). So the move is a booked in-person slot, not a cold drop-in. The email copy (unsent since 09-21) is retired.
+
+> When: Thursday 2026-10-08, a slot booked through Compass (PirateNet) inside the Career Center's published hours, Monday to Friday 8:45 a.m. to 4:45 p.m., Bayley Hall 209. No problem if Thursday is full; take the next open slot that week.
+> Question: which markets employers recruit the Finance and Math Finance cohorts through the Career Center, and when do their timelines open for the Summer 2028 class?
+> Bring: my current resume and one offer: I'm co-VP of the Hall Street Fund and will sit on any Career Center markets panel the office runs.
+
+Claims: co-VP HSF, `memory/user_education_recruiting_facts.md`. Gate `--level career_services`: MASS 0.0, SIGNAL 63.8, SEND.
+
+24-hour rule after the meeting: a thank-you referencing one thing she said. Honor the panel offer if she takes it.
+
+- 2026-10-01: Email retired; office-hours slot staged 2026-10-08 via Compass. Nothing sent.

@@ -1,146 +1,146 @@
-﻿---
+---
 agent: extro
 mode: campaign
-date: 2026-09-30
+date: 2026-10-01
 network: mixed
-people_count: 5
-top_priority: Ivan Sirotkin, the staged draft that was wrong about firm, function and address (rewrite sends 2026-10-07)
+people_count: 14
+top_priority: Albert Savastano, Draft B report-back (send 2026-10-02). The only met-in-person contact, it's now two days overdue, and the Nelson Peña intro ask can't move until it lands.
 revisions:
   - { iter: 1, prior_score: 16, new_score: 17, ts: 2026-09-30T04:05:26, source: autoresearch_loop }
+  - { iter: 2, prior_score: 17, new_score: null, ts: 2026-10-01T00:45:13, source: autoresearch_loop }
 ---
-# Daily networking pass, 2026-09-30
+# Daily networking pass, 2026-10-01
 
-**Currency hit rate: 1 of 28 staged S&T drafts named a seat the person doesn't hold (3.6%); 2 of 28 needed a rewrite. Sourced 3 (0 `md`), held 3 more for no channel. Drafted 5: 2 re-engage rewrites, 3 cold. Sent nothing.**
+**Connect queue worked for the first time: 8 moves + 1 follow-up, all 9 sections filed and gate-scored. 2 queue entries were wrong (one promo account, one already-connected intro target). Sourced 3 net-new (1 S&T associate, 1 college, 1 Auctus) plus 4 S&T files out of the queue, all junior, 0 `md`. Drafted 12 touches. Sent nothing.**
 
 Private to Kenneth. Do not surface any name below outside this brief.
 
-## 1. Gone quiet: the currency finding (lead)
+## Send sheet (this pass, by date)
 
-**Checked 28 staged S&T drafts against a live public source. 1 of 28 names a seat the person does not hold (3.6%). 2 of 28 needed a rewrite (7%).** The honest headline is the opposite of the one the prompt expected: **the world barely moved in nine weeks.** 27 of 28 seats held, including every one on a first-party bio page. The rot sits in three other places, and all three are ours.
-
-### The overdue list, re-derived 2026-09-30
-
-**73 overdue** (`next_touch` < 2026-09-30). That's 69 yesterday plus four dated 09-29 (`will-aarons`, `kimberly-russell`, `larry-tabb`, `katie-mullen`). **Median 15 days overdue, max 51** (`leah-traub`, due 2026-08-10).
-
-| Lane | Overdue | | `s-and-t` tier | Overdue |
+| Date | Person | Channel / address (provenance) | First 8 words | File |
 |---|---|---|---|---|
-| `s-and-t` | 37 | | `md` | 13 |
-| `auctus` | 16 | | `analyst` | 10 |
-| `college` | 9 | | `vp` | 9 |
-| `alt-ego` | 6 | | `associate` | 3 |
-| `faculty` | 5 | | `faculty` / empty | 1 / 1 |
+| 10-02 Fri | Albert Savastano | LinkedIn, existing thread (your export) | "Al — Kenneth Lionel. We met at 30 Rock" | `albert-savastano.md` Draft B |
+| 10-05 Mon | Ryan McNeilly | LinkedIn, existing thread (export) | "Ryan, I owe you an update more than" | `ryan-mcneilly.md` (10-01 section) |
+| 10-07 Wed | Ivan Sirotkin | LinkedIn connection note (URL in file) | "Ivan, Zicklin's piece on Baruch IMG running $1M+" | `ivan-sirotkin.md` (10-01 FINAL) |
+| 10-08 Thu | Christine Milano | **In person**, Bayley Hall 209. Book the slot in Compass (PirateNet), per shu.edu/career-center | "When: Thursday 2026-10-08, a slot booked through" | `christine-milano.md` (10-01 section) |
+| 10-09 Fri | Aadi Thayyar | Email, **reply inside your Sent thread** `1a0a628299d9d68f` to aadi.thayyar@jpmorgan.com (pattern; sent 09-21, no bounce logged) | "Aadi, following up on my note from 21" | `aadi-thayyar.md` |
+| 10-12 Mon | Devang Patel | LinkedIn message (1st-degree since 2026-03-26, export) | "Citi's Markets S&T certification is the closest I've" | `devang-patel.md` |
+| 10-13 Tue | Scott Kirwin | LinkedIn, existing thread (export). Or say it in person | "Scott, you read it right on 19 August," | `scott-kirwin.md` |
+| 10-14 Wed | Sergio Ferreira | LinkedIn message (1st-degree since 2026-01-14, export) | "I built a three-statement model, DCF and comps" | `sergio-ferreira.md` |
+| 10-16 Fri | Sarah Hart | LinkedIn connection note, linkedin.com/in/sarahhart33 (`channel_verified`) | "Sarah, you ran SMIF as senior PM and" | `sarah-hart.md` (10-01 section) |
+| 10-22 Thu | Paul DiMauro Jr. | LinkedIn message (1st-degree since 2026-02-04, export) | "Munis look like the market where dealer inventory" | `paul-dimauro-jr.md` |
+| 10-29 Thu | Dev Kewlani | LinkedIn, existing thread (export) | "Dev, one question about the seat: is quantitative" | `dev-kewlani.md` |
+| ≥10-19, only after Al replies | Albert Savastano (intro to Nelson Peña) | LinkedIn, same thread | "Al, one more, and only if it's easy." | `albert-savastano.md` |
 
-**71 of the 73 are unsent first touches, not late follow-ups.** Only `chris-bracco` (last real touch 2026-01-06, ~9 months) and `anthony-rizzo` (2026-02-28, ~7 months) ever had a touch. Both are far past the 8-week ceiling, where a "following up" framing is dishonest. Both were already re-cast on 09-25 as honest reconnects ("when we spoke in Januaryâ€¦", "I backed out on the dayâ€¦ that was on me"), so they send as written. Bracco's hook dies 2026-10-31 with Santander's sophomore program window. For everyone else, "overdue follow-up" is the wrong label. The right one is **"first touch, never sent"**, and a stale first touch is a currency problem, not a cadence problem. That's why this pass checked currency.
+**Already scheduled, no collision:** Kolchin 10-06 · Berg 10-08 (alt-ego) · Teti 10-20 · Vazquez 10-27 · Coohill 10-30 · Raab 11-02 · Shea 11-04. **No two S&T sends share a day.** JPMorgan touches are spaced a week apart: Thayyar 10-09 (JPM AM), Hart 10-16, DiMauro 10-22, Kewlani 10-29.
 
-### Classification of the 28 checked
+**Kenneth-side cleanup still open from 09-30:** delete the 09-28 Gmail drafts to the BNP address (Sirotkin) and to `kkolchin@`. Also do not use the 09-28 email in `sarah-hart.md`: it goes to a constructed address.
 
-| Class | n | Who |
+## 1. Connect queue: every move, and what it turned up
+
+All drafts are in `areas/network/connect/drafts/2026-10-01.md`, one `## <id>` section each, with the gate result recorded. Gate: `cli.py score --stdin --level <tier>`, MASS ≤ 40 and SIGNAL ≥ 60. In stdin mode the ANCHOR term (25 of 100 points) **cannot be judged**, so every pass cleared on fit, cost, a falsifiable number, reciprocity and an exit ramp. The anchor fact is listed per section with its source instead.
+
+| id | Move | Outcome | Gate |
+|---|---|---|---|
+| ryan-mcneilly | report_back | **What was discussed couldn't be found.** The call was rescheduled 3x with no record it happened, and the 02-28 ask is unanswered. So it reports what Kenneth *did* (co-VP, 300+ targets). It also retires the 09-25 draft's "I'm applying to the sophomore program": the career board shows `status: watch, applied: ""`. | SEND 74.4 |
+| li:christina-beaumont | report_back | **No draft. Dropped.** Her only message was a wallstreetconnector.com promo link dump. `/connect` scored it as a reply and ranked her rung 0, which is a queue defect. File created `status: dropped`, not counted. | n/a |
+| li:nelson-pea | ask_for_intro | Ask goes to Savastano, **gated on Al replying to Draft B first**. Caveat: Peña is already 1st-degree (2026-04-13), so the intro buys warmth, not access. The "Nelson" thread in the graph is Nicholas Nelson, a different person. | SEND 64.4 |
+| christine-milano | office_hours | **No walk-in hours are published.** Hours are M-F 8:45-4:45, Bayley 209, booked via Compass. So it's a booked slot, not a drop-in. Email retired in place. | SEND 63.8 |
+| sarah-hart | exchange_feature | The Stillman Exchange pitch replaces the 09-28 email (which had an unsourced "I cover a sector" claim and a constructed address). The first version failed on the "Twenty minutes" cliché and was cut. | SEND 63.8 |
+| li:dev-kewlani | linkedin_note | 57 words. A pure question about the seat. | SEND 64.4 |
+| li:paul-dimauro | linkedin_note | 57 words. Opens on a claim he can correct. | SEND 63.2 |
+| li:devang-patel | linkedin_note | 51 words. Opens on Kenneth's own credential. | SEND 63.8 |
+| aadi-thayyar | followup-t1 | New information: the FOMC engine. The 09-21 body couldn't be read (the Gmail connector is a different mailbox, and the subject that went out doesn't match the file draft), so it replies in-thread without restating the question. t2 (the release) is written too. | SEND 69.4 |
+
+## 2. Every claim about Kenneth, cited
+
+Fixes the 09-29 actionability loss. No draft below asks Kenneth to check a fact about himself.
+
+| Claim in a draft | Used in | Source file |
 |---|---|---|
-| **MOVED** | **1** | `ivan-sirotkin` |
-| **NEW-HOOK** | **1** | `katie-kolchin` |
-| STILL-CURRENT | 20 | kruse (BofA Sec, CRD 6564015) Â· gormally (PGIM bio) Â· unger (STANY board) Â· gildea (CJS, CRD 7803912) Â· chizmar (Palisade bio) Â· saluzzi (Themis, 1806970) Â· j. berg (CrossingBridge team page) Â· distenfeld (Odeon, 4987805) Â· noch (TD Sec USA, 6675503) Â· falcon gimenez (Belle Haven, 7805247) Â· burns (Hamlin team page) Â· makino (G.distributors, 7630880) Â· g. russell (R&R, 8132503) Â· philosophos (Sidoti, 4918904) Â· j. bracco (JPMS, 4544260) Â· clancy (JPMS, 5178166) Â· c. bracco (Santander, 2819423) Â· mackintosh (Nasdaq) Â· ruggeri (Argus People page) Â· k. russell (SSGA Funds Distributors, 5366638) |
-| UNVERIFIABLE | 6 | traub (Lord Abbett URL still 404; aggregators only) Â· agudelo (latest source 2025-10-23) Â· flanagan (wisdomtree.com 403; a search summary shows a broader title, "Head of Investment and Fixed Income Strategy") Â· tabb (no 2026 source found) Â· aidan-kelly (no Goldman entity in FINRA) Â· rizzo (four Anthony Rizzos; CRD 6800098 at JPMS is unpinned) |
+| Co-Vice President, Hall Street Fund (elected, from 2026-09-01) | McNeilly, Sirotkin, Hart, Kirwin, Milano, Thayyar t2 | `memory/user_education_recruiting_facts.md` |
+| HSF officer scope includes speaker events | Kirwin | same |
+| Acquisition Network, 300+ LMM targets screened | McNeilly | same |
+| Math Finance, Seton Hall, class of 2029 | Kewlani, DiMauro, Patel, Ferreira, Hart | same |
+| Citi Markets S&T certification | Patel | same |
+| Point72 case: 3-statement + DCF + comps on Li Auto, Buy pitch | Ferreira | same |
+| Stillman Exchange staff writer | Hart | `os/career/connect/profile.json` (gives.exchange_feature); `memory/project_resume_variant_system.md` |
+| FOMC reaction-function engine, ordered logit, 36y walk-forward | Thayyar t1 | `os/career/connect/profile.json` (gives.fomc) -> `os/career/os.json` external.fomc |
 
-### The named cases
+**The Sirotkin student-fund clause is resolved:** "I cover a sector on our student fund" becomes **"I'm co-VP of Seton Hall's student fund"**, from the memory file. The final note is in `ivan-sirotkin.md`, 281 ch. **Dropped as unsourceable:** "I'm applying to Santander's sophomore program" (McNeilly, no application on the career board) and "I cover a sector" (Hart, Sirotkin).
 
-**MOVED: Ivan Sirotkin. BNP Paribas S&T (filed) â†’ Wells Fargo Securities, Investment Banking Representative (actual).**
-FINRA BrokerCheck CRD 8122424 (`api.brokercheck.finra.org/search/individual/8122424`), retrieved 2026-09-30: current employer **Wells Fargo Securities, LLC**, 30 Hudson Yards; registered **2026-08-13**; FINRA category *Investment Banking Representative*; **Series 79TO passed 2026-08-13**, the same day this file was sourced. There is no BNP employment on record. The BNP seat came from a *search-result summary* of his LinkedIn and was never first-party verified. The file's own prerequisite said "verify before send", and the 09-28 volume batch still staged a Gmail draft to `ivan.sirotkin@us.bnpparibas.com`, **a guessed address at a firm he doesn't work at**, asking how fund work "moved your S&T interviews." Wrong firm, wrong function, wrong address. The file's Notes even recorded a "Wells Fargo IB offer" and told future passes to ignore it. **He didn't move. The file was wrong from day one, and nine weeks of staging never re-checked it.** Re-laned `s-and-t` â†’ `college` (IB/M&A peer). The rewrite is in Â§4.
+## 3. Sourced this pass
 
-**NEW-HOOK: Katie Kolchin (SIFMA, MD).** Her staged draft cites SIFMA's 2Q26 volume stats and carries a hard stop around 2026-10-10, when 3Q26 lands. Since staging: (1) **SIFMA's 2026-08-17 release "SIFMA Comments on SEC Proposal to Rescind Rule 611"** quotes her by name and asks the SEC and FINRA for guidance letting brokers disconnect from venues without a presumptive best-execution breach (`sifma.org/news/press-releases/sifma-comments-on-sec-proposal-to-rescind-rule-611`). (2) She sat on Panel One of the **SEC Options Market Structure Roundtable, 2026-04-16** (agenda released 2026-04-02, `newsfilecorp.com/release/291096`). The dated letter is a better reason to write than an expiring statistic. The rewrite goes to the verified `research@sifma.org` inbox, not the guessed `kkolchin@` the 09-28 Gmail draft used.
+| File | Lane / tier | Firm, seat | Gate source | Channel (provenance) |
+|---|---|---|---|---|
+| `sergio-ferreira.md` | s-and-t / **associate** | TD Securities, Equity Research Associate | FINRA CRD 7149361: TD Securities (USA) since **2026-02-09**, in industry since 2026-02-08 | LinkedIn, 1st-degree (export) |
+| `scott-kirwin.md` | **college** | President, Seton Hall Private Equity Club | export row | LinkedIn, existing thread (export) |
+| `brian-driber.md` | **auctus** / vp | Allied Title LLC (Chester NJ), "Vice President - Operations" | allied-title.com staff + bio pages; why-them from the Qualia RamQuest-to-Qualia case study (firm-level, quotes are the President's) | **bdriber@allied-title.com printed** on both pages. **No extro draft: handed to lambo** (Allied is already a contacted deal) |
+| `nelson-pena.md` | s-and-t / analyst | Lazard AM, Equity Trader | export | LinkedIn (export) |
+| `dev-kewlani.md` | s-and-t / associate | JPMorganChase, Quantitative Associate | export | LinkedIn (export) |
+| `paul-dimauro-jr.md` | s-and-t / associate | JPMorgan, Public Finance Trading Services Senior Associate | export | LinkedIn (export) |
+| `devang-patel.md` | s-and-t / analyst | SIG, Equity Options Trader | export | LinkedIn (export) |
+| `christina-beaumont.md` | college | BofA IB Analyst | export | **dropped, not counted** |
 
-**FILE-WRONG, world right: Kristina Ruggeri (Argus).** On 09-11 a pass struck "Portfolio Manager, Argus High-Yield and Mid-Cap theme portfolios" from her `role:` as unsupported. Argus's own People page, retrieved today, prints it verbatim, and the file's gate table had quoted it all along. Restored. Her draft never used the title, so it still sends.
+**Kirwin needs Kenneth's judgment.** The August thread was a Primerica-style invite. Scott declined in writing ("It seems like a downline structure"), and Kenneth's last line was *"you'll be missing out on learning how to make smart decisions with your money."* The draft is a repair: it apologizes for that line only, claims nothing about whether Kenneth is still in that program, and offers a club-to-club speaker split. Saying it in person on campus beats LinkedIn.
 
-### Where the staleness actually is (three findings, all ours)
+**Held, gate passes except for a channel:** Lauren Galan (Goldman Sachs "Global Market Associate", SHU '20, per a 2023 SHU Career Center feature; no FINRA match, no printed channel, and the source is 3 years old). Matthew Erdner (JonesTrading, VP Specialty Finance & RE research, per the first-party sector page; no channel). Mahi Patel (SMBC "Derivatives Analyst" per the export; no FINRA match, so the seat is unconfirmed).
 
-1. **Mediated sourcing, never closed.** The only wrong seat in 28 came from a search snippet paraphrasing LinkedIn. Every seat read off a firm bio page or FINRA held. **The fix is a sourcing rule, not a re-check cadence:** a "verify before send" prerequisite that never gets cleared should block staging.
-2. **Pre-staged Gmail drafts turn guesses into To: fields.** **55 of 88** contacts with a `gmail_draft_at` stamp have no printed email, only an `email_pattern` guess (56 before Sirotkin's was cleared today). Every file labels those patterns "HYPOTHESIS, never observed", yet the Gmail draft carries the guess as its To: address and hides the label. Sirotkin shows the worst case: the guessed domain was not his employer. **Kenneth: before sending any 09-28 Gmail draft, check that its address is printed in the contact file (`email:`), not only in `email_pattern:`.**
-3. **Kenneth's own seat went stale, not theirs.** 3 of 73 overdue drafts misdescribe *him*. `kimberly-russell` and `emily-wood` still say "Seton Hall freshman", and `kimberly-russell` also spends characters on the sprinter/lacrosse hobby clause (0/27 on hobby hooks). `nayeem-azan`'s follow-up calls him "a freshman with no fund experience", which the Hall Street Fund drafts contradict. All three are fixed. A wrong class year says "mass-staged in August" to anyone who reads it.
+**Hong / Anderson re-check: still no first-party channel.** Jinjoo Hong: FINRA CRD 6505364, Wedbush since 2024-09-24, no bio page, email or LinkedIn found. Nick Anderson: Roth bio confirms "Director, Research Analyst" but shows only a contact form.
 
-Hook-expiry discipline, by contrast, **held**: of the 73 overdue files, all but a handful mark their hook `NONE, durable`, and the live dated ones are named (Kolchin ~10-10, now retired; Bracco 10-31; K. Russell's FIX Americas 10-29).
+**Tried and dropped:** ClosePoint USA (role inboxes only). NJIT Investment Club (no emails). NJCU SIMG (redirects, unverifiable). Chardan / Roth junior analysts (no channel). StoneX, H.C. Wainwright, Northland, Sidoti, Taglich, Seaport, Ladenburg and others (no per-analyst emails or blocked). Derek Godwin, PGIM (SHU tie, but senior and no first-party channel). Every finance member of the SHU alumni board is already in the CRM.
 
-## 2. Sourced (net-new)
+## 4. Quota split, real
 
-| Contact | Lane / tier | Seat (verbatim, first-party) | FINRA | Channel | Send |
-|---|---|---|---|---|---|
-| Ashley Teti | `s-and-t` / `vp` | "Director, Equity Sales", Piper Sandler; head of electronic sales. Liquidnet training program (9 yrs) â†’ OpenFin â†’ RBC cross-asset e-sales â†’ Piper Feb 2024 | CRD 6084170 | `ashley.teti@psc.com` printed, pipersandler.com/about/people/ashley-teti | 2026-10-20 |
-| Brandon Vazquez | `s-and-t` / `analyst` | "Research Analyst, Healthcare", William Blair (NY). Ruth Group IR â†’ Canaccord associate â†’ WB 2018; Fordham | CRD 6753902 | `bvazquez@williamblair.com` printed, williamblair.com/bios/Brandon-Vazquez | 2026-10-27 |
-| Matthew Shea | `s-and-t` / `analyst` | "Analyst", Needham & Company (digital health). Piper Sandler research associate â†’ Needham 2022 | CRD 6954549 | `mshea@needhamco.com` printed, needhamco.com/team/matthew-shea | 2026-11-04 |
+- **s-and-t entered this pass: 5. All junior** (analyst 2, associate 3), **0 `md`**. No MD was attempted, so the "only after a failed junior attempt" rule never came into play. Lane `md` share **39.0% -> 38.0%** (re-derived by script over 300 files).
+- **Non-S&T: 2** (college: Kirwin; auctus: Driber). This answers 09-30's S&T-only pass. **Alt-ego: 0 this pass.**
+- Net-new from *public* sourcing alone: 3 (Ferreira via FINRA, Driber via a first-party page, Kirwin via the export). The 4 queue files come from Kenneth's own export, as the queue instructs.
+- **No Seton Hall alumni landed in a junior markets seat with a channel.** Galan is the only one found, and she's held.
 
-**Gate-passed but HELD (no retrievable channel, so they would route nowhere; not entered):** Nick Anderson, "Director, Research Analyst", Roth Capital (consumer; M.S. Quantitative Finance, UC Irvine), CRD 7077671, roth.com/team/detail/16036/nick-anderson Â· **Jinjoo Hong, "Senior Vice President, Global Equities", Wedbush**: the only true sales-trader seat found, CRD 6505364, wedbush.com/leadership/jinjoo-hong Â· Michael Tamas, "Director and Senior Analyst", Oppenheimer restaurants (on Brian Bittner's team since 2011), CRD 5931090, oppenheimer.com/corporations-institutions/equities/consumer. If Kenneth has another channel for Hong, she is the one worth entering.
+## 5. Beyond-queue drafts (B)
 
-## 3. Quota check (honest split)
+**Sergio Ferreira**: s-and-t · LinkedIn message · 66 w · send **10-14** · follow-up: none; park 11-11 if silent. Gate `associate`: MASS 10.0, SIGNAL 73.8, SEND.
 
-- Target 5â€“10 across four lanes. **Delivered 3 entered + 3 held, all `s-and-t`.** `auctus`, `alt-ego` and `college` got nothing new this pass; the sub-run spent its time on the S&T priority.
-- `s-and-t` sourced: 3, all junior band (1 vp, 2 analyst). **`md`: 0.** Lane `md` share 39.4% â†’ **39.0%**.
-- Seton Hall alumni at a junior seat: **none found** on any fetchable firm page. Fifteen houses tried and dropped: Janney (bio 500s), Northland/Maxim/KBW (JS-only), Lake Street (TLS fail), Seaport (parked / leadership-only), Compass Point/Stephens/Cantor/D.A. Davidson/Ramirez/Cohen & Steers (403/Cloudflare), Drexel Hamilton (404), Loop (no S&T juniors), Mizuho (only MD hires first-party), Brean (no first-party page). Benchmark is probably StoneX now, which already has a door.
-- One door per house held: all six houses are new to the CRM.
-
-## 4. Drafts (verbatim, send-ready; Kenneth sends every one by hand)
-
-**A. RE-ENGAGE / REWRITE (MOVED): Ivan Sirotkin.** Network `college` (re-laned). Channel: LinkedIn connection note, **279 characters**. Send **2026-10-07**. Accepted and silent by 10-28 â†’ one bump (in file); nothing by 11-18 â†’ park.
-> Ivan - cold note, no mutual. Seton Hall '29, math finance. Found you via the Zicklin piece on Baruch IMG running $1M+ of endowment money. You took that into Wells Fargo Securities. I cover a sector on our student fund: did the fund work carry your interviews? One line is plenty.
-
-If "I cover a sector on our student fund" is not yet true, cut the clause.
-
-**B. RE-ENGAGE / REWRITE (NEW-HOOK): Katie Kolchin, SIFMA.** Network `s-and-t` / `md`. Channel: email to the verified `research@sifma.org` inbox. Subject: *For Katie Kolchin: disconnecting from venues after Rule 611*. Send **2026-10-06**. No reply by 11-03 â†’ one bump; 12-01 â†’ close. Don't send on the same day as Reid Noch (also a Rule 611 hook).
-> Katie -
+> I built a three-statement model, DCF and comps on Li Auto for a Point72 case study and pitched it as a Buy. The part I couldn't calibrate from outside: in a sell-side associate's week at TD Securities, how much is the model versus calls, checks and writing? If this isn't something you can say from the seat, skip it.
 >
-> Cold note, no mutual. I'm a Math Finance sophomore at Seton Hall, aiming at a markets seat.
->
-> SIFMA's August 17 letter on rescinding Rule 611, the release that quotes you, asks the SEC and FINRA for guidance that a broker can disconnect from a venue without presumptively breaching best execution. That reads like the piece of the repeal that actually changes a trader's routing table.
->
-> One question, answerable in a line: if that guidance lands, do brokers drop the thin venues first or the expensive ones?
->
-> Kenneth
+> Kenneth Lionel, Math Finance '29, Seton Hall
 
-**C. COLD: Ashley Teti, Piper Sandler.** `s-and-t` / `vp`. Email. Subject: *Liquidnet training program to electronic sales*. Send **2026-10-20**; bump 11-03; close 11-17.
-> Ashley -
->
-> Cold note, no mutual. I'm a Math Finance sophomore at Seton Hall, aiming at a sales and trading seat for summer 2028.
->
-> Your Piper Sandler bio starts in Liquidnet's training program, runs through RBC cross-asset electronic sales, and lands at head of electronic sales. Most students only picture the high-touch desk, so that path is the one I can't read from outside.
->
-> One question, answerable in a line: does starting on the electronic side make it easier or harder to move into a high-touch seat later?
->
-> Kenneth
+**Scott Kirwin**: college · LinkedIn existing thread (or in person) · 68 w · send **10-13** · follow-up: none. Gate `analyst`: MASS 5.0, SIGNAL 74, SEND.
 
-**D. COLD: Brandon Vazquez, William Blair.** `s-and-t` / `analyst`. Email. Subject: *Investor relations to the sell-side*. Send **2026-10-27**; bump 11-10; close 11-24.
-> Brandon -
+> Scott, you read it right on 19 August, and my last message to you was a cheap shot. Sorry for that one. Separate thing, no company attached: I'm co-VP of the Hall Street Fund this year and our fund runs speaker events. Would splitting a speaker between the PE Club and the fund be worth raising with your board? Totally fine if that's not on your list this semester.
 >
-> Cold note, no mutual. I'm a Math Finance sophomore at Seton Hall, aiming at markets for summer 2028.
->
-> Your William Blair bio runs medtech investor relations at the Ruth Group, then associate at Canaccord, then your own coverage. Coming in from the company side is a route I rarely see from a non-target school.
->
-> One question, answerable in a line: did the IR years help you get the associate seat, or did you have to work around them?
->
-> Kenneth
+> Ken
 
-**E. COLD: Matthew Shea, Needham.** `s-and-t` / `analyst`. Email. Subject: *Associate to analyst in one move*. Send **2026-11-04**; bump 11-18; close 12-02.
-> Matthew -
->
-> Cold note, no mutual. I'm a Math Finance sophomore at Seton Hall, aiming at markets for summer 2028.
->
-> Your Needham bio has you going from research associate at Piper Sandler to your own digital health coverage at Needham. Most associates I read about wait for the promotion in place; you moved houses for it.
->
-> One question, answerable in a line: was the move the faster route to a named seat, or just how it happened to fall?
->
-> Kenneth
+**Sirotkin (final, not new):** see the send sheet. The clause is resolved, and the opening was rebuilt off the "cold note, no mutual" skeleton.
 
-Cold sends are spaced one a week, late October onward, on purpose. With 71 unsent overdue drafts, adding more near-term copy only deepens the queue. **The binding constraint is still sends: `sends_ever_by_extro` = 0.**
+### Skeleton check across the whole set (done before filing)
 
-## 5. Handoffs and asks for Kenneth
+| Draft | Opening pattern | Close / sign-off |
+|---|---|---|
+| McNeilly | Owes an update ("I owe you an update more than a question") | "no reply needed if it's a heavy week" / Kenneth |
+| Savastano intro | Small second ask ("one more, and only if it's easy") | "If this isn't something you'd want to ask him" / Thanks, Kenneth |
+| Sirotkin | Source-first (Zicklin piece) | "No worries if this lands in a busy week" / none |
+| Milano | Logistics: When / Question / Bring | three lines, no sign-off |
+| Thayyar | Follow-up with new info | "the answer is still one line" / Kenneth Lionel |
+| Patel | Kenneth's own credential | "If the honest answer is both, that works too" / Kenneth, Math Finance '29 |
+| Kirwin | Apology | "Totally fine if that's not on your list" / Ken |
+| Ferreira | The give (a model he built) | "If this isn't something you can say from the seat, skip it" / Kenneth Lionel, Math Finance '29, Seton Hall |
+| Hart | Her published record (SMIF, Regents) | "Totally fine if the answer is no" / Kenneth Lionel, Stillman '29 |
+| DiMauro | A market claim to correct | "the correction is the useful answer" / Kenneth Lionel, Seton Hall '29 |
+| Kewlani | Pure one-line question | "point me there" / Kenneth (SHU) |
 
-- **Delete two 09-28 Gmail drafts:** Sirotkin (to `ivan.sirotkin@us.bnpparibas.com`, wrong firm) and Kolchin (to guessed `kkolchin@sifma.org`, retired hook).
-- **Before sending any other 09-28 Gmail draft**, check that the To: address appears as `email:` in the contact file. 55 of 88 only have an `email_pattern:` guess.
-- **pirate:** no new Seton Hall alumni surfaced. The standing embargoes (Jason Lane at Santander until 10-23; R&R/DeVito behind the Russell and Panin notes) are unchanged.
-- **hunter:** Sirotkin's IB registration at Wells Fargo Securities makes him a possible referral node if a Wells Fargo sophomore program turns up. There is no relationship yet, so no referral ask before a reply.
-- **Lessons ledger:** `bin/loops/lessons/extro*.md` does not exist. No lessons were applied because there were none to apply.
+No two drafts share an opening sentence pattern or a sign-off line. Two ramps share a fragment ("Totally fine if": Hart, Kirwin), but the sentences differ and go to unrelated lanes. Two share "If this isn't something you'd/you can" (Savastano, Ferreira); same note.
 
-## 6. Files
+## 6. Handoffs
 
-- Created: `areas/network/contacts/ashley-teti.md`, `brandon-vazquez.md`, `matthew-shea.md`
-- Rewritten (currency): `ivan-sirotkin.md` (MOVED, re-laned, new draft), `katie-kolchin.md` (NEW-HOOK, new draft), `kristina-ruggeri.md` (role restored)
-- Text fixes: `kimberly-russell.md`, `emily-wood.md`, `nayeem-azan.md`
-- Dated currency notes: 24 files (kruse, gormally, unger, gildea, chizmar, saluzzi, jonathan-berg, distenfeld, reid-noch, falcon-gimenez, matthew-burns, makino, gabe-russell, philosophos, joseph-bracco, cate-clancy, chris-bracco, anthony-rizzo, leah-traub, agudelo, kevin-flanagan, larry-tabb, mackintosh, aidan-kelly)
-- Updated: `areas/network/state.md` (frontmatter re-derived from disk; READ FIRST (59))
+- **lambo:** Brian Driber (Allied Title VP Ops, printed email). Dedupe against the Mark Young deal (`cold-call-queue.csv` row 423) before any second door opens.
+- **/connect (career OS):** two queue-logic defects. (1) An inbound promo message counts as a "reply" and lifts the sender to rung 0 (Beaumont). (2) `ask_for_intro` fired on someone already 1st-degree (Peña). (3) The `--stdin` gate can never credit an anchor, so queue drafts can't reach the SIGNAL a file-scored draft can.
+- **pirate:** nothing new. Sarah Hart is still `pirate_overlap`, so no institutional ask in the month of 10-16.
 
+## 7. Files written
+
+- `areas/network/connect/drafts/2026-10-01.md` (new; 9 sections)
+- New contacts: `sergio-ferreira.md`, `scott-kirwin.md`, `brian-driber.md`, `nelson-pena.md`, `dev-kewlani.md`, `paul-dimauro-jr.md`, `devang-patel.md`, `christina-beaumont.md`
+- Updated contacts: `ryan-mcneilly.md`, `sarah-hart.md`, `ivan-sirotkin.md`, `albert-savastano.md`, `aadi-thayyar.md`, `christine-milano.md`
+- `areas/network/state.md` (READ FIRST 60; contacts 300, overdue 74, lane and tier splits re-derived)
+- This brief (overwritten, iter 2)

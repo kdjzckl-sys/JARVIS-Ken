@@ -696,3 +696,5 @@ Nothing sent, queued, scheduled or automated on any channel. decisions.json, com
 <!-- draft-count: 4 -->
 - 2026-09-30 04:04 | sourced 3 / drafted 5 | slug: extro-daily (autoresearch iter 1 vs 09-29 16/20 novelty: currency audit of 28 staged S&T drafts, 1 MOVED sirotkin BNP->Wells Fargo IB, 1 NEW-HOOK kolchin, 55/88 09-28 Gmail drafts to guessed addresses; sourcing UNDER quota 3/5, all junior, 0 md)
 <!-- draft-count: 5 -->
+- 2026-10-01 00:45 | sourced 7 / drafted 12 | slug: extro-daily (autoresearch iter 2 vs 17/20 actionability: connect queue worked first time 9/9 sections, send sheet, every Kenneth claim cited, no shared skeleton; 5 s-and-t all analyst/associate, 0 md; Beaumont dropped as promo)
+<!-- draft-count: 12 -->

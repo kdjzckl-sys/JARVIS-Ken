@@ -273,3 +273,5 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - [reels] Alt. Ego re-render COMPLETE: all 41 reels current, covers exported. Nothing is blocking a post. (2026-10-01)
 [2026-10-01 00:29] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-09-30-markets-postclose.md (turns=19, cost=$1.312)
 [2026-10-01 00:39] aston ran — JARVIS/wiki/raw/agents/aston/2026-09-30-ghl-distinction-one-liner.md (turns=5, cost=$4.1826)
+[2026-10-01 00:40] bmw ran — JARVIS/wiki/raw/agents/bmw/2026-09-30-njny-accounting.md (turns=11, cost=$12.7261)
+[2026-10-01 00:43] bugatti ran — JARVIS/wiki/raw/agents/bugatti/2026-09-30-focus-town-deep-map.md (turns=5, cost=$2.3665)
