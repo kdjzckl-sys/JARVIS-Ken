@@ -1,9 +1,9 @@
-An inspector taped the same renewal notice to the same storefront door three years running before anyone looked at why it kept happening. The city collected $9,600 in late fees and reinstatement costs off a business license that was never actually hard to find.
+$27,500 left this company's account for a vendor that never asked to change its bank information. The request came by email, got entered into the system, and nobody called the number already on file to confirm it before the payment ran.
 
-The expiration date sits printed on the certificate itself, framed on the wall behind the register, and it never got smaller or harder to read the third year than it was the first. The real problem isn't a compliance gap, it's a timing gap: the only time anyone checks a license is the annual facilities walk-through, and a license doesn't wait for that walk-through to expire.
+That number, the vendor's real one, was sitting on the W-9 since the relationship started, the same number used for every call before the fraud and every call since. It never got harder to dial the week of the change than any other week. Nobody called it because confirming a banking change isn't anyone's job, it's an email that gets actioned along with the rest of the accounts-payable queue.
 
-We built an agent that pulls the expiration date off every license across every location monthly and starts a 30-day countdown before the deadline, not after a notice shows up.
+We built an agent that checks every incoming vendor banking-change request against the number already on file and holds the payment until a callback to that number, never the number in the email, confirms it.
 
-This year: $9,600 down to $400. The $400 was one renewal filed nine days ahead of the deadline, application submitted but not yet approved when the monthly check ran, correctly left open instead of flagged as missed.
+Since the agent went live: $0 lost to a redirected payment. One change it held turned out legitimate, a vendor that had genuinely switched banks, confirmed on the callback within the hour and released the same day.
 
-If any of your locations are running on a license nobody's personally checked the date on this year, reply LICENSE and I'll send the expiration pull, the 30-day countdown, and the list of licenses already inside that window.
+If your AP process updates vendor banking details straight from an email, reply BANKING and I'll send the callback-verification check and the hold logic that stops the payment before it runs.
