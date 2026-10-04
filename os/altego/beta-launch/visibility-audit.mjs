@@ -69,6 +69,20 @@ const AUDIT = (fwdSrc) => new Promise(res => requestAnimationFrame(() => request
       if (ratio < (large ? 3 : 4.5)) add('contrast', el, ratio.toFixed(2) + ':1 at ' + fs + 'px');
     }
   }
+  // overlap: pinned elements (position fixed/absolute: progress strip, Feedback tab) whose
+  // box intersects text or controls they don't contain. Added after the first run missed
+  // both collisions that the screenshots showed.
+  const pinned = [...document.querySelectorAll('.phase-indicator, .ae-fb-tab, [class*="fixed"], [class*="sticky"]')].filter(e => shown(e) && /fixed|absolute|sticky/.test(getComputedStyle(e).position));
+  const targets = [...leaves, ...root.querySelectorAll('input, textarea, select, button')].filter(shown);
+  for (const pe of pinned) {
+    const a = pe.getBoundingClientRect();
+    for (const t of targets) {
+      if (pe.contains(t) || t.contains(pe)) continue;
+      const b = t.getBoundingClientRect();
+      const w = Math.min(a.right, b.right) - Math.max(a.left, b.left), h = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
+      if (w > 2 && h > 2) add('overlap', t, 'under ' + desc(pe) + ' by ' + Math.round(w) + 'x' + Math.round(h) + 'px');
+    }
+  }
   // inputs
   for (const el of root.querySelectorAll('input, textarea, select')) {
     if (!shown(el) || el.type === 'hidden' || el.type === 'radio' || el.type === 'checkbox') continue;
