@@ -267,21 +267,3 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [?] 2026-09-30 11:09 -- "or do buy XDS depending upon the access work." (garbled voice capture; no work content)
 [?] 2026-10-02 17:30 -- "He takes this at 6.43am." (voice note inserted between agent log lines; no clear context — possibly supplement/medication timing; unroutable)
 [?] 2026-10-02 21:19 -- "I can't get jack shit done. Because I feel like I didn't socialize way too much." (personal reflection; no work action)
-[2026-10-04 01:26] inbox-processor ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\inbox-processor\2026-10-04T01-15-38.log) (turns=24, cost=$2.1083)
-- 2026-10-04 (Kenneth): Mon 2026-10-05 AM, Auctus first-client push. (1) EFK drafts are READY: areas/auctus/lambo/scripts/2026-10-05-efk-followup-and-offer.md (decide the 'Decide before sending' items first: prices unratified, credit math). (2) Call EFK/Randy 609-393-5838 per scripts/2026-10-04-efk-randy.md, then BHS Woodhold (after 1pm). Both deals have next_touch set to 10-05 in deals.json. Context: os/forge/research/opc-2026-10/00-brief.md
-[2026-10-04 06:36] bugatti-weekly: dispatch BLOCKED — Agent(bugatti) denied by cliArg permission rule in the scheduled run. Watchlist untouched; top entry Habit Doom (Anti-Cheat) still queued (16 uncommented, lifetime 31/50). Check the bugatti-weekly task's --disallowedTools/permission args.
-[2026-10-04 02:44] lambo ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\lambo\2026-10-04T02-40-37.log) (turns=14, cost=$1.1746)
-[2026-10-04 02:50] hunter FAILED — API max_turns: max_turns
-- [2026-10-04 13:31] feed-puller dropped 5 new clipping(s) into the triage queue
-- [2026-10-04 02:40] bmw-nightly (financial-services): NOT RUN, 2nd night running (vc-startups 10-03 too). Cause: bin/agents/_runner.ps1:490 adds --disallowedTools Agent($Agent), but the runner session is NOT the agent (no --agent flag, line 462); it is an orchestrator whose template (bin/agents/prompts/bmw-nightly-verticals.md) must dispatch the bmw subagent. Same guard killed bugatti-weekly 10-04. Any template that dispatches its own subagent is dead until fixed. Fix (forge/ANVIL): either run the session AS the agent and rewrite templates to do the work inline, or drop the guard for orchestrator-style templates and keep the self-spawn protection inside bmw.md. Lane resolved fine (slug 2026-10-04-njny-financial-services). 0 leads, ~$0.60 spent.
-[2026-10-04 13:35] kenny ran — areas\personal\kenny\podcast-brief.md (turns=9, cost=$0.6729)
-[2026-10-04 13:35] bmw FAILED — no deliverable at JARVIS/wiki/raw/agents/bmw (cost $0.69, turns=10, see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\bmw\2026-10-04T02-49-59.log)
-[2026-10-04 13:35] structuro ran — JARVIS/wiki/raw/agents/structuro/2026-10-04-weekly-review.md (turns=19, cost=$0.8607)
-
-- [reels] Alt. Ego re-render COMPLETE: all 41 reels current, covers exported. Nothing is blocking a post. (2026-10-04)
-[2026-10-04 13:43] berkshire ran — JARVIS/wiki/raw/agents/berkshire/2026-10-04-founder-owners-at-fair-prices-and-mbgl-guided-onto-its-own-kill-line.md (turns=8, cost=$2.9635)
-[2026-10-04 13:50] chairman SKIPPED — daily budget $2 hit (today: $2.73373575)
-[2026-10-04 13:59] Vision→Ultron (Wire 2): postgres-row-locking-job-queues-skip-locked applies to auctus, alt-ego — consider a focused mini-audit for this class. Brief: JARVIS/wiki/raw/agents/vision/2026-10-04-postgres-row-locking-job-queues-skip-locked.md
-[2026-10-04 14:00] vision ran — JARVIS/wiki/raw/agents/vision/2026-10-04-postgres-row-locking-job-queues-skip-locked.md (turns=24, cost=$1.9256)
-[2026-10-04 15:21] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-10-04-markets-preclose.md (turns=18, cost=$1.0664)
-[2026-10-04 15:32] chairman SKIPPED — daily budget $2 hit (today: $2.73373575)
