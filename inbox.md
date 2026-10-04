@@ -277,3 +277,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-10-04 13:35] structuro ran — JARVIS/wiki/raw/agents/structuro/2026-10-04-weekly-review.md (turns=19, cost=$0.8607)
 
 - [reels] Alt. Ego re-render COMPLETE: all 41 reels current, covers exported. Nothing is blocking a post. (2026-10-04)
+[2026-10-04 13:43] berkshire ran — JARVIS/wiki/raw/agents/berkshire/2026-10-04-founder-owners-at-fair-prices-and-mbgl-guided-onto-its-own-kill-line.md (turns=8, cost=$2.9635)

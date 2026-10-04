@@ -1,0 +1,11 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "echo skip-install",
+  "buildCommand": "mkdir -p .vercel-proxy && echo proxy > .vercel-proxy/_proxy.txt",
+  "outputDirectory": ".vercel-proxy",
+  "rewrites": [
+    { "source": "/", "destination": "https://altego-backend.onrender.com/" },
+    { "source": "/:path*", "destination": "https://altego-backend.onrender.com/:path*" }
+  ]
+}
