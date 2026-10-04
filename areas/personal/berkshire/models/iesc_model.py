@@ -9,6 +9,7 @@ Round-3 audit changes (see brief "Round 3"):
      unverified that holdings are unchanged) less ~25% tax on ~$65M cumulative unrealized gains;
      + other investments $63.9M at book (Jett Texas etc.); - NCI $5.3M.
   4. Terminal: reinvestment rate now tied to growth/ROIC (reinvest = g / ROIC_TERM) instead of a flat 15%.
+  6. Residential base trimmed (R3): FY27 growth 3%->0%, margins 6/7/7.5% -> 5/6/7%.
   5. Tax 25% retained (FY25 adjusted effective 26.8%, Q3 FY26 adjusted 25.1%); 26% tested in sensitivity.
 Sources: IES 10-Q Q3 FY26, FY25 10-K, Q3 FY26 release, 13F-HR 6/30/26; INNOVATE 10-K FY25 / 10-Q Q2-26.
 """
@@ -35,7 +36,7 @@ CORP_FY26 = -61.6 - 30.0
 
 
 def organic(comm_g=(0.20, 0.12, 0.08), comm_m=(0.165, 0.155, 0.15),
-            resi_g=(0.03, 0.05, 0.05), resi_m=(0.06, 0.07, 0.075),
+            resi_g=(0.0, 0.04, 0.05), resi_m=(0.05, 0.06, 0.07),  # R3: South SF completions -11% YTD, HMI South 31
             infra_g=(0.20, 0.10, 0.05), infra_m=(0.21, 0.19, 0.17),
             ci_g=(0.15, 0.08, 0.05), ci_m=(0.13, 0.12, 0.11), corp_pct=0.022):
     out = []

@@ -3,16 +3,151 @@ agent: berkshire
 query: Lane 3 initiation-grade diligence on IES Holdings (NASDAQ IESC), requested directly by Kenneth via JARVIS
 date: 2026-10-04
 lanes_covered: "3,4"
-top_find: "ROUND 2: IESC is a great operator priced for the boom. A segment model with working capital normalized puts fair value at ~$215 (range $175-255) against $339, and a reverse DCF says $339 needs 15.7%/yr FCF growth for 10 years. Buy price cut from $215-225 to $180-190. Watchlist, not buy."
+top_find: "ROUND 3: IESC is a great operator priced for the boom. The audited model puts fair value at ~$210 (range $170-250) against $339; a reverse DCF says $339 needs 15.8%/yr FCF growth for 10 years. Buy price $175-185 (from $180-190). Watchlist, not buy."
 top_conviction: research-deeper
 finds: 1
 class: A (Kenneth's investment research; nothing sent, no external surface touched)
-round: 2 (round 1 and round 2 both 2026-10-04; Round 2 section supersedes round-1 valuation and buy price)
+round: 3 (rounds 1-3 all 2026-10-04; Round 3 supersedes Round 2 numbers, which supersede round 1)
+model: areas/personal/berkshire/models/iesc_model.py
 ---
 
 # IESC: a great operator, priced for the boom
 
-> **Round 2 (2026-10-04, evening) supersedes round 1 on valuation and the buy price.** It's in the section "Round 2 — deeper diligence" directly below. The round-1 text is kept unchanged under it for the audit trail. Where they conflict, Round 2 wins.
+> **Round 3 (2026-10-04, late evening) is the current view.** It audits and hardens the Round 2 model and closes the remaining verifiables. Order of precedence: Round 3 > Round 2 > round 1. Earlier rounds are kept unchanged below for the audit trail.
+
+## Round 3 — model audit, revisions test, last verifiables
+
+### Round 3 verdict
+- **Verdict: unchanged.** Watchlist, not a buy at $339.34. Lane 3, conviction research-deeper. Not forever-hold.
+- **Fair value: ~$210 (range $170-250)**, down from ~$215. It averages a probability-weighted DCF (~$169) and a multiple method (~$248).
+- **Buy price: $175-185**, from $180-190. That keeps a ~12-17% margin of safety on the lower fair value, at ~14-15x FY28E EPS of $12.50.
+- **Reverse DCF:** $339 implies **15.8% annual FCF growth for 10 years** at a 10% WACC (13.4% at 9%).
+
+**What changed vs Round 2:** small numeric moves and no change in direction.
+1. The model audit took FY28E EPS from $12.97 to $12.78 on diluted shares, and the Residential trim took it to $12.50.
+2. The base DCF (5-yr fade) moved from $183 to $174 after the terminal reinvestment fix and the SBC change.
+3. Blended fair value moved from $215 to $210, and the buy price from $180-190 to $175-185.
+4. Three findings strengthen the quality case and none weaken it:
+   - IES reports net prior-period revenue (estimate revisions) as "not material" every year FY22 through 9M FY26.
+   - The FY22 losses were disclosed loudly and the losing line was exited.
+   - No pledging and no Jett related-party disclosure.
+5. One process finding: **a parallel STRL run overwrote my IES XBRL file in the shared scratchpad at 18:12.** I caught it in this round. All round-1 and round-2 XBRL figures came from the 18:02 pull and are re-verified against a fresh IES-only pull (CIK 1048268: Q3 revenue $1,242.7M, RPO series identical).
+
+### R3.1 Model durability and audit
+**Moved to** `areas/personal/berkshire/models/iesc_model.py`, next to `strl_model.py`. The header documents every audit change. Run it with `python iesc_model.py`.
+
+| Audit item | Finding | Fix | What moved |
+|---|---|---|---|
+| Share count | Used basic 39.85M | **Diluted 40.40M** (Q3 FY26 diluted 20,198k ×2) plus 0.431M DBM shares, for 40.83M with DBM | FY28E EPS -1.5% ($12.97 → $12.78) |
+| Tax rate | 25% vs FY25 adjusted effective 26.8% and Q3 FY26 adjusted 25.1% | Kept 25%. Every +1pp of tax costs ~1.3% of EPS | none |
+| D&A / capex | D&A 1.7% of revenue vs actual ~1.4-1.5%; capex 3.0% vs 2.0% (FY25) and 4.0% (9M FY26, a build-out year) | Kept. Slightly conservative on FCF, roughly neutral on EBIT | none |
+| Terminal consistency | A flat 85% NOPAT conversion at 3% terminal growth implied ~20% incremental ROIC, mismatched with the fade years | **Reinvestment = g / ROIC, with terminal ROIC 25%** (vs ~47% today), applied to the fade and the terminal | base 5-yr-fade DCF -$6 |
+| SBC | A $15M/yr equity-SBC add-back inflated FCF. Cash-settled awards ($11.4M in Q3) were already a cash cost inside EBIT | **Add-back removed.** SBC is treated as a real cost | FCF -$15M/yr |
+| $311M securities | Were in net cash at 6/30 book | **Marked to market** at ~$319.2M (6/30 13F share counts at 10/2 closes; whether holdings changed since is unverified), less ~25% tax on ~$65M cumulative unrealized gains (FY24-9M FY26). Added other investments of $63.9M (book) and subtracted NCI of $5.3M | +~$1.1/share |
+| Residential (from R3.4) | Base FY27 +3% growth / 6% margin looked optimistic | FY27 0% / 5%, FY28 +4% / 6%, FY29 +5% / 7% | FY28E EPS -$0.28 |
+
+**Treating the securities book as non-operating at market is right.** It earns a market return rather than an operating one, and IES itself strips its gains out of adjusted EPS. Two caveats. It's a concentrated, small-cap and energy-heavy book that can drop a lot more than 10%. And it has doubled as an **M&A toehold**: IES held a stake in Gulf Island worth $6.8M at fair value before acquiring it (10-Q Q3 FY26, purchase-price table). Manitowoc Co. is in the book and IES bought a Manitowoc, WI facility in 9/25; whether those are linked is **unknown**.
+
+**Audited outputs (with DBM; post-split per diluted share):**
+
+| | FY28E EPS | DCF 10% WACC, 2y/5y/7y fade | DCF 9% WACC, 2y/5y/7y | Multiple value (FY28) |
+|---|---|---|---|---|
+| Bear | $5.86 | 77 / 86 / 96 | 90 / 101 / 114 | 16x = $94 |
+| **Base** | **$12.50** | **157 / 174 / 195** | 183 / 205 / 233 | 20x = $250 |
+| Bull | $16.55 | 219 / 243 / 273 | 256 / 288 / 327 | 24x = $397 |
+
+Base ex-DBM FY28E EPS is $11.13, so DBM is ~12% accretive.
+
+Probability-weighted (25/50/25): DCF (10%, 5-yr fade) is **$169** and the multiple method **$248**. Blended: **~$210.** The sensitivity grid (Infrastructure margin 12-24% × Communications growth -10% to +30%) now spans **$117-183**, essentially unchanged from Round 2.
+
+### R3.2 Estimate-revision ratio
+**Result: IES does not disclose gross favorable or unfavorable estimate revisions.** It discloses only that **net revenue from performance obligations satisfied in prior periods was "not material"**: FY22, FY23, FY24 and FY25 10-Ks, and the 9M FY26 10-Q. EY's critical audit matter (FY25) is "revenue recognition for certain fixed-price construction contracts," which is standard for a contractor. So **I can't compute a revisions-to-operating-income ratio like the STRL run's ~40%.** The honest bounds:
+- **Net revisions:** below IES's materiality threshold every year. The threshold isn't disclosed, but typical audit materiality is ~5% of pretax, roughly $20-25M on FY25. That suggests net catch-ups well under ~5% of operating income. That's an inference, not a disclosed number.
+- **Gross revisions:** unknown. Favorable and unfavorable can net to "not material" while each is large. Q3 FY26 hints at favorable gross revisions: C&I's "large, short duration jobs that we executed at favorable margins" and Communications' "strong project execution." None is quantified.
+- **Disclosed project losses:** **FY22 is the only year with named losses.** C&I took $16.7M of rework and delays on two jobs at one branch. Communications took a **$19.9M loss on an adjacent data-center service line, then exited it** ("we are no longer pursuing work in this service area"). Together that's **$36.6M, about 65% of FY22 operating income of $56.0M** (FY22 10-K MD&A). Infrastructure margin also fell from 27.8% to 17.2% on supply chain and a facility move. Since FY23: no disclosed project losses.
+- **Read-across:** IES's earnings look far less dependent on catch-up accounting than STRL's (as STRL's run measured it). But the FY22 episode is a live demonstration of how fast fixed-price data-center work can turn: a ~65%-of-operating-income hit in one year, inside the same Communications franchise that now carries the thesis. That's the bear case's best historical exhibit.
+
+Caution on sources: an XBRL "ContractWithCustomerPerformanceObligationSatisfiedInPreviousPeriod" series I briefly pulled was **Sterling's (CIK 874238), not IES's**, because of the scratchpad overwrite. It is discarded. IES files no such tag.
+
+### R3.3 Remaining verifiables
+**DBM adjusted EBITDA, CY2019-LTM (INNOVATE / HC2 Q4 8-K releases; primary):** $75.7M (2019), $63.2M (2020), $78.4M (2021), $101.7M (2022), $100.6M (2023), $89.1M (2024), $87.5M (2025), ~$123M (LTM 6/26).
+- 7-year average: **$85.2M**. CY22-25 average: **$94.7M**.
+- **$685M is 8.0x the 7-year average, 7.2x the CY22-25 average, and ~6.2-7.1x net of the ~$80M tax-shield estimate.**
+- This confirms Round 2's "fair, not cheap." The record LTM is about 30% above the 4-year average.
+- **Pre-2022 project losses:** none named in the CY2020-21 10-K text I searched. The 2020 dip ($63.2M) coincides with COVID. CY2016-19 project history was **not searched** (no material found in this pass).
+
+**Tontine resale shelf (primary):**
+- Form S-3 filed **2016-12-13**, amended 2017-02-09 and 2017-02-17, **effective 2017-02-17**. Post-effective amendments in 2018 (POS AM 2018-02-22 and 2018-08-01, effective 2018-03-09 and 2018-08-02).
+- It covers **12,400,301 pre-split shares (24.8M post-split)**. Tontine holds ~10.41M pre-split (20.8M post-split) today, so the registered amount exceeds the current stake.
+- Filed under a **Registration Rights Agreement dated 2006-05-12** (amended 2007-09-11) with Tontine and Southpoint. IES bears registration expenses.
+- The 2018 424B3s are prospectus refreshes. **IES has never filed a 424B4, 424B5 or 424B7, so there have been no underwritten takedowns.** Tontine has sold only in small open-market lots (Form 4s).
+- The 10-Q confirms the shelf is treated as live: "As long as the resale shelf registration statement remains effective..."
+- Tontine was 59% in 7/2018 and is ~52% now.
+
+**Gulf Island:** confirmed in **Infrastructure Solutions** (10-Q note 13). The revenue line isn't disclosed. Industrial Services grew only +$20.9M YoY in Q3, so **at least $30.8M of Gulf Island's $51.7M sits in Custom Engineered Solutions.** That puts **organic CES growth at +21% to +41% YoY** in Q3, not the +70% headline. Gulf Island revenue was $89.2M for 9M FY26.
+
+**Proxy (DEF 14A 2026-01-07):**
+- **Jett Texas is not mentioned anywhere in the proxy**, so it isn't disclosed as a related-person transaction. That's no evidence of Tontine involvement.
+- **No pledging disclosure.** The hedging policy bans shorts and options but doesn't address pledging. The 13D/A states shares once bought on margin "are all currently held in cash accounts."
+- **Gendell FY25 pay: $3.35M** ($925k salary, $953k stock, $1.47M non-equity incentive). FY24 was $4.70M including a $1.5M bonus. That's trivial next to his ~$7B stake.
+- **Simmes FY25 pay: $6.20M**, of which $4.63M was non-equity incentive.
+- **The Greenwich sublease from Tontine ran through September 2026.** Whether it was renewed will show in the FY26 10-K and the next proxy. Still **unknown.**
+
+### R3.4 Residential: housing data and the FY27 margin
+IES Residential has 99 locations across the Sun Belt, West, Mid-Atlantic, Midwest and Northeast, headquartered in Sugar Land, TX (10-K FY25). There is **no state breakdown**, and I couldn't retrieve Texas-specific permit data (Census state files at the legacy URL returned 404).
+
+**Census New Residential Construction, August 2026 (release 2026-09-17; primary):**
+
+| | US single-family | South single-family | West single-family |
+|---|---|---|---|
+| Permits, Aug SAAR (YoY) | 878k (+1.3%) | 527k (+2.3%) | 169k (-1.7%) |
+| Permits, YTD NSA (YoY) | -2.5% | **-1.9%** | -5.5% |
+| Starts, Aug SAAR (YoY) | 918k (+5.2%) | 531k (+7.5%) | 198k (+7.6%) |
+| Starts, YTD NSA (YoY) | -4.7% | **-2.2%** | -8.3% |
+| Completions, YTD NSA (YoY) | -11.7% | **-11.2%** | -18.3% |
+
+Multi-family (5+ units) starts were 344k SAAR in August, against 407k a year earlier.
+
+**NAHB/Wells Fargo HMI, September 2026:** 32 nationally, a 3-year low. **The South is 31, the weakest region.** 38% of builders are cutting prices (average cut 6%) and 66% use incentives (via NAHB blog and search summaries; trade, unverified).
+
+**What it implies.** IES's single-family electrical revenue (-12% YoY in Q3) tracks **completions** (South -11% YTD), not starts. Starts and permits have flattened, which points to **flat FY27 single-family volume**, not recovery. Builders cutting prices squeeze subcontractors, and IES already says it can't pass through material costs.
+
+**FY27 Residential base cut to 0% growth / 5% margin** (from +3% / 6%). Upside comes from multi-family backlog (+7% YoY) and plumbing/HVAC (+13% in Q3); the downside is a 4% margin. **The value impact is small:** ~$3-4/share per 1pp of Residential margin.
+
+### R3.5 Q4 FY26 / 10-K preview checklist (expected around late November 2026)
+| Metric (Q4 FY26 / FY26) | Confirms the thesis (a buy at $175-185 stays live) | Breaks it (move toward a pass) | Q3 FY26 reference |
+|---|---|---|---|
+| Total backlog | ≥ $4.5B, LOIs converting to RPO (RPO ≥ $3.0B) | Backlog down QoQ, or RPO down QoQ | $4.53B / RPO $2.80B |
+| Communications op margin | ≥ 16% | < 14% | 18.5% |
+| Infrastructure gross margin | ≥ 32% | < 28% (supply catch-up early) | 34.0% |
+| C&I op margin | 12-18% (normalizing, expected) | < 10%, or any named project loss | 22.5% |
+| Residential op margin | ≥ 4% | < 3% | 5.0% |
+| Consolidated op margin | ≥ 12% | < 10% | 14.4% |
+| Billings in excess (prepayments) | Stable as a % of revenue | Falls sharply with weak CFO (float unwinding) | $357.6M |
+| Net prior-period revenue | "not material" again | Any quantified unfavorable revision | not material |
+| DBM | Close on schedule; facility ≤ ~$400M at sensible pricing | Delay past the 2027-02-07 outside date, or a re-trade | pending HSR |
+| Buybacks | Resumed below ~$250 | None, while issuing stock for deals | $0.1M in Q3 |
+| Tontine | No sales; 13D/A unchanged | Underwritten secondary off the 2017 resale shelf, or stake < 45% | ~52% |
+| 10-K disclosure | Data-center % or customer concentration quantified | — | not disclosed |
+| Sublease / related party | Lapsed, or renewed at a similar ~$9k/month | Any new Tontine-affiliate transaction | through 9/2026 |
+| Price | ≤ $185: work the position-sizing question | — | $339.34 |
+
+### R3 — Uncertain or not found (no padding)
+- **Gross estimate revisions: not disclosed by IES.** The STRL-style ratio can't be computed.
+- **Texas/state permit data: not retrieved.** Regional (South) data used instead.
+- **DBM CY2016-19 project history: not searched.**
+- **Jett Texas ownership and partners: not disclosed** in any IES filing I read.
+- **Whether the sublease was renewed after 9/2026: unknown** until the FY26 10-K or proxy.
+- **Current securities holdings may differ from the 6/30 13F.** The next 13F is due ~11/14/26.
+- **Earnings-call transcripts are still unobtained.** Round 2's caveat stands.
+
+### R3 — Sources added (accessed 2026-10-04)
+37. **INNOVATE/HC2 Q4 earnings releases (8-K Ex. 99.1), FY2020-FY2025.** https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001006837&type=8-K — DBM/Infrastructure adj. EBITDA 2019-2025. Tier: primary.
+38. **IES Form S-3 (2016-12-13), S-3/A (2017), 424B3 (2018-08-07).** https://www.sec.gov/Archives/edgar/data/1048268/000119312516792017/d300125ds3.htm ; https://www.sec.gov/Archives/edgar/data/1048268/000119312518241202/d597016d424b3.htm — Tontine resale shelf, 12,400,301 shares, 2006 registration rights agreement. Tier: primary.
+39. **IES 10-K FY2022 and FY2023.** https://www.sec.gov/Archives/edgar/data/1048268/000104826822000099/iesc-20220930.htm ; https://www.sec.gov/Archives/edgar/data/1048268/000104826823000097/iesc-20230930.htm — FY22 project losses ($16.7M C&I, $19.9M Communications); prior-period revenue "not material." Tier: primary.
+40. **Census/HUD New Residential Construction, August 2026 (CB26-147).** https://www.census.gov/construction/nrc/pdf/newresconst_202608.pdf — national and regional permits, starts, completions. Tier: primary.
+41. **NAHB HMI, September 2026.** https://eyeonhousing.org/2026/09/builder-sentiment-falls-on-higher-interest-rates-and-costs/ — HMI 32, South 31, price cuts 38%. Tier: trade (via search summary).
+42. **Yahoo Finance quotes, 2026-10-02 closes, for the 17 13F holdings.** https://query1.finance.yahoo.com/v8/finance/chart/ — securities book marked to ~$319.2M. Tier: scraped.
 
 ## Round 2 — deeper diligence
 
