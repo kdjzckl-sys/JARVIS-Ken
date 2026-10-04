@@ -6,3 +6,5 @@
 - 2026-08-09 09:00 | antifragility (Taleb) — convexity, optionality, barbell | slug: taleb-antifragility-convexity-barbell
 - 2026-09-14 10:36 | the map is not the territory (Korzybski) — mental models and their failure modes | slug: map-is-not-the-territory-model-failure-modes
 - 2026-09-21 10:28 | stoicism vs. existentialism on agency — practical synthesis for high-pressure decisions | slug: stoicism-vs-existentialism-agency
+- 2026-09-28 (backfilled 2026-10-04) | Bayesian reasoning as a decision discipline — priors, updating, misapplication | slug: bayesian-reasoning-decision-discipline
+- 2026-10-04 16:43 | Frank Knight's risk vs. uncertainty — portfolio and venture decisions | slug: knight-risk-vs-uncertainty
