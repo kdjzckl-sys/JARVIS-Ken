@@ -110,3 +110,11 @@ Post-submit text (form stays inert, sends nothing): Thanks. This concept page do
 ## FOOTER
 WARRANT · Concept stage · © 2026
 WARRANT is a concept. It holds no certification and makes no claim of regulatory acceptance. Your representatives file every report. References to the Cyber Resilience Act are for orientation, not legal advice.
+
+## v3.1 changes (2026-10-04), VERBATIM. These replace the matching v3 strings
+Sources: the ratified decision (no reviews before the co-founder gate; hard stop on customer data or an SLA), plus 21-readiness-review-kit.md and 22-cra-sizing-exit.md.
+- **Status line:** "Concept stage. No customers yet. Design-partner reviews open once our team is in place."
+- **Offer 1:** "We map your products, your components and your reporting chain, and run a mock 24-hour drill on a public, known-exploited vulnerability. We never take your files."
+- **Offer 2:** "Designed to give every new vulnerability a confirmed call, exploited and in your build or not, inside the first day." (This was an SLA-like promise. It's now design intent.)
+- **Form body, appended sentence:** "We never take your files or vulnerability data."
+- **Form body, first sentence:** "We'll start with a small number of device and software makers." (It said "We're working with", which contradicted the gate.)
