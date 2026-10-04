@@ -3,12 +3,15 @@ agent: berkshire
 query: Lane 3 initiation-grade diligence on Sterling Infrastructure (NASDAQ STRL), requested by Kenneth via caller 2026-10-04
 date: 2026-10-04
 lanes_covered: "3,4"
-top_find: STRL at $533.42 (-47% from the $1,005.68 high) is a genuinely excellent operator with ~38% ROIC and $5.6B combined backlog, but the price already discounts ~13%/yr owner-earnings growth for a decade on margins that tripled inside the tightest construction cycle on record. Base value ~$515, probability-weighted ~$460. No margin of safety. Buy zone at or below ~$380.
+top_find: "ROUND 2: STRL at $533.42 prices the bull case at a 10% hurdle. My segment DCF gives base $352, bull $524, probability-weighted ~$310-340. ~40% of operating income now comes from favorable revisions to prior-period contract estimates ($168M of revenue in 2025, $139M in H1-26, up from $15M in 2021), and realized gross margin (23-25%) sits ~6pts above the 17.8% margin booked into backlog. Buy price cut from $380 to <=$300. Watchlist, not a buy."
 top_conviction: research-deeper
 finds: 1
+rounds: "2 (round 1 initiation + round 2 deep pass, both 2026-10-04)"
 ---
 
-VERIFY (before any sizing; the thesis turns on these): (1) Legacy site-development adjusted operating margin of "upper 20s" vs CEC electrical "roughly 12%". This comes from the Q2-26 call transcript (scraped, single source). The 10-Q only lets you back-solve it: E-Infra ex-CEC = (210.8 - 25.2) / (905.0 - 239.9) = 27.9%. (2) That the market's de-rating is about multiples and the cycle, not a hidden demand break. Hyperscaler 2026/2027 capex figures here are aggregator-sourced, not primary. (3) The implied H2-2026 sequential step-down (guide implies ~$1.04B/qtr revenue vs Q2's $1.17B), and management's "weather + award timing" explanation.
+VERIFY (round 2, before any sizing): (1) **The estimate-revision share of profit.** 10-K FY25 Note "Contract Estimates": changes in estimates on prior-period obligations raised revenue by $168.4M (2025), $135.3M (2024), $58.8M (2023); 10-Q Q2-26 gives $83.1M (Q2) and $138.9M (H1). My ~40%-of-operating-income figure assumes near-100% drop-through to profit, which needs an adversarial check, and so does the comparison against peers' disclosed revision levels. (2) **Disclosure changes.** "Margin in Backlog" was disclosed every year through the FY25 10-K (17.8%) and is absent from the Q1-26 and Q2-26 10-Qs. Confirm it isn't elsewhere in the filings. (3) **The base-rate claim** that DY 2018-19 (price -62% as EPS fell -63% when concentrated telecom customers paused) is the right analog for a hyperscaler-concentrated contractor.
+
+VERIFY (round 1, now partly closed): (1) The legacy-vs-CEC margin split is **closed from primary filings** (see Round 2 §1). (2) Hyperscaler capex figures are still aggregator-sourced. (3) The H2-2026 step-down implied by guidance is still open; Q3 is the test.
 
 # STRL initiation: a great contractor at a full price
 
@@ -19,6 +22,219 @@ This is a single-name Lane 3 deep-diligence pass on Sterling Infrastructure (STR
 - **New coverage.** STRL had never been carded. It goes onto the watchlist today as Lane 3 `research-deeper` with a price trigger.
 - **The price path is the story.** $349 a year ago → $529 into Q1 earnings → $868 a week after the 2026-05-04 Q1 beat-and-raise (FY26 adj EPS guide went from $13.45-14.05 in Feb to $18.40-19.05) → $1,005.68 intraday high on 2026-06-04 → $533.42 now. Q2 (2026-08-03) beat again and raised guidance to $19.70-20.30, and the stock still fell ~11-13% on the print. The whole peer set peaked in early May and fell with it: PRIM -61% from its high, MTZ -51%, DY -52%, EME -17%. IESC is the exception, near its August high. This was a sector de-rating, not a STRL-specific break.
 - **Interaction with existing watchlist:** none. STRL does not overlap with any tracked name.
+
+## ROUND 2 — deep pass (2026-10-04 evening, per Kenneth's ~3-hour diligence request)
+
+**Verdict change vs round 1.** The lane (3), the conviction (`research-deeper`) and the call (watchlist, not a buy) are unchanged. **Fair value is cut from $450-560 to ~$310-450. The buy price is cut from ≤$380 to ≤$300, with staging at $300-340 instead of $380-420.** Three things drove the cut, all from primary filings:
+- (a) Favorable revisions to prior-period contract estimates now carry ~40% of operating income.
+- (b) Gross margin realized on work (23-25%) runs ~6pts above the margin STRL books into backlog (17.8% at YE25), and STRL stopped disclosing backlog margin in 2026.
+- (c) A bottom-up segment DCF at a 10% hurdle puts the base case at $352, below round 1's buy price. Round 1's $380 only held up at a ~9% discount rate.
+
+The $380 level no longer gives a margin of safety. It is fair value on a base case at ~9.3% WACC.
+
+### R2-1. Closing the unverified items
+
+**Legacy site vs CEC margin split: CLOSED from primary filings.** The 10-K and 10-Qs disclose CEC's revenue and operating-income contribution each period (MD&A, E-Infrastructure). Legacy = E-Infra minus CEC. All figures GAAP, including intangible amortization:
+
+| Quarter | CEC revenue | CEC op income | CEC margin | Legacy site revenue | Legacy op income | Legacy margin | Pre-CEC E-Infra margin, same qtr prior yr |
+|---|---|---|---|---|---|---|---|
+| Q3-25 (1 month of CEC) | $41.4M | $4.1M | 9.9% | $375.7M | $102.5M | 27.3% | 25.8% (Q3-24) |
+| Q4-25 | $129.0M | $15.3M | 11.9% | $392.0M | $93.7M | 23.9% | 24.1% (Q4-24) |
+| Q1-26 | $156.1M | $12.3M | 7.9% | $441.6M | $121.5M | 27.5% | 21.4% (Q1-25) |
+| Q2-26 | $239.9M | $25.2M | 10.5% | $665.1M | $185.6M | 27.9% | 27.0% (Q2-25) |
+
+Sources: Q3-25 10-Q MD&A ($41.4M / $4.1M); FY25 10-K MD&A (FY CEC $170.4M / $19.4M, so Q4 = FY minus Q3); Q1-26 10-Q ($156.1M / $12.3M); Q2-26 10-Q ($239.9M / $25.2M). Q2-26 legacy includes one month of Stone Ridge ("not material", 10-Q).
+
+The call's "upper 20s" legacy and "roughly 12%" CEC are confirmed within ~1-2pts. CEC margins are rising, from 7.9% to 10.5% across the last two quarters. Legacy has held 24-28% for seven straight quarters.
+
+**FY26 gross-margin guide of 25.0-25.5%: CLOSED, primary.** It is stated in the Q2-26 investor deck "2026 Modeling Considerations" (8-K Ex. 99.2, 2026-08-03), against 23% in FY25. The same table shows things round 1 missed:
+- G&A of 5.2-5.5% of revenue.
+- **JV non-controlling-interest expense ~$40M (vs $19.6M in FY25).** More of the profit now belongs to JV partners, including the semiconductor JV.
+- Effective tax rate ~24.5%.
+- Capex $130-140M.
+- Stock comp ~$38M.
+
+FY26 E-Infra adjusted operating-margin guide of 23-24% (Q4-25 call): still scraped (stocktaper summary). H1-26 actual was 23.8%, consistent with it.
+
+**Peer multiples re-derived from SEC XBRL filings** (TTM to 6/30/26; prices at the 10/2/26 close; share counts from each cover page; leases excluded from debt for all names):
+
+| | STRL | EME | IESC | PRIM |
+|---|---|---|---|---|
+| TTM revenue | $3.44B | $18.60B | $3.99B | $7.28B |
+| TTM GAAP op margin | 17.5% | 10.4% | 12.4% | 2.9% |
+| Market cap | $16.32B | $34.70B | $13.52B† | $4.26B |
+| EV (cash, and IESC's marketable securities, net of debt) | $16.14B | $33.77B | $13.13B | $4.84B |
+| P/E (TTM GAAP diluted) | 38.4x | 24.5x | 30.2x† | 31.0x |
+| EV / (GAAP OI + D&A) | 23.3x | 15.8x | 23.8x | 15.4x |
+| FCF yield (OCF - capex) | 3.0% | 3.4% | 1.7% | 2.1% |
+| ROIC (OI × (1 - 24.5%) ÷ (equity + debt - cash)) | 39% | 46% | 44% | 7% |
+| Net cash (debt) | +$181M | +$924M | +$388M | ($579M) |
+
+†IESC did a 2-for-1 split, distributed 2026-08-21 (IESC 8-K / Q3-FY26 release). The XBRL cover still shows 19.9M pre-split shares, so I doubled the count and halved EPS.
+
+The filing-derived numbers match stockanalysis.com within ~1x on every multiple, so round 1's peer read stands. STRL carries the highest margin and the highest trailing multiple in the group. **PRIM is a live warning:** its Q2-26 GAAP operating income was **-$26.8M** and H1-26 was -$2.3M, against $411.5M for FY25 (XBRL). That is what fixed-price contractor margins look like when execution slips. Trade press attributes it to overruns on challenged renewable projects `(secondary)`. MTZ and DY remain stockanalysis-sourced `(not re-derived)`.
+
+### R2-2. Eight quarters: guided vs delivered, and how the language shifted
+
+**Full-year guidance path vs actuals** (all from earnings 8-Ks, primary):
+
+| FY | Initial guide (revenue / adj. EPS) | Raises | Actual | Initial vs actual |
+|---|---|---|---|---|
+| 2024 | (Feb-24 not pulled) → Nov-24: $2.150-2.175B / GAAP EPS $5.85-6.00 | n/a | $2.116B / adj. $6.10, above the top end | **Revenue missed the Nov guide by ~2%** (Q4-24 revenue only +3%; Transportation weather and timing). EPS beat. |
+| 2025 | Feb-25: $2.00-2.15B / $7.90-8.40 | May $2.05-2.15B / $8.40-8.90 → Aug $2.10-2.15B / $9.21-9.47 → Nov (incl. CEC) $2.375-2.390B / $10.35-10.52 | **$2.490B / $10.88** | Revenue ex-CEC $2.32B, **+12% vs initial midpoint**. Adj. EPS **+34%** vs initial midpoint. |
+| 2026 | Feb-26: $3.05-3.20B / $13.45-14.05 | May $3.70-3.80B / $18.40-19.05 → Aug (incl. Stone Ridge) $4.00-4.15B / $19.70-20.30 | Pending | Already **+30% revenue / +44% EPS** vs initial midpoint. |
+
+**Quarterly delivery** (earnings 8-Ks; E-Infra margins are company-adjusted, which adds back stock comp and amortization):
+
+| Qtr | Revenue (y/y) | Adj. EPS | E-Infra adj. op margin | Signed backlog | Combined backlog | Backlog book-to-burn | Data center / mission-critical share of E-Infra backlog (mgmt) |
+|---|---|---|---|---|---|---|---|
+| Q3-24 | $593.7M (+6%) | n/a (GAAP $1.97) | 27.0% | $2.06B* | $2.37B* | n/a | data centers ">50%" |
+| Q4-24 | $498.8M (+3%) | $1.46 | 25.8% | $1.69B | $1.83B | n/a | data centers ">60%" |
+| Q1-25 | $430.9M (+7% ex-RHB) | $1.63 | 23.2% | $2.13B | $2.23B | 2.2x | data centers ">65%" |
+| Q2-25 | $614.5M (+21%) | $2.69 | **28.3%** | $2.01B | $2.25B | 0.8x | "majority" mission-critical |
+| Q3-25 | $689.0M (+32%) | $3.48 | 26.8% | $2.58B | $3.44B | 1.23x ex-CEC | n/a |
+| Q4-25 | $755.6M (+51%) | $3.08 | 22.2% | $3.01B | $3.31B | 1.64x | mission-critical **84%** |
+| Q1-26 | $825.7M (+92%) | $3.59 | 23.5% | $3.80B | $5.15B | 2.1x | mission-critical **">90%"** |
+| Q2-26 | $1,168.2M (+90%) | $5.80 | 24.1% | $4.33B | $5.62B | 1.4x | mission-critical **92%** |
+
+*Includes RHB before its deconsolidation at YE24.
+
+**Read-through on delivery.** Every year STRL guides low and beats, with the exception of FY24 revenue against the Q3-24 guide. The FY25 beat was +34% on EPS. That earns credibility on near-term numbers, and it explains why the market discounted the Q2-26 implied H2 step-down. The flip side is that a habitual sandbagger loses that cushion exactly when the cycle turns.
+
+**Language shifts, quoted from the earnings releases unless marked:**
+- **Concentration framing broadened as concentration rose.** 2024 through Q1-25 releases quantified "data center-related ... over 50% / over 60% / over 65% of segment backlog". From Q4-25 the metric became "mission-critical work, which we define as data center, manufacturing, and semiconductor" at 84%, then ">90%", then 92%. The denominator was widened while the share kept rising. STRL has not disclosed a standalone data-center share since Q1-25.
+- **The moat claim is word-for-word identical** in the Q4-24, Q1-25, Q2-25 and Q3-25 releases: "our scale, superior execution, and track record of delivering projects on time are extremely valuable to our customers." It is boilerplate. No competitive data has ever been offered to support it.
+- **Capacity language.**
+  - Q3-25 call: building project-management capacity for megaprojects, "willing to pass on projects if pricing or margins do not align" (scraped).
+  - Q1-26 call: customers "demanding rapid geographic expansion", plus disciplined selection (scraped).
+  - Q2-26 call: electricians are the binding constraint, and site-side capacity is tightening "for the first time" (scraped).
+  
+  The language moved from demand-led to supply-constrained. That is late-cycle language.
+- **Pricing has never been quantified** in eight quarters. Q2-26: "We haven't seen anything fundamentally shift" (CFO, scraped).
+- **Disclosure changes in 2026:** (i) margin-in-backlog dropped after YE25 (see R2-3); (ii) backlog started including MSA estimates (Q2-26); (iii) "future phase" and "total pool" metrics keep expanding ($0.5B at Q3-24 → $1.0B YE25 → $1.3B Q1-26 → $1.4B Q2-26; total pool ">$7B"). None of these is a GAAP or contractual number.
+- **Transcript coverage limit:** full verbatim transcripts for Q3-24 through Q1-26 are paywalled (Seeking Alpha 403, Insider Monkey wall). I used the eight earnings releases (primary, CEO language) plus stocktaper/webull summaries (scraped) for call color. That gap remains open.
+
+### R2-3. The finding that changes the thesis: revisions and backlog margin
+
+Changes in contract estimates on obligations satisfied in **prior** periods raised revenue as follows (FY23 10-K, FY25 10-K and Q2-26 10-Q notes, primary):
+
+| | 2021 | 2022 | 2023 | 2024 | 2025 | H1-26 |
+|---|---|---|---|---|---|---|
+| Net favorable revisions | $14.6M | $52.3M | $58.8M | $135.3M | $168.4M | $138.9M (Q2: $83.1M) |
+| % of revenue | 0.9% | 3.0% | 3.0% | 6.4% | 6.8% | 7.0% |
+| % of GAAP operating income (assuming ~100% drop-through) | 14% | 33% | 29% | 51%‡ | **41%** | **39%** |
+| Gross margin excluding revisions | n/a | n/a | n/a | n/a | **17.4%** | **18.6%** |
+| Disclosed margin in backlog | n/a | 14.3% | 15.2% | 16.7% | 17.8% | **no longer disclosed** |
+
+‡2024 operating income was $264.6M before the RHB gain.
+
+How to read this. STRL books work into backlog at ~18% gross margin. It has recently realized 23-25%, because cost-to-cost estimates on maturing jobs keep coming in better than bid (contingency release, productivity, change orders). Strip out the catch-up and 2025 gross margin was 17.4%, almost exactly the backlog margin.
+
+- **Steelman for the bull:** this is a decade-long pattern of conservative bidding and excellent execution, and revisions grew because the job base grew. Some level of revision is structural for a disciplined contractor, which is what the 2022-23 run-rate of ~3% of revenue looks like.
+- **Steelman for the bear:** revisions more than doubled as a share of revenue precisely when the market got tight. They are the most cyclical component of profit. They fall to zero or turn negative when productivity slips, labor gets scarce, or jobs stop maturing in a buoyant market, as PRIM showed in 2026.
+- **The disclosure question:** STRL stopped disclosing backlog margin at the moment CEC began diluting it. That may be innocent, because the mix changed. But it removes the single best leading indicator of forward margin. I'd ask IR for it directly.
+
+Underwriting implication: through-cycle E-Infra margin should sit between the backlog margin plus normal revisions (≈ 20-21% at the segment operating level) and today's ~24%. That is the base case, not upper-20s legacy.
+
+### R2-4. Segment-level model (built here, not deferred)
+
+Structure: 2026E rebuilds the guidance midpoint.
+- Revenue $4,075M: legacy site $2,194M (includes ~$110M Stone Ridge), CEC $916M, Transportation $585M, Building $380M.
+- Segment margins: E-Infra 23.5%, Transportation 15%, Building 9%, corporate G&A $53M including stock comp; amortization is already inside segment operating income.
+- NCI ~1% of revenue (the ~$40M guide). Tax 24.5%.
+- Result: GAAP EPS ≈ $17.5, matching the $17.25-17.85 guide.
+
+Projection, discounting and adjustments:
+- Explicit forecast 2027-2030 by segment, then growth fades to 3% by 2035, then a Gordon terminal value.
+- Hurdle 10%. That is generous given beta 1.85, which would imply a CAPM cost of equity around 13%.
+- 31.1M shares, held flat because buybacks have only offset stock comp historically.
+- Net cash of $181M less $95M of maximum earn-outs.
+
+**The cash-flow tie to bookings (the explicit downside FCF mechanism):**
+- Bookings: bookings_t = revenue_t + 0.96 × (revenue_t+1 − revenue_t). This keeps backlog at 0.96x next-year revenue, which is where it sits at 6/30/26 ($4.33B vs ~$4.5B).
+- Working capital: NWC = 13.1% × revenue − 18.1% × bookings.
+  - (AR + contract assets − AP) ÷ annualized Q2-26 revenue = 13.1%.
+  - Contract liabilities ÷ ~$4.44B TTM bookings = 18.1%.
+- Rule of thumb: **every 0.1x of book-to-burn below 1.0 on ~$4B of revenue pulls ~$72M of cash back out.** Today's growth (book-to-burn above 1) is building float. A stall releases it.
+
+**Scenario outputs** (GAAP EPS; FCF after working capital; value per share at a 10% hurdle):
+
+| Scenario | Key assumptions | 2027 EPS | 2028 EPS | 2027 FCF | 2028 FCF | Value/sh @10% | @8.5% | Prob. |
+|---|---|---|---|---|---|---|---|---|
+| Bull: supercycle | Legacy +25/+20/+15/+10%; CEC +35/+25/+20/+12%; E-Infra margin 24.5% → 26%; revenue CAGR ~19% | $23.58 | $29.50 | $746M | $907M | **$524** | $672 | 20% |
+| Base: 2027 at consensus, then fade | 2027 revenue $4.86B (consensus $4.92B); legacy +22/+12/+8/+6%; CEC +35/+15/+10/+6%; E-Infra 23.5% → 22%; revenue CAGR ~13% | $22.27 | $24.42 | $653M | $725M | **$352** | $447 | 40% |
+| Bear: growth stalls, revisions normalize | Revenue flat 2026-30; E-Infra margin 21% → 18% | $16.72 | $14.70 | $469M | $442M | **$186** | $234 | 25% |
+| Severe bear: capex bust | Legacy flat then -30% / -20%; CEC -25% / -15%; E-Infra 15%; 2027 book-to-burn 0.79 | $15.60 | $9.54 | **$310M** (incl. $154M float release) | $330M | **$119** | $149 | 15% |
+
+- **Probability-weighted at 10%: ~$310** (20/40/25/15). With friendlier weights (25/45/20/10): ~$339.
+- **Market-implied discount rate:** the base case equals today's $533 only at ~7.3% WACC. At 10%, today's price equals the *bull* case.
+- **Exit-multiple cross-check** (2028 GAAP EPS, PV): base $325 at 15x, $434 at 20x, $542 at 25x. Round 1's $515 base implicitly assumed a 20x exit on adjusted (not GAAP) 2028 EPS of ~$29, which was too generous on both counts.
+
+**Sensitivity grid: value per share at a 10% hurdle.** Rows are the steady-state E-Infra operating margin (2028+). Columns are the 2026-30 revenue CAGR, applied to all segments.
+
+| E-Infra margin | -10% | -5% | 0% | +5% | +10% | +15% | +20% | +25% |
+|---|---|---|---|---|---|---|---|---|
+| 15% | 95 | 120 | 151 | 191 | 241 | 305 | 384 | 481 |
+| 18% | 112 | 141 | 179 | 227 | 288 | 364 | 459 | 576 |
+| 20% | 123 | 156 | 198 | 252 | 319 | 404 | 509 | 639 |
+| 22% | 135 | 171 | 217 | 276 | 351 | 444 | 560 | 702 |
+| 24% | 146 | 185 | 236 | 300 | 382 | 483 | 610 | 765 |
+| 26% | 157 | 200 | 255 | 325 | 413 | 523 | 660 | 829 |
+| 28% | 168 | 214 | 274 | 349 | 444 | 563 | 710 | 892 |
+
+**Reading the grid.** To justify $533 at 10%, STRL needs a ~20% revenue CAGR through 2030 at ≥24% E-Infra margin, or ~25% growth at 18-20%. Both mean four more years of hypergrowth on top of a 64% year. **$300 corresponds to ~+5% CAGR at 24% margin, or ~+10% at 20%.** That is a "cycle cools but stays intact" outcome, which is what a margin-of-safety price should pay for. Model file: `areas/personal/berkshire/models/strl_model.py`. It is deterministic and re-runnable (`python strl_model.py`), and Kenny can audit or extend it.
+
+### R2-5. Red team: the strongest bear case I could find, steelmanned
+
+What exists:
+- **No sell-side Sell rating** (MarketBeat: 6 Buy / 2 Hold, average target ~$690; stockanalysis: 8 Strong Buy, $845; the two consensus feeds disagree).
+- **Downgrades so far are to Hold:** Zacks on 2026-08-07, Weiss on 2026-09-09, and a Seeking Alpha author who downgraded to Hold at ~37x forward P/E (pre-Q2), saying a 15-20% correction was needed. The stock has since fallen ~45%, so that call is already exhausted.
+- **No published short report** found.
+
+The bear evidence worth taking seriously is macro and sector-level:
+- Bloomberg-reported (via Yahoo, 2026-04-10): **one-third to one-half of US data-center capacity planned for 2026 is delayed or cancelled**, constrained by power, transformers, switchgear and memory costs. Only ~5GW of 12-16GW is under construction `(secondary)`.
+- Reports that Stargate Abilene had shown no significant physical progress as of April 2026 `(aggregator, unverified)`.
+- Microsoft cancelling or deferring up to 2GW (TD Cowen channel checks; **the date is 2025, not 2026**; `(trade)`).
+- On the other side, hyperscaler 2026 capex guides were *raised* in July and 2027 estimates went up `(aggregator)`.
+
+**Steelman.** "Site preparation is the first trade on the job and the first one cut when a project is deferred before groundbreaking. The delays are power-constrained, so the industry will prioritize energized sites, and STRL's 92%-mission-critical backlog is exactly the exposure. ~40% of operating income is estimate catch-up that only exists while jobs mature in a buoyant market. Realized margin is ~6pts above booked margin, and the company just stopped telling you the booked margin. CEC brings an AR-heavy, 10%-margin, labor-constrained business into a 28%-margin site franchise, diluting quality and adding working capital. The equity is priced at the bull case of a 10% DCF. And the base rate for specialty-contractor cycle turns is a 45-65% drawdown with trough P/Es of 5-14x (see R2-6). STRL has fallen 47% but still trades at 38x trailing."
+
+**Does $380 survive?** No. At $380 the base case at 10% ($352) is *below* the price. Bear ($186) and severe ($119) imply 51-69% downside against ~38% upside to the bull at 10%. The steelman doesn't make STRL a short: the business is excellent, the backlog is real, guidance has been beaten every year, and July capex guides went up. But it does move the buy price down.
+
+**New buy price: ≤$300** (~13.5x 2027 consensus adjusted EPS of $25.40, ~17x the FY26 GAAP guide).
+- At $300: base (10%) is +17%, base (8.5%) is +49%, bull (10%) is +75%; bear is -38%, severe -60%.
+- The probability-weighted value of ~$310-340 is at or above price.
+- That is margin-of-safety-adjacent, not deep value.
+- Staging zone $300-340 only if Q3 confirms no break in legacy margin, revisions, or backlog.
+
+### R2-6. Base rates: specialty-contractor de-ratings
+
+Monthly closes from Yahoo, split-adjusted. Annual diluted EPS from SEC XBRL (as reported).
+
+| Episode | Company | Peak (month, price) | Trough (month, price) | Drawdown | P/E at peak | P/E at trough | What happened to EPS |
+|---|---|---|---|---|---|---|---|
+| GFC | EME | Jun-07 $36.45 | Feb-09 $15.41 | -58% | ~13x (on 2008 EPS $2.71) | **5.7x** (2008 EPS) | 2008 $2.71 → 2009 $2.38 → 2010 -$1.31 (impairment) |
+| GFC | MTZ | Jun-07 $15.82 | Nov-08 $6.41 | -59% | n/a | **~7x** (2009 EPS $0.90) | held up; multiple did the damage |
+| GFC | PRIM | Aug-08 $8.29 | Mar-09 $3.89 | -53% | n/a | **5.2x** (2009 EPS $0.75) | held up; multiple did the damage |
+| GFC | PWR | Jun-08 $33.27 | Nov-08 $16.26 | -51% | ~38x | 18.7x (2008 EPS $0.87) | growth premium halved |
+| GFC | DY | Sep-07 $30.63 | Feb-09 $4.62 | **-85%** | n/a | n/a (loss-adjacent) | collapse |
+| 2014-16 energy capex bust | MTZ | Mar-14 $43.44 | Jan-16 $15.44 | **-64%** | 26x (2013 EPS $1.66) | 11.4x on 2014 EPS; loss in 2015 | 2014 $1.35 → 2015 **-$0.98** |
+| 2014-16 | PRIM | Jan-14 $31.77 | Mar-15 $17.19 | -46% | 23.5x (2013 $1.35) | 14.1x on 2014; 24x on 2015 | 2013 $1.35 → 2016 $0.51 (-62%) |
+| 2014-16 | PWR | Mar-14 $36.90 | Jan-16 $18.70 | -49% | 19.7x | **11.8x** (2015 $1.59) | roughly flat |
+| 2014-16 | STRL | Jan-14 $10.82 | Feb-15 $2.76 | -74% | loss | loss | losses 2011-16 |
+| 2018-19 customer pause | **DY** | Jan-18 $116.71 | Aug-19 $44.50 | **-62%** | 23.7x (FY17 $4.92) | 22.6-24.7x | **FY17 $4.92 → FY20 $1.80 (-63%)**. The multiple held and earnings collapsed when concentrated telecom customers paused. |
+| COVID | MTZ / DY / PWR / EME | late-2019 | Mar-20 | -51% / -51% / -25% / -31% | n/a | n/a | V-shaped |
+
+**Base-rate takeaways:**
+- (1) A cycle turn costs specialty contractors **45-65%** from peak, and as much as 85%. STRL's -47% is already in the normal range, which is why the drawdown alone is not a signal.
+- (2) **Trough P/Es run 5-7x in a credit or economic bust and 11-14x in a sector capex bust.** STRL at 38x trailing GAAP is nowhere near either.
+- (3) **The closest analog is DY 2018-19**: customer concentration, a capex pause, the multiple held, EPS fell 63%. Applied to STRL, that means ~$13-15 of 2028 EPS at a 15-20x multiple, or $195-300. That overlaps my bear case almost exactly.
+- (4) The $300 buy price is ~13.5x 2027 consensus. That sits at the top of the sector-bust trough range applied to *peak-ish* earnings. It protects against a de-rating, **not** against an earnings collapse. Size accordingly, as a starter rather than a full position, if it ever triggers.
+
+### R2 updated kill conditions (additions to round 1)
+6. **The revision engine stalls.** Quarterly favorable prior-period revisions fall below ~3% of revenue (the 2022-23 norm), or turn net negative. Read the 10-Q "Contract Estimates" note every quarter.
+7. **Booked margin keeps going unreported.** If IR declines to give margin-in-backlog and gross margin ex-revisions trends below 17%, treat the margin thesis as broken.
+8. **Float release.** Contract liabilities fall quarter on quarter while backlog book-to-burn is below 1.0x. That is the modeled severe-bear mechanism actually starting.
 
 ## Lane 1 — Uncreated / nascent markets
 Not covered this run (single-name request).
@@ -148,16 +364,31 @@ The 'backlog' quietly started counting $100M of non-binding MSA estimates in Q2.
 - Form 4s: any open-market insider buy (none in 15 months).
 - Hyperscaler Q3 capex prints (late Oct) for 2027 direction.
 
-**Verdict.** Lane 3 · conviction `research-deeper` · **Watchlist, not a buy at $533.42.** Becomes a buy candidate at **≤ ~$380**, provided no kill condition has fired. **Hold-forever verdict: no.** At best it is a multi-year hold bought at a cyclical discount. Construction margins this far above their history fail the "market closes for 10 years" test, so STRL is an opportunistic, price-disciplined position, not a compounding-core holding.
+**Verdict (round 1, superseded by Round 2: buy price now ≤$300, fair value ~$310-450).** Lane 3 · conviction `research-deeper` · **Watchlist, not a buy at $533.42.** Round 1 said it becomes a buy candidate at ≤ ~$380, provided no kill condition has fired. **Hold-forever verdict: no.** At best it is a multi-year hold bought at a cyclical discount. Construction margins this far above their history fail the "market closes for 10 years" test, so STRL is an opportunistic, price-disciplined position, not a compounding-core holding.
 
 ## Lane 4 — Lifetime portfolio moves
 - **STRL fails the hold-forever bar.** Reasons: cyclical end market, narrow moat, margin at a cyclical peak, CEO transition within ~15 months, and no share-count compounding. **No portfolio-ledger entry** (no Lane-4 move to record). Re-test only if bought at ≤$380 *and* through-cycle E-Infra margins prove ≥20% across a capex slowdown.
 - No other ledger names were re-tested this run (single-name request). See today's earlier brief `2026-10-04-founder-owners-at-fair-prices-and-mbgl-guided-onto-its-own-kill-line` for the standing Lane-4 reconciliation.
 
 ## The one move this week
-**Hand STRL to Kenny for a real model before Q3 prints, rather than acting on the drawdown.** Concretely: (1) build a segment-level model that separates legacy site development, CEC electrical, Transportation and Building, with margin paths driven by explicit capex-cycle assumptions; (2) model contract-liability float as a function of bookings growth, so the downside FCF case is real and not hand-waved; (3) run a full reverse DCF and the four scenarios above with Kenny's own discount rate. Read the Q2-26 10-Q Note 4 (RPO) and MD&A "Contract Capital" yourself. They are the two pages that decide whether the cash flow is quality or float. Set the price alert at $420 (stage) and $380 (act). This is a candidate for Kenneth's decision, not an order.
+**Round 2 update.** The segment model is now built (R2-4). The remaining one move: **email STRL IR (Noelle Dilts, contact on the 8-K) with two questions before Q3.** (1) What is the gross margin in signed backlog at 3/31/26 and 6/30/26? It was disclosed through YE25 at 17.8% and is absent from both 2026 10-Qs. (2) What share of H1-26 operating income came from the $138.9M of prior-period estimate revisions, and which segment did they come from? Then read the Q3 10-Q "Contract Estimates" note and Note 4 on the day it files. Set price alerts at $340 (stage) and $300 (act). Kenny can audit `areas/personal/berkshire/models/strl_model.py` but no longer needs to build it. This is a candidate for Kenneth's decision, not an order.
+
+**Round 1 text, kept for the record:** Hand STRL to Kenny for a real model before Q3 prints, rather than acting on the drawdown. Concretely: (1) build a segment-level model that separates legacy site development, CEC electrical, Transportation and Building, with margin paths driven by explicit capex-cycle assumptions; (2) model contract-liability float as a function of bookings growth, so the downside FCF case is real and not hand-waved; (3) run a full reverse DCF and the four scenarios above with Kenny's own discount rate. Read the Q2-26 10-Q Note 4 (RPO) and MD&A "Contract Capital" yourself. They are the two pages that decide whether the cash flow is quality or float. Set the price alert at $420 (stage) and $380 (act). This is a candidate for Kenneth's decision, not an order.
 
 ## Where I'm uncertain
+**Round 2 status:**
+- **Now closed from primary filings:** the legacy-vs-CEC split (R2-1), the FY26 gross-margin guide of 25.0-25.5% (8-K Ex. 99.2), and peer multiples for EME, IESC and PRIM (XBRL).
+- **Still open or new:**
+  - Revision drop-through to profit is assumed at ~100%. It is likely high, because catch-up adjustments carry little incremental cost, but it isn't disclosed. If drop-through is lower, the ~40% share of operating income falls proportionally.
+  - Full call transcripts for Q3-24 through Q1-26 are paywalled, so call color is scraped summaries.
+  - The FY26 E-Infra margin guide of 23-24% is scraped.
+  - MTZ and DY multiples are not re-derived.
+  - The data-center delay statistics are secondary. The Microsoft 2GW item is a 2025 data point.
+  - The model's NWC coefficients come from a single quarter (Q2-26) and the TTM bookings figure is my estimate (~$4.44B, organic backlog change plus revenue).
+  - The DCF hurdle (10%) drives the answer: base is $352 at 10% vs $447 at 8.5%. Kenneth chooses the hurdle.
+  - The base-rate trough P/Es use as-reported EPS. 2007 EPS for EME, MTZ and PRIM isn't in XBRL, so their peak multiples are partial.
+
+**Round 1 items:**
 - **Legacy-vs-CEC margin split** ("upper 20s" / "~12%") and the **25.0-25.5% FY26 gross-margin guide** come from a scraped transcript summary (webull, investing.com). Single source each; the 10-Q back-solve supports the first. `(unverified)`
 - **Named customers** (Amazon, Meta, Micron) are press inference, not company disclosure. `(unverified)`
 - **Hyperscaler 2026/2027 capex figures** (Amazon $220B, Alphabet $195-205B, Meta $130-145B, Microsoft $175B; 2027 Citi ~$801B for three) are aggregator/trade sources, not the companies' own filings. `(unverified)`
@@ -189,5 +420,16 @@ Accessed 2026-10-04.
 18. **Fortune 2026-07-17: global AI-chip selloff.** https://fortune.com/2026/07/17/tech-stocks-global-selloff-as-investors-ai-semiconductor-chips/ — macro context, Apollo/Sløk capex-FCF mismatch. Tier: trade.
 19. **Hyperscaler capex aggregation (platformonomics Q2-26 scoreboard; Borsa Italiana/Citi 2027).** https://platformonomics.com/2026/07/follow-the-capex-q2-2026-scoreboard/ — 2026/2027 capex direction. Tier: trade (unverified at primary level).
 20. **Search for short reports (no published short thesis found).** equibles.com short-interest page https://equibles.com/stocks/strl/shortinterest — Tier: scraped.
+21. **Round 2: STRL Q2-26 investor deck (8-K Ex. 99.2, 2026-08-03).** https://www.sec.gov/Archives/edgar/data/874238/000087423826000100/q22026earningsreleaseppp.htm — FY26 modeling considerations (GM 25.0-25.5%, NCI ~$40M, capex), backlog by segment. Tier: primary.
+22. **Round 2: STRL earnings 8-Ks Q3-24 to Q3-25** (accessions 0000874238-24-000142, -25-000021, -25-000065, -25-000119, -25-000133). https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000874238&type=8-K — guidance path, quarterly segments, data-center share language. Tier: primary.
+23. **Round 2: STRL 10-Qs Q3-25 and Q1-26; FY23 10-K.** https://www.sec.gov/Archives/edgar/data/874238/000087423825000136/strl-20250930.htm ; https://www.sec.gov/Archives/edgar/data/874238/000087423826000055/strl-20260331.htm — CEC contribution by quarter, margin-in-backlog series, estimate revisions (2021-2023). Tier: primary.
+24. **Round 2: SEC XBRL company facts for EME (CIK 105634), IESC (1048268), PRIM (1361538), MTZ (15615), PWR, DY (67215), MYRG (700923).** https://data.sec.gov/api/xbrl/companyfacts/ — TTM peer financials; historical EPS for base rates. Tier: primary.
+25. **Round 2: IESC 2-for-1 split (Q3-FY26 release / 8-K, record date 2026-08-14, distributed 2026-08-21).** https://www.sec.gov/Archives/edgar/data/0001048268/000104826826000131/q32026pressrelease-june.htm — share-count adjustment. Tier: primary.
+26. **Round 2: Yahoo Finance monthly history 2006-2020 (MTZ, PRIM, EME, PWR, DY, STRL, MYRG).** https://query1.finance.yahoo.com/v8/finance/chart/MTZ — drawdowns and trough dates. Tier: scraped.
+27. **Round 2: Yahoo/Bloomberg (2026-04-10), "Nearly half of US data centers planned for 2026 canceled or delayed".** https://tech.yahoo.com/ai/articles/nearly-half-us-data-centers-120500571.html — sector delay evidence. Tier: trade (secondary).
+28. **Round 2: DCD, Microsoft cancels up to 2GW (TD Cowen; 2025).** https://www.datacenterdynamics.com/en/news/microsoft-cancels-up-to-2gw-of-data-center-projects-says-td-cowen/ — capex-cut signal (dated). Tier: trade.
+29. **Round 2: MarketBeat STRL forecast / rating changes (Cantor reaffirm 2026-09-30, Wall Street Zen cut 2026-09-05).** https://www.marketbeat.com/stocks/NASDAQ/STRL/forecast/ — consensus 6 Buy / 2 Hold, ~$690 average target. Tier: scraped.
+30. **Round 2: Seeking Alpha, "Great Business, Less Attractive Stock Today" (Hold downgrade).** https://seekingalpha.com/article/4920251-sterling-infrastructure-great-business-less-attractive-stock-today — independent valuation bear, ~37x forward P/E. Tier: trade (paywalled; summary via search).
+31. **Round 2: stocktaper call summaries Q3-25, Q4-25, Q1-26.** https://stocktaper.com/earningsCallSummary/STRL/2025/Q4 — call color (FY26 E-Infra 23-24% margin guide). Tier: scraped.
 
 Brief landed at JARVIS/wiki/raw/agents/berkshire/2026-10-04-strl-initiation-a-great-contractor-at-a-full-price.md — ready to /ingest when you want it processed.
