@@ -1,1292 +1,562 @@
 {
  "android-360x740": {
-  "screens": 32,
+  "screens": 39,
   "issues": {
-   "tiny | div.brand-tagline | KNOW YOURSELF · BUILD YOURSELF · PROVE YOURSELF | 11px": [
-    "entry"
-   ],
-   "tiny | div.entry-meta | ABOUT 20 MINUTES | 10px": [
-    "entry"
-   ],
-   "tiny | div.q-counter | ORIGIN INTAKE · PHASE 1 | 11px": [
-    "intake"
-   ],
-   "tiny | span | FULL NAME | 11px": [
-    "intake"
-   ],
-   "tiny | span | DATE OF BIRTH | 11px": [
-    "intake"
-   ],
-   "tiny | span | TIME OF BIRTH (24H) | 11px": [
-    "intake"
-   ],
-   "tiny | span | TIME CONFIDENCE | 11px": [
-    "intake"
-   ],
-   "tiny | span | BIRTHPLACE (CITY, COUNTRY) | 11px": [
-    "intake"
-   ],
-   "tiny | div.geo-hint | Pick your city from the list. We use its exact coordinates and time zo | 11px": [
-    "intake"
-   ],
-   "tiny | span | GENDER | 11px": [
-    "intake"
-   ],
-   "tiny | div.entry-meta | SAVED PRIVATELY TO YOUR ACCOUNT | 10px": [
-    "intake"
-   ],
-   "inputzoom | input |  | 15px": [
-    "intake"
-   ],
-   "inputzoom | select | Exact (from records) Approximate Unknown | 15px": [
-    "intake"
-   ],
-   "inputzoom | input#rawPlaceText | Start typing a city… | 15px": [
-    "intake"
-   ],
-   "inputzoom | select | Select Male Female Non-binary Other / prefer not to say | 15px": [
-    "intake"
-   ],
-   "tiny | span.geo-item-name | NEW YORK, NEW YORK, UNITED STATES | 11px": [
-    "intake"
-   ],
-   "tiny | span.geo-item-tz | AMERICA/NEW_YORK | 11px": [
-    "intake"
-   ],
-   "tiny | span.geo-item-name | YORK, NEBRASKA, UNITED STATES | 11px": [
-    "intake"
-   ],
-   "tiny | span.geo-item-tz | AMERICA/CHICAGO | 11px": [
-    "intake"
-   ],
-   "tiny | span.geo-item-name | FLORENCE, INDIANA, UNITED STATES | 11px": [
-    "intake"
-   ],
-   "tiny | span.geo-item-tz | AMERICA/INDIANA/VEVAY | 11px": [
-    "intake"
-   ],
-   "tiny | span.geo-item-name | NEW YORK, ENGLAND, UNITED KINGDOM | 11px": [
-    "intake"
-   ],
-   "tiny | span.geo-item-tz | EUROPE/LONDON | 11px": [
-    "intake"
-   ],
-   "tiny | span.geo-item-name | NEW YORK, SAINT ANN PARISH, JAMAICA | 11px": [
-    "intake"
-   ],
-   "tiny | span.geo-item-tz | AMERICA/JAMAICA | 11px": [
-    "intake"
-   ],
-   "inputzoom | input | Test User | 15px": [
-    "intake"
-   ],
-   "inputzoom | input | 2006-06-15 | 15px": [
-    "intake"
-   ],
-   "inputzoom | input | 14:30 | 15px": [
-    "intake"
-   ],
-   "inputzoom | input#rawPlaceText | New York | 15px": [
-    "intake"
-   ],
    "fwd | button.begin-btn | SEE MY CHART | covered by button.geo-item": [
     "intake"
    ],
-   "tiny | div.phase1-reveal-eyebrow | YOUR ORIGIN REPORT | 10px": [
+   "contrast | div.ctr-source | Based on: House 1 · Virgo · ascendant · House 1 · Virgo · detachment p | 4.24:1 at 12px": [
     "phase1-reveal"
    ],
-   "tiny | div#p1r-confidence | CHART SOURCE: CALCULATED FROM REAL PLANETARY POSITIONS · SIDEREAL / WH | 11px": [
-    "phase1-reveal"
-   ],
-   "tiny | span#p1r-source | CALCULATED FROM REAL PLANETARY POSITIONS · SIDEREAL / WHOLE SIGN | 11px": [
-    "phase1-reveal"
-   ],
-   "tiny | span#p1r-conf-asc | MEDIUM | 11px": [
-    "phase1-reveal"
-   ],
-   "tiny | div.p1r-arch-eyebrow | YOUR EMERGING PATTERN | 10px": [
-    "phase1-reveal"
-   ],
-   "tiny | div.ctr-eyebrow | YOUR CHART | 10px": [
-    "phase1-reveal"
-   ],
-   "tiny | strong | STRENGTHS | 10px": [
-    "phase1-reveal"
-   ],
-   "tiny | strong | RISKS | 10px": [
-    "phase1-reveal"
-   ],
-   "tiny | strong | RECOMMENDED ACTIONS | 10px": [
-    "phase1-reveal"
-   ],
-   "tiny | div.ctr-source | Based on: House 10 · Gemini · sun · House 10 · Gemini · mercury · Hous | 10px": [
-    "phase1-reveal"
-   ],
-   "contrast | div.ctr-source | Based on: House 10 · Gemini · sun · House 10 · Gemini · mercury · Hous | 3.60:1 at 10px": [
-    "phase1-reveal"
-   ],
-   "tiny | span.ctr-confidence-label | HOW ACCURATE IS THIS? | 10px": [
-    "phase1-reveal"
-   ],
-   "tiny | button.ctr-confidence-btn | VERY ACCURATE | 11px": [
-    "phase1-reveal"
-   ],
-   "tiny | button.ctr-confidence-btn | MOSTLY ACCURATE | 11px": [
-    "phase1-reveal"
-   ],
-   "tiny | button.ctr-confidence-btn | SOMEWHAT ACCURATE | 11px": [
-    "phase1-reveal"
-   ],
-   "tiny | button.ctr-confidence-btn | NOT ACCURATE | 11px": [
-    "phase1-reveal"
-   ],
-   "contrast | div.ctr-eyebrow | YOUR CHART | 4.38:1 at 10px": [
-    "phase1-reveal"
-   ],
-   "contrast | div.ctr-translation | \"You are not here to be flashy. You are here to become formidable.\" | 4.24:1 at 14px": [
-    "phase1-reveal"
-   ],
-   "contrast | strong | STRENGTHS | 4.38:1 at 10px": [
-    "phase1-reveal"
-   ],
-   "contrast | strong | RISKS | 4.38:1 at 10px": [
-    "phase1-reveal"
-   ],
-   "contrast | strong | RECOMMENDED ACTIONS | 4.38:1 at 10px": [
-    "phase1-reveal"
-   ],
-   "tiny | div.ctr-source | Based on: House 1 · Virgo · ascendant · House 1 · Virgo · detachment p | 10px": [
-    "phase1-reveal"
-   ],
-   "contrast | div.ctr-source | Based on: House 1 · Virgo · ascendant · House 1 · Virgo · detachment p | 2.59:1 at 10px": [
-    "phase1-reveal"
-   ],
-   "contrast | div.ctr-translation | \"Your money follows your clarity. Sharpen the thinking, ship the outpu | 4.24:1 at 14px": [
-    "phase1-reveal"
-   ],
-   "tiny | div.ctr-source | Based on: House 11 · Cancer · mars · House 2 · Libra · jupiter | 10px": [
-    "phase1-reveal"
-   ],
-   "contrast | div.ctr-source | Based on: House 11 · Cancer · mars · House 2 · Libra · jupiter | 2.59:1 at 10px": [
-    "phase1-reveal"
-   ],
-   "tiny | button#p1r-expand-btn | VIEW FULL ORIGIN REPORT | 10px": [
+   "contrast | div.ctr-source | Based on: House 11 · Cancer · mars · House 2 · Libra · jupiter | 4.24:1 at 12px": [
     "phase1-reveal"
    ],
    "tiny | span | YOUR ANSWERS HERE SHAPE THE NEXT STEP | 11px": [
     "phase1-reveal"
    ],
-   "tiny | div#rc-counter | RECONFIRM 1 OF 3 | 11px": [
-    "reconfirm"
-   ],
-   "tiny | div#rc-counter | RECONFIRM 2 OF 3 | 11px": [
-    "reconfirm"
-   ],
-   "tiny | div#rc-counter | RECONFIRM 3 OF 3 | 11px": [
-    "reconfirm"
-   ],
-   "tiny | span.pi-step.done | MAPPED | 10px": [
+   "tiny | span.pi-step.done | MAPPED | 11px": [
     "phase2",
     "assessment"
    ],
-   "contrast | span.pi-step.done | MAPPED | 2.14:1 at 10px": [
-    "phase2",
-    "assessment"
-   ],
-   "tiny | span.pi-step.active | ALIGNING | 10px": [
+   "tiny | span.pi-step.active | ALIGNING | 11px": [
     "phase2"
    ],
-   "tiny | span.pi-step | REVEALING | 10px": [
+   "tiny | span.pi-step | REVEALING | 11px": [
     "phase2"
    ],
-   "contrast | span.pi-step | REVEALING | 1.53:1 at 10px": [
+   "contrast | span.pi-step | REVEALING | 3.99:1 at 11px": [
     "phase2"
    ],
-   "tiny | div#p2-status | EIGHT SHORT QUESTIONS | 11px": [
-    "phase2"
-   ],
-   "tiny | span.pi-step.done | ALIGNED | 10px": [
+   "tiny | span.pi-step.done | ALIGNED | 11px": [
     "assessment"
    ],
-   "contrast | span.pi-step.done | ALIGNED | 2.14:1 at 10px": [
+   "tiny | span#pi-revealing | REVEALING | 11px": [
     "assessment"
    ],
-   "tiny | span#pi-revealing | REVEALING | 10px": [
+   "tiny | span#pi-chasing | CHASING | 11px": [
     "assessment"
    ],
-   "tiny | span#pi-chasing | CHASING | 10px": [
+   "contrast | span#pi-chasing | CHASING | 3.99:1 at 11px": [
     "assessment"
    ],
-   "contrast | span#pi-chasing | CHASING | 1.53:1 at 10px": [
-    "assessment"
+   "tiny | div.reveal-label | YOUR PRIMARY ARCHETYPE | 11px": [
+    "reveal"
    ],
-   "tiny | div#q-counter | PROMPT 1 OF 8 | 11px": [
-    "assessment"
+   "ghost | p#reveal-essence | You see what isn’t there yet. You will keep it unfinished forever rath | opacity 0.00": [
+    "reveal"
    ],
-   "tiny | span | SUGGESTED CAP: 80 WORDS | 11px": [
-    "assessment"
+   "tiny | div.reveal-meta-label | SECONDARY | 10px": [
+    "reveal"
    ],
-   "tiny | span#q-wordcount | 0 WORDS | 11px": [
-    "assessment"
+   "ghost | div.reveal-meta-label | SECONDARY | opacity 0.00": [
+    "reveal"
    ],
-   "contrast | button#q-submit | CONTINUE | 3.31:1 at 12px": [
-    "assessment"
+   "ghost | div#reveal-secondary | The Sovereign | opacity 0.00": [
+    "reveal"
    ],
-   "inputzoom | textarea#q-textarea | Type, or tap the mic and talk. Short and honest beats long and polishe | 15px": [
-    "assessment"
+   "tiny | div.reveal-meta-label | SHADOW | 10px": [
+    "reveal"
    ],
-   "tiny | div#q-counter | PROMPT 2 OF 8 | 11px": [
-    "assessment"
+   "ghost | div.reveal-meta-label | SHADOW | opacity 0.00": [
+    "reveal"
    ],
-   "tiny | div#q-counter | PROMPT 3 OF 8 | 11px": [
-    "assessment"
+   "ghost | div#reveal-shadow | The Perfectionist | opacity 0.00": [
+    "reveal"
    ],
-   "tiny | span | SUGGESTED CAP: 60 WORDS | 11px": [
-    "assessment"
+   "tiny | div.reveal-meta-label | PATHWAY | 10px": [
+    "reveal"
    ],
-   "tiny | div#q-counter | PROMPT 4 OF 8 | 11px": [
-    "assessment"
+   "ghost | div.reveal-meta-label | PATHWAY | opacity 0.00": [
+    "reveal"
    ],
-   "tiny | span | SUGGESTED CAP: 70 WORDS | 11px": [
-    "assessment"
+   "ghost | div#reveal-pathway-name | The Maker | opacity 0.00": [
+    "reveal"
    ],
-   "tiny | div#q-counter | PROMPT 5 OF 8 | 11px": [
-    "assessment"
+   "ghost | p#reveal-pathway | \"To bring something real into a world full of noise.\" | opacity 0.00": [
+    "reveal"
    ],
-   "tiny | div#q-counter | PROMPT 6 OF 8 | 11px": [
-    "assessment"
+   "tiny | div.reveal-meta-label | YOUR PHILOSOPHY OF GREATNESS | 10px": [
+    "reveal"
    ],
-   "tiny | span | SUGGESTED CAP: 50 WORDS | 11px": [
-    "assessment"
+   "ghost | div.reveal-meta-label | YOUR PHILOSOPHY OF GREATNESS | opacity 0.00": [
+    "reveal"
    ],
-   "tiny | div#q-counter | PROMPT 7 OF 8 | 11px": [
-    "assessment"
+   "ghost | h2#reveal-phil-headline | Your philosophy of greatness: The Content, with the edge of The Builde | opacity 0.00": [
+    "reveal"
    ],
-   "tiny | div#q-counter | PROMPT 8 OF 8 | 11px": [
-    "assessment"
+   "ghost | p#reveal-phil-body | A life that is actually enjoyed. The great person has fewer, better wa | opacity 0.00": [
+    "reveal"
    ],
-   "contrast | button#q-submit | SUBMIT & REVEAL | 3.31:1 at 12px": [
-    "assessment"
+   "ghost | span | “pleasure is the beginning and end of living happily” | opacity 0.00": [
+    "reveal"
    ],
-   "contrast | span#pi-revealing | REVEALING | 2.14:1 at 10px": [
-    "assessment"
+   "tiny | cite | Epicurus, Letter to Menoeceus, in Diogenes Laertius, Lives and Opinion | 11px": [
+    "reveal"
    ],
-   "tiny | div#q-counter | LAST PART | 11px": [
-    "assessment"
+   "ghost | cite | Epicurus, Letter to Menoeceus, in Diogenes Laertius, Lives and Opinion | opacity 0.00": [
+    "reveal"
    ],
-   "tiny | div#q-counter | CHOICE 1 OF 20 | 11px": [
-    "assessment"
+   "ghost | p#reveal-phil-shadow | Where it breaks: Comfort as a cage: avoiding every risk, mistaking low | opacity 0.00": [
+    "reveal"
    ],
-   "tiny | div#q-counter | CHOICE 2 OF 20 | 11px": [
-    "assessment"
+   "ghost | p#reveal-phil-practice | This week: List your current wants; strike every one that you want onl | opacity 0.00": [
+    "reveal"
    ],
-   "tiny | div#q-counter | CHOICE 3 OF 20 | 11px": [
-    "assessment"
+   "tiny | div.reveal-phil-brand | ALT. EGO: CHASING GREATNESS | 10px": [
+    "reveal"
    ],
-   "tiny | div#q-counter | CHOICE 4 OF 20 | 11px": [
-    "assessment"
+   "ghost | div.reveal-phil-brand | ALT. EGO: CHASING GREATNESS | opacity 0.00": [
+    "reveal"
    ],
-   "tiny | div#q-counter | CHOICE 5 OF 20 | 11px": [
-    "assessment"
-   ],
-   "tiny | div#q-counter | CHOICE 6 OF 20 | 11px": [
-    "assessment"
-   ],
-   "tiny | div#q-counter | CHOICE 7 OF 20 | 11px": [
-    "assessment"
-   ],
-   "tiny | div#q-counter | CHOICE 8 OF 20 | 11px": [
-    "assessment"
-   ],
-   "tiny | div#q-counter | CHOICE 9 OF 20 | 11px": [
-    "assessment"
-   ],
-   "tiny | div#q-counter | CHOICE 10 OF 20 | 11px": [
-    "assessment"
-   ],
-   "tiny | div#q-counter | CHOICE 11 OF 20 | 11px": [
-    "assessment"
-   ],
-   "tiny | div#q-counter | CHOICE 12 OF 20 | 11px": [
-    "assessment"
-   ],
-   "tiny | div#q-counter | CHOICE 13 OF 20 | 11px": [
-    "assessment"
-   ],
-   "tiny | div#q-counter | CHOICE 14 OF 20 | 11px": [
-    "assessment"
-   ],
-   "tiny | div#q-counter | CHOICE 15 OF 20 | 11px": [
-    "assessment"
+   "ghost | button.btn-primary | ENTER YOUR WORLDS | opacity 0.00": [
+    "reveal"
    ]
   }
  },
  "iphoneSE-375x667": {
-  "screens": 32,
+  "screens": 39,
   "issues": {
-   "tiny | div.brand-tagline | KNOW YOURSELF · BUILD YOURSELF · PROVE YOURSELF | 11px": [
-    "entry"
-   ],
-   "tiny | div.entry-meta | ABOUT 20 MINUTES | 10px": [
-    "entry"
-   ],
-   "tiny | div.q-counter | ORIGIN INTAKE · PHASE 1 | 11px": [
-    "intake"
-   ],
-   "tiny | span | FULL NAME | 11px": [
-    "intake"
-   ],
-   "tiny | span | DATE OF BIRTH | 11px": [
-    "intake"
-   ],
-   "tiny | span | TIME OF BIRTH (24H) | 11px": [
-    "intake"
-   ],
-   "tiny | span | TIME CONFIDENCE | 11px": [
-    "intake"
-   ],
-   "tiny | span | BIRTHPLACE (CITY, COUNTRY) | 11px": [
-    "intake"
-   ],
-   "tiny | div.geo-hint | Pick your city from the list. We use its exact coordinates and time zo | 11px": [
-    "intake"
-   ],
-   "tiny | span | GENDER | 11px": [
-    "intake"
-   ],
-   "tiny | div.entry-meta | SAVED PRIVATELY TO YOUR ACCOUNT | 10px": [
-    "intake"
-   ],
-   "inputzoom | input |  | 15px": [
-    "intake"
-   ],
-   "inputzoom | select | Exact (from records) Approximate Unknown | 15px": [
-    "intake"
-   ],
-   "inputzoom | input#rawPlaceText | Start typing a city… | 15px": [
-    "intake"
-   ],
-   "inputzoom | select | Select Male Female Non-binary Other / prefer not to say | 15px": [
-    "intake"
-   ],
-   "tiny | span.geo-item-name | NEW YORK, NEW YORK, UNITED STATES | 11px": [
-    "intake"
-   ],
-   "tiny | span.geo-item-tz | AMERICA/NEW_YORK | 11px": [
-    "intake"
-   ],
-   "tiny | span.geo-item-name | YORK, NEBRASKA, UNITED STATES | 11px": [
-    "intake"
-   ],
-   "tiny | span.geo-item-tz | AMERICA/CHICAGO | 11px": [
-    "intake"
-   ],
-   "tiny | span.geo-item-name | FLORENCE, INDIANA, UNITED STATES | 11px": [
-    "intake"
-   ],
-   "tiny | span.geo-item-tz | AMERICA/INDIANA/VEVAY | 11px": [
-    "intake"
-   ],
-   "tiny | span.geo-item-name | NEW YORK, ENGLAND, UNITED KINGDOM | 11px": [
-    "intake"
-   ],
-   "tiny | span.geo-item-tz | EUROPE/LONDON | 11px": [
-    "intake"
-   ],
-   "tiny | span.geo-item-name | NEW YORK, SAINT ANN PARISH, JAMAICA | 11px": [
-    "intake"
-   ],
-   "tiny | span.geo-item-tz | AMERICA/JAMAICA | 11px": [
-    "intake"
-   ],
-   "inputzoom | input | Test User | 15px": [
-    "intake"
-   ],
-   "inputzoom | input | 2006-06-15 | 15px": [
-    "intake"
-   ],
-   "inputzoom | input | 14:30 | 15px": [
-    "intake"
-   ],
-   "inputzoom | input#rawPlaceText | New York | 15px": [
-    "intake"
-   ],
    "fwd | button.begin-btn | SEE MY CHART | covered by button.geo-item": [
     "intake"
    ],
-   "tiny | div.phase1-reveal-eyebrow | YOUR ORIGIN REPORT | 10px": [
+   "contrast | div.ctr-source | Based on: House 1 · Virgo · ascendant · House 1 · Virgo · detachment p | 4.24:1 at 12px": [
     "phase1-reveal"
    ],
-   "tiny | div#p1r-confidence | CHART SOURCE: CALCULATED FROM REAL PLANETARY POSITIONS · SIDEREAL / WH | 11px": [
-    "phase1-reveal"
-   ],
-   "tiny | span#p1r-source | CALCULATED FROM REAL PLANETARY POSITIONS · SIDEREAL / WHOLE SIGN | 11px": [
-    "phase1-reveal"
-   ],
-   "tiny | span#p1r-conf-asc | MEDIUM | 11px": [
-    "phase1-reveal"
-   ],
-   "tiny | div.p1r-arch-eyebrow | YOUR EMERGING PATTERN | 10px": [
-    "phase1-reveal"
-   ],
-   "tiny | div.ctr-eyebrow | YOUR CHART | 10px": [
-    "phase1-reveal"
-   ],
-   "tiny | strong | STRENGTHS | 10px": [
-    "phase1-reveal"
-   ],
-   "tiny | strong | RISKS | 10px": [
-    "phase1-reveal"
-   ],
-   "tiny | strong | RECOMMENDED ACTIONS | 10px": [
-    "phase1-reveal"
-   ],
-   "tiny | div.ctr-source | Based on: House 10 · Gemini · sun · House 10 · Gemini · mercury · Hous | 10px": [
-    "phase1-reveal"
-   ],
-   "contrast | div.ctr-source | Based on: House 10 · Gemini · sun · House 10 · Gemini · mercury · Hous | 3.60:1 at 10px": [
-    "phase1-reveal"
-   ],
-   "tiny | span.ctr-confidence-label | HOW ACCURATE IS THIS? | 10px": [
-    "phase1-reveal"
-   ],
-   "tiny | button.ctr-confidence-btn | VERY ACCURATE | 11px": [
-    "phase1-reveal"
-   ],
-   "tiny | button.ctr-confidence-btn | MOSTLY ACCURATE | 11px": [
-    "phase1-reveal"
-   ],
-   "tiny | button.ctr-confidence-btn | SOMEWHAT ACCURATE | 11px": [
-    "phase1-reveal"
-   ],
-   "tiny | button.ctr-confidence-btn | NOT ACCURATE | 11px": [
-    "phase1-reveal"
-   ],
-   "contrast | div.ctr-eyebrow | YOUR CHART | 4.38:1 at 10px": [
-    "phase1-reveal"
-   ],
-   "contrast | div.ctr-translation | \"You are not here to be flashy. You are here to become formidable.\" | 4.24:1 at 14px": [
-    "phase1-reveal"
-   ],
-   "contrast | strong | STRENGTHS | 4.38:1 at 10px": [
-    "phase1-reveal"
-   ],
-   "contrast | strong | RISKS | 4.38:1 at 10px": [
-    "phase1-reveal"
-   ],
-   "contrast | strong | RECOMMENDED ACTIONS | 4.38:1 at 10px": [
-    "phase1-reveal"
-   ],
-   "tiny | div.ctr-source | Based on: House 1 · Virgo · ascendant · House 1 · Virgo · detachment p | 10px": [
-    "phase1-reveal"
-   ],
-   "contrast | div.ctr-source | Based on: House 1 · Virgo · ascendant · House 1 · Virgo · detachment p | 2.59:1 at 10px": [
-    "phase1-reveal"
-   ],
-   "contrast | div.ctr-translation | \"Your money follows your clarity. Sharpen the thinking, ship the outpu | 4.24:1 at 14px": [
-    "phase1-reveal"
-   ],
-   "tiny | div.ctr-source | Based on: House 11 · Cancer · mars · House 2 · Libra · jupiter | 10px": [
-    "phase1-reveal"
-   ],
-   "contrast | div.ctr-source | Based on: House 11 · Cancer · mars · House 2 · Libra · jupiter | 2.59:1 at 10px": [
-    "phase1-reveal"
-   ],
-   "tiny | button#p1r-expand-btn | VIEW FULL ORIGIN REPORT | 10px": [
+   "contrast | div.ctr-source | Based on: House 11 · Cancer · mars · House 2 · Libra · jupiter | 4.24:1 at 12px": [
     "phase1-reveal"
    ],
    "tiny | span | YOUR ANSWERS HERE SHAPE THE NEXT STEP | 11px": [
     "phase1-reveal"
    ],
-   "tiny | div#rc-counter | RECONFIRM 1 OF 3 | 11px": [
-    "reconfirm"
-   ],
-   "tiny | div#rc-counter | RECONFIRM 2 OF 3 | 11px": [
-    "reconfirm"
-   ],
-   "tiny | div#rc-counter | RECONFIRM 3 OF 3 | 11px": [
-    "reconfirm"
-   ],
-   "tiny | span.pi-step.done | MAPPED | 10px": [
+   "tiny | span.pi-step.done | MAPPED | 11px": [
     "phase2",
     "assessment"
    ],
-   "contrast | span.pi-step.done | MAPPED | 2.14:1 at 10px": [
-    "phase2",
-    "assessment"
-   ],
-   "tiny | span.pi-step.active | ALIGNING | 10px": [
+   "tiny | span.pi-step.active | ALIGNING | 11px": [
     "phase2"
    ],
-   "tiny | span.pi-step | REVEALING | 10px": [
+   "tiny | span.pi-step | REVEALING | 11px": [
     "phase2"
    ],
-   "contrast | span.pi-step | REVEALING | 1.53:1 at 10px": [
+   "contrast | span.pi-step | REVEALING | 3.99:1 at 11px": [
     "phase2"
    ],
-   "tiny | div#p2-status | EIGHT SHORT QUESTIONS | 11px": [
-    "phase2"
-   ],
-   "tiny | span.pi-step.done | ALIGNED | 10px": [
+   "tiny | span.pi-step.done | ALIGNED | 11px": [
     "assessment"
    ],
-   "contrast | span.pi-step.done | ALIGNED | 2.14:1 at 10px": [
+   "tiny | span#pi-revealing | REVEALING | 11px": [
     "assessment"
    ],
-   "tiny | span#pi-revealing | REVEALING | 10px": [
+   "tiny | span#pi-chasing | CHASING | 11px": [
     "assessment"
    ],
-   "tiny | span#pi-chasing | CHASING | 10px": [
+   "contrast | span#pi-chasing | CHASING | 3.99:1 at 11px": [
     "assessment"
    ],
-   "contrast | span#pi-chasing | CHASING | 1.53:1 at 10px": [
-    "assessment"
+   "tiny | div.reveal-label | YOUR PRIMARY ARCHETYPE | 11px": [
+    "reveal"
    ],
-   "tiny | div#q-counter | PROMPT 1 OF 8 | 11px": [
-    "assessment"
+   "ghost | p#reveal-essence | You see what isn’t there yet. You will keep it unfinished forever rath | opacity 0.00": [
+    "reveal"
    ],
-   "tiny | span | SUGGESTED CAP: 80 WORDS | 11px": [
-    "assessment"
+   "tiny | div.reveal-meta-label | SECONDARY | 10px": [
+    "reveal"
    ],
-   "tiny | span#q-wordcount | 0 WORDS | 11px": [
-    "assessment"
+   "ghost | div.reveal-meta-label | SECONDARY | opacity 0.00": [
+    "reveal"
    ],
-   "contrast | button#q-submit | CONTINUE | 3.31:1 at 12px": [
-    "assessment"
+   "ghost | div#reveal-secondary | The Sage | opacity 0.00": [
+    "reveal"
    ],
-   "inputzoom | textarea#q-textarea | Type, or tap the mic and talk. Short and honest beats long and polishe | 15px": [
-    "assessment"
+   "tiny | div.reveal-meta-label | SHADOW | 10px": [
+    "reveal"
    ],
-   "tiny | div#q-counter | PROMPT 2 OF 8 | 11px": [
-    "assessment"
+   "ghost | div.reveal-meta-label | SHADOW | opacity 0.00": [
+    "reveal"
    ],
-   "tiny | div#q-counter | PROMPT 3 OF 8 | 11px": [
-    "assessment"
+   "ghost | div#reveal-shadow | The Perfectionist | opacity 0.00": [
+    "reveal"
    ],
-   "tiny | span | SUGGESTED CAP: 60 WORDS | 11px": [
-    "assessment"
+   "tiny | div.reveal-meta-label | PATHWAY | 10px": [
+    "reveal"
    ],
-   "tiny | div#q-counter | PROMPT 4 OF 8 | 11px": [
-    "assessment"
+   "ghost | div.reveal-meta-label | PATHWAY | opacity 0.00": [
+    "reveal"
    ],
-   "tiny | span | SUGGESTED CAP: 70 WORDS | 11px": [
-    "assessment"
+   "ghost | div#reveal-pathway-name | The Maker | opacity 0.00": [
+    "reveal"
    ],
-   "tiny | div#q-counter | PROMPT 5 OF 8 | 11px": [
-    "assessment"
+   "ghost | p#reveal-pathway | \"To bring something real into a world full of noise.\" | opacity 0.00": [
+    "reveal"
    ],
-   "tiny | div#q-counter | PROMPT 6 OF 8 | 11px": [
-    "assessment"
+   "tiny | div.reveal-meta-label | YOUR PHILOSOPHY OF GREATNESS | 10px": [
+    "reveal"
    ],
-   "tiny | span | SUGGESTED CAP: 50 WORDS | 11px": [
-    "assessment"
+   "ghost | div.reveal-meta-label | YOUR PHILOSOPHY OF GREATNESS | opacity 0.00": [
+    "reveal"
    ],
-   "tiny | div#q-counter | PROMPT 7 OF 8 | 11px": [
-    "assessment"
+   "ghost | h2#reveal-phil-headline | Your philosophy of greatness: The Excellent, with the edge of The Cult | opacity 0.00": [
+    "reveal"
    ],
-   "tiny | div#q-counter | PROMPT 8 OF 8 | 11px": [
-    "assessment"
+   "ghost | p#reveal-phil-body | Excellence made habitual. Greatness is not a peak moment but a charact | opacity 0.00": [
+    "reveal"
    ],
-   "contrast | button#q-submit | SUBMIT & REVEAL | 3.31:1 at 12px": [
-    "assessment"
+   "ghost | span | “for as it is not one swallow or one fine day that makes a spring, so  | opacity 0.00": [
+    "reveal"
    ],
-   "contrast | span#pi-revealing | REVEALING | 2.14:1 at 10px": [
-    "assessment"
+   "tiny | cite | Aristotle, Nicomachean Ethics, Book I (Bekker 1098a18), Everyman's Lib | 11px": [
+    "reveal"
    ],
-   "tiny | div#q-counter | LAST PART | 11px": [
-    "assessment"
+   "ghost | cite | Aristotle, Nicomachean Ethics, Book I (Bekker 1098a18), Everyman's Lib | opacity 0.00": [
+    "reveal"
    ],
-   "tiny | div#q-counter | CHOICE 1 OF 20 | 11px": [
-    "assessment"
+   "ghost | p#reveal-phil-shadow | Where it breaks: Measuring a life by a single win; or calculating the  | opacity 0.00": [
+    "reveal"
    ],
-   "tiny | div#q-counter | CHOICE 2 OF 20 | 11px": [
-    "assessment"
+   "ghost | p#reveal-phil-practice | This week: Name one virtue you are short on and do the smallest concre | opacity 0.00": [
+    "reveal"
    ],
-   "tiny | div#q-counter | CHOICE 3 OF 20 | 11px": [
-    "assessment"
+   "tiny | div.reveal-phil-brand | ALT. EGO: CHASING GREATNESS | 10px": [
+    "reveal"
    ],
-   "tiny | div#q-counter | CHOICE 4 OF 20 | 11px": [
-    "assessment"
+   "ghost | div.reveal-phil-brand | ALT. EGO: CHASING GREATNESS | opacity 0.00": [
+    "reveal"
    ],
-   "tiny | div#q-counter | CHOICE 5 OF 20 | 11px": [
-    "assessment"
-   ],
-   "tiny | div#q-counter | CHOICE 6 OF 20 | 11px": [
-    "assessment"
-   ],
-   "tiny | div#q-counter | CHOICE 7 OF 20 | 11px": [
-    "assessment"
-   ],
-   "tiny | div#q-counter | CHOICE 8 OF 20 | 11px": [
-    "assessment"
-   ],
-   "tiny | div#q-counter | CHOICE 9 OF 20 | 11px": [
-    "assessment"
-   ],
-   "tiny | div#q-counter | CHOICE 10 OF 20 | 11px": [
-    "assessment"
-   ],
-   "tiny | div#q-counter | CHOICE 11 OF 20 | 11px": [
-    "assessment"
-   ],
-   "tiny | div#q-counter | CHOICE 12 OF 20 | 11px": [
-    "assessment"
-   ],
-   "tiny | div#q-counter | CHOICE 13 OF 20 | 11px": [
-    "assessment"
-   ],
-   "tiny | div#q-counter | CHOICE 14 OF 20 | 11px": [
-    "assessment"
-   ],
-   "tiny | div#q-counter | CHOICE 15 OF 20 | 11px": [
-    "assessment"
+   "ghost | button.btn-primary | ENTER YOUR WORLDS | opacity 0.00": [
+    "reveal"
    ]
   }
  },
  "phone-414x896": {
-  "screens": 32,
+  "screens": 39,
   "issues": {
-   "tiny | div.brand-tagline | KNOW YOURSELF · BUILD YOURSELF · PROVE YOURSELF | 11px": [
-    "entry"
-   ],
-   "tiny | div.entry-meta | ABOUT 20 MINUTES | 10px": [
-    "entry"
-   ],
-   "tiny | div.q-counter | ORIGIN INTAKE · PHASE 1 | 11px": [
-    "intake"
-   ],
-   "tiny | span | FULL NAME | 11px": [
-    "intake"
-   ],
-   "tiny | span | DATE OF BIRTH | 11px": [
-    "intake"
-   ],
-   "tiny | span | TIME OF BIRTH (24H) | 11px": [
-    "intake"
-   ],
-   "tiny | span | TIME CONFIDENCE | 11px": [
-    "intake"
-   ],
-   "tiny | span | BIRTHPLACE (CITY, COUNTRY) | 11px": [
-    "intake"
-   ],
-   "tiny | div.geo-hint | Pick your city from the list. We use its exact coordinates and time zo | 11px": [
-    "intake"
-   ],
-   "tiny | span | GENDER | 11px": [
-    "intake"
-   ],
-   "tiny | div.entry-meta | SAVED PRIVATELY TO YOUR ACCOUNT | 10px": [
-    "intake"
-   ],
-   "inputzoom | input |  | 15px": [
-    "intake"
-   ],
-   "inputzoom | select | Exact (from records) Approximate Unknown | 15px": [
-    "intake"
-   ],
-   "inputzoom | input#rawPlaceText | Start typing a city… | 15px": [
-    "intake"
-   ],
-   "inputzoom | select | Select Male Female Non-binary Other / prefer not to say | 15px": [
-    "intake"
-   ],
-   "tiny | span.geo-item-name | NEW YORK, NEW YORK, UNITED STATES | 11px": [
-    "intake"
-   ],
-   "tiny | span.geo-item-tz | AMERICA/NEW_YORK | 11px": [
-    "intake"
-   ],
-   "tiny | span.geo-item-name | YORK, NEBRASKA, UNITED STATES | 11px": [
-    "intake"
-   ],
-   "tiny | span.geo-item-tz | AMERICA/CHICAGO | 11px": [
-    "intake"
-   ],
-   "tiny | span.geo-item-name | FLORENCE, INDIANA, UNITED STATES | 11px": [
-    "intake"
-   ],
-   "tiny | span.geo-item-tz | AMERICA/INDIANA/VEVAY | 11px": [
-    "intake"
-   ],
-   "tiny | span.geo-item-name | NEW YORK, ENGLAND, UNITED KINGDOM | 11px": [
-    "intake"
-   ],
-   "tiny | span.geo-item-tz | EUROPE/LONDON | 11px": [
-    "intake"
-   ],
-   "tiny | span.geo-item-name | NEW YORK, SAINT ANN PARISH, JAMAICA | 11px": [
-    "intake"
-   ],
-   "tiny | span.geo-item-tz | AMERICA/JAMAICA | 11px": [
-    "intake"
-   ],
-   "inputzoom | input | Test User | 15px": [
-    "intake"
-   ],
-   "inputzoom | input | 2006-06-15 | 15px": [
-    "intake"
-   ],
-   "inputzoom | input | 14:30 | 15px": [
-    "intake"
-   ],
-   "inputzoom | input#rawPlaceText | New York | 15px": [
-    "intake"
-   ],
    "fwd | button.begin-btn | SEE MY CHART | covered by span.geo-item-name": [
     "intake"
    ],
-   "tiny | div.phase1-reveal-eyebrow | YOUR ORIGIN REPORT | 10px": [
+   "contrast | div.ctr-source | Based on: House 1 · Virgo · ascendant · House 1 · Virgo · detachment p | 4.24:1 at 12px": [
     "phase1-reveal"
    ],
-   "tiny | div#p1r-confidence | CHART SOURCE: CALCULATED FROM REAL PLANETARY POSITIONS · SIDEREAL / WH | 11px": [
-    "phase1-reveal"
-   ],
-   "tiny | span#p1r-source | CALCULATED FROM REAL PLANETARY POSITIONS · SIDEREAL / WHOLE SIGN | 11px": [
-    "phase1-reveal"
-   ],
-   "tiny | span#p1r-conf-asc | MEDIUM | 11px": [
-    "phase1-reveal"
-   ],
-   "tiny | div.p1r-arch-eyebrow | YOUR EMERGING PATTERN | 10px": [
-    "phase1-reveal"
-   ],
-   "tiny | div.ctr-eyebrow | YOUR CHART | 10px": [
-    "phase1-reveal"
-   ],
-   "tiny | strong | STRENGTHS | 10px": [
-    "phase1-reveal"
-   ],
-   "tiny | strong | RISKS | 10px": [
-    "phase1-reveal"
-   ],
-   "tiny | strong | RECOMMENDED ACTIONS | 10px": [
-    "phase1-reveal"
-   ],
-   "tiny | div.ctr-source | Based on: House 10 · Gemini · sun · House 10 · Gemini · mercury · Hous | 10px": [
-    "phase1-reveal"
-   ],
-   "contrast | div.ctr-source | Based on: House 10 · Gemini · sun · House 10 · Gemini · mercury · Hous | 3.60:1 at 10px": [
-    "phase1-reveal"
-   ],
-   "tiny | span.ctr-confidence-label | HOW ACCURATE IS THIS? | 10px": [
-    "phase1-reveal"
-   ],
-   "tiny | button.ctr-confidence-btn | VERY ACCURATE | 11px": [
-    "phase1-reveal"
-   ],
-   "tiny | button.ctr-confidence-btn | MOSTLY ACCURATE | 11px": [
-    "phase1-reveal"
-   ],
-   "tiny | button.ctr-confidence-btn | SOMEWHAT ACCURATE | 11px": [
-    "phase1-reveal"
-   ],
-   "tiny | button.ctr-confidence-btn | NOT ACCURATE | 11px": [
-    "phase1-reveal"
-   ],
-   "contrast | div.ctr-eyebrow | YOUR CHART | 4.38:1 at 10px": [
-    "phase1-reveal"
-   ],
-   "contrast | div.ctr-translation | \"You are not here to be flashy. You are here to become formidable.\" | 4.24:1 at 14px": [
-    "phase1-reveal"
-   ],
-   "contrast | strong | STRENGTHS | 4.38:1 at 10px": [
-    "phase1-reveal"
-   ],
-   "contrast | strong | RISKS | 4.38:1 at 10px": [
-    "phase1-reveal"
-   ],
-   "contrast | strong | RECOMMENDED ACTIONS | 4.38:1 at 10px": [
-    "phase1-reveal"
-   ],
-   "tiny | div.ctr-source | Based on: House 1 · Virgo · ascendant · House 1 · Virgo · detachment p | 10px": [
-    "phase1-reveal"
-   ],
-   "contrast | div.ctr-source | Based on: House 1 · Virgo · ascendant · House 1 · Virgo · detachment p | 2.59:1 at 10px": [
-    "phase1-reveal"
-   ],
-   "contrast | div.ctr-translation | \"Your money follows your clarity. Sharpen the thinking, ship the outpu | 4.24:1 at 14px": [
-    "phase1-reveal"
-   ],
-   "tiny | div.ctr-source | Based on: House 11 · Cancer · mars · House 2 · Libra · jupiter | 10px": [
-    "phase1-reveal"
-   ],
-   "contrast | div.ctr-source | Based on: House 11 · Cancer · mars · House 2 · Libra · jupiter | 2.59:1 at 10px": [
-    "phase1-reveal"
-   ],
-   "tiny | button#p1r-expand-btn | VIEW FULL ORIGIN REPORT | 10px": [
+   "contrast | div.ctr-source | Based on: House 11 · Cancer · mars · House 2 · Libra · jupiter | 4.24:1 at 12px": [
     "phase1-reveal"
    ],
    "tiny | span | YOUR ANSWERS HERE SHAPE THE NEXT STEP | 11px": [
     "phase1-reveal"
    ],
-   "tiny | div#rc-counter | RECONFIRM 1 OF 3 | 11px": [
-    "reconfirm"
-   ],
-   "tiny | div#rc-counter | RECONFIRM 2 OF 3 | 11px": [
-    "reconfirm"
-   ],
-   "tiny | div#rc-counter | RECONFIRM 3 OF 3 | 11px": [
-    "reconfirm"
-   ],
-   "tiny | span.pi-step.done | MAPPED | 10px": [
+   "tiny | span.pi-step.done | MAPPED | 11px": [
     "phase2",
     "assessment"
    ],
-   "contrast | span.pi-step.done | MAPPED | 2.14:1 at 10px": [
-    "phase2",
-    "assessment"
-   ],
-   "tiny | span.pi-step.active | ALIGNING | 10px": [
+   "tiny | span.pi-step.active | ALIGNING | 11px": [
     "phase2"
    ],
-   "tiny | span.pi-step | REVEALING | 10px": [
+   "tiny | span.pi-step | REVEALING | 11px": [
     "phase2"
    ],
-   "contrast | span.pi-step | REVEALING | 1.53:1 at 10px": [
+   "contrast | span.pi-step | REVEALING | 3.99:1 at 11px": [
     "phase2"
    ],
-   "tiny | div#p2-status | EIGHT SHORT QUESTIONS | 11px": [
-    "phase2"
-   ],
-   "tiny | span.pi-step.done | ALIGNED | 10px": [
+   "tiny | span.pi-step.done | ALIGNED | 11px": [
     "assessment"
    ],
-   "contrast | span.pi-step.done | ALIGNED | 2.14:1 at 10px": [
+   "tiny | span#pi-revealing | REVEALING | 11px": [
     "assessment"
    ],
-   "tiny | span#pi-revealing | REVEALING | 10px": [
+   "tiny | span#pi-chasing | CHASING | 11px": [
     "assessment"
    ],
-   "tiny | span#pi-chasing | CHASING | 10px": [
+   "contrast | span#pi-chasing | CHASING | 3.99:1 at 11px": [
     "assessment"
    ],
-   "contrast | span#pi-chasing | CHASING | 1.53:1 at 10px": [
-    "assessment"
+   "tiny | div.reveal-label | YOUR PRIMARY ARCHETYPE | 11px": [
+    "reveal"
    ],
-   "tiny | div#q-counter | PROMPT 1 OF 8 | 11px": [
-    "assessment"
+   "ghost | p#reveal-essence | You see what isn’t there yet. You will keep it unfinished forever rath | opacity 0.00": [
+    "reveal"
    ],
-   "tiny | span | SUGGESTED CAP: 80 WORDS | 11px": [
-    "assessment"
+   "tiny | div.reveal-meta-label | SECONDARY | 10px": [
+    "reveal"
    ],
-   "tiny | span#q-wordcount | 0 WORDS | 11px": [
-    "assessment"
+   "ghost | div.reveal-meta-label | SECONDARY | opacity 0.00": [
+    "reveal"
    ],
-   "contrast | button#q-submit | CONTINUE | 3.31:1 at 12px": [
-    "assessment"
+   "ghost | div#reveal-secondary | The Sage | opacity 0.00": [
+    "reveal"
    ],
-   "inputzoom | textarea#q-textarea | Type, or tap the mic and talk. Short and honest beats long and polishe | 15px": [
-    "assessment"
+   "tiny | div.reveal-meta-label | SHADOW | 10px": [
+    "reveal"
    ],
-   "tiny | div#q-counter | PROMPT 2 OF 8 | 11px": [
-    "assessment"
+   "ghost | div.reveal-meta-label | SHADOW | opacity 0.00": [
+    "reveal"
    ],
-   "tiny | div#q-counter | PROMPT 3 OF 8 | 11px": [
-    "assessment"
+   "ghost | div#reveal-shadow | The Perfectionist | opacity 0.00": [
+    "reveal"
    ],
-   "tiny | span | SUGGESTED CAP: 60 WORDS | 11px": [
-    "assessment"
+   "tiny | div.reveal-meta-label | PATHWAY | 10px": [
+    "reveal"
    ],
-   "tiny | div#q-counter | PROMPT 4 OF 8 | 11px": [
-    "assessment"
+   "ghost | div.reveal-meta-label | PATHWAY | opacity 0.00": [
+    "reveal"
    ],
-   "tiny | span | SUGGESTED CAP: 70 WORDS | 11px": [
-    "assessment"
+   "ghost | div#reveal-pathway-name | The Maker | opacity 0.00": [
+    "reveal"
    ],
-   "tiny | div#q-counter | PROMPT 5 OF 8 | 11px": [
-    "assessment"
+   "ghost | p#reveal-pathway | \"To bring something real into a world full of noise.\" | opacity 0.00": [
+    "reveal"
    ],
-   "tiny | div#q-counter | PROMPT 6 OF 8 | 11px": [
-    "assessment"
+   "tiny | div.reveal-meta-label | YOUR PHILOSOPHY OF GREATNESS | 10px": [
+    "reveal"
    ],
-   "tiny | span | SUGGESTED CAP: 50 WORDS | 11px": [
-    "assessment"
+   "ghost | div.reveal-meta-label | YOUR PHILOSOPHY OF GREATNESS | opacity 0.00": [
+    "reveal"
    ],
-   "tiny | div#q-counter | PROMPT 7 OF 8 | 11px": [
-    "assessment"
+   "ghost | h2#reveal-phil-headline | Your philosophy of greatness: The Effortless. | opacity 0.00": [
+    "reveal"
    ],
-   "tiny | div#q-counter | PROMPT 8 OF 8 | 11px": [
-    "assessment"
+   "ghost | p#reveal-phil-body | Power without strain. The great person moves with the grain of things  | opacity 0.00": [
+    "reveal"
    ],
-   "contrast | button#q-submit | SUBMIT & REVEAL | 3.31:1 at 12px": [
-    "assessment"
+   "ghost | span | “He who knows other men is discerning; he who knows himself is intelli | opacity 0.00": [
+    "reveal"
    ],
-   "contrast | span#pi-revealing | REVEALING | 2.14:1 at 10px": [
-    "assessment"
+   "tiny | cite | Laozi, Tao Te Ching, Ch. 33, trans. James Legge | 11px": [
+    "reveal"
    ],
-   "tiny | div#q-counter | LAST PART | 11px": [
-    "assessment"
+   "ghost | cite | Laozi, Tao Te Ching, Ch. 33, trans. James Legge | opacity 0.00": [
+    "reveal"
    ],
-   "tiny | div#q-counter | CHOICE 1 OF 20 | 11px": [
-    "assessment"
+   "ghost | p#reveal-phil-shadow | Where it breaks: Passivity dressed as wisdom: drifting, not deciding,  | opacity 0.00": [
+    "reveal"
    ],
-   "tiny | div#q-counter | CHOICE 2 OF 20 | 11px": [
-    "assessment"
+   "ghost | p#reveal-phil-practice | This week: Pick the goal you are forcing hardest; find one obstacle yo | opacity 0.00": [
+    "reveal"
    ],
-   "tiny | div#q-counter | CHOICE 3 OF 20 | 11px": [
-    "assessment"
+   "tiny | div.reveal-phil-brand | ALT. EGO: CHASING GREATNESS | 10px": [
+    "reveal"
    ],
-   "tiny | div#q-counter | CHOICE 4 OF 20 | 11px": [
-    "assessment"
+   "ghost | div.reveal-phil-brand | ALT. EGO: CHASING GREATNESS | opacity 0.00": [
+    "reveal"
    ],
-   "tiny | div#q-counter | CHOICE 5 OF 20 | 11px": [
-    "assessment"
-   ],
-   "tiny | div#q-counter | CHOICE 6 OF 20 | 11px": [
-    "assessment"
-   ],
-   "tiny | div#q-counter | CHOICE 7 OF 20 | 11px": [
-    "assessment"
-   ],
-   "tiny | div#q-counter | CHOICE 8 OF 20 | 11px": [
-    "assessment"
-   ],
-   "tiny | div#q-counter | CHOICE 9 OF 20 | 11px": [
-    "assessment"
-   ],
-   "tiny | div#q-counter | CHOICE 10 OF 20 | 11px": [
-    "assessment"
-   ],
-   "tiny | div#q-counter | CHOICE 11 OF 20 | 11px": [
-    "assessment"
-   ],
-   "tiny | div#q-counter | CHOICE 12 OF 20 | 11px": [
-    "assessment"
-   ],
-   "tiny | div#q-counter | CHOICE 13 OF 20 | 11px": [
-    "assessment"
-   ],
-   "tiny | div#q-counter | CHOICE 14 OF 20 | 11px": [
-    "assessment"
-   ],
-   "tiny | div#q-counter | CHOICE 15 OF 20 | 11px": [
-    "assessment"
+   "ghost | button.btn-primary | ENTER YOUR WORLDS | opacity 0.00": [
+    "reveal"
    ]
   }
  },
  "iphone13-webkit": {
-  "screens": 32,
+  "screens": 39,
   "issues": {
-   "tiny | div.brand-tagline | KNOW YOURSELF · BUILD YOURSELF · PROVE YOURSELF | 11px": [
+   "overlap | button.begin-btn | BEGIN INITIATION | under div.ae-fb-tab by 29x11px": [
     "entry"
    ],
-   "tiny | div.entry-meta | ABOUT 20 MINUTES | 10px": [
-    "entry"
-   ],
-   "tiny | div.q-counter | ORIGIN INTAKE · PHASE 1 | 11px": [
+   "overlap | button.begin-btn | SEE MY CHART | under div.ae-fb-tab by 16x13px": [
     "intake"
    ],
-   "tiny | span | FULL NAME | 11px": [
+   "overlap | button.geo-item | FLORENCE, INDIANA, UNITED STATES AMERICA/INDIANA/VEVAY | under div.ae-fb-tab by 61x35px": [
     "intake"
    ],
-   "tiny | span | DATE OF BIRTH | 11px": [
-    "intake"
-   ],
-   "tiny | span | TIME OF BIRTH (24H) | 11px": [
-    "intake"
-   ],
-   "tiny | span | TIME CONFIDENCE | 11px": [
-    "intake"
-   ],
-   "tiny | span | BIRTHPLACE (CITY, COUNTRY) | 11px": [
-    "intake"
-   ],
-   "tiny | div.geo-hint | Pick your city from the list. We use its exact coordinates and time zo | 11px": [
-    "intake"
-   ],
-   "tiny | span | GENDER | 11px": [
-    "intake"
-   ],
-   "tiny | div.entry-meta | SAVED PRIVATELY TO YOUR ACCOUNT | 10px": [
-    "intake"
-   ],
-   "inputzoom | input |  | 15px": [
-    "intake"
-   ],
-   "inputzoom | select | approximate | 15px": [
-    "intake"
-   ],
-   "inputzoom | input#rawPlaceText | Start typing a city… | 15px": [
-    "intake"
-   ],
-   "inputzoom | select |  | 15px": [
-    "intake"
-   ],
-   "tiny | span.geo-item-name | NEW YORK, NEW YORK, UNITED STATES | 11px": [
-    "intake"
-   ],
-   "tiny | span.geo-item-tz | AMERICA/NEW_YORK | 11px": [
-    "intake"
-   ],
-   "tiny | span.geo-item-name | YORK, NEBRASKA, UNITED STATES | 11px": [
-    "intake"
-   ],
-   "tiny | span.geo-item-tz | AMERICA/CHICAGO | 11px": [
-    "intake"
-   ],
-   "tiny | span.geo-item-name | FLORENCE, INDIANA, UNITED STATES | 11px": [
-    "intake"
-   ],
-   "tiny | span.geo-item-tz | AMERICA/INDIANA/VEVAY | 11px": [
-    "intake"
-   ],
-   "tiny | span.geo-item-name | NEW YORK, ENGLAND, UNITED KINGDOM | 11px": [
-    "intake"
-   ],
-   "tiny | span.geo-item-tz | EUROPE/LONDON | 11px": [
-    "intake"
-   ],
-   "tiny | span.geo-item-name | NEW YORK, SAINT ANN PARISH, JAMAICA | 11px": [
-    "intake"
-   ],
-   "tiny | span.geo-item-tz | AMERICA/JAMAICA | 11px": [
-    "intake"
-   ],
-   "inputzoom | input | Test User | 15px": [
-    "intake"
-   ],
-   "inputzoom | input | 2006-06-15 | 15px": [
-    "intake"
-   ],
-   "inputzoom | input | 14:30 | 15px": [
-    "intake"
-   ],
-   "inputzoom | input#rawPlaceText | New York | 15px": [
+   "overlap | button.geo-item | NEW YORK, ENGLAND, UNITED KINGDOM EUROPE/LONDON | under div.ae-fb-tab by 61x6px": [
     "intake"
    ],
    "fwd | button.begin-btn | SEE MY CHART | covered by span.geo-item-name": [
     "intake"
    ],
-   "tiny | div.phase1-reveal-eyebrow | YOUR ORIGIN REPORT | 10px": [
+   "contrast | div.ctr-source | Based on: House 1 · Virgo · ascendant · House 1 · Virgo · detachment p | 4.24:1 at 12px": [
     "phase1-reveal"
    ],
-   "tiny | div#p1r-confidence | CHART SOURCE: CALCULATED FROM REAL PLANETARY POSITIONS · SIDEREAL / WH | 11px": [
-    "phase1-reveal"
-   ],
-   "tiny | span#p1r-source | CALCULATED FROM REAL PLANETARY POSITIONS · SIDEREAL / WHOLE SIGN | 11px": [
-    "phase1-reveal"
-   ],
-   "tiny | span#p1r-conf-asc | MEDIUM | 11px": [
-    "phase1-reveal"
-   ],
-   "tiny | div.p1r-arch-eyebrow | YOUR EMERGING PATTERN | 10px": [
-    "phase1-reveal"
-   ],
-   "tiny | div.ctr-eyebrow | YOUR CHART | 10px": [
-    "phase1-reveal"
-   ],
-   "tiny | strong | STRENGTHS | 10px": [
-    "phase1-reveal"
-   ],
-   "tiny | strong | RISKS | 10px": [
-    "phase1-reveal"
-   ],
-   "tiny | strong | RECOMMENDED ACTIONS | 10px": [
-    "phase1-reveal"
-   ],
-   "tiny | div.ctr-source | Based on: House 10 · Gemini · sun · House 10 · Gemini · mercury · Hous | 10px": [
-    "phase1-reveal"
-   ],
-   "contrast | div.ctr-source | Based on: House 10 · Gemini · sun · House 10 · Gemini · mercury · Hous | 3.60:1 at 10px": [
-    "phase1-reveal"
-   ],
-   "tiny | span.ctr-confidence-label | HOW ACCURATE IS THIS? | 10px": [
-    "phase1-reveal"
-   ],
-   "tiny | button.ctr-confidence-btn | VERY ACCURATE | 11px": [
-    "phase1-reveal"
-   ],
-   "tiny | button.ctr-confidence-btn | MOSTLY ACCURATE | 11px": [
-    "phase1-reveal"
-   ],
-   "tiny | button.ctr-confidence-btn | SOMEWHAT ACCURATE | 11px": [
-    "phase1-reveal"
-   ],
-   "tiny | button.ctr-confidence-btn | NOT ACCURATE | 11px": [
-    "phase1-reveal"
-   ],
-   "contrast | div.ctr-eyebrow | YOUR CHART | 4.38:1 at 10px": [
-    "phase1-reveal"
-   ],
-   "contrast | div.ctr-translation | \"You are not here to be flashy. You are here to become formidable.\" | 4.24:1 at 14px": [
-    "phase1-reveal"
-   ],
-   "contrast | strong | STRENGTHS | 4.38:1 at 10px": [
-    "phase1-reveal"
-   ],
-   "contrast | strong | RISKS | 4.38:1 at 10px": [
-    "phase1-reveal"
-   ],
-   "contrast | strong | RECOMMENDED ACTIONS | 4.38:1 at 10px": [
-    "phase1-reveal"
-   ],
-   "tiny | div.ctr-source | Based on: House 1 · Virgo · ascendant · House 1 · Virgo · detachment p | 10px": [
-    "phase1-reveal"
-   ],
-   "contrast | div.ctr-source | Based on: House 1 · Virgo · ascendant · House 1 · Virgo · detachment p | 2.59:1 at 10px": [
-    "phase1-reveal"
-   ],
-   "contrast | div.ctr-translation | \"Your money follows your clarity. Sharpen the thinking, ship the outpu | 4.24:1 at 14px": [
-    "phase1-reveal"
-   ],
-   "tiny | div.ctr-source | Based on: House 11 · Cancer · mars · House 2 · Libra · jupiter | 10px": [
-    "phase1-reveal"
-   ],
-   "contrast | div.ctr-source | Based on: House 11 · Cancer · mars · House 2 · Libra · jupiter | 2.59:1 at 10px": [
-    "phase1-reveal"
-   ],
-   "tiny | button#p1r-expand-btn | VIEW FULL ORIGIN REPORT | 10px": [
+   "contrast | div.ctr-source | Based on: House 11 · Cancer · mars · House 2 · Libra · jupiter | 4.24:1 at 12px": [
     "phase1-reveal"
    ],
    "tiny | span | YOUR ANSWERS HERE SHAPE THE NEXT STEP | 11px": [
     "phase1-reveal"
    ],
-   "tiny | div#rc-counter | RECONFIRM 1 OF 3 | 11px": [
+   "overlap | div.ctr-translation | \"You are not here to be flashy. You are here to become formidable.\" | under div.ae-fb-tab by 33x6px": [
+    "phase1-reveal"
+   ],
+   "overlap | strong | RISKS | under div.ae-fb-tab by 33x19px": [
+    "phase1-reveal"
+   ],
+   "overlap | button.reconfirm-opt | NOT YET | under div.ae-fb-tab by 62x3px": [
     "reconfirm"
    ],
-   "tiny | div#rc-counter | RECONFIRM 2 OF 3 | 11px": [
-    "reconfirm"
-   ],
-   "tiny | div#rc-counter | RECONFIRM 3 OF 3 | 11px": [
-    "reconfirm"
-   ],
-   "tiny | span.pi-step.done | MAPPED | 10px": [
+   "tiny | span.pi-step.done | MAPPED | 11px": [
     "phase2",
     "assessment"
    ],
-   "contrast | span.pi-step.done | MAPPED | 2.14:1 at 10px": [
-    "phase2",
-    "assessment"
-   ],
-   "tiny | span.pi-step.active | ALIGNING | 10px": [
+   "tiny | span.pi-step.active | ALIGNING | 11px": [
     "phase2"
    ],
-   "tiny | span.pi-step | REVEALING | 10px": [
+   "tiny | span.pi-step | REVEALING | 11px": [
     "phase2"
    ],
-   "contrast | span.pi-step | REVEALING | 1.53:1 at 10px": [
+   "contrast | span.pi-step | REVEALING | 3.99:1 at 11px": [
     "phase2"
    ],
-   "tiny | div#p2-status | THEN TWENTY QUICK CHOICES | 11px": [
-    "phase2"
-   ],
-   "contrast | div#p2-status | THEN TWENTY QUICK CHOICES | 2.60:1 at 11px": [
-    "phase2"
-   ],
-   "tiny | span.pi-step.done | ALIGNED | 10px": [
+   "tiny | span.pi-step.done | ALIGNED | 11px": [
     "assessment"
    ],
-   "contrast | span.pi-step.done | ALIGNED | 2.14:1 at 10px": [
+   "tiny | span#pi-revealing | REVEALING | 11px": [
     "assessment"
    ],
-   "tiny | span#pi-revealing | REVEALING | 10px": [
+   "tiny | span#pi-chasing | CHASING | 11px": [
     "assessment"
    ],
-   "tiny | span#pi-chasing | CHASING | 10px": [
+   "contrast | span#pi-chasing | CHASING | 3.99:1 at 11px": [
     "assessment"
    ],
-   "contrast | span#pi-chasing | CHASING | 1.53:1 at 10px": [
+   "overlap | textarea#q-textarea | Type, or tap the mic and talk. Short and honest beats long and polishe | under div.ae-fb-tab by 62x11px": [
     "assessment"
    ],
-   "tiny | div#q-counter | PROMPT 1 OF 8 | 11px": [
+   "overlap | button.q-mic-btn.unsupported |  | under div.ae-fb-tab by 48x6px": [
     "assessment"
    ],
-   "tiny | span | SUGGESTED CAP: 80 WORDS | 11px": [
+   "overlap | button#q-submit | CONTINUE | under div.ae-fb-tab by 62x7px": [
     "assessment"
    ],
-   "tiny | span#q-wordcount | 0 WORDS | 11px": [
+   "overlap | button#q-submit | CONTINUE | under div.ae-fb-tab by 62x10px": [
     "assessment"
    ],
-   "contrast | button#q-submit | CONTINUE | 3.31:1 at 12px": [
+   "overlap | span#q-wordcount | 0 WORDS | under div.ae-fb-tab by 62x19px": [
     "assessment"
    ],
-   "inputzoom | textarea#q-textarea | Type, or tap the mic and talk. Short and honest beats long and polishe | 15px": [
+   "overlap | button#q-submit | SUBMIT & REVEAL | under div.ae-fb-tab by 62x41px": [
     "assessment"
    ],
-   "tiny | div#q-counter | PROMPT 2 OF 8 | 11px": [
+   "overlap | button.q-option | Call my people. A loss is lighter when it's shared. | under div.ae-fb-tab by 62x28px": [
     "assessment"
    ],
-   "tiny | div#q-counter | PROMPT 3 OF 8 | 11px": [
+   "overlap | button.q-option | Being the person everyone around you can count on, always. | under div.ae-fb-tab by 62x17px": [
     "assessment"
    ],
-   "tiny | span | SUGGESTED CAP: 60 WORDS | 11px": [
+   "overlap | button.q-option | Check whether my gut is wisdom or just my ego defending itself. | under div.ae-fb-tab by 62x8px": [
     "assessment"
    ],
-   "tiny | div#q-counter | PROMPT 4 OF 8 | 11px": [
+   "overlap | button.q-option | No. I'd know, and that's who I would start becoming. | under div.ae-fb-tab by 62x30px": [
     "assessment"
    ],
-   "tiny | span | SUGGESTED CAP: 70 WORDS | 11px": [
+   "overlap | button.q-option | Simple, unhurried, good friends, no drama. | under div.ae-fb-tab by 62x8px": [
     "assessment"
    ],
-   "tiny | div#q-counter | PROMPT 5 OF 8 | 11px": [
+   "overlap | button.q-option | Keep doing my part well and accept whatever comes of it. | under div.ae-fb-tab by 62x8px": [
     "assessment"
    ],
-   "tiny | div#q-counter | PROMPT 6 OF 8 | 11px": [
+   "overlap | button.q-option | Ask what in me it hit. The sting usually points somewhere true. | under div.ae-fb-tab by 62x30px": [
     "assessment"
    ],
-   "tiny | span | SUGGESTED CAP: 50 WORDS | 11px": [
+   "overlap | button.q-option | You are what you choose, especially when choosing is hard. | under div.ae-fb-tab by 62x8px": [
     "assessment"
    ],
-   "tiny | div#q-counter | PROMPT 7 OF 8 | 11px": [
+   "overlap | button.q-option | Nothing important. I'd spend it on time, health and friends. | under div.ae-fb-tab by 62x41px": [
     "assessment"
    ],
-   "tiny | div#q-counter | PROMPT 8 OF 8 | 11px": [
+   "overlap | button.q-option | Small lie, real friend. I cover. | under div.ae-fb-tab by 62x8px": [
     "assessment"
    ],
-   "contrast | button#q-submit | SUBMIT & REVEAL | 3.31:1 at 12px": [
+   "overlap | button.q-option | Learn from masters and practise their forms until they become mine. | under div.ae-fb-tab by 62x8px": [
     "assessment"
    ],
-   "contrast | span#pi-revealing | REVEALING | 2.14:1 at 10px": [
+   "overlap | button.q-option | Living a life that was never really mine. | under div.ae-fb-tab by 62x8px": [
     "assessment"
    ],
-   "tiny | div#q-counter | LAST PART | 11px": [
+   "overlap | button.q-option | What I'm going to build next. | under div.ae-fb-tab by 62x8px": [
     "assessment"
    ],
-   "tiny | div#q-counter | CHOICE 1 OF 20 | 11px": [
+   "overlap | button.q-phil-link | Skip the rest | under div.ae-fb-tab by 62x5px": [
     "assessment"
    ],
-   "tiny | div#q-counter | CHOICE 2 OF 20 | 11px": [
+   "overlap | button.q-option | Take it seriously. Mentors see what I can't see yet. | under div.ae-fb-tab by 62x35px": [
     "assessment"
    ],
-   "tiny | div#q-counter | CHOICE 3 OF 20 | 11px": [
+   "overlap | button.q-option | Craving: always wanting the next thing. | under div.ae-fb-tab by 62x8px": [
     "assessment"
    ],
-   "tiny | div#q-counter | CHOICE 4 OF 20 | 11px": [
+   "overlap | button.q-option | Quiet. Curious what's next, but in no rush. | under div.ae-fb-tab by 62x41px": [
     "assessment"
    ],
-   "tiny | div#q-counter | CHOICE 5 OF 20 | 11px": [
+   "overlap | button.q-option | Because their suffering isn't separate from mine. | under div.ae-fb-tab by 62x41px": [
     "assessment"
    ],
-   "tiny | div#q-counter | CHOICE 6 OF 20 | 11px": [
+   "overlap | button.q-option | One hard rule I never break, not even once. | under div.ae-fb-tab by 62x8px": [
     "assessment"
    ],
-   "tiny | div#q-counter | CHOICE 7 OF 20 | 11px": [
+   "overlap | button.q-option | Ask what I'd want every person in my position to do. | under div.ae-fb-tab by 62x30px": [
     "assessment"
    ],
-   "tiny | div#q-counter | CHOICE 8 OF 20 | 11px": [
+   "overlap | button.q-option | “You became who you said you would.” | under div.ae-fb-tab by 62x8px": [
     "assessment"
    ],
-   "tiny | div#q-counter | CHOICE 9 OF 20 | 11px": [
-    "assessment"
+   "tiny | div.reveal-label | YOUR PRIMARY ARCHETYPE | 11px": [
+    "reveal"
    ],
-   "tiny | div#q-counter | CHOICE 10 OF 20 | 11px": [
-    "assessment"
+   "tiny | div.reveal-meta-label | SECONDARY | 10px": [
+    "reveal"
    ],
-   "tiny | div#q-counter | CHOICE 11 OF 20 | 11px": [
-    "assessment"
+   "ghost | div.reveal-meta-label | SECONDARY | opacity 0.12": [
+    "reveal"
    ],
-   "tiny | div#q-counter | CHOICE 12 OF 20 | 11px": [
-    "assessment"
+   "ghost | div#reveal-secondary | The Sage | opacity 0.12": [
+    "reveal"
    ],
-   "tiny | div#q-counter | CHOICE 13 OF 20 | 11px": [
-    "assessment"
+   "tiny | div.reveal-meta-label | SHADOW | 10px": [
+    "reveal"
    ],
-   "tiny | div#q-counter | CHOICE 14 OF 20 | 11px": [
-    "assessment"
+   "ghost | div.reveal-meta-label | SHADOW | opacity 0.12": [
+    "reveal"
    ],
-   "tiny | div#q-counter | CHOICE 15 OF 20 | 11px": [
-    "assessment"
+   "ghost | div#reveal-shadow | The Perfectionist | opacity 0.12": [
+    "reveal"
+   ],
+   "tiny | div.reveal-meta-label | PATHWAY | 10px": [
+    "reveal"
+   ],
+   "ghost | div.reveal-meta-label | PATHWAY | opacity 0.12": [
+    "reveal"
+   ],
+   "ghost | div#reveal-pathway-name | The Maker | opacity 0.12": [
+    "reveal"
+   ],
+   "ghost | p#reveal-pathway | \"To bring something real into a world full of noise.\" | opacity 0.00": [
+    "reveal"
+   ],
+   "tiny | div.reveal-meta-label | YOUR PHILOSOPHY OF GREATNESS | 10px": [
+    "reveal"
+   ],
+   "ghost | div.reveal-meta-label | YOUR PHILOSOPHY OF GREATNESS | opacity 0.00": [
+    "reveal"
+   ],
+   "ghost | h2#reveal-phil-headline | Your philosophy of greatness: The Awake. | opacity 0.00": [
+    "reveal"
+   ],
+   "ghost | p#reveal-phil-body | Self-conquest. The great person has mastered their own reactions, whic | opacity 0.00": [
+    "reveal"
+   ],
+   "ghost | span | “All that we are is the result of what we have thought: it is founded  | opacity 0.00": [
+    "reveal"
+   ],
+   "tiny | cite | The Buddha (attrib.), Dhammapada, Verse 1, trans. F. Max Müller | 11px": [
+    "reveal"
+   ],
+   "ghost | cite | The Buddha (attrib.), Dhammapada, Verse 1, trans. F. Max Müller | opacity 0.00": [
+    "reveal"
+   ],
+   "ghost | p#reveal-phil-shadow | Where it breaks: Spiritual bypassing: using calm to avoid conflict, am | opacity 0.00": [
+    "reveal"
+   ],
+   "ghost | p#reveal-phil-practice | This week: Ten minutes of breath-counting daily; log the first craving | opacity 0.00": [
+    "reveal"
+   ],
+   "tiny | div.reveal-phil-brand | ALT. EGO: CHASING GREATNESS | 10px": [
+    "reveal"
+   ],
+   "ghost | div.reveal-phil-brand | ALT. EGO: CHASING GREATNESS | opacity 0.00": [
+    "reveal"
+   ],
+   "ghost | button.btn-primary | ENTER YOUR WORLDS | opacity 0.00": [
+    "reveal"
+   ],
+   "overlap | p#reveal-phil-practice | This week: Ten minutes of breath-counting daily; log the first craving | under div.ae-fb-tab by 37x23px": [
+    "reveal"
+   ],
+   "overlap | div.reveal-phil-brand | ALT. EGO: CHASING GREATNESS | under div.ae-fb-tab by 37x4px": [
+    "reveal"
    ]
   }
  }

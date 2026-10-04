@@ -21,10 +21,10 @@ email_pattern_basis: ""
 linkedin: ""
 phone: ""
 inbox: ""
-channel: unspecified
-channel_source: ""
-channel_verified: none
-channel_checked: ""
+channel: linkedin
+channel_source: "Kenneth: existing LinkedIn message thread, 2026-10-04"
+channel_verified: verified
+channel_checked: 2026-10-04
 source_urls: []
 ---
 
@@ -65,3 +65,4 @@ Recorded from Kenneth's words only: name, seat, firm, and that they spoke on 202
 
 - 2026-10-04 — Conversation with Kenneth. Added to the CRM on Kenneth's instruction.
 - 2026-10-04 — Kenneth confirmed: junior, cold message converted, open offer to ask any questions. Next touch set 2026-11-01.
+- 2026-10-04 — Channel confirmed by Kenneth: LinkedIn. The thread already exists; the next touch is a reply in that thread, not a new connection note. Profile URL not yet recorded.
