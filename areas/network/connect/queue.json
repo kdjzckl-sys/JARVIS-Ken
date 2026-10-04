@@ -1,6 +1,6 @@
 {
  "date": "2026-10-04",
- "generated": "2026-10-04T00:09:24",
+ "generated": "2026-10-04T13:31:15",
  "moves": [
   {
    "id": "john-novak",
@@ -78,17 +78,17 @@
    "open_draft": true
   },
   {
-   "id": "li:bianca-sanchez",
-   "name": "Bianca Sanchez",
+   "id": "li:malik-olayiwola",
+   "name": "Malik Olayiwola",
    "firm": "JPMorganChase",
-   "role": "Analyst",
+   "role": "Middle Market Banking and Specialized Industries Analyst",
    "tier": "analyst",
    "lane": "finance",
    "rung": "connected",
    "move": "linkedin_note",
    "do": "Hand-sent LinkedIn message, under 60 words, one question about their seat.",
    "owner": "extro",
-   "evidence": "LinkedIn 1st-degree since 09 Jan 2026; NEVER-MESSAGED",
+   "evidence": "LinkedIn 1st-degree since 10 Jan 2026; NEVER-MESSAGED",
    "hooks": [
     "knows someone at JPMorganChase (anthony-rizzo, daniel-rossi, li:grayson-stier) - a question to them, not an intro"
    ],
@@ -97,38 +97,40 @@
    "open_draft": false
   },
   {
-   "id": "li:bryan-liu",
-   "name": "Bryan Liu",
-   "firm": "JPMorganChase",
-   "role": "incoming summer analyst",
-   "tier": "analyst",
-   "lane": "finance",
-   "rung": "connected",
-   "move": "linkedin_note",
-   "do": "Hand-sent LinkedIn message, under 60 words, one question about their seat.",
-   "owner": "extro",
-   "evidence": "LinkedIn 1st-degree since 24 Mar 2026; NEVER-MESSAGED",
-   "hooks": [
-    "knows someone at JPMorganChase (anthony-rizzo, daniel-rossi, li:grayson-stier) - a question to them, not an intro"
-   ],
-   "gives": [],
-   "in_crm": false,
-   "open_draft": false
-  },
-  {
-   "id": "li:daniel-hoffman",
-   "name": "Daniel Hoffman",
+   "id": "li:michael-carswell",
+   "name": "Michael Carswell",
    "firm": "Morgan Stanley",
-   "role": "Registered Client Relationship Analyst",
+   "role": "Corporate Treasury Analyst",
    "tier": "analyst",
    "lane": "finance",
    "rung": "connected",
    "move": "linkedin_note",
-   "do": "Hand-sent LinkedIn message, under 60 words, one question about their seat.",
+   "do": "Hand-sent LinkedIn message, under 60 words, one question about their seat. Lead with the FOMC reaction-function engine (36y walk-forward, ordered logit).",
    "owner": "extro",
-   "evidence": "LinkedIn 1st-degree since 12 Mar 2026; SENT-NO-REPLY (1 msgs)",
+   "evidence": "LinkedIn 1st-degree since 06 May 2026; SENT-NO-REPLY (1 msgs)",
    "hooks": [
     "knows someone at Morgan Stanley (li:michelle-tong) - a question to them, not an intro"
+   ],
+   "gives": [
+    "fomc"
+   ],
+   "in_crm": false,
+   "open_draft": false
+  },
+  {
+   "id": "li:michael-waldron",
+   "name": "Michael Waldron",
+   "firm": "JPMorganChase",
+   "role": "Competitive Intelligence Insights Team - CADP Analyst",
+   "tier": "analyst",
+   "lane": "finance",
+   "rung": "connected",
+   "move": "linkedin_note",
+   "do": "Hand-sent LinkedIn message, under 60 words, one question about their seat.",
+   "owner": "extro",
+   "evidence": "LinkedIn 1st-degree since 10 Sep 2025; NEVER-MESSAGED",
+   "hooks": [
+    "knows someone at JPMorganChase (anthony-rizzo, daniel-rossi, li:grayson-stier) - a question to them, not an intro"
    ],
    "gives": [],
    "in_crm": false,

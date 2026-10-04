@@ -270,3 +270,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-10-04 06:36] bugatti-weekly: dispatch BLOCKED — Agent(bugatti) denied by cliArg permission rule in the scheduled run. Watchlist untouched; top entry Habit Doom (Anti-Cheat) still queued (16 uncommented, lifetime 31/50). Check the bugatti-weekly task's --disallowedTools/permission args.
 [2026-10-04 02:44] lambo ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\lambo\2026-10-04T02-40-37.log) (turns=14, cost=$1.1746)
 [2026-10-04 02:50] hunter FAILED — API max_turns: max_turns
+- [2026-10-04 13:31] feed-puller dropped 5 new clipping(s) into the triage queue
