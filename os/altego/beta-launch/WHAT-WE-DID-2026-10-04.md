@@ -22,7 +22,7 @@ Branch: beta/friends-2026-10-05 (Alt.-Ego- repo). Render service: altego-backend
 
 1. Send the link to friends (by hand).
 2. Render: Settings -> Auto-Deploy -> On Commit. Pushes do NOT deploy on their own right now; until fixed, use Manual Deploy -> Deploy latest commit.
-3. Rotate before any public launch: AUTH_SESSION_SECRET, ADMIN_TOKEN, Neon password (they went through chat).
+3. DONE 10-04: AUTH_SESSION_SECRET, ADMIN_TOKEN, Neon password all rotated.
 4. After launch: create the read-only metrics role (MONDAY-CHECKLIST step 8), then daily `npm run metrics:beta`.
 5. Entity (staged, not filed): Delaware C-corp + 83(b) within 30 days of founder stock, at the FIRST of: a program says yes / any money / any paying user. Questions for a CPA: os/altego/entity/formation-questions.md. Do you already have an entity? Tell PRISM.
 
