@@ -110,3 +110,13 @@ Riders, which the ledger does not track and which are carried into `os/forge/MEM
 - **K4, park outright until "beta ships".** Can't be checked. The friends beta opens 2026-10-05, so the trigger would fire with zero users. Replaced by the numeric unpark trigger.
 - **maybach's original clause "WARRANT took Kenneth-hours anyway".** Can't be checked, because no hours are logged.
 - **K5 as originally written (berkshire `17-`).** It predated the FTO pre-screen and the CRA pivot. Berkshire re-derived it, and its re-derivation is the spine of this kill condition.
+
+## Ratification
+
+**Ratified by Kenneth 2026-10-04** ("record my ratification of the WARRANT kill condition"). Ratified as staged:
+- The kill check stays **2026-12-15**. The 2027-01-15 fair-test alternative in Unresolved #1 was not chosen, so this is ratified as default-park with an escape hatch.
+- The bar stays 2 of 5 priced LOIs plus a signed full-time co-founder.
+- The 2026-11-15 tripwire and the hard stop stand as written.
+- The unvoted Chair recommendation (a desk-only CRA sizing sheet) was not ratified and stays a recommendation.
+
+Nothing in this ratification sends, spends or contacts anyone. The co-founder talks are Kenneth's to run.
