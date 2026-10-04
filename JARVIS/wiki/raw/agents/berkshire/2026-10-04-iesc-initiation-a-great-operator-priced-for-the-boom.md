@@ -3,13 +3,264 @@ agent: berkshire
 query: Lane 3 initiation-grade diligence on IES Holdings (NASDAQ IESC), requested directly by Kenneth via JARVIS
 date: 2026-10-04
 lanes_covered: "3,4"
-top_find: "IESC is a genuinely great operator (op margin 2.6% FY22 to 14.4% Q3 FY26, ~47% ROIC, no debt, backlog $4.5B) but at $339 (~23x EV/TTM adj EBITDA, 37x TTM adj EPS) it prices the data-center boom as permanent. Three data-center-driven segments made 92% of Q3 segment profit. Base value ~$300, buy price ~$215-225. Watchlist, not buy."
+top_find: "ROUND 2: IESC is a great operator priced for the boom. A segment model with working capital normalized puts fair value at ~$215 (range $175-255) against $339, and a reverse DCF says $339 needs 15.7%/yr FCF growth for 10 years. Buy price cut from $215-225 to $180-190. Watchlist, not buy."
 top_conviction: research-deeper
 finds: 1
 class: A (Kenneth's investment research; nothing sent, no external surface touched)
+round: 2 (round 1 and round 2 both 2026-10-04; Round 2 section supersedes round-1 valuation and buy price)
 ---
 
 # IESC: a great operator, priced for the boom
+
+> **Round 2 (2026-10-04, evening) supersedes round 1 on valuation and the buy price.** It's in the section "Round 2 — deeper diligence" directly below. The round-1 text is kept unchanged under it for the audit trail. Where they conflict, Round 2 wins.
+
+## Round 2 — deeper diligence
+
+### Round 2 verdict (10 lines)
+1. **Verdict: watchlist, not a buy at $339.34. Lane 3, conviction research-deeper.** Unchanged from round 1. What changed is the price at which I'd buy.
+2. **Fair value: ~$215 (range $175-255), down from round 1's ~$300.** This blends an intrinsic DCF (~$183 base, 10% WACC, 5-year growth fade) with a multiple method (20x FY28E EPS of $12.97 = ~$260). The bear case is ~$77-131 and the bull ~$219-410, depending on method.
+3. **Buy price: $180-190, cut from $215-225.** $215-225 is now roughly fair value, so buying there has no margin of safety. Reverse DCF: **$339 needs 15.7% annual FCF growth for 10 years** (13.3% at a 9% WACC). $220 needs 9.6%. $185 needs ~7.5% (my interpolation).
+4. **Thesis 1, the operator:** confirmed and strengthened. Infrastructure Solutions gross margin went 25.1% (FY23) → 30.0% (FY24) → 34.4% (FY25) → 36.1% (Q1 FY26) → 34.0% (Q3 FY26). The Q3 dip comes from Gulf Island, an acquisition being repositioned. Excluding Gulf Island, Infrastructure revenue grew ~33% organically in Q3.
+5. **Thesis 2, the DBM deal:** fair, not a steal. The agreement confirms cash-free/debt-free terms (the price is reduced by closing debt), a $58M working-capital peg, R&W insurance and a 338(h)(10) tax step-up. On normalized EBITDA of ~$90-100M the price is ~6.5-7.5x, or ~6x net of the tax shield. That's appropriate for a 3-6% operating-margin steel fabricator whose backlog is 60% in five contracts. It isn't cheap enough to excite.
+6. **Thesis 3, visibility:** RPO is real ($2.8B), but no filing bounds the data-center share more tightly. The best I can do is **~30% (lower bound) to ~70% (upper bound) of Q3 revenue**, with ~45-55% as my point estimate.
+7. **Risk 1, enclosure supply is coming.** Generac bought Enercon (enclosures and switchgear, Feb 2026). Cummins is spending $150M to add 30% capacity, mtu is doubling Series 4000 output, Vertiv doubled IMS/switchgear capacity again through 2025, and Eaton has ~$1.5B of incremental capacity. Enclosures are low-barrier steel fabrication. I expect Infrastructure margins to normalize toward ~13-17% by FY28-29, versus 23.8% now. Pre-boom FY23 was 13.4%.
+8. **Risk 2, earnings quality is lower than headline:**
+   - About $180M of FY26 cash flow is customer prepayments. Normalizing working capital to 6% of revenue takes $124-193M out of FY27 FCF.
+   - Cash-settled stock compensation is marked to the share price. It cost $11.4M in Q3 against $2.7M a year earlier, so SG&A is partly a function of the stock.
+   - Q3 C&I gross margin of 30.5% included "large, short duration jobs."
+9. **Risk 3, controlled-company overhang is mechanical, not hypothetical.** IES maintains a resale shelf covering "a majority of" Tontine's shares, so Tontine can sell registered stock in size at any time. Tontine sold ~$200M in 7 months, and every insider transaction was a sale. Short interest is 6.9% of float (1.2M shares, 4.1 days to cover, MarketBeat 9/15/26).
+10. **Kill conditions:** unchanged from round 1, plus two new ones: Infrastructure Solutions gross margin below 28% for two quarters (supply catch-up arriving early), or a Tontine underwritten secondary off the resale shelf. Next test: Q4 FY26 and the 10-K, around late November 2026.
+
+**What changed vs round 1:** fair value cut from ~$300 to ~$215 and the buy price from $215-225 to **$180-190**. Five things drove it:
+- Working capital normalized for customer prepayments.
+- A bottom-up segment model with Infrastructure margins fading as supply arrives.
+- An explicit DCF and reverse DCF replacing the round-1 peer P/E.
+- DBM re-rated from "cheap at 5.6x" to "fair at ~6.5-7.5x normalized."
+- Two governance findings: the Tontine resale shelf and mark-to-market stock compensation.
+
+### R2.1 DBM diligence
+**Deal mechanics (Transaction Agreement, 8-K Ex. 2.1, 2026-08-07; primary):**
+- **Price formula:** Purchase Price = $650M Base Purchase Price + Closing Cash ± working capital versus a **$58M Target Working Capital Amount** − **Closing Indebtedness** (borrowed money, notes, finance leases, guarantees, amounts owed to the seller) − Transaction Expenses + Intercompany Tax Balance. **This confirms cash-free/debt-free terms**, which round 1 had marked unverified. DBM's debt at 12/31/25 was $87.7M, all Infrastructure-segment facilities (INNOVATE 10-K FY25). It comes off the price, not on top.
+- **Mix:** $140M in IES stock (215,487 pre-split shares at $649.69, which is **430,974 post-split shares at $324.85**, ~1.1% dilution), plus ~$545M cash, including a $35M payment to INNOVATE for its cost of the 338(h)(10) election (IES press release 2026-08-10). The stock carries a 60-day lock-up, with resale registration due after the FY26 10-K.
+- **Tax step-up:** a 338(h)(10) election on all U.S. acquired companies. The step-up makes goodwill and intangibles tax-deductible over 15 years. On roughly $500-600M of step-up that's ~$33-40M/yr of deductions, ~$8-10M/yr of cash tax saved, **PV ~$70-90M** (my estimate, net of the $35M IES pays for it).
+- **Protections:** R&W insurance, a non-compete, no financing condition, no termination fee either side, and an outside date of 2027-02-07.
+- **Financing:** "cash on hand and borrowings under an expanded credit facility being arranged by Wells Fargo." The facility size and pricing are **still not disclosed.**
+- **Minority squeeze-out risk:** the ~8% DBM minority (OTC: DBMG) gets cash in a §253 short-form merger, which carries **Delaware appraisal rights.** This minority has a history: there was Schuff stockholder litigation against HC2 (now INNOVATE) in 2014-2019, Del. Ch. C.A. No. 10323 (shareholderforum.com library). The financial exposure is small (8% of ~$650M is ~$52M), but it's a nuisance-claim risk.
+
+**DBM history (INNOVATE 10-Ks FY21, FY23, FY25 and 10-Q Q2-26; primary):**
+
+| CY | Revenue | Gross margin | Op. income | Op. margin | Adj. EBITDA |
+|---|---|---|---|---|---|
+| 2020 | ~$677 (derived) | n/c | 20.5 | ~3.0% | n/c |
+| 2021 (Banker Steel acquired Q2) | ~$1,160 (derived) | n/c | 35.2 | ~3.0% | n/c |
+| 2022 | 1,594.3 | 12.7% | 57.5 | 3.6% | n/c |
+| 2023 | 1,397.2 | 14.6% | 64.4 | 4.6% | n/c |
+| 2024 | 1,071.6 | 17.8% | 65.7 (incl. ~$9.6M other income) | 6.1% | 89.1 |
+| 2025 | 1,210.3 | 15.2% | 55.4 | 4.6% | 87.5 |
+| H1 2026 | 771.9 | 16.5% | 55.5 | 7.2% | 71.7 |
+
+What the history says:
+- **Revenue swings ±25% a year** with no trend: $1.59B → $1.40B → $1.07B → $1.21B.
+- **End-market mix churns.** Commercial was $794M in 2022 and $372M in 2025. Transportation went from $50M (2022) to $292M (2023) and back to $193M (2025). Industrial jumped to $168.5M in Q2-26 from $59.4M a year earlier (likely data-center related; DBM's GrayWolf Modular sells "productized data center infrastructure").
+- **Concentration is extreme:** five contracts were **66.0%** of backlog at 12/31/25 and **59.8%** ($1.14B of $1.90B) at 6/30/26.
+- **H1-26's record margin** was helped by "changes in the estimate of the cost to complete those projects ... driven by efficiencies." That's favorable cumulative catch-up, which can reverse.
+- **Blow-ups:** I found no disclosed project-loss charge or fixed-price disaster in the CY22-H1-26 MD&A I read. The only notable items were a $2.2M receivable write-off from a customer bankruptcy (2023) and restructuring charges ($6.5M 2022, $2.1M 2023). I didn't search CY2016-2019 project history, so that period is **unknown**. DBM's risk factors explicitly flag fixed-price estimates, steel tariffs and concentration of backlog.
+
+**Is ~5.6x cheap?**
+- The 5.6x uses LTM-Jun-26 adj. EBITDA of ~$123M, a record that includes favorable estimate changes.
+- On **normalized** EBITDA (the FY24-FY25 average is ~$88M; ~$95-100M allows for the larger backlog), $685M is **~6.9-7.8x**. Net of the ~$80M tax-shield PV it's **~6.1-6.9x**.
+- Listed structural-steel and fabrication peers aren't clean comps; private steel-fab M&A typically prices around 5-8x EBITDA (**unverified, no primary comp set gathered**).
+
+Verdict: **fair price for a lower-quality business**, bought from a motivated seller (INNOVATE's MSD credit agreement was extended only to 12/31/26, and it's running "highly substantial asset dispositions"). Gendell's edge here is the price paid, not the asset.
+
+**What DBM does to the blended company (my model, base case, FY28 = first full year):**
+- Revenue rises from ~$5.4B to ~$6.9B (+27%).
+- Consolidated EBIT margin falls from ~11.4% to ~10.3%.
+- EPS accretion is about +12%: $11.57 → $12.97 post-split.
+- Adjusted EBITDA margin falls ~1.5pp.
+
+At an unchanged multiple the deal adds value, but **the market should apply a lower blended multiple.** Weight a steel fabricator at ~7x and the IES core at ~17x, and the blended fair EV/EBITDA is ~14.5-15x rather than 17x. **The deal makes IESC more cyclical and more data-center exposed, not less.** DBM's fastest-growing line, Industrial/GrayWolf Modular, is data-center infrastructure too.
+
+### R2.2 Management language, guided vs delivered (FY24 to Q3 FY26)
+**IES gives no numeric guidance.** I searched all 9 periodic filings (10-Q 6/24 through 10-Q 6/26, incl. the FY24 and FY25 10-Ks) and the FY21-FY26 earnings releases: zero instances of revenue, margin or EPS guidance. **No earnings-call transcripts could be obtained:**
+- None of the FY21-FY26 releases mention a conference call or webcast. Each 8-K only says a presentation was posted to the website.
+- The IR site (investors.ies-corporate.com) timed out repeatedly from this machine.
+- Third-party search results claiming IES holds calls are from spam domains and I discard them. Whether IES hosts calls at all is **unverified.**
+
+So the right table is **stated intent versus delivered**, plus the quarterly record:
+
+| Quarter | Revenue $M | Op. income $M (margin) | RPO $M | Backlog $M |
+|---|---|---|---|---|
+| Q4 FY24 (9/24) | 775.8 | 75.0 (9.7%) | 1,176 | 1,786 |
+| Q1 FY25 (12/24) | 749.5 | 74.6 (10.0%) | 1,215 | n/c |
+| Q2 FY25 (3/25) | 834.0 | 92.7 (11.1%) | 1,226 | n/c |
+| Q3 FY25 (6/25) | 890.2 | 111.9 (12.6%) | 1,295 | 2,067 |
+| Q4 FY25 (9/25) | 897.8 | 104.3 (11.6%) | 1,687 | 2,374 |
+| Q1 FY26 (12/25) | 871.0 | 97.7 (11.2%) | 1,809 | n/c |
+| Q2 FY26 (3/26) | 974.3 | 112.3 (11.5%) | 2,347 | n/c |
+| Q3 FY26 (6/26) | 1,242.7 | 178.5 (14.4%) | 2,802 | 4,525 |
+
+Source: XBRL companyfacts and earnings releases. Margins were flat at ~11-12.6% for six quarters before the Q3 jump. **Q3 is the outlier, not the run-rate.**
+
+| Stated intent (source) | Delivered? |
+|---|---|
+| Infrastructure: capacity investments "to meet increasing demand," plus "improved pricing and productivity" (FY25 10-K; Q1 FY26 10-Q) | **Yes.** GP margin 30.0% → 34.4% → 36.1%. "Improved pricing" is cited explicitly in Q1 and Q2 FY26. **That's a pricing-power admission, and it's cyclical.** |
+| Gulf Island to be repositioned "to better utilize available manufacturing capacity" (Q2 FY26, Q3 FY26 10-Q) | **Not yet.** It dragged Infrastructure GP margin from 35.6% to 34.0% in Q3 and carried $6.5M of SG&A including intangible amortization. Management targets a "meaningful contribution ... beginning in fiscal 2027." |
+| "Near-term focus is to prioritize capital spending for organic growth, [while we] continue to evaluate acquisition opportunities" (Gendell, Q3 release, 2026-07-31) | **Superseded within 7 days** by the $685M DBM agreement (2026-08-07). Not deceptive, since the clause hedges, but the stated priority lasted a week. |
+| Revolver used for Gulf Island and capex, then "repaid ... with cash flow from operations, in keeping with our strategy of maintaining a strong balance sheet" (CFO, Q3) | **Yes**, but new acquisition debt is coming for DBM. |
+| Residential: multi-family backlog growth "should benefit us in fiscal 2027" (Q3 release) | **Partly visible.** Residential backlog is $382M vs $358M a year earlier (+7%); RPO $278M vs $250M (+11%). |
+| Split "will improve liquidity" (CFO, Q3) | Post-split 20-day average volume is ~250k shares. I have no pre-split comparable. **Unmeasured.** |
+
+**Language on the four topics:**
+- **Capacity:** "added approximately one million square feet of production capacity over the past year." This is the company adding the supply that will compete away its own scarcity margin.
+- **Pricing:** "improved pricing" in Infrastructure (Q1, Q2 FY26). In Residential, "limited our ability to recover higher costs of materials through pricing actions" (Q3).
+- **Data-center share:** never quantified. Phrases used: "primary driver" (Communications), "primarily in the data center end market" (Custom Engineered Solutions), "expansion of our capabilities in the data center end market" (C&I).
+- **Labor:** "actively working to train additional teams to serve the data center end market" (C&I). SG&A growth is attributed to "increased personnel costs ... and increased incentive compensation."
+
+**Tighter data-center bound?** No disclosure tightens it.
+- **Upper bound:** ~70% of Q3 revenue, unchanged (the three segments that name data centers as their driver).
+- **Lower bound:** ~30%. If all Q3 year-over-year growth in Communications (+$153.9M), organic Custom Engineered Solutions (~+$22M after stripping Gulf Island's $51.7M, if Gulf Island is booked in that line; booking **unverified**) and C&I (+$126.0M) was data-center work, that's ~$300M. Add a conservative ~$75M of pre-existing data-center base and you get ~30%.
+- **Point estimate: 45-55%** (judgment).
+
+### R2.3 The model (built here; replaces "hand to kenny")
+**Assumptions (base case).** FY26E is 9M actual plus a Q4 estimate: revenue $4,333M, EBIT $543M (12.5%). Q4 C&I normalizes to a 15% margin.
+
+| Segment | FY27 growth / margin | FY28 | FY29 |
+|---|---|---|---|
+| Communications | +20% / 16.5% | +12% / 15.5% | +8% / 15.0% |
+| Residential | +3% / 6.0% | +5% / 7.0% | +5% / 7.5% |
+| Infrastructure Solutions | +20% / 21% | +10% / 19% | +5% / 17% (supply catch-up) |
+| C&I | +15% / 13% | +8% / 12% | +5% / 11% |
+| Corporate | -2.2% of revenue | same | same |
+
+Other inputs:
+- **DBM:** closes ~1/1/27, so FY27 has 3 quarters. Revenue $1.15B / $1.45B / $1.40B; EBITDA margin 8.0% / 8.0% / 7.5%; EBIT before purchase-accounting amortization.
+- **Acquisition debt:** $300M at 6.5%, swept with 60% of FCF.
+- **Tax** 25%. **SBC** $15M/yr. **Capex** 3% of IES revenue plus 2% of DBM revenue. **D&A** 1.7% of IES revenue plus DBM $18-24M.
+- **FCF normalization:** net working capital moves to **6.0% of revenue** (the FY25 level was 5.9%). At 6/30/26 it was depressed to 3.5% ($173.9M) by $357.6M of billings in excess (customer prepayments). Normalizing costs FY27 **$124M (ex-DBM) to $193M (with DBM)** of FCF.
+
+**Output (post-split per share):**
+
+| Base | FY27 | FY28 | FY29 |
+|---|---|---|---|
+| Revenue ex-DBM / with DBM | 4,957 / 6,107 | 5,414 / 6,864 | 5,751 / 7,151 |
+| EBIT margin ex / with | 11.9% / 10.9% | 11.4% / 10.3% | 10.8% / 9.8% |
+| EPS ex / with | $11.14 / $12.04 | $11.57 / $12.97 | $11.64 / $13.03 |
+| FCF ex / with (normalized) | 271 / 238 | 378 / 417 | 384 / 444 |
+
+| Scenario (with DBM) | FY28 EPS | DCF/share (10% WACC, 2-yr fade) | DCF (10%, 5-yr fade @8%) | Multiple value |
+|---|---|---|---|---|
+| Bear (Comms flat then -10%, Infrastructure margin 16% → 12%, C&I down, DBM EBITDA 6-6.5%) | $5.96 | $77 | ~$90 | 16-22x = $96-131 |
+| **Base** | **$12.97** | **$158** | **$183** | **18-22x = $233-285** |
+| Bull (Comms +30%, Infrastructure 23% → 21%, DBM 9-9.5%) | $17.07 | $219 | ~$250 | 22-24x = $376-410 |
+
+Bear and bull values in the 5-year-fade column are approximate. More DCF variants: base at a **9% WACC** is $184 (2-yr fade), $214 (5-yr @8%) and $253 (7-yr @10%).
+
+**Reverse DCF at $339:** start from normalized FY26E unlevered FCF of $346M (NOPAT × 85%). With 3% terminal growth, the price implies **15.7% annual FCF growth for 10 years at a 10% WACC** (13.3% at 9%, 17.9% at 11%). That means FCF goes from ~$350M to ~$1.5B by FY36, roughly $15B+ of revenue at a ~10% margin. **For a contractor, that's a bet the data-center cycle never digests.** At $300, 14.0% is needed; at $250, 11.4%; at $220, 9.6%.
+
+**Sensitivity: DCF $/share (base, with DBM, 10% WACC, 2-yr fade).** Rows are the Infrastructure Solutions margin held FY27-29; columns are FY27 Communications growth (halved in FY28, quartered in FY29).
+
+| Infra margin \ Comms FY27 growth | -10% | 0% | +10% | +20% | +30% |
+|---|---|---|---|---|---|
+| 12% | 116 | 124 | 132 | 141 | 151 |
+| 15% | 124 | 131 | 140 | 149 | 159 |
+| 18% | 132 | 139 | 147 | 156 | 166 |
+| 21% | 139 | 147 | 155 | 164 | 174 |
+| 24% | 147 | 155 | 163 | 172 | 182 |
+
+How to read it:
+- Each 3pp of Infrastructure margin is worth only ~$7-8/share. Each 10pp of Communications growth is worth ~$8-9/share.
+- **No cell gets near $339.** Even 24% Infrastructure margins plus +30% Communications growth gives $182 on a 10% WACC with a short fade.
+- The price is justified only by a long high-growth runway (7+ years at ~10%) **and** a market multiple well above intrinsic value.
+- The biggest single lever is the duration of growth (the fade), not any one segment's margin.
+
+**Fair value synthesis:**
+- Probability-weighted (25/50/25), the DCF method (5-yr-fade column) gives ~$176 and the multiple method (16x/20x/24x FY28 EPS) gives ~$256.
+- **Blended fair value ~$215; range $175-255.**
+- **Buy price $180-190:** ~15% below blended value, ~14x FY28E EPS, ~9x FY28E EV/EBITDA (FY28E EBITDA ~$840M). That's about where DY trades forward (14.9x) and near IESC's 5-year median P/E of ~19.6x (GuruFocus, scraped) after the cycle discount. The stock traded there as recently as October 2025 (52-week low $170.07).
+
+### R2.4 Industry channel check: enclosure and switchgear capacity
+| Player | Announcement | Date | Source tier |
+|---|---|---|---|
+| **Generac** | Acquiring **Enercon Engineering** (East Peoria IL; 160,000 sq ft; >120 employees; "UL-certified switchgear," "generator enclosures"), aiming to "double C&I product sales." Price undisclosed; close expected Q2 2026 | 2026-02-19 | primary (company PR) |
+| **Cummins** | $150M Fridley MN expansion, QSK95 output +30%, addressing "18-month lead times" for high-horsepower units | Feb 2026 | trade (via search summary, unverified) |
+| **Rolls-Royce mtu** | $24M Mankato MN investment to more than double Series 4000 genset production vs 2024 | 2025-26 | trade, unverified |
+| **Vertiv** | Switchgear/busway/IMS capacity up >100% (11/21-1/24), "further doubling capacity with expansions through the end of 2025" (SC, Mexico, Slovakia, UAE, Ireland, N. Ireland) | 2024-01-16 | primary (company PR) |
+| **Eaton** | ~$1.5B incremental capacity (transformers, switchgear, distribution); $30M Nebraska switchgear plant (2027); $50M+ Virginia "grid-to-chip" plant | 2025-26 | trade, unverified |
+| **Schneider / ABB / Siemens** | Scaling prefabricated eHouse/skid/modular power and US switchgear output; no specific 2026 plant figures found | — | primary product pages / trade |
+| **Fidelity Manufacturing** (private enclosure maker) | Grew from 40 to 500+ employees in under a decade, building sub-bases and enclosures for CAT, Cummins, Rehlko, mtu and Generac engines | — | trade, unverified |
+| **IES itself** | ~1M sq ft added in 12 months (Manitowoc 9/25, Gulf Island 1/26, Abilene 4/26) | 2025-26 | primary |
+
+**Lead times:**
+- Switchgear averages ~44 weeks. Standard switchboards run ~52 weeks, power-circuit-breaker switchboards 84+ weeks, and data-center-spec medium-voltage gear 2-3 years (Wood Mackenzie via trade aggregators, unverified).
+- Packaged gensets run 50-60 weeks at Generac and ~18 months for Cummins high-horsepower units.
+- Distribution transformers are back to ~30 weeks from 100+ in 2023. Large power transformers are still 128-160+ weeks.
+- Wood Mackenzie sees the generator step-up transformer supply gap falling **below 10% by 2030.**
+
+**When does supply catch up for IES's products?**
+- The binding constraints today are engines, medium-voltage gear and large transformers, all high-barrier. **The enclosure is the low-barrier part:** steel fabrication, painting, acoustic treatment, UL integration.
+- Distribution transformers have already normalized (100+ weeks to ~30).
+- Generac buying Enercon shows the engine OEMs want to own the enclosure margin.
+- As genset output ramps 30-100% through 2026-27, enclosure demand rises with it. So supply catch-up hits pricing before volume.
+
+**My estimate:** enclosure pricing normalizes over **FY27-FY29.** Infrastructure operating margin drifts from ~24% toward **~15-17%** (base) or **~12-13%** (bear, back to FY23's 13.4% with the 25% gross margin of a non-scarce market). Per the sensitivity grid, that alone costs ~$15-20/share against holding 24%. It isn't the thesis-breaker; **the multiple is.**
+
+### R2.5 Red team: the strongest bear work, steelmanned
+**What exists:**
+- No dedicated short report or sell-side bear initiation on IESC turned up.
+- GuruFocus's model flags IESC as **~167-179% above its "GF Value" (~$260 pre-split, ~$130 post-split)**. It cites insider selling of **$146.5M with zero buys** and a P/E of 38.7x against a **5-year median of 19.6x** (scraped; directionally consistent with my Form 4 sum of ~$200M).
+- Short interest is **1.2M shares, 6.9% of float, 4.1 days to cover** (MarketBeat 9/15/26), down 1.7% from 8/31.
+- On the bull side, Seeking Alpha's quant rating is reportedly "Strong Buy" (via search summary; unverified).
+- Sell-side coverage is ~1 analyst.
+
+**Steelman, adding round-2 evidence to the round-1 short case:**
+"You're paying 26x forward for a business whose margin is a scarcity rent:
+- **Management says 'improved pricing' out loud, while adding a million square feet of the same capacity.**
+- Q3's margin jump came from short-duration C&I jobs and a record quarter that a 30.5% C&I gross margin won't repeat. For six quarters before that, margins sat flat at 11-12.6%.
+- A third of the operating cash flow is customer prepayments.
+- Part of SG&A is a derivative on the stock price.
+- The CEO's 'organic first' line lasted seven days before a $685M bet on a 4.6%-margin steel fabricator with 60% of its backlog in five jobs.
+- The controlling holder can dump registered shares off a resale shelf at will, and has been selling every rally.
+- No earnings calls I could find, one analyst, and 47% float.
+
+When the data-center cycle digests, IESC doesn't fall to peer multiples; it falls *through* them, because its premium is built on the margin that disappears first."
+
+**Where the steelman is weak:**
+- Hyperscaler 2027 capex expectations are still rising (secondary sources).
+- RPO is $2.8B of enforceable work.
+- The balance sheet is net cash before DBM and ~0.3x levered after.
+- Gendell has a 6-year record of buying distress well.
+
+The bear case is about **price and duration**, not solvency or fraud. I found no accounting red flags. IES's $310M stock book doesn't overlap Tontine's, and the related-party footprint is a ~$104k/yr sublease.
+
+**Does $215-225 still hold?** **No.** After round 2, $215-225 is approximately **fair value**, with no margin of safety. **Revised buy price: $180-190.** I'd start a small position no higher than ~$215 only if Q4 shows backlog growing, Communications margin holding above 16% and Infrastructure gross margin above 30%. I'd go full size only at $180-190.
+
+### R2 — Where I'm still uncertain
+- **Earnings-call transcripts were not obtained.** Whether IES hosts calls is unverified, and the IR site was unreachable. Management language comes from 10-Q/10-K MD&A and releases only.
+- **DBM normalized EBITDA ($90-100M) is a judgment call.** FY21-23 adj. EBITDA wasn't collected, and FY20-21 revenue is derived by subtraction. DBM's pre-2022 project history is unexamined.
+- **The 338(h)(10) shield PV (~$70-90M) is my estimate.** The purchase-price allocation isn't public.
+- **The Wells Fargo facility size and rate are unknown.** I modeled $300M at 6.5%.
+- **The model is mine, not a peer-reviewed build.** The most sensitive inputs are the growth-fade duration and the WACC (9% vs 10% moves base intrinsic value ~$26-40/share). FY26 Q4 is estimated.
+- **Most channel-check facts are trade or secondary.** Cummins, mtu, Eaton and Wood Mackenzie lead times come via aggregators. Only the Generac/Enercon and Vertiv releases were read at source.
+- **I haven't verified which Infrastructure line Gulf Island is booked in.** That affects the organic Custom Engineered Solutions growth estimate.
+
+### R2 — Sources added (accessed 2026-10-04)
+25. **IES–DBM Transaction Agreement (8-K Ex. 2.1).** https://www.sec.gov/Archives/edgar/data/1048268/000149315226036976/ex2-1.htm — Purchase Price / Indebtedness / Target Working Capital ($58M) definitions, 338 elections, R&W insurance. Tier: primary.
+26. **INNOVATE 10-K FY2025.** https://www.sec.gov/Archives/edgar/data/1006837/000100683726000014/vate-20251231.htm — DBM CY24-25 P&L, end-market mix, backlog concentration 66.0%, debt $87.7M. Tier: primary.
+27. **INNOVATE 10-K FY2023.** https://www.sec.gov/Archives/edgar/data/1006837/000100683724000023/vate-20231231.htm — DBM CY22-23 P&L and mix. Tier: primary.
+28. **INNOVATE 10-K FY2021.** https://www.sec.gov/Archives/edgar/data/1006837/000100683722000015/hchc-20211231.htm — Infrastructure op. income CY20-21, Banker Steel acquisition. Tier: primary.
+29. **INNOVATE 10-Q Q2 2026.** https://www.sec.gov/Archives/edgar/data/1006837/000100683726000063/vate-20260630.htm — DBM H1-26 P&L, estimate-change language, backlog concentration 59.8%, GrayWolf Modular. Tier: primary.
+30. **IES 10-Qs and 10-Ks, 6/2024 through 6/2026 (9 filings).** https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001048268&type=10-Q — segment MD&A language, Infrastructure gross-margin path, cash-settled SBC ($11.4M vs $2.7M), Tontine resale-shelf disclosure, absence of guidance. Tier: primary.
+31. **Schuff stockholder litigation stipulation (Del. Ch.).** https://www.shareholderforum.com/shfk/Library/20191115_DelCh-Schuff-Stipulation.pdf — DBM minority-litigation history. Tier: primary (court document via library).
+32. **Generac–Enercon release (2026-02-19).** https://www.prnewswire.com/news-releases/generac-signs-agreement-to-acquire-enercon-accelerating-growth-in-data-center-and-switchgear-markets-302692333.html — enclosure/switchgear competitor consolidation. Tier: primary.
+33. **Vertiv capacity release (2024-01-16).** https://www.vertiv.com/en-in/about/news-and-events/news-releases/vertiv-projects-doubling-of-global-manufacturing-capacity-for-switchgear-busway-and-integrated-modular-solutions-to-support-increased-demand/ — IMS/switchgear capacity doubling. Tier: primary.
+34. **Lead-time and capacity aggregators.** https://usevawn.com/resources/electrical-equipment-lead-times/ ; https://syaala.com/blog/transformer-lead-times-2026 ; https://www.datacenterdynamics.com/en/news/generac-acquires-switchgear-maker-enercon/ ; https://enkiai.com/data-center/800v-dc-architecture-nvidia-ai/ ; https://www.mordorintelligence.com/industry-reports/data-center-generator-market — switchgear/transformer/genset lead times, Cummins/mtu/Eaton expansions. Tier: trade/scraped, unverified.
+35. **MarketBeat IESC short interest.** https://www.marketbeat.com/stocks/NASDAQ/IESC/short-interest/ — 1.21M shares, 6.94% of float, 4.1 days, as of 9/15/26. Tier: scraped.
+36. **GuruFocus IESC valuation notes.** https://www.gurufocus.com/news/8978819/ies-holdings-inc-iesc-shares-fall-57-gf-value-says-still-overvalued — GF Value, insider selling $146.5M, 5-yr median P/E 19.6x. Tier: scraped.
+
+---
+
+## Round 1 (original, 2026-10-04 afternoon; valuation and buy price SUPERSEDED by Round 2 above)
 
 No VERIFY line: nothing here is high-conviction. If Kenneth wants to size a position at the buy price later, run `verify-claims` on three claims first: (1) DBM's LTM adj. EBITDA of ~$123M and the 5.6x deal multiple; (2) the 92% data-center profit concentration; (3) Tontine's ~52% stake and its selling pattern.
 
