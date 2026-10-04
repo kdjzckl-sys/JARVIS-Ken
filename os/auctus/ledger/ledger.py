@@ -50,7 +50,7 @@ FILES = {k: HERE / f"{k}.jsonl" for k in ("retainers", "hours", "costs", "instal
 # --- proposed thresholds (unratified) ------------------------------------
 KILL_CHECK = dt.date(2027, 1, 15)
 KILL_MIN_RETAINERS = 4          # brief's form
-KILL_MIN_MRR = 4000             # TORQUE's proposed amendment (count OR revenue)
+KILL_MIN_MRR = 3500             # TORQUE amendment: ~4 Run retainers at $900 (count OR revenue)
 KILL_MAX_DELIVERY_H_AT_3 = 25   # h/week of delivery at >=3 clients
 TERM_BUDGET_H = 20              # OPC term-week cap (T05)
 DELIVERY_BUDGET_H = 12          # 20 - ~8 overhead (T08)
@@ -180,8 +180,12 @@ def cmd_report(asof: dt.date) -> None:
     print(f"  MRR >= ${HIRE_MRR:,}:                 {'FIRED' if mrr >= HIRE_MRR else 'no'}")
     print(f"  signed install waiting > {HIRE_BACKLOG_DAYS}d:   (check by hand; not logged yet)")
 
-    annual_profit = (rev - cost) * 12 if rev else 0
-    print(f"\nS-corp trigger: annualized profit ${annual_profit:,.0f} vs ~${SCORP_PROFIT:,} -> "
+    # Run-rate: recurring x12 plus one-offs actually booked in the trailing year.
+    yr = asof - dt.timedelta(days=364)
+    in_yr = lambda r: yr <= dt.date.fromisoformat(r["date"]) <= asof
+    annual_profit = (mrr * 12 + sum(r["fee"] for r in load("installs") if in_yr(r))
+                     - sum(r["amount"] for r in load("costs") if in_yr(r)))
+    print(f"\nS-corp trigger: run-rate profit ${annual_profit:,.0f} (MRR x12 + trailing-year installs - costs) vs ~${SCORP_PROFIT:,} -> "
           + ("ASK THE CPA" if annual_profit >= SCORP_PROFIT else "not yet"))
 
 
