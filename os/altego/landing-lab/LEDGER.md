@@ -41,7 +41,7 @@ Rule from the first run: **the full-page screenshot lies past ~16k px** (Chromiu
 - **L-05 FIXED.** Footer links were 12px-tall tap targets.
 - **L-06 OPEN — biggest gap vs the Apple bar.** The page never shows the product. Three abstract SVG emblems stand in for the worlds. Apple's first rule for a marketing page is the real product in a device frame. Best candidate: the reveal screen (archetype portrait + chart plate) in a phone frame, under the hero. Needs a real completed profile to screenshot — do it after Kenneth is user #1.
 - **L-07 OPEN.** Length: 12.5 phone screens, 722 words before the final CTA. The decision happens in screen 1; screens 2–12 are for the unconvinced. Do not cut on taste — cut on L-09 data (if CTA clicks cluster on `hero`, the middle is not converting anyone).
-- **L-08 OPEN (copy, Kenneth's call).** 31 em dashes on one page; the slop layer flags em-dash density as an AI tell. Hero sub is 5 lines on phone. Not touched — copy voice is Kenneth's.
+- **L-08 FIXED 10-04 (a1da410, Kenneth asked).** Slop gate 98.0 p88 -> 74.3 p56, em dashes 45/1k -> 0. Was: 31 em dashes on one page; the slop layer flags em-dash density as an AI tell. Hero sub is 5 lines on phone. Not touched — copy voice is Kenneth's.
 - **L-09 INSTRUMENTED.** Live funnel already exists (`landing_view`, `landing_cta_click` with cta = nav / hero / how / final). The final CTA is now tracked as `final`. `/api/events/funnel` groups by event, not by cta, so per-button split needs a query change later.
 
 ## Logo — Apple clarity pass (brand-lab/refine.js, review-2026-10-04.png)
