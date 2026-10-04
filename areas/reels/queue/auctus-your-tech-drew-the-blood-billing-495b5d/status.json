@@ -1,0 +1,22 @@
+{
+  "id": "auctus-your-tech-drew-the-blood-billing-495b5d",
+  "slug": "your-tech-drew-the-blood-billing",
+  "title": "Your tech drew the blood. Billing never followed.",
+  "brand": "auctus",
+  "template": "stat",
+  "platforms": [
+    "linkedin",
+    "instagram"
+  ],
+  "status": "rendered",
+  "caption": "They thought they had a billing-cycle problem. They had a draw-to-invoice seam.\nThe tech logs the draw the moment the tube's capped, not at the lab's month-end billing run. One facility's invoice misses six draws running, for the same regional SNF account, and the draw count was never missing — it was logged and sitting in the same tech's handheld scanner the whole time, and the requisition form never got any less clear. One pending draw — collected but the insurance authorization not yet confirmed — correctly sat open, because that authorization is still pending with the resident's Medicare Advantage plan, which is why the agent left it alone instead of flagging it as a miss.\n→ @auctussystemsandops (//drawgap)",
+  "hashtags": [
+    "#homehealthcare",
+    "#phlebotomy",
+    "#healthcareops",
+    "#opsautomation",
+    "#agenticAI"
+  ],
+  "createdAt": "2026-10-03T06:14:20.403Z",
+  "updatedAt": "2026-10-03T06:14:20.403Z"
+}

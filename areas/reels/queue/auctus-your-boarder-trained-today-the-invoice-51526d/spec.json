@@ -1,0 +1,21 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "Your boarder trained today. The invoice didn't move.",
+  "stat": {
+    "value": "Trained ≠ Billed",
+    "label": "Board fees and training sessions matched to a closed client invoice",
+    "imagePrompt": "dark cinematic horse stable aisle at dusk, single bare bulb over a tack room door, feed chart clipboard on a stall gate, moody low light, no faces, minimal"
+  },
+  "outro": "Comment the last training session that ran before the board invoice caught it. I'll send the session trigger, the invoice match, and the agent that runs it. (//stablegap)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought they had a client-communication problem. They had a session-to-invoice seam.\nThe trainer logs the session the moment the horse is back in its stall, not at the barn's month-end billing run. One boarder's invoice misses six sessions running, for the same regional boarding client, and the session log was never missing — it was written and sitting in the same trainer's clipboard the whole time, and the feed chart never got any less clear.\n→ @auctussystemsandops (//stablegap)",
+  "hashtags": [
+    "#equinebusiness",
+    "#horseboarding",
+    "#smallbusiness",
+    "#opsautomation",
+    "#agenticAI"
+  ]
+}

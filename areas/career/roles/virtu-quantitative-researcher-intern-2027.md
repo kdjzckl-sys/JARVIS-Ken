@@ -10,8 +10,8 @@ location: New York — on-site
 opens: ""
 closes: "stated: none"
 date_confidence: stated
-score: 65
-score_note: "The class gate is genuinely absent from this requisition and the term is Summer 2027 — his real cycle — at a major market maker paying $5,000-5,800/week. Held at watch rather than promoted because the silence is far more likely a drafting omission than an invitation: Virtu's sibling SWE req on the same board explicitly gates to rising juniors, and screening opens with a HackerRank test that makes an unprepared attempt costly rather than free."
+score: 60
+score_note: "Class gate still absent from the requisition text and the term is Summer 2027 at $5,000-5,800/week. Trimmed 65 -> 60 on 2026-10-01: the application form reads as a class-of-2028 seat - a REQUIRED question asks 'Will you be ready for full-time employment in 2028?', which a June 2029 graduate answers No. Still not a stated bar, so not killed; the sibling SWE req explicitly gates to rising juniors, and screening opens with a HackerRank test."
 apply_url: https://job-boards.greenhouse.io/virtu/jobs/8142539002
 source_urls:
   - https://job-boards.greenhouse.io/virtu/jobs/8142539002
@@ -21,7 +21,7 @@ packet: none
 cv_variant: "S&T"
 sourced: 2026-08-11
 applied: ""
-revisit: 2026-10-01
+revisit: 2026-10-15
 ---
 
 # Virtu Financial — 2027 Internship - Quantitative Researcher (Undergrad)
@@ -101,3 +101,4 @@ saturated at 23 drafts unsent.
   2026-10-01**: if the class-year line appears on this req by then, kill it; if it is still
   absent and he has done the C++/probability prep with `belfort`, it becomes a legitimate
   low-cost swing. No CRM path.
+- 2026-10-01 — revisit: **class-year line still absent from the req text — but the form tightens the read; held at `watch`, trimmed 65 → 60.** Greenhouse posting re-fetched first-party and live: *"2027 Internship - Quantitative Researcher (Undergrad)"*, *"10 week program, starting June 7th, 2027 - August 13th, 2027 (with flexibility if needed)"*, *"$5,000 - $5,800 weekly"*, then *"an online programming test will be emailed to you via Hackerrank"*; no deadline. No class year in the description. **The application form**, though, asks *"What is your expected graduation year (of the degree you're currently pursuing)?"* (options 2026–2030) and, as a required question, *"Will you be ready for full-time employment in 2028?"* — a June 2029 graduate answers **No**. A class-of-2028 signal in the form, not a stated bar, so per the prior rule it is not killed; it does lower the odds the silence is an invitation. Still conditional on C++/probability prep with `belfort`. `revisit: 2026-10-15`.

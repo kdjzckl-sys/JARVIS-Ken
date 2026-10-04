@@ -2,7 +2,7 @@
 employer: Point72 Asset Management, L.P.
 role: 2026 Point72 Academy National Case Competition - US
 lane: s-and-t
-status: open
+status: closed
 term: Oct-Nov 2026; finals in New York 2026-11-12 to 2026-11-13
 class_years: "\"All team members must be in their first or second year of university (no third-year or higher students are eligible).\" / \"Students graduating outside the December 2028-July 2030 eligibility window are not eligible.\""
 eligible: yes
@@ -271,3 +271,5 @@ is a form and a conversation.
   by **October 12, 2026**."* **Registration is the 10-01 deadline; the work is the 10-12 one**, and the real
   lead time on this item is recruiting two to four Seton Hall teammates, not filling in the form.
 - 2026-09-30 - re-verified: Greenhouse API 8726366002 live; posting still reads "The deadline for registration is October 1, 2026" and case assignment October 2. Sweep TimeoutError was transient.
+- 2026-10-01 — re-verified: Greenhouse API 8726366002 HTTP 200, title "2026 Point72 Academy National Case Competition - US", body still reads "The deadline for registration is October 1, 2026." and "On October 2, 2026, team captains will receive the case assignment". **Closes TODAY, unchanged.** Status left open through end of day; next pass closes it.
+- 2026-10-02 - **closed.** Registration deadline was 2026-10-01; Greenhouse posting 8726366002 is gone (board API 404, page redirects to careers.point72.com, which is the sweep's MOVED flag). `applied:` is empty, so this records as unactioned unless Kenneth registered a team. Coffee Chats (8730093002) is the surviving Point72 path.

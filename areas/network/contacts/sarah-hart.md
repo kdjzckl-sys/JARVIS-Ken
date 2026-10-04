@@ -186,9 +186,11 @@ The 09-28 volume email said *"I cover a sector on the Hall Street Fund"* and wen
 
 **Channel:** LinkedIn connection request with note, https://www.linkedin.com/in/sarahhart33. **Identity check before send:** the profile must show Seton Hall AND JPMorgan (common name). That checks who she is, not any claim in the note. **285 ch / 57 words.** Gate `--level analyst`: MASS 5.0, SIGNAL 63.8, SEND.
 
-> Sarah, you ran SMIF as senior PM and took it to the Board of Regents. I'm co-VP of the Hall Street Fund now and on the Stillman Exchange staff. Could I pitch the editors a feature on your path from the fund to your first seat, Class of 2026? Totally fine if the answer is no.
+**Fixed in place 2026-10-01 (pm), kenneth-t1 format. This is the live text.** 287 ch including the sign-off. Gate `--level analyst`: MASS 30 / SIGNAL 64, SEND. Stillman Exchange current (Kenneth confirmed 2026-10-01).
+
+> Hey Sarah, you ran SMIF as senior PM and presented it to the Board of Regents. I'm co-VP of the Hall Street Fund now and write for the Stillman Exchange. Could I pitch the editors a feature on your path, from a 10-minute call any Tue-Thu? Totally fine if not.
 >
-> Kenneth Lionel, Stillman '29
+> Best regards, Kenneth Lionel
 
 **Follow-up:** accepted but silent by 2026-11-13 -> once: "Sarah, one line and I'll leave it: is SMIF worth chasing hard as a sophomore, or did the internships matter more?" Nothing by 2026-12-11 -> park to 2027-02. pirate coordination unchanged (no institutional ask the same month).
 

@@ -11,7 +11,7 @@ status: warm-lapsed
 sourced: 2026-09-17
 first_touch: 2025-11-24
 last_touch: 2026-02-28
-next_touch: 2026-09-28  # Re-dated 2026-09-25 — draft unchanged, send as-is. Was 2026-09-23, never sent.
+next_touch: 2026-10-08  # Re-dated 2026-10-02 (gone-quiet ledger): was 09-28, never sent, and missing from the 10-01 send sheet. First warm JPM door; draft unchanged.
 priority: high
 pirate_overlap: true
 email: ""
@@ -175,6 +175,7 @@ returned zero from this box.)*
 - 2026-09-18 — Draft re-verified against disk, unchanged. J.P. Morgan house collision found and cleared: two cold JPM doors moved off 09-22 / 09-24 so this warm one owns the week. **Dormant 202 days since Kenneth's own unanswered 02-28 check-in — 3.6x the 56-day ceiling. 294 days since the call he cancelled.** Nothing sent.
 - 2026-09-23 — Gone-quiet sweep: bucket (b), Kenneth-sent thread lapsed. **`linkedin:` held Kenneth's own profile URL (`/in/kenneth-lionel73`), not Rizzo's.** Cleared. The import that wrote it (`linkedin_graph.py`, 09-17) was checked against the other four recovered files: McNeilly, Bracco and Bradley carry their own URLs, Savastano carries none. Draft unchanged, due today, durable hook. Nothing sent.
 - 2026-09-25 — Gone-quiet audit: **class 2, sent / no reply past cadence** (Kenneth's 2026-02-28 templated check-in unanswered, 209 days) and the 09-23 re-engage draft also unsent. Draft re-read: no date-bound clause, 426 ch in-thread message, no change needed. Re-dated 2026-09-28. Nothing sent.
+- 2026-10-02 — Gone-quiet ledger: class (a), Kenneth owes the move (he cancelled the agreed 2025-11-28 call and never sent the promised times). **Overdue since 09-28 and absent from the 10-01 send sheet.** Re-dated to **2026-10-08**, the first warm JPMorgan door; cold JPM notes (hart 10-16, dimauro 10-22, kewlani 10-29) should wait behind the warm ones. Draft unchanged. Nothing sent.
 
 ## Notes
 

@@ -1,0 +1,9 @@
+2026-10-03T00:15:21-04:00 pass ok: 16 added (15 vision + 1 anvil), 0 dropped; spot-checked dragos + pax8 OK
+2026-10-03T01:19:29-04:00 pass T01 merged: 21 rows (vision), RM570434 tier->trade, n8n held neutral/unverified on tier conflict
+2026-10-03T01:26:45-04:00 pass T02 merged: 19 rows (vision), navysbir.com mirror tier->trade, NV059+DNV spot-checked OK
+2026-10-03T01:31:38-04:00 pass T04 merged: 33 rows (vision); Drata AAG + AIUC-1 C007/C009 spot-checked OK; added H13,H14
+2026-10-03T01:37:29-04:00 pass T03 merged (vision); E26 date + bridge-HMI exemption corroborated via Pen Test Partners; 4.3.1.3 passive-IDS Vision-read only
+2026-10-03T02:23:05-04:00 pass T05 merged: 26 rows (vision); OPSWAT OT Access + IETF draft-das spot-checked OK
+2026-10-03T02:53:51-04:00 merge: files=['inbox-A20261003-0249.jsonl'] added=6 held=0 rejected=0
+2026-10-04T00:44:25-04:00 merge: files=['inbox-T06.jsonl'] added=9 held=0 rejected=0
+2026-10-04T00:44:27-04:00 pass T06 merged: 9 rows (vision, FTO); IETF IPR #7569 spot-checked OK (16 Das drafts incl. agentic-*); Cisco US12744779 re-fetch 503, unverified by ANVIL

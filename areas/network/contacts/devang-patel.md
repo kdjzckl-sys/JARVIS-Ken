@@ -43,6 +43,7 @@ Equity options trader at SIG — a market-making seat, the purest version of the
 ## Touchpoints
 - 2026-03-26 — LinkedIn 1st-degree connection. Never messaged.
 - 2026-10-01 — Entered from the connect queue (linkedin_note). Draft staged 2026-10-12.
+- 2026-10-03 -- Gap fix. The 2026-10-01 kenneth-t1 redraft of the connect queue silently dropped this contact's draft (it existed only in the superseded `2026-10-01.v1-old-format.md`). Rewritten in the current format and re-scored: `py -3 os/career/outreach/cli.py score --stdin --level analyst` -> MASS 28 / SIGNAL 64, SEND. Live draft now in `areas/network/connect/drafts/2026-10-03.md`. `next_touch` unchanged (2026-10-12). Nothing sent.
 
 ## Notes
-- Seat is self-reported on LinkedIn and five weeks old at entry. Nothing about this person beyond the export row is known; nothing may be invented. Draft lives in `areas/network/connect/drafts/2026-10-01.md`.
+- Seat is self-reported on LinkedIn and five weeks old at entry. Nothing about this person beyond the export row is known; nothing may be invented. Draft lives in `areas/network/connect/drafts/2026-10-03.md` (the 2026-10-01.md pointer went stale when that file's redraft dropped this contact -- see Touchpoints 2026-10-03).

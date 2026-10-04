@@ -15,13 +15,21 @@ follow-ups, then stop. A third is spend with no measured return.
 "Just bumping this" asks them to feel guilty; it does not give them a reason.
 
 ```
-Following up on [the question] with one thing that changed since:
+Hey [first name],
 
-[ANCHOR: the new information - a print, a move on their product, something you
-built or read since the first email].
+Following up on my note from last week. Since then I [ANCHOR: one real thing
+done since the first email - a pitch at the Hall Street Fund, a model, a
+program you applied to].
 
-Same question stands, and the answer is still one line.
+I'd still love 10 minutes by phone to hear how you got to [their seat]. Tuesdays,
+Wednesdays and Thursdays are open for me next week.
+
+Best regards,
+Kenneth Lionel
 ```
+
+(Rewritten 2026-10-01 to match Kenneth's house format, kenneth-t1. The first touch asks
+for a call, so the follow-up re-offers the call with one new thing, not "the question".)
 
 **Never:** never "just circling back", never "bumping this to the top of your
 inbox", never a third follow-up.

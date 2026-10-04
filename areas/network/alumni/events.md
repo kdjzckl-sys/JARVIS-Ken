@@ -17,6 +17,78 @@ at risk: <what breaks this>
 
 ## Events
 
+## 2026-10-02 — THE BINDING CONSTRAINT, IN ONE LINE
+
+**Still the send verb: `grep -c 'status:[ ]se[n]t'` = 0, eleventh week.** What's new this run is that **a dated event finally exists that needs
+nothing from the fund except a send**: Seton Hall's **Finance Networking Forum is Tue Oct 27**.
+
+### What changed on the roster this run
+
+**Three dated items were pulled from `events.shu.edu/live/json/events/start_date/2026-10-02/end_date/2026-12-15`.** None of them is a fund
+event, so this page doesn't own them. One of them sets this run's priority.
+
+```
+### Finance Networking Forum (Career Center / Stillman) — 2026-10-27
+format: networking-night (hosted by the Career Center, NOT the fund)
+duration: 2 hours, 6:30-8:30pm ET; the fund's ask inside it is 20 minutes
+location: Jubilee Hall, Atrium, Seton Hall, South Orange. Free
+audience: "Seton Hall alumni, faculty, students, as well as prominent employers from banking, financial services, and major corporations"
+          (event copy, verbatim). Precedent: 130+ students / 55 professionals (Oct 4 2023); 140+ students / 50+ professionals and alumni (Oct 9 2024)
+need (fund's own): 2 alumni who'll each give two Hall Street Fund analysts 20 minutes of the evening
+confirmed: none
+invited (drafts, unsent): Ogrodnick (BZ, LinkedIn 295/300, WED 2026-10-07) - Mack (CA, email to firm-published address, THU 2026-10-08)
+at risk: (1) the send verb; (2) alumni registration logistics, unconfirmed. Kenneth checks at the Career Center desk or on Handshake before
+         either send. That's a check, not a drafted internal email, so the AU no-sixth-door rule holds
+source: https://events.shu.edu/live/events/50795-finance-networking-forum (JSON id 51045; student-services twin id 50820)
+```
+
+**This settles a line the page has carried since August.** It always said the Forum was "early October, unconfirmed for 2026, do not assume one." It's
+**Tuesday, October 27**, three weeks later than both precedents. **The old warning not to schedule against it now points at Oct 27**, and Oct 27 doesn't
+collide with any fund date on this page (Oct 14 / Nov 4 / Nov 11, all still waiting on the room).
+
+**Why the Forum, and not the rolling Zoom lane, set priority:** the Zoom lane is fourteen deep and has lapsed four times. The Forum is the one
+place this fall where an alum is **already** coming to campus, for free, for a reason that isn't the fund. Asking for 20 minutes of an evening someone
+has already committed to is the cheapest yes this file has ever been able to offer. Every Forum ask carries a Zoom fallback (Wed Nov 18 / Thu Nov 19,
+6pm ET), so a no to the Forum turns into a yes in the Zoom lane, not a dead thread.
+
+```
+### Stillman Alumni Networking Reception NYC — 2026-10-29
+format: networking-night (Alumni Engagement & Philanthropy, NOT the fund)
+duration: from 6:00pm ET (no end time published)
+location: Le District, 225 Liberty Street, New York, NY 10281
+audience: Stillman alumni. Cost: Young Alumni $15 / General $25
+need (fund's own): none. It's an ALUMNI event, and nothing published says students attend. No draft points anyone here
+confirmed: n/a
+at risk: n/a
+source: https://events.shu.edu/alumni/event/52386-stillman-alumni-networking-reception-nyc
+```
+
+**Recorded as intelligence, not as an ask.** Two days after the Forum, Advancement will have a room full of Stillman alumni in Lower Manhattan. Every
+NYC name in `pipeline.md` is a plausible attendee. **Nothing in this file assumes Kenneth can attend.** If he wants to, the question goes to
+Advancement in person. It isn't drafted, because that would be a sixth internal door.
+
+```
+### Blue Owl Capital On-Campus Industry Panel and Networking Event — 2026-10-15
+format: recruiting panel (Career Center), 5:30-7:00pm ET, Jubilee Hall Atrium, free
+note: "learn more about Blue Owl Capital and their 2027 internship opportunities". Blue Owl was CLOSED as an alumni source on 10-01
+      (538 bios, 0 Seton Hall). Recruiting intel for hunter/outcry, not a pirate event
+source: https://events.shu.edu/live/events/50794-blue-owl-capital-on-campus-industry-panel-and
+```
+
+| Send | Draft | Who | Ask | Channel | Follow-up | Then |
+|---|---|---|---|---|---|---|
+| **WED 2026-10-07** | **BZ** | **John Ogrodnick, HPS Investment Partners, Executive Director, Investment Team (NYC); BS Accounting, SHU** | 20 min at the Forum Tue 10-27, 6:30pm; fallback 30-min Zoom Wed 11-18 / Thu 11-19 6pm | LinkedIn 295/300 (URL published by HPS) | **BZ2 Wed 2026-10-14** (211/300) | quiet Tue 2026-11-24 |
+| **THU 2026-10-08** | **CA** | **Cathleen C. Mack, Solomon Partners, Chief Compliance Officer (NYC); BS Physics, SHU** | 20 min at the Forum Tue 10-27; fallback 30-min Zoom Wed 11-18 / Thu 11-19 6pm | email (firm-published on her bio) | **CA2 Wed 2026-10-14** | quiet Tue 2026-11-24 |
+
+**Collision check, run against a calendar:** Oct 7 is a Wednesday, Oct 8 a Thursday, Oct 14 a Wednesday, Oct 27 a Tuesday, Nov 18 a Wednesday,
+Nov 19 a Thursday, Nov 24 a Tuesday. BZ lands the day after BV (Tue 10-06). CA shares Thu 10-08 with BL (Makkar). That's allowed only because
+the one-per-week rule is suspended until the first `sent`. **The day a `sent` exists, CA slides to the next open week, but no later than Wed 10-14,
+or the Forum lead time is gone.** The Zoom fallback on Thu 11-19 overlaps BQ's (Olaya) **send** date. That's a send, not a meeting, so there's no
+conflict. Nov 18-19 avoids BY's offered Tue 11-17 and stays clear of Thanksgiving week. **BO2 still lands on Thanksgiving (Thu 11-26), flagged for
+the seventh run.**
+
+---
+
 ## 2026-10-01 — THE BINDING CONSTRAINT, IN ONE LINE
 
 **Eleventh consecutive week: `grep -c 'status:[ ]se[n]t'` = 0. No event on this page is short of speakers for any reason except that no invitation

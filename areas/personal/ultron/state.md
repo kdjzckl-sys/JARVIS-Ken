@@ -45,3 +45,8 @@
 - 2026-09-24 13:34 | [audit mode] Mini-audit (Wire 2): the attack class 'webhook-exactly-once-claim-v | slug: audit-mode-mini-audit-wire-2-the-attack-class-we
 - 2026-09-29 14:03 | [audit mode] Mini-audit (Wire 2): the attack class '2026-09-29-esign-audit-field | slug: audit-mode-mini-audit-wire-2-the-attack-class-20
 - 2026-09-30 11:30 | [audit mode] Mini-audit (Wire 2): the attack class 'magic-link-passwordless-thre | slug: audit-mode-mini-audit-wire-2-the-attack-class-ma
+- 2026-10-01 14:30 | [audit mode] Mini-audit (Wire 2): the attack class '2026-10-01-nextjs-server-act | slug: audit-mode-mini-audit-wire-2-the-attack-class-20
+- 2026-10-02 15:02 | [audit mode] Mini-audit (Wire 2): the attack class 'cookie-prefixes-domain-scopi | slug: audit-mode-mini-audit-wire-2-the-attack-class-co
+- 2026-10-04 00:39 | [Context from inbox/routed/2026-10-04-ultron-altego-regate.md]
+# Routed by JARVI | slug: context-from-inboxrouted2026-10-04-ultron-altego
+- 2026-10-04 00:48 | [audit mode] Mini-audit (Wire 2): the attack class 'auth-timing-response-shape-s | slug: audit-mode-mini-audit-wire-2-the-attack-class-au

@@ -11,7 +11,7 @@ status: warm-dormant
 sourced: 2026-09-17
 first_touch: 2025-09-23
 last_touch: 2026-02-28
-next_touch: 2026-10-05  # re-dated 2026-10-01 connect-queue pass
+next_touch: 2026-10-21  # Re-dated 2026-10-02 (gone-quiet ledger): yields 10-05 to chris-bracco.md (warmer, overdue, hook expires 10-31); 16 days behind him at the same house. 10-01 report-back draft unchanged.
 priority: high
 pirate_overlap: true
 email: ""
@@ -230,6 +230,7 @@ until **January 2027**, and the January re-approach should come from the Hall St
 - 2026-09-17 — Recovered into the CRM from Kenneth's LinkedIn export. FINRA re-verified: Truist → Santander US Capital Markets, registered 2025-11-21. Next touch staged 2026-09-22, behind Bracco.
 - 2026-09-18 — Draft body re-verified, unchanged. One annotation corrected (it quoted a commitment the draft does not make). Date held at 2026-09-22 — second of three doors into 437 Madison, four days behind Bracco. **Dormant 202 days on Kenneth's own unanswered ask — 3.6x the 56-day ceiling.** Nothing sent.
 - 2026-09-25 — Gone-quiet audit: **class 2, sent / no reply past cadence** (Kenneth's 2026-02-28 check-in unanswered, 209 days) and the 09-22 re-engage also unsent. Draft REWRITTEN: "opens this month" dies 09-30; opener asserted a call the file says is unverifiable. 409 ch / 72 words by `len()`, `/pitch` SEND. Re-dated 2026-10-05. Nothing sent.
+- 2026-10-02 — Gone-quiet ledger: class (b) on the thread (his last reply 2025-10-06; Kenneth's 02-28 check-in unanswered). The 10-01 report-back has no advice on file to report, so it yields the 10-05 slot to Bracco, who actually spoke to Kenneth. Re-dated 10-05 -> **10-21**. Second re-date with no send (09-22 -> 10-05 -> 10-21); a third is not allowed: if not sent by 10-23, mark dormant until 2027-01. Nothing sent.
 
 ## Notes
 
@@ -282,3 +283,5 @@ Kenneth
 **Follow-up: none.** Third consecutive Kenneth send into the thread. Dormant to 2027-01 if silent.
 
 - 2026-10-01: Connect-queue pass. 09-25 draft retired (unsourced "applying" clause). Report-back rewrite staged 2026-10-05. Nothing sent.
+
+- 2026-10-01 (pm): Report-back REDRAFTED in kenneth-t1 format ("Hey Ryan", 77 w, 10-min phone ask Tue-Thu). Live text: `areas/network/connect/drafts/2026-10-01.md` section `ryan-mcneilly`. It supersedes the 10-01 rewrite above. Gate analyst MASS 33 / SIGNAL 64. Send 2026-10-05. Nothing sent.

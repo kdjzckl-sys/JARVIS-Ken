@@ -8,7 +8,7 @@ class_years: "Verbatim: \"Candidates must be enrolled in an accredited bachelor'
 eligible: yes
 location: Newark, NJ — "Prudential Headquarters, Newark, NJ". Travel and lodging provided.
 opens: 2026-08-31
-closes: rolling
+closes: 2026-10-19
 date_confidence: stated
 score: 87
 score_note: "Eligibility 35/35 — the graduation window ends at MAY 2029, his exact month, and the programme is titled 'Sophomore'; the GPA floor is 3.0 against his 3.9 and he holds US work authorization. Career vector 18/20 — PGIM is asset management, which the compass names explicitly, and the Portfolio Analysis Group's own description has it working 'closely with Senior Analysts, Portfolio Managers, Traders, Risk Managers, the Quantitative Team'. Edge fit 14/25 — selection runs on stated interest plus a RECORDED VIDEO interview, which rewards someone who can talk, but does not select for founders. Timing 10/10, logistics 10/10 (Newark is ~20 minutes from Hoboken; travel and lodging paid anyway). TIED WITH GOLDMAN AT 87 — see the tiebreak note in the body; it is not a rounding artifact."
@@ -327,3 +327,5 @@ the reason he is applying rather than as experience he already has.
   `roles/pgim-prudential-2027-internship-cohort.md`, where five sibling requisitions were killed
   today on a graduation window one year off his.
   `revisit: 2026-10-13`.
+- 2026-10-01 — **⚠ CLOSE DATE NOW PUBLISHED. closes: rolling -> 2026-10-19.** Workday CXS (HTTP 200) for R-124932-2: `canApply: true`, `startDate 2026-09-21`, `endDate: 2026-10-19`, "End Date: October 19, 2026", "17 days left to apply". Eligibility unchanged: "graduating between December 2028 and May 2029". **This role (score 87, packet drafted) is now dated and queue-eligible — 18 days.**
+- 2026-10-02 - Workday CXS re-verified: canApply true, endDate 2026-10-19. Unchanged. Sixth by date, deferred above the cap.

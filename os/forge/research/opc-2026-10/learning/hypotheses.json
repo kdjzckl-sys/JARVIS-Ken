@@ -1,0 +1,96 @@
+{
+ "_about": "OPC (one-person company) learning layer. Each hypothesis is a load-bearing assumption behind running Auctus / the holdco as an AI-leveraged one-person company. Evidence accrues in evidence.jsonl (append-only) via merge.py; score.py (Class C, no LLM) turns it into LEDGER.md. Kill-relevant rows that contradict the current sign are held, not merged. Kill check 2027-01-15.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "claim": "Solo-founded, AI-leveraged companies reach $1M+ annual revenue at a measurable base rate, not just as survivorship anecdotes.",
+   "supports_if": "datasets with denominators (Stripe Atlas, Carta, Indie Hackers/Baremetrics/ProfitWell, Gumroad, Census nonemployer/ABS) showing a non-trivial share of solo firms >$1M; named solo companies with verified revenue",
+   "weakens_if": "base rates show <0.1% of solo firms cross $1M, or the famous cases turn out to have hidden teams/contractors",
+   "kill_relevant": true
+  },
+  {
+   "id": "H2",
+   "claim": "Solo founders are a growing share of new startups and do not perform worse than co-founded teams.",
+   "supports_if": "Carta/Pitchbook/YC data on rising solo-founder share; outcome studies (e.g. Greenberg & Mollick) showing solo parity or outperformance",
+   "weakens_if": "studies showing solo founders have materially lower survival, revenue or exit rates after controls",
+   "kill_relevant": false
+  },
+  {
+   "id": "H3",
+   "claim": "AI-native small teams achieve structurally higher revenue per employee (~$1M+/FTE) than SaaS benchmarks, beyond a handful of outliers.",
+   "supports_if": "published rev/FTE for AI-native companies (Cursor, Midjourney, Base44, Lovable, Gamma, etc.) and cohort benchmarks showing a shift",
+   "weakens_if": "rev/FTE gains confined to a few outliers or explained by contractors/outsourcing not counted as FTE",
+   "kill_relevant": false
+  },
+  {
+   "id": "H4",
+   "claim": "Distribution (an owned audience, founder-led content, or one repeatable channel), not product build, is the binding constraint on one-person companies in 2026.",
+   "supports_if": "solo founder surveys/postmortems citing distribution as the failure cause; successful solos with audience-first sequencing; build cost collapsing",
+   "weakens_if": "evidence that product quality or capital, not distribution, separates winners from losers",
+   "kill_relevant": false
+  },
+  {
+   "id": "H5",
+   "claim": "A one-person AI services/consulting business (Auctus shape) can serve multiple clients concurrently with agents doing most delivery, at >=60% margin, without hiring.",
+   "supports_if": "named solo AI agencies/automation consultants with disclosed revenue, client counts and margins; productized AI-ops offers delivered by one operator",
+   "weakens_if": "solo AI agencies cap out at a few clients / ~$150-300k because delivery, support and sales don't automate; churn data showing AI-automation retainers die fast",
+   "kill_relevant": true
+  },
+  {
+   "id": "H6",
+   "claim": "Productized offers (fixed scope, fixed price or subscription) beat bespoke hourly work for solo operators on revenue ceiling and exit value.",
+   "supports_if": "pricing/revenue data comparing productized vs hourly solos; acquirer multiples on recurring vs project revenue",
+   "weakens_if": "evidence that high-ticket bespoke consulting out-earns productized for solos with no meaningful exit penalty",
+   "kill_relevant": false
+  },
+  {
+   "id": "H7",
+   "claim": "One-person companies are sellable: a liquid exit market exists with documented multiples, and the key-person discount is manageable.",
+   "supports_if": "Acquire.com/Empire Flippers/FE International/Flippa multiple reports; named solo exits (Base44 to Wix etc.)",
+   "weakens_if": "services/solo businesses trade at <1x SDE or fail to sell; heavy earnout/key-person haircuts",
+   "kill_relevant": false
+  },
+  {
+   "id": "H8",
+   "claim": "For a US (New Jersey) solo founder, the right structure is a single-member LLC, then an S-corp election once profit clears roughly $40-80k, with a holding company only once there are 2+ operating entities.",
+   "supports_if": "IRS/NJ DOR/CPA guidance on SE tax savings thresholds, NJ LLC + S-corp rules (NJ CBT-2553), holdco cost/benefit",
+   "weakens_if": "NJ-specific taxes/fees or reasonable-comp rules move the threshold materially; holdco from day one shown to be cheaper/safer",
+   "kill_relevant": false
+  },
+  {
+   "id": "H9",
+   "claim": "Founder burnout and key-person risk, more than market risk, are the dominant failure modes of one-person companies.",
+   "supports_if": "surveys/studies of solopreneur burnout, shutdown reasons, mental-health data; postmortems",
+   "weakens_if": "shutdown data dominated by no-demand / no-revenue rather than founder capacity",
+   "kill_relevant": false
+  },
+  {
+   "id": "H10",
+   "claim": "Investors increasingly fund solo founders, and the 'one-person billion-dollar company' has a credible path by ~2028.",
+   "supports_if": "YC/a16z/accelerator solo-founder acceptance stats; funds dedicated to solo founders; companies with 1-5 staff at $100M+ valuations",
+   "weakens_if": "VCs still screen out solos; billion-dollar 'solo' claims involve real teams",
+   "kill_relevant": false
+  },
+  {
+   "id": "H11",
+   "claim": "Governments and ecosystems are formalizing the OPC as a category (China's 一人公司/OPC policy push 2025-26, India's OPC legal entity, others), creating support and signal.",
+   "supports_if": "official policy documents, subsidies, OPC communities/parks, registration counts",
+   "weakens_if": "OPC policy is marketing with negligible registrations or money",
+   "kill_relevant": false
+  },
+  {
+   "id": "H12",
+   "claim": "2026 AI agent tooling can reliably run back-office functions (bookkeeping, support, sales ops, outbound, scheduling) for a solo company at under ~5 human hours/week per function.",
+   "supports_if": "benchmarks, case studies with time/cost data, vendor-independent evaluations of agent reliability on business tasks",
+   "weakens_if": "evaluations showing agent error rates that require heavy human review (e.g. low task-completion on realistic business benchmarks)",
+   "kill_relevant": false
+  },
+  {
+   "id": "H13",
+   "claim": "A full-time college student can run an OPC; time and focus, not legal or financial barriers, are the binding constraint.",
+   "supports_if": "data on student founders' outcomes, university IP/visa/financial-aid rules, named student solo companies",
+   "weakens_if": "evidence that student-run solos rarely pass hobby scale, or that legal/aid/IP rules materially block them",
+   "kill_relevant": false
+  }
+ ]
+}

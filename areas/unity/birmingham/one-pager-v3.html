@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unity Trendsetters Birmingham</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Black&family=Archivo:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#101014; --text:#1d1d22; --soft:#4a4740; --rule:#ddd6c6;
+    --paper:#FAF7F0;
+    --gold:#FFD300;       /* shapes + text on ink only */
+    --bham-red:#C8102E;   /* Birmingham, AL flag: red, white, gold */
+  }
+  @page{ size:letter; margin:0; }
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html,body{ background:var(--paper); }
+  body{ font-family:'Archivo',system-ui,sans-serif; color:var(--text); font-size:9.8pt; line-height:1.36;
+        -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  .page{ width:8.5in; min-height:11in; margin:0 auto; display:flex; flex-direction:column; background:var(--paper); }
+
+  /* banner */
+  .banner{ flex:none; background:var(--ink); color:#fff; display:grid; grid-template-columns:auto 1fr; align-items:center;
+           gap:.35in; padding:.16in .6in; }
+  .banner img{ height:.8in; display:block; }
+  .banner-title{ justify-self:end; text-align:right; }
+  .banner-title .city{ display:inline-block; background:var(--bham-red); color:#fff; font-family:'Anton',sans-serif;
+                       font-size:28pt; line-height:1; letter-spacing:.04em; padding:6px 14px 4px; }
+  .banner-title .sub{ margin-top:7px; font-weight:700; font-size:10pt; letter-spacing:.24em; }
+  .banner-title .sub span{ color:var(--gold); }
+  .stripe{ flex:none; height:9px; background:linear-gradient(var(--bham-red) 0 5px, var(--gold) 5px 9px); }
+
+  main{ flex:1; padding:.2in .6in .2in; display:flex; flex-direction:column; justify-content:space-between; gap:.12in; }
+  h2{ font-family:'Archivo Black',sans-serif; font-size:9.5pt; letter-spacing:.16em; text-transform:uppercase; color:var(--ink);
+      display:flex; align-items:center; gap:9px; margin-bottom:9px; }
+  h2::before{ content:""; width:18px; height:4px; background:var(--bham-red); flex:none; }
+  strong{ font-weight:700; color:var(--ink); }
+  .cols{ display:grid; grid-template-columns:1fr 1fr; gap:.45in; }
+
+  /* intro */
+  .intro{ text-align:center; }
+  .intro .lede{ font-size:11.5pt; line-height:1.38; max-width:6.4in; margin:0 auto; color:var(--ink); }
+  .sub-lede{ margin-top:10px; }
+  .sub-lede span{ font-weight:700; color:var(--bham-red); }
+  .pillars{ display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-top:14px; }
+  .pillars div{ background:var(--ink); color:#fff; font-family:'Anton',sans-serif; font-size:15pt; letter-spacing:.06em;
+                text-transform:uppercase; padding:7px 4px 5px; border-bottom:4px solid var(--gold); }
+
+  /* who */
+  .chips{ display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px; }
+  .chips span{ border:1.4px solid var(--ink); font-weight:700; font-size:9.5pt; padding:2px 11px; border-radius:20px; color:var(--ink); }
+  .who{ margin-bottom:10px; }
+  .cohort{ display:flex; align-items:center; gap:14px; border-left:5px solid var(--bham-red); background:#fff; padding:9px 14px; }
+  .cohort .n{ font-family:'Anton',sans-serif; font-size:30pt; line-height:.95; color:var(--ink); white-space:nowrap; }
+  .cohort .t strong{ display:block; font-family:'Archivo Black'; font-size:9.5pt; letter-spacing:.1em; text-transform:uppercase; }
+  .cohort .t span{ color:var(--soft); }
+
+  /* lists */
+  .list{ list-style:none; display:flex; flex-direction:column; gap:5px; }
+  .list li{ display:grid; grid-template-columns:1.32in 1fr; gap:8px; align-items:baseline; }
+  .list li strong{ font-family:'Archivo Black'; font-size:8.8pt; letter-spacing:.05em; text-transform:uppercase; }
+
+  .build{ list-style:none; counter-reset:b; display:flex; flex-direction:column; gap:7px; }
+  .build li{ counter-increment:b; display:grid; grid-template-columns:22px 1fr; gap:10px; align-items:start; }
+  .build li::before{ content:counter(b); font-family:'Anton'; font-size:13pt; line-height:22px; color:#fff; background:var(--ink);
+                     text-align:center; height:22px; }
+  .build li span{ color:var(--soft); }
+  .build .ex{ font-size:8.8pt; color:var(--soft); margin-top:1px; }
+
+  .net{ margin-bottom:6px; }
+  .events{ list-style:none; display:flex; flex-direction:column; gap:5px; }
+  .events li{ padding-left:14px; position:relative; }
+  .events li::before{ content:""; position:absolute; left:0; top:.5em; width:6px; height:6px; background:var(--bham-red); }
+  .flow{ display:flex; margin-top:14px; }
+  .flow div{ flex:1; background:var(--ink); color:#fff; font-family:'Archivo Black'; font-size:8.6pt; letter-spacing:.04em;
+             text-transform:uppercase; text-align:center; padding:8px 14px; display:flex; align-items:center; justify-content:center;
+             clip-path:polygon(0 0, calc(100% - 12px) 0, 100% 50%, calc(100% - 12px) 100%, 0 100%, 12px 50%); }
+  .flow div:first-child{ background:var(--bham-red); clip-path:polygon(0 0, calc(100% - 12px) 0, 100% 50%, calc(100% - 12px) 100%, 0 100%); }
+  .flow div:last-child{ flex:1.2; background:var(--gold); color:var(--ink); }
+  .flow div + div{ margin-left:-5px; }
+
+  /* method */
+  .method{ display:grid; grid-template-columns:repeat(5,1fr); border:1.4px solid var(--ink); }
+  .method > div{ padding:7px 11px 8px; border-right:1px solid var(--rule); background:#fff; }
+  .method > div:last-child{ border-right:0; background:var(--ink); color:#fff; }
+  .method .w{ font-family:'Anton'; font-size:16pt; letter-spacing:.04em; line-height:1.1; color:var(--ink); }
+  .method > div:last-child .w{ color:var(--gold); }
+  .method .q{ font-size:9.5pt; color:var(--soft); }
+  .method > div:last-child .q{ color:#fff; }
+
+  /* footer */
+  footer{ flex:none; background:var(--ink); color:#fff; padding:.17in .6in .19in; display:grid; grid-template-columns:1.3fr 1fr; gap:.3in; gap:.4in; align-items:center; }
+  footer .k{ display:inline-block; font-family:'Archivo Black'; font-size:8.6pt; letter-spacing:.16em; margin-bottom:8px; }
+  .principle .k{ background:var(--bham-red); color:#fff; padding:2px 9px; }
+  .principle .big{ font-family:'Anton'; font-size:16.5pt; white-space:nowrap; line-height:1.15; letter-spacing:.03em; }
+  .principle .big span{ color:var(--gold); }
+  .principle p{ font-size:9pt; color:#ece8df; margin-top:6px; }
+  .goal{ border-left:4px solid var(--gold); padding-left:16px; }
+  .goal .k{ color:var(--gold); }
+  .goal ol{ list-style:none; white-space:nowrap; font-family:'Archivo Black'; font-size:9.6pt; line-height:1.5; }
+  .goal li:last-child{ color:var(--gold); }
+
+  @media screen and (max-width:760px){
+    .page{ width:100%; }
+    .banner,.cols,footer{ grid-template-columns:1fr; }
+    .banner{ padding:18px 16px; } .banner-title{ justify-self:start; text-align:left; }
+    main,footer{ padding:20px 16px; }
+    .pillars{ grid-template-columns:1fr 1fr; }
+    .method{ grid-template-columns:1fr; } .method > div{ border-right:0; border-bottom:1px solid var(--rule); }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="banner">
+    <img src="lockup-reversed.svg" alt="Unity Trendsetters">
+    <div class="banner-title">
+      <div class="city">BIRMINGHAM</div>
+      <div class="sub">CHAPTER <span>·</span> 2026–2027</div>
+    </div>
+  </header>
+  <div class="stripe"></div>
+
+  <main>
+    <section class="intro">
+      <p class="lede">A student leadership and relationship platform connecting university students with executives, founders, entrepreneurs, and organizations.</p>
+      <div class="pillars"><div>Access</div><div>Relationships</div><div>Exposure</div><div>Opportunity</div></div>
+      <p class="sub-lede">Students meet accomplished leaders, ask questions, learn about different industries, and discover opportunities.<br><strong>Meet people. Build relationships. Create opportunities.</strong> <span>Become a Trendsetter.</span></p>
+    </section>
+
+    <section class="cols">
+      <div>
+        <h2>Who should participate</h2>
+        <div class="chips"><span>Business</span><span>STEM</span><span>Hospitality</span><span>Entrepreneurship</span><span>Technology</span></div>
+        <p class="who">Curious, engaged, ambitious students interested in leadership, careers, and entrepreneurship.</p>
+        <div class="cohort">
+          <div class="n">10–12</div>
+          <div class="t"><strong>Founding cohort</strong><span>Build a small, strong group first. Then grow.</span></div>
+        </div>
+      </div>
+      <div>
+        <h2>What the chapter does</h2>
+        <ul class="list">
+          <li><strong>Connect</strong><span>Students meet executives, founders, and professionals.</span></li>
+          <li><strong>Expose</strong><span>New industries, companies, and careers.</span></li>
+          <li><strong>Develop</strong><span>Stronger communicators, networkers, and leaders.</span></li>
+          <li><strong>Create opportunity</strong><span>Internships, mentorship, jobs, and introductions.</span></li>
+          <li><strong>Connect to Unity</strong><span>A pathway into the national Unity network.</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="cols">
+      <div>
+        <h2>What we build first</h2>
+        <ol class="build">
+          <li><div><strong>University connections</strong></div></li>
+          <li><div><strong>Founding students</strong> <span>· first 10–12</span></div></li>
+          <li><div><strong>Birmingham network</strong> <span>· executives, founders</span></div></li>
+          <li><div><strong>Experiences</strong> <span>· a few meaningful ones</span><div class="ex">Executive conversations, company visits, networking gatherings</div></div></li>
+          <li><div><strong>Opportunities</strong> <span>· beyond events</span></div></li>
+        </ol>
+      </div>
+      <div>
+        <h2>The Unity Network</h2>
+        <p class="net">Connect with Unity's existing programming in 2026–2027:</p>
+        <ul class="events">
+          <li>Unity Trendsetters Arkansas (Black History Month)</li>
+          <li>Unity Trendsetters LA</li>
+          <li>Unity national gatherings</li>
+          <li>Executive and corporate experiences</li>
+          <li>Future Unity programs and partnerships</li>
+        </ul>
+        <div class="flow"><div>Birmingham</div><div>Unity Network</div><div>National Opportunities</div></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>The Unity Method</h2>
+      <div class="method">
+        <div><div class="w">MAP</div><div class="q">Who is in the room?</div></div>
+        <div><div class="w">MATCH</div><div class="q">Who should meet?</div></div>
+        <div><div class="w">CONNECT</div><div class="q">Build the relationship.</div></div>
+        <div><div class="w">ARCHITECT</div><div class="q">What can we build?</div></div>
+        <div><div class="w">TRANSACT</div><div class="q">What happens next?</div></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="principle">
+      <div class="k">THE BIRMINGHAM PRINCIPLE</div>
+      <div class="big">BUILD LOCAL. CONNECT NATIONAL. <span>THINK GLOBAL.</span></div>
+      <p>Students meet people they would not normally meet and see opportunities they would not normally see.</p>
+    </div>
+    <div class="goal">
+      <div class="k">THE GOAL</div>
+      <ol>
+        <li>Start with 10–12 students.</li>
+        <li>Build strong relationships.</li>
+        <li>Create meaningful opportunities.</li>
+        <li>Then grow.</li>
+      </ol>
+    </div>
+  </footer>
+</div>
+</body>
+</html>

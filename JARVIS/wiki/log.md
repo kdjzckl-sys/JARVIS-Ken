@@ -4,6 +4,22 @@ Chronological, append-only. Ingests, syntheses-filed-back-from-query, and lint p
 
 Entry format — keep the `## [YYYY-MM-DD] <action> | <subject>` prefix consistent so the log stays grep-able: `grep "^## \[" log.md | tail -10`.
 
+## [2026-10-02] ingest | LLM-based Agentic Reasoning Frameworks: A Survey from Methods to Scenarios (arXiv:2508.17692)
+
+- New source page: `pages/sources/2026-10-02-llm-based-agentic-reasoning-frameworks-a-survey-from-methods.md` — arXiv:2508.17692v2; unified formal language for three-level taxonomy of LLM-based agentic reasoning frameworks (single-agent / tool-based / multi-agent); reviews scientific discovery, healthcare, software engineering, society, economics, general-purpose application scenarios; compares evaluation strategies per category; abstract only; paper #156 in JARVIS multi-agent cluster; Auctus delivery surface #82
+- New concept stub: `pages/concepts/llm-agentic-reasoning-taxonomy.md` — three-level compositional taxonomy; evaluation criteria differ per level (direct instance of [[eval-safety-gap]]); architecture selection vocabulary for Auctus client engagements; links to [[agentic-evaluation]], [[auctus-systems-and-ops]], [[jarvis]], [[eval-safety-gap]], [[containment-verification]]
+- Updated: `pages/entities/auctus-systems-and-ops.md` — source-id added to frontmatter sources list; HTML comment prepended (delivery surface #82 framing: three-level taxonomy as Auctus architecture vocabulary); `last_updated: 2026-10-02`
+- Updated: `pages/entities/jarvis.md` — source-id added to frontmatter sources list; `last_updated: 2026-10-02`
+- Updated: `pages/concepts/agentic-evaluation.md` — source-id added to frontmatter sources list; `last_updated: 2026-10-02`
+- Updated: `index.md` — new source entry prepended (Sources section); new concept entry prepended (Concepts section)
+- §4a check: source page → [[auctus-systems-and-ops]] ✓ (entity, first Connections link) + [[jarvis]] ✓ (entity, second link); llm-agentic-reasoning-taxonomy stub → [[auctus-systems-and-ops]] ✓ + [[jarvis]] ✓ (via Connections); reverse links: both entity pages carry new source-id in frontmatter ✓; no orphans
+
+## [2026-10-02] skip | Federal Reserve Board announces approval of application by Fleur Capital Corporation
+
+- Clipper captured title only — press release body absent from raw file. No claims extractable.
+- Skipped: no signal, ingesting would create an empty shell source page.
+- Action: raw file stays in `raw/web/`; re-clip with content if needed.
+
 ## [2026-10-01] ingest | Survival is the Only Reward: Sustainable Self-Training Through Environment-Mediated Selection (arXiv:2601.12310)
 
 - New source page: `pages/sources/2026-10-01-survival-is-the-only-reward-sustainable-self-training-throug.md` — arXiv:2601.12310v2; environment-mediated selection replaces reward functions entirely; NSL (negative-space learning) = improvement through persistence + pruning under consolidation pressure; **load-bearing**: "environment-grounded selection enables sustainable open-ended self-improvement...without reliance on human-curated data or complex reward shaping"; no proxy → reward hacking evolutionarily unstable; abstract only; paper #153 in JARVIS cluster; Auctus delivery surface #79
@@ -2224,3 +2240,30 @@ Third ingest of the day from the same course text. Longest chapter in the reader
 - Updated: `pages/entities/jarvis.md` — source added to frontmatter; body entry appended; last_updated already 2026-10-01.
 - Updated: `index.md` — new source entry prepended to Sources section (paper #151, above runtime-contracts); new [[scaffold-architecture-evaluation]] concept entry prepended to Concepts section.
 - §4a check: source page → [[auctus-systems-and-ops]] ✓ (entity, first Connections link); [[jarvis]] ✓ (entity, second Connections link); [[auctus-systems-and-ops]] frontmatter + body entry ✓; [[jarvis]] frontmatter + body entry ✓; [[scaffold-architecture-evaluation]] → [[auctus-systems-and-ops]] ✓ (entity in Related); [[agentic-evaluation]] and [[eval-safety-gap]] both link to [[auctus-systems-and-ops]] ✓; no orphans.
+
+## [2026-10-01] ingest | D²-Monitor: Dynamic Safety Monitoring for Diffusion LLMs via Hesitation Signals (arXiv:2605.25893)
+
+- New source page: `pages/sources/2026-10-01-d-2-monitor-dynamic-safety-monitoring-for-diffusion-llms-via.md` — arXiv:2605.25893v2; D²-Monitor; two-stage safety probe for D-LLMs; **load-bearing**: "the most informative signal is safety hesitation: intermediate hidden states repeatedly falling within a small margin of the probe's decision boundary" — hesitation-step count predicts probe failure; lightweight probe + hesitation estimate gates escalation to trajectory-specialized probe; SOTA at ≤0.93M parameters across 3 datasets × 4 D-LLMs vs. 8 baselines; D74 in [[agentic-evaluation]]; 33rd instance of [[eval-safety-gap]]; Auctus delivery surface #80; paper #154 in JARVIS cluster. Abstract only.
+- Created: `pages/concepts/diffusion-llm-safety-monitoring.md` — founding concept page; D-LLM architecture exposes denoising trajectory signals structurally absent from AR-LLM monitoring; D²-Monitor two-stage architecture; links to [[auctus-systems-and-ops]], [[jarvis]], [[hesitation-signal-probing]], [[eval-safety-gap]], [[agentic-evaluation]].
+- Created: `pages/concepts/hesitation-signal-probing.md` — founding concept page; hesitation = intermediate hidden states near probe decision boundary; hesitation-step count as endogenous sample-difficulty proxy; lightweight-first + escalate design; links to [[auctus-systems-and-ops]], [[jarvis]], [[diffusion-llm-safety-monitoring]], [[eval-safety-gap]].
+- Updated: `pages/concepts/eval-safety-gap.md` — source added to frontmatter (33rd); thirty-third instance entries appended ([[diffusion-llm-safety-monitoring]] + source line); fixed malformed wiki link from prior edit; last_updated 2026-10-01.
+- Updated: `pages/concepts/agentic-evaluation.md` — source added to frontmatter (also patched missing safety-under-scaffolding entry); D74 section appended (D-LLM safety monitoring evaluation axis); last_updated 2026-10-01.
+- Updated: `pages/entities/auctus-systems-and-ops.md` — source added to frontmatter; HTML comment block prepended (delivery surface #80); last_updated 2026-10-01.
+- Updated: `pages/entities/jarvis.md` — source added to frontmatter; last_updated 2026-10-01.
+- Updated: `index.md` — new source entry prepended to Sources section (above survival-is-the-only-reward); new [[diffusion-llm-safety-monitoring]] and [[hesitation-signal-probing]] concept entries prepended to Concepts section.
+- §4a check: source page → [[auctus-systems-and-ops]] ✓ (entity, first Connections link); [[jarvis]] ✓ (entity, second Connections link); [[auctus-systems-and-ops]] frontmatter + HTML comment ✓; [[jarvis]] frontmatter ✓; [[diffusion-llm-safety-monitoring]] → [[auctus-systems-and-ops]] ✓ (entity in Connections); [[hesitation-signal-probing]] → [[auctus-systems-and-ops]] ✓ (entity in Connections); [[eval-safety-gap]] and [[agentic-evaluation]] both link to [[auctus-systems-and-ops]] ✓; no orphans.
+
+## [2026-10-01] ingest | Emergent alignment and the projectability of ethical personas (arXiv:2606.09475)
+
+Source: `raw/web/2026-10-01-emergent-alignment-and-the-projectability-of-ethical-persona.md` (abstract only, arXiv:2606.09475, cs.AI, June 2026).
+
+- **New source page**: `pages/sources/2026-10-01-emergent-alignment-and-the-projectability-of-ethical-persona.md` — full ingest; key claims (emergent alignment confirmed across four constitutions + filtered-out categories; PSM mechanism; projectability desideratum); D75 in [[agentic-evaluation]]; 34th instance of [[eval-safety-gap]]; Auctus delivery surface #81; paper #155 in JARVIS multi-agent cluster.
+- **New concept stubs**: `pages/concepts/emergent-alignment.md`, `pages/concepts/persona-selection-model.md`, `pages/concepts/ethical-persona-projectability.md` — three new nodes extending the alignment cluster.
+- **Updated**: `pages/concepts/emergent-misalignment.md` — second source added; PSM account section appended (explains both alignment directions via shared mechanism); last_updated 2026-10-01.
+- **Updated**: `pages/concepts/synthetic-persona-pretraining.md` — second source added; PSM relationship section appended (SPP as pretraining-library expansion; projectability as evaluation lens); last_updated 2026-10-01.
+- **Updated**: `pages/concepts/agentic-evaluation.md` — source added to frontmatter; D75 section appended (constitutional alignment × projectability evaluation axis); last_updated 2026-10-01.
+- **Updated**: `pages/concepts/eval-safety-gap.md` — source added to frontmatter; 34th instance appended (in-distribution safety = proxy; cross-category + filtered-out projectability = target; PSM mechanism explains gap).
+- **Updated**: `pages/entities/auctus-systems-and-ops.md` — source added to frontmatter; HTML comment block prepended (delivery surface #81); last_updated 2026-10-01.
+- **Updated**: `pages/entities/jarvis.md` — source added to frontmatter.
+- **Updated**: `index.md` — new source entry prepended; new entries for [[emergent-alignment]], [[persona-selection-model]], [[ethical-persona-projectability]] added to Concepts section; [[emergent-misalignment]] and [[synthetic-persona-pretraining]] entries updated.
+- §4a check: source page → [[auctus-systems-and-ops]] ✓ (entity, first Connections link); [[jarvis]] ✓ (entity, second Connections link); entity frontmatter updated ✓; new concept stubs → [[auctus-systems-and-ops]] and [[jarvis]] ✓ (in Connections of each stub); [[emergent-misalignment]] → [[auctus-systems-and-ops]] ✓ (pre-existing); [[synthetic-persona-pretraining]] → [[auctus-systems-and-ops]] ✓ (pre-existing); no orphans.

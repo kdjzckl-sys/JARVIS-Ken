@@ -9,9 +9,9 @@ how_met: cold
 status: cold
 sourced: 2026-09-11
 first_touch: ""
-planned_first_touch: 2026-09-18
+planned_first_touch: 2026-10-21
 last_touch: ""
-next_touch: 2026-09-18
+next_touch: 2026-10-21  # re-dated 2026-10-04 (connect queue). Direct school email, NOT an intro via Schild.
 tier: faculty
 headline: "Stress-testing econometrics — where the classroom version stops"
 template: faculty-t1
@@ -223,3 +223,30 @@ follow-up if there is no reply, never a second cold email; nothing sends itself.
 - 2026-09-17 — Scored through the outreach gate. Cut 116 → 90 words, subject rewritten
   off the dominant corpus pattern. Send copy fixed at MASS 0.0 / SIGNAL 84.4. Staged
   2026-09-18 as planned. **Still unsent.**
+
+## 2026-10-04 — FIXED IN PLACE (connect queue, move `ask_for_intro` via mark-schild, open_draft). THIS IS THE SEND COPY.
+
+**The queue's move is wrong for this person, and the draft does not follow it.** It routed her as rung 1, "ask the person you know there for a double-opt-in intro", via Mark Schild. Three reasons to refuse:
+1. She teaches at Kenneth's own school. A professor is reached by school email or office hours, not through an intermediary. Asking a dean to introduce a student to a faculty member down the hall reads as odd from both sides.
+2. Schild is in Finance and student success, not Economics and Legal Studies, and Kenneth hasn't had his first meeting with Schild yet (booking + note go 10-07). An intro ask before that meeting spends the only first impression on someone else's errand.
+3. The connect README excludes megabank-style false bridges; "same university" is the same class of false bridge at a 10,000-student school.
+
+**So: one direct email from the SHU address, Wed 2026-10-21.** That clears the Finance-faculty cluster (Xu 10-06, Schild 10-07, Milano 10-08, Saccoman 10-13, Droussiotis 10-14, Holtzman 10-20) by a day and is a different department. The 09-17 copy (MASS 0 / SIGNAL 84) was the base; changes: the Kenneth line now carries the co-VP fact and the FOMC model (the reason he can ask an econometrics question at all), the CV recital is cut, and it signs off, which the 09-17 copy didn't.
+
+**Subject:** Stress-testing econometrics — where the classroom version stops
+
+> Professor Zanzalari,
+>
+> I'm a Math Finance sophomore, co-VP of the Hall Street Fund, and I built an ordered-logit model of 36 years of FOMC decisions.
+>
+> At the Boston Fed you helped design the econometric framework for bank stress testing, then oversaw model development at Citigroup. How much of that work is econometrics as taught, and how much becomes its own discipline once a bank's risk function applies it?
+>
+> Or I'll bring it to office hours.
+>
+> Best regards,
+> Kenneth Lionel
+
+- Gate `--level faculty`: MASS 6.7 / SIGNAL 68.8, SEND (2026-10-04). 79 words. Under the 90-word faculty band and under 80.
+- "Best regards, Kenneth Lionel" is kept here on purpose: this is a cold first-touch email, the one place the template's formal close belongs.
+- Follow-up: none by email (faculty rule). If no reply in 10 days, office hours.
+- 2026-10-04 — Fixed in place by extro. Nothing sent.

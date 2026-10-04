@@ -7,6 +7,40 @@ source — they never enter `pipeline.md` and are never drafted to.
 **Gate:** full name + current firm + current title/seat + Seton Hall tie (degree +
 approx. class year) + public source URL. All five, or it stays here.
 
+## 2026-10-02 — SIX ROWS ADDED, ONE ROW UPDATED (FRIEDMAN), EIGHT NAMES REFUSED OR EXCLUDED
+
+**Net-new verified into `pipeline.md` this run: TWO** (John Ogrodnick, HPS; Cathleen C. Mack, Solomon Partners), both from the firm-bio sweep.
+**Net-new unverified: SIX.** No row on this page was promoted.
+
+| Name | What's known | Missing field(s) | Source |
+|---|---|---|---|
+| **Michael Finck** | **Ramirez Asset Management** (NYC; affiliate of Samuel A. Ramirez & Co.). Client Service and Marketing team since **2016**: *"responsible for managing client relationships, marketing the firm's fixed income products, and developing new business opportunities."* Prior: research specialist covering the **municipal primary markets at ICE Data Services**. *"Mike holds a B.S. in Finance from Seton Hall University."* **Seat: tier 3, institutional fixed-income client coverage at an asset manager** | **Class year.** No year on the page. **FINRA has no match.** The only Michael Finck on BrokerCheck (MICHAEL ALAN FINCK, CRD 6800037) is a Michigan Huntington/Key rep, a different man, refused. **Closer:** any dated first role (the ICE Data start year) | https://www.ramirezam.com/FixedIncomeSolutions |
+| **Peter Sigismondi** | **Ramirez Asset Management**, **Chief Compliance Officer** since July 2012 (joined Oct 2011). Prior: compliance officer, **Goldman Sachs** 2000-2011; supervisor of examiners, **FINRA/NASD** 1996-2000. *"He holds an MBA in Finance from Seton Hall University Stillman School of Business and a BA in Economics and English from Rutgers University."* FINRA **CRD 1437575**, Active, Samuel A. Ramirez & Company, industry start **1989-11-10**. **Seat: tier 5, compliance** | **SHU class year.** The Seton Hall degree is the **MBA**, and its year isn't derivable. The 1989 industry start dates the Rutgers BA, not the Stillman MBA | https://www.ramirezam.com/OurFirm |
+| **Viral Naik** | **General Atlantic**, **Senior Vice President and Head of Credit Investment Operations**. Prior: Head of Operations, Iron Park Capital (2019-23); **Head of Trading Operations, Treasury and Fund Financing, Oak Hill Advisors** (2005-19); JPMorgan fixed-income trading support (2000-05). Education printed: *"Rutgers University, B.A., Economics and Political Science"* / *"Seton Hall University Stillman School of Business, M.B.A."* **Seat: tier 5, credit operations / treasury at a growth-equity and credit manager (NYC)** | **SHU class year.** The MBA year isn't printed and can't be derived (the 2000 JPM start dates the Rutgers BA). FINRA: no match | https://www.generalatlantic.com/people/viral-naik/ |
+| **Mike Longo** | **KKR**, **Director**, Private Markets Finance team (Business Operations), New York. *"joined KKR in 2008 … has worked in various roles across private markets finance and operations. He received a B.S. in Accounting from Seton Hall University and an M.B.A from NYU Stern."* **Seat: tier 4-5, fund finance at a PE firm** | **Class year.** A 2008 KKR join with no earlier employer printed *suggests* ~2008, but it's **one anchor, not two** (the Furey bar), and FINRA has no KKR match among eight Michael Longos. **Not derived** | https://www.kkr.com/about/our-people/mike-longo |
+| **Matthew Bennett** | **HPS Investment Partners**, **Executive Director**, New York (`teamTax: Investment Team`). Joined 2024 from Guardian Life (Assistant GC, investment transactions). Previously GC of A&P, and Schulte Roth & Zabel. *"holds a BA in Political Science from Kean University and a JD from Seton Hall University School of Law."* **Seat: legal, investment transactions. Law tie, not Stillman (the Kitaigorovski rule)** | **Class year, and the seat is legal.** Low priority | https://www.hpspartners.com/our-story/team-culture |
+| **Daniel Prezioso** | **Olden Lane**, **Partner** (firm location and product line not read this run; confirm before any draft). FINRA **CRD 6751978**, Active, Olden Lane Securities, industry start **2017-04-30**. *"J.D. magna cum laude from Seton Hall Law School"* and B.A. cum laude, University of Maryland. **Seat: tier 4-5, partner at a FINRA-registered broker-dealer** | **Class year.** The JD year isn't printed. The 2017 FINRA start follows a legal career, so it doesn't date the JD | https://oldenlane.com/our-team |
+
+### UPDATED IN PLACE (no new row)
+
+- **Douglas Friedman (Tradeweb):** the live leadership page, read 2026-10-02, now gives him as **Chief Legal Officer** (*"appointed General Counsel in
+  2009 and Chief Legal Officer in 2025"*) and a member of the Executive Committee. Still **J.D., Seton Hall University School of Law**, B.A. Michigan, joined
+  Tradeweb 2005. **Still blocked on class year.** https://www.tradeweb.com/who-we-are/leadership/douglas-friedman/
+
+### EXCLUDED OR REFUSED (no rows; recorded so nobody re-derives them)
+
+| Name | Why not | Source |
+|---|---|---|
+| **Louis A. Sarno** | **Phrase-first false positive, eleventh instance, and a new mechanism: the search engine stitched two bios together.** The summary said he holds a Seton Hall MBA. The live page says *"Mr. Sarno is a graduate of Fordham University with a B.A. in Economics and History."* The Seton Hall MBA belongs to Sigismondi, two bios down | https://www.ramirezam.com/FixedIncomeSolutions |
+| **Kenneth Windheim** | Search summary attached a Seton Hall tie. Marketscreener prints **GWU (1981) and NYU MBA only**, and he has no open positions | https://www.marketscreener.com/insider/KENNETH-WINDHEIM-A05VXX/ |
+| **John Alexander Ogrodnick** (FINRA CRD 2516489) | **Surname trap.** A Michigan retail rep (LPL Enterprise, Pruco, J.P. Turner, from 1994). **Not** John Ogrodnick of HPS/Guardian, who holds a `pipeline.md` row. Never merge | https://brokercheck.finra.org/individual/summary/2516489 |
+| **Jonathan Bersch** | Gate-complete on tie (MBA, Seton Hall), **out of scope on seat**: KKR MD, Global Head of Corporate Real Estate (the firm's own offices) | https://www.kkr.com/about/our-people/jonathan-bersch |
+| **Annabelle Bexiga** | Seton Hall B.S. computer science (b. 1962). **Out of scope**: DWS supervisory-board member (term printed as ending 2023), career in technology (ex-CIO) | https://www.dws.com/our-profile/leadership-team/annabelle-bexiga/ |
+| **Brad Carpenter** | Seton Hall **M.P.A.**. General Atlantic security role, ex-FBI. Out of scope | https://www.generalatlantic.com/people/brad-carpenter/ |
+| **Celeste Wright Harris / Chenoa Taitt** | Seton Hall degrees. **Out of scope on seat**: CHRO at Loop Capital (Chicago); EVP Marketing & Communications at Stephens | https://www.loopcapital.com/people/celeste-wright-harris/ · https://www.stephens.com/corporate/people/chenoa-taitt |
+
+---
+
 ## 2026-10-01 — NO ROWS ADDED; FIVE NAMES REFUSED OR EXCLUDED SO NO FUTURE RUN RE-DERIVES THEM
 
 **Net-new verified into `pipeline.md` this run: TWO** (Matthew Scott, AB; James P. Furey, Piper Sandler). Both went **straight to the pipeline**: each

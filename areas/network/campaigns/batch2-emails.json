@@ -1,0 +1,88 @@
+{
+  "emails": [
+    {
+      "id": "spk2-lobel",
+      "to": "il26@stern.nyu.edu",
+      "subject": "Seton Hall, Oct 20: \"MBA as a vibecoder\" for undergrad founders",
+      "body": "Professor Lobel,\n\nI'm Kenneth Lionel, Head of Sponsorship & Partnerships for the Seton Hall Entrepreneurship Club. On the evening of Tuesday, October 20, we're hosting an in-person event on campus in South Orange on one topic: how to use AI to build your startup.\n\nYour Foundations of AI Agents course has a session called \"MBA as a vibecoder,\" on how non-engineers can ship real software with the right scaffolding. That is exactly the gap in our room. Most of our members are business students with ideas and no technical cofounder, and nobody has shown them that building a working agent in one lab session is now a realistic first step.\n\nWould you give a 30-minute talk plus Q&A, or a fireside chat I moderate, on campus that evening? We're a student club with no budget, so I'll handle everything on our end.\n\nWould you be open to it?\n\nEither way, I'd love to hop on a quick call to get to know you and hear more about your journey.\n\nBest,"
+    },
+    {
+      "id": "spk2-peng",
+      "to": "tianyi.peng@columbia.edu",
+      "subject": "Oct 20, Seton Hall: from Cimulate to student founders",
+      "body": "Professor Peng,\n\nI'm Kenneth Lionel, Head of Sponsorship & Partnerships for the Seton Hall Entrepreneurship Club. On the evening of Tuesday, October 20, we're hosting an in-person event on campus in South Orange on how to use AI to build your startup.\n\nYou were a founding member of Cimulate.AI before Salesforce acquired it, and you now co-host the Columbia Engineering AI Entrepreneurship Series. Very few people have both built a generative AI company from the inside and spent a year interviewing the founders doing it now. Our members are trying to figure out where AI actually creates a business versus a demo, and that combination is exactly what they're missing.\n\nWould you give a 30-minute talk plus Q&A, or a fireside chat I moderate, on campus that evening? We're a student club with no budget, so I'll handle all the logistics.\n\nWould you be open to it?\n\nEither way, I'd love to hop on a quick call to get to know you and hear more about your journey.\n\nBest,"
+    },
+    {
+      "id": "spk2-bandera",
+      "to": "cesar.bandera@njit.edu",
+      "subject": "Oct 20 at Seton Hall: rechecking GenAI, for student founders",
+      "body": "Professor Bandera,\n\nI'm Kenneth Lionel, Head of Sponsorship & Partnerships for the Seton Hall Entrepreneurship Club. On the evening of Tuesday, October 20, we're hosting an in-person event on campus in South Orange on one topic: how to use AI to build your startup.\n\nIn your HICSS 2025 paper with Katia Passerini, you had ChatGPT score 113 students' entrepreneurship mind maps, reran the same data eight months later, and concluded that GenAI learns fast but has to be rechecked rather than trusted on hype. That is the habit our student founders lack. They treat whatever a model returns as finished work. You also teach most of NJIT's entrepreneurship courses and run the Tech Venture Support Program, so you can show them where AI speeds a startup up and where it quietly misleads.\n\nWould you give a 30-minute talk plus Q&A, or a fireside chat I moderate, on campus that evening? We're a student club with no budget.\n\nWould you be open to it?\n\nEither way, I'd love to hop on a quick call to get to know you and hear more about your journey.\n\nBest,"
+    },
+    {
+      "id": "spk2-girotra",
+      "to": "girotra@cornell.edu",
+      "subject": "Seton Hall, Oct 20: AI as an engine, not a decoration",
+      "body": "Professor Girotra,\n\nI'm Kenneth Lionel, Head of Sponsorship & Partnerships for the Seton Hall Entrepreneurship Club. On the evening of Tuesday, October 20, we're hosting an in-person event on campus in South Orange on how to use AI to build your startup.\n\nAt the Cornell EMBA Summit in March 2025 you said most organizations are adding AI like a decoration, not an engine, and that the missing piece is leaders who restructure around it. A student startup has no old workflow to unlearn, which makes our members the people who can actually build around the engine from day one. Nobody has told them that yet.\n\nWould you give a 30-minute talk plus Q&A, or a fireside chat I moderate, on campus that evening? If the trip from Roosevelt Island doesn't work, 20 minutes on video would still land.\n\nWould you be open to it?\n\nEither way, I'd love to hop on a quick call to get to know you and hear more about your journey.\n\nBest,"
+    },
+    {
+      "id": "spk2-lee",
+      "to": "awl2108@columbia.edu",
+      "subject": "Oct 20 at Seton Hall: which AI founders actually win",
+      "body": "Professor Lee,\n\nI'm Kenneth Lionel, Head of Sponsorship & Partnerships for the Seton Hall Entrepreneurship Club. On the evening of Tuesday, October 20, we're hosting an in-person event on campus in South Orange on how to use AI to build your startup.\n\nYou recently said the strongest founders don't just understand AI, they understand the industry they're selling into, and that roughly a third of VC-backed founders are now solo. Our members hear the first half constantly and almost never the second. Undergrads deciding whether to start alone with AI tools need someone whose network has evaluated over 20,000 startups to tell them what separates the ones that last.\n\nWould you give a 30-minute talk plus Q&A, or a fireside chat I moderate, on campus that evening? If the trip doesn't work, 20 minutes on video would still help.\n\nWould you be open to it?\n\nEither way, I'd love to hop on a quick call to get to know you and hear more about your journey.\n\nBest,"
+    },
+    {
+      "id": "spk2-narasimhan",
+      "to": "karthikn@cs.princeton.edu",
+      "subject": "Oct 20 at Seton Hall: how agents actually ship, from τ-bench",
+      "body": "Professor Narasimhan,\n\nI'm Kenneth Lionel, Head of Sponsorship & Partnerships for the Seton Hall Entrepreneurship Club. On the evening of Tuesday, October 20, we're hosting an in-person session on campus in South Orange on one topic: how to use AI to build your startup.\n\nYour June 2025 τ²-bench post argued that agents fail when they act alone and succeed when they coordinate with the user toward a shared goal. Our student founders are wiring agents into products right now with no way to judge whether those agents will hold up in front of a real customer. Hearing how Sierra measures that, from someone who also co-wrote ReAct and SWE-agent, would cut through a lot of hype for them.\n\nWould you give a 30-minute talk plus Q&A, or a fireside chat I moderate, on campus? We're a student club with no budget, so I'd be glad to make it 20 minutes over video instead if that's easier.\n\nWould you be open to it?\n\nEither way, I'd love to hop on a quick call to get to know you and hear more about your journey.\n\nBest,"
+    },
+    {
+      "id": "spk2-subbalakshmi",
+      "to": "ksubbala@stevens.edu",
+      "subject": "Oct 20 at Seton Hall: building startups on AI that still fails",
+      "body": "Professor Subbalakshmi,\n\nI'm Kenneth Lionel, Head of Sponsorship & Partnerships for the Seton Hall Entrepreneurship Club. On the evening of Tuesday, October 20, we're hosting an on-campus event on one topic: how to use AI to build your startup.\n\nIn your February 2024 Stevens interview you described your Roomba still shutting itself in the bathroom and going after the bathmat, and argued that you have to dig deeper into what an AI system is actually doing. Our student founders are shipping products on top of models they barely inspect. Someone who directs an AI institute and has co-founded companies is exactly who should tell them where that breaks.\n\nWould you give a 30-minute talk plus Q&A on campus in South Orange, or do a fireside chat that I moderate? We're a student club with no budget, and I want to be upfront about that.\n\nWould you be open to it?\n\nEither way, I'd love to hop on a quick call to get to know you and hear more about your journey.\n\nBest,"
+    },
+    {
+      "id": "spk2-kuyan",
+      "to": "kuyan@nyu.edu",
+      "subject": "Oct 20 at Seton Hall: what AI NexusLab taught you about founders",
+      "body": "Steven,\n\nI'm Kenneth Lionel, Head of Sponsorship & Partnerships for the Seton Hall Entrepreneurship Club. On the evening of Tuesday, October 20, we're hosting an in-person event on campus in South Orange on how to use AI to build your startup.\n\nYou helped launch AI NexusLab with ffVC back in 2016, years before every pitch deck said AI, and you've run Future Labs since 2009. That means you've watched which AI companies survived the hype cycle and which didn't. Our members are starting companies right now with tools that didn't exist two years ago, and they need someone who can separate the durable patterns from the noise.\n\nWould you give a 30-minute talk plus Q&A, or a fireside chat I moderate, on campus that evening? We're a student club with no budget, so I'll handle the logistics.\n\nWould you be open to it?\n\nEither way, I'd love to hop on a quick call to get to know you and hear more about your journey.\n\nBest,"
+    },
+    {
+      "id": "spk2-wu",
+      "to": "ewu@cs.columbia.edu",
+      "subject": "Seton Hall, Oct 20: where AI agents break for founders",
+      "body": "Professor Wu,\n\nI'm Kenneth Lionel, Head of Sponsorship & Partnerships for the Seton Hall Entrepreneurship Club. On the evening of Tuesday, October 20, we're hosting an in-person event on campus in South Orange on how to use AI to build your startup.\n\nYour DAPLab work starts from a future where agents automate complex work safely and reliably, and the AI Entrepreneurship Series you co-host has put founders like the team behind \"Cursor for Law\" in front of Columbia students. Our members are building on agents right now without knowing where they fail. Someone who studies the layer underneath would save them months of building on sand.\n\nWould you give a 30-minute talk plus Q&A, or a fireside chat I moderate, on campus that evening? We're a student club with no budget, so I'll handle the logistics.\n\nWould you be open to it?\n\nEither way, I'd love to hop on a quick call to get to know you and hear more about your journey.\n\nBest,"
+    },
+    {
+      "id": "spk2-ehrlich",
+      "to": "michael.a.ehrlich@njit.edu",
+      "subject": "Angels, AI and first checks: Seton Hall, Oct 20",
+      "body": "Professor Ehrlich,\n\nI'm Kenneth Lionel, Head of Sponsorship & Partnerships for the Seton Hall Entrepreneurship Club. On the evening of Tuesday, October 20, we're hosting an in-person event in South Orange on one topic: how to use AI to build your startup.\n\nYour research asks whether angel investors back people who look like themselves. That question gets sharper when a student can build a working product with AI tools in a few weeks: if the prototype is cheap, what does an angel actually underwrite? You've taught entrepreneurial finance at NJIT and run Lean Startup sessions for inventors, so you can tell our founders what the first check is really buying now.\n\nWould you give a 30-minute talk plus Q&A on campus, or a fireside chat that I moderate? We're a student club with no budget.\n\nWould you consider it?\n\nEither way, I'd love to hop on a quick call to get to know you and hear more about your journey.\n\nBest,"
+    },
+    {
+      "id": "spk2-bachenheimer",
+      "to": "bbachenheimer@pace.edu",
+      "subject": "Oct 20, Seton Hall: AI and the student founder",
+      "body": "Professor Bachenheimer,\n\nI'm Kenneth Lionel, Head of Sponsorship & Partnerships for the Seton Hall Entrepreneurship Club. On the evening of Tuesday, October 20, we're hosting an in-person event on campus in South Orange on how to use AI to build your startup.\n\nOn the Pace podcast last October you talked about AI creating new kinds of work while redefining what innovation means, and about what that shift asks of students and entrepreneurs. You ran Pace's Entrepreneurship Lab for a decade, so you've seen what student founders actually need. Ours are trying to work out whether AI makes starting a company easier or just noisier, and they'd value a straight answer from someone who has coached hundreds of first-time founders.\n\nWould you give a 30-minute talk plus Q&A, or a fireside chat I moderate, on campus that evening? We're a student club with no budget, so I'll handle the logistics.\n\nWould you be open to it?\n\nEither way, I'd love to hop on a quick call to get to know you and hear more about your journey.\n\nBest,"
+    },
+    {
+      "id": "spk2-samuel",
+      "to": "jim.samuel@rutgers.edu",
+      "subject": "Agentic AI for student founders, Seton Hall, Oct 20",
+      "body": "Professor Samuel,\n\nI'm Kenneth Lionel, Head of Sponsorship & Partnerships for the Seton Hall Entrepreneurship Club. On the evening of Tuesday, October 20, we're running an in-person event in South Orange on one topic: how to use AI to build your startup.\n\nLast September you facilitated the Bloustein session on the opportunities, risks and economics of agentic AI. The economics piece is what our student founders skip. They can wire up an agent in a weekend but rarely ask what it costs per task, where it fails, or whether a person should still own the step. You also lead AI strategy at AIXosphere, so you see it from the operator side too.\n\nWould you give a 30-minute talk plus Q&A on campus, or join a fireside chat that I moderate? We're a student club without a budget, and I'd rather say that up front.\n\nWould you consider it?\n\nEither way, I'd love to hop on a quick call to get to know you and hear more about your journey.\n\nBest,"
+    },
+    {
+      "id": "spk2-kuenne",
+      "to": "ckuenne62@princeton.edu",
+      "subject": "Founder personality in an AI-built startup, Oct 20, Seton Hall",
+      "body": "Professor Kuenne,\n\nI'm Kenneth Lionel, Head of Sponsorship & Partnerships for the Seton Hall Entrepreneurship Club. On the evening of Tuesday, October 20, we're holding an in-person event in South Orange on one topic: how to use AI to build your startup.\n\nBuilt for Growth argues that a founder's personality shapes how a company scales. With AI tools, small teams now ship what used to take a department, so the founder's habits get copied into the whole company almost immediately. You built Rosetta and have taught High-Tech Entrepreneurship at Princeton to more than 600 students, so you can tell our founders what still depends on them when the tools do the rest.\n\nWould you give a 30-minute talk plus Q&A on campus, or a fireside chat that I moderate? We're a student club with no budget.\n\nWould you be open to it?\n\nEither way, I'd love to hop on a quick call to get to know you and hear more about your journey.\n\nBest,"
+    },
+    {
+      "id": "spk2-kim-parker",
+      "to": "shillakimparker@princeton.edu",
+      "subject": "Founding Thrilling, then Amex Digital Labs: Oct 20 at Seton Hall",
+      "body": "Professor Kim-Parker,\n\nI'm Kenneth Lionel, Head of Sponsorship & Partnerships for the Seton Hall Entrepreneurship Club. On the evening of Tuesday, October 20, we're hosting an in-person event in South Orange on one topic: how to use AI to build your startup.\n\nYou founded Thrilling and now run Digital Labs at American Express, building new technology products inside a large company. At Princeton you teach Entrepreneurial Leadership, which covers the parts of founding that tools don't solve: crises, relationships, knowing your own gaps. Our student founders can now build a product with AI in a weekend and then stall on exactly those parts. You've seen both sides, as a venture-backed founder and as the person deciding which internal bets get built.\n\nWould you give a 30-minute talk plus Q&A on campus, or a fireside chat that I moderate? We're a student club with no budget.\n\nWould you consider it?\n\nEither way, I'd love to hop on a quick call to get to know you and hear more about your journey.\n\nBest,"
+    }
+  ]
+}

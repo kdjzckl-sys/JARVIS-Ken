@@ -9,9 +9,9 @@ how_met: school
 status: cold
 sourced: 2026-07-28
 first_touch: ""
-planned_first_touch: 2026-09-23  # was 2026-09-01. Email draft RETIRED 2026-09-14 — hook expired 09-08 and the file's own rule forbids a third re-date. Replaced by an in-person introduction.
+planned_first_touch: 2026-10-14  # in person; every email draft below is RETIRED
 last_touch: ""
-next_touch: 2026-09-23  # IN-PERSON office-hours visit, not a send. See Touchpoints 2026-09-14.
+next_touch: 2026-10-14  # IN-PERSON office-hours visit (connect queue 2026-10-02, office_hours). Not a send.
 priority: high
 pirate_overlap: false
 # Channel block
@@ -73,6 +73,8 @@ which room to be in. The referral is a year-two conversation.
 becomes a semester-long weekly/biweekly contact, not a 4-week cold cadence.
 
 ## Touchpoints
+
+- 2026-10-02 — Connect queue (`office_hours`, open_draft). Email path stays retired; office-hours card written at the bottom of this file, visit Wednesday 2026-10-14. SHU profile re-read 2026-10-02: still "Instructor of Finance", no hours published. No contact.
 
 - 2026-09-14 — ⛔ **EMAIL DRAFT RETIRED. Hook is dead and this file pre-committed
   to what happens next.** The draft's hook was Seton Hall's add/drop and
@@ -335,3 +337,32 @@ than silence.
 - Kinisis Ventures is the Alt. Ego angle, but **do not raise Alt. Ego on touch
   one or two.** Build the student relationship first; a freshman who leads with
   his startup to a VC-adjacent professor reads as working an angle.
+
+## 2026-10-02 — office-hours card (connect queue, move `office_hours`, open_draft) — LIVE VERSION
+
+**Supersedes every draft above. Do not email.** The queue's move is a walk-in, and this file has said
+since 2026-09-14 that the email path is dead (the add/drop hook expired 09-08). Fixed in place; no
+second draft written. The old drafts also carried things the ratified format forbids (GPA, "class of '29"
+framing instead of sophomore).
+
+> When: no hours are published on his Seton Hall profile (retrieved 2026-10-02). Call the Finance office, (973) 761-9222, for them, then walk into Jubilee Hall Wednesday 10-14 or the first hour after it.
+> The one question: which course you teach here gets closest to how the SMBC leveraged loan book actually ran, and can a sophomore take it this spring? If that's not something you'd know, a name is plenty.
+> What Kenneth brings: one printed page from the Hall Street Fund's Northrop Grumman first review, filed numbers only.
+
+- **Hours:** none published. `shu.edu/profiles/droussch.html` retrieved 2026-10-02 lists title (Instructor of Finance), office (Jubilee Hall), phone (908) 930-4725, and **no office hours and no course list**. The Finance department number (973) 761-9222 is first-party from this file's 2026-08 retrieval. So the "when" is: get the hours from the department, then go. Wednesday 10-14 is clear of the other faculty touches (Xu 10-06, Schild 10-07, Milano 10-08, Saccoman 10-13).
+- **The question** is built only on retrieved facts: >$10B leveraged loan book as MD / Head of Strategic Credit Products at SMBC (sps.columbia.edu/person/chris-droussiotis). Spring course timing is the real reason to ask now: spring registration opens before the end of the fall term.
+- **What Kenneth brings:** the queue's give was `auctus_build`. **Declined:** this file's standing rule is not to raise Kenneth's ventures on touch one or two with a VC-adjacent professor. The HSF Northrop Grumman first review (`os/career/hsf/decks/noc_checkpoint_one.py`, 2026-09-30) is a real artifact, and "filed numbers only" keeps the team's placeholder pages out of it.
+- Gate (`--level faculty`, 2026-10-02): **MASS 0 / SIGNAL 64, SEND.** In stdin mode the ANCHOR term can't be judged; the anchor is the SMBC fact above.
+- 24-hour rule: after the visit, a two-line thank-you email (his `mailto` link on the profile page, one click, no typed address) that names one thing he said.
+
+## 2026-10-04 — VOICE REWRITE. THIS IS THE LIVE SEND. Supersedes every earlier draft in this file and in connect/drafts/2026-10-01.md / 2026-10-02.md.
+
+Why rewritten: the 10-02 send sheet scored 17/20 and lost on voice: every message ended on a soft escape hatch plus "Best regards, Kenneth Lionel", and "10 minutes by phone, Tuesday through Thursday" repeated across the batch. This version drops the escape hatch, signs by channel (chat-register "Kenneth" or nothing in threads Kenneth has already had; no sign-off on connection notes; "Best regards, Kenneth Lionel" only on cold first-touch email), and asks for one specific thing.
+
+IN PERSON, Jubilee Hall, **Wed 2026-10-14** (or his first office hour after it). **Mon 10-05: call the Finance office (973) 761-9222 for his hours.** This is what Kenneth says at the door, then hands over one printed page of the HSF Northrop Grumman first review (filed numbers only). Not an email.
+
+> Professor Droussiotis, you ran a leveraged loan book of more than $10 billion at SMBC. Which course here comes closest to how that book actually ran, and can a sophomore get into it this spring? Our fund is building a Northrop Grumman first review, and I brought you one page of it.
+
+- Gate `--level faculty`: MASS 0.0 / SIGNAL 68.8, SEND (2026-10-04). 52 words, 282 characters.
+
+- 2026-10-04 — Voice rewrite written (extro). Nothing sent. After sending: `py -3 bin/network/mark_sent.py chris-droussiotis`.

@@ -1,0 +1,81 @@
+{
+  "_meta": {
+    "researched": "2026-10-02",
+    "rule": "Every fact carries a source and VERIFIED (read on an official/primary page) or INFERRED. NOT FOUND is recorded, never filled.",
+    "premise_fix": "The Feliciano Center is MONTCLAIR STATE, not Seton Hall. SHU's unit is the Center of Innovation and Entrepreneurship (CIE), Stillman, Jubilee Hall, founded 2003. Saying 'Feliciano' in front of SHU staff loses the room on page one."
+  },
+  "housing_rates_per_semester": {
+    "year": "AY2027 (2026-27)",
+    "source": "https://www.shu.edu/bursar/tuition-and-fees.html",
+    "status": "VERIFIED",
+    "double_core_halls": 6550,
+    "single_core_halls": 8250,
+    "discounted_triple": 5810,
+    "ora_manor_double": 7775,
+    "turrell_manor_double": 8550,
+    "meal_plan_U": 3050,
+    "meal_plan_U300": 3240,
+    "tuition_flat": 26920,
+    "ay2026_double": 6350,
+    "ay2026_meal_plan_U": 2950
+  },
+  "residency_requirement": {"value": "none for any student", "source": "https://www.shu.edu/residence-life/housing-basics-for-new-students.html", "status": "VERIFIED"},
+  "housing_selection_2026_27": {"application_deadline": "April 26", "selection": "April 28 - May 1", "deposit": 325, "source": "https://www.shu.edu/residence-life/returning-students-housing-selection.html", "status": "VERIFIED", "implication": "2027-28 arrangement must be settled before ~late April 2027 (INFERRED from cycle)"},
+  "capacity": {"beds": 2350, "residents": "2,400+", "halls": 8, "RAs": 62, "source": "https://www.shu.edu/residence-life/about-the-department.html ; /residence-life/index.html", "status": "VERIFIED"},
+  "ra_role": {
+    "compensation": "grant equal to cost of room + Meal Plan U; no stipend",
+    "annual_value_2026_27_double": 19200,
+    "annual_value_single": 22600,
+    "value_status": "INFERRED (computed from verified rates)",
+    "timeline_2026_27_cycle": "info sessions Oct-Dec 2025; apps due Dec 8 2025; interviews Jan 19 - Feb 4 2026; group process Feb 7; decisions early March",
+    "timeline_2027_28_cycle": "INFERRED: same pattern -> apps due ~early Dec 2026, info session attendance REQUIRED",
+    "eligibility": "GPA >= 2.75, good judicial standing, >= 1 semester enrolled, info session required, cannot also be a Peer Advisor",
+    "load": "August training move-in, on campus >= 2 weekends/month, back before breaks end",
+    "source": "https://www.shu.edu/residence-life/become-a-resident-assistant.html ; /resident-assistant-frequently-asked-questions.html",
+    "status": "VERIFIED"
+  },
+  "llc_system": {"value": "NOT FOUND - no current LLC/themed housing published; no proposal process published", "history": "~2013-14 Housing attempted LLCs; Honors + Business-leadership students informally shared floors; Greek space in Ora Manor (Setonian 2014-02)", "source": "https://www.thesetonian.com/article/2014/02/greek-unity-plan-for-ora-a-great-first-step", "status": "VERIFIED as 2014 news only"},
+  "entrepreneurship": {
+    "cie_director": {"name": "Susan Scherreik (founding director, 2003)", "source": "https://www.shu.edu/innovation-and-entrepreneurship/about.html", "status": "VERIFIED"},
+    "programs": ["Pirates Pitch ($16K pool 2026: $8K/$4.5K/$3K/$500)", "Pirates LaunchPad summer accelerator (6 teams, up to $2K each)", "Pirates Pitch for HS (200+ applicants)", "UPITCHNJ w/ Nokia Bell Labs", "bootcamps, lecture series, alumni mentors, Entrepreneur Hall of Fame, CEO-chapter club"],
+    "eir_program": "NOT FOUND (student or alumni)",
+    "incubator_space": "NOT FOUND for CIE; nearest = Innovation Hub, Walsh Library (TLTC, opened Spring 2026: maker, XR/AI, podcast studios)",
+    "academics": "BS Entrepreneurship / Entrepreneurship major (BSB); undergrad Certificate in Entrepreneurial Studies",
+    "buccino": "four-year leadership certificate, competitively selected, est. 2018; Exec Dir Stanton L. Brown (appointed 2023; current status INFERRED); housing component NOT FOUND"
+  },
+  "funds": [
+    {"name": "Stephen Gebhardt '06 Memorial Endowed Scholarship", "detail": "announced 2025-09-12; $130K+ from 750+ donors yr1; for students in entrepreneurial studies OR 'actively engaging in the center's programs'; administered by CIE director", "source": "https://www.shu.edu/business/news/scholarship-honors-late-alumnus-stephen-r-gebhardt-06.html", "status": "VERIFIED"},
+    {"name": "Center for Entrepreneurial Studies Scholarship Endowment", "detail": "Stillman undergrads in entrepreneurship concentration/certificate, 30+ SHU credits, GPA 2.8+; amount varies", "source": "https://shu.academicworks.com/opportunities/5705", "status": "VERIFIED", "gate_note": "Kenneth is Math Finance - would need the Entrepreneurial Studies CERTIFICATE to qualify"}
+  ],
+  "decision_chain": [
+    {"seat": "CIE Director (sponsor)", "who": "Susan Scherreik", "status": "VERIFIED"},
+    {"seat": "Stillman Dean", "who": "Joyce A. Strawser, Ph.D.", "status": "VERIFIED"},
+    {"seat": "Director of Residence Life", "who": "James Calechman", "status": "VERIFIED"},
+    {"seat": "VP Student Services", "who": "Monica Burnette, Ph.D.", "status": "VERIFIED"},
+    {"seat": "AVP & Dean of Students", "who": "Karen Van Norman, M.Ed.", "status": "VERIFIED"},
+    {"seat": "Provost", "who": "Katia Passerini", "status": "INFERRED - not checked on a current page"},
+    {"seat": "VP Finance & CFO", "who": "Edward J. Bishof Sr.", "status": "VERIFIED as news (Setonian 2026-07)"}
+  ],
+  "strategic_plan_2025_30": {
+    "source": "https://www.shu.edu/documents/strategic-plan-2025-2030.pdf",
+    "status": "VERIFIED",
+    "absent_words": ["entrepreneur", "entrepreneurship", "startup", "residential", "housing", "living-learning"],
+    "usable_lines": [
+      "faith and innovation",
+      "holistic, affordable and career-building opportunities to ALL students",
+      "high-quality transformational learning experiences (TiLE) for all students",
+      "experiential and interdisciplinary learning",
+      "Creating partnerships that support transformational student experiences",
+      "Increasing the national and international brand of Seton Hall",
+      "Enhancing efficiencies and increasing revenue streams",
+      "adaptability, critical thinking and swift decision-making"
+    ]
+  },
+  "financial_context": {
+    "source": "https://www.thesetonian.com/article/2026/07/seton-hall-increases-tuition-freezes-salaries-as-inflation-impacts-2027-budget",
+    "status": "VERIFIED as news (2026-07-21)",
+    "facts": ["FY2027 operating budget $340.7M, down $7.3M", "salary freeze; cabinet pay cut; headcount approvals reduced", "CFO: 'less revenue from on-campus housing and meal plans as more students choose to commute or live off campus'", "graduating class larger than incoming class"],
+    "implication": "A new paid line lands badly under a salary freeze. A bed that would otherwise sit empty is near-zero marginal cost. Frame as vacant-bed opportunity cost + retention, never as a $19K line item."
+  },
+  "precedent_at_shu": {"comped_housing_non_RA": "NOT FOUND", "student_proposed_program_adopted": "NOT FOUND"}
+}

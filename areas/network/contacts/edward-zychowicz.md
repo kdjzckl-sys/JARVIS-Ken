@@ -146,3 +146,24 @@ Happy to send our process first. 15 minutes whenever suits.
 
 **Gate:** cleared `os/career/outreach` on 2026-09-22 as part of a 35-message batch (mean boilerplate share 5.1%).
 
+
+## 2026-10-04 — FIXED IN PLACE (connect queue, move `affinity_open`, open_draft). Still BLOCKED.
+
+**Affinity verified first-party today.** `hofstra.edu/business/student-managed-investment-fund/` (curl, 2026-10-04) prints: "Chief Faculty SMIF Advisor Edward J. Zychowicz, PhD, CFA, CMT Professor of Finance". The `student_fund` bridge is real.
+
+**One sentence in the 09-22 draft was removed as unverified:** "Ours dies by drift rather than by decision, and I would rather copy a structure that works than keep improvising." Nothing on file says how Hall Street Fund pitches die. It was a claim about Kenneth's own fund invented for the draft. The replacement offers the HSF pitch template (a real artifact, `profile.json` gives.hsf_pitch).
+
+**The block is unchanged:** `blocked_by: ken-freeman.md` (category saturation). Freeman (next_touch 09-15) and Pell (10-14) are both still unsent. **Earliest send: Wed 2026-11-18, and only once Freeman or Pell has gone out and resolved.** No `next_touch` is set, so no queue reads it as due.
+
+> Professor Zychowicz,
+>
+> You're Hofstra's Chief Faculty SMIF Advisor. I'm co-VP of the Hall Street Fund, Seton Hall's student-managed fund, Mathematical Finance '29, so this is a fund-to-fund question, not a request to join.
+>
+> How does a pitch get killed in your fund, and who makes that call? I can send you our pitch template first so you're reacting to something concrete.
+>
+> Best regards,
+> Kenneth Lionel
+
+- Gate `--level faculty`: MASS 5.0 / SIGNAL 68.8, SEND (2026-10-04). 65 words. Email to Edward.J.Zychowicz@hofstra.edu (printed on Hofstra's trading-room page). Cold first-touch email, so the formal close stays.
+- Follow-up: none. If no reply in 3 weeks, Na (Nina) Wang is the better second Hofstra door (see Notes), never both inside four weeks.
+- 2026-10-04 — Fixed in place by extro. Still blocked. Nothing sent.

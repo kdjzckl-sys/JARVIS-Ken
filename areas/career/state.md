@@ -1,14 +1,14 @@
 ---
 area: career
 owner: hunter
-last_pass: 2026-09-30
-last_verified: 2026-09-30
-next_pass: 2026-10-01
+last_pass: 2026-10-02
+last_verified: 2026-10-02
+next_pass: 2026-10-03
 board_status: live
-roles_total: 128
+roles_total: 134
 queue_live: 5
-queue_method: bin/career/queue_query.py --check PASS 2026-09-30; bin/career/undated.py --check PASS (20 roles).
-sweep_status: 2026-09-30 - sweep.py read first (2 net-new, 6 URL drift all artifacts, 1 routing review held); all dated open roles re-verified first-party; 2 packets built + 1 drafted-and-parked; web sourcing subagent run for own-portal employers.
+queue_method: bin/career/queue_query.py --check PASS 2026-10-02; bin/career/undated.py --check PASS (19 roles).
+sweep_status: 2026-10-02 - sweep.py read first (1 net-new lead filed as watch 46; 3 URL drift resolved; Bain REVIEW held with reason). All 6 dated open roles re-verified first-party, dates unchanged. Point72 case comp closed. 1 packet built (Kleiner Perkins, fresh-context reviewed), 1 packet corrected (Blackstone).
 ---
 
 # Career - opportunity board
@@ -19,15 +19,15 @@ Hunter owns openings. Extro owns people. `belfort` owns interview prep once some
 
 # 0. THE ONLY NUMBER THAT MATTERS: **0 SUBMITTED**
 
-**31 packets live - 31 pending review - 0 approved - 0 submitted - 16 passes.**
+**32 packets in review - 0 approved - 0 submitted - 18 passes.**
 
-**Amex closes TONIGHT, 2026-09-30 11:55 PM ET** (0 days). Point72's case competition registration
-closes tomorrow (1 day). The whole five-item queue is ~67 minutes of work.
+**Goldman closes Sunday 2026-10-04 (2 days).** Bain 3, Deutsche Bank 5, Blackstone 7, NEA 14. All five
+live items close inside 14 days. Clearing them takes about 2 hours, 45 minutes of which is
+Blackstone's timed assessments.
 
-> **Gate miss caught: Lazard AM AI & Data Transformation was class-year blocked all along.** The full
-> posting reads *"For rising seniors (Class of 2028)"*; yesterday's pass recorded `stated: none`
-> from a truncated read and scored it 80. Demoted to watch at 35. The reviewer pass surfaced it.
-> Rule going forward: read the WHOLE posting text before writing `class_years`.
+> **Point72's case competition closed 2026-10-01 with `applied:` empty.** That is the eleventh
+> unactioned expiry unless Kenneth registered a team. The board is not short of packets. It is short
+> of submit clicks.
 
 ---
 
@@ -35,50 +35,52 @@ closes tomorrow (1 day). The whole five-item queue is ~67 minutes of work.
 
 | Status | Count | Change today |
 |---|---|---|
-| Live queue (dated, <=5) | **5** | unchanged: Amex, Point72, Goldman, Bain, Deutsche Bank |
-| `open` | **37** | -1 (Lazard AI & Data demoted) |
-| Deferred, dated, above cap | **4** | Blackstone 10-09, NEA 10-16 (packet now built), Evercore x2 11-15 |
-| `watch` | **46** | +2 (Garda Trading Assistant 58, Lazard AI & Data 35) |
-| `killed` | **22** | +1 (Robinhood Data Science - graduate students only) |
-| `closed` | **19** | - |
-| `unverified` | 3 | - |
-| `applied` | 1 | (Jane Street Bridge - a notification signup, not an application) |
+| Live queue (dated, <=5) | **5** | Point72 out (closed), NEA in |
+| `open` | **36** | -1 Point72 closed; counts re-taken from the files (prior state undercounted) |
+| Deferred, dated, above cap | **4** | PGIM Credit 10-19, Evercore x2 11-15, Kleiner Perkins 2027-01-31 |
+| `watch` | **48** | +1 (Cubist micro-intern) |
+| `killed` | **26** | - |
+| `closed` | **21** | +1 (Point72 case comp) |
+| `unverified` | 2 | - |
+| `applied` | 1 | (Jane Street Bridge, a notification signup) |
 
-**128 role files.**
+**134 role files. 1 net-new this pass (sweep lead, watch, not packet-eligible).**
 
 ## By lane, net of this pass
-- **ai / founder-edge / VC:** NEA (82, 10-16) now has a reviewed packet - the best edge seat on the
-  board with a date. Lazard AI & Data fell out (class of 2028). Student VC scout programmes remain
-  shut for the fall.
-- **s-and-t:** Lazard AM Portfolio Manager (82, rolling, names class of 2029) has a reviewed packet
-  and the board's only met-in-person referral path (Savastano). The bulge-bracket sophomore wave
-  (Lazard/Nomura/Jefferies advisory) opens Jan-Feb. Garda Trading Assistant is ops in Minnesota - watch.
-- **sales:** Rilla Generalist (74) - packet still owed.
+- **s-and-t:** Nothing new. The live S&T work is Goldman (10-04), Deutsche Bank (10-07), and the undated
+  SIG/Garda/Lazard packets. PGIM Credit (87, 10-19) is the next seat into the queue. Citi, T. Rowe and
+  Verition are still `drafted-stale` (they cite the Stillman Exchange, which the attached page no longer carries).
+- **ai:** Point72/Cubist Micro-Intern (IAP) filed as **watch 46**: no class year, but CS/engineering-desirable,
+  "(IAP)" reads as MIT's January term (inference, not stated), and a January in-office stint fights the
+  spring term. **Kleiner Perkins Engineering Fellow (72) now has a packet**, gated on a Bay Area summer.
+- **pe-vc / founder-edge:** NEA (82, 10-16) enters the live queue. Thrive (84) and Two Sigma (80) revisit 10-08.
+- **sales / corp-dev:** no change. Bain is the only corp-dev-lane item live.
 
 ---
 
-# 2. What this pass verified
+# 2. What this pass did
 
-- Queue five re-verified first-party: Amex (Oracle REST, end unchanged tonight 11:55 PM ET), Point72
-  (Greenhouse, "deadline for registration is October 1, 2026"), Goldman (own page, Oct 4), Bain
-  (own page, Oct 5), Deutsche Bank (events feed, 10-08 session, link 200).
-- Deferred: Blackstone (Workday canApply true), NEA (own page + FAQ, Oct 16), Verisk (Oracle, 10-02
-  11:55 PM ET, still class-mismatched).
-- All six sweep drift flags resolved as fetch artifacts: Point72 x3 and Guidepoint Greenhouse API 200;
-  Future Founders 200 non-browser; Amex eightfold 404 is the known artifact.
-- Sweep net-new: Garda Trading Assistant Intern (watch 58), Robinhood Data Science Intern (killed).
-- `cv_route.py check`: 0 MISSING. `claims`: no new stale packets (the four known Stillman packets
-  stay `drafted-stale`). `prose`: 0 disagreements. Bain held at MASTER deliberately (consulting
-  program, not a finance seat) - reason in its Log.
+- Read `leads/latest.md` first. 1 net-new lead (Cubist micro-intern, filed watch). URL drift: Point72 case comp
+  MOVED = posting removed after the 10-01 deadline, **closed**; Stripe Data Analyst MOVED = new listing URL,
+  apply_url updated, still class-blocked; Future Founders 403 = bot wall, 200 with a browser UA, still watch.
+- **Re-verified first-party, all unchanged:** Goldman (10-04, Avature), Bain (10-05), DB (10-07), Blackstone
+  (10-09, Workday CXS), NEA (10-16), PGIM Credit (10-19, Workday CXS).
+- **Packets:** Kleiner Perkins built (AI FOUNDER, ATS PASS 23.3%), fresh-context reviewer ran. No unsupported
+  numbers; two overreaches fixed ("eight systems for my own companies", "defended" Merck). The same
+  eight-systems overreach was in the **Blackstone** packet and is fixed there too.
+- Bain cv REVIEW (MASTER vs FINANCE) **held on purpose**, reason logged in the file: a consulting registration
+  whose free-text answer cites the Consult Your Community engagement MASTER carries.
+- `cv_route.py check`: 0 MISSING, 14 REVIEW (all deliberate). `claims`: 3 stale, all already `drafted-stale`.
+  `prose`: 0. `queue_query --check` PASS. `undated --check` PASS. `drafts.py`: 32 pending, 0 submitted.
 
 ---
 
 # Next pass - in priority order
 
-1. **Did Amex get submitted?** Closed tonight. Set `applied:` either way. Same question for NY Fed.
-2. **NEA enters the queue** when Amex and Point72 clear - open its Airtable form once to read the questions.
-3. **Blackstone Pymetrics + digital interview** - must be complete by 10-09.
-4. **Lazard PM** - extro's Savastano touch should carry the requisition; then Kenneth submits.
-5. Build the Rilla packet; rebuild the four `drafted-stale` packets without the Stillman citation.
-6. Re-verify Evercore x2 with a browser pass before they enter the queue.
-7. Ask Kenneth about Anthropic (Claude Builder Club, closed 09-15): did he submit? Eighth pass carried.
+1. **Did Goldman get submitted?** It closes 10-04. Then Point72 / Amex / NY Fed `applied:` questions.
+2. **PGIM Credit enters the queue** when Goldman clears.
+3. **Kleiner Perkins:** Kenneth's Bay Area summer yes/no. No means kill.
+4. **Thrive (84) and Two Sigma (80):** revisit 10-08.
+5. Rebuild T. Rowe, Verition and Citi without the Stillman citation, but only once something in the queue
+   gets submitted. Building inventory while nothing ships is the failure mode.
+6. The undated `open` roles with no packet (`drafts.py` counts 6) stay unbuilt for the same reason.

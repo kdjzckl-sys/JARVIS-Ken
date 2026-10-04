@@ -197,6 +197,7 @@ def readme(wb, stats):
         ("Networking Playbook", "The move for each relationship state, message skeletons, and follow-up cadence."),
         ("Question Bank", "%d S&T interview questions with answer keys. Write your answer, score it on the 4-axis rubric, the sheet grades it." % len(C.QUESTIONS)),
         ("Rubric", "Scoring axes, weights (editable) and per-category averages."),
+        ("Question Intel", "Every S&T interview question found in the public record (forum reports, review sites, guides, bank pages), clustered and ranked by independent evidence. Built by os/career/interview-lab/learn.py. Frequency in public sources is not the probability you get asked."),
         ("Banks - Interview Intel", "%d banks, asset managers and market makers: what each is known for, what makes it different, interview style, your angle, a smart question, what to avoid, and live counts of YOUR connections there. Write and score your Why-this-firm per bank." % len(B.BANKS)),
         ("KB - Seats / Products / Trader Types / Calendar / Formulas / Glossary / Firms", "Everything to know about S&T. General knowledge only - no live market levels (those go stale; read them from :3001/markets the morning of)."),
         ("", ""),
@@ -323,7 +324,7 @@ def dashboard(wb, last):
         ws.column_dimensions[col].width = 15
     ws["A1"] = "Outreach Dashboard"
     ws["A1"].font = TITLE
-    ws["A2"] = "North star: live recruiting conversations per week. Target: Summer 2028 SA, JPM / JPM AM S&T; JPM peers on the list: GS, MS, BofA, Citi."
+    ws["A2"] = "North star: live recruiting conversations per week. Target: Summer 2028 SA, JPM / JPM AM S&T; JPM peers on the list: GS, MS, BofA, Citi. Desks: cash equities, equity derivatives, delta one / program trading, rates, commodities."
     ws["A2"].font = SUB
     T = "'Outreach Tracker'!"
     rng = lambda col: "%s$%s$2:$%s$%d" % (T, col, col, last)  # noqa: E731
@@ -376,6 +377,17 @@ def dashboard(wb, last):
     ws.cell(row=r1 + 3, column=1, value="Source: Kenneth's Gmail Sent folder backfill, 2026-09-30. Every call on record came from a warm path.").font = SUB
 
 
+# Kenneth's desk picks (2026-10-01): cash equities, equity derivatives, delta one / program trading,
+# rates, commodities. Open to learning the others. Word-bounded so "officer" or "infrastructure" don't match.
+DESK_PICKS = [
+    ("Eq derivatives", re.compile(r"equity deriv|\bderivatives?\b.*(trad|sales|struct)|\bvol(atility)? trad|\boptions? trad|exotics|cross[- ]asset deriv", re.I)),
+    ("Delta one / PT", re.compile(r"delta[- ]one|program trad|portfolio trad|\betf\b.*(trad|market)|index arb|synthetic", re.I)),
+    ("Cash equities", re.compile(r"cash equit|equity trad|equities trad|equity sales|equities sales|high[- ]touch|\bequities\b|single[- ]stock", re.I)),
+    ("Rates", re.compile(r"\brates\b|treasur(y|ies) trad|\bgovt\b|government bond|\bswaps?\b trad|interest rate (trad|sales|deriv)|\brepo\b|\bstir\b|\bagency\b trad", re.I)),
+    ("Commodities", re.compile(r"commodit|\bmetals?\b|\boil\b|\benergy trad|natural gas|\bpower trad|\bags?\b trad|precious", re.I)),
+]
+
+
 def connections(wb, graph, crm, threads, queue):
     ws = wb.create_sheet("Connections - Help Now")
     cols = ["Rank", "Priority", "Name", "Firm", "Position", "Desk fit", "Target", "Thread state",
@@ -387,6 +399,13 @@ def connections(wb, graph, crm, threads, queue):
     # JPM peers: the other US bulge brackets with a full FICC + equities flow franchise.
     peer = re.compile(r"goldman|morgan stanley|bank of america|\bbofa\b|merrill|\bciti(group|bank)?\b", re.I)
     recruit = re.compile(r"recruit|campus|talent|university relations", re.I)
+
+    def desk_of(pos):
+        for label, rx in DESK_PICKS:
+            if rx.search(pos or ""):
+                return label
+        return None
+
     out = []
     for g in graph:
         th = threads.get(g["name"], {})
@@ -408,6 +427,7 @@ def connections(wb, graph, crm, threads, queue):
         s += 15 if x["senior"] else 0
         s += 25 if jpm.search(x["company"] or "") else (15 if peer.search(x["company"] or "") else 0)
         s += 20 if recruit.search(x["position"] or "") else 0
+        s += 20 if desk_of(x["position"]) else 0
         s += 50 if x["name"] in qmap else 0
         return s
 
@@ -452,7 +472,7 @@ def connections(wb, graph, crm, threads, queue):
             move += " JPM peer = target firm: ask about their sophomore / early-insight program and when the S&T SA application opens."
         q = qmap.get(x["name"])
         vals = [i - 1, pri, x["name"], x["company"], pos,
-                "Markets seat" if x["markets"] else ("Senior" if x["senior"] else "Other"),
+                desk_of(pos) or ("Markets seat" if x["markets"] else ("Senior" if x["senior"] else "Other")),
                 "JPM" if is_jpm else ("JPM peer" if is_peer else ""), st, x["msgs"], x.get("last"), x.get("last_from"),
                 d(x.get("connected")), "Yes" if x["in_crm"] else "No", helps, move,
                 ("%s: %s" % (q["move"], q["do"])) if q else "", None, None, None, x.get("url")]
@@ -585,6 +605,43 @@ def rubric(wb, qlast):
     body(ws, 16, 15 + len(cats), 5)
 
 
+def qintel(wb):
+    """Question Intel tab from the interview lab's ranked bank. Absent bank = a tab that says so, not a crash."""
+    ws = wb.create_sheet("Question Intel")
+    path = os.path.join(REPO, "os", "career", "interview-lab", "bank.json")
+    if not os.path.exists(path):
+        ws["A1"] = "No interview-lab bank yet. Run: py os/career/interview-lab/learn.py, then rebuild."
+        return
+    data = json.load(open(path, encoding="utf-8"))
+    rows, meta = data["questions"], data["meta"]
+    cols = ["Rank", "Question", "Desk", "Category", "Sources", "Sites", "Reported asked", "Firms named",
+            "In Question Bank", "Score", "Your score (1-5)", "Re-drill?", "Notes", "Top source"]
+    header(ws, 1, cols, [6, 70, 17, 13, 8, 7, 9, 26, 11, 7, 10, 9, 36, 50])
+    for i, r in enumerate(rows, 2):
+        vals = [r["rank"], r["q"], r["desk"], r["category"], r["sources"], r["domains"], r["reported_asked"],
+                ", ".join(r["firms"]), ", ".join("#%d" % n for n in r["in_workbook_bank"]) or "missing",
+                r["score"], None, None, None, (r["urls"] or [""])[0]]
+        for c, v in enumerate(vals, 1):
+            ws.cell(row=i, column=c, value=v)
+    last = len(rows) + 1
+    body(ws, 2, last, len(cols), wrap_cols=(2, 8, 13), input_cols=(11, 12, 13))
+    v = DataValidation(type="whole", operator="between", formula1="1", formula2="5", allow_blank=True)
+    ws.add_data_validation(v)
+    v.add("K2:K%d" % last)
+    dv_list(ws, "L2:L%d" % last, ["Yes", "No"])
+    picks = ("cash-equities", "equity-derivatives", "delta-one", "rates", "commodities")
+    for d in picks:
+        ws.conditional_formatting.add("C2:C%d" % last, CellIsRule(operator="equal", formula=['"%s"' % d], fill=PatternFill("solid", fgColor="DDEBF7")))
+    ws.conditional_formatting.add("I2:I%d" % last, CellIsRule(operator="equal", formula=['"missing"'], fill=PatternFill("solid", fgColor="FCE4D6")))
+    ws.freeze_panes = "C2"
+    ws.auto_filter.ref = "A1:%s%d" % (get_column_letter(len(cols)), last)
+    ws["A1"].comment = Comment("Ranked by independent public evidence: distinct sites, first-hand reports weighted over guides, one site capped so it "
+                               "can't outvote others. %d records from %d sites. Frequency in public sources is NOT the probability you get asked. "
+                               "Full report: os/career/interview-lab/evidence.md" % (meta["records"], meta["domains"]), "OUTCRY")
+    ws["C1"].comment = Comment("Blue = your desk picks (cash equities, equity derivatives, delta one, rates, commodities).", "OUTCRY")
+    ws["I1"].comment = Comment("Which workbook Question Bank row covers it. 'missing' (orange) = the public record asks it and your bank doesn't have it yet.", "OUTCRY")
+
+
 TARGET_TIER = {
     "J.P. Morgan": "#1 target",
     "J.P. Morgan Asset Management": "#2 target",
@@ -657,6 +714,7 @@ def main():
     playbook(wb)
     qlast = qbank(wb)
     rubric(wb, qlast)
+    qintel(wb)
     banks(wb, ncon + 1, last)
     kb(wb, "KB - Seats", ["Seat", "What they do", "Skills", "Day shape", "Paid on", "Interview angle"], [24, 50, 34, 34, 30, 40], C.SEATS)
     kb(wb, "KB - Products", ["Asset class", "Product", "What it is", "How it's quoted", "Key risk / measure", "What moves it", "Desk at a bank"], [12, 28, 44, 24, 24, 40, 26], C.PRODUCTS)

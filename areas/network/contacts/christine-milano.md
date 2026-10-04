@@ -368,11 +368,18 @@ model where asking for time is the *correct* move rather than a tolerated one.
 
 The connect queue's move for this seat is `office_hours`: walk in, no cold email. The Career Center publishes **no walk-in or drop-in hours**, only office hours ("Monday - Friday, 8:45 a.m. - 4:45 p.m.", Bayley Hall Room 209) and booking through **Compass (via PirateNet)** or (973) 761-9355 (https://www.shu.edu/career-center/, retrieved 2026-10-01). So the move is a booked in-person slot, not a cold drop-in. The email copy (unsent since 09-21) is retired.
 
-> When: Thursday 2026-10-08, a slot booked through Compass (PirateNet) inside the Career Center's published hours, Monday to Friday 8:45 a.m. to 4:45 p.m., Bayley Hall 209. No problem if Thursday is full; take the next open slot that week.
-> Question: which markets employers recruit the Finance and Math Finance cohorts through the Career Center, and when do their timelines open for the Summer 2028 class?
-> Bring: my current resume and one offer: I'm co-VP of the Hall Street Fund and will sit on any Career Center markets panel the office runs.
+**Fixed in place 2026-10-01 (pm), kenneth-t1 format.** The Compass booking note for the Thursday 2026-10-08 slot. Bring a current resume. The panel offer (co-VP HSF, will sit on any Career Center markets panel) is made in person, not written into the note.
 
-Claims: co-VP HSF, `memory/user_education_recruiting_facts.md`. Gate `--level career_services`: MASS 0.0, SIGNAL 63.8, SEND.
+> Hey Christine,
+>
+> You're the Career Center's contact for the Mathematical Finance cohort. I'm a sophomore at Seton Hall majoring in Mathematical Finance and co-VP of the Hall Street Fund.
+>
+> Two things I'd love to hear: which markets employers recruit Math Finance students through your office, and when do their Summer 2028 timelines open? I've booked the Thursday 10-08 slot. No problem if Thursday fills up; I'll take the next open one.
+>
+> Best regards,
+> Kenneth Lionel
+
+Claims: co-VP HSF, `memory/user_education_recruiting_facts.md`. Hook: her assigned cohorts include Mathematical Finance (meet-your-team page). 75 words incl. greeting and sign-off. Gate `--level career_services`: MASS 5 / SIGNAL 64, SEND. Format note: in person, so no phone ask.
 
 24-hour rule after the meeting: a thank-you referencing one thing she said. Honor the panel offer if she takes it.
 

@@ -392,3 +392,4 @@ itself flags as imprecise, and `nayeem-azan.md` mentions it about a **different 
   change the score — the posting's stated eligibility is open and he clears it — but it should
   change his expectation, and it argues for the ISI markets seat over the M&A seat being decided on
   fit rather than on the $5,000 salary delta.
+- 2026-10-01 — re-verify attempted: tal.net opp 3260 returned an ALTCHA "Quick Check Needed" bot wall (HTTP 200, 4.7KB, no posting body); evercore.com students page HTTP 403. **Could not render, date unconfirmed this pass.** closes left at 2026-11-15 (last confirmed by a prior pass).

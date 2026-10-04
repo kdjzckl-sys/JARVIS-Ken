@@ -23,7 +23,7 @@ packet: none
 cv_variant: "S&T"
 sourced: 2026-08-08
 applied: ""
-revisit: 2026-10-01
+revisit: 2026-10-08
 ---
 
 # Standard Chartered Bank — Insight Program (New York)
@@ -89,3 +89,4 @@ None. Not open, and no application URL exists yet.
   (the first was logged 08-12), and both agree. **This is very likely not his**, and the 10-01
   first-party check should be treated as a probable kill rather than a routine re-verify. Score
   held at **72**, `eligible: unclear`, `revisit: 2026-10-01` - unchanged.
+- 2026-10-01 — revisit: **not open; held at `watch` 72 — and the 08-17 "probable kill" read is withdrawn as a cycle-offset error.** sc.com's Insight Programme page now titles itself *"2027 Insight Programme"*, still says *"first year students (or second year of a four-year degree)"* and *"February – New York"*, and publishes no deadline, status or apply link. `jobs.standardchartered.com/search/?q=insight` is JS-rendered (no listings in static HTML) — inconclusive. **Correction:** the aggregator-grade *"graduation date between December 2027 and June 2028"* line belongs to the **Feb 2026** run, which served the then-sophomores (class of 2028). Rolled forward one cycle, the **Feb 2027** run's sophomores are class of 2029 — his class. Still an inference (`eligible: unclear` stands), but it points toward eligible, not away. Prior cycle's deadline was aggregator-stated as Nov 28, so the 2027 posting should land Oct–Nov. `revisit: 2026-10-08`, then weekly.

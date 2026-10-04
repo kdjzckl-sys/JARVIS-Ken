@@ -25,7 +25,7 @@ ats: "pass (2026-09-02, standing) — FINANCE hard checks green. No keyword chec
 reviewed: ""
 sourced: 2026-09-06
 applied: ""
-revisit: 2026-10-01
+revisit: 2026-10-15
 ---
 
 # Deutsche Bank — Virtual Insight Series, Corporate Bank
@@ -251,3 +251,4 @@ separate URLs, listed above, and each is independently actionable.
   Early Careers Info Session runs again with registration closing **2026-10-07**, tracked separately
   at `roles/deutsche-bank-early-careers-info-session.md` (score 74, still open). **Missing this cost
   a month, not a cycle.**
+- 2026-10-01 — revisit: **stays `closed`; no new Virtual Insight Series posted.** Re-read DB's first-party events feed (`project-ouroboros-p-pub.s3.amazonaws.com/db/feeds/events.xml`): no event titled Virtual Insight / Insight Series and no FIC Sales & Trading sophomore event is listed. The one US Summer-2028 sophomore item live is an on-campus Penn form, *"2026 - Investment Banking Coverage: University of Pennsylvania"* (2026-10-13), stating *"We are currently seeking current sophomores (Class of 2029) for Summer 2028 Internship opportunities"* — a Penn-campus IBCM surface, recorded as evidence the class-of-2029 cycle is live, not as an action. The live DB action is `deutsche-bank-early-careers-info-session.md` (registration closes 2026-10-07). `revisit: 2026-10-15` — re-scan the feed for a Summer 2028 FIC Sales, Trading & Structuring sophomore posting.

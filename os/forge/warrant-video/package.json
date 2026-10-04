@@ -1,0 +1,29 @@
+{
+  "name": "warrant-video",
+  "version": "0.1.0",
+  "private": true,
+  "description": "WARRANT concept video: on-box Remotion motion graphics, silent, 16:9 + 9:16.",
+  "scripts": {
+    "fonts": "node scripts/build-fonts.mjs",
+    "prestudio": "npm run fonts",
+    "studio": "remotion studio src/index.ts",
+    "prerender": "npm run fonts",
+    "render": "remotion render src/index.ts Warrant out/warrant-concept-v1.mp4 --concurrency=1 --x264-preset=veryfast",
+    "prerender:vertical": "npm run fonts",
+    "render:vertical": "remotion render src/index.ts WarrantVertical out/warrant-concept-v1-vertical.mp4 --concurrency=1 --x264-preset=veryfast",
+    "pretypecheck": "npm run fonts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.484",
+    "remotion": "4.0.484",
+    "react": "19.0.0",
+    "react-dom": "19.0.0"
+  },
+  "devDependencies": {
+    "@fontsource/inter": "5.3.0",
+    "@fontsource/jetbrains-mono": "5.3.0",
+    "@types/react": "19.0.0",
+    "typescript": "5.6.3"
+  }
+}

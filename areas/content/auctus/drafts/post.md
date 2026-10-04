@@ -1,11 +1,11 @@
-You shipped $24,000 worth of product with no authorization to ship it. Forty units over, six straight orders, same customer, same blanket PO. Nobody checked the running total against the authorized quantity until the quarterly contract reconciliation already had the number locked in.
+$23,600. That's the gap between what a vendor billed and what its own rate card said, four renewals running, because nobody checked one against the other.
 
-The overage sat on the pick ticket next to the authorized quantity every time. Nobody added it to the running total until the reconciliation did.
+The discount sits printed on page one of the agreement, next to the renewal date. Each notice arrives sixty days out with a new number, and the review compares it to last year's bill, not the contract. Across four renewals the price drifted five points at a time, small enough each year to read as an ordinary increase.
 
-Each sign-off compared the new order to last month's shipment, which was also over, not to the number on the original PO. The error looked normal because it was being checked against itself.
+Anchoring bias did that. Each approval's point of comparison was the previous invoice, not the contract's fixed discount, so a five-point drift never looked wrong next to the number right before it.
 
-We built an agent that checks the running total against the blanket PO's authorized quantity the instant an order ships, instead of waiting for the next quarterly reconciliation.
+We built an agent that reads the rate-card discount off the agreement the moment a renewal notice lands, recalculates what the new price should be against that discount, and holds the notice from signature until someone resolves the mismatch.
 
-In the two months since: $9,600 in overage caught before it shipped, down to $200. That $200 is one order that shipped two units over because the customer had verbally approved the increase that morning, before the PO amendment was filed.
+Since it went live, the vendor has credited back $18,900 of the drift. The remaining $4,700 sits on one contract still inside an active licensing-tier dispute, where the floor hasn't been re-struck yet.
 
-If your blanket POs only get reconciled on a quarterly cycle, reply BLANKET and I'll send the running-total check, the ship-day flag, and the list of POs already over their authorized quantity.
+If your renewals get compared to last year's bill instead of the rate card, reply FLOOR and I'll send the list of renewals already past it.

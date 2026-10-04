@@ -11,7 +11,7 @@ status: connected-no-reply
 sourced: 2026-09-17
 first_touch: 2026-04-10
 last_touch: 2026-04-10
-next_touch: 2026-10-12  # Re-sequenced 2026-09-25: third door at 437 Madison, 7 days behind McNeilly (10-05), who is 7 days behind Bracco (09-28). Draft unchanged.
+next_touch: 2026-10-28  # Re-sequenced 2026-10-02: third door at 437 Madison, 7 days behind ryan-mcneilly.md (10-21), who is behind chris-bracco.md (10-05). Draft unchanged ("this fall" holds through October).
 priority: high
 pirate_overlap: false
 email: ""
@@ -155,6 +155,7 @@ does, and **an anchor built from FINRA-published employment history** rather tha
 - 2026-09-17 — Recovered into the CRM from Kenneth's LinkedIn export. FINRA-verified to firm CRD 150696. **Held behind Bracco and McNeilly.**
 - 2026-09-18 — Draft re-verified, unchanged; a corrupted orphan fragment repaired in the annotations. Date held at 2026-09-25 — third and last door into 437 Madison, **exactly seven days behind Bracco**, which is the campaign's own floor and must not be compressed. **Dormant 161 days on an accepted-but-unanswered note — 2.9x the 56-day ceiling.** Nothing sent.
 - 2026-09-25 — Re-sequenced, not rewritten: Bracco and McNeilly never went out (09-18 / 09-22), so this third door moves 09-25 -> 10-12 to keep the 7-day floor behind them. Draft text ("this fall") holds through October. Nothing sent.
+- 2026-10-02 — Re-sequenced behind Bracco (10-05) and McNeilly (10-21): **2026-10-28**. Not a warm relationship (accepted, never replied), so it goes last at the house. Nothing sent.
 
 ## Notes
 

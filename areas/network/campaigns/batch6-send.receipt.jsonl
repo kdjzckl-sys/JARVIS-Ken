@@ -1,0 +1,4 @@
+{"id": "spk6-chesley", "to": "daniel@work-bench.com", "bodylen": 885, "expected": 880, "save": "ok", "compose_closed": false, "ok": true, "ts": "2026-10-01T17:32:48"}
+{"id": "spk6-tisch", "to": "david@boxgroup.com", "bodylen": 919, "expected": 914, "save": "ok", "compose_closed": false, "ok": true, "ts": "2026-10-01T17:33:28"}
+{"id": "spk6-vontobel", "to": "alexa@inspiredcapital.com", "bodylen": 906, "expected": 901, "save": "ok", "compose_closed": false, "ok": true, "ts": "2026-10-01T17:34:09"}
+{"id": "spk6-frankle", "to": "jonathan@inspiredcapital.com", "bodylen": 936, "expected": 931, "save": "ok", "compose_closed": false, "ok": true, "ts": "2026-10-01T17:34:50"}

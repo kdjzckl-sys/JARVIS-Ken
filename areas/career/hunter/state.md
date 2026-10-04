@@ -163,3 +163,7 @@ line directly under a run line that starts with `- YYYY-MM-DD`.
 <!-- packet-count: 0 -->
 - 2026-09-30 11:51 | sourced 2 / packets 2 / submitted 0 | slug: hunter-daily
 <!-- packet-count: 2 -->
+- 2026-10-01 | sourced 0 / packets 2 (Rilla built, SIG rebuilt) / submitted 0 | slug: hunter-daily
+<!-- packet-count: 2 -->
+- 2026-10-02 16:38 | sourced 1 (Cubist IAP, watch 46) / packets 1 built (Kleiner Perkins) + 1 corrected (Blackstone) / submitted 0 | slug: hunter-daily
+<!-- packet-count: 1 -->

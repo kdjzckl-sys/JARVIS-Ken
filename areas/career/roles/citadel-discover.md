@@ -23,7 +23,7 @@ ats: ""
 reviewed: ""
 sourced: 2026-08-31
 applied: ""
-revisit: 2026-10-01
+revisit: 2026-10-06
 ---
 
 # Citadel — Discover Citadel
@@ -91,3 +91,4 @@ inconvenient here. No referral path.**
   — class-year fit is exact, but invitation-only with no submittable surface caps it below the
   packet line by construction. Note also that `citadel.com/careers/students/` **301s** to the
   programmes URL, so the source URL the old file carried had moved as well.
+- 2026-10-01 — revisit: **inconclusive fetch artifact, not death — re-dated 5 days.** `citadel.com/careers/programs-and-events/` returned HTTP 403 to both WebFetch and a plain curl; so did `citadel.com/careers/programs-and-events/discover-citadel/`, `.../discover-citadel/apply` and `citadelsecurities.com/careers/programs-and-events/discover-citadel-securities/`. **Lead only (search-index snippets of Citadel's own domain, NOT retrieved, NOT a source):** an `/apply` URL exists for Discover Citadel, and the snippet reads *"must be a first-year or second-year student (with a graduation date between December 2027 – June 2029)"*, with US/Europe/APAC regional events and Sydney *"in early September 2026"*. **If that retrieves first-party it contradicts this file's "invitation-only, no application surface" premise** and puts his class (June 2029) inside the window — confirm in Kenneth's own interactive browser, not headless. Score held at 58, `watch`. `revisit: 2026-10-06`.

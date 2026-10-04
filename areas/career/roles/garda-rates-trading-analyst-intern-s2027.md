@@ -109,3 +109,4 @@ https://linkedin.com/in/kenneth-lionel73 · Website: leave blank (ASK_KENNETH) �
   `boards-api.greenhouse.io/v1/boards/gardacp/jobs/4934006004` **HTTP 200**, title
   *"Trading Analyst Intern, Rates"*, `updated_at 2026-09-14`. Rolling, no close date. 19 days stale
   before this check.
+- 2026-10-01 — liveness spot-check: Greenhouse API gardacp/4934006004 HTTP 200, title "Trading Analyst Intern, Rates", updated_at 2026-09-14. Live; no close date published.

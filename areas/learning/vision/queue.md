@@ -112,9 +112,9 @@
 ## Auto-refilled 2026-09-28
 
 # Magic-link and passwordless auth threat model — token entropy and lifetime, single-use burn vs mail-scanner prefetch, binding the link to the requesting browser, and why the inbox becomes the root of trust (Alt. Ego auth.js, Auctus portal)  [done 2026-09-30]
-Next.js Server Actions as public POST endpoints — action-ID exposure, closure-captured values and their encryption, why every action needs its own authz + input validation, and the dead-code-elimination guarantees Next actually makes
-Cookie security attributes in depth — __Host-/__Secure- prefixes, Domain scoping and subdomain takeover, Partitioned (CHIPS), and session fixation: rotating the session identifier on every privilege change
-Timing and response-shape side channels in auth flows — user enumeration via latency and error text on login/magic-link endpoints, what timingSafeEqual does not cover (length, early return), and constant-work response design
+# Next.js Server Actions as public POST endpoints — action-ID exposure, closure-captured values and their encryption, why every action needs its own authz + input validation, and the dead-code-elimination guarantees Next actually makes  [done 2026-10-01]
+# Cookie security attributes in depth — __Host-/__Secure- prefixes, Domain scoping and subdomain takeover, Partitioned (CHIPS), and session fixation: rotating the session identifier on every privilege change  [done 2026-10-02]
+# Timing and response-shape side channels in auth flows — user enumeration via latency and error text on login/magic-link endpoints, what timingSafeEqual does not cover (length, early return), and constant-work response design  [done 2026-10-04]
 Postgres row locking as a concurrency primitive — SELECT ... FOR UPDATE / NOWAIT / SKIP LOCKED, advisory locks vs row locks, and building a correct job queue on Postgres without a lost or double-run job
 MCP authorization spec in depth — OAuth 2.1 for MCP servers, RFC 8707 resource indicators and audience binding, and why token passthrough turns an MCP server into a confused deputy (JARVIS MCP fleet)
 Capacitor/WebView bridge security — which native plugins web content can call, allowNavigation and remote-content risk, deep-link/custom-scheme hijacking, and what the shipped bundle leaks to a device owner (Alt. Ego mobile)

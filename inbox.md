@@ -161,6 +161,15 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - [P1] **Career: Point72 closes 10-01 (TOMORROW), Goldman 10-04, Bain 10-05** — three applications inside 6 days; finished packets exist for all three. (Chairman 2026-09-30) Brief: `JARVIS/wiki/raw/agents/chairman/2026-09-30-executive-brief.md`
 - [P1] **JARVIS 4 OSes live errors (2026-09-30 update): Aston at 50% failure rate (6/12 in 7d)** — Auctus/AltEgo/Career/Forge all live; Aston failure rate new fleet floor. (Chairman 2026-09-30) Brief: `JARVIS/wiki/raw/agents/chairman/2026-09-30-executive-brief.md`
 - **Manual ingest needed: FlyAOC** — Auto-ingest errored (CLIP-REVIEW); run `/ingest 2026-09-29-flyaoc-evaluating-agentic-ontology-curation-of-drosophila-sc` manually. File: `queue/clippings/2026-09-29-flyaoc-evaluating-agentic-ontology-curation-of-drosophila-sc.md`
+- **Manual ingest needed: Co-Evolving Agents** — Auto-ingest errored (CLIP-REVIEW); run `/ingest 2026-10-01-co-evolving-agents-learning-from-failures-as-hard-negatives` manually. File: `queue/clippings/2026-10-01-co-evolving-agents-learning-from-failures-as-hard-negatives.md`
+- [P1] **Career: Savastano (Lazard AM) due TODAY — extro 0 sends ever, 78 contacts overdue** — (Chairman 2026-10-02) Brief: `JARVIS/wiki/raw/agents/chairman/2026-10-02-executive-brief.md`
+- [P2] **Vision→Ultron Wire 2: cookie-prefixes-domain-scoping-session-fixation** — applies to alt-ego, auctus; focused mini-audit needed. (2026-10-02) Brief: `JARVIS/wiki/raw/agents/vision/2026-10-02-cookie-prefixes-domain-scoping-session-fixation.md`
+- **vision-daily.md step 5: update prompt to 'research directly'** — step 5 dispatches vision subagent, conflicts with `_runner.ps1:490` self-spawn deny; run did research inline. Fix: edit `bin/agents/prompts/vision-daily.md` step 5. (2026-10-02)
+- [P1] **Alt. Ego: appUrlOpen fragment-token — session fixation via deep-link (false-positive flagged)** — Ultron (2026-10-02): stores fragment token with zero validation; flagged as stale false-positive (Supabase SDK ruling doesn't apply to self-hosted seam) — verify before acting. Brief: `JARVIS/wiki/raw/agents/vision/2026-10-02-cookie-prefixes-domain-scoping-session-fixation.md`
+- [P0] **Alt. Ego Friends Beta: Google OAuth returnTo open redirect (auth.js:337)** — Ultron (2026-10-03): returnTo param accepts protocol-relative URLs; leaks 14-day session token to attacker origin; fix before friends beta goes live or ship magic-link only. Brief: `JARVIS/os/forge/audits/2026-10-03-altego-friends-beta.md`
+- [P1] **Career: Chris Bracco (Santander MD) — due Oct 5, hook expires Oct 31** — Extro Draft B ready; 0 sends ever. Send the draft manually before Oct 5. (Chairman 2026-10-04) Brief: `JARVIS/wiki/raw/agents/chairman/2026-10-04-executive-brief.md`
+- **Manual ingest needed: Federal Reserve Board — Fleur Capital approval** — Auto-ingest returned no verdict (CLIP-REVIEW); run `/ingest 2026-10-02-federal-reserve-board-announces-approval-of-application-by-f` manually. File: `queue/clippings/2026-10-02-federal-reserve-board-announces-approval-of-application-by-f.md`
+- **Manual ingest needed: MMMG Benchmark (multitask multimodal generation)** — [CLIP-DEFER]; run `/ingest 2026-10-02-mmmg-a-comprehensive-and-reliable-benchmark-for-multitask-mu` manually. File: `queue/clippings/2026-10-02-mmmg-a-comprehensive-and-reliable-benchmark-for-multitask-mu.md`
 
 ---
 
@@ -254,45 +263,5 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [?] 2026-09-23 18:08 -- ambient voice: "inches. I feel like a... Let it out." (ambient; no work content)
 [?] 2026-09-28 15:02 -- "So we will also chat for eight, here's your screen." (garbled voice capture; no work content)
 [?] 2026-09-30 11:09 -- "or do buy XDS depending upon the access work." (garbled voice capture; no work content)
-[2026-09-30 11:20] inbox-processor ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\inbox-processor\2026-09-30T11-15-32.log) (turns=11, cost=$0.9753)
-[2026-09-30 15:20] Vision→Ultron (Wire 2): magic-link-passwordless-threat-model applies to alt-ego, auctus — consider a focused mini-audit for this class. Brief: JARVIS/wiki/raw/agents/vision/2026-09-30-magic-link-passwordless-threat-model.md
-[2026-09-30 11:21] vision ran — JARVIS/wiki/raw/agents/vision/2026-09-30-magic-link-passwordless-threat-model.md (turns=8, cost=$3.5451)
-[2026-09-30 11:22] extro FAILED — no deliverable at JARVIS/wiki/raw/agents/extro (cost $10.33, turns=3, see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\extro\2026-09-30T10-05-19.log)
-[2026-09-30 11:32] lambo ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\lambo\2026-09-30T11-30-42.log) (turns=10, cost=$0.819)
-[2026-09-30 11:35] bugatti ran — JARVIS/wiki/raw/agents/bugatti/2026-09-30-focus-town-deep-map.md (turns=6, cost=$2.7156)
-- [2026-09-30 11:35] feed-puller dropped 5 new clipping(s) into the triage queue
-[2026-09-30 12:10] hunter ran — JARVIS/wiki/raw/agents/hunter/2026-09-30-hunter-daily.md (turns=4, cost=$8.5875)
-[2026-09-30 12:12] pirate ran — JARVIS/wiki/raw/agents/pirate/2026-09-30-firm-hosted-2b-supplements-and-the-prep-school-trap.md (turns=4, cost=$8.3304)
-[2026-09-30 12:15] aston ran — JARVIS/wiki/raw/agents/aston/2026-09-30-ghl-distinction-one-liner.md (turns=7, cost=$2.0825)
-[2026-09-30 12:53] bugatti FAILED — no deliverable at JARVIS/wiki/raw/agents/bugatti (cost $1.97, turns=3, see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\bugatti\2026-09-30T12-11-08.log)
-[2026-09-30 12:59] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-09-30-markets-midday.md (turns=21, cost=$2.2864)
-[2026-09-30 16:22] kenny FAILED — no deliverable at JARVIS/wiki/raw/agents/kenny (cost $1.8, turns=3, see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\kenny\2026-09-30T16-16-29.log)
-[2026-09-30 17:53] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-09-30-markets-postclose.md (turns=4, cost=$1.6069)
-[2026-09-30 18:38] kenny SKIPPED — daily budget $7 hit (today: $8.14046095)
-
-- [reels] Alt. Ego re-render COMPLETE: all 41 reels current, covers exported. Nothing is blocking a post. (2026-10-01)
-[2026-10-01 00:29] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-09-30-markets-postclose.md (turns=19, cost=$1.312)
-[2026-10-01 00:39] aston ran — JARVIS/wiki/raw/agents/aston/2026-09-30-ghl-distinction-one-liner.md (turns=5, cost=$4.1826)
-[2026-10-01 00:40] bmw ran — JARVIS/wiki/raw/agents/bmw/2026-09-30-njny-accounting.md (turns=11, cost=$12.7261)
-[2026-10-01 00:43] bugatti ran — JARVIS/wiki/raw/agents/bugatti/2026-09-30-focus-town-deep-map.md (turns=5, cost=$2.3665)
-[2026-10-01 00:46] extro ran — JARVIS/wiki/raw/agents/extro/2026-09-29-daily-pass.md (turns=3, cost=$8.1919)
-[2026-10-01 00:47] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-09-30-markets-postclose.md (turns=27, cost=$1.8412)
-- [2026-10-01 00:51] feed-puller dropped 5 new clipping(s) into the triage queue
-- [2026-10-01 01:25] [CLIP-REVIEW] **Co-Evolving Agents: Learning from Failures as Hard Negatives** -- auto-ingest errored, run `/ingest 2026-10-01-co-evolving-agents-learning-from-failures-as-hard-negatives` manually
-[2026-10-01 07:31] dyno ran — JARVIS/wiki/raw/agents/dyno/routing-2026-10-01-0730.md (turns=11, cost=$1.0718)
-[2026-10-01 07:40] lambo ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\lambo\2026-10-01T07-32-52.log) (turns=19, cost=$0.9143)
-[2026-10-01 07:52] bugatti ran — JARVIS/wiki/raw/agents/bugatti/2026-09-30-focus-town-deep-map.md (turns=5, cost=$2.6837)
-- [2026-10-01 07:42] clipping ingested (auto): **Safety Under Scaffolding: How Evaluation Conditions Shape Measured Safety**
-- [2026-10-01 10:45] clipping ingested (auto): **SkillMaster: Toward Autonomous Skill Mastery in LLM Agents**
-- [2026-10-01 10:57] clipping ingested (auto): **Survival is the Only Reward: Sustainable Self-Training Through Environment-Mediated Selection**
-[2026-10-01 12:42] pirate ran — JARVIS/wiki/raw/agents/pirate/2026-10-01-the-bio-api-anchor-and-a-rates-desk-head.md (turns=4, cost=$8.0767)
-[2026-10-01 12:44] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-10-01-markets-midday.md (turns=7, cost=$1.4931)
-[2026-10-01 13:06] bmw SKIPPED — daily budget $8 hit (today: $12.726082)
-
-- [reels] Alt. Ego re-render COMPLETE: all 41 reels current, covers exported. Nothing is blocking a post. (2026-10-01)
-[2026-10-01T13:36:24] [P1] chairman escalation — auctus: physical_address null blocks email auto-send — ratified 09-28, PO box is the only remaining gate; strip Stanton reference from drafts first  Brief: JARVIS/wiki/raw/agents/chairman/2026-10-01-executive-brief.md
-[2026-10-01T13:36:25] [P1] chairman escalation — alt-ego: Reel #1 unposted 65d + server/.env 5 vars block first user — both are 10-min Kenneth-only actions, no agents needed  Brief: JARVIS/wiki/raw/agents/chairman/2026-10-01-executive-brief.md
-[2026-10-01T13:36:26] [P1] chairman escalation — alt-ego: Midas SILENT 65d — no JARVIS-Agent-Midas scheduled task; autoresearch deadlocked by 48h freshness gate  Brief: JARVIS/wiki/raw/agents/chairman/2026-10-01-executive-brief.md
-[2026-10-01T13:36:27] [P1] chairman escalation — jarvis: Compass refresh 13d overdue (was due 09-18) — Auctus and Alt-Ego ramp targets are both fiction  Brief: JARVIS/wiki/raw/agents/chairman/2026-10-01-executive-brief.md
-[2026-10-01T13:36:28] [P1] chairman escalation — alt-ego: Creator network question open 11d (09-20) — ferrari next queue entry blocked; yes or no determines owned-account vs creator-farm strategy  Brief: JARVIS/wiki/raw/agents/chairman/2026-10-01-executive-brief.md
-[2026-10-01 13:37] chairman ran — JARVIS/wiki/raw/agents/chairman/2026-10-01-executive-brief.md (turns=28, cost=$1.5908)
+[?] 2026-10-02 17:30 -- "He takes this at 6.43am." (voice note inserted between agent log lines; no clear context — possibly supplement/medication timing; unroutable)
+[?] 2026-10-02 21:19 -- "I can't get jack shit done. Because I feel like I didn't socialize way too much." (personal reflection; no work action)

@@ -1,0 +1,112 @@
+{
+  "emails": [
+    {
+      "id": "spk3-crystal",
+      "to": "bethany@buildfirst.ai",
+      "subject": "Seton Hall Oct 20: your zero-employee Claude Code stack",
+      "body": "Hi Bethany,\n\nI'm Kenneth Lionel, Head of Sponsorship & Partnerships for the Seton Hall University Entrepreneurship Club. On Tuesday evening, October 20, we're hosting an in-person event on campus in South Orange, NJ on one topic: how to use AI to build your startup.\n\nYour September 28 AI Power Hour at Corgi Cafe was built around running a company with no full-time employees on a deal pipeline, collections agent and revenue dashboard you built yourself in Claude Code, without writing code. That is the exact gap in our room: students who think they need a technical co-founder before they can start. You also taught students at CCNY in March, so you already know how to land this for people at the very beginning.\n\nWould you give a 30-minute talk plus Q&A, or do a fireside chat that I moderate, on campus? We're a student club with no speaker budget, so I'd rather say that upfront.\n\nWould you be open to it?\n\nEither way, I'd love to hop on a quick call to get to know you and hear more about your journey.\n\nBest,"
+    },
+    {
+      "id": "spk3-donner",
+      "to": "ed@edwarddonner.com",
+      "subject": "Seton Hall Oct 20: from vibe coder to agentic engineer",
+      "body": "Hi Ed,\n\nI'm Kenneth Lionel, Head of Sponsorship & Partnerships for the Seton Hall University Entrepreneurship Club. On Tuesday evening, October 20, we're hosting an in-person event on campus in South Orange, NJ on one topic: how to use AI to build your startup.\n\nYour February 17 course, AI Coder: Vibe Coder to Agentic Engineer, is built around the step most of our members haven't taken. They can prompt an app into existence, but they don't know how to run Claude Code, Cursor or Ralph loops with enough discipline to ship something a customer pays for. Your path from twenty years in financial services to founding untapt and then Nebula matters too. A lot of our members are finance majors, me included, wondering whether they can build.\n\nWould you give a 30-minute talk plus Q&A, or do a fireside chat that I moderate, on campus? We're a student club with no speaker budget, so I'd rather say that upfront.\n\nWould you be open to it?\n\nEither way, I'd love to hop on a quick call to get to know you and hear more about your journey.\n\nBest,"
+    },
+    {
+      "id": "spk3-belanger",
+      "to": "alexander@hatchet.run",
+      "subject": "Seton Hall Oct 20: Hatchet, Claude Code and Murphy's Law",
+      "body": "Hi Alexander,\n\nI'm Kenneth Lionel, Head of Sponsorship & Partnerships for the Seton Hall University Entrepreneurship Club. On Tuesday evening, October 20, we're hosting an in-person event on campus in South Orange, NJ on one topic: how to use AI to build your startup.\n\nYour August 7 post, Coding agents supercharge Murphy's Law, made a point I hadn't seen anywhere else: agents will hit every deprecated endpoint and hidden docs page a human would never touch, so you have to design your product with them in mind. Paired with your February post on building Hatchet's TUI in two days with Claude Code, it's an honest picture of both sides of building with agents. Student founders need exactly that before they bet a company on it.\n\nWould you give a 30-minute talk plus Q&A, or do a fireside chat that I moderate, on campus? We're a student club with no speaker budget, so I'd rather say that upfront.\n\nWould you consider it?\n\nEither way, I'd love to hop on a quick call to get to know you and hear more about your journey.\n\nBest,"
+    },
+    {
+      "id": "spk3-patel",
+      "to": "ankur@ankurapatel.io",
+      "subject": "Seton Hall Oct 20: evals as the moat, from Multimodal",
+      "body": "Hi Ankur,\n\nI'm Kenneth Lionel, Head of Sponsorship & Partnerships for the Seton Hall University Entrepreneurship Club. On Tuesday evening, October 20, we're hosting an in-person event on campus in South Orange, NJ on one topic: how to use AI to build your startup.\n\nYour July 2025 newsletter piece, What Are AI Evals And Why Are They a Technical Moat, argued that an AI company's defensibility lives in its evals, not the model. Most student founders building with AI have never written an eval. That idea, plus your path from Bridgewater to building AI agents for banks and credit unions at Multimodal, would land directly with our members, many of whom are finance majors like me.\n\nWould you give a 30-minute talk plus Q&A, or do a fireside chat that I moderate, on campus? We're a student club with no speaker budget, so I'd rather say that upfront.\n\nWould you be open to it?\n\nEither way, I'd love to hop on a quick call to get to know you and hear more about your journey.\n\nBest,"
+    },
+    {
+      "id": "spk3-emanuel",
+      "to": "jeffreyemanuel@gmail.com",
+      "subject": "Seton Hall Oct 20: moving a company off Slack with agents",
+      "body": "Hi Jeffrey,\n\nI'm Kenneth Lionel, Head of Sponsorship & Partnerships for the Seton Hall University Entrepreneurship Club. On Tuesday evening, October 20, we're hosting an in-person event on campus in South Orange, NJ on one topic: how to use AI to build your startup.\n\nYour April 16 post on using two paired agent skills to move a company from Slack to self-hosted Mattermost in a single weekend, with Slack left untouched as the fallback, is the most concrete example I've found of agents doing real operating work, not just writing code. Your Agentic Coding Flywheel tools push the same idea further. Most of our members still picture AI as a chatbot. Seeing a founder run engineering and operations through a fleet of agents would reset what they think one person can do.\n\nWould you give a 30-minute talk plus Q&A, or do a fireside chat that I moderate, on campus? We're a student club with no speaker budget, so I'd rather say that upfront.\n\nWould you consider it?\n\nEither way, I'd love to hop on a quick call to get to know you and hear more about your journey.\n\nBest,"
+    },
+    {
+      "id": "spk3-carson",
+      "to": "ryan@ryancarson.com",
+      "subject": "Seton Hall Oct 20: Ralph loops for first-time founders",
+      "body": "Hi Ryan,\n\nI'm Kenneth Lionel, Head of Sponsorship & Partnerships for the Seton Hall University Entrepreneurship Club. On Tuesday evening, October 20, we're hosting an in-person event on campus in South Orange, NJ on one topic: how to use AI to build your startup.\n\nRalph, the loop you open-sourced in January that keeps running Amp or Claude Code until every item in a PRD is done, with memory living in git and a progress file instead of the context window, is the clearest answer I've seen to the question our members keep asking: how does one person actually ship a whole product with agents? You also built Treehouse to teach beginners to code, so you know this audience.\n\nWould you give a 30-minute talk plus Q&A, or do a fireside chat that I moderate, on campus? If the drive from Connecticut is too much, 20 minutes over video would still be great. We're a student club with no speaker budget, so I'd rather say that upfront.\n\nWould you consider it?\n\nEither way, I'd love to hop on a quick call to get to know you and hear more about your journey.\n\nBest,"
+    },
+    {
+      "id": "spk3-kozloski",
+      "to": "jakozloski@gmail.com",
+      "subject": "Seton Hall Oct 20: why Keeper built its own models",
+      "body": "Hi Jake,\n\nI'm Kenneth Lionel, Head of Sponsorship & Partnerships for the Seton Hall University Entrepreneurship Club. On Tuesday evening, October 20, we're hosting an in-person event on campus in South Orange, NJ on one topic: how to use AI to build your startup.\n\nIn Marital Infrastructure this April, you wrote that Keeper runs proprietary models that outperform frontier LLMs on compatibility at a fraction of the cost. Most student founders assume building with AI means wrapping ChatGPT, and your post is a direct counterexample: when a frontier model is enough, when to build your own, and how that choice becomes the business. Your earlier exit with Tycho Fitness adds a repeat-founder view our members rarely hear in person.\n\nWould you give a 30-minute talk plus Q&A, or do a fireside chat that I moderate, on campus? We're a student club with no speaker budget, so I'd rather say that upfront.\n\nWould you be open to it?\n\nEither way, I'd love to hop on a quick call to get to know you and hear more about your journey.\n\nBest,"
+    },
+    {
+      "id": "spk3-meeker",
+      "to": "alec@bushwickdaily.com",
+      "subject": "Seton Hall Oct 20: running a Brooklyn newsroom on agents",
+      "body": "Hi Alec,\n\nI'm Kenneth Lionel, Head of Sponsorship & Partnerships for the Seton Hall University Entrepreneurship Club. On Tuesday evening, October 20, we're hosting an in-person event on campus in South Orange, NJ on one topic: how to use AI to build your startup.\n\nYour March 2026 white paper, Building an AI-Powered Local Newsroom, lays out how you built multi-agent research and email triage so a small team at Bushwick Daily can keep its coverage depth, with humans keeping final approval on every action. That human-in-the-loop design is the part student founders skip. They either avoid AI or hand it the keys, and your system shows the middle path inside a real business with real readers.\n\nWould you give a 30-minute talk plus Q&A, or do a fireside chat that I moderate, on campus? We're a student club with no speaker budget, so I'd rather say that upfront.\n\nWould you be open to it?\n\nEither way, I'd love to hop on a quick call to get to know you and hear more about your journey.\n\nBest,"
+    },
+    {
+      "id": "spk3-renz",
+      "to": "dave@tanookilabs.com",
+      "subject": "Seton Hall Oct 20: what first-time founders get wrong with AI",
+      "body": "Hi Dave,\n\nI'm Kenneth Lionel, Head of Sponsorship & Partnerships for the Seton Hall University Entrepreneurship Club. On Tuesday evening, October 20, we're hosting an in-person event on campus in South Orange, NJ on one topic: how to use AI to build your startup.\n\nVibeCamp, the free unconference you co-organize at Betaworks on building products with AI, and Tanooki Labs' First Time Founders course come at the same problem from two sides: how a first-time founder gets from an idea to a working product. Our room is almost entirely first-time founders. Hearing from someone whose studio builds for first-time founders, and now builds AI-first, would show them where AI speed helps and where it hurts.\n\nWould you give a 30-minute talk plus Q&A, or do a fireside chat that I moderate, on campus? We're a student club with no speaker budget, so I'd rather say that upfront.\n\nWould you be open to it?\n\nEither way, I'd love to hop on a quick call to get to know you and hear more about your journey.\n\nBest,"
+    },
+    {
+      "id": "spk3-gu",
+      "to": "nickgu@pioneeringminds.ai",
+      "subject": "Seton Hall Oct 20: the AI-native GTM stack for students",
+      "body": "Hi Nick,\n\nI'm Kenneth Lionel, Head of Sponsorship & Partnerships for the Seton Hall University Entrepreneurship Club. On Tuesday evening, October 20, we're hosting an in-person event on campus in South Orange, NJ on one topic: how to use AI to build your startup.\n\nYour August 6 workshop, The AI Native GTM Stack, opened with the line that every startup has AI and very few have distribution. That is the exact blind spot in our club. Members spend months building with AI and almost no time on positioning, AI search discoverability or landing a first user. You've also built Pioneering Minds AI around free AI education in New York, so a student audience is home turf for you.\n\nWould you give a 30-minute talk plus Q&A, or do a fireside chat that I moderate, on campus? We're a student club with no speaker budget, so I'd rather say that upfront.\n\nWould you be open to it?\n\nEither way, I'd love to hop on a quick call to get to know you and hear more about your journey.\n\nBest,"
+    },
+    {
+      "id": "spk3-bennett",
+      "to": "contact@just-be.dev",
+      "subject": "Seton Hall Oct 20: your Claude Code plugin marketplace",
+      "body": "Hi Justin,\n\nI'm Kenneth Lionel, Head of Sponsorship & Partnerships for the Seton Hall University Entrepreneurship Club. On Tuesday evening, October 20, we're hosting an in-person event on campus in South Orange, NJ on one topic: how to use AI to build your startup.\n\nYour January 19 post, Build Yourself a Claude Code Plugin Marketplace, was the first thing I'd read that treated Claude Code as a tool you shape around your own workflow instead of a chatbot in the terminal. Our members have tried AI coding once or twice and stopped there. Seeing how an engineer who has worked at Val Town and Oxide sets up his own environment would show them what getting good at this actually looks like.\n\nWould you give a 30-minute talk plus Q&A, or do a fireside chat that I moderate, on campus? We're a student club with no speaker budget, so I'd rather say that upfront.\n\nWould you be open to it?\n\nEither way, I'd love to hop on a quick call to get to know you and hear more about your journey.\n\nBest,"
+    },
+    {
+      "id": "spk3-ford",
+      "to": "ford@ftrain.com",
+      "subject": "Seton Hall Oct 20: Stellate and shipping software with AI",
+      "body": "Hi Paul,\n\nI'm Kenneth Lionel, Head of Sponsorship & Partnerships for the Seton Hall University Entrepreneurship Club. On Tuesday evening, October 20, we're hosting an in-person event on campus in South Orange, NJ on one topic: how to use AI to build your startup.\n\nIn September you vibed up Stellate, the imaginary 90s arranger keyboard that exports to Ableton, and put it on ftrain. It's a small thing, but it captures what our members haven't absorbed yet: an experienced builder now ships a side project like that for fun. You've spent years at Postlight and now Aboard building software for clients, so you can speak to what changes for a founder when building gets that cheap, and what doesn't.\n\nWould you give a 30-minute talk plus Q&A, or do a fireside chat that I moderate, on campus? If the trip doesn't work, 20 minutes over video would still be great. We're a student club with no speaker budget, so I'd rather say that upfront.\n\nWould you consider it?\n\nEither way, I'd love to hop on a quick call to get to know you and hear more about your journey.\n\nBest,"
+    },
+    {
+      "id": "spk3-dash",
+      "to": "a@anildash.com",
+      "subject": "Seton Hall Oct 20: little indie AIs and student founders",
+      "body": "Hi Anil,\n\nI'm Kenneth Lionel, Head of Sponsorship & Partnerships for the Seton Hall University Entrepreneurship Club. On Tuesday evening, October 20, we're hosting an in-person event on campus in South Orange, NJ on one topic: how to use AI to build your startup.\n\nYour June 15 post, Maybe it's time for lots of little indie AIs to take over, argued for many small AIs from small, responsible players instead of one ChatGPT killer. Our student founders almost never hear that frame. They're told to build fast with AI, not how to build something accountable with it. You practiced it in July by open-sourcing your skill for making better documents, the kind of small, useful tool a student could build.\n\nWould you give a 30-minute talk plus Q&A, or do a fireside chat that I moderate, on campus? If the trip doesn't work, 20 minutes over video would still be great. We're a student club with no speaker budget, so I'd rather say that upfront.\n\nWould you consider it?\n\nEither way, I'd love to hop on a quick call to get to know you and hear more about your journey.\n\nBest,"
+    },
+    {
+      "id": "spk3-maffeo",
+      "to": "nicole@gambitrobotics.com",
+      "subject": "Seton Hall Oct 20: AI that leaves the screen, from Gambit",
+      "body": "Hi Nicole,\n\nI'm Kenneth Lionel, Head of Sponsorship & Partnerships for the Seton Hall University Entrepreneurship Club. On Tuesday evening, October 20, we're hosting an in-person event on campus in South Orange, NJ on one topic: how to use AI to build your startup.\n\nIn March you described Gambit's kitchen assistant, which mounts under the range hood and uses computer vision and thermal sensing to guide someone through cooking in real time. Almost every AI startup idea in our club lives in a browser tab. Your argument that once AI and design are commoditized, real-world deployment becomes the differentiator is the one they most need to hear, from a founder actually building it.\n\nWould you give a 30-minute talk plus Q&A, or do a fireside chat that I moderate, on campus? We're a student club with no speaker budget, so I'd rather say that upfront.\n\nWould you be open to it?\n\nEither way, I'd love to hop on a quick call to get to know you and hear more about your journey.\n\nBest,"
+    },
+    {
+      "id": "spk3-aden",
+      "to": "jonah.aden@columbia.edu",
+      "subject": "Seton Hall Oct 20: a student founder on Voices of History",
+      "body": "Hi Jonah,\n\nI'm Kenneth Lionel, Head of Sponsorship & Partnerships for the Seton Hall University Entrepreneurship Club. On Tuesday evening, October 20, we're hosting an in-person event on campus in South Orange, NJ on one topic: how to use AI to build your startup.\n\nYour August 22 post, Why I'm building Voices of History, is the reason I'm writing. You're a Columbia senior building AI conversations with historical figures grounded in the primary record, on Next.js, Supabase, pgvector and LiveKit, the same stack I build on. Our members mostly hear from founders twenty years ahead of them. Someone a year or two ahead, building with retrieval and voice right now, gives them a talk they can actually copy.\n\nWould you give a 30-minute talk plus Q&A, or do a fireside chat that I moderate, on campus? We're a student club with no speaker budget, so I'd rather say that upfront.\n\nWould you be open to it?\n\nEither way, I'd love to hop on a quick call to get to know you and hear more about your journey.\n\nBest,"
+    },
+    {
+      "id": "spk3-mascarenas",
+      "to": "angela@aifurnace.co",
+      "subject": "Seton Hall Oct 20: what the AI Furnace sees in NYC founders",
+      "body": "Hi Angela,\n\nI'm Kenneth Lionel, Head of Sponsorship & Partnerships for the Seton Hall University Entrepreneurship Club. On Tuesday evening, October 20, we're hosting an in-person event on campus in South Orange, NJ on one topic: how to use AI to build your startup.\n\nYou've run the AI Founders Supper Club every month since last August, most recently on September 22, and before that you hosted GenAI Companies Building in NYC with Collaborative Fund. That puts you in front of a steady stream of early-stage NYC AI founders. Our members are at the stage before any of that, and hearing what separates the AI founders who get traction from the ones who stall would save them a year.\n\nWould you give a 30-minute talk plus Q&A, or do a fireside chat that I moderate, on campus? We're a student club with no speaker budget, so I'd rather say that upfront.\n\nWould you be open to it?\n\nEither way, I'd love to hop on a quick call to get to know you and hear more about your journey.\n\nBest,"
+    },
+    {
+      "id": "spk3-rattray",
+      "to": "rattray.alex@gmail.com",
+      "subject": "Seton Hall Oct 20: the Stainless story, from SDKs to agents",
+      "body": "Hi Alex,\n\nI'm Kenneth Lionel, Head of Sponsorship & Partnerships for the Seton Hall University Entrepreneurship Club. On Tuesday evening, October 20, we're hosting an in-person event on campus in South Orange, NJ on one topic: how to use AI to build your startup.\n\nYour December 2024 post on why Stainless raised its Series A, and your May post announcing Stainless joining Anthropic, bookend a founder story our members almost never hear in full: an API tooling company that moved into agent-facing docs and MCP, then joined the company building the model. Student founders tend to think the AI is the product. Your path shows the opportunity in the infrastructure around it.\n\nWould you give a 30-minute talk plus Q&A, or do a fireside chat that I moderate, on campus? We're a student club with no speaker budget, so I'd rather say that upfront.\n\nWould you be open to it?\n\nEither way, I'd love to hop on a quick call to get to know you and hear more about your journey.\n\nBest,"
+    },
+    {
+      "id": "spk3-gal",
+      "to": "emi@ezra.com",
+      "subject": "Seton Hall Oct 20: from freshman founder to Ezra and Erdo",
+      "body": "Hi Emi,\n\nI'm Kenneth Lionel, Head of Sponsorship & Partnerships for the Seton Hall University Entrepreneurship Club. On Tuesday evening, October 20, we're hosting an in-person event on campus in South Orange, NJ on one topic: how to use AI to build your startup.\n\nYou started Brainient as a 19-year-old freshman studying math and computer science, and this March you wrote about joining Erdo, an AI workforce for business, as chairman. That arc, from a student founder to building Ezra on AI and full-body MRI screening and now backing an AI-native company, is the path our members are trying to picture. Hearing how you'd use AI if you were starting as a freshman today would land hard in this room.\n\nWould you give a 30-minute talk plus Q&A, or do a fireside chat that I moderate, on campus? If the trip doesn't work, 20 minutes over video would still be great. We're a student club with no speaker budget, so I'd rather say that upfront.\n\nWould you consider it?\n\nEither way, I'd love to hop on a quick call to get to know you and hear more about your journey.\n\nBest,"
+    }
+  ]
+}

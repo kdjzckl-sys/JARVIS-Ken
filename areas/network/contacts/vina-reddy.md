@@ -380,3 +380,15 @@ Typing two lines back works. So does 15 minutes, if that's easier.
 
 Kenneth
 ```
+
+## 2026-10-04 — VOICE REWRITE. THIS IS THE LIVE SEND. Supersedes every earlier draft in this file and in connect/drafts/2026-10-01.md / 2026-10-02.md.
+
+Why rewritten: the 10-02 send sheet scored 17/20 and lost on voice: every message ended on a soft escape hatch plus "Best regards, Kenneth Lionel", and "10 minutes by phone, Tuesday through Thursday" repeated across the batch. This version drops the escape hatch, signs by channel (chat-register "Kenneth" or nothing in threads Kenneth has already had; no sign-off on connection notes; "Best regards, Kenneth Lionel" only on cold first-touch email), and asks for one specific thing.
+
+LinkedIn connection request with note, no sign-off. **Send Wed 2026-10-07.** Move: `exchange_feature` (connect queue 2026-10-04, open_draft fixed in place). The queue's `auctus_build` give is NOT used: an Auctus pitch inside a recruiting/feature ask is the wrong trade. Names no title (Associate on the SHU page vs an unfetched VP snippet). pirate overlap: the HSF speaker ask stays out of this 4-week window. Supersedes the 08-30 rewrite and the 09-28 email (pattern address, never send).
+
+> Hey Vina, you sit on Seton Hall's Alumni Board and went from Stillman '17 to BlackRock. I'm a sophomore staff writer at the Stillman Exchange and want to feature that path in the paper. Would you do a phone interview this month? I can send the questions ahead.
+
+- Gate `--level associate`: MASS 3.3 / SIGNAL 68.8, SEND (2026-10-04). 48 words, 260 characters.
+
+- 2026-10-04 — Voice rewrite written (extro). Nothing sent. After sending: `py -3 bin/network/mark_sent.py vina-reddy`.

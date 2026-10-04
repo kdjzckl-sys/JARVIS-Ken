@@ -11,7 +11,7 @@ status: spoke
 sourced: 2026-09-17
 first_touch: 2025-12-02
 last_touch: 2026-01-06
-next_touch: 2026-09-28  # REWRITE 2026-09-25 is the live send. Was 2026-09-18, never sent (7 days overdue at audit).
+next_touch: 2026-10-05  # Re-dated 2026-10-02 (gone-quiet ledger): first door into 437 Madison. 4 days overdue and missing from the 10-01 send sheet; he is the only Santander contact who has spoken to Kenneth. Rewrite unchanged; hook holds to 10-31.
 priority: high
 pirate_overlap: true
 email: ""
@@ -293,6 +293,7 @@ Kenneth's own guess is how the ask dies.
 - 2026-09-17 — Recovered into the CRM by sweeping Kenneth's LinkedIn data export. FINRA-verified to firm CRD 150696. Next touch staged 2026-09-18.
 - 2026-09-18 — **DUE TODAY.** Draft re-verified against disk and left unchanged (`/pitch`: MASS 10, SIGNAL 74, SEND). Length re-derived by `len()`: **504 characters, 84 words** — this is an in-thread LinkedIn **message**, not a connection note, so **the 300-character ceiling does not apply** (they have been 1st-degree since 2025-11-26). Chase trigger rewritten from an absolute date to a send-relative one per `les-00020`. **Dormant 255 days — 4.6x the `s-and-t` 56-day ceiling, the longest gap on any warm file in the CRM.** Nothing sent by any agent.
 - 2026-09-25 — Gone-quiet audit: **class 1, drafted never sent** (`next_touch: 2026-09-18`, `last_touch: 2026-01-06`). Draft REWRITTEN: "this month" clause would have died 2026-09-30, and the old text wrongly placed him at Wells Fargo on the 01-06 call (his FINRA dates put him between firms). 478 ch / 76 words by `len()`, `/pitch` SEND. Re-dated 2026-09-28. Nothing sent.
+- 2026-10-02 — Gone-quiet ledger: class (a), Kenneth owes the move (he self-deferred after the 01-06 call). Found **missing from the 10-01 send sheet** while overdue since 09-28. Moved AHEAD of ryan-mcneilly.md as the first door into 437 Madison: send **2026-10-05**. The 09-25 rewrite sends as written. Nothing sent.
 
 ## 437 Madison sweep, 2026-09-18 — what was found and deliberately NOT entered
 

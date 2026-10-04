@@ -21,3 +21,4 @@ ag | slug: context-from-jarviswikirawagentsmaybach2026-06-2
 2026-07-28 | Finch decode -> five platform cuts ("Nobody Saw It") | mode: variant | platforms: instagram,tiktok,youtube_shorts,x,reddit | top artifact: one concept, five structurally distinct posting-ready cuts built on accusation->reframe + send-first relationship CTA + inventory structure, every cut welded to a Prove action | slug: 2026-07-28-finch-decode-five-platform-cuts
 - 2026-08-22 10:34 | [Context from areas/alt-ego/ferrari/2026-08-22-context-from-jarviswikirawagentsm | slug: context-from-areasalt-egoferrari2026-08-22-conte
 - 2026-08-24 10:40 | [Context from areas/alt-ego/ferrari/2026-08-24-context-from-areasalt-egoferrariq | slug: context-from-areasalt-egoferrari2026-08-24-conte
+2026-10-03 | friends-beta kit Mon 10-05 | mode: launch | platforms: instagram | top artifact: 3 DM variants + 7-day cadence | slug: areas/alt-ego/beta-launch/friends-kit

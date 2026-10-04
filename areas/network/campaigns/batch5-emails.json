@@ -1,0 +1,70 @@
+{
+  "emails": [
+    {
+      "id": "spk5-steininger",
+      "to": "ethan@mixpeek.com",
+      "subject": "Seton Hall, Oct 20: semantic crons without the idle LLM bill",
+      "body": "Hi Ethan,\n\nI'm Kenneth Lionel, Head of Sponsorship & Partnerships for the Entrepreneurship Club at Seton Hall. On the evening of Tuesday, October 20 we're hosting one session on campus in South Orange, NJ: how to use AI to build your startup.\n\nYour February post on semantic crons is the most useful build lesson I've read this year. You took Harrison Chase's idea, took the reply that polling an LLM every heartbeat gets expensive, and answered it with vector math and a webhook so you only pay for work that matters. That cost discipline is exactly what our members skip when they wire up their first agent. Your April write-up on the Kalshi mention-market bot, built from transcribed and embedded YouTube video, shows the same pipeline doing something a student would actually want to build.\n\nWould you give a 30-minute talk plus Q&A, or a fireside chat I moderate, on campus?\n\nWould you be open to it?\n\nEither way, I'd love to hop on a quick call to get to know you and hear more about your journey.\n\nBest,"
+    },
+    {
+      "id": "spk5-bell",
+      "to": "andrew@l2labs.ai",
+      "subject": "Seton Hall, Oct 20: when the expected event never happens",
+      "body": "Hi Andrew,\n\nI'm Kenneth Lionel, Head of Sponsorship & Partnerships for the Entrepreneurship Club at Seton Hall. On the evening of Tuesday, October 20 we're hosting one session on campus in South Orange, NJ: how to use AI to build your startup.\n\nYour September deck on moving from Poisson counts to transformer event models made a point I haven't seen anywhere else: some of the costliest anomalies are something expected that never happened, and counting events can't see them. Your June paper on aligning insurance schemas to a decades-old vocabulary goes further, pairing small fine-tuned models with frontier ones and documenting where retrieval and re-ranking break. Our members think an AI startup means a chat wrapper. An applied lab that publishes and sells to integration teams is the path they don't know exists.\n\nWould you give a 30-minute talk plus Q&A, or a fireside chat I moderate, on campus?\n\nWould you consider it?\n\nEither way, I'd love to hop on a quick call to get to know you and hear more about your journey.\n\nBest,"
+    },
+    {
+      "id": "spk5-rudin",
+      "to": "jason@withclad.com",
+      "subject": "Seton Hall, Oct 20: AI for 811 tickets and down days",
+      "body": "Hi Jason,\n\nI'm Kenneth Lionel, Head of Sponsorship & Partnerships for the Entrepreneurship Club at Seton Hall. On the evening of Tuesday, October 20 we're hosting one session on campus in South Orange, NJ: how to use AI to build your startup.\n\nClad Locates is the best example I've found of AI aimed at a boring, expensive problem. A contractor draws the dig area on a map and AI drafts the 811 ticket, and when you expanded to Texas and Tennessee in June, every ticket had to follow that state's own rules, down to conventions like INTER for an intersection. Our members pitch AI products to other students. Hearing how you found the down-day problem by listening to contractors would point them at the industries where the real gaps are.\n\nWould you give a 30-minute talk plus Q&A, or a fireside chat I moderate, on campus?\n\nWould you be open to it?\n\nEither way, I'd love to hop on a quick call to get to know you and hear more about your journey.\n\nBest,"
+    },
+    {
+      "id": "spk5-kurdin",
+      "to": "george@monk.com",
+      "subject": "Seton Hall, Oct 20: agent context vs. agent config",
+      "body": "Hi George,\n\nI'm Kenneth Lionel, Head of Sponsorship & Partnerships for the Entrepreneurship Club at Seton Hall. On the evening of Tuesday, October 20 we're hosting one session on campus in South Orange, NJ: how to use AI to build your startup.\n\nMonk's September post on giving an AI collections agent your company's policies drew a line our members never draw. Configuring a playbook and tone is not the same as giving the agent context, the account-specific judgment that lives in people's heads. Your choice to build at the app layer, in a workflow insulated from the labs and the hyperscalers, is the strategic question every student AI founder should ask first. With Net30 at the Times Center the next night, agents in production will already be on your mind that week.\n\nWould you give a 30-minute talk plus Q&A, or a fireside chat I moderate, on campus? If the trip is hard, 20 minutes on video works too.\n\nWould you consider it?\n\nEither way, I'd love to hop on a quick call to get to know you and hear more about your journey.\n\nBest,"
+    },
+    {
+      "id": "spk5-lerner",
+      "to": "ben@espresso.ai",
+      "subject": "Seton Hall, Oct 20: from neural optimizers to a Snowflake bill",
+      "body": "Hi Ben,\n\nI'm Kenneth Lionel, Head of Sponsorship & Partnerships for the Entrepreneurship Club at Seton Hall. On the evening of Tuesday, October 20 we're hosting one session on campus in South Orange, NJ: how to use AI to build your startup.\n\nYour launch post for Espresso made a bet I wish more student founders understood. If LLMs read code the way programmers do, the hand-written heuristics inside compilers and schedulers become the thing to replace, with an AlphaGo-style optimizer as the long-term goal. Then last August you shipped the practical version, Kubernetes-style scheduling for Snowflake, because idle warehouses were eating half the bill. Going from a research-scale ambition to something a data team installs is exactly the step our members can't picture yet.\n\nWould you give a 30-minute talk plus Q&A, or a fireside chat I moderate, on campus?\n\nWould you be open to it?\n\nEither way, I'd love to hop on a quick call to get to know you and hear more about your journey.\n\nBest,"
+    },
+    {
+      "id": "spk5-river-tarek",
+      "to": "tarek@rivergtm.com",
+      "subject": "Seton Hall, Oct 20: an agent that runs the demo itself",
+      "body": "Hi Tarek,\n\nI'm Kenneth Lionel, Head of Sponsorship & Partnerships for the Entrepreneurship Club at Seton Hall. On the evening of Tuesday, October 20 we're hosting one session on campus in South Orange, NJ: how to use AI to build your startup.\n\nYour comment on the March HN thread about company websites stuck with me: the failure isn't a missing site, it's a static one, where a visitor shows up at 11pm with a question and leaves because nobody answers. River is the answer you built, a voice agent that takes the call live and demos the product by driving a browser while it talks. Your earlier Bridge launch came from how hard it was to talk to users of your own products. That arc, from your own pain to an agent, is what our room needs to see.\n\nWould you give a 30-minute talk plus Q&A, or a fireside chat I moderate, on campus?\n\nWould you be open to it?\n\nEither way, I'd love to hop on a quick call to get to know you and hear more about your journey.\n\nBest,"
+    },
+    {
+      "id": "spk5-urciuoli",
+      "to": "joe@courted.io",
+      "subject": "Seton Hall, Oct 20: a TCNJ engineer on AI for real estate",
+      "body": "Hi Joe,\n\nI'm Kenneth Lionel, Head of Sponsorship & Partnerships for the Entrepreneurship Club at Seton Hall. On the evening of Tuesday, October 20 we're hosting one session on campus in South Orange, NJ: how to use AI to build your startup.\n\nCourted's August post on ComposeAI makes the argument our members get wrong. AI removes the trade-off between sending more recruiting messages and keeping each one personal, but only when you give it the right context, in your case each agent's real production data. You've also called real estate an industry that still runs on spreadsheets and cold calls. A TCNJ engineer who went through McKinsey's real estate practice and then built the data layer himself would show a New Jersey room that domain knowledge decides what the AI is worth.\n\nWould you give a 30-minute talk plus Q&A, or a fireside chat I moderate, on campus?\n\nWould you consider it?\n\nEither way, I'd love to hop on a quick call to get to know you and hear more about your journey.\n\nBest,"
+    },
+    {
+      "id": "spk5-laneve",
+      "to": "julian@astronomer.io",
+      "subject": "Seton Hall, Oct 20: what 139 Airflow tasks say about agents",
+      "body": "Hi Julian,\n\nI'm Kenneth Lionel, Head of Sponsorship & Partnerships for the Entrepreneurship Club at Seton Hall. On the evening of Tuesday, October 20 we're hosting one session on campus in South Orange, NJ: how to use AI to build your startup.\n\nYour September 29 benchmark of 139 real Airflow tasks is the most honest answer I've seen to whether a small team should build its own agent. On the same model, the specialized setup beat Claude Code and Codex, and on upgrade tasks built-in domain knowledge mattered more than extra reasoning. Our members assume the model is the product. Your result says pick the model carefully, then win on the domain layer you put around it, which is the one place a student startup can actually compete.\n\nWould you give a 30-minute talk plus Q&A, or a fireside chat I moderate, on campus?\n\nWould you be open to it?\n\nEither way, I'd love to hop on a quick call to get to know you and hear more about your journey.\n\nBest,"
+    },
+    {
+      "id": "spk5-solomon",
+      "to": "jack@guac-ai.com",
+      "subject": "Seton Hall, Oct 20: forecasting fresh grocery with AI",
+      "body": "Hi Jack,\n\nI'm Kenneth Lionel, Head of Sponsorship & Partnerships for the Entrepreneurship Club at Seton Hall. On the evening of Tuesday, October 20 we're hosting one session on campus in South Orange, NJ: how to use AI to build your startup.\n\nGuac's YC launch had the example that made demand forecasting click for me: betting odds predict beer sales, because a close game pulls more viewers. You took AI research on grocery logistics and turned it into a daily forecast for each item at each store. The product now applies high-confidence fixes on its own and holds the rest for a person to confirm. That split between what the AI decides and what a human signs off on is a design choice our members never think about until it bites them.\n\nWould you give a 30-minute talk plus Q&A, or a fireside chat I moderate, on campus?\n\nWould you consider it?\n\nEither way, I'd love to hop on a quick call to get to know you and hear more about your journey.\n\nBest,"
+    },
+    {
+      "id": "spk5-goldstein",
+      "to": "isaac@waypoint-learning.org",
+      "subject": "Seton Hall, Oct 20: what your MCP hiring challenge teaches",
+      "body": "Hi Isaac,\n\nI'm Kenneth Lionel, Head of Sponsorship & Partnerships for the Entrepreneurship Club at Seton Hall. On the evening of Tuesday, October 20 we're hosting one session on campus in South Orange, NJ: how to use AI to build your startup.\n\nYour Waypoint hiring challenge in May was a better lesson in building with AI than most courses. Instead of a resume screen, you asked engineers to build an MCP server that lets Claude turn a 20-page IEP plus tomorrow's lesson into concrete classroom changes. You judged them on how they structured the domain data for the model, and said one lesson done well beats a sprawling system. That rule is the one our members need before they build anything, and it comes from someone who spent a career in K-12 first.\n\nWould you give a 30-minute talk plus Q&A, or a fireside chat I moderate, on campus? If the trip is hard, 20 minutes on video works too.\n\nWould you be open to it?\n\nEither way, I'd love to hop on a quick call to get to know you and hear more about your journey.\n\nBest,"
+    },
+    {
+      "id": "spk5-bevyl-noah",
+      "to": "noah@bevyl.ai",
+      "subject": "Seton Hall, Oct 20: AI that edits real footage",
+      "body": "Hi Noah,\n\nI'm Kenneth Lionel, Head of Sponsorship & Partnerships for the Entrepreneurship Club at Seton Hall. On the evening of Tuesday, October 20 we're hosting one session on campus in South Orange, NJ: how to use AI to build your startup.\n\nBevyl's July post argued something most AI video startups won't: avatar-style AI testimonials stop working, and the better use is having AI edit real customer footage at volume. Your north star, a finished, approved, on-brand video that actually gets posted rather than a generated draft, is the standard our members miss when they demo AI tools to each other. Hearing a CTO from Airbnb, Loom and Hightouch explain what a small team can ship in video, which you've called genuinely hard, would reset what they think counts as done.\n\nWould you give a 30-minute talk plus Q&A, or a fireside chat I moderate, on campus?\n\nWould you consider it?\n\nEither way, I'd love to hop on a quick call to get to know you and hear more about your journey.\n\nBest,"
+    }
+  ]
+}

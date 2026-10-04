@@ -1312,3 +1312,46 @@ Blue Wolf, Stone-Goff, Atlantic Westchester, The Agency Rutherford, O'Neill Logi
 **Signal changes (since 2026-09-30 sweep):**
 
 No signals from the contacted or meeting pool. Today's log additions (2026-10-01) are Gumley Haft and Matthew Adam Properties — two newly cruise-drafted NYC PM leads (HPD lapse angle), sourced → contacted transitions, no interaction yet. No new objections, replies, decision-maker changes, budget cycles named, or explicit "not now" in the active pipeline since yesterday's sweep.
+- 2026-10-01 13:41 | [Context from JARVIS/wiki/raw/agents/chairman/2026-10-01-executive-brief.md]
+--- | slug: context-from-jarviswikirawagentschairman2026-10
+- 2026-10-02 11:56 | Daily sweep + today's call sheet: FOCUS on BHS Woodhold (551-655-4130) and EFK G | slug: daily-sweep-todays-call-sheet-focus-on-bhs-woodh
+
+---
+## 2026-10-02 | Daily sweep (lambo autonomous)
+
+_Board regenerated: 1282 deals — Sourced 1035, Contacted 244, Meeting 2, Lost 1. Active (workable): 246. 0 closed-won deals._
+
+**Overdue follow-ups** — Thresholds: Meeting >0d past next_touch = overdue (stage weight 3×); Contacted >0d past next_touch = overdue (stage weight 1×). Ranked by stage weight × days overdue, capped at 10.
+
+1. **EFK Group** — meeting (3×), next_touch = today (final call attempt; stage restored from lost this morning). Score: 3×0=0 but highest-value live deal. Randy Morales, Head of AI, 609-393-5838. Context: 09-02 meeting held, outcome never logged 30d; close-lost on 09-29 was presumptive — no actual "no" received. Call today; if no answer log close-lost. Eleanor Kubacki AI-champion, budget precedent confirmed, strongest signal in pipeline.
+2. **Brown Harris Stevens NJ - Hoboken** — meeting (3×), next_touch 2026-09-29, **3d overdue**. Score: 3×3=9. Richard Woodhold, 551-655-4130 (call after 1pm). Pain confirmed: lead gen / ChatGPT. Proposal built 09-02, never sent. 43d since warm convo. Send proposal or log close-lost today.
+3. **Ed Ryan Real Estate Group** — contacted HOT (fit 44 / intent 45), next_touch 2026-09-22, **10d overdue**. Score: 10. 631-647-4100. Navigate past Paige Ryan to signing DM; qualify budget + timeline. Score 89 hot.
+4. **Librett Real Estate Group** — contacted, next_touch 2026-09-08, **24d overdue**. Score: 24. Steve Librett 914-636-6100 / Steve@Librett.com. Plain Auctus pitch only (Keel angle expired 09-14).
+5. **KeyVest LLC** — contacted, next_touch 2026-09-08, **24d overdue**. Score: 24. Thomas Santoro 732-597-1840. Plain Auctus pitch (Keel angle expired).
+6. **Blue Wolf Capital Partners LLC** — contacted, next_touch 2026-08-28, **35d overdue**. Score: 35. (212) 488-1340. Phone-only; no reply. → **STALE CALLBACK (11+ sweeps): log terminal outcome.** No alternative channel available.
+7. **Stone-Goff Partners** — contacted, next_touch 2026-08-28, **35d overdue**. Score: 35. dave@stonegoff.com / 215-805-7634. Cruise draft queued 09-28 — monitor for reply; no new phone action.
+8. **Atlantic Westchester, Inc.** — contacted, next_touch 2026-08-28, **35d overdue**. Score: 35. info@atlanticwestchester.com / (914) 666-2268. Email sent 09-10, no reply (22d). → **STALE CALLBACK (11+ sweeps): log terminal outcome.**
+9. **The Agency Rutherford** — contacted (intent 39), next_touch 2026-08-30, **33d overdue**. Score: 33. (201) 939-7500 / justinassociates@theagencyre.com. → **STALE CALLBACK (11+ sweeps):** email channel not yet opened — queue cruise draft before logging terminal.
+10. **O'Neill Logistics** — contacted, next_touch 2026-08-31, **32d overdue**. Score: 32. sreilly@oneilllogistics.com. Cruise draft queued 09-28 — monitor for reply; no new phone action.
+
+Also overdue outside top 10: MidCap Advisors (32d, cruise 09-28), CSG Partners (31d, cruise 09-28), Levitt-Fuirst (31d, phone-only → log terminal), Thalle Industries (31d), Clarion Capital Partners (30d), Tompkins Excavating Corp (30d), Murphy Brothers Contracting (30d), Thompson & Bender (29d), Garnett Station Partners (29d), A Neumann & Associates (29d).
+
+**Stale callback tier (11+ consecutive sweeps — decide required):**
+Blue Wolf, Stone-Goff, Atlantic Westchester, The Agency Rutherford, O'Neill Logistics, MidCap Advisors, CSG Partners, Levitt-Fuirst. Appeared unchanged since the 09-13 sweep. Phone-only with no alternative channel (Blue Wolf, Atlantic Westchester, Levitt-Fuirst): log terminal outcome. Email-only active (Stone-Goff, O'Neill, MidCap, CSG): monitor, no new phone action. Agency Rutherford: intent 39 warrants one cruise draft before closing.
+
+**Stale deals** — Thresholds applied: Meeting >7d no logged outcome = stale; Contacted warm/hot >14d no activity = stale; Contacted cold >21d no activity = stale. Sourced backlog not tracked (awaiting first touch by design).
+
+- **Meeting (2 stale):** EFK Group — 30d since 09-02 meeting, outcome never logged (final call today). Brown Harris Stevens — 43d since warm convo 08-20, proposal never delivered. Both captured as overdue above.
+- **Contacted stale (no-next_touch cohort), top by score:**
+  - **All Island Property Options** — HOT intent 32 (fit 44), **44d stale** (last touch 08-19, no next_touch). 631-565-7899.
+  - **Blue Island Homes** — warm (fit 50 / intent 16), **44d stale** (last touch 08-19). (646) 678-2875.
+  - **Mission Realty** — warm (fit 40 / intent 20), **44d stale** (last touch 08-19). info@myrealestatemission.com / 201-359-5843.
+  - **June-30 wave cluster** (Platinum Forbes, Hauss & Dwell, Coldwell Banker Hoboken, MIG Real Estate, RHO Residential, CORE Real Estate, Hudson Digs) — **94d stale**, all warm, no next_touch set on any.
+  - Board flags 216 more stale active deals (up to 94d). Structural gap unchanged — follow-up booking is the lever.
+
+**Signal changes (since 2026-10-01 sweep — log entries dated 2026-10-02):**
+
+1. **EFK Group** (log 2026-10-02) — fragment: "Stage restored from lost to meeting — 09-29 close-lost was presumptive (no actual no; outcome of 09-02 meeting with Randy Morales never logged). Final call attempt today: 609-393-5838." Real state change: deal is alive until a real "no" is logged.
+2. **Brown Harris Stevens NJ - Hoboken** (log 2026-10-02) — fragment: "10-02 dispatch: next_touch refreshed to today; call Richard Woodhold 551-655-4130 after 1pm — send proposal (built 09-02, pain=lead gen) or log close-lost. 3d overdue from 09-29." Real state change: next_touch refreshed; today is the explicit deadline for this deal.
+- 2026-10-04 00:32 | [Context from inbox/routed/2026-10-04-lambo-call-sheet.md]
+# Routed by JARVIS on | slug: context-from-inboxrouted2026-10-04-lambo-call-sh

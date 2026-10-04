@@ -231,9 +231,29 @@ KERNEL_DENY = ["compass.md", "memory.md", "decisions", "routing", "board", "goal
                ".claude"]
 
 
-def _rule(path: str) -> str:
+# Every wall rule is ABSOLUTE ("//c/Users/.../JARVIS/<path>"), never "./<path>".
+# Found 2026-10-02 (ANVIL, os/forge/WALLS-ANCHOR.md): "./" is relative to the
+# session's CURRENT directory, and a Bash `cd` moves that mid-session, so every
+# wall silently stopped matching once a seat cd'd into a subfolder (OUTCRY edited
+# bin/agents/ from os/career/outreach). And a single-segment "./memory.md" is
+# gitignore any-depth: it denied all five os/<id>/MEMORY.md (Windows is
+# case-insensitive). "/path" is no fix either: under --settings it anchors to the
+# settings file's own folder (os/<id>/). bin/tests/test_walls.py holds the line.
+
+
+def repo_anchor(repo: Path | None = None) -> str:
+    """'C:\\Users\\x\\JARVIS' -> '//c/Users/x/JARVIS' (Claude Code's absolute form)."""
+    p = (repo or REPO).resolve().as_posix()
+    if len(p) > 1 and p[1] == ":":
+        p = "/" + p[0].lower() + p[2:]
+    return "/" + p
+
+
+def _rule(path: str, anchor: str | None = None, repo: Path | None = None) -> str:
     path = path.strip().rstrip("/").replace("\\", "/")
-    return "Edit(./%s/**)" % path if (REPO / path).is_dir() else "Edit(./%s)" % path
+    base = anchor or repo_anchor()
+    is_dir = ((repo or REPO) / path).is_dir()
+    return "Edit(%s/%s/**)" % (base, path) if is_dir else "Edit(%s/%s)" % (base, path)
 
 
 def os_paths(oid: str) -> set[str]:
@@ -243,17 +263,18 @@ def os_paths(oid: str) -> set[str]:
     return {p.rstrip("/") for p in ps}
 
 
-def walls(oid: str) -> dict:
+def walls(oid: str, anchor: str | None = None) -> dict:
+    """The deny list for one OS seat. `anchor` rebases it (test sandboxes only)."""
     mine = os_paths(oid)
-    deny = [_rule(p) for p in KERNEL_DENY]
-    deny += ["Edit(./os/%s/os.json)" % o for o in OS_IDS]
-    deny += ["Edit(./os/%s/walls.settings.json)" % o for o in OS_IDS]
+    deny = [_rule(p, anchor) for p in KERNEL_DENY]
+    deny += [_rule("os/%s/os.json" % o, anchor) for o in OS_IDS]
+    deny += [_rule("os/%s/walls.settings.json" % o, anchor) for o in OS_IDS]
     deny.append("Edit(%s)" % AUTO_MEMORY)
     for other in OS_IDS:
         if other == oid:
             continue
         for p in sorted(os_paths(other) - mine):
-            deny.append(_rule(p))
+            deny.append(_rule(p, anchor))
     seen, out = set(), []
     for r in deny:
         if r not in seen:

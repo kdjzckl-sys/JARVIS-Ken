@@ -1,0 +1,65 @@
+# already drafted or held: do not reuse
+Susan Scherreik
+Gabino Roche
+Andrew Pignanelli
+Frank Rimalovski
+Zach Lloyd
+Hilary Mason
+Jordan Crook
+Joti Balani
+Siva Surendira
+Liat Krawczyk
+Dan Shipper
+Matt Shumer
+Jonathan Lehr
+Kurt Rohloff
+Emi Gal
+Jessica Lin
+Raveesh Mayya
+Ken Anderson
+Mike Grandinetti
+Chris Strom
+Justin Trugman
+Apoorv Agarwal
+Jenny Fielding
+Rex Woodbury
+Daniel Reid Cahn
+Will Martin
+# emails already used
+il26@stern.nyu.edu
+tianyi.peng@columbia.edu
+cesar.bandera@njit.edu
+girotra@cornell.edu
+awl2108@columbia.edu
+karthikn@cs.princeton.edu
+ksubbala@stevens.edu
+kuyan@nyu.edu
+ewu@cs.columbia.edu
+michael.a.ehrlich@njit.edu
+bbachenheimer@pace.edu
+jim.samuel@rutgers.edu
+ckuenne62@princeton.edu
+shillakimparker@princeton.edu
+bethany@buildfirst.ai
+ed@edwarddonner.com
+alexander@hatchet.run
+ankur@ankurapatel.io
+jeffreyemanuel@gmail.com
+ryan@ryancarson.com
+jakozloski@gmail.com
+alec@bushwickdaily.com
+dave@tanookilabs.com
+nickgu@pioneeringminds.ai
+contact@just-be.dev
+ford@ftrain.com
+a@anildash.com
+nicole@gambitrobotics.com
+jonah.aden@columbia.edu
+angela@aifurnace.co
+rattray.alex@gmail.com
+emi@ezra.com
+charlie@brooklynbridge.vc
+proby@work-bench.com
+andrew.yc.yeung@gmail.com
+jess@work-bench.com
+emollick@wharton.upenn.edu

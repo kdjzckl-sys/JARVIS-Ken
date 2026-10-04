@@ -41,6 +41,181 @@ Never guess an email. Never invent a class year.
 
 ---
 
+## 2026-10-02 — TWO VERIFIED FROM A ~6,500-PAGE FIRM-BIO SWEEP; THE 2026 FINANCE NETWORKING FORUM IS NOW DATED (TUE OCT 27), AND BOTH DRAFTS WORK BACKWARD FROM IT
+
+**Binding constraint, unchanged: `grep -c 'status:[ ]se[n]t'` = 0, eleventh week.** Tally **59 drafted / 26 sourced / 0 sent → 61 / 26 / 0**
+(Ogrodnick and Mack enter as `drafted`: sourced and drafted this run). Next sends in the queue: BV (Khalil) Tue 10-06, then **BZ (Ogrodnick) Wed 10-07
+and CA (Mack) Thu 10-08**, then BL (Makkar) Thu 10-08.
+
+**The event that set priority this run (full detail in `events.md`):** `events.shu.edu` now lists the **Finance Networking Forum, Tue 2026-10-27,
+6:30-8:30pm, Jubilee Hall Atrium, Career Center, free**, described as bringing together *"Seton Hall alumni, faculty, students, as well as prominent
+employers from banking, financial services, and major corporations."* This file has carried the Forum since August as "early October, not yet
+published, do not assume". It's published now, and it's late October. It's the **only dated event in the next eight weeks that needs no room
+booking** (Bethany Hall 118 is still unbooked, ninth run). Alumni are already coming to it for free, and the fund has **zero** confirmed names for it.
+**That's the gap.** Both drafts below ask for **20 minutes of the Forum evening**, not a panel and not a judge seat. The judge lane stays closed and the
+panel lane stays suspended. This is neither of them.
+
+### NET-NEW VERIFIED: TWO
+
+| Name | Firm | Seat | SHU tie | Status | Last touch | Next touch | Source |
+|---|---|---|---|---|---|---|---|
+| **John Ogrodnick** — net-new verified 2026-10-02 | **HPS Investment Partners** (BlackRock's private-credit platform since the 2025 acquisition). HPS's own structured fields print `locationTax: New York`, `teamTax: Investment Team` | **Executive Director, Investment Team.** Joined HPS in **2024** from **Guardian Life**, where he was a **Senior Director managing the CRE loan servicing and asset management department**. *"Mr. Ogrodnick's career spanned 30 years at Guardian, with the last 25 years focused between structured CRE investments, CRE loan production and CRE asset management."* **Seat honesty: tier 4 (private credit / commercial real estate debt) on the investment team of one of the largest private-credit managers in Manhattan** | **"Mr. Ogrodnick holds a BS in Accounting from Seton Hall University" — PRINTED by the employer.** Checked for "Preparatory": absent. **Approximate class year ~1994, DERIVED, NOT PRINTED:** a 30-year Guardian career ending at the 2024 HPS move puts the start at ~1994, with no earlier employer printed. One step off a printed employment anchor (the Mak/Saltaformaggio handling). **NO DRAFT ASSERTS A YEAR** | drafted | — | **Draft BZ**, LinkedIn 295/300, **send Wed 2026-10-07** | https://www.hpspartners.com/our-story/team-culture ("Select Employee Bios"; there's no per-person URL, and `/team/john-ogrodnick`, `/people/…` and `/our-story/team-culture/…` all 404). HPS also publishes his LinkedIn URL in the same record: https://www.linkedin.com/in/john-ogrodnick-0915119/ |
+| **Cathleen C. Mack** — net-new verified 2026-10-02 | **Solomon Partners** (advisory investment bank, NYC). FINRA: **Solomon Partners Securities, LLC**, registered **6/18/2019 to present** | **Chief Compliance Officer.** Joined in 2019 from **UBS Securities**, where she was **Executive Director in business risk management for 15 years** (conflict clearance, AML / client onboarding, business and operational risk). Before that, more than five years at **Merrill Lynch**. **Seat honesty: tier 5 (risk / compliance at a broker-dealer). Not a markets seat in the fund's core sense. She's included because the gate is met cleanly and the ask written to her is about the one thing she's expert in that the fund actually needs** | **"Cathleen holds a BS in physics from Seton Hall University" — PRINTED by the employer.** **Approximate class year ~1998-99, DERIVED, NOT PRINTED.** Two anchors agree: (1) FINRA BrokerCheck **CRD 3171923 (CATHLEEN COLE MACK)** shows **Series 7 on 3/26/1999** and a first registration at **Merrill Lynch, New York, 3/29/1999**, then FAM Distributors (Merrill's fund distributor) 2001-04, UBS Securities 2004-19 and Solomon 2019-present. That matches the bio line for line. (2) The bio's "more than five years at Merrill" before a 2004 UBS start. **NO DRAFT ASSERTS A YEAR** | drafted | — | **Draft CA**, email to the **firm-published** address, **send Thu 2026-10-08** | https://solomonpartners.com/people/cathleen-c-mack/ · FINRA: https://brokercheck.finra.org/individual/summary/3171923 |
+
+**Identity check on Ogrodnick (surname trap, refused):** FINRA's only "John Ogrodnick" is **JOHN ALEXANDER OGRODNICK, CRD 2516489**, a Michigan
+retail registered rep (LPL Enterprise, Pruco, J.P. Turner, Farmington Hills MI, from 1994). That's **not** the HPS / Guardian CRE investor. His record
+is used nowhere, and **no anchor is taken from it**. The ~1994 derivation rests on the HPS bio alone.
+
+### THE DOOR: bulk firm-bio sweeps, sitemap-first, then one grep (~6,500 pages across 30+ firms, 14 Seton Hall hits, 2 that clear the gate)
+
+The 10-01 run opened the employer bio API. This run went wide on the same principle: pull each firm's `sitemap.xml` (or the nested
+people sitemap), keep the bio URLs, fetch them all, and grep once for "seton hall". **Every firm below had a positive control:** most of its bios print
+education (in the largest batch, 3,421 of 4,785 pages contain "universit"). So a zero is a real zero, not a JS shell.
+
+| Firm | Bios fetched | "Seton Hall" hits | Result |
+|---|---|---|---|
+| **HPS Investment Partners** | team-culture page ("Select Employee Bios", embedded in the page JSON) | 2 | **Ogrodnick VERIFIED**. Matthew Bennett to unverified (law tie, legal seat) |
+| **Solomon Partners** | 68 | 1 | **Mack VERIFIED** (Solomon's email is published on her page) |
+| **KKR** | 1,087 | 2 | Mike Longo to unverified (no year). Jonathan Bersch (MD, Global Head of Corporate Real Estate, MBA Seton Hall) excluded on seat: KKR's own office real estate, not an investing seat |
+| **General Atlantic** | 365 | 2 | Viral Naik to unverified (MBA year unknown). Brad Carpenter excluded (MPA, ex-FBI security role) |
+| **Loop Capital** | 41 | 1 | Celeste Wright Harris excluded (CHRO, Chicago) |
+| **Stephens** | 659 of 671 | 1 | Chenoa Taitt excluded (EVP marketing & communications, B.A.) |
+| **Tradeweb** | 40 | 1 | Douglas Friedman, **already in `unverified.md`**. Title updated there (now Chief Legal Officer) |
+| **DWS** | 200 | 1 | Annabelle Bexiga excluded (supervisory board, ex-CIO technology) |
+| **Ramirez Asset Management** (ramirezam.com) | 4 team pages (Fixed Income, Our Firm, Equities, Alternatives) | 2 | Michael Finck and Peter Sigismondi to unverified (no year) |
+| Brown Advisory | 769 | 0 | closed (422 bios print education) |
+| Cohen & Steers | 65 | 0 | closed (53 print education) |
+| Allspring | 283 | 0 | closed |
+| Oppenheimer team pages | 286 | 0 | closed |
+| NYLIM / Principal AM | 40 | 0 | closed |
+| Lazard | 419 | 0 | closed |
+| Mesirow | 334 | 0 | closed |
+| Warburg Pincus | 459 | 0 | closed |
+| Stone Point | 238 | 0 | closed |
+| Moelis | 208 | 0 | closed. **The sitemap route works where the 10-01 run was blocked** |
+| PWP (Perella Weinberg) | 141 | 0 | closed |
+| Siguler Guff | 151 | 0 | closed |
+| Golub Capital | 135 | 0 | closed |
+| Kelso / Fortress / Ladenburg / Drexel Hamilton / Peapack Private / Sixth Street / GCM Grosvenor | 70 / 62 / 49 / 36 / 23 / 7 / 5 | 0 | closed |
+| William Blair | **286 of 639** | 0 | **PARTIAL, not closed.** The fetch timed out. Chicago-weighted, low priority |
+| BNY Investments + Pershing | 105 | 0 | **WEAK zero, not closed.** Only 8 pages render education server-side (JS shell) |
+| Olden Lane (oldenlane.com/our-team) | 10 | 1 | Daniel Prezioso to unverified (Seton Hall **Law**, no year) |
+
+**Blocked, not zero:** Carlyle (403), Centerview (403), D.A. Davidson (403), Gabelli (403), Neuberger Berman (429), Morgan Stanley IM (403), Guggenheim
+(no sitemap), KBW (no sitemap), Brown Brothers Harriman (sitemap redirects to a login).
+
+**Phrase-first search failed an eleventh time.** A search-engine summary said **Louis A. Sarno** (MD & PM, Ramirez AM) *"holds an MBA in Finance
+from Seton Hall"*. The live page says *"Mr. Sarno is a graduate of Fordham University."* The Seton Hall MBA on that page belongs to the CCO two
+bios down. **The search engine stitched two bios together.** It's refused, recorded in `unverified.md`, and must not be re-derived. A second summary attached a
+Seton Hall tie to **Kenneth Windheim** (ex-PGIM CIO). His Marketscreener record prints GWU and NYU only. Refused.
+
+### DRAFTS WRITTEN: BZ (Ogrodnick) and CA (Mack). Both are cold first touches, and both are anchored to the Forum on Tue Oct 27.
+
+**Why these two and not a warm name:** this file has no warm names. Zero `sent` means zero replies, so "warm before cold" has nothing to bite on.
+The warmest *structural* doors are closed by this file's own rules. Zanzalari is extro's lane. O'Brien and D'Alessandro route via Advancement,
+and the AU amendment forbids a sixth internal door. Mak is held by the **PGIM one-note lock** (BU or BW). Galan carries a live freshness flag (no
+FINRA record). Reddy has two unsent drafts already (B, BT). **So both asks go to today's two verified names.** Each is anchored to the one dated event
+that needs nothing from Kenneth except a send.
+
+**Before either send, one Kenneth check (not a drafted email, so it doesn't open an internal door):** confirm at the Career Center desk or on
+Handshake how an outside alumnus registers for the Forum. The draft promises nothing about registration. It only asks whether they'll be there.
+
+### DRAFT BZ — John Ogrodnick · HPS Investment Partners, Investment Team (NYC) · COLD FIRST TOUCH
+
+- **Channel:** LinkedIn connection note, **295 / 300** (`len()`). HPS publishes his LinkedIn URL in his own bio record. **No email is published, so none
+  will be constructed.**
+- **Send:** **Wed 2026-10-07** (20 days of lead time before the Forum).
+- **Event:** **Finance Networking Forum, Tue Oct 27, 6:30-8:30pm, Jubilee Hall Atrium, Seton Hall.** The ask is **20 minutes at 6:30pm** with two
+  Hall Street Fund analysts, then he's free to work the room.
+- **Who's in the room:** **two** Hall Street Fund analysts (Kenneth + one, named in BZ-A). Around them is the Forum itself: students, alumni,
+  faculty and employers. **No headcount is claimed.**
+- **Why him:** 30 years underwriting and managing **structured commercial real estate debt**, now on a private-credit investment team. The fund is
+  a long-only equity book. When it looks at a REIT or a bank with CRE exposure, it sees the equity side only. He sees the loan.
+- **Fallback (cheaper):** 30-minute Zoom, **Wed Nov 18 or Thu Nov 19, 6pm ET**, or 15 minutes. **The out:** "No is fine."
+- **Follow-up trigger:** not accepted by **Wed 2026-10-14** → **BZ2** (211/300, moves straight to the Zoom). Nothing by **Tue 2026-11-24** → `quiet`,
+  next touch spring 2027.
+- **Freshness check before send:** HPS's team-culture page still carries his bio with the same title.
+
+```
+John - Kenneth Lionel, analyst and PM at the Hall Street Fund, Seton Hall's student investment fund. 30 years in structured CRE at Guardian, now on HPS's investment team. If you're at the Finance Networking Forum Tue Oct 27, 20 min with two of our analysts at 6:30pm? Zoom works too. No is fine.
+```
+
+**BZ-A — after he accepts (LinkedIn message, within 48h):**
+
+```
+John - thanks for connecting.
+
+The ask, concretely: Seton Hall's Finance Networking Forum is Tuesday, October 27, 6:30 to 8:30pm in the Jubilee Hall Atrium. If you're coming, 20 minutes at the start with me and one other Hall Street Fund analyst, and then the room is yours. We run a long-only equity book against the S&P 500 and report to the University's Board of Regents twice a year.
+
+The question we'd bring: when you underwrite a commercial real estate loan, what do you look at first that an equity analyst valuing the same building's owner would miss?
+
+If the Forum doesn't fit, 30 minutes on Zoom on Wednesday Nov 18 or Thursday Nov 19 at 6pm ET works, or 15. If it's a no, that's completely fine. Thank you either way.
+
+Kenneth Lionel
+Equity Research Analyst & Portfolio Manager, Hall Street Fund
+Stillman School of Business, Seton Hall University
+```
+
+**BZ2 — follow-up. LinkedIn, 211 / 300. Send Wed 2026-10-14 only if BZ is unaccepted.**
+
+```
+John - one follow-up. If Oct 27 doesn't fit, 30 minutes on Zoom with two Hall Street Fund analysts, Wed Nov 18 or Thu Nov 19 at 6pm, or 15 if that's easier. If now is the wrong time, I'll ask once in the spring.
+```
+
+**What BZ does NOT say:** no class year, no AUM, no headcount, no "fellow Pirate", nothing about BlackRock (HPS prints its own name, and that's
+the one used). "30 years in structured CRE at Guardian" is HPS's sentence, shortened.
+
+### DRAFT CA — Cathleen C. Mack · Solomon Partners, Chief Compliance Officer (NYC) · COLD FIRST TOUCH (EMAIL)
+
+- **Channel:** email to **cathleen.mack@solomonpartners.com**. That's **published on her Solomon Partners bio page** as a mailto link, so it's not
+  constructed and no pattern is extended from it.
+- **Send:** **Thu 2026-10-08.**
+- **Event:** **Finance Networking Forum, Tue Oct 27, 6:30-8:30pm, Jubilee Hall Atrium.** The ask is **20 minutes** with two Hall Street Fund analysts.
+- **Who's in the room:** **two** Hall Street Fund analysts. **No headcount is claimed.**
+- **Why her:** the fund writes equity research and trades a real book, and **nobody has ever walked its analysts through where the compliance lines
+  sit**: MNPI, personal trading, what a restricted list is and why it exists. She's run that function at Merrill, UBS and an advisory bank. A
+  physics degree to broker-dealer compliance is also exactly the sort of non-linear path a room of Math Finance and finance students should hear.
+- **Fallback (cheaper):** 30-minute Zoom, **Wed Nov 18 or Thu Nov 19, 6pm ET**, or 15. **The out:** one line, "a no is completely fine."
+- **Follow-up trigger:** no reply by **Wed 2026-10-14** → **CA2**. Nothing by **Tue 2026-11-24** → `quiet`, next touch spring 2027.
+- **Freshness check before send:** the Solomon bio still resolves, and BrokerCheck CRD 3171923 still shows Solomon Partners Securities as current.
+
+```
+Subject: Hall Street Fund: 20 minutes at Seton Hall's Finance Networking Forum, Tue Oct 27
+
+Ms. Mack,
+
+I'm an equity research analyst and portfolio manager at the Hall Street Fund, the student-managed investment fund at Seton Hall's Stillman School of Business. We run a long-only equity book against the S&P 500 and report to the University's Board of Regents twice a year.
+
+Seton Hall's Finance Networking Forum is on Tuesday, October 27, 6:30 to 8:30pm in the Jubilee Hall Atrium. If you're planning to be there, I'd like to ask for 20 minutes of it with me and one other fund analyst.
+
+The reason it's you: we publish research and trade a real book, and none of us has ever had someone who runs compliance at a bank explain where the lines actually sit, from MNPI and personal trading to what a restricted list is for. You've run that work at Merrill, UBS and Solomon, and you got there from a physics degree at Seton Hall. That path alone would be worth hearing.
+
+If the Forum doesn't fit, 30 minutes on Zoom on Wednesday, November 18 or Thursday, November 19 at 6pm ET would be just as useful, or 15 minutes if that's easier. And if it's a no, that's completely fine.
+
+Thank you for considering it.
+
+Kenneth Lionel
+Equity Research Analyst & Portfolio Manager, Hall Street Fund
+Stillman School of Business, Seton Hall University
+```
+
+**CA2 — follow-up email. Send Wed 2026-10-14 only if CA is unanswered.**
+
+```
+Subject: Re: Hall Street Fund: 20 minutes at Seton Hall's Finance Networking Forum, Tue Oct 27
+
+Ms. Mack,
+
+One follow-up on the note below. If October 27 doesn't work, a 30-minute Zoom with two of our analysts on November 18 or 19 at 6pm ET, or 15 minutes, would be just as useful. If the timing is wrong this fall, I'll ask once more in the spring and leave it there.
+
+Kenneth Lionel
+Equity Research Analyst & Portfolio Manager, Hall Street Fund
+```
+
+**What CA does NOT say:** no class year, no AUM, no headcount, no "fellow Pirate", nothing about registration logistics Kenneth hasn't confirmed.
+
+---
+
 ## 2026-10-01 — TWO VERIFIED, BOTH MARKETS-FACING, ONE OF THEM TIER 1; A NEW ANCHOR DOOR (THE EMPLOYER'S OWN BIO API)
 
 **Binding constraint, stated once: `grep -c 'status:[ ]se[n]t'` = 0, eleventh consecutive week.** Tally **57 drafted / 26 sourced / 0 sent → 59 / 26 / 0**

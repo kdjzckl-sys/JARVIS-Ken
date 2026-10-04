@@ -355,3 +355,4 @@ nobody tells you.** Live since **2026-07-24 — 38 days.**
   > That is the exact profile of Houlihan Lokey (87) and Optiver (80), both of which died unsurfaced in
   > the prior week. It is fine. It was fine by luck, not by process, and `bin/career/undated.py` is the
   > process.
+- 2026-10-01 — liveness spot-check: Ashby posting-api job-board/quadrillion-labs still lists a4acc44c… "Software Engineering Intern (Summer 2027)", isListed true. Live; no close date published.

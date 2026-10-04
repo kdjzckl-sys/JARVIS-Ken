@@ -1,0 +1,10 @@
+{"id": "spk5-steininger", "to": "ethan@mixpeek.com", "bodylen": 917, "expected": 912, "save": "ok", "compose_closed": false, "ok": true, "ts": "2026-10-01T17:20:56"}
+{"id": "spk5-rudin", "to": "jason@withclad.com", "bodylen": 862, "expected": 857, "save": "ok", "compose_closed": false, "ok": true, "ts": "2026-10-01T17:22:23"}
+{"id": "spk5-kurdin", "to": "george@monk.com", "bodylen": 946, "expected": 941, "save": "ok", "compose_closed": false, "ok": true, "ts": "2026-10-01T17:23:33"}
+{"id": "spk5-lerner", "ok": true, "reason": "already present in Drafts folder", "ts": "2026-10-01T17:24:31"}
+{"id": "spk5-river-tarek", "to": "tarek@rivergtm.com", "bodylen": 871, "expected": 866, "save": "ok", "compose_closed": false, "ok": true, "ts": "2026-10-01T17:25:16"}
+{"id": "spk5-urciuoli", "to": "joe@courted.io", "bodylen": 904, "expected": 899, "save": "ok", "compose_closed": false, "ok": true, "ts": "2026-10-01T17:25:58"}
+{"id": "spk5-solomon", "to": "jack@guac-ai.com", "bodylen": 860, "expected": 855, "save": "ok", "compose_closed": false, "ok": true, "ts": "2026-10-01T17:26:44"}
+{"id": "spk5-goldstein", "to": "isaac@waypoint-learning.org", "bodylen": 930, "expected": 925, "save": "ok", "compose_closed": false, "ok": true, "ts": "2026-10-01T17:27:25"}
+{"id": "spk5-bell", "to": "andrew@l2labs.ai", "bodylen": 942, "expected": 937, "save": "ok", "compose_closed": false, "ok": true, "ts": "2026-10-01T17:30:31"}
+{"id": "spk5-bevyl-noah", "to": "noah@bevyl.ai", "bodylen": 895, "expected": 890, "save": "ok", "compose_closed": false, "ok": true, "ts": "2026-10-01T17:31:12"}

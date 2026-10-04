@@ -6,12 +6,12 @@ role_status: open
 eligible: yes
 score: 86
 closes: 2026-10-09
-days_left: 9
+days_left: 5
 apply_url: https://blackstone.wd1.myworkdayjobs.com/Blackstone_Campus_Careers/job/New-York/XMLNAME-2026-Blackstone-US-Future-Leaders-Program_45140
 cv_variant: "S&T"
 cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - S&T.pdf"
 source_role_file: areas/career/roles/blackstone-future-leaders.md
-generated: 2026-09-30
+generated: 2026-10-04
 review: pending
 reviewed_on: ""
 submitted: ""
@@ -101,7 +101,7 @@ May 2029. This programme names his class in its own eligibility line.**
   analysis on Li Auto Inc. in a four-person team and delivered a Buy-rated pitch.
 - **Founder, Auctus Systems & Ops** — AI implementation consultancy for NJ/NY small and
   mid-market businesses; architected and shipped the outbound system end to end
-  (**970+ verified targets**) and shipped eight working systems behind it, including an M&A
+  (**970+ verified targets**); has shipped eight working systems to date, including an M&A
   deal-origination platform and a client portal with Stripe billing.
 - **BS Mathematical Finance, Seton Hall University**, GPA **3.9/4.0**, expected **May 2029** —
   current sophomore.

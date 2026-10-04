@@ -11,7 +11,7 @@ apply_url: https://careers-sig.icims.com/jobs/11259/login
 cv_variant: "S&T"
 cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - S&T.pdf"
 source_role_file: areas/career/roles/sig-discovery-program.md
-generated: 2026-09-29
+generated: 2026-10-04
 review: pending
 reviewed_on: ""
 submitted: ""
@@ -53,95 +53,72 @@ _(write here - this section is yours and survives every regeneration)_
 
 ## Packet
 
-**Susquehanna International Group — Discovery Program: Capital Markets (On-site), New York.
-Closes: stated none (the page's JSON-LD carries `validThrough` 2027-08-06, an ATS expiry, not a
-deadline — sibling tracks close 2026-11-16, so treat mid-November as the working bar).
-Time to submit: ~15 minutes** — iCIMS account creation (his click, not automation), contact and
-education fields, resume upload. The posting's only stated requirement is *"Please submit your
-resume in order to be considered for the program."*
+**Susquehanna International Group — Discovery Program: Capital Markets (On-site), New York (req 11259).
+Closes: undated.** Re-read in full 2026-10-01 first-party (`careers.sig.com/api/jobs`, HTTP 200; public page HTTP 200): the requisition states no application deadline. JSON-LD `validThrough` 2027-08-06 is an ATS expiry, not a close. Siblings 11148, 11150 and 11491 state *"Applications will close November 16, 2026"* — that date is not this requisition's, but it is the working bar. Programme: Spring 2027, New York — panels, meet and greets, and interactive gaming sessions with the Sell Side Research, Derivatives Sales and ETF Sales teams. Duration not stated.
+**Time to submit: ~15 minutes** — iCIMS account creation (his click, not automation), contact and education fields, resume upload. The posting's only stated requirement: *"Please submit your resume in order to be considered for the program."* Add ~10 minutes if the form has a free-text field and he pastes from the bank below.
 
-**Where to apply:** https://careers.sig.com/jobs/11259?lang=en-us → Apply →
-`https://careers-sig.icims.com/jobs/11259/login`. **The form sits behind an iCIMS account wall
-and was not readable this pass** (curl returns 405 on the login and job endpoints; the public
-page exposes only the JSON-LD posting). What iCIMS student-program flows normally collect —
-contact, school/major/graduation date, work authorization, resume, EEO self-ID — is pre-answered
-below; anything the live form asks beyond that is not on file and is answered at the keyboard.
+**Where to apply:** https://careers-sig.icims.com/jobs/11259/login (the posting's own `apply_url`; public page https://careers.sig.com/jobs/11259?lang=en-us → Apply). The iCIMS host sits behind an AWS WAF human-verification wall plus an account wall, so the form fields were not read. Anything the live form asks beyond the answers below is answered at the keyboard.
 
-**Sibling tracks, re-verified first-party 2026-09-03:**
+**Eligibility, verbatim, re-read 2026-10-01:** *"This opportunity is open to students who are planning to graduate in the winter of 2028 or the spring of 2029."* He graduates May 2029. Clears. Field list: *"Finance Economics Math/Applied Math Statistics Computer Science Engineering"* — Mathematical Finance sits inside it.
 
-| Req | Track | Stated deadline | Invitation-only wording |
-|---|---|---|---|
-| **11259** | **Capital Markets** (Sell Side Research, Derivatives Sales, ETF Sales) — *"In Spring 2027"* | **none stated** | **no** — the phrase does not appear on this page |
-| 11148 | Quant Trading & Quant Strategy Development | "Applications will close November 16, 2026" | **yes** — *"This invitation-only event…"* |
-| 11150 | Equity + Macro Research | "Applications will close November 16, 2026" | no |
-| 11264 | Operations (Bala Cynwyd, PA) | none — "in touch in late 2026/early 2027" | no |
+**Form answers (from `profile.yml`):** Kenneth · Lionel · lionelke@shu.edu · 917-703-1115 · Hoboken, NJ, United States · https://linkedin.com/in/kenneth-lionel73 · Seton Hall University, Stillman School of Business · Bachelor of Science, Mathematical Finance · GPA 3.9 / 4.0 · Expected graduation **May 2029** · Authorized to work in the US: **Yes** · Sponsorship now or future: **No** · EEO self-identification, date of birth: **his to enter** (`kenneth_only`).
 
-The 08-31 file said "invitation-only" appeared on both dated tracks; on re-read it is on
-**11148 only**. Capital Markets is open-application on its own text. Submit to 11259 first;
-11150 is the natural second (same resume, same eligibility line, dated close).
+### Resume bullets — already on the S&T PDF, listed so he can see what the reader sees
 
-**Form answers (from `profile.yml`, verified 2026-08-28):** Kenneth · Lionel · lionelke@shu.edu ·
-917-703-1115 · Hoboken, NJ, United States · https://linkedin.com/in/kenneth-lionel73 · Seton Hall
-University, Stillman School of Business · Bachelor of Science, Mathematical Finance · GPA 3.9 /
-4.0 · Expected graduation **May 2029** · Authorized to work in the US: **Yes** · Sponsorship now
-or future: **No** · EEO self-identification, date of birth: **his to enter** (`kenneth_only`).
+- Screened 300+ lower middle-market targets through CIMs, P&Ls, and full financial statements; advanced 100+ opportunities to the pre-LOI stage. *(Acquisition Network, Investment Banking Intern — Deal Sourcing)*
+- Produce healthcare-sector equity research and pitch investment ideas to the investment committee; authored the thesis behind a 200-share allocation to Merck & Co., and defend sector views against committee challenge. *(Hall Street Fund, Co-Vice President)*
+- Built an ordered-logit model of the Federal Reserve's reaction function in Python, scored walk-forward across 233 scheduled meetings — 84.6% directional accuracy against a 68.7% always-hold baseline — then benchmarked it against the fed funds futures strip and published the loss: the market prices moves 18.5 points better. *(FOMC Reaction-Function Engine)*
+- Built a two-sided limit order book in TypeScript with a market-making seat and an execution seat, calibrated against 1.2 million messages of real NASDAQ order-book data; the corrected model passes 59 of 60 stylized-fact checks across six names. *(Trading Floor)*
+- Founded an AI implementation consultancy; shipped 8 working systems and built a 970+ target outbound pipeline in-house. *(Auctus Systems & Ops, Founder)*
 
-**CV to attach:** `Lionel, Kenneth Resume - S&T.pdf` from
-`C:\Users\lionelke\Downloads\resume-2026-08\` (built 2026-09-02 23:08). **ATS 2026-09-03: hard
-checks PASS** — text layer 5,059 chars, name/email/phone/LinkedIn all parse, section order
-intact. Keyword coverage 33.3%; the misses are the posting's own nouns ("susquehanna", "sales",
-"trading", "spring") and are not claims to add.
+### Statement of interest — ~200 words, for a "why SIG / additional information" field if the form has one; otherwise it is the cover note
 
-### Resume bullets — already on the S&T PDF, listed here so he can see what the reader sees
-
-- Oversee the Hall Street Fund's pitch process and set the agenda for general meetings; interview incoming analysts alongside the Presidents; run its speaker events, office visits, and networking nights. *(Co-Vice President, student-managed fund)*
-- Produce healthcare-sector equity research and pitch investment ideas to the investment committee; authored the thesis behind a 200-share allocation to Merck & Co.
-- Publish equity and macro research on market-moving events — rate decisions, earnings, and policy — as concise, thesis-driven analysis on a weekly deadline. *(Stillman Exchange)*
-- Screened 300+ lower middle-market targets through CIMs, P&Ls, and full financial statements; advanced 100+ to the pre-LOI stage. *(Acquisition Network, IB intern)*
-- Built an outbound engine end to end — sourcing, decision-maker verification, multi-channel outreach — producing 970+ verified NJ/NY targets and advancing 210+ into active outreach. *(Auctus, founder)*
-
-### Statement of interest — ~200 words, for the "why SIG / additional information" field if the form has one; otherwise it is the cover note
-
-> I run the pitch process at a student fund and write weekly market research. What I don't have yet is a view from inside the room where research and derivatives get sold to institutions rather than written about, and that is what this program is.
+> This fall I built a limit order book with a market-making seat in it and calibrated it against 1.2 million real NASDAQ messages; the tape falsified five of my parameters. I want to see how Susquehanna's Sell Side Research, Derivatives Sales and ETF Sales teams think about the same market from the client side, before the Summer 2028 cycle asks me to pick one. I'm a Mathematical Finance sophomore at Seton Hall, 3.9 GPA, graduating May 2029.
 >
-> I'm a Mathematical Finance major at Seton Hall, a sophomore this fall, with a 3.9 and a May 2029 graduation. As Co-Vice President of the Hall Street Fund I oversee how ideas get pitched, cover healthcare, and wrote the thesis behind our 200-share position in Merck, then defended it against a committee whose job was to find the hole. At the Stillman Exchange I turn rate decisions, earnings and policy into a thesis on a weekly deadline. As an investment banking intern at Acquisition Network I screened 300+ lower middle-market companies through CIMs and full financial statements and moved 100+ to the pre-LOI stage.
+> Most of what I've built points at markets. I also wrote an ordered-logit model of the Fed's reaction function in Python and scored it walk-forward across 233 meetings: 84.6% directional accuracy against a 68.7% always-hold baseline. Then I benchmarked it against the fed funds futures strip and published the loss, because the market priced moves 18.5 points better.
 >
-> The sales side is not abstract to me. I founded an AI implementation consultancy and built its outbound engine myself in Python and Postgres — sourcing, verification, outreach — to 970+ verified targets, with a deterministic evidence gate that scores every lead before anyone spends time on it. That is the closest thing I've built to a systematic process with a scoreboard. I'd like to see how research and derivatives get sold when the buyers are institutional and the firm behind the product trades systematically.
+> On the research side, I'm Co-Vice President of the Hall Street Fund, where I cover healthcare and authored the thesis behind a 200-share allocation to Merck. As an investment banking intern at Acquisition Network I screened 300+ lower middle-market targets and moved 100+ to pre-LOI. I also founded an AI consultancy and built its 970+ target outbound pipeline myself, the closest I've come to a sales seat.
 >
-> Two-time high school chess champion; I'll take the gaming sessions seriously.
+> I'd like to learn the difference between research written about a market and research a market maker sells.
 
 ### Short-answer bank — pre-written for the prompts a program form of this kind asks
 
 **Why this program?**
-> Because the posting names my graduation year in writing, and almost nothing else in markets does at this stage. I'm class of 2029, which means the Summer 2028 internship cycle is mine and it opens next year. I would rather walk into that cycle having sat with Susquehanna's Sell Side Research, Derivatives Sales and ETF Sales teams and heard how they describe the job than having read about it. I already do the student version of the research half — Co-Vice President of the Hall Street Fund, a 200-share Merck thesis defended in committee, weekly research at the Stillman Exchange. The sales half I've done commercially: I built the outbound engine for my own consultancy to 970+ verified targets. I want to see what both look like at a firm that trades for a living.
+> Because it's built for my class year — the posting names winter 2028 and spring 2029 graduates, and I graduate May 2029 — and because it puts research and sales in the same room. I already do the student version of the research half: Co-Vice President of the Hall Street Fund, healthcare coverage, and the thesis behind a 200-share Merck allocation that I had to defend against committee challenge. I've done a version of the selling half commercially, building the outbound pipeline for my own AI consultancy to 970+ targets. What I haven't seen is how Sell Side Research, Derivatives Sales and ETF Sales work inside a firm that trades for a living, and how research changes when the firm behind it is a market maker. That's the gap this program closes.
 
 **Why markets / why trading?**
-> In M&A sourcing at Acquisition Network I worked through 300+ companies' CIMs and financials and moved 100+ to pre-LOI, and the feedback on whether I was right arrived months later, if at all. Weekly research at the Stillman Exchange is faster but still one-directional: I write about a rate decision, and nobody prices my column. What I want from Susquehanna specifically is the other side of that — how a firm that makes markets in options reads the same event I'd write about, and how its research and derivatives desks turn a view into something an institution will pay for. Sell-side research at a market maker is a different product from sell-side research at a bank, and I'd like to learn the difference from the people who sell it.
+> Because markets grade you quickly and in public. At Acquisition Network I screened 300+ companies and moved 100+ to pre-LOI, and whether I was right showed up months later, if ever. When I built a model of the Fed's reaction function, I could score it walk-forward against every one of 233 meetings, and against the fed funds futures strip, which beat it. I published that loss instead of picking a baseline I could beat. That's what I want from markets: a price that tells you whether your view was any good. I built a limit order book simulator with a market-making seat for the same reason, to find out where my assumptions broke against 1.2 million real NASDAQ messages. The tape falsified five parameters and one missing mechanism.
+
+**Why derivatives / ETF sales?** *(if asked)*
+> I don't have a derivatives seat to point to, and I won't pretend to. What I have is the closest student version: a market-making seat in an order-book simulator I built, scored against Almgren-Chriss implementation-shortfall benchmarks, and a Fed model I benchmarked against the futures strip. Both taught me the market's price is the bar, not my model. Derivatives and ETF sales is the job of explaining that price to an institution that has to act on it. I'd like to hear how the people who do it every day think about that conversation.
 
 **A decision you made under uncertainty.**
-> When I started Auctus I had no paying client and had to decide what to build before anyone told me what they'd pay for. I ran gap research across 10+ industries and discovery calls with owner-operators, and the decision I made was to build the sourcing pipeline first, with a deterministic evidence gate that scores every lead before it can be contacted, rather than build a product for a hypothetical buyer. That meant accepting a slower start in exchange for knowing which leads were real. The pipeline is now at 970+ verified targets and 210+ in active outreach. I still don't have a signed client, so the decision hasn't been vindicated by revenue. What it did do is give me a system that tells me the truth about a lead before I spend an hour on it, which is the thing I'd have paid for.
+> Choosing the benchmark for my Fed model before I knew the result. The easy comparison was a 68.7% always-hold baseline, which the model beat with 84.6% directional accuracy across 233 meetings. The honest comparison was the fed funds futures strip, the market's own forecast, and I didn't know whether I'd beat it. I fixed the baselines before running the result, used point-in-time ALFRED vintages filtered on publication date, and refit walk-forward at every step — closing the three leaks that inflate published Fed-prediction accuracy. The market priced moves 18.5 points better at equal false-alarm cost. I published that. The decision cost me the headline number and bought me a result I can defend to anyone who checks it.
 
 **What are you building right now?**
-> Two things. Auctus Systems & Ops is an AI implementation consultancy: custom software, automations and agent systems for operators in M&A, real estate, capital markets and consumer products. I've shipped eight working systems — an M&A deal-origination platform, a real-estate distress-scoring engine, a client portal with Stripe billing — on Node, Python and Postgres. Alt. Ego is a consumer identity-intelligence platform with three product worlds — self-assessment, structured development, community — heading toward a 2026 beta. The part of that work that carries into markets is the pipeline: every lead is scored by a deterministic evidence gate and ranked by an intent layer on observed buying signals rather than static attributes — a systematic process with a measurable hit rate, built in Python on Postgres. On campus I'm carrying a chapter of Unity through Seton Hall's chartering process as its Founding Father.
+> Two companies and two research projects. Auctus Systems & Ops is an AI implementation consultancy: custom software, automations and agent systems for operators across M&A, real estate, capital markets and consumer products. I've shipped 8 working systems — deal origination, distress scoring, a client portal with Stripe billing — on Node and Postgres backends, and built a 970+ target outbound pipeline in-house. Alt. Ego is a consumer identity-intelligence platform — self-assessment, structured development and community — heading toward a 2026 beta; I architected the Node and Postgres stack behind the V1 web app. This fall I also built the Fed reaction-function model and a NASDAQ-calibrated limit order book simulator.
 
 **How have you demonstrated interest in finance?** *(the posting's phrase)*
-> Hall Street Fund Co-Vice President and healthcare analyst; High Finance Club oil & gas M&A analyst, where I produced the analysis of ExxonMobil's $59.5 billion all-stock acquisition of Pioneer Natural Resources; Point72 case study — three-statement model, DCF and comps on Li Auto, Buy-rated pitch; Stillman Exchange staff writer; Forage virtual programs in Bank of America Global Markets S&T and Citi Markets Quantitative Analysis.
+> Hall Street Fund Co-Vice President and healthcare analyst, with the thesis behind a 200-share Merck & Co. allocation; High Finance Club M&A Analyst, Oil & Gas, where I produced the M&A analysis of ExxonMobil's $59.5 billion all-stock acquisition of Pioneer Natural Resources; Point72 Equity Research Case Study — three-statement model, DCF and comps on Li Auto, Buy-rated pitch; two independent research projects (an ordered-logit Fed reaction-function model and a NASDAQ-calibrated order-book simulator); Forage virtual programs in Bank of America Global Markets S&T and Citi Markets Quantitative Analysis; Citi Markets & Securities Services training.
+
+**Anything else?** *(if the form has a free field and the statement above is already used)*
+> Two-time high school chess champion. I'll take the gaming sessions seriously.
 
 ### Referral angle
 
-**No SIG employee in the CRM.** Nearest, all cold and all gated behind the STANY thread
-(`kimberly-unger.md`, planned first touch was 2026-08-24, no send recorded):
+**One SIG employee is now in the CRM** (verified 2026-10-01): `areas/network/contacts/devang-patel.md` — Equity Options Trader, Susquehanna International Group (LinkedIn-stated, seat current as of 2026-09-06, not FINRA-checked). LinkedIn 1st-degree since 2026-03-26, **never messaged**, `status: cold`; a connect-queue draft is staged for **2026-10-12** in `areas/network/connect/drafts/2026-10-01.md`. His seat is options trading, not Capital Markets, and a cold first message is not a referral. The honest ask is a conversation about the firm. Do not ask for a referral in a first touch, and do not hold the application for him: the program asks only for a resume.
 
-- `joseph-sellitto.md` — President and CEO, Global Execution Brokers, stated by STANY as *"an affiliate of Susquehanna International Group, LLP."* **Do not describe him as at SIG.** `planned_first_touch: 2026-10-13`, `blocked_by: kimberly-unger.md`.
-- `david-silber.md` — Citadel Securities; SIFMA bio records prior Susquehanna years (dates aggregator-only, do not assert). Blocked by `dean-curnutt.md`.
-- `shelly-brown.md` — MIAX; ex-Susquehanna options business development. Blocked by `kimberly-unger.md`.
-- Alumni: `unverified.md` holds a Matthew Walters at Susquehanna Financial Group whose Seton Hall link is **unproven and the merge is refused**; Tom Claps is ex-SFG with a law-school tie only.
+Still on file, all cold and not SIG employees: `joseph-sellitto.md` (Global Execution Brokers, an SIG affiliate — do not describe him as at SIG; blocked by `kimberly-unger.md`, planned 2026-10-13), `david-silber.md` (Citadel Securities, ex-Susquehanna per SIFMA bio; blocked by `dean-curnutt.md`), `shelly-brown.md` (MIAX, ex-Susquehanna; blocked by `kimberly-unger.md`). No outreach drafted here.
 
-**Handed to extro as a record, not an ask:** extro's queue is saturated and none of these is a
-referral path for a resume-only program. Apply cold; the application does not wait on any of them.
+### CV variant + ATS verdict
 
-### What only Kenneth can supply
+**Attach:** `Lionel, Kenneth Resume - S&T.pdf` from `C:\Users\lionelke\Downloads\resume-2026-08\` (`cv_variant: "S&T"`). Every bullet and number above is on that page.
+**ATS 2026-10-01: exit 0, hard checks PASS** — text layer 5,692 chars on 1 page, name / email / phone / LinkedIn all parse, contact block first, section order EDUCATION → PROFESSIONAL EXPERIENCE → EXTRACURRICULAR ACTIVITIES & PROJECTS → SKILLS. Keyword coverage **36.7% of the top 30 terms** (covered: investment finance, finance, investment, markets, research, quantitative, trading, strategies, order, global, advanced). Misses are the posting's own nouns and boilerplate — susquehanna, sales, spring, students, culture, recruiting, agency, york, "math" (his page says Mathematical Finance) — not claims to add.
 
-- The iCIMS account (email + password) — creation is his by rule.
-- EEO self-identification and date of birth if the flow asks.
-- Whether to submit 11150 (Equity + Macro Research) in the same sitting — same resume, closes 2026-11-16.
+### What's missing
+
+- **The iCIMS account** (email + password) — creation is his by rule. EEO self-identification and date of birth if the flow asks.
+- **The live form was not read** (WAF + account wall). Any field beyond the standard set is answered at the keyboard from the bank above.
+- **No stated deadline.** Submit before `revisit: 2026-11-09`; the sibling close is 2026-11-16.
+- **Whether to submit 11150** (Discovery Program: Equity + Macro Research, New York) in the same sitting — same eligibility sentence, re-read 2026-10-01, *"Applications will close November 16, 2026."* Same resume works.
+- **A correction to carry:** the 11259 text read 2026-10-01 does not mention Summer 2028 internships. The packet does not claim the program is a pipeline into one, and no answer should.

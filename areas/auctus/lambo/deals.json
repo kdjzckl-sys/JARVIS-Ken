@@ -1,6 +1,6 @@
 {
   "pipeline": "auctus",
-  "updated": "2026-09-30",
+  "updated": "2026-10-04",
   "deals": [
     {
       "id": "bond-new-york",
@@ -6804,8 +6804,8 @@
       "subtitle": "Maria Oblow Â· Sales Associate",
       "stage": "meeting",
       "acv": null,
-      "next_action": "CALL after 1pm: Richard Woodhold 551-655-4130 — send proposal; confirmed lead gen interest 09-19; get direct email on call",
-      "next_touch": "2026-09-29",
+      "next_action": "CALL after 1pm: Richard Woodhold 551-655-4130 — send proposal (built 09-02) or log close-lost TODAY; confirmed lead gen interest 09-19; get direct email on call",
+      "next_touch": "2026-10-04",
       "source": "bmw:master",
       "priority": "yellow",
       "qual": {
@@ -6826,9 +6826,9 @@
         "email": "maria.oblow@bhsusa.com",
         "phone": "201-478-6700"
       },
-      "notes": "Hoboken office; reach via main 201-478-6700. Email pattern needs Hunter verification. Â· Signal: 2020 NJ REALTORS Circle of Excellence Bronze recipient Â· BMW fit 4 / signal 4 / reach 4 Â· Hoboken, NJ \n\nNick Gk, Maria wasn't there yet; he'll pass my number to her.\n\n[merged 1 duplicate row(s) sharing phone 2014786700] 200 Washington Street Hoboken. Named producer roster needs NJ DOBI search. Â· Signal: Hoboken office of Halstead brand Â· src: https://www.nystatemls.com/agency/nj/hoboken/halstead-property/3215/ Â· B, 551-655-4130 Richard Woodhold, call Richard later today anytime preferably after 1pm. Good convo. Uses chatgpt, ditigal staging for sale rentals and property analysis etc. Wants lead gen because thats somethin they struggle with  · 09-29 CALL TODAY: 40d since warm convo 08-20; proposal built never sent; call Richard Woodhold 551-655-4130 after 1pm to reactivate and send proposal. Confirmed pain: lead gen. Uses ChatGPT.",
+      "notes": "Hoboken office; reach via main 201-478-6700. Email pattern needs Hunter verification. Â· Signal: 2020 NJ REALTORS Circle of Excellence Bronze recipient Â· BMW fit 4 / signal 4 / reach 4 Â· Hoboken, NJ \n\nNick Gk, Maria wasn't there yet; he'll pass my number to her.\n\n[merged 1 duplicate row(s) sharing phone 2014786700] 200 Washington Street Hoboken. Named producer roster needs NJ DOBI search. Â· Signal: Hoboken office of Halstead brand Â· src: https://www.nystatemls.com/agency/nj/hoboken/halstead-property/3215/ Â· B, 551-655-4130 Richard Woodhold, call Richard later today anytime preferably after 1pm. Good convo. Uses chatgpt, ditigal staging for sale rentals and property analysis etc. Wants lead gen because thats somethin they struggle with  · 09-29 CALL TODAY: 40d since warm convo 08-20; proposal built never sent; call Richard Woodhold 551-655-4130 after 1pm to reactivate and send proposal. Confirmed pain: lead gen. Uses ChatGPT. · 10-02 DISPATCH: 43d since warm convo; call TODAY after 1pm — send proposal or log close-lost. · 10-04 DISPATCH: 45d since warm convo; call scripts issued; call Richard Woodhold 551-655-4130 after 1pm — send proposal or log close-lost. · 10-04 DISPATCH: 45d since warm convo; call scripts issued; call Richard Woodhold 551-655-4130 after 1pm.",
       "created": "2026-06-30",
-      "updated": "2026-09-29"
+      "updated": "2026-10-04"
     },
     {
       "id": "coldwell-banker-realty-hoboken",
@@ -26695,10 +26695,10 @@
       "id": "efk-group",
       "title": "EFK Group",
       "subtitle": "Eleanor Kubacki Â· Founder, President & CEO",
-      "stage": "lost",
+      "stage": "meeting",
       "acv": null,
-      "next_action": "CALL: Randy Morales 609-393-5838 — capture 09-02 meeting outcome (20d unlogged — CALL TODAY); if positive -> draft proposal+SOW immediately; if negative -> close-lost",
-      "next_touch": "",
+      "next_action": "CALL: Randy Morales 609-393-5838 — log 09-02 meeting outcome (30d unlogged — FINAL CALL TODAY 10-02); if positive advance to proposal; if negative -> close-lost",
+      "next_touch": "2026-10-04",
       "source": "bmw:2026-08-27-njny-ai-investment-signal",
       "priority": "green",
       "qual": {
@@ -26719,9 +26719,9 @@
         "email": "hello@efkgroup.com",
         "phone": "609-393-5838"
       },
-      "notes": "80 Hamilton Ave Suite 100, Trenton NJ 08611 (also a DC office). Strongest signal in this batch: a named owner-operator who has already spent on AI, measured a return, and is publicly extending it into client delivery - budget precedent exists, and the owner IS the decision seat. Angle: she is productizing her internal win for clients by hand; Auctus sells that build-out layer. Â· Signal: Bought and deployed a customized AI platform holding the agency's knowledge base, workflows, financials and performance data; publicly reported a 20-22% productivity gain and said she is now extending AI-built video, content and social capabilities to clients. Called AI 'the biggest business revolution we have ever seen' on the NJBIZ AI panel. (2026-08-10) Â· BMW fit 5 / signal 5 / reach 4 Â· Trenton, \n\nMeeting Wednesday 1pm with Randy ( Head of AI) · CLOSE-LOST 2026-09-29: 09-02 1pm meeting with Randy (Head of AI) held; outcome never logged 27d later; presumed cold. Close-lost per dispatch 09-29.",
+      "notes": "80 Hamilton Ave Suite 100, Trenton NJ 08611 (also a DC office). Strongest signal in this batch: a named owner-operator who has already spent on AI, measured a return, and is publicly extending it into client delivery - budget precedent exists, and the owner IS the decision seat. Angle: she is productizing her internal win for clients by hand; Auctus sells that build-out layer. Â· Signal: Bought and deployed a customized AI platform holding the agency's knowledge base, workflows, financials and performance data; publicly reported a 20-22% productivity gain and said she is now extending AI-built video, content and social capabilities to clients. Called AI 'the biggest business revolution we have ever seen' on the NJBIZ AI panel. (2026-08-10) Â· BMW fit 5 / signal 5 / reach 4 Â· Trenton, \n\nMeeting Wednesday 1pm with Randy ( Head of AI) · CLOSE-LOST 2026-09-29: 09-02 1pm meeting with Randy (Head of AI) held; outcome never logged 27d later; presumed cold. Close-lost per dispatch 09-29. · 10-02 REOPEN: Stage restored to meeting — 09-29 close was presumptive (no actual no received). Final call attempt today. · 10-04 DISPATCH: 32d since 09-02 meeting with Randy; call scripts issued; call Randy Morales 609-393-5838 — get meeting outcome, advance to proposal + Eleanor. · 10-04 DISPATCH: 32d since 09-02 meeting; call scripts issued; call Randy Morales 609-393-5838.",
       "created": "2026-08-28",
-      "updated": "2026-09-29"
+      "updated": "2026-10-04"
     },
     {
       "id": "oneill-logistics",
@@ -39562,7 +39562,8 @@
         "reason": ""
       },
       "channels": {
-        "phone": "212-686-7160"
+        "phone": "212-686-7160",
+        "linkedin": "https://www.linkedin.com/in/jamespellen/"
       },
       "notes": "single-source DM (firm announcement names Pellen as Managing Partner; partner roster on same site). Independent - BDO Alliance USA is a referral alliance not ownership. Also White Plains office 914-831-1800. Prior tuck-in Richard J. Lynne CPA 2025-01-01. No email found (bosch). · Signal: Buyer-side merger: merged in Coopersmith Simon & Vogel (Uniondale NY) effective 2026-01-01; CSV team relocating to a new Garden City LI office - two client-file systems and two staffs to integrate across 3 offices (2026-01-01) · src: https://hertzherson.com/hertz-herson-cpa-llp-welcomes-csv/ · BMW fit 4 / signal 4 / reach 3 · New York, NY",
       "created": "2026-09-30",
@@ -39633,7 +39634,7 @@
     {
       "id": "baratz-associates",
       "title": "Baratz & Associates",
-      "subtitle": "Raymond M. Giunta · Managing Partner",
+      "subtitle": "Raymond M. Giunta · Managing Partner (trade sources)",
       "stage": "sourced",
       "acv": null,
       "next_action": "Work / contact",
@@ -39655,11 +39656,262 @@
         "reason": ""
       },
       "channels": {
-        "phone": "856-985-5688"
+        "phone": "856-985-5688",
+        "linkedin": "https://www.linkedin.com/in/raymond-giunta-b39a50a0/"
       },
       "notes": "Title from trade/third-party snippets (ROI-NJ, my-cpe); listed first on firm's Marlton partners page without title - confirm title on the call. Independent serial buyer (Renzi Bernardi Suarez 2024-01, Metter & Co 2021-12) - both outside the signal window. Fort Washington PA branch; HQ NJ. Generic info@baratzcpa.com only. · Signal: name-only (no signal) · BMW fit 4 / signal 1 / reach 3 · Marlton, NJ",
       "created": "2026-09-30",
       "updated": "2026-09-30"
+    },
+    {
+      "id": "wojeski-company-cpas-pc",
+      "title": "Wojeski & Company CPAs, P.C.",
+      "subtitle": "David M. Wojeski · Founder & Managing Director",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-09-30-njny-accounting",
+      "priority": null,
+      "qual": {
+        "fit": 42,
+        "intent": 0,
+        "score": 42,
+        "band": "warm",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "518-477-1102",
+        "linkedin": "https://www.linkedin.com/in/davidwojeski/"
+      },
+      "notes": "4 partners (Wojeski, O'Donnell, Ferrucci, Kelly) + 2 principals; 159 Wolf Rd Albany. Real domain wojeskico.com (wojeski.com returns 522). Ops champion: Joe Murphy, VP of Finance & Operations (team page). Rick Jones (CEO 2020) NOT on current team page - treat as departed. LinkedIn 'Sandra Sanford, COO' is not on firm site - do not use. CLA Global = alliance, not ownership. · Signal: NY AG settlement 2025-10-20 over two breaches (2023-07 ransomware + 2024-05 insider) exposing 4,700+ New Yorkers: $60K penalty + MANDATED encryption, access controls, vulnerability assessments, staff training (2025-10-20) · BMW fit 4 / signal 5 / reach 4 · Albany, NY",
+      "created": "2026-10-01",
+      "updated": "2026-10-01"
+    },
+    {
+      "id": "hfco-haefele-flanagan-co-pc",
+      "title": "hfco (Haefele Flanagan & Co., PC)",
+      "subtitle": "Jim Haefele · Leading Partner (MP-equivalent, eff. 2025-02-17)",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-09-30-njny-accounting",
+      "priority": null,
+      "qual": {
+        "fit": 44,
+        "intent": 0,
+        "score": 44,
+        "band": "warm",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "856-722-5300"
+      },
+      "notes": "6 partners (hfco.com/company/team/). Champion: Ande Grubb, COO & Integrator; also Josh Smith, Director of Innovation - a named innovation seat is the best AI-buyer tell in the lane. Stack on contact page: TaxCaddy, SafeSend Returns, Smartsheet, client portal. Offices Maple Shade NJ + Philadelphia. Self-described independent; CPAmerica = association. 'Trilogy Partners affiliation' (2021) unverified - spot-check before pitch. Leading-partner source: insidepublicaccounting.com 2025-02-24. · Signal: Acquired Mig Murphy Sistrom (nonprofit CAS / outsourced CFO, founder + ~7 staff) 2026-02-20; Haefele: makes hfco 'a primary player in the non-profit CAS and CFO advisory space'; firm rebranded to hfco (2026-02-20) · src: https://www.accountingtoday.com/news/haefele-flanagan-adds-mig-murphy-sistrom · BMW fit 5 / signal 4 / reach 3 · Maple Shade, NJ",
+      "created": "2026-10-01",
+      "updated": "2026-10-01"
+    },
+    {
+      "id": "firley-moran-freer-eassa-cpa-pc",
+      "title": "Firley, Moran, Freer & Eassa CPA, P.C.",
+      "subtitle": "Andrea LaBarge · Managing Partner (eff. 2025-09-29)",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-09-30-njny-accounting",
+      "priority": null,
+      "qual": {
+        "fit": 38,
+        "intent": 0,
+        "score": 38,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": true
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "(315) 472-7045"
+      },
+      "notes": "15 partners (fmfecpa.com/about-us/partners/); 1 office 125 E. Jefferson St Ste 920. Syracuse.com ran it 2025-10-09. Self-described 'expanded organically'; no PE/merger news. · Signal: New MP: LaBarge named managing partner (first woman in 45 yrs); Daniel Gilheney -> Senior Advisor; Tim Rake + Al Boudreau tax co-leaders; Cheryl Wentworth audit lead - full leadership reshuffle (2025-09-29) · BMW fit 4 / signal 4 / reach 3 · Syracuse, NY",
+      "created": "2026-10-01",
+      "updated": "2026-10-01"
+    },
+    {
+      "id": "rbsm-llp",
+      "title": "RBSM LLP",
+      "subtitle": "Peter Stefanou · Managing Partner",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-09-30-njny-accounting",
+      "priority": null,
+      "qual": {
+        "fit": 34,
+        "intent": 0,
+        "score": 34,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "917-229-4610"
+      },
+      "notes": "Main 212-838-5100. 7 partners + MP on NY team page (rbsmllp.com/our-team/new-york-new-york/); 10 offices (NY, DC, SF, Las Vegas, Boca Raton, Houston, Athens, Mumbai, Pune, Shenzhen) - multi-geo audit ops implies workpaper-integration pain (inference). PCAOB auditor to 65+ SEC registrants. CORRECTION: Manny Tzagarakis is Partner/Exec Committee, NOT MP (212-838-2643; linkedin.com/in/manny-tzagarakis-8b0b134). Two LinkedIn candidates for Stefanou (/in/peter-stefanou-43b31a11/, /in/peter-stefanou-1bb64b6/) - needs human pick, left blank. · Signal: name-only (no signal) · BMW fit 4 / signal 1 / reach 4 · New York, NY",
+      "created": "2026-10-01",
+      "updated": "2026-10-01"
+    },
+    {
+      "id": "dimarco-abiusi-pascarella-cpas-pc",
+      "title": "DiMarco, Abiusi & Pascarella CPAs, P.C.",
+      "subtitle": "David R. Snyder · Managing Shareholder",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-09-30-njny-accounting",
+      "priority": null,
+      "qual": {
+        "fit": 32,
+        "intent": 0,
+        "score": 32,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "315.475.6954"
+      },
+      "notes": "9 shareholders; offices Syracuse (4 Clinton Sq Ste 104) + Ithaca. Ops champion: Kristin Slayton, Firm Administrator. Last dated item 9 promotions 2025-01-29 (pre-window). · Signal: name-only (no signal) · BMW fit 4 / signal 1 / reach 3 · Syracuse, NY",
+      "created": "2026-10-01",
+      "updated": "2026-10-01"
+    },
+    {
+      "id": "peretz-resnick-mitgang-marcus-llp",
+      "title": "Peretz, Resnick, Mitgang & Marcus, LLP",
+      "subtitle": "Robert Mitgang · Managing Partner",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-09-30-njny-accounting",
+      "priority": null,
+      "qual": {
+        "fit": 26,
+        "intent": 0,
+        "score": 26,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": true
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "(914) 332-5393"
+      },
+      "notes": "4 partners, 2 principals, 1 emeritus; 303 South Broadway Ste 105 Tarrytown. No sale/merger news. · Signal: name-only (no signal) · BMW fit 3 / signal 1 / reach 3 · Tarrytown, NY",
+      "created": "2026-10-01",
+      "updated": "2026-10-01"
+    },
+    {
+      "id": "curchin-group-llc",
+      "title": "Curchin Group, LLC",
+      "subtitle": "Carolyn Giunco Kvalo · Managing Partner",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-09-30-njny-accounting",
+      "priority": null,
+      "qual": {
+        "fit": 26,
+        "intent": 0,
+        "score": 26,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "732-747-0500",
+        "linkedin": "https://www.linkedin.com/in/carolyngiuncokvalo/"
+      },
+      "notes": "9 senior management on site; 200 Schulz Dr Red Bank. CORRECTION: Robert C. Fouratt was MP from 2002, now 'Partner' - Kvalo is current MP. No source confirms >=25 heads; cut if strict. · Signal: name-only (no signal) · BMW fit 3 / signal 1 / reach 3 · Red Bank, NJ",
+      "created": "2026-10-01",
+      "updated": "2026-10-01"
+    },
+    {
+      "id": "kvlsm-llp",
+      "title": "KVLSM LLP",
+      "subtitle": "Michael D. Katz · Managing Partner",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-09-30-njny-accounting",
+      "priority": null,
+      "qual": {
+        "fit": 26,
+        "intent": 0,
+        "score": 26,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": true
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "(516) 294-0400"
+      },
+      "notes": "7 partners; 415 Crossways Park Dr Ste C. Ops champion: Diane Claiborne, Director of Operations. Formed 2018 merger (Katz Viola Lebenhart & Mauro + Lipner Sofferman). Third-party snippet says 12 employees - conflict. · Signal: name-only (no signal) · BMW fit 3 / signal 1 / reach 3 · Woodbury, NY",
+      "created": "2026-10-01",
+      "updated": "2026-10-01"
     }
   ]
 }

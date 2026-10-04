@@ -2,7 +2,7 @@
 employer: Truist Securities
 role: 2027 Truist Securities - Investment Banking - Summer Analyst Program (Internship) - New York City - Multiple Groups
 lane: fit-other
-status: unverified
+status: killed
 term: Summer 2027 (~10 weeks, New York City)
 class_years: "\"Scheduled graduation of your final degree by December 2027 – June 2028\""
 eligible: no                      # KENNETH OVERRIDE 2026-09-03 - applying regardless of the stated graduation window
@@ -11,7 +11,7 @@ opens: ""
 closes: ""
 date_confidence: stated
 score: 28
-score_note: UNVERIFIED as of 2026-09-16 — never had a first-party source, and the requisition is now absent from Truist's own Workday index (req-id search R0109960 returns total=0; four keyword searches negative). Score retained at 28 for the record. Class-year-blocked — Dec 2027–Jun 2028 graduation = class of 2028. IB coverage groups (FIG, Sponsors, Healthcare, Life Sciences, Industrials, Tech); $48/hr stated; no sponsorship of any kind. Watch for the 2028 posting; the healthcare / life-sciences group is the one his Hall Street Fund coverage speaks to.
+score_note: KILLED 2026-10-01 - absent from the employer's own ATS on a second probe (Truist Workday cxs search - R0109960 total=0; "Summer Analyst" total=8 and "2027 Truist Securities" total=2, none of them the IB Summer Analyst NYC req). Never had a first-party source. Score 28 retained for the record; also class-year-blocked (Dec 2027 - Jun 2028 graduation = class of 2028). Do not re-source the 2027 req; a 2028 posting would be a new role.
 apply_url: https://truist.wd1.myworkdayjobs.com/Careers/job/New-York-NY/XMLNAME-2027-Truist-Securities---Investment-Banking---Summer-Analyst-Program--Internship----New-York-City---Multiple-Groups_R0109960
 source_urls: []
 lead_urls:
@@ -21,7 +21,7 @@ packet: none
 cv_variant: "IB"
 sourced: 2026-09-03
 applied: ""
-revisit: 2026-09-30
+revisit: ""
 ---
 
 # Truist Securities — IB Summer Analyst 2027, New York
@@ -79,3 +79,5 @@ factor for him (profile.yml: authorized, no sponsorship).
   an application against a posting nobody can read. **A packet needs a posting.** `revisit: 2026-09-30`
   to re-probe the index once; if it is still absent it goes to `killed` with "absent from the
   employer's own ATS" as the recorded reason, and it does not come back.
+- 2026-10-01 — revisit due 09-30 was missed by the 09-30 pass. Not re-fetched this pass (score 28, class-of-2028 seat, unverified; deadline work took priority). Re-dated to 2026-10-08. No change in status.
+- 2026-10-01 — revisit: **killed — absent from the employer's own ATS, as the 09-16 entry pre-committed.** Re-probed Truist's Workday index (`truist.wd1.myworkdayjobs.com/wday/cxs/truist/Careers/jobs`): req-id `R0109960` returns `total 0`; `"Summer Analyst"` returns 8 jobs and `"2027 Truist Securities"` returns 2 — the only Truist Securities IB intern req live is *"2027 Truist Securities - Investment Banking - Summer Associate Program (Internship) - Houston - Energy (MBA)"* (posted 2 days ago), an MBA seat and not his. No first-party source ever existed for this file. `status: killed`, `revisit: ""`. Do not re-source the 2027 req.

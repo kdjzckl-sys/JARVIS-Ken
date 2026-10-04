@@ -2,7 +2,7 @@
 employer: American Express (American Express Company)
 role: "Campus Undergraduate Summer Internship Program - 2027 Sophomore Finance, Finance - New York, NY"
 lane: corp-dev
-status: open
+status: closed
 term: Summer 2027 internship, New York NY
 class_years: "Students must have a graduation date between December 2028 and June 2029"
 eligible: yes
@@ -256,3 +256,4 @@ Drawn only from `bin/resume/content.py`. Every number traces to that file.
   of having written it down.
 - 2026-09-29 — re-verified against the Oracle REST requisition (per the 09-21 standing note): 26011904 live, ExternalPostedEndDate 2026-10-01T03:55Z = **2026-09-30 11:55 PM ET, unchanged**. sweep.py's eightfold 404 is the known non-browser artifact, again a non-event. apply_url unchanged (briefly repointed then reverted this pass — the note at the eightfold lines above already settles it).
 - 2026-09-30 - re-verified: Oracle REST req 26011904 live, title "2027 Sophomore Finance", ExternalPostedEndDate 2026-10-01T03:55Z = **tonight 2026-09-30 11:55 PM ET, unchanged**. Sweep 404 on eightfold is the known non-browser artifact.
+- 2026-10-01 — deadline passed 2026-09-30 11:55 PM ET; status -> closed. applied: unknown (the board cannot see the submit click). Recorded as the tenth unactioned expiry unless Kenneth corrects it. Removed from the apply queue.

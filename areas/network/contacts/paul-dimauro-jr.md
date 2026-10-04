@@ -10,9 +10,9 @@ how_kenneth_knows: "LinkedIn 1st-degree since 2026-02-04 (Kenneth's own export).
 status: cold
 sourced: 2026-10-01
 first_touch: ""
-planned_first_touch: 2026-10-22
+planned_first_touch: 2026-11-03
 last_touch: ""
-next_touch: 2026-10-22
+next_touch: 2026-11-03  # re-dated 2026-10-04 from 10-22: Nelson (warm JPM debt) takes the week of 10-19; this cold JPM note moves to a JPM-free week
 priority: medium
 pirate_overlap: false
 email: ""
@@ -46,3 +46,5 @@ Senior Associate in Public Finance Trading Services at JPMorgan — the muni tra
 
 ## Notes
 - Seat is self-reported on LinkedIn and five weeks old at entry. Nothing about this person beyond the export row is known; nothing may be invented. Draft lives in `areas/network/connect/drafts/2026-10-01.md`.
+- 2026-10-01 (pm): Draft redone in kenneth-t1 format (same drafts file), send still 2026-10-22.
+- 2026-10-04 — Re-dated 10-22 -> 11-03 by extro (JPM same-week collision with nicholas-nelson.md 10-23; the warm thread outranks the cold note). Draft text unchanged (connect/drafts/2026-10-01.md). Nothing sent.

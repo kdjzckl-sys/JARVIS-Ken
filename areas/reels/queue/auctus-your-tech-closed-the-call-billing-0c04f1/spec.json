@@ -1,0 +1,21 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "Your tech closed the call. Billing never closed.",
+  "stat": {
+    "value": "Closed ≠ Invoiced",
+    "label": "Service calls matched to a closed building invoice",
+    "imagePrompt": "dark cinematic elevator machine room, technician's tablet resting on a steel rail, single work light, moody amber tones, no faces, minimal"
+  },
+  "outro": "Comment the last service call that closed before the building invoice matched it. I'll send the close trigger, the invoice match, and the agent that runs it. (//liftcall)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought they had a maintenance problem. They had a close-to-invoice seam.\nThe tech logs the call closed the moment the car's back in service, not at the property manager's month-end billing run. One building's invoice misses seven calls running, for the same regional management portfolio, and the close record was never missing — it was logged and sitting in the same tech's service tablet the whole time, and the maintenance contract never got any less clear. One pending call — closed but the part warranty not yet confirmed — correctly sat open, because that part is still under warranty review with the OEM supplier, which is why the agent left it alone instead of flagging it as a miss.\n→ @auctussystemsandops (//liftcall)",
+  "hashtags": [
+    "#elevatormaintenance",
+    "#buildingops",
+    "#propertymanagement",
+    "#opsautomation",
+    "#agenticAI"
+  ]
+}

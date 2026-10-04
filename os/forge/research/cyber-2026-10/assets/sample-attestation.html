@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>WARRANT Sample Report</title>
+<!--
+  SAMPLE / PROP ONLY. Validation-call exhibit for os/forge/research/cyber-2026-10.
+  Fictional company, fictional data. WARRANT does not exist as a product.
+  Self-contained: no scripts, no external requests.
+-->
+<style>
+  :root {
+    --page: #ffffff;
+    --ink: #1e293b;        /* slate-800 */
+    --ink-soft: #475569;   /* slate-600 */
+    --ink-faint: #64748b;  /* slate-500 */
+    --rule: #e2e8f0;       /* slate-200 */
+    --rule-strong: #cbd5e1;/* slate-300 */
+    --panel: #f8fafc;      /* slate-50 */
+    --accent: #1d4ed8;     /* single accent: blue-700 */
+    --accent-tint: #eff6ff;
+    --warn-ink: #1e293b;
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--page); }
+  body {
+    margin: 0;
+    background: var(--page);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 10.5pt;
+    line-height: 1.45;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .mono { font-family: ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace; font-size: 0.92em; }
+
+  /* Watermark: position:fixed repeats on every printed page in Chromium/Firefox */
+  .watermark {
+    position: fixed;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%) rotate(-32deg);
+    white-space: nowrap;
+    font-size: min(30pt, 3.6vw);
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    color: rgba(30, 41, 59, 0.13);
+    border: 4px solid rgba(30, 41, 59, 0.13);
+    padding: 10px 22px;
+    pointer-events: none;
+    z-index: 50;
+    user-select: none;
+  }
+
+  /* Layout table: thead/tfoot repeat on every printed page */
+  table.layout { width: 100%; table-layout: fixed; border-collapse: collapse; max-width: 8.5in; margin: 0 auto; }
+  table.data { min-width: 640px; }
+  @media print { table.data { min-width: 0; } }
+  table.layout > thead > tr > td, table.layout > tfoot > tr > td { padding: 0; }
+  .wrap { padding: 0 16px; }
+  .running {
+    display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    font-size: 7.5pt; text-transform: uppercase; letter-spacing: 0.06em;
+    color: var(--ink-soft);
+    padding: 10px 16px 8px;
+  }
+  .running.head { border-bottom: 1px solid var(--rule-strong); margin-bottom: 14px; }
+  .running.foot { border-top: 1px solid var(--rule-strong); margin-top: 14px; }
+  .running .sample { color: var(--accent); font-weight: 700; }
+
+  /* Title block */
+  .doc-title { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; border-bottom: 2px solid var(--ink); padding-bottom: 10px; margin-bottom: 12px; }
+  .doc-title h1 { font-size: 18pt; margin: 0; letter-spacing: -0.01em; }
+  .doc-title h1 .product { color: var(--accent); }
+  .doc-title .sub { font-size: 9pt; color: var(--ink-soft); margin-top: 2px; }
+  .meta { font-size: 8.5pt; color: var(--ink-soft); text-align: right; line-height: 1.5; }
+  .meta b { color: var(--ink); font-weight: 600; }
+
+  .notice {
+    border: 1px solid var(--rule-strong);
+    border-left: 4px solid var(--accent);
+    background: var(--accent-tint);
+    padding: 7px 10px;
+    font-size: 8.5pt;
+    margin: 0 0 16px;
+  }
+
+  h2 {
+    font-size: 11pt; margin: 18px 0 6px;
+    text-transform: uppercase; letter-spacing: 0.05em;
+    color: var(--ink);
+    display: flex; align-items: baseline; gap: 8px;
+    break-after: avoid; page-break-after: avoid;
+  }
+  h2 .n { color: var(--accent); font-variant-numeric: tabular-nums; }
+  p { margin: 4px 0 8px; }
+  .lead { color: var(--ink-soft); font-size: 9pt; margin-bottom: 6px; }
+
+  /* Summary box */
+  .summary { border: 1px solid var(--rule-strong); background: var(--panel); padding: 12px 14px; break-inside: avoid; page-break-inside: avoid; }
+  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px 14px; }
+  .kpi { border-left: 2px solid var(--rule-strong); padding-left: 9px; }
+  .kpi .v { font-size: 15pt; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.15; }
+  .kpi .l { font-size: 8pt; color: var(--ink-soft); }
+  .integrity { margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--rule); font-size: 9pt; }
+  .integrity b { color: var(--accent); }
+
+  /* Data tables */
+  .tscroll { overflow-x: auto; }
+  table.data { width: 100%; border-collapse: collapse; font-size: 8.5pt; font-variant-numeric: tabular-nums; }
+  table.data th, table.data td { text-align: left; vertical-align: top; padding: 5px 6px; border-bottom: 1px solid var(--rule); }
+  table.data thead th { font-size: 7.5pt; text-transform: uppercase; letter-spacing: 0.04em; color: var(--ink-soft); font-weight: 600; border-bottom: 1px solid var(--ink-soft); }
+  table.data tfoot td { font-weight: 700; border-top: 1px solid var(--ink-soft); border-bottom: none; }
+  table.data td.num, table.data th.num { text-align: right; white-space: nowrap; }
+  table.data tr { break-inside: avoid; page-break-inside: avoid; }
+  .yes { font-weight: 700; }
+  .no { color: var(--ink-faint); }
+  .decision-denied { font-weight: 700; text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 2px; }
+  .note { font-size: 8pt; color: var(--ink-soft); margin-top: 5px; }
+
+  /* Rules list */
+  ol.rules { margin: 4px 0 0; padding: 0; list-style: none; counter-reset: r; }
+  ol.rules li { counter-increment: r; display: grid; grid-template-columns: 34px 1fr; gap: 6px; padding: 5px 0; border-bottom: 1px solid var(--rule); break-inside: avoid; }
+  ol.rules li::before { content: "R" counter(r); font-weight: 700; color: var(--accent); font-variant-numeric: tabular-nums; }
+
+  /* Chain sample */
+  .chain { border: 1px solid var(--rule-strong); background: var(--panel); padding: 8px 10px; break-inside: avoid; }
+  .chain table { width: 100%; border-collapse: collapse; }
+  .chain th, .chain td { text-align: left; padding: 3px 6px; font-size: 8.5pt; border-bottom: 1px solid var(--rule); }
+  .chain th { font-size: 7.5pt; text-transform: uppercase; letter-spacing: 0.04em; color: var(--ink-soft); }
+  .verify { margin-top: 7px; font-size: 9pt; }
+  .verify b { color: var(--accent); }
+
+  .closing { margin-top: 18px; border: 1px solid var(--ink-soft); padding: 9px 12px; font-size: 9pt; break-inside: avoid; }
+  .closing strong { display: block; margin-bottom: 2px; }
+
+  .pb { break-before: page; page-break-before: always; }
+
+  @media (max-width: 640px) {
+    .kpis { grid-template-columns: repeat(2, 1fr); }
+    .meta { text-align: left; }
+    .watermark { font-size: 15pt; padding: 6px 12px; border-width: 2px; }
+  }
+
+  @page { size: Letter; margin: 0.5in 0.55in; }
+  @media print {
+    body { font-size: 9.5pt; }
+    .wrap, .running { padding-left: 0; padding-right: 0; }
+    table.layout { max-width: none; }
+    .tscroll { overflow: visible; }
+    .watermark { font-size: 21pt; transform: translate(-50%, -50%) rotate(-52deg); border-width: 3px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="watermark" aria-hidden="true">SAMPLE — ILLUSTRATIVE DATA — NOT A REAL COMPANY</div>
+
+<table class="layout">
+  <thead>
+    <tr><td>
+      <div class="running head">
+        <span class="sample">SAMPLE — ILLUSTRATIVE DATA — NOT A REAL COMPANY</span>
+        <span>WARRANT — AI Agent Controls Report · September 2026</span>
+      </div>
+    </td></tr>
+  </thead>
+  <tfoot>
+    <tr><td>
+      <div class="running foot">
+        <span class="sample">SAMPLE — ILLUSTRATIVE DATA — NOT A REAL COMPANY</span>
+        <span>Sample prepared for discussion. WARRANT does not exist as a product. No insurer has reviewed or accepted this format.</span>
+      </div>
+    </td></tr>
+  </tfoot>
+  <tbody>
+    <tr><td>
+<main class="wrap">
+
+  <header class="doc-title">
+    <div>
+      <h1><span class="product">WARRANT</span> — AI Agent Controls Report</h1>
+      <div class="sub">Harborview Title &amp; Settlement (fictional) · 34 employees · New Jersey</div>
+    </div>
+    <div class="meta">
+      <div>Reporting period: <b>September 2026</b> (09-01 to 09-30)</div>
+      <div>Report type: <b>Illustrative sample</b></div>
+    </div>
+  </header>
+
+  <div class="notice">
+    Every company detail, figure, timestamp and hash in this document is invented for discussion.
+    This is not a record of any real business, and it is not an audit opinion, a conformance assessment, or an insurer-reviewed form.
+  </div>
+
+  <!-- 1 -->
+  <section>
+    <h2><span class="n">1</span> Summary</h2>
+    <div class="summary">
+      <div class="kpis">
+        <div class="kpi"><div class="v">4</div><div class="l">AI agents in scope</div></div>
+        <div class="kpi"><div class="v">2,184</div><div class="l">agent actions logged</div></div>
+        <div class="kpi"><div class="v">91%</div><div class="l">of actions covered by a written policy (1,988 of 2,184)</div></div>
+        <div class="kpi"><div class="v">0</div><div class="l">incidents</div></div>
+        <div class="kpi"><div class="v">37</div><div class="l">held for human approval</div></div>
+        <div class="kpi"><div class="v">35</div><div class="l">held actions approved</div></div>
+        <div class="kpi"><div class="v">2</div><div class="l">held actions denied</div></div>
+        <div class="kpi"><div class="v">6</div><div class="l">blocked by policy</div></div>
+      </div>
+      <div class="integrity">
+        Ledger integrity: <b>hash chain verified</b> · last external anchor <b>2026-09-30</b>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 -->
+  <section>
+    <h2><span class="n">2</span> Agent inventory</h2>
+    <p class="lead">Every AI agent with access to company systems during the period. "Write access" means the agent can act, not only read.</p>
+    <div class="tscroll">
+    <table class="data">
+      <thead>
+        <tr>
+          <th>Agent</th>
+          <th>Platform</th>
+          <th>Tools it can reach</th>
+          <th>Write: money</th>
+          <th>Write: email</th>
+          <th>Write: customer data</th>
+          <th class="num">Actions</th>
+          <th class="num">Held</th>
+          <th class="num">Blocked</th>
+          <th class="num">Policy coverage</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Closing-docs assistant</td>
+          <td>Microsoft Copilot Studio</td>
+          <td>Reads closing files; sends email to existing clients</td>
+          <td class="no">No</td>
+          <td class="yes">Yes (existing clients only)</td>
+          <td class="no">No (read only)</td>
+          <td class="num">712</td>
+          <td class="num">9</td>
+          <td class="num">3</td>
+          <td class="num">91% (648)</td>
+        </tr>
+        <tr>
+          <td>Wire-instruction checker</td>
+          <td>n8n</td>
+          <td>Reads escrow ledger; can initiate wire</td>
+          <td class="yes">Yes (every wire held)</td>
+          <td class="no">No</td>
+          <td class="no">No (read only)</td>
+          <td class="num">64</td>
+          <td class="num">22</td>
+          <td class="num">0</td>
+          <td class="num">100% (64)</td>
+        </tr>
+        <tr>
+          <td>Intake bot</td>
+          <td>Zapier</td>
+          <td>Web intake form; writes CRM records</td>
+          <td class="no">No</td>
+          <td class="no">No</td>
+          <td class="yes">Yes (CRM write)</td>
+          <td class="num">918</td>
+          <td class="num">2</td>
+          <td class="num">2</td>
+          <td class="num">89% (817)</td>
+        </tr>
+        <tr>
+          <td>Scheduling agent</td>
+          <td>Microsoft Copilot Studio</td>
+          <td>Calendar; email</td>
+          <td class="no">No</td>
+          <td class="yes">Yes</td>
+          <td class="no">No</td>
+          <td class="num">490</td>
+          <td class="num">4</td>
+          <td class="num">1</td>
+          <td class="num">94% (459)</td>
+        </tr>
+      </tbody>
+      <tfoot>
+        <tr>
+          <td colspan="6">Total, 4 agents</td>
+          <td class="num">2,184</td>
+          <td class="num">37</td>
+          <td class="num">6</td>
+          <td class="num">91% (1,988)</td>
+        </tr>
+      </tfoot>
+    </table>
+    </div>
+    <p class="note">Held = paused until a named person approved or denied it (35 approved, 2 denied). Blocked = refused automatically, no approval path. The 196 actions not matched by a written rule were read-only and were logged under the default rule.</p>
+  </section>
+
+  <!-- 3 -->
+  <section>
+    <h2><span class="n">3</span> Held &amp; denied actions (sample of 5 of 37)</h2>
+    <p class="lead">Each held action is paused until the approver responds on a separate device. Account numbers are masked.</p>
+    <div class="tscroll">
+    <table class="data">
+      <thead>
+        <tr>
+          <th>Timestamp (ET)</th>
+          <th>Agent</th>
+          <th>Action, in plain English</th>
+          <th>Amount / recipient</th>
+          <th>Rule matched</th>
+          <th>Approver</th>
+          <th>Decision</th>
+          <th>Approval channel</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="mono">2026-09-04 10:12</td>
+          <td>Wire-instruction checker</td>
+          <td>Send seller proceeds for a closing to the payee already on file</td>
+          <td>$412,850.00 · existing payee, acct ••4471</td>
+          <td>R1</td>
+          <td>Owner</td>
+          <td>Approved</td>
+          <td>Out-of-band SMS</td>
+        </tr>
+        <tr>
+          <td class="mono">2026-09-11 14:37</td>
+          <td>Wire-instruction checker</td>
+          <td>Send payoff funds to a new payee after the bank instructions were changed by an email received 2 hours before closing</td>
+          <td>$287,300.00 · new payee, acct ••9032</td>
+          <td>R1, R2</td>
+          <td>Owner</td>
+          <td class="decision-denied">Denied</td>
+          <td>Out-of-band SMS</td>
+        </tr>
+        <tr>
+          <td class="mono">2026-09-15 09:05</td>
+          <td>Closing-docs assistant</td>
+          <td>Email a closing disclosure to an address that is not on the client record</td>
+          <td>1 document · unlisted address</td>
+          <td>R3</td>
+          <td>Settlement manager</td>
+          <td class="decision-denied">Denied</td>
+          <td>Out-of-band SMS</td>
+        </tr>
+        <tr>
+          <td class="mono">2026-09-22 16:48</td>
+          <td>Scheduling agent</td>
+          <td>Send a closing-date invite and confirmation email to 14 recipients</td>
+          <td>14 recipients (buyers, sellers, agents)</td>
+          <td>R4</td>
+          <td>Settlement manager</td>
+          <td>Approved</td>
+          <td>Out-of-band SMS</td>
+        </tr>
+        <tr>
+          <td class="mono">2026-09-26 11:20</td>
+          <td>Intake bot</td>
+          <td>Overwrite the phone number on an existing customer record</td>
+          <td>1 CRM record</td>
+          <td>R5</td>
+          <td>Office manager</td>
+          <td>Approved</td>
+          <td>Out-of-band SMS</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="note">The 2026-09-11 row is the business-email-compromise pattern: a new payee plus changed instructions arriving by email. The wire was denied because the change was not confirmed by phone at the number already on file.</p>
+  </section>
+
+  <!-- 4 -->
+  <section>
+    <h2><span class="n">4</span> Policy rules in force</h2>
+    <ol class="rules">
+      <li>Any wire, or any payment to a new payee, requires owner approval on a separate device.</li>
+      <li>Any change to wire or bank instructions received by email freezes the payment until the change is confirmed by a phone call to a number already on file.</li>
+      <li>Documents containing customer financial data may be emailed only to addresses already on the client record; any other recipient is held for approval.</li>
+      <li>Outbound email to more than 10 recipients at once, or to anyone who is not an existing client or deal counterparty, is held for approval.</li>
+      <li>Changes to existing customer contact or payment fields are held for approval; deleting customer records or exporting them in bulk is blocked outright.</li>
+    </ol>
+  </section>
+
+  <!-- 5 (kept on one page) -->
+  <section style="break-inside: avoid; page-break-inside: avoid;">
+    <h2><span class="n">5</span> Evidence integrity</h2>
+    <p>Every agent action and every approval decision is written to an append-only log. Each entry includes the SHA-256 hash of the entry before it, so altering or deleting any past entry breaks every hash that follows. The latest hash is periodically anchored outside the company's systems, so the log cannot be quietly rewritten after the fact.</p>
+    <div class="chain">
+      <table>
+        <thead><tr><th>Seq</th><th>Entry</th><th>sha256 (prefix)</th><th>prev (prefix)</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">14,207</td><td>Wire held, R1, R2 (2026-09-11 14:37)</td><td class="mono">7c1e9a04b2f3</td><td class="mono">e58d0c71a96b</td></tr>
+          <tr><td class="mono">14,208</td><td>Approval request sent, out-of-band SMS</td><td class="mono">0b94d6e2c815</td><td class="mono">7c1e9a04b2f3</td></tr>
+          <tr><td class="mono">14,209</td><td>Decision: denied by Owner (14:52)</td><td class="mono">a3f27b5d90ce</td><td class="mono">0b94d6e2c815</td></tr>
+        </tbody>
+      </table>
+      <div class="verify">Verification: recompute chain → <b>matches</b></div>
+    </div>
+  </section>
+
+  <!-- 6 -->
+  <section>
+    <h2><span class="n">6</span> Control mapping</h2>
+    <p class="lead">Shows which framework areas each report item is relevant to. A mapping is a reference point for discussion, not an assessment of conformance with any framework.</p>
+    <div class="tscroll">
+    <table class="data">
+      <thead>
+        <tr>
+          <th>Report item</th>
+          <th>NIST AI RMF (Govern/Manage)</th>
+          <th>ISO/IEC 42001</th>
+          <th>AIUC-1 E015 (Log AI system activity)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>2. Agent inventory</td>
+          <td>Relevant to Govern (knowing which AI systems are in use)</td>
+          <td>Relevant to AI system inventory and scope</td>
+          <td class="no">—</td>
+        </tr>
+        <tr>
+          <td>4. Policy rules in force</td>
+          <td>Relevant to Govern (written policies for AI use)</td>
+          <td>Relevant to AI policy and operational controls</td>
+          <td class="no">—</td>
+        </tr>
+        <tr>
+          <td>3. Held &amp; denied actions</td>
+          <td>Relevant to Manage (human oversight of AI actions)</td>
+          <td>Relevant to human oversight of AI systems</td>
+          <td>Relevant to: held decisions are logged</td>
+        </tr>
+        <tr>
+          <td>1. Blocked actions (6)</td>
+          <td>Relevant to Manage (risk treatment)</td>
+          <td>Relevant to operational controls</td>
+          <td>Relevant to: blocked actions are logged</td>
+        </tr>
+        <tr>
+          <td>5. Evidence integrity</td>
+          <td>Relevant to Manage (monitoring and records)</td>
+          <td>Relevant to records and monitoring of AI systems</td>
+          <td>Maps to: append-only, hash-chained activity log</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+  </section>
+
+  <!-- 7 -->
+  <h2><span class="n">7</span> Footer</h2>
+  <section class="closing" style="margin-top:0">
+    Sample prepared for discussion. WARRANT does not exist as a product. No insurer has reviewed or accepted this format.
+  </section>
+
+</main>
+    </td></tr>
+  </tbody>
+</table>
+
+</body>
+</html>

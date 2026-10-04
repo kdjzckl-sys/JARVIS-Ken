@@ -1,0 +1,14 @@
+{"id": "spk2-lobel", "to": "il26@stern.nyu.edu", "bodylen": 851, "expected": 846, "save": "ok", "compose_closed": false, "ok": true, "ts": "2026-10-01T15:54:05"}
+{"id": "spk2-peng", "to": "tianyi.peng@columbia.edu", "bodylen": 877, "expected": 872, "save": "ok", "compose_closed": false, "ok": true, "ts": "2026-10-01T15:54:50"}
+{"id": "spk2-lee", "to": "awl2108@columbia.edu", "bodylen": 869, "expected": 864, "save": "ok", "compose_closed": false, "ok": true, "ts": "2026-10-01T15:57:09"}
+{"id": "spk2-narasimhan", "to": "karthikn@cs.princeton.edu", "bodylen": 922, "expected": 917, "save": "ok", "compose_closed": false, "ok": true, "ts": "2026-10-01T15:57:59"}
+{"id": "spk2-subbalakshmi", "to": "ksubbala@stevens.edu", "bodylen": 876, "expected": 871, "save": "ok", "compose_closed": false, "ok": true, "ts": "2026-10-01T15:58:43"}
+{"id": "spk2-kuyan", "to": "kuyan@nyu.edu", "bodylen": 831, "expected": 826, "save": "ok", "compose_closed": false, "ok": true, "ts": "2026-10-01T15:59:26"}
+{"id": "spk2-wu", "to": "ewu@cs.columbia.edu", "bodylen": 843, "expected": 838, "save": "ok", "compose_closed": false, "ok": true, "ts": "2026-10-01T16:00:16"}
+{"id": "spk2-samuel", "ok": true, "reason": "already present in Drafts folder", "ts": "2026-10-01T16:03:15"}
+{"id": "spk2-kuenne", "to": "ckuenne62@princeton.edu", "bodylen": 832, "expected": 827, "save": "ok", "compose_closed": false, "ok": true, "ts": "2026-10-01T16:03:56"}
+{"id": "spk2-kim-parker", "to": "shillakimparker@princeton.edu", "bodylen": 917, "expected": 912, "save": "ok", "compose_closed": false, "ok": true, "ts": "2026-10-01T16:04:40"}
+{"id": "spk2-bandera", "to": "cesar.bandera@njit.edu", "bodylen": 957, "expected": 952, "save": "ok", "compose_closed": false, "ok": true, "ts": "2026-10-01T16:07:56"}
+{"id": "spk2-girotra", "to": "girotra@cornell.edu", "bodylen": 830, "expected": 825, "save": "ok", "compose_closed": false, "ok": true, "ts": "2026-10-01T16:08:38"}
+{"id": "spk2-ehrlich", "to": "michael.a.ehrlich@njit.edu", "bodylen": 829, "expected": 824, "save": "ok", "compose_closed": false, "ok": true, "ts": "2026-10-01T16:09:18"}
+{"id": "spk2-bachenheimer", "to": "bbachenheimer@pace.edu", "bodylen": 932, "expected": 927, "save": "ok", "compose_closed": false, "ok": true, "ts": "2026-10-01T16:09:59"}

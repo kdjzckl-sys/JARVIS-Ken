@@ -10,9 +10,9 @@ how_met: school
 status: cold
 sourced: 2026-09-08
 first_touch: ""
-planned_first_touch: 2026-09-25
+planned_first_touch: 2026-10-23
 last_touch: ""
-next_touch: 2026-09-25
+next_touch: 2026-10-22  # re-dated 2026-10-04 from 10-23 (Nelson same day)
 priority: high
 pirate_overlap: false
 email: ""
@@ -133,6 +133,7 @@ graduating decade, different firm.
 correct second move is coffee in the city, not another question.
 
 ## Touchpoints
+- 2026-10-02 — Connect queue (`exchange_feature`, open_draft). Rewritten in kenneth-t1 format as a Stillman Exchange feature ask, send 2026-10-23. Seat re-checked via a public LinkedIn search result: "Analyst, External Investing Group - Goldman Sachs". Guessed-address email of 09-28 retired. Nothing sent.
 - 2026-09-30 — Currency check (daily pass): UNVERIFIABLE via FINRA. FINRA BrokerCheck public API shows no Aidan Kelly at any Goldman Sachs entity (hits at Schwab, J.P. Morgan Securities and Fidelity are other people or unpinned). GSAM staff may simply be unregistered; no move is established. Re-check the source page before send.
 
 - 2026-09-08 — Sourced by extro from Seton Hall's own news page; the page was fetched directly and the panelist line, the panel date and the audience questions were all read verbatim rather than taken from a relay. All five gate fields pass. Channel resolved to LinkedIn; no email published, none constructed. A binding two-signal profile prerequisite was recorded because the name is common. Draft staged 2026-09-25. No contact made.
@@ -180,3 +181,31 @@ I'm at Stillman now, Math Finance, class of 2029, so the question is live for me
 
 Kenneth
 ```
+
+## 2026-10-02 — Stillman Exchange feature ask (connect queue, move `exchange_feature`, open_draft) — LIVE VERSION
+
+**Supersedes the 09-08 connection note and the 09-28 email.** Fixed in place; no second draft. The 09-28
+email went to a guessed `first.last@gs.com` address, which this file forbids. It stays unsent and is
+retired. Channel: **LinkedIn connection request with note**, https://www.linkedin.com/in/aidan-a-kelly. Send **2026-10-23 (Fri)**.
+
+> Hey Aidan, you came back to Seton Hall for the April 2025 Buccino alumni panel. I'm a sophomore here, co-VP of the Hall Street Fund, and a Stillman Exchange writer. Could I pitch our editors a profile of your path to Goldman, from a 10-minute call? Totally fine if not.
+>
+> Kenneth Lionel
+
+- **285 characters** (len() on the literal string; limit 300). Gate analyst: **MASS 30 / SIGNAL 64, SEND.**
+- Hook: rung 1, shared affiliation. Seton Hall '24 and he came back for the 2025-04-04 Buccino panel (shu.edu recap, retrieved 2026-09-08). The note asks to *pitch the editors*, which a staff writer can do; it doesn't promise publication.
+- **Seat re-checked 2026-10-02:** a public web-search result for his LinkedIn page (`linkedin.com/in/aidan-a-kelly`) is titled **"Aidan Kelly - Analyst, External Investing Group - Goldman Sachs"**. That is fresher than the 2025 panel page and is the first source that expands "XIG". The note still says only "Goldman", so the acronym question doesn't arise. That result's snippet also mentions a Seton Hall tie. **The two-signal identity check is still binding on send day.**
+- Spacing: Sarah Hart's exchange-feature ask goes out 10-16. This one is a week later, at a different firm, and shares no sentence with it.
+- Follow-up: if he accepts but is silent 21 days after the send, one line; then park until 2027-02.
+
+## 2026-10-04 — VOICE REWRITE. THIS IS THE LIVE SEND. Supersedes every earlier draft in this file and in connect/drafts/2026-10-01.md / 2026-10-02.md.
+
+Why rewritten: the 10-02 send sheet scored 17/20 and lost on voice: every message ended on a soft escape hatch plus "Best regards, Kenneth Lionel", and "10 minutes by phone, Tuesday through Thursday" repeated across the batch. This version drops the escape hatch, signs by channel (chat-register "Kenneth" or nothing in threads Kenneth has already had; no sign-off on connection notes; "Best regards, Kenneth Lionel" only on cold first-touch email), and asks for one specific thing.
+
+LinkedIn connection request with note, no sign-off. **Send Thu 2026-10-22** (moved from 10-23 so it doesn't share a day with Nelson). Required check: profile shows BOTH Seton Hall and Goldman Sachs (common name). The note asks to pitch the editors; it does not promise publication. Don't expand "XIG".
+
+> Hey Aidan, you came back for Seton Hall's April 2025 Buccino alumni panel. I'm a sophomore who writes for the Stillman Exchange and want to pitch our editors a profile of your path to Goldman. Would you sit for a short phone interview? Happy to send the questions first.
+
+- Gate `--level analyst`: MASS 2.5 / SIGNAL 68.8, SEND (2026-10-04). 49 words, 270 characters.
+
+- 2026-10-04 — Voice rewrite written (extro). Nothing sent. After sending: `py -3 bin/network/mark_sent.py aidan-kelly`.

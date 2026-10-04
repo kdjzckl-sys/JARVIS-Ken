@@ -1,0 +1,101 @@
+"""OPC learning layer: deterministic merge step. Class C (no LLM, no network, stdlib only).
+
+Folds every learning/inbox-*.jsonl that hasn't been merged yet into evidence.jsonl, then rebuilds
+LEDGER.md through score.py. Guardrails:
+  - schema check: every row needs h/dir/tier/claim/url, valid enums, and an h in hypotheses.json
+  - dedupe on (h, url); a second clause from the same document gets a #fragment instead of being dropped
+  - KILL-RELEVANT GATE: a row on a kill-relevant hypothesis (see hypotheses.json) whose direction contradicts the
+    hypothesis's current sign is NOT merged automatically. It goes to held.jsonl for ANVIL / Kenneth.
+  - merged.log records each inbox file merged, so a re-run is idempotent
+Usage: python merge.py            (merge everything pending)
+       python merge.py --dry-run  (report only)
+"""
+import glob, json, os, re, subprocess, sys
+from datetime import datetime
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+TIER = {"primary": 1.0, "trade": 0.6, "scraped": 0.3}
+SIGN = {"+": 1, "-": -1, "0": 0}
+DRY = "--dry-run" in sys.argv
+
+
+def jl(path):
+    out = []
+    if os.path.exists(path):
+        for line in open(path, encoding="utf-8"):
+            line = line.strip()
+            if line:
+                try:
+                    out.append(json.loads(line))
+                except ValueError:
+                    pass
+    return out
+
+
+def main():
+    hyps = {h["id"]: h for h in json.load(open(os.path.join(HERE, "hypotheses.json"), encoding="utf-8"))["hypotheses"]}
+    ev = jl(os.path.join(HERE, "evidence.jsonl"))
+    seen = {(r["h"], r["url"]) for r in ev if "h" in r and "url" in r}
+    score = {}
+    for r in ev:
+        if r.get("h") in hyps and r.get("dir") in SIGN and r.get("tier") in TIER:
+            score[r["h"]] = score.get(r["h"], 0) + SIGN[r["dir"]] * TIER[r["tier"]] * (1.0 if r.get("verified") else 0.5)
+    merged_log = os.path.join(HERE, "merged.log")
+    done = set(l.strip() for l in open(merged_log, encoding="utf-8")) if os.path.exists(merged_log) else set()
+
+    added, held, rejected, files = [], [], 0, []
+    for path in sorted(glob.glob(os.path.join(HERE, "inbox-*.jsonl"))):
+        name = os.path.basename(path)
+        if name in done:
+            continue
+        files.append(name)
+        for r in jl(path):
+            ok = (isinstance(r, dict) and r.get("h") in hyps and r.get("dir") in SIGN and r.get("tier") in TIER
+                  and isinstance(r.get("claim"), str) and len(r["claim"]) > 10
+                  and isinstance(r.get("url"), str) and r["url"].startswith("http"))
+            if not ok:
+                rejected += 1
+                continue
+            key = (r["h"], r["url"])
+            if key in seen:
+                m = re.search(r"(?:sec|§|clause|item|section)\s*([\w.]+)", r["claim"], re.I)
+                if not m:
+                    rejected += 1
+                    continue
+                r["url"] = r["url"].split("#")[0] + "#" + m.group(1)
+                key = (r["h"], r["url"])
+                if key in seen:
+                    rejected += 1
+                    continue
+            cur = score.get(r["h"], 0)
+            if hyps[r["h"]].get("kill_relevant") and r["dir"] != "0" and cur != 0 and SIGN[r["dir"]] * cur < 0:
+                r["held_reason"] = f"contradicts kill-relevant {r['h']} (current score {cur:+.2f})"
+                held.append(r)
+            else:
+                added.append(r)
+            seen.add(key)
+
+    stamp = datetime.now().astimezone().isoformat(timespec="seconds")
+    summary = f"{stamp} merge: files={files or 'none'} added={len(added)} held={len(held)} rejected={rejected}"
+    if DRY:
+        print("[dry-run] " + summary)
+        return 0
+    with open(os.path.join(HERE, "evidence.jsonl"), "a", encoding="utf-8", newline="\n") as f:
+        for r in added:
+            f.write(json.dumps(r, ensure_ascii=False) + "\n")
+    if held:
+        with open(os.path.join(HERE, "held.jsonl"), "a", encoding="utf-8", newline="\n") as f:
+            for r in held:
+                f.write(json.dumps(r, ensure_ascii=False) + "\n")
+    with open(merged_log, "a", encoding="utf-8", newline="\n") as f:
+        for n in files:
+            f.write(n + "\n")
+    subprocess.run([sys.executable, os.path.join(HERE, "score.py")], check=False)
+    with open(os.path.join(HERE, "runs.log"), "a", encoding="utf-8", newline="\n") as f:
+        f.write(summary + "\n")
+    print(summary)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -13,7 +13,7 @@ Chief of staff: ultron
 Roster you may delegate to (Agent tool, by these names only): stark, ultron, vision
 Loops owned: ultron (operator ultron); propsignal-enterprise (operator stark); wall-street-os (operator stark)
 Areas: areas/jarvis-ui, areas/jarvis-voice
-Bins: bin/loops, bin/agents, bin/modellab, bin/revolver, bin/tokenlab, bin/slop, bin/style, bin/lib, bin/tests
+Bins: bin/loops, bin/agents, bin/wheel, bin/modellab, bin/revolver, bin/tokenlab, bin/slop, bin/style, bin/lib, bin/tests
 New work lands in: os/forge/
 Front door command: /anvil   Console page: http://127.0.0.1:3001/os/forge
 

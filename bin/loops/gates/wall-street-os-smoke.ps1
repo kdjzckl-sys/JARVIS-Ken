@@ -11,7 +11,7 @@
 #   5. next build green
 #   6. app boots; GET /api/companies paginates (requested pageSize honored)
 #   7. GET /api/health -> ok
-#   8. POST /api/advisory/score returns a financeability score + gate for a sample profile
+#   8. POST /api/advisory/score: 404 while the advisory line is parked, 200 when enabled
 #
 # Security surfaces (SSRF on outbound connectors, OAuth scopes, mailbox draft/send seam,
 # RLS on any Neon/Supabase persist) are ULTRON's audit, not this gate. No real OAuth or
@@ -129,14 +129,22 @@ try {
       else { Fail ("page returned " + $page.rows.Count + " rows, expected 25") }
     } catch { Fail ("/api/companies not built / errored: " + $_.Exception.Message) }
 
-    Step "Capital-advisory financeability score (POST /api/advisory/score)"
+    # Capital advisory is a PARKED line of business (v1 = M&A origination only; flag
+    # WSO_FEATURE_ADVISORY in config/features.ts). 404 = parked as designed, 200 = enabled.
+    # Anything else (5xx, timeout) is a real failure.
+    Step "Capital-advisory route (POST /api/advisory/score): parked 404 or enabled 200"
     try {
       $body = '{"ebitda":6000000,"ebitdaMarginPct":22,"cashConversionPct":85,"debtToEbitda":1.8,"cleanFinancials":true,"equityCushionPct":35,"ebitdaMonthsPositive":30}'
       $adv = Invoke-WebRequest -Uri ($base + "/api/advisory/score") -Method POST -Body $body `
                -ContentType "application/json" -UseBasicParsing -TimeoutSec 30
-      if ($adv.StatusCode -eq 200) { Pass "advisory score route responded 200" }
+      if ($adv.StatusCode -eq 200) { Pass "advisory enabled: score route responded 200" }
       else { Fail ("advisory route returned HTTP " + $adv.StatusCode) }
-    } catch { Fail ("advisory score route not built / errored: " + $_.Exception.Message) }
+    } catch {
+      $code = $null
+      if ($_.Exception.Response) { $code = [int]$_.Exception.Response.StatusCode }
+      if ($code -eq 404) { Pass "advisory parked: route returns 404 as designed" }
+      else { Fail ("advisory score route errored: " + $_.Exception.Message) }
+    }
 
     Step "Login page (GET /login) - auth shell renders with no provider creds"
     try {

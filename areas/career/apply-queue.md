@@ -1,8 +1,8 @@
 ---
 area: career
 owner: hunter
-generated: 2026-09-30
-method: packets extracted VERBATIM from areas/career/roles/ - order and cap produced by bin/career/queue_query.py; the undated section below is produced by bin/career/undated.py. Neither is hand-assembled.
+generated: 2026-10-02
+method: packets extracted VERBATIM from areas/career/roles/ (## Packet section) - order and cap from bin/career/queue_query.py; the undated section is produced by bin/career/undated.py. Neither is hand-assembled.
 cap: 5
 ---
 
@@ -12,354 +12,69 @@ cap: 5
 Kenneth submits every one of these himself. Nothing here has been or will be auto-submitted.
 
 ```queue-manifest
-amex-sophomore-finance-nyc-2027
-point72-national-case-competition
 goldman-sachs-emerging-leaders-series
 bain-consulting-kickstart-2026
 deutsche-bank-early-careers-info-session
+blackstone-future-leaders
+nea-undergraduate-fellowship
 ```
 
 ---
 
-# THE COUNTDOWN - COMPUTED ONCE, TODAY, 2026-09-30
+# THE COUNTDOWN - COMPUTED ONCE, TODAY, 2026-10-02
 
 **Every number below appears exactly once in this file.** Packet headers state the close **date**;
-the duration lives here only (`les-00007`).
+the duration lives here only (`les-00007`). All five close within 14 days.
 
 | # | Item | Closes | Days | Score | Time to submit |
 |---|---|---|---|---|---|
-| **1** | **American Express - 2027 Sophomore Finance, New York** | 2026-09-30 11:55PM ET | **0 - TONIGHT** | 81 | ~20 min |
-| **2** | **Point72 - Academy National Case Competition** | 2026-10-01 | **1** | 84 | ~10 min form (teammates first) |
-| **3** | **Goldman Sachs - 2026 Emerging Leaders Series** | 2026-10-04 11:59pm ET | **4** | 87 | ~25 min |
-| **4** | **Bain & Company - Consulting Kickstart** | 2026-10-05 11:59pm PST | **5** | 79 | ~10 min |
-| **5** | **Deutsche Bank - Early Careers Info Session (10-08 session)** | 2026-10-07 11:59pm EST | **7** | 74 | ~2 min |
+| **1** | **Goldman Sachs - 2026 Emerging Leaders Series** | 2026-10-04 11:59pm ET | **2** | 87 | ~25 min |
+| **2** | **Bain & Company - Consulting Kickstart** | 2026-10-05 11:59pm PST | **3** | 79 | ~10 min |
+| **3** | **Deutsche Bank - Early Careers Info Session (10-08 session)** | 2026-10-07 11:59pm EST | **5** | 74 | ~2 min |
+| **4** | **Blackstone - 2026 US Future Leaders Program** | 2026-10-09 11:59PM EST | **7** | 86 | ~15 min form + ~45 min Pymetrics/digital interview |
+| **5** | **NEA - Undergraduate Fellowship (Spring 2027)** | 2026-10-16 11:59pm PT | **14** | 82 | ~20 min |
 
-**All five re-verified first-party today (2026-09-30):** Amex via the Oracle REST requisition
-(26011904, title "2027 Sophomore Finance", end 2026-10-01T03:55Z = tonight 11:55 PM ET, unchanged);
-Point72 Greenhouse API live, posting still reads *"The deadline for registration is October 1, 2026"*;
-Goldman's own page still reads *"will close on Sunday, October 4 at 11:59pm ET"*; Bain's own page still
-reads *"Submit your application by Monday, October 5th at 11:59pm PST"*; Deutsche Bank's events feed
-still lists the 10-08 session and its registration link returns 200.
+**Total to clear the queue: roughly 2 hours**, and 45 minutes of it is Blackstone's timed assessments,
+which must be *finished* by 10-09, not started. Goldman is first and closes Sunday night.
 
-**Total time to clear the whole queue: ~67 minutes.** Amex dies at 11:55 PM tonight. Point72 dies
-tomorrow and needs teammates before the form - if there is no team by tonight, let it go and say so.
+**All five re-verified first-party today (2026-10-02), every date unchanged:** Goldman's Avature page
+("will close on Sunday, October 4 at 11:59pm ET"), Bain's own page ("Monday, October 5th at 11:59pm PST"),
+Deutsche Bank events feed ("11:59pm EST, October 7th, 2026"), Blackstone Workday req 45140 (canApply true,
+"11:59PM EST on Friday, October 9, 2026"), NEA ("open until Friday, October 16 at 11:59pm PT").
 
 ---
 
-# DID AMEX AND NY FED GET SUBMITTED?
+# OUT OF THE QUEUE TODAY
 
-`applied:` is empty on both. NY Fed closed 2026-09-28 and is recorded as the ninth unactioned
-expiry. **If either was submitted, say so and the file gets corrected** - the board cannot see the
-submit click, and a wrong "expired" is as bad as a wrong deadline.
+**Point72 Academy National Case Competition closed 2026-10-01.** The Greenhouse posting is gone.
+`applied:` is empty, so it records as unactioned **unless you registered a team. If you did, say so.**
+The Amex (09-30) and NY Fed (09-28) `applied:` questions are still open too.
 
 ---
 
 # BUILT THIS PASS
 
-- **NEA Undergraduate Fellowship** - packet drafted, ATS PASS, reviewed, revised. Deadline
-  Friday 2026-10-16. The Airtable form's questions were not read (no browser against application
-  portals); the packet says so at the top and pre-answers the standard set.
-- **Lazard AM - 2027 Portfolio Manager Summer Internship** - packet drafted, ATS PASS, reviewed,
-  revised. Rolling review, names the class of 2029. **Referral path: Albert Savastano (Lazard AM,
-  met in person) - handed to extro as the single ask of this pass.** Undated, so it sits at the top
-  of the undated list below, not in the dated five.
-- **Lazard AM - AI & Data Transformation Intern DEMOTED to watch (80 -> 35).** The full posting reads
-  *"For rising seniors (Class of 2028)"*. Yesterday's gate recorded `stated: none` from a truncated
-  read. The reviewed draft is parked in the role file in case you want to apply regardless.
+- **Kleiner Perkins - 2027 Engineering Fellow** (72, closes 2027-01-31, rolling review, AI FOUNDER, ATS PASS).
+  Fresh-context reviewer ran: all numbers verified; two overreaches fixed. **One gate only you can clear:
+  the posting requires a Bay Area summer.** If that is a no, say so and the file gets killed. Not in the live
+  five: it is fourth-to-last by date. Packet in `areas/career/roles/kleiner-perkins-fellows.md`.
+- **Blackstone packet corrected** (item 4 below): the Auctus bullet said eight systems were shipped "behind"
+  Auctus; the eight include WOW builds and JARVIS. Now "eight working systems to date".
 
 ---
 
 # DEFERRED ABOVE THE CAP
 
-| Role | Closes | Days | Score | Why deferred |
-|---|---|---|---|---|
-| **Blackstone - US Future Leaders** | 2026-10-09 | 9 | 86 | Sixth by date. **Its work is not deferrable** - Pymetrics + a digital interview must be complete by the deadline (~45 min timed). Packet finished at `areas/career/roles/blackstone-future-leaders.md`. Start the assessments this week, whatever the cap says. |
-| **NEA - Undergraduate Fellowship (Spring 2027)** | 2026-10-16 | 16 | 82 | Seventh by date. **Packet now finished** at `areas/career/roles/nea-undergraduate-fellowship.md`. Enters the queue when Amex and Point72 clear tomorrow. |
-| **Evercore ISI - Equities S&T Summer 2028** | 2026-11-15 | 46 | 90 | Enters as the October items clear. Re-verify tal.net in a browser first. |
-| **Evercore - M&A Summer Analyst 2028** | 2026-11-15 | 46 | 88 | Same. |
+| Role | Closes | Score | Why deferred |
+|---|---|---|---|
+| **PGIM - 2027 Public and Private Credit, Sophomore Externship** | 2026-10-19 | 87 | Sixth by date, re-verified today (canApply true). Enters the moment Goldman clears on Monday. Packet ready in its role file. |
+| **Evercore ISI - Equities S&T Summer 2028** | 2026-11-15 | 90 | Re-verify tal.net in a browser first. |
+| **Evercore - M&A Summer Analyst 2028** | 2026-11-15 | 88 | Same. |
+| **Kleiner Perkins - 2027 Engineering Fellow** | 2027-01-31 | 72 | Rolling review; blocked on your Bay Area decision. |
 
 ---
 
-# 1. American Express - 2027 Sophomore Finance, New York
-
-*Packet reproduced verbatim from `areas/career/roles/amex-sophomore-finance-nyc-2027.md`. The days-remaining for this item are in the countdown table above and nowhere else.*
-
-**Employer:** American Express · **Role:** Campus Undergraduate Summer Internship Program - 2027
-Sophomore Finance, Finance - New York, NY · **Closes 2026-09-30, 11:55PM ET** ·
-**Time to submit: ~20 minutes** — account creation on the Amex careers portal (~5 min), resume
-upload, the standard profile fields, and the answers below, which are already written.
-
-**Apply at:** https://aexp.eightfold.ai/careers/job?domain=aexp.com&pid=26011904
-
-**Requisition 26011904** — confirm the title reads **"2027 Sophomore Finance"** before submitting.
-**If it reads "2027 Finance" without the word Sophomore, it is the sibling requisition, it closes
-the same night, and he is not eligible for it.**
-
-**CV to attach: `Lionel, Kenneth Resume - FINANCE.pdf`** from
-`C:\Users\lionelke\Downloads\resume-2026-08\`.
-**ATS: PASS 2026-09-19, exit 0** — all five hard checks green (text layer 5,019 chars over 1 page;
-name, email, phone and LinkedIn all parser-readable; section structure intact). **Keyword coverage
-40.0% of the top-30 posting terms**, covering `finance`, `services finance`, `business`, `global`,
-`data`, `financial`, `analysis`, `skills`. **No keyword was added.** Coverage is a report, not an
-instruction.
-
-**This is a cold application.** No American Express contact exists in `areas/network/contacts/`.
-There is no referral to chase and no warm path to wait for — it stands on the resume and the
-answers.
-
-### Two form fields worth pre-answering, because they are quick and the posting flags them
-
-- **Work authorization.** The posting states: *"Employment eligibility to work with American
-  Express in the United States is required as the company will not pursue visa sponsorship for
-  these positions."* He is a **US citizen or permanent resident and requires no sponsorship, now or
-  in the future** (`profile.yml`). Answer both parts of the standard question accordingly.
-- **Location.** The role is **onsite in New York, NY**. He is in **Hoboken, NJ** — one PATH stop.
-  If the form asks about relocation or commute, there is nothing to negotiate.
-
-### Tailored resume bullets
-
-Drawn only from `bin/resume/content.py`. Every number traces to that file.
-
-- **Screened 300+ lower middle-market targets** across manufacturing, automotive, transportation
-  and legacy industrials as an Investment Banking Intern at Acquisition Network — working through
-  CIMs, P&Ls and full financial statements to assess business quality, earnings durability,
-  customer concentration and acquisition fit; **advanced 100+ to the pre-LOI stage** by
-  synthesizing diligence findings and prioritizing the pipeline against mandate criteria.
-- **Co-Vice President, Hall Street Fund** (student-managed investment fund) — **oversee the fund's
-  pitch process and general-meeting programming, interview incoming analysts alongside the
-  Presidents, and run its speaker events, office visits and networking nights**; produce
-  healthcare-sector equity research and **authored the thesis behind a 200-share allocation to
-  Merck & Co.**
-- **Staff Writer, Stillman Exchange** — publish weekly equity and macro research on rate decisions,
-  earnings and policy, written for a general student readership rather than for specialists.
-- **Point72 Case Study (Oct 2025)** — built a three-statement model, DCF and comparable company
-  analysis on Li Auto Inc. in a **four-person team** and delivered a Buy-rated pitch.
-- **Founder, Auctus Systems & Ops** — architected and shipped the outbound system on **Next.js,
-  Node and Postgres**, a multi-agent sourcing, verification and routing pipeline that has produced
-  **970+ verified NJ/NY targets**; **built a deterministic evidence gate that scores and filters
-  every lead before it can be contacted.**
-- **BS Mathematical Finance, Seton Hall University** (Stillman School of Business), GPA
-  **3.9/4.0**, expected **May 2029**. **Technical: Excel, Python, financial statement analysis,
-  valuation (DCF, comps, precedent transactions), three-statement modeling.**
-
-### Statement of interest / "Why American Express Finance?" (~205 words — ready to paste)
-
-> American Express is one of the few large financial institutions that is simultaneously the
-> issuer, the network and the acquirer. That closed-loop structure is the reason a line item like
-> Global Merchant and Network Finance exists on this posting and has no clean equivalent at a bank
-> that only issues cards — and it is why the Finance organization here has to understand both sides
-> of every transaction it reports on. That is a more interesting problem than the one I expected to
-> find when I started reading.
->
-> My own work has been the small version of it. As an investment banking intern at Acquisition
-> Network I screened over 300 lower middle-market companies through CIMs, P&Ls and full financial
-> statements and moved more than 100 to pre-LOI — deciding on incomplete information whether a
-> business's earnings would hold. At the Hall Street Fund I am Co-Vice President: I run the pitch
-> process, produce healthcare-sector equity research, and wrote the thesis behind our 200-share
-> Merck position, then defended it to the investment committee. I write a weekly markets column for
-> the Stillman Exchange, which is where I learned to make a number mean something to someone who
-> does not already care.
->
-> What I have not had is a finance function at this scale to be measured against.
-
-### Short-answer bank
-
-**"Which functional area interests you most, and why?"**
-> **Corporate Planning & Analysis first, Global Merchant and Network Finance second.** CP&A is the
-> closest thing in the organization to the work I already do badly and want to do well: take an
-> uncertain forward picture, put a number on it, and be accountable when the number moves. My deal
-> screening at Acquisition Network was that question asked about someone else's company — will this
-> earn what it says it will earn — and my equity work at the Hall Street Fund is the same question
-> asked about a public one. Global Merchant and Network Finance interests me for the opposite
-> reason: the merchant side of a closed-loop network is the part of Amex I understand least, and I
-> would rather spend a summer somewhere I have no existing opinions to defend.
-
-**"Tell us about a time you analyzed data and drove a recommendation."**
-> The Merck thesis at the Hall Street Fund. I cover healthcare, and the work was to decide whether
-> the earnings base was durable enough to own through a patent cliff that everyone already knew
-> about — which meant the public argument was priced and the question was whether the pipeline and
-> the balance sheet covered the gap. I built the view from company filings, sell-side estimates and
-> macro data, wrote it up, and recommended the position. Then I had to defend it to the investment
-> committee, which is the part that actually teaches you something: the first two objections were
-> ones I had considered, and the third was not. The fund took a 200-share allocation. I still track
-> what would make me wrong on it.
-
-**"Tell us about something you built."**
-> The outbound engine behind my consultancy, Auctus Systems & Ops — a multi-agent sourcing,
-> verification and routing pipeline on Next.js, Node and Postgres. It has produced over 970
-> verified NJ/NY targets. The part I am proud of is a deterministic evidence gate that scores and
-> filters every lead before it can be contacted, because my early lists were full of records that
-> looked right and were not. I would rather have a smaller set I trust than a large one I do not.
-> **Worth being straight about if you ask the obvious follow-up: I built the pipeline well ahead of
-> working it, so the contact volume behind those 970 is small.** Building the controls first was
-> the deliberate choice and I would make it again — but the number is a pipeline number, not a
-> sales number.
-
-**"Tell us about working on a team."**
-> The Point72 case study last October — four of us, a three-statement model, a DCF, comps and a
-> Buy-rated pitch on Li Auto. Four people modeling one company generates more version conflicts
-> than insight unless somebody owns the assumptions, so we fixed the driver set first and argued
-> about it once rather than continuously. At the Hall Street Fund the team problem is different and
-> harder: as Co-Vice President I run the pitch process and interview incoming analysts alongside
-> the Presidents, and the job is making sure an idea has been tested before it reaches the
-> committee — which usually means telling someone their thesis is not ready yet, without costing
-> them the willingness to bring the next one.
-
-**"What is a weakness?"**
-> I default to building a system when the problem only needed a decision. With the Auctus pipeline
-> that instinct was right; I have also spent a weekend automating something I was going to do four
-> times. What I have learned to ask is whether the thing will recur — if it will not, I should just
-> do it and move on. I am better at this than I was six months ago and it is still the first place
-> my attention goes.
-
-### What's missing — Kenneth must supply
-
-1. **An American Express candidate account.** Hunter does not create accounts, ever. **He creates
-   it; he submits.**
-2. **Confirm the requisition reads 26011904 / "2027 Sophomore Finance"** at the moment of
-   submission.
-3. **Whether the form asks for a transcript.** Not visible in the requisition record. Have the
-   Seton Hall unofficial PDF (3.9) ready before starting — it is three minutes and it unblocks
-   three other items on this board too.
-4. **Any self-identification / EEO fields.** `profile.yml` marks these `kenneth_only`. Automation
-   never answers them and neither does this packet.
-
----
-
-# 2. Point72 - Academy National Case Competition
-
-*Packet reproduced verbatim from `areas/career/roles/point72-national-case-competition.md`. The days-remaining for this item are in the countdown table above and nowhere else.*
-
-**Employer:** Point72 Asset Management, L.P. · **Role:** 2026 Point72 Academy National Case
-Competition - US · **Registration closes 2026-10-01** ·
-**Time to submit: ~10 minutes for the form. The teammates are the real work and they are not a
-ten-minute task.**
-
-**Register at:** https://job-boards.greenhouse.io/point72/jobs/8726366002
-
-**CV to attach: `Lionel, Kenneth Resume - BUYSIDE-SELLSIDE.pdf`.** **ATS: PASS 2026-09-19, exit 0** — all
-five hard checks green (text layer 5,204 chars/1 page; name, email, phone, LinkedIn
-parser-readable). Keyword coverage 16.7%; the misses are a mix of HTML artifacts (`nbsp`), dates,
-proper nouns, and **generic competition vocabulary (`case competition`, `presentation`, `submit`,
-`teams`) that is genuinely absent from the resume.** **No keyword added** — this is a registration
-form for a team event, not an ATS-screened job application, so coverage carries little weight here.
-
-**Eligibility, verbatim from the posting retrieved 2026-09-19:** *"All team members must be in
-their first or second year of university (no third-year or higher students are eligible)"* and
-*"Students graduating outside the December 2028–July 2030 eligibility window are not eligible."*
-**He is a second-year graduating May 2029. Both gates clear.**
-
-> ### 🔴 THE ONE RULE THAT CAN DISQUALIFY THE WORK ITSELF, AND IT IS STATED TWICE
-> Verbatim: *"develop an investment thesis using **publicly available sources only**"* — and again
-> in the prep section, *"develop your investment thesis using publicly available sources only."*
->
-> **Tell all three teammates this before anyone opens a terminal.** No paid data vendors, no
-> licensed screens, no scraped private sources, nothing from an employer's internal systems.
-> Filings, transcripts, press, and public market data.
->
-> **This is not in tension with the AI permission.** The posting separately says *"You're
-> encouraged to use AI thoughtfully to support your research and analysis"* — AI applied to public
-> sources is explicitly invited. **AI is a tool here; the sources are the rule.**
-
-### ⭐ STEP ONE, AND IT IS THE ONLY STEP WITH A LEAD TIME: FIND 1–3 TEAMMATES
-
-**Requirement, verbatim: *"Form a team of two to four students from the same U.S. university. All
-team members must be in their first or second year."*** They must also *"remain enrolled there
-throughout the competition"* — that obligation runs through **November 13**, not just to
-registration.
-
-The obvious pool is the **Hall Street Fund**, where he is **Co-Vice President** — he interviews
-incoming analysts alongside the Presidents, so he already knows the underclassmen and has a
-standing reason to ask them. **This is not networking; it is asking three people he sees weekly.**
-
-**The ask, if you want it written:** hunter does not draft messages to humans — that is extro's
-lane. But this is three sentences to people you already know, so just say it: *Point72 is running a
-case competition for first- and second-years, registration closes October 1, the case is assigned
-October 2 and due October 12, finals are in New York with travel covered, and the prizes are
-scholarships plus an accelerated interview process. Want in?*
-
-### ⚠ DECIDE THE CAPTAIN BEFORE YOU OPEN THE FORM — IT IS A SINGLE POINT OF FAILURE
-
-Verbatim: *"Choose a team captain and a team name. The team captain will be responsible for
-submitting one application on behalf of the team and upload a resume for each member."* And:
-*"On October 2, 2026, team captains will receive the case assignment and submission instructions."*
-
-**One person registers for everyone, and the case assignment arrives in that one person's inbox on
-October 2.** Decide who it is, and **decide which address he monitors daily** — a case assignment
-sitting unread in a school inbox over a weekend costs the team two of its ten days.
-
-### Registration form — what it will ask
-
-Team name · the captain · each member's name, school and year · **a resume for each member.**
-**Have all three teammates' graduation dates before you open the form** — every one must sit inside
-December 2028–July 2030 or the team is disqualified, and finding that out on October 1 is the
-failure mode.
-
-> **The posting does not ask for a transcript.** Earlier board notes flagged one as a captain
-> requirement; the text retrieved 2026-09-19 asks only for resumes. **Do not let the transcript gap
-> block this registration.**
-
-### What he actually brings to the team — and what the competition does NOT let him choose
-
-**The company is assigned, not chosen.** Verbatim: *"Research a company selected by Point72"*, and
-the case arrives October 2. **Any plan that depends on picking a name he already follows is void** —
-he will get ten days on a company he may never have read about.
-
-That makes the transferable advantage process, not coverage:
-
-- **He has built this exact deliverable before.** The Li Auto case study (October 2025) was a
-  three-statement model, a DCF, comps and a Buy-rated pitch in a four-person team. **He knows the
-  shape of the artifact and how four people divide it** — which is worth more than sector knowledge
-  when the sector is assigned.
-- **He writes to a weekly deadline** at the Stillman Exchange and defends views against committee
-  challenge at the Hall Street Fund. **A ten-day turnaround is a scheduling problem and he has the
-  reps.**
-- **Lead the thesis with what would make you wrong.** On an assigned company every team will have
-  the same public filings and a similar model. **A named kill condition is the cheapest available
-  differentiator**, and it is the one thing a room of investors will actually engage with.
-
-### The commitment, stated honestly before he registers
-
-This is a six-week obligation for four people: case assigned **Oct 2**, presentation due **Oct 12**,
-finalists announced **Oct 26**, final deck due **Nov 9**, finals in New York **Nov 12–13** — with
-*"each team member must have a speaking role in the final presentation"* and *"teams with absent
-members may be disqualified."* Point72 *"will cover travel and accommodation expenses **within
-reason**."*
-
-### Referral path — none, and the CRM entry is not one
-
-**`areas/network/contacts/reha-tutuncu.md`** (Head of Portfolio Research, Point72) exists in the
-CRM, but it is `status: cold`, `entry: sourced`, with no recorded contact and an email the file
-itself flags as an unverified hypothesis. **That is a sourced name, not a relationship, and there
-is nothing to refer into anyway** — this is an open registration, not a screened application.
-
-### Open question worth one email, not a blocker
-
-The competition posting states the eligibility window as **December 2028 – July 2030**; the sibling
-Coffee Chats posting states **December 2028 – July 2029**. Kenneth (May 2029) clears both, so this
-does not affect him — but if a prospective teammate graduates in late 2029 or 2030, **ask
-`AcademyRecruiting@point72.com`**, the address the posting provides, rather than guessing.
-
-### What's missing — you must supply
-
-1. **Two or three Seton Hall teammates, first- or second-year.** Nothing else in this packet
-   matters until this exists. **Start today, not in late September.**
-2. **Their graduation dates**, confirmed against the Dec 2028–Jul 2030 window.
-3. **The captain decision and the inbox that gets monitored on October 2.**
-4. **October 2–12 capacity, and November 12–13 availability.** The case turnaround is ten days and
-   lands mid-semester; the finals are two weekdays in New York. This is a real commitment for four
-   people, not just for him.
-
-### Also worth ten minutes, same firm, no queue slot
-
-**Point72 Academy Coffee Chats — Class of 2029.** Registration:
-https://job-boards.greenhouse.io/point72/jobs/8730093002 — no deadline, concluding by year end.
-**Point72 says explicitly it is not a job application and not an interview.** Register anyway; it
-is a form and a conversation.
-
----
-
-# 3. Goldman Sachs - 2026 Emerging Leaders Series
+# 1. Goldman Sachs - 2026 Emerging Leaders Series
 
 *Packet reproduced verbatim from `areas/career/roles/goldman-sachs-emerging-leaders-series.md`. The days-remaining for this item are in the countdown table above and nowhere else.*
 
@@ -504,7 +219,7 @@ it can be closed truthfully.**
 
 ---
 
-# 4. Bain & Company - Consulting Kickstart
+# 2. Bain & Company - Consulting Kickstart
 
 *Packet reproduced verbatim from `areas/career/roles/bain-consulting-kickstart-2026.md`. The days-remaining for this item are in the countdown table above and nowhere else.*
 
@@ -595,7 +310,7 @@ If the portal asks for a short background summary rather than a file. All from t
 
 ---
 
-# 5. Deutsche Bank - Early Careers Info Session (10-08 session)
+# 3. Deutsche Bank - Early Careers Info Session (10-08 session)
 
 *Packet reproduced verbatim from `areas/career/roles/deutsche-bank-early-careers-info-session.md`. The days-remaining for this item are in the countdown table above and nowhere else.*
 
@@ -647,11 +362,220 @@ no transcript, no portfolio link. **This is a two-minute form with zero blockers
 
 ---
 
+# 4. Blackstone - 2026 US Future Leaders Program
+
+*Packet reproduced verbatim from `areas/career/roles/blackstone-future-leaders.md`. The days-remaining for this item are in the countdown table above and nowhere else.*
+
+**Employer:** Blackstone Inc. · **Role:** 2026 Blackstone US Future Leaders Program ·
+**Closes 2026-10-09, 11:59PM EST** · **Time to submit: ~35 minutes of writing, plus ~45 minutes
+of assessments that cannot be done in the same sitting — see the box.**
+
+**Apply at:**
+https://blackstone.wd1.myworkdayjobs.com/Blackstone_Campus_Careers/job/New-York/XMLNAME-2026-Blackstone-US-Future-Leaders-Program_45140
+
+**CV to attach: `Lionel, Kenneth Resume - S&T.pdf`** from
+`C:\Users\lionelke\Downloads\resume-2026-08\`. **ATS: PASS 2026-09-19, exit 0** — all five hard
+checks green (text layer 5,179 chars/1 page; name, email, phone, LinkedIn all parser-readable).
+
+> **⚠ The keyword report on this one is NOT all noise, and the posting says why.** Blackstone
+> states in the requisition: *"Please note that we use an AI resume screening tool to help with the
+> initial review of applications."* Coverage is **13.3%**, and while most misses are proper nouns
+> (`blackstone`, `future leaders`) or boilerplate (`duties responsibilities`, `status`), **four are
+> substantive: `alternative asset`, `asset manager`, `blackstone funds`, `marketing`.** Those are
+> the firm's own self-description. **They are still not being added to the resume, because he has
+> never worked in alternatives and writing the words onto the page to satisfy a parser is
+> fabrication under ROLE-SPEC.** The gap is closed below, in the answers, where it can be closed
+> truthfully — the "why financial services" answer now names credit and private equity explicitly.
+
+**Eligibility, verbatim from the requisition retrieved 2026-09-19:** *"Blackstone's Future Leaders
+Program is open to current sophomores graduating between Fall 2028 – Spring 2029"* and
+*"Anticipated graduation date: Fall 2028 – Spring 2029."* **He is a current sophomore graduating
+May 2029. This programme names his class in its own eligibility line.**
+
+> ### ⚠ START THIS BEFORE YOU NEED TO. THE DEADLINE IS NOT THE WORK.
+> Verbatim from the posting: *"Complete all steps in the application process, inclusive of
+> Pymetrics Games and Digital Interview by the application deadline"* and *"your application is
+> not considered complete until all steps above have been actioned."*
+> **Pymetrics is ~25–30 minutes of timed cognitive games; the digital interview is recorded video
+> responses. Neither can be rushed on the last evening**, and a Workday application sitting
+> incomplete at 11:59PM on October 9 is the same as not applying.
+> **Do the written part this week and the assessments the week after.**
+
+### Resume bullets — use as-is
+
+- **Co-Vice President, Hall Street Fund** (student-managed investment fund) — oversee the fund's
+  pitch process and general-meeting programming, and interview incoming analysts alongside the
+  Presidents; produce healthcare-sector equity research and **authored the thesis behind a
+  200-share allocation to Merck & Co.**
+- **Investment Banking Intern — Deal Sourcing, Acquisition Network** — **screened 300+ lower
+  middle-market targets** across manufacturing, automotive, transportation and legacy industrials
+  via CIMs, P&Ls and full financial statements; **advanced 100+ to the pre-LOI stage.**
+- **Point72 Case Study (Oct 2025)** — built a three-statement model, DCF and comparable company
+  analysis on Li Auto Inc. in a four-person team and delivered a Buy-rated pitch.
+- **Founder, Auctus Systems & Ops** — AI implementation consultancy for NJ/NY small and
+  mid-market businesses; architected and shipped the outbound system end to end
+  (**970+ verified targets**); has shipped eight working systems to date, including an M&A
+  deal-origination platform and a client portal with Stripe billing.
+- **BS Mathematical Finance, Seton Hall University**, GPA **3.9/4.0**, expected **May 2029** —
+  current sophomore.
+
+### "Why are you interested in financial services?" — paste
+
+> Because I have spent the last year doing two versions of the same work and I want to do the
+> harder one. At Acquisition Network I screened over 300 lower middle-market companies through
+> CIMs, P&Ls and full financials and moved 100-plus to pre-LOI — deciding, fast and on incomplete
+> information, whether a business's earnings would hold. At the Hall Street Fund I produce
+> healthcare-sector equity research and wrote the thesis behind our 200-share Merck position, then
+> defended it to the investment committee.
+>
+> Those two taught me I like the judgment part more than the building part, which surprised me,
+> because I also run an AI consultancy and I am reasonably good at that. The difference is that in
+> my own company I decide what "right" means. In markets, someone else already decided, and you
+> find out.
+>
+> What draws me to Blackstone specifically is that the judgment call is made on assets that do not
+> reprice every day. In credit and in private equity you underwrite a business, you are illiquid
+> for years, and you cannot be rescued by the tape being kind to you — which means the diligence
+> has to carry the whole weight. I have only ever done that on lower middle-market companies where
+> being wrong cost an hour. I want to see it done where being wrong costs real money.
+
+### "Tell us about yourself" / the video interview — the spine, don't memorise it
+
+> Three things, and I would keep them in this order.
+>
+> **One: I am a Mathematical Finance sophomore at Seton Hall with a 3.9, and I have been on both
+> sides of a deal this year.** Deal sourcing at Acquisition Network — over 300 companies screened,
+> 100-plus to pre-LOI. Equity research at our student-managed fund, where I wrote the Merck thesis
+> and defended it to the investment committee.
+>
+> **Two: I run two companies, and the relevant part is what building one taught me about evidence.**
+> Auctus is an AI implementation consultancy. I built its outbound engine myself — over 970 verified
+> targets — and the piece I care about is the gate that scores and filters every record before
+> anyone may contact it. I built that because my early lists were full of entries that looked right
+> and were not. I would rather have a smaller set I trust than a large one I do not.
+>
+> **Three: what I do not have.** I have never seen institutional underwriting up close. My feedback
+> loops are all long and all my own — my consulting work tells me whether I was right in a quarter,
+> my equity thesis in years. I want to be somewhere the standard is not mine.
+
+### The video-interview note — ⭐ read this before recording
+
+**Answer as a sophomore who has done unusual things, not as an executive.** The failure mode on a
+recorded interview is over-polish: rehearsed cadence reads as coached, and the whole point of your
+profile is that it is not the standard one. **Say "I built" in plain past tense and stop talking.**
+Two takes maximum — the third is always worse.
+
+**One thing to have ready, because the programme is three days of exposure to Blackstone's
+businesses:** be able to name which of them you want to see and why. Real estate, private equity,
+credit, infrastructure, life sciences, growth, secondaries, hedge fund solutions. **"Credit,
+because underwriting downside is the part I have actually practised" is a better answer than any
+version of "all of them."**
+
+### Referral path — read this honestly, it is NOT a warm intro
+
+The CRM holds two Blackstone names: **`areas/network/contacts/ben-steiner.md`** (Principal) and
+**`areas/network/contacts/mark-janiak.md`** (AVP). **Neither is a referral path today.** Both are
+`status: cold`, `entry: sourced`, with no email, no LinkedIn URL, no recorded contact and
+`last_touch` empty; mark-janiak's `planned_first_touch` is **2026-12-10**, which is two months
+after this deadline and a week after the programme itself ends.
+
+> **They are sourced names, not relationships. This application goes in cold and should be written
+> to stand on its own.** Warming either of them is extro's lane and a separate clock.
+
+### What's missing — you must supply
+
+1. **A Workday account.** Hunter does not create accounts, ever. **You create it; you submit.**
+2. **The Pymetrics + Digital Interview time.** See the box above. **This is the real cost of this
+   application and it is not writing.**
+3. **December 1–3 availability, in its entirety.** Verbatim: *"Available to attend the program in
+   New York in its entirety from Tuesday, December 1 through Thursday, December 3."* Check it
+   against finals **before** you apply, not after.
+
+---
+
+# 5. NEA - Undergraduate Fellowship (Spring 2027)
+
+*Packet reproduced verbatim from `areas/career/roles/nea-undergraduate-fellowship.md`. The days-remaining for this item are in the countdown table above and nowhere else.*
+
+**Employer:** New Enterprise Associates (NEA) · **Role:** NEA Undergraduate Fellowship (2027 cohort, spring semester) ·
+**Closes 2026-10-16, 11:59pm PT** · **Time to submit: ~20 minutes** once you have the form open -
+the answers below are written; the form itself has not been read.
+
+**Apply at:** https://airtable.com/appZW1wQIX9ki0dUE/pagtT0idgPmbZyNSY/form (the "Apply here" link on neafellowship.com).
+
+> **The form's questions were NOT read by hunter** - it is a JavaScript-rendered Airtable form and
+> hunter does not drive a browser against application portals. The answers below cover the
+> questions a venture fellowship form almost always asks. **Open the form first, spend one minute
+> reading its questions, and paste the matching answers.** If it asks something not covered here,
+> that is the only writing left.
+
+**CV to attach: `Lionel, Kenneth Resume - AI FOUNDER.pdf`** from `C:\Users\lionelke\Downloads\resume-2026-08\`.
+**ATS: PASS 2026-09-30, exit 0 - all five hard checks green (text layer 5,562 chars, 1 page, contact fields readable). Keyword coverage 6.7% - meaningless here: the only first-party text is a marketing homepage and FAQ ("fellows faq", "friday october"), not a job description. No keyword added.**
+
+**Referral path:** none in CRM - `areas/network/contacts/` has no NEA or New Enterprise Associates
+contact. Cold application.
+
+### The strategy, in one line
+
+NEA says it wants *"students who are involved in their campus venture and entrepreneurship
+ecosystem or who have backgrounds in engineering, product, or design."* **He is both halves of
+that "or".** Lead with the two companies and what he shipped; the fund work proves he can think
+like an investor.
+
+### Resume bullets - use as-is (all on the attached page)
+
+- Founded Auctus Systems & Ops (Jan 2026), an AI implementation consultancy building custom software, automations and agent systems for operators across M&A, real estate, capital markets and consumer products.
+- Shipped 8 working systems, including an M&A deal-origination platform, a real-estate distress-scoring engine and a client portal with Stripe billing, on Node, Python and Postgres.
+- Founded Alt. Ego, a consumer identity-intelligence platform targeting a 2026 beta; own product strategy and go-to-market, and shipped a V1 web app whose LLM mentor schedules focus blocks and regenerates a user's weekly plan.
+- Co-Vice President of the Hall Street Fund, Seton Hall's student-managed investment fund; run its speaker events, office visits and networking nights and authored the thesis behind a 200-share Merck allocation.
+- Screened 300+ lower middle-market companies at Acquisition Network through CIMs and full financials; advanced 100+ to pre-LOI.
+
+### Statement of interest - paste if the form asks "why NEA / why this fellowship" (~200 words)
+
+I run two companies and co-lead a student investment fund, and the fellowship is the chance to see the decision from the investor's side of the table.
+
+Auctus Systems & Ops is an AI implementation consultancy; I have shipped 8 working systems for it, including an M&A deal-origination platform and a multi-agent pipeline that has produced 970+ verified targets. Alt. Ego is a consumer identity-intelligence platform I am taking to a beta this year. Building both has taught me how long it takes to find a first customer, and how easy it is to mistake a busy pipeline for a real one.
+
+NEA invests across technology and healthcare, from seed to IPO. I build in the first and research the second: as Co-Vice President of the Hall Street Fund, Seton Hall's student-managed fund, I wrote the healthcare thesis behind the fund's 200-share Merck position. The market map is where I would put both to work. I would start with AI tooling for lower middle-market operators and deal origination - the market I sell into at Auctus, and the one I saw from the buy side screening 300+ companies at Acquisition Network.
+
+I study Mathematical Finance at Seton Hall and graduate in 2029.
+
+Kenneth Lionel
+
+### Short-answer bank - paste the ones the form asks
+
+**Tell us about something you have built.**
+The outbound engine behind Auctus. It is a multi-agent pipeline that sources prospects, verifies each record, and routes it to an outreach channel. The core is a deterministic evidence gate every record must pass before anyone can contact it, because a pipeline that looks full but is wrong costs more than an empty one. It has produced 970+ verified targets and moved 210+ into active outreach, on Next.js, Node and Postgres.
+
+**Describe your involvement in the venture / entrepreneurship ecosystem.**
+I founded two companies in January 2026: Auctus Systems & Ops, an AI implementation consultancy, and Alt. Ego, a consumer platform heading to beta. On campus I am Co-Vice President of the Hall Street Fund, where I run the speaker events, office visits and networking nights that bring practitioners to Seton Hall, and I work as a business analyst with Consult Your Community - the client work that led directly to founding Auctus. [Kenneth: if you are part of any Seton Hall founder or entrepreneurship programme, add one line here. NEA's first criterion is campus venture involvement and this answer is thin on it.]
+
+**What is a market or company you would invest in, and why?**
+[Kenneth: pick ONE company you would defend in an interview and write this yourself - hunter will not state facts about a startup it has not verified.] A market thesis you can defend from your own work, if the form allows it: AI-assisted deal origination for the lower middle market. At Acquisition Network I screened 300+ lower middle-market companies from CIMs, and most of the work was sorting, not judging - exactly the part software can take over. Tools that do that sorting well could sit in front of search funds and independent sponsors, and that is also the market map I would build first.
+
+**Why you / what would you contribute?**
+A builder's read in founder meetings. I have shipped 8 systems for my consultancy and I am still closing the gap between a working demo and a product someone depends on, so I know what to ask about it. Add the diligence habit from screening 300+ companies at an M&A sourcing firm, and a healthcare equity thesis from the student fund for NEA's other half.
+
+**Hours / availability.**
+The fellowship is about one day per week, remote. [Kenneth: confirm the honest number of hours you can give in the spring alongside both companies and your courses.]
+
+**Sector for your market map (the fellowship's core deliverable).**
+AI tooling for lower middle-market operations and deal origination. It is the market I sell into at Auctus, and I have seen its buyers from the other side at Acquisition Network.
+
+### What's missing - you must supply
+
+- **Read the Airtable form's questions first** - not captured by hunter.
+- **The company pick** for the "what would you invest in" question, in your own words.
+- **Honest spring hours** number.
+- **LinkedIn / GitHub / personal site** links if the form asks.
+
+---
+
 <!-- UNDATED-SURFACE:START -->
 
-# THE UNDATED QUALIFIERS — 20 roles the deadline sort CANNOT see
+# THE UNDATED QUALIFIERS — 19 roles the deadline sort CANNOT see
 
-*Generated by `bin/career/undated.py` (Class C, deterministic, $0) — 2026-09-30.*
+*Generated by `bin/career/undated.py` (Class C, deterministic, $0) — 2026-10-02.*
 
 **These are NOT queue items and they do not count against the cap of five.** Every row is
 `status: open`, scores **≥70**, and publishes **no close date**, so `queue_query.py` — which
@@ -669,28 +593,27 @@ dangerous row**, and the sort says so.
 
 | # | Score | Stale | Employer — role | Lane | Closes | Packet | Resume |
 |---|---|---|---|---|---|---|---|
-| 1 | **91** | 8d | Quadrillion Labs — Software Engineering Intern (Summer 2027) | `ai` | (empty) | ✅ ready | AI FOUNDER |
-| 2 | **87** | 8d | PGIM (the asset management business of Prudential Financial, Inc.) — PGIM: 20… | `s-and-t` | rolling | ✅ ready | BUYSIDE-SELLSIDE |
-| 3 | **85** | 0d | Point72 Asset Management, L.P. — Point72 Academy Coffee Chats — Class of 2029… | `s-and-t` | (empty) | ✅ ready | BUYSIDE-SELLSIDE |
-| 4 | **84** | 8d | Garda Capital Partners — Trading Analyst Intern, Rates | `s-and-t` | rolling | ✅ ready | BUYSIDE-SELLSIDE |
-| 5 | **83** | 8d | PGIM Real Estate (a business of PGIM / Prudential Financial, Inc.) — PGIM: 20… | `pe-vc` | rolling | ✅ ready | BUYSIDE-SELLSIDE |
-| 6 | **83** | 1d | Susquehanna International Group (SIG) — Discovery Program: Capital Markets (O… | `s-and-t` | (empty) | **none** | S&T |
-| 7 | **82** | 8d | Garda Capital Partners — Trading Analyst Intern, Credit | `s-and-t` | rolling | ✅ ready | BUYSIDE-SELLSIDE |
-| 8 | **82** | 1d | T. Rowe Price — Equity Research Internship Opportunity - Summer 2027 | `s-and-t` | (empty) | **none** | BUYSIDE-SELLSIDE |
-| 9 | **82** | 1d | Verition Fund Management LLC — 2027 Investment Internship (US) | `s-and-t` | (empty) | **none** | BUYSIDE-SELLSIDE |
-| 10 | **82** | 0d | Lazard Asset Management LLC — 2027 Portfolio Manager Summer Internship | `s-and-t` | rolling | ✅ ready | BUYSIDE-SELLSIDE |
-| 11 | **81** | 8d | Mercatus Center at George Mason University — Emergent Ventures | `founder-edge` | (empty) | ✅ ready | AI FOUNDER |
-| 12 | **80** | 8d | HOF Capital — Venture Capital Investment Intern Fall 2026 | `pe-vc` | rolling | ✅ ready | AI FOUNDER |
-| 13 | **78** | 8d | Simular — GTM Intern, Growth Operations | `sales` | (empty) | ✅ ready | SALES |
-| 14 | **75** | 8d | Contrary (Contrary Capital) — Venture Partner | `pe-vc` | (empty) | ✅ ready | AI FOUNDER |
-| 15 | **74** | 8d | Revise Robotics — Business Development Intern – Summer/Fall 2026 | `sales` | (empty) | ✅ ready | SALES |
-| 16 | **74** | 0d | Rilla — Generalist Intern, 2027 | `sales` | (empty) | **none** | SALES |
-| 17 | **72** | 8d | Auctor — Software Engineering Intern | `ai` | (empty) | ✅ ready | AI FOUNDER |
-| 18 | **71** | 8d | Anysphere, Inc. (Cursor) — Cursor Ambassadors | `founder-edge` | rolling | ✅ ready | AI FOUNDER |
-| 19 | **71** | 8d | KPMG LLP (US) — KPMG Advisory Talent Program — 2027 cycle interest form | `corp-dev` | rolling | ✅ ready | FINANCE |
-| 20 | **70** | 8d | Junior (Junior AI) — Software Engineering Intern — Fall 2026 | `ai` | (empty) | ✅ ready | AI FOUNDER |
+| 1 | **91** | 1d | Quadrillion Labs — Software Engineering Intern (Summer 2027) | `ai` | (empty) | ✅ ready | AI FOUNDER |
+| 2 | **85** | 2d | Point72 Asset Management, L.P. — Point72 Academy Coffee Chats — Class of 2029… | `s-and-t` | (empty) | ✅ ready | BUYSIDE-SELLSIDE |
+| 3 | **84** | 1d | Garda Capital Partners — Trading Analyst Intern, Rates | `s-and-t` | rolling | ✅ ready | BUYSIDE-SELLSIDE |
+| 4 | **83** | 10d | PGIM Real Estate (a business of PGIM / Prudential Financial, Inc.) — PGIM: 20… | `pe-vc` | rolling | ✅ ready | BUYSIDE-SELLSIDE |
+| 5 | **83** | 1d | Susquehanna International Group (SIG) — Discovery Program: Capital Markets (O… | `s-and-t` | (empty) | ✅ ready | S&T |
+| 6 | **82** | 10d | Garda Capital Partners — Trading Analyst Intern, Credit | `s-and-t` | rolling | ✅ ready | BUYSIDE-SELLSIDE |
+| 7 | **82** | 3d | T. Rowe Price — Equity Research Internship Opportunity - Summer 2027 | `s-and-t` | (empty) | **none** | BUYSIDE-SELLSIDE |
+| 8 | **82** | 3d | Verition Fund Management LLC — 2027 Investment Internship (US) | `s-and-t` | (empty) | **none** | BUYSIDE-SELLSIDE |
+| 9 | **82** | 1d | Lazard Asset Management LLC — 2027 Portfolio Manager Summer Internship | `s-and-t` | rolling | ✅ ready | BUYSIDE-SELLSIDE |
+| 10 | **81** | 10d | Mercatus Center at George Mason University — Emergent Ventures | `founder-edge` | (empty) | ✅ ready | AI FOUNDER |
+| 11 | **80** | 10d | HOF Capital — Venture Capital Investment Intern Fall 2026 | `pe-vc` | rolling | ✅ ready | AI FOUNDER |
+| 12 | **78** | 10d | Simular — GTM Intern, Growth Operations | `sales` | (empty) | ✅ ready | SALES |
+| 13 | **75** | 10d | Contrary (Contrary Capital) — Venture Partner | `pe-vc` | (empty) | ✅ ready | AI FOUNDER |
+| 14 | **74** | 10d | Revise Robotics — Business Development Intern – Summer/Fall 2026 | `sales` | (empty) | ✅ ready | SALES |
+| 15 | **74** | 1d | Rilla — Generalist Intern, 2027 | `sales` | (empty) | ✅ ready | SALES |
+| 16 | **72** | 10d | Auctor — Software Engineering Intern | `ai` | (empty) | ✅ ready | AI FOUNDER |
+| 17 | **71** | 10d | Anysphere, Inc. (Cursor) — Cursor Ambassadors | `founder-edge` | rolling | ✅ ready | AI FOUNDER |
+| 18 | **71** | 10d | KPMG LLP (US) — KPMG Advisory Talent Program — 2027 cycle interest form | `corp-dev` | rolling | ✅ ready | FINANCE |
+| 19 | **70** | 10d | Junior (Junior AI) — Software Engineering Intern — Fall 2026 | `ai` | (empty) | ✅ ready | AI FOUNDER |
 
-**4 row(s) score ≥70 and carry NO packet:** `sig-discovery-program`, `t-rowe-price-equity-research-intern`, `verition-investment-internship-2027`, `rilla-generalist-intern-2027`. A `## Packet` heading is not a packet —
+**2 row(s) score ≥70 and carry NO packet:** `t-rowe-price-equity-research-intern`, `verition-investment-internship-2027`. A `## Packet` heading is not a packet —
 the `packet:` field is what this reads.
 
 **How to use this block.** Work the five dated items first — they expire. When a slot clears,

@@ -1,158 +1,155 @@
 {
- "date": "2026-10-01",
- "generated": "2026-10-01T10:39:07",
+ "date": "2026-10-04",
+ "generated": "2026-10-04T00:09:24",
  "moves": [
   {
-   "id": "ryan-mcneilly",
-   "name": "Ryan Nuno McNeilly",
-   "firm": "Santander US Capital Markets LLC (firm CRD 150696) — 437 Madison Avenue, New York, NY 10022",
-   "role": "Corporate & Investment Banking — Sub-Investment Grade Coverage (registered broker; title not published first-party)",
+   "id": "john-novak",
+   "name": "John Novak",
+   "firm": "Matrix Executions",
+   "role": "Sales Specialist, Matrix Executions",
    "tier": "analyst",
    "lane": "s-and-t",
    "rung": "known",
    "move": "report_back",
    "do": "Tell them what you did with their advice and what happened. It is the only touch that proves the first one mattered.",
    "owner": "extro",
-   "evidence": "LinkedIn 1st-degree since 2025-09-23. Kenneth opened on the SMIF / Hall Street Fund tie; they exchanged numbers and arranged a call in Sept–Oct 2025.",
+   "evidence": "LinkedIn 1st-degree since 2026-03-11. He replied within 20 minutes, asked Kenneth to call him after the close, and they spoke that evening (Kenneth: 'great talking to you'). He sent his email 03-12. Nothing since: Kenneth owes the move.",
+   "hooks": [],
+   "gives": [],
+   "in_crm": true,
+   "open_draft": false
+  },
+  {
+   "id": "nicholas-nelson",
+   "name": "Nicholas Nelson",
+   "firm": "JPMorgan Chase & Co.",
+   "role": "Senior Associate, JPMorgan Chase & Co. (export title; in his own words a \"financial tech, more support style role\")",
+   "tier": "associate",
+   "lane": "s-and-t",
+   "rung": "known",
+   "move": "report_back",
+   "do": "Tell them what you did with their advice and what happened. It is the only touch that proves the first one mattered.",
+   "owner": "extro",
+   "evidence": "LinkedIn 1st-degree. Kenneth cold-opened 2026-03-05; Nicholas replied 2026-03-26, agreed a call for Tuesday 2026-03-31 after 7pm, switched to phone at Kenneth's request, CALLED KENNETH at 23:01 that night and asked him to call back. No callback on record.",
    "hooks": [],
    "gives": [
-    "fomc",
-    "hsf_pitch",
     "tempo"
    ],
    "in_crm": true,
    "open_draft": false
   },
   {
-   "id": "li:daniel-rossi",
-   "name": "Daniel Rossi",
-   "firm": "JPMorganChase",
-   "role": "Global Finance & Business Management Analyst",
-   "tier": "analyst",
-   "lane": "finance",
-   "rung": "known",
-   "move": "report_back",
-   "do": "Tell them what you did with their advice and what happened. It is the only touch that proves the first one mattered.",
-   "owner": "extro",
-   "evidence": "LinkedIn 1st-degree since 01 Oct 2025; REPLIED (7 msgs)",
-   "hooks": [],
-   "gives": [],
-   "in_crm": false,
-   "open_draft": false
-  },
-  {
-   "id": "li:nelson-pea",
-   "name": "Nelson Peña, MBA",
-   "firm": "Lazard Asset Management",
-   "role": "Equity Trader",
-   "tier": "analyst",
-   "lane": "s-and-t",
+   "id": "danielle-zanzalari",
+   "name": "Danielle Zanzalari, Ph.D.",
+   "firm": "Seton Hall University — Stillman School of Business, Department of Economics and Legal Studies",
+   "role": "Assistant Professor of Economics — Department of Economics and Legal Studies, Seton Hall University",
+   "tier": "faculty",
+   "lane": "faculty",
    "rung": "intro",
    "move": "ask_for_intro",
    "do": "Ask the person you know there for a named, double-opt-in intro. Nothing cold.",
    "owner": "extro",
-   "evidence": "knows: albert-savastano",
+   "evidence": "knows: mark-schild",
    "hooks": [],
    "gives": [
-    "hsf_pitch"
-   ],
-   "in_crm": false,
-   "open_draft": false
-  },
-  {
-   "id": "christine-milano",
-   "name": "Christine Milano",
-   "firm": "Seton Hall University — The Career Center",
-   "role": "Assistant Director, The Career Center, Seton Hall University — assigned cohorts include Mathematical Finance",
-   "tier": "career_services",
-   "lane": "faculty",
-   "rung": "institution",
-   "move": "office_hours",
-   "do": "Walk in. Office hours or after class, one question about their path. No cold email.",
-   "owner": "extro",
-   "evidence": "network: faculty, Seton Hall",
-   "hooks": [],
-   "gives": [
+    "fomc",
     "tempo"
    ],
    "in_crm": true,
    "open_draft": true
   },
   {
-   "id": "sarah-hart",
-   "name": "Sarah Hart",
-   "firm": "JPMorgan Chase",
-   "role": "Global Finance and Business Management Analyst, JPMorgan Chase",
-   "tier": "analyst",
+   "id": "vina-reddy",
+   "name": "Vina (Tailor) Reddy",
+   "firm": "BlackRock",
+   "role": "Associate, COO team — US Wealth Advisory, BlackRock",
+   "tier": "associate",
    "lane": "s-and-t",
    "rung": "institution",
    "move": "exchange_feature",
    "do": "Ask to feature their path in the Stillman Exchange. It is a real publication, they get the profile, and the interview is the conversation.",
    "owner": "extro",
-   "evidence": "and business management analyst\" — verbatim from Seton Hall's Class of 2026 feature, retrieved 2026-09-08 by",
-   "hooks": [
-    "knows someone at JPMorgan Chase (anthony-rizzo, li:daniel-rossi, li:grayson-stier) - a question to them, not an intro"
-   ],
+   "evidence": "Advisory, BlackRock BlackRock https://advancement.shu.edu/about/alumni-board.html https://www.shu.edu/b",
+   "hooks": [],
    "gives": [
-    "hsf_pitch"
+    "auctus_build"
    ],
    "in_crm": true,
    "open_draft": true
   },
   {
-   "id": "li:paul-dimauro",
-   "name": "Paul DiMauro Jr.",
-   "firm": "JPMorgan Chase & Co.",
-   "role": "Public Finance Trading Services Senior Associate",
-   "tier": "associate",
-   "lane": "s-and-t",
+   "id": "li:bianca-sanchez",
+   "name": "Bianca Sanchez",
+   "firm": "JPMorganChase",
+   "role": "Analyst",
+   "tier": "analyst",
+   "lane": "finance",
    "rung": "connected",
    "move": "linkedin_note",
    "do": "Hand-sent LinkedIn message, under 60 words, one question about their seat.",
    "owner": "extro",
-   "evidence": "LinkedIn 1st-degree since 04 Feb 2026; NEVER-MESSAGED",
+   "evidence": "LinkedIn 1st-degree since 09 Jan 2026; NEVER-MESSAGED",
    "hooks": [
-    "knows someone at JPMorgan Chase & Co. (anthony-rizzo, li:daniel-rossi, li:grayson-stier) - a question to them, not an intro"
+    "knows someone at JPMorganChase (anthony-rizzo, daniel-rossi, li:grayson-stier) - a question to them, not an intro"
    ],
    "gives": [],
    "in_crm": false,
    "open_draft": false
   },
   {
-   "id": "li:jonathan-berger",
-   "name": "Jonathan Berger",
-   "firm": "Man Group",
-   "role": "Principal Trader - Credit and FICC",
+   "id": "li:bryan-liu",
+   "name": "Bryan Liu",
+   "firm": "JPMorganChase",
+   "role": "incoming summer analyst",
    "tier": "analyst",
-   "lane": "s-and-t",
-   "rung": "connected",
-   "move": "linkedin_note",
-   "do": "Hand-sent LinkedIn message, under 60 words, one question about their seat. Lead with the FOMC reaction-function engine (36y walk-forward, ordered logit).",
-   "owner": "extro",
-   "evidence": "LinkedIn 1st-degree since 10 Mar 2026; NEVER-MESSAGED",
-   "hooks": [],
-   "gives": [
-    "fomc"
-   ],
-   "in_crm": false,
-   "open_draft": false
-  },
-  {
-   "id": "li:mahi-patel",
-   "name": "Mahi Patel",
-   "firm": "SMBC Group",
-   "role": "Derivatives Analyst",
-   "tier": "analyst",
-   "lane": "s-and-t",
+   "lane": "finance",
    "rung": "connected",
    "move": "linkedin_note",
    "do": "Hand-sent LinkedIn message, under 60 words, one question about their seat.",
    "owner": "extro",
-   "evidence": "LinkedIn 1st-degree since 17 Mar 2026; NEVER-MESSAGED",
-   "hooks": [],
+   "evidence": "LinkedIn 1st-degree since 24 Mar 2026; NEVER-MESSAGED",
+   "hooks": [
+    "knows someone at JPMorganChase (anthony-rizzo, daniel-rossi, li:grayson-stier) - a question to them, not an intro"
+   ],
    "gives": [],
    "in_crm": false,
    "open_draft": false
+  },
+  {
+   "id": "li:daniel-hoffman",
+   "name": "Daniel Hoffman",
+   "firm": "Morgan Stanley",
+   "role": "Registered Client Relationship Analyst",
+   "tier": "analyst",
+   "lane": "finance",
+   "rung": "connected",
+   "move": "linkedin_note",
+   "do": "Hand-sent LinkedIn message, under 60 words, one question about their seat.",
+   "owner": "extro",
+   "evidence": "LinkedIn 1st-degree since 12 Mar 2026; SENT-NO-REPLY (1 msgs)",
+   "hooks": [
+    "knows someone at Morgan Stanley (li:michelle-tong) - a question to them, not an intro"
+   ],
+   "gives": [],
+   "in_crm": false,
+   "open_draft": false
+  },
+  {
+   "id": "edward-zychowicz",
+   "name": "Edward J. Zychowicz",
+   "firm": "Hofstra University, Frank G. Zarb School of Business",
+   "role": "Professor of Finance; Lawrence A. Stessin Distinguished Professor in Business; Academic Co-Director, Martin B. Greenberg Trading Room; Chief Faculty Advisor, Student Managed Investment Fund",
+   "tier": "faculty",
+   "lane": "s-and-t",
+   "rung": "affinity",
+   "move": "affinity_open",
+   "do": "Open on student_fund (verify it against the source first), then one question only they can answer.",
+   "owner": "extro",
+   "evidence": "B. Greenberg Trading Room; Chief Faculty Advisor, Student Managed Investment Fund Hofstra University, Frank G. Zarb School of Busin",
+   "hooks": [],
+   "gives": [],
+   "in_crm": true,
+   "open_draft": true
   }
  ],
  "followups": [
@@ -166,8 +163,8 @@
    "state": "due",
    "next_step": "followup-t1",
    "due": "2026-09-28",
-   "days_overdue": 3
+   "days_overdue": 4
   }
  ],
- "note": "extro drafts every `owner: extro` move into drafts/2026-10-01.md before anything else. `in_crm: false` = a LinkedIn connection: create the contact file first. `open_draft: true` = a draft already exists in the contact file: review it, do not write a second."
+ "note": "extro drafts every `owner: extro` move into drafts/2026-10-04.md before anything else. `in_crm: false` = a LinkedIn connection: create the contact file first. `open_draft: true` = a draft already exists in the contact file: review it, do not write a second."
 }

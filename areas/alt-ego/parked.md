@@ -2,29 +2,20 @@
 
 The last time I stepped away from this, here's what was in my head. Messy is fine. Nobody reads this but me and JARVIS.
 
-Last parked: 2026-07-14
+Last parked: 2026-10-03
 
 ## What I was about to do
-Built the archetype-art system for the Astra reveal. Shipped tonight:
-- `areas/alt-ego/origin-map-taxonomy.md` — astrology chart rebranded to Cores × Frequencies × Arenas (input layer; no horoscope surface). Feeds the LOCKED 12 archetypes, doesn't replace them.
-- `goals/altego-archetype-art.md` — the loop (owner Pagani), gate GREEN (12 portraits + fusion recipe).
-- 12 seed-locked archetype portraits + the primary/secondary/shadow fusion avatar, in `archetype-art/` — aesthetic = **Hybrid PS1 low-poly form + premium cinematic grade** (my pick, Kenneth confirmed).
+Deploy the friends beta. Branch `beta/friends-2026-10-05` is PUSHED (Alt.-Ego- repo). Follow `os/altego/beta-launch/MONDAY-CHECKLIST.md` (~60–75 min, do it Sat/Sun): Neon `db:push` THEN `db:seed` -> Google OAuth client (name/email scopes only) -> Render blueprint + env -> smoke:auth on prod URL -> sign up + take the whole test myself (~25 min) -> send invites from `areas/alt-ego/beta-launch/friends-kit.md`, log counts in `tracker.md`.
 
 ## What's worrying me
-Two boxes I could NOT honestly finish — both blocked on me (Kenneth), not the fleet:
-1. The 12 renders are **draft-tier** (Pollinations/FLUX) — not commercial-safe to publish. Fix = add ONE free key (Cloudflare Workers AI **or** HuggingFace), then re-render on FLUX.1-schnell. No key on the box right now.
-2. Card wiring is a real product build behind an unbuilt reveal surface + a privacy gate — not fire-and-forget. Greenlight it separately ("build the Astra card render").
+- Nobody has ever signed into prod. I go first.
+- Raise blockers aren't the emails: no Delaware C-corp on record (SAFE needs one), no deck, no round size, no 2-min demo.
+- The /raise + wave-0 application drafts got blocked by the permission classifier on 2026-10-03; rerun when I'm at the keyboard.
+- Logo is a placeholder. Shoot myself in the leap pose (shot list in `Alt.-Ego-/assets/brand/BRAND.md`), then retrace.
 
 ## What I almost forgot
-- Two Jul-3 relays STILL not dispatched (from older park): the **Brotherhood spec** and the **reel-format-must-match-live-IG** direction → Ferrari/Midas. Content is partly blocked on these.
-- The friend's astrology table was the *input* layer — I did NOT let it become a second character set. If the friend pushes for planet/sign characters, that breaks the locked taxonomy — hold the line.
-
-## Threads I'm tracking
-- Add a free CF or HF key → unblocks the commercial re-render (box 1).
-- Confirm the live IG handle (still open in state.md) — blocks the reel format audit too.
-- Brotherhood positioning / spec relay to Midas.
-
-## Notes
-Origin Map is a psychological instrument dressed as an OS — never assert astrology causation. That framing is the whole anti-culty moat for a finance-native audience.
-
-## Voice notes
+- Delete Neon branch `smoke-signup-2026-09-05` (br-soft-field-aybwelfy) in the console — Claude was blocked. (metrics-test copy deleted 10-03.)
+- Commit 00d813c (events fix + `npm run metrics:beta`) pushed 10-03. Security fixes c1fcbb1, f8958cd, 0c00a58 pushed 10-03 (P0 redirect, login CSRF, crash cookie, magic-link fixation, P2s). Wait for ultron re-gate of c1fcbb1..0c00a58 before deploying. Then: create read-only altego_metrics role (checklist step 8).
+- Apply now: Z Fellows, Dorm Room Fund, Contrary. Speedrun window Oct 12–Nov 1, YC W27 Nov 2, Techstars NYC Nov 18. Fund emails after beta D7 (~Oct 12) — list in `areas/alt-ego/raise/`.
+- Philosophy weights are unfitted guesses; recalibrate at ~100 completions.
+- Older carry-overs from 07-14 park (archetype art draft-tier, Brotherhood spec relay) still open.

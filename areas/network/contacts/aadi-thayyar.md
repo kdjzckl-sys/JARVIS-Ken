@@ -120,3 +120,35 @@ If neither is yours, one line pointing me elsewhere is plenty.
 **MD note:** any further ask to this seat is `pirate`'s (md-t1). Extro stops after t2.
 
 - 2026-10-01: followup-t1 staged 2026-10-09 (11 days past its 09-28 due date), t2 written. Nothing sent.
+
+- 2026-10-01 (pm): followup-t1 and t2 REDRAFTED in kenneth-t1 voice ("Hey Aadi", "Best regards, Kenneth Lionel"). t1 now carries the FOMC public dashboard (live 2026-09-30), which is genuinely new since 09-21. There is no call ask, because the md gate forbids one. Live text: `areas/network/connect/drafts/2026-10-01.md` section `aadi-thayyar`. Gate md MASS 10 / SIGNAL 74. Send 2026-10-09. Nothing sent.
+
+## 2026-10-04 — VOICE REWRITE. THIS IS THE LIVE SEND. Supersedes every earlier draft in this file and in connect/drafts/2026-10-01.md / 2026-10-02.md.
+
+Why rewritten: the 10-02 send sheet scored 17/20 and lost on voice: every message ended on a soft escape hatch plus "Best regards, Kenneth Lionel", and "10 minutes by phone, Tuesday through Thursday" repeated across the batch. This version drops the escape hatch, signs by channel (chat-register "Kenneth" or nothing in threads Kenneth has already had; no sign-off on connection notes; "Best regards, Kenneth Lionel" only on cold first-touch email), and asks for one specific thing.
+
+Email **reply inside Kenneth's own Sent thread `1a0a628299d9d68f`**. **Send Fri 2026-10-09.** No call ask (md gate). Address is still a pattern; no bounce logged through 09-30.
+
+> Hey Aadi,
+>
+> One update since my note of 21 September: I built a public dashboard for my Fed reaction-function model. Ordered logit, 36 years of FOMC decisions, walk-forward tested.
+>
+> The question in that note is still the one I most want answered. Could you give it a line when the desk is quiet?
+>
+> Kenneth Lionel
+
+- Gate `--level md`: MASS 10.0 / SIGNAL 68.8, SEND (2026-10-04). 55 words, 310 characters.
+
+**followup-t2 (the release)**, same thread, only if silent 10 business days after t1: **on or after Mon 2026-10-26.** Gated at `--level followup`. One of two release lines on the sheet. After this extro stops; any further ask is `pirate`'s.
+
+> Hey Aadi,
+>
+> Last note on this, and no reply needed. I'll read the silence as a busy quarter, not a no. If the question ever earns two lines, I'll be glad to have them.
+>
+> Meanwhile I'm co-VP of the Hall Street Fund, and the dashboard I built still updates every weekday across 36 years of FOMC decisions.
+>
+> Kenneth Lionel
+
+- Gate `--level followup`: MASS 10.0 / SIGNAL 60.0, SEND (2026-10-04). 59 words, 317 characters.
+
+- 2026-10-04 — Voice rewrite written (extro). Nothing sent. After sending: `py -3 bin/network/mark_sent.py aadi-thayyar`.

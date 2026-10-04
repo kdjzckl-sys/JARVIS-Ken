@@ -1,167 +1,193 @@
 {
-  "_doc": "Kenneth's side of every bridge. Each entry names where the fact came from. connect never invents a bridge the profile does not hold, and never states a profile fact in a draft that is marked unverified here.",
-  "updated": "2026-09-30",
-  "sources": {
-    "memory": "memory.md (Starter + ChatGPT import, corrections by Kenneth 2026-06-16 / 2026-08-27)",
-    "claude_md": "CLAUDE.md section 1"
+ "_doc": "Kenneth's side of every bridge. Each entry names where the fact came from. connect never invents a bridge the profile does not hold, and never states a profile fact in a draft that is marked unverified here.",
+ "updated": "2026-10-01",
+ "sources": {
+  "memory": "memory.md (Starter + ChatGPT import, corrections by Kenneth 2026-06-16 / 2026-08-27)",
+  "claude_md": "CLAUDE.md section 1"
+ },
+ "institutions": [
+  {
+   "id": "shu",
+   "label": "Seton Hall / Stillman",
+   "source": "memory",
+   "match": "(Seton Hall|\\bSHU\\b|Stillman)",
+   "alum_context": "(alum|alumna|alumnus|'\\d\\d\\b|’\\d\\d\\b|class of|graduat|B\\.?S\\.?|B\\.?A\\.?|M\\.?B\\.?A|degree|adjunct|professor|faculty|mentor)"
   },
-  "institutions": [
-    {
-      "id": "shu",
-      "label": "Seton Hall / Stillman",
-      "source": "memory",
-      "match": "(Seton Hall|\\bSHU\\b|Stillman)",
-      "alum_context": "(alum|alumna|alumnus|'\\d\\d\\b|’\\d\\d\\b|class of|graduat|B\\.?S\\.?|B\\.?A\\.?|M\\.?B\\.?A|degree|adjunct|professor|faculty|mentor)"
-    },
-    {
-      "id": "hsf",
-      "label": "Hall Street Fund / SMIF",
-      "source": "memory",
-      "match": "Hall Street Fund|Seton Hall[^.|\n]{0,40}(Student Managed Investment Fund|SMIF)",
-      "role_context": "(served|member|analyst|portfolio manager|\\bPM\\b|ran |alum|president|senior|founded|advis)"
-    },
-    {
-      "id": "acqnet",
-      "label": "Acquisition Network",
-      "source": "memory",
-      "match": "Acquisition Network"
-    }
-  ],
-  "affinities": [
-    {
-      "id": "student_fund",
-      "label": "ran / advises a student-managed fund (Kenneth: HSF ER analyst / PM / freshman ambassador)",
-      "source": "memory",
-      "match": "(Student Managed Investment Fund|\bSMIF\b|student[- ]run (investment )?fund|student investment fund)"
-    },
-    {
-      "id": "lacrosse",
-      "label": "lacrosse",
-      "source": "claude_md",
-      "match": "lacrosse"
-    },
-    {
-      "id": "basketball",
-      "label": "basketball",
-      "source": "claude_md",
-      "match": "basketball"
-    },
-    {
-      "id": "sprint",
-      "label": "sprinting / track",
-      "source": "claude_md",
-      "match": "(sprint(er|ing)?\\b|track and field|\\b100m\\b)"
-    },
-    {
-      "id": "tamil",
-      "label": "Tamil / South Indian heritage",
-      "source": "memory",
-      "match": "(Tamil|Chennai|Madras|Tamil Nadu|Kerala|Malayal)"
-    },
-    {
-      "id": "chess",
-      "label": "competitive chess (club captain)",
-      "source": "memory",
-      "match": "\\bchess\\b"
-    },
-    {
-      "id": "music",
-      "label": "trumpet / music production",
-      "source": "memory",
-      "match": "(trumpet|jazz|music produc|musician)"
-    },
-    {
-      "id": "philosophy",
-      "label": "philosophy",
-      "source": "claude_md",
-      "match": "\bphilosoph(y|ies|ical|er|ers)\b"
-    },
-    {
-      "id": "psychology",
-      "label": "psychology",
-      "source": "claude_md",
-      "match": "\bpsycholog(y|ical|ist)\b"
-    },
-    {
-      "id": "founder",
-      "label": "founder (Auctus, Alt. Ego)",
-      "source": "claude_md",
-      "match": "(co-?founded|founder of|started (a|his|her) (company|firm|fund))"
-    },
-    {
-      "id": "hoboken",
-      "label": "local: Hoboken (Kenneth lives there)",
-      "source": "memory",
-      "match": "\bHoboken\b"
-    }
-  ],
-  "_improbable_path_doc": "The measured hook (memory/project_st_personal_hook_yield, 2026-09-22): the cohort publishes credentials, not hobbies, and the durable personal hook is a degree nobody expects under their seat. A non-finance field near a degree word is a question only they can answer.",
-  "improbable_path": "(history|philosophy|sociology|chemical engineering|mechanical engineering|agricultural|physics|biology|chemistry|english|classics|music|psychology|political science|anthropology|linguistics|theology|nursing|architecture)[^.|\\n]{0,40}(degree|B\\.?A|B\\.?S|major|minor|studied)|(degree|B\\.?A|B\\.?S|major|minor|studied)[^.|\\n]{0,40}(history|philosophy|sociology|chemical engineering|mechanical engineering|agricultural|physics|biology|chemistry|english|classics|music|psychology|political science|anthropology|linguistics|theology|nursing|architecture)",
-  "gives": [
-    {
-      "id": "fomc",
-      "label": "FOMC reaction-function engine (36y walk-forward, ordered logit)",
-      "source": "os/career/os.json external.fomc",
-      "fits": "(rates|macro|FOMC|\\bFed\\b|fixed income|treasur|economist|FICC|interest rate|monetary)",
-      "move": "Send the engine's call for the next meeting and one line on the driver it weights most; ask where the desk disagrees."
-    },
-    {
-      "id": "hsf_pitch",
-      "label": "HSF stock pitch (Pitchbook template, NOC first review)",
-      "source": "os/career/hsf",
-      "fits": "(equity research|equities|portfolio manager|long/short|hedge fund|analyst.*(sector|coverage)|coverage|buy-side|asset management)",
-      "move": "Send the one-page thesis on a name in their coverage area and ask the single question that would kill it."
-    },
-    {
-      "id": "exchange_feature",
-      "label": "Stillman Exchange staff writer: a published alumni feature",
-      "source": "memory",
-      "fits": null,
-      "requires_bridge": "shu",
-      "move": "Ask to feature their path in the Stillman Exchange. It is a real publication, they get the profile, and the interview is the conversation."
-    },
-    {
-      "id": "hsf_invite",
-      "label": "Hall Street Fund speaker / pitch-judge invitation",
-      "source": "os/career/os.json agents.pirate",
-      "fits": null,
-      "tiers": [
-        "md",
-        "vp"
-      ],
-      "move": "Route to pirate: an institutional invitation from the fund, not a personal ask. Same person, opposite transaction."
-    },
-    {
-      "id": "tempo",
-      "label": "Tempo cycle-compression analysis (days removable from an RE sales cycle)",
-      "source": "os/auctus/gaas",
-      "fits": "(real estate|brokerage|realty|title|settlement|mortgage)",
-      "move": "Offer a free cycle read on their pipeline. Auctus lane, not recruiting."
-    },
-    {
-      "id": "auctus_build",
-      "label": "Auctus AI-ops build (a working automation, not a deck)",
-      "source": "claude_md",
-      "fits": "(operations|\\bCOO\\b|chief of staff|founder|owner|managing partner|practice)",
-      "move": "Show one automation already running for a similar firm; ask what their team does by hand every Monday."
-    },
-    {
-      "id": "report_back",
-      "label": "Report-back: what Kenneth did with their last piece of advice",
-      "source": "framework",
-      "fits": null,
-      "requires_path": "known",
-      "move": "Tell them what you did with their advice and what happened. It is the only touch that proves the first one mattered."
-    }
-  ],
-  "lane_weight": {
-    "_doc": "North star = live recruiting conversations per week (os/career/os.json). S&T carries it; the rest are real lanes, weighted, not dropped. `finance` = a LinkedIn connection at a bank/fund in a non-markets seat.",
-    "s-and-t": 1.0,
-    "college": 0.8,
-    "faculty": 0.9,
-    "auctus": 0.6,
-    "alt-ego": 0.5,
-    "": 0.3,
-    "finance": 0.8
+  {
+   "id": "hsf",
+   "label": "Hall Street Fund / SMIF",
+   "source": "memory",
+   "match": "Hall Street Fund|Seton Hall[^.|\n]{0,40}(Student Managed Investment Fund|SMIF)",
+   "role_context": "(served|member|analyst|portfolio manager|\\bPM\\b|ran |alum|president|senior|founded|advis)"
+  },
+  {
+   "id": "acqnet",
+   "label": "Acquisition Network",
+   "source": "memory",
+   "match": "Acquisition Network"
   }
+ ],
+ "affinities": [
+  {
+   "id": "student_fund",
+   "label": "ran / advises a student-managed fund (Kenneth: HSF ER analyst / PM / freshman ambassador)",
+   "source": "memory",
+   "match": "(Student Managed Investment Fund|\bSMIF\b|student[- ]run (investment )?fund|student investment fund)"
+  },
+  {
+   "id": "lacrosse",
+   "label": "lacrosse",
+   "source": "claude_md",
+   "match": "lacrosse"
+  },
+  {
+   "id": "basketball",
+   "label": "basketball",
+   "source": "claude_md",
+   "match": "basketball"
+  },
+  {
+   "id": "sprint",
+   "label": "sprinting / track",
+   "source": "claude_md",
+   "match": "(sprint(er|ing)?\\b|track and field|\\b100m\\b)"
+  },
+  {
+   "id": "tamil",
+   "label": "Tamil / South Indian heritage",
+   "source": "memory",
+   "match": "(Tamil|Chennai|Madras|Tamil Nadu|Kerala|Malayal)"
+  },
+  {
+   "id": "chess",
+   "label": "competitive chess (club captain)",
+   "source": "memory",
+   "match": "\\bchess\\b"
+  },
+  {
+   "id": "music",
+   "label": "trumpet / music production",
+   "source": "memory",
+   "match": "(trumpet|jazz|music produc|musician)"
+  },
+  {
+   "id": "philosophy",
+   "label": "philosophy",
+   "source": "claude_md",
+   "match": "\bphilosoph(y|ies|ical|er|ers)\b"
+  },
+  {
+   "id": "psychology",
+   "label": "psychology",
+   "source": "claude_md",
+   "match": "\bpsycholog(y|ical|ist)\b"
+  },
+  {
+   "id": "founder",
+   "label": "founder (Auctus, Alt. Ego)",
+   "source": "claude_md",
+   "match": "(co-?founded|founder of|started (a|his|her) (company|firm|fund))"
+  },
+  {
+   "id": "hoboken",
+   "label": "local: Hoboken (Kenneth lives there)",
+   "source": "memory",
+   "match": "\bHoboken\b"
+  }
+ ],
+ "_improbable_path_doc": "The measured hook (memory/project_st_personal_hook_yield, 2026-09-22): the cohort publishes credentials, not hobbies, and the durable personal hook is a degree nobody expects under their seat. A non-finance field near a degree word is a question only they can answer.",
+ "improbable_path": "(history|philosophy|sociology|chemical engineering|mechanical engineering|agricultural|physics|biology|chemistry|english|classics|music|psychology|political science|anthropology|linguistics|theology|nursing|architecture)[^.|\\n]{0,40}(degree|B\\.?A|B\\.?S|major|minor|studied)|(degree|B\\.?A|B\\.?S|major|minor|studied)[^.|\\n]{0,40}(history|philosophy|sociology|chemical engineering|mechanical engineering|agricultural|physics|biology|chemistry|english|classics|music|psychology|political science|anthropology|linguistics|theology|nursing|architecture)",
+ "gives": [
+  {
+   "id": "fomc",
+   "label": "FOMC reaction-function engine (36y walk-forward, ordered logit)",
+   "source": "os/career/os.json external.fomc",
+   "fits": "(rates|macro|FOMC|\\bFed\\b|fixed income|treasur|economist|FICC|interest rate|monetary)",
+   "move": "Send the engine's call for the next meeting and one line on the driver it weights most; ask where the desk disagrees."
+  },
+  {
+   "id": "hsf_pitch",
+   "label": "HSF stock pitch (Pitchbook template, NOC first review)",
+   "source": "os/career/hsf",
+   "fits": "(equity research|equities|portfolio manager|long/short|hedge fund|analyst.*(sector|coverage)|coverage|buy-side|asset management)",
+   "move": "Send the one-page thesis on a name in their coverage area and ask the single question that would kill it."
+  },
+  {
+   "id": "exchange_feature",
+   "label": "Stillman Exchange staff writer: a published alumni feature",
+   "source": "memory",
+   "fits": null,
+   "requires_bridge": "shu",
+   "move": "Ask to feature their path in the Stillman Exchange. It is a real publication, they get the profile, and the interview is the conversation."
+  },
+  {
+   "id": "hsf_invite",
+   "label": "Hall Street Fund speaker / pitch-judge invitation",
+   "source": "os/career/os.json agents.pirate",
+   "fits": null,
+   "tiers": [
+    "md",
+    "vp"
+   ],
+   "move": "Route to pirate: an institutional invitation from the fund, not a personal ask. Same person, opposite transaction."
+  },
+  {
+   "id": "tempo",
+   "label": "Tempo cycle-compression analysis (days removable from an RE sales cycle)",
+   "source": "os/auctus/gaas",
+   "fits": "(real estate|brokerage|realty|title|settlement|mortgage)",
+   "move": "Offer a free cycle read on their pipeline. Auctus lane, not recruiting."
+  },
+  {
+   "id": "auctus_build",
+   "label": "Auctus AI-ops build (a working automation, not a deck)",
+   "source": "claude_md",
+   "fits": "(operations|\\bCOO\\b|chief of staff|founder|owner|managing partner|practice)",
+   "move": "Show one automation already running for a similar firm; ask what their team does by hand every Monday."
+  },
+  {
+   "id": "report_back",
+   "label": "Report-back: what Kenneth did with their last piece of advice",
+   "source": "framework",
+   "fits": null,
+   "requires_path": "known",
+   "move": "Tell them what you did with their advice and what happened. It is the only touch that proves the first one mattered."
+  }
+ ],
+ "lane_weight": {
+  "_doc": "North star = live recruiting conversations per week (os/career/os.json). S&T carries it; the rest are real lanes, weighted, not dropped. `finance` = a LinkedIn connection at a bank/fund in a non-markets seat.",
+  "s-and-t": 1.0,
+  "college": 0.8,
+  "faculty": 0.9,
+  "auctus": 0.6,
+  "alt-ego": 0.5,
+  "": 0.3,
+  "finance": 0.8
+ },
+ "kenneth_facts": [
+  {
+   "id": "hsf_covp",
+   "fact": "Co-Vice President, Hall Street Fund (elected 2026-09-01)",
+   "current": true,
+   "source": "Kenneth confirmed 2026-10-01"
+  },
+  {
+   "id": "merck_thesis",
+   "fact": "Wrote the thesis behind the Hall Street Fund's 200-share Merck position",
+   "current": true,
+   "source": "Kenneth confirmed 2026-10-01"
+  },
+  {
+   "id": "acqnet",
+   "fact": "Acquisition Network IB deal-sourcing intern; 300+ LMM companies screened. NOT current: state it in past tense",
+   "current": false,
+   "source": "Kenneth confirmed 2026-10-01"
+  },
+  {
+   "id": "stillman_exchange",
+   "fact": "Stillman Exchange staff writer",
+   "current": true,
+   "source": "Kenneth confirmed 2026-10-01"
+  }
+ ]
 }

@@ -1,0 +1,221 @@
+---
+agent: extro
+mode: campaign
+date: 2026-10-02
+revised: 2026-10-03 (autoresearch iter 1: every send-ready message now inline, verbatim)
+network: mixed
+people_count: 12
+top_priority: Albert Savastano Draft B. It was due 10-02, it wasn't sent, and it blocks the Nelson Peña intro.
+---
+
+# Daily networking pass, 2026-10-02 (evening): the send sheet, with every message written out
+
+[draft mode] Nothing has been sent, queued for automation or scheduled. Kenneth sends every message by hand, then runs `py -3 bin/network/mark_sent.py <slug>`.
+
+## Headline
+
+**There are 12 messages ready to send, and all 12 are written out in full below.** Each one lists its channel, where to send it, the check to run on send day, its gate score, and what to do if there's no reply. The order is by date. Reading this page is enough to send them; you don't need to open another file.
+
+Three things to fix first:
+
+1. **Albert Savastano's Draft B is overdue.** It was dated 2026-10-02 and was never marked sent. It's message #1 below, and it should go Monday 10-05. The Nelson Peña intro ask (#9) can't go until Al replies to it, so every day it waits pushes Nelson back too.
+2. **The queue keeps handing out the same people.** 4 of the 9 queue moves were people extro had already drafted (Rossi, Novek, Peña, Thayyar). The queue only stops re-issuing someone 14 days after they're marked sent, and nothing has been marked sent, so the countdown never starts. Run `mark_sent.py` after every send.
+3. **There are two versions of the Aadi Thayyar follow-up on disk.** One is in `aadi-thayyar.md`: it starts "Aadi, following up…" and the gate scored it md 10/69. The other is in `connect/drafts/2026-10-01.md`: it starts "Hey Aadi," and scored md 10/74. **The second one is live** (#2 below), and the contact file's own 10-01 pm log line says so. Don't send the first.
+
+Pass output: 7 drafts written this pass, all gated SEND (5 from the queue, 2 sourced by extro). **5 people added to the CRM, all analyst-tier or peers, 0 MDs.** This revision also re-ran the gate on the Hartman and Novak messages on 2026-10-03 and got the same result: analyst 30/74 and 34/64, both SEND. It also re-counted characters: Hartman is 292 and Kelly is 285, both under LinkedIn's 300 limit.
+
+**Gate key:** MASS is the share of a message that reads as boilerplate. SIGNAL is how specific it is to the person. A message passes (SEND) at MASS ≤ 40 and SIGNAL ≥ 60 (`os/career/outreach/cli.py score --level <tier>`).
+
+---
+
+## The send sheet
+
+### #1 · Mon 10-05 · Albert Savastano · in-thread LinkedIn · OVERDUE (was 10-02)
+**Network:** S&T, vp gate. **Hook:** they met in person at his 30 Rock office in March 2026. **Gate:** vp 29/64, SEND. 75 words.
+
+> Hey Al,
+>
+> We met at your 30 Rock office in March, and I owe you an update. I'm a sophomore now, co-VP of the Hall Street Fund, and aiming at markets rather than coverage.
+>
+> One question: what does your seat see in a bank's print that the desk trading it misses? Could we do 10 minutes by phone next week, Tuesday through Thursday? No problem if a line back is easier.
+>
+> Best regards,
+> Kenneth Lionel
+
+**After sending:** `mark_sent.py albert-savastano`. **If he replies:** #9 opens up (not before 10-19). **If he's silent for 21 days:** drop the intro and write Nelson directly, under 60 words. That note isn't drafted yet.
+
+### #2 · Fri 10-09 · Aadi Thayyar, MD, JPM Asset Management (Equities & MAS Technology) · email reply inside Kenneth's own Sent thread `1a0a628299d9d68f`
+**Why now:** Kenneth's first touch went out 09-21. Since then the public FOMC dashboard went live (09-30), which gives a real reason to follow up. **Gate:** md 10/74, SEND. 67 words. The md gate forbids asking an MD for a call, so this one doesn't.
+
+> Hey Aadi,
+>
+> Following up on my note from 21 September. Since then I built a public dashboard for my Fed reaction-function model: 36 years of FOMC decisions, an ordered logit, walk-forward tested, refreshing itself every weekday.
+>
+> The question in my first note still stands, and one line back answers it. If this isn't your area, a pointer to whoever owns it is plenty.
+>
+> Best regards,
+> Kenneth Lionel
+
+**Check before sending:** reply inside the existing Sent thread, not as a new email. The address was built from the firm's pattern and has never been confirmed. No bounce was logged through 09-30, which suggests it was delivered but doesn't prove it. **If he's silent for 10 business days, send t2 (the release):** "Hey Aadi, Last note from me. I know the seat keeps you busy. If the question is ever worth two lines, I'd still value your answer. In the meantime I'm running the Hall Street Fund's pitch process this year as co-VP. Best regards, Kenneth Lionel". After t2 extro stops, and any further ask belongs to `pirate`.
+
+### #3 · Mon 10-12 · Vail Hartman, US Rates Strategist, BMO Capital Markets · LinkedIn connection request with note
+**Network:** S&T, analyst-tier (worked down from his title). **Hook:** his own 2026-09-15 rates note, quoted by CNN and syndicated on Yahoo Finance. **Give:** the FOMC engine. **Gate:** analyst 30/74, SEND (re-run 10-03). **292 characters.**
+
+> Hey Vail, your Sept 15 note said the Fed couldn't easily hold rates without eroding its inflation-fighting credibility. As a Seton Hall sophomore I built an ordered-logit model of 36 years of FOMC decisions. Where would it break? 10 min by phone Tue-Thu, or no worries if not.
+>
+> Kenneth Lionel
+
+**Check before sending:** search his name plus "BMO Capital Markets". If the profile doesn't show BMO, don't send. **Expiry:** if this isn't sent by 10-30, the Sept 15 reference is stale. Swap in his latest quoted note, and read it first. **Keep out:** his school and the track detail. They came from search snippets only, because the BMO page returned 403. **If he accepts but is silent for 21 days:** one t1 carrying the engine's call for the next FOMC meeting, then stop.
+
+### #4 · Wed 10-14 · Chris Droussiotis, Instructor of Finance, Seton Hall (ex-MD and Head of Strategic Credit Products, SMBC) · in person, Jubilee Hall · no email
+**Hook:** he ran a leveraged loan book of more than $10B at SMBC (Columbia SPS bio). **Gate:** faculty 0/64, SEND.
+
+> When: no hours are published on his Seton Hall profile (retrieved 2026-10-02). Call the Finance office, (973) 761-9222, for them, then walk into Jubilee Hall Wednesday 10-14 or the first hour after it.
+> The one question: which course you teach here gets closest to how the SMBC leveraged loan book actually ran, and can a sophomore take it this spring? If that's not something you'd know, a name is plenty.
+> What Kenneth brings: one printed page from the Hall Street Fund's Northrop Grumman first review, filed numbers only.
+
+**Action Monday 10-05:** call (973) 761-9222 and ask for his office hours. **Don't bring up** Auctus or Alt. Ego. His file says not to pitch Kenneth's ventures to a VC-adjacent professor on the first or second touch.
+
+### #5 · Thu 10-15 · Daniel Rossi, JPMorgan (former Hall Street Fund president) · in-thread LinkedIn
+**Thread read (7 messages):** Daniel offered a call on 2025-11-10 and gave a phone number on 11-11. Kenneth never set the call up. **Gate:** analyst 31/69, SEND. 75 words.
+
+> Hey Daniel,
+>
+> When I first wrote you last fall, I'd just joined the Hall Street Fund you once led as president. Where things stand now: I was elected co-VP this September, and I wrote the thesis behind our 200-share Merck position.
+>
+> I'd love to hear how the fund carried into your seat at JPMorgan. Would 10 minutes by phone work next week? Tuesdays, Wednesdays and Thursdays are wide open for me.
+>
+> Best regards,
+> Kenneth Lionel
+
+**If he's silent by 11-13:** park him until January 2027. This is Kenneth's third message in a row in this thread.
+
+### #6 · Fri 10-16 · Taig Singh, Quantitative Trading Intern, Jane Street · in-thread LinkedIn
+**Thread:** Kenneth's long, formal note on 04-07 got no reply. This message is shorter and says so. **Gate:** analyst 30/74, SEND. 65 words.
+
+> Hey Taig,
+>
+> I wrote you in April with a long note and no real question. What has the Jane Street quant trading internship tested you on most, the math, the speed or the judgment?
+>
+> I'm a sophomore at Seton Hall studying Mathematical Finance. A 10-minute call Tuesday to Thursday would be great. If a one-line answer is easier, that works too.
+>
+> Best regards,
+> Kenneth Lionel
+
+**Check before sending:** if his profile shows a new seat, ask about that seat instead. **No follow-up.** A third unanswered note in this thread isn't worth writing.
+
+### #7 · Mon 10-19 · John Novak, Sales Specialist, Matrix Executions · in-thread LinkedIn
+**Thread:** they had a call after the close on 03-11, and John emailed him on 03-12. Kenneth has been silent for 204 days. **Gate:** analyst 34/64, SEND (re-run 10-03). 74 words.
+
+> Hey John,
+>
+> You took my call after the close in March and emailed me the next day, and I never followed up. That's on me. Since March, the Hall Street Fund at Seton Hall elected me co-VP.
+>
+> How does the sales seat at Matrix Executions run day to day? I'd value 10 minutes by phone after the close, Tuesday through Thursday. If that's not easy, a line here is plenty.
+>
+> Best regards,
+> Kenneth Lionel
+
+**If there's no reply in 10 business days:** one t1, then stop. Don't confuse him with Gregg Novek (#10). They're different people at different firms, a week apart, and the two messages share no sentence.
+
+### #8 · Fri 10-23 · Aidan Kelly, Analyst, External Investing Group, Goldman Sachs · LinkedIn connection request with note · linkedin.com/in/aidan-a-kelly
+**Hook:** Seton Hall '24, and he came back for the 2025-04-04 Buccino alumni panel (shu.edu news page). **The ask:** a Stillman Exchange feature. The note only asks to pitch the editors, so it doesn't promise publication. **Gate:** analyst 30/64, SEND. **285 characters.**
+
+> Hey Aidan, you came back to Seton Hall for the April 2025 Buccino alumni panel. I'm a sophomore here, co-VP of the Hall Street Fund, and a Stillman Exchange writer. Could I pitch our editors a profile of your path to Goldman, from a 10-minute call? Totally fine if not.
+>
+> Kenneth Lionel
+
+**Check before sending (required):** Aidan Kelly is a common name. The profile must show both Seton Hall and Goldman Sachs. The 09-28 email to a guessed `@gs.com` address is retired. Don't send it.
+
+### #9 · ≥ Mon 10-19, ONLY after Al replies to #1 · Albert Savastano, asking for an intro to Nelson Peña (Equity Trader, Lazard AM) · in-thread LinkedIn
+**Double opt-in:** Al asks Nelson first, and Kenneth writes Nelson only after Nelson says yes. **Gate:** vp 25/64, SEND. 74 words.
+
+> Hey Al,
+>
+> One more thing, and only if it's easy. Nelson Peña trades equities at Lazard, and we've been connected on LinkedIn since April without ever talking. Would you be comfortable asking him whether he'd take a 10-minute call with me on a Tuesday, Wednesday or Thursday? If he says yes, I'll reach out to him myself. If that's not something you'd want to ask him, no problem at all.
+>
+> Best regards,
+> Kenneth Lionel
+
+**Don't send** the older "Al, one more, and only if it's easy…" text in `albert-savastano.md`. This version replaces it.
+
+### #10 · Mon 10-26 · Gregg Novek, credit data, S&P Global · in-thread LinkedIn
+**Thread (9 messages):** Gregg said yes three times. His last message, on 03-01, was "Next week is good! Whatever works." Kenneth never picked a time. "Mentor" is Gregg's own word, from 02-09. **Gate:** analyst 29/64, SEND. 84 words.
+
+> Hey Gregg,
+>
+> In March you said next week was good, whatever worked, and I never picked a time. Sorry for letting that drop.
+>
+> Since then I was elected co-VP of Seton Hall's student-managed fund.
+>
+> You mentioned you mentor students, so I'm taking you up on it: how does credit product work at S&P Global connect to the people who trade the bonds? Does a 10-minute call fit next Tuesday, Wednesday or Thursday? No worries if a short reply is easier.
+>
+> Best regards,
+> Kenneth Lionel
+
+**Ask for a call only, never coffee:** he lives outside the NY area. **If there's no reply in 5 business days:** t1, then t2 ten business days later, then stop.
+
+### #11 · Mon 11-09 · Yevhenii Kovalenko, incoming Global Equities and Multi-Asset Analyst, Nomura Asset Management International · LinkedIn message (connected since 02-07, never messaged)
+**The give comes first:** a walk-through of the HSF Northrop Grumman first review. He doesn't get the deck itself, which is a team product with placeholders. **Gate:** analyst 35/64, SEND. 68 words.
+
+> Hey Yevhenii,
+>
+> Congrats on the Global Equities and Multi-Asset analyst seat at Nomura Asset Management. I'm a Seton Hall sophomore and co-VP of our Hall Street Fund, which is building a Northrop Grumman first review. What one question would kill that thesis?
+>
+> Glad to walk you through it in 10 minutes by phone, Tuesday to Thursday. No problem if Northrop sits outside your lane.
+>
+> Best regards,
+> Kenneth Lionel
+
+### #12 · Tue 11-10 · Alexis Pani, Corporate Tax Intern, JPMorganChase · LinkedIn message (connected since 01-23) · network: college
+**Gate:** analyst 29/64, SEND. 64 words. It's dated after the JPMorgan sequence closes on 10-29, so it doesn't overlap the S&T messages to the same house.
+
+> Hey Alexis,
+>
+> I've never heard a corporate tax intern at JPMorganChase describe the work, and that's the seat on your profile. I'm a sophomore at Seton Hall majoring in Mathematical Finance.
+>
+> What fills a normal week, and how did you land it? 10 minutes by phone any Tue-Thu, or a quick reply here. No problem if the semester is full.
+>
+> Best regards,
+> Kenneth Lionel
+
+---
+
+## Does each message have a real hook?
+
+| # | Person | Hook rung | Where the hook comes from |
+|---|---|---|---|
+| 1 | Savastano | 2, met in person | Their own thread, plus the in-person meeting on 2026-03-19 |
+| 2 | Thayyar | reply in thread | Kenneth's Sent thread `1a0a628299d9d68f`, and the dashboard that went live 09-30 |
+| 3 | Hartman | 3, recent news | CNN via Yahoo Finance, 2026-09-15 |
+| 4 | Droussiotis | 4, his seat | sps.columbia.edu/person/chris-droussiotis and shu.edu/profiles/droussch.html |
+| 5 | Rossi | 1, shared affiliation | Kenneth's 2025-10-01 opener, which Daniel didn't dispute. Use it only in a message to Daniel himself. |
+| 6 | Singh | 4, his seat | LinkedIn export (Connections.csv, 2026-09-06) |
+| 7 | Novak | 2, same room | Thread from 03-11/12 |
+| 8 | Kelly | 1, shared affiliation | shu.edu Buccino panel news page, 2025-04-04 |
+| 9 | Savastano → Peña | 2 | Export: connected 2026-04-13 |
+| 10 | Novek | 2 | Thread, 02-09 through 03-01 |
+| 11 | Kovalenko | 3, new seat | Export, 2026-09-06 |
+| 12 | Pani | 4, her seat | Export |
+
+Kenneth facts used across all of them: he's a Seton Hall sophomore in Mathematical Finance; he was elected co-VP of the Hall Street Fund on 2026-09-01; he writes for the Stillman Exchange (Kenneth confirmed this 10-01); he wrote the Merck thesis; the HSF Northrop first review exists (`os/career/hsf/decks/noc_checkpoint_one.py`). All are in `os/career/connect/profile.json` → `kenneth_facts`. No two messages share a sentence except the sign-off.
+
+## Sourcing (part A)
+
+**5 net-new contacts.** Hartman and Novak were sourced by extro. Singh, Kovalenko and Pani came from the queue, with files created. **S&T seniority split: 4 analyst, 0 associate, 0 vp, 0 md** (Pani is filed as college). The MD cap wasn't used.
+
+**What didn't work, so the next pass doesn't spend time on it again:**
+- The Seton Hall class-of-2026 page lists only Sarah Hart (already in the CRM) and one JPM corporate analyst.
+- Site searches for alumni panels and placements came back empty.
+- These pages returned 403 or 404: the BMO bio pages, CNBC, Natixis research (researchpool), and Compass Point's team page.
+- Anders Opitz (Regions) is a thread where Kenneth owes the move. He can only be reached through an existing Regions contact, so no file was written.
+- The NJ title-association leads belong to the bmw/apex/cruise pipeline and were left alone.
+
+## Files
+
+- `areas/network/connect/drafts/2026-10-02.md`: 9 queue sections. The 5 new ones are #4, #6, #8, #11 and #12.
+- `areas/network/connect/drafts/2026-10-01.md`: holds the live text for #2, #5 and #9.
+- `areas/network/contacts/albert-savastano.md`: holds #1. Use the last Draft B section, the 2026-10-01 pm one.
+- New contact files: `areas/network/contacts/{taig-singh,yevhenii-kovalenko,alexis-pani,vail-hartman,john-novak}.md`.
+- Fixed in place: `{chris-droussiotis,aidan-kelly}.md`.
+- `areas/network/state.md`: 313 contacts, 73 overdue, MDs are 35.7% of the S&T lane.

@@ -64,3 +64,9 @@ _inbox-processor update 2026-09-21_
 
 ## Recent context (added)
 2026-09-21 — BMW RE lane overran its $8/day sub-budget (~$20/run, cause: discovery fan-out with two parallel subagents). Lane shipped 7/15 leads. Decide: cap fan-out or raise sub-budget (see inbox [DECIDE]).
+
+---
+_inbox-processor update 2026-10-02_
+
+## Open threads (added)
+- **Contract duration options** — voice note 2026-10-01: "You can do quarterly yearly contracts." Consider offering quarterly and annual retainer structures as alternatives to month-to-month. Pricing/packaging call to make at next Auctus positioning review.

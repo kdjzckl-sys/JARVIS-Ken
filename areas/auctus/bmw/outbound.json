@@ -1,14 +1,14 @@
 {
-  "updated": "2026-09-30T20:00:14.158Z",
+  "updated": "2026-10-01T19:16:04.859Z",
   "window": {
     "stages": [
       "sourced",
       "contacted"
     ],
-    "leads_in_window": 1271
+    "leads_in_window": 1279
   },
-  "verified": 471,
-  "blocked": 800,
+  "verified": 475,
+  "blocked": 804,
   "handed_to_lambo": 0,
   "routed": {
     "cruise": {
@@ -67,7 +67,7 @@
       ]
     },
     "apex": {
-      "count": 275,
+      "count": 279,
       "leads": [
         "core-real-estate",
         "the-modlin-group",
@@ -20326,14 +20326,16 @@
         "icp": "pass",
         "email": "fail",
         "phone": "pass",
-        "social": "fail",
+        "social": "pass",
         "compliance": "pass"
       },
       "referral": false,
-      "verified": false,
-      "channels": [],
+      "verified": true,
+      "channels": [
+        "apex"
+      ],
       "followup": false,
-      "blocked_reason": "unreachable"
+      "blocked_reason": null
     },
     {
       "lead_id": "lutz-selig-zeronda-cpas-llp",
@@ -20371,6 +20373,132 @@
         "icp": "pass",
         "email": "fail",
         "phone": "pass",
+        "social": "pass",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": true,
+      "channels": [
+        "apex"
+      ],
+      "followup": false,
+      "blocked_reason": null
+    },
+    {
+      "lead_id": "wojeski-company-cpas-pc",
+      "checks": {
+        "icp": "pass",
+        "email": "fail",
+        "phone": "pass",
+        "social": "pass",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": true,
+      "channels": [
+        "apex"
+      ],
+      "followup": false,
+      "blocked_reason": null
+    },
+    {
+      "lead_id": "hfco-haefele-flanagan-co-pc",
+      "checks": {
+        "icp": "pass",
+        "email": "fail",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "unreachable"
+    },
+    {
+      "lead_id": "firley-moran-freer-eassa-cpa-pc",
+      "checks": {
+        "icp": "pass",
+        "email": "fail",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "unreachable"
+    },
+    {
+      "lead_id": "rbsm-llp",
+      "checks": {
+        "icp": "pass",
+        "email": "fail",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "unreachable"
+    },
+    {
+      "lead_id": "dimarco-abiusi-pascarella-cpas-pc",
+      "checks": {
+        "icp": "pass",
+        "email": "fail",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "unreachable"
+    },
+    {
+      "lead_id": "peretz-resnick-mitgang-marcus-llp",
+      "checks": {
+        "icp": "pass",
+        "email": "fail",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "unreachable"
+    },
+    {
+      "lead_id": "curchin-group-llc",
+      "checks": {
+        "icp": "pass",
+        "email": "fail",
+        "phone": "pass",
+        "social": "pass",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": true,
+      "channels": [
+        "apex"
+      ],
+      "followup": false,
+      "blocked_reason": null
+    },
+    {
+      "lead_id": "kvlsm-llp",
+      "checks": {
+        "icp": "pass",
+        "email": "fail",
+        "phone": "pass",
         "social": "fail",
         "compliance": "pass"
       },
@@ -20385,7 +20513,7 @@
     "mode": "heuristic-local",
     "blocked_reasons": {
       "icp": 412,
-      "unreachable": 386,
+      "unreachable": 390,
       "compliance": 2
     },
     "note": "Heuristic gate from deal channels/qual/notes — no live deliverability/identity/consent verification (needs enrichment). Nothing was sent."

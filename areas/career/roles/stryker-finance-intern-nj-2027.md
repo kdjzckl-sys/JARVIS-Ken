@@ -22,7 +22,7 @@ packet: none
 cv_variant: "FINANCE"
 sourced: 2026-09-03
 applied: ""
-revisit: 2026-10-01
+revisit: 2026-10-15
 ---
 
 # Stryker — Summer 2027 Finance Internship, New Jersey
@@ -82,3 +82,4 @@ CRM grep 2026-09-03 for "stryker": none.
   **correctly has no packet** — same handling as `richmond-fed-summer-2027-internships.md` at 69.
   The 2026-09-03 Kenneth class-year override does not reach this role: it is not class-year blocked,
   `eligible: yes`, and the 70 bar is what governs it.
+- 2026-10-01 — revisit: **still live, still `open` at 65, still no packet.** Workday cxs endpoint re-fetched first-party: *"Summer 2027 Internship - Finance - New Jersey"*, *"Posted 29 Days Ago"*, `canApply: true`, no end date or application deadline stated; eligibility unchanged (*"Cumulative 3.0 GPA or above (verified at time of hire)"*, *"must remain enrolled in a degree-seeking program after the internship"*, no sponsorship). Below the 70 bar by rule; remains the honest NJ fallback. `revisit: 2026-10-15` — no stated close, re-check it is still up.

@@ -468,6 +468,27 @@ $claudeArgs = @(
 # Optional per-agent model override (registry `Model` field). Absent → CLI default.
 if ($entry.Model) { $claudeArgs += @("--model", $entry.Model) }
 
+# ─── Foreground-only subagents ─────────────────────────────────────────────
+# In print mode the model can launch subagents/shells with run_in_background,
+# end its turn "waiting to be notified", and the CLI then idles up to
+# CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS (600s) before killing the background work
+# and exiting. The run reports a clean end_turn and files nothing. 16 runs
+# 2026-07-31..10-02 (bmw 4, extro 6, hunter 6) carry the signature, $334.74
+# total; 10 of them filed no deliverable ($173.23).
+# CLAUDE_CODE_DISABLE_BACKGROUND_TASKS=1 removes run_in_background from the
+# Agent AND Bash tool schemas (probed on CLI 2.1.287, 2026-10-02: the param is
+# gone with the var set, present without). Do NOT "fix" this by raising the
+# wait ceiling: CEILING=0 trades a kill for an unbounded hang under a 4h lock.
+$env:CLAUDE_CODE_DISABLE_BACKGROUND_TASKS = "1"
+
+# No self-spawn. The per-agent mutex above is keyed on runner lock files, so it
+# only stops a second RUNNER dispatch; an Agent-tool spawn of the agent's own
+# subagent_type happens inside this claude.exe and never touches it (bmw
+# 2026-10-02 spawned a `bmw` subagent mid-run). A deny rule is enforced even
+# under --dangerously-skip-permissions (docs: permission-modes, "Deny rules
+# block in every mode, including bypassPermissions").
+$claudeArgs += @("--disallowedTools", "Agent($Agent)")
+
 # Optional PER-RUN dollar ceiling (registry `MaxBudgetUsd`). --max-budget-usd is
 # print-mode-only and counts subagent spend toward the cap. This is the bound
 # --max-turns cannot provide: turns get monotonically more expensive as context
@@ -688,10 +709,17 @@ if ($global:JarvisTemplateDeliverable -and $global:JarvisTemplateDeliverable.Con
     }
 }
 
+# Background-wait kill: the CLI printed its own termination notice. Classified
+# separately so it is not buried under no_brief (same symptom, different cause,
+# different fix). Should read zero now that background tasks are disabled above;
+# a non-zero count means the switch stopped working on a CLI upgrade.
+$bgKilled = $rawOutput -match 'Background tasks still running after \d+s; terminating'
+
 if (-not $briefPath -and -not $deliverableOk -and $global:JarvisAgentRequiresBrief -contains $Agent) {
     $expectedLabel = if ($deliverableName) { $deliverableName } else { "JARVIS/wiki/raw/agents/$Agent" }
     $noBriefCost = ([double]$cost).ToString('0.########', [System.Globalization.CultureInfo]::InvariantCulture)
-    Add-LineSafe -Path $UsageLog  -Value "$(Get-Date -Format 'yyyy-MM-ddTHH:mm:ss') agent=$Agent status=error reason=no_brief cost_usd=$noBriefCost turns=$turns duration_ms=$([int]$durationMs) detail=`"ran clean but filed no deliverable at $expectedLabel`""
+    $noBriefReason = if ($bgKilled) { "bg_wait_killed" } else { "no_brief" }
+    Add-LineSafe -Path $UsageLog  -Value "$(Get-Date -Format 'yyyy-MM-ddTHH:mm:ss') agent=$Agent status=error reason=$noBriefReason cost_usd=$noBriefCost turns=$turns duration_ms=$([int]$durationMs) detail=`"ran clean but filed no deliverable at $expectedLabel`""
     Add-LineSafe -Path $InboxPath -Value "[$(Get-Date -Format 'yyyy-MM-dd HH:mm')] $Agent FAILED — no deliverable at $expectedLabel (cost `$$([math]::Round($cost,2)), turns=$turns, see $RunLog)"
     Write-Error "$Agent produced no deliverable at $expectedLabel despite exiting clean — see $RunLog"
     Remove-Item $MyLock -Force -ErrorAction SilentlyContinue
@@ -702,7 +730,9 @@ if (-not $briefPath -and -not $deliverableOk -and $global:JarvisAgentRequiresBri
 $briefLabel = if ($briefPath) { $briefPath } elseif ($deliverableOk) { $deliverableName } else { "(no wiki brief — see $RunLog)" }
 # Write the durable usage accounting FIRST. The brief already succeeded; budget
 # tracking must not depend on the inbox write or the scoring step that follow.
-$usageLine = "$(Get-Date -Format 'yyyy-MM-ddTHH:mm:ss') agent=$Agent status=ok cost_usd=$cost turns=$turns duration_ms=$([int]$durationMs) brief=$briefLabel"
+# warn= sits BEFORE brief= so anything reading brief= to end-of-line is unaffected.
+$bgWarn = if ($bgKilled) { " warn=bg_wait_killed" } else { "" }
+$usageLine = "$(Get-Date -Format 'yyyy-MM-ddTHH:mm:ss') agent=$Agent status=ok cost_usd=$cost turns=$turns duration_ms=$([int]$durationMs)$bgWarn brief=$briefLabel"
 Add-LineSafe -Path $UsageLog -Value $usageLine
 
 # Bank this run for the cache. Only a run that actually produced a brief is

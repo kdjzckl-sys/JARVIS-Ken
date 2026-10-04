@@ -11,7 +11,7 @@ status: met-in-person
 sourced: 2026-09-17
 first_touch: 2026-03-17
 last_touch: 2026-03-19
-next_touch: 2026-10-02  # re-dated 2026-10-01 connect-queue pass
+next_touch: 2026-10-05  # re-dated 2026-10-04 voice rewrite; 10-02 send missed
 priority: high
 pirate_overlap: true
 email: ""
@@ -258,3 +258,48 @@ Draft B (LinkedIn, in-thread) is unchanged and still the live send. It was due 2
 > Thanks, Kenneth
 
 - 2026-10-01: Draft B re-dated 10-02. Nelson Peña intro ask appended, gated on Al's reply (`nelson-pena.md`). Nothing sent.
+
+- 2026-10-01 (pm): The Nelson Pena intro ask was REDRAFTED in kenneth-t1 format. Live text: `areas/network/connect/drafts/2026-10-01.md` section `li:nelson-pea`. It supersedes the quoted version above. Same gate: send only after Al replies to Draft B, and not before 10-19. Draft B itself is still in the old format (117 w) and has not been redrafted. Nothing sent.
+
+## Draft B — REDRAFTED 2026-10-01 (pm), kenneth-t1 format. THIS IS THE LIVE SEND. Send 2026-10-02.
+
+Supersedes the 117-word Draft B above (Kenneth asked for the redo on 2026-10-01). **Channel:** LinkedIn, in-thread. **75 words incl. greeting and sign-off.** It makes no causal claim about his advice. Claims: co-VP HSF (Kenneth confirmed 2026-10-01). The Nelson Pena intro ask stays gated on Al replying to this.
+
+> Hey Al,
+>
+> We met at your 30 Rock office in March, and I owe you an update. I'm a sophomore now, co-VP of the Hall Street Fund, and aiming at markets rather than coverage.
+>
+> One question: what does your seat see in a bank's print that the desk trading it misses? Could we do 10 minutes by phone next week, Tuesday through Thursday? No problem if a line back is easier.
+>
+> Best regards,
+> Kenneth Lionel
+
+*Gate: MASS 29 / SIGNAL 64* (vp), SEND.
+
+- 2026-10-01 (pm): Draft B redrafted in kenneth-t1 format, 75 w, gate SEND. Nothing sent.
+
+## 2026-10-04 — VOICE REWRITE. THIS IS THE LIVE SEND. Supersedes every earlier draft in this file and in connect/drafts/2026-10-01.md / 2026-10-02.md.
+
+Why rewritten: the 10-02 send sheet scored 17/20 and lost on voice: every message ended on a soft escape hatch plus "Best regards, Kenneth Lionel", and "10 minutes by phone, Tuesday through Thursday" repeated across the batch. This version drops the escape hatch, signs by channel (chat-register "Kenneth" or nothing in threads Kenneth has already had; no sign-off on connection notes; "Best regards, Kenneth Lionel" only on cold first-touch email), and asks for one specific thing.
+
+In-thread LinkedIn (same thread as March). **Send Mon 2026-10-05.** Ask: a call Thu 10-08 at 4 (he said afternoons; they met at 4 in March).
+
+> Hey Al,
+>
+> In March you had me up to 30 Rock, and I said I'd adjust based on your advice. I did: I moved from banking toward markets, and the Hall Street Fund elected me co-VP.
+>
+> I built a model of the Fed's reaction function, which left me one question for your seat: how fast does a rate call reach your bank earnings estimates? You said afternoons work. Could I call Thursday the 8th at 4?
+>
+> Kenneth
+
+- Gate `--level vp`: MASS 7.5 / SIGNAL 69.4, SEND (2026-10-04). 77 words, 398 characters.
+
+**Second message, gated:** in-thread, only after Al replies to the one above, not before 2026-10-19. Double opt-in. One of only two release lines on the whole sheet, earned because it asks him to spend status.
+
+> Hey Al,
+>
+> A second, smaller ask. Nelson Peña trades equities at Lazard, and we've been connected on LinkedIn since April 13 without ever speaking. Would you ask him whether he'd take a short call with me? I can send you the note I'd write him, so you see exactly what he'd get. If it's awkward to ask, say so and I'll leave it.
+
+- Gate `--level vp`: MASS 6.7 / SIGNAL 68.8, SEND (2026-10-04). 63 words, 326 characters.
+
+- 2026-10-04 — Voice rewrite written (extro). Nothing sent. After sending: `py -3 bin/network/mark_sent.py albert-savastano`.

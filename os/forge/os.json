@@ -60,6 +60,10 @@
       "what": "the agent registry and dispatch"
     },
     {
+      "path": "bin/wheel",
+      "what": "the OS wheel -- PowerShell startup carousel of the five OSes, read live from the manifests (Class C, read-only)"
+    },
+    {
       "path": "bin/modellab",
       "what": "which model runs which fleet seat; probe -> bench -> rank -> apply"
     },

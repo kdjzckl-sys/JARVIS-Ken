@@ -2,7 +2,7 @@
 description: The FOMC reaction-function engine — what the Fed does at the next meeting, the drivers behind it, and the walk-forward record that says how much to trust it. Class C, deterministic, no spend.
 ---
 
-# /fed [predict | path | score | drivers | history | rebuild]
+# /fed [predict | watch | path | score | drivers | history | rebuild]
 
 The learning layer on 36 years of FOMC decisions, and the ordered-logit predictor
 that reads the next meeting off it. Everything is derived at run time from FRED /
@@ -32,17 +32,27 @@ Fed call from a reaction function rather than a headline is the S&T interview.
    distribution, the expected move in basis points, the implied target, and the
    three or four features doing the most work on each side. Lead with the
    probability, never the argmax.
-2. **path** — `python cli.py path --n=4`. Report it with the caveat attached, in
+2. **watch** — `python cli.py watch` (`--n=8` default). The CME watch: what the
+   fed funds futures strip prices at each upcoming meeting, FedWatch-style — the
+   move priced at each meeting, the contract it came off, and the target-range
+   distribution after each. This IS a rate path (the priced one), unlike `path`.
+   Lead with the meeting-by-meeting odds, then the cumulative "above today's
+   range", and always quote the SOFR-options cross-check beside the far rows:
+   the two-outcome split cannot show a cut tail and the options can. Flag any
+   row marked STALE. If a press "CME FedWatch" number disagrees with this, say
+   both and note the press figure was not reproducible here (CME blocks
+   automated access; this reads Yahoo's ZQ settlements).
+3. **path** — `python cli.py path --n=4`. Report it with the caveat attached, in
    the same breath, every time: every meeting past the first is scored on
    *today's* data, so it is "what would they do if nothing changed", not a rate
    path. Do not let it be quoted as a terminal-rate forecast.
-3. **score** — `python cli.py backtest`. Report direction accuracy **next to**
+4. **score** — `python cli.py backtest`. Report direction accuracy **next to**
    always-hold, market-implied and repeat-last. A number without its baselines is
    not a result.
-4. **drivers** — `python cli.py coefficients`. The fitted reaction function,
+5. **drivers** — `python cli.py coefficients`. The fitted reaction function,
    signed. Useful when Kenneth wants to argue with the model rather than read it.
-5. **history** — `python cli.py history --n=20`. What the Fed actually did.
-6. **rebuild** — `python cli.py all`. Refetches the calendar and every series,
+6. **history** — `python cli.py history --n=20`. What the Fed actually did.
+7. **rebuild** — `python cli.py all`. Refetches the calendar and every series,
    relabels, retrains, rescores. Takes a few minutes; run it after a meeting or
    when a major print lands.
 

@@ -253,3 +253,5 @@ matches. No ask generated; extro is 23 drafts deep unsent.
   `/fellowship/`. **Not corrected blind**, because the CTA target was not resolved this pass; recorded
   so the October revisit fixes the link before anything is submitted into it.
 - 2026-09-30 - re-verified: sweep 403 is a bot wall: non-browser fetch of futurefounders.com/fellowship/ returned HTTP 200 today (les-00003). No change.
+- 2026-10-01 — re-verified futurefounders.com/fellowship/ (non-browser fetch, HTTP 200, 312KB — no 403 this time): "Applications for the Fellowship are currently closed. Join our waitlist to be the first to know when applications reopen in October 2026." Still pre-open; no day-of-month published. Stays watch.
+- 2026-10-02 - sweep 403 is the bot wall (les-00003): same URL returns HTTP 200 with a browser user-agent. Exists; no date published. Stays watch, revisit 2026-10-06.

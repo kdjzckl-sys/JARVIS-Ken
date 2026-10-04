@@ -1,0 +1,7 @@
+node_modules/
+.remotion/
+out/*
+!out/warrant-concept-v1.mp4
+!out/warrant-concept-v1-vertical.mp4
+!out/stills/
+src/fonts.gen.ts

@@ -347,3 +347,5 @@ it can be closed truthfully.**
   browser-UA curl** - a client-rendered shell. **Not treated as evidence of anything** (`les-00003`); the
   Avature project page is the first-party surface that renders, and it is what the date comes from.
 - 2026-09-30 - re-verified: own page: "Applications are open now and will close on Sunday, October 4 at 11:59pm ET", unchanged.
+- 2026-10-01 — re-verified goldmansachs.com program page (HTTP 200): "Applications are open now and will close on Sunday, October 4 at 11:59pm ET" / "Undergraduate and master's students graduating between December 2028 - June 2029". Unchanged. 3 days.
+- 2026-10-02 - Avature page re-verified first-party: "Applications are open now and will close on Sunday, October 4 at 11:59pm ET." Unchanged. (goldmansachs.com program page 403s to WebFetch; Avature is the source.)
