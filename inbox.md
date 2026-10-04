@@ -279,3 +279,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-10-04 18:21] kenny SKIPPED — daily budget $7 hit (today: $7.62544995)
 [2026-10-04 18:27] rolls ran — JARVIS/wiki/raw/agents/rolls/2026-10-04-auctus-rollup.md (turns=10, cost=$1.2708)
 [2026-10-04 18:47] extro ran — JARVIS/wiki/raw/agents/extro/2026-10-04-extro-daily-refire.md (turns=5, cost=$5.0444)
+[2026-10-04T18:54:33] [QUESTION from maybach] Hold all 126 Alt. Ego fund emails until the Oct 5 cohort's D7 lands on Oct 12, and lead the raise with programs only (speedrun SR008 Oct 12-Nov 1, YC W27 Nov 2, Techstars NYC Nov 18) - yes or no?  (id: 20261004-185433-maybach-0 — answer via dashboard or: write reply to runtime/agent-replies/20261004-185433-maybach-0.md)  Brief: JARVIS/wiki/raw/agents/maybach/2026-10-04-altego-rollup.md

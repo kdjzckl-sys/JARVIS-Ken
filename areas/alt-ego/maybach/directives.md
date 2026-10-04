@@ -305,3 +305,26 @@ answer. Check the registry before steering midas again.
 **Verify the artifact landed before logging the run**, and check the source-of-truth
 date before executing against it. Both still apply. Add a third: **check the worker is
 scheduled before writing it a spec.**
+
+# 2026-10-04: this week's focus
+
+## The focus, in one line
+
+The friends beta opens Mon 10-05 at alt-ego.org/app. For the next 8 days the fleet works for two numbers: how many friends finish the identity test, and the Oct 5 cohort's D7 on Oct 12, which is also the day the a16z speedrun SR008 priority window opens. Research that doesn't feed one of those two numbers waits.
+
+## What midas produces against
+
+The friends-beta kit (`areas/alt-ego/beta-launch/friends-kit.md`) is done and good. Next: once ferrari's second-wave invite loop lands, cut it into hand-send copy (DM / text / group chat) using the kit's voice and length limits. Also produce a day-3 and day-7 IG text card built from REAL tracker counts, or nothing if the counts are embarrassing. Never invent a number, never post. Midas still has no agent cron. It runs when dispatched; don't assume it will pick this up.
+
+## What pagani produces against
+
+The logo v0 shipped into the product. Next, and only on request: a phone-framed reveal-screen still for the landing page (PRISM's open landing item "show the real product") from a REAL screen recording, plus a faceless text-card template for the feed. No generated human figures (the 09-08 rule). Log the brief to `JARVIS/wiki/raw/agents/pagani/`, because two artifacts in a row have shipped without one.
+
+## Queue changes made this run
+
+- bugatti watchlist: NEW #1 is the speedrun SR008 bar (re-verify dates, in-lane alumni traction at acceptance, what the application asks for). Habit Doom → #2.
+- ferrari queue: NEW #1 is CREATE friends-beta second-wave invite loop (the Focustown friend-gate translated for a web app). The 41-overlay CREATE stays #2.
+
+## Standing note: updated
+
+The failure mode flipped. For four months the research ran and execution didn't. This week execution shipped (product, kit, logo) through PRISM and direct dispatch, while the cron fleet spent most of its money re-writing one research slug. Check whether an output reaches the beta funnel or the Oct 12 number before paying for it.
