@@ -54,6 +54,14 @@ def label(score, n):
 
 def main():
     hyps, rows, bad = load()
+    held = defaultdict(int)
+    hp = os.path.join(HERE, "held.jsonl")
+    if os.path.exists(hp):
+        for line in open(hp, encoding="utf-8"):
+            try:
+                held[json.loads(line)["h"]] += 1
+            except (ValueError, KeyError):
+                pass
     by = defaultdict(list)
     for r in rows:
         by[r["h"]].append(r)
@@ -70,7 +78,7 @@ def main():
         pv = [r for r in ev if r["tier"] in GRADE_TIERS and r.get("verified")]
         ps = sum(SIGN[r["dir"]] for r in pv)
         grade = f"{label(ps, len(pv))} ({ps:+d}, n={len(pv)})"
-        flag = "THIN" if len(pv) < 3 else ("DISAGREE" if (s > 0.5 and ps <= 0) or (s < -0.5 and ps >= 0) else "")
+        flag = f"HELD {held[h['id']]} (status unreliable until reviewed)" if held.get(h["id"]) else "THIN" if len(pv) < 3 else ("DISAGREE" if (s > 0.5 and ps <= 0) or (s < -0.5 and ps >= 0) else "")
         out.append(f"| {h['id']} | {'YES' if h.get('kill_relevant') else ''} | {label(s, len(ev))} | {s:+.2f} | {grade} | {flag} | "
                    f"{cnt['+']}/{cnt['-']}/{cnt['0']} | {new} | {h['claim']} |")
     out += ["", "## Latest evidence (newest pass first)", ""]

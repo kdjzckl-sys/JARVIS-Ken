@@ -9,6 +9,8 @@ LEDGER.md through score.py. Guardrails:
   - merged.log records each inbox file merged, so a re-run is idempotent
 Usage: python merge.py            (merge everything pending)
        python merge.py --dry-run  (report only)
+       python merge.py --release-held "<reviewer + reason>"  (after a human-directed review: move every
+         held.jsonl row into evidence.jsonl, stamped with released_by; held.jsonl is archived, not deleted)
 """
 import glob, json, os, re, subprocess, sys
 from datetime import datetime
@@ -32,7 +34,31 @@ def jl(path):
     return out
 
 
+def release(note):
+    path = os.path.join(HERE, "held.jsonl")
+    rows = jl(path)
+    if not rows:
+        print("nothing held")
+        return 0
+    stamp = datetime.now().astimezone().isoformat(timespec="seconds")
+    with open(os.path.join(HERE, "evidence.jsonl"), "a", encoding="utf-8", newline="\n") as f:
+        for r in rows:
+            r["released_by"] = f"{note} ({stamp})"
+            f.write(json.dumps(r, ensure_ascii=False) + "\n")
+    os.replace(path, os.path.join(HERE, f"held-released-{stamp[:10]}-{len(rows)}.jsonl"))
+    subprocess.run([sys.executable, os.path.join(HERE, "score.py")], check=False)
+    with open(os.path.join(HERE, "runs.log"), "a", encoding="utf-8", newline="\n") as f:
+        f.write(f"{stamp} release-held: {len(rows)} rows; {note}\n")
+    print(f"released {len(rows)} held rows")
+    return 0
+
+
 def main():
+    if "--release-held" in sys.argv:
+        i = sys.argv.index("--release-held")
+        if i + 1 >= len(sys.argv) or len(sys.argv[i + 1]) < 10:
+            print("--release-held needs a reviewer/reason note"); return 2
+        return release(sys.argv[i + 1])
     hyps = {h["id"]: h for h in json.load(open(os.path.join(HERE, "hypotheses.json"), encoding="utf-8"))["hypotheses"]}
     ev = jl(os.path.join(HERE, "evidence.jsonl"))
     seen = {(r["h"], r["url"]) for r in ev if "h" in r and "url" in r}
