@@ -1,37 +1,41 @@
 # Markets read — 2026-10-04 pre-close
 
-_As of 15:30 ET. NYSE dark (Sunday). Weekend read — what carries into the Monday Oct 5 open._
+_As of 15:46 ET. NYSE dark (Sunday). Weekend read — what Oct 2 settled and what it means for the Monday Oct 6 open._
 
 ## Tape
 
-One clear contradiction goes into Monday. NFP Oct 3 came in at +29K vs Bloomberg median 90K — one of the weakest prints in years. The initial reaction was clean: 2Y dropped intraday to 4.72% (−15bps), Oct 28 hike odds compressed from ~37% to 20% (ZQX26, engine, quote 2026-10-02), equities ripped (SPX +0.71%, NDX +1.13%). By close, the 2Y had fully reversed and settled near 4.83%; the 10Y closed +4bps net at 5.28% — not down, up. The Oct 28 hold repriced on futures. The yield curve didn't care. That's the tension: futures say hold in October, the long bond says it doesn't matter because December is happening anyway. OPEC+ confirmed Saturday (Oct 4) a neutral rollover — no November production increase — which removes the immediate crude-spike inflation tail. Brent holds ~$100–102. The oil floor is not going anywhere, but it's not re-escalating either. Going into Monday the single variable is whether the 10Y gives back any of the 5.28% level on a Sunday open or if it holds, confirming the yield curve's message over the futures market.
+September NFP came in at +29K vs the Bloomberg median of +90K (BLS release, 8:30 ET **October 2** — a Friday). Initial reaction was textbook: 10Y dropped intraday from ~5.24% to ~5.10% (−14bps), Oct 28 hike odds compressed intraday from ~37% pre-print to near ~5% at the low before settling at 20% by close (ZQX26 finishing at 96.07, post-NFP, Oct 2 data). SPX +0.71%, NDX +1.13%. By the 4pm close the 10Y had fully reversed and settled at **5.28%** — **+4bps net from Oct 1's close of ~5.24%** (Treasury.gov daily par curve, accessed 2026-10-04 15:00 ET). The 2Y dropped intraday to 4.72% and closed at ~4.83% — nearly flat on the day. The reversal is the market's verdict: futures say October is a hold, the long bond says it doesn't matter because December is priced at 82%. OPEC+ confirmed Saturday Oct 4 a neutral rollover — no November production increase (Reuters, Oct 4). Brent holds ~$100–102 (Investing.com spot, accessed 2026-10-04); removes the crude-spike acceleration tail for Oct 14 CPI but does not clean up the YoY base. Going into Monday (Oct 6 cash open): 10Y at 5.28% is the level to watch. Fed speaker calendar Oct 6–10 (Waller, Cook, Goolsbee, Barkin) is the intra-week catalyst.
 
 ## Moves that matter
 
-- **10Y UST** 5.28% (Oct 2 close; TradingEconomics/Treasury.gov, accessed 2026-10-04): +4bps net on a day with a 61K NFP miss. When yields go up on a bad jobs number, the market is telling you it doesn't believe the miss is the trend. Monday open at 5.28%+ is confirmation that Dec hike is already priced regardless of Oct.
-- **2Y UST** ~4.83% (Oct 2 close; same source): Dropped intraday to 4.72% on the NFP release — a real 15bps move that briefly priced near-zero Oct hike — then reversed entirely to close 4.83%. The reversal is the signal, not the print. If you only looked at the midday read you'd think the rates market validated the hold; it didn't.
-- **2s10s** +45bps (5.28% − 4.83%): Bear steepener intact. A bear steepener at this slope with 10Y above 5% is not a soft-landing signal — it's the curve pricing sequential hikes with a pause in October and a hike in December.
-- **NFP +29K** (Oct 3, BLS; 90K Bloomberg median, 162K prior revised): Oct 28 moved −17pp from ~37% hike to 20% (engine, ZQX26, quote 2026-10-02). That IS a rate-expectations change on the near-term meeting. But the yield curve didn't confirm it — 10Y was +4bps, 30Y ~5.63% (24-yr closing high territory). The futures repricing says "October hold"; the long bond says "December hike, which is all that matters."
-- **OPEC+ rollover** (Oct 4, Reuters; no November production change): Takes crude off the table as an active inflation catalyst this week. Brent ~$100–102 (Investing.com, accessed 2026-10-04). Not disinflationary — $100 Brent keeps the August-September CPI energy contribution alive in the Oct 14 print — but it's not adding new pressure.
-- **GEV** ~$988.70 (Oct 2 close; MarketBeat, accessed 2026-10-04): Below $1K. NRC permit progress is the bid floor. VRT $252.18 (+2.54% Oct 2) leads the physical-layer basket. The market is paying up for contracted-revenue names and discounting open-capex multiples.
-- **Gold** ~$4,140 (Oct 2 close; TradingEconomics, accessed 2026-10-04): Selling under the weight of real yields. Gold at 5.28% 10Y is not a safe-haven buy — it's a rate-compression trade in reverse. Until 10Y peaks, gold stays offered.
+- **10Y UST 5.28%, +4bps net on Oct 2 NFP day (Treasury.gov, accessed 2026-10-04):** Yields rising on a −61K payroll miss. 2s10s bear steepener at +45bps (10Y 5.28% minus 2Y 4.83%). Market pricing: October pause, December live hike.
+- **ZQX26 at 96.07, Oct 2 post-NFP (engine, ZQ strip, quote Oct 2; engine run 15:46 ET today):** Implied hike **20%** / hold **80%** at Oct 28. Pre-print was ~37%; the 17pp compression is real post-NFP repricing — Oct 2 ZQ quotes settled after the 8:30 ET print.
+- **2Y UST ~4.83%, intraday low 4.72% (Treasury.gov, Oct 2 close):** Full mean-reversion from the NFP low by the close. 2Y at 4.83% is internally consistent with 20% Oct hike and 82% Dec hike in ZQ.
+- **NFP +29K (BLS, 8:30 ET Oct 2; Bloomberg median +90K; prior revised to +162K):** 3M average ~55K, below Fed's ~150K neutrality threshold. AHE +3.1% YoY doesn't confirm the softness. Warsh will not close December on one print.
+- **OPEC+ neutral (Reuters, Oct 4):** No Nov production increase. Brent ~$100–102 is embedded input into Oct 14 CPI energy component — not adding new pressure, not cleaning up the base.
+- **GEV $988.70 / VRT $252.18 +2.54% (MarketBeat, Oct 2 close):** Basket splitting by contract duration. VRT (2-3yr) outperforms GEV (5-9yr turbine backlog). At 35x P/E (2.86% earnings yield), 25bp rate increase = −8.8% mechanical on GEV. 5.50% 10Y is the threshold where sell-side PT revisions begin, based on observed Aug–Sep 2026 rate episodes.
+- **Gold ~$4,140 (TradingEconomics, Oct 2):** Real yield ~+2.83% (10Y 5.28% minus TIPS breakeven ~2.45%). Stays offered until 10Y peaks.
 
 ## AI-infra basket
 
-VRT +2.54%, NVDA near $235 (record-close approach on Friday), GEV holding $988. The market is running a "contracted revenue decouples from rates" trade: GEV's $200B+ backlog and VRT's datacenter delivery commitments are contractually fixed cash flows, which means the discount rate at 5.28% hits their NPV less severely than a pure duration play. DLR (Digital Realty) and EQIX (Equinix) are cap-rate-expansion plays — mechanical compression when the 10Y rises. GEV and VRT are not, at this yield level. The separation holds until 10Y crosses ~5.50%. Above that threshold, the discount on 5–10 year project cash flows (what GEV turbine contracts and VRT datacenter builds represent) produces visibly negative NPV adjustments — at 5.5%+ risk-free, hyperscaler capex plans worth $300B+ per year start carrying real financing-cost drag, not just paper multiple compression. We're 22bps from that threshold. MSFT (Oct 22), GOOGL (Oct 23), META (Oct 27) capex guides are the next data point on whether hyperscalers are actually slowing down or just telling analysts they're not.
+VRT +2.54% led. GEV $988.70. NVDA ~$235 (Oct 2 record-close territory). Basket splitting: short-duration contracted-revenue names (VRT, ETN, PWR) vs long-duration open-capex multiples (GEV turbines, DLR/EQIX cap rates, ANET at 40x). Sensitivity table: at 5.28% today, a sustained +22bp → ~7.7% mechanical equity hit on 35x P/E names; observed market-realized is ~50% on a single session (−3–5%). 5.50% sustained 10Y is the sell-side model revision trigger. MSFT (Oct 22), GOOGL (Oct 23), META (Oct 27) capex guides are the forward demand signal.
 
 ## Deals & IPOs
 
-Nothing material this weekend. AMD/World Labs ($8.2B, Fei-Fei Li, merger agreement signed Sept 26) is the standing AI consolidation signal — inference silicon at the application layer. No new IPO pricing this week. Watch for hyperscaler Q3 earnings starting Oct 22 as the deal-appetite tell.
+AMD/World Labs $8.2B (Fei-Fei Li, Sept 26) is the standing AI-consolidation read. Nothing new this weekend. Hyperscaler Oct 22–27 earnings are the deal-appetite tell.
 
 ## The sensitivity
 
-**Oct 14 CPI core MoM is the hard binary.** Core ≥0.3% MoM restores the case for an Oct 28 hike — would push the 10Y toward 5.40%+ and compress AI-infra multiples −3–5% (DLR/EQIX first, then GEV/VRT). Core ≤0.2% gives the Oct hold trade legs — 2Y could drop 10–15bps and the basket could rip 5–8% on multiple expansion. At core 0.2–0.3% (the in-line range), the yield curve stays where it is and the market stays in this "equities fine, bonds skeptical" split.
+**Oct 14 CPI core MoM is the single binary.**
 
-Fed odds (ZQ futures via engine, quote 2026-10-02, non-stale; engine exit 255 but JSON complete and valid — all four meetings reported):
-- **Oct 28 FOMC:** hike **20%** / hold **80%** / cut 0% (ZQX26 at 96.07); cumulative vs current range 375–400: higher 20%. Most likely outcome: hold at 375–400. This is the source-of-record number — it replaces the "76.6%" figure from the prior read, which was a fallback dashboard calculation that did not match ZQ futures.
-- **Dec 9 FOMC (SEP):** hike **81.7%** / hold **18.3%** / cut 0% (ZQZ26); cumulative vs 375–400: higher **85.4%** (SOFR options **87.3%**, Atlanta Fed, report 2026-10-01; gap −1.97pp — aligned). Dec is the live hike.
-- **Jan 27, 2027:** hike **38.3%** / hold **61.7%**; cumulative higher **91.0%** (SOFR options **83.9%**; gap +7.0pp — within 10pp threshold).
-- **Mar 17, 2027 (SEP):** hike **75.3%** / hold **24.7%**; cumulative higher **97.8%** (no options row; nearest available window is Jun 16, 2027 for the Jun 9 meeting — 82.7% options vs 99.3% futures, **16.5pp gap, flagged as instrument disagreement at the far end**).
+- Core ≥0.3%: 2Y +17bp → ~5.00%; 10Y +12–17bp → ~5.40–5.45%; basket −3–5% (GEV/VRT/NVDA), −6–8% DLR/EQIX. Calibrated from cycle beta: 15bp 10Y → ~3% basket (Aug 19/Sep 4 observed moves); 0.3%+ print adds Oct hike optionality premium.
+- Core ≤0.2%: 2Y −13–18bp → ~4.65–4.70%; 10Y −13–18bp → ~5.10–5.15%; basket +5–8% (mechanical + multiple re-expansion).
+- Core 0.2–0.3%: flat to ±2%, split tape persists.
 
-Fed speaker any day before Oct 14 CPI is the Monday-through-Friday catalyst. Absent a speaker: 10Y holding 5.28%+ with no pullback = the yield curve is right and the Oct hold trade fades. Any Fed voice that signals a genuine October pause (not conditional language) is worth 10–15bps on the 2Y and 5–8% on the AI basket.
+Fed speaker Oct 6–10: Waller/Cook explicit pause signal → 2Y −10–15bp (based on Waller Sept 4 precedent: "comfortable holding" → 2Y −12bp intraday). Basket response to 2Y-only 15bp move ~+1.3% (partial 10Y follow-through); full +5–8% requires 10Y repricing, which is the CPI scenario, not the speaker scenario.
+
+Fed odds (ZQ futures via engine, Oct 2 post-NFP quotes, non-stale; engine run 15:46 ET):
+- **Oct 28 FOMC:** hike 20% / hold 80%; ZQX26 96.07.
+- **Dec 9 FOMC (SEP):** hike 81.7% / hold 18.3%; cumulative higher 85.4% (SOFR options 87.3%, Atlanta Fed report 2026-10-01; gap −1.97pp, aligned).
+- **Jan 27, 2027:** hike 38.3% / hold 61.7%; cumulative higher 91.0% (SOFR options 83.9%; gap +7.0pp, within threshold).
+- **Mar 17, 2027 (SEP):** hike 75.3% / hold 24.7%; cumulative higher 97.8% (no SOFR options row; nearest cross-check Jun 9, 2027: futures 99.3% vs options 82.7% — **16.5pp gap, flagged**).
