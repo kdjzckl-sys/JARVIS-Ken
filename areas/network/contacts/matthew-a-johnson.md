@@ -1,18 +1,18 @@
 ---
 name: Matthew A. Johnson
 network: s-and-t
-tier: ""
+tier: analyst
 entry: known
 source: kenneth
-how_kenneth_knows: "Kenneth had a conversation with him on 2026-10-04."
+how_kenneth_knows: "Kenneth cold-messaged him; they had a conversation on 2026-10-04. He told Kenneth he can reach out with any questions."
 role: Convertible Bonds Trader — UBS
 firm: UBS
-how_met: ""
+how_met: cold-converted
 status: spoke
 sourced: 2026-10-04
 first_touch: 2026-10-04
 last_touch: 2026-10-04
-next_touch: ""
+next_touch: 2026-11-01
 priority: high
 pirate_overlap: false
 email: ""
@@ -45,18 +45,23 @@ someone Kenneth has actually spoken to is the advocacy the `s-and-t` lane exists
 | Why them | Kenneth spoke with him on 2026-10-04: a live relationship on a UBS trading desk | Kenneth |
 | Source URL | Kenneth, in conversation (`entry: known`, no URL by design) | Kenneth |
 
-## Open fields (ask Kenneth, never the web)
+## Standing offer
 
-- `tier:` blank: "Convertible Bonds Trader" carries no rank word (analyst / associate / VP / MD).
-- `how_met:` blank: how the conversation came about is not recorded.
-- `next_touch:` blank: S&T cadence is 4 to 8 weeks; set once the agreed follow-up is known.
+**He told Kenneth he can reach out to him with any questions.** That is an open door, and the
+right way to use it is one specific question that only a convertibles trader at UBS can answer.
+A "just checking in" message wastes it.
+
+- `tier: analyst`: Kenneth says he's junior. "Junior trader" sits in the `analyst` row of the README.
+- `how_met: cold-converted`: Kenneth cold-messaged him and the message became a conversation.
+- `next_touch: 2026-11-01`: four weeks out, the floor of the S&T 4–8 week cadence. Go earlier only if
+  a real question comes up.
 
 ## Known-contact rule
 
 Recorded from Kenneth's words only: name, seat, firm, and that they spoke on 2026-10-04.
-**Do not enrich from the web.** Seniority, how the conversation happened, what was discussed and
-any agreed follow-up are unknown until Kenneth says them.
+**Do not enrich from the web.** What was discussed is unknown until Kenneth says it.
 
 ## Touchpoints
 
 - 2026-10-04 — Conversation with Kenneth. Added to the CRM on Kenneth's instruction.
+- 2026-10-04 — Kenneth confirmed: junior, cold message converted, open offer to ask any questions. Next touch set 2026-11-01.

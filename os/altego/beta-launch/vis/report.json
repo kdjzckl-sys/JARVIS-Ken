@@ -1,6 +1,6 @@
 {
  "android-360x740": {
-  "screens": 4,
+  "screens": 32,
   "issues": {
    "tiny | div.brand-tagline | KNOW YOURSELF · BUILD YOURSELF · PROVE YOURSELF | 11px": [
     "entry"
@@ -175,11 +175,154 @@
    ],
    "tiny | span | YOUR ANSWERS HERE SHAPE THE NEXT STEP | 11px": [
     "phase1-reveal"
+   ],
+   "tiny | div#rc-counter | RECONFIRM 1 OF 3 | 11px": [
+    "reconfirm"
+   ],
+   "tiny | div#rc-counter | RECONFIRM 2 OF 3 | 11px": [
+    "reconfirm"
+   ],
+   "tiny | div#rc-counter | RECONFIRM 3 OF 3 | 11px": [
+    "reconfirm"
+   ],
+   "tiny | span.pi-step.done | MAPPED | 10px": [
+    "phase2",
+    "assessment"
+   ],
+   "contrast | span.pi-step.done | MAPPED | 2.14:1 at 10px": [
+    "phase2",
+    "assessment"
+   ],
+   "tiny | span.pi-step.active | ALIGNING | 10px": [
+    "phase2"
+   ],
+   "tiny | span.pi-step | REVEALING | 10px": [
+    "phase2"
+   ],
+   "contrast | span.pi-step | REVEALING | 1.53:1 at 10px": [
+    "phase2"
+   ],
+   "tiny | div#p2-status | EIGHT SHORT QUESTIONS | 11px": [
+    "phase2"
+   ],
+   "tiny | span.pi-step.done | ALIGNED | 10px": [
+    "assessment"
+   ],
+   "contrast | span.pi-step.done | ALIGNED | 2.14:1 at 10px": [
+    "assessment"
+   ],
+   "tiny | span#pi-revealing | REVEALING | 10px": [
+    "assessment"
+   ],
+   "tiny | span#pi-chasing | CHASING | 10px": [
+    "assessment"
+   ],
+   "contrast | span#pi-chasing | CHASING | 1.53:1 at 10px": [
+    "assessment"
+   ],
+   "tiny | div#q-counter | PROMPT 1 OF 8 | 11px": [
+    "assessment"
+   ],
+   "tiny | span | SUGGESTED CAP: 80 WORDS | 11px": [
+    "assessment"
+   ],
+   "tiny | span#q-wordcount | 0 WORDS | 11px": [
+    "assessment"
+   ],
+   "contrast | button#q-submit | CONTINUE | 3.31:1 at 12px": [
+    "assessment"
+   ],
+   "inputzoom | textarea#q-textarea | Type, or tap the mic and talk. Short and honest beats long and polishe | 15px": [
+    "assessment"
+   ],
+   "tiny | div#q-counter | PROMPT 2 OF 8 | 11px": [
+    "assessment"
+   ],
+   "tiny | div#q-counter | PROMPT 3 OF 8 | 11px": [
+    "assessment"
+   ],
+   "tiny | span | SUGGESTED CAP: 60 WORDS | 11px": [
+    "assessment"
+   ],
+   "tiny | div#q-counter | PROMPT 4 OF 8 | 11px": [
+    "assessment"
+   ],
+   "tiny | span | SUGGESTED CAP: 70 WORDS | 11px": [
+    "assessment"
+   ],
+   "tiny | div#q-counter | PROMPT 5 OF 8 | 11px": [
+    "assessment"
+   ],
+   "tiny | div#q-counter | PROMPT 6 OF 8 | 11px": [
+    "assessment"
+   ],
+   "tiny | span | SUGGESTED CAP: 50 WORDS | 11px": [
+    "assessment"
+   ],
+   "tiny | div#q-counter | PROMPT 7 OF 8 | 11px": [
+    "assessment"
+   ],
+   "tiny | div#q-counter | PROMPT 8 OF 8 | 11px": [
+    "assessment"
+   ],
+   "contrast | button#q-submit | SUBMIT & REVEAL | 3.31:1 at 12px": [
+    "assessment"
+   ],
+   "contrast | span#pi-revealing | REVEALING | 2.14:1 at 10px": [
+    "assessment"
+   ],
+   "tiny | div#q-counter | LAST PART | 11px": [
+    "assessment"
+   ],
+   "tiny | div#q-counter | CHOICE 1 OF 20 | 11px": [
+    "assessment"
+   ],
+   "tiny | div#q-counter | CHOICE 2 OF 20 | 11px": [
+    "assessment"
+   ],
+   "tiny | div#q-counter | CHOICE 3 OF 20 | 11px": [
+    "assessment"
+   ],
+   "tiny | div#q-counter | CHOICE 4 OF 20 | 11px": [
+    "assessment"
+   ],
+   "tiny | div#q-counter | CHOICE 5 OF 20 | 11px": [
+    "assessment"
+   ],
+   "tiny | div#q-counter | CHOICE 6 OF 20 | 11px": [
+    "assessment"
+   ],
+   "tiny | div#q-counter | CHOICE 7 OF 20 | 11px": [
+    "assessment"
+   ],
+   "tiny | div#q-counter | CHOICE 8 OF 20 | 11px": [
+    "assessment"
+   ],
+   "tiny | div#q-counter | CHOICE 9 OF 20 | 11px": [
+    "assessment"
+   ],
+   "tiny | div#q-counter | CHOICE 10 OF 20 | 11px": [
+    "assessment"
+   ],
+   "tiny | div#q-counter | CHOICE 11 OF 20 | 11px": [
+    "assessment"
+   ],
+   "tiny | div#q-counter | CHOICE 12 OF 20 | 11px": [
+    "assessment"
+   ],
+   "tiny | div#q-counter | CHOICE 13 OF 20 | 11px": [
+    "assessment"
+   ],
+   "tiny | div#q-counter | CHOICE 14 OF 20 | 11px": [
+    "assessment"
+   ],
+   "tiny | div#q-counter | CHOICE 15 OF 20 | 11px": [
+    "assessment"
    ]
   }
  },
  "iphoneSE-375x667": {
-  "screens": 4,
+  "screens": 32,
   "issues": {
    "tiny | div.brand-tagline | KNOW YOURSELF · BUILD YOURSELF · PROVE YOURSELF | 11px": [
     "entry"
@@ -354,11 +497,154 @@
    ],
    "tiny | span | YOUR ANSWERS HERE SHAPE THE NEXT STEP | 11px": [
     "phase1-reveal"
+   ],
+   "tiny | div#rc-counter | RECONFIRM 1 OF 3 | 11px": [
+    "reconfirm"
+   ],
+   "tiny | div#rc-counter | RECONFIRM 2 OF 3 | 11px": [
+    "reconfirm"
+   ],
+   "tiny | div#rc-counter | RECONFIRM 3 OF 3 | 11px": [
+    "reconfirm"
+   ],
+   "tiny | span.pi-step.done | MAPPED | 10px": [
+    "phase2",
+    "assessment"
+   ],
+   "contrast | span.pi-step.done | MAPPED | 2.14:1 at 10px": [
+    "phase2",
+    "assessment"
+   ],
+   "tiny | span.pi-step.active | ALIGNING | 10px": [
+    "phase2"
+   ],
+   "tiny | span.pi-step | REVEALING | 10px": [
+    "phase2"
+   ],
+   "contrast | span.pi-step | REVEALING | 1.53:1 at 10px": [
+    "phase2"
+   ],
+   "tiny | div#p2-status | EIGHT SHORT QUESTIONS | 11px": [
+    "phase2"
+   ],
+   "tiny | span.pi-step.done | ALIGNED | 10px": [
+    "assessment"
+   ],
+   "contrast | span.pi-step.done | ALIGNED | 2.14:1 at 10px": [
+    "assessment"
+   ],
+   "tiny | span#pi-revealing | REVEALING | 10px": [
+    "assessment"
+   ],
+   "tiny | span#pi-chasing | CHASING | 10px": [
+    "assessment"
+   ],
+   "contrast | span#pi-chasing | CHASING | 1.53:1 at 10px": [
+    "assessment"
+   ],
+   "tiny | div#q-counter | PROMPT 1 OF 8 | 11px": [
+    "assessment"
+   ],
+   "tiny | span | SUGGESTED CAP: 80 WORDS | 11px": [
+    "assessment"
+   ],
+   "tiny | span#q-wordcount | 0 WORDS | 11px": [
+    "assessment"
+   ],
+   "contrast | button#q-submit | CONTINUE | 3.31:1 at 12px": [
+    "assessment"
+   ],
+   "inputzoom | textarea#q-textarea | Type, or tap the mic and talk. Short and honest beats long and polishe | 15px": [
+    "assessment"
+   ],
+   "tiny | div#q-counter | PROMPT 2 OF 8 | 11px": [
+    "assessment"
+   ],
+   "tiny | div#q-counter | PROMPT 3 OF 8 | 11px": [
+    "assessment"
+   ],
+   "tiny | span | SUGGESTED CAP: 60 WORDS | 11px": [
+    "assessment"
+   ],
+   "tiny | div#q-counter | PROMPT 4 OF 8 | 11px": [
+    "assessment"
+   ],
+   "tiny | span | SUGGESTED CAP: 70 WORDS | 11px": [
+    "assessment"
+   ],
+   "tiny | div#q-counter | PROMPT 5 OF 8 | 11px": [
+    "assessment"
+   ],
+   "tiny | div#q-counter | PROMPT 6 OF 8 | 11px": [
+    "assessment"
+   ],
+   "tiny | span | SUGGESTED CAP: 50 WORDS | 11px": [
+    "assessment"
+   ],
+   "tiny | div#q-counter | PROMPT 7 OF 8 | 11px": [
+    "assessment"
+   ],
+   "tiny | div#q-counter | PROMPT 8 OF 8 | 11px": [
+    "assessment"
+   ],
+   "contrast | button#q-submit | SUBMIT & REVEAL | 3.31:1 at 12px": [
+    "assessment"
+   ],
+   "contrast | span#pi-revealing | REVEALING | 2.14:1 at 10px": [
+    "assessment"
+   ],
+   "tiny | div#q-counter | LAST PART | 11px": [
+    "assessment"
+   ],
+   "tiny | div#q-counter | CHOICE 1 OF 20 | 11px": [
+    "assessment"
+   ],
+   "tiny | div#q-counter | CHOICE 2 OF 20 | 11px": [
+    "assessment"
+   ],
+   "tiny | div#q-counter | CHOICE 3 OF 20 | 11px": [
+    "assessment"
+   ],
+   "tiny | div#q-counter | CHOICE 4 OF 20 | 11px": [
+    "assessment"
+   ],
+   "tiny | div#q-counter | CHOICE 5 OF 20 | 11px": [
+    "assessment"
+   ],
+   "tiny | div#q-counter | CHOICE 6 OF 20 | 11px": [
+    "assessment"
+   ],
+   "tiny | div#q-counter | CHOICE 7 OF 20 | 11px": [
+    "assessment"
+   ],
+   "tiny | div#q-counter | CHOICE 8 OF 20 | 11px": [
+    "assessment"
+   ],
+   "tiny | div#q-counter | CHOICE 9 OF 20 | 11px": [
+    "assessment"
+   ],
+   "tiny | div#q-counter | CHOICE 10 OF 20 | 11px": [
+    "assessment"
+   ],
+   "tiny | div#q-counter | CHOICE 11 OF 20 | 11px": [
+    "assessment"
+   ],
+   "tiny | div#q-counter | CHOICE 12 OF 20 | 11px": [
+    "assessment"
+   ],
+   "tiny | div#q-counter | CHOICE 13 OF 20 | 11px": [
+    "assessment"
+   ],
+   "tiny | div#q-counter | CHOICE 14 OF 20 | 11px": [
+    "assessment"
+   ],
+   "tiny | div#q-counter | CHOICE 15 OF 20 | 11px": [
+    "assessment"
    ]
   }
  },
  "phone-414x896": {
-  "screens": 4,
+  "screens": 32,
   "issues": {
    "tiny | div.brand-tagline | KNOW YOURSELF · BUILD YOURSELF · PROVE YOURSELF | 11px": [
     "entry"
@@ -533,11 +819,154 @@
    ],
    "tiny | span | YOUR ANSWERS HERE SHAPE THE NEXT STEP | 11px": [
     "phase1-reveal"
+   ],
+   "tiny | div#rc-counter | RECONFIRM 1 OF 3 | 11px": [
+    "reconfirm"
+   ],
+   "tiny | div#rc-counter | RECONFIRM 2 OF 3 | 11px": [
+    "reconfirm"
+   ],
+   "tiny | div#rc-counter | RECONFIRM 3 OF 3 | 11px": [
+    "reconfirm"
+   ],
+   "tiny | span.pi-step.done | MAPPED | 10px": [
+    "phase2",
+    "assessment"
+   ],
+   "contrast | span.pi-step.done | MAPPED | 2.14:1 at 10px": [
+    "phase2",
+    "assessment"
+   ],
+   "tiny | span.pi-step.active | ALIGNING | 10px": [
+    "phase2"
+   ],
+   "tiny | span.pi-step | REVEALING | 10px": [
+    "phase2"
+   ],
+   "contrast | span.pi-step | REVEALING | 1.53:1 at 10px": [
+    "phase2"
+   ],
+   "tiny | div#p2-status | EIGHT SHORT QUESTIONS | 11px": [
+    "phase2"
+   ],
+   "tiny | span.pi-step.done | ALIGNED | 10px": [
+    "assessment"
+   ],
+   "contrast | span.pi-step.done | ALIGNED | 2.14:1 at 10px": [
+    "assessment"
+   ],
+   "tiny | span#pi-revealing | REVEALING | 10px": [
+    "assessment"
+   ],
+   "tiny | span#pi-chasing | CHASING | 10px": [
+    "assessment"
+   ],
+   "contrast | span#pi-chasing | CHASING | 1.53:1 at 10px": [
+    "assessment"
+   ],
+   "tiny | div#q-counter | PROMPT 1 OF 8 | 11px": [
+    "assessment"
+   ],
+   "tiny | span | SUGGESTED CAP: 80 WORDS | 11px": [
+    "assessment"
+   ],
+   "tiny | span#q-wordcount | 0 WORDS | 11px": [
+    "assessment"
+   ],
+   "contrast | button#q-submit | CONTINUE | 3.31:1 at 12px": [
+    "assessment"
+   ],
+   "inputzoom | textarea#q-textarea | Type, or tap the mic and talk. Short and honest beats long and polishe | 15px": [
+    "assessment"
+   ],
+   "tiny | div#q-counter | PROMPT 2 OF 8 | 11px": [
+    "assessment"
+   ],
+   "tiny | div#q-counter | PROMPT 3 OF 8 | 11px": [
+    "assessment"
+   ],
+   "tiny | span | SUGGESTED CAP: 60 WORDS | 11px": [
+    "assessment"
+   ],
+   "tiny | div#q-counter | PROMPT 4 OF 8 | 11px": [
+    "assessment"
+   ],
+   "tiny | span | SUGGESTED CAP: 70 WORDS | 11px": [
+    "assessment"
+   ],
+   "tiny | div#q-counter | PROMPT 5 OF 8 | 11px": [
+    "assessment"
+   ],
+   "tiny | div#q-counter | PROMPT 6 OF 8 | 11px": [
+    "assessment"
+   ],
+   "tiny | span | SUGGESTED CAP: 50 WORDS | 11px": [
+    "assessment"
+   ],
+   "tiny | div#q-counter | PROMPT 7 OF 8 | 11px": [
+    "assessment"
+   ],
+   "tiny | div#q-counter | PROMPT 8 OF 8 | 11px": [
+    "assessment"
+   ],
+   "contrast | button#q-submit | SUBMIT & REVEAL | 3.31:1 at 12px": [
+    "assessment"
+   ],
+   "contrast | span#pi-revealing | REVEALING | 2.14:1 at 10px": [
+    "assessment"
+   ],
+   "tiny | div#q-counter | LAST PART | 11px": [
+    "assessment"
+   ],
+   "tiny | div#q-counter | CHOICE 1 OF 20 | 11px": [
+    "assessment"
+   ],
+   "tiny | div#q-counter | CHOICE 2 OF 20 | 11px": [
+    "assessment"
+   ],
+   "tiny | div#q-counter | CHOICE 3 OF 20 | 11px": [
+    "assessment"
+   ],
+   "tiny | div#q-counter | CHOICE 4 OF 20 | 11px": [
+    "assessment"
+   ],
+   "tiny | div#q-counter | CHOICE 5 OF 20 | 11px": [
+    "assessment"
+   ],
+   "tiny | div#q-counter | CHOICE 6 OF 20 | 11px": [
+    "assessment"
+   ],
+   "tiny | div#q-counter | CHOICE 7 OF 20 | 11px": [
+    "assessment"
+   ],
+   "tiny | div#q-counter | CHOICE 8 OF 20 | 11px": [
+    "assessment"
+   ],
+   "tiny | div#q-counter | CHOICE 9 OF 20 | 11px": [
+    "assessment"
+   ],
+   "tiny | div#q-counter | CHOICE 10 OF 20 | 11px": [
+    "assessment"
+   ],
+   "tiny | div#q-counter | CHOICE 11 OF 20 | 11px": [
+    "assessment"
+   ],
+   "tiny | div#q-counter | CHOICE 12 OF 20 | 11px": [
+    "assessment"
+   ],
+   "tiny | div#q-counter | CHOICE 13 OF 20 | 11px": [
+    "assessment"
+   ],
+   "tiny | div#q-counter | CHOICE 14 OF 20 | 11px": [
+    "assessment"
+   ],
+   "tiny | div#q-counter | CHOICE 15 OF 20 | 11px": [
+    "assessment"
    ]
   }
  },
  "iphone13-webkit": {
-  "screens": 4,
+  "screens": 32,
   "issues": {
    "tiny | div.brand-tagline | KNOW YOURSELF · BUILD YOURSELF · PROVE YOURSELF | 11px": [
     "entry"
@@ -712,6 +1141,152 @@
    ],
    "tiny | span | YOUR ANSWERS HERE SHAPE THE NEXT STEP | 11px": [
     "phase1-reveal"
+   ],
+   "tiny | div#rc-counter | RECONFIRM 1 OF 3 | 11px": [
+    "reconfirm"
+   ],
+   "tiny | div#rc-counter | RECONFIRM 2 OF 3 | 11px": [
+    "reconfirm"
+   ],
+   "tiny | div#rc-counter | RECONFIRM 3 OF 3 | 11px": [
+    "reconfirm"
+   ],
+   "tiny | span.pi-step.done | MAPPED | 10px": [
+    "phase2",
+    "assessment"
+   ],
+   "contrast | span.pi-step.done | MAPPED | 2.14:1 at 10px": [
+    "phase2",
+    "assessment"
+   ],
+   "tiny | span.pi-step.active | ALIGNING | 10px": [
+    "phase2"
+   ],
+   "tiny | span.pi-step | REVEALING | 10px": [
+    "phase2"
+   ],
+   "contrast | span.pi-step | REVEALING | 1.53:1 at 10px": [
+    "phase2"
+   ],
+   "tiny | div#p2-status | THEN TWENTY QUICK CHOICES | 11px": [
+    "phase2"
+   ],
+   "contrast | div#p2-status | THEN TWENTY QUICK CHOICES | 2.60:1 at 11px": [
+    "phase2"
+   ],
+   "tiny | span.pi-step.done | ALIGNED | 10px": [
+    "assessment"
+   ],
+   "contrast | span.pi-step.done | ALIGNED | 2.14:1 at 10px": [
+    "assessment"
+   ],
+   "tiny | span#pi-revealing | REVEALING | 10px": [
+    "assessment"
+   ],
+   "tiny | span#pi-chasing | CHASING | 10px": [
+    "assessment"
+   ],
+   "contrast | span#pi-chasing | CHASING | 1.53:1 at 10px": [
+    "assessment"
+   ],
+   "tiny | div#q-counter | PROMPT 1 OF 8 | 11px": [
+    "assessment"
+   ],
+   "tiny | span | SUGGESTED CAP: 80 WORDS | 11px": [
+    "assessment"
+   ],
+   "tiny | span#q-wordcount | 0 WORDS | 11px": [
+    "assessment"
+   ],
+   "contrast | button#q-submit | CONTINUE | 3.31:1 at 12px": [
+    "assessment"
+   ],
+   "inputzoom | textarea#q-textarea | Type, or tap the mic and talk. Short and honest beats long and polishe | 15px": [
+    "assessment"
+   ],
+   "tiny | div#q-counter | PROMPT 2 OF 8 | 11px": [
+    "assessment"
+   ],
+   "tiny | div#q-counter | PROMPT 3 OF 8 | 11px": [
+    "assessment"
+   ],
+   "tiny | span | SUGGESTED CAP: 60 WORDS | 11px": [
+    "assessment"
+   ],
+   "tiny | div#q-counter | PROMPT 4 OF 8 | 11px": [
+    "assessment"
+   ],
+   "tiny | span | SUGGESTED CAP: 70 WORDS | 11px": [
+    "assessment"
+   ],
+   "tiny | div#q-counter | PROMPT 5 OF 8 | 11px": [
+    "assessment"
+   ],
+   "tiny | div#q-counter | PROMPT 6 OF 8 | 11px": [
+    "assessment"
+   ],
+   "tiny | span | SUGGESTED CAP: 50 WORDS | 11px": [
+    "assessment"
+   ],
+   "tiny | div#q-counter | PROMPT 7 OF 8 | 11px": [
+    "assessment"
+   ],
+   "tiny | div#q-counter | PROMPT 8 OF 8 | 11px": [
+    "assessment"
+   ],
+   "contrast | button#q-submit | SUBMIT & REVEAL | 3.31:1 at 12px": [
+    "assessment"
+   ],
+   "contrast | span#pi-revealing | REVEALING | 2.14:1 at 10px": [
+    "assessment"
+   ],
+   "tiny | div#q-counter | LAST PART | 11px": [
+    "assessment"
+   ],
+   "tiny | div#q-counter | CHOICE 1 OF 20 | 11px": [
+    "assessment"
+   ],
+   "tiny | div#q-counter | CHOICE 2 OF 20 | 11px": [
+    "assessment"
+   ],
+   "tiny | div#q-counter | CHOICE 3 OF 20 | 11px": [
+    "assessment"
+   ],
+   "tiny | div#q-counter | CHOICE 4 OF 20 | 11px": [
+    "assessment"
+   ],
+   "tiny | div#q-counter | CHOICE 5 OF 20 | 11px": [
+    "assessment"
+   ],
+   "tiny | div#q-counter | CHOICE 6 OF 20 | 11px": [
+    "assessment"
+   ],
+   "tiny | div#q-counter | CHOICE 7 OF 20 | 11px": [
+    "assessment"
+   ],
+   "tiny | div#q-counter | CHOICE 8 OF 20 | 11px": [
+    "assessment"
+   ],
+   "tiny | div#q-counter | CHOICE 9 OF 20 | 11px": [
+    "assessment"
+   ],
+   "tiny | div#q-counter | CHOICE 10 OF 20 | 11px": [
+    "assessment"
+   ],
+   "tiny | div#q-counter | CHOICE 11 OF 20 | 11px": [
+    "assessment"
+   ],
+   "tiny | div#q-counter | CHOICE 12 OF 20 | 11px": [
+    "assessment"
+   ],
+   "tiny | div#q-counter | CHOICE 13 OF 20 | 11px": [
+    "assessment"
+   ],
+   "tiny | div#q-counter | CHOICE 14 OF 20 | 11px": [
+    "assessment"
+   ],
+   "tiny | div#q-counter | CHOICE 15 OF 20 | 11px": [
+    "assessment"
    ]
   }
  }

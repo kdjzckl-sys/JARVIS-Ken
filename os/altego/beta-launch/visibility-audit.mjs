@@ -123,7 +123,7 @@ const DRIVE = (fwdSrc) => {
   const isChoice = e => /option|choice|card|pill|answer|chip|tile|dilemma|scale|likert/i.test(e.className + ' ' + (e.getAttribute('data-value') !== null ? 'option' : ''));
   const isSel = e => /selected|active|chosen|is-on/i.test(e.className) || e.getAttribute('aria-pressed') === 'true';
   const choice = opts.find(e => !FWD.test((e.innerText || '').trim()) && isChoice(e) && !isSel(e));
-  if (choice && !opts.some(e => isChoice(e) && isSel(e))) { choice.click(); return { id, acted: [...acted, 'choice'] }; }
+  if (choice && !opts.some(e => isChoice(e) && isSel(e))) { const c = (root.querySelector('#q-counter, #rc-counter') || {}).innerText || ''; choice.click(); return { id, c, acted: [...acted, 'choice'] }; }
   const fwd = opts.filter(e => !e.disabled && FWD.test((e.innerText || e.getAttribute('aria-label') || '').trim()));
   const btn = fwd[fwd.length - 1];
   if (btn) { btn.scrollIntoView(); btn.click(); return { id, acted, clicked: (btn.innerText || '').trim().slice(0, 30) }; }
