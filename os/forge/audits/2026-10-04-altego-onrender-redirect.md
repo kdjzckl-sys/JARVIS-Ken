@@ -160,3 +160,7 @@ The Location is still `CANONICAL_ORIGIN + req.originalUrl`, with the same `start
 
 ### Ledger
 Nothing new. No P1 or P2 is open, and the ledger doesn't track P3s.
+
+## ANVIL verification 7b694df (P3-4)
+One-line change: the start-route predicate now strips trailing slashes before the exact match. The Location expression is unchanged (CANONICAL_ORIGIN + originalUrl, same guards), so ultron's open-redirect analysis carries over. Live 15:01 ET on altego-backend.onrender.com: /api/auth/google/start/ and /start//?returnTo=%2Fapp both 302 to www with no nonce cookie set on onrender. /api/health 200. / 301 to www. P3-4 CLOSED. ANVIL checked this itself, without a fresh ultron pass, because the change touches only a matching predicate and not the target.
+Note: www serves /start/ with a 302 to Google, but /start// returns 404 on www. So a double-slash start on onrender now lands on a 404 instead of a failed sign-in. That's harmless and nothing in the app generates it, so no action.
