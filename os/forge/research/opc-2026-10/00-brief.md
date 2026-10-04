@@ -8,8 +8,12 @@ routed: inbox/routed/2026-10-04-opc-auctus-offer-shape.md → TORQUE (opened) ·
 
 # The one-person company: what the data says (2026-10-04, pass 2)
 
+<a id="kenneth-2026-10-04-zero"></a>
+## Kenneth, 2026-10-04: Auctus is at zero
+Kenneth confirmed it: zero clients, zero MRR, zero delivery hours, no margin. The "2 active clients" line from 2026-06-20 is stale. This makes the scaling half of this brief premature. **H5 can't be tested until one retainer exists, and the binding constraint is the first sale (H4)**, after 1,282 sourced and 244 contacted leads. The proposed near gate (staged to TORQUE; Kenneth ratifies) is **first paid install signed by 2026-11-15**. The plan is a design-partner price for the first 1–2 clients in one vertical, traded for an ROI case study that feeds the channel.
+
 ## What this could not resolve (read first)
-1. **There is no Auctus firsthand data on H5.** The repo has no current retainer count, hours per client or margin; the last record is "2 active clients" on 2026-06-20. H5 is contradicted on desk research. Only Auctus's own numbers can say whether Kenneth is the exception.
+1. **H5 has no firsthand test yet, because there are no clients** (see above). H5 is contradicted on desk research, but whether Kenneth is the exception waits on a first paying retainer.
 2. **The S-corp break-even depends on one number nobody has set:** a "reasonable salary" a CPA will defend. It is ~$63k of profit at a ~$40k salary and ~$102.5k at $60k (`learning/nj_scorp_breakeven.py`).
 3. **NJ's conformity to the new QSBS rules (from 2026-01-01) is confirmed only by trade sources.** The India OPC registration count is trade-only too (mca.gov.in returned 403).
 4. **No source measures solo-specific burnout, or hours per function for an AI-leveraged solo.** The H12 and H9 reads lean on general small-business data.

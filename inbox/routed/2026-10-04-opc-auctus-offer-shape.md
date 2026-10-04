@@ -48,3 +48,12 @@
 - Unknown: Auctus's current client count, MRR, hours and margin. Ask Kenneth; don't infer.
 - Unknown: whether an Auctus LLC already exists. The repo has no record of it.
 - All pricing benchmarks are vendor pages or operator self-reports, not audited figures.
+
+## ADDENDUM 2026-10-04: Kenneth confirmed Auctus is at ZERO (supersedes the "unknown" above)
+Kenneth confirmed it himself: zero clients, zero MRR, zero delivery hours, no margin data. The "2 active clients" line in `areas/auctus/state.md` (2026-06-20) is stale. Correct it in your own area files.
+
+This reorders the brief:
+1. **The first paying client is the only metric that matters now.** Items 3 (hiring trigger) and 5 (S-corp) wait until revenue exists.
+2. **Build the offer for a first yes, not for scale.** Turn the install + run-fee shape (item 1) into a single first-client offer for one vertical. Propose a design-partner price for the first 1–2 clients, in exchange for an ROI case study and a reference. That case study is the raw material for the channel in item 4.
+3. **Propose an earlier gate than 2027-01-15** (stage it; Kenneth ratifies): first paid install signed by 2026-11-15. If it misses, the problem is the offer and the channel, not capacity.
+4. Look at the 2 open meetings and the overdue follow-ups on the lambo board first. They are the nearest paying clients.
