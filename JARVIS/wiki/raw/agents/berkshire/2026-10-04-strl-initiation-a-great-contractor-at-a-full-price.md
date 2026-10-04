@@ -6,7 +6,8 @@ lanes_covered: "3,4"
 top_find: "ROUND 2: STRL at $533.42 prices the bull case at a 10% hurdle. My segment DCF gives base $352, bull $524, probability-weighted ~$310-340. ~40% of operating income now comes from favorable revisions to prior-period contract estimates ($168M of revenue in 2025, $139M in H1-26, up from $15M in 2021), and realized gross margin (23-25%) sits ~6pts above the 17.8% margin booked into backlog. Buy price cut from $380 to <=$300. Watchlist, not a buy."
 top_conviction: research-deeper
 finds: 1
-rounds: "3 (round 1 initiation, round 2 deep pass, round 3 forensics + demand + model audit; all 2026-10-04)"
+rounds: "4 (round 1 initiation, round 2 deep pass, round 3 forensics + demand + model audit, round 4 counterparty/geography/competition/de-rating/succession; all 2026-10-04)"
+round4_note: "No change to verdict or values. Atlanta, STRL's core, is now the #1 market under construction (2,882 MW of 7,481 MW, CBRE H1-26). Midwest gap remains (~45-60% of the 2027 pipeline serviceable, estimate). Developer-SPV payment risk is real but bounded (~$70-95M exposure to a largest-size customer). The selloff was cohort-specific (PAVE -6% vs STRL -46%) with the 10y Treasury +82bp to 5.29%. Succession: a successor is expected during 2027; COO Govin (ex-Quanta) is the likely internal path."
 round3_note: "Revisions run 5-10x peers (STRL +6.8% of revenue vs MTZ +0.8%, PRIM -0.3%) but are auditor-tested, cash-backed and not claims-driven: contingency release at a cyclical peak, not manipulation. Hyperscaler capex ~2x y/y and signed-not-commenced leases ~3.5x, so the 2027 first-dig pipeline is growing. Model audit +$4/sh. Fair value ~$315-450 (prob-weighted ~$326 @10%); buy <=$300 unchanged."
 ---
 
@@ -23,6 +24,124 @@ This is a single-name Lane 3 deep-diligence pass on Sterling Infrastructure (STR
 - **New coverage.** STRL had never been carded. It goes onto the watchlist today as Lane 3 `research-deeper` with a price trigger.
 - **The price path is the story.** $349 a year ago → $529 into Q1 earnings → $868 a week after the 2026-05-04 Q1 beat-and-raise (FY26 adj EPS guide went from $13.45-14.05 in Feb to $18.40-19.05) → $1,005.68 intraday high on 2026-06-04 → $533.42 now. Q2 (2026-08-03) beat again and raised guidance to $19.70-20.30, and the stock still fell ~11-13% on the print. The whole peer set peaked in early May and fell with it: PRIM -61% from its high, MTZ -51%, DY -52%, EME -17%. IESC is the exception, near its August high. This was a sector de-rating, not a STRL-specific break.
 - **Interaction with existing watchlist:** none. STRL does not overlap with any tracked name.
+
+## ROUND 4: counterparty, geography, competition, de-rating, succession (2026-10-04 evening)
+
+**What changed vs round 3.** **Nothing in the verdict or the numbers.** Lane 3, `research-deeper`, watchlist. **Buy price ≤$300; fair value ~$315-450** (probability-weighted ~$326 at 10%). This round surfaced risks rather than changing values. The one finding that tips the scale is the rate backdrop: the 10-year Treasury rose ~80bp since the peak to 5.29%, which makes the 10% hurdle look generous, not harsh. Diminishing returns have set in: the rest is texture on risks already priced into the bear weights.
+
+**Data-integrity note.** A parallel IESC run shared scratchpad filenames. I re-downloaded EME (CIK 105634), IESC (CIK 1048268, IES Holdings), PRIM (CIK 1361538) and STRL (CIK 874238) XBRL into a separate `scratch-strl/` folder and confirmed each file's `cik` and `entityName`. Recomputing the round-2 peer table from the fresh files reproduced every figure exactly (P/E, EV/EBITDA, FCF yield, op margin, ROIC, net cash). **No contamination of STRL results.**
+
+### R4-1. Counterparty and developer credit
+- **What the 10-K says about who STRL contracts with (FY25, primary):**
+  - E-Infra "serves large, blue-chip **end users** in the data center, manufacturing ... sectors."
+  - It does not say whether contracts are owner-direct or under GCs/developers. "Developers and general contractors" appear only in the Building Solutions commercial description.
+  - No customer exceeded 10% of revenue (2023-25) or of receivables (2024-25). The top-4 E-Infra customers were 27% of segment revenue.
+  - **Allowance for credit losses: zero.**
+  - Substantially all backlog contracts carry termination-for-convenience clauses that pay for work performed plus contractual costs.
+  - Bonding is mostly a Transportation feature, "occasionally" E-Infra.
+  - **No lien-rights disclosure.** Mechanic's-lien protection for site work on real property is a general state-law feature, not a STRL disclosure.
+- **Exposure math (Q2-26 balance sheet):**
+  - AR $770.7M ≈ **60 days** of Q2 revenue.
+  - Retainage held by customers ≈ **$269.9M** ($72.8M inside contract assets plus $197.1M netted within contract liabilities).
+  - Net contract position is customer-funded: contract liabilities of $802.6M against contract assets of $156.3M.
+  - **If a customer the size of STRL's largest (under 10% of revenue, ≈$400M/yr) stalled:**
+    - Receivables at risk: ~$66M (60 days of its billings) plus ~$25-30M of retainage, partly offset by any billings-in-excess on that customer's jobs.
+    - Total ≈ **$70-95M at risk, about one quarter's worth of ~20% of FCF.** Painful but not existential.
+    - The larger damage is indirect: backlog removal plus the float unwind already modeled in the severe bear (2027 FCF $310M).
+- **What changes with the leasing shift (R3-2):** more of STRL's E-Infra counterparties will plausibly be developers' project SPVs rather than hyperscaler balance sheets. The 10-K doesn't disclose that mix. **Ask IR what share of E-Infra backlog is contracted directly with investment-grade end users.**
+- **Precedents of contractors stung by data-center owners and developers** (all trade press; none involve STRL):
+  - **Darana Hybrid vs xAI-linked entities** (Memphis, 2026): liens of $136M+ on property SPVs ("CTC Property", "MZX Tech"), with the contractor claiming ~$600M unpaid. The sponsor had deep pockets, but payment ran through SPVs after a corporate merger (WSMV, 2026-08-04 and 2026-09-23).
+  - **Swinerton's $34M lien** on Prime Data Centers in Sacramento (DCD).
+  - **A court ordering "The Data Centers" to pay $1.4M** to contractors (DCK).
+  - Lesson: payment disputes happen even when the sponsor is rich, because contracts sit with SPVs. Liens are the backstop. Recovery takes time, which pressures cash, not the P&L at first.
+
+### R4-2. Geography gap
+**STRL footprint** (FY25 10-K Item 2, Ex. 21.1, acquisitions):
+- E-Infra site development:
+  - Georgia: Plateau Excavation, Kennesaw/Austell, the Southeast core.
+  - Tennessee: LK Gregory.
+  - NJ/NY/MD: Petillo, Flanders NJ, Northeast/Mid-Atlantic.
+  - Utah: Draper hub. Rocky Mountain E-Infra grew ~700% in Q2-26 (call).
+  - Pacific NW plus Texas: Stone Ridge, closed 2026-06-01 (ID/OR/WA/ND/TX).
+- E-Infra electrical: **CEC, Irving TX.**
+- Transportation: UT/AZ/NV/CO/TX/HI.
+- Building Solutions: DFW, Houston, Phoenix.
+
+**Pipeline (CBRE H1-26 North America Data Center Trends, via Data Center Frontier 2026-08-28; trade):**
+- Primary-market capacity under construction is a record **7,481 MW**:
+  - **Atlanta 2,882 MW (+52% y/y), now #1 and ahead of Northern Virginia**
+  - Northern Virginia 2,420 MW
+  - Dallas-Fort Worth 765 MW (plus ~3.7 GW of planned greenfield)
+  - Hillsboro OR 170 MW
+- Emerging: **West Texas** (expected to be a top-5 colocation market by 2028), Indiana, Alberta.
+
+**Serviceability estimate (judgment):**
+- ~83% of named primary-market MW (6,237 of 7,481) sits in metros where STRL has at least one business (Atlanta, the Mid-Atlantic, DFW, Hillsboro).
+- **~39% is in Atlanta alone, STRL's strongest site-development market.** This is the best geographic news in four rounds.
+- But primary markets exclude rural hyperscale self-builds. Synergy puts **Texas + Midwest at 53%** of the future hyperscale pipeline (R3-2), and STRL has **zero disclosed Midwest presence** (Indiana, Ohio, Wisconsin, Iowa) and only nascent Texas site development.
+- Netting the two, my estimate is that **~45-60% of the 2027 US pipeline is STRL-serviceable today** `(unverified; no primary MW-by-county data)`.
+- Northern Virginia: Petillo has a Maryland entity, but no Virginia site-development operations are disclosed `(unverified)`.
+
+**M&A history: it does buy its way in.**
+
+| Year | Deal | Region / capability | Price | Multiple |
+|---|---|---|---|---|
+| 2019 | Plateau, incl. LK Gregory | Southeast; this founded E-Infra | $427.5M net (2018 revenue ~$290M) | Not verified |
+| 2021 | Petillo | Northeast | $204.6M | Not verified |
+| 2025 | CEC | Texas electrical | $505M | ~9.5x guided EBITDA |
+| 2026 | Stone Ridge | Pacific NW / Texas | ~$178M | ~6-7x |
+
+- Private site-work multiples run ~4-6x for mid-size, 5-7x regional, and 6-9x+ for premium platforms (M&A advisor data, ctacquisitions.com; trade). Knife River paid ~9x for Strata.
+- A Midwest entry would likely cost 6-10x. That is accretive against STRL's ~22x, and the $1.5B revolver plus the S-3ASR fund it. The cost is integration load during a CEO transition.
+
+### R4-3. Competition and capacity
+- **Competitors** are mostly private regional site and excavation firms. Cutillo: "a lot of small players ... after we do one job, that gets a lot smaller" (call, scraped).
+- **Capital is flowing in.**
+  - Aggregates and paving consolidators are buying site-work capacity: Knife River (~$610M across five deals incl. Strata at ~9x), Granite (Warren Paving ~$710M), Construction Partners (Lone Star ~$654M).
+  - PE is assembling excavation platforms, e.g. a central-Indiana excavation platform marketed in April 2026 `(trade/advisor data, unverified)`.
+- **Labor and equipment** (AGC 2026 Workforce Survey, primary trade-association data):
+  - 49% of firms with craft openings report difficulty filling them.
+  - 48% of >$500M firms report competing for data-center projects (25% of Southern firms).
+  - 56% of >$500M firms report longer electrical-equipment (switchgear/transformer) lead times; 47% cite worker shortages.
+- **Does tightening protect or invite?** **Both, on different clocks.**
+  - 2026-27: crews are the binding constraint, and crews scale slowly, so pricing holds. That is consistent with the revisions running at ~7% of revenue.
+  - 2028+: equipment is purchasable and capital is arriving through PE platforms and aggregates companies moving into site work. The rents attract entry.
+  - This reinforces the round-2/3 read: today's site-development margin is a cyclical rent with a narrow execution moat underneath, not a structural one. No change to scenarios.
+
+### R4-4. Why the sector de-rated
+- **No single primary trigger found.** What the data shows:
+  - **(a) The selloff was cohort-specific, not market or sector-wide.** From 6/4 to 10/2: STRL -46%; PRIM, MTZ and DY ~-50% from their highs. Meanwhile PAVE (US infrastructure ETF) -6%, GRID -7%, SPY +2%, SMH roughly flat (Yahoo). This was an unwind of the AI-contractor momentum trade, not a call on infrastructure.
+  - **(b) Rates:** the 10-year Treasury went from **4.47% (6/1) → 4.75% (7/31) → 5.29% (9/30)** (FRED DGS10, primary). That is +82bp, a textbook headwind for long-duration growth multiples. It also means a 10% hurdle is light: CAPM at beta 1.85 implies ~14%.
+  - **(c) The largest down days:**
+    - **6/5, -11%:** the day after the all-time high, ~2x average volume (trade). No news found.
+    - **7/28, -15%:** the whole cohort fell 5-10% (IESC -10%, PRIM -8%, MTZ -7%). It sat between the 7/17 TSMC-led AI-chip selloff (Fortune) and the hyperscaler earnings of 7/29-30. No primary trigger found.
+    - **8/4, -11%:** STRL-specific (Q2 "mix" and the H2 guide) while peers *rose* 3-5%.
+- **Ownership:**
+  - BlackRock: 12.2% (12/31/25) → **9.95% (6/30/26)** → 10.1% (8/31/26). Source: 13G/A filings, primary.
+  - **FMR (Fidelity), steady active selling:** 5.9% (6/30/25) → 4.8% (3/31/26, 13G/A) → ~3.6% implied by a ~$987M Q2 13F value `(scraped)`.
+  - Vanguard's reporting split: Vanguard Capital Management 5.06% at 3/31/26 (13G), plus Vanguard Portfolio Management at a similar Q2 13F value `(scraped)`.
+  - Q2-26 13Fs: **238 new positions vs 75 exits**, 867 holders `(scraped)`. Many holders entered near the top, which is overhang.
+  - Passive (BlackRock + Vanguard + State Street) ≈ **~21%** of shares `(estimate)`.
+  - Thematic ETFs are small: PAVE ~1.5% weight on ~$13.6B AUM ≈ ~1.2% of STRL shares `(scraped)`. No evidence of large AI-thematic ETF ownership.
+
+### R4-5. Succession
+- **Disclosure:** no 8-K or proxy disclosure of an external search. The governance committee "reviews ... the CEO succession plan" annually (2026 DEF 14A, boilerplate).
+- **Board:** 8 directors, 7 independent. **Independent chair Roger Cregg** (69; director since 2019; chair since Jan 2025; ex-CEO of AV Homes).
+  - Refreshed toward sitting or former operators: Bosway (Gibraltar CEO, 2024); Rose (ex-Worthington CEO) and Schulz (ex-Wesco CFO), both July 2025.
+  - Median tenure ~5-6 years. Directors' ages run 55-69; Cutillo is 60.
+- **Internal bench:**
+  - **COO Dan Govin** (54; joined Aug 2024 from Quanta, where he was President of Quanta West and President of PAR Electrical) is the only operating executive officer. His utility/electrical background fits the CEC strategy. **He is the most plausible internal successor** `(inference; nothing disclosed)`.
+  - The CFO (63) is 15 months in. The GC (65) is retiring. Segment presidents are not named executive officers.
+- **What the 40k RSUs signal:** they vest on the earlier of "successful onboarding ... of Mr. Cutillo's successor" or 12/31/27. That implies the board expects a **named successor during 2027**, with Cutillo paid to stay through the handover.
+  - His 160k special PSUs cliff-vest **12/31/26** (~$85M), so the large retention hook falls away in under 3 months. The 40k RSUs are the bridge.
+  - Hiring a Quanta operator as COO in 2024 looks like a succession track.
+  - Risk: three of four top seats (CEO, CFO, GC) turn over within ~2 years, at peak growth plus integration load.
+
+**R4 additions to watch (not new kill conditions):**
+- Ask IR for the share of E-Infra backlog contracted directly with investment-grade end users vs developer SPVs.
+- Any Midwest or West Texas site-development acquisition, and its multiple (≤10x is fine).
+- A successor announcement. An internal name such as Govin is the lower-risk outcome.
+- FMR and other active holders' 13F changes for Q3 (due mid-November).
 
 ## ROUND 3 — forensics, demand check, model audit, Q3 checklist (2026-10-04 evening)
 
@@ -554,5 +673,14 @@ Accessed 2026-10-04.
 36. **Round 3: Synergy Research, "U.S. Hyperscale Investment Shifts Decisively Inland".** https://srgresearch.com/articles/focus-of-us-hyperscale-investment-shifts-dramatically-inland — Texas + Midwest 53% of pipeline. Tier: trade.
 37. **Round 3: Google $40B Texas (KWTX, 2025-11-16); Amazon $20B Pennsylvania (AP via KSAT, 2025-06-09).** https://www.kwtx.com/2025/11/16/google-build-three-new-data-centers-texas-40-billion-investment ; https://www.ksat.com/business/2025/06/09/amazon-to-spend-20-billion-on-data-centers-in-pennsylvania-including-one-at-a-nuclear-power-plant/ — campus geography. Tier: trade.
 38. **Round 3: Benzinga STRL earnings forecasts (Q3-26 consensus adj. EPS $6.03 / revenue $1.16B).** https://www.benzinga.com/quote/STRL/earnings-forecasts — Q3 preview. Tier: scraped (single source).
+39. **Round 4: STRL FY25 10-K Item 1, Item 2 (Properties), Ex. 21.1 (subsidiaries), Notes 2/18 (AR, allowance, concentration); Q2-26 10-Q retainage note.** https://www.sec.gov/Archives/edgar/data/874238/000087423826000024/a20251231ex211xsubsidiarie.htm — counterparty terms and footprint. Tier: primary.
+40. **Round 4: CBRE North America Data Center Trends H1-2026 (via Data Center Frontier, 2026-08-28).** https://www.datacenterfrontier.com/site-selection/news/55401462/cbre-record-data-center-construction-fails-to-ease-capacity-crunch — MW under construction by market. Tier: trade.
+41. **Round 4: AGC 2026 Workforce Survey results.** https://www.agc.org/sites/default/files/users/user21902/2026%20AGC%20WFS%20Over%20500%20M2.pdf — labor and equipment constraints, data-center competition. Tier: primary (trade association).
+42. **Round 4: WSMV (2026-08-04, 2026-09-23), Darana Hybrid liens on xAI-linked Memphis data centers; DCD, Swinerton $34M lien on Prime Data Centers.** https://www.wsmv.com/2026/08/04/contractor-says-musk-companies-owe-him-600m-memphis-area-data-center-work/ ; https://datacenterdynamics.com/en/news/swinerton-builders-records-34-million-lien-on-prime-data-centers-facility-in-sacramento-california — developer/SPV payment precedents. Tier: trade.
+43. **Round 4: ctacquisitions.com, demolition/excavation M&A multiples and buyers (2026).** https://www.ctacquisitions.com/how-to-sell-a-demolition-and-excavation-business/ — private site-work multiples, consolidators. Tier: trade (advisor, unverified).
+44. **Round 4: FRED DGS10 (10-year Treasury, 2026-04-01 to 2026-10-01).** https://fred.stlouisfed.org/series/DGS10 — rate path through the selloff. Tier: primary.
+45. **Round 4: STRL Schedule 13G/13G-A filings (BlackRock 2026-01-21, 2026-07-30, 2026-09-04; FMR 2026-05-06; Vanguard Capital Management 2026-04-30; Vanguard Group 2026-03-27).** https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000874238&type=SC+13G — holder changes. Tier: primary.
+46. **Round 4: insiderset.com / equibles.com Q2-26 13F aggregates; frenzycap/etf data for PAVE weight.** https://www.insiderset.com/stocks/strl/institutional-ownership — new/exited positions, holder values. Tier: scraped.
+47. **Round 4: Yahoo Finance daily (PAVE, GRID, SPY, QQQ, SMH, STRL and peers) for the 6/4-10/2 window.** https://query1.finance.yahoo.com/v8/finance/chart/PAVE — cohort vs market attribution. Tier: scraped.
 
 Brief landed at JARVIS/wiki/raw/agents/berkshire/2026-10-04-strl-initiation-a-great-contractor-at-a-full-price.md — ready to /ingest when you want it processed.
