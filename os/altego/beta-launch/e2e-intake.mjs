@@ -12,6 +12,11 @@ const errs = []; p.on('pageerror', e => errs.push(e.message));
 await p.route('**/api/events', r => r.abort());
 await p.goto(base + '/app', { waitUntil: 'networkidle' });
 await p.evaluate(() => { const g = document.getElementById('auth-gate'); if (g) g.classList.remove('shown'); });
+// Birth step typed like a person (WebKit ignores the DOM value setter on the geo lookup).
+await p.click('text=Begin Initiation'); await p.waitForTimeout(800);
+await p.fill('input[name=rawName]', 'Test User'); await p.fill('input[name=rawDate]', '2006-06-15'); await p.fill('input[name=rawTime]', '14:30');
+await p.fill('#rawPlaceText', 'New York'); await p.waitForSelector('#birthplace-results .geo-item', { timeout: 15000 }); await p.click('#birthplace-results .geo-item');
+await p.click('text=Compute My Field'); await p.waitForTimeout(1500);
 const FWD = /^(begin|continue|next|submit|confirm|reveal|see|finish|done|i'?m ready|start|enter|proceed|lock|save|that'?s me|yes|compute|calculate|initiate|show|open|go|accept|keep|this is|it fits|correct|onward)/i;
 let last = '', same = 0, trail = [];
 for (let i = 0; i < 900; i++) {
@@ -61,7 +66,7 @@ for (let i = 0; i < 900; i++) {
   if (st.acted && st.acted.includes('text') && !st.clicked) await p.waitForTimeout(700);
 }
 await p.waitForTimeout(9000);
-for (let k = 0; k < 3; k++) { await p.screenshot({ path: 'C:/Users/lionelke/Downloads/JARVIS/os/altego/beta-launch/e2e-' + engine + '-reveal-' + k + '.png' }); await p.mouse.wheel(0, 800); await p.waitForTimeout(1500); }
+for (let k = 0; k < 3; k++) { await p.screenshot({ path: 'C:/Users/lionelke/Downloads/JARVIS/os/altego/beta-launch/e2e-' + engine + '-reveal-' + k + '.png' }); await p.evaluate(() => { const s = document.querySelector(".screen.active") || document.scrollingElement; s.scrollBy(0, 700); window.scrollBy(0, 700); }); await p.waitForTimeout(1500); }
 const final = await p.evaluate(() => ({ screen: (document.querySelector('.screen.active') || {}).id, archetype: (document.querySelector('.reveal-archetype') || {}).innerText }));
 console.log('FINAL', JSON.stringify(final), 'pageErrors', errs.slice(0, 5));
 await p.screenshot({ path: 'C:/Users/lionelke/Downloads/JARVIS/os/altego/beta-launch/e2e-final.png' });

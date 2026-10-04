@@ -3,6 +3,8 @@
 **Drafted by:** nissan (via JARVIS), 2026-10-04. **DRAFT ONLY:** Kenneth sends by hand. Fill in `[phone]` / `[email]`.
 
 ## Decide before sending
+**Kenneth, 2026-10-04:** Stanton was lost, so Auctus has zero clients and the founding price is genuine (no engagements used). Prices are not set in stone: send the ladder as an opening offer and negotiate on the scoping call. Items 1 and 3 are resolved; item 2 is still worth deciding before Eleanor does the math.
+
 1. **The prices are not ratified.** The ladder comes from TORQUE's PROPOSAL (`os/auctus/2026-10-04-offer-shape-proposal.md`). The site's card 03 still says Managed is "optional, can't be quoted", so the one-pager won't match the site if Eleanor checks. Sending it means you've ratified the ladder, at least for EFK.
 2. **The credit math gives Week One away.** $2,500 credited against a first quarter of Run ($2,700) means EFK pays about $2,700 total over ~4 months, so the install is effectively free if they stay. Two fixes:
    - credit 50% instead of 100%;

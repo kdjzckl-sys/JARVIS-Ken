@@ -57,3 +57,6 @@ This reorders the brief:
 2. **Build the offer for a first yes, not for scale.** Turn the install + run-fee shape (item 1) into a single first-client offer for one vertical. Propose a design-partner price for the first 1–2 clients, in exchange for an ROI case study and a reference. That case study is the raw material for the channel in item 4.
 3. **Propose an earlier gate than 2027-01-15** (stage it; Kenneth ratifies): first paid install signed by 2026-11-15. If it misses, the problem is the offer and the channel, not capacity.
 4. Look at the 2 open meetings and the overdue follow-ups on the lambo board first. They are the nearest paying clients.
+
+## ADDENDUM 2 2026-10-04: Stanton was LOST (Kenneth)
+Kenneth confirmed it: Stanton was lost, and no money changed hands. `os/auctus/2026-10-04-offer-shape-proposal.md` open question 1 ("Stanton, $3k won on 08-24, misfiled as lost") is wrong. deals.json has it right. Open question 2 is now answered: the founding-rate promise has used **zero** of its three engagements, so $2,500 holds. Kenneth also says the prices aren't fixed; the ladder goes to EFK as an opening offer (drafts in `areas/auctus/lambo/scripts/2026-10-05-efk-followup-and-offer.md`). Correct the proposal in your own files.
