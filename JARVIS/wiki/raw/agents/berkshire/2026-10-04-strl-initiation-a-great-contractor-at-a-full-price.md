@@ -6,7 +6,8 @@ lanes_covered: "3,4"
 top_find: "ROUND 2: STRL at $533.42 prices the bull case at a 10% hurdle. My segment DCF gives base $352, bull $524, probability-weighted ~$310-340. ~40% of operating income now comes from favorable revisions to prior-period contract estimates ($168M of revenue in 2025, $139M in H1-26, up from $15M in 2021), and realized gross margin (23-25%) sits ~6pts above the 17.8% margin booked into backlog. Buy price cut from $380 to <=$300. Watchlist, not a buy."
 top_conviction: research-deeper
 finds: 1
-rounds: "4 (round 1 initiation, round 2 deep pass, round 3 forensics + demand + model audit, round 4 counterparty/geography/competition/de-rating/succession; all 2026-10-04)"
+rounds: "5 (final; round 5 = hurdle reconciliation + STRL/IESC pair; all 2026-10-04)"
+round5_note: "Hurdle: prob-weighted $326 @10% / $255 @12% / $209 @14%; base equals $300 at an 11.3% hurdle, so <=$300 does NOT survive 12%. Tiered buy: starter <=$300, full <=$250. Pair: STRL over IESC for a single data-center-contractor slot (1.64x vs ~2.0x DCF, labor-gated vs factory-gated fade, no controlled-holder overhang); daily-return correlation 0.62 and 50/50 vol 75%, so owning both is largely one bet."
 round4_note: "No change to verdict or values. Atlanta, STRL's core, is now the #1 market under construction (2,882 MW of 7,481 MW, CBRE H1-26). Midwest gap remains (~45-60% of the 2027 pipeline serviceable, estimate). Developer-SPV payment risk is real but bounded (~$70-95M exposure to a largest-size customer). The selloff was cohort-specific (PAVE -6% vs STRL -46%) with the 10y Treasury +82bp to 5.29%. Succession: a successor is expected during 2027; COO Govin (ex-Quanta) is the likely internal path."
 round3_note: "Revisions run 5-10x peers (STRL +6.8% of revenue vs MTZ +0.8%, PRIM -0.3%) but are auditor-tested, cash-backed and not claims-driven: contingency release at a cyclical peak, not manipulation. Hyperscaler capex ~2x y/y and signed-not-commenced leases ~3.5x, so the 2027 first-dig pipeline is growing. Model audit +$4/sh. Fair value ~$315-450 (prob-weighted ~$326 @10%); buy <=$300 unchanged."
 ---
@@ -24,6 +25,72 @@ This is a single-name Lane 3 deep-diligence pass on Sterling Infrastructure (STR
 - **New coverage.** STRL had never been carded. It goes onto the watchlist today as Lane 3 `research-deeper` with a price trigger.
 - **The price path is the story.** $349 a year ago → $529 into Q1 earnings → $868 a week after the 2026-05-04 Q1 beat-and-raise (FY26 adj EPS guide went from $13.45-14.05 in Feb to $18.40-19.05) → $1,005.68 intraday high on 2026-06-04 → $533.42 now. Q2 (2026-08-03) beat again and raised guidance to $19.70-20.30, and the stock still fell ~11-13% on the print. The whole peer set peaked in early May and fell with it: PRIM -61% from its high, MTZ -51%, DY -52%, EME -17%. IESC is the exception, near its August high. This was a sector de-rating, not a STRL-specific break.
 - **Interaction with existing watchlist:** none. STRL does not overlap with any tracked name.
+
+## ROUND 5 — hurdle + pair (final round, 2026-10-04 evening)
+
+**What changed vs round 4.**
+- **Verdict:** unchanged. Lane 3, `research-deeper`, watchlist, not a buy at $533.42.
+- **The buy price becomes two tiers, because ≤$300 does not survive a 12% hurdle:**
+  - **Starter ≤$300**, which is base-case fair value at an 11.3% hurdle.
+  - **Full position ≤$250**, which is the probability-weighted value at 12%.
+- **Fair value is now stated as a range across hurdles:** probability-weighted $326 at 10%, $255 at 12%, $209 at 14%.
+- **Pair verdict:** if Kenneth wants exactly one data-center-contractor position, it's **STRL, not IESC**, at the tiered prices above. Owning both is mostly doubling one bet.
+
+### R5-1. Reconciling the hurdle rate
+Model rerun from `areas/personal/berkshire/models/strl_model.py` (scratch copy in `scratch-strl/`). It is the same audited round-3 model with only the discount rate changed. Weights are 20/45/25/10.
+
+| Hurdle | Bull | **Base** | Bear | Severe | **Prob-weighted** | Base less 15% | Base less 25% |
+|---|---|---|---|---|---|---|---|
+| 10% | $529 | **$356** | $190 | $123 | **$326** | $302 | $267 |
+| 12% | $408 | **$278** | $151 | $99 | **$255** | $236 | $209 |
+| 14% | $332 | **$229** | $126 | $83 | **$209** | $195 | $172 |
+
+Discount rate at which the base case equals a given price:
+- $533 (today): 7.6%
+- $380 (round-1 buy price): 9.5%
+- **$300 (current buy price): 11.3%**
+
+At 12%, the sensitivity grid (value per share by E-Infra margin and 2026-30 revenue CAGR) reads:
+- 18% margin: $146 at 0% growth, $228 at +10%, $355 at +20%
+- 22% margin: $175, $276, $431
+- 26% margin: $205, $323, $507
+
+**Which hurdle is right for Kenneth?**
+- **The case for CAPM (~14%).** It uses the 10-year at 5.29% (FRED, 9/30/26) plus beta 1.85 × ~5% equity risk premium. STRL's *trailing* 1-year beta to SPY is even higher, 3.3 (Yahoo daily, see R5-2). But CAPM prices *volatility*, and a long-horizon owner who never has to sell into a drawdown is paid to bear volatility, not penalized for it. Using 14% would bar almost every cyclical compounder forever. It is the wrong tool for an owner-investor.
+- **The case for Buffett's ~10% absolute hurdle.** It is right in spirit: Kenneth's real opportunity cost is the long-run equity return he could earn passively. But that 10% was set when 10-year Treasuries yielded 2-4%. **With the risk-free rate at 5.3%, 10% leaves only ~4.7pts for owning a cyclical, customer-concentrated contractor whose risk is permanent impairment, not just volatility.** The DY 2018-19 case (EPS -63%) and PRIM 2026 (operating income turned negative) are that kind of risk, and the revision normalization documented in rounds 2-3 is exactly the mechanism.
+- **My answer:** value STRL at **10%, but demand an explicit margin of safety**, or equivalently value it at **~11-12% with none.** Both land in the same place. Hence the two tiers:
+  - **≤$300 starter.** That is fair value at 11.3%, and a ~16% discount to base value at 10%.
+  - **≤$250 full position.** That is the probability-weighted value at 12%, and a ~30% discount to base at 10%.
+- **Plainly: ≤$300 does not survive a 12% hurdle.** At 12%, $300 sits 8% *above* base value ($278) and 18% above probability-weighted value ($255). It is a starter level that only works if Kenneth's true hurdle is ≤11%.
+
+### R5-2. STRL vs IESC: two bets on the same factor
+IESC figures come from the IESC brief (`2026-10-04-iesc-initiation-a-great-operator-priced-for-the-boom.md`, Round 3 view). I read it only; that run is still updating it. STRL figures are from this brief. Correlations come from 251 trading days of Yahoo daily closes (2025-10-03 to 2026-10-02, split-adjusted; computed in `scratch-strl/`).
+
+| Dimension | STRL | IESC | Edge |
+|---|---|---|---|
+| Data-center dependence | E-Infra was 78% of Q2-26 revenue, and 92% of E-Infra backlog is mission-critical (DC + semis + manufacturing). Effectively ~70%+ of revenue. | Data-center share is not disclosed. The IESC run estimates 30-70% of revenue, with segments citing data centers as the driver producing **92% of Q3 segment operating income**. Residential is ballast. | IESC, slightly (some non-DC ballast) |
+| Earnings quality (prior-period revisions) | **+6.8% of revenue (2025), +7.0% (H1-26); ~40% of operating income.** Clean (auditor-tested, cash-backed) but cyclical. | **"Not material"** every year FY22 through 9M-FY26. Gross revisions undisclosed; one loud loss year (FY22). | **IESC, clearly** |
+| Prepayment / float dependence | Contract liabilities $803M ≈ **23% of TTM revenue** | Billings in excess $357.6M ≈ **9% of TTM revenue**. ~$180M of FY26 cash flow is prepayment; normalizing costs FY27 $124-193M. | IESC (smaller float as a share of revenue) |
+| ROIC (TTM) | ~39% (filing-derived) | ~47% (IESC run), ~44% (my filing-derived figure, round 2) | IESC, slightly |
+| Governance | Widely held (passive ~21%). Independent chair. **CEO transition expected 2027**; CFO 15 months in; GC retiring. | **Controlled company:** Tontine/Gendell ~52%, with a **resale shelf covering a majority of Tontine's shares**. New CEO since 7/2025, executive chair Gendell. | STRL (a people risk is fixable; a structural supply overhang is permanent) |
+| Insider selling (no open-market buys at either) | CEO sold ~$89M (Mar-Apr 2026, 10b5-1); ~$155M still held | Tontine sold ~$200M in 7 months; insider selling ~$146.5M (GuruFocus, scraped); buybacks stopped | STRL (seller isn't a majority holder with a shelf) |
+| Margin-fade mechanism | Site-development margin depends on **crews and fleet**. Crews scale slowly; entry arrives in 2-3 years via PE and aggregates roll-ups. Revision normalization is the main fade. | Infrastructure Solutions ~24% is an **enclosure-factory scarcity rent.** Factory square footage is being added industry-wide, by IES itself too (+~1M sq ft). Communications carries an electrician rent like STRL's. | STRL (labor-gated supply responds more slowly than factory-gated supply) |
+| Price vs fair value | $533 vs prob-weighted ~$326 at 10% → **1.64x** | $339 vs blended ~$210 → **1.61x**. On a like-for-like DCF basis: $339 vs DCF $169 → **2.0x** | STRL on DCF; even on blended |
+| Distance to buy | ≤$300 starter / ≤$250 full: **-44% / -53%** | $175-185: **-45% to -48%** | Even |
+| Trailing 1-year correlation (daily returns) | **0.62** STRL-IESC (last 60 days also 0.62). Beta to PAVE: STRL 2.63, IESC 2.38. Annualized vol: STRL 90%, IESC 76%. **A 50/50 mix: 75%.** | | — |
+
+**Conclusion: one name, which, and at what price?**
+- **STRL.** Three reasons:
+  - (1) On a like-for-like DCF it is less overvalued than IESC (1.64x vs ~2.0x).
+  - (2) Its fade mechanism is labor-gated and slow, while IESC's highest-margin segment is factory-gated and already seeing supply additions.
+  - (3) It has no controlled holder sitting on a resale shelf. Tontine's ~52% is permanent supply that can cap any rally, and change-of-control mechanics belong to Gendell, not to minority holders.
+- **What IESC does better:** cleaner earnings (no revision dependence), smaller float, higher ROIC, Residential ballast. **If STRL's Q3 shows revisions below 3% of revenue or a legacy-margin break, the preference flips to IESC** at its $175-185 buy price.
+- **Price:** STRL starter ≤$300, full ≤$250, conditional on the Q3 checklist (R3-4) clearing.
+- Caveat: the two runs used different valuation frameworks (STRL probability-weighted DCF; IESC DCF/multiple blend), so the cross-name comparison is approximate.
+- **Is owning both just doubling one bet?** **Largely, yes.**
+  - Daily return correlation is 0.62, both carry ~2.4-2.6x beta to US infrastructure, and both are driven by the same two variables: hyperscaler capex and scarcity of skilled crews.
+  - Combining them cuts annualized volatility only from ~76-90% to ~75%. There is almost no diversification benefit.
+  - If Kenneth ever holds both, size them as **one combined data-center-contractor position**, not two.
 
 ## ROUND 4: counterparty, geography, competition, de-rating, succession (2026-10-04 evening)
 
