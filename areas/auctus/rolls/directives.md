@@ -59,3 +59,12 @@
 **Steer rationale:** Nine consecutive weeks with no new vertical opened. The constraint has been activation, not supply. This week the pipeline validated the vertical (first close, active meeting) and surfaced the proof gap as the #1 competitive threat. Adding more research now would scatter at the wrong moment. Concentrate.
 
 **Queue change:** No new industries added to mercedes/queue.md. Insurance [chairman 2026-08-05] is the next Monday cron pick -- it already has Aston copy, no BMW leads yet, reasonable next scan target.
+
+## W40 directive -- 2026-10-04
+
+**This week's Auctus focus: send the PM chain. Do not build more of it.** For the first time, mercedes (09-21) -> bmw (09-29, 14 NYC HPD managing agents) -> aston (10-02 HPD Lapse opener, ship-ready) cohered on one segment. Every link is done except the human one: 0 calls in 7 weeks, physical_address still null, EFK + BHS pushed to Mon 10-05 AM. Mercedes steer stays EMPTY (13th week). There's no reply data on any segment, so new research has nothing to steer on.
+
+- **bmw:** no new PM sourcing until the 14 have been touched. If the Tuesday run fires, enrich the 14 (second contact, email where the gate allows) before widening. Accounting is in rotation only; respect the 09-10 saturation flag. The nightly-verticals template is dead under the `_runner.ps1:490` guard (ANVIL owns the fix). Don't route around it.
+- **aston:** no new angles. Hold the 10-02 package as canonical. If Kenneth sends, write the day-5 follow-up off the same Lapse List numbers and keep the Jan 1-16 HPD window as the clock. Make sure no draft cites Stanton (LOST 09-28).
+- **lambo:** put the 14 PM firms on the board with next_touch = 2026-10-06 if they're not already there. After Monday, log EFK/BHS outcomes as Kenneth gives them. Keep pushing the 8-deal stale-callback tier to terminal outcomes rather than re-listing it.
+- **mercedes:** Monday 10-05 will pick from the main list because the steer block is empty. Chairman lines 26-27 are already consumed (aston 10-02, bmw hpd_lapse.py), so chairman should comment them. If they're still live at run time, treat them as consumed and run the next syllabus entry.
