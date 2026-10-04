@@ -32,3 +32,4 @@ What PRISM (the altego OS AI) has learned. Written by PRISM only; one dated fact
 - 2026-10-04: c9cc6ff live: *.onrender.com GET/HEAD page loads 301 to APP_BASE_URL (www.alt-ego.org); /api/* never redirected. Post-ship review routed to ANVIL (os/altego/routed/2026-10-04-onrender-canonical-redirect.md).
 - 2026-10-04: Ultron SHIP on c9cc6ff; P3s folded in 6400efa (live 14:56): onrender google/start 302 -> www, 301 has max-age=86400, host/path normalized. Open: Capacitor/native base-URL + WebView cookie audit (ultron, mobile surface).
 - 2026-10-04: Ultron re-gate 6400efa SHIP; P3-4 (trailing-slash google/start on onrender) fixed in 7b694df, live 15:00. 10-05 friend link cleared by ANVIL on this surface.
+- 2026-10-04: ADMIN_TOKEN rotated by Kenneth (Render + server/.env match). readout.mjs works: ALTEGO_ADMIN_TOKEN from server/.env, --base https://www.alt-ego.org. Pre-launch baseline 7d: 6 viewers, 2 CTA, 2 intake starts, 0 past birth step.

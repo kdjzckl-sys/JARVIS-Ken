@@ -59,3 +59,4 @@ Not changed, deliberately: the figure's geometry (the v0 → traced-from-Kenneth
 | date | window | landing viewers | CTA clickers | click rate | note |
 |---|---|---|---|---|---|
 | 2026-10-04 | 7d | 2 | 1 | 50.0% | pre-launch: Kenneth + one PRISM Chrome check. Not data. |
+| 2026-10-04 15:08 | 7d | 6 | 2 | 33.3% | still pre-launch (Kenneth + PRISM/ANVIL checks, domain cutover). 2 intake starts, both stopped at birth step. Baseline before the friend link. |
