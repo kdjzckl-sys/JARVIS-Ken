@@ -60,6 +60,8 @@ for (let i = 0; i < 900; i++) {
   await p.waitForTimeout(st.acted && st.acted.some(a => a === 'geo' || /place/.test(a)) ? 900 : 250);
   if (st.acted && st.acted.includes('text') && !st.clicked) await p.waitForTimeout(700);
 }
+await p.waitForTimeout(9000);
+for (let k = 0; k < 3; k++) { await p.screenshot({ path: 'C:/Users/lionelke/Downloads/JARVIS/os/altego/beta-launch/e2e-reveal-' + k + '.png' }); await p.mouse.wheel(0, 800); await p.waitForTimeout(1500); }
 const final = await p.evaluate(() => ({ screen: (document.querySelector('.screen.active') || {}).id, archetype: (document.querySelector('.reveal-archetype') || {}).innerText }));
 console.log('FINAL', JSON.stringify(final), 'pageErrors', errs.slice(0, 5));
 await p.screenshot({ path: 'C:/Users/lionelke/Downloads/JARVIS/os/altego/beta-launch/e2e-final.png' });
