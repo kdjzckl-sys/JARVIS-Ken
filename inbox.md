@@ -266,3 +266,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [?] 2026-10-02 17:30 -- "He takes this at 6.43am." (voice note inserted between agent log lines; no clear context — possibly supplement/medication timing; unroutable)
 [?] 2026-10-02 21:19 -- "I can't get jack shit done. Because I feel like I didn't socialize way too much." (personal reflection; no work action)
 [2026-10-04 01:26] inbox-processor ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\inbox-processor\2026-10-04T01-15-38.log) (turns=24, cost=$2.1083)
+- 2026-10-04 (Kenneth): Mon 2026-10-05 AM, Auctus first-client push. (1) Have nissan draft the Trenton owner follow-up plus a one-page design-partner offer before the call. (2) Call Trenton, then the Hoboken brokerage (ask for Maria). Both deals have next_touch set to 10-05 in deals.json. Context: os/forge/research/opc-2026-10/00-brief.md
