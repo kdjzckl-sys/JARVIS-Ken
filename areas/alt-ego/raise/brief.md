@@ -55,8 +55,18 @@ An accelerator acceptance or a term sheet from wave 1 or 2 is the warm intro. Th
 1. **Measurement.** As of 09-05, `beta-readiness.md` shows 0 users ever and no analytics layer. If D1/D7 can't be pulled from the database on Oct 12, variant B of the email can't be written and wave 2 slips. Before Monday, confirm that signup timestamps and per-day activity (course/module completions) can be queried by cohort.
 2. **Demo video (2 min).** YC, speedrun, and Embed all ask for one, and every email ends by offering one. There's no evidence it exists.
 3. **One-pager or short deck.** None found in `areas/alt-ego/`. `/raise` (the narrative spine) has never been run. That leaves no "why now", no market slide, and no use-of-funds answer for `{{round_and_size}}` and `{{use_of_funds}}`. Run `/raise` before wave 2, not before wave 0.
-4. **Entity.** Every SAFE (speedrun, YC, Pear, DRF) needs a company to sign it. No incorporation record turned up in the repo. If there's no Delaware C-corp, it becomes urgent the moment a program says yes.
+4. **Entity. BLOCKER (updated 2026-10-04 from the OPC learning layer).** Every SAFE (speedrun, YC, Pear, DRF) needs a company to sign it, and no incorporation record turned up in the repo. Unknown whether Kenneth formed one outside it.
+   - **Action:** form a **Delaware C-corp**, register it in NJ, and file the **83(b) within 30 days** of the founder stock grant.
+   - **Trigger:** the *first* of (a) any program says yes, (b) any money comes in, (c) any paying user. The free, invite-only friends beta trips none of these.
+   - **Why the timing matters:** §1202 QSBS for stock issued after 2025-07-04 excludes 50/75/100% of gain at 3/4/5 years, capped at $15M (or 10x basis), with a $75M gross-asset test. The clock starts at issuance, at the lowest valuation the company will ever have. An LLC-first path restarts it later (`os/forge/research/opc-2026-10/learning/passes/T07.md`, T04).
+   - **Running cost:** DE franchise tax $175 (authorized-shares method) or $400 (assumed-par minimum), $50 DE annual report, NJ certificate of authority, NJ corporate minimum tax.
+   - **Unconfirmed:** NJ's conformity to the new §1202 from 2026-01-01 is trade-sourced only.
+   - Questions for the CPA/attorney are in `os/altego/entity/formation-questions.md`. Nothing is filed or bought until Kenneth decides.
 5. **The ask.** No round size has been decided. The 05-20 brief comps consumer-AI pre-seed at about $10-11M pre-money (unverified, 2025 data). Accelerator terms (YC's 7%, speedrun's 10%) will set the first price, so decide whether you want that price before you apply to both.
+
+## Named risk: solo founder (OPC learning layer, H10 CONTRADICTED, 2026-10-04)
+
+Solo founders started about 30% of 2024 startups but took about 14.7% of priced-round dollars. The share of VC-backed companies with a solo founder has stayed flat at 16-20%. YC is the exception, at close to 1 in 5. No verified one-person $1B company exists. On the raise path, a co-founder moves the odds more than any deck does. This is a risk to price into tier choice (YC and accelerators before priced-round VCs), not a recommendation to recruit someone this week. Source: `os/forge/research/opc-2026-10/learning/passes/T01.md`.
 
 ## Where I'm uncertain
 
