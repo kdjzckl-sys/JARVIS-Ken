@@ -12,9 +12,9 @@ const errs = []; p.on('pageerror', e => errs.push(e.message));
 await p.route('**/api/events', r => r.abort());
 await p.goto(base + '/app', { waitUntil: 'networkidle' });
 await p.evaluate(() => { const g = document.getElementById('auth-gate'); if (g) g.classList.remove('shown'); });
-const FWD = /^(begin|continue|next|submit|confirm|reveal|see|finish|done|i'?m ready|start|enter|proceed|lock|save|that'?s me|yes)/i;
+const FWD = /^(begin|continue|next|submit|confirm|reveal|see|finish|done|i'?m ready|start|enter|proceed|lock|save|that'?s me|yes|compute|calculate|initiate|show|open|go|accept|keep|this is|it fits|correct|onward)/i;
 let last = '', same = 0, trail = [];
-for (let i = 0; i < 400; i++) {
+for (let i = 0; i < 900; i++) {
   const st = await p.evaluate(async (fwdSrc) => {
     const FWD = new RegExp(fwdSrc, 'i');
     const vis = e => { const r = e.getBoundingClientRect(); const s = getComputedStyle(e); return r.width > 0 && r.height > 0 && s.visibility !== 'hidden' && s.display !== 'none' && !e.closest('[hidden]'); };
@@ -49,14 +49,14 @@ for (let i = 0; i < 400; i++) {
     if (choice && !selectedAny) { choice.click(); return { id, acted: [...acted, 'choice:' + (choice.innerText || '').trim().slice(0, 30)] }; }
     const fwd = opts.filter(e => !e.disabled && FWD.test((e.innerText || e.getAttribute('aria-label') || '').trim()));
     const btn = fwd[fwd.length - 1];
-    if (btn) { btn.scrollIntoView(); btn.click(); return { id, acted, clicked: (btn.innerText || '').trim().slice(0, 30) }; }
+    if (btn) { const q = (root.innerText || '').replace(/s+/g,' ').slice(0, 120); btn.scrollIntoView(); btn.click(); return { id, acted, clicked: (btn.innerText || '').trim().slice(0, 30), q }; }
     return { id, acted, stuck: true, buttons: opts.map(e => (e.innerText || e.className).trim().slice(0, 25)).slice(0, 15), text: (root.innerText || '').slice(0, 300) };
   }, FWD.source);
   if (st.done) { trail.push(st.id); console.log('REACHED', st.id, 'after', i, 'steps'); break; }
   const sig = JSON.stringify(st);
   same = sig === last ? same + 1 : 0; last = sig;
   if (i % 10 === 0 || st.stuck || same > 2) console.log(i, JSON.stringify(st).slice(0, 400));
-  if (same > 6) { console.log('STUCK'); break; }
+  if (same > 8) { console.log('STUCK'); break; }
   await p.waitForTimeout(st.acted && st.acted.some(a => a === 'geo' || /place/.test(a)) ? 900 : 250);
   if (st.acted && st.acted.includes('text') && !st.clicked) await p.waitForTimeout(700);
 }
