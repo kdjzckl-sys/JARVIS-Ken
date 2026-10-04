@@ -86,3 +86,8 @@ Seats should weigh one point. ANVIL's own first read was CI/CD agents with the C
 - **#1, CRA: NARROW, not open.** H16 scores SUPPORTED (+4.30), but the score is a row count. The qualitative read is narrow. ArmorCode already ships CRA clock tracking + VEX + agentic AI (2026-06-17, ANVIL-verified). CVD Portal sells an Art. 14 workflow at €99/mo, and Drata added a CRA framework on 2026-09-29. ENISA's SRP has **no API** (FAQ 15, ANVIL-verified); filing is manual, by named EU Login + MFA representatives.
 - **The open slice:** the AI judgment "is this exploited and is it in our build", plus a fix with proof of closure tied to the 14-day final report. Nobody documents that pair. It's a narrow wedge and needs to be sold as a done-for-you service (the filing is a human act anyway).
 - **Kill condition (c)** in the report ("a platform ships AI CRA reporting + proof of closure") is half met by ArmorCode.
+
+## Addendum 2026-10-04 (4): Kenneth's standing calls
+- The Board decides between the maritime and CRA pivots. The page currently shows CRA (v3), pending the verdict.
+- The CRA readiness review stays **free** for design partners.
+- The page stays **private** until Kenneth has a clear vision. No outreach references it.

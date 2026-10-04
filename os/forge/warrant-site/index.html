@@ -5,20 +5,20 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="dark light">
 <title>WARRANT</title>
-<meta name="description" content="Remote-access authorization and evidence for ships and critical infrastructure. Every remote write. Approved by a person. Provable afterwards.">
+<meta name="description" content="Vulnerability handling for the EU Cyber Resilience Act. 24 hours to warn. 14 days to prove it's fixed. We do the work in between.">
 <script>document.documentElement.classList.add('js')</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
-/* Layout: chart-table hero, one idea per section, centered heads, bento cards for the gap and the offer.
-   Dark is the default look; light is a full second theme. Every element is visible at rest;
-   motion only enhances (reveal, damped scroll parallax, ledger tamper replay). */
+/* Layout: a three-stop regulatory timeline is the hero visual and the anchor of "The clock".
+   One idea per section. Dark is the default; light is a full second theme.
+   Every element is visible at rest; motion only enhances. */
 :root{
   --bg:#0b141d; --surface:#111d29; --surface-2:#172636; --line:#25374a; --field-line:#5b7389;
   --text:#eef2f5; --muted:#9aabba;
   --signal:#f2a33a; --signal-ink:#f2a33a; --btn:#f2a33a; --on-btn:#1a1205;
-  --allow:#5fbf8f; --deny:#ef6b5b;
+  --allow:#5fbf8f;
   --f-display:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;
   --f-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
   --f-mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Consolas,monospace;
@@ -30,24 +30,23 @@
   --bg:#f4f2ed; --surface:#ffffff; --surface-2:#ebe8e1; --line:#d5d9dd; --field-line:#6b7885;
   --text:#111b25; --muted:#526170;
   --signal:#b86a07; --signal-ink:#8f4f00; --btn:#8f4f00; --on-btn:#ffffff;
-  --allow:#1f7a4f; --deny:#b8382a; color-scheme:light}}
+  --allow:#1f7a4f; color-scheme:light}}
 :root[data-theme="light"]{
   --bg:#f4f2ed; --surface:#ffffff; --surface-2:#ebe8e1; --line:#d5d9dd; --field-line:#6b7885;
   --text:#111b25; --muted:#526170;
   --signal:#b86a07; --signal-ink:#8f4f00; --btn:#8f4f00; --on-btn:#ffffff;
-  --allow:#1f7a4f; --deny:#b8382a; color-scheme:light}
+  --allow:#1f7a4f; color-scheme:light}
 @media (max-width:520px){:root{--gutter:16px}}
 
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav-h) + 12px);-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--text);font-family:var(--f-body);font-size:17px;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
-img,svg,canvas{max-width:100%}
+img,svg{max-width:100%}
 a{color:var(--signal-ink)}
 h1,h2,h3,p,figure,ol,ul{margin:0}
 ol,ul{padding:0;list-style:none}
 .wrap{max-width:1180px;margin-inline:auto;padding-inline:var(--gutter)}
 a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--signal-ink);outline-offset:3px;border-radius:6px}
-.mono{font-family:var(--f-mono)}
 
 /* nav: slim, sticky, translucent */
 .nav{position:sticky;top:0;z-index:20;height:var(--nav-h);padding-top:env(safe-area-inset-top,0px);box-sizing:content-box;
@@ -76,39 +75,51 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 @media (max-width:520px){.btn.sm{padding:0 14px;font-size:13.5px}.mark{font-size:22px}}
 
 /* type */
-.eyebrow{font:500 13px/1.4 var(--f-mono);letter-spacing:.12em;color:var(--muted)}
+.eyebrow{font:500 13px/1.4 var(--f-mono);letter-spacing:.06em;color:var(--muted)}
 h2.title{font-family:var(--f-display);font-weight:700;font-size:clamp(40px,7vw,84px);line-height:.98;letter-spacing:-.005em;text-wrap:balance}
 .lead{font-size:clamp(18px,2.1vw,22px);line-height:1.5;color:var(--muted);max-width:62ch;text-wrap:pretty}
 .head{text-align:center;display:grid;justify-items:center;gap:22px;margin-bottom:clamp(40px,6vw,72px)}
 section{padding-block:clamp(88px,13vw,168px)}
+.body-lg{font-size:clamp(18px,2vw,21px);line-height:1.6;max-width:66ch;text-wrap:pretty;margin:0 auto}
 
 /* hero */
-.hero{position:relative;overflow:hidden;min-height:min(940px,100svh);display:grid;align-items:center;padding-block:clamp(72px,10vw,120px) clamp(88px,10vw,120px)}
-.layer{position:absolute;left:0;right:0;top:-70px;bottom:-70px;z-index:0;pointer-events:none;will-change:transform}
-.layer canvas{position:absolute;inset:0;width:100%;height:100%}
-.hero::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
-  background:
-    radial-gradient(ellipse 62% 58% at 50% 46%,color-mix(in srgb,var(--bg) 94%,transparent) 0%,color-mix(in srgb,var(--bg) 78%,transparent) 55%,color-mix(in srgb,var(--bg) 20%,transparent) 100%),
-    linear-gradient(to bottom,transparent 70%,var(--bg) 100%)}
-.hero .wrap{position:relative;z-index:2;display:grid;justify-items:center;text-align:center;gap:28px}
-.hero h1{font-family:var(--f-display);font-weight:800;font-size:clamp(38px,10.4vw,128px);line-height:.94;letter-spacing:-.01em}
+.hero{position:relative;overflow:hidden;padding-block:clamp(64px,9vw,112px) clamp(72px,9vw,120px)}
+.hero .wrap{display:grid;justify-items:center;text-align:center;gap:28px}
+.hero h1{font-family:var(--f-display);font-weight:800;font-size:clamp(38px,8.6vw,108px);line-height:.96;letter-spacing:-.01em}
 .hero h1 .ln{display:block}
 .hero .sub{font-size:clamp(17px,1.9vw,21px);line-height:1.55;color:var(--muted);max-width:60ch;text-wrap:pretty}
 .ctas{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:4px}
 .status{font:400 13.5px/1.55 var(--f-mono);color:var(--muted);max-width:60ch}
-.cap{position:absolute;left:0;right:0;bottom:20px;z-index:2;text-align:center;font:400 11px var(--f-mono);letter-spacing:.14em;color:var(--muted)}
 
-/* gap: bento */
-.body-lg{font-size:clamp(18px,2vw,21px);line-height:1.6;max-width:66ch;text-wrap:pretty;margin:0 auto}
-.foot{font-size:14px;line-height:1.5;color:var(--muted);max-width:62ch;margin:20px auto 0;text-align:center;text-wrap:pretty}
-.bento{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;margin-top:clamp(40px,6vw,64px)}
+/* hero timeline: a rail between three stops, fills once on load */
+.tl{width:100%;max-width:880px;margin-top:clamp(28px,5vw,56px);position:relative}
+.tl .rail{position:absolute;left:16.667%;right:16.667%;top:15px;height:2px;background:var(--line)}
+.tl .rail::before{content:"";position:absolute;left:0;right:0;top:-5px;bottom:-5px;background:repeating-linear-gradient(to right,var(--field-line) 0 1px,transparent 1px 12px);opacity:.5;-webkit-mask:linear-gradient(transparent 36%,#000 36% 64%,transparent 64%);mask:linear-gradient(transparent 36%,#000 36% 64%,transparent 64%)}
+.tl .fill{position:absolute;inset:0;background:var(--signal);transform-origin:left;transform:scaleX(1)}
+.tl ol{display:grid;grid-template-columns:repeat(3,1fr);position:relative}
+.tl li{display:grid;justify-items:center;gap:16px}
+.tl .dot{width:32px;height:32px;border-radius:50%;background:var(--bg);border:2px solid var(--signal);display:grid;place-items:center}
+.tl .dot::after{content:"";width:12px;height:12px;border-radius:50%;background:var(--signal)}
+.tl b{font-family:var(--f-display);font-weight:800;font-size:clamp(34px,6.4vw,76px);line-height:1;letter-spacing:-.005em}
+.tl li:last-child b{color:var(--signal-ink)}
+
+/* the clock */
+.clock{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,40px)}
+.stop{position:relative;isolation:isolate;padding-top:26px;min-width:0}
+.stop::before{content:"";position:absolute;left:0;top:0;width:100%;height:2px;background:var(--signal);transform-origin:left;transform:scaleX(var(--p,1))}
+.stop::after{content:"";position:absolute;left:0;top:0;width:100%;height:2px;background:var(--line);z-index:-1}
+.stop .when{display:block;font-family:var(--f-display);font-weight:800;font-size:clamp(44px,5.4vw,72px);line-height:1}
+.stop:last-child .when{color:var(--signal-ink)}
+.stop p{margin-top:14px;color:var(--muted);font-size:16.5px;line-height:1.55;text-wrap:pretty}
+@media (max-width:760px){.clock{grid-template-columns:1fr;gap:36px}}
+.srcline{margin:clamp(28px,4vw,44px) auto 0;max-width:72ch;text-align:center;font:400 13px/1.6 var(--f-mono);color:var(--muted)}
+.two{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:clamp(40px,6vw,64px)}
+@media (max-width:860px){.two{grid-template-columns:1fr}}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:28px;padding:clamp(24px,3.6vw,44px);display:flex;flex-direction:column;gap:12px;min-width:0}
 .card .fig{font-family:var(--f-display);font-weight:800;font-size:clamp(56px,8vw,104px);line-height:.95;color:var(--signal-ink);letter-spacing:-.01em}
 .card h3{font-size:20px;font-weight:600;line-height:1.3}
 .card p{color:var(--muted);font-size:16.5px;line-height:1.55;text-wrap:pretty}
 .card .src{margin-top:auto;padding-top:14px;font:400 12.5px/1.5 var(--f-mono);color:var(--muted);border-top:1px solid var(--line)}
-.g1{grid-column:span 7}.g2{grid-column:span 5}.g3{grid-column:span 5}.g4{grid-column:span 7}
-@media (max-width:860px){.g1,.g2,.g3,.g4{grid-column:span 12}}
 
 /* how */
 .steps{counter-reset:s;display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(20px,3vw,40px)}
@@ -117,47 +128,39 @@ section{padding-block:clamp(88px,13vw,168px)}
 .step::after{content:"";position:absolute;left:0;top:0;width:100%;height:2px;background:var(--line);z-index:-1}
 .step .n{display:block;font:500 13px var(--f-mono);color:var(--muted)}
 .step .n::before{content:counter(s)}
-.step svg{display:block;width:48px;height:48px;margin:18px 0 6px;color:var(--signal-ink)}
-.step h3{font-family:var(--f-display);font-weight:700;font-size:clamp(34px,3.4vw,44px);line-height:1;margin:8px 0 12px}
+.step h3{font-family:var(--f-display);font-weight:700;font-size:clamp(34px,3.4vw,44px);line-height:1;margin:10px 0 12px}
 .step p{color:var(--muted);font-size:16.5px;line-height:1.55;text-wrap:pretty}
 @media (max-width:980px){.steps{grid-template-columns:1fr 1fr;row-gap:44px}}
 @media (max-width:560px){.steps{grid-template-columns:1fr}}
 .safe{margin:clamp(48px,6vw,80px) auto 0;max-width:820px;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--allow);border-radius:18px;padding:22px 26px;font-size:18px;line-height:1.5}
-.policy{margin:clamp(40px,5vw,56px) auto 0;max-width:820px}
-.policy pre{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:26px;font:400 14px/1.75 var(--f-mono);overflow-x:auto;color:var(--text);tab-size:2}
-.policy pre .k{color:var(--signal-ink)}
-.policy figcaption{margin-top:16px;font-size:15px;line-height:1.5;color:var(--muted);text-align:center;text-wrap:pretty}
+.safe strong{font-weight:600}
 
-/* tables */
+/* table */
 .tbl{width:100%;border-collapse:separate;border-spacing:0;font-size:16px;line-height:1.5;background:var(--surface);border:1px solid var(--line);border-radius:24px;overflow:hidden}
-.tbl th{font:500 12.5px var(--f-mono);letter-spacing:.1em;color:var(--muted);text-align:left;padding:16px 24px;background:var(--surface-2)}
+.tbl th{font:500 12.5px var(--f-mono);letter-spacing:.06em;color:var(--muted);text-align:left;padding:16px 24px;background:var(--surface-2)}
 .tbl td{padding:22px 24px;vertical-align:top;border-top:1px solid var(--line);text-wrap:pretty}
-.tbl td:first-child{font-weight:600}
-.tbl td:last-child{color:var(--text)}
+.tbl td:first-child{font-weight:600;width:24%}
 .tbl td:nth-child(2){color:var(--muted)}
-.tbl.fw td:first-child{width:22%}
-.tbl.fit td:first-child{width:22%;white-space:nowrap}
 @media (max-width:760px){
   .tbl,.tbl tbody,.tbl tr,.tbl td{display:block}
   .tbl thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
   .tbl tr{padding:8px 0;border-top:1px solid var(--line)}
   .tbl tr:first-child{border-top:0}
-  .tbl td{border:0;padding:10px 20px;width:auto!important;white-space:normal!important}
-  .tbl td::before{content:attr(data-l);display:block;font:500 12px var(--f-mono);letter-spacing:.08em;color:var(--muted);margin-bottom:4px;font-weight:400}
+  .tbl td{border:0;padding:10px 20px;width:auto!important}
+  .tbl td::before{content:attr(data-l);display:block;font:400 12px var(--f-mono);letter-spacing:.04em;color:var(--muted);margin-bottom:4px}
   .tbl td:first-child{padding-top:16px;font-size:18px}
   .tbl td:first-child::before{display:none}
 }
 .after{margin-top:22px;text-align:center;color:var(--muted);font-size:16px;text-wrap:pretty}
-.after.sm{font-size:14px;max-width:62ch;margin-inline:auto}
 
-/* offer: bento */
+/* offer */
 .offers{counter-reset:o;display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
 .offer{counter-increment:o;background:var(--surface);border:1px solid var(--line);border-radius:28px;padding:clamp(24px,3.6vw,40px);display:flex;flex-direction:column;gap:14px;grid-column:span 4;min-width:0}
 .offer .n{font:500 13px var(--f-mono);color:var(--muted)}
 .offer .n::before{content:counter(o)}
 .offer h3{font-family:var(--f-display);font-weight:700;font-size:clamp(30px,3vw,40px);line-height:1.02}
 .offer p{color:var(--muted);font-size:16.5px;line-height:1.55;text-wrap:pretty}
-.badge{align-self:flex-start;justify-self:start;display:inline-flex;align-items:center;gap:8px;min-height:28px;padding:0 12px;border-radius:999px;border:1px solid var(--field-line);font:500 12.5px var(--f-mono);color:var(--muted)}
+.badge{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;min-height:28px;padding:0 12px;border-radius:999px;border:1px solid var(--field-line);font:500 12.5px var(--f-mono);color:var(--muted)}
 .offer.open{grid-column:span 12;display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(24px,5vw,72px);row-gap:14px;border-color:var(--signal)}
 .offer.open .n,.offer.open h3,.offer.open .badge{grid-column:1}
 .offer.open p{grid-column:2;grid-row:1 / span 3;align-self:center;font-size:clamp(17px,1.8vw,20px);color:var(--text)}
@@ -165,30 +168,6 @@ section{padding-block:clamp(88px,13vw,168px)}
 .offer.open .badge::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--signal-ink)}
 .offer.open h3{font-size:clamp(38px,5vw,64px)}
 @media (max-width:860px){.offer{grid-column:span 12}.offer.open{display:flex}.offer.open p{color:var(--muted)}}
-
-/* evidence: ledger */
-.ledger{background:var(--surface);border:1px solid var(--line);border-radius:28px;padding:clamp(20px,3vw,32px)}
-.sim{display:inline-block;font:500 12px var(--f-mono);letter-spacing:.1em;color:var(--muted);border:1px dashed var(--field-line);border-radius:999px;padding:3px 12px;margin-bottom:18px}
-.chain{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
-.blk{position:relative;border:1px solid var(--line);background:var(--bg);border-radius:16px;padding:16px 18px;font:400 13px/1.55 var(--f-mono);color:var(--muted);display:flex;flex-direction:column;min-width:0}
-.blk b{font-weight:500;color:var(--text);margin-bottom:6px;overflow-wrap:anywhere}
-.blk span{overflow-wrap:anywhere}
-.blk+.blk::before{content:"";position:absolute;left:-22px;top:50%;width:22px;border-top:2px solid var(--signal)}
-.blk.bad{border-color:var(--deny);background:color-mix(in srgb,var(--deny) 9%,var(--bg))}
-.blk.bad b{color:var(--deny)}
-.blk.bad+.blk::before{border-top:2px dashed var(--deny)}
-.ledger figcaption{margin-top:22px;font-size:15.5px;color:var(--muted);text-wrap:pretty}
-@media (max-width:860px){
-  .chain{grid-template-columns:1fr;gap:22px}
-  .blk+.blk::before{left:32px;top:-22px;width:0;height:22px;border-top:0;border-left:2px solid var(--signal)}
-  .blk.bad+.blk::before{border-top:0;border-left:2px dashed var(--deny)}
-}
-.fw-wrap{margin-top:clamp(40px,5vw,64px)}
-
-/* exploratory: deliberately quieter than everything around it */
-.explore{max-width:680px;margin:clamp(72px,10vw,128px) auto 0;padding-top:28px;border-top:1px dashed var(--field-line);display:grid;gap:10px;color:var(--muted)}
-.explore h3{font:500 20px/1.35 var(--f-body);color:var(--text)}
-.explore p{font-size:15.5px;line-height:1.6;text-wrap:pretty}
 
 /* partners + form */
 .cta{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,88px);align-items:start}
@@ -209,21 +188,24 @@ footer.site{border-top:1px solid var(--line);padding-block:40px calc(56px + env(
 footer.site .wrap{display:grid;gap:10px}
 footer.site .brand{color:var(--text)}
 
-/* motion: all enhancement, nothing is hidden without JS or under reduced motion */
+/* motion: enhancement only; nothing is hidden without JS or under reduced motion */
 @media (prefers-reduced-motion:no-preference){
   .hero .eyebrow,.hero h1 .ln,.hero .sub,.hero .ctas,.hero .status{animation:rise 1s var(--ease) both}
   .hero h1 .ln:nth-child(1){animation-delay:.08s}.hero h1 .ln:nth-child(2){animation-delay:.16s}.hero h1 .ln:nth-child(3){animation-delay:.24s}
   .hero .sub{animation-delay:.34s}.hero .ctas{animation-delay:.42s}.hero .status{animation-delay:.5s}
+  .tl{animation:rise 1s var(--ease) .55s both}
+  .tl .fill{animation:sweep 3.6s cubic-bezier(.45,.05,.3,1) 1s both}
+  .tl .dot::after{animation:lit .5s var(--ease) both}
+  .tl li:nth-child(1) .dot::after{animation-delay:.9s}
+  .tl li:nth-child(2) .dot::after{animation-delay:2.8s}
+  .tl li:nth-child(3) .dot::after{animation-delay:4.5s}
   .js:not(.rv-off) [data-rv]{opacity:0;transform:translateY(20px);transition:opacity .9s var(--ease) var(--d,0s),transform .9s var(--ease) var(--d,0s)}
   .js:not(.rv-off) [data-rv].in{opacity:1;transform:none}
-  .ledger.in .blk.bad{animation:shake .5s .6s ease-in-out both,flash 1.2s .6s ease-out both}
-  .ledger.in .blk.bad+.blk::before{animation:blink 1s .9s steps(2) 3 both}
 }
 @keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
-@keyframes shake{0%,100%{transform:none}20%{transform:translateX(-5px)}40%{transform:translateX(5px)}60%{transform:translateX(-3px)}80%{transform:translateX(3px)}}
-@keyframes flash{0%{background:var(--bg)}30%{background:color-mix(in srgb,var(--deny) 24%,var(--bg))}100%{background:color-mix(in srgb,var(--deny) 9%,var(--bg))}}
-@keyframes blink{50%{opacity:.2}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.layer{transform:none!important}}
+@keyframes sweep{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes lit{from{transform:scale(0);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -234,71 +216,86 @@ footer.site .brand{color:var(--text)}
       <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="4" fill="none" stroke="var(--signal)" stroke-width="2.4"/><path d="M6 8l2.6 9L12 10l3.4 7L18 8" fill="none" stroke="var(--text)" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/></svg>
       WARRANT
     </a>
-    <nav class="links">
+    <nav class="links" aria-label="Primary">
+      <a href="#clock">The clock</a>
       <a href="#how">How it works</a>
       <a href="#offer">What we offer</a>
-      <a href="#evidence">Evidence</a>
       <a href="console.html">Console</a>
-      <a class="btn sm" href="#partners">Request an exposure review</a>
+      <a class="btn sm" href="#partners">Request a readiness review</a>
     </nav>
   </div>
 </header>
 
 <main>
 <section class="hero" id="top">
-  <div class="layer" id="layer" aria-hidden="true">
-    <canvas id="chart"></canvas>
-    <canvas id="vessel"></canvas>
-  </div>
   <div class="wrap">
-    <p class="eyebrow">Remote-access authorization and evidence for ships and critical infrastructure</p>
+    <p class="eyebrow">Vulnerability handling for the EU Cyber Resilience Act</p>
     <h1>
-      <span class="ln">Every remote write.</span>
-      <span class="ln">Approved by a person.</span>
-      <span class="ln">Provable afterwards.</span>
+      <span class="ln">24 hours to warn.</span>
+      <span class="ln">14 days to prove it's fixed.</span>
+      <span class="ln">We do the work in between.</span>
     </h1>
-    <p class="sub">OEMs and vendors reach vessels and plants over satellite links. The session gets approved; what happens inside it is mostly invisible. WARRANT is being built to sit on that remote-access link, record every write, hold the ones that matter for a named person on board, and seal the record so any later change shows.</p>
+    <p class="sub">Since 11 September 2026, makers of products with software that sell into the EU must report actively exploited vulnerabilities on a legal clock. WARRANT is being built to tell you fast whether a vulnerability is exploited and in your build, ship the fix, and hand your team a final report with proof the fix is closed.</p>
     <div class="ctas">
-      <a class="btn" href="#partners">Request an exposure review</a>
-      <a class="btn ghost" href="console.html">Try the working console</a>
+      <a class="btn" href="#partners">Request a readiness review</a>
+      <a class="btn ghost" href="#how">See how it works</a>
     </div>
-    <p class="status">Concept stage. No customers yet. Recruiting design partners among fleet, terminal and plant operators.</p>
+    <p class="status">Concept stage. No customers yet. Recruiting design partners among device and software makers selling into the EU.</p>
+    <div class="tl" aria-hidden="true">
+      <div class="rail"><i class="fill"></i></div>
+      <ol>
+        <li><span class="dot"></span><b>24h</b></li>
+        <li><span class="dot"></span><b>72h</b></li>
+        <li><span class="dot"></span><b>14 days</b></li>
+      </ol>
+    </div>
   </div>
-  <p class="cap" aria-hidden="true">CHART · ILLUSTRATIVE</p>
+</section>
+
+<section id="clock">
+  <div class="wrap">
+    <div class="head" data-rv>
+      <h2 class="title">The reporting clock is already running.</h2>
+    </div>
+    <ol class="clock">
+      <li class="stop" data-prog data-rv><span class="when">24 hours</span><p>Early warning, from when you become aware of an actively exploited vulnerability or severe incident.</p></li>
+      <li class="stop" data-prog data-rv style="--d:.08s"><span class="when">72 hours</span><p>Full notification.</p></li>
+      <li class="stop" data-prog data-rv style="--d:.16s"><span class="when">14 days</span><p>Final report for a vulnerability, counted from when a fix or mitigation is available.</p></li>
+    </ol>
+    <p class="srcline" data-rv>EU Cyber Resilience Act, Article 14. Reporting obligations apply from 11 September 2026. Full application follows on 11 December 2027.</p>
+    <div class="two">
+      <article class="card" data-rv>
+        <div class="fig">0 APIs</div>
+        <h3>Filing is done by people</h3>
+        <p>ENISA's Single Reporting Platform has no API. Each report is entered by your named representatives, signed in with EU Login and multi-factor authentication.</p>
+        <p class="src">ENISA, Single Reporting Platform FAQ</p>
+      </article>
+      <article class="card" data-rv style="--d:.08s">
+        <div class="fig">43 days</div>
+        <h3>The fix is the slow part</h3>
+        <p>Median time to fix a known-exploited vulnerability, up from 32 days a year earlier.</p>
+        <p class="src">Verizon DBIR 2026, as reported by Dark Reading</p>
+      </article>
+    </div>
+  </div>
 </section>
 
 <section id="gap">
   <div class="wrap">
     <div class="head" data-rv>
-      <h2 class="title">Sessions are approved. Writes aren't.</h2>
-      <p class="body-lg">Maritime remote access is approved at the session level. Someone on board accepts the connection, and the session is logged. Some brokers also block whole classes of protocol writes by fixed rule. What we haven't found in any remote-access product is a person approving an individual write, with a tamper-evident record of who sent which command.</p>
-      <p class="foot" style="margin:0">Based on public documentation from 20 OT remote-access and privileged-access vendors, October 2026. Absence from documentation is not proof of absence.</p>
+      <h2 class="title">Tools track the clock. Someone still has to beat it.</h2>
+      <p class="body-lg">Product security platforms now track the CRA deadlines and manage your vulnerability statements. Compliance platforms map the requirements. What they leave to your team is the hard middle: deciding whether a vulnerability is really exploited and really in your build, fixing it, and proving the fix is closed before the final report is due.</p>
     </div>
-    <div class="bento">
-      <article class="card g1" data-rv>
-        <div class="fig">2027</div>
-        <h3>The plan deadline</h3>
-        <p>U.S.-flagged vessels and facilities need an approved cybersecurity plan by 16 July 2027. Incident reporting has been in force since 16 July 2025. The 2025 final rule invited comment on a possible delay; none has been published.</p>
-        <p class="src">33 CFR Part 101, Subpart F · Federal Register docket USCG-2022-0802</p>
-      </article>
-      <article class="card g2" data-rv style="--d:.08s">
-        <div class="fig">Session</div>
-        <h3>What class rules require</h3>
-        <p>For ships contracted from 1 July 2024, IACS UR E26 requires remote access to be accepted on board and logged. It doesn't require approval of individual commands.</p>
-        <p class="src">IACS UR E26 Rev.1 §4.2.6.3</p>
-      </article>
-      <article class="card g3" data-rv>
-        <div class="fig">VDR</div>
-        <h3>What the black box misses</h3>
-        <p>Voyage data recorders capture rudder and telegraph orders. They don't record which remote session sent which command.</p>
-        <p class="src">IMO MSC.333(90)</p>
-      </article>
-      <article class="card g4" data-rv style="--d:.08s">
-        <div class="fig">Aug 2026</div>
-        <h3>Investigators boarded at sea</h3>
-        <p>After U.S.-bound tankers were reported compromised, the Coast Guard boarded with a cyber protection team and the FBI.</p>
-        <p class="src">The Record; The Maritime Executive, 2026</p>
-      </article>
+    <div data-rv>
+      <table class="tbl">
+        <thead><tr><th scope="col">Category</th><th scope="col">What it does today</th><th scope="col">What WARRANT adds</th></tr></thead>
+        <tbody>
+          <tr><td data-l="Category">Compliance platforms</td><td data-l="What it does today">Map CRA requirements to controls</td><td data-l="What WARRANT adds">The work behind each report, not just the checklist</td></tr>
+          <tr><td data-l="Category">Product security platforms</td><td data-l="What it does today">Track the 24h / 72h / 14-day clocks and manage VEX</td><td data-l="What WARRANT adds">A fast call: exploited, and in your build or not</td></tr>
+          <tr><td data-l="Category">Reporting portals</td><td data-l="What it does today">Give you the forms and the workflow</td><td data-l="What WARRANT adds">A fix with proof it's closed, ready for your filer</td></tr>
+        </tbody>
+      </table>
+      <p class="after">We're built to work alongside these tools, not replace them.</p>
     </div>
   </div>
 </section>
@@ -306,51 +303,20 @@ footer.site .brand{color:var(--text)}
 <section id="how">
   <div class="wrap">
     <div class="head" data-rv>
-      <h2 class="title">Four steps on every remote write</h2>
-      <p class="lead">Designed for the link where vendor sessions arrive: VSAT, Starlink or VPN.</p>
+      <h2 class="title">Four steps, inside the clock</h2>
+      <p class="lead">Designed for teams without a full-time product security response team.</p>
     </div>
     <ol class="steps">
       <li class="step" data-prog data-rv><span class="n" aria-hidden="true"></span>
-        <svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 22h18"/><path d="M16 15l7 7-7 7"/><rect x="26" y="8" width="12" height="28" rx="2"/><path d="M32 14v16"/></svg>
-        <h3>Record.</h3><p>Each remote write is captured on the link, starting with Modbus and OPC UA. Recording is passive: nothing on board depends on it.</p></li>
+        <h3>Triage.</h3><p>AI checks each new vulnerability against exploitation evidence and your actual components, and drafts the call for a person to confirm.</p></li>
       <li class="step" data-prog data-rv style="--d:.08s"><span class="n" aria-hidden="true"></span>
-        <svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 22h12"/><path d="M16 22l10-12h12"/><path d="M16 22h22"/><path d="M16 22l10 12h12"/><circle cx="16" cy="22" r="3" fill="currentColor"/></svg>
-        <h3>Decide.</h3><p>Plain code checks the write against your policy: allow, hold or deny. No AI model sits in the decision path.</p></li>
+        <h3>Warn.</h3><p>Within the first day, your representative gets a drafted early warning to review and file.</p></li>
       <li class="step" data-prog data-rv style="--d:.16s"><span class="n" aria-hidden="true"></span>
-        <svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="22" cy="22" r="16"/><path d="M17 15v14M27 15v14"/></svg>
-        <h3>Hold.</h3><p>Where the owner opts in, writes to propulsion, steering, fuel or ballast wait for a named person on board.</p></li>
+        <h3>Fix.</h3><p>The fix is built and tested against your product, with a regression check.</p></li>
       <li class="step" data-prog data-rv style="--d:.24s"><span class="n" aria-hidden="true"></span>
-        <svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="15" width="12" height="14" rx="2"/><rect x="29" y="15" width="12" height="14" rx="2"/><path d="M15 22h14"/><circle cx="22" cy="22" r="4" fill="currentColor"/></svg>
-        <h3>Seal.</h3><p>Request, rule, decision, approver and result are hash-chained and anchored outside the vessel. Change any entry later and the chain breaks visibly.</p></li>
+        <h3>Prove.</h3><p>The final report pack carries the fix, the tests and the evidence it's closed, ready for your representative to file.</p></li>
     </ol>
-    <aside class="safe" data-rv>Local control never depends on WARRANT. Bridge and engine-room controls keep working with the link cut, as IACS UR E26 requires.</aside>
-    <figure class="policy" data-rv>
-<pre><span class="k">when</span>  surface = "ot-remote"
-  <span class="k">and</span> action in [set_setpoint, ballast, fuel_valve]
-<span class="k">then</span>  HOLD for role "Chief Engineer"
-  <span class="k">via</span> local console · timeout 120s → DENY
-<span class="k">seal</span>  request, rule_id, approver, result</pre>
-      <figcaption>Owners write rules in plain language. They're compiled into deterministic rules a reviewer can read, and enforced in ordinary code.</figcaption>
-    </figure>
-  </div>
-</section>
-
-<section id="fit">
-  <div class="wrap">
-    <div class="head" data-rv>
-      <h2 class="title">What exists, and what we add</h2>
-    </div>
-    <div data-rv>
-      <table class="tbl fit">
-        <thead><tr><th scope="col">Category</th><th scope="col">What it does today</th><th scope="col">What WARRANT adds</th></tr></thead>
-        <tbody>
-          <tr><td data-l="Category">OT monitoring</td><td data-l="What it does today">Watches the network and alerts</td><td data-l="What WARRANT adds">A record of each remote write, kept as evidence</td></tr>
-          <tr><td data-l="Category">Remote-access platforms</td><td data-l="What it does today">Approve and log the session</td><td data-l="What WARRANT adds">Approval of individual writes inside the session</td></tr>
-          <tr><td data-l="Category">Protocol firewalls</td><td data-l="What it does today">Block writes by fixed rule</td><td data-l="What WARRANT adds">A named person decides, and the decision is sealed</td></tr>
-        </tbody>
-      </table>
-      <p class="after">We're built to work alongside these tools, not replace them.</p>
-    </div>
+    <aside class="safe" data-rv><strong>You stay in control.</strong> Your named representatives review and file every report. WARRANT never files on your behalf.</aside>
   </div>
 </section>
 
@@ -361,80 +327,54 @@ footer.site .brand{color:var(--text)}
     </div>
     <ol class="offers">
       <li class="offer open" data-rv><span class="n" aria-hidden="true"></span>
-        <h3>Remote Access Exposure Review.</h3>
+        <h3>CRA Readiness Review.</h3>
         <span class="badge">Open to design partners</span>
-        <p>We map every remote path into a vessel or site: who connects, with what credentials, and what gets logged. You get a gap read against IACS UR E26 and your USCG plan.</p></li>
+        <p>We map your products, your components and your reporting chain, and run a mock 24-hour drill with your team.</p></li>
       <li class="offer" data-rv><span class="n" aria-hidden="true"></span>
-        <h3>WARRANT Recorder.</h3>
+        <h3>On-call Triage.</h3>
         <span class="badge">In design</span>
-        <p>A passive recorder on the remote-access link. It seals every remote write into a record for your annual survey, your plan and your incident response.</p></li>
+        <p>Every new vulnerability gets a confirmed call, exploited and in your build or not, inside the first day.</p></li>
       <li class="offer" data-rv style="--d:.08s"><span class="n" aria-hidden="true"></span>
-        <h3>WARRANT Broker.</h3>
+        <h3>Fix and Prove.</h3>
         <span class="badge">In design</span>
-        <p>Opt-in approval of individual writes inside a session, with a named approver on board. Fails closed on the link; local control stays independent.</p></li>
+        <p>Fixes built, tested and evidenced, so the final report has proof behind it.</p></li>
       <li class="offer" data-rv style="--d:.16s"><span class="n" aria-hidden="true"></span>
-        <h3>Evidence Pack.</h3>
+        <h3>Report Pack.</h3>
         <span class="badge">In design</span>
-        <p>The record, formatted for the three deadlines you already have: the class survey, the USCG plan and your insurance renewal.</p></li>
+        <p>Early warning, notification and final report drafts, ready for your representative to review and file.</p></li>
     </ol>
   </div>
 </section>
 
-<section id="evidence">
+<section id="who">
   <div class="wrap">
-    <div class="head" data-rv>
-      <h2 class="title">Records built for the people who check</h2>
-      <p class="lead">Class surveyors ask for remote-session records at every annual survey. Insurers already use cyber assessments to price maritime risk. We're building the record to fit both.</p>
+    <div class="head" style="margin-bottom:0" data-rv>
+      <h2 class="title">Built for makers without a product security team</h2>
+      <p class="body-lg">Device and industrial equipment makers, and software makers shipping heavy open-source dependencies, that sell into the EU and need to meet a 24-hour clock without a dedicated team.</p>
     </div>
-    <figure class="ledger" id="ledger" data-rv>
-      <span class="sim">simulated</span>
-      <ol class="chain">
-        <li class="blk"><b>#14,207 · ALLOW</b><span>read telemetry · ME-1</span><span>prev 4be1…  hash 9f3a…</span></li>
-        <li class="blk bad"><b>#14,208 · DENY → ALLOW?</b><span>disable alarm · bilge</span><span>prev 9f3a…  hash ≠ 2c7d…</span></li>
-        <li class="blk"><b>#14,209 · HOLD</b><span>set setpoint · rpm 82</span><span>prev 2c7d…  hash e018…</span></li>
-        <li class="blk"><b>#14,210 · APPROVED</b><span>by C/E on watch · local</span><span>prev e018…  anchored externally</span></li>
-      </ol>
-      <figcaption>Change one entry and its hash no longer matches, so the next link fails verification.</figcaption>
-    </figure>
-    <div class="fw-wrap" data-rv>
-      <table class="tbl fw">
-        <thead><tr><th scope="col">Framework</th><th scope="col">What it asks for</th><th scope="col">What WARRANT is designed to record</th></tr></thead>
-        <tbody>
-          <tr><td data-l="Framework">IACS UR E26 (§4.2.6.3)</td><td data-l="What it asks for">Remote access accepted by a responsible person on board, with remote sessions logged. Mandatory for ships contracted from 1 July 2024.</td><td data-l="What WARRANT is designed to record">Session records, plus write-level history inside each session. This goes beyond what E26 requires.</td></tr>
-          <tr><td data-l="Framework">USCG MTS cyber rule (33 CFR Part 101, Subpart F)</td><td data-l="What it asks for">An approved cybersecurity plan by 16 July 2027. Incident reporting in force since 16 July 2025.</td><td data-l="What WARRANT is designed to record">A history of remote writes to support the plan's access-control and incident sections. The rule doesn't specify command logs.</td></tr>
-          <tr><td data-l="Framework">Marine insurance</td><td data-l="What it asks for">DNV says partner insurers use its cyber risk assessments to underwrite and set premiums.</td><td data-l="What WARRANT is designed to record">We're testing whether write-level records can feed the same process. No insurer has accepted them yet.</td></tr>
-        </tbody>
-      </table>
-      <p class="after sm">References are for orientation. WARRANT is a concept and holds no certification, class approval or regulatory acceptance.</p>
-    </div>
-    <aside class="explore" data-rv>
-      <p class="eyebrow">Exploratory</p>
-      <h3>The same record, for AI agents</h3>
-      <p>Approval steps now ship inside most agent platforms. What most still don't keep is who approved each action, in a record that can't be quietly changed. The same ledger can take agent tool calls and feed the compliance platform you already use.</p>
-    </aside>
   </div>
 </section>
 
 <section id="partners">
   <div class="wrap cta">
     <div class="copy" data-rv>
-      <h2 class="title">Request an exposure review</h2>
-      <p>We're working with a small number of fleet, terminal and plant operators. We'll map the remote paths into one vessel or site with you, at no cost during the design-partner phase, and you keep the map.</p>
-      <p><strong>Most useful to us:</strong> Someone who has had to explain, after the fact, what a remote session actually did.</p>
+      <h2 class="title">Request a readiness review</h2>
+      <p>We're working with a small number of device and software makers. We'll map your reporting chain and run a mock 24-hour drill with you, at no cost during the design-partner phase.</p>
+      <p><strong>Most useful to us:</strong> Someone who owns product security, or who would be on the hook when the 24-hour clock starts.</p>
     </div>
     <form id="partnerForm" data-rv style="--d:.08s">
       <label for="pf-name">Name<input id="pf-name" name="name" autocomplete="name" required></label>
       <label for="pf-role">Role and company<input id="pf-role" name="role" autocomplete="organization-title" required></label>
-      <label for="pf-surface">Where it would sit
-        <select id="pf-surface" name="surface">
-          <option>Vessels</option>
-          <option>Terminal or port</option>
-          <option>Plant or utility</option>
-          <option>AI agents (exploratory)</option>
+      <label for="pf-make">What you make
+        <select id="pf-make" name="make">
+          <option>Connected devices</option>
+          <option>Industrial equipment</option>
+          <option>Software</option>
+          <option>Other</option>
         </select>
       </label>
-      <label for="pf-note">The last time you had to reconstruct what a remote session did<textarea id="pf-note" name="note"></textarea></label>
-      <button class="btn" type="submit" id="pf-btn">Request an exposure review</button>
+      <label for="pf-note">The last time a vulnerability report landed on your desk, what happened next?<textarea id="pf-note" name="note"></textarea></label>
+      <button class="btn" type="submit" id="pf-btn">Request a readiness review</button>
       <p class="ok" id="pf-ok" role="status" tabindex="-1" hidden>Thanks. This concept page doesn't send yet. Nothing you typed has left your browser.</p>
     </form>
   </div>
@@ -444,7 +384,7 @@ footer.site .brand{color:var(--text)}
 <footer class="site">
   <div class="wrap">
     <p class="brand">WARRANT · Concept stage · © 2026</p>
-    <p>WARRANT is a concept. It holds no certification, class approval or regulatory acceptance. Framework references are for orientation only.</p>
+    <p>WARRANT is a concept. It holds no certification and makes no claim of regulatory acceptance. Your representatives file every report. References to the Cyber Resilience Act are for orientation, not legal advice.</p>
   </div>
 </footer>
 
@@ -452,99 +392,22 @@ footer.site .brand{color:var(--text)}
 (function(){
 try{
   var RM=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function css(v){return getComputedStyle(document.documentElement).getPropertyValue(v).trim()}
-
-  /* nautical chart: graticule + depth contours (marching squares over a smooth field) */
-  var cv=document.getElementById('chart');
-  function field(x,y){return Math.sin(x*.0062+1.3)*1.1+Math.cos(y*.0081-.4)*.9+Math.sin((x+y)*.0043)*.8+Math.cos((x-y*1.7)*.0029+2)*.7}
-  function drawChart(){
-    if(!cv) return;
-    var r=cv.getBoundingClientRect(); if(!r.width) return;
-    var dpr=Math.min(window.devicePixelRatio||1,2);
-    cv.width=Math.round(r.width*dpr); cv.height=Math.round(r.height*dpr);
-    var c=cv.getContext('2d'); c.setTransform(dpr,0,0,dpr,0,0); c.clearRect(0,0,r.width,r.height);
-    var rule=css('--field-line'), muted=css('--muted'), signal=css('--signal');
-    c.strokeStyle=rule; c.lineWidth=1; c.font='10px "IBM Plex Mono", monospace'; c.fillStyle=muted; c.globalAlpha=.55;
-    var step=120,i,j,x,y;
-    for(x=step/2,i=0;x<r.width;x+=step,i++){c.beginPath();c.moveTo(x,0);c.lineTo(x,r.height);c.stroke();c.fillText((94-i*0.25).toFixed(2)+'°W',x+4,12)}
-    for(y=step/2,i=0;y<r.height;y+=step,i++){c.beginPath();c.moveTo(0,y);c.lineTo(r.width,y);c.stroke();c.fillText((29.5-i*0.25).toFixed(2)+'°N',4,y-4)}
-    var g=10, cols=Math.ceil(r.width/g)+1, rows=Math.ceil(r.height/g)+1, v=new Float32Array(cols*rows);
-    for(j=0;j<rows;j++)for(i=0;i<cols;i++)v[j*cols+i]=field(i*g,j*g);
-    var levels=[-2,-1.2,-.4,.4,1.2,2], depths=[10,20,30,50,75,100];
-    levels.forEach(function(L,li){
-      var hi=li===3;
-      c.strokeStyle=hi?signal:muted; c.globalAlpha=hi?.55:.32; c.lineWidth=hi?1.4:1; c.beginPath();
-      var t=function(p,q){return (L-p)/(q-p)};
-      for(var j2=0;j2<rows-1;j2++)for(var i2=0;i2<cols-1;i2++){
-        var a=v[j2*cols+i2],b=v[j2*cols+i2+1],d=v[(j2+1)*cols+i2],e=v[(j2+1)*cols+i2+1];
-        var x0=i2*g,y0=j2*g,pts=[];
-        if((a<L)!==(b<L)) pts.push([x0+g*t(a,b),y0]);
-        if((b<L)!==(e<L)) pts.push([x0+g,y0+g*t(b,e)]);
-        if((d<L)!==(e<L)) pts.push([x0+g*t(d,e),y0+g]);
-        if((a<L)!==(d<L)) pts.push([x0,y0+g*t(a,d)]);
-        if(pts.length>=2){c.moveTo(pts[0][0],pts[0][1]);c.lineTo(pts[1][0],pts[1][1]);}
-        if(pts.length===4){c.moveTo(pts[2][0],pts[2][1]);c.lineTo(pts[3][0],pts[3][1]);}
-      }
-      c.stroke();
-      outer: for(var jj=4;jj<rows-4;jj+=7){for(var ii=cols-8;ii>cols*0.5;ii-=5){
-        var a2=v[jj*cols+ii],b2=v[jj*cols+ii+1];
-        if((a2<L)!==(b2<L)){c.globalAlpha=.6;c.fillStyle=muted;c.fillText(String(depths[li]),ii*g+3,jj*g-3);break outer;}
-      }}
-    });
-    c.globalAlpha=.75; c.setLineDash([2,6]); c.strokeStyle=signal; c.lineWidth=1.2;
-    c.beginPath(); c.moveTo(r.width*.40,r.height*.98); c.bezierCurveTo(r.width*.56,r.height*.62,r.width*.70,r.height*.46,r.width*1.02,r.height*.18); c.stroke(); c.setLineDash([]);
-    c.globalAlpha=1;
-  }
-  var rt; drawChart();
-  window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(drawChart,150)});
-  var mq=window.matchMedia('(prefers-color-scheme: dark)'); if(mq.addEventListener) mq.addEventListener('change',drawChart);
-  new MutationObserver(drawChart).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
-  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(drawChart);
-
-  /* vessel along the shipping lane, with a sonar ping (ambient; off under reduced motion) */
-  var vc=document.getElementById('vessel');
-  if(vc&&!RM){
-    var ctx=vc.getContext('2d'), W=0,H=0,t0=performance.now(), vis=true;
-    var size=function(){var r=vc.getBoundingClientRect(),d=Math.min(window.devicePixelRatio||1,2);W=r.width;H=r.height;vc.width=Math.round(W*d);vc.height=Math.round(H*d);ctx.setTransform(d,0,0,d,0,0)};
-    var bez=function(t,a,b,c,d){var u=1-t;return u*u*u*a+3*u*u*t*b+3*u*t*t*c+t*t*t*d};
-    var frame=function(now){now=Math.max(now,t0);
-      if(!vis){requestAnimationFrame(frame);return}
-      ctx.clearRect(0,0,W,H);
-      var sig=css('--signal'), T=((now-t0)/26000)%1, t=.25+T*.7;
-      var x=bez(t,W*.40,W*.56,W*.70,W*1.02), y=bez(t,H*.98,H*.62,H*.46,H*.18);
-      var x2=bez(t+.002,W*.40,W*.56,W*.70,W*1.02), y2=bez(t+.002,H*.98,H*.62,H*.46,H*.18);
-      var ang=Math.atan2(y2-y,x2-x);
-      ctx.strokeStyle=sig; ctx.lineWidth=1.2;
-      for(var k=1;k<=6;k++){var tk=t-k*.012; if(tk<0)break; ctx.globalAlpha=.35-k*.05; ctx.beginPath(); ctx.arc(bez(tk,W*.40,W*.56,W*.70,W*1.02),bez(tk,H*.98,H*.62,H*.46,H*.18),1.4,0,7); ctx.stroke()}
-      var ph=((now-t0)/2400)%1; ctx.globalAlpha=(1-ph)*.6; ctx.beginPath(); ctx.arc(x,y,6+ph*38,0,7); ctx.stroke();
-      ctx.globalAlpha=1; ctx.fillStyle=sig; ctx.save(); ctx.translate(x,y); ctx.rotate(ang);
-      ctx.beginPath(); ctx.moveTo(11,0); ctx.lineTo(-8,-5); ctx.lineTo(-8,5); ctx.closePath(); ctx.fill(); ctx.restore();
-      requestAnimationFrame(frame);
-    };
-    size(); window.addEventListener('resize',size);
-    if('IntersectionObserver' in window) new IntersectionObserver(function(es){vis=es[0].isIntersecting}).observe(vc);
-    requestAnimationFrame(frame);
-  }
-
-  /* reveal on scroll (one subtle entrance per block) + ledger tamper replay */
   var rv=[].slice.call(document.querySelectorAll('[data-rv]'));
-  var ledger=document.getElementById('ledger');
   if('IntersectionObserver' in window&&!RM){
     var io=new IntersectionObserver(function(es){es.forEach(function(e){
       if(!e.isIntersecting) return; e.target.classList.add('in'); io.unobserve(e.target);
     })},{threshold:.15,rootMargin:'0px 0px -6% 0px'});
     rv.forEach(function(el){io.observe(el)});
-  } else { rv.forEach(function(el){el.classList.add('in')}); if(ledger) ledger.classList.add('in'); }
+  } else { rv.forEach(function(el){el.classList.add('in')}); }
 
-  /* damped scroll: chart parallax, nav hairline, step rules fill with progress */
-  var nav=document.getElementById('nav'), layer=document.getElementById('layer');
+  /* damped scroll: nav hairline; clock and step rules fill with scroll progress */
+  var nav=document.getElementById('nav');
   var prog=[].slice.call(document.querySelectorAll('[data-prog]'));
   var cur=window.scrollY, tgt=cur, raf=0;
   function clamp(n,a,b){return Math.max(a,Math.min(b,n))}
   function paint(){
     var vh=window.innerHeight;
     nav.classList.toggle('scrolled',tgt>8);
-    if(layer&&!RM&&cur<vh*1.3) layer.style.transform='translate3d(0,'+(cur*.14).toFixed(1)+'px,0)';
     if(!RM) prog.forEach(function(el){
       var top=el.getBoundingClientRect().top+(tgt-cur);
       el.style.setProperty('--p',clamp((vh*.92-top)/(vh*.38),0,1).toFixed(3));

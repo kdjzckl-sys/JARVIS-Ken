@@ -2,7 +2,7 @@
 
 Reads hypotheses.json + evidence.jsonl (append-only, one JSON object per line):
   {"date": "YYYY-MM-DD", "pass": "<run id>", "h": "H1", "dir": "+"|"-"|"0",
-   "tier": "primary"|"trade"|"scraped", "verified": true|false,
+   "tier": "firsthand"|"primary"|"trade"|"scraped", "verified": true|false,
    "claim": "...", "url": "https://...", "event_date": "YYYY-MM-DD"|null}
 Writes LEDGER.md. Dedupes by (h, url). Weight = tier weight x (1.0 verified, 0.5 not).
 """
@@ -11,7 +11,8 @@ from collections import defaultdict
 from datetime import date
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-TIER = {"primary": 1.0, "trade": 0.6, "scraped": 0.3}
+TIER = {"firsthand": 1.0, "primary": 1.0, "trade": 0.6, "scraped": 0.3}
+GRADE_TIERS = ("primary", "firsthand")  # count toward the quality grade
 SIGN = {"+": 1, "-": -1, "0": 0}
 
 
@@ -59,17 +60,18 @@ def main():
     last_pass = max((r.get("pass", "") for r in rows), default="")
     out = [f"# OPC thesis ledger (generated {date.today().isoformat()} by score.py; do not hand-edit)", "",
            f"Evidence rows: {len(rows)} | rejected/duplicate lines: {bad} | latest pass: {last_pass or 'none'}", "",
-           "Kill-check grade = score from PRIMARY + VERIFIED rows only. Trade/scraped rows can move Status but cannot pass a kill check.", "",
-           "| H | Kill-relevant | Status | Score | Kill-check grade | +/-/0 | New this pass | Claim |", "|---|---|---|---|---|---|---|---|"]
+           "Quality grade = net sign of PRIMARY/FIRSTHAND + VERIFIED rows only, computed for every hypothesis. Trade/scraped rows can move Status but cannot pass a kill check. FLAG = Status and quality grade point different ways (or the grade has n<3): read the grade, not the status. firsthand = Kenneth's own operating data (repo: urls).", "",
+           "| H | Kill-relevant | Status | Score | Quality grade | Flag | +/-/0 | New this pass | Claim |", "|---|---|---|---|---|---|---|---|---|"]
     for h in hyps:
         ev = by.get(h["id"], [])
         s = sum(SIGN[r["dir"]] * TIER[r["tier"]] * (1.0 if r.get("verified") else 0.5) for r in ev)
         cnt = {k: sum(1 for r in ev if r["dir"] == k) for k in SIGN}
         new = sum(1 for r in ev if last_pass and r.get("pass") == last_pass)
-        pv = [r for r in ev if r["tier"] == "primary" and r.get("verified")]
+        pv = [r for r in ev if r["tier"] in GRADE_TIERS and r.get("verified")]
         ps = sum(SIGN[r["dir"]] for r in pv)
-        grade = f"{label(ps, len(pv))} ({ps:+d}, n={len(pv)})" if h.get("kill_relevant") else ""
-        out.append(f"| {h['id']} | {'YES' if h.get('kill_relevant') else ''} | {label(s, len(ev))} | {s:+.2f} | {grade} | "
+        grade = f"{label(ps, len(pv))} ({ps:+d}, n={len(pv)})"
+        flag = "THIN" if len(pv) < 3 else ("DISAGREE" if (s > 0.5 and ps <= 0) or (s < -0.5 and ps >= 0) else "")
+        out.append(f"| {h['id']} | {'YES' if h.get('kill_relevant') else ''} | {label(s, len(ev))} | {s:+.2f} | {grade} | {flag} | "
                    f"{cnt['+']}/{cnt['-']}/{cnt['0']} | {new} | {h['claim']} |")
     out += ["", "## Latest evidence (newest pass first)", ""]
     for r in sorted(rows, key=lambda r: (r.get("pass", ""), r.get("date", "")), reverse=True)[:40]:

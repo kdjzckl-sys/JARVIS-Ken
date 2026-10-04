@@ -14,7 +14,7 @@ import glob, json, os, re, subprocess, sys
 from datetime import datetime
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-TIER = {"primary": 1.0, "trade": 0.6, "scraped": 0.3}
+TIER = {"firsthand": 1.0, "primary": 1.0, "trade": 0.6, "scraped": 0.3}
 SIGN = {"+": 1, "-": -1, "0": 0}
 DRY = "--dry-run" in sys.argv
 
@@ -52,7 +52,7 @@ def main():
         for r in jl(path):
             ok = (isinstance(r, dict) and r.get("h") in hyps and r.get("dir") in SIGN and r.get("tier") in TIER
                   and isinstance(r.get("claim"), str) and len(r["claim"]) > 10
-                  and isinstance(r.get("url"), str) and r["url"].startswith("http"))
+                  and isinstance(r.get("url"), str) and r["url"].startswith(("http", "repo:")))
             if not ok:
                 rejected += 1
                 continue
