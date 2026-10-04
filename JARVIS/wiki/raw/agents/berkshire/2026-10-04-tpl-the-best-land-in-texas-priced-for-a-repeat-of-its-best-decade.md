@@ -700,3 +700,124 @@ Accessed 2026-10-04.
 26. **Yahoo Finance, "Jim Cramer highlights Texas Pacific Land as best-performing S&P 500 stock for February."** https://finance.yahoo.com/news/jim-cramer-highlights-texas-pacific-205053374.html. Tier: scraped (search snippet).
 
 Brief landed at JARVIS/wiki/raw/agents/berkshire/2026-10-04-tpl-the-best-land-in-texas-priced-for-a-repeat-of-its-best-decade.md — ready to /ingest when you want it processed.
+
+
+---
+
+## ROUND 4 — common hurdle, reachability, Lane-4 price (final round, appended 2026-10-04)
+*Append-only. Nothing above this line was changed. Computed from an unmodified copy of `tpl_model.py` at `scratchpad/scratch-tpl/tpl_model_r4.py`. Price history is Yahoo monthly 2010-2026, split-adjusted.*
+
+### What changed vs Round 3
+- **One framework across STRL, IESC and TPL.** Value at a 10% absolute hurdle, then take an ~8% margin of safety, which is the same as fair value at ~11.3%. That is how STRL's "≤$300 vs $326 @10%" was set.
+- **Under that framework, TPL's like-for-like buy price is ≤$125**, down from ≤$150 at the CAPM-derived 8.5%.
+- **The Lane-4 promotion price is ≤$150.** That is higher than the Lane-3 buy price, for the stated reason below.
+- **Reachability: rare, not never.** TPL has traded at a ≤$150-equivalent valuation in **9 of 119 months (8%), all in 2020**.
+- **Waiting is cheap.** Even blue-sky only returns ~6.9% a year from $340.
+
+### R4.1 — Hurdle consistency
+**TPL value at higher hurdles** (model copy, R3 scenarios and weights unchanged):
+
+| Hurdle | Bear | Base | Bull | Blue-sky | **Prob-weighted** |
+|---|---|---|---|---|---|
+| 8.5% (R3, CAPM) | $72 | $128 | $201 | $290 | **$151** |
+| 10% | $66 | $116 | $180 | $256 | **$136** |
+| 11% | $62 | $109 | $169 | $238 | **$128** |
+| 12% | $59 | $103 | $159 | $223 | **$121** |
+
+Value is relatively insensitive to the hurdle (−20% from 8.5% to 12%), because the R3 runoffs already make TPL a shorter-duration asset than a perpetuity.
+
+**Probability-weighted IRR by entry price** (the hurdle at which probability-weighted value equals price):
+
+| Price | IRR |
+|---|---|
+| $340.19 | 3.0% |
+| $250 | 4.0% |
+| $200 | 5.5% |
+| $150 | 8.6% |
+| $125 | 11.4% |
+| $110 | 13.8% |
+
+**Does TPL deserve a lower absolute hurdle than STRL?**
+- **For a lower hurdle:** zero debt, zero drilling capex, ~$45M/yr of water capex against ~$900M of EBITDA, a perpetual surface estate with contractual escalators, and an 82-88% margin. Market beta is 0.58 vs STRL's construction-cycle exposure. TPL cannot be forced into a bad decision in a downturn; STRL can, through backlog burn or working capital.
+- **For the same hurdle:**
+  1. TPL's cash flow is **unhedged commodity price × a depleting resource × five operators' capex decisions (~63% of the near-term pipeline)**. Market beta understates that risk because oil is weakly correlated with equities.
+  2. The model's terminal value now relies on runoff assumptions (−6%/yr royalties) that nobody, including TPL, has disclosed since Feb-2023.
+  3. STRL's 10% was justified for a *long-horizon owner who doesn't price volatility*. The same logic means TPL's low volatility shouldn't *earn* it a discount either. CAPM is the wrong tool for both.
+- **My answer: the same absolute hurdle, with at most a ~1-1.5 point concession on business quality, applied only at the Lane-4 step (R4.3).** The like-for-like comparison uses the common framework:
+
+| Name | Like-for-like buy price (10% hurdle + ~8% MoS ≈ value at ~11.3%) |
+|---|---|
+| STRL | ≤$300 (STRL brief) |
+| IESC | $180-190 (IESC brief, ~15% below blended value; consistent or slightly stricter) |
+| **TPL** | **≤$125** (prob-weighted $136 @10% less ~8% ≈ $128 @11%; IRR at $125 is 11.4%) |
+
+- The 8.5%-based ≤$150 from R3 is **retired as the Lane-3 buy price**.
+- At $340.19, TPL is **2.7x** its like-for-like buy price. STRL ($533 vs $300) is ~1.8x and IESC ($339 vs ~$185) is ~1.8x. **On a common hurdle, TPL is the most expensive of the three relative to its own value.**
+
+### R4.2 — Is the buy price reachable?
+**Historical peak-to-trough drawdowns** (monthly high to subsequent monthly low, split-adjusted):
+
+| Episode | Peak | Trough | Drawdown |
+|---|---|---|---|
+| 2014-15 oil crash | Sep-14 $26.89 | Aug-15 $10.96 | **−59%** |
+| 2019-20 (COVID) | Apr-19 $101.74 | Mar-20 $32.78 | **−68%** |
+| 2022-23 | Nov-22 $304.33 | Jun-23 $140.69 | **−54%** |
+| 2024-25 (post-S&P inclusion) | Nov-24 $589.71 | Dec-25 $269.23 | **−54%** |
+| 2026 (to date) | Feb-26 $547.20 | Sep-26 $324.80 | **−41%** |
+
+**Drawdowns of 54-68% have happened four times in 12 years.** From $340, ≤$150 needs −56% and ≤$125 needs −63%, which is inside the historical range.
+
+**But valuation-equivalent entries are much rarer than price drawdowns, because FCF per share kept growing through each fall.** The test below uses FCF yield on the prior-year FCF/share (company slide 2018-25; 2016-17 from company FCF totals ÷ ~70M shares; TTM $7.72 for Aug-26 on), measured at each monthly *low*, Jan-2017 to Oct-2026:
+
+| Price-equivalent | FCF yield needed | Months at or below | Years |
+|---|---|---|---|
+| ≤$125 | ≥6.2% | 6 / 119 (5%) | 2020 only |
+| ≤$136 | ≥5.7% | 8 / 119 (7%) | 2020 only |
+| **≤$150** | **≥5.1%** | **9 / 119 (8%)** | **2020 only** |
+| ≤$175 | ≥4.4% | 14 / 119 (12%) | 2020, 2023 |
+| ≤$200 | ≥3.9% | 19 / 119 (16%) | 2019, 2020, 2023 |
+| ≤$225 | ≥3.4% | 28 / 119 (24%) | 2019, 2020, 2022-24 |
+| ≤$250 | ≥3.1% | 38 / 119 (32%) | 2019-24 |
+
+The median FCF yield since 2017 is **2.1%**; today's is 2.2%. The 2023 trough reached only 4.5-4.6%. The ≤$150 equivalent is roughly 13x EV/TTM EBITDA, against a stockanalysis year-end band of 22.8-43.7x since FY21.
+
+**Verdict: ≤$125 (and ≤$150) is a once-a-decade, crisis-only entry, not "never."** It needs a 2020-type event: oil collapse plus a multiple reset at the same time. A plain −55% drawdown with growing FCF (2022-23, 2024-25) did *not* get there. Treat it as a standing trigger, not an expected entry.
+
+**Opportunity cost of waiting.**
+- The past was expensive to miss: ~$34 (end-2016) to $340, with the company citing ~29%/yr average total return since 2017. That was driven by 17.8%/yr FCF/share growth, which the market never priced as cheaply as 5% FCF yield except in 2020.
+- **Forward, the cost is small.** At $340, probability-weighted IRR is ~3.0%, base 2.2%, bull 3.9% and blue-sky 6.9%. Even if the last decade repeats, the investor earns ~7%, only ~1.7 points over the 5.24% 10-year Treasury. **Holding T-bills while waiting costs nothing in base and bull, and ~1.7 pts/yr in blue-sky.**
+- **A Lane-4 starter at a higher price is not defensible.** At $250 the probability-weighted IRR is 4.0%; at $200 it is 5.5%. Both are at or below Treasuries. "Forever" doesn't rescue a sub-risk-free expected return; it just compounds it for longer.
+- What *would* justify a starter above the buy price is **new information that shifts the scenario weights**, not patience. Examples: TPL re-publishing an inventory life well above ~10 years, or disclosed, contracted data-center or water revenue large enough to move base FCF.
+
+### R4.3 — Lane 4 test, stated explicitly
+- **Quality bar: passed** (from R1-R3).
+  - Perpetual surface plus NPRIs that can't be replicated.
+  - 82-88% EBITDA margin.
+  - Zero debt.
+  - A produced-water toll that grew straight through the RRC's deep-disposal ban.
+- **Owner bar: weak.** Insiders hold 0.36%, and the steward (Horizon) is a client-flow seller. This is a governance re-underwrite, not a kill.
+- **Price bar: the explicit promotion price is ≤$150** (prob-weighted IRR 8.6%, base ~6.6%, bull ~13%).
+- **Why Lane 4 can sit above the Lane-3 buy price of ≤$125:**
+  - Lane 3 is an opportunistic purchase judged on the common 10% + margin-of-safety framework, so its exit and re-rating risk is priced.
+  - A Lane-4 forever-hold gives up that exit, but it collects three things a Lane-3 holder discounts:
+    1. No turnover or tax drag on a zero-capex compounder.
+    2. Decades of optionality realization (desal license, power and data-center leases, pore space) beyond the $15-60/share I credited.
+    3. The escalator-protected easement stream, which is the one genuinely perpetual piece.
+  - That is worth **~1.5 points of hurdle (≈10% → ≈8.6%), and no more.** The 8.5% CAPM rate is not the justification. The quality concession is capped at the same 1.5 points I would grant any zero-debt perpetual asset.
+- **Promotion conditions** (all required, checked at the latest 10-Q):
+  1. Price ≤$150.
+  2. K1-K3 unbroken.
+  3. Produced-water royalty volume still growing year over year.
+  4. No equity issuance.
+  5. Horizon above 10%, or the governance re-underwrite done if it isn't.
+- **At $340.19, TPL fails Lane 4 by 2.3x on price. The ledger stays empty.**
+
+### R4 summary line (for the Chairman digest)
+TPL is the best asset of the three and the most expensive on a common hurdle. The like-for-like buy price is ≤$125 (10% + MoS) and Lane-4 promotion is ≤$150. Both have been reachable only in 2020 (8% of months since 2017). Waiting costs ~nothing in base/bull because the best case from $340 is ~7%.
+
+### R4 sources (additional)
+52. **Yahoo Finance TPL monthly chart, 2010-01 to 2026-10** (split-adjusted): https://finance.yahoo.com/quote/TPL/history. Tier: scraped.
+53. **STRL and IESC Berkshire briefs (2026-10-04)** in this folder: hurdle framework and buy prices. Tier: internal.
+54. **`scratchpad/scratch-tpl/tpl_model_r4.py`**: unmodified copy of the audited model, run at 10/11/12%. Tier: internal.
+
+Brief landed at JARVIS/wiki/raw/agents/berkshire/2026-10-04-tpl-the-best-land-in-texas-priced-for-a-repeat-of-its-best-decade.md — ready to /ingest when you want it processed.

@@ -24,7 +24,7 @@ const b = await pw[engine].launch();
 const p = await (await b.newContext(device())).newPage();
 const errs = [];
 const cerr = [];
-p.on('pageerror', e => errs.push(e.message));
+p.on('pageerror', e => errs.push((e.stack || e.message).split(String.fromCharCode(10)).slice(0, 4).join(' | ')));
 p.on('console', m => { if (m.type() === 'error' && !/api\/events|Failed to load resource/.test(m.text())) cerr.push(m.text().slice(0, 160)); });
 await p.route('**/api/events', r => r.abort());
 
