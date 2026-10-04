@@ -111,3 +111,52 @@ Fold P3-1 to P3-3 into one XS commit before the friend-beta link goes out on 10-
 - 2026-10-04 | alt-ego | redirect cache poisoning | false-positive | Render edge does not cache dynamic responses and keys on Host; worst case is a self-loop, not a steer
 ```
 (No open P1 or P2 to add. The P3s are backlog, and the ledger doesn't track P3.)
+
+## Re-gate 6400efa
+
+**Date:** 2026-10-04. **Dispatched by:** ANVIL. **Scope:** commit 6400efa on beta/friends-2026-10-05 (server/server.js middleware, +15/-1). It's live. I read `git show 6400efa` and replicated the middleware logic in a node script in scratch, off-repo. Live checks used GET/HEAD `curl` only against `altego-backend.onrender.com` and `www.alt-ego.org`. I sent no POST and edited nothing in the repo. Cookie values, OAuth `state` and `client_id` are redacted below.
+
+**Verdict: SHIP.** No P0, P1 or P2. All three P3s are closed. One new P3 (trailing slash) is left over from P3-1.
+
+### (a) P3-1: Google start 302, CLOSED. The Location can't leave www
+| Probe (onrender) | Result |
+|---|---|
+| `GET /api/auth/google/start?returnTo=%2Fhome` | `302` to `https://www.alt-ego.org/api/auth/google/start?returnTo=%2Fhome`, with the query kept |
+| `GET /API/auth/google/start?...`, `/Api/Auth/Google/Start` | `302` to www with the original casing kept. On www, `/API/auth/google/start` is served by the same handler (302 to Google, `redirect_uri` = www callback), so it works end to end |
+| `GET /api/auth/google/start?returnTo=https://evil.com` | `302` to `https://www.alt-ego.org/api/auth/google/start?returnTo=https://evil.com`. The host is fixed, and `returnTo` stays in the query, where `safeReturnTo` on www decides it, as before |
+| `GET /api/auth/google/startX` | `next()` then `404`. Not caught |
+| `GET /api/health` (GET and HEAD) | `200`. Not caught |
+| `GET /api/auth/google/start/` (trailing slash) | **Not caught.** Served on onrender: `302` to Google, and `Set-Cookie: ae_oauth_nonce=<REDACTED>` lands on the onrender origin. That's the old dead-end. See P3-4 |
+
+The Location is still `CANONICAL_ORIGIN + req.originalUrl`, with the same `startsWith('/')` / `!startsWith('//')` guard, now evaluated before the `/api` branch. So the 302 inherits the whole Q1 open-redirect analysis unchanged. In the node replica, 7 hostile Hosts x 7 hostile paths (`?returnTo=//evil.com`, `/@evil.com`, `%2f`, `;x`, uppercase, and so on) gave zero Locations off `www.alt-ego.org`.
+
+### (b) P3-2: Cache-Control, CLOSED. It's on the page 301 only
+- Page 301 (`/home?x=1`, `HEAD /`): `Cache-Control: public, max-age=86400`.
+- Google-start 302: no Cache-Control header, so browsers treat it as uncacheable by default. That's the right call for an API path.
+- `/api/health`: no Cache-Control added.
+- Ruled out: `public` on a 301 whose Location carries a magic-link `token` (`/auth/callback?token=...`). The cache key includes the same token, so a cache hit needs the token already in hand. Over TLS only the browser's own cache can store it, and the token was already in history. `private` would be marginally more correct, but this isn't a finding.
+
+### (c) P3-3: Host normalization, CLOSED. It can't be abused
+- Host still only decides *whether* to redirect, never *where*. The normalized `host` value never reaches the Location.
+- Live forged Hosts sent to the onrender IP never reached the app. `www.alt-ego.org.onrender.com`, `evil.com`, and `www.alt-ego.org` got `403` from Cloudflare. `evil.com:1.onrender.com` got `400` from Cloudflare. A trailing-dot Host (`ALTEGO-BACKEND.ONRENDER.COM.`, `...com.:443`) got `404 x-render-routing: no-server`. So the trailing-dot branch is unreachable in production. It's harmless defense in depth.
+- `Host: altego-backend.onrender.com:443` reached the app. The port was stripped and it redirected to the fixed origin (301 for the page, 302 for start).
+- `X-Forwarded-Host: evil.com`: Location unchanged (`https://www.alt-ego.org/x`). It's still never read.
+- Replica: `evil.com:1.onrender.com` doesn't match `:\d+$` (the string ends in `.onrender.com`), so it gets redirected to the fixed origin. `www.alt-ego.org.onrender.com` isn't equal to `CANONICAL_HOST`, so it also goes to the fixed origin. Neither result leaves www.
+- The `/api` check now uses `req.path.toLowerCase()`, so `/API/health` on onrender goes to `next()` instead of a 301. That closes the inconsistency noted in Q3.
+
+### (d) Regression: NONE
+- www: `HEAD /` 200, `/api/health` 200, Google start 302 to Google with the nonce cookie set on www. The middleware still returns `next()` on www, because the Host doesn't end in `.onrender.com`.
+- onrender `/api/health` 200, so Render's health check is intact.
+- POST: verified from code, not live, since the dispatch was GET/HEAD-only. The method gate (`req.method !== 'GET' && req.method !== 'HEAD'` returns `next()`) is the first line, and the diff didn't touch it. In the replica, `POST` returns `next`.
+
+### New finding
+
+#### [P3-4] Trailing-slash Google start on onrender still dead-ends
+- **Where:** server/server.js, `if (p === '/api/auth/google/start')`
+- **What:** Express's non-strict routing serves `/api/auth/google/start/` with the start handler, but the exact-match check misses it. So that variant still sets the nonce cookie on onrender and fails at the www callback ("Sign-in must finish in the browser that started it").
+- **Why it matters:** It's functional, not security. No client generates a trailing slash, so it's only reachable through a hand-edited link. The Location is still fixed.
+- **Fix:** `if (p === '/api/auth/google/start' || p === '/api/auth/google/start/')` (or `p.replace(/\/+$/, '') === '/api/auth/google/start'`). The Location needs no change.
+- **Effort:** XS. Backlog, and it doesn't block the 10-05 friend-beta link.
+
+### Ledger
+Nothing new. No P1 or P2 is open, and the ledger doesn't track P3s.
