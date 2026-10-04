@@ -3,10 +3,10 @@
 //   node os/altego/beta-launch/e2e-intake.mjs [base]
 import { createRequire } from 'node:module';
 const require = createRequire('C:/Users/lionelke/Downloads/Alt.-Ego-/server/package.json');
-const { chromium } = require('playwright');
+const pw = require('playwright'); const engine = process.argv[3] || 'chromium'; const chromium = pw[engine];
 const base = process.argv[2] || 'http://localhost:3077';
 const b = await chromium.launch();
-const ctx = await b.newContext({ viewport: { width: 390, height: 844 } });
+const ctx = await b.newContext(engine === 'webkit' ? { ...pw.devices['iPhone 13'] } : { viewport: { width: 390, height: 844 } });
 const p = await ctx.newPage();
 const errs = []; p.on('pageerror', e => errs.push(e.message));
 await p.route('**/api/events', r => r.abort());
@@ -61,7 +61,7 @@ for (let i = 0; i < 900; i++) {
   if (st.acted && st.acted.includes('text') && !st.clicked) await p.waitForTimeout(700);
 }
 await p.waitForTimeout(9000);
-for (let k = 0; k < 3; k++) { await p.screenshot({ path: 'C:/Users/lionelke/Downloads/JARVIS/os/altego/beta-launch/e2e-reveal-' + k + '.png' }); await p.mouse.wheel(0, 800); await p.waitForTimeout(1500); }
+for (let k = 0; k < 3; k++) { await p.screenshot({ path: 'C:/Users/lionelke/Downloads/JARVIS/os/altego/beta-launch/e2e-' + engine + '-reveal-' + k + '.png' }); await p.mouse.wheel(0, 800); await p.waitForTimeout(1500); }
 const final = await p.evaluate(() => ({ screen: (document.querySelector('.screen.active') || {}).id, archetype: (document.querySelector('.reveal-archetype') || {}).innerText }));
 console.log('FINAL', JSON.stringify(final), 'pageErrors', errs.slice(0, 5));
 await p.screenshot({ path: 'C:/Users/lionelke/Downloads/JARVIS/os/altego/beta-launch/e2e-final.png' });

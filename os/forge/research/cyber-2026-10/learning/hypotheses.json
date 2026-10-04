@@ -119,6 +119,13 @@
       "supports_if": "no vendor ships pipeline-specific controls for AI agents",
       "weakens_if": "a vendor or GitHub natively ships discovery + untrusted-trigger detection + runtime blocking for agents on CI runners",
       "kill_relevant": false
+    },
+    {
+      "id": "H18",
+      "claim": "The CRA wedge is venture-scale: a bound-manufacturer count and price support a path past a services-multiple tuck-in.",
+      "supports_if": "bound medium/large makers without a PSIRT x a defensible ACV clear a ~$500M+ SAM with direct-sales payback under ~2 years, or software economics are reachable by year 3",
+      "weakens_if": "Commission cost model, low Art.14 event rate, cheap incumbents (CVD Portal EUR99-299/mo) or services exit multiples cap it at a maritime-sized slice and tuck-in",
+      "kill_relevant": true
     }
   ]
 }
