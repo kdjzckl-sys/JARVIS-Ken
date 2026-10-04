@@ -1,6 +1,6 @@
 # Alt. Ego: what PRISM and Kenneth did, 2026-10-03 to 10-04
 
-Live: https://altego-backend.onrender.com   (app: /app)
+Live: https://www.alt-ego.org   (app: /app)   [Render; old URL altego-backend.onrender.com still serves but sign-in there now fails]
 Branch: beta/friends-2026-10-05 (Alt.-Ego- repo). Render service: altego-backend.
 
 ## Shipped
