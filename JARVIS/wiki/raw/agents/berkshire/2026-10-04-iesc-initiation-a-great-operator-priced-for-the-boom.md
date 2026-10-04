@@ -13,7 +13,128 @@ model: areas/personal/berkshire/models/iesc_model.py
 
 # IESC: a great operator, priced for the boom
 
-> **Round 3 (2026-10-04, late evening) is the current view.** It audits and hardens the Round 2 model and closes the remaining verifiables. Order of precedence: Round 3 > Round 2 > round 1. Earlier rounds are kept unchanged below for the audit trail.
+> **Round 4 (2026-10-04, ~20:30 ET) adds the open qualitative questions. Valuation is unchanged from Round 3.**
+
+## Round 4 — capital allocation, Communications, credit, float, succession
+
+### Round 4 verdict
+- **Verdict: unchanged.** Watchlist, not a buy at $339.34. Lane 3, conviction research-deeper.
+- **Fair value ~$210 (range $170-250); buy price $175-185.** Both carry over from Round 3 with no change.
+
+**What changed vs Round 3:** the conviction texture changed, the numbers didn't. These are diminishing returns, stated plainly.
+- **Allocator evidence is net positive.** Buybacks were counter-cyclical and returned ~11x. A small FY17 tuck-in (Freeman Enclosure Systems) seeded what became the best segment. Mistakes get exited fast.
+- **The weak spots are real but small:** a mediocre C&I roll-up, minority buyouts at near-peak formula prices, and DBM, which is a step-change in size and in a lower-quality business.
+- **Credit and concentration:** no customer above 10% of revenue, and a tiny allowance. Exposure to leveraged third-party developers is **not disclosed** and stays an open risk.
+- **A Tontine shelf sale would likely mean a 5-10% discount and a 6-15% drawdown** (comps below). If it happens, that could be the entry point.
+- **Correction to the brief I was handed:** Gendell is **Executive Chairman, not CEO.** Matt Simmes has been CEO since 2025-07-01 under a disclosed succession plan. Operating succession is done; capital-allocation succession is not.
+- **Data-integrity note:** the STRL run reports that the shared `facts_IESC.json` was rewritten at 18:25. **I never read that file.** Rounds 3-4 used my own re-fetch (`iesc_facts_berkshire.json`, CIK 1048268 verified, Q3 revenue $1,242.7M and RPO series matched). Round-4 scratch files live in `scratch-iesc/`.
+
+### R4.1 Capital allocation track record (FY16 to FY26)
+**Acquisitions.** Sources are 10-K business-combination notes and XBRL cash paid for acquisitions; all primary.
+
+| FY | Deal (segment) | Cash paid | Multiple | What happened after |
+|---|---|---|---|---|
+| FY16 | Calumet Armature & Electric (Infra); Shanahan Mechanical & Electrical (C&I); **80% of STR Mechanical** (C&I); one more | $59.5M (4 deals) | not disclosed | STR was **sold in FY23 for a $13.0M pre-tax gain**. C&I overall: 0.2% margin FY21, -4.0% FY22. A **mediocre roll-up.** |
+| FY17 | **80% of NEXT Electric** (C&I); **Freeman Enclosure Systems** (Infra); one more | $20.2M (3 deals) | not disclosed | **Freeman is the root of the generator-enclosure business.** Infrastructure revenue went from $97M (FY18) to ~$790M (FY26E), with margins up to ~24%. **Best deal in the record.** |
+| FY18 | Azimuth Communications (Comms) | $7.4M | n/d | Small; Communications growth since has been ~organic. |
+| FY19 | none | $0.1M | — | Year of heavy buybacks instead (below). |
+| FY20 | Aerial (Resi, multi-family CT); Plant Power & Control Systems (Infra, custom power) | $29.0M | n/d | PPCS feeds custom engineered solutions. |
+| FY21 | **80% of Edmonson Electric** and **80% of Bayonet** (Resi, FL); Wedlake Fabricating (Infra) | $92.5M | n/d | Residential operating income: $40.7M (FY21) → $137.3M (FY24 peak) → $31.6M (9M FY26). **Minority buyouts happened near the peak:** Bayonet's 20% for $32.0M (FY24, implying ~$160M for 100%) and Edmonson's 20% for $40.0M (7/2025, ~$200M implied), against ~$80M estimated for the 80% stakes in FY21. The prices were formula-based put/call terms, but Residential has fallen since. |
+| FY22-23 | none (FY23: STR sold) | 0 | — | Discipline in the FY22 slump; bought back the most stock instead. |
+| FY24 | Greiner Industries (Infra, structural steel, PA) | $67.0M ($70.3M total price) | n/d | Folded into Infrastructure capacity. |
+| FY25 | Arrow Engine (Infra, from TriMas); Qypsys (Comms, wireless/DAS); **$44.9M into Jett Texas** (CB&I storage financing) | $52.4M + $44.9M | n/d | Jett showed $14.8M of FY25 equity income plus $4.2M in FY26; it's a **financial bet, not operating.** |
+| FY26 | **Gulf Island Fabrication** (Infra; IES already owned a $6.8M stake); Broadwind Abilene facility assets | $143.1M net ($152.0M price) + $19.5M | n/d | Margin-dilutive while being repositioned; targeted to contribute in FY27. |
+| FY27E | **DBM Global** (new Structural line) | ~$545M cash + $140M stock | ~7.2-8.0x normalized EBITDA | **Larger than all FY16-FY26 deals combined** (~$610M including minority buyouts and Jett). |
+
+Multiples aren't disclosed for any deal other than DBM; the targets were too small to require target financials. **Judgment:** the operating deals were small, cheap capacity and capability tuck-ins. One (Freeman) became a franchise, the C&I deals were mediocre, and one (STR) was exited at a gain. **DBM breaks the pattern on size.**
+
+**Buybacks.** Average cost from XBRL treasury data, halved for the split. FY24-25 share counts may include tax-withholding shares.
+
+| FY | Shares (post-split) | Avg cost (post-split) | $ spent |
+|---|---|---|---|
+| FY18 | 0.20M | $7.71 | $2.1M |
+| FY19 | 0.94M | $8.67 | $9.8M |
+| FY20 | 0.53M | $11.65 | $7.7M |
+| FY21 | 0.25M | $22.20 | $7.0M |
+| **FY22 (trough)** | **1.02M** | **$16.01** | **$18.6M** |
+| FY23 | 0.45M | $15.53 | $8.3M |
+| FY24 | ~0.66M | ~$66.8 | $44.0M |
+| FY25 | ~0.42M | ~$98.2 | $41.6M |
+| 9M FY26 | n/c | n/c | $19.5M (mostly Q1) |
+
+Total FY18-FY25: **~4.47M post-split shares for ~$139M (average ~$31), worth ~$1.5B at $339, about 11x.** The largest share count came in the trough year (FY22), and buying stopped above ~$200 post-split. **That's counter-cyclical, price-sensitive buying: the best evidence in the file that Gendell allocates on value, not momentum.**
+
+**FY22 case study: how IES handles mistakes** (FY22 10-K):
+- Communications pushed into an "adjacent service area" for data-center customers, hit execution problems and **lost $19.9M.** Management said "we are no longer pursuing work in this service area," and the projects were substantially complete by year-end.
+- A C&I branch lost $16.7M on rework and supplier delays.
+- Communications margin recovered from 3.9% (FY22) to 8.6% (FY23), 11.2% (FY24) and 14.6% (FY25).
+- **What it shows:** losses disclosed in plain numbers, the losing line exited within the same year, no "adjusted" add-back. This is the behavior you want from an allocator. It also shows that fixed-price data-center work can go wrong quickly.
+
+**Allocator verdict: good, on evidence**, with three caveats: the C&I roll-up, the peak-priced minority buyouts, and DBM's size. The in-company stock book (Round 1) remains a style point against, though it doubled as an M&A toehold in Gulf Island.
+
+### R4.2 Communications deep dive
+- **What it is (10-K FY25):**
+  - Founded 1984, headquartered in Tempe AZ, with **41 offices** nationwide plus dedicated onsite teams at customer sites.
+  - Network infrastructure (structured cabling, low voltage), AV, DAS/wireless, fire/security and maintenance.
+  - Customers are "leading and recognizable global technology, social networking and e-commerce brands, including many Fortune 100 and 500 corporations," plus **"data centers for co-location and managed hosting customers,"** distribution centers and high-tech manufacturing.
+  - **No split between hyperscaler, colo and enterprise is disclosed.**
+- **Labor model:** essentially non-union company-wide (fewer than 30 of 10,283 employees under CBAs). IES Communications claims 4,000+ employees (company web profile, scraped; unverified).
+- **Contract position:** IES says it works "as a subcontractor," and disputes between the GC and owner can delay payment (10-K legal note). It also describes **"direct end-customer communications and relationships"** and preferred-provider status with repeat customers. It's likely a mix: often contracted under GCs but specified or preferred by the end owner. The split is **not quantified.**
+- **Margin history (operating):** 9.7% (FY21), 3.9% (FY22), 8.6% (FY23), 11.2% (FY24), 14.6% (FY25), 17.2% (9M FY26), 18.5% (Q3 FY26). Gross margin: 19.7% (FY24), 23.2% (FY25), 25.5% (9M FY26).
+- **Competitors** (trade rankings: constructionplacements.com list, EC&M Top 50; scraped, unverified):
+  - Rosendin (~$5.6B revenue, employee-owned)
+  - M.C. Dean
+  - Cupertino Electric (Quanta)
+  - Faith Technologies
+  - Dynalectric (EMCOR)
+  - ArchKey, Bergelectric, Fisk (Tutor Perini), Cache Valley, Encore
+  - **Black Box**: a "Division 27" telecom specialist, the closest pure structured-cabling peer
+  - Context: structured cabling grew 21% in 2025 to $9.08B, with the data-center segment +54% (cablinginstall.com via search; unverified).
+- **The real moat:** execution reputation and preferred-vendor status with a small set of mission-critical owners, trained non-union crews deployable nationally, onsite teams, and a balance sheet and bonding capacity small contractors lack. **It's real but narrow.** Rosendin, Cupertino and EMCOR can build it. FY22 showed that stepping outside the core service line destroys margin. **Low-voltage cabling is the most labor-intensive and least proprietary part of the build.** Pricing power rests on crew scarcity, which is cyclical.
+
+### R4.3 Customer concentration and credit
+- **Concentration:** no customer above 10% of consolidated revenue in FY25. In FY24 and FY23, one **Residential** customer was 12.0% (10-K FY25). The 10-K says "there are customers that are significant to our individual operating segments." Communications concentration is **not quantified.**
+- **Receivables (primary):** trade A/R $552.2M plus retainage $99.9M (9/25) → $722.5M plus **$139.0M retainage (6/26).** The allowance for credit losses was **$4.34M** at 9/30/25, ~0.7% of A/R plus retainage. Bad-debt expense was $1.5M (FY24), $3.4M (FY25) and $0.6M (9M FY26). Collection relies partly on **lien rights**, and some receivables "are in litigation."
+- **Leveraged third-party developers:** IES does not disclose counterparties. Colo and "managed hosting" customers are explicitly in the mix, and much US colo capacity is built by PE-backed or project-financed developers. Combined with subcontractor status (paid through the GC), IES is plausibly exposed to developer credit through the payment chain, but **this is unquantifiable from filings.** The STRL run's finding (hyperscaler backstops to data-center VIEs, builds shifting to third-party developers) applies by analogy. **For IES it's an open risk, not a measured one.** Watch the allowance and retainage growth: retainage is up 39% in 9 months, faster than revenue.
+
+### R4.4 Liquidity, float, index membership, and what a Tontine sale would do
+- **Float:** ~18.6M post-split shares (stockanalysis), ~47% of 39.85M. Tontine holds ~20.8M (~52%); other insiders ~1-2%. **Fidelity ~10% of shares** (13G/A 11/2025) is ~22% of the float, so the "free" float excluding the two largest holders is ~38%.
+- **Volume:** 20-day ADV is ~250k shares (~$85M/day). Short interest is 1.2M shares (6.9% of float, 4.1 days to cover; MarketBeat 9/15/26).
+- **Index membership:**
+  - **S&P MidCap 400, reportedly added ~June 2026** (sahmcapital.com headline dated 2026-06-25; the page 404'd on fetch, so **unverified**).
+  - **Russell Midcap**, via holdings in iShares IWR (35,756 pre-split shares) and IWP (51,434) at 6/30/26 (equibles; scraped).
+  - Vanguard Total Stock Market (284,999 pre-split), Small-Cap Index (205,695) and Extended Market (100,531) at 6/30/26.
+  - The largest single fund holder is Fidelity Strategic Advisers U.S. Total Stock (404,894 pre-split, 5/31/26). There are 341 fund positions in total.
+- **If Tontine uses the 2017 resale shelf:** a sale of 4M post-split shares (~$1.36B) would be ~22% of the float and ~16 days of ADV, so it would have to be underwritten.
+  - **Comps:** Construction Partners (SunTx-controlled, 9/2019) sold at a ~10% discount, fell 6% on announcement and rebounded 8% by pricing (Motley Fool). Cambium Networks (Vector-controlled, 12/2020) sold 2.5M shares at $28 vs $30.13 (-7.1%), and the stock fell as much as 15.7% (Motley Fool).
+  - **Expect a 5-10% discount and a 6-15% drawdown on announcement.**
+  - **Offsets:** S&P and Russell weight by float, so a larger float means more index demand. Tontine selling below ~52% also reduces control risk.
+  - A secondary priced into the $175-185 band would be the cleanest entry. This is speculative; no secondary has ever been done off this shelf.
+
+### R4.5 Succession and key-man risk
+- **Done on the operating side:** Simmes (50, 30 years at IES; ran IES Communications 2017-21; COO from 12/2021; President and COO 12/2023-6/2025) became **CEO on 2025-07-01, "consistent with the Company's succession plan"** (DEF 14A). The Nominating/Governance Committee charter includes "orderly succession of the officers ... and contingency plans for management succession." Other officers: CFO Tracy McLauchlin, CAO/GC Mary Newman, CTO Matthew Allen. William Albright is named as a buyer knowledge party in the DBM agreement; his role is **not identified** in what I read.
+- **Not done on the capital-allocation side:** Gendell (**66**, Executive Chairman, controlling holder; formed Tontine in 1995 and "manages all of the investment decisions at the firm"; ex-Odyssey Partners and Smith Barney, per 10-K FY25 Executive Officers) drives M&A, the stock book, buybacks and the DBM deal. **No disclosed successor exists for that role.** His brother David Gendell sits on the board.
+  - If Gendell stepped back, Tontine's stake (~67% of its 13F book) would likely be distributed or sold, which is a control change.
+  - That would trigger change-of-control clauses in the credit agreement, the surety bonds and the severance plan (10-Q).
+- **Bench depth below the NEOs:** segment presidents aren't disclosed in the materials I read; **unverified.**
+- **Key-man risk: moderate.** Operations run without Gendell; the allocation edge doesn't.
+
+### R4 — Not done or unverified (no padding)
+- **Segment operating income for FY16-FY20** wasn't extracted, so returns on the FY16-FY21 deals are judged on FY21-FY26 segment data plus revenue scale.
+- **The Communications customer-type split, GC vs direct share, and geography mix aren't disclosed.**
+- **The S&P MidCap 400 inclusion date** comes from a headline only; the page 404'd.
+- **Segment presidents** aren't in the 10-K executive officer list (Gendell 66, Simmes 50, McLauchlin 56 and CFO since 5/2015, plus others), so bench depth below the NEOs is unverified.
+- **Developer and VIE credit exposure isn't quantifiable from IES filings.**
+
+### R4 — Sources added (accessed 2026-10-04)
+43. **IES 10-Ks FY2016-FY2021.** https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001048268&type=10-K — acquisitions by year (Calumet, Shanahan, STR, NEXT, Freeman, Azimuth, Aerial, PPCS, Edmonson, Bayonet, Wedlake), segment revenue FY18-20. Tier: primary.
+44. **IES XBRL companyfacts (own fetch, CIK 1048268).** https://data.sec.gov/api/xbrl/companyfacts/CIK0001048268.json — cash paid for acquisitions FY13-25, buyback $ / shares / average cost FY18-25, minority buyouts. Tier: primary.
+45. **Motley Fool: Construction Partners secondary (2019-09-18) and Cambium Networks secondary (2020-12-04).** https://www.fool.com/investing/2019/09/18/why-construction-partners-stock-popped-8-today.aspx ; https://www.fool.com/investing/2020/12/04/why-cambium-networkss-shares-plunged-157-on-friday/ — controlled-holder secondary discounts and price reactions. Tier: trade.
+46. **equibles IESC fund holders.** https://equibles.com/stocks/iesc/held-by-funds — IWR/IWP/Vanguard holdings at 6/30/26. Tier: scraped.
+47. **Sahm Capital headline: IESC joins S&P MidCap 400 (2026-06-25).** https://www.sahmcapital.com/news/content/ies-holdings-iesc-joins-sp-midcap-400-as-valuation-questions-linger-2026-06-25 — page 404 on fetch. Tier: scraped, unverified.
+48. **Data-center electrical contractor rankings.** https://www.constructionplacements.com/best-data-center-electrical-contractors-usa/ ; https://www.ecmweb.com/top-50-electrical-contractors/article/55404067/data-center-buildout-fuels-revenue-blowout-ecms-2026-top-50-electrical-contractors-special-report ; https://www.cablinginstall.com/cable/news/55397410/data-centers-account-for-more-than-40-of-all-cabling-installed-worldwide — competitive set and cabling market. Tier: trade/scraped.
+
+> **Round 3 (2026-10-04, late evening) is the current view on valuation.** It audits and hardens the Round 2 model and closes the remaining verifiables. Order of precedence: Round 3 > Round 2 > round 1. Earlier rounds are kept unchanged below for the audit trail.
 
 ## Round 3 — model audit, revisions test, last verifiables
 

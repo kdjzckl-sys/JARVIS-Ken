@@ -3,10 +3,10 @@ agent: berkshire
 query: Lane 3 initiation-grade diligence on Texas Pacific Land Corp (NYSE TPL): business, financials 2021 to Q2-26, moat, optionality, governance after Stahl, valuation vs royalty peers, short case, kill conditions, buy price
 date: 2026-10-04
 lanes_covered: "3,4"
-top_find: TPL at $340.19 is a real moat (894k perpetual surface acres + 224k NRA, 82-88% EBITDA margin, zero debt) priced at 31x EV/EBITDA vs 8.4-9.8x royalty peers. ROUND 2 (futures-strip three-segment DCF) puts probability-weighted value at ~$176 at 8.5% ($198 at 7.5%, $159 at 9.5%). Implied IRR at $340 is ~3.5% base / ~5.9% bull. Buy price revised DOWN to <=$175; deep-work trigger $225 unchanged.
+top_find: TPL at $340.19 is a real moat (894k perpetual surface acres + 224k NRA, 82-88% EBITDA margin, zero debt) priced at 31x EV/EBITDA vs 8.4-9.8x royalty peers. ROUND 3 audited strip DCF (finite royalty/water runoff) gives a probability-weighted value of ~$151 at 8.5% ($164 at 7.5%, $141 at 9.5%); implied IRR at $340 is 2.2% base / 3.9% bull, below the 5.24% 10-year Treasury. Buy price <=$150; deep-work trigger $200.
 top_conviction: research-deeper
 finds: 1
-round: 2 (deepened 2026-10-04, same day)
+round: 3 (audited 2026-10-04, same day)
 ---
 
 # TPL: the best land in Texas, priced for a repeat of its best decade
@@ -231,7 +231,7 @@ Kenneth decides whether TPL ever becomes a position. At $340 the research says w
 ## ROUND 2 — deepened diligence (2026-10-04, later the same day)
 
 ### What changed vs Round 1 (read this first)
-1. **Buy price cut from ≤$195 to ≤$175.** Round 1 used flat prices. On the actual NYMEX strip (WTI Dec-26 $89.77 down to Dec-31 $59.75), the three-segment DCF gives a probability-weighted value of **$176 at 8.5%**, $198 at 7.5% and $159 at 9.5%. **The old ≤$195 survives only if you accept a 7.5% discount rate.** The $225 deep-work trigger is unchanged.
+1. *(Round 3: superseded, buy price now ≤$150.)* **Buy price cut from ≤$195 to ≤$175.** Round 1 used flat prices. On the actual NYMEX strip (WTI Dec-26 $89.77 down to Dec-31 $59.75), the three-segment DCF gives a probability-weighted value of **$176 at 8.5%**, $198 at 7.5% and $159 at 9.5%. **The old ≤$195 survives only if you accept a 7.5% discount rate.** The $225 deep-work trigger is unchanged.
 2. **At $340, the implied 10-year IRR is about 3.5% in the base case and about 5.9% in the bull case.** Only blue-sky (2018-25 repeated) clears 8.5% (8.7%). Round 1 framed this as "the price implies ~15% FCF CAGR." The IRR framing is sharper and says the same thing.
 3. **Long-run oil barely matters; growth persistence is everything.** Across long-run WTI $55-85, base value moves only ~$24/share ($112-136 at 0% PW growth). Across royalty volume growth of 0-11%/yr, it moves ~$37/share.
 4. **Pathfinder is not an out-of-basin bypass.** Round 1 got this wrong. WES's own filings describe a 42-mile, 30-inch, >800 MBbl/d **in-basin** line to new disposal in **eastern Loving County**, anchored by OXY (280 MBbl/d firm transport, 220 MBbl/d firm disposal). TPL owns 63,053 surface acres in Loving. The bounded worst case is 4.5-16% of TPL's produced-water royalty volume, about $1-4/share of PV. **K2 stays, and the risk is downgraded from "structural" to "bounded."**
@@ -481,6 +481,194 @@ No published activist short report on TPL was found. The bearish public material
 - **Composition of HKHC's $181.9M in-kind redemptions.**
 - **The Waha 2028+ basis path** (my assumption).
 - **Any TPL-specific inventory estimate newer than the 2022 deck.**
+
+---
+
+## ROUND 3 — model audit, primary-source closeout, Q3 checklist (2026-10-04, evening)
+
+### What changed vs Round 2 (read this first)
+1. **Buy price cut again, from ≤$175 to ≤$150.** The audited model gives a probability-weighted value of **$151 at 8.5%**, $164 at 7.5% and $141 at 9.5%. **Deep-work trigger moves from $225 to $200.** Verdict unchanged: research-deeper, watchlist, no action at $340.19.
+2. **Most of the drop is a terminal-value error, now fixed.** Round 2 gave a depleting royalty and produced water *perpetuities*. Round 3 replaces them with finite runoffs. Attribution of the base core, at 8.5%:
+
+| Step | Value/share |
+|---|---|
+| Round 2 base core | $133 |
+| + Q3-26 FCF that Round 2 omitted | +$1.5 |
+| Royalty runoff (−6%/yr for 30 years, replacing perpetual −1%) | −$11.8 |
+| Produced-water runoff (−4%/yr for 40 years, replacing perpetual +1%) | −$6.0 |
+| Water-sales runoff (−10%/yr for 20 years) | −$2.8 |
+| Easement terminal 1.5% (from 2%) | −$0.6 |
+| Diluted shares and tax-rate fixes | ~$0 |
+| **Round 3 base core** | **$113** |
+
+3. **Implied IRR at $340: base 2.2%, bull 3.9%, blue-sky 6.9%.** All three are **below the 5.24% 10-year Treasury** in base and bull. That is the cleanest form of the valuation case.
+4. **The discount rate is now documented.** Zero debt means WACC equals cost of equity. Inputs: risk-free 5.24% (FRED DGS10, 2026-10-01); Damodaran Jan-2026 E&P unlevered beta corrected for cash **0.58** (TPL's own 5-year beta 0.59); ERP 4.25-5.0% (assumption). CAPM gives **7.7-8.2%**. The 8.5% central rate adds ~0.5% for single-basin and five-operator concentration.
+5. **The inventory-life claim has disappeared.** "~14 years of inventory life" appears in the Nov-2022 deck and again in the **Feb-2023 deck (at the FY-2022 spud rate)**. **None of the 20 TPL deck and 8-K exhibits from Mar-2023 to Feb-2026 repeats it** (all scanned, zero hits). The Q2-26 deck says only "tens of thousands of future undrilled well inventory" *for the basin*. **A company dropping a favorable, quantified metric is a signal in itself.** The reason is unknowable from filings.
+6. **Primary sources closed:**
+   - RRC seismic response areas (opened on rrc.texas.gov).
+   - Kinetics mutual-fund N-PORTs (TPL holdings by fund, three quarters).
+   - Texas redomestication provisions (DEF 14A re-read).
+   - WES 10-K and Q4-24 guidance (the Pathfinder counterparty is an unnamed "landowner partnership").
+7. **Still blocked:** Baker Hughes direct (403 to scripts, fetch timeout); the NM share of TPL produced water (TPL doesn't disclose it, and the NMSU documents 404); identity of the Pathfinder pore-space landowner.
+8. **Data integrity: clean.** Every TPL EDGAR input was re-downloaded fresh into `scratch-tpl/` from CIK 1811074, and 30 load-bearing figures re-matched exactly. Details below.
+
+### R3.1 — Model durability and audit
+**The model now lives at `areas/personal/berkshire/models/tpl_model.py`.** It is deterministic (no network, no randomness) and runs with `python tpl_model.py`. Every input is cited inline.
+
+Audit findings:
+
+| # | Item | Round 2 | Round 3 | Why | Effect |
+|---|---|---|---|---|---|
+| F1 | Share count | 68.975M basic | **69.035M diluted** | Q2-26 10-Q diluted weighted average, post 3:1 split on 2025-12-22 | −$0.1/share |
+| F2 | Tax rate | 21.0% | **21.1%** | FY25 effective: 128,953 / 610,329. No percentage depletion, since TPL is far above the 1,000 bbl/d cap; book DD&A of ~$65M is the only shield. | ~$0 |
+| F3 | Royalty terminal | Perpetual Gordon at −1% | **Runoff −6%/yr for 30 years, then zero** | A depleting asset with ~10 years of sub-$40 inventory shouldn't carry a perpetuity. Sensitivity: −3% $118, −4% $117, −8% $111, −12% $107. | −$11.8 |
+| F4 | Water terminal | Produced water +1% perpetual; water sales −2% perpetual | **Produced water −4%/yr for 40 years; water sales −10%/yr for 20 years** | Produced water outlives oil because the water-oil ratio rises as wells age (Midland deck). Frac water ends when completions end. | −$8.8 |
+| F5 | Easements terminal | +2% perpetual | **+1.5% perpetual** | Renewals at the greater of 115% or CPI support a perpetuity, but ~22% of SLEM (caliche, wellbore easements) is tied to drilling | −$0.6 |
+| F6 | Missing Q3-26 | Cash flows started Q4-26 on 6/30 cash | **Adds est. Q3-26 FCF $150M less the $41.4M Sept dividend** | Silent omission | +$1.5 |
+| F7 | Discount logic | Undocumented | **CAPM 7.7-8.2%; central 8.5%** | See "What changed" item 4 | Unchanged |
+
+**Audited output:**
+- **Base at 8.5%:** royalties $63.3/share, water $30.1, easements $13.7, cash and other $6.2 = **$113 core**. Terminal/runoff is 34% of value (down from 45%).
+- 2027E: EBITDA $829M, FCF $622M. 2031E: FCF $729M.
+
+| Discount | Bear | Base | Bull | Blue-sky | **Prob-weighted** |
+|---|---|---|---|---|---|
+| 7.5% | $76 | $139 | $218 | $320 | **$164** |
+| 8.5% | $72 | $128 | $201 | $290 | **$151** |
+| 9.5% | $67 | $120 | $186 | $266 | **$141** |
+
+Values include optionality of $0 / $15 / $40 / $60.
+
+**Implied IRR, ex-optionality** (risk-free = 5.24%):
+
+| Price | Base | Bull | Blue-sky |
+|---|---|---|---|
+| $340.19 | 2.2% | 3.9% | 6.9% |
+| $225 | 3.4% | 7.2% | 11.9% |
+| $195 | 4.2% | 8.9% | 14.4% |
+| $175 | 5.1% | 10.4% | 16.8% |
+| **$150** | **6.6%** | **13.1%** | 21.1% |
+
+**Buy price ≤$150.** That is the probability-weighted value at 8.5%, with base ~6.6% (above Treasuries) and bull ~13%. Round 2's $175 gave a base IRR of 5.1%, roughly the Treasury yield, which is no margin of safety. **Deep-work trigger ≤$200** (bull ≈ 8.7%).
+
+**Sensitivity at 8.5%.** Rows are long-run WTI; columns are produced-water growth 2027-31 (0% / 4% / 8% / 12% / 16%):
+- $55: $97 / $102 / $108 / $115 / $124
+- $65: $104 / $108 / $114 / $121 / $131
+- $85: $116 / $121 / $127 / $134 / $143
+
+**No cell exceeds $143 before optionality.**
+
+### R3.2 — Primary-source closeout
+**Baker Hughes, direct: still not verified.** rigcount.bakerhughes.com and bakerhughesrigcount.gcs-web.com return **HTTP 403** to scripted requests, and WebFetch times out. Best available Permian readings:
+
+| Week | Count | Source |
+|---|---|---|
+| 08-07 | 263 | Baker Hughes, via wire |
+| 08-14 | ~265 (BH) / 263 (WellDatabase) / ~256 (Enverus) | EnergyNewsBeat, comparing trackers |
+| 09-25 | ~270 | Wire, search snippet |
+
+Treat the Permian at **~263-270, rising**. US totals for the week ending 10-02 (BOE Report, wire): 598 total, 456 oil, the highest oil count since May 2025.
+
+**RRC seismic response areas (primary, rrc.texas.gov seismicity-response page):**
+- **Northern Culberson-Reeves (NCR)**, established Oct-2021.
+  - The operator-led plan from 2022-03-01 committed to 162,000 bbl/d by 2023-06-30, a "68% drop in disposal volume."
+  - The area was expanded from 2,366 to 2,601 sq mi on 2022-12-09 after an M5.4.
+  - **RRC suspended "all disposal well permits that inject oil and gas waste into deep strata" in the area, covering "23 deep disposal wells," effective 2024-01-12.**
+- **Gardendale** (Ector-Martin): deep disposal suspended for 33 wells effective 2021-12-31, and still shut in under the 2023 plan.
+- **Stanton** (Martin): cuts of 55,000 bbl/d (Nov-23) and then 84,000 bbl/d total (May-24).
+- **No 2025 or 2026 SRA actions** are posted on the page.
+- **Thesis read:** the NCR deep ban sits on TPL's core counties, yet TPL's produced-water royalty volume grew from **2,510 kbbl/d (2023) to 4,872 kbbl/d (Q2-26)** across the ban. Regulation **redistributed** disposal (toward shallow, out-of-SRA and TPL's permitted pore space). It didn't shrink TPL's toll. **That is real evidence for the water moat.** It does not cover a future action against *existing shallow* permits. That stays the tail risk.
+
+**Texas redomestication (DEF 14A 2026-09-25; vote 2026-11-05, needs a majority of outstanding shares).** Confirmed:
+- **Director elections unchanged:** majority voting with a resignation policy, annual elections (the board stays declassified), proxy access at a 3% minimum, special meetings at 25%. No cumulative voting. "The Company is not adopting any elective provisions of the TBOC that weaken stockholder rights."
+- **Anti-takeover:** the charter keeps the **majority** threshold for fundamental transactions (opting down from the TBOC 2/3 default). The TBOC affiliated-shareholder statute applies at **20%** (3-year bar, 2/3 disinterested vote), and Horizon is below 20%. Written consent only if unanimous.
+- **Venue and litigation:** exclusive forum in the **Texas Business Court (First Division)**. Jury-trial waiver for internal claims. TBOC derivative demand rules plus court-certified independent committees. **SB 29 (2025) codified the business-judgment rule** for listed Texas companies. No ownership thresholds for derivative suits or proposals.
+- **Value relevance: low.** It modestly raises the bar for fiduciary litigation, which matters only if capital allocation goes badly wrong (K3). No economic effect beyond ~$200k/year of franchise tax. A "for" vote is not a thesis event; a failed vote would be a mild governance signal. **Not a reason to own or avoid.**
+
+**Horizon/Kinetics mutual funds (N-PORT-P, Kinetics Mutual Funds Inc. CIK 1083387 and Kinetics Portfolios Trust CIK 1113229).** TPL holdings by master portfolio:
+
+| Portfolio | 12/31/25 shares | 3/31/26 shares | 6/30/26 shares | TPL % of net assets (6/30) |
+|---|---|---|---|---|
+| Paradigm | 2,270,798 | 2,024,398 | **1,881,818** | **69.4%** |
+| Small Cap Opportunities | 672,696 | 672,696 | 669,896 | 55.4% |
+| Market Opportunities | 326,952 | 326,952 | 326,952 | 47.3% |
+| Internet | 189,234 | 189,234 | 184,734 | 32.6% |
+| Spin-Off & Corp Restructuring | 69,419 | 65,167 | 63,031 | 76.7% |
+| Global | 25,902 | 25,902 | 24,302 | 21.1% |
+| **Total** | **3,555,001** | **3,304,349** | **3,150,733 (−11.4% in H1-26)** | $1.38B at 6/30 |
+
+- The mutual funds hold **~31% of Horizon's 10.1M TPL shares**. The rest sits in SMAs and private funds.
+- **Paradigm alone sold 388,980 shares in H1-26.** With TPL at 69% of a ~$1.2B fund, fund redemptions are TPL sales almost one-for-one.
+- **The $181.9M of in-kind redemption settlements in HKHC's 10-Q belong to its *consolidated private funds*, not the mutual funds. N-PORT cannot itemize them. Composition still unverified.**
+
+### R3.3 — Water bounds
+- **NM share of TPL produced water: not disclosed.** TPL's 10-K, 10-Q and both 2026 decks say only that TPL earns on water from wells "off TPL acreage, including from New Mexico." An NMSU/Produced Water Research Consortium deck (search snippet; the PDF 404s) says **"Half of SE New Mexico SWD PW is pipelined to Texas,"** and NM generated 2.74B bbl in 2025 (~7.5 mmbbl/d). If true, ~3.7 mmbbl/d of NM water heads into Texas Delaware disposal, which is comparable to TPL's whole 4.9 mmbbl/d royalty volume. **NM-origin water is plausibly a large share of TPL's produced-water royalty. That makes NM pore-space policy, and integrated NM systems like WES/Aris, the bigger unquantified risk to K2.** Unverified.
+- **Pathfinder counterparty: not identifiable.** WES's Q4-24 guidance exhibit: WES "leveraged its existing infrastructure and **strategic landowner partnerships** to secure access to existing pore space in eastern Loving County." The FY25 10-K adds an unnamed "agreement for incremental disposal capacity." WES also has offload agreements for produced-water disposal capacity through 2036 ($312.8M of future minimum payments after 2026).
+  - TPL owns 63,053 surface acres in Loving, but its publicized Loving/Reeves alliance (~64,000 acres) is with **WaterBridge**, a competitor (search snippet). So TPL is plausible but unconfirmed.
+  - **Upside if it is TPL:** 220 MBbl/d of firm disposal × $0.0836/bbl ≈ $6.7M/year, ≈ $0.08/share/year after tax, **≈ $1/share of PV**. Immaterial either way. Pathfinder is not a swing factor in the valuation.
+
+### R3.4 — Inventory refresh
+- **TPL itself:** no post-Feb-2023 inventory-life figure. The last two are ~14 years at the YTD-3Q-2022 spud rate (Nov-22 deck) and ~14 years at the FY-2022 rate (Feb-23 deck), both for sub-$40 breakevens. Rolled forward 3.6 years, that is **~10 years**. TPL has since added 28,902 NRA (1/8 basis) through acquisitions. Spud pace on its acreage has *risen* (net producing wells went 70.2 to 131.9 from Q1-24 to Q2-26), which shortens life at constant inventory.
+- **Overlapping operators** (search snippets, not opened, unverified):
+  - Devon: ~10-12 years of Permian inventory (May-2026, after a federal lease buy; BOE Report).
+  - OXY Midland: ~10 years at 2025 pace (Novi Labs). OXY holds 8,000+ Delaware locations.
+  - EOG: 15-20 years.
+- **Read:** **~10 years still holds as the central estimate, with no better public number.** It is consistent with the model's royalty plateau in 2032-36 and runoff after. The bull case (+3% royalty growth in 2032-36) requires inventory extension through longer laterals, new benches or price-driven breakeven expansion, which is plausible but not underwritten.
+
+### R3.5 — Checklist for the Q3-26 10-Q (2026-11-04) and annual meeting (2026-11-05)
+Q3 context: WTI averaged ~$87.2 (FRED monthly $80.46 / $83.90 / $97.31) vs ~$95.8 in Q2, and Waha was negative much of Q3.
+
+| Metric (source line) | Confirms thesis | Neutral | Breaks or warns |
+|---|---|---|---|
+| Net royalty production, MBoe/d (PR table) | ≥40.0 (Q2: 39.7) | 37-40 | <37, or down YoY (Q3-25: 36.3). Second straight YoY decline with WTI >$60 = **K1** |
+| Net producing wells / permits+DUCs+CUPs (PR bullet) | ≥138 producing; near-term ≥18 net | 132-138; 15-18 | <132, or near-term <15 net (inventory drying up) |
+| Produced-water royalty volume, kbbl/d (PR water table) | ≥4,900 | 4,600-4,900 | <4,600, or down YoY (Q3-25 base). Second straight YoY decline = **K2** |
+| Water sales volume, kbbl/d | ≥750 (Delaware mix shift that Glover guided) | 650-750 | <650 (Delaware still starved) |
+| Realized oil vs WTI | ≥98% | 95-98% | <95% (deductions or differentials widening) |
+| Adj. EBITDA margin | ≥85% | 80-85% | <80% |
+| FCF (company definition) | ≥$150M | $130-150M | <$130M at ~$87 oil |
+| Buybacks in Q3 (10-Q Part II Item 2) | Any material repurchase at $325-400 | Zero, cash rising toward $700M | Zero **and** cash falling on non-core spend |
+| Non-core capital (land, Bolt, desal) | Disclosed contract: Bolt customer, Kilby water volumes/price | No new spend | New out-of-basin land or equity bets >$100M without a contract. Cumulative >$500M = **K3** |
+| Phase 2B desal | Disclosed $/bbl unit cost and Phase 3 FID path | "Commissioning ongoing" | Further delay or capex overrun |
+| Horizon (13D/A, Form 144, Form 4) | No new 144s | 144s ≤$50M | 13D/A below ~13.7%, or 144s >$100M in a quarter |
+| Annual meeting 11-05 | Redomestication passes, all directors >90% | Passes, a director at 80-90% | Fails, or a director below majority (governance signal, not a kill) |
+
+**Action rule:** nothing in the "confirms" column changes the verdict at $340. The price is the problem, not the business. A clean Q3 combined with a sell-off toward $200 is the setup that would justify deep work. A "breaks" column hit lowers the buy price further.
+
+### R3.6 — Data-integrity check (scratch provenance)
+- **New scratch location.** All Round 3 TPL work runs from `scratchpad/scratch-tpl/`.
+- **Re-pulled fresh from CIK 1811074 into `scratch-tpl/`:** Q2-26 PR, Q2-26 10-Q, FY25 10-K, FY22 10-K, 2026 DEF 14A, Q2-26 deck and Midland deck.
+  - Each carries the "Texas Pacific Land" marker and a URL under `/edgar/data/1811074/`.
+  - **30 load-bearing figures re-matched exactly**, including revenue $246,059K, Adj. EBITDA $215,589K, FCF $155,532K, $97.55 oil, 69,034,580 diluted shares, cash $248,612K, 894,006 acres, the $450.7M acquisition, PDP 73,116 MBoe, 224,057 NRA, Horizon's 10,109,933 shares and the CEO's 44,171 shares.
+- **Submissions JSON:** name "Texas Pacific Land Corp," CIK 0001811074. The older shard is identical to a fresh download.
+- **The seven quarterly PRs** (Q3-24 to Q1-26) each carry TPL and Glover markers. The 2024 acquisition prices ($120.3M / $275.2M / $45.0M) re-matched.
+- **Non-TPL inputs used** (WES, HKHC, Viper, Kinetics N-PORT) were pulled under their own CIKs and their files carry their own markers.
+- **Contamination found in the shared scratchpad, none affecting TPL figures:**
+  - `b.html` was overwritten by another run (464 KB vs my 10.8 KB). I had used it only in a failed Damodaran HTML parse. Damodaran figures were re-pulled from `betas.xls` into `scratch-tpl/` (E&P unlevered cash-corrected 0.58, file dated 2026-01-05).
+  - My Round-1 `model.py` was overwritten at 18:38 by another run, *after* its outputs were recorded in this brief. The Round-1 numbers stand as recorded and are superseded by `tpl_model.py`.
+  - `facts.json` belongs to another run (STRL). TPL work never used XBRL company-facts.
+  - **No TPL number in this brief traces to an overwritten file.**
+
+### R3 — still could not verify
+- The Baker Hughes Permian count, directly.
+- The NM share of TPL produced-water royalty volume. The "half of SE NM SWD water pipelined to Texas" figure is a snippet only.
+- The Pathfinder landowner and disposal counterparty.
+- The composition of HKHC's $181.9M in-kind redemptions.
+- Operator inventory figures (Devon / OXY / EOG): search snippets only.
+- Why TPL stopped publishing inventory life after Feb-2023.
+- The ERP input (4.25-5.0%), which is an assumption. Damodaran's implied-ERP file did not download.
+
+### R3 sources (additional, accessed 2026-10-04)
+42. **`areas/personal/berkshire/models/tpl_model.py`** — audited deterministic model (this run).
+43. **FRED DGS10** https://fred.stlouisfed.org/series/DGS10 — 5.24% on 2026-10-01. Tier: primary (government data).
+44. **Damodaran, Betas by Sector (US), Jan-2026** https://www.stern.nyu.edu/~adamodar/pc/datasets/betas.xls. Tier: primary dataset.
+45. **RRC Seismicity Response page** https://rrc.texas.gov/oil-and-gas/applications-and-permits/injection-storage-permits/oil-and-gas-waste-disposal/injection-disposal-permit-procedures/seismicity-review/seismicity-response ; NCR operator-led plan https://www.rrc.texas.gov/media/hc5jvpwu/ncr-sra-olrp_final_web.pdf. Tier: primary (regulator).
+46. **Kinetics N-PORT-P filings, periods 12/31/25, 3/31/26, 6/30/26** (CIK 1083387, 1113229) via https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1113229&type=NPORT-P. Tier: primary.
+47. **TPL Feb-2023 investor deck (8-K 2023-02-24, ex99-1)** https://www.sec.gov/Archives/edgar/data/1811074/000110465923024875/tm237488d1_ex99-1.htm (accession 0001104659-23-024875; "~14 years ... FY 2022 net spud rate"), plus the 20 deck/8-K exhibits from Mar-23 to Feb-26 scanned with zero inventory-life hits. Tier: primary.
+48. **WES Q4-24 guidance exhibit** https://www.sec.gov/Archives/edgar/data/1423902/000142390225000030/wes2024q48-kxguidance.htm ("strategic landowner partnerships"). Tier: primary (opened this round).
+49. **NMSU Produced Water Research Consortium deck** (snippet; PDF 404): https://nmpwrc.nmsu.edu/. Tier: scraped/unverified.
+50. **Operator inventory snippets:** https://boereport.com/2026/05/22/devons-permian-purchase-to-extend-drilling-inventory-cement-top-spot/ ; https://novilabs.com/blog/corporate-analysis-inside-occidental-petroleums-lower-48-growth-strategy/. Tier: trade (snippet, not opened).
+51. **EnergyNewsBeat rig-count comparison** (BH / Enverus / WellDatabase, Aug-26): https://energynewsbeat.co/weekly-rig-count/us-rig-count-up-slightly-this-week-as-we-compare-baker-hughes-enverus-and-welldatabase/. Tier: trade (snippet).
 
 ## Sources
 Accessed 2026-10-04.

@@ -141,6 +141,40 @@ try {
     await p.screenshot({ path: OUT + 'e2e-' + tag + '-world-' + w + '.png' });
   }
   console.log('WORLDS', JSON.stringify(worlds));
+
+  // ---- What a brand-new user actually sees (demo-data / hexagon / report / logo checks) ----
+  const checks = await p.evaluate(() => {
+    const txt = s => ((document.querySelector(s) || {}).innerText || '').replace(/\s+/g, ' ').trim();
+    const out = {};
+    out.revealLogo = (document.querySelector('#reveal .reveal-sigil use') || {}).getAttribute ? document.querySelector('#reveal .reveal-sigil use').getAttribute('href') : null;
+    out.home = { greeting: txt('.home-greeting'), phase: txt('#home-pathway-phase'), actions: txt('#home-actions-count'), commitments: txt('#home-commitment-count'), circleMeta: txt('[data-world="home"] .snapshot-card:nth-child(4) .snapshot-meta') };
+    out.hexState = window.state && state.hexagon;
+    out.hexSeed = window.state && state.hexagonSeed;
+    if (window.goTo) goTo('higher', 'hexagon');
+    if (window.switchHigherScreen) switchHigherScreen('hexagon');
+    out.hexShown = [...document.querySelectorAll('.hex-stat-value')].map(e => e.textContent.trim());
+    out.actions = (window.state && state.actions || []).map(a => a.text);
+    out.commitmentsList = (window.state && state.commitments || []).map(c => c.text);
+    if (window.renderBrotherhoodRoll) renderBrotherhoodRoll();
+    out.bh = { why: txt('#bh-scope-why'), season: txt('#bh-season'), dock: txt('#bh-dock'), roll: txt('#bh-rank-list').slice(0, 120), carry: txt('#bh-carry-list').slice(0, 120) };
+    if (window.renderHouseFeed) renderHouseFeed();
+    out.feed = txt('#hf-list').slice(0, 160);
+    if (window.switchAstraScreen) { switchWorld && switchWorld('astra'); switchAstraScreen('report'); }
+    out.report = { sections: document.querySelectorAll('#astra-report-sections .ctr-section').length, head: txt('#astra-report-sections').slice(0, 100) };
+    const st = document.querySelector('.world-subnav-tab[data-astra="mentor"]');
+    out.settingsTabVisible = !!st && st.offsetParent !== null;
+    const bodyTxt = document.body.innerText;
+    out.fakeNames = ['Leo S.', 'Marcus', 'Aurelius', 'James logged', 'Iron Throne — 47', '47 men', 'Council Sun 7pm', '7:42am'].filter(n => bodyTxt.indexOf(n) >= 0);
+    return out;
+  });
+  console.log('CHECKS', JSON.stringify(checks, null, 1));
+  if (await p.$('.world-content[data-world="astra"]')) await p.screenshot({ path: OUT + 'e2e-' + tag + '-astra-report.png' });
+  await p.evaluate(() => { window.goTo && goTo('higher', 'hexagon'); });
+  await p.waitForTimeout(1500);
+  await p.screenshot({ path: OUT + 'e2e-' + tag + '-hexagon.png' });
+  await p.evaluate(() => { window.goTo && goTo('brotherhood', 'roll'); });
+  await p.waitForTimeout(1500);
+  await p.screenshot({ path: OUT + 'e2e-' + tag + '-brotherhood-after.png' });
   console.log('ERRORS console', JSON.stringify(cerr.slice(0, 5)), 'page', JSON.stringify(errs.slice(0, 5)));
 
   if (PROD) {
