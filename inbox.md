@@ -277,3 +277,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-10-04 16:43] ford ran — JARVIS/wiki/raw/agents/ford/2026-10-04-knight-risk-vs-uncertainty.md (turns=7, cost=$3.7337)
 [2026-10-04 17:52] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-10-04-markets-postclose.md (turns=11, cost=$1.3562)
 [2026-10-04 18:21] kenny SKIPPED — daily budget $7 hit (today: $7.62544995)
+[2026-10-04 18:27] rolls ran — JARVIS/wiki/raw/agents/rolls/2026-10-04-auctus-rollup.md (turns=10, cost=$1.2708)
