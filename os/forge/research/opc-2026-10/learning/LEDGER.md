@@ -1,6 +1,6 @@
 # OPC thesis ledger (generated 2026-10-04 by score.py; do not hand-edit)
 
-Evidence rows: 310 | rejected/duplicate lines: 0 | latest pass: 2026-10-04T02
+Evidence rows: 339 | rejected/duplicate lines: 0 | latest pass: 2026-10-04T02
 
 Quality grade = net sign of PRIMARY/FIRSTHAND + VERIFIED rows only, computed for every hypothesis. Trade/scraped rows can move Status but cannot pass a kill check. FLAG = Status and quality grade point different ways (or the grade has n<3): read the grade, not the status. firsthand = Kenneth's own operating data (repo: urls).
 
@@ -8,15 +8,15 @@ Quality grade = net sign of PRIMARY/FIRSTHAND + VERIFIED rows only, computed for
 |---|---|---|---|---|---|---|---|---|
 | H1 | YES | SUPPORTED | +4.85 | SUPPORTED (+5, n=8) |  | 8/4/4 | 0 | Solo-founded, AI-leveraged companies reach $1M+ annual revenue at a measurable base rate, not just as survivorship anecdotes. |
 | H2 |  | LEANING YES | +1.00 | LEANING YES (+1, n=7) |  | 5/4/1 | 0 | Solo founders are a growing share of new startups and do not perform worse than co-founded teams. |
-| H3 |  | LEANING YES | +0.95 | LEANING NO (-1, n=4) | DISAGREE | 9/7/5 | 0 | AI-native small teams achieve structurally higher revenue per employee (~$1M+/FTE) than SaaS benchmarks, beyond a handful of outliers. |
-| H4 |  | SUPPORTED | +5.30 | SUPPORTED (+2, n=3) |  | 13/2/3 | 2 | Distribution (an owned audience, founder-led content, or one repeatable channel), not product build, is the binding constraint on one-person companies in 2026. |
+| H3 |  | CONTRADICTED | -2.05 | CONTRADICTED (-4, n=11) |  | 10/11/7 | 7 | AI-native small teams achieve structurally higher revenue per employee (~$1M+/FTE) than SaaS benchmarks, beyond a handful of outliers. |
+| H4 |  | SUPPORTED | +9.30 | SUPPORTED (+6, n=13) |  | 18/3/7 | 12 | Distribution (an owned audience, founder-led content, or one repeatable channel), not product build, is the binding constraint on one-person companies in 2026. |
 | H5 | YES | CONTRADICTED | -6.60 | CONTRADICTED (-6, n=14) |  | 9/19/9 | 20 | A one-person AI services/consulting business (Auctus shape) can serve multiple clients concurrently with agents doing most delivery, at >=60% margin, without hiring. |
-| H6 |  | SUPPORTED | +5.50 | SUPPORTED (+4, n=12) |  | 10/1/13 | 13 | Productized offers (fixed scope, fixed price or subscription) beat bespoke hourly work for solo operators on revenue ceiling and exit value. |
+| H6 |  | SUPPORTED | +8.50 | SUPPORTED (+7, n=17) |  | 13/1/15 | 18 | Productized offers (fixed scope, fixed price or subscription) beat bespoke hourly work for solo operators on revenue ceiling and exit value. |
 | H7 |  | SUPPORTED | +4.20 | SUPPORTED (+3, n=5) |  | 9/4/7 | 0 | One-person companies are sellable: a liquid exit market exists with documented multiples, and the key-person discount is manageable. |
 | H8 |  | CONTRADICTED | -2.75 | CONTRADICTED (-2, n=32) |  | 9/11/26 | 20 | For a US (New Jersey) solo founder, the right structure is a single-member LLC, then an S-corp election once profit clears roughly $40-80k, with a holding company only once there are 2+ operating entities. |
 | H9 |  | SUPPORTED | +4.75 | SUPPORTED (+3, n=13) |  | 13/7/5 | 12 | Founder burnout and key-person risk, more than market risk, are the dominant failure modes of one-person companies. |
 | H10 |  | CONTRADICTED | -3.80 | CONTRADICTED (-3, n=4) |  | 2/8/4 | 0 | Investors increasingly fund solo founders, and the 'one-person billion-dollar company' has a credible path by ~2028. |
-| H11 |  | SUPPORTED | +6.80 | SUPPORTED (+2, n=2) | THIN | 14/3/3 | 0 | Governments and ecosystems are formalizing the OPC as a category (China's 一人公司/OPC policy push 2025-26, India's OPC legal entity, others), creating support and signal. |
+| H11 |  | SUPPORTED | +11.40 | SUPPORTED (+6, n=7) |  | 19/3/5 | 7 | Governments and ecosystems are formalizing the OPC as a category (China's 一人公司/OPC policy push 2025-26, India's OPC legal entity, others), creating support and signal. |
 | H12 |  | CONTRADICTED | -6.35 | CONTRADICTED (-3, n=19) |  | 14/23/8 | 14 | 2026 AI agent tooling can reliably run back-office functions (bookkeeping, support, sales ops, outbound, scheduling) for a solo company at under ~5 human hours/week per function. |
 | H13 |  | SUPPORTED | +2.90 | SUPPORTED (+2, n=5) |  | 7/4/3 | 0 | A full-time college student can run an OPC; time and focus, not legal or financial barriers, are the binding constraint. |
 
