@@ -280,3 +280,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-10-04 13:43] berkshire ran — JARVIS/wiki/raw/agents/berkshire/2026-10-04-founder-owners-at-fair-prices-and-mbgl-guided-onto-its-own-kill-line.md (turns=8, cost=$2.9635)
 [2026-10-04 13:50] chairman SKIPPED — daily budget $2 hit (today: $2.73373575)
 [2026-10-04 13:59] Vision→Ultron (Wire 2): postgres-row-locking-job-queues-skip-locked applies to auctus, alt-ego — consider a focused mini-audit for this class. Brief: JARVIS/wiki/raw/agents/vision/2026-10-04-postgres-row-locking-job-queues-skip-locked.md
+[2026-10-04 14:00] vision ran — JARVIS/wiki/raw/agents/vision/2026-10-04-postgres-row-locking-job-queues-skip-locked.md (turns=24, cost=$1.9256)
