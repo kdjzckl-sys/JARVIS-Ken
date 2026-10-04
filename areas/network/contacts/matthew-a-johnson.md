@@ -42,6 +42,7 @@ someone Kenneth has actually spoken to is the advocacy the `s-and-t` lane exists
 | Full name | Matthew A. Johnson | Kenneth, 2026-10-04 |
 | Current firm | UBS | Kenneth, 2026-10-04 |
 | Current seat | Convertible Bonds Trader | Kenneth, 2026-10-04 |
+| School | Williams College | Kenneth, 2026-10-04 |
 | Why them | Kenneth spoke with him on 2026-10-04: a live relationship on a UBS trading desk | Kenneth |
 | Source URL | Kenneth, in conversation (`entry: known`, no URL by design) | Kenneth |
 
@@ -66,3 +67,4 @@ Recorded from Kenneth's words only: name, seat, firm, and that they spoke on 202
 - 2026-10-04 — Conversation with Kenneth. Added to the CRM on Kenneth's instruction.
 - 2026-10-04 — Kenneth confirmed: junior, cold message converted, open offer to ask any questions. Next touch set 2026-11-01.
 - 2026-10-04 — Channel confirmed by Kenneth: LinkedIn. The thread already exists; the next touch is a reply in that thread, not a new connection note. Profile URL not yet recorded.
+- 2026-10-04 — Kenneth added: went to Williams College.

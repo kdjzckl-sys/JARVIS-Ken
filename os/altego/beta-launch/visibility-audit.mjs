@@ -181,7 +181,8 @@ for (const prof of PROFILES) {
       const id = await p.evaluate(() => (document.querySelector('.screen.active') || {}).id);
       // Loader screens auto-advance; wait them out instead of counting them as stuck.
       if (['phase1', 'phase2'].includes(id)) { await p.waitForTimeout(1000); same = 0; continue; }
-      await audit();
+      // The reveal fades in over ~5s; it is measured once, settled, as 'final' below.
+      if (id !== 'reveal' && id !== 'worlds' && id !== 'scoring-error') await audit();
       const st = await p.evaluate(DRIVE, FWD.source);
       if (st.done) break;
       const sig = JSON.stringify(st); same = sig === last ? same + 1 : 0; last = sig;
@@ -191,6 +192,16 @@ for (const prof of PROFILES) {
     }
     await p.waitForTimeout(9000);
     await audit('final');
+    // Reveal fade-ins: what state are the animations actually in?
+    const anim = await p.evaluate(() => ['.reveal-meta', '.reveal-pathway', '.reveal-cta', '#reveal-philosophy', '.reveal-essence'].map(s => {
+      const el = document.querySelector(s); if (!el) return [s, 'missing'];
+      const cs = getComputedStyle(el);
+      return [s, { opacity: cs.opacity, display: cs.display, anims: el.getAnimations().map(a => ({ name: a.animationName, state: a.playState, t: Math.round(a.currentTime || 0) })), screenActive: !!el.closest('.screen.active') }];
+    }));
+    console.log(prof.name, 'REVEAL-ANIM', JSON.stringify(anim));
+    await p.evaluate(() => { const r = document.getElementById('reveal'); if (r) r.scrollTop = r.scrollHeight; window.scrollTo(0, document.body.scrollHeight); });
+    await p.waitForTimeout(1500);
+    await p.screenshot({ path: dir + '99-reveal-bottom.png' });
   } catch (e) { console.log(prof.name, 'ERROR', e.message.slice(0, 200)); }
   await b.close();
   // collapse: kind -> unique (sel|text|detail) with the screens it appeared on
