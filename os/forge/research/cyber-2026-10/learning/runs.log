@@ -11,3 +11,5 @@
 2026-10-04T01:34:07-04:00 pass T07 merged: 41 rows (vision, CRA+CI/CD teardown); ENISA SRP FAQ no-API + ArmorCode CRA (2026-06-17) spot-checked OK; H16/H17 registered
 2026-10-04T02:20:34-04:00 merge: files=['inbox-T08.jsonl'] added=20 held=0 rejected=0
 2026-10-04T02:20:35-04:00 pass T08 merged: 20 rows (vision, CRA sizing/exit); CVD Portal tiers spot-checked OK; IA EUR630x615272 arithmetic reconciles, PDF not re-read by ANVIL; H18 registered
+2026-10-04T02:40:45-04:00 merge: files=['inbox-T09.jsonl'] added=22 held=0 rejected=0
+2026-10-04T02:40:46-04:00 pass T09 merged: 22 rows (vision, distribution-first); CertifID-Closinglock 2026-10-01 spot-checked OK; $5M Lloyd's per-file cover not on CertifID homepage, unverified by ANVIL; H19 registered

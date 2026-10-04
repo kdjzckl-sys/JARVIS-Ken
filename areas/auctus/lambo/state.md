@@ -1355,3 +1355,41 @@ Blue Wolf, Stone-Goff, Atlantic Westchester, The Agency Rutherford, O'Neill Logi
 2. **Brown Harris Stevens NJ - Hoboken** (log 2026-10-02) — fragment: "10-02 dispatch: next_touch refreshed to today; call Richard Woodhold 551-655-4130 after 1pm — send proposal (built 09-02, pain=lead gen) or log close-lost. 3d overdue from 09-29." Real state change: next_touch refreshed; today is the explicit deadline for this deal.
 - 2026-10-04 00:32 | [Context from inbox/routed/2026-10-04-lambo-call-sheet.md]
 # Routed by JARVIS on | slug: context-from-inboxrouted2026-10-04-lambo-call-sh
+
+---
+## 2026-10-04 | Daily sweep (lambo autonomous)
+
+_Board regenerated: 1282 deals — Sourced 1035, Contacted 244, Meeting 2, Lost 1. Active (workable): 246. 0 closed-won deals._
+
+**Overdue follow-ups** — Thresholds: Meeting >0d past next_touch = overdue (stage weight 3×); Contacted >0d past next_touch = overdue (stage weight 1×). Both meeting-stage deals have next_touch = 2026-10-05 (NOT overdue today — Kenneth pushed both to Monday). All overdue are contacted. Top 10 by score (days overdue × stage weight):
+
+1. **Blue Wolf Capital Partners LLC** — contacted (1×), next_touch 2026-08-28, **37d overdue**. (212) 488-1340. Phone-only; no reply since 08-28 voicemail. → **STALE CALLBACK (12+ sweeps): log terminal outcome.** No alternative channel.
+2. **Stone-Goff Partners** — contacted (1×), next_touch 2026-08-28, **37d overdue**. dave@stonegoff.com / 215-805-7634. Cruise draft queued 09-28 (6d, no reply logged). → **STALE CALLBACK (12+ sweeps):** email channel active but silent — log terminal.
+3. **Atlantic Westchester, Inc.** — contacted (1×), next_touch 2026-08-28, **37d overdue**. info@atlanticwestchester.com / (914) 666-2268. Cruise draft queued 09-10 (24d, no reply). → **STALE CALLBACK (12+ sweeps): log terminal outcome.**
+4. **The Agency Rutherford** — contacted (1×, intent 39), next_touch 2026-08-30, **35d overdue**. (201) 939-7500 / justinassociates@theagencyre.com. No email channel ever opened. → **STALE CALLBACK (12+ sweeps):** intent 39 = one cruise draft before closing.
+5. **O'Neill Logistics** — contacted (1×), next_touch 2026-08-31, **34d overdue**. sreilly@oneilllogistics.com. Cruise draft queued 09-28 (6d, no reply). → **STALE CALLBACK (12+ sweeps):** email active; monitor.
+6. **MidCap Advisors, LLC** — contacted (1×), next_touch 2026-08-31, **34d overdue**. douglas.hendrickson@midcapadvisors.com / 212-722-6547. Cruise draft queued 09-28 (6d, no reply). → **STALE CALLBACK (12+ sweeps):** email active; monitor.
+7. **CSG Partners, LLC** — contacted (1×), next_touch 2026-09-01, **33d overdue**. pfallon@csgpartners.com / (646) 867-2783. Cruise draft queued 09-28 (6d, no reply). → **STALE CALLBACK (12+ sweeps):** email active; monitor.
+8. **Levitt-Fuirst Associates, Ltd.** — contacted (1×), next_touch 2026-09-01, **33d overdue**. 914-457-4200. Phone-only; no reply since 08-28 voicemail. → **STALE CALLBACK (12+ sweeps): log terminal outcome.** No alternative channel.
+9. **Thalle Industries, Inc.** — contacted (1×), next_touch 2026-09-01, **33d overdue**. (845) 896-5156. No email on file. No interaction since initial contact.
+10. **Ed Ryan Real Estate Group** — contacted HOT (score 89, fit 44 / intent 45), next_touch 2026-09-22, **12d overdue**. 631-647-4100. Navigate past Paige Ryan to signing DM; qualify budget + timeline. Apex sent 09-01, no reply (33d). Not in stale tier — worth a direct call.
+
+Also overdue outside top 10: Clarion Capital (32d), Tompkins Excavating (32d), Murphy Brothers Contracting (32d), Thompson & Bender (31d), Garnett Station Partners (31d), A Neumann & Associates (31d), Librett Real Estate Group (26d), KeyVest LLC (26d).
+
+**Stale callback tier (12+ consecutive sweeps — decide required, not more calls):**
+Blue Wolf, Stone-Goff, Atlantic Westchester, The Agency Rutherford, O'Neill Logistics, MidCap Advisors, CSG Partners, Levitt-Fuirst. Appeared unchanged in every sweep 09-13 through 10-04. Phone-exhausted / no-email-reply cohort (Blue Wolf, Atlantic Westchester, Levitt-Fuirst): log terminal. Email-active cohort (Stone-Goff, O'Neill, MidCap, CSG): 6d since send, no reply — log terminal unless a reply arrives. Agency Rutherford (intent 39): one cruise draft to justinassociates@theagencyre.com before closing.
+
+**Stale deals** — Thresholds applied: Meeting >7d no logged outcome = stale; Contacted warm/hot >14d no activity = stale; Contacted cold >21d no activity = stale. Sourced backlog not tracked.
+
+- **Meeting (2, both explicitly deferred to 2026-10-05 by Kenneth today):** EFK Group — 32d since 09-02 meeting with Randy Morales; next_touch = 2026-10-05 (design-partner install offer). Brown Harris Stevens NJ - Hoboken — 45d since warm convo 08-20; proposal built, never sent; next_touch = 2026-10-05 (ask for Maria directly). Both out of today's window.
+- **Contacted stale (no-next_touch cohort), top by score:**
+  - **All Island Property Options** — HOT intent 32 (fit 44), **46d stale** (last touch 08-19). jason@rentaloptionsmgmt.com / 631-565-7899.
+  - **Blue Island Homes** — warm (fit 50 / intent 16), **46d stale** (last touch 08-19). (646) 678-2875.
+  - **Mission Realty** — warm (fit 40 / intent 20), **46d stale** (last touch 08-19). info@myrealestatemission.com / 201-359-5843.
+  - **June-30 wave cluster** (Platinum Forbes, Hauss & Dwell, Coldwell Banker Hoboken, MIG Real Estate, RHO Residential, CORE Real Estate, Hudson Digs) — **96d stale**, no next_touch on any.
+  - Board flags 216 more stale active deals (up to 96d). Structural gap unchanged — follow-up booking is the lever.
+
+**Signal changes (since 2026-10-02 sweep — log entries dated 2026-10-04):**
+
+1. **EFK Group** (10-04, Kenneth via JARVIS) — fragment: "pushed to Mon 2026-10-05 AM. Lead with the design-partner install offer (fixed-scope install + monthly run fee, reduced price for an ROI case study)." Kenneth changed the pitch angle and deferred the call. next_touch updated to 2026-10-05.
+2. **Brown Harris Stevens NJ - Hoboken** (10-04, Kenneth via JARVIS) — fragment: "pushed to Mon 2026-10-05 AM. Call back and ask for Maria directly." Contact shifted away from Richard Woodhold to Maria (the original target). next_touch updated to 2026-10-05.
