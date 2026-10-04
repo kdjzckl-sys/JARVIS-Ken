@@ -167,3 +167,6 @@ line directly under a run line that starts with `- YYYY-MM-DD`.
 <!-- packet-count: 2 -->
 - 2026-10-02 16:38 | sourced 1 (Cubist IAP, watch 46) / packets 1 built (Kleiner Perkins) + 1 corrected (Blackstone) / submitted 0 | slug: hunter-daily
 <!-- packet-count: 1 -->
+- 2026-10-04 16:24 | sourced 0 / packets 0 / submitted 0 | slug: hunter-daily
+<!-- packet-count: 0 -->
+  (2 leads logged unverified/score 0: BofA Campus Insight Forum, Macquarie Insight Days; Goldman apply-URL 404 = logged-out Avature, not demoted)

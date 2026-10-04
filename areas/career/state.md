@@ -1,14 +1,14 @@
 ---
 area: career
 owner: hunter
-last_pass: 2026-10-02
-last_verified: 2026-10-02
-next_pass: 2026-10-03
+last_pass: 2026-10-04
+last_verified: 2026-10-04
+next_pass: 2026-10-05
 board_status: live
-roles_total: 134
+roles_total: 138
 queue_live: 5
 queue_method: bin/career/queue_query.py --check PASS 2026-10-02; bin/career/undated.py --check PASS (19 roles).
-sweep_status: 2026-10-02 - sweep.py read first (1 net-new lead filed as watch 46; 3 URL drift resolved; Bain REVIEW held with reason). All 6 dated open roles re-verified first-party, dates unchanged. Point72 case comp closed. 1 packet built (Kleiner Perkins, fresh-context reviewed), 1 packet corrected (Blackstone).
+sweep_status: 2026-10-04 15:55 sweep read first (fresh, dated today). 1 net-new = Stripe Data Analyst gh 8194291, ALREADY on board as watch (class-blocked). Drift - Goldman Avature 404 = logged-out portal status, program page still says closes 10-04 11:59pm ET, NOT demoted; Future Founders 403 = bot wall, 200 with browser UA, still watch. All 6 dated open roles re-verified first-party, unchanged. 2 leads filed unverified (BofA, Macquarie). 0 packets built.
 ---
 
 # Career - opportunity board
@@ -19,9 +19,9 @@ Hunter owns openings. Extro owns people. `belfort` owns interview prep once some
 
 # 0. THE ONLY NUMBER THAT MATTERS: **0 SUBMITTED**
 
-**32 packets in review - 0 approved - 0 submitted - 18 passes.**
+**31 packets in review (drafts.py 2026-10-04) - 0 approved - 0 submitted - 19 passes.**
 
-**Goldman closes Sunday 2026-10-04 (2 days).** Bain 3, Deutsche Bank 5, Blackstone 7, NEA 14. All five
+**Goldman closes TONIGHT, 2026-10-04 11:59pm ET (0 days).** Bain 1, Deutsche Bank 3, Blackstone 5, NEA 12, PGIM Credit 15 (next in). All five
 live items close inside 14 days. Clearing them takes about 2 hours, 45 minutes of which is
 Blackstone's timed assessments.
 
@@ -41,12 +41,18 @@ Blackstone's timed assessments.
 | `watch` | **48** | +1 (Cubist micro-intern) |
 | `killed` | **26** | - |
 | `closed` | **21** | +1 (Point72 case comp) |
-| `unverified` | 2 | - |
+| `unverified` | 4 | +2 (BofA Campus Insight Forum, Macquarie Insight Days - both unreadable first-party, score 0) |
 | `applied` | 1 | (Jane Street Bridge, a notification signup) |
 
 **134 role files. 1 net-new this pass (sweep lead, watch, not packet-eligible).**
 
-## By lane, net of this pass
+## By lane, net of this pass (2026-10-04)
+- **s-and-t (sophomore wave):** swept the bulge brackets the board had never touched. BofA's Campus Insight Forum (Fall 2026)
+  exists on BofA's own domain, but the page will not render to an agent. A search snippet puts its deadline at 08-21, which
+  would mean it is already closed. Macquarie's 2026 Insight Days NY requisition 404s. Both are `unverified` with score 0.
+  Jefferies' Class of 2029 Global Markets Insight Day (the class-of-2028 edition closed 11-30-2025) has **no first-party
+  posting found yet**. Watch for it in November. Wells Fargo / UBS: nothing surfaced.
+- Every other lane: no change from 10-02 (below).
 - **s-and-t:** Nothing new. The live S&T work is Goldman (10-04), Deutsche Bank (10-07), and the undated
   SIG/Garda/Lazard packets. PGIM Credit (87, 10-19) is the next seat into the queue. Citi, T. Rowe and
   Verition are still `drafted-stale` (they cite the Stillman Exchange, which the attached page no longer carries).

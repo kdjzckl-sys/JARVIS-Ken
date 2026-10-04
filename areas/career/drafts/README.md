@@ -50,6 +50,8 @@ These are not a debt. They are tracked, deadline-monitored, and deliberately un-
 - Federal Reserve Bank of Richmond - Federal Reserve Summer Business 2027 Internship (R-000003319 (score 69, eligible yes, closes rolling) - `areas/career/roles/richmond-fed-summer-2027-internships.md`
 - Stryker - Summer 2027 Internship - Finance - New Jersey (score 65, eligible yes, closes none) - `areas/career/roles/stryker-finance-intern-nj-2027.md`
 - Citi (Citigroup Global Markets Inc.) - Markets - Sales and Trading, Summer Analyst, New York City - (score 46, eligible no, closes none) - `areas/career/roles/citi-markets-sales-trading-summer-analyst-2027.md`
+- Bank of America - Bank of America Campus Insight Forum: The Power to Lead - Fa (score 0, eligible unclear, closes none) - `areas/career/roles/bank-of-america-campus-insight-forum-power-to-lead-fall-2026.md`
+- Macquarie Group - 2026 Macquarie Insight Days - New York (score 0, eligible unclear, closes none) - `areas/career/roles/macquarie-insight-days-new-york-2026.md`
 - Nomura Holdings, Inc. (Nomura Americas) - Explore Nomura Freshman & Sophomore Program (score 0, eligible unclear, closes none) - `areas/career/roles/nomura-explore-freshman-sophomore.md`
 
 ## Retired drafts (this run produced no draft: role closed, OR its packet was withdrawn)

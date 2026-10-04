@@ -193,3 +193,4 @@ to the October instance.
 - 2026-09-30 - re-verified: events feed still lists session uTnVHqbf3dEnDrzaHzD28A; registration link HTTP 200.
 - 2026-10-01 — re-verified DB events feed (event_id 8566, shown_externally true, session 2026-10-08 16:00-17:00 virtual): "Registration Deadline: 11:59pm EST, October 7th, 2026". Registration link db.recsolu.com/app/collect/event/uTnVHqbf3dEnDrzaHzD28A HTTP 200. Unchanged. 6 days.
 - 2026-10-02 - events feed re-verified: "11:59pm EST, October 7th, 2026" for the 10-08 session; Nov 9 and Dec 9 deadlines unchanged.
+- 2026-10-04 - re-verified DB events feed: register URL uTnVHqbf3dEnDrzaHzD28A still listed, session 2026-10-08 16:00 ET; next instance 2026-11-10. Registration closes 2026-10-07 (3 days).

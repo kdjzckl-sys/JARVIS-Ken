@@ -43,6 +43,12 @@ Bain's own page ("Monday, October 5th at 11:59pm PST"), Deutsche Bank events fee
 session 2026-10-08 16:00 ET), Blackstone Workday req 45140 (canApply true), NEA home + FAQ
 ("Friday, October 16 at 11:59pm PT").
 
+**Afternoon re-check (after the 15:55 sweep), all five unchanged again.** The sweep flagged Goldman's Avature
+link as 404. That is the portal's status code for a logged-out visitor: it still serves the candidate shell,
+and goldmansachs.com (raw HTML, HTTP 200) still says "will close on Sunday, October 4 at 11:59pm ET" with
+Apply Now pointing at the same projectId=26455. **Goldman is live until 11:59pm ET tonight.** If the link
+misbehaves in your browser, click Apply Now on the program page instead.
+
 ---
 
 # OUT OF THE QUEUE TODAY
@@ -61,6 +67,10 @@ Did you apply to any of them?
 **Nothing, on purpose.** 32 packets in review, 0 submitted. The 3 net-new sweep leads are filed below
 the packet line (Affirm x2 watch, Stripe already on board class-blocked). Building more inventory while
 Goldman closes unsubmitted is the failure this system exists to prevent.
+
+Afternoon pass: still nothing built. Two sophomore-wave S&T leads filed `unverified`, score 0, neither
+first-party readable: **BofA Campus Insight Forum (Fall 2026)**, where a search snippet says it closed 08-21,
+and **Macquarie 2026 Insight Days NY**, where the requisition 404s. Neither touches this queue.
 
 ---
 
