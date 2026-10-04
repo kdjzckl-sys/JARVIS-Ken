@@ -68,7 +68,7 @@ try {
   await p.fill('#rawPlaceText', 'New York');
   await p.waitForSelector('#birthplace-results .geo-item', { timeout: 15000 });
   await p.click('#birthplace-results .geo-item');
-  await p.click('text=Compute My Field'); await p.waitForTimeout(1500);
+  await p.click('text=See My Chart'); await p.waitForTimeout(1500);
 
   // Generic driver: fill what is visible, pick a choice, press the forward button.
   const FWD = /^(begin|continue|next|submit|confirm|reveal|see|finish|done|i'?m ready|start|enter|proceed|lock|save|that'?s me|yes|compute|calculate|initiate|show|open|go|accept|keep|this is|it fits|correct|onward)/i;
