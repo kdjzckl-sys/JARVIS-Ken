@@ -1,0 +1,718 @@
+{
+ "android-360x740": {
+  "screens": 4,
+  "issues": {
+   "tiny | div.brand-tagline | KNOW YOURSELF · BUILD YOURSELF · PROVE YOURSELF | 11px": [
+    "entry"
+   ],
+   "tiny | div.entry-meta | ABOUT 20 MINUTES | 10px": [
+    "entry"
+   ],
+   "tiny | div.q-counter | ORIGIN INTAKE · PHASE 1 | 11px": [
+    "intake"
+   ],
+   "tiny | span | FULL NAME | 11px": [
+    "intake"
+   ],
+   "tiny | span | DATE OF BIRTH | 11px": [
+    "intake"
+   ],
+   "tiny | span | TIME OF BIRTH (24H) | 11px": [
+    "intake"
+   ],
+   "tiny | span | TIME CONFIDENCE | 11px": [
+    "intake"
+   ],
+   "tiny | span | BIRTHPLACE (CITY, COUNTRY) | 11px": [
+    "intake"
+   ],
+   "tiny | div.geo-hint | Pick your city from the list. We use its exact coordinates and time zo | 11px": [
+    "intake"
+   ],
+   "tiny | span | GENDER | 11px": [
+    "intake"
+   ],
+   "tiny | div.entry-meta | SAVED PRIVATELY TO YOUR ACCOUNT | 10px": [
+    "intake"
+   ],
+   "inputzoom | input |  | 15px": [
+    "intake"
+   ],
+   "inputzoom | select | Exact (from records) Approximate Unknown | 15px": [
+    "intake"
+   ],
+   "inputzoom | input#rawPlaceText | Start typing a city… | 15px": [
+    "intake"
+   ],
+   "inputzoom | select | Select Male Female Non-binary Other / prefer not to say | 15px": [
+    "intake"
+   ],
+   "tiny | span.geo-item-name | NEW YORK, NEW YORK, UNITED STATES | 11px": [
+    "intake"
+   ],
+   "tiny | span.geo-item-tz | AMERICA/NEW_YORK | 11px": [
+    "intake"
+   ],
+   "tiny | span.geo-item-name | YORK, NEBRASKA, UNITED STATES | 11px": [
+    "intake"
+   ],
+   "tiny | span.geo-item-tz | AMERICA/CHICAGO | 11px": [
+    "intake"
+   ],
+   "tiny | span.geo-item-name | FLORENCE, INDIANA, UNITED STATES | 11px": [
+    "intake"
+   ],
+   "tiny | span.geo-item-tz | AMERICA/INDIANA/VEVAY | 11px": [
+    "intake"
+   ],
+   "tiny | span.geo-item-name | NEW YORK, ENGLAND, UNITED KINGDOM | 11px": [
+    "intake"
+   ],
+   "tiny | span.geo-item-tz | EUROPE/LONDON | 11px": [
+    "intake"
+   ],
+   "tiny | span.geo-item-name | NEW YORK, SAINT ANN PARISH, JAMAICA | 11px": [
+    "intake"
+   ],
+   "tiny | span.geo-item-tz | AMERICA/JAMAICA | 11px": [
+    "intake"
+   ],
+   "inputzoom | input | Test User | 15px": [
+    "intake"
+   ],
+   "inputzoom | input | 2006-06-15 | 15px": [
+    "intake"
+   ],
+   "inputzoom | input | 14:30 | 15px": [
+    "intake"
+   ],
+   "inputzoom | input#rawPlaceText | New York | 15px": [
+    "intake"
+   ],
+   "fwd | button.begin-btn | SEE MY CHART | covered by button.geo-item": [
+    "intake"
+   ],
+   "tiny | div.phase1-reveal-eyebrow | YOUR ORIGIN REPORT | 10px": [
+    "phase1-reveal"
+   ],
+   "tiny | div#p1r-confidence | CHART SOURCE: CALCULATED FROM REAL PLANETARY POSITIONS · SIDEREAL / WH | 11px": [
+    "phase1-reveal"
+   ],
+   "tiny | span#p1r-source | CALCULATED FROM REAL PLANETARY POSITIONS · SIDEREAL / WHOLE SIGN | 11px": [
+    "phase1-reveal"
+   ],
+   "tiny | span#p1r-conf-asc | MEDIUM | 11px": [
+    "phase1-reveal"
+   ],
+   "tiny | div.p1r-arch-eyebrow | YOUR EMERGING PATTERN | 10px": [
+    "phase1-reveal"
+   ],
+   "tiny | div.ctr-eyebrow | YOUR CHART | 10px": [
+    "phase1-reveal"
+   ],
+   "tiny | strong | STRENGTHS | 10px": [
+    "phase1-reveal"
+   ],
+   "tiny | strong | RISKS | 10px": [
+    "phase1-reveal"
+   ],
+   "tiny | strong | RECOMMENDED ACTIONS | 10px": [
+    "phase1-reveal"
+   ],
+   "tiny | div.ctr-source | Based on: House 10 · Gemini · sun · House 10 · Gemini · mercury · Hous | 10px": [
+    "phase1-reveal"
+   ],
+   "contrast | div.ctr-source | Based on: House 10 · Gemini · sun · House 10 · Gemini · mercury · Hous | 3.60:1 at 10px": [
+    "phase1-reveal"
+   ],
+   "tiny | span.ctr-confidence-label | HOW ACCURATE IS THIS? | 10px": [
+    "phase1-reveal"
+   ],
+   "tiny | button.ctr-confidence-btn | VERY ACCURATE | 11px": [
+    "phase1-reveal"
+   ],
+   "tiny | button.ctr-confidence-btn | MOSTLY ACCURATE | 11px": [
+    "phase1-reveal"
+   ],
+   "tiny | button.ctr-confidence-btn | SOMEWHAT ACCURATE | 11px": [
+    "phase1-reveal"
+   ],
+   "tiny | button.ctr-confidence-btn | NOT ACCURATE | 11px": [
+    "phase1-reveal"
+   ],
+   "contrast | div.ctr-eyebrow | YOUR CHART | 4.38:1 at 10px": [
+    "phase1-reveal"
+   ],
+   "contrast | div.ctr-translation | \"You are not here to be flashy. You are here to become formidable.\" | 4.24:1 at 14px": [
+    "phase1-reveal"
+   ],
+   "contrast | strong | STRENGTHS | 4.38:1 at 10px": [
+    "phase1-reveal"
+   ],
+   "contrast | strong | RISKS | 4.38:1 at 10px": [
+    "phase1-reveal"
+   ],
+   "contrast | strong | RECOMMENDED ACTIONS | 4.38:1 at 10px": [
+    "phase1-reveal"
+   ],
+   "tiny | div.ctr-source | Based on: House 1 · Virgo · ascendant · House 1 · Virgo · detachment p | 10px": [
+    "phase1-reveal"
+   ],
+   "contrast | div.ctr-source | Based on: House 1 · Virgo · ascendant · House 1 · Virgo · detachment p | 2.59:1 at 10px": [
+    "phase1-reveal"
+   ],
+   "contrast | div.ctr-translation | \"Your money follows your clarity. Sharpen the thinking, ship the outpu | 4.24:1 at 14px": [
+    "phase1-reveal"
+   ],
+   "tiny | div.ctr-source | Based on: House 11 · Cancer · mars · House 2 · Libra · jupiter | 10px": [
+    "phase1-reveal"
+   ],
+   "contrast | div.ctr-source | Based on: House 11 · Cancer · mars · House 2 · Libra · jupiter | 2.59:1 at 10px": [
+    "phase1-reveal"
+   ],
+   "tiny | button#p1r-expand-btn | VIEW FULL ORIGIN REPORT | 10px": [
+    "phase1-reveal"
+   ],
+   "tiny | span | YOUR ANSWERS HERE SHAPE THE NEXT STEP | 11px": [
+    "phase1-reveal"
+   ]
+  }
+ },
+ "iphoneSE-375x667": {
+  "screens": 4,
+  "issues": {
+   "tiny | div.brand-tagline | KNOW YOURSELF · BUILD YOURSELF · PROVE YOURSELF | 11px": [
+    "entry"
+   ],
+   "tiny | div.entry-meta | ABOUT 20 MINUTES | 10px": [
+    "entry"
+   ],
+   "tiny | div.q-counter | ORIGIN INTAKE · PHASE 1 | 11px": [
+    "intake"
+   ],
+   "tiny | span | FULL NAME | 11px": [
+    "intake"
+   ],
+   "tiny | span | DATE OF BIRTH | 11px": [
+    "intake"
+   ],
+   "tiny | span | TIME OF BIRTH (24H) | 11px": [
+    "intake"
+   ],
+   "tiny | span | TIME CONFIDENCE | 11px": [
+    "intake"
+   ],
+   "tiny | span | BIRTHPLACE (CITY, COUNTRY) | 11px": [
+    "intake"
+   ],
+   "tiny | div.geo-hint | Pick your city from the list. We use its exact coordinates and time zo | 11px": [
+    "intake"
+   ],
+   "tiny | span | GENDER | 11px": [
+    "intake"
+   ],
+   "tiny | div.entry-meta | SAVED PRIVATELY TO YOUR ACCOUNT | 10px": [
+    "intake"
+   ],
+   "inputzoom | input |  | 15px": [
+    "intake"
+   ],
+   "inputzoom | select | Exact (from records) Approximate Unknown | 15px": [
+    "intake"
+   ],
+   "inputzoom | input#rawPlaceText | Start typing a city… | 15px": [
+    "intake"
+   ],
+   "inputzoom | select | Select Male Female Non-binary Other / prefer not to say | 15px": [
+    "intake"
+   ],
+   "tiny | span.geo-item-name | NEW YORK, NEW YORK, UNITED STATES | 11px": [
+    "intake"
+   ],
+   "tiny | span.geo-item-tz | AMERICA/NEW_YORK | 11px": [
+    "intake"
+   ],
+   "tiny | span.geo-item-name | YORK, NEBRASKA, UNITED STATES | 11px": [
+    "intake"
+   ],
+   "tiny | span.geo-item-tz | AMERICA/CHICAGO | 11px": [
+    "intake"
+   ],
+   "tiny | span.geo-item-name | FLORENCE, INDIANA, UNITED STATES | 11px": [
+    "intake"
+   ],
+   "tiny | span.geo-item-tz | AMERICA/INDIANA/VEVAY | 11px": [
+    "intake"
+   ],
+   "tiny | span.geo-item-name | NEW YORK, ENGLAND, UNITED KINGDOM | 11px": [
+    "intake"
+   ],
+   "tiny | span.geo-item-tz | EUROPE/LONDON | 11px": [
+    "intake"
+   ],
+   "tiny | span.geo-item-name | NEW YORK, SAINT ANN PARISH, JAMAICA | 11px": [
+    "intake"
+   ],
+   "tiny | span.geo-item-tz | AMERICA/JAMAICA | 11px": [
+    "intake"
+   ],
+   "inputzoom | input | Test User | 15px": [
+    "intake"
+   ],
+   "inputzoom | input | 2006-06-15 | 15px": [
+    "intake"
+   ],
+   "inputzoom | input | 14:30 | 15px": [
+    "intake"
+   ],
+   "inputzoom | input#rawPlaceText | New York | 15px": [
+    "intake"
+   ],
+   "fwd | button.begin-btn | SEE MY CHART | covered by button.geo-item": [
+    "intake"
+   ],
+   "tiny | div.phase1-reveal-eyebrow | YOUR ORIGIN REPORT | 10px": [
+    "phase1-reveal"
+   ],
+   "tiny | div#p1r-confidence | CHART SOURCE: CALCULATED FROM REAL PLANETARY POSITIONS · SIDEREAL / WH | 11px": [
+    "phase1-reveal"
+   ],
+   "tiny | span#p1r-source | CALCULATED FROM REAL PLANETARY POSITIONS · SIDEREAL / WHOLE SIGN | 11px": [
+    "phase1-reveal"
+   ],
+   "tiny | span#p1r-conf-asc | MEDIUM | 11px": [
+    "phase1-reveal"
+   ],
+   "tiny | div.p1r-arch-eyebrow | YOUR EMERGING PATTERN | 10px": [
+    "phase1-reveal"
+   ],
+   "tiny | div.ctr-eyebrow | YOUR CHART | 10px": [
+    "phase1-reveal"
+   ],
+   "tiny | strong | STRENGTHS | 10px": [
+    "phase1-reveal"
+   ],
+   "tiny | strong | RISKS | 10px": [
+    "phase1-reveal"
+   ],
+   "tiny | strong | RECOMMENDED ACTIONS | 10px": [
+    "phase1-reveal"
+   ],
+   "tiny | div.ctr-source | Based on: House 10 · Gemini · sun · House 10 · Gemini · mercury · Hous | 10px": [
+    "phase1-reveal"
+   ],
+   "contrast | div.ctr-source | Based on: House 10 · Gemini · sun · House 10 · Gemini · mercury · Hous | 3.60:1 at 10px": [
+    "phase1-reveal"
+   ],
+   "tiny | span.ctr-confidence-label | HOW ACCURATE IS THIS? | 10px": [
+    "phase1-reveal"
+   ],
+   "tiny | button.ctr-confidence-btn | VERY ACCURATE | 11px": [
+    "phase1-reveal"
+   ],
+   "tiny | button.ctr-confidence-btn | MOSTLY ACCURATE | 11px": [
+    "phase1-reveal"
+   ],
+   "tiny | button.ctr-confidence-btn | SOMEWHAT ACCURATE | 11px": [
+    "phase1-reveal"
+   ],
+   "tiny | button.ctr-confidence-btn | NOT ACCURATE | 11px": [
+    "phase1-reveal"
+   ],
+   "contrast | div.ctr-eyebrow | YOUR CHART | 4.38:1 at 10px": [
+    "phase1-reveal"
+   ],
+   "contrast | div.ctr-translation | \"You are not here to be flashy. You are here to become formidable.\" | 4.24:1 at 14px": [
+    "phase1-reveal"
+   ],
+   "contrast | strong | STRENGTHS | 4.38:1 at 10px": [
+    "phase1-reveal"
+   ],
+   "contrast | strong | RISKS | 4.38:1 at 10px": [
+    "phase1-reveal"
+   ],
+   "contrast | strong | RECOMMENDED ACTIONS | 4.38:1 at 10px": [
+    "phase1-reveal"
+   ],
+   "tiny | div.ctr-source | Based on: House 1 · Virgo · ascendant · House 1 · Virgo · detachment p | 10px": [
+    "phase1-reveal"
+   ],
+   "contrast | div.ctr-source | Based on: House 1 · Virgo · ascendant · House 1 · Virgo · detachment p | 2.59:1 at 10px": [
+    "phase1-reveal"
+   ],
+   "contrast | div.ctr-translation | \"Your money follows your clarity. Sharpen the thinking, ship the outpu | 4.24:1 at 14px": [
+    "phase1-reveal"
+   ],
+   "tiny | div.ctr-source | Based on: House 11 · Cancer · mars · House 2 · Libra · jupiter | 10px": [
+    "phase1-reveal"
+   ],
+   "contrast | div.ctr-source | Based on: House 11 · Cancer · mars · House 2 · Libra · jupiter | 2.59:1 at 10px": [
+    "phase1-reveal"
+   ],
+   "tiny | button#p1r-expand-btn | VIEW FULL ORIGIN REPORT | 10px": [
+    "phase1-reveal"
+   ],
+   "tiny | span | YOUR ANSWERS HERE SHAPE THE NEXT STEP | 11px": [
+    "phase1-reveal"
+   ]
+  }
+ },
+ "phone-414x896": {
+  "screens": 4,
+  "issues": {
+   "tiny | div.brand-tagline | KNOW YOURSELF · BUILD YOURSELF · PROVE YOURSELF | 11px": [
+    "entry"
+   ],
+   "tiny | div.entry-meta | ABOUT 20 MINUTES | 10px": [
+    "entry"
+   ],
+   "tiny | div.q-counter | ORIGIN INTAKE · PHASE 1 | 11px": [
+    "intake"
+   ],
+   "tiny | span | FULL NAME | 11px": [
+    "intake"
+   ],
+   "tiny | span | DATE OF BIRTH | 11px": [
+    "intake"
+   ],
+   "tiny | span | TIME OF BIRTH (24H) | 11px": [
+    "intake"
+   ],
+   "tiny | span | TIME CONFIDENCE | 11px": [
+    "intake"
+   ],
+   "tiny | span | BIRTHPLACE (CITY, COUNTRY) | 11px": [
+    "intake"
+   ],
+   "tiny | div.geo-hint | Pick your city from the list. We use its exact coordinates and time zo | 11px": [
+    "intake"
+   ],
+   "tiny | span | GENDER | 11px": [
+    "intake"
+   ],
+   "tiny | div.entry-meta | SAVED PRIVATELY TO YOUR ACCOUNT | 10px": [
+    "intake"
+   ],
+   "inputzoom | input |  | 15px": [
+    "intake"
+   ],
+   "inputzoom | select | Exact (from records) Approximate Unknown | 15px": [
+    "intake"
+   ],
+   "inputzoom | input#rawPlaceText | Start typing a city… | 15px": [
+    "intake"
+   ],
+   "inputzoom | select | Select Male Female Non-binary Other / prefer not to say | 15px": [
+    "intake"
+   ],
+   "tiny | span.geo-item-name | NEW YORK, NEW YORK, UNITED STATES | 11px": [
+    "intake"
+   ],
+   "tiny | span.geo-item-tz | AMERICA/NEW_YORK | 11px": [
+    "intake"
+   ],
+   "tiny | span.geo-item-name | YORK, NEBRASKA, UNITED STATES | 11px": [
+    "intake"
+   ],
+   "tiny | span.geo-item-tz | AMERICA/CHICAGO | 11px": [
+    "intake"
+   ],
+   "tiny | span.geo-item-name | FLORENCE, INDIANA, UNITED STATES | 11px": [
+    "intake"
+   ],
+   "tiny | span.geo-item-tz | AMERICA/INDIANA/VEVAY | 11px": [
+    "intake"
+   ],
+   "tiny | span.geo-item-name | NEW YORK, ENGLAND, UNITED KINGDOM | 11px": [
+    "intake"
+   ],
+   "tiny | span.geo-item-tz | EUROPE/LONDON | 11px": [
+    "intake"
+   ],
+   "tiny | span.geo-item-name | NEW YORK, SAINT ANN PARISH, JAMAICA | 11px": [
+    "intake"
+   ],
+   "tiny | span.geo-item-tz | AMERICA/JAMAICA | 11px": [
+    "intake"
+   ],
+   "inputzoom | input | Test User | 15px": [
+    "intake"
+   ],
+   "inputzoom | input | 2006-06-15 | 15px": [
+    "intake"
+   ],
+   "inputzoom | input | 14:30 | 15px": [
+    "intake"
+   ],
+   "inputzoom | input#rawPlaceText | New York | 15px": [
+    "intake"
+   ],
+   "fwd | button.begin-btn | SEE MY CHART | covered by span.geo-item-name": [
+    "intake"
+   ],
+   "tiny | div.phase1-reveal-eyebrow | YOUR ORIGIN REPORT | 10px": [
+    "phase1-reveal"
+   ],
+   "tiny | div#p1r-confidence | CHART SOURCE: CALCULATED FROM REAL PLANETARY POSITIONS · SIDEREAL / WH | 11px": [
+    "phase1-reveal"
+   ],
+   "tiny | span#p1r-source | CALCULATED FROM REAL PLANETARY POSITIONS · SIDEREAL / WHOLE SIGN | 11px": [
+    "phase1-reveal"
+   ],
+   "tiny | span#p1r-conf-asc | MEDIUM | 11px": [
+    "phase1-reveal"
+   ],
+   "tiny | div.p1r-arch-eyebrow | YOUR EMERGING PATTERN | 10px": [
+    "phase1-reveal"
+   ],
+   "tiny | div.ctr-eyebrow | YOUR CHART | 10px": [
+    "phase1-reveal"
+   ],
+   "tiny | strong | STRENGTHS | 10px": [
+    "phase1-reveal"
+   ],
+   "tiny | strong | RISKS | 10px": [
+    "phase1-reveal"
+   ],
+   "tiny | strong | RECOMMENDED ACTIONS | 10px": [
+    "phase1-reveal"
+   ],
+   "tiny | div.ctr-source | Based on: House 10 · Gemini · sun · House 10 · Gemini · mercury · Hous | 10px": [
+    "phase1-reveal"
+   ],
+   "contrast | div.ctr-source | Based on: House 10 · Gemini · sun · House 10 · Gemini · mercury · Hous | 3.60:1 at 10px": [
+    "phase1-reveal"
+   ],
+   "tiny | span.ctr-confidence-label | HOW ACCURATE IS THIS? | 10px": [
+    "phase1-reveal"
+   ],
+   "tiny | button.ctr-confidence-btn | VERY ACCURATE | 11px": [
+    "phase1-reveal"
+   ],
+   "tiny | button.ctr-confidence-btn | MOSTLY ACCURATE | 11px": [
+    "phase1-reveal"
+   ],
+   "tiny | button.ctr-confidence-btn | SOMEWHAT ACCURATE | 11px": [
+    "phase1-reveal"
+   ],
+   "tiny | button.ctr-confidence-btn | NOT ACCURATE | 11px": [
+    "phase1-reveal"
+   ],
+   "contrast | div.ctr-eyebrow | YOUR CHART | 4.38:1 at 10px": [
+    "phase1-reveal"
+   ],
+   "contrast | div.ctr-translation | \"You are not here to be flashy. You are here to become formidable.\" | 4.24:1 at 14px": [
+    "phase1-reveal"
+   ],
+   "contrast | strong | STRENGTHS | 4.38:1 at 10px": [
+    "phase1-reveal"
+   ],
+   "contrast | strong | RISKS | 4.38:1 at 10px": [
+    "phase1-reveal"
+   ],
+   "contrast | strong | RECOMMENDED ACTIONS | 4.38:1 at 10px": [
+    "phase1-reveal"
+   ],
+   "tiny | div.ctr-source | Based on: House 1 · Virgo · ascendant · House 1 · Virgo · detachment p | 10px": [
+    "phase1-reveal"
+   ],
+   "contrast | div.ctr-source | Based on: House 1 · Virgo · ascendant · House 1 · Virgo · detachment p | 2.59:1 at 10px": [
+    "phase1-reveal"
+   ],
+   "contrast | div.ctr-translation | \"Your money follows your clarity. Sharpen the thinking, ship the outpu | 4.24:1 at 14px": [
+    "phase1-reveal"
+   ],
+   "tiny | div.ctr-source | Based on: House 11 · Cancer · mars · House 2 · Libra · jupiter | 10px": [
+    "phase1-reveal"
+   ],
+   "contrast | div.ctr-source | Based on: House 11 · Cancer · mars · House 2 · Libra · jupiter | 2.59:1 at 10px": [
+    "phase1-reveal"
+   ],
+   "tiny | button#p1r-expand-btn | VIEW FULL ORIGIN REPORT | 10px": [
+    "phase1-reveal"
+   ],
+   "tiny | span | YOUR ANSWERS HERE SHAPE THE NEXT STEP | 11px": [
+    "phase1-reveal"
+   ]
+  }
+ },
+ "iphone13-webkit": {
+  "screens": 4,
+  "issues": {
+   "tiny | div.brand-tagline | KNOW YOURSELF · BUILD YOURSELF · PROVE YOURSELF | 11px": [
+    "entry"
+   ],
+   "tiny | div.entry-meta | ABOUT 20 MINUTES | 10px": [
+    "entry"
+   ],
+   "tiny | div.q-counter | ORIGIN INTAKE · PHASE 1 | 11px": [
+    "intake"
+   ],
+   "tiny | span | FULL NAME | 11px": [
+    "intake"
+   ],
+   "tiny | span | DATE OF BIRTH | 11px": [
+    "intake"
+   ],
+   "tiny | span | TIME OF BIRTH (24H) | 11px": [
+    "intake"
+   ],
+   "tiny | span | TIME CONFIDENCE | 11px": [
+    "intake"
+   ],
+   "tiny | span | BIRTHPLACE (CITY, COUNTRY) | 11px": [
+    "intake"
+   ],
+   "tiny | div.geo-hint | Pick your city from the list. We use its exact coordinates and time zo | 11px": [
+    "intake"
+   ],
+   "tiny | span | GENDER | 11px": [
+    "intake"
+   ],
+   "tiny | div.entry-meta | SAVED PRIVATELY TO YOUR ACCOUNT | 10px": [
+    "intake"
+   ],
+   "inputzoom | input |  | 15px": [
+    "intake"
+   ],
+   "inputzoom | select | approximate | 15px": [
+    "intake"
+   ],
+   "inputzoom | input#rawPlaceText | Start typing a city… | 15px": [
+    "intake"
+   ],
+   "inputzoom | select |  | 15px": [
+    "intake"
+   ],
+   "tiny | span.geo-item-name | NEW YORK, NEW YORK, UNITED STATES | 11px": [
+    "intake"
+   ],
+   "tiny | span.geo-item-tz | AMERICA/NEW_YORK | 11px": [
+    "intake"
+   ],
+   "tiny | span.geo-item-name | YORK, NEBRASKA, UNITED STATES | 11px": [
+    "intake"
+   ],
+   "tiny | span.geo-item-tz | AMERICA/CHICAGO | 11px": [
+    "intake"
+   ],
+   "tiny | span.geo-item-name | FLORENCE, INDIANA, UNITED STATES | 11px": [
+    "intake"
+   ],
+   "tiny | span.geo-item-tz | AMERICA/INDIANA/VEVAY | 11px": [
+    "intake"
+   ],
+   "tiny | span.geo-item-name | NEW YORK, ENGLAND, UNITED KINGDOM | 11px": [
+    "intake"
+   ],
+   "tiny | span.geo-item-tz | EUROPE/LONDON | 11px": [
+    "intake"
+   ],
+   "tiny | span.geo-item-name | NEW YORK, SAINT ANN PARISH, JAMAICA | 11px": [
+    "intake"
+   ],
+   "tiny | span.geo-item-tz | AMERICA/JAMAICA | 11px": [
+    "intake"
+   ],
+   "inputzoom | input | Test User | 15px": [
+    "intake"
+   ],
+   "inputzoom | input | 2006-06-15 | 15px": [
+    "intake"
+   ],
+   "inputzoom | input | 14:30 | 15px": [
+    "intake"
+   ],
+   "inputzoom | input#rawPlaceText | New York | 15px": [
+    "intake"
+   ],
+   "fwd | button.begin-btn | SEE MY CHART | covered by span.geo-item-name": [
+    "intake"
+   ],
+   "tiny | div.phase1-reveal-eyebrow | YOUR ORIGIN REPORT | 10px": [
+    "phase1-reveal"
+   ],
+   "tiny | div#p1r-confidence | CHART SOURCE: CALCULATED FROM REAL PLANETARY POSITIONS · SIDEREAL / WH | 11px": [
+    "phase1-reveal"
+   ],
+   "tiny | span#p1r-source | CALCULATED FROM REAL PLANETARY POSITIONS · SIDEREAL / WHOLE SIGN | 11px": [
+    "phase1-reveal"
+   ],
+   "tiny | span#p1r-conf-asc | MEDIUM | 11px": [
+    "phase1-reveal"
+   ],
+   "tiny | div.p1r-arch-eyebrow | YOUR EMERGING PATTERN | 10px": [
+    "phase1-reveal"
+   ],
+   "tiny | div.ctr-eyebrow | YOUR CHART | 10px": [
+    "phase1-reveal"
+   ],
+   "tiny | strong | STRENGTHS | 10px": [
+    "phase1-reveal"
+   ],
+   "tiny | strong | RISKS | 10px": [
+    "phase1-reveal"
+   ],
+   "tiny | strong | RECOMMENDED ACTIONS | 10px": [
+    "phase1-reveal"
+   ],
+   "tiny | div.ctr-source | Based on: House 10 · Gemini · sun · House 10 · Gemini · mercury · Hous | 10px": [
+    "phase1-reveal"
+   ],
+   "contrast | div.ctr-source | Based on: House 10 · Gemini · sun · House 10 · Gemini · mercury · Hous | 3.60:1 at 10px": [
+    "phase1-reveal"
+   ],
+   "tiny | span.ctr-confidence-label | HOW ACCURATE IS THIS? | 10px": [
+    "phase1-reveal"
+   ],
+   "tiny | button.ctr-confidence-btn | VERY ACCURATE | 11px": [
+    "phase1-reveal"
+   ],
+   "tiny | button.ctr-confidence-btn | MOSTLY ACCURATE | 11px": [
+    "phase1-reveal"
+   ],
+   "tiny | button.ctr-confidence-btn | SOMEWHAT ACCURATE | 11px": [
+    "phase1-reveal"
+   ],
+   "tiny | button.ctr-confidence-btn | NOT ACCURATE | 11px": [
+    "phase1-reveal"
+   ],
+   "contrast | div.ctr-eyebrow | YOUR CHART | 4.38:1 at 10px": [
+    "phase1-reveal"
+   ],
+   "contrast | div.ctr-translation | \"You are not here to be flashy. You are here to become formidable.\" | 4.24:1 at 14px": [
+    "phase1-reveal"
+   ],
+   "contrast | strong | STRENGTHS | 4.38:1 at 10px": [
+    "phase1-reveal"
+   ],
+   "contrast | strong | RISKS | 4.38:1 at 10px": [
+    "phase1-reveal"
+   ],
+   "contrast | strong | RECOMMENDED ACTIONS | 4.38:1 at 10px": [
+    "phase1-reveal"
+   ],
+   "tiny | div.ctr-source | Based on: House 1 · Virgo · ascendant · House 1 · Virgo · detachment p | 10px": [
+    "phase1-reveal"
+   ],
+   "contrast | div.ctr-source | Based on: House 1 · Virgo · ascendant · House 1 · Virgo · detachment p | 2.59:1 at 10px": [
+    "phase1-reveal"
+   ],
+   "contrast | div.ctr-translation | \"Your money follows your clarity. Sharpen the thinking, ship the outpu | 4.24:1 at 14px": [
+    "phase1-reveal"
+   ],
+   "tiny | div.ctr-source | Based on: House 11 · Cancer · mars · House 2 · Libra · jupiter | 10px": [
+    "phase1-reveal"
+   ],
+   "contrast | div.ctr-source | Based on: House 11 · Cancer · mars · House 2 · Libra · jupiter | 2.59:1 at 10px": [
+    "phase1-reveal"
+   ],
+   "tiny | button#p1r-expand-btn | VIEW FULL ORIGIN REPORT | 10px": [
+    "phase1-reveal"
+   ],
+   "tiny | span | YOUR ANSWERS HERE SHAPE THE NEXT STEP | 11px": [
+    "phase1-reveal"
+   ]
+  }
+ }
+}

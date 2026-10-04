@@ -165,7 +165,9 @@ for (const prof of PROFILES) {
     let last = '', same = 0;
     for (let i = 0; i < 900; i++) {
       const id = await p.evaluate(() => (document.querySelector('.screen.active') || {}).id);
-      if (!['phase1', 'phase2'].includes(id)) await audit();
+      // Loader screens auto-advance; wait them out instead of counting them as stuck.
+      if (['phase1', 'phase2'].includes(id)) { await p.waitForTimeout(1000); same = 0; continue; }
+      await audit();
       const st = await p.evaluate(DRIVE, FWD.source);
       if (st.done) break;
       const sig = JSON.stringify(st); same = sig === last ? same + 1 : 0; last = sig;
