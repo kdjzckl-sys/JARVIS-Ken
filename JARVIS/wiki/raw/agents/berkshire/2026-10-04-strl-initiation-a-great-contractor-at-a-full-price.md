@@ -6,7 +6,8 @@ lanes_covered: "3,4"
 top_find: "ROUND 2: STRL at $533.42 prices the bull case at a 10% hurdle. My segment DCF gives base $352, bull $524, probability-weighted ~$310-340. ~40% of operating income now comes from favorable revisions to prior-period contract estimates ($168M of revenue in 2025, $139M in H1-26, up from $15M in 2021), and realized gross margin (23-25%) sits ~6pts above the 17.8% margin booked into backlog. Buy price cut from $380 to <=$300. Watchlist, not a buy."
 top_conviction: research-deeper
 finds: 1
-rounds: "2 (round 1 initiation + round 2 deep pass, both 2026-10-04)"
+rounds: "3 (round 1 initiation, round 2 deep pass, round 3 forensics + demand + model audit; all 2026-10-04)"
+round3_note: "Revisions run 5-10x peers (STRL +6.8% of revenue vs MTZ +0.8%, PRIM -0.3%) but are auditor-tested, cash-backed and not claims-driven: contingency release at a cyclical peak, not manipulation. Hyperscaler capex ~2x y/y and signed-not-commenced leases ~3.5x, so the 2027 first-dig pipeline is growing. Model audit +$4/sh. Fair value ~$315-450 (prob-weighted ~$326 @10%); buy <=$300 unchanged."
 ---
 
 VERIFY (round 2, before any sizing): (1) **The estimate-revision share of profit.** 10-K FY25 Note "Contract Estimates": changes in estimates on prior-period obligations raised revenue by $168.4M (2025), $135.3M (2024), $58.8M (2023); 10-Q Q2-26 gives $83.1M (Q2) and $138.9M (H1). My ~40%-of-operating-income figure assumes near-100% drop-through to profit, which needs an adversarial check, and so does the comparison against peers' disclosed revision levels. (2) **Disclosure changes.** "Margin in Backlog" was disclosed every year through the FY25 10-K (17.8%) and is absent from the Q1-26 and Q2-26 10-Qs. Confirm it isn't elsewhere in the filings. (3) **The base-rate claim** that DY 2018-19 (price -62% as EPS fell -63% when concentrated telecom customers paused) is the right analog for a hyperscaler-concentrated contractor.
@@ -22,6 +23,121 @@ This is a single-name Lane 3 deep-diligence pass on Sterling Infrastructure (STR
 - **New coverage.** STRL had never been carded. It goes onto the watchlist today as Lane 3 `research-deeper` with a price trigger.
 - **The price path is the story.** $349 a year ago → $529 into Q1 earnings → $868 a week after the 2026-05-04 Q1 beat-and-raise (FY26 adj EPS guide went from $13.45-14.05 in Feb to $18.40-19.05) → $1,005.68 intraday high on 2026-06-04 → $533.42 now. Q2 (2026-08-03) beat again and raised guidance to $19.70-20.30, and the stock still fell ~11-13% on the print. The whole peer set peaked in early May and fell with it: PRIM -61% from its high, MTZ -51%, DY -52%, EME -17%. IESC is the exception, near its August high. This was a sector de-rating, not a STRL-specific break.
 - **Interaction with existing watchlist:** none. STRL does not overlap with any tracked name.
+
+## ROUND 3 — forensics, demand check, model audit, Q3 checklist (2026-10-04 evening)
+
+**What changed vs round 2.** The verdict is unchanged: Lane 3, `research-deeper`, watchlist, **buy price ≤$300** (stage $300-340). **Fair value is nudged to ~$315-450.** That is probability-weighted ~$326 at 10% and base $356 at 10% / $451 at 8.5%, versus ~$310-450 in round 2. Three updates:
+- (1) **The revisions look like genuine contingency release, not accounting manipulation**, but they are a clear outlier versus peers and cyclical in nature. The round-2 haircut stays.
+- (2) **Customer-side demand is stronger than the bear case assumes** as of the 6/30/26 filings. I cut the severe-bear weight from 15% to 10%.
+- (3) The model audit found two balance-sheet errors that roughly offset (+$4/share net).
+
+### R3-1. Revisions forensics
+
+**The auditor and the audit.**
+- Grant Thornton LLP has audited STRL **since 2001**, with no change (FY25 10-K auditor's report).
+- The critical audit matter has been the same since at least FY21: revenue recognized over time / cost-to-complete. GT's described procedures are standard (test controls over cost-to-cost estimate changes, test significant assumptions on a sample of contracts).
+- The FY21 10-K carried a second matter (Petillo intangibles). The FY25 matter adds Building Solutions to its scope; otherwise the language is unchanged.
+- No material weakness was reported. Audit fees were $1.37M for 2025 ($1.07M in 2024; 2026 proxy), which is lean for a $2.5B percentage-of-completion contractor (~0.05% of revenue).
+- Reading: no auditor-change flag. A 25-year tenure cuts both ways: deep knowledge, low fresh-eyes scrutiny.
+
+**SEC correspondence** (EDGAR CORRESP/UPLOAD, full history):
+- The last comment-letter exchange was **May 2022**: 8-K non-GAAP presentation, non-GAAP outlook reconciliation, and Petillo goodwill disclosure. **Nothing on revenue recognition.**
+- The 2020 CORRESP was an S-3 effectiveness request. Earlier letters are from 2009-2017.
+- **No SEC comment on percentage-of-completion or estimates in the last decade.**
+
+**Methodology and labeling.**
+- The FY21-FY23 10-Ks describe the item as "changes in contract estimates resulted in net increases in **income**". The FY25 10-K relabels the identical figures as "net **revenue** increases" on performance obligations satisfied in prior periods (2023 = $58.8M under both labels).
+- The relabel is consistent with ASC 606 disclosure practice. The company itself previously called this number *income*, which supports the round-2 assumption of near-100% drop-through.
+- I found no disclosed change in estimating methodology from 2021 to 2026.
+
+**Corroborating quality tests** (all primary):
+- Unapproved change orders and claims in contract price are only $2.9M, so the revisions are **not claims-driven**.
+- Operating cash flow has exceeded net income every year: 2021 $159M vs $63M; 2023 $479M vs $139M; 2025 $440M vs $290M.
+- Contract assets (unbilled) are 4.5% of TTM revenue vs 2.6% at YE24, a modest rise partly from acquired CEC balances ($40.6M at acquisition). There is no unbilled-receivable balloon of the kind estimate-harvesting usually leaves.
+
+**Peer comparison: prior-period estimate changes as a % of revenue** (latest 10-K / 10-Q, primary):
+
+| | 2023 | 2024 | 2025 | H1-26 |
+|---|---|---|---|---|
+| **STRL** | +3.0% | +6.4% | **+6.8%** | **+7.0%** |
+| MTZ | +0.2% | +0.1% | +0.8% | +0.7% |
+| PRIM | n/a | -0.5% ($-32.8M) | -0.3% ($-23.2M) | **-2.7% ($-87.6M)** |
+| MYRG (gross-margin impact; all estimate changes, broader definition) | -1.7pts | -4.4pts | -1.4pts | +0.7pts |
+| IESC | n/a | n/a | n/a | "not material" |
+| DY | n/a | n/a | n/a | "not material" |
+| EME | not quantified | not quantified | not quantified | not quantified |
+
+**Verdict on the revisions.** ~7% of revenue is **not normal**. It is 5-10x MTZ (the closest comparable disclosure), and two peers are running *negative*. STRL itself was at 0.9% in 2021, peer-like, so its outlier status is recent (2024+) and coincides with the data-center megaproject mix.
+
+The evidence (auditor-tested, cash-backed, not claims-driven, no SEC interest, no unbilled build-up) points to **conservative bid contingencies being released by strong execution in a seller's market**. It does not point to accounting manipulation. But in economic terms it *is* harvesting at a peak: contingency release is largest when schedules reward speed, customers are flush and crews are productive. It converges toward the peer norm (~0-1%) when those conditions fade.
+
+Underwriting stance is unchanged: don't capitalize ~7% revisions. Base assumes partial normalization. Bear (E-Infra 18%) is roughly what MTZ-level revisions would leave.
+
+### R3-2. Customer-side capex: is the first-dig pipeline for 2027 growing or rolling over?
+
+**Primary data from the hyperscalers' own 10-Qs / 10-K (6/30/26 unless noted):**
+
+| | Quarterly capex, Q2-25 → Q2-26 | Leases signed, not yet commenced (mostly data centers), 6/25 → 3/26 → 6/26 | Guidance and commentary in filing |
+|---|---|---|---|
+| MSFT (FY ends Jun) | $17.1B → **$35.8B** | $92.7B → $196.6B → **$329.1B** (commencing FY27-FY33) | n/a |
+| AMZN | $32.2B → **$54.2B** (H1 $55.6B → $96.3B) | $68.9B → $106.3B → **$137.2B** | Capex "primarily ... technology infrastructure (the majority ... AWS)" |
+| GOOGL | $22.4B → **$44.9B** | $23.9B → $75.6B → **$85.2B** (commencing 2026-31), plus a $5.8B short-term lease starting Q3-26 | **Credit backstops provided to data-center VIEs** |
+| META | $16.5B → **$30.1B** | $52.6B → $182.9B → **$279.0B**, **plus ~$68B more signed in July 2026** (commencing 2027-28) | "approximately **$130 billion to $145 billion** in 2026" |
+| ORCL (FY ends May) | $8.5B (Aug-25 qtr) → **$28.5B** (Aug-26 qtr) | n/a | "capital expenditures in fiscal 2027 to be **higher** than fiscal 2026 ... new geographic locations" (10-Q filed 2026-09-11) |
+
+Totals: five-company quarterly capex went from ~$97B to ~$194B (**~2.0x y/y**). Four-company signed-but-not-commenced leases went from ~$238B to ~$831B+ (**~3.5x**). Leases commencing 2027-2028 are buildings whose site work happens in 2026-2027, so **the first-dig pipeline for 2027 was growing hard as of the 6/30/26 filings.** There is no rollover visible in primary data.
+
+**But the composition is shifting, and that matters for STRL:**
+- **(a) Leased, not self-built.** The hyperscalers are moving to leased capacity built by third-party developers, often financed with private credit. STRL's counterparty increasingly becomes the developer, not the hyperscaler. Google's 10-Q disclosure of **credit backstops to data-center VIEs** shows developers need hyperscaler credit support. That is a counterparty and financing risk that doesn't appear in STRL's 10-K concentration language.
+- **(b) Geography.** Synergy Research reports Texas and the Midwest at **53%** of the future US hyperscale pipeline vs 33% of operating capacity (trade, srgresearch.com). STRL's disclosed footprint is the Southeast, Northeast/Mid-Atlantic, Rocky Mountain, Pacific NW (Stone Ridge) and Hawaii. It has **no disclosed Midwest presence** and is still building Texas via tuck-ins (Cutillo: Texas "bigger in the next 3 years than any other market").
+  - In-footprint announced campuses (trade, not tied to STRL by any disclosure): Amazon's $20B Pennsylvania campuses (Salem Twp / Falls Twp), Amazon's $10B Richmond County NC expansion, and STRL's Southeast and Mid-Atlantic core generally.
+  - Texas campuses where STRL is still building presence: Google's $40B Texas (Armstrong and Haskell counties), Stargate Abilene, Vantage Frontier in Shackelford County.
+- **(c) Execution friction.** Bloomberg reported (2026-04-10) that one-third to one-half of 2026 US capacity is delayed or cancelled on power and equipment constraints (secondary). In filings that shows up as delays to commencement dates, not as shrinking commitments.
+
+**Net read:** demand is the strongest leg of the thesis through at least 2027, which is why I cut the severe-bear weight to 10%. The risks have moved from "demand rolls over in 2027" to (i) developer credit and financing, (ii) STRL's geographic fit with the Texas/Midwest pipeline, and (iii) power-driven sequencing delays. Those are margin and timing risks, not a 2027 revenue cliff.
+
+### R3-3. Model audit (`areas/personal/berkshire/models/strl_model.py`, rerun)
+
+| Check | Finding | Action | Effect on base case |
+|---|---|---|---|
+| Share count | 31.1M diluted (Q2-26 diluted 31.14M; basic 30.69M), held flat. SBC is expensed in GAAP NI and not added back, so flat shares funded by offsetting buybacks is internally consistent. | None | 0 |
+| Tax rate | 24.5% (FY26 guide ~24.5%; FY25 24.2%). | None | 0 |
+| D&A vs capex | Depreciation 1.8% of revenue (FY26 guide $72-75M) plus $40M amortization; capex 3.3% (FY26 guide $130-140M; history 3.1-3.8%). Amortization is added back in perpetuity: it's tax-deductible (10-Q), so the terminal value carries a ~$10M/yr tax shield that will eventually expire. | Noted; immaterial (~$1/sh) | ~-1 (not changed) |
+| Terminal growth vs reinvestment | 2035 base: NOPAT 13.7% of revenue, net reinvestment 1.35% of revenue, reinvestment rate ~10%. Implied RONIC at g = 3% is ~30%, vs ~39% TTM ROIC. Consistent and slightly conservative. | None | 0 |
+| Minority / JV share | NCI deducted at ~1% of revenue (FY26 guide ~$40M), but **round 2's net cash included $157.6M of JV cash**, part of which belongs to JV partners. | **Fixed:** use generally-available net cash ($306.9M - $283.9M = $23M) less $95M max earn-outs | -$5 |
+| Stub period | Round 2 started discounting at FY27 and **omitted H2-2026 cash flow** while using a 6/30/26 balance sheet. | **Fixed:** add est. H2-26 FCF ~$288M (NI ~$293M + D&A ~$60M - capex ~$65M, working capital flat) | +$9 |
+| Implicit legacy margin in base | A blended 22% E-Infra margin in 2030 with CEC at ~33% of E-Infra and ~14% margin implies legacy site still at ~26%. Base is therefore **not** harsh on legacy margins. MTZ-level revisions would land near the bear case. | Disclosed, not changed | 0 |
+
+**Net effect: +$4/share across all scenarios.** Bull $529, base $356, bear $190, severe $123 at 10%; base $451 at 8.5%. Probability-weighted: $314 at round-2 weights (20/40/25/15), **$326 at round-3 weights (20/45/25/10)**. Grid shifts +$4-5 per cell. At 10%, $300 still maps to roughly +5% CAGR at 24% margin.
+
+### R3-4. Q3-26 preview: one-page confirm / break checklist
+
+Report expected early November (Q3-25 was 2025-11-03; no 8-K date yet). Consensus is scraped (Benzinga via search): **adj. EPS $6.03, revenue $1.16B**. That is *above* the FY26 guide's implied H2 run-rate of ~$1.04B/qtr and ~$5.30 adj. EPS. **The Street is already pricing a beat-and-raise, so a guide-consistent quarter reads as a miss.**
+
+| Metric | Last print / reference | CONFIRMS thesis | BREAKS / warns |
+|---|---|---|---|
+| Revenue | Q2 $1,168M; consensus $1.16B; guide-implied ~$1.04B | ≥$1.10B and FY guide ($4.00-4.15B) held or raised | <$1.0B, or FY guide cut |
+| Adj. EPS | Q2 $5.80; consensus $6.03 | ≥$5.50 with FY $19.70-20.30 held or raised | <$5.00 or guide cut |
+| Gross margin | H1 24.3%; FY guide 25.0-25.5% means H2 needs ~26% | ≥25% | <23% |
+| Legacy site margin (back-solve: E-Infra OI minus CEC/Stone Ridge contribution in 10-Q MD&A) | Q2 27.9% | ≥25% | <22% (2 qtrs <20% = kill #2) |
+| CEC margin | Q2 10.5% (Q1 7.9%) | ≥11%, trending to 13-15% | <8% |
+| **Prior-period estimate revisions** (10-Q "Contract Estimates") | Q2 $83.1M = 7.1% of revenue | 4-8% of revenue | **<3% or negative = kill #6** |
+| Signed backlog | $4.33B; management pre-flagged a possible sequential decline | ≥$3.9B (dip ≤10%) | <$3.9B **and** combined backlog down **and** future-phase pool <$1.4B |
+| Combined backlog / future phase | $5.62B / >$1.4B | ≥$5.0B / ≥$1.4B | Both down |
+| Backlog book-to-burn | Q2 1.4x | ≥0.9x | <0.7x |
+| Contract liabilities | $802.6M | Flat or up | Down >10% while book-to-burn <1.0 (kill #8) |
+| AR + contract assets | $927M; contract assets 4.5% of TTM revenue | Growth ≤ revenue growth | Contract assets growing >2x revenue |
+| Operating cash flow | H1 $328M | 9M OCF ≥ ~$450M | 9M OCF < 9M net income |
+| Margin-in-backlog disclosure | Last 17.8% (YE25); absent in 2026 | Reappears, ≥17% | Still withheld + GM ex-revisions <17% (kill #7) |
+| Capital allocation | H1 buybacks at $511 avg | Buybacks below ~$400; tuck-ins ≤10x EBITDA | >12x EBITDA deal, or shelf issuance |
+| People | CEO successor onboarding by 12/31/27 | Internal or credible successor named | Abrupt departure |
+| Insiders | Zero open-market buys in 15 months | Any open-market buy | Further CEO sales below $500 |
+| Customer side (late-Oct hyperscaler prints) | Leases-not-commenced ~$831B+; capex ~2x y/y | Balances keep rising; 2027 capex framed higher | Leases-not-commenced balances fall q/q; capex guide cut |
+
+**What I could not find (stated, not padded):**
+- No hyperscaler earnings-call transcripts for Q2-26 were pulled. Customer-side evidence is from 10-Q/10-K text and XBRL only, so construction-pacing commentary from the calls is missing.
+- No primary source ties any specific announced campus to STRL.
+- No peer discloses revisions by segment, so STRL's site-only revision rate can't be isolated. STRL doesn't break revisions out by segment either.
 
 ## ROUND 2 — deep pass (2026-10-04 evening, per Kenneth's ~3-hour diligence request)
 
@@ -431,5 +547,12 @@ Accessed 2026-10-04.
 29. **Round 2: MarketBeat STRL forecast / rating changes (Cantor reaffirm 2026-09-30, Wall Street Zen cut 2026-09-05).** https://www.marketbeat.com/stocks/NASDAQ/STRL/forecast/ — consensus 6 Buy / 2 Hold, ~$690 average target. Tier: scraped.
 30. **Round 2: Seeking Alpha, "Great Business, Less Attractive Stock Today" (Hold downgrade).** https://seekingalpha.com/article/4920251-sterling-infrastructure-great-business-less-attractive-stock-today — independent valuation bear, ~37x forward P/E. Tier: trade (paywalled; summary via search).
 31. **Round 2: stocktaper call summaries Q3-25, Q4-25, Q1-26.** https://stocktaper.com/earningsCallSummary/STRL/2025/Q4 — call color (FY26 E-Infra 23-24% margin guide). Tier: scraped.
+32. **Round 3: STRL SEC correspondence (CORRESP 2022-05-12, 0000874238-22-000064; 2020-05-13, 0001193125-20-141453).** https://www.sec.gov/Archives/edgar/data/874238/000087423822000064/filename1.htm — the 2022 comments covered non-GAAP and Petillo goodwill, not revenue recognition. Tier: primary.
+33. **Round 3: FY25/FY23/FY21 10-K auditor's reports and 2026 DEF 14A audit fees.** (see sources 5, 6, 7) — Grant Thornton since 2001, CAM on cost-to-complete, fees $1.37M. Tier: primary.
+34. **Round 3: peer 10-K FY25 / 10-Q Q2-26 estimate-change disclosures: MTZ, PRIM, MYRG, IESC, DY, EME.** https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000015615&type=10-Q (and CIKs 1361538, 700923, 1048268, 67215, 105634) — revisions-to-revenue comparison. Tier: primary.
+35. **Round 3: MSFT FY26 10-K (2026-07-29), AMZN/GOOGL/META 10-Qs Q2-26, ORCL 10-Q Q1-FY27 (2026-09-11), plus prior-period 10-Qs/10-K, and XBRL capex.** https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000789019&type=10-K — capex trend, leases not yet commenced, META 2026 capex guide, ORCL FY27 capex language, GOOGL VIE credit backstops. Tier: primary.
+36. **Round 3: Synergy Research, "U.S. Hyperscale Investment Shifts Decisively Inland".** https://srgresearch.com/articles/focus-of-us-hyperscale-investment-shifts-dramatically-inland — Texas + Midwest 53% of pipeline. Tier: trade.
+37. **Round 3: Google $40B Texas (KWTX, 2025-11-16); Amazon $20B Pennsylvania (AP via KSAT, 2025-06-09).** https://www.kwtx.com/2025/11/16/google-build-three-new-data-centers-texas-40-billion-investment ; https://www.ksat.com/business/2025/06/09/amazon-to-spend-20-billion-on-data-centers-in-pennsylvania-including-one-at-a-nuclear-power-plant/ — campus geography. Tier: trade.
+38. **Round 3: Benzinga STRL earnings forecasts (Q3-26 consensus adj. EPS $6.03 / revenue $1.16B).** https://www.benzinga.com/quote/STRL/earnings-forecasts — Q3 preview. Tier: scraped (single source).
 
 Brief landed at JARVIS/wiki/raw/agents/berkshire/2026-10-04-strl-initiation-a-great-contractor-at-a-full-price.md — ready to /ingest when you want it processed.

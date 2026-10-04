@@ -3,9 +3,10 @@ agent: berkshire
 query: Lane 3 initiation-grade diligence on Texas Pacific Land Corp (NYSE TPL): business, financials 2021 to Q2-26, moat, optionality, governance after Stahl, valuation vs royalty peers, short case, kill conditions, buy price
 date: 2026-10-04
 lanes_covered: "3,4"
-top_find: TPL at $340.19 is a real moat (894k perpetual surface acres + 224k NRA, 82-88% EBITDA margin, zero debt) priced at 31x EV/EBITDA vs 8.4-9.8x royalty peers. The price implies ~15% FCF growth a year for 10 years, a repeat of 2018-25. Contracted data-center revenue is about $1/share of the $340. Probability-weighted value ~$195. Buy price <=$195, deep-work trigger $225.
+top_find: TPL at $340.19 is a real moat (894k perpetual surface acres + 224k NRA, 82-88% EBITDA margin, zero debt) priced at 31x EV/EBITDA vs 8.4-9.8x royalty peers. ROUND 2 (futures-strip three-segment DCF) puts probability-weighted value at ~$176 at 8.5% ($198 at 7.5%, $159 at 9.5%). Implied IRR at $340 is ~3.5% base / ~5.9% bull. Buy price revised DOWN to <=$175; deep-work trigger $225 unchanged.
 top_conviction: research-deeper
 finds: 1
+round: 2 (deepened 2026-10-04, same day)
 ---
 
 # TPL: the best land in Texas, priced for a repeat of its best decade
@@ -157,7 +158,7 @@ STR (Sitio) is not listed separately; I believe it was absorbed by Viper in 2025
 Year-1 FCF: bear $448M ($6.50/share), base $585M ($8.48), bull $688M ($9.97).
 - **Reverse DCF.** On ~$560M normalized FCF (8.5% discount, 2% terminal), **$340 implies ~14.8% FCF CAGR for 10 years**. That is essentially the 2018-25 record (17.8% FCF/share CAGR, 21.6% production CAGR) repeated from a 4x larger base, in a basin whose rig count fell 13% in 2025.
 - **How much of the multiple is optionality and growth.** The base case including optionality is $153, so **~$187/share (55% of the price) is a premium above base**. Of that, ~$111 is the bull-vs-base growth spread in the core business, ~$25 is extra optionality, and ~$51 sits **above even the bull case**. Contracted next-gen revenue supports ~$1 of it. **The multiple is mostly pricing growth persistence in royalties and produced water, which has a real track record. Data centers are the story layer on top.**
-- **Probability-weighted** (20% bear / 45% base / 25% bull / 10% blue-sky): **~$195/share**. **Fair-value range: $150-290.** At $340 there is **no margin of safety**: the price is ~17% above the bull case and ~74% above the probability-weighted value.
+- **Probability-weighted** (20% bear / 45% base / 25% bull / 10% blue-sky): **~$195/share**. **Fair-value range: $150-290.** *(Superseded by Round 2: on the strip, probability-weighted value is ~$176 at 8.5%, range $159-198 across 7.5-9.5% discount rates.)* At $340 there is **no margin of safety**: the price is ~17% above the bull case and ~74% above the probability-weighted value.
 - **Buy price.**
   - **≤$195**, the probability-weighted value. That implies ~7.5% FCF CAGR and a ~4.1% FCF yield on normalized FCF, which royalty volume plus produced-water growth alone have historically cleared.
   - **Deep-work trigger at $225** (~23x TTM EBITDA, the FY23 trough multiple; implied CAGR ~9.3%).
@@ -193,7 +194,7 @@ Year-1 FCF: bear $448M ($6.50/share), base $585M ($8.48), bull $688M ($9.97).
 
 **Verdict: Lane 3, research-deeper. Watchlist, no action at $340.19.**
 - **The business is a hold-forever-quality asset.** It is perpetual, capex-light, debt-free, and a toll on the world's marginal oil basin. **The price is not.** The stock pays for a repeat of its best decade and leaves ~$1/share of contracted optionality under a ~$187/share premium.
-- **Buy price ≤$195. Deep-work trigger $225.**
+- **Buy price ≤$195 *(Round 2: revised to ≤$175)*. Deep-work trigger $225.**
 - **Lane 4: tested and NOT promoted** (see below).
 
 ## Lane 4 — Lifetime portfolio moves
@@ -202,11 +203,11 @@ Year-1 FCF: bear $448M ($6.50/share), base $585M ($8.48), bull $688M ($9.97).
   - Owner test: **weak**. Management holds 0.36%, and the steward is a client-flow seller.
   - Price test: **fail**. 31x EBITDA, 2.2% FCF yield, implied ~15% FCF CAGR.
   - **No ledger entry.** The ledger stays empty an eighth run. This matches the WINA/MBGL discipline: a wonderful business at a stupid price is not a Lane-4 entry.
-  - **Bright-line Lane-4 entry condition written down:** price ≤$195 **with K1-K3 all unbroken** at the most recent 10-Q.
+  - **Bright-line Lane-4 entry condition written down:** price ≤$195 *(Round 2: ≤$175)* **with K1-K3 all unbroken** at the most recent 10-Q.
 - No other ledger moves this pass. WINA, MBGL and the rest were not re-tested.
 
 ## The one move this week
-**Hand the TPL model to Kenny before anything else.** Have him build a three-segment DCF (royalty / water / surface) on a monthly WTI strip with the backwardation priced in. Today's $96 spot is not a mid-cycle number, and the futures curve was not pulled this run. Have him stress the base case at WTI $60/$70/$80, and test whether my ≤$195 buy price survives a 7.5% vs 9.5% discount rate.
+*(Round 2 update: the strip-based three-segment DCF is now built in the Round 2 section, so the Kenny hand-off below is done. The remaining one move is the Q3-26 10-Q read on 2026-11-04 against K1/K2 and the buyback line.)* **Hand the TPL model to Kenny before anything else.** Have him build a three-segment DCF (royalty / water / surface) on a monthly WTI strip with the backwardation priced in. Today's $96 spot is not a mid-cycle number, and the futures curve was not pulled this run. Have him stress the base case at WTI $60/$70/$80, and test whether my ≤$195 buy price survives a 7.5% vs 9.5% discount rate.
 
 Then read one filing: the **Q3-26 10-Q on 2026-11-04**, specifically the royalty production line (K1), produced-water volumes (K2), the buyback line, and the Kilby water-supply disclosure.
 
@@ -224,6 +225,262 @@ Kenneth decides whether TPL ever becomes a position. At $340 the research says w
 - **The 2024 Midland royalty acquisition amount** is not verified this run (I didn't re-read the FY24 10-K).
 - **Model risk.** The DCF uses flat prices, my own growth rates and discount rates. The terminal value is 51-68% of value in the base/bull/blue-sky cases, which is where the whole debate lives. Organic vs acquired royalty growth in 2025-26 isn't separated, because the filings don't split it.
 - **Circle of competence.** Royalty math and the surface toll are inside it. Freeze-desalination unit economics and data-center power procurement are outside it. I've valued them as options, not underwritten them.
+
+---
+
+## ROUND 2 — deepened diligence (2026-10-04, later the same day)
+
+### What changed vs Round 1 (read this first)
+1. **Buy price cut from ≤$195 to ≤$175.** Round 1 used flat prices. On the actual NYMEX strip (WTI Dec-26 $89.77 down to Dec-31 $59.75), the three-segment DCF gives a probability-weighted value of **$176 at 8.5%**, $198 at 7.5% and $159 at 9.5%. **The old ≤$195 survives only if you accept a 7.5% discount rate.** The $225 deep-work trigger is unchanged.
+2. **At $340, the implied 10-year IRR is about 3.5% in the base case and about 5.9% in the bull case.** Only blue-sky (2018-25 repeated) clears 8.5% (8.7%). Round 1 framed this as "the price implies ~15% FCF CAGR." The IRR framing is sharper and says the same thing.
+3. **Long-run oil barely matters; growth persistence is everything.** Across long-run WTI $55-85, base value moves only ~$24/share ($112-136 at 0% PW growth). Across royalty volume growth of 0-11%/yr, it moves ~$37/share.
+4. **Pathfinder is not an out-of-basin bypass.** Round 1 got this wrong. WES's own filings describe a 42-mile, 30-inch, >800 MBbl/d **in-basin** line to new disposal in **eastern Loving County**, anchored by OXY (280 MBbl/d firm transport, 220 MBbl/d firm disposal). TPL owns 63,053 surface acres in Loving. The bounded worst case is 4.5-16% of TPL's produced-water royalty volume, about $1-4/share of PV. **K2 stays, and the risk is downgraded from "structural" to "bounded."**
+5. **Inventory life is now anchored to a primary source.** TPL's Nov-2022 deck says "~14 years of inventory life based on YTD 3Q 2022 average net spud rate with breakevens under $40/bbl" (Enverus). Rolled forward four years, that is **~10 years of sub-$40 inventory**, before acquisitions and higher-breakeven locations.
+6. **Operator concentration is now quantified.** NRI-weighted near-term pipeline (18.5 net wells, Q2-26 deck): **OXY ~23%**, Devon ~15%, ExxonMobil ~12%, Diamondback ~8%, bpx ~6%. **Top 5 ≈ 63%.** Chevron is only ~3%.
+7. **Management credibility is now tracked as guided vs delivered.** Desal Phase 2B was guided "mid-2025," and commissioning started in Aug-26, **about 12 months late**. In Feb-26 they promised to "expand shareholder return of capital"; by Aug-26 they were in "cash build mode" with **zero buybacks**.
+8. **Governance is now on primary record.** HKHC co-CEOs Steven Bregman and Peter Doyle are deemed owners of Horizon Common's 44.1% control block. **TPL is roughly a third to two-fifths of Horizon's $10.8B AUM.** Horizon's June and Sept 2026 Form 144s are **its first since electronic 144 filing began (2023)**. Texas redomestication is mildly litigation-limiting and **not entrenching**: it keeps majority voting and adds no ownership thresholds.
+9. **Loose ends settled.**
+   - **Sitio:** acquired by Viper on **2025-08-19** (~$4.0B incl. ~$1.2B net debt, ~34,300 NRA).
+   - **2024 acquisitions:** **$395.5M** for 11,596 NRA ($120.3M for 4,106 northern-Delaware NRA; $275.2M for 7,490 Midland NRA), plus $45.0M of Midland surface.
+   - **Permian rig count:** ~270 (week of 2026-09-25, highest since June 2025). US total 598 / oil 456 on 2026-10-02 (Baker Hughes via BOE Report).
+10. **No independent short report exists.** Short interest is real but stable: 3.9-4.6M shares (~6%), 7-16 days to cover, Mar-Sep 2026 (FINRA via Equibles). I wrote the short case myself below. It survives on price, not on business quality.
+
+### R2.1 — Three-segment DCF on the futures strip
+**Price deck.** NYMEX settles via Yahoo, 2026-10-02/04.
+
+| | Q4-26 | 2027 | 2028 | 2029 | 2030 | 2031 | 2032+ |
+|---|---|---|---|---|---|---|---|
+| WTI strip (annual avg of listed contracts) | $90.6 | $80.7 | $71.6 | $67.9 | $63.0 | $60.5 | long-run assumption |
+| WTI used (base: strip to 2028, glide to long-run $65 by 2031) | 90.6 | 80.7 | 71.6 | 69.4 | 67.2 | 65.0 | 65.0 flat nominal |
+| Henry Hub strip | 3.16 | 3.29 | 3.80 | 3.81 | 3.78 | 3.60 | 3.75 |
+| Waha basis (assumption) | −3.5 | −1.9 | −1.0 | −0.8 | −0.8 | −0.8 | −0.8 |
+
+- Waha 2027 basis comes from Aegis (May-26, summer-27 strip ~−$1.98). It narrows as Blackcomb (2.5 Bcf/d, Q4-26), Hugh Brinson (1.5 Bcf/d Q4-26, +0.7 Q1-27) and GCX expansion ramp.
+- Realized gas is set **conservatively** at Waha + $0.9 − $1.0 deducts, which under-calibrates 2025 actual ($1.73).
+- Long-dated contracts (2030-31) are thinly traded and some quotes are stale, so treat them as indicative.
+
+**Segment build** (base year = Q2-26 run-rate volumes; overhead $104M/yr including SBC, +4%/yr, allocated 45/35/20; 21% tax; capex $45M/yr +2%):
+- **Royalties.** 14.07 kb/d oil at 99% of WTI, 12.55 kb/d NGL at 30% of WTI, 78.7 MMcf/d gas, 2% ad valorem.
+  - Base volume growth: +5%/yr 2027-31, 0% 2032-36, −1% terminal.
+- **Water.**
+  - Produced-water royalties: 4.872 mmbbl/d at $0.0836/bbl (Q2-26), price +2%/yr. Base volume growth: +8%/yr 2027-31, +3% 2032-36, +1% terminal.
+  - Water sales: 700 kbbl/d at $0.61/bbl, cost $0.192/bbl (FY25). Volume growth: +3%, 0%, −2% terminal.
+- **Easements/SLEM.** $85M base: +5%, +3%, +2% terminal.
+
+**Base-case output (8.5%).**
+- 2027: EBITDA $829M, FCF $623M ($9.03/share). 2031: EBITDA $969M, FCF $730M. 2036: FCF $774M.
+- Segment value per share: **royalties $74, water $40, easements $14**, plus net cash and other $4.4 (net cash, Kilby receivable, Bolt at cost) = **$133 core**. Terminal value is ~45% of value.
+- Optionality on top: base $15, bull $40, blue-sky $60 (unchanged from R1).
+
+**Scenarios × discount rate** (value/share including optionality):
+
+| Discount | Bear | Base | Bull | Blue-sky | **Prob-weighted (20/45/25/10)** |
+|---|---|---|---|---|---|
+| 7.5% | $83 | $165 | $266 | $402 | **$198** |
+| 8.5% | $77 | $148 | $235 | $349 | **$176** |
+| 9.5% | $71 | $134 | $212 | $309 | **$159** |
+
+Scenario settings:
+- **Bear:** long-run WTI $55. Royalties 0% then −4%/yr, −3% terminal. PW +2% then −2%. Water sales −3%/−5%. SLEM flat then −1%.
+- **Bull:** long-run WTI $75. Royalties +9%/+3%. PW +11%/+5%. SLEM +10%/+5%.
+- **Blue-sky:** long-run WTI $80. Royalties +13%/+6%. PW +15%/+7%. SLEM +18%/+10%.
+
+**Implied IRR** (discount rate that makes value equal price, ex-optionality):
+
+| Price | Base | Bull |
+|---|---|---|
+| $340 | 3.5% | 5.9% |
+| $225 | 5.3% | 8.9% |
+| $195 | 6.2% | 10.4% |
+| $175 | 7.0% | 11.8% |
+
+At $340, blue-sky's IRR is 8.7% and bear's is under 3%. **At ≤$175, the base case earns ~7% and the bull case ~12%.** That is the asymmetry a Berkshire entry needs.
+
+**Sensitivity: value/share at 8.5%, base growth elsewhere.** Rows are long-run WTI from 2031. Columns are produced-water volume growth 2027-31 (half that through 2036, then 1%).
+
+| LR WTI \ PW growth | 0% | 4% | 8% | 12% | 16% |
+|---|---|---|---|---|---|
+| $55 | $112 | $118 | $126 | $136 | $148 |
+| $60 | $116 | $122 | $130 | $140 | $152 |
+| $65 | $120 | $126 | $134 | $144 | $156 |
+| $70 | $124 | $130 | $138 | $148 | $160 |
+| $75 | $128 | $134 | $142 | $152 | $164 |
+| $80 | $132 | $138 | $146 | $156 | $168 |
+| $85 | $136 | $142 | $150 | $160 | $173 |
+
+The second grid holds PW at base and varies royalty volume growth 2027-31 (0% / 3% / 5% / 8% / 11%):
+- LR WTI $55: $111 / $119 / $125 / $134 / $144
+- LR WTI $85: $131 / $141 / $149 / $162 / $176
+
+**No cell reaches $340 without optionality.** The grid's maximum is ~$176, and the price is ~2x it. The market is paying for growth well beyond 2031, plus options I can't value.
+
+### R2.2 — Management record: 8 quarters of guided vs delivered (Q3-24 to Q2-26)
+Primary sources are the earnings releases (EX-99.1) and the FY24/FY25 10-Ks. Call quotes for Q2-26 come from an AllMind transcript extract; Q3-25 to Q1-26 call items come from StockTaper summaries and are marked as such.
+
+| Item | What was guided (when) | What was delivered |
+|---|---|---|
+| Desal Phase 2B (10k bbl/d) | "on-track for a mid-2025 completion" (Q4-24 PR, Feb-25), then "estimated service date in late 2025" (Q2-25 PR), then "by the end of 2025" (Q3-25 PR), then "first inlet barrels in the coming weeks" (Q1-26 PR, May-26) | "commenced commissioning" (Q2-26 PR, Aug-26). **About 12 months late** vs first guide; $55.8M spent cumulatively. |
+| Phase 3 (100k bbl/d) | "2027+" equipment procurement; "FID pending results of Phase 2" (Midland deck) | No FID. |
+| 2026 capex | $65-75M incl. ~$20M waste-heat / data-center cooling (Q4-25 call, summary); "reaffirmed" (Q2-26, summary) | H1-26 $29.2M. H2 needs $36-46M to land in range. |
+| Midland NRA deal | "~17,300 NRA ... for $474 million" (Q3-25 call summary); $505M combined with Martin surface (Q3-25 PR) | $450.7M net of post-close adjustments (FY25 10-K) |
+| 2024 acquisitions | "substantial uplift to our near-term financial results" (Q3-24 PR) | Royalty production 26.8 → 34.6 MBoe/d (2024 → 2025). The acquired share is not disclosed separately. |
+| Water sales | "continued growth in ... water sales" (Q4-25 call, summary) | 819 kbbl/d (Q1-26), then 663 (Q2-26, −19%). Management: "we would expect some mix shift towards the Delaware" as new gas pipes start (Glover, Q2-26 call). |
+| Return of capital | "ample liquidity to ... expand shareholder return of capital" (Glover, Q4-25 PR, Feb-26) | **$0 buybacks H1-26**. "we feel like we want to be in that cash build mode for now" (Steddum, Q2-26 call). |
+| Cash target | "~$700 million" target first set in the FY24 10-K (Feb-25), reiterated in FY25 10-K and Q2-26 10-Q | Never reached since: $531.8M (Q3-25), $144.8M (Q4-25), $248.6M (Q2-26). No special since 2024. |
+| Dividend | +37% in Q3-24, "largely supported by our recent acquisitions"; +12.5% in Feb-26 | Delivered both. |
+
+**Read.** Operations deliver: royalty volumes, produced water and margins hit records in 7 of 8 quarters. **Timelines and capital-return language do not.** Every desal date slipped, and the capital-return promise reversed within six months. That pattern is common when a premium multiple is being defended with narrative.
+
+**Data centers, power, desalination: contracts vs MOUs vs aspiration.**
+
+| Status | Item | Exact source language |
+|---|---|---|
+| **Signed / definitive** | Kilby land sale to Chevron. $42.5M nominal over ~20 years (PV $20.9M), developer put / TPL call. | 10-Q Q2-26 |
+| **Signed / definitive** | Water-supply agreement for the Kilby gas generation, plus an option to supply the data center. Volumes and price undisclosed. | "TPL secured a water supply agreement for the gas-powered generation and an option to provide additional water to the data center facility" (Glover, Q1-26 PR) |
+| **Signed / definitive** | Bolt: $50M equity plus warrants and a water ROFR | 8-K 2025-12-17 |
+| **Signed / definitive** | Land owned for data centers: "over 10,000 acres of land in Shackelford and Jones County ... for approximately $100 million" | Glover, Q2-26 call. No customer disclosed. |
+| **LOI / RFP stage (not signed)** | Bolt's pipeline | "Advancing LOI and RFPs with various blue-chip operators/developers/customers" (Midland deck, May-26) |
+| **Aspiration** | 25 GW | "We're in advanced conversations with multiple hyperscalers, AI labs, and power generators on 25 gigawatts of projects right now" (Glover, Q2-26 call) |
+| **Aspiration** | West Texas as a hub | "West Texas is rapidly becoming a dominant global hub for power and compute" (Glover, Q2-26 call) |
+| **Aspiration** | Desal commercialization | "productive conversations and interest from energy supermajors and large independents and hyperscalers" on license / JV / spin / cost-plus (Midland deck) |
+
+For scale: TPL's own deck cites ERCOT large-load requests of ~200+ GW by 2030. 25 GW of "conversations" is a share of a queue, not a backlog. **Nothing in the aspiration rows is modelable.** I carry it only as the $15-60/share optionality line.
+
+### R2.3 — Water moat check
+**Western Midstream / Aris** (WES FY25 10-K, Q2-26 release, Q4-24 release; all primary):
+- Aris brings ~830 miles of produced-water pipe, 1,812 MBbl/d handling, 1,560 MBbl/d recycling and 625,000 dedicated acres, located in Lea/Eddy (NM) and West Texas. WES also owns or leases 45,700 acres in Lea, Andrews and Gaines.
+- WES Delaware produced-water throughput was **2,939-2,993 MBbl/d** in Q2-26 (+5% QoQ). WES says "higher commodity-price environment has incentivized many of our Delaware Basin producing customers to increase activity levels in the second half of 2026."
+
+**Pathfinder** (WES Q4-24 release, FY25 10-K):
+- "sanctioned the construction of the Pathfinder pipeline to transport over 800 MBbls/d of produced water for disposal at WES's existing and new disposal facilities in eastern Loving County."
+- Backed by an OXY agreement: up to 280 MBbl/d firm gathering/transport and 220 MBbl/d firm disposal, with MVCs. Nine new SWDs in eastern Loving. $400-450M capex. In service Q1-27.
+- WES also "executed an agreement for incremental disposal capacity to support the Pathfinder pipeline." **The counterparty is not named.**
+
+**How much could bypass TPL.**
+- The bounded worst case assumes every barrel Pathfinder moves previously paid TPL a royalty and none of it touches TPL land after.
+- 220 MBbl/d (OXY firm disposal) to 800 MBbl/d (full capacity) is **4.5-16.4% of TPL's 4,872 MBbl/d**.
+- That is $6-24M/yr of revenue, $0.07-0.28/share/yr after tax, and **~$1-4/share of PV**.
+- The realistic case is smaller, for three reasons:
+  1. The line runs *within* the Delaware to Loving County, where TPL holds 63,053 surface acres and 24,805 NRA.
+  2. OXY is TPL's #1 near-term operator, which cuts both ways.
+  3. Permian produced water keeps outgrowing injection capacity (B3 forecast in TPL's deck).
+- The larger unquantified risk is **New Mexico-origin water**. TPL earns royalties on water "that originates from wells located off TPL acreage, including from New Mexico" (Midland deck). An integrated WES/Aris system can keep NM water in NM. TPL does not split out NM-origin volume, so this cannot be sized from public data.
+- **Verdict: produced-water royalty growth is not structurally at risk from 2027. K2 stays as the tripwire.**
+
+**Texas disposal and seismic rules** (primary: RRC release 2025-05-16):
+- Effective 2025-06-01 for **new and amended** Permian SWD permits, deep and shallow: area of review expanded from ¼ to ½ mile; surface injection pressure capped so it "will not fracture the confining strata"; and "limits on the maximum volumes that SWDs can inject based on the pressure in the disposal reservoirs."
+- Wells within 25 km of a seismic event stay under the separate seismicity review.
+- **The rules do not reach existing permits**, which grandfathers TPL's existing produced-water royalty base.
+- Northern Culberson-Reeves seismic response area: deep-disposal ban from Jan-2024 per trade press. I could not open the RRC SRA documents, so this is unverified. It sits on TPL's core counties (Culberson 270,853 / Reeves 188,107 surface acres).
+- **Net effect:** pore-space scarcity raises the value of TPL's *permitted* capacity, and caps on new permits slow everyone's growth. It is neutral-to-positive near term and negative only if the RRC moves against existing permits. **Watch for that.**
+
+### R2.4 — Royalty durability
+- **Inventory.**
+  - Primary anchor: ~14 years of sub-$40 inventory at the YTD-3Q-2022 net spud rate (TPL Nov-2022 deck, Enverus), drawn on a chart of up to ~19k gross locations. Rolled forward, that is **~10 years of sub-$40 inventory from today**, if spud pace equals 2022.
+  - Two things push the other way. The 2024-25 acquisitions added 28,902 NRA (1/8 basis, ~13% of NRA) of mostly Midland core. And the $40-60 breakeven inventory adds years. Enverus via TPL counts ~65,000 sub-$60 Permian locations, which is ~12 years at 2025's 457 hz wells/month.
+  - **Base read: a plateau around the early-to-mid 2030s, not a cliff.** My base case's 0% royalty growth in 2032-36 and −1% terminal match that.
+  - I found no public Enverus or Novi estimate specific to TPL beyond the 2022 deck. A refreshed figure would need TPL to disclose one, or a paid dataset.
+- **Where the NRA sits** (FY25 10-K): Culberson 60,770, Reeves 60,431, Loving 24,805, so **65% is Delaware**. Midland-basin counties (Midland, Martin, Glasscock, Upton, Howard, Reagan) hold ~44k (20%). About 180k surface acres in Hudspeth, El Paso and Jeff Davis carry essentially no royalty activity.
+- **Operators.** By net producing wells (Q2-26 deck, visual read of the chart, approximate), the largest are **Devon, ExxonMobil, OXY, Chevron, Diamondback**, then EOG, ConocoPhillips, bpx and APA, with "other" ~15%.
+  - The NRI-weighted near-term pipeline is the table in "What changed" item 6 (**top 5 ≈ 63%**). By region, the pipeline is 77% Delaware in permits, 56% Delaware / 41% Midland in DUCs (the Midland share is rising with acquisitions), and 80% Delaware in completions.
+  - Conversion: ~91% of permits are drilled within 12 months, ~89% of DUCs completed within 12 months, ~67% of completed wells producing within ~1 month.
+  - By FY25 revenue: supermajors 37% / large-cap independents 35% / other 28%. ~40% of revenue comes from three customers (10-K).
+- **Activity.** Permian ~270 rigs (week of 2026-09-25, Baker Hughes via wire; I couldn't reach the BH site directly), up from 263 on 08-07 and the 2025 average of 257. US oil rigs 456 on 10-02, the highest since May 2025. **Activity is turning up with oil**, which supports near-term volumes but not the 2030s plateau.
+
+### R2.5 — Governance after Stahl
+- **Who controls Horizon now.** Steven Bregman and Peter Doyle were named co-CEOs on 2026-04-08 (HKHC 8-K). Founders' Committee: Bregman, Doyle, Tom Ewing.
+  - HKHC 2026 proxy: **Horizon Common, Inc. holds 44.1%**. Bregman (49.9%) and Doyle (53.3%) are each deemed beneficial owners of that block plus FRMO's 823,923 shares. **Stahl's estate and family: 49.9%**, overlapping the same block.
+  - HKAM (HKHC's adviser) reports **sole voting and dispositive power** over the 10.1M TPL shares (13D/A). **The TPL vote is effectively Bregman + Doyle.** Doyle sits on TPL's board under a standstill.
+- **Why Horizon is a structural seller.** HKHC regulatory AUM was $10.8B at 6/30/26. 10.1M TPL shares were ~$4.4B at the 6/30 price (~41% of AUM) and ~$3.4B at today's price.
+  - HKHC's 10-Q: TPL "is widely held across HKHC's private funds and SMAs." H1-26 saw **$181.9M of redemption payables settled in kind**; the securities aren't itemized.
+  - **Client redemptions mechanically become TPL supply.**
+- **Complete Form 144 history** (electronic 144s required since 2023):
+
+| Filed | Filer | Shares | Value |
+|---|---|---|---|
+| 2025-02-25 | Epps (director) | 275 | $0.36M |
+| 2025-03-13 | Dobbs (GC) | 1,150 | $1.55M |
+| 2025-03-14 | Steddum (CFO) | 1,000 | $1.25M |
+| 2026-02-26 | Epps | 895 | $0.46M |
+| 2026-06-05 | Steddum | 4,000 | $1.63M |
+| **2026-06-12** | **HKAM** | **148,820** | **$55.0M** |
+| **2026-09-17** | **HKAM** | **95,318** | **$33.3M** |
+
+  **Horizon filed none before Stahl's death.** It has filed two in the six months since.
+- **What the Texas redomestication changes** (DEF 14A, vote 2026-11-05; needs a majority of outstanding shares):
+
+| Kept the same | Changed |
+|---|---|
+| Majority-of-outstanding vote for mergers and asset sales (the charter opts down from the TBOC default of 2/3) | Jury-trial waiver for internal claims |
+| 25% threshold to call special meetings | Exclusive forum moves to the Texas Business Court |
+| No cumulative voting | TBOC derivative-suit demand rules, plus court-certified independent committees that can dismiss suits |
+| Majority voting for directors | Written consent only if unanimous (today: board-directed) |
+| Advance-notice bylaws | TBOC business-combination statute (20% "affiliated shareholder", 3-year bar, 2/3 disinterested vote). Horizon is below 20%. |
+| **No minimum ownership thresholds** for derivative suits or proposals | Proxies valid 11 months instead of 1 year |
+
+  **Net: a modest reduction in litigation leverage, no entrenchment.** Not a reason to own or avoid the stock.
+
+### R2.6 — Red team: the steelmanned short, then the verdict on the buy price
+No published activist short report on TPL was found. The bearish public material is quant-screen and valuation pieces (Seeking Alpha "Quantitative Metrics Warn Of A Sell Signal"; Walnut "bull and bear case"; Simply Wall St). Short interest is ~4.2M shares, ~6% of shares outstanding (7.2% of float per stockanalysis), with 14 days to cover at the 09-15 settlement, steady at 3.9-4.6M since March. That reads as a patient, persistent valuation short, not a catalyst short. **The steelman:**
+1. **"You earn 3.5%."** On the market's own futures curve and a growth path that already assumes the Permian keeps growing to 2031, the base case IRR at $340 is ~3.5%, below T-bills. You need the 2018-25 decade to repeat just to reach 8.7%.
+2. **"The market pays 4-7x what the royalty market pays per acre."**
+   - Viper bought Sitio for ~$4.0B / ~34,300 NRA = **~$117k per NRA** (Aug-25, Viper FY25 10-K).
+   - Viper's Diamondback drop-down: $873M cash + 69.6M units for 24,446 NRA, **~$148k/NRA** (my estimate using ~$40/unit).
+   - TPL's own Midland buy: ~$208k per 100%-basis NRA.
+   - TPL's EV is **~$830k per 100%-basis NRA** (28,000). Strip out the water and surface value (~$54/share of my $133 base, ~40%) and the royalty acres are still priced at ~2.5-4x the transaction market.
+   - Basis caveat: Viper doesn't label its basis. A 100% basis is inferred from 96,003 NRA over 4.46M gross acres.
+3. **"Peak earnings, backwardated."** Q2-26's record FCF used $97.55 realized oil. The curve says ~$60 by 2031, and TPL is unhedged by choice.
+4. **"The narrative is being financed by the multiple."** Desal is ~12 months late. "25 GW" is conversations. $160M has gone to Bolt and out-of-basin land. Capital return was promised in Feb and withdrawn in Aug. Insiders own 0.36%.
+5. **"The steward is a forced seller."** TPL is a third-plus of Horizon's AUM. The founder has died. Horizon filed its first-ever 144s within 10 weeks of his death. In-kind redemptions turn clients into sellers. And the passive bid only holds its weight; it doesn't expand the multiple.
+6. **"Concentrated tail."** Five operators drive ~63% of near-term NRI. OXY, #1 at ~23%, is the anchor shipper for a competitor's produced-water line.
+
+**Where the steelman fails.**
+- None of it breaks the business. There's no leverage, the margins are 82-88%, the surface and produced-water streams grew through a 31% oil decline, and Pathfinder is bounded at ≤$4/share.
+- The short works on **price and flows**, not solvency or moat. Shorts are therefore exposed to an oil spike and a Delaware activity rebound. Both are partly happening (rigs at 270, oil rigs at 15-month highs).
+
+**Does the buy price hold?**
+- **≤$195: no** at my central 8.5% discount rate; yes only at 7.5%.
+- **Revised buy price ≤$175.** That equals the 8.5% probability-weighted value, with base IRR ~7% and bull ~12%. ~23x TTM EBITDA is still a premium multiple, but one backed by perpetual assets.
+- **Deep-work trigger $225** (FY23-trough multiple). Lane-4 entry only at ≤$175 with K1-K3 intact.
+
+### R2 kill conditions and watch list (supersedes R1 where different)
+- **K1** (royalty MBoe/d down YoY two quarters running with WTI >$60), **K2** (PW royalty volumes down YoY two quarters running) and **K3** (>$500M non-core spend without disclosed contracted revenue, or equity issued for M&A) stand unchanged.
+- **New watch items:**
+  - Any RRC action on **existing** SWD permits in Culberson/Reeves/Loving.
+  - Pathfinder in-service (Q1-27) and the **named counterparty** of WES's incremental disposal agreement.
+  - A Horizon 13D/A crossing below ~13.7% (triggers a filing).
+  - Bolt LOIs converting to disclosed contracts.
+  - The Phase 2B $/bbl unit cost (first disclosure expected with Q3/Q4-26 results).
+  - Q3-26 buybacks (none would confirm "cash build mode").
+
+### R2 sources (additional, accessed 2026-10-04)
+27. **NYMEX WTI (CL) and Henry Hub (NG) futures settles, Dec-26 to Dec-31**, via Yahoo Finance chart API (e.g., https://finance.yahoo.com/quote/CLZ27.NYM , https://finance.yahoo.com/quote/NGZ27.NYM). Tier: scraped (exchange data via aggregator). Some long-dated quotes are stale.
+28. **Aegis Hedging, "Basis Brief: Waha Gas"** https://aegis-hedging.com/insights/basis-brief-waha-gas and SynMax on Blackcomb/Hugh Brinson https://blog.synmax.com/hyperion-client/blackcomb-hugh-brinson-pipelines. Tier: trade (search snippet).
+29. **TPL earnings releases Q3-24 to Q1-26 (EX-99.1).** e.g. https://www.sec.gov/Archives/edgar/data/1811074/000181107425000042/exhibit991q42024earningsre.htm , https://www.sec.gov/Archives/edgar/data/1811074/000181107426000016/exhibit991q42025earningsre.htm , https://www.sec.gov/Archives/edgar/data/1811074/000181107426000033/exhibit991q12026earningsre.htm. Guidance quotes and 2024 acquisition prices ($120.3M / $275.2M / $395.5M / $45.0M). Tier: primary.
+30. **TPL FY24 10-K** https://www.sec.gov/Archives/edgar/data/1811074/000181107425000044/tpl-20241231.htm (origin of the $700M cash target). Tier: primary.
+31. **TPL Nov-2022 investor deck (8-K)** https://www.sec.gov/Archives/edgar/data/1811074/000181107422000076/invdecknov2022.htm ("~14 years of inventory life ... breakevens under $40/bbl"). Tier: primary.
+32. **TPL Q2-26 investor deck slide images 20 and 37** (operator mix, NRI pipeline by operator and region): https://www.sec.gov/Archives/edgar/data/1811074/000181107426000056/a992-2q2026tplinvestorpr020.jpg , https://www.sec.gov/Archives/edgar/data/1811074/000181107426000056/a992-2q2026tplinvestorpr037.jpg. Tier: primary.
+33. **Q2-26 call transcript extract (AllMind)** https://allmind.ai/earnings/event/2943272 — Glover/Steddum/Crain quotes; analysts Whitfield (Texas Capital), Rezvan (KeyBanc), Huang (TPH). Tier: scraped transcript extract. **StockTaper summaries for Q3-25 to Q1-26:** https://www.stocktaper.com/earningsCallSummary/TPL. Tier: scraped (AI summary).
+34. **Western Midstream Q2-26 release** https://www.sec.gov/Archives/edgar/data/0001423902/000142390226000092/wes2026q2xex991xearningsre.htm ; **Q4-24 release** https://www.sec.gov/Archives/edgar/data/1423902/000142390225000030/wes2024q4xearningsrelease.htm ; **FY25 10-K** https://www.sec.gov/Archives/edgar/data/1423902/000142390226000030/wes-20251231.htm. Tier: primary (opened). OXY MVC terms (280/220 MBbl/d, $400-450M) from the WES Q4-24 guidance exhibit via search snippet: https://www.sec.gov/Archives/edgar/data/1423902/000142390225000030/wes2024q48-kxguidance.htm.
+35. **Railroad Commission of Texas, "RRC Issues Enhanced Guidelines for Permian Basin Disposal Wells" (2025-05-16)** https://www.rrc.texas.gov/news/05162025-permian-disposal-wells-guidance-release. Tier: primary (regulator).
+36. **Horizon Kinetics Holding Corp: 8-K 2026-04-08** https://www.sec.gov/Archives/edgar/data/88000/000119312526147613/hkhc-20260407.htm ; **DEF 14A 2026-04-20** https://www.sec.gov/Archives/edgar/data/88000/000119312526164084/hkhc-20260420.htm ; **10-Q Q2-26** https://www.sec.gov/Archives/edgar/data/88000/000119312526349320/hkhc-20260630.htm. Tier: primary.
+37. **TPL Form 144 index (all electronic 144s)** via https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1811074&type=144. Tier: primary.
+38. **Viper Energy FY25 10-K** https://www.sec.gov/Archives/edgar/data/2074176/000207417626000010/vnom-20251231.htm (Sitio closed 2025-08-19, ~$4.0B, ~34,300 NRA; 2025 drop-down 24,446 NRA). Tier: primary.
+39. **FINRA short interest via Equibles** https://equibles.com/stocks/tpl/shortinterest. Tier: scraped.
+40. **Baker Hughes rig count via BOE Report** https://boereport.com/2026/10/02/us-energy-firms-cut-rigs-for-first-time-in-six-weeks-says-baker-hughes-2/ ; https://boereport.com/2026/09/18/us-energy-firms-add-rigs-for-second-week-to-highest-since-may-2024-baker-hughes-says/. Tier: trade (wire). The Permian 270 figure is a search snippet; rigcount.bakerhughes.com was not reachable.
+41. **Bearish/valuation coverage:** https://seekingalpha.com/article/4837069-texas-pacific-land-quantitative-metrics-warn-of-a-sell-signal ; https://walnutinvest.com/stocks/tpl/is-it-a-buy-or-sell. Tier: scraped (titles/snippets only).
+
+### R2 — still could not verify
+- **Full verbatim transcripts for Q3-24 through Q1-26.** I used releases plus AI summaries. Even the Q2-26 quotes are a third-party extract, not the IR replay.
+- **RRC primary seismic-response-area orders** (Northern Culberson-Reeves deep-disposal status).
+- **Permian rig count directly from Baker Hughes.**
+- **The counterparty of WES's incremental Pathfinder disposal agreement.** If it's TPL, Pathfinder is upside.
+- **NM-origin share of TPL's produced-water royalty volume.**
+- **Operator percentages of net producing wells** (visual read of a chart).
+- **Viper's NRA basis** (inferred) and the unit price used in the drop-down $/NRA.
+- **Composition of HKHC's $181.9M in-kind redemptions.**
+- **The Waha 2028+ basis path** (my assumption).
+- **Any TPL-specific inventory estimate newer than the 2022 deck.**
 
 ## Sources
 Accessed 2026-10-04.

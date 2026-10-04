@@ -5,7 +5,7 @@ last_pass: 2026-10-04
 next_pass: 2026-10-05
 crm_status: live
 frontmatter_note: "TERMINATED 2026-09-18. This file opened with `---` on line 1 and had NO closing delimiter - `grep '^---$'` returned only line 1 and line 4798, and 4798 is a horizontal rule inside a prose section. **This file has never had parseable frontmatter.** Every number below has been read by agents as prose and by no parser at all, which is exactly how a wrong `sends_ever` sat here unchallenged. The closing `---` was added this pass."
-contacts_total: 319     # RE-COUNTED FROM DISK 2026-10-04 at write time (README excluded): 313 + giovanna-notaro, joshua-becker, alexa-brennan (sourced) + bryan-liu, daniel-hoffman, bianca-sanchez (connect queue, from Kenneth's export).
+contacts_total: 324     # RE-COUNTED FROM DISK 2026-10-04 at write time (README excluded): 313 + giovanna-notaro, joshua-becker, alexa-brennan (sourced) + bryan-liu, daniel-hoffman, bianca-sanchez (connect queue, from Kenneth's export).
 sends_ever_by_extro: 0   # Messages DRAFTED BY THIS AGENT that Kenneth has sent: ZERO, after 55 passes. Only Kenneth's hand changes this. THIS is what the old `sends_ever: 0` was actually measuring.
 sends_ever_by_kenneth: 5 # Messages KENNETH SENT HIMSELF that are recorded in this CRM: FIVE. Re-derived from disk 2026-09-18 - `first_touch` is non-empty on albert-savastano, anthony-rizzo, chris-bracco, david-bradley, ryan-mcneilly. **The single `sends_ever: 0` field was REPLACED by these two because one number cannot carry both meanings and the collapse produced a FALSE BRIEF.** The 09-17 comment read "0 of 247 files carry a non-empty `first_touch`" while `contacts_total` in the same block read 257 - a copied-forward 09-11 denominator asserted as a fresh re-derivation (les-00012). Timestamps pin it: the five files were written 2026-09-17 11:40; the brief denying they exist was written 2026-09-17 17:56. Six hours apart, same day, same agent. From that false zero the brief derived "no contact can have lapsed", which is why a 255-day-dormant Santander MD who had taken Kenneth's phone call appeared on no overdue list.
 overdue: 75          # RE-DERIVED 2026-10-04 by script (`next_touch` < 2026-10-04).
@@ -30,6 +30,13 @@ pirate_handoff_pending: "Jason Lane - CCO, Santander US Capital Markets. JD Seto
 ---
 
 # Network
+
+## RE-FIRE 2026-10-04 (extro 24/7): 3 leftover queue moves drafted, 2 net-new analysts (1 sourced from the web + 1 from the export), part B 1 of 2
+
+**Queue:** the three `owner: extro` moves with no section from the 05:11 pass are now filed in `connect/drafts/2026-10-04.md`. Files were created for each (`in_crm: false`). **Carswell** (MS corporate treasury, SHU '26) goes 10-14. His only thread message (08-15) was a side-venture pitch "with my trainer", and the draft owns it and starts over. **Waldron** (JPM CADP, SHU '26, Delaware) goes 12-01, priority low, honouring pirate's "not this semester". **Olayiwola** (JPM MMBSI analyst, rung 4 only) goes 12-08. JPM sends are now one per week after the 10-08 to 11-17 block. All gate SEND at analyst (SIGNAL 69).
+**Sourcing (A): 2 net-new, both analyst, 0 md, 0 Seton Hall alumni.** Izaac Brook (RBC US rates desk strategy, sourced DOWN from `blake-gwinn.md`'s desk; RBC Macro Minutes archive + BrokerCheck Active) and Malik Olayiwola (export). Carswell and Waldron are in pirate's alumni CRM, so they don't count as net-new. **Quota of 3 missed, honestly.** Surfaces tried and empty for junior markets seats: Tulane Freeman spotlights (2025-26 pages re-read: none S&T beyond Becker and Lacerda), Stevens 25U25 (students only), STANY committees (404), BMO bios (403), NatWest author page (Nevruzi listed as "former"), Steven Zeng (DB, still third-party-only title).
+**Part B: 1 of the 2 asked.** Izaac Brook cold note, 238 chars, send 10-20. No honest second touch was available. Every overdue junior s-and-t contact with a verified channel already carries an unsent draft, and the only follow-up debts (Bracco, Bradley, McNeilly) are drafted and dated. Writing a second version would duplicate them.
+**contacts_total: 324 on disk** (README excluded; the 319 header was already one short before the 4 adds). **sends_ever_by_extro: 0.**
 
 ## READ FIRST (63) - the send sheet was rewritten for voice: no default escape hatch, sign-off by channel, one specific ask each. 22 messages, all SEND. 2026-10-04.
 

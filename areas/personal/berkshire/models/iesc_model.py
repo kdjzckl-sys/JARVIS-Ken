@@ -1,12 +1,27 @@
-"""IESC FY27-29 segment model, DCF, reverse DCF, sensitivity. All $M; per-share post-split."""
+"""IESC FY27-29 segment model, DCF, reverse DCF, sensitivity. All $M; per-share post-split (2:1 split 2026-08-21).
+
+Berkshire agent, built 2026-10-04 (round 2), audited 2026-10-04 (round 3).
+Round-3 audit changes (see brief "Round 3"):
+  1. Shares: basic 39.85M -> DILUTED 40.40M (Q3 FY26 diluted 20,198k pre-split x2) + 0.431M DBM stock consideration.
+  2. SBC: removed the $15M/yr equity-SBC add-back from FCF (treated as a real economic cost; dilution
+     not separately modeled). Cash-settled awards were already a cash cost inside EBIT (no change).
+  3. Non-operating assets: marketable securities at market (~$319M at 2026-10-02 prices on 6/30 13F holdings,
+     unverified that holdings are unchanged) less ~25% tax on ~$65M cumulative unrealized gains;
+     + other investments $63.9M at book (Jett Texas etc.); - NCI $5.3M.
+  4. Terminal: reinvestment rate now tied to growth/ROIC (reinvest = g / ROIC_TERM) instead of a flat 15%.
+  5. Tax 25% retained (FY25 adjusted effective 26.8%, Q3 FY26 adjusted 25.1%); 26% tested in sensitivity.
+Sources: IES 10-Q Q3 FY26, FY25 10-K, Q3 FY26 release, 13F-HR 6/30/26; INNOVATE 10-K FY25 / 10-Q Q2-26.
+"""
 import itertools
 
-SH_BASE = 39.85            # post-split shares (stockanalysis 2026-10-02)
+SH_BASE = 40.40            # DILUTED post-split shares (Q3 FY26 diluted 20,198k x2); basic 39.85M
 SH_DBM = 0.431             # 215,487 pre-split x2
 PRICE = 339.34
-CASH_SEC_0630 = 77.3 + 310.6
+SEC_MKT = 319.2            # 6/30 13F holdings marked at 2026-10-02 closes
+CASH_SEC_0630 = 77.3 + SEC_MKT - 0.25 * 65.0 + 63.9 - 5.3   # cash + securities (after tax on gains) + investments - NCI
 TAX = 0.25
 WACC = 0.10
+ROIC_TERM = 0.25           # terminal incremental ROIC (vs ~47% today) - contractor fade
 G_TERM = 0.03
 
 # FY26E = 9M actual + Q4 estimate
@@ -61,7 +76,7 @@ def project(org, dbmrows=None, debt0=300.0, rate=0.065):
         nwc = 0.06 * rev  # normalize to FY25 level (5.9% of revenue)
         dnwc = nwc - nwc_prev
         capex = 0.03 * o['rev'] + (0.02 * dbmrows[y]['rev'] if dbmrows else 0)
-        sbc = 15
+        sbc = 0  # round 3: no SBC add-back
         fcf = ni + da + sbc - dnwc - capex
         fcf_unlev = ebit * (1 - TAX) + da + sbc - dnwc - capex
         if dbmrows:
@@ -74,7 +89,7 @@ def project(org, dbmrows=None, debt0=300.0, rate=0.065):
     return rows
 
 
-def dcf(rows, with_dbm, fade_years=2, term_margin_mult=1.0):
+def dcf(rows, with_dbm, fade_years=2, term_margin_mult=1.0, fade_g=0.05):
     # explicit FY27-29 unlevered FCF, fade 2 yrs at 5% growth, then Gordon terminal
     pv = 0.0
     fcfs = [r['fcf_unlev'] for r in rows]
@@ -86,12 +101,13 @@ def dcf(rows, with_dbm, fade_years=2, term_margin_mult=1.0):
     # steady-state FCF for fade: use FY29 NOPAT-based FCF with NWC at growth rate
     last = rows[-1]
     nopat = last['ebit'] * (1 - TAX) * term_margin_mult
-    f = nopat * 0.85  # reinvestment ~15% of NOPAT to grow ~4-5% at high ROIC
+    f = nopat * (1 - fade_g / ROIC_TERM)  # reinvest = growth / ROIC during fade
     for _ in range(fade_years):
-        f *= 1.05
+        f *= 1 + fade_g
         pv += f / (1 + WACC) ** t
         t += 1
-    tv = f * (1 + G_TERM) / (WACC - G_TERM)
+    # terminal: re-base FCF to reinvestment consistent with 3% growth
+    tv = (f / (1 - fade_g / ROIC_TERM)) * (1 - G_TERM / ROIC_TERM) * (1 + G_TERM) / (WACC - G_TERM)
     pv += tv / (1 + WACC) ** (t - 1)
     net_cash = CASH_SEC_0630 + 100  # + Q4 FCF est
     if with_dbm:
@@ -170,3 +186,15 @@ if __name__ == '__main__':
             org = organic(comm_g=(cg, cg / 2, cg / 4), infra_m=(im, im, im))
             line += f'{dcf(project(org, dbm_s["BASE"]), True):>8.0f}'
         print(line)
+
+
+    print('ROUND-3 DCF TABLE (with DBM): fade 2y@5% / 5y@8% / 7y@10%, WACC 9% and 10%')
+    for name in ('BEAR', 'BASE', 'BULL'):
+        r1 = project(organic(**scen[name]), dbm_s[name])
+        out = []
+        for w in (0.09, 0.10):
+            WACC = w
+            globals()['WACC'] = w
+            out += [round(dcf(r1, True, fy, fade_g=fg)) for fy, fg in ((2, 0.05), (5, 0.08), (7, 0.10))]
+        globals()['WACC'] = 0.10
+        print(f'  {name}: WACC9% {out[:3]}  WACC10% {out[3:]}  FY28 EPS {r1[1]["eps"]:.2f}')

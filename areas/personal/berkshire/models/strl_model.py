@@ -1,6 +1,9 @@
 # STRL segment model, Berkshire round 2, 2026-10-04. All $M except per-share.
 # Base year 2026E reconstructs FY26 guidance midpoint (rev $4,075M, GAAP EPS ~$17.5).
-R=0.10; G_TERM=0.03; SH=31.1; NET_CASH=181.0-95.0   # net cash less max earn-outs (CEC $80M + Stone Ridge $15M)
+R=0.10; G_TERM=0.03; SH=31.1
+# ROUND 3 AUDIT FIX: use generally-available net cash ($306.9M GA cash - $283.9M debt = $23M; JV cash $157.6M is partly partners'),
+# less max earn-outs ($95M), PLUS est. H2-2026 FCF (~$288M: NI ~$293M + D&A ~$60M - capex ~$65M, NWC flat) which round 2 omitted.
+NET_CASH=23.0-95.0+288.0
 TAX=0.245; K_COVER=0.96   # backlog / next-year revenue (6/30/26: $4.33B vs ~NTM $4.5B)
 AR_PCT=0.131              # (AR + contract assets - AP) / annualized revenue, Q2-26: (770.7+156.3-316.0)/(4*1168.2)
 CL_PCT=0.181              # contract liabilities / TTM bookings: 802.6 / ~4,440
@@ -61,7 +64,7 @@ for k,v in S.items():
     print(k); val,rows=run(**v,verbose=True); res[k]=val
 w=[0.20,0.40,0.25,0.15]
 print("prob-weighted (20/40/25/15):", round(sum(a*b for a,b in zip(res.values(),w))))
-print("prob-weighted round-1 weights (20/40/25/15 same order) ->",)
+print("prob-weighted round-3 weights (20/45/25/10):", round(sum(a*b for a,b in zip(res.values(),[0.20,0.45,0.25,0.10]))))
 # Sensitivity grid: value/share vs steady-state E-Infra margin and 2026-30 revenue CAGR (all segments scaled)
 print("\nGRID value/share: rows = E-Infra op margin (2028+), cols = 2026-30 revenue CAGR")
 cagrs=[-0.10,-0.05,0.0,0.05,0.10,0.15,0.20,0.25]
