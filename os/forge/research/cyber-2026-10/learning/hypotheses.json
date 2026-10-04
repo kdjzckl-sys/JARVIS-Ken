@@ -1,110 +1,124 @@
 {
- "_about": "WARRANT thesis learning layer. Each hypothesis is a load-bearing assumption from 00-brief / 03-spec / 04-maritime. Evidence accrues in evidence.jsonl (append-only); score.py (Class C, no LLM) turns it into LEDGER.md. Kill check 2026-12-01.",
- "hypotheses": [
-  {
-   "id": "H1",
-   "claim": "Insurers or MGAs will price a premium credit or coverage condition off AI-agent controls evidence (logs, per-action authorization).",
-   "supports_if": "a carrier/MGA/broker launches affirmative AI coverage conditioned on controls; AIUC/Armilla/Testudo deals with named carriers; underwriting questionnaires asking about agent controls",
-   "weakens_if": "insurers price AI risk without controls evidence, or exclude it entirely with no path back",
-   "kill_relevant": true
-  },
-  {
-   "id": "H2",
-   "claim": "SMBs (10-200 staff) are deploying agents with write access to money, email or customer data at meaningful volume.",
-   "supports_if": "surveys/usage stats of SMB agent adoption with write actions; n8n/Zapier/Make agent usage; SMB agent-caused incidents",
-   "weakens_if": "SMB AI use remains read-only chat/copilots",
-   "kill_relevant": true
-  },
-  {
-   "id": "H3",
-   "claim": "Platforms will NOT ship good-enough agent authorization to the SMB tier within 12 months (WARRANT's main threat).",
-   "supports_if": "platform agent-governance features stay enterprise-only or E5-tier",
-   "weakens_if": "Microsoft (Entra Agent ID/Purview), Google, Okta, CrowdStrike or Cloudflare ship per-action agent approval at SMB price points",
-   "kill_relevant": false
-  },
-  {
-   "id": "H4",
-   "claim": "Per-action, intent-bound agent authorization is still an open gap rather than a solved commodity.",
-   "supports_if": "MCP Enterprise-Managed Authorization adoption is early; few production per-action approval products",
-   "weakens_if": "multiple funded startups or open-source projects ship it broadly; spec makes it trivial",
-   "kill_relevant": false
-  },
-  {
-   "id": "H5",
-   "claim": "AI-agent-caused incidents with real dollar losses are rising and publicly documented (demand for evidence).",
-   "supports_if": "named incidents where an agent action caused financial loss, data exfiltration or fraud",
-   "weakens_if": "incidents remain hypothetical or lab-only",
-   "kill_relevant": false
-  },
-  {
-   "id": "H6",
-   "claim": "Maritime/OT security vendors cover visibility and detection but not command-level authorization plus evidence-grade records.",
-   "supports_if": "vendor docs show monitoring only; operators/insurers describe a forensics gap",
-   "weakens_if": "Shift5/Cydome/Dragos/Claroty/Nozomi/Naval Dome ship command gating or tamper-evident command logs",
-   "kill_relevant": false
-  },
-  {
-   "id": "H7",
-   "claim": "The USCG MTS cyber rule (plans due 2027-07-16) is driving maritime cyber purchases now.",
-   "supports_if": "operators procuring for compliance; USCG guidance/enforcement news; consultancies selling CySO packages",
-   "weakens_if": "deadline delays, rule litigation or weak enforcement",
-   "kill_relevant": false
-  },
-  {
-   "id": "H8",
-   "claim": "VL Prosperity incident: facts, method and attribution as they develop (context, not a bet).",
-   "supports_if": "n/a: track updates",
-   "weakens_if": "n/a",
-   "kill_relevant": false
-  },
-  {
-   "id": "H9",
-   "claim": "AI consultants/MSPs will bundle a governance/authorization layer into agent deployments (channel viability).",
-   "supports_if": "MSP/consultant offerings bundling AI governance; MSP platforms adding agent controls",
-   "weakens_if": "MSPs avoid AI liability or platforms disintermediate them",
-   "kill_relevant": false
-  },
-  {
-   "id": "H10",
-   "claim": "US federal buyers (Navy/MSC, USCG, MARAD, DHS/CISA, DIU, DARPA, SBIR/STTR) are actively funding or soliciting command-level authorization and tamper-evident OT forensics for vessels or ports.",
-   "supports_if": "open SBIR/STTR/DIU/AFWERX/NavalX topics, BAAs, OTAs or awards naming shipboard/port OT cyber, command authentication or OT forensics; post-VL-Prosperity appropriations or directives",
-   "weakens_if": "no open solicitations; federal spend flows only to incumbents/primes via existing IDIQs",
-   "kill_relevant": false
-  },
-  {
-   "id": "H11",
-   "claim": "Marine insurers (hull, P&I, cargo) condition cover or pricing on OT cyber controls, so evidence-grade command logs have an insurability buyer in maritime.",
-   "supports_if": "P&I clubs/Lloyd's market buy-backs of cyber exclusions (CL380/LMA) conditioned on controls; class notations (DNV/ABS cyber) affecting premiums",
-   "weakens_if": "marine cyber stays a flat exclusion with no controls-based buy-back",
-   "kill_relevant": false
-  },
-  {
-   "id": "H12",
-   "claim": "A small entrant can reach maritime/port OT buyers within 12-18 months via a non-federal path (fleet operators, port authorities, class societies, primes' innovation programs) without FedRAMP/CMMC/clearances first.",
-   "supports_if": "startups (Cydome, Shift5 early) landing operators/ports pre-FedRAMP; port authority pilot programs; prime/OEM partner programs",
-   "weakens_if": "buyers require ATO/CMMC/class approval before any pilot",
-   "kill_relevant": false
-  },
-  {
-   "id": "H13",
-   "claim": "IACS UR E26/E27 (and class rules) create mandatory demand for on-board access control and audit logging on newbuild ships, which a command-gating/recorder product could satisfy.",
-   "supports_if": "E26/E27 clauses requiring access control, command/remote-access authentication, audit logs; yards/OEMs procuring for compliance",
-   "weakens_if": "requirements met by existing IAS/OEM features; no logging/authorization requirement",
-   "kill_relevant": false
-  },
-  {
-   "id": "H14",
-   "claim": "A cross-vendor agent evidence/attestation layer for SMBs is an open gap: platforms export per-action logs but nobody turns them into insurer-accepted attestation for SMBs.",
-   "supports_if": "platforms lack tamper-evident/exportable logs at SMB tiers; no GRC vendor targets SMB agent attestation; insurers ask for it",
-   "weakens_if": "GRC platforms (Drata/Vanta) or standards bodies ship agent evidence feeds; insurers don't ask for evidence",
-   "kill_relevant": false
-  },
-  {
-   "id": "H15",
-   "claim": "No OT secure-remote-access or PAM vendor ships per-write approval plus a tamper-evident protocol-level command record on the remote conduit (wedge B's combination is open).",
-   "supports_if": "SRA/PAM vendors stop at session approval + video/keystroke recording; protocol DPI vendors block but don't route to human approval or seal records",
-   "weakens_if": "a vendor (Cyolo, Dispel, Claroty SRA, TXOne, Xage, CyberArk, BeyondTrust...) documents per-command approval with signed/tamper-evident command logs",
-   "kill_relevant": false
-  }
- ]
+  "_about": "WARRANT thesis learning layer. Each hypothesis is a load-bearing assumption from 00-brief / 03-spec / 04-maritime. Evidence accrues in evidence.jsonl (append-only); score.py (Class C, no LLM) turns it into LEDGER.md. Kill check 2026-12-01.",
+  "hypotheses": [
+    {
+      "id": "H1",
+      "claim": "Insurers or MGAs will price a premium credit or coverage condition off AI-agent controls evidence (logs, per-action authorization).",
+      "supports_if": "a carrier/MGA/broker launches affirmative AI coverage conditioned on controls; AIUC/Armilla/Testudo deals with named carriers; underwriting questionnaires asking about agent controls",
+      "weakens_if": "insurers price AI risk without controls evidence, or exclude it entirely with no path back",
+      "kill_relevant": true
+    },
+    {
+      "id": "H2",
+      "claim": "SMBs (10-200 staff) are deploying agents with write access to money, email or customer data at meaningful volume.",
+      "supports_if": "surveys/usage stats of SMB agent adoption with write actions; n8n/Zapier/Make agent usage; SMB agent-caused incidents",
+      "weakens_if": "SMB AI use remains read-only chat/copilots",
+      "kill_relevant": true
+    },
+    {
+      "id": "H3",
+      "claim": "Platforms will NOT ship good-enough agent authorization to the SMB tier within 12 months (WARRANT's main threat).",
+      "supports_if": "platform agent-governance features stay enterprise-only or E5-tier",
+      "weakens_if": "Microsoft (Entra Agent ID/Purview), Google, Okta, CrowdStrike or Cloudflare ship per-action agent approval at SMB price points",
+      "kill_relevant": false
+    },
+    {
+      "id": "H4",
+      "claim": "Per-action, intent-bound agent authorization is still an open gap rather than a solved commodity.",
+      "supports_if": "MCP Enterprise-Managed Authorization adoption is early; few production per-action approval products",
+      "weakens_if": "multiple funded startups or open-source projects ship it broadly; spec makes it trivial",
+      "kill_relevant": false
+    },
+    {
+      "id": "H5",
+      "claim": "AI-agent-caused incidents with real dollar losses are rising and publicly documented (demand for evidence).",
+      "supports_if": "named incidents where an agent action caused financial loss, data exfiltration or fraud",
+      "weakens_if": "incidents remain hypothetical or lab-only",
+      "kill_relevant": false
+    },
+    {
+      "id": "H6",
+      "claim": "Maritime/OT security vendors cover visibility and detection but not command-level authorization plus evidence-grade records.",
+      "supports_if": "vendor docs show monitoring only; operators/insurers describe a forensics gap",
+      "weakens_if": "Shift5/Cydome/Dragos/Claroty/Nozomi/Naval Dome ship command gating or tamper-evident command logs",
+      "kill_relevant": false
+    },
+    {
+      "id": "H7",
+      "claim": "The USCG MTS cyber rule (plans due 2027-07-16) is driving maritime cyber purchases now.",
+      "supports_if": "operators procuring for compliance; USCG guidance/enforcement news; consultancies selling CySO packages",
+      "weakens_if": "deadline delays, rule litigation or weak enforcement",
+      "kill_relevant": false
+    },
+    {
+      "id": "H8",
+      "claim": "VL Prosperity incident: facts, method and attribution as they develop (context, not a bet).",
+      "supports_if": "n/a: track updates",
+      "weakens_if": "n/a",
+      "kill_relevant": false
+    },
+    {
+      "id": "H9",
+      "claim": "AI consultants/MSPs will bundle a governance/authorization layer into agent deployments (channel viability).",
+      "supports_if": "MSP/consultant offerings bundling AI governance; MSP platforms adding agent controls",
+      "weakens_if": "MSPs avoid AI liability or platforms disintermediate them",
+      "kill_relevant": false
+    },
+    {
+      "id": "H10",
+      "claim": "US federal buyers (Navy/MSC, USCG, MARAD, DHS/CISA, DIU, DARPA, SBIR/STTR) are actively funding or soliciting command-level authorization and tamper-evident OT forensics for vessels or ports.",
+      "supports_if": "open SBIR/STTR/DIU/AFWERX/NavalX topics, BAAs, OTAs or awards naming shipboard/port OT cyber, command authentication or OT forensics; post-VL-Prosperity appropriations or directives",
+      "weakens_if": "no open solicitations; federal spend flows only to incumbents/primes via existing IDIQs",
+      "kill_relevant": false
+    },
+    {
+      "id": "H11",
+      "claim": "Marine insurers (hull, P&I, cargo) condition cover or pricing on OT cyber controls, so evidence-grade command logs have an insurability buyer in maritime.",
+      "supports_if": "P&I clubs/Lloyd's market buy-backs of cyber exclusions (CL380/LMA) conditioned on controls; class notations (DNV/ABS cyber) affecting premiums",
+      "weakens_if": "marine cyber stays a flat exclusion with no controls-based buy-back",
+      "kill_relevant": false
+    },
+    {
+      "id": "H12",
+      "claim": "A small entrant can reach maritime/port OT buyers within 12-18 months via a non-federal path (fleet operators, port authorities, class societies, primes' innovation programs) without FedRAMP/CMMC/clearances first.",
+      "supports_if": "startups (Cydome, Shift5 early) landing operators/ports pre-FedRAMP; port authority pilot programs; prime/OEM partner programs",
+      "weakens_if": "buyers require ATO/CMMC/class approval before any pilot",
+      "kill_relevant": false
+    },
+    {
+      "id": "H13",
+      "claim": "IACS UR E26/E27 (and class rules) create mandatory demand for on-board access control and audit logging on newbuild ships, which a command-gating/recorder product could satisfy.",
+      "supports_if": "E26/E27 clauses requiring access control, command/remote-access authentication, audit logs; yards/OEMs procuring for compliance",
+      "weakens_if": "requirements met by existing IAS/OEM features; no logging/authorization requirement",
+      "kill_relevant": false
+    },
+    {
+      "id": "H14",
+      "claim": "A cross-vendor agent evidence/attestation layer for SMBs is an open gap: platforms export per-action logs but nobody turns them into insurer-accepted attestation for SMBs.",
+      "supports_if": "platforms lack tamper-evident/exportable logs at SMB tiers; no GRC vendor targets SMB agent attestation; insurers ask for it",
+      "weakens_if": "GRC platforms (Drata/Vanta) or standards bodies ship agent evidence feeds; insurers don't ask for evidence",
+      "kill_relevant": false
+    },
+    {
+      "id": "H15",
+      "claim": "No OT secure-remote-access or PAM vendor ships per-write approval plus a tamper-evident protocol-level command record on the remote conduit (wedge B's combination is open).",
+      "supports_if": "SRA/PAM vendors stop at session approval + video/keystroke recording; protocol DPI vendors block but don't route to human approval or seal records",
+      "weakens_if": "a vendor (Cyolo, Dispel, Claroty SRA, TXOne, Xage, CyberArk, BeyondTrust...) documents per-command approval with signed/tamper-evident command logs",
+      "kill_relevant": false
+    },
+    {
+      "id": "H16",
+      "claim": "EU CRA vulnerability handling for manufacturers (exploited-vuln triage, Art. 14 reporting, VEX, fix + proof of closure) has no AI-native leader.",
+      "supports_if": "no vendor ships AI triage + Art.14 workflow + verified fix tied to the 14-day final report",
+      "weakens_if": "a vendor (ArmorCode, Finite State, CVD Portal, CRACI, Drata...) documents AI triage plus Art.14 filing plus fix verification, or ENISA ships an API that a platform integrates",
+      "kill_relevant": true
+    },
+    {
+      "id": "H17",
+      "claim": "AI coding agents inside CI/CD pipelines have no pure-play security vendor (prompt injection into AI Actions, agent config persistence, AI CLIs as secret-hunters).",
+      "supports_if": "no vendor ships pipeline-specific controls for AI agents",
+      "weakens_if": "a vendor or GitHub natively ships discovery + untrusted-trigger detection + runtime blocking for agents on CI runners",
+      "kill_relevant": false
+    }
+  ]
 }

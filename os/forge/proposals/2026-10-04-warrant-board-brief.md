@@ -80,3 +80,9 @@ The report's kill condition for #1, by 2027-01-15:
 The 2026-11-15 co-founder tripwire still applies.
 
 Seats should weigh one point. ANVIL's own first read was CI/CD agents with the CRA as the forcing function. The report's point stands: CI/CD has no deadline of its own. The two converge on the same buyer (head of product security at EU-selling makers) and the same clock. CRA reporting is the wedge; agent-pipeline controls are product 2.
+
+## Addendum 2026-10-04 (3): teardown 18- results (ledger 189 rows)
+- **#2, coding agents in CI/CD: drop it.** H17 is CONTRADICTED (−5.60). Pillar for Agentic CI/CD (2026-05-03), GitHub Agentic Workflows (preview since 2026-02-13) and Aikido's free scanner cover every threat in scope. What's left (non-GitHub runners) is a feature.
+- **#1, CRA: NARROW, not open.** H16 scores SUPPORTED (+4.30), but the score is a row count. The qualitative read is narrow. ArmorCode already ships CRA clock tracking + VEX + agentic AI (2026-06-17, ANVIL-verified). CVD Portal sells an Art. 14 workflow at €99/mo, and Drata added a CRA framework on 2026-09-29. ENISA's SRP has **no API** (FAQ 15, ANVIL-verified); filing is manual, by named EU Login + MFA representatives.
+- **The open slice:** the AI judgment "is this exploited and is it in our build", plus a fix with proof of closure tied to the 14-day final report. Nobody documents that pair. It's a narrow wedge and needs to be sold as a done-for-you service (the filing is a human act anyway).
+- **Kill condition (c)** in the report ("a platform ships AI CRA reporting + proof of closure") is half met by ArmorCode.

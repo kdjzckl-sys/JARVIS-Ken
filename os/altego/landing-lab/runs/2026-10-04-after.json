@@ -1,0 +1,336 @@
+{
+  "base": "http://localhost:3077",
+  "label": "after",
+  "at": "2026-10-04T05:41:57.839Z",
+  "viewports": {
+    "phone": {
+      "viewport": {
+        "vw": 390,
+        "vh": 844
+      },
+      "overflowX": false,
+      "pageHeight": 10576,
+      "folds": 12.5,
+      "cta": {
+        "text": "BEGIN — IT'S FREE",
+        "top": -1572,
+        "aboveFold": true,
+        "h": 59
+      },
+      "text": {
+        "leaves": 125,
+        "words": 722,
+        "emDashes": 30,
+        "minSize": 9.92,
+        "tinyCount": 48,
+        "tinySample": [
+          {
+            "s": "Begin",
+            "size": 11.52,
+            "weight": 500,
+            "family": "Inter Tight",
+            "cr": 17.69,
+            "need": 4.5,
+            "top": 2304
+          },
+          {
+            "s": "Begin — it's free",
+            "size": 12,
+            "weight": 500,
+            "family": "Inter Tight",
+            "cr": 17.69,
+            "need": 4.5,
+            "top": 718
+          },
+          {
+            "s": "See how it works",
+            "size": 12,
+            "weight": 500,
+            "family": "Inter Tight",
+            "cr": 17.69,
+            "need": 4.5,
+            "top": 794
+          },
+          {
+            "s": "Free. Sign in with Google. About 20 minutes.",
+            "size": 11.84,
+            "weight": 400,
+            "family": "Inter Tight",
+            "cr": 4.93,
+            "need": 4.5,
+            "top": 869
+          },
+          {
+            "s": "01 — The problem",
+            "size": 11.2,
+            "weight": 500,
+            "family": "Inter Tight",
+            "cr": 10.2,
+            "need": 4.5,
+            "top": 1059
+          },
+          {
+            "s": "/ 01",
+            "size": 10.56,
+            "weight": 500,
+            "family": "Inter Tight",
+            "cr": 4.93,
+            "need": 4.5,
+            "top": 1460
+          }
+        ],
+        "families": [
+          "Inter Tight",
+          "Fraunces"
+        ]
+      },
+      "contrast": {
+        "failures": 0,
+        "worst": [],
+        "unmeasurable": 0
+      },
+      "targets": {
+        "total": 10,
+        "under44": 4,
+        "sample": [
+          {
+            "label": "Alt. Ego — home",
+            "w": 102,
+            "h": 20
+          },
+          {
+            "label": "BEGIN",
+            "w": 89,
+            "h": 43
+          },
+          {
+            "label": "Alt. Ego — top",
+            "w": 102,
+            "h": 40
+          },
+          {
+            "label": "TOP",
+            "w": 30,
+            "h": 48
+          }
+        ]
+      },
+      "brand": {
+        "chasingGreatness": 2,
+        "altEgo": 4,
+        "oldTagline": 0,
+        "wordmarks": [
+          {
+            "cls": "brand",
+            "family": "Fraunces",
+            "style": "italic",
+            "text": "",
+            "img": false
+          },
+          {
+            "cls": "footer-brand",
+            "family": "Fraunces",
+            "style": "italic",
+            "text": "",
+            "img": false
+          }
+        ],
+        "accentHueBuckets": [
+          30,
+          180,
+          240
+        ]
+      },
+      "claims": {
+        "emailSignIn": 0,
+        "preBeta": 1
+      },
+      "product": {
+        "images": [],
+        "realProductShots": 0
+      },
+      "motion": {
+        "runningAnimations": 16,
+        "reducedMotionRule": true
+      },
+      "perf": {
+        "domContentLoadedMs": 633,
+        "loadMs": 790,
+        "transferKB": 75,
+        "requests": 3
+      }
+    },
+    "desktop": {
+      "viewport": {
+        "vw": 1440,
+        "vh": 900
+      },
+      "overflowX": false,
+      "pageHeight": 8310,
+      "folds": 9.2,
+      "cta": {
+        "text": "BEGIN — IT'S FREE",
+        "top": 281,
+        "aboveFold": true,
+        "h": 59
+      },
+      "text": {
+        "leaves": 128,
+        "words": 726,
+        "emDashes": 30,
+        "minSize": 9.92,
+        "tinyCount": 51,
+        "tinySample": [
+          {
+            "s": "Worlds",
+            "size": 11.52,
+            "weight": 400,
+            "family": "Inter Tight",
+            "cr": 6.1,
+            "need": 4.5,
+            "top": 634
+          },
+          {
+            "s": "The Loop",
+            "size": 11.52,
+            "weight": 400,
+            "family": "Inter Tight",
+            "cr": 6.1,
+            "need": 4.5,
+            "top": 634
+          },
+          {
+            "s": "Brotherhood",
+            "size": 11.52,
+            "weight": 400,
+            "family": "Inter Tight",
+            "cr": 6.1,
+            "need": 4.5,
+            "top": 634
+          },
+          {
+            "s": "Begin",
+            "size": 11.52,
+            "weight": 500,
+            "family": "Inter Tight",
+            "cr": 17.69,
+            "need": 4.5,
+            "top": 618
+          },
+          {
+            "s": "Begin — it's free",
+            "size": 12,
+            "weight": 500,
+            "family": "Inter Tight",
+            "cr": 17.69,
+            "need": 4.5,
+            "top": 883
+          },
+          {
+            "s": "See how it works",
+            "size": 12,
+            "weight": 500,
+            "family": "Inter Tight",
+            "cr": 17.69,
+            "need": 4.5,
+            "top": 883
+          }
+        ],
+        "families": [
+          "Inter Tight",
+          "Fraunces"
+        ]
+      },
+      "contrast": {
+        "failures": 0,
+        "worst": [],
+        "unmeasurable": 0
+      },
+      "targets": {
+        "total": 13,
+        "under44": 7,
+        "sample": [
+          {
+            "label": "Alt. Ego — home",
+            "w": 122,
+            "h": 24
+          },
+          {
+            "label": "WORLDS",
+            "w": 61,
+            "h": 14
+          },
+          {
+            "label": "THE LOOP",
+            "w": 73,
+            "h": 14
+          },
+          {
+            "label": "BROTHERHOOD",
+            "w": 110,
+            "h": 14
+          },
+          {
+            "label": "BEGIN",
+            "w": 89,
+            "h": 43
+          },
+          {
+            "label": "Alt. Ego — top",
+            "w": 102,
+            "h": 40
+          },
+          {
+            "label": "TOP",
+            "w": 30,
+            "h": 48
+          }
+        ]
+      },
+      "brand": {
+        "chasingGreatness": 2,
+        "altEgo": 4,
+        "oldTagline": 0,
+        "wordmarks": [
+          {
+            "cls": "brand",
+            "family": "Fraunces",
+            "style": "italic",
+            "text": "",
+            "img": false
+          },
+          {
+            "cls": "footer-brand",
+            "family": "Fraunces",
+            "style": "italic",
+            "text": "",
+            "img": false
+          }
+        ],
+        "accentHueBuckets": [
+          30,
+          180,
+          240
+        ]
+      },
+      "claims": {
+        "emailSignIn": 0,
+        "preBeta": 1
+      },
+      "product": {
+        "images": [],
+        "realProductShots": 0
+      },
+      "motion": {
+        "runningAnimations": 14,
+        "reducedMotionRule": true
+      },
+      "perf": {
+        "domContentLoadedMs": 583,
+        "loadMs": 705,
+        "transferKB": 75,
+        "requests": 3
+      }
+    }
+  }
+}

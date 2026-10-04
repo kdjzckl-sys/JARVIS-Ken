@@ -1,0 +1,598 @@
+{
+  "base": "https://altego-backend.onrender.com",
+  "label": "baseline",
+  "at": "2026-10-04T05:36:03.747Z",
+  "viewports": {
+    "phone": {
+      "viewport": {
+        "vw": 390,
+        "vh": 844
+      },
+      "overflowX": false,
+      "pageHeight": 10561,
+      "folds": 12.5,
+      "cta": {
+        "text": "BEGIN — IT'S FREE",
+        "top": -1376,
+        "aboveFold": true,
+        "h": 59
+      },
+      "text": {
+        "leaves": 130,
+        "words": 741,
+        "emDashes": 33,
+        "minSize": 9.92,
+        "tinyCount": 49,
+        "tinySample": [
+          {
+            "s": "Begin",
+            "size": 11.52,
+            "weight": 500,
+            "family": "Inter Tight",
+            "cr": 17.69,
+            "need": 4.5,
+            "top": 2053
+          },
+          {
+            "s": "Alt. Ego: Chasing Greatness",
+            "size": 11.2,
+            "weight": 500,
+            "family": "Inter Tight",
+            "cr": 10.2,
+            "need": 4.5,
+            "top": 166
+          },
+          {
+            "s": "Begin — it's free",
+            "size": 12,
+            "weight": 500,
+            "family": "Inter Tight",
+            "cr": 17.69,
+            "need": 4.5,
+            "top": 663
+          },
+          {
+            "s": "See how it works",
+            "size": 12,
+            "weight": 500,
+            "family": "Inter Tight",
+            "cr": 17.69,
+            "need": 4.5,
+            "top": 739
+          },
+          {
+            "s": "Free. Sign in with your email — no password. About 20 minutes.",
+            "size": 11.84,
+            "weight": 400,
+            "family": "Inter Tight",
+            "cr": 3.18,
+            "need": 4.5,
+            "top": 815
+          },
+          {
+            "s": "01 — The problem",
+            "size": 11.2,
+            "weight": 500,
+            "family": "Inter Tight",
+            "cr": 10.2,
+            "need": 4.5,
+            "top": 1024
+          }
+        ],
+        "families": [
+          "Fraunces",
+          "Inter Tight"
+        ]
+      },
+      "contrast": {
+        "failures": 13,
+        "worst": [
+          {
+            "s": "Free. Sign in with your email — no password. About 20 minutes.",
+            "size": 11.84,
+            "weight": 400,
+            "family": "Inter Tight",
+            "cr": 3.18,
+            "need": 4.5,
+            "top": 815
+          },
+          {
+            "s": "/ 01",
+            "size": 10.56,
+            "weight": 500,
+            "family": "Inter Tight",
+            "cr": 3.18,
+            "need": 4.5,
+            "top": 1424
+          },
+          {
+            "s": "/ 02",
+            "size": 10.56,
+            "weight": 500,
+            "family": "Inter Tight",
+            "cr": 3.18,
+            "need": 4.5,
+            "top": 1537
+          },
+          {
+            "s": "/ 03",
+            "size": 10.56,
+            "weight": 500,
+            "family": "Inter Tight",
+            "cr": 3.18,
+            "need": 4.5,
+            "top": 1650
+          },
+          {
+            "s": "/ 04",
+            "size": 10.56,
+            "weight": 500,
+            "family": "Inter Tight",
+            "cr": 3.18,
+            "need": 4.5,
+            "top": 1762
+          },
+          {
+            "s": "/ 05",
+            "size": 10.56,
+            "weight": 500,
+            "family": "Inter Tight",
+            "cr": 3.18,
+            "need": 4.5,
+            "top": 1875
+          },
+          {
+            "s": "World I",
+            "size": 9.92,
+            "weight": 500,
+            "family": "Inter Tight",
+            "cr": 3.18,
+            "need": 4.5,
+            "top": 3065
+          },
+          {
+            "s": "Astra",
+            "size": 9.92,
+            "weight": 500,
+            "family": "Inter Tight",
+            "cr": 3.18,
+            "need": 4.5,
+            "top": 3065
+          },
+          {
+            "s": "World II",
+            "size": 9.92,
+            "weight": 500,
+            "family": "Inter Tight",
+            "cr": 3.18,
+            "need": 4.5,
+            "top": 3792
+          },
+          {
+            "s": "Higher-Self",
+            "size": 9.92,
+            "weight": 500,
+            "family": "Inter Tight",
+            "cr": 3.18,
+            "need": 4.5,
+            "top": 3792
+          }
+        ],
+        "unmeasurable": 0
+      },
+      "targets": {
+        "total": 10,
+        "under44": 6,
+        "sample": [
+          {
+            "label": "Alt. Ego",
+            "w": 116,
+            "h": 37
+          },
+          {
+            "label": "BEGIN",
+            "w": 89,
+            "h": 43
+          },
+          {
+            "label": "TOP",
+            "w": 26,
+            "h": 12
+          },
+          {
+            "label": "PRIVACY",
+            "w": 55,
+            "h": 12
+          },
+          {
+            "label": "TERMS",
+            "w": 43,
+            "h": 12
+          },
+          {
+            "label": "CONTACT",
+            "w": 61,
+            "h": 12
+          }
+        ]
+      },
+      "brand": {
+        "chasingGreatness": 1,
+        "altEgo": 6,
+        "oldTagline": 1,
+        "wordmarks": [
+          {
+            "cls": "brand",
+            "family": "Fraunces",
+            "style": "italic",
+            "text": "Alt. Ego",
+            "img": true
+          },
+          {
+            "cls": "brand-art has-art",
+            "family": "Fraunces",
+            "style": "italic",
+            "text": "",
+            "img": true
+          },
+          {
+            "cls": "brand-art has-art",
+            "family": "Inter Tight",
+            "style": "normal",
+            "text": "",
+            "img": true
+          },
+          {
+            "cls": "hero-eyebrow",
+            "family": "Inter Tight",
+            "style": "normal",
+            "text": "ALT. EGO: CHASING GREATNESS",
+            "img": false
+          },
+          {
+            "cls": "footer-brand",
+            "family": "Fraunces",
+            "style": "italic",
+            "text": "Alt. Ego",
+            "img": false
+          }
+        ],
+        "accentHueBuckets": [
+          30,
+          180,
+          240
+        ]
+      },
+      "claims": {
+        "emailSignIn": 2,
+        "preBeta": 3
+      },
+      "product": {
+        "images": [
+          {
+            "src": "brand/logo-mark.svg",
+            "w": 150
+          },
+          {
+            "src": "brand/logo.svg",
+            "w": 300
+          }
+        ],
+        "realProductShots": 0
+      },
+      "motion": {
+        "runningAnimations": 16,
+        "reducedMotionRule": true
+      },
+      "perf": {
+        "domContentLoadedMs": 4338,
+        "loadMs": 4642,
+        "transferKB": 19,
+        "requests": 5
+      }
+    },
+    "desktop": {
+      "viewport": {
+        "vw": 1440,
+        "vh": 900
+      },
+      "overflowX": false,
+      "pageHeight": 8214,
+      "folds": 9.1,
+      "cta": {
+        "text": "BEGIN — IT'S FREE",
+        "top": -133,
+        "aboveFold": true,
+        "h": 59
+      },
+      "text": {
+        "leaves": 133,
+        "words": 745,
+        "emDashes": 33,
+        "minSize": 9.92,
+        "tinyCount": 52,
+        "tinySample": [
+          {
+            "s": "Worlds",
+            "size": 11.52,
+            "weight": 400,
+            "family": "Inter Tight",
+            "cr": 6.1,
+            "need": 4.5,
+            "top": 919
+          },
+          {
+            "s": "The Loop",
+            "size": 11.52,
+            "weight": 400,
+            "family": "Inter Tight",
+            "cr": 6.1,
+            "need": 4.5,
+            "top": 919
+          },
+          {
+            "s": "Brotherhood",
+            "size": 11.52,
+            "weight": 400,
+            "family": "Inter Tight",
+            "cr": 6.1,
+            "need": 4.5,
+            "top": 919
+          },
+          {
+            "s": "Begin",
+            "size": 11.52,
+            "weight": 500,
+            "family": "Inter Tight",
+            "cr": 17.69,
+            "need": 4.5,
+            "top": 903
+          },
+          {
+            "s": "Alt. Ego: Chasing Greatness",
+            "size": 11.2,
+            "weight": 500,
+            "family": "Inter Tight",
+            "cr": 10.2,
+            "need": 4.5,
+            "top": 191
+          },
+          {
+            "s": "Begin — it's free",
+            "size": 12,
+            "weight": 500,
+            "family": "Inter Tight",
+            "cr": 17.69,
+            "need": 4.5,
+            "top": 754
+          }
+        ],
+        "families": [
+          "Fraunces",
+          "Inter Tight"
+        ]
+      },
+      "contrast": {
+        "failures": 13,
+        "worst": [
+          {
+            "s": "Free. Sign in with your email — no password. About 20 minutes.",
+            "size": 11.84,
+            "weight": 400,
+            "family": "Inter Tight",
+            "cr": 3.18,
+            "need": 4.5,
+            "top": 829
+          },
+          {
+            "s": "/ 01",
+            "size": 10.56,
+            "weight": 500,
+            "family": "Inter Tight",
+            "cr": 3.18,
+            "need": 4.5,
+            "top": 1451
+          },
+          {
+            "s": "/ 02",
+            "size": 10.56,
+            "weight": 500,
+            "family": "Inter Tight",
+            "cr": 3.18,
+            "need": 4.5,
+            "top": 1546
+          },
+          {
+            "s": "/ 03",
+            "size": 10.56,
+            "weight": 500,
+            "family": "Inter Tight",
+            "cr": 3.18,
+            "need": 4.5,
+            "top": 1641
+          },
+          {
+            "s": "/ 04",
+            "size": 10.56,
+            "weight": 500,
+            "family": "Inter Tight",
+            "cr": 3.18,
+            "need": 4.5,
+            "top": 1737
+          },
+          {
+            "s": "/ 05",
+            "size": 10.56,
+            "weight": 500,
+            "family": "Inter Tight",
+            "cr": 3.18,
+            "need": 4.5,
+            "top": 1832
+          },
+          {
+            "s": "World I",
+            "size": 9.92,
+            "weight": 500,
+            "family": "Inter Tight",
+            "cr": 3.18,
+            "need": 4.5,
+            "top": 3214
+          },
+          {
+            "s": "Astra",
+            "size": 9.92,
+            "weight": 500,
+            "family": "Inter Tight",
+            "cr": 3.18,
+            "need": 4.5,
+            "top": 3214
+          },
+          {
+            "s": "World II",
+            "size": 9.92,
+            "weight": 500,
+            "family": "Inter Tight",
+            "cr": 3.18,
+            "need": 4.5,
+            "top": 3214
+          },
+          {
+            "s": "Higher-Self",
+            "size": 9.92,
+            "weight": 500,
+            "family": "Inter Tight",
+            "cr": 3.18,
+            "need": 4.5,
+            "top": 3214
+          }
+        ],
+        "unmeasurable": 0
+      },
+      "targets": {
+        "total": 13,
+        "under44": 9,
+        "sample": [
+          {
+            "label": "Alt. Ego",
+            "w": 116,
+            "h": 37
+          },
+          {
+            "label": "WORLDS",
+            "w": 61,
+            "h": 14
+          },
+          {
+            "label": "THE LOOP",
+            "w": 73,
+            "h": 14
+          },
+          {
+            "label": "BROTHERHOOD",
+            "w": 110,
+            "h": 14
+          },
+          {
+            "label": "BEGIN",
+            "w": 89,
+            "h": 43
+          },
+          {
+            "label": "TOP",
+            "w": 26,
+            "h": 12
+          },
+          {
+            "label": "PRIVACY",
+            "w": 55,
+            "h": 12
+          },
+          {
+            "label": "TERMS",
+            "w": 43,
+            "h": 12
+          },
+          {
+            "label": "CONTACT",
+            "w": 61,
+            "h": 12
+          }
+        ]
+      },
+      "brand": {
+        "chasingGreatness": 1,
+        "altEgo": 6,
+        "oldTagline": 1,
+        "wordmarks": [
+          {
+            "cls": "brand",
+            "family": "Fraunces",
+            "style": "italic",
+            "text": "Alt. Ego",
+            "img": true
+          },
+          {
+            "cls": "brand-art has-art",
+            "family": "Fraunces",
+            "style": "italic",
+            "text": "",
+            "img": true
+          },
+          {
+            "cls": "brand-art has-art",
+            "family": "Inter Tight",
+            "style": "normal",
+            "text": "",
+            "img": true
+          },
+          {
+            "cls": "hero-eyebrow",
+            "family": "Inter Tight",
+            "style": "normal",
+            "text": "ALT. EGO: CHASING GREATNESS",
+            "img": false
+          },
+          {
+            "cls": "footer-brand",
+            "family": "Fraunces",
+            "style": "italic",
+            "text": "Alt. Ego",
+            "img": false
+          }
+        ],
+        "accentHueBuckets": [
+          30,
+          180,
+          240
+        ]
+      },
+      "claims": {
+        "emailSignIn": 2,
+        "preBeta": 3
+      },
+      "product": {
+        "images": [
+          {
+            "src": "brand/logo-mark.svg",
+            "w": 150
+          },
+          {
+            "src": "brand/logo.svg",
+            "w": 300
+          }
+        ],
+        "realProductShots": 0
+      },
+      "motion": {
+        "runningAnimations": 12,
+        "reducedMotionRule": true
+      },
+      "perf": {
+        "domContentLoadedMs": 975,
+        "loadMs": 1414,
+        "transferKB": 19,
+        "requests": 5
+      }
+    }
+  }
+}

@@ -7,3 +7,5 @@
 2026-10-03T02:53:51-04:00 merge: files=['inbox-A20261003-0249.jsonl'] added=6 held=0 rejected=0
 2026-10-04T00:44:25-04:00 merge: files=['inbox-T06.jsonl'] added=9 held=0 rejected=0
 2026-10-04T00:44:27-04:00 pass T06 merged: 9 rows (vision, FTO); IETF IPR #7569 spot-checked OK (16 Das drafts incl. agentic-*); Cisco US12744779 re-fetch 503, unverified by ANVIL
+2026-10-04T01:34:06-04:00 merge: files=['inbox-T07.jsonl'] added=41 held=0 rejected=0
+2026-10-04T01:34:07-04:00 pass T07 merged: 41 rows (vision, CRA+CI/CD teardown); ENISA SRP FAQ no-API + ArmorCode CRA (2026-06-17) spot-checked OK; H16/H17 registered
