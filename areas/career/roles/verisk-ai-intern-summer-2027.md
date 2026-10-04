@@ -2,7 +2,7 @@
 employer: Verisk Analytics, Inc.
 role: AI Intern | 2027 Summer Internship Program
 lane: ai
-status: open
+status: closed
 term: Summer 2027 (10 weeks, June–August; starts June 2, 2027)
 class_years: "\"Enrolled in a bachelors or masters program.\" · \"Must be graduating in December 2027 or May/June 2028.\""
 eligible: no                      # KENNETH OVERRIDE 2026-09-03 — applying regardless of the stated graduation window
@@ -27,6 +27,7 @@ reviewed: "2026-09-03"
 sourced: 2026-09-03
 applied: ""
 revisit: 2027-08-15
+closed_note: "2026-10-04 - stated close 2026-10-02 passed; Oracle CX requisition 4682 returns 0 items. applied empty. Watch-grade (52), never in the live queue."
 ---
 
 # Verisk — AI Intern | 2027 Summer Internship Program

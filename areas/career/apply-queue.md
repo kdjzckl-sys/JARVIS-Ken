@@ -1,7 +1,7 @@
 ---
 area: career
 owner: hunter
-generated: 2026-10-02
+generated: 2026-10-04
 method: packets extracted VERBATIM from areas/career/roles/ (## Packet section) - order and cap from bin/career/queue_query.py; the undated section is produced by bin/career/undated.py. Neither is hand-assembled.
 cap: 5
 ---
@@ -21,45 +21,46 @@ nea-undergraduate-fellowship
 
 ---
 
-# THE COUNTDOWN - COMPUTED ONCE, TODAY, 2026-10-02
+# THE COUNTDOWN - COMPUTED ONCE, TODAY, 2026-10-04
 
 **Every number below appears exactly once in this file.** Packet headers state the close **date**;
 the duration lives here only (`les-00007`). All five close within 14 days.
 
 | # | Item | Closes | Days | Score | Time to submit |
 |---|---|---|---|---|---|
-| **1** | **Goldman Sachs - 2026 Emerging Leaders Series** | 2026-10-04 11:59pm ET | **2** | 87 | ~25 min |
-| **2** | **Bain & Company - Consulting Kickstart** | 2026-10-05 11:59pm PST | **3** | 79 | ~10 min |
-| **3** | **Deutsche Bank - Early Careers Info Session (10-08 session)** | 2026-10-07 11:59pm EST | **5** | 74 | ~2 min |
-| **4** | **Blackstone - 2026 US Future Leaders Program** | 2026-10-09 11:59PM EST | **7** | 86 | ~15 min form + ~45 min Pymetrics/digital interview |
-| **5** | **NEA - Undergraduate Fellowship (Spring 2027)** | 2026-10-16 11:59pm PT | **14** | 82 | ~20 min |
+| **1** | **Goldman Sachs - 2026 Emerging Leaders Series** | 2026-10-04 11:59pm ET | **0 (TONIGHT)** | 87 | ~25 min |
+| **2** | **Bain & Company - Consulting Kickstart** | 2026-10-05 11:59pm PST | **1** | 79 | ~10 min |
+| **3** | **Deutsche Bank - Early Careers Info Session (10-08 session)** | 2026-10-07 11:59pm EST | **3** | 74 | ~2 min |
+| **4** | **Blackstone - 2026 US Future Leaders Program** | 2026-10-09 11:59PM EST | **5** | 86 | ~15 min form + ~45 min Pymetrics/digital interview |
+| **5** | **NEA - Undergraduate Fellowship (Spring 2027)** | 2026-10-16 11:59pm PT | **12** | 82 | ~20 min |
 
-**Total to clear the queue: roughly 2 hours**, and 45 minutes of it is Blackstone's timed assessments,
-which must be *finished* by 10-09, not started. Goldman is first and closes Sunday night.
+**Total to clear the queue: roughly 2 hours.** Goldman and Bain together are 35 minutes and both are
+gone inside 48 hours. If you have 35 minutes today, that is the whole decision.
 
-**All five re-verified first-party today (2026-10-02), every date unchanged:** Goldman's Avature page
-("will close on Sunday, October 4 at 11:59pm ET"), Bain's own page ("Monday, October 5th at 11:59pm PST"),
-Deutsche Bank events feed ("11:59pm EST, October 7th, 2026"), Blackstone Workday req 45140 (canApply true,
-"11:59PM EST on Friday, October 9, 2026"), NEA ("open until Friday, October 16 at 11:59pm PT").
+**All five re-verified first-party today (2026-10-04), every date unchanged:** Goldman's own program page
+("will close on Sunday, October 4 at 11:59pm ET", eligibility "graduating between December 2028 - June 2029"),
+Bain's own page ("Monday, October 5th at 11:59pm PST"), Deutsche Bank events feed (same register URL,
+session 2026-10-08 16:00 ET), Blackstone Workday req 45140 (canApply true), NEA home + FAQ
+("Friday, October 16 at 11:59pm PT").
 
 ---
 
 # OUT OF THE QUEUE TODAY
 
-**Point72 Academy National Case Competition closed 2026-10-01.** The Greenhouse posting is gone.
-`applied:` is empty, so it records as unactioned **unless you registered a team. If you did, say so.**
-The Amex (09-30) and NY Fed (09-28) `applied:` questions are still open too.
+**Nothing left the live five.** Off the wider board: **Verisk AI Intern (52, watch-grade, closed 10-02)**
+is gone. The Oracle requisition returns 0 items. `applied:` is empty. It was below the queue line, so it
+doesn't count as a queue miss.
+
+Still open questions only you can answer: Point72 case comp (10-01), Amex (09-30), NY Fed (09-28).
+Did you apply to any of them?
 
 ---
 
 # BUILT THIS PASS
 
-- **Kleiner Perkins - 2027 Engineering Fellow** (72, closes 2027-01-31, rolling review, AI FOUNDER, ATS PASS).
-  Fresh-context reviewer ran: all numbers verified; two overreaches fixed. **One gate only you can clear:
-  the posting requires a Bay Area summer.** If that is a no, say so and the file gets killed. Not in the live
-  five: it is fourth-to-last by date. Packet in `areas/career/roles/kleiner-perkins-fellows.md`.
-- **Blackstone packet corrected** (item 4 below): the Auctus bullet said eight systems were shipped "behind"
-  Auctus; the eight include WOW builds and JARVIS. Now "eight working systems to date".
+**Nothing, on purpose.** 32 packets in review, 0 submitted. The 3 net-new sweep leads are filed below
+the packet line (Affirm x2 watch, Stripe already on board class-blocked). Building more inventory while
+Goldman closes unsubmitted is the failure this system exists to prevent.
 
 ---
 
@@ -67,7 +68,7 @@ The Amex (09-30) and NY Fed (09-28) `applied:` questions are still open too.
 
 | Role | Closes | Score | Why deferred |
 |---|---|---|---|
-| **PGIM - 2027 Public and Private Credit, Sophomore Externship** | 2026-10-19 | 87 | Sixth by date, re-verified today (canApply true). Enters the moment Goldman clears on Monday. Packet ready in its role file. |
+| **PGIM - 2027 Public and Private Credit, Sophomore Externship** | 2026-10-19 | 87 | Sixth by date, re-verified 2026-10-04 (Workday CXS endDate 2026-10-19, canApply true). Enters when Goldman clears tomorrow. Packet ready in its role file. |
 | **Evercore ISI - Equities S&T Summer 2028** | 2026-11-15 | 90 | Re-verify tal.net in a browser first. |
 | **Evercore - M&A Summer Analyst 2028** | 2026-11-15 | 88 | Same. |
 | **Kleiner Perkins - 2027 Engineering Fellow** | 2027-01-31 | 72 | Rolling review; blocked on your Bay Area decision. |
@@ -575,7 +576,7 @@ AI tooling for lower middle-market operations and deal origination. It is the ma
 
 # THE UNDATED QUALIFIERS — 19 roles the deadline sort CANNOT see
 
-*Generated by `bin/career/undated.py` (Class C, deterministic, $0) — 2026-10-02.*
+*Generated by `bin/career/undated.py` (Class C, deterministic, $0) — 2026-10-04.*
 
 **These are NOT queue items and they do not count against the cap of five.** Every row is
 `status: open`, scores **≥70**, and publishes **no close date**, so `queue_query.py` — which
@@ -593,25 +594,25 @@ dangerous row**, and the sort says so.
 
 | # | Score | Stale | Employer — role | Lane | Closes | Packet | Resume |
 |---|---|---|---|---|---|---|---|
-| 1 | **91** | 1d | Quadrillion Labs — Software Engineering Intern (Summer 2027) | `ai` | (empty) | ✅ ready | AI FOUNDER |
-| 2 | **85** | 2d | Point72 Asset Management, L.P. — Point72 Academy Coffee Chats — Class of 2029… | `s-and-t` | (empty) | ✅ ready | BUYSIDE-SELLSIDE |
-| 3 | **84** | 1d | Garda Capital Partners — Trading Analyst Intern, Rates | `s-and-t` | rolling | ✅ ready | BUYSIDE-SELLSIDE |
-| 4 | **83** | 10d | PGIM Real Estate (a business of PGIM / Prudential Financial, Inc.) — PGIM: 20… | `pe-vc` | rolling | ✅ ready | BUYSIDE-SELLSIDE |
-| 5 | **83** | 1d | Susquehanna International Group (SIG) — Discovery Program: Capital Markets (O… | `s-and-t` | (empty) | ✅ ready | S&T |
-| 6 | **82** | 10d | Garda Capital Partners — Trading Analyst Intern, Credit | `s-and-t` | rolling | ✅ ready | BUYSIDE-SELLSIDE |
-| 7 | **82** | 3d | T. Rowe Price — Equity Research Internship Opportunity - Summer 2027 | `s-and-t` | (empty) | **none** | BUYSIDE-SELLSIDE |
-| 8 | **82** | 3d | Verition Fund Management LLC — 2027 Investment Internship (US) | `s-and-t` | (empty) | **none** | BUYSIDE-SELLSIDE |
-| 9 | **82** | 1d | Lazard Asset Management LLC — 2027 Portfolio Manager Summer Internship | `s-and-t` | rolling | ✅ ready | BUYSIDE-SELLSIDE |
-| 10 | **81** | 10d | Mercatus Center at George Mason University — Emergent Ventures | `founder-edge` | (empty) | ✅ ready | AI FOUNDER |
-| 11 | **80** | 10d | HOF Capital — Venture Capital Investment Intern Fall 2026 | `pe-vc` | rolling | ✅ ready | AI FOUNDER |
-| 12 | **78** | 10d | Simular — GTM Intern, Growth Operations | `sales` | (empty) | ✅ ready | SALES |
-| 13 | **75** | 10d | Contrary (Contrary Capital) — Venture Partner | `pe-vc` | (empty) | ✅ ready | AI FOUNDER |
-| 14 | **74** | 10d | Revise Robotics — Business Development Intern – Summer/Fall 2026 | `sales` | (empty) | ✅ ready | SALES |
-| 15 | **74** | 1d | Rilla — Generalist Intern, 2027 | `sales` | (empty) | ✅ ready | SALES |
-| 16 | **72** | 10d | Auctor — Software Engineering Intern | `ai` | (empty) | ✅ ready | AI FOUNDER |
-| 17 | **71** | 10d | Anysphere, Inc. (Cursor) — Cursor Ambassadors | `founder-edge` | rolling | ✅ ready | AI FOUNDER |
-| 18 | **71** | 10d | KPMG LLP (US) — KPMG Advisory Talent Program — 2027 cycle interest form | `corp-dev` | rolling | ✅ ready | FINANCE |
-| 19 | **70** | 10d | Junior (Junior AI) — Software Engineering Intern — Fall 2026 | `ai` | (empty) | ✅ ready | AI FOUNDER |
+| 1 | **91** | 3d | Quadrillion Labs — Software Engineering Intern (Summer 2027) | `ai` | (empty) | ✅ ready | AI FOUNDER |
+| 2 | **85** | 4d | Point72 Asset Management, L.P. — Point72 Academy Coffee Chats — Class of 2029… | `s-and-t` | (empty) | ✅ ready | BUYSIDE-SELLSIDE |
+| 3 | **84** | 3d | Garda Capital Partners — Trading Analyst Intern, Rates | `s-and-t` | rolling | ✅ ready | BUYSIDE-SELLSIDE |
+| 4 | **83** | 12d | PGIM Real Estate (a business of PGIM / Prudential Financial, Inc.) — PGIM: 20… | `pe-vc` | rolling | ✅ ready | BUYSIDE-SELLSIDE |
+| 5 | **83** | 3d | Susquehanna International Group (SIG) — Discovery Program: Capital Markets (O… | `s-and-t` | (empty) | ✅ ready | S&T |
+| 6 | **82** | 12d | Garda Capital Partners — Trading Analyst Intern, Credit | `s-and-t` | rolling | ✅ ready | BUYSIDE-SELLSIDE |
+| 7 | **82** | 5d | T. Rowe Price — Equity Research Internship Opportunity - Summer 2027 | `s-and-t` | (empty) | **none** | BUYSIDE-SELLSIDE |
+| 8 | **82** | 5d | Verition Fund Management LLC — 2027 Investment Internship (US) | `s-and-t` | (empty) | **none** | BUYSIDE-SELLSIDE |
+| 9 | **82** | 3d | Lazard Asset Management LLC — 2027 Portfolio Manager Summer Internship | `s-and-t` | rolling | ✅ ready | BUYSIDE-SELLSIDE |
+| 10 | **81** | 12d | Mercatus Center at George Mason University — Emergent Ventures | `founder-edge` | (empty) | ✅ ready | AI FOUNDER |
+| 11 | **80** | 12d | HOF Capital — Venture Capital Investment Intern Fall 2026 | `pe-vc` | rolling | ✅ ready | AI FOUNDER |
+| 12 | **78** | 12d | Simular — GTM Intern, Growth Operations | `sales` | (empty) | ✅ ready | SALES |
+| 13 | **75** | 12d | Contrary (Contrary Capital) — Venture Partner | `pe-vc` | (empty) | ✅ ready | AI FOUNDER |
+| 14 | **74** | 12d | Revise Robotics — Business Development Intern – Summer/Fall 2026 | `sales` | (empty) | ✅ ready | SALES |
+| 15 | **74** | 3d | Rilla — Generalist Intern, 2027 | `sales` | (empty) | ✅ ready | SALES |
+| 16 | **72** | 12d | Auctor — Software Engineering Intern | `ai` | (empty) | ✅ ready | AI FOUNDER |
+| 17 | **71** | 12d | Anysphere, Inc. (Cursor) — Cursor Ambassadors | `founder-edge` | rolling | ✅ ready | AI FOUNDER |
+| 18 | **71** | 12d | KPMG LLP (US) — KPMG Advisory Talent Program — 2027 cycle interest form | `corp-dev` | rolling | ✅ ready | FINANCE |
+| 19 | **70** | 12d | Junior (Junior AI) — Software Engineering Intern — Fall 2026 | `ai` | (empty) | ✅ ready | AI FOUNDER |
 
 **2 row(s) score ≥70 and carry NO packet:** `t-rowe-price-equity-research-intern`, `verition-investment-internship-2027`. A `## Packet` heading is not a packet —
 the `packet:` field is what this reads.

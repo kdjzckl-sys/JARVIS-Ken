@@ -6,7 +6,6 @@ Set `review:` and `submitted:` in the draft's frontmatter; those fields and your
 
 | Closes | Days | Employer - role | Elig. | Score | Resume | Review | Submitted | Draft |
 |---|---|---|---|---|---|---|---|---|
-| 2026-10-02 | -2 | Verisk Analytics, Inc. - AI Intern / 2027 Summer Internship Program | no | 52 | AI FOUNDER | pending | no | [verisk-ai-intern-summer-2027](verisk-ai-intern-summer-2027.md) |
 | 2026-10-04 | 0 | The Goldman Sachs Group, Inc. - 2026 Emerging Leaders Series | yes | 87 | S&T | pending | no | [goldman-sachs-emerging-leaders-series](goldman-sachs-emerging-leaders-series.md) |
 | 2026-10-05 | 1 | Bain & Company - Consulting Kickstart | yes | 79 | MASTER | pending | no | [bain-consulting-kickstart-2026](bain-consulting-kickstart-2026.md) |
 | 2026-10-07 | 3 | Deutsche Bank AG (Deutsche Bank Americas) - Deutsche Bank Early Careers Recruitment Info Session | yes | 74 | S&T | pending | no | [deutsche-bank-early-careers-info-session](deutsche-bank-early-careers-info-session.md) |
@@ -73,5 +72,6 @@ These are not a debt. They are tracked, deadline-monitored, and deliberately un-
 - [pwc-deals-financial-due-diligence-intern-summer-2028](pwc-deals-financial-due-diligence-intern-summer-2028.md)
 - [richmond-fed-summer-2027-internships](richmond-fed-summer-2027-internships.md)
 - [t-rowe-price-equity-research-intern](t-rowe-price-equity-research-intern.md)
+- [verisk-ai-intern-summer-2027](verisk-ai-intern-summer-2027.md)
 - [verition-investment-internship-2027](verition-investment-internship-2027.md)
 - [z-fellows](z-fellows.md)
