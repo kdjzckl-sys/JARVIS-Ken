@@ -323,3 +323,4 @@ One line per autonomous run. Newest at bottom.
 - 2026-10-02 12:50 | midday read: NFP +29K miss (vs 90K est) sends SPX +0.72%/Nasdaq +1.18% record-close approach, 2Y -15bps to 4.72% / 10Y -6bps to 5.18% bull steepener, gold $4,248, NVDA $235 record close approach, OPEC+ Oct 4 is the flip | slug: markets-midday
 - 2026-10-02 15:02 | preclose read: bonds reversed NFP rally, 10Y 5.28%+4bps, SPX+0.71%/NDX+1.13%, VRT+2.54% leads, OPEC+ Oct4 flip | fed-odds-correction | slug: markets-preclose
 - 2026-10-04 18:15 | podcast read: regulatory plumbing repricing faster than assets — MiCA venue-share migration + token-vs-equity structural distinction dominate the batch (stale index: newest episode still 2026-07-06, 90-day lag, 25th consecutive stale pull) | slug: markets-podcast
+- 2026-10-04 15:17 | preclose read: OPEC+ rollover neutral, 10Y 5.28% ignores NFP +29K miss, model 76.6% hike vs futures 20% hold — 56pp divergence is Monday's read | slug: markets-preclose
