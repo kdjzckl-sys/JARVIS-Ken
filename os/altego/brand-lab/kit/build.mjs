@@ -26,10 +26,12 @@ function load(name) {
 }
 const SV = { mark: load('logo-mark.svg'), horiz: load('logo.svg'), stack: load('logo-tagline.svg'), compact: load('logo-compact.svg') };
 // tag colour applies to the 3rd path of the stacked lockup (the tagline) at full opacity
+let SVG_N = 0;
 function svg(kind, { color = C.paper, tag = C.gold, style = '' } = {}) {
   const { vb, inner } = SV[kind];
-  const tagCss = kind === 'stack' ? `<style>.t-${kind} path:nth-of-type(3){fill:${tag};fill-opacity:1}</style>` : '';
-  return `${tagCss}<svg class="t-${kind}" xmlns="http://www.w3.org/2000/svg" viewBox="${vb}" style="color:${color};display:block;${style}">${inner}</svg>`;
+  const id = `s${++SVG_N}`;
+  const tagCss = kind === 'stack' ? `<style>.${id} path:nth-of-type(3){fill:${tag};fill-opacity:1}</style>` : '';
+  return `${tagCss}<svg class="${id}" xmlns="http://www.w3.org/2000/svg" viewBox="${vb}" style="color:${color};display:block;${style}">${inner}</svg>`;
 }
 
 const FONT = pathToFileURL(path.join(BRAND, 'source')).href;
@@ -80,10 +82,10 @@ add('logos', 'app-icon-glow-1024', 1024, 1024, page(`<div class="glow" style="wi
 const SOCIAL = [];
 const glowWide = `background:radial-gradient(45% 90% at 22% 50%,rgba(157,127,255,.30),transparent 70%),radial-gradient(40% 80% at 85% 60%,rgba(111,226,255,.10),transparent 70%),${C.ink}`;
 SOCIAL.push({ name: 'linkedin-banner-1584x396', w: 1584, h: 396, html: page(`
-<div style="width:1584px;height:396px;${glowWide};display:flex;align-items:center;justify-content:space-between;padding:0 120px 0 420px">
+<div style="width:1584px;height:396px;${glowWide};display:flex;align-items:center;justify-content:space-between;padding:0 110px 0 360px">
   <div style="width:360px">${svg('horiz', { style: 'width:100%' })}</div>
   <div style="text-align:right;color:${C.paper}">
-    <div style="font-size:34px;font-weight:500;letter-spacing:.02em">Know yourself. Build yourself. Prove yourself.</div>
+    <div style="font-size:30px;font-weight:500;letter-spacing:.01em;white-space:nowrap">Know yourself. Build yourself. Prove yourself.</div>
     <div style="margin-top:14px;font-size:18px;letter-spacing:.42em;color:${C.gold}">CHASING GREATNESS</div>
     <div style="margin-top:22px;font-size:20px;color:rgba(242,239,250,.6)">Friends beta · alt-ego.org</div>
   </div>
@@ -138,9 +140,11 @@ const tee = (fill, shade, print, printBox) => `
 const hoodieBack = (fill, shade, print) => `
 <svg viewBox="0 0 400 440" style="width:100%;height:100%">
   <path d="M130 40 Q200 -10 270 40 L372 92 Q380 96 378 106 L352 300 Q350 310 340 308 L300 300 L300 420 Q300 430 290 430 L110 430 Q100 430 100 420 L100 300 L60 308 Q50 310 48 300 L22 106 Q20 96 28 92 Z" fill="${fill}"/>
-  <path d="M130 40 Q200 -10 270 40 Q262 92 200 100 Q138 92 130 40 Z" fill="${shade}"/>
+  <path d="M128 44 Q200 4 272 44 Q284 118 200 132 Q116 118 128 44 Z" fill="${fill}" stroke="${shade}" stroke-width="5"/>
+  <path d="M150 52 Q200 30 250 52 Q252 96 200 104 Q148 96 150 52 Z" fill="${shade}" opacity=".55"/>
+  <rect x="44" y="284" width="46" height="22" rx="6" fill="${shade}" transform="rotate(-6 67 295)"/><rect x="310" y="284" width="46" height="22" rx="6" fill="${shade}" transform="rotate(6 333 295)"/>
   <rect x="100" y="400" width="200" height="30" rx="6" fill="${shade}"/>
-  <foreignObject x="120" y="130" width="160" height="200"><div xmlns="http://www.w3.org/1999/xhtml" style="width:100%;height:100%;display:flex;align-items:center;justify-content:center">${print}</div></foreignObject>
+  <foreignObject x="120" y="150" width="160" height="200"><div xmlns="http://www.w3.org/1999/xhtml" style="width:100%;height:100%;display:flex;align-items:center;justify-content:center">${print}</div></foreignObject>
 </svg>`;
 const cap = (fill, shade, print) => `
 <svg viewBox="0 0 400 300" style="width:100%;height:100%">
@@ -155,13 +159,13 @@ const tile = (inner, h = 330) => `<div class="stage" style="height:${h}px">${inn
 const apparel = sheet('MERCH · CONCEPT', 'APPAREL', 'ALT. EGO · CHASING GREATNESS', `
 <div class="lab">TEES</div>
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
-  <div class="card">${tile(`<div style="width:300px;height:315px">${tee('#17161E', '#0C0B11', `<div style="width:100%">${svg('stack', { style: 'width:100%' })}</div>`, [150, 120, 100, 110])}</div>`, 360)}<div class="cap">INK TEE · CENTRE CHEST · STACKED LOCKUP, GOLD TAGLINE</div></div>
+  <div class="card">${tile(`<div style="width:300px;height:315px">${tee('#2B2A35', '#1C1B24', `<div style="width:100%">${svg('stack', { style: 'width:100%' })}</div>`, [135, 95, 130, 140])}</div>`, 360)}<div class="cap">INK TEE · CENTRE CHEST · STACKED LOCKUP, GOLD TAGLINE</div></div>
   <div class="card">${tile(`<div style="width:300px;height:315px">${tee('#ECE8F4', '#C9C4D6', `<div style="width:100%">${svg('mark', { color: C.ink, style: 'width:100%' })}</div>`, [236, 96, 30, 30])}</div>`, 360)}<div class="cap">PAPER TEE · LEFT CHEST, 2.5IN · MARK ONLY</div></div>
 </div>
 <div class="lab">HOODIE + CAP</div>
 <div style="display:grid;grid-template-columns:1.3fr 1fr;gap:20px">
-  <div class="card">${tile(`<div style="width:320px;height:350px">${hoodieBack('#1A1922', '#0F0E15', `<div style="width:100%">${svg('stack', { style: 'width:100%' })}</div>`)}</div>`, 380)}<div class="cap">INK HOODIE · BACK PRINT, 11IN · STACKED LOCKUP</div></div>
-  <div class="card">${tile(`<div style="width:300px;height:225px">${cap('#1A1922', '#0F0E15', `<div style="width:70px">${svg('mark', { color: C.gold, style: 'width:100%' })}</div>`)}</div>`, 380)}<div class="cap">INK CAP · FRONT · GOLD MARK EMBROIDERY</div></div>
+  <div class="card">${tile(`<div style="width:320px;height:350px">${hoodieBack('#2B2A35', '#1C1B24', `<div style="width:100%">${svg('stack', { style: 'width:100%' })}</div>`)}</div>`, 380)}<div class="cap">INK HOODIE · BACK PRINT, 11IN · STACKED LOCKUP</div></div>
+  <div class="card">${tile(`<div style="width:300px;height:225px">${cap('#2B2A35', '#1C1B24', `<div style="width:70px">${svg('mark', { color: C.gold, style: 'width:100%' })}</div>`)}</div>`, 380)}<div class="cap">INK CAP · FRONT · GOLD MARK EMBROIDERY</div></div>
 </div>
 <div class="note">Flat concept renders, not photographs. Print sizes are starting points for a vendor proof.</div>`);
 
@@ -232,7 +236,7 @@ const app = sheet('PRODUCT · CONCEPT', 'IN THE HAND', 'APP ICON · SPLASH · FI
 
 const bannerSmall = `<div style="width:100%;aspect-ratio:1584/396;${glowWide.replace(/22%/, '22%')};display:flex;align-items:center;justify-content:space-between;padding:0 6% 0 27%">
   <div style="width:24%">${svg('horiz', { style: 'width:100%' })}</div>
-  <div style="text-align:right"><div style="font-size:15px;font-weight:500">Know yourself. Build yourself. Prove yourself.</div><div style="margin-top:6px;font-size:8px;letter-spacing:.42em;color:${C.gold}">CHASING GREATNESS</div></div></div>`;
+  <div style="text-align:right;color:${C.paper}"><div style="font-size:15px;font-weight:500">Know yourself. Build yourself. Prove yourself.</div><div style="margin-top:6px;font-size:8px;letter-spacing:.42em;color:${C.gold}">CHASING GREATNESS</div></div></div>`;
 const linkedin = sheet('WEB · CONCEPT', 'IN THE WILD', 'LINKEDIN · LINK PREVIEW · BUSINESS CARD', `
 <div class="lab">LINKEDIN PROFILE HEADER</div>
 <div style="background:#fff;border-radius:6px;overflow:hidden;color:#111">
