@@ -34,3 +34,7 @@ This changes the build:
 - **Unknown:** whether SHU's tenant enforces a per-day send cap below Gmail's. At this lane's volume (170 contacts total) neither cap binds. The real "limit" Kenneth is hitting may be something else, so ask him what he saw before engineering around a cap.
 - Sent-history 2026-09-30: SHU Outlook Sent (286 items) holds no banker outreach yet, so there's no prior SHU-sent cohort to dedupe against.
 - This is worth more than a backup: the school is the channel in this lane (project_st_recruiting_lane), and a .edu sender is the clearest student signal there is. Surface whether the SHU account should be the **primary** sender, but let Kenneth make that call.
+
+## UPDATE 2 (2026-10-05): the hold leaked
+
+A local read of the mailbox found that 23 of today's S&T sends came from `st-emails.held.json`, the drafts held on 2026-09-30 because their addresses are guessed. The hold was only a file. The Gmail drafts it was meant to stop were already in the mailbox, so they got scheduled and went out. All 9 "message blocked" bounces (JPM, Citi, Lazard, PGIM, Nuveen, Nasdaq, Santander, LongTail, Provable) are pattern addresses. **A hold has to reach the mailbox:** delete the draft, or label it HELD, when a contact is held. The Outlook lane must not repeat this. Resend plan: `areas/network/outbox/2026-10-05-resend-plan.md`.
