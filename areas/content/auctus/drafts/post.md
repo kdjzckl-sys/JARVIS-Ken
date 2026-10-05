@@ -2,7 +2,7 @@ $31,200 in overtime back-pay and penalties, six payrolls running, because nobody
 
 The bonus posts every quarter, non-discretionary, tied to a plant-wide incident count. Payroll re-ran overtime off the base hourly rate alone, because that number was the one printed on the pay stub and the one that never changed. The bonus lived in a separate system and got its own line, so the two numbers never sat next to each other on the same screen.
 
-That's anchoring bias, not a knowledge gap. Payroll knew the FLSA rule; they just never had a reason to pull it up, because the base-rate screen had been sufficient on its own for years, and nothing on it ever flagged the bonus crossing into non-discretionary. Every payroll between now and the next audit carries the same exposure.
+That's anchoring bias, not a knowledge gap. Payroll knew the FLSA rule; they just never had a reason to pull it up, because the base-rate screen had been sufficient on its own for years, and nothing on it ever flagged the bonus crossing into non-discretionary. The anchor, not the rule, is what has to change for the sixth miss to not become a seventh.
 
 We built an agent that watches for any non-discretionary payment landing in the same pay period as overtime hours, recalculates the regular rate with that payment folded in before time-and-a-half is applied, and holds the payroll run until the two numbers are reconciled.
 
