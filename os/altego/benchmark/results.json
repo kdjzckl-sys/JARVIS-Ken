@@ -1,0 +1,439 @@
+{
+ "ran": "2026-10-05T00:10:23.762Z",
+ "users": 2000,
+ "runs": 16000,
+ "errors": 0,
+ "errorSample": [],
+ "chartSources": {
+  "astronomy-engine": 15999,
+  "golden-lookup": 1
+ },
+ "chance_top1_pct": 8.3,
+ "chance_top2_pct": 16.7,
+ "levels": {
+  "strong": {
+   "n": 504,
+   "top1_pct": 40.1,
+   "chart25_top1_pct": 75.2,
+   "chart50_top1_pct": 63.5,
+   "top2_pct": 61.9,
+   "nochart_top1_pct": 79.4,
+   "primary_equals_chart_pick_pct": 57.5,
+   "birthdate_flip_per_run_pct": 63,
+   "birthdate_flip_any_of3_pct": 84.9,
+   "retest_same_primary_pct": 69.4,
+   "confidence": {
+    "medium-low": 480,
+    "medium": 21,
+    "medium-high": 3
+   }
+  },
+  "moderate": {
+   "n": 504,
+   "top1_pct": 21.4,
+   "chart25_top1_pct": 57.9,
+   "chart50_top1_pct": 43.7,
+   "top2_pct": 38.5,
+   "nochart_top1_pct": 68.5,
+   "primary_equals_chart_pick_pct": 70.4,
+   "birthdate_flip_per_run_pct": 74.5,
+   "birthdate_flip_any_of3_pct": 93.5,
+   "retest_same_primary_pct": 73.6,
+   "confidence": {
+    "medium-low": 488,
+    "medium": 16
+   }
+  },
+  "weak": {
+   "n": 500,
+   "top1_pct": 14.6,
+   "chart25_top1_pct": 32,
+   "chart50_top1_pct": 22.6,
+   "top2_pct": 27,
+   "nochart_top1_pct": 41.8,
+   "primary_equals_chart_pick_pct": 79.8,
+   "birthdate_flip_per_run_pct": 78.5,
+   "birthdate_flip_any_of3_pct": 96.6,
+   "retest_same_primary_pct": 80.8,
+   "confidence": {
+    "medium-low": 492,
+    "medium": 8
+   }
+  },
+  "none": {
+   "n": 492,
+   "top1_pct": 6.7,
+   "chart25_top1_pct": 7.7,
+   "chart50_top1_pct": 6.3,
+   "top2_pct": 16.1,
+   "nochart_top1_pct": 7.7,
+   "primary_equals_chart_pick_pct": 85.2,
+   "birthdate_flip_per_run_pct": 78.7,
+   "birthdate_flip_any_of3_pct": 98,
+   "retest_same_primary_pct": 85.8,
+   "confidence": {
+    "medium-low": 492
+   }
+  }
+ },
+ "confidence_vs_correct_signal_users": {
+  "medium-low": {
+   "n": 1460,
+   "right": 376
+  },
+  "medium": {
+   "n": 45,
+   "right": 7
+  },
+  "medium-high": {
+   "n": 3,
+   "right": 0
+  }
+ },
+ "margin_quartile_accuracy_signal_users": [
+  {
+   "quartile": 1,
+   "minMargin": 0,
+   "top1_pct": 16.2
+  },
+  {
+   "quartile": 2,
+   "minMargin": 0.5,
+   "top1_pct": 20.4
+  },
+  {
+   "quartile": 3,
+   "minMargin": 1.15,
+   "top1_pct": 21.8
+  },
+  {
+   "quartile": 4,
+   "minMargin": 2.29,
+   "top1_pct": 43.2
+  }
+ ],
+ "signal_users": {
+  "n": 1508
+ },
+ "recall_by_true_archetype_pct": {
+  "sovereign": 42.9,
+  "sage": 47.6,
+  "warrior": 22.2,
+  "creator": 12.7,
+  "magician": 31.7,
+  "lover": 53.2,
+  "explorer": 11.1,
+  "rebel": 8.7,
+  "caregiver": 23.2,
+  "hero": 29.6,
+  "innocent": 5.6,
+  "jester": 16
+ },
+ "predicted_count_by_archetype_signal_users": {
+  "sovereign": 380,
+  "sage": 352,
+  "warrior": 107,
+  "creator": 17,
+  "magician": 114,
+  "lover": 238,
+  "explorer": 51,
+  "rebel": 51,
+  "caregiver": 110,
+  "hero": 55,
+  "innocent": 13,
+  "jester": 20
+ },
+ "primary_distribution_all": {
+  "sovereign": 523,
+  "sage": 480,
+  "warrior": 133,
+  "creator": 18,
+  "lover": 321,
+  "explorer": 70,
+  "caregiver": 144,
+  "hero": 66,
+  "magician": 138,
+  "rebel": 72,
+  "innocent": 15,
+  "jester": 20
+ },
+ "primary_distribution_no_signal": {
+  "sage": 128,
+  "sovereign": 143,
+  "caregiver": 34,
+  "explorer": 19,
+  "magician": 24,
+  "lover": 83,
+  "warrior": 26,
+  "rebel": 21,
+  "hero": 11,
+  "creator": 1,
+  "innocent": 2
+ },
+ "chart_top_distribution": {
+  "sovereign": 603,
+  "sage": 361,
+  "warrior": 157,
+  "lover": 401,
+  "explorer": 106,
+  "magician": 143,
+  "rebel": 99,
+  "caregiver": 94,
+  "hero": 33,
+  "jester": 3
+ },
+ "confusion_signal_users": {
+  "sovereign": {
+   "sovereign": 54,
+   "sage": 35,
+   "warrior": 7,
+   "creator": 0,
+   "magician": 7,
+   "lover": 13,
+   "explorer": 2,
+   "rebel": 1,
+   "caregiver": 5,
+   "hero": 0,
+   "innocent": 2,
+   "jester": 0
+  },
+  "sage": {
+   "sovereign": 31,
+   "sage": 60,
+   "warrior": 5,
+   "creator": 0,
+   "magician": 2,
+   "lover": 14,
+   "explorer": 0,
+   "rebel": 3,
+   "caregiver": 9,
+   "hero": 1,
+   "innocent": 1,
+   "jester": 0
+  },
+  "warrior": {
+   "sovereign": 38,
+   "sage": 28,
+   "warrior": 28,
+   "creator": 0,
+   "magician": 5,
+   "lover": 14,
+   "explorer": 2,
+   "rebel": 1,
+   "caregiver": 10,
+   "hero": 0,
+   "innocent": 0,
+   "jester": 0
+  },
+  "creator": {
+   "sovereign": 27,
+   "sage": 26,
+   "warrior": 9,
+   "creator": 16,
+   "magician": 13,
+   "lover": 12,
+   "explorer": 3,
+   "rebel": 4,
+   "caregiver": 10,
+   "hero": 5,
+   "innocent": 1,
+   "jester": 0
+  },
+  "magician": {
+   "sovereign": 24,
+   "sage": 25,
+   "warrior": 12,
+   "creator": 0,
+   "magician": 40,
+   "lover": 19,
+   "explorer": 1,
+   "rebel": 0,
+   "caregiver": 3,
+   "hero": 2,
+   "innocent": 0,
+   "jester": 0
+  },
+  "lover": {
+   "sovereign": 22,
+   "sage": 13,
+   "warrior": 2,
+   "creator": 1,
+   "magician": 5,
+   "lover": 67,
+   "explorer": 4,
+   "rebel": 6,
+   "caregiver": 3,
+   "hero": 2,
+   "innocent": 1,
+   "jester": 0
+  },
+  "explorer": {
+   "sovereign": 32,
+   "sage": 27,
+   "warrior": 5,
+   "creator": 0,
+   "magician": 3,
+   "lover": 27,
+   "explorer": 14,
+   "rebel": 8,
+   "caregiver": 7,
+   "hero": 2,
+   "innocent": 1,
+   "jester": 0
+  },
+  "rebel": {
+   "sovereign": 27,
+   "sage": 35,
+   "warrior": 5,
+   "creator": 0,
+   "magician": 16,
+   "lover": 14,
+   "explorer": 6,
+   "rebel": 11,
+   "caregiver": 10,
+   "hero": 2,
+   "innocent": 0,
+   "jester": 0
+  },
+  "caregiver": {
+   "sovereign": 35,
+   "sage": 24,
+   "warrior": 9,
+   "creator": 0,
+   "magician": 3,
+   "lover": 14,
+   "explorer": 7,
+   "rebel": 3,
+   "caregiver": 29,
+   "hero": 1,
+   "innocent": 0,
+   "jester": 0
+  },
+  "hero": {
+   "sovereign": 18,
+   "sage": 26,
+   "warrior": 6,
+   "creator": 0,
+   "magician": 5,
+   "lover": 13,
+   "explorer": 3,
+   "rebel": 6,
+   "caregiver": 11,
+   "hero": 37,
+   "innocent": 0,
+   "jester": 0
+  },
+  "innocent": {
+   "sovereign": 36,
+   "sage": 27,
+   "warrior": 8,
+   "creator": 0,
+   "magician": 8,
+   "lover": 19,
+   "explorer": 6,
+   "rebel": 5,
+   "caregiver": 6,
+   "hero": 3,
+   "innocent": 7,
+   "jester": 0
+  },
+  "jester": {
+   "sovereign": 36,
+   "sage": 26,
+   "warrior": 11,
+   "creator": 0,
+   "magician": 7,
+   "lover": 12,
+   "explorer": 3,
+   "rebel": 3,
+   "caregiver": 7,
+   "hero": 0,
+   "innocent": 0,
+   "jester": 20
+  }
+ },
+ "bank_keyword_coverage_pct": {
+  "sovereign": 8.3,
+  "sage": 33.3,
+  "warrior": 33.3,
+  "creator": 33.3,
+  "magician": 33.3,
+  "lover": 33.3,
+  "explorer": 25,
+  "rebel": 16.7,
+  "caregiver": 25,
+  "hero": 50,
+  "innocent": 25,
+  "jester": 41.7
+ },
+ "keywords_fired_by_neutral_bank": {
+  "sage:know": 1,
+  "creator:make": 1,
+  "innocent:good": 1,
+  "caregiver:help": 1
+ },
+ "keyword_map": {
+  "creator": [
+   "build",
+   "create",
+   "make",
+   "design"
+  ],
+  "sovereign": [
+   "lead",
+   "govern",
+   "responsible"
+  ],
+  "warrior": [
+   "fight",
+   "push",
+   "endure"
+  ],
+  "hero": [
+   "rise",
+   "achieve",
+   "prove"
+  ],
+  "explorer": [
+   "free",
+   "travel",
+   "wander"
+  ],
+  "rebel": [
+   "break",
+   "refuse",
+   "defy"
+  ],
+  "lover": [
+   "devote",
+   "i love",
+   "love deeply",
+   "devoted to",
+   "committed to"
+  ],
+  "caregiver": [
+   "care",
+   "help",
+   "hold"
+  ],
+  "sage": [
+   "understand",
+   "know",
+   "truth"
+  ],
+  "magician": [
+   "transform",
+   "system",
+   "leverage"
+  ],
+  "jester": [
+   "laugh",
+   "joke"
+  ],
+  "innocent": [
+   "trust",
+   "open",
+   "good"
+  ]
+ }
+}
