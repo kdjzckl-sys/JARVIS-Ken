@@ -3,7 +3,7 @@ agent: berkshire
 query: Lane 3 initiation-grade diligence on Jacobs Solutions (NYSE J) for the BAM AI-infrastructure pitch shortlist, requested by Kenneth via caller 2026-10-05
 date: 2026-10-05
 lanes_covered: "3,4"
-top_find: "FINAL (R5): J at $138.67 is a fairly priced, low-volatility compounder, not a mispricing. Prob-weighted value is $120 at 10% / $89 at 12% / $69 at 14% (base $135), so price is 1.15x value and the market already pays for management's FY29 plan. The Q3 net-income drop is one-time tax. PA is accretive on reported margins (22% vs 12.8%), but that 22% excluded PA's own equity comp (~6pts), and PA revenue stalled (-1%) in the first quarter after the buy-in. The direct AI build-out is 11% of ANR (data centers alone 3-4%), too small to move the stock. Correlation 0.12 to STRL makes J the data-center set's only diversifier. Watchlist: starter <=$110, full <=$90. BAM pitch-fit 6/10."
+top_find: "FINAL (R5): J at $138.67 is a fairly priced, low-volatility compounder, not a mispricing. Prob-weighted value is $120 at 10% / $89 at 12% / $69 at 14% (base $135), so price is 1.15x value and the market already pays for management's FY29 plan. The Q3 net-income drop is one-time tax. PA is accretive on reported margins (22% vs 12.8%), but that 22% excluded PA's own equity comp (~5-6pts), and PA revenue stalled (-1%) in the first quarter after the buy-in. The direct AI build-out is 11% of ANR (data centers alone 3-4%), too small to move the stock. Correlation 0.12 to STRL makes J the data-center set's only diversifier. Watchlist: starter <=$110, full <=$90. BAM pitch-fit 6/10."
 top_conviction: research-deeper
 finds: 1
 rounds: "9 (rounds 1-5 per the brief, plus round 6 industry test, round 7 implied-AI-deflation stress, round 8 peer relative value and round 9 Q4 14th-week math; all 2026-10-05, ~15:45-17:05 ET; fact-check pass applied)"
@@ -18,7 +18,12 @@ round2_note: "Forensics: PA's reported 22% margin excluded its own employee equi
 round1_note: "Initiation from primary filings (Q1-Q3 FY26 8-Ks, Q3 10-Q, FY25 10-K, PA deal 8-K, DEF 14A, Form 4s). Prob-weighted $119 @10% / $87 @12% / $67 @14%. Base equals price at a 9.8% hurdle. BAM pitch-fit 6/10 (provisional)."
 ---
 
-VERIFY (final, before any pitch or sizing): (1) **The PA margin adjustment.** FY25 "subsidiary level compensation based agreements" of $75.3M were excluded from adjusted results and relate to the 2021 PA investment structure (FY25 10-K Note 19; Q3-FY26 8-K non-GAAP definitions). My ~16% all-in PA margin assumes all $75.3M was PA-employee comp, and that nothing replaces it post-close. Both need an adversarial check. (2) **The 53-week FY26.** It is derived from the 10-K rule (FY ends the Friday closest to September 30 = 2026-10-02); the company hasn't stated it in a 2026 document I read. It shifts ~1.9pts of growth from FY27 into FY26 Q4. (3) **The tape-not-analysts variant claim.** It rests on Yahoo daily-return correlations (J vs ACM 0.60, vs PWR/EME 0.09, 251 days). These are scraped prices, and the result should be re-run on a second data source before it goes in a pitch deck.
+VERIFY (final, before any pitch or sizing): (1) **The PA margin adjustment (now mostly closed).**
+- The FY25 10-K (Note 15) confirms the expense is PA's own employee and non-employee equity-incentive grants from the March-2021 investment.
+- The 40% time-vested tranche: **$13.4M expensed in FY24 and $75.3M in FY25** (the FY25 jump includes fair-value remeasurement as PA's value rose), against a $103.8M liability at FY25 year-end.
+- The 60% liquidity tranche: $142.1M unrecognized at FY25 year-end, recognized at close as part of the $215.3M final vesting.
+- **The plan cost ~$320M over FY21-26, averaging ~5% of PA revenue a year.** So PA's economic margin over the plan's life was ~17%, not 22%. FY25 alone was ~16%.
+- Still open: whether a replacement retention plan follows. Ask IR (see the one move). (2) **The 53-week FY26.** It is derived from the 10-K rule (FY ends the Friday closest to September 30 = 2026-10-02); the company hasn't stated it in a 2026 document I read. It shifts ~1.9pts of growth from FY27 into FY26 Q4. (3) **The tape-not-analysts variant claim.** It rests on Yahoo daily-return correlations (J vs ACM 0.60, vs PWR/EME 0.09, 251 days). These are scraped prices, and the result should be re-run on a second data source before it goes in a pitch deck.
 
 VERIFY (round 1, now partly closed): "11% of ANR directly related to the AI build-out" is **closed at company-primary level.** The Q3-FY26 earnings deck (slide 6) defines it as data centers plus semis, plus energy & power, water and digital tied to data centers, excluding indirect AI exposure. "Data centers alone 3-4% of the business" is still a single trade source (Construction Dive, 2026-05-06, quoting the Q2 call).
 
@@ -92,6 +97,20 @@ Source: FY guide from the Q3 8-K, 9M actuals from the same release, my arithmeti
 - **What a real beat looks like:** Q4 ANR **≥$2,600M** (≥+7.5% like-for-like, holding Q3's pace) and adj EPS **≥$2.20**. A print at the midpoint ($2,546M / $2.13) *reads* as +13.5% / +22% but is like-for-like deceleration. **Watch whether management or the Street normalizes for the 14th week.** If they don't, a soft quarter can look strong. If FY27 guidance is set off the 53-week base, FY27 reported growth will look ~2pts weaker than the business.
 - **PA in Q4:** at Q3's run-rate, a 14-week quarter gives ~$355M (+11% reported, ~+3.5% like-for-like). **PA backlog rose to $459M (+9% y/y, +7.5% q/q)** (Q3 8-K), which supports the guided Q4 recovery. On a 13-week basis, **$350M is only ~+2% like-for-like**. The R3-4 checklist's "≥$350M" is therefore a low bar. **A strong PA quarter is ≥$365M** (~+6.5% like-for-like).
 - **Margin:** the guided ~16% Q4 adj EBITDA margin (call) on ~$2,546M of ANR is ~$407M of EBITDA, against $324M in Q4-FY25 (14.4%). The extra week carries above-average incremental margin because overhead is largely period-fixed, so some of the Q4 margin step-up is calendar, not operating leverage `(judgment)`.
+
+**Contract-asset trajectory: the quarter-by-quarter view** (10-Q Note 8 for Q1, Q2, Q3 FY26 and the FY25 10-K; primary):
+
+| $M | Sep-25 | Dec-25 | Mar-26 | Jun-26 |
+|---|---|---|---|---|
+| Contract assets | 487.5 | 433.7 | 555.2 | **756.8** |
+| Contract liabilities | 940.6 | 1,161.0 | 925.7 | 1,020.5 |
+| **Net contract position (CA - CL)** | -453 | -727 | -370 | **-264** |
+| RPO ($B) | 15.7 | 18.5 | 19.0 | **22.2** |
+
+- **Contract assets are accelerating:** +$122M in Q2 and **+$202M in Q3**, against an ANR increase of ~$89M q/q in Q3.
+- **The customer-funded cushion is shrinking:** from -$727M in December to -$264M in June. Jacobs is doing more work ahead of billing milestones as the mix moves to EPCM and program delivery (the RPO step-up of +$3.2B in Q3 is the same story).
+- This is not a red flag yet. Q3 operating cash flow was $456M, and AP growth funds the pass-through. **But it is the line where an execution slip or a slow-paying developer would show first.**
+- **Checklist addition:** contract assets ≤$800M at Q4, or growth in line with ANR. A further +$200M q/q without a matching billing step-up is a warning.
 
 **Checklist amendments (supersede the R3-4 rows):** Q4 ANR **beat ≥$2,600M / in-line $2,524-2,567M / miss <$2,500M**. PA **strong ≥$365M / OK $340-365M / warn <$340M** (14 weeks). Q4 adj EPS **beat ≥$2.20**.
 
@@ -377,11 +396,12 @@ Trailing 251-day daily-return correlation to 10/2/26 (Yahoo, scraped):
 
 | Fiscal year | "Subsidiary level compensation based agreements" excluded from adjusted results | PA revenue | % of PA revenue |
 |---|---|---|---|
-| FY23 / FY24 | included in PA restructuring lines; not separated ($14.3M / $6.4M PA lines incl. other items) | $1,158M / $1,178M | n/a |
+| FY23 / FY24 | FY24 **$13.4M** (FY25 10-K Note 15); FY23 not separated | $1,158M / $1,178M | FY24 1.1% |
 | FY25 | **$75.3M** (Q4 alone $54.8M) | $1,265.6M | **5.9%** |
 | 9M-FY26 | **$237.5M** (incl. $215.3M final vesting at close) **+ $122.7M** consideration expensed as comp (incl. the $113.5M EBT payment) | $1,042.5M | n/m (one-time) |
 
 - **PA all-in segment margin FY25 = (278.5 - 75.3) / 1,265.6 = 16.1%.** Still above I&AF's 12.2%, so PA remains accretive. But the gap is 4pts, not 10.
+- **Fact-check refinement:** the expense was back-loaded (FY24 $13.4M, FY25 $75.3M, then $215.3M at close). The whole plan cost ~$320M over FY21-26, **~5% of PA revenue a year on average**, so PA's plan-life economic margin was **~17%**. The conclusion stands: PA is accretive by ~4-5pts, not ~10.
 - **Forward risk:**
   - The 2021 plan is gone, and no new PA retention plan is disclosed in the 10-Q.
   - Retention is now being paid in cash and J stock: $102M of EBT cash was distributed in Q3 to employees on the books at 3/20/26, and the remainder goes out in Q2-FY27.
@@ -629,7 +649,7 @@ At 17x forward, J is the most expensive engineering-design stock in the group. M
   - The prior-year base had a $27.4M Amentum gain that didn't recur.
 - PA's segment margin is 22.3% vs I&AF's 12.8%.
 - **Two caveats the room won't have seen:**
-  - (a) PA's 22% excluded ~6pts of PA's own employee equity comp ($75.3M in FY25). All-in it was ~16%: still accretive, but by 4pts, not 10.
+  - (a) PA's 22% excluded PA's own employee equity comp: $75.3M in FY25 (~6pts), and ~5pts a year averaged over the 2021-26 plan. All-in it was ~16-17%: still accretive, but by 4-5pts, not 10.
   - (b) The real PA risk is **growth and retention**, not margin. PA revenue went from +16-17% to **-1%** in the first quarter after the partners cashed out, against UK government consultancy cuts under a new PM. The share lock-up ends 2027-03-20.
 - Recurring drags: ~$70M a year of extra interest, partly offset by the removal of NCI, and an adj tax rate drifting to ~27.5%.
 
@@ -724,6 +744,7 @@ Accessed 2026-10-05.
 34. **US Bureau of Labor Statistics public API (CES6054130001, CES6054000001, CES6054130003, CES6054000003, PCU541330541330), pulled 2026-10-05.** https://api.bls.gov/publicAPI/v2/timeseries/data/ — engineering-services employment, wages and producer prices through Aug/Sep 2026. Tier: primary (government).
 35. **Yahoo/Barchart (2026-04-16): "Here's what to expect from Jacobs Solutions' next earnings report".** https://finance.yahoo.com/markets/stocks/articles/heres-expect-jacobs-solutions-next-115749797.html — April consensus FY26 $7.13 / FY27 $8.08, 16 analysts, $158.28 target. Tier: scraped.
 36. **Nasdaq historical quotes API (J, ACM, STN, KBR, PWR, EME, STRL).** https://api.nasdaq.com/api/quote/J/historical?assetclass=stocks — second-source price check for correlations, 10/2 close and 52-week low. Tier: scraped.
+38. **J Form 10-Qs, Q1-FY26 (2026-02-03) and Q2-FY26 (2026-05-05).** https://www.sec.gov/Archives/edgar/data/52988/000162828026030528/jec-20260327.htm ; https://www.sec.gov/Archives/edgar/data/52988/000162828026005006/jec-20251226.htm — contract assets, contract liabilities and RPO by quarter. Tier: primary.
 37. **SEC XBRL company facts: AECOM (CIK 868857) and Tetra Tech (CIK 831641).** https://data.sec.gov/api/xbrl/companyfacts/CIK0000868857.json — FY22-FY25 revenue, operating income, OCF, capex, buybacks, diluted shares for the peer table. Tier: primary.
 
 Brief landed at JARVIS/wiki/raw/agents/berkshire/2026-10-05-j-initiation-a-fairly-priced-compounder-the-market-files-under-ai-losers.md — ready to /ingest when you want it processed.

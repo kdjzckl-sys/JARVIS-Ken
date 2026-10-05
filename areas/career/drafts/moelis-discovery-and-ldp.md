@@ -6,12 +6,12 @@ role_status: open
 eligible: yes
 score: 58
 closes: 2026-11-13
-days_left: 40
+days_left: 39
 apply_url: https://moelis-careers.tal.net/vx/lang-en-GB/mobile-0/brand-2/candidate/jobboard/vacancy/1/adv/
 cv_variant: "IB"
 cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - IB.pdf"
 source_role_file: areas/career/roles/moelis-discovery-and-ldp.md
-generated: 2026-10-04
+generated: 2026-10-05
 review: pending
 reviewed_on: ""
 submitted: ""
