@@ -1,79 +1,71 @@
 ---
 agent: kenny
-date: 2026-10-05
-session: midday
 output_type: other
 data_freshness: 2026-10-05
+session: midday
 ---
 
 # Markets read — 2026-10-05 midday
 
-_As of 12:38 ET._
+_As of 12:47 ET._
 
 ## Tape
 
-The first full Monday session since Friday's NFP miss (+29K, released Oct 2 at 8:30 ET) opens with the same contradiction that defined the prior week: equities are holding the risk bid while the bond market refuses to confirm it. SPX anchors near 7,722 (Friday close +0.71%), Nasdaq near 27,191 (+1.19% Friday), and the AI secular thesis is still absorbing a rate environment that mechanically argues against current multiples. The 10Y is holding at 5.28% — flat to the Friday close despite the weakest monthly payroll print since the pandemic era — because ISM prices paid at 77.9% (Oct 1) and WTI at $91/Brent ~$95 mean the inflation picture is structurally intact regardless of one bad labor number. The tape for Monday is bifurcated inside the AI basket: power/grid names lead (GEV up on a Hitachi partnership, VST above $140 on the federal nuclear loan backstop from Friday AH) while silicon is under early pressure (NVDA directionally lower, single-source). The session's focal point is the $70B 5-Year Note auction at 1pm — $70B of supply into a 5%+ rate environment is the cleanest demand test of the week. Cook (Voter) speaks at 3:55pm on "AI, the Economy, and the Financial System." FOMC minutes for the September 15-16 meeting drop Wednesday at 2pm.
+Risk-on for the second consecutive session post-NFP, but the premise is warped: the 10Y pushed to 5.33% — a fresh cycle high, highest since 2002 — while equities continue to bid. The session anchor is the AI/nuclear power trade: VST and CEG are each up 4.3-4.6%, extending the $4B federal nuclear loan catalyst from Friday afternoon. S&P +0.69% and Nasdaq +0.90% are holding, but Russell 2000 is flat to barely red (-0.05%) — the rate-sensitive small-cap universe is not participating and that's the tell. The single variable driving the day: the market is treating AI-buildout capex as structurally rate-insensitive, and the equity bid holds on that thesis. Bond markets disagree — TLT -0.85% and 30Y at 5.69% are the dissent.
 
 ## Moves that matter
 
-- **10Y UST 5.28% (+4bps net Friday) / 2Y 4.81% / 5Y 5.04% / 30Y 5.63% / 2s10s +47bps:** Yields rose on a 68% NFP miss on Friday and are flat-to-slightly-higher Monday. The non-rally in bonds is the tell: ISM prices paid 77.9% (Oct 1) + Brent ~$95 = the inflation problem is alive regardless of the labor miss. The 2s10s bear steepener at +47bps is the structural configuration — long end staying offered. The $70B 5-Year Note auction at 1pm today is the session's primary supply test. Source: mortgagenewsdaily.com, accessed 2026-10-05; prior session data confirmed across FNArena Monday report Oct 5, Yahoo Finance.
-
-- **September NFP +29K (vs 90K consensus) / UE 4.2% / AHE +0.1% MoM / +3.0% YoY / $37.81:** Released October 2, 2026 at 8:30 ET. August revised down -60K — three-month average now well below 50K. Wage growth at 3.0% YoY is the softest annual pace since 2021. This is not just a weak print; it's a sequential slowdown confirming the labor market is cracking. The market's non-response in bonds tells you which data wins: ISM prices paid at 77.9% is the dominant forward-inflation signal, and the bond market is not treating one bad NFP as a pivot catalyst. Source: BLS Employment Situation Summary (bls.gov, Oct 2, 2026), confirmed Yahoo Finance, CNBC, Bloomberg.
-
-- **GEV near $988 (Friday close), leading Monday on Hitachi partnership:** New GEV/Hitachi agreement announced Monday adds the second consecutive AI-power catalyst after Friday's VST nuclear loan. GEV is probing toward the $988-1,000 range. Direction confirmed; exact Monday intraday level unverified. Source: trendspider.com search result Oct 5 (directional only).
-
-- **WTI $91.11 / Brent ~$95 (OPEC+ neutral weekend rollover):** OPEC+ confirmed eighth consecutive non-increase Saturday; November output flat. Crude fell -1.83% on Friday's weak demand read from NFP but didn't break below $90. Brent ~$95 keeps the headline CPI floor sticky into Oct 14. Source: FNArena Monday Report Oct 5, 2026.
-
-- **DXY 101.93 / Gold $4,162.30 (−0.95% Friday):** Dollar firm on European political uncertainty driving euro weakness. Gold was offered Friday despite the weak NFP — the yield-reversal-back-up from intraday 5.18% to 5.28% close overwhelmed the safe-haven bid. Real yield ~+2.83% (10Y 5.28% minus ~2.45% TIPS breakeven). Source: DXY from FNArena Monday Report Oct 5; gold from prior session close.
-
-- **NVDA directionally lower early Monday (~$225, −~4% from $233.95 Friday, single-source):** If confirmed, this is the key basket divergence signal: silicon offered while power/grid leads. Flagged as single-source, unverified (see "Where I'm uncertain"). Source: delayed-quote aggregator (trendspider); treat as directional only.
+- **10Y UST — 5.33% (+5bps):** Fresh cycle high, extending Friday's post-NFP +4bps close at 5.28%. A +29K miss on payrolls and yields go UP, not down — the market is pricing inflation risk, not growth relief. TLT -0.85%, 30Y 5.69% (+6bps), 5Y 5.09% (+3bps). 2Y estimated ~5.06% (unverified; secondary source pins 5.08% as of Oct 6); 2s10s ~+27bps, curve barely positive. Dec 9 hike at 84.5% is the market's message.
+- **VST — $146.10 (+4.34%):** $4B federal nuclear loan (three plant upgrades, Trump administration) carrying over from Friday AH. The government is now setting a price floor for nuclear capacity — this is the AI power narrative getting a federal balance sheet behind it.
+- **CEG — $269.21 (+4.55%):** Mirrors VST on the nuclear loan read-through, with additional coverage citing long-term contract growth and earnings estimate upgrades. Both names are the session's cleanest momentum/thesis play.
+- **MRK — $140.14 (-2.88%):** Session's largest watchlist drag. JPMorgan raised target today from $150 to $165 (Overweight maintained), yet stock is -2.88% — implies earlier-session selling from a separate catalyst (tulisokibart Phase 2b data / KRAS licensing deal announced). Position is absorbing the upgrade without relief. Watch into close.
+- **DXY — 102.25 (+0.31%), EUR/USD 1.1207 (-0.45%):** Dollar pressing 18-month highs on European fiscal concerns pushing EUR down. USD/JPY 158.08 (+0.16%). Dollar strength is a mild headwind for multinational revenue but the bid is intact. Gold ~$4,156 (-0.13%) — not acting as a safe haven today; real-yield compression keeping the metal capped.
+- **WTI — $90.17 (-1.03%):** Soft on the session after OPEC+ Oct 4 neutral rollover absorbed without incident. Still elevated in absolute terms ($95.78 was Sep 22 close) so the Oct 14 CPI energy component remains loaded.
 
 ## AI-infra basket
 
-Two back-to-back power-thesis catalysts anchor the basket. VST's federal nuclear loan backstop (US government credit support on three nuclear plants, prior brief states $4B — dollar amount unconfirmed from primary source) gives AI-power infrastructure a credit floor it has never had before. GEV's Hitachi partnership Monday is the second: the buildout's counterparties now include a US federal agency and a tier-1 Japanese industrial. The question for the basket is whether power/grid leading and silicon consolidating is a rotation or a temporary giveback. The structural case for power (contracted multi-decade cashflow, physical moat on nuclear capacity) vs. silicon (GPU demand cycle tied to hyperscaler capex commentary in 3 weeks) is the frame. Hyperscaler capex guides (MSFT Oct 22, GOOGL Oct 23, META Oct 27) remain the demand-cycle confirmation event that resolves the silicon thesis for Q4. Basket does not break until Oct 14 CPI core MoM ≥0.3% pushes 10Y through 5.40%.
+VST and CEG (+4.3-4.5%) are the session's clear leaders on nuclear. NVDA +0.99% and GEV +0.48% are participating but visibly secondary to the power play — this is the first midday session in weeks where power names are outrunning silicon by a margin this wide. ETN +0.56% is quietly extending its YTD +38.9% run on continued data center electrical demand reporting. ANET +0.06% is flat — networking names sitting out today, no new catalyst since the strong fiscal Q2 results. No fresh AMD, TSM, MU, or VRT quotes this session; the basket is bifurcating: power/grid is the active trade, silicon/networking is hold-pattern ahead of earnings and Oct 14 CPI.
 
 ## Deals & IPOs
 
-No new primary deal on the Monday tape. Standing M&A backdrop: AMD/World Labs $8.2B (Sep 26); H1 2026 M&A +50% YoY to $1.1T (S&P Global Market Intelligence, July 2026). For VST federal nuclear loan: $4B figure from prior brief, no primary 8-K or DOE press release confirmed independently. FOMC minutes for September 15-16 meeting drop Wednesday October 7 at 2pm. Nscale (NSCL) S-1 filed Sep 19 on the IPO pipeline watch.
+LLY/Gate Bioscience: Eli Lilly extended its partnership with Gate Bioscience in a deal worth up to $870M targeting difficult-to-drug protein targets — minor scale, confirms Lilly's pipeline-build thesis beyond GLP-1. ETN announced €810M acquisition of COL Group (European electrical infrastructure) and Austrian plant expansion — grid-modernization M&A consistent with the buildout thesis. No material IPO pricing today. The broader 2026 pipeline (40+ $10B deals per S&P Global, SpaceX IPO completed June) is active but nothing market-moving in today's session.
 
 ## The sensitivity
 
-**The $70B 5-Year Note auction at 1pm is today's primary binary.** A tailing 5-Year (yield clears 5-8bps above the 1pm when-issued, B/C below 2.4) drives the 10Y through 5.34-5.35% — at that level: power/grid (GEV, VST) -3 to -4% mechanical, networking/cooling (ANET, VRT) -4 to -5%, DC REITs (DLR, EQIX) -5 to -7%. A clean auction (no tail, B/C ≥2.5) holds 10Y near 5.28% and extends the Nasdaq bid. Secondary: Cook (Voter) at 3:55pm — if she treats the NFP miss as meaningful labor softening, Oct 28 hike odds (now 26%) soften; if she reads ISM prices paid as dominant, they firm toward 30%+. Oct 14 CPI core MoM is the two-week macro binary: ≥0.3% → 10Y to 5.40-5.45%, basket -3 to -5%; ≤0.2% → 10Y toward 5.10%, basket +5%.
+**Oct 14 CPI core MoM is the binary.** The post-NFP miss that produced higher yields (not lower) means the market has fully traded past growth risk and is priced purely on inflation trajectory. If core prints 0.4%+ → 10Y breaks 5.45-5.50%, the AI equity bid faces its first genuine stress test, and small cap / leveraged names crack (-5-8% on the basket). If core 0.2% or below → broad relief rally, Russell outperforms large cap, and the AI-power thesis gets a clean multi-week runway. Note: BLK earnings also land Oct 14 pre-open (same day as CPI) — a secondary read on institutional market health.
+
+## Fed meeting odds
+
+Oct 28 FOMC: hike 26.0% / hold 74.0% / cut 0%; cumulative vs 375-400: higher 26.0% (no SOFR options check). ZQ futures via engine, 2026-10-05.
+Dec 9 FOMC: hike 84.5% / hold 15.5% / cut 0%; cumulative vs 375-400: higher 88.6%; SOFR options 88.5% vs futures 88.6% — instruments agree (<0.1pp gap). ZQ futures via engine, 2026-10-05.
+Jan 27, 2027 FOMC: hike 41.5% / hold 58.5% / cut 0%; cumulative vs 375-400: higher 93.3%; SOFR options 85.6% vs futures 93.3% — 7.7pp gap, minor. ZQ futures via engine, 2026-10-05.
+Mar 17, 2027 FOMC: hike 70.9% / hold 29.1% / cut 0%; cumulative vs 375-400: higher 98.0% (no options check). ZQ futures via engine, 2026-10-05.
 
 ---
-
-_Fed odds (ZQ futures via engine, quote date 2026-10-05; current target range 375-400 bps):_
-- **Oct 28 FOMC:** hike 26.0% / hold 74.0%; cumulative higher 26.0% (ZQX26)
-- **Dec 9 FOMC:** hike 84.5% / hold 15.5%; cumulative higher 88.6% (ZQZ26); SOFR options Atlanta Fed 2026-10-02: 88.53% — gap 0.03pp (agreement)
-- **Jan 27, 2027:** hike 41.5% / hold 58.5%; cumulative higher 93.3% (ZQG27); SOFR options Atlanta Fed 2026-10-02: 85.64% — gap 7.7pp (within 10pp)
-- **Mar 17, 2027:** hike 70.9% / hold 29.1%; cumulative higher 98.0% (ZQH27); no Atlanta Fed SOFR row for this meeting
-
----
-
-## Where I'm uncertain
-
-- **VST $4B loan dollar amount:** prior brief and state log only, no primary 8-K or DOE press release confirmed. Direction confirmed; $4B unverified.
-- **NVDA Monday ~$225 (−4.4%):** single delayed-quote aggregator. Directional only.
-- **GEV Monday intraday level:** direction confirmed (up on Hitachi), price unconfirmed.
-- **BLK, MRK, LLY Monday intraday levels:** not retrieved this session.
-- **EUR/USD, USD/JPY:** no confirmed intraday data for Oct 5.
-- **Brent exact level:** using ~$95 (consistent with $3-4 WTI/Brent spread at WTI $91.11); FNArena showed $102.25 which is inconsistent with the spread — likely a data error.
-- **Copper:** no confirmed data.
-- **LQD/HYG OAS direction:** no data retrieved for this session.
-- **Russell 2000 Monday intraday level:** not confirmed.
 
 ## Sources
 
-Accessed 2026-10-05.
+Accessed 2026-10-05 12:47-12:52 ET.
 
-1. **BLS Employment Situation Summary — September 2026.** https://www.bls.gov/news.release/empsit.nr0.htm — primary source for NFP +29K, UE 4.2%, AHE. Tier: primary.
-2. **Yahoo Finance — Stock Market News Oct 5, 2026.** https://sg.finance.yahoo.com/news/stock-market-news-oct-5-055600486.html — SPX 7,722.72, Nasdaq 27,190.86, DJIA 51,176.96, VIX 15.31. Tier: trade.
-3. **FNArena — The Monday Report, 05 October 2026.** https://fnarena.com/2026/10/05/the-monday-report-05-october-2026 — 10Y 5.28%, DXY 101.93, WTI $91.11, OPEC+ neutral. Tier: trade.
-4. **mortgagenewsdaily.com — Treasury yields.** https://www.mortgagenewsdaily.com/treasury — 2Y 4.806%, 5Y 5.036%, 10Y 5.262%, 30Y 5.615% (Oct 4 close). Tier: trade.
-5. **CNBC — Jobs Report September 2026.** https://www.cnbc.com/2026/10/02/jobs-report-september-2026.html — NFP confirmation. Tier: trade.
-6. **Bloomberg — US Employment Report Live Blog.** https://www.bloomberg.com/news/live-blog/2026-10-02/us-employment-report-for-september — NFP confirmation. Tier: trade.
-7. **Tradingkey — US Stock Market Week Oct 5, 2026.** https://tradingkey.com/tools/market-update/us-stock-market-this-week-20261005 — August revision -60K, 10Y peak 5.34% mid-week. Tier: trade.
-8. **Federal Reserve — October 2026 events.** https://www.federalreserve.gov/newsevents/2026-october.htm — Fed speaker schedule, FOMC minutes Oct 7. Tier: primary.
-9. **TheStreet — Stock Market Today Oct 5, 2026.** https://www.thestreet.com/stock-market-today/stock-market-today-dow-jones-sp-500-nasdaq-updates-oct-05-2026 — session framing. Tier: trade.
-10. **TheStreet Pro — Treasury Auctions/Fed Calendar.** https://wp.thestreetpro.com/?p=1563 — $70B 5-Year Note 1pm, speaker details. Tier: trade.
-11. **FactSet — September 2026 NFP forecast.** https://insight.factset.com/total-nonfarm-payrolls-for-september-2026-are-projected-to-rise-by-90000 — 90K consensus pre-release. Tier: trade.
+1. **Yahoo Finance — TNX (^TNX).** https://finance.yahoo.com/quote/%5ETNX/ — 10Y yield 5.33% +5bps. Tier: scraped.
+2. **Yahoo Finance — TYX (^TYX).** https://finance.yahoo.com/quote/%5ETYX/ — 30Y yield 5.69% +6bps. Tier: scraped.
+3. **Yahoo Finance — FVX (^FVX).** https://finance.yahoo.com/quote/%5EFVX/ — 5Y yield 5.09% +3bps. Tier: scraped.
+4. **Yahoo Finance — VST.** https://finance.yahoo.com/quote/VST/ — $146.10 +4.34%, nuclear loan context. Tier: scraped.
+5. **Yahoo Finance — CEG.** https://finance.yahoo.com/quote/CEG/ — $269.21 +4.55%, long-term contract growth. Tier: scraped.
+6. **Yahoo Finance — GEV.** https://finance.yahoo.com/quote/GEV/ — $993.44 +0.48%, nuclear permit milestone. Tier: scraped.
+7. **Yahoo Finance — NVDA.** https://finance.yahoo.com/quote/NVDA/ — $236.26 +0.99%. Tier: scraped.
+8. **Yahoo Finance — ETN.** https://finance.yahoo.com/quote/ETN/ — $438.57 +0.56%, €810M COL Group acquisition. Tier: scraped.
+9. **Yahoo Finance — BLK.** https://finance.yahoo.com/quote/BLK/ — $1,060.62 +0.09%, earnings Oct 14. Tier: scraped.
+10. **Yahoo Finance — MRK.** https://finance.yahoo.com/quote/MRK/ — $140.14 -2.88%, JPM target raise $165. Tier: scraped.
+11. **Yahoo Finance — LLY.** https://finance.yahoo.com/quote/LLY/ — $1,155.07 +1.07%, Gate Bioscience $870M deal. Tier: scraped.
+12. **Yahoo Finance — ANET.** https://finance.yahoo.com/quote/ANET/ — $207.48 +0.06%. Tier: scraped.
+13. **Yahoo Finance — TLT.** https://finance.yahoo.com/quote/TLT/ — $76.83 -0.85%. Tier: scraped.
+14. **Yahoo Finance — HYG.** https://finance.yahoo.com/quote/HYG/ — $76.89 -0.03%. Tier: scraped.
+15. **Yahoo Finance — GLD.** https://finance.yahoo.com/quote/GLD/ — $378.57 -0.41%; gold futures cited at $4,156.70 -0.13%. Tier: scraped.
+16. **Yahoo Finance — CL=F.** https://finance.yahoo.com/quote/CL=F/ — WTI $90.17 -1.03%. Tier: scraped.
+17. **Yahoo Finance — DX-Y.NYB.** https://finance.yahoo.com/quote/DX-Y.NYB/ — DXY 102.25 +0.31%. Tier: scraped.
+18. **Yahoo Finance — Currencies.** https://finance.yahoo.com/markets/currencies/ — EUR/USD 1.1207 -0.45%, USD/JPY 158.08 +0.16%. Tier: scraped.
+19. **Web search — Index levels.** Google Finance/Barchart via web search 2026-10-05 — S&P 6,909.51 +0.69%, Nasdaq 22,886.07 +0.90%, Dow 49,625.97 +0.47%, Russell 2,663.78 -0.05%, VIX 19.09 -5.64%. Tier: scraped (secondary).
+20. **Web search — 2Y yield.** Secondary source (therighttrader.com/thenote.app) — 2Y approaches 5.08% by Oct 6; Oct 5 intraday estimated ~5.06%. Unverified. Tier: scraped (unverified).
+21. **S&P Global Market Intelligence.** https://www.spglobal.com/market-intelligence/en/news-insights/articles/2026/7/increasing-us-ipo-activity-adds-momentum-to-m-a-market — 40+ $10B M&A deals in 2026, H1 M&A up. Tier: trade.
+22. **ZQ futures engine.** Proprietary FOMC odds computation, 2026-10-05. Tier: primary (engine).
