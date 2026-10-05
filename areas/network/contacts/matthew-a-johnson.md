@@ -18,14 +18,14 @@ pirate_overlap: false
 email: ""
 email_pattern: ""
 email_pattern_basis: ""
-linkedin: ""
+linkedin: "https://www.linkedin.com/in/matthew-a-johnson-b47979215/"
 phone: ""
 inbox: ""
 channel: linkedin
 channel_source: "Kenneth: existing LinkedIn message thread, 2026-10-04"
 channel_verified: verified
 channel_checked: 2026-10-04
-source_urls: []
+source_urls: ["https://www.linkedin.com/in/matthew-a-johnson-b47979215/"]
 ---
 
 # Matthew A. Johnson
@@ -68,3 +68,4 @@ Recorded from Kenneth's words only: name, seat, firm, and that they spoke on 202
 - 2026-10-04 — Kenneth confirmed: junior, cold message converted, open offer to ask any questions. Next touch set 2026-11-01.
 - 2026-10-04 — Channel confirmed by Kenneth: LinkedIn. The thread already exists; the next touch is a reply in that thread, not a new connection note. Profile URL not yet recorded.
 - 2026-10-04 — Kenneth added: went to Williams College.
+- 2026-10-05 — Kenneth supplied the LinkedIn profile URL; recorded in `linkedin`. Not visited or enriched (known-contact rule).
