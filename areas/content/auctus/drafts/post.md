@@ -1,11 +1,11 @@
-$23,600. That's the gap between what a vendor billed and what its own rate card said, four renewals running, because nobody checked one against the other.
+You paid $31,200 in overtime back-pay and penalties because nobody added the quarterly safety bonus into the regular rate before calculating time-and-a-half, six payrolls running.
 
-The discount sits printed on page one of the agreement, next to the renewal date. Each notice arrives sixty days out with a new number, and the review compares it to last year's bill, not the contract. Across four renewals the price drifted five points at a time, small enough each year to read as an ordinary increase.
+The bonus posts every quarter, non-discretionary, tied to a plant-wide incident count. Payroll re-ran overtime off the base hourly rate alone, because that number was the one printed on the pay stub and the one that never changed. The bonus lived in a separate system and got its own line, so the two numbers never sat next to each other on the same screen.
 
-Anchoring bias did that. Each approval's point of comparison was the previous invoice, not the contract's fixed discount, so a five-point drift never looked wrong next to the number right before it.
+That's anchoring again, just on the base rate instead of the invoice. Each quarter's overtime calculation anchored on last quarter's base-rate math, not on the FLSA rule that any non-discretionary bonus has to fold into the regular rate first. A number that's always been correct in isolation doesn't trigger a second look, even when the rule says it's now the wrong number to anchor on.
 
-We built an agent that reads the rate-card discount off the agreement the moment a renewal notice lands, recalculates what the new price should be against that discount, and holds the notice from signature until someone resolves the mismatch.
+We built an agent that watches for any non-discretionary payment landing in the same pay period as overtime hours, recalculates the regular rate with that payment folded in before time-and-a-half is applied, and holds the payroll run until the two numbers are reconciled.
 
-Since it went live, the vendor has credited back $18,900 of the drift. The remaining $4,700 sits on one contract still inside an active licensing-tier dispute, where the floor hasn't been re-struck yet.
+Since it went live, the exposure is down to $2,100: one plant where the bonus is still under dispute between corporate and the local safety committee, so the recalculation is correctly held, not missed.
 
-If your renewals get compared to last year's bill instead of the rate card, reply FLOOR and I'll send the list of renewals already past it.
+If your overtime gets calculated off the base rate while a bonus posts separately, reply RATE and I'll send the list of pay periods already carrying the gap.
