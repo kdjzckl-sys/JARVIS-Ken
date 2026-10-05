@@ -59,6 +59,14 @@ DSN_BODY = re.compile(r"Final-Recipient:\s*rfc822;\s*<?([\w.+'-]+@[\w.-]+)", re.
 sys.path.insert(0, str(HERE))
 import mark_sent  # noqa: E402
 import mark_reply  # noqa: E402
+sys.path.insert(0, str(REPO / "os" / "career" / "outreach"))
+import mailbox as mbx  # noqa: E402
+
+# Outlook (SHU) Sent is read through the M365 connector, which is Mail.Read
+# only and reachable from a Claude session, not from this script. An OUTCRY
+# session writes this export; `--outlook` reads it. Missing = not read, and the
+# report says so rather than implying the SHU mailbox is empty.
+OUTLOOK_EXPORT = REPO / "areas" / "network" / "learning" / "outlook-sent.json"
 
 
 # ---------------------------------------------------------------- contacts
@@ -259,9 +267,11 @@ async def read_mailbox(days: int, book: dict[str, str]) -> dict[str, dict]:
     return hits
 
 
-def absorb(t: dict, book: dict[str, str], hits: dict[str, dict]) -> None:
+def absorb(t: dict, book: dict[str, str], hits: dict[str, dict],
+           mailbox: str = "gmail") -> None:
+    mine = mbx.addresses(mailbox)
     for i, m in enumerate(t["msgs"]):
-        if m["from"] == ME:
+        if m["from"] in mine:
             for a in m["to"]:
                 cid = book.get(a)
                 if not cid:
@@ -269,10 +279,11 @@ def absorb(t: dict, book: dict[str, str], hits: dict[str, dict]) -> None:
                 c = hits.setdefault(cid, {"addresses": set(), "sent": [], "replies": [], "bounces": []})
                 c["addresses"].add(a)
                 c["sent"].append({"date": m["date"], "th": t["th"], "subject": t["subject"],
-                                  "body": m["body"], "to": a})
+                                  "body": m["body"] if m.get("full_body", True) else "",
+                                  "to": a, "mailbox": mailbox})
         elif is_bounce(m) or DSN_BODY.search(m["body"]):
             failed = [x.lower() for x in DSN_BODY.findall(m["body"])]
-            prior = [p for p in t["msgs"][:i] if p["from"] == ME]
+            prior = [p for p in t["msgs"][:i] if p["from"] in mine]
             for a in (failed or (prior[-1]["to"] if prior else [])):
                 if a in book:
                     hits.setdefault(book[a], {"addresses": {a}, "sent": [], "replies": [], "bounces": []}) \
@@ -284,21 +295,25 @@ def absorb(t: dict, book: dict[str, str], hits: dict[str, dict]) -> None:
                           or re.search(r"meet\.google\.com|zoom\.us/j|teams\.microsoft\.com/l/meetup|calendly\.com",
                                        m["body"]))
             c["replies"].append({"date": m["date"], "th": t["th"], "invite": invite,
-                                 "snippet": m["body"][:160]})
+                                 "snippet": m["body"][:160], "mailbox": mailbox})
 
 
 # ---------------------------------------------------------------- apply
 
 def apply(hits: dict[str, dict], write: bool) -> dict:
     rep = {"stamped": [], "already": [], "replied": [], "bounced": [], "booked_hint": [],
-           "missing": []}
+           "missing": [], "double": []}
     ledger = mark_reply.load()
     by_id = {r["id"]: r for r in ledger}
 
     for cid, c in sorted(hits.items()):
         path = CONTACTS / f"{cid}.md"
-        sends = sorted((s for s in c["sent"] if s["date"]), key=lambda s: s["date"])
+        sends = sorted((s for s in c["sent"] if s["date"]),
+                       key=lambda s: (s["date"], s.get("mailbox", "")))
         bounced = sorted(b["date"] for b in c["bounces"] if b["date"])
+        dbl = mbx.double_first_touch(c)
+        if dbl:
+            rep["double"].append((cid, dbl))
         if sends:
             first = sends[0]
             if not path.exists():
@@ -309,18 +324,21 @@ def apply(hits: dict[str, dict], write: bool) -> dict:
                     rep["already"].append(cid)
                 else:
                     rep["stamped"].append((cid, first["date"], first["subject"]))
+                    first_mb = first.get("mailbox", "gmail")
                     if write:
                         text, _ = mark_sent.set_field(text, "first_touch", first["date"])
                         text, _ = mark_sent.set_field(text, "last_touch", sends[-1]["date"])
-                        text = add_touch(text, first["date"], first["subject"])
+                        text, _ = mark_sent.set_field(text, "first_touch_mailbox", first_mb)
+                        text = add_touch(text, first["date"], first["subject"], first_mb)
                         mark_sent.write(path, text, bom)
                         mark_sent.register_outcome(
-                            cid, path, text, first["date"], body=first["body"],
+                            cid, path, text, first["date"], body=first["body"] or None,
                             # headline/template on the contact describe whatever is
                             # queued NOW; this row must describe what went out.
                             extra={"source": "mail_sync", "subject": first["subject"],
                                    "headline": first["subject"], "template": "manual-unqueued",
                                    "sent_to": first["to"], "touches": len(sends),
+                                   "mailbox": first_mb,
                                    "bounced_at": bounced[0] if bounced else None})
         if bounced:
             rep["bounced"].append((cid, bounced[0]))
@@ -356,6 +374,7 @@ def apply(hits: dict[str, dict], write: bool) -> dict:
                 f.write(json.dumps({
                     "at": dt.datetime.now().isoformat(timespec="seconds"), "id": cid,
                     "sent": [s["date"] for s in c["sent"]],
+                    "mailboxes": sorted({s.get("mailbox", "gmail") for s in c["sent"]}),
                     "replied": [r["date"] for r in c["replies"]],
                     "bounced": [b["date"] for b in c["bounces"]],
                     "threads": sorted({x["th"] for k in ("sent", "replies", "bounces") for x in c[k]}),
@@ -363,9 +382,10 @@ def apply(hits: dict[str, dict], write: bool) -> dict:
     return rep
 
 
-def add_touch(text: str, date: str, subject: str) -> str:
+def add_touch(text: str, date: str, subject: str, mailbox: str = "gmail") -> str:
+    where = "SHU Outlook" if mailbox == "outlook" else "Gmail"
     line = (f"- {date} - **First touch SENT** by Kenneth (email, \"{subject}\"). "
-            "Read back from Gmail Sent by `bin/network/mail_sync.py`.")
+            f"Read back from {where} Sent by `bin/network/mail_sync.py`.")
     m = re.search(r"^## Touchpoints\s*$", text, re.M)
     if not m:
         return text.rstrip("\n") + "\n\n## Touchpoints\n\n" + line + "\n"

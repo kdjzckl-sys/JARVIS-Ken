@@ -12,6 +12,15 @@ Add the SHU Outlook mailbox (`kenneth.lionel@student.shu.edu`, UPN `lionelke@shu
 3. **One send ledger across both mailboxes.** `sync` reads Sent from **both** mailboxes so `mark_sent.py` records the send no matter which one it went out of. Dedupe on the contact slug, so the same banker never gets two first touches from two addresses. Every row records the `mailbox`, which gives learn.py a mailbox feature.
 4. **Tests** in `os/career/outreach/test_outreach.py`: gate parity between the two stages, cross-mailbox dedupe, and failover on a simulated Gmail failure.
 
+## UPDATE 2026-10-05: the limit Kenneth actually hit (read this first)
+
+Kenneth scheduled about 60 S&T emails for today in kenneth.lionel73@gmail.com, and most now say a limit has been hit. That isn't Gmail's ~500/day quota. It's Google's abuse throttle. At the time of writing, `st_line status` shows 83 in-gmail drafts, while the whole CRM has only 42 **verified** addresses (127 are pattern, 41 have none). So a large share of today's batch went to guessed addresses. The 09-30 sent-history showed a 20% bounce rate. Bounces plus near-identical bulk mail is the usual trigger.
+
+This changes the build:
+- **Never fail over on a Gmail sending-limit or abuse error.** That error means the *content or addresses* got flagged. Moving the same batch to SHU Outlook moves the flag onto the university account. Exchange Online restricts outbound-spam senders, and then Kenneth's school mailbox, which recruiters and career services use, can't send. Fail over only on transport faults (CDP, login, the drafter itself).
+- **No pattern-tier address may reach the Outlook lane.** Verified only.
+- **Add a per-mailbox daily cap**, about 20 a day each, and spread them out, so a 60-message day can't happen again.
+
 ## Hard constraints (unchanged)
 
 - **Drafts only. Kenneth sends by hand.** Kenneth's original ask said "send them". S&T auto-send is not ratified: the 2026-09-28 autosend decision covers cruise/Auctus only. If he wants it, it goes to `/decide` first and the seat doesn't build it.

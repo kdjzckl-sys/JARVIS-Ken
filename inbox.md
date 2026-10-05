@@ -305,3 +305,5 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-10-05 11:32] pirate ran — JARVIS/wiki/raw/agents/pirate/2026-10-05-pirate-alumni.md (turns=20, cost=$2.1701)
 [2026-10-05 11:46] Vision→Ultron (Wire 2): 2026-10-05-mcp-authorization-audience-binding-token-passthrough applies to jarvis — consider a focused mini-audit for this class. Brief: JARVIS/wiki/raw/agents/vision/2026-10-05-mcp-authorization-audience-binding-token-passthrough.md
 [2026-10-05 11:47] vision ran — JARVIS/wiki/raw/agents/vision/2026-10-05-mcp-authorization-audience-binding-token-passthrough.md (turns=30, cost=$2.5435)
+
+- [morning-digest] JARVIS/wiki/raw/agents/chairman/morning-digest-2026-10-05.md — overnight fleet rollup
