@@ -24,7 +24,7 @@ Scheduled is empty: every one of today's ~60 sends fired. There were 41 failures
 | 10:26 | girotra@cornell.edu | Seton Hall, Oct 20: AI as an engine, not a decoration |
 | 10:58 | ksubbala@stevens.edu | Oct 20 at Seton Hall: building startups on AI that still fails |
 | 11:41 | dave@tanookilabs.com | Seton Hall Oct 20: what first-time founders get wrong with AI |
-| 12:19 | **address unknown: find in Sent** | NJ AI Hub at Seton Hall: AI startup night, Oct 20 |
+| 12:19 | liat@princeton.edu | NJ AI Hub at Seton Hall: AI startup night, Oct 20 |
 | 13:03 | awl2108@columbia.edu | Oct 20 at Seton Hall: which AI founders actually win |
 | 13:44 | a@anildash.com | Seton Hall Oct 20: little indie AIs and student founders |
 
@@ -47,7 +47,7 @@ Scheduled is empty: every one of today's ~60 sends fired. There were 41 failures
 | 10:04 | ty@healthymarkets.org | Webster, and why market structure |
 | 10:49 | rbacon@castleoaklp.com | Leaving UBS GCM for a boutique |
 
-E-Club addresses come from the campaign batch files, which carry no verification field. They're mostly the person's own domain or a faculty .edu, but nothing upstream confirms them. One bounce in Wednesday's slot means stop.
+All 14 E-Club addresses have a published source in the campaign research files: a faculty page, the person's own site, an event page, or HN. Liat's address came from the bounced thread in Sent (liat@princeton.edu, njaihub.org leadership page). One bounce on Wednesday still means stop.
 
 ## HOLD: 13 limit-failed S&T emails to guessed addresses
 
@@ -73,7 +73,7 @@ Note: `aadi-thayyar` was held as 'already emailed 2026-09-21: send as an in-thre
 
 ## DO NOT FOLLOW UP: 9 blocked + 1 not found
 
-Open one of the blocked bounces (the Rizzo one) and read the 'technical details'. If the reject came from the bank's filter (Proofpoint/Mimecast), that firm has flagged this sender. Don't contact anyone there from kenneth.lionel73@ for 30 days; use a warm path or the SHU address.
+Read 2026-10-05: the Rizzo (JPM) and Willer (Citi) bounces both say "Message rejected" with Google's link support.google.com/mail/answer/69585. **Google refused them on the way out. The banks never saw them**, so no firm has flagged this sender. They're still pattern addresses, so they wait for confirmed addresses like the HOLD list.
 
 | to | subject | bounce |
 |---|---|---|
