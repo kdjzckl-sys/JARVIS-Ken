@@ -128,11 +128,11 @@ if __name__=='__main__':
     pcf_cash=2000-(eb-cx-it+rf+att)+pcfrev     # assumes other working capital/pension net ~0 (Q1 had a $101M pension contribution)
     # FACT-CHECK (round 6): corroborated by the Feb-26 primary OCF guide $4.4-4.8B (Q4-25 Ex.99.1): 4.6 = 3.2 - 0.7 + 0.4 + ~1.7 WC/deferred
     # revenue inflow (pre-AT&T reclass) -> ~1.7 + 0.32 PCF revenue = ~$2.0B PCF cash. Two independent primary schedules agree.
-    print(f"  cross-check vs Feb OCF guide mid $4,600M: implied WC/deferred inflow {4600-(eb-it+rf):,} -> PCF cash ~{4600-(eb-it+rf)+pcfrev:,}")
     rec=2000-att-rf-(pcf_cash-pcfcx)
     print()
     print("FY26 FCF ex-SI guide mid $2,000M decomposed (back-solve):")
     print(f"  implied PCF cash ~{pcf_cash:,.0f} (vs ~{pcfcx:,} PCF capex) | AT&T-in-CFO {att} | tax refund {rf} (received Q2-26 per 10-Q)")
+    print(f"  cross-check vs Feb OCF guide mid $4,600M: implied WC/deferred inflow {4600-(eb-it+rf):,} -> PCF cash ~{4600-(eb-it+rf)+pcfrev:,}")
     print(f"  recurring FCF ex-SI, ex-PCF, ex-one-offs ~ {rec:,.0f}; after special-item cash (~{si:,} FY est.) ~ {rec-si:,.0f}")
     print(f"  Q2-26 check: FCF ex-SI 327 - refund 400 - PCF cash 476 + PCF capex 300 = {327-400-476+300}; after SI cash 258 = {327-400-476+300-258}")
     res={}
@@ -161,6 +161,13 @@ if __name__=='__main__':
     R=0.10
     print("WEIGHT SENSITIVITY @10% (cash basis): 20/45/25/10 ->", round(sum(a*b for a,b in zip([run(**x)[0] for x in S.values()],[.2,.45,.25,.1])),2),
           "| 10/45/25/20 ->", round(sum(a*b for a,b in zip([run(**x)[0] for x in S.values()],[.1,.45,.25,.2])),2))
+    # ROUND 7: PCF cash-timing sensitivity. CFO (GS Communacopia 2026-09-10, scraped): "90% of the contract value of the cash is
+    # received in the first three years"; "cash contribution is roughly 30%". Vintages: ~$8.5B signed 2024, ~$2B 2025, $2.5B Q4-25.
+    # Gross cash still to come could be ~$4-6B over H2-26..2028, but it arrives WITH build capex; a ~30% lifetime cash contribution on
+    # ~$13B (~$3.9B) is roughly already banked (est. ~$5.9B received vs ~$1.9B PCF capex to date). Base assumes +$0.3B net 2027-30.
+    print("PCF FRONT-LOADED SENSITIVITY (base, @10%): gross cash 1.8/1.2/0.3/0.1B vs capex 1.0/0.9/0.3/0B (net +$1.2B vs base +$0.3B)")
+    x=dict(S[list(S)[1]]); x['pcf_cash']=[1800,1200,300,100]; x['pcf_capex']=[1000,900,300,0]
+    v_fl=run(**x)[0]; print(f"  base value ${v_fl:.2f} vs ${run(**S[list(S)[1]])[0]:.2f}; prob-wtd with this base: ${sum(a*b for a,b in zip([run(**S[list(S)[0]])[0],v_fl,run(**S[list(S)[2]])[0],run(**S[list(S)[3]])[0]],W)):.2f}")
     print()
     print("DCF CROSS-CHECK (unlevered; EV vs YE26 net debt ~$11.5B + debt-like ~$2.3B)")
     for k,g in zip(list(S),(0.015,0.0,-0.02,-0.03)):

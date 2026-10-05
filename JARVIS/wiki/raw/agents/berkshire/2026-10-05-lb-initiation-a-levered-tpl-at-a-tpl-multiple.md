@@ -6,7 +6,8 @@ lanes_covered: "3,4"
 top_find: "LB at $83.58 is a real Delaware produced-water toll (~41% of revenue) with a front-loaded easement meter (~35%, recognized up front) and only ~5% oil & gas, priced at TPL's forward multiple (27.2x 2027E EV/EBITDA vs TPL ~28x) while carrying ~2.9-3.3x net leverage (vs its own 2.0-2.5x target), a 61.4% Five Point controller that is selling, ~31% related-party revenue, and a Texas charter with a 3% derivative-suit bar. Probability-weighted value $30.7 @10% / $25.3 @12% / $21.4 @14%; price/value 2.72x vs TPL 2.5x. Watch; starter <=$27, full <=$22, deep-work $40."
 top_conviction: watch
 finds: 1
-rounds: "9 (final; all 2026-10-05, 15:45-16:50 ET)"
+rounds: "10 (final; all 2026-10-05, 15:45-16:52 ET)"
+round10_note: "Base rates sourced: Rattler (Diamondback-controlled water) IPO $17.50, rolled up by its parent at 0.113 FANG shares in 2022; Brigham IPO $18 to $28.57 in the Sitio merger. Short interest 3.53M (~12% of float, 17 days to cover), built into the conversion. No change to verdict."
 round9_note: "Q3-26 confirm/break checklist added. PowLan is absent from every 2026 filing and the Investor Day deck. Final verdict, tiers and BAM score set: watch; starter <=$27 / full <=$22 / deep-work $40; BAM pitch-fit 4/10 overall (3/10 as a long, 7/10 if a skeptical pitch is allowed)."
 round8_note: "CORRECTION: the IPO prospectus shows LB's own produced-water royalty range is $0.10-0.24/bbl excluding skim oil, so WaterBridge's ~$0.11-0.16/bbl including skim oil sits in the bottom half. The water toll is 'not demonstrably at market', not 'above market'. 12 figures re-matched exactly to XBRL. The quarterly series ($47.5M, $50.8M, $56.8M, $51.0M, $66.8M) shows the lumpiness."
 round7_note: "Russell methodology (primary) counts 100% of OpCo units for a holding company, so LB ranks at ~$6.5B, above the $5.7B breakpoint, and enters the Russell 1000, not the 2000. Index demand cut to ~13-20% of float (~$320-500M); the S&P 600 bid has no date. Five Point owns 50.3% of WaterBridge vs 61.4% of LB, so water pricing incentives favor LB and data-center incentives favor Five Point. 8 of 11 LB directors sit on WaterBridge's board; conflicts-committee member Chase sits on both."
@@ -23,7 +24,7 @@ VERIFY (final, before anyone sizes, shorts or pitches): (1) **The quality of rev
 # LB initiation: a levered TPL at a TPL multiple
 
 ## Restate
-This is a single-name Lane 3 initiation on LandBridge (LB), with the Lane 4 hold-forever test, written head-to-head against Texas Pacific Land (TPL brief 2026-10-04: like-for-like buy ≤$125, Lane-4 ≤$150, price/value 2.5x @10%). It also answers the BAM shortlist's LB questions (2026-09-28, pp. 11-12). Every financial figure comes from LB's own SEC filings (CIK 1995807, re-pulled and XBRL-re-matched 2026-10-05) unless tagged otherwise. **Price: 2026-10-05 close $83.58** (TPL $344.67), Yahoo chart API. Rounds 1-4 used the 10-02 close of $83.79; the difference is immaterial. Nine rounds ran between 15:45 and 16:50 ET. The newest round is at the top of the round stack. Earlier rounds are kept as written, with superseded claims marked inline.
+This is a single-name Lane 3 initiation on LandBridge (LB), with the Lane 4 hold-forever test, written head-to-head against Texas Pacific Land (TPL brief 2026-10-04: like-for-like buy ≤$125, Lane-4 ≤$150, price/value 2.5x @10%). It also answers the BAM shortlist's LB questions (2026-09-28, pp. 11-12). Every financial figure comes from LB's own SEC filings (CIK 1995807, re-pulled and XBRL-re-matched 2026-10-05) unless tagged otherwise. **Price: 2026-10-05 close $83.58** (TPL $344.67), Yahoo chart API. Rounds 1-4 used the 10-02 close of $83.79; the difference is immaterial. Ten rounds ran between 15:45 and 16:52 ET. The newest round is at the top of the round stack. Earlier rounds are kept as written, with superseded claims marked inline.
 
 **Correction to the shortlist's premise.** "~$6.7B at $86.85" is the total of listed Class A plus unlisted Class B/OpCo units. The listed float is ~29.65M shares (~$2.48B). And "little oil price exposure, so its exposure is to drilling activity, not oil prices" is right, but it cuts against the stock. Activity exposure is a reason for a *lower* multiple than TPL's, not parity.
 
@@ -86,6 +87,31 @@ Q3-26 earnings: **not yet scheduled**. Aggregators show Nov 9 or Nov 16; Q3-25 r
   **BAM should treat this as a real governance discount, not a footnote.**
 
 **Pitch-fit score: 4/10 overall.** That's 3/10 as a long: no variant upside, our numbers sit slightly *below* the Street, and the catalysts cut against a long. It's 7/10 as a skeptical pitch *if BAM allows one*: strong variant and teach-us-something, dated events, real risk depth, but squeeze risk and undated S&P flow make the 12-month return uncertain. Eligibility is unresolved at $2.48B listed / $6.5B total. **Recommendation: don't make LB the team's pitch. Use it as the TPL comparison slide, and as a "governance and quality of revenue" teach-us-something appendix if TPL is pitched.**
+
+## ROUND 10 — base-rate closeout and short-interest trend (2026-10-05, 16:45-16:52 ET)
+
+### What changed vs Round 9 (read this first)
+1. **Two "from memory" base rates are now sourced** (R3-1 table):
+   - **Rattler Midstream** (Diamondback-controlled water midstream): IPO **$17.50** (2019-05-22). Bought in by its parent in May-2022 at **0.113 FANG shares per unit**, a 17.3% premium to market (Rattler 8-K/425, 2022, via search). Translating that into dollars needs FANG's 2022-05-13 price, which I didn't re-pull, so whether the buy-in priced below the IPO is **unverified**. Either way it is the closest structural analog to LB: **a sponsor-controlled water/land vehicle rolled up by its controller about three years after listing.**
+   - **Brigham Minerals** (PE-backed, not sponsor-controlled after listing): IPO **$18.00** (Apr-2019), merged into Sitio at an implied **$28.57/share** (2022-09-02), about +59% on price before dividends.
+   - **Read:** controlled vehicles get absorbed on the controller's timetable and terms. LB's minority holders have no protection against a take-under beyond a conflicts committee and the TBOC.
+2. **Shorts have built into the conversion and are now stable.** FINRA short interest (via Equibles, scraped):
+
+| Date | Short shares | Days to cover |
+|---|---|---|
+| 2026-02-27 | 2.72M | 4.4 |
+| 2026-04-30 | 2.71M | 13.0 |
+| 2026-06-15 | 3.41M (+0.38M in the window covering the conversion announcement) | 11.3 |
+| 2026-07-15 | 3.81M (peak) | 11.4 |
+| 2026-09-15 | **3.53M (~12% of listed float)** | **17.0** |
+
+   About 0.8M shares (~2.7% of float) have been added since the spring, and shorts have covered modestly since July. **17 days to cover on a thin float, going into a dated index event, is the single biggest 12-month risk to a skeptical pitch.** It reinforces "timing trade, not thesis trade."
+3. **No change to values, tiers, verdict or BAM score.**
+
+### R10 sources (additional, accessed 2026-10-05)
+35. **Rattler Midstream 8-K / 425 (2022-05)** https://www.sec.gov/Archives/edgar/data/1748773/000119312522151937/d360984dex991.htm ; IPO pricing via World Oil https://www.worldoil.com/news/2019/5/23/diamondback-energy-subsidiary-rattler-midstream-raises-665-million-in-ipo. Tier: primary (snippet) / trade.
+36. **Sitio-Brigham merger release (2022-09-05)** https://www.businesswire.com/news/home/20220905005463/en/ ; Brigham DEFM14A https://www.sec.gov/Archives/edgar/data/1745797/000119312522292101/d349401ddefm14a.htm. Tier: company / primary (snippet).
+37. **FINRA short interest via Equibles** https://equibles.com/stocks/lb/shortinterest. Tier: scraped.
 
 ## ROUND 9 — Q3-26 checklist and closeout (2026-10-05, 16:38-16:50 ET)
 
@@ -610,7 +636,7 @@ Not covered this run.
 - **The ~45-47% unaffiliated withhold** assumes LandBridge Holdings voted all its shares for.
 - **The PowLan deadline** (~Dec-2026) is my reading of "within a two-year period" from a Dec-2024 signing. PowLan is absent from all 2026 filings. Whether PowerBridge supersedes it isn't disclosed.
 - **The Q3-26 earnings date** is not confirmed.
-- **Rattler/Brigham/Falcon/Sitio outcomes** in the base-rate table are from memory, unverified.
+- **Base-rate outcomes:** Rattler and Brigham are now sourced (R10). Rattler's buy-in value in dollars, and the Falcon and Sitio outcomes, are still unverified.
 - **Circle of competence.** The produced-water toll, Up-C mechanics and index rules are inside it. Data-center ground-lease pricing and Texas pore-pressure regulation are only partly inside it, so they're valued as options and flagged.
 
 ## Sources

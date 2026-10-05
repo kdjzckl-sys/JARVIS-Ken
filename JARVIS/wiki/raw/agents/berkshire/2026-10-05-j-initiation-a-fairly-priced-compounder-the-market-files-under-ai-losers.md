@@ -6,7 +6,8 @@ lanes_covered: "3,4"
 top_find: "FINAL (R5): J at $138.67 is a fairly priced, low-volatility compounder, not a mispricing. Prob-weighted value is $120 at 10% / $89 at 12% / $69 at 14% (base $135), so price is 1.15x value and the market already pays for management's FY29 plan. The Q3 net-income drop is one-time tax. PA is accretive on reported margins (22% vs 12.8%), but that 22% excluded PA's own equity comp (~6pts), and PA revenue stalled (-1%) in the first quarter after the buy-in. The direct AI build-out is 11% of ANR (data centers alone 3-4%), too small to move the stock. Correlation 0.12 to STRL makes J the data-center set's only diversifier. Watchlist: starter <=$110, full <=$90. BAM pitch-fit 6/10."
 top_conviction: research-deeper
 finds: 1
-rounds: "5 (final; all 2026-10-05, 15:45-17:10 ET)"
+rounds: "6 (final rounds 1-5 per the brief plus round 6 industry test; all 2026-10-05, 15:45-17:05 ET; fact-check pass applied)"
+round6_note: "BLS primary data: US engineering-services (NAICS 5413) employment +2.6% y/y in Sep-26, accelerating and 3x professional services overall (+0.8%). Engineering PPI +2.1% (decelerating from ~3%). Engineering wages +4.1%. AI deflation is not visible in industry aggregates yet. J's ANR +8.3% vs industry nominal ~+4.7% = share gain. 68% cost-plus billing passes wage inflation through. No change to values or tiers."
 round5_note: "Hurdle: prob-weighted $120 @10% / $89 @12% / $69 @14%; base $135 @10%. Price equals base at a 9.8% hurdle and prob-weighted at 9.2%. CAPM (beta 0.68) gives 8.7% and $153 prob-weighted. That is the wrong tool here, because J's risk is business-model impairment, not volatility. Tiered buy: starter <=$110 (base at 11.3%), full <=$90 (base at 12.8%, prob-weighted ~12%; was $95 in R1, aligned to the STRL rule). 12-month scenario-weighted return ~+8%. Lane 4: multi-year hold candidate, not forever. Company decks confirm 11% AI (incl. water/power/digital tied to DCs); LS&AM gross +117% but ANR +24%; W&E ANR only +1.5%."
 round4_note: "No change to values. Hut 8 Beacon Point (J's flagship EPCM) is funded by $4.25B of Baa2 project notes, a better counterparty than STRL's developer SPVs. New window risks: the UK PM change (Burnham, 7/20/26) on top of a consultancy-spend cut (PA's public-sector book), and the IIJA lapse extended to 12/11/26. J correlates 0.12 with STRL and 0.16 with IESC, so it is the only diversifier in the data-center set."
 round3_note: "Model audit (discount timing, NWC 10%, tax 26.5%) roughly nets to zero: prob-weighted $119 @10% / $88 @12% / $68 @14%, base $134. Scenario-weighted 12-month return only ~+8% (bull $201 / base $165 / bear $105 / severe $69). J's one >30% drawdown in 26 years was the GFC as a full EPC firm; peers had 3-5 each. Its forward P/E of 17.2x is the 5-year average, not cheap."
@@ -69,6 +70,38 @@ I re-checked 19 load-bearing claims against a second source or the primary docum
 2. **Buy tiers.** R1-R3 show "full ≤$95". **Superseded by full ≤$90** (base value at 12.8%, prob-weighted ~11.9%), matching the STRL rule (STRL's full tier ≤$250 = base at 12.8%). The starter tier of ≤$110 is unchanged.
 
 **Restated model values (R5, final; supersede R1-R3 tables):** bull $168, base $135, bear $82, severe $56 at 10%; **prob-weighted $120 at 10% / $89 at 12% / $69 at 14%.** Base FY28 adj EPS is $9.65 (R3 used $9.61), and base FY27 adj EPS is $8.08 at a 27.5% tax rate (R2 used $8.04).
+
+## ROUND 6 — industry-level AI-deflation test and labor lens (2026-10-05, 16:45-17:05 ET)
+
+**What changed vs round 5.** **No change to values, tiers or verdict.** The round adds the one piece of primary evidence the AI-disintermediation debate has been missing: the government's own industry data. **As of September 2026, US engineering-services employment is growing faster than at any point in the last year, and engineering-services prices are still rising.** AI deflation is not visible in the aggregates yet. This strengthens the BAM variant view; it does not create a margin of safety at $138.67.
+
+### R6-1. BLS data for NAICS 5413 (architectural, engineering and related services)
+Source: BLS public API, pulled 2026-10-05 (primary).
+
+| Series | Latest | y/y | Trend |
+|---|---|---|---|
+| Employment, NAICS 5413 (CES6054130001) | **1,778.8k (Sep-26, prelim.)** | **+2.6%** | Accelerating: +1.9% (Dec-25) → +2.0% (Jan-26) → +2.2% (Jun-26) → +2.6% (Sep-26) |
+| Employment, all professional & business services (CES6054000001) | 10,843.6k (Sep-26) | +0.8% | From -0.3% (Dec-25) |
+| PPI, engineering services (PCU541330541330) | 210.47 (Aug-26, prelim.) | **+2.1%** | Decelerating: +3.0-3.2% (Oct-Dec 25) → +2.0-2.5% (2026) |
+| Avg hourly earnings, NAICS 5413 (CES6054130003) | $53.10 (Aug-26) | **+4.1%** | +3.6-5.1% through 2026 |
+| Avg hourly earnings, all PBS (CES6054000003) | $56.01 (Aug-26) | +2.6% | Decelerating |
+
+**What it says:**
+1. **No AI displacement in the aggregates yet.** Engineering-services employment is growing **3x faster than professional services overall** (+2.6% vs +0.8%), and the gap is widening. If clients' AI tools were already substituting for outsourced design hours, this is the series where it would show first. It doesn't.
+2. **Prices are rising but decelerating.** Engineering PPI fell from ~3% to ~2.1% y/y. **That deceleration is the only aggregate datapoint consistent with the bear case.** It is also consistent with plain mix and inflation normalization. A PPI turning **negative** while employment still grows would be the industry-level AI-deflation signal. It is added to the watch list.
+3. **Engineers are scarce; the squeeze is wages over prices.** Engineering wages are +4.1% against prices +2.1%, a ~2pt squeeze for firms that price per deliverable. **J is structurally on the right side of this:** 68% of revenue is cost-reimbursable, typically a mark-up on labor cost (FY25 10-K), so wage inflation flows into revenue rather than margin. Fixed-price design shops absorb it.
+4. **J is taking share.** Industry nominal demand, roughly employment growth plus price growth, is ~+4.7%. J's ANR is +8.3% (Q3) and I&AF ANR +9.9%. That is a gap of ~3.5-5pts. The design cohort's growth (ACM flat to -5%, WSP/STN +3-5% organic) says the share is coming from peers.
+
+### R6-2. The labor lens from the shortlist (page 13: "electrical engineers and designers → J")
+- **Headcount growth vs backlog growth:** backlog is +27% y/y. Headcount went from ~43k (FY25 10-K) to ~47k (Q3-FY26 boilerplate). That is ≤+9%, and likely ~0% organically if the jump is PA's ~4k being counted (R2-5). **Backlog is growing 3x faster than people.** That either means 2-3 years of visibility (management's claim) or a capacity constraint that caps conversion. The answer comes in FY27 ANR growth against the +27% backlog.
+- **ANR per head (coarse):** TTM ANR of $9.32B ÷ ~47k ≈ $198k, against FY24's $8.26B ÷ ~45k ≈ $184k, i.e. **+8%** over ~1.75 years `(boilerplate headcounts; definitions inconsistent; indicative only)`.
+- **The workaround is global delivery.** The May-2025 deck targets global-delivery and cross-collaboration billable hours rising from **38% (FY24) to 52% (FY29E)**. That arbitrages US engineer scarcity (wages +4.1%) through lower-cost centres. It is the same margin lever AI would pull, which is why the FY29 margin target doesn't depend on AI being benign.
+- **Who it squeezes:** among the shortlist names, the labor constraint hurts installers who must staff US crews (STRL, IESC: electricians, 4-5 year apprenticeships). It hurts J less, because J can move design hours offshore and bill US engineers at cost-plus. **On the shortlist's labor lens, J is a relative winner, not a victim.**
+
+### R6-3. Additions to the watch list (not new kill conditions)
+- **BLS PPI 541330** (monthly). Two consecutive negative y/y prints while CES 5413 employment still grows = industry-level AI deflation.
+- **CES 5413 employment** (monthly, first Friday). A y/y turn negative while J's backlog grows = substitution beginning.
+- **J's W&E end-market ANR** (quarterly). Must recover toward ≥4% (Q4 "improvement" guided).
 
 ## ROUND 5 — hurdle reconciliation and final verdict (2026-10-05, 16:30-17:10 ET)
 
@@ -476,6 +509,7 @@ At 17x forward, J is the most expensive engineering-design stock in the group. M
   - Life Sciences & Advanced Manufacturing ANR is +24%, and I&AF ANR accelerated from +6.9% to +9.9% with the margin up 42bp.
   - The net-income drop is a one-time PA tax item.
   - The one place AI deflation could be hiding is Water & Environmental (+1.5%).
+  - **The industry data agrees.** BLS shows US engineering-services employment +2.6% y/y (Sep-26, accelerating; 3x all professional services), engineering prices +2.1%, and engineering wages +4.1%. AI deflation is not in the aggregates yet, and J's ANR (+8.3%) is taking share from a ~+4.7% nominal industry (R6).
 - **It shows up in the numbers by:** the Q4-FY26 print plus the FY27 guide (mid/late November 2026). Specifically: FY27 ANR growth ≥8% on a 52-week basis (≥6% reported), adj EBITDA margin ≥15.4%, W&E back to ≥4%, and Q4 PA revenue ≥$350M. A second test comes in the FY26 10-K workforce figure (due by ~2026-12-01): ANR per head up ≥5%, i.e. AI raising Jacobs' productivity rather than shrinking its billings.
 
 **12-month catalysts and dates.**
@@ -532,7 +566,7 @@ At 17x forward, J is the most expensive engineering-design stock in the group. M
 
 | BAM criterion | Score | Why |
 |---|---|---|
-| Variant view | 6 | Real (tape vs fundamentals; AI-loser label vs AI-beneficiary numbers), but the sell-side is already bullish (targets ~$153-167), so it is only half-variant |
+| Variant view | 7 | Real and now backed by government data: the tape trades J with the AI losers, while J's numbers and BLS industry data (employment +2.6%, PPI +2.1%) say no AI deflation yet. Not higher, because the sell-side is already bullish (targets ~$153-167), so it is a variant against the tape, not the Street |
 | 12-month catalyst | 6 | The November print plus FY27 guide is inside the window but **not date-confirmed**. IIJA (12/11) and the lock-up (3/20/27) are confirmed but secondary |
 | Model vs consensus | 4 | FY27 EPS is at to slightly below the Street. The only gap is the gross-revenue optics trap, which is a teaching point, not an upside driver |
 | Risk depth / teach us | 9 | PA comp exclusion, the tape correlation, W&E as the AI canary, the 53-week calendar, pass-through and contract assets, the IG counterparty: all primary-sourced and unlikely to be in other pitches |
@@ -605,5 +639,8 @@ Accessed 2026-10-05.
 31. **stockanalysis.com J ratios history.** https://stockanalysis.com/stocks/j/financials/ratios/ — forward P/E FY21-FY25. Tier: scraped.
 32. **Yahoo Finance monthly history 2000-2026 (J, ACM, FLR, TTEK, KBR, STN) and daily (STRL, IESC, TPL).** https://query1.finance.yahoo.com/v8/finance/chart/J — drawdown base rates, cross-name correlations, 2026-10-05 close $138.67. Tier: scraped.
 33. **MarketBeat / Yahoo analyst actions (UBS $167, Truist $161, RBC $169, Citi $181).** https://finance.yahoo.com/markets/stocks/articles/rbc-capital-raises-price-target-105356153.html — sell-side stance. Tier: scraped.
+34. **US Bureau of Labor Statistics public API (CES6054130001, CES6054000001, CES6054130003, CES6054000003, PCU541330541330), pulled 2026-10-05.** https://api.bls.gov/publicAPI/v2/timeseries/data/ — engineering-services employment, wages and producer prices through Aug/Sep 2026. Tier: primary (government).
+35. **Yahoo/Barchart (2026-04-16): "Here's what to expect from Jacobs Solutions' next earnings report".** https://finance.yahoo.com/markets/stocks/articles/heres-expect-jacobs-solutions-next-115749797.html — April consensus FY26 $7.13 / FY27 $8.08, 16 analysts, $158.28 target. Tier: scraped.
+36. **Nasdaq historical quotes API (J, ACM, STN, KBR, PWR, EME, STRL).** https://api.nasdaq.com/api/quote/J/historical?assetclass=stocks — second-source price check for correlations, 10/2 close and 52-week low. Tier: scraped.
 
 Brief landed at JARVIS/wiki/raw/agents/berkshire/2026-10-05-j-initiation-a-fairly-priced-compounder-the-market-files-under-ai-losers.md — ready to /ingest when you want it processed.
