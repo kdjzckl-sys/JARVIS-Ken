@@ -1,0 +1,108 @@
+{
+ "ran": "2026-10-05T00:23:10.927Z",
+ "N": 2000,
+ "MEAN": {
+  "sovereign": 4.425,
+  "sage": 3.86,
+  "warrior": 2.947,
+  "creator": 0.657,
+  "magician": 3.224,
+  "lover": 4.066,
+  "explorer": 1.766,
+  "rebel": 2.88,
+  "caregiver": 2.615,
+  "hero": 2.559,
+  "innocent": 1.224,
+  "jester": 1.735
+ },
+ "rows": [
+  {
+   "variant": "now",
+   "strong": 43.1,
+   "moderate": 25.4,
+   "weak": 14.4,
+   "none": 8.1,
+   "flip": 73.4,
+   "maxShare": 24.9,
+   "minShare": 1.1,
+   "noSignalTop": "sovereign 31%, sage 25%"
+  },
+  {
+   "variant": "x0.25",
+   "strong": 74.4,
+   "moderate": 59.5,
+   "weak": 30,
+   "none": 7.9,
+   "flip": 33.5,
+   "maxShare": 23.1,
+   "minShare": 2.3,
+   "noSignalTop": "sage 34%, caregiver 21%"
+  },
+  {
+   "variant": "c x1",
+   "strong": 48.6,
+   "moderate": 27.8,
+   "weak": 16.8,
+   "none": 6.9,
+   "flip": 77.2,
+   "maxShare": 13.9,
+   "minShare": 4.9,
+   "noSignalTop": "caregiver 17%, sovereign 14%"
+  },
+  {
+   "variant": "c x0.5",
+   "strong": 66.9,
+   "moderate": 46.8,
+   "weak": 25.6,
+   "none": 7.5,
+   "flip": 55.6,
+   "maxShare": 16,
+   "minShare": 3.8,
+   "noSignalTop": "caregiver 20%, sage 17%"
+  },
+  {
+   "variant": "c x0.35",
+   "strong": 72.2,
+   "moderate": 56,
+   "weak": 29,
+   "none": 7.7,
+   "flip": 42.5,
+   "maxShare": 16.5,
+   "minShare": 2.8,
+   "noSignalTop": "caregiver 23%, sage 19%"
+  },
+  {
+   "variant": "c x0.25",
+   "strong": 74.2,
+   "moderate": 58.7,
+   "weak": 31.4,
+   "none": 8.3,
+   "flip": 30.3,
+   "maxShare": 17.3,
+   "minShare": 2,
+   "noSignalTop": "caregiver 25%, sage 21%"
+  },
+  {
+   "variant": "c x0.15",
+   "strong": 75.6,
+   "moderate": 59.7,
+   "weak": 33.6,
+   "none": 8.5,
+   "flip": 19.9,
+   "maxShare": 17.8,
+   "minShare": 1.6,
+   "noSignalTop": "caregiver 27%, sage 23%"
+  },
+  {
+   "variant": "off",
+   "strong": 80.8,
+   "moderate": 67.5,
+   "weak": 39.6,
+   "none": 9.8,
+   "flip": 0,
+   "maxShare": 20.6,
+   "minShare": 1.9,
+   "noSignalTop": "sage 39%, creator 20%"
+  }
+ ]
+}
