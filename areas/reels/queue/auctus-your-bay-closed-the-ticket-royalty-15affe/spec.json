@@ -1,0 +1,21 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "Your bay closed the ticket. Royalty never saw it.",
+  "stat": {
+    "value": "Closed ≠ Reported",
+    "label": "Service tickets matched to a reported franchise royalty",
+    "imagePrompt": "dark cinematic quick-lube service bay at night, car on a lift, single work light, moody violet tones, no faces, minimal"
+  },
+  "outro": "Comment the last ticket that closed before royalty reported it. I'll send the close trigger, the royalty match, and the agent that runs it. (//lubegap)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought they had a reporting problem. They had a close-to-royalty seam.\nThe bay logs the ticket closed the moment the car leaves the lift, not at the franchisor's month-end royalty run. One franchisee's report misses five tickets running, for the same regional franchisee group, and the ticket record was never missing — it was logged and sitting in the same bay manager's tablet the whole time, and the royalty schedule never got any less clear. One pending ticket — closed but the warranty credit not yet confirmed — correctly sat open, because that credit is still under review with the parts manufacturer, which is why the agent left it alone instead of flagging it as a miss.\n→ @auctussystemsandops (//lubegap)",
+  "hashtags": [
+    "#franchiseops",
+    "#quicklube",
+    "#revenuecycle",
+    "#opsautomation",
+    "#agenticAI"
+  ]
+}

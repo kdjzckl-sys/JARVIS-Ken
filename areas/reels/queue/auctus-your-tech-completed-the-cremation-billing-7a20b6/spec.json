@@ -1,0 +1,21 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "Your tech completed the cremation. Billing never closed.",
+  "stat": {
+    "value": "Completed ≠ Invoiced",
+    "label": "Cremations completed matched to a closed family invoice",
+    "imagePrompt": "dark cinematic pet aftercare facility, urn resting on a quiet table, soft violet backlight, no faces, minimal, moody"
+  },
+  "outro": "Comment the last cremation that closed before the invoice matched it. I'll send the close trigger, the invoice match, and the agent that runs it. (//ashgap)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought they had a scheduling problem. They had a close-to-invoice seam.\nThe tech logs the cremation complete the moment the urn is ready, not at the facility's week-end billing run. One veterinary partner's account misses six cremations running, for the same regional veterinary group, and the completion record was never missing — it was logged and sitting in the same tech's tablet the whole time, and the intake form never got any less clear. One pending case — completed but the partner invoice not yet confirmed — correctly sat open, because that partner's monthly statement is still under review with their own billing office, which is why the agent left it alone instead of flagging it as a miss.\n→ @auctussystemsandops (//ashgap)",
+  "hashtags": [
+    "#petaftercare",
+    "#veterinaryops",
+    "#revenuecycle",
+    "#opsautomation",
+    "#agenticAI"
+  ]
+}

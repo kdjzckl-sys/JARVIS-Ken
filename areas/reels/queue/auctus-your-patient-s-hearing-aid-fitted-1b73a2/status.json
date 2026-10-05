@@ -1,0 +1,22 @@
+{
+  "id": "auctus-your-patient-s-hearing-aid-fitted-1b73a2",
+  "slug": "your-patient-s-hearing-aid-fitted",
+  "title": "Your patient's hearing aid fitted. Insurance never matched it.",
+  "brand": "auctus",
+  "template": "stat",
+  "platforms": [
+    "linkedin",
+    "instagram"
+  ],
+  "status": "rendered",
+  "caption": "They thought they had a billing problem. They had a fitting-to-claim seam.\nThe audiologist logs the fitting complete the moment the patient walks out with the device, not at the clinic's month-end billing run. One insurer's claim misses seven fittings running, for the same regional ENT referral network, and the fitting record was never missing — it was logged and sitting in the same front-desk tablet the whole time, and the prior-authorization form never got any less clear. One pending fitting — dispensed but the claim not yet filed — correctly sat open, because that patient's plan is still mid-review with a secondary insurer, which is why the agent left it alone instead of flagging it as a miss.\n→ @auctussystemsandops (//hearinggap)",
+  "hashtags": [
+    "#audiology",
+    "#healthcareops",
+    "#revenuecycle",
+    "#opsautomation",
+    "#agenticAI"
+  ],
+  "createdAt": "2026-10-05T14:47:52.551Z",
+  "updatedAt": "2026-10-05T14:47:52.551Z"
+}

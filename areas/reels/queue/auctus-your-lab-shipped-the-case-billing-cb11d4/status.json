@@ -1,0 +1,22 @@
+{
+  "id": "auctus-your-lab-shipped-the-case-billing-cb11d4",
+  "slug": "your-lab-shipped-the-case-billing",
+  "title": "Your lab shipped the case. Billing never closed it.",
+  "brand": "auctus",
+  "template": "stat",
+  "platforms": [
+    "linkedin",
+    "instagram"
+  ],
+  "status": "rendered",
+  "caption": "They thought they had a shipping problem. They had a ship-to-invoice seam.\nThe lab logs the case shipped the moment it leaves the bench, not at the lab's week-end billing run. One dentist account misses six cases running, for the same regional dental group, and the case record was never missing — it was logged and sitting in the same lab tech's tablet the whole time, and the case ticket never got any less clear. One pending case — shipped but the remake credit not yet confirmed — correctly sat open, because that remake is still under review with the dentist's own quality check, which is why the agent left it alone instead of flagging it as a miss.\n→ @auctussystemsandops (//labgap)",
+  "hashtags": [
+    "#dentallab",
+    "#dentalops",
+    "#revenuecycle",
+    "#opsautomation",
+    "#agenticAI"
+  ],
+  "createdAt": "2026-10-05T14:49:29.411Z",
+  "updatedAt": "2026-10-05T14:49:29.411Z"
+}

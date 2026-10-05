@@ -1,0 +1,21 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "Your courier delivered the package. Billing never matched.",
+  "stat": {
+    "value": "Delivered ≠ Invoiced",
+    "label": "Deliveries confirmed matched to a closed client invoice",
+    "imagePrompt": "dark cinematic courier bike messenger bag on a loading dock at night, single work light, moody violet tones, no faces, minimal"
+  },
+  "outro": "Comment the last delivery that closed before the invoice matched it. I'll send the delivery trigger, the invoice match, and the agent that runs it. (//courierlog)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought they had a dispatch problem. They had a delivery-to-invoice seam.\nThe courier logs the delivery confirmed the moment the signature lands, not at the dispatcher's week-end billing run. One client account misses seven deliveries running, for the same regional law firm account, and the delivery record was never missing — it was logged and sitting in the same courier's handheld scanner the whole time, and the delivery manifest never got any less clear. One pending delivery — confirmed but the rush-fee surcharge not yet applied — correctly sat open, because that surcharge is still under dispute with the client's AP department, which is why the agent left it alone instead of flagging it as a miss.\n→ @auctussystemsandops (//courierlog)",
+  "hashtags": [
+    "#courierops",
+    "#logisticsops",
+    "#revenuecycle",
+    "#opsautomation",
+    "#agenticAI"
+  ]
+}

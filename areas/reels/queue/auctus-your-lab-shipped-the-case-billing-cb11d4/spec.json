@@ -1,0 +1,21 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "Your lab shipped the case. Billing never closed it.",
+  "stat": {
+    "value": "Shipped ≠ Invoiced",
+    "label": "Cases shipped matched to a closed dentist invoice",
+    "imagePrompt": "dark cinematic dental lab workbench, crown case on a tray under a single work light, moody violet tones, no faces, minimal"
+  },
+  "outro": "Comment the last case that shipped before the invoice matched it. I'll send the ship trigger, the invoice match, and the agent that runs it. (//labgap)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought they had a shipping problem. They had a ship-to-invoice seam.\nThe lab logs the case shipped the moment it leaves the bench, not at the lab's week-end billing run. One dentist account misses six cases running, for the same regional dental group, and the case record was never missing — it was logged and sitting in the same lab tech's tablet the whole time, and the case ticket never got any less clear. One pending case — shipped but the remake credit not yet confirmed — correctly sat open, because that remake is still under review with the dentist's own quality check, which is why the agent left it alone instead of flagging it as a miss.\n→ @auctussystemsandops (//labgap)",
+  "hashtags": [
+    "#dentallab",
+    "#dentalops",
+    "#revenuecycle",
+    "#opsautomation",
+    "#agenticAI"
+  ]
+}
