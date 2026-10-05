@@ -41,6 +41,110 @@ Never guess an email. Never invent a class year.
 
 ---
 
+## 2026-10-05: TWO VERIFIED (FIRST EAGLE), FROM A ~12,000-PAGE SWEEP OF 75 NEW FIRMS. BOTH DRAFTS ADD FORUM COVERAGE FOR TUE OCT 27
+
+**Binding constraint, unchanged: `grep -c 'status:[ ]se[n]t'` = 0, twelfth week.** Tally **61 drafted / 26 sourced / 0 sent → 63 / 26 / 0**
+(Bowen and Moriak enter as `drafted`, sourced and drafted in the same run). **The calendar sets priority again.** The Finance Networking Forum
+(Tue 2026-10-27) still has **zero confirmed** and only two unsent asks (BZ Ogrodnick, CA Mack). Two unsent asks against a need of two is no
+coverage at all. This run adds two more Forum asks, and both go to people **whose job is talking to rooms of advisors** (wholesalers),
+which makes them the likeliest yes for a 20-minute talk at a networking night that this file has ever found.
+
+### NET-NEW VERIFIED: TWO
+
+| Name | Firm | Seat | SHU tie | Status | Last touch | Next touch | Source |
+|---|---|---|---|---|---|---|---|
+| **Andre Moriak**: net-new verified 2026-10-05 | **First Eagle Investments** (NYC; FINRA: **ANDRE ZENON MORIAK, CRD 7983678**, FEF Distributors LLC, New York NY 10105) | **Internal Advisor Consultant, US Wealth Solutions (covers Georgia & South Carolina).** Joined First Eagle May 2025. Before that: **institutional equity sales desk at ThinkEquity**, and an internship at Cornerstone Financial | **BS Finance & Marketing, Seton Hall.** Class **c. 2024, DERIVED** from the bio's printed "Industry start 2024". Not read as a class year. FINRA's first exam date of 2025-02-18 is consistent | `status: drafted` (CB) | none | **CB Fri 2026-10-09** → CB2 Wed 2026-10-21 | https://www.firsteagle.com/our-people/andre-moriak (email is firm-published on the page) |
+| **Tom (Thomas) Bowen**: net-new verified 2026-10-05 | **First Eagle Investments** (NJ territory; the firm-published line is a 732 area code) | **Mid-Atlantic Senior Advisor Consultant** (wholesaler). Joined First Eagle **2004**; started in financial services **1995** (page also prints "Industry start 1994") | **Bachelor of Arts and Science, Seton Hall.** Class **c. 1994, DERIVED** from industry start. Not read as a class year | `status: drafted` (CC) | none | **CC Mon 2026-10-12** → CC2 Wed 2026-10-21 | https://www.firsteagle.com/our-people/tom-bowen (email is firm-published on the page) |
+
+**Fit, stated honestly.** Both are **tier 3** (asset-management distribution), not S&T or PM seats. They're on the list because a wholesaler's
+whole job is giving a 20-minute talk to a room, and because Moriak is the first **near-peer** this file has verified: about two years from
+his Seton Hall degree to an institutional equity sales desk. That's the S&T on-ramp the fund's freshmen are actually trying to find.
+**Identity checks:** Moriak's FINRA match is unique and agrees on firm and city. For Bowen, BrokerCheck search wasn't run to a unique
+match (common name), so **no anchor is taken from FINRA for him**. Everything rests on the First Eagle bio.
+
+### CORRECTION TO AN EXISTING ROW (not a net-new)
+
+**Jim O'Brien '82** (row at "Napier Park Global Capital", Advancement-only). First Eagle's own bio now titles him **Managing Principal, Napier
+Park Global Capital** (a First Eagle company since the 2022 acquisition), and he is honoured by Seton Hall. The row's "Senior Managing Partner"
+is stale. The Advancement-only routing is **unchanged**, and he isn't counted as sourced.
+
+### THE SWEEP (same sitemap-first method as 10-02; positive control on every firm counted as closed)
+
+**Hits:** First Eagle (351 bios, 298 print education, 4 Seton Hall: Moriak and Bowen VERIFIED, O'Brien existing, Tim Connolly to unverified).
+Apollo (565 bios, 1 hit: **Michael Rucker** to unverified). Blackstone (909 bios, 1 hit: **Joseph R. Cassanelli** to unverified).
+
+**Closed, zero Seton Hall with education printing:** Bain Capital (1,047), Benefit Street (504), Penn Mutual AM (31), Evercore (518),
+Lincoln International (380), Hamilton Lane (268), Brookfield (1,139), Royce (50), BTIG (68), Rothschild & Co (344), Churchill AM (235),
+Capstone Partners (153), Federated Hermes (1,500 of a 33,843-page sitemap, **partial**), Ariel (58), Sculptor (83), Silver Lake (168),
+HIG (299), Crescent (99), Comvest (97), Vista (282), Thoma Bravo (282), Advent (468), Davidson Kempner (60), Prospect (52), JLL Partners
+(54), Palladium (40), Charlesbank (176), New Mountain (345), Sterling (25).
+
+**No bio surface in the sitemap (not zeros):** Houlihan Lokey (6,030 pages, deal tombstones only), Victory Capital, Siebert Williams Shank,
+Northleaf, Clarion, Glenmede, Voya, Stonepeak, Monroe, Tweedy, Matthews, Genstar, Siris, Centre Lane, Gladstone, Lord Abbett (9 pages),
+Pzena, MetLife IM, Nuveen, Cerberus, Riverstone, Leonard Green, Angelo Gordon, Harris Williams, Muzinich, PineBridge, Jefferies (14 pages,
+no education), Fiduciary Trust (113 profiles, 0 print education, JS shell). Hellman & Friedman (101 bios, 1 prints education, **weak**).
+**Blocked / no sitemap:** Oaktree, Marathon, Ares (403), Arena, Kayne Anderson (403), Sound Point, Ellington, Cantor (403), Stifel, Clearlake
+(403), Brean, Trimaran, Lindsay Goldberg.
+
+**The next door, handed forward:** Rucker is an officer (CFO & Treasurer) of **Apollo S3 Private Markets Fund, CIK 0001978024**, a registered
+fund, so its SAI prints officer **year of birth**. `www.sec.gov/Archives` returned nothing to the default UA this run. Re-fetch with a
+compliant SEC User-Agent (name + contact) and read the officers table. That's a class-year anchor of the same type as the "fourth door".
+
+### DRAFTS WRITTEN: CB (Moriak) and CC (Bowen). Both cold, both Forum asks, both carry the Zoom fallback.
+
+**Warm before cold was checked, not skipped.** There are still no warm names: zero `sent` means zero replies. The structural doors (Zanzalari,
+O'Brien, D'Alessandro, Mak, Reddy) are closed by the same rules the 10-02 run listed, and nothing has changed them.
+**Before either send, the same one Kenneth check:** how an outside alumnus registers for the Forum (Career Center desk or Handshake).
+
+### DRAFT CB — Andre Moriak · First Eagle, Internal Advisor Consultant (NYC) · COLD FIRST TOUCH · email · send **Fri 2026-10-09**
+
+To: andre.moriak@firsteagle.com (published on his First Eagle bio, not guessed)
+Subject: Hall Street Fund: 20 minutes at the Finance Networking Forum, Tue Oct 27
+
+> Andre,
+>
+> I'm a portfolio manager and equity research analyst on the Hall Street Fund, Seton Hall's student-managed investment fund in Stillman. I'm writing on the fund's behalf with one specific ask.
+>
+> Seton Hall's Finance Networking Forum is Tuesday, October 27, 6:30 to 8:30pm, in the Jubilee Hall Atrium. We'd like 20 minutes of that evening for you to sit with two of our analysts. You went from a Seton Hall finance degree to an institutional equity sales desk at ThinkEquity and on to First Eagle in under two years. That's the path most of our analysts are trying to work out right now, and nobody else in that room will be as close to it as you are.
+>
+> If the evening doesn't work, a 30-minute Zoom with the same two analysts on Wednesday, November 18 or Thursday, November 19 at 6pm ET does the same job.
+>
+> If neither fits this semester, a one-line "not this fall" is a complete answer, and we won't follow up until spring.
+>
+> Kenneth Lionel
+> Portfolio Manager & Equity Research Analyst, Hall Street Fund
+> Stillman School of Business, Seton Hall University
+
+**CB2, follow-up (send Wed 2026-10-21 if no reply):**
+> Andre, one follow-up on the Forum next Tuesday (Oct 27, 6:30pm, Jubilee Hall). If the evening's tight, the 30-minute Zoom on Nov 18 or 19 at 6pm still stands. If it's a no for this fall, no reply needed. Kenneth
+
+### DRAFT CC — Tom Bowen · First Eagle, Mid-Atlantic Senior Advisor Consultant (NJ) · COLD FIRST TOUCH · email · send **Mon 2026-10-12**
+
+To: thomas.bowen@firsteagle.com (published on his First Eagle bio, not guessed)
+Subject: Hall Street Fund: 20 minutes at the Finance Networking Forum, Tue Oct 27
+
+> Tom,
+>
+> I'm a portfolio manager and equity research analyst on the Hall Street Fund, Seton Hall's student-managed investment fund in Stillman, writing on the fund's behalf.
+>
+> Seton Hall's Finance Networking Forum is Tuesday, October 27, 6:30 to 8:30pm, in the Jubilee Hall Atrium in South Orange. We'd like 20 minutes of that evening for you to sit with two of our analysts. You've spent twenty years at First Eagle, and you now cover the Mid-Atlantic as a senior advisor consultant, so your job is explaining what a portfolio owns, and why, to advisors who push back. Our analysts pitch stocks to a committee that pushes back too, and nobody on campus can tell them how that conversation goes when real money is on the other side.
+>
+> If the evening doesn't work, a 30-minute Zoom with the same two analysts on Wednesday, November 18 or Thursday, November 19 at 6pm ET works just as well.
+>
+> If neither fits this fall, a one-line "not this semester" is a complete answer, and we'll leave it until spring.
+>
+> Kenneth Lionel
+> Portfolio Manager & Equity Research Analyst, Hall Street Fund
+> Stillman School of Business, Seton Hall University
+
+**CC2, follow-up (send Wed 2026-10-21 if no reply):**
+> Tom, a short follow-up on the Forum next Tuesday (Oct 27, 6:30pm, Jubilee Hall, South Orange). If the evening's tight, the 30-minute Zoom on Nov 18 or 19 at 6pm is still open. If it's a no for this fall, no reply needed. Kenneth
+
+**Guardrails held in both:** no AUM figure and no terminal count (the 2a and terminal-count corrections still stand). No "fellow Pirate". No
+Auctus and no Alt. Ego. Nothing about Kenneth's resume. **Long-horizon observation, not a draft:** none this run.
+
+---
+
 ## 2026-10-02 — TWO VERIFIED FROM A ~6,500-PAGE FIRM-BIO SWEEP; THE 2026 FINANCE NETWORKING FORUM IS NOW DATED (TUE OCT 27), AND BOTH DRAFTS WORK BACKWARD FROM IT
 
 **Binding constraint, unchanged: `grep -c 'status:[ ]se[n]t'` = 0, eleventh week.** Tally **59 drafted / 26 sourced / 0 sent → 61 / 26 / 0**

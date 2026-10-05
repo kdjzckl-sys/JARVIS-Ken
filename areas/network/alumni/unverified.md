@@ -2372,3 +2372,12 @@ actually run, so the eighth-run rule is unchanged: no draft in this CRM states e
 - **Phrase-first ADV searching fails again — seventh documented form of the university-SEO trap.** Two more phrase
   constructions were burned. Both returned Seton Hall's own course catalogues, graduate-catalogue PDFs and Wikipedia,
   plus the one 2B already banked. **Firm-first works; phrase-first does not. Stop re-testing it.**
+
+
+## 2026-10-05: pirate daily pass. Three to unverified, each one field short
+
+| Name | Firm / seat | SHU tie | Missing | Next door | Source |
+|---|---|---|---|---|---|
+| **Michael Rucker** | **Apollo**, Managing Director, Finance (Hybrid Value and S3 funds). Also **CFO & Treasurer, Apollo S3 Private Markets Fund**. Joined Apollo 2011 from Citi Hedge Fund Services | BS Business Administration (Finance & Management), Seton Hall, magna cum laude | **class year** | Apollo S3 Private Markets Fund (CIK 0001978024) SAI officers table prints year of birth. Fetch from sec.gov with a compliant User-Agent. FINRA search found no unique match | https://www.apollo.com/aboutus/leadership-and-people/michael-rucker |
+| **Joseph R. Cassanelli** | **Blackstone**, Senior Managing Director, Tactical Opportunities (FIG focus), New York. Ex-MD & Co-Head, Lazard U.S. FIG (joined Lazard 2002); earlier DrKW / Wasserstein Perella, Deloitte. FINRA CRD 4209518 (Blackstone Securities Partners) | BS Accounting, magna cum laude, Stillman School of Business | **class year** (career start before Wasserstein isn't dated; FINRA's 2003 exam date postdates his career start and is NOT used) | a proxy or registration statement listing him as a director with an age. EDGAR full-text found only fairness-opinion signatures (KKR S-4/A 2014, Apollo/Tango S-4/A 2021, MFIC N-14 2024) | https://www.blackstone.com/people/joseph-cassanelli/ |
+| **Tim Connolly** | **First Eagle Investments**, Head of Technology and Operations (joined 2003; ex-NYLIM fund accounting) | MBA, Seton Hall (BSBA from Shippensburg) | **class year**; also a **low-fit seat** (tech/ops) | none worth spending. Hold unless a tech/ops panel is ever built | https://www.firsteagle.com/our-people/tim-connolly |

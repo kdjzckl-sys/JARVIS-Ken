@@ -17,6 +17,36 @@ at risk: <what breaks this>
 
 ## Events
 
+## 2026-10-05 — THE BINDING CONSTRAINT, IN ONE LINE
+
+**Still the send verb: `grep -c 'status:[ ]se[n]t'` = 0, twelfth week.** The Forum (Tue Oct 27) is **22 days out with zero confirmed**, and the
+first Forum ask (BZ) doesn't go out until Wed 10-07. This run widens the Forum invite list from 2 to 4 so that two yeses are plausible from
+one wave.
+
+### What changed on the roster this run
+
+```
+### Finance Networking Forum (Career Center / Stillman) — 2026-10-27   [UPDATED 2026-10-05]
+need (fund's own): 2 alumni who'll each give two Hall Street Fund analysts 20 minutes of the evening
+confirmed: none
+invited (drafts, unsent): Ogrodnick (BZ, WED 10-07) - Mack (CA, THU 10-08) - Moriak (CB, email, FRI 10-09) - Bowen (CC, email, MON 10-12)
+follow-ups: BZ2 / CA2 Wed 10-14 - CB2 / CC2 Wed 10-21 (the last date that still leaves the Forum six days of lead time)
+fallback for all four: 30-min Zoom, Wed 11-18 or Thu 11-19, 6pm ET
+at risk: (1) the send verb; (2) outside-alumni registration logistics, still unconfirmed. Kenneth checks with the Career Center or Handshake before the first send
+```
+
+| Send | Draft | Who | Ask | Channel | Follow-up | Then |
+|---|---|---|---|---|---|---|
+| **FRI 2026-10-09** | **CB** | **Andre Moriak, First Eagle, Internal Advisor Consultant (NYC); BS Finance & Marketing, SHU, c. 2024 derived** | 20 min at the Forum Tue 10-27; fallback Zoom Wed 11-18 / Thu 11-19 6pm | email (firm-published) | **CB2 Wed 2026-10-21** | quiet Tue 2026-11-24 |
+| **MON 2026-10-12** | **CC** | **Tom Bowen, First Eagle, Mid-Atlantic Senior Advisor Consultant (NJ); BA&S, SHU, c. 1994 derived** | 20 min at the Forum Tue 10-27; fallback Zoom Wed 11-18 / Thu 11-19 6pm | email (firm-published) | **CC2 Wed 2026-10-21** | quiet Tue 2026-11-24 |
+
+**Collision check:** Oct 9 is a Friday, Oct 12 a Monday, Oct 21 a Wednesday, Oct 27 a Tuesday. Neither send collides with BV (Tue 10-06), BZ
+(Wed 10-07), or CA/BL (Thu 10-08). **Two First Eagle colleagues get separate days on purpose.** If they compare notes, it should read as two
+specific asks, not a mail merge. **Once the first `sent` exists, CC's date stays put.** The one-per-week rule yields to the Forum deadline,
+since a Forum ask sent after Oct 14 has under two weeks of lead time.
+
+---
+
 ## 2026-10-02 — THE BINDING CONSTRAINT, IN ONE LINE
 
 **Still the send verb: `grep -c 'status:[ ]se[n]t'` = 0, eleventh week.** What's new this run is that **a dated event finally exists that needs
