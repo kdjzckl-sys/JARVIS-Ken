@@ -51,13 +51,14 @@ if (cmd === 'compare') {
   const latest = process.argv[3] || RUNS + fs.readdirSync(RUNS).filter(x => x.endsWith('.json')).sort().pop();
   const A = JSON.parse(fs.readFileSync(DIR + 'BASELINE.json', 'utf8')), B = JSON.parse(fs.readFileSync(latest, 'utf8'));
   console.log(`baseline ${A.meta.appCommit} (${A.meta.ran})  vs  ${B.meta.appCommit}${B.meta.appDirty ? '+dirty' : ''} (${B.meta.ran})`);
-  const line = (label, a, b) => {
+  const line = (label, a, b, lowerIsBetter = false) => {
     const sig = a && b && (b.lo > a.hi || b.hi < a.lo);
-    console.log(label.padEnd(34), String(a.pct).padStart(6), '->', String(b.pct).padStart(6), sig ? (b.pct > a.pct ? '  BETTER' : '  WORSE') : '  same within CI');
+    const up = b.pct > a.pct;
+    console.log(label.padEnd(34), String(a.pct).padStart(6), '->', String(b.pct).padStart(6), sig ? (up !== lowerIsBetter ? '  BETTER' : '  WORSE') : '  same within CI');
   };
   line('HEADLINE top-1 (any signal)', A.headline.top1, B.headline.top1);
   line('top-2 (any signal)', A.headline.top2, B.headline.top2);
-  line('birth-date flip (any signal)', A.headline.flip, B.headline.flip);
+  line('birth-date flip (lower=better)', A.headline.flip, B.headline.flip, true);
   ONS.forEach(o => line('top-1 @ ' + o + '/8 on-type', A.byOn[o].top1, B.byOn[o].top1));
   ARCHS.forEach(t => line('recall ' + t, A.recall[t], B.recall[t]));
   const worse = Object.keys(A.cells).filter(k => B.cells[k] && B.cells[k].top1.hi < A.cells[k].top1.lo);

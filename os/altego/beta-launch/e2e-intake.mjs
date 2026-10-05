@@ -26,7 +26,9 @@ const errs = [];
 const cerr = [];
 p.on('pageerror', e => errs.push((e.stack || e.message).split(String.fromCharCode(10)).slice(0, 4).join(' | ')));
 p.on('console', m => { if (m.type() === 'error' && !/api\/events|Failed to load resource/.test(m.text())) cerr.push(m.text().slice(0, 160)); });
-await p.route('**/api/events', r => r.abort());
+// Events never leave the test, but we keep the payloads so the fit-check label can be asserted.
+const sentEvents = [];
+await p.route('**/api/events', r => { try { const b = r.request().postData(); if (b) sentEvents.push(b); } catch (e) {} return r.abort(); });
 
 let db, email, signIn;
 if (PROD) {
@@ -126,6 +128,26 @@ try {
   await p.screenshot({ path: OUT + 'e2e-' + tag + '-world-picker.png' });
   const pick = await p.$('#worlds >> text=/^\\s*enter\\s*→?\\s*$/i');
   if (pick) { await pick.scrollIntoViewIfNeeded(); await pick.click(); await p.waitForTimeout(3000); }
+  // ---- Fit check (post-reveal label card on Home): Fits / Sort of / Not me x3, Send ----
+  const fit = { shown: false, sent: false, label: null };
+  const fcBox = await p.$('#fit-check:not([hidden])');
+  if (fcBox) {
+    fit.shown = true;
+    await fcBox.scrollIntoViewIfNeeded();
+    await p.screenshot({ path: OUT + 'e2e-' + tag + '-fit-check.png' });
+    const rows = await p.$$('#fit-check .fit-check-row');
+    const vals = ['Fits', 'Sort of', 'Not me'];
+    for (let i = 0; i < rows.length; i++) { const b = await rows[i].$(`.fit-check-choice:text-is("${vals[i % 3]}")`); if (b) await b.click(); }
+    const send = await p.$('#fit-check-send:not([disabled])');
+    if (send) { await send.click(); await p.waitForTimeout(800); fit.sent = true; }
+    fit.status = await p.evaluate(() => (document.getElementById('fit-check-status') || {}).textContent || '');
+    await p.waitForTimeout(400);
+    const hit = sentEvents.find(b => b.includes('fit_check_submit'));
+    if (hit) { try { const j = JSON.parse(hit); const ev = (j.events || [j]).find(e => (e.name || e.event) === 'fit_check_submit'); fit.label = ev ? (ev.props || ev.data || ev) : 'unparsed'; } catch (e) { fit.label = 'unparsed'; } }
+    await p.waitForTimeout(2000);
+    fit.hiddenAfter = await p.evaluate(() => { const b = document.getElementById('fit-check'); return !b || b.hidden; });
+  }
+  console.log('FIT_CHECK', JSON.stringify(fit));
   const worlds = {};
   for (const w of ['home', 'astra', 'higher', 'brotherhood']) {
     const tab = await p.$(`.mobile-tab[data-world="${w}"]:visible, .app-tab[data-world="${w}"]:visible`);

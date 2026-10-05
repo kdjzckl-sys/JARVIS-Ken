@@ -1,0 +1,12 @@
+1080 cells x 93 = 100440 users, 301320 pipeline runs, 4 workers
+5000/100440 users  46s  eta 878s   10000/100440 users  89s  eta 802s   15000/100440 users  136s  eta 773s   20000/100440 users  176s  eta 708s   25000/100440 users  221s  eta 666s   30000/100440 users  263s  eta 618s   35000/100440 users  306s  eta 573s   40000/100440 users  351s  eta 530s   45000/100440 users  405s  eta 499s   50000/100440 users  450s  eta 454s   55000/100440 users  489s  eta 404s   60000/100440 users  533s  eta 359s   65000/100440 users  574s  eta 313s   70000/100440 users  616s  eta 268s   75000/100440 users  666s  eta 226s   80000/100440 users  710s  eta 181s   85000/100440 users  800s  eta 145s   90000/100440 users  856s  eta 99s   95000/100440 users  899s  eta 51s   100000/100440 users  938s  eta 4s   
+done in 952s
+HEADLINE top-1 51.12% [50.81-51.43]  top-2 67.51%  flip 26.14%  retest 47.42%  (n=98208, errors 0)
+by on-type answers: 0:14.03  1:25.35  2:36.85  3:47.01  4:54.78  5:62.42  6:66.41  7:71.22  8:73.4
+by dilemma consistency: 0:39.01  0.25:46.06  0.5:51.46  0.75:55.72  1:58.56
+by birth time: known:50.15  unknown:50.18
+recall: sovereign 23.25 | sage 72.63 | warrior 47.79 | creator 72.81 | magician 44.24 | lover 51.77 | explorer 24.93 | rebel 22.51 | caregiver 66.74 | hero 66.09 | innocent 61.02 | jester 59.67
+predicted share: sovereign 4.09 | sage 21.42 | warrior 4.76 | creator 17.7 | magician 5.35 | lover 4.73 | explorer 3.21 | rebel 2.52 | caregiver 11.78 | hero 5.73 | innocent 13.63 | jester 5.07
+margin deciles top-1: 24.63 27.78 31.66 35.11 40.65 46.64 56.59 68.71 83.06 96.39
+chart coverage: {"sunSigns":"12/12","sunAscCombos":"133/144","minSunAscCount":1,"sunCount":{"virgo":8283,"scorpio":8229,"leo":8625,"aqua
+wrote C:/Users/lionelke/Downloads/JARVIS/os/altego/benchmark/runs/2026-10-05T02-24-10-188Z-dc50d0c.json
