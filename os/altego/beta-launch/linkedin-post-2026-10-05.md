@@ -15,7 +15,7 @@ Astra: know yourself.
 Higher-Self: build yourself.
 Brotherhood: prove yourself.
 
-This is a beta, and I'm opening it to people I know first because I want feedback from people who'll be straight with me. The test takes about 25 minutes. Sign-in is with Google.
+This is a beta, and I'm opening it to people I know first because I want feedback from people who'll be straight with me. The test takes about 10 minutes. Sign-in is with Google.
 
 What I'm asking:
 1. Take the test at www.alt-ego.org
