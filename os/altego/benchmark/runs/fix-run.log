@@ -1,0 +1,2 @@
+1080 cells x 93 = 100440 users, 301320 pipeline runs, 6 workers
+5000/100440 users  60s  eta 1146s   10000/100440 users  120s  eta 1083s   15000/100440 users  181s  eta 1030s   20000/100440 users  238s  eta 959s   25000/100440 users  296s  eta 893s   
