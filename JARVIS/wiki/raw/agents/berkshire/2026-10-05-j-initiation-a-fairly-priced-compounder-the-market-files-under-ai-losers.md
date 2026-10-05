@@ -23,7 +23,11 @@ VERIFY (final, before any pitch or sizing): (1) **The PA margin adjustment (now 
 - The 40% time-vested tranche: **$13.4M expensed in FY24 and $75.3M in FY25** (the FY25 jump includes fair-value remeasurement as PA's value rose), against a $103.8M liability at FY25 year-end.
 - The 60% liquidity tranche: $142.1M unrecognized at FY25 year-end, recognized at close as part of the $215.3M final vesting.
 - **The plan cost ~$320M over FY21-26, averaging ~5% of PA revenue a year.** So PA's economic margin over the plan's life was ~17%, not 22%. FY25 alone was ~16%.
-- Still open: whether a replacement retention plan follows. Ask IR (see the one move). (2) **The 53-week FY26.** It is derived from the 10-K rule (FY ends the Friday closest to September 30 = 2026-10-02); the company hasn't stated it in a 2026 document I read. It shifts ~1.9pts of growth from FY27 into FY26 Q4. (3) **The tape-not-analysts variant claim.** It rests on Yahoo daily-return correlations (J vs ACM 0.60, vs PWR/EME 0.09, 251 days). These are scraped prices, and the result should be re-run on a second data source before it goes in a pitch deck.
+- Still open: whether a replacement retention plan follows. Ask IR (see the one move).
+
+(2) **The 53-week FY26 and the Q4 like-for-like math (R9).** This is derived from the 10-K rule: the FY ends on the Friday closest to September 30, which is 2026-10-02, so Q4 has 14.0 weeks. The company hasn't stated it in any 2026 document I read. It turns a guided +13.5% Q4 ANR into ~+5.4% like-for-like, and it shifts ~1.9pts of growth out of FY27.
+
+(3) **The "tape, not analysts" variant claim is now closed.** It was re-run on a second price source (the Nasdaq API): J vs ACM 0.60 daily / 0.71 weekly; vs PWR and EME 0.09 daily / ~0 weekly.
 
 VERIFY (round 1, now partly closed): "11% of ANR directly related to the AI build-out" is **closed at company-primary level.** The Q3-FY26 earnings deck (slide 6) defines it as data centers plus semis, plus energy & power, water and digital tied to data centers, excluding indirect AI exposure. "Data centers alone 3-4% of the business" is still a single trade source (Construction Dive, 2026-05-06, quoting the Q2 call).
 
@@ -363,7 +367,7 @@ Trailing 251-day daily-return correlation to 10/2/26 (Yahoo, scraped):
 
 **Net: roughly zero.** Restated values: **bull $164, base $134, bear $82, severe $56 at 10%; prob-weighted $119 at 10% / $88 at 12% / $68 at 14%.** Base equals $138 at 9.8%, and prob-weighted equals $138 at 9.2%. **The buy tiers are unchanged: starter ≤$110 (base at 11.2%), full ≤$95 (base at ~12%).**
 
-### R3-4. Q4-FY26 confirm / break checklist (print expected ~Nov 17-20; date unconfirmed)
+### R3-4. Q4-FY26 confirm / break checklist (print expected ~mid/late Nov; date unconfirmed)
 
 | Metric | Last print / reference | CONFIRMS | BREAKS / warns |
 |---|---|---|---|
@@ -598,17 +602,17 @@ At 17x forward, J is the most expensive engineering-design stock in the group. M
 4. **Pass-through turns into risk.** Any material loss on an EPCM or program-delivery contract, or fixed-price at-risk work rising back above 5% of revenue.
 5. **Capital allocation.** Another large buy-in or acquisition above ~14x EBITDA before net leverage is back to ~1.5x.
 
-## BAM pitch fit (final, round 5)
+## BAM pitch fit (final, updated through round 9)
 
 **The sentence.**
-- **Consensus thinks:** the *tape*, not the sell-side, prices J as an AI-disintermediation loser in the engineering-design cohort. J's daily returns correlate **0.60 with ACM** and 0.5 with STN/KBR, but only **0.09 with PWR/EME**, the AI build-out names (251 days, Yahoo). The stock is -10% y/y while SPY is +15% and PWR +61%, and the headline the room has seen is "net income -24%".
+- **Consensus thinks:** the *tape*, not the sell-side, prices J as an AI-disintermediation loser in the engineering-design cohort. J's daily returns correlate **0.60 with ACM** and 0.5 with STN/KBR, but only **0.09 with PWR/EME**, the AI build-out names (251 days, Yahoo; confirmed on Nasdaq data, weekly 0.71 vs ~0). The stock is -10% y/y while SPY is +15% and PWR +61%, and the headline the room has seen is "net income -24%".
 - **We think:** J's own numbers show a net AI *beneficiary* today.
   - AI build-out ANR is +37% (Q2) and now 11% of ANR.
   - Life Sciences & Advanced Manufacturing ANR is +24%, and I&AF ANR accelerated from +6.9% to +9.9% with the margin up 42bp.
   - The net-income drop is a one-time PA tax item.
   - The one place AI deflation could be hiding is Water & Environmental (+1.5%).
   - **The industry data agrees.** BLS shows US engineering-services employment +2.6% y/y (Sep-26, accelerating; 3x all professional services), engineering prices +2.1%, and engineering wages +4.1%. AI deflation is not in the aggregates yet, and J's ANR (+8.3%) is taking share from a ~+4.7% nominal industry (R6).
-- **It shows up in the numbers by:** the Q4-FY26 print plus the FY27 guide (mid/late November 2026). Specifically: FY27 ANR growth ≥8% on a 52-week basis (≥6% reported), adj EBITDA margin ≥15.4%, W&E back to ≥4%, and Q4 PA revenue ≥$350M. A second test comes in the FY26 10-K workforce figure (due by ~2026-12-01): ANR per head up ≥5%, i.e. AI raising Jacobs' productivity rather than shrinking its billings.
+- **It shows up in the numbers by:** the Q4-FY26 print plus the FY27 guide (mid/late November 2026). Specifically: FY27 ANR growth ≥8% on a 52-week basis (≥6% reported), adj EBITDA margin ≥15.4%, W&E back to ≥4%, and Q4 PA revenue ≥$365M (a 14-week quarter, so $350M would be only ~+2% like-for-like). A second test comes in the FY26 10-K workforce figure (due by ~2026-12-01): ANR per head up ≥5%, i.e. AI raising Jacobs' productivity rather than shrinking its billings.
 
 - **The price in the market's own variable** (R7): $138.67 prices ~0% a year of AI deflation of billable hours. The $110 starter prices ~3% a year, and $90 prices ~6% a year (ACM territory). The long case is that the first 12-24 months confirm ~0%, which the BLS series already show.
 
@@ -618,7 +622,7 @@ At 17x forward, J is the most expensive engineering-design stock in the group. M
 
 | Event | Date | Status |
 |---|---|---|
-| **Q4-FY26 results + FY27 guidance** | ~Nov 17-20, 2026 (FY25 was 2025-11-20; FY24 2024-11-21) | **NOT confirmed.** No upcoming event on the IR feed as of 2026-10-05 |
+| **Q4-FY26 results + FY27 guidance** | ~mid/late Nov 2026 (FY25 results were released 2025-11-20; shortlist says ~Nov 19) | **NOT confirmed.** No upcoming event on the IR feed as of 2026-10-05 |
 | FY26 year-end (53-week year) | 2026-10-02 | Derived from the 10-K fiscal-calendar rule |
 | FY26 10-K filing deadline (large accelerated filer, 60 days) | ~2026-12-01 | Confirmed by SEC rule |
 | IIJA authorization extension expires (H.R. 6500) | **2026-12-11** | Confirmed (statute; NACo/CRS) |
@@ -744,7 +748,7 @@ Accessed 2026-10-05.
 34. **US Bureau of Labor Statistics public API (CES6054130001, CES6054000001, CES6054130003, CES6054000003, PCU541330541330), pulled 2026-10-05.** https://api.bls.gov/publicAPI/v2/timeseries/data/ — engineering-services employment, wages and producer prices through Aug/Sep 2026. Tier: primary (government).
 35. **Yahoo/Barchart (2026-04-16): "Here's what to expect from Jacobs Solutions' next earnings report".** https://finance.yahoo.com/markets/stocks/articles/heres-expect-jacobs-solutions-next-115749797.html — April consensus FY26 $7.13 / FY27 $8.08, 16 analysts, $158.28 target. Tier: scraped.
 36. **Nasdaq historical quotes API (J, ACM, STN, KBR, PWR, EME, STRL).** https://api.nasdaq.com/api/quote/J/historical?assetclass=stocks — second-source price check for correlations, 10/2 close and 52-week low. Tier: scraped.
-38. **J Form 10-Qs, Q1-FY26 (2026-02-03) and Q2-FY26 (2026-05-05).** https://www.sec.gov/Archives/edgar/data/52988/000162828026030528/jec-20260327.htm ; https://www.sec.gov/Archives/edgar/data/52988/000162828026005006/jec-20251226.htm — contract assets, contract liabilities and RPO by quarter. Tier: primary.
-37. **SEC XBRL company facts: AECOM (CIK 868857) and Tetra Tech (CIK 831641).** https://data.sec.gov/api/xbrl/companyfacts/CIK0000868857.json — FY22-FY25 revenue, operating income, OCF, capex, buybacks, diluted shares for the peer table. Tier: primary.
+37. **J Form 10-Qs, Q1-FY26 (2026-02-03) and Q2-FY26 (2026-05-05).** https://www.sec.gov/Archives/edgar/data/52988/000162828026030528/jec-20260327.htm ; https://www.sec.gov/Archives/edgar/data/52988/000162828026005006/jec-20251226.htm — contract assets, contract liabilities and RPO by quarter. Tier: primary.
+38. **SEC XBRL company facts: AECOM (CIK 868857) and Tetra Tech (CIK 831641).** https://data.sec.gov/api/xbrl/companyfacts/CIK0000868857.json — FY22-FY25 revenue, operating income, OCF, capex, buybacks, diluted shares for the peer table. Tier: primary.
 
 Brief landed at JARVIS/wiki/raw/agents/berkshire/2026-10-05-j-initiation-a-fairly-priced-compounder-the-market-files-under-ai-losers.md — ready to /ingest when you want it processed.

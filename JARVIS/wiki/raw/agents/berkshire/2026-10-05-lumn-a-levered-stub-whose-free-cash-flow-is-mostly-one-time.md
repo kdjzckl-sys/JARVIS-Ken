@@ -3,13 +3,14 @@ agent: berkshire
 query: Lane 3 initiation-grade diligence on Lumen Technologies (NYSE LUMN; moves to Nasdaq 2026-10-06) for the BAM AI-infrastructure pitch shortlist, requested by Kenneth via caller 2026-10-05
 date: 2026-10-05
 lanes_covered: "3,4"
-top_find: "FINAL (R8): LUMN at $5.75 is a levered stub (1 EV/EBITDA turn = $3.09/sh = 54% of price). FY26 FCF guide is mostly one-time (AT&T $729M in CFO, $400M refund received Q2, ~$1B net PCF prepay); recurring FCF ~-$1.2B after special items (Q2 -$507M) and a ~$0.5B AT&T-sale tax sits outside the guide. Net debt does not fall without asset sales; Lumen-guaranteed Qwest bonds now yield ~11.2% (+220bp since June). Prob-wtd $2.97 @10% / $2.55 @14%. Watch; starter <=$2.50, full <=$2.25. BAM fit 4/10 long-only, 7/10 skeptical."
+top_find: "FINAL (R9): LUMN at $5.75 is a levered stub (1 EV/EBITDA turn = $3.09/sh = 54% of price). FY26 FCF guide is mostly one-time (AT&T $729M in CFO, $400M refund received Q2, ~$1B net PCF prepay); recurring FCF ~-$1.2B after special items (Q2 -$507M) and a ~$0.5B AT&T-sale tax sits outside the guide. Net debt does not fall without asset sales; Lumen-guaranteed Qwest bonds now yield ~11.2% (+220bp since June). Prob-wtd $2.97 @10% / $2.55 @14%. Watch; starter <=$2.50, full <=$2.25. BAM fit 4/10 long-only, 7/10 skeptical."
 top_conviction: watch
 finds: 1
-rounds: "8 (5 required + credit-market cross-check + fact-check + PCF vintages/Q3 checklist; final; initiation + primary forensics + red team/base rates/model audit + competition/legacy curve/re-rate; 2026-10-05)"
+rounds: "9 (5 required + options calibration + credit-market cross-check + fact-check + PCF vintages/Q3 checklist; final; initiation + primary forensics + red team/base rates/model audit + competition/legacy curve/re-rate; 2026-10-05)"
+round9_note: "LEAPS risk-neutral odds: ~38% below $3 and ~16% above $10 by Jan-2029, close to my 40% bear+severe / 15% bull. The disagreement is the middle: base worth $2.58 on cash EBITDA vs a market middle at ~6.2x reported. Street FY27 FCF conflicts across aggregators ($1.07B / $0.70B); gap -$0.7 to -1.07B -> -$1.15 to -$1.99/sh at constant multiple."
 round8_note: "Qwest/Lumen-guaranteed baby bonds CTGG/CTHH at $15.20/$15.60 (61-62% of par) = ~11.2% YTM vs ~9.0% at mid-June issue; spread ~5.6pt over 30y UST, between single-B (3.1%) and CCC (12.0%) OAS. Credit repriced with the equity. Equity hurdle >=14%; tiers tightened to starter <=$2.50 (~pw@14%), full <=$2.25. Values unchanged."
 round7_note: "CFO (GS conf 2026-09-10, scraped): 90% of PCF contract cash received in first 3 years; cash contribution ~30%; leverage target reached (capital allocation pivoting to growth/M&A). Gross PCF cash to come ~$4-6B but arrives with build capex; ~30% lifetime net (~$3.9B) appears already banked. Front-loaded sensitivity: prob-wtd $3.24. Q3-26 confirm/break checklist added. No change to values/tiers/verdict."
-factcheck_note: "Fact-check 2026-10-05: 15 load-bearing claims re-opened; 11 confirmed primary, 1 corrected (Q3-25 normalized margin 3.2% not 3.0%), CNSL figures upgraded to primary, FY26 PCF cash ~$2.0B now corroborated by the Feb OCF guide ($4.4-4.8B). Weak links: Frontier exact figures (trade), Q2 PCF cash/capex (scraped x2), Street FY27 FCF (single aggregator). No change to values or tiers."
+factcheck_note: "Fact-check 2026-10-05: 15 load-bearing claims re-opened; 11 confirmed primary, 1 corrected (Q3-25 normalized margin 3.2% not 3.0%), CNSL figures upgraded to primary, FY26 PCF cash ~$2.0B now corroborated by the Feb OCF guide ($4.4-4.8B). Weak links: Frontier exact figures (trade), Q2 PCF cash/capex (scraped x2), Street FY27 FCF (aggregators; two conflicting figures, see R9-2). No change to values or tiers."
 round5_note: "Final: watch, not a buy; fails Lane-4. Tiers starter <=$2.70 (~pw@12%), full <=$2.30 (pw@14% less 10%); 12% is the floor hurdle for a single-B stub whose own unsecured debt yields 7.5-8.5%. Price/pw@10% = 1.94x (STRL 1.69x, IESC ~1.9x, TPL 2.7x). Street FY27 FCF ~$1.07B (unverified) vs our ~$0 -> ~$2B more YE27 net debt+tax = -$1.99/sh at constant multiple. BAM pitch-fit 4/10 long-only, 7/10 skeptical."
 round4_note: "Zayo (224k route miles post-Crown Castle fiber; 15k new long-haul miles committed), Verizon ($1B+ Google dark fiber) and hyperscaler self-build compete for PCF-type demand; conduit moat is real but depleting. Legacy decays -13 to -15%/yr and is being pulled forward; flat business revenue needs Strategic ex-PCF +13.5%/yr vs ~4-8%. Re-rate tracks FCF sign not leverage: LUMN 5.6x at 3.7x vs VZ 7.5x at 3.8x vs Uniti 8.6x at 7.3x. Market-implied 6.19x; 7x needs organic deleveraging through ~3.0x (bull only, 2028)."
 round3_note: "Base rates: of 4 levered US wireline incumbents (FTR, WIN, CNSL, LUMN-2024) 2 wiped equity, 1 sold low (CNSL $4.70 at 9.6x LTM / 6.15x levered), 1 restructured out of court. Lumen's edge is the calendar (only $1.1B due pre-2031), not the cash engine (weaker conversion than FTR pre-filing). Audit: OPEB cash added (-$0.50 base), underwater option value (+$0.15 wtd). Prob-wtd $2.97 @10% / $2.75 @12%; Street-convention (reported EBITDA) $4.21; unlevered DCF puts base equity at ~$0."
@@ -18,7 +19,7 @@ round1_note: "Initiation from primary filings (10-Q Q2-26, 8-K Ex.99.1 Q2/Q4/Q1,
 disclosure: "Anthropic (maker of Claude, the model writing this brief) is one of Lumen's Private Connectivity Fabric customers and appears on Lumen's Q2-26 deck. Noted plainly; it did not change any number or weight here."
 ---
 
-VERIFY (final): (1) **The ~$476M AT&T-sale tax outside the FY26 guide** (amount and timing). (2) **Recurring FCF ex PCF prepayments after special items: ~-$1.2B FY26, Q2 -$507M.** The scraped inputs are Q2 PCF cash of $476M and PCF capex of ~$300M. (3) **Street FY27 FCF of ~$1.07B** (single aggregator snippet), which anchors the BAM "numbers vs consensus" gap. Run these through `verify-claims` before the team builds a pitch on them.
+VERIFY (final): (1) **The ~$476M AT&T-sale tax outside the FY26 guide** (amount and timing). (2) **Recurring FCF ex PCF prepayments after special items: ~-$1.2B FY26, Q2 -$507M.** The scraped inputs are Q2 PCF cash of $476M and PCF capex of ~$300M. (3) **Street FY27 FCF of ~$0.70-1.07B** (two conflicting aggregator snippets), which anchors the BAM "numbers vs consensus" gap. Run these through `verify-claims` before the team builds a pitch on them.
 
 VERIFY (round 2): (1) **The ~$476M accrued tax on the AT&T sale.** The "Income and other taxes" current liability went $279M → $755M, and the FY26 guide excludes divestiture taxes. Confirm the amount and when it gets paid; ask IR. (2) **Ex-PCF EBITDA down ~5% y/y.** This depends on Q2-25 PCF revenue (~$20-25M, inferred) and a ~75% PCF incremental margin (assumed). (3) **The Q2 recurring-FCF figure of -$249M.** It uses the 10-Q statement that the $400M refund was received in Q2, plus scraped call figures ($476M PCF cash, ~$300M PCF capex).
 
@@ -29,15 +30,48 @@ VERIFY (round 1, before any sizing or pitch commitment): (1) **The FCF-quality d
 # LUMN: a levered stub whose free cash flow is mostly one-time
 
 ## Restate
-This is a single-name Lane 3 initiation on Lumen Technologies (LUMN), plus a Lane 4 hold-forever test, built for the BAM AI-infrastructure pitch shortlist (Kenneth's team's angle questions: is the core AI and enterprise business profitable and growing once one-time items are stripped out; how fast can FCF pay down ~$13B of debt; and at what leverage does the stock re-rate from telecom to infrastructure). Every load-bearing number comes from primary SEC filings: the Q2-26 10-Q, the 8-K earnings releases for Q4-25, Q1-26 and Q2-26, the FY25 10-K, the 2026 DEF 14A, Form 4s since October 2025, and the 2026-09-25 8-K. The live price is the 2026-10-02 close ($5.75). It traded at $5.64 intraday today, the last NYSE session before the Nasdaq transfer. The method matches STRL/IESC/TPL (probability-weighted value at 10/12/14%, a 10%+ margin of safety, tiered buy prices, the Lane-4 test). Because ~$12B of net debt sits ahead of a ~$6B equity, the equity is valued as a **levered stub**: exit EV minus debt, by scenario, floored at zero. LUMN was not on the watchlist before today, so the whole card is the delta.
+This is a single-name Lane 3 initiation on Lumen Technologies (LUMN), plus a Lane 4 hold-forever test, built for the BAM AI-infrastructure pitch shortlist (Kenneth's team's angle questions: is the core AI and enterprise business profitable and growing once one-time items are stripped out; how fast can FCF pay down ~$13B of debt; and at what leverage does the stock re-rate from telecom to infrastructure). Every load-bearing number comes from primary SEC filings: the Q2-26 10-Q, the 8-K earnings releases for Q4-25, Q1-26 and Q2-26, the FY25 10-K, the 2026 DEF 14A, Form 4s since October 2025, and the 2026-09-25 8-K. The live price is the 2026-10-02 close ($5.75). It traded at $5.64 intraday today, the last NYSE session before the Nasdaq transfer. The method matches STRL/IESC/TPL (probability-weighted value at 10/12/14%, a 10%+ margin of safety, tiered buy prices, the Lane-4 test). Because ~$12B of net debt sits ahead of a ~$6B equity, the equity is valued as a **levered stub**: exit EV minus debt, by scenario, floored at zero (plus a small option-value residual in distress, round 3). LUMN was not on the watchlist before today, so the whole card is the delta.
 
 ## What changed since last run
-- **New coverage.** LUMN has never been carded. It goes onto the watchlist as Lane 3 `watch`, with provisional price tiers.
+- **New coverage.** LUMN has never been carded. It goes onto the watchlist as Lane 3 `watch`, with price tiers of **starter ≤$2.50, full ≤$2.25** (final, round 8).
 - **The price path.** $3.54 (Apr-2025 low) → $11.83 (2025-11-03 high, +15% that day on the AI-fabric story) → $5.53 (2026-09-28, 52-week low) → $5.75 (2026-10-02). Down 51% from the high. The large down days were 2026-02-04 (-21.6%, the day after Q4 results and FY26 guidance) and 2026-08-05 (-9.4%, after Q2) (Yahoo daily, scraped).
 - **Listing change.** LUMN moves from the NYSE to Nasdaq at the open on 2026-10-06 (8-K 2026-09-25, Item 3.01, voluntary transfer, not a compliance notice). At ~$6B of market cap this is not a Nasdaq-100 path; treat it as housekeeping, not a catalyst.
 - **Interaction with existing work:** none. LUMN is not correlated with the STRL/IESC contractor bet in any way the briefs measured. It is a credit-sensitive telecom stub, not a capex-cycle contractor.
 
-## ROUND 8 — what the credit market says (2026-10-05, 16:52-17:05 ET)
+## ROUND 9 — options-market calibration and a second look at Street FCF (2026-10-05, 16:55-17:00 ET)
+
+**What changed.**
+- **No change to values, tiers or verdict.**
+- **Two calibrations:**
+  - (1) **The options market agrees with my tails.** Risk-neutral odds from LUMN LEAPS put ~38% on the stock being below $3 by January 2029 and ~16% on it being above $10. My weights are 40% bear+severe and 15% bull. **The disagreement with the price is in the middle**: what the base case is worth.
+  - (2) **Street FY27 FCF is not one number.** Two aggregator snippets show **$1.07B (11 analysts)** and **$698M (10 analysts)**. The BAM gap is restated as a range.
+
+### R9-1. Risk-neutral distribution from LEAPS
+Yahoo options chain (scraped, 2026-10-05; spot $5.62); 1-year Treasury 4.46% (FRED DGS1). Black-Scholes N(-d2) on quoted strike IVs, so read these ±2-3pts. Risk-neutral odds overstate real-world downside because puts embed a risk premium.
+
+| Expiry | P(S < $2.50) | P(S < $3) | P(S < $5) | P(S > $10) | P(S > $12) | ATM IV |
+|---|---|---|---|---|---|---|
+| 2028-01-21 (1.3y) | 28% | 30% | 54% | 15% | 10% | ~61-79% (put/call skew) |
+| 2029-01-19 (2.3y) | n/q | 38% | 58% | 16% | 13% | ~58-74% |
+
+Open interest is meaningful: for example, Jan-28 $10 calls carry 15.4k OI and Jan-27 $5.50 puts 11.6k.
+
+**Reading it:**
+- **The tails roughly match:** my bear+severe (40%, ending at ~$0.1-1/share) against ~38% risk-neutral below $3 by Jan-2029; my bull (15%, ~$16 undiscounted at 2030) against ~13-16% above $10-12.
+- **So the price gap ($5.75 vs $2.97) comes from the base case.** I value it on cash EBITDA at 6.25x (≈5.4x reported), giving $2.58 at 10%. The market's middle is worth more, consistent with ~6.2x reported EBITDA on a business that keeps its multiple without organic deleveraging.
+- **That is a cleaner way to state the BAM variant view: we and the options market agree on how likely the bull and bust cases are; we disagree on what the boring middle is worth, because the middle doesn't generate cash.**
+- **For a pitch:** long-dated put spreads (for example Jan-28 $5/$3) express the "middle is overvalued" view with capped risk better than an outright short, given the ~15% risk-neutral chance of a >$10 squeeze. This is a structuring observation, not a recommendation. Kenneth decides; nothing is traded.
+
+### R9-2. Street FY27 FCF, restated
+| Source (aggregator, unverified) | FY27 FCF | Analysts |
+|---|---|---|
+| Search snippet A | $1.07B | 11 |
+| Search snippet B | $0.698B | 10 |
+| Ours (base, company definition ex special items) | **~$0.0B** | — |
+
+The gap is **-$0.7B to -$1.07B** for FY27. Including the ~$0.48B AT&T-sale tax, YE27 net debt plus debt-like claims come out **~$1.2-2.0B higher** than Street-implied. **At a constant 6.19x, that is -$1.15 to -$1.99/share (-20% to -35%).** The BAM table below uses the range.
+
+## ROUND 8 — what the credit market says (2026-10-05, 16:52-16:55 ET)
 
 **What changed.**
 - **Buy tiers tightened: starter ≤$2.50 (was ≤$2.70), full ≤$2.25 (was ≤$2.30).**
@@ -205,7 +239,7 @@ Each test fails on its own:
 **Eligibility:** US-domiciled (Louisiana), Nasdaq-listed from 2026-10-06, market cap ~$5.9B (≥$3B). **Eligible.** Anthropic is a PCF customer; the disclosure at the top applies to this section too.
 
 **The variant-view sentence:**
-- **Consensus thinks** Lumen has turned the corner: ~$1.8-2.0B of FY26 FCF (company guide $1.9-2.1B; stockanalysis consensus $1.84B, scraped) and ~$1.07B in FY27 (search-snippet consensus, 11 analysts, **unverified aggregator**) will delever a 3.7x balance sheet toward an "AI infrastructure" multiple.
+- **Consensus thinks** Lumen has turned the corner: ~$1.8-2.0B of FY26 FCF (company guide $1.9-2.1B; stockanalysis consensus $1.84B, scraped) and ~$0.70-1.07B in FY27 (two conflicting search-snippet consensus figures, 10-11 analysts, **unverified aggregator**; R9-2) will delever a 3.7x balance sheet toward an "AI infrastructure" multiple.
   - After Q2 the market already stripped out the AT&T $729M and the $400M refund. Its "recurring-like" FCF is ~$0.87B (parameter.io on the 8/5 -9.4% day, trade).
 - **We think** the ~$0.87B is itself mostly PCF prepayments. Strip them out (with PCF capex added back), plus special-item cash that has recurred for three straight years:
   - Recurring all-in FCF is **~-$1.2B in FY26** (Q2-26 actual: **-$507M**).
@@ -229,9 +263,9 @@ Each test fails on its own:
 | Cash EBITDA (ex PCF amortization) | $2.89B | not modeled by Street `(inference)` | -$0.3B | our construct |
 | FCF ex special items (company definition) | **~$0.0B** | **~$1.07B** | **-$1.07B** | Street figure is an unverified aggregator snippet |
 | All-in FCF (after special items, SBC, OPEB) | -$0.51B | n/a | | model |
-| YE27 net debt | ~$12.0B | ~$10.4B (implied by Street FCF) | +$1.6B, +$0.5B FTTH tax | |
+| YE27 net debt | ~$12.0B | ~$10.4-10.8B (implied by Street FCF) | +$1.2-1.6B, plus the $0.5B FTTH tax | |
 
-**What the gap does to price:** at a constant 6.19x EV/EBITDA, the ~$2.0B of extra net debt and debt-like claims we see by YE27 equals **-$1.99/share (~-35%)**, all else equal. The EBITDA line is not the disagreement; the cash line is.
+**What the gap does to price:** at a constant 6.19x EV/EBITDA, the ~$1.2-2.0B of extra net debt and debt-like claims we see by YE27 equals **-$1.15 to -$1.99/share (-20% to -35%)**, all else equal (R9-2). The EBITDA line is not the disagreement; the cash line is.
 
 **The 3 strongest bear points on LUMN, with the best answers available:**
 1. **"FCF is manufactured (AT&T reclass, refund, PCF prepay) and recurring FCF is negative."**
@@ -291,7 +325,7 @@ Each test fails on its own:
 | Competitor | What they're doing (2025-26) | Implication for Lumen |
 |---|---|---|
 | **Zayo** (private; DigitalBridge/EQT) | **Closed Crown Castle's fiber unit (May 2026):** +~90k route miles and 40k enterprise locations, for **224k route miles / 32M fiber miles**. **15,000 long-haul route miles committed** for AI as of May 2026 (tripled from 5,000). Reports "all the major hyperscalers, neo-clouds and AI labs" as customers and $1B+ of AI deals in 2024 plus a $3B pipeline (Fierce, DCD, Data Center Frontier; trade) | A scaled, privately financed rival in exactly Lumen's PCF product, with no public-equity pressure. Lumen's 17M intercity fiber miles (YE25), going to 47M by 2028, are **not unique supply** |
-| **Verizon** | Disclosed a **Google dark-fiber contract "well over $1 billion"** on its Q2-26 call (2026-07-24; IEEE ComSoc tech blog citing the call; trade). Acquiring/integrating Frontier's fiber footprint `(close status unverified)` | The investment-grade incumbent now competes for hyperscaler dark fiber, at a lower cost of capital (Verizon ~BBB vs Lumen B) |
+| **Verizon** | Disclosed a **Google dark-fiber contract "well over $1 billion"** on its Q2-26 call (2026-07-24; IEEE ComSoc tech blog citing the call; trade). **Closed the ~$20B Frontier acquisition on 2026-01-20** ($38.50/share; ~$9.8B cash plus ~$12.9B of assumed debt; ~30M fiber passings) (Verizon 8-K/10-Q via search, trade) | The investment-grade incumbent now competes for hyperscaler dark fiber, at a lower cost of capital (Verizon ~BBB vs Lumen B) |
 | **AT&T** | Owns Lumen's former consumer FTTH (closed 2026-02-02) plus a 20-year IRU on retained Lumen fiber at no incremental charge (10-Q Note 2). In enterprise, its own legacy business services are falling mid-to-high teens `(trade; period unverified)` | AT&T is simultaneously a counterparty (commercial agreements, the $310M credit), an IRU user of Lumen fiber, and a competitor in enterprise. The same secular legacy decline hits both |
 | **Hyperscaler self-build** | "Hyperscalers locked in routes early, dictated design standards"; 12-48 fiber pairs per corridor; Microsoft reported to hold multi-billion-dollar dark-fiber commitments (globaldatacenterhub; trade) | Buyers who own their routes pay for conduit and builds, not for services. That is exactly why Lumen's CFO says new PCF builds earn **"at or below cost of capital"** (Q2-26 call, scraped) |
 | **Regional dark-fiber builders** | Big Fiber ($250M financing for AI dark-fiber routes, May 2026); LSC (400 new miles in Oklahoma/Texas) (trade) | Private credit is funding route-by-route competition. Pricing power on new routes is thin |
@@ -403,7 +437,7 @@ PCF quarterly values before Q4-25 are inferred from FY25 PCF revenue of $116M. Q
    - Management's "mid-30s by 2030" is roughly the bull.
    - Through 2025, H1-26 and the Q2 run-rate, normalized EBIT has not moved up (R2-2), because the savings are offsetting legacy decay.
 4. **"It's an asset play: a strategic or infrastructure buyer pays 9-10x for the fiber."**
-   - *The best bull argument.* CNSL went at 9.6x LTM EBITDA at 6.15x leverage; Frontier went to Verizon in 2024 (EV ~$20B) `(multiple unverified)`.
+   - *The best bull argument.* CNSL went at 9.6x LTM EBITDA at 6.15x leverage; Frontier went to Verizon (announced 2024, closed 2026-01-20; ~$20B including ~$12.9B of assumed debt) `(multiple unverified)`. Note the irony: post-bankruptcy Frontier, with ~$12.9B of debt, sold for $38.50/share, because its fiber was the asset infrastructure buyers wanted. Lumen already sold its equivalent asset to AT&T.
    - At 9x reported 2027E EBITDA, LUMN is worth **$14.44/share** undiscounted (re-rate table).
    - *Answer:*
      - Lumen's FTTH (the piece infrastructure buyers wanted most) is already sold to AT&T.
@@ -829,6 +863,9 @@ Accessed 2026-10-05.
 24. **Round 3: Frontier 2019 results (8-K Ex.99.1).** https://www.sec.gov/Archives/edgar/data/20520/000119312519214056/d775947dex991.htm — 2019 adj EBITDA guide $3.35-3.42B, debt $17.56B. Tier: primary.
 25. **Round 3: Windstream 10-Q Q1-2019.** https://www.sec.gov/Archives/edgar/data/1282266/000128226619000031/a2019033110q.htm — Aurelius ruling 2019-02-15, Chapter 11 2019-02-25. Tier: primary.
 34. **Round 8: Yahoo chart API, CTGG / CTHH (Qwest 6.5% 2051 / 6.75% 2052, Lumen-guaranteed).** https://query1.finance.yahoo.com/v8/finance/chart/CTGG — $18.89 / $18.98 (2026-06-17) → $15.20 / $15.60 (2026-10-05); YTMs are my calc. Tier: scraped.
+38. **Verizon 8-K (2026-01) / 10-Q Q2-26: Frontier acquisition closed 2026-01-20.** https://www.sec.gov/Archives/edgar/data/732712/000119312526016059/d198618d8k.htm — Tier: primary (via search summary; not opened).
+36. **Round 9: Yahoo options chain, LUMN (2027-01 to 2029-01 expiries, 2026-10-05).** https://query2.finance.yahoo.com/v7/finance/options/LUMN — strike IVs and open interest; probabilities are my Black-Scholes calc. Tier: scraped.
+37. **Round 9: FRED DGS1 (1-year Treasury 4.46%, 2026-10-02).** https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS1 — Tier: primary.
 35. **Round 8: FRED DGS30, DGS10, BAMLH0A2HYB (single-B OAS), BAMLH0A3HYC (CCC OAS).** https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS30 — 30y 4.93% → 5.63%; B OAS 2.82% → 3.12%; CCC OAS 12.02%. Tier: primary (Fed data).
 27. **Round 7: Lumen at Goldman Sachs Communacopia (2026-09-10), Investing.com transcript.** https://www.investing.com/news/transcripts/lumen-at-goldman-sachs-communacopia--technology-conference-digital-pivot-93CH-4897102 — PCF 90% of cash in 3 years, ~30% cash contribution, leverage target reached, digital $800-900M by 2030, 2026 underlying business revenue -3 to -4%. Tier: scraped.
 28. **Round 7: Q4-24 call transcript (Motley Fool, 2025-02-05).** https://www.fool.com/earnings/call-transcripts/2025/02/05/lumen-technologies-lumn-q4-2024-earnings-call-tran/ — $8.5B PCF closed in 2024; PCF revenue ramps 2026-28. Tier: scraped.
