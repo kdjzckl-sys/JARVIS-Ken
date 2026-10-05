@@ -130,7 +130,12 @@ try {
   if (pick) { await pick.scrollIntoViewIfNeeded(); await pick.click(); await p.waitForTimeout(3000); }
   // ---- Fit check (post-reveal label card on Home): Fits / Sort of / Not me x3, Send ----
   const fit = { shown: false, sent: false, label: null };
-  const fcBox = await p.$('#fit-check:not([hidden])');
+  await p.evaluate(() => window.switchWorld && window.switchWorld('home'));
+  await p.waitForTimeout(2000);
+  fit.dom = await p.evaluate(() => { const b = document.getElementById('fit-check'); if (!b) return 'missing';
+    const anc = []; let e = b; while (e && e !== document.body) { const cs = getComputedStyle(e); if (e.hidden || cs.display === 'none' || cs.visibility === 'hidden') anc.push((e.id || e.className || e.tagName).toString().slice(0, 40)); e = e.parentElement; }
+    return { hidden: b.hidden, hiddenAncestors: anc }; });
+  const fcBox = await p.$('#fit-check:visible');
   if (fcBox) {
     fit.shown = true;
     await fcBox.scrollIntoViewIfNeeded();
@@ -141,7 +146,8 @@ try {
     const send = await p.$('#fit-check-send:not([disabled])');
     if (send) { await send.click(); await p.waitForTimeout(800); fit.sent = true; }
     fit.status = await p.evaluate(() => (document.getElementById('fit-check-status') || {}).textContent || '');
-    await p.waitForTimeout(400);
+    await p.evaluate(() => window.AE && window.AE.flush && window.AE.flush(false)); // batch flushes every 4s otherwise
+    await p.waitForTimeout(800);
     const hit = sentEvents.find(b => b.includes('fit_check_submit'));
     if (hit) { try { const j = JSON.parse(hit); const ev = (j.events || [j]).find(e => (e.name || e.event) === 'fit_check_submit'); fit.label = ev ? (ev.props || ev.data || ev) : 'unparsed'; } catch (e) { fit.label = 'unparsed'; } }
     await p.waitForTimeout(2000);
