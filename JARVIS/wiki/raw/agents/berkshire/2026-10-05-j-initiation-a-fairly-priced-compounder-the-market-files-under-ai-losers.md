@@ -6,7 +6,9 @@ lanes_covered: "3,4"
 top_find: "FINAL (R5): J at $138.67 is a fairly priced, low-volatility compounder, not a mispricing. Prob-weighted value is $120 at 10% / $89 at 12% / $69 at 14% (base $135), so price is 1.15x value and the market already pays for management's FY29 plan. The Q3 net-income drop is one-time tax. PA is accretive on reported margins (22% vs 12.8%), but that 22% excluded PA's own equity comp (~6pts), and PA revenue stalled (-1%) in the first quarter after the buy-in. The direct AI build-out is 11% of ANR (data centers alone 3-4%), too small to move the stock. Correlation 0.12 to STRL makes J the data-center set's only diversifier. Watchlist: starter <=$110, full <=$90. BAM pitch-fit 6/10."
 top_conviction: research-deeper
 finds: 1
-rounds: "6 (final rounds 1-5 per the brief plus round 6 industry test; all 2026-10-05, 15:45-17:05 ET; fact-check pass applied)"
+rounds: "8 (rounds 1-5 per the brief, plus round 6 industry test, round 7 implied-AI-deflation stress and round 8 peer relative value; all 2026-10-05, 15:45-17:15 ET; fact-check pass applied)"
+round8_note: "J vs ACM vs TTEK: ACM (9.8x fwd, 8.9% FCF yield, revenue +0.2% FY25, -54% 1y) is the market's purest AI-eats-design short. J's premium is earned by ~8-10% ANR growth (PEG ~1.2x vs ACM ~1.0x). TTEK at 19.8x is pricier for less growth, so the market punishes non-growing generic design, not all design. ACM may be the bigger-gap BAM vehicle for the same variant view; it needs its own card."
+round7_note: "Implied AI hours-deflation (base case, 10% hurdle): today's $138.67 prices ~-0.4%/yr, i.e. none. The $110 starter prices ~2.9%/yr; the $90 full prices ~6.1%/yr (ACM-like). Buying today is a bet that AI deflation is <=0%. J is not a short."
 round6_note: "BLS primary data: US engineering-services (NAICS 5413) employment +2.6% y/y in Sep-26, accelerating and 3x professional services overall (+0.8%). Engineering PPI +2.1% (decelerating from ~3%). Engineering wages +4.1%. AI deflation is not visible in industry aggregates yet. J's ANR +8.3% vs industry nominal ~+4.7% = share gain. 68% cost-plus billing passes wage inflation through. No change to values or tiers."
 round5_note: "Hurdle: prob-weighted $120 @10% / $89 @12% / $69 @14%; base $135 @10%. Price equals base at a 9.8% hurdle and prob-weighted at 9.2%. CAPM (beta 0.68) gives 8.7% and $153 prob-weighted. That is the wrong tool here, because J's risk is business-model impairment, not volatility. Tiered buy: starter <=$110 (base at 11.3%), full <=$90 (base at 12.8%, prob-weighted ~12%; was $95 in R1, aligned to the STRL rule). 12-month scenario-weighted return ~+8%. Lane 4: multi-year hold candidate, not forever. Company decks confirm 11% AI (incl. water/power/digital tied to DCs); LS&AM gross +117% but ANR +24%; W&E ANR only +1.5%."
 round4_note: "No change to values. Hut 8 Beacon Point (J's flagship EPCM) is funded by $4.25B of Baa2 project notes, a better counterparty than STRL's developer SPVs. New window risks: the UK PM change (Burnham, 7/20/26) on top of a consultancy-spend cut (PA's public-sector book), and the IIJA lapse extended to 12/11/26. J correlates 0.12 with STRL and 0.16 with IESC, so it is the only diversifier in the data-center set."
@@ -71,6 +73,59 @@ I re-checked 19 load-bearing claims against a second source or the primary docum
 
 **Restated model values (R5, final; supersede R1-R3 tables):** bull $168, base $135, bear $82, severe $56 at 10%; **prob-weighted $120 at 10% / $89 at 12% / $69 at 14%.** Base FY28 adj EPS is $9.65 (R3 used $9.61), and base FY27 adj EPS is $8.08 at a 27.5% tax rate (R2 used $8.04).
 
+## ROUND 8 — "why not the cheaper peer?" J vs ACM vs TTEK (2026-10-05, 16:50-17:15 ET)
+
+**What changed vs round 7.** **No change to J's values or verdict.** The round answers the first question a BAM judge or teammate will ask: if the whole design cohort de-rated on AI fear, why pitch J at 17x instead of AECOM at ~10x? **Answer: ACM is cheaper because it isn't growing.** On AI risk per dollar, J's premium is roughly what its growth earns. ACM would be a deeper-value, higher-risk version of the same debate. At $7.7B it clears BAM's $3B floor, and it is not on the shortlist's ruled-out list. **ACM is worth a separate card. Flag for a future run.**
+
+| | **J** | ACM | TTEK |
+|---|---|---|---|
+| Market cap (10/5/26) | $16.2B | $7.7B | $8.5B |
+| Last FY revenue, primary XBRL | $12.03B gross / $8.69B ANR (FY Sep-25) | $16.14B (FY Sep-25) | $5.44B (FY Sep-25) |
+| Revenue growth, last FY | +4.6% gross / +5.3% ANR; **now +8.3% ANR (Q3-FY26)** | **+0.2%** (FY25); 2026 quarters -5% to flat (trade) | +4.7% (FY25) |
+| FY25 FCF (OCF - capex, XBRL) | $608M (FY26E adj ~$763M) | $685M | $439M |
+| FCF yield on today's cap | 3.7% (FY25) / ~4.7% (FY26E adj) | **8.9%** | 5.2% |
+| Fwd P/E (stockanalysis, scraped) | 17.2x | **9.8x** | 19.8x |
+| EV/EBITDA (scraped) | 18.2x TTM GAAP / 13.2x FY26E adj | 10.8x | n/a |
+| Net debt (scraped) | $2.9B incl. leases ($2.4B financial) | $2.3B | $0.8B |
+| Diluted share CAGR FY21-25 (XBRL) | -1.8% a year (-2.5% a year recently) | **-2.9% a year** | ~flat |
+| 1-year price change | -10% | **-54%** | -2% |
+| Correlation with J (daily, 251 days) | — | 0.60 | 0.49 |
+
+**Read:**
+- **ACM is the market's purest "AI eats design" short.** Revenue has flatlined (+0.2% FY25, down or flat in 2026), it has the most generic design mix, and its cash flow fell in the May quarter (trade). At 9.8x forward and an 8.9% FCF yield, it prices exactly the ~6%-a-year deflation that J's $90 full tier would price (R7).
+- **J earns its premium through growth.** ANR is growing ~8-10% against ACM's ~0%, the advanced-manufacturing and data-center mix is the only cohort exposure that is *demand-driven by AI*, and backlog is +27%. On PEG (forward P/E ÷ EPS growth), J is ~1.2x (17.2x ÷ ~14%) against ACM ~1.0x (9.8x ÷ ~10%, stockanalysis 3-year EPS growth, scraped). That is close to parity once growth quality is counted.
+- **TTEK is the defensive comparator:** water and environmental, federal-heavy, flat share count. At 19.8x forward it is *more* expensive than J for less growth. That suggests the market isn't simply punishing all design. It is punishing *non-growing generic design*, and J sits in between.
+- **Implication for the pitch:** J is the high-quality way to take the "AI fear is overdone in engineering" view. ACM is the levered, cheaper, riskier way. If the team wants the biggest 12-month gap on that same variant view, **ACM may be the better BAM vehicle, not J.** That needs its own card: revenue decline, cash flow and leverage are unverified here.
+
+## ROUND 7 — what AI deflation does the price imply? (2026-10-05, 16:50-17:10 ET)
+
+**What changed vs round 6.** **No change to values, tiers or verdict.** The buy tiers are now translated into the market's language: **how much AI deflation of billable hours each price assumes.** This is the single most useful frame for the BAM risk slide, and for knowing what you'd be betting on at each tier.
+
+**Mechanism modeled** (`j_model.py`, round-7 block):
+- AI cuts billable hours per unit of scope by *d*% a year.
+- On the 68% of revenue that is cost-reimbursable, the saving passes to the client, so core I&AF and PA ANR growth fall by 0.68 × *d* each year from FY27 to FY30. The AI build-out segment is untouched (it is demand-driven).
+- Terminal growth is trimmed by half the haircut (partial persistence).
+- Margins are held at base, which is conservative: the 32% fixed-price book would keep some productivity as margin.
+
+| Annual AI hours-deflation *d* | Base value @10% |
+|---|---|
+| 0% | $135 |
+| 1% | $126 |
+| 2% | $117 |
+| 3% | $110 |
+| 5% | $96 |
+
+**What each price implies (base case, 10% hurdle):**
+- **$138.67 (today): ~-0.4% a year.** The price assumes AI is neutral to slightly positive for J's hours. **No deflation is priced in at all.**
+- **$110 (starter tier): ~2.9% a year.** At the starter price, you are paid to assume AI quietly removes ~3% of billable hours every year and nothing replaces them.
+- **$90 (full tier): ~6.1% a year.** That is a severe, sustained substitution, roughly what the market has priced into ACM at 9.8x forward.
+
+**Read:**
+- **Buying J today is a bet that AI deflation is ≤0%.** The BLS data (R6) and J's own numbers (R5-1) support that *today*, but the price leaves no room for being wrong.
+- **The starter tier buys a ~3%-a-year cushion.** That is the margin of safety expressed in the variable that matters. It is consistent with the R5 hurdle math, which gets to the same $110 by a different route.
+- **For BAM:** "the stock prices zero AI deflation; we think the first 2-3 years show near-zero (BLS employment +2.6%, PPI +2.1%), so the risk is back-loaded, beyond a 12-month window." That is an honest long case for 12 months and an honest pass for a 10-year owner at this price.
+- **Short side** (in case BAM allows short pitches; open item on shortlist p14): **J is not a short.** Insiders bought at $111-135, beta is 0.68, the share count is shrinking, and the price is only 1.15x value. A short needs AI deflation of >3% a year to show up inside 12 months, and the BLS data shows the opposite.
+
 ## ROUND 6 — industry-level AI-deflation test and labor lens (2026-10-05, 16:45-17:05 ET)
 
 **What changed vs round 5.** **No change to values, tiers or verdict.** The round adds the one piece of primary evidence the AI-disintermediation debate has been missing: the government's own industry data. **As of September 2026, US engineering-services employment is growing faster than at any point in the last year, and engineering-services prices are still rising.** AI deflation is not visible in the aggregates yet. This strengthens the BAM variant view; it does not create a margin of safety at $138.67.
@@ -132,6 +187,7 @@ Source: BLS public API, pulled 2026-10-05 (primary).
   - The growth engine is LS&AM (data centers and semis) plus Critical Infrastructure (transport, transmission and distribution).
   - **Water & Environmental, 29% of I&AF ANR, is growing only ~1.5%.** That was ~2% in Q2, with "softness in the environmental sector" and "anticipate Q4 improvement". It is the end market most exposed to *both* US environmental deregulation and AI-drafted compliance documents. Filings can't separate the two causes.
   - **This is the one place in J's numbers where the market's AI-disintermediation fear could already be visible.** It is the first line to check in every future print.
+  - **Management's own attribution is policy, not AI.** On the Q3 call, Pragada cited "year-over-year headwinds in the environmental sector" tied to "PFAS and the DOD ... regulatory items that got paused in 2025" (transcript, scraped). The same transcript shows **no analyst question on AI deflating engineering hours**, the very fear that drove the stock's worst days. The sell-side isn't asking the market's question.
 - **Debt** (Q3 deck, slide 13): $1.2B of term loans at 4.9% ($200M swapped to fixed) and $2.6B fixed at 5.3%. Total $3.58B at **~5.2% weighted**. Net leverage 1.8x; target 1.5x by YE-FY27.
 
 ### R5-2. Hurdle reconciliation (same framework as STRL R5-1)
@@ -512,6 +568,8 @@ At 17x forward, J is the most expensive engineering-design stock in the group. M
   - **The industry data agrees.** BLS shows US engineering-services employment +2.6% y/y (Sep-26, accelerating; 3x all professional services), engineering prices +2.1%, and engineering wages +4.1%. AI deflation is not in the aggregates yet, and J's ANR (+8.3%) is taking share from a ~+4.7% nominal industry (R6).
 - **It shows up in the numbers by:** the Q4-FY26 print plus the FY27 guide (mid/late November 2026). Specifically: FY27 ANR growth ≥8% on a 52-week basis (≥6% reported), adj EBITDA margin ≥15.4%, W&E back to ≥4%, and Q4 PA revenue ≥$350M. A second test comes in the FY26 10-K workforce figure (due by ~2026-12-01): ANR per head up ≥5%, i.e. AI raising Jacobs' productivity rather than shrinking its billings.
 
+- **The price in the market's own variable** (R7): $138.67 prices ~0% a year of AI deflation of billable hours. The $110 starter prices ~3% a year, and $90 prices ~6% a year (ACM territory). The long case is that the first 12-24 months confirm ~0%, which the BLS series already show.
+
 **12-month catalysts and dates.**
 
 | Event | Date | Status |
@@ -572,7 +630,7 @@ At 17x forward, J is the most expensive engineering-design stock in the group. M
 | Risk depth / teach us | 9 | PA comp exclusion, the tape correlation, W&E as the AI canary, the 53-week calendar, pass-through and contract assets, the IG counterparty: all primary-sourced and unlikely to be in other pitches |
 | Eligibility | 10 | $16.2B market cap, NYSE-listed, Delaware-incorporated, Dallas HQ. Passes either reading of "US stock" |
 
-**Bottom line for the team:** J is the most *defensible* pitch on the shortlist (lowest volatility, cleanest balance-sheet story, deepest primary forensics). But its expected 12-month return (~+8%) is modest. Pitch it only if BAM rewards rigor over upside. If the team wants a bigger, catalyst-dated gap, J is the control name, not the pick.
+**Bottom line for the team:** J is the most *defensible* pitch on the shortlist (lowest volatility, cleanest balance-sheet story, deepest primary forensics). But its expected 12-month return (~+8%) is modest. Pitch it only if BAM rewards rigor over upside. If the team wants a bigger, catalyst-dated gap, J is the control name, not the pick. **The same variant view ("AI fear in engineering is overdone; BLS shows no deflation") has a cheaper, higher-beta expression in AECOM** (9.8x forward, 8.9% FCF yield, -54% y/y; R8). It is unresearched here and would need its own card before anyone pitches it.
 
 ## Lane 4 — Lifetime portfolio moves
 - **J does not pass the hold-forever bar today.** It is a people business with a narrow moat, and the open question (does AI shrink or expand engineering scope?) won't resolve for 3-5 years. **Verdict: multi-year hold candidate at ≤$110** (starter) / ≤$90 (full), not a forever-hold. **No portfolio-ledger entry.**
@@ -641,6 +699,7 @@ Accessed 2026-10-05.
 33. **MarketBeat / Yahoo analyst actions (UBS $167, Truist $161, RBC $169, Citi $181).** https://finance.yahoo.com/markets/stocks/articles/rbc-capital-raises-price-target-105356153.html — sell-side stance. Tier: scraped.
 34. **US Bureau of Labor Statistics public API (CES6054130001, CES6054000001, CES6054130003, CES6054000003, PCU541330541330), pulled 2026-10-05.** https://api.bls.gov/publicAPI/v2/timeseries/data/ — engineering-services employment, wages and producer prices through Aug/Sep 2026. Tier: primary (government).
 35. **Yahoo/Barchart (2026-04-16): "Here's what to expect from Jacobs Solutions' next earnings report".** https://finance.yahoo.com/markets/stocks/articles/heres-expect-jacobs-solutions-next-115749797.html — April consensus FY26 $7.13 / FY27 $8.08, 16 analysts, $158.28 target. Tier: scraped.
+37. **SEC XBRL company facts: AECOM (CIK 868857) and Tetra Tech (CIK 831641).** https://data.sec.gov/api/xbrl/companyfacts/CIK0000868857.json — FY22-FY25 revenue, operating income, OCF, capex, buybacks, diluted shares for the peer table. Tier: primary.
 36. **Nasdaq historical quotes API (J, ACM, STN, KBR, PWR, EME, STRL).** https://api.nasdaq.com/api/quote/J/historical?assetclass=stocks — second-source price check for correlations, 10/2 close and 52-week low. Tier: scraped.
 
 Brief landed at JARVIS/wiki/raw/agents/berkshire/2026-10-05-j-initiation-a-fairly-priced-compounder-the-market-files-under-ai-losers.md — ready to /ingest when you want it processed.

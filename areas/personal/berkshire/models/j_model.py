@@ -5,7 +5,7 @@
 # midpoints from the Q3-FY26 8-K (2026-08-04): adj net revenue (ANR) +9.5-10.0% on FY25 $8,695M -> $9,543M;
 # adj EBITDA margin 14.7-14.8%; adj EPS $7.20-7.30; adj FCF margin ~8%.
 # Segments are modelled on ANR (pass-through revenue carries ~zero margin and is excluded, as Jacobs does):
-#   AI  = "direct AI build-out" (data center + semis + related advisory/program delivery), 11% of ANR in Q3-FY26 (call, scraped)
+#   AI  = "direct AI build-out" (data center + semis + related advisory/program delivery), 11% of ANR in Q3-FY26 (Q3-FY26 earnings deck slide 6, company primary; incl. E&P/water/digital tied to DCs)
 #   CORE= rest of Infrastructure & Advanced Facilities (water, transport, life sciences, energy, cities)
 #   PA  = PA Consulting (100% owned since 2026-03-20). 9M-FY26 revenue $1,042.5M, segment margin 22.9%.
 # Segment margins are SEGMENT operating profit / ANR, before corporate costs, restructuring and amortization (8-K definitions).
@@ -186,3 +186,32 @@ if __name__ == '__main__':
         px = eps28 * pe; tot += w * px
         print(f"    {k.split(':')[0]:7s} w {w:.2f}: EPS28 {eps28:5.2f} x {pe:4.1f} = ${px:5.0f} ({(px/PRICE-1)*100:+4.0f}%)")
     print(f"    weighted ${tot:.0f} -> {(tot+1.40)/PRICE*100-100:+.1f}% total 12-mo return (incl. dividend)")
+
+    # ROUND 7: implied AI-deflation stress. Mechanism: AI cuts billable hours per unit of scope by d% a year. On the 68% of
+    # revenue that is cost-reimbursable (FY25 10-K) the saving passes to the client, so CORE and PA ANR growth fall by 0.68*d
+    # each year FY27-30 (AI build-out segment untouched: demand-driven). Margins held at base (conservative: fixed-price work
+    # would keep some productivity). Terminal growth trimmed by half the haircut to reflect partial persistence.
+    print("\nROUND 7: AI-deflation stress on the BASE case (value/share @10%)")
+    base = S[list(S)[1]]
+    def run_ai(d, r=0.10):
+        global G_TERM
+        hc = 0.68 * d
+        v = dict(base)
+        v['g_core'] = [g - hc for g in base['g_core']]
+        v['g_pa'] = [g - hc for g in base['g_pa']]
+        old = G_TERM; G_TERM = old - hc / 2
+        try:
+            return run(**v, r=r)[0]
+        finally:
+            G_TERM = old
+    for d in (0.0, 0.01, 0.02, 0.03, 0.05):
+        print(f"  hours deflation {d*100:.0f}%/yr -> base value ${run_ai(d):.0f}")
+    def solve_d(target):
+        lo, hi = -0.05, 0.15
+        for _ in range(50):
+            mid = (lo + hi) / 2
+            if run_ai(mid) > target: lo = mid
+            else: hi = mid
+        return mid
+    for target in (PRICE, 110, 90):
+        print(f"  price ${target:.0f} implies ~{solve_d(target)*100:.1f}%/yr AI hours-deflation (base case, 10% hurdle)")

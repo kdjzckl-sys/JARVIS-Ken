@@ -168,6 +168,11 @@ if __name__=='__main__':
     print("PCF FRONT-LOADED SENSITIVITY (base, @10%): gross cash 1.8/1.2/0.3/0.1B vs capex 1.0/0.9/0.3/0B (net +$1.2B vs base +$0.3B)")
     x=dict(S[list(S)[1]]); x['pcf_cash']=[1800,1200,300,100]; x['pcf_capex']=[1000,900,300,0]
     v_fl=run(**x)[0]; print(f"  base value ${v_fl:.2f} vs ${run(**S[list(S)[1]])[0]:.2f}; prob-wtd with this base: ${sum(a*b for a,b in zip([run(**S[list(S)[0]])[0],v_fl,run(**S[list(S)[2]])[0],run(**S[list(S)[3]])[0]],W)):.2f}")
+    # ROUND 7b: downside tail. If the CFO's ~30% lifetime cash contribution (~$3.9B on ~$13B) is mostly banked by YE26 (est. ~$4.0B
+    # net through H1-26 because cash leads capex), remaining PCF capex can EXCEED remaining PCF cash in 2027-28.
+    x=dict(S[list(S)[1]]); x['pcf_cash']=[800,400,100,50]; x['pcf_capex']=[1000,600,200,50]
+    v_lag=run(**x)[0]
+    print(f"PCF CAPEX-CATCH-UP SENSITIVITY (base @10%, net -$0.5B 2027-30): base ${v_lag:.2f}; prob-wtd ${sum(a*b for a,b in zip([run(**S[list(S)[0]])[0],v_lag,run(**S[list(S)[2]])[0],run(**S[list(S)[3]])[0]],W)):.2f}")
     print()
     print("DCF CROSS-CHECK (unlevered; EV vs YE26 net debt ~$11.5B + debt-like ~$2.3B)")
     for k,g in zip(list(S),(0.015,0.0,-0.02,-0.03)):
