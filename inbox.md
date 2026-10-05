@@ -285,3 +285,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - [2026-10-04 20:03] feed-puller dropped 2 new clipping(s) into the triage queue
 
 - [reels] Alt. Ego re-render COMPLETE: all 41 reels current, covers exported. Nothing is blocking a post. (2026-10-04)
+[2026-10-04T23:23:05] [P1] ultron escalation — alt-ego: ANTHROPIC_API_KEY re-arms 7 unauthenticated /api/llm routes; do not re-add the key for model-read until decoupled or authed + spend cap set  Brief: os/forge/audits/2026-10-04-altego-integ-accuracy.md
