@@ -24,7 +24,7 @@ cv_variant: "S&T"
 ats: "pass (2026-09-19) - S&T variant, all 5 hard checks green, exit 0. Re-run this pass; the prior note mislabelled the variant as FINANCE while the packet body documented the S&T run."
 reviewed: "2026-09-08"
 sourced: 2026-08-05
-applied: ""
+applied: 2026-10-04
 revisit: ""
 ---
 
