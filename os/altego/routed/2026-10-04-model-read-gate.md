@@ -30,3 +30,17 @@ It is OFF until Kenneth puts `ANTHROPIC_API_KEY` back on Render: keyless, the ro
 
 ## Not in scope
 Real-key behavior (no spend authorized), tuning MODEL_READ_WEIGHT (PRISM does that on the benchmark once there are real reads), shadow item design (separate branch).
+
+## Scope widened by PRISM (same night): gate the whole integration branch
+Branch `integ/accuracy-2026-10-04` @ 322b282 (worktree `C:/Users/lionelke/Downloads/altego-wt/integ`) merges four
+branches onto `beta/friends-2026-10-05` @ 3c38c4a. Please gate it as ONE surface, two verdicts:
+
+1. **Ship-now set (key stays OFF):** dilemma normalization (dc50d0c), post-reveal fit check (d9a3be1), shadow items
+   (824345c + margin 0.5). Server changes: `server/routes/events.js` adds `fit_check_submit` + `sh1..sh8` to the
+   allowlist with enum validation, and a NEW admin-only `GET /api/events/fitcheck` (raw label read, `_admin-guard.js`).
+   Fit-check free text goes to the existing feedback table (200 char cap). Check: allowlist enum validation can't
+   be bypassed, admin route can't leak to non-admins, no new PII in events.
+2. **Key-on set:** the model-read route described above. Verdict needed before Kenneth re-adds `ANTHROPIC_API_KEY`.
+
+Verified by PRISM: e2e PASS Chromium + WebKit (iPhone 13) locally, 0 page/console errors, fit-check payload asserted;
+100k + 31k synthetic benchmarks: primary top-1 45.9 -> 51.1, 0 cells significantly worse on the pair benchmark.
