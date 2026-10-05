@@ -19,10 +19,18 @@ THREE RULES THIS FILE EXISTS TO HOLD
   2. One contact, one first touch, whichever mailbox it came out of. The ledger
      is keyed on the contact slug, never on the address, so a banker cannot get
      a first touch from both addresses and count as two sends.
-  3. Failover only on a HARD Gmail failure. A "not present in Drafts after run"
-     receipt is the drafter's known false negative (Gmail's list lags the save);
-     failing those over would put the same draft in both mailboxes. They are
-     retried in Gmail instead.
+  3. Failover only on a TRANSPORT fault (CDP down, wrong account signed in,
+     the compose breaking). A "not present in Drafts after run" receipt is the
+     drafter's known false negative (Gmail's list lags the save); failing those
+     over would put the same draft in both mailboxes. They retry in Gmail.
+  4. A sending-limit / abuse error HALTS; it never fails over. (2026-10-05:
+     ~60 S&T mails scheduled in one day, mostly to guessed addresses, tripped
+     Google's abuse throttle.) That error means the content or the addresses
+     were flagged. Moving the same batch to the SHU account moves the flag onto
+     a university mailbox that recruiters and career services write to, and
+     Exchange Online restricts outbound-spam senders. So both mailboxes stop.
+  5. Outlook takes VERIFIED addresses only -- never an `email_pattern` guess --
+     and each mailbox is capped at DAILY_CAP drafts a day.
 
 Nothing here sends. Nothing anywhere in this lane sends.
 """
@@ -47,8 +55,13 @@ MAILBOXES = {
         "lanes": ("s-and-t",),
         "profile": "shu",
         "port": 9223,
+        "verified_only": True,
     },
 }
+
+# Drafts per mailbox per day. Kenneth sends by hand, so a draft is the closest
+# thing to a send this lane controls: 20 drafts cannot become a 60-send day.
+DAILY_CAP = 20
 
 LANE_ST = "s-and-t"
 
@@ -114,19 +127,28 @@ HARD_RECEIPT = ("discarded-short-body", "no-send", "no-close")
 SOFT_REASON = "not present in Drafts folder"
 
 
-def preflight_failure(probe: dict | None) -> str | None:
-    """Whole-batch failover reason from a Gmail probe, or None if Gmail is usable.
+OK, FAILOVER, HALT = "ok", "failover", "halt"
 
-    probe = {"cdp": bool, "title": str, "text": str} from mailbox_cdp.probe_gmail.
+
+def preflight(probe: dict | None) -> tuple[str, str]:
+    """(action, reason) from a Gmail probe.
+
+    probe = {"cdp": bool, "title": str, "text": str} from mailbox_cdp.probe.
+    Limit is checked FIRST: a throttled account that is also mid-login must
+    halt, not fail over on the login fault.
     """
+    if probe and LIMIT_PATTERNS.search((probe.get("text") or "") + " " + (probe.get("title") or "")):
+        return HALT, "gmail-sending-limit: halt both mailboxes, do not fail over"
     if not probe or not probe.get("cdp"):
-        return "gmail-cdp-unreachable"
+        return FAILOVER, "gmail-cdp-unreachable"
     title = (probe.get("title") or "").lower()
     if MAILBOXES["gmail"]["address"] not in title:
-        return f"gmail-wrong-account ({probe.get('title') or 'no title'})"
-    if LIMIT_PATTERNS.search(probe.get("text") or ""):
-        return "gmail-sending-limit-banner"
-    return None
+        return FAILOVER, f"gmail-wrong-account ({probe.get('title') or 'no title'})"
+    return OK, ""
+
+
+def is_limit(text: str) -> bool:
+    return bool(LIMIT_PATTERNS.search(text or ""))
 
 
 def message_failures(receipt_rows: list[dict], ids: list[str], rc: int) -> dict[str, str]:
@@ -153,6 +175,8 @@ def message_failures(receipt_rows: list[dict], ids: list[str], rc: int) -> dict[
         reason = str(r.get("reason") or "")
         if SOFT_REASON in reason:
             continue                       # retry in Gmail, never fail over
+        if is_limit(str(r.get("error") or "") + " " + reason):
+            continue                       # a limit halts; it never fails over
         if r.get("error"):
             out[i] = "gmail-cdp-error: " + str(r["error"])[:120]
         elif r.get("save") in HARD_RECEIPT:
@@ -160,6 +184,31 @@ def message_failures(receipt_rows: list[dict], ids: list[str], rc: int) -> dict[
         elif reason:
             out[i] = "gmail-" + reason[:120]
     return out
+
+
+def run_hit_limit(receipt_rows: list[dict], output: str = "") -> bool:
+    """Did a Gmail run surface a sending limit anywhere? Then nothing fails over."""
+    blob = output + " " + " ".join(str(r.get("error") or "") + " " + str(r.get("reason") or "")
+                                   for r in receipt_rows)
+    return is_limit(blob)
+
+
+def verified_only(items: list[dict]) -> tuple[list, list]:
+    """Outlook rule: a guessed address never leaves the SHU account."""
+    keep = [e for e in items if e.get("email_status") == "verified"]
+    drop = [e["id"] for e in items if e.get("email_status") != "verified"]
+    return keep, drop
+
+
+def drafted_today(receipt_rows: list[dict], today: str) -> int:
+    """Distinct ids whose ok receipt is stamped today (one mailbox's receipt)."""
+    return len({r["id"] for r in receipt_rows
+                if r.get("ok") and str(r.get("ts", "")).startswith(today) and "id" in r
+                and r.get("reason") != "already present in Drafts folder"})
+
+
+def cap_remaining(receipt_rows: list[dict], today: str, cap: int = DAILY_CAP) -> int:
+    return max(0, cap - drafted_today(receipt_rows, today))
 
 
 def failover_row(cid: str, reason: str, frm: str = "gmail", to: str = "outlook") -> dict:

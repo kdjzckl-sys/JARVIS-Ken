@@ -307,3 +307,5 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-10-05 11:47] vision ran — JARVIS/wiki/raw/agents/vision/2026-10-05-mcp-authorization-audience-binding-token-passthrough.md (turns=30, cost=$2.5435)
 
 - [morning-digest] JARVIS/wiki/raw/agents/chairman/morning-digest-2026-10-05.md — overnight fleet rollup
+[2026-10-05 11:54] chairman ran — JARVIS/wiki/raw/agents/chairman/morning-digest-2026-10-05.md (turns=16, cost=$0.7215)
+[2026-10-05T11:54:36] [P1] ultron escalation — jarvis: Unguarded startsWith(http) in Calendly+Instagram API helpers - tokens follow any URL-bearing caller off-host  Brief: JARVIS/wiki/raw/agents/vision/2026-10-05-mcp-authorization-audience-binding-token-passthrough.md
