@@ -37,6 +37,39 @@ The price is the **2026-10-05 close of $138.67**. The 10/2 close of $138.06 was 
   - **"~11% AI exposure"** is broader than data centers. Data centers alone are ~3-4% of the business (Q2 call via Construction Dive, trade).
 - **Interaction with the existing watchlist.** J correlates 0.12 with STRL and 0.16 with IESC (R4-4). In a data-center basket it diversifies rather than duplicates.
 
+## Fact-check pass (2026-10-05, after round 5)
+I re-checked 19 load-bearing claims against a second source or the primary document: 17 confirmed, 2 corrected, and 3 model numbers restated. **This section supersedes any conflicting figure in Rounds 1-4 below.**
+
+**Confirmed against a second source or primary:**
+- **Q1-Q3 FY26 segment table** (R1-2). It reproduces line for line the company's own "Selected Financial Data" (Q3 deck slide 14).
+- **11% AI share** (Q3 deck slide 6, plus Construction Dive and the transcript).
+- **The $35.8M non-deductible PA tax item** (10-Q).
+- **PA Q3 revenue -1%; contract assets +70% y/y; RPO $22.2B vs $15.2B** (10-Qs).
+- **US federal at 8%; 68% cost-reimbursable** (FY25 10-K).
+- **Jacobs held ~71% of PA before close; 2,043,537 shares issued; lock-up to 2027-03-20** (10-Q Note 15).
+- **CEO open-market buy of 3,601 shares at $111.09 on 2026-05-15; Hill's sale of 17,201 shares at $143.67-145** (Form 4 XML, transaction codes P and S).
+- **The tape correlations, on a second price source** (Nasdaq historical API vs Yahoo):
+
+| Peer | Daily | Weekly | Last 126 days |
+|---|---|---|---|
+| ACM | 0.60 | 0.71 | 0.47 |
+| STN | 0.51 | 0.70 | 0.39 |
+| KBR | 0.54 | 0.69 | 0.55 |
+| PWR | 0.09 | -0.04 | -0.02 |
+| EME | 0.09 | 0.03 | -0.02 |
+| STRL | 0.12 | -0.33 | 0.04 |
+
+  **The "tape files J with the design cohort, not the build-out" claim is robust across sources and frequencies.**
+- **The 10/2 close of $138.06 and the 52-week low of $107.27 on 2026-05-13** (Nasdaq, matching Yahoo).
+- **The 53-week calendar.** Q3 ended Friday 2026-06-26, and the Friday closest to Wednesday 2026-09-30 is 2026-10-02, so Q4 has 14.0 weeks and FY26 has 53.0. The arithmetic is confirmed; no company statement was found.
+- **Consensus drift.** Street FY27 EPS was $8.08 in April 2026 (Barchart/Yahoo, 16 analysts, $158.28 mean target) and is $8.27 now (stockanalysis). That is consistent with two guidance raises since.
+
+**Corrections (fixed in place or superseded here):**
+1. **STRL price ÷ value** in R1-6 was 1.75x. It is **1.69x** ($533 ÷ $315 after STRL's fact-check), now fixed in R1-6.
+2. **Buy tiers.** R1-R3 show "full ≤$95". **Superseded by full ≤$90** (base value at 12.8%, prob-weighted ~11.9%), matching the STRL rule (STRL's full tier ≤$250 = base at 12.8%). The starter tier of ≤$110 is unchanged.
+
+**Restated model values (R5, final; supersede R1-R3 tables):** bull $168, base $135, bear $82, severe $56 at 10%; **prob-weighted $120 at 10% / $89 at 12% / $69 at 14%.** Base FY28 adj EPS is $9.65 (R3 used $9.61), and base FY27 adj EPS is $8.08 at a 27.5% tax rate (R2 used $8.04).
+
 ## ROUND 5 — hurdle reconciliation and final verdict (2026-10-05, 16:30-17:10 ET)
 
 **What changed vs round 4.**
@@ -394,7 +427,7 @@ Scenarios:
 - **Buy tiers (common framework: 10% hurdle plus an explicit margin of safety, ≈ fair value at ~11.3%):**
   - **Starter ≤$110.** That is base value at ~11.2%, and ~18% below base at 10% ($134). **It traded there five months ago: the 52-week low was $107.27 on 2026-05-13.**
   - **Full ≤$95.** That is base value at ~12% ($98), and ~20% below prob-weighted value at 10%.
-- **Cross-name comparison.** Price ÷ prob-weighted value at 10%: **J 1.16x** vs STRL 1.75x, IESC ~1.7x and TPL 2.5x. **J is the least overvalued name of the four,** with the lowest beta (0.68, 5-year) and annualized volatility of 33% vs STRL's 90%.
+- **Cross-name comparison.** Price ÷ prob-weighted value at 10%: **J 1.16x** vs STRL 1.69x ($533 ÷ $315, post-fact-check), IESC ~1.7x and TPL 2.5x. **J is the least overvalued name of the four,** with the lowest beta (0.68, 5-year) and annualized volatility of 33% vs STRL's 90%.
 
 ### R1-7. Insider and owner alignment (primary: DEF 14A 2025-12-18, Form 4 XML)
 - **Directors and officers hold 569,989 shares (<1%).** Vanguard 11.9%, BlackRock 6.84%, State Street 6.31% (proxy, based on stale 2024 13Gs). Institutions hold ~94% (scraped). Founder-led: no.

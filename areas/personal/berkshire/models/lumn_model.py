@@ -126,6 +126,9 @@ if __name__=='__main__':
     # FCF = EBITDA - capex - net cash interest + tax refund + AT&T-in-CFO + (PCF cash - PCF revenue recognized) + other WC.
     eb,cx,it,rf,att,pcfrev,pcfcx,si=3200,3300,700,400,729,320,1000,1100
     pcf_cash=2000-(eb-cx-it+rf+att)+pcfrev     # assumes other working capital/pension net ~0 (Q1 had a $101M pension contribution)
+    # FACT-CHECK (round 6): corroborated by the Feb-26 primary OCF guide $4.4-4.8B (Q4-25 Ex.99.1): 4.6 = 3.2 - 0.7 + 0.4 + ~1.7 WC/deferred
+    # revenue inflow (pre-AT&T reclass) -> ~1.7 + 0.32 PCF revenue = ~$2.0B PCF cash. Two independent primary schedules agree.
+    print(f"  cross-check vs Feb OCF guide mid $4,600M: implied WC/deferred inflow {4600-(eb-it+rf):,} -> PCF cash ~{4600-(eb-it+rf)+pcfrev:,}")
     rec=2000-att-rf-(pcf_cash-pcfcx)
     print()
     print("FY26 FCF ex-SI guide mid $2,000M decomposed (back-solve):")

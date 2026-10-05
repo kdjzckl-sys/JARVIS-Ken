@@ -6,7 +6,8 @@ lanes_covered: "3,4"
 top_find: "FINAL (R5): LUMN at $5.75 is a levered stub (1 EV/EBITDA turn = $3.09/sh = 54% of price) whose FY26 FCF guide is mostly one-time (AT&T $729M in CFO, $400M refund received Q2, ~$1B net PCF prepay); recurring FCF ~-$1.2B after special items (Q2 actual -$507M) and a ~$0.5B AT&T-sale tax sits outside the guide. Net debt does not fall without asset sales. Prob-wtd $2.97 @10% / $2.75 @12%; $5.75 needs ~45% odds of the bull. Watch; starter <=$2.70, full <=$2.30. BAM fit 4/10 long-only, 7/10 if skeptical pitch allowed."
 top_conviction: watch
 finds: 1
-rounds: "5 (final; initiation + primary forensics + red team/base rates/model audit + competition/legacy curve/re-rate; 2026-10-05)"
+rounds: "5 + fact-check (final; initiation + primary forensics + red team/base rates/model audit + competition/legacy curve/re-rate; 2026-10-05)"
+factcheck_note: "Fact-check 2026-10-05: 15 load-bearing claims re-opened; 11 confirmed primary, 1 corrected (Q3-25 normalized margin 3.2% not 3.0%), CNSL figures upgraded to primary, FY26 PCF cash ~$2.0B now corroborated by the Feb OCF guide ($4.4-4.8B). Weak links: Frontier exact figures (trade), Q2 PCF cash/capex (scraped x2), Street FY27 FCF (single aggregator). No change to values or tiers."
 round5_note: "Final: watch, not a buy; fails Lane-4. Tiers starter <=$2.70 (~pw@12%), full <=$2.30 (pw@14% less 10%); 12% is the floor hurdle for a single-B stub whose own unsecured debt yields 7.5-8.5%. Price/pw@10% = 1.94x (STRL 1.69x, IESC ~1.9x, TPL 2.7x). Street FY27 FCF ~$1.07B (unverified) vs our ~$0 -> ~$2B more YE27 net debt+tax = -$1.99/sh at constant multiple. BAM pitch-fit 4/10 long-only, 7/10 skeptical."
 round4_note: "Zayo (224k route miles post-Crown Castle fiber; 15k new long-haul miles committed), Verizon ($1B+ Google dark fiber) and hyperscaler self-build compete for PCF-type demand; conduit moat is real but depleting. Legacy decays -13 to -15%/yr and is being pulled forward; flat business revenue needs Strategic ex-PCF +13.5%/yr vs ~4-8%. Re-rate tracks FCF sign not leverage: LUMN 5.6x at 3.7x vs VZ 7.5x at 3.8x vs Uniti 8.6x at 7.3x. Market-implied 6.19x; 7x needs organic deleveraging through ~3.0x (bull only, 2028)."
 round3_note: "Base rates: of 4 levered US wireline incumbents (FTR, WIN, CNSL, LUMN-2024) 2 wiped equity, 1 sold low (CNSL $4.70 at 9.6x LTM / 6.15x levered), 1 restructured out of court. Lumen's edge is the calendar (only $1.1B due pre-2031), not the cash engine (weaker conversion than FTR pre-filing). Audit: OPEB cash added (-$0.50 base), underwater option value (+$0.15 wtd). Prob-wtd $2.97 @10% / $2.75 @12%; Street-convention (reported EBITDA) $4.21; unlevered DCF puts base equity at ~$0."
@@ -31,6 +32,29 @@ This is a single-name Lane 3 initiation on Lumen Technologies (LUMN), plus a Lan
 - **The price path.** $3.54 (Apr-2025 low) → $11.83 (2025-11-03 high, +15% that day on the AI-fabric story) → $5.53 (2026-09-28, 52-week low) → $5.75 (2026-10-02). Down 51% from the high. The large down days were 2026-02-04 (-21.6%, the day after Q4 results and FY26 guidance) and 2026-08-05 (-9.4%, after Q2) (Yahoo daily, scraped).
 - **Listing change.** LUMN moves from the NYSE to Nasdaq at the open on 2026-10-06 (8-K 2026-09-25, Item 3.01, voluntary transfer, not a compliance notice). At ~$6B of market cap this is not a Nasdaq-100 path; treat it as housekeeping, not a catalyst.
 - **Interaction with existing work:** none. LUMN is not correlated with the STRL/IESC contractor bet in any way the briefs measured. It is a credit-sensitive telecom stub, not a capex-cycle contractor.
+
+## Fact-check pass (round 6, 2026-10-05 16:46-17:10 ET)
+This is an adversarial re-check of the load-bearing claims against primary documents, re-opened rather than re-read from notes. **It supersedes any conflicting figure in Rounds 1-5.**
+
+| # | Claim | Result | Source re-checked |
+|---|---|---|---|
+| 1 | FY26 FCF guide ($1.9-2.1B) includes $729M of AT&T proceeds classified as operating cash | **Confirmed** | Q2-26 deck p.17 fn 4 (image read); 10-Q Note 2 |
+| 2 | The original Feb-26 FCF guide was $1.2-1.4B, so the August "raise" is the $729M reclassification | **Confirmed**: Q4-25 Ex.99.1 outlook $1.2-1.4B, with an **operating cash flow guide of $4.4-4.8B** | Q4-25 8-K Ex.99.1 outlook schedule |
+| 3 | The $400M refund was received in Q2-26, so it sits inside Q2's $327M FCF ex-SI | **Confirmed** ("received during the three months ended June 30, 2026") | 10-Q Q2-26 tax section |
+| 4 | Implied FY26 PCF cash ~$2.0B | **Strengthened** (now primary-derived). The Feb OCF guide midpoint of $4.6B = EBITDA $3.2B - net cash interest $0.7B + refund $0.4B + **~$1.7B of working capital and deferred-revenue inflow**, before the AT&T reclass. With ~$0.32B of PCF revenue recognized, that is ~$2.0B of PCF cash. Same answer as the R2-4 back-solve, from a second, independent primary schedule | Q4-25 Ex.99.1 |
+| 5 | Debt principal $13.35B; ladder $46M / $23M / $209M / $675M / $144M / $12,253M; revolver covenants 5.25x / 2.0x | **Confirmed** | 10-Q Note 5 |
+| 6 | Tranche build sums to $13,350M; ~$930M gross interest | **Confirmed arithmetically.** Per-series balances for Lumen-parent and Qwest notes are partly inferred (unchanged caveat) | 10-Q / 10-K Note 7 |
+| 7 | Normalized EBIT series | **Confirmed with one correction:** Q3-25 margin is **3.2%**, not 3.0% (Q3-25 revenue $3,087M, derived). Every other cell recomputed exactly | 8-K Ex.99.1 Q2-26, Q1-26, Q4-25 |
+| 8 | FTTH contribution before D&A: $320M (9M-25), $322M (FY24) | **Confirmed** | 8-K/A Article 11 pro forma |
+| 9 | "Income and other taxes" $279M → $587M → $755M; FY26 guide excludes FTTH-divestiture taxes | **Confirmed.** The amount owed in cash is still an estimate | 8-K balance sheets; Ex.99.1 fn |
+| 10 | CEO open-market buys: 78,685 at $6.3535 (2026-02-05) and 100,000 at $6.1268 (2026-08-06), ~$1.11M | **Confirmed** | Form 4 XML |
+| 11 | Insider ownership 2.3%; BlackRock 13.3%; Dan Hagan 5.3% | **Confirmed** (aggregators' "8%" insider figure is wrong) | DEF 14A |
+| 12 | CNSL: $4.70/share, 70% premium, **9.6x** LTM EBITDA; net leverage **6.15x** at 9/30/23 | **Confirmed (upgraded to primary)** | CNSL 8-K Ex.99.1 (2023-10-16 merger PR; 2023-11-07 Q3 PR) |
+| 13 | Frontier: ~$17.5B debt at filing; 2019 adj EBITDA guide $3.35-3.42B | **Trade-level** (search snippets citing FTR 8-Ks; not opened). Direction confirmed; treat exact figures as unverified | BusinessWire, Light Reading |
+| 14 | Q2-26 PCF cash $476M; PCF capex ~$300M | **Two scraped sources agree** (Motley Fool transcript; Stocktaper summary). Not in any filing | — |
+| 15 | Street FY27 FCF ~$1.07B | **Single aggregator snippet; unverified.** The 2026 Street figure ($1.84B, stockanalysis) is also scraped | — |
+
+**Net effect:** no change to values, tiers or verdict. Item 4 makes the core FCF-quality thesis *stronger*: it now rests on two independent primary schedules, not one back-solve. The weak links are items 13-15 and the undisclosed PCF cash-to-come.
 
 ## ROUND 5 — hurdle reconciliation and final verdict (2026-10-05, 16:39-17:05 ET)
 
@@ -380,7 +404,7 @@ What the debt stack tells you:
 | Goodwill impairment | — | — | +628 | — | — | +628 | — | — |
 | Other special items (T&S, modernization, severance, litigation, other) | +477 | +99 | +152 | +216 | +280 | +747 | +166 | +173 |
 | **Normalized operating income** | **$954M** | **$206M** | **$177M** | **$100M** | **$80M** | **$563M** | **$172M** | **$116M** |
-| Normalized operating margin | 7.3% | 6.5% | 5.7% | 3.0% | 2.6% | 4.5% | 5.9% | 4.1% |
+| Normalized operating margin | 7.3% | 6.5% | 5.7% | 3.2% | 2.6% | 4.5% | 5.9% | 4.1% |
 
 Note: Q1-26 includes January of the FTTH business. Q2-25 and Q3-25 FTTH depreciation was suspended once the business was held for sale.
 
@@ -512,7 +536,7 @@ Pro forma adds back TSA and commercial-agreement income of ~$60M/yr revenue and 
   - 2026: AT&T proceeds cleared the superpriority layer. Level 3 1L notes gained a Lumen guarantee. The TLB was repriced to S+275. $766M of 2028-29 unsecured debt was termed out with 7.5% 2037s. In June, Qwest exchanged ~$1.38B of 2056/57 notes into 2051/52 notes and **stripped substantially all covenants** from the old notes. SEC filers went from 3 to 1.
 - **Interpretation.** The runway problem is solved; the cost and quantity problem is not. Net cash interest is guided at $650-750M (vs $1,219M paid in 2025). New money is pricing at **7.5-8.5% unsecured**. That is a single-B cost of debt.
 
-### R1-5. Valuation: the levered stub (`areas/personal/berkshire/models/lumn_model.py`)
+### R1-5. Valuation: the levered stub (`areas/personal/berkshire/models/lumn_model.py`). *Round-1 values, superseded by R3-3 and R5-1.*
 
 **Today's capital structure:**
 - Market cap $5.93B (1,031.4M shares × $5.75).
