@@ -20,8 +20,14 @@ const r = await fetch(`${BASE}/api/events/fitcheck?days=${DAYS}`, { headers: { '
 if (!r.ok) { console.error('fitcheck', r.status, r.status === 404 ? '(route not deployed yet: feat/fit-check)' : ''); process.exit(2); }
 const j = await r.json();
 
-const all = (j.labels || []).map(x => (typeof x.props === 'string' ? JSON.parse(x.props) : x.props) || {});
+// Server returns one label per person, debug excluded, with signed_in. Anonymous labels can be forged
+// (public events endpoint), so tuning uses signed-in rows only unless --include-anon.
+const INCLUDE_ANON = args.includes('--include-anon');
+const withFlag = (j.labels || []).map(x => ({ p: (typeof x.props === 'string' ? JSON.parse(x.props) : x.props) || {}, signed: x.signed_in !== false }));
+const anonCount = withFlag.filter(x => !x.signed).length;
+const all = withFlag.filter(x => INCLUDE_ANON || x.signed).map(x => x.p);
 const rows = all.filter(p => INCLUDE_DEBUG || !p.debug);
+console.log(`signed-in labels ${withFlag.length - anonCount}, anonymous ${anonCount}${INCLUDE_ANON ? ' (included)' : ' (excluded; --include-anon to add)'}`);
 const people = Object.fromEntries((j.views || []).map(v => [v.name, v.people]));
 const pct = (a, b) => (b ? ((100 * a) / b).toFixed(1) + '%' : 'n/a');
 const VALS = ['fits', 'sort_of', 'not_me'];
