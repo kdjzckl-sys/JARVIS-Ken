@@ -204,7 +204,7 @@ def drafted_today(receipt_rows: list[dict], today: str) -> int:
     """Distinct ids whose ok receipt is stamped today (one mailbox's receipt)."""
     return len({r["id"] for r in receipt_rows
                 if r.get("ok") and str(r.get("ts", "")).startswith(today) and "id" in r
-                and r.get("reason") != "already present in Drafts folder"})
+                and r.get("reason") not in ("already present in Drafts folder", ELSEWHERE_REASON)})
 
 
 def cap_remaining(receipt_rows: list[dict], today: str, cap: int = DAILY_CAP) -> int:
@@ -216,13 +216,30 @@ def failover_row(cid: str, reason: str, frm: str = "gmail", to: str = "outlook")
             "from": frm, "to": to, "reason": reason}
 
 
-def landed_ids(receipt_rows: list[dict]) -> set[str]:
-    """Ids whose LAST receipt row is ok."""
+def landed_ids(receipt_rows: list[dict], mailbox: str | None = None) -> set[str]:
+    """Ids whose LAST receipt row is ok. With `mailbox`, only rows drafted there
+    count (a row without a `mailbox` field is the Gmail drafter's own)."""
     last: dict[str, bool] = {}
     for r in receipt_rows:
-        if "id" in r:
-            last[r["id"]] = bool(r.get("ok"))
+        if "id" not in r:
+            continue
+        if mailbox and r.get("mailbox", "gmail") != mailbox:
+            continue
+        last[r["id"]] = bool(r.get("ok"))
     return {i for i, ok in last.items() if ok}
+
+
+ELSEWHERE_REASON = "drafted in SHU Outlook -- never re-draft in Gmail"
+
+
+def skip_rows_for_gmail(outlook_landed: set[str], gmail_rows: list[dict], ts: str) -> list[dict]:
+    """Rows to append to the GMAIL receipt so its drafter skips ids already in
+    Outlook. The drafter resumes on `ok`, so ok=True is what makes it skip; the
+    `mailbox: outlook` field is what keeps anything from counting it as a Gmail
+    draft (stamping, the daily cap, landed_ids(..., 'gmail'))."""
+    have = landed_ids(gmail_rows)
+    return [{"id": i, "ok": True, "mailbox": "outlook", "reason": ELSEWHERE_REASON, "ts": ts}
+            for i in sorted(outlook_landed - have)]
 
 
 def exclude_drafted_elsewhere(items: list[dict], other_landed: set[str]) -> tuple[list, list]:

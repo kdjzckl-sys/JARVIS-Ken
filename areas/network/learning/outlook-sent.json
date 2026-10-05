@@ -1,0 +1,9 @@
+{
+ "mailbox": "outlook",
+ "address": "kenneth.lionel@student.shu.edu",
+ "source": "claude.ai Microsoft 365 connector (Mail.Read only), read by OUTCRY",
+ "exported_at": "2026-10-05",
+ "coverage": "Sent Items through 2026-10-05. 2026-09-30 audit: 286 items, no banker outreach. 2026-09-29..10-05: 4 items (club, classmate, professor), none to a contact in the S&T book.",
+ "how_to_refresh": "In an outcry session: 'export SHU Outlook sent for the S&T ledger'. For each S&T contact sent from SHU, add the sent message and any reply (sender = contact). Use the full body when read via read_resource; never paste the 255-char summary into `body`.",
+ "messages": []
+}

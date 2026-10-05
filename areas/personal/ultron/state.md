@@ -50,3 +50,4 @@
 - 2026-10-04 00:39 | [Context from inbox/routed/2026-10-04-ultron-altego-regate.md]
 # Routed by JARVI | slug: context-from-inboxrouted2026-10-04-ultron-altego
 - 2026-10-04 00:48 | [audit mode] Mini-audit (Wire 2): the attack class 'auth-timing-response-shape-s | slug: audit-mode-mini-audit-wire-2-the-attack-class-au
+- 2026-10-05 11:54 | [audit mode] Mini-audit (Wire 2): the attack class '2026-10-05-mcp-authorization | slug: audit-mode-mini-audit-wire-2-the-attack-class-20

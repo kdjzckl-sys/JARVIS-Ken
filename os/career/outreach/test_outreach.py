@@ -667,6 +667,248 @@ def test_there_is_no_word_floor_worth_failing_on():
         assert lv["word_band"][0] <= 25, lid
 
 
+# ------------------------------------------------------------- two mailboxes
+# The SHU Outlook backup (routed brief 2026-10-05). The decisions live in
+# mailroute.py; st_line / mail_sync are exercised with every browser call stubbed.
+
+import mailroute as mb  # noqa: E402
+
+REPO = HERE.parents[2]
+sys.path.insert(0, str(REPO / "bin" / "network"))
+
+
+def _raises(fn, exc=mb.LaneRefused):
+    try:
+        fn()
+    except exc:
+        return True
+    return False
+
+
+def test_the_shu_mailbox_refuses_every_lane_but_st():
+    mb.assert_lane("outlook", "s-and-t")
+    for lane in ("auctus", "", "personal", "S&T", None):
+        assert _raises(lambda lane=lane: mb.assert_lane("outlook", lane)), lane
+    mb.assert_lane("gmail", "auctus")               # gmail is unchanged
+    assert _raises(lambda: mb.assert_lane("yahoo", "s-and-t"))
+
+
+def test_one_stray_auctus_contact_refuses_the_whole_outlook_batch():
+    lanes = {"a": "s-and-t", "b": "auctus", "c": "s-and-t"}
+    items = [{"id": k} for k in lanes]
+    assert _raises(lambda: mb.assert_queue_lane("outlook", items, lanes.get))
+    assert _raises(lambda: mb.assert_queue_lane("outlook", [{"id": "ghost"}], lambda _: ""))
+    mb.assert_queue_lane("outlook", [{"id": "a"}, {"id": "c"}], lanes.get)
+
+
+def test_a_guessed_address_never_reaches_the_shu_mailbox():
+    keep, drop = mb.verified_only([{"id": "v", "email_status": "verified"},
+                                   {"id": "p", "email_status": "pattern"},
+                                   {"id": "n"}])
+    assert [e["id"] for e in keep] == ["v"] and drop == ["p", "n"]
+
+
+def test_a_sending_limit_HALTS_and_never_fails_over():
+    banner = "You have reached a limit for sending mail. You may not be able to send"
+    ok_title = "Inbox - kenneth.lionel73@gmail.com - Gmail"
+    assert mb.preflight({"cdp": True, "title": ok_title, "text": banner})[0] == mb.HALT
+    # Limit beats a login fault: a throttled account mid-login still halts.
+    assert mb.preflight({"cdp": True, "title": "Sign in", "text": banner})[0] == mb.HALT
+    rows = [{"id": "x", "ok": False, "error": "Sending limit exceeded"}]
+    assert mb.message_failures(rows, ["x"], 1) == {}
+    assert mb.run_hit_limit(rows) and mb.run_hit_limit([], "temporarily blocked from sending")
+
+
+def test_a_transport_fault_fails_over():
+    assert mb.preflight(None)[0] == mb.FAILOVER
+    assert mb.preflight({"cdp": False})[0] == mb.FAILOVER
+    act, why = mb.preflight({"cdp": True, "title": "Inbox - kdjzck.l@gmail.com - Gmail", "text": ""})
+    assert act == mb.FAILOVER and "wrong-account" in why
+    assert mb.preflight({"cdp": True, "title": "Inbox - kenneth.lionel73@gmail.com", "text": ""})[0] == mb.OK
+
+
+def test_a_simulated_gmail_failure_fails_over_per_message_with_its_reason():
+    rows = [
+        {"id": "crash", "ok": False, "error": "ConnectionClosedError()"},
+        {"id": "short", "ok": False, "save": "discarded-short-body"},
+        {"id": "lag", "ok": True},
+        {"id": "lag", "ok": False, "reason": "not present in Drafts folder after run"},
+        {"id": "fine", "ok": True},
+    ]
+    bad = mb.message_failures(rows, ["crash", "short", "lag", "fine"], 0)
+    assert set(bad) == {"crash", "short"}, bad      # the reconcile lag retries in Gmail
+    assert bad["crash"].startswith("gmail-cdp-error") and bad["short"] == "gmail-compose-discarded-short-body"
+    # The drafter died before writing a row: every id in the run fails over.
+    assert set(mb.message_failures([], ["a", "b"], 2)) == {"a", "b"}
+    # ...but not when something in the run did land.
+    assert mb.message_failures([{"id": "a", "ok": True}], ["a", "b"], 1) == {}
+    row = mb.failover_row("crash", bad["crash"])
+    assert row["from"] == "gmail" and row["to"] == "outlook" and row["reason"] == bad["crash"]
+
+
+def test_a_draft_in_outlook_is_never_redrafted_in_gmail():
+    g = [{"id": "a", "ok": True, "ts": "2026-10-05T09:00:00"}]
+    skip = mb.skip_rows_for_gmail({"a", "b"}, g, "2026-10-05T10:00:00")
+    assert [r["id"] for r in skip] == ["b"] and skip[0]["ok"] and skip[0]["mailbox"] == "outlook"
+    rows = g + skip
+    assert mb.landed_ids(rows) == {"a", "b"}           # the Gmail drafter skips b
+    assert mb.landed_ids(rows, "gmail") == {"a"}       # but b is not a Gmail draft
+    assert mb.drafted_today(rows, "2026-10-05") == 1   # nor counted against Gmail's cap
+    keep, elsewhere = mb.exclude_drafted_elsewhere([{"id": "a"}, {"id": "c"}], {"a"})
+    assert [e["id"] for e in keep] == ["c"] and elsewhere == ["a"]
+
+
+def test_the_daily_cap_counts_only_todays_landed_drafts():
+    rows = ([{"id": f"t{i}", "ok": True, "ts": f"2026-10-05T0{i % 9}:00:00"} for i in range(15)]
+            + [{"id": "y", "ok": True, "ts": "2026-10-04T09:00:00"},
+               {"id": "f", "ok": False, "ts": "2026-10-05T09:00:00"},
+               {"id": "d", "ok": True, "ts": "2026-10-05T09:00:00",
+                "reason": "already present in Drafts folder"}])
+    assert mb.drafted_today(rows, "2026-10-05") == 15
+    assert mb.cap_remaining(rows, "2026-10-05") == mb.DAILY_CAP - 15
+    assert mb.cap_remaining(rows * 2, "2026-10-05", cap=10) == 0
+
+
+def test_one_banker_emailed_from_both_mailboxes_is_one_first_touch():
+    import mail_sync as ms  # noqa: PLC0415
+    book = {"jane.doe@bank.com": "jane-doe"}
+    gmail_thread = {"th": "g1", "subject": "Rates question", "msgs": [
+        {"from": "kenneth.lionel73@gmail.com", "name": "Kenneth", "date": "2026-10-06",
+         "to": ["jane.doe@bank.com"], "body": "gmail body"}]}
+    export = {"messages": [
+        {"id": "o1", "subject": "Rates question", "sender": "kenneth.lionel@student.shu.edu",
+         "recipients": ["Jane.Doe@bank.com"], "sentDateTime": "2026-10-05T14:00:00Z",
+         "summary": "first 255 chars only"},
+        {"id": "o2", "subject": "Re: Rates question", "sender": "jane.doe@bank.com",
+         "recipients": ["kenneth.lionel@student.shu.edu"], "receivedDateTime": "2026-10-07T09:00:00Z",
+         "body": "Happy to chat"}]}
+    g, o = {}, {}
+    ms.absorb(gmail_thread, book, g, mailbox="gmail")
+    for t in mb.outlook_threads(export):
+        ms.absorb(t, book, o, mailbox="outlook")
+    merged = mb.merge_hits(g, o)
+    assert list(merged) == ["jane-doe"]                # keyed on the SLUG, not the address
+    c = merged["jane-doe"]
+    first = mb.first_touch(c)
+    assert first["mailbox"] == "outlook" and first["date"] == "2026-10-05"
+    assert first["body"] == ""                          # a summary is never frozen as the body
+    assert mb.double_first_touch(c) == ["gmail", "outlook"]
+    assert c["replies"] and c["replies"][0]["mailbox"] == "outlook"
+    rep = ms.apply(merged, write=False)                 # report only: nothing written
+    assert rep["double"] == [("jane-doe", ["gmail", "outlook"])]
+    # No contact file in the test, so it lands in `missing` -- exactly once.
+    assert rep["missing"] == ["jane-doe"] and rep["stamped"] == []
+
+
+def test_the_outlook_alias_upn_counts_as_mine():
+    assert mb.all_mine()["lionelke@shu.edu"] == "outlook"
+    assert "kenneth.lionel@student.shu.edu" in mb.addresses("outlook")
+
+
+def test_the_cdp_drafter_has_no_send_path():
+    src = (REPO / "bin" / "network" / "mailbox_cdp.py").read_text(encoding="utf-8")
+    code = "\n".join(l for l in src.splitlines() if not l.lstrip().startswith("#"))
+    assert ".click()" not in code and 'aria-label^="Send' not in code
+    assert "Input.dispatchKeyEvent" in code and '"s", "KeyS"' in code   # Ctrl+S = save, only
+
+
+def _st_line_with_stubs(tmp, gate_result, probe):
+    """Import st_line with OUTBOX in a temp dir and every external call recorded."""
+    import importlib  # noqa: PLC0415
+    import st_line as st  # noqa: PLC0415
+    st = importlib.reload(st)
+    st.OUTBOX = tmp
+    calls = {"gate": 0, "outlook": [], "gmail_drafter": 0}
+
+    def fake_gate(src, dry=False):
+        calls["gate"] += 1
+        return gate_result
+    st.gate_queue = fake_gate
+    st.mailbox_cdp.probe_gmail = lambda: probe
+
+    def fake_outlook(src, limit, dry, lane="s-and-t", only=None):
+        calls["outlook"].append(only)
+        return {"todo": only or ["a"], "unverified": [], "in_gmail": [], "already": [],
+                "cap_room": 20, "landed": [], "failed": []}
+    st.mailbox_cdp.draft_outlook = fake_outlook
+
+    class _P:
+        returncode, stdout, stderr = 0, "", ""
+
+    def fake_run(*a, **k):
+        calls["gmail_drafter"] += 1
+        return _P()
+    st.subprocess.run = fake_run
+    st.CDP_SCRIPT = Path(__file__)                      # "exists"
+    st._log_failover = lambda rows: calls.setdefault("log", []).extend(rows)
+    return st, calls
+
+
+def _tmp_queue():
+    import tempfile  # noqa: PLC0415
+    d = Path(tempfile.mkdtemp(prefix="two-mailbox-"))
+    (d / "st-emails.json").write_text(json.dumps({"lane": "s-and-t", "emails": [
+        {"id": "a", "to": "a@x.com", "subject": "s", "body": "b", "email_status": "verified"}]}),
+        encoding="utf-8")
+    return d
+
+
+def test_gate_parity_both_stages_run_the_same_gate_once():
+    try:
+        import openpyxl  # noqa: F401,PLC0415
+    except ImportError:
+        print("    (skipped: st_line needs openpyxl -- run under py -3)")
+        return
+    ok = {"kept": [{"id": "a"}], "dropped": [], "rows": {}}
+    good = {"cdp": True, "title": "Inbox - kenneth.lionel73@gmail.com", "text": ""}
+    import subprocess as _sp  # noqa: PLC0415
+    real_run = _sp.run
+    try:
+        st, calls = _st_line_with_stubs(_tmp_queue(), ok, good)
+        st.stage_outlook(False, 5, reasons={})
+        assert calls["gate"] == 1 and len(calls["outlook"]) == 1
+        st, calls = _st_line_with_stubs(_tmp_queue(), ok, good)
+        st.stage_gmail(False, 5)
+        assert calls["gate"] == 1 and calls["gmail_drafter"] == 1 and not calls["outlook"]
+        st, calls = _st_line_with_stubs(_tmp_queue(), ok, good)
+        st.stage_gmail(False, 5, mailbox="outlook")
+        assert calls["gate"] == 1 and len(calls["outlook"]) == 1 and calls["gmail_drafter"] == 0
+        # Nothing clears the gate: NEITHER mailbox gets a draft.
+        none = {"kept": [], "dropped": [{"id": "a"}], "rows": {}}
+        for fn in (lambda s: s.stage_outlook(False, 5, reasons={}),
+                   lambda s: s.stage_gmail(False, 5),
+                   lambda s: s.stage_gmail(False, 5, mailbox="outlook")):
+            st, calls = _st_line_with_stubs(_tmp_queue(), none, good)
+            assert fn(st) == 1
+            assert calls["gmail_drafter"] == 0 and not calls["outlook"]
+    finally:
+        _sp.run = real_run
+
+
+def test_st_line_halts_on_a_limit_and_fails_over_on_a_dead_port():
+    try:
+        import openpyxl  # noqa: F401,PLC0415
+    except ImportError:
+        print("    (skipped: st_line needs openpyxl -- run under py -3)")
+        return
+    ok = {"kept": [{"id": "a"}], "dropped": [], "rows": {}}
+    import subprocess as _sp  # noqa: PLC0415
+    real_run = _sp.run
+    try:
+        st, calls = _st_line_with_stubs(_tmp_queue(), ok, {"cdp": True, "title": "x",
+                                        "text": "You have reached a limit for sending mail"})
+        assert st.stage_gmail(False, 5) == 3
+        assert calls["gmail_drafter"] == 0 and not calls["outlook"]
+        assert all(r.get("halted") and r["to"] == "none" for r in calls["log"])
+        st, calls = _st_line_with_stubs(_tmp_queue(), ok, {"cdp": False})
+        st.stage_gmail(False, 5)
+        assert calls["gmail_drafter"] == 0 and calls["outlook"] == [["a"]]
+        st, calls = _st_line_with_stubs(_tmp_queue(), ok, {"cdp": False})
+        assert st.stage_gmail(False, 5, failover=False) == 2 and not calls["outlook"]
+    finally:
+        _sp.run = real_run
+
+
 def _main():
     fns = [(n, f) for n, f in sorted(globals().items())
            if n.startswith("test_") and callable(f)]

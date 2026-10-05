@@ -60,7 +60,7 @@ sys.path.insert(0, str(HERE))
 import mark_sent  # noqa: E402
 import mark_reply  # noqa: E402
 sys.path.insert(0, str(REPO / "os" / "career" / "outreach"))
-import mailbox as mbx  # noqa: E402
+import mailroute as mbx  # noqa: E402
 
 # Outlook (SHU) Sent is read through the M365 connector, which is Mail.Read
 # only and reachable from a Claude session, not from this script. An OUTCRY
@@ -411,15 +411,27 @@ def main() -> int:
     ap.add_argument("--apply", action="store_true", help="write contact files + ledger")
     ap.add_argument("--days", type=int, default=400, help="Sent window (default 400)")
     ap.add_argument("--json", action="store_true")
+    ap.add_argument("--outlook", action="store_true",
+                    help=f"also read SHU Outlook from {OUTLOOK_EXPORT.name} (connector export)")
+    ap.add_argument("--outlook-only", action="store_true",
+                    help="read only the Outlook export; do not open Gmail")
     a = ap.parse_args()
 
     book = address_book()
-    launched = None if cdp_up() else launch()
-    try:
-        hits = asyncio.run(read_mailbox(a.days, book))
-    finally:
-        if launched:
-            launched.terminate()
+    g_hits: dict[str, dict] = {}
+    if not a.outlook_only:
+        launched = None if cdp_up() else launch()
+        try:
+            g_hits = asyncio.run(read_mailbox(a.days, book))
+        finally:
+            if launched:
+                launched.terminate()
+    o_hits, o_note = {}, ""
+    if a.outlook or a.outlook_only:
+        o_hits, o_note = read_outlook_export(book)
+    # ONE ledger: merged on the contact slug, so a banker emailed from both
+    # addresses is one contact with one first touch (the earliest).
+    hits = mbx.merge_hits(g_hits, o_hits)
 
     rep = apply(hits, a.apply)
     coll = queue_collisions(hits)
@@ -450,7 +462,31 @@ def main() -> int:
               "  py -3 bin/network/mark_reply.py <id> --booked")
     if rep["missing"]:
         print(f"\nIN BOOK BUT NO CONTACT FILE: {', '.join(rep['missing'])}")
+    if o_note:
+        print(f"\nSHU OUTLOOK: {o_note}")
+    if rep["double"]:
+        print(f"\nFIRST TOUCH FROM BOTH MAILBOXES: {len(rep['double'])}  -- the one thing this "
+              "ledger exists to prevent. One first touch recorded (earliest); fix the habit.")
+        for cid, boxes in rep["double"]:
+            print(f"  {cid:<28} {' + '.join(boxes)}")
     return 0
+
+
+def read_outlook_export(book: dict[str, str]) -> tuple[dict, str]:
+    """SHU Outlook hits from the connector export. ({}, why) when it cannot be read."""
+    if not OUTLOOK_EXPORT.exists():
+        return {}, (f"NOT READ -- no {OUTLOOK_EXPORT.name}. In an outcry session: "
+                    "'export SHU Outlook sent for the S&T ledger'.")
+    try:
+        export = json.loads(OUTLOOK_EXPORT.read_text(encoding="utf-8-sig"))
+    except (OSError, json.JSONDecodeError) as exc:
+        return {}, f"NOT READ -- export unreadable ({exc})"
+    hits: dict[str, dict] = {}
+    for t in mbx.outlook_threads(export):
+        absorb(t, book, hits, mailbox="outlook")
+    age = export.get("exported_at", "?")
+    return hits, (f"{len(export.get('messages', []))} messages from export of {age}; "
+                  f"{len(hits)} known contact(s) found")
 
 
 if __name__ == "__main__":

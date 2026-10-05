@@ -156,6 +156,8 @@ def main() -> int:
     ap.add_argument("ids", nargs="+", help="contact file stems, e.g. anthony-russo")
     ap.add_argument("--date", default=dt.date.today().isoformat())
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--mailbox", choices=["gmail", "outlook"], default="gmail",
+                    help="which address it went out of (outlook = SHU). One ledger either way.")
     args = ap.parse_args()
 
     try:
@@ -183,11 +185,12 @@ def main() -> int:
             missing.append(cid + " (no frontmatter)")
             continue
         text, _ = set_field(text, "last_touch", args.date)
+        text, _ = set_field(text, "first_touch_mailbox", args.mailbox)
         text = add_touchpoint(text, args.date)
 
         if not args.dry_run:
             write(path, text, had_bom)
-            register_outcome(cid, path, text, args.date)
+            register_outcome(cid, path, text, args.date, extra={"mailbox": args.mailbox})
         stamped.append(cid)
 
     for cid in stamped:

@@ -86,6 +86,8 @@ def join():
             "level": s.get("level") or o.get("tier") or "?",
             "template": o.get("template") or s.get("template") or "?",
             "address_tier": o.get("address_tier") or "?",
+            # Rows before 2026-10-05 predate the SHU mailbox: all went out of Gmail.
+            "mailbox": o.get("mailbox") or "gmail",
             "mass": s.get("mass"),
             "signal": s.get("signal"),
             "boiler": s.get("boilerplate_share"),
@@ -201,6 +203,10 @@ def main():
 
     rate_table(sent, "level", "REPLY RATE BY LEVEL (all sends)")
     rate_table(sent, "address_tier", "REPLY RATE BY ADDRESS TIER (the deliverability check)")
+    # Outlook takes verified addresses only, so compare mailboxes on verified
+    # sends or the gap is just the address confound again.
+    if pool and len({r["mailbox"] for r in pool}) > 1:
+        rate_table(pool, "mailbox", "REPLY RATE BY MAILBOX (verified addresses only: .edu vs gmail)")
     if pool:
         for r in pool:
             r["mass_band"] = band(r["mass"])

@@ -13,6 +13,7 @@ next command. That is the whole design.
 
     sourced  --resolve-->  addressed  --draft-->  drafted
              --queue-->    queued     --gmail-->  in-gmail
+                                      --outlook-> in-outlook (SHU, S&T only)
              (Kenneth sends by hand)  --sync-->   sent / replied / bounced
              --learn-->  scored
 
@@ -21,8 +22,12 @@ INTERPRETER: openpyxl lives only under the py launcher on this box.
     py -3 bin/network/st_line.py status
 
 WHAT THIS NEVER DOES:
-  * Never sends. Not one stage puts a message on the wire. `gmail` creates
-    DRAFTS in Kenneth's mailbox and stops.
+  * Never sends. Not one stage puts a message on the wire. `gmail` and
+    `outlook` create DRAFTS in Kenneth's mailbox and stop.
+  * Never fails over on a sending limit. A Gmail limit/abuse banner HALTS both
+    mailboxes (os/career/outreach/mailroute.py, rule 4). Failover to SHU Outlook
+    is for transport faults only, takes verified addresses only, and each
+    mailbox is capped at 20 drafts a day.
   * Never writes a constructed address into `email:`. Patterns are a separate,
     labelled tier and they are hypotheses (see email_patterns.py).
   * Never automates LinkedIn. CLAUDE.md 6, account risk, not negotiable.
@@ -63,6 +68,7 @@ CDP_DIR = Path(r"C:\Users\lionelke\browser-use-agent")
 CDP_SCRIPT = CDP_DIR / "cdp_draft_batch.py"
 CDP_PYTHON = CDP_DIR / ".venv" / "Scripts" / "python.exe"
 GMAIL_PROFILE = "kenneth-lionel73"
+MAILBOX_GMAIL_DRY = "(dry run) kenneth.lionel73@gmail.com"
 
 STAGES = ["sourced", "drafted", "queued", "in-gmail", "sent", "replied"]
 
@@ -245,6 +251,7 @@ def stage_queue(dry: bool, include_pattern: bool = False) -> dict:
         })
     payload = {
         "generated": dt.datetime.now().isoformat(timespec="seconds"),
+        "lane": "s-and-t",
         "signature": (
             "Kenneth Lionel\n"
             "Seton Hall University | Stillman School of Business\n"
@@ -286,22 +293,129 @@ def gate_queue(src, dry=False):
     return gate.run(src, dry=dry)
 
 
-def stage_gmail(dry: bool, limit: int, gate: bool = True) -> int:
-    """Hand the queue to the CDP drafter. Creates DRAFTS only."""
-    src = OUTBOX / "st-emails.json"
-    if not src.exists():
-        print("No st-emails.json. Run `queue` first.")
-        return 1
-    if not CDP_SCRIPT.exists():
-        print(f"CDP drafter missing: {CDP_SCRIPT}")
-        return 1
+sys.path.insert(0, str(LAB))
+import mailroute as mbx  # noqa: E402
+import mailbox_cdp  # noqa: E402
+
+FAILOVER_LOG = OUTBOX / "mailbox-failover.jsonl"
+
+
+def _log_failover(rows: list[dict]) -> None:
+    if not rows:
+        return
+    OUTBOX.mkdir(parents=True, exist_ok=True)
+    with FAILOVER_LOG.open("a", encoding="utf-8") as f:
+        for r in rows:
+            f.write(json.dumps(r, ensure_ascii=False) + "\n")
+
+
+def _gated(src: Path, dry: bool, gate: bool) -> bool:
+    """The ONE gate both mailboxes pass through. False = nothing may be drafted."""
     if gate:
         res = gate_queue(src, dry)
         if res is not None and not res["kept"]:
             print("Nothing cleared the outreach gate. No draft created.")
-            return 1
+            return False
     else:
         print("  [gate] BYPASSED by --no-gate. Every queued message will be drafted.")
+    return True
+
+
+def stage_outlook(dry: bool, limit: int, gate: bool = True, only: list[str] | None = None,
+                  reasons: dict[str, str] | None = None, gated: bool = False) -> int:
+    """Draft the gated queue into SHU Outlook. S&T only, verified addresses only."""
+    src = OUTBOX / "st-emails.json"
+    if not src.exists():
+        print("No st-emails.json. Run `queue` first.")
+        return 1
+    if not gated and not _gated(src, dry, gate):
+        return 1
+    try:
+        rep = mailbox_cdp.draft_outlook(src, limit, dry, only=only)
+    except mbx.LaneRefused as exc:
+        print(f"  [outlook] REFUSED: {exc}")
+        return 2
+    if reasons is not None and not dry:
+        _log_failover([mbx.failover_row(cid, reasons.get(cid, "manual --mailbox outlook"))
+                       for cid in rep["todo"]] +
+                      [{**mbx.failover_row(cid, reasons.get(cid, "manual --mailbox outlook"), to="none"),
+                        "refused": "pattern address -- outlook takes verified only"}
+                       for cid in rep["unverified"]])
+    print(f"OUTLOOK ({mbx.MAILBOXES['outlook']['address']})  cap room today: {rep['cap_room']}"
+          + ("  (dry run)" if dry else ""))
+    print(f"  to draft     : {len(rep['todo'])}  {', '.join(rep['todo'][:12])}")
+    if rep["unverified"]:
+        print(f"  HELD (guessed address, never via SHU): {len(rep['unverified'])}")
+    if rep["in_gmail"]:
+        print(f"  skipped, already drafted in Gmail: {len(rep['in_gmail'])}")
+    if rep.get("error") == "cdp-unreachable":
+        print("\n  SHU Chrome is not up on :9223. Start it (sign-in is yours):\n  "
+              + mailbox_cdp.chrome_line("outlook"))
+        return 2
+    if dry:
+        return 0
+    for r in rep["failed"]:
+        print(f"  FAILED {r['id']}: {r.get('save') or r.get('error') or r.get('reason')}")
+    n = sum(set_field(CONTACTS / f"{r['id']}.md", "outlook_draft_at", TODAY)
+            for r in rep["landed"] if (CONTACTS / f"{r['id']}.md").exists())
+    print(f"  landed {len(rep['landed'])}; stamped outlook_draft_at on {n} contact file(s)."
+          + ("" if rep.get("reconciled") else "  (Drafts folder NOT reconciled -- check it by eye)"))
+    return 0 if rep["landed"] or not rep["todo"] else 1
+
+
+def stage_gmail(dry: bool, limit: int, gate: bool = True, mailbox: str = "gmail",
+                failover: bool = True) -> int:
+    """Hand the queue to the CDP drafter. Creates DRAFTS only.
+
+    `--mailbox outlook` sends the whole batch to SHU Outlook instead. Otherwise a
+    read-only probe of the Gmail window decides: a sending-limit banner HALTS
+    (nothing drafted anywhere), a transport fault fails over, anything else
+    drafts in Gmail, and per-message hard failures afterwards fail over singly.
+    """
+    src = OUTBOX / "st-emails.json"
+    if not src.exists():
+        print("No st-emails.json. Run `queue` first.")
+        return 1
+    if mailbox == "outlook":
+        return stage_outlook(dry, limit, gate, reasons={})
+    if not CDP_SCRIPT.exists():
+        print(f"CDP drafter missing: {CDP_SCRIPT}")
+        return 1
+    if not _gated(src, dry, gate):
+        return 1
+    queue = json.loads(src.read_text(encoding="utf-8-sig")).get("emails", [])
+    g_rows = mailbox_cdp.read_receipt(mailbox_cdp.gmail_receipt(src))
+    o_landed = mbx.landed_ids(mailbox_cdp.read_receipt(mailbox_cdp.outlook_receipt(src)))
+    pending = [e["id"] for e in queue
+               if e["id"] not in mbx.landed_ids(g_rows) and e["id"] not in o_landed]
+    limit = min(limit, mbx.cap_remaining(g_rows, TODAY))
+    print(f"  [cap] gmail drafts today {mbx.drafted_today(g_rows, TODAY)}/{mbx.DAILY_CAP}; "
+          f"this run limit {limit}")
+    skip = mbx.skip_rows_for_gmail(o_landed & {e["id"] for e in queue}, g_rows,
+                                   dt.datetime.now().strftime("%Y-%m-%dT%H:%M:%S"))
+    if skip and not dry:
+        with mailbox_cdp.gmail_receipt(src).open("a", encoding="utf-8") as rf:
+            for r in skip:
+                rf.write(json.dumps(r) + "\n")
+    if skip:
+        print(f"  {len(skip)} already drafted in SHU Outlook; marked so the Gmail drafter skips them.")
+    if limit <= 0:
+        print("  Daily Gmail draft cap reached. Nothing drafted.")
+        return 0
+    probe = {"cdp": True, "title": MAILBOX_GMAIL_DRY, "text": ""} if dry else mailbox_cdp.probe_gmail()
+    action, why = mbx.preflight(probe)
+    if action == mbx.HALT:
+        print(f"\n  HALT: {why}.\n  The Gmail account is flagged. Nothing is drafted in either "
+              "mailbox. Fix the batch (verified addresses, distinct copy) before resuming.")
+        _log_failover([{**mbx.failover_row(cid, why, to="none"), "halted": True}
+                       for cid in pending[:limit]])
+        return 3
+    if action == mbx.FAILOVER:
+        print(f"  [failover] Gmail unusable: {why}")
+        if not failover:
+            return 2
+        return stage_outlook(dry, limit, gate, only=pending[:limit],
+                             reasons={c: why for c in pending[:limit]}, gated=True)
     cmd = [str(CDP_PYTHON), str(CDP_SCRIPT), "--emails", str(src),
            "--profile", GMAIL_PROFILE, "--limit", str(limit)]
     if dry:
@@ -309,24 +423,30 @@ def stage_gmail(dry: bool, limit: int, gate: bool = True) -> int:
         return 0
     print("Launching CDP drafter. Chrome must be running with the "
           f"{GMAIL_PROFILE} profile on port 9222 (the script will tell you if not).")
-    rc = subprocess.call(cmd)
+    started = dt.datetime.now().strftime("%Y-%m-%dT%H:%M:%S")
+    proc = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace")
+    rc, out = proc.returncode, (proc.stdout or "") + (proc.stderr or "")
+    print(out.rstrip())
     # Stamp from the RECEIPT, which the drafter reconciles against the Drafts
     # folder itself. Stamping from the exit code would re-import the exact bug
     # that made the first run claim 8/8 with 2 on disk.
     receipt = src.with_suffix(".receipt.jsonl")
     if receipt.exists():
-        state: dict[str, bool] = {}
-        for line in receipt.read_text(encoding="utf-8").splitlines():
-            if line.strip():
-                try:
-                    r = json.loads(line)
-                    state[r["id"]] = bool(r.get("ok"))
-                except (json.JSONDecodeError, KeyError):
-                    pass
+        # Only GMAIL-drafted rows: skip markers for SHU drafts are not Gmail drafts.
+        landed = mbx.landed_ids(mailbox_cdp.read_receipt(receipt), "gmail")
         n = sum(set_field(CONTACTS / f"{cid}.md", "gmail_draft_at", TODAY)
-                for cid, ok in state.items()
-                if ok and (CONTACTS / f"{cid}.md").exists())
+                for cid in landed if (CONTACTS / f"{cid}.md").exists())
         print(f"Stamped gmail_draft_at on {n} contact file(s).")
+    rows = [r for r in mailbox_cdp.read_receipt(receipt)
+            if str(r.get("ts", "")) >= started and r.get("mailbox", "gmail") == "gmail"]
+    if mbx.run_hit_limit(rows, out):
+        print("\n  HALT: the Gmail run surfaced a sending limit. Nothing fails over to SHU.")
+        return 3
+    ran = list(dict.fromkeys([r["id"] for r in rows if "id" in r] + pending[:limit]))
+    bad = mbx.message_failures(rows, ran, rc)
+    if bad and failover:
+        print(f"\n  [failover] {len(bad)} hard Gmail failure(s) -> SHU Outlook")
+        stage_outlook(False, len(bad), gate, only=list(bad), reasons=bad, gated=True)
     return rc
 
 
@@ -429,13 +549,18 @@ def cmd_learn() -> None:
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("stage", choices=["status", "resolve", "draft", "queue",
-                                      "gmail", "sync", "learn"])
+                                      "gmail", "outlook", "sync", "learn"])
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--limit", type=int, default=25)
     ap.add_argument("--include-pattern", action="store_true",
                     help="queue guessed (email_pattern) addresses too")
     ap.add_argument("--no-gate", action="store_true",
                     help="skip the outreach gate on `gmail` (says so loudly)")
+    ap.add_argument("--mailbox", choices=["gmail", "outlook"], default="gmail",
+                    help="`gmail --mailbox outlook` drafts the batch in SHU Outlook "
+                         "(S&T only, verified addresses only)")
+    ap.add_argument("--no-failover", action="store_true",
+                    help="never move a Gmail transport failure to SHU Outlook")
     a = ap.parse_args()
 
     if a.stage == "status":
@@ -476,11 +601,16 @@ def main() -> int:
             print(f"\n  HELD ({len(r['held'])}) -- guessed address, not queued. "
                   "Confirm the address (set `email:`) or pass --include-pattern.")
     elif a.stage == "gmail":
-        return stage_gmail(a.dry_run, a.limit, gate=not a.no_gate)
+        return stage_gmail(a.dry_run, a.limit, gate=not a.no_gate, mailbox=a.mailbox,
+                           failover=not a.no_failover)
+    elif a.stage == "outlook":
+        return stage_outlook(a.dry_run, a.limit, gate=not a.no_gate, reasons={})
     elif a.stage == "sync":
         # Reads Gmail Sent + replies + bounces back into the ledger. Writes
         # unless --dry-run, mirroring every other stage here.
-        cmd = [sys.executable, str(HERE / "mail_sync.py")]
+        # Both mailboxes into ONE ledger, deduped on the contact slug: Gmail over
+        # CDP, SHU Outlook from the connector export (mail_sync --outlook).
+        cmd = [sys.executable, str(HERE / "mail_sync.py"), "--outlook"]
         return subprocess.call(cmd if a.dry_run else cmd + ["--apply"])
     elif a.stage == "learn":
         cmd_learn()
