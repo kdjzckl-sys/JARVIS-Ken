@@ -119,6 +119,7 @@ thing he said. The conversion is a 15-minute call in a named week, asked in the
 ## Touchpoints
 
 - 2026-09-04 — Sourced by extro from his first-party NYLIM profile page. All five gate fields pass; title is "Managing Director" on the page (a search snippet said "Director" — discarded). LinkedIn note written, 273 characters by `len()`, staged 2026-09-18, `Prerequisites: NONE`, `Hook expiry: NONE`. No contact made.
+- 2026-10-05 — First-party email retrieval pass (OUTCRY brief): NOTHING FOUND for this person; email: stays empty, email_pattern unchanged and still unverified. EDGAR 0. First.Last@mackayshields.com confirmed (Young.Lee@, Dohyun.cha@; 2020, 2023 filings).
 
 ## Notes
 

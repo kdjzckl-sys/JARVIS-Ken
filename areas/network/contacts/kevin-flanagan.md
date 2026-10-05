@@ -107,6 +107,7 @@ the parser correctly refused to guess which text goes out.)*
 - 2026-09-30 — Currency check (daily pass): UNVERIFIABLE, possible TITLE DRIFT. wisdomtree.com returned 403 to a direct fetch. A search summary of his WisdomTree contributor page reads 'Head of Investment and Fixed Income Strategy', broader than this file's 'Head of Fixed Income Strategy' (from a 2025 outlook page). Draft does not state his title, so it holds; do not add one without a first-party read.
 
 - 2026-08-08 — Sourced from WisdomTree's 2025 Economic & Market Outlook authors page (title stated verbatim). LinkedIn profile confirmed from a direct search result. Morgan Stanley career (30 years, MD, Chief Fixed Income Strategist) confirmed from LinkedIn profile description returned in the same search. Draft written, staged 2026-09-17. No contact yet.
+- 2026-10-05 — First-party email retrieval pass (OUTCRY brief): NOTHING FOUND for this person; email: stays empty, email_pattern unchanged and still unverified. EDGAR 0; contributor pages no email. WisdomTree uses TWO schemas on one page (jzaloom@/nramsammy@ flast for media; Jeremy.Campbell@ for the IR head), so kflanagan@ is not safely 'high confidence'.
 
 ## Notes
 

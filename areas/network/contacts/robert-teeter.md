@@ -105,6 +105,7 @@ The CRM has no Silvercrest contact. One door, this is it.
 ## Touchpoints
 
 - 2026-08-15 — Sourced from silvercrestgroup.com/team/robert-r-teeter/ and silvercrestgroup.com/economic-review-august-2026/. All five gate fields pass. Channel confirmed from search results (LinkedIn URL alongside name and title). Draft written and staged 2026-11-24. No contact made.
+- 2026-10-05 — First-party email retrieval pass (OUTCRY brief): NOTHING FOUND for this person; email: stays empty, email_pattern unchanged and still unverified. EDGAR (incl. 2026-09-25 485APOS naming him as PM, no email) and silvercrestgroup.com/team/robert-r-teeter (no email). flast@silvercrestgroup.com re-confirmed current via rhough@ in a 2026-03-16 SAMG 8-K.
 
 ## Draft - first touch (volume batch, 2026-09-28)
 

@@ -126,6 +126,7 @@ earlier than 2027-02-08, and only with a real trigger.
 ## Touchpoints
 
 - 2026-09-05 — Sourced by extro from the Virtus affiliate page (first-party to the firm's parent, retrieved today). All five gate fields pass. Office location not printed and deliberately not asserted. LinkedIn note drafted, 293 characters by `len()`, staged 2026-10-08. `Prerequisites: NONE`, `Hook expiry: NONE`. No contact made.
+- 2026-10-05 — First-party email retrieval pass (OUTCRY brief): NOTHING FOUND for this person; email: stays empty, email_pattern unchanged and still unverified. EDGAR 497Ks (2023, 2025) name him co-PM, no email; bio page no email. mergerfund.com confirmed current via obfuscated jharris-stern@mergerfund.com on the live contact page. stan@ is collision-prone, treat as especially weak.
 
 ## Notes
 

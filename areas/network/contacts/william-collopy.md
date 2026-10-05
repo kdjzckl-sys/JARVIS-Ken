@@ -79,6 +79,7 @@ written, unsent drafts against 0 lifetime sends** (`les-00003`, `les-00007`).
 
 ## Touchpoints
 - 2026-09-15 — Sourced from Royce's own bio page. Nothing sent.
+- 2026-10-05 — First-party email retrieval pass (OUTCRY brief): NOTHING FOUND for this person; email: stays empty, email_pattern unchanged and still unverified. EDGAR 0 relevant; not on the royceinvest.com investment-team page, so his CURRENT EMPLOYMENT AT ROYCE IS NOT FIRST-PARTY CONFIRMED. flast@royceinvest.com confirmed via blavion@/jdenneen@ (2024-05-14 filing).
 
 ## Notes
 Angle held for the eventual draft: the three years he spent on the Allianz

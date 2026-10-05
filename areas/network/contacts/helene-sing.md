@@ -93,3 +93,5 @@ Does transformation there die at the model, the process, or the audit trail? Mat
 
 **Gate:** cleared `os/career/outreach` on 2026-09-22 as part of a 35-message batch (mean boilerplate share 5.1%).
 
+## Touchpoints
+- 2026-10-05 — First-party email retrieval pass (OUTCRY brief): NOTHING FOUND for this person; email: stays empty, email_pattern unchanged and still unverified. EDGAR name/address/surname 0; no first-party page found. JPM two-schema, two-domain caution applies.

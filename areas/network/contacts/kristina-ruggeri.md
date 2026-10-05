@@ -213,6 +213,7 @@ what she actually said, not the queued one above.
 - 2026-09-30 — **CURRENCY CHECK: STILL-CURRENT, and the FILE was wrong, not the world.** `argusresearch.com/AboutUs/OurPeople.aspx` retrieved 2026-09-30 prints verbatim: 'Kristina covers Industrial stocks for Argus. She is also the Portfolio Manager for the Argus High-Yield and Mid-Cap theme portfolios.' This file's own gate table already quoted that text, yet the 09-11 pass struck the PM half as unsupported. `role:` restored. The draft does not use the PM title and sends as written.
 
 - 2026-08-05 — Sourced by extro from Argus Research's own People page (seat, both portfolio mandates, tenure, prior employer, credentials, all verbatim). **Gated on channel. No contact.**
+- 2026-10-05 — First-party email retrieval pass (OUTCRY brief): NOTHING FOUND for this person; email: stays empty, email_pattern unchanged and still unverified. Argus OurPeople bio confirms her, no email; EDGAR 0. flast@argusresearch.com (akelleher@, 2021 filing). Login-gated reports not used.
 
 ## ⚠ CORRECTION 2026-08-06 — she is NOT peer-tier, and this file said she was
 

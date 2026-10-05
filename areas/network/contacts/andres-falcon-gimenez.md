@@ -126,6 +126,7 @@ Brook is the conversion, not another question.
 - 2026-09-30 — Currency check (daily pass): STILL-CURRENT. bellehaven.com/team: 'Associate Analyst, Credit Research'; FINRA BrokerCheck public API CRD 7805247 Active at Belle Haven. Draft sends as written.
 
 - 2026-09-02 — Sourced by extro from Belle Haven's own team page (bio inline; seat verbatim) and contact page (address). All five gate fields pass. LinkedIn note written, 255 characters by `len()`, staged 2026-09-04, `Prerequisites: NONE`, `Hook expiry: NONE`. No contact made.
+- 2026-10-05 — First-party email retrieval pass (OUTCRY brief): NOTHING FOUND for this person; email: stays empty, email_pattern unchanged and still unverified. Team page confirms seat, no email. NO named-person bellehaven.com address exists on any first-party page (only service@/preclear@/compliance@); the lastname+initial schema traces to broker snippets and is inadmissible, so gimeneza@ is a guess, not a pattern.
 
 ## Notes
 

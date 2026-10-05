@@ -82,6 +82,7 @@ more in 2027 than he is today.
 - 2026-07-28 — Sourced by extro from PGIM's official investment-professional bio. No contact yet.
 - 2026-08-06 — **Seat re-verified, UNCHANGED.** `pgim.com/us/en/individual/about-us/biographies/investments/michael-gormally` retrieved; bio reads verbatim *"Michael Gormally is an Executive Director and portfolio manager and trader for PGIM Credit's U.S. High Yield Bond Team"* (joined 2014, prior BNY Mellon credit analyst). **The draft asserts what this page says, out loud, to the person the page is about — so this was the highest-consequence page-state claim in the CRM, and it holds.** No "as of" date is published, so re-verify again before any 2027 touch.
 - 2026-08-17 — **Seat re-verified UNCHANGED, pre-send (today's scheduled first touch).** `pgim.com/us/en/individual/about-us/biographies/investments/michael-gormally` fetched. Bio reads verbatim: **"Credit Executive Director and Portfolio Manager and Trader"** — exact match to file's recorded seat. Hook expiry declared "page-state, no date" — this fetch is the check. Draft stands: 292 ch, channel LinkedIn, `Prerequisites to send: NONE`. Kenneth can send today.
+- 2026-10-05 — First-party email retrieval pass (OUTCRY brief): NOTHING FOUND for this person; email: stays empty, email_pattern unchanged and still unverified. EDGAR fund docs name him as PM, no email. pgim.com is JS-only / 403 to fetch; firstname.lastname@pgim.com media contacts seen only in search snippets, not first-party confirmed.
 
 ## Draft — first touch (LinkedIn connection note, send 2026-08-17)
 

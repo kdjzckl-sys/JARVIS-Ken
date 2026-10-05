@@ -147,6 +147,7 @@ second question.
 ## Touchpoints
 
 - 2026-09-08 — Sourced by extro. Author bio line, post title, publication date and the funding-condition quote all retrieved first-hand from the Liberty Street Economics post; the page was fetched and the bio line read verbatim rather than taken from a relay. All five gate fields pass. Channel resolved to LinkedIn; no email published, none constructed. Draft staged 2026-09-16. No contact made.
+- 2026-10-05 — First-party email retrieval pass (OUTCRY brief): NOTHING FOUND for this person; email: stays empty, email_pattern unchanged and still unverified. LSE byline and author page use 'Jeff' (/authorship/jeffrey-garofano/ does not exist); no email. NY Fed first.last seen only on Research Group authors, not Markets Group. Jeff vs Jeffrey local part still unresolved.
 
 ## Notes
 

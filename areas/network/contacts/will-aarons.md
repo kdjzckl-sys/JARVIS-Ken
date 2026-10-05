@@ -81,6 +81,7 @@ exact year he is recruiting into full-time seats.
 ## Touchpoints
 
 - 2026-08-06 — Sourced by extro from the Liberty Street Economics post (author bio line verbatim, publication date, and the tariff pass-through finding). No contact yet.
+- 2026-10-05 — First-party email retrieval pass (OUTCRY brief): NOTHING FOUND for this person; email: stays empty, email_pattern unchanged and still unverified. LSE author page /authorship/will-aarons/ (3 posts 2026), no email. Will vs William local part still unresolved; NY Fed first.last seen on Research staff reports.
 
 ## Draft — first touch (LinkedIn connection note, send 2026-09-29)
 

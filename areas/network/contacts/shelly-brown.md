@@ -137,6 +137,7 @@ is not a current page, and a conference bio is neither* — after the Brian Stee
 - 2026-08-02 — Sourced from MIAX's first-party leadership pages; Princeton NJ HQ
   and November-2025 title confirmed. Entered gated, no draft, by design — the
   STANY path is worth more than a cold note. No contact made.
+- 2026-10-05 — First-party email retrieval pass (OUTCRY brief): NOTHING FOUND for this person; email: stays empty, email_pattern unchanged and still unverified. EDGAR address 0; S-1/A and 2025-11-10 release give only investor.relations@/media@miaxglobal.com; CFTC MIAX Futures filings signed by others. flast@miaxglobal.com confirmed via jkrause@ (CFTC filings 2026-06 to 2026-09).
 
 ## Draft - first touch (volume batch, 2026-09-28)
 

@@ -68,6 +68,16 @@ USER_UNKNOWN = re.compile(r"550|user unknown|address not found|does not exist|"
                           r"no such user|mailbox unavailable|recipient (?:address )?rejected|"
                           r"5\.1\.1", re.I)
 
+# First names that are usually a short form of another (Nasdaq prints nick.
+# beside nicholas.; extro 2026-10-05: Jeff vs Jeffrey, Will vs William).
+SHORT_FORMS = {"jeff", "will", "bill", "bob", "rob", "robby", "mike", "chris", "dave", "tom",
+               "jim", "joe", "dan", "danny", "matt", "nick", "alex", "sam", "ben", "tony",
+               "steve", "kate", "katie", "liz", "beth", "jen", "jenny", "andy", "greg", "ed",
+               "ted", "ken", "rick", "rich", "ron", "don", "pat", "tim", "jon", "josh", "zach",
+               "fred", "frank", "gabe", "jake", "max", "nate", "pete", "phil", "ray", "russ",
+               "stan", "vince", "abby", "becky", "cathy", "chrissy", "debbie", "maggie",
+               "meg", "sue", "vicky", "ally", "nikki", "tommy", "johnny", "jack"}
+
 MIN_CONFIRM = 3
 UNEXPLAINED_MAX = 0.25
 
@@ -88,7 +98,13 @@ def front(path: Path) -> dict:
     return out
 
 
+def clean_name(name: str) -> str:
+    """Drop role text: 'Lee McEntire (Investors)' -> 'Lee McEntire'."""
+    return re.sub(r"\s*[\(\[][^)\]]*[\)\]]", "", name or "").split(",")[0].strip()
+
+
 def name_parts(name: str) -> tuple[str, str, str]:
+    name = clean_name(name)
     toks = [re.sub(r"[^a-z]", "", w.lower()) for w in re.findall(r"[A-Za-z'-]+", name or "")]
     toks = [t for t in toks if t and t not in SUFFIXES]
     if len(toks) < 2:
@@ -124,11 +140,19 @@ def explain(local: str, name: str) -> str:
 
 def is_simple(name: str) -> bool:
     """Names that patterns get right. Mirrors email_patterns.py's refusal list."""
-    raw = re.findall(r"[A-Za-z'-]+", name or "")
-    raw = [w for w in raw if w.lower().strip(".") not in SUFFIXES]
-    if len(raw) != 2:
+    # A bracketed second name ('Vina (Tailor) Reddy') is a maiden/preferred
+    # name: which one the mailbox uses is unknowable. Middle names are fine --
+    # a first.last schema ignores them, and a first.m.last schema would show up
+    # in the domain's observed schemas and mark it mixed.
+    if re.search(r"[\(\[\"]", name or ""):
         return False
-    first, last = raw
+    raw = re.findall(r"[A-Za-z'-]+", name or "")
+    raw = [w for w in raw if w.lower().strip(".") not in SUFFIXES and len(w.strip(".")) > 1]
+    if len(raw) < 2:
+        return False
+    first, last = raw[0], raw[-1]
+    if first.lower() in SHORT_FORMS:
+        return False                      # Jeff vs Jeffrey: the mailbox could be either
     return "-" not in last and "'" not in last and len(last) >= 5
 
 

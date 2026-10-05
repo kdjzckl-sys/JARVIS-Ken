@@ -164,3 +164,4 @@ reintroduces it, fix the spreadsheet, not this file.**
 
 ## Touchpoints
 - 2026-09-30 — Currency check (daily pass): STILL-CURRENT. FINRA BrokerCheck public API: CRD 4544260, Active, J.P. Morgan Securities LLC.
+- 2026-10-05 — First-party email retrieval pass (OUTCRY brief): NOTHING FOUND for this person; email: stays empty, email_pattern unchanged and still unverified. EDGAR 0. NAME COLLISION: web results are a different Joseph Bracco (EVP Global Head of Sales, MIAX, ex-BATS/Cantor). Confirm this file's person is not him before any outreach. JPM two-schema, two-domain caution applies.

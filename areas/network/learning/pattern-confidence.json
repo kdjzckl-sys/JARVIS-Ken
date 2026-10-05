@@ -1,5 +1,5 @@
 {
- "generated": "2026-10-05T16:16:26",
+ "generated": "2026-10-05T17:07:36",
  "rules": {
   "min_confirm": 3,
   "unexplained_max": 0.25
@@ -92,9 +92,11 @@
    "why": "1 observation(s)"
   },
   "argusresearch.com": {
-   "schemas": {},
+   "schemas": {
+    "flast": 1
+   },
    "unexplained": [],
-   "observed": 0,
+   "observed": 1,
    "pattern_contacts": [
     {
      "id": "kristina-ruggeri",
@@ -109,7 +111,7 @@
    "bounced": [],
    "replied": [],
    "verdict": "thin",
-   "why": "0 observation(s)"
+   "why": "1 observation(s)"
   },
   "barclays.com": {
    "schemas": {},
@@ -152,7 +154,7 @@
      "id": "andres-falcon-gimenez",
      "name": "Andres Falcon Gimenez",
      "address": "gimeneza@bellehaven.com",
-     "simple_name": false,
+     "simple_name": true,
      "network": "s-and-t",
      "priority": "high",
      "has_verified_email": false
@@ -205,9 +207,11 @@
    "why": "1 observation(s)"
   },
   "blackrock.com": {
-   "schemas": {},
+   "schemas": {
+    "first.last": 7
+   },
    "unexplained": [],
-   "observed": 0,
+   "observed": 7,
    "pattern_contacts": [
     {
      "id": "vina-reddy",
@@ -221,8 +225,8 @@
    ],
    "bounced": [],
    "replied": [],
-   "verdict": "thin",
-   "why": "0 observation(s)"
+   "verdict": "confirmed",
+   "why": "7 observed, all first.last"
   },
   "blackstone.com": {
    "schemas": {},
@@ -233,7 +237,7 @@
      "id": "ben-steiner",
      "name": "Ben Steiner",
      "address": "ben.steiner@blackstone.com",
-     "simple_name": true,
+     "simple_name": false,
      "network": "s-and-t",
      "priority": "medium",
      "has_verified_email": false
@@ -255,14 +259,16 @@
   },
   "blaylockvan.com": {
    "schemas": {},
-   "unexplained": [],
-   "observed": 0,
+   "unexplained": [
+    "opayne@blaylockvan.com (Blaylock Van**: brv-llc.com vs blaylockvan.com; firm-format-evidence.md)"
+   ],
+   "observed": 1,
    "pattern_contacts": [
     {
      "id": "oceane-payne",
      "name": "Océane Payne",
      "address": "opayne@blaylockvan.com",
-     "simple_name": false,
+     "simple_name": true,
      "network": "s-and-t",
      "priority": "medium",
      "has_verified_email": false
@@ -271,7 +277,7 @@
    "bounced": [],
    "replied": [],
    "verdict": "thin",
-   "why": "0 observation(s)"
+   "why": "1 observation(s)"
   },
   "bloomberg.net": {
    "schemas": {},
@@ -294,9 +300,11 @@
    "why": "0 observation(s)"
   },
   "bofa.com": {
-   "schemas": {},
+   "schemas": {
+    "first.last": 3
+   },
    "unexplained": [],
-   "observed": 0,
+   "observed": 3,
    "pattern_contacts": [
     {
      "id": "alison-kruse",
@@ -310,8 +318,8 @@
    ],
    "bounced": [],
    "replied": [],
-   "verdict": "thin",
-   "why": "0 observation(s)"
+   "verdict": "confirmed",
+   "why": "3 observed, all first.last"
   },
   "bolivarhrconsulting.com": {
    "schemas": {
@@ -354,7 +362,7 @@
      "id": "amy-reichard",
      "name": "Amy Elizabeth Reichard",
      "address": "amy.reichard@broadridge.com",
-     "simple_name": false,
+     "simple_name": true,
      "network": "s-and-t",
      "priority": "medium",
      "has_verified_email": false
@@ -364,6 +372,18 @@
    "replied": [],
    "verdict": "thin",
    "why": "0 observation(s)"
+  },
+  "brv-llc.com": {
+   "schemas": {
+    "flast": 2
+   },
+   "unexplained": [],
+   "observed": 2,
+   "pattern_contacts": [],
+   "bounced": [],
+   "replied": [],
+   "verdict": "thin",
+   "why": "2 observation(s)"
   },
   "castleoaklp.com": {
    "schemas": {
@@ -483,9 +503,13 @@
    "why": "1 observation(s)"
   },
   "comptroller.nyc.gov": {
-   "schemas": {},
-   "unexplained": [],
-   "observed": 0,
+   "schemas": {
+    "flast": 2
+   },
+   "unexplained": [
+    "binjesk@comptroller.nyc.gov (Bre Injeski; firm-format-evidence.md)"
+   ],
+   "observed": 3,
    "pattern_contacts": [
     {
      "id": "aliyah-sahqani",
@@ -544,8 +568,8 @@
    ],
    "bounced": [],
    "replied": [],
-   "verdict": "thin",
-   "why": "0 observation(s)"
+   "verdict": "mixed",
+   "why": "1/3 observed addresses not derivable from the name"
   },
   "corespaces.com": {
    "schemas": {},
@@ -556,7 +580,7 @@
      "id": "juan-sebastian-agudelo",
      "name": "Juan Sebastian Agudelo",
      "address": "jagudelo@corespaces.com",
-     "simple_name": false,
+     "simple_name": true,
      "network": "s-and-t",
      "priority": "medium",
      "has_verified_email": false
@@ -892,7 +916,7 @@
      "id": "mike-colonnese",
      "name": "Mike Colonnese",
      "address": "mcolonnese@hcwco.com",
-     "simple_name": true,
+     "simple_name": false,
      "network": "s-and-t",
      "priority": "medium",
      "has_verified_email": false
@@ -1031,10 +1055,31 @@
    "verdict": "thin",
    "why": "0 observation(s)"
   },
-  "jpmorgan.com": {
-   "schemas": {},
+  "jpmchase.com": {
+   "schemas": {
+    "first.last": 2
+   },
    "unexplained": [],
-   "observed": 0,
+   "observed": 2,
+   "pattern_contacts": [],
+   "bounced": [],
+   "replied": [],
+   "verdict": "thin",
+   "why": "2 observation(s)"
+  },
+  "jpmorgan.com": {
+   "schemas": {
+    "first.last": 3
+   },
+   "unexplained": [
+    "first.last@jpmorgan.com (Two schemas on one domain.** first.last@ (Melchiorre, Sorensen, Compertore) AND first.middleinitial.last@ (Dewal, Little, Goetschius, Fong, O'Neal). **Two domains as well:** Kent Weber (MD) is @jpmchase.com in the same filing where his JPMAM colleagues are @jpmorgan.com; the corporate press contact is @jpmchase.com.; firm-format-evidence.md)",
+    "jaden.j.oneal@jpmorgan.com (Jaden O'Neal (Associate); firm-format-evidence.md)",
+    "stephanie.y.little@jpmorgan.com (Stephanie Little; https://www.sec.gov/Archives/edgar/data/740260/000110465924025713/tm246101d5_ex1-1.htm)",
+    "sanjeet.s.dewal@jpmorgan.com (Sanjeet Dewal; firm-format-evidence.md)",
+    "allyson.l.goetschius@jpmorgan.com (Allyson Goetschius; https://www.sec.gov/Archives/edgar/data/1823587/000143774926001099/ex_906370.htm)",
+    "janice.r.fong@jpmorgan.com (Janice Fong; firm-format-evidence.md)"
+   ],
+   "observed": 9,
    "pattern_contacts": [
     {
      "id": "aadi-thayyar",
@@ -1112,7 +1157,7 @@
      "id": "katie-mullen",
      "name": "Katie Mullen",
      "address": "katie.mullen@jpmorgan.com",
-     "simple_name": true,
+     "simple_name": false,
      "network": "s-and-t",
      "priority": "high",
      "has_verified_email": false
@@ -1144,8 +1189,8 @@
     }
    ],
    "replied": [],
-   "verdict": "thin",
-   "why": "0 observation(s)"
+   "verdict": "mixed",
+   "why": "6/9 observed addresses not derivable from the name"
   },
   "kcl.ac.uk": {
    "schemas": {},
@@ -1209,7 +1254,7 @@
      "id": "jack-ortner",
      "name": "Jack Ortner",
      "address": "jack.ortner@lazard.com",
-     "simple_name": true,
+     "simple_name": false,
      "network": "s-and-t",
      "priority": "high",
      "has_verified_email": false
@@ -1291,9 +1336,11 @@
    "why": "1 observation(s)"
   },
   "mackayshields.com": {
-   "schemas": {},
+   "schemas": {
+    "first.last": 2
+   },
    "unexplained": [],
-   "observed": 0,
+   "observed": 2,
    "pattern_contacts": [
     {
      "id": "michael-perilli",
@@ -1308,7 +1355,7 @@
    "bounced": [],
    "replied": [],
    "verdict": "thin",
-   "why": "0 observation(s)"
+   "why": "2 observation(s)"
   },
   "macroriskadvisors.com": {
    "schemas": {},
@@ -1319,7 +1366,7 @@
      "id": "dean-curnutt",
      "name": "Dean Carl Curnutt",
      "address": "dean@macroriskadvisors.com",
-     "simple_name": false,
+     "simple_name": true,
      "network": "s-and-t",
      "priority": "high",
      "has_verified_email": false
@@ -1367,9 +1414,13 @@
    "why": "1 observation(s)"
   },
   "mergerfund.com": {
-   "schemas": {},
-   "unexplained": [],
-   "observed": 0,
+   "schemas": {
+    "flast": 2
+   },
+   "unexplained": [
+    "jharris-stern@mergerfund.com (Jody Harris-Stern; https://www.westchestercapitalmanagement.com/contact-us)"
+   ],
+   "observed": 3,
    "pattern_contacts": [
     {
      "id": "steven-tan",
@@ -1383,13 +1434,15 @@
    ],
    "bounced": [],
    "replied": [],
-   "verdict": "thin",
-   "why": "0 observation(s)"
+   "verdict": "mixed",
+   "why": "1/3 observed addresses not derivable from the name"
   },
   "miaxglobal.com": {
-   "schemas": {},
+   "schemas": {
+    "flast": 1
+   },
    "unexplained": [],
-   "observed": 0,
+   "observed": 1,
    "pattern_contacts": [
     {
      "id": "shelly-brown",
@@ -1404,7 +1457,7 @@
    "bounced": [],
    "replied": [],
    "verdict": "thin",
-   "why": "0 observation(s)"
+   "why": "1 observation(s)"
   },
   "midcapadvisors.com": {
    "schemas": {
@@ -1439,7 +1492,7 @@
      "id": "ryan-moran",
      "name": "Ryan P Moran",
      "address": "ryan@mischlerfinancial.com",
-     "simple_name": false,
+     "simple_name": true,
      "network": "s-and-t",
      "priority": "medium",
      "has_verified_email": false
@@ -1471,7 +1524,7 @@
      "id": "cheryl-glory",
      "name": "Cheryl Lynn Glory",
      "address": "cheryl.glory@morganstanley.com",
-     "simple_name": false,
+     "simple_name": true,
      "network": "s-and-t",
      "priority": "high",
      "has_verified_email": false
@@ -1527,15 +1580,17 @@
    "why": "1 observation(s)"
   },
   "nasdaq.com": {
-   "schemas": {},
+   "schemas": {
+    "first.last": 2
+   },
    "unexplained": [],
-   "observed": 0,
+   "observed": 2,
    "pattern_contacts": [
     {
      "id": "phil-mackintosh",
      "name": "Phil Mackintosh",
      "address": "phil.mackintosh@nasdaq.com",
-     "simple_name": true,
+     "simple_name": false,
      "network": "s-and-t",
      "priority": "high",
      "has_verified_email": false
@@ -1544,7 +1599,7 @@
    "bounced": [],
    "replied": [],
    "verdict": "thin",
-   "why": "0 observation(s)"
+   "why": "2 observation(s)"
   },
   "natural.com": {
    "schemas": {
@@ -1583,10 +1638,10 @@
    "why": "1 observation(s)"
   },
   "newarkrbp.org": {
-   "schemas": {},
-   "unexplained": [
-    "fnixon@newarkrbp.org (Ferlanda Fox Nixon, Esq.; contact file)"
-   ],
+   "schemas": {
+    "flast": 1
+   },
+   "unexplained": [],
    "observed": 1,
    "pattern_contacts": [],
    "bounced": [],
@@ -1603,7 +1658,7 @@
      "id": "amrita-tiwari",
      "name": "Amrita G. Tiwari, CFA",
      "address": "amrita_tiwari@newyorklife.com",
-     "simple_name": false,
+     "simple_name": true,
      "network": "s-and-t",
      "priority": "medium",
      "has_verified_email": false
@@ -1715,7 +1770,7 @@
      "id": "samir-patel",
      "name": "Samir Popatlal Patel",
      "address": "samir.patel@nomura.com",
-     "simple_name": false,
+     "simple_name": true,
      "network": "s-and-t",
      "priority": "medium",
      "has_verified_email": false
@@ -1735,7 +1790,7 @@
      "id": "stephen-liberatore",
      "name": "Stephen M. Liberatore, CFA",
      "address": "stephen.liberatore@nuveen.com",
-     "simple_name": false,
+     "simple_name": true,
      "network": "s-and-t",
      "priority": "high",
      "has_verified_email": false
@@ -1768,10 +1823,12 @@
   },
   "ny.frb.org": {
    "schemas": {
-    "first.last": 1
+    "first.last": 5
    },
-   "unexplained": [],
-   "observed": 1,
+   "unexplained": [
+    "ellen.correia.golay@ny.frb.org (Ellen Correia Golay; firm-format-evidence.md)"
+   ],
+   "observed": 6,
    "pattern_contacts": [
     {
      "id": "beck-pierce",
@@ -1795,7 +1852,7 @@
      "id": "jeff-garofano",
      "name": "Jeff Garofano",
      "address": "jeff.garofano@ny.frb.org",
-     "simple_name": true,
+     "simple_name": false,
      "network": "s-and-t",
      "priority": "high",
      "has_verified_email": false
@@ -1822,7 +1879,7 @@
      "id": "will-aarons",
      "name": "Will Aarons",
      "address": "william.aarons@ny.frb.org",
-     "simple_name": true,
+     "simple_name": false,
      "network": "s-and-t",
      "priority": "high",
      "has_verified_email": false
@@ -1830,8 +1887,8 @@
    ],
    "bounced": [],
    "replied": [],
-   "verdict": "thin",
-   "why": "1 observation(s)"
+   "verdict": "confirmed",
+   "why": "6 observed, all first.last"
   },
   "octalysisgroup.com": {
    "schemas": {},
@@ -1855,10 +1912,10 @@
   },
   "palcap.com": {
    "schemas": {
-    "flast": 1
+    "flast": 5
    },
    "unexplained": [],
-   "observed": 1,
+   "observed": 5,
    "pattern_contacts": [
     {
      "id": "michael-chizmar",
@@ -1872,8 +1929,8 @@
    ],
    "bounced": [],
    "replied": [],
-   "verdict": "thin",
-   "why": "1 observation(s)"
+   "verdict": "confirmed",
+   "why": "5 observed, all flast"
   },
   "payrio.co": {
    "schemas": {
@@ -2015,7 +2072,7 @@
      "id": "dan-davidowitz",
      "name": "Dan Davidowitz",
      "address": "ddavidowitz@polencapital.com",
-     "simple_name": true,
+     "simple_name": false,
      "network": "s-and-t",
      "priority": "medium",
      "has_verified_email": false
@@ -2137,9 +2194,11 @@
    "why": "1/3 observed addresses not derivable from the name"
   },
   "royceinvest.com": {
-   "schemas": {},
+   "schemas": {
+    "flast": 2
+   },
    "unexplained": [],
-   "observed": 0,
+   "observed": 2,
    "pattern_contacts": [
     {
      "id": "emir-erkenkalkan",
@@ -2154,7 +2213,7 @@
      "id": "william-collopy",
      "name": "William M. Collopy",
      "address": "wcollopy@royceinvest.com",
-     "simple_name": false,
+     "simple_name": true,
      "network": "s-and-t",
      "priority": "medium",
      "has_verified_email": false
@@ -2163,7 +2222,7 @@
    "bounced": [],
    "replied": [],
    "verdict": "thin",
-   "why": "0 observation(s)"
+   "why": "2 observation(s)"
   },
   "rrbb.com": {
    "schemas": {
@@ -2198,15 +2257,19 @@
    "why": "0 observation(s)"
   },
   "santander.us": {
-   "schemas": {},
-   "unexplained": [],
-   "observed": 0,
+   "schemas": {
+    "first.last": 4
+   },
+   "unexplained": [
+    "sancapsyndicate@santander.us ((desk mailboxes, not people); firm-format-evidence.md)"
+   ],
+   "observed": 5,
    "pattern_contacts": [
     {
      "id": "chris-bracco",
      "name": "Christopher T. Bracco",
      "address": "christopher.bracco@santander.us",
-     "simple_name": false,
+     "simple_name": true,
      "network": "s-and-t",
      "priority": "high",
      "has_verified_email": false
@@ -2215,7 +2278,7 @@
      "id": "david-bradley",
      "name": "David William Bradley",
      "address": "david.bradley@santander.us",
-     "simple_name": false,
+     "simple_name": true,
      "network": "s-and-t",
      "priority": "high",
      "has_verified_email": false
@@ -2224,7 +2287,7 @@
      "id": "gareth-davies",
      "name": "Gareth John Davies",
      "address": "gareth.davies@santander.us",
-     "simple_name": false,
+     "simple_name": true,
      "network": "s-and-t",
      "priority": "high",
      "has_verified_email": false
@@ -2242,7 +2305,7 @@
      "id": "molly-kramer",
      "name": "Molly Deale Kramer",
      "address": "molly.kramer@santander.us",
-     "simple_name": false,
+     "simple_name": true,
      "network": "s-and-t",
      "priority": "high",
      "has_verified_email": false
@@ -2251,7 +2314,7 @@
      "id": "richard-zobkiw",
      "name": "Richard Nicholas Zobkiw, Jr.",
      "address": "richard.zobkiw@santander.us",
-     "simple_name": false,
+     "simple_name": true,
      "network": "s-and-t",
      "priority": "high",
      "has_verified_email": false
@@ -2260,7 +2323,7 @@
      "id": "robert-torres",
      "name": "Robert Frank Torres",
      "address": "robert.torres@santander.us",
-     "simple_name": false,
+     "simple_name": true,
      "network": "s-and-t",
      "priority": "medium",
      "has_verified_email": false
@@ -2269,7 +2332,7 @@
      "id": "ryan-mcneilly",
      "name": "Ryan Nuno McNeilly",
      "address": "ryan.mcneilly@santander.us",
-     "simple_name": false,
+     "simple_name": true,
      "network": "s-and-t",
      "priority": "high",
      "has_verified_email": false
@@ -2277,8 +2340,8 @@
    ],
    "bounced": [],
    "replied": [],
-   "verdict": "thin",
-   "why": "0 observation(s)"
+   "verdict": "confirmed",
+   "why": "5 observed, all first.last"
   },
   "saphyre.com": {
    "schemas": {},
@@ -2353,9 +2416,11 @@
    "why": "0 observation(s)"
   },
   "sidoti.com": {
-   "schemas": {},
+   "schemas": {
+    "flast": 1
+   },
    "unexplained": [],
-   "observed": 0,
+   "observed": 1,
    "pattern_contacts": [
     {
      "id": "jason-philosophos",
@@ -2370,7 +2435,7 @@
    "bounced": [],
    "replied": [],
    "verdict": "thin",
-   "why": "0 observation(s)"
+   "why": "1 observation(s)"
   },
   "sifma.org": {
    "schemas": {},
@@ -2381,7 +2446,7 @@
      "id": "katie-kolchin",
      "name": "Katie Kolchin, CFA",
      "address": "kkolchin@sifma.org",
-     "simple_name": true,
+     "simple_name": false,
      "network": "s-and-t",
      "priority": "high",
      "has_verified_email": false
@@ -2425,9 +2490,13 @@
    "why": "1 observation(s)"
   },
   "silvercrestgroup.com": {
-   "schemas": {},
-   "unexplained": [],
-   "observed": 0,
+   "schemas": {
+    "flast": 1
+   },
+   "unexplained": [
+    "dcampbell@silvercrestgroup.com (SAMG DEFA14A (EDGAR); firm-format-evidence.md)"
+   ],
+   "observed": 2,
    "pattern_contacts": [
     {
      "id": "lila-barker",
@@ -2442,7 +2511,7 @@
      "id": "robert-teeter",
      "name": "Robert R. Teeter",
      "address": "rteeter@silvercrestgroup.com",
-     "simple_name": false,
+     "simple_name": true,
      "network": "s-and-t",
      "priority": "high",
      "has_verified_email": false
@@ -2450,8 +2519,8 @@
    ],
    "bounced": [],
    "replied": [],
-   "verdict": "thin",
-   "why": "0 observation(s)"
+   "verdict": "mixed",
+   "why": "1/2 observed addresses not derivable from the name"
   },
   "simonquickadvisors.com": {
    "schemas": {},
@@ -2602,9 +2671,11 @@
    "why": "3 observed, all flast"
   },
   "tdsecurities.com": {
-   "schemas": {},
+   "schemas": {
+    "first.last": 2
+   },
    "unexplained": [],
-   "observed": 0,
+   "observed": 2,
    "pattern_contacts": [
     {
      "id": "reid-noch",
@@ -2619,7 +2690,7 @@
    "bounced": [],
    "replied": [],
    "verdict": "thin",
-   "why": "0 observation(s)"
+   "why": "2 observation(s)"
   },
   "themistrading.com": {
    "schemas": {
@@ -2813,7 +2884,7 @@
      "id": "lauren-steiner",
      "name": "Lauren Marissa Steiner",
      "address": "lauren.steiner@us.hsbc.com",
-     "simple_name": false,
+     "simple_name": true,
      "network": "s-and-t",
      "priority": "high",
      "has_verified_email": false
@@ -2960,9 +3031,12 @@
    "why": "1 observation(s)"
   },
   "wisdomtree.com": {
-   "schemas": {},
+   "schemas": {
+    "flast": 2,
+    "first.last": 1
+   },
    "unexplained": [],
-   "observed": 0,
+   "observed": 3,
    "pattern_contacts": [
     {
      "id": "kevin-flanagan",
@@ -2976,8 +3050,8 @@
    ],
    "bounced": [],
    "replied": [],
-   "verdict": "thin",
-   "why": "0 observation(s)"
+   "verdict": "mixed",
+   "why": "schemas flastx2, first.lastx1"
   },
   "zacks.com": {
    "schemas": {

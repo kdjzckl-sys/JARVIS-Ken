@@ -140,6 +140,7 @@ reports the aggregate and the tails but not the median.
 ## Touchpoints
 
 - 2026-09-08 — Sourced by extro. The post was **fetched and read directly by extro**, not relayed: the author bio line, the 2026-09-02 date, the 64%/56% figures and the equal-numbers composition finding were each read verbatim off the retrieved page. All five gate fields pass. **Entered BLOCKED behind `owen-engbretson.md` by design** — a complete, sendable record with no queue slot, so that releasing it later is a decision rather than a research task. No date set, no draft queued, no contact made.
+- 2026-10-05 — First-party email retrieval pass (OUTCRY brief): NOTHING FOUND for this person; email: stays empty, email_pattern unchanged and still unverified. Coauthor on LSE post 2026-09-02 (no email); no staff report or author page. NY Fed Research staff reports print first.last@ny.frb.org (Crump, Keister, Fleming, Shachar): pattern strong, never observed for her.
 
 ## Notes
 

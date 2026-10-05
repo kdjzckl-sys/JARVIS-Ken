@@ -74,6 +74,7 @@ Channel is also **unretrieved** for him. Opening this file does not skip that st
 - 2026-08-09 — Sourced from the same first-party masthead as `aliyah-sahqani.md`.
   All five gate fields pass. **Entered gated on one-door-per-house; no draft.** No
   contact made.
+- 2026-10-05 — First-party email retrieval pass (OUTCRY brief): NOTHING FOUND for this person; email: stays empty, email_pattern unchanged and still unverified. Staff credits in NYBTN No.115/116 confirm role; only the shared NYbytheNumbers@comptroller.nyc.gov is printed. Comptroller flast confirmed (tcullen@, devers@, press release 2026-09-04); possible 6-char surname truncation (binjesk@, tayodel@), irrelevant for 'corson'.
 
 ## Draft - first touch (volume batch, 2026-09-28)
 

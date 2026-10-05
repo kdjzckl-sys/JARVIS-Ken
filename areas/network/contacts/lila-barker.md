@@ -91,6 +91,7 @@ None while gated. `s-and-t` 4 to 8 weeks once a channel exists.
 ## Touchpoints
 
 - 2026-08-19 — Sourced by extro from the Silvercrest team roster. Name, firm and verbatim title confirmed first-party. **Entered gated on `retrieved-channel`; no draft. No contact made.**
+- 2026-10-05 — First-party email retrieval pass (OUTCRY brief): NOTHING FOUND for this person; email: stays empty, email_pattern unchanged and still unverified. EDGAR 'Lila Barker' 0; the only lbarker@ hit is an unrelated SanDisk person. Team page shows title, no email. flast@silvercrestgroup.com re-confirmed current (rhough@, 2026-03-16 8-K).
 
 ## Notes
 

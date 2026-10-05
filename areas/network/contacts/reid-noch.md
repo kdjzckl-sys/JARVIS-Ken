@@ -153,6 +153,7 @@ said, and do **not** convert the reply into a meeting ask on the spot.
 - 2026-09-30 — Currency check (daily pass): STILL-CURRENT. FINRA BrokerCheck public API: CRD 6675503, Active, TD Securities (USA) LLC. Rule 611 hook still live: SIFMA filed comments on the rescission proposal 2026-08-17, so it is not yet adopted. Do not send the same day as the Kolchin rewrite (same topic).
 
 - 2026-08-31 — Sourced by extro. **Title corrected at sourcing:** a relayed sweep reported "Vice President of U.S. Equity Market Structure" from trade press and a LinkedIn caption; TD Securities' own Bid Out page, fetched directly the same day, says **"Vice President, Sales & Trading."** First-party string recorded, secondary string rejected — and the market-structure title on that page belongs to the *host*, Peter Haynes, not to Noch. Draft written, staged 2026-09-14. No contact made.
+- 2026-10-05 — First-party email retrieval pass (OUTCRY brief): NOTHING FOUND for this person; email: stays empty, email_pattern unchanged and still unverified. EDGAR 'Reid Noch' 0. first.last@tdsecurities.com confirmed (Limpert 2026-02-20, Sabnis 2025-06-06).
 
 ## Notes
 

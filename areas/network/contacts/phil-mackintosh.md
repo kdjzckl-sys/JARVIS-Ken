@@ -87,6 +87,7 @@ to the cheapest possible request.
 
 - 2026-07-31 — Sourced by extro. Title cross-verified on three independent first-party organisational pages. No contact yet.
 - 2026-08-06 — **Seat re-verified, UNCHANGED — but the newsletter was RENAMED.** Title verbatim: **"Senior Vice President, Nasdaq Chief Economist"**; the column still runs weekly under his byline (most recent retrieved: 2026-07-23). **_Market Makers_ is now _The Print_** — Nasdaq's own page says *"The Print, formerly Market Makers."* Why-them field corrected. **Also un-quarantined the 2026 Intern's Guide series** (2026-07-09 and 2026-07-23, both his byline) — the hook this file had been explicitly waiting on. `nasdaq.com` times out under normal fetching and needs a headless browser, which is why two prior passes failed to retrieve it.
+- 2026-10-05 — First-party email retrieval pass (OUTCRY brief): NOTHING FOUND for this person; email: stays empty, email_pattern unchanged and still unverified. EDGAR 0; nasdaq.com author page timed out. Firstname.Lastname@Nasdaq.com reconfirmed (David.Lurie@, Ato.Garrett@, Nasdaq release 2025-09-29).
 
 ## Draft — first touch (LinkedIn connection note, send 2026-09-08)
 

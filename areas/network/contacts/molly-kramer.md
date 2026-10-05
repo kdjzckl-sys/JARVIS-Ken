@@ -250,3 +250,6 @@ I'm not asking for a meeting; a sentence back would be generous.
 
 Kenneth
 ```
+
+## Touchpoints
+- 2026-10-05 — First-party email retrieval pass (OUTCRY brief): NOTHING FOUND for this person; email: stays empty, email_pattern unchanged and still unverified. EDGAR: she signs SanCap SPAC underwriting letters as ED (latest 2026-08-14, https://www.sec.gov/Archives/edgar/data/2123955/000121390026090210/ea030178901ex1-1.htm) but notices route to co-signer ryan.kelley@santander.us; no address for her. Domain settled: SanCap staff mail is santander.us, first.last.

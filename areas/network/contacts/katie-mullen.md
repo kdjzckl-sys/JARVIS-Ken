@@ -90,6 +90,7 @@ follow-up maximum, then park for a term.
 ## Touchpoints
 
 - 2026-09-11 — Sourced by extro. Seat verified on the **employer's own bio page** plus two independent corroborating sources, all three retrieved today. All five gate fields pass. **No channel published anywhere — `blocked_by: retrieved-channel`, with an explicit unblock condition and a review date of 2026-09-29, and `next_touch` set to that date so this file cannot go invisible.** No draft written; a draft without a channel is inventory, not progress. No contact made.
+- 2026-10-05 — First-party email retrieval pass (OUTCRY brief): NOTHING FOUND for this person; email: stays empty, email_pattern unchanged and still unverified. EDGAR address 0 (name hits are a different Katie Mullen). JPMAM bio page carries no email. JPM two-schema, two-domain caution applies.
 
 ## Notes
 

@@ -100,6 +100,7 @@ Not applicable.
 ## Touchpoints
 
 - 2026-09-10 — Sourced by extro from the Society of Quantitative Analysts' own board roster, retrieved and read as raw HTML this pass. Why-them independently strengthened from NYU Courant's publication listing (2014 Kolm/Tutuncu/Fabozzi paper), retrieved the same pass. **Entered gated on single-source title, SQA-board sequencing, and co-authorship correlation with `petter-kolm.md`; no draft, no send date.** No contact made.
+- 2026-10-05 — First-party email retrieval pass (OUTCRY brief): NOTHING FOUND for this person; email: stays empty, email_pattern unchanged and still unverified. Only retrieved address is reha@cmu.edu (math.cmu.edu/~reha/contact.html, undated): FORMER employer, not current, not recorded in email:. No point72.com personal address could be re-confirmed on any fetched first-party doc this pass (prior basis cites three; not re-verified).
 
 ## Notes
 

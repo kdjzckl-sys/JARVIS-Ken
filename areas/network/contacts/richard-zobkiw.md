@@ -172,3 +172,6 @@ I'm studying Math Finance at Seton Hall, a sophomore. From inside, what actually
 
 Kenneth
 ```
+
+## Touchpoints
+- 2026-10-05 — First-party email retrieval pass (OUTCRY brief): NOTHING FOUND for this person; email: stays empty, email_pattern unchanged and still unverified. EDGAR 'Zobkiw' 263 hits (he signs DCM pricing/underwriting agreements as ED, 2023-2026) but notice lines use only the desk mailbox DCMAmericas@santander.us. Domain settled: santander.us (sancap.com 0 hits).

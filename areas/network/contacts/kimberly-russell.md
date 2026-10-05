@@ -102,6 +102,7 @@ replies, the second touch is another question, not an ask. The ask lives in 2027
 ## Touchpoints
 - 2026-09-30 — **CURRENCY CHECK: STILL-CURRENT seat, STALE SELF-DESCRIPTION fixed.** FINRA BrokerCheck CRD 5366638, Active, State Street Global Advisors Funds Distributors, LLC (New York). The draft called Kenneth a 'freshman' (wrong since September) and spent characters on a sprinter/lacrosse clause (hobby hooks: 0/27 in the S&T hook-yield read). Now 'Seton Hall sophomore, math finance.' Note is 252 chars. FIX Americas 10-29 hook still live.
 - 2026-08-26 — Sourced. Seat re-retrieved first-party by extro on the conference's own speaker page; event date confirmed independently against the event page and its schema.org `startDate`. Channel unresolved and deliberately not inferred. Staged 2026-09-29. No contact made.
+- 2026-10-05 — First-party email retrieval pass (OUTCRY brief): NOTHING FOUND for this person; email: stays empty, email_pattern unchanged and still unverified. ssga.com bio no email; EDGAR 0. Only role mailboxes seen on statestreet.com; named-person flast samples (mkingsley@, ewarfield@) are snippet leads only (Business Wire 403). krussell@ has no first-party named sample.
 
 ## Draft — first touch (LinkedIn connection note, send 2026-09-29)
 

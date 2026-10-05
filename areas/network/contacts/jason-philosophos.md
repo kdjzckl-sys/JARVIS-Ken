@@ -127,6 +127,7 @@ another question in the thread.
 - 2026-09-30 — Currency check (daily pass): STILL-CURRENT. FINRA BrokerCheck public API: CRD 4918904, Active, Sidoti & Company. Draft sends as written.
 
 - 2026-09-05 — Sourced by extro from the firm's own management page (first-party, retrieved today). All five gate fields pass. No email published; channel set to LinkedIn, nothing constructed. LinkedIn connection note drafted, 291 characters by `len()`, staged 2026-09-24. `Prerequisites: NONE`, `Hook expiry: NONE`. No contact made.
+- 2026-10-05 — First-party email retrieval pass (OUTCRY brief): NOTHING FOUND for this person; email: stays empty, email_pattern unchanged and still unverified. sidoti.com/management raw HTML: bio present, no encoded email; /contact decoded 5 cfemail strings, all role/unnamed. flast@sidoti.com (mriddick@ 2022 8-K; hfischer@, Jdebono@ live).
 
 ## Notes
 

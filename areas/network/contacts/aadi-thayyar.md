@@ -98,6 +98,7 @@ If neither is yours, one line pointing me elsewhere is plenty.
 ## Touchpoints
 
 - 2026-09-21 - **First touch SENT** by Kenneth (email, "Loyola College Laila"). Read back from Gmail Sent by `bin/network/mail_sync.py`.
+- 2026-10-05 — First-party email retrieval pass (OUTCRY brief): NOTHING FOUND for this person; email: stays empty, email_pattern unchanged and still unverified. EDGAR address + surname 0 hits; no first-party bio found. JPM shows TWO schemas (first.last and first.middleinitial.last) and TWO domains (jpmorgan.com, jpmchase.com), so the pattern is weaker than 'medium'.
 
 ## 2026-10-01: followup-t1, staged 2026-10-09
 

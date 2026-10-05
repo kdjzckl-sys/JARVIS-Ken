@@ -95,3 +95,4 @@ Would you be willing to speak to them about that gap? Any format, any month. A s
 
 ## Touchpoints
 - 2026-09-30 — Currency check (daily pass): STILL-CURRENT. FINRA BrokerCheck public API: Catherine Clancy CRD 5178166, Active, J.P. Morgan Securities LLC.
+- 2026-10-05 — First-party email retrieval pass (OUTCRY brief): NOTHING FOUND for this person; email: stays empty, email_pattern unchanged and still unverified. EDGAR name/address/surname@jpmorgan.com and @jpmchase.com all 0. JPM two-schema, two-domain caution applies (learning/firm-format-evidence.md).
