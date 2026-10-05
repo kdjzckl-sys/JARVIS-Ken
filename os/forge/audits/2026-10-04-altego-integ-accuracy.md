@@ -204,3 +204,93 @@ Once (a) or (b) lands, audit `/api/llm/*` end to end (prompt injection into ment
 - 2026-10-04 | alt-ego (integ @322b282) | fit_check_submit enum validation bypass (case, unicode, arrays, __proto__/constructor, extra fields, Infinity) | false-positive | all DROPPED or rebuilt from fixed keys; verified with verbatim extraction of cleanProps+fitCheckProps.
 - 2026-10-04 | alt-ego (integ @322b282) | model-read evidence leaking system prompt | false-positive | substring corpus is the user's own answers only; SYSTEM slice dropped (verified). Defs are public in the client anyway.
 ```
+
+## Re-gate b75bb26
+
+**Scope:** `git diff 322b282 b75bb26` on `beta/friends-2026-10-05` (6 files, +60/-16), plus the JARVIS-side `os/altego/beta-launch/fitcheck-readout.mjs`. I made no changes to the repo; `git status` shows only the untracked `index-legacy-2026-07-08.html` that was already there. I ran everything on a `git archive b75bb26` copy in the scratchpad, with `fetch` stubbed. No key and no spend.
+
+### Verdicts
+
+1. **Ship set (both keys OFF): SHIP.** The P1 and both P2s are closed. Three new P3s turned up, all XS and none blocking. Do P3-7 (copy) before friends see the policy if it's cheap.
+2. **Read route under `ARCHETYPE_READ_KEY`: SHIP once the conditions below are met.** The route no longer depends on the shared key. I proved this end to end, not just through PRISM's test.
+3. **`ANTHROPIC_API_KEY`: still BLOCKED.** `server/routes/llm.js` is byte-identical to 322b282 (the diff is 0 lines). The seven signed-out `/api/llm/*` routes still arm on it, with no requireAuth, `ipLimiter` at 30/min/IP, and `sessionLimiter`. This is now its own open item and has nothing to do with the read route.
+
+### What I verified
+
+| Claim | Result |
+|---|---|
+| The read route reads only `ARCHETYPE_READ_KEY` | **Confirmed.** `git grep` at b75bb26: the only reads of `ARCHETYPE_READ_KEY` are archetype-read.js:56 (`readKey()`), the test, render.yaml and .env.example. Nothing falls back to `ANTHROPIC_API_KEY` |
+| `ANTHROPIC_API_KEY` alone does not arm the route | **Confirmed over real HTTP.** With only `ANTHROPIC_API_KEY` set and a signed-in dev user: 200 `{ok:true,available:false}`, 0 model calls. Whitespace-only `ARCHETYPE_READ_KEY`: also off |
+| The outbound header carries the read key | **Confirmed.** With both keys set, `x-api-key` was `"READ-KEY"` (trimmed). The LLM key never reaches this route |
+| PRISM's regression test | `node scripts/test-archetype-read.mjs`: 6/6 plus "P1-1 ok", exit 0. **Mutation-tested:** re-adding an `ANTHROPIC_API_KEY` fallback inside `readKey()` fails it ("P1-1 FAIL ... passed-gate"), and swapping the middleware order back fails it too. The test has teeth. (It also prints a libuv `UV_HANDLE_CLOSING` assertion on Windows at exit after a failure. That's cosmetic.) |
+| The off switch runs before `ipLimiter` (P3-4) | **Confirmed.** 45 keyless requests from one IP all returned 200, with no 429s. The keyless path no longer draws on the shared `/api/llm` IP budget. Once the key is on, the read still shares the `ipLimiter` instance with `/api/llm` (the separate `readIpLimiter` part of the fix wasn't done). That's acceptable while `ANTHROPIC_API_KEY` is off, because nothing else draws on it |
+| Only a dated model id is accepted (P3-6) | **Confirmed.** `claude-haiku-4-5`, `claude-3-5-haiku-latest`, `gpt-4o-20240513`, uppercase, and an id with a trailing newline all fall back to the default. Only `claude-...-YYYYMMDD` is accepted. A shape like `claude-x-latest-20991231` would pass, but that takes an operator typing nonsense into Render, not an attacker |
+| `/api/events/fitcheck` (P2-1) | **Closed.** Still `adminOnly` (that code didn't change). `days` is clamped and bound as `$1`, with no string interpolation, so no SQL injection. **Collision:** `user_id` is `uuid` (0002_events.sql:54), so its text form can never start with `anon:`. `anon_id` is `NOT NULL`, so the coalesce key is never null and anonymous rows can't collapse into one bucket. **Forging `signed_in`:** it is `user_id is not null`, and `user_id` comes only from `softUserId()`, which verifies the bearer with `readSession`. There is no body field for it and no `x-dev-user` on this path. Forging it takes either a session secret or one real Google account per label (latest wins per account). Rotating anonymous `anon_id`s still writes rows, but they arrive as `signed_in:false` and the readout drops them by default |
+| fitcheck-readout.mjs | Tunes on signed-in rows only unless `--include-anon`. It defaults fail-open, though (P3-8) |
+| privacy.html §2/§6 (P2-2) | **Closed for what was claimed.** Pressure items, the secondary archetype, the three fit ratings and the margin ("how close the test's call was") are all now named, and §6 mirrors them. Two small mismatches with the code remain (P3-7) |
+| Open P3s (P3-1, P3-2, P3-3, P3-5) | **Unchanged and not regressed.** The diff doesn't touch the feedback cap (events.js:306-307), `fence()`, the evidence path, or the `r.json()` catch |
+
+### Finding status
+
+| ID | Status |
+|---|---|
+| P1-1 (shared key arms the read) | **CLOSED for the read route** via option (a). What remains, `ANTHROPIC_API_KEY` arming seven unauthenticated `/api/llm/*` routes, is unchanged and stays **OPEN** as a standing item that gates that key. Part (c), the workspace spend cap, is unverifiable from code and stays a condition |
+| P2-1 (forgeable labels) | **CLOSED** (read side). Anonymous writes are still accepted by design; the boundary is the readout's signed-in filter. Residual: P3-8 |
+| P2-2 (privacy drift) | **CLOSED.** Residual: P3-7 |
+| P3-1 server fit-check 200 cap | OPEN (backlog) |
+| P3-2 fence variants | OPEN (backlog) |
+| P3-3 evidence markup / stored-read revalidation | OPEN. Hard condition before any UI renders `evidence` |
+| P3-4 keyless path uses the IP budget | **CLOSED** (order fixed). The separate read IP limiter wasn't done; fine while the LLM key is off |
+| P3-5 non-JSON upstream body in the log | OPEN (backlog) |
+| P3-6 model alias | **CLOSED** |
+
+### New findings (all P3, XS)
+
+#### [P3-7] "Deleted with your account" is only true for notes sent while signed in
+- **Where:** privacy.html:142 (new copy) and :223-224. 0002_events.sql:86 (`feedback.user_id ... on delete cascade`). alt-ego-app.html:11336-11348 (the bearer is attached only when a session exists in localStorage).
+- **What:** The deletion cascade follows `user_id`. A fit-check note sent signed out, or with an expired token (`softUserId` returns null), is stored with `user_id = null` and survives account deletion. The same gap exists for the general feedback panel; the new sentence just states it more confidently. Separately, `fit_check_submit` also stores dilemma confidence (`phil_conf`), birth-time precision (`birth_time`) and the scoring version. The policy names none of them. They're coarse enums, not text, so this is minor.
+- **Fix:** Either change the code so that deletion also runs `delete from public.feedback where user_id is null and anon_id in (select distinct anon_id from public.events where user_id = $1)` before the user row goes, or change the copy to "...is deleted with your account if you were signed in when you sent it." Add "and a few coarse facts about how the test ran (answer length, how sure you were on the dilemmas, whether your birth time was exact)" to §2.
+- **Effort:** XS
+
+#### [P3-8] The readout treats a missing `signed_in` as signed in
+- **Where:** os/altego/beta-launch/fitcheck-readout.mjs:26, `signed: x.signed_in !== false`.
+- **What:** If the readout runs against a server that doesn't have b75bb26 yet (prod today, until this deploys), `signed_in` is undefined. Every row, forged anonymous ones included, then counts as signed in, and the header prints "anonymous 0". The control fails open at exactly the moment the old, unfiltered endpoint is live.
+- **Fix:** `signed: x.signed_in === true`, and if no row carries the field, exit with "server predates gate P2-1, refusing to tune."
+- **Effort:** XS
+
+#### [P3-9] Operator-facing copy still says the read runs on `ANTHROPIC_API_KEY`
+- **Where:** server/server.js:192-193 ("Off (available:false) while ANTHROPIC_API_KEY is empty"). Also `/api/health` `hasKey` (server.js:174) reflects only the LLM key.
+- **What:** This is the comment an operator reads when the read "doesn't turn on". It points them at the one variable that re-opens P1-1. Docs only, but this is how the original shared-switch mistake would come back.
+- **Fix:** Change the comment to `ARCHETYPE_READ_KEY`, and add "never set ANTHROPIC_API_KEY for this route". Leave `hasKey` alone, since it drives client LLM routing.
+- **Effort:** XS
+
+### Observed, not a finding
+
+- `coalesce((props->>'debug')::boolean, false)` would raise a cast error on a row where `props.debug` is a non-boolean string. Writes that come through `fitCheckProps` always store a boolean, and `events_name_created_idx` filters to `fit_check_submit` before the cast runs, so I can't reach it today. If the query is ever widened to other event names (whose `debug` passes through `cleanProps` as any string), switch to `props->>'debug' = 'true'`.
+- Telemetry flushed by `sendBeacon` on page-hide can't carry the bearer (alt-ego-app.html ~4266). A signed-in user's label sent that way lands as `signed_in:false`. This fails safe, since it undercounts real labels and never overcounts forged ones. Check the anonymous/signed-in split after the first 20 labels.
+
+### Updated conditions
+
+**`ARCHETYPE_READ_KEY` going on (read route only):**
+1. Deploy b75bb26 **first.** On the old build the variable does nothing. The obvious "fix" for a read that won't turn on would be to set `ANTHROPIC_API_KEY`, and that is the P1.
+2. Use a separate Anthropic key, ideally in its own workspace, **with a workspace monthly spend limit** (the original P1-1(c)). It is still the only control that survives the per-process counter reset on redeploy or scale-out.
+3. Leave `ANTHROPIC_API_KEY` empty on Render.
+4. Make one keyed smoke call: confirm `claude-haiku-4-5-20251001` is still served and that the tool_use block passes `validate()`. Log token counts only.
+5. Before any UI renders `evidence`, do P3-3 (render with textContent only, and re-validate in `currentModelRead`).
+
+**`ANTHROPIC_API_KEY` going on: BLOCKED** until all of the following are done:
+1. P1-1(b): `requireAuth` on `/api/llm/*` (after `ipLimiter`, before `boundInput`), with `sessionLimiter` re-keyed on `req.auth.sub`.
+2. A workspace spend limit on that key.
+3. An end-to-end audit of `/api/llm/*`: prompt injection into `mentor-chat` with tools, `boundInput` coverage of `messages`, and output handling. None of it is audited yet.
+
+### Re-gate counts
+
+P0 0, P1 0 against this route (the `/api/llm` P1 is still open against `ANTHROPIC_API_KEY`), P2 0, and 3 new P3s on top of the 4 still-open ones. No new Vision topic: P3-7 and P3-8 repeat the 2026-10-04 drift and fail-open classes already logged.
+
+### Ledger lines (for the parent)
+
+```
+- 2026-10-04 | alt-ego (re-gate @b75bb26) | ANTHROPIC_API_KEY shared switch arming /api/archetype/read | fixed | read route now keyed on ARCHETYPE_READ_KEY only; verified over HTTP + mutation-tested regression. /api/llm/* still unauthenticated on ANTHROPIC_API_KEY: remains open, gates that key.
+- 2026-10-04 | alt-ego (re-gate @b75bb26) | fit_check_submit forgeable labels reaching tuning | fixed | readout is distinct-on per person, debug excluded, signed_in from verified bearer; tuning signed-in only. Residual P3: readout script fails open on missing signed_in (fitcheck-readout.mjs:26).
+- 2026-10-04 | alt-ego (re-gate @b75bb26) | privacy.html two-kinds drift | fixed | copy names pressure items, secondary, fit ratings, margin. Residual P3: "deleted with your account" false for notes sent signed-out (feedback cascade keys on user_id).
+```

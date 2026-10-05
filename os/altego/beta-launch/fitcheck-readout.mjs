@@ -23,7 +23,12 @@ const j = await r.json();
 // Server returns one label per person, debug excluded, with signed_in. Anonymous labels can be forged
 // (public events endpoint), so tuning uses signed-in rows only unless --include-anon.
 const INCLUDE_ANON = args.includes('--include-anon');
-const withFlag = (j.labels || []).map(x => ({ p: (typeof x.props === 'string' ? JSON.parse(x.props) : x.props) || {}, signed: x.signed_in !== false }));
+// Gate P3-8: a server older than b75bb26 has no signed_in field; treating "absent" as signed-in would count
+// forged labels as real. Refuse to run instead of guessing.
+if ((j.labels || []).some(x => typeof x.signed_in !== 'boolean')) {
+  console.error('labels carry no signed_in flag: the live server predates b75bb26. Deploy it, then rerun.'); process.exit(3);
+}
+const withFlag = (j.labels || []).map(x => ({ p: (typeof x.props === 'string' ? JSON.parse(x.props) : x.props) || {}, signed: x.signed_in === true }));
 const anonCount = withFlag.filter(x => !x.signed).length;
 const all = withFlag.filter(x => INCLUDE_ANON || x.signed).map(x => x.p);
 const rows = all.filter(p => INCLUDE_DEBUG || !p.debug);
