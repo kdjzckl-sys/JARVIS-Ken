@@ -21,7 +21,8 @@ import { execSync } from 'node:child_process';
 import { createRequire } from 'node:module';
 import { ON, NEUTRAL } from './bank.mjs';
 
-const ROOT = 'C:/Users/lionelke/Downloads/Alt.-Ego-';
+// ALTEGO_ROOT points the bench at a worktree (e.g. C:/Users/lionelke/Downloads/altego-wt/dilemma).
+const ROOT = (process.env.ALTEGO_ROOT || 'C:/Users/lionelke/Downloads/Alt.-Ego-').replace(/\\/g, '/').replace(/\/$/, '');
 const DIR = 'C:/Users/lionelke/Downloads/JARVIS/os/altego/benchmark/';
 const RUNS = DIR + 'runs/';
 const cmd = process.argv[2] || 'run';
