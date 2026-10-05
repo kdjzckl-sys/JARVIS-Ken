@@ -277,3 +277,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [?] 2026-10-02 21:19 -- "I can't get jack shit done. Because I feel like I didn't socialize way too much." (personal reflection; no work action)
 [2026-10-05 12:07] inbox-processor ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\inbox-processor\2026-10-05T12-00-41.log) (turns=10, cost=$1.1737)
 [2026-10-05 12:43] extro ran — JARVIS/wiki/raw/agents/extro/2026-10-05-extro-daily-refire.md (turns=12, cost=$1.1876)
+[2026-10-05 12:53] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-10-05-markets-midday.md (turns=8, cost=$2.4866)
