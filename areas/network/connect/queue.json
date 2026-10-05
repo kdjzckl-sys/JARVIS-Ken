@@ -1,155 +1,155 @@
 {
- "date": "2026-10-04",
- "generated": "2026-10-04T13:31:15",
+ "date": "2026-10-05",
+ "generated": "2026-10-05T12:45:04",
  "moves": [
   {
-   "id": "john-novak",
-   "name": "John Novak",
-   "firm": "Matrix Executions",
-   "role": "Sales Specialist, Matrix Executions",
+   "id": "matthew-a-johnson",
+   "name": "Matthew A. Johnson",
+   "firm": "UBS",
+   "role": "Convertible Bonds Trader — UBS",
    "tier": "analyst",
    "lane": "s-and-t",
    "rung": "known",
    "move": "report_back",
    "do": "Tell them what you did with their advice and what happened. It is the only touch that proves the first one mattered.",
    "owner": "extro",
-   "evidence": "LinkedIn 1st-degree since 2026-03-11. He replied within 20 minutes, asked Kenneth to call him after the close, and they spoke that evening (Kenneth: 'great talking to you'). He sent his email 03-12. Nothing since: Kenneth owes the move.",
+   "evidence": "Kenneth cold-messaged him; they had a conversation on 2026-10-04. He told Kenneth he can reach out with any questions.",
    "hooks": [],
    "gives": [],
    "in_crm": true,
    "open_draft": false
   },
   {
-   "id": "nicholas-nelson",
-   "name": "Nicholas Nelson",
-   "firm": "JPMorgan Chase & Co.",
-   "role": "Senior Associate, JPMorgan Chase & Co. (export title; in his own words a \"financial tech, more support style role\")",
-   "tier": "associate",
-   "lane": "s-and-t",
+   "id": "li:grayson-stier",
+   "name": "Grayson Stier",
+   "firm": "JPMorganChase",
+   "role": "Emerging Talent Intern",
+   "tier": "analyst",
+   "lane": "finance",
    "rung": "known",
    "move": "report_back",
    "do": "Tell them what you did with their advice and what happened. It is the only touch that proves the first one mattered.",
    "owner": "extro",
-   "evidence": "LinkedIn 1st-degree. Kenneth cold-opened 2026-03-05; Nicholas replied 2026-03-26, agreed a call for Tuesday 2026-03-31 after 7pm, switched to phone at Kenneth's request, CALLED KENNETH at 23:01 that night and asked him to call back. No callback on record.",
+   "evidence": "LinkedIn 1st-degree since 17 Jun 2026; REPLIED (3 msgs)",
    "hooks": [],
-   "gives": [
-    "tempo"
-   ],
-   "in_crm": true,
-   "open_draft": false
-  },
-  {
-   "id": "danielle-zanzalari",
-   "name": "Danielle Zanzalari, Ph.D.",
-   "firm": "Seton Hall University — Stillman School of Business, Department of Economics and Legal Studies",
-   "role": "Assistant Professor of Economics — Department of Economics and Legal Studies, Seton Hall University",
-   "tier": "faculty",
-   "lane": "faculty",
-   "rung": "intro",
-   "move": "ask_for_intro",
-   "do": "Ask the person you know there for a named, double-opt-in intro. Nothing cold.",
-   "owner": "extro",
-   "evidence": "knows: mark-schild",
-   "hooks": [],
-   "gives": [
-    "fomc",
-    "tempo"
-   ],
-   "in_crm": true,
-   "open_draft": true
-  },
-  {
-   "id": "vina-reddy",
-   "name": "Vina (Tailor) Reddy",
-   "firm": "BlackRock",
-   "role": "Associate, COO team — US Wealth Advisory, BlackRock",
-   "tier": "associate",
-   "lane": "s-and-t",
-   "rung": "institution",
-   "move": "exchange_feature",
-   "do": "Ask to feature their path in the Stillman Exchange. It is a real publication, they get the profile, and the interview is the conversation.",
-   "owner": "extro",
-   "evidence": "Advisory, BlackRock BlackRock https://advancement.shu.edu/about/alumni-board.html https://www.shu.edu/b",
-   "hooks": [],
-   "gives": [
-    "auctus_build"
-   ],
-   "in_crm": true,
-   "open_draft": true
-  },
-  {
-   "id": "li:malik-olayiwola",
-   "name": "Malik Olayiwola",
-   "firm": "JPMorganChase",
-   "role": "Middle Market Banking and Specialized Industries Analyst",
-   "tier": "analyst",
-   "lane": "finance",
-   "rung": "connected",
-   "move": "linkedin_note",
-   "do": "Hand-sent LinkedIn message, under 60 words, one question about their seat.",
-   "owner": "extro",
-   "evidence": "LinkedIn 1st-degree since 10 Jan 2026; NEVER-MESSAGED",
-   "hooks": [
-    "knows someone at JPMorganChase (anthony-rizzo, daniel-rossi, li:grayson-stier) - a question to them, not an intro"
-   ],
    "gives": [],
    "in_crm": false,
    "open_draft": false
   },
   {
-   "id": "li:michael-carswell",
-   "name": "Michael Carswell",
-   "firm": "Morgan Stanley",
-   "role": "Corporate Treasury Analyst",
+   "id": "li:scott-posner",
+   "name": "Scott Posner",
+   "firm": "Lazard Asset Management",
+   "role": "Senior Business Analyst / PM Operations IT",
    "tier": "analyst",
    "lane": "finance",
+   "rung": "intro",
+   "move": "ask_for_intro",
+   "do": "Ask the person you know there for a named, double-opt-in intro. Nothing cold.",
+   "owner": "extro",
+   "evidence": "knows: albert-savastano",
+   "hooks": [],
+   "gives": [
+    "hsf_pitch",
+    "auctus_build"
+   ],
+   "in_crm": false,
+   "open_draft": false
+  },
+  {
+   "id": "michael-waldron",
+   "name": "Michael Waldron",
+   "firm": "JPMorganChase",
+   "role": "CADP Analyst, Competitive Intelligence Insights Team, JPMorganChase (Delaware per SHU)",
+   "tier": "analyst",
+   "lane": "s-and-t",
+   "rung": "institution",
+   "move": "exchange_feature",
+   "do": "Ask to feature their path in the Stillman Exchange. It is a real publication, they get the profile, and the interview is the conversation.",
+   "owner": "extro",
+   "evidence": "am - CADP Analyst\" Connections.csv Why-them Stillman '26, dual degree in quantitative economics and IT",
+   "hooks": [
+    "knows someone at JPMorganChase (anthony-rizzo, daniel-rossi, li:grayson-stier) - a question to them, not an intro"
+   ],
+   "gives": [],
+   "in_crm": true,
+   "open_draft": true
+  },
+  {
+   "id": "michael-carswell",
+   "name": "Michael Carswell",
+   "firm": "Morgan Stanley",
+   "role": "Corporate Treasury Analyst, Morgan Stanley (New York)",
+   "tier": "analyst",
+   "lane": "s-and-t",
    "rung": "connected",
    "move": "linkedin_note",
    "do": "Hand-sent LinkedIn message, under 60 words, one question about their seat. Lead with the FOMC reaction-function engine (36y walk-forward, ordered logit).",
    "owner": "extro",
-   "evidence": "LinkedIn 1st-degree since 06 May 2026; SENT-NO-REPLY (1 msgs)",
+   "evidence": "status: connected-no-reply",
    "hooks": [
     "knows someone at Morgan Stanley (li:michelle-tong) - a question to them, not an intro"
    ],
    "gives": [
     "fomc"
    ],
-   "in_crm": false,
+   "in_crm": true,
    "open_draft": false
   },
   {
-   "id": "li:michael-waldron",
-   "name": "Michael Waldron",
-   "firm": "JPMorganChase",
-   "role": "Competitive Intelligence Insights Team - CADP Analyst",
+   "id": "li:peter-chang",
+   "name": "Peter Chang",
+   "firm": "Citi",
+   "role": "Corporate Action Analyst",
    "tier": "analyst",
    "lane": "finance",
    "rung": "connected",
    "move": "linkedin_note",
    "do": "Hand-sent LinkedIn message, under 60 words, one question about their seat.",
    "owner": "extro",
-   "evidence": "LinkedIn 1st-degree since 10 Sep 2025; NEVER-MESSAGED",
+   "evidence": "LinkedIn 1st-degree since 08 May 2026; NEVER-MESSAGED",
    "hooks": [
-    "knows someone at JPMorganChase (anthony-rizzo, daniel-rossi, li:grayson-stier) - a question to them, not an intro"
+    "knows someone at Citi (li:gideon-zvulon) - a question to them, not an intro"
    ],
    "gives": [],
    "in_crm": false,
    "open_draft": false
   },
   {
-   "id": "edward-zychowicz",
-   "name": "Edward J. Zychowicz",
-   "firm": "Hofstra University, Frank G. Zarb School of Business",
-   "role": "Professor of Finance; Lawrence A. Stessin Distinguished Professor in Business; Academic Co-Director, Martin B. Greenberg Trading Room; Chief Faculty Advisor, Student Managed Investment Fund",
-   "tier": "faculty",
+   "id": "li:adam-howard",
+   "name": "Adam Howard",
+   "firm": "UBS",
+   "role": "Sr. Registered Client Service Associate & Corporate Stock Benefit Consultant",
+   "tier": "associate",
+   "lane": "finance",
+   "rung": "connected",
+   "move": "linkedin_note",
+   "do": "Hand-sent LinkedIn message, under 60 words, one question about their seat.",
+   "owner": "extro",
+   "evidence": "LinkedIn 1st-degree since 02 Mar 2026; NEVER-MESSAGED",
+   "hooks": [
+    "knows someone at UBS (matthew-a-johnson) - a question to them, not an intro"
+   ],
+   "gives": [],
+   "in_crm": false,
+   "open_draft": false
+  },
+  {
+   "id": "owen-engbretson",
+   "name": "Owen Engbretson",
+   "firm": "Federal Reserve Bank of New York",
+   "role": "Research Analyst, Research and Statistics Group",
+   "tier": "analyst",
    "lane": "s-and-t",
    "rung": "affinity",
    "move": "affinity_open",
-   "do": "Open on student_fund (verify it against the source first), then one question only they can answer.",
+   "do": "Open on lacrosse (verify it against the source first), then one question only they can answer.",
    "owner": "extro",
-   "evidence": "B. Greenberg Trading Room; Chief Faculty Advisor, Student Managed Investment Fund Hofstra University, Frank G. Zarb School of Busin",
+   "evidence": "keeps the byline and updates the bio. Played boys lacrosse for Liberty HS, Hillsboro OR - named in the Hills",
    "hooks": [],
-   "gives": [],
+   "gives": [
+    "fomc"
+   ],
    "in_crm": true,
    "open_draft": true
   }
@@ -165,8 +165,8 @@
    "state": "due",
    "next_step": "followup-t1",
    "due": "2026-09-28",
-   "days_overdue": 4
+   "days_overdue": 5
   }
  ],
- "note": "extro drafts every `owner: extro` move into drafts/2026-10-04.md before anything else. `in_crm: false` = a LinkedIn connection: create the contact file first. `open_draft: true` = a draft already exists in the contact file: review it, do not write a second."
+ "note": "extro drafts every `owner: extro` move into drafts/2026-10-05.md before anything else. `in_crm: false` = a LinkedIn connection: create the contact file first. `open_draft: true` = a draft already exists in the contact file: review it, do not write a second."
 }
