@@ -116,7 +116,7 @@
 # Cookie security attributes in depth — __Host-/__Secure- prefixes, Domain scoping and subdomain takeover, Partitioned (CHIPS), and session fixation: rotating the session identifier on every privilege change  [done 2026-10-02]
 # Timing and response-shape side channels in auth flows — user enumeration via latency and error text on login/magic-link endpoints, what timingSafeEqual does not cover (length, early return), and constant-work response design  [done 2026-10-04]
 # Postgres row locking as a concurrency primitive — SELECT ... FOR UPDATE / NOWAIT / SKIP LOCKED, advisory locks vs row locks, and building a correct job queue on Postgres without a lost or double-run job  [done 2026-10-04]
-MCP authorization spec in depth — OAuth 2.1 for MCP servers, RFC 8707 resource indicators and audience binding, and why token passthrough turns an MCP server into a confused deputy (JARVIS MCP fleet)
+# MCP authorization spec in depth — OAuth 2.1 for MCP servers, RFC 8707 resource indicators and audience binding, and why token passthrough turns an MCP server into a confused deputy (JARVIS MCP fleet)  [done 2026-10-05]
 Capacitor/WebView bridge security — which native plugins web content can call, allowNavigation and remote-content risk, deep-link/custom-scheme hijacking, and what the shipped bundle leaks to a device owner (Alt. Ego mobile)
 Securing Python/Streamlit client deliverables — unauthenticated-by-default hosting, st.secrets and session-state leakage between users, unsafe deserialization (pickle/joblib), and a minimum hardening checklist for Auctus handoffs
 Postgres backup, point-in-time recovery, and restore drills — RPO/RTO as numbers, Neon branching/PITR vs pg_dump, and why an untested restore is not a backup (ties to the repo-restore wipe)
