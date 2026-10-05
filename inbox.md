@@ -280,3 +280,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-10-05 12:53] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-10-05-markets-midday.md (turns=8, cost=$2.4866)
 [2026-10-05 12:55] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-10-05-markets-midday.md (turns=12, cost=$2.2799)
 [2026-10-05 13:03] extro FAILED — API max_turns: max_turns
+[2026-10-05 15:33] kenny FAILED — API max_turns: max_turns

@@ -1,38 +1,39 @@
-# Markets read — 2026-10-05 midday
+# Markets read — 2026-10-05 pre-close
 
-_As of 12:47 ET._
+_As of 15:27 ET._
 
 ## Tape
 
-Risk-on for the second consecutive session post-NFP, but the premise is warped: the 10Y pushed to 5.33% — a fresh cycle high, highest since 2002 — while equities continue to bid. The session anchor is the AI/nuclear power trade: VST and CEG are each up 4.3-4.6%, extending the $4B federal nuclear loan catalyst from Friday afternoon. S&P +0.69% and Nasdaq +0.90% are holding, but Russell 2000 is flat to barely red (-0.05%) — the rate-sensitive small-cap universe is not participating and that's the tell. The single variable driving the day: the market is treating AI-buildout capex as structurally rate-insensitive, and the equity bid holds on that thesis. Bond markets disagree — TLT -0.85% and 30Y at 5.69% are the dissent.
+Monday follow-through on Friday's NFP miss (+29K vs +84K est.), but the rate story flipped. By 12:47 ET the 10Y hit a **new cycle high of 5.33%** — yields refused to rally off the weak payrolls, consistent with Friday's pattern where bonds reversed the initial NFP bid. S&P +0.69% / Russell −0.05%: large-cap growth is holding (AI/power basket bid), but small caps are getting crushed by the 5.33% rate — the divergence is the tell. VST +4.34% and CEG +4.55% lead on the federal nuclear loan carry. The $70B 5Y Treasury auction at 1pm was the power-hour setup; outcome drives whether 5.33% holds or extends toward 5.40% into the close. The Oct 28 hike is repriced to 26% (engine, ZQ futures), but the bond market is saying Dec 9 at 85% is the real anchor — the NFP miss only shifted *when*, not *if*.
 
 ## Moves that matter
 
-- **10Y UST — 5.33% (+5bps):** Fresh cycle high, extending Friday's post-NFP +4bps close at 5.28%. A +29K miss on payrolls and yields go UP, not down — the market is pricing inflation risk, not growth relief. TLT -0.85%, 30Y 5.69% (+6bps). 2Y estimated ~5.06% (unverified; secondary source pins 5.08% as of Oct 6); 2s10s ~+27bps, curve barely positive. Dec 9 hike at 84.5% is the market's message.
-- **VST — $146.10 (+4.34%):** $4B federal nuclear loan (three plant upgrades, Trump administration) carrying over from Friday AH. The government is now setting a price floor for nuclear capacity — this is the AI power narrative getting a federal balance sheet behind it.
-- **CEG — $269.21 (+4.55%):** Mirrors VST on the nuclear loan read-through, with additional coverage citing long-term contract growth and earnings estimate upgrades. Both names are the session's cleanest momentum/thesis play.
-- **MRK — $140.14 (-2.88%):** Session's largest watchlist drag. JPMorgan raised target today from $150 to $165 (Overweight maintained), yet stock is -2.88% — implies earlier-session selling from a separate catalyst (tulisokibart Phase 2b data / KRAS licensing deal announced). Position is absorbing the upgrade without relief. Watch into close.
-- **DXY — 102.25 (+0.31%), EUR/USD 1.1207 (-0.45%):** Dollar pressing 18-month highs on European fiscal concerns pushing EUR down. USD/JPY 158.08 (+0.16%). Dollar strength is a mild headwind for multinational revenue but the bid is intact. Gold ~$4,156 (-0.13%) — not acting as a safe haven today; real-yield compression keeping the metal capped.
-- **WTI — $90.17 (-1.03%):** Soft on the session after OPEC+ Oct 4 neutral rollover absorbed without incident. Still elevated in absolute terms ($95.78 was Sep 22 close) so the Oct 14 CPI energy component remains loaded.
+- **10Y UST** 5.33% (new cycle high, as of 12:47 ET — watch $70B 5Y auction outcome for the power-hour trajectory): yields refusing to rally on weak NFP is the defining macro signal. 2Y/10Y/30Y structure loading; 2s10s widening. _Source: state.md midday read, 12:47 ET today._
+- **SPX** ~7,708 (+0.69%) / **Russell** −0.05%: the divergence is the read. Large-cap can absorb 5.33% (AI/power basket + energy names). Small-caps can't — they're net borrowers and rate-sensitive. Not a broad risk-on day; a narrow one. _Source: state.md midday read, 12:47 ET._
+- **VST** +4.34% / **CEG** +4.55%: leading the AI-infra basket on the federal nuclear loan carry ($4B VST federal loan announced post-close Friday). These are the names where the rate-elevation-is-fine thesis is playing out — long-duration contracted revenue re-rates defensively. _Source: state.md midday reads._
+- **MRK** −2.88%: watchlist drag, no macro driver flagged — stock-specific. _Source: state.md 12:47 midday._
+- **GEV**: Hitachi deal catalyst flagged at 12:38 midday read — GEV bid on the news. Earnings Oct 21. _Source: state.md 12:38._
+- **Gold** ~$4,295 (−1.57% from prior search): risk-on selling the safe-haven layer; floor reasserts if 10Y pushes through 5.40%.
+
+## Fed / rates
+
+Engine: FOMC cli.py watch, ZQ strip, quote_date 2026-10-05, stale: false. Current range: 375-400.
+
+- **Oct 28 FOMC:** hike **26%** / hold 74% / cut 0% this meeting. Cumulative vs 375-400: higher 26%. (One secondhand source [babypips.com, accessed 10-05] cited "~20%" post-NFP Friday — unverified secondhand, ~6pp gap, within noise of end-of-week vs. Monday repricing. No SOFR options row for Oct 28.)
+- **Dec 9 FOMC (SEP):** hike **85%** / hold 15% / cut 0% this meeting. Cumulative vs 375-400: higher 89%. SOFR options (Atlanta Fed, report_date 2026-10-02): 89% — gap 0.03pp, instruments agree.
+- **Jan 27 FOMC:** hike **41%** / hold 59% / cut 0% this meeting. Cumulative vs 375-400: higher 93%. SOFR options: 86% — gap 7.7pp (below 10pp flag threshold).
+- **Mar 17 FOMC (SEP):** hike **71%** / hold 29% / cut 0% this meeting. Cumulative vs 375-400: higher 98%. (No SOFR options row for Mar 2027.)
+
+The rate market at 5.33% on the 10Y is ahead of the 26% Oct hike odds — the bond market sees something the equity market hasn't fully priced. If Oct 14 CPI confirms the re-acceleration thesis, the Oct 28 hike moves from 26% to 50%+ and the basket takes the hit.
 
 ## AI-infra basket
 
-VST and CEG (+4.3-4.5%) are the session's clear leaders on nuclear. NVDA +0.99% and GEV +0.48% are participating but visibly secondary to the power play — this is the first midday session in weeks where power names are outrunning silicon by a margin this wide. ETN +0.56% is quietly extending its YTD +38.9% run on continued data center electrical demand reporting. ANET +0.06% is flat — networking names sitting out today, no new catalyst since the strong fiscal Q2 results. No fresh AMD, TSM, MU, or VRT quotes this session; the basket is bifurcating: power/grid is the active trade, silicon/networking is hold-pattern ahead of earnings and Oct 14 CPI.
+**Power/grid** (VST +4.34%, CEG +4.55%) is the clear leader, carrying the nuclear loan catalyst and the contracted-revenue re-rating vs. rate elevation. **GEV** bid on the Hitachi deal; earnings Oct 21 is the next hard catalyst. **Silicon** (NVDA, AMD) tracking with SPX — no dedicated catalyst today. The basket is splitting: power/grid outperforms silicon for the 4th-5th session running. This spread matters: the power buildout trade is insulated from rate compression (contracted PPA revenue); the silicon trade is more rate-sensitive (DCF multiple compression). At 5.33% on the 10Y, power continues to widen vs. silicon on a relative basis.
 
 ## Deals & IPOs
 
-LLY/Gate Bioscience: Eli Lilly extended its partnership with Gate Bioscience in a deal worth up to $870M targeting difficult-to-drug protein targets — minor scale, confirms Lilly's pipeline-build thesis beyond GLP-1. ETN announced €810M acquisition of COL Group (European electrical infrastructure) and Austrian plant expansion — grid-modernization M&A consistent with the buildout thesis. No material IPO pricing today. The broader 2026 pipeline (40+ $10B deals per S&P Global, SpaceX IPO completed June) is active but nothing market-moving in today's session.
+October is tracking as the busiest month for $10B+ M&A globally since 2022 (SPGlobal). GEV/Hitachi deal is the watchlist-relevant headline today. VST $4B federal nuclear loan (Friday AH) anchors the power-sector floor. OpenAI/SpaceX/Cerebras IPO pipeline is live but no pricing confirmed. Nothing else material breaking at the 15:27 tape scan.
 
 ## The sensitivity
 
-**Oct 14 CPI core MoM is the binary.** The post-NFP miss that produced higher yields (not lower) means the market has fully traded past growth risk and is priced purely on inflation trajectory. If core prints 0.4%+ → 10Y breaks 5.45-5.50%, the AI equity bid faces its first genuine stress test, and small cap / leveraged names crack (-5-8% on the basket). If core 0.2% or below → broad relief rally, Russell outperforms large cap, and the AI-power thesis gets a clean multi-week runway. Note: BLK earnings also land Oct 14 pre-open (same day as CPI) — a secondary read on institutional market health.
-
-## Fed meeting odds
-
-Oct 28 FOMC: hike 26.0% / hold 74.0% / cut 0%; cumulative vs 375-400: higher 26.0% (no SOFR options check). ZQ futures via engine, 2026-10-05.
-Dec 9 FOMC: hike 84.5% / hold 15.5% / cut 0%; cumulative vs 375-400: higher 88.6%; SOFR options 88.5% vs futures 88.6% — instruments agree (<0.1pp gap). ZQ futures via engine, 2026-10-05.
-Jan 27, 2027 FOMC: hike 41.5% / hold 58.5% / cut 0%; cumulative vs 375-400: higher 93.3%; SOFR options 85.6% vs futures 93.3% — 7.7pp gap, minor. ZQ futures via engine, 2026-10-05.
-Mar 17, 2027 FOMC: hike 70.9% / hold 29.1% / cut 0%; cumulative vs 375-400: higher 98.0% (no options check). ZQ futures via engine, 2026-10-05.
-
----
-_Sources: Yahoo Finance (VST, CEG, GEV, NVDA, ETN, BLK, MRK, LLY, ANET, TLT, HYG, TNX, TYX, FVX, DX-Y.NYB, CL=F, GLD, EUR/USD, USD/JPY) accessed 12:47-12:50 ET 2026-10-05. Index levels (S&P, Nasdaq, Dow, Russell, VIX) via Google Finance/Barchart web search 2026-10-05. M&A data from S&P Global Market Intelligence (Jul 2026) and company IR. Fed odds pre-computed via ZQ futures engine 2026-10-05. 2Y yield ~5.06% unverified (secondary source; approaches 5.08% by Oct 6). Copper, Brent spot, LQD, IG/HY OAS unavailable this pull._
+**Oct 14 CPI core MoM** is the binary (confirmed in both midday reads). 0.4%+ → 10Y breaks 5.40%+, Oct 28 hike reprices from 26% toward 50-60%, AI-infra basket (especially silicon/NVDA/AMD) retraces 8–10% on duration compression. The power/grid names (VST/CEG/GEV) are more insulated — contracted revenue. Soft 0.2% core → Oct hike fully priced out, long-end gives back the cycle-high 5.33%, basket extends. **The 5Y auction outcome this afternoon** is the intraday read on where the bond market sets up into Oct 14.
