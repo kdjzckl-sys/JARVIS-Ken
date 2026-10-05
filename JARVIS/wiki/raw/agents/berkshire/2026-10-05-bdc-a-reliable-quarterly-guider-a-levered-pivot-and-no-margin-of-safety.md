@@ -129,7 +129,7 @@ None of these is known today. With all four, fair value on Method A at 10% rises
 - **Not yet.** The de-rating took the stock from ~13x to ~11x adjusted earnings. But adjusted earnings themselves now include ~$4.90/share of amortization add-back that didn't exist before.
 - On cash, the price fell roughly as far as the cash yield per dollar of EV did.
 
-## ROUND 3 — guidance credibility in full, red team, base rates, model audit (2026-10-05, ~16:25 ET)
+## ROUND 3 — guidance credibility in full, red team, base rates, model audit (2026-10-05, ~16:22 ET)
 
 **What changed vs round 2.**
 - **Verdict:** unchanged.

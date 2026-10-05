@@ -85,7 +85,7 @@ S = {
 W = [0.20, 0.45, 0.25, 0.10]
 
 if __name__ == '__main__':
-    PRICE = 138.06   # 2026-10-02 close (Yahoo chart API); intraday 10/5 ~$138.8
+    PRICE = 138.67   # 2026-10-05 close (Yahoo chart API, latest close); 2026-10-02 close was $138.06 (sibling-brief basis)
     print(f"Net claims ${NET_CLAIMS:.0f}M; shares {SH}M; price ${PRICE}")
     base_rows = run(**S[list(S)[1]])[1]
     fy26_m = (FY26["ai"]*.130 + FY26["core"]*.124 + FY26["pa"]*.225)/9543.0 + DEP_PCT - CORP_PCT
@@ -107,7 +107,7 @@ if __name__ == '__main__':
             if run(**S[list(S)[which]], r=mid)[0] > target: lo = mid
             else: hi = mid
         return mid
-    for target in (PRICE, 125, 115, 105):
+    for target in (PRICE, 125, 110, 105, 90):
         print(f"  base case = ${target:.0f} at hurdle {solve(target)*100:.1f}%")
     def solve_pw(target):
         lo, hi = 0.05, 0.25
@@ -175,7 +175,7 @@ if __name__ == '__main__':
     capm = rf + beta * erp
     v = [run(**x, r=capm)[0] for x in S.values()]
     print(f"  CAPM hurdle {capm*100:.1f}%: bull {v[0]:.0f} base {v[1]:.0f} bear {v[2]:.0f} severe {v[3]:.0f} | prob-wtd {sum(a*b for a,b in zip(v,W)):.0f}")
-    for target in (110, 95):
+    for target in (110, 90):
         print(f"  buy tier ${target}: base case equals it at hurdle {solve(target)*100:.1f}%; prob-wtd equals it at {solve_pw(target)*100:.1f}%")
     print("  12-month (Oct-2027) scenario price = FY28 adj EPS x exit fwd P/E (undiscounted), + ~$1.40 dividend")
     exits = [19.0, 17.2, 14.0, 12.0]

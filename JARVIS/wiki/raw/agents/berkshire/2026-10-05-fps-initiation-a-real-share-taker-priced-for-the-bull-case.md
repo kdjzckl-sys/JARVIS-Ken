@@ -222,7 +222,7 @@ Since the IPO (n=165 days), FPS daily returns correlate **0.59 with POWL**, 0.58
 | 12% | $35.1 | $17.6 | $6.8 | $2.1 | **$16.9** |
 | 14% | $27.8 | $14.2 | $5.5 | $1.6 | **$13.5** |
 
-The base case equals $38.98 at **7.2%** and **$20 at 11.0%**. Tiers unchanged: **starter ≤$20, full ≤$17**. $17 is now 0.6% above probability-weighted value at 12%.
+The base case equals $38.93 (the 10-05 close; $38.98 at the round-3 snapshot) at **7.2%** and **$20 at 11.0%**. Tiers unchanged: **starter ≤$20, full ≤$17**. $17 is now 0.6% above probability-weighted value at 12%.
 
 ### R3-5. Q1 FY27 confirm / break checklist (10-Q due by 2026-11-16)
 

@@ -53,7 +53,32 @@ What the gap does to price: if FY27 lands at our $272M and the stock holds today
 
 **Pitch-fit score (provisional): 4/10 as a long, 7/10 as a skeptical/short pitch if BAM allows one.** The open BAM question "long only?" decides it, and so does the $3B eligibility test.
 
-## ROUND 6 — verification pass on load-bearing claims (2026-10-05, 16:26-16:40 ET)
+## ROUND 7 — governance plumbing and index mechanics, resolved from primary rules (2026-10-05, 16:30-16:40 ET)
+
+### What changed vs Round 6 (read this first)
+1. **The Russell question is resolved, and it shrinks the index bid.** Russell's methodology (primary) does two things to LB. It excludes "US limited liability companies," which is why LB is converting. And for a holding company whose sole asset is an operating entity's membership units, "total market capitalization will be calculated based on 100% of the value of all membership interests." So LB ranks on **~$6.5B**. The June-2026 Russell 1000/2000 breakpoint was **$5.7B** (FTSE Russell 2026 recon summary, via search). **LB would enter the Russell 1000, not the Russell 2000.** Index weight is float-adjusted on the listed Class A, and Russell 1000 / Midcap trackers own a far smaller share of each constituent than Russell 2000 trackers do.
+2. **The index-demand estimate is cut to ~13-20% of float (~$320-500M, 3.8-6.0M shares)** from 15-25%. **The S&P SmallCap 600 is now the only large passive bid, and its timing is committee-discretionary.** Viper waited ~10 months after converting.
+3. **Who gains from each related-party dollar.** Five Point owns **50.3%** of WaterBridge's voting power (WBI DEF 14A 2026) vs **61.4%** of LB. Shifting $1 from WaterBridge to LB *gains* Five Point ~$0.11, so on water pricing its incentive favors LB minorities. That is consistent with WaterBridge paying LB above TPL's per-barrel rate. **The incentive reverses for the data-center vehicles.** PowerBridge is a Five Point portfolio company (ownership not disclosed; assume near-wholly owned) and PowLan is 50% Five Point. Each $1 of value shifted from LB to PowerBridge gains Five Point up to ~$0.39. **That's why the arm's-length risk sits in the digital leases, not the water toll.**
+4. **Interlocking boards.** LB has 11 directors, **4 independent** (Nicolás, Watson, Daul, Chase). **8 of LB's 11 directors also sit on WaterBridge's board** (Long, Capobianco, Morrow, Harling, Sulton, Bayouth, Moore, Chase). The ad hoc conflicts committee is **Daul, Chase and Nicolás (chair)** (proxy). **Valerie Chase sits on both boards.** Whether she recused from the WaterBridge-related NDB land approval isn't disclosed. Devon, LB's pore-space MVC counterparty, owns **14.4%** of WaterBridge (WBI proxy). Horizon owns 5.5% of WaterBridge as well as 20.9% of LB's Class A.
+5. **Per-barrel head-to-head on produced water, now from primary volumes.** LB's Investor Day: "1.5+ mmbpd 2025 average Produced Water Royalty volumes on LB Surface." FY25 surface-use royalties of $72.8M / (1.5 mmbpd x 365) ≈ **$0.13/bbl**, including skim oil and waste royalties. TPL: $124.2M / 4.29 mmbpd ≈ **$0.079/bbl** (TPL FY25). **TPL handles ~2.9x LB's produced-water volume. LB earns ~1.7x per barrel.**
+
+### R7-1. Revised index-flow table (supersedes R4-3)
+| Bucket | Membership after conversion | Est. passive share of float | Demand |
+|---|---|---|---|
+| S&P SmallCap 600 + style | likely (fits $1.2-8.0B), **timing discretionary** | 8-10% | $200-250M |
+| S&P Completion (Vanguard Extended Market) | follows S&P eligibility | 3-4% | $75-100M |
+| CRSP (Total Market + size) | likely after conversion | 3-5% | $75-125M |
+| **Russell 1000 / Midcap** (not the 2000) | rank 10-30, effective **12-11** | ~0.5-1% | $10-25M |
+| **Total** | | **~13-20%** | **~$320-500M** (3.8-6.0M shares, 14-22 days of volume) |
+
+*Passive-share percentages are my estimates. The Russell membership logic is primary methodology; the breakpoint is a search snippet of FTSE Russell's 2026 summary.* **Read:** the dated, mechanical event (Russell, 12-11) carries almost no flow. The flow that matters (S&P 600) has no date. Five Point's 47.2M units are 8-12x this demand, and management has pre-committed to buy back stock "alongside future sponsor secondary offerings."
+
+### R7 sources (additional, accessed 2026-10-05)
+30. **FTSE Russell, Russell US Indexes Construction and Methodology** https://www.lseg.com/content/dam/ftse-russell/en_us/documents/ground-rules/russell-us-indexes-construction-and-methodology.pdf — LLC exclusion; membership units counted at 100% for holding companies; all share classes aggregated for ranking. Tier: primary (index provider).
+31. **FTSE Russell 2026 reconstitution summary** https://www.lseg.com/content/dam/ftse-russell/en_us/documents/other/2026-russell-us-indexes-reconstitution-summary.pdf — R1000/R2000 breakpoint $5.7B; band $2.7-9.6B (via search snippet). Tier: primary (snippet).
+32. **WaterBridge Infrastructure DEF 14A 2026** https://www.sec.gov/Archives/edgar/data/2064947/000114036126018264/edge20062674x1_def14a.htm — Five Point 50.3%, Devon 14.4%, Horizon 5.5%, board composition. Tier: primary.
+
+## ROUND 6 — verification pass on load-bearing claims (2026-10-05, 16:26-16:30 ET)
 
 ### What changed vs Round 5 (read this first)
 1. **A confirmed catalyst date.** The DEF 14C says verbatim: "The Information Statement is first being mailed to shareholders on or about September 23, 2026. The Conversion and Redomestication is expected to be effective on or about **October 13, 2026**." That is 17 days before the Russell rank day (10-30). **LB should be rank-eligible for the 2026-12-11 Russell reconstitution.**
