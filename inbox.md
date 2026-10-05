@@ -286,3 +286,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 
 - [reels] Alt. Ego re-render COMPLETE: all 41 reels current, covers exported. Nothing is blocking a post. (2026-10-04)
 [2026-10-04T23:23:05] [P1] ultron escalation — alt-ego: ANTHROPIC_API_KEY re-arms 7 unauthenticated /api/llm routes; do not re-add the key for model-read until decoupled or authed + spend cap set  Brief: os/forge/audits/2026-10-04-altego-integ-accuracy.md
+- [P1] **bmw-nightly real-estate NOT RUN (2026-10-05), 3rd consecutive night** - Agent(bmw) denied by `_runner.ps1:490` self-spawn guard (`--disallowedTools Agent($Agent)`); same root cause as the 10-04 P1 above. Lanes missed: vc-startups 10-03, financial-services 10-04, real-estate 10-05. 0 leads, ~$0.70 spent. Not routed around (general-purpose impersonating bmw = bypassing the wall). Needs the ANVIL fix before Wed's run.
