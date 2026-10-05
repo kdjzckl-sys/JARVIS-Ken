@@ -1395,3 +1395,43 @@ Blue Wolf, Stone-Goff, Atlantic Westchester, The Agency Rutherford, O'Neill Logi
 2. **Brown Harris Stevens NJ - Hoboken** (10-04, Kenneth via JARVIS) — fragment: "pushed to Mon 2026-10-05 AM. Call back and ask for Maria directly." Contact shifted away from Richard Woodhold to Maria (the original target). next_touch updated to 2026-10-05.
 - 2026-10-05 11:13 | [Context from JARVIS/wiki/raw/agents/chairman/2026-10-05-executive-brief.md]
 --- | slug: context-from-jarviswikirawagentschairman2026-10
+
+---
+## 2026-10-05 | Daily sweep (lambo autonomous)
+
+_Board regenerated: 1282 deals — Sourced 1035, Contacted 244, Meeting 2, Lost 1. Active (workable): 246. 0 closed-won deals._
+
+**Due today (meeting stage — next_touch = 2026-10-05, committed by Kenneth 10-04):**
+
+1. **EFK Group** — 33d since 09-02 meeting with Randy Morales. Kenneth set next_touch = today and changed pitch: design-partner install offer (fixed-scope install + monthly run fee, reduced price for ROI case study). Call Randy Morales 609-393-5838.
+2. **Brown Harris Stevens NJ - Hoboken** — 46d since warm convo 08-20; proposal built, never sent; pain = lead gen. Kenneth set next_touch = today, contact shift to Maria (not Richard Woodhold). Call 201-478-6700, ask for Maria Oblow directly.
+
+**Overdue follow-ups (contacted stage)** — Threshold: next_touch date in the past. Top 10 by days overdue:
+
+1. **Blue Wolf Capital Partners LLC** — contacted (1×), next_touch 2026-08-28, **38d overdue**. (212) 488-1340. Phone-only. → STALE CALLBACK (13+ sweeps): log terminal outcome. No alternative channel.
+2. **Stone-Goff Partners** — contacted (1×), next_touch 2026-08-28, **38d overdue**. dave@stonegoff.com / 215-805-7634. Cruise sent 09-28 (7d, no reply). → STALE CALLBACK (13+ sweeps): log terminal.
+3. **Atlantic Westchester, Inc.** — contacted (1×), next_touch 2026-08-28, **38d overdue**. info@atlanticwestchester.com / (914) 666-2268. Cruise sent 09-10 (25d, no reply). → STALE CALLBACK (13+ sweeps): log terminal.
+4. **The Agency Rutherford** — contacted (1×, intent 39), next_touch 2026-08-30, **36d overdue**. (201) 939-7500 / justinassociates@theagencyre.com. No email ever sent. → STALE CALLBACK (13+ sweeps): intent 39 — queue one cruise draft, then close.
+5. **O'Neill Logistics** — contacted (1×), next_touch 2026-08-31, **35d overdue**. sreilly@oneilllogistics.com / 732-340-1200. Cruise sent 09-28 (7d, no reply). → STALE CALLBACK (13+ sweeps): log terminal.
+6. **MidCap Advisors, LLC** — contacted (1×), next_touch 2026-08-31, **35d overdue**. douglas.hendrickson@midcapadvisors.com / 212-722-6547. Cruise sent 09-28 (7d, no reply). → STALE CALLBACK (13+ sweeps): log terminal.
+7. **CSG Partners, LLC** — contacted (1×), next_touch 2026-09-01, **34d overdue**. pfallon@csgpartners.com / (646) 867-2783. Cruise sent 09-28 (7d, no reply). → STALE CALLBACK (13+ sweeps): log terminal.
+8. **Levitt-Fuirst Associates, Ltd.** — contacted (1×), next_touch 2026-09-01, **34d overdue**. 914-457-4200. Phone-only. → STALE CALLBACK (13+ sweeps): log terminal. No alternative channel.
+9. **Thalle Industries, Inc.** — contacted (1×), next_touch 2026-09-01, **34d overdue**. (845) 896-5156. No email on file. No interaction since initial contact. → STALE CALLBACK (13+ sweeps): log terminal.
+10. **Ed Ryan Real Estate Group** — contacted HOT (score 89, fit 44 / intent 45), next_touch 2026-09-22, **13d overdue**. 631-647-4100. Navigate past Paige Ryan to signing DM; qualify budget + timeline. Apex sent 09-01, no reply (34d). Worth a direct call — not yet stale tier.
+
+**Stale callback tier (13+ consecutive sweeps — decide required, not more call instructions):**
+Blue Wolf, Stone-Goff, Atlantic Westchester, O'Neill Logistics, MidCap Advisors, CSG Partners, Levitt-Fuirst, Thalle Industries: appeared unchanged in every sweep 09-13 through 10-05. Decision: log terminal outcome or confirm channel exhausted. Agency Rutherford (intent 39): one cruise draft before closing.
+
+**Stale deals** — Thresholds applied: Meeting >7d no logged outcome = stale; Contacted warm/hot >14d no activity = stale; Contacted cold >21d no activity = stale. Sourced backlog not tracked.
+
+- **Meeting (2):** Both deferred by Kenneth to today — not stale, committed.
+- **Contacted stale (no-next_touch cohort), top by score:**
+  - **All Island Property Options** — HOT (fit 44 / intent 32), **47d stale** (last touch 08-19). jason@rentaloptionsmgmt.com / 631-565-7899.
+  - **Blue Island Homes** — warm (fit 50 / intent 16), **47d stale** (last touch 08-19). (646) 678-2875.
+  - **Mission Realty** — warm (fit 40 / intent 20), **47d stale** (last touch 08-19). info@myrealestatemission.com / 201-359-5843.
+  - **June-30 wave cluster** (Platinum Forbes, Hauss & Dwell, Coldwell Banker Hoboken, MIG Real Estate, RHO Residential, CORE Real Estate, Hudson Digs) — **97d stale**, no next_touch on any.
+  - Board flags 216 more stale active deals (up to 97d). Structural gap unchanged — follow-up booking is the lever.
+
+**Signal changes (since 2026-10-04 sweep):**
+
+No new log entries dated 2026-10-05 in the contacted/meeting pool as of sweep time. No new objections, replies, decision-maker changes, budget cycles named, or explicit "not now." Both meeting deals' signals already captured in the 10-04 sweep (Kenneth's 10-04 notes pushing both to today).
