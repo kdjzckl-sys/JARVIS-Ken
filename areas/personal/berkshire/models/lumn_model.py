@@ -102,6 +102,19 @@ def dcf(scn, wacc, g_term, fade_years=5, maint_pct=None):
     ev=pv+tv; nd=DEBT0-CASH0-H2_FCF
     return ev, ev-nd-PENS_DEBTLIKE-TAX_DEBTLIKE, ufcf
 
+
+def sotp(l3_mult, rem_mult=4.5, basis='reported', l3_pcf_noncash=300.0):
+    # ROUND 10: Level 3 sale sum-of-the-parts (10-Q Q2-26 'Summarized financial information', Level 3 Parent, LLC, pre-eliminations).
+    # L3 EBITDA proxy = revenue - COS - SG&A - affiliate opex: Q2 1,699-690-276-309 = 424; H1 3,372-1,400-575-591 = 806 -> ~1,650/yr.
+    # L3 debt 10,055 (LT 10,001 + current 54); cash 1,061; note receivable from Lumen affiliates 1,468; noncurrent deferred revenue 7,349
+    # (the PCF obligations live at L3). RemainCo EBITDA = 3,200 guide - 1,650. RemainCo debt = 13,350 - 10,055.
+    l3_e=1650.0-(l3_pcf_noncash if basis=='cash' else 0.0)
+    l3_eq=l3_mult*l3_e-10055.0+1061.0+1468.0-0.01*7000   # ~1% change-of-control premium on ~$7B of L3 notes
+    rem_e=3200.0-1650.0
+    rem_cash=1876.0-1061.0-487.0                          # Alkira $487M paid 7/1 (by a Level 3 sub, conservatively charged to RemainCo)
+    rem_eq=rem_mult*rem_e-(13350.0-10055.0)+rem_cash-1468.0-PENS_DEBTLIKE-TAX_DEBTLIKE
+    return l3_eq, rem_eq, (max(l3_eq,0)+max(rem_eq,0))/SH
+
 W=[0.15,0.45,0.25,0.15]   # levered-telecom base rates (FTR/WIN bankruptcies, CNSL near-misses) justify a fat left tail
 
 def hurdle_table():
@@ -176,6 +189,12 @@ if __name__=='__main__':
     x=dict(S[list(S)[1]]); x['pcf_cash']=[800,400,100,50]; x['pcf_capex']=[1000,600,200,50]
     v_lag=run(**x)[0]
     print(f"PCF CAPEX-CATCH-UP SENSITIVITY (base @10%, net -$0.5B 2027-30): base ${v_lag:.2f}; prob-wtd ${sum(a*b for a,b in zip([run(**S[list(S)[0]])[0],v_lag,run(**S[list(S)[2]])[0],run(**S[list(S)[3]])[0]],W)):.2f}")
+    print()
+    print("SOTP: LEVEL 3 SALE (undiscounted, before sale taxes/fees; RemainCo at 4.5x)")
+    for bas in ('reported','cash'):
+        for m_ in (7.0,8.0,9.0,10.0):
+            a,b_,ps=sotp(m_,basis=bas)
+            print(f"  L3 @ {m_:4.1f}x {bas:8s} EBITDA: L3 equity {a:6.0f} + RemainCo equity {b_:6.0f} -> ${ps:.2f}/sh")
     print()
     print("DCF CROSS-CHECK (unlevered; EV vs YE26 net debt ~$11.5B + debt-like ~$2.3B)")
     for k,g in zip(list(S),(0.015,0.0,-0.02,-0.03)):

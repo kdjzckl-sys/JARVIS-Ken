@@ -6,7 +6,10 @@ lanes_covered: "3,4"
 top_find: "FINAL (R5): J at $138.67 is a fairly priced, low-volatility compounder, not a mispricing. Prob-weighted value is $120 at 10% / $89 at 12% / $69 at 14% (base $135), so price is 1.15x value and the market already pays for management's FY29 plan. The Q3 net-income drop is one-time tax. PA is accretive on reported margins (22% vs 12.8%), but that 22% excluded PA's own equity comp (~5-6pts), and PA revenue stalled (-1%) in the first quarter after the buy-in. The direct AI build-out is 11% of ANR (data centers alone 3-4%), too small to move the stock. Correlation 0.12 to STRL makes J the data-center set's only diversifier. Watchlist: starter <=$110, full <=$90. BAM pitch-fit 6/10."
 top_conviction: research-deeper
 finds: 1
-rounds: "9 (rounds 1-5 per the brief, plus round 6 industry test, round 7 implied-AI-deflation stress, round 8 peer relative value and round 9 Q4 14th-week math; all 2026-10-05, ~15:45-17:05 ET; fact-check pass applied)"
+rounds: "12 (rounds 1-5 per the brief, plus round 6 industry test, round 7 implied-AI-deflation stress, round 8 peer relative value, round 9 Q4 14th-week math, round 10 catalyst base rate, round 11 capital allocation and round 12 Lane-4 base rates; all 2026-10-05, ~15:45-17:12 ET; fact-check pass applied)"
+round12_note: "Lane-4 base rates: reported FCF/share is ~flat over 11 years ($4.45 FY14 to $4.98 FY25) through a decade of reshaping (CH2M, ECR sale, PA, CMS spin). J total return trails SPY over 5/10/20 years (4.4/13.4/8.2% vs 12.4/15.5/11.0%; Yahoo adjusted, spin treatment unverified). Not a forever-hold until post-spin FCF/share compounds >=10%/yr; the FY29 plan implies ~15%."
+round11_note: "Buybacks are price-sensitive: 907,881 of Q3's 1,207,663 shares were bought at $114.34 (Apr 25-May 22), when the CEO and a director also bought. $618.8M of authorization was left at 6/26, enough to ~mid-FY27, so a new authorization is likely ~Jan-2027 (inference). FY27 bridge: ~$915M adj FCF, ~$185M dividends, near-zero paydown needed for 1.5x, leaves ~$650-700M for buybacks (~-4% shares)."
+round10_note: "J fell on its November Q4/new-FY-guidance day 5 years running (-1.8%, -3.0%, -8.7%, -4.9%, -10.9%; average -5.9%): guide low, raise thrice. 2026 print-day moves are about 3x pre-2026 levels (+/-7-8%). The BAM catalyst sub-score drops to 5; overall pitch-fit stays 6/10. For Kenneth, the November print is a potential entry window toward the $110 starter."
 round9_note: "The FY26 guide implies Q4 ANR of $2,524-2,567M: +12.6-14.5% reported but only +4.5-6.3% on a 13-week basis, a deceleration from Q3's +8.3% unless the guide is sandbagged. A real beat is ANR >=$2,600M and EPS >=$2.20. A 14-week PA quarter of $350M is only ~+2% like-for-like; strong is >=$365M. PA backlog +9% y/y supports a recovery."
 round8_note: "J vs ACM vs TTEK: ACM (9.8x fwd, 8.9% FCF yield, revenue +0.2% FY25, -54% 1y) is the market's purest AI-eats-design short. J's premium is earned by ~8-10% ANR growth (PEG ~1.2x vs ACM ~1.0x). TTEK at 19.8x is pricier for less growth, so the market punishes non-growing generic design, not all design. ACM may be the bigger-gap BAM vehicle for the same variant view; it needs its own card."
 round7_note: "Implied AI hours-deflation (base case, 10% hurdle): today's $138.67 prices ~-0.4%/yr, i.e. none. The $110 starter prices ~2.9%/yr; the $90 full prices ~6.1%/yr (ACM-like). Buying today is a bet that AI deflation is <=0%. J is not a short."
@@ -82,6 +85,76 @@ I re-checked 19 load-bearing claims against a second source or the primary docum
 2. **Buy tiers.** R1-R3 show "full ≤$95". **Superseded by full ≤$90** (base value at 12.8%, prob-weighted ~11.9%), matching the STRL rule (STRL's full tier ≤$250 = base at 12.8%). The starter tier of ≤$110 is unchanged.
 
 **Restated model values (R5, final; supersede R1-R3 tables):** bull $168, base $135, bear $82, severe $56 at 10%; **prob-weighted $120 at 10% / $89 at 12% / $69 at 14%.** Base FY28 adj EPS is $9.65 (R3 used $9.61), and base FY27 adj EPS is $8.08 at a 27.5% tax rate (R2 used $8.04).
+
+## ROUND 12 — Lane-4 long-run base rates: has J compounded? (2026-10-05, ~17:08-17:12 ET)
+
+**What changed vs round 11.** **No change to values. The Lane-4 verdict ("not a forever-hold") is reinforced.** Over a decade of portfolio reshaping, J has not compounded free cash flow per share, and it has trailed the index on total return.
+
+**Reported FCF per diluted share** (XBRL OCF - capex ÷ diluted shares, primary; as reported, so each year includes whatever businesses J owned then):
+
+| FY | 2014 | 2016 | 2018 | 2019 | 2020 | 2021 | 2022 | 2023 | 2024 | 2025 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| FCF/share | $4.45 | $5.04 | $2.81 | -$3.61 | $5.19 | $4.83 | $2.68 | $6.58 | $7.42 | $4.98 |
+
+- **FCF per share is roughly flat over 11 years** ($4.45 → $4.98). The 2019 negative reflects tax and separation effects around the Energy, Chemicals & Resources sale to Worley. FY23-24 include the CMS business later spun to Amentum.
+- The decade was spent **reshaping**: the CH2M purchase (2017), the ECR sale (2019), PA at 65-71% (2021), the CMS/C&I spin (2024), and the PA buy-in (2026). Value went back to holders through the spin and buybacks rather than through organic FCF/share growth. **The post-spin business has only two clean years of history (FY25-26),** too short to prove a compounding record.
+- **Total-return CAGR** (Yahoo monthly adjusted closes, scraped; treatment of the 2024 Amentum spin in Yahoo's adjustment factor is not verified):
+
+| | 5-year | 10-year | 20-year |
+|---|---|---|---|
+| **J** | **4.4%** | 13.4% | 8.2% |
+| SPY | 12.4% | 15.5% | 11.0% |
+| ACM | -1.8% | 8.4% | 5.2% |
+| TTEK | -0.5% | 16.6% | 12.2% |
+
+- **J has trailed SPY over 5, 10 and 20 years**, while beating ACM. That is a decent business that has not been a market-beating compounder.
+- **What would change the Lane-4 verdict:** post-spin FCF per share compounding ≥10% a year through FY29. Management's own plan implies it: FCF margin from ~8% to 10%+ on ANR growing 6-8%, plus ~3-4% annual share shrink, ≈ 15%+ FCF/share CAGR. **If J delivers that, it graduates. Today it is a plan, not a record.**
+
+## ROUND 11 — capital allocation: does management buy low? (2026-10-05, ~17:01-17:08 ET)
+
+**What changed vs round 10.** **No change to values or verdict.** One more owner-quality point checks out, and one more dated event goes on the calendar:
+- **Jacobs' buybacks are price-sensitive in the right direction.**
+- **The current authorization runs out around mid-FY27.**
+
+**Q3-FY26 repurchases by month** (10-Q Part II Item 2, primary):
+
+| Period | Shares | Avg price | Authorization left |
+|---|---|---|---|
+| Mar 28 - Apr 24, 2026 | 135,559 | $127.05 | $742.6M |
+| **Apr 25 - May 22, 2026** | **907,881** | **$114.34** | $638.8M |
+| May 23 - Jun 26, 2026 | 164,223 | $129.02 | **$618.8M** |
+
+- **Three-quarters of the quarter's buyback went in at ~$114, near the 52-week low.** Buying slowed once the price recovered toward $129. It is the same window in which the CEO and a director bought personally (R1-7). Management and the board both leaned in near the bottom. **Mild positive for capital-allocation discipline.** (Contrast: the CEO and director buys at STRL and IESC were zero.)
+- **Authorization runway:** $618.8M was left at 6/26/26 under the $1.5B January-2025 program (expires 2028-01-30). At the FY26 pace (~$140-250M a quarter) that lasts to ~mid-FY27. The prior programs were authorized in January (2023, 2025), the board's usual window. **A new authorization around late January 2027 is likely** `(inference; nothing announced)`. That is a secondary 12-month catalyst.
+- **FY27 cash bridge (base, my estimate):**
+  - Adj FCF ~$915M (~9% of ANR).
+  - Dividends ~$185M (at $0.36 a quarter, +10%).
+  - The 1.5x leverage target needs almost no paydown, because EBITDA growth does the work: $1.57B × 1.5 = $2.35B against $2.41B of net debt today.
+  - **That leaves ~$650-700M for buybacks, ~4.9M shares at ~$139 (~-4%).** This is consistent with the model's FY27 average diluted share count of 115.6M.
+  - Per-share growth of ~4% a year from the shrinking share count, plus a ~1.1% dividend yield, puts **~5% a year of the return in capital return alone.**
+
+## ROUND 10 — catalyst base rate: how J trades on its own prints (2026-10-05, ~17:00-17:05 ET)
+
+**What changed vs round 9.** **No change to values or verdict. The BAM catalyst sub-score drops from 6 to 5.** The named catalyst, the November Q4 print with first-year guidance, **has been a down day for J five years in a row.** The pattern: guide conservatively in November, then raise through the year. FY26 was raised three times after a -10.9% guidance day.
+
+**Earnings-day reactions** (Yahoo daily closes, scraped; event dates from 8-K Item 2.02 filings, primary). Q4/annual releases come before the open, so the same-day move counts. Q1-Q3 releases come after the close (4:30pm calls), so the next-day move counts.
+
+| November Q4 + new-FY guide | J same-day move |
+|---|---|
+| 2021-11-23 (FY21) | -1.8% |
+| 2022-11-21 (FY22) | -3.0% |
+| 2023-11-21 (FY23) | **-8.7%** |
+| 2024-11-19 (FY24) | -4.9% |
+| 2025-11-20 (FY25) | **-10.9%** |
+| **Average** | **-5.9% (5 of 5 negative)** |
+
+- **Q1-Q3 prints** (next-day): 16 events since Nov-2021 with an average absolute move of ~2%, rising to **±7-8% in 2026** (+7.8% on 2/4/26, -7.3% on 5/6/26, +1.4% on 8/5/26). Event volatility has roughly tripled since the AI-disintermediation debate started.
+- **The mechanism is "guide low, raise thrice":** FY26 started at $6.90-7.30 adj EPS and is now $7.20-7.30. The initial guide is set below where the year ends, and the November day prices the low guide. Then the raises rebuild the price into the summer.
+
+**Implications:**
+- **For a BAM long submitted on Oct 16 that names the November print as the catalyst, the base rate is a down day.** The honest framing: the catalyst is the **FY27 guidance path** (November guide, then raises in Feb, May and Aug 2027), not the November day. Or the pitch could argue explicitly why this November breaks the pattern.
+- **For Kenneth as an owner, the November print is a potential entry window.** A typical -6% to -11% guidance-day reaction from ~$139 would put J at ~$124-131. That is not the starter tier yet, but closer: the starter needs ~-21%. The 2025 sequence ($145.05 on 11/19 → $129.17 on the guidance day → $107.27 low on 2026-05-13) shows how the starter can be reached without a crisis.
+- **Pitch-fit sub-score update:** catalyst 6 → **5**. Overall stays **6/10**: variant 7, catalyst 5, model 4, risk depth 9, eligibility pass.
 
 ## ROUND 9 — Q4 preview: the 14th-week math (2026-10-05, ~16:53-17:00 ET)
 
@@ -602,7 +675,7 @@ At 17x forward, J is the most expensive engineering-design stock in the group. M
 4. **Pass-through turns into risk.** Any material loss on an EPCM or program-delivery contract, or fixed-price at-risk work rising back above 5% of revenue.
 5. **Capital allocation.** Another large buy-in or acquisition above ~14x EBITDA before net leverage is back to ~1.5x.
 
-## BAM pitch fit (final, updated through round 9)
+## BAM pitch fit (final, updated through round 11)
 
 **The sentence.**
 - **Consensus thinks:** the *tape*, not the sell-side, prices J as an AI-disintermediation loser in the engineering-design cohort. J's daily returns correlate **0.60 with ACM** and 0.5 with STN/KBR, but only **0.09 with PWR/EME**, the AI build-out names (251 days, Yahoo; confirmed on Nasdaq data, weekly 0.71 vs ~0). The stock is -10% y/y while SPY is +15% and PWR +61%, and the headline the room has seen is "net income -24%".
@@ -627,6 +700,7 @@ At 17x forward, J is the most expensive engineering-design stock in the group. M
 | FY26 10-K filing deadline (large accelerated filer, 60 days) | ~2026-12-01 | Confirmed by SEC rule |
 | IIJA authorization extension expires (H.R. 6500) | **2026-12-11** | Confirmed (statute; NACo/CRS) |
 | PA holders' 2,043,537-share lock-up expires | **2027-03-20** | Confirmed (10-Q Note 15) |
+| Likely new buyback authorization ($618.8M left at 6/26/26) | ~late Jan 2027 | Inference from Jan-2023 / Jan-2025 pattern (R11) |
 | Q1-FY27 results | ~early Feb 2027 | Not confirmed |
 
 **Our numbers vs Street (FY27).**
@@ -673,7 +747,7 @@ At 17x forward, J is the most expensive engineering-design stock in the group. M
 | BAM criterion | Score | Why |
 |---|---|---|
 | Variant view | 7 | Real and now backed by government data: the tape trades J with the AI losers, while J's numbers and BLS industry data (employment +2.6%, PPI +2.1%) say no AI deflation yet. Not higher, because the sell-side is already bullish (targets ~$153-167), so it is a variant against the tape, not the Street |
-| 12-month catalyst | 6 | The November print plus FY27 guide is inside the window but **not date-confirmed**. IIJA (12/11) and the lock-up (3/20/27) are confirmed but secondary |
+| 12-month catalyst | 5 | The November print plus FY27 guide is inside the window but **not date-confirmed**, and **J has fallen on its November guidance day five years running (average -5.9%; R10)**. The real catalyst is the FY27 raise cadence (Feb, May, Aug 2027). IIJA (12/11) and the lock-up (3/20/27) are confirmed but secondary |
 | Model vs consensus | 4 | FY27 EPS is at to slightly below the Street. The only gap is the gross-revenue optics trap, which is a teaching point, not an upside driver |
 | Risk depth / teach us | 9 | PA comp exclusion, the tape correlation, W&E as the AI canary, the 53-week calendar, pass-through and contract assets, the IG counterparty: all primary-sourced and unlikely to be in other pitches |
 | Eligibility | 10 | $16.2B market cap, NYSE-listed, Delaware-incorporated, Dallas HQ. Passes either reading of "US stock" |
@@ -682,7 +756,8 @@ At 17x forward, J is the most expensive engineering-design stock in the group. M
 
 ## Lane 4 — Lifetime portfolio moves
 - **J does not pass the hold-forever bar today.** It is a people business with a narrow moat, and the open question (does AI shrink or expand engineering scope?) won't resolve for 3-5 years. **Verdict: multi-year hold candidate at ≤$110** (starter) / ≤$90 (full), not a forever-hold. **No portfolio-ledger entry.**
-- **Re-test triggers for a Lane-4 promotion:** two years (FY27-28) of (a) ANR per head rising ≥5% a year, (b) W&E growth back to the 7-9% target, and (c) PA growth at or above 6% with no new excluded comp. Together those would show AI is a tailwind to J's model, not a tax on it.
+- **Long-run record (R12):** reported FCF per share is ~flat FY14-FY25, and total return has trailed SPY over 5, 10 and 20 years. J is a reshaped business with only two clean post-spin years.
+- **Re-test triggers for a Lane-4 promotion:** post-spin FCF/share compounding ≥10% a year, plus two years (FY27-28) of (a) ANR per head rising ≥5% a year, (b) W&E growth back to the 7-9% target, and (c) PA growth at or above 6% with no new excluded comp. Together those would show AI is a tailwind to J's model, not a tax on it.
 - No other ledger names were re-tested this run (single-name request).
 
 ## The one move this week
@@ -691,9 +766,17 @@ At 17x forward, J is the most expensive engineering-design stock in the group. M
 2. **Water & Environmental:** how much of the softness is environmental (federal deregulation, PFAS timing) vs water, and what drives the "Q4 improvement"?
 3. **Calendar:** confirm FY26 is a 53-week year, and whether FY27 guidance will be given on a 52-week comparable basis.
 
-Set price alerts at **$120 (stage)** and **$110 (starter)**. Kenny can audit `areas/personal/berkshire/models/j_model.py`. It runs clean and reproduces every table in this brief.
+Set price alerts at **$120 (stage)** and **$110 (starter)**. Treat the November guidance day as a likely entry window: it has been a down day five years running, averaging -5.9% (R10). Re-read the like-for-like Q4 numbers (R9) before acting on any drop. Kenny can audit `areas/personal/berkshire/models/j_model.py`. It runs clean and reproduces every table in this brief.
 
-**For BAM:** if the team picks J, build the "teach us" slides from R2-1 (PA comp), R1-4/R4-4 (the tape correlations) and R5-1 (W&E as the AI canary). These are candidates for Kenneth's decision, not orders.
+**For BAM:** if the team picks J, build the "teach us" slides from:
+- R2-1 (PA comp);
+- R1-4 / R4-4 (the tape correlations);
+- R5-1 (W&E as the AI canary);
+- R6 (BLS: no industry AI deflation);
+- R7 (the price implies 0% AI deflation; the starter tier implies 3%);
+- R9 (the 14th-week trap in the Q4 print).
+
+If the team wants a bigger gap on the same variant view, ask for an ACM card before deciding (R8). These are candidates for Kenneth's decision, not orders.
 
 ## Where I'm uncertain
 - **Now closed at company-primary level:** 11% AI (Q3 deck slide 6); end-market ANR growth (Q3 deck slide 8); the debt stack and ~5.2% rate (Q3 deck slide 13); the original FY25-29 targets of 6-8% ANR CAGR, 16%+ margin and 10%+ FCF margin (Feb-2025 Investor Day release).
