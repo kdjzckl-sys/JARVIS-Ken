@@ -4,12 +4,12 @@ role: Moelis Virtual Discovery Series
 lane: corp-dev
 status: open
 term: Seven virtual sessions, 2026-09-11 to 2026-11-13
-class_years: "stated: none - the Discovery Series is open to all students. The sibling Leadership Development Program states \"Select, high-achieving college sophomores\""
+class_years: "Discovery Series events (first-party tal.net, 2026-10-05): \"undergraduate students graduating in 2029 (2028 Summer Analyst Internship Program)\", \"All students welcome to attend\"."
 eligible: yes
 location: Virtual
 opens: ""
 closes: 2026-11-13
-date_confidence: stated
+date_confidence: "estimated"
 score: 58
 score_note: Cheap, dated, first-party and genuinely open to him - but it is a webinar series, not an application, so the ceiling is low. Boarded mainly as the on-ramp to the sibling Leadership Development Program, which IS sophomore-gated ("Select, high-achieving college sophomores") and publishes no date. Attending the series is the cheapest way to be visible before that opens.
 apply_url: https://moelis-careers.tal.net/vx/lang-en-GB/mobile-0/brand-2/candidate/jobboard/vacancy/1/adv/
@@ -164,3 +164,4 @@ opening** — the second date is the one that matters and it is now on this file
   carries the last session, 2026-11-13. **The nearest session is still 5 days out and it is a
   ~2-minute registration** — noted in the brief, not queued, because the score is 58 and
   ROLE-SPEC bars a packet under 70.
+- 2026-10-05 — CORRECTION: Discovery Series has NO stated close. 2026-11-13 is the date of the LAST session ('Ask the Analysts'), not a deadline. date_confidence -> estimated. Sessions register individually: Spotlight Boston 10-14, Life Sciences 10-16, Capital Markets Overview 10-23 (most relevant to S&T), Recruiting Tips 10-30, Acing the Interview 11-06, Ask the Analysts 11-13. Events now explicitly name 'graduating in 2029' = him. The LDP is split into its own file: moelis-leadership-development-program-2026.md (closes 2026-10-22, stated). Also seen first-party: '2028 Summer Analyst, Investment Banking - Houston' (grad Dec 2028-Jul 2029, board shows 12-14). One-location rule, and NY not posted yet. Do NOT burn the application on Houston.

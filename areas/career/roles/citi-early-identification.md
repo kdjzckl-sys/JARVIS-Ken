@@ -2,27 +2,27 @@
 employer: Citi (Citigroup)
 role: Early Identification
 lane: s-and-t
-status: watch
-term: "Three weeks, 2-3 hours/day - TWO cohorts: December (applications open November) and March (applications open February)"
+status: "open"
+term: "Fall 2026 - three-week virtual programme, Banking or Markets track"
 class_years: "\"US sophomores enrolled in a four-year bachelor's degree\" — stated first-party. NO graduation window is published on this page."
 eligible: yes
 location: US (virtual)
-opens: 2026-11
-closes: ""
-date_confidence: stated
+opens: "2026-10-05"
+closes: "2026-10-23"
+date_confidence: "stated"
 score: 79
 score_note: Sophomore-gated first-party in his weakest lane and virtual, but applications do not open until November — timing is what caps it, not fit.
-apply_url: ""
+apply_url: "https://citi.wd5.myworkdayjobs.com/2/job/San-Francisco-California-United-States/Early-ID-Program---Investment-Banking--Fall-2026---San-Francisco-Healthcare_26999868"
 source_urls:
   - https://jobs.citi.com/early-career-programs-pre-internships
 lead_urls:
   - https://jobs.citi.com/early-career-programs
-crm_link: areas/network/contacts/dirk-willer.md
+crm_link: "areas/network/contacts/dirk-willer.md"
 packet: none
 cv_variant: "S&T"
 sourced: 2026-08-17
 applied: ""
-revisit: 2026-11-01
+revisit: "2026-10-07"
 ---
 
 # Citi — Early Identification
@@ -150,3 +150,4 @@ whether Markets is one of the offered lines of business, and (c) the close date.
   question rather than as permission. `revisit: 2026-11-01`.
 - 2026-08-24 - **Re-verified LIVE first-party - and the board's record was INCOMPLETE, in exactly the way the Melius lesson predicts.** The board carried **one** application window ("applications open in November"). Citi's own page publishes **two cohorts with two separate windows**, quoted verbatim: **March cohort - "applications open in February"**; **December cohort - "applications open in November."** The November date the board had is the December cohort only. **A second calendar entry is therefore required at ~2027-02-01 for the March cohort**, and it was missing.
 - 2026-08-24 - Eligibility re-quoted verbatim and **unchanged: "US sophomores enrolled in a four-year bachelor's degree."** Programme shape re-confirmed: **three weeks, 2-3 hours/day, US (virtual).** Status re-confirmed **NOT OPEN** - both windows are future-dated - so this correctly remains a calendar item and not a queue item, and **timing remains what caps the 79.** The published route is `/early-id`; **that path returns a "Loading Events ....." client-render shell on retrieval and therefore cannot yet be recorded as a verified apply URL** - honest gap, not a link. Check date unchanged: **2026-11-01**, now with **2027-02-01 added.**
+- 2026-10-05 — LIVE. First Fall 2026 Early ID req posted TODAY on Citi Workday (req 26999868, 'Early ID Program - Investment Banking, Fall 2026 - San Francisco Healthcare'). Verbatim: 'Applications close on October 23rd at 11:59 PM ET'; 'three-week virtual experience provides undergraduate sophomores'; 'For Fall 2026, students may apply to opportunities within either the Banking track or the Markets track'. CAP: 'Students may submit applications to a maximum of two (2) Early ID opportunities ... Only the first two completed applications ... will be considered.' Only the SF Healthcare req is live as of 2026-10-05. The MARKETS track has NOT posted. Do NOT burn a slot on SF Healthcare by default. Hold both for a Markets req plus one NY banking req, and re-check Workday ('Early ID' search) daily until they post. The hub's 'November' window is stale; the req dates win. CRM: dirk-willer.md and joshua-becker.md (Citigroup Global Markets).

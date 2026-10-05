@@ -24,7 +24,7 @@ ats: ""
 reviewed: ""
 sourced: 2026-09-07
 applied: ""
-revisit: 2026-10-15
+revisit: "2026-10-20"
 ---
 
 # Stifel — Sophomore Explorers Program
@@ -86,3 +86,4 @@ future pass reads it as current.
   path is an email to `Institutional-Recruiting@stifel.com` rather than a portal, so the whole
   action is one message when it opens.
 - 2026-10-01 — revisit: **no current edition — held at `watch` 52.** `stifel.com/careers/internships` does not mention Sophomore Explorers; it lists the IB & Institutional Group summer internship for *"rising juniors at the time of application"* with *"minimum GPA of 3.5 or higher"*. The only programme document on Stifel's domain is still the *"2024 Sophomore Explorers Program"* PDF (deadline *"Tuesday, October 31, 2023"*). Stifel's iCIMS search for `sophomore` and for `explorers` both return *"Sorry, no jobs were found that match your search criteria."* Historic deadline is late October, so the window is not yet missed. `revisit: 2026-10-15`; if nothing is posted by ~11-01, the 2027 edition likely is not running and the file goes to `killed`.
+- 2026-10-05 — Re-verify: still no current-cycle posting. The 2025 iCIMS req (careers-stifel.icims.com/jobs/5081) returns HTTP 410 Gone. The PDF is still the 2024 edition (Last-Modified 2023-10-30, prior deadline Oct 31). stifelinstitutional.com campus page lists only Summer Internship (completed junior year) + FT Analyst. If the cycle runs, the prior pattern implies a late-Oct close (estimated), so check Handshake by 10-20. The prior apply route was an email to Institutional-Recruiting@stifel.com, which is a Kenneth action.

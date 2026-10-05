@@ -2,16 +2,16 @@
 employer: Citi (Citigroup)
 role: Spring Insight
 lane: s-and-t
-status: watch
+status: "killed"
 term: "Four days; March or around Easter"
 class_years: "\"Students both within and outside the UK who are in their first year of a three-year course or second year of a four-year undergraduate course.\""
-eligible: yes
+eligible: "no"
 location: London — on-site
 opens: 2026-10
 closes: ""
 date_confidence: stated
-score: 54
-score_note: "Eligibility is CLEAN and explicitly names his exact band (\"second year of a four-year undergraduate course\") and it explicitly welcomes non-UK students — but logistics is a near-zero: four days ON-SITE IN LONDON in March, inside his sophomore spring semester, self-funded. Eligibility carries almost the whole score on its own; every other dimension is weak. Probable kill at the 2026-10-15 check unless Kenneth actively wants a London trip."
+score: 0
+score_note: "UK/London programme (first year of a three-year course or second year of a four-year course, London on-site). Not a US programme. Killed so it is not re-sourced."
 apply_url: ""
 source_urls:
   - https://jobs.citi.com/early-career-programs-pre-internships
@@ -83,3 +83,4 @@ None. `status: watch`, score 54, applications do not open until October/November
   on interest and polish, not on founder track record.** Entered as `watch` with
   `revisit: 2026-10-15` so the October/November window is not discovered after it closes — the
   Pear failure mode. **Flagged as a probable kill at that check.**
+- 2026-10-05 — KILLED: re-verified as UK/EMEA (London) only, with no US edition. Citi Insight Program (Black Heritage / Social Mobility networks) is also London. The US door is Early ID (citi-early-identification.md, live, closes 10-23).

@@ -393,3 +393,4 @@ itself flags as imprecise, and `nayeem-azan.md` mentions it about a **different 
   change his expectation, and it argues for the ISI markets seat over the M&A seat being decided on
   fit rather than on the $5,000 salary delta.
 - 2026-10-01 — re-verify attempted: tal.net opp 3260 returned an ALTCHA "Quick Check Needed" bot wall (HTTP 200, 4.7KB, no posting body); evercore.com students page HTTP 403. **Could not render, date unconfirmed this pass.** closes left at 2026-11-15 (last confirmed by a prior pass).
+- 2026-10-05 — Re-verified first-party in OUTCRY insight sweep: opens 2026-09-09, closes 2026-11-15 (stated), grad Dec 2028-Jun 2029. Unchanged. Two-application cap across all Evercore postings still applies. Separately, the 2028 SA Virtual Open Houses (Restructuring 10-09, PCM 10-20, Menlo Tech / PCA 10-28) are invite-only for selected candidates, so no file. The Sophomore Diversity Leadership Summit is not posted this cycle.

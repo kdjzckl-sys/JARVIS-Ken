@@ -16,14 +16,14 @@ apply_url: ""
 source_urls: []
 lead_urls:
   - https://nomuracampus.tal.net/candidate/postings/249
-crm_link: ""
+crm_link: "areas/network/contacts/samir-patel.md"
 packet: none
 cv_variant: "IB"
 ats: ""
 reviewed: ""
 sourced: 2026-08-31
 applied: ""
-revisit: 2026-10-15
+revisit: "2026-10-12"
 ---
 
 # Nomura Americas — Explore Nomura Freshman & Sophomore Program
@@ -103,3 +103,4 @@ spend a fetch on it.**
   — which is exactly why it must not be promoted on a title. The 2026-08-01 Jane Street FOCUS
   correction in ROLE-SPEC is the same shape: an aggregator-plausible programme name that the
   first-party page contradicted.
+- 2026-10-05 — Re-verify attempted: every nomuracampus.tal.net URL (posting 249 and the job board) serves an Oleeo/ALTCHA 'Quick Check Needed' bot gate, even to raw curl. I did not bypass it. nomura.com internship pages list only EMEA Spring Insight (UK) and say Americas SA apps open 'Jan (IB & GM)'. Stays unverified. Kenneth opens posting 249 by hand in a browser (about 1 min) to read eligibility and close date.

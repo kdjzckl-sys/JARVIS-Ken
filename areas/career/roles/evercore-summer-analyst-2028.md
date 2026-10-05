@@ -434,3 +434,4 @@ room the answer it wants.
   > **M&A pays $5,000 more than ISI S&T for the same summer.** Stated, not inferred, and it is a fact
   > Kenneth should have before he spends key one of two.
 - 2026-10-01 — re-verify attempted: tal.net opp 3220 returned an ALTCHA "Quick Check Needed" bot wall (HTTP 200, 4.7KB, no posting body); evercore.com students page HTTP 403. **Could not render, date unconfirmed this pass.** closes left at 2026-11-15 (last confirmed by a prior pass).
+- 2026-10-05 — Re-verified first-party in OUTCRY insight sweep: closes 2026-11-15 (stated), grad Dec 2028-Jun 2029. Unchanged. Shares the two-application cap with the Equities S&T posting.

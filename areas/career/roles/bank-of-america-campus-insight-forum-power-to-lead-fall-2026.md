@@ -2,14 +2,14 @@
 employer: Bank of America
 role: "Bank of America Campus Insight Forum: The Power to Lead - Fall 2026"
 lane: s-and-t
-status: unverified
+status: "closed"
 term: Fall 2026 (insight forum, New York)
-class_years: "UNVERIFIED - first-party page returned no readable body (bot wall / JS shell) on 2026-10-04. Search-index snippet (not a source) describes it as preparing students 'for the Summer 2028 internship recruitment process', which would be his cycle."
-eligible: unclear
+class_years: "Lead only (ALPFA mirror; the first-party posting is removed): \"graduation timeframe between November 2028 and August 2029\""
+eligible: "yes"
 location: New York, NY
 opens: ""
-closes: ""
-date_confidence: estimated
+closes: "2026-08-21"
+date_confidence: "estimated"
 score: 0
 score_note: "Scored 0 as UNVERIFIED, not on fit. The only date seen is a search-index snippet saying the application deadline was 2026-08-21 - if that is right this closed six weeks ago and is a Fall 2027 revisit, not an action. Not promoted on snippet evidence (ROLE-SPEC gate)."
 apply_url: ""
@@ -39,3 +39,4 @@ None in CRM (no BofA contact file in areas/network/contacts/).
 
 ## Log
 - 2026-10-04 - sourced from a WebSearch result (BofA's own careers domain, but page body not retrievable). Recorded unverified, score 0. Search snippet deadline 2026-08-21 is NOT a source.
+- 2026-10-05 — CLOSED. The posting 14594 now 301s to careers.bankofamerica.com/en-us/errors/404 and is gone from the careers sitemap. The ALPFA lead shows deadline 2026-08-21 and the event NY Nov 4-6 (not first-party verified). The sitemap's roughly 80 student job-detail URLs contain no other US forum, insight or sophomore posting. There is no live BofA sophomore S&T door this cycle.
