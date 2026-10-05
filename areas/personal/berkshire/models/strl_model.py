@@ -3,11 +3,18 @@
 R=0.10; G_TERM=0.03; SH=31.1
 # ROUND 3 AUDIT FIX: use generally-available net cash ($306.9M GA cash - $283.9M debt = $23M; JV cash $157.6M is partly partners'),
 # less max earn-outs ($95M), PLUS est. H2-2026 FCF (~$288M: NI ~$293M + D&A ~$60M - capex ~$65M, NWC flat) which round 2 omitted.
-NET_CASH=23.0-95.0+288.0
+# FACT-CHECK PASS (2026-10-04): H2-26 FCF is now DISCOUNTED (arrives Jul-Dec 2026; mid-point ~0.0-0.25y from the 2026-10 valuation
+# date, discounted 0.2y). Capex check: FY26 guide $130-140M minus H1 actual $69.6M = $60-70M for H2, so the ~$65M H2 capex
+# assumption IS consistent with the full-year guide (defended, not changed).
+H2_26_FCF=288.0
+def net_cash(): return 23.0-95.0+H2_26_FCF/(1+R)**0.2
 TAX=0.245; K_COVER=0.96   # backlog / next-year revenue (6/30/26: $4.33B vs ~NTM $4.5B)
 AR_PCT=0.131              # (AR + contract assets - AP) / annualized revenue, Q2-26: (770.7+156.3-316.0)/(4*1168.2)
 CL_PCT=0.181              # contract liabilities / TTM bookings: 802.6 / ~4,440
-def run(legacy_g, cec_g, trans_g, build_g, einfra_m, cec_m=None, years=(2027,2028,2029,2030), verbose=False, trans_m=0.15, build_m=0.09):
+def run(legacy_g, cec_g, trans_g, build_g, einfra_m, cec_m=None, years=(2027,2028,2029,2030), verbose=False, trans_m=0.15, build_m=0.09, cl_path=None):
+    # cl_path: optional explicit contract-liabilities/revenue path for 2027-2030 (held flat after). Overrides the bookings-tied CL
+    # model to force a realistic float unwind. History (XBRL, YE): 2019 5.2%, 2020 8.0%, 2021 7.5%, 2022 13.5%, 2023 22.5%,
+    # 2024 24.0%, 2025 26.2%; Q2-26 23.3% of TTM revenue.
     # 2026E base
     leg, cec, tr, bd = 2194.0, 916.0, 585.0, 380.0
     rev_prev=4075.0
@@ -39,7 +46,11 @@ def run(legacy_g, cec_g, trans_g, build_g, einfra_m, cec_m=None, years=(2027,202
         ni=oi*(1-TAX)-nci
         eps=ni/SH
         bookings=rev+K_COVER*(revs[t+1]-rev)
-        nwc=AR_PCT*rev-CL_PCT*bookings
+        if cl_path is not None:
+            clp=cl_path[min(t-1,len(cl_path)-1)]
+            nwc=AR_PCT*rev-clp*rev
+        else:
+            nwc=AR_PCT*rev-CL_PCT*bookings
         if nwc_prev is None:
             b26=revs[0]+K_COVER*(rev-revs[0]); nwc_prev=AR_PCT*revs[0]-CL_PCT*b26
         dnwc=nwc-nwc_prev; nwc_prev=nwc
@@ -47,8 +58,9 @@ def run(legacy_g, cec_g, trans_g, build_g, einfra_m, cec_m=None, years=(2027,202
         fcf=ni+da-capex-dnwc
         rows.append((2026+t,rev,oi/rev,eps,bookings/rev,dnwc,fcf))
         pv+=fcf/(1+R)**(t-0.25)   # valuation date ~2026-10; mid-year-ish
-    tv=fcf*(1+G_TERM)/(R-G_TERM)/(1+R)**(len(revs)-2-0.25)
-    val=(pv+tv+NET_CASH)/SH
+    # FACT-CHECK PASS: terminal value now discounted from YEAR-END 2035 (9.25y from the 2026-10 valuation date), not mid-2035 (8.75y).
+    tv=fcf*(1+G_TERM)/(R-G_TERM)/(1+R)**(len(revs)-2+0.25)
+    val=(pv+tv+net_cash())/SH
     if verbose:
         for r_ in rows[:6]: print(f"  {r_[0]} rev {r_[1]:7.0f} opm {r_[2]*100:5.1f}% EPS {r_[3]:6.2f} B:B {r_[4]:4.2f} dNWC {r_[5]:7.0f} FCF {r_[6]:6.0f}")
         print(f"  PV explicit+fade {pv:.0f}  TV {tv:.0f}  value/share {val:.0f}  (TV share {tv/(pv+tv)*100:.0f}%)")
@@ -56,8 +68,8 @@ def run(legacy_g, cec_g, trans_g, build_g, einfra_m, cec_m=None, years=(2027,202
 S={
  'Bull: supercycle (rev CAGR ~19%, E-Infra 26%)':dict(legacy_g=[.25,.20,.15,.10],cec_g=[.35,.25,.20,.12],trans_g=[-.05,0,.02,.03],build_g=[.03,.05,.05,.04],einfra_m=[.245,.255,.26,.26]),
  'Base: 2027 = consensus ($4.92B), then fade (rev CAGR ~13%, E-Infra 23.5%->22%)':dict(legacy_g=[.22,.12,.08,.06],cec_g=[.35,.15,.10,.06],trans_g=[-.05,0,.02,.03],build_g=[.03,.04,.04,.03],einfra_m=[.235,.23,.225,.22]),
- 'Bear: growth stalls, revisions normalize (flat rev, E-Infra 18%)':dict(legacy_g=[.02,-.05,-.03,.02],cec_g=[.10,0,0,.02],trans_g=[-.08,0,.02,.03],build_g=[0,.02,.03,.03],einfra_m=[.21,.19,.18,.18]),
- 'Severe bear: capex bust (rev -30% peak-to-trough, E-Infra 15%)':dict(legacy_g=[.0,-.30,-.20,.05],cec_g=[.05,-.25,-.15,.05],trans_g=[-.05,.03,.03,.03],build_g=[0,.02,.03,.03],einfra_m=[.20,.16,.15,.15]),
+ 'Bear: growth stalls, revisions normalize (flat rev, E-Infra 18%; CL/rev drifts to 15%)':dict(cl_path=[.19,.17,.15,.15],legacy_g=[.02,-.05,-.03,.02],cec_g=[.10,0,0,.02],trans_g=[-.08,0,.02,.03],build_g=[0,.02,.03,.03],einfra_m=[.21,.19,.18,.18]),
+ 'Severe bear: capex bust (rev -30%, E-Infra 15%; CL/rev unwinds to 2020-21 ~8%)':dict(cl_path=[.16,.10,.08,.08],legacy_g=[.0,-.30,-.20,.05],cec_g=[.05,-.25,-.15,.05],trans_g=[-.05,.03,.03,.03],build_g=[0,.02,.03,.03],einfra_m=[.20,.16,.15,.15]),
 }
 res={}
 for k,v in S.items():
@@ -80,7 +92,7 @@ for m in [0.15,0.18,0.20,0.22,0.24,0.26,0.28]:
 
 # market-implied discount rate for base case
 print()
-for r in [0.07,0.075,0.08,0.085,0.09,0.10]:
+for r in [0.07,0.075,0.08,0.085,0.09,0.10,0.11,0.12,0.13,0.14]:
     R=r
     import types
     vals={}
@@ -93,3 +105,19 @@ globals()['R']=0.10
 for k,v in S.items():
     rows=run(**v)[1]; e28=rows[1][3]
     print(f"{k.split(':')[0]}: 2028 GAAP EPS {e28:.2f} -> x12 {e28*12/1.1**1.25:.0f} x15 {e28*15/1.1**1.25:.0f} x20 {e28*20/1.1**1.25:.0f} x25 {e28*25/1.1**1.25:.0f} (PV)")
+
+# FACT-CHECK PASS: reproducible hurdle table (round-3/5 weights 20/45/25/10)
+print("\nHURDLE TABLE (weights 20/45/25/10)")
+for r in [0.10,0.12,0.14]:
+    globals()['R']=r
+    v=[run(**x)[0] for x in S.values()]
+    pw=sum(a*b for a,b in zip(v,[0.20,0.45,0.25,0.10]))
+    print(f"  {r*100:.0f}%: bull {v[0]:.0f} base {v[1]:.0f} bear {v[2]:.0f} severe {v[3]:.0f} | prob-wtd {pw:.0f}")
+for target in (300,250):
+    lo,hi=0.06,0.20
+    for _ in range(40):
+        mid=(lo+hi)/2; globals()['R']=mid
+        if run(**S[list(S)[1]])[0]>target: lo=mid
+        else: hi=mid
+    print(f"  base case = ${target} at hurdle {mid*100:.1f}%")
+globals()['R']=0.10

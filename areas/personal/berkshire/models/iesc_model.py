@@ -10,6 +10,9 @@ Round-3 audit changes (see brief "Round 3"):
      + other investments $63.9M at book (Jett Texas etc.); - NCI $5.3M.
   4. Terminal: reinvestment rate now tied to growth/ROIC (reinvest = g / ROIC_TERM) instead of a flat 15%.
   6. Residential base trimmed (R3): FY27 growth 3%->0%, margins 6/7/7.5% -> 5/6/7%.
+  7. Fact-check pass (2026-10-04): (a) multiple-method value discounted 1 yr at WACC; (b) DBM NWC no longer
+     double-counted; (c) 25/50/25 weights and DCF/multiple blend computed in code (see FAIR VALUE block);
+     (d) sensitivity grid printed by code is the number of record.
   5. Tax 25% retained (FY25 adjusted effective 26.8%, Q3 FY26 adjusted 25.1%); 26% tested in sensitivity.
 Sources: IES 10-Q Q3 FY26, FY25 10-K, Q3 FY26 release, 13F-HR 6/30/26; INNOVATE 10-K FY25 / 10-Q Q2-26.
 """
@@ -67,6 +70,11 @@ def project(org, dbmrows=None, debt0=300.0, rate=0.065):
     debt = debt0 if dbmrows else 0.0
     prev_rev = sum(v[0] for v in fy26.values())
     nwc_prev = 173.9  # 6/30/26 actual: AR+ret+inv+CIE-AP-BIE (depressed by prepayments)
+    # FC (b): DBM working capital is bought through the price ($58M peg). Its opening NWC is added to the
+    # base so only post-close DBM NWC *changes* hit FCF. DBM NWC uses annualized revenue (FY27 = 3 quarters).
+    dbm_ann = [r['rev'] / (0.75 if i == 0 else 1.0) for i, r in enumerate(dbmrows)] if dbmrows else None
+    if dbmrows:
+        nwc_prev += 0.06 * dbm_ann[0]
     for y in range(3):
         o = org[y]
         rev = o['rev'] + (dbmrows[y]['rev'] if dbmrows else 0)
@@ -74,7 +82,7 @@ def project(org, dbmrows=None, debt0=300.0, rate=0.065):
         da = 0.017 * o['rev'] + (dbmrows[y]['ebit'] * 0 + (18, 24, 24)[y] if dbmrows else 0)
         interest = debt * rate
         ni = (ebit - interest) * (1 - TAX)
-        nwc = 0.06 * rev  # normalize to FY25 level (5.9% of revenue)
+        nwc = 0.06 * (o['rev'] + (dbm_ann[y] if dbmrows else 0))  # normalize to FY25 level (5.9% of revenue)
         dnwc = nwc - nwc_prev
         capex = 0.03 * o['rev'] + (0.02 * dbmrows[y]['rev'] if dbmrows else 0)
         sbc = 0  # round 3: no SBC add-back
@@ -199,3 +207,21 @@ if __name__ == '__main__':
             out += [round(dcf(r1, True, fy, fade_g=fg)) for fy, fg in ((2, 0.05), (5, 0.08), (7, 0.10))]
         globals()['WACC'] = 0.10
         print(f'  {name}: WACC9% {out[:3]}  WACC10% {out[3:]}  FY28 EPS {r1[1]["eps"]:.2f}')
+
+
+    # FC (c): fair value computed in code. DCF = 10% WACC, 5-yr fade @8%; multiples 16x/20x/24x FY28 EPS
+    # (FYE 9/2028), discounted ~1 yr at WACC (FC (a)). Weights 25/50/25. Blend = simple average.
+    W = {'BEAR': 0.25, 'BASE': 0.50, 'BULL': 0.25}
+    PE = {'BEAR': 16, 'BASE': 20, 'BULL': 24}
+    globals()['WACC'] = 0.10
+    d_w = m_w = 0.0
+    print('FAIR VALUE (fact-check method)')
+    for name in ('BEAR', 'BASE', 'BULL'):
+        r1 = project(organic(**scen[name]), dbm_s[name])
+        d = dcf(r1, True, 5, fade_g=0.08)
+        mv = PE[name] * r1[1]['eps'] / (1 + WACC)
+        d_w += W[name] * d
+        m_w += W[name] * mv
+        print(f'  {name}: DCF {d:.0f}  multiple {PE[name]}x FY28 EPS {r1[1]["eps"]:.2f} disc = {mv:.0f}')
+    blend = (d_w + m_w) / 2
+    print(f'  weighted DCF {d_w:.0f} | weighted multiple {m_w:.0f} | BLEND {blend:.0f} | 15% MOS -> {0.85*blend:.0f}')

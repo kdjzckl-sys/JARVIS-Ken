@@ -6,21 +6,21 @@ Add-Type -AssemblyName System.Drawing
 
 $text = @"
 ALT. EGO - WHERE WE ARE (10/04)
-LIVE: altego-backend.onrender.com
+LIVE: www.alt-ego.org  (share ONLY this)
 
 DONE
 - Deployed: Neon + Google sign-in + Render
-- One logo everywhere + landing fixes
+- Domain live, secrets rotated, auto-deploy on
+- Copy de-slopped, readable on phones
+- No fake data; hexagon + full report
 - Full journey tested on live, 0 errors
-  (profile saves, 2nd device restores)
 - No AI key: free scripted Mentor
-- Entity plan staged (C-corp + 83(b))
 
 YOUR MOVES
-1. Send the link to friends
-2. Render: Auto-Deploy -> On Commit
-3. Rotate secrets before public launch
-4. Got an entity already? Tell PRISM
+1. Send www.alt-ego.org to friends
+2. Got an entity already? Tell PRISM
+3. After launch: metrics role, daily
+   npm run metrics:beta
 
 Double-click = full summary
 "@

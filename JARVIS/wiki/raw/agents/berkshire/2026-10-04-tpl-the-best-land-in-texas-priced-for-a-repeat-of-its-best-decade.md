@@ -821,3 +821,17 @@ TPL is the best asset of the three and the most expensive on a common hurdle. Th
 54. **`scratchpad/scratch-tpl/tpl_model_r4.py`**: unmodified copy of the audited model, run at 10/11/12%. Tier: internal.
 
 Brief landed at JARVIS/wiki/raw/agents/berkshire/2026-10-04-tpl-the-best-land-in-texas-priced-for-a-repeat-of-its-best-decade.md — ready to /ingest when you want it processed.
+
+## Independent fact-check (2026-10-04, JARVIS)
+
+A separate checker, not berkshire, verified 17 load-bearing claims against primary sources: SEC XBRL, 10-K/10-Q, 8-K, Form 144, SC 13D/A, N-PORT, DEF 14A and FRED. **All 17 confirmed.**
+
+- **Caveat: EBITDA margin.** The 82–88% range holds only from 2025 on. It was 79.3% in 2023 and 80.0% in 2024.
+- **Caveat: Horizon's Form 144s.** These total $88.3M ($55.0M in June). They are notices of intended sales, not proof of sale. The actual selling is evidenced separately by Kinetics N-PORT holdings, which fell from 3,555,001 to 3,150,733 shares.
+
+**Model.** `tpl_model.py` reproduces every headline value exactly (8.5%: $72 / $128 / $201 / $290, probability-weighted $151). The runoff terminal math is correct, and the share count is slightly conservative. The checker found three minor issues, each moving base value by less than $1/share:
+- It glides to $65 instead of using its own 2029–31 strip.
+- It adds gross cash of $248.6M instead of ~$230.6M net of leases.
+- It applies a fixed DD&A tax shield through the runoff.
+
+**Verdict and buy price are unchanged**: ≤$125 like-for-like (Round 4) and Lane-4 ≤$150.

@@ -3,17 +3,43 @@ agent: berkshire
 query: Lane 3 initiation-grade diligence on IES Holdings (NASDAQ IESC), requested directly by Kenneth via JARVIS
 date: 2026-10-04
 lanes_covered: "3,4"
-top_find: "ROUND 3: IESC is a great operator priced for the boom. The audited model puts fair value at ~$210 (range $170-250) against $339; a reverse DCF says $339 needs 15.8%/yr FCF growth for 10 years. Buy price $175-185 (from $180-190). Watchlist, not buy."
+top_find: "FACT-CHECKED: IESC is a great operator priced for the boom. Fair value ~$199 (blend computed in code, range ~$170-230) against $339; a reverse DCF says $339 needs 15.8%/yr FCF growth for 10 years. Buy price $165-175. Watchlist, not buy."
 top_conviction: research-deeper
 finds: 1
 class: A (Kenneth's investment research; nothing sent, no external surface touched)
-round: 3 (rounds 1-3 all 2026-10-04; Round 3 supersedes Round 2 numbers, which supersede round 1)
+round: 4 + fact-check corrections (all 2026-10-04; the fact-check section supersedes all earlier valuation numbers)
 model: areas/personal/berkshire/models/iesc_model.py
 ---
 
 # IESC: a great operator, priced for the boom
 
-> **Round 4 (2026-10-04, ~20:30 ET) adds the open qualitative questions. Valuation is unchanged from Round 3.**
+> **Fact-check corrections (2026-10-04) supersede every earlier fair-value and buy-price figure.** See the section directly below.
+
+## Fact-check corrections (2026-10-04)
+An independent fact-checker reviewed this brief. All load-bearing numbers held. The corrections below are applied in place where noted; earlier sections are otherwise kept for the audit trail.
+
+**Model fixes** (`areas/personal/berkshire/models/iesc_model.py`, rerun 2026-10-04):
+
+| Fix | Change | Effect |
+|---|---|---|
+| (a) | Multiple-method value (16x/20x/24x **FY28** EPS, FYE 9/2028) is now discounted ~1 year at the 10% WACC | Weighted multiple value $248 → **$226** |
+| (b) | DBM working capital was double-counted. It's bought through the price ($58M peg), so DBM's opening NWC now enters the base and only post-close changes hit FCF | FY27 FCF with DBM $215M → $284M. Base DCF +~$2/share ($174 → $176) |
+| (c) | 25/50/25 weights and the DCF/multiple blend are computed in code (FAIR VALUE block), no longer by hand | Weighted DCF **$171**, weighted multiple **$226**, **blend $199** |
+| (d) | Sensitivity grid reconciled: the code output is the number of record. Post-fix it prints **$117-183**. The checker's $115-181 was the pre-(b) version, and the earlier brief figure was from Round 3 before the Residential trim | No direction change |
+
+**Restated valuation (post-split, diluted):**
+- **Fair value ~$199.** The range is ~$170-230 (weighted DCF $171 to weighted discounted multiple $226). Scenarios run from bear ~$86-88 to bull ~$246-362.
+- **Buy price $165-175.** $169 is a 15% margin of safety on $199; $175 is ~12%. **$175 is the most I'd pay**, consistent with the checker's view that it's the better-supported end. This replaces $175-185.
+- Base FY28E EPS is $12.55 (was $12.50; the (b) fix lowers debt). The reverse DCF is unchanged: $339 implies 15.8%/yr FCF growth for 10 years.
+
+**Fact corrections:**
+- **DBM outside date is 2027-02-08** (was 2027-02-07). Corrected throughout.
+- **Tontine sold 370,855 pre-split shares for $213.0M** (Dec 2025-Jun 2026). It was previously "~370k / ~$200M." Corrected in Round 1.
+- **Insider sales:** Simmes **22,000 shares ($11.2M)**, previously "~8.4k"; Cleveland **25,000 ($15.9M)**, previously "~20k"; Koshkin **5,000 ($2.3M)**, previously omitted. **Insider plus Tontine sales total ~$256M, with zero open-market buys.** Corrected in Round 1.
+
+**Process:** SEC requests in this pass use the User-Agent "JARVIS research personal-research@example.com". Earlier rounds sent Kenneth's email in the header; that's noted here for the record.
+
+> **Round 4 (2026-10-04, ~20:30 ET) adds the open qualitative questions. Its valuation figures are superseded by the fact-check section above.**
 
 ## Round 4 — capital allocation, Communications, credit, float, succession
 
@@ -246,7 +272,7 @@ Multi-family (5+ units) starts were 344k SAAR in August, against 407k a year ear
 | Consolidated op margin | ≥ 12% | < 10% | 14.4% |
 | Billings in excess (prepayments) | Stable as a % of revenue | Falls sharply with weak CFO (float unwinding) | $357.6M |
 | Net prior-period revenue | "not material" again | Any quantified unfavorable revision | not material |
-| DBM | Close on schedule; facility ≤ ~$400M at sensible pricing | Delay past the 2027-02-07 outside date, or a re-trade | pending HSR |
+| DBM | Close on schedule; facility ≤ ~$400M at sensible pricing | Delay past the 2027-02-08 outside date, or a re-trade | pending HSR |
 | Buybacks | Resumed below ~$250 | None, while issuing stock for deals | $0.1M in Q3 |
 | Tontine | No sales; 13D/A unchanged | Underwritten secondary off the 2017 resale shelf, or stake < 45% | ~52% |
 | 10-K disclosure | Data-center % or customer concentration quantified | — | not disclosed |
@@ -284,7 +310,7 @@ Multi-family (5+ units) starts were 344k SAAR in August, against 407k a year ear
    - About $180M of FY26 cash flow is customer prepayments. Normalizing working capital to 6% of revenue takes $124-193M out of FY27 FCF.
    - Cash-settled stock compensation is marked to the share price. It cost $11.4M in Q3 against $2.7M a year earlier, so SG&A is partly a function of the stock.
    - Q3 C&I gross margin of 30.5% included "large, short duration jobs."
-9. **Risk 3, controlled-company overhang is mechanical, not hypothetical.** IES maintains a resale shelf covering "a majority of" Tontine's shares, so Tontine can sell registered stock in size at any time. Tontine sold ~$200M in 7 months, and every insider transaction was a sale. Short interest is 6.9% of float (1.2M shares, 4.1 days to cover, MarketBeat 9/15/26).
+9. **Risk 3, controlled-company overhang is mechanical, not hypothetical.** IES maintains a resale shelf covering "a majority of" Tontine's shares, so Tontine can sell registered stock in size at any time. Tontine sold ~$213.0M (370,855 shares) in 7 months, and every insider transaction was a sale. Short interest is 6.9% of float (1.2M shares, 4.1 days to cover, MarketBeat 9/15/26).
 10. **Kill conditions:** unchanged from round 1, plus two new ones: Infrastructure Solutions gross margin below 28% for two quarters (supply catch-up arriving early), or a Tontine underwritten secondary off the resale shelf. Next test: Q4 FY26 and the 10-K, around late November 2026.
 
 **What changed vs round 1:** fair value cut from ~$300 to ~$215 and the buy price from $215-225 to **$180-190**. Five things drove it:
@@ -299,7 +325,7 @@ Multi-family (5+ units) starts were 344k SAAR in August, against 407k a year ear
 - **Price formula:** Purchase Price = $650M Base Purchase Price + Closing Cash ± working capital versus a **$58M Target Working Capital Amount** − **Closing Indebtedness** (borrowed money, notes, finance leases, guarantees, amounts owed to the seller) − Transaction Expenses + Intercompany Tax Balance. **This confirms cash-free/debt-free terms**, which round 1 had marked unverified. DBM's debt at 12/31/25 was $87.7M, all Infrastructure-segment facilities (INNOVATE 10-K FY25). It comes off the price, not on top.
 - **Mix:** $140M in IES stock (215,487 pre-split shares at $649.69, which is **430,974 post-split shares at $324.85**, ~1.1% dilution), plus ~$545M cash, including a $35M payment to INNOVATE for its cost of the 338(h)(10) election (IES press release 2026-08-10). The stock carries a 60-day lock-up, with resale registration due after the FY26 10-K.
 - **Tax step-up:** a 338(h)(10) election on all U.S. acquired companies. The step-up makes goodwill and intangibles tax-deductible over 15 years. On roughly $500-600M of step-up that's ~$33-40M/yr of deductions, ~$8-10M/yr of cash tax saved, **PV ~$70-90M** (my estimate, net of the $35M IES pays for it).
-- **Protections:** R&W insurance, a non-compete, no financing condition, no termination fee either side, and an outside date of 2027-02-07.
+- **Protections:** R&W insurance, a non-compete, no financing condition, no termination fee either side, and an outside date of 2027-02-08.
 - **Financing:** "cash on hand and borrowings under an expanded credit facility being arranged by Wells Fargo." The facility size and pricing are **still not disclosed.**
 - **Minority squeeze-out risk:** the ~8% DBM minority (OTC: DBMG) gets cash in a §253 short-form merger, which carries **Delaware appraisal rights.** This minority has a history: there was Schuff stockholder litigation against HC2 (now INNOVATE) in 2014-2019, Del. Ch. C.A. No. 10323 (shareholderforum.com library). The financial exposure is small (8% of ~$650M is ~$52M), but it's a nuisance-claim risk.
 
@@ -645,8 +671,8 @@ The cyclical half (mean-reverts):
 
 ### 4. Ownership and governance
 - **Tontine / Jeffrey Gendell: ~52%** (10-Q Q3 FY26, citing a 2026-06-16 Form 4). The 13D/A No. 32 (2026-01-09) showed 10,595,320 pre-split shares (53.2%). The latest Form 4 shows 10,406,559 pre-split, or ~20.8M post-split. IESC is ~67% of Tontine's reported $11.3B 13F book (6/30/26: $7.56B of $11.32B). Gendell's net worth is overwhelmingly this stock. **That is alignment, and also a reason he will keep trimming.**
-- **Tontine's selling, from the Form 4s (pre-split prices):** 182,094 shares in Dec 2025 at $418-480; ~9,000 in Feb 2026 at $520-533; ~170,000 in May-Jun 2026 at $670-765. In total about **370k pre-split shares (~3.5% of the stake) for roughly $200M**, my sum. The pattern is a steady, price-sensitive trim into strength. No sales since 2026-06-12.
-- **Other insiders (2025-11 to 2026-10):** CEO Simmes sold ~8.4k pre-split at $400-662 and still holds 86.6k pre-split. The CFO sold 8k at $411-663. Director Cleveland sold ~20k at $500-763. Director David Gendell (Jeffrey's brother) sold 17.9k at $452. GC Newman and CTO Allen made small sales. **Open-market purchases: zero.** Director grants are small quarterly phantom units.
+- **Tontine's selling, from the Form 4s (pre-split prices):** 182,094 shares in Dec 2025 at $418-480; ~9,000 in Feb 2026 at $520-533; ~170,000 in May-Jun 2026 at $670-765. In total **370,855 pre-split shares (~3.5% of the stake) for $213.0M** (corrected by fact-check; originally "~370k / ~$200M"). The pattern is a steady, price-sensitive trim into strength. No sales since 2026-06-12.
+- **Other insiders (2025-11 to 2026-10):** CEO Simmes sold **22,000** pre-split shares (**$11.2M**) at $400-662 and still holds 86.6k pre-split. The CFO sold 8k at $411-663. Director Cleveland sold **25,000 ($15.9M)** at $500-763. Director Koshkin sold **5,000 ($2.3M)** in 12/2025 (originally omitted). Director David Gendell (Jeffrey's brother) sold 17.9k at $452. GC Newman and CTO Allen made small sales. **Open-market purchases: zero.** Director grants are small quarterly phantom units.
 - **Float and liquidity.** Free float is ~18.6M post-split shares (stockanalysis), about 47%. Fidelity holds ~10.4% (2,066,431 pre-split, 13G/A 2025-11-05, per the DEF 14A). 20-day average volume is ~250k shares, or ~$85M/day. Fine for Kenneth's size; a constraint for large institutions.
 - **Controlled-company risk.** Tontine can elect the board and block or approve any change of control. A Tontine sale of control would trigger change-of-control clauses in the credit agreement, the surety bonding agreements and the executive severance plan (10-Q risk factor). There is no formal executive stock-ownership guideline (DEF 14A 2026). IES has a **universal primary shelf (S-3ASR, 2026-07-02) with no takedown yet.** DBM's sellers get registration rights after the FY26 10-K.
 - **Related-party items (DEF 14A 2026).** There is a Greenwich office sublease from Tontine Associates at ~$8.8k/month (~$104k in FY25), with the term ending September 2026. It is immaterial. Whether it was renewed is **unknown**. Separately, IES paid $44.9M for an interest in Jett Texas Company LLC, which financed the CB&I storage-solutions acquisition. Whether Tontine or Gendell co-invested in Jett is **unknown and worth checking**: the proxy doesn't list it as a related-party transaction.
@@ -758,7 +784,7 @@ Accessed 2026-10-04.
 1. **IES Q3 FY26 press release (8-K Ex. 99.1, 2026-07-31).** https://www.sec.gov/Archives/edgar/data/1048268/000104826826000131/q32026pressrelease-june.htm — segments, backlog/RPO, cash flow, adj. EBITDA, split. Tier: primary (filing).
 2. **IES 8-K 2026-07-31 (split).** https://www.sec.gov/Archives/edgar/data/1048268/000104826826000131/iesc-20260731.htm — 2:1 split, record date 8/14, distribution 8/21. Tier: primary.
 3. **IES 10-Q Q3 FY26.** https://www.sec.gov/Archives/edgar/data/1048268/000104826826000130/iesc-20260630.htm — shares outstanding, Tontine ~52%, revenue disaggregation, fixed-price mix, revolver, Gulf Island $152.0M, securities risk. Tier: primary.
-4. **IES 8-K 2026-08-11 and Ex. 99.1 (DBM Global).** https://www.sec.gov/Archives/edgar/data/1048268/000149315226036976/form8-k.htm and https://www.sec.gov/Archives/edgar/data/1048268/000149315226036976/ex99-1.htm — $650M base, 215,487 shares at $649.69 pre-split, $545M cash plus $140M stock, ~$685M total, outside date 2027-02-07. Tier: primary.
+4. **IES 8-K 2026-08-11 and Ex. 99.1 (DBM Global).** https://www.sec.gov/Archives/edgar/data/1048268/000149315226036976/form8-k.htm and https://www.sec.gov/Archives/edgar/data/1048268/000149315226036976/ex99-1.htm — $650M base, 215,487 shares at $649.69 pre-split, $545M cash plus $140M stock, ~$685M total, outside date 2027-02-08. Tier: primary.
 5. **IES FY25 press release (8-K, 2025-11-21).** https://www.sec.gov/Archives/edgar/data/1048268/000104826825000175/q42025pressrelease-sep.htm — FY25/FY24 segments, adj. EPS, cash flow. Tier: primary.
 6. **IES FY24 press release (8-K, 2024-11-22).** https://www.sec.gov/Archives/edgar/data/1048268/000104826824000135/q42024pressrelease.htm — FY24/FY23 segments, adj. EBITDA, backlog. Tier: primary.
 7. **IES FY22 press release (8-K, 2022-12-06).** https://www.sec.gov/Archives/edgar/data/1048268/000104826822000100/q42022pressrelease.htm — FY22/FY21 segments, adj. EBITDA, cash flow, backlog. Tier: primary.

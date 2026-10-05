@@ -168,6 +168,9 @@ try {
     return out;
   });
   console.log('CHECKS', JSON.stringify(checks, null, 1));
+  // The checks above switch worlds synchronously; wait out the world crossfade or the
+  // shot catches two screens half-faded on top of each other.
+  await p.waitForTimeout(1500);
   if (await p.$('.world-content[data-world="astra"]')) await p.screenshot({ path: OUT + 'e2e-' + tag + '-astra-report.png' });
   await p.evaluate(() => { window.goTo && goTo('higher', 'hexagon'); });
   await p.waitForTimeout(1500);

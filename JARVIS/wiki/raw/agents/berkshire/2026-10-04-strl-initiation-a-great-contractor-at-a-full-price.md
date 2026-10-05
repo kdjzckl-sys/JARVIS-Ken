@@ -7,6 +7,7 @@ top_find: "ROUND 2: STRL at $533.42 prices the bull case at a 10% hurdle. My seg
 top_conviction: research-deeper
 finds: 1
 rounds: "5 (final; round 5 = hurdle reconciliation + STRL/IESC pair; all 2026-10-04)"
+factcheck_note: "Fact-check pass 2026-10-04: legacy site margin 21.4-27.9% over 7 qtrs (not 24-28%); ROIC ~38% (equity incl. NCI). Model fixes (discounted H2-26 FCF, capex defended; severe/bear float unwind to 8%/15% CL-to-revenue; year-end terminal discounting; rate loop to 14%) cut values $7-14/sh: prob-weighted $315 @10% / $246 @12% / $202 @14%. Buy tiers unchanged: starter <=$300, full <=$250."
 round5_note: "Hurdle: prob-weighted $326 @10% / $255 @12% / $209 @14%; base equals $300 at an 11.3% hurdle, so <=$300 does NOT survive 12%. Tiered buy: starter <=$300, full <=$250. Pair: STRL over IESC for a single data-center-contractor slot (1.64x vs ~2.0x DCF, labor-gated vs factory-gated fade, no controlled-holder overhang); daily-return correlation 0.62 and 50/50 vol 75%, so owning both is largely one bet."
 round4_note: "No change to verdict or values. Atlanta, STRL's core, is now the #1 market under construction (2,882 MW of 7,481 MW, CBRE H1-26). Midwest gap remains (~45-60% of the 2027 pipeline serviceable, estimate). Developer-SPV payment risk is real but bounded (~$70-95M exposure to a largest-size customer). The selloff was cohort-specific (PAVE -6% vs STRL -46%) with the 10y Treasury +82bp to 5.29%. Succession: a successor is expected during 2027; COO Govin (ex-Quanta) is the likely internal path."
 round3_note: "Revisions run 5-10x peers (STRL +6.8% of revenue vs MTZ +0.8%, PRIM -0.3%) but are auditor-tested, cash-backed and not claims-driven: contingency release at a cyclical peak, not manipulation. Hyperscaler capex ~2x y/y and signed-not-commenced leases ~3.5x, so the 2027 first-dig pipeline is growing. Model audit +$4/sh. Fair value ~$315-450 (prob-weighted ~$326 @10%); buy <=$300 unchanged."
@@ -25,6 +26,37 @@ This is a single-name Lane 3 deep-diligence pass on Sterling Infrastructure (STR
 - **New coverage.** STRL had never been carded. It goes onto the watchlist today as Lane 3 `research-deeper` with a price trigger.
 - **The price path is the story.** $349 a year ago → $529 into Q1 earnings → $868 a week after the 2026-05-04 Q1 beat-and-raise (FY26 adj EPS guide went from $13.45-14.05 in Feb to $18.40-19.05) → $1,005.68 intraday high on 2026-06-04 → $533.42 now. Q2 (2026-08-03) beat again and raised guidance to $19.70-20.30, and the stock still fell ~11-13% on the print. The whole peer set peaked in early May and fell with it: PRIM -61% from its high, MTZ -51%, DY -52%, EME -17%. IESC is the exception, near its August high. This was a sector de-rating, not a STRL-specific break.
 - **Interaction with existing watchlist:** none. STRL does not overlap with any tracked name.
+
+## Fact-check corrections (2026-10-04)
+An independent fact-checker verified 16 claims: 14 confirmed, 2 corrected. Four model judgment calls were flagged as leaning optimistic. **This section supersedes any conflicting figure in Rounds 1-5 below.**
+
+**Claim corrections (fixed in place):**
+1. **Legacy site margin.** The seven-quarter range is **21.4%-27.9%** (Q1-25 21.4%, Q4-25 23.9%), not "held 24-28%". The R2-1 sentence is corrected. The thesis survives: it is still a ~6-7pt cushion over CEC. But the downside of the range is wider than I stated, which strengthens the margin-fade bear case.
+2. **ROIC.** One consistent figure: **~38% TTM**, with equity including NCI (NOPAT $461M ÷ invested capital ~$1.21B). It replaces "39%" in the R2-1 peer table and the R5 pair table, and "~38-42%" in the round-1 table.
+
+**Model fixes (`areas/personal/berkshire/models/strl_model.py`; every change is commented in the code):**
+
+| Flag | Resolution | Effect |
+|---|---|---|
+| H2-26 FCF (~$288M) added undiscounted; ~$65M H2 capex vs the $130-140M FY guide | **Discounted** 0.2y. **Capex defended:** the FY guide of $130-140M minus H1 actual capex of $69.6M leaves $60-70M for H2, so ~$65M is consistent with the full-year guide. | ~-$0.5/sh |
+| Severe-bear float drain too small (~$154M in 2027, then release) | Explicit contract-liabilities/revenue path that **unwinds toward the pre-boom level**. History (XBRL, year-end): 2019 5.2%, 2020 8.0%, 2021 7.5%, 2022 13.5%, 2023 22.5%, 2024 24.0%, 2025 26.2%; Q2-26 23.3%. **Severe: 16% → 10% → 8%** (2027-29). **Bear: 19% → 17% → 15%.** Severe-bear FCF is now $376M (2027) and **$70M (2028)**, with ~$350M of working capital absorbed over 2027-29. | Severe -$14/sh; bear -$10/sh |
+| Terminal value discounted at mid-2035 (8.75 yrs) | Moved to **year-end 2035 (9.25 yrs)** from the 2026-10 valuation date | Bull -$15, base -$10/sh |
+| Rate loop only 7-10% | Extended to 7-14%. A **HURDLE TABLE** block now reproduces the brief's table directly from the script | — |
+
+**Restated values per share** (weights 20/45/25/10, all fixes applied):
+
+| Hurdle | Bull | Base | Bear | Severe | **Prob-weighted** |
+|---|---|---|---|---|---|
+| 10% | $514 | $346 | $180 | $109 | **$315** (was $326) |
+| 12% | $397 | $271 | $143 | $86 | **$246** (was $255) |
+| 14% | $323 | $223 | $119 | $72 | **$202** (was $209) |
+
+Base equals $300 at an **11.1%** hurdle (was 11.3%) and equals $250 at 12.8%.
+
+**Buy tiers: unchanged.**
+- **Starter ≤$300.** That is base value at an 11.1% hurdle, and ~13% below base at 10% ($346).
+- **Full position ≤$250.** That is ~probability-weighted value at 12% ($246), and base value at 12.8%.
+- The fixes cut values by $7-14/share, which isn't enough to move a tier set in round numbers. But $250 now sits ~2% above probability-weighted value at 12% rather than at it. **Fair value restated: ~$315 probability-weighted at 10% (range $246-346 across 10-12% hurdles and base/weighted).** ≤$300 still does not survive a 12% hurdle.
 
 ## ROUND 5 — hurdle + pair (final round, 2026-10-04 evening)
 
@@ -71,7 +103,7 @@ IESC figures come from the IESC brief (`2026-10-04-iesc-initiation-a-great-opera
 | Data-center dependence | E-Infra was 78% of Q2-26 revenue, and 92% of E-Infra backlog is mission-critical (DC + semis + manufacturing). Effectively ~70%+ of revenue. | Data-center share is not disclosed. The IESC run estimates 30-70% of revenue, with segments citing data centers as the driver producing **92% of Q3 segment operating income**. Residential is ballast. | IESC, slightly (some non-DC ballast) |
 | Earnings quality (prior-period revisions) | **+6.8% of revenue (2025), +7.0% (H1-26); ~40% of operating income.** Clean (auditor-tested, cash-backed) but cyclical. | **"Not material"** every year FY22 through 9M-FY26. Gross revisions undisclosed; one loud loss year (FY22). | **IESC, clearly** |
 | Prepayment / float dependence | Contract liabilities $803M ≈ **23% of TTM revenue** | Billings in excess $357.6M ≈ **9% of TTM revenue**. ~$180M of FY26 cash flow is prepayment; normalizing costs FY27 $124-193M. | IESC (smaller float as a share of revenue) |
-| ROIC (TTM) | ~39% (filing-derived) | ~47% (IESC run), ~44% (my filing-derived figure, round 2) | IESC, slightly |
+| ROIC (TTM) | ~38% (filing-derived; equity incl. NCI) | ~47% (IESC run), ~44% (my filing-derived figure, round 2) | IESC, slightly |
 | Governance | Widely held (passive ~21%). Independent chair. **CEO transition expected 2027**; CFO 15 months in; GC retiring. | **Controlled company:** Tontine/Gendell ~52%, with a **resale shelf covering a majority of Tontine's shares**. New CEO since 7/2025, executive chair Gendell. | STRL (a people risk is fixable; a structural supply overhang is permanent) |
 | Insider selling (no open-market buys at either) | CEO sold ~$89M (Mar-Apr 2026, 10b5-1); ~$155M still held | Tontine sold ~$200M in 7 months; insider selling ~$146.5M (GuruFocus, scraped); buybacks stopped | STRL (seller isn't a majority holder with a shelf) |
 | Margin-fade mechanism | Site-development margin depends on **crews and fleet**. Crews scale slowly; entry arrives in 2-3 years via PE and aggregates roll-ups. Revision normalization is the main fade. | Infrastructure Solutions ~24% is an **enclosure-factory scarcity rent.** Factory square footage is being added industry-wide, by IES itself too (+~1M sq ft). Communications carries an electrician rent like STRL's. | STRL (labor-gated supply responds more slowly than factory-gated supply) |
@@ -289,7 +321,7 @@ Totals: five-company quarterly capex went from ~$97B to ~$194B (**~2.0x y/y**). 
 | Share count | 31.1M diluted (Q2-26 diluted 31.14M; basic 30.69M), held flat. SBC is expensed in GAAP NI and not added back, so flat shares funded by offsetting buybacks is internally consistent. | None | 0 |
 | Tax rate | 24.5% (FY26 guide ~24.5%; FY25 24.2%). | None | 0 |
 | D&A vs capex | Depreciation 1.8% of revenue (FY26 guide $72-75M) plus $40M amortization; capex 3.3% (FY26 guide $130-140M; history 3.1-3.8%). Amortization is added back in perpetuity: it's tax-deductible (10-Q), so the terminal value carries a ~$10M/yr tax shield that will eventually expire. | Noted; immaterial (~$1/sh) | ~-1 (not changed) |
-| Terminal growth vs reinvestment | 2035 base: NOPAT 13.7% of revenue, net reinvestment 1.35% of revenue, reinvestment rate ~10%. Implied RONIC at g = 3% is ~30%, vs ~39% TTM ROIC. Consistent and slightly conservative. | None | 0 |
+| Terminal growth vs reinvestment | 2035 base: NOPAT 13.7% of revenue, net reinvestment 1.35% of revenue, reinvestment rate ~10%. Implied RONIC at g = 3% is ~30%, vs ~38% TTM ROIC. Consistent and slightly conservative. | None | 0 |
 | Minority / JV share | NCI deducted at ~1% of revenue (FY26 guide ~$40M), but **round 2's net cash included $157.6M of JV cash**, part of which belongs to JV partners. | **Fixed:** use generally-available net cash ($306.9M - $283.9M = $23M) less $95M max earn-outs | -$5 |
 | Stub period | Round 2 started discounting at FY27 and **omitted H2-2026 cash flow** while using a 6/30/26 balance sheet. | **Fixed:** add est. H2-26 FCF ~$288M (NI ~$293M + D&A ~$60M - capex ~$65M, working capital flat) | +$9 |
 | Implicit legacy margin in base | A blended 22% E-Infra margin in 2030 with CEC at ~33% of E-Infra and ~14% margin implies legacy site still at ~26%. Base is therefore **not** harsh on legacy margins. MTZ-level revisions would land near the bear case. | Disclosed, not changed | 0 |
@@ -347,7 +379,7 @@ The $380 level no longer gives a margin of safety. It is fair value on a base ca
 
 Sources: Q3-25 10-Q MD&A ($41.4M / $4.1M); FY25 10-K MD&A (FY CEC $170.4M / $19.4M, so Q4 = FY minus Q3); Q1-26 10-Q ($156.1M / $12.3M); Q2-26 10-Q ($239.9M / $25.2M). Q2-26 legacy includes one month of Stone Ridge ("not material", 10-Q).
 
-The call's "upper 20s" legacy and "roughly 12%" CEC are confirmed within ~1-2pts. CEC margins are rising, from 7.9% to 10.5% across the last two quarters. Legacy has held 24-28% for seven straight quarters.
+The call's "upper 20s" legacy and "roughly 12%" CEC are confirmed within ~1-2pts. CEC margins are rising, from 7.9% to 10.5% across the last two quarters. Legacy site margin has ranged **21.4%-27.9%** over seven quarters (Q1-25 21.4%, Q4-25 23.9%, the rest 24.1-27.9%) *(corrected in fact-check pass)*.
 
 **FY26 gross-margin guide of 25.0-25.5%: CLOSED, primary.** It is stated in the Q2-26 investor deck "2026 Modeling Considerations" (8-K Ex. 99.2, 2026-08-03), against 23% in FY25. The same table shows things round 1 missed:
 - G&A of 5.2-5.5% of revenue.
@@ -369,7 +401,7 @@ FY26 E-Infra adjusted operating-margin guide of 23-24% (Q4-25 call): still scrap
 | P/E (TTM GAAP diluted) | 38.4x | 24.5x | 30.2x† | 31.0x |
 | EV / (GAAP OI + D&A) | 23.3x | 15.8x | 23.8x | 15.4x |
 | FCF yield (OCF - capex) | 3.0% | 3.4% | 1.7% | 2.1% |
-| ROIC (OI × (1 - 24.5%) ÷ (equity + debt - cash)) | 39% | 46% | 44% | 7% |
+| ROIC (OI × (1 - 24.5%) ÷ (equity incl. NCI + debt - cash)) | ~38% *(corrected from 39%: STRL's XBRL equity excluded NCI)* | 46% | 44% | 7% |
 | Net cash (debt) | +$181M | +$924M | +$388M | ($579M) |
 
 †IESC did a 2-for-1 split, distributed 2026-08-21 (IESC 8-K / Q3-FY26 release). The XBRL cover still shows 19.9M pre-split shares, so I doubled the count and halved EPS.
@@ -616,7 +648,7 @@ Notes: 2021 is pre-RHB-deconsolidation and pre-recast. The FY23 10-K recast 2022
 | Fwd P/E | 26.7x FY26 adj guide / 21.0x FY27 consensus ($25.40) | 27.0x | 22.6x | 19.9x | 19.9x | 14.9x |
 | EV/EBITDA | 22.4x TTM adj / 17.9x FY26 guide | 24.0x | 17.2x | 16.5x | 15.3x | 11.8x |
 | FCF yield TTM | 2.95% | 1.7% | 3.4% | 2.1% | 1.4% | 5.7% |
-| ROIC | ~38-42% | 41% | 37% | 7% | 11% | 10% |
+| ROIC | ~38% | 41% | 37% | 7% | 11% | 10% |
 | Net cash (debt) | +$0.18B | +$0.31B | +$0.38B | ($1.06B) | ($2.92B) | ($2.70B) |
 
 Peer data: stockanalysis.com statistics pages, 2026-10-02 close. Peer forward P/Es are stockanalysis definitions and were not re-derived.
