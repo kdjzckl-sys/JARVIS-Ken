@@ -176,7 +176,14 @@ const one = jobs => jobs.map(j => {
   E.commitPhilosophy(j.phil);
   const o = E.runScoringPipeline(); if (!o.ok) return { err: o.error };
   const sc = o.scoreCard;
-  return { p: sc.selectedPrimary, s: sc.selectedSecondary, sh: sc.selectedShadow, m: +(sc.ranked[0][1] - sc.ranked[1][1]).toFixed(3) };
+  const res = { p: sc.selectedPrimary, s: sc.selectedSecondary, sh: sc.selectedShadow, m: +(sc.ranked[0][1] - sc.ranked[1][1]).toFixed(3) };
+  if (j.diag) { // BLEND_DIAG=1: raw components so the secondary failure can be attributed
+    const g = k => { try { return JSON.parse(localStorage.getItem('altego.' + k)); } catch (e) { return null; } };
+    const tg = g('traitGraph'), ex = g('phase2Extraction'), ph = g('philProfile');
+    res.d = { rank: sc.ranked.map(x => x[0]), fs: Object.fromEntries(sc.ranked.map(x => [x[0], +x[1].toFixed(4)])),
+              chart: tg && tg.archetypePrior, kw: ex && ex.archetypeUpdates, phil: ph && ph.archetypePrior };
+  }
+  return res;
 });
 const out = new Array(users.length);
 const CHUNK = 200;
@@ -186,7 +193,8 @@ await Promise.all(pages.map(async pg => {
   while (next < users.length) {
     const s = next; next += CHUNK;
     const slice = users.slice(s, s + CHUNK);
-    const res = await pg.evaluate(`(${one.toString()})(${JSON.stringify(slice.map(u => ({ birth: u.birth, answers: u.answers, phil: u.phil })))})`);
+    const DIAG = !!process.env.BLEND_DIAG;
+    const res = await pg.evaluate(`(${one.toString()})(${JSON.stringify(slice.map(u => ({ birth: u.birth, answers: u.answers, phil: u.phil, diag: DIAG })))})`);
     slice.forEach((u, k) => { out[s + k] = res[k]; });
     done += slice.length;
     if (done % 5000 < CHUNK) { const el = (Date.now() - t0) / 1000; process.stdout.write(`\r${done}/${users.length} users  ${el.toFixed(0)}s  eta ${(el / done * (users.length - done)).toFixed(0)}s   `); }
@@ -230,6 +238,11 @@ const report = {
   cells: mapFin(G.cells)
 };
 fs.mkdirSync(RUNS, { recursive: true });
+if (process.env.BLEND_DIAG) {
+  const rows = users.map((u, i) => { const c = cells[u.cIdx], f = out[i]; return f && !f.err ? { A: c.A, B: c.B, split: c.nA + '/' + c.nB, c: c.c, time: c.time, p: f.p, s: f.s, ...f.d } : null; }).filter(Boolean);
+  fs.writeFileSync(RUNS + 'blend-diag.json', JSON.stringify(rows));
+  console.log('diag rows -> runs/blend-diag.json (' + rows.length + ')');
+}
 const file = RUNS + 'blend-' + report.meta.ran.replace(/[:.]/g, '-') + '-' + appCommit + (appDirty ? '-dirty' : '') + '.json';
 fs.writeFileSync(file, JSON.stringify(report));
 const h = report.headline, ho = report.headlineOrdered, P = x => x.pct;
