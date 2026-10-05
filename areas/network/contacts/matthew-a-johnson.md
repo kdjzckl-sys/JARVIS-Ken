@@ -69,3 +69,4 @@ Recorded from Kenneth's words only: name, seat, firm, and that they spoke on 202
 - 2026-10-04 — Channel confirmed by Kenneth: LinkedIn. The thread already exists; the next touch is a reply in that thread, not a new connection note. Profile URL not yet recorded.
 - 2026-10-04 — Kenneth added: went to Williams College.
 - 2026-10-05 — Kenneth supplied the LinkedIn profile URL; recorded in `linkedin`. Not visited or enriched (known-contact rule).
+- 2026-10-05 — Open: what was discussed on 10-04 is still unknown. Kenneth will add it before the 11-01 touch (sticky in `inbox.md`).

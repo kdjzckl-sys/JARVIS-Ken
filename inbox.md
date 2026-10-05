@@ -290,3 +290,13 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-10-05 10:29] bmw FAILED — no deliverable at JARVIS/wiki/raw/agents/bmw (cost $0.81, turns=7, see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\bmw\2026-10-05T10-26-41.log)
 
 - [reels] Alt. Ego re-render COMPLETE: all 41 reels current, covers exported. Nothing is blocking a post. (2026-10-05)
+[2026-10-05T10:59:48] [P0] chairman escalation — auctus: EFK Randy + BHS Woodhold both 33d at cold cliff — call NOW or log close-lost (only 2 live deals, 0 wins)  Brief: JARVIS/wiki/raw/agents/chairman/2026-10-05-executive-brief.md
+[2026-10-05T10:59:48] [P0] chairman escalation — career: Bain Consulting Kickstart closes TONIGHT 11:59pm PST — submit now (~10 min)  Brief: JARVIS/wiki/raw/agents/chairman/2026-10-05-executive-brief.md
+[2026-10-05T10:59:56] [P1] chairman escalation — jarvis: 20 failed loops (0x800710E0 systemic) + 4 OSes erring live + extro 12/7d + aston 11/7d — fleet degradation  Brief: JARVIS/wiki/raw/agents/chairman/2026-10-05-executive-brief.md
+[2026-10-05T10:59:57] [P1] chairman escalation — career: Bracco (Santander CIB MD) send due TODAY — extro Draft B ready, hook expires Oct 31  Brief: JARVIS/wiki/raw/agents/chairman/2026-10-05-executive-brief.md
+[2026-10-05T10:59:57] [P1] chairman escalation — alt-ego: Alt.Ego friends beta MONDAY-CHECKLIST gated on Ultron re-gate (in-flight); raise window opens Oct 12  Brief: JARVIS/wiki/raw/agents/chairman/2026-10-05-executive-brief.md
+[2026-10-05T10:59:57] [P1] chairman escalation — career: Deutsche Bank info session (10-08): register by tomorrow 10-07  Brief: JARVIS/wiki/raw/agents/chairman/2026-10-05-executive-brief.md
+[2026-10-05T10:59:57] [P1] chairman escalation — auctus: HPD Lapse opener ship-ready (aston 10-02, 14 NYC PM firms); Jan HPD window = October is opener time, send by Tue 10-06  Brief: JARVIS/wiki/raw/agents/chairman/2026-10-05-executive-brief.md
+[2026-10-05T11:00:14] [P2] chairman escalation — auctus: extro 12 of 41 errors in 7d (above 10-in-7d threshold)  Brief: JARVIS/wiki/raw/agents/chairman/2026-10-05-executive-brief.md
+[2026-10-05T11:00:14] [P2] chairman escalation — auctus: aston 11 of 13 errors in 7d (above 10-in-7d threshold, 85% failure rate)  Brief: JARVIS/wiki/raw/agents/chairman/2026-10-05-executive-brief.md
+[2026-10-05T11:00:49] [P2] network — Matthew A. Johnson (UBS converts): add what you two discussed on 10-04 to `areas/network/contacts/matthew-a-johnson.md` before the 11-01 touch, so the follow-up builds on the real conversation.
