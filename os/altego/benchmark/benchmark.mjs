@@ -19,12 +19,18 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { execSync } from 'node:child_process';
 import { createRequire } from 'node:module';
-import { ON, NEUTRAL } from './bank.mjs';
+import * as BANK1 from './bank.mjs';
+import * as BANK2 from './bank2.mjs';
+// BANK=2 runs on the HELD-OUT bank (bank2.mjs, written blind to the keyword lists and bank.mjs).
+// Vocabulary work is judged on bank 2; bank 1 gains alone may be fitting the test to the test.
+const HELD = process.env.BANK === '2';
+const ON = HELD ? BANK2.ON2 : BANK1.ON, NEUTRAL = HELD ? BANK2.NEUTRAL2 : BANK1.NEUTRAL;
+const SFX = HELD ? '-bank2' : '';
 
 // ALTEGO_ROOT points the bench at a worktree (e.g. C:/Users/lionelke/Downloads/altego-wt/dilemma).
 const ROOT = (process.env.ALTEGO_ROOT || 'C:/Users/lionelke/Downloads/Alt.-Ego-').replace(/\\/g, '/').replace(/\/$/, '');
 const DIR = 'C:/Users/lionelke/Downloads/JARVIS/os/altego/benchmark/';
-const RUNS = DIR + 'runs/';
+const RUNS = DIR + (process.env.BANK === '2' ? 'runs-bank2/' : 'runs/');
 const cmd = process.argv[2] || 'run';
 const ARCHS = ['sovereign','sage','warrior','creator','magician','lover','explorer','rebel','caregiver','hero','innocent','jester'];
 const ONS = [0, 1, 2, 3, 4, 5, 6, 7, 8];
@@ -43,13 +49,13 @@ function wilson(k, n) {
 
 if (cmd === 'freeze') {
   const f = process.argv[3]; if (!f) throw new Error('freeze <runs/file.json>');
-  fs.copyFileSync(path.resolve(f), DIR + 'BASELINE.json');
+  fs.copyFileSync(path.resolve(f), DIR + 'BASELINE' + SFX + '.json');
   console.log('BASELINE.json <- ' + f);
   process.exit(0);
 }
 if (cmd === 'compare') {
   const latest = process.argv[3] || RUNS + fs.readdirSync(RUNS).filter(x => x.endsWith('.json')).sort().pop();
-  const A = JSON.parse(fs.readFileSync(DIR + 'BASELINE.json', 'utf8')), B = JSON.parse(fs.readFileSync(latest, 'utf8'));
+  const A = JSON.parse(fs.readFileSync(DIR + 'BASELINE' + SFX + '.json', 'utf8')), B = JSON.parse(fs.readFileSync(latest, 'utf8'));
   console.log(`baseline ${A.meta.appCommit} (${A.meta.ran})  vs  ${B.meta.appCommit}${B.meta.appDirty ? '+dirty' : ''} (${B.meta.ran})`);
   const line = (label, a, b, lowerIsBetter = false) => {
     const sig = a && b && (b.lo > a.hi || b.hi < a.lo);

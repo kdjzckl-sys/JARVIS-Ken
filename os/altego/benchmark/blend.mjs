@@ -20,12 +20,18 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { execSync } from 'node:child_process';
 import { createRequire } from 'node:module';
-import { ON, NEUTRAL } from './bank.mjs';
+import * as BANK1 from './bank.mjs';
+import * as BANK2 from './bank2.mjs';
+// BANK=2 runs on the HELD-OUT bank (bank2.mjs, written blind to the keyword lists and bank.mjs).
+// Vocabulary work is judged on bank 2; bank 1 gains alone may be fitting the test to the test.
+const HELD = process.env.BANK === '2';
+const ON = HELD ? BANK2.ON2 : BANK1.ON, NEUTRAL = HELD ? BANK2.NEUTRAL2 : BANK1.NEUTRAL;
+const SFX = HELD ? '-bank2' : '';
 
 const ROOT = (process.env.ALTEGO_ROOT || 'C:/Users/lionelke/Downloads/Alt.-Ego-').replace(/\\/g, '/').replace(/\/$/, '');
 const DIR = 'C:/Users/lionelke/Downloads/JARVIS/os/altego/benchmark/';
-const RUNS = DIR + 'runs/';
-const BASE_FILE = DIR + 'BLEND_BASELINE.json';
+const RUNS = DIR + (process.env.BANK === '2' ? 'runs-bank2/' : 'runs/');
+const BASE_FILE = DIR + 'BLEND_BASELINE' + SFX + '.json';
 const cmd = process.argv[2] || 'run';
 const ARCHS = ['sovereign','sage','warrior','creator','magician','lover','explorer','rebel','caregiver','hero','innocent','jester'];
 const SPLITS = [[6, 2], [5, 3], [4, 4], [4, 2], [3, 3]];
@@ -240,8 +246,8 @@ const report = {
 fs.mkdirSync(RUNS, { recursive: true });
 if (process.env.BLEND_DIAG) {
   const rows = users.map((u, i) => { const c = cells[u.cIdx], f = out[i]; return f && !f.err ? { A: c.A, B: c.B, split: c.nA + '/' + c.nB, c: c.c, time: c.time, p: f.p, s: f.s, ...f.d } : null; }).filter(Boolean);
-  fs.writeFileSync(RUNS + 'blend-diag.json', JSON.stringify(rows));
-  console.log('diag rows -> runs/blend-diag.json (' + rows.length + ')');
+  fs.writeFileSync(RUNS + 'diag-blend.json', JSON.stringify(rows));
+  console.log('diag rows -> runs/diag-blend.json (' + rows.length + ')');
 }
 const file = RUNS + 'blend-' + report.meta.ran.replace(/[:.]/g, '-') + '-' + appCommit + (appDirty ? '-dirty' : '') + '.json';
 fs.writeFileSync(file, JSON.stringify(report));
