@@ -53,7 +53,42 @@ What the gap does to price: if FY27 lands at our $272M and the stock holds today
 
 **Pitch-fit score (provisional): 4/10 as a long, 7/10 as a skeptical/short pitch if BAM allows one.** The open BAM question "long only?" decides it, and so does the $3B eligibility test.
 
-## ROUND 7 — governance plumbing and index mechanics, resolved from primary rules (2026-10-05, 16:30-16:40 ET)
+## ROUND 8 — data integrity, and a correction on arm's length (2026-10-05, 16:35-16:45 ET)
+
+### What changed vs Round 7 (read this first)
+1. **CORRECTION to Round 2 item 3 ("WaterBridge isn't underpaying LB").** LB's IPO prospectus (424B4, 2024-06-28) discloses its own fee ranges as of 12/31/23: "produced water royalties under our SURAs ranged from **$0.10 per barrel to $0.24 per barrel** ... and skim oil royalties ... ranged from **15% to 50% of net proceeds**." The FY25 10-K's WaterBridge-specific guide is "$4.0 million to $6.0 million per year **including skim oil royalties**" per 100,000 bpd, which is **$0.11-0.16/bbl all-in**. Stripping a skim-oil component, worth roughly $0.01-0.04/bbl on WaterBridge's ~$0.08/bbl skim-oil revenue at a 15-50% share (my estimate), leaves **~$0.08-0.15/bbl for the produced-water royalty proper: the bottom of LB's own range, possibly below it.**
+   - **Revised read:** WaterBridge pays LB more per barrel than TPL's *average* ($0.079), but on LB's own disclosed schedule it sits in the low half. That is consistent with an anchor-tenant volume discount, and also with value leaking to the affiliate. **The filings can't distinguish the two.**
+   - The date mismatch (a 2023 range vs a 2025 guide) is noted. This is an inference, not a confirmed underpayment.
+   - **The governance conclusion gets stronger, not weaker.** The water toll is *plausibly* fair but **not demonstrably at market**, and the data-center deals are where the incentive math (R7 item 3) points the wrong way.
+2. **Data integrity: clean.** Twelve load-bearing figures re-matched exactly against SEC XBRL company facts (CIK 1995807, pulled fresh 2026-10-05):
+
+| Figure | Brief | XBRL |
+|---|---|---|
+| Revenue Q2-26 / H1-26 / FY25 | $66.84M / $117.85M / $199.09M | 66,840 / 117,845 / 199,093 (K) |
+| Revenue Q3-25 / Q1-26 | — | 50,831 / 51,005 (K) |
+| Net income (consolidated) Q2-26 | $31.0M | 31,049 (K) |
+| Total debt 6/30/26 | $545.2M | 545,219 (K) |
+| Cash 6/30/26 | $39.8M | 39,797 (K) |
+| Operating cash flow H1-26 / FY25 | $82.5M / $126.3M | 82,491 / 126,273 (K) |
+| Acquisitions FY24 / FY25 | $723.4M / $229.0M | 723,367 / 229,048 (K) |
+| Capex FY25 | ~$4.2M | 4,236 (K) |
+| SBC H1-26 | $22.5M | 22,504 (K) |
+
+3. **The quarterly revenue series makes the lumpiness visible.** Q2-25 $47.5M → Q3-25 $50.8M → Q4-25 $56.8M (derived: FY less 9M) → **Q1-26 $51.0M** → **Q2-26 $66.8M**. Revenue *fell* in Q1-26 despite a full quarter of the 1918 Ranch acreage, then jumped 31% on easements. **Two of the last four quarters show no sequential growth.** The Street's FY27 +23% assumes Q2 is the new base.
+4. **The $50.5M vs $55.9M WaterBridge gap (R1-4) probably reflects scope.** The "WaterBridge Combination" (2025) folded Desert Environmental's waste facilities into WaterBridge. Note 12's $55.9M covers all "affiliate access agreements"; the business section's $50.5M likely uses the narrower pre-combination WaterBridge perimeter. **Likely, not confirmed.**
+5. **Other prospectus benchmarks for the record (12/31/23):**
+   - pipeline easements $20-450 per rod;
+   - road easements $75-150 per rod;
+   - well pads from $7,000 per acre;
+   - brackish water $0.25-1.10/bbl by channel;
+   - caliche $5-10 per cubic yard;
+   - sand royalties $2.00-3.00/ton.
+
+### R8 sources (additional, accessed 2026-10-05)
+33. **LB IPO prospectus, 424B4 (2024-06-28)** https://www.sec.gov/Archives/edgar/data/1995807/000119312524172433/d752700d424b4.htm — fee ranges as of 12/31/23 (produced water $0.10-0.24/bbl, skim oil 15-50% of net proceeds, easements per rod, brackish and caliche pricing). Tier: primary.
+34. **SEC XBRL company facts, CIK 1995807** https://data.sec.gov/api/xbrl/companyfacts/CIK0001995807.json — data-integrity re-match. Tier: primary.
+
+## ROUND 7 — governance plumbing and index mechanics, resolved from primary rules (2026-10-05, 16:30-16:35 ET)
 
 ### What changed vs Round 6 (read this first)
 1. **The Russell question is resolved, and it shrinks the index bid.** Russell's methodology (primary) does two things to LB. It excludes "US limited liability companies," which is why LB is converting. And for a holding company whose sole asset is an operating entity's membership units, "total market capitalization will be calculated based on 100% of the value of all membership interests." So LB ranks on **~$6.5B**. The June-2026 Russell 1000/2000 breakpoint was **$5.7B** (FTSE Russell 2026 recon summary, via search). **LB would enter the Russell 1000, not the Russell 2000.** Index weight is float-adjusted on the listed Class A, and Russell 1000 / Midcap trackers own a far smaller share of each constituent than Russell 2000 trackers do.
@@ -295,7 +330,7 @@ The output reconciles: base 2027E revenue $287M, EBITDA $259M, unlevered FCF $19
 ### What changed vs Round 1 (read this first)
 1. **Value up modestly, verdict unchanged.** I added WaterBridge's **Speedway** pipeline as its own stream. Probability-weighted value moves from $27.5 to **$29.6 @10%** ($24.4 @12%, $20.6 @14%), and price/value from 3.05x to **2.83x**. TPL is 2.50x on the same script. LB is still the more expensive of the two.
 2. **Speedway is the best concrete bull fact in the file.** WaterBridge's 10-K: Phase I moves **500,000 bpd** from Eddy/Lea (NM) "to out-of-basin pore space in the Central Basin Platform owned by LandBridge." It started taking water in **July 2026** (WBI 10-Q). Phase II (+500,000 bpd) went to open season on 2026-02-23. At LB's own $4-6M per 100,000 bpd, Phase I is **$20-30M/yr gross**, ~10-15% of 2026 Adj. EBITDA.
-3. **The arm's-length test, from the counterparty's books.** WaterBridge (NYSE: WBI) reports paying LB **$15.9M in Q2-26** and **$28.2M in H1-26** under the access and surface-use agreements. LB booked $34.1M of WaterBridge revenue in H1, and its related-party receivable rose $4.9M, so the two sets of books reconcile on an accrual basis. **Per barrel, WaterBridge pays LB more than TPL earns, not less:** ~$0.11-0.16/bbl including skim oil, against TPL's $0.084. WaterBridge isn't underpaying LB.
+3. **The arm's-length test, from the counterparty's books.** WaterBridge (NYSE: WBI) reports paying LB **$15.9M in Q2-26** and **$28.2M in H1-26** under the access and surface-use agreements. LB booked $34.1M of WaterBridge revenue in H1, and its related-party receivable rose $4.9M, so the two sets of books reconcile on an accrual basis. **Per barrel, WaterBridge pays LB more than TPL earns, not less:** ~$0.11-0.16/bbl including skim oil, against TPL's $0.084. WaterBridge isn't underpaying LB. *(Round 8 correction: against LB's own IPO-disclosed range of $0.10-0.24/bbl excluding skim oil, WaterBridge's rate sits in the bottom half, so "not demonstrably at market" is the accurate claim. See R8 item 1.)*
 4. **But the language differs.** WBI describes its Devon and San Mateo agreements as "on terms substantially similar to those generally available." Its LandBridge agreements get no such sentence, only "fee schedules and arrangements." LB's 10-K says WaterBridge pricing "is consistent with" its MD&A, and that MD&A gives no numeric ranges.
 5. **The real conflict is where data-center value lands, not the water toll.** Both data-center counterparties are Five Point vehicles: **PowLan** (50% Five Point, 50% an unnamed developer) and **PowerBridge** (a Five Point portfolio company). LB gets ground rent. Five Point keeps the developer and power economics in entities where it owns far more than its 61% of LB.
 6. **The Texas charter is less minority-friendly than TPL's.** LB's charter adopts the TBOC's **3% ownership threshold for derivative suits**, a demand requirement, and a **$1M-or-3% threshold for shareholder proposals** (DEF 14C). TPL's 2026 Texas proposal adopted **no** ownership thresholds (TPL brief R3). At LB, 3% is ~2.3M shares (~$195M). Only Horizon (5.8M) or First Manhattan (6.7M) clears it alone, and **that is the governance answer for BAM.**

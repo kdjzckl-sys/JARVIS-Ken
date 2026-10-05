@@ -3,17 +3,18 @@ agent: berkshire
 query: Lane 3 initiation-grade diligence on Belden Inc. (NYSE BDC) for the BAM AI-infrastructure pitch shortlist, requested by Kenneth via caller 2026-10-05
 date: 2026-10-05
 lanes_covered: "3,4"
-top_find: "ROUND 1: BDC at $112.46 is roughly fair on a 10% hurdle (base $101, prob-weighted $91), not cheap. Guidance is reliable only one quarter out: adj EPS beat the top of the range in 22 of 23 quarters, but every multi-period target (FY23 guide, '$8.00 by 2025') was missed, and the Q2-26 'beat' was mostly a $0.25 tariff refund. The data-center slice is ~$175M, ~5% of pro forma revenue."
+top_find: "FINAL (R5): BDC at $111.35 is worth ~$85-95 on a leverage-consistent hurdle (unlevered @10% prob-wtd $91; FCFE @12% $85). The Street's $153 needs an 8.4% discount rate. Guidance is a one-quarter sandbag (22/23 adj-EPS beats) but 0-for-2 on multi-period promises ($8.00-by-2025 missed). The Q2 'beat' included $13.6M of 2025-period tariff refunds. White-space AI is ~$20M of contracts (~0.5% of revenue). RUCKUS cost ~17x trailing Belden-definition EBITDA. Watchlist: starter <=$80, full <=$65."
 top_conviction: research-deeper
 finds: 1
-rounds: "4 (2026-10-05)"
+rounds: "5 (final; all 2026-10-05, ~16:15-16:35 ET; fact-check pass appended)"
+round5_note: "Hurdle: unlevered FCF @10/12/14% gives prob-wtd $91/$55/$32 (base $101/$63/$39); FCFE @10/12/14% gives $118/$85/$65. A 10% asset hurdle re-levered to ~0.64 D/E is a ~13.5% equity hurdle, so like-for-like fair value is ~$85-95. Starter <=$80, full <=$65 (= FCFE prob-wtd @14%). Hold-forever: no. BAM pitch-fit 5/10 overall (long 4/10; skeptical 6.5/10)."
 round4_note: "Corning Enterprise +65% and Amphenol/CommScope IT datacom ~2x in Q2-26, so Belden's ~$100M hyperscale slice at '40%+' is a share-losing second source. Charter guides capex down ~30% by 2028 (Broadband headwind). BDC -25.5% since 2/12 vs SPY +13% and GLW +25%; half the drop came before the deal and the deal day was -11.8%. Short interest 10.6% (scraped). Verdict unchanged."
 round3_note: "Full guided-vs-delivered table: 22/23 quarterly adj-EPS beats, but FY23 and the $8.00-by-2025 target missed, and annual guidance was abandoned after Q3-23. Management's own 2028 framework is worth only $122 at a 10% hurdle and $79 at 12%. Base rates (Belden 2015 Tripwire bought ~$710M, sold $350M; CommScope/ARRIS -93%) argue for the bear weights. Model audit: base $101, $95 at FY25 capex intensity."
 round2_note: "Forensics. The Q2 refund includes $13.6M of 2025-period tariffs (~$0.28/sh), so the ex-refund beat is ~1-3%. The TLB is covenant-lite with a 20%-of-EBITDA synergy add-back, which explains management's 3.9x vs my ~4.3x. White-space AI is ~$20M of contracts (~0.5% of revenue); total DC/AI ~4.7%. Zero insider open-market buys in 21 months. Verdict unchanged."
 round1_note: "Initiation from primary filings. Watchlist, not a buy. Provisional buy tiers: starter <=$80, full <=$65."
 ---
 
-VERIFY (round 1, before any sizing or pitch use): (1) **The Q2-26 tariff refund is inside adjusted EPS.** The Q2 call says a ~$0.25 net IEEPA benefit "was recorded to gross profit", and the release's non-GAAP reconciliation has no line removing it. Ex-refund, Q2 adj EPS was ~$2.09 against a $1.95-2.05 guide. (2) **The net-debt and leverage gap.** I estimate ~$2.83B of net debt plus pension at 9/30/26 and ~$640-655M of LTM pro forma EBITDA, so ~4.3x. Management guides ~3.9x at Q3-end. Either their EBITDA includes add-backs I can't see (RUCKUS carve-out allocations, synergies) or my cash estimate is wrong. (3) **The RUCKUS multiple.** "~13x projected 2026 adjusted EBITDA" (deal release) implies ~$142M. RUCKUS's audited FY25 on Belden's own EBITDA definition is ~$107M, so the trailing multiple is ~17x.
+VERIFY (final, before any sizing or pitch use): (1) **The tariff refund inside Q2 adjusted EPS.** The 10-Q MD&A says $13.6M of refunds relating to **2025** transactions was recorded as a reduction to Q2-26 cost of sales, plus $7.9M for 2026 transactions, on a "loss recovery model". The non-GAAP reconciliation does not remove it. My claim: ex the prior-period piece, Q2 adj EPS was ~$2.06 against a $1.95-2.05 guide. (2) **The leverage bridge.** My net debt plus pension of ~$2.83B at 9/30/26 is a reconstruction from the 10-Q, the 8-K and the 8-K/A, against LTM pro forma EBITDA of ~$640-655M (~4.3x). Management's ~3.9x needs ~$60-65M of add-backs, which the credit agreement allows (cost synergies up to 20% of EBITDA). The Q3 10-Q settles both. (3) **The ~17x trailing RUCKUS multiple.** $1.846B ÷ ~$107M (FY25 audited: OI $50.1M + D&A $52.2M + restructuring $4.6M, SBC not added back, matching Belden's adj-EBITDA definition). Allocated Vistance corporate costs could make the true standalone figure higher.
 
 # BDC: a reliable quarterly guider, a levered pivot, and no margin of safety
 
@@ -21,16 +22,45 @@ VERIFY (round 1, before any sizing or pitch use): (1) **The Q2-26 tariff refund 
 This is a single-name Lane 3 initiation on Belden Inc. (BDC), plus a Lane 4 hold-forever test, built for the BAM pitch shortlist (Belden is name 6: "Is management's guidance credible?"). Four sibling berkshire runs are covering J, FPS, LUMN and LB. Everything load-bearing comes from primary SEC filings:
 - every earnings 8-K from Q3-2020 to Q2-2026 (26 releases);
 - the FY25 10-K and the Q1/Q2-2026 10-Qs;
-- the RUCKUS purchase-agreement 8-K (2026-04-29), the closing and term-loan 8-K (2026-07-01), and the 8-K/A with RUCKUS's audited financials and the pro forma (2026-09-11);
-- the 2026 DEF 14A;
+- the RUCKUS purchase-agreement 8-K (2026-04-29), the closing 8-K with the full term-loan credit agreement (2026-07-01), and the 8-K/A with RUCKUS's audited financials and the pro forma (2026-09-11);
+- the 2026 DEF 14A and every Form 4 since January 2025;
+- XBRL history back to 2015;
 - the Q1/Q2-2026 call prepared remarks, from Belden's IR site.
 
-Price is the 2026-10-02 close ($112.46). BDC was not on the watchlist before today, so the whole card is new. The same hurdle framework as STRL/IESC/TPL applies: probability-weighted value at 10/12/14%, a 10%+ margin of safety, and a tiered buy price.
+Price is the **2026-10-05 close, $111.35** (rounds 1-3 used the 10-02 close of $112.46; no value changes). BDC was not on the watchlist before today. The framework matches STRL/IESC/TPL: probability-weighted value at 10/12/14%, a 10%+ margin of safety, a tiered buy price and the Lane-4 test. The one adaptation is a second valuation method, because BDC is levered and the others are net cash (R5-1).
 
 ## What changed since last run
-- **New coverage.** BDC has never been carded. It goes onto the watchlist as Lane 3 `research-deeper`.
-- **The price path.** $116.55 at YE25. It hit a $150.91 closing high on 2026-02-12 (Q4 print day). It fell **-11.8% on 2026-04-30** (RUCKUS announced with Q1, $127.50 → $112.48), traded down to a $99.52 low on 2026-07-20, and jumped +15% on the Q2 print (7/30). It is $112.46 now, -25% from the February high. The de-rating is a single-event story: the deal.
-- **Interaction with the existing watchlist:** none. BDC doesn't overlap STRL/IESC (contractors) or TPL (land). It is the only name on the list that sells *product* into the data hall.
+- **New coverage.** BDC has never been carded. It goes onto the watchlist as Lane 3 `research-deeper`, with starter ≤$80 and full ≤$65.
+- **The price path.**
+  - $116.55 at YE25. Closing high of $150.91 on 2026-02-12 (Q4 print day).
+  - -15.5% *before* the deal was public (2/12 → 4/29).
+  - **-11.8% on 2026-04-30** (RUCKUS announced with Q1).
+  - $99.52 low on 2026-07-20, then +21.6% over the two days of the Q2 print.
+  - Now $111.35: -26% from the high, against SPY +13% and GLW +25% over the same span.
+- **Comparison with the 10-04 synthesis.** BDC is the least overvalued name carded so far: price ÷ starter tier is 1.39x, versus STRL 1.8x, IESC 1.9x and TPL 2.7x. It also has the weakest moat and the only leveraged balance sheet.
+- **Only post-Q2 company news:** a 2026-09-24 release ('Early Progress on RUCKUS Integration') moves RUCKUS ICX switch manufacturing into Belden's Pune, India plant. It contains no financial figures (IR site). That fits a tariff and cost-synergy angle, but nothing is quantified.
+- **Interaction with the existing watchlist:** none. BDC is the only carded name that sells *product* into the data hall, and the only one levered to industrial automation rather than construction or land.
+
+## Self fact-check pass (2026-10-05, ~16:45 ET)
+I re-checked the load-bearing claims against the files they cite. **This section supersedes any conflicting figure in Rounds 1-5.**
+
+| Claim | Check | Result |
+|---|---|---|
+| Tripwire purchase price "~$710M" | Belden Q1-2015 10-Q: purchase price **$703.2M** on 2015-01-02, funded with cash plus $200M of revolver. $710M was the announced headline. Sold for $350M (Q4-21 release) | **Corrected in sense:** sold at ~50% of the $703M cost. Conclusion unchanged |
+| 22/23 adj-EPS beats above the top of the range | Recomputed in `bdc_model.py` from 23 release pairs | Confirmed. Q2-26 revenue ($750.2M vs $750M top) counts as "above" by $0.2M, effectively *at* the top |
+| $13.6M of the Q2 refund relates to 2025 | 10-Q MD&A, verbatim | Confirmed (primary) |
+| No financial maintenance covenant in the TLB | Searched the credit agreement for leverage-test language; none found. The ECF sweep and incremental baskets are present | Confirmed as "none found". A full read of Article VI is still advisable |
+| Zero open-market insider buys since Jan-2025 | Parsed every Form 4 XML in the window (transaction code P = 0) | Confirmed (primary) |
+| Grass Valley -$468M | XBRL 2019: NI -$377.0M vs continuing ops +$91.2M | Confirmed. That is the total discontinued-ops loss, which was predominantly Grass Valley |
+| YE20 net leverage 4.0x → YE21 2.1x | Q4-21 release, verbatim | Confirmed (primary) |
+| Pro forma intangible amortization ~$243M/yr | 8-K/A pro forma Q1-26 $60.7M × 4 | Confirmed (primary) |
+| "$8.00 restated as a realistic path at the Sep-24 Investor Day" | Trade summary of the release only | Left as `(trade)` |
+
+**Model judgment calls that lean optimistic** (flagged, not changed):
+- Base legacy capex is 4.5% of revenue against an FY25 actual of 5.0%. That is -$6/share if 5.0% persists.
+- Base RUCKUS margin rises to 20% by 2029, against ~15.6% trailing on Belden's definition.
+
+**Model call that leans conservative:** the RUCKUS step-up is assumed non-deductible for tax.
 
 ## ROUND 5 — hurdle reconciliation and final verdict (2026-10-05, ~16:30 ET)
 
@@ -204,7 +234,7 @@ Guide = the range issued with the prior quarter's results. Actual = as first rep
 ### R3-3. Base rates: debt-funded pivots in networking and connectivity
 | Case | Deal | Leverage at close | What happened to the equity |
 |---|---|---|---|
-| **Belden 2014-15** (its own last pivot) | Grass Valley (2014) + **Tripwire (~$710M, Jan-2015; $695M net cash per XBRL)** into broadcast and cyber | Net leverage 4.0x as late as YE2020 (Q4-21 release) | Stock $93.56 (Mar-15) → $42.72 (Jan-16) → $30.88 (Oct-20), roughly -67%. **Tripwire sold for $350M in 2022** (about half the purchase price). Grass Valley exit produced a **-$468M discontinued-ops loss in 2019** (XBRL: NI -$377M vs continuing +$91M) |
+| **Belden 2014-15** (its own last pivot) | Grass Valley (2014) + **Tripwire ($703.2M purchase price per Q1-15 10-Q; $710M headline; Jan-2015)** into broadcast and cyber | Net leverage 4.0x as late as YE2020 (Q4-21 release) | Stock $93.56 (Mar-15) → $42.72 (Jan-16) → $30.88 (Oct-20), roughly -67%. **Tripwire sold for $350M in 2022** (about half the purchase price). Grass Valley exit produced a **-$468M discontinued-ops loss in 2019** (XBRL: NI -$377M vs continuing +$91M) |
 | **CommScope / ARRIS** (2019; ARRIS owned RUCKUS) | $7.4B, debt-funded (trade) | ~5x+ `(unverified)` | $21.73 (Mar-19) → $1.48 (Oct-23), -93% (Yahoo). Forced to sell CCS to Amphenol and RUCKUS to Belden |
 | **Plantronics / Polycom** (2018) | $2.0B, $1.6B cash, $1.4B secured debt | 3.4x total / 2.4x secured on pro forma LTM EBITDA of $524M (lender deck 8-K) | Equity fell sharply over 2018-20 and HP later bought the company `(price path not verified; ticker delisted)` |
 
@@ -371,93 +401,174 @@ Lane 3 · `research-deeper` · **watchlist, not a buy at $112.46.**
 - Rounds 2-5 test whether this is too harsh.
 
 ## BAM pitch fit
-*(Round 1 draft. Rewritten in Round 5.)*
-- **The sentence.** "Consensus thinks Belden is an AI-connectivity pivot run by a management team that always beats, temporarily de-rated by a debt-funded deal (5/5 Buy, $153 average target). We think the beat is a one-quarter sandbag, the AI slice is ~5% of revenue, and the deal was bought at ~17x trailing EBITDA with ~4x leverage. It shows up in the numbers by the Q4-26 report (Feb-2027), when YE26 leverage prints against the ≤3.6x promise and the FY27 framework replaces quarterly guidance."
-- **Pitch-fit (provisional): 5/10 as a long.** The variant view is real but points *against* the long, and the catalyst date is not yet confirmed.
+**The sentence.** "Consensus thinks Belden is an AI-connectivity pivot run by a management team that always beats, temporarily de-rated by a debt-funded deal (5/5 Buy, $153 average target, ~15x FY27 adj EPS). We think three things. Belden's 'always beats' is a one-quarter sandbag: 22 of 23 quarters above the top of the range, but 0-for-2 on multi-period promises. The AI slice is ~5% of revenue, and its white-space piece is a second-source ~$20M contract while Corning and Amphenol take the share. RUCKUS was bought at ~17x trailing EBITDA, taking leverage to ~4x. It shows up in the numbers by **the Q4-26 report and first combined-year framework (expected Feb-2027)**, when YE26 net leverage prints against the '≤3.6x' promise and 18-month FCF tracks against '>$500M' (my estimate: ~$430M)."
+
+**12-month catalyst (dates).**
+- **Q3-26 report:** expected ~late October. Q3-25 reported 2025-10-30. **Unconfirmed:** Belden's own IR events feed lists no Q3-26 call as of 10/05 (latest event: the Q2 call, 7/30), and no 8-K has announced a date. A search-engine summary gave "October 30, 2026", but I could not trace it to a primary source. This is the first quarter with RUCKUS, the first look at the leverage definition and the first test of whether the tariff refund recurs.
+- **Q4-26 report (~mid-Feb 2027)** and the **2027 proxy (~April 2027)**. The proxy will show whether the $10 adj-EPS enhancer is being approached through the deal.
+- **Confirmed contractual date inside 12 months:** none that moves the stock. The first debt maturity is 2028.
+- **Pitch-fit cost:** the shortlist requires a confirmed catalyst date. Today BDC has only an expected one.
+
+**Our numbers vs Street** (consensus is stockanalysis, scraped, 5 analysts, 2026-09-23):
+
+| | Street | Our base | Our bear | What the gap does to price |
+|---|---|---|---|---|
+| FY27 revenue | $3.95B | $3.93B | $3.81B | Little: our base equals the Street |
+| FY27 adj EPS | $10.03 | $9.94 | $8.50 | At the Street's ~15x, the bear case is ~$128, not $153 |
+| FY27 GAAP EPS | n/a | ~$4.19 | ~$2.76 | 27x / 40x GAAP. The Street isn't framing this |
+| 18-month levered FCF (H2-26 + FY27) | mgmt ">$500M" | ~$429M | lower | ~$70M less paydown, ~+0.1x leverage at YE27 |
+| YE27 net leverage | mgmt ~2.9x | 3.3x (no add-backs) | ~3.8x | Matches the Street only if synergy add-backs count |
+| Value per share | $153 average target | **$85-95** (leverage-consistent) | $60 | The gap is the discount rate: $153 needs 8.4% on unlevered FCF (9.1% on FCFE) |
+
+**The variant is not in the earnings line.** Our base EPS equals consensus. The disagreement is about (a) GAAP vs adjusted earnings, (b) cash conversion and leverage delivery, and (c) the hurdle. BAM's rubric rewards "our numbers vs consensus", and on EPS we have no gap to show. We do have a gap on FCF and leverage.
+
+**The three strongest bear points, with the best long answer to each:**
+1. **"Adjusted EPS hides ~$243M/yr of amortization; on GAAP it's ~27x."**
+   - Long answer: amortization is non-cash, and unlevered FCF of ~$375M in 2027 is a ~5.2% yield on a $7.2B EV, rising to ~7% by 2030 in the base case.
+   - Our view: that yield is fair for a 4x-levered cyclical, not cheap.
+2. **"Management misses every multi-year promise, and the deleveraging plan is a multi-year promise."**
+   - Long answer: the TLB is prepayable, the ECF sweep and buyback pause push cash to debt, and Belden de-levered from 4.0x (YE20) to 2.1x (YE21) once before (Q4-21 release).
+   - Our view: that was a post-COVID upcycle plus a divestiture. It can repeat only if the cycle cooperates.
+3. **"RUCKUS: ~17x trailing, four owners in ten years, 36% two-distributor concentration, competing with Cisco/HPE-Juniper/Ubiquiti."**
+   - Long answer: 66% gross margin, revenue +32% in 2025 and +14% in Q1-26, plus the carve-out's allocated costs. If ~$25-35M of Vistance allocations are stranded rather than real, the true multiple is ~13x.
+   - Our view: unknowable until Belden discloses RUCKUS standalone. That is the IR question.
+
+**The angle questions, answered.**
+- **How reliable is guidance over a long record?** Quarterly: very (22/23 adj-EPS beats, median +12% vs midpoint), because it is sandbagged one quarter out. Multi-period: poor. FY23 was missed after a raise, $8.00 by 2025 was missed, and the board paid the stretch award anyway. Belden stopped annual guidance after Q3-23. **A Belden beat carries little information. Its multi-year promises are the risk, and the deleveraging path is one.**
+- **Does RUCKUS dilute the DC story, or does the de-rating create an entry point?**
+  - **It dilutes it.** RUCKUS adds ~$740M of enterprise Wi-Fi and switching (hospitality, education, healthcare), which cuts the DC/AI share of revenue from ~6% to ~4.7%.
+  - It also raises leverage to ~4x. That makes the equity a levered bet on industrial and enterprise cycles, not on AI.
+  - **The de-rating is not yet an entry point.** It took adjusted P/E from ~13x to ~11x, but the "E" now includes ~$4.90/share of amortization add-back, and the leverage-consistent value is ~$85-95.
+  - The entry point is ≤$80.
+
+**Pitch-fit score against BAM's rubric (1-10):**
+
+| Criterion | Score | Why |
+|---|---|---|
+| Variant view | 8 | Clear, documented, non-consensus (5/5 Buy). But it points *against* a long |
+| 12-month catalyst | 5 | Q3 (late Oct) and Q4 (Feb) are in the window; neither date is confirmed yet |
+| Model vs consensus | 5 | EPS in line. The gap is in FCF, leverage and the discount rate, which is harder to "show in the numbers" |
+| Risk depth / teach-us-something | 9 | The tariff refund inside the beat, the covenant-lite synergy add-backs, the stretch award paid on a miss, four RUCKUS owners, the white space at ~0.5% |
+| $3B+ US eligibility | 10 | ~$4.4B market cap; NYSE-listed, Delaware-incorporated, St. Louis HQ |
+| **Overall** | **5/10** | **As a long: 4/10** (no margin of safety; consensus is already long). **As a skeptical pitch: 6.5/10**, if BAM allows it (open item on the shortlist). Short interest of 10.6% and the +21.6% Q2 squeeze make a skeptical pitch crowded and risky |
+
+**Recommendation to the team:** don't make BDC the single pitch unless BAM confirms skeptical pitches are allowed. Its best use is as the risk-depth case study, in the "teach us something" slot on guidance quality and adjusted-EPS accretion.
 
 ## Lane 1 — Uncreated / nascent markets
 Not covered this run (single-name request).
 
 ## Lane 2 — High-margin businesses (build or acquire)
-Not covered this run. One adjacency for Kenneth's Acquisition Network work: corporate carve-outs from a deleveraging parent (RUCKUS from Vistance) trade at ~13x *forward* and ~17x *trailing* adjusted EBITDA. Stranded-cost add-backs are the hidden variable in that gap.
+Not covered this run. One adjacency for Kenneth's Acquisition Network work: corporate carve-outs from a deleveraging parent (RUCKUS from Vistance) trade at ~13x *forward* and ~17x *trailing* adjusted EBITDA. **Allocated parent costs** are the hidden variable in that gap, and the 8-K/A carve-out notes are where a buyer finds them. Also note the credit agreement's 20%-of-EBITDA synergy add-back: lender-defined leverage can sit ~0.4x below GAAP-defined leverage.
 
 ## Lane 3 — Under-the-radar equities
 
-### 1. BDC — Belden Inc. (NYSE) — conviction: research-deeper (watchlist, not a buy at $112.46)
+### 1. BDC — Belden Inc. (NYSE) — conviction: research-deeper (watchlist, not a buy at $111.35)
 
-**Ticker / exchange / size.** BDC, NYSE. $112.46 at the 2026-10-02 close. 52-week closing range $99.52-$150.91 (Yahoo, scraped). Market cap ~$4.43B on 39.4M diluted shares (Q3 guide). EV ~$7.26B including ~$2.83B of net debt and pension (my calc). Aggregators still show EV $5.37B because they use the pre-deal balance sheet (stockanalysis, scraped). GICS sector to verify (SIC: drawing and insulating of nonferrous wire, EDGAR).
+**Ticker / exchange / size.**
+- BDC, NYSE. **$111.35 at the 2026-10-05 close.** 52-week closing range $99.52-$150.91 (Yahoo, scraped).
+- Market cap ~$4.39B on 39.4M diluted shares (Q3 guide).
+- EV ~$7.22B including ~$2.83B of net debt and pension (my calc). Aggregators still show EV ~$5.4B because they use the pre-deal balance sheet (stockanalysis, scraped).
+- SIC: drawing and insulating of nonferrous wire (EDGAR). GICS to verify.
 
 **What it does.** Belden makes industrial-grade networking: copper and fiber cable, connectors, industrial Ethernet switches and software. It sells mostly through distributors to factories and process plants (Automation, ~58% of Q2 revenue), commercial buildings and data centers (Smart Buildings, ~21%) and cable/broadband operators (Broadband, ~21%). Since July 2026 it also sells RUCKUS enterprise Wi-Fi, switching and cloud network management, which adds ~$740M of revenue at ~66% gross margin.
 
 **Moat.** It is narrow.
 - **Real:** spec-in positions in industrial automation (e.g., Hirschmann switches, harsh-environment cable); 120 years of brand trust with distributors; switching costs once an OT network is standardized.
-- **Not real:** Belden itself estimates its share at **5-15%** across served markets (10-K). Its largest distributor is 14% of revenue. There is no IP or network effect.
-- **The data-center slice sits in the weakest segment.** In FY25 the old Smart Infrastructure segment earned a **12.1% EBITDA margin**, against 21.0% for Automation (10-K).
-- **What wins the white space,** per management, is "delivery confidence rather than price". That is an operational edge, not a structural one.
+- **Not real:**
+  - Belden itself estimates its share at **5-15%** across served markets (10-K).
+  - Its largest distributor is 14% of revenue. There is no IP or network effect.
+  - Data-center revenue sits in the old Smart Infrastructure segment, which earned a 12.1% FY25 EBITDA margin versus 21.0% for Automation (10-K).
+  - In the data hall Belden is a **second source** to Corning and Amphenol/CommScope, which are signing multiyear hyperscaler capacity deals (R4-1).
 
 **Numbers** (primary unless noted):
 - FY25: revenue $2,715M (+10%, +6% organic), adj EBITDA $459M (16.9%), GAAP EPS $5.91, adj EPS $7.54, FCF $219M.
-- H1-26: revenue $1,446.5M; adj EBITDA $264.0M (18.2%, including the tariff refund); FCF $25.5M (seasonally weak: H1-25 was $32.2M).
-- ROIC ~12% (stockanalysis, scraped). GAAP equity is $1.38B against $1.41B of goodwill and intangibles pre-deal.
-- Net debt ~$2.83B post-deal (my calc).
+- **FCF has been flat at ~$170-260M for a decade** (2016 $261M; 2025 $219M), and restructuring charges recur every year (XBRL).
+- H1-26: revenue $1,446.5M; adj EBITDA $264.0M (incl. $21.5M of tariff refunds, $13.6M of which relates to 2025); FCF $25.5M (seasonal).
+- Pro forma: ~$3.6B revenue, ~43% gross margin, ~18% adj EBITDA margin (management estimate, "not guidance").
+- ROIC ~12% (stockanalysis, scraped), pre-deal.
+- Net debt ~$2.83B (my calc); ~4.3x my LTM, ~3.9x management's definition.
 
-**Valuation.** About fair on a 10% hurdle: base $101, probability-weighted $91 (R1-5). That is cheap against its own adjusted-P/E history. But adjusted P/E overstates earnings by ~2.4x versus GAAP after the deal.
+**Valuation.**
+- 11.2x 2027E adjusted EPS, ~27x 2027E GAAP EPS, ~10x EV/2027E EBITDA, ~5.2% 2027E unlevered FCF yield on EV.
+- Probability-weighted fair value is **$91** (unlevered @10%) and **$85** (FCFE @12%), a leverage-consistent range of ~$85-95.
+- Base equals today's price at a 9.6% unlevered hurdle.
+- Management's own 2028 framework is worth $122 at 10% and $79 at 12%.
+- **No margin of safety.**
 
 **Why under the radar.**
 - Five covering analysts (aggregator).
-- It is a $4.4B "cable company" in a market that pays AI multiples to Amphenol and Corning.
-- Segment disclosure was removed in 2026.
-- Short interest is **10.6% of float, ~10 days to cover** (stockanalysis, scraped). That is not neglect: some of the market is actively betting against it.
+- It is a $4.4B "cable company" next to Corning (44x forward) and Amphenol (29x forward).
+- Segment margins were removed in 2026.
+- Short interest is **10.6% of float, ~10 days to cover** (scraped). That is contested, not neglected.
 
-**Insider / owner alignment** (2026 DEF 14A):
+**Insider / owner alignment** (2026 DEF 14A and Form 4 parse):
 - All 18 directors and officers own **1.05%** (585,742 shares). The CEO owns 163,717 shares (~$18M).
 - The top four holders hold ~45%: BlackRock 12.8%, Vanguard 12.3%, FMR 11.8%, T. Rowe 8.3%.
-- The PSUs are tied to TSR and FCF, but the stretch kickers are tied to **adjusted EPS** ($8.00 by 2025, missed but paid 0.54x; $10.00 by 2028).
-- Form 144s and Form 4s in 2025-26 look like routine vesting and sales. **No open-market purchases were found** (index scan; Round 2 parses them).
+- **Zero open-market purchases since January 2025**, and 27 small sales (~$7.8M).
+- The stretch kickers are on **adjusted EPS**: $8.00 by 2025 was missed and still paid 0.54x; the $10.00-by-2028 enhancer is now within reach through the deal's amortization-free accretion.
 
-**Bear case** (short-seller voice): "Belden is a 5-15%-share cable maker that has compounded free cash flow at ~0% for a decade while adjusted EPS rose 58%. Its one public multi-year promise ($8.00) missed, and the board paid the bonus anyway. Now it has taken leverage from 1.7x to ~4x to buy a Wi-Fi carve-out from a seller that had to sell. It paid ~17x trailing EBITDA for a business that grew 32% off a trough, ships 36% of its volume through two distributors, and competes with Cisco/Meraki, HPE-Juniper and Ubiquiti. Adjusted EPS ignores $243M a year of amortization, so the deal is 'accretive' on paper while GAAP EPS falls by more than half. The AI story is $100M of hyperscale revenue in a $3.7B company. The record Q2 beat was a tariff refund. And the company just stopped reporting segment margins."
+**Bear case** (short-seller voice): "Belden is a 5-15%-share cable maker that has compounded free cash flow at ~0% for a decade while adjusted EPS rose 58%. Its one public multi-year promise ($8.00) missed, and the board paid the bonus anyway. Now it has taken leverage from 1.7x to ~4x to buy a Wi-Fi carve-out that has had four owners in ten years. It paid ~17x trailing EBITDA for a business that grew 32% off a trough, ships 36% of its volume through two distributors, and competes with Cisco/Meraki, HPE-Juniper and Ubiquiti. Adjusted EPS ignores ~$243M a year of amortization, so the deal is 'accretive' on paper while GAAP EPS roughly halves. The AI story is $100M of hyperscale revenue, mostly gray space, in a $3.7B company, and it is losing share to Corning and Amphenol. The record Q2 beat included a prior-year tariff refund booked on a probability model. The term loan is covenant-lite with a 20% synergy add-back. And the company stopped reporting segment margins the year it bought RUCKUS."
 
-**Kill conditions** (any one moves BDC to `dropped` for Lane 3):
-1. YE26 net leverage above 4.0x on management's own definition, or YE27 above 3.3x.
-2. RUCKUS revenue declines y/y in any quarter of 2027, or management stops disclosing its contribution.
-3. Organic revenue negative for two consecutive quarters, as in the 2023-24 destock.
-4. FY27 FCF below $250M.
-5. A further leveraged acquisition before leverage is under 2.5x.
+**Kill conditions:** see R5-3 (six conditions).
 
-**Hold-forever verdict:** no. At best it is an opportunistic, price-disciplined position bought at ≤$80.
+**Hold-forever verdict:** no. At best it is an opportunistic, price-disciplined position bought at ≤$80, with a 2-3 year deleveraging thesis.
 
 ## Lane 4 — Lifetime portfolio moves
-- **BDC fails the hold-forever bar.** Reasons: cyclical distributor-channel product business, narrow moat, leverage ~4x, a decade of flat FCF, and a management team incentivized on adjusted EPS. **No portfolio-ledger entry.**
+- **BDC fails the hold-forever bar.** Reasons:
+  - a cyclical distributor-channel product business with a narrow moat;
+  - ~4x leverage, covenant-lite;
+  - a decade of flat FCF;
+  - adjusted-EPS-keyed incentives;
+  - a 2015-2020 debt-funded pivot that destroyed about half the purchase price (Tripwire) and produced a -$468M discontinued-ops loss (Grass Valley).
+- **No portfolio-ledger entry.** Re-test only if it is bought at ≤$80 *and* leverage is under 2.5x with FCF ≥$350M.
 
 ## The one move this week
-(Round 1.) Before the team spends pitch time on BDC: read the Q2 10-Q MD&A gross-margin bridge and the Q3 8-K when it lands. Then ask IR (Aaron Reddington) three questions:
-1. The EBITDA definition behind "3.9x at Q3-end".
-2. RUCKUS's standalone adjusted EBITDA for FY25 on Belden's definition.
-3. Whether the IEEPA refund is excluded from Q3 guidance.
+**Email Belden IR (Aaron Reddington, Investor.Relations@Belden.com) before the Q3 print with three questions:**
+1. What is the reconciliation from GAAP EBITDA to the EBITDA used for "3.9x at Q3-end", and how much of it is cost synergies or RUCKUS carve-out allocations?
+2. What was RUCKUS's FY25 and LTM adjusted EBITDA on Belden's definition, and will RUCKUS revenue and margin be disclosed quarterly?
+3. Is any IEEPA refund included in Q3 guidance, and has any of the $21.5M receivable been collected in cash?
 
-This is a candidate for Kenneth's decision, not an order.
+Then read the Q3 10-Q (MD&A "Tariffs", Note 8 debt, the purchase-price allocation) the day it files.
+
+For the BAM team: **use BDC as the risk-depth case study rather than the pitch, unless skeptical pitches are confirmed allowed.**
+
+Hand-off: Kenny can audit `areas/personal/berkshire/models/bdc_model.py` (its FCFE function is new versus the STRL template) but doesn't need to build it. Set price alerts at $90 (re-check), $80 (starter) and $65 (full). This is a candidate for Kenneth's decision, not an order.
 
 ## Where I'm uncertain
-- The DC/AI growth rate ("40%+") is not in primary text I read `(unverified)`.
-- Net debt is my reconstruction from the 10-Q, the 8-K and the 8-K/A. The Q3 10-Q is the first primary print.
-- Consensus, price targets and short interest are aggregator data (stockanalysis, scraped).
-- The Q3-26 report date is **not confirmed** by any Belden release as of 10/05. Q3-25 reported on 2025-10-30.
-- RUCKUS carve-out costs include Vistance allocations, so its standalone EBITDA could be higher (stranded-cost relief) or lower (TSA exit, standalone public-company costs).
+- **Net debt and leverage are reconstructions** until the Q3 10-Q (first post-close balance sheet). An error of ±$100M in cash is ±$2.5/share.
+- **RUCKUS standalone EBITDA** depends on how many Vistance-allocated costs are stranded. The range is ~$107-140M, so the multiple is ~13-17x.
+- The **DC/AI "40%+" growth** is not in primary text I read `(unverified)`. Hyperscale "$100M plus" includes gray-space building systems, and white space is one ~$20M contract.
+- **Q3-26 report date not confirmed.** Belden's IR events feed shows no Q3-26 event as of 10/05, and the "Oct 30" in a search summary was not traceable to a Belden release.
+- Consensus, price targets, short interest, peer multiples (GLW, APH) and ROIC are aggregator data (stockanalysis, scraped). Corning and Amphenol Q2-26 figures are from trade summaries plus the APH 8-K link. I did not read their full filings.
+- Charter capex guidance is a trade summary. Belden's Broadband customer mix is undisclosed.
+- **Analog price paths:** CommScope's (Yahoo) is solid. The Plantronics/Polycom equity path is not verified (ticker delisted). RUCKUS ownership history (Brocade ~$1.5B, ARRIS ~$800M) is trade/Wikipedia-tier.
+- The 2024 Investor Day "$8.00 in 2025 realistic path" quote comes from a trade summary of the release, not the release itself. The $8.00 target itself is primary (every 8-K Aug-22 to Aug-23, and the DEF 14A).
+- **Method choice drives the verdict.** At an 8.5% WACC, BDC looks 20%+ undervalued ($135 prob-weighted). I argue the leverage-consistent hurdle is ~13.5% on equity, but that is a judgment Kenneth should make.
+- **Scenario weights and margins are judgment.** ±1pt of legacy EBITDA margin moves base value ~±$8 (grid in the model).
 
 ## Sources
 Accessed 2026-10-05.
 1. **Belden Q2-2026 earnings release (8-K Ex. 99.1, 2026-07-30).** https://www.sec.gov/Archives/edgar/data/913142/000091314226000031/companynewsreleasedatedjul.htm — Q2 P&L, balance sheet, FCF, non-GAAP reconciliation, Q3 guide, IEEPA note. Tier: primary (filing).
-2. **Belden 10-Q Q2-2026 (filed 2026-07-30).** https://www.sec.gov/Archives/edgar/data/913142/000091314226000034/bdc-20260628.htm — single-segment change, market disaggregation, debt note, subsequent events. Tier: primary.
-3. **8-K 2026-04-29/30, RUCKUS purchase agreement and deal release.** https://www.sec.gov/Archives/edgar/data/913142/000091314226000020/bdc-20260429.htm — $1.846B, 13x 2026E EBITDA claim, leverage path, buyback pause. Tier: primary.
-4. **8-K 2026-07-01, closing and Term Loan Credit Agreement.** https://www.sec.gov/Archives/edgar/data/913142/000091314226000029/bdc-20260701.htm — $1,850M TLB terms, $1.87B paid. Tier: primary.
-5. **8-K/A 2026-09-11, RUCKUS audited FY25 and Q1-26 financials and pro forma (Ex. 99.3).** https://www.sec.gov/Archives/edgar/data/913142/000091314226000037/exhibit993unauditedproform.htm — PPA, intangibles, pro forma P&L, customer concentration. Tier: primary.
-6. **Belden earnings 8-Ks Q3-2020 to Q1-2026 (25 releases, incl. 2021-01-19 guidance raise and 2023-10-12 pre-announcement).** https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000913142&type=8-K — guidance track record. Tier: primary.
-7. **Belden FY2025 10-K.** https://www.sec.gov/Archives/edgar/data/913142/000091314226000009/bdc-20251231.htm — segment EBITDA, market share 5-15%, largest distributor 14%. Tier: primary.
-8. **Belden 2026 DEF 14A.** https://www.sec.gov/Archives/edgar/data/913142/000091314226000011/bdc-20260409.htm — ownership, Stretch Achievement Share Award, $10 EPS enhancer. Tier: primary.
-9. **XBRL company facts (CIK 913142).** https://data.sec.gov/api/xbrl/companyfacts/CIK0000913142.json — 2015-2025 OCF, capex, restructuring, shares. Tier: primary.
-10. **Q2-2026 and Q1-2026 call prepared remarks (Belden IR).** https://s204.q4cdn.com/887061772/files/doc_financials/2026/q2/Q2-2026-Earnings-Transcript.pdf — DC/AI run rate, $20M win, leverage path, $500M FCF, Q3 modeling inputs. Tier: primary (company).
-11. **Belden 2024 Investor Day release (via Business Wire / Stock Titan).** https://www.stocktitan.net/news/BDC/belden-expands-on-solutions-transformation-strategy-and-provides-sdxgm4zeg7e4.html — 2028 framework, "$8.00 in 2025" path. Tier: trade.
-12. **stockanalysis.com, BDC forecast and statistics.** https://stockanalysis.com/stocks/bdc/forecast/ — consensus FY26/27, targets, short interest. Tier: scraped.
-13. **Yahoo Finance chart API (BDC daily and monthly).** https://query1.finance.yahoo.com/v8/finance/chart/BDC — price path. Tier: scraped.
+2. **Belden 10-Q Q2-2026 (filed 2026-07-30).** https://www.sec.gov/Archives/edgar/data/913142/000091314226000034/bdc-20260628.htm — single-segment change, market disaggregation, debt Note 8, subsequent events, MD&A tariff refunds ($13.6M 2025-related + $7.9M). Tier: primary.
+3. **8-K 2026-04-29/30, RUCKUS purchase agreement and deal release.** https://www.sec.gov/Archives/edgar/data/913142/000091314226000020/bdc-20260429.htm — $1.846B, 13x 2026E EBITDA claim, leverage path, buyback pause, outside date. Tier: primary.
+4. **8-K 2026-07-01, closing, and Term Loan Credit Agreement (Ex. 10.1).** https://www.sec.gov/Archives/edgar/data/913142/000091314226000029/bdc-20260701.htm — $1,850M TLB terms, $1.87B paid, ECF sweep, EBITDA add-backs, incremental and RP baskets, no maintenance covenant found. Tier: primary.
+5. **8-K/A 2026-09-11, RUCKUS audited FY25 and Q1-26 financials and pro forma (Ex. 99.3).** https://www.sec.gov/Archives/edgar/data/913142/000091314226000037/exhibit993unauditedproform.htm — PPA, intangibles, pro forma P&L, customer concentration, allocations. Tier: primary.
+6. **Belden earnings 8-Ks Q3-2020 to Q1-2026 (25 releases, incl. 2021-01-19 guidance raise, 2022-02-09 Tripwire sale, 2023-10-12 pre-announcement).** https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000913142&type=8-K — guidance track record, $8.00 target, YE20 4.0x leverage. Tier: primary.
+7. **Belden FY2025 10-K.** https://www.sec.gov/Archives/edgar/data/913142/000091314226000009/bdc-20251231.htm — segment EBITDA 2023-25, market share 5-15%, largest distributor 14%. Tier: primary.
+8. **Belden 2026 DEF 14A.** https://www.sec.gov/Archives/edgar/data/913142/000091314226000011/bdc-20260409.htm — ownership, 5% holders, Stretch Achievement Share Award (paid 0.54x on $7.54), $10 EPS enhancer. Tier: primary.
+9. **Belden Form 4s, Jan-2025 to Sep-2026 (EDGAR XML, all filings in the window parsed).** https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000913142&type=4 — zero open-market buys, 27 small sales. Tier: primary.
+10. **XBRL company facts (CIK 913142).** https://data.sec.gov/api/xbrl/companyfacts/CIK0000913142.json — 2015-2025 OCF, capex, restructuring, net income vs continuing ops, acquisitions. Tier: primary.
+11. **Q2-2026 and Q1-2026 call prepared remarks (Belden IR).** https://s204.q4cdn.com/887061772/files/doc_financials/2026/q2/Q2-2026-Earnings-Transcript.pdf — DC/AI run rate, $20M win, leverage path, $500M FCF, Q3 modeling inputs. Tier: primary (company).
+12. **Belden 2024 Investor Day release (via Stock Titan / Business Wire).** https://www.stocktitan.net/news/BDC/belden-expands-on-solutions-transformation-strategy-and-provides-sdxgm4zeg7e4.html — 2028 framework, "$8.00 in 2025" path. Tier: trade.
+13. **stockanalysis.com: BDC forecast and statistics; GLW and APH statistics.** https://stockanalysis.com/stocks/bdc/forecast/ — consensus FY26/27, targets, short interest, peer multiples. Tier: scraped.
+14. **Yahoo Finance chart API (BDC, SPY, XLI, GLW, APH daily; BDC and VISN/CommScope monthly).** https://query1.finance.yahoo.com/v8/finance/chart/BDC — price path, de-rating attribution, analog drawdowns. Tier: scraped.
+15. **Corning Q2-2026 results coverage (Converge Digest / MarketBeat).** https://convergedigest.com/corning-reports-accelerating-optical-demand/?amp=1 — Enterprise Networks +65%, AI DC sales ~2x, NVIDIA capacity partnership. Tier: trade.
+16. **Amphenol Q2-2026 earnings release (8-K Ex. 99.1) and coverage.** https://www.sec.gov/Archives/edgar/data/0000820313/000110465926087904/aph-20260729xex99d1.htm ; https://www.nasdaq.com/articles/amphenol-q2-earnings-call-highlights — CommScope CCS >$1.2B/qtr, IT datacom ~2x. Tier: primary (8-K, not fully read) / trade.
+17. **Charter 2026 capex guidance (247wallst / trade summaries).** https://247wallst.com/companies/chtr/earnings/2026/Q2 — ~$11.4B 2026, $7.5-8.0B by 2028-29, network evolution done 2027. Tier: trade.
+18. **RUCKUS ownership history (Wikipedia; Cabling Install 2017).** https://en.wikipedia.org/wiki/Ruckus_Networks ; https://cablinginstall.com/articles/2017/02/arris-acquiring-ruckus-wireless.html — Brocade 2016, ARRIS $800M 2017, CommScope 2019, Vistance 2026. Tier: trade.
+19. **Plantronics 8-K lender presentation (May 2018).** https://www.sec.gov/Archives/edgar/data/0000914025/000091402518000024/pltmay2018lenderpresenta.htm — Polycom deal 3.4x / 2.4x leverage on $524M pro forma EBITDA. Tier: primary (search-summary level; not fully read).
+
+20. **Belden Q1-2015 10-Q.** https://www.sec.gov/Archives/edgar/data/0000913142/000119312515170749/d900475d10q.htm — Tripwire purchase price $703.2M, $200M revolver funding. Tier: primary.
+21. **Belden IR events and press-release feeds (Q4 platform), queried 2026-10-05.** https://investor.belden.com/feed/Event.svc/GetEventList — no Q3-26 event scheduled; 2026-09-24 RUCKUS integration release (Pune manufacturing, no figures). Tier: primary (company).
 
 Brief landed at JARVIS/wiki/raw/agents/berkshire/2026-10-05-bdc-a-reliable-quarterly-guider-a-levered-pivot-and-no-margin-of-safety.md — ready to /ingest when you want it processed.
