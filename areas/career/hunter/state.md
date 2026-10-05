@@ -170,3 +170,6 @@ line directly under a run line that starts with `- YYYY-MM-DD`.
 - 2026-10-04 16:24 | sourced 0 / packets 0 / submitted 0 | slug: hunter-daily
 <!-- packet-count: 0 -->
   (2 leads logged unverified/score 0: BofA Campus Insight Forum, Macquarie Insight Days; Goldman apply-URL 404 = logged-out Avature, not demoted)
+- 2026-10-05 | sourced 0 / packets 0 / submitted 0 | slug: hunter-status-check
+<!-- packet-count: 0 -->
+  Goldman Sachs Emerging Leaders (87): deadline 2026-10-04 11:59pm ET passed, `applied:` empty — status UNKNOWN. Status updated `open → closed`. If submitted, Kenneth logs it manually. If not, twelfth unactioned expiry. Queue: Goldman removed, 4 live items remain (Bain TONIGHT, DB 10-07, Blackstone 10-09, NEA 10-16). PGIM Credit (87, 10-19) is next in slot 5 — needs reviewer pass before entering queue. DB revisit date was 2026-10-06 per role file; confirmed registration still open (10-07 deadline). Bain closes TONIGHT at 11:59pm PST — packet at REVIEW/MASTER, ~10 min.

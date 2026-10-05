@@ -199,6 +199,16 @@ autoresearch siblings. Verify with `Get-ScheduledTask -TaskName 'JARVIS-Agent-Ex
   (this pass's own guard) or on a logged-in LinkedIn identification only Kenneth can do at
   the keyboard (not a research task). `draftsToday=0/2` today is a true reading, not a stall —
   see `areas/network/extro/state.md`, 2026-09-21 entry. Same two unblocks, unchanged.
+  **Re-confirmed fresh 2026-10-05:** no checklist box is open, so checked the live gate
+  for a genuine non-padding increment instead. Found none: the 11 verified-but-undrafted
+  candidates already have drafts queued elsewhere or aren't yet ready to draft (one is
+  `entry: known` with no question yet, two are hard-gated, unchanged); a channel-verification
+  attempt on 3 already-drafted 10-04 contacts (`alexa-brennan`, `giovanna-notaro`,
+  `joshua-becker`) couldn't find their LinkedIn profile URL by search — **that specific
+  lookup needs Kenneth's own logged-in LinkedIn search, not a research pass**, same
+  "no logged-in scraping" boundary as the rest of this file; and a net-new sourcing attempt
+  at 5 uncovered firms found no citable primary source. `draftsToday=0/2` stands as a true
+  reading today too — see `areas/network/extro/state.md`, 2026-10-05 entry.
 - **Naming `entry: known` contacts.** Five+ weeks running, `0/120` contacts are `entry:
   known` — every file is a cold `entry: sourced` stranger. By design (`areas/network/contacts/README.md`)
   extro cannot fill this tier itself: no web enrichment, no inference, "the source is

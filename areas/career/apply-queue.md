@@ -12,50 +12,42 @@ cap: 5
 Kenneth submits every one of these himself. Nothing here has been or will be auto-submitted.
 
 ```queue-manifest
-goldman-sachs-emerging-leaders-series
 bain-consulting-kickstart-2026
 deutsche-bank-early-careers-info-session
 blackstone-future-leaders
 nea-undergraduate-fellowship
 ```
+<!-- goldman-sachs-emerging-leaders-series: CLOSED 2026-10-04 11:59pm ET — applied: UNKNOWN. If submitted, log it in the role file. If not, expired. -->
 
 ---
 
-# THE COUNTDOWN - COMPUTED ONCE, TODAY, 2026-10-04
+# THE COUNTDOWN - UPDATED 2026-10-05
+
+**Goldman closed 2026-10-04 11:59pm ET. `applied:` field is empty — submission status unknown.**
+If you submitted, open `areas/career/roles/goldman-sachs-emerging-leaders-series.md` and set `applied: 2026-10-04`.
+If not, it's an expired unactioned item — the twelfth on the board.
 
 **Every number below appears exactly once in this file.** Packet headers state the close **date**;
-the duration lives here only (`les-00007`). All five close within 14 days.
+the duration lives here only (`les-00007`). All four remaining items close within 11 days.
 
-| # | Item | Closes | Days | Score | Time to submit |
+| # | Item | Closes | Days left | Score | Time to submit |
 |---|---|---|---|---|---|
-| **1** | **Goldman Sachs - 2026 Emerging Leaders Series** | 2026-10-04 11:59pm ET | **0 (TONIGHT)** | 87 | ~25 min |
-| **2** | **Bain & Company - Consulting Kickstart** | 2026-10-05 11:59pm PST | **1** | 79 | ~10 min |
-| **3** | **Deutsche Bank - Early Careers Info Session (10-08 session)** | 2026-10-07 11:59pm EST | **3** | 74 | ~2 min |
-| **4** | **Blackstone - 2026 US Future Leaders Program** | 2026-10-09 11:59PM EST | **5** | 86 | ~15 min form + ~45 min Pymetrics/digital interview |
-| **5** | **NEA - Undergraduate Fellowship (Spring 2027)** | 2026-10-16 11:59pm PT | **12** | 82 | ~20 min |
+| **1** | **Bain & Company - Consulting Kickstart** | 2026-10-05 11:59pm PST | **0 (TONIGHT)** | 79 | ~10 min |
+| **2** | **Deutsche Bank - Early Careers Info Session (10-08 session)** | 2026-10-07 11:59pm EST | **2** | 74 | ~2 min |
+| **3** | **Blackstone - 2026 US Future Leaders Program** | 2026-10-09 11:59PM EST | **4** | 86 | ~15 min form + ~45 min Pymetrics/digital interview |
+| **4** | **NEA - Undergraduate Fellowship (Spring 2027)** | 2026-10-16 11:59pm PT | **11** | 82 | ~20 min |
 
-**Total to clear the queue: roughly 2 hours.** Goldman and Bain together are 35 minutes and both are
-gone inside 48 hours. If you have 35 minutes today, that is the whole decision.
+**Slot 5 is open.** PGIM Credit (score 87, closes 10-19) is next in; it needs a reviewer pass to enter. Hunter runs it next pass.
 
-**All five re-verified first-party today (2026-10-04), every date unchanged:** Goldman's own program page
-("will close on Sunday, October 4 at 11:59pm ET", eligibility "graduating between December 2028 - June 2029"),
-Bain's own page ("Monday, October 5th at 11:59pm PST"), Deutsche Bank events feed (same register URL,
-session 2026-10-08 16:00 ET), Blackstone Workday req 45140 (canApply true), NEA home + FAQ
-("Friday, October 16 at 11:59pm PT").
-
-**Afternoon re-check (after the 15:55 sweep), all five unchanged again.** The sweep flagged Goldman's Avature
-link as 404. That is the portal's status code for a logged-out visitor: it still serves the candidate shell,
-and goldmansachs.com (raw HTML, HTTP 200) still says "will close on Sunday, October 4 at 11:59pm ET" with
-Apply Now pointing at the same projectId=26455. **Goldman is live until 11:59pm ET tonight.** If the link
-misbehaves in your browser, click Apply Now on the program page instead.
+**Dates re-verified 2026-10-04:** Bain's own page ("Monday, October 5th at 11:59pm PST"), Deutsche Bank events feed (10-08 session, register by 10-07), Blackstone Workday req 45140 (canApply true), NEA home + FAQ ("Friday, October 16 at 11:59pm PT").
 
 ---
 
-# OUT OF THE QUEUE TODAY
+# OUT OF THE QUEUE TODAY (2026-10-05)
 
-**Nothing left the live five.** Off the wider board: **Verisk AI Intern (52, watch-grade, closed 10-02)**
-is gone. The Oracle requisition returns 0 items. `applied:` is empty. It was below the queue line, so it
-doesn't count as a queue miss.
+**Goldman Sachs Emerging Leaders (score 87) — deadline 2026-10-04 passed, `applied:` empty.**
+This is the twelfth unactioned expiry unless you submitted and didn't log it.
+Set `applied: 2026-10-04` in `areas/career/roles/goldman-sachs-emerging-leaders-series.md` if submitted.
 
 Still open questions only you can answer: Point72 case comp (10-01), Amex (09-30), NY Fed (09-28).
 Did you apply to any of them?
