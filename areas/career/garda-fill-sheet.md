@@ -50,28 +50,38 @@ record as the first. Normal, not a duplicate flag.
 
 ---
 
-## Cover letter — RATES (form `4934006004`)
+## Cover letter — RATES (rewritten 2026-10-05 off the S&T resume) (form `4934006004`)
 
 ```
-I write about rate decisions on a weekly deadline. I'd like to spend a summer on the desk that trades them.
+Dear Garda Rates Trading team,
 
-I'm a Mathematical Finance sophomore at Seton Hall with a 3.9. At the Stillman Exchange I publish equity and macro research on market-moving events — rate decisions, earnings, policy — translated into a thesis on a weekly deadline. On the Hall Street Fund, our student-managed fund, I'm Co-Vice President: I oversee the pitch process, cover healthcare, and wrote the thesis behind our 200-share position in Merck, then defended it against a committee whose job was to find the hole. At Acquisition Network I screened 300+ lower middle-market companies through CIMs, P&Ls and full financial statements and moved 100+ to the pre-LOI stage.
+Last month I built a model of the Federal Reserve's reaction function, then tested it against the fed funds futures strip, the benchmark it was least likely to beat. It lost: the market priced moves 18.5 points better at equal false-alarm cost. I published that result next to the model's 84.6% directional accuracy across 233 walk-forward meetings. That is the work I want to do on a rates desk. Form a view, test it against the market, and report what the test says.
 
-The posting asks for Python and SQL. Python is my working language, not a course. I run an AI implementation consultancy and have shipped eight working systems on Node, Python and Postgres backends, including a deterministic evidence gate that scores every lead before it can be contacted and an intent layer that ranks a pipeline on observed signals rather than static attributes. Backtesting a trade idea and monitoring how it performs is the same loop with a different dataset, and I'd rather be running it on rates.
+I'm a Mathematical Finance sophomore at Seton Hall with a 3.9 GPA. The FOMC model is an ordered logit fitted on 36 years of decisions in dependency-free Python. It runs on point-in-time ALFRED vintages and refits at every step, so no future data leaks into the score. I also built a limit order book simulator calibrated to 1.2 million messages of NASDAQ ITCH data. The real tape falsified five of my parameters before the model passed 59 of 60 stylized-fact checks.
 
-What I don't have is rates experience, which the posting says isn't required. What I bring is the habit of forming a view, writing it down, and finding out whether it was right.
+On the Hall Street Fund, our student-managed fund, I'm Co-Vice President. I run the pitch process and wrote the thesis behind a 200-share Merck position, then defended it in front of the investment committee. At Acquisition Network I screened 300+ lower middle-market companies through CIMs and full financial statements and moved 100+ to the pre-LOI stage.
+
+The posting says rates experience isn't required, and I don't have desk experience. Trade ideas, backtesting and performance monitoring are what I already do in my own projects. I'd like to do them on your Rates desk next summer.
+
+Sincerely,
+Kenneth Lionel
 ```
 
 ---
 
-## Cover letter — CREDIT (form `6163540004`)
+## Cover letter — CREDIT (rewritten 2026-10-05 off the S&T resume) (form `6163540004`)
 
 ```
-Relative value in credit is the question I already ask about every company: what the market is paying for earnings durability versus what the statements actually say.
+Dear Garda Credit Trading team,
 
-I'm a Mathematical Finance sophomore at Seton Hall with a 3.9. At Acquisition Network I screened 300+ lower middle-market companies through CIMs, P&Ls and full financial statements, reading for earnings durability and customer concentration rather than for a homework answer, and moved 100+ to the pre-LOI stage. On the Hall Street Fund, our student-managed fund, I'm Co-Vice President: I oversee the pitch process, cover healthcare, and wrote the thesis behind our 200-share position in Merck, then defended it against a committee whose job was to find the hole. At the Stillman Exchange I publish equity and macro research on rate decisions, earnings and policy on a weekly deadline.
+At Acquisition Network I read the financials of 300+ lower middle-market companies looking for one thing: whether the earnings would hold up. Durability, customer concentration, what the statements said against what the CIM claimed. I moved 100+ of them to the pre-LOI stage. Relative value in credit asks the same question with a price attached, and that's the question I want to work on.
 
-The posting asks for Python and SQL. Python is my working language, not a course. I run an AI implementation consultancy and have shipped eight working systems on Node, Python and Postgres backends, including a deterministic evidence gate that scores every lead before it can be contacted and an intent layer that ranks a pipeline on observed signals rather than static attributes. Backtesting a trade idea and monitoring how it performs is the same loop with a different dataset, and I'd rather be running it on credit.
+I'm a Mathematical Finance sophomore at Seton Hall with a 3.9 GPA, and I test my views against the market rather than against assumptions I can beat. My FOMC reaction-function model reached 84.6% directional accuracy across 233 walk-forward meetings, and I published that the fed funds futures strip still beat it by 18.5 points. My limit order book simulator, calibrated to 1.2 million NASDAQ ITCH messages, had five parameters falsified by the real tape before it passed 59 of 60 stylized-fact checks. Backtesting and performance monitoring, which the posting names, are how both projects were built.
 
-What I don't have is credit-desk experience, which the posting says isn't required. What I bring is the habit of forming a view, writing it down, and finding out whether it was right.
+On the Hall Street Fund, our student-managed fund, I'm Co-Vice President. I run the pitch process and wrote the thesis behind a 200-share Merck position, then defended it in front of the investment committee.
+
+The posting says credit experience isn't required, and I don't have desk experience. I do have the habit of writing a view down and checking whether it was right. I'd like to bring it to your Credit desk next summer.
+
+Sincerely,
+Kenneth Lionel
 ```
