@@ -85,3 +85,24 @@ The posting says credit experience isn't required, and I don't have desk experie
 Sincerely,
 Kenneth Lionel
 ```
+
+---
+
+## Cover letter — MORTGAGES (written 2026-10-05 off the S&T resume) (form `6179468004`)
+
+URL: https://job-boards.greenhouse.io/gardacp/jobs/6179468004 — same fields as the other two; resume = S&T.
+
+```
+Dear Garda Mortgages Trading team,
+
+A mortgage book is a bet on what borrowers will do when rates move, and the Fed sets the path of rates. Last month I built a model of that path: an ordered-logit model of the Federal Reserve's reaction function, fitted on 36 years of decisions and scored walk-forward across 233 meetings at 84.6% directional accuracy. Then I tested it against the fed funds futures strip and published that the market beat it by 18.5 points. I'd like to learn how a desk turns a rates view into a prepayment view, and how it checks whether either was right.
+
+I'm a Mathematical Finance sophomore at Seton Hall with a 3.9 GPA. I build models to be falsified. My limit order book simulator, calibrated to 1.2 million messages of NASDAQ ITCH data, had five parameters overturned by the real tape before it passed 59 of 60 stylized-fact checks. Backtesting and performance monitoring are how both projects were built.
+
+On the Hall Street Fund, our student-managed fund, I'm Co-Vice President. I run the pitch process and wrote the thesis behind a 200-share Merck position, then defended it in front of the investment committee. At Acquisition Network I screened 300+ lower middle-market companies through CIMs and full financial statements and moved 100+ to the pre-LOI stage.
+
+I don't have mortgage desk experience, and I'd be learning the product from your team. What I bring is the habit of writing a view down, testing it against the market and reporting the result, which is the loop the posting describes: data-driven strategies, backtesting, performance monitoring and trade ideas presented to the investment team. I'd like to run that loop on your Mortgages desk next summer.
+
+Sincerely,
+Kenneth Lionel
+```
