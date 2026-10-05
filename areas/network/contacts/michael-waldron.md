@@ -52,7 +52,7 @@ He's a low-friction Seton Hall door inside JPMorgan, one year out. His seat isn'
 >
 > You led engagements for Seton Hall's Consult Your Community, then turned a JPMorgan internship into the corporate analyst program. What does the competitive-intelligence team hand leadership each week?
 >
-> I'm a Math Finance sophomore at Seton Hall. I built a model of 36 years of Fed decisions; reading rivals from data is the version I've never seen.
+> I'm a Seton Hall Math Finance sophomore. I built a model of 36 years of Fed decisions, so reading a market from data is the part of your job I'd most like to understand.
 
 - 58 words, 359 chars. Gate analyst: MASS 5 / SIGNAL 69, SEND (2026-10-04). No sign-off (chat register).
 - Date: JPMorgan has ten sends between 10-08 and 11-17 on the sheet. The week of 11-30 is the first clear one.
