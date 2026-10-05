@@ -8,4 +8,4 @@ We built an agent that watches for any non-discretionary payment landing in the 
 
 Since it went live, the exposure is down to $2,100: one plant where the bonus is still under dispute between corporate and the local safety committee, so the recalculation is correctly held, not missed.
 
-If your overtime gets calculated off the base rate while a bonus posts separately, reply RATE and I'll send the list of pay periods already carrying the gap.
+If your overtime gets calculated off the base rate while a bonus posts separately, reply RATE and I'll send the regular-rate check, the list of pay periods already carrying the gap, and the audit trail that reconciles each one.
