@@ -53,7 +53,219 @@ What the gap does to price: if FY27 lands at our $272M and the stock holds today
 
 **Pitch-fit score (provisional): 4/10 as a long, 7/10 as a skeptical/short pitch if BAM allows one.** The open BAM question "long only?" decides it, and so does the $3B eligibility test.
 
-## ROUND 2 — primary-filing forensics (2026-10-05, 16:05-16:25 ET)
+## ROUND 6 — verification pass on load-bearing claims (2026-10-05, 16:26-16:40 ET)
+
+### What changed vs Round 5 (read this first)
+1. **A confirmed catalyst date.** The DEF 14C says verbatim: "The Information Statement is first being mailed to shareholders on or about September 23, 2026. The Conversion and Redomestication is expected to be effective on or about **October 13, 2026**." That is 17 days before the Russell rank day (10-30). **LB should be rank-eligible for the 2026-12-11 Russell reconstitution.**
+2. **The leverage target is now primary.** The 2026 Investor Day deck (2026-03-19, company presentation) states "Target long-term net leverage ratio between 2.0 – 2.5x." September's acquisitions took LB to **3.3x Covenant / 2.9x LQA pro forma** (EX-99.2), above its own target within six months of setting it.
+3. **A new contracted stream, added to the model.** The same deck shows LB executed a **10-year pore-space reservation with Devon: 300,000 bpd reserved and a *binding* 175,000 bpd minimum volume commitment from Q2-2027.** At the deck's own "$40-60 million in annual revenue" per 1 mmbpd, the MVC floor is ~$7M/yr and full use ~$14M/yr. It is modeled at $7 / $9 / $12 / $15M (bear to blue) from 2028.
+4. **A correction to my own reading.** The "10-year, 450 mbpd" minimum-volume commitment on the deck's Kraken slide is **between bpx and WaterBridge, not LandBridge** (deck footnote). LB earns royalties on those barrels but holds no MVC. Speedway likewise carries no disclosed LB-level MVC.
+5. **Management will use company cash to absorb sponsor supply.** Investor Day, capital allocation: "Maintain ability to repurchase shares alongside future sponsor secondary offerings, providing investors with an accretive transaction that enhances trading liquidity." **That pre-announces Five Point secondaries and commits minority holders' cash to buy at the sponsor's exit price.** At a 3.0x price-to-value ratio, those buybacks destroy value for the holders who stay.
+6. **The minority is already voting against.** 2026 annual meeting (8-K 2026-06-24): ~8.6M shares withheld on every director and **8.27M against say-on-pay**, out of ~67.1M votes cast. If LandBridge Holdings voted all 48.5M of its record-date shares in favor (my assumption), **~45-47% of unaffiliated votes withheld from the CEO and the Five Point chairman (Capobianco) and opposed pay.** TPL directors got >90% (TPL brief checklist threshold).
+7. **Final values (model v6):** probability-weighted **$30.7 @10% / $25.3 @12% / $21.4 @14%**. Price/value is **2.72x** (TPL 2.50x). Probability-weighted IRR at $83.58 is **4.0%**. 2027E base EBITDA is $265.6M, so **the price is 27.2x 2027E EV/EBITDA.** Reverse DCF: 18.3%/yr @10% or 14.6%/yr @8.5% for ten years.
+8. **Buy tiers, re-struck on v6:** **starter ≤$27** ($27.6 computed; 10.8x 2027E; prob-weighted IRR 11.1%), **full ≤$22** ($22.8 computed, rounded down; 9.4x; IRR ~13%+), **deep-work trigger $40** (14.5x; IRR 7.7%). Price/starter = **3.1x**, still the most expensive of LB, TPL, IESC and STRL.
+
+### R6-1. Verification status of the load-bearing claims
+| Claim | Status | Evidence |
+|---|---|---|
+| Easements recognized up front at execution | **Confirmed (primary)** | FY25 10-K revenue-recognition note |
+| Q2-26 easement jump: $10.8M from pipelines and produced-water infrastructure | **Confirmed (primary)** | 10-Q MD&A |
+| As-adjusted net debt $768.7M, 3.3x Covenant | **Confirmed (primary)** | 8-K 2026-09-22 EX-99.2 |
+| 2.0-2.5x long-term leverage target | **Confirmed (company deck)** | Investor Day 2026-03-19 |
+| Related-party revenue 31.2% (H1-26) | **Confirmed (primary)** | 10-Q Note 11 |
+| WaterBridge paid LB $28.2M in H1-26 | **Confirmed (primary, counterparty)** | WBI 10-Q Note 11 |
+| Speedway 500k bpd into LB CBP pore space, live July 2026 | **Confirmed (primary, counterparty)** | WBI 10-K / 10-Q |
+| Devon 175k bpd MVC from Q2-27 | **Confirmed (company deck)**; not found in 10-K/10-Q text | Investor Day |
+| Conversion effective ~2026-10-13 | **Confirmed (primary)** | DEF 14C |
+| 3% derivative-suit threshold in the Texas charter | **Confirmed (primary)** | DEF 14C |
+| Russell rank day 10-30, effective 12-11 | **Confirmed (index provider)** | FTSE Russell 2026-09-01 |
+| Five Point sold 1.25M at $75.40 (Aug-26); 61.4% remaining | **Confirmed (primary)** | Form 144, 13D/A |
+| Listed Class A ~29.65M (~$2.48B) | **Confirmed (primary)** | 13D/A footnote (28,404,484 + 1,250,000) |
+| ~45-47% unaffiliated withhold | **Inferred** (assumes LBH voted all shares for) | 8-K 2026-06-24 |
+| Passive index demand 15-25% of float | **Unverified (my estimate)** | calibrated to TPL's Big-3 19.3% |
+| Street FY27 revenue $310.9M; PT $88.57 | **Aggregator** | stockanalysis / S&P Global |
+| Q3-26 earnings date | **Unconfirmed** | aggregators: Nov 9 or Nov 16 |
+| How S&P/Russell treat unlisted Up-C units for size | **Unverified** | not resolved this run |
+
+### R6 sources (additional, accessed 2026-10-05)
+27. **LandBridge 2026 Investor Day deck (2026-03-19; referenced in 8-K 2026-03-19 Item 7.01)** https://s206.q4cdn.com/931981395/files/doc_presentation/2026/19/LB-2026-Investor-Day-Deck_vFinal_03_19.pdf — leverage target, Devon pore-space MVC, Kraken footnote, buybacks alongside sponsor secondaries, $40-60M per 1 mmbpd, peer-multiple slide (FactSet 3/13/2026). Tier: primary (company presentation).
+28. **8-K 2026-06-24, 2026 annual meeting vote results** https://www.sec.gov/Archives/edgar/data/1995807/000119312526281133/lb-20260618.htm. Tier: primary.
+29. **8-K 2026-03-19 (Investor Day Reg FD)** https://www.sec.gov/Archives/edgar/data/1995807/000119312526115164/lb-20260319.htm. Tier: primary.
+
+## ROUND 5 — common hurdle and final verdict (2026-10-05, 16:23-16:26 ET)
+
+### What changed vs Round 4 (read this first)
+1. **Repriced to the 10-05 close of $83.58** (TPL $344.67). Nothing moves by more than rounding.
+2. **Final values (`lb_model.py`):** probability-weighted **$29.6 @10% / $24.4 @12% / $20.7 @14%**. At the price, probability-weighted IRR is **3.9%** (base 3.2%, bull 5.1%, blue-sky 8.1%), below the 5.24% 10-year Treasury, as with TPL (3.0%).
+3. **Buy tiers, same construction as STRL (starter = 10% margin of safety on value @10%, full = 10% margin of safety on value @12%):**
+   - **Starter ≤$26** ($26.7 computed). That is EV ~$2.8B, **10.8x 2027E EBITDA**, a prob-weighted IRR of 11.0%, and a **−68%** move from here.
+   - **Full ≤$22.** EV ~$2.4B, **9.4x 2027E EBITDA**, prob-weighted IRR 13.2%, **−74%**.
+   - **Deep-work trigger $40.** 14.8x 2027E, roughly WaterBridge's multiple, prob-weighted IRR 7.5%, **−52%**.
+4. **Cross-name ranking on the common framework (price ÷ starter buy price):** **LB 3.1x**, TPL 2.7x, IESC 1.9x, STRL 1.8x. **LB is the most expensive of the four names diligenced this week.**
+5. **Lane 4: not available at any price while Five Point controls.** The owner test is a structural fail, not a price problem (see below).
+
+### R5-1. The hurdle, reconciled
+- **Why the same 10% absolute hurdle as STRL, IESC and TPL, with no concession.** TPL earned at most a ~1.5-point Lane-4 concession for zero debt and perpetual NPRIs (TPL R4.3). LB has neither. It carries ~2.8x net leverage, an activity-linked (not perpetual) easement stream, related-party concentration, and a controller with registration rights. If anything LB deserves a *higher* equity hurdle. Discounting unlevered FCF at 10% and then subtracting debt already flatters it (audit A6).
+- **Do the tiers survive 12%?** Starter ≤$26 sits above the 12% probability-weighted value ($24.4), so **no**: at a 12% hurdle the starter is only ~fair value. Full ≤$22 survives 12% with a ~10% margin and equals ~value @13%. That is the same pattern as STRL, whose ≤$300 didn't survive 12% while ≤$250 did.
+- **Is the buy price sane against market multiples?** ≤$26 is ~10.8x 2027E EBITDA. Royalty peers trade at 8.5-9.9x (VNOM, BSM, KRP, DMLP, stockanalysis) and WaterBridge at 14.5x. **The DCF lands where the market prices comparable cash flows, not at some punitive number.** TPL's multiple is the outlier, not my buy price.
+
+### R5-2. Reachability
+- LB has never traded below **~$23** (its first sessions after the $17 IPO). The 52-week low is **$44.20** (2026-01-07).
+- The base rate says the drawdown is possible: VNOM −84%, BSM −75%, KRP −74% and TPL −74% maximum drawdowns, plus LB's own −48% in two months. **Reaching ≤$26 would take a royalty-peer re-rating, roughly −68%, which has happened to every listed peer at least once, but not on a schedule.**
+- **The opportunity cost of waiting is ~zero.** Even blue-sky earns ~8.1%/yr from $83.58, and probability-weighted is 3.9%. T-bills beat the expected return.
+
+### R5-3. Lane 4, stated explicitly
+- **Quality bar: pass-minus.** The produced-water toll on permitted Texas pore space is real and durable (Speedway proves third-party demand for LB pore space). Margins are 89% and capex is nil. **But** ~54% of revenue is activity-linked rather than perpetual, growth has been bought, and management is rented from the largest tenant.
+- **Owner bar: fail, structurally.**
+  - A 61.4% controller that is a seller.
+  - Controlled-company exemptions: no compensation committee, no nominating committee.
+  - Data-center economics routed to sponsor vehicles.
+  - A Texas charter with a 3% derivative-suit threshold.
+  - Management incentivized through LandBridge Holdings units, i.e. paid by the sponsor, $36M/yr of expense, non-dilutive but *sponsor-aligned*.
+- **Price bar: fail by ~3.1x.**
+- **No Lane-4 promotion price exists while Five Point owns >40%** (the Shareholder's Agreement threshold for a board majority). **Re-test condition:** LBH below 40%, no new related-party up-front fees for four quarters, net leverage ≤2.5x, and price ≤$26. **Ledger stays empty.**
+
+### R5-4. Final verdict
+**Lane 3: watch (not research-deeper). No action at $83.58.**
+- **What LB is.** A real Delaware produced-water toll with a front-loaded easement meter, priced at TPL's forward multiple (28x 2027E) despite a third of TPL's oil exposure, twice its activity exposure, leverage instead of cash, and a selling controller. The market's ask is the same as TPL's: ~14.7%/yr growth for a decade at an 8.5% discount rate.
+- **Head-to-head:** if Kenneth wants Delaware surface exposure, **TPL is the better vehicle at every price.** LB becomes interesting only as a royalty-peer-multiple *trade* (≤$26), never as a forever hold under current control.
+- **Kill conditions K1-K5 stand** (R1-9, R2, R4).
+
+## ROUND 4 — Delaware activity, the digital pipeline, index-flow math (2026-10-05, 16:19-16:23 ET)
+
+### What changed vs Round 3 (read this first)
+1. **Activity sensitivity is now quantified, and it's where LB's risk lives.** A 20% drop in Delaware completions (Waha stays weak, or oil goes to $60) cuts 2027E EBITDA **−11%** and base value @10% from $20.1 to **$15.4**. At today's ~27x, it cuts the price to **~$71 (−15%)**. A 2020-style −35% does −19% to EBITDA and ~$63 on price. Normalized Waha with completions +15% does +8% and ~$87. **For TPL, the same price-led −20% scenario runs through oil royalties instead (~$65M revenue per $10 WTI).**
+2. **Oil exposure: about 5-7x less than TPL.** My estimate is $2-4M of LB revenue per $10/bbl WTI (O&G royalties plus an undisclosed skim-oil share), ~1-1.5% of revenue, against TPL's ~$65M (~7.5%).
+3. **The "seven counterparties" are, on public record, at least two Five Point vehicles plus one strategic agreement.** Named: **PowLan** (Five Point JV, ~2,000 acres), **PowerBridge** (Five Point, ~3,400 acres, 2 GW; GINR filed, long-lead equipment ordered, first power targeted 2027 per the 2026-04-02 release), and **NRG** (a "strategic agreement to power a potential data center," Sept-2025 release, absent from the 10-K's material contracts, so non-binding or immaterial). Four of the seven are unnamed. Management's own timeline: "some projects could begin generating lease revenue by the end of 2027, subject to binding agreements" (Q2 call, scraped).
+4. **Index inclusion: real flow, mostly priced, with unlimited supply.** Estimated passive demand is **~$370-620M (4.4-7.4M shares, 16-27 days of volume)**. Supply is Five Point's **47.2M units** plus Horizon's 5.8M. LB's relative outperformance since 06-12 (~$14.50/unit, ~$1.1B of equity value) already exceeds the flow estimate. **The Viper precedent:** converted 2023-11-13, added to the S&P MidCap 400 only on **2024-09-23 (~10 months later)**, for about **+2% abnormal** on announcement and ~0% through the effective date.
+
+### R4-1. Does a geopolitical oil shock drive Delaware drilling, or does weak local gas keep operators away?
+Evidence, in order of reliability:
+- **LB's own filings show the split.** Production-linked produced-water volume was +622 MBbl/d y/y in Q2-26 while completion-linked brackish water fell 17-19%. LB's 10-Q flags both forces: the "war between the United States and Iran" lifting prices, and "volatility in realized prices at the Waha Hub given gas takeaway constraints ... may also influence E&P operators' development plans, rig counts and overall activity levels."
+- **TPL saw the same pattern in the same quarter.** Water sales fell 19% q/q, which TPL attributed to weak in-basin gas pushing operators out of the Delaware (TPL brief).
+- **Rigs.** Permian ~263-270 (Aug-Sept 2026, Baker Hughes via wires; not opened directly), against a 2025 average of 257. Activity is drifting up with oil but hasn't broken out, and there's no Delaware-only count in a primary source.
+- **Waha.** 158 negative-price days as of 2026-06-01 (Aegis/RBN, trade). Hugh Brinson began flowing in mid-June, with its full first phase in Q4-26. Blackcomb slipped to **Q4-26** (MPLX guidance, 2026-02-03, trade). Together they add ~5.3 Bcf/d of Waha-area egress (trade, search snippets).
+
+**Answer.** A *supply-shock* oil spike (Hormuz) raises Delaware oil economics, but associated gas has no home until Q4-26 egress arrives, so operators lean toward the Midland basin and toward completing DUCs over new pads. For LB that means rising produced-water royalties (existing wells' water), falling frac-water and caliche, and **a burst of easement revenue from the very gas pipelines being built to fix Waha.** Q2's $10.8M of gathering, transportation and produced-water infrastructure easements is consistent with that (my inference). **LB therefore has a partial *internal* hedge: weak Waha spurs pipeline easements now, and fixed Waha brings completions back later.** But the easements are up-front and one-time, so the hedge is front-loaded and decays. The cleaner hedge belongs to TPL, whose oil royalties capture the price directly.
+
+**The 2027 setup favors the Delaware.** If Blackcomb and Hugh Brinson narrow Waha to the ~−$1 to −$2 strip, the completion-linked 19% of LB's revenue should recover. That is the "Waha normalizes" row (+8% EBITDA).
+
+### R4-2. Digital-infrastructure pipeline reality check
+| Counterparty | Related? | Status | Contracted economics to LB | Source |
+|---|---|---|---|---|
+| PowLan (Powered Land Partners) | **Yes**, 50% Five Point | Lease development agreement, Dec-2024. **Site development must start within 2 years** | $8.0M deposit (booked FY24); $2M/yr in development, then $8M/yr + CPI + power-revenue share *after* construction starts | 10-K, proxy (primary) |
+| PowerBridge "Alpha Digital Campus" | **Yes**, Five Point portfolio co. (CEO ex-Talen/Cumulus) | Option to lease ~3,400 acres, to Mar-27 + two automatic 1-yr extensions; GINR filed; equipment ordered; first power 2027 targeted | $2.6M option fee (Q1-26); extension fees undisclosed; **no lease rent disclosed** | 10-Q (primary); 2026-04-02 release (company) |
+| NRG | No | "Strategic agreement ... potential data center" (Sept-2025) | none disclosed; not in 10-K material contracts | press release title (trade) |
+| Four others | unknown | "LOI, option, or ... late-stage negotiations" | none | Q2 release (primary) |
+| Brackish water | — | "13.4 million acre-feet" accessible | — | Q2 call (scraped) |
+
+- **What 10 GW could be worth to LB.** Data-center ground rent is small next to data-center value. A 1 GW campus costs ~$10-15B to build (industry rule of thumb, unverified); PowLan's rent is $8M/yr. **Ten campuses at $25M/yr ≈ +$25/unit** (my blue-sky optionality). Two PowLan-like campuses ≈ +$2-4/unit. **The digital story can't close a $54/unit gap between value and price.** Its market role is to keep the multiple elevated.
+- **The 12-month test:** PowLan's ~Dec-2026 site-development deadline and PowerBridge's Mar-2027 option date. A conversion of either into rent-paying leases would be the first evidence. A quiet extension of PowerBridge's option ("until terminated by PowerBridge") would be the tell that nothing is firm.
+
+### R4-3. Index-inclusion flow math
+**Inputs.** Index-eligible float is the listed Class A, ~29.45M shares excluding directors' holdings ≈ **$2.47B** at $83.79. Class B/OpCo units aren't listed and aren't float. Whether they count toward *size* for Russell banding is unverified. 3-month ADV is 274k shares (~$23M/day).
+
+| Index bucket | Est. passive share of float-adjusted cap | Demand ($M) | Notes |
+|---|---|---|---|
+| S&P SmallCap 600 trackers (IJR, SPSM, VIOO, style ETFs, institutional) | 8-10% | 200-250 | **committee-discretionary timing**; next rebalance effective after close 2026-12-18 |
+| S&P Completion (Vanguard Extended Market) | 3-4% | 75-100 | follows S&P eligibility |
+| CRSP (Total Market + size indices) | 3-5% | 75-125 | |
+| Russell 2000 trackers *or* Russell 1000 | 5-7% (R2000) / 1-2% (R1000) | 25-175 | **mechanical**: rank 10-30, effective 12-11, *if* converted by 10-30 |
+| **Total** | **~15-25%** | **~$370-620M** | 4.4-7.4M shares; 16-27 days of volume |
+
+*All passive-share percentages are my estimates, not provider data. For calibration, TPL in the S&P 500 shows BlackRock 7.9% + Vanguard 6.3% + State Street 5.1% = 19.3% of shares (TPL proxy). LB's current 13G filers include no Vanguard or BlackRock above 5%.*
+
+**Supply.** Five Point holds 47.2M units, **6-11x the estimated passive demand**, with a live resale shelf and a demonstrated August sale. Horizon holds 5.8M. Insiders and the 12.5% short interest (3.53M shares) are the only forced buyers.
+
+**Is it priced?** Since the 06-12 close LB has outperformed TPL by ~31 points and WaterBridge by ~32 points. That is ~$14.50/unit, ~$1.1B of total equity value or ~$430M on the listed float, **already about equal to the top of the flow estimate.** The Viper precedent: about +2% abnormal on announcement and nil through effectiveness. TPL's precedent: the S&P 500 add came inside a +53% November-2024 bar, and the stock closed December −31%.
+
+**Answer for BAM.** Index inclusion *alone* is unlikely to move LB more than ~0-5% from here over 12 months. The likelier outcomes:
+- **(a)** a Russell add on 12-11, if the conversion closes by 10-30, met by a Five Point secondary into the demand;
+- **(b)** a slower, discretionary S&P 600 add sometime in 2027.
+
+**Buy the conversion, sell the inclusion** is the base-rate pattern, and much of the "buy" has already happened.
+
+### R4 kill-condition and watch additions
+- **Watch:** the conversion's effective date vs **2026-10-30** (Russell rank day). The 11-13 preliminary Russell list will show whether LB is in, and whether it bands into the R1000 or the R2000.
+- **Watch:** any LBH Form 144 or underwritten secondary between 11-13 and 12-11. That is the supply response.
+- **K4 restated with dates:** PowLan has no disclosed site-development start by 2026-12-31.
+
+### R4 sources (additional, accessed 2026-10-05)
+22. **LB release, PowerBridge 2 GW Alpha Digital Campus (2026-04-02)** https://s206.q4cdn.com/931981395/files/doc_news/LandBridge-Announces-Agreement-with-PowerBridge-for-the-Development-of-a-2-GW-Powered-Data-Center-Campus-2026.pdf ; DCD coverage https://www.datacenterdynamics.com/en/news/landbridge-powerbridge-partner-for-2gw-data-center-campus-in-west-texas. Tier: company / trade.
+23. **LB release, NRG strategic agreement (2025-09-23)** https://www.businesswire.com/news/home/20250923382431/en/ — title and snippet only (403 on fetch). Tier: company (unopened).
+24. **Aegis Hedging, Waha commentary** https://www.aegis-hedging.com/insights/waha-prices-at-multi-year-low-foretells-future-risk ; **RBN, Permian takeaway** https://rbnenergy.com/daily-posts/blog/new-permian-takeaway-capacity-coming-online-gas-production-could-soar ; **SynMax, Blackcomb/Hugh Brinson** https://blog.synmax.com/hyperion-client/blackcomb-hugh-brinson-pipelines. Tier: trade (search snippets).
+25. **Permian rig count (Aug-2026, 265) via OilPriceAPI / PB Oil & Gas** https://www.oilpriceapi.com/data/rig-count/permian. Tier: trade.
+26. **Viper conversion (2023-11-13) and S&P MidCap 400 add (effective 2024-09-23)**: Viper 424B7 https://www.sec.gov/Archives/edgar/data/0002074176/000110465926080403/tm2618990-1_424b7.htm (search snippet) + Yahoo daily prices VNOM/XLE. Tier: primary (snippet) / scraped.
+
+## ROUND 3 — red team, base rates, model audit, LB vs TPL (2026-10-05, 16:15-16:20 ET)
+
+### What changed vs Round 2 (read this first)
+1. **Values are stable after the audit.** Probability-weighted value is **$29.6 @10% / $24.4 @12% / $20.7 @14%**. The only input change: Q3-26 FCF went from $45M to $50M (there is no coupon in Q3), worth +$0.06.
+2. **The result isn't an artifact of runoff assumptions.** With *every* stream given a perpetuity (the most generous terminal possible), base is **$30.5 @10%** and bull **$49.1**. Even bull-perpetual at TPL's 8.5% CAPM rate is **$62**, 26% below the price.
+3. **Reverse DCF, the head-to-head number.** To justify $83.79, produced water plus easements must compound **18.5%/yr for 10 years and then grow 3% forever** at a 10% hurdle, or **14.8%/yr at 8.5%**. TPL's reverse DCF yesterday was **~14.8% FCF CAGR at 8.5%**. **The market is asking both companies for the same decade at the same discount rate. LB is asked to do it with ~2.8x leverage and a selling controller.**
+4. **The acquisition machine is value-neutral at our hurdle.** The September deal ($261.2M for $26.8M of seller EBITDA) has a **$0 NPV at 10%** (after tax, 2% growth) and +$60M at 8.5%. It "creates" ~$489M only if the market keeps paying ~28x for the acquired EBITDA. **The bull's roll-up arithmetic is reflexive. It works because of the multiple, not because the purchases are cheap.**
+5. **The market already prices the operator and the landlord very differently.** WaterBridge (WBI), which owns the pipes, wells and operating risk on the same barrels, trades at **14.5x EV/EBITDA** with 4.5x debt (stockanalysis). Its landlord trades at 31-36x. A royalty deserves a premium for zero capex and perpetuity. Whether **2.2-2.5x** is the right size of premium is the whole debate.
+6. **LB is TPL with more volatility, not a hedge to it.** On 250 days of daily log returns: LB volatility **62%**, TPL 49%, XLE 22%. Correlation LB-TPL is **+0.54**, LB-XLE +0.40, LB-WBI +0.50. LB's beta to XLE is **1.13**, against TPL's 0.89. Stockanalysis's "beta 0.10" is a 5-year figure on a 27-month history and is meaningless.
+
+### R3-1. Base rates: sponsor-controlled and listed land, minerals and royalty vehicles
+| Vehicle | Listed | Control at IPO | Price path (monthly close, price only) | Max drawdown |
+|---|---|---|---|---|
+| Viper (VNOM) | 2014 | Diamondback (Up-C) | ~$30 (first month) → $40.87 | **−84%** |
+| Black Stone (BSM) | 2015 | founder/PE | $18.09 → $14.67 | **−75%** |
+| Kimbell (KRP) | 2017 | sponsor | $19.50 → $14.79 | **−74%** |
+| TPL | 1927 (trust) | none | split-adj. $0.83 (1980) → $344.67 | **−74%** (monthly; four 54-68% falls in 12 yrs per TPL brief) |
+| WaterBridge (WBI) | 2025-09 | Five Point | $22.83 → $29.23 | −31% |
+| **LB** | **2024-06** | **Five Point (Up-C)** | **$23.15 (IPO $17) → $83.58** | **−48% daily** (11/11/25 → 1/7/26) |
+
+Source: Yahoo monthly/daily chart API, scraped. Prices exclude distributions, which are large for BSM, KRP and VNOM. Rattler (Diamondback-controlled water), Brigham, Falcon and Sitio all no longer trade; Yahoo returns 404. From memory and **unverified**: each was absorbed by a parent or consolidator within 3-4 years of listing.
+- **The base rate that matters.** No listed U.S. royalty or minerals vehicle with a decade of history has avoided a **≥74% drawdown**. LB has existed for 27 months and has already fallen 48% once. Owning LB at 31-36x EBITDA means accepting that tail with ~2.8x net debt underneath it.
+- **The sponsor-exit pattern is already visible.** On the day of the 2026-08-07 J.P. Morgan sale, LB closed **−6.2%** ($80.40 → $75.40), then recovered to $81.71 by 08-10 (Yahoo daily). Five Point has 47.2M more units. Expect the pattern to repeat around index events, because index demand is exactly the liquidity a 61% holder needs to sell.
+
+### R3-2. LB vs TPL, side by side (2026-10-02 close)
+| | **LB** | **TPL** | Read |
+|---|---|---|---|
+| EV / TTM Adj. EBITDA | 36.1x | 31.0x | LB richer on trailing |
+| EV / FY27E EBITDA (ours) | 28.0x ($259M) | 28.0x ($829M, tpl_model base) | **identical** |
+| EV / FY27E EBITDA (Street-implied, ~89% margin on $311M) | ~26x | — | |
+| Reverse-DCF growth @8.5% | 14.8%/yr x10 | ~14.8% FCF CAGR | **identical ask** |
+| Prob-weighted value @10% / price | $29.6 / $83.79 = **2.83x** | $136 / $340.19 = **2.50x** | LB more stretched |
+| Prob-weighted IRR at price | 3.9% | 3.0% | both below the 5.24% 10y UST |
+| EV per surface acre | ~$20.7k (350k owned or managed) | ~$10k ex-royalties (39% of R3 core value on 894k acres) | **LB ~2x TPL** |
+| TTM revenue per surface acre | ~$644 | ~$431 (surface-only streams, FY25) | LB ~1.5x more intensive |
+| Own marginal purchase price | $3.5-10.9k/acre | ~$26k/NRA | market pays 2-6x management's price at both |
+| Net debt / EBITDA | ~2.8x LQA PF | net cash | |
+| Oil-price-linked revenue | ~5-10% | ~55-59% | |
+| Activity-linked revenue | ~54% | ~25-30% | |
+| Volatility (1y daily) | 62% | 49% | |
+| Insider/controller | 61.4% Five Point, selling | 0.36% insiders; Horizon 14.7%, selling | |
+| Texas charter derivative threshold | **3%** | **none** | |
+| Data-center contracted value | PowLan $8M/yr *if* construction starts; PowerBridge option | Kilby PV ~$21M + Bolt $50M at cost | both thin |
+
+**Head-to-head verdict.** On forward EBITDA and on implied growth the market prices the two identically. It is paying TPL's multiple for an asset with **a third of TPL's oil exposure, twice its activity exposure, leverage instead of cash, and weaker minority protections**. Activity-exposed, levered and controlled are three reasons for a *lower* multiple than TPL's. **LB should trade at a discount to TPL. It trades at parity or a premium.**
+
+### R3-3. Steelmanning the long (what a BAM bull would pitch)
+1. **Speedway plus Phase II = $40-60M/yr of near-100%-margin royalty by 2028** (1.0M bpd at $4-6M per 100k bpd). That is +15-25% to EBITDA from a project already flowing water. *Answer:* the gross figure ignores cannibalization of barrels that would otherwise have reached LB's Stateline acreage, and Phase II isn't sanctioned. My base credits $15M net and bull $22M. **Even BLUE ($40M net, Phase II built) is $68.8 @10%.**
+2. **Index inclusion is a forced bid on a 29.65M-share float with 12.5% short interest** (3.53M shares, 13.4 days to cover, stockanalysis). *Answer:* see Round 4. Five Point's 47.2M-unit overhang and resale shelf cap the squeeze, and the relative move since 06-12 (+31 points vs TPL) is already ~2-4x my estimated passive demand.
+3. **The roll-up compounds per share at a 28x currency.** *Answer:* R3 item 4. It is NPV-zero at 10%. It is also debt-funded now, not equity-funded, so it adds leverage rather than using the multiple.
+4. **Seven digital-infrastructure counterparties, >10 GW.** One firm hyperscaler lease would re-rate the stock. *Answer:* even ten campuses at $25M/yr of rent add ~$25/unit. The contracted economics so far (PowLan) are $8M/yr for ~2,000 acres, and both disclosed counterparties are sponsor vehicles.
+5. **Five Point is aligned: it owns ~$4.0B of LB and wants a high price.** *Answer:* aligned on *price at exit*, which isn't the same as aligned with a forever-holder. The incentive is to sell into strength, and the August sale shows it.
+
+**The long fails on price, not on the asset.** That is the same conclusion as TPL.
+
+### R3-4. Model audit (`lb_model.py`, rerun clean)
+| # | Item | Treatment | Effect |
+|---|---|---|---|
+| A1 | Share count | 77.62M incl. 0.535M unvested RSUs (vs 77.09M basic) | conservative, −$0.6/unit vs basic |
+| A2 | Q3-26 FCF | $45M → $50M (no coupon in Q3) | +$0.06 |
+| A3 | Acquired EBITDA entered as a revenue line | display only, value unaffected | 0 |
+| A4 | 22% corporate-equivalent tax | 15% → $22.3; 26% → $18.8 (base @10%, vs $20.1) | ±$2 |
+| A5 | Easements as a +1.5% perpetuity despite up-front recognition on new build | runoff −5%/yr x30y → $18.3 | −$1.8 |
+| A6 | Unlevered FCF discounted at the equity hurdle despite ~2.8x leverage | not changed; **understates** equity risk, so generous to LB | n/a |
+| A7 | Terminal design | all-perpetual variant: base $30.5, bull $49.1 @10% | +$10 (the ceiling) |
+
+The output reconciles: base 2027E revenue $287M, EBITDA $259M, unlevered FCF $194M. Terminal is 36% of EV, close to TPL R3's 34%.
+
+## ROUND 2 — primary-filing forensics (2026-10-05, 16:05-16:15 ET)
 
 ### What changed vs Round 1 (read this first)
 1. **Value up modestly, verdict unchanged.** I added WaterBridge's **Speedway** pipeline as its own stream. Probability-weighted value moves from $27.5 to **$29.6 @10%** ($24.4 @12%, $20.6 @14%), and price/value from 3.05x to **2.83x**. TPL is 2.50x on the same script. LB is still the more expensive of the two.

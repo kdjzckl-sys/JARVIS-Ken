@@ -16,7 +16,7 @@ SH = 118.0          # diluted shares: Q3-FY26 diluted 118.9M, 117.13M outstandin
 # + deferred PA consideration GBP75M ~ $100M (payable FY28 in shares or cash)
 # - est. Q4-FY26 adj FCF after dividends ~$90M (FY ~8% x $9,543M = $763M less 9M $633M = $130M; less ~$42M dividend)
 NET_CLAIMS = 2406.5 + 193.5 + 100.0 - 90.0
-TAX = 0.26          # adj ETR: FY25 25.1%, 9M-FY26 25.8%, Q4 guide ~27.5% (call). 26% long-run.
+TAX = 0.265         # adj ETR: FY24 19.6%, FY25 25.1%, 9M-FY26 25.8%, Q4 guide ~27.5% (call). ROUND 3: 26.5% long-run (was 26%).
 FY26 = dict(ai=0.105*9543.0, core=9543.0 - 0.105*9543.0 - 1390.0, pa=1390.0)   # PA FY26E ~ 9M $1,042.5M + Q4 ~$348M
 CORP_PCT = 0.003    # Jacobs allocates corporate cost INTO segment OP (segment OP -> GAAP OP bridges only restructuring + amortization).
                     # 9M-FY26: segment OP $946.5M + depreciation $67.6M = $1,014M vs adj EBITDA $996.6M; the ~0.25% gap is NCI/misc.
@@ -24,10 +24,12 @@ CORP_PCT = 0.003    # Jacobs allocates corporate cost INTO segment OP (segment O
 # (9M-FY26 actuals: I&AF 11.9%, Q3 12.8%; PA 22.9%. The AI/CORE split is NOT disclosed; AI assumed ~60bp above CORE.)
 DEP_PCT = 0.0095    # depreciation / ANR (9M-FY26 $67.6M on $6,997M ANR = 0.97%)
 CAPEX_PCT = 0.0090  # capex / ANR (9M-FY26 $61.7M = 0.88%; FY25 $79.2M = 0.91%)
-NWC_PCT = 0.06      # incremental NWC per $ of incremental ANR (receivables+contract assets net of CL, AP; FY26 9M absorbed $595M
-                    # on gross revenue growth, offset by AP +$518M; net ~6% of ANR growth is the through-cycle assumption)
+NWC_PCT = 0.10      # ROUND 3 AUDIT FIX (was 0.06): incremental net trade WC per $ of incremental ANR. Net trade WC (receivables +
+                    # contract assets - contract liabilities - AP) was $962M at 6/26/26 = ~10% of annualized ANR ($9.67B); 6% understated
+                    # the working capital that growth consumes and flattered the implied terminal RONIC.
 RESTR = 60.0        # recurring "non-recurring" cash restructuring/other charges, $M/yr (FY24-26 run ~$40-80M ex-PA deal)
-MID = 0.25          # valuation date ~2026-10; FY27 cash flows centred ~0.5y out -> discount t-0.5+0.25
+MID = 0.0           # ROUND 3 AUDIT FIX (was 0.25): FY27 runs Oct-2026..Sep-2027, so its cash flows centre ~0.5y from the 2026-10
+                    # valuation date -> discount at t-0.5; terminal value sits at FY35 year-end = 9.0y (was 9.25y, double-penalized).
 
 def run(g_ai, g_core, g_pa, m_ai, m_core, m_pa, years=4, verbose=False, r=None):
     r = R if r is None else r
@@ -62,13 +64,16 @@ def run(g_ai, g_core, g_pa, m_ai, m_core, m_pa, years=4, verbose=False, r=None):
         print(f"  PV explicit+fade {pv:.0f}  TV {tv:.0f}  EV {ev:.0f}  value/share {val:.0f}  (TV share {tv/ev*100:.0f}%)")
     return val, rows
 
+# ROUND 5: AI growth raised after Q2-FY26 call colour (AI-related ~10% of business 'growing in excess of 40%'; data centers
+# alone only 3-4% of the business, +100% y/y; Construction Dive 2026-05-06, trade). CORE trimmed: Water & Environmental ANR
+# grew only ~2% (Q2) and ~1% (Q3) vs the +7-9% FY25-29 target ('softness in the environmental sector').
 # Growth vectors are FY27..FY30. FY27 carries a ~-1.9pt 53-week comp headwind (FY26 Q4 = 14 weeks).
 S = {
  'Bull: AI build-out + LS&AM compound, AI raises Jacobs productivity (ANR CAGR ~10%, EBITDA m -> ~18.5%)':
-   dict(g_ai=[.30,.25,.20,.15], g_core=[.06,.07,.07,.06], g_pa=[.08,.10,.10,.09],
+   dict(g_ai=[.40,.30,.22,.15], g_core=[.06,.07,.07,.06], g_pa=[.08,.10,.10,.09],
         m_ai=[.145,.155,.165,.172], m_core=[.136,.144,.151,.157], m_pa=[.235,.240,.244,.246]),
  'Base: FY27 ~ consensus, FY29 targets ~met (ANR CAGR ~7.5%, EBITDA m -> ~16.8%)':
-   dict(g_ai=[.22,.18,.14,.10], g_core=[.045,.06,.06,.05], g_pa=[.03,.07,.07,.06],
+   dict(g_ai=[.30,.20,.15,.10], g_core=[.04,.055,.055,.05], g_pa=[.03,.07,.07,.06],
         m_ai=[.140,.145,.150,.153], m_core=[.133,.139,.144,.148], m_pa=[.230,.234,.236,.236]),
  'Bear: AI deflates cost-plus design hours + DC capex plateau (ANR CAGR ~2.5%, EBITDA m ~14.5%)':
    dict(g_ai=[.10,.00,-.05,.00], g_core=[.02,.03,.03,.03], g_pa=[-.03,.00,.02,.03],
@@ -163,3 +168,21 @@ if __name__ == '__main__':
     # What the 53rd week does to reported FY27 growth: FY26 ANR $9,543M incl ~$180M extra week
     print(f"  52-week FY26 ANR ~ {9543-180:.0f}; base FY27 ANR {run(**base)[1][0][1]:.0f} -> 52-wk growth "
           f"{run(**base)[1][0][1]/(9543-180)*100-100:.1f}% vs reported {run(**base)[1][0][2]*100:.1f}%")
+
+    # ROUND 5: hurdle reconciliation + 12-month scenario return (BAM framing)
+    print("\nROUND 5: hurdle reconciliation")
+    rf, beta, erp = 0.0529, 0.68, 0.05     # 10y UST 5.29% (FRED 9/30/26); 5y beta 0.68 (stockanalysis, scraped); ERP 5%
+    capm = rf + beta * erp
+    v = [run(**x, r=capm)[0] for x in S.values()]
+    print(f"  CAPM hurdle {capm*100:.1f}%: bull {v[0]:.0f} base {v[1]:.0f} bear {v[2]:.0f} severe {v[3]:.0f} | prob-wtd {sum(a*b for a,b in zip(v,W)):.0f}")
+    for target in (110, 95):
+        print(f"  buy tier ${target}: base case equals it at hurdle {solve(target)*100:.1f}%; prob-wtd equals it at {solve_pw(target)*100:.1f}%")
+    print("  12-month (Oct-2027) scenario price = FY28 adj EPS x exit fwd P/E (undiscounted), + ~$1.40 dividend")
+    exits = [19.0, 17.2, 14.0, 12.0]
+    tot = 0.0
+    for (k, x), pe, w in zip(S.items(), exits, W):
+        rows = run(**x)[1]; anr28, e28 = rows[1][1], rows[1][4]
+        eps28 = ((e28 - DEP_PCT * anr28 - 165.0) * (1 - 0.265) - 5.0) / 112.0
+        px = eps28 * pe; tot += w * px
+        print(f"    {k.split(':')[0]:7s} w {w:.2f}: EPS28 {eps28:5.2f} x {pe:4.1f} = ${px:5.0f} ({(px/PRICE-1)*100:+4.0f}%)")
+    print(f"    weighted ${tot:.0f} -> {(tot+1.40)/PRICE*100-100:+.1f}% total 12-mo return (incl. dividend)")

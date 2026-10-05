@@ -3,13 +3,16 @@ agent: berkshire
 query: Lane 3 initiation-grade diligence on Lumen Technologies (NYSE LUMN; moves to Nasdaq 2026-10-06) for the BAM AI-infrastructure pitch shortlist, requested by Kenneth via caller 2026-10-05
 date: 2026-10-05
 lanes_covered: "3,4"
-top_find: "ROUND 1: LUMN at $5.75 is a levered stub (one EV/EBITDA turn = $3.09/sh = 54% of the price). The FY26 FCF guide of $1.9-2.1B is ~$1.1B one-time (AT&T proceeds booked in CFO $729M + $400M tax refund) plus PCF prepayments; recurring FCF after special-item cash is roughly zero, so the $13.35B of debt does not pay itself down at today's EBITDA. Prob-weighted value $3.30 @10% / $3.06 @12%. Watch, not a buy."
+top_find: "ROUND 2: LUMN at $5.75 is a levered stub (one EV/EBITDA turn = $3.09/sh = 54% of the price). FY26 'FCF $1.9-2.1B' = $729M AT&T proceeds booked in CFO + $400M tax refund (received Q2) + ~$1B PCF prepay net of PCF capex; recurring FCF ex all of that is ~-$0.1B before and ~-$1.2B after special-item cash, and a ~$0.5B tax bill on the AT&T sale sits outside the guide. Debt does not pay itself down. Prob-weighted $3.12 @10% / $2.89 @12%. Watch."
 top_conviction: watch
 finds: 1
-rounds: "1 (initiation; 2026-10-05)"
+rounds: "2 (initiation + primary forensics; 2026-10-05)"
+round2_note: "Debt stack ~6.95% blended, ~$930M gross interest, only $1.1B due pre-2031, revolver covenant 5.25x (EBITDA can fall 29%). Normalized EBIT fell $954M (FY24) to ~$560M; 'special' items ran $494M/$747M/$339M(H1) - recurring. RemainCo EBITDA +2% y/y is PCF amortization; ex-PCF ~-5% (est). Q2 FCF ex refund/PCF -$249M. New debt-like: ~$476M accrued AT&T-sale tax excluded from guide."
 round1_note: "Initiation from primary filings (10-Q Q2-26, 8-K Ex.99.1 Q2/Q4/Q1, FY25 10-K, DEF 14A, Form 4s). Debt ladder is clean (only $1.1B due 2026-2030). Normalized operating income ~$116M/qtr (4% margin) ex special items. Watch; tiers starter <=$3.00, full <=$2.50 (provisional)."
 disclosure: "Anthropic (maker of Claude, the model writing this brief) is one of Lumen's Private Connectivity Fabric customers and appears on Lumen's Q2-26 deck. Noted plainly; it did not change any number or weight here."
 ---
+
+VERIFY (round 2): (1) **The ~$476M accrued tax on the AT&T sale.** The "Income and other taxes" current liability went $279M → $755M, and the FY26 guide excludes divestiture taxes. Confirm the amount and when it gets paid; ask IR. (2) **Ex-PCF EBITDA down ~5% y/y.** This depends on Q2-25 PCF revenue (~$20-25M, inferred) and a ~75% PCF incremental margin (assumed). (3) **The Q2 recurring-FCF figure of -$249M.** It uses the 10-Q statement that the $400M refund was received in Q2, plus scraped call figures ($476M PCF cash, ~$300M PCF capex).
 
 VERIFY (round 1, before any sizing or pitch commitment): (1) **The FCF-quality decomposition.** The 8-K deck (p.17, fn 4) states the FY26 FCF guide includes $729M of AT&T proceeds classified as operating cash, and the guide also includes a $400M tax refund. My estimate that PCF prepayments net of PCF capex add ~$0.6-1.0B more, leaving recurring FCF near zero after special-item cash, rests on a scraped call quote (Q2 PCF cash $476M, PCF capex ~$300M) and my reading of the deferred-revenue roll. It needs an adversarial pass. (2) **Remaining PCF cash.** I could not find a primary disclosure of PCF cash received to date or still to be collected on the ~$13B of contract value. The bull case leans on it. (3) **Core capex of ~$2.1-2.3B.** This is my back-solve (FY25 capex $4.37B less ~$1B FTTH, ~$1B PCF and ~$0.25B special-item capex; FY26 guide $3.2-3.4B less ~$1B PCF). It drives every scenario.
 
@@ -26,7 +29,111 @@ This is a single-name Lane 3 initiation on Lumen Technologies (LUMN), plus a Lan
 - **Listing change.** LUMN moves from the NYSE to Nasdaq at the open on 2026-10-06 (8-K 2026-09-25, Item 3.01, voluntary transfer, not a compliance notice). At ~$6B of market cap this is not a Nasdaq-100 path; treat it as housekeeping, not a catalyst.
 - **Interaction with existing work:** none. LUMN is not correlated with the STRL/IESC contractor bet in any way the briefs measured. It is a credit-sensitive telecom stub, not a capex-cycle contractor.
 
-## ROUND 1 — initiation (2026-10-05, 15:45-16:40 ET)
+## ROUND 2 — primary-filing forensics (2026-10-05, 16:12-16:40 ET)
+
+**What changed vs round 1.**
+- **Values cut ~6%:** probability-weighted **$3.12 @10% / $2.89 @12% / $2.68 @14%** (was $3.30 / $3.06 / $2.84). Base falls to $3.08 @10%.
+- **Driver:** a newly found debt-like item, ~$476M of accrued but unpaid income tax on the AT&T sale. The FY26 FCF guide explicitly excludes it.
+- **Q2's "positive FCF" is mostly a tax refund.** The 10-Q says the $400M refund was *received in Q2*, so the $327M Q2 FCF ex special items contained it. Strip out the refund and PCF, and Q2 recurring FCF was **-$249M**, or **-$507M** after special-item cash.
+- **The EBITDA "inflection" is mostly PCF deferred-revenue amortization plus cost-cutting.** Ex-PCF EBITDA is still shrinking ~5% y/y (estimate).
+- **Verdict unchanged:** Lane 3, `watch`. Provisional tiers unchanged (starter ≤$3.00, full ≤$2.50). Starter now sits ~4% below probability-weighted value at 10% instead of 9%; tiers are re-tested in round 5.
+
+### R2-1. The debt stack, tranche by tranche
+Built from the 10-Q Q2-26 table plus the issuance and repurchase history in the FY25 10-K and Q2-26 10-Q. Per-series balances for the Lumen-parent and Qwest notes are partly inferred. Coupons are from issue terms.
+
+| Tranche | Principal | Coupon | Est. annual interest | Notes |
+|---|---|---|---|---|
+| Level 3 TLB-5 (1L, floating) | $2,400M | S+2.75% = 6.381% | $153M | Repriced from S+3.25% (2026-05-13); prepayable at par; 100% asset-sale sweep |
+| Level 3 6.875% 1L 2033 | $2,000M | 6.875% | $138M | Issued 2025-06-30 to retire 10.5-11% 1L notes |
+| Level 3 7.000% 1L 2034 | $2,425M | 7.000% | $170M | Issued Aug/Sep 2025 to retire 10.75-11% 1L notes |
+| Level 3 8.500% sr unsecured 2036 | ~$1,900M | 8.500% | $162M | $1.25B (2025-12-23) + $650M add-on (2026-01-09); funded 2L tenders |
+| Level 3 7.500% sr unsecured 2037 | $1,000M | 7.500% | $75M | 2026-05-21; funded $766M of 2028-29 tenders |
+| Level 3 residual 2028-31 unsecured / ex-2L | ~$172M | 3.6-4.9% | ~$7M | stubs |
+| Lumen parent senior notes | $1,289M | 4.5-7.65% (inc. 6.875% 2028 debs, 4.5%/5.375% 2029, 7.6% 2039, 7.65% 2042) | ~$80M `(est.)` | 2028-29 maturities sit here |
+| Qwest 6.5% 2051 / 6.75% 2052 (new) | $1,384M | 6.5-6.75% | $91M | June-2026 exchange; NYSE-listed $25 baby bonds (CTGG/CTHH), moving to Nasdaq too |
+| Qwest 6.5% 2056 / 6.75% 2057 (old, covenants stripped) | $254M | 6.5-6.75% | $17M | |
+| Qwest other | ~$98M | 7.25-7.75% | ~$7M | |
+| QCF | $166M | 6.875-7.75% | ~$12M | |
+| Finance leases | $262M | ~6% | ~$16M | |
+| **Total** | **$13,350M** | **~6.95% blended** | **~$930M gross** | Less ~$150M capitalized interest and ~$60-130M interest income ≈ $650-750M net cash (ties to guide) |
+
+What the debt stack tells you:
+1. **The cost-of-debt problem has been repaired and then re-priced at single-B levels.**
+   - The 10.5-11% first-lien paper from the 2024 TSA was refinanced at 6.875-7.0% in 2025, at a $740M loss on early retirement plus $645M of fees.
+   - But the newest unsecured paper is **8.5% (2036) and 7.5% (2037)**. Lumen's marginal cost of unsecured debt is 7.5-8.5%.
+   - Every refinancing from here prices off a B2/B/B- credit.
+2. **Priority.**
+   - $6.8B of first-lien debt sits at Level 3 (the TLB plus the 1L notes, now also guaranteed by Lumen parent).
+   - The equity sits below $13.35B of debt, ~$2.3B pre-tax of pension/OPEB deficit, and the AT&T obligations. Recovery math for equity in a downside is close to zero (bear and severe = $0 in the model).
+3. **Covenants.**
+   - The only maintenance covenants are on the **$825M revolver** (undrawn): ≤5.25x total net leverage and ≥2.0x interest coverage.
+   - At today's net debt, EBITDA could fall **29% to ~$2.28B** before the leverage test trips. Coverage would trip near $1.86B (on ~$930M gross interest).
+   - The term loan and notes are covenant-lite incurrence structures. Old Qwest 2056/57 notes lost substantially all covenants in June 2026 (10-Q).
+4. **The TSA history matters for base rates.**
+   - On 2024-03-22, Lumen completed a transaction support agreement with creditors holding a majority of its debt. That created superpriority debt at Lumen and first-lien debt at Level 3. It was a distressed liability-management exercise, and the rating agencies treated it as one (selective-default-type actions at the time, from memory; not re-verified this run).
+   - 2024 also had exchange offers (unsecured notes swapped into 10% secured/2L notes) and tenders.
+   - **This company has already done one out-of-court restructuring.** That is the most important base-rate fact for round 3.
+5. **Runway.** Only ~$1.1B matures before 2031: $46M (H2-26), $23M (2027), $209M (2028), $675M (2029), $144M (2030). There is **no forced liquidity event before 2031.** That makes the bear case a slow bleed (FCF-negative, rising leverage), not a cliff. It also explains why the market tolerates the leverage.
+
+### R2-2. Normalized operating income, quarter by quarter
+"Normalized" = GAAP operating income, minus sale gains, plus goodwill impairment, plus every special item management excludes from adjusted EBITDA (8-K special-items tables; Q3-25 and Q1-25 derived as FY less the other quarters).
+
+| | FY24 | Q1-25 | Q2-25 | Q3-25 | Q4-25 | FY25 | Q1-26 | Q2-26 |
+|---|---|---|---|---|---|---|---|---|
+| GAAP operating income | $460M | $107M | -$603M | -$116M | -$200M | -$812M | $602M | -$88M |
+| Gain (-) / loss on sale | +17 | — | — | — | — | — | -596 | +31 |
+| Goodwill impairment | — | — | +628 | — | — | +628 | — | — |
+| Other special items (T&S, modernization, severance, litigation, other) | +477 | +99 | +152 | +216 | +280 | +747 | +166 | +173 |
+| **Normalized operating income** | **$954M** | **$206M** | **$177M** | **$100M** | **$80M** | **$563M** | **$172M** | **$116M** |
+| Normalized operating margin | 7.3% | 6.5% | 5.7% | 3.0% | 2.6% | 4.5% | 5.9% | 4.1% |
+
+Note: Q1-26 includes January of the FTTH business. Q2-25 and Q3-25 FTTH depreciation was suspended once the business was held for sale.
+
+- **Normalized EBIT fell from $954M (2024) to ~$560-580M** (2025, and H1-26 annualized). It is not inflecting.
+- **The "special" items are not special.** They ran **$494M in 2024, $747M in 2025 and $339M in H1-26** (ex the sale gain), and most of it is cash. They come under a new heading every year: severance and real estate (2024), transaction/separation and the RDOF fee (2025), modernization and simplification (2025-27).
+- If you treat ~$400-600M/yr as recurring cost, which is what three-plus straight years of it argues, **normalized EBIT is roughly zero.**
+- Management says the modernization spend ends with the $1B run-rate savings exiting 2027. Kill condition #4 tests that.
+
+### R2-3. Is the core growing? The FTTH carve-out answers it
+The Article 11 pro forma (8-K/A 2026-02-04, Ex. "Project Starburst") shows what the FTTH business contributed:
+
+| | Revenue | Cost of services | SG&A | **Contribution before D&A** |
+|---|---|---|---|---|
+| FY2024 | $660M | $32M | $306M | **$322M** |
+| 9M-2025 | $575M | $24M | $231M | **$320M (~$425M annualized)** |
+
+Pro forma adds back TSA and commercial-agreement income of ~$60M/yr revenue and ~$45-60M/yr TSA fees.
+
+- **RemainCo adjusted EBITDA**, rough: 2025 ≈ $3.36B - ~$0.43B FTTH + ~$0.09B TSA/commercial ≈ **$3.0B**. The 2026 guide of $3.2B (including one month of FTTH) implies **~+5% RemainCo growth**. Q2-26 $802M vs a ~$785M RemainCo Q2-25 implies **~+2% y/y** `(estimate)`.
+- **But the growth is PCF.**
+  - PCF revenue was **$91M in Q2-26** (deck), against roughly **$20-25M** in Q2-25 `(est.: FY25 PCF revenue $116M with Q4 $41M)`.
+  - PCF revenue is the release of cash received years earlier, carrying high incremental margin. Assume ~75%: ~$68M of Q2-26 EBITDA vs ~$17M a year ago, so **~$50M of the y/y EBITDA bridge is PCF amortization.**
+  - On those assumptions, **ex-PCF RemainCo EBITDA fell ~5% y/y** (~$734M vs ~$770M) `(estimate; PCF margin is undisclosed)`.
+  - Q1 and Q2 PCF revenue also included one-time milestones ($32M and $36M; Q1 release coverage and Q2 call, scraped).
+- **Answer to angle question 1, sharpened:** strip out the special items, the sale gain, the impairment *and* the PCF amortization, and the core enterprise business is **profitable at EBITDA (~27-28% margin), roughly zero at EBIT after recurring "special" costs, loss-making after interest, and still shrinking in cash terms by low-to-mid single digits.** Cost-out is holding EBITDA up. Revenue isn't yet.
+
+### R2-4. PCF cash timing: what the cash really is
+- **Contract value ~$13B**, of which **~$2.5B** was signed in Q4-25 (Q4-25 release, primary). "~90% of deal cash is received upfront", with revenue recognized as fiber is lit (Q4-25 call, scraped).
+- **Back-solve from the FY26 guide (model):** FCF $2.0B = EBITDA $3.2B - capex $3.3B - net cash interest $0.7B + refund $0.4B + AT&T-in-CFO $0.729B + (PCF cash - PCF revenue $0.32B) + other working capital. That implies **FY26 PCF cash of ~$2.0B** (if other working capital nets to ~0), against **~$1.0B of PCF capex**. This is consistent with the Q4-25 $2.5B tranche paying ~90% upfront during 2026 and with Q2's $476M.
+- **Recurring FCF ex special items, ex PCF and ex one-offs: ~-$120M in FY26. After ~$1.1B of special-item cash: ~-$1.2B.**
+- **Q2-26 check (primary + scraped):** FCF ex-SI $327M - $400M refund (10-Q: "received during the three months ended June 30, 2026") - $476M PCF cash + ~$300M PCF capex = **-$249M**. After $258M of special-item cash: **-$507M**.
+- **What's left to collect** is the key unknown (VERIFY #2). If ~90% of each tranche arrives within roughly a year of signing, the older ~$10.5B of contracts are largely collected. In that case 2027+ PCF cash is mostly the ~10% "on lighting" balance (~$1.3B over 2026-29) plus any new deals.
+- **Management says new deals aren't the plan:** new-build PCF returns are "at or below cost of capital levels" and "we're not going to chase things for headline value anymore" (Q2-26 call, scraped). There is no further PCF in the long-range plan (CEO via Fierce Network, trade, snippet only). Model base: PCF cash $0.7B (2027), $0.3B (2028), then ~$0.05B/yr.
+- **The liability side.**
+  - Deferred revenue was **$9.18B** at 6/30/26 ($0.999B current + $8.178B non-current). That is a delivery obligation for which the cash is already spent. Lumen carries the build-cost risk: the 10-Q flags "rising costs for labor, materials, and energy ... particularly to support our continued PCF buildout."
+  - In the model, ~85% of PCF revenue is non-cash, so a buyer of the business should capitalize **cash EBITDA, not reported EBITDA**. That is the single largest difference between my value and the Street's. Round 4 shows the value on both bases.
+
+### R2-5. A new debt-like item: tax on the AT&T sale
+- The "Income and other taxes" current liability went **$279M (YE25) → $587M (Q1-26) → $755M (Q2-26)** (8-K balance sheets).
+- H1-26 income tax expense was $323M with a -$484M deferred benefit, which implies ~$0.8B of current tax expense, driven by "nondeductible goodwill from the ... divestiture" (10-Q).
+- The FY26 FCF guide "**excludes the taxes related to the Mass Markets Fiber-to-the-Home divestiture**" (Ex.99.1, outlook footnote 2).
+- So a **~$0.5B cash tax bill** (my estimate: the $476M liability build) sits outside every FCF number in circulation, timing undisclosed. The model now deducts it as debt-like. It moves values by ~$0.45/share undiscounted.
+
+### R2-6. Round-2 kill-condition additions
+6. FTTH-sale tax paid in cash above ~$0.6B, or paid with new debt.
+7. PCF revenue ex-milestones failing to reach ~$60M/qtr by Q4-26. The amortization path that carries the EBITDA inflection would be slipping, which suggests build delays or cost overruns on prepaid routes.
+
+## ROUND 1 — initiation (2026-10-05, 15:45-16:12 ET)
 
 ### R1-1. What Lumen is now, after the AT&T sale
 - **What it does.** Lumen (the old CenturyLink + Level 3 + Qwest) owns one of the largest US intercity and metro fiber networks. It sells connectivity, IP, waves, dark fiber, security and network-as-a-service to enterprises, government and wholesale carriers. It is also building new long-haul fiber routes that hyperscalers pre-pay for under "Private Connectivity Fabric" (PCF) deals.
@@ -256,3 +363,7 @@ Accessed 2026-10-05.
 16. **Yahoo/Insider Monkey: "Lumen says turnaround is complete".** https://finance.yahoo.com/news/lumen-lumn-says-turnaround-complete-194533326.html — Investor Day targets. Tier: trade.
 17. **Fierce Network (via search snippet): no further PCF in long-range plan.** https://www.fierce-network.com/broadband/lumens-ceo-delivers-bad-news-first-then-good-news — Tier: trade (403 on fetch; snippet only, unverified).
 18. **BAM Pitch Brainstorm: AI Infrastructure Shortlist (PDF, 2026-09-28).** Local file — BAM criteria and LUMN angle questions. Tier: internal.
+19. **Round 2: Lumen 8-K/A 2026-02-04, Article 11 pro forma ("Project Starburst").** https://www.sec.gov/Archives/edgar/data/18926/000001892626000008/article11projectstarburst.htm — FTTH carve-out revenue and costs, TSA and commercial-agreement income, $310M AT&T credit. Tier: primary.
+20. **Round 2: Lumen Q1-26 earnings release, 8-K Ex.99.1 (2026-05-05).** https://www.sec.gov/Archives/edgar/data/18926/000001892626000045/lumnq120268-kexhibit991.htm — Q1 balance sheet (taxes liability $587M), Q1 special items. Tier: primary.
+21. **Round 2: FY25 10-K Note 7 (debt transactions 2024-25, TSA).** https://www.sec.gov/Archives/edgar/data/18926/000001892626000014/lumn-20251231.htm — 1L refinancings (10.5-11% → 6.875-7.0%), 8.5% 2036 issuance, 2024 exchange offers, TSA of 2024-03-22, YE25 maturity ladder. Tier: primary.
+22. **Round 2: Q1-26 results coverage (Nasdaq/Zacks).** https://www.nasdaq.com/articles/why-lumen-lumn-17-last-earnings-report — Q1 PCF revenue $78M incl. $32M milestone. Tier: trade.

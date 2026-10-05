@@ -21,6 +21,11 @@ DEBT0=13350.0; CASH0=1876.0-487.0
 # M&S program runs through 2027) = ~$467M reported H2 FCF, which accrues to equity via lower net debt at YE26.
 H2_FCF=2000.0-1083.0-450.0
 PENS_DEBTLIKE=(559+1698+29)*(1-TAX)   # after-tax deficit, treated as debt-like; its cash cost is therefore EXCLUDED from FCF below
+# ROUND 2: accrued-but-unpaid income tax on the FTTH sale. 'Income and other taxes' current liability rose $279M (YE25) -> $587M (Q1)
+# -> $755M (Q2) while H1 tax expense was $323M with a -$484M deferred benefit (current expense ~$807M) and the $400M refund was
+# RECEIVED in Q2 (10-Q). The FY26 FCF guide 'excludes the taxes related to the Mass Markets FTTH divestiture' (Ex.99.1 fn2).
+# Treat the +$476M liability build as debt-like (estimate; timing of payment undisclosed).
+TAX_DEBTLIKE=755.0-279.0
 R=0.10
 # Core capex logic (estimate): FY25 capex $4,367M less ~$1B FTTH, ~$1B PCF, ~$0.25B special-item capex = ~$2.1B core;
 # FY26 guide ex-SI $3.2-3.4B less ~$1B PCF = ~$2.3B core. Base drifts to $2.1B by 2030 (~20% capital intensity).
@@ -29,7 +34,7 @@ STRAT_OTHER26=4650.0; DIGITAL26=160.0; PCF_REV26=320.0; LEGACY26=4550.0; MASS26=
 EBITDA26=3200.0
 
 def run(g_strat, g_dig, pcf_rev, g_leg, g_mass, margin, core_capex, pcf_cash, pcf_capex, si_cash, mult,
-        rate_add=(0,0,0,0), taxes=(25,50,100,150), sbc=70.0, verbose=False, noncash_share=0.85):
+        rate_add=(0,0,0,0), taxes=(25,50,100,150), sbc=70.0, verbose=False, noncash_share=0.85, residual=0.0, pens_cash=160.0, basis='cash'):
     s,d,l,m=STRAT_OTHER26,DIGITAL26,LEGACY26,MASS26
     net_debt=DEBT0-CASH0-H2_FCF          # YE2026 est.
     pv=H2_FCF*0  # H2 FCF already netted into YE26 net debt (arrives within ~0.25y of valuation date; discount effect immaterial)
@@ -43,15 +48,20 @@ def run(g_strat, g_dig, pcf_rev, g_leg, g_mass, margin, core_capex, pcf_cash, pc
         cash_ebitda=ebitda-noncash
         # net cash interest: 5.4% gross-less-capitalized on debt, minus 3.5% on ~$1.0B operating cash; severe adds refi spread
         interest=(0.054+rate_add[i])*(net_debt+1000.0)-0.035*1000.0
-        fcfe=cash_ebitda+pcf_cash[i]-core_capex[i]-pcf_capex[i]-si_cash[i]-interest-taxes[i]-sbc
+        # ROUND 3 AUDIT FIX: OPEB/pension cash (~$181M/yr company-paid OPEB per 10-K 'current portion of unfunded status', net of
+        # small tax shield) was omitted from FCFE while the exit deficit was also shrunk 15% -> double-favorable. Now paid in FCFE.
+        fcfe=cash_ebitda+pcf_cash[i]-core_capex[i]-pcf_capex[i]-si_cash[i]-interest-taxes[i]-sbc-pens_cash
         net_debt-=fcfe
         lev=net_debt/ebitda
         rows.append((y,rev,bus,ebitda,ebitda/rev,cash_ebitda,interest,fcfe,net_debt,lev))
         # ROUND-1 FIX: no distributions to equity; every dollar of FCFE (positive or negative) already moves exit net debt,
         # so it must NOT also be discounted as a separate equity cash flow (that double-counted it).
-    ev_exit=mult*rows[-1][5]
-    eq_exit=ev_exit-net_debt-PENS_DEBTLIKE*0.85    # deficit assumed to shrink ~15% by 2030 via benefit payments
-    tv=max(eq_exit,0.0)/(1+R)**4.25                # limited liability floors equity at zero; 2030 YE = 4.25y from 2026-10
+    ev_exit=mult*(rows[-1][5] if basis=='cash' else rows[-1][3])   # ROUND 3: basis='reported' = Street convention (PCF amortization capitalized)
+    # Exit deficit: payments ~$180M/yr vs ~5% interest accretion on ~$2.29B -> deficit ~0.89x today's by 2030 (ROUND 3 audit).
+    eq_exit=ev_exit-net_debt-PENS_DEBTLIKE*0.89-TAX_DEBTLIKE  # FTTH-sale tax still owed (or already paid from cash = same thing)
+    # ROUND 3 AUDIT: limited liability + long-dated maturities (only $1.1B due pre-2031) mean underwater equity keeps option value
+    # (LUMN itself traded ~$1 in 2023 pre-TSA). 'residual' = per-share option value at 2030 when exit equity <= 0.
+    tv=max(eq_exit,residual*SH)/(1+R)**4.25
     val=tv/SH
     if verbose:
         for r_ in rows: print(f"  {r_[0]} rev {r_[1]:6.0f} bus {r_[2]:6.0f} EBITDA {r_[3]:5.0f} ({r_[4]*100:4.1f}%) cashEBITDA {r_[5]:5.0f} int {r_[6]:4.0f} FCFE {r_[7]:5.0f} netdebt {r_[8]:6.0f} lev {r_[9]:.2f}x")
@@ -70,12 +80,28 @@ S={
  'Bear: legacy -15%/yr outruns strategic +3%, savings reinvested, margin stuck ~28.5% (5.25x)':dict(
    g_strat=[.03,.03,.03,.03], g_dig=[.25,.20,.15,.10], pcf_rev=[330,420,470,500], g_leg=[-.15,-.15,-.15,-.15], g_mass=[-.18,-.18,-.18,-.18],
    margin=[.285,.285,.285,.285], core_capex=[2400,2400,2400,2400], pcf_cash=[500,200,0,0], pcf_capex=[450,200,0,0],
-   si_cash=[550,300,100,50], mult=5.25),
+   si_cash=[550,300,100,50], mult=5.25, residual=0.75),
  'Severe: FTR/WIN path, strategic stalls, margin erodes, refi +150bp (4.5x)':dict(
    g_strat=[0,0,-.02,-.02], g_dig=[.15,.10,.05,.05], pcf_rev=[320,400,450,480], g_leg=[-.17,-.17,-.16,-.15], g_mass=[-.20,-.20,-.20,-.20],
    margin=[.27,.26,.25,.25], core_capex=[2400,2400,2400,2400], pcf_cash=[400,100,0,0], pcf_capex=[450,150,0,0],
-   si_cash=[600,350,150,100], mult=4.5, rate_add=(0,.005,.01,.015)),
+   si_cash=[600,350,150,100], mult=4.5, rate_add=(0,.005,.01,.015), residual=0.20),
 }
+def dcf(scn, wacc, g_term, fade_years=5, maint_pct=None):
+    # ROUND 3: unlevered DCF cross-check. Unlevered FCF = cash EBITDA + PCF cash - all capex - SI cash - taxes - SBC - pension cash.
+    # 2027-30 from the scenario; 2031-35 hold 2030 margin, revenue grows at g_term, capex at 2030 share of revenue; Gordon TV.
+    rows=run(**scn)[1]; x=dict(scn)
+    ufcf=[]
+    for i,r_ in enumerate(rows):
+        u=r_[5]+x['pcf_cash'][i]-x['core_capex'][i]-x['pcf_capex'][i]-x['si_cash'][i]-(25,50,100,150)[i]-70-160
+        ufcf.append(u)
+    rev,ce=rows[-1][1],rows[-1][5]; capx=x['core_capex'][-1]/rev if maint_pct is None else maint_pct  # maint_pct: steady-state capex/revenue in fade years
+    for j in range(fade_years):
+        rev*=1+g_term; ce=rev*(rows[-1][5]/rows[-1][1]); ufcf.append(ce-capx*rev-150-70-160)
+    pv=sum(u/(1+wacc)**(k+0.75) for k,u in enumerate(ufcf))
+    tv=ufcf[-1]*(1+g_term)/(wacc-g_term)/(1+wacc)**(len(ufcf)-0.25)
+    ev=pv+tv; nd=DEBT0-CASH0-H2_FCF
+    return ev, ev-nd-PENS_DEBTLIKE-TAX_DEBTLIKE, ufcf
+
 W=[0.15,0.45,0.25,0.15]   # levered-telecom base rates (FTR/WIN bankruptcies, CNSL near-misses) justify a fat left tail
 
 def hurdle_table():
@@ -92,12 +118,20 @@ if __name__=='__main__':
     nd_pf=DEBT0-CASH0
     print(f"Pro forma net debt 6/30/26 (post-Alkira) ${nd_pf:,.0f}M; EV ${PRICE*SH+nd_pf:,.0f}M; EV/2026E EBITDA {(PRICE*SH+nd_pf)/EBITDA26:.2f}x;"
           f" incl. after-tax pension/OPEB {(PRICE*SH+nd_pf+PENS_DEBTLIKE)/EBITDA26:.2f}x; net debt/EBITDA {nd_pf/EBITDA26:.2f}x")
+    print(f"Debt-like: after-tax pension/OPEB ${PENS_DEBTLIKE:,.0f}M + accrued FTTH sale tax ${TAX_DEBTLIKE:,.0f}M (est.)")
+    print(f"Covenant cushion: 5.25x max net leverage -> EBITDA could fall to ${nd_pf/5.25:,.0f}M ({(nd_pf/5.25/EBITDA26-1)*100:.0f}%) at today's net debt; "
+          f"gross interest est ~$930M -> 2.0x coverage floor needs EBITDA >= $1,860M")
     print(f"YE26 est net debt ${DEBT0-CASH0-H2_FCF:,.0f}M -> {(DEBT0-CASH0-H2_FCF)/EBITDA26:.2f}x 2026E EBITDA")
-    # FY26 FCF quality decomposition (guide midpoint)
-    print("\nFY26 FCF ex-SI guide mid $2,000M decomposed (estimate):")
-    att=729; tax=400; pcf_net=1600-1000
-    print(f"  AT&T proceeds in CFO {att} + tax refund {tax} + PCF cash net of PCF capex ~{pcf_net} (est. cash ~1.6B vs capex ~1.0B)"
-          f" -> recurring ex-SI FCF ~ {2000-att-tax-pcf_net}; after SI cash (~1,100 FY est.) ~ {2000-att-tax-pcf_net-1100}")
+    # FY26 FCF quality decomposition (guide midpoints). ROUND 2: PCF cash is now BACK-SOLVED from the guide instead of assumed:
+    # FCF = EBITDA - capex - net cash interest + tax refund + AT&T-in-CFO + (PCF cash - PCF revenue recognized) + other WC.
+    eb,cx,it,rf,att,pcfrev,pcfcx,si=3200,3300,700,400,729,320,1000,1100
+    pcf_cash=2000-(eb-cx-it+rf+att)+pcfrev     # assumes other working capital/pension net ~0 (Q1 had a $101M pension contribution)
+    rec=2000-att-rf-(pcf_cash-pcfcx)
+    print()
+    print("FY26 FCF ex-SI guide mid $2,000M decomposed (back-solve):")
+    print(f"  implied PCF cash ~{pcf_cash:,.0f} (vs ~{pcfcx:,} PCF capex) | AT&T-in-CFO {att} | tax refund {rf} (received Q2-26 per 10-Q)")
+    print(f"  recurring FCF ex-SI, ex-PCF, ex-one-offs ~ {rec:,.0f}; after special-item cash (~{si:,} FY est.) ~ {rec-si:,.0f}")
+    print(f"  Q2-26 check: FCF ex-SI 327 - refund 400 - PCF cash 476 + PCF capex 300 = {327-400-476+300}; after SI cash 258 = {327-400-476+300-258}")
     res={}
     print()
     for k,v in S.items():
@@ -116,11 +150,30 @@ if __name__=='__main__':
             else: hi=mid
         print(f"  base case = ${target:.2f} at hurdle {mid*100:.1f}%")
     R=0.10
+    print()
+    print("STREET-CONVENTION CHECK: same scenarios, exit multiple on REPORTED EBITDA (PCF amortization capitalized)")
+    for r in (0.10,0.12):
+        R=r; v=[run(**x,basis='reported')[0] for x in S.values()]
+        print(f"  {r*100:.0f}%: bull {v[0]:.2f} base {v[1]:.2f} bear {v[2]:.2f} severe {v[3]:.2f} | prob-wtd {sum(a*b for a,b in zip(v,W)):.2f}")
+    R=0.10
+    print("WEIGHT SENSITIVITY @10% (cash basis): 20/45/25/10 ->", round(sum(a*b for a,b in zip([run(**x)[0] for x in S.values()],[.2,.45,.25,.1])),2),
+          "| 10/45/25/20 ->", round(sum(a*b for a,b in zip([run(**x)[0] for x in S.values()],[.1,.45,.25,.2])),2))
+    print()
+    print("DCF CROSS-CHECK (unlevered; EV vs YE26 net debt ~$11.5B + debt-like ~$2.3B)")
+    for k,g in zip(list(S),(0.015,0.0,-0.02,-0.03)):
+        for w in (0.08,0.09):
+            ev,eq,u=dcf(S[k],w,g)
+            print(f"  {k.split(':')[0]:7s} WACC {w*100:.0f}% g {g*100:+.1f}%: UFCF 2027 {u[0]:6.0f} 2030 {u[3]:6.0f} 2035 {u[-1]:6.0f} | EV {ev:7.0f} ({ev/run(**S[k])[1][0][3]:.1f}x 2027 EBITDA) | equity {eq:7.0f} = ${max(eq,0)/SH:.2f}/sh")
+    print("  Generous variant: fade-year capex drops to MAINTENANCE 14% / 12% of revenue (no growth capex):")
+    for k,g in zip(list(S)[:2],(0.015,0.0)):
+        for mp in (0.14,0.12):
+            ev,eq,u=dcf(S[k],0.08,g,maint_pct=mp)
+            print(f"  {k.split(':')[0]:7s} WACC 8% g {g*100:+.1f}% maint {mp*100:.0f}%: UFCF 2035 {u[-1]:6.0f} | EV {ev:7.0f} | equity {eq:7.0f} = ${max(eq,0)/SH:.2f}/sh")
     # Re-rating math: equity value per share today at EV/EBITDA multiples on 2027E EBITDA (base), net debt YE26
-    print("\nRE-RATE MATH (base 2027E EBITDA, YE26 net debt, after-tax pension/OPEB deducted; undiscounted, 'if the market paid X today')")
+    print("\nRE-RATE MATH (base 2027E EBITDA, YE26 net debt, after-tax pension/OPEB and FTTH tax deducted; undiscounted, 'if the market paid X today')")
     e27=S[list(S)[1]]; rows=run(**e27)[1]; eb27=rows[0][3]; ce27=rows[0][5]; nd=DEBT0-CASH0-H2_FCF
     for mlt in (4.5,5.0,5.5,6.0,6.5,7.0,8.0,9.0,10.0):
-        print(f"  {mlt:4.1f}x reported EBITDA {eb27:.0f}: ${(mlt*eb27-nd-PENS_DEBTLIKE)/SH:5.2f}/sh | on cash EBITDA {ce27:.0f}: ${(mlt*ce27-nd-PENS_DEBTLIKE)/SH:5.2f}/sh")
+        print(f"  {mlt:4.1f}x reported EBITDA {eb27:.0f}: ${(mlt*eb27-nd-PENS_DEBTLIKE-TAX_DEBTLIKE)/SH:5.2f}/sh | on cash EBITDA {ce27:.0f}: ${(mlt*ce27-nd-PENS_DEBTLIKE-TAX_DEBTLIKE)/SH:5.2f}/sh")
     print(f"  one EV/EBITDA turn = ${eb27/SH:.2f}/share = {eb27/SH/PRICE*100:.0f}% of the share price (the levered-stub effect)")
     # Deleveraging speed: years for each scenario to reach 3.0x and 2.5x
     print("\nDELEVERAGING (net debt / EBITDA by year)")

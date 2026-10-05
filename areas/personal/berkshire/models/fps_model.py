@@ -13,7 +13,7 @@
 #   dilution from the secondaries. The overhang is a supply problem, not a dilution problem.
 R = 0.10; G_TERM = 0.03
 SH = 274.527 + 29.902 + 0.67          # fully exchanged diluted shares, M
-PRICE = 38.98                          # 2026-10-05 close (Yahoo chart API); 2026-10-02 close $40.35
+PRICE = 38.93                          # 2026-10-05 close (MarketBeat 15:59 close; Yahoo showed 38.98 at the bell); 2026-10-02 close $40.35
 NET_DEBT = 598.5 - 97.5                # 6/30/26 (unlevered DCF -> subtract)
 # TRA_NET: company keeps 15% of the step-up tax savings. Book TRA $338.9M = 85% of nominal savings -> savings ~$399M nominal,
 # PV ~55% (paid over ~15y) -> 15% retained ~ +$33M. The DCF taxes at a full 24% (ignores the step-up), so add only the 15%.
@@ -111,6 +111,12 @@ if __name__ == '__main__':
     for k, v in S.items():
         e28 = run(**v)[1][1][3]
         print(f"{k.split(':')[0]}: FY28 adj EPS {e28:.2f} -> x15 {e28*15/1.1**0.74:.1f} x20 {e28*20/1.1**0.74:.1f} x25 {e28*25/1.1**0.74:.1f} x30 {e28*30/1.1**0.74:.1f} (PV)")
+
+    # R4: STREET path (Yahoo earningsTrend 2026-10-05, 12 analysts, scraped): FY27 $2,545M / $1.35; FY28 $3,401M / $2.01.
+    # Back-solved FY28 adj EBITDA margin ~25.8%. Then the same fade as base (FY29 +15%, FY30 +8%, through-cycle 20%).
+    st_v, st_rows = run(dc_g=[.792, .336, .15, .08], grid_g=[.792, .336, .15, .08], ind_g=[.792, .336, .15, .08],
+                        ebitda_m=[.24, .258, .25, .24], term_m=.20)
+    print(f"\nSTREET path: FY27 rev {st_rows[0][1]:.0f} EPS {st_rows[0][3]:.2f} | FY28 rev {st_rows[1][1]:.0f} EPS {st_rows[1][3]:.2f} | DCF @10% ${st_v:.1f} | FY28 EPS x24 = ${st_rows[1][3]*24:.1f}")
 
     # BAM 12-month lens: price ~Oct-2027 = FY28 adj EPS x forward P/E (peer fwd P/E 22-32x: HUBB 22, ETN 29, NVT 29, POWL 31, VRT 32;
     # stockanalysis 2026-10-05, scraped). Multiples are judgment: bull holds 30x, base 24x, bear 18x, severe 14x.

@@ -6,7 +6,9 @@ lanes_covered: "3,4"
 top_find: "ROUND 1: J at $138.06 is close to fair, not cheap. My segment DCF gives base $134, bull $163, probability-weighted $119 at a 10% hurdle (1.16x). The market already prices management's plan (~7% ANR CAGR, ~17% EBITDA margin by FY29). The Q3 net-income drop was a one-time tax effect, and PA Consulting is margin-ACCRETIVE (22% vs 12.8%). The real PA problem is growth: -1% in Q3 after +16-17%. J trades with the AI-loser design cohort (correlation 0.60 to ACM), not the AI-build-out cohort (0.09 to PWR/EME). Watchlist; starter <=$110, full <=$95."
 top_conviction: research-deeper
 finds: 1
-rounds: "2 (in progress, 2026-10-05)"
+rounds: "4 (in progress, 2026-10-05)"
+round4_note: "No change to values. Hut 8 Beacon Point (J's flagship EPCM) is funded by $4.25B of Baa2 project notes, a better counterparty than STRL's developer SPVs. New window risks: the UK PM change (Burnham, 7/20/26) on top of a consultancy-spend cut (PA's public-sector book), and the IIJA lapse extended to 12/11/26. J correlates 0.12 with STRL and 0.16 with IESC, so it is the only diversifier in the data-center set."
+round3_note: "Model audit (discount timing, NWC 10%, tax 26.5%) roughly nets to zero: prob-weighted $119 @10% / $88 @12% / $68 @14%, base $134. Scenario-weighted 12-month return only ~+8% (bull $201 / base $165 / bear $105 / severe $69). J's one >30% drawdown in 26 years was the GFC as a full EPC firm; peers had 3-5 each. Its forward P/E of 17.2x is the 5-year average, not cheap."
 round2_note: "Forensics: PA's reported 22% margin excluded its own employee equity comp ($75.3M FY25 = 5.9% of PA revenue; all-in ~16%). Contract assets +70% y/y vs ANR +8% (milestone-billed EPCM). RPO +46% vs backlog +27%. Pass-through is self-funding (net trade WC +3.5%). Our FY27 adj EPS is $8.04 at a 27.5% tax rate vs Street $8.27. Values unchanged."
 round1_note: "Initiation from primary filings (Q1-Q3 FY26 8-Ks, Q3 10-Q, FY25 10-K, PA deal 8-K, DEF 14A, Form 4s). Prob-weighted $119 @10% / $87 @12% / $67 @14%. Base equals price at a 9.8% hurdle. BAM pitch-fit 6/10 (provisional)."
 ---
@@ -25,6 +27,124 @@ This is a single-name Lane 3 diligence pass on Jacobs Solutions (J), plus a Lane
   - **Revenue growth is mostly pass-through.** Gross revenue rose 34.5% in Q3, but adjusted net revenue (ANR, which excludes pass-through) rose only 8.3%. I&AF pass-through doubled from $800M to $1,660M and is now 44% of I&AF gross revenue, up from 30%.
   - **US federal is 8% of revenue** (FY25 10-K). After the 2024 Amentum spin, J is no longer a "government firm". Its clients are private, state and local, and non-US.
 - **Interaction with the existing watchlist.** J is close to uncorrelated with STRL and IESC (see R1-6). In a data-center basket it is a diversifier, not a duplicate.
+
+## ROUND 4 — counterparty, competition, de-rating, policy (2026-10-05, 16:21-16:55 ET)
+
+**What changed vs round 3.** **No change to values or verdict.** This round surfaced risks rather than changing numbers. Two items are new and belong in the bear weights:
+- **(1) PA sells into a UK public sector whose government changed mid-quarter** (Starmer resigned 2026-06-22; Burnham became PM on 2026-07-20) and which has a standing policy to cut consultancy spend.
+- **(2) US transport and water funding authority lapsed into a short extension.** The IIJA expired 2026-09-30 and was extended to 2026-12-11 (H.R. 6500).
+
+Both sit inside the 12-month window. Neither is large enough to move the scenario weights alone. The main positive finding: the marquee data-center counterparty (Hut 8 Beacon Point) is project-financed with investment-grade debt, which is better than the developer-SPV risk in STRL R4-1.
+
+### R4-1. Counterparties
+- **Data-center EPCM clients are the new risk surface.** Contract assets are +70% y/y (R2-2), and the work is milestone-billed with pass-through procurement.
+  - **The flagship counterparty is solid on paper.** Beacon Point DC LLC (Hut 8's non-recourse SPV) closed **$4.25B of Baa2 (Moody's) senior secured notes, 6.129% due 2042**, to fund the campus. The 352 MW first phase is leased for 15 years to an unnamed "high-investment-grade tenant" ($9.8B base-term value, triple-net, take-or-pay). Energization is expected Q1-2027 (DCD; Converge Digest; Benzinga; trade).
+  - Jacobs' payment counterparty is therefore a funded, IG-rated SPV with a hyperscaler-grade lease, not an unfunded developer. **Better than the STRL developer-SPV pattern.** The residual risk is construction-timing (power, equipment), which shows up as contract-asset build rather than losses.
+- **No customer concentration is disclosed.** The 10-K reports US federal at 8% and no >10% customer. The AI build-out is 11% of ANR across "data center design, semiconductor ... program delivery" (call). Even a full stall at the largest data-center client is a low-single-digit revenue event.
+- **Government counterparties: two policy clocks inside the window.**
+  - **US: IIJA authorities expired 2026-09-30.** Congress passed an extension to **2026-12-11** (H.R. 6500). The House T&I Committee approved the **BUILD America 250 Act** (five-year reauthorization) 62-2 on 2026-05-22 (NACo; House T&I; CRS; trade/primary-government). Transport and water are core J end markets. Base rate: Congress usually extends and then reauthorizes, so the risk is timing (awards slip), not a funding cliff. **Watch: a December extension or a signed bill.**
+  - **UK: PA's public-services and defence work drove its 9M growth** (10-Q). The UK government targets **£700M a year of consultancy savings by 2028-29**, after missing the earlier £550M/£680M targets (Management Today; Consultancy.uk; trade). The PM changed mid-quarter (Starmer resigned 6/22/26; Burnham took office 7/20/26; trade press). **This is the mechanism behind the "delayed client approvals" in Q3.** It is cyclical and political. But it sits on top of a secular UK push to cut consulting spend, and **AI is the stated tool for doing so.** PA's UK public exposure is the most AI-exposed revenue Jacobs owns.
+
+### R4-2. Competition
+- **Engineering and design (I&AF core):** AECOM, WSP, Stantec, Tetra Tech, plus private HDR, Black & Veatch, Burns & McDonnell and Arcadis. **J's growth leads the listed set:** I&AF ANR +9.9% in Q3, against ACM revenue flat to -5% and WSP/STN organic +3-5% (R3-1).
+- **Data-center and advanced-facilities EPCM:** competitors are Fluor (which is pivoting to EPCM and is up 16% y/y), Bechtel (private), Burns & McDonnell, and Kiewit for design-build. Architects (Corgan, HKS) take the front end. J's edge is the ENR #1 data-center ranking plus semis and pharma process engineering (the "Advanced Manufacturing" heritage). **Capacity is the constraint, not price.** The binding input is electrical engineers and designers, the labor pool the shortlist assigns to J (page 13). Jacobs grew to ~47,000 people (boilerplate; R2-5), and voluntary turnover was 8.2% (FY25).
+- **AI as competition:** the competitor that matters may be clients' in-house AI tooling and AI-native design startups, not other firms. **No filing quantifies it.** That is why kill condition #1 is written on observable numbers (ANR growth vs backlog, and headcount intensity).
+
+### R4-3. Why J de-rated (and why less than peers)
+- **From J's 2025-10-21 high to 2026-10-02** (Yahoo, scraped): J -16%, ACM -56%, STN -40%, WSP -39%, KBR -23%, TTEK -2%. SPY was +15% over the trailing year. **J's drop is the AI-disintermediation cohort trade, discounted for J's better mix.** The worst cohort days (2/12/26, 5/13/26) hit every design name at once; J's own-print days were 11/20/25 (FY26 guide, -10.9%) and 5/6/26 (Q2, -7.3%).
+- **Rates:** the 10-year Treasury rose to 5.29% at 9/30/26 (FRED, per STRL R4-4). That headwind hits long-duration multiples, and it reinforces using a ≥10% hurdle.
+- **Ownership** (13G filings, primary): BlackRock 7.7% (12/31/25); Vanguard Capital Management 7.47% (3/31/26, after Vanguard's reporting split); State Street 6.31% (stale proxy figure). Passive holders own ~22%+ `(estimate)`. No activist is on file. Short interest is 2.75% of float (scraped). **The marginal seller looks like active growth money exiting the design cohort, not a forced seller.**
+
+### R4-4. Portfolio fit: J vs the 2026-10-04 names
+Trailing 251-day daily-return correlation to 10/2/26 (Yahoo, scraped):
+
+| | J | STRL | IESC | TPL |
+|---|---|---|---|---|
+| Correlation with J | 1 | **0.12** | **0.16** | 0.17 |
+| Annualized vol | **33%** | 90% | 76% | 48% |
+| 50/50 mix with J, vol | — | 50% | 44% | 32% |
+
+- **J is a genuine diversifier against the STRL/IESC data-center-contractor bet**, unlike STRL vs IESC (0.62). It is exposed to the same build-out, through design fees and EPCM, but it trades on a different factor: the AI-disintermediation discount on billable hours. If Kenneth wants data-center exposure that doesn't double the STRL bet, J is the one name in the set that does it.
+
+## ROUND 3 — red team, base rates, model audit (2026-10-05, 16:18-16:50 ET)
+
+**What changed vs round 2.** **Verdict unchanged.** The model audit fixed two conventions and one parameter, and they roughly offset: **prob-weighted $119 at 10% / $88 at 12% / $68 at 14%; base $134.** Two new results:
+- **(1) A 12-month probability-weighted expected return of only ~+8%** (scenario EPS × scenario multiple, plus the dividend). That is below a 10% hurdle. J is a fair-value compounder, not a mispricing.
+- **(2) J's own history:** one >30% drawdown in 26 years, the GFC (-66%, when J still carried an EPC business), against repeated 30-60% drawdowns at ACM, FLR, KBR and TTEK. The low-volatility franchise is real.
+
+### R3-1. Red team: the strongest version of each side
+**Bear red team: "AI eats the billable hour" (the market's live thesis).**
+- **The mechanism is real.** 68% of revenue is cost-reimbursable (FY25 10-K), so fewer hours means less revenue unless pricing shifts to outcome or value-based fees. Baird made exactly this argument on ACM: AI "could pressure revenue toward the end of its 2029 plan" (Yahoo/Insider Monkey, trade).
+- **The cohort evidence is mixed.**
+  - ACM revenue fell ~5% y/y (Feb 2026) and was flat (May). WSP and STN printed 3-5% organic growth (Globe/Stockwatch, trade).
+  - **J's I&AF ANR accelerated: +6.9% → +7.5% → +9.9% across Q1-Q3 FY26.**
+  - If AI were already deflating design hours at scale, J, with ~47,000 people and one of the largest US design workforces, should be showing it. It doesn't, yet.
+- **Where it could still bite:** the bread-and-butter public-sector design work in Cities & Places, Transport and Water (studies, compliance reports, standard designs). That is the work most exposed to "an LLM drafts 80% of the environmental compliance report" (learnformula, trade). Jacobs doesn't disclose ANR by end market in filings, so this can't be isolated.
+- **Historical analog (judgment, not data):** CAD (1980s-90s) and BIM (2000s) cut drafting hours sharply, yet engineering-services revenue kept growing, because cheaper design expanded the scope clients bought. AI may be different in degree. The base rate is "productivity tools expand scope", not "productivity tools shrink the industry". `(speculative)`
+
+**Bull red team: why this could be worth $160-200.**
+- **The 12-month path is EPS compounding.** Base FY28 adj EPS of $9.61 × today's 17.2x forward multiple = **$165 in Oct-2027 (+20%, with the dividend ~+21%)**.
+- **Mix shift raises the multiple's ceiling.** RPO is +46% and US revenue +51%. The business is tilting toward private, contracted advanced-facilities work with 2-3 year visibility.
+- **Capital return:** -2.5% a year in share count plus a ~1% dividend. Insiders bought at $111-135.
+- **The sell-side agrees:** UBS $167 Buy (8/10/26), Truist $161 Hold (8/5), RBC $169 Outperform (5/6), Citi $181 Buy (MarketBeat/Yahoo, scraped). Average $153-163 depending on aggregator.
+
+**Scenario-weighted 12-month return** (scenario FY28 adj EPS × scenario Oct-2027 forward multiple):
+
+| Scenario (weight) | FY28 adj EPS | Exit P/E | Oct-2027 price |
+|---|---|---|---|
+| Bull (20%) | $10.57 | 19.0x | $201 |
+| Base (45%) | $9.61 | 17.2x (today) | $165 |
+| Bear (25%) | $7.51 | 14.0x | $105 |
+| Severe (10%) | $5.78 | 12.0x | $69 |
+| **Weighted** | | | **~$148 → +7% price, ~+8% with dividend** |
+
+**Read:** a modestly positive skew with a fat left tail. For a 12-month pitch it clears zero but not a 10% bar. For an owner it confirms the DCF: no margin of safety at $138.
+
+### R3-2. Base rates
+- **J's own drawdown history** (Yahoo monthly adjusted closes, 2000-2026, scraped): **one >30% drawdown, -66% from Dec-2007 to Sep-2011.** At the time J was a full EPC contractor with large energy and chemicals exposure. That business no longer exists: Energy, Chemicals and Resources went to Worley in 2019, and CMS/C&I to Amentum in 2024. The current drawdown is -16% from the Oct-2025 high ($164.44) and -35% at the May-2026 low ($107.27).
+- **Peer drawdowns >30% since 2000:**
+  - ACM: 5 episodes, including **-56% now** (Oct-2025 to Sep-2026, ongoing).
+  - KBR: -70% (GFC) and -49% now.
+  - TTEK: -71% (2000-02), -40% (2009-10), -43% (2024-26).
+  - STN: -59%, -38%, and -39% now.
+  - FLR: -58%, then -91% (2008-2020).
+  - **J is the low-volatility member of the group.** That supports the 25% bear / 10% severe weighting rather than the higher tail weights a contractor deserves.
+- **J's forward P/E at each fiscal year-end** (stockanalysis, scraped; pre-FY24 includes CMS): FY21 19.8x, **FY22 14.4x (low)**, FY23 16.9x, FY24 19.1x, **FY25 21.6x (high)**, **now 17.2x**. Today sits at the 5-year average (~18.3x), 4.4 turns below last year. **The AI de-rating took J from premium to average, not to cheap.** ACM went from premium to 9.8x.
+
+### R3-3. Model audit (`j_model.py`, rerun; every change commented in code)
+
+| Check | Finding | Action | Effect on base |
+|---|---|---|---|
+| Discount timing | FY27 runs Oct-26 to Sep-27, so cash flows centre 0.5y from the 2026-10 valuation date. Round 1 discounted at 0.75y, and the terminal at 9.25y instead of 9.0y. | **Fixed** (MID 0.25 → 0) | +~$4 |
+| Incremental NWC | 6% of incremental ANR understated reality. Net trade WC is ~10% of annualized ANR ($962M ÷ $9.67B). | **Fixed** to 10% | -~$2 |
+| Tax | 26% vs a 27.5% Q4 guide; a structural drift. | **Raised** to 26.5% | -~$2 |
+| Terminal reinvestment / RONIC | Terminal NOPAT ≈ 11.6% of ANR; net reinvestment ≈ 0.25% of ANR (capex ≈ depreciation, plus 10% NWC on 3% growth) → implied RONIC very high (>100%). That is plausible for an asset-light services firm on organic growth, but **J has historically bought growth** (CH2M 2017, PA 2021/2026). If terminal growth required M&A at ~13x EBITDA, RONIC would be ~6-7%. | Flagged, not changed. Equivalent to terminal g of ~2% instead of 3% (≈-$12/share). | 0 (noted) |
+| Leases | Operating leases (~$475M) are excluded from net debt, and rent sits inside EBITDA. Consistent. | None | 0 |
+| SBC | ~$75M a year, expensed in adj EBITDA (not added back). Consistent. | None | 0 |
+| Share count | 118.0M diluted held flat. Buybacks are a use of the FCF being valued, so no double count. | None | 0 |
+| Pension / deferred PA | $258M after-tax and £75M in net claims. | None | 0 |
+| FY26 base-year margin | Implied 14.58% vs the 14.7-14.8% guide. Slightly conservative (≈-$2). | None | 0 |
+
+**Net: roughly zero.** Restated values: **bull $164, base $134, bear $82, severe $56 at 10%; prob-weighted $119 at 10% / $88 at 12% / $68 at 14%.** Base equals $138 at 9.8%, and prob-weighted equals $138 at 9.2%. **The buy tiers are unchanged: starter ≤$110 (base at 11.2%), full ≤$95 (base at ~12%).**
+
+### R3-4. Q4-FY26 confirm / break checklist (print expected ~Nov 17-20; date unconfirmed)
+
+| Metric | Last print / reference | CONFIRMS | BREAKS / warns |
+|---|---|---|---|
+| FY26 ANR growth | guide +9.5-10.0% (Q4 implied ~+13.5% incl. the 14th week) | ≥+9.5% | <+9.0% (a Q4 miss on an easy calendar) |
+| **FY27 ANR guide** | n/a (Street gross revenue +4.3%) | ≥+6% reported / ≥+8% on 52 weeks | **<+5% reported** |
+| FY27 adj EBITDA margin guide | FY26 14.7-14.8%; Q4 ~16% | ≥15.4% | <15.0% (kill #3) |
+| FY27 adj EPS guide | Street $8.27 | ≥$8.10 midpoint | <$7.90 |
+| FY27 adj tax rate | Q4 ~27.5% | ≤27% | ≥29% |
+| PA revenue Q4 | Q3 $329.5M (-1%); Q4-FY25 $318.5M | ≥$350M (+10% incl. extra week) | **<$330M, i.e. a second flat/down quarter (kill #2 setup)** |
+| PA segment margin | 22.3% | ≥21% with no new excluded comp | <20%, or a new "retention" item excluded from adjusted |
+| I&AF margin on ANR | Q3 12.8%; Q4-FY25 13.2% | Q4 ≥14% | Q4 <13.2% (no y/y expansion) |
+| AI share of ANR | 11% (Q3) | ≥12% | Falls |
+| Contract assets | $756.8M (+70% y/y) | Growth ≤ ANR growth from here | Another +$150M q/q without a matching billing step-up |
+| Book-to-bill (ANR) | 1.2x TTM | ≥1.1x | <1.0x |
+| FY26 10-K workforce | ~47,000 (boilerplate) | ANR per head up ≥5% | Headcount growing faster than ANR (no AI productivity) |
+| Net leverage | 1.8x | ≤1.7x | >2.0x |
+| Capital allocation | $614M of 9M buybacks | Buybacks continue, no large M&A | A deal >14x EBITDA (kill #5) |
 
 ## ROUND 2 — primary-filing forensics and segment model (2026-10-05, 16:10-16:40 ET)
 

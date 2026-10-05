@@ -23,7 +23,7 @@
 import os, sys
 
 SH_DIL = 29.654484 + 47.430928 + 0.535469      # Class A + Class B (OpCo units) + unvested RSUs, millions
-PRICE = 83.79                                   # 2026-10-02 close (Yahoo chart API); intraday 10-05 $83.4-83.6
+PRICE = 83.58                                   # ROUND 5: 2026-10-05 close (Yahoo chart API); rounds 1-4 used 10-02 close $83.79
 TAX = 0.22
 NET_DEBT_ASADJ = 768.7                          # 6/30 as-adjusted for Sept acquisitions + notes (8-K 9/22 EX-99.2)
 Q3_FCF_EST = 50.0                               # ROUND 3 AUDIT (A2): Q1 $40.9M had no coupon; Q2 $40.2M was after a $16.1M
@@ -48,6 +48,11 @@ BASE_STREAMS = dict(
 #  would otherwise have landed on LB acreage anyway (unknown; 40% assumed cannibalized in base), entered as a 2027 level:
 SPD_2027 = {'BEAR': 8.0, 'BASE': 15.0, 'BULL': 22.0, 'BLUE': 40.0}   # BLUE assumes Phase II sanctioned and ~60% incremental
 SPD_Q4 = 8.0                                                          # Q4-26 run-rate ramping (assumption)
+# ROUND 6: Devon pore-space reservation (LB 2026 Investor Day deck, 2026-03-19, primary company presentation): LB executed a
+#  10-year surface use & pore space reservation agreement with Devon - 300,000 bpd reserved, BINDING 175,000 bpd minimum volume
+#  commitment commencing Q2 2027. Deck: 'each additional 1 mmbpd can generate ~$40-60 million in annual revenue' ($0.11-0.16/bbl).
+#  MVC floor 175k bpd x ~$0.11 = ~$7M/yr; full 300k at $0.13 = ~$14M/yr. Added to the 'spd' (NM-water-into-LB-pore-space) stream:
+DEVON = {'BEAR': 7.0, 'BASE': 9.0, 'BULL': 12.0, 'BLUE': 15.0}       # $M/yr from 2028 (2027 = 75%: starts Q2-27)
 CASH_COST = 27.0      # resource-sales expense + O&M + G&A ex-SBC (H1-26 $13.2M x2, + growth); +5%/yr
 RSU_COST = 9.0        # RSU SBC (dilutive, real cost). LBH Management Unit SBC ($36M/yr) is borne by LBH, not LB: excluded.
 CAPEX = 4.0           # FY25 capex ~$4.2M TTM (stockanalysis), +2%/yr
@@ -98,7 +103,8 @@ def value(disc=0.10, scen='BASE', streams=None, verbose=False, net_debt=None):
         if i > 0:
             ph = 0 if y <= 2031 else 1
             for k in s: s[k] *= 1 + p[k][ph]
-            if y == 2027: s['spd'] = spd_lvl                    # Speedway steps to its 2027 net level
+            if y == 2027: s['spd'] = spd_lvl + 0.75 * DEVON.get(scen, DEVON['BASE'])   # Speedway 2027 level + Devon MVC from Q2-27
+            if y == 2028: s['spd'] += 0.25 * DEVON.get(scen, DEVON['BASE'])            # Devon full year
             cost *= 1.05; rsu *= 1.03; capex *= 1.02
         ebitda = sum(s.values()) - cost                         # Adj. EBITDA equivalent
         ebit = ebitda - rsu - DDA_TAX
@@ -119,6 +125,7 @@ def value(disc=0.10, scen='BASE', streams=None, verbose=False, net_debt=None):
             g = kind[1]
             tv += at_total * share * (1 + g) / (disc - g)
     pv_tv = tv / (1 + disc) ** last_t
+    global LAST_ROWS; LAST_ROWS = rows                         # ROUND 6: expose rows so later blocks use model EBITDA, not constants
     shield = TAX * GROSS_DEBT * INT_RATE / disc * 0.5          # half-credit interest tax shield (debt may be paid down)
     nd = NET_DEBT if net_debt is None else net_debt
     eq = pv + pv_tv + shield - nd
@@ -128,6 +135,11 @@ def value(disc=0.10, scen='BASE', streams=None, verbose=False, net_debt=None):
         print(f"  EV ${pv + pv_tv:,.0f}M (terminal {pv_tv/(pv+pv_tv):.0%}), +shield ${shield:.0f}M, -net debt ${nd:.0f}M"
               f" => ${eq/SH_DIL:.2f}/unit")
     return eq / SH_DIL
+
+LAST_ROWS = []
+def ebitda27(scen='BASE', streams=None):
+    value(0.10, scen, streams=streams)
+    return [r for r in LAST_ROWS if r[0] == 2027][0][2]
 
 def pw_value(disc):
     v = {k: value(disc, k) + OPTION[k] for k in SCEN}
@@ -195,8 +207,8 @@ if __name__ == "__main__":
         print(f"  {g:>5.0%}  " + "  ".join(f"${x:>5.1f}" for x in line))
     SCEN.pop('TMP', None)
     # ROUND 3: audit sensitivities
-    print("
-AUDIT A4 tax sensitivity (BASE @10%):", "  ".join(f"{t:.0%}: ${_with(TAX=t)(0.10,'BASE'):.1f}" for t in (0.15, 0.22, 0.26)))
+    print()
+    print("AUDIT A4 tax sensitivity (BASE @10%):", "  ".join(f"{t:.0%}: ${_with(TAX=t)(0.10,'BASE'):.1f}" for t in (0.15, 0.22, 0.26)))
     SCEN['EASRUN'] = {**SCEN['BASE'], 'eas': (0.03, 0.02, ('run', -0.05, 30))}
     print("AUDIT A5 easements as -5%/yr x30y runoff instead of +1.5% perpetuity (BASE @10%): "
           f"${value(0.10,'EASRUN'):.1f} vs ${value(0.10,'BASE'):.1f}")
@@ -223,4 +235,38 @@ AUDIT A4 tax sensitivity (BASE @10%):", "  ".join(f"{t:.0%}: ${_with(TAX=t)(0.10
         v = 26.8 * (1 - TAX) / (d - 0.02)
         print(f"ACQ NPV @{d:.1%} (2% growth, after tax): value ${v:.0f}M vs price $261.2M -> NPV ${v-261.2:+.0f}M;"
               f" at the market's ~28x EBITDA it 'creates' ${26.8*28-261.2:.0f}M")
+    # ROUND 4: Delaware activity and oil sensitivity (2027E EBITDA and BASE value @10%)
+    print("\nROUND 4 ACTIVITY SHOCKS (2027E vs BASE; build-linked = easements, completion-linked = resources):")
+    b27 = None
+    for label, em, rm, pwd in (("BASE", 1.0, 1.0, 0.0), ("Delaware completions -20% (Waha stays weak / $60 oil)", 0.8, 0.8, -0.04),
+                               ("Delaware completions -35% (2020-style)", 0.65, 0.65, -0.08),
+                               ("Waha normalizes, completions +15%", 1.15, 1.15, 0.02)):
+        st = dict(BASE_STREAMS); st['eas'] *= em; st['res'] *= rm
+        SCEN['SHK'] = {**SCEN['BASE'], 'pw': (SCEN['BASE']['pw'][0] + pwd, SCEN['BASE']['pw'][1], SCEN['BASE']['pw'][2])}
+        SPD_2027['SHK'] = SPD_2027['BASE']
+        e27 = ebitda27('SHK', st)                               # ROUND 6: from the model (was a hand formula)
+        b27 = b27 or e27
+        print(f"  {label:<58} 2027E EBITDA ${e27:6.1f}M ({e27/b27-1:+.0%})  value @10% ${value(0.10,'SHK',streams=st):5.1f}"
+              f"  | at constant 27x LQA EV/EBITDA: ${(27*e27-NET_DEBT)/SH_DIL:5.1f}")
+    SCEN.pop('SHK'); SPD_2027.pop('SHK')
+    # Oil: LB O&G royalties ~$13M/yr at ~$65-70 realized (+ acquired minerals) and an undisclosed skim-oil share inside surface-use
+    # royalties. Estimate $2-4M revenue per $10/bbl WTI = ~1-1.5% of revenue. TPL: ~$65M per $10 = ~7.5% of revenue (TPL brief).
+    E27 = ebitda27('BASE')
+    print("  OIL: LB ~$2-4M revenue per $10/bbl WTI (~1-1.5% of revenue, estimate) vs TPL ~$65M (~7.5%): ~5-7x less price exposure")
     tpl_compare()
+    # ROUND 5: common hurdle framework -> buy tiers, Lane-4, reachability, cross-name comparison
+    print()
+    print("ROUND 5 HURDLE / BUY TIERS (same framework as STRL / IESC / TPL)")
+    pw10, pw12, pw14 = (pw_value(d)[1] for d in HURDLES)
+    e27 = ebitda27('BASE')
+    print(f"  2027E base EBITDA ${e27:.1f}M; price = {(PRICE*SH_DIL+NET_DEBT)/e27:.1f}x 2027E EV/EBITDA")
+    for m in (8.6, 12, 14.5, 20, 23, 27):
+        print(f"    value at {m:>4}x 2027E EBITDA: ${(m*e27-NET_DEBT)/SH_DIL:5.1f}/unit")
+    starter = 0.90 * pw10          # 10% margin of safety on prob-weighted value @10%
+    full = 0.90 * pw12             # 10% margin of safety on prob-weighted value @12%
+    print(f"  prob-weighted value: @10% ${pw10:.1f}  @12% ${pw12:.1f}  @14% ${pw14:.1f}")
+    print(f"  starter <= ${starter:.1f} (10% MoS on @10%)   full <= ${full:.1f} (10% MoS on @12%)   deep-work trigger $40 (prob-wtd IRR {pw_irr(40):.1%})")
+    for name, px in (('starter', starter), ('full', full), ('deep-work', 40.0)):
+        ev = px * SH_DIL + NET_DEBT
+        print(f"  {name:<9} ${px:5.1f}: EV ${ev:,.0f}M = {ev/ebitda27('BASE'):4.1f}x 2027E EBITDA, {ev/200.6:4.1f}x TTM; drawdown needed {px/PRICE-1:+.0%}; prob-wtd IRR {pw_irr(px):.1%}")
+    print(f"  price / starter buy: LB {PRICE/starter:.1f}x | TPL 2.7x (<=$125) | STRL 1.8x (<=$300) | IESC 1.9x (<=$175)  [2026-10-04 synthesis]")

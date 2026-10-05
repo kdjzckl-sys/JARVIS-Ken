@@ -8,7 +8,7 @@
 # 8-K 2026-07-01 (TLB $1,850M, SOFR+2.25%, 0.25%/qtr amort, matures 2033); 8-K/A 2026-09-11 (RUCKUS audited FY25, Q1-26,
 # pro forma); Q2-26 call prepared remarks (IR transcript PDF); FY25 10-K / XBRL; earnings 8-Ks Q3-20..Q2-26.
 
-PRICE = 112.46          # BDC close 2026-10-02 (Yahoo chart API, scraped). Re-checked 10-05 close in brief.
+PRICE = 111.35          # BDC close 2026-10-05 (Yahoo chart API, scraped; 10-02 close was $112.46)
 SH = 39.4               # diluted shares, Q3-26 guide (call)
 G_TERM = 0.03
 R = 0.10
@@ -36,7 +36,7 @@ def interest(debt_gross, cash=300.0):
     tlb = min(debt_gross - NOTES, TLB)
     return max(tlb, 0) * 0.0575 + NOTES * 0.039 + max(debt_gross - NOTES - TLB, 0) * 0.049 - cash * 0.03 + 7.0
 
-def run(leg_g, leg_m, ruk_g, ruk_m, restr=(45, 25, 15, 12), capex_leg=0.045, verbose=False):
+def run(leg_g, leg_m, ruk_g, ruk_m, restr=(45, 25, 15, 12), capex_leg=0.045, verbose=False, paths=False):
     leg, ruk = LEG_REV26, RUK_REV26
     revs, ebitdas, ufcfs, rows = [LEG_REV26 + RUK_REV26], [], [], []
     for i in range(4):  # 2027-2030 explicit
@@ -60,6 +60,9 @@ def run(leg_g, leg_m, ruk_g, ruk_m, restr=(45, 25, 15, 12), capex_leg=0.045, ver
     q4 = 140.0 / (1 + R) ** 0.1   # est. Q4-26 unlevered FCF (Belden Q4 is the seasonal cash quarter: Q4-25 FCF $121M)
     ev = pv + tv + q4
     val = (ev - NET_DEBT) / SH
+    if paths:
+        m30 = ebitdas[-1] / revs[4]
+        return ufcfs, [e for e in ebitdas] + [r * m30 for r in revs[5:]]
     if verbose:
         for r in rows: print(f"  {r[0]} rev {r[1]:6.0f}  adjEBITDA {r[2]:5.0f} ({r[3]*100:4.1f}%)  UFCF {r[4]:5.0f}")
         print(f"  EV {ev:6.0f} (TV share {tv/ev*100:.0f}%)  less net debt {NET_DEBT:.0f}  -> equity/share {val:6.1f}")
@@ -76,6 +79,24 @@ S = {
     dict(leg_g=[-.10, -.03, .05, .05], leg_m=[.15, .15, .16, .16], ruk_g=[-.15, .0, .05, .05], ruk_m=[.12, .13, .15, .15], restr=(60, 35, 15, 12)),
 }
 W = [0.20, 0.45, 0.25, 0.10]
+
+def fcfe_value(scn, r, target_lev=1.5):
+    # ROUND 5: levered-equity view. Cash to equity = UFCF - after-tax interest - net debt repayment.
+    # All cash repays debt until net debt/EBITDA <= target_lev; afterwards net debt is held at target_lev x EBITDA
+    # (re-levering as EBITDA grows adds to FCFE). Terminal: FCFE perpetuity at G_TERM. Discounted at the EQUITY rate r.
+    u, e = run(**scn, paths=True)
+    nd = NET_DEBT - 140.0          # Q4-26 cash (unlevered ~$140M less interest ~$40M) ~ -100 net; simplified: Q4 FCF repays debt
+    pv = 0.0; f = 0.0
+    for t in range(len(u)):
+        intr = (nd * 0.052 + 7.0) * (1 - TAX)   # ~5.2% blended pre-tax on net debt (TLB 5.75%, notes 3.9%, cash 3%)
+        avail = u[t] - intr
+        if nd / e[t] > target_lev:
+            pay = min(avail, nd - target_lev * e[t]); f = avail - pay; nd -= pay
+        else:
+            new_nd = target_lev * e[t]; f = avail + (new_nd - nd); nd = new_nd
+        pv += f / (1 + r) ** (t + 0.75)
+    tv = f * (1 + G_TERM) / (r - G_TERM) / (1 + r) ** (len(u) + 0.25)
+    return (pv + tv) / SH
 
 if __name__ == '__main__':
     print(f"Net debt + pension at 9/30/26 (est.): {NET_DEBT:,.0f}   cash at close est. {CASH_CLOSE:,.0f}")
@@ -139,6 +160,24 @@ if __name__ == '__main__':
     for m in [0.15, 0.16, 0.17, 0.18, 0.19, 0.20, 0.21]:
         line = [run(leg_g=[c]*4, leg_m=[m]*4, ruk_g=base['ruk_g'], ruk_m=base['ruk_m'])[0] for c in cg]
         print(f" {m*100:4.0f}% | " + " ".join(f"{x:6.0f}" for x in line))
+
+    # ---- ROUND 5: levered-equity (FCFE) cross-check at equity hurdles ----
+    print("\nFCFE VIEW (debt repaid to 1.5x, then held; discounted at equity rate)")
+    for r in [0.10, 0.12, 0.14]:
+        v = [fcfe_value(x, r) for x in S.values()]
+        print(f"  {r*100:4.1f}%: bull {v[0]:4.0f} base {v[1]:4.0f} bear {v[2]:4.0f} severe {v[3]:4.0f} | prob-wtd {sum(a*b for a,b in zip(v,W)):4.0f}")
+
+    # ---- ROUND 3 MODEL AUDIT: sensitivities on the base case @10% ----
+    print("\nAUDIT SENSITIVITIES (base @10%)")
+    b = dict(base)
+    print(f"  base as built:                          {run(**b)[0]:6.1f}")
+    print(f"  legacy capex 5.0% (FY25 actual) not 4.5%: {run(**b, capex_leg=0.050)[0]:6.1f}")
+    print(f"  legacy capex 5.9% (H1-26 run-rate):       {run(**b, capex_leg=0.059)[0]:6.1f}")
+    mg = dict(leg_g=[.05]*4, leg_m=[.185, .19, .195, .20], ruk_g=[.08]*4, ruk_m=[.21, .22, .23, .23])
+    print(f"  MANAGEMENT CASE (MSD growth, 25-30% incrementals, RUCKUS >20%): {run(**mg)[0]:6.1f}")
+    globals()['R'] = 0.12; print(f"  management case @12%:                   {run(**mg)[0]:6.1f}"); globals()['R'] = 0.10
+    # net-debt sensitivity: every $100M of net debt = $100M/39.4 = ~$2.5/sh; EUR +10% adds ~$125M of debt
+    print(f"  EUR/USD +10% (notes +$125M):             {run(**b)[0]-125/SH:6.1f}")
 
     # ---- Guidance track record (quarterly guide issued one quarter ahead; actual as first reported) ----
     # (quarter, rev_lo, rev_hi, adj_lo, adj_hi, rev_act, adj_act)
