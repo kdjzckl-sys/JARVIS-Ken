@@ -29,7 +29,7 @@ DOM today, not assumed from the Rates form.
 | Phone — Country* | `United States` |
 | Phone* | `917-703-1115` |
 | **Location (City)** * | `Hoboken, NJ, USA` — **pick from the typeahead, do not type past it** |
-| Resume/CV* | **Attach** → `C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - FINANCE.pdf` |
+| Resume/CV* | **Attach** → `C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - S&T.pdf` (switched from FINANCE on 2026-10-05 at Kenneth's request) |
 | Cover Letter* | **Enter manually** → paste the matching letter below |
 | LinkedIn Profile | `https://linkedin.com/in/kenneth-lionel73` |
 | Website | *leave blank* — no public portfolio exists yet |
