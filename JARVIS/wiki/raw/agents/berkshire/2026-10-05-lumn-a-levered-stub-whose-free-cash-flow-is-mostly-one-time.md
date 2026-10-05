@@ -60,7 +60,12 @@ Prices are Yahoo chart data (scraped).
 - So Qwest's ~5.6pt spread over the 30-year prices the paper **between single-B and CCC: wider than its B ratings imply.** Caveat: retail baby bonds carry an illiquidity premium, and these are 25-year duration.
 
 **What it tells us:**
-1. **The credit market has moved with the equity, not against it.** Yields are up ~220bp since mid-June, while the long Treasury rose only modestly over the same window (10-year +~0.8pt from June to September per the STRL brief). Most of the move is Lumen-specific spread widening. So the equity's -45% since its May high is **not just an AI-momentum unwind: creditors are repricing too.** That lines up with the August FCF-quality debate (parameter.io) and with this brief's forensics.
+1. **The credit market has moved with the equity, not against it.** Decomposing CTGG's +223bp yield move from 2026-06-17 to 2026-10-02/05 (FRED, primary):
+   - the 30-year Treasury went **4.93% → 5.63% (+70bp)**;
+   - the market-wide single-B OAS went **2.82% → 3.12% (+30bp)**;
+   - that leaves **~+120bp of Lumen-specific widening**. The spread over the 30-year went from ~4.0pt to ~5.6pt.
+
+   About half the yield move is rates and market beta; the other half is idiosyncratic. So the equity's ~-48% since its May-2026 high ($10.99 month-end May → $5.75) is **not just an AI-momentum unwind: creditors are repricing Lumen-specific risk too**, though less violently. That lines up with the August FCF-quality debate (parameter.io) and with this brief's forensics.
 2. **Hurdle.** Equity sits junior to every one of these claims, so it should demand several points over ~11%. That argues for **14% as the right hurdle for LUMN equity**, against 10% for STRL/IESC/TPL (which have net cash or modest debt).
 3. **Re-rate signal to watch.** If CTGG/CTHH trade back above ~$19 (yield <9%) without an asset sale, credit investors are seeing the organic deleveraging the bull case needs. That would be a cleaner tell than any EBITDA beat.
 
@@ -817,4 +822,20 @@ Accessed 2026-10-05.
 16. **Yahoo/Insider Monkey: "Lumen says turnaround is complete".** https://finance.yahoo.com/news/lumen-lumn-says-turnaround-complete-194533326.html — Investor Day targets. Tier: trade.
 17. **Fierce Network (via search snippet): no further PCF in long-range plan.** https://www.fierce-network.com/broadband/lumens-ceo-delivers-bad-news-first-then-good-news — Tier: trade (403 on fetch; snippet only, unverified).
 18. **BAM Pitch Brainstorm: AI Infrastructure Shortlist (PDF, 2026-09-28).** Local file — BAM criteria and LUMN angle questions. Tier: internal.
-19. **Round 2: Lumen 8-K/A 2026-02-04, Article 11 pro forma ("Project Starburst").** https://www.sec.gov/Archives
+19. **Round 2: Lumen 8-K/A 2026-02-04, Article 11 pro forma ("Project Starburst").** https://www.sec.gov/Archives/edgar/data/18926/000001892626000008/article11projectstarburst.htm — FTTH carve-out revenue and costs, TSA and commercial-agreement income, $310M AT&T credit. Tier: primary.
+20. **Round 2: Lumen Q1-26 earnings release, 8-K Ex.99.1 (2026-05-05).** https://www.sec.gov/Archives/edgar/data/18926/000001892626000045/lumnq120268-kexhibit991.htm — Q1 balance sheet (taxes liability $587M), Q1 special items. Tier: primary.
+21. **Round 2: FY25 10-K Note 7 (debt transactions 2024-25, TSA).** https://www.sec.gov/Archives/edgar/data/18926/000001892626000014/lumn-20251231.htm — 1L refinancings (10.5-11% → 6.875-7.0%), 8.5% 2036 issuance, 2024 exchange offers, TSA of 2024-03-22, YE25 maturity ladder. Tier: primary.
+23. **Round 3: Frontier Ch.11 (BusinessWire 2020-04-14; Telecompaper).** https://www.businesswire.com/news/home/20200414006129/en — $17.5B funded debt, ~$10B+ debt-for-equity. Tier: trade.
+24. **Round 3: Frontier 2019 results (8-K Ex.99.1).** https://www.sec.gov/Archives/edgar/data/20520/000119312519214056/d775947dex991.htm — 2019 adj EBITDA guide $3.35-3.42B, debt $17.56B. Tier: primary.
+25. **Round 3: Windstream 10-Q Q1-2019.** https://www.sec.gov/Archives/edgar/data/1282266/000128226619000031/a2019033110q.htm — Aurelius ruling 2019-02-15, Chapter 11 2019-02-25. Tier: primary.
+34. **Round 8: Yahoo chart API, CTGG / CTHH (Qwest 6.5% 2051 / 6.75% 2052, Lumen-guaranteed).** https://query1.finance.yahoo.com/v8/finance/chart/CTGG — $18.89 / $18.98 (2026-06-17) → $15.20 / $15.60 (2026-10-05); YTMs are my calc. Tier: scraped.
+35. **Round 8: FRED DGS30, DGS10, BAMLH0A2HYB (single-B OAS), BAMLH0A3HYC (CCC OAS).** https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS30 — 30y 4.93% → 5.63%; B OAS 2.82% → 3.12%; CCC OAS 12.02%. Tier: primary (Fed data).
+27. **Round 7: Lumen at Goldman Sachs Communacopia (2026-09-10), Investing.com transcript.** https://www.investing.com/news/transcripts/lumen-at-goldman-sachs-communacopia--technology-conference-digital-pivot-93CH-4897102 — PCF 90% of cash in 3 years, ~30% cash contribution, leverage target reached, digital $800-900M by 2030, 2026 underlying business revenue -3 to -4%. Tier: scraped.
+28. **Round 7: Q4-24 call transcript (Motley Fool, 2025-02-05).** https://www.fool.com/earnings/call-transcripts/2025/02/05/lumen-technologies-lumn-q4-2024-earnings-call-tran/ — $8.5B PCF closed in 2024; PCF revenue ramps 2026-28. Tier: scraped.
+29. **Round 7: Lumen IR press-release feed (2026).** https://ir.lumen.com/news/default.aspx — no Q3-26 call date announced as of 2026-10-05; Q2 date announced 2026-07-14. Tier: primary (company IR).
+30. **Round 7: parameter.io, 2026-08-06 ("cash flow quality overshadows earnings beat").** https://parameter.io/lumen-technologies-lumn-stock-falls-9-as-cash-flow-quality-overshadows-earnings-beat/ — market stripped out the AT&T $729M and the $400M refund to ~$871M "recurring-like" FCF. Tier: trade.
+31. **Round 4: Zayo/Crown Castle fiber close and long-haul build (Fierce Network; Data Center Frontier; DCD).** https://www.fierce-network.com/broadband/zayos-long-haul-business-going-gang-busters-because-ai — 224k route miles, 15k long-haul miles committed. Tier: trade.
+32. **Round 4: Verizon-Google dark fiber (IEEE ComSoc tech blog).** https://techblog.comsoc.org/category/dark-fiber-market/ — "well over $1 billion" (Verizon Q2-26 call). Tier: trade.
+33. **Round 4: Yahoo quoteSummary for T, VZ, CHTR, UNIT, CCOI (2026-10-05).** https://query1.finance.yahoo.com/v10/finance/quoteSummary/VZ — EV/EBITDA and leverage (TTM, Yahoo definitions). Tier: scraped.
+26. **Round 3: Consolidated Communications 8-Ks (2023-11-07 Ex.99.1; 2023-10-16 merger).** https://www.sec.gov/Archives/edgar/data/1304421/000155837023017869/cnsl-20231107xex99d1.htm ; https://www.sec.gov/Archives/edgar/data/1304421/000110465923109248/tm2328485d1_ex99-1.htm — net leverage 6.15x, $4.70/share, ~9.6x LTM EBITDA. Tier: primary.
+22. **Round 2: Q1-26 results coverage (Nasdaq/Zacks).** https://www.nasdaq.com/articles/why-lumen-lumn-17-last-earnings-report — Q1 PCF revenue $78M incl. $32M milestone. Tier: trade.

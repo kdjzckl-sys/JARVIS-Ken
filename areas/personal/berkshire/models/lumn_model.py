@@ -144,6 +144,9 @@ if __name__=='__main__':
     ht=hurdle_table()
     for r,(v,pw) in ht.items():
         print(f"  {r*100:.0f}%: bull {v[0]:.2f} base {v[1]:.2f} bear {v[2]:.2f} severe {v[3]:.2f} | prob-wtd {pw:.2f}")
+    # ROUND 8: final tiers anchor on the credit-implied 14% hurdle (Lumen-guaranteed Qwest 2051/52 notes yield ~11.2% at $15.20/$15.60).
+    pw14=ht[0.14][1]; base14=ht[0.14][0][1]
+    print(f"  TIERS (R8): starter <= $2.50 (~prob-wtd @14% ${pw14:.2f}); full <= $2.25 (~base @14% ${base14:.2f}, ~12% below prob-wtd @14%)")
     # hurdle at which base = price / tiers
     for target in (PRICE,4.50,4.00,3.50):
         lo,hi=0.03,0.40

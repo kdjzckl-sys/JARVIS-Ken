@@ -330,3 +330,4 @@ One line per autonomous run. Newest at bottom.
 - 2026-10-04 17:47 | postclose read: NFP +29K miss rejected by yields (10Y +4bps to 5.28%); OPEC+ neutral non-event; VST $4B federal nuclear loan sets AI-power floor; Dec 9 hike 81.7%/Oct 28 hold 80% (engine); Oct 14 CPI core MoM is binary | slug: markets-postclose
 - 2026-10-05 12:38 | midday read: NFP +29K (Oct 2 release) + yields-refuse-to-rally thesis holds Monday; GEV up Hitachi deal / VST above $140 nuclear floor lead basket; 10Y 5.28% flat; $70B 5Y auction 1pm is session binary; Oct 28 hike 26% (up from 20%) | slug: markets-midday
 - 2026-10-05 12:47 | midday read: 10Y at 5.33% new cycle high, VST +4.34%/CEG +4.55% nuclear loan carry, S&P +0.69%/Russell -0.05% (rate divergence), MRK -2.88% watchlist drag, Oct 14 CPI core MoM is the binary | slug: markets-midday
+- 2026-10-05 16:39 | close read: Nasdaq +1.2% AI-power led; 10Y 5.33% new cycle high; rate divergence confirmed | slug: markets-close
