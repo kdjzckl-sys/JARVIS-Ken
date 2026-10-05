@@ -38,3 +38,14 @@ This changes the build:
 ## UPDATE 2 (2026-10-05): the hold leaked
 
 A local read of the mailbox found that 23 of today's S&T sends came from `st-emails.held.json`, the drafts held on 2026-09-30 because their addresses are guessed. The hold was only a file. The Gmail drafts it was meant to stop were already in the mailbox, so they got scheduled and went out. All 9 "message blocked" bounces (JPM, Citi, Lazard, PGIM, Nuveen, Nasdaq, Santander, LongTail, Provable) are pattern addresses. **A hold has to reach the mailbox:** delete the draft, or label it HELD, when a contact is held. The Outlook lane must not repeat this. Resend plan: `areas/network/outbox/2026-10-05-resend-plan.md`.
+
+## UPDATE 3 (2026-10-05): Kenneth changed the rule, and this supersedes "drafts only" and "never fail over on a limit"
+
+`decisions/2026-10-05-st-outlook-backup-auto-send.md`: the SHU Outlook backup now **sends** S&T email automatically when Gmail can't, and that includes a Gmail sending-limit error. Build the send step into `mailbox_cdp.py` / `mailroute.py` under that decision's guardrails:
+- S&T lane only, and verified addresses only;
+- 15 a day on SHU, weekdays 09:00–16:00 ET, at least 20 minutes apart;
+- a receipt written before each click, then a reconcile against Sent;
+- KILLSWITCH on any NDR or any Microsoft restriction notice;
+- one ledger across both mailboxes.
+
+Gmail stays draft-only. **Before the first live send:** hand the send path to Ultron for an audit. Then Kenneth adds a single permission allow rule naming the one script. Don't edit `.claude/settings.json` yourself.

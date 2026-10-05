@@ -2,18 +2,19 @@
 employer: Macquarie Group
 role: "2026 Macquarie Insight Days - New York"
 lane: s-and-t
-status: unverified
+status: "watch"
 term: "2026 (dates not retrieved)"
-class_years: "UNVERIFIED - not retrieved"
-eligible: unclear
+class_years: "Last cycle (search snippet of the now-404 page, NOT first-party verified): current sophomores with graduation dates between December 2027 – June 2028"
+eligible: "unclear"
 location: New York, NY
 opens: ""
 closes: ""
-date_confidence: estimated
-score: 0
-score_note: "Scored 0 as UNVERIFIED. Macquarie's own requisition 19379 returned 404 to WebFetch and a content-less portal shell to curl on 2026-10-04 - most likely the posting has expired (a '2026' insight day surfacing in October is probably last cycle's). Nothing on it can be stated."
+date_confidence: "estimated"
+score: 45
+score_note: "2026 edition is over (req 19379 404, Jan 2026 session). A 2027 NY edition, if run, would by analogy cover Dec 2028-June 2029 grads (estimated) = him. Capped by no posting."
 apply_url: ""
-source_urls: []
+source_urls:
+  - https://www.macquarie.com/us/en/careers/graduates-and-interns.html
 lead_urls:
   - https://recruitment.macquarie.com/en_US/careers/JobDetail/2026-Macquarie-Insight-Days-New-York/19379
 crm_link: ""
@@ -23,7 +24,7 @@ ats: ""
 reviewed: ""
 sourced: 2026-10-04
 applied: ""
-revisit: 2026-11-01
+revisit: "2026-11-15"
 ---
 
 # Macquarie - 2026 Insight Days, New York
@@ -39,3 +40,4 @@ None in CRM.
 
 ## Log
 - 2026-10-04 - lead from WebSearch; first-party requisition 404 (WebFetch) / empty shell (curl). Unverified, score 0.
+- 2026-10-05 — Re-verify. Req 19379 (2026 NY Insight Days) and 19381 (Houston) both 404 - that edition ran Jan 21-22, 2026 (snippet). macquarie.com US graduates-and-interns page (first-party, fetched) lists only the Summer Internship ("Penultimate-year students, graduating in 2028") and Graduate Program; Insight Days not listed. Last close "December 7, 2025" is snippet-only. unverified -> watch, revisit 2026-11-15 for a '2027 Macquarie Insight Days - New York' req. 2027 EMEA Spring Insight (Oct 12-Nov 30) is UK-only, not his.

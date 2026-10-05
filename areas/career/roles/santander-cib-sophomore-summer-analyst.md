@@ -2,14 +2,14 @@
 employer: Banco Santander, S.A. (Santander US)
 role: Corporate & Investment Banking Sophomore Summer Analyst Program
 lane: corp-dev
-status: watch
+status: "unverified"
 term: Summer 2027 — 10 weeks, paid, New York
 class_years: "stated: none on any live Santander page. PRIOR-CYCLE req text (2025 sophomore, aggregator mirror) read 'four-year program with an expected graduation date between either December 2026 or May 2027' + 'Cumulative GPA is 3.5 or above'. Pattern projects to Dec 2028 / May-June 2029 for the Summer 2027 cycle - i.e. Kenneth exactly. INFERRED, not stated."
 eligible: unclear
 location: New York City (Madison Ave)
 opens: ""
-closes: ""
-date_confidence: stated
+closes: "2026-10-09"
+date_confidence: "estimated"
 score: 66
 score_note: "Window is now STATED first-party at month granularity — 'Application date: September 2026 - October 2026' on the Future Talents hub, page modified 2026-09-09. The programme IS running this cycle. Capped below 70 because there is no requisition, no apply URL, and no published class-year rule, so no packet can be built and no day-level deadline exists. Promote to open the moment the Workday req appears."
 apply_url: ""
@@ -20,7 +20,7 @@ source_urls:
 lead_urls:
   - https://www.huzzle.com/internships/2025-cib-investment-banking-sophomore-summer-analyst-program-us-393048
   - https://careeredge.bentley.edu/blog/2025/12/01/hot-opportunity-alert-santander-2027-investment-banking-summer-analyst/
-crm_link: areas/network/contacts/chris-bracco.md
+crm_link: "areas/network/contacts/chris-bracco.md"
 packet: none
 cv_variant: "IB"
 ats: ""
@@ -345,3 +345,4 @@ against a programme page that publishes four sentences would be inventing the po
 - 2026-09-29 - revisit came due. Santander's programme page still shows only last cycle's *"September 29, 2025 - October 10, 2025"* window and no requisition link. Stays `watch`; revisit 2026-10-06 (the hub states a Sept-Oct 2026 window).
 
 - 2026-10-01 (OUTCRY poll) - **STILL NO REQUISITION.** Workday (`santander.wd3`, SantanderCareers): "Sophomore" 0; "Summer"/"Intern"/"Investment Banking"/"Analyst Program"/"Corporate & Investment" surface only the three 2027 IB Summer **Associate** (MBA) reqs + unrelated. santandercareers.com `/search-jobs/sophomore` -> 0. Web/aggregators (Handshake share previews, Runway, Workopia, Zapply): only LAST cycle's junior "2027 IB Summer Analyst" (grad 2028) and a Corporate Banking FT-analyst req (grad May/June 2027) - neither is this programme. Hub still reads "September 2026 - October 2026". Ask for the link routed to Bracco (in-thread rewrite: "can't find a live posting... is there someone on campus recruiting?"); McNeilly pulled forward to <=10-03.
+- 2026-10-05 — Re-verify (OUTCRY insight sweep). Santander Future Talent index (first-party, fetched) lists this programme's window as "September 2026 – October 2026" (month only). The programme detail page still shows LAST cycle: "Application date: September 29, 2025 - October 10, 2025". closes 2026-10-09 is ESTIMATED from that pattern, not stated. No live requisition: santandercareers.com search 'sophomore' = 0 results. Eligibility still stated: none first-party. Status watch -> unverified until a req is found. ACTION: check Handshake / SHU portal for the 2027 sophomore req TODAY; window may close within ~4 days. CRM has 8 Santander US Capital Markets contacts (e.g. chris-bracco.md) - extro owns any ask.

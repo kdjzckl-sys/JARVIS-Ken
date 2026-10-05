@@ -5,14 +5,14 @@ lane: s-and-t
 status: watch
 term: February 2027 (New York cycle)
 class_years: "first year students (or second year of a four-year degree)"
-eligible: unclear
+eligible: "yes"
 location: New York — in person, 3 days
 opens: ""
 closes: ""
-date_confidence: estimated
+date_confidence: "estimated"
 score: 72
 score_note: Markets (Sales, Trading & Structuring) named explicitly and the sophomore band should be class of 2029 for the Feb-2027 cycle — but the 2027 posting does not exist yet, so nothing is actionable and the class window is inferred, not stated.
-apply_url: ""
+apply_url: "https://talent.sc.com/flows/tn-early-careers-registration?webpage=ec-intern"
 source_urls:
   - https://www.sc.com/en/global-careers/early-careers/our-programmes/insight-programme/
 lead_urls:
@@ -23,7 +23,7 @@ packet: none
 cv_variant: "S&T"
 sourced: 2026-08-08
 applied: ""
-revisit: 2026-10-08
+revisit: "2026-11-01"
 ---
 
 # Standard Chartered Bank — Insight Program (New York)
@@ -90,3 +90,4 @@ None. Not open, and no application URL exists yet.
   first-party check should be treated as a probable kill rather than a routine re-verify. Score
   held at **72**, `eligible: unclear`, `revisit: 2026-10-01` - unchanged.
 - 2026-10-01 — revisit: **not open; held at `watch` 72 — and the 08-17 "probable kill" read is withdrawn as a cycle-offset error.** sc.com's Insight Programme page now titles itself *"2027 Insight Programme"*, still says *"first year students (or second year of a four-year degree)"* and *"February – New York"*, and publishes no deadline, status or apply link. `jobs.standardchartered.com/search/?q=insight` is JS-rendered (no listings in static HTML) — inconclusive. **Correction:** the aggregator-grade *"graduation date between December 2027 and June 2028"* line belongs to the **Feb 2026** run, which served the then-sophomores (class of 2028). Rolled forward one cycle, the **Feb 2027** run's sophomores are class of 2029 — his class. Still an inference (`eligible: unclear` stands), but it points toward eligible, not away. Prior cycle's deadline was aggregator-stated as Nov 28, so the 2027 posting should land Oct–Nov. `revisit: 2026-10-08`, then weekly.
+- 2026-10-05 — Re-verify. sc.com insight-programme page (first-party, fetched) states "first year students (or second year of a four-year degree)" and "February – New York". He is in the second year of a four-year degree -> eligible: yes. No 2027 NY requisition posted yet (jobs.standardchartered.com search 'insight' = no results). Close date stated: none; aggregators say historically late November (estimated). apply_url set to the first-party early-careers talent-network registration (alert only, not the application). Stays watch, revisit 2026-11-01.
