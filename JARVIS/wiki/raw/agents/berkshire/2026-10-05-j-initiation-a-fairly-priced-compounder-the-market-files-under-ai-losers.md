@@ -6,7 +6,8 @@ lanes_covered: "3,4"
 top_find: "ROUND 1: J at $138.06 is close to fair, not cheap. My segment DCF gives base $134, bull $163, probability-weighted $119 at a 10% hurdle (1.16x). The market already prices management's plan (~7% ANR CAGR, ~17% EBITDA margin by FY29). The Q3 net-income drop was a one-time tax effect, and PA Consulting is margin-ACCRETIVE (22% vs 12.8%). The real PA problem is growth: -1% in Q3 after +16-17%. J trades with the AI-loser design cohort (correlation 0.60 to ACM), not the AI-build-out cohort (0.09 to PWR/EME). Watchlist; starter <=$110, full <=$95."
 top_conviction: research-deeper
 finds: 1
-rounds: "1 (in progress, 2026-10-05)"
+rounds: "2 (in progress, 2026-10-05)"
+round2_note: "Forensics: PA's reported 22% margin excluded its own employee equity comp ($75.3M FY25 = 5.9% of PA revenue; all-in ~16%). Contract assets +70% y/y vs ANR +8% (milestone-billed EPCM). RPO +46% vs backlog +27%. Pass-through is self-funding (net trade WC +3.5%). Our FY27 adj EPS is $8.04 at a 27.5% tax rate vs Street $8.27. Values unchanged."
 round1_note: "Initiation from primary filings (Q1-Q3 FY26 8-Ks, Q3 10-Q, FY25 10-K, PA deal 8-K, DEF 14A, Form 4s). Prob-weighted $119 @10% / $87 @12% / $67 @14%. Base equals price at a 9.8% hurdle. BAM pitch-fit 6/10 (provisional)."
 ---
 
@@ -24,6 +25,75 @@ This is a single-name Lane 3 diligence pass on Jacobs Solutions (J), plus a Lane
   - **Revenue growth is mostly pass-through.** Gross revenue rose 34.5% in Q3, but adjusted net revenue (ANR, which excludes pass-through) rose only 8.3%. I&AF pass-through doubled from $800M to $1,660M and is now 44% of I&AF gross revenue, up from 30%.
   - **US federal is 8% of revenue** (FY25 10-K). After the 2024 Amentum spin, J is no longer a "government firm". Its clients are private, state and local, and non-US.
 - **Interaction with the existing watchlist.** J is close to uncorrelated with STRL and IESC (see R1-6). In a data-center basket it is a diversifier, not a duplicate.
+
+## ROUND 2 — primary-filing forensics and segment model (2026-10-05, 16:10-16:40 ET)
+
+**What changed vs round 1.** **Verdict and values unchanged** (prob-weighted $119 at 10%; starter ≤$110, full ≤$95). Round 2 found one material forensic point and three smaller ones:
+- **(1) PA's "22% margin" excluded PA's own employee equity compensation.** The 2021-era PA incentive plan was booked as "subsidiary level compensation based agreements" and excluded from adjusted results: **$75.3M in FY25, 5.9% of PA revenue.** All-in, PA earned **~16% in FY25, not 22%.** That plan fully vested at close, so the forward question is what replaces it. This is the honest answer to "is PA diluting margins": reported margins, no; economic margins, the comparison was never 22% vs 12%.
+- **(2) Contract assets are up 70% y/y**, against ANR up 8%.
+- **(3) RPO is up 46% y/y**, against backlog up 27%. Firm private-sector work is growing faster than the headline.
+- **(4) A lock-up expiry on 2027-03-20** for the 2.04M shares issued to PA holders.
+
+### R2-1. PA forensics: what the adjusted margin leaves out (primary: 10-Q Note 15, FY25 10-K Note 19, 8-Ks)
+- **What Jacobs bought.** Jacobs held **~71%** of PA before close (10-Q Note 15). It bought the remaining ~29% for ~£1.21B upfront (£997.6M cash net of shareholder expenses, plus 2,043,537 J shares) and £75M deferred (FY28; £10.4M of it is employee comp). The minority held preferred shares carrying "substantially all of the value" of their interest. That is why 29% cost ~40% of the £3.05B EV: the preference structure gave the minority more than its share count.
+- **PA employee comp that never touched adjusted margins:**
+
+| Fiscal year | "Subsidiary level compensation based agreements" excluded from adjusted results | PA revenue | % of PA revenue |
+|---|---|---|---|
+| FY23 / FY24 | included in PA restructuring lines; not separated ($14.3M / $6.4M PA lines incl. other items) | $1,158M / $1,178M | n/a |
+| FY25 | **$75.3M** (Q4 alone $54.8M) | $1,265.6M | **5.9%** |
+| 9M-FY26 | **$237.5M** (incl. $215.3M final vesting at close) **+ $122.7M** consideration expensed as comp (incl. the $113.5M EBT payment) | $1,042.5M | n/m (one-time) |
+
+- **PA all-in segment margin FY25 = (278.5 - 75.3) / 1,265.6 = 16.1%.** Still above I&AF's 12.2%, so PA remains accretive. But the gap is 4pts, not 10.
+- **Forward risk:**
+  - The 2021 plan is gone, and no new PA retention plan is disclosed in the 10-Q.
+  - Retention is now being paid in cash and J stock: $102M of EBT cash was distributed in Q3 to employees on the books at 3/20/26, and the remainder goes out in Q2-FY27.
+  - Any new PA retention awards would be ordinary comp, inside adjusted margins.
+  - **If Jacobs has to re-create even half the old plan to hold PA's partners, PA's adjusted margin falls ~3pts (22% → ~19%), costing ~$40M or ~$0.25 of EPS.**
+  - The PA lock-up on 2,043,537 shares (~1.7% of shares, ~$280M) expires **2027-03-20** (10-Q Note 15). That is both a small supply event and the first natural attrition test.
+  - The **Q3 PA revenue stall (-1%)** in the first post-close quarter fits this risk, though the company attributes it to UK client delays.
+- **What it cost to own all of PA, all-in:** ~£1.29B consideration (~$1.72B at 1.33) plus $237.5M of accelerated vesting, against ~29% of the economics on paper (more in practice, given the preference). Taking the company's 13.0x CY25 EBITDA as the headline, **the all-in multiple on the minority is closer to ~15x once the accelerated vesting is counted** `(my estimate; the vesting would have been expensed over time anyway, so ~13-15x is the honest range)`. That is in line with J's own ~13x. The deal is value-neutral at best unless PA re-accelerates and cross-sell synergies show up. Cost synergies are guided at ≥$20M a year within 24 months (Q2 8-K), ~1% of combined EBITDA.
+
+### R2-2. Working capital and pass-through (primary: 10-Q Note 8, Q3-FY25 10-Q, balance sheets)
+
+| $M | 6/27/25 | 9/26/25 | 6/26/26 | y/y |
+|---|---|---|---|---|
+| Amounts billed, net | 1,475.7 | 1,386.3 | 1,661.1 | +12.6% |
+| Unbilled receivables | 1,126.1 | 1,115.3 | 1,342.8 | +19.2% |
+| **Contract assets** | 445.3 | 487.5 | **756.8** | **+70.0%** |
+| Contract liabilities | 992.3 | 940.6 | 1,020.5 | +2.8% |
+| Accounts payable | 1,125.3 | 1,261.5 | 1,777.9 | +58.0% |
+| **Net trade working capital** | 929.6 | 787.0 | **962.2** | **+3.5%** |
+
+- **The pass-through boom is self-funding.** AP up $653M y/y offsets receivables and contract assets up $713M, so net trade working capital rose only 3.5% while gross revenue rose 34.5%. Cash quality is intact: Q3 OCF was $456M and adj FCF $541M.
+- **But contract assets (+70%) are the line to watch.** They are "unbilled amounts where the right to payment is subject to more than merely the passage of time", including "performance-based incentives and services provided in advance of agreed contractual milestones" (10-Q Note 8). They grew ~9x faster than ANR. The likeliest explanation is milestone-billed EPCM and program-delivery work (data-center campuses like Hut 8). That is fine if milestones are hit. It is the first place an execution or counterparty problem on a developer-SPV client would show up (STRL R4-1 documented the same SPV risk).
+- **Geography confirms who is driving it.** US revenue rose **+51%** y/y in Q3 ($1.86B → $2.81B); non-US rose +8.5% (10-Q Note 5). The pass-through and EPCM growth is a US data-center and advanced-manufacturing story.
+- **RPO $22.2B, +46% y/y** (vs $15.2B), against backlog of $28.9B (+27%). 45% converts within 12 months, ~$10.0B against TTM gross revenue of ~$14.2B. RPO excludes unfunded government awards and unconsolidated-JV share, so **firm contracted work is growing faster than backlog**. The mix is shifting toward private, contracted, pass-through-heavy work.
+- **Risk profile is unchanged on paper.** Cost-reimbursable work is 68% of FY25 revenue and fixed-price limited-risk 32%; at-risk fixed-price was ~0% in FY24-25, down from 4% in FY23 (10-K). Pass-through procurement on an EPCM is typically cost-reimbursable with "no or only a minimal mark-up" (8-K definition). Jacobs reports it gross (as principal), which means it carries some procurement risk.
+
+### R2-3. Earnings quality: GAAP vs adjusted, now that the spin noise is gone
+- **Restructuring, transaction and other charges** (segment-to-GAAP bridge, 10-K and 8-Ks): FY23 $146.9M, FY24 $192.5M, FY25 $162.9M, 9M-FY26 $402.9M. Ex-Separation (Amentum) and ex-PA, the run-rate is ~$40-80M a year. The model's $60M a year pre-tax "recurring non-recurring" charge holds. Both programs are guided to finish: Separation "substantially completed at the end of fiscal year 2026", and PA integration through FY28 with $5-10M of annual savings (10-Q).
+- **Amortization of intangibles:** $155.5M in FY25, falling to ~$140M a year (Q3 run-rate $33.5M). It is added back to adj EPS (~$0.85/share after tax). The model values cash flow, so this is moot for the DCF but inflates the adj P/E comparison against peers who don't add it back.
+- **Adj ETR path:** FY24 19.6%, FY25 25.1%, 9M-FY26 25.8%, Q4 guide ~27.5% (call, scraped). This is a structural drift with OBBBA and international mix. The model uses 26%; FY27 sensitivity is below.
+- **Cash conversion:** FY25 OCF $686.7M vs adj NE $745.6M (92%). 9M-FY26 adj OCF $695.2M vs adj NE $607.1M (115%). Acceptable for a professional-services firm with cost-plus billing.
+
+### R2-4. Debt stack (primary: 424B5 2026-02-26, 10-Q)
+- **Notes:** $600M 6.350% due 2028; $800M 4.750% due 2031 (new, Feb 2026); $500M 5.900% sustainability-linked due 2033; $500M 5.375% due 2036 (new, Feb 2026). Plus term-loan and revolver borrowings for the balance of the **$3.58B**. The $1.5B revolver was fully undrawn at 6/26.
+- **Interest:** ~$214M a year run-rate (Q3 adj interest $53.6M), roughly a 5.6% blended cost. Interest coverage on FY26E adj EBITDA (~$1.41B) is ~6.6x. The 2028 maturity ($600M) is the first refinancing. **The balance sheet does not carry the thesis; it is a modest drag** (~$0.90 of EPS of interest after tax), and the 1.5x target by FY27 implies ~$400-500M of debt paydown competing with buybacks.
+
+### R2-5. Model update (`j_model.py`, round-2 block added)
+- **FY27 adj EPS sensitivity**, base margins (rows: PA FY27 growth; columns: adj tax rate):
+
+| PA growth \ tax | 25.0% | 26.0% | 27.5% | 29.0% |
+|---|---|---|---|---|
+| -8% | $8.09 | $7.99 | $7.82 | $7.66 |
+| -3% | $8.20 | $8.09 | $7.92 | $7.76 |
+| +3% (base) | $8.32 | $8.21 | **$8.04** | $7.87 |
+| +8% | $8.42 | $8.31 | $8.14 | $7.97 |
+
+- **Street at $8.27 needs PA ≥+3% and a tax rate ≤~26%**, or I&AF margin above my base (15.4% consolidated EBITDA in FY27). At the guided ~27.5% Q4 tax rate carried forward, **our base is $8.04, ~3% below the Street.** That is a small, defensible "model vs consensus" gap, and it is on the *negative* side for a long pitch.
+- **The 53-week effect, quantified:** 52-week FY26 ANR ≈ $9,363M. Base FY27 ANR is $10,127M, which is **+8.2% on a 52-week basis but +6.1% reported.** If the Street models off reported FY26 without adjusting, FY27 consensus growth would look light relative to the business, the opposite of the EPS issue. **I could not confirm how consensus treats the extra week** `(unverified)`.
+- **A headcount check on the AI-productivity question is not possible from boilerplate.** The "About Jacobs" headcount reads ~45,000 (Feb 2025 release and Q3-FY25 10-Q), ~43,000 (FY25 10-K, incl. 1,800 contingent, and Q4-FY25 / Q1-FY26 releases), then ~47,000 (Q2/Q3-FY26 releases and Q3 10-Q). The jump most likely reflects counting PA's ~4,000 after full ownership, but the series is too inconsistent to compute ANR per head. **The FY26 10-K (due ~late Nov) workforce figure is the first clean datapoint.** It belongs on the Q4 checklist.
 
 ## ROUND 1 — initiation (2026-10-05, 15:45-16:30 ET)
 

@@ -26,7 +26,8 @@ SH_DIL = 29.654484 + 47.430928 + 0.535469      # Class A + Class B (OpCo units) 
 PRICE = 83.79                                   # 2026-10-02 close (Yahoo chart API); intraday 10-05 $83.4-83.6
 TAX = 0.22
 NET_DEBT_ASADJ = 768.7                          # 6/30 as-adjusted for Sept acquisitions + notes (8-K 9/22 EX-99.2)
-Q3_FCF_EST = 45.0                               # estimate: Q1 $40.9M, Q2 $40.2M (after $16.1M semi-annual coupon)
+Q3_FCF_EST = 50.0                               # ROUND 3 AUDIT (A2): Q1 $40.9M had no coupon; Q2 $40.2M was after a $16.1M
+                                                # semi-annual coupon (Jun/Dec). Q3 carries no coupon -> ~$50M (was $45M).
 Q3_OUTFLOWS = 0.12 * 77.1 + 8.1                 # Sept dividend+OpCo distribution ($0.12/unit) + $8.1M tax distribution (10-Q)
 NET_DEBT = NET_DEBT_ASADJ - Q3_FCF_EST + Q3_OUTFLOWS   # ~ $741M estimated at 9/30/26
 GROSS_DEBT = 783.7                              # as-adjusted gross debt (EX-99.2); refinancing leaves it ~unchanged
@@ -71,6 +72,14 @@ OPTION = {'BEAR': 0.0, 'BASE': 4.0, 'BULL': 10.0, 'BLUE': 25.0}
 WEIGHT = {'BEAR': .20, 'BASE': .45, 'BULL': .25, 'BLUE': .10}
 HURDLES = (0.10, 0.12, 0.14)
 
+# ROUND 3 AUDIT LOG (all changes commented where made):
+#  A1 share count 77.62M incl. 0.535M unvested RSUs: kept (conservative vs 77.09M basic).
+#  A2 Q3-26 FCF estimate raised $45M -> $50M (no coupon in Q3). Effect ~+$0.06/unit.
+#  A3 'acq' stream is EBITDA, not revenue: printed revenue overstates by its cost base (unknown); value unaffected.
+#  A4 tax 22% on all OpCo income: sensitivity added (15% / 22% / 26%).
+#  A5 easements carried as a +1.5% perpetuity although recognized up front on NEW build: runoff variant added.
+#  A6 discounting unlevered FCF at the equity hurdle with ~2.8x leverage UNDERSTATES equity risk (generous to LB).
+#  A7 reverse DCF and an 'everything perpetual' terminal variant added to show the result is not a runoff artifact.
 def runoff_factor(r, g, n):
     q = (1 + g) / (1 + r)
     return q * (1 - q ** n) / (1 - q)
@@ -153,6 +162,13 @@ def tpl_compare():
         print(f"  TPL {d:.0%}: " + "  ".join(f"{k} ${x:,.0f}" for k, x in v.items()) + f"  | prob-wtd ${pwv:,.0f}"
               f"  | price/value {340.19/pwv:.2f}x")
 
+def _with(**kw):
+    def f(d, sc):
+        g = globals(); old = {k: g[k] for k in kw}; g.update(kw)
+        try: return value(d, sc)
+        finally: g.update(old)
+    return f
+
 if __name__ == "__main__":
     print(f"LB units (diluted) {SH_DIL:.2f}M; price ${PRICE}; equity ${PRICE*SH_DIL:,.0f}M; est. 9/30 net debt ${NET_DEBT:.0f}M;"
           f" EV ${PRICE*SH_DIL+NET_DEBT:,.0f}M")
@@ -178,4 +194,33 @@ if __name__ == "__main__":
             line.append(value(0.10, 'TMP'))
         print(f"  {g:>5.0%}  " + "  ".join(f"${x:>5.1f}" for x in line))
     SCEN.pop('TMP', None)
+    # ROUND 3: audit sensitivities
+    print("
+AUDIT A4 tax sensitivity (BASE @10%):", "  ".join(f"{t:.0%}: ${_with(TAX=t)(0.10,'BASE'):.1f}" for t in (0.15, 0.22, 0.26)))
+    SCEN['EASRUN'] = {**SCEN['BASE'], 'eas': (0.03, 0.02, ('run', -0.05, 30))}
+    print("AUDIT A5 easements as -5%/yr x30y runoff instead of +1.5% perpetuity (BASE @10%): "
+          f"${value(0.10,'EASRUN'):.1f} vs ${value(0.10,'BASE'):.1f}")
+    SCEN.pop('EASRUN')
+    # A7: everything perpetual at its 2032-36 growth (max 3%) - the most generous terminal possible
+    for sc in ('BASE', 'BULL'):
+        SCEN['PERP'] = {k: (v[0], v[1], ('perp', min(0.03, max(v[1], 0.0)))) for k, v in SCEN[sc].items()}
+        SPD_2027['PERP'] = SPD_2027[sc]
+        print(f"AUDIT A7 all-perpetual terminal ({sc} growth): @10% ${value(0.10,'PERP')+OPTION[sc]:.1f}  @8.5% ${value(0.085,'PERP')+OPTION[sc]:.1f}")
+    SCEN.pop('PERP'); SPD_2027.pop('PERP')
+    # Reverse DCF: uniform growth g on PW + easements (2027-36, both phases) that equates BASE value to price @10% and @8.5%
+    for d in (0.10, 0.085):
+        lo, hi = 0.0, 0.60
+        for _ in range(60):
+            g = (lo + hi) / 2
+            SCEN['REV'] = {**SCEN['BASE'], 'pw': (g, g, ('perp', 0.03)), 'eas': (g, g, ('perp', 0.03))}
+            SPD_2027['REV'] = SPD_2027['BASE']
+            if value(d, 'REV') + OPTION['BASE'] < PRICE: lo = g
+            else: hi = g
+        print(f"REVERSE DCF @{d:.1%}: PW + easements must compound {g:.1%}/yr for 10 years, then grow 3% forever, to justify ${PRICE}")
+    SCEN.pop('REV', None); SPD_2027.pop('REV', None)
+    # Acquisition arithmetic: Sept-26 deal ($261.2M for $26.8M seller EBITDA)
+    for d in (0.10, 0.085):
+        v = 26.8 * (1 - TAX) / (d - 0.02)
+        print(f"ACQ NPV @{d:.1%} (2% growth, after tax): value ${v:.0f}M vs price $261.2M -> NPV ${v-261.2:+.0f}M;"
+              f" at the market's ~28x EBITDA it 'creates' ${26.8*28-261.2:.0f}M")
     tpl_compare()

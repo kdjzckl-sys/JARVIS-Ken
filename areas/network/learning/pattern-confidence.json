@@ -1,5 +1,5 @@
 {
- "generated": "2026-10-05T16:15:47",
+ "generated": "2026-10-05T16:16:26",
  "rules": {
   "min_confirm": 3,
   "unexplained_max": 0.25
@@ -1144,8 +1144,8 @@
     }
    ],
    "replied": [],
-   "verdict": "dead",
-   "why": "1 pattern address(es) bounced user-unknown"
+   "verdict": "thin",
+   "why": "0 observation(s)"
   },
   "kcl.ac.uk": {
    "schemas": {},

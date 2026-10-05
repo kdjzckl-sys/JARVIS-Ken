@@ -1,11 +1,11 @@
 # Email pattern confidence
 
-Generated 2026-10-05T16:15:47 by `bin/network/pattern_ledger.py` (Class C, no network).
+Generated 2026-10-05T16:16:26 by `bin/network/pattern_ledger.py` (Class C, no network).
 Built from observed outcomes only: first-party addresses on file, extro's
 `firm-format-evidence.md`, user-unknown bounces and replies. A Google
 'message blocked' error is not evidence about an address and is ignored.
 
-**Domains:** 2 confirmed, 151 thin, 1 mixed, 1 dead.
+**Domains:** 2 confirmed, 152 thin, 1 mixed, 0 dead.
 **Guessed addresses with no verified email:** 132. **Hold:** 132. **Usable as a labelled guess:** 0.
 
 ## Domains with a verdict other than thin
@@ -13,7 +13,6 @@ Built from observed outcomes only: first-party addresses on file, extro's
 | domain | verdict | why | guessed contacts |
 |---|---|---|---|
 | hovdegroup.com | **confirmed** | 3 observed, all flast | 0 |
-| jpmorgan.com | **dead** | 1 pattern address(es) bounced user-unknown | 11 |
 | roberts-ryan.com | **mixed** | 1/3 observed addresses not derivable from the name | 0 |
 | tcb.org | **confirmed** | 3 observed, all flast | 0 |
 
