@@ -1,0 +1,2995 @@
+{
+ "generated": "2026-10-05T16:15:47",
+ "rules": {
+  "min_confirm": 3,
+  "unexplained_max": 0.25
+ },
+ "domains": {
+  "academysecurities.com": {
+   "schemas": {},
+   "unexplained": [],
+   "observed": 0,
+   "pattern_contacts": [
+    {
+     "id": "peter-tchir",
+     "name": "Peter Tchir",
+     "address": "ptchir@academysecurities.com",
+     "simple_name": true,
+     "network": "s-and-t",
+     "priority": "medium",
+     "has_verified_email": false
+    }
+   ],
+   "bounced": [],
+   "replied": [],
+   "verdict": "thin",
+   "why": "0 observation(s)"
+  },
+  "allied-title.com": {
+   "schemas": {
+    "flast": 1
+   },
+   "unexplained": [],
+   "observed": 1,
+   "pattern_contacts": [],
+   "bounced": [],
+   "replied": [],
+   "verdict": "thin",
+   "why": "1 observation(s)"
+  },
+  "alpineassociates.com": {
+   "schemas": {},
+   "unexplained": [],
+   "observed": 0,
+   "pattern_contacts": [
+    {
+     "id": "colton-zoellner",
+     "name": "Colton Zoellner",
+     "address": "czoellner@alpineassociates.com",
+     "simple_name": true,
+     "network": "s-and-t",
+     "priority": "medium",
+     "has_verified_email": false
+    }
+   ],
+   "bounced": [],
+   "replied": [],
+   "verdict": "thin",
+   "why": "0 observation(s)"
+  },
+  "amerivetsecurities.com": {
+   "schemas": {
+    "flast": 1
+   },
+   "unexplained": [],
+   "observed": 1,
+   "pattern_contacts": [
+    {
+     "id": "jason-wong",
+     "name": "Jason Wong",
+     "address": "jwong@amerivetsecurities.com",
+     "simple_name": false,
+     "network": "s-and-t",
+     "priority": "high",
+     "has_verified_email": false
+    }
+   ],
+   "bounced": [],
+   "replied": [],
+   "verdict": "thin",
+   "why": "1 observation(s)"
+  },
+  "andymatuschak.org": {
+   "schemas": {
+    "first": 1
+   },
+   "unexplained": [],
+   "observed": 1,
+   "pattern_contacts": [],
+   "bounced": [],
+   "replied": [],
+   "verdict": "thin",
+   "why": "1 observation(s)"
+  },
+  "argusresearch.com": {
+   "schemas": {},
+   "unexplained": [],
+   "observed": 0,
+   "pattern_contacts": [
+    {
+     "id": "kristina-ruggeri",
+     "name": "Kristina Ruggeri",
+     "address": "kruggeri@argusresearch.com",
+     "simple_name": true,
+     "network": "s-and-t",
+     "priority": "high",
+     "has_verified_email": false
+    }
+   ],
+   "bounced": [],
+   "replied": [],
+   "verdict": "thin",
+   "why": "0 observation(s)"
+  },
+  "barclays.com": {
+   "schemas": {},
+   "unexplained": [],
+   "observed": 0,
+   "pattern_contacts": [
+    {
+     "id": "ishan-deshpande",
+     "name": "Ishan Deshpande",
+     "address": "ishan.deshpande@barclays.com",
+     "simple_name": true,
+     "network": "s-and-t",
+     "priority": "high",
+     "has_verified_email": false
+    }
+   ],
+   "bounced": [],
+   "replied": [],
+   "verdict": "thin",
+   "why": "0 observation(s)"
+  },
+  "baruchimg.com": {
+   "schemas": {
+    "first.last": 1
+   },
+   "unexplained": [],
+   "observed": 1,
+   "pattern_contacts": [],
+   "bounced": [],
+   "replied": [],
+   "verdict": "thin",
+   "why": "1 observation(s)"
+  },
+  "bellehaven.com": {
+   "schemas": {},
+   "unexplained": [],
+   "observed": 0,
+   "pattern_contacts": [
+    {
+     "id": "andres-falcon-gimenez",
+     "name": "Andres Falcon Gimenez",
+     "address": "gimeneza@bellehaven.com",
+     "simple_name": false,
+     "network": "s-and-t",
+     "priority": "high",
+     "has_verified_email": false
+    },
+    {
+     "id": "kevin-beneventine",
+     "name": "Kevin Beneventine",
+     "address": "beneventinek@bellehaven.com",
+     "simple_name": true,
+     "network": "s-and-t",
+     "priority": "medium",
+     "has_verified_email": false
+    }
+   ],
+   "bounced": [],
+   "replied": [],
+   "verdict": "thin",
+   "why": "0 observation(s)"
+  },
+  "bessemer.com": {
+   "schemas": {},
+   "unexplained": [],
+   "observed": 0,
+   "pattern_contacts": [
+    {
+     "id": "edward-aw",
+     "name": "Edward N.W. Aw",
+     "address": "aw@bessemer.com",
+     "simple_name": false,
+     "network": "s-and-t",
+     "priority": "high",
+     "has_verified_email": false
+    }
+   ],
+   "bounced": [],
+   "replied": [],
+   "verdict": "thin",
+   "why": "0 observation(s)"
+  },
+  "bestexresearch.com": {
+   "schemas": {
+    "first": 1
+   },
+   "unexplained": [],
+   "observed": 1,
+   "pattern_contacts": [],
+   "bounced": [],
+   "replied": [],
+   "verdict": "thin",
+   "why": "1 observation(s)"
+  },
+  "blackrock.com": {
+   "schemas": {},
+   "unexplained": [],
+   "observed": 0,
+   "pattern_contacts": [
+    {
+     "id": "vina-reddy",
+     "name": "Vina (Tailor) Reddy",
+     "address": "vina.reddy@blackrock.com",
+     "simple_name": false,
+     "network": "s-and-t",
+     "priority": "high",
+     "has_verified_email": false
+    }
+   ],
+   "bounced": [],
+   "replied": [],
+   "verdict": "thin",
+   "why": "0 observation(s)"
+  },
+  "blackstone.com": {
+   "schemas": {},
+   "unexplained": [],
+   "observed": 0,
+   "pattern_contacts": [
+    {
+     "id": "ben-steiner",
+     "name": "Ben Steiner",
+     "address": "ben.steiner@blackstone.com",
+     "simple_name": true,
+     "network": "s-and-t",
+     "priority": "medium",
+     "has_verified_email": false
+    },
+    {
+     "id": "mark-janiak",
+     "name": "Mark Janiak",
+     "address": "mark.janiak@blackstone.com",
+     "simple_name": true,
+     "network": "s-and-t",
+     "priority": "medium",
+     "has_verified_email": false
+    }
+   ],
+   "bounced": [],
+   "replied": [],
+   "verdict": "thin",
+   "why": "0 observation(s)"
+  },
+  "blaylockvan.com": {
+   "schemas": {},
+   "unexplained": [],
+   "observed": 0,
+   "pattern_contacts": [
+    {
+     "id": "oceane-payne",
+     "name": "Océane Payne",
+     "address": "opayne@blaylockvan.com",
+     "simple_name": false,
+     "network": "s-and-t",
+     "priority": "medium",
+     "has_verified_email": false
+    }
+   ],
+   "bounced": [],
+   "replied": [],
+   "verdict": "thin",
+   "why": "0 observation(s)"
+  },
+  "bloomberg.net": {
+   "schemas": {},
+   "unexplained": [],
+   "observed": 0,
+   "pattern_contacts": [
+    {
+     "id": "larry-tabb",
+     "name": "Larry Tabb",
+     "address": "ltabb@bloomberg.net",
+     "simple_name": false,
+     "network": "s-and-t",
+     "priority": "medium",
+     "has_verified_email": false
+    }
+   ],
+   "bounced": [],
+   "replied": [],
+   "verdict": "thin",
+   "why": "0 observation(s)"
+  },
+  "bofa.com": {
+   "schemas": {},
+   "unexplained": [],
+   "observed": 0,
+   "pattern_contacts": [
+    {
+     "id": "alison-kruse",
+     "name": "Alison Kruse",
+     "address": "alison.kruse@bofa.com",
+     "simple_name": true,
+     "network": "s-and-t",
+     "priority": "high",
+     "has_verified_email": false
+    }
+   ],
+   "bounced": [],
+   "replied": [],
+   "verdict": "thin",
+   "why": "0 observation(s)"
+  },
+  "bolivarhrconsulting.com": {
+   "schemas": {
+    "first": 1
+   },
+   "unexplained": [],
+   "observed": 1,
+   "pattern_contacts": [],
+   "bounced": [],
+   "replied": [],
+   "verdict": "thin",
+   "why": "1 observation(s)"
+  },
+  "bridgeway.com": {
+   "schemas": {},
+   "unexplained": [],
+   "observed": 0,
+   "pattern_contacts": [
+    {
+     "id": "elena-khoziaeva",
+     "name": "Elena Khoziaeva, CFA",
+     "address": "ekhoziaeva@bridgeway.com",
+     "simple_name": true,
+     "network": "s-and-t",
+     "priority": "medium",
+     "has_verified_email": false
+    }
+   ],
+   "bounced": [],
+   "replied": [],
+   "verdict": "thin",
+   "why": "0 observation(s)"
+  },
+  "broadridge.com": {
+   "schemas": {},
+   "unexplained": [],
+   "observed": 0,
+   "pattern_contacts": [
+    {
+     "id": "amy-reichard",
+     "name": "Amy Elizabeth Reichard",
+     "address": "amy.reichard@broadridge.com",
+     "simple_name": false,
+     "network": "s-and-t",
+     "priority": "medium",
+     "has_verified_email": false
+    }
+   ],
+   "bounced": [],
+   "replied": [],
+   "verdict": "thin",
+   "why": "0 observation(s)"
+  },
+  "castleoaklp.com": {
+   "schemas": {
+    "flast": 1
+   },
+   "unexplained": [],
+   "observed": 1,
+   "pattern_contacts": [],
+   "bounced": [],
+   "replied": [],
+   "verdict": "thin",
+   "why": "1 observation(s)"
+  },
+  "cboe.com": {
+   "schemas": {},
+   "unexplained": [],
+   "observed": 0,
+   "pattern_contacts": [
+    {
+     "id": "bill-cody",
+     "name": "Bill Cody",
+     "address": "bcody@cboe.com",
+     "simple_name": false,
+     "network": "s-and-t",
+     "priority": "medium",
+     "has_verified_email": false
+    }
+   ],
+   "bounced": [],
+   "replied": [],
+   "verdict": "thin",
+   "why": "0 observation(s)"
+  },
+  "cianj.org": {
+   "schemas": {
+    "flast": 1
+   },
+   "unexplained": [],
+   "observed": 1,
+   "pattern_contacts": [],
+   "bounced": [],
+   "replied": [],
+   "verdict": "thin",
+   "why": "1 observation(s)"
+  },
+  "citadelsecurities.com": {
+   "schemas": {},
+   "unexplained": [],
+   "observed": 0,
+   "pattern_contacts": [
+    {
+     "id": "david-silber",
+     "name": "David Silber",
+     "address": "david.silber@citadelsecurities.com",
+     "simple_name": true,
+     "network": "s-and-t",
+     "priority": "high",
+     "has_verified_email": false
+    }
+   ],
+   "bounced": [],
+   "replied": [],
+   "verdict": "thin",
+   "why": "0 observation(s)"
+  },
+  "citi.com": {
+   "schemas": {},
+   "unexplained": [],
+   "observed": 0,
+   "pattern_contacts": [
+    {
+     "id": "dirk-willer",
+     "name": "Dirk Willer",
+     "address": "dirk.willer@citi.com",
+     "simple_name": true,
+     "network": "s-and-t",
+     "priority": "medium",
+     "has_verified_email": false
+    },
+    {
+     "id": "shreya-panisetty",
+     "name": "Shreya Panisetty",
+     "address": "shreya.panisetty@citi.com",
+     "simple_name": true,
+     "network": "s-and-t",
+     "priority": "high",
+     "has_verified_email": false
+    }
+   ],
+   "bounced": [],
+   "replied": [],
+   "verdict": "thin",
+   "why": "0 observation(s)"
+  },
+  "clking.com": {
+   "schemas": {
+    "first.last": 1
+   },
+   "unexplained": [],
+   "observed": 1,
+   "pattern_contacts": [],
+   "bounced": [],
+   "replied": [],
+   "verdict": "thin",
+   "why": "1 observation(s)"
+  },
+  "collierseng.com": {
+   "schemas": {
+    "first.last": 1
+   },
+   "unexplained": [],
+   "observed": 1,
+   "pattern_contacts": [],
+   "bounced": [],
+   "replied": [],
+   "verdict": "thin",
+   "why": "1 observation(s)"
+  },
+  "comptroller.nyc.gov": {
+   "schemas": {},
+   "unexplained": [],
+   "observed": 0,
+   "pattern_contacts": [
+    {
+     "id": "aliyah-sahqani",
+     "name": "Aliyah Sahqani",
+     "address": "asahqan@comptroller.nyc.gov",
+     "simple_name": true,
+     "network": "s-and-t",
+     "priority": "medium",
+     "has_verified_email": false
+    },
+    {
+     "id": "jason-bram",
+     "name": "Jason Bram",
+     "address": "jbram@comptroller.nyc.gov",
+     "simple_name": false,
+     "network": "s-and-t",
+     "priority": "medium",
+     "has_verified_email": false
+    },
+    {
+     "id": "jonathan-siegel",
+     "name": "Jonathan Siegel",
+     "address": "jsiegel@comptroller.nyc.gov",
+     "simple_name": true,
+     "network": "s-and-t",
+     "priority": "low",
+     "has_verified_email": false
+    },
+    {
+     "id": "krista-olson",
+     "name": "Krista Olson",
+     "address": "kolson@comptroller.nyc.gov",
+     "simple_name": true,
+     "network": "s-and-t",
+     "priority": "low",
+     "has_verified_email": false
+    },
+    {
+     "id": "monte-tarbox",
+     "name": "Monte Tarbox",
+     "address": "mtarbox@comptroller.nyc.gov",
+     "simple_name": true,
+     "network": "s-and-t",
+     "priority": "medium",
+     "has_verified_email": false
+    },
+    {
+     "id": "stephen-corson",
+     "name": "Stephen Corson",
+     "address": "scorson@comptroller.nyc.gov",
+     "simple_name": true,
+     "network": "s-and-t",
+     "priority": "low",
+     "has_verified_email": false
+    }
+   ],
+   "bounced": [],
+   "replied": [],
+   "verdict": "thin",
+   "why": "0 observation(s)"
+  },
+  "corespaces.com": {
+   "schemas": {},
+   "unexplained": [],
+   "observed": 0,
+   "pattern_contacts": [
+    {
+     "id": "juan-sebastian-agudelo",
+     "name": "Juan Sebastian Agudelo",
+     "address": "jagudelo@corespaces.com",
+     "simple_name": false,
+     "network": "s-and-t",
+     "priority": "medium",
+     "has_verified_email": false
+    }
+   ],
+   "bounced": [],
+   "replied": [],
+   "verdict": "thin",
+   "why": "0 observation(s)"
+  },
+  "cpengineers.com": {
+   "schemas": {},
+   "unexplained": [
+    "steve.donati@cpengineers.com (Stephen E. Donati; contact file)"
+   ],
+   "observed": 1,
+   "pattern_contacts": [],
+   "bounced": [],
+   "replied": [],
+   "verdict": "thin",
+   "why": "1 observation(s)"
+  },
+  "craig-hallum.com": {
+   "schemas": {
+    "first.last": 2
+   },
+   "unexplained": [],
+   "observed": 2,
+   "pattern_contacts": [],
+   "bounced": [],
+   "replied": [],
+   "verdict": "thin",
+   "why": "2 observation(s)"
+  },
+  "credanj.org": {
+   "schemas": {
+    "last": 2
+   },
+   "unexplained": [],
+   "observed": 2,
+   "pattern_contacts": [],
+   "bounced": [],
+   "replied": [],
+   "verdict": "thin",
+   "why": "2 observation(s)"
+  },
+  "creditsights.com": {
+   "schemas": {},
+   "unexplained": [],
+   "observed": 0,
+   "pattern_contacts": [
+    {
+     "id": "erin-lyons",
+     "name": "Erin Lyons",
+     "address": "elyons@creditsights.com",
+     "simple_name": true,
+     "network": "s-and-t",
+     "priority": "high",
+     "has_verified_email": false
+    }
+   ],
+   "bounced": [],
+   "replied": [],
+   "verdict": "thin",
+   "why": "0 observation(s)"
+  },
+  "csglaw.com": {
+   "schemas": {
+    "flast": 1
+   },
+   "unexplained": [],
+   "observed": 1,
+   "pattern_contacts": [],
+   "bounced": [],
+   "replied": [],
+   "verdict": "thin",
+   "why": "1 observation(s)"
+  },
+  "datatrekresearch.com": {
+   "schemas": {
+    "first": 1
+   },
+   "unexplained": [],
+   "observed": 1,
+   "pattern_contacts": [],
+   "bounced": [],
+   "replied": [],
+   "verdict": "thin",
+   "why": "1 observation(s)"
+  },
+  "db.com": {
+   "schemas": {},
+   "unexplained": [],
+   "observed": 0,
+   "pattern_contacts": [
+    {
+     "id": "matthew-raskin",
+     "name": "Matthew Raskin",
+     "address": "matthew.raskin@db.com",
+     "simple_name": true,
+     "network": "s-and-t",
+     "priority": "high",
+     "has_verified_email": false
+    }
+   ],
+   "bounced": [],
+   "replied": [],
+   "verdict": "thin",
+   "why": "0 observation(s)"
+  },
+  "dbdinvestmentbank.com": {
+   "schemas": {},
+   "unexplained": [
+    "michael@dbdinvestmentbank.com (J. Michael Fischer Jr.; contact file)"
+   ],
+   "observed": 1,
+   "pattern_contacts": [],
+   "bounced": [],
+   "replied": [],
+   "verdict": "thin",
+   "why": "1 observation(s)"
+  },
+  "dimensional.me": {
+   "schemas": {
+    "flast": 1
+   },
+   "unexplained": [],
+   "observed": 1,
+   "pattern_contacts": [],
+   "bounced": [],
+   "replied": [],
+   "verdict": "thin",
+   "why": "1 observation(s)"
+  },
+  "efkgroup.com": {
+   "schemas": {
+    "first.last": 1
+   },
+   "unexplained": [],
+   "observed": 1,
+   "pattern_contacts": [],
+   "bounced": [],
+   "replied": [],
+   "verdict": "thin",
+   "why": "1 observation(s)"
+  },
+  "evercore.com": {
+   "schemas": {},
+   "unexplained": [],
+   "observed": 0,
+   "pattern_contacts": [
+    {
+     "id": "janaki-haddad",
+     "name": "Janaki Haddad",
+     "address": "janaki.haddad@evercore.com",
+     "simple_name": true,
+     "network": "college",
+     "priority": "high",
+     "has_verified_email": false
+    }
+   ],
+   "bounced": [],
+   "replied": [],
+   "verdict": "thin",
+   "why": "0 observation(s)"
+  },
+  "firstmanhattan.com": {
+   "schemas": {},
+   "unexplained": [],
+   "observed": 0,
+   "pattern_contacts": [
+    {
+     "id": "dickson-pau",
+     "name": "Dickson Pau",
+     "address": "dpau@firstmanhattan.com",
+     "simple_name": false,
+     "network": "s-and-t",
+     "priority": "high",
+     "has_verified_email": false
+    },
+    {
+     "id": "himayani-puri",
+     "name": "Himayani Puri",
+     "address": "hpuri@firstmanhattan.com",
+     "simple_name": false,
+     "network": "s-and-t",
+     "priority": "medium",
+     "has_verified_email": false
+    }
+   ],
+   "bounced": [],
+   "replied": [],
+   "verdict": "thin",
+   "why": "0 observation(s)"
+  },
+  "flastergreenberg.com": {
+   "schemas": {
+    "first.last": 1
+   },
+   "unexplained": [],
+   "observed": 1,
+   "pattern_contacts": [],
+   "bounced": [],
+   "replied": [],
+   "verdict": "thin",
+   "why": "1 observation(s)"
+  },
+  "flowalarmclock.com": {
+   "schemas": {
+    "first": 1
+   },
+   "unexplained": [],
+   "observed": 1,
+   "pattern_contacts": [],
+   "bounced": [],
+   "replied": [],
+   "verdict": "thin",
+   "why": "1 observation(s)"
+  },
+  "fmr.com": {
+   "schemas": {},
+   "unexplained": [],
+   "observed": 0,
+   "pattern_contacts": [
+    {
+     "id": "lubna-lundy",
+     "name": "Lubna Lundy",
+     "address": "lubna.lundy@fmr.com",
+     "simple_name": true,
+     "network": "s-and-t",
+     "priority": "medium",
+     "has_verified_email": false
+    }
+   ],
+   "bounced": [],
+   "replied": [],
+   "verdict": "thin",
+   "why": "0 observation(s)"
+  },
+  "fordham.edu": {
+   "schemas": {},
+   "unexplained": [],
+   "observed": 0,
+   "pattern_contacts": [
+    {
+     "id": "paul-johnson",
+     "name": "Paul Johnson",
+     "address": "pjohnson@fordham.edu",
+     "simple_name": true,
+     "network": "s-and-t",
+     "priority": "medium",
+     "has_verified_email": false
+    }
+   ],
+   "bounced": [],
+   "replied": [],
+   "verdict": "thin",
+   "why": "0 observation(s)"
+  },
+  "gabelli.com": {
+   "schemas": {
+    "flast": 2
+   },
+   "unexplained": [],
+   "observed": 2,
+   "pattern_contacts": [],
+   "bounced": [],
+   "replied": [],
+   "verdict": "thin",
+   "why": "2 observation(s)"
+  },
+  "greenbaumlaw.com": {
+   "schemas": {
+    "flast": 1
+   },
+   "unexplained": [],
+   "observed": 1,
+   "pattern_contacts": [],
+   "bounced": [],
+   "replied": [],
+   "verdict": "thin",
+   "why": "1 observation(s)"
+  },
+  "gs.com": {
+   "schemas": {
+    "first.last": 1
+   },
+   "unexplained": [],
+   "observed": 1,
+   "pattern_contacts": [
+    {
+     "id": "aidan-kelly",
+     "name": "Aidan Kelly",
+     "address": "aidan.kelly@gs.com",
+     "simple_name": true,
+     "network": "s-and-t",
+     "priority": "high",
+     "has_verified_email": false
+    },
+    {
+     "id": "ashley-ye",
+     "name": "Ashley Ye",
+     "address": "ashley.ye@gs.com",
+     "simple_name": false,
+     "network": "s-and-t",
+     "priority": "high",
+     "has_verified_email": false
+    }
+   ],
+   "bounced": [],
+   "replied": [],
+   "verdict": "thin",
+   "why": "1 observation(s)"
+  },
+  "hamlincm.com": {
+   "schemas": {
+    "flast": 1
+   },
+   "unexplained": [],
+   "observed": 1,
+   "pattern_contacts": [],
+   "bounced": [],
+   "replied": [],
+   "verdict": "thin",
+   "why": "1 observation(s)"
+  },
+  "hcwco.com": {
+   "schemas": {},
+   "unexplained": [],
+   "observed": 0,
+   "pattern_contacts": [
+    {
+     "id": "mike-colonnese",
+     "name": "Mike Colonnese",
+     "address": "mcolonnese@hcwco.com",
+     "simple_name": true,
+     "network": "s-and-t",
+     "priority": "medium",
+     "has_verified_email": false
+    }
+   ],
+   "bounced": [],
+   "replied": [],
+   "verdict": "thin",
+   "why": "0 observation(s)"
+  },
+  "healthymarkets.org": {
+   "schemas": {},
+   "unexplained": [
+    "ty@healthymarkets.org (Tyler Gellasch; contact file)"
+   ],
+   "observed": 1,
+   "pattern_contacts": [],
+   "bounced": [],
+   "replied": [],
+   "verdict": "thin",
+   "why": "1 observation(s)"
+  },
+  "hennionandwalsh.com": {
+   "schemas": {},
+   "unexplained": [],
+   "observed": 0,
+   "pattern_contacts": [
+    {
+     "id": "james-pruskowski",
+     "name": "James Pruskowski",
+     "address": "jpruskowski@hennionandwalsh.com",
+     "simple_name": true,
+     "network": "s-and-t",
+     "priority": "medium",
+     "has_verified_email": false
+    }
+   ],
+   "bounced": [],
+   "replied": [],
+   "verdict": "thin",
+   "why": "0 observation(s)"
+  },
+  "hovdegroup.com": {
+   "schemas": {
+    "flast": 3
+   },
+   "unexplained": [],
+   "observed": 3,
+   "pattern_contacts": [],
+   "bounced": [],
+   "replied": [],
+   "verdict": "confirmed",
+   "why": "3 observed, all flast"
+  },
+  "hudsonedgeip.com": {
+   "schemas": {
+    "flast": 1
+   },
+   "unexplained": [],
+   "observed": 1,
+   "pattern_contacts": [],
+   "bounced": [],
+   "replied": [],
+   "verdict": "thin",
+   "why": "1 observation(s)"
+  },
+  "iextrading.com": {
+   "schemas": {},
+   "unexplained": [],
+   "observed": 0,
+   "pattern_contacts": [
+    {
+     "id": "john-ramsay",
+     "name": "John Ramsay",
+     "address": "john.ramsay@iextrading.com",
+     "simple_name": true,
+     "network": "s-and-t",
+     "priority": "medium",
+     "has_verified_email": false
+    }
+   ],
+   "bounced": [],
+   "replied": [],
+   "verdict": "thin",
+   "why": "0 observation(s)"
+  },
+  "infistrategies.com": {
+   "schemas": {
+    "first": 1
+   },
+   "unexplained": [],
+   "observed": 1,
+   "pattern_contacts": [],
+   "bounced": [],
+   "replied": [],
+   "verdict": "thin",
+   "why": "1 observation(s)"
+  },
+  "jlem.com": {
+   "schemas": {},
+   "unexplained": [],
+   "observed": 0,
+   "pattern_contacts": [
+    {
+     "id": "pavel-vaynshtok",
+     "name": "Pavel Vaynshtok",
+     "address": "pavel.vaynshtok@jlem.com",
+     "simple_name": true,
+     "network": "s-and-t",
+     "priority": "medium",
+     "has_verified_email": false
+    }
+   ],
+   "bounced": [],
+   "replied": [],
+   "verdict": "thin",
+   "why": "0 observation(s)"
+  },
+  "jonestrading.com": {
+   "schemas": {},
+   "unexplained": [],
+   "observed": 0,
+   "pattern_contacts": [
+    {
+     "id": "paul-duffy",
+     "name": "Paul Duffy",
+     "address": "pduffy@jonestrading.com",
+     "simple_name": true,
+     "network": "s-and-t",
+     "priority": "high",
+     "has_verified_email": false
+    }
+   ],
+   "bounced": [],
+   "replied": [],
+   "verdict": "thin",
+   "why": "0 observation(s)"
+  },
+  "jpmorgan.com": {
+   "schemas": {},
+   "unexplained": [],
+   "observed": 0,
+   "pattern_contacts": [
+    {
+     "id": "aadi-thayyar",
+     "name": "Aadi Thayyar",
+     "address": "aadi.thayyar@jpmorgan.com",
+     "simple_name": true,
+     "network": "s-and-t",
+     "priority": "high",
+     "has_verified_email": false
+    },
+    {
+     "id": "anthony-rizzo",
+     "name": "Anthony Rizzo",
+     "address": "anthony.rizzo@jpmorgan.com",
+     "simple_name": true,
+     "network": "s-and-t",
+     "priority": "high",
+     "has_verified_email": false
+    },
+    {
+     "id": "cate-clancy",
+     "name": "Cate Clancy",
+     "address": "cate.clancy@jpmorgan.com",
+     "simple_name": true,
+     "network": "s-and-t",
+     "priority": "high",
+     "has_verified_email": false
+    },
+    {
+     "id": "devin-fitzgerald",
+     "name": "Devin Fitzgerald",
+     "address": "devin.fitzgerald@jpmorgan.com",
+     "simple_name": true,
+     "network": "s-and-t",
+     "priority": "high",
+     "has_verified_email": false
+    },
+    {
+     "id": "helene-sing",
+     "name": "Helene Sing",
+     "address": "helene.sing@jpmorgan.com",
+     "simple_name": false,
+     "network": "s-and-t",
+     "priority": "high",
+     "has_verified_email": false
+    },
+    {
+     "id": "jason-doneger",
+     "name": "Jason Doneger",
+     "address": "jason.doneger@jpmorgan.com",
+     "simple_name": true,
+     "network": "s-and-t",
+     "priority": "high",
+     "has_verified_email": false
+    },
+    {
+     "id": "jody-parker",
+     "name": "Jody Parker",
+     "address": "jody.parker@jpmorgan.com",
+     "simple_name": true,
+     "network": "s-and-t",
+     "priority": "high",
+     "has_verified_email": false
+    },
+    {
+     "id": "joseph-bracco",
+     "name": "Joseph Bracco",
+     "address": "joseph.bracco@jpmorgan.com",
+     "simple_name": true,
+     "network": "s-and-t",
+     "priority": "high",
+     "has_verified_email": false
+    },
+    {
+     "id": "katie-mullen",
+     "name": "Katie Mullen",
+     "address": "katie.mullen@jpmorgan.com",
+     "simple_name": true,
+     "network": "s-and-t",
+     "priority": "high",
+     "has_verified_email": false
+    },
+    {
+     "id": "micheal-brown",
+     "name": "Micheal Brown",
+     "address": "micheal.brown@jpmorgan.com",
+     "simple_name": true,
+     "network": "s-and-t",
+     "priority": "high",
+     "has_verified_email": false
+    },
+    {
+     "id": "sarah-hart",
+     "name": "Sarah Hart",
+     "address": "sarah.hart@jpmorgan.com",
+     "simple_name": false,
+     "network": "s-and-t",
+     "priority": "high",
+     "has_verified_email": false
+    }
+   ],
+   "bounced": [
+    {
+     "id": "micheal-brown",
+     "address": "micheal.brown@jpmorgan.com",
+     "note": "micheal.brown@jpmorgan.com 2026-09-21 (550 User unknown)"
+    }
+   ],
+   "replied": [],
+   "verdict": "dead",
+   "why": "1 pattern address(es) bounced user-unknown"
+  },
+  "kcl.ac.uk": {
+   "schemas": {},
+   "unexplained": [
+    "annelaure.lecunff@kcl.ac.uk (Anne-Laure Le Cunff; contact file)"
+   ],
+   "observed": 1,
+   "pattern_contacts": [],
+   "bounced": [],
+   "replied": [],
+   "verdict": "thin",
+   "why": "1 observation(s)"
+  },
+  "kevinonthestreet.com": {
+   "schemas": {
+    "first": 1
+   },
+   "unexplained": [],
+   "observed": 1,
+   "pattern_contacts": [],
+   "bounced": [],
+   "replied": [],
+   "verdict": "thin",
+   "why": "1 observation(s)"
+  },
+  "ladenburg.com": {
+   "schemas": {},
+   "unexplained": [],
+   "observed": 0,
+   "pattern_contacts": [
+    {
+     "id": "destiny-hance",
+     "name": "Destiny Hance",
+     "address": "dhance@ladenburg.com",
+     "simple_name": true,
+     "network": "s-and-t",
+     "priority": "medium",
+     "has_verified_email": false
+    }
+   ],
+   "bounced": [],
+   "replied": [],
+   "verdict": "thin",
+   "why": "0 observation(s)"
+  },
+  "lazard.com": {
+   "schemas": {},
+   "unexplained": [],
+   "observed": 0,
+   "pattern_contacts": [
+    {
+     "id": "albert-savastano",
+     "name": "Albert Savastano, CFA, CPA",
+     "address": "albert.savastano@lazard.com",
+     "simple_name": true,
+     "network": "s-and-t",
+     "priority": "high",
+     "has_verified_email": false
+    },
+    {
+     "id": "jack-ortner",
+     "name": "Jack Ortner",
+     "address": "jack.ortner@lazard.com",
+     "simple_name": true,
+     "network": "s-and-t",
+     "priority": "high",
+     "has_verified_email": false
+    },
+    {
+     "id": "michael-porcaro",
+     "name": "Michael Porcaro, CFA",
+     "address": "michael.porcaro@lazard.com",
+     "simple_name": true,
+     "network": "s-and-t",
+     "priority": "low",
+     "has_verified_email": false
+    },
+    {
+     "id": "sean-maguire",
+     "name": "Sean Maguire",
+     "address": "sean.maguire@lazard.com",
+     "simple_name": true,
+     "network": "s-and-t",
+     "priority": "medium",
+     "has_verified_email": false
+    }
+   ],
+   "bounced": [],
+   "replied": [],
+   "verdict": "thin",
+   "why": "0 observation(s)"
+  },
+  "loancore.com": {
+   "schemas": {},
+   "unexplained": [],
+   "observed": 0,
+   "pattern_contacts": [
+    {
+     "id": "ankit-srivastava",
+     "name": "Ankit Srivastava",
+     "address": "asrivastava@loancore.com",
+     "simple_name": true,
+     "network": "s-and-t",
+     "priority": "high",
+     "has_verified_email": false
+    }
+   ],
+   "bounced": [],
+   "replied": [],
+   "verdict": "thin",
+   "why": "0 observation(s)"
+  },
+  "longtailalpha.com": {
+   "schemas": {},
+   "unexplained": [],
+   "observed": 0,
+   "pattern_contacts": [
+    {
+     "id": "vineer-bhansali",
+     "name": "Vineer Bhansali",
+     "address": "vbhansali@longtailalpha.com",
+     "simple_name": true,
+     "network": "s-and-t",
+     "priority": "medium",
+     "has_verified_email": false
+    }
+   ],
+   "bounced": [],
+   "replied": [],
+   "verdict": "thin",
+   "why": "0 observation(s)"
+  },
+  "lowenstein.com": {
+   "schemas": {
+    "flast": 1
+   },
+   "unexplained": [],
+   "observed": 1,
+   "pattern_contacts": [],
+   "bounced": [],
+   "replied": [],
+   "verdict": "thin",
+   "why": "1 observation(s)"
+  },
+  "mackayshields.com": {
+   "schemas": {},
+   "unexplained": [],
+   "observed": 0,
+   "pattern_contacts": [
+    {
+     "id": "michael-perilli",
+     "name": "Michael Perilli",
+     "address": "michael.perilli@mackayshields.com",
+     "simple_name": true,
+     "network": "s-and-t",
+     "priority": "high",
+     "has_verified_email": false
+    }
+   ],
+   "bounced": [],
+   "replied": [],
+   "verdict": "thin",
+   "why": "0 observation(s)"
+  },
+  "macroriskadvisors.com": {
+   "schemas": {},
+   "unexplained": [],
+   "observed": 0,
+   "pattern_contacts": [
+    {
+     "id": "dean-curnutt",
+     "name": "Dean Carl Curnutt",
+     "address": "dean@macroriskadvisors.com",
+     "simple_name": false,
+     "network": "s-and-t",
+     "priority": "high",
+     "has_verified_email": false
+    }
+   ],
+   "bounced": [],
+   "replied": [],
+   "verdict": "thin",
+   "why": "0 observation(s)"
+  },
+  "mblawfirm.com": {
+   "schemas": {
+    "flast": 1
+   },
+   "unexplained": [],
+   "observed": 1,
+   "pattern_contacts": [],
+   "bounced": [],
+   "replied": [],
+   "verdict": "thin",
+   "why": "1 observation(s)"
+  },
+  "mccarter.com": {
+   "schemas": {
+    "flast": 1
+   },
+   "unexplained": [],
+   "observed": 1,
+   "pattern_contacts": [],
+   "bounced": [],
+   "replied": [],
+   "verdict": "thin",
+   "why": "1 observation(s)"
+  },
+  "meadowlands.org": {
+   "schemas": {
+    "flast": 1
+   },
+   "unexplained": [],
+   "observed": 1,
+   "pattern_contacts": [],
+   "bounced": [],
+   "replied": [],
+   "verdict": "thin",
+   "why": "1 observation(s)"
+  },
+  "mergerfund.com": {
+   "schemas": {},
+   "unexplained": [],
+   "observed": 0,
+   "pattern_contacts": [
+    {
+     "id": "steven-tan",
+     "name": "Steven V. Tan",
+     "address": "stan@mergerfund.com",
+     "simple_name": false,
+     "network": "s-and-t",
+     "priority": "high",
+     "has_verified_email": false
+    }
+   ],
+   "bounced": [],
+   "replied": [],
+   "verdict": "thin",
+   "why": "0 observation(s)"
+  },
+  "miaxglobal.com": {
+   "schemas": {},
+   "unexplained": [],
+   "observed": 0,
+   "pattern_contacts": [
+    {
+     "id": "shelly-brown",
+     "name": "Shelly Brown",
+     "address": "sbrown@miaxglobal.com",
+     "simple_name": true,
+     "network": "s-and-t",
+     "priority": "high",
+     "has_verified_email": false
+    }
+   ],
+   "bounced": [],
+   "replied": [],
+   "verdict": "thin",
+   "why": "0 observation(s)"
+  },
+  "midcapadvisors.com": {
+   "schemas": {
+    "first.last": 1
+   },
+   "unexplained": [],
+   "observed": 1,
+   "pattern_contacts": [],
+   "bounced": [],
+   "replied": [],
+   "verdict": "thin",
+   "why": "1 observation(s)"
+  },
+  "mindsera.com": {
+   "schemas": {
+    "first": 1
+   },
+   "unexplained": [],
+   "observed": 1,
+   "pattern_contacts": [],
+   "bounced": [],
+   "replied": [],
+   "verdict": "thin",
+   "why": "1 observation(s)"
+  },
+  "mischlerfinancial.com": {
+   "schemas": {},
+   "unexplained": [],
+   "observed": 0,
+   "pattern_contacts": [
+    {
+     "id": "ryan-moran",
+     "name": "Ryan P Moran",
+     "address": "ryan@mischlerfinancial.com",
+     "simple_name": false,
+     "network": "s-and-t",
+     "priority": "medium",
+     "has_verified_email": false
+    }
+   ],
+   "bounced": [],
+   "replied": [],
+   "verdict": "thin",
+   "why": "0 observation(s)"
+  },
+  "moodys.com": {
+   "schemas": {
+    "first.last": 1
+   },
+   "unexplained": [],
+   "observed": 1,
+   "pattern_contacts": [],
+   "bounced": [],
+   "replied": [],
+   "verdict": "thin",
+   "why": "1 observation(s)"
+  },
+  "morganstanley.com": {
+   "schemas": {},
+   "unexplained": [],
+   "observed": 0,
+   "pattern_contacts": [
+    {
+     "id": "cheryl-glory",
+     "name": "Cheryl Lynn Glory",
+     "address": "cheryl.glory@morganstanley.com",
+     "simple_name": false,
+     "network": "s-and-t",
+     "priority": "high",
+     "has_verified_email": false
+    }
+   ],
+   "bounced": [],
+   "replied": [],
+   "verdict": "thin",
+   "why": "0 observation(s)"
+  },
+  "morrischamber.org": {
+   "schemas": {
+    "first": 1
+   },
+   "unexplained": [],
+   "observed": 1,
+   "pattern_contacts": [],
+   "bounced": [],
+   "replied": [],
+   "verdict": "thin",
+   "why": "1 observation(s)"
+  },
+  "mtb.com": {
+   "schemas": {},
+   "unexplained": [],
+   "observed": 0,
+   "pattern_contacts": [
+    {
+     "id": "edward-graber",
+     "name": "Edward Graber",
+     "address": "egraber@mtb.com",
+     "simple_name": true,
+     "network": "s-and-t",
+     "priority": "medium",
+     "has_verified_email": false
+    }
+   ],
+   "bounced": [],
+   "replied": [],
+   "verdict": "thin",
+   "why": "0 observation(s)"
+  },
+  "mylifenote.ai": {
+   "schemas": {
+    "first": 1
+   },
+   "unexplained": [],
+   "observed": 1,
+   "pattern_contacts": [],
+   "bounced": [],
+   "replied": [],
+   "verdict": "thin",
+   "why": "1 observation(s)"
+  },
+  "nasdaq.com": {
+   "schemas": {},
+   "unexplained": [],
+   "observed": 0,
+   "pattern_contacts": [
+    {
+     "id": "phil-mackintosh",
+     "name": "Phil Mackintosh",
+     "address": "phil.mackintosh@nasdaq.com",
+     "simple_name": true,
+     "network": "s-and-t",
+     "priority": "high",
+     "has_verified_email": false
+    }
+   ],
+   "bounced": [],
+   "replied": [],
+   "verdict": "thin",
+   "why": "0 observation(s)"
+  },
+  "natural.com": {
+   "schemas": {
+    "first": 1
+   },
+   "unexplained": [],
+   "observed": 1,
+   "pattern_contacts": [],
+   "bounced": [],
+   "replied": [],
+   "verdict": "thin",
+   "why": "1 observation(s)"
+  },
+  "navesinkwealth.com": {
+   "schemas": {
+    "flast": 1
+   },
+   "unexplained": [],
+   "observed": 1,
+   "pattern_contacts": [],
+   "bounced": [],
+   "replied": [],
+   "verdict": "thin",
+   "why": "1 observation(s)"
+  },
+  "needhamco.com": {
+   "schemas": {
+    "flast": 1
+   },
+   "unexplained": [],
+   "observed": 1,
+   "pattern_contacts": [],
+   "bounced": [],
+   "replied": [],
+   "verdict": "thin",
+   "why": "1 observation(s)"
+  },
+  "newarkrbp.org": {
+   "schemas": {},
+   "unexplained": [
+    "fnixon@newarkrbp.org (Ferlanda Fox Nixon, Esq.; contact file)"
+   ],
+   "observed": 1,
+   "pattern_contacts": [],
+   "bounced": [],
+   "replied": [],
+   "verdict": "thin",
+   "why": "1 observation(s)"
+  },
+  "newyorklife.com": {
+   "schemas": {},
+   "unexplained": [],
+   "observed": 0,
+   "pattern_contacts": [
+    {
+     "id": "amrita-tiwari",
+     "name": "Amrita G. Tiwari, CFA",
+     "address": "amrita_tiwari@newyorklife.com",
+     "simple_name": false,
+     "network": "s-and-t",
+     "priority": "medium",
+     "has_verified_email": false
+    }
+   ],
+   "bounced": [],
+   "replied": [],
+   "verdict": "thin",
+   "why": "0 observation(s)"
+  },
+  "njba.org": {
+   "schemas": {
+    "first": 1
+   },
+   "unexplained": [],
+   "observed": 1,
+   "pattern_contacts": [],
+   "bounced": [],
+   "replied": [],
+   "verdict": "thin",
+   "why": "1 observation(s)"
+  },
+  "njbia.org": {
+   "schemas": {
+    "flast": 1
+   },
+   "unexplained": [],
+   "observed": 1,
+   "pattern_contacts": [],
+   "bounced": [],
+   "replied": [],
+   "verdict": "thin",
+   "why": "1 observation(s)"
+  },
+  "njcpa.org": {
+   "schemas": {},
+   "unexplained": [],
+   "observed": 0,
+   "pattern_contacts": [
+    {
+     "id": "aiysha-johnson",
+     "name": "Aiysha (AJ) Johnson",
+     "address": "ajohnson@njcpa.org",
+     "simple_name": false,
+     "network": "auctus",
+     "priority": "medium",
+     "has_verified_email": false
+    }
+   ],
+   "bounced": [],
+   "replied": [],
+   "verdict": "thin",
+   "why": "0 observation(s)"
+  },
+  "njita.org": {
+   "schemas": {},
+   "unexplained": [
+    "cimerino@njita.org (Carlos Merino; contact file)"
+   ],
+   "observed": 1,
+   "pattern_contacts": [],
+   "bounced": [],
+   "replied": [],
+   "verdict": "thin",
+   "why": "1 observation(s)"
+  },
+  "njmep.org": {
+   "schemas": {
+    "flast": 1
+   },
+   "unexplained": [],
+   "observed": 1,
+   "pattern_contacts": [],
+   "bounced": [],
+   "replied": [],
+   "verdict": "thin",
+   "why": "1 observation(s)"
+  },
+  "njrealtor.com": {
+   "schemas": {
+    "flast": 1
+   },
+   "unexplained": [],
+   "observed": 1,
+   "pattern_contacts": [],
+   "bounced": [],
+   "replied": [],
+   "verdict": "thin",
+   "why": "1 observation(s)"
+  },
+  "noblecapitalmarkets.com": {
+   "schemas": {
+    "flast": 2
+   },
+   "unexplained": [],
+   "observed": 2,
+   "pattern_contacts": [],
+   "bounced": [],
+   "replied": [],
+   "verdict": "thin",
+   "why": "2 observation(s)"
+  },
+  "nomura.com": {
+   "schemas": {},
+   "unexplained": [],
+   "observed": 0,
+   "pattern_contacts": [
+    {
+     "id": "samir-patel",
+     "name": "Samir Popatlal Patel",
+     "address": "samir.patel@nomura.com",
+     "simple_name": false,
+     "network": "s-and-t",
+     "priority": "medium",
+     "has_verified_email": false
+    }
+   ],
+   "bounced": [],
+   "replied": [],
+   "verdict": "thin",
+   "why": "0 observation(s)"
+  },
+  "nuveen.com": {
+   "schemas": {},
+   "unexplained": [],
+   "observed": 0,
+   "pattern_contacts": [
+    {
+     "id": "stephen-liberatore",
+     "name": "Stephen M. Liberatore, CFA",
+     "address": "stephen.liberatore@nuveen.com",
+     "simple_name": false,
+     "network": "s-and-t",
+     "priority": "high",
+     "has_verified_email": false
+    }
+   ],
+   "bounced": [],
+   "replied": [],
+   "verdict": "thin",
+   "why": "0 observation(s)"
+  },
+  "nwfinancial.com": {
+   "schemas": {},
+   "unexplained": [],
+   "observed": 0,
+   "pattern_contacts": [
+    {
+     "id": "autumn-qiu",
+     "name": "Autumn Qiu",
+     "address": "aqiu@nwfinancial.com",
+     "simple_name": false,
+     "network": "s-and-t",
+     "priority": "high",
+     "has_verified_email": false
+    }
+   ],
+   "bounced": [],
+   "replied": [],
+   "verdict": "thin",
+   "why": "0 observation(s)"
+  },
+  "ny.frb.org": {
+   "schemas": {
+    "first.last": 1
+   },
+   "unexplained": [],
+   "observed": 1,
+   "pattern_contacts": [
+    {
+     "id": "beck-pierce",
+     "name": "Beck Pierce",
+     "address": "beck.pierce@ny.frb.org",
+     "simple_name": true,
+     "network": "s-and-t",
+     "priority": "medium",
+     "has_verified_email": false
+    },
+    {
+     "id": "ibrahima-diagne",
+     "name": "Ibrahima Diagne",
+     "address": "ibrahima.diagne@ny.frb.org",
+     "simple_name": true,
+     "network": "s-and-t",
+     "priority": "medium",
+     "has_verified_email": false
+    },
+    {
+     "id": "jeff-garofano",
+     "name": "Jeff Garofano",
+     "address": "jeff.garofano@ny.frb.org",
+     "simple_name": true,
+     "network": "s-and-t",
+     "priority": "high",
+     "has_verified_email": false
+    },
+    {
+     "id": "julian-gonzalez-murphy",
+     "name": "Julian Gonzalez-Murphy",
+     "address": "julian.gonzalez-murphy@ny.frb.org",
+     "simple_name": false,
+     "network": "s-and-t",
+     "priority": "medium",
+     "has_verified_email": false
+    },
+    {
+     "id": "sneha-parthasarathy",
+     "name": "Sneha Parthasarathy",
+     "address": "sneha.parthasarathy@ny.frb.org",
+     "simple_name": true,
+     "network": "s-and-t",
+     "priority": "medium",
+     "has_verified_email": false
+    },
+    {
+     "id": "will-aarons",
+     "name": "Will Aarons",
+     "address": "william.aarons@ny.frb.org",
+     "simple_name": true,
+     "network": "s-and-t",
+     "priority": "high",
+     "has_verified_email": false
+    }
+   ],
+   "bounced": [],
+   "replied": [],
+   "verdict": "thin",
+   "why": "1 observation(s)"
+  },
+  "octalysisgroup.com": {
+   "schemas": {},
+   "unexplained": [],
+   "observed": 0,
+   "pattern_contacts": [
+    {
+     "id": "yu-kai-chou",
+     "name": "Yu-kai Chou",
+     "address": "yukai@octalysisgroup.com",
+     "simple_name": false,
+     "network": "alt-ego",
+     "priority": "medium",
+     "has_verified_email": false
+    }
+   ],
+   "bounced": [],
+   "replied": [],
+   "verdict": "thin",
+   "why": "0 observation(s)"
+  },
+  "palcap.com": {
+   "schemas": {
+    "flast": 1
+   },
+   "unexplained": [],
+   "observed": 1,
+   "pattern_contacts": [
+    {
+     "id": "michael-chizmar",
+     "name": "Michael Chizmar",
+     "address": "mchizmar@palcap.com",
+     "simple_name": true,
+     "network": "s-and-t",
+     "priority": "high",
+     "has_verified_email": false
+    }
+   ],
+   "bounced": [],
+   "replied": [],
+   "verdict": "thin",
+   "why": "1 observation(s)"
+  },
+  "payrio.co": {
+   "schemas": {
+    "first": 1
+   },
+   "unexplained": [],
+   "observed": 1,
+   "pattern_contacts": [],
+   "bounced": [],
+   "replied": [],
+   "verdict": "thin",
+   "why": "1 observation(s)"
+  },
+  "peak6.com": {
+   "schemas": {},
+   "unexplained": [],
+   "observed": 0,
+   "pattern_contacts": [
+    {
+     "id": "raisa-ojeda",
+     "name": "Raisa Ojeda",
+     "address": "rojeda@peak6.com",
+     "simple_name": true,
+     "network": "s-and-t",
+     "priority": "high",
+     "has_verified_email": false
+    }
+   ],
+   "bounced": [],
+   "replied": [],
+   "verdict": "thin",
+   "why": "0 observation(s)"
+  },
+  "peapackprivate.com": {
+   "schemas": {
+    "flast": 1
+   },
+   "unexplained": [],
+   "observed": 1,
+   "pattern_contacts": [],
+   "bounced": [],
+   "replied": [],
+   "verdict": "thin",
+   "why": "1 observation(s)"
+  },
+  "pgim.com": {
+   "schemas": {},
+   "unexplained": [],
+   "observed": 0,
+   "pattern_contacts": [
+    {
+     "id": "jordan-rosenhouse",
+     "name": "Jordan Rosenhouse",
+     "address": "jordan.rosenhouse@pgim.com",
+     "simple_name": true,
+     "network": "s-and-t",
+     "priority": "high",
+     "has_verified_email": false
+    },
+    {
+     "id": "ken-dsouza",
+     "name": "Ken D'Souza, CFA",
+     "address": "ken.dsouza@pgim.com",
+     "simple_name": false,
+     "network": "s-and-t",
+     "priority": "high",
+     "has_verified_email": false
+    },
+    {
+     "id": "michael-gormally",
+     "name": "Michael Gormally",
+     "address": "michael.gormally@pgim.com",
+     "simple_name": true,
+     "network": "s-and-t",
+     "priority": "high",
+     "has_verified_email": false
+    },
+    {
+     "id": "rory-cummings",
+     "name": "Rory Cummings",
+     "address": "rory.cummings@pgim.com",
+     "simple_name": true,
+     "network": "s-and-t",
+     "priority": "high",
+     "has_verified_email": false
+    }
+   ],
+   "bounced": [],
+   "replied": [],
+   "verdict": "thin",
+   "why": "0 observation(s)"
+  },
+  "pnc.com": {
+   "schemas": {},
+   "unexplained": [],
+   "observed": 0,
+   "pattern_contacts": [
+    {
+     "id": "joseph-vehec",
+     "name": "Joseph Vehec",
+     "address": "joseph.vehec@pnc.com",
+     "simple_name": true,
+     "network": "s-and-t",
+     "priority": "medium",
+     "has_verified_email": false
+    }
+   ],
+   "bounced": [],
+   "replied": [],
+   "verdict": "thin",
+   "why": "0 observation(s)"
+  },
+  "point72.com": {
+   "schemas": {},
+   "unexplained": [],
+   "observed": 0,
+   "pattern_contacts": [
+    {
+     "id": "reha-tutuncu",
+     "name": "Reha Tutuncu",
+     "address": "reha.tutuncu@point72.com",
+     "simple_name": true,
+     "network": "s-and-t",
+     "priority": "medium",
+     "has_verified_email": false
+    }
+   ],
+   "bounced": [],
+   "replied": [],
+   "verdict": "thin",
+   "why": "0 observation(s)"
+  },
+  "polencapital.com": {
+   "schemas": {},
+   "unexplained": [],
+   "observed": 0,
+   "pattern_contacts": [
+    {
+     "id": "dan-davidowitz",
+     "name": "Dan Davidowitz",
+     "address": "ddavidowitz@polencapital.com",
+     "simple_name": true,
+     "network": "s-and-t",
+     "priority": "medium",
+     "has_verified_email": false
+    }
+   ],
+   "bounced": [],
+   "replied": [],
+   "verdict": "thin",
+   "why": "0 observation(s)"
+  },
+  "portola.ai": {
+   "schemas": {
+    "first": 1
+   },
+   "unexplained": [],
+   "observed": 1,
+   "pattern_contacts": [],
+   "bounced": [],
+   "replied": [],
+   "verdict": "thin",
+   "why": "1 observation(s)"
+  },
+  "princetonmercer.org": {
+   "schemas": {
+    "first": 1
+   },
+   "unexplained": [],
+   "observed": 1,
+   "pattern_contacts": [],
+   "bounced": [],
+   "replied": [],
+   "verdict": "thin",
+   "why": "1 observation(s)"
+  },
+  "principal.com": {
+   "schemas": {},
+   "unexplained": [],
+   "observed": 0,
+   "pattern_contacts": [
+    {
+     "id": "yesim-tokat-acikel",
+     "name": "Yesim Tokat-Acikel, Ph.D.",
+     "address": "tokat-acikel.yesim@principal.com",
+     "simple_name": false,
+     "network": "s-and-t",
+     "priority": "medium",
+     "has_verified_email": false
+    }
+   ],
+   "bounced": [],
+   "replied": [],
+   "verdict": "thin",
+   "why": "0 observation(s)"
+  },
+  "provablemarkets.com": {
+   "schemas": {},
+   "unexplained": [],
+   "observed": 0,
+   "pattern_contacts": [
+    {
+     "id": "rachel-andreassian",
+     "name": "Rachel Andreassian",
+     "address": "rachel@provablemarkets.com",
+     "simple_name": true,
+     "network": "s-and-t",
+     "priority": "medium",
+     "has_verified_email": false
+    }
+   ],
+   "bounced": [],
+   "replied": [],
+   "verdict": "thin",
+   "why": "0 observation(s)"
+  },
+  "psc.com": {
+   "schemas": {
+    "first.last": 1
+   },
+   "unexplained": [],
+   "observed": 1,
+   "pattern_contacts": [],
+   "bounced": [],
+   "replied": [],
+   "verdict": "thin",
+   "why": "1 observation(s)"
+  },
+  "rbccm.com": {
+   "schemas": {},
+   "unexplained": [],
+   "observed": 0,
+   "pattern_contacts": [
+    {
+     "id": "blake-gwinn",
+     "name": "Blake Gwinn",
+     "address": "blake.gwinn@rbccm.com",
+     "simple_name": true,
+     "network": "s-and-t",
+     "priority": "high",
+     "has_verified_email": false
+    }
+   ],
+   "bounced": [],
+   "replied": [],
+   "verdict": "thin",
+   "why": "0 observation(s)"
+  },
+  "roberts-ryan.com": {
+   "schemas": {
+    "flast": 2
+   },
+   "unexplained": [
+    "jp@roberts-ryan.com (John Panin; contact file)"
+   ],
+   "observed": 3,
+   "pattern_contacts": [],
+   "bounced": [],
+   "replied": [],
+   "verdict": "mixed",
+   "why": "1/3 observed addresses not derivable from the name"
+  },
+  "royceinvest.com": {
+   "schemas": {},
+   "unexplained": [],
+   "observed": 0,
+   "pattern_contacts": [
+    {
+     "id": "emir-erkenkalkan",
+     "name": "Emir Erkenkalkan",
+     "address": "eerkenkalkan@royceinvest.com",
+     "simple_name": true,
+     "network": "s-and-t",
+     "priority": "high",
+     "has_verified_email": false
+    },
+    {
+     "id": "william-collopy",
+     "name": "William M. Collopy",
+     "address": "wcollopy@royceinvest.com",
+     "simple_name": false,
+     "network": "s-and-t",
+     "priority": "medium",
+     "has_verified_email": false
+    }
+   ],
+   "bounced": [],
+   "replied": [],
+   "verdict": "thin",
+   "why": "0 observation(s)"
+  },
+  "rrbb.com": {
+   "schemas": {
+    "flast": 1
+   },
+   "unexplained": [],
+   "observed": 1,
+   "pattern_contacts": [],
+   "bounced": [],
+   "replied": [],
+   "verdict": "thin",
+   "why": "1 observation(s)"
+  },
+  "rseelaus.com": {
+   "schemas": {},
+   "unexplained": [],
+   "observed": 0,
+   "pattern_contacts": [
+    {
+     "id": "annie-seelaus",
+     "name": "Annie Seelaus",
+     "address": "aseelaus@rseelaus.com",
+     "simple_name": true,
+     "network": "s-and-t",
+     "priority": "medium",
+     "has_verified_email": false
+    }
+   ],
+   "bounced": [],
+   "replied": [],
+   "verdict": "thin",
+   "why": "0 observation(s)"
+  },
+  "santander.us": {
+   "schemas": {},
+   "unexplained": [],
+   "observed": 0,
+   "pattern_contacts": [
+    {
+     "id": "chris-bracco",
+     "name": "Christopher T. Bracco",
+     "address": "christopher.bracco@santander.us",
+     "simple_name": false,
+     "network": "s-and-t",
+     "priority": "high",
+     "has_verified_email": false
+    },
+    {
+     "id": "david-bradley",
+     "name": "David William Bradley",
+     "address": "david.bradley@santander.us",
+     "simple_name": false,
+     "network": "s-and-t",
+     "priority": "high",
+     "has_verified_email": false
+    },
+    {
+     "id": "gareth-davies",
+     "name": "Gareth John Davies",
+     "address": "gareth.davies@santander.us",
+     "simple_name": false,
+     "network": "s-and-t",
+     "priority": "high",
+     "has_verified_email": false
+    },
+    {
+     "id": "julia-grugan",
+     "name": "Julia Grugan",
+     "address": "julia.grugan@santander.us",
+     "simple_name": true,
+     "network": "s-and-t",
+     "priority": "high",
+     "has_verified_email": false
+    },
+    {
+     "id": "molly-kramer",
+     "name": "Molly Deale Kramer",
+     "address": "molly.kramer@santander.us",
+     "simple_name": false,
+     "network": "s-and-t",
+     "priority": "high",
+     "has_verified_email": false
+    },
+    {
+     "id": "richard-zobkiw",
+     "name": "Richard Nicholas Zobkiw, Jr.",
+     "address": "richard.zobkiw@santander.us",
+     "simple_name": false,
+     "network": "s-and-t",
+     "priority": "high",
+     "has_verified_email": false
+    },
+    {
+     "id": "robert-torres",
+     "name": "Robert Frank Torres",
+     "address": "robert.torres@santander.us",
+     "simple_name": false,
+     "network": "s-and-t",
+     "priority": "medium",
+     "has_verified_email": false
+    },
+    {
+     "id": "ryan-mcneilly",
+     "name": "Ryan Nuno McNeilly",
+     "address": "ryan.mcneilly@santander.us",
+     "simple_name": false,
+     "network": "s-and-t",
+     "priority": "high",
+     "has_verified_email": false
+    }
+   ],
+   "bounced": [],
+   "replied": [],
+   "verdict": "thin",
+   "why": "0 observation(s)"
+  },
+  "saphyre.com": {
+   "schemas": {},
+   "unexplained": [],
+   "observed": 0,
+   "pattern_contacts": [
+    {
+     "id": "gabino-roche",
+     "name": "Gabino Roche Jr.",
+     "address": "gabino.roche@saphyre.com",
+     "simple_name": true,
+     "network": "college",
+     "priority": "high",
+     "has_verified_email": false
+    }
+   ],
+   "bounced": [],
+   "replied": [],
+   "verdict": "thin",
+   "why": "0 observation(s)"
+  },
+  "scbp.org": {
+   "schemas": {
+    "flast": 1
+   },
+   "unexplained": [],
+   "observed": 1,
+   "pattern_contacts": [],
+   "bounced": [],
+   "replied": [],
+   "verdict": "thin",
+   "why": "1 observation(s)"
+  },
+  "sgcib.com": {
+   "schemas": {},
+   "unexplained": [],
+   "observed": 0,
+   "pattern_contacts": [
+    {
+     "id": "mayank-saxena",
+     "name": "Mayank Saxena",
+     "address": "mayank.saxena@sgcib.com",
+     "simple_name": true,
+     "network": "s-and-t",
+     "priority": "medium",
+     "has_verified_email": false
+    }
+   ],
+   "bounced": [],
+   "replied": [],
+   "verdict": "thin",
+   "why": "0 observation(s)"
+  },
+  "shu.edu": {
+   "schemas": {},
+   "unexplained": [],
+   "observed": 0,
+   "pattern_contacts": [
+    {
+     "id": "hongfei-frank-tang",
+     "name": "Hongfei Frank Tang",
+     "address": "hongfei.tang@shu.edu",
+     "simple_name": false,
+     "network": "faculty",
+     "priority": "medium",
+     "has_verified_email": false
+    }
+   ],
+   "bounced": [],
+   "replied": [],
+   "verdict": "thin",
+   "why": "0 observation(s)"
+  },
+  "sidoti.com": {
+   "schemas": {},
+   "unexplained": [],
+   "observed": 0,
+   "pattern_contacts": [
+    {
+     "id": "jason-philosophos",
+     "name": "Jason Philosophos",
+     "address": "jphilosophos@sidoti.com",
+     "simple_name": true,
+     "network": "s-and-t",
+     "priority": "high",
+     "has_verified_email": false
+    }
+   ],
+   "bounced": [],
+   "replied": [],
+   "verdict": "thin",
+   "why": "0 observation(s)"
+  },
+  "sifma.org": {
+   "schemas": {},
+   "unexplained": [],
+   "observed": 0,
+   "pattern_contacts": [
+    {
+     "id": "katie-kolchin",
+     "name": "Katie Kolchin, CFA",
+     "address": "kkolchin@sifma.org",
+     "simple_name": true,
+     "network": "s-and-t",
+     "priority": "high",
+     "has_verified_email": false
+    }
+   ],
+   "bounced": [],
+   "replied": [],
+   "verdict": "thin",
+   "why": "0 observation(s)"
+  },
+  "sig.com": {
+   "schemas": {},
+   "unexplained": [],
+   "observed": 0,
+   "pattern_contacts": [
+    {
+     "id": "joseph-sellitto",
+     "name": "Joseph Sellitto",
+     "address": "jsellitto@sig.com",
+     "simple_name": true,
+     "network": "s-and-t",
+     "priority": "high",
+     "has_verified_email": false
+    }
+   ],
+   "bounced": [],
+   "replied": [],
+   "verdict": "thin",
+   "why": "0 observation(s)"
+  },
+  "sillscummis.com": {
+   "schemas": {
+    "flast": 1
+   },
+   "unexplained": [],
+   "observed": 1,
+   "pattern_contacts": [],
+   "bounced": [],
+   "replied": [],
+   "verdict": "thin",
+   "why": "1 observation(s)"
+  },
+  "silvercrestgroup.com": {
+   "schemas": {},
+   "unexplained": [],
+   "observed": 0,
+   "pattern_contacts": [
+    {
+     "id": "lila-barker",
+     "name": "Lila Barker",
+     "address": "lbarker@silvercrestgroup.com",
+     "simple_name": true,
+     "network": "s-and-t",
+     "priority": "medium",
+     "has_verified_email": false
+    },
+    {
+     "id": "robert-teeter",
+     "name": "Robert R. Teeter",
+     "address": "rteeter@silvercrestgroup.com",
+     "simple_name": false,
+     "network": "s-and-t",
+     "priority": "high",
+     "has_verified_email": false
+    }
+   ],
+   "bounced": [],
+   "replied": [],
+   "verdict": "thin",
+   "why": "0 observation(s)"
+  },
+  "simonquickadvisors.com": {
+   "schemas": {},
+   "unexplained": [],
+   "observed": 0,
+   "pattern_contacts": [
+    {
+     "id": "joseph-belfatto",
+     "name": "Joseph Belfatto",
+     "address": "jbelfatto@simonquickadvisors.com",
+     "simple_name": true,
+     "network": "s-and-t",
+     "priority": "high",
+     "has_verified_email": false
+    }
+   ],
+   "bounced": [],
+   "replied": [],
+   "verdict": "thin",
+   "why": "0 observation(s)"
+  },
+  "slingshot.xyz": {
+   "schemas": {
+    "first": 1
+   },
+   "unexplained": [],
+   "observed": 1,
+   "pattern_contacts": [],
+   "bounced": [],
+   "replied": [],
+   "verdict": "thin",
+   "why": "1 observation(s)"
+  },
+  "smbcgroup.com": {
+   "schemas": {},
+   "unexplained": [],
+   "observed": 0,
+   "pattern_contacts": [
+    {
+     "id": "alina-golant",
+     "name": "Alina Golant",
+     "address": "alina_golant@smbcgroup.com",
+     "simple_name": true,
+     "network": "s-and-t",
+     "priority": "high",
+     "has_verified_email": false
+    }
+   ],
+   "bounced": [],
+   "replied": [],
+   "verdict": "thin",
+   "why": "0 observation(s)"
+  },
+  "spglobal.com": {
+   "schemas": {},
+   "unexplained": [],
+   "observed": 0,
+   "pattern_contacts": [
+    {
+     "id": "david-knutson",
+     "name": "David Knutson",
+     "address": "david.knutson@spglobal.com",
+     "simple_name": true,
+     "network": "s-and-t",
+     "priority": "medium",
+     "has_verified_email": false
+    }
+   ],
+   "bounced": [],
+   "replied": [],
+   "verdict": "thin",
+   "why": "0 observation(s)"
+  },
+  "stany.org": {
+   "schemas": {},
+   "unexplained": [
+    "kimu@stany.org (Kimberly Unger; contact file)"
+   ],
+   "observed": 1,
+   "pattern_contacts": [],
+   "bounced": [],
+   "replied": [],
+   "verdict": "thin",
+   "why": "1 observation(s)"
+  },
+  "statestreet.com": {
+   "schemas": {},
+   "unexplained": [],
+   "observed": 0,
+   "pattern_contacts": [
+    {
+     "id": "kimberly-russell",
+     "name": "Kimberly Russell",
+     "address": "krussell@statestreet.com",
+     "simple_name": true,
+     "network": "s-and-t",
+     "priority": "high",
+     "has_verified_email": false
+    }
+   ],
+   "bounced": [],
+   "replied": [],
+   "verdict": "thin",
+   "why": "0 observation(s)"
+  },
+  "stonex.com": {
+   "schemas": {},
+   "unexplained": [],
+   "observed": 0,
+   "pattern_contacts": [
+    {
+     "id": "aisling-ryan",
+     "name": "Aisling Ryan",
+     "address": "aisling.ryan@stonex.com",
+     "simple_name": false,
+     "network": "s-and-t",
+     "priority": "high",
+     "has_verified_email": false
+    }
+   ],
+   "bounced": [],
+   "replied": [],
+   "verdict": "thin",
+   "why": "0 observation(s)"
+  },
+  "sublime.app": {
+   "schemas": {
+    "first": 1
+   },
+   "unexplained": [],
+   "observed": 1,
+   "pattern_contacts": [],
+   "bounced": [],
+   "replied": [],
+   "verdict": "thin",
+   "why": "1 observation(s)"
+  },
+  "tcb.org": {
+   "schemas": {
+    "flast": 3
+   },
+   "unexplained": [],
+   "observed": 3,
+   "pattern_contacts": [],
+   "bounced": [],
+   "replied": [],
+   "verdict": "confirmed",
+   "why": "3 observed, all flast"
+  },
+  "tdsecurities.com": {
+   "schemas": {},
+   "unexplained": [],
+   "observed": 0,
+   "pattern_contacts": [
+    {
+     "id": "reid-noch",
+     "name": "Reid Noch",
+     "address": "reid.noch@tdsecurities.com",
+     "simple_name": false,
+     "network": "s-and-t",
+     "priority": "high",
+     "has_verified_email": false
+    }
+   ],
+   "bounced": [],
+   "replied": [],
+   "verdict": "thin",
+   "why": "0 observation(s)"
+  },
+  "themistrading.com": {
+   "schemas": {
+    "flast": 1
+   },
+   "unexplained": [],
+   "observed": 1,
+   "pattern_contacts": [],
+   "bounced": [],
+   "replied": [],
+   "verdict": "thin",
+   "why": "1 observation(s)"
+  },
+  "thinknewfound.com": {
+   "schemas": {},
+   "unexplained": [],
+   "observed": 0,
+   "pattern_contacts": [
+    {
+     "id": "corey-hoffstein",
+     "name": "Corey Hoffstein",
+     "address": "corey@thinknewfound.com",
+     "simple_name": true,
+     "network": "s-and-t",
+     "priority": "high",
+     "has_verified_email": false
+    }
+   ],
+   "bounced": [],
+   "replied": [],
+   "verdict": "thin",
+   "why": "0 observation(s)"
+  },
+  "thirdave.com": {
+   "schemas": {},
+   "unexplained": [],
+   "observed": 0,
+   "pattern_contacts": [
+    {
+     "id": "adam-dukoff",
+     "name": "Adam Dukoff",
+     "address": "adukoff@thirdave.com",
+     "simple_name": true,
+     "network": "s-and-t",
+     "priority": "high",
+     "has_verified_email": false
+    }
+   ],
+   "bounced": [],
+   "replied": [],
+   "verdict": "thin",
+   "why": "0 observation(s)"
+  },
+  "titanpartnersgrp.com": {
+   "schemas": {
+    "flast": 1
+   },
+   "unexplained": [],
+   "observed": 1,
+   "pattern_contacts": [],
+   "bounced": [],
+   "replied": [],
+   "verdict": "thin",
+   "why": "1 observation(s)"
+  },
+  "towntitle.us": {
+   "schemas": {},
+   "unexplained": [
+    "chris@towntitle.us (Christopher A. Rotio; contact file)"
+   ],
+   "observed": 1,
+   "pattern_contacts": [],
+   "bounced": [],
+   "replied": [],
+   "verdict": "thin",
+   "why": "1 observation(s)"
+  },
+  "tradeweb.com": {
+   "schemas": {},
+   "unexplained": [],
+   "observed": 0,
+   "pattern_contacts": [
+    {
+     "id": "elisabeth-kirby",
+     "name": "Elisabeth Kirby",
+     "address": "elisabeth.kirby@tradeweb.com",
+     "simple_name": true,
+     "network": "s-and-t",
+     "priority": "medium",
+     "has_verified_email": false
+    }
+   ],
+   "bounced": [],
+   "replied": [],
+   "verdict": "thin",
+   "why": "0 observation(s)"
+  },
+  "treas.nj.gov": {
+   "schemas": {},
+   "unexplained": [],
+   "observed": 0,
+   "pattern_contacts": [
+    {
+     "id": "shoaib-khan",
+     "name": "Shoaib Khan",
+     "address": "shoaib.khan@treas.nj.gov",
+     "simple_name": false,
+     "network": "s-and-t",
+     "priority": "medium",
+     "has_verified_email": false
+    }
+   ],
+   "bounced": [],
+   "replied": [],
+   "verdict": "thin",
+   "why": "0 observation(s)"
+  },
+  "truist.com": {
+   "schemas": {},
+   "unexplained": [],
+   "observed": 0,
+   "pattern_contacts": [
+    {
+     "id": "anika-kirs",
+     "name": "Anika Kirs",
+     "address": "anika.kirs@truist.com",
+     "simple_name": false,
+     "network": "s-and-t",
+     "priority": "medium",
+     "has_verified_email": false
+    }
+   ],
+   "bounced": [],
+   "replied": [],
+   "verdict": "thin",
+   "why": "0 observation(s)"
+  },
+  "twosigma.com": {
+   "schemas": {},
+   "unexplained": [],
+   "observed": 0,
+   "pattern_contacts": [
+    {
+     "id": "abe-ejilemele",
+     "name": "Abe Ejilemele",
+     "address": "abe.ejilemele@twosigma.com",
+     "simple_name": true,
+     "network": "s-and-t",
+     "priority": "high",
+     "has_verified_email": false
+    }
+   ],
+   "bounced": [],
+   "replied": [],
+   "verdict": "thin",
+   "why": "0 observation(s)"
+  },
+  "us.hsbc.com": {
+   "schemas": {},
+   "unexplained": [],
+   "observed": 0,
+   "pattern_contacts": [
+    {
+     "id": "bertha-gallardo",
+     "name": "Bertha Gallardo",
+     "address": "bertha.gallardo@us.hsbc.com",
+     "simple_name": true,
+     "network": "s-and-t",
+     "priority": "low",
+     "has_verified_email": false
+    },
+    {
+     "id": "james-cochran",
+     "name": "James Cochran",
+     "address": "james.cochran@us.hsbc.com",
+     "simple_name": true,
+     "network": "s-and-t",
+     "priority": "high",
+     "has_verified_email": false
+    },
+    {
+     "id": "jennifer-jordan",
+     "name": "Jennifer Jordan",
+     "address": "jennifer.jordan@us.hsbc.com",
+     "simple_name": true,
+     "network": "s-and-t",
+     "priority": "medium",
+     "has_verified_email": false
+    },
+    {
+     "id": "lauren-steiner",
+     "name": "Lauren Marissa Steiner",
+     "address": "lauren.steiner@us.hsbc.com",
+     "simple_name": false,
+     "network": "s-and-t",
+     "priority": "high",
+     "has_verified_email": false
+    },
+    {
+     "id": "matthew-mcneilly",
+     "name": "Matthew McNeilly",
+     "address": "matthew.mcneilly@us.hsbc.com",
+     "simple_name": true,
+     "network": "s-and-t",
+     "priority": "medium",
+     "has_verified_email": false
+    }
+   ],
+   "bounced": [],
+   "replied": [],
+   "verdict": "thin",
+   "why": "0 observation(s)"
+  },
+  "utcanj.org": {
+   "schemas": {
+    "first": 1
+   },
+   "unexplained": [],
+   "observed": 1,
+   "pattern_contacts": [],
+   "bounced": [],
+   "replied": [],
+   "verdict": "thin",
+   "why": "1 observation(s)"
+  },
+  "vanguard.com": {
+   "schemas": {},
+   "unexplained": [],
+   "observed": 0,
+   "pattern_contacts": [
+    {
+     "id": "cesar-orosco",
+     "name": "Cesar Orosco",
+     "address": "cesar_orosco@vanguard.com",
+     "simple_name": true,
+     "network": "s-and-t",
+     "priority": "medium",
+     "has_verified_email": false
+    }
+   ],
+   "bounced": [],
+   "replied": [],
+   "verdict": "thin",
+   "why": "0 observation(s)"
+  },
+  "voya.com": {
+   "schemas": {},
+   "unexplained": [],
+   "observed": 0,
+   "pattern_contacts": [
+    {
+     "id": "christine-cappabianca",
+     "name": "Christine Cappabianca",
+     "address": "christine.cappabianca@voya.com",
+     "simple_name": true,
+     "network": "s-and-t",
+     "priority": "high",
+     "has_verified_email": false
+    }
+   ],
+   "bounced": [],
+   "replied": [],
+   "verdict": "thin",
+   "why": "0 observation(s)"
+  },
+  "wallstreetbound.org": {
+   "schemas": {},
+   "unexplained": [
+    "info@wallstreetbound.org (Troy Prince; contact file)"
+   ],
+   "observed": 1,
+   "pattern_contacts": [
+    {
+     "id": "troy-prince",
+     "name": "Troy Prince",
+     "address": "troy@wallstreetbound.org",
+     "simple_name": true,
+     "network": "s-and-t",
+     "priority": "high",
+     "has_verified_email": true
+    }
+   ],
+   "bounced": [],
+   "replied": [],
+   "verdict": "thin",
+   "why": "1 observation(s)"
+  },
+  "waterislandcapital.com": {
+   "schemas": {},
+   "unexplained": [],
+   "observed": 0,
+   "pattern_contacts": [
+    {
+     "id": "roger-foltynowicz",
+     "name": "Roger Foltynowicz",
+     "address": "r-foltynowicz@waterislandcapital.com",
+     "simple_name": true,
+     "network": "s-and-t",
+     "priority": "medium",
+     "has_verified_email": false
+    }
+   ],
+   "bounced": [],
+   "replied": [],
+   "verdict": "thin",
+   "why": "0 observation(s)"
+  },
+  "wellsfargo.com": {
+   "schemas": {},
+   "unexplained": [],
+   "observed": 0,
+   "pattern_contacts": [
+    {
+     "id": "sameer-samana",
+     "name": "Sameer Samana, CFA",
+     "address": "sameer.samana@wellsfargo.com",
+     "simple_name": true,
+     "network": "s-and-t",
+     "priority": "medium",
+     "has_verified_email": false
+    }
+   ],
+   "bounced": [],
+   "replied": [],
+   "verdict": "thin",
+   "why": "0 observation(s)"
+  },
+  "williamblair.com": {
+   "schemas": {
+    "flast": 1
+   },
+   "unexplained": [],
+   "observed": 1,
+   "pattern_contacts": [],
+   "bounced": [],
+   "replied": [],
+   "verdict": "thin",
+   "why": "1 observation(s)"
+  },
+  "wisdomtree.com": {
+   "schemas": {},
+   "unexplained": [],
+   "observed": 0,
+   "pattern_contacts": [
+    {
+     "id": "kevin-flanagan",
+     "name": "Kevin Flanagan",
+     "address": "kflanagan@wisdomtree.com",
+     "simple_name": true,
+     "network": "s-and-t",
+     "priority": "high",
+     "has_verified_email": false
+    }
+   ],
+   "bounced": [],
+   "replied": [],
+   "verdict": "thin",
+   "why": "0 observation(s)"
+  },
+  "zacks.com": {
+   "schemas": {
+    "flast": 1
+   },
+   "unexplained": [],
+   "observed": 1,
+   "pattern_contacts": [],
+   "bounced": [],
+   "replied": [],
+   "verdict": "thin",
+   "why": "1 observation(s)"
+  }
+ }
+}
