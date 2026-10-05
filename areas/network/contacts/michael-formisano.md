@@ -13,7 +13,7 @@ sourced: 2026-10-05
 first_touch: 2026-10-05
 planned_first_touch: ""
 last_touch: 2026-10-05
-next_touch: 2026-10-06
+next_touch: 2026-10-12  # 7-day rest after the 10-05 recovery message
 priority: high
 pirate_overlap: false
 email: ""
@@ -41,7 +41,9 @@ first_touch_mailbox: ""  # sent on LinkedIn; mark_sent.py defaults to gmail
 - 2026-10-05 - **First touch SENT** by Kenneth (LinkedIn; mark_sent.py labels it email). Logged via `bin/network/mark_sent.py`.
 - 2026-10-05 — Kenneth's opener (15-min call or coffee ask). Michael replied "You calling me old?". Kenneth answered flat ("I didn't mean for it to come across that way."). Seen, no reply. Date assumed to be today from the paste's same-day timestamps.
 
-## Draft — recovery (LinkedIn, same thread, send 2026-10-05 or 10-06)
+- 2026-10-05 — Recovery message SENT by Kenneth on LinkedIn (draft below, as written). If no reply by 10-12, let it rest.
+
+## Sent — recovery (LinkedIn, same thread, 2026-10-05)
 
 > Ha, not old. Experienced. Two decades on a repo desk means you've traded through 2008, the 2019 repo spike and March 2020, and I'd much rather hear how those looked from the seat than read about them. Still happy to take 15 minutes by phone or come to you for coffee, whatever's easier.
 
