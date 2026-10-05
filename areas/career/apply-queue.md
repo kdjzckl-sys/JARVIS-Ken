@@ -1,7 +1,7 @@
 ---
 area: career
 owner: hunter
-generated: 2026-10-04
+generated: 2026-10-05
 method: packets extracted VERBATIM from areas/career/roles/ (## Packet section) - order and cap from bin/career/queue_query.py; the undated section is produced by bin/career/undated.py. Neither is hand-assembled.
 cap: 5
 ---

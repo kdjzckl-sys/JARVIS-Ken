@@ -301,3 +301,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-10-05T11:00:14] [P2] chairman escalation — auctus: aston 11 of 13 errors in 7d (above 10-in-7d threshold, 85% failure rate)  Brief: JARVIS/wiki/raw/agents/chairman/2026-10-05-executive-brief.md
 [2026-10-05T11:00:49] [P2] network — Matthew A. Johnson (UBS converts): add what you two discussed on 10-04 to `areas/network/contacts/matthew-a-johnson.md` before the 11-01 touch, so the follow-up builds on the real conversation.
 [2026-10-05 11:01] chairman ran — JARVIS/wiki/raw/agents/chairman/2026-10-05-executive-brief.md (turns=32, cost=$1.8611)
+- [2026-10-05 11:02] told that calculus as a whole consists of limits and

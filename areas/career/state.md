@@ -1,9 +1,9 @@
 ---
 area: career
 owner: hunter
-last_pass: 2026-10-04
-last_verified: 2026-10-04
-next_pass: 2026-10-05
+last_pass: 2026-10-05
+last_verified: 2026-10-05
+next_pass: 2026-10-06
 board_status: live
 roles_total: 138
 queue_live: 5
@@ -21,9 +21,7 @@ Hunter owns openings. Extro owns people. `belfort` owns interview prep once some
 
 **31 packets in review (drafts.py 2026-10-04) - 0 approved - 0 submitted - 19 passes.**
 
-**Goldman closes TONIGHT, 2026-10-04 11:59pm ET (0 days).** Bain 1, Deutsche Bank 3, Blackstone 5, NEA 12, PGIM Credit 15 (next in). All five
-live items close inside 14 days. Clearing them takes about 2 hours, 45 minutes of which is
-Blackstone's timed assessments.
+**Goldman closed 2026-10-04 11:59pm ET — applied status UNKNOWN. Did you submit?** If yes, set `applied: 2026-10-04` in the role file. If no, it's expired. **Bain closes TONIGHT 2026-10-05 11:59pm PST (~10 min, account creation is the real cost). Deutsche Bank register by 2026-10-07 (~2 min). Blackstone 10-09, NEA 10-16.** Four live items. PGIM Credit (87, 10-19) enters as slot 5 once its reviewer pass runs.
 
 > **Point72's case competition closed 2026-10-01 with `applied:` empty.** That is the eleventh
 > unactioned expiry unless Kenneth registered a team. The board is not short of packets. It is short
@@ -35,12 +33,12 @@ Blackstone's timed assessments.
 
 | Status | Count | Change today |
 |---|---|---|
-| Live queue (dated, <=5) | **5** | Point72 out (closed), NEA in |
-| `open` | **36** | -1 Point72 closed; counts re-taken from the files (prior state undercounted) |
-| Deferred, dated, above cap | **4** | PGIM Credit 10-19, Evercore x2 11-15, Kleiner Perkins 2027-01-31 |
-| `watch` | **48** | +1 (Cubist micro-intern) |
+| Live queue (dated, <=5) | **4** | Goldman expired (10-04 deadline passed, applied: unknown); PGIM Credit next in but needs reviewer pass before entering slot 5 |
+| `open` | **35** | -1 Goldman → closed |
+| Deferred, dated, above cap | **4** | PGIM Credit 10-19 (next in — reviewer pass required first), Evercore x2 11-15, Kleiner Perkins 2027-01-31 |
+| `watch` | **48** | - |
 | `killed` | **26** | - |
-| `closed` | **21** | +1 (Point72 case comp) |
+| `closed` | **22** | +1 Goldman (deadline 10-04 passed, applied: empty — see role file) |
 | `unverified` | 4 | +2 (BofA Campus Insight Forum, Macquarie Insight Days - both unreadable first-party, score 0) |
 | `applied` | 1 | (Jane Street Bridge, a notification signup) |
 

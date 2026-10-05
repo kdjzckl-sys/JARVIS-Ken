@@ -2,7 +2,7 @@
 employer: The Goldman Sachs Group, Inc.
 role: 2026 Emerging Leaders Series
 lane: s-and-t
-status: open
+status: closed
 term: Fall 2026 - Spring 2027 (exploratory series feeding Summer Analyst recruiting)
 class_years: "Verbatim from Goldman's own recruiting portal: \"Undergraduate and master's students graduating between December 2028 - June 2029.\" He is expected May 2029 - INSIDE the window. GPA: stated: none. Work authorization: stated: none."
 eligible: yes
@@ -350,3 +350,4 @@ it can be closed truthfully.**
 - 2026-10-01 — re-verified goldmansachs.com program page (HTTP 200): "Applications are open now and will close on Sunday, October 4 at 11:59pm ET" / "Undergraduate and master's students graduating between December 2028 - June 2029". Unchanged. 3 days.
 - 2026-10-02 - Avature page re-verified first-party: "Applications are open now and will close on Sunday, October 4 at 11:59pm ET." Unchanged. (goldmansachs.com program page 403s to WebFetch; Avature is the source.)
 - 2026-10-04 - sweep flagged the Avature apply URL as 404. Re-checked: Avature returns HTTP 404 *status* but serves the candidate-portal shell (session-gated page, same behaviour as a logged-out user), and the goldmansachs.com program page (HTTP 200 to curl, raw HTML) still reads verbatim "Applications are open now and will close on Sunday, October 4 at 11:59pm ET" / "Undergraduate and master's students graduating between December 2028 - June 2029", with the Apply Now button still pointing at projectId=26455. Not demoted. Closes TONIGHT (0 days). If the link fails in a real browser, use the Apply Now button on the program page.
+- 2026-10-05 — **DEADLINE PASSED. `applied:` is empty — hunter cannot confirm submission.** Deadline was 2026-10-04 11:59pm ET; today is 2026-10-05. Status updated `open → closed`. If Kenneth submitted and didn't log it, he should set `applied: 2026-10-04` manually — that is the only thing that changes this record. If not submitted, this is an unactioned expiry. **The next Goldman S&T entry point is the Summer 2028 SA cycle; prep path is the DB info session (extro + pirate warmth) now that this window has closed.**
