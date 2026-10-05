@@ -1393,3 +1393,5 @@ Blue Wolf, Stone-Goff, Atlantic Westchester, The Agency Rutherford, O'Neill Logi
 
 1. **EFK Group** (10-04, Kenneth via JARVIS) — fragment: "pushed to Mon 2026-10-05 AM. Lead with the design-partner install offer (fixed-scope install + monthly run fee, reduced price for an ROI case study)." Kenneth changed the pitch angle and deferred the call. next_touch updated to 2026-10-05.
 2. **Brown Harris Stevens NJ - Hoboken** (10-04, Kenneth via JARVIS) — fragment: "pushed to Mon 2026-10-05 AM. Call back and ask for Maria directly." Contact shifted away from Richard Woodhold to Maria (the original target). next_touch updated to 2026-10-05.
+- 2026-10-05 11:13 | [Context from JARVIS/wiki/raw/agents/chairman/2026-10-05-executive-brief.md]
+--- | slug: context-from-jarviswikirawagentschairman2026-10
