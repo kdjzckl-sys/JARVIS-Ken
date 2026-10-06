@@ -153,8 +153,8 @@ async function shot(pg, html, out, transparent = false) {
 const browser = await chromium.launch();
 const pg = await browser.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: 1 });
 const CARDS = path.join(ROOT, 'cards_v5'), SEQ = path.join(ROOT, 'seq_v5');
-for (const d of [CARDS, SEQ]) fs.mkdirSync(d, { recursive: true });
-for (let f = 180; f <= 209; f++) await shot(pg, page(handoff(f), 'transparent'), path.join(SEQ, `f${String(f).padStart(4, '0')}.png`), true);
+for (const d of [CARDS, SEQ, SEQ + '_handoff']) fs.mkdirSync(d, { recursive: true });
+for (let f = 180; f <= 209; f++) await shot(pg, page(handoff(f), 'transparent'), path.join(SEQ + '_handoff', `f${String(f).padStart(4, '0')}.png`), true);
 for (let f = 210; f <= 359; f++) await shot(pg, frame(f), path.join(SEQ, `f${String(f).padStart(4, '0')}.png`));
 for (const f of [210, 228, 240, 359]) fs.copyFileSync(path.join(SEQ, `f${String(f).padStart(4, '0')}.png`), path.join(CARDS, `F${f}.png`));
 fs.rmSync(path.join(HERE, '_render_v5.html'), { force: true });
