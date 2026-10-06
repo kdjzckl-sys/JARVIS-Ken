@@ -4,6 +4,15 @@
 
 **Two cuts, same skeleton.** The **real-athlete cut** is Kenneth's: he sources the clips and drops them into `slots.md`. The **FALLBACK cut** is built entirely from licensed stock and is already assembled here, in case Rights Manager mutes or removes the real one. Timing, treatment, title, SFX, cards, morph and end card are shared, so swapping one for the other is a V1-track swap, not a rebuild. **Nothing here has been posted, and no agent posts.**
 
+## REAL-athlete cut v2: editorial (2026-10-06, the current default)
+
+- **`preview/REAL-athlete_cut_v2-editorial_1080x1920_30fps.mp4`**: 12.000s, 360 frames, SFX stem only. Same grid, holds, crops and SFX as v1.
+- **Grade:** no duotone. It's natural and desaturated (saturation 0.20) with lifted blacks (curves 0→0.075), gentle contrast (0.90), slightly cool balance, and lighter grain (luma 7 vs 16). No vignette. Script: `build/real_v2.py`; holds in `frames_real_v2/`.
+- **Type:** "Chasing Greatness" and "Chase / your **own** / greatness" are set in **Inter Tight Italic** (a true italic; OFL font at `build/fonts/`). Sentence case, dead centre on both axes, 760px measure. The two cards are the same size. "own" gets its accent from weight (560 to 900 at F225), not colour. The title is white over footage, then flips to ink at the F195 drop to paper. Michroma survives only inside the logo wordmark, and it isn't slanted.
+- **Light end card + morph:** #F4F3F0 paper, black figure and ALT. EGO, grey tagline, black www.alt-ego.org (`cards_v2/endcard_LIGHT_*`, `cards_v2/morph_bolt-to-black-figure_F285-299_15f_LIGHT.mp4`). The dark variant is kept at `cards_v2/endcard_DARK_final.png`. Cover: `cover/cover_F180_freeze_chasing-greatness_REAL_v2.png`.
+- Rebuild: `python build/real_v2.py && FREEZE_STILL=<abs>/frames_real_v2/sprint/hold_12.png node build/cards_v2.mjs && bash build/assemble_real_v2.sh`.
+- Fixes in both v1 and v2 (v1 re-rendered): the mouse pointer parked on the MJ doc (screen ~898,644) is painted out with `delogo`. Tighter crops keep the "4 Gold Medal Points" bug, the courtside scoreboard and the Bolt wind gauge out of frame.
+
 ## REAL-athlete cut (2026-10-06, from Kenneth's own screen recording)
 
 - **`preview/REAL-athlete_cut_SFX-baked_1080x1920_30fps.mp4`**: 12.000s, 360 frames, 1080x1920 @30fps, H.264 + AAC. The audio is the SFX stem only: the recording's own audio isn't in it, and there's no music bed (Kenneth adds the trymira_ audio in the IG app, drop on 7.00s).
