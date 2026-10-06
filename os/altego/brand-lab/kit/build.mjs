@@ -38,6 +38,8 @@ const FONT = pathToFileURL(path.join(BRAND, 'source')).href;
 const BASE_CSS = `
 @font-face{font-family:'Inter Tight';font-weight:400;src:url('${FONT}/InterTight-400.ttf')}
 @font-face{font-family:'Inter Tight';font-weight:500;src:url('${FONT}/InterTight-500.ttf')}
+@font-face{font-family:'Michroma';font-weight:400;src:url('${FONT}/Michroma-Regular.ttf')}
+.wm{font-family:'Michroma',sans-serif;font-weight:400;letter-spacing:.16em}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:'Inter Tight',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 .glow{background:radial-gradient(60% 60% at 50% 45%,rgba(157,127,255,.32),rgba(111,226,255,.10) 55%,transparent 75%),${C.ink}}
@@ -93,7 +95,7 @@ SOCIAL.push({ name: 'linkedin-banner-1584x396', w: 1584, h: 396, html: page(`
 SOCIAL.push({ name: 'x-header-1500x500', w: 1500, h: 500, html: page(`
 <div style="width:1500px;height:500px;${glowWide};display:flex;align-items:center;justify-content:center;gap:90px">
   <div style="width:240px">${svg('mark', { style: 'width:100%' })}</div>
-  <div style="color:${C.paper}"><div style="font-size:64px;font-weight:500;letter-spacing:.3em">ALT. EGO</div>
+  <div style="color:${C.paper}"><div class="wm" style="font-size:52px">ALT. EGO</div>
   <div style="margin-top:16px;font-size:22px;letter-spacing:.42em;color:${C.gold}">CHASING GREATNESS</div></div>
 </div>`) });
 SOCIAL.push({ name: 'ig-story-beta-1080x1920', w: 1080, h: 1920, html: page(`

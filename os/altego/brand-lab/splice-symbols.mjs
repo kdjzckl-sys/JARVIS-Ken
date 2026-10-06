@@ -11,7 +11,7 @@ const ratio = vb => { const [, , w, h] = vb.split(/\s+/); return `${w} / ${h}`; 
 for (const file of ['index.html', 'alt-ego-app.html']) {
   const f = path.join(ROOT, file); let s = fs.readFileSync(f, 'utf8'); const before = s;
   for (const [id, { vb, inner }] of Object.entries(SYM)) {
-    const re = new RegExp(`<symbol id="${id}" viewBox="([^"]+)">[\s\S]*?</symbol>`);
+    const re = new RegExp(String.raw`<symbol id="${id}" viewBox="([^"]+)">[\s\S]*?</symbol>`);
     const m = s.match(re); if (!m) throw new Error(`${file}: no <symbol id="${id}">`);
     const oldVb = m[1];
     s = s.replace(re, `<symbol id="${id}" viewBox="${vb}">${inner}</symbol>`);
