@@ -120,8 +120,20 @@ async function shot(pg, html, out, transparent = false) {
 
 const browser = await chromium.launch();
 const pg = await browser.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: 1 });
-const CARDS = path.join(ROOT, 'cards'), SEQ = path.join(ROOT, 'seq'), COVER = path.join(ROOT, 'cover');
+// VARIANT=real: only re-render what depends on the freeze still (morph frames F285-F299 + cover) into
+// seq_real/ and cover/..._REAL.png, so the stock fallback's files are never overwritten.
+const REAL = process.env.VARIANT === 'real';
+const CARDS = path.join(ROOT, 'cards'), SEQ = path.join(ROOT, REAL ? 'seq_real' : 'seq'), COVER = path.join(ROOT, 'cover');
 for (const d of [CARDS, SEQ, COVER]) fs.mkdirSync(d, { recursive: true });
+if (REAL) {
+  for (let f = 285; f <= 299; f++) await shot(pg, frame(f), path.join(SEQ, `f${String(f).padStart(4, '0')}.png`));
+  await shot(pg, page(`<img src="${FREEZE}" style="position:absolute;inset:0;width:${W}px;height:${H}px">
+    <div style="position:absolute;inset:0;background:rgba(6,7,11,.40)"></div>${headline(['CHASING', 'GREATNESS'], 960)}`, C.bg),
+    path.join(COVER, 'cover_F180_freeze_chasing-greatness_REAL.png'));
+  await browser.close();
+  console.log('real variant: seq_real F285-F299 + REAL cover written');
+  process.exit(0);
+}
 
 // 1. CHASING GREATNESS overlay (transparent) + a preview on ink
 await shot(pg, page(headline(['CHASING', 'GREATNESS'], 960), 'transparent'), path.join(CARDS, 'title_chasing-greatness_overlay.png'), true);
