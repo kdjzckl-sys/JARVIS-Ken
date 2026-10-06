@@ -2,7 +2,7 @@
 employer: Munich Reinsurance America, Inc. (Munich Re US)
 role: Summer Leadership Development Re/Insurance Internship - Underwriting
 lane: fit-other
-status: open
+status: closed
 term: Summer 2027 (12 weeks, starts May)
 class_years: "\"only open to students who are in their junior year of an undergraduate program or in their first year of a graduate degree program\" · \"GPA 3.25 and above\" · \"Applicants should be rising seniors\""
 eligible: no                      # KENNETH OVERRIDE 2026-09-03 — applying regardless of the stated class-year window
@@ -144,6 +144,7 @@ answer truthfully).
 **Time to submit: ~15 minutes.**
 
 ## Log
+- 2026-10-05 — Sweep URL drift FAIL 404 re-verified with a browser UA: the requisition URL returns 404 (the program page returns 200 and still says "Recruitment timeline: between August and November", but the underwriting req itself is gone). Status open -> closed. Score was 28 anyway (below the kill line); not re-sourced.
 
 - 2026-09-03 — Sourced from the LinkedIn saved-jobs triage (Tier-1 gap #7). First-party: the
   requisition page (HTTP 200, `datePosted` 2026-08-11, Job ID 13954, full text extracted) and the

@@ -206,6 +206,7 @@ after this deadline and a week after the programme itself ends.
    against finals **before** you apply, not after.
 
 ## Log
+- 2026-10-05 — Re-verified Workday CXS: canApply true; body "The deadline to apply is 11:59PM EST on Friday, October 9". 4 days.
 - 2026-08-31 — **Sourced first-party from Blackstone's own Workday campus board (req 45140),
   posted TODAY.** Scored **86**. Eligibility quoted verbatim from two separate fields on the
   page, both of which independently clear him — the word *"sophomores"* and the graduation

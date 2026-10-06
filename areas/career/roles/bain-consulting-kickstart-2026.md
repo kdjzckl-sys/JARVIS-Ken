@@ -189,6 +189,7 @@ If the portal asks for a short background summary rather than a file. All from t
 **Fourth in the live queue as of 2026-09-29**, closes **2026-10-05**, one day after Goldman. ~10 minutes.
 
 ## Log
+- 2026-10-05 — Re-verified first-party on bain.com: "Submit your application by Monday, October 5th at 11:59pm PST" (= 02:59 ET 10-06). Kept at the top of the queue flagged TONIGHT. cv REVIEW (MASTER vs FINANCE) still held on purpose; reason in frontmatter.
 - 2026-09-08 — Sourced. Scored **64**, parked at `watch` because the 2025 cycle had closed and the
   2026 cycle had not opened: *"Applications for our 2025 program are now closed. Check back later
   this year for more information on our 2026 Consulting Kickstart program."* Flagged as **the

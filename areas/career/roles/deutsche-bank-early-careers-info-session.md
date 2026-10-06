@@ -139,6 +139,7 @@ because both answers are things this board currently cannot resolve from any pub
 no transcript, no portfolio link. **This is a two-minute form with zero blockers.**
 
 ## Log
+- 2026-10-05 — Re-verified: DB events feed still carries the 10-08 session (uTnVHqbf3dEnDrzaHzD28A); register by 10-07 11:59pm EST. 2 days.
 - 2026-09-07 — Sourced first-party from DB's own events feed. Found while re-verifying the
   Insight Series after the sweep's `REFUSED_SSRF`. **The 09-06 queue carried this registration
   link with no deadline recorded**; its actual registration deadline is tonight. Scored 74,

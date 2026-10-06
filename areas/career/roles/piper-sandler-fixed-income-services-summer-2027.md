@@ -2,7 +2,7 @@
 employer: "Piper Sandler"
 role: "2027 Summer Internship Program - Fixed Income Services"
 lane: "s-and-t"
-status: "open"
+status: "watch"
 term: "Summer 2027 (10 weeks)"
 class_years: "\"This internship opportunity is open to rising juniors & rising seniors who have a GPA of 3.0 or above\""
 eligible: "unclear"
@@ -40,4 +40,5 @@ none in CRM.
 None — open; no packet this pass (OUTCRY insight sweep, packets not requested).
 
 ## Log
+- 2026-10-05 — status open -> watch: score 55 sits in the 40-69 watch band per ROLE-SPEC. Closes tomorrow (2026-10-06); no packet. The equities req (83) is the Piper application this cycle.
 - 2026-10-05 — Sourced in OUTCRY-requested bank insight-program sweep. Verified first-party (Workday startDate 2026-10-05, endDate 2026-10-06, posted today). The end date is the posting field, not body text. Watch-level score, so no packet.

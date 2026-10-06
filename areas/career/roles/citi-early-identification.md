@@ -22,7 +22,7 @@ packet: none
 cv_variant: "S&T"
 sourced: 2026-08-17
 applied: ""
-revisit: "2026-10-07"
+revisit: 2026-10-06
 ---
 
 # Citi — Early Identification
@@ -123,6 +123,7 @@ would be re-verified and rewritten in November against a requisition that does n
 whether Markets is one of the offered lines of business, and (c) the close date. Then packet it.
 
 ## Log
+- 2026-10-05 — Re-checked Citi Workday ("Early ID" search, CXS API): still ONLY req 26999868 (IB, SF Healthcare). The Markets-track req has NOT posted. No packet, on purpose: the 2-application cap means the wrong req burns a slot. Blocker = Markets req not live. Closes 2026-10-23 (18 days). Re-check daily.
 - 2026-08-31 - **Referral path RE-CHECKED against the live CRM (now 147 files, up from 121)
   and it HOLDS: `areas/network/contacts/dirk-willer.md`, MD and Global Head of Macro Strategy,
   Citigroup Global Markets Inc.** Same-employer, regulator-verified (FINRA CRD 5030637, Active,

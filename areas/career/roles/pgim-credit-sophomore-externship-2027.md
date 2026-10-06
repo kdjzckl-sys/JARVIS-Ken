@@ -8,7 +8,7 @@ class_years: "Verbatim: \"Candidates must be enrolled in an accredited bachelor'
 eligible: yes
 location: Newark, NJ — "Prudential Headquarters, Newark, NJ". Travel and lodging provided.
 opens: 2026-08-31
-closes: 2026-10-19
+closes: 2026-10-21
 date_confidence: stated
 score: 87
 score_note: "Eligibility 35/35 — the graduation window ends at MAY 2029, his exact month, and the programme is titled 'Sophomore'; the GPA floor is 3.0 against his 3.9 and he holds US work authorization. Career vector 18/20 — PGIM is asset management, which the compass names explicitly, and the Portfolio Analysis Group's own description has it working 'closely with Senior Analysts, Portfolio Managers, Traders, Risk Managers, the Quantitative Team'. Edge fit 14/25 — selection runs on stated interest plus a RECORDED VIDEO interview, which rewards someone who can talk, but does not select for founders. Timing 10/10, logistics 10/10 (Newark is ~20 minutes from Hoboken; travel and lodging paid anyway). TIED WITH GOLDMAN AT 87 — see the tiebreak note in the body; it is not a rounding artifact."
@@ -289,6 +289,7 @@ rejected as unsupported.** The gap is addressed in the video answers, where it i
 the reason he is applying rather than as experience he already has.
 
 ## Log
+- 2026-10-05 — DEADLINE MOVED: Workday CXS endDate now 2026-10-21 (was 2026-10-19 on 10-04), canApply true. The posting body states no deadline, so the field is the only date. closes updated. Still deferred above the cap (16 days).
 - 2026-09-08 — **Sourced and verified first-party via Prudential's own Workday ATS.** WebFetch
   returned an empty JS shell on the human-facing Workday URL; **the public `wday/cxs` JSON endpoint
   returned the full requisition (HTTP 200, 12,490 bytes)** including `canApply: true`, `endDate:

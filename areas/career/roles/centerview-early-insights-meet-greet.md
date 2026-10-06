@@ -18,7 +18,7 @@ lead_urls:
   - https://careerdevelopment.princeton.edu/events/centerview-partners-early-insights-meet-greet
 crm_link: ""
 packet: none
-cv_variant: "IB"
+cv_variant: "IB"   # DELIBERATE DIVERGENCE from profile.yml resume.variants[s-and-t]=S&T. Centerview is an M&A advisory firm with no S&T business; the IB page is the correct reader.
 ats: ""
 reviewed: ""
 sourced: 2026-10-05
@@ -40,4 +40,5 @@ none in CRM.
 None — unverified; no packet this pass (OUTCRY insight sweep, packets not requested).
 
 ## Log
+- 2026-10-05 — cv_route REVIEW resolved by justification, not by change: Centerview Partners is an independent M&A/restructuring advisory firm with no sales and trading desk, so the IB page is right and the lane label (s-and-t) is the coarse one. Still unverified, score 0.
 - 2026-10-05 — Sourced in OUTCRY-requested bank insight-program sweep. Unverified: the first-party page 403s and no ATS was found.

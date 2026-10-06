@@ -5,8 +5,8 @@ lane: s-and-t
 role_status: open
 eligible: yes
 score: 87
-closes: 2026-10-19
-days_left: 14
+closes: 2026-10-21
+days_left: 16
 apply_url: https://pru.wd5.myworkdayjobs.com/Careers/job/Newark-NJ-USA/PGIM--2027-Public-and-Private-Credit--Sophomore-Externship-Program_R-124932-2
 cv_variant: "BUYSIDE-SELLSIDE"
 cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - BUYSIDE-SELLSIDE.pdf"

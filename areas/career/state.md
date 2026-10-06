@@ -5,10 +5,10 @@ last_pass: 2026-10-05
 last_verified: 2026-10-05
 next_pass: 2026-10-06
 board_status: live
-roles_total: 138
+roles_total: 153
 queue_live: 5
-queue_method: bin/career/queue_query.py --check PASS 2026-10-02; bin/career/undated.py --check PASS (19 roles).
-sweep_status: 2026-10-04 15:55 sweep read first (fresh, dated today). 1 net-new = Stripe Data Analyst gh 8194291, ALREADY on board as watch (class-blocked). Drift - Goldman Avature 404 = logged-out portal status, program page still says closes 10-04 11:59pm ET, NOT demoted; Future Founders 403 = bot wall, 200 with browser UA, still watch. All 6 dated open roles re-verified first-party, unchanged. 2 leads filed unverified (BofA, Macquarie). 0 packets built.
+queue_method: bin/career/queue_query.py --check PASS 2026-10-05 (manifest = top-5 query); bin/career/undated.py --check PASS (19 roles).
+sweep_status: 2026-10-05 16:56 sweep read first. 1 net-new = Figma PhD Intern AI Applied Scientist (2027), killed (PhD-only). Drift - Future Founders 403 = bot wall (200 with browser UA), stays watch; Munich Re 404 re-verified, req gone, closed. cv REVIEW Bain (MASTER, held) and Centerview (IB, justified - no S&T desk) both resolved in-file. PGIM Credit Workday endDate moved 10-19 -> 10-21. 4 packets built + reviewed.
 ---
 
 # Career - opportunity board
@@ -19,13 +19,13 @@ Hunter owns openings. Extro owns people. `belfort` owns interview prep once some
 
 # 0. THE ONLY NUMBER THAT MATTERS: **0 SUBMITTED**
 
-**31 packets in review (drafts.py 2026-10-04) - 0 approved - 0 submitted - 19 passes.**
+**Bain closes TONIGHT (11:59pm PST = 02:59 ET 10-06), ~10 min. Deutsche Bank by 10-07 (~2 min). Blackstone and Piper Sandler
+Equity S&T both 10-09. NEA 10-16.** Five live items, ~2 hours of submit work in total.
 
-**Goldman closed 2026-10-04 11:59pm ET — applied status UNKNOWN. Did you submit?** If yes, set `applied: 2026-10-04` in the role file. If no, it's expired. **Bain closes TONIGHT 2026-10-05 11:59pm PST (~10 min, account creation is the real cost). Deutsche Bank register by 2026-10-07 (~2 min). Blackstone 10-09, NEA 10-16.** Four live items. PGIM Credit (87, 10-19) enters as slot 5 once its reviewer pass runs.
+**Piper Sandler is the find of the week:** a real Summer 2027 equities desk internship open to "sophomores & higher". Packet
+built and reviewed tonight. If one thing gets submitted this week, make it this one.
 
-> **Point72's case competition closed 2026-10-01 with `applied:` empty.** That is the eleventh
-> unactioned expiry unless Kenneth registered a team. The board is not short of packets. It is short
-> of submit clicks.
+Goldman closed 10-04 with `applied:` empty. Point72 (10-01), Amex (09-30), NY Fed (09-28) also still read `applied:` empty.
 
 ---
 
@@ -33,58 +33,48 @@ Hunter owns openings. Extro owns people. `belfort` owns interview prep once some
 
 | Status | Count | Change today |
 |---|---|---|
-| Live queue (dated, <=5) | **4** | Goldman expired (10-04 deadline passed, applied: unknown); PGIM Credit next in but needs reviewer pass before entering slot 5 |
-| `open` | **35** | -1 Goldman → closed |
-| Deferred, dated, above cap | **4** | PGIM Credit 10-19 (next in — reviewer pass required first), Evercore x2 11-15, Kleiner Perkins 2027-01-31 |
-| `watch` | **48** | - |
-| `killed` | **26** | - |
-| `closed` | **22** | +1 Goldman (deadline 10-04 passed, applied: empty — see role file) |
-| `unverified` | 4 | +2 (BofA Campus Insight Forum, Macquarie Insight Days - both unreadable first-party, score 0) |
+| Live queue (dated, <=5) | **5** | +Piper Sandler Equity S&T (83, 10-09) into slot 4 |
+| `open` | **38** | +5 OUTCRY sweep finds (Piper Eq, HL, Moelis LDP, William Blair, Citi Early ID live); -2 demoted to watch (Piper FI 55, Scotiabank 68); -1 Munich Re closed |
+| Deferred, dated, above cap | **8** | William Blair 10-18, HL 10-19, PGIM 10-21 (moved), Moelis 10-22, Citi 10-23 (no packet, blocked), Evercore x2 11-15, KP 2027-01-31 |
+| `watch` | **57** | +2 demotions, + OUTCRY sweep watch items |
+| `killed` | **28** | +1 Figma PhD (PhD-only) |
+| `closed` | **25** | +1 Munich Re (req 404) |
+| `unverified` | 4 | - |
 | `applied` | 1 | (Jane Street Bridge, a notification signup) |
 
-**134 role files. 1 net-new this pass (sweep lead, watch, not packet-eligible).**
+**153 role files. 1 net-new this pass (killed).** OUTCRY's sweep earlier today supplied the rest.
 
-## By lane, net of this pass (2026-10-04)
-- **s-and-t (sophomore wave):** swept the bulge brackets the board had never touched. BofA's Campus Insight Forum (Fall 2026)
-  exists on BofA's own domain, but the page will not render to an agent. A search snippet puts its deadline at 08-21, which
-  would mean it is already closed. Macquarie's 2026 Insight Days NY requisition 404s. Both are `unverified` with score 0.
-  Jefferies' Class of 2029 Global Markets Insight Day (the class-of-2028 edition closed 11-30-2025) has **no first-party
-  posting found yet**. Watch for it in November. Wells Fargo / UBS: nothing surfaced.
-- Every other lane: no change from 10-02 (below).
-- **s-and-t:** Nothing new. The live S&T work is Goldman (10-04), Deutsche Bank (10-07), and the undated
-  SIG/Garda/Lazard packets. PGIM Credit (87, 10-19) is the next seat into the queue. Citi, T. Rowe and
-  Verition are still `drafted-stale` (they cite the Stillman Exchange, which the attached page no longer carries).
-- **ai:** Point72/Cubist Micro-Intern (IAP) filed as **watch 46**: no class year, but CS/engineering-desirable,
-  "(IAP)" reads as MIT's January term (inference, not stated), and a January in-office stint fights the
-  spring term. **Kleiner Perkins Engineering Fellow (72) now has a packet**, gated on a Bay Area summer.
-- **pe-vc / founder-edge:** NEA (82, 10-16) enters the live queue. Thrive (84) and Two Sigma (80) revisit 10-08.
-- **sales / corp-dev:** no change. Bain is the only corp-dev-lane item live.
+## By lane, net of this pass (2026-10-05)
+- **s-and-t (the sophomore wave is the live window, and it is producing):** Piper Sandler Equity S&T (83, queue), Houlihan
+  Lokey Insight Day (82), Moelis LDP (82), William Blair Fast Track (77), Citi Early ID (79, Markets req not yet posted).
+  Four of these are IB-flavoured; only Piper and Citi Markets are on the compass line directly. That is honest: the
+  sophomore programmes that exist are mostly banking, and they still feed the 2028 SA cycle.
+- **ai:** nothing new. Figma's only new posting is PhD-only.
+- **pe-vc / founder-edge:** NEA (82, 10-16) in the queue. Thrive (84) and Two Sigma (80) revisit 10-08.
+- **sales / corp-dev:** no change. Bain is the only corp-dev item live, and it closes tonight.
 
 ---
 
 # 2. What this pass did
 
-- Read `leads/latest.md` first. 1 net-new lead (Cubist micro-intern, filed watch). URL drift: Point72 case comp
-  MOVED = posting removed after the 10-01 deadline, **closed**; Stripe Data Analyst MOVED = new listing URL,
-  apply_url updated, still class-blocked; Future Founders 403 = bot wall, 200 with a browser UA, still watch.
-- **Re-verified first-party, all unchanged:** Goldman (10-04, Avature), Bain (10-05), DB (10-07), Blackstone
-  (10-09, Workday CXS), NEA (10-16), PGIM Credit (10-19, Workday CXS).
-- **Packets:** Kleiner Perkins built (AI FOUNDER, ATS PASS 23.3%), fresh-context reviewer ran. No unsupported
-  numbers; two overreaches fixed ("eight systems for my own companies", "defended" Merck). The same
-  eight-systems overreach was in the **Blackstone** packet and is fixed there too.
-- Bain cv REVIEW (MASTER vs FINANCE) **held on purpose**, reason logged in the file: a consulting registration
-  whose free-text answer cites the Consult Your Community engagement MASTER carries.
-- `cv_route.py check`: 0 MISSING, 14 REVIEW (all deliberate). `claims`: 3 stale, all already `drafted-stale`.
-  `prose`: 0. `queue_query --check` PASS. `undated --check` PASS. `drafts.py`: 32 pending, 0 submitted.
+- Read `leads/latest.md` first (16:56). Figma PhD killed; Munich Re closed on a re-verified 404; Future Founders 403 is a bot
+  wall (200 with a browser UA), not demoted; Bain and Centerview cv REVIEWs justified in-file.
+- **Re-verified first-party:** Bain (10-05, bain.com), DB (10-07, events feed), Blackstone (10-09, Workday body), Piper Eq
+  (10-09, Workday CXS), William Blair (10-18, Greenhouse API), HL (10-19, Workday CXS), **PGIM Credit 10-19 -> 10-21
+  (Workday endDate moved)**, Moelis (10-22, tal.net), Citi (10-23; Markets req still not posted). NEA not readable to a plain
+  fetch today; 10-04 read stands.
+- **Packets built, ATS-gated and fresh-context reviewed, revised once:** Piper Sandler (S&T.pdf), William Blair (IB.pdf),
+  Houlihan Lokey (IB.pdf; the essay is deliberately his, per HL's no-AI request), Moelis (IB.pdf; reviewer blocked the first
+  draft at ~318 words and three unsupported sentences, ships at 296).
+- `cv_route.py check`: ok 40 / **0 MISSING** / 2 REVIEW (both deliberate). `claims`: 3 stale (Citi Markets SA, T. Rowe,
+  Verition - all already `drafted-stale`, Stillman citation). `prose`: 0. `queue_query --check` PASS. `undated --check` PASS.
 
 ---
 
 # Next pass - in priority order
 
-1. **Did Goldman get submitted?** It closes 10-04. Then Point72 / Amex / NY Fed `applied:` questions.
-2. **PGIM Credit enters the queue** when Goldman clears.
-3. **Kleiner Perkins:** Kenneth's Bay Area summer yes/no. No means kill.
-4. **Thrive (84) and Two Sigma (80):** revisit 10-08.
-5. Rebuild T. Rowe, Verition and Citi without the Stillman citation, but only once something in the queue
-   gets submitted. Building inventory while nothing ships is the failure mode.
-6. The undated `open` roles with no packet (`drafts.py` counts 6) stay unbuilt for the same reason.
+1. **Did Bain get submitted tonight?** Then Goldman / Point72 / Amex / NY Fed `applied:` questions.
+2. **Citi Early ID:** re-check Workday daily for the Markets-track req. Packet it the day it posts (closes 10-23).
+3. **William Blair** takes Bain's queue slot; **HL** takes DB's after 10-07.
+4. **Kleiner Perkins:** Bay Area summer yes/no. **Thrive (84) / Two Sigma (80):** revisit 10-08.
+5. Rebuild T. Rowe, Verition and Citi Markets SA without the Stillman citation only once something in the queue is submitted.

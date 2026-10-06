@@ -87,6 +87,7 @@ given. `closes` left empty.
 matches. No ask generated; extro is 23 drafts deep unsent.
 
 ## Log
+- 2026-10-05 — Sweep 403 = bot wall again. Plain fetch with a browser UA returns 200. Not demoted. Stays watch 63.
 - 2026-08-11 — **Sourced and verified first-party at `futurefounders.com/fellowship/`.**
   Eligibility quoted verbatim above, including the load-bearing clause **"School enrollment is
   not a factor in Fellowship eligibility."** Status quoted verbatim: *"Applications for the

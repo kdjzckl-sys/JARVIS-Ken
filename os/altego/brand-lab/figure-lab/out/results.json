@@ -1,0 +1,618 @@
+[
+ {
+  "id": "h8",
+  "name": "Scissor + athletic",
+  "note": "wider shoulders, tighter waist",
+  "o": {
+   "elbow": 9,
+   "legs": "scissor",
+   "shoulderHW": 11.4,
+   "waistHW": 6.4
+  },
+  "m": {
+   "id": "h8",
+   "handFlare": 2.5,
+   "handPx": 2.25,
+   "legSplit": 0.782608695652174,
+   "waistRatio": 0.6666666666666666,
+   "asym": 0.32755905511811023,
+   "comps32": 2,
+   "comps16": 6,
+   "ghost16": 0.25514927427829887,
+   "ghost32": 0.11304845134945034
+  },
+  "anatErr": 0.08862991774693041,
+  "anatomy": 0.8227401645061392,
+  "feat": {
+   "hands": 1,
+   "legs": 1,
+   "waist": 0.7407407407407408,
+   "joints": 1
+  },
+  "articulation": 0.9351851851851852,
+  "safety": 1,
+  "small": 0.6444309382247846,
+  "score": 84.41075904975457,
+  "flags": [],
+  "anat": {
+   "heads": 7.966833242864918,
+   "shoulders": 2.4107142857142847,
+   "waistToShoulder": 0.4740740740740741,
+   "legFrac": 0.48695101381376454,
+   "armFrac": 0.47231771618127644
+  }
+ },
+ {
+  "id": "h9",
+  "name": "Scissor + neck",
+  "note": "head joined, no float",
+  "o": {
+   "elbow": 9,
+   "legs": "scissor",
+   "head": "neck"
+  },
+  "m": {
+   "id": "h9",
+   "handFlare": 2.2,
+   "handPx": 1.5,
+   "legSplit": 0.782608695652174,
+   "waistRatio": 0.8181818181818182,
+   "asym": 0.3255086071987481,
+   "comps32": 1,
+   "comps16": 6,
+   "ghost16": 0.2607845425790723,
+   "ghost32": 0.12101476252045215
+  },
+  "anatErr": 0.03842084287118895,
+  "anatomy": 0.9231583142576221,
+  "feat": {
+   "hands": 1,
+   "legs": 1,
+   "waist": 0.4040404040404039,
+   "joints": 1
+  },
+  "articulation": 0.851010101010101,
+  "safety": 1,
+  "small": 0.5747138129068668,
+  "score": 82.23215671446576,
+  "flags": [],
+  "anat": {
+   "heads": 7.966833242864918,
+   "shoulders": 2.232142857142857,
+   "waistToShoulder": 0.5760000000000001,
+   "legFrac": 0.48695101381376454,
+   "armFrac": 0.47231771618127644
+  }
+ },
+ {
+  "id": "current",
+  "name": "Current (v0)",
+  "note": "blade arms, fused legs",
+  "m": {
+   "id": "current",
+   "handFlare": 1.4,
+   "handPx": 1,
+   "legSplit": 0.6666666666666666,
+   "waistRatio": 0.6206896551724138,
+   "asym": 0.3756756756756757,
+   "comps32": 2,
+   "comps16": 2,
+   "ghost16": 0.19658484794212372,
+   "ghost32": 0.0985722939467523
+  },
+  "anatErr": 0.0778322873985062,
+  "anatomy": 0.8443354252029875,
+  "feat": {
+   "hands": 0.4999999999999999,
+   "legs": 1,
+   "waist": 0.8429118773946359,
+   "joints": 0
+  },
+  "articulation": 0.585727969348659,
+  "safety": 1,
+  "small": 1,
+  "score": 81.60886455727776,
+  "flags": [
+   "no readable hands at 64px"
+  ],
+  "anat": {
+   "heads": 7.147540983606558,
+   "shoulders": 2.2540983606557377,
+   "waistToShoulder": 0.5054545454545455,
+   "legFrac": 0.41743119266055045,
+   "armFrac": 0.43233944954128445
+  }
+ },
+ {
+  "id": "h4",
+  "name": "Two legs + elbows",
+  "note": "soft elbow bend",
+  "o": {
+   "elbow": 9
+  },
+  "m": {
+   "id": "h4",
+   "handFlare": 2.2,
+   "handPx": 1.5,
+   "legSplit": 0.6521739130434783,
+   "waistRatio": 0.8181818181818182,
+   "asym": 0.15646258503401356,
+   "comps32": 2,
+   "comps16": 5,
+   "ghost16": 0.23747003495647231,
+   "ghost32": 0.1254607377293128
+  },
+  "anatErr": 0.03842084287118895,
+  "anatomy": 0.9231583142576221,
+  "feat": {
+   "hands": 1,
+   "legs": 1,
+   "waist": 0.4040404040404039,
+   "joints": 0.5
+  },
+  "articulation": 0.726010101010101,
+  "safety": 1,
+  "small": 0.6611269692517935,
+  "score": 80.01748562308893,
+  "flags": [],
+  "anat": {
+   "heads": 7.966833242864918,
+   "shoulders": 2.232142857142857,
+   "waistToShoulder": 0.5760000000000001,
+   "legFrac": 0.48695101381376454,
+   "armFrac": 0.47231771618127644
+  }
+ },
+ {
+  "id": "h13",
+  "name": "Swept + athletic",
+  "note": "arc + wider shoulders, tighter waist",
+  "o": {
+   "elbow": 9,
+   "bow": 9,
+   "shoulderHW": 11.4,
+   "waistHW": 6.4
+  },
+  "m": {
+   "id": "h13",
+   "handFlare": 2.5,
+   "handPx": 2.25,
+   "legSplit": 0.43478260869565216,
+   "waistRatio": 0.6666666666666666,
+   "asym": 0.37481698389458273,
+   "comps32": 2,
+   "comps16": 5,
+   "ghost16": 0.23965166658934914,
+   "ghost32": 0.10937631127349694
+  },
+  "anatErr": 0.08862988000554128,
+  "anatomy": 0.8227402399889174,
+  "feat": {
+   "hands": 1,
+   "legs": 0.7246376811594203,
+   "waist": 0.7407407407407408,
+   "joints": 0.5
+  },
+  "articulation": 0.7413446054750403,
+  "safety": 1,
+  "small": 0.7376667072795446,
+  "score": 79.95723487333795,
+  "flags": [],
+  "anat": {
+   "heads": 7.96683180575172,
+   "shoulders": 2.4107142857142843,
+   "waistToShoulder": 0.4740740740740741,
+   "legFrac": 0.4869509212663771,
+   "armFrac": 0.47231780138127066
+  }
+ },
+ {
+  "id": "h14",
+  "name": "Swept + neck",
+  "note": "arc, head joined",
+  "o": {
+   "elbow": 9,
+   "bow": 9,
+   "head": "neck"
+  },
+  "m": {
+   "id": "h14",
+   "handFlare": 2.2,
+   "handPx": 1.5,
+   "legSplit": 0.43478260869565216,
+   "waistRatio": 0.8181818181818182,
+   "asym": 0.37554585152838427,
+   "comps32": 1,
+   "comps16": 5,
+   "ghost16": 0.24533393705629664,
+   "ghost32": 0.11289919284638295
+  },
+  "anatErr": 0.03842080512979975,
+  "anatomy": 0.9231583897404005,
+  "feat": {
+   "hands": 1,
+   "legs": 0.7246376811594203,
+   "waist": 0.4040404040404039,
+   "joints": 0.5
+  },
+  "articulation": 0.6571695212999561,
+  "safety": 1,
+  "small": 0.6917261356735769,
+  "score": 78.3730463808479,
+  "flags": [],
+  "anat": {
+   "heads": 7.96683180575172,
+   "shoulders": 2.2321428571428563,
+   "waistToShoulder": 0.5760000000000001,
+   "legFrac": 0.4869509212663771,
+   "armFrac": 0.4723178013812706
+  }
+ },
+ {
+  "id": "h5",
+  "name": "Scissor kick",
+  "note": "one knee bent: the leap",
+  "o": {
+   "elbow": 9,
+   "legs": "scissor"
+  },
+  "m": {
+   "id": "h5",
+   "handFlare": 2.2,
+   "handPx": 1.5,
+   "legSplit": 0.782608695652174,
+   "waistRatio": 0.8181818181818182,
+   "asym": 0.3232963549920761,
+   "comps32": 2,
+   "comps16": 6,
+   "ghost16": 0.2958483585055716,
+   "ghost32": 0.12834946621315832
+  },
+  "anatErr": 0.03842084287118895,
+  "anatomy": 0.9231583142576221,
+  "feat": {
+   "hands": 1,
+   "legs": 1,
+   "waist": 0.4040404040404039,
+   "joints": 1
+  },
+  "articulation": 0.851010101010101,
+  "safety": 1,
+  "small": 0.3690236098826035,
+  "score": 77.08990163885917,
+  "flags": [],
+  "anat": {
+   "heads": 7.966833242864918,
+   "shoulders": 2.232142857142857,
+   "waistToShoulder": 0.5760000000000001,
+   "legFrac": 0.48695101381376454,
+   "armFrac": 0.47231771618127644
+  }
+ },
+ {
+  "id": "h11",
+  "name": "Two legs + high arms",
+  "note": "arms 32°, legs together",
+  "o": {
+   "elbow": 9,
+   "armDeg": 32
+  },
+  "m": {
+   "id": "h11",
+   "handFlare": 1.8333333333333333,
+   "handPx": 1.25,
+   "legSplit": 0.6190476190476191,
+   "waistRatio": 0.8,
+   "asym": 0.14682539682539686,
+   "comps32": 2,
+   "comps16": 4,
+   "ghost16": 0.2504331638782744,
+   "ghost32": 0.1422753565664138
+  },
+  "anatErr": 0.04082927799836383,
+  "anatomy": 0.9183414440032723,
+  "feat": {
+   "hands": 1,
+   "legs": 1,
+   "waist": 0.4444444444444443,
+   "joints": 0.5
+  },
+  "articulation": 0.736111111111111,
+  "safety": 1,
+  "small": 0.5089122744352677,
+  "score": 76.44523184985238,
+  "flags": [],
+  "anat": {
+   "heads": 8.583355695990774,
+   "shoulders": 2.2321428571428568,
+   "waistToShoulder": 0.5760000000000001,
+   "legFrac": 0.4519744563667961,
+   "armFrac": 0.43839223442932035
+  }
+ },
+ {
+  "id": "h10",
+  "name": "Split + neck",
+  "note": "head joined",
+  "o": {
+   "elbow": 9,
+   "legs": "split",
+   "head": "neck"
+  },
+  "m": {
+   "id": "h10",
+   "handFlare": 2.5,
+   "handPx": 2.25,
+   "legSplit": 1,
+   "waistRatio": 0.8181818181818182,
+   "asym": 0.20127795527156545,
+   "comps32": 1,
+   "comps16": 5,
+   "ghost16": 0.31987508636321843,
+   "ghost32": 0.11886891910307461
+  },
+  "anatErr": 0.037248460112464264,
+  "anatomy": 0.9255030797750715,
+  "feat": {
+   "hands": 1,
+   "legs": 1,
+   "waist": 0.4040404040404039,
+   "joints": 0.75
+  },
+  "articulation": 0.788510101010101,
+  "safety": 1,
+  "small": 0.3064290774555739,
+  "score": 73.39615746611967,
+  "flags": [],
+  "anat": {
+   "heads": 7.9221957203912545,
+   "shoulders": 2.2321428571428577,
+   "waistToShoulder": 0.5760000000000001,
+   "legFrac": 0.48406024508508594,
+   "armFrac": 0.4749789850283065
+  }
+ },
+ {
+  "id": "h12",
+  "name": "Swept legs",
+  "note": "legs together, swept into an arc",
+  "o": {
+   "elbow": 9,
+   "bow": 9
+  },
+  "m": {
+   "id": "h12",
+   "handFlare": 2.2,
+   "handPx": 1.5,
+   "legSplit": 0.43478260869565216,
+   "waistRatio": 0.8181818181818182,
+   "asym": 0.374079528718704,
+   "comps32": 2,
+   "comps16": 5,
+   "ghost16": 0.2794318230180633,
+   "ghost32": 0.11998765493896574
+  },
+  "anatErr": 0.03842080512979975,
+  "anatomy": 0.9231583897404005,
+  "feat": {
+   "hands": 1,
+   "legs": 0.7246376811594203,
+   "waist": 0.4040404040404039,
+   "joints": 0.5
+  },
+  "articulation": 0.6571695212999561,
+  "safety": 1,
+  "small": 0.49194089455923967,
+  "score": 73.37841535298946,
+  "flags": [],
+  "anat": {
+   "heads": 7.96683180575172,
+   "shoulders": 2.2321428571428563,
+   "waistToShoulder": 0.5760000000000001,
+   "legFrac": 0.4869509212663771,
+   "armFrac": 0.4723178013812706
+  }
+ },
+ {
+  "id": "h6",
+  "name": "Split",
+  "note": "legs in an inverted V",
+  "o": {
+   "elbow": 9,
+   "legs": "split"
+  },
+  "m": {
+   "id": "h6",
+   "handFlare": 2.5,
+   "handPx": 2.25,
+   "legSplit": 1,
+   "waistRatio": 0.8181818181818182,
+   "asym": 0.20322580645161292,
+   "comps32": 2,
+   "comps16": 5,
+   "ghost16": 0.3232642044514256,
+   "ghost32": 0.12374713217053744
+  },
+  "anatErr": 0.037248460112464264,
+  "anatomy": 0.9255030797750715,
+  "feat": {
+   "hands": 1,
+   "legs": 1,
+   "waist": 0.4040404040404039,
+   "joints": 0.75
+  },
+  "articulation": 0.788510101010101,
+  "safety": 1,
+  "small": 0.2640295090294078,
+  "score": 72.33616825546551,
+  "flags": [],
+  "anat": {
+   "heads": 7.9221957203912545,
+   "shoulders": 2.2321428571428577,
+   "waistToShoulder": 0.5760000000000001,
+   "legFrac": 0.48406024508508594,
+   "armFrac": 0.4749789850283065
+  }
+ },
+ {
+  "id": "h3",
+  "name": "Two legs",
+  "note": "hands, V-torso, legs together",
+  "o": {},
+  "m": {
+   "id": "h3",
+   "handFlare": 2.8,
+   "handPx": 2.25,
+   "legSplit": 0.6521739130434783,
+   "waistRatio": 0.8181818181818182,
+   "asym": 0.14851485148514854,
+   "comps32": 2,
+   "comps16": 3,
+   "ghost16": 0.25412276898188874,
+   "ghost32": 0.13667584582312967
+  },
+  "anatErr": 0.04109570771197062,
+  "anatomy": 0.9178085845760587,
+  "feat": {
+   "hands": 1,
+   "legs": 1,
+   "waist": 0.4040404040404039,
+   "joints": 0
+  },
+  "articulation": 0.601010101010101,
+  "safety": 1,
+  "small": 0.5216801705074069,
+  "score": 72.02257241244018,
+  "flags": [],
+  "anat": {
+   "heads": 7.897314667355416,
+   "shoulders": 2.2321428571428554,
+   "waistToShoulder": 0.5760000000000001,
+   "legFrac": 0.49123755199150393,
+   "armFrac": 0.47813635053429737
+  }
+ },
+ {
+  "id": "h1",
+  "name": "Hands",
+  "note": "open hands + thumb, legs still fused",
+  "o": {
+   "legs": "fused",
+   "torso": "flat"
+  },
+  "m": {
+   "id": "h1",
+   "handFlare": 2.8,
+   "handPx": 2.25,
+   "legSplit": 0,
+   "waistRatio": 0.8,
+   "asym": 0.11969111969111967,
+   "comps32": 2,
+   "comps16": 3,
+   "ghost16": 0.21375661444605212,
+   "ghost32": 0.11908735277554588
+  },
+  "anatErr": 0.04120892160200671,
+  "anatomy": 0.9175821567959865,
+  "feat": {
+   "hands": 1,
+   "legs": 0,
+   "waist": 0.4444444444444443,
+   "joints": 0
+  },
+  "articulation": 0.36111111111111105,
+  "safety": 1,
+  "small": 0.807865399219155,
+  "score": 70.77507778926743,
+  "flags": [],
+  "anat": {
+   "heads": 7.90171985311941,
+   "shoulders": 2.2321428571428563,
+   "waistToShoulder": 0.5760000000000001,
+   "legFrac": 0.4915211855718994,
+   "armFrac": 0.47786979091388865
+  }
+ },
+ {
+  "id": "h7",
+  "name": "Scissor + high arms",
+  "note": "arms 32° instead of 20°",
+  "o": {
+   "elbow": 9,
+   "legs": "scissor",
+   "armDeg": 32
+  },
+  "m": {
+   "id": "h7",
+   "handFlare": 1.8333333333333333,
+   "handPx": 1.25,
+   "legSplit": 0.8095238095238095,
+   "waistRatio": 0.8,
+   "asym": 0.3290676416819013,
+   "comps32": 2,
+   "comps16": 5,
+   "ghost16": 0.31023686848052767,
+   "ghost32": 0.17263200512108343
+  },
+  "anatErr": 0.04082927799836383,
+  "anatomy": 0.9183414440032723,
+  "feat": {
+   "hands": 1,
+   "legs": 1,
+   "waist": 0.4444444444444443,
+   "joints": 1
+  },
+  "articulation": 0.861111111111111,
+  "safety": 1,
+  "small": 0.061702252031607195,
+  "score": 69.63998128976088,
+  "flags": [],
+  "anat": {
+   "heads": 8.583355695990774,
+   "shoulders": 2.2321428571428568,
+   "waistToShoulder": 0.5760000000000001,
+   "legFrac": 0.4519744563667961,
+   "armFrac": 0.43839223442932035
+  }
+ },
+ {
+  "id": "h2",
+  "name": "Hands + V-torso",
+  "note": "chest, waist, hips",
+  "o": {
+   "legs": "fused"
+  },
+  "m": {
+   "id": "h2",
+   "handFlare": 2.8,
+   "handPx": 2.25,
+   "legSplit": 0,
+   "waistRatio": 0.8181818181818182,
+   "asym": 0.11397058823529416,
+   "comps32": 2,
+   "comps16": 3,
+   "ghost16": 0.25203458906969545,
+   "ghost32": 0.13646725724146277
+  },
+  "anatErr": 0.04120892160200671,
+  "anatomy": 0.9175821567959865,
+  "feat": {
+   "hands": 1,
+   "legs": 0,
+   "waist": 0.4040404040404039,
+   "joints": 0
+  },
+  "articulation": 0.351010101010101,
+  "safety": 1,
+  "small": 0.5326971549776109,
+  "score": 63.54233632969347,
+  "flags": [],
+  "anat": {
+   "heads": 7.90171985311941,
+   "shoulders": 2.2321428571428563,
+   "waistToShoulder": 0.5760000000000001,
+   "legFrac": 0.4915211855718994,
+   "armFrac": 0.47786979091388865
+  }
+ }
+]
