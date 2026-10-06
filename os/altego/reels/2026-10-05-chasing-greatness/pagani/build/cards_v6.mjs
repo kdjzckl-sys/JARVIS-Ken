@@ -145,7 +145,7 @@ function frame(f) {
     body += mark(MARK_BOX.x, MARK_BOX.y, MARK_BOX.s);
     body += lockup(t, 1.02 - 0.02 * t);
     const u = clamp01((f - 315) / 8);
-    body += `<div class="url" style="top:${URL_Y}px;opacity:${u};color:${C.ink};${MSTYLE}font-size:30px;letter-spacing:0.28em;text-indent:0.28em">Link in bio</div>`;
+    body += `<div class="url" style="top:${URL_Y}px;opacity:${u};color:${C.ink};${MSTYLE}font-size:40px;letter-spacing:0.24em;text-indent:0.24em">Link in bio</div>`;
   }
   return page(body, C.paperBg);
 }
