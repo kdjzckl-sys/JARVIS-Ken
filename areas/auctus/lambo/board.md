@@ -1,14 +1,14 @@
 [auctus · board mode]
 
-_Generated 2026-10-06 by `bin/lambo-board.py` from deals.json (updated 2026-10-06, 1282 tracked leads). Deterministic projection — edit deals.json, not this file._
+_Generated 2026-10-06 by `bin/lambo-board.py` from deals.json (updated 2026-10-06, 1303 tracked leads). Deterministic projection — edit deals.json, not this file._
 
 ## Funnel
-* **sourced**: 1035
+* **sourced**: 1056
 * **contacted**: 244
 * **lost**: 1
 * **meeting**: 2
 
-Active (workable): **246** · Sourced backlog (not yet contacted): **1035**
+Active (workable): **246** · Sourced backlog (not yet contacted): **1056**
 
 ## ⚠ Needs Action
 * **Blue Wolf Capital Partners LLC** — *contacted*, next_touch 2026-08-28 is **39d overdue**. Work / contact
@@ -41,7 +41,7 @@ Active (workable): **246** · Sourced backlog (not yet contacted): **1035**
 * **Hudson Digs Realty LLC** — *contacted*, warm (fit 48 / intent 7 via bmw_signal_note), **98 days stale** (last touch 2026-06-30, no next_touch set). Work / contact
 * _…and **216** more stale active deals (up to 98d), ranked below. None has a next_touch booked._
 
-## Sourced backlog (1035)
+## Sourced backlog (1056)
 Not individually listed — BMW-sourced leads awaiting a first touch (they move to Contacted on outreach). Full detail in deals.json; ranked call order in cold-call-queue.csv.
 
 ## Contacted (244)

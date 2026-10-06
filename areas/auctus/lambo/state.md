@@ -1437,3 +1437,41 @@ Blue Wolf, Stone-Goff, Atlantic Westchester, O'Neill Logistics, MidCap Advisors,
 No new log entries dated 2026-10-05 in the contacted/meeting pool as of sweep time. No new objections, replies, decision-maker changes, budget cycles named, or explicit "not now." Both meeting deals' signals already captured in the 10-04 sweep (Kenneth's 10-04 notes pushing both to today).
 - 2026-10-06 05:16 | [Context from JARVIS/wiki/raw/agents/chairman/2026-10-06-executive-brief.md]
 --- | slug: context-from-jarviswikirawagentschairman2026-10
+
+---
+## 2026-10-06 | Daily sweep (lambo autonomous)
+
+_Board regenerated: 1303 deals — Sourced 1056, Contacted 244, Meeting 2, Lost 1. Active (workable): 246._
+
+**Overdue follow-ups (top 10 by days overdue; 19 total with next_touch set):**
+
+1. **Blue Wolf Capital Partners LLC** — 39d overdue (next_touch 2026-08-28). Contacted. Ph: (212) 488-1340. Last note: "Dialed twice, no one picked up, left voicemail." [STALE CALLBACK TIER — 13+ sweeps unchanged; decide: terminal outcome or channel exhausted]
+2. **Stone-Goff Partners** — 39d overdue (next_touch 2026-08-28). Contacted. Ph: 215-805-7634. Last note: "Dialed, was busy, left voicemail." [STALE CALLBACK TIER — same]
+3. **Atlantic Westchester, Inc.** — 39d overdue (next_touch 2026-08-28). Contacted. Ph: (914) 666-2268. Last note: "Dialed, gk, Bud isn't there anymore, left info used student opener." [STALE CALLBACK TIER — same]
+4. **The Agency Rutherford** — 37d overdue (next_touch 2026-08-30). Contacted. Ph: (201) 939-7500. Last note: "Spoke to Maria gk, email them: justinassociates@theagencyre.com, call back later today." Has email path — one cruise draft before closing.
+5. **O'Neill Logistics** — 36d overdue (next_touch 2026-08-31). Contacted. Ph: 732-340-1200. Last note: "No direct number." [STALE TIER]
+6. **MidCap Advisors, LLC** — 36d overdue (next_touch 2026-08-31). Contacted. Ph: 212-722-6547. Last note: "Dialed, busy, call later." [STALE TIER]
+7. **CSG Partners, LLC** — 35d overdue (next_touch 2026-09-01). Contacted. Ph: (646) 867-2783. Email: pfallon@csgpartners.com. [STALE TIER]
+8. **Levitt-Fuirst Associates, Ltd.** — 35d overdue (next_touch 2026-09-01). Contacted. Ph: 914-457-4200. [STALE TIER]
+9. **Thalle Industries, Inc.** — 35d overdue (next_touch 2026-09-01). Contacted. Ph: (845) 896-5156. [STALE TIER]
+10. **Ed Ryan Real Estate Group** — 14d overdue (next_touch 2026-09-22). Contacted. Ph: 631-647-4100. HOT (fit 44 / intent 45, score 89). Last note: "COLD CALL 631-647-4100 — navigate to signing DM (Paige Ryan is entry point only); qualify: Budget + Timeline."
+
+Stale callback tier (14+ consecutive sweeps unchanged): Blue Wolf, Stone-Goff, Atlantic Westchester, O'Neill Logistics, MidCap Advisors, CSG Partners, Levitt-Fuirst, Thalle Industries. Recommend: decide per deal — log terminal outcome or confirm all channels exhausted. These are not actionable call instructions.
+
+Also DUE TODAY (meeting stage, next_touch = 2026-10-06):
+- **EFK Group** — 34d since 09-02 meeting with Randy Morales. Design-partner angle: fixed-scope install + monthly run fee, reduced for ROI case study. Call Randy Morales 609-393-5838. Advance to proposal or log close-lost.
+- **Brown Harris Stevens NJ - Hoboken** — 47d since warm convo 08-20; proposal built (lead gen pain). Call 201-478-6700, ask for Maria directly (not Richard Woodhold). Send proposal or log close-lost.
+
+**Stale deals (thresholds: Meeting >7d no outcome = stale; Contacted warm/hot >14d no activity = stale; Contacted cold >21d no activity = stale; Sourced not tracked):**
+
+- Meeting (2): Both due today — not stale, committed.
+- Contacted stale: 226 deals (>14d, no next_touch). Top by score:
+  - **All Island Property Options** — HOT (fit 44 / intent 32), 48d stale (last touch 08-19). 631-565-7899.
+  - **Blue Island Homes** — warm (fit 50 / intent 16), 48d stale (last touch 08-19). (646) 678-2875.
+  - **Mission Realty** — warm (fit 40 / intent 20), 48d stale (last touch 08-19). 201-359-5843.
+  - June-30 wave cluster (Platinum Forbes, Hauss & Dwell, Coldwell Banker Hoboken, MIG RE, RHO, CORE, Hudson Digs) — 98d stale, no next_touch. Structural gap unchanged.
+  - Board flags 216 more stale active deals (up to 98d).
+
+**Signal changes (since 2026-10-05 sweep):**
+
+No new notes, replies, objections, or decision-maker changes in the contacted/meeting pool dated 2026-10-05. Both meeting deals flagged above were dispatched today (10-06) with no outcome logged for 10-05, confirming neither was completed yesterday. New sourcing activity (25 records updated 10-06) is all BMW-sourced P&C insurance leads in sourced stage — no actionable signals in the contacted/meeting pool.
