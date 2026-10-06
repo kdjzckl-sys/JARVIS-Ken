@@ -1,0 +1,14 @@
+# Reel media stays on disk, out of git (auto-commit Stop hook would commit every render).
+# Docs, specs and build scripts are still tracked.
+*.mp4
+*.mov
+*.webm
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.wav
+*.mp3
+*.m4a
+*.aac
+*.flac
