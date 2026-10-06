@@ -1,4 +1,5 @@
 import sys,re,html,json,gzip,urllib.request,urllib.parse,concurrent.futures as cf,ssl,os,time
+import sys; sys.stdout.reconfigure(encoding="utf-8",errors="replace")
 UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36"
 ctx=ssl.create_default_context()
 OUT=sys.argv[1]; doms=sys.argv[2:]
@@ -18,7 +19,9 @@ def text(h):
     h=re.sub(r'<script.*?</script>',' ',h,flags=re.S|re.I);h=re.sub(r'<style.*?</style>',' ',h,flags=re.S|re.I)
     return re.sub(r'\s+',' ',html.unescape(re.sub(r'<[^>]+>',' ',h)))
 def sweep(d):
-    rep={"dom":d}
+    st=0
+    if "@" in d: d,st=d.split("@");st=int(st)
+    rep={"dom":d,"start":st}
     base=None;seeds=[]
     for b in ("https://www."+d,"https://"+d):
         s,x=get(b+"/robots.txt",12)
@@ -46,7 +49,7 @@ def sweep(d):
     urls=list(dict.fromkeys(urls))
     bio=[u for u in urls if PAT.search(urllib.parse.urlparse(u).path)]
     rep["sitemap_urls"]=len(urls);rep["bio_urls"]=len(bio)
-    bio=bio[:1500]
+    bio=bio[st:st+2200]
     hits=[];edu=0;ok=0
     def f(u):
         s,x=get(u,20)
@@ -65,8 +68,9 @@ def sweep(d):
     rep["fetched"]=ok;rep["edu"]=edu;rep["hits"]=len(hits)
     return rep,hits
 allh=[]
-with cf.ThreadPoolExecutor(6) as ex:
+with cf.ThreadPoolExecutor(8) as ex:
     for rep,h in ex.map(sweep,doms):
         print(json.dumps(rep),flush=True);allh+=h
+        json.dump(allh,open(OUT,'w',encoding='utf-8'),ensure_ascii=False,indent=1)
 json.dump(allh,open(OUT,'w',encoding='utf-8'),ensure_ascii=False,indent=1)
 print("TOTAL HITS",len(allh))

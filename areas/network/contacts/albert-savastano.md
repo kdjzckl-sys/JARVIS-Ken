@@ -303,3 +303,19 @@ In-thread LinkedIn (same thread as March). **Send Mon 2026-10-05.** Ask: a call 
 - Gate `--level vp`: MASS 6.7 / SIGNAL 68.8, SEND (2026-10-04). 63 words, 326 characters.
 
 - 2026-10-04 — Voice rewrite written (extro). Nothing sent. After sending: `py -3 bin/network/mark_sent.py albert-savastano`.
+
+## 2026-10-06: report_back RE-ISSUED with one fix. THIS IS THE LIVE SEND. Send Wed 2026-10-07.
+
+The 10-04 voice rewrite was due 10-05 and wasn't sent. One correction: it said "I did: I moved from banking toward markets", a causal claim about his advice that nothing on file supports (this file's own rule: no causal claim unless Kenneth confirms it). Now stated as a fact about Kenneth only. "Thursday the 8th at 4" still works if it goes out by 10-07; re-date the ask if it slips.
+
+> Hey Al,
+>
+> In March you had me up to 30 Rock and I said I'd adjust based on your advice. Since then I've moved from banking toward markets, and the Hall Street Fund elected me co-VP.
+>
+> I built a model of the Fed's reaction function, and it left me one question for your seat: how fast does a rate call reach your bank earnings estimates? You said afternoons work. Could I call Thursday the 8th at 4?
+>
+> Kenneth
+
+- Gate `--level vp`: MASS 7 / SIGNAL 69, SEND (2026-10-06). 78 words, 399 characters.
+- Follow-up: none. 21 days of silence after the real send = stop (`les-00020`). The Pena intro and the Posner intro both stay gated on his reply.
+- 2026-10-06: Re-issued with the causal clause removed (extro). Nothing sent.

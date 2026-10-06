@@ -57,3 +57,16 @@ The queue issued him as `report_back`, but he gave no advice, so there's nothing
 ## Notes
 - His school isn't on file. Don't assert one.
 - JPMorgan is the most crowded house on the Oct-Nov sheet. 10-07 sits just ahead of the 10-08 to 11-17 block, and a peer-level intern is not a desk contact, so there's no campaign-signature risk with the analysts.
+
+## 2026-10-06: queue re-issued as `linkedin_note` (under 60 words). THIS IS THE LIVE SEND. Supersedes the 79-word 10-05 text. Send Wed 2026-10-07.
+
+> Hey Grayson,
+>
+> My August ask about training was the wrong one, and I've dropped that project.
+>
+> Real question: how did you land JPMorganChase's Emerging Talent internship, and what does the work look like? I'm aiming at a markets seat and I built a 36-year FOMC model getting there.
+>
+> Kenneth
+
+- Gate `--level analyst`: MASS 7 / SIGNAL 69, SEND (2026-10-06). 49 words, 283 characters.
+- 2026-10-06: Cut to 49 words for the linkedin_note move (extro). Nothing sent.

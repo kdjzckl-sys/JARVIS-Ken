@@ -1,0 +1,2 @@
+{"dom": "bleakley.com", "start": 0, "sitemap_urls": 556, "bio_urls": 85, "fetched": 85, "edu": 15, "hits": 4}
+{"dom": "stewardpartners.com", "start": 0, "sitemap_urls": 0, "bio_urls": 0, "fetched": 0, "edu": 0, "hits": 0}

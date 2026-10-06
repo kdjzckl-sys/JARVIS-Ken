@@ -72,3 +72,19 @@ He sat in Kenneth's exact student seat six years earlier and is now an associate
 ## Notes
 - `pirate_overlap: true`. He's in pirate's alumni pipeline, marked extro's. No Hall Street Fund ask may reach him in the same 4-week window as this note.
 - His export row carries a personal Gmail. **Not a channel:** cold email to a personal address is barred, and LinkedIn is the door.
+
+## 2026-10-06: EXCHANGE FEATURE ASK. THIS IS THE LIVE SEND. Supersedes the 10-05 seat-question draft above (do not send that one).
+
+The connect queue re-issued him as `exchange_feature` (open_draft). Same person, same rung-1 hook (SHU class-of-2020 feature: SMIF leadership, MS rotational program), but the ask is now the Stillman Exchange profile: he gets the feature, the interview is the conversation. Kenneth's side: Stillman Exchange staff writer (`profile.json`). **Prerequisite:** the Exchange editor agrees to run an alumni-path feature (same gate as `michael-waldron.md`). Send Tue 2026-10-27 holds. Merck pitch / FOMC give dropped from the first touch to keep one ask.
+
+> Hey Henry,
+>
+> Seton Hall's 2020 feature has you leading in Stillman's Student Managed Investment Fund, then joining Morgan Stanley's rotational program. I'm co-VP of that fund now, renamed the Hall Street Fund, and I write for the Stillman Exchange.
+>
+> I'd like to profile your path from the fund to Transportation & Infrastructure for current Stillman students. Would you sit for an interview for the piece in the next two weeks? I can send the questions ahead.
+>
+> Kenneth
+
+- Gate `--level associate`: MASS 7 / SIGNAL 69, SEND (2026-10-06). 77 words, 461 characters. Shares no sentence with the Waldron feature ask.
+- Follow-up trigger: if no reply 14 days after send, one message with three interview questions written out, then stop.
+- 2026-10-06: Draft fixed in place to the exchange_feature ask (extro). Nothing sent.

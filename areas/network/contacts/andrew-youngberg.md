@@ -1,0 +1,65 @@
+---
+name: Andrew Youngberg
+network: s-and-t
+tier: associate
+tier_basis: "Export title 'Investment Banking Associate' at Guggenheim Securities (Connections.csv, 2026-09-06). 'Associate' is printed. A banking seat, not a markets desk; filed s-and-t because CRM-SPEC has no `finance` lane (same call as henry-steck.md)."
+entry: sourced
+role: Investment Banking Associate, Guggenheim Securities
+firm: Guggenheim Securities
+how_met: cold-converted
+how_kenneth_knows: "LinkedIn 1st-degree since 2026-04-07. Replied to Kenneth's cold note the same day ('always have time for a pirate'), offered his cell, and set a call for Friday 2026-04-17 at 3pm."
+status: replied
+sourced: 2026-10-06
+first_touch: 2026-04-07
+planned_first_touch: ""
+last_touch: 2026-04-13
+next_touch: ""
+priority: high
+pirate_overlap: true
+email: ""
+linkedin: "https://www.linkedin.com/in/andrew-youngberg"
+channel: linkedin
+channel_verified: verified
+channel_source: "Kenneth's own LinkedIn data export, Connections.csv + messages.csv (Complete_LinkedInDataExport_09-06-2026)"
+source_urls:
+  - https://www.linkedin.com/in/andrew-youngberg
+  - https://www.shu.edu/leadership/great-minds/what-great-minds-can-do-andrew-youngberg.cfm
+queued_at: "2026-10-06"
+---
+
+# Andrew Youngberg
+
+## Gate fields: all five pass
+
+| Field | Value | Source |
+|---|---|---|
+| Full name | Andrew Youngberg | Connections.csv; SHU page |
+| Current firm | Guggenheim Securities | Connections.csv, as of 2026-09-06 |
+| Current seat | "Investment Banking Associate" | Connections.csv |
+| Why-them | **Seton Hall alum who was a Portfolio Manager in the Seton Hall Student Managed Investment Fund** (now the Hall Street Fund, where Kenneth is co-VP), and the warmest reply in the export after Savastano: he answered a formal cold template with "always have time for a pirate" and set a call. | SHU "What Great Minds Can Do" profile, fetched 2026-10-06; messages.csv |
+| Source URL | https://www.shu.edu/leadership/great-minds/what-great-minds-can-do-andrew-youngberg.cfm | retrieved 2026-10-06 |
+
+Verbatim from the SHU page (undated, no class year printed): majors "Finance and Information Technology Management", Stillman; "Portfolio Manager, Seton Hall Student Managed Investment Fund"; Buccino Leadership Institute (Business Cohort); Executive Board, ALPFA; contributing writer, Pirates Providing Parity. **No class year is on the page. Don't assert one.**
+
+## The thread (read 2026-10-06, `linkedin_graph.py thread "Andrew Youngberg"`, 5 messages)
+- 2026-04-07 15:12, Kenneth: the formal March-batch template ("Hi Mr. Youngberg, I hope this message finds you well...").
+- 2026-04-07 17:49, Andrew: "Hey Kenneth, always have time for a pirate. I can be pretty flexible for a call or coffee but Friday afternoons usually work best on my end..."
+- 2026-04-07 18:05, Kenneth: "Friday afternoons work for me"
+- 2026-04-13 19:01, Andrew: "Hows this upcoming Friday say 3pm? Can call [his cell]"
+- 2026-04-13 19:03, Kenneth: "That works perfectly, looking forward to speaking with you."
+
+His cell is in Kenneth's export because he volunteered it. It is not recorded here and is not a channel for anyone else.
+
+## NO DRAFT: report_back held (2026-10-06)
+
+The queue issued `report_back`. **Nothing on file says whether the 2026-04-17 call happened, or what he said.** No journal entry, no touchpoint, no thank-you in the thread after 04-13. A report-back has to name the advice and what Kenneth did with it. Inventing either to a fellow Pirate who was on the call is the failure this message class can't survive.
+
+**Kenneth's step:** two lines here: did the call happen, and the one thing he said that stuck. The draft follows the same day. If the call never happened, the honest message is a reset that owns the miss, and the shared-fund hook (SMIF Portfolio Manager, verified above) carries it.
+
+## Touchpoints
+- 2026-04-07: Kenneth cold template; Andrew replied in under 3 hours.
+- 2026-04-13: Call set for Fri 2026-04-17, 3pm. Outcome not recorded.
+- 2026-10-06: Entered from the connect queue (`li:andrew-youngberg`, report_back). SMIF Portfolio Manager role verified on SHU's own page. Held: nothing to report back on file. Nothing sent.
+
+## Notes
+- `pirate_overlap: true`. pirate's alumni log lists him (Guggenheim Securities NYC). Any Hall Street Fund speaker ask waits until this relationship has had its own touch, and never inside the same 4-week window.

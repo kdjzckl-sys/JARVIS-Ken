@@ -52,3 +52,5 @@ The queue issued `ask_for_intro` via Albert Savastano. Not drafted, for three re
 ## Touchpoints
 - 2026-04-02: Connected; Kenneth sent the formal cold template. No reply.
 - 2026-10-05: Entered from the connect queue (`li:scott-posner`, ask_for_intro). No draft, held behind `albert-savastano.md`. Nothing sent.
+
+- 2026-10-06: Queue re-issued `ask_for_intro` via albert-savastano. Held again: Al's report-back is still unsent (re-issued today, send 10-07). Revisit no earlier than 2026-11-16. Nothing sent.

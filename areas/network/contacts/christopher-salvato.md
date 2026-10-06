@@ -178,3 +178,20 @@ nearest `college` neighbours are `jenna-sledjeski` (09-30) and `andrew-mancini`
 (10-05) — different schools, different hooks, neither opening on a
 leadership-handover line. Verified by a per-date and per-week `next_touch` sweep
 across all contact files on 2026-09-22 (`les-00011` / `les-00007`).
+
+## 2026-10-06: kenneth-t1 REFIT. THIS IS THE LIVE SEND. Supersedes the 09-22 draft above (109 words, off-format).
+
+Queue move `affinity_open` on student_fund. **Hook re-verified 2026-10-06** against the first-party page (https://business.rowan.edu/experience-rohrer/student-organizations.html): RSIG lists "President: Christopher Salvato (salvat97@rowan.edu)" and "Advisor: Dr. Richard Ogden". The $10M School of Financial Planning line is dropped (true, but a second hook). Channel: email from Kenneth's Seton Hall address. Subject: "Seton Hall's student fund, one question about RSIG". **Send Tue 2026-10-13** (10-01 missed). Hook expiry 2026-12-05 stands.
+
+> Hey Christopher,
+>
+> Rowan's student organizations page lists you as RSIG's president this year, with Dr. Ogden as the new advisor. I'm co-VP of Seton Hall's student fund, the Hall Street Fund, and a Mathematical Finance sophomore.
+>
+> What was the first thing you changed when you took over? In return I'll tell you what has worked for us and what hasn't, and I can send the model of 36 years of FOMC decisions I built.
+>
+> Best regards,
+> Kenneth Lionel
+
+- Gate `--level analyst`: MASS 5 / SIGNAL 69, SEND (2026-10-06; first cut scored 49 and was fixed by adding the FOMC-model give). 78 words, 437 characters.
+- Follow-up: 10 days after the real send, capped 2026-10-30, one followup-t1 carrying something new from the fund. Then stop.
+- 2026-10-06: Refit to kenneth-t1, hook re-verified (extro). Nothing sent.

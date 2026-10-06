@@ -740,3 +740,5 @@ Nothing sent, queued, scheduled or automated on any channel. decisions.json, com
 <!-- draft-count: 8 -->
 - 2026-10-06 00:04 | sourced 7 / drafted 8 | slug: extro-daily (canonical marker for the 2026-10-05 pass; sourced = 4 queue in_crm:false files + 3 public-source; supersedes the extro-daily-pm line above, no double count; drafts in areas/network/connect/drafts/2026-10-05.md)
 <!-- draft-count: 8 -->
+- 2026-10-06 16:49 | sourced 4 / drafted 7 | slug: extro-daily (connect queue 8+1: savastano re-issued w/ unsupported causal clause cut, steck fixed in place to exchange_feature, stier, xu, collazo, salvato fixed in place; thayyar t1 re-issued verbatim NOT counted; held youngberg (no record of 04-17 call) + posner (waits on savastano); 3 queue in_crm:false files + tscherednikov (State Street AVP derivs, sourced); 4 associate / 0 md; part B 1 of 2 asked; drafts in areas/network/connect/drafts/2026-10-06.md; brief -> JARVIS/wiki/raw/agents/extro/2026-10-06-extro-daily.md)
+<!-- draft-count: 7 -->
