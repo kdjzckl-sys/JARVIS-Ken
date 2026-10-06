@@ -178,6 +178,8 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - [P1] **Career: Deutsche Bank info session (10-08)** — register by TOMORROW 10-07. Brief: `JARVIS/wiki/raw/agents/chairman/2026-10-05-executive-brief.md`
 - [P1] **Auctus: HPD Lapse opener ship-ready (aston 10-02, 14 NYC PM firms)** — Jan HPD window = October is opener time, send by Tue 10-06. Brief: `JARVIS/wiki/raw/agents/chairman/2026-10-05-executive-brief.md`
 - [P1] **JARVIS: Unguarded startsWith(http) in Calendly+Instagram API helpers** — tokens follow any URL-bearing caller off-host. Brief: `JARVIS/wiki/raw/agents/vision/2026-10-05-mcp-authorization-audience-binding-token-passthrough.md`
+- [P1] **Career: Stier extro send 10-07 + pirate Forum pipeline gated on it** — "BZ send 10-07" is the binding constraint for the pirate Forum pipeline AND extro's first-ever send; 12th consecutive week at zero sends. Chairman (2026-10-06). Brief: `JARVIS/wiki/raw/agents/chairman/2026-10-06-executive-brief.md`
+- [P1] **Alt. Ego: appUrlOpen session fixation confirmed (Ultron 2026-10-06)** — `#access_token` branch stores foreign token without a pending-marker check; exploitable via crafted `altego://` deep link. Fix before friends beta ships. Brief: `JARVIS/wiki/raw/agents/vision/2026-10-06-capacitor-webview-bridge-deep-link-security.md`
 
 ---
 
@@ -275,43 +277,3 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [?] 2026-09-30 11:09 -- "or do buy XDS depending upon the access work." (garbled voice capture; no work content)
 [?] 2026-10-02 17:30 -- "He takes this at 6.43am." (voice note inserted between agent log lines; no clear context — possibly supplement/medication timing; unroutable)
 [?] 2026-10-02 21:19 -- "I can't get jack shit done. Because I feel like I didn't socialize way too much." (personal reflection; no work action)
-[2026-10-05 12:07] inbox-processor ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\inbox-processor\2026-10-05T12-00-41.log) (turns=10, cost=$1.1737)
-[2026-10-05 12:43] extro ran — JARVIS/wiki/raw/agents/extro/2026-10-05-extro-daily-refire.md (turns=12, cost=$1.1876)
-[2026-10-05 12:53] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-10-05-markets-midday.md (turns=8, cost=$2.4866)
-[2026-10-05 12:55] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-10-05-markets-midday.md (turns=12, cost=$2.2799)
-[2026-10-05 13:03] extro FAILED — API max_turns: max_turns
-[2026-10-05 15:33] kenny FAILED — API max_turns: max_turns
-[2026-10-05 16:55] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-10-05-markets-close.md (turns=12, cost=$2.5102)
-- [2026-10-05] **MODEL PIN DEAD.** DEAD SEATS: nissan, aston, extro, pagani, mercedes, lambo, kenny, bolt - these Hermes seats have no working model. Run /models probe then /models bench. Detail: runtime/modellab/pin-check.log
-[2026-10-05 17:12] mercedes ran — JARVIS/wiki/raw/agents/mercedes/2026-10-05-pc-insurance-agencies.md (turns=32, cost=$1.9563)
-[2026-10-05 17:18] lambo ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\lambo\2026-10-05T17-15-35.log) (turns=12, cost=$0.7637)
-[2026-10-05 17:31] kenny SKIPPED — daily budget $7 hit (today: $8.95692075)
-[2026-10-05 22:44] ferrari ran — JARVIS/wiki/raw/agents/ferrari/2026-10-05-friends-beta-invite-loop.md (turns=11, cost=$2.108)
-[2026-10-05 22:48] hunter ran — JARVIS/wiki/raw/agents/hunter/2026-10-05-evening-pass.md (turns=5, cost=$4.9595)
-[2026-10-05 23:36] kenny SKIPPED — daily budget $7 hit (today: $8.95692075)
-- [2026-10-05 23:41] feed-puller dropped 5 new clipping(s) into the triage queue
-- [2026-10-05 23:45] clipping ingested (auto): **The Hitchhikers Guide to Rubric Quality Understanding and Enrichment**
-- [reels] Alt. Ego re-render COMPLETE: all 41 reels current, covers exported. Nothing is blocking a post. (2026-10-05)
-- [2026-10-05 23:54] clipping ingested (auto): **What's Missing in Screen-to-Action? Towards a UI-in-the-Loop Paradigm for Multimodal GUI Reasoning**
-[2026-10-06 00:04] extro ran — JARVIS/wiki/raw/agents/extro/2026-10-05-extro-daily-pm.md (turns=6, cost=$8.529)
-[2026-10-06 00:10] mercedes ran — JARVIS/wiki/raw/agents/mercedes/2026-10-05-pc-insurance-agencies.md (turns=42, cost=$2.2948)
-[2026-10-06 00:54] ferrari ran — JARVIS/wiki/raw/agents/ferrari/2026-10-06-friends-beta-invite-loop-5platform.md (turns=13, cost=$1.4457)
-[2026-10-06 00:55] autoresearch improved ferrari: 17/20 -> 19/20 (1 iters, $1.45)
-[2026-10-06 00:59] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-10-05-markets-close-2.md (turns=23, cost=$1.3574)
-[2026-10-06 00:59] autoresearch improved kenny: 16/20 -> 18/20 (1 iters, $1.36)
-
-- [reels] Alt. Ego re-render COMPLETE: all 41 reels current, covers exported. Nothing is blocking a post. (2026-10-06)
-[2026-10-06T05:11:30] [P0] chairman escalation — auctus: EFK+BHS both 34d/46d at cold threshold — call or close-lost today  Brief: JARVIS/wiki/raw/agents/chairman/2026-10-06-executive-brief.md
-[2026-10-06T05:11:49] [P0] chairman escalation — auctus: physical_address null 9 days post-ratification — 397 drafts blocked + HPD Lapse send window open TODAY  Brief: JARVIS/wiki/raw/agents/chairman/2026-10-06-executive-brief.md
-[2026-10-06T05:12:09] [P1] chairman escalation — jarvis: Fleet 4-OS live errors simultaneously: auctus (aston 84%/bmw 36%), career (extro/kenny/hunter/pirate), altego (bugatti), kernel (clipper)  Brief: JARVIS/wiki/raw/agents/chairman/2026-10-06-executive-brief.md
-[2026-10-06T05:12:24] [P1] chairman escalation — altego: Alt. Ego friends beta: check Ultron re-gate (10-04 in-flight 2d); raise window Oct 12 = 6 days  Brief: JARVIS/wiki/raw/agents/chairman/2026-10-06-executive-brief.md
-[2026-10-06T05:12:36] [P1] chairman escalation — jarvis: Career: Bain closed 02:59 ET this morning — log status; DB due 10-07; 12th week zero-send  Brief: JARVIS/wiki/raw/agents/chairman/2026-10-06-executive-brief.md
-[2026-10-06T05:12:56] [P1] chairman escalation — jarvis: Career: BZ send 10-07 is binding constraint for pirate Forum pipeline + extro first send (Stier 10-07) — 12th week zero-send  Brief: JARVIS/wiki/raw/agents/chairman/2026-10-06-executive-brief.md
-[2026-10-06T05:13:06] [P1] chairman escalation — altego: Reel #1 (10 min, 41 ready @altdotego) + .env fix (5 vars, first user) — both Kenneth-only Day 71 unlocks  Brief: JARVIS/wiki/raw/agents/chairman/2026-10-06-executive-brief.md
-[2026-10-06T05:13:24] [P2] chairman escalation — altego: Midas silent 70d — Hermes profile still broken; Alt. Ego content chain dead  Brief: JARVIS/wiki/raw/agents/chairman/2026-10-06-executive-brief.md
-[2026-10-06 05:14] chairman ran — JARVIS/wiki/raw/agents/chairman/2026-10-06-executive-brief.md (turns=38, cost=$2.1494)
-[2026-10-06 09:42] Vision→Ultron (Wire 2): capacitor-webview-bridge-deep-link-security applies to alt-ego (also auctus, jarvis by pattern) — consider a focused mini-audit for this class. Brief: JARVIS/wiki/raw/agents/vision/2026-10-06-capacitor-webview-bridge-deep-link-security.md
-[2026-10-06 05:43] vision ran — JARVIS/wiki/raw/agents/vision/2026-10-06-capacitor-webview-bridge-deep-link-security.md (turns=8, cost=$4.4038)
-[2026-10-06T05:46:38] [P1] ultron escalation — alt-ego: appUrlOpen #access_token branch stores foreign token without pending-marker check — session fixation via crafted altego:// deep link  Brief: JARVIS/wiki/raw/agents/vision/2026-10-06-capacitor-webview-bridge-deep-link-security.md
-[2026-10-06 06:02] chairman SKIPPED — daily budget $2 hit (today: $2.14936395)
-[2026-10-06 06:30] bmw ran — JARVIS/wiki/raw/agents/bmw/2026-10-06-njny-pc-insurance-runway.md (turns=18, cost=$18.205)

@@ -1,24 +1,24 @@
 # Application drafts - review index
 
-Generated 2026-10-05 by `bin/career/drafts.py` (Class C, runs in the daily career sweep). One file per live role with a packet. **You submit; nothing here submits.**
+Generated 2026-10-06 by `bin/career/drafts.py` (Class C, runs in the daily career sweep). One file per live role with a packet. **You submit; nothing here submits.**
 
 Set `review:` and `submitted:` in the draft's frontmatter; those fields and your notes section survive regeneration. Text changes go in the role file, then rerun.
 
 | Closes | Days | Employer - role | Elig. | Score | Resume | Review | Submitted | Draft |
 |---|---|---|---|---|---|---|---|---|
-| 2026-10-05 | 0 | Bain & Company - Consulting Kickstart | yes | 79 | MASTER | pending | no | [bain-consulting-kickstart-2026](bain-consulting-kickstart-2026.md) |
-| 2026-10-07 | 2 | Deutsche Bank AG (Deutsche Bank Americas) - Deutsche Bank Early Careers Recruitment Info Session | yes | 74 | S&T | pending | no | [deutsche-bank-early-careers-info-session](deutsche-bank-early-careers-info-session.md) |
-| 2026-10-09 | 4 | Blackstone Inc. - 2026 Blackstone US Future Leaders Program | yes | 86 | S&T | pending | no | [blackstone-future-leaders](blackstone-future-leaders.md) |
-| 2026-10-09 | 4 | Piper Sandler - 2027 Summer Internship Program - Equity Sales & Trading | yes | 83 | S&T | pending | no | [piper-sandler-equity-sales-trading-summer-2027](piper-sandler-equity-sales-trading-summer-2027.md) |
-| 2026-10-16 | 11 | New Enterprise Associates (NEA) - NEA Undergraduate Fellowship | yes | 82 | AI FOUNDER | pending | no | [nea-undergraduate-fellowship](nea-undergraduate-fellowship.md) |
-| 2026-10-18 | 13 | William Blair - Fast Track to Investment Banking - Fall 2026 Event | yes | 77 | IB | pending | no | [william-blair-fast-track-investment-banking-2026](william-blair-fast-track-investment-banking-2026.md) |
-| 2026-10-19 | 14 | Houlihan Lokey - 2026 Houlihan Lokey Investment Banking Insight Day | yes | 82 | IB | pending | no | [houlihan-lokey-ib-insight-day-2026](houlihan-lokey-ib-insight-day-2026.md) |
-| 2026-10-21 | 16 | PGIM (the asset management business of Prudential Financial, Inc.) - PGIM: 2027 Public and Private Credit, Sophomore Externship P | yes | 87 | BUYSIDE-SELLSIDE | pending | no | [pgim-credit-sophomore-externship-2027](pgim-credit-sophomore-externship-2027.md) |
-| 2026-10-22 | 17 | Moelis & Company - 2026 Leadership Development Program - New York | yes | 82 | IB | pending | no | [moelis-leadership-development-program-2026](moelis-leadership-development-program-2026.md) |
-| 2026-11-13 | 39 | Moelis & Company - Moelis Virtual Discovery Series | yes | 58 | IB | pending | no | [moelis-discovery-and-ldp](moelis-discovery-and-ldp.md) |
-| 2026-11-15 | 41 | Evercore Group L.L.C. (Evercore ISI) - 2028 Equities: Sales & Trading Summer Intern Program - New Y | yes | 90 | S&T | pending | no | [evercore-isi-equities-sales-trading-2028](evercore-isi-equities-sales-trading-2028.md) |
-| 2026-11-15 | 41 | Evercore Group L.L.C. - 2028 Strategic Advisory: Mergers & Acquisitions Summer Analy | yes | 88 | IB | pending | no | [evercore-summer-analyst-2028](evercore-summer-analyst-2028.md) |
-| 2027-01-31 | 118 | Kleiner Perkins - Kleiner Perkins Fellows | yes | 72 | AI FOUNDER | pending | no | [kleiner-perkins-fellows](kleiner-perkins-fellows.md) |
+| 2026-10-05 | -1 | Bain & Company - Consulting Kickstart | yes | 79 | MASTER | pending | no | [bain-consulting-kickstart-2026](bain-consulting-kickstart-2026.md) |
+| 2026-10-07 | 1 | Deutsche Bank AG (Deutsche Bank Americas) - Deutsche Bank Early Careers Recruitment Info Session | yes | 74 | S&T | pending | no | [deutsche-bank-early-careers-info-session](deutsche-bank-early-careers-info-session.md) |
+| 2026-10-09 | 3 | Blackstone Inc. - 2026 Blackstone US Future Leaders Program | yes | 86 | S&T | pending | no | [blackstone-future-leaders](blackstone-future-leaders.md) |
+| 2026-10-09 | 3 | Piper Sandler - 2027 Summer Internship Program - Equity Sales & Trading | yes | 83 | S&T | pending | no | [piper-sandler-equity-sales-trading-summer-2027](piper-sandler-equity-sales-trading-summer-2027.md) |
+| 2026-10-16 | 10 | New Enterprise Associates (NEA) - NEA Undergraduate Fellowship | yes | 82 | AI FOUNDER | pending | no | [nea-undergraduate-fellowship](nea-undergraduate-fellowship.md) |
+| 2026-10-18 | 12 | William Blair - Fast Track to Investment Banking - Fall 2026 Event | yes | 77 | IB | pending | no | [william-blair-fast-track-investment-banking-2026](william-blair-fast-track-investment-banking-2026.md) |
+| 2026-10-19 | 13 | Houlihan Lokey - 2026 Houlihan Lokey Investment Banking Insight Day | yes | 82 | IB | pending | no | [houlihan-lokey-ib-insight-day-2026](houlihan-lokey-ib-insight-day-2026.md) |
+| 2026-10-21 | 15 | PGIM (the asset management business of Prudential Financial, Inc.) - PGIM: 2027 Public and Private Credit, Sophomore Externship P | yes | 87 | BUYSIDE-SELLSIDE | pending | no | [pgim-credit-sophomore-externship-2027](pgim-credit-sophomore-externship-2027.md) |
+| 2026-10-22 | 16 | Moelis & Company - 2026 Leadership Development Program - New York | yes | 82 | IB | pending | no | [moelis-leadership-development-program-2026](moelis-leadership-development-program-2026.md) |
+| 2026-11-13 | 38 | Moelis & Company - Moelis Virtual Discovery Series | yes | 58 | IB | pending | no | [moelis-discovery-and-ldp](moelis-discovery-and-ldp.md) |
+| 2026-11-15 | 40 | Evercore Group L.L.C. (Evercore ISI) - 2028 Equities: Sales & Trading Summer Intern Program - New Y | yes | 90 | S&T | pending | no | [evercore-isi-equities-sales-trading-2028](evercore-isi-equities-sales-trading-2028.md) |
+| 2026-11-15 | 40 | Evercore Group L.L.C. - 2028 Strategic Advisory: Mergers & Acquisitions Summer Analy | yes | 88 | IB | pending | no | [evercore-summer-analyst-2028](evercore-summer-analyst-2028.md) |
+| 2027-01-31 | 117 | Kleiner Perkins - Kleiner Perkins Fellows | yes | 72 | AI FOUNDER | pending | no | [kleiner-perkins-fellows](kleiner-perkins-fellows.md) |
 | none | none stated | Quadrillion Labs - Software Engineering Intern (Summer 2027) | yes | 91 | AI FOUNDER | pending | no | [quadrillion-labs-swe-intern-s2027](quadrillion-labs-swe-intern-s2027.md) |
 | none | none stated | Point72 Asset Management, L.P. - Point72 Academy Coffee Chats — Class of 2029 (US) | yes | 85 | BUYSIDE-SELLSIDE | pending | no | [point72-academy-coffee-chats-2029](point72-academy-coffee-chats-2029.md) |
 | none | none stated | Susquehanna International Group (SIG) - Discovery Program: Capital Markets (On-site) | yes | 83 | S&T | pending | no | [sig-discovery-program](sig-discovery-program.md) |

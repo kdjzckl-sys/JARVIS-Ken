@@ -6,12 +6,12 @@ role_status: open
 eligible: yes
 score: 77
 closes: 2026-10-18
-days_left: 13
+days_left: 12
 apply_url: https://www.williamblair.com/Careers/job-description?gh_jid=5235891007
 cv_variant: "IB"
 cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - IB.pdf"
 source_role_file: areas/career/roles/william-blair-fast-track-investment-banking-2026.md
-generated: 2026-10-05
+generated: 2026-10-06
 review: pending
 reviewed_on: ""
 submitted: ""

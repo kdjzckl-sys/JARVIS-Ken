@@ -11,7 +11,7 @@ apply_url: https://careers-sig.icims.com/jobs/11259/login
 cv_variant: "S&T"
 cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - S&T.pdf"
 source_role_file: areas/career/roles/sig-discovery-program.md
-generated: 2026-10-05
+generated: 2026-10-06
 review: pending
 reviewed_on: ""
 submitted: ""

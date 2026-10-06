@@ -11,7 +11,7 @@ apply_url: https://kpmgcampus.avature.net/advisorytalentprogram
 cv_variant: "FINANCE"
 cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - FINANCE.pdf"
 source_role_file: areas/career/roles/kpmg-advisory-talent-program-2027.md
-generated: 2026-10-05
+generated: 2026-10-06
 review: pending
 reviewed_on: ""
 submitted: ""
