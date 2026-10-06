@@ -143,13 +143,13 @@ const results = await page.evaluate(async ({ FONTS, TARGET_STROKE, TRACK }) => {
     const loaded = document.fonts.check(`${ws[0]} 20px "${fam}"`);
     const per = ws.map(wt => ({ wt, s: stroke(fam, wt) }));
     const best = per.reduce((p, c) => Math.abs(c.s - TARGET_STROKE) < Math.abs(p.s - TARGET_STROKE) ? c : p);
-    const wt = best.wt;
+    const wt = fam === 'Inter Tight' ? 500 : best.wt; // baseline = the weight that ships, not the matcher's pick
     const mine = LET.map(c => bboxNorm(c, `${wt} SIZE "${fam}"`));
     const simI = mine.reduce((p, g, i) => p + iou(g, ref.inter[i]), 0) / LET.length;
     const simA = mine.reduce((p, g, i) => p + iou(g, ref.arial[i]), 0) / LET.length;
     out.push({
       family: fam, style: tag, loaded, weight: wt, capRatio: capOf(fam, wt),
-      stroke: best.s, weightFit: 1 - Math.min(1, Math.abs(best.s - TARGET_STROKE) / TARGET_STROKE),
+      stroke: per.find(p => p.wt === wt).s, weightFit: 1 - Math.min(1, Math.abs(per.find(p => p.wt === wt).s - TARGET_STROKE) / TARGET_STROKE),
       crispWord: crisp(fam, wt, 9), crispTag: crisp(fam, Math.min(...ws.filter(x => x >= 400).concat(ws)), 6),
       goDistinct: goDistinct(fam, wt), rhythmCV: rhythm(fam, wt).cv, contrast: contrast(fam, wt),
       simInter: simI, simArial: simA, ownability: fam === 'Inter Tight' ? 0 : 1 - Math.max(simI, simA),
@@ -165,14 +165,21 @@ const norm = (k, invert = false) => { const v = results.map(r => r[k]); const lo
   results.forEach(r => { const n = hi === lo ? 1 : (r[k] - lo) / (hi - lo); r['n_' + k] = invert ? 1 - n : n; }); };
 results.forEach(r => { r.crisp = 0.7 * r.crispWord + 0.3 * r.crispTag; });
 norm('crisp'); norm('rhythmCV', true); norm('ownability'); norm('goDistinct'); norm('weightFit');
+const q25 = (k) => { const v = results.map(r => r[k]).sort((a, b) => a - b); return v[Math.floor(v.length * 0.25)]; };
+const TAG_FLOOR = q25('crispTag');
 results.forEach(r => {
   r.score = 100 * (W.crisp * r.n_crisp + W.rhythm * r.n_rhythmCV + W.ownability * r.n_ownability + W.go * r.n_goDistinct + W.weightFit * r.n_weightFit);
   r.flags = [];
   if (r.contrast > 1.6) r.flags.push('high stroke contrast: hairlines thin out under 32px');
-  if (r.crispTag < 0.5) r.flags.push('tagline smears at 6px cap');
+  if (r.crispTag <= TAG_FLOOR) r.flags.push('tagline smears at 6px cap (bottom quartile)');
   if (r.goDistinct < 0.12) r.flags.push('G and O close at small size');
   if (r.weightFit < 0.6) r.flags.push('no weight near medium (only ' + r.strokeByWeight.map(s => s.wt).join('/') + ')');
   if (!r.loaded) r.flags.push('FONT DID NOT LOAD: metrics invalid');
+  // The wordmark cap is ~9px in the 160px minimum lockup: hairlines that vanish there are a defect, not a style.
+  r.rawScore = r.score;
+  if (r.contrast > 1.6) r.score *= 0.7;
+  if (r.flags.some(f => f.startsWith('tagline'))) r.score *= 0.9;
+  if (r.weightFit < 0.6) r.score *= 0.85;
 });
 results.sort((a, b) => b.score - a.score);
 fs.writeFileSync(path.join(OUT, 'results.json'), JSON.stringify(results, null, 1));
@@ -209,15 +216,18 @@ await shot(doc(`<div style="width:1400px;padding:56px 40px">
 
 // sheet 2: finalists (top 6, current always shown for comparison)
 const cur = results.find(r => r.family === 'Inter Tight');
-const fin = results.filter(r => r.family !== 'Inter Tight' && !r.flags.some(f => f.startsWith('FONT'))).slice(0, 6);
+const ok = r => r.family !== 'Inter Tight' && !r.flags.some(f => f.startsWith('FONT') || f.startsWith('high stroke'));
+const fin = results.filter(ok).slice(0, 6);
+const wild = results.find(r => r.flags.some(f => f.startsWith('high stroke')) && !fin.includes(r));
+if (wild) { wild.wildcard = true; fin.push(wild); }
 await shot(doc(`<div style="width:1400px;padding:56px 40px">
-  <div class="k">FONT LAB · FINALISTS</div><div class="h1">TOP SIX vs CURRENT</div>
+  <div class="k">FONT LAB · FINALISTS</div><div class="h1">TOP SIX + ONE SERIF WILDCARD vs CURRENT</div>
   <div class="sub">LARGE · 160PX MINIMUM LOCKUP · 96PX HORIZONTAL · TRACKING +0.30 vs +0.18</div>
   ${[cur, ...fin].map((r, i) => `
   <div style="display:grid;grid-template-columns:420px 1fr;gap:28px;align-items:center;border-top:1px solid #23222C;padding:26px 0">
     <div style="border-radius:4px;overflow:hidden">${lockup(r, { markH: 170 })}</div>
     <div>
-      <div style="font-size:22px;font-weight:500">${i === 0 ? 'CURRENT · ' : i + '. '}${r.family} <span style="font-size:13px;color:rgba(242,239,250,.5)">${r.weight} · ${r.style} · score ${r.score.toFixed(0)}</span></div>
+      <div style="font-size:22px;font-weight:500">${i === 0 ? 'CURRENT · ' : r.wildcard ? 'WILDCARD (fails small size) · ' : i + '. '}${r.family} <span style="font-size:13px;color:rgba(242,239,250,.5)">${r.weight} · ${r.style} · score ${r.score.toFixed(0)}</span></div>
       <div class="meta">small-size crispness ${(r.crisp * 100).toFixed(0)}% · spacing evenness CV ${r.rhythmCV.toFixed(2)} · G/O distinct ${(r.goDistinct * 100).toFixed(0)}% · ownable vs Inter/Arial ${(r.ownability * 100).toFixed(0)}% · stroke ${(r.stroke * 100).toFixed(1)}% of cap${r.flags.length ? '<br><span style="color:#E8B84B">' + r.flags.join(' · ') + '</span>' : ''}</div>
       <div style="display:flex;align-items:flex-end;gap:26px;margin-top:18px">
         <div><div style="width:160px;border-radius:3px;overflow:hidden">${lockup(r, { markH: 46 })}</div><div class="meta">160px</div></div>
