@@ -736,3 +736,7 @@ Nothing sent, queued, scheduled or automated on any channel. decisions.json, com
 
 - 2026-10-05 12:43 | sourced 0 / drafted 0 | slug: extro-daily (autoresearch re-fire, iter 1: rewrote the 10-04 re-fire brief with full verbatim draft text + hook sources + triggers -> JARVIS/wiki/raw/agents/extro/2026-10-05-extro-daily-refire.md; fixed Waldron closing line in drafts/2026-10-04.md + michael-waldron.md, re-scored SEND 5/69; all 4 drafts re-scored SEND; no net-new sourcing, same-day surfaces already exhausted per les-00039)
 <!-- draft-count: 0 -->
+- 2026-10-05 PM | sourced 3 / drafted 8 | slug: extro-daily-pm (connect queue 8+1: 5 fresh drafts incl. waldron + engbretson fixed in place, carswell + thayyar re-issued verbatim, johnson + posner held with reasons; 4 queue contact files created from the export; sourced steck (MS assoc, SHU '20 SMIF, pirate handoff), vasquez (TRB SVP muni underwriting), rees (Oppenheimer director PF, college/IB lane); 0 md; engbretson lacrosse hook held: article verified, person-link unproven; brief -> JARVIS/wiki/raw/agents/extro/2026-10-05-extro-daily-pm.md)
+<!-- draft-count: 8 -->
+- 2026-10-06 00:04 | sourced 7 / drafted 8 | slug: extro-daily (canonical marker for the 2026-10-05 pass; sourced = 4 queue in_crm:false files + 3 public-source; supersedes the extro-daily-pm line above, no double count; drafts in areas/network/connect/drafts/2026-10-05.md)
+<!-- draft-count: 8 -->

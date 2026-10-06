@@ -1,0 +1,3 @@
+# Render outputs: rebuild with build/assemble.sh (about 2 min). Kept out of git because the
+# Stop-hook auto-commit would add ~170MB of video per rebuild. Remove this line to track them.
+preview/

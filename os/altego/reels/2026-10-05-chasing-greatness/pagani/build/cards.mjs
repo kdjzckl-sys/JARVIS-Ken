@@ -33,6 +33,8 @@ const MARK_BOX = { x: LOCK_X + 27.71 * K, y: LOCK_Y + 6 * K, s: 150 * K };
 const URL_Y = 1200;                                         // baseline area, well above 1520
 const TITLE_MAXW = 720;                                     // midas: max 760, centred x540 y960
 
+// The athlete still the figure morphs out of. Default = stock fallback freeze; Kenneth's cut: FREEZE_STILL=<his F180 frame>.
+const FREEZE = pathToFileURL(process.env.FREEZE_STILL || path.join(ROOT, 'frames/sprint/hold_12.png')).href;
 const ease = t => 1 - Math.pow(1 - Math.min(Math.max(t, 0), 1), 3);
 const clamp01 = t => Math.min(Math.max(t, 0), 1);
 
@@ -44,7 +46,7 @@ const CSS = `
 html,body{width:${W}px;height:${H}px;overflow:hidden}
 .stage{position:relative;width:${W}px;height:${H}px}
 .h{position:absolute;left:0;right:0;text-align:center;font-family:'Michroma',sans-serif;color:${C.paper};
-   letter-spacing:.06em;line-height:1.18;white-space:nowrap}
+   letter-spacing:.06em;line-height:1.30;white-space:nowrap}
 .h span{display:inline-block}
 .url{position:absolute;left:0;right:0;text-align:center;font-family:'Inter Tight',sans-serif;font-weight:400;
      font-size:34px;letter-spacing:.14em;color:${C.paper}}
@@ -71,7 +73,7 @@ const mark = (x, y, s, o = 1) =>
   `<svg viewBox="${MARK.vb}" style="position:absolute;left:${x}px;top:${y}px;width:${s}px;height:${s}px;opacity:${o};color:${C.paper}">${MARK.inner}</svg>`;
 
 const page = (body, bg) => `<!doctype html><html><head><meta charset="utf-8"><style>${CSS}body{background:${bg}}</style></head>
-<body><div class="stage">${body}</div><script>document.fonts.ready.then(()=>{${FIT_JS};document.body.dataset.ready=1})</script></body></html>`;
+<body><div class="stage">${body}</div><script>Promise.all([document.fonts.load("40px Michroma"),document.fonts.load("400 34px 'Inter Tight'")]).then(()=>document.fonts.ready).then(()=>{${FIT_JS};document.body.dataset.ready=1})</script></body></html>`;
 
 // ---- the cards section, frame by frame (F210-F359) ----
 function frame(f) {
@@ -81,11 +83,18 @@ function frame(f) {
     const o = f <= 284 ? 1 : 1 - clamp01((f - 284) / 6);   // clears F285-F290
     body += headline(['CHASE YOUR OWN', 'GREATNESS'], 960, { ownColor: own, opacity: o });
   }
-  if (f >= 285 && f <= 299) {                       // stride -> leap: mark rises and grows into place
-    const t = ease((f - 285) / 14);
-    const s = MARK_BOX.s * (0.45 + 0.55 * t);
-    const y = (H + 40) + (MARK_BOX.y - (H + 40)) * t;
-    body += mark(MARK_BOX.x + (MARK_BOX.s - s) / 2, y, s);
+  if (f >= 285 && f <= 299) {                       // frozen sprinter -> brand figure (Kenneth 2026-10-05: no leap shot)
+    // The freeze still returns under the clearing text, pushes in, and dissolves while the mark
+    // resolves out of the athlete's body and travels into its end-card position by F299.
+    const si = clamp01((f - 285) / 3) * (1 - clamp01((f - 291) / 6));     // still: in F285-288, out F291-297
+    const z = 1 + 0.08 * ease((f - 285) / 14);
+    body += `<img src="${FREEZE}" style="position:absolute;inset:0;width:${W}px;height:${H}px;opacity:${si};
+      transform:scale(${z});transform-origin:50% 55%">`;
+    const t = ease((f - 289) / 10);                                         // mark: F289-F299
+    const mo = clamp01((f - 289) / 6);
+    const s0 = 860, x0 = (W - s0) / 2, y0 = 1010 - s0 / 2;                  // body-sized, over the athlete
+    const s = s0 + (MARK_BOX.s - s0) * t, x = x0 + (MARK_BOX.x - x0) * t, y = y0 + (MARK_BOX.y - y0) * t;
+    if (mo > 0) body += mark(x, y, s, mo);
   }
   if (f >= 300) {                                   // end card: lockup settles by F310, URL from F315
     const t = ease((f - 300) / 10);
@@ -99,8 +108,13 @@ function frame(f) {
 }
 
 async function shot(pg, html, out, transparent = false) {
-  await pg.setContent(html, { waitUntil: 'load' });
+  // setContent runs on about:blank, which cannot load file:// fonts or images, so go through a file.
+  const tmp = path.join(HERE, '_render.html');
+  fs.writeFileSync(tmp, html);
+  await pg.goto(pathToFileURL(tmp).href, { waitUntil: 'load' });
   await pg.waitForSelector('body[data-ready]');
+  const ok = await pg.evaluate(() => document.fonts.check("40px Michroma") && [...document.images].every(i => i.naturalWidth > 0));
+  if (!ok) throw new Error(`font or image failed to load for ${out}`);
   await pg.screenshot({ path: out, omitBackground: transparent, clip: { x: 0, y: 0, width: W, height: H } });
 }
 

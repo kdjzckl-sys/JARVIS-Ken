@@ -1,18 +1,97 @@
 ---
 agent: mercedes
-query: Full AI-gap scan — independent P&C insurance agencies (NJ/NY suburban, 3–8 producers, commercial lines); does the 08-02 Aston renewal premise hold, and does this beat residential PM as an entry market?
-date: 2026-10-05
+query: Full AI-gap scan — independent P&C insurance agencies (NJ/NY suburban, 3–8 producers, commercial lines); does the 08-02 Aston renewal premise hold, does this beat residential PM as an entry market, and WHO does Kenneth call first?
+date: 2026-10-06
 industry: Independent P&C insurance agencies
 sub_segment: NJ/NY suburban independent (non-captive) agencies, 3–8 producers, commercial-lines-weighted
-dispatch: weekly cron (queue line [chairman 2026-08-05])
+dispatch: autoresearch iteration 1 (actionability) over weekly cron 2026-10-05 (queue line [chairman 2026-08-05]); run in-thread, mercedes subagent denied by permission rule
 partial: false
 ---
 
-# Independent P&C insurance agencies: where AI fits, and whether this is an entry market
+# Independent P&C insurance agencies: where AI fits, who to call this week, and whether this is an entry market
 
 ## Restate
 
-Scope is NJ/NY suburban independent P&C agencies with 3–8 producers and a meaningful commercial book (Bergen, Morris, Essex, Union, Passaic, Somerset, Middlesex, Monmouth; Westchester, Rockland, Nassau, Suffolk), matching the audience Aston wrote to on 08-02. Captives (State Farm/Allstate/Farmers) and personal-lines-only shops are out. Gaps can extend to larger regional brokers and to personal-lines agencies, but the workflow evidence here is commercial-lines-first. Two questions ride on top of the gap list: does the Aston "Renewal Runway" premise hold, and does this vertical beat residential PM (Mercedes's 09-12 #1 pick) as the entry market for a solo operator with one close? **Answer to the second, up front: no, it doesn't. Hold P&C as a second-wave, referral-led vertical. Don't source it cold.** Reasoning is in the Auctus-fit callout.
+Scope is NJ/NY suburban independent P&C agencies with 3–8 producers and a real commercial book (Bergen, Morris, Essex, Union, Passaic, Somerset, Middlesex, Monmouth; Westchester, Rockland, Nassau, Suffolk), matching the audience Aston wrote to on 08-02. Captives and consolidator-owned shops (Acrisure, Hub, Brown & Brown, Patriot Growth, Hilb, World, Inszone) are out. This pass keeps the 10-05 gap scan intact and adds what that pass lacked: **named agencies with phones, a call-first top 5, the opener, a 7-day dial plan, and the source file that scales the list.**
+
+**Answer up front.** The 10-05 verdict said "don't cold-source P&C, there's no list." Half of that was wrong. **There is a free name + phone file: the Travelers agent locator lists 845 NJ agencies by town** (address and phone, no principal) [16]. Garden City NY alone returns 22, of which 5 rows are consolidators you'd drop [17]. Carrier locators from FMI (by county, NJ), Andover and NJM Premier add to it [18][19]. So the source-file objection is gone for phones. It still holds for named principals, which you have to get site by site. Revised verdict: **P&C still doesn't replace residential PM as the beachhead, but it earns a bounded 25-dial test cell this week alongside it.** The kill condition is at the bottom.
+
+## Call this week: named targets
+
+Every row was read on 2026-10-06. **Verified** means the phone and lines were read on the agency's own site in this run. **Directory** means a carrier locator, chamber or trade-press listing; confirm before dialing. The size band is inferred from public signals, not measured. No principal name was invented. Where a site names none, the row says so and the gatekeeper line below covers it.
+
+| # | Agency | Town / county | Main phone | Principal (as published) | Commercial + real-estate hook | Tier |
+|---|---|---|---|---|---|---|
+| 1 | **Eidman Insurance Agency** (eidmanagency.com) | Nanuet / Rockland NY | (845) 353-4940 | Not named; "3rd generation." Commercial team by first name: Elizabeth, Danielle, Lynne | **Landlords, Lessors Risk**, BOP, GL, property, E&O, D&O, bonds. Claims **1,500+ business clients**. Three commercial account handlers is the exact Runway buyer | Verified |
+| 2 | **Mauser & Tobin** (mausertobin.com) | Garden City / Nassau NY | 516-747-0171 | Not named | **Condo building, landlord & rental property**, commercial property, restaurant, retail, cyber. 90+ yrs, licensed in 8 states. Site says 1225 Franklin Ave Ste 500; Travelers locator says 1325 Franklin, so confirm the address | Verified |
+| 3 | **Edward DeFeo Insurance** (defeoagency.com) | Florham Park / Morris NJ | (973) 822-2229 | Not named; family-owned since 1948 | **Contractors**, commercial package, group benefits. Licensed NJ/NY/PA/NC/FL, serves NYC | Verified |
+| 4 | **Benson Thomson Agency** (bensonthomson.com) | Dover / Morris NJ | 973-366-0010 | **Jay Thomson** runs day-to-day | Business, workers comp, court/fiduciary bonds. Morris County's oldest family agency (1921) | Verified |
+| 5 | **The Town Agency** (thetownagency.com) | Garden City / Nassau NY | (516) 294-1000 · text (516) 522-0387 · info@thetownagency.com | Not named; family-owned since 1968 | **Landlord insurance**, business, umbrella. Only target with a published email and text line | Verified |
+| 6 | **Bogle Agency Insurance** (bogleagency.com) | Lyndhurst / Bergen NJ | (201) 939-1076 | **Philip R. Bogle**, president per 2014/2021 trade press (re-verify) | Business, professional liability, D&O, cyber, umbrella, bonds. **~80% personal / 20% commercial** (Rough Notes), so it's a weaker Runway fit. Renaissance Alliance member | Verified (principal: directory) |
+| 7 | Gonzalez & Company Insurance Agency | North Bergen / Hudson NJ | (201) 430-7985 | Not found | **Building insurance for apartments, condos, commercial property**, plus WC and commercial auto. Strongest real-estate hook on the list, but Hudson is outside the core county set | Directory |
+| 8 | Puharic and Associates | Manasquan / Monmouth NJ | 732-655-6200 | **Adam Puharic**, principal (opened 2019; Jersey Shore Chamber treasurer) | Small-business P&C, southern Monmouth / northern Ocean. A young solo-founded shop, so likely an AMS-light buyer | Directory |
+| 9 | Oliver L.E. Soden Agency | Manasquan + Jamesburg NJ | (from Andover locator) | **Robert Soden**, president; **Hal Soden Jr.**, principal | Commercial: Planet Fitness franchise niche, restaurants, manufacturers. NJM Premier agent. Probably above the 8-producer band, so call as a "bigger fish" | Directory |
+| 10 | The MacCormack Agency | Somerset NJ | (Andover locator) | Founded 1965 by Frank MacCormack Sr.; current principal not found | Full-service P&C | Directory |
+| 11 | The Viking Agency Inc | Garden City / Nassau NY | (516) 496-7711 | Not found | Travelers commercial appointment | Directory |
+| 12 | Serres Visone & Rice Inc | Garden City / Nassau NY | (516) 503-6550 | Not found | Travelers commercial appointment. Same phone as Versatile Insurance Programs, so it may run a program/MGA arm | Directory |
+| 13 | Rosenblatt Leon Inc | Garden City / Nassau NY | (516) 683-1101 | Not found | Travelers commercial appointment | Directory |
+| 14 | Newbrook Insurance Agency | Port Jefferson Station / Suffolk NY | (directory) | Not found | Personal + commercial since 1969 | Directory |
+| 15 | Westrock Insurance Agency | Rockland NY | (directory) | Not found | 20+ carriers, since 2002 | Directory |
+
+**Bigger-fish tier (above the band; call only after the test cell):** Levitt-Fuirst Associates, Tarrytown (Westchester): **Ken Fuirst, co-president**, plus Jason Schiciano. It has 70+ staff, a construction and real-estate specialty, and 520 White Plains Rd [20]. At that size it likely runs Epic/AMS360 with native expiration workflows, so Policy Check / Advice Ledger is the pitch there, not Runway.
+
+**Dropped as dead or out of scope:** Joyce Agency (joyceagency.com is a parked GoDaddy domain, so the listing is stale). Avanti Associates (Hilb-owned). Acrisure, Patriot Growth/Treiber, and Brown & Brown rows in the Garden City locator (consolidators).
+
+**Count:** 15 small-band targets (6 verified on their own sites, 9 directory-only), plus 1 bigger fish. Five of them carry an explicit landlord/condo/apartment line (#1, #2, #5, #7, plus Levitt-Fuirst real estate). Those agencies already insure the kind of firms Auctus sells to.
+
+### Call-first top 5 (why each)
+1. **Eidman (Nanuet).** It has a named 3-person commercial desk, 1,500+ business accounts, and Landlords + Lessors Risk lines. That's the most renewal volume per producer on the list, and the habitational book ties straight to Auctus's PM work. Risk: it's in NY, so expect the Part 500 vendor question (see Uncertain).
+2. **Mauser & Tobin (Garden City).** Condo-building and landlord lines across 8 states means a multi-state renewal calendar with real expiration-date sprawl. Strong fit for the Runway pitch.
+3. **Edward DeFeo (Florham Park).** NJ, so no Part 500 friction. A contractors book means heavy COI volume (gap #3) and annual WC/GL audits on top of renewals.
+4. **Benson Thomson (Dover).** The only verified target with a **named operator (Jay Thomson)**, so Kenneth can ask for him by name. NJ, a small family shop, and probably AMS-light.
+5. **The Town Agency (Garden City).** A landlord book, plus the **only published email (info@)**, so it's the one agency where Kenneth can send the 4-line email first and call second.
+
+## The opener, the ask, the follow-up
+
+**Gatekeeper (most likely pickup):** "Hi, this is Kenneth Lionel. Who handles renewals on your commercial accounts, you or [Jay / the owner]? I've got a two-minute question about how you track expirations." If they name a person, ask for them. If they say "send an email," answer: "Will do. What's the best address for [name]?" Never end the call without a name.
+
+**20-second opener (principal):** "Kenneth Lionel, Auctus. I'll be quick. Commercial renewal rates fell again in Q2: GL is up only about 5.4%, down from 7.2% at the start of the year, and property is around 6.4%. That means more of your book gets shopped every renewal. I build a renewal clock that reads your expiration report and flags any account at 90, 60 or 30 days with no producer activity logged. It also builds the coverage-gap checklist, so declines get documented for E&O. No integration: one CSV export from your system. Can I ask one question?"
+
+**Discovery question:** "When a commercial account is 60 days out and nobody's touched it, how do you find out today?" Good answers to hear: "spreadsheet," "memory," "the CSR tells me," "we don't." Any of those is the pain. If they say "our AMS does it," ask "Does anyone actually work that list every week?" That separates BROKEN usage from MISSING tooling.
+
+**The ask:** "Give me 15 minutes Thursday at 10 or Friday at 2. I'll show you what it flags on a sample book. If it's not useful, you've lost 15 minutes." Name the day and time every time. Kenneth's own tape shows 53 connects and 0 meetings booked, and "was a specific day and time named" is one of the things the trainer scores.
+
+**Follow-up email (4 lines, send same day):**
+> Subject: renewals at [Agency]
+> [Name], thanks for the time. Quick recap: commercial renewal rates have softened two quarters running, so a late renewal costs more than it did a year ago.
+> I set up a renewal clock that flags untouched accounts at 90/60/30 days and logs coverage declines for your E&O file. It runs off one CSV export, with no integration.
+> 15 minutes Thursday 10am or Friday 2pm? — Kenneth
+
+**Price when asked:** the Runway + Advice Ledger bundle at **$2,000/mo** (the middle of the current $1,750 / $2,000 / $2,500 ladder). Don't quote Aston's 08-02 $4,500 + $750, which sits off-ladder.
+
+## Warm path (referral-first stays the better channel)
+
+Every brokerage and PM firm Auctus touches buys its office package, GL and E&O from a local independent agent. The ask to a current client (Stanton, the BHS Hoboken contact, any live PM prospect) is one line: **"Who's your insurance agent for the office and E&O? I'm building something for agencies and I'd value a 10-minute intro."** One warm intro beats roughly 25 cold dials on the benchmarks Auctus already has (LinkedIn-opened 89/213 vs cold email 0/66, per the connect-path layer). Ask every current client this week. It costs nothing and doesn't depend on how the cold test cell goes.
+
+## Source file: resolved (phones), open (principals)
+
+- **Travelers agent locator** (agent.travelers.com/nj): **845 NJ agencies**, browsable by town, each row with address and phone [16]. Garden City NY returns 22 rows, 5 of them consolidators [17]. Each town page is fetchable, so a Class C scraper can build the NJ+NY phone file in one pass. Hand to **bmw** as a source-level list, not a per-lead grind. Travelers only lists agencies holding a Travelers appointment, which skews toward commercial-capable shops. That's the right bias for this offer.
+- **FMI agent locator by county** (fmiweb.com/site/locate-agent/<county>): NJ county-level agency lists [18]. Count not pulled this run (VERIFY).
+- **Andover Companies and NJM Premier agent locators**: per-agency pages with phone, and NJM tags commercial "Premier" agents [19].
+- **Principal names:** no file has them at scale. Get them from the agency's own site (6/6 verified sites published a phone, 2/6 named an operator), Rough Notes / Insurance Business profiles, or the gatekeeper line.
+- **Census CBP NAICS 524210 NJ+NY by size band:** still not pulled (API needs a key, and no published table was found). The 845 Travelers-appointed NJ agencies is a floor for the commercial-capable universe, not a band count.
+
+## 7-day plan (Tue 10-06 → Mon 10-12)
+
+| Day | Action | Target |
+|---|---|---|
+| Tue | Send the one-line warm-path ask to every current client (Stanton, BHS, live PM prospects). Email The Town Agency (info@) with the 4-line note | ≥3 asks out |
+| Wed | Dial #1–#5 (top 5) from 9:30–11:30, gatekeeper line first. Log every outcome into the trainer tape | 5 dials, 5 names captured |
+| Thu | Dial #6–#15, then a second attempt on any #1–#5 with no name. bmw starts the Travelers locator pull (Bergen, Morris, Nassau, Rockland towns) | 15 dials |
+| Fri | Run any booked meeting with a demo on a dummy 40-account expiration CSV (stark builds it Wed/Thu, ≤2 hrs) | — |
+| Mon | Score: dials, connects, names captured, meetings booked, warm intros received | Go/no-go |
+
+**Success bar:** 2 meetings booked from 25 dials (8%), or 1 warm intro accepted. **Kill condition:** 25 dials and 0 meetings and 0 warm intros by 2026-10-16 → shelve P&C cold outreach and keep it referral-only until two PM clients are live. **Kill check: 2026-10-20.**
 
 ## Top gaps (ranked, all buckets)
 
@@ -54,7 +133,7 @@ Scope is NJ/NY suburban independent P&C agencies with 3–8 producers and a mean
 - **Gap 10 — "Part 500 Pack"** (NY only): MFA/asset-inventory evidence plus the annual certification binder. ACV: $300–600/mo. Low ceiling, but it's a compliance foot-in-door that gets Auctus onto the agency's vendor list.
 
 ## Where I'm uncertain
-- **The buyer-universe file is NOT found.** NJ DOBI Licensee Search returns name, mailing address, license number, type and status for organizations, but **no phone and no confirmed bulk export** [13]. I found no NY DFS open dataset of licensed agencies on data.ny.gov. There is no analogue to the NJ Daniel's Law registry (title) or data.ny.gov yg7h-zjbf (brokerages). Big I NY says it represents 1,450+ agencies (statewide, including upstate) [14]. I couldn't get the Big I NJ count. **VERIFY:** NIPR/state bulk producer-list purchase terms and the DOBI search's org-only filter.
+- **The buyer-universe file (superseded 10-06: the Travelers locator solves phones; see Source file above).** Original 10-05 note: NJ DOBI Licensee Search returns name, mailing address, license number, type and status for organizations, but **no phone and no confirmed bulk export** [13]. I found no NY DFS open dataset of licensed agencies on data.ny.gov. There is no analogue to the NJ Daniel's Law registry (title) or data.ny.gov yg7h-zjbf (brokerages). Big I NY says it represents 1,450+ agencies (statewide, including upstate) [14]. I couldn't get the Big I NJ count. **VERIFY:** NIPR/state bulk producer-list purchase terms and the DOBI search's org-only filter.
 - **NJ/NY establishment counts in the 5–49 band are unmeasured.** The Census CBP API now requires a key (HTTP 302 → "Missing Key"), so NAICS 524210 counts for NJ+NY weren't pulled. Without them I can't compare against PM's 2,046 the way 09-12 did. Next pass: get a free Census key into `.env`.
 - **The Part 500 vendor clause (VERIFY):** I believe 500.11 (third-party service provider policy) survives the 500.19(a) limited exemption. If so, a NY agency that sends Auctus its expiration CSV is supposed to have diligenced Auctus first. Same shape as the title 314.4(f) finding from 09-12: it binds the buyer, a solo can clear it cheaply, and **it's friction, not a moat.** It does put pressure on Aston's "send me the CSV" CTA in NY.
 - **Aston premise, partially holds.** "The date is in the AMS and nothing reads it" is true for behavior, but Epic and AMS360 ship native expiration lists and activity workflows. In those shops the gap is BROKEN usage, not a MISSING tool, and the pitch has to compete with "turn on the feature you already pay for." It's strongest at HawkSoft/EZLynx/NowCerts shops. AMS-per-user pricing cited ($94–180/user/mo) comes from secondary comparison sites [15], low confidence.
@@ -74,13 +153,14 @@ Scope is NJ/NY suburban independent P&C agencies with 3–8 producers and a mean
 - Gap 4 (Submission prep): Indio/Applied own this lane inside Epic shops.
 - Gap 11 (Call intake): a solved, crowded category.
 
-**Entry-market verdict vs residential PM: P&C loses today on three counts.** (1) No free file names principal + phone, so BMW would be back to per-lead enrichment, the exact 23-of-25 blocked-email defect 09-12 tried to fix at the source. (2) NY-side vendor diligence adds a trust step for a solo with one reference. (3) Vendor density is far higher than in PM or brokerage. What P&C has going for it: copy is ready, there's a dated macro why-now (softening), and Runway needs no integration.
+**Entry-market verdict vs residential PM (revised 10-06): P&C still loses as the beachhead, and objection (1) is now half-resolved.** (1) No free file names the principal. Phones are now solved via the Travelers locator (845 NJ), so BMW would be back to per-lead enrichment, the exact 23-of-25 blocked-email defect 09-12 tried to fix at the source. (2) NY-side vendor diligence adds a trust step for a solo with one reference. (3) Vendor density is far higher than in PM or brokerage. What P&C has going for it: copy is ready, there's a dated macro why-now (softening), and Runway needs no integration.
 
-**Recommended wedge:** don't cold-source. Run **Renewal Runway + Advice Ledger** as one $2,000/mo bundle ("the renewal file that defends itself": retention on the front, E&O trail on the back), sold **referral-first** through existing Auctus clients' own commercial agents. Every brokerage and PM firm Auctus touches has an independent agent writing its E&O/GL/property, which is a warm path the brokerage-first motion creates for free. Expand into Policy Check via a Patra-style partner once two agencies are live.
+**Recommended wedge (revised 10-06):** referral-first stays primary, plus one bounded 25-dial cold test cell off the named list above. Run **Renewal Runway + Advice Ledger** as one $2,000/mo bundle ("the renewal file that defends itself": retention on the front, E&O trail on the back), sold **referral-first** through existing Auctus clients' own commercial agents. Every brokerage and PM firm Auctus touches has an independent agent writing its E&O/GL/property, which is a warm path the brokerage-first motion creates for free. Expand into Policy Check via a Patra-style partner once two agencies are live.
 
 ## Next pass
-- Get a Census API key and pull CBP 2022 NAICS 524210 for NJ+NY by size band, so the 09-12 entry ranking can include P&C on equal terms.
-- Verify the NIPR / NJ DOBI bulk producer-list terms and whether 500.11 applies under the limited exemption. Either finding could flip the source-file or trust verdict.
+- bmw: scrape the Travelers locator town pages for the 12 core counties into a CSV (name, address, phone), drop consolidators, and dedupe against FMI/NJM. Class C, no model.
+- Pull principal names for the 9 directory-only rows from their own sites before Thursday's dials.
+- Census CBP key: still open. Part 500.11 under the limited exemption: still open (matters for #1 Eidman, #2 Mauser & Tobin, #5 Town Agency, and the NY rows #11–15).
 
 ## Sources
 
@@ -102,7 +182,14 @@ Accessed 2026-10-05. Tiers: **primary** (gov, association survey, SEC filing), *
 14. **Big I New York fact sheet 2025.** https://www.biginy.org/SiteAssets/Documents/BigINY_FactSheet_2025.pdf. 1,450+ member agencies. Tier: primary (association), search-summary only.
 15. **QuoteSweep AMS comparison 2026 / Capterra HawkSoft.** https://www.quotesweep.com/blog/ams-comparison-2026. AMS pricing and complaints. Tier: vendor/aggregator.
 
+16. **Travelers agent locator, NJ.** https://agent.travelers.com/nj. "845 Insurance Agencies in New Jersey," by town, address + phone. Tier: primary (carrier directory).
+17. **Travelers agent locator, Garden City NY.** https://agent.travelers.com/ny/garden-city. 22 agencies, incl. Town Agency, Viking, Mauser & Tobin, Serres Visone & Rice, Rosenblatt Leon. Tier: primary.
+18. **FMI agent locator by county.** https://www.fmiweb.com/site/locate-agent/hudson. Tier: primary (carrier directory).
+19. **Andover / NJM locators.** https://www.andovercompanies.com/agent-locator/oliver-l-e-soden-agency-corp-manasquan/ ; https://www.njm.com/insurance/business/agents/101434. Tier: primary.
+20. **Agency first-party sites read 2026-10-06:** eidmanagency.com, mausertobin.com, defeoagency.com, bensonthomson.com, thetownagency.com, bogleagency.com. Levitt-Fuirst: Westfair insurance list (https://westfaironline.com/wp-content/uploads/2019/01/Insur_W_2019.pdf), 2019 vintage. Bogle principal: Rough Notes (https://roughnotes.com/reaching-next-level/) and The Observer 2014. Puharic: Asbury Park Chamber (https://asburyparkchamber.com/?p=23272). Soden: Authentic Insurance case study + Insurance Business Young Guns 2016. Tier: primary (own sites) / trade (principals).
+
 ### Triangulation notes
+- **Target phones:** Town Agency (516) 294-1000 and Mauser & Tobin 516-747-0171 match across the agencies' own sites and the Travelers locator [17][20]. Mauser & Tobin's street number differs between the two (1225 vs 1325 Franklin), so re-verify the address before any mail. Benson Thomson 973-366-0010 matches its own site and the search summary.
 - **E&O "coverage not procured" is the #1 cause**: [3] and [4] agree on rank and disagree on share (61% vs ~30%). The gap is likely a definition difference (Utica's lifetime book vs. a broader all-carrier cut). Rank is solid; the share isn't.
 - **Commercial pricing softening**: [5] across two quarters and two outlets, consistent with [2]'s commercial-growth slowdown. Converges.
 - **COI cost**: [6] (association, measured) and [7] (vendor, ranged) overlap at $5–18. The vendor's upper $25 and the rework % are single-source.

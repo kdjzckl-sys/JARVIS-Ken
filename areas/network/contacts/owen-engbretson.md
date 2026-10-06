@@ -10,9 +10,9 @@ how_met: cold
 status: cold
 sourced: 2026-09-08
 first_touch: ""
-planned_first_touch: 2026-09-11
+planned_first_touch: 2026-10-13
 last_touch: ""
-next_touch: 2026-09-11
+next_touch: 2026-10-13
 priority: high
 pirate_overlap: false
 email: owen.engbretson@ny.frb.org
@@ -30,7 +30,7 @@ email_verified: ""
 blocked_by: ""
 source_urls:
   - https://libertystreeteconomics.newyorkfed.org/2026/04/the-fed-has-two-tools-to-influence-money-market-conditions/
-headline: "Liberty lacrosse, and a repo question"
+headline: "0.9 bp and $429 billion: a repo question"
 queued_at: "2026-09-22"
 gmail_draft_at: "2026-09-28"
 ---
@@ -104,42 +104,39 @@ nothing; queuing them costs the one thing this lane is actually short of, which 
 `s-and-t` — 4–8 week minimum gap. One follow-up maximum, then park. **If he replies, the
 ceiling stops applying** — a research analyst is a peer-adjacent contact, not a gatekeeper.
 
-## Draft - first touch (personalized batch, 2026-09-22)
+## Draft: first touch, kenneth-t1 rewrite (2026-10-05). SUPERSEDES the 09-22 draft and the 09-28 Gmail draft.
 
-**Subject:** Liberty lacrosse, and a repo question
+**Channel: email to owen.engbretson@ny.frb.org.** The address is printed on page 2 of Staff Report No. 1189 ("Repo and the Liquidity Risk Premium", Copeland & Engbretson, March 2026), re-read by extro 2026-10-05 from the PDF itself. That corrects the "NO email exists" section above, which predates the staff report check on 09-10. **Send Tue 2026-10-13.**
 
-**Personal hook:** Played boys lacrosse for Liberty HS, Hillsboro OR - named in the Hillsboro News-Times, 22 May 2019. Kenneth plays lacrosse.
-
-**Hook source:** https://hillsboronewstimes.com/2019/05/22/liberty-drops-playoff-game-to-lake-oswego-18-6/
+**Subject:** 0.9 bp and $429 billion: a repo question
 
 ```
-Owen -
+Hey Owen,
 
-Cold note. I play lacrosse, so finding Liberty in Hillsboro behind a Federal Reserve Bank of New York repo paper is what made me actually read the paper.
+Your March staff report with Adam Copeland finds that 100 basis points on IORB moves the repo liquidity risk premium by about 0.9 bp, the same as a $429 billion drop in reserves. Which of those two levers does the Desk actually watch?
 
-Your April piece with Adam Copeland splits the two tools into rate and quantity. What I cannot see from outside: day to day, which one does the desk reason in first?
+I'm a Mathematical Finance sophomore at Seton Hall and I built a walk-forward model of 36 years of FOMC decisions.
 
-I built two companies and cover a sector on our student fund. 15 minutes if that is easier than typing. One line is plenty if not.
+Could I call you one afternoon next week, Tuesday to Thursday?
+
+Best regards,
+Kenneth Lionel
 ```
 
-**Gate:** cleared `os/career/outreach` on 2026-09-22 as part of a 35-message batch (mean boilerplate share 5.1%).
+- Gate `--level analyst`: MASS 0 / SIGNAL 69, SEND (`py -3 os/career/outreach/cli.py score --stdin --level analyst`, 2026-10-05). 80 words, 455 characters.
+- **Hook, rung 4 (his published work), verified 2026-10-05 against the SR1189 abstract:** "a 100-basis-point increase in the interest rate on reserve balances results in a 0.9 basis point increase in the liquidity risk premium ... The same effect on this risk premium can be achieved by a $429 billion decrease in the aggregate reserves."
+- **What was wrong with the 09-22 draft:** it opened "Owen - / Cold note.", ran over 80 words, asked for "15 minutes", and led on the lacrosse hook.
+- **The lacrosse hook is held, not used.** The 2019 Hillsboro News-Times article is real and prints "junior Owen Engbretson" for Liberty HS (re-fetched 2026-10-05). But **nothing public links that player to the NY Fed analyst.** A rare surname and a plausible timeline (HS class of 2020, college class of 2024, RA seat) are inference, not proof. That's the Makino failure class. **Unlock:** Kenneth opens Owen's LinkedIn profile, and if it shows Liberty HS or Hillsboro, the line "I play lacrosse too, and saw you played for Liberty in Hillsboro." may be added as the hook's second sentence (re-score after).
+- **Delete the 2026-09-28 Gmail draft** (old text) before sending this one. Two drafts in the mailbox to the same person is how the wrong one goes out.
+- **Seat freshness:** the newest first-party byline is the April 2026 LSE post plus the March 2026 staff report. No fresher bio exists. Re-check on send day per the note below; soften to past tense if he's listed as "former".
 
 ## Follow-up trigger
 
-**If no reply or accept by 2026-10-16** (5 weeks), send once, only if accepted:
-
-> Owen — following up once, then I'll stop. Narrower: of the two tools, which one does the Desk actually lean on when conditions tighten — IORB or the ON RRP? One word is a fine answer.
-
-*(183 characters, machine-counted 2026-09-08.)*
-
-**Nothing by 2026-11-20** — park to 2027-01-15. **Do not send a third message.**
-
-**If he replies:** 24-hour rule. Do not immediately ask about internships. The correct
-second move is a second real question, then — only if the thread is genuinely alive — an
-ask about how he got the seat.
+If no reply 10 business days after the send (by about 2026-10-27), send one t1 with something new: the FOMC model's call for the next meeting and the driver it weights most. Then stop. **Do not send a third message.**
 
 ## Touchpoints
 
+- 2026-10-05: Connect queue issued `affinity_open` (lacrosse). Hook verified against the source: the article is real, but the person-link is unproven, so the lacrosse line is held. Draft rewritten in place to kenneth-t1 on the SR1189 result, email channel confirmed from the PDF. Send 2026-10-13. Nothing sent.
 - 2026-09-08 — Sourced by extro. The Liberty Street Economics post was **fetched and read directly by extro**, not taken from a relay or a search snippet: the author bio line, the publication date, the 226bp/2.1–3.5bp estimate and the 7.5bp dealer spread were each read verbatim off the retrieved page. All five gate fields pass. Channel resolved to LinkedIn; no email published for him, none constructed. Entered as a deliberate second live thread inside the R&S Group with the reasoning recorded above. Draft staged 2026-09-11. No contact made.
 
 ## Notes

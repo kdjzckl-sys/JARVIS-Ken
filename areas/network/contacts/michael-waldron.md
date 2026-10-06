@@ -44,19 +44,23 @@ He's a low-friction Seton Hall door inside JPMorgan, one year out. His seat isn'
 
 ## Touchpoints
 - 2025-09-10: Connected on LinkedIn. Never messaged.
-- 2026-10-04: Entered from the connect queue (move: linkedin_note). Draft below, send 2026-12-01. Nothing sent.
+- 2026-10-04: Entered from the connect queue (move: linkedin_note). Draft written, send 2026-12-01. Nothing sent.
+- 2026-10-05: Queue re-issued as `exchange_feature` (open draft). Draft fixed in place: the seat question was replaced by the Stillman Exchange feature ask. Same send date. Nothing sent.
 
-## Draft: LinkedIn message (1st-degree, never messaged, send Tue 2026-12-01)
+## Draft: Stillman Exchange feature ask, LinkedIn message (1st-degree, never messaged). Send Tue 2026-12-01.
+
+**Supersedes the 2026-10-04 seat-question draft** (also quoted in `connect/drafts/2026-10-04.md`, `li:michael-waldron`, which must not be sent). On 10-05 the queue re-issued him as `exchange_feature`: his rung moved from connected to institution once the SHU bridge was on file. The feature is the better trade. He gets a published profile, and the interview is the conversation. Kenneth's side, "Stillman Exchange staff writer", is a fact in `os/career/connect/profile.json`.
 
 > Hey Michael,
 >
-> You led engagements for Seton Hall's Consult Your Community, then turned a JPMorgan internship into the corporate analyst program. What does the competitive-intelligence team hand leadership each week?
+> Seton Hall's Class of 2026 feature follows you from VP of engagements at Consult Your Community into JPMorgan's corporate analyst program. I write for the Stillman Exchange, and that path is one current Stillman students should read about.
 >
-> I'm a Seton Hall Math Finance sophomore. I built a model of 36 years of Fed decisions, so reading a market from data is the part of your job I'd most like to understand.
+> Would you be willing to speak with me for a feature in the next two weeks? I can send the questions ahead, and if answering in writing is easier, that works too.
 
-- 58 words, 359 chars. Gate analyst: MASS 5 / SIGNAL 69, SEND (2026-10-04). No sign-off (chat register).
-- Date: JPMorgan has ten sends between 10-08 and 11-17 on the sheet. The week of 11-30 is the first clear one.
-- Follow-up trigger: none. Park if silent by 2027-01-15.
+- Gate `--level alumni`: MASS 3 / SIGNAL 74, SEND (`py -3 os/career/outreach/cli.py score --stdin --level alumni`, 2026-10-05). 72 words, 416 characters. No sign-off (chat register).
+- **Prerequisite:** the Stillman Exchange editor agrees to run an alumni-path feature before this goes. An ask for a feature the paper won't print is a promise Kenneth can't keep.
+- Date kept at 12-01: JPMorgan has ten sends between 10-08 and 11-17, and pirate's row says "not this semester" for any fund ask. A paper feature isn't a fund ask, but December keeps the two well apart.
+- Follow-up trigger: if no reply in 14 days, one message with three interview questions written out. Then stop. Park if silent by 2027-01-15.
 
 ## Notes
 - Also in pirate's `alumni/pipeline.md` (row 830): "NOT drafted, and not this semester". The connect queue issued him to extro today, and a December date respects pirate's "not this semester" in spirit.

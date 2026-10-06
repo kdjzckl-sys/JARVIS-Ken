@@ -2267,3 +2267,24 @@ Source: `raw/web/2026-10-01-emergent-alignment-and-the-projectability-of-ethical
 - **Updated**: `pages/entities/jarvis.md` — source added to frontmatter.
 - **Updated**: `index.md` — new source entry prepended; new entries for [[emergent-alignment]], [[persona-selection-model]], [[ethical-persona-projectability]] added to Concepts section; [[emergent-misalignment]] and [[synthetic-persona-pretraining]] entries updated.
 - §4a check: source page → [[auctus-systems-and-ops]] ✓ (entity, first Connections link); [[jarvis]] ✓ (entity, second Connections link); entity frontmatter updated ✓; new concept stubs → [[auctus-systems-and-ops]] and [[jarvis]] ✓ (in Connections of each stub); [[emergent-misalignment]] → [[auctus-systems-and-ops]] ✓ (pre-existing); [[synthetic-persona-pretraining]] → [[auctus-systems-and-ops]] ✓ (pre-existing); no orphans.
+
+## [2026-10-05] ingest | The Hitchhiker's Guide to Rubric Quality Understanding and Enrichment (arXiv:2604.01375)
+
+- New source page: `pages/sources/2026-10-05-the-hitchhikers-guide-to-rubric-quality-understanding-and-en.md` — arXiv:2604.01375v4; introduces RIFT (RubrIc-Failure Taxonomy), 9 failure modes under reliability + content validity; linear probe identifies injected RIFT mode at 75.0% vs 56.7% for frontier model; **load-bearing finding**: 10/48 expert-authored rubrics on GDPval and Terminal-Bench weight criteria backwards; abstract only
+- New concept stub: `pages/concepts/rubric-failure-taxonomy.md` — RIFT nine-mode taxonomy; reliability + content validity axes; backwards-weighting is the content-validity failure with direct operational relevance to JARVIS eval gates; links to [[eval-safety-gap]], [[agentic-evaluation]], [[jarvis]], [[gdpval-benchmark]], [[terminal-bench]]
+- New entity stub: `pages/entities/terminal-bench.md` — AI eval benchmark; one of two benchmarks where backwards-weighted rubrics were found; [[gdpval-benchmark]] co-stub
+- New entity stub: `pages/entities/gdpval-benchmark.md` — AI eval benchmark; companion to terminal-bench in RIFT study
+- Updated: `pages/entities/jarvis.md` — source-id added to frontmatter; `last_updated: 2026-10-05`
+- Updated: `pages/concepts/eval-safety-gap.md` — source-id added to frontmatter (extends LLM-as-a-judge evidence stream, stream #4); `last_updated: 2026-10-05`
+- Updated: `index.md` — four new entries appended (1 source, 1 concept, 2 entities)
+- §4a check: source page → [[jarvis]] ✓ (entity, in Connections) + [[terminal-bench]] ✓ (entity stub, created this run) + [[gdpval-benchmark]] ✓ (entity stub, created this run); rubric-failure-taxonomy stub → [[jarvis]] ✓ (entity) + [[gdpval-benchmark]] ✓ + [[terminal-bench]] ✓; terminal-bench stub → [[rubric-failure-taxonomy]] ✓ → [[jarvis]] (one hop); gdpval-benchmark stub → same path; reverse links: jarvis.md + eval-safety-gap.md both carry new source-id ✓; no orphans
+
+## [2026-10-05] ingest | What's Missing in Screen-to-Action? Towards a UI-in-the-Loop Paradigm for Multimodal GUI Reasoning (arXiv:2604.06995)
+
+- New source page: `pages/sources/2026-10-05-whats-missing-in-screen-to-action-towards-a-ui-in-the-loop-p.md` — arXiv:2604.06995v3 (cs.AI); UILoop paradigm: cyclic Screen→UI elements→Action GUI reasoning; MLLMs trained on UI element localization + semantic function + practical usage; UI Comprehension-Bench (26K samples, 3 metrics); SOTA UI understanding claimed; abstract only
+- New concept stub: `pages/concepts/uiloop.md` — UILoop paradigm; cyclic comprehension loop as distinct architectural approach from direct screen-to-action; complementary to GUIDE (Video-RAG) and SeerGuard (pre-execution safety); links to [[auctus-systems-and-ops]], [[jarvis]], [[gui-agent-domain-bias]], [[mobile-gui-agent-safety]], [[on-device-mobile-agents]]
+- Updated: `pages/concepts/gui-agent-domain-bias.md` — source-id added to frontmatter; UILoop added to Connections as complementary fix; TODO note updated (two sources); `last_updated: 2026-10-05`
+- Updated: `pages/entities/jarvis.md` — source-id added to frontmatter sources list
+- Updated: `pages/entities/auctus-systems-and-ops.md` — source-id added to frontmatter sources list; HTML comment prepended (UILoop as GUI-automation capability ceiling); `last_updated: 2026-10-05`
+- Updated: `index.md` — new source entry added (2026-10-05 block); new concept entry [[uiloop]] added; [[gui-agent-domain-bias]] entry updated to 2 sources with UILoop cross-reference
+- §4a check: source page → [[auctus-systems-and-ops]] ✓ (entity, first Connections link) + [[jarvis]] ✓ (entity, second Connections link); uiloop stub → [[auctus-systems-and-ops]] ✓ (entity, first Connections link) + [[jarvis]] ✓ (entity, second Connections link); reverse links: auctus-systems-and-ops.md + jarvis.md both carry new source-id in frontmatter ✓; gui-agent-domain-bias.md → [[jarvis]] ✓ + [[auctus-systems-and-ops]] ✓ (pre-existing); no orphans

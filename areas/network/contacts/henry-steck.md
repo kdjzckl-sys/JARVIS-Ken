@@ -1,0 +1,74 @@
+---
+name: Henry Steck
+network: s-and-t
+tier: associate
+tier_basis: "Export title 'Associate, Transportation & Infrastructure' at Morgan Stanley (Connections.csv, 2026-09-06). 'Associate' is printed. Transportation & Infrastructure is a banking group, not a markets desk; filed s-and-t because CRM-SPEC has no `finance` lane and he sits at a target house."
+entry: sourced
+role: Associate, Transportation & Infrastructure, Morgan Stanley
+firm: Morgan Stanley (Morgan Stanley & Co. LLC, New York; FINRA CRD 7123481, Active, registered since 2020-09-16)
+how_met: school
+how_kenneth_knows: "LinkedIn 1st-degree since 2026-04-13. Never messaged (thread read 2026-10-05: 0 messages)."
+status: cold
+sourced: 2026-10-05
+first_touch: ""
+planned_first_touch: 2026-10-27
+last_touch: ""
+next_touch: 2026-10-27
+priority: high
+pirate_overlap: true
+email: ""
+linkedin: "https://www.linkedin.com/in/henry-steck-417438122"
+channel: linkedin
+channel_verified: verified
+channel_source: "Kenneth's own LinkedIn data export, Connections.csv (Complete_LinkedInDataExport_09-06-2026)"
+source_urls:
+  - https://www.shu.edu/business/news/business-leadership-center-celebrates-class-of-2020.html
+  - https://www.linkedin.com/in/henry-steck-417438122
+  - https://api.brokercheck.finra.org/search/individual/7123481?wt=json
+---
+
+# Henry Steck
+
+## Gate fields: all five pass
+
+| Field | Value | Source |
+|---|---|---|
+| Full name | Henry Steck | SHU feature; Connections.csv |
+| Current firm | Morgan Stanley | Connections.csv (as of 2026-09-06); FINRA CRD 7123481, MS & Co. LLC, Active |
+| Current seat | "Associate, Transportation & Infrastructure" | Connections.csv, Kenneth's own export |
+| Why-them | **Stillman '20 who held leadership roles in Stillman's Student Managed Investment Fund, now the Hall Street Fund, where Kenneth is co-VP.** Joined Morgan Stanley as an Institutional Securities Rotational Analyst in 2020. That's the highest hook on the kenneth-t1 ladder (shared affiliation), at a target bank, at a junior seat. | SHU Business Leadership Center class-of-2020 feature, fetched and read 2026-10-05 |
+| Source URL | https://www.shu.edu/business/news/business-leadership-center-celebrates-class-of-2020.html | retrieved 2026-10-05 (article dated 2020-05-15) |
+
+Verbatim from the SHU page: "Henry Steck, from Illinois, majored in finance and minored in accounting and German." He held leadership roles with "Stillman's Student Managed Investment Fund" and did "five internships during his tenure at the Hall, including stints at Uhlmann Price Securities, Boston Consulting Group and Morgan Stanley." On graduating he joined "Morgan Stanley as an Institutional Securities Rotational Analyst in New York City."
+
+## Title discrepancy, recorded (les-00031)
+- pirate's row (`alumni/pipeline.md`, 2026-09) says "exact current title is not published, do not assert one."
+- A MarketScreener insider page (undated, third-party) says "Market Strategist ... since 2020". **Rejected:** it's an aggregator with no date, and it contradicts both SHU (rotational analyst) and Kenneth's export.
+- **Kenneth's own LinkedIn export (09-06) says "Associate, Transportation & Infrastructure".** That's the gate source. The draft names the group, not a title beyond it.
+
+## Why this person matters
+He sat in Kenneth's exact student seat six years earlier and is now an associate at Morgan Stanley, which is close to the advocate the S&T objective needs. T&I isn't a desk, so his value is the Pirate-to-Pirate read on how the rotational program placed him, plus an internal name at MS. Kenneth already has a 1st-degree connection, so this is a message, not a connection request.
+
+## Draft: LinkedIn message (1st-degree, never messaged). Send Tue 2026-10-27.
+
+> Hey Henry,
+>
+> Seton Hall's class of 2020 feature says you held leadership roles in Stillman's Student Managed Investment Fund. I'm co-VP of that same fund now, the Hall Street Fund, majoring in Math Finance.
+>
+> How did you get from Morgan Stanley's rotational program to Transportation & Infrastructure, and what from the fund still holds up? Happy to send the Merck pitch I wrote for it.
+>
+> When could I call you next week? Tuesdays through Thursdays are open.
+>
+> Kenneth
+
+- Gate `--level associate`: MASS 3 / SIGNAL 69, SEND (`py -3 os/career/outreach/cli.py score --stdin --level associate`, 2026-10-05). 78 words, 464 characters.
+- Date: Morgan Stanley's other sends are Carswell (10-14, SHU '26, corporate treasury) and Hoffman (11-04). 10-27 sits two weeks after Carswell and a week before Hoffman. The three messages share no sentence.
+- Follow-up trigger: if no reply 10 business days after send, one t1 with something new (the Merck pitch itself), then stop.
+
+## Touchpoints
+- 2026-04-13: Connected on LinkedIn. Never messaged.
+- 2026-10-05: Sourced by extro from pirate's `recruiting-2027` handoff (pirate row: "RECRUITING LANE, extro drafts, not pirate"). SHU page re-read first-party; seat taken from Kenneth's export. Draft above, send 2026-10-27. Nothing sent.
+
+## Notes
+- `pirate_overlap: true`. He's in pirate's alumni pipeline, marked extro's. No Hall Street Fund ask may reach him in the same 4-week window as this note.
+- His export row carries a personal Gmail. **Not a channel:** cold email to a personal address is barred, and LinkedIn is the door.

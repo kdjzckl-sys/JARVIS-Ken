@@ -3,9 +3,10 @@ title: GUI Agent Domain Bias
 type: concept
 created: 2026-07-01
 last_updated: 2026-07-01
-sources: [2026-07-01-guide-resolving-domain-bias-in-gui-agents-through-real-time]
+sources: [2026-07-01-guide-resolving-domain-bias-in-gui-agents-through-real-time, 2026-10-05-whats-missing-in-screen-to-action-towards-a-ui-in-the-loop-p]
 tags: [gui-agents, domain-adaptation, computer-use, rag]
 status: stub
+last_updated: 2026-10-05
 ---
 
 # GUI Agent Domain Bias
@@ -23,7 +24,8 @@ GUIDE (arXiv:2603.26266) is the founding source: a training-free, plug-and-play 
 - [[jarvis]] — computer use is in the JARVIS capability stack; domain bias is the key failure mode if JARVIS computer-use or playwright-based agents are deployed against unfamiliar or client-specific software surfaces.
 - [[auctus-systems-and-ops]] — if Auctus deploys GUI/computer-use agents against client-specific software (ERP, CRM, legacy UIs), domain bias is the primary capability ceiling; GUIDE's training-free approach is the remediation path.
 - [[agentic-evaluation]] — OSWorld is the benchmark context; GUI agent domain adaptation as an evaluation axis.
+- [[uiloop]] — complementary architectural fix: UILoop addresses the comprehension gap by making MLLMs explicitly learn UI element localization, semantic functions, and practical usage (cyclic Screen→UI elements→Action); where GUIDE retrieves domain knowledge at inference time, UILoop trains the comprehension step end-to-end.
 
 # TODO: source needed
 
-One source (abstract only). Track full paper and OSWorld leaderboard position for load-bearing claim verification.
+Two sources (both abstract only). Track full papers and OSWorld leaderboard positions for load-bearing claim verification.
