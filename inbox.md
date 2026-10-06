@@ -310,3 +310,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-10-06T05:13:06] [P1] chairman escalation — altego: Reel #1 (10 min, 41 ready @altdotego) + .env fix (5 vars, first user) — both Kenneth-only Day 71 unlocks  Brief: JARVIS/wiki/raw/agents/chairman/2026-10-06-executive-brief.md
 [2026-10-06T05:13:24] [P2] chairman escalation — altego: Midas silent 70d — Hermes profile still broken; Alt. Ego content chain dead  Brief: JARVIS/wiki/raw/agents/chairman/2026-10-06-executive-brief.md
 [2026-10-06 05:14] chairman ran — JARVIS/wiki/raw/agents/chairman/2026-10-06-executive-brief.md (turns=38, cost=$2.1494)
+[2026-10-06 09:42] Vision→Ultron (Wire 2): capacitor-webview-bridge-deep-link-security applies to alt-ego (also auctus, jarvis by pattern) — consider a focused mini-audit for this class. Brief: JARVIS/wiki/raw/agents/vision/2026-10-06-capacitor-webview-bridge-deep-link-security.md
