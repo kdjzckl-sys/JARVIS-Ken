@@ -24,14 +24,19 @@ SEGS = [  # (timeline start s, source start s, duration s)
 FADE_OUT_START = 190 / 30   # crowd spills into the freeze, fades F190 -> F200 under the riser peak
 
 def run(a):
-    r = subprocess.run(a, capture_output=True, text=True)
+    r = subprocess.run(a, capture_output=True, text=True, stdin=subprocess.DEVNULL)
     if r.returncode: sys.exit(r.stderr[-2000:])
     return r.stderr
 
 def bolt_track(out):
+    # The recording's AAC carries odd timestamps (adelay/atrim misbehave on it), so each piece is first
+    # cut to a plain WAV, then placed.
     args, chains = ["ffmpeg", "-v", "error", "-y"], []
     for i, (t0, s0, d) in enumerate(SEGS):
-        args += ["-ss", f"{s0:.3f}", "-t", f"{d:.3f}", "-i", real.SRC]
+        piece = os.path.join(AU, f"_bolt_piece_{i}.wav")
+        run(["ffmpeg", "-v", "error", "-y", "-ss", f"{s0:.3f}", "-i", real.SRC, "-t", f"{d:.3f}", "-vn",
+             "-ar", "48000", "-ac", "2", "-c:a", "pcm_s16le", piece])
+        args += ["-i", piece]
         ms = round(t0 * 1000)
         chains.append(f"[{i}:a]aformat=sample_rates=48000:channel_layouts=stereo,asetpts=PTS-STARTPTS,"
                       f"afade=t=in:d=0.008,afade=t=out:st={d-0.008:.3f}:d=0.008,adelay={ms}|{ms}[s{i}]")
@@ -39,6 +44,7 @@ def bolt_track(out):
          f"amix=inputs={len(SEGS)}:normalize=0,apad,atrim=0:{mix.LEN}," \
          f"afade=t=out:st={FADE_OUT_START:.3f}:d={200/30-FADE_OUT_START:.3f}[o]"
     run(args + ["-filter_complex", fc, "-map", "[o]", "-ar", "48000", "-c:a", "pcm_s16le", out])
+    for i in range(len(SEGS)): os.remove(os.path.join(AU, f"_bolt_piece_{i}.wav"))
 
 def short_term(fn, t0, t1):
     """Mean short-term loudness (LUFS) of fn between t0 and t1."""

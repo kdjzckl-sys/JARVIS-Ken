@@ -75,7 +75,7 @@ BED_DROP_SRC = 12.1536           # downbeat where the track's energy doubles (me
 BED_IN = BED_DROP_SRC / BED_TEMPO - 7.0   # in the retimed track, so the drop lands at 7.000s
 
 def run(a):
-    r = subprocess.run(a, capture_output=True, text=True)
+    r = subprocess.run(a, capture_output=True, text=True, stdin=subprocess.DEVNULL)
     if r.returncode: sys.exit(r.stderr[-2000:])
 
 def render_sfx(out):

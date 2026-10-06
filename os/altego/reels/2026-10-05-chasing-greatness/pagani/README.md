@@ -11,6 +11,11 @@
 - Both are 12.000s / 360 frames with the SFX stem only. The footage plays in real time with hard cuts on beats. Peaks stay on their marks: rim F40, swish F45, forehand F75, Bolt's arms F165 to F179 (0.53x slow-mo into the freeze). There's a 3-frame freeze-hit on F45 and F75. Colour is natural, `normalize` at strength 0.45, with a trace of grain. No AI upscaling.
 - Scripts: `build/real_v3.py` (VARIANT=framed|fullbleed), `build/cards_v3.mjs` (v2 cards + stronger title shadow + 2x tagline/URL, live Inter Tight tagline), `build/assemble_real_v3.sh <variant>`. Covers: `cover/cover_F180_freeze_chasing-greatness_REAL_v3-{framed,fullbleed}.png`.
 
+### v3 + Bolt's original audio
+
+- `preview/REAL-athlete_cut_v3-framed_boltaudio_1080x1920_30fps.mp4` and `preview/REAL-athlete_cut_v3-fullbleed_boltaudio_1080x1920_30fps.mp4` (both 12.000s / 360f).
+- Audio = `audio/mix_boltaudio_12s.wav`. The broadcast audio from the recording plays under F120 to F200, in sync with the picture cuts: 424.400s, 448.733s, then 449.733s running at 1x through the freeze, faded out F190 to F200. The SFX stem has the sprint feet, breath and roar removed (`audio/sfx_stem_noSprintFoley_12s.wav`); the gun and riser stay. The whole mix is two-pass loudnormed to -14.0 LUFS, -1.5 dBTP. Script: `build/bolt_audio.py`.
+
 ## REAL-athlete cut v2: editorial (2026-10-06)
 
 - **`preview/REAL-athlete_cut_v2-editorial_1080x1920_30fps.mp4`**: 12.000s, 360 frames, SFX stem only. Same grid, holds, crops and SFX as v1.
