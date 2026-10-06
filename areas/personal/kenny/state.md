@@ -335,3 +335,5 @@ One line per autonomous run. Newest at bottom.
 - 2026-10-06 08:47 | premarket read: Aug trade balance -$132.6B vs -$102.3B est ($30B miss, widest post-tariff deficit); futures flat; 10Y holding ~5.28-5.30%; Oct 14 CPI remains binary | slug: markets-premarket
 
 - 2026-10-06 12:54 | midday read: CEG +15%/VST +9% nuclear-deal rips AI-power layer; 10Y eases 3bps to 5.28% from Monday cycle high; Dec 9 hike 88% (SOFR options/futures) vs Oct 28 hold 78% (ZQ); Oct 14 CPI is the binary | slug: markets-midday
+
+- 2026-10-06 16:00 | preclose read: SPX 7-session streak on M&A bid, DXY +0.66% draining commodity complex, Oct 28 hike surprise is the flip variable | slug: markets-preclose
