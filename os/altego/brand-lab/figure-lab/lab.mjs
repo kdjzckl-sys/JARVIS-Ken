@@ -20,7 +20,8 @@ const area = pts => pts.reduce((s, p, i) => { const q = pts[(i + 1) % pts.length
 const orient = pts => (area(pts) < 0 ? pts.reverse() : pts); // one winding for every subpath => nonzero fill = union
 
 // Tapered capsule: circle a (ra) to circle b (rb) joined by outer tangents.
-function capsule(a, ra, b, rb, n = 18) {
+const FINE = process.env.FIG_FINE ? 4 : 1; // FIG_FINE=1 samples curves 4x finer for the production export
+function capsule(a, ra, b, rb, n = 18 * FINE) {
   const dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy), ang = Math.atan2(dy, dx);
   const phi = Math.asin(Math.max(-0.99, Math.min(0.99, (ra - rb) / d)));
   const t1 = ang - (Math.PI / 2 + phi), t2 = ang + (Math.PI / 2 + phi), pts = [];
@@ -29,7 +30,7 @@ function capsule(a, ra, b, rb, n = 18) {
   return orient(pts);
 }
 const chain = (nodes) => nodes.slice(0, -1).map((n, i) => capsule(n.p, n.r, nodes[i + 1].p, nodes[i + 1].r));
-const circle = (c, r, n = 40) => orient(Array.from({ length: n }, (_, i) => ({ x: c.x + r * Math.cos(2 * Math.PI * i / n), y: c.y + r * Math.sin(2 * Math.PI * i / n) })));
+const circle = (c, r, n = 40 * FINE) => orient(Array.from({ length: n }, (_, i) => ({ x: c.x + r * Math.cos(2 * Math.PI * i / n), y: c.y + r * Math.sin(2 * Math.PI * i / n) })));
 function catmull(pts, seg = 6) {
   const out = [];
   for (let i = 0; i < pts.length - 1; i++) {
@@ -61,8 +62,9 @@ function figure(o) {
   // torso (right half, then mirrored)
   const sw = v.shoulderHW, chestY = sy + 7, waistY = 41, hipY = 48.5, crotchY = 51.5;
   const half = v.torso === 'v'
-    ? [P(50, sy - 1.6), P(53, sy - 1.5), P(50 + sw * 0.62, sy - 0.7), P(50 + sw, sy + 0.9), P(50 + sw - 0.6, sy + 5.2), P(50 + sw * 0.84, chestY),
-       P(50 + v.waistHW, waistY), P(50 + v.waistHW + 1.2, hipY), P(50 + v.waistHW - 0.6, hipY + 2.6), P(50.8, crotchY), P(50, crotchY + 0.3)]
+    // armpit eases into the chest (no shelf); hips meet the thigh's outer line (4.3 + 4.6 = 8.9) so there's no bump
+    ? [P(50, sy - 1.6), P(53, sy - 1.5), P(50 + sw * 0.62, sy - 0.7), P(50 + sw, sy + 0.9), P(50 + sw - 1.3, sy + 5.6), P(50 + sw * 0.8, chestY + 1.5),
+       P(50 + v.waistHW, waistY), P(50 + 8.5, hipY - 0.5), P(50 + 8.8, hipY + 1.2), P(50 + 7, hipY + 3.2), P(50 + 3.5, crotchY + 0.2), P(50, crotchY + 0.3)]
     : [P(50, sy - 1.6), P(53, sy - 1.5), P(50 + sw * 0.62, sy - 0.7), P(50 + sw, sy + 0.9), P(50 + sw - 1.5, sy + 6), P(50 + 6.6, chestY + 4),
        P(50 + 6.6, waistY), P(50 + 6.4, hipY), P(50 + 5, hipY + 3.5), P(50.8, crotchY + 2), P(50, crotchY + 2.3)];
   const r = catmull(half);
@@ -96,7 +98,7 @@ function figure(o) {
   const all = parts.flat(); const x0 = Math.min(...all.map(p => p.x)), x1 = Math.max(...all.map(p => p.x)), y0 = Math.min(...all.map(p => p.y)), y1 = Math.max(...all.map(p => p.y));
   const s = Math.min(88 / (y1 - y0), 94 / (x1 - x0)), ox = 50 - (x0 + x1) / 2 * s, oy = 50 - (y0 + y1) / 2 * s;
   const T = p => P(p.x * s + ox, p.y * s + oy);
-  const d = parts.map(pts => 'M' + pts.map(T).map(p => p.x.toFixed(2) + ' ' + p.y.toFixed(2)).join('L') + 'Z').join('');
+  const d = parts.map(pts => 'M' + pts.map(T).map(p => p.x.toFixed(FINE > 1 ? 3 : 2) + ' ' + p.y.toFixed(FINE > 1 ? 3 : 2)).join('L') + 'Z').join('');
   const hR = H * s, figH = (y1 - y0) * s, Jt = T(J);
   return {
     d, opts: v,
@@ -216,7 +218,9 @@ async function shot(html, file, width) {
   const f = path.join(OUT, '_r.html'); fs.writeFileSync(f, html);
   const ctx = await browser.newContext({ viewport: { width, height: 800 }, deviceScaleFactor: 2 });
   const p = await ctx.newPage(); await p.goto(pathToFileURL(f).href); await p.waitForLoadState('networkidle');
-  await p.evaluate(() => document.fonts.ready); await p.screenshot({ path: path.join(OUT, file), fullPage: true }); await ctx.close();
+  await p.evaluate(() => document.fonts.ready);
+  try { await p.screenshot({ path: path.join(OUT, file), fullPage: true }); } catch (e) { console.warn(`skipped ${file}: file is open elsewhere (${e.code})`); }
+  await ctx.close();
 }
 const pct = x => (x * 100).toFixed(0) + '%';
 
