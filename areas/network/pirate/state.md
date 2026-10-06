@@ -156,3 +156,7 @@ CRM lives at `areas/network/alumni/`. Briefs at `JARVIS/wiki/raw/agents/pirate/`
 <!-- draft-count: 2 -->
 - 2026-10-05 11:00 | sourced 2 / drafted 2 | slug: pirate-alumni
 <!-- draft-count: 2 -->
+- 2026-10-06 12:30 | sourced 3 verified (Michael Rucker, Apollo MD Finance / CFO Apollo S3 fund, PROMOTED via 486BPOS YOB 1983 -> c.2005 derived; Nick Albuquerque, Wealth Enhancement Assoc FA Warren NJ, c.2023-24 derived from 2022 internship + IAPD 2025; Christopher M. Trainor, Wealth Enhancement VP FA Metro Park NJ, c. late-1990s derived from FINRA 1999 + "over 25 years") + 5 unverified (Hudak CAPTRUST, Arrabito Platinum, Kaye WEG, Damico JPM, Pezantes Barclays) / drafted 2 (CD Albuquerque Forum email Wed 10-14 + CD2; CE Rucker LinkedIn 271/300 Fri 10-16 Zoom Dec 1/3 + CE-A + CE2 197/300) / SEC efts+Archives reopen with contact UA (old 403 note stale) / ~27k bio pages ~110 firms swept / tally 63/26/0 -> 65/27/0, still 0 sent | slug: the-sec-door-reopens-and-the-nj-wealth-vein
+<!-- draft-count: 2 -->
+- 2026-10-06 12:54 | sourced 3 / drafted 2 | slug: pirate-alumni
+<!-- draft-count: 2 -->
