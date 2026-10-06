@@ -8,12 +8,15 @@
 set -euo pipefail
 P="$(cd "$(dirname "$0")/.." && pwd)"
 ENC=(-c:v libx264 -preset slow -crf 12 -pix_fmt yuv420p -r 30)
-HEAD="$P/v5/head_F000-179.mp4"
-OUT="$P/preview/REAL-athlete_cut_v5-fullbleed_pop_1080x1920_30fps.mp4"
-ffmpeg -v error -y -i "$P/v5/picture_F000-209.mp4" -i "$P/cards_v3/title_chasing-greatness_italic_WHITE_overlay.png" \
+# CUTS=hard: v5_hard picture (no whips/punches) + v3 Bolt-audio mix (no whooshes). F180-F359 are shared.
+if [ "${CUTS:-}" = hard ]; then PIC="$P/v5_hard"; AUD="$P/audio/mix_boltaudio_12s.wav"; NAME=hardcuts
+else PIC="$P/v5"; AUD="$P/audio/v4/mix_boltaudio_12s.wav"; NAME=pop; fi
+HEAD="$PIC/head_F000-179.mp4"
+OUT="$P/preview/REAL-athlete_cut_v5-fullbleed_${NAME}_1080x1920_30fps.mp4"
+ffmpeg -v error -y -i "$PIC/picture_F000-209.mp4" -i "$P/cards_v3/title_chasing-greatness_italic_WHITE_overlay.png" \
   -filter_complex "[1:v]format=rgba,loop=loop=179:size=1:start=0,setpts=N/30/TB[tw];[0:v]setpts=N/30/TB[pic];\
 [pic][tw]overlay=0:0:eof_action=pass,format=yuv420p,setsar=1[v]" -map "[v]" -frames:v 180 "${ENC[@]}" "$HEAD"
-ffmpeg -v error -y -i "$HEAD" -framerate 30 -start_number 180 -i "$P/seq_v5/f%04d.png" -i "$P/audio/v4/mix_boltaudio_12s.wav" \
+ffmpeg -v error -y -i "$HEAD" -framerate 30 -start_number 180 -i "$P/seq_v5/f%04d.png" -i "$AUD" \
   -filter_complex "[0:v]setsar=1,format=yuv420p[a];[1:v]setsar=1,format=yuv420p[c];[a][c]concat=n=2:v=1:a=0[v]" \
   -map "[v]" -map 2:a -frames:v 360 "${ENC[@]}" -movflags +faststart -c:a aac -b:a 256k -t 12 "$OUT"
 echo "$OUT"

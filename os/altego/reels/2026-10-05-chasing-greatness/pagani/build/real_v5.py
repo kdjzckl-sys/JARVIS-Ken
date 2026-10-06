@@ -5,15 +5,19 @@ paper here). The slow paper dissolve and the title colour change are drawn by ca
 overlay on F180-F209, so the title and paper move together.
 Reuses v4/picture_raw_F000-209.mp4 (run real_v4.py first).
 Run:  python .../build/real_v5.py      Out: v5/picture_F000-209.mp4
+      CUTS=hard python .../build/real_v5.py   Out: v5_hard/picture_F000-209.mp4 (hard cuts, push-in only)
 """
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import real_v4 as v4
 
-OUT = os.path.join(v4.treat.ROOT, "v5")
+HARD = os.environ.get("CUTS") == "hard"     # CUTS=hard: no whips, no beat punches; only the Bolt push-in
+OUT = os.path.join(v4.treat.ROOT, "v5_hard" if HARD else "v5")
 
 def tables():
     z, dx, blur = v4.tables()
+    if HARD:
+        z, dx, blur = [1.0] * v4.N, [0] * v4.N, [0] * v4.N
     for f in range(165, 210):                 # push-in F165-F209 is added analytically in fx() (PUSH)
         z[f] = 1.0
     return z, dx, blur
@@ -35,4 +39,4 @@ def fx(src, dst):
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
     fx(os.path.join(v4.OUT, "picture_raw_F000-209.mp4"), os.path.join(OUT, "picture_F000-209.mp4"))
-    print("v5/picture_F000-209.mp4")
+    print(os.path.relpath(OUT, v4.treat.ROOT) + "/picture_F000-209.mp4")
