@@ -15,7 +15,7 @@ last_touch: ""
 next_touch: 2026-11-24
 priority: high
 pirate_overlap: false
-email: ""
+email: rteeter@silvercrestgroup.com
 email_pattern: rteeter@silvercrestgroup.com
 email_pattern_basis: "HYPOTHESIS, never observed. Format first-initial+lastname@silvercrestgroup.com established by rhough@silvercrestgroup.com (Richard R. Hough III, Chairman/CEO) and dcampbell@silvercrestgroup.com, both retrieved from Silvercrest Asset Management Group's own DEFA14A and 8-K exhibits. rhough@ recurs in 8-Ks from 2018 through March 2026, so the format is current, not legacy. His own address was NOT retrieved. | https://www.sec.gov/Archives/edgar/data/1549966/000156459020026551/samg-defa14a_20200603.htm"
 linkedin: "https://www.linkedin.com/in/rrteeter/"
@@ -25,8 +25,9 @@ channel: linkedin
 channel_source: "https://www.silvercrestgroup.com/team/robert-r-teeter/"
 channel_verified: verified
 channel_checked: 2026-09-10
-email_source: ""
-email_verified: ""
+email_source: "https://www.silvercrestgroup.com/economic-review-august-2026/"
+email_source_date: 2026-07-30
+email_verified: 2026-10-06
 source_urls:
   - https://www.silvercrestgroup.com/team/robert-r-teeter/
   - https://www.silvercrestgroup.com/economic-review-august-2026/
@@ -106,6 +107,7 @@ The CRM has no Silvercrest contact. One door, this is it.
 
 - 2026-08-15 — Sourced from silvercrestgroup.com/team/robert-r-teeter/ and silvercrestgroup.com/economic-review-august-2026/. All five gate fields pass. Channel confirmed from search results (LinkedIn URL alongside name and title). Draft written and staged 2026-11-24. No contact made.
 - 2026-10-05 — First-party email retrieval pass (OUTCRY brief): NOTHING FOUND for this person; email: stays empty, email_pattern unchanged and still unverified. EDGAR (incl. 2026-09-25 485APOS naming him as PM, no email) and silvercrestgroup.com/team/robert-r-teeter (no email). flast@silvercrestgroup.com re-confirmed current via rhough@ in a 2026-03-16 SAMG 8-K.
+- 2026-10-06 — Second email-retrieval pass (OUTCRY brief: papers, own site, speaker pages, bylines, filings, press contacts). CONFIRMED rteeter@silvercrestgroup.com: mailto in his author block on the Aug 2026 Economic Review (published 2026-07-30) and on /team-members/robert-r-teeter/. Released from HOLD.
 
 ## Draft - first touch (volume batch, 2026-09-28)
 

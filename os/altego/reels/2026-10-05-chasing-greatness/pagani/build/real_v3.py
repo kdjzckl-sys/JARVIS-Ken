@@ -32,8 +32,8 @@ def delogo(t):
 
 # Picture rects for FRAMED (whole picture). Bolt's start comes from a non-fullscreen player whose
 # progress bar overlaps the bottom of the picture, so that one segment loses ~50px at the bottom (still 4:3).
-FR_HD = (0, 60, 1920, 1080)        # x, y, w, h
-FR_SD = (240, 60, 1440, 1080)
+FR_HD = (0, 63, 1920, 1074)  # inset: the player draws a dark line on the top edge        # x, y, w, h
+FR_SD = (242, 63, 1436, 1076)
 FR_SD_START = (276, 62, 1368, 1026)
 
 # segment = (sport, out_first_frame, n_frames, src_start, speed, fullbleed_box(cx, cy, h), framed_rect)

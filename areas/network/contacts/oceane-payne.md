@@ -109,6 +109,7 @@ Then stop.
 ## Touchpoints
 - 2026-09-19 - Sourced from Blaylock Van's first-party About Us roster; public LinkedIn URL retrieved by search, no login. Nothing sent.
 - 2026-10-05 — First-party email retrieval pass (OUTCRY brief): NOTHING FOUND for this person; email: stays empty, email_pattern unchanged and still unverified. Listed as AVP on blaylockvan.com/about-us (no email); EDGAR 0. DOMAIN WARNING: every staff address the firm publishes is @brv-llc.com (ebeller@, emanns@ on blaylockvan.com/contact-us), NONE at @blaylockvan.com. The held opayne@blaylockvan.com is likely the wrong domain as well as unverified.
+- 2026-10-06 — Second email-retrieval pass (OUTCRY brief: papers, own site, speaker pages, bylines, filings, press contacts). UNCONFIRMED. Her blaylockvan.com/leadership/oceane-payne/ page and all 67 leadership entries (WP API) print no address; EDGAR token "opayne" = 0. Every printed staff address is @brv-llc.com, so @blaylockvan.com is likely the wrong domain.
 
 ## Notes
 

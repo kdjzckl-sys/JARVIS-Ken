@@ -27,6 +27,13 @@ Rules for the day:
 | 15 | 8:57 | toby.shea@moodys.com | Chemical engineering, Fletcher, then utilities credit | S&T |
 | 16 | 9:23 | ty@healthymarkets.org | Webster, and why market structure | S&T |
 | 17 | 9:48 | rbacon@castleoaklp.com | Leaving UBS GCM for a boutique | S&T |
+| 18 | 10:09 | rteeter@silvercrestgroup.com | Your August 2026 Review: +9.1% beats, +2.8% moves | S&T (released 10-06, confirmed) |
+| 19 | 10:22 | lbarker@silvercrestgroup.com | Global Equity Analyst at Silvercrest: coverage split | S&T (released 10-06, confirmed) |
+| 20 | 10:36 | phil.mackintosh@nasdaq.com | From KPMG chartered accountant to Nasdaq | S&T (was "blocked"; address confirmed) |
+| 21 | 10:51 | **vb@longtailalpha.com** | Tail risk frameworks, from PIMCO to LongTail Alpha | S&T (**change the recipient**; the old vbhansali@ was wrong) |
+
+Rows 20–21 bounced on 10-05, so there may not be a draft left. Resend from the bounced copy in Sent, or copy the body into a new draft.
+Rows 18–21 were confirmed by extro on 10-06 from first-party sources. The source URL is in each contact file.
 
 ## Not on the sheet
 

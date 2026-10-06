@@ -16,9 +16,9 @@ next_touch: 2026-11-16   # REVIEW DATE, NOT A SEND DATE. See "Block" below.
 blocked_by: retrieved-channel
 priority: medium
 pirate_overlap: false
-email: ""
+email: vb@longtailalpha.com
 email_pattern: "vbhansali@longtailalpha.com"
-email_pattern_basis: "longtail alpha published format (low confidence), constructed 2026-09-28 by bin/network/email_patterns.py. HYPOTHESIS — never observed."
+email_pattern_basis: "WRONG (2026-10-06): the firm prints vb@longtailalpha.com for him, see email:. Original basis: longtail alpha published format (low confidence), constructed 2026-09-28 by bin/network/email_patterns.py. HYPOTHESIS — never observed."
 linkedin: ""
 phone: ""
 inbox: ""
@@ -26,8 +26,9 @@ channel: unspecified
 channel_source: "NOT RETRIEVED. longtailalpha.com/about publishes no address, no phone and no LinkedIn URL; /our-team returns HTTP 404 — there is no team page."
 channel_verified: none
 channel_checked: 2026-09-12
-email_source: ""
-email_verified: ""
+email_source: "https://www.pm-research.com/content/iijpormgmt/50/4/75"
+email_source_date: 2024-02-01
+email_verified: 2026-10-06
 source_urls:
   - https://www.longtailalpha.com/about/
   - https://www.q-group.org/Governance-and-Administration
@@ -98,6 +99,7 @@ Not applicable — nothing is scheduled to send.
 ## Touchpoints
 
 - 2026-09-12 — Sourced by extro from the Q Group's own governance/board roster, then independently verified against LongTail Alpha's own About page, which is the source of record for name, firm and title. Both retrieved this pass. All five gate fields pass. **Entered gated on an unresolved channel and the absence of any retrieved work to anchor a hook; no draft, no send date, review date 2026-11-16.** No contact made.
+- 2026-10-06 — Second email-retrieval pass (OUTCRY brief: papers, own site, speaker pages, bylines, filings, press contacts). CORRECTED to vb@longtailalpha.com: his own author line, Journal of Portfolio Management 50(4) and 49(8). The guessed vbhansali@ was WRONG. Any redraft goes to vb@.
 
 ## Notes
 

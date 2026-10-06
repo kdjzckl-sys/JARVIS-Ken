@@ -132,3 +132,6 @@ What does the desk actually do on a live ATM between issuance notices? One line 
 
 Kenneth
 ```
+
+## Touchpoints
+- 2026-10-06 — Second email-retrieval pass (OUTCRY brief: papers, own site, speaker pages, bylines, filings, press contacts). UNCONFIRMED. No public address; the SEC notice block remains redacted.

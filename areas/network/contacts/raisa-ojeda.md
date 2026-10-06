@@ -79,6 +79,7 @@ open it with.
 
 ## Touchpoints
 - 2026-08-26 — Sourced. Seat re-retrieved first-party by extro. **Deliberately not staged** — one-door rule, FIX Americas Oct 29, door held by `kimberly-russell.md`. Channel unresolved and not inferred. No draft written; writing one now would put a fourth unsent draft behind a blocked door. No contact made.
+- 2026-10-06 — Second email-retrieval pass (OUTCRY brief: papers, own site, speaker pages, bylines, filings, press contacts). WRONG: rojeda@peak6.com returned "address not found" on 2026-10-05, the only real address evidence in the batch. No replacement found (FIX speaker page, PEAK6 site print none). Do not resend to it.
 
 ## Notes
 Not entered from the same roster, and named here so they are not lost: **Ashley Kryshtalsky**

@@ -158,7 +158,7 @@ This should also propagate to `hunter` and to
 - 2026-08-02 — Sourced from a first-party Citi insights page and confirmed via
   FINRA CRD 5030637. Entered gated on a single unresolved Kenneth-side fact. No
   contact made.
-
+- 2026-10-06 — Second email-retrieval pass (OUTCRY brief: papers, own site, speaker pages, bylines, filings, press contacts). UNCONFIRMED. Citi insights page config holds SOEID-style and first.last addresses for others, none for him; AS/COA speaker page prints none; no public Citi research PDF with his author line found.
 
 ## Draft - first touch (volume batch, 2026-09-28)
 

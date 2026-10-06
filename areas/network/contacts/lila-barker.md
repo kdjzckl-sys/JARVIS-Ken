@@ -15,7 +15,7 @@ last_touch: ""
 next_touch: ""
 priority: medium
 pirate_overlap: false
-email: ""
+email: lbarker@silvercrestgroup.com
 email_pattern: "lbarker@silvercrestgroup.com"
 email_pattern_basis: "silvercrest asset management published format (medium confidence), constructed 2026-09-28 by bin/network/email_patterns.py. HYPOTHESIS — never observed."
 linkedin: ""
@@ -25,8 +25,9 @@ channel: form
 channel_source: "https://www.silvercrestgroup.com/contact/"
 channel_verified: routed
 channel_checked: 2026-09-10
-email_source: ""
-email_verified: ""
+email_source: "https://www.silvercrestgroup.com/team-members/lila-barker/"
+email_source_date: 2025-06-25
+email_verified: 2026-10-06
 blocked_by: retrieved-channel
 source_urls:
   - https://www.silvercrestgroup.com/team/
@@ -92,6 +93,7 @@ None while gated. `s-and-t` 4 to 8 weeks once a channel exists.
 
 - 2026-08-19 — Sourced by extro from the Silvercrest team roster. Name, firm and verbatim title confirmed first-party. **Entered gated on `retrieved-channel`; no draft. No contact made.**
 - 2026-10-05 — First-party email retrieval pass (OUTCRY brief): NOTHING FOUND for this person; email: stays empty, email_pattern unchanged and still unverified. EDGAR 'Lila Barker' 0; the only lbarker@ hit is an unrelated SanDisk person. Team page shows title, no email. flast@silvercrestgroup.com re-confirmed current (rhough@, 2026-03-16 8-K).
+- 2026-10-06 — Second email-retrieval pass (OUTCRY brief: papers, own site, speaker pages, bylines, filings, press contacts). CONFIRMED lbarker@silvercrestgroup.com: mailto on /team-members/lila-barker/ (modified 2025-06-25). Released from HOLD.
 
 ## Notes
 

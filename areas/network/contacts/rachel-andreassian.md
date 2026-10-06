@@ -75,6 +75,7 @@ curious about the part nobody talks about.**
 
 ## Touchpoints
 - 2026-08-26 — Sourced. Seat re-retrieved first-party by extro; FIX committee office recorded separately from the firm title, deliberately. **Deliberately not staged** — one-door rule, FIX Americas Oct 29. Channel unresolved: firm team page 404s. No draft written. No contact made.
+- 2026-10-06 — Second email-retrieval pass (OUTCRY brief: papers, own site, speaker pages, bylines, filings, press contacts). UNCONFIRMED. provablemarkets.com prints only info@; FIX speaker page, citybiz hire release print none. The 10-05 block was Google-side.
 
 ## Draft - first touch (volume batch, 2026-09-28)
 

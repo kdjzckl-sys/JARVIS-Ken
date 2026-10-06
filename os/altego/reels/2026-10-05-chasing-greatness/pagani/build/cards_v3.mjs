@@ -35,7 +35,7 @@ const LOCK = load('logo-tagline.svg');   // path1 mark, path2 ALT. EGO (Michroma
 const LOCK_W = 460, K = LOCK_W / 205.4, LOCK_H = 218 * K;
 const LOCK_X = (W - LOCK_W) / 2, LOCK_Y = 640;
 const MARK_BOX = { x: LOCK_X + 27.71 * K, y: LOCK_Y + 6 * K, s: 150 * K };
-const TAG_Y = LOCK_Y + 194 * K;                 // live tagline (2x the lockup's outlined one)
+const TAG_Y = LOCK_Y + 190.84 * K + 30;                      // live tagline (2x the lockup's outlined one)
 const URL_Y = LOCK_Y + LOCK_H + 96;
 const MAXW = 760;                         // safe zone: centred at x540, right edge stays < 930
 
@@ -136,7 +136,7 @@ await shot(pg, page(mark(MARK_BOX.x, MARK_BOX.y, MARK_BOX.s, 1, '#F2EFFA') + loc
 for (let f = 210; f <= 359; f++) await shot(pg, frame(f), path.join(SEQ, `f${String(f).padStart(4, '0')}.png`));
 // Cover: graded freeze, lightly darkened so the white italic holds at grid size, title dead centre.
 await shot(pg, page(`<img src="${FREEZE}" style="position:absolute;inset:0;width:${W}px;height:${H}px">
-  <div style="position:absolute;inset:0;background:rgba(11,10,18,.30)"></div>${headline(TITLE, { color: C.white, shadow: true })}`, C.paperBg),
+  <div style="position:absolute;inset:0;background:rgba(11,10,18,${process.env.COVER_DIM ?? '.30'})"></div>${headline(TITLE, { color: C.white, shadow: true })}`, C.paperBg),
   path.join(COVER, process.env.COVER_NAME || 'cover_F180_freeze_chasing-greatness_REAL_v3.png'));
 fs.rmSync(path.join(HERE, '_render_v3.html'), { force: true });
 await browser.close();

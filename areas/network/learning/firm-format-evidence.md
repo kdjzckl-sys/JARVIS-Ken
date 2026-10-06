@@ -98,3 +98,45 @@ what the pass produced instead.
 - statestreet.com: mkingsley@ and ewarfield@ appear in Business Wire snippets only (403 on fetch). No named-person statestreet.com or ssga.com address was confirmed.
 - brv-llc.com: jhough@, jly@ and pkutch@ come from a Broward County RFP snippet; the PDF returned 404.
 - cmu.edu: reha@cmu.edu (Tutuncu's own former-faculty page) is first-party but belongs to a **former employer**. It is the right person at the wrong seat, so it is not a current channel.
+
+## 2026-10-06 — second retrieval pass on the 13 HOLD + 10 DO-NOT-FOLLOW-UP rows (OUTCRY brief, extro)
+
+New source types only: journal author lines (via DOI → pm-research.com), arXiv/Crossref author
+search, firm author blocks and team-member pages, speaker pages, CFTC/EDGAR filings, press
+contacts. **Result: 4 of 23 resolved** — 3 confirmed exact, 1 corrected. Those four are
+person-level evidence and are written to the contact files' `email:`. The rows below are schema
+evidence about *other* people, as before.
+
+### What changed and why it matters
+
+| Firm / domain | Finding | Effect |
+|---|---|---|
+| **Silvercrest**: silvercrestgroup.com | The firm's **/team-members/<slug>/** pages and research author blocks carry a raw `mailto:`. The **/team/** pages the 10-05 pass read do not. | Teeter and Barker confirmed (flast@). Check /team-members/ first for any future Silvercrest contact. |
+| **LongTail Alpha**: longtailalpha.com | Schema is **initials only**: vb@, jh@, lc@, mj@ (four authors, JPM 49(8) and 50(4)). | The constructed `vbhansali@` was **wrong**, not just unverified. `email_patterns.py` has no initials rule, so it would build the same wrong guess again for this firm. |
+| **Nasdaq**: nasdaq.com | Mackintosh's own author line prints `phil.mackintosh@`, which settles the phil-vs-philip question from his file. | It confirms what the 10-05 bounce data already implied: Google's "Message rejected" was not evidence about the address. |
+| **PEAK6**: peak6.com | `rojeda@` got "address not found" on 2026-10-05. That is real negative evidence. The flast schema rests only on 2016–17 observations. | Treat the peak6 flast schema as stale until a post-2023 sample is seen. |
+| Journal author lines | pm-research.com (JPM, Journal of Investing) prints corresponding emails in `citation_author_email`-style meta even though the article is paywalled. | Cheapest path for any contact who publishes in PMR journals. |
+
+### Rows
+
+| Domain | Person (title) | Address as printed | Source URL | Doc date |
+|---|---|---|---|---|
+| nasdaq.com | Robert Jankiewicz (Sr Mgr, Nasdaq Index Group) | robert.jankiewicz@nasdaq.com | https://www.pm-research.com/content/iijinvest/33/1/122 | 2024-01-02 |
+| nasdaq.com | Eugenio Piazza | eugenio.piazza@nasdaq.com | same | 2024-01-02 |
+| nasdaq.com | Shiyun Song | shiyun.song@nasdaq.com | same | 2024-01-02 |
+| nasdaq.com | Nicole Torskiy | nicole.torskiy@nasdaq.com | same | 2024-01-02 |
+| longtailalpha.com | Jeremie Holdom | jh@longtailalpha.com | https://www.pm-research.com/content/iijpormgmt/50/4/75 | 2024-02-01 |
+| longtailalpha.com | Linda Chang | lc@longtailalpha.com | same | 2024-02-01 |
+| longtailalpha.com | Matthew Johnson | mj@longtailalpha.com | same; also https://www.pm-research.com/content/iijpormgmt/49/8/52 | 2024-02-01 |
+| lazard.com | Judi Frost Mackey (Media contact) | judi.mackey@lazard.com | https://lazard.com/news-announcements/lazard-asset-management-launches-us-convertibles-fund/ | 2023-01-12 |
+| lazard.com | Zoe Butt (Media contact, London) | zoe.butt@lazard.com | same | 2023-01-12 |
+| santander.us | (desk mailbox, re-seen) | DCMAmericas@santander.us | Zobkiw-signed underwriting agreement, https://www.sec.gov/Archives/edgar/data/891478/000119312526365115/d120143dex11.htm | 2026-08-25 |
+
+### Surfaces checked and empty (do not re-run)
+
+- blaylockvan.com: the WP REST `leadership` collection (67 entries, including Payne's 2026-05-08 entry) has no address. Only /contact prints addresses, and those are @brv-llc.com.
+- MIAX: the 10-K, S-1, 424B4 and exhibit 10.20, plus seven more MIAX Futures CFTC filings (rules08122616425, 09292630374, 07142610160, 08142617061, 08142617068, 07152610300 and 07152610273). Every one prints only jkrause@.
+- EDGAR full-text returned 0 for each token: molly.kramer, richard.zobkiw, thayyar, vina.reddy, opayne, andreassian, stephen.liberatore, michael.porcaro, rory.cummings, phil.mackintosh, rteeter, reha.tutuncu, rojeda, anthony.rizzo, scorson, vbhansali and dirk.willer. Note that a 0 for an address token says nothing about whether the address is valid; see les-00018.
+- arXiv author search and the Crossref author API. Tutuncu's only author-line papers are from 2013 and earlier. Willer has a 2020 Wiley book with no address. Parthasarathy has a 2025 SSRN item, but SSRN returns 403.
+- PGIM bios (two variants), the Nuveen profile, FIASI (which prints only nauser@fiasi.org), the FIX Americas 2026 speakers page, provablemarkets.com (info@ only), SHU alumni-board (alumniboard@ only), the AS/COA Willer speaker page and the CMU MSCF speaker page. None prints an address for the target.
+- SSRN, cfany.org and quspeakerseries all return 403 to fetch. They were not checked.

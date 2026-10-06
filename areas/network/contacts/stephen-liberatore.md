@@ -105,6 +105,7 @@ question is thinking, not doing a favour.**
 ## Touchpoints
 - 2026-08-26 — Sourced. Event date, venue and panel title retrieved first-party by extro via `curl` (WebFetch 403s this host). **Seat NOT resolved — two conflicting strings, recorded and unreconciled.** Draft written to assert no title. Channel unresolved and not inferred. Staged 2026-09-08. No contact made.
 - 2026-09-25 — Gone-quiet audit: **class 4, hook expired** (`next_touch: 2026-09-08`, draft hook "Sept 25" present tense, send-by 09-19 missed). Post-event connection note written: 289 ch by `len()`, `/pitch` SEND, "freshman" corrected to "sophomore" (flagged for Kenneth). Re-dated 2026-10-02. Nothing sent.
+- 2026-10-06 — Second email-retrieval pass (OUTCRY brief: papers, own site, speaker pages, bylines, filings, press contacts). UNCONFIRMED. Nuveen profiles and FIASI event page print no address (FIASI prints only nauser@fiasi.org). The 10-05 block was Google-side.
 
 ## Draft — POST-EVENT REWRITE 2026-09-25. THIS IS THE LIVE SEND. Send 2026-10-02 (Friday).
 

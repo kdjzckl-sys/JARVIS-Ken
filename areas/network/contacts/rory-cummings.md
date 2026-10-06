@@ -121,6 +121,7 @@ so the decision is not discovered at send time.
 ## Touchpoints
 
 - 2026-08-28 — Sourced by extro from PGIM's own investment-professional biography. Seat, team, prior role and education all verbatim first-party. **Entered gated on one-door-per-house behind `michael-gormally.md`; no draft written, no send date assigned.** The Seton Hall tie is the reason he was kept rather than discarded. No contact made.
+- 2026-10-06 — Second email-retrieval pass (OUTCRY brief: papers, own site, speaker pages, bylines, filings, press contacts). UNCONFIRMED. PGIM bio pages (two variants, fetched) print no address.
 
 ## Draft
 

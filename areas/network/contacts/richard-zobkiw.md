@@ -175,3 +175,5 @@ Kenneth
 
 ## Touchpoints
 - 2026-10-05 — First-party email retrieval pass (OUTCRY brief): NOTHING FOUND for this person; email: stays empty, email_pattern unchanged and still unverified. EDGAR 'Zobkiw' 263 hits (he signs DCM pricing/underwriting agreements as ED, 2023-2026) but notice lines use only the desk mailbox DCMAmericas@santander.us. Domain settled: santander.us (sancap.com 0 hits).
+- 2026-10-06 — Second email-retrieval pass (OUTCRY brief: papers, own site, speaker pages, bylines, filings, press contacts). UNCONFIRMED. EDGAR shows him signing Santander underwriting agreements as Executive Director through 2026-08-25 (title current), but every notice block prints only DCMAmericas@santander.us.
+

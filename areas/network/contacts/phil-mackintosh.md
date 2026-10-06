@@ -15,7 +15,7 @@ last_touch: ""
 next_touch: 2026-09-08
 priority: high
 pirate_overlap: false
-email: ""
+email: phil.mackintosh@nasdaq.com
 email_pattern: phil.mackintosh@nasdaq.com
 email_pattern_basis: "HYPOTHESIS, never observed. Format firstname.lastname@nasdaq.com established by NINE addresses retrieved from Nasdaq's own 8-K press-release exhibits, incl. allan.schoenberg@nasdaq.com, ed.ditmire@nasdaq.com, ato.garrett@nasdaq.com, william.briganti@nasdaq.com. CAUTION: Nasdaq uses the person's PREFERRED first name -- nick.eghtessad@ and nicholas.jannuzzi@ appear in the SAME filing -- so phil. vs philip. is genuinely unresolved. His SEC comment letter s70320-7235198-217114.pdf (May 2020, File No. S7-03-20) carries full letterhead and mailing address but NO email. | https://www.sec.gov/Archives/edgar/data/1120193/000119312517318445/d472701dex992.htm"
 linkedin: "https://www.linkedin.com/in/phil-mackintosh-bb38304/"
@@ -25,8 +25,9 @@ channel: linkedin
 channel_source: "https://www.linkedin.com/in/phil-mackintosh-bb38304/"
 channel_verified: verified
 channel_checked: 2026-09-10
-email_source: ""
-email_verified: ""
+email_source: "https://www.pm-research.com/content/iijinvest/33/1/122"
+email_source_date: 2024-01-02
+email_verified: 2026-10-06
 source_urls:
   - https://www.sifma.org/people/phil-mackintosh
   - https://www.lebow.drexel.edu/affiliate-bios/phil-mackintosh
@@ -88,6 +89,7 @@ to the cheapest possible request.
 - 2026-07-31 — Sourced by extro. Title cross-verified on three independent first-party organisational pages. No contact yet.
 - 2026-08-06 — **Seat re-verified, UNCHANGED — but the newsletter was RENAMED.** Title verbatim: **"Senior Vice President, Nasdaq Chief Economist"**; the column still runs weekly under his byline (most recent retrieved: 2026-07-23). **_Market Makers_ is now _The Print_** — Nasdaq's own page says *"The Print, formerly Market Makers."* Why-them field corrected. **Also un-quarantined the 2026 Intern's Guide series** (2026-07-09 and 2026-07-23, both his byline) — the hook this file had been explicitly waiting on. `nasdaq.com` times out under normal fetching and needs a headless browser, which is why two prior passes failed to retrieve it.
 - 2026-10-05 — First-party email retrieval pass (OUTCRY brief): NOTHING FOUND for this person; email: stays empty, email_pattern unchanged and still unverified. EDGAR 0; nasdaq.com author page timed out. Firstname.Lastname@Nasdaq.com reconfirmed (David.Lurie@, Ato.Garrett@, Nasdaq release 2025-09-29).
+- 2026-10-06 — Second email-retrieval pass (OUTCRY brief: papers, own site, speaker pages, bylines, filings, press contacts). CONFIRMED phil.mackintosh@nasdaq.com: his own author line, Journal of Investing 33(1), DOI 10.3905/joi.2023.1.290 (2023-11-10 online / 2024-01-02 issue). The 10-05 send was Google-blocked outbound, not refused by Nasdaq. Send only under the resend plan rules.
 
 ## Draft — first touch (LinkedIn connection note, send 2026-09-08)
 

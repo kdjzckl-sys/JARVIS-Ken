@@ -4,7 +4,14 @@
 
 **Two cuts, same skeleton.** The **real-athlete cut** is Kenneth's: he sources the clips and drops them into `slots.md`. The **FALLBACK cut** is built entirely from licensed stock and is already assembled here, in case Rights Manager mutes or removes the real one. Timing, treatment, title, SFX, cards, morph and end card are shared, so swapping one for the other is a V1-track swap, not a rebuild. **Nothing here has been posted, and no agent posts.**
 
-## REAL-athlete cut v2: editorial (2026-10-06, the current default)
+## REAL-athlete cut v3: real-time, natural colour (2026-10-06, latest)
+
+- **`preview/REAL-athlete_cut_v3-framed_1080x1920_30fps.mp4`**: the uncropped picture scaled to the full 1080 width on #F4F3F0 paper. MJ and Djokovic play in a 16:9 window; Bolt's SD source is 4:3, so his window is 4:3. Broadcast graphics are visible because nothing is cropped.
+- **`preview/REAL-athlete_cut_v3-fullbleed_1080x1920_30fps.mp4`**: 9:16 crops, as loose as the graphics allow, with hqdn3d + lanczos + unsharp.
+- Both are 12.000s / 360 frames with the SFX stem only. The footage plays in real time with hard cuts on beats. Peaks stay on their marks: rim F40, swish F45, forehand F75, Bolt's arms F165 to F179 (0.53x slow-mo into the freeze). There's a 3-frame freeze-hit on F45 and F75. Colour is natural, `normalize` at strength 0.45, with a trace of grain. No AI upscaling.
+- Scripts: `build/real_v3.py` (VARIANT=framed|fullbleed), `build/cards_v3.mjs` (v2 cards + stronger title shadow + 2x tagline/URL, live Inter Tight tagline), `build/assemble_real_v3.sh <variant>`. Covers: `cover/cover_F180_freeze_chasing-greatness_REAL_v3-{framed,fullbleed}.png`.
+
+## REAL-athlete cut v2: editorial (2026-10-06)
 
 - **`preview/REAL-athlete_cut_v2-editorial_1080x1920_30fps.mp4`**: 12.000s, 360 frames, SFX stem only. Same grid, holds, crops and SFX as v1.
 - **Grade:** no duotone. It's natural and desaturated (saturation 0.20) with lifted blacks (curves 0→0.075), gentle contrast (0.90), slightly cool balance, and lighter grain (luma 7 vs 16). No vignette. Script: `build/real_v2.py`; holds in `frames_real_v2/`.

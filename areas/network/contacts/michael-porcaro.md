@@ -102,6 +102,7 @@ unblocked, already-drafted contacts sit unsent**. The bottleneck is not drafting
 ## Touchpoints
 
 - 2026-09-18 — Sourced from the Lazard Asset Management public bio roster via `sitemap.xml`. Five-field gate cleared on a retrieved firm-owned page. Entered blocked on channel + house order, staged 2026-11-19 as an explicit drop candidate. Nothing sent.
+- 2026-10-06 — Second email-retrieval pass (OUTCRY brief: papers, own site, speaker pages, bylines, filings, press contacts). UNCONFIRMED. Lazard bio prints none; Lazard press releases print first.last@lazard.com for media contacts (schema only).
 
 ## Draft - first touch (volume batch, 2026-09-28)
 
