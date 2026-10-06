@@ -1,11 +1,11 @@
 // Chasing Greatness v5 cards (Kenneth 2026-10-06): slow Bolt -> card handoff, "your own" pops in, "Link in bio".
-//  F180-F209  transparent OVERLAY over the v5 picture: paper dissolves in slowly (F182 -> F207, ease-in-out) while the
+//  F180-F209  drawn OVER the v5 picture frames (v5/frames, PIC_DIR): paper dissolves in slowly (F182 -> F207, ease-in-out) while the
 //             "Chasing Greatness" title turns white -> ink with it.
 //  F210       card opens on the drop as "Chase / greatness".
 //  F225-F234  "Chase" and "greatness" slide apart; "your own" pops in between (scale 0.5 -> overshoot -> 1).
 //  F285-F359  morph + end card as v3, with "Link in bio" in place of the URL.
 // Run:  FREEZE_STILL=<abs png of v5 F209> node .../pagani/build/cards_v5.mjs
-// Writes cards_v5/*.png, seq_v5/fNNNN.png (F180-F209 RGBA overlay, F210-F359 opaque).
+// Writes cards_v5/*.png, seq_v5/fNNNN.png (F180-F359, all opaque).
 import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
@@ -105,13 +105,16 @@ const POP_JS = `for (const el of document.querySelectorAll('.pop')) {
 
 // F180-F209 overlay: paper alpha + title that turns white -> ink with it.
 const smooth = t => { t = clamp01(t); return t * t * (3 - 2 * t); };
+const PIC_DIR = process.env.PIC_DIR || path.join(ROOT, 'v5/frames');
 function handoff(f) {
+  const bg = pathToFileURL(path.join(PIC_DIR, `f${String(f).padStart(4, '0')}.png`)).href;
   const a = smooth((f - 182) / 25);                       // paper: 0 at F182 -> 1 at F207
   const c = smooth((a - 0.3) / 0.4);                       // title colour flips through the middle of the dissolve
   const mix = (x, y) => Math.round(x + (y - x) * c);
   const col = `rgb(${mix(255, 11)},${mix(255, 10)},${mix(255, 18)})`;
   const sh = (1 - c) * 0.5;
-  return `<div style="position:absolute;inset:0;background:${C.paperBg};opacity:${a}"></div>` +
+  return `<img src="${bg}" style="position:absolute;inset:0;width:${W}px;height:${H}px">` +
+    `<div style="position:absolute;inset:0;background:${C.paperBg};opacity:${a}"></div>` +
     `<div class="h" data-fit="${MAXW}" style="color:${col};font-weight:640;text-shadow:0 3px 36px rgba(0,0,0,${sh}),0 1px 6px rgba(0,0,0,${sh * 0.8})"><div>Chasing</div><div>Greatness</div></div>`;
 }
 
@@ -153,8 +156,8 @@ async function shot(pg, html, out, transparent = false) {
 const browser = await chromium.launch();
 const pg = await browser.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: 1 });
 const CARDS = path.join(ROOT, 'cards_v5'), SEQ = path.join(ROOT, 'seq_v5');
-for (const d of [CARDS, SEQ, SEQ + '_handoff']) fs.mkdirSync(d, { recursive: true });
-for (let f = 180; f <= 209; f++) await shot(pg, page(handoff(f), 'transparent'), path.join(SEQ + '_handoff', `f${String(f).padStart(4, '0')}.png`), true);
+for (const d of [CARDS, SEQ]) fs.mkdirSync(d, { recursive: true });
+for (let f = 180; f <= 209; f++) await shot(pg, page(handoff(f), C.paperBg), path.join(SEQ, `f${String(f).padStart(4, '0')}.png`));
 for (let f = 210; f <= 359; f++) await shot(pg, frame(f), path.join(SEQ, `f${String(f).padStart(4, '0')}.png`));
 for (const f of [210, 228, 240, 359]) fs.copyFileSync(path.join(SEQ, `f${String(f).padStart(4, '0')}.png`), path.join(CARDS, `F${f}.png`));
 fs.rmSync(path.join(HERE, '_render_v5.html'), { force: true });
