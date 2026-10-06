@@ -30,7 +30,7 @@ const FONTS = [ // [family, weights, genre, tracking em]
 const cssUrl = 'https://fonts.googleapis.com/css2?' + FONTS.map(([f, w]) =>
   'family=' + f.replace(/ /g, '+') + (w.length > 1 || w[0] !== 400 ? ':wght@' + w.join(';') : '')).join('&') + '&display=block';
 
-const markSvg = fs.readFileSync(path.join(ALTEGO, 'assets/brand/logo-mark.svg'), 'utf8')
+const markSvg = fs.readFileSync(path.join(HERE, '../figure-lab/out/svg/h8.svg'), 'utf8')
   .replace(/<title>[\s\S]*?<\/title>/, '').replace('<svg ', '<svg style="color:#F2EFFA;display:block;height:100%;width:auto" ');
 
 // Lockup geometry taken from the current stacked lockup: wordmark cap = 0.19 x mark height, tagline cap = 0.07.
@@ -170,14 +170,14 @@ results.sort((a, b) => b.score - a.score);
 fs.writeFileSync(path.join(OUT, 'results.json'), JSON.stringify(results, null, 1));
 
 // ---- renders ----
-const lockup = (r, { markH = 150, bg = '#0B0A12', track = TRACK } = {}) => {
+const lockup = (r, { markH = 150, bg = '#0B0A12', track = r.track } = {}) => {
   const fsW = (CAP_RATIO * markH) / r.capRatio, fsT = (TAG_RATIO * markH) / r.capRatio;
   return `<div style="background:${bg};display:flex;flex-direction:column;align-items:center;justify-content:center;padding:${markH * 0.28}px ${markH * 0.2}px">
     <div style="height:${markH}px">${markSvg}</div>
     <div style="margin-top:${markH * 0.16}px;font-family:'${r.family}';font-weight:${r.weight};font-size:${fsW}px;letter-spacing:${track}em;margin-right:-${track}em;color:#F2EFFA;line-height:1;white-space:nowrap">ALT. EGO</div>
     <div style="margin-top:${markH * 0.07}px;font-family:'${r.family}';font-weight:${Math.max(400, Math.min(r.weight, 500))};font-size:${fsT}px;letter-spacing:${TAG_TRACK}em;margin-right:-${TAG_TRACK}em;color:#E8B84B;line-height:1;white-space:nowrap">CHASING GREATNESS</div></div>`;
 };
-const horiz = (r, h, bg = '#0B0A12') => `<div style="background:${bg};display:inline-flex;align-items:center;gap:${h * 0.35}px;padding:${h * 0.3}px ${h * 0.4}px"><div style="height:${h}px">${markSvg}</div><div style="font-family:'${r.family}';font-weight:${r.weight};font-size:${(0.42 * h) / r.capRatio}px;letter-spacing:${TRACK}em;color:#F2EFFA;white-space:nowrap">ALT. EGO</div></div>`;
+const horiz = (r, h, bg = '#0B0A12') => `<div style="background:${bg};display:inline-flex;align-items:center;gap:${h * 0.35}px;padding:${h * 0.3}px ${h * 0.4}px"><div style="height:${h}px">${markSvg}</div><div style="font-family:'${r.family}';font-weight:${r.weight};font-size:${(0.42 * h) / r.capRatio}px;letter-spacing:${r.track}em;color:#F2EFFA;white-space:nowrap">ALT. EGO</div></div>`;
 const CSS = `*{margin:0;padding:0;box-sizing:border-box}body{background:#0A0A0F;color:#F2EFFA;font-family:'Inter Tight',sans-serif;-webkit-font-smoothing:antialiased}
 .k{font-size:12px;letter-spacing:.32em;color:#E8B84B}.h1{font-size:56px;font-weight:500;margin-top:12px;letter-spacing:.02em}.sub{margin-top:10px;font-size:12px;letter-spacing:.28em;color:rgba(242,239,250,.5)}
 .lab{font-size:11px;letter-spacing:.28em;color:rgba(242,239,250,.45);margin:36px 0 14px}.meta{font-size:11px;letter-spacing:.06em;color:rgba(242,239,250,.6);margin-top:8px;line-height:1.5}`;
@@ -190,30 +190,35 @@ async function shot(html, file, width) {
   await p.evaluate(() => document.fonts.ready); await p.screenshot({ path: path.join(OUT, file), fullPage: true }); await ctx.close();
 }
 
-// sheet 1: the whole field, ranked
+// sheet 1: the field grouped by genre, each with a big specimen so the differences are visible
+const GENRES = [...new Set(FONTS.map(f => f[2]))];
 await shot(doc(`<div style="width:1400px;padding:56px 40px">
-  <div class="k">FONT LAB · ${results.length} TYPEFACES · RANKED BY MEASUREMENT</div><div class="h1">THE FIELD</div>
-  <div class="sub">SAME MARK · SAME LOCKUP GEOMETRY · WEIGHT CHOSEN PER FONT TO MATCH MEDIUM STROKE</div>
-  <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:36px">
-  ${results.map((r, i) => `<div><div style="border:1px solid #23222C;border-radius:4px;overflow:hidden">${lockup(r, { markH: 90 })}</div>
-    <div class="meta"><b style="color:#F2EFFA">${i + 1}. ${r.family}</b> ${r.weight} · ${r.score.toFixed(0)}<br>${r.style}${r.flags.length ? '<br><span style="color:#E8B84B">' + r.flags[0] + '</span>' : ''}</div></div>`).join('')}
-  </div></div>`), 'font-lab-01-field.png', 1400);
+  <div class="k">FONT LAB v2 · ${results.length} TYPEFACES · ${GENRES.length - 1} GENRES</div><div class="h1">PICK A DIRECTION FIRST</div>
+  <div class="sub">MARK = FIGURE-LAB LEADER (SCISSOR + ATHLETIC) · TRACKING SET PER GENRE · NUMBER = SCORE (DISTINCTNESS-LED)</div>
+  ${GENRES.map(g => `<div style="margin-top:40px;border-top:1px solid #23222C;padding-top:18px"><div class="k" style="color:rgba(242,239,250,.55)">${g.toUpperCase()}</div>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:14px">
+    ${results.filter(r => r.style === g).map(r => `<div style="border:1px solid #23222C;border-radius:4px;overflow:hidden;background:#0B0A12">
+      <div style="padding:22px 16px 10px;text-align:center;font-family:'${r.family}';font-weight:${r.weight};font-size:${Math.min(26 / r.capRatio, 260 / (r.capRatio * 6.2 * (1 + r.track)))}px;letter-spacing:${r.track}em;margin-right:-${r.track}em;line-height:1;white-space:nowrap">ALT. EGO</div>
+      ${lockup(r, { markH: 70 })}
+      <div class="meta" style="padding:0 12px 12px"><b style="color:#F2EFFA">${r.family}</b> ${r.weight} · ${r.score.toFixed(0)}${r.flags.length ? '<br><span style="color:#E8B84B">' + r.flags[0] + '</span>' : ''}</div></div>`).join('')}
+    </div></div>`).join('')}
+</div>`), 'font-lab2-01-field.png', 1400);
 
 // sheet 2: finalists (top 6, current always shown for comparison)
-const cur = results.find(r => r.family === 'Inter Tight');
+const cur = results.find(r => r.family === 'Inter Tight'); cur.style = 'baseline';
 const ok = r => r.family !== 'Inter Tight' && !r.flags.some(f => f.startsWith('FONT') || f.startsWith('high stroke'));
-const fin = results.filter(ok).slice(0, 6);
+const fin = []; for (const r of results.filter(ok)) if (!fin.some(f => f.style === r.style) && fin.length < 6) fin.push(r);
 const wild = results.find(r => r.flags.some(f => f.startsWith('high stroke')) && !fin.includes(r));
 if (wild) { wild.wildcard = true; fin.push(wild); }
 await shot(doc(`<div style="width:1400px;padding:56px 40px">
-  <div class="k">FONT LAB · FINALISTS</div><div class="h1">TOP SIX + ONE SERIF WILDCARD vs CURRENT</div>
+  <div class="k">FONT LAB · FINALISTS</div><div class="h1">BEST OF SIX GENRES vs CURRENT</div>
   <div class="sub">LARGE · 160PX MINIMUM LOCKUP · 96PX HORIZONTAL · TRACKING +0.30 vs +0.18</div>
   ${[cur, ...fin].map((r, i) => `
   <div style="display:grid;grid-template-columns:420px 1fr;gap:28px;align-items:center;border-top:1px solid #23222C;padding:26px 0">
     <div style="border-radius:4px;overflow:hidden">${lockup(r, { markH: 170 })}</div>
     <div>
       <div style="font-size:22px;font-weight:500">${i === 0 ? 'CURRENT · ' : r.wildcard ? 'WILDCARD (fails small size) · ' : i + '. '}${r.family} <span style="font-size:13px;color:rgba(242,239,250,.5)">${r.weight} · ${r.style} · score ${r.score.toFixed(0)}</span></div>
-      <div class="meta">small-size crispness ${(r.crisp * 100).toFixed(0)}% · spacing evenness CV ${r.rhythmCV.toFixed(2)} · G/O distinct ${(r.goDistinct * 100).toFixed(0)}% · ownable vs Inter/Arial ${(r.ownability * 100).toFixed(0)}% · stroke ${(r.stroke * 100).toFixed(1)}% of cap${r.flags.length ? '<br><span style="color:#E8B84B">' + r.flags.join(' · ') + '</span>' : ''}</div>
+      <div class="meta">small-size crispness ${(r.crisp * 100).toFixed(0)}% · spacing evenness CV ${r.rhythmCV.toFixed(2)} · G/O distinct ${(r.goDistinct * 100).toFixed(0)}% · distinct ${(r.distinct * 100).toFixed(0)}% · stroke ${(r.stroke * 100).toFixed(1)}% of cap${r.flags.length ? '<br><span style="color:#E8B84B">' + r.flags.join(' · ') + '</span>' : ''}</div>
       <div style="display:flex;align-items:flex-end;gap:26px;margin-top:18px">
         <div><div style="width:160px;border-radius:3px;overflow:hidden">${lockup(r, { markH: 46 })}</div><div class="meta">160px</div></div>
         <div><div style="border-radius:3px;overflow:hidden">${horiz(r, 22)}</div><div class="meta">96px horizontal</div></div>
@@ -221,9 +226,9 @@ await shot(doc(`<div style="width:1400px;padding:56px 40px">
       </div>
     </div>
   </div>`).join('')}
-</div>`), 'font-lab-02-finalists.png', 1400);
+</div>`), 'font-lab2-02-finalists.png', 1400);
 await browser.close();
 for (const f of ['_m.html', '_r.html']) fs.rmSync(path.join(OUT, f), { force: true });
 
-console.log('rank family                 wt  score crisp rhythmCV  G/O  own  stroke flags');
-results.forEach((r, i) => console.log(`${String(i + 1).padStart(2)}  ${r.family.padEnd(20)} ${r.weight} ${r.score.toFixed(1).padStart(6)} ${(r.crisp * 100).toFixed(0).padStart(5)} ${r.rhythmCV.toFixed(3).padStart(8)} ${(r.goDistinct * 100).toFixed(0).padStart(4)} ${(r.ownability * 100).toFixed(0).padStart(4)} ${(r.stroke * 100).toFixed(1).padStart(6)} ${r.flags.join('; ')}`));
+console.log('rank family                 wt  score crisp rhythmCV  G/O dist  stroke genre / flags');
+results.forEach((r, i) => console.log(`${String(i + 1).padStart(2)}  ${r.family.padEnd(20)} ${r.weight} ${r.score.toFixed(1).padStart(6)} ${(r.crisp * 100).toFixed(0).padStart(5)} ${r.rhythmCV.toFixed(3).padStart(8)} ${(r.goDistinct * 100).toFixed(0).padStart(4)} ${(r.distinct * 100).toFixed(0).padStart(4)} ${(r.stroke * 100).toFixed(1).padStart(6)} ${r.style}${r.flags.length ? ' | ' + r.flags.join('; ') : ''}`));

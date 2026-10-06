@@ -287,3 +287,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-10-05 17:18] lambo ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\lambo\2026-10-05T17-15-35.log) (turns=12, cost=$0.7637)
 [2026-10-05 17:31] kenny SKIPPED — daily budget $7 hit (today: $8.95692075)
 [2026-10-05 22:44] ferrari ran — JARVIS/wiki/raw/agents/ferrari/2026-10-05-friends-beta-invite-loop.md (turns=11, cost=$2.108)
+[2026-10-05 22:48] hunter ran — JARVIS/wiki/raw/agents/hunter/2026-10-05-evening-pass.md (turns=5, cost=$4.9595)

@@ -1,0 +1,1393 @@
+[
+ {
+  "family": "Zilla Slab",
+  "style": "slab",
+  "loaded": true,
+  "weight": 500,
+  "capRatio": 0.66,
+  "stroke": 0.12963607843137256,
+  "weightFit": 0.9972006033182504,
+  "crispWord": 0.757139266671153,
+  "track": 0.18,
+  "crispTag": 0.6208901339930644,
+  "goDistinct": 0.3020912330387649,
+  "rhythmCV": 0.08797509040080251,
+  "contrast": 1.16,
+  "simInter": 0.6845243571851073,
+  "simArial": 0.6436981258559257,
+  "ownability": 0.3154756428148927,
+  "strokeByWeight": [
+   {
+    "wt": 500,
+    "s": 0.12963607843137256
+   },
+   {
+    "wt": 600,
+    "s": 0.1582824307304786
+   },
+   {
+    "wt": 700,
+    "s": 0.18873148744365742
+   }
+  ],
+  "nearest": 0.8066607441782043,
+  "distinct": 0.3143383674485264,
+  "crisp": 0.7162645268677263,
+  "n_crisp": 0.7094764041191102,
+  "n_rhythmCV": 0.9470370863352093,
+  "n_distinct": 0.743158748285686,
+  "n_goDistinct": 0.6937088032696153,
+  "n_weightFit": 1,
+  "score": 78.35865463704913,
+  "flags": [],
+  "rawScore": 78.35865463704913
+ },
+ {
+  "family": "Syncopate",
+  "style": "extended",
+  "loaded": true,
+  "weight": 400,
+  "capRatio": 0.67,
+  "stroke": 0.08890292758089367,
+  "weightFit": 0.6838686736991821,
+  "crispWord": 0.6910186831179052,
+  "track": 0.14,
+  "crispTag": 0.7368314986715955,
+  "goDistinct": 0.34572581457095497,
+  "rhythmCV": 0.20777889180825196,
+  "contrast": 1.1875,
+  "simInter": 0.5343057283768219,
+  "simArial": 0.6272793907909678,
+  "ownability": 0.37272060920903216,
+  "strokeByWeight": [
+   {
+    "wt": 400,
+    "s": 0.08890292758089367
+   },
+   {
+    "wt": 700,
+    "s": 0.23424340583063397
+   }
+  ],
+  "nearest": 0.7394703444032378,
+  "distinct": 0.37145020725724787,
+  "crisp": 0.7047625277840122,
+  "n_crisp": 0.6913318112095725,
+  "n_rhythmCV": 0.7178885039130263,
+  "n_distinct": 0.8781825563211216,
+  "n_goDistinct": 0.8400252590479108,
+  "n_weightFit": 0.6857884676599315,
+  "score": 78.24627587249194,
+  "flags": [],
+  "rawScore": 78.24627587249194
+ },
+ {
+  "family": "Audiowide",
+  "style": "techno",
+  "loaded": true,
+  "weight": 400,
+  "capRatio": 0.7,
+  "stroke": 0.17622470876762722,
+  "weightFit": 0.6444253171720984,
+  "crispWord": 0.8903142015485914,
+  "track": 0.14,
+  "crispTag": 0.8329199204991027,
+  "goDistinct": 0.333126419620649,
+  "rhythmCV": 0.32687807090190985,
+  "contrast": 1,
+  "simInter": 0.6835517546111074,
+  "simArial": 0.6458522484399571,
+  "ownability": 0.3164482453888926,
+  "strokeByWeight": [
+   {
+    "wt": 400,
+    "s": 0.17622470876762722
+   }
+  ],
+  "nearest": 0.7364369860157042,
+  "distinct": 0.3164482453888926,
+  "crisp": 0.8730959172337447,
+  "n_crisp": 0.9568805043035165,
+  "n_rhythmCV": 0.49008765171685886,
+  "n_distinct": 0.7481469215778148,
+  "n_goDistinct": 0.7977766857982799,
+  "n_weightFit": 0.6462343835610718,
+  "score": 75.88746376114923,
+  "flags": [],
+  "rawScore": 75.88746376114923
+ },
+ {
+  "family": "Roboto Slab",
+  "style": "slab",
+  "loaded": true,
+  "weight": 500,
+  "capRatio": 0.71,
+  "stroke": 0.1511600136472194,
+  "weightFit": 0.8372306642521585,
+  "crispWord": 0.779062835191088,
+  "track": 0.18,
+  "crispTag": 0.678676284940224,
+  "goDistinct": 0.2617471487264503,
+  "rhythmCV": 0.07291807887397822,
+  "contrast": 1.25,
+  "simInter": 0.7144443619635604,
+  "simArial": 0.6249990596441727,
+  "ownability": 0.2855556380364396,
+  "strokeByWeight": [
+   {
+    "wt": 500,
+    "s": 0.1511600136472194
+   },
+   {
+    "wt": 600,
+    "s": 0.1620464639562692
+   },
+   {
+    "wt": 700,
+    "s": 0.17249571771154504
+   },
+   {
+    "wt": 800,
+    "s": 0.18683487813250946
+   }
+  ],
+  "nearest": 0.8066607441782043,
+  "distinct": 0.2855556380364396,
+  "crisp": 0.7489468701158287,
+  "n_crisp": 0.7610333386354967,
+  "n_rhythmCV": 0.9758366136152486,
+  "n_distinct": 0.6751106212442591,
+  "n_goDistinct": 0.5584261164437122,
+  "n_weightFit": 0.8395809844741555,
+  "score": 74.06445600506245,
+  "flags": [],
+  "rawScore": 74.06445600506245
+ },
+ {
+  "family": "Michroma",
+  "style": "extended",
+  "loaded": true,
+  "weight": 400,
+  "capRatio": 0.75,
+  "stroke": 0.11483281820736162,
+  "weightFit": 0.8833293708258586,
+  "crispWord": 0.8133957619407639,
+  "track": 0.14,
+  "crispTag": 0.721110726023754,
+  "goDistinct": 0.18569318234421972,
+  "rhythmCV": 0.2706270079439729,
+  "contrast": 1.1363636363636365,
+  "simInter": 0.5824206292957199,
+  "simArial": 0.6674223812929402,
+  "ownability": 0.3325776187070598,
+  "strokeByWeight": [
+   {
+    "wt": 400,
+    "s": 0.11483281820736162
+   }
+  ],
+  "nearest": 0.7394703444032378,
+  "distinct": 0.37145020725724787,
+  "crisp": 0.785710251165661,
+  "n_crisp": 0.8190281774693744,
+  "n_rhythmCV": 0.5976789900978021,
+  "n_distinct": 0.8781825563211216,
+  "n_goDistinct": 0.3034002535115719,
+  "n_weightFit": 0.8858091018863428,
+  "score": 73.58637358097766,
+  "flags": [],
+  "rawScore": 73.58637358097766
+ },
+ {
+  "family": "Arvo",
+  "style": "slab",
+  "loaded": true,
+  "weight": 400,
+  "capRatio": 0.74,
+  "stroke": 0.1252843295638126,
+  "weightFit": 0.9637256120293277,
+  "crispWord": 0.714923993219207,
+  "track": 0.18,
+  "crispTag": 0.49339720893765243,
+  "goDistinct": 0.318403445347516,
+  "rhythmCV": 0.11383708893085819,
+  "contrast": 1.08,
+  "simInter": 0.6888192501222852,
+  "simArial": 0.6633336123746115,
+  "ownability": 0.3111807498777148,
+  "strokeByWeight": [
+   {
+    "wt": 400,
+    "s": 0.1252843295638126
+   },
+   {
+    "wt": 700,
+    "s": 0.19967969143048803
+   }
+  ],
+  "nearest": 0.7995614946274631,
+  "distinct": 0.3111807498777148,
+  "crisp": 0.6484659579347405,
+  "n_crisp": 0.6025230454738228,
+  "n_rhythmCV": 0.89757087380985,
+  "n_distinct": 0.7356935090260417,
+  "n_goDistinct": 0.7484072788160991,
+  "n_weightFit": 0.9664310358642659,
+  "score": 67.64969844071003,
+  "flags": [
+   "tagline smears at 6px cap (bottom quartile)"
+  ],
+  "rawScore": 75.16633160078892
+ },
+ {
+  "family": "Bebas Neue",
+  "style": "condensed display",
+  "loaded": true,
+  "weight": 400,
+  "capRatio": 0.7,
+  "stroke": 0.14602981029810297,
+  "weightFit": 0.8766937669376695,
+  "crispWord": 0.7979634527452124,
+  "track": 0.14,
+  "crispTag": 0.7454431162123951,
+  "goDistinct": 0.10840767958303975,
+  "rhythmCV": 0.13445846269827996,
+  "contrast": 1.103448275862069,
+  "simInter": 0.6927114178119558,
+  "simArial": 0.5937683838797144,
+  "ownability": 0.3072885821880442,
+  "strokeByWeight": [
+   {
+    "wt": 400,
+    "s": 0.14602981029810297
+   }
+  ],
+  "nearest": 0.8634755136486251,
+  "distinct": 0.26604581339866873,
+  "crisp": 0.7822073517853672,
+  "n_crisp": 0.8135022960294693,
+  "n_rhythmCV": 0.8581283977707811,
+  "n_distinct": 0.6289854950792094,
+  "n_goDistinct": 0.044244775219261755,
+  "n_weightFit": 0.8791548701639504,
+  "score": 64.67919602499921,
+  "flags": [
+   "G and O close at small size"
+  ],
+  "rawScore": 64.67919602499921
+ },
+ {
+  "family": "Orbitron",
+  "style": "techno",
+  "loaded": true,
+  "weight": 500,
+  "capRatio": 0.72,
+  "stroke": 0.14718768414849734,
+  "weightFit": 0.867787045011559,
+  "crispWord": 0.7193134208624424,
+  "track": 0.16,
+  "crispTag": 0.6969696932801779,
+  "goDistinct": 0.13462092801123735,
+  "rhythmCV": 0.4495127855957532,
+  "contrast": 1,
+  "simInter": 0.6219914775284856,
+  "simArial": 0.6339283733223201,
+  "ownability": 0.3660716266776799,
+  "strokeByWeight": [
+   {
+    "wt": 500,
+    "s": 0.14718768414849734
+   },
+   {
+    "wt": 600,
+    "s": 0.1637585692995529
+   },
+   {
+    "wt": 700,
+    "s": 0.17893110206543042
+   },
+   {
+    "wt": 800,
+    "s": 0.19370635767647507
+   }
+  ],
+  "nearest": 0.7364369860157042,
+  "distinct": 0.37402856188665146,
+  "crisp": 0.712610302587763,
+  "n_crisp": 0.7037118051587464,
+  "n_rhythmCV": 0.2555243849614879,
+  "n_distinct": 0.8842783021716116,
+  "n_goDistinct": 0.13214362676709604,
+  "n_weightFit": 0.8702231447954811,
+  "score": 63.05978732885864,
+  "flags": [],
+  "rawScore": 63.05978732885864
+ },
+ {
+  "family": "Righteous",
+  "style": "brutalist",
+  "loaded": true,
+  "weight": 400,
+  "capRatio": 0.7,
+  "stroke": 0.19729813066101368,
+  "weightFit": 0.4823220718383564,
+  "crispWord": 0.8395554060719542,
+  "track": 0.16,
+  "crispTag": 0.7388726389756397,
+  "goDistinct": 0.2645447418734841,
+  "rhythmCV": 0.1871121629671001,
+  "contrast": 1.0256410256410255,
+  "simInter": 0.680200662153856,
+  "simArial": 0.5844641862232209,
+  "ownability": 0.319799337846144,
+  "strokeByWeight": [
+   {
+    "wt": 400,
+    "s": 0.19729813066101368
+   }
+  ],
+  "nearest": 0.8027317034727486,
+  "distinct": 0.3176780520481637,
+  "crisp": 0.8093505759430599,
+  "n_crisp": 0.8563211789913887,
+  "n_rhythmCV": 0.7574177305453886,
+  "n_distinct": 0.7510544304032749,
+  "n_goDistinct": 0.5678070684228589,
+  "n_weightFit": 0.4836760730322445,
+  "score": 61.548557165683654,
+  "flags": [
+   "no weight near medium (only 400)"
+  ],
+  "rawScore": 72.41006725374548
+ },
+ {
+  "family": "Forum",
+  "style": "inscriptional",
+  "loaded": true,
+  "weight": 400,
+  "capRatio": 0.66,
+  "stroke": 0.07960282916213275,
+  "weightFit": 0.6123294550933288,
+  "crispWord": 0.7405375361272428,
+  "track": 0.24,
+  "crispTag": 0.6245908952051764,
+  "goDistinct": 0.39343357813065977,
+  "rhythmCV": 0.06028494139972265,
+  "contrast": 1.9090909090909092,
+  "simInter": 0.5196669285687182,
+  "simArial": 0.5428253741644794,
+  "ownability": 0.4571746258355206,
+  "strokeByWeight": [
+   {
+    "wt": 400,
+    "s": 0.07960282916213275
+   }
+  ],
+  "nearest": 0.6865175283599013,
+  "distinct": 0.4164601008940839,
+  "crisp": 0.7057535438506228,
+  "n_crisp": 0.6928951553695388,
+  "n_rhythmCV": 1,
+  "n_distinct": 0.9845949439883712,
+  "n_goDistinct": 1,
+  "n_weightFit": 0.6140484202032794,
+  "score": 61.54658028810497,
+  "flags": [
+   "high stroke contrast: hairlines thin out under 32px"
+  ],
+  "rawScore": 87.92368612586425
+ },
+ {
+  "family": "Chakra Petch",
+  "style": "techno",
+  "loaded": true,
+  "weight": 500,
+  "capRatio": 0.7,
+  "stroke": 0.12884402654867258,
+  "weightFit": 0.9911078965282506,
+  "crispWord": 0.7338333371369881,
+  "track": 0.2,
+  "crispTag": 0.6052022399401514,
+  "goDistinct": 0.19443385297857962,
+  "rhythmCV": 0.1715838719870399,
+  "contrast": 1.1666666666666667,
+  "simInter": 0.7937818315740892,
+  "simArial": 0.8360815813637649,
+  "ownability": 0.16391841863623513,
+  "strokeByWeight": [
+   {
+    "wt": 500,
+    "s": 0.12884402654867258
+   },
+   {
+    "wt": 600,
+    "s": 0.15375
+   },
+   {
+    "wt": 700,
+    "s": 0.17684676378388345
+   }
+  ],
+  "nearest": 0.8405109913966476,
+  "distinct": 0.20621816842591079,
+  "crisp": 0.6952440079779371,
+  "n_crisp": 0.6763161895141105,
+  "n_rhythmCV": 0.7871186734513514,
+  "n_distinct": 0.4875409806480659,
+  "n_goDistinct": 0.33270966598758006,
+  "n_weightFit": 0.9938901894265547,
+  "score": 60.70816604638459,
+  "flags": [],
+  "rawScore": 60.70816604638459
+ },
+ {
+  "family": "Familjen Grotesk",
+  "style": "heavy grotesk",
+  "loaded": true,
+  "weight": 500,
+  "capRatio": 0.65,
+  "stroke": 0.15936938588450963,
+  "weightFit": 0.7740816470422336,
+  "crispWord": 0.7651390386621872,
+  "track": 0.18,
+  "crispTag": 0.7196440563687265,
+  "goDistinct": 0.24688900044812748,
+  "rhythmCV": 0.15503756614828373,
+  "contrast": 1.3333333333333333,
+  "simInter": 0.8645380771420886,
+  "simArial": 0.7545118184634935,
+  "ownability": 0.13546192285791137,
+  "strokeByWeight": [
+   {
+    "wt": 500,
+    "s": 0.15936938588450963
+   },
+   {
+    "wt": 600,
+    "s": 0.17242362900257635
+   },
+   {
+    "wt": 700,
+    "s": 0.1864376731301939
+   }
+  ],
+  "nearest": 0.8987200425164414,
+  "distinct": 0.13546192285791137,
+  "crisp": 0.7514905439741489,
+  "n_crisp": 0.7650460260229617,
+  "n_rhythmCV": 0.8187667721154319,
+  "n_distinct": 0.3202590693862481,
+  "n_goDistinct": 0.5086034409607635,
+  "n_weightFit": 0.7762546918507932,
+  "score": 58.00831819374358,
+  "flags": [],
+  "rawScore": 58.00831819374358
+ },
+ {
+  "family": "Oswald",
+  "style": "condensed display",
+  "loaded": true,
+  "weight": 400,
+  "capRatio": 0.81,
+  "stroke": 0.12261667772616677,
+  "weightFit": 0.943205213278206,
+  "crispWord": 0.6936824159826304,
+  "track": 0.16,
+  "crispTag": 0.44639295383269567,
+  "goDistinct": 0.170206216679918,
+  "rhythmCV": 0.09515965222836585,
+  "contrast": 1.2727272727272727,
+  "simInter": 0.7318303996652255,
+  "simArial": 0.6719462160773272,
+  "ownability": 0.26816960033477455,
+  "strokeByWeight": [
+   {
+    "wt": 400,
+    "s": 0.12261667772616677
+   },
+   {
+    "wt": 500,
+    "s": 0.155936184356304
+   },
+   {
+    "wt": 600,
+    "s": 0.17298490901020863
+   }
+  ],
+  "nearest": 0.8392871604080661,
+  "distinct": 0.26816960033477455,
+  "crisp": 0.6194955773376499,
+  "n_crisp": 0.5568217931486635,
+  "n_rhythmCV": 0.9332951838348743,
+  "n_distinct": 0.6340065520181793,
+  "n_goDistinct": 0.25146901349064693,
+  "n_weightFit": 0.9458530311149318,
+  "score": 57.0066906783465,
+  "flags": [
+   "tagline smears at 6px cap (bottom quartile)"
+  ],
+  "rawScore": 63.340767420385
+ },
+ {
+  "family": "Young Serif",
+  "style": "editorial serif",
+  "loaded": true,
+  "weight": 400,
+  "capRatio": 0.75,
+  "stroke": 0.1595365568010708,
+  "weightFit": 0.7727957169148401,
+  "crispWord": 0.8244006039902657,
+  "track": 0.18,
+  "crispTag": 0.7300048023115561,
+  "goDistinct": 0.32996632609772886,
+  "rhythmCV": 0.12510790395875396,
+  "contrast": 1.7083333333333333,
+  "simInter": 0.6501857319496135,
+  "simArial": 0.5788790370707039,
+  "ownability": 0.3498142680503865,
+  "strokeByWeight": [
+   {
+    "wt": 400,
+    "s": 0.1595365568010708
+   }
+  ],
+  "nearest": 0.7864077454445737,
+  "distinct": 0.33155341637211233,
+  "crisp": 0.7960818634866528,
+  "n_crisp": 0.8353895666513992,
+  "n_rhythmCV": 0.8760131998792767,
+  "n_distinct": 0.7838585658535301,
+  "n_goDistinct": 0.7871801894422756,
+  "n_weightFit": 0.7749651517892304,
+  "score": 56.71213893021189,
+  "flags": [
+   "high stroke contrast: hairlines thin out under 32px"
+  ],
+  "rawScore": 81.01734132887414
+ },
+ {
+  "family": "Fraunces",
+  "style": "editorial serif",
+  "loaded": true,
+  "weight": 600,
+  "capRatio": 0.7,
+  "stroke": 0.14980071871937276,
+  "weightFit": 0.847686779081748,
+  "crispWord": 0.7355637294351265,
+  "track": 0.16,
+  "crispTag": 0.5393851803571128,
+  "goDistinct": 0.38062540314744164,
+  "rhythmCV": 0.13245992994542374,
+  "contrast": 3,
+  "simInter": 0.5776318687090671,
+  "simArial": 0.5252555659052279,
+  "ownability": 0.42236813129093287,
+  "strokeByWeight": [
+   {
+    "wt": 600,
+    "s": 0.14980071871937276
+   },
+   {
+    "wt": 700,
+    "s": 0.18313812335958005
+   },
+   {
+    "wt": 800,
+    "s": 0.19995561400624692
+   },
+   {
+    "wt": 900,
+    "s": 0.21648386034255598
+   }
+  ],
+  "nearest": 0.7815858559781371,
+  "distinct": 0.3356520224185835,
+  "crisp": 0.6767101647117224,
+  "n_crisp": 0.6470787466429149,
+  "n_rhythmCV": 0.8619509888894368,
+  "n_distinct": 0.7935484900073495,
+  "n_goDistinct": 0.9570513408693931,
+  "n_weightFit": 0.8500664522875484,
+  "score": 55.81580569991162,
+  "flags": [
+   "high stroke contrast: hairlines thin out under 32px"
+  ],
+  "rawScore": 79.73686528558804
+ },
+ {
+  "family": "Bricolage Grotesque",
+  "style": "heavy grotesk",
+  "loaded": true,
+  "weight": 500,
+  "capRatio": 0.66,
+  "stroke": 0.150093558834113,
+  "weightFit": 0.8454341628145154,
+  "crispWord": 0.7330438287935029,
+  "track": 0.16,
+  "crispTag": 0.6301941933177295,
+  "goDistinct": 0.22336478243434374,
+  "rhythmCV": 0.13927651451104775,
+  "contrast": 1.1785714285714286,
+  "simInter": 0.8861409836533635,
+  "simArial": 0.7659539926711546,
+  "ownability": 0.11385901634663653,
+  "strokeByWeight": [
+   {
+    "wt": 500,
+    "s": 0.150093558834113
+   },
+   {
+    "wt": 600,
+    "s": 0.1707832193014044
+   },
+   {
+    "wt": 700,
+    "s": 0.1915073927154706
+   },
+   {
+    "wt": 800,
+    "s": 0.21135495495495493
+   }
+  ],
+  "nearest": 0.8987200425164414,
+  "distinct": 0.11385901634663653,
+  "crisp": 0.7021889381507709,
+  "n_crisp": 0.6872719311946726,
+  "n_rhythmCV": 0.8489129160418039,
+  "n_distinct": 0.2691854791892746,
+  "n_goDistinct": 0.4297215064063195,
+  "n_weightFit": 0.8478075123513542,
+  "score": 54.26088151172682,
+  "flags": [],
+  "rawScore": 54.26088151172682
+ },
+ {
+  "family": "Abril Fatface",
+  "style": "didone",
+  "loaded": true,
+  "weight": 400,
+  "capRatio": 0.7,
+  "stroke": 0.14767649402390437,
+  "weightFit": 0.8640269690468895,
+  "crispWord": 0.7580719716768679,
+  "track": 0.12,
+  "crispTag": 0.574988948432043,
+  "goDistinct": 0.3193292610562812,
+  "rhythmCV": 0.1274683820565352,
+  "contrast": 9.833333333333334,
+  "simInter": 0.5040064516041582,
+  "simArial": 0.4573433245937588,
+  "ownability": 0.49599354839584175,
+  "strokeByWeight": [
+   {
+    "wt": 400,
+    "s": 0.14767649402390437
+   }
+  ],
+  "nearest": 0.8070577467691226,
+  "distinct": 0.31400091524624585,
+  "crisp": 0.7031470647034204,
+  "n_crisp": 0.688783391604912,
+  "n_rhythmCV": 0.8714983163481139,
+  "n_distinct": 0.7423609438105637,
+  "n_goDistinct": 0.7515117447798773,
+  "n_weightFit": 0.8664525133376204,
+  "score": 53.348325711652016,
+  "flags": [
+   "high stroke contrast: hairlines thin out under 32px"
+  ],
+  "rawScore": 76.2118938737886
+ },
+ {
+  "family": "DM Serif Display",
+  "style": "didone",
+  "loaded": true,
+  "weight": 400,
+  "capRatio": 0.67,
+  "stroke": 0.12349874266554904,
+  "weightFit": 0.9499903281965311,
+  "crispWord": 0.6660052680336364,
+  "track": 0.16,
+  "crispTag": 0.5186075041623736,
+  "goDistinct": 0.3651779312563631,
+  "rhythmCV": 0.11385597513949053,
+  "contrast": 8,
+  "simInter": 0.5184062546288083,
+  "simArial": 0.47639551799785296,
+  "ownability": 0.4815937453711917,
+  "strokeByWeight": [
+   {
+    "wt": 400,
+    "s": 0.12349874266554904
+   }
+  ],
+  "nearest": 0.8196279842279588,
+  "distinct": 0.30331621340623505,
+  "crisp": 0.6217859388722575,
+  "n_crisp": 0.5604348761752446,
+  "n_rhythmCV": 0.8975347501820136,
+  "n_distinct": 0.7171001724014596,
+  "n_goDistinct": 0.9052525322531114,
+  "n_weightFit": 0.9526571935830924,
+  "score": 52.97443137755299,
+  "flags": [
+   "high stroke contrast: hairlines thin out under 32px"
+  ],
+  "rawScore": 75.67775911078999
+ },
+ {
+  "family": "Unbounded",
+  "style": "extended",
+  "loaded": true,
+  "weight": 500,
+  "capRatio": 0.75,
+  "stroke": 0.20279245283018865,
+  "weightFit": 0.44005805515239504,
+  "crispWord": 0.8612532545436934,
+  "track": 0.1,
+  "crispTag": 0.7871247996004257,
+  "goDistinct": 0.1942233154345738,
+  "rhythmCV": 0.11399352218545745,
+  "contrast": 1.15,
+  "simInter": 0.8032720849200604,
+  "simArial": 0.6807798999214306,
+  "ownability": 0.19672791507993959,
+  "strokeByWeight": [
+   {
+    "wt": 500,
+    "s": 0.20279245283018865
+   },
+   {
+    "wt": 700,
+    "s": 0.24224506715304261
+   },
+   {
+    "wt": 800,
+    "s": 0.267368245496998
+   }
+  ],
+  "nearest": 0.8641939408524527,
+  "distinct": 0.19672791507993959,
+  "crisp": 0.839014718060713,
+  "n_crisp": 0.9031168515364847,
+  "n_rhythmCV": 0.8972716641177201,
+  "n_distinct": 0.4651041242924353,
+  "n_goDistinct": 0.33200368678105385,
+  "n_weightFit": 0.4412934104613184,
+  "score": 52.45233550573084,
+  "flags": [
+   "no weight near medium (only 500/700/800)"
+  ],
+  "rawScore": 61.70863000674216
+ },
+ {
+  "family": "Anton",
+  "style": "condensed display",
+  "loaded": true,
+  "weight": 400,
+  "capRatio": 0.86,
+  "stroke": 0.18216347263911337,
+  "weightFit": 0.5987425181606665,
+  "crispWord": 0.7857848202801357,
+  "track": 0.12,
+  "crispTag": 0.739300583707282,
+  "goDistinct": 0.09521297607953481,
+  "rhythmCV": 0.18598165617275206,
+  "contrast": 1.0810810810810811,
+  "simInter": 0.5673095282741901,
+  "simArial": 0.48371976597117405,
+  "ownability": 0.4326904717258099,
+  "strokeByWeight": [
+   {
+    "wt": 400,
+    "s": 0.18216347263911337
+   }
+  ],
+  "nearest": 0.8307366453121477,
+  "distinct": 0.2938738514846745,
+  "crisp": 0.7718395493082796,
+  "n_crisp": 0.797146916938924,
+  "n_rhythmCV": 0.7595800494893632,
+  "n_distinct": 0.694776540948368,
+  "n_goDistinct": 0,
+  "n_weightFit": 0.6004233412698623,
+  "score": 52.397218109949286,
+  "flags": [
+   "G and O close at small size",
+   "no weight near medium (only 400)"
+  ],
+  "rawScore": 61.643786011705046
+ },
+ {
+  "family": "Big Shoulders Display",
+  "style": "condensed display",
+  "loaded": true,
+  "weight": 700,
+  "capRatio": 0.8,
+  "stroke": 0.12380887059899406,
+  "weightFit": 0.9523759276845697,
+  "crispWord": 0.7236615492906009,
+  "track": 0.16,
+  "crispTag": 0.11831442454942122,
+  "goDistinct": 0.12940557603342429,
+  "rhythmCV": 0.12198721283663387,
+  "contrast": 1.2272727272727273,
+  "simInter": 0.6704376371130798,
+  "simArial": 0.6096621618092153,
+  "ownability": 0.3295623628869202,
+  "strokeByWeight": [
+   {
+    "wt": 500,
+    "s": 0.08964953271028037
+   },
+   {
+    "wt": 600,
+    "s": 0.10136416453636997
+   },
+   {
+    "wt": 700,
+    "s": 0.12380887059899406
+   },
+   {
+    "wt": 800,
+    "s": 0.1467681551646369
+   }
+  ],
+  "nearest": 0.8634755136486251,
+  "distinct": 0.26604581339866873,
+  "crisp": 0.542057411868247,
+  "n_crisp": 0.43466181227253914,
+  "n_rhythmCV": 0.8819821419195987,
+  "n_distinct": 0.6289854950792094,
+  "n_goDistinct": 0.11465539174261248,
+  "n_weightFit": 0.9550494900579445,
+  "score": 51.64298598608859,
+  "flags": [
+   "tagline smears at 6px cap (bottom quartile)"
+  ],
+  "rawScore": 57.38109554009843
+ },
+ {
+  "family": "Space Mono",
+  "style": "mono",
+  "loaded": true,
+  "weight": 400,
+  "capRatio": 0.7,
+  "stroke": 0.11569814814814816,
+  "weightFit": 0.889985754985755,
+  "crispWord": 0.7201556810860354,
+  "track": 0.14,
+  "crispTag": 0.5027381594221721,
+  "goDistinct": 0.22945757345173604,
+  "rhythmCV": 0.3347440762694207,
+  "contrast": 1.0909090909090908,
+  "simInter": 0.7798336104555897,
+  "simArial": 0.823024231626135,
+  "ownability": 0.17697576837386497,
+  "strokeByWeight": [
+   {
+    "wt": 400,
+    "s": 0.11569814814814816
+   },
+   {
+    "wt": 700,
+    "s": 0.1773216329645174
+   }
+  ],
+  "nearest": 0.8405109913966476,
+  "distinct": 0.22016638954441026,
+  "crisp": 0.6549304245868764,
+  "n_crisp": 0.6127208480407147,
+  "n_rhythmCV": 0.4750423530025033,
+  "n_distinct": 0.5205173641273542,
+  "n_goDistinct": 0.4501519896643064,
+  "n_weightFit": 0.8924841722159704,
+  "score": 50.704997226873395,
+  "flags": [
+   "tagline smears at 6px cap (bottom quartile)"
+  ],
+  "rawScore": 56.338885807637105
+ },
+ {
+  "family": "Gloock",
+  "style": "didone",
+  "loaded": true,
+  "weight": 400,
+  "capRatio": 0.75,
+  "stroke": 0.11295047588320697,
+  "weightFit": 0.8688498144862075,
+  "crispWord": 0.7222459569191054,
+  "track": 0.16,
+  "crispTag": 0.4892898853544198,
+  "goDistinct": 0.37947517956053617,
+  "rhythmCV": 0.11619977177137855,
+  "contrast": 11.25,
+  "simInter": 0.4797549389273807,
+  "simArial": 0.43656248841217354,
+  "ownability": 0.5202450610726193,
+  "strokeByWeight": [
+   {
+    "wt": 400,
+    "s": 0.11295047588320697
+   }
+  ],
+  "nearest": 0.7815355451843159,
+  "distinct": 0.3356947865933315,
+  "crisp": 0.6523591354496996,
+  "n_crisp": 0.608664597096229,
+  "n_rhythmCV": 0.8930517732699835,
+  "n_distinct": 0.793649593066563,
+  "n_goDistinct": 0.9531943853841102,
+  "n_weightFit": 0.8712888977353731,
+  "score": 50.02258718639735,
+  "flags": [
+   "high stroke contrast: hairlines thin out under 32px",
+   "tagline smears at 6px cap (bottom quartile)"
+  ],
+  "rawScore": 79.40093204190056
+ },
+ {
+  "family": "JetBrains Mono",
+  "style": "mono",
+  "loaded": true,
+  "weight": 500,
+  "capRatio": 0.73,
+  "stroke": 0.13714629741119808,
+  "weightFit": 0.9450284814523225,
+  "crispWord": 0.7338234845281972,
+  "track": 0.12,
+  "crispTag": 0.6218352381576326,
+  "goDistinct": 0.14116985255973633,
+  "rhythmCV": 0.254502443365469,
+  "contrast": 1.1111111111111112,
+  "simInter": 0.8614309535350134,
+  "simArial": 0.7571920116035243,
+  "ownability": 0.13856904646498658,
+  "strokeByWeight": [
+   {
+    "wt": 500,
+    "s": 0.13714629741119808
+   },
+   {
+    "wt": 600,
+    "s": 0.14741837968561064
+   },
+   {
+    "wt": 700,
+    "s": 0.15832491412406546
+   },
+   {
+    "wt": 800,
+    "s": 0.1858666937614306
+   }
+  ],
+  "nearest": 0.8614309535350134,
+  "distinct": 0.13856904646498658,
+  "crisp": 0.7002270106170279,
+  "n_crisp": 0.6841769582113949,
+  "n_rhythmCV": 0.6285204247762626,
+  "n_distinct": 0.3276049308200453,
+  "n_goDistinct": 0.15410362719448528,
+  "n_weightFit": 0.9476814176682989,
+  "score": 49.78677149023067,
+  "flags": [],
+  "rawScore": 49.78677149023067
+ },
+ {
+  "family": "Archivo Black",
+  "style": "heavy grotesk",
+  "loaded": true,
+  "weight": 400,
+  "capRatio": 0.69,
+  "stroke": 0.26491780095456957,
+  "weightFit": 0,
+  "crispWord": 0.9122523558490157,
+  "track": 0.14,
+  "crispTag": 0.8164830503803345,
+  "goDistinct": 0.18049609560959942,
+  "rhythmCV": 0.1896338449790051,
+  "contrast": 1.375,
+  "simInter": 0.6330587761457737,
+  "simArial": 0.538801717807282,
+  "ownability": 0.36694122385422634,
+  "strokeByWeight": [
+   {
+    "wt": 400,
+    "s": 0.26491780095456957
+   }
+  ],
+  "nearest": 0.9111816103751306,
+  "distinct": 0.22549563118113902,
+  "crisp": 0.8835215642084112,
+  "n_crisp": 0.973327134041274,
+  "n_rhythmCV": 0.7525945124875382,
+  "n_distinct": 0.5331167568652192,
+  "n_goDistinct": 0.2859732659095237,
+  "n_weightFit": 0,
+  "score": 49.78516428967987,
+  "flags": [
+   "no weight near medium (only 400)"
+  ],
+  "rawScore": 58.57078151727044
+ },
+ {
+  "family": "Krona One",
+  "style": "extended",
+  "loaded": true,
+  "weight": 400,
+  "capRatio": 0.77,
+  "stroke": 0.1860415950498453,
+  "weightFit": 0.5689108073088824,
+  "crispWord": 0.828017987700954,
+  "track": 0.12,
+  "crispTag": 0.7628561536066352,
+  "goDistinct": 0.22932388456208438,
+  "rhythmCV": 0.23833832475219718,
+  "contrast": 1.1388888888888888,
+  "simInter": 0.8303554316750182,
+  "simArial": 0.7091563164476155,
+  "ownability": 0.16964456832498176,
+  "strokeByWeight": [
+   {
+    "wt": 400,
+    "s": 0.1860415950498453
+   }
+  ],
+  "nearest": 0.8641939408524527,
+  "distinct": 0.16964456832498176,
+  "crisp": 0.8084694374726583,
+  "n_crisp": 0.8549311685483336,
+  "n_rhythmCV": 0.6594375144079856,
+  "n_distinct": 0.40107367762067314,
+  "n_goDistinct": 0.44970370108621305,
+  "n_weightFit": 0.5705078851895942,
+  "score": 49.09009676252969,
+  "flags": [
+   "no weight near medium (only 400)"
+  ],
+  "rawScore": 57.753055014740816
+ },
+ {
+  "family": "Dela Gothic One",
+  "style": "brutalist",
+  "loaded": true,
+  "weight": 400,
+  "capRatio": 0.73,
+  "stroke": 0.2745139664804469,
+  "weightFit": 0,
+  "crispWord": 0.8682786520263893,
+  "track": 0.1,
+  "crispTag": 0.8415763827957984,
+  "goDistinct": 0.22483034678193728,
+  "rhythmCV": 0.30025573073536116,
+  "contrast": 1.1607142857142858,
+  "simInter": 0.6327728571274777,
+  "simArial": 0.540000496968484,
+  "ownability": 0.36722714287252234,
+  "strokeByWeight": [
+   {
+    "wt": 400,
+    "s": 0.2745139664804469
+   }
+  ],
+  "nearest": 0.9111816103751306,
+  "distinct": 0.22549563118113902,
+  "crisp": 0.8602679712572121,
+  "n_crisp": 0.9366442083417746,
+  "n_rhythmCV": 0.5410081687476853,
+  "n_distinct": 0.5331167568652192,
+  "n_goDistinct": 0.43463586959086664,
+  "n_weightFit": 0,
+  "score": 48.20337443281953,
+  "flags": [
+   "no weight near medium (only 400)"
+  ],
+  "rawScore": 56.70985227390533
+ },
+ {
+  "family": "Playfair Display",
+  "style": "didone",
+  "loaded": true,
+  "weight": 700,
+  "capRatio": 0.71,
+  "stroke": 0.12485245384251224,
+  "weightFit": 0.960403491096248,
+  "crispWord": 0.7313265853880171,
+  "track": 0.18,
+  "crispTag": 0.3372555021829395,
+  "goDistinct": 0.3721876992303239,
+  "rhythmCV": 0.10419383897184332,
+  "contrast": 9.2,
+  "simInter": 0.5133546230463781,
+  "simArial": 0.4675119659574432,
+  "ownability": 0.48664537695362187,
+  "strokeByWeight": [
+   {
+    "wt": 500,
+    "s": 0.09623557692307692
+   },
+   {
+    "wt": 600,
+    "s": 0.1105489260143198
+   },
+   {
+    "wt": 700,
+    "s": 0.12485245384251224
+   },
+   {
+    "wt": 800,
+    "s": 0.13941592086669807
+   }
+  ],
+  "nearest": 0.8196279842279588,
+  "distinct": 0.30331621340623505,
+  "crisp": 0.6131052604264937,
+  "n_crisp": 0.5467409630188788,
+  "n_rhythmCV": 0.9160155060509905,
+  "n_distinct": 0.7171001724014596,
+  "n_goDistinct": 0.9287578431731098,
+  "n_weightFit": 0.9630995888895798,
+  "score": 47.92386452917163,
+  "flags": [
+   "high stroke contrast: hairlines thin out under 32px",
+   "tagline smears at 6px cap (bottom quartile)"
+  ],
+  "rawScore": 76.06962623678037
+ },
+ {
+  "family": "Saira Stencil One",
+  "style": "techno",
+  "loaded": true,
+  "weight": 400,
+  "capRatio": 0.69,
+  "stroke": 0.20336296544783627,
+  "weightFit": 0.4356694965551057,
+  "crispWord": 0.8427632402447516,
+  "track": 0.16,
+  "crispTag": 0.7477108934874627,
+  "goDistinct": 0.2298984006705604,
+  "rhythmCV": 0.5831064231696736,
+  "contrast": 1.3111111111111111,
+  "simInter": 0.5861322506267349,
+  "simArial": 0.5051730310354605,
+  "ownability": 0.4138677493732651,
+  "strokeByWeight": [
+   {
+    "wt": 400,
+    "s": 0.20336296544783627
+   }
+  ],
+  "nearest": 0.8454049439646408,
+  "distinct": 0.28140579763005535,
+  "crisp": 0.814247536217565,
+  "n_crisp": 0.8640462144420418,
+  "n_rhythmCV": 0,
+  "n_distinct": 0.6652995688199989,
+  "n_goDistinct": 0.451630181364653,
+  "n_weightFit": 0.4368925320596346,
+  "score": 47.62551556419457,
+  "flags": [
+   "no weight near medium (only 400)"
+  ],
+  "rawScore": 56.03001831081714
+ },
+ {
+  "family": "Cinzel",
+  "style": "inscriptional",
+  "loaded": true,
+  "weight": 700,
+  "capRatio": 0.7,
+  "stroke": 0.13117455669432243,
+  "weightFit": 0.9909649485052121,
+  "crispWord": 0.713372709195451,
+  "track": 0.22,
+  "crispTag": 0.14870311973335945,
+  "goDistinct": 0.3162393146261908,
+  "rhythmCV": 0.09281279877541865,
+  "contrast": 3.9166666666666665,
+  "simInter": 0.5441212162733119,
+  "simArial": 0.4888330199459552,
+  "ownability": 0.4558787837266881,
+  "strokeByWeight": [
+   {
+    "wt": 500,
+    "s": 0.09240691489361702
+   },
+   {
+    "wt": 600,
+    "s": 0.11212993421052632
+   },
+   {
+    "wt": 700,
+    "s": 0.13117455669432243
+   },
+   {
+    "wt": 800,
+    "s": 0.14930086788813887
+   }
+  ],
+  "nearest": 0.7654206620150296,
+  "distinct": 0.3493924372872249,
+  "crisp": 0.5439718323568236,
+  "n_crisp": 0.43768184210996836,
+  "n_rhythmCV": 0.9377840075247544,
+  "n_distinct": 0.8260335779639691,
+  "n_goDistinct": 0.7411504672261533,
+  "n_weightFit": 0.9937468401119205,
+  "score": 47.23406528643869,
+  "flags": [
+   "high stroke contrast: hairlines thin out under 32px",
+   "tagline smears at 6px cap (bottom quartile)"
+  ],
+  "rawScore": 74.97470680387094
+ },
+ {
+  "family": "Rubik Mono One",
+  "style": "brutalist",
+  "loaded": true,
+  "weight": 400,
+  "capRatio": 0.7,
+  "stroke": 0.30962287982677733,
+  "weightFit": 0,
+  "crispWord": 0.9096169179399141,
+  "track": 0.1,
+  "crispTag": 0.8789928653084955,
+  "goDistinct": 0.13036451861051687,
+  "rhythmCV": 0.2945330258016674,
+  "contrast": 1.375,
+  "simInter": 0.5811958320954559,
+  "simArial": 0.49082533251175575,
+  "ownability": 0.4188041679045441,
+  "strokeByWeight": [
+   {
+    "wt": 400,
+    "s": 0.30962287982677733
+   }
+  ],
+  "nearest": 0.8852619887100396,
+  "distinct": 0.2475273095964664,
+  "crisp": 0.9004297021504885,
+  "n_crisp": 1,
+  "n_rhythmCV": 0.5519539793794905,
+  "n_distinct": 0.5852040495704235,
+  "n_goDistinct": 0.11787093946298155,
+  "n_weightFit": 0,
+  "score": 47.20008818996161,
+  "flags": [
+   "no weight near medium (only 400)"
+  ],
+  "rawScore": 55.5295155176019
+ },
+ {
+  "family": "Marcellus SC",
+  "style": "inscriptional",
+  "loaded": true,
+  "weight": 400,
+  "capRatio": 0.7,
+  "stroke": 0.10295013323182337,
+  "weightFit": 0.7919241017832566,
+  "crispWord": 0.5966101676743353,
+  "track": 0.22,
+  "crispTag": 0.1793359723652642,
+  "goDistinct": 0.3537045413586218,
+  "rhythmCV": 0.1362848666311712,
+  "contrast": 2.5,
+  "simInter": 0.6321948902771347,
+  "simArial": 0.6711602799145656,
+  "ownability": 0.3288397200854344,
+  "strokeByWeight": [
+   {
+    "wt": 400,
+    "s": 0.10295013323182337
+   }
+  ],
+  "nearest": 0.6865175283599013,
+  "distinct": 0.3678051097228653,
+  "crisp": 0.4714279090816139,
+  "n_crisp": 0.3232426088680581,
+  "n_rhythmCV": 0.8546350372326713,
+  "n_distinct": 0.8695648169626751,
+  "n_goDistinct": 0.8667797043571553,
+  "n_weightFit": 0.7941472349175052,
+  "score": 45.535472191703036,
+  "flags": [
+   "high stroke contrast: hairlines thin out under 32px",
+   "tagline smears at 6px cap (bottom quartile)"
+  ],
+  "rawScore": 72.27852728841752
+ },
+ {
+  "family": "Inter Tight",
+  "style": "baseline",
+  "loaded": true,
+  "weight": 500,
+  "capRatio": 0.73,
+  "stroke": 0.14249570692615912,
+  "weightFit": 0.9038791774910837,
+  "crispWord": 0.7518042857719144,
+  "track": 0.3,
+  "crispTag": 0.6374940471970657,
+  "goDistinct": 0.17516117305053552,
+  "rhythmCV": 0.14693357241300228,
+  "contrast": 1.0714285714285714,
+  "simInter": 1,
+  "simArial": 0.8306221103633895,
+  "ownability": 0,
+  "strokeByWeight": [
+   {
+    "wt": 500,
+    "s": 0.14249570692615912
+   }
+  ],
+  "nearest": 0.8861409836533635,
+  "distinct": 0,
+  "crisp": 0.7175112141994597,
+  "n_crisp": 0.7114430739088694,
+  "n_rhythmCV": 0.83426727088577,
+  "n_distinct": 0,
+  "n_goDistinct": 0.26808408413478735,
+  "n_weightFit": 0.906416597105303,
+  "score": 43.38551314408312,
+  "flags": [],
+  "rawScore": 43.38551314408312
+ },
+ {
+  "family": "Instrument Serif",
+  "style": "editorial serif",
+  "loaded": true,
+  "weight": 400,
+  "capRatio": 0.73,
+  "stroke": 0.07515689204333209,
+  "weightFit": 0.5781299387948622,
+  "crispWord": 0.3807455657980946,
+  "track": 0.2,
+  "crispTag": 0,
+  "goDistinct": 0.3563068921363933,
+  "rhythmCV": 0.07997526759781295,
+  "contrast": 2.75,
+  "simInter": 0.48129938609696943,
+  "simArial": 0.4523187076716893,
+  "ownability": 0.5187006139030306,
+  "strokeByWeight": [
+   {
+    "wt": 400,
+    "s": 0.07515689204333209
+   }
+  ],
+  "nearest": 0.6788516812249616,
+  "distinct": 0.42297607095878265,
+  "crisp": 0.2665218960586662,
+  "n_crisp": 0,
+  "n_rhythmCV": 0.9623383374925013,
+  "n_distinct": 1,
+  "n_goDistinct": 0.875505965252187,
+  "n_weightFit": 0.5797528971313263,
+  "score": 36.60956112593496,
+  "flags": [
+   "high stroke contrast: hairlines thin out under 32px",
+   "tagline smears at 6px cap (bottom quartile)",
+   "no weight near medium (only 400)"
+  ],
+  "rawScore": 68.36519351248359
+ }
+]
