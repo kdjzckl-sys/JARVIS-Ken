@@ -39912,6 +39912,676 @@
       "notes": "7 partners; 415 Crossways Park Dr Ste C. Ops champion: Diane Claiborne, Director of Operations. Formed 2018 merger (Katz Viola Lebenhart & Mauro + Lipner Sofferman). Third-party snippet says 12 employees - conflict. · Signal: name-only (no signal) · BMW fit 3 / signal 1 / reach 3 · Woodbury, NY",
       "created": "2026-10-01",
       "updated": "2026-10-01"
+    },
+    {
+      "id": "rand-feuer-klein-rfk-insurance",
+      "title": "Rand, Feuer & Klein (RFK Insurance)",
+      "subtitle": "Denny Klein · President, CEO",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-10-06-njny-pc-insurance-runway",
+      "priority": null,
+      "qual": {
+        "fit": 36,
+        "intent": 0,
+        "score": 36,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "email": "mixed: firstname@ / first.last@rfkinsurance.com; Denny's address not published",
+        "phone": "973-582-6200"
+      },
+      "notes": "Essex. 4th-gen family firm est. 1922. Artisan contractors, commercial property/auto, WC, liquor. Ops buyer: Deborah Gangemi, SVP Insurance Operations (Deb@). Joey Klein EVP has site-linked LinkedIn (not president). Consolidator search NOT run - run before dialing. DM single-source. · Signal: Merged with Shore Agency (Absecon, est. 1929) in 2024 - two offices, two email domains (rfkinsurance.com + shoreagency.com) (2024) · src: https://www.rfkinsurance.com/about-us · BMW fit 4 / signal 3 / reach 3 · Fairfield, NJ",
+      "created": "2026-10-06",
+      "updated": "2026-10-06"
+    },
+    {
+      "id": "allan-m-block-agency-inc-allan-block-insurance",
+      "title": "Allan M. Block Agency, Inc. (Allan Block Insurance)",
+      "subtitle": "JoAnne Murray · Owner and President",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-10-06-njny-pc-insurance-runway",
+      "priority": null,
+      "qual": {
+        "fit": 34,
+        "intent": 0,
+        "score": 34,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "email": "first-initial+last@ambins.com (jmurray@) and first@ (laura@) both seen in Westfair 2019; sales@ambins.com first-party",
+        "phone": "(914) 631-4353",
+        "referral": "HGAR (Hudson Gateway Assn of Realtors) affiliate member"
+      },
+      "notes": "DM corroborated 3 ways (own About page, River Journal 2024, Westfair 2019). Runway buyers on staff: Stephanie Casey (VP Operations), Laura Murray-Faggella (VP Commercial Lines). Mixed personal/commercial book; 27 states. No acquisition found. HGAR affiliation = realtor adjacency to Auctus PM/brokerage work. NY Part 500 applies. · Signal: Succession: JoAnne Murray running since 1981; next gen Laura Murray-Faggella is VP Commercial Lines; 65th-anniversary press (2024-06-12) · BMW fit 4 / signal 2 / reach 3 · Tarrytown, NY",
+      "created": "2026-10-06",
+      "updated": "2026-10-06"
+    },
+    {
+      "id": "bogle-agency-insurance",
+      "title": "Bogle Agency Insurance",
+      "subtitle": "Philip R. Bogle · President / owner",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-10-06-njny-pc-insurance-runway",
+      "priority": null,
+      "qual": {
+        "fit": 28,
+        "intent": 0,
+        "score": 28,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "email": "p***@bogleagency.com (masked on ZoomInfo)",
+        "phone": "(201) 939-1076"
+      },
+      "notes": "75% commercial / 15% personal / 10% L&H (Rough Notes 2021 - corrects Mercedes' 80% personal). Runs Applied AMS so lead with Advice Ledger, not Runway. Philip R. joined 1971, took over 2000 - succession: ask for Phil G. Bogle too. Daughter Erica runs automation. SVP Michael Putrino. Renaissance Alliance member. · Signal: IIABA/Reagan Best Practices Agency 22nd straight year; son Phil G. Bogle named contact (next generation) (2024-10-22) · src: https://bogleagency.com/bogle-agency-insurance-2024-best-practices-agency/ · BMW fit 3 / signal 2 / reach 3 · Lyndhurst, NJ",
+      "created": "2026-10-06",
+      "updated": "2026-10-06"
+    },
+    {
+      "id": "oliver-le-soden-agency-corp",
+      "title": "Oliver L.E. Soden Agency Corp",
+      "subtitle": "Robert Soden · President",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-10-06-njny-pc-insurance-runway",
+      "priority": null,
+      "qual": {
+        "fit": 28,
+        "intent": 0,
+        "score": 28,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": true
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "(732) 521-0001"
+      },
+      "notes": "HQ Jamesburg (corrects Mercedes' Manasquan). Est. 1925; offices Jamesburg, Little Silver, Manasquan (John B. Wright marine div). 2018 NJAA Agency of the Year. Likely above 3-8 producer band. Tech-minded 2nd contact: Hal Soden Jr. (advisor, chaired IIABNJ Technology Committee). · Signal: Posted Commercial Lines Assistant Account Manager opening (Little Silver office, $50-60k); careers page shows no openings as of 2026-10-06 - posting date unknown · src: https://dashboard.idealtraits.com/career/Oliver-L-E-Soden-Agency/338418CPG · BMW fit 3 / signal 2 / reach 3 · Jamesburg, NJ",
+      "created": "2026-10-06",
+      "updated": "2026-10-06"
+    },
+    {
+      "id": "jwi-group-inc-fka-joseph-wasiczko-agency",
+      "title": "JWI Group Inc (fka Joseph Wasiczko Agency)",
+      "subtitle": "Christopher Januski · President / Owner",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-10-06-njny-pc-insurance-runway",
+      "priority": null,
+      "qual": {
+        "fit": 22,
+        "intent": 0,
+        "score": 22,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "(914) 968-1344"
+      },
+      "notes": "Single-source DM (own site). Phone from Travelers locator; site shows none. Site leads with personal lines - commercial weight unverified. Consolidator check NOT run. NY Part 500 applies. · Signal: Ownership change: new owner took control and rebranded July 2023 (agency est. 1963) - still rebuilding workflow (2023-07) · src: https://www.jwigroup.com/about · BMW fit 2 / signal 2 / reach 3 · Yonkers, NY",
+      "created": "2026-10-06",
+      "updated": "2026-10-06"
+    },
+    {
+      "id": "benson-thomson-agency-inc",
+      "title": "Benson Thomson Agency Inc",
+      "subtitle": "Jay Thomson · Principal (runs day-to-day operations)",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-10-06-njny-pc-insurance-runway",
+      "priority": null,
+      "qual": {
+        "fit": 36,
+        "intent": 0,
+        "score": 36,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "email": "JThomson@BensonThomson.com (first initial + last)",
+        "phone": "973-366-0010",
+        "linkedin": "https://www.linkedin.com/in/jaythomson07869"
+      },
+      "notes": "Morris. Family-owned since 1921; Jay joined father 1986, named on site as running daily ops. LinkedIn linked from agency About page; email read on first-party homepage. No consolidator found. 15 N Morris St. Call-first #1. · Signal: name-only (no signal) · BMW fit 4 / signal 1 / reach 5 · Dover, NJ",
+      "created": "2026-10-06",
+      "updated": "2026-10-06"
+    },
+    {
+      "id": "merwin-paolazzi-insurance-agency",
+      "title": "Merwin & Paolazzi Insurance Agency",
+      "subtitle": "Michael J. Merwin, CPCU, CIC, CRM, CRIS · President / Producer Commercial Lines",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-10-06-njny-pc-insurance-runway",
+      "priority": null,
+      "qual": {
+        "fit": 40,
+        "intent": 0,
+        "score": 40,
+        "band": "warm",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "email": "first-initial+last@merwinpaolazzi.com (Mmerwin@merwinpaolazzi.com)",
+        "phone": "201-460-8400 x302"
+      },
+      "notes": "Bergen. Commercial-weighted: 7 of 10 staff commercial/surety, 3 commercial producers. Est. 2005, PIA member. 2nd DM: Anthony L. Paolazzi VP/Producer x303. Independence search clean. DM single-source (first-party). No habitational book stated. · Signal: name-only (no signal) · BMW fit 5 / signal 1 / reach 4 · Lyndhurst, NJ",
+      "created": "2026-10-06",
+      "updated": "2026-10-06"
+    },
+    {
+      "id": "eidman-agency-inc",
+      "title": "Eidman Agency Inc",
+      "subtitle": "Scott Eidman · President",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-10-06-njny-pc-insurance-runway",
+      "priority": null,
+      "qual": {
+        "fit": 40,
+        "intent": 0,
+        "score": 40,
+        "band": "warm",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "email": "first@eidmanagency.com (scott@ listed on site)",
+        "phone": "(845) 353-4940"
+      },
+      "notes": "Rockland. 3rd-gen family agency est. 1950. 1,500+ business clients, 5,000+ households; 3-person commercial desk (Elizabeth/Danielle/Lynne@); Landlords/Lessors Risk lines. President per Merchants Group 2019-10-14; scott@ on current site confirms presence. NY Part 500 vendor clause applies. · Signal: name-only (no signal) · BMW fit 5 / signal 1 / reach 4 · Nanuet, NY",
+      "created": "2026-10-06",
+      "updated": "2026-10-06"
+    },
+    {
+      "id": "mauser-tobin-co-inc",
+      "title": "Mauser & Tobin Co Inc",
+      "subtitle": "Timothy Tobin · President",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-10-06-njny-pc-insurance-runway",
+      "priority": null,
+      "qual": {
+        "fit": 34,
+        "intent": 0,
+        "score": 34,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "516-747-0171",
+        "linkedin": "https://www.linkedin.com/in/timothy-tobin-32063014/"
+      },
+      "notes": "Nassau. Est. 1932; 8 states; condo-building + landlord lines. President per LinkedIn headline + insurancelevel.com (in seat since 1988) - possible succession angle unconfirmed. Only info@mausertobin.com published. Address conflict: site 1225 Franklin Ste 500 vs Travelers 1325. Part 500 applies. · Signal: name-only (no signal) · BMW fit 4 / signal 1 / reach 4 · Garden City, NY",
+      "created": "2026-10-06",
+      "updated": "2026-10-06"
+    },
+    {
+      "id": "john-c-conklin-agency-conklin-kraft",
+      "title": "John C. Conklin Agency (Conklin & Kraft)",
+      "subtitle": "John C. Conklin III · President",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-10-06-njny-pc-insurance-runway",
+      "priority": null,
+      "qual": {
+        "fit": 34,
+        "intent": 0,
+        "score": 34,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "email": "first-initial+last@conklinandkraft.com (Jconklin@conklinandkraft.com)",
+        "phone": "201-487-0800 x180"
+      },
+      "notes": "Bergen. Four agency names under one roof (Conklin & Kraft, Lichenstein, Wertheim, Sher and Nelson-Patterson) = multiple books to track renewals across - strong Runway fit. 3 commercial AMs; condo/renters lines. 4th-gen Conklins are AMs (possible succession). EVP Gerard Quinn x160. Consolidator search NOT run. DM single-source. · Signal: name-only (no signal) · BMW fit 4 / signal 1 / reach 4 · New Milford, NJ",
+      "created": "2026-10-06",
+      "updated": "2026-10-06"
+    },
+    {
+      "id": "generazio-associates-inc",
+      "title": "Generazio Associates Inc.",
+      "subtitle": "Michele Chierico · President",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-10-06-njny-pc-insurance-runway",
+      "priority": null,
+      "qual": {
+        "fit": 38,
+        "intent": 0,
+        "score": 38,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "email": "unknown (only info@generazio.com published)",
+        "phone": "973-429-8100"
+      },
+      "notes": "Essex. Best book fit on the list: habitational, landlord, condo/HOA, contractor. 3 offices (Bloomfield, Hackettstown, Cedar Grove); est. 1971. SVP Phil Chierico. Phone matches FMI locator. Consolidator search NOT run. DM single-source. · Signal: name-only (no signal) · BMW fit 5 / signal 1 / reach 3 · Bloomfield, NJ",
+      "created": "2026-10-06",
+      "updated": "2026-10-06"
+    },
+    {
+      "id": "gonzalez-company-insurance-agency",
+      "title": "Gonzalez & Company Insurance Agency",
+      "subtitle": "Chris Gonzalez · Founder (CPCU; CIC per Expertise.com)",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-10-06-njny-pc-insurance-runway",
+      "priority": null,
+      "qual": {
+        "fit": 32,
+        "intent": 0,
+        "score": 32,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "201-869-6409"
+      },
+      "notes": "Hudson. Strongest real-estate hook: building insurance for apartments, condos, commercial buildings. Phone from own site (Mercedes' (201) 430-7985 is a directory number). Also listed: Michael Secor, Domingo Gonzalez. Only info@ published. · Signal: name-only (no signal) · BMW fit 4 / signal 1 / reach 3 · North Bergen, NJ",
+      "created": "2026-10-06",
+      "updated": "2026-10-06"
+    },
+    {
+      "id": "edward-r-defeo-agency-inc",
+      "title": "Edward R. DeFeo Agency Inc",
+      "subtitle": "Edward DeFeo Jr. · President",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-10-06-njny-pc-insurance-runway",
+      "priority": null,
+      "qual": {
+        "fit": 32,
+        "intent": 0,
+        "score": 32,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "(973) 822-2229"
+      },
+      "notes": "Morris. SINGLE-SOURCE DM (RocketReach/ZoomInfo); John DeFeo listed VP. Site names nobody, info@ only. Family-owned since 1948; contractors book (heavy COI volume); licensed NJ/NY/PA/NC/FL. @DeFeoAgency on X is company handle, not DM. · Signal: name-only (no signal) · BMW fit 4 / signal 1 / reach 3 · Florham Park, NJ",
+      "created": "2026-10-06",
+      "updated": "2026-10-06"
+    },
+    {
+      "id": "the-commercial-agency-inc",
+      "title": "The Commercial Agency Inc.",
+      "subtitle": "Kenneth Cerullo, Esq. · President",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-10-06-njny-pc-insurance-runway",
+      "priority": null,
+      "qual": {
+        "fit": 32,
+        "intent": 0,
+        "score": 32,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "email": "unknown (none published)",
+        "phone": "201-391-1324"
+      },
+      "notes": "Bergen. Contractors (GC, plumbing, electrical, landscaping), manufacturers, restaurants, surety, snow-plow. Est. 1970; Cerullo has run it since 2005 (former surety/construction lawyer). Founding member NJ Agents Alliance. Phone from FMI locator not own site. 2nd source Justia (page 403'd). Consolidator search NOT run. · Signal: name-only (no signal) · BMW fit 4 / signal 1 / reach 3 · Park Ridge, NJ",
+      "created": "2026-10-06",
+      "updated": "2026-10-06"
+    },
+    {
+      "id": "the-coyle-group-of-new-york-inc",
+      "title": "The Coyle Group of New York Inc",
+      "subtitle": "Gordon B. Coyle · President (Chief Visionary Officer & President)",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-10-06-njny-pc-insurance-runway",
+      "priority": null,
+      "qual": {
+        "fit": 32,
+        "intent": 0,
+        "score": 32,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "email": "info@thecoylegroup.com first-party (generic); DM pattern unknown",
+        "phone": "(845) 634-3606"
+      },
+      "notes": "Rockland. Single-source DM (own site; Travelers confirms agency + phone). Commercial-only mid-market (manufacturers, distributors, tech) - not a real-estate book. Site already markets 'proactive renewal management' - pitch Runway as the system behind the claim. Alt contact: Karen Coyle, VP Operations. Family firm since 1929. Different entity from Coyle Insurance Agency Inc (Congers). · Signal: name-only (no signal) · BMW fit 4 / signal 1 / reach 3 · New City, NY",
+      "created": "2026-10-06",
+      "updated": "2026-10-06"
+    },
+    {
+      "id": "puharic-and-associates-inc",
+      "title": "Puharic and Associates Inc",
+      "subtitle": "Adam Puharic · Principal",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-10-06-njny-pc-insurance-runway",
+      "priority": null,
+      "qual": {
+        "fit": 28,
+        "intent": 0,
+        "score": 28,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "email": "adam@puharicassociates.com (first@)",
+        "phone": "732-655-6200"
+      },
+      "notes": "Monmouth. Est. 2019 - young shop, likely AMS-light. Principal per Jersey Shore Chamber (Treasurer, past president) + Nationwide agent page. Email read on Nationwide page, not own site. Site address is PO Box in Wall NJ. Insures 29 engineering/environmental firms. · Signal: name-only (no signal) · BMW fit 3 / signal 1 / reach 4 · Manasquan, NJ",
+      "created": "2026-10-06",
+      "updated": "2026-10-06"
+    },
+    {
+      "id": "newbrook-insurance-agency",
+      "title": "Newbrook Insurance Agency",
+      "subtitle": "David Levine · President",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-10-06-njny-pc-insurance-runway",
+      "priority": null,
+      "qual": {
+        "fit": 30,
+        "intent": 0,
+        "score": 30,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "email": "david@newbrookins.com (first@)",
+        "phone": "(631) 473-7059 x109"
+      },
+      "notes": "Suffolk. Name, title, extension, email all read on agency's own site. Since 1969; site leads with personal lines - commercial depth unconfirmed. Single-source but first-party. Part 500 applies. · Signal: name-only (no signal) · BMW fit 3 / signal 1 / reach 5 · Port Jefferson Station, NY",
+      "created": "2026-10-06",
+      "updated": "2026-10-06"
+    },
+    {
+      "id": "lafontaine-budd-inc",
+      "title": "LaFontaine & Budd Inc.",
+      "subtitle": "James T. (Jamie) Rick Jr., CIC · Owner/Operator",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-10-06-njny-pc-insurance-runway",
+      "priority": null,
+      "qual": {
+        "fit": 30,
+        "intent": 0,
+        "score": 30,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "email": "firstname@lfbinc.com (jamie@lfbinc.com)",
+        "phone": "908-725-9400 x17"
+      },
+      "notes": "Somerset. Co-owner Michael A. McCurry Jr., CPCU, CIC x18 (mike@lfbinc.com). Business book: retail, wholesale, contractors, consultants, bonds; NJ + eastern PA. Est. 1940. 2nd source SCBP member directory. Independence search clean. Low edge of size band. · Signal: name-only (no signal) · BMW fit 3 / signal 1 / reach 5 · Somerville, NJ",
+      "created": "2026-10-06",
+      "updated": "2026-10-06"
+    },
+    {
+      "id": "carlstan-insurance-agency",
+      "title": "Carlstan Insurance Agency",
+      "subtitle": "Adam Erickson · Principal Owner",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-10-06-njny-pc-insurance-runway",
+      "priority": null,
+      "qual": {
+        "fit": 26,
+        "intent": 0,
+        "score": 26,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "email": "unknown",
+        "phone": "(516) 437-6565"
+      },
+      "notes": "Suffolk/Nassau. Single-source DM (own About page). Co-owner Ryan Erickson; 3rd gen, est. 1948. Apartment-building + landlord coverage. Same phone listed by Andover as 'Carlstan North Hills Agency', 377 Oak St Garden City; Patriot Growth has an office in that building but site shows no affiliation - confirm independence on the call. May fall below 3-producer floor. · Signal: name-only (no signal) · BMW fit 3 / signal 1 / reach 3 · Melville, NY",
+      "created": "2026-10-06",
+      "updated": "2026-10-06"
+    },
+    {
+      "id": "robert-lloyd-coutts-sons",
+      "title": "Robert Lloyd Coutts & Sons",
+      "subtitle": "Glenn K. Coutts Jr. · Owner/Operator (3rd generation)",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-10-06-njny-pc-insurance-runway",
+      "priority": null,
+      "qual": {
+        "fit": 24,
+        "intent": 0,
+        "score": 24,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "email": "unknown (none published)",
+        "phone": "973-539-4900"
+      },
+      "notes": "Morris. Co-owner Linda Coutts Snyder. Contractor's policy, builders risk, dwelling/landlord, BOP, WC. Est. 1930; PIA + IIANJ. Phone matches Travelers locator. One acquisition search clean. DM single-source. · Signal: name-only (no signal) · BMW fit 3 / signal 1 / reach 2 · Morristown, NJ",
+      "created": "2026-10-06",
+      "updated": "2026-10-06"
+    },
+    {
+      "id": "the-town-agency-inc",
+      "title": "The Town Agency Inc",
+      "subtitle": "John Sommer · Principal (2nd generation; title unconfirmed)",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-10-06-njny-pc-insurance-runway",
+      "priority": null,
+      "qual": {
+        "fit": 30,
+        "intent": 0,
+        "score": 30,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "email": "info@thetownagency.com (generic)",
+        "phone": "(516) 294-1000"
+      },
+      "notes": "Nassau. NAME COLLISION UNRESOLVED: directories also list Walter R. Sommer and Robert Sommer as President; Laura Sommer said to be 3rd gen. John on LinkedIn company page + site testimonial. Confirm on gatekeeper line who owns renewals. Text line (516) 522-0387 published. Landlord book. Part 500 applies. · Signal: name-only (no signal) · BMW fit 4 / signal 1 / reach 2 · Garden City, NY",
+      "created": "2026-10-06",
+      "updated": "2026-10-06"
     }
   ]
 }
