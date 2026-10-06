@@ -4,6 +4,14 @@
 
 **Two cuts, same skeleton.** The **real-athlete cut** is Kenneth's: he sources the clips and drops them into `slots.md`. The **FALLBACK cut** is built entirely from licensed stock and is already assembled here, in case Rights Manager mutes or removes the real one. Timing, treatment, title, SFX, cards, morph and end card are shared, so swapping one for the other is a V1-track swap, not a rebuild. **Nothing here has been posted, and no agent posts.**
 
+## REAL-athlete cut (2026-10-06, from Kenneth's own screen recording)
+
+- **`preview/REAL-athlete_cut_SFX-baked_1080x1920_30fps.mp4`**: 12.000s, 360 frames, 1080x1920 @30fps, H.264 + AAC. The audio is the SFX stem only: the recording's own audio isn't in it, and there's no music bed (Kenneth adds the trymira_ audio in the IG app, drop on 7.00s).
+- Peak timecodes and what's missing: `source/segments.md`. MJ = **1998 last shot** (the 1988 free-throw dunk isn't in the recording). Djokovic = the Paris 2024 match-point forehand plus the collapse to the clay. Bolt = Beijing 2008 with arms wide at F165 to F175. The F175 still is the freeze.
+- Holds: `frames_real/<sport>/hold_01..12.png`. Treated clips: `treated/REAL_*`. Morph from Bolt's freeze: `cards/morph_freeze-to-figure_F285-299_15f_REAL-BOLT.mp4` (frames in `seq_real/`). Cover: `cover/cover_F180_freeze_chasing-greatness_REAL.png`.
+- Rebuild: `python build/real.py && VARIANT=real FREEZE_STILL=<abs path>/frames_real/sprint/hold_12.png node build/cards.mjs && bash build/assemble_real.sh`.
+- All media is git-ignored (`reels/.gitignore`, plus `pagani/.gitignore` for `preview/`).
+
 ## Start here
 
 | If you want to… | Open |
