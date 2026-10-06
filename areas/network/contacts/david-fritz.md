@@ -1,0 +1,93 @@
+---
+name: "David Fritz"
+network: "s-and-t"
+tier: "vp"
+tier_basis: "Printed title 'FX Strategist' carries no rank. Bio shows an experienced hire (Nomura, World Bank, IMF, Exante Data co-launch, Princeton MFin, CFA). Treated as vp-level for the ask only; never asserted in a message."
+entry: "sourced"
+role: "FX Strategist (Macro and FX Strategy), BBVA Global Markets"
+firm: "BBVA (Global Market Strategy)"
+how_met: "cold"
+how_kenneth_knows: ""
+status: "cold"
+sourced: "2026-10-06"
+first_touch: ""
+planned_first_touch: "2026-10-13"
+last_touch: ""
+next_touch: "2026-10-13"
+priority: "high"
+pirate_overlap: false
+email: "david.fritz@bbva.com"
+email_pattern: ""
+email_pattern_basis: ""
+email_source: "https://www.bbvamarketstrategy.com/who-we-are/"
+email_source_date: "2026-10-06"
+email_verified: "2026-10-06"
+linkedin: ""
+phone: ""
+inbox: ""
+channel: "email"
+channel_source: "https://www.bbvamarketstrategy.com/who-we-are/"
+channel_verified: "verified"
+channel_checked: "2026-10-06"
+blocked_by: ""
+headline: "IMF, World Bank, Exante, then a BBVA FX seat"
+source_urls:
+  - https://www.bbvamarketstrategy.com/who-we-are/
+  - https://www.bbvamarketstrategy.com/author/david-fritz/
+---
+# David Fritz
+
+## Gate fields: all five PASS from first-party pages retrieved 2026-10-06
+
+| Field | Value | Source |
+|---|---|---|
+| Full name | David Fritz | team page |
+| Current firm | BBVA, Global Market Strategy | team page |
+| Current seat | "FX Strategist", markets: CDS, FX, Global Strategy, Macro & Rates | author page |
+| Why-them | US-macro FX strategist with same-week bylines: 'NFP Reaction: Weak jobs report puts focus on December FOMC over October' (2026-10-02), 'IMM FX Update' and 'US Employment Chartpack - September 2026' (2026-10-02). | author page |
+| Source URL | https://www.bbvamarketstrategy.com/author/david-fritz/ | retrieved 2026-10-06 |
+
+**Quoted line (les-00040):** "David Fritz is a Macro and FX Strategist at BBVA, having joined after stints at multiple global financial institutions including Nomura Securities, the World Bank, and the International Monetary Fund. He was also a key partner involved in building and launching Exante Data, a startup"
+
+## Why this person matters
+
+The most US-facing strategist on the bench outside Cuadrado, and a founder-adjacent path (he helped launch Exante Data), which gives Kenneth an honest common thread. Location is not printed.
+
+## What may NOT go in a message
+
+- Do not say he is in New York. Not printed.
+- Cite the NFP note by date and title only; its body was not read.
+- Do not call him VP.
+
+## Address
+
+**Verified.** `david.fritz@bbva.com`, printed on BBVA's team page.
+
+## Draft - first touch email, 2026-10-06 (send 2026-10-13)
+
+**Subject:** IMF, World Bank, Exante, then a BBVA FX seat
+
+**Format:** 2026-09-29 hybrid (non-MD: path-tied 15-minute ask, two-day choice). 86 words. Signature block empty.
+
+```
+David,
+
+Nomura, the World Bank, the IMF, helping launch Exante Data, and now Macro and FX Strategy at BBVA: few people have looked at currencies from that many chairs. I'm in my second year of Mathematical Finance at Seton Hall. Your October 2 note put the FOMC focus on December after the weak payrolls print, and I'd like to ask which of those earlier seats shapes how you read a release like that.
+
+Does 15 minutes Thursday 10/22 or Friday 10/23 work?
+
+Best regards,
+Kenneth Lionel
+```
+
+## Follow-up trigger
+
+If no reply 7 business days after the actual send, one in-thread follow-up (two lines, new question, no re-ask of the call). If still nothing 10 business days after that, park; re-entry trigger is a new note under their own byline, not a calendar date.
+
+## Touchpoints
+
+- 2026-10-06: Sourced from the team page and author page; email verified first-party. Nothing sent.
+
+## Notes
+
+Same team as Cuadrado and Paez (FX strategy). Sequenced first of the three; Cuadrado held to 10-27 so the three FX emails are a week or more apart.
