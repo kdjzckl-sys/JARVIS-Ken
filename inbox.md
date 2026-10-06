@@ -314,3 +314,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-10-06 05:43] vision ran — JARVIS/wiki/raw/agents/vision/2026-10-06-capacitor-webview-bridge-deep-link-security.md (turns=8, cost=$4.4038)
 [2026-10-06T05:46:38] [P1] ultron escalation — alt-ego: appUrlOpen #access_token branch stores foreign token without pending-marker check — session fixation via crafted altego:// deep link  Brief: JARVIS/wiki/raw/agents/vision/2026-10-06-capacitor-webview-bridge-deep-link-security.md
 [2026-10-06 06:02] chairman SKIPPED — daily budget $2 hit (today: $2.14936395)
+[2026-10-06 06:30] bmw ran — JARVIS/wiki/raw/agents/bmw/2026-10-06-njny-pc-insurance-runway.md (turns=18, cost=$18.205)
