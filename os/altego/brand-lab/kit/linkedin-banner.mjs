@@ -18,12 +18,11 @@ const html = `<!doctype html><html><head><style>
 *{margin:0;padding:0;box-sizing:border-box}body{font-family:'Inter Tight',sans-serif;-webkit-font-smoothing:antialiased}
 </style></head><body>
 <div style="width:1584px;height:396px;background:radial-gradient(40% 95% at 32% 45%,rgba(157,127,255,.30),transparent 70%),radial-gradient(40% 80% at 82% 55%,rgba(111,226,255,.10),transparent 70%),${C.ink};
- display:flex;align-items:center;justify-content:space-between;padding:0 170px 40px 400px">
+ display:flex;align-items:center;justify-content:space-between;padding:0 170px 30px 400px">
   <svg viewBox="${vb}" style="color:${C.paper};width:330px;display:block;flex:none">${inner}</svg>
   <div style="text-align:right;color:${C.paper}">
     <div style="font-size:31px;font-weight:500;white-space:nowrap">Know yourself. Build yourself. Prove yourself.</div>
     <div style="margin-top:16px;font-size:18px;letter-spacing:.42em;margin-right:-.42em;color:${C.gold}">CHASING GREATNESS</div>
-    <div style="margin-top:22px;font-size:20px;color:rgba(242,239,250,.6)">www.alt-ego.org</div>
   </div>
 </div></body></html>`;
 const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1584, height: 396 } });
