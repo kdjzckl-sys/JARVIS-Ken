@@ -6804,8 +6804,8 @@
       "subtitle": "Maria Oblow Â· Sales Associate",
       "stage": "meeting",
       "acv": null,
-      "next_action": "CALL after 1pm: Richard Woodhold 551-655-4130 — send proposal (built 09-02) or log close-lost TODAY; confirmed lead gen interest 09-19; get direct email on call",
-      "next_touch": "2026-10-05",
+      "next_action": "CALL 551-655-4130 after 1pm: ask for Maria directly; send proposal (lead gen, built 09-02); log outcome; if not reachable -> close-lost this deal",
+      "next_touch": "2026-10-06",
       "source": "bmw:master",
       "priority": "yellow",
       "qual": {
@@ -6826,9 +6826,9 @@
         "email": "maria.oblow@bhsusa.com",
         "phone": "201-478-6700"
       },
-      "notes": "Hoboken office; reach via main 201-478-6700. Email pattern needs Hunter verification. Â· Signal: 2020 NJ REALTORS Circle of Excellence Bronze recipient Â· BMW fit 4 / signal 4 / reach 4 Â· Hoboken, NJ \n\nNick Gk, Maria wasn't there yet; he'll pass my number to her.\n\n[merged 1 duplicate row(s) sharing phone 2014786700] 200 Washington Street Hoboken. Named producer roster needs NJ DOBI search. Â· Signal: Hoboken office of Halstead brand Â· src: https://www.nystatemls.com/agency/nj/hoboken/halstead-property/3215/ Â· B, 551-655-4130 Richard Woodhold, call Richard later today anytime preferably after 1pm. Good convo. Uses chatgpt, ditigal staging for sale rentals and property analysis etc. Wants lead gen because thats somethin they struggle with  · 09-29 CALL TODAY: 40d since warm convo 08-20; proposal built never sent; call Richard Woodhold 551-655-4130 after 1pm to reactivate and send proposal. Confirmed pain: lead gen. Uses ChatGPT. · 10-02 DISPATCH: 43d since warm convo; call TODAY after 1pm — send proposal or log close-lost. · 10-04 DISPATCH: 45d since warm convo; call scripts issued; call Richard Woodhold 551-655-4130 after 1pm — send proposal or log close-lost. · 10-04 DISPATCH: 45d since warm convo; call scripts issued; call Richard Woodhold 551-655-4130 after 1pm.\n\n2026-10-04 (Kenneth via JARVIS): pushed to Mon 2026-10-05 AM. Call back and ask for Maria directly.",
+      "notes": "Hoboken office; reach via main 201-478-6700. Email pattern needs Hunter verification. Â· Signal: 2020 NJ REALTORS Circle of Excellence Bronze recipient Â· BMW fit 4 / signal 4 / reach 4 Â· Hoboken, NJ \n\nNick Gk, Maria wasn't there yet; he'll pass my number to her.\n\n[merged 1 duplicate row(s) sharing phone 2014786700] 200 Washington Street Hoboken. Named producer roster needs NJ DOBI search. Â· Signal: Hoboken office of Halstead brand Â· src: https://www.nystatemls.com/agency/nj/hoboken/halstead-property/3215/ Â· B, 551-655-4130 Richard Woodhold, call Richard later today anytime preferably after 1pm. Good convo. Uses chatgpt, ditigal staging for sale rentals and property analysis etc. Wants lead gen because thats somethin they struggle with  · 09-29 CALL TODAY: 40d since warm convo 08-20; proposal built never sent; call Richard Woodhold 551-655-4130 after 1pm to reactivate and send proposal. Confirmed pain: lead gen. Uses ChatGPT. · 10-02 DISPATCH: 43d since warm convo; call TODAY after 1pm — send proposal or log close-lost. · 10-04 DISPATCH: 45d since warm convo; call scripts issued; call Richard Woodhold 551-655-4130 after 1pm — send proposal or log close-lost. · 10-04 DISPATCH: 45d since warm convo; call scripts issued; call Richard Woodhold 551-655-4130 after 1pm.\n\n2026-10-04 (Kenneth via JARVIS): pushed to Mon 2026-10-05 AM. Call back and ask for Maria directly. | 10-06 DISPATCH: 47d since warm convo, 1d overdue. Ask for Maria directly. Send proposal or log close-lost.",
       "created": "2026-06-30",
-      "updated": "2026-10-04"
+      "updated": "2026-10-06"
     },
     {
       "id": "coldwell-banker-realty-hoboken",
@@ -19005,10 +19005,10 @@
       "subtitle": "Anthony Carollo Â· Founder & Owner",
       "stage": "sourced",
       "acv": null,
-      "next_action": "Work / contact",
-      "next_touch": "",
+      "next_action": "CALL: Anthony Carollo 718-366-6636 — HPD lapse opener; multi-borough PM firm; lead with compliance risk angle",
+      "next_touch": "2026-10-07",
       "source": "bmw:2026-07-14-njny-residential-pm-frontdesk",
-      "priority": null,
+      "priority": "yellow",
       "qual": {
         "fit": 36,
         "intent": 0,
@@ -19026,9 +19026,9 @@
       "channels": {
         "phone": "718-366-6636"
       },
-      "notes": "Ex-NYPD founder, family firm. Two offices (Glendale + Whitestone). Name-only signal. Â· Signal: Residential PM across Queens/Brooklyn/Bronx/Nassau/Suffolk since 2003; multi-borough scatter - high call volume Â· src: carollomanagement.com (2026) Â· BMW fit 4 / signal 2 / reach 4 Â· Glendale, NY",
+      "notes": "Ex-NYPD founder, family firm. Two offices (Glendale + Whitestone). Name-only signal. Â· Signal: Residential PM across Queens/Brooklyn/Bronx/Nassau/Suffolk since 2003; multi-borough scatter - high call volume Â· src: carollomanagement.com (2026) Â· BMW fit 4 / signal 2 / reach 4 Â· Glendale, NY | 10-06: Added to HPD PM call priority tier per Aston 10-02 brief. Call tomorrow after EFK+BHS.",
       "created": "2026-07-14",
-      "updated": "2026-07-14"
+      "updated": "2026-10-06"
     },
     {
       "id": "rondinelli-real-estate",
@@ -26697,8 +26697,8 @@
       "subtitle": "Eleanor Kubacki Â· Founder, President & CEO",
       "stage": "meeting",
       "acv": null,
-      "next_action": "CALL: Randy Morales 609-393-5838 — log 09-02 meeting outcome (30d unlogged — FINAL CALL TODAY 10-02); if positive advance to proposal; if negative -> close-lost",
-      "next_touch": "2026-10-05",
+      "next_action": "CALL: Randy Morales 609-393-5838 — 34d since 09-02 meeting; design-partner angle: fixed-scope install + monthly run fee, reduced price for ROI case study; if positive -> proposal; if no -> close-lost",
+      "next_touch": "2026-10-06",
       "source": "bmw:2026-08-27-njny-ai-investment-signal",
       "priority": "green",
       "qual": {
@@ -26719,9 +26719,9 @@
         "email": "hello@efkgroup.com",
         "phone": "609-393-5838"
       },
-      "notes": "80 Hamilton Ave Suite 100, Trenton NJ 08611 (also a DC office). Strongest signal in this batch: a named owner-operator who has already spent on AI, measured a return, and is publicly extending it into client delivery - budget precedent exists, and the owner IS the decision seat. Angle: she is productizing her internal win for clients by hand; Auctus sells that build-out layer. Â· Signal: Bought and deployed a customized AI platform holding the agency's knowledge base, workflows, financials and performance data; publicly reported a 20-22% productivity gain and said she is now extending AI-built video, content and social capabilities to clients. Called AI 'the biggest business revolution we have ever seen' on the NJBIZ AI panel. (2026-08-10) Â· BMW fit 5 / signal 5 / reach 4 Â· Trenton, \n\nMeeting Wednesday 1pm with Randy ( Head of AI) · CLOSE-LOST 2026-09-29: 09-02 1pm meeting with Randy (Head of AI) held; outcome never logged 27d later; presumed cold. Close-lost per dispatch 09-29. · 10-02 REOPEN: Stage restored to meeting — 09-29 close was presumptive (no actual no received). Final call attempt today. · 10-04 DISPATCH: 32d since 09-02 meeting with Randy; call scripts issued; call Randy Morales 609-393-5838 — get meeting outcome, advance to proposal + Eleanor. · 10-04 DISPATCH: 32d since 09-02 meeting; call scripts issued; call Randy Morales 609-393-5838.\n\n2026-10-04 (Kenneth via JARVIS): pushed to Mon 2026-10-05 AM. Lead with the design-partner install offer (fixed-scope install + monthly run fee, reduced price for an ROI case study).",
+      "notes": "80 Hamilton Ave Suite 100, Trenton NJ 08611 (also a DC office). Strongest signal in this batch: a named owner-operator who has already spent on AI, measured a return, and is publicly extending it into client delivery - budget precedent exists, and the owner IS the decision seat. Angle: she is productizing her internal win for clients by hand; Auctus sells that build-out layer. Â· Signal: Bought and deployed a customized AI platform holding the agency's knowledge base, workflows, financials and performance data; publicly reported a 20-22% productivity gain and said she is now extending AI-built video, content and social capabilities to clients. Called AI 'the biggest business revolution we have ever seen' on the NJBIZ AI panel. (2026-08-10) Â· BMW fit 5 / signal 5 / reach 4 Â· Trenton, \n\nMeeting Wednesday 1pm with Randy ( Head of AI) · CLOSE-LOST 2026-09-29: 09-02 1pm meeting with Randy (Head of AI) held; outcome never logged 27d later; presumed cold. Close-lost per dispatch 09-29. · 10-02 REOPEN: Stage restored to meeting — 09-29 close was presumptive (no actual no received). Final call attempt today. · 10-04 DISPATCH: 32d since 09-02 meeting with Randy; call scripts issued; call Randy Morales 609-393-5838 — get meeting outcome, advance to proposal + Eleanor. · 10-04 DISPATCH: 32d since 09-02 meeting; call scripts issued; call Randy Morales 609-393-5838.\n\n2026-10-04 (Kenneth via JARVIS): pushed to Mon 2026-10-05 AM. Lead with the design-partner install offer (fixed-scope install + monthly run fee, reduced price for an ROI case study). | 10-06 DISPATCH: 34d since meeting, 1d overdue. Scripts issued. Call Randy 609-393-5838 today — design-partner angle. Advance to proposal or log close-lost.",
       "created": "2026-08-28",
-      "updated": "2026-10-04"
+      "updated": "2026-10-06"
     },
     {
       "id": "oneill-logistics",
@@ -39136,10 +39136,10 @@
       "subtitle": "Howard L. Mandel · President",
       "stage": "sourced",
       "acv": null,
-      "next_action": "Work / contact",
-      "next_touch": "",
+      "next_action": "CALL: Howard Mandel (718) 788-7900 — HPD lapse opener; 90 buildings, 16 expired >1yr; under MDL s.325 rent nonpayment risk; second line (718) 788-7880",
+      "next_touch": "2026-10-07",
       "source": "bmw:2026-09-29-nyc-residential-pm",
-      "priority": null,
+      "priority": "yellow",
       "qual": {
         "fit": 46,
         "intent": 0,
@@ -39157,9 +39157,9 @@
       "channels": {
         "phone": "(718) 788-7900"
       },
-      "notes": "9920 4th Ave, Brooklyn 11209. President per Habitat management roundtable. NY DOS corporate broker licence for TKR Property Services is in his name. Second office line (718) 788-7880. A search snippet names Marc Kurs as President (unconfirmed); HPD contact Jordan Kurs may be family. Stack: Concierge Plus portal + ClickPay. Generic info@tkrmgmt.com. (no DM email found) · Signal: NYC HPD: the firm is managing agent of record on 90 buildings; 13 of them have a registration that expired 1-3 years ago (ended 2023-09-01 to 2025-09-01) and was not renewed (16 expired >1yr in total). Under MDL s.325 an unregistered building cannot recover rent in a nonpayment case until it re-registers. Examples: 3178 NOSTRAND AVENUE, Brooklyn NY 11229 (reg 365550, ended 2025-09-01); 53 BOERUM PLACE, Brooklyn NY 11201 (reg 378887, ended 2025-09-01). (2025-09-01) · BMW fit 5 / signal 5 / reach 3 · Brooklyn, NY",
+      "notes": "9920 4th Ave, Brooklyn 11209. President per Habitat management roundtable. NY DOS corporate broker licence for TKR Property Services is in his name. Second office line (718) 788-7880. A search snippet names Marc Kurs as President (unconfirmed); HPD contact Jordan Kurs may be family. Stack: Concierge Plus portal + ClickPay. Generic info@tkrmgmt.com. (no DM email found) · Signal: NYC HPD: the firm is managing agent of record on 90 buildings; 13 of them have a registration that expired 1-3 years ago (ended 2023-09-01 to 2025-09-01) and was not renewed (16 expired >1yr in total). Under MDL s.325 an unregistered building cannot recover rent in a nonpayment case until it re-registers. Examples: 3178 NOSTRAND AVENUE, Brooklyn NY 11229 (reg 365550, ended 2025-09-01); 53 BOERUM PLACE, Brooklyn NY 11201 (reg 378887, ended 2025-09-01). (2025-09-01) · BMW fit 5 / signal 5 / reach 3 · Brooklyn, NY | 10-06: Top HPD PM call priority. 90 buildings, 16 expired >1yr under MDL. Call tomorrow. Fit 46 warm.",
       "created": "2026-09-29",
-      "updated": "2026-09-29"
+      "updated": "2026-10-06"
     },
     {
       "id": "harlem-property-management",
