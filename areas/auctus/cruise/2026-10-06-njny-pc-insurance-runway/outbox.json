@@ -1,0 +1,35 @@
+{
+  "batch_id": "2026-10-06-njny-pc-insurance-runway",
+  "messages": [
+    {
+      "lead_slug": "benson-thomson-agency-inc",
+      "to": "JThomson@BensonThomson.com",
+      "subject": "Benson Thomson and the operations side",
+      "body": "Jay,\n\nBenson Thomson has been running since 1921, and you've been there since 1986. A shop that independent, that long, tends to run on experience more than on systems. Renewals, the follow-up calls, the report cycle. It works until it doesn't scale or someone key gets pulled.\n\nI set up the operations layer for agencies like yours. The parts that run on repetition but still require a person to do them by hand each cycle. Are you around Tuesday the 13th at 10 or Thursday the 15th at 2?\n\nKenneth",
+      "template": "family-shop-ops-layer",
+      "notes": "call-first #1 — email supports the call at 973-366-0010; send in parallel with or just before the dial"
+    },
+    {
+      "lead_slug": "newbrook-insurance-agency",
+      "to": "david@newbrookins.com",
+      "subject": "Part 500 and the annual cert cycle",
+      "body": "David,\n\nNewbrook has been operating since 1969, and NY Part 500 annual certification is now sitting on top of the renewal calendar you already run. The incident response plan, the vendor review, the access control audit. Each one is a few hours by hand, every year, with nothing to show for it besides the signature on the cert.\n\nI run the compliance tracking and renewal management cycle for independent agencies. Does Monday the 12th at 11 or Wednesday the 14th at 2 work?\n\nKenneth",
+      "template": "part-500-compliance-calendar"
+    },
+    {
+      "lead_slug": "eidman-agency-inc",
+      "to": "scott@eidmanagency.com",
+      "subject": "The renewal calendar on three people",
+      "body": "Scott,\n\nA three-person commercial desk running 1500 business accounts means the renewal cycle is mostly about staying ahead of expiration dates, not the underwriting work. The certificate requests, the follow-up calls, the status checks. That's what fills the calendar without moving a client relationship forward.\n\nI build the renewal tracking and client-comms layer for commercial agencies. With the Landlords and Lessors book on top of your standard lines, I want to understand the mix before assuming it fits. Are you free Tuesday the 13th at 9 or Thursday the 15th at 3?\n\nKenneth",
+      "template": "commercial-desk-renewal-volume"
+    },
+    {
+      "lead_slug": "puharic-and-associates-inc",
+      "to": "adam@puharicassociates.com",
+      "subject": "29 engineering firms and the renewal book",
+      "body": "Adam,\n\nInsuring 29 engineering and environmental firms out of a shop you started in 2019 means the renewal cycle for each account is more complex than a standard commercial book, and you're probably still running most of it by hand. Professional liability renewals, pollution certificates, the client follow-up cycle. It compounds fast on a lean team.\n\nI put together the renewal and account management layer for specialty commercial shops. Are you around Tuesday the 13th at 2 or Thursday the 15th at 11?\n\nKenneth",
+      "template": "specialty-commercial-young-shop",
+      "notes": "address sourced from Nationwide agent page (not own site) — on hard bounce mark phone-only (732-655-6200), never guess a replacement"
+    }
+  ]
+}
