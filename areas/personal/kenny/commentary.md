@@ -1,63 +1,51 @@
-# Markets read — 2026-10-05 close
+# Markets read — 2026-10-06 pre-market
 
-_As of 16:39 ET._
+_As of 08:47 ET._
 
 ## Tape
 
-Monday settled the question the 5Y auction had opened. The 10Y hit a new cycle high of 5.33% at 12:47 ET — bonds rejecting weak labor data for the second consecutive session — then held near 5.28-5.30% into the close after the 5Y cleared without a hard tail. VIX fell 6.6% to 15.31, its largest single-session decline since the Sep 17 FOMC session (per Yahoo Finance Oct 5 article, citing post-FOMC relief comps), confirming the market read the auction as clean. The tape split exactly where rate structure predicted: Nasdaq +1.2% led by the AI-power basket, S&P +0.7%, Dow +0.5%, Russell near flat. Not a broad risk-on day — small-caps, which are net borrowers at 5.33%, couldn't follow.
-
-FOMC engine (ZQX26/ZQZ26, quote_date 2026-10-05): Oct 28 hike 26% / hold 74%; Dec 9 **this-meeting** hike 84.5% (probability of a move at Dec 9 conditional on Oct 28 holding) vs **cumulative** higher 88.6% (probability of being above 375-400 by Dec 9 including the Oct 28 path; math: 0.26 + 0.74 × 0.845 = 0.886; SOFR options confirm at 88.53% per Atlanta Fed, 2026-10-02 report, gap 0.03pp). These are two distinct figures measuring different things — the prior version of this read used them interchangeably, which was wrong. The curve is pricing Dec 9, not Oct 28. Oct 14 CPI core MoM is the only number that changes this.
+The 08:30 ET print is the session catalyst: the August Trade Balance blew out to -$132.6B versus the -$102.3B consensus — a $30B miss and the widest post-tariff deficit since March 2025's pre-tariff front-run record of -$133.0B. Imports surged 5.5% to $336.1B; exports rose only 1.9% to $203.4B. The tariff thesis is visibly failing on the deficit channel: you are importing more, not less, and exports are not compensating. Futures are absorbing this with near-flat positioning — S&P ~flat (+0.01%), Nasdaq +0.01%, Dow -0.03% — which reads as "complication, not catastrophe." The immediate rate read-through is mild additional upward pressure on a 10Y that closed Monday at ~5.28-5.30% after briefly hitting 5.33% intraday (24-year cycle high). Overnight: European equities opened red (Stoxx -0.2%, DAX -0.1%, CAC -0.2%); Asia closed mixed. Neither region provided a direction impulse. Yesterday's ISM Services at 50.0 (right at the expansion/contraction line) and the trade miss together tell a consistent story: the real economy is slowing into a tightening cycle. Oct 14 CPI core MoM is still the only print that changes the rate narrative.
 
 ## Moves that matter
 
-- **10Y UST** 5.33% intraday cycle high (12:47 ET confirmed), close inferred ~5.28-5.30% (basis: midday read 12:47 + pre-close 15:27 state.md; post-5Y-auction risk-on afternoon held the yield in from the peak). 2Y ~4.85-4.90% (basis: Oct 4 pre-close state.md 4.83%, +2bp carry). 2s10s ~+43-45bps, bear steepener intact. Two consecutive sessions of bonds rejecting weak labor data is the week's defining macro signal — it's not a puzzle, it's the ZQ strip pricing Dec 9. _Source: state.md midday 12:47 ET; Yahoo Finance Oct 5 article._
-
-- **FOMC engine (ZQ strip, quote_date 2026-10-05).** Oct 28, 2026: hike 26.0% / hold 74.0%, ZQX26 @ 96.055, implied EFFR 3.945%. Dec 9, 2026: this-meeting hike 84.5% / hold 15.5%, ZQZ26 @ 95.905; cumulative vs today's 375-400 range: higher 88.6% / unchanged 11.4%; SOFR options (Atlanta Fed, report_date 2026-10-02): higher 88.53% — gap 0.03pp, two instruments agree. Jan 27, 2027: this-meeting hike 41.5%; cumulative higher 93.3%; SOFR options 85.64% — gap 7.7pp, below 10pp threshold. Mar 17, 2027 (SEP): this-meeting hike 70.9%; cumulative higher 98.0%, most likely range 425-450 (+75bp from today). The curve has three more hikes priced in probability-weighted by March 2027. _Source: fomc-engine ZQX26/ZQZ26/ZQG27/ZQH27, quote_date 2026-10-05; Atlanta Fed SOFR tracker, report_date 2026-10-02._
-
-- **SPX** ~7,760-7,780 (+0.7%) / **Nasdaq** ~27,300-27,350 (+1.2%) / **Dow** +0.5% / **Russell** ~flat: close levels inferred from Oct 2 base (7,722.72 / 27,190.86 per Yahoo Finance) plus midday +0.69% + afternoon risk-on continuation per state.md. Not verified to the tick; pattern confirmed across all three state.md reads. _Source: Yahoo Finance Oct 5 article; state.md 12:38, 12:47, 15:27._
-
-- **VST** +4.34% / **CEG** +4.55% (midday; close unverified): power/grid leading for the fifth-to-sixth consecutive session. VST's $4B federal nuclear loan (Friday AH) is the anchor; CEG is the correlated nuclear name. Both trade at ~10-12x forward EBITDA with contracted PPA revenue yielding ~6.5-7.5% FCF. At 5.33% 10Y, that spread is ~115-215bps — still positive, but the compression window is close (see AI-infra basket below). _Source: state.md midday 12:47 ET._
-
-- **GEV**: bid on Hitachi deal catalyst, midday 12:38 ET (deal terms unconfirmed; 8-K not located in sources). Earnings Oct 21 is the next hard catalyst. _Source: state.md 12:38 ET._
-
-- **MRK** -2.88% (midday; close unverified). Stock-specific, no macro driver. Consistent laggard on risk-on sessions. _Source: state.md 12:47 ET._
-
-- **VIX** 15.31 (-6.6%): confirms clean 5Y auction. Largest single-session VIX drop since the post-Sep-17-FOMC session per Yahoo Finance Oct 5 article comparative note; prior comparable was Sep 17 post-Fed compression. _Source: Yahoo Finance, accessed 2026-10-05._
-
-- **Gold** ~$4,270-4,295 / **DXY** ~101.92 / **WTI** ~$89-92: DXY firm on rate carry (dollar bid at 5.33%+ 10Y). Gold giving back on risk-on + real-yield pressure. WTI rangebound — OPEC+ neutral rollover Oct 4 removed the near-term catalyst. _Source: commentary.md pre-close 15:27 ET; First Financial Trust weekly ending Oct 5; state.md range._
+- **Aug Trade Balance** -$132.6B vs -$102.3B est (08:30 ET Oct 6): $30B miss, widest post-tariff deficit — imports +5.5% MoM/$336.1B, exports +1.9%/$203.4B; adds to negative Q3 GDP tracking and confirms tariff pass-through is not closing the gap. _(Source: continuumeconomics.com preview + financecalendar.com confirmation, Oct 6.)_
+- **10Y UST** ~5.28-5.30% (Mon close; intraday high 5.33%): holding the cycle high into this morning; the trade miss is a soft incremental bid on the "fiscal pressure" narrative, not a rate-relief event. 5.33% remains the watch level before CPI. _(Source: JARVIS commentary.md Oct 5 close; live Oct 6 pre-market level not confirmed by independent search.)_
+- **WTI** ~$89-92 / **Gold** ~$4,270-4,295 / **Copper** ~$6.53/lb (+0.96%): copper is the only constructive industrial read — demand not collapsing. WTI range-holding near $89-92 keeps the Aug CPI energy input live and is a quiet headwind for Nov/Dec inflation projections. Gold holding Monday's risk-on close. _(WTI/Gold: JARVIS Oct 5 close baseline; Copper: commodity futures search data Oct 6.)_
+- **DXY** ~101.9 (Mon close): dollar firm on rate carry at 5.28%+ 10Y, but the -10pt drop from Jan 2025 highs (109) is happening simultaneously with a worsening trade deficit — the dollar is not getting the fiscal-credibility premium you'd expect at these rate levels. _(Source: JARVIS commentary.md Oct 5.)_
+- **VIX** ~15.3 (Mon close 15.31 on clean 5Y auction; pre-market level unconfirmed): not signaling distress; the market is in wait-and-price mode ahead of Oct 14 CPI, not fear mode. _(Source: JARVIS commentary.md Oct 5.)_
+- **BLK** — no catalyst today; Q3 earnings Oct 14 before open, consensus EPS $14.24 vs Q2 actual $13.91 (beat $12.69 est). Pre-earnings positioning into a strong AUM-growth narrative; the $15.34T AUM record from Q2 is the comps benchmark. _(Source: finviz.com/barchart.com.)_
 
 ## AI-infra basket
 
-Power/grid (VST +4.34%, CEG +4.55%, GEV bid on Hitachi) leads silicon for the fifth-to-sixth consecutive session. The split is structural: contracted PPA and nuclear revenue insulates power names from DCF multiple compression at 5.33%. Silicon (NVDA, AMD, AVGO) and networking (ANET, CRDO, COHR) tracked the broad Nasdaq but did not lead — they require multiple expansion to outperform, and multiple expansion doesn't happen at 5.33%.
-
-**The 5.40-5.50% separation threshold** is where even power/grid re-rates. The basis: VST/CEG FCF yield (~6.5-7.5%) is currently 115-215bps over the 10Y. At 5.40%, the spread on the compressed end narrows to ~100bps; at 5.50%, to sub-50bps. When contracted utility FCF yield spread to the risk-free rate drops below 100bps, institutional rotation out of equity and into Treasuries begins — the Dec 2023 analog: 10Y broke 5.0%, MSCI Utilities fell ~12% over six weeks, halting only when Warsh signaled a peak. Oct 5 cycle high was 5.33% — 7-17bps from that window.
-
-If 10Y breaks 5.50%+, silicon takes a harder hit than power/grid via two compounding channels: (1) direct DCF multiple contraction, estimated 3-5% per sustained 20bp rise (basis: 15-20yr effective duration at 40-45x NTM P/E; a 20bp rate shock at 4% discount rate compresses the multiple by ~20bp × 15yr duration / (1 + 4%)^1 ≈ 3-4%); (2) ZQ repricing from 26% → 50%+ Oct 28 hike odds adding another 25bp to the implied tightening path. Combined, the silicon basket drawdown is 8-10% (consistent with Jun 23, 2026 beta: AMD -6% / NVDA -1.25% on a 2.3% Nasdaq decline driven by chip-sector contagion, implying ~2-2.5x silicon beta to rate-driven risk events).
-
-**Why ZQX26 reprices to 50-60% on a hot print.** ZQX26 currently prices at 96.055 (implied EFFR 3.945%). The two-outcome tree: 26% × 4.125% + 74% × 3.88% = 3.944% ≈ 3.945% ✓. For 50% hike odds: implied EFFR = 4.003% → ZQX26 = 95.997, a move of 5.8 ticks. For 60%: implied EFFR = 4.027% → ZQX26 = 95.973, 8.2 ticks. A hot 0.4%+ core CPI print historically moves the front ZQ by 5-10 ticks in the first 30 minutes — Jun 10 context showed ES futures repriced -0.9% and Nasdaq futures -1.5% immediately on hot-CPI framing, consistent with a ZQ move of that magnitude.
+Power/grid (VST, CEG, GEV) holding Monday's gains — VST's $4B federal nuclear loan and the contracted-PPA/nuclear revenue structure continues to insulate the sub-basket from 5.33% 10Y multiple compression. No new catalyst pre-open. Silicon (NVDA, AVGO, AMD, TSM) and networking (ANET, CRDO, COHR, VRT) tracking flat with futures — no hyperscaler capex announcement or supply news this morning. GEV bid continues on the unconfirmed Hitachi deal; Oct 21 earnings is the next hard catalyst. The structural trade is unchanged: power/grid names are range-insulated until 10Y breaks 5.40-5.50%+ (FCF-spread-to-risk-free compression below 100bps); silicon needs multiple expansion that a 5.28%+ 10Y does not permit.
 
 ## Deals & IPOs
 
-GEV/Hitachi deal is the watchlist headline (terms and structure unconfirmed — 8-K not in sources; watch for formal filing). VST $4B federal nuclear loan (Friday AH) remains the primary catalyst anchoring the power sector. No new IPO pricing. OpenAI/SpaceX/Cerebras pipeline live; no confirmed timing.
+No material M&A or IPO news specific to Oct 6 morning. GEV/Hitachi deal terms remain unconfirmed (8-K not located; watch for formal filing). Background: US M&A in H1 2026 was up ~50% YoY to $1.11T with 40+ deals above $10B (WilmerHale/S&P Global); the pipeline is active but nothing priced or debuting today.
 
 ## The sensitivity
 
-**Oct 14 CPI core MoM** is the explicit binary across every Oct 5 read.
+**Oct 14 CPI core MoM** is the binary — the trade deficit miss today adds a marginal input-cost argument that narrows the soft-landing scenario. Hot (≥0.3% MoM): 10Y breaks the 5.33% cycle high toward 5.40-5.50%, Oct 28 hike reprices from 22% toward 50%+, ZQX26 moves 5-8 ticks, silicon/networking retraces 8-10% (dual-channel: DCF multiple contraction + ZQ strip repricing); power/grid (VST/CEG/GEV) insulated until 10Y sustains above 5.40% where FCF spread compresses below 100bps. Soft (≤0.2% MoM): 10Y gives back to 5.10-5.15%, Oct 28 hike priced out, silicon extends 3-5%, basket gets broad bid. Asymmetry: market is positioned near session highs on Monday's close — a hot print is a double surprise.
 
-**Hot (0.4%+ MoM):** 10Y breaks the 5.40-5.50% window (from close ~5.28-5.30%), ZQX26 reprices 6-8 ticks to push Oct 28 hike from 26% → 50-60% (Dec 9 cumulative reprices from 88.6% → ~96%+), silicon/networking (NVDA/AMD/ANET/CRDO) retraces 8-10% on dual-channel compression. Power/grid (VST/CEG/GEV) insulated if 10Y stays below 5.50% — their FCF spread stays above 100bps — making them the best relative performer in this scenario. Asymmetry: market closed at session highs positioned for soft; a 0.4%+ print is a double surprise (wrong direction + wrong magnitude). Magnitude of surprise relative to consensus is the key variable.
+## Fed meeting odds
 
-**Soft (0.2% MoM):** Oct 28 hike fully priced out (ZQX26 → ~96.10+, hike odds → sub-10%), 10Y gives back cycle high (target ~5.10-5.15%), silicon extends (NVDA/AMD +3-5%), basket gets a broad bid. GEV earnings Oct 21 becomes the next catalyst.
+- **Oct 28 FOMC:** hike 22.0% / hold 78.0% / cut 0.0% (ZQ futures, snapshot 2026-10-06 02:29 ET). Model: 76.7% hike — 54.7pp divergence; watch which resolves at Oct 14 CPI.
+- **Dec 9 FOMC:** this-meeting hike 84.5%; cumulative above 375-400bp: 87.9% futures / 88.5% SOFR options (agree, 0.6pp gap).
+- **Jan 27 FOMC:** this-meeting hike 41.5%; cumulative higher 92.9% futures / 85.6% options (7.3pp gap — within 10pp threshold).
+- **Mar 17 FOMC:** this-meeting hike 70.9% (futures).
+- Engine CLI timed out — figures from fallback dashboard snapshot (fomc-dashboard-sigma.vercel.app, 02:29 ET Oct 6).
 
 ---
 
 ## Sources
 
-Accessed 2026-10-05.
+Accessed 2026-10-06 pre-market.
 
-1. **Yahoo Finance — Stock Market News for Oct 5, 2026.** https://sg.finance.yahoo.com/news/stock-market-news-oct-5-055600486.html — Index levels, VIX close, VIX historical comparison note. Tier: scraped.
-2. **First Financial Trust — Market Week October 05, 2026.** https://www.firstfinancialtrust.com/2026/10/05/marketing-week-october-05-2026/ — Weekly 10Y, DXY, gold, WTI for week ending Oct 5. Tier: scraped.
-3. **JARVIS state.md midday reads 12:38 and 12:47 ET.** Internal — VST/CEG/MRK/GEV/Russell/10Y midday. Tier: primary (engine).
-4. **JARVIS state.md Oct 4 preclose reads.** Internal — 2Y at 4.83%, 10Y +4bps to 5.28% at Oct 2 close. Tier: primary (engine).
-5. **JARVIS commentary.md pre-close (15:27 ET).** Internal — gold ~$4,295, SPX +0.69%, 5Y auction context. Tier: primary (engine).
-6. **FOMC engine (ZQ strip, fomc-engine).** Internal — ZQX26/ZQZ26/ZQG27/ZQH27; Oct 28 hike 26%/hold 74%; Dec 9 this-meeting hike 84.5% / cumulative higher 88.6%; quote_date 2026-10-05. Tier: primary.
-7. **Atlanta Fed SOFR options tracker.** https://www.atlantafed.org/research-and-data/data/market-probability-tracker — Dec 9 options p_higher 88.53%; Jan 27 options p_higher 85.64%; report_date 2026-10-02. Tier: primary.
+1. **Continuum Economics** — "Preview: Due October 6 - U.S. August Trade Balance — Advance goods data suggests widest post-tariff deficit." continuumeconomics.com. Confirmed actual -$132.6B vs -$102.3B expected; imports +5.5%/$336.1B; exports +1.9%/$203.4B.
+2. **Finance Calendar** — US International Trade Balance October 2026 schedule. financecalendar.com.
+3. **Finviz / Barchart** — BLK Q3 2026 earnings Oct 14 date + $14.24 consensus. finviz.com; barchart.com.
+4. **Commodity futures search composite** — Copper ~$6.53/lb +0.96% (Oct 6 data).
+5. **JARVIS commentary.md (Oct 5 close, 16:39 ET)** — 10Y close ~5.28-5.30% / intraday high 5.33%; VIX 15.31; WTI ~$89-92; gold ~$4,270-4,295; DXY ~101.92.
+6. **FOMC fallback dashboard** — fomc-dashboard-sigma.vercel.app snapshot 02:29 ET Oct 6. All FOMC meeting odds.
+7. **WilmerHale / S&P Global Market Intelligence** — US M&A H1 2026 ~$1.11T, up ~50% YoY. wilmerHale.com; spglobal.com.
+8. **ISM/Scotiabank economic calendar** — ISM Services PMI September 2026 = 50.0 (released Oct 5); Trade Balance scheduled 08:30 ET Oct 6.
