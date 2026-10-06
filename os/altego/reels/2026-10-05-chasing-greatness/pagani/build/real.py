@@ -31,13 +31,13 @@ B = [  # MJ, 1998 Finals G6 "last shot" (the 1988 free-throw dunk is NOT in the 
     (106.000, 1050, 600, 1072, "fill"), (106.500, 860, 600, 1072, "fill"),  # H11-12 arms up
 ]
 T = [  # Djokovic, Paris 2024 gold-medal match point -> collapse
-    (361.000, 1095, 600, 1072, "fill"),  # H1 rally, far court, full height
+    (361.000, 1095, 640, 980, "fill"),  # H1 rally, far court, full height
     (361.200, 1106, 430,  780, "fill"),  # H2 stop-motion crash zoom...
     (361.400, 1150, 330,  560, "fill"),  # H3
     (361.567, 1140, 300,  440, "fill"),  # H4 F75 forehand contact (beat) -- 2.4x zoom of a far-court player
-    (362.200, 1135, 600, 1072, "fill"),  # H5 Alcaraz stretches, ball gone
-    (364.000,  950, 600, 1072, "fill"),  # H6 Djokovic arms out
-    (364.500,  950, 600, 1072, "fill"),  # H7 F90 reaction (beat)
+    (362.200, 1135, 640, 980, "fill"),  # H5 Alcaraz stretches, ball gone
+    (364.000,  950, 640, 980, "fill"),  # H6 Djokovic arms out
+    (364.500,  950, 640, 980, "fill"),  # H7 F90 reaction (beat)
     (365.600, 1080, 600, 1072, "fill"),  # H8 roar at the net
     (382.200,  980, 600, 1072, "fill"),  # H9 hands over face
     (382.700,  980, 600, 1072, "fill"),  # H10 F105 scream (beat)
@@ -47,13 +47,13 @@ T = [  # Djokovic, Paris 2024 gold-medal match point -> collapse
 FITBOLT = (280, 230, 1600, 1138)  # (unused) letterbox rect; tried, it kept the 9.68/OMEGA timer in frame
 # H10-12 use a 552x980 box (x 659-1211, y 100-1080) that sits between the WR box, wind gauge, NBC bug and timer.
 S = [  # Bolt, Beijing 2008 100m final
-    (424.900, 960, 600, 1074, "fill"),   # H1 F120 the start (gun)
+    (424.900, 900, 560, 900, "fill"),   # H1 F120 the start (gun)
     (446.000, 1250, 600, 640, "fill"), (446.450, 1250, 600, 640, "fill"), (446.900, 1245, 600, 640, "fill"),
     (447.350, 1225, 600, 640, "fill"), (447.800, 1290, 600, 640, "fill"), (448.250, 1270, 600, 640, "fill"),
     (448.700, 1225, 600, 640, "fill"), (449.150, 1225, 600, 640, "fill"),   # H2-9 pulling away (tight: keeps the NBC bug + timer out)
-    (449.733, 935, 590, 980, "fill"),     # H10 F165 arms flung wide before the line (beat)
-    (449.833, 935, 590, 980, "fill"),     # H11
-    (449.933, 935, 590, 980, "fill"),     # H12 F175 = THE FREEZE STILL (arms fully wide) + cover + morph
+    (449.733, 940, 590, 940, "fill"),     # H10 F165 arms flung wide before the line (beat)
+    (449.833, 940, 590, 940, "fill"),     # H11
+    (449.933, 940, 590, 940, "fill"),     # H12 F175 = THE FREEZE STILL (arms fully wide) + cover + morph
 ]
 
 def rect(cx, cy, h, pic):
@@ -62,6 +62,10 @@ def rect(cx, cy, h, pic):
     x = min(max(cx - w / 2, x0p), x1p - w); y = min(max(cy - h / 2, y0p), y1p - h)
     return int(x), int(y), w, h
 
+def cursor_fix(t):
+    """The recording's mouse pointer sits on the MJ doc at screen (~898, 644) from ~81.4s. Paint it out."""
+    return "delogo=x=890:y=636:w=24:h=32," if 81.3 <= t <= 110 else ""
+
 def grab(t, cx, cy, h, mode, pic, out):
     if mode == "fit":
         x0, y0, x1, y1 = cx
@@ -69,7 +73,7 @@ def grab(t, cx, cy, h, mode, pic, out):
     else:
         x, y, w, hh = rect(cx, cy, h, pic)
         crop = f"crop={w}:{hh}:{x}:{y},scale=1080:1920:flags=lanczos"
-    vf = f"{crop},setsar=1,{treat.TONE},{treat.duotone()}"
+    vf = f"{cursor_fix(t)}{crop},setsar=1,{treat.TONE},{treat.duotone()}"
     treat.run(["ffmpeg", "-v", "error", "-y", "-threads", "2", "-ss", f"{t:.3f}", "-i", SRC,
                "-frames:v", "1", "-an", "-vf", vf, out])
 
