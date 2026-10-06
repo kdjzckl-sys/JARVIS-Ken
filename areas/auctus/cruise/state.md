@@ -20,3 +20,4 @@
 - 2026-09-25 12:46 | RE-DISPATCH (orphaned batch): draft/queue cold-email sequences for the 7 cruise- | slug: re-dispatch-orphaned-batch-draftqueue-cold-email
 - 2026-09-29 14:25 | Draft cold-email first touches for the 5 cruise-cleared leads in dyno's 2026-09- | slug: draft-cold-email-first-touches-for-the-5-cruise
 - 2026-10-01 07:36 | Draft cold-email first touches for the 2 cruise-cleared leads in dyno's 2026-10- | slug: draft-cold-email-first-touches-for-the-2-cruise
+- 2026-10-06 06:47 | Draft cold-email first touches for the 4 cruise-cleared leads in dyno's 2026-10- | slug: draft-cold-email-first-touches-for-the-4-cruise
