@@ -301,3 +301,11 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-10-06 00:59] autoresearch improved kenny: 16/20 -> 18/20 (1 iters, $1.36)
 
 - [reels] Alt. Ego re-render COMPLETE: all 41 reels current, covers exported. Nothing is blocking a post. (2026-10-06)
+[2026-10-06T05:11:30] [P0] chairman escalation — auctus: EFK+BHS both 34d/46d at cold threshold — call or close-lost today  Brief: JARVIS/wiki/raw/agents/chairman/2026-10-06-executive-brief.md
+[2026-10-06T05:11:49] [P0] chairman escalation — auctus: physical_address null 9 days post-ratification — 397 drafts blocked + HPD Lapse send window open TODAY  Brief: JARVIS/wiki/raw/agents/chairman/2026-10-06-executive-brief.md
+[2026-10-06T05:12:09] [P1] chairman escalation — jarvis: Fleet 4-OS live errors simultaneously: auctus (aston 84%/bmw 36%), career (extro/kenny/hunter/pirate), altego (bugatti), kernel (clipper)  Brief: JARVIS/wiki/raw/agents/chairman/2026-10-06-executive-brief.md
+[2026-10-06T05:12:24] [P1] chairman escalation — altego: Alt. Ego friends beta: check Ultron re-gate (10-04 in-flight 2d); raise window Oct 12 = 6 days  Brief: JARVIS/wiki/raw/agents/chairman/2026-10-06-executive-brief.md
+[2026-10-06T05:12:36] [P1] chairman escalation — jarvis: Career: Bain closed 02:59 ET this morning — log status; DB due 10-07; 12th week zero-send  Brief: JARVIS/wiki/raw/agents/chairman/2026-10-06-executive-brief.md
+[2026-10-06T05:12:56] [P1] chairman escalation — jarvis: Career: BZ send 10-07 is binding constraint for pirate Forum pipeline + extro first send (Stier 10-07) — 12th week zero-send  Brief: JARVIS/wiki/raw/agents/chairman/2026-10-06-executive-brief.md
+[2026-10-06T05:13:06] [P1] chairman escalation — altego: Reel #1 (10 min, 41 ready @altdotego) + .env fix (5 vars, first user) — both Kenneth-only Day 71 unlocks  Brief: JARVIS/wiki/raw/agents/chairman/2026-10-06-executive-brief.md
+[2026-10-06T05:13:24] [P2] chairman escalation — altego: Midas silent 70d — Hermes profile still broken; Alt. Ego content chain dead  Brief: JARVIS/wiki/raw/agents/chairman/2026-10-06-executive-brief.md
