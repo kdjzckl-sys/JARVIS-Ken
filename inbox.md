@@ -299,3 +299,5 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-10-06 00:55] autoresearch improved ferrari: 17/20 -> 19/20 (1 iters, $1.45)
 [2026-10-06 00:59] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-10-05-markets-close-2.md (turns=23, cost=$1.3574)
 [2026-10-06 00:59] autoresearch improved kenny: 16/20 -> 18/20 (1 iters, $1.36)
+
+- [reels] Alt. Ego re-render COMPLETE: all 41 reels current, covers exported. Nothing is blocking a post. (2026-10-06)
