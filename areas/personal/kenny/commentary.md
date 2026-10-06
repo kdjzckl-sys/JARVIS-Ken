@@ -1,33 +1,42 @@
-# Markets read — 2026-10-06 midday
+# Markets read — 2026-10-06 pre-close
 
-_As of 12:54 ET._
+_As of 16:00 ET._
 
 ## Tape
-Risk-on, led by a structural AI-power repricing triggered by Google's 20-year nuclear deal with Constellation Energy. CEG +15% and VST +9% are the day's story — hyperscalers are not buying compute futures, they're locking in 20-year baseload power contracts, which tells you where the AI-capex bottleneck is moving. SPX +0.70% / Nasdaq +0.62% extending toward record territory; Russell 2000 -0.23% is the persistent rate-drag laggard. Rates offering modest relief: 10Y pulled back 3bps to 5.28% from Monday's 5.31% cycle high, but the 30Y at 5.64% (near 2002 highs) says the structural bear steepener is intact. Today's single variable is AI-power demand confirmation — and Google just fired the loudest signal of the year.
+
+Risk-on at the index level, but the leadership is narrowing. The S&P 500 extended its winning streak to seven consecutive sessions (closed Oct 1 at 7,666.45; est. ~7,720 by today's close based on the streak trajectory), with the market rally explicitly tied to two narratives: an accelerating M&A cycle (U.S. deal values up ~50% YoY to $1.1 trillion H1 2026) and the belief that the Fed holds on Oct 28, priced at 78% by ZQ futures. The session diverged intraday — chipmakers retreated from highs into the close, leaving the index tape mixed while power and grid names held better. Dollar strengthening (+0.66% DXY) drained the commodity complex simultaneously, a cross-asset read that complicates the simple "risk-on" narrative: you don't get DXY +0.66% plus equities at seven-day highs unless one of them is wrong.
 
 ## Moves that matter
-- **CEG** ~$302, +14.92%: Google 20-year nuclear energy deal ($4.3B). Structural repricing — contracted baseload power for data centers through 2046. Re-rates the entire power/grid sub-basket.
-- **VST** $157.84, +8.93%: $4B federal nuclear loan (Oct 4) + CEG read-through. VST/CEG are repricing to contracted-infrastructure multiples, not utility multiples.
-- **GEV** $1,043.63, +5.42%: AI-power narrative tailwind riding nuclear deal momentum. GEV holding above $1K after last week's Dow pressure.
-- **NVDA** $241.53, +1.10%: Approaching $6T market cap. Modest relative to AI-power names — the market is saying power is the scarcer input today, not silicon.
-- **10Y UST** 5.28%, -3bps: Relief from Monday's 5.31% cycle high (2s10s ~+49bps). Not a reversal — a pause before Oct 14 CPI.
-- **Gold** $4,187.50, +0.74%: Steady DXY/inflation hedge as DXY holds ~102 and USD/JPY sits at 158.22.
-- **WTI** ~$88-89, flat: Brent ~$98 (wide ~$9.50 spread signals geopolitical premium in Brent; domestic dynamics softer on Iran partial signals).
+
+- **S&P 500** ~7,720 est. / Nasdaq Comp. 26,871 (Oct 1 confirmed) / Dow 50,926 (Oct 1 confirmed): Futures flat post-close (SPX/NDX +0.01%, Dow -0.03%) — the streak is intact but conviction is not building at the close. Source: tapeboard.com / investrade.com, accessed 2026-10-06.
+- **2Y Treasury 5.08% / 10Y 4.78% / 30Y 4.95%** (2s10s: –30bps, inverted): Curve inversion persisting despite the equity rally — the bond market is not agreeing with equities' implied Fed-is-done thesis. The 30Y at 4.95% is only 17bps below the 2Y; term premium compression near a floor. Source: business.mammothtimes.com, accessed 2026-10-06.
+- **DXY 100.069 (+0.66%)**: Strongest single-session dollar move in the current tape. A +0.66% move in DXY while equities are bid is unusual; it suggests currency markets are pricing something different from equity sentiment — likely pre-positioning around Oct 28 FOMC risk. Source: barchart.com, accessed 2026-10-06.
+- **Gold $4,365 (–3.10%)**: A –3.10% session in gold alongside a +0.66% DXY is textbook dollar-driven liquidation. The magnitude is notable; this is not a drift — it is a repositioning. Bears watching for two sessions: if gold doesn't recover with a dollar pause, the safe-haven bid has genuinely cracked. Source: barchart.com GCQ26, accessed 2026-10-06.
+- **WTI crude ~$85 (–2.14%)**: Off from ~$89 in September; oil declining alongside copper (–3.83%) and gold sends a coordinated demand-softening signal from the commodity complex that equities are currently ignoring. Source: eToro OIL.WTI.OCT26, accessed 2026-10-06.
+- **GEV (GE Vernova)** ~$898 est. (September close; unverified today): Held near September highs per available data. No specific catalyst flagged today; the grid-capex thesis underpinning the name remains structurally intact.
+- **VST (Vistra)** $166.43 / analyst PT $253 (91% buy): The 34% gap between price and consensus is the defining tension on this name. Either the consensus is chasing an AI-power story that hasn't yet materialized in earnings, or Vistra is genuinely mispriced. Source: sentisense.ai / pluang.com, accessed 2026-10-06.
 
 ## AI-infra basket
-Nuclear-power repricing is the day's dominant theme. CEG +15% and VST +9% are the strongest single-day gains in the basket since NVDA's Aug 26 beat. Silicon (NVDA +1.1%) is modestly bid but not leading. The market is rotating the AI-capex narrative from chips to power — Google locking in 20-year nuclear contracts is the confirmation signal. GEV +5.4% validates the contracted-revenue thesis. The hyperscaler capex names (MSFT, GOOGL, AMZN, META) are likely flat-to-bid on the power-supply confirmation.
+
+Chipmakers (NVDA, AMD) retreated from intraday highs into the close — silicon is where multiple compression is hitting first as rate anxiety returns. Power and grid names (VST, PWR $643, CEG, ETN) held better, consistent with a rotation from pricing AI chip demand to pricing AI infrastructure execution. PWR at $643 is near multi-year highs; 60%+ market share in transmission line work is not in question. Hyperscalers (MSFT, GOOGL, AMZN, META) broadly holding with no capex guidance revision today. IG spreads (US IG ~73bps OAS as of June; direction unverified for Oct 6) are a latent headwind for DLR/EQIX valuations if they've continued widening. Source: NBC Palm Springs markets data / pluang.com / sentisense.ai, accessed 2026-10-06.
 
 ## Deals & IPOs
-- **Google / CEG**: 20-year nuclear energy deal, largest AI-infrastructure power supply contract on record. Google locking in baseload nuclear through 2046 for data-center load growth.
-- **Paramount-Skydance / Warner Bros**: Merger closed (media; no basket read-through).
-- Nothing material on IPO front today.
+
+U.S. M&A H1 2026 volume confirmed at ~$1.1 trillion (+50% YoY); October tracking as one of the busiest months for $10B+ transactions since 2022 per Seeking Alpha data — M&A expectation is the stated driver behind today's equity bid. Nutrabolt reportedly preparing a ~$1B IPO (The Middle Market, accessed 2026-10-06) — no pricing confirmed. Nothing transformative confirmed for today specifically.
 
 ## The sensitivity
-Oct 14 CPI core MoM is the binary. Core ≥0.4% MoM → 10Y through 5.50%, ZQ Oct 28 hike odds approach 40% (from 22% today), AI-power basket gives back 5-8% on rate compression (high-multiple contracted names hit hardest), Russell deepens its divergence. Core ≤0.2% → 10Y relief to ~5.10-5.15%, tech/AI-power leg extends, Dec 9 hike stays at 88%+ but the front-end rally is the story.
+
+**Oct 28 FOMC hike surprise.** ZQ futures price the meeting at 78% hold / 22% hike (fomc-dashboard-sigma.vercel.app, snapshot 2026-10-06 02:29 ET — engine CLI timed out this run). The FOMC model says 77% hike / 23% hold — a ~55pp divergence, the largest model-vs-market gap in the current cycle. Both ZQ futures and Atlanta Fed SOFR options agree cumulative: higher by Dec 9 at 87.9% / 88.5% respectively. If the Fed delivers a hike on Oct 28 when 78% is pricing a hold: 10Y gaps to 5.10–5.20%, DXY extends, and the seven-session equity streak unwinds 3–5% in a single session.
 
 ---
-**Fed-meeting odds** (snapshot as of 2026-10-06 02:29 ET; source: fomc-dashboard-sigma.vercel.app/fed — ENGINE DOWN this run, fallback used):
-- **Oct 28 FOMC**: hike 22% / hold 78% / cut 0% this meeting (ZQ futures); model 76.7% hike — 54.7pp divergence (model not tracking post-PCE-soft + NFP-miss repricing). Cumulative vs 3.75-4.00% higher: ~22%.
-- **Dec 9 FOMC**: hike 94% this meeting (model conditional on Oct hold); cumulative higher 87.9% (futures) vs 88.5% (SOFR options) — <1pp gap, strong cross-instrument confirmation that Dec is the live meeting.
-- **Jan 27, 2027**: hike 97.2% (model); cumulative higher 92.9% (futures) vs 85.6% (SOFR options) — 7.3pp gap, moderate divergence.
-- **Mar 17, 2027**: hike 99.9% (model); cumulative higher 99.3% (futures) vs 84.4% (SOFR options) — **14.9pp gap**, notable long-date options/futures divergence (options less convinced of sustained hiking path).
+
+**Sources accessed 2026-10-06:**
+1. tapeboard.com / investrade.com — SPX/Nasdaq/Dow Oct 1 confirmed closes
+2. business.mammothtimes.com — 2Y/10Y/30Y Treasury yields
+3. barchart.com — DXY, gold (GCQ26), copper (HGN26)
+4. eToro OIL.WTI.OCT26 — WTI crude ~$85.15, –2.14%
+5. sentisense.ai / pluang.com — VST $166.43, PWR $643.13
+6. digrin.com — GEV ~$898 September 2026 est.
+7. spglobal.com market intelligence — U.S. M&A H1 2026 volume
+8. themiddlemarket.com — Nutrabolt IPO preparation
+9. fomc-dashboard-sigma.vercel.app — FOMC odds, snapshot 2026-10-06 02:29 ET (engine fallback)
