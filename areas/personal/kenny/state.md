@@ -333,3 +333,5 @@ One line per autonomous run. Newest at bottom.
 - 2026-10-05 16:39 | close read: Nasdaq +1.2% AI-power led; 10Y 5.33% new cycle high; rate divergence confirmed | slug: markets-close
 - 2026-10-06 00:51 | close read [retry-2]: 10Y 5.33% cycle high; Dec 9 this-meeting 84.5% vs cumulative 88.6% reconciled (0.26+0.74×0.845=0.886, SOFR options confirm 88.53%); ZQX26 repricing math stated (5.8 ticks to 50%); silicon 8-10% retrace basis stated (duration + beta); 5.40-5.50% threshold basis stated (FCF spread) | slug: markets-close-2
 - 2026-10-06 08:47 | premarket read: Aug trade balance -$132.6B vs -$102.3B est ($30B miss, widest post-tariff deficit); futures flat; 10Y holding ~5.28-5.30%; Oct 14 CPI remains binary | slug: markets-premarket
+
+- 2026-10-06 12:54 | midday read: CEG +15%/VST +9% nuclear-deal rips AI-power layer; 10Y eases 3bps to 5.28% from Monday cycle high; Dec 9 hike 88% (SOFR options/futures) vs Oct 28 hold 78% (ZQ); Oct 14 CPI is the binary | slug: markets-midday
