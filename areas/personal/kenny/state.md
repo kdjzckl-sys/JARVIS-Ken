@@ -337,3 +337,4 @@ One line per autonomous run. Newest at bottom.
 - 2026-10-06 12:54 | midday read: CEG +15%/VST +9% nuclear-deal rips AI-power layer; 10Y eases 3bps to 5.28% from Monday cycle high; Dec 9 hike 88% (SOFR options/futures) vs Oct 28 hold 78% (ZQ); Oct 14 CPI is the binary | slug: markets-midday
 
 - 2026-10-06 16:00 | preclose read: SPX 7-session streak on M&A bid, DXY +0.66% draining commodity complex, Oct 28 hike surprise is the flip variable | slug: markets-preclose
+- 2026-10-06 18:15 | podcast read: Spotify index still frozen at 2026-07-06 (26th consecutive stale pull); standing read — policy risk reprices faster than assets; token≠equity; AI licensing parallel to MiCA venue-share | slug: markets-podcast
