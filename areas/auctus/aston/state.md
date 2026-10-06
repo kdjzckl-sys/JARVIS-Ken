@@ -140,3 +140,5 @@ agen | slug: context-from-jarviswikirawagentsrolls2026-08-27
 - 2026-10-01 13:38 | [Context from JARVIS/wiki/raw/agents/spotter/2026-09-28-sureflow-diff-gohighleve | slug: context-from-jarviswikirawagentsspotter2026-09-2
 2026-10-02 | HPD lapse opener ship-ready (iter 2): PO box path, calendar-checked slots, phone+LinkedIn lane | Email + LinkedIn + Phone | today phone Carollo/TKR + LI note Platt; Tue Oct 6 Angle 1 cons to Kaled | slug: 2026-10-02-hpd-lapse-ship-ready
 2026-10-06 | weekly pulse Oct 1-6 | LinkedIn + Email + Phone | angle: HPD lapse opener (Angle 1 conservative, verifiability wedge) | slug: 2026-10-06-weekly-pulse
+- 2026-10-06 08:05 | Weekly pulse. Run your standard method on your coverage area. Surface the most c | slug: weekly-pulse-run-your-standard-method-on-your-co
+2026-10-06 | P&C agency renewal runway, soft-market why-now (mercedes 2026-10-05-pc-insurance-agencies; in-thread, aston subagent permission-denied) | LinkedIn + Email (cons + assertive) | Angle 1 LinkedIn rate-cover arithmetic (Ivans GL 7.23%->5.44%), $2,000/mo bundle | slug: 2026-10-06-pc-renewal-soft-market

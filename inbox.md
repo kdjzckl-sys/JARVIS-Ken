@@ -280,3 +280,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-10-06 06:36] inbox-processor ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\inbox-processor\2026-10-06T06-21-43.log) (turns=6, cost=$0.9473)
 [2026-10-06 06:38] dyno ran — JARVIS/wiki/raw/agents/dyno/routing-2026-10-06-0637.md (turns=15, cost=$1.3508)
 [2026-10-06 07:50] lambo ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\lambo\2026-10-06T07-32-05.log) (turns=15, cost=$1.0393)
+- [2026-10-06 08:06] feed-puller dropped 1 new clipping(s) into the triage queue
