@@ -140,3 +140,49 @@ evidence about *other* people, as before.
 - arXiv author search and the Crossref author API. Tutuncu's only author-line papers are from 2013 and earlier. Willer has a 2020 Wiley book with no address. Parthasarathy has a 2025 SSRN item, but SSRN returns 403.
 - PGIM bios (two variants), the Nuveen profile, FIASI (which prints only nauser@fiasi.org), the FIX Americas 2026 speakers page, provablemarkets.com (info@ only), SHU alumni-board (alumniboard@ only), the AS/COA Willer speaker page and the CMU MSCF speaker page. None prints an address for the target.
 - SSRN, cfany.org and quspeakerseries all return 403 to fetch. They were not checked.
+
+## 2026-10-06: BBVA Global Markets sourcing pass (OUTCRY brief, extro)
+
+Source: BBVA's own Global Market Strategy team page, which prints a mailto for every member
+(https://www.bbvamarketstrategy.com/who-we-are/, Team tab, retrieved 2026-10-06 via a real
+browser; curl and WebFetch both get a 403 WAF page on bbvamarketstrategy.com and bbvacib.com).
+48 named addresses. The rows below are a sample of people who are **not** CRM contacts.
+Seven CRM contacts from this pass have their own address on the same page and carry
+`email:` in their files.
+
+### Schema finding (read first)
+
+| Firm / domain | Finding | Effect on the pattern |
+|---|---|---|
+| **BBVA**: bbva.com | **MIXED.** first.last is the majority, but the same page prints concatenated compound first names (claramay., joseluis., josemaria.garcia.plaza, ankitkumar., elenaisabel., diegoamauri., miguelangel.), concatenated surnames (pablo.ramacuriel), initial forms (f.chavez, r.ortega, r.gonzalez17), flast (pzaragoza), numeric suffixes (pedro.uriz2, mauricio.hernandez.1), second-surname forms (susana.flores.alvarez, andrea.pena.delgado, carlos.lopez.ramos), surname+initial (angel.menesesq) and one opaque form (gilberto.ahgomez). Some addresses also drop the second surname (fernando.paez for Fernando Paez Gonzalez). | Every constructed bbva.com address is a HOLD. It is plausible for a single-surname US hire (all three New York-linked strategists print first.last: alejandro.cuadrado, david.fritz, william.snead) and unsafe for anyone with a Spanish compound name. `email_patterns.py` has no rule for concatenated compound names, so it would build the wrong guess for Clara May Bradbury and Pablo Rama Curiel. |
+| **BBVA Securities Inc.** | US desk mailbox: ny.dcmoriginationus.group@bbva.com (US Debt Capital Markets), in a 2026-08-11 Honda Finance 10-Q exhibit. The same exhibit puts BSI at **Two Manhattan West, 375 9th Avenue, New York 10001**, not 1345 Avenue of the Americas. | A group mailbox, not a schema sample. Address correction for the brief. |
+| **Staleness** | William Snead (Fixed Income Strategist) is still on the team page, but his author page returns 404. Raquel Morales and Jose Luis Samblas have no byline since January 2022. | The team page alone does not prove someone is current. Use only people with a 2026 byline. |
+
+### Rows
+
+| Domain | Person (title) | Address as printed | Source URL | Doc date |
+|---|---|---|---|---|
+| bbva.com | Ankit Kumar Gheedia (Head of QIS research) | ankitkumar.gheedia@bbva.com | https://www.bbvamarketstrategy.com/author/ankit-kumar-gheedia/ | 2026-10-06 |
+| bbva.com | Roberto Cobo (Head of G10 FX Strategy) | roberto.cobo@bbva.com | https://www.bbvamarketstrategy.com/who-we-are/ | 2026-10-06 |
+| bbva.com | Ana Munera (Director Global Markets Strategy) | ana.munera@bbva.com | same | 2026-10-06 |
+| bbva.com | Carlos Lopez Ramos (Head of Equity Strategy) | carlos.lopez.ramos@bbva.com | same | 2026-10-06 |
+| bbva.com | Pablo Zaragoza (Head of European Macro and Rates Flow Strategy) | pzaragoza@bbva.com | same | 2026-10-06 |
+| bbva.com | Francisco Chavez (Analyst) | f.chavez@bbva.com | same | 2026-10-06 |
+| bbva.com | Rodrigo Ortega (Director of Equity LatAm) | r.ortega@bbva.com | same | 2026-10-06 |
+| bbva.com | Roberto Gonzalez Robledo (Analyst) | r.gonzalez17@bbva.com | same | 2026-10-06 |
+| bbva.com | Jose Luis Samblas (Analyst) | joseluis.samblas@bbva.com | same | 2026-10-06 |
+| bbva.com | Jose Maria Garcia Plaza (Senior Structuring analyst) | josemaria.garcia.plaza@bbva.com | same | 2026-10-06 |
+| bbva.com | Pedro Uriz Borras (Mexico Macro Strategist) | pedro.uriz2@bbva.com | same | 2026-10-06 |
+| bbva.com | Mauricio Hernandez Prida (Chief Analyst Consumer Staples) | mauricio.hernandez.1@bbva.com | same | 2026-10-06 |
+| bbva.com | Angel Meneses de Quevedo (G10 FX Strategist) | angel.menesesq@bbva.com | same | 2026-10-06 |
+| bbva.com | Miguel Iturribarria (Mexico FX and Rates Strategist) | miguelangel.iturribarria@bbva.com | same | 2026-10-06 |
+| bbva.com | Susana Flores Alvarez (Mexico Macro Analyst) | susana.flores.alvarez@bbva.com | same | 2026-10-06 |
+| bbva.com | William Snead (Fixed Income Strategist; author page 404) | william.snead@bbva.com | same | 2026-10-06 |
+| bbva.com | (US DCM group mailbox) | ny.dcmoriginationus.group@bbva.com | https://www.sec.gov/Archives/edgar/data/864270/000086427026000010/ahfc-06302026ex12.htm | 2026-08-11 |
+
+### Surfaces checked and empty (do not re-run)
+
+- bbvacib.com press releases for Nagirner (2024-11-08), Han (2025-09-08), Shiyani/Schiller/Burke (2025-04-23), Swammy (2025-02-26), Campos (2025-10-06): none prints a personal address. The site WAF blocks curl/WebFetch, so use a browser.
+- bbvacib.com QIS Team page: bios are carried in `data-full-description`. No addresses.
+- EDGAR full-text 2024-2026: "Shiyani" BBVA = 0; "Sang Han" BBVA = 5 unrelated N-PX; "Nagirner" = 1 (Barclays-era 2023 signature block, no email).
+- No named BBVA US campus recruiter on any public surface (consistent with les-00039). The only BBVA careers address seen is disabilityaccessjobs.us@bbva.com (accessibility line, not recruiting).
