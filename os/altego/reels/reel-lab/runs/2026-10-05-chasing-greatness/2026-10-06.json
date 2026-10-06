@@ -1,0 +1,867 @@
+{
+ "reel": "2026-10-05-chasing-greatness",
+ "measured": "2026-10-06T13:39:08",
+ "proxy": "x264 3.5 Mbps CBR-ish (stand-in for Instagram's transcode, not the real encoder)",
+ "cuts": [
+  {
+   "reel": "FALLBACK-stock_cut_SFX+bed",
+   "file": "2026-10-05-chasing-greatness/pagani/preview/FALLBACK-stock_cut_SFX+bed_1080x1920_30fps.mp4",
+   "frames": 360,
+   "duration": 12.0,
+   "mbps": 58.6,
+   "cuts": [],
+   "sections": {
+    "basketball": {
+     "blur": 4.177,
+     "blur_proxy": 4.463,
+     "si": 60.149,
+     "ti": 6.269,
+     "yavg": 45.942,
+     "sat": 12.599,
+     "blur_delta": 0.286
+    },
+    "tennis": {
+     "blur": 5.594,
+     "blur_proxy": 5.951,
+     "si": 66.356,
+     "ti": 6.774,
+     "yavg": 21.694,
+     "sat": 2.975,
+     "blur_delta": 0.357
+    },
+    "sprint": {
+     "blur": 5.045,
+     "blur_proxy": 5.3,
+     "si": 60.192,
+     "ti": 9.755,
+     "yavg": 44.671,
+     "sat": 12.168,
+     "blur_delta": 0.255
+    },
+    "freeze": {
+     "blur": 4.713,
+     "blur_proxy": 5.061,
+     "si": 52.886,
+     "ti": 4.882,
+     "yavg": 28.174,
+     "sat": 5.691,
+     "blur_delta": 0.348
+    },
+    "cards": {
+     "blur": 4.297,
+     "blur_proxy": 4.31,
+     "si": 60.11,
+     "ti": 0.274,
+     "yavg": 23.146,
+     "sat": 2.048,
+     "blur_delta": 0.013
+    },
+    "endcard": {
+     "blur": 4.485,
+     "blur_proxy": 4.492,
+     "si": 49.015,
+     "ti": 2.962,
+     "yavg": 31.401,
+     "sat": 4.152,
+     "blur_delta": 0.007
+    }
+   },
+   "footage": {
+    "blur": 4.939,
+    "blur_proxy": 5.238,
+    "blur_delta": 0.299,
+    "si": 62.232,
+    "ti": 7.599,
+    "yavg": 37.436,
+    "sat": 9.247
+   },
+   "hook": {
+    "ti_0_1.5s": 6.22,
+    "si_0_1.5s": 60.496,
+    "cuts_0_3s": 0
+   },
+   "audio": {
+    "lufs": -14.2,
+    "lra": 4.7,
+    "true_peak": -1.1,
+    "first_second": -15.3
+   },
+   "sheet": "reel-lab/runs/2026-10-05-chasing-greatness/sheets/FALLBACK-stock_cut_SFX+bed.png"
+  },
+  {
+   "reel": "FALLBACK-stock_cut_SFX-baked",
+   "file": "2026-10-05-chasing-greatness/pagani/preview/FALLBACK-stock_cut_SFX-baked_1080x1920_30fps.mp4",
+   "frames": 360,
+   "duration": 12.0,
+   "mbps": 58.55,
+   "cuts": [],
+   "sections": {
+    "basketball": {
+     "blur": 4.177,
+     "blur_proxy": 4.466,
+     "si": 60.149,
+     "ti": 6.269,
+     "yavg": 45.942,
+     "sat": 12.599,
+     "blur_delta": 0.289
+    },
+    "tennis": {
+     "blur": 5.594,
+     "blur_proxy": 5.955,
+     "si": 66.356,
+     "ti": 6.774,
+     "yavg": 21.694,
+     "sat": 2.975,
+     "blur_delta": 0.361
+    },
+    "sprint": {
+     "blur": 5.045,
+     "blur_proxy": 5.305,
+     "si": 60.192,
+     "ti": 9.755,
+     "yavg": 44.671,
+     "sat": 12.168,
+     "blur_delta": 0.26
+    },
+    "freeze": {
+     "blur": 4.713,
+     "blur_proxy": 5.063,
+     "si": 52.886,
+     "ti": 4.882,
+     "yavg": 28.174,
+     "sat": 5.691,
+     "blur_delta": 0.35
+    },
+    "cards": {
+     "blur": 4.297,
+     "blur_proxy": 4.314,
+     "si": 60.11,
+     "ti": 0.274,
+     "yavg": 23.146,
+     "sat": 2.048,
+     "blur_delta": 0.017
+    },
+    "endcard": {
+     "blur": 4.485,
+     "blur_proxy": 4.492,
+     "si": 49.015,
+     "ti": 2.962,
+     "yavg": 31.401,
+     "sat": 4.152,
+     "blur_delta": 0.007
+    }
+   },
+   "footage": {
+    "blur": 4.939,
+    "blur_proxy": 5.242,
+    "blur_delta": 0.303,
+    "si": 62.232,
+    "ti": 7.599,
+    "yavg": 37.436,
+    "sat": 9.247
+   },
+   "hook": {
+    "ti_0_1.5s": 6.22,
+    "si_0_1.5s": 60.496,
+    "cuts_0_3s": 0
+   },
+   "audio": {
+    "lufs": -13.8,
+    "lra": 4.9,
+    "true_peak": -0.0,
+    "first_second": -16.5
+   },
+   "sheet": "reel-lab/runs/2026-10-05-chasing-greatness/sheets/FALLBACK-stock_cut_SFX-baked.png"
+  },
+  {
+   "reel": "REAL-athlete_cut_SFX-baked",
+   "file": "2026-10-05-chasing-greatness/pagani/preview/REAL-athlete_cut_SFX-baked_1080x1920_30fps.mp4",
+   "frames": 360,
+   "duration": 12.0,
+   "mbps": 49.16,
+   "cuts": [
+    20,
+    60,
+    100
+   ],
+   "sections": {
+    "basketball": {
+     "blur": 10.11,
+     "blur_proxy": 10.652,
+     "si": 54.425,
+     "ti": 10.866,
+     "yavg": 52.797,
+     "sat": 15.452,
+     "blur_delta": 0.542
+    },
+    "tennis": {
+     "blur": 7.41,
+     "blur_proxy": 7.764,
+     "si": 55.869,
+     "ti": 9.675,
+     "yavg": 45.223,
+     "sat": 12.342,
+     "blur_delta": 0.354
+    },
+    "sprint": {
+     "blur": 8.326,
+     "blur_proxy": 9.08,
+     "si": 51.41,
+     "ti": 8.287,
+     "yavg": 51.266,
+     "sat": 14.789,
+     "blur_delta": 0.754
+    },
+    "freeze": {
+     "blur": 5.464,
+     "blur_proxy": 6.096,
+     "si": 49.515,
+     "ti": 5.183,
+     "yavg": 31.842,
+     "sat": 7.139,
+     "blur_delta": 0.632
+    },
+    "cards": {
+     "blur": 4.283,
+     "blur_proxy": 4.291,
+     "si": 60.109,
+     "ti": 0.28,
+     "yavg": 23.146,
+     "sat": 2.047,
+     "blur_delta": 0.008
+    },
+    "endcard": {
+     "blur": 4.951,
+     "blur_proxy": 4.96,
+     "si": 47.667,
+     "ti": 2.181,
+     "yavg": 31.365,
+     "sat": 4.737,
+     "blur_delta": 0.009
+    }
+   },
+   "footage": {
+    "blur": 8.615,
+    "blur_proxy": 9.165,
+    "blur_delta": 0.55,
+    "si": 53.901,
+    "ti": 9.609,
+    "yavg": 49.762,
+    "sat": 14.194
+   },
+   "hook": {
+    "ti_0_1.5s": 11.062,
+    "si_0_1.5s": 52.098,
+    "cuts_0_3s": 2
+   },
+   "audio": {
+    "lufs": -13.8,
+    "lra": 4.9,
+    "true_peak": -0.0,
+    "first_second": -16.5
+   },
+   "sheet": "reel-lab/runs/2026-10-05-chasing-greatness/sheets/REAL-athlete_cut_SFX-baked.png"
+  },
+  {
+   "reel": "REAL-athlete_cut_v2-editorial",
+   "file": "2026-10-05-chasing-greatness/pagani/preview/REAL-athlete_cut_v2-editorial_1080x1920_30fps.mp4",
+   "frames": 360,
+   "duration": 12.0,
+   "mbps": 21.87,
+   "cuts": [
+    20,
+    25,
+    30,
+    35,
+    40,
+    45,
+    50,
+    60,
+    95,
+    100,
+    105,
+    115,
+    120,
+    195,
+    286
+   ],
+   "sections": {
+    "basketball": {
+     "blur": 11.572,
+     "blur_proxy": 11.718,
+     "si": 49.135,
+     "ti": 11.946,
+     "yavg": 133.817,
+     "sat": 2.781,
+     "blur_delta": 0.146
+    },
+    "tennis": {
+     "blur": 8.465,
+     "blur_proxy": 8.526,
+     "si": 51.194,
+     "ti": 10.128,
+     "yavg": 124.021,
+     "sat": 5.229,
+     "blur_delta": 0.061
+    },
+    "sprint": {
+     "blur": 9.56,
+     "blur_proxy": 9.682,
+     "si": 44.282,
+     "ti": 7.024,
+     "yavg": 133.15,
+     "sat": 4.732,
+     "blur_delta": 0.122
+    },
+    "freeze": {
+     "blur": 6.122,
+     "blur_proxy": 6.198,
+     "si": 42.789,
+     "ti": 5.365,
+     "yavg": 189.51,
+     "sat": 3.189,
+     "blur_delta": 0.076
+    },
+    "cards": {
+     "blur": 5.375,
+     "blur_proxy": 5.365,
+     "si": 85.431,
+     "ti": 1.022,
+     "yavg": 214.745,
+     "sat": 2.032,
+     "blur_delta": -0.01
+    },
+    "endcard": {
+     "blur": 5.166,
+     "blur_proxy": 5.158,
+     "si": 45.572,
+     "ti": 2.001,
+     "yavg": 214.14,
+     "sat": 2.347,
+     "blur_delta": -0.008
+    }
+   },
+   "footage": {
+    "blur": 9.866,
+    "blur_proxy": 9.975,
+    "blur_delta": 0.11,
+    "si": 48.204,
+    "ti": 9.699,
+    "yavg": 130.329,
+    "sat": 4.247
+   },
+   "hook": {
+    "ti_0_1.5s": 11.734,
+    "si_0_1.5s": 46.024,
+    "cuts_0_3s": 8
+   },
+   "audio": {
+    "lufs": -13.8,
+    "lra": 4.9,
+    "true_peak": -0.0,
+    "first_second": -16.5
+   },
+   "sheet": "reel-lab/runs/2026-10-05-chasing-greatness/sheets/REAL-athlete_cut_v2-editorial.png"
+  },
+  {
+   "reel": "REAL-athlete_cut_v3-framed",
+   "file": "2026-10-05-chasing-greatness/pagani/preview/REAL-athlete_cut_v3-framed_1080x1920_30fps.mp4",
+   "frames": 360,
+   "duration": 12.0,
+   "mbps": 2.83,
+   "cuts": [
+    195
+   ],
+   "sections": {
+    "basketball": {
+     "blur": 7.263,
+     "blur_proxy": 7.322,
+     "si": 70.368,
+     "ti": 16.336,
+     "yavg": 192.79,
+     "sat": 3.877,
+     "blur_delta": 0.059
+    },
+    "tennis": {
+     "blur": 4.859,
+     "blur_proxy": 4.929,
+     "si": 79.773,
+     "ti": 5.004,
+     "yavg": 192.887,
+     "sat": 9.424,
+     "blur_delta": 0.07
+    },
+    "sprint": {
+     "blur": 6.243,
+     "blur_proxy": 6.262,
+     "si": 69.983,
+     "ti": 5.66,
+     "yavg": 179.175,
+     "sat": 8.934,
+     "blur_delta": 0.019
+    },
+    "freeze": {
+     "blur": 5.567,
+     "blur_proxy": 5.58,
+     "si": 54.833,
+     "ti": 5.051,
+     "yavg": 204.506,
+     "sat": 4.875,
+     "blur_delta": 0.013
+    },
+    "cards": {
+     "blur": 5.375,
+     "blur_proxy": 5.374,
+     "si": 85.431,
+     "ti": 1.022,
+     "yavg": 214.745,
+     "sat": 2.032,
+     "blur_delta": -0.001
+    },
+    "endcard": {
+     "blur": 5.116,
+     "blur_proxy": 5.123,
+     "si": 53.039,
+     "ti": 3.186,
+     "yavg": 217.242,
+     "sat": 2.946,
+     "blur_delta": 0.007
+    }
+   },
+   "footage": {
+    "blur": 6.122,
+    "blur_proxy": 6.171,
+    "blur_delta": 0.049,
+    "si": 73.375,
+    "ti": 9.0,
+    "yavg": 188.284,
+    "sat": 7.412
+   },
+   "hook": {
+    "ti_0_1.5s": 16.502,
+    "si_0_1.5s": 66.265,
+    "cuts_0_3s": 0
+   },
+   "audio": {
+    "lufs": -13.8,
+    "lra": 4.9,
+    "true_peak": -0.0,
+    "first_second": -16.5
+   },
+   "sheet": "reel-lab/runs/2026-10-05-chasing-greatness/sheets/REAL-athlete_cut_v3-framed.png"
+  },
+  {
+   "reel": "REAL-athlete_cut_v3-framed_boltaudio",
+   "file": "2026-10-05-chasing-greatness/pagani/preview/REAL-athlete_cut_v3-framed_boltaudio_1080x1920_30fps.mp4",
+   "frames": 360,
+   "duration": 12.0,
+   "mbps": 2.84,
+   "cuts": [
+    195
+   ],
+   "sections": {
+    "basketball": {
+     "blur": 7.263,
+     "blur_proxy": 7.319,
+     "si": 70.368,
+     "ti": 16.336,
+     "yavg": 192.79,
+     "sat": 3.877,
+     "blur_delta": 0.056
+    },
+    "tennis": {
+     "blur": 4.859,
+     "blur_proxy": 4.931,
+     "si": 79.773,
+     "ti": 5.004,
+     "yavg": 192.887,
+     "sat": 9.424,
+     "blur_delta": 0.072
+    },
+    "sprint": {
+     "blur": 6.243,
+     "blur_proxy": 6.248,
+     "si": 69.983,
+     "ti": 5.66,
+     "yavg": 179.175,
+     "sat": 8.934,
+     "blur_delta": 0.005
+    },
+    "freeze": {
+     "blur": 5.567,
+     "blur_proxy": 5.574,
+     "si": 54.833,
+     "ti": 5.051,
+     "yavg": 204.506,
+     "sat": 4.875,
+     "blur_delta": 0.007
+    },
+    "cards": {
+     "blur": 5.375,
+     "blur_proxy": 5.368,
+     "si": 85.431,
+     "ti": 1.022,
+     "yavg": 214.745,
+     "sat": 2.032,
+     "blur_delta": -0.007
+    },
+    "endcard": {
+     "blur": 5.116,
+     "blur_proxy": 5.119,
+     "si": 53.039,
+     "ti": 3.186,
+     "yavg": 217.242,
+     "sat": 2.946,
+     "blur_delta": 0.003
+    }
+   },
+   "footage": {
+    "blur": 6.122,
+    "blur_proxy": 6.166,
+    "blur_delta": 0.044,
+    "si": 73.375,
+    "ti": 9.0,
+    "yavg": 188.284,
+    "sat": 7.412
+   },
+   "hook": {
+    "ti_0_1.5s": 16.502,
+    "si_0_1.5s": 66.265,
+    "cuts_0_3s": 0
+   },
+   "audio": {
+    "lufs": -14.0,
+    "lra": 4.5,
+    "true_peak": -1.4,
+    "first_second": -15.5
+   },
+   "sheet": "reel-lab/runs/2026-10-05-chasing-greatness/sheets/REAL-athlete_cut_v3-framed_boltaudio.png"
+  },
+  {
+   "reel": "REAL-athlete_cut_v3-fullbleed",
+   "file": "2026-10-05-chasing-greatness/pagani/preview/REAL-athlete_cut_v3-fullbleed_1080x1920_30fps.mp4",
+   "frames": 360,
+   "duration": 12.0,
+   "mbps": 6.04,
+   "cuts": [
+    15,
+    17,
+    19,
+    21,
+    23,
+    27,
+    30,
+    32,
+    34,
+    36,
+    40,
+    43,
+    45,
+    48,
+    53,
+    55,
+    60,
+    90,
+    105,
+    116,
+    120,
+    165,
+    195,
+    286
+   ],
+   "sections": {
+    "basketball": {
+     "blur": 12.995,
+     "blur_proxy": 13.007,
+     "si": 61.398,
+     "ti": 33.269,
+     "yavg": 112.879,
+     "sat": 11.58,
+     "blur_delta": 0.012
+    },
+    "tennis": {
+     "blur": 7.923,
+     "blur_proxy": 8.038,
+     "si": 61.323,
+     "ti": 9.806,
+     "yavg": 110.863,
+     "sat": 36.627,
+     "blur_delta": 0.115
+    },
+    "sprint": {
+     "blur": 10.716,
+     "blur_proxy": 10.869,
+     "si": 55.168,
+     "ti": 9.49,
+     "yavg": 116.669,
+     "sat": 24.214,
+     "blur_delta": 0.153
+    },
+    "freeze": {
+     "blur": 6.845,
+     "blur_proxy": 6.856,
+     "si": 48.626,
+     "ti": 4.93,
+     "yavg": 184.857,
+     "sat": 12.92,
+     "blur_delta": 0.011
+    },
+    "cards": {
+     "blur": 5.375,
+     "blur_proxy": 5.367,
+     "si": 85.431,
+     "ti": 1.022,
+     "yavg": 214.745,
+     "sat": 2.032,
+     "blur_delta": -0.008
+    },
+    "endcard": {
+     "blur": 5.549,
+     "blur_proxy": 5.545,
+     "si": 50.977,
+     "ti": 2.215,
+     "yavg": 212.504,
+     "sat": 5.061,
+     "blur_delta": -0.004
+    }
+   },
+   "footage": {
+    "blur": 10.545,
+    "blur_proxy": 10.638,
+    "blur_delta": 0.093,
+    "si": 59.296,
+    "ti": 17.522,
+    "yavg": 113.47,
+    "sat": 24.14
+   },
+   "hook": {
+    "ti_0_1.5s": 33.459,
+    "si_0_1.5s": 57.766,
+    "cuts_0_3s": 17
+   },
+   "audio": {
+    "lufs": -13.8,
+    "lra": 4.9,
+    "true_peak": -0.0,
+    "first_second": -16.5
+   },
+   "sheet": "reel-lab/runs/2026-10-05-chasing-greatness/sheets/REAL-athlete_cut_v3-fullbleed.png"
+  },
+  {
+   "reel": "REAL-athlete_cut_v3-fullbleed_boltaudio",
+   "file": "2026-10-05-chasing-greatness/pagani/preview/REAL-athlete_cut_v3-fullbleed_boltaudio_1080x1920_30fps.mp4",
+   "frames": 360,
+   "duration": 12.0,
+   "mbps": 6.04,
+   "cuts": [
+    15,
+    17,
+    19,
+    21,
+    23,
+    27,
+    30,
+    32,
+    34,
+    36,
+    40,
+    43,
+    45,
+    48,
+    53,
+    55,
+    60,
+    90,
+    105,
+    116,
+    120,
+    165,
+    195,
+    286
+   ],
+   "sections": {
+    "basketball": {
+     "blur": 12.995,
+     "blur_proxy": 12.992,
+     "si": 61.398,
+     "ti": 33.269,
+     "yavg": 112.879,
+     "sat": 11.58,
+     "blur_delta": -0.003
+    },
+    "tennis": {
+     "blur": 7.923,
+     "blur_proxy": 8.029,
+     "si": 61.323,
+     "ti": 9.806,
+     "yavg": 110.863,
+     "sat": 36.627,
+     "blur_delta": 0.106
+    },
+    "sprint": {
+     "blur": 10.716,
+     "blur_proxy": 10.869,
+     "si": 55.168,
+     "ti": 9.49,
+     "yavg": 116.669,
+     "sat": 24.214,
+     "blur_delta": 0.153
+    },
+    "freeze": {
+     "blur": 6.845,
+     "blur_proxy": 6.855,
+     "si": 48.626,
+     "ti": 4.93,
+     "yavg": 184.857,
+     "sat": 12.92,
+     "blur_delta": 0.01
+    },
+    "cards": {
+     "blur": 5.375,
+     "blur_proxy": 5.365,
+     "si": 85.431,
+     "ti": 1.022,
+     "yavg": 214.745,
+     "sat": 2.032,
+     "blur_delta": -0.01
+    },
+    "endcard": {
+     "blur": 5.549,
+     "blur_proxy": 5.542,
+     "si": 50.977,
+     "ti": 2.215,
+     "yavg": 212.504,
+     "sat": 5.061,
+     "blur_delta": -0.007
+    }
+   },
+   "footage": {
+    "blur": 10.545,
+    "blur_proxy": 10.63,
+    "blur_delta": 0.085,
+    "si": 59.296,
+    "ti": 17.522,
+    "yavg": 113.47,
+    "sat": 24.14
+   },
+   "hook": {
+    "ti_0_1.5s": 33.459,
+    "si_0_1.5s": 57.766,
+    "cuts_0_3s": 17
+   },
+   "audio": {
+    "lufs": -14.0,
+    "lra": 4.5,
+    "true_peak": -1.4,
+    "first_second": -15.5
+   },
+   "sheet": "reel-lab/runs/2026-10-05-chasing-greatness/sheets/REAL-athlete_cut_v3-fullbleed_boltaudio.png"
+  },
+  {
+   "reel": "REAL-athlete_cut_v4-fullbleed_whips",
+   "file": "2026-10-05-chasing-greatness/pagani/preview/REAL-athlete_cut_v4-fullbleed_whips_1080x1920_30fps.mp4",
+   "frames": 360,
+   "duration": 12.0,
+   "mbps": 8.34,
+   "cuts": [
+    15,
+    17,
+    19,
+    21,
+    23,
+    27,
+    29,
+    32,
+    34,
+    36,
+    40,
+    43,
+    48,
+    53,
+    55,
+    60,
+    105,
+    116,
+    165,
+    286
+   ],
+   "sections": {
+    "basketball": {
+     "blur": 13.162,
+     "blur_proxy": 13.092,
+     "si": 63.605,
+     "ti": 39.2,
+     "yavg": 112.803,
+     "sat": 11.29,
+     "blur_delta": -0.07
+    },
+    "tennis": {
+     "blur": 8.061,
+     "blur_proxy": 8.19,
+     "si": 62.485,
+     "ti": 16.057,
+     "yavg": 110.192,
+     "sat": 36.417,
+     "blur_delta": 0.129
+    },
+    "sprint": {
+     "blur": 10.659,
+     "blur_proxy": 10.818,
+     "si": 57.108,
+     "ti": 12.261,
+     "yavg": 116.366,
+     "sat": 24.066,
+     "blur_delta": 0.159
+    },
+    "freeze": {
+     "blur": 7.036,
+     "blur_proxy": 7.089,
+     "si": 51.623,
+     "ti": 6.875,
+     "yavg": 178.424,
+     "sat": 15.341,
+     "blur_delta": 0.053
+    },
+    "cards": {
+     "blur": 5.38,
+     "blur_proxy": 5.37,
+     "si": 85.444,
+     "ti": 1.011,
+     "yavg": 214.745,
+     "sat": 2.034,
+     "blur_delta": -0.01
+    },
+    "endcard": {
+     "blur": 5.521,
+     "blur_proxy": 5.532,
+     "si": 51.053,
+     "ti": 2.215,
+     "yavg": 212.5,
+     "sat": 5.065,
+     "blur_delta": 0.011
+    }
+   },
+   "footage": {
+    "blur": 10.627,
+    "blur_proxy": 10.7,
+    "blur_delta": 0.073,
+    "si": 61.066,
+    "ti": 22.506,
+    "yavg": 113.12,
+    "sat": 23.924
+   },
+   "hook": {
+    "ti_0_1.5s": 38.411,
+    "si_0_1.5s": 61.136,
+    "cuts_0_3s": 16
+   },
+   "audio": {
+    "lufs": -14.0,
+    "lra": 4.5,
+    "true_peak": -1.4,
+    "first_second": -15.8
+   },
+   "sheet": "reel-lab/runs/2026-10-05-chasing-greatness/sheets/REAL-athlete_cut_v4-fullbleed_whips.png"
+  }
+ ]
+}
