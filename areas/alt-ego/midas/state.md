@@ -22,3 +22,4 @@ ag | slug: context-from-jarviswikirawagentsmaybach2026-06-2
 - 2026-08-22 10:34 | [Context from areas/alt-ego/ferrari/2026-08-22-context-from-jarviswikirawagentsm | slug: context-from-areasalt-egoferrari2026-08-22-conte
 - 2026-08-24 10:40 | [Context from areas/alt-ego/ferrari/2026-08-24-context-from-areasalt-egoferrariq | slug: context-from-areasalt-egoferrari2026-08-24-conte
 2026-10-03 | friends-beta kit Mon 10-05 | mode: launch | platforms: instagram | top artifact: 3 DM variants + 7-day cadence | slug: areas/alt-ego/beta-launch/friends-kit
+2026-10-05 | Chasing Greatness reel (IG, friends beta) | mode: variant | platforms: instagram | top artifact: 360-frame beat sheet on a 120 BPM grid, title on F0, drop locked to F210 + caption A (tone line in caption, not on screen) + reply "chase" keyword CTA | slug: os/altego/reels/2026-10-05-chasing-greatness/midas
