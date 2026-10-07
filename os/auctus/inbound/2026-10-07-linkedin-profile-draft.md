@@ -1,6 +1,6 @@
 # LinkedIn profile: the page every post sends people to (draft)
 
-**Status:** draft by TORQUE, 2026-10-07. Kenneth edits his profile by hand; nothing here touches LinkedIn. OUTCRY reviews the headline before it changes, because the same profile carries S&T recruiting.
+**Status:** draft by TORQUE, 2026-10-07. Kenneth edits his profile by hand; nothing here touches LinkedIn. Headline and About were reviewed by OUTCRY (the same profile carries S&T recruiting); its edits are applied below. Never add "recruiting for S&T" anywhere on the profile, because it tells title owners you're leaving.
 
 **Why now:** the 6 Bottleneck posts start 10-08. The path is post → profile visit → DM or booking. A title-agency owner who clicks through and sees a student/recruiting profile with no offer is lost at that step, and the inbound layer can't see the loss.
 
@@ -9,18 +9,15 @@
 - Credibility comes from the specific vertical numbers, not from a title.
 - One profile has to serve two readers: a 45-60-year-old NJ title or mortgage owner, and an S&T recruiter. Both of them reward the same thing: someone who can say exactly what they work on.
 
-## Headline (220 characters max). Pick one
+## Headline (FINAL: OUTCRY verdict, 2026-10-07)
 
-**A: business-led, recruiting-safe (recommended)**
-> Founder, Auctus Systems & Ops: AI for NJ/NY title and mortgage closing desks | Writing The Bottleneck: Real Estate | Math Finance, Seton Hall
+> Mathematical Finance, Seton Hall '29 | Co-VP, Hall Street Fund | Founder, Auctus Systems & Ops: AI ops for NJ/NY title & mortgage firms | Writing The Bottleneck: Real Estate
 
-**B: recruiting-led**
-> Mathematical Finance, Seton Hall '29 | Founder, Auctus Systems & Ops (AI ops for NJ title & mortgage firms) | The Bottleneck newsletter
+173 characters. OUTCRY vetoed A (business-led) and C (problem-led) because neither carries a markets signal, and S&T contacts see the headline on invites and DMs. Verdict file: `os/career/routed/2026-10-07-linkedin-headline-verdict.md`.
 
-**C: problem-led**
-> I find the hours a closing desk loses to chasing payoffs, documents and status calls, and build the fix | Founder, Auctus Systems & Ops | Seton Hall
+**What Auctus loses:** in a truncated feed (~60 characters) the post shows the school, not the vertical. The posts themselves and the About section's first line carry the vertical, which covers most of that. Kenneth can overrule it.
 
-A puts the vertical in the first 60 characters, which is what shows next to a post and a comment. B is the safer pick if OUTCRY judges that recruiters skim for school first. C reads best to an owner but tells a recruiter the least.
+**Before you edit:** screenshot the current headline so the change can be reverted.
 
 ## About (first 3 lines show before "see more")
 
@@ -28,7 +25,7 @@ A puts the vertical in the first 60 characters, which is what shows next to a po
 >
 > Each week I write The Bottleneck: Real Estate, one sourced number about where that time goes. Through Auctus Systems & Ops I measure it inside a firm and build the fix: a one-week, $2,500 diagnostic, credited to the build, and it starts with a free 20-minute call.
 >
-> I'm also studying Mathematical Finance at Seton Hall. If you run a closing desk and want to know whether AI fits it, book the call below. If it doesn't fit, I'll say so.
+> I study Mathematical Finance at Seton Hall and co-lead the Hall Street Fund, our student investment fund. If you run a closing desk and want to know whether AI fits it, book the call below. If it doesn't fit, I'll say so.
 
 (The 59 steps come from Bottleneck issue 02: NAR's items 121-179.)
 
