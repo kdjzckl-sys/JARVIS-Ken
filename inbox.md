@@ -287,3 +287,5 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-10-06 12:54] pirate ran — JARVIS/wiki/raw/agents/pirate/2026-10-06-the-sec-door-reopens-and-the-nj-wealth-vein.md (turns=6, cost=$7.561)
 [2026-10-06 13:00] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-10-06-markets-midday.md (turns=18, cost=$1.3247)
 [2026-10-06 16:13] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-10-06-markets-preclose.md (turns=21, cost=$1.5312)
+[2026-10-06 19:41] kenny ran — areas\personal\kenny\podcast-brief.md (turns=9, cost=$0.6447)
+- [2026-10-06 20:20] feed-puller dropped 5 new clipping(s) into the triage queue

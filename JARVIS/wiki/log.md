@@ -4,6 +4,12 @@ Chronological, append-only. Ingests, syntheses-filed-back-from-query, and lint p
 
 Entry format — keep the `## [YYYY-MM-DD] <action> | <subject>` prefix consistent so the log stays grep-able: `grep "^## \[" log.md | tail -10`.
 
+## [2026-10-06] skip | Sharing AI progress in mathematics
+
+- Clipper captured title and URL only — article body absent, sole text content is the word "Comments."
+- No claims extractable; ingesting would create an empty shell source page.
+- Action: raw file stays in `raw/web/`; re-clip with content if needed.
+
 ## [2026-10-02] ingest | LLM-based Agentic Reasoning Frameworks: A Survey from Methods to Scenarios (arXiv:2508.17692)
 
 - New source page: `pages/sources/2026-10-02-llm-based-agentic-reasoning-frameworks-a-survey-from-methods.md` — arXiv:2508.17692v2; unified formal language for three-level taxonomy of LLM-based agentic reasoning frameworks (single-agent / tool-based / multi-agent); reviews scientific discovery, healthcare, software engineering, society, economics, general-purpose application scenarios; compares evaluation strategies per category; abstract only; paper #156 in JARVIS multi-agent cluster; Auctus delivery surface #82
