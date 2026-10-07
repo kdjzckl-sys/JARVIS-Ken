@@ -6,13 +6,13 @@ entry: known
 role: QIS (Exotic Derivatives) Trader @ Morgan Stanley
 firm: Morgan Stanley
 how_met: cold
-how_kenneth_knows: "LinkedIn DM thread; Adeel messaged Kenneth 2026-10-06 and a networking call is booked for 2026-10-07 (Kenneth, via coordinator)."
+how_kenneth_knows: "LinkedIn DM thread; Adeel messaged Kenneth 2026-10-06 and a networking call was booked for 2026-10-07, then MOVED to Fri 2026-10-09 15:30 ET (Kenneth, 2026-10-07)."
 status: active
 sourced: 2026-10-07
 first_touch: ""                   # earlier LinkedIn exchange exists but is not on file; fill from the thread
 planned_first_touch: ""
-last_touch: 2026-10-07
-next_touch: 2026-10-08            # 24-hour thank-you, draft in os/career/calls/2026-10-07-adeel-quraish.md §6
+last_touch: 2026-10-06
+next_touch: 2026-10-09            # the call, 15:30 ET (moved from 10-07). Thank-you due 2026-10-10, draft in os/career/calls/2026-10-07-adeel-quraish.md §6
 priority: high
 pirate_overlap: false
 source: kenneth
@@ -62,10 +62,11 @@ the browser-use harness crashed on launch twice.
 - 2026-10-01 — Surfaced in a LinkedIn "people you may know"-style digest to Kenneth's SHU inbox.
 - 2026-10-06 — Adeel messaged Kenneth on LinkedIn (digest email; message body not on file).
 - 2026-10-07 — Networking call (booked). Prep: `os/career/calls/2026-10-07-adeel-quraish.md`. Entered into CRM by extro. Nothing sent.
+- 2026-10-07 — Call did NOT happen; moved to Fri 2026-10-09 15:30 ET (Kenneth). Same prep doc.
 
 ## Notes
 
-- **The thank-you is due by 2026-10-08**, LinkedIn, same thread. Draft with one slot only Kenneth can
+- **The thank-you is due by 2026-10-10** (24h after the moved 10-09 call), LinkedIn, same thread. Draft with one slot only Kenneth can
   fill (the specific thing Adeel said) is in the call doc §6. Do not send it with the slot empty.
 - After the call, record: school, seniority, the one piece of advice, any name he offered. Those land
   here with `source: kenneth` and the UNVERIFIED list above shrinks.

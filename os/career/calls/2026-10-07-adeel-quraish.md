@@ -6,7 +6,7 @@ crm: areas/network/contacts/adeel-quraish.md
 firm: Morgan Stanley
 lane: s-and-t
 prepared_by: extro
-call_time: UNKNOWN (no calendar event, no email; booked in a LinkedIn DM thread JARVIS cannot read)
+call_time: 2026-10-09 15:30 ET, Fri (moved from 2026-10-07 per Kenneth; filename keeps the original date)
 ---
 
 # Call prep: Adeel Quraish, Morgan Stanley (2026-10-07)
@@ -15,7 +15,9 @@ call_time: UNKNOWN (no calendar event, no email; booked in a LinkedIn DM thread 
 
 - **Spelling is "Quraish"**, not Quraishi / Qureshi. That is how LinkedIn renders his name in two
   separate system emails to your SHU inbox. Say "Adeel" on the call and you never have to pronounce it.
-- **Call time: NOT FOUND.** Nothing on Google Calendar for today except MATH1511 (11:00 to 12:15) and
+- **MOVED: the call is Fri 2026-10-09, 15:30 ET** (Kenneth, 2026-10-07). Friday's calendar is clear after
+  MATH1511 (11:00 to 12:15). Still confirm timezone and who dials whom in the LinkedIn thread.
+- *(Original note, 10-07:)* **Call time: NOT FOUND.** Nothing on Google Calendar for today except MATH1511 (11:00 to 12:15) and
   PHYS1001 (14:00 to 15:15). Nothing in Gmail (astanwa@) or SHU Outlook except LinkedIn notifications.
   The booking lives in your LinkedIn DM thread with him. **Open that thread before anything else and
   confirm time, timezone, and who dials whom.** If it collides with a class, you already know which one.
@@ -171,7 +173,7 @@ first. Do not stretch the claim past it.
 ## 6. Thank-you follow-up (DRAFT, not sent)
 
 **Channel:** LinkedIn, in the same thread he opened. **Send within 24 hours of the call** (by the same
-time tomorrow, 2026-10-08). **One slot only you can fill:** the specific thing he said. Do not send it
+time the next day, 2026-10-10, since the call moved to 10-09). **One slot only you can fill:** the specific thing he said. Do not send it
 with the slot empty, and do not invent one.
 
 > Hey Adeel,
@@ -200,7 +202,7 @@ closer than 4 weeks apart.
 1. Tell extro what he said: school, seniority, the specific advice, any name he gave you. It goes
    into `areas/network/contacts/adeel-quraish.md` under Touchpoints, and the UNVERIFIED rows above
    flip to `source: kenneth`.
-2. Fill the slot in §6 and send by 2026-10-08.
+2. Fill the slot in §6 and send by 2026-10-10.
 3. If he named a person, do not message them until he has confirmed the intro.
 
 Sources:
