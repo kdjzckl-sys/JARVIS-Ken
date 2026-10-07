@@ -30,6 +30,10 @@ import sys
 
 import figures
 
+# The booking link + CTA copy + analytics tag live in ONE place (bin/auctus/booking.py).
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent / "auctus"))
+import booking  # noqa: E402
+
 HERE = pathlib.Path(__file__).resolve().parent
 BODIES = HERE / "bodies"
 SITE = pathlib.Path(r"C:\Users\lionelke\Downloads\Auctus Website New")
@@ -49,7 +53,7 @@ SERIES = "The Bottleneck"
 # per file in newsletter/img/manifest.json -- the images are cited to the same
 # standard as the numbers. bin/newsletter/images.py refreshes them.
 IMG = "img"
-CALENDLY = "https://calendly.com/kenneth-lionel73/strategy-call"
+# Booking link: see bin/auctus/booking.py (free 20-min call, ratified 2026-10-07).
 
 # ---------------------------------------------------------------------------
 # The run. `date` is the Tuesday it sends; it must BE a Tuesday (asserted below).
@@ -168,7 +172,7 @@ def short_date(iso):
     return f"{x.day} {MONTHS[x.month - 1][:3]} {x.year}"
 
 
-def nav(current_is_hub):
+def nav(current_is_hub, campaign):
     hub = ' aria-current="page"' if current_is_hub else ""
     return f"""<nav class="top">
   <div class="wrap">
@@ -181,7 +185,7 @@ def nav(current_is_hub):
       <a href="/insights/">Insights</a>
       <a class="pill" href="/newsletter/"{hub}>Newsletter</a>
     </div>
-    <a href="{CALENDLY}" target="_blank" rel="noopener noreferrer" class="cta">Find your bottleneck &rarr;</a>
+    <a href="{booking.book(campaign, content="nav")}" target="_blank" rel="noopener noreferrer" class="cta">{booking.CTA_NAV}</a>
   </div>
 </nav>"""
 
@@ -347,11 +351,12 @@ def render_issue(iss, published, prev_iss, next_pub):
 <script type="application/ld+json">
 {json.dumps(ld, indent=2)}
 </script>
+{booking.ANALYTICS}
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 
-{nav(False)}
+{nav(False, 'nl-' + iss['slug'])}
 
 <header class="art-head" id="main">
   <div class="wrap">
@@ -378,9 +383,9 @@ def render_issue(iss, published, prev_iss, next_pub):
 <section class="art-cta">
   <div class="wrap">
     <h2>Or have it <em>measured.</em></h2>
-    <p>The issues give you the thinking. The diagnostic gives you the ranked list for your own operation: one week, fixed fee, $2,500, credited against the build if you go forward. If the top item isn't worth more than the fee, I'll tell you that and we stop there.</p>
+    <p>The issues give you the thinking. A free 20-minute call tells you whether your operation has something worth fixing. If it does, the diagnostic measures it: one week, fixed fee, $2,500, credited against the build if you go forward. If it doesn't, I'll say so on the call.</p>
     <div class="actions">
-      <a href="{CALENDLY}" target="_blank" rel="noopener noreferrer" class="cta">Find your bottleneck &rarr;</a>
+      <a href="{booking.book('nl-' + iss['slug'], content="end")}" target="_blank" rel="noopener noreferrer" class="cta">{booking.CTA_BODY}</a>
       {issue_nav}
     </div>
   </div>
@@ -480,11 +485,12 @@ def render_hub(pub, sched, preview_links=False):
 <script type="application/ld+json">
 {json.dumps(ld, indent=2)}
 </script>
+{booking.ANALYTICS}
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 
-{nav(True)}
+{nav(True, 'nl-hub')}
 
 <header class="idx-head" id="main">
   <div class="wrap">
@@ -520,9 +526,9 @@ def render_hub(pub, sched, preview_links=False):
 <section class="art-cta">
   <div class="wrap">
     <h2>Or skip the reading and have it <em>measured.</em></h2>
-    <p>The issues give you the thinking. The diagnostic gives you the ranked list for your own operation: one week, fixed fee, $2,500, credited against the build if you go forward. If the top item isn't worth more than the fee, I'll tell you that and we stop there.</p>
+    <p>The issues give you the thinking. A free 20-minute call tells you whether your operation has something worth fixing. If it does, the diagnostic measures it: one week, fixed fee, $2,500, credited against the build if you go forward. If it doesn't, I'll say so on the call.</p>
     <div class="actions">
-      <a href="{CALENDLY}" target="_blank" rel="noopener noreferrer" class="cta">Find your bottleneck &rarr;</a>
+      <a href="{booking.book('nl-hub', content="end")}" target="_blank" rel="noopener noreferrer" class="cta">{booking.CTA_BODY}</a>
       <a href="/insights/" class="cta ghost">Longer writing</a>
     </div>
   </div>

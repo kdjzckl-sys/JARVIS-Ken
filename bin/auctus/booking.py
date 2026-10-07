@@ -1,0 +1,34 @@
+"""booking -- the ONE place the Auctus booking link lives.
+
+Every page builder (bin/newsletter/build.py, the closing-leak calculator, the
+site patch in os/auctus/inbound/site-patch/) asks this module for the link, so
+when the free-call Calendly event exists, the swap is one line: BOOK_BASE.
+
+Ratified 2026-10-07: the free 20-min call is the front door; the $2,500
+Diagnostic is sold on it (os/auctus/2026-10-07-free-call-and-reminders.md).
+
+Every link carries UTM so a booking can be traced to the page and the spot on
+the page it came from (os/auctus/inbound/ reads utm_campaign as the asset id).
+"""
+from urllib.parse import urlencode
+
+# Swap to the "Where AI fits: 20 min" event slug once it exists in Calendly.
+BOOK_BASE = "https://calendly.com/kenneth-lionel73/strategy-call"
+
+CTA_NAV = "Free 20-min call &rarr;"
+CTA_BODY = "Book a free 20-minute call &rarr;"
+
+# Vercel Web Analytics: cookieless, no consent banner needed. Only reports once
+# Web Analytics is switched on for the project in the Vercel dashboard.
+ANALYTICS = '<script defer src="/_vercel/insights/script.js"></script>'
+
+
+def book(campaign: str, medium: str = "cta", content: str | None = None) -> str:
+    q = {"utm_source": "site", "utm_medium": medium, "utm_campaign": campaign}
+    if content:
+        q["utm_content"] = content
+    return f"{BOOK_BASE}?{urlencode(q)}".replace("&", "&amp;")
+
+
+if __name__ == "__main__":
+    print(book("site-home", content="hero"))

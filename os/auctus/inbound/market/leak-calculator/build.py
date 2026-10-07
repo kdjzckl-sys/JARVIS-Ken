@@ -20,8 +20,9 @@ from pathlib import Path
 SITE = Path(r"C:\Users\lionelke\Downloads\Auctus Website New")
 TEMPLATE = SITE / "insights" / "response-time.html"
 OUT = Path(__file__).resolve().parent / "closing-leak.html"
-BOOK = ("https://calendly.com/kenneth-lionel73/strategy-call"
-        "?utm_source=site&utm_medium=calculator&utm_campaign=site-closing-leak")
+sys.path.insert(0, str(Path(__file__).resolve().parents[5] / "bin" / "auctus"))
+import booking  # noqa: E402  the one place the booking link lives
+BOOK = booking.book("site-closing-leak", medium="calculator")
 
 TITLE = "The closing-leak calculator"
 DESC = ("Price the staff hours your closing desk spends chasing documents, payoffs and status "
@@ -136,8 +137,10 @@ def main() -> int:
     old_desc = re.search(r'name="description" content="([^"]+)"', head).group(1)
     head = head.replace(old_title, TITLE).replace(old_desc, DESC)
     head = head.replace('content="article"', 'content="website"')
-    nav = nav.replace('href="https://calendly.com/kenneth-lionel73/strategy-call"', f'href="{BOOK}"')
-    nav = nav.replace("Find your bottleneck &rarr;", "Free 20-min call &rarr;")
+    nav = re.sub(r'href="https://calendly\.com/[^"]*"', f'href="{BOOK}"', nav, count=1)
+    nav = nav.replace("Find your bottleneck &rarr;", booking.CTA_NAV)
+    if booking.ANALYTICS not in head:
+        head = head.replace("</head>", booking.ANALYTICS + "\n</head>", 1)
     page = head + "<body>" + nav + BODY.replace("__BOOK__", BOOK) + "\n" + footer
     OUT.write_text(page, encoding="utf-8")
     print(OUT)

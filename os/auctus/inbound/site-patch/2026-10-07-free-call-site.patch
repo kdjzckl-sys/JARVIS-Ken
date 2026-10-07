@@ -1,0 +1,717 @@
+diff --git a/index.html b/index.html
+index 3ccba5a..26a89aa 100644
+--- a/index.html
++++ b/index.html
+@@ -1277,6 +1277,7 @@
+   }
+   .price-note { margin-top: 30px; color: var(--cream-dim); font-size: 14.5px; line-height: 1.75; max-width: 680px; }
+ </style>
++<script defer src="/_vercel/insights/script.js"></script>
+ </head>
+ <body>
+ <a class="skip-link" href="#principal">Skip to content</a>
+@@ -1297,7 +1298,7 @@
+       <a class="login" href="/portal">Client login</a>
+     </div>
+     <div class="navactions">
+-      <a href="https://calendly.com/kenneth-lionel73/strategy-call" target="_blank" rel="noopener noreferrer" class="cta">Find your bottleneck &rarr;</a>
++      <a href="https://calendly.com/kenneth-lionel73/strategy-call?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=site-home&amp;utm_content=nav" target="_blank" rel="noopener noreferrer" class="cta">Free 20-min call &rarr;</a>
+       <button class="navtoggle" id="navtoggle" aria-expanded="false" aria-controls="navlinks" aria-label="Toggle navigation menu"><span class="m">Menu</span><span class="x">Close</span></button>
+     </div>
+   </div>
+@@ -1315,7 +1316,7 @@
+       We design, build, and operate the systems that turn ambitious firms into predictable ones &mdash; pipelines that fill themselves, operations that run without their founders, and intelligence that surfaces opportunities before competitors see them.
+     </p>
+     <div class="hero-actions reveal d3">
+-      <a href="https://calendly.com/kenneth-lionel73/strategy-call" target="_blank" rel="noopener noreferrer" class="cta">Find your bottleneck &rarr;</a>
++      <a href="https://calendly.com/kenneth-lionel73/strategy-call?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=site-home&amp;utm_content=hero" target="_blank" rel="noopener noreferrer" class="cta">Book a free 20-minute call &rarr;</a>
+       <a href="#principal" class="cta ghost">Who you'd be hiring</a>
+     </div>
+ 
+@@ -1782,7 +1783,7 @@
+     <div class="how-head reveal">
+       <span class="eyebrow">Pricing</span>
+       <h2 style="margin-top:22px;">What it costs <em>to start.</em></h2>
+-      <p class="blurb">Price it against one deal. A closed transaction on a $500,000 sale puts somewhere around $4,000&ndash;$6,000 in the house; a single retained client at most professional-services firms is worth more than that. The diagnostic costs less than one, and if we build, it comes back to you. That's the whole pricing argument &mdash; which is why the number is on the page instead of behind a call.</p>
++      <p class="blurb">Price it against one deal. A closed transaction on a $500,000 sale puts somewhere around $4,000&ndash;$6,000 in the house; a single retained client at most professional-services firms is worth more than that. The diagnostic costs less than one, and if we build, it comes back to you. That's the whole pricing argument &mdash; which is why the number is on the page, not held back for the call.</p>
+     </div>
+ 
+     <div class="modules-grid" style="margin-top:38px;">
+@@ -1792,6 +1793,7 @@
+         <div class="price">$2,500</div>
+         <p class="one-liner">One week &middot; fixed fee &middot; credited to the build.</p>
+         <p class="desc">I map where your revenue actually comes from and where it dies &mdash; pipeline, conversion, operations &mdash; and hand back an executable blueprint with the upside quantified. For real estate engagements, that includes running the intelligence pipeline live against your county. Credited in full against a build started within 30 days.</p>
++        <p class="desc"><a href="https://calendly.com/kenneth-lionel73/strategy-call?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=site-home&amp;utm_content=pricing" target="_blank" rel="noopener noreferrer">Start with a free call &rarr;</a> Most diagnostics start from a 20-minute call. If there's nothing worth fixing, I'll say so.</p>
+       </div>
+       <div class="module-card reveal d1">
+         <span class="mn">02</span>
+@@ -1898,9 +1900,13 @@
+   <div class="wrap">
+     <div>
+       <div class="eyebrow reveal" style="margin-bottom:28px;">Begin an engagement</div>
+-      <h2 class="reveal d1">Most engagements begin with a <em>diagnostic.</em></h2>
++      <h2 class="reveal d1">Most engagements begin with a <em>free 20-minute call.</em></h2>
+     </div>
+     <div class="cta-meta reveal d2">
++      <div>
++        <span class="label">First call</span>
++        <span class="val">20 minutes &middot; free &middot; one workflow, in numbers</span>
++      </div>
+       <div>
+         <span class="label">Diagnostic engagement</span>
+         <span class="val">One week &middot; $2,500 fixed &middot; credited to the build</span>
+@@ -1923,7 +1929,7 @@
+       </div>
+     </div>
+     <div class="actions reveal d3">
+-      <a href="https://calendly.com/kenneth-lionel73/strategy-call" target="_blank" rel="noopener noreferrer" class="cta">Find your bottleneck &rarr;</a>
++      <a href="https://calendly.com/kenneth-lionel73/strategy-call?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=site-home&amp;utm_content=contact" target="_blank" rel="noopener noreferrer" class="cta">Book a free 20-minute call &rarr;</a>
+       <a href="mailto:auctussystemsandops@gmail.com?subject=Initial%20conversation" class="cta ghost">Email instead</a>
+     </div>
+   </div>
+diff --git a/insights/closing-leak.html b/insights/closing-leak.html
+new file mode 100644
+index 0000000..f53afd4
+--- /dev/null
++++ b/insights/closing-leak.html
+@@ -0,0 +1,164 @@
++<!doctype html>
++<html lang="en">
++<head>
++<meta charset="utf-8" />
++<meta name="viewport" content="width=device-width, initial-scale=1" />
++<title>The closing-leak calculator | Auctus Systems &amp; Ops</title>
++<meta name="description" content="Price the staff hours your closing desk spends chasing documents, payoffs and status updates. Runs in your browser; nothing is sent anywhere." />
++<link rel="canonical" href="https://auctussystemsops.com/insights/closing-leak" />
++<meta name="robots" content="index, follow" />
++<meta name="theme-color" content="#0d0d0b" />
++<meta name="color-scheme" content="dark" />
++<meta name="author" content="Kenneth Lionel" />
++
++<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d0d0b'/%3E%3Cg fill='%2316b36a'%3E%3Crect x='17' y='38' width='8' height='12' rx='2'/%3E%3Crect x='28' y='28' width='8' height='22' rx='2'/%3E%3Crect x='39' y='16' width='8' height='34' rx='2'/%3E%3C/g%3E%3C/svg%3E" />
++
++<meta property="og:type" content="website" />
++<meta property="og:site_name" content="Auctus Systems &amp; Ops" />
++<meta property="og:title" content="The closing-leak calculator" />
++<meta property="og:description" content="Price the staff hours your closing desk spends chasing documents, payoffs and status updates. Runs in your browser; nothing is sent anywhere." />
++<meta property="og:url" content="https://auctussystemsops.com/insights/closing-leak" />
++<meta property="og:image" content="https://auctussystemsops.com/og-image.png" />
++<meta property="og:image:width" content="1200" />
++<meta property="og:image:height" content="630" />
++<meta property="og:image:alt" content="Auctus Systems &amp; Ops" />
++<meta name="twitter:card" content="summary_large_image" />
++<meta name="twitter:title" content="The closing-leak calculator" />
++<meta name="twitter:description" content="Price the staff hours your closing desk spends chasing documents, payoffs and status updates. Runs in your browser; nothing is sent anywhere." />
++<meta name="twitter:image" content="https://auctussystemsops.com/og-image.png" />
++
++<link rel="preconnect" href="https://fonts.googleapis.com">
++<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
++<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,400..600,50;1,9..144,400..600,50&family=Instrument+Sans:ital,wght@0,400;0,500;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
++<link rel="stylesheet" href="/article.css">
++
++<script defer src="/_vercel/insights/script.js"></script>
++</head>
++<body>
++<a class="skip-link" href="#main">Skip to content</a>
++
++<nav class="top">
++  <div class="wrap">
++    <a href="/" aria-label="Auctus Systems and Ops â€” home"><img class="brand-logo" src="/logo.svg" width="339" height="154" decoding="async" alt="Auctus Systems &amp; Ops"></a>
++    <div class="navlinks">
++      <a href="/#services">Services</a>
++      <a href="/#how">How it works</a>
++      <a href="/#pricing">Pricing</a>
++      <a href="/#principal">Operator</a>
++      <a href="/insights/" aria-current="page">Insights</a>
++      <a class="pill" href="/newsletter/">Newsletter</a>
++    </div>
++    <a href="https://calendly.com/kenneth-lionel73/strategy-call?utm_source=site&amp;utm_medium=calculator&amp;utm_campaign=site-closing-leak" target="_blank" rel="noopener noreferrer" class="cta">Free 20-min call &rarr;</a>
++  </div>
++</nav>
++
++
++<header class="art-head" id="main">
++  <div class="wrap">
++    <div class="meta">
++      <span class="eyebrow">Calculator</span>
++      <span class="label">Title &amp; settlement</span>
++      <span class="label">2 min</span>
++    </div>
++    <h1>What is the chasing <em>costing</em> you?</h1>
++    <p class="standfirst">Every closing has hours in it that aren't closing work: following up on payoff letters, lender conditions, missing signatures, the third "any update?" call. Put in your own numbers. The math runs in your browser and nothing you type leaves this page.</p>
++  </div>
++</header>
++
++<div class="wrap">
++<article class="body">
++
++<form class="leak" id="leak" onsubmit="return false" aria-describedby="leak-note">
++  <p class="leak-note" id="leak-note">The numbers below are an example. Replace them with yours.</p>
++  <label>Closings per month
++    <input type="number" id="files" min="0" step="1" value="40" inputmode="numeric"></label>
++  <label>Staff hours spent chasing, per file
++    <span class="hint">payoffs, lender conditions, docs, status calls</span>
++    <input type="number" id="hrs" min="0" step="0.25" value="3" inputmode="decimal"></label>
++  <label>Loaded cost of that staff hour ($)
++    <span class="hint">wage plus taxes and benefits</span>
++    <input type="number" id="rate" min="0" step="1" value="35" inputmode="decimal"></label>
++  <label>Share of closings that slip their scheduled date (%)
++    <input type="number" id="slip" min="0" max="100" step="1" value="10" inputmode="numeric"></label>
++</form>
++
++<div class="leak-out" aria-live="polite">
++  <div><span class="k">Hours a month spent chasing</span><span class="v" id="o-hours">-</span></div>
++  <div><span class="k">What those hours cost a month</span><span class="v" id="o-month">-</span></div>
++  <div><span class="k">A year</span><span class="v big" id="o-year">-</span></div>
++  <div><span class="k">Full-time people that equals</span><span class="v" id="o-fte">-</span></div>
++  <div><span class="k">Closings slipping a month</span><span class="v" id="o-slip">-</span></div>
++</div>
++
++<h2>What this number <em>is</em> and isn't</h2>
++<p>It's the cost of the chasing, not a promise about how much of it goes away. Some of it is removable: status updates nobody needs a person for, document requests that can go out the moment a file opens, conditions that can be tracked instead of remembered. Some of it isn't. Which part is which depends on how your desk actually runs, and that's what a Diagnostic measures.</p>
++<p>If the yearly figure is small, you probably don't need us, and that's a fine answer to get from a calculator.</p>
++
++</article>
++</div>
++
++<section class="art-cta">
++  <div class="wrap">
++    <h2>Want to know which hours are <em>removable</em>?</h2>
++    <p>Book a free 20-minute call. Bring this number. If there's nothing worth fixing, I'll say so.</p>
++    <div class="actions">
++      <a href="https://calendly.com/kenneth-lionel73/strategy-call?utm_source=site&amp;utm_medium=calculator&amp;utm_campaign=site-closing-leak" target="_blank" rel="noopener noreferrer" class="cta">Book a free 20-minute call &rarr;</a>
++      <a href="/insights/" class="cta ghost">More writing</a>
++    </div>
++  </div>
++</section>
++
++<style>
++.leak{display:grid;grid-template-columns:1fr 1fr;gap:18px 24px;margin:8px 0 28px}
++.leak-note{grid-column:1/-1;margin:0;color:var(--cream-faint,#8a8778);font-size:.9rem}
++.leak label{display:flex;flex-direction:column;gap:6px;font-size:.95rem;color:var(--cream,#ece7da)}
++.leak .hint{font-size:.8rem;color:var(--cream-faint,#8a8778)}
++.leak input{font:500 1.05rem 'JetBrains Mono',monospace;background:var(--ink-2,#15140f);color:var(--cream,#ece7da);
++  border:1px solid var(--rule,#2a2823);border-radius:8px;padding:10px 12px;min-height:44px;width:100%;box-sizing:border-box}
++.leak input:focus-visible{outline:2px solid var(--green,#16b36a);outline-offset:2px}
++.leak-out{border:1px solid var(--rule,#2a2823);border-radius:12px;background:var(--ink-2,#15140f);padding:8px 20px;margin-bottom:36px}
++.leak-out>div{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:12px 0;border-bottom:1px solid var(--rule,#2a2823)}
++.leak-out>div:last-child{border-bottom:0}
++.leak-out .k{color:var(--cream-dim,#b4b09f)}
++.leak-out .v{font:500 1.1rem 'JetBrains Mono',monospace;color:var(--cream,#ece7da);white-space:nowrap}
++.leak-out .v.big{font-size:1.6rem;color:var(--green,#16b36a)}
++@media (max-width:640px){.leak{grid-template-columns:1fr}.leak-out>div{flex-direction:column;gap:4px}}
++</style>
++<script>
++(function(){
++  var $=function(id){return document.getElementById(id)};
++  var usd=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0});
++  var num=new Intl.NumberFormat('en-US',{maximumFractionDigits:1});
++  function v(id){var x=parseFloat($(id).value);return isFinite(x)&&x>=0?x:0}
++  function run(){
++    var files=v('files'),hrs=v('hrs'),rate=v('rate'),slip=Math.min(v('slip'),100);
++    var hours=files*hrs,month=hours*rate;
++    $('o-hours').textContent=num.format(hours);
++    $('o-month').textContent=usd.format(month);
++    $('o-year').textContent=usd.format(month*12);
++    $('o-fte').textContent=num.format(hours/160);
++    $('o-slip').textContent=num.format(files*slip/100);
++  }
++  ['files','hrs','rate','slip'].forEach(function(id){$(id).addEventListener('input',run)});
++  run();
++})();
++</script>
++
++<footer>
++  <div class="wrap">
++    <img class="brand-logo brand-logo-foot" src="/logo.svg" width="339" height="154" loading="lazy" decoding="async" alt="Auctus Systems &amp; Ops">
++    <div class="fnav">
++      <a href="/#services">Services</a>
++      <a href="/#how">How it works</a>
++      <a href="/#pricing">Pricing</a>
++      <a href="/insights/">Insights</a>
++      <a href="/newsletter/">Newsletter</a>
++      <a href="/#contact">Contact</a>
++      <a href="/portal">Client login</a>
++    </div>
++    <div class="copy">&copy; Auctus Systems &amp; Ops / MMXXVI</div>
++  </div>
++</footer>
++
++</body>
++</html>
+diff --git a/insights/index.html b/insights/index.html
+index 9010743..7da4d06 100644
+--- a/insights/index.html
++++ b/insights/index.html
+@@ -45,6 +45,7 @@
+   ]
+ }
+ </script>
++<script defer src="/_vercel/insights/script.js"></script>
+ </head>
+ <body>
+ <a class="skip-link" href="#main">Skip to content</a>
+@@ -60,7 +61,7 @@
+       <a href="/insights/" aria-current="page">Insights</a>
+       <a class="pill" href="/newsletter/">Newsletter</a>
+     </div>
+-    <a href="https://calendly.com/kenneth-lionel73/strategy-call" target="_blank" rel="noopener noreferrer" class="cta">Find your bottleneck &rarr;</a>
++    <a href="https://calendly.com/kenneth-lionel73/strategy-call?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=site-insights&amp;utm_content=nav" target="_blank" rel="noopener noreferrer" class="cta">Free 20-min call &rarr;</a>
+   </div>
+ </nav>
+ 
+@@ -74,6 +75,14 @@
+ 
+ <div class="wrap">
+   <div class="idx-list">
++    <a class="idx-item" href="/insights/closing-leak">
++      <span class="when">07 Oct 2026<br>Calculator</span>
++      <span>
++        <h2>The closing-leak calculator.</h2>
++        <p>Put in your files a month and the hours each one spends on chasing: payoffs, documents, status calls. It prices the year at your own staff cost. Runs in your browser; nothing is sent anywhere.</p>
++      </span>
++    </a>
++
+     <a class="idx-item" href="/insights/response-time">
+       <span class="when">22 Aug 2026<br>Growth mechanics</span>
+       <span>
+diff --git a/insights/public-records-deal-flow.html b/insights/public-records-deal-flow.html
+index 039362c..d227ae8 100644
+--- a/insights/public-records-deal-flow.html
++++ b/insights/public-records-deal-flow.html
+@@ -46,6 +46,7 @@
+   "isAccessibleForFree": true
+ }
+ </script>
++<script defer src="/_vercel/insights/script.js"></script>
+ </head>
+ <body>
+ <a class="skip-link" href="#main">Skip to content</a>
+@@ -61,7 +62,7 @@
+       <a href="/insights/" aria-current="page">Insights</a>
+       <a class="pill" href="/newsletter/">Newsletter</a>
+     </div>
+-    <a href="https://calendly.com/kenneth-lionel73/strategy-call" target="_blank" rel="noopener noreferrer" class="cta">Find your bottleneck &rarr;</a>
++    <a href="https://calendly.com/kenneth-lionel73/strategy-call?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=site-public-records-deal-flow&amp;utm_content=nav" target="_blank" rel="noopener noreferrer" class="cta">Free 20-min call &rarr;</a>
+   </div>
+ </nav>
+ 
+@@ -154,7 +155,7 @@
+     <h2>Or don't build it, and <em>rent the pipeline.</em></h2>
+     <p>Real estate deal intelligence is the flagship Auctus practice: sourcing, verification and ranked handoff, tuned to your acquisition criteria, across New Jersey and New York.</p>
+     <div class="actions">
+-      <a href="https://calendly.com/kenneth-lionel73/strategy-call" target="_blank" rel="noopener noreferrer" class="cta">Find your bottleneck &rarr;</a>
++      <a href="https://calendly.com/kenneth-lionel73/strategy-call?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=site-public-records-deal-flow&amp;utm_content=end" target="_blank" rel="noopener noreferrer" class="cta">Book a free 20-minute call &rarr;</a>
+       <a href="/#how" class="cta ghost">See how the pipeline works</a>
+     </div>
+   </div>
+diff --git a/insights/response-time.html b/insights/response-time.html
+index f0f337c..62e2169 100644
+--- a/insights/response-time.html
++++ b/insights/response-time.html
+@@ -46,6 +46,7 @@
+   "isAccessibleForFree": true
+ }
+ </script>
++<script defer src="/_vercel/insights/script.js"></script>
+ </head>
+ <body>
+ <a class="skip-link" href="#main">Skip to content</a>
+@@ -61,7 +62,7 @@
+       <a href="/insights/" aria-current="page">Insights</a>
+       <a class="pill" href="/newsletter/">Newsletter</a>
+     </div>
+-    <a href="https://calendly.com/kenneth-lionel73/strategy-call" target="_blank" rel="noopener noreferrer" class="cta">Find your bottleneck &rarr;</a>
++    <a href="https://calendly.com/kenneth-lionel73/strategy-call?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=site-response-time&amp;utm_content=nav" target="_blank" rel="noopener noreferrer" class="cta">Free 20-min call &rarr;</a>
+   </div>
+ </nav>
+ 
+@@ -187,7 +188,7 @@
+     <h2>Want the four numbers <em>measured</em> on your firm?</h2>
+     <p>That is roughly the first afternoon of a diagnostic. One week, fixed fee, and you get the instrumentation whether or not we work together afterwards.</p>
+     <div class="actions">
+-      <a href="https://calendly.com/kenneth-lionel73/strategy-call" target="_blank" rel="noopener noreferrer" class="cta">Find your bottleneck &rarr;</a>
++      <a href="https://calendly.com/kenneth-lionel73/strategy-call?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=site-response-time&amp;utm_content=end" target="_blank" rel="noopener noreferrer" class="cta">Book a free 20-minute call &rarr;</a>
+       <a href="/insights/" class="cta ghost">More writing</a>
+     </div>
+   </div>
+diff --git a/newsletter/index.html b/newsletter/index.html
+index a7be558..d8bd7ba 100644
+--- a/newsletter/index.html
++++ b/newsletter/index.html
+@@ -83,6 +83,7 @@
+   ]
+ }
+ </script>
++<script defer src="/_vercel/insights/script.js"></script>
+ </head>
+ <body>
+ <a class="skip-link" href="#main">Skip to content</a>
+@@ -98,7 +99,7 @@
+       <a href="/insights/">Insights</a>
+       <a class="pill" href="/newsletter/" aria-current="page">Newsletter</a>
+     </div>
+-    <a href="https://calendly.com/kenneth-lionel73/strategy-call" target="_blank" rel="noopener noreferrer" class="cta">Find your bottleneck &rarr;</a>
++    <a href="https://calendly.com/kenneth-lionel73/strategy-call?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=nl-hub&amp;utm_content=nav" target="_blank" rel="noopener noreferrer" class="cta">Free 20-min call &rarr;</a>
+   </div>
+ </nav>
+ 
+@@ -235,9 +236,9 @@
+ <section class="art-cta">
+   <div class="wrap">
+     <h2>Or skip the reading and have it <em>measured.</em></h2>
+-    <p>The issues give you the thinking. The diagnostic gives you the ranked list for your own operation: one week, fixed fee, $2,500, credited against the build if you go forward. If the top item isn't worth more than the fee, I'll tell you that and we stop there.</p>
++    <p>The issues give you the thinking. A free 20-minute call tells you whether your operation has something worth fixing. If it does, the diagnostic measures it: one week, fixed fee, $2,500, credited against the build if you go forward. If it doesn't, I'll say so on the call.</p>
+     <div class="actions">
+-      <a href="https://calendly.com/kenneth-lionel73/strategy-call" target="_blank" rel="noopener noreferrer" class="cta">Find your bottleneck &rarr;</a>
++      <a href="https://calendly.com/kenneth-lionel73/strategy-call?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=nl-hub&amp;utm_content=end" target="_blank" rel="noopener noreferrer" class="cta">Book a free 20-minute call &rarr;</a>
+       <a href="/insights/" class="cta ghost">Longer writing</a>
+     </div>
+   </div>
+diff --git a/newsletter/nineteen-days.html b/newsletter/nineteen-days.html
+index 500375b..c5fee77 100644
+--- a/newsletter/nineteen-days.html
++++ b/newsletter/nineteen-days.html
+@@ -58,6 +58,7 @@
+   "isAccessibleForFree": true
+ }
+ </script>
++<script defer src="/_vercel/insights/script.js"></script>
+ </head>
+ <body>
+ <a class="skip-link" href="#main">Skip to content</a>
+@@ -73,7 +74,7 @@
+       <a href="/insights/">Insights</a>
+       <a class="pill" href="/newsletter/">Newsletter</a>
+     </div>
+-    <a href="https://calendly.com/kenneth-lionel73/strategy-call" target="_blank" rel="noopener noreferrer" class="cta">Find your bottleneck &rarr;</a>
++    <a href="https://calendly.com/kenneth-lionel73/strategy-call?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=nl-nineteen-days&amp;utm_content=nav" target="_blank" rel="noopener noreferrer" class="cta">Free 20-min call &rarr;</a>
+   </div>
+ </nav>
+ 
+@@ -191,9 +192,9 @@
+ <section class="art-cta">
+   <div class="wrap">
+     <h2>Or have it <em>measured.</em></h2>
+-    <p>The issues give you the thinking. The diagnostic gives you the ranked list for your own operation: one week, fixed fee, $2,500, credited against the build if you go forward. If the top item isn't worth more than the fee, I'll tell you that and we stop there.</p>
++    <p>The issues give you the thinking. A free 20-minute call tells you whether your operation has something worth fixing. If it does, the diagnostic measures it: one week, fixed fee, $2,500, credited against the build if you go forward. If it doesn't, I'll say so on the call.</p>
+     <div class="actions">
+-      <a href="https://calendly.com/kenneth-lionel73/strategy-call" target="_blank" rel="noopener noreferrer" class="cta">Find your bottleneck &rarr;</a>
++      <a href="https://calendly.com/kenneth-lionel73/strategy-call?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=nl-nineteen-days&amp;utm_content=end" target="_blank" rel="noopener noreferrer" class="cta">Book a free 20-minute call &rarr;</a>
+       <a class="cta ghost" href="/newsletter/shadow-ai">&larr; Issue 05: Shadow AI</a>
+       <a class="cta ghost" href="/newsletter/">All issues</a>
+     </div>
+diff --git a/newsletter/shadow-ai.html b/newsletter/shadow-ai.html
+index 4caa77f..d474913 100644
+--- a/newsletter/shadow-ai.html
++++ b/newsletter/shadow-ai.html
+@@ -58,6 +58,7 @@
+   "isAccessibleForFree": true
+ }
+ </script>
++<script defer src="/_vercel/insights/script.js"></script>
+ </head>
+ <body>
+ <a class="skip-link" href="#main">Skip to content</a>
+@@ -73,7 +74,7 @@
+       <a href="/insights/">Insights</a>
+       <a class="pill" href="/newsletter/">Newsletter</a>
+     </div>
+-    <a href="https://calendly.com/kenneth-lionel73/strategy-call" target="_blank" rel="noopener noreferrer" class="cta">Find your bottleneck &rarr;</a>
++    <a href="https://calendly.com/kenneth-lionel73/strategy-call?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=nl-shadow-ai&amp;utm_content=nav" target="_blank" rel="noopener noreferrer" class="cta">Free 20-min call &rarr;</a>
+   </div>
+ </nav>
+ 
+@@ -173,9 +174,9 @@
+ <section class="art-cta">
+   <div class="wrap">
+     <h2>Or have it <em>measured.</em></h2>
+-    <p>The issues give you the thinking. The diagnostic gives you the ranked list for your own operation: one week, fixed fee, $2,500, credited against the build if you go forward. If the top item isn't worth more than the fee, I'll tell you that and we stop there.</p>
++    <p>The issues give you the thinking. A free 20-minute call tells you whether your operation has something worth fixing. If it does, the diagnostic measures it: one week, fixed fee, $2,500, credited against the build if you go forward. If it doesn't, I'll say so on the call.</p>
+     <div class="actions">
+-      <a href="https://calendly.com/kenneth-lionel73/strategy-call" target="_blank" rel="noopener noreferrer" class="cta">Find your bottleneck &rarr;</a>
++      <a href="https://calendly.com/kenneth-lionel73/strategy-call?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=nl-shadow-ai&amp;utm_content=end" target="_blank" rel="noopener noreferrer" class="cta">Book a free 20-minute call &rarr;</a>
+       <a class="cta ghost" href="/newsletter/the-fare-act-year">&larr; Issue 04: The FARE Act Year</a>
+       <a class="cta ghost" href="/newsletter/">All issues</a>
+       <a class="cta ghost" href="/newsletter/nineteen-days">Issue 06: Nineteen Days &rarr;</a>
+diff --git a/newsletter/the-12-percent.html b/newsletter/the-12-percent.html
+index b73b328..eb8b4bd 100644
+--- a/newsletter/the-12-percent.html
++++ b/newsletter/the-12-percent.html
+@@ -58,6 +58,7 @@
+   "isAccessibleForFree": true
+ }
+ </script>
++<script defer src="/_vercel/insights/script.js"></script>
+ </head>
+ <body>
+ <a class="skip-link" href="#main">Skip to content</a>
+@@ -73,7 +74,7 @@
+       <a href="/insights/">Insights</a>
+       <a class="pill" href="/newsletter/">Newsletter</a>
+     </div>
+-    <a href="https://calendly.com/kenneth-lionel73/strategy-call" target="_blank" rel="noopener noreferrer" class="cta">Find your bottleneck &rarr;</a>
++    <a href="https://calendly.com/kenneth-lionel73/strategy-call?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=nl-the-12-percent&amp;utm_content=nav" target="_blank" rel="noopener noreferrer" class="cta">Free 20-min call &rarr;</a>
+   </div>
+ </nav>
+ 
+@@ -191,9 +192,9 @@
+ <section class="art-cta">
+   <div class="wrap">
+     <h2>Or have it <em>measured.</em></h2>
+-    <p>The issues give you the thinking. The diagnostic gives you the ranked list for your own operation: one week, fixed fee, $2,500, credited against the build if you go forward. If the top item isn't worth more than the fee, I'll tell you that and we stop there.</p>
++    <p>The issues give you the thinking. A free 20-minute call tells you whether your operation has something worth fixing. If it does, the diagnostic measures it: one week, fixed fee, $2,500, credited against the build if you go forward. If it doesn't, I'll say so on the call.</p>
+     <div class="actions">
+-      <a href="https://calendly.com/kenneth-lionel73/strategy-call" target="_blank" rel="noopener noreferrer" class="cta">Find your bottleneck &rarr;</a>
++      <a href="https://calendly.com/kenneth-lionel73/strategy-call?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=nl-the-12-percent&amp;utm_content=end" target="_blank" rel="noopener noreferrer" class="cta">Book a free 20-minute call &rarr;</a>
+       <a class="cta ghost" href="/newsletter/">All issues</a>
+     </div>
+   </div>
+diff --git a/newsletter/the-179.html b/newsletter/the-179.html
+index 00b673b..a9eb160 100644
+--- a/newsletter/the-179.html
++++ b/newsletter/the-179.html
+@@ -58,6 +58,7 @@
+   "isAccessibleForFree": true
+ }
+ </script>
++<script defer src="/_vercel/insights/script.js"></script>
+ </head>
+ <body>
+ <a class="skip-link" href="#main">Skip to content</a>
+@@ -73,7 +74,7 @@
+       <a href="/insights/">Insights</a>
+       <a class="pill" href="/newsletter/">Newsletter</a>
+     </div>
+-    <a href="https://calendly.com/kenneth-lionel73/strategy-call" target="_blank" rel="noopener noreferrer" class="cta">Find your bottleneck &rarr;</a>
++    <a href="https://calendly.com/kenneth-lionel73/strategy-call?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=nl-the-179&amp;utm_content=nav" target="_blank" rel="noopener noreferrer" class="cta">Free 20-min call &rarr;</a>
+   </div>
+ </nav>
+ 
+@@ -196,9 +197,9 @@
+ <section class="art-cta">
+   <div class="wrap">
+     <h2>Or have it <em>measured.</em></h2>
+-    <p>The issues give you the thinking. The diagnostic gives you the ranked list for your own operation: one week, fixed fee, $2,500, credited against the build if you go forward. If the top item isn't worth more than the fee, I'll tell you that and we stop there.</p>
++    <p>The issues give you the thinking. A free 20-minute call tells you whether your operation has something worth fixing. If it does, the diagnostic measures it: one week, fixed fee, $2,500, credited against the build if you go forward. If it doesn't, I'll say so on the call.</p>
+     <div class="actions">
+-      <a href="https://calendly.com/kenneth-lionel73/strategy-call" target="_blank" rel="noopener noreferrer" class="cta">Find your bottleneck &rarr;</a>
++      <a href="https://calendly.com/kenneth-lionel73/strategy-call?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=nl-the-179&amp;utm_content=end" target="_blank" rel="noopener noreferrer" class="cta">Book a free 20-minute call &rarr;</a>
+       <a class="cta ghost" href="/newsletter/the-46-percent">&larr; Issue 01: The 46%</a>
+       <a class="cta ghost" href="/newsletter/">All issues</a>
+       <a class="cta ghost" href="/newsletter/the-filing-clock">Issue 03: The Filing Clock &rarr;</a>
+diff --git a/newsletter/the-275-million.html b/newsletter/the-275-million.html
+index 0fb2947..0455966 100644
+--- a/newsletter/the-275-million.html
++++ b/newsletter/the-275-million.html
+@@ -58,6 +58,7 @@
+   "isAccessibleForFree": true
+ }
+ </script>
++<script defer src="/_vercel/insights/script.js"></script>
+ </head>
+ <body>
+ <a class="skip-link" href="#main">Skip to content</a>
+@@ -73,7 +74,7 @@
+       <a href="/insights/">Insights</a>
+       <a class="pill" href="/newsletter/">Newsletter</a>
+     </div>
+-    <a href="https://calendly.com/kenneth-lionel73/strategy-call" target="_blank" rel="noopener noreferrer" class="cta">Find your bottleneck &rarr;</a>
++    <a href="https://calendly.com/kenneth-lionel73/strategy-call?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=nl-the-275-million&amp;utm_content=nav" target="_blank" rel="noopener noreferrer" class="cta">Free 20-min call &rarr;</a>
+   </div>
+ </nav>
+ 
+@@ -183,9 +184,9 @@
+ <section class="art-cta">
+   <div class="wrap">
+     <h2>Or have it <em>measured.</em></h2>
+-    <p>The issues give you the thinking. The diagnostic gives you the ranked list for your own operation: one week, fixed fee, $2,500, credited against the build if you go forward. If the top item isn't worth more than the fee, I'll tell you that and we stop there.</p>
++    <p>The issues give you the thinking. A free 20-minute call tells you whether your operation has something worth fixing. If it does, the diagnostic measures it: one week, fixed fee, $2,500, credited against the build if you go forward. If it doesn't, I'll say so on the call.</p>
+     <div class="actions">
+-      <a href="https://calendly.com/kenneth-lionel73/strategy-call" target="_blank" rel="noopener noreferrer" class="cta">Find your bottleneck &rarr;</a>
++      <a href="https://calendly.com/kenneth-lionel73/strategy-call?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=nl-the-275-million&amp;utm_content=end" target="_blank" rel="noopener noreferrer" class="cta">Book a free 20-minute call &rarr;</a>
+       <a class="cta ghost" href="/newsletter/nineteen-days">&larr; Issue 06: Nineteen Days</a>
+       <a class="cta ghost" href="/newsletter/">All issues</a>
+     </div>
+diff --git a/newsletter/the-46-percent.html b/newsletter/the-46-percent.html
+index 7253412..705ffe7 100644
+--- a/newsletter/the-46-percent.html
++++ b/newsletter/the-46-percent.html
+@@ -58,6 +58,7 @@
+   "isAccessibleForFree": true
+ }
+ </script>
++<script defer src="/_vercel/insights/script.js"></script>
+ </head>
+ <body>
+ <a class="skip-link" href="#main">Skip to content</a>
+@@ -73,7 +74,7 @@
+       <a href="/insights/">Insights</a>
+       <a class="pill" href="/newsletter/">Newsletter</a>
+     </div>
+-    <a href="https://calendly.com/kenneth-lionel73/strategy-call" target="_blank" rel="noopener noreferrer" class="cta">Find your bottleneck &rarr;</a>
++    <a href="https://calendly.com/kenneth-lionel73/strategy-call?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=nl-the-46-percent&amp;utm_content=nav" target="_blank" rel="noopener noreferrer" class="cta">Free 20-min call &rarr;</a>
+   </div>
+ </nav>
+ 
+@@ -228,9 +229,9 @@
+ <section class="art-cta">
+   <div class="wrap">
+     <h2>Or have it <em>measured.</em></h2>
+-    <p>The issues give you the thinking. The diagnostic gives you the ranked list for your own operation: one week, fixed fee, $2,500, credited against the build if you go forward. If the top item isn't worth more than the fee, I'll tell you that and we stop there.</p>
++    <p>The issues give you the thinking. A free 20-minute call tells you whether your operation has something worth fixing. If it does, the diagnostic measures it: one week, fixed fee, $2,500, credited against the build if you go forward. If it doesn't, I'll say so on the call.</p>
+     <div class="actions">
+-      <a href="https://calendly.com/kenneth-lionel73/strategy-call" target="_blank" rel="noopener noreferrer" class="cta">Find your bottleneck &rarr;</a>
++      <a href="https://calendly.com/kenneth-lionel73/strategy-call?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=nl-the-46-percent&amp;utm_content=end" target="_blank" rel="noopener noreferrer" class="cta">Book a free 20-minute call &rarr;</a>
+       <a class="cta ghost" href="/newsletter/">All issues</a>
+       <a class="cta ghost" href="/newsletter/the-179">Issue 02: The 179 &rarr;</a>
+     </div>
+diff --git a/newsletter/the-5-percent.html b/newsletter/the-5-percent.html
+index 7b8a180..584013b 100644
+--- a/newsletter/the-5-percent.html
++++ b/newsletter/the-5-percent.html
+@@ -58,6 +58,7 @@
+   "isAccessibleForFree": true
+ }
+ </script>
++<script defer src="/_vercel/insights/script.js"></script>
+ </head>
+ <body>
+ <a class="skip-link" href="#main">Skip to content</a>
+@@ -73,7 +74,7 @@
+       <a href="/insights/">Insights</a>
+       <a class="pill" href="/newsletter/">Newsletter</a>
+     </div>
+-    <a href="https://calendly.com/kenneth-lionel73/strategy-call" target="_blank" rel="noopener noreferrer" class="cta">Find your bottleneck &rarr;</a>
++    <a href="https://calendly.com/kenneth-lionel73/strategy-call?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=nl-the-5-percent&amp;utm_content=nav" target="_blank" rel="noopener noreferrer" class="cta">Free 20-min call &rarr;</a>
+   </div>
+ </nav>
+ 
+@@ -193,9 +194,9 @@
+ <section class="art-cta">
+   <div class="wrap">
+     <h2>Or have it <em>measured.</em></h2>
+-    <p>The issues give you the thinking. The diagnostic gives you the ranked list for your own operation: one week, fixed fee, $2,500, credited against the build if you go forward. If the top item isn't worth more than the fee, I'll tell you that and we stop there.</p>
++    <p>The issues give you the thinking. A free 20-minute call tells you whether your operation has something worth fixing. If it does, the diagnostic measures it: one week, fixed fee, $2,500, credited against the build if you go forward. If it doesn't, I'll say so on the call.</p>
+     <div class="actions">
+-      <a href="https://calendly.com/kenneth-lionel73/strategy-call" target="_blank" rel="noopener noreferrer" class="cta">Find your bottleneck &rarr;</a>
++      <a href="https://calendly.com/kenneth-lionel73/strategy-call?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=nl-the-5-percent&amp;utm_content=end" target="_blank" rel="noopener noreferrer" class="cta">Book a free 20-minute call &rarr;</a>
+       <a class="cta ghost" href="/newsletter/">All issues</a>
+     </div>
+   </div>
+diff --git a/newsletter/the-71-percent.html b/newsletter/the-71-percent.html
+index e57a32d..29f3707 100644
+--- a/newsletter/the-71-percent.html
++++ b/newsletter/the-71-percent.html
+@@ -58,6 +58,7 @@
+   "isAccessibleForFree": true
+ }
+ </script>
++<script defer src="/_vercel/insights/script.js"></script>
+ </head>
+ <body>
+ <a class="skip-link" href="#main">Skip to content</a>
+@@ -73,7 +74,7 @@
+       <a href="/insights/">Insights</a>
+       <a class="pill" href="/newsletter/">Newsletter</a>
+     </div>
+-    <a href="https://calendly.com/kenneth-lionel73/strategy-call" target="_blank" rel="noopener noreferrer" class="cta">Find your bottleneck &rarr;</a>
++    <a href="https://calendly.com/kenneth-lionel73/strategy-call?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=nl-the-71-percent&amp;utm_content=nav" target="_blank" rel="noopener noreferrer" class="cta">Free 20-min call &rarr;</a>
+   </div>
+ </nav>
+ 
+@@ -176,9 +177,9 @@
+ <section class="art-cta">
+   <div class="wrap">
+     <h2>Or have it <em>measured.</em></h2>
+-    <p>The issues give you the thinking. The diagnostic gives you the ranked list for your own operation: one week, fixed fee, $2,500, credited against the build if you go forward. If the top item isn't worth more than the fee, I'll tell you that and we stop there.</p>
++    <p>The issues give you the thinking. A free 20-minute call tells you whether your operation has something worth fixing. If it does, the diagnostic measures it: one week, fixed fee, $2,500, credited against the build if you go forward. If it doesn't, I'll say so on the call.</p>
+     <div class="actions">
+-      <a href="https://calendly.com/kenneth-lionel73/strategy-call" target="_blank" rel="noopener noreferrer" class="cta">Find your bottleneck &rarr;</a>
++      <a href="https://calendly.com/kenneth-lionel73/strategy-call?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=nl-the-71-percent&amp;utm_content=end" target="_blank" rel="noopener noreferrer" class="cta">Book a free 20-minute call &rarr;</a>
+       <a class="cta ghost" href="/newsletter/">All issues</a>
+     </div>
+   </div>
+diff --git a/newsletter/the-fare-act-year.html b/newsletter/the-fare-act-year.html
+index 0a38906..31e32a9 100644
+--- a/newsletter/the-fare-act-year.html
++++ b/newsletter/the-fare-act-year.html
+@@ -58,6 +58,7 @@
+   "isAccessibleForFree": true
+ }
+ </script>
++<script defer src="/_vercel/insights/script.js"></script>
+ </head>
+ <body>
+ <a class="skip-link" href="#main">Skip to content</a>
+@@ -73,7 +74,7 @@
+       <a href="/insights/">Insights</a>
+       <a class="pill" href="/newsletter/">Newsletter</a>
+     </div>
+-    <a href="https://calendly.com/kenneth-lionel73/strategy-call" target="_blank" rel="noopener noreferrer" class="cta">Find your bottleneck &rarr;</a>
++    <a href="https://calendly.com/kenneth-lionel73/strategy-call?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=nl-the-fare-act-year&amp;utm_content=nav" target="_blank" rel="noopener noreferrer" class="cta">Free 20-min call &rarr;</a>
+   </div>
+ </nav>
+ 
+@@ -178,9 +179,9 @@
+ <section class="art-cta">
+   <div class="wrap">
+     <h2>Or have it <em>measured.</em></h2>
+-    <p>The issues give you the thinking. The diagnostic gives you the ranked list for your own operation: one week, fixed fee, $2,500, credited against the build if you go forward. If the top item isn't worth more than the fee, I'll tell you that and we stop there.</p>
++    <p>The issues give you the thinking. A free 20-minute call tells you whether your operation has something worth fixing. If it does, the diagnostic measures it: one week, fixed fee, $2,500, credited against the build if you go forward. If it doesn't, I'll say so on the call.</p>
+     <div class="actions">
+-      <a href="https://calendly.com/kenneth-lionel73/strategy-call" target="_blank" rel="noopener noreferrer" class="cta">Find your bottleneck &rarr;</a>
++      <a href="https://calendly.com/kenneth-lionel73/strategy-call?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=nl-the-fare-act-year&amp;utm_content=end" target="_blank" rel="noopener noreferrer" class="cta">Book a free 20-minute call &rarr;</a>
+       <a class="cta ghost" href="/newsletter/the-filing-clock">&larr; Issue 03: The Filing Clock</a>
+       <a class="cta ghost" href="/newsletter/">All issues</a>
+       <a class="cta ghost" href="/newsletter/shadow-ai">Issue 05: Shadow AI &rarr;</a>
+diff --git a/newsletter/the-filing-clock.html b/newsletter/the-filing-clock.html
+index 1b923f9..215565e 100644
+--- a/newsletter/the-filing-clock.html
++++ b/newsletter/the-filing-clock.html
+@@ -58,6 +58,7 @@
+   "isAccessibleForFree": true
+ }
+ </script>
++<script defer src="/_vercel/insights/script.js"></script>
+ </head>
+ <body>
+ <a class="skip-link" href="#main">Skip to content</a>
+@@ -73,7 +74,7 @@
+       <a href="/insights/">Insights</a>
+       <a class="pill" href="/newsletter/">Newsletter</a>
+     </div>
+-    <a href="https://calendly.com/kenneth-lionel73/strategy-call" target="_blank" rel="noopener noreferrer" class="cta">Find your bottleneck &rarr;</a>
++    <a href="https://calendly.com/kenneth-lionel73/strategy-call?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=nl-the-filing-clock&amp;utm_content=nav" target="_blank" rel="noopener noreferrer" class="cta">Free 20-min call &rarr;</a>
+   </div>
+ </nav>
+ 
+@@ -189,9 +190,9 @@
+ <section class="art-cta">
+   <div class="wrap">
+     <h2>Or have it <em>measured.</em></h2>
+-    <p>The issues give you the thinking. The diagnostic gives you the ranked list for your own operation: one week, fixed fee, $2,500, credited against the build if you go forward. If the top item isn't worth more than the fee, I'll tell you that and we stop there.</p>
++    <p>The issues give you the thinking. A free 20-minute call tells you whether your operation has something worth fixing. If it does, the diagnostic measures it: one week, fixed fee, $2,500, credited against the build if you go forward. If it doesn't, I'll say so on the call.</p>
+     <div class="actions">
+-      <a href="https://calendly.com/kenneth-lionel73/strategy-call" target="_blank" rel="noopener noreferrer" class="cta">Find your bottleneck &rarr;</a>
++      <a href="https://calendly.com/kenneth-lionel73/strategy-call?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=nl-the-filing-clock&amp;utm_content=end" target="_blank" rel="noopener noreferrer" class="cta">Book a free 20-minute call &rarr;</a>
+       <a class="cta ghost" href="/newsletter/the-179">&larr; Issue 02: The 179</a>
+       <a class="cta ghost" href="/newsletter/">All issues</a>
+       <a class="cta ghost" href="/newsletter/the-fare-act-year">Issue 04: The FARE Act Year &rarr;</a>
+diff --git a/sitemap.xml b/sitemap.xml
+index 97e61ae..8911d6f 100644
+--- a/sitemap.xml
++++ b/sitemap.xml
+@@ -24,6 +24,12 @@
+     <changefreq>yearly</changefreq>
+     <priority>0.7</priority>
+   </url>
++  <url>
++    <loc>https://auctussystemsops.com/insights/closing-leak</loc>
++    <lastmod>2026-10-07</lastmod>
++    <changefreq>yearly</changefreq>
++    <priority>0.7</priority>
++  </url>
+   <!-- newsletter:start -->
+   <url>
+     <loc>https://auctussystemsops.com/newsletter</loc>
