@@ -1,0 +1,43 @@
+# Posting calendar, 10-22 to 12-01 (the rest of the 8-week inbound test)
+
+**Status:** plan by TORQUE, 2026-10-07. Nothing is drafted yet, on purpose: batch 2 gets drafted **after** posts 01-03 have run, so it can follow what they show. Kenneth posts every one by hand.
+
+**The test:** personal LinkedIn 3x/week with UTM + booking attribution. **Kill:** fewer than 3 inbound conversations by **2026-12-01** (`os/auctus/inbound/README.md`).
+
+## The finding that matters first: the newsletter runs out on 11-03
+
+`bin/newsletter/build.py` has issues 01-10. Issue 10 ("The 5%") ships 11-03, and **nothing is written for 11-10, 11-17 or 11-24**. ship-tuesday will just publish nothing. Those 3 issues are the source for about a third of the posts below. Each one needs a body in `bin/newsletter/bodies/` and a row in `ISSUES`. **Write by 10-27** so each has a week of buffer. The likely topics are the strongest-reading issue angles from posts 01-06, picked after the 10-20 read.
+
+## Slots (Tue / Thu / Sat; Thanksgiving Thu 11-26 skipped)
+
+| # | Date | Source | CTA | Condition |
+|---|---|---|---|---|
+| 07 | Thu 10-22 | Issue 07, The $275 Million (wire fraud, BEC) | free call | issue live 10-13 |
+| 08 | Sat 10-24 | The closing-leak calculator | calculator | site patch applied |
+| 09 | Tue 10-27 | Issue 08, The 12% (late settlements) | read issue | issue live 10-20 |
+| 10 | Thu 10-29 | WEEKS results: the range from post 04's DMs | DM / call | **only if ≥3 answers**; else issue 07 alt angle |
+| 11 | Sat 10-31 | Free-call field note: what owners actually said, no names | free call | **only if ≥1 held call**; else issue 08 alt |
+| 12 | Tue 11-03 | Issue 09, The 71% (agents' own AI tools) | read issue | issue live 10-27 |
+| 13 | Thu 11-05 | Rooms: "I'll be at <event>", from mercedes's list | in person | only if Kenneth registers |
+| 14 | Sat 11-07 | FinCEN/Fifth Circuit status (post 06 follow-up) | free call | only if there's news; else issue 09 alt |
+| 15 | Tue 11-10 | Issue 10, The 5% | read issue | issue live 11-03 |
+| 16 | Thu 11-12 | Issue 11 (not written) | read issue | written by 10-27 |
+| 17 | Sat 11-14 | Calculator results: anonymized ranges, if people share them | calculator | only if there's data; else issue 10 alt |
+| 18 | Tue 11-17 | Issue 12 (not written) | free call | written |
+| 19 | Thu 11-19 | Field note 2 / room recap | free call | conditional |
+| 20 | Sat 11-21 | Issue 11 alt angle | read issue | |
+| 21 | Tue 11-24 | Issue 13 (not written) | read issue | written |
+| 22 | Sat 11-28 | Light: one number, one question | DM | holiday week, low reach expected |
+| 23 | Tue 12-01 | Kill-check day. Post as normal, then run `inbound.py learn` | | |
+
+The CTA mix runs about 1 in 3 free call, 1 in 3 read the issue, 1 in 3 calculator or DM. This is a starting point, not a measured rule. After 10-20, shift the mix toward whatever the six posts' bookings and DMs point at, even if that's only 1-2 data points. Say out loud that the sample is tiny.
+
+**Conditional slots fall back** to an alternate angle on the latest issue. A post never gets padded with a fact the newsletter didn't source.
+
+## Dated triggers (for TORQUE to pick up, not scheduled)
+
+- **10-15:** posts 01-03 have run. Read `python os/auctus/inbound/inbound.py learn`, then dispatch aston to draft posts 07-12 into `areas/content/auctus/drafts/`, with UTM ids `li-bottleneck-NN-slug` and the same gates as batch 1 (slop + human_voice).
+- **10-20:** read the 6-post report. Pick the topics for issues 11-13 and get them written by 10-27.
+- **11-03:** draft posts 13-18.
+- **11-17:** draft posts 19-23.
+- **12-01:** run the kill check. Count inbound conversations against the 3 needed.
