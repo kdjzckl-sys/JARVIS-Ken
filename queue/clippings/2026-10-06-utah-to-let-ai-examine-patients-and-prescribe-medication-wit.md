@@ -2,7 +2,7 @@
 source_id: 2026-10-06-utah-to-let-ai-examine-patients-and-prescribe-medication-wit
 clipping_path: C:\Users\lionelke\Downloads\JARVIS\JARVIS\wiki\raw\web\2026-10-06-utah-to-let-ai-examine-patients-and-prescribe-medication-wit.md
 queued: 2026-10-06 20:29:19
-status: pending
+status: ingest-error
 ---
 
 **SKIPPED – Auto-clip incomplete (no article body captured)**

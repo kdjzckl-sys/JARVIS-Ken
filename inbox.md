@@ -290,3 +290,5 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-10-06 19:41] kenny ran — areas\personal\kenny\podcast-brief.md (turns=9, cost=$0.6447)
 - [2026-10-06 20:20] feed-puller dropped 5 new clipping(s) into the triage queue
 - [2026-10-06 20:24] [CLIP-REVIEW] **Sharing AI progress in mathematics** -- auto-ingest returned no verdict (`SKIPPED — no content captured; ingesting would create an empty shell.`), run `/ingest 2026-10-06-sharing-ai-progress-in-mathematics` manually
+- [2026-10-06 20:29] [CLIP-REVIEW] **Utah to let AI examine patients and prescribe medication without human oversight** -- auto-ingest returned no verdict (`SKIPPED — empty capture (no article body, content is only "Comments")`), run `/ingest 2026-10-06-utah-to-let-ai-examine-patients-and-prescribe-medication-wit` manually
+- [reels] Alt. Ego re-render COMPLETE: all 41 reels current, covers exported. Nothing is blocking a post. (2026-10-06)
