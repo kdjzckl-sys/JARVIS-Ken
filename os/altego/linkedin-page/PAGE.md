@@ -15,14 +15,14 @@ LinkedIn has no API for creating a company page, and the page is outward-facing,
 | Organization size | 0-1 employees |
 | Organization type | **Self-owned** for now (see "Entity" below) |
 | Logo | `out/altego-li-company-logo-400.png` (400x400, LinkedIn shows it as a square) |
-| Tagline (≤120) | Know yourself. Build yourself. Prove yourself. An identity platform for people chasing greatness. *(98 chars)* |
+| Tagline (≤120) | Know yourself. Build yourself. Prove yourself. An identity platform for people chasing greatness. *(97 chars)* |
 | Cover (after creating) | `out/altego-li-company-cover-1128x191.png` (LinkedIn's company cover size; content sits right of the logo overlap) |
 | Location | New Jersey, United States (city optional) |
 | Founded | 2026 |
 | Specialties | identity, self-development, personality, personal growth, accountability, consumer AI |
 | Button | "Visit website" → https://www.alt-ego.org |
 
-## About (paste into Overview, 1,050 chars, limit 2,000)
+## About (paste into Overview, 900 chars, limit 2,000)
 
 Alt. Ego shows you who you are, then builds your life around it.
 
