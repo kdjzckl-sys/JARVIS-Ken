@@ -41,7 +41,15 @@ param(
     # the registry: budget, turn cap, token cap, brief gate, cache window. The
     # cache keys on the composed prompt, so an override can never collide with
     # the scheduled run's entry.
-    [string]$PromptTemplate
+    [string]$PromptTemplate,
+
+    # Pin the model for one invocation, overriding the registry entry's Model.
+    # Same first-match problem as PromptTemplate: a second lane for an agent
+    # (spotter's market lane) inherits the FIRST entry's model unless the task
+    # says otherwise. Opt-in: no caller passed it before 2026-10-07, so every
+    # existing task resolves exactly as before. Pass a FULL model id, never an
+    # alias (CLAUDE.md section 8).
+    [string]$Model
 )
 
 $ErrorActionPreference = "Stop"
@@ -466,7 +474,8 @@ $claudeArgs = @(
     "--dangerously-skip-permissions"
 )
 # Optional per-agent model override (registry `Model` field). Absent → CLI default.
-if ($entry.Model) { $claudeArgs += @("--model", $entry.Model) }
+if ($Model) { $claudeArgs += @("--model", $Model) }
+elseif ($entry.Model) { $claudeArgs += @("--model", $entry.Model) }
 
 # ─── Foreground-only subagents ─────────────────────────────────────────────
 # In print mode the model can launch subagents/shells with run_in_background,

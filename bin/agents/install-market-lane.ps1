@@ -1,6 +1,6 @@
 # Installs the Auctus market-learning lane: two Windows Scheduled Tasks.
 #
-#   JARVIS-Agent-Spotter-Market  Wed 06:30  _runner.ps1 -Agent spotter -PromptTemplate spotter-market.md
+#   JARVIS-Agent-Spotter-Market  Wed 06:30  _runner.ps1 -Agent spotter -PromptTemplate spotter-market.md -Model claude-sonnet-5
 #   JARVIS-Check-Market-Lane     Thu 07:30  market-check.ps1 (Class C, no model)
 #
 # Why Wednesday and not Monday 06:30: JARVIS-Agent-Spotter already owns Monday
@@ -19,10 +19,12 @@
 # this lane on before the council ratified it. Move it into the array on
 # ratification if you want install-cron to own it.
 #
-# Known gap: _runner.ps1 resolves model / max-turns / input cap from the FIRST
-# registry entry for an agent, so this lane inherits JARVIS-Agent-Spotter's
-# limits (Model claude-sonnet-4-6, MaxTurns 25, 400k input), not the route the
-# workload names. See the proposal.
+# Model: pinned here with _runner.ps1 -Model (added 2026-10-07, opt-in, no other
+# task passes it). Without it the runner takes the FIRST spotter registry entry and
+# this lane would run on claude-sonnet-4-6. Spotter's agent file pins no model, so
+# the subagent inherits this one. MaxTurns 25 / 400k input / daily budget are
+# still inherited from JARVIS-Agent-Spotter; a steady-state run (one firm, 2-8
+# rows) fits inside them. See the proposal.
 #
 # Usage (dry run by default):
 #   powershell -NoProfile -ExecutionPolicy Bypass -File bin/agents/install-market-lane.ps1
@@ -44,6 +46,7 @@ $Policy     = Join-Path $RepoRoot "routing\policy.json"
 $Workload   = "agent:spotter-market"
 $AgentTask  = "JARVIS-Agent-Spotter-Market"
 $CheckTask  = "JARVIS-Check-Market-Lane"
+$LaneModel  = "claude-sonnet-5"   # full id, same string the ratified table uses for Sonnet 5
 
 if ($Uninstall) {
     foreach ($t in @($AgentTask, $CheckTask)) {
@@ -104,7 +107,7 @@ function Register-One($name, $argLine, $trigger, $desc) {
 }
 
 Register-One $AgentTask `
-    "-NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File `"$Runner`" -Agent spotter -PromptTemplate `"spotter-market.md`"" `
+    "-NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File `"$Runner`" -Agent spotter -PromptTemplate `"spotter-market.md`" -Model $LaneModel" `
     (New-ScheduledTaskTrigger -Weekly -DaysOfWeek Wednesday -At "06:30" -RandomDelay (New-TimeSpan -Minutes 15)) `
     "Auctus market-learning lane: spotter decodes one AI-consulting firm's inbound motion into os/auctus/inbound/market. Internal only, sends nothing."
 

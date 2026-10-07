@@ -4,3 +4,6 @@ mark chart 17.66 seg 13.8s frames 294
 mark prompt 77.67 seg 60.0s frames 1282
 mark dilemma 89.68 seg 12.0s frames 1494
 mark reveal 92.74 seg 3.1s frames 1537
+mark reveal-scroll 101.74 seg 9.0s frames 1688
+mark worlds 186.88 seg 85.1s frames 3438
+mark astra 222.52 seg 35.6s frames 3871
