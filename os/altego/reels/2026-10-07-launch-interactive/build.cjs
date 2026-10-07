@@ -11,14 +11,15 @@ const FPS = 30, PW = 560;                      // phone screen width on the 1080
 
 // Scene: [out duration, source start, source end] in capture-retimed.mp4 seconds; null = no footage (end card).
 const SCENES = [
-  { d: 2.5, src: [0.0, 2.6] },     // 0 hook: Know yourself. Entry + Begin Initiation tap
-  { d: 4.0, src: [3.0, 9.0] },     // 1 Answer the questions. Birth step typed
-  { d: 3.0, src: [17.0, 21.5] },   // 2 Read from how you behave. Prompt typed
-  { d: 5.5, src: [26.5, 35.0] },   // 3 Your archetype. Your shadow. Reveal
-  { d: 2.5, src: [47.8, 53.5] },   // 4 Three worlds. One you. Picker
-  { d: 3.0, src: [54.0, 62.0] },   // 5 Astra
-  { d: 3.0, src: [66.5, 73.5] },   // 6 Higher-Self
-  { d: 3.0, src: [74.0, 77.0] },   // 7 Brotherhood
+  // v2 (Kenneth: "slow down the actual recordings"): every scene ~1.0-1.15x of person speed (v1 ran 1.5-2.7x).
+  { d: 2.5, src: [0.0, 2.6] },     // 0 hook: Know yourself. Entry + Begin Initiation tap        1.04x
+  { d: 5.0, src: [3.5, 8.5] },     // 1 Answer the questions. Birth step typed                 1.00x
+  { d: 3.5, src: [17.5, 21.5] },   // 2 Read from how you behave. Prompt typed                 1.14x
+  { d: 6.0, src: [26.5, 33.0] },   // 3 Your archetype. Your shadow. Reveal                    1.08x
+  { d: 3.0, src: [48.5, 52.0] },   // 4 Three worlds. One you. Picker                          1.17x
+  { d: 3.5, src: [55.0, 59.0] },   // 5 Astra, Origin Report                                    1.14x
+  { d: 3.5, src: [68.5, 72.5] },   // 6 Higher-Self, Hexagon                                    1.14x
+  { d: 3.0, src: [74.0, 77.0] },   // 7 Brotherhood                                             1.00x
   { d: 4.0, src: null },           // 8 end card
 ];
 const starts = [0]; SCENES.forEach(s => starts.push(+(starts[starts.length - 1] + s.d).toFixed(3)));
@@ -142,6 +143,12 @@ function audio(out) {
       if (f % 90 === 0) console.log('frame', f, '/', NF);
     }
     p.stdin.end(); await done; fs.rmSync(wav, { force: true });
+    // The brag score renders ~-22 LUFS raw; bring it to the launch video's -14 LUFS.
+    const tmp = out.replace('.mp4', '.tmp.mp4');
+    const ln = spawnSync(FF, ['-v', 'error', '-y', '-i', out, '-c:v', 'copy', '-af', 'loudnorm=I=-14:TP=-2:LRA=11,aresample=48000',
+      '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', tmp], { stdio: 'inherit' });
+    if (ln.status) throw Error('loudnorm failed'); fs.renameSync(tmp, out);
+    fs.rmSync(FR, { recursive: true, force: true });
     console.log('done', out, T, 's');
   }
   await br.close();
