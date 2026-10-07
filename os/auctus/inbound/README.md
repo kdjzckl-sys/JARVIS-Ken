@@ -6,7 +6,7 @@ Kenneth's ask: "I want people to come to me through marketing Auctus instead of 
 
 ## What the data says today (report: `reports/2026-10-06.md`)
 
-- **0 of 1,303 deals came in inbound.** Every deal, including the $3k first close (Stanton), was sourced by bmw outbound.
+- **0 of 1,303 deals came in inbound.** Every deal was sourced by bmw outbound. Stanton, the one deal that got to a close conversation, was lost (Kenneth, 2026-10-07): zero paying clients.
 - **Last post was 51 days ago** (2026-08-16). 17 posts on record: 12 IG, 5 LinkedIn **company page**. Total replies: 0. calls_booked never filled.
 - LinkedIn company page averaged 229 impressions/post (n=4 measured). Too few to rank anything.
 - 12/17 hooks are abstract openers ("Most businesses…", "Effort increases output…"); 1/17 carries a number. That is a description, not a finding: n is too small to say it caused the zero.
@@ -41,7 +41,7 @@ Rule for `log`: anyone who reached out first counts, qualified or not. Ask every
 1. **Post from Kenneth's personal LinkedIn, not the company page.** Company pages get a small share of personal reach. In our own data, LinkedIn-opened conversations beat cold email (connect layer: 89/213 opened vs 0 calls from 66 cold emails). 3 posts a week, posted by hand. No scheduler, no headless LinkedIn.
 2. **Change the content.** Use specific, numbered, vertical stories in the Bottleneck's voice ("19 days", "$16,400 in disputed invoices"), plus build receipts from real installs. No more abstract "most businesses" openers. The Bottleneck already has 6 issues written this way that never ran as posts.
 3. **One offer at the end of every post:** the $2,500 Diagnostic, or the newsletter. One link, with UTM.
-4. **Referrals:** ask the first client for one intro (paddock drafts it, Kenneth sends it). It's the cheapest inbound channel there is.
+4. **Referrals:** no client exists to ask yet (Stanton lost). The first paying client gets the intro ask in week 2 of delivery (paddock drafts, Kenneth sends). Until then the referral lane is partners: see market/README.md.
 5. **Keep outbound running.** Inbound compounds over months. It won't hit 15 calls/week this quarter on its own.
 
 **Kill condition:** 8 weeks of 3x/week personal posting with UTMs and booking attribution (through 2026-12-01) that produces fewer than 3 inbound conversations. Then the content angle is wrong, not the cadence: re-cut topics from what the report shows.

@@ -12,7 +12,7 @@ sourced: 2026-09-08
 first_touch: ""
 planned_first_touch: 2026-10-16
 last_touch: ""
-next_touch: 2026-10-16  # re-dated 2026-10-01 connect-queue pass
+next_touch: 2026-10-08  # 24h thank-you after the 2026-10-07 call; was 2026-10-16 (cold note, now superseded)
 priority: high
 pirate_overlap: true
 email: ""
@@ -133,6 +133,7 @@ real conversation about the fund, not a second interrogation.
 ## Touchpoints
 
 - 2026-09-08 — Sourced by extro from Seton Hall's Class of 2026 feature; page fetched directly and the SMIF role, the Board of Regents line, the majors, the GPA, the internships and the JPMorgan seat all read verbatim rather than taken from a relay. All five gate fields pass. Channel resolved to LinkedIn; no email published, none constructed. Binding two-signal profile prerequisite recorded because the name is common. Draft staged 2026-10-16. No contact made.
+- 2026-10-07 — 30-min networking call SCHEDULED for today (Kenneth, via coordinator). Booking channel and time NOT found in Gmail, Google Calendar, or SHU Outlook mail/calendar, so likely LinkedIn/text/in person; Kenneth to confirm. Prep: `os/career/calls/2026-10-07-sarah-hart.md`. New finding: a "Sarah E Hart <sarah.hart1@student.shu.edu>" was on Prof. Schild's Spring 2026 SMIF/HSF roster alongside Kenneth (SHU Outlook, 2026-01-29/02-10). Likely a prior overlap, identity not proven. Both staged cold drafts (10-16 LinkedIn feature ask, 09-28 volume email) are SUPERSEDED by the call; do not send either. Thank-you due 2026-10-08. Nothing sent.
 
 ## Notes
 
