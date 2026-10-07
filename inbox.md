@@ -289,3 +289,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-10-06 16:13] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-10-06-markets-preclose.md (turns=21, cost=$1.5312)
 [2026-10-06 19:41] kenny ran — areas\personal\kenny\podcast-brief.md (turns=9, cost=$0.6447)
 - [2026-10-06 20:20] feed-puller dropped 5 new clipping(s) into the triage queue
+- [2026-10-06 20:24] [CLIP-REVIEW] **Sharing AI progress in mathematics** -- auto-ingest returned no verdict (`SKIPPED — no content captured; ingesting would create an empty shell.`), run `/ingest 2026-10-06-sharing-ai-progress-in-mathematics` manually
