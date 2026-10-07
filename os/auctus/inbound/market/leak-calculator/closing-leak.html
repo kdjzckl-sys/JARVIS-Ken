@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>The closing-leak calculator | Auctus Systems &amp; Ops</title>
+<meta name="description" content="Price the staff hours your closing desk spends chasing documents, payoffs and status updates. Runs in your browser; nothing is sent anywhere." />
+<link rel="canonical" href="https://auctussystemsops.com/insights/closing-leak" />
+<meta name="robots" content="index, follow" />
+<meta name="theme-color" content="#0d0d0b" />
+<meta name="color-scheme" content="dark" />
+<meta name="author" content="Kenneth Lionel" />
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d0d0b'/%3E%3Cg fill='%2316b36a'%3E%3Crect x='17' y='38' width='8' height='12' rx='2'/%3E%3Crect x='28' y='28' width='8' height='22' rx='2'/%3E%3Crect x='39' y='16' width='8' height='34' rx='2'/%3E%3C/g%3E%3C/svg%3E" />
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Auctus Systems &amp; Ops" />
+<meta property="og:title" content="The closing-leak calculator" />
+<meta property="og:description" content="Price the staff hours your closing desk spends chasing documents, payoffs and status updates. Runs in your browser; nothing is sent anywhere." />
+<meta property="og:url" content="https://auctussystemsops.com/insights/closing-leak" />
+<meta property="og:image" content="https://auctussystemsops.com/og-image.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Auctus Systems &amp; Ops" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="The closing-leak calculator" />
+<meta name="twitter:description" content="Price the staff hours your closing desk spends chasing documents, payoffs and status updates. Runs in your browser; nothing is sent anywhere." />
+<meta name="twitter:image" content="https://auctussystemsops.com/og-image.png" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,400..600,50;1,9..144,400..600,50&family=Instrument+Sans:ital,wght@0,400;0,500;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/article.css">
+
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<nav class="top">
+  <div class="wrap">
+    <a href="/" aria-label="Auctus Systems and Ops — home"><img class="brand-logo" src="/logo.svg" width="339" height="154" decoding="async" alt="Auctus Systems &amp; Ops"></a>
+    <div class="navlinks">
+      <a href="/#services">Services</a>
+      <a href="/#how">How it works</a>
+      <a href="/#pricing">Pricing</a>
+      <a href="/#principal">Operator</a>
+      <a href="/insights/" aria-current="page">Insights</a>
+      <a class="pill" href="/newsletter/">Newsletter</a>
+    </div>
+    <a href="https://calendly.com/kenneth-lionel73/strategy-call?utm_source=site&utm_medium=calculator&utm_campaign=site-closing-leak" target="_blank" rel="noopener noreferrer" class="cta">Free 20-min call &rarr;</a>
+  </div>
+</nav>
+
+
+<header class="art-head" id="main">
+  <div class="wrap">
+    <div class="meta">
+      <span class="eyebrow">Calculator</span>
+      <span class="label">Title &amp; settlement</span>
+      <span class="label">2 min</span>
+    </div>
+    <h1>What is the chasing <em>costing</em> you?</h1>
+    <p class="standfirst">Every closing has hours in it that aren't closing work: following up on payoff letters, lender conditions, missing signatures, the third "any update?" call. Put in your own numbers. The math runs in your browser and nothing you type leaves this page.</p>
+  </div>
+</header>
+
+<div class="wrap">
+<article class="body">
+
+<form class="leak" id="leak" onsubmit="return false" aria-describedby="leak-note">
+  <p class="leak-note" id="leak-note">The numbers below are an example. Replace them with yours.</p>
+  <label>Closings per month
+    <input type="number" id="files" min="0" step="1" value="40" inputmode="numeric"></label>
+  <label>Staff hours spent chasing, per file
+    <span class="hint">payoffs, lender conditions, docs, status calls</span>
+    <input type="number" id="hrs" min="0" step="0.25" value="3" inputmode="decimal"></label>
+  <label>Loaded cost of that staff hour ($)
+    <span class="hint">wage plus taxes and benefits</span>
+    <input type="number" id="rate" min="0" step="1" value="35" inputmode="decimal"></label>
+  <label>Share of closings that slip their scheduled date (%)
+    <input type="number" id="slip" min="0" max="100" step="1" value="10" inputmode="numeric"></label>
+</form>
+
+<div class="leak-out" aria-live="polite">
+  <div><span class="k">Hours a month spent chasing</span><span class="v" id="o-hours">-</span></div>
+  <div><span class="k">What those hours cost a month</span><span class="v" id="o-month">-</span></div>
+  <div><span class="k">A year</span><span class="v big" id="o-year">-</span></div>
+  <div><span class="k">Full-time people that equals</span><span class="v" id="o-fte">-</span></div>
+  <div><span class="k">Closings slipping a month</span><span class="v" id="o-slip">-</span></div>
+</div>
+
+<h2>What this number <em>is</em> and isn't</h2>
+<p>It's the cost of the chasing, not a promise about how much of it goes away. Some of it is removable: status updates nobody needs a person for, document requests that can go out the moment a file opens, conditions that can be tracked instead of remembered. Some of it isn't. Which part is which depends on how your desk actually runs, and that's what a Diagnostic measures.</p>
+<p>If the yearly figure is small, you probably don't need us, and that's a fine answer to get from a calculator.</p>
+
+</article>
+</div>
+
+<section class="art-cta">
+  <div class="wrap">
+    <h2>Want to know which hours are <em>removable</em>?</h2>
+    <p>Book a free 20-minute call. Bring this number. If there's nothing worth fixing, I'll say so.</p>
+    <div class="actions">
+      <a href="https://calendly.com/kenneth-lionel73/strategy-call?utm_source=site&utm_medium=calculator&utm_campaign=site-closing-leak" target="_blank" rel="noopener noreferrer" class="cta">Book a free 20-minute call &rarr;</a>
+      <a href="/insights/" class="cta ghost">More writing</a>
+    </div>
+  </div>
+</section>
+
+<style>
+.leak{display:grid;grid-template-columns:1fr 1fr;gap:18px 24px;margin:8px 0 28px}
+.leak-note{grid-column:1/-1;margin:0;color:var(--cream-faint,#8a8778);font-size:.9rem}
+.leak label{display:flex;flex-direction:column;gap:6px;font-size:.95rem;color:var(--cream,#ece7da)}
+.leak .hint{font-size:.8rem;color:var(--cream-faint,#8a8778)}
+.leak input{font:500 1.05rem 'JetBrains Mono',monospace;background:var(--ink-2,#15140f);color:var(--cream,#ece7da);
+  border:1px solid var(--rule,#2a2823);border-radius:8px;padding:10px 12px;min-height:44px;width:100%;box-sizing:border-box}
+.leak input:focus-visible{outline:2px solid var(--green,#16b36a);outline-offset:2px}
+.leak-out{border:1px solid var(--rule,#2a2823);border-radius:12px;background:var(--ink-2,#15140f);padding:8px 20px;margin-bottom:36px}
+.leak-out>div{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:12px 0;border-bottom:1px solid var(--rule,#2a2823)}
+.leak-out>div:last-child{border-bottom:0}
+.leak-out .k{color:var(--cream-dim,#b4b09f)}
+.leak-out .v{font:500 1.1rem 'JetBrains Mono',monospace;color:var(--cream,#ece7da);white-space:nowrap}
+.leak-out .v.big{font-size:1.6rem;color:var(--green,#16b36a)}
+@media (max-width:640px){.leak{grid-template-columns:1fr}.leak-out>div{flex-direction:column;gap:4px}}
+</style>
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  var usd=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0});
+  var num=new Intl.NumberFormat('en-US',{maximumFractionDigits:1});
+  function v(id){var x=parseFloat($(id).value);return isFinite(x)&&x>=0?x:0}
+  function run(){
+    var files=v('files'),hrs=v('hrs'),rate=v('rate'),slip=Math.min(v('slip'),100);
+    var hours=files*hrs,month=hours*rate;
+    $('o-hours').textContent=num.format(hours);
+    $('o-month').textContent=usd.format(month);
+    $('o-year').textContent=usd.format(month*12);
+    $('o-fte').textContent=num.format(hours/160);
+    $('o-slip').textContent=num.format(files*slip/100);
+  }
+  ['files','hrs','rate','slip'].forEach(function(id){$(id).addEventListener('input',run)});
+  run();
+})();
+</script>
+
+<footer>
+  <div class="wrap">
+    <img class="brand-logo brand-logo-foot" src="/logo.svg" width="339" height="154" loading="lazy" decoding="async" alt="Auctus Systems &amp; Ops">
+    <div class="fnav">
+      <a href="/#services">Services</a>
+      <a href="/#how">How it works</a>
+      <a href="/#pricing">Pricing</a>
+      <a href="/insights/">Insights</a>
+      <a href="/newsletter/">Newsletter</a>
+      <a href="/#contact">Contact</a>
+      <a href="/portal">Client login</a>
+    </div>
+    <div class="copy">&copy; Auctus Systems &amp; Ops / MMXXVI</div>
+  </div>
+</footer>
+
+</body>
+</html>

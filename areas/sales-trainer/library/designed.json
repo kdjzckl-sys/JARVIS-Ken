@@ -1,0 +1,43 @@
+{
+  "_why": "DESIGNED personas, not mined. There is no inbound tape yet (0 inbound conversations as of 2026-10-07). These are built from the 2026-10-07 market corpus (os/auctus/inbound/market/) and the ratified free-call flow, so Kenneth can rehearse the free 20-minute call -> $2,500 Diagnostic conversion before the first real one. Replace or re-weight them from real free-call outcomes once >=5 exist. No name, firm, phone, email or place.",
+  "personas": [
+    {
+      "id": "title__free-call-warm-skeptic",
+      "role": "decision-maker",
+      "segment": "title",
+      "segment_label": "a title and settlement agency",
+      "cohort_n": 0,
+      "size_band": "11-50",
+      "demeanor": "warm-skeptic",
+      "demeanor_brief": "Booked the free call from a LinkedIn post. Friendly, curious, has 20 minutes. Tried ChatGPT by hand once and it didn't stick. Likes the idea, balks at paying $2,500 before seeing anything, and will try to end with 'send me a proposal'. Buys only if the rep names a specific workflow, puts a number on it, and asks for a dated next step.",
+      "difficulty": 3,
+      "objection_profile": ["tried-ai-already", "why-pay-for-diagnostic", "send-me-a-proposal", "think-it-over"],
+      "objection_weight_source": "designed",
+      "objection_notes": {
+        "tried-ai-already": "Inbound buyers in this pipeline used ChatGPT by hand with no automations (4/4 RE DM conversations, 2026-08).",
+        "why-pay-for-diagnostic": "5/8 buyer-audience AI firms give the first audit away; the prospect may have seen one.",
+        "send-me-a-proposal": "The inbound version of send-me-an-email: the call becomes a document nobody signs.",
+        "think-it-over": "A soft exit. The fix is a dated next step, not more pitch."
+      }
+    },
+    {
+      "id": "mortgage__free-call-busy-owner",
+      "role": "decision-maker",
+      "segment": "mortgage",
+      "segment_label": "a mortgage brokerage",
+      "cohort_n": 0,
+      "size_band": "2-10",
+      "demeanor": "busy-owner",
+      "demeanor_brief": "Owner who booked between closings and joins two minutes late. Wants the answer fast and is interrupted once by a text. Real pain: chasing borrower documents. Will say 'just tell me what it costs' early, then 'let me think about it'. Buys if the rep keeps it to their workflow and books the Diagnostic kickoff on the call.",
+      "difficulty": 4,
+      "objection_profile": ["why-pay-for-diagnostic", "think-it-over", "send-me-a-proposal", "no-budget"],
+      "objection_weight_source": "designed",
+      "objection_notes": {
+        "why-pay-for-diagnostic": "Price shows up early when the owner is time-starved.",
+        "think-it-over": "A soft exit. The fix is a dated next step, not more pitch.",
+        "send-me-a-proposal": "The inbound version of send-me-an-email.",
+        "no-budget": "Often a time objection dressed as money."
+      }
+    }
+  ]
+}

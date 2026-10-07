@@ -1,0 +1,21 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "Your crew cleared the gutters. Billing never closed.",
+  "stat": {
+    "value": "Cleared ≠ Invoiced",
+    "label": "Gutter jobs confirmed matched to a closed client invoice",
+    "imagePrompt": "dark cinematic ladder against a house gutter line at dusk, work gloves, moody violet tones, no faces, minimal"
+  },
+  "outro": "Comment the last gutter job that closed before billing caught up. I'll send the completion trigger, the invoice match, and the agent that runs it. (//guttergap)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought they had a scheduling problem. They had a completion-to-invoice seam.\nThe job is confirmed done the moment the crew lead photographs the cleared line, not at the office's week-end billing run. Five jobs ran past that signoff for the same regional property management account, and the photo was never missing — it was logged and sitting in the same crew lead's app the whole time, and the route sheet never got any less clear. One job — cleared but the downspout-repair add-on not yet priced — correctly sat open, because that add-on is still pending a quote approval from the property manager, which is why the agent left it alone instead of flagging it as a miss.\n→ @auctussystemsandops (//guttergap)",
+  "hashtags": [
+    "#gutterservice",
+    "#fieldserviceops",
+    "#revenuecycle",
+    "#opsautomation",
+    "#agenticAI"
+  ]
+}

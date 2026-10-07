@@ -1,0 +1,56 @@
+{
+ "fps": 30,
+ "w": 780,
+ "h": 1688,
+ "frames": 18227,
+ "markers": [
+  {
+   "name": "entry",
+   "frame": 0
+  },
+  {
+   "name": "birth",
+   "frame": 130
+  },
+  {
+   "name": "chart",
+   "frame": 584
+  },
+  {
+   "name": "prompt",
+   "frame": 4373
+  },
+  {
+   "name": "dilemma",
+   "frame": 5053
+  },
+  {
+   "name": "reveal",
+   "frame": 5145
+  },
+  {
+   "name": "reveal-scroll",
+   "frame": 5415
+  },
+  {
+   "name": "worlds",
+   "frame": 11212
+  },
+  {
+   "name": "astra",
+   "frame": 12266
+  },
+  {
+   "name": "higher",
+   "frame": 14580
+  },
+  {
+   "name": "brotherhood",
+   "frame": 16274
+  },
+  {
+   "name": "end",
+   "frame": 18228
+  }
+ ]
+}

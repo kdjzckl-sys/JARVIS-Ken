@@ -1,0 +1,15 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "Your tech fixed the fridge. Billing never matched.",
+  "stat": {
+    "value": "Repaired ≠ Invoiced",
+    "label": "Repair tickets confirmed matched to a closed invoice",
+    "imagePrompt": "dark cinematic appliance repair technician toolbox beside an open refrigerator panel at night, moody violet tones, no faces, minimal"
+  },
+  "outro": "Comment the last repair that closed before the claim caught up. I'll send the repair trigger, the claim match, and the agent that runs it. (//appliancegap)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought they had a parts problem. They had a repair-to-claim seam.\nThe repair turns billable the moment the tech logs the part swap as out-of-warranty, not at the office's month-end claims run. Seven repairs ran past that trigger for the same regional appliance retailer's service contract, and the log was never missing — it was logged and sitting in the same tech's handheld the whole time, and the warranty-status field never got any less clear. Nothing on the tech's handheld ever flags a part swap that crossed from covered to billable, so the gap holds until someone goes looking for it. One ticket — repaired but the extended-warranty upgrade not yet confirmed — correctly sat open, because that upgrade is still under review with the manufacturer's warranty desk, which is why the agent left it alone instead of flagging it as a miss.\n→ @auctussystemsandops (//appliancegap)",
+  "hashtags": ["#appliancerepair", "#fieldserviceops", "#revenuecycle", "#opsautomation", "#agenticAI"]
+}

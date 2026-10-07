@@ -5,7 +5,7 @@
 > **Right after posting:** paste the first comment, pin it, then run that post's `inbound.py asset` command below.
 > **When anyone DMs, replies or books:** ask "what made you reach out?", then run `python os/auctus/inbound/inbound.py log --channel linkedin-personal --firm "<firm>" --asset <asset id> --how "<their words>"`.
 
-CTA pattern: odd issues -> read the issue; even issues -> $2,500 Diagnostic (02, 06) or DM keyword (04). One CTA per post, link only in the first comment. No hashtags, no emoji, no em-dashes.
+CTA pattern: odd issues -> read the issue; 02 and 06 -> free 20-minute call (was the $2,500 Diagnostic until 2026-10-07; the Diagnostic is now sold on the call); 04 -> DM keyword. **Booking link is the old `strategy-call` slug until the new "Where AI fits: 20 min" Calendly event exists; swap the slug in both first comments then.** One CTA per post, link only in the first comment. No hashtags, no emoji, no em-dashes.
 Gates run 2026-10-06: slop `bin/slop/score.py` = 0.0 [clean] on all six. `bin/outbound/human_voice.py` = no AI tells on any of the six; its only flag is the 120-word cold-email length cap, which doesn't apply to a LinkedIn post.
 
 ---
@@ -53,7 +53,7 @@ python os/auctus/inbound/inbound.py asset --id li-bottleneck-01-the-46-percent -
 
 - **Asset id:** `li-bottleneck-02-the-179`
 - **Post day:** Sat 2026-10-10
-- **CTA:** diagnostic ($2,500, DM "diagnostic")
+- **CTA:** free 20-min call (Calendly link in first comment; changed 2026-10-07 per `decisions/2026-10-07-auctus-free-call-and-reminders.md`)
 - **Words:** 220
 
 ### POST (paste this)
@@ -66,17 +66,15 @@ The typical Realtor closed nine sides last year, down from ten (NAR 2026 Member 
 
 Sides fall. The list doesn't. Item 133 is still "order septic system inspection, if applicable" whether you closed fifteen files or eight.
 
-Nine sides is 531 post-contract steps. Not one of them earns a commission on its own. They protect one you already earned.
-
-So the admin share of the job rises in a slow year, right when there's the least margin to carry it.
+Nine sides is 531 post-contract steps. Not one of them earns a commission on its own. They protect one you already earned. So the admin share of the job rises in a slow year, right when there's the least margin to carry it.
 
 Honest caveat: the list is what an agent may do, not what every file needs. Your file is shorter than 179. The question is how much shorter, and who's holding the difference in their head.
 
-Rather not count it alone? That's my Diagnostic. One week, $2,500 fixed, credited against the build if you go ahead. A ranked map of where the time and money leak. If the top item isn't worth more than the fee, I'll say so and we stop.
-
-DM me "diagnostic."
+If this is your closing desk, I do free 20-minute calls on where AI actually fits. Link in the comments.
 
 ### FIRST COMMENT (post immediately, then pin)
+
+Free 20-minute call: https://calendly.com/kenneth-lionel73/strategy-call?utm_source=linkedin-personal&utm_medium=post&utm_campaign=li-bottleneck-02-the-179
 
 Issue 02 has NAR's full 179-item list linked, so you can count your own post-contract steps:
 https://auctussystemsops.com/newsletter/the-179?utm_source=linkedin-personal&utm_medium=post&utm_campaign=li-bottleneck-02-the-179
@@ -219,7 +217,7 @@ python os/auctus/inbound/inbound.py asset --id li-bottleneck-05-shadow-ai --chan
 
 - **Asset id:** `li-bottleneck-06-nineteen-days`
 - **Post day:** Tue 2026-10-20
-- **CTA:** diagnostic ($2,500, DM "diagnostic")
+- **CTA:** free 20-min call (Calendly link in first comment; changed 2026-10-07 per `decisions/2026-10-07-auctus-free-call-and-reminders.md`)
 - **Words:** 221
 
 ### POST (paste this)
@@ -241,11 +239,11 @@ Cash purchases were 41.7% of home sales in the first quarter. Entity buying conc
 
 Pull your last twelve months of closings. Count the non-financed transfers to an LLC or a trust.
 
-If that number is real, I run a one-week Diagnostic. $2,500 fixed, credited against the build. A ranked map of where your time and money leak.
-
-DM me "diagnostic."
+If that number is real and this is your closing desk, I do free 20-minute calls on where AI actually fits. Link in the comments.
 
 ### FIRST COMMENT (post immediately, then pin)
+
+Free 20-minute call: https://calendly.com/kenneth-lionel73/strategy-call?utm_source=linkedin-personal&utm_medium=post&utm_campaign=li-bottleneck-06-nineteen-days
 
 Issue 06, with the court record, FinCEN's FAQs and ATTOM's Q1 report linked:
 https://auctussystemsops.com/newsletter/nineteen-days?utm_source=linkedin-personal&utm_medium=post&utm_campaign=li-bottleneck-06-nineteen-days
@@ -261,7 +259,7 @@ python os/auctus/inbound/inbound.py asset --id li-bottleneck-06-nineteen-days --
 ## Notes per post (what was cut and why)
 
 - **01:** Dropped "NAR surveyed 49,233 Realtors" from the issue's LinkedIn copy. 49,233 were *invited*; 1,241 responded. The post uses 1,241. It also says the 82% is RPR's survey, not NAR's. The issue's post blurs the two. Dropped 31% vs 12% and 63%/49% to stay under length.
-- **02:** "$2,500" is the offer price, not a stat. It's in issues 01 and 05, not 02. Included because the brief names the $2,500 Diagnostic as the even-issue CTA.
+- **02 + 06 (2026-10-07):** the $2,500 Diagnostic close was swapped for the free-call closer per `decisions/2026-10-07-auctus-free-call-and-reminders.md`; the Diagnostic is now sold on the call. In 02, merging "So the admin share..." into the paragraph before it restored paragraph-length variance (slop 70.8 back to 0.0). Gates re-run: slop 0.0 on both; human_voice flags only the 120-word cold-email cap.
 - **03:** Cut "131 municipalities" and "564" from the old draft. 131 doesn't appear in the issue (it's 70+39+22, derived). The post uses the issue's own "more than a hundred". Cut "Denise knows, nine years". It's an invented archetype, and the brief bans invented anecdotes. Kept "You'll get a name." Cut the 2019-folder line for the same reason.
 - **04:** Cut the Sept +10% / Oct +9% figures (FACT-CHECK flagged them unconfirmed) and the 6.4% vs 4.8% spread (length). **Still open from the old draft:** check https://streeteasy.com/blog/fare-act-six-months-market-impacts/ by hand before posting. A newer StreetEasy figure ($5,862 by May 2026) may now lead. $5,454 matches the issue, so it stays unless you swap the issue too. "Three weeks / next spring" is the issue's illustrative spread, not a measured number. The WEEKS DM promises a range back, so send it to everyone who answers.
 - **05:** Dropped the 66% vs 33% and the 95% figures. MIT itself cautions that buy-vs-build is a correlation, and the post doesn't need it. The comment points to the issue for it.
