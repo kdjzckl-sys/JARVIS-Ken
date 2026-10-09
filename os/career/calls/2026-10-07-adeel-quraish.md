@@ -100,6 +100,37 @@ people care about: a backtest that does not cheat. That is your one real credent
 **Rule:** you will not get through 18 questions. Mark 8 before the call. If he is talking, he is winning
 you the call.
 
+## 3a. The six questions to use (Kenneth's set, 2026-10-09)
+
+Use these on the call. §4 is the backup bank.
+
+**His work**
+1. From what I've read, QIS exotics takes a rules-based strategy, packages it as an index, then
+   writes options and structured notes on it. Where does your seat sit in that chain, and what does
+   a normal day on the book look like?
+2. With options on a systematic index, the payoff depends on the path and the index rebalances on a
+   schedule. What risk do you spend the most time managing: vol, correlation, gap risk around the
+   rebalance, or something I wouldn't guess from the outside?
+
+**Morgan Stanley**
+3. (Culture) How would you describe the environment on the floor at Morgan Stanley? How much do
+   juniors get to own, and how closely do you work with the strats and structurers day to day?
+4. (Recruiting) I'm registered for Morgan Stanley's Early Insights sessions on November 2nd and 5th.
+   Coming from Seton Hall, which isn't a core target, what would you focus on between now and the
+   2028 summer application if you were me, especially for a desk as quantitative as yours?
+   *(This line is only true if the registration, opp 22166, is in before the call. Otherwise say
+   "I'm registering for".)*
+
+**Outside work**
+5. Outside the desk, what do you spend your time on? Has that changed since you started at MS?
+
+**Optional 6th (swap in for Q2 if he's leaning technical)**
+6. When a structurer or client brings you a strategy with a great backtest, what's the first thing
+   you check before you'd trade options on it? *(Lets you bridge to the FOMC model losing to futures,
+   83% vs 66%. Use only those numbers.)*
+
+Order on the call: 1, 2, 3, 5, 4, then the close (§4 Q17 to Q18, only if it went well).
+
 ## 4. Questions (18, ranked; star the 8 you'll use)
 
 **His path**

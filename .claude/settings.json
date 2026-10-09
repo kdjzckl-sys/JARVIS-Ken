@@ -91,6 +91,16 @@
             "command": "powershell -NoProfile -ExecutionPolicy Bypass -File .claude/hooks/compass-protect.ps1"
           }
         ]
+      },
+      {
+        "matcher": "Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python -I .claude/hooks/escape-guard.py",
+            "timeout": 10
+          }
+        ]
       }
     ],
     "Stop": [

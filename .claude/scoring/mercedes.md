@@ -24,6 +24,8 @@
 - **1**: Pure exposition, no sales angle.
 
 ## Voice-fit (1-5) — "fits Auctus" callout
+If the brief's frontmatter says `mode: consultant`, score Voice-fit on whether the answer-first recommendation is specific to the named business and decision-ready. Consultant mode forbids the Auctus-fit callout (`.claude/agents/mercedes.md:139`), so a missing callout is not a 1.
+
 - **5**: The Auctus-fit callout names a specific gap that maps cleanly to Auctus's current scope (AI infrastructure for SMB/mid-market ops); the why-Auctus reasoning is tight.
 - **4**: Strong fit, but reasoning could be sharper.
 - **3**: Fit is plausible but feels stretched.

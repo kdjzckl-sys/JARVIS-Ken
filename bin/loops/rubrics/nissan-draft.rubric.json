@@ -6,6 +6,7 @@
     { "name": "voice",       "weight": 3, "guide": "Direct founder tone: numbers over vibes, no filler, no apologies, no 'great question', no emoji spam, no AI tells. 90=indistinguishable from Kenneth; 60=competent but generic; 30=reads AI-generated." },
     { "name": "clarity",     "weight": 3, "guide": "One clear point per paragraph; the ask/takeaway is unmissable; no hedging mush. 90=skimmable, the reader knows exactly what's wanted; 60=has to be re-read; 30=buried or rambling." },
     { "name": "fit_to_stakes","weight": 2, "guide": "Register matches the stakes and the relationship (cold vs warm, junior vs MD). 90=perfectly calibrated; 60=slightly off register; 30=tone-deaf to the reader." },
-    { "name": "concision",   "weight": 2, "guide": "Every sentence earns its place; cut 20% and it gets worse, not better. 90=tight; 60=some padding; 30=bloated." }
+    { "name": "concision",   "weight": 2, "guide": "Every sentence earns its place; cut 20% and it gets worse, not better. 90=tight; 60=some padding; 30=bloated." },
+    { "name": "sourcing",    "weight": 4, "floor": 50, "guide": "Every specific figure, statistic, traction number or client scenario that is presented as real is either cited to a named public source (agency, filing, study, dataset), taken from a fact Kenneth supplied in the notes, or explicitly framed as illustrative ('Illustrative:', 'Say a firm...'). 100=every figure cited, supplied or clearly labeled; 60=a generic figure is unlabeled but cannot be read as a claim about a real client; 0=any invented client, client result, traction figure, before/after, 'we saved X' or case presented as real, or any precise figure stated as fact with no source. An invented 'client' story scores 0." }
   ]
 }

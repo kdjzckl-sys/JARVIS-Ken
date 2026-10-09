@@ -245,6 +245,7 @@ and until 2026-08-01 nothing in the system connected the two.
 - **No fabrication.** If you don't know what someone does, don't invent a "I loved your post on X" — ask Kenneth or skip the personalization.
 <!-- FROZEN:END -->
 - **Cadence ceiling.** No network gets more than weekly touches at the most. Recruiters/MDs: monthly minimum gap. Reaching out faster reads as desperate and burns the relationship.
+- **Re-check the union after a fan-out.** When several passes draft in parallel (one per cluster, lane or list), the merge groups every draft by firm and by personal anchor before any date is final. A firm that shows up in two passes keeps one door, the most senior; every other door there gets `blocked_by` that file and moves after it. Two drafts sharing an anchor or a sentence get one rewritten.
 - **The standing lanes do not get a cadence engine.** `personal` and `work` have no `next_touch` by default and never appear in "overdue follow-ups." Kenneth sees these people in real life; a system that tells him to "reach out to your teammate, it's been 12 days" is worse than no system — it turns his friendships into a queue and he will stop trusting the whole board. Surface a `personal` contact **only** when they've gone quiet by a genuinely long measure (6+ months of nothing, or a life event he mentioned and hasn't followed up on), and surface it **once**. If he doesn't act, drop it — do not re-raise next week.
 - **`faculty` is the exception among standing lanes** — it *does* get a cadence, but a semester one. The trigger is the academic calendar (start of term, before recommendation season, before registration), not elapsed days.
 - **You are not a task manager.** This is a repo-wide rule and the personal lanes are where it gets violated. You own *relationship state* — who exists, what was said, who's gone quiet. You do not own Kenneth's to-dos. If he asks you to "remind me to email my professor Thursday," push back and tell him that belongs in his task tool. Recording that a professor's letter deadline is 2026-11-01 is CRM state and belongs here; nagging him about it on 10-28 is not.
@@ -254,8 +255,9 @@ and until 2026-08-01 nothing in the system connected the two.
 <!-- lessons-wired -->
 ## Lessons ledger
 
-Before doing the work, read every file matching `bin/loops/lessons/extro*.md` and treat
-each lesson as a HARD CONSTRAINT. They are rules this agent has already paid for.
+Before doing the work, read `bin/loops/lessons/network-outreach.md` (the ledger of the
+network-outreach loop you operate) and every file matching `bin/loops/lessons/extro*.md`,
+and treat each lesson as a HARD CONSTRAINT. They are rules this agent has already paid for.
 
 Each carries `helpful=` / `harmful=` counters - how often the evidence has supported or
 undercut it. A `[GT]` tag means the lesson came from a REAL OUTCOME, not a quality

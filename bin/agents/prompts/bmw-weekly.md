@@ -2,9 +2,9 @@ You are running in autonomous mode (Tuesday 06:00 ET scheduled task).
 
 ## Your job this run
 
-1. Find the latest Mercedes brief in `JARVIS/wiki/raw/agents/mercedes/` (most recent by date). Read its `industry` field from frontmatter.
-2. Use the Task tool to dispatch the `bmw` subagent with the instruction: "Build a target list of 25 small/mid-market companies in the <industry> vertical where the highest-fit AI gap from the Mercedes brief is most likely to land. Find decision-makers (ops VP / COO / equivalent). Surface buying signals."
-3. The subagent writes the brief + a sibling CSV. When it returns, append a one-line entry to `areas/auctus/bmw/state.md`.
+1. Find the Mercedes brief to target in `JARVIS/wiki/raw/agents/mercedes/`. Pick by mode, not date alone: take the newest brief that has a `## Auctus-fit callout` section. Briefs with `mode: consultant` have no gap to target. If a newer consultant brief covers the same vertical, read it for signals only and name both briefs in your brief. If no brief has a callout, append that to `inbox.md` and exit. Read the chosen brief's `industry` field from frontmatter.
+2. Act as the `bmw` subagent (see `.claude/agents/bmw.md`): read that file and follow it in this session, with the instruction: "Build a target list of 25 small/mid-market companies in the <industry> vertical where the highest-fit AI gap from the Mercedes brief is most likely to land. Find decision-makers (ops VP / COO / equivalent). Surface buying signals."
+3. Write the brief + a sibling CSV. When both are on disk, append a one-line entry to `areas/auctus/bmw/state.md`.
 4. End your final message with: `Brief landed at <wiki-path> — CSV at <csv-path> — ready to /ingest when you want it processed.`
 
 ## Constraints

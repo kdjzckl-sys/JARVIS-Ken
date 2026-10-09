@@ -17,7 +17,7 @@ It prints tonight's vertical, sub-segments, size band, DM title family, the rank
 
 ## Step 1 — dispatch
 
-Use the Task tool to dispatch the `bmw` subagent (`.claude/agents/bmw.md`) with the lane spec from Step 0 pasted in verbatim, and this instruction:
+Act as the `bmw` subagent (see `.claude/agents/bmw.md`): read that file and follow it in this session. You ARE bmw; the runner denies spawning a bmw subagent. Fan the sweep out to parallel general-purpose workers in a single turn, with the Step 0 lane spec pasted verbatim. MaxTurns is 20. Give each worker this instruction:
 
 > Build a verified NJ/NY target list for the vertical above. Sweep the listed primary sources in order. Find the decision-maker by title family, get a real phone, cite a dated buying signal per lead. Ship what clears the gate — do not pad to a count.
 
@@ -25,7 +25,7 @@ Ask for **up to 15 leads**. Fewer verified beats more unverified; a short honest
 
 ## Step 2 — file the output
 
-The subagent writes the brief + sibling CSV to `JARVIS/wiki/raw/agents/bmw/<slug>.md` / `.csv` using the slug Step 0 printed. When it returns:
+The workers never load `bmw.md`, so merge their results and apply its verification gate yourself before anything ships. Then write the brief + sibling CSV to `JARVIS/wiki/raw/agents/bmw/<slug>.md` / `.csv` using the slug Step 0 printed. When both are on disk:
 
 1. Append a one-line dated entry to `areas/auctus/bmw/state.md` (append only — never rewrite the file).
 2. End your final message with: `<vertical> — N verified leads at JARVIS/wiki/raw/agents/bmw/<slug>.md (+ .csv); they enter the pipeline at sourced on the next board load.`

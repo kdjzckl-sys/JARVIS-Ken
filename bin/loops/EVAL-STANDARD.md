@@ -19,6 +19,8 @@ Both **fail closed**: no artifact, empty output, judge error, or ambiguity → e
 
 If an agent produces output Kenneth *acts on* and you want it loopable, it needs a rubric in `rubrics/<agent>-<surface>.rubric.json` and a config in `configs/<agent>-<surface>.eval.loop.json`. Start from `templates/rubric.template.json`. The rubric IS the contract — the loop multiplies whatever it measures, so anchor every criterion at 90/60/30 and make each guide falsifiable.
 
+Every content or copy rubric carries a `sourcing` criterion with a floor, copied from `aston-content.rubric.json`: a figure, statistic or client scenario presented as real is cited or labeled illustrative, and an invented client story scores 0 and fails the gate on its own. A content rubric without it is not loopable, because a loop that scores specificity but not provenance converges on confident invention.
+
 ### Coverage today
 
 | Agent / surface | Rubric | Loop config | Working dir | State |

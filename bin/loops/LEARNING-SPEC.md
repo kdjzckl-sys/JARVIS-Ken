@@ -104,6 +104,21 @@ carries no supply-chain exposure — only the design.
 
 ---
 
+## PHASE 0: Outcome census (mandatory, before any build)
+
+Before building any learning layer, or wiring a new lane into one, count the outcomes it
+would learn from: sends, replies, stage moves and labels, read from the append-only ledger,
+not from a state file's own summary. From that count, state the labels landing per week,
+the n the decision needs (for a `[GT]` lane, at least `reflect-gt.ps1`'s floor of 2
+winners and 2 duds), and the days to reach that n at the current rate. If the n is out of
+reach inside the window the layer is meant to serve, do not build the layer; report the
+census instead and name what would have to change for the n to arrive. Every
+learning-layer build cites its census (counts, source ledger, date) in its spec section or
+brief. A layer built ahead of its signal looks complete and receives nothing, which is the
+failure Phase 1 already documents twice.
+
+---
+
 ## PHASE 1 — Close the outcome loop
 
 **Goal:** `performance.jsonl` stops being 0 bytes, without Kenneth remembering anything.

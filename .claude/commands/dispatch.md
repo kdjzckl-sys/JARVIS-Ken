@@ -48,3 +48,4 @@ If multiple agents are named, dispatch in parallel — don't serialize unless on
 - Ultron in build mode and extro in draft/CRM mode produce inline output, not briefs — don't go looking for a file that won't exist.
 - If you ship ahead of an outstanding agent, mark the deliverable provisional and name the unverified claims. A late-returning agent is a correction source: verify any claim of its that changes a conclusion, and publish a revision that says what changed.
 - Point review agents at a frozen snapshot path, not the live working copy. If the artifact changes mid-pass, kill the pass and relaunch — verification pinned to a moving artifact is wasted.
+- When two or more instances of the same agent run in parallel, give each its own scratch subfolder in its prompt (`scratch-<slug>/`) and send durable artifacts to their repo path, never the shared scratchpad. Tell each to confirm provenance (ticker, CIK or entity ID) on any file it reads back from temp space.

@@ -5,7 +5,8 @@
   "criteria": [
     { "name": "hook",        "weight": 3, "guide": "First line stops the scroll for an ops-heavy exec. 90=cannot not read on; 60=generic; 30=corporate throat-clearing." },
     { "name": "specificity", "weight": 3, "guide": "Concrete numbers/mechanisms, no vague 'leverage AI'. 90=quantified + falsifiable; 30=buzzwords." },
-    { "name": "voice",       "weight": 2, "guide": "Kenneth's founder tone: direct, no filler, no AI tells, no 'great question'/emoji-spam. 30=reads AI-generated." },
+    { "name": "sourcing",    "weight": 4, "floor": 50, "guide": "Every specific figure, statistic or client scenario that is presented as real is either cited to a named public source (agency, filing, study, dataset) or explicitly framed as illustrative ('Picture a firm that...', 'Illustrative:', 'Say an ops lead...'). 100=every figure cited or clearly labeled; 60=a generic figure is unlabeled but cannot be read as a claim about a real client; 0=any invented client, client result, before/after, 'we saved X' or case presented as real, or any precise dollar loss stated as fact about a real firm with no source. An invented 'client' story scores 0." },
+    { "name": "voice",      "weight": 2, "guide": "Kenneth's founder tone: direct, no filler, no AI tells, no 'great question'/emoji-spam. 30=reads AI-generated." },
     { "name": "cta",         "weight": 2, "guide": "One clear next step matched to funnel stage; not needy, not absent." }
   ]
 }

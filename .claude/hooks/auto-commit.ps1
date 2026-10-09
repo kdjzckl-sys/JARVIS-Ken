@@ -42,6 +42,49 @@ try {
 
     if (-not $DryRun) { & git add -A | Out-Null }
 
+    # Control-byte gate (2026-10-09). A backslash escape that collapses on a shell write path leaves an
+    # invisible control byte in the file (backspace, BEL, a bare CR). Hold any such text file out of the
+    # commit and say so once in inbox.md, so corruption never lands in history silently. escape-guard.py
+    # blocks the usual cause before it happens; this catches every other write path. Fails open: a crash
+    # here must not stop the commit (memory project_autocommit_stop_hook).
+    if (-not $DryRun) {
+        try {
+            $textExt = @('.md','.ps1','.psm1','.py','.mjs','.cjs','.js','.jsx','.ts','.tsx','.json','.yaml','.yml','.toml','.sh','.html','.css')
+            $latin1  = [System.Text.Encoding]::GetEncoding(28591)
+            $ctrlRx  = New-Object System.Text.RegularExpressions.Regex('[\x00-\x08\x0B\x0C\x0E-\x1F]|\r(?!\n)')
+            $held = @()
+            foreach ($f in @(& git diff --cached --name-only --diff-filter=ACMR)) {
+                if (-not $f) { continue }
+                if ($textExt -notcontains [System.IO.Path]::GetExtension($f).ToLower()) { continue }
+                $full = Join-Path $repo $f
+                if (-not (Test-Path -LiteralPath $full -PathType Leaf)) { continue }
+                if ((Get-Item -LiteralPath $full).Length -gt 5MB) { continue }
+                $bytes = [System.IO.File]::ReadAllBytes($full)
+                # UTF-16 files are full of 0x00 by design; skip them.
+                if ($bytes.Length -ge 2 -and (($bytes[0] -eq 0xFF -and $bytes[1] -eq 0xFE) -or ($bytes[0] -eq 0xFE -and $bytes[1] -eq 0xFF))) { continue }
+                $m = $ctrlRx.Match($latin1.GetString($bytes))
+                if ($m.Success) {
+                    & git reset -q -- $f | Out-Null
+                    $held += [pscustomobject]@{ File = $f; Offset = $m.Index; Byte = [int][char]$m.Value[0] }
+                }
+            }
+            if ($held.Count -gt 0) {
+                $inbox = Join-Path $repo 'inbox.md'
+                $existing = if (Test-Path -LiteralPath $inbox) { [System.IO.File]::ReadAllText($inbox) } else { '' }
+                $today = Get-Date -Format 'yyyy-MM-dd'
+                foreach ($h in $held) {
+                    $key = "auto-commit held ``$($h.File)``"
+                    if ($existing.Contains($key)) { continue }
+                    $hex  = $h.Byte.ToString('X2')
+                    $line = "- [P1] $key ($today): control byte 0x$hex at offset $($h.Offset), likely a collapsed backslash escape. Repair it (memory project_shell_patch_escape_collapse); it commits on the next turn once clean."
+                    $lead = if ($existing.Length -gt 0 -and -not $existing.EndsWith("`n")) { "`r`n" } else { '' }
+                    [System.IO.File]::AppendAllText($inbox, $lead + $line + "`r`n", (New-Object System.Text.UTF8Encoding($false)))
+                    $existing += $lead + $line + "`r`n"
+                }
+            }
+        } catch {}
+    }
+
     # File list + per-file line stats from the staged set (or working tree in dry-run).
     if ($DryRun) {
         $files   = @(& git diff --name-only HEAD) + @(& git ls-files --others --exclude-standard) | Sort-Object -Unique

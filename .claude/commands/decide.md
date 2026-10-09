@@ -11,6 +11,7 @@ The topic is whatever Kenneth passed in. If empty, ask: "What's the call?"
 - `compass.md` — every decision is judged against the bet.
 - The relevant `areas/<area>/state.md` if obvious.
 - Recent `decisions/` files if the topic relates to a prior call.
+- Before framing the call as open, grep the owning area's `state.md` (its "Kenneth decisions captured" section where one exists), its directives and any flag replies for a prior answer to the same question. If one exists, show it with its stated reasoning beside the new evidence, and frame the call as a reversal.
 
 ## Walk the decision
 

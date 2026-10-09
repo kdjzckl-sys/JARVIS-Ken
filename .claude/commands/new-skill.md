@@ -44,3 +44,4 @@ description: <one line, present tense, action-oriented>
 - New commands must respect CLAUDE.md operating rules — especially: compass is sacred, no fabrication, JARVIS is not a task manager, no coursework.
 - If the new command duplicates an existing one (capture/decide/coach/deep), surface the overlap and propose an edit instead of a new file.
 - Default voice: Kenneth's. Direct, founder-tone. No "great question." No bullets when prose works.
+- If the request contradicts a principle in a ratified constitution (`board/BOARD.md`, `routing/COUNCIL.md`, `os/README.md`, `decisions/`), don't refuse and don't quietly comply. Name the failure that principle prevents, carry the same protection into the new design in a different form, and say so once in the new file and once to Kenneth.

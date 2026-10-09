@@ -28,6 +28,8 @@ A capability argument made without current liveness in front of it is a guess ab
 
 Second thing, and it is the one that stops wasted work: **a silent seat is not always a broken model.** Check `feedback` before repinning. Four seats show zero ledgered dispatches; a seat nobody calls cannot be fixed by giving it a better model.
 
+Same rule one level up. When the ask is how to point more models or tools at an outcome (content, brand, pipeline), measure that outcome's yield first: count produced, approved, published and measured per stage, and name the first stage where the count collapses. Capability goes only to a stage that is binding. More generation upstream of a collapsed stage just grows the queue (2026-10-08: 338 reels queued, 0 approved, 0 posted).
+
 ---
 
 ## Modes

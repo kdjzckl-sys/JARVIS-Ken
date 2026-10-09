@@ -7,6 +7,7 @@
     { "name": "format_fit",   "weight": 2, "guide": "Shape fits the platform's native form (Shorts pacing, Reddit norms, X brevity). 90=platform-native; 60=cross-posted feel; 30=wrong form for the channel." },
     { "name": "growth_loop",  "weight": 2, "guide": "Has a reason to share/save/follow — a loop mechanic, not a dead-end post. 90=clear share/save trigger tied to identity; 60=mild; 30=no reason to spread." },
     { "name": "voice",        "weight": 2, "guide": "Premium, cinematic, faceless; speaks to self-becoming without cringe or guru hype. 90=on-brand and sharp; 60=generic motivational; 30=hype slop or AI tells." },
-    { "name": "payoff",       "weight": 1, "guide": "Delivers a real idea/tension, not just an aesthetic. 90=one genuine insight or turn; 60=thin; 30=empty vibe." }
+    { "name": "payoff",       "weight": 1, "guide": "Delivers a real idea/tension, not just an aesthetic. 90=one genuine insight or turn; 60=thin; 30=empty vibe." },
+    { "name": "sourcing",     "weight": 4, "floor": 50, "guide": "Every specific figure, statistic or user scenario that is presented as real is either cited to a named public source (study, dataset, publication, filing) or explicitly framed as illustrative ('Picture someone who...', 'Illustrative:', 'Say you...'). 100=every figure cited or clearly labeled; 60=a generic figure is unlabeled but cannot be read as a claim about a real user; 0=any invented user, testimonial, user result, before/after or transformation story presented as real, or any precise figure stated as fact with no source. Alt. Ego has no live users yet, so an invented 'user' story scores 0." }
   ]
 }
