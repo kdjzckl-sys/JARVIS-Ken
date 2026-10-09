@@ -1,0 +1,392 @@
+<title>Systematic Macro Firm</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400..600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a desk's operating map. Status strip, then the seven-station machine, then the book, the tape, the clock. */
+:root {
+  --bg: #F4F2EC; --surface: #FBFAF6; --surface-2: #ECE8DD; --line: #D6D0C1;
+  --fg: #0F1A2B; --muted: #4F5A69; --accent: #9A5F0E; --accent-2: #1F5F99; --dead: #9B3D2F;
+  --go-bg: #DCE8F4; --watch-bg: #F2E3C8; --dead-bg: #F0DAD4;
+  --display: 'Source Serif 4', Georgia, serif;
+  --body: 'IBM Plex Sans', 'Segoe UI', Arial, sans-serif;
+  --mono: 'IBM Plex Mono', Consolas, 'Courier New', monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0D1626; --surface: #13203A; --surface-2: #1A2A47; --line: #2B3D5B;
+  --fg: #E9EDF2; --muted: #A2AFC0; --accent: #E3A23C; --accent-2: #63AEEA; --dead: #E08A78;
+  --go-bg: #173556; --watch-bg: #3B2E17; --dead-bg: #3A2020; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0D1626; --surface: #13203A; --surface-2: #1A2A47; --line: #2B3D5B;
+  --fg: #E9EDF2; --muted: #A2AFC0; --accent: #E3A23C; --accent-2: #63AEEA; --dead: #E08A78;
+  --go-bg: #173556; --watch-bg: #3B2E17; --dead-bg: #3A2020; color-scheme: dark }
+* { box-sizing: border-box }
+body { background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 15px; line-height: 1.55; }
+.wrap { max-width: 1180px; margin: 0 auto; padding-inline: 20px; padding-block: 28px 64px; display: flex; flex-direction: column; gap: 56px }
+h1, h2, h3 { margin: 0; text-wrap: balance }
+h1 { font-family: var(--display); font-weight: 500; font-size: clamp(30px, 4.4vw, 46px); line-height: 1.08 }
+h2 { font-family: var(--display); font-weight: 500; font-size: clamp(22px, 2.6vw, 30px); line-height: 1.15 }
+h3 { font-size: 15px; font-weight: 600 }
+p { margin: 0 }
+.eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent) }
+.muted { color: var(--muted) }
+.num { font-family: var(--mono); font-variant-numeric: tabular-nums }
+section { display: flex; flex-direction: column; gap: 18px }
+.sec-head { display: flex; flex-direction: column; gap: 6px; max-width: 70ch }
+
+/* header + status strip */
+header { display: flex; flex-direction: column; gap: 16px }
+.thesis { font-size: 17px; max-width: 68ch; color: var(--muted) }
+.strip { display: flex; flex-wrap: wrap; gap: 8px }
+.chip { display: inline-flex; gap: 8px; align-items: baseline; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); font-size: 13px }
+.chip b { font-family: var(--mono); font-weight: 500 }
+.chip.warn { border-color: var(--accent) }
+
+/* the machine */
+.machine { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 10px; position: relative }
+.station { appearance: none; text-align: left; font: inherit; color: inherit; cursor: pointer; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px; display: flex; flex-direction: column; gap: 6px; position: relative; min-width: 0; transition: border-color .15s, transform .15s }
+.station:hover { border-color: var(--accent-2) }
+.station:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 2px }
+.station[aria-pressed="true"] { border-color: var(--accent); background: var(--surface-2) }
+.station .n { font-family: var(--mono); font-size: 12px; color: var(--accent) }
+.station .t { font-weight: 600; font-size: 14px; line-height: 1.25 }
+.station .s { font-size: 12px; color: var(--muted); line-height: 1.35 }
+.station:not(:last-child)::after { content: ""; position: absolute; right: -9px; top: 50%; width: 8px; height: 2px; background: var(--line) }
+.feeds { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px }
+.feed { border: 1px dashed var(--line); border-radius: 10px; padding: 12px; display: flex; flex-direction: column; gap: 4px; min-width: 0; background: transparent; appearance: none; font: inherit; color: inherit; text-align: left; cursor: pointer }
+.feed:hover { border-color: var(--accent-2) }
+.feed[aria-pressed="true"] { border-style: solid; border-color: var(--accent); background: var(--surface-2) }
+.feed:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 2px }
+.feed .k { font-family: var(--mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--accent-2) }
+.detail { background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 10px; padding: 18px 20px; display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 24px }
+.detail ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px }
+.facts { display: flex; flex-direction: column; gap: 8px }
+.fact { display: flex; justify-content: space-between; gap: 12px; border-bottom: 1px solid var(--line); padding-bottom: 6px; font-size: 13px }
+.fact span:last-child { font-family: var(--mono); text-align: right; overflow-wrap: anywhere }
+
+/* book */
+.filters { display: flex; flex-wrap: wrap; gap: 6px }
+.filters button { font: inherit; font-size: 13px; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); cursor: pointer }
+.filters button[aria-pressed="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg) }
+.filters button:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 2px }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 10px; min-width: 0 }
+.card-top { display: flex; justify-content: space-between; gap: 8px; align-items: start }
+.card .id { font-family: var(--mono); font-size: 12px; color: var(--muted) }
+.pill { font-family: var(--mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; padding: 3px 8px; border-radius: 999px; white-space: nowrap }
+.pill.go { background: var(--go-bg); color: var(--accent-2) }
+.pill.watch { background: var(--watch-bg); color: var(--accent) }
+.pill.dead { background: var(--dead-bg); color: var(--dead) }
+.src { font-size: 12px; color: var(--muted) }
+.stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px }
+.stat { display: flex; flex-direction: column }
+.stat .l { font-size: 11px; color: var(--muted) }
+.stat .v { font-family: var(--mono); font-size: 15px; font-variant-numeric: tabular-nums }
+.dsr { display: flex; flex-direction: column; gap: 4px }
+.dsr .bar { position: relative; height: 8px; background: var(--surface-2); border-radius: 4px; overflow: visible }
+.dsr .fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 4px; background: var(--muted) }
+.dsr .fill.pass { background: var(--accent-2) }
+.dsr .gate { position: absolute; top: -3px; bottom: -3px; width: 2px; background: var(--fg) }
+.dsr .cap { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted) }
+
+/* paper book */
+.book { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px }
+.pos { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 10px; min-width: 0 }
+.row { display: grid; grid-template-columns: 52px minmax(0, 1fr) 52px; gap: 8px; align-items: center; font-size: 13px }
+.row .tk { font-family: var(--mono) }
+.row .w { font-family: var(--mono); text-align: right; font-variant-numeric: tabular-nums }
+.track { height: 10px; background: var(--surface-2); border-radius: 3px; overflow: hidden }
+.track i { display: block; height: 100%; background: var(--accent) }
+.track i.bond { background: var(--accent-2) }
+
+/* chart */
+.chart-box { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 10px }
+.legend { display: flex; flex-wrap: wrap; gap: 8px }
+.legend button { font: inherit; font-size: 13px; display: inline-flex; gap: 8px; align-items: center; padding: 4px 10px; border: 1px solid var(--line); border-radius: 999px; background: transparent; color: var(--fg); cursor: pointer }
+.legend button[aria-pressed="false"] { opacity: .45 }
+.legend button:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 2px }
+.legend .sw { width: 18px; height: 3px; border-radius: 2px }
+.svg-wrap { overflow-x: auto }
+svg { display: block }
+.readout { font-family: var(--mono); font-size: 12px; color: var(--muted); min-height: 1.6em }
+
+/* clock */
+.clock { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; display: flex; flex-direction: column; gap: 14px }
+.rail { position: relative; height: 4px; background: var(--surface-2); border-radius: 2px; margin: 26px 8px 8px }
+.rail .done { position: absolute; left: 0; top: 0; bottom: 0; background: var(--accent); border-radius: 2px }
+.mark { position: absolute; top: -6px; width: 16px; height: 16px; border-radius: 50%; background: var(--surface); border: 2px solid var(--line); transform: translateX(-50%) }
+.mark.past { border-color: var(--accent); background: var(--accent) }
+.now { position: absolute; top: -24px; transform: translateX(-50%); font-family: var(--mono); font-size: 11px; color: var(--accent); white-space: nowrap }
+.milestones { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px }
+.ms { display: flex; flex-direction: column; gap: 2px; min-width: 0 }
+.ms .d { font-family: var(--mono); font-size: 12px; color: var(--accent) }
+.ms .w { font-size: 13px; font-weight: 600 }
+.ms .x { font-size: 12px; color: var(--muted) }
+
+/* limits */
+.limits { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px }
+.limit { border-top: 2px solid var(--fg); padding-top: 10px; display: flex; flex-direction: column; gap: 4px; min-width: 0 }
+.limit.hard { border-top-color: var(--accent) }
+.limit p { font-size: 13.5px; color: var(--muted) }
+footer { border-top: 1px solid var(--line); padding-top: 16px; font-size: 12.5px; color: var(--muted); display: flex; flex-direction: column; gap: 6px }
+footer code { font-family: var(--mono); font-size: 12px; overflow-wrap: anywhere }
+
+@media (max-width: 900px) {
+  .machine { grid-template-columns: minmax(0, 1fr) }
+  .station:not(:last-child)::after { right: auto; left: 22px; top: auto; bottom: -9px; width: 2px; height: 8px }
+  .feeds, .book, .limits { grid-template-columns: minmax(0, 1fr) }
+  .detail { grid-template-columns: minmax(0, 1fr) }
+  .milestones { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important } }
+</style>
+
+<div class="wrap">
+  <header>
+    <p class="eyebrow">Systematic macro · operating map</p>
+    <h1>How the firm turns a paper into a position</h1>
+    <p class="thesis">Collect documented risk premia with rules that were written down before the data was seen. Nothing trades real money until a forward record that can't be quietly edited has passed gates set in advance. Kenneth places every order himself.</p>
+    <div class="strip" id="strip"></div>
+  </header>
+
+  <section aria-labelledby="m-h">
+    <div class="sec-head">
+      <p class="eyebrow">The machine</p>
+      <h2 id="m-h">Seven stations, in order</h2>
+      <p class="muted">Select a station to see what happens there, what file proves it, and where it stands today.</p>
+    </div>
+    <div class="machine" id="machine" role="group" aria-label="Stations"></div>
+    <div class="feeds" id="feeds" role="group" aria-label="Side inputs"></div>
+    <div class="detail" id="detail" aria-live="polite"></div>
+  </section>
+
+  <section aria-labelledby="b-h">
+    <div class="sec-head">
+      <p class="eyebrow">The book · hypothetical backtests</p>
+      <h2 id="b-h">Ten trials, every one reported</h2>
+      <p class="muted">The deflated Sharpe bar marks the 0.95 gate. "SPY same" is plain SPY over the same post-publication window. No trial beat it.</p>
+    </div>
+    <div class="filters" id="filters" role="group" aria-label="Filter by verdict"></div>
+    <div class="cards" id="cards"></div>
+  </section>
+
+  <section aria-labelledby="p-h">
+    <div class="sec-head">
+      <p class="eyebrow">Paper book · signal of record</p>
+      <h2 id="p-h">What the three paper strategies hold</h2>
+      <p class="muted" id="p-sub"></p>
+    </div>
+    <div class="book" id="book"></div>
+  </section>
+
+  <section aria-labelledby="c-h">
+    <div class="sec-head">
+      <p class="eyebrow">Growth of $1 · log scale · hypothetical</p>
+      <h2 id="c-h">Buy-and-hold made more. The paper book fell far less.</h2>
+    </div>
+    <div class="chart-box">
+      <div class="legend" id="legend" role="group" aria-label="Show or hide lines"></div>
+      <div class="svg-wrap"><svg id="chart" viewBox="0 0 960 380" width="100%" role="img" aria-label="Growth of one dollar since August 2003"></svg></div>
+      <p class="readout" id="readout">Move across the chart to read a month.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="t-h">
+    <div class="sec-head">
+      <p class="eyebrow">The clock</p>
+      <h2 id="t-h">When money is allowed in</h2>
+    </div>
+    <div class="clock">
+      <div class="rail" id="rail"></div>
+      <div class="milestones" id="milestones"></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="l-h">
+    <div class="sec-head">
+      <p class="eyebrow">Risk limits · proposed, Kenneth to confirm</p>
+      <h2 id="l-h">What the firm will and won't do</h2>
+    </div>
+    <div class="limits" id="limits"></div>
+  </section>
+
+  <footer id="footer"></footer>
+</div>
+
+<script id="firm-data" type="application/json">__DATA__</script>
+<script>
+(function () {
+  var D = JSON.parse(document.getElementById('firm-data').textContent);
+  function el(tag, attrs, kids) {
+    var e = document.createElement(tag);
+    if (attrs) Object.keys(attrs).forEach(function (k) {
+      if (k === 'text') e.textContent = attrs[k];
+      else if (k === 'html') e.innerHTML = attrs[k];
+      else e.setAttribute(k, attrs[k]);
+    });
+    (kids || []).forEach(function (c) { if (c) e.appendChild(c); });
+    return e;
+  }
+  function pct(x, d) { return (x * 100).toFixed(d == null ? 1 : d) + '%'; }
+  function f2(x) { return (x < 0 ? '−' : '') + Math.abs(x).toFixed(2); }
+  function sgnpct(x) { return (x < 0 ? '−' : '') + Math.abs(x * 100).toFixed(1) + '%'; }
+  var DAY0 = new Date(D.record.day0 + 'T00:00:00');
+  var today = new Date(); today.setHours(0, 0, 0, 0);
+  var dayN = Math.max(0, Math.round((today - DAY0) / 86400000));
+
+  // ---------- status strip
+  var strip = document.getElementById('strip');
+  [['Stage', D.status.stage], ['Forward record', 'day ' + dayN], ['Paper book', D.paper.book.length + ' strategies'],
+   ['Live capital', '$0'], ['Outside capital', '$0'], ['Pitch Council', D.status.council]].forEach(function (c, i) {
+    strip.appendChild(el('span', { class: 'chip' + (i === 5 ? ' warn' : '') }, [el('span', { text: c[0] }), el('b', { text: c[1] })]));
+  });
+
+  // ---------- machine
+  var S = D.stations, FEEDS = D.feeds;
+  var machine = document.getElementById('machine'), feeds = document.getElementById('feeds'), detail = document.getElementById('detail');
+  var buttons = [];
+  function show(item) {
+    buttons.forEach(function (b) { b.setAttribute('aria-pressed', b._item === item ? 'true' : 'false'); });
+    detail.innerHTML = '';
+    var left = el('div', { style: 'display:flex;flex-direction:column;gap:10px;min-width:0' }, [
+      el('p', { class: 'eyebrow', text: item.kicker }), el('h3', { text: item.title, style: 'font-family:var(--display);font-size:22px;font-weight:500' }),
+      el('ul', null, item.points.map(function (p) { return el('li', { text: p }); }))
+    ]);
+    var right = el('div', { class: 'facts' }, item.facts.map(function (f) {
+      return el('div', { class: 'fact' }, [el('span', { class: 'muted', text: f[0] }), el('span', { text: f[1] })]);
+    }));
+    detail.appendChild(left); detail.appendChild(right);
+  }
+  S.forEach(function (s, i) {
+    var b = el('button', { class: 'station', type: 'button', 'aria-pressed': 'false' }, [
+      el('span', { class: 'n', text: String(i + 1).padStart(2, '0') }), el('span', { class: 't', text: s.title }), el('span', { class: 's', text: s.short })]);
+    b._item = s; b.addEventListener('click', function () { show(s); }); buttons.push(b); machine.appendChild(b);
+  });
+  FEEDS.forEach(function (s) {
+    var b = el('button', { class: 'feed', type: 'button', 'aria-pressed': 'false' }, [
+      el('span', { class: 'k', text: s.kind }), el('span', { class: 't', text: s.title, style: 'font-weight:600' }), el('span', { class: 's muted', text: s.short, style: 'font-size:12.5px' })]);
+    b._item = s; b.addEventListener('click', function () { show(s); }); buttons.push(b); feeds.appendChild(b);
+  });
+  show(S[4]);
+
+  // ---------- book cards
+  var cards = document.getElementById('cards'), filters = document.getElementById('filters');
+  var current = 'ALL';
+  function verdictClass(v) { return v === 'GO-PAPER' ? 'go' : v === 'DEAD' ? 'dead' : 'watch'; }
+  function verdictText(v) { return v === 'GO-PAPER' ? 'Go-paper' : v === 'DEAD' ? 'Dead' : 'Watch'; }
+  function renderCards() {
+    cards.innerHTML = '';
+    D.trials.filter(function (t) { return current === 'ALL' || t.verdict === current; }).forEach(function (t) {
+      var gateLeft = (D.gate.dsr * 100) + '%';
+      var c = el('article', { class: 'card' }, [
+        el('div', { class: 'card-top' }, [
+          el('div', { style: 'min-width:0' }, [el('div', { class: 'id', text: t.id + ' · ' + t.family }), el('h3', { text: t.name })]),
+          el('span', { class: 'pill ' + verdictClass(t.verdict), text: verdictText(t.verdict) })]),
+        el('p', { class: 'src', text: t.source }),
+        el('div', { class: 'stats' }, [
+          el('div', { class: 'stat' }, [el('span', { class: 'l', text: 'Sharpe' }), el('span', { class: 'v', text: f2(t.sharpe) })]),
+          el('div', { class: 'stat' }, [el('span', { class: 'l', text: 'Post-paper' }), el('span', { class: 'v', text: f2(t.post) })]),
+          el('div', { class: 'stat' }, [el('span', { class: 'l', text: 'SPY same' }), el('span', { class: 'v', text: f2(t.spy) })]),
+          el('div', { class: 'stat' }, [el('span', { class: 'l', text: 'CAGR' }), el('span', { class: 'v', text: pct(t.cagr) })]),
+          el('div', { class: 'stat' }, [el('span', { class: 'l', text: 'Max DD' }), el('span', { class: 'v', text: sgnpct(t.maxdd) })]),
+          el('div', { class: 'stat' }, [el('span', { class: 'l', text: 'From' }), el('span', { class: 'v', text: t.start.slice(0, 4) })])]),
+        el('div', { class: 'dsr' }, [
+          el('div', { class: 'bar' }, [el('div', { class: 'fill' + (t.dsr > D.gate.dsr ? ' pass' : ''), style: 'width:' + Math.min(100, t.dsr * 100) + '%' }), el('div', { class: 'gate', style: 'left:' + gateLeft, title: 'Gate 0.95' })]),
+          el('div', { class: 'cap' }, [el('span', { text: 'Deflated Sharpe ' + t.dsr.toFixed(3) + (t.dsr > D.gate.dsr ? ' · clears the gate' : ' · below the gate') }), el('span', { text: 'gate ' + D.gate.dsr })])]),
+        t.note ? el('p', { class: 'src', text: t.note }) : null
+      ]);
+      cards.appendChild(c);
+    });
+  }
+  [['ALL', 'All 10'], ['GO-PAPER', 'Go-paper'], ['WATCH', 'Watch'], ['DEAD', 'Dead']].forEach(function (f) {
+    var b = el('button', { type: 'button', 'aria-pressed': f[0] === current ? 'true' : 'false', text: f[1] });
+    b.addEventListener('click', function () { current = f[0]; Array.prototype.forEach.call(filters.children, function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); }); renderCards(); });
+    filters.appendChild(b);
+  });
+  renderCards();
+
+  // ---------- paper book
+  document.getElementById('p-sub').textContent = 'Signal from the ' + D.paper.signal_date + ' close, recorded to the ledger before the fill. Weights are fractions of the paper account; above 100% total means leverage, which only S1-LF uses, and only on paper.';
+  var NAMES = D.assets, BONDS = { IEF: 1, TLT: 1 };
+  var book = document.getElementById('book');
+  D.paper.book.forEach(function (p) {
+    var ws = Object.keys(p.weights).map(function (k) { return [k, p.weights[k]]; }).sort(function (a, b) { return b[1] - a[1]; });
+    var mx = Math.max.apply(null, ws.map(function (w) { return Math.abs(w[1]); }).concat([0.0001]));
+    var gross = ws.reduce(function (s, w) { return s + Math.abs(w[1]); }, 0);
+    book.appendChild(el('div', { class: 'pos' }, [
+      el('div', { class: 'card-top' }, [el('div', null, [el('div', { class: 'id', text: p.id }), el('h3', { text: p.name })]), el('span', { class: 'pill go', text: 'Gross ' + Math.round(gross * 100) + '%' })]),
+      el('div', { style: 'display:flex;flex-direction:column;gap:6px' }, ws.map(function (w) {
+        return el('div', { class: 'row', title: NAMES[w[0]] || w[0] }, [el('span', { class: 'tk', text: w[0] }),
+          el('div', { class: 'track' }, [el('i', { class: BONDS[w[0]] ? 'bond' : '', style: 'width:' + (Math.abs(w[1]) / mx * 100) + '%' })]),
+          el('span', { class: 'w', text: Math.round(w[1] * 100) + '%' })]);
+      })),
+      el('p', { class: 'src', text: p.note })
+    ]));
+  });
+
+  // ---------- chart
+  var svg = document.getElementById('chart'), NS = 'http://www.w3.org/2000/svg';
+  var W = 960, H = 380, L = 52, R = 18, T = 14, B = 30;
+  var E = D.equity, n = E.dates.length;
+  var vis = {}; E.lines.forEach(function (l) { vis[l.key] = l.on; });
+  var lo = Infinity, hi = -Infinity;
+  E.lines.forEach(function (l) { E.series[l.key].forEach(function (v) { if (v != null) { lo = Math.min(lo, v); hi = Math.max(hi, v); } }); });
+  lo = Math.min(lo, 0.8); var llo = Math.log(lo), lhi = Math.log(hi * 1.05);
+  function X(i) { return L + (W - L - R) * i / (n - 1); }
+  function Y(v) { return T + (H - T - B) * (1 - (Math.log(v) - llo) / (lhi - llo)); }
+  function sv(tag, a) { var e = document.createElementNS(NS, tag); Object.keys(a).forEach(function (k) { e.setAttribute(k, a[k]); }); return e; }
+  function cssVar(name) { return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); }
+  function maxdd(arr) { var pk = 0, dd = 0; arr.forEach(function (v) { if (v == null) return; pk = Math.max(pk, v); dd = Math.min(dd, v / pk - 1); }); return dd; }
+  function draw() {
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+    var grid = cssVar('--line'), txt = cssVar('--muted');
+    [1, 2, 4, 8].forEach(function (g) { if (g < lo || g > hi * 1.05) return; var y = Y(g);
+      svg.appendChild(sv('line', { x1: L, x2: W - R, y1: y, y2: y, stroke: grid, 'stroke-width': g === 1 ? 1.5 : 1 }));
+      var t = sv('text', { x: L - 8, y: y + 4, 'text-anchor': 'end', 'font-size': 12, fill: txt, 'font-family': 'IBM Plex Mono, monospace' }); t.textContent = g + '×'; svg.appendChild(t); });
+    for (var yr = 2004; yr <= 2026; yr += 4) { var idx = E.dates.findIndex(function (d) { return d >= yr + '-01'; }); if (idx < 0) continue;
+      var t2 = sv('text', { x: X(idx), y: H - 8, 'text-anchor': 'middle', 'font-size': 12, fill: txt, 'font-family': 'IBM Plex Mono, monospace' }); t2.textContent = yr; svg.appendChild(t2); }
+    E.lines.forEach(function (l) { if (!vis[l.key]) return; var pts = [];
+      E.series[l.key].forEach(function (v, i) { if (v != null) pts.push(X(i).toFixed(1) + ',' + Y(v).toFixed(1)); });
+      svg.appendChild(sv('polyline', { points: pts.join(' '), fill: 'none', stroke: cssVar(l.color), 'stroke-width': l.width, 'stroke-dasharray': l.dash || '', 'stroke-linejoin': 'round' }));
+      var last = E.series[l.key][n - 1]; svg.appendChild(sv('circle', { cx: X(n - 1), cy: Y(last), r: 3.5, fill: cssVar(l.color) })); });
+    hair = sv('line', { x1: 0, x2: 0, y1: T, y2: H - B, stroke: txt, 'stroke-width': 1, 'stroke-dasharray': '3 3', visibility: 'hidden' }); svg.appendChild(hair);
+  }
+  var hair;
+  var legend = document.getElementById('legend');
+  E.lines.forEach(function (l) {
+    var arr = E.series[l.key];
+    var b = el('button', { type: 'button', 'aria-pressed': l.on ? 'true' : 'false' }, [
+      el('span', { class: 'sw', style: 'background:var(' + l.color + ')' }),
+      el('span', { text: l.label + '  ' + arr[n - 1].toFixed(1) + '×  · worst ' + sgnpct(maxdd(arr)) })]);
+    b.addEventListener('click', function () { vis[l.key] = !vis[l.key]; b.setAttribute('aria-pressed', vis[l.key] ? 'true' : 'false'); draw(); });
+    legend.appendChild(b);
+  });
+  draw();
+  var readout = document.getElementById('readout');
+  svg.addEventListener('pointermove', function (ev) {
+    var r = svg.getBoundingClientRect(); var x = (ev.clientX - r.left) / r.width * W;
+    var i = Math.max(0, Math.min(n - 1, Math.round((x - L) / (W - L - R) * (n - 1))));
+    hair.setAttribute('x1', X(i)); hair.setAttribute('x2', X(i)); hair.setAttribute('visibility', 'visible');
+    readout.textContent = E.dates[i] + '   ' + E.lines.filter(function (l) { return vis[l.key]; }).map(function (l) { return l.label + ' ' + E.series[l.key][i].toFixed(2) + '×'; }).join('   ');
+  });
+  svg.addEventListener('pointerleave', function () { if (hair) hair.setAttribute('visibility', 'hidden'); });
+  if (window.matchMedia) { var mq = window.matchMedia('(prefers-color-scheme: dark)'); if (mq.addEventListener) mq.addEventListener('change', draw); }
+  new MutationObserver(draw).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+
+  // ---------- clock
+  var MS = D.milestones, rail = document.getElementById('rail'), msBox = document.getElementById('milestones');
+  var t0 = new Date(MS[0].date + 'T00:00:00'), t1 = new Date(MS[MS.length - 1].date + 'T00:00:00');
+  function pos(d) { return Math.max(0, Math.min(100, (d - t0) / (t1 - t0) * 100)); }
+  rail.appendChild(el('div', { class: 'done', style: 'width:' + pos(today) + '%' }));
+  MS.forEach(function (m) { var d = new Date(m.date + 'T00:00:00');
+    rail.appendChild(el('div', { class: 'mark' + (d <= today ? ' past' : ''), style: 'left:' + pos(d) + '%', title: m.what }));
+    msBox.appendChild(el('div', { class: 'ms' }, [el('span', { class: 'd', text: m.label }), el('span', { class: 'w', text: m.what }), el('span', { class: 'x', text: m.detail })])); });
+  rail.appendChild(el('div', { class: 'now', style: 'left:' + pos(today) + '%', text: 'today · day ' + dayN }));
+
+  // ---------- limits + footer
+  var limits = document.getElementById('limits');
+  D.limits.forEach(function (l) { limits.appendChild(el('div', { class: 'limit' + (l.hard ? ' hard' : '') }, [el('h3', { text: l.title }), el('p', { text: l.text })])); });
+  var foot = document.getElementById('footer');
+  foot.appendChild(el('p', { text: 'Every number on this page is read from the lab’s own output files at build time (' + D.meta.built + '). Backtests are hypothetical: they benefit from hindsight in choosing the universe and the strategies, and real results will differ.' }));
+  foot.appendChild(el('p', { html: 'Sources: <code>' + D.meta.files.join('</code> · <code>') + '</code>' }));
+})();
+</script>
