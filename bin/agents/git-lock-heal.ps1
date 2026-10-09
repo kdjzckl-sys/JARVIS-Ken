@@ -1,4 +1,4 @@
-# git-lock-heal.ps1 - clear a STALE .git/index.lock so the auto-commit Stop hook
+﻿# git-lock-heal.ps1 - clear a STALE .git/index.lock so the auto-commit Stop hook
 # (.claude/hooks/auto-commit.ps1) and the watchdog's git-sync stop dying silently.
 #
 # WHY (ANVIL, 2026-10-09). A zero-byte index.lock left by a git process that died

@@ -1,4 +1,4 @@
-# JARVIS self-heal watchdog.
+﻿# JARVIS self-heal watchdog.
 #
 # Runs every 5 minutes (registered as the "JarvisWatchdog" scheduled task via
 # schtasks /sc minute /mo 5). For each long-running local daemon, checks whether

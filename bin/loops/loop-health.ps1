@@ -1,4 +1,4 @@
-# loop-health.ps1 -- the observability layer for the autonomous fleet.
+﻿# loop-health.ps1 -- the observability layer for the autonomous fleet.
 #
 # THE PROBLEM THIS SOLVES:
 #   The overnight/daytime loops (Chairman, Goal-Runner, the agent crons) fire on
@@ -196,10 +196,29 @@ $summary = [ordered]@{
 }
 $attention = ($summary.failed + $summary.killed + $summary.never + $summary.stale + $summary.deferred)
 
+# --- auto-commit blocker (2026-10-09) ----------------------------------------
+# A stale .git/index.lock kills the auto-commit Stop hook SILENTLY (it exits 0 by
+# design) - four outages from 11.5h to ~4 days before anyone noticed. The
+# watchdog now clears a provably stale one (bin\agents\git-lock-heal.ps1); one it
+# must leave alone (non-empty, or git running) surfaces HERE, in the brief,
+# instead of nowhere. Read-only: this only looks at the lock.
+$gitLock = $null
+try {
+  $lockPath = Join-Path (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path '.git\index.lock'
+  if (Test-Path -LiteralPath $lockPath) {
+    $lf = Get-Item -LiteralPath $lockPath -Force
+    $lockAgeMin = [math]::Round(($now - $lf.LastWriteTime).TotalMinutes)
+    if ($lockAgeMin -ge 10) {
+      $gitLock = [ordered]@{ ageMinutes = $lockAgeMin; bytes = $lf.Length; mtime = $lf.LastWriteTime.ToString('s') }
+    }
+  }
+} catch { $gitLock = $null }
+
 $out = [ordered]@{
   generated = $now.ToString('s')
   summary   = $summary
   attention = $attention
+  gitLock   = $gitLock
   loops     = $loops
 }
 
@@ -209,6 +228,10 @@ $out = [ordered]@{
 # --- markdown block for the brief ------------------------------------------
 function Get-HealthMarkdown {
   $sb = New-Object System.Text.StringBuilder
+  if ($gitLock) {
+    [void]$sb.AppendLine(("- **Auto-commit BLOCKED**: .git/index.lock is {0} min old ({1} bytes) and the watchdog could not prove it stale. Nothing is being committed. Check ``Get-Process git``; if none, delete .git\index.lock." -f `
+      $gitLock.ageMinutes, $gitLock.bytes))
+  }
   if ($attention -eq 0) {
     [void]$sb.AppendLine(("- All {0} loops healthy. Last check {1}." -f $summary.total, $now.ToString('HH:mm')))
   } else {
