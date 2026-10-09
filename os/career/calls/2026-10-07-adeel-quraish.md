@@ -100,7 +100,22 @@ people care about: a backtest that does not cheat. That is your one real credent
 **Rule:** you will not get through 18 questions. Mark 8 before the call. If he is talking, he is winning
 you the call.
 
-## 3a-v2. Specific set (2026-10-09, 15:05; use this one, §3a below is the first draft)
+## 3a-v3. Trading questions (2026-10-09, 15:10; these replace the W-questions in 3a-v2)
+
+Ask about how he trades, not about the product. Lead with T1 and T2, then pick one more.
+- T1. What was the hardest day you've had on the book, and what did you change after it?
+- T2. What does an FOMC day actually look like on your desk? With the 28th priced as a hike, does that
+  reach your book through rates, through equity vol, or through clients repositioning?
+- T3. How do you decide when to re-hedge versus let a position run? Is that set by rules on your desk,
+  or is it judgment?
+- T4. When the book loses money overnight, how does the P&L explain tell you whether it was the market
+  or the model?
+- T5. Which Greek do you watch most closely day to day, and has that changed this year?
+- T6. When a client asks for a price on something you haven't traded before, what do you check before
+  you show a number?
+- T7. How much of the hedging is automated now, and where does a human still beat the system?
+
+## 3a-v2. Specific set (2026-10-09, 15:05; M1, M2 and O1 still stand; W-questions replaced by 3a-v3)
 
 **His work** (open with W0, then pick 2)
 - W0. Is your seat closer to pricing and hedging the options written on QIS indices, or to designing
