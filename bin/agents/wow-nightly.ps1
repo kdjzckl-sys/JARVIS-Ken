@@ -140,7 +140,7 @@ function Invoke-ClaudeHeadless($prompt, $label) {
   $prev = $ErrorActionPreference; $ErrorActionPreference = "Continue"
   try {
     Push-Location $RepoRoot
-    $null = $prompt | & claude -p --max-turns $MaxTurns.ToString() --dangerously-skip-permissions 2>&1 | Out-String
+    $null = $prompt | & claude -p --max-turns $MaxTurns.ToString() --dangerously-skip-permissions --disallowedTools $(if (Get-Command Get-FleetDenyArg -ErrorAction SilentlyContinue) { Get-FleetDenyArg } else { 'mcp__claude_ai_Higgsfield,mcp__claude_ai_Higgsfield__*' }) 2>&1 | Out-String
   } finally { Pop-Location; $ErrorActionPreference = $prev }
 }
 

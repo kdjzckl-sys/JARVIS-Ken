@@ -122,7 +122,7 @@ $brief
     Push-Location $script:RepoRoot
     try {
         Set-Content -Path $tempFile -Value $scorePrompt -Encoding utf8
-        $raw = Get-Content -Raw $tempFile | & claude -p --output-format json --max-turns 5 --dangerously-skip-permissions 2>&1 | Out-String
+        $raw = Get-Content -Raw $tempFile | & claude -p --output-format json --max-turns 5 --dangerously-skip-permissions --disallowedTools $(if (Get-Command Get-FleetDenyArg -ErrorAction SilentlyContinue) { Get-FleetDenyArg } else { 'mcp__claude_ai_Higgsfield,mcp__claude_ai_Higgsfield__*' }) 2>&1 | Out-String
     } finally {
         Pop-Location
         Remove-Item $tempFile -Force -ErrorAction SilentlyContinue

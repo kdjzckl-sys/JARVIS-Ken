@@ -143,7 +143,8 @@ Do not render anything. Do not post anything. Output only a one-line confirmatio
         } finally { Pop-Location }
     } else {
         Write-Host "WARN: usage-ledger.ps1 not found; reel spend will NOT be ledgered."
-        $claudeArgs = @("-p", "--max-turns", $MaxTurns.ToString(), "--dangerously-skip-permissions")
+        $claudeArgs = @("-p", "--max-turns", $MaxTurns.ToString(), "--dangerously-skip-permissions",
+                        "--disallowedTools", "mcp__claude_ai_Higgsfield,mcp__claude_ai_Higgsfield__*")   # fleet deny floor (bin/lib/fleet-deny.json)
         $prevEAP = $ErrorActionPreference
         $ErrorActionPreference = "Continue"
         try {

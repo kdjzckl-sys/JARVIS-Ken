@@ -87,7 +87,7 @@ $tempFile = [System.IO.Path]::GetTempFileName()
 Push-Location $RepoRoot
 try {
     Set-Content -Path $tempFile -Value $scorePrompt -Encoding utf8
-    $scoreRaw = Get-Content -Raw $tempFile | & claude -p --output-format json --max-turns 5 --dangerously-skip-permissions 2>&1 | Out-String
+    $scoreRaw = Get-Content -Raw $tempFile | & claude -p --output-format json --max-turns 5 --dangerously-skip-permissions --disallowedTools $(if (Get-Command Get-FleetDenyArg -ErrorAction SilentlyContinue) { Get-FleetDenyArg } else { 'mcp__claude_ai_Higgsfield,mcp__claude_ai_Higgsfield__*' }) 2>&1 | Out-String
 } finally {
     Pop-Location
     Remove-Item $tempFile -Force -ErrorAction SilentlyContinue

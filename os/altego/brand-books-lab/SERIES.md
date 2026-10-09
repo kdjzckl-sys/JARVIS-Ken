@@ -1,5 +1,7 @@
 # Founder series v1 (2026-10-08)
 
+> **2026-10-09 (PRISM):** the founder lane is now **daily**, on Kenneth's personal account (decision 2026-10-08 plus Kenneth's 10-09 call). The Mon/Wed/Fri rotation below is superseded for days 1-14 by `DAILY-14.md` (15-minute shoot cards, A/B/C/D types rotated, tags `kenneth-ep<script>`). The series identities (S1 Building, S2 Field Test, S3 Receipts) still hold.
+
 Three weekly series for Kenneth's personal account, one per posting day. They're the first rituals in the brand (Primal Branding, BOOKS 15 table: "Rituals: none yet"). Cadence is PLAYBOOK section 6: 3 episodes a week, Mon/Wed/Fri, batch-shot two at a time, about 45 minutes each all-in. If a week runs over, drop Monday's, not sleep or a training day.
 
 Every series obeys the same floor: face in the first frame, identity line or real number as the hook (never contrarian), native text, original voice audio, natural light, one CTA, link in bio (Instagram comment links are not clickable) (PLAYBOOK sections 1 and 3).

@@ -128,3 +128,15 @@ Scored on **reach ratio** (views / that account's own median of our posts) via t
 - Founder accounts that failed or were excluded (see `sources.md`) mean the `founder_personal` cell is only 3 accounts (n=20).
 - Instagram. Every number here is TikTok / YouTube Shorts.
 - The ledger's "holding" labels at n=5-8 (street interview, secret) rest on 3-4 accounts. Treat as leads.
+
+## Addendum 2026-10-09: the three-lane cadence (PRISM)
+
+Decision 2026-10-08 (kill check 2026-10-25) replaced the 4-week calendar above with 3 reels a day. Kenneth's call on 10-09: founder reels go on his personal account, and D2C and meme go on @altdotego. The plan of record is `os/altego/marketing/2026-10-09-to-15-slate.md`. The lanes table gains a fourth row:
+
+| Lane | Account | Job | Format spec (cell) | Share of posts |
+|---|---|---|---|---|
+| **D2C** | Alt. Ego brand | Show what the free read and the app actually give you, and ask for the read | Real screens at about 1x (showcase rule 8, screen demo 1.92x), and every claim checkable in the live app. Frame 1 is a 15+ word native-text identity line, never UI: H06 (product UI lags, 1.07x vs 2.51x, n=15/5 accts, P=0.82) is **open but leaning negative**, and it rules out UI on the cover. The product enters at 0.5-2s or after 5s, never 2-5s (showcase rule 3, 0.31x). <=15s (H04b, 3.34x), with the pinned 39.6s launch film as the one exception. Natural grade on product cuts (showcase rule 4, dark 0.37x). CTA "take the free read. link in bio." with its own `?via=` tag | 1/3 (7 a week) |
+
+- **D2C is the lane the external data trusts least,** which is why it's measured on our own posts instead of skipped. Its own metric is `?via=` intake starts per 1,000 views at 7d, with views second.
+- **L1 memes and L2 founder episodes** keep their specs above, at 7 a week each.
+- **Comparisons:** founder vs the other two lanes is now also an account comparison. Only D2C vs meme is a clean same-account lane comparison.
