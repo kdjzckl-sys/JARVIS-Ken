@@ -2,7 +2,7 @@
 source_id: 2026-10-09-safety-sentry-context-aware-human-intervention-via-execute-a
 clipping_path: C:\Users\lionelke\Downloads\JARVIS\JARVIS\wiki\raw\web\2026-10-09-safety-sentry-context-aware-human-intervention-via-execute-a.md
 queued: 2026-10-09 10:44:32
-status: pending
+status: ingested
 ---
 
 # Brief: SAFETY SENTRY—Three-Way Agent Routing for Context-Aware Safeguarding

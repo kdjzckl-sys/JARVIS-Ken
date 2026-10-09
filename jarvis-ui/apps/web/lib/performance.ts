@@ -95,6 +95,45 @@ export function extractCtaKeyword(text: string): string {
   return quoted ? quoted[1].toLowerCase() : "";
 }
 
+/**
+ * Platforms a posted piece can be logged against. Mirrors log-post.ps1's
+ * $KnownPlatforms so both writers of the store speak the same vocabulary.
+ */
+export const KNOWN_PLATFORMS = [
+  "linkedin",
+  "instagram",
+  "tiktok",
+  "youtube",
+  "x",
+  "reddit",
+  "newsletter",
+  "email",
+  "other",
+] as const;
+
+/**
+ * PLATFORM IS EVIDENCE, NOT A LABEL (2026-10-09). This used to log
+ * `reel.platforms[0]`, the first platform the SPEC planned for. Every Auctus
+ * spec lists linkedin first, so a reel Kenneth posted to Instagram registered
+ * as a LinkedIn post, which corrupts exactly the per-channel contrast the [GT]
+ * rows exist for. The planned list says where a reel MIGHT go; only the person
+ * who posted it knows where it went. So the platform must be supplied by the
+ * mark-posted action, and anything else is refused rather than guessed - even a
+ * single-platform spec, because that is still the plan, not the post.
+ */
+export function resolvePostedPlatform(
+  given: unknown,
+): { platform: string } | { error: string } {
+  if (typeof given !== "string" || !given.trim()) {
+    return { error: "platform required: say where this reel was posted" };
+  }
+  const g = given.trim().toLowerCase();
+  if (!(KNOWN_PLATFORMS as readonly string[]).includes(g)) {
+    return { error: `unknown platform "${given.slice(0, 40)}"` };
+  }
+  return { platform: g };
+}
+
 /** Read the ids already in the store, so a double-click can't double-log. */
 async function existingIds(storePath: string): Promise<Set<string>> {
   const ids = new Set<string>();
@@ -127,8 +166,16 @@ async function existingIds(storePath: string): Promise<Set<string>> {
  */
 export async function logPostedReel(
   reel: ReelRecord,
-): Promise<{ logged: boolean; reason?: string; id?: string; cta_keyword?: string }> {
+  platform: string,
+): Promise<{ logged: boolean; reason?: string; id?: string; cta_keyword?: string; platform?: string }> {
   try {
+    // Re-checked here as well as in the route: this is the only writer, so it
+    // must not depend on every caller remembering to validate.
+    const resolved = resolvePostedPlatform(platform);
+    if ("error" in resolved) {
+      return { logged: false, reason: resolved.error, id: reel.id };
+    }
+
     const dir = brandDir(reel.brand);
     const archiveDir = path.join(dir, "archive");
     const storePath = performanceStorePath(reel.brand);
@@ -160,7 +207,7 @@ export async function logPostedReel(
       // the evening. On UTC every late post was dated the next day, which then
       // misaligns the performance window against the platform's own numbers.
       posted: etToday(),
-      platform: reel.platforms[0] ?? "linkedin",
+      platform: resolved.platform,
       cta_keyword: keyword,
       hook: toAsciiLabel(reel.title || reel.id),
       impressions: null,
@@ -173,7 +220,7 @@ export async function logPostedReel(
     // Append-only, BOM-less, single write — no temp+rename (see header).
     await fs.appendFile(storePath, JSON.stringify(row) + "\n", { encoding: "utf8" });
 
-    return { logged: true, id: row.id, cta_keyword: row.cta_keyword };
+    return { logged: true, id: row.id, cta_keyword: row.cta_keyword, platform: row.platform };
   } catch (err) {
     return { logged: false, reason: err instanceof Error ? err.message : "write failed" };
   }

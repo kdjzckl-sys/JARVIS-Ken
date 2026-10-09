@@ -73,7 +73,7 @@ The last question is the brief's first question in every room. An answer to it i
 >
 > I won't quote you a percentage before I've seen your files. Your files set the baseline.
 >
-> Free 20 minutes, Fridays and Saturdays. Link in the first comment.
+> The first 20 minutes are free, on a Friday or Saturday. Link in the first comment.
 
 ## Angle 3: The Friday text
 
@@ -184,7 +184,7 @@ The last question is the brief's first question in every room. An answer to it i
 ## Gates (run 2026-10-09)
 
 - **`bin/outbound/human_voice.py`: 4 of 4 pass** (A email, A note, B email, reply DM). Overlap with v3's six shipped broker and title bodies is 0 to 4% against a 30% cap. B failed first at 128 words and was cut to 112.
-- **`bin/slop/score.py`:** Angle 1 post scored 0.0 with no tells (FK grade 7.1). Results for Angles 2 and 3 and the whole brief are in the run report.
+- **`bin/slop/score.py`:** Angle 1 post 0.0, no tells (FK grade 7.1). Angle 3 0.0. Angle 2 first scored 100 on a single "tricolon" match, "minutes, Fridays and Saturdays". The regex catches any "X, Y and Z" run, so on a 101-word post one scheduling phrase pins the score. The line was rewritten and the post now scores 0.0. The whole brief scores 28.4 ("watch"). Its only machine-style hit is NYAMB's own session title, quoted once verbatim in Sources, which was also v3's only hit. The other flags are wordiness, which is clarity, not authorship.
 - Re-run both after filling the [brackets]. A shop name longer than three words pushes B's subject past the 7-word cap.
 
 ## VERIFY before send

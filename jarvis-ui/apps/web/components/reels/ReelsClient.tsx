@@ -87,7 +87,7 @@ export function ReelsClient({ initial }: { initial: Reel[] }) {
     }
   }
 
-  async function act(action: "approve" | "request_changes" | "mark_posted") {
+  async function act(action: "approve" | "request_changes" | "mark_posted", platform?: string) {
     if (!selected || busy) return;
     if (action === "request_changes" && !feedback.trim()) {
       setError("Add a note so the agent knows what to change.");
@@ -100,7 +100,11 @@ export function ReelsClient({ initial }: { initial: Reel[] }) {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(
-          action === "request_changes" ? { action, feedback: feedback.trim() } : { action },
+          action === "request_changes"
+            ? { action, feedback: feedback.trim() }
+            : action === "mark_posted"
+              ? { action, platform } // where it was ACTUALLY posted; the API refuses a guess
+              : { action },
         ),
       });
       const d = (await r.json()) as { ok: boolean; reel?: Reel; error?: string };
@@ -266,7 +270,7 @@ function Detail({
   busy: boolean;
   error: string | null;
   copied: string | null;
-  onAct: (a: "approve" | "request_changes" | "mark_posted") => void;
+  onAct: (a: "approve" | "request_changes" | "mark_posted", platform?: string) => void;
   onCopy: (label: string, text: string) => void;
 }) {
   const accent = BRAND_COLOR[reel.brand];
@@ -400,7 +404,7 @@ function Detail({
           copied={copied}
           busy={busy}
           onCopy={onCopy}
-          onMarkPosted={() => onAct("mark_posted")}
+          onMarkPosted={(platform) => onAct("mark_posted", platform)}
         />
       )}
     </div>
@@ -424,8 +428,12 @@ function PublishHandoff({
   copied: string | null;
   busy: boolean;
   onCopy: (label: string, text: string) => void;
-  onMarkPosted: () => void;
+  onMarkPosted: (platform: string) => void;
 }) {
+  // One button per platform the spec planned for, so the click itself records
+  // WHERE it went (platform is evidence, not a label). Falls back to the two
+  // channels this queue posts to if a spec lists none.
+  const postTargets = reel.platforms.length ? reel.platforms : ["linkedin", "instagram"];
   // QR points at the download URL so Kenneth can grab the MP4 on his phone for
   // Instagram. Generated inline (no network, no <img> request, no dependency).
   const qr = useMemo(() => {
@@ -507,14 +515,19 @@ function PublishHandoff({
       </div>
 
       {reel.status !== "posted" && (
-        <button
-          onClick={onMarkPosted}
-          disabled={busy}
-          className="rounded-lg border py-2 text-[12px] transition-colors disabled:opacity-50"
-          style={{ borderColor: "rgba(92,113,133,0.4)", color: "#5c7185" }}
-        >
-          Mark posted
-        </button>
+        <div className="flex flex-wrap gap-2">
+          {postTargets.map((p) => (
+            <button
+              key={p}
+              onClick={() => onMarkPosted(p)}
+              disabled={busy}
+              className="flex-1 rounded-lg border py-2 text-[12px] transition-colors disabled:opacity-50"
+              style={{ borderColor: "rgba(92,113,133,0.4)", color: "#5c7185" }}
+            >
+              Posted to {p}
+            </button>
+          ))}
+        </div>
       )}
     </div>
   );

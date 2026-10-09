@@ -302,3 +302,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-10-09 10:34] mercedes ran — JARVIS/wiki/raw/agents/mercedes/2026-10-07-njny-title-mortgage-rooms.md (turns=39, cost=$3.2248)
 - [2026-10-09 10:21] clipping ingested (auto): **Masked Diffusion Language Models are Strong and Steerable Text-Based World Models for Agentic RL**
 [2026-10-09 10:45] extro FAILED — API max_turns: max_turns
+- [2026-10-09 10:44] clipping ingested (auto): **SAFETY SENTRY: Context-Aware Human Intervention via EXECUTE-ASK-REFUSE Routing**

@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { safeId, updateReelStatus, type ReelStatus } from "@/lib/reels";
 import { requireCockpitRequest } from "@/lib/cockpitGuard";
-import { logPostedReel } from "@/lib/performance";
+import { logPostedReel, resolvePostedPlatform } from "@/lib/performance";
 
 export const dynamic = "force-dynamic";
 
@@ -10,6 +10,9 @@ export const dynamic = "force-dynamic";
  *   approve          → status = "approved"
  *   request_changes  → status = "changes_requested", body { feedback: string }
  *   mark_posted      → status = "posted"  (also opens the [GT] ground-truth row)
+ *                      body { platform: string } REQUIRED - where it was actually
+ *                      posted. Refused (400, nothing written) without it: the spec's
+ *                      planned platforms are a plan, not evidence.
  *
  * Publishing is semi-manual by design — these only persist review state; no
  * external posting happens here. status.json is written atomically by the lib.
@@ -21,7 +24,7 @@ export const dynamic = "force-dynamic";
  * side effect of the click that already means "this went live"; the only manual
  * step left is the outcome days later (`log-post.ps1 outcome -Id <id> -Calls <n>`).
  */
-type Body = { action?: string; feedback?: unknown };
+type Body = { action?: string; feedback?: unknown; platform?: unknown };
 
 const ACTION_TO_STATUS: Record<string, ReelStatus> = {
   approve: "approved",
@@ -63,6 +66,18 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
     return NextResponse.json({ ok: true, reel });
   }
 
+  // Platform is checked BEFORE the status write: a reel marked posted with no
+  // ground-truth row can't be re-marked (the button disappears once posted), so
+  // refusing first is the only way to keep status.json and the store in step.
+  let postedPlatform = "";
+  if (status === "posted") {
+    const p = resolvePostedPlatform(body.platform);
+    if ("error" in p) {
+      return NextResponse.json({ ok: false, error: p.error }, { status: 400 });
+    }
+    postedPlatform = p.platform;
+  }
+
   const reel = await updateReelStatus(clean, { status });
   if (!reel) return NextResponse.json({ ok: false, error: "not found" }, { status: 404 });
 
@@ -71,7 +86,7 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
   // helper is idempotent by reel id and never throws, so a logging fault
   // degrades to a reported flag instead of failing the review action.
   if (status === "posted") {
-    const gt = await logPostedReel(reel);
+    const gt = await logPostedReel(reel, postedPlatform);
     return NextResponse.json({ ok: true, reel, groundTruth: gt });
   }
 

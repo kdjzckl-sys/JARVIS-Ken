@@ -1,14 +1,14 @@
 ---
 area: career
 owner: hunter
-last_pass: 2026-10-08
-last_verified: 2026-10-08
-next_pass: 2026-10-09
+last_pass: 2026-10-09
+last_verified: 2026-10-09
+next_pass: 2026-10-10
 board_status: live
-roles_total: 167
+roles_total: 183
 queue_live: 5
-queue_method: bin/career/queue_query.py --check PASS 2026-10-08 (manifest = top-5 query); bin/career/undated.py --check PASS (19 roles). Overdue revisits 0.
-sweep_status: 2026-10-08 14:20 sweep read first. 65 "net-new" -> 0 entered the board (~19 already tracked; rest PhD/eng/full-time/class-of-2028). Drift - Bain 404 = closed (deadline passed); Future Founders 403 = bot wall (200 with browser UA), stays watch. cv REVIEW x3 all deliberate.
+queue_method: bin/career/queue_query.py --check PASS 2026-10-09 (manifest = top-5 query); bin/career/undated.py --check PASS (24 roles). Overdue revisits 0.
+sweep_status: 2026-10-09 07:02 sweep read first. 49 net-new -> 1 entered (Bracebridge Investment Ops, watch 61), 2 already on board (TransMarket), 46 killed with reasons below. Drift - Graham + Akuna MOVED = host redirects, apply_url updated; Future Founders 403 = bot wall again, stays watch. cv REVIEW x2 deliberate.
 ---
 
 # Career - opportunity board
@@ -17,13 +17,19 @@ Hunter owns openings. Extro owns people. `belfort` owns interview prep once some
 
 ---
 
-# 0. THE ONLY NUMBER THAT MATTERS: **0 SUBMITTED**
+# 0. THE ONLY NUMBER THAT MATTERS: **1 SUBMISSION ON RECORD, 0 THROUGH THE REVIEW FOLDER**
 
-**Blackstone Future Leaders and Piper Sandler Equity S&T both close TOMORROW, 10-09 (1 day).** NEA 10-16 (8), William
-Blair 10-18 (10), Houlihan Lokey 10-19 (11). Five live items, every packet already built and reviewed.
+**Blackstone Future Leaders closes TONIGHT, 10-09 11:59PM EST (0 days).** It was re-verified live at ~10:30 ET
+(Workday CXS, canApply true). The Pymetrics games and the digital interview must be finished by the deadline.
+Piper Sandler Equity S&T, the other 10-09 close, was already off Piper's board at 01:07 ET. A Workday endDate is
+when the posting disappears, not the last evening.
 
-Bain (10-05) and Deutsche Bank (10-07) closed this week with `applied:` empty. Before them: Goldman 10-04, Point72 10-01,
-Amex 09-30, NY Fed 09-28. That is fourteen unactioned expiries. The board is not short of inventory.
+Next: NEA 10-16 (7), Bracebridge 10-16 **noon** (7), William Blair 10-18 (9), Houlihan Lokey 10-19 (10; Workday
+drop, so treat 10-18 as the last evening).
+
+`applied:` is set on two files: Goldman Emerging Leaders (2026-10-04, entered by a one-line edit and never confirmed)
+and the Jane Street Bridge notification signup. `drafts/README.md` shows **35 packets pending review, 0 approved, 0
+submitted**. Closed this week with `applied:` empty: Piper (10-09), Deutsche Bank (10-07), Bain (10-05).
 
 ---
 
@@ -31,63 +37,104 @@ Amex 09-30, NY Fed 09-28. That is fourteen unactioned expiries. The board is not
 
 | Status | Count | Change today |
 |---|---|---|
-| Live queue (dated, <=5) | **5** | -Bain, -DB (closed); +William Blair (77), +Houlihan Lokey (82) |
-| `open` | **37** | -2 (Bain, DB -> closed) |
-| Deferred, dated, above cap | **7** | PGIM 10-21, Moelis 10-22, Citi 10-23 (no packet, blocked), TD 10-28, Evercore x2 11-15, KP 2027-01-31 |
-| `watch` | **62** | Thrive revisit re-dated 10-22 (2027 cycle not posted) |
-| `killed` | **31** | none new as files; sweep kills recorded below |
-| `closed` | **26** | +Bain, +DB |
+| Live queue (dated, <=5) | **5** | Blackstone, NEA, Bracebridge, William Blair, HL (Piper out, Bracebridge in at 01:07) |
+| `open` | **48** | +MS Early Insights (watch -> open); the 01:05 OUTCRY small-firm pass added 10 |
+| Deferred, dated, above cap | **8** | PGIM 10-21, Moelis 10-22, Citi 10-23 (no packet), TD 10-28, **MS EI 10-30 est (no packet)**, Evercore x2 11-15, KP 2027-01-31 |
+| `watch` | **66** | +Bracebridge Investment Operations (61); -MS Early Insights |
+| `killed` | **31** | none new as files; 46 sweep kills recorded below |
+| `closed` | **27** | +Piper Eq S&T |
 | `unverified` | 10 | - |
-| `applied` | 1 | (Jane Street Bridge, a notification signup) |
+| `applied` | 1 | (Jane Street Bridge, a notification signup; Goldman's `applied:` sits on a `closed` file) |
 
-**167 role files. 0 net-new entered the board this pass.**
+**183 role files. Live with a drafted packet: 35 (drafts.py). Live with no packet: 23.**
 
-## By lane, net of this pass (2026-10-08)
-- **s-and-t:** Piper Eq S&T (83, 1 day) is the one compass-line application live. Blackstone (86) is a general sophomore
-  programme. **Citi Early ID**: a Corporate Banking NY req posted today with "Applications close on October 23rd at 11:59 PM
-  ET"; the Markets-track req still has not. Packet stays blocked to protect the 2-application cap.
-- **ai:** nothing new. Every AI posting in the sweep is PhD, engineering, or new-grad.
-- **pe-vc / founder-edge:** NEA (82, 10-16) in the queue. Thrive's 2027 cycle is still not posted (page shows the
-  12-01-2025 deadline). DRW VC Analyst Intern stays killed: "graduating between December 2027 and June 2028".
-- **sales / corp-dev:** empty. One web search found no dated sophomore corp-dev or sales programme. Nothing to add.
+> **Class-year rule, two instructions in tension, stated rather than resolved silently.** The 10-09 dispatch says a
+> class-blocked seat is `watch`, never `apply`. Kenneth's own 2026-09-03 instruction says to apply regardless of the
+> stated window ("if I can do the work that's all that matters"). The 01:05 OUTCRY pass followed the override, which
+> is why Geneva, Belvedere, Maven, TransMarket and Blackstone BXPE sit at `open` with `eligible: no` and scores under
+> 40. **This pass left those files as they are** and did not create files for the new class-blocked sweep leads. Their
+> verbatim windows are recorded below, so an apply-anyway decision is one look away. Kenneth decides which rule stands.
 
-## Sweep kill list, 2026-10-08 (no role files; recorded so no pass re-sources them)
-- **Already on board (not net-new):** DRW x6 (cohort killed 09-14), Point72 2027 Investment Services, Academy Coffee Chats
-  2029, Micro-Intern IAP, Scale HFC fellows x5, Stripe Data Analyst Intern.
-- **Class of 2028 (stated grad window) -> kill / revisit with the 2028 cycle:** IMC Quantitative Trader Intern + QR Intern
-  (BS/MS) Summer 2027 ("graduating between September 2027 and July 2028"); DRW Quant Research ("December 2027 and August
-  2028"); Databricks PM Intern Summer 2027 ("graduating in Fall 2027 or Spring 2028", CS/eng degree).
-- **Experienced / graduated:** Point72 Fundamental Research Fellow, Canvas ("Undergraduate degree conferred in 2025 or
-  2026"); Point72 AI Instructor (2+ yrs); Point72 Academy Experienced Professionals.
-- **PhD / research / engineering:** Databricks PhD GenAI; IMC Deep Learning, Hardware, ML Eng, Quant Perf Eng, SWE, PhD QR,
-  PhD Talent Community; Jump AI Research Eng x4, Data Eng, PhD QR, Systems x2, SWE, UI SWE; Point72 ML/QR interns x5; HRT
-  FPGA + talent community; Stripe SWE intern/new-grad x6; Scale SWE new-grad/intern x5; Databricks SWE Winter.
-- **Jump Campus Quantitative Trader (Intern) / QR UG/MS (Intern):** no class year stated; programme converts to full-time,
-  brainteaser-heavy, edge fit low. ~45 -> not tracked as a file. Re-check if a sophomore track appears.
-- IMC 2027 US Chess Academy Interest Form: an interest form, not a posting with a window (the ANZ edition is tracked separately in imc-chess-academy-anz-2026.md). Not tracked.
+## By lane, net of this pass (2026-10-09)
+- **s-and-t:** **Morgan Stanley 2026 Early Insights Program is posted first-party** (US, "second-year undergraduate
+  students graduating between December 2028 and June 2029", Sales & Trading named, virtual 11-02 + 11-05). Score 87,
+  promoted to `open`. The page states no registration deadline, so 10-30 is an aggregator estimate, and MS closed its UK
+  edition early. It is the cheapest compass-line action on the board. Piper is gone. **Citi Early ID:** today's
+  Workday search could not re-find any Early ID req, including yesterday's Corporate Banking NY. The Markets req is
+  still not posted. TD (88, 10-28) and Evercore ISI S&T (90, 11-15) are drafted and re-verified.
+- **ai:** nothing new. Every AI or engineering seat in the sweep is class of 2028 (DV AI Engineer Intern: "graduate by
+  Summer 2028"), PhD-only, or a CS/IT-degree engineering seat.
+- **pe-vc / founder-edge:** NEA (82, 10-16) re-verified first-party today. Thrive was not re-checked this pass. KP
+  01-31.
+- **sales / corp-dev:** empty. No web search this pass; the budget went to deadlines.
+
+## Sweep kill list, 2026-10-09 (no role files; recorded so no pass re-sources them)
+All read first-party by plain HTTP (Greenhouse / Lever public APIs), except Voleon (Ashby, title-only).
+- **Class-year window excludes 2029 (13).** Apply-anyway candidates only under the 09-03 override. Aquatic SWE Intern
+  S27 ("Fall 2027 and Summer 2028"); Belvedere Quantitative Trading Intern - Winter Quarter 2027 and SWE Intern S27
+  ("December 2027/Spring 2028"); DV AI Engineer, Client Platforms Engineer x2, DevOps ("graduate by Summer 2028"); DV
+  Quantitative Risk and DV SWE (Commodities) ("Winter 2027 and Summer 2028"); **DV Quantitative Trading Intern (DV
+  Equities, NY)** ("by Summer 2027 or Summer 2028"); **DV Quantitative Research Intern (DV Equities, NY)** ("2027 or
+  2028"); **DV Trading Intern (DV Commodities, NY)** (class of 2028 per the 01:05 OUTCRY read); Old Mission Legal Intern
+  (law, "Class of 2028").
+- **Full-time / graduate programme (12).** Aquatic Quantitative Researcher, Early Career; Five Rings Campus Full Time
+  2027 x3 (QT, SWE, Trading Ops Eng; QT says "Graduating in winter of 2026 or spring/summer of 2027"); Old Mission 2027
+  Graduate Program x6 (QT Aug, QT Feb, Floor Trader, Fundamental Research Analyst, QR PhD, SWE Aug); Voleon Operations
+  Associate (University Hire) and SWE University Hire 2027.
+- **PhD / graduate-degree only (6).** Engineers Gate QR Intern; Five Rings QR Intern (PhD); PDT QR Intern
+  PhD/Postdoc, SWE Intern and Systems Engineering Intern ("PhD students"); Geneva PMO Data Engineering Intern
+  (Master's/PhD).
+- **Not a student posting / restricted (3).** Belvedere Early Career Talent Partner x2 (recruiting staff roles);
+  Bracebridge Northeastern University Tax Co-op.
+- **Engineering seat, CS/IT degree, no edge, mostly Chicago (12).** DV Database Engineer Intern; DV Software Developer
+  Intern (Equities); Five Rings Summer 2027 Software Developer and Trading Operations Engineer Intern; Geneva C++
+  Developer, Python Developer, Systems Support Analyst, Trade Support Engineer; Old Mission SWE 2027 Internship
+  Program; Radix Quantitative Technologist (C++ Intern); TransMarket DevOps/SRE; Voleon SWE Intern (Berkeley).
+- **Already on board (2):** TransMarket Algorithmic Trader Intern + Quantitative Trader Intern
+  (`transmarket-group-trader-interns-2027.md`).
+- **Entered (1):** Bracebridge Summer 2027 Investment Operations Intern, `watch` 61. Eligible as written; an operations
+  seat in Boston.
+- **Lead, not entered:** Parametric (Morgan Stanley) "2027 Investment Strategy Insights Internship - New York" (tal.net
+  opp 22212). It is listed on MS's board, but the candidate page 404'd by plain HTTP. Re-try next pass.
+
+## Earlier kill list, 2026-10-08 (kept)
+- Class of 2028: IMC QT + QR Intern (BS/MS) S27; DRW Quant Research; Databricks PM Intern S27. Experienced: Point72
+  Fundamental Research Fellow, AI Instructor, Academy Experienced. PhD/eng: Databricks PhD GenAI; IMC DL/HW/ML/QPE/SWE/
+  PhD QR; Jump AI/Data/PhD/Systems/SWE/UI; Point72 ML/QR x5; HRT FPGA; Stripe SWE x6; Scale SWE x5; Databricks SWE
+  Winter. Jump Campus QT / QR UG/MS (Intern): no class year, edge low, not tracked. IMC 2027 US Chess Academy interest
+  form: not tracked.
 
 ---
 
-# 2. What this pass did
+# 2. What this pass did (2026-10-09 ~10:30 ET)
 
-- Read `leads/latest.md` first. Fetched the 11 plausible net-new postings first-party (Greenhouse API); zero survived the
-  class-year read.
-- **Re-verified first-party:** Blackstone (10-09, Workday body), Piper Eq (10-09, Workday CXS endDate), William Blair (10-18,
-  Greenhouse), HL (10-19, Workday CXS), PGIM Credit (10-21, Workday CXS), Moelis (page 200; 10-22 read stands), Citi (10-23,
-  now stated in the Corporate Banking req body). NEA not re-read (client-rendered). Bain and DB -> `closed`.
-- Re-dated 5 overdue revisits (BCG, Future Founders, Richmond Fed, Santander, SF Fed). `workday.py scan`: Santander
-  "Sophomore" still 0.
-- `cv_route.py check`: ok 45 / **0 MISSING** / 2 REVIEW (both deliberate). `claims`: 3 stale (Citi Markets SA - now
-  `drafted-stale`, T. Rowe, Verition - Stillman citation). `prose`: 0 disagree.
-- Queue rebuilt from role-file packets verbatim; `queue_query --check` PASS, `undated --check` PASS.
+- Read `leads/latest.md` first. Batch-read the 49 net-new postings' eligibility lines through the Greenhouse and Lever
+  public APIs. 1 entered, 2 already tracked, 46 killed (above).
+- **Re-verified first-party:** Blackstone (CXS, canApply true, no endDate), Piper (absent from index = closed),
+  Bracebridge (Greenhouse, 10-16 noon), William Blair (Greenhouse, 10-18), HL (CXS endDate 10-19), NEA (static page
+  read: 10-16 11:59pm PT), PGIM Credit (CXS endDate 10-21), Moelis (tal.net, 10-22 11:55pm), TD (CXS endDate 10-28),
+  Evercore ISI S&T (tal.net, 11-15), Graham + Akuna (drift = host redirects, URLs updated). Citi: unresolved.
+  Future Founders: 403 again.
+- **Morgan Stanley Early Insights:** the revisit was due 10-10. MS's tal.net board pages 1-3 were scanned, and page 2
+  carries the US 2026 programme. Promoted watch -> open, 87.
+- **Packets: none built, by design (les-00015).** Blackstone closes tonight unsubmitted.
+- `cv_route.py check`: ok 56 / **0 MISSING** / 2 REVIEW (both deliberate). `claims`: 3 (Citi Markets SA, T. Rowe,
+  Verition: Stillman citation), all already `drafted-stale`. `prose`: 0 disagree. `drafts.py`: 35 live with packet, 1
+  written, 34 unchanged, 23 with no packet, 26 retired; review 35 pending / 0 approved / 0 submitted.
+- `queue_query --check` PASS, `undated --check` PASS (24). les-00016 encoding scan of the queue and drafts: 0 hits.
+- Note: `cv_route.py claims` returns "could not load bin/resume" under the hermes venv `python`. Run it with
+  `C:/Users/lionelke/AppData/Local/Python/bin/python.exe`.
 
 ---
 
-# Next pass - in priority order
+# Next pass, in priority order
 
-1. **Did Blackstone / Piper get submitted on 10-09?** Set `applied:` or close them on 10-10.
-2. **Citi Early ID:** re-check Citi Workday (site `2`, search "Early ID Program") daily for the Markets req; packet it the
-   day it posts. Decision point ~10-16: if still absent, packet Corporate Banking NY instead.
-3. **PGIM Credit** and **Moelis** take the two slots freed on 10-10.
-4. NEA re-read (Airtable) before 10-16. Kleiner Perkins Bay Area yes/no.
-5. Rebuild T. Rowe, Verition and Citi Markets SA without the Stillman citation only once something is submitted.
+1. **Did Blackstone get submitted on 10-09?** Set `applied:` or close it on 10-10. PGIM Credit takes the slot, and its
+   real last evening is 10-20.
+2. **Morgan Stanley Early Insights:** read the registration's fields (Kenneth opens it) and build the short packet
+   once the queue clears its 24-hour item. Re-check the opp page for a stated deadline. The early-close risk is real.
+3. **Citi Early ID:** re-find the Corporate Banking NY req and look for the Markets req (Workday site `2`). The ~10-16
+   decision point stands. If search keeps failing, Kenneth checks jobs.citi.com in a browser.
+4. Packets owed when no item is inside 24 hours: DV Trading F&O Analyst (78) and Group One (72), both undated. Rebuild
+   T. Rowe, Verition and Citi Markets SA without the Stillman citation once something is submitted.
+5. Parametric "2027 Investment Strategy Insights Internship - NY" (MS opp 22212): re-try the page.

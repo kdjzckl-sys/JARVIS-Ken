@@ -7,7 +7,7 @@ eligible: yes
 score: 89
 closes: ""
 days_left: none stated
-apply_url: https://boards.greenhouse.io/grahamcapitalmanagement/jobs/4721074005?gh_jid=4721074005
+apply_url: https://job-boards.greenhouse.io/grahamcapitalmanagement/jobs/4721074005
 cv_variant: "S&T"
 cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - S&T.pdf"
 source_role_file: areas/career/roles/graham-capital-summer-internship-2027.md

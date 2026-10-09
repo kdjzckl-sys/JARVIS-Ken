@@ -44,6 +44,7 @@ Set `review:` and `submitted:` in the draft's frontmatter; those fields and your
 
 ## Live roles scoring >=70 with NO packet (hunter owes these)
 
+- Morgan Stanley - Morgan Stanley 2026 Early Insights Program (score 87, eligible yes, closes 2026-10-30) - `areas/career/roles/morgan-stanley-early-insights.md`
 - T. Rowe Price - Equity Research Internship Opportunity - Summer 2027 (score 82, eligible yes, closes none) - `areas/career/roles/t-rowe-price-equity-research-intern.md`
 - Verition Fund Management LLC - 2027 Investment Internship (US) (score 82, eligible yes, closes none) - `areas/career/roles/verition-investment-internship-2027.md`
 - Citi (Citigroup) - Early Identification (score 79, eligible yes, closes 2026-10-23) - `areas/career/roles/citi-early-identification.md`
