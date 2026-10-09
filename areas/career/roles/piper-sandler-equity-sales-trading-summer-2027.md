@@ -107,3 +107,4 @@ Every line below is on the S&T PDF. Re-ordered for an equities desk, not reworde
   - A direct CXS GET on the requisition returned HTTP 403.
   - Yesterday's read was canApply true with endDate 2026-10-09. The posting therefore came down at the start of its end date, not at 11:59 PM. **Lesson for this board: a Workday `endDate` is the day the posting disappears, not the last day to apply.**
   - `applied:` is empty. If Kenneth submitted before it came down, he sets `applied:`.
+- 2026-10-09 — Hunter daily (~10:30 ET) re-check: Piper's Workday index (CXS search 'Summer Internship', 15 live postings) does not list R-100702 and the direct CXS req returns 403. Confirms the 01:07 read: CLOSED, applied: empty.

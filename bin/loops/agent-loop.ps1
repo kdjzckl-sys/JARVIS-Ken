@@ -88,7 +88,13 @@ New-Item -ItemType Directory -Force -Path $logDir | Out-Null
 # This applies the deterministic guardrail to the loop's claude runs WITHOUT editing the target
 # repo's settings.json or affecting any interactive session.
 $guardSettings = Join-Path $logDir "guard.settings.json"
+# Fleet-wide tool denies (bin/lib/fleet-deny.json: the Higgsfield connector, banned
+# 2026-06-20, enforced 2026-10-09). Deny rules hold under bypassPermissions. The
+# floor applies even if usage-ledger.ps1 (which loads the helper) is missing.
+$loopDenyTools = if (Get-Command Get-FleetDeniedTools -ErrorAction SilentlyContinue) { @(Get-FleetDeniedTools) } `
+                 else { @('mcp__claude_ai_Higgsfield', 'mcp__claude_ai_Higgsfield__*') }
 $guardObj = @{
+  permissions = @{ deny = $loopDenyTools }
   hooks = @{
     PreToolUse = @(
       @{

@@ -270,3 +270,4 @@ after this deadline and a week after the programme itself ends.
 - 2026-10-02 - packet fix: Auctus bullet said eight systems were shipped "behind it" (Auctus); content.py's eight include WOW internship builds and JARVIS. Reworded to "eight working systems to date". Caught by the KP Fellows reviewer pass, applied here.
 - 2026-10-04 - re-verified Workday CXS req 45140: canApply true. Close 2026-10-09 unchanged. 5 days.
 - 2026-10-08 - re-verified: Workday CXS req 45140 canApply true; body "The deadline to apply is 11:59PM EST on Friday, October 9, 2026" - 1 day left. `applied:` still empty.
+- 2026-10-09 — Hunter daily (~10:30 ET): Workday CXS req 45140 re-read first-party: canApply true, no endDate set, eligibility unchanged ('current sophomores graduating between Fall 2028 – Spring 2029'). LIVE. Closes tonight 11:59PM EST = 0 days; Pymetrics games + digital interview must be complete by then. applied: still empty.

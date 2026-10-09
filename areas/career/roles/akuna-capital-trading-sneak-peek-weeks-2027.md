@@ -12,7 +12,7 @@ closes: ""
 date_confidence: stated
 score: 27
 score_note: "Eligibility 0/35. Akuna replaced its trading summer internship with one-week 'Sneak Peek Weeks' for the class of 2028. Logistics 3/10: Chicago, no NY office. Firm ~264 (Built In, estimated). Watch."
-apply_url: https://www.akunacapital.com/careers/job/7986086/?gh_jid=7986086
+apply_url: https://akunacapital.com/careers/job/7986086/?gh_jid=7986086
 source_urls:
   - https://www.akunacapital.com/careers/job/7986086/?gh_jid=7986086
 lead_urls: []
@@ -47,3 +47,4 @@ None this pass. The small-firm-2027 run built packets only for the eligible-as-w
 ## Log
 
 - 2026-10-09 — Sourced in the OUTCRY small-firm-2027 sweep (Greenhouse akunacapital 7986086, first-party). Watch; revisit 2027-07-15 for the class-of-2029 edition.
+- 2026-10-09 — Sweep URL drift [MOVED]: www.akunacapital.com redirects to akunacapital.com. Greenhouse API 7986086 re-read: 200, unchanged ('Graduating between December 2027 – August 2028'). apply_url updated. Stays watch.

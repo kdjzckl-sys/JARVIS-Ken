@@ -54,6 +54,9 @@ param(
 
 $ErrorActionPreference = "Stop"
 . "$PSScriptRoot\registry.ps1"
+# Fleet-wide tool denies (Higgsfield ban, 2026-06-20; enforced 2026-10-09). Fails
+# closed to a built-in floor, so a missing json can never silently re-allow a tool.
+. (Join-Path (Split-Path -Parent $PSScriptRoot) "lib\fleet-deny.ps1")
 
 # Append a line to a shared log/inbox file, tolerating transient file locks.
 # Batch triggers fire ~20 agents that all append to inbox.md / agent-usage.log at
@@ -496,7 +499,11 @@ $env:CLAUDE_CODE_DISABLE_BACKGROUND_TASKS = "1"
 # 2026-10-02 spawned a `bmw` subagent mid-run). A deny rule is enforced even
 # under --dangerously-skip-permissions (docs: permission-modes, "Deny rules
 # block in every mode, including bypassPermissions").
-$claudeArgs += @("--disallowedTools", "Agent($Agent)")
+#
+# The same flag carries the fleet-wide denies (bin/lib/fleet-deny.json: the
+# Higgsfield connector, banned 2026-06-20). ONE comma-joined argument: the flag is
+# variadic, and a second occurrence is not worth betting the self-spawn deny on.
+$claudeArgs += @("--disallowedTools", (Get-FleetDenyArg -Also @("Agent($Agent)")))
 
 # Optional PER-RUN dollar ceiling (registry `MaxBudgetUsd`). --max-budget-usd is
 # print-mode-only and counts subagent spend toward the cap. This is the bound

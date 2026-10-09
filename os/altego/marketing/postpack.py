@@ -117,7 +117,7 @@ def readme(days, counts, day1):
     w("  4. Run the 'register' line from the repo root. Use it INSTEAD of /posted, never both.")
     w("  5. Once a day: python -I os/altego/cadence/daily.py due   (prints the 24h / 72h / 7d snapshots that are due)")
     w("")
-    tot = sum(counts.values())
+    tot = counts["ready"] + counts["missing"]
     w(f"FILES: {counts['ready']} of {tot} slots have a finished file in this folder. {counts['missing']} are MISSING:")
     w(f"       {counts['missing_founder']} founder (you film these), {counts['missing_d2c']} D2C and {counts['missing_meme']} meme (not made yet).")
     w("       Nothing was rendered or generated to fill a gap.")

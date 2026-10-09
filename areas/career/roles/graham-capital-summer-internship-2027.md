@@ -12,7 +12,7 @@ closes: ""
 date_confidence: stated
 score: 89
 score_note: "Eligibility 35/35: the gate is two completed undergraduate years before the summer, which he has by June 2027, and 'Spring 2029' is a dropdown option on the form. Edge 18/25: the FOMC engine and the order-book simulator are macro/trading work a sophomore rarely has; founder record is secondary here. Vector 18/20: global-macro and trend-following fund with discretionary and quant trading books. Timing 9/10: no close date stated (decay risk), ~10-minute form, no essays. Logistics 9/10: NYC office reachable from Hoboken; Rowayton is ~75 min. Firm is 209 employees (Form ADV Item 5.A, 2026-07-07): Tier B."
-apply_url: https://boards.greenhouse.io/grahamcapitalmanagement/jobs/4721074005?gh_jid=4721074005
+apply_url: https://job-boards.greenhouse.io/grahamcapitalmanagement/jobs/4721074005
 source_urls:
   - https://boards.greenhouse.io/grahamcapitalmanagement/jobs/4721074005?gh_jid=4721074005
   - https://boards-api.greenhouse.io/v1/boards/grahamcapitalmanagement/jobs/4721074005?questions=true
@@ -146,3 +146,4 @@ and the non-investment departments.
   - **Undefined "18.5 points":** it is now explained in the walk-through (on the strip's 196 meetings, 83.1% vs 64.6% recall on moves, both at 5.3% false alarms), and the futures-as-input question is flagged for him to check in the repo.
   - **Weak opening:** the letter no longer opens by restating Graham's own department list; it opens with the failed test. The generic lines are cut ("I've applied that habit elsewhere", the HSF/Merck sentence in the letter). Trend-following, Graham's core identity, is now addressed in the letter and in "Why Graham?". The weak "why a sophomore" answer was replaced. Work-authorization answers now cite profile.yml, and the Rowayton commute is flagged as his decision.
   - The ATS note had misreported its own misses and is corrected.
+- 2026-10-09 — Sweep flagged URL drift [MOVED]: boards.greenhouse.io now 301s to job-boards.greenhouse.io. Greenhouse API 4721074005 re-read: 200, unchanged ('completed at least two (2) years of undergraduate studies', GPA 3.5). apply_url updated to the job-boards host. Still open, undated.

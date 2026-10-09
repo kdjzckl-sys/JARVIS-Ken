@@ -1,0 +1,12 @@
+{
+  "_what": "Tools NO headless fleet run may call, whatever the agent file, prompt or bus message asks for. Read by bin/lib/fleet-deny.ps1 (PowerShell dispatch) and jarvis-voice/jarvis_voice/subagent_client.py (bus claude engine). Both fail CLOSED to a built-in floor if this file is unreadable.",
+  "_scope": "Headless dispatch only. Kenneth's interactive sessions are NOT bound by this file. A global settings deny would bind them too; that is staged in os/forge/proposals/2026-10-09-higgsfield-stills/, not applied.",
+  "_format": "Claude Code permission-rule names. One entry per item, no commas (the list is passed comma-joined to --disallowedTools). mcp__<server> denies every tool of that server; mcp__<server>__* is the wildcard form of the same rule.",
+  "deny": [
+    "mcp__claude_ai_Higgsfield",
+    "mcp__claude_ai_Higgsfield__*"
+  ],
+  "why": {
+    "mcp__claude_ai_Higgsfield": "Kenneth banned Higgsfield for the fleet on 2026-06-20 (paid generator, outside the free + commercial-safe stack). Enforced here 2026-10-09: until then the ban lived only in prose, and a headless claude -p keeps the claude.ai connectors."
+  }
+}

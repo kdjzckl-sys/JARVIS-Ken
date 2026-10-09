@@ -1,4 +1,4 @@
-<#
+﻿<#
   goals-lib.ps1 — shared goal-file parsing + gate evaluation.
 
   The single source of truth for "is this goal done?". Dot-sourced by BOTH

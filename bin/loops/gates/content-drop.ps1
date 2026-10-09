@@ -1,4 +1,4 @@
-# Content-drop gate — exits 0 when >= Min posting-ready REELS for the given brand
+﻿# Content-drop gate — exits 0 when >= Min posting-ready REELS for the given brand
 # were produced in the last WindowDays, else 1. Gate for goals/auctus-content.md
 # and goals/altego-content.md.
 #

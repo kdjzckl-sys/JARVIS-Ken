@@ -1,19 +1,21 @@
 ---
 employer: Morgan Stanley
-role: Early Insights Program
+role: "Morgan Stanley 2026 Early Insights Program"
 lane: s-and-t
-status: "watch"
-term: Academic year 2026-27 (2027 cycle not yet posted)
-class_years: "2025 cycle stated: 'Open to all. First and second year students graduating between December 2026 and June 2028.'"
+status: open
+term: "Virtual, two live sessions: November 2nd and November 5th (2026), 5:30pm ET"
+class_years: "'This program is open to second-year undergraduate students graduating between December 2028 and June 2029' (US req opp 22166, read 2026-10-09)"
 eligible: yes
-location: New York / virtual
+location: Virtual (Americas / United States of America)
 opens: ""
-closes: ""
+closes: 2026-10-30
 date_confidence: estimated
-score: 74
-score_note: "PROMOTED from unverified — the program verified first-party via Morgan Stanley's own ATS and it explicitly carries a Sales & Trading track for first- and second-year students, which is the compass. Capped by timing: the 2026 cycle is closed and the 2027 cycle has not posted, so there is nothing to apply to today."
-apply_url: ""
+score: 87
+score_note: "Eligibility 35/35: names his window (Dec 2028 - Jun 2029) verbatim. Edge 12/25: a registration screen, the founder profile helps but is not the selector. Vector 20/20: Sales & Trading is a named track at a bulge bracket, the compass line. Timing 10/10: virtual, two evenings. Logistics 10/10. CLOSE DATE IS ESTIMATED: the first-party page states none; 10-30 is the ProspectRock aggregator's figure, consistent with the 2025 pattern, and the sessions begin 11-02. MS closed its UK edition early 'due to exceptionally high demand'; register early."
+apply_url: https://morganstanley.tal.net/vx/lang-en-GB/mobile-0/brand-2/candidate/so/pm/1/pl/2/opp/22166-Morgan-Stanley-2026-Early-Insights-Program/en-GB
 source_urls:
+  - https://morganstanley.tal.net/vx/lang-en-GB/mobile-0/brand-2/candidate/so/pm/1/pl/2/opp/22166-Morgan-Stanley-2026-Early-Insights-Program/en-GB
+  - https://morganstanley.tal.net/vx/lang-en-GB/mobile-0/brand-2/candidate/jobboard/vacancy/2/adv/
   - https://morganstanley.tal.net/vx/lang-en-GB/mobile-0/brand-2/candidate/so/pm/1/pl/2/opp/20971-2026-Morgan-Stanley-Early-Insights-Series/en-GB
   - https://morganstanley.tal.net/vx/mobile-0/brand-2/spa-1/candidate/so/pm/1/pl/2/opp/18605-2025-Early-Insights-Program/en-GB
 lead_urls:
@@ -24,10 +26,29 @@ packet: none
 cv_variant: "S&T"
 sourced: 2026-08-01
 applied: ""
-revisit: "2026-10-10"
+revisit: "2026-10-13"
 ---
 
 # Morgan Stanley — Early Insights Program
+
+> ### 2026-10-09: THE US 2026 PROGRAMME IS POSTED, FIRST-PARTY. `watch` → `open`.
+> Morgan Stanley's own tal.net board (vacancy page 2) now carries **opp 22166, "Morgan Stanley 2026
+> Early Insights Program"**: Region Americas, Location United States of America, Audience
+> "Sophomore/2nd Year", Format Virtual. Verbatim:
+> - *"This program is open to second-year undergraduate students graduating between December 2028
+>   and June 2029"*. That is his window. **eligible: yes.**
+> - Tracks named: *"Investment Banking, Global Capital Markets, Sales & Trading, Research, Wealth
+>   Management, Investment Management"*.
+> - *"Dates: November 2nd and November 5th, Time: 5:30pm ET, Location: Virtual"*.
+>
+> **What the page does NOT state: a registration deadline.** The `closes: 2026-10-30` is
+> `estimated` (ProspectRock aggregator, consistent with the 2025 US cycle). The real ceiling is
+> the first session on 11-02. Morgan Stanley's UK 2026 edition (opp 20971) closed early *"due to
+> exceptionally high demand"*, so the estimate is an upper bound, not a promise.
+> **The registration form's fields were not read** (hunter does not open application portals). No
+> written packet exists for a registration whose questions are unknown. Attach the S&T PDF.
+>
+> The older material below (2025 cycle, UK edition) is kept for the audit trail.
 
 > ✅ **P0 verification from the 2026-08-01 pass is CLOSED.** Promoted `unverified` → `watch`.
 > The program is real, structurally sophomore-eligible, and carries a Sales & Trading track.

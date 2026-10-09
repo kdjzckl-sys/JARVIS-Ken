@@ -1,4 +1,4 @@
-<#
+﻿<#
   goal-runner.ps1 — drives the goals/ layer.
 
   For each active goal file in goals/*.md:
@@ -87,6 +87,24 @@ foreach ($f in $files) {
   }
 
   $gate = Test-Gate $text $f.FullName
+  # Backlog hold (2026-10-09): the gate says production is paused because the
+  # unconsumed backlog is over its cap. Skip, but never silently: print the
+  # reason and, on a LIVE pass, write one status=skipped line to the cost ledger
+  # so /usage, os/health.py and loop-health all see the pause and why.
+  if ($gate.hold) {
+    Write-Output ("[hold]  {0,-18} owner={1,-9} skipped: {2}" -f $slug, $owner, $gate.detail)
+    if ($Live) {
+      $ledgerLib = Join-Path $RepoRoot 'bin\lib\usage-ledger.ps1'
+      if (Test-Path $ledgerLib) {
+        . $ledgerLib
+        [void](Write-AgentUsage -Agent $owner -Lane 'loop' -Status 'skipped' -Reason 'backlog_hold' `
+                 -Detail $gate.detail -Extra @{ loop = $slug } -RepoRoot $RepoRoot)
+      } else {
+        Write-Output "        WARN: bin\lib\usage-ledger.ps1 missing - hold not ledgered"
+      }
+    }
+    continue
+  }
   if ($gate.green) {
     Write-Output ("[green] {0,-18} owner={1,-9} gate OK -> nothing to do | {2}" -f $slug, $owner, $gate.detail)
     continue
@@ -132,9 +150,45 @@ foreach ($f in $files) {
     continue
   }
 
+  # --- Routing wins (2026-10-09) -------------------------------------------
+  # This runner used to stamp its OWN -Model / -MaxItersPerGoal / -MaxUsdPerGoal
+  # into every goal's config on every LIVE pass, silently overwriting what
+  # routing/apply.ps1 wrote from the ratified table. loop:auctus-content-quality
+  # is ratified as an Opus JUDGE loop at 4 iters / $5 (applied 2026-08-23) and
+  # was running on Sonnet at 8 / $8 because of it - nobody hand-edited it.
+  # Now the ratified route decides the MODEL, and its caps are CEILINGS on this
+  # runner's own pacing caps (the evening pass passes lower ones; the lower cap
+  # wins). Read-only on routing/: resolve.ps1 re-runs the sensitivity + lane
+  # gates, and per its contract any non-zero exit means DO NOT DISPATCH. An
+  # unknown workload resolves to the defaults (Class A, sonnet-5), which is what
+  # this runner used before, so unlisted goals do not change.
+  $goalModel = $Model; $goalIters = $MaxItersPerGoal; $goalUsd = $MaxUsdPerGoal; $routeNote = "runner defaults"
+  $resolver = Join-Path $RepoRoot 'routing\resolve.ps1'
+  if (Test-Path $resolver) {
+    $prevEap = $ErrorActionPreference; $ErrorActionPreference = 'Continue'
+    try { $rRaw = & powershell.exe -NoProfile -ExecutionPolicy Bypass -File $resolver -Workload "loop:$slug" -Field json 2>&1 | Out-String; $rCode = $LASTEXITCODE }
+    catch { $rRaw = "$_"; $rCode = 1 }
+    finally { $ErrorActionPreference = $prevEap }
+    if ($rCode -ne 0) {
+      Write-Output ("[BLOCKED] {0,-16} owner={1,-9} routing refused loop:{0} (resolve exit {2}): {3}" -f `
+        $slug, $owner, $rCode, (($rRaw.Trim() -replace '\s+',' ')))
+      continue
+    }
+    $route = $null
+    try { $route = $rRaw | ConvertFrom-Json } catch { $route = $null }
+    if (-not $route -or -not $route.model) {
+      Write-Output ("[BLOCKED] {0,-16} owner={1,-9} routing output unparseable for loop:{0} - not dispatching" -f $slug, $owner)
+      continue
+    }
+    $goalModel = [string]$route.model
+    if ($null -ne $route.maxIters -and [int]$route.maxIters -lt $goalIters) { $goalIters = [int]$route.maxIters }
+    if ($null -ne $route.maxUsd   -and [double]$route.maxUsd -lt $goalUsd)  { $goalUsd   = [double]$route.maxUsd }
+    $routeNote = "route $($route.route) ($($route.status))"
+  }
+
   if (-not $Live) {
-    Write-Output ("[WOULD-RUN] {0,-14} owner={1,-9} gate {2} SHORT | {3} | up to {4} iters / `$$MaxUsdPerGoal" -f `
-      $slug, $owner, $gate.mode, $gate.detail, $MaxItersPerGoal)
+    Write-Output ("[WOULD-RUN] {0,-14} owner={1,-9} gate {2} SHORT | {3} | {4} up to {5} iters / `${6} [{7}]" -f `
+      $slug, $owner, $gate.mode, $gate.detail, $goalModel, $goalIters, $goalUsd, $routeNote)
     continue
   }
 
@@ -153,9 +207,9 @@ foreach ($f in $files) {
     goalFile       = "goals/$($f.Name)"
     planFile       = "goals/$($f.Name)"           # checkboxes live in the same file
     gate           = $gateArr
-    model          = $Model
-    maxIters       = $MaxItersPerGoal
-    maxUsd         = $MaxUsdPerGoal
+    model          = $goalModel                    # ratified route (see "Routing wins" above)
+    maxIters       = $goalIters
+    maxUsd         = $goalUsd
     gitCheckpoint  = $false                        # auto-commit Stop hook handles commits
     requirePlanComplete = $requirePlan             # done = gate green (+ checklist if required)
     promptTemplate = "Act as the {agent} subagent (see .claude/agents/{agent}.md). " +
@@ -169,7 +223,7 @@ foreach ($f in $files) {
   }
   $cfgPath = Join-Path $PSScriptRoot "configs\$slug.loop.json"
   [System.IO.File]::WriteAllText($cfgPath, ($cfg | ConvertTo-Json -Depth 8), (New-Object System.Text.UTF8Encoding($false)))
-  Write-Output ("[LIVE] {0,-18} owner={1} -> agent-loop ({2} iters / `$$MaxUsdPerGoal)" -f $slug, $owner, $MaxItersPerGoal)
+  Write-Output ("[LIVE] {0,-18} owner={1} -> agent-loop ({2}, {3} iters / `${4}, {5})" -f $slug, $owner, $goalModel, $goalIters, $goalUsd, $routeNote)
   & powershell -NoProfile -ExecutionPolicy Bypass -File $AgentLoop -ConfigPath $cfgPath -ProjectDir $RepoRoot
 }
 

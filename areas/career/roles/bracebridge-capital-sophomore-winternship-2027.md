@@ -27,6 +27,7 @@ reviewed: "2026-10-09"
 sourced: 2026-10-09
 applied: ""
 revisit: ""
+resume_as_of: 2026-09-22
 ---
 
 # Bracebridge Capital — 2027 Sophomore Winternship
@@ -127,3 +128,4 @@ coverage is 50%. Every miss is a firm or format noun (bracebridge, boston, nbsp,
   - **Bracebridge-specific close:** the letter now names fixed income and absolute return and ends on the Jan 4-8 week.
   - **Textarea:** "I'm usually the one setting the bar" is cut as self-important for a learning program. The ending is tied to the investment committee and the group project.
   - "International capital markets" is flagged as his to answer, not invented.
+- 2026-10-09 — Hunter daily: Greenhouse API 4729561005 re-read: 200, 'DEADLINE TO APPLY: October 16, 2026 at 12PM EST'. 7 days, noon. resume_as_of set to 2026-09-22, the S&T PDF's generation date (the FOMC and Trading Floor claims are content.py FOMC_B / TFLOOR_B).

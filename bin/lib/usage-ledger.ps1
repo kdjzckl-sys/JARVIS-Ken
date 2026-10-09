@@ -54,6 +54,13 @@
 
 Set-StrictMode -Off
 
+# Fleet-wide tool denies (bin/lib/fleet-deny.json; the Higgsfield ban). Every
+# Invoke-ClaudeLedgered call passes them, so the loop harness, the judges, the
+# reflectors and reel-nightly's pagani lane are all covered by this one line.
+# If the helper is missing, Invoke-ClaudeLedgered still denies the built-in floor.
+$fleetDenyLib = Join-Path $PSScriptRoot 'fleet-deny.ps1'
+if (Test-Path -LiteralPath $fleetDenyLib) { . $fleetDenyLib }
+
 function Get-JarvisRepoRootForLedger {
     if ($global:JarvisRepoRoot) { return $global:JarvisRepoRoot }
     # bin\lib\usage-ledger.ps1 -> bin\lib -> bin -> <repo>
@@ -348,6 +355,11 @@ function Invoke-ClaudeLedgered {
     if ($PermissionMode)   { $cliList.Add('--permission-mode'); $cliList.Add($PermissionMode) }
     if ($SkipPermissions)  { $cliList.Add('--dangerously-skip-permissions') }
     if ($NoTools)          { $cliList.Add('--tools'); $cliList.Add('none') }
+    # Fleet-wide denies, always (fails closed to the Higgsfield floor). --tools none
+    # only trims the BUILT-IN set, so the deny is still needed on a no-tools call.
+    $denyArg = if (Get-Command Get-FleetDenyArg -ErrorAction SilentlyContinue) { Get-FleetDenyArg } `
+               else { 'mcp__claude_ai_Higgsfield,mcp__claude_ai_Higgsfield__*' }
+    $cliList.Add('--disallowedTools'); $cliList.Add($denyArg)
     foreach ($a in $ExtraArgs) { if ($a) { $cliList.Add($a) } }
     $cliArgs = $cliList.ToArray()
 

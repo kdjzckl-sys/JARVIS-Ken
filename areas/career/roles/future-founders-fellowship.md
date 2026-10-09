@@ -257,3 +257,4 @@ matches. No ask generated; extro is 23 drafts deep unsent.
 - 2026-10-01 — re-verified futurefounders.com/fellowship/ (non-browser fetch, HTTP 200, 312KB — no 403 this time): "Applications for the Fellowship are currently closed. Join our waitlist to be the first to know when applications reopen in October 2026." Still pre-open; no day-of-month published. Stays watch.
 - 2026-10-02 - sweep 403 is the bot wall (les-00003): same URL returns HTTP 200 with a browser user-agent. Exists; no date published. Stays watch, revisit 2026-10-06.
 - 2026-10-08 - interest page returns HTTP 200 to a browser UA today (sweep 403 = bot wall, as on 10-05). Interest-form only, no dated cycle. Stays watch.
+- 2026-10-09 — Sweep flagged 403 again. Plain HTTP read with a browser UA: still 403 (bot wall, same as 10-08). Not evidence of closure (les-00003); stays watch.

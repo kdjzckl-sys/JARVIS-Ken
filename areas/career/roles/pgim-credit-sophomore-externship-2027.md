@@ -332,3 +332,4 @@ the reason he is applying rather than as experience he already has.
 - 2026-10-02 - Workday CXS re-verified: canApply true, endDate 2026-10-19. Unchanged. Sixth by date, deferred above the cap.
 - 2026-10-04 - re-verified Workday CXS R-124932-2: canApply true, endDate 2026-10-19. 15 days - first item off the cap.
 - 2026-10-08 - re-verified: Workday CXS R-124932-2 endDate 2026-10-21, canApply true - 13 days left. `applied:` still empty.
+- 2026-10-09 — Workday CXS R-124932-2 re-read: canApply true, endDate 2026-10-21, Workday counter '11 days left to apply'. On the Piper precedent the req likely drops at the start of 10-21: submit by Tue 10-20. 12 days to the stated close. Enters the queue when Blackstone exits.
