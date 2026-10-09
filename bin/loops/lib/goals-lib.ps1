@@ -33,6 +33,14 @@ function Test-Gate([string]$text, [string]$file, [string]$RepoRoot = $RepoRoot) 
   catch { $out = "$_"; $code = 1 }
   finally { $ErrorActionPreference = $prev; Pop-Location }
   $detail = ($out.Trim() -replace '\s+',' ')
+  # HOLD (2026-10-09): a volume gate may exit 0 with a [HOLD] verdict when the
+  # unconsumed backlog is over its cap (bin/loops/gates/content-drop.ps1). Exit 0
+  # is what stops an agent-loop already in flight; but a hold is NOT done, so it
+  # is never green here - goal-reap must not retire a goal on it, and goal-runner
+  # reports it as [hold] with the reason instead of [green].
+  if (($code -eq 0) -and ($out -match '\[HOLD\]')) {
+    return @{ mode='cmd'; green=$false; hold=$true; detail=$detail }
+  }
   # require_checklist:true -> done needs the cmd gate AND no unchecked boxes.
   $reqField = Get-Field $text 'require_checklist'
   if ($reqField -and ($reqField -match '^(true|yes|1)$')) {

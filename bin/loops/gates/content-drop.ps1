@@ -56,8 +56,9 @@ $RepoRoot = (Resolve-Path $RepoRoot).Path
 $cutoff   = (Get-Date).AddDays(-$WindowDays)
 $queue    = Join-Path $RepoRoot 'areas\reels\queue'
 
-$wanted = if ($Brand -eq 'both') { @('auctus','altego') } else { @($Brand) }
-$count  = 0
+$wanted  = if ($Brand -eq 'both') { @('auctus','altego') } else { @($Brand) }
+$count   = 0
+$backlog = 0   # posting-ready (rendered|approved), never posted, any age
 if (Test-Path $queue) {
   Get-ChildItem -Path $queue -Directory | ForEach-Object {
     $statusFile = Join-Path $_.FullName 'status.json'
@@ -70,9 +71,20 @@ if (Test-Path $queue) {
       if ($s.createdAt) { $created = [datetime]$s.createdAt }
     } catch { }
     if ($null -eq $b) { return }
+    if ($wanted -notcontains $b) { return }
+    # Backlog: everything posting-ready that has not been marked posted. The
+    # cockpit's mark_posted writes status "posted", so posted reels drop out.
+    if ($st -eq 'rendered' -or $st -eq 'approved') { $backlog++ }
     if ($st -ne 'rendered') { return }   # only successfully rendered reels count
-    if (($wanted -contains $b) -and ($created -ge $cutoff)) { $count++ }
+    if ($created -ge $cutoff) { $count++ }
   }
+}
+
+$cap = if ($MaxBacklog -lt 0) { $Min * 7 } else { $MaxBacklog }
+if ($cap -gt 0 -and $backlog -gt $cap) {
+  Write-Output ("content-drop[{0}]: HOLD - backlog {1} posting-ready reels unposted > cap {2}; production paused until posting brings it under the cap (today {3} / min {4}) [HOLD]" -f `
+    $Brand, $backlog, $cap, $count, $Min)
+  exit 0
 }
 
 $verdict = if ($count -ge $Min) { "OK" } else { "SHORT" }
