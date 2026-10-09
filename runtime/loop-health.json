@@ -1,19 +1,24 @@
 {
-    "generated":  "2026-10-09T12:28:06",
+    "generated":  "2026-10-09T18:14:23",
     "summary":  {
-                    "total":  71,
-                    "ok":  47,
-                    "failed":  12,
-                    "killed":  null,
+                    "total":  72,
+                    "ok":  50,
+                    "failed":  9,
+                    "killed":  6,
                     "stale":  0,
                     "deferred":  null,
                     "never":  0,
-                    "running":  9,
+                    "running":  5,
                     "pending":  null,
                     "idle":  0
                 },
-    "attention":  12,
+    "attention":  15,
     "gitLock":  null,
+    "backup":  {
+                   "unpushed":  545,
+                   "oldestUnpushed":  "2026-09-22T10:07:44",
+                   "ageHours":  416.1
+               },
     "loops":  [
                   {
                       "name":  "JARVIS-Agent-Bugatti",
@@ -21,9 +26,9 @@
                       "code":  1,
                       "label":  "exited with error (1)",
                       "lastRun":  "2026-10-07T13:55:35",
-                      "nextRun":  "2026-10-10T07:11:02",
-                      "ranAgoHrs":  46.5,
-                      "cadenceHrs":  65.3,
+                      "nextRun":  "2026-10-10T07:05:34",
+                      "ranAgoHrs":  52.3,
+                      "cadenceHrs":  65.2,
                       "stale":  false
                   },
                   {
@@ -32,9 +37,9 @@
                       "code":  1,
                       "label":  "exited with error (1)",
                       "lastRun":  "2026-10-09T10:46:15",
-                      "nextRun":  "2026-10-10T10:06:42",
-                      "ranAgoHrs":  1.7,
-                      "cadenceHrs":  23.3,
+                      "nextRun":  "2026-10-10T10:09:34",
+                      "ranAgoHrs":  7.5,
+                      "cadenceHrs":  23.4,
                       "stale":  false
                   },
                   {
@@ -43,20 +48,20 @@
                       "code":  2147946720,
                       "label":  "error 0x800710E0",
                       "lastRun":  "2026-10-09T10:12:16",
-                      "nextRun":  "2026-10-10T08:45:50",
-                      "ranAgoHrs":  2.3,
+                      "nextRun":  "2026-10-10T08:46:11",
+                      "ranAgoHrs":  8,
                       "cadenceHrs":  22.6,
                       "stale":  false
                   },
                   {
-                      "name":  "JARVIS-Agent-Kenny-Close",
+                      "name":  "JARVIS-Agent-Kenny-Midday",
                       "status":  "failed",
                       "code":  1,
                       "label":  "exited with error (1)",
-                      "lastRun":  "2026-10-08T16:15:18",
-                      "nextRun":  "2026-10-09T16:16:02",
-                      "ranAgoHrs":  20.2,
-                      "cadenceHrs":  24,
+                      "lastRun":  "2026-10-09T12:37:02",
+                      "nextRun":  "2026-10-10T12:30:45",
+                      "ranAgoHrs":  5.6,
+                      "cadenceHrs":  23.9,
                       "stale":  false
                   },
                   {
@@ -65,9 +70,9 @@
                       "code":  2147946720,
                       "label":  "error 0x800710E0",
                       "lastRun":  "2026-10-09T10:12:16",
-                      "nextRun":  "2026-10-10T09:45:00",
-                      "ranAgoHrs":  2.3,
-                      "cadenceHrs":  23.5,
+                      "nextRun":  "2026-10-10T09:46:16",
+                      "ranAgoHrs":  8,
+                      "cadenceHrs":  23.6,
                       "stale":  false
                   },
                   {
@@ -76,19 +81,8 @@
                       "code":  1,
                       "label":  "exited with error (1)",
                       "lastRun":  "2026-10-08T18:19:57",
-                      "nextRun":  "2026-10-09T18:29:18",
-                      "ranAgoHrs":  18.1,
-                      "cadenceHrs":  24.2,
-                      "stale":  false
-                  },
-                  {
-                      "name":  "JARVIS-Agent-Kenny-Postclose",
-                      "status":  "failed",
-                      "code":  1,
-                      "label":  "exited with error (1)",
-                      "lastRun":  "2026-10-08T17:30:03",
-                      "nextRun":  "2026-10-09T17:30:49",
-                      "ranAgoHrs":  19,
+                      "nextRun":  "2026-10-09T18:19:20",
+                      "ranAgoHrs":  23.9,
                       "cadenceHrs":  24,
                       "stale":  false
                   },
@@ -98,20 +92,9 @@
                       "code":  1,
                       "label":  "exited with error (1)",
                       "lastRun":  "2026-10-09T11:04:23",
-                      "nextRun":  "2026-10-10T11:07:32",
-                      "ranAgoHrs":  1.4,
-                      "cadenceHrs":  24.1,
-                      "stale":  false
-                  },
-                  {
-                      "name":  "JARVIS-Autoresearch-Extro",
-                      "status":  "failed",
-                      "code":  1,
-                      "label":  "exited with error (1)",
-                      "lastRun":  "2026-10-09T10:12:17",
-                      "nextRun":  "2026-10-09T15:29:47",
-                      "ranAgoHrs":  2.3,
-                      "cadenceHrs":  5.3,
+                      "nextRun":  "2026-10-10T11:06:53",
+                      "ranAgoHrs":  7.2,
+                      "cadenceHrs":  24,
                       "stale":  false
                   },
                   {
@@ -120,8 +103,8 @@
                       "code":  2147946720,
                       "label":  "error 0x800710E0",
                       "lastRun":  "2026-09-29T00:54:45",
-                      "nextRun":  "2026-10-09T20:03:53",
-                      "ranAgoHrs":  251.6,
+                      "nextRun":  "2026-10-09T20:06:02",
+                      "ranAgoHrs":  257.3,
                       "cadenceHrs":  259.2,
                       "stale":  false
                   },
@@ -131,20 +114,9 @@
                       "code":  3,
                       "label":  "error 0x3",
                       "lastRun":  "2026-10-05T17:00:40",
-                      "nextRun":  "2026-10-12T06:44:55",
-                      "ranAgoHrs":  91.5,
-                      "cadenceHrs":  157.7,
-                      "stale":  false
-                  },
-                  {
-                      "name":  "JARVIS-Sticky-2026-10-08-AltEgo-LinkedIn-Open",
-                      "status":  "failed",
-                      "code":  2147946720,
-                      "label":  "error 0x800710E0",
-                      "lastRun":  "2026-10-09T11:57:43",
-                      "nextRun":  "2026-10-10T07:09:22",
-                      "ranAgoHrs":  0.5,
-                      "cadenceHrs":  19.2,
+                      "nextRun":  "2026-10-12T06:30:24",
+                      "ranAgoHrs":  97.2,
+                      "cadenceHrs":  157.5,
                       "stale":  false
                   },
                   {
@@ -153,9 +125,64 @@
                       "code":  267014,
                       "label":  "terminated by user",
                       "lastRun":  "2026-09-06T15:11:32",
-                      "nextRun":  "2026-10-09T15:27:27",
-                      "ranAgoHrs":  789.3,
-                      "cadenceHrs":  792.3,
+                      "nextRun":  "2026-10-09T18:42:51",
+                      "ranAgoHrs":  795,
+                      "cadenceHrs":  795.5,
+                      "stale":  false
+                  },
+                  {
+                      "name":  "JARVIS-Sticky-2026-10-08-AltEgo-LinkedIn",
+                      "status":  "killed",
+                      "code":  267014,
+                      "label":  "terminated by user",
+                      "lastRun":  "2026-10-09T17:09:16",
+                      "nextRun":  "2026-10-10T12:12:20",
+                      "ranAgoHrs":  1.1,
+                      "cadenceHrs":  19.1,
+                      "stale":  false
+                  },
+                  {
+                      "name":  "JARVIS-Sticky-2026-10-08-Bottleneck01",
+                      "status":  "killed",
+                      "code":  267014,
+                      "label":  "terminated by user",
+                      "lastRun":  "2026-10-09T17:03:53",
+                      "nextRun":  "2026-10-10T12:01:23",
+                      "ranAgoHrs":  1.2,
+                      "cadenceHrs":  19,
+                      "stale":  false
+                  },
+                  {
+                      "name":  "JARVIS-Sticky-2026-10-08-ST-Drafts",
+                      "status":  "killed",
+                      "code":  267014,
+                      "label":  "terminated by user",
+                      "lastRun":  "2026-10-09T17:00:01",
+                      "nextRun":  "2026-10-10T12:08:03",
+                      "ranAgoHrs":  1.2,
+                      "cadenceHrs":  19.1,
+                      "stale":  false
+                  },
+                  {
+                      "name":  "JARVIS-Sticky-2026-10-09-Unity-Decks",
+                      "status":  "killed",
+                      "code":  267014,
+                      "label":  "terminated by user",
+                      "lastRun":  "2026-10-09T17:13:50",
+                      "nextRun":  "2026-10-10T12:14:41",
+                      "ranAgoHrs":  1,
+                      "cadenceHrs":  19,
+                      "stale":  false
+                  },
+                  {
+                      "name":  "JarvisWatchdog",
+                      "status":  "killed",
+                      "code":  267014,
+                      "label":  "terminated by user",
+                      "lastRun":  "2026-10-09T18:10:17",
+                      "nextRun":  "2026-10-09T18:15:16",
+                      "ranAgoHrs":  0.1,
+                      "cadenceHrs":  0.1,
                       "stale":  false
                   },
                   {
@@ -164,9 +191,9 @@
                       "code":  0,
                       "label":  "exited 0 but never ran -- commit_pressure",
                       "lastRun":  "2026-10-05T13:56:15",
-                      "nextRun":  "2026-10-12T06:40:10",
-                      "ranAgoHrs":  94.5,
-                      "cadenceHrs":  160.7,
+                      "nextRun":  "2026-10-12T06:31:51",
+                      "ranAgoHrs":  100.3,
+                      "cadenceHrs":  160.6,
                       "stale":  false
                   },
                   {
@@ -176,52 +203,19 @@
                       "label":  "currently running",
                       "lastRun":  "2026-10-08T12:10:28",
                       "nextRun":  null,
-                      "ranAgoHrs":  24.3,
+                      "ranAgoHrs":  30.1,
                       "cadenceHrs":  null,
                       "stale":  false
                   },
                   {
-                      "name":  "JARVIS-Sticky-2026-10-08-AltEgo-LinkedIn",
+                      "name":  "JARVIS-Dyno-Outbound",
                       "status":  "running",
                       "code":  267009,
                       "label":  "currently running",
-                      "lastRun":  "2026-10-09T12:02:07",
-                      "nextRun":  "2026-10-09T17:01:19",
-                      "ranAgoHrs":  0.4,
-                      "cadenceHrs":  5,
-                      "stale":  false
-                  },
-                  {
-                      "name":  "JARVIS-Sticky-2026-10-08-Bottleneck01",
-                      "status":  "running",
-                      "code":  267009,
-                      "label":  "currently running",
-                      "lastRun":  "2026-10-09T12:02:50",
-                      "nextRun":  "2026-10-09T17:11:00",
-                      "ranAgoHrs":  0.4,
-                      "cadenceHrs":  5.1,
-                      "stale":  false
-                  },
-                  {
-                      "name":  "JARVIS-Sticky-2026-10-08-ST-Drafts",
-                      "status":  "running",
-                      "code":  267009,
-                      "label":  "currently running",
-                      "lastRun":  "2026-10-09T12:06:40",
-                      "nextRun":  "2026-10-09T17:06:19",
-                      "ranAgoHrs":  0.4,
-                      "cadenceHrs":  5,
-                      "stale":  false
-                  },
-                  {
-                      "name":  "JARVIS-Sticky-2026-10-09-Unity-Decks",
-                      "status":  "running",
-                      "code":  267009,
-                      "label":  "currently running",
-                      "lastRun":  "2026-10-09T12:01:28",
-                      "nextRun":  "2026-10-09T17:10:48",
-                      "ranAgoHrs":  0.4,
-                      "cadenceHrs":  5.2,
+                      "lastRun":  "2026-10-09T18:14:23",
+                      "nextRun":  "2026-10-09T18:34:45",
+                      "ranAgoHrs":  0,
+                      "cadenceHrs":  0.3,
                       "stale":  false
                   },
                   {
@@ -231,7 +225,7 @@
                       "label":  "currently running",
                       "lastRun":  "2026-10-08T12:10:27",
                       "nextRun":  null,
-                      "ranAgoHrs":  24.3,
+                      "ranAgoHrs":  30.1,
                       "cadenceHrs":  null,
                       "stale":  false
                   },
@@ -240,21 +234,10 @@
                       "status":  "running",
                       "code":  267009,
                       "label":  "currently running",
-                      "lastRun":  "2026-10-09T12:13:45",
+                      "lastRun":  "2026-10-09T13:04:13",
                       "nextRun":  null,
-                      "ranAgoHrs":  0.2,
+                      "ranAgoHrs":  5.2,
                       "cadenceHrs":  null,
-                      "stale":  false
-                  },
-                  {
-                      "name":  "JarvisWatchdog",
-                      "status":  "running",
-                      "code":  267009,
-                      "label":  "currently running",
-                      "lastRun":  "2026-10-09T12:25:17",
-                      "nextRun":  "2026-10-09T12:30:16",
-                      "ranAgoHrs":  0,
-                      "cadenceHrs":  0.1,
                       "stale":  false
                   },
                   {
@@ -262,9 +245,9 @@
                       "status":  "running",
                       "code":  267009,
                       "label":  "currently running",
-                      "lastRun":  "2026-10-08T12:10:27",
+                      "lastRun":  "2026-10-09T12:57:46",
                       "nextRun":  null,
-                      "ranAgoHrs":  24.3,
+                      "ranAgoHrs":  5.3,
                       "cadenceHrs":  null,
                       "stale":  false
                   },
@@ -272,9 +255,9 @@
                       "name":  "JARVIS-Sticky-2026-10-20-TD-Securities",
                       "status":  "pending",
                       "code":  267011,
-                      "label":  "registered; first run due 10-20 09:00",
+                      "label":  "registered; first run due 10-20 09:01",
                       "lastRun":  null,
-                      "nextRun":  "2026-10-20T09:00:37",
+                      "nextRun":  "2026-10-20T09:01:29",
                       "ranAgoHrs":  null,
                       "cadenceHrs":  null,
                       "stale":  false
@@ -285,9 +268,9 @@
                       "code":  0,
                       "label":  "success",
                       "lastRun":  "2026-10-09T10:39:31",
-                      "nextRun":  "2026-10-13T08:09:38",
-                      "ranAgoHrs":  1.8,
-                      "cadenceHrs":  93.5,
+                      "nextRun":  "2026-10-13T08:05:16",
+                      "ranAgoHrs":  7.6,
+                      "cadenceHrs":  93.4,
                       "stale":  false
                   },
                   {
@@ -296,9 +279,9 @@
                       "code":  0,
                       "label":  "success",
                       "lastRun":  "2026-10-04T02:50:44",
-                      "nextRun":  "2026-10-10T08:03:34",
-                      "ranAgoHrs":  129.6,
-                      "cadenceHrs":  149.2,
+                      "nextRun":  "2026-10-10T08:07:49",
+                      "ranAgoHrs":  135.4,
+                      "cadenceHrs":  149.3,
                       "stale":  false
                   },
                   {
@@ -307,9 +290,9 @@
                       "code":  0,
                       "label":  "success",
                       "lastRun":  "2026-10-06T06:09:05",
-                      "nextRun":  "2026-10-13T06:02:51",
-                      "ranAgoHrs":  78.3,
-                      "cadenceHrs":  167.9,
+                      "nextRun":  "2026-10-13T06:11:26",
+                      "ranAgoHrs":  84.1,
+                      "cadenceHrs":  168,
                       "stale":  false
                   },
                   {
@@ -318,9 +301,9 @@
                       "code":  0,
                       "label":  "success",
                       "lastRun":  "2026-10-09T07:10:39",
-                      "nextRun":  "2026-10-10T02:42:26",
-                      "ranAgoHrs":  5.3,
-                      "cadenceHrs":  19.5,
+                      "nextRun":  "2026-10-10T02:49:40",
+                      "ranAgoHrs":  11.1,
+                      "cadenceHrs":  19.7,
                       "stale":  false
                   },
                   {
@@ -329,8 +312,8 @@
                       "code":  0,
                       "label":  "success",
                       "lastRun":  "2026-10-09T12:11:24",
-                      "nextRun":  "2026-10-10T05:13:41",
-                      "ranAgoHrs":  0.3,
+                      "nextRun":  "2026-10-10T05:08:37",
+                      "ranAgoHrs":  6,
                       "cadenceHrs":  17,
                       "stale":  false
                   },
@@ -340,9 +323,9 @@
                       "code":  0,
                       "label":  "success",
                       "lastRun":  "2026-10-09T07:30:40",
-                      "nextRun":  "2026-10-10T06:05:10",
-                      "ranAgoHrs":  5,
-                      "cadenceHrs":  22.6,
+                      "nextRun":  "2026-10-10T06:02:01",
+                      "ranAgoHrs":  10.7,
+                      "cadenceHrs":  22.5,
                       "stale":  false
                   },
                   {
@@ -351,9 +334,9 @@
                       "code":  0,
                       "label":  "success",
                       "lastRun":  "2026-10-08T14:25:31",
-                      "nextRun":  "2026-10-13T06:30:03",
-                      "ranAgoHrs":  22,
-                      "cadenceHrs":  112.1,
+                      "nextRun":  "2026-10-13T06:42:57",
+                      "ranAgoHrs":  27.8,
+                      "cadenceHrs":  112.3,
                       "stale":  false
                   },
                   {
@@ -362,9 +345,9 @@
                       "code":  0,
                       "label":  "success",
                       "lastRun":  "2026-10-08T14:45:40",
-                      "nextRun":  "2026-10-12T09:03:58",
-                      "ranAgoHrs":  21.7,
-                      "cadenceHrs":  90.3,
+                      "nextRun":  "2026-10-12T09:13:10",
+                      "ranAgoHrs":  27.5,
+                      "cadenceHrs":  90.5,
                       "stale":  false
                   },
                   {
@@ -373,9 +356,9 @@
                       "code":  0,
                       "label":  "success",
                       "lastRun":  "2026-10-04T16:35:34",
-                      "nextRun":  "2026-10-11T09:14:42",
-                      "ranAgoHrs":  115.9,
-                      "cadenceHrs":  160.7,
+                      "nextRun":  "2026-10-11T09:06:55",
+                      "ranAgoHrs":  121.6,
+                      "cadenceHrs":  160.5,
                       "stale":  false
                   },
                   {
@@ -384,9 +367,9 @@
                       "code":  0,
                       "label":  "success",
                       "lastRun":  "2026-10-09T08:14:25",
-                      "nextRun":  "2026-10-10T08:12:29",
-                      "ranAgoHrs":  4.2,
-                      "cadenceHrs":  24,
+                      "nextRun":  "2026-10-10T08:09:04",
+                      "ranAgoHrs":  10,
+                      "cadenceHrs":  23.9,
                       "stale":  false
                   },
                   {
@@ -395,19 +378,30 @@
                       "code":  0,
                       "label":  "success",
                       "lastRun":  "2026-10-09T07:01:14",
-                      "nextRun":  "2026-10-10T06:21:12",
-                      "ranAgoHrs":  5.4,
-                      "cadenceHrs":  23.3,
+                      "nextRun":  "2026-10-10T06:27:51",
+                      "ranAgoHrs":  11.2,
+                      "cadenceHrs":  23.4,
                       "stale":  false
                   },
                   {
-                      "name":  "JARVIS-Agent-Kenny-Midday",
+                      "name":  "JARVIS-Agent-Kenny-Close",
                       "status":  "ok",
                       "code":  0,
                       "label":  "success",
-                      "lastRun":  "2026-10-08T12:30:29",
-                      "nextRun":  "2026-10-09T12:31:51",
-                      "ranAgoHrs":  24,
+                      "lastRun":  "2026-10-09T16:16:38",
+                      "nextRun":  "2026-10-10T16:15:36",
+                      "ranAgoHrs":  2,
+                      "cadenceHrs":  24,
+                      "stale":  false
+                  },
+                  {
+                      "name":  "JARVIS-Agent-Kenny-Postclose",
+                      "status":  "ok",
+                      "code":  0,
+                      "label":  "success",
+                      "lastRun":  "2026-10-09T17:30:41",
+                      "nextRun":  "2026-10-10T17:30:52",
+                      "ranAgoHrs":  0.7,
                       "cadenceHrs":  24,
                       "stale":  false
                   },
@@ -416,9 +410,9 @@
                       "status":  "ok",
                       "code":  0,
                       "label":  "success",
-                      "lastRun":  "2026-10-08T15:01:05",
-                      "nextRun":  "2026-10-09T15:01:05",
-                      "ranAgoHrs":  21.5,
+                      "lastRun":  "2026-10-09T15:00:59",
+                      "nextRun":  "2026-10-10T15:00:27",
+                      "ranAgoHrs":  3.2,
                       "cadenceHrs":  24,
                       "stale":  false
                   },
@@ -428,8 +422,8 @@
                       "code":  0,
                       "label":  "success",
                       "lastRun":  "2026-10-09T07:40:08",
-                      "nextRun":  "2026-10-10T07:40:56",
-                      "ranAgoHrs":  4.8,
+                      "nextRun":  "2026-10-10T07:42:13",
+                      "ranAgoHrs":  10.6,
                       "cadenceHrs":  24,
                       "stale":  false
                   },
@@ -439,9 +433,9 @@
                       "code":  0,
                       "label":  "success",
                       "lastRun":  "2026-10-04T18:39:33",
-                      "nextRun":  "2026-10-11T18:41:15",
-                      "ranAgoHrs":  113.8,
-                      "cadenceHrs":  168,
+                      "nextRun":  "2026-10-11T18:31:45",
+                      "ranAgoHrs":  119.6,
+                      "cadenceHrs":  167.9,
                       "stale":  false
                   },
                   {
@@ -450,8 +444,8 @@
                       "code":  0,
                       "label":  "success",
                       "lastRun":  "2026-10-05T17:05:45",
-                      "nextRun":  "2026-10-12T07:01:42",
-                      "ranAgoHrs":  91.4,
+                      "nextRun":  "2026-10-12T07:02:38",
+                      "ranAgoHrs":  97.1,
                       "cadenceHrs":  157.9,
                       "stale":  false
                   },
@@ -460,10 +454,10 @@
                       "status":  "ok",
                       "code":  0,
                       "label":  "success",
-                      "lastRun":  "2026-10-09T12:19:33",
-                      "nextRun":  "2026-10-09T13:27:46",
-                      "ranAgoHrs":  0.1,
-                      "cadenceHrs":  1.1,
+                      "lastRun":  "2026-10-09T17:31:04",
+                      "nextRun":  "2026-10-09T18:23:36",
+                      "ranAgoHrs":  0.7,
+                      "cadenceHrs":  0.9,
                       "stale":  false
                   },
                   {
@@ -472,8 +466,8 @@
                       "code":  0,
                       "label":  "success",
                       "lastRun":  "2026-10-04T18:07:47",
-                      "nextRun":  "2026-10-11T18:11:22",
-                      "ranAgoHrs":  114.3,
+                      "nextRun":  "2026-10-11T18:11:20",
+                      "ranAgoHrs":  120.1,
                       "cadenceHrs":  168.1,
                       "stale":  false
                   },
@@ -483,8 +477,8 @@
                       "code":  0,
                       "label":  "success",
                       "lastRun":  "2026-10-04T13:30:07",
-                      "nextRun":  "2026-10-11T10:06:29",
-                      "ranAgoHrs":  119,
+                      "nextRun":  "2026-10-11T10:06:59",
+                      "ranAgoHrs":  124.7,
                       "cadenceHrs":  164.6,
                       "stale":  false
                   },
@@ -494,9 +488,9 @@
                       "code":  0,
                       "label":  "success",
                       "lastRun":  "2026-10-09T07:01:13",
-                      "nextRun":  "2026-10-10T05:32:54",
-                      "ranAgoHrs":  5.4,
-                      "cadenceHrs":  22.5,
+                      "nextRun":  "2026-10-10T05:34:26",
+                      "ranAgoHrs":  11.2,
+                      "cadenceHrs":  22.6,
                       "stale":  false
                   },
                   {
@@ -505,9 +499,9 @@
                       "code":  0,
                       "label":  "success",
                       "lastRun":  "2026-10-09T01:19:53",
-                      "nextRun":  "2026-10-10T01:15:59",
-                      "ranAgoHrs":  11.1,
-                      "cadenceHrs":  23.9,
+                      "nextRun":  "2026-10-10T01:29:04",
+                      "ranAgoHrs":  16.9,
+                      "cadenceHrs":  24.2,
                       "stale":  false
                   },
                   {
@@ -516,9 +510,9 @@
                       "code":  0,
                       "label":  "success",
                       "lastRun":  "2026-10-09T10:12:17",
-                      "nextRun":  "2026-10-10T00:16:15",
-                      "ranAgoHrs":  2.3,
-                      "cadenceHrs":  14.1,
+                      "nextRun":  "2026-10-10T00:10:52",
+                      "ranAgoHrs":  8,
+                      "cadenceHrs":  14,
                       "stale":  false
                   },
                   {
@@ -527,9 +521,9 @@
                       "code":  0,
                       "label":  "success",
                       "lastRun":  "2026-10-09T10:12:17",
-                      "nextRun":  "2026-10-10T00:21:04",
-                      "ranAgoHrs":  2.3,
-                      "cadenceHrs":  14.1,
+                      "nextRun":  "2026-10-10T00:09:45",
+                      "ranAgoHrs":  8,
+                      "cadenceHrs":  14,
                       "stale":  false
                   },
                   {
@@ -538,9 +532,20 @@
                       "code":  0,
                       "label":  "success",
                       "lastRun":  "2026-10-09T10:12:17",
-                      "nextRun":  "2026-10-10T00:24:22",
-                      "ranAgoHrs":  2.3,
+                      "nextRun":  "2026-10-10T00:22:44",
+                      "ranAgoHrs":  8,
                       "cadenceHrs":  14.2,
+                      "stale":  false
+                  },
+                  {
+                      "name":  "JARVIS-Autoresearch-Extro",
+                      "status":  "ok",
+                      "code":  0,
+                      "label":  "success",
+                      "lastRun":  "2026-10-09T15:30:58",
+                      "nextRun":  "2026-10-09T18:42:34",
+                      "ranAgoHrs":  2.7,
+                      "cadenceHrs":  3.2,
                       "stale":  false
                   },
                   {
@@ -549,9 +554,9 @@
                       "code":  0,
                       "label":  "success",
                       "lastRun":  "2026-10-09T10:12:17",
-                      "nextRun":  "2026-10-10T00:22:42",
-                      "ranAgoHrs":  2.3,
-                      "cadenceHrs":  14.2,
+                      "nextRun":  "2026-10-10T00:28:42",
+                      "ranAgoHrs":  8,
+                      "cadenceHrs":  14.3,
                       "stale":  false
                   },
                   {
@@ -560,8 +565,8 @@
                       "code":  0,
                       "label":  "success",
                       "lastRun":  "2026-10-09T10:12:17",
-                      "nextRun":  "2026-10-10T00:22:04",
-                      "ranAgoHrs":  2.3,
+                      "nextRun":  "2026-10-10T00:24:17",
+                      "ranAgoHrs":  8,
                       "cadenceHrs":  14.2,
                       "stale":  false
                   },
@@ -570,10 +575,10 @@
                       "status":  "ok",
                       "code":  0,
                       "label":  "success",
-                      "lastRun":  "2026-10-09T10:12:18",
-                      "nextRun":  "2026-10-09T15:35:18",
-                      "ranAgoHrs":  2.3,
-                      "cadenceHrs":  5.4,
+                      "lastRun":  "2026-10-09T15:31:58",
+                      "nextRun":  "2026-10-09T18:34:18",
+                      "ranAgoHrs":  2.7,
+                      "cadenceHrs":  3,
                       "stale":  false
                   },
                   {
@@ -582,9 +587,9 @@
                       "code":  0,
                       "label":  "success",
                       "lastRun":  "2026-10-09T10:12:17",
-                      "nextRun":  "2026-10-10T00:19:12",
-                      "ranAgoHrs":  2.3,
-                      "cadenceHrs":  14.1,
+                      "nextRun":  "2026-10-10T00:03:54",
+                      "ranAgoHrs":  8,
+                      "cadenceHrs":  13.9,
                       "stale":  false
                   },
                   {
@@ -593,8 +598,8 @@
                       "code":  0,
                       "label":  "success",
                       "lastRun":  "2026-10-09T10:12:17",
-                      "nextRun":  "2026-10-10T00:28:13",
-                      "ranAgoHrs":  2.3,
+                      "nextRun":  "2026-10-10T00:29:50",
+                      "ranAgoHrs":  8,
                       "cadenceHrs":  14.3,
                       "stale":  false
                   },
@@ -603,10 +608,10 @@
                       "status":  "ok",
                       "code":  0,
                       "label":  "success",
-                      "lastRun":  "2026-10-09T10:12:18",
-                      "nextRun":  "2026-10-09T12:49:00",
-                      "ranAgoHrs":  2.3,
-                      "cadenceHrs":  2.6,
+                      "lastRun":  "2026-10-09T15:33:37",
+                      "nextRun":  "2026-10-09T18:44:33",
+                      "ranAgoHrs":  2.7,
+                      "cadenceHrs":  3.2,
                       "stale":  false
                   },
                   {
@@ -615,8 +620,8 @@
                       "code":  0,
                       "label":  "success",
                       "lastRun":  "2026-10-09T10:12:18",
-                      "nextRun":  "2026-10-10T00:39:22",
-                      "ranAgoHrs":  2.3,
+                      "nextRun":  "2026-10-10T00:41:07",
+                      "ranAgoHrs":  8,
                       "cadenceHrs":  14.5,
                       "stale":  false
                   },
@@ -626,8 +631,8 @@
                       "code":  0,
                       "label":  "success",
                       "lastRun":  "2026-10-09T07:01:13",
-                      "nextRun":  "2026-10-10T06:31:03",
-                      "ranAgoHrs":  5.4,
+                      "nextRun":  "2026-10-10T06:32:44",
+                      "ranAgoHrs":  11.2,
                       "cadenceHrs":  23.5,
                       "stale":  false
                   },
@@ -638,7 +643,7 @@
                       "label":  "success",
                       "lastRun":  "2026-10-08T12:10:28",
                       "nextRun":  null,
-                      "ranAgoHrs":  24.3,
+                      "ranAgoHrs":  30.1,
                       "cadenceHrs":  null,
                       "stale":  false
                   },
@@ -648,8 +653,8 @@
                       "code":  0,
                       "label":  "success",
                       "lastRun":  "2026-10-09T10:42:37",
-                      "nextRun":  "2026-10-10T09:36:20",
-                      "ranAgoHrs":  1.8,
+                      "nextRun":  "2026-10-10T09:39:35",
+                      "ranAgoHrs":  7.5,
                       "cadenceHrs":  22.9,
                       "stale":  false
                   },
@@ -658,10 +663,10 @@
                       "status":  "ok",
                       "code":  0,
                       "label":  "success",
-                      "lastRun":  "2026-10-08T17:25:35",
-                      "nextRun":  "2026-10-09T12:36:49",
-                      "ranAgoHrs":  19,
-                      "cadenceHrs":  19.2,
+                      "lastRun":  "2026-10-09T17:04:34",
+                      "nextRun":  "2026-10-10T12:43:52",
+                      "ranAgoHrs":  1.2,
+                      "cadenceHrs":  19.7,
                       "stale":  false
                   },
                   {
@@ -670,8 +675,8 @@
                       "code":  0,
                       "label":  "success",
                       "lastRun":  "2026-10-09T07:25:49",
-                      "nextRun":  "2026-10-10T05:47:24",
-                      "ranAgoHrs":  5,
+                      "nextRun":  "2026-10-10T05:47:26",
+                      "ranAgoHrs":  10.8,
                       "cadenceHrs":  22.4,
                       "stale":  false
                   },
@@ -681,20 +686,9 @@
                       "code":  0,
                       "label":  "success",
                       "lastRun":  "2026-10-09T07:01:13",
-                      "nextRun":  "2026-10-10T05:08:36",
-                      "ranAgoHrs":  5.4,
+                      "nextRun":  "2026-10-10T05:05:32",
+                      "ranAgoHrs":  11.2,
                       "cadenceHrs":  22.1,
-                      "stale":  false
-                  },
-                  {
-                      "name":  "JARVIS-Dyno-Outbound",
-                      "status":  "ok",
-                      "code":  0,
-                      "label":  "success",
-                      "lastRun":  "2026-10-09T12:14:23",
-                      "nextRun":  "2026-10-09T12:43:32",
-                      "ranAgoHrs":  0.2,
-                      "cadenceHrs":  0.5,
                       "stale":  false
                   },
                   {
@@ -704,7 +698,7 @@
                       "label":  "success",
                       "lastRun":  "2026-10-08T12:10:58",
                       "nextRun":  null,
-                      "ranAgoHrs":  24.3,
+                      "ranAgoHrs":  30.1,
                       "cadenceHrs":  null,
                       "stale":  false
                   },
@@ -714,9 +708,20 @@
                       "code":  0,
                       "label":  "success",
                       "lastRun":  "2026-10-09T10:15:51",
-                      "nextRun":  "2026-10-09T20:10:25",
-                      "ranAgoHrs":  2.2,
+                      "nextRun":  "2026-10-09T20:07:36",
+                      "ranAgoHrs":  8,
                       "cadenceHrs":  9.9,
+                      "stale":  false
+                  },
+                  {
+                      "name":  "JARVIS-Forge-TradingLab",
+                      "status":  "ok",
+                      "code":  0,
+                      "label":  "success",
+                      "lastRun":  "2026-10-09T18:11:11",
+                      "nextRun":  "2026-10-12T16:58:17",
+                      "ranAgoHrs":  0.1,
+                      "cadenceHrs":  70.8,
                       "stale":  false
                   },
                   {
@@ -725,9 +730,9 @@
                       "code":  0,
                       "label":  "success",
                       "lastRun":  "2026-10-09T07:06:06",
-                      "nextRun":  "2026-10-10T02:08:41",
-                      "ranAgoHrs":  5.4,
-                      "cadenceHrs":  19,
+                      "nextRun":  "2026-10-10T02:01:25",
+                      "ranAgoHrs":  11.1,
+                      "cadenceHrs":  18.9,
                       "stale":  false
                   },
                   {
@@ -736,9 +741,9 @@
                       "code":  0,
                       "label":  "success",
                       "lastRun":  "2026-10-04T19:22:02",
-                      "nextRun":  "2026-10-11T19:11:31",
-                      "ranAgoHrs":  113.1,
-                      "cadenceHrs":  167.8,
+                      "nextRun":  "2026-10-11T19:00:14",
+                      "ranAgoHrs":  118.9,
+                      "cadenceHrs":  167.6,
                       "stale":  false
                   },
                   {
@@ -748,7 +753,7 @@
                       "label":  "success",
                       "lastRun":  "2026-10-08T12:11:13",
                       "nextRun":  null,
-                      "ranAgoHrs":  24.3,
+                      "ranAgoHrs":  30.1,
                       "cadenceHrs":  null,
                       "stale":  false
                   },
@@ -759,7 +764,7 @@
                       "label":  "success",
                       "lastRun":  "2026-10-08T12:10:27",
                       "nextRun":  null,
-                      "ranAgoHrs":  24.3,
+                      "ranAgoHrs":  30.1,
                       "cadenceHrs":  null,
                       "stale":  false
                   },
@@ -769,8 +774,8 @@
                       "code":  0,
                       "label":  "success",
                       "lastRun":  "2026-10-06T06:46:30",
-                      "nextRun":  "2026-10-13T06:45:23",
-                      "ranAgoHrs":  77.7,
+                      "nextRun":  "2026-10-13T06:46:22",
+                      "ranAgoHrs":  83.5,
                       "cadenceHrs":  168,
                       "stale":  false
                   },
@@ -780,9 +785,9 @@
                       "code":  0,
                       "label":  "success",
                       "lastRun":  "2026-10-09T07:21:04",
-                      "nextRun":  "2026-10-09T21:41:38",
-                      "ranAgoHrs":  5.1,
-                      "cadenceHrs":  14.3,
+                      "nextRun":  "2026-10-09T21:31:49",
+                      "ranAgoHrs":  10.9,
+                      "cadenceHrs":  14.2,
                       "stale":  false
                   },
                   {
@@ -791,9 +796,20 @@
                       "code":  0,
                       "label":  "success",
                       "lastRun":  "2026-10-09T07:15:35",
-                      "nextRun":  "2026-10-10T03:34:06",
-                      "ranAgoHrs":  5.2,
-                      "cadenceHrs":  20.3,
+                      "nextRun":  "2026-10-10T03:38:13",
+                      "ranAgoHrs":  11,
+                      "cadenceHrs":  20.4,
+                      "stale":  false
+                  },
+                  {
+                      "name":  "JARVIS-Sticky-2026-10-08-AltEgo-LinkedIn-Open",
+                      "status":  "ok",
+                      "code":  0,
+                      "label":  "success",
+                      "lastRun":  "2026-10-09T17:44:54",
+                      "nextRun":  "2026-10-10T07:03:35",
+                      "ranAgoHrs":  0.5,
+                      "cadenceHrs":  13.3,
                       "stale":  false
                   }
               ]

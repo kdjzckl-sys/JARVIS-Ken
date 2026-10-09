@@ -37,6 +37,35 @@
    normalize the `Trace:` id before dedup. Fold in ultron's P2-2 (Restore-OrphanedAutostash
    base check), P3-1 (stash WARN on every tick) and P3-2 (non-interactive git env).
 
+## Applied 2026-10-09 on Kenneth's "yes apply everything"
+
+- [x] Watchdog autostash fix (ultron SHIP, audited sha256 `40ada8f1...`, live file verified).
+- [x] Step 3: `.gitignore` covers `JARVIS/wiki/raw/agents/bmw/_pm/*.json`.
+- [x] Step 5: backup-freshness alarm in `bin/loops/loop-health.ps1`. Patch: `os/forge/proposals/2026-10-09-backup-freshness-alarm/`. First run: "545 commit(s) exist only on this box; the oldest is 416.1h old."
+- [~] Step 2: the rewrite of the unpushed range runs in a shared bare scratch clone (in progress at the
+      time of writing; check that `filter.log` in the session scratchpad ends with "rewritten"). The live swap is
+      `os/forge/proposals/2026-10-09-offbox-backup-repair-swap.sh`, which compares-and-swaps, keeps
+      `refs/forge-backup/pre-rewrite-main`, and resets only the index. **The safety classifier blocked
+      ANVIL from running it ([Git Destructive]), so Kenneth runs it.** Once main is swapped, the patched
+      watchdog pushes on its next tick (a fast-forward from 13b6a6ef).
+- [ ] Step 4: the auto-commit hook's 50 MB guard. `.claude/**` is outside ANVIL's walls, so JARVIS or
+      Kenneth applies it. Add it right after `& git add -A` in `.claude/hooks/auto-commit.ps1` (:43):
+
+```powershell
+    # >50 MB guard (2026-10-09): GitHub rejects any file over 100 MB, and one blocked every
+    # push for 17 days. Unstage anything over 50 MB that was just added or modified.
+    if (-not $DryRun) {
+        foreach ($f in @(& git diff --cached --name-only --diff-filter=AM 2>$null)) {
+            $p = Join-Path (Get-Location) $f
+            if ((Test-Path -LiteralPath $p) -and ((Get-Item -LiteralPath $p).Length -gt 50MB)) {
+                & git reset -q -- "$f" 2>$null | Out-Null
+            }
+        }
+    }
+```
+
+Then parser-check it (the PS 5.1 traps in MEMORY apply).
+
 ## Ownership
 
 Steps 1-5 touch `.claude/hooks/`, `.gitignore`, `bin/` root scripts and repo history. That's

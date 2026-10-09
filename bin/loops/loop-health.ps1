@@ -214,11 +214,35 @@ try {
   }
 } catch { $gitLock = $null }
 
+# --- off-box backup freshness (2026-10-09) -----------------------------------
+# GitHub rejected every push from 2026-09-22 to 2026-10-09 (a 149.6 MB file went in
+# through the Stop hook's `git add -A`) and nobody saw it for 17 days: each rejection
+# carried a unique Trace id, so the watchdog's dedup never fired, and nothing reads
+# watchdog.log. This reads LOCAL refs only (origin/main is refreshed by the
+# watchdog's fetch/push every tick, so no network here): if the oldest commit that
+# exists only on this box is 24h+ old, the backup is not being received. Read-only.
+$backup = $null
+$prevEap = $ErrorActionPreference
+try {
+  $ErrorActionPreference = 'Continue'
+  $repoRoot = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
+  $unpushed = @(& git -C $repoRoot rev-list --reverse origin/main..main 2>$null)
+  if ($LASTEXITCODE -eq 0 -and $unpushed.Count -gt 0) {
+    $oldestTs = [long](("" + (& git -C $repoRoot log -1 --format=%ct $unpushed[0] 2>$null)).Trim())
+    $oldest = ([DateTimeOffset]::FromUnixTimeSeconds($oldestTs)).LocalDateTime
+    $ageH = [math]::Round(($now - $oldest).TotalHours, 1)
+    if ($ageH -ge 24) {
+      $backup = [ordered]@{ unpushed = $unpushed.Count; oldestUnpushed = $oldest.ToString('s'); ageHours = $ageH }
+    }
+  }
+} catch { $backup = $null } finally { $ErrorActionPreference = $prevEap }
+
 $out = [ordered]@{
   generated = $now.ToString('s')
   summary   = $summary
   attention = $attention
   gitLock   = $gitLock
+  backup    = $backup
   loops     = $loops
 }
 
@@ -228,6 +252,10 @@ $out = [ordered]@{
 # --- markdown block for the brief ------------------------------------------
 function Get-HealthMarkdown {
   $sb = New-Object System.Text.StringBuilder
+  if ($backup) {
+    [void]$sb.AppendLine(("- **Off-box backup STALE**: {0} commit(s) exist only on this box; the oldest is {1}h old ({2}). GitHub is not receiving pushes - check 'ERROR git-push' in the watchdog log." -f `
+      $backup.unpushed, $backup.ageHours, $backup.oldestUnpushed))
+  }
   if ($gitLock) {
     [void]$sb.AppendLine(("- **Auto-commit BLOCKED**: .git/index.lock is {0} min old ({1} bytes) and the watchdog could not prove it stale. Nothing is being committed. Check ``Get-Process git``; if none, delete .git\index.lock." -f `
       $gitLock.ageMinutes, $gitLock.bytes))

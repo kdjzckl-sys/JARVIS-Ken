@@ -222,3 +222,8 @@ areas/network/outbox/st-emails.receipt.jsonl
 
 # Office owner/lock files (Excel/Word/PowerPoint create these while a file is open)
 ~$*
+
+# bmw property-management pulls: regenerable public-record JSON, 50-150 MB each.
+# contacts.json (149.6 MB) went in mid-download via the Stop hook's `git add -A` and
+# GitHub rejected every push from 2026-09-22 to 2026-10-09 (ANVIL backup repair).
+JARVIS/wiki/raw/agents/bmw/_pm/*.json
