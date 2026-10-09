@@ -103,7 +103,11 @@ _CLAUDE_ONLY_AGENTS = frozenset(
      # OS seats (anvil/ballast/outcry/prism/torque), the sales trainer (maverick)
      # and the Pitch Council seat (pitch-seat) shipped as agent defs with no
      # Hermes profile, so a bus dispatch to any of them died "Unknown agent".
-     "anvil", "ballast", "outcry", "prism", "torque", "maverick", "pitch-seat"}
+     "anvil", "ballast", "outcry", "prism", "torque", "maverick", "pitch-seat",
+     # Added 2026-10-09 by ratified decision (decisions/2026-10-09-midas-pagani-claude-lane.md):
+     # these two HAVE Hermes profiles but are moved off Gemini/Mistral to the Claude engine.
+     # Listing them here is what overrides the profile; don't delete the profiles to do it.
+     "midas", "pagani"}
 )
 
 # Per-agent tool grants for the claude engine. Default is read-only — pure

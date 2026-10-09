@@ -307,3 +307,6 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-10-09 11:04] hunter ran — JARVIS/wiki/raw/agents/hunter/2026-10-09-hunter-daily.md (turns=9, cost=$6.5674)
 [2026-10-09 11:58] extro FAILED — no deliverable at JARVIS/wiki/raw/agents/extro (cost $5.8, turns=4, see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\extro\2026-10-09T10-46-23.log)
 [2026-10-09 11:59] pirate FAILED — no deliverable at JARVIS/wiki/raw/agents/pirate (cost $2.15, turns=6, see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\pirate\2026-10-09T11-04-27.log)
+[2026-10-09T12:22:46] [P0] chairman escalation — career: Blackstone Future Leaders closes TONIGHT 11:59pm ET — apply now (~1h + Pymetrics)  Brief: JARVIS/wiki/raw/agents/chairman/2026-10-09-executive-brief.md
+[2026-10-09T12:22:47] [P0] chairman escalation — auctus: EFK+BHS 36d/48d past cold threshold — call or log close-lost today  Brief: JARVIS/wiki/raw/agents/chairman/2026-10-09-executive-brief.md
+[2026-10-09T12:22:47] [P0] chairman escalation — auctus: physical_address null Day 11 — 397 drafts frozen, HPD Lapse window live NOW  Brief: JARVIS/wiki/raw/agents/chairman/2026-10-09-executive-brief.md

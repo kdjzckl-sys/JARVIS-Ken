@@ -46,7 +46,9 @@ $script:_ClaudeOnlyAgents = @(
     # test_claude_only_lists_agree_across_languages fails this file otherwise.
     "bosch",
     # Added 2026-10-09: OS seats + maverick + pitch-seat (no Hermes profiles).
-    "anvil", "ballast", "outcry", "prism", "torque", "maverick", "pitch-seat"
+    "anvil", "ballast", "outcry", "prism", "torque", "maverick", "pitch-seat",
+    # Added 2026-10-09: midas + pagani moved off Hermes to Claude (decisions/2026-10-09-midas-pagani-claude-lane.md).
+    "midas", "pagani"
 )
 
 function _Get-MsgId {

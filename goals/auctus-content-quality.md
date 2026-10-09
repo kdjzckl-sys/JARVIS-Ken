@@ -1,7 +1,7 @@
 # Goal: one publish-ready Auctus post that clears the quality bar, fresh every day
 owner: aston
 verify: rolls
-gate: cmd `powershell -NoProfile -ExecutionPolicy Bypass -File bin/loops/gates/eval-gate.ps1 -Artifact areas/content/auctus/drafts/post.md -Rubric bin/loops/rubrics/aston-content.rubric.json -Model sonnet -MaxAgeHours 20` exits 0
+gate: cmd `powershell -NoProfile -ExecutionPolicy Bypass -File bin/loops/gates/eval-gate.ps1 -Artifact areas/content/auctus/drafts/post.md -Rubric bin/loops/rubrics/aston-content.rubric.json -Model claude-opus-5 -MaxAgeHours 20` exits 0
 status: active
 review: daily
 

@@ -394,6 +394,58 @@
       "rationale": "Nightly vertical rotation added 2026-08-27 at Kenneth's request (six nights, one vertical each). Sourcing + verification is production work, not judgment - same call as loop:bmw, so it inherits that route. Model/budget/MaxTurns are NOT set on this task's own registry entry and cannot be: _runner.ps1 resolves a multi-task agent with Select-Object -First 1, so the weekly JARVIS-Agent-Bmw entry governs both fires. The $8/day sub-budget was added to that governing entry and is SHARED across all bmw fires per day.",
       "status": "staged",
       "staged_note": "RECORDED, NOT RATIFIED. Written by JARVIS on 2026-08-27 so a live Class A lane is not running outside the routing table. It changes no existing route - it documents the route the new task already inherits. Run /council to ratify or re-route."
+    },
+    "agent:midas": {
+      "type": "agent-task",
+      "config": "bin/agents/registry.ps1 -> JARVIS-Agent-Midas (lane added by ANVIL 2026-10-09)",
+      "agent": "midas",
+      "class": "A",
+      "class_reason": "Alt. Ego content execution (calendar, launch sequences, reply playbooks) built on vault context and pre-beta positioning.",
+      "current": {
+        "engine": "hermes",
+        "model": "gemini-3.1-flash-lite"
+      },
+      "route": "sonnet-5",
+      "effort": "medium",
+      "optimize": true,
+      "rationale": "Moved off Hermes (Gemini/Mistral) to the Claude headless engine: 6+ weeks of no scheduled output, every Hermes bus dispatch timed out or wrote an unledgered brief, and Class A payloads should not sit on third-party providers. Runs on its trigger and on demand, no fixed clock.",
+      "status": "ratified",
+      "ratified": {
+        "date": "2026-10-09",
+        "by": "kenneth",
+        "how": "Explicit approval in the JARVIS session: 'yes move midas and pagani' (ANVIL proposal P1).",
+        "decision": "decisions/2026-10-09-midas-pagani-claude-lane.md"
+      },
+      "kill_check": {
+        "date": "2026-10-30",
+        "condition": "> $10/week for midas+pagani and no brief reaching a posted Alt. Ego reel within 21 days -> on-demand only"
+      }
+    },
+    "agent:pagani": {
+      "type": "agent-task",
+      "config": "bin/agents/registry.ps1 -> JARVIS-Agent-Pagani (lane added by ANVIL 2026-10-09)",
+      "agent": "pagani",
+      "class": "A",
+      "class_reason": "Alt. Ego video production planning tied to brand identity and unreleased product framing; same call as loop:studio-content-engine.",
+      "current": {
+        "engine": "hermes",
+        "model": "mistral-medium-2604"
+      },
+      "route": "sonnet-5",
+      "effort": "medium",
+      "optimize": true,
+      "rationale": "Moved off Hermes (Gemini/Mistral) to the Claude headless engine: 6+ weeks of no scheduled output, every Hermes bus dispatch timed out or wrote an unledgered brief, and Class A payloads should not sit on third-party providers. Runs on its trigger and on demand, no fixed clock.",
+      "status": "ratified",
+      "ratified": {
+        "date": "2026-10-09",
+        "by": "kenneth",
+        "how": "Explicit approval in the JARVIS session: 'yes move midas and pagani' (ANVIL proposal P1).",
+        "decision": "decisions/2026-10-09-midas-pagani-claude-lane.md"
+      },
+      "kill_check": {
+        "date": "2026-10-30",
+        "condition": "> $10/week for midas+pagani and no brief reaching a posted Alt. Ego reel within 21 days -> on-demand only"
+      }
     }
   },
   "open_lane_candidates": {
