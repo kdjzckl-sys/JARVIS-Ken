@@ -51,7 +51,7 @@ This is the single most common way a role board wastes a student's time. Kenneth
 | **2028** | after junior | **The flagship SA cycle** (penultimate summer) | ~early–mid 2027 |
 | 2029 | after senior | Full-time analyst | 2028, mostly via SA return offer |
 
-**A "Summer 2027 Summer Analyst" posting at a bulge bracket is class of 2028 — not his.** Those are `watch`, never `apply`. Treat any posting that says "approaching final year of study" or "penultimate year" as a Summer 2028 rehearsal, and record what it will require so he's ready when it's his turn.
+**A "Summer 2027 Summer Analyst" posting at a bulge bracket is class of 2028 — not his.** A class-year miss alone never routes a role to `watch` or `killed`; score and route it by the class-year rule under Fit scoring. Treat any posting that says "approaching final year of study" or "penultimate year" as a Summer 2028 rehearsal, and record what it will require so he's ready when it's his turn.
 
 **What is live for him right now (Aug 2026):** sophomore early-insight programs (they open the summer before sophomore year and run into the fall — this window is open), VC student fellowships (class-agnostic), AI/startup roles (class-agnostic, hire on demonstrated ability), off-cycle boutique work, and campus-adjacent programmes.
 
@@ -98,7 +98,7 @@ Score every role. The score's job is to **kill things**, not rank a pile.
 
 | Dimension | Weight | Notes |
 |---|---|---|
-| **Eligibility** | 35 | Is he actually allowed to apply *this cycle*? Class-year-blocked → hard zero, and the role goes to `watch`, not the queue. |
+| **Eligibility** | 35 | Is he actually allowed to apply *this cycle*? A class-year miss scores zero here and still routes to `open` with a packet (class-year rule below). |
 | **Edge fit** | 25 | Does his founder/AI/M&A profile make him a top-decile applicant, or an average one? |
 | **Career vector** | 20 | Does it move the compass — S&T, or a credential that compounds toward it? |
 | **Timing** | 10 | Can he realistically finish this before it closes, given everything else? |
@@ -108,7 +108,7 @@ Score every role. The score's job is to **kill things**, not rank a pile.
 - **40–69** → `watch`. Tracked, deadline-monitored, no packet.
 - **< 40** → `killed`, with the reason recorded. **Killing is a deliverable.** Record it so the next pass doesn't re-source it — the board must not re-litigate the same rejected posting weekly.
 
-A class-year-blocked role scores below 40 by construction. That's intentional: it goes to `watch` with a `revisit:` date so the Summer 2028 cycle isn't missed.
+**Class-year rule (Kenneth, 2026-09-03).** A class-year miss alone never routes a role to `watch` or `killed`. Record `eligible: no` verbatim from the posting, keep the 35-point eligibility score at zero so real-cycle seats sort first, and route the role to `open` with a packet. Never fabricate a graduation date; the FINANCE resume says Expected May 2029.
 
 ## What a complete application packet contains
 

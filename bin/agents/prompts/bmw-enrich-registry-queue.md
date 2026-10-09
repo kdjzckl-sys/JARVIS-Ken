@@ -25,7 +25,7 @@ It is **not ingestable**, for two reasons, and fixing both is this run's entire 
    at 60). Take the **top 40 rows only**. Do not process all 383 — a small
    callable batch beats a large uncallable one, and Kenneth calls top-down.
 
-2. Use the Task tool to dispatch the `bmw` subagent to enrich exactly those 40:
+2. Act as the `bmw` subagent (see `.claude/agents/bmw.md`): read that file and follow it in this session, and enrich exactly those 40:
    for each, find the **direct dial** and the broker of record's **title**.
    `principal_broker_registry` already gives you the name — carry it through as
    `decision_maker_name`, cleaned to readable case ("STEMPEL MARK D" → "Mark D
@@ -69,10 +69,10 @@ It is **not ingestable**, for two reasons, and fixing both is this run's entire 
 
 ## Constraints
 
-- **Do not end your turn while the subagent is still working.** The 2026-07-31
+- **Do not end your turn while the enrichment is still in flight.** The 2026-07-31
   run ended on "BMW resumed in the background to write the deliverables. Waiting
   on it." No such process survived, no brief was ever written, and the run still
-  recorded `status=ok` after spending $37.38. Wait for the Task tool to return,
+  recorded `status=ok` after spending $37.38. Finish the enrichment yourself,
   then confirm with Read/Glob that both the CSV and the brief exist on disk and
   are non-empty. Only then write your final message. A run that files no brief
   is now recorded as a hard failure (`status=error reason=no_brief`).

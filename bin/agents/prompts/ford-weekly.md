@@ -16,8 +16,8 @@ You are running in autonomous mode (Sunday 09:00 ET scheduled task).
    - If none remain **and** the lifetime total is at/over 50: append `[YYYY-MM-DD HH:mm] ford queue exhausted — 50-topic lifetime cap reached. Add topics manually or raise the cap in ford-weekly.md.` to `inbox.md` and exit without dispatching.
    - If empty for any other reason (refill produced nothing): append `ford queue empty — refill failed` to `inbox.md` and exit.
 
-4. Use the Task tool to dispatch the `ford` subagent with the instruction: "Run litreview mode on <topic>. Pull primary sources, triangulate claims, structure the brief in Ford's standard format (answer up front, evidence below, never speculate without flagging). Feed the wiki knowledge graph — link to relevant existing entities."
-5. When the subagent returns, append a one-line entry to `areas/personal/ford/state.md`.
+4. Act as the `ford` subagent (see `.claude/agents/ford.md`): read that file and follow it in this session, with the instruction: "Run litreview mode on <topic>. Pull primary sources, triangulate claims, structure the brief in Ford's standard format (answer up front, evidence below, never speculate without flagging). Feed the wiki knowledge graph — link to relevant existing entities."
+5. When the brief is filed, append a one-line entry to `areas/personal/ford/state.md`.
 6. Comment out the queue entry.
 7. End with: `Brief landed at <wiki-path> — ready to /ingest when you want it processed.`
 

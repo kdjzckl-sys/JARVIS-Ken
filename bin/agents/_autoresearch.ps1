@@ -191,6 +191,39 @@ function Add-RevisionToFrontmatter {
     return $Content
 }
 
+# Which prompt template produced this brief? The retry re-runs it, and a bare
+# `_runner.ps1 -Agent X` resolves X's FIRST registry entry. For bmw that is
+# bmw-weekly.md, so a retry of a nightly-vertical brief re-ran the Mercedes-driven
+# weekly sweep against it (skill observation #1167, 2026-10-09). Neither the
+# usage ledger nor the run JSON records the template, so resolve it here, most
+# specific first:
+#   1. the brief's own frontmatter `prompt_template:` (bmw's two templates write
+#      it), accepted only when it names one of this agent's registry templates;
+#   2. the agent's only registry template that files into the wiki dir (a
+#      template in $JarvisTemplateDeliverable files elsewhere, e.g. kenny-podcast.md);
+#   3. otherwise $null, and the caller skips the agent. Re-running the wrong
+#      template sweeps the wrong scope and can fold it over the brief it was
+#      meant to improve, which is worse than not retrying.
+function Resolve-BriefTemplate {
+    param([string]$AgentName, [string]$BriefPath)
+    $known = @($global:JarvisAgentRegistry |
+        Where-Object { $_.Agent -eq $AgentName -and $_.PromptTemplate } |
+        ForEach-Object { [string]$_.PromptTemplate } |
+        Select-Object -Unique)
+    $head = (Get-Content -LiteralPath $BriefPath -TotalCount 40 -ErrorAction SilentlyContinue) -join "`n"
+    if ($head -match '(?s)\A---\s*\n(.*?)\n---') {
+        if ($Matches[1] -match '(?m)^prompt_template:\s*["'']?([\w.-]+\.md)["'']?\s*$') {
+            $named = $Matches[1]
+            if ($known -contains $named) { return $named }
+        }
+    }
+    $wikiTemplates = @($known | Where-Object {
+        -not ($global:JarvisTemplateDeliverable -and $global:JarvisTemplateDeliverable.ContainsKey($_))
+    })
+    if ($wikiTemplates.Count -eq 1) { return $wikiTemplates[0] }
+    return $null
+}
+
 # ─── Main loop ────────────────────────────────────────────────────────────
 
 $nightStart = Get-Date
@@ -234,12 +267,21 @@ foreach ($entry in $global:JarvisAgentRegistry) {
         continue
     }
 
+    $template = Resolve-BriefTemplate -AgentName $entry.Agent -BriefPath $latest.FullName
+    if (-not $template) {
+        Write-LoopLog "skip agent=$($entry.Agent) reason=template_ambiguous brief=$($latest.Name)" $nightId
+        continue
+    }
+    $briefDate = if ($latest.Name -match '^(\d{4}-\d{2}-\d{2})') { $Matches[1] } else { $latest.CreationTime.ToString('yyyy-MM-dd') }
+
     $candidates += @{
         Agent          = $entry.Agent
         BriefPath      = $latest.FullName
         BriefRelative  = "JARVIS/wiki/raw/agents/$($entry.Agent)/" + $latest.Name
         AgeHours       = $ageHours
         RubricPath     = $rubricPath
+        Template       = $template
+        BriefDate      = $briefDate
     }
 }
 
@@ -330,6 +372,14 @@ foreach ($c in $candidates) {
             }
         }
 
+        # The DryRun check sits BEFORE the hint write. The runner consumes and
+        # deletes retry-hint.txt on its next run, so a hint written by a dry run
+        # was picked up by the next real fire as if it were a live retry (#1167).
+        if ($DryRun) {
+            Write-LoopLog "agent=$agentName iter=$iter dry_run_would_invoke_runner template=$($c.Template) brief_date=$($c.BriefDate)" $nightId
+            break
+        }
+
         # Improvement hint for the runner.
         $hintPath = Join-Path $RepoRoot "runtime\agents\$agentName\retry-hint.txt"
         $hintDir = Split-Path $hintPath -Parent
@@ -344,19 +394,18 @@ Reason: $($bestScore.weakest_reason)
 Your job is to produce a NEW brief on the same topic that scores higher than $($bestScore.total). Strengthen the $($bestScore.weakest_dimension) dimension specifically. Be concrete. Name actual companies, workflows, numbers, sources — anything the previous brief was vague about.
 
 This is not a casual improvement pass. The brief replaces the prior one if (and only if) the new score beats $($bestScore.total). If you can't beat that score, the prior brief stays.
+
+This retry runs $($c.Template), the template that produced that brief. The brief is dated $($c.BriefDate). If the template picks its topic from the date (a weekday lane), resolve it for $($c.BriefDate), not today, so the new brief covers the same scope as the one it would replace.
 "@
         Set-Content -Path $hintPath -Value $hint -Encoding utf8
-
-        if ($DryRun) {
-            Write-LoopLog "agent=$agentName iter=$iter dry_run_would_invoke_runner" $nightId
-            break
-        }
 
         $spendBefore = Read-LatestSpendForAgent -Agent $agentName -UsageLog $usageLog
 
         # Re-invoke the runner. IgnoreBudget — we manage budget here.
         # SkipScoring — we do our own scoring loop.
-        & $Runner -Agent $agentName -IgnoreBudget -SkipScoring
+        # PromptTemplate - the template that produced this brief (Resolve-BriefTemplate),
+        # not the agent's first registry entry.
+        & $Runner -Agent $agentName -PromptTemplate $c.Template -IgnoreBudget -SkipScoring
 
         $spendAfter = Read-LatestSpendForAgent -Agent $agentName -UsageLog $usageLog
         $iterSpend = if ($spendAfter -gt $spendBefore) { $spendAfter - $spendBefore } else { 0 }

@@ -62,7 +62,8 @@ def main():
         "Escapes like that collapse into invisible control bytes in the written file "
         "(memory/project_shell_patch_escape_collapse.md). Do this instead: write the script with the Write tool "
         "(in content it writes, build a backslash from chr(92)), then run the script file. "
-        "For an in-place text change, use the Edit tool.\n"
+        "For an in-place text change, use the Edit tool. If the backslashes are only in a path, "
+        "write the path with forward slashes (C:/Users/...) and the command passes.\n"
     )
     return 2
 

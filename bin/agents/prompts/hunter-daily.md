@@ -10,7 +10,7 @@ The second failure mode is the opposite one. Extro sits at **23 drafts / 0 sent*
 
 ## Your job this run
 
-1. Use the Task tool to dispatch the `hunter` subagent with this instruction:
+1. Act as the `hunter` subagent (see `.claude/agents/hunter.md`): read that file and follow it in this session, with this instruction:
 
    > "Daily opportunity pass. FIRST read `areas/career/state.md`, `areas/career/ROLE-SPEC.md`, `areas/career/apply-queue.md`, and every file under `areas/career/roles/`. Then do THREE things, in this order — the order matters:
    >
@@ -20,7 +20,7 @@ The second failure mode is the opposite one. Extro sits at **23 drafts / 0 sent*
    >
    > **(B) SOURCE — net-new openings, weighted by where the gaps are.** Read the by-lane table in `state.md` and work the empty lanes first. Verification gate — a posting enters only with **employer · verbatim role title · stated eligibility · stated dates · a first-party URL you actually retrieved.** Aggregators (Simplify, Leland, Extern, Adventis, Superscout, GitHub lists, university career blogs) are **leads, never sources** — go to the employer's own page. If a first-party page 403s or won't render, record `status: unverified` with empty `source_urls` and the aggregator in `lead_urls`; do NOT promote it. Score every role 0-100 per ROLE-SPEC. **≥70 packet-eligible · 40-69 watch · <40 killed with the reason recorded so no future pass re-sources it.**
    >
-   > **CHECK THE CLASS YEAR ON EVERY ROLE.** Kenneth is **class of 2029**, entering **sophomore** year. A 'Summer 2027 Summer Analyst' seat at a bulge bracket is class of 2028 — not his. Language meaning `watch`, never `apply`: 'approaching their final year', 'penultimate year', 'rising senior'. His flagship SA cycle is **Summer 2028**, opening ~early-mid 2027.
+   > **CHECK THE CLASS YEAR ON EVERY ROLE.** Kenneth is **class of 2029**, entering **sophomore** year. A 'Summer 2027 Summer Analyst' seat at a bulge bracket is class of 2028 — not his. Language that marks a class-year miss: 'approaching their final year', 'penultimate year', 'rising senior'. A class-year miss alone never routes a role to `watch` or `killed`. Record `eligible: no` verbatim from the posting, keep the 35-point eligibility score at zero so real-cycle seats sort first, and route the role to `open` with a packet. Never fabricate a graduation date; the FINANCE resume says Expected May 2029. His flagship SA cycle is **Summer 2028**, opening ~early-mid 2027.
    >
    > **(C) PACKET — build the applications.** For every `open` role scoring ≥70, write the **complete** packet: tailored bullets (only from things he has actually done — never invent a metric), a finished cover letter/statement in his voice, and the short-answer bank pre-answered. **Cross-reference `areas/network/contacts/` for a referral path before every packet** and name the contact file if one exists. Then rewrite `areas/career/apply-queue.md` with every packet reproduced **verbatim inline**, ordered by close date, **capped at 5 live items**, each with an honest time-to-submit estimate.
    >
@@ -32,7 +32,7 @@ The second failure mode is the opposite one. Extro sits at **23 drafts / 0 sent*
    >
    > Then WRITE: role files under `areas/career/roles/`, the refreshed `areas/career/apply-queue.md`, and `areas/career/state.md`. Writing is the deliverable — a pass that returns prose but leaves no files behind did not happen. Finish with `python bin/career/drafts.py` so `areas/career/drafts/` carries one review file per packet — that folder is what Kenneth reads and approves; the submit click stays his."
 
-2. When the subagent returns, verify it actually wrote files. Append a marker to `areas/career/hunter/state.md`:
+2. When the pass is done, verify it actually wrote files. Append a marker to `areas/career/hunter/state.md`:
    `- YYYY-MM-DD HH:MM | sourced <N> / packets <P> / submitted 0 | slug: hunter-daily`
    followed on its own line by: `<!-- packet-count: <P> -->`
 

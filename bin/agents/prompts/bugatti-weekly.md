@@ -16,8 +16,8 @@ You are running in autonomous mode (Wednesday + Saturday 07:00 ET scheduled task
    - If none remain **and** the lifetime total is at/over 50: append `[YYYY-MM-DD HH:mm] bugatti watchlist exhausted — 50-entry lifetime cap reached. Add entries manually or raise the cap in bugatti-weekly.md.` to `inbox.md` and exit without dispatching.
    - If empty for any other reason (refill produced nothing): append `bugatti watchlist empty — refill failed` to `inbox.md` and exit.
 
-4. Use the Task tool to dispatch the `bugatti` subagent with the instruction: "Map the current state of <entry> in the consumer AI / persona / gamified self-dev / creator-monetization landscape. Sort findings into competitive threat, fundraising data point, product/positioning insight. Output neutral findings + Alt. Ego implications."
-5. When the subagent returns, append a one-line entry to `areas/alt-ego/bugatti/state.md`.
+4. Act as the `bugatti` subagent (see `.claude/agents/bugatti.md`): read that file and follow it in this session, with the instruction: "Map the current state of <entry> in the consumer AI / persona / gamified self-dev / creator-monetization landscape. Sort findings into competitive threat, fundraising data point, product/positioning insight. Output neutral findings + Alt. Ego implications."
+5. When the brief is filed, append a one-line entry to `areas/alt-ego/bugatti/state.md`.
 6. Comment out the watchlist entry: rewrite `areas/alt-ego/bugatti/watchlist.md` with the top line prefixed by `# `.
 7. End with: `Brief landed at <wiki-path> — ready to /ingest when you want it processed.`
 

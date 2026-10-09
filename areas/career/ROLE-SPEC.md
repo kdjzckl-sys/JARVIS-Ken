@@ -98,8 +98,10 @@ reviews there (`review:` / `submitted:` survive regeneration). The daily `JARVIS
 - **40–69** → `watch` — tracked, deadline-monitored, no packet
 - **< 40** → `killed`, reason recorded so it is never re-sourced
 
-Class-year-blocked scores below 40 by construction and routes to `watch` with a
-`revisit:` date. It is not a rejection — it is a calendar entry.
+A class-year miss alone never routes a role to `watch` or `killed`. Record
+`eligible: no` verbatim from the posting, keep the 35-point eligibility score at zero
+so real-cycle seats sort first, and route the role to `open` with a packet. Never
+fabricate a graduation date; the FINANCE resume says Expected May 2029.
 
 ---
 
@@ -134,7 +136,8 @@ Kenneth is **class of 2029**, entering **sophomore** year Fall 2026.
 
 A "Summer 2027 Summer Analyst" seat at a bulge bracket is **class of 2028** — not his.
 Language to watch for: *"approaching their final year"*, *"penultimate year"*,
-*"rising senior"*. All three mean `watch`, `revisit: 2027-0X`.
+*"rising senior"*. All three mark a class-year miss, which alone never routes a role to
+`watch` or `killed`; score and route it as the Fit score section above says.
 
 ---
 

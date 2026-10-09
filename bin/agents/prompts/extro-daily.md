@@ -4,7 +4,7 @@ Kenneth's directive (2026-07-28): the networking layer runs **continuously**, no
 
 ## Your job this run
 
-1. Use the Task tool to dispatch the `extro` subagent with this instruction:
+1. Act as the `extro` subagent (see `.claude/agents/extro.md`): read that file and follow it in this session, with this instruction:
 
    > "Daily networking pass. FIRST read `areas/network/state.md` and every file under `areas/network/contacts/`. Then do THREE parts, in order:
    >
@@ -20,7 +20,7 @@ Kenneth's directive (2026-07-28): the networking layer runs **continuously**, no
    >
    > Then WRITE what you found: append new contacts as files under `areas/network/contacts/<firstname-lastname>.md` and update `areas/network/state.md`. Writing is the deliverable — a pass that returns prose but leaves no files behind did not happen."
 
-2. When the subagent returns, verify it actually wrote files. Count the drafts produced and append a marker line to `areas/network/extro/state.md`:
+2. When the pass is done, verify it actually wrote files. Count the drafts produced and append a marker line to `areas/network/extro/state.md`:
    `- YYYY-MM-DD HH:MM | sourced <N> / drafted <M> | slug: extro-daily`
    followed by an HTML comment on its own line: `<!-- draft-count: <M> -->`
 

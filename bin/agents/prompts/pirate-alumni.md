@@ -4,7 +4,7 @@ Mission: fill the **Hall Street Fund** speaker and networking pipeline with Seto
 
 ## Your job this run
 
-1. Use the Task tool to dispatch the `pirate` subagent with this instruction:
+1. Act as the `pirate` subagent (see `.claude/agents/pirate.md`): read that file and follow it in this session, with this instruction:
 
    > "Daily Seton Hall alumni pass for the Hall Street Fund. FIRST read `areas/network/alumni/pipeline.md`, `areas/network/alumni/events.md`, and `areas/network/alumni/unverified.md` (create them from the templates in your agent file if absent). Then do BOTH halves:
    >
@@ -14,7 +14,7 @@ Mission: fill the **Hall Street Fund** speaker and networking pipeline with Seto
    >
    > WRITE the results: update `pipeline.md`, `events.md`, `unverified.md`. Files are the deliverable."
 
-2. When the subagent returns, verify files were actually written. Append to `areas/network/pirate/state.md`:
+2. When the pass is done, verify files were actually written. Append to `areas/network/pirate/state.md`:
    `- YYYY-MM-DD HH:MM | sourced <N> / drafted <M> | slug: pirate-alumni`
    followed by: `<!-- draft-count: <M> -->`
 

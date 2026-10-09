@@ -17,10 +17,10 @@ You are running in autonomous mode (no human reviewer this turn). Kenneth set up
    - If none remain **and** the lifetime total is at/over 30: append `[YYYY-MM-DD HH:mm] mercedes queue exhausted — 30-industry lifetime cap reached. Add industries manually or raise the cap in mercedes-weekly.md.` to `inbox.md` and exit without dispatching.
    - If the queue is empty for any other reason (a refill attempt produced nothing): append `mercedes queue empty — refill failed` to `inbox.md` and exit.
 
-4. Use the Task tool to dispatch the `mercedes` subagent with the industry name and the instruction: "Run a full AI-gap scan for this industry — surface every workflow-grade gap in make-more, save-time, and tooling categories, flag the ones that fit Auctus's current offer in a separate callout."
-5. When the subagent returns, append a one-line entry to `areas/auctus/mercedes/state.md` (create with `# Mercedes — run log` if it doesn't exist).
+4. Act as the `mercedes` subagent (see `.claude/agents/mercedes.md`): read that file and follow it in this session, on that industry, with the instruction: "Run a full AI-gap scan for this industry — surface every workflow-grade gap in make-more, save-time, and tooling categories, flag the ones that fit Auctus's current offer in a separate callout."
+5. When the brief is filed, append a one-line entry to `areas/auctus/mercedes/state.md` (create with `# Mercedes — run log` if it doesn't exist).
 6. Mark the queue item as committed: rewrite `areas/auctus/mercedes/queue.md` with the top line commented out (`# <industry>`) so next week's run picks the next industry.
-7. End your final message with exactly: `Brief landed at <wiki-path> — ready to /ingest when you want it processed.` where `<wiki-path>` is the brief the subagent wrote.
+7. End your final message with exactly: `Brief landed at <wiki-path> — ready to /ingest when you want it processed.` where `<wiki-path>` is the brief you wrote.
 
 ## Constraints
 

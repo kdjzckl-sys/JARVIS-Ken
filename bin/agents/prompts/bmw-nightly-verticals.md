@@ -12,6 +12,8 @@ python C:\Users\lionelke\Downloads\JARVIS\bin\loops\nightly-vertical.py
 
 It prints tonight's vertical, sub-segments, size band, DM title family, the ranked primary sources to sweep, a lane-specific tactical note, the current dedupe-corpus counts, and the output slug to use.
 
+- **Autoresearch retry:** if a retry hint above names the brief being improved and its date, add `--date <that date>` to the command, so the lane matches that brief. Today's weekday would pick a different lane, and the retry would replace one vertical's brief with another's.
+
 - **Exit code 3 means Tuesday** — the weekly `JARVIS-Agent-Bmw` run owns that night. Append `bmw-nightly stood down (Tuesday belongs to the weekly run)` to `inbox.md` and exit. Do not sweep.
 - Any other non-zero exit: append the error to `inbox.md` and exit. **Never guess the lane.** Re-sweeping a vertical you already covered looks like productive work and is not.
 
@@ -25,7 +27,7 @@ Ask for **up to 15 leads**. Fewer verified beats more unverified; a short honest
 
 ## Step 2 — file the output
 
-The workers never load `bmw.md`, so merge their results and apply its verification gate yourself before anything ships. Then write the brief + sibling CSV to `JARVIS/wiki/raw/agents/bmw/<slug>.md` / `.csv` using the slug Step 0 printed. When both are on disk:
+The workers never load `bmw.md`, so merge their results and apply its verification gate yourself before anything ships. Then write the brief + sibling CSV to `JARVIS/wiki/raw/agents/bmw/<slug>.md` / `.csv` using the slug Step 0 printed, with `prompt_template: bmw-nightly-verticals.md` in the brief's frontmatter (autoresearch reads it to retry the right template). When both are on disk:
 
 1. Append a one-line dated entry to `areas/auctus/bmw/state.md` (append only — never rewrite the file).
 2. End your final message with: `<vertical> — N verified leads at JARVIS/wiki/raw/agents/bmw/<slug>.md (+ .csv); they enter the pipeline at sourced on the next board load.`

@@ -16,8 +16,8 @@ You are running in autonomous mode (Monday + Thursday 09:00 ET scheduled task).
    - If none remain **and** the lifetime total is at/over 40: append `[YYYY-MM-DD HH:mm] ferrari queue exhausted — 40-entry lifetime cap reached. Add entries manually or raise the cap in ferrari-weekly.md.` to `inbox.md` and exit without dispatching.
    - If empty for any other reason (refill produced nothing): append `ferrari queue empty — refill failed` to `inbox.md` and exit.
 
-4. Use the Task tool to dispatch the `ferrari` subagent. For analyze mode: "Live-ingest <handle/URL> across IG, TikTok, YT Shorts, X, Reddit. Refresh the 90-day reference list. Decode hook / loop / buyer / cadence / metric." For create mode: "Draft three Alt. Ego concepts at top/mid/bottom funnel stages for <theme>."
-5. When the subagent returns, append a one-line entry to `areas/alt-ego/ferrari/state.md`.
+4. Act as the `ferrari` subagent (see `.claude/agents/ferrari.md`): read that file and follow it in this session. For analyze mode: "Live-ingest <handle/URL> across IG, TikTok, YT Shorts, X, Reddit. Refresh the 90-day reference list. Decode hook / loop / buyer / cadence / metric." For create mode: "Draft three Alt. Ego concepts at top/mid/bottom funnel stages for <theme>."
+5. When the brief is filed, append a one-line entry to `areas/alt-ego/ferrari/state.md`.
 6. Comment out the queue entry.
 7. End with: `Brief landed at <wiki-path> — ready to /ingest when you want it processed.`
 
