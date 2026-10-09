@@ -75,7 +75,7 @@
     {
       "id": "sticky-todo",
       "path": "os/self/sticky-todo",
-      "what": "Desktop sticky-note todo lists: small always-on-top notes with checkboxes, one plain markdown file per note. Kenneth's own task surface on the laptop. JARVIS does not read, write or track it (CLAUDE.md rule 8), and it is separate from the JARVIS-Sticky-* reminder notes, which are one-way nudges JARVIS fires.",
+      "what": "Desktop sticky-note todo lists: small always-on-top notes with checkboxes, one plain markdown file per note. Kenneth's own task surface on the laptop. JARVIS does not track it (CLAUDE.md rule 8) and writes to it only on his request. On 2026-10-09 he had every JARVIS-Sticky-* reminder folded in, and the reminder tasks are being retired (disabled, not deleted).",
       "class": "A",
       "class_reason": "Personal tasks. No model and no network calls, so there is no egress surface.",
       "front_door": "powershell -ExecutionPolicy Bypass -File os/self/sticky-todo/install.ps1 (-NoAutostart, -Uninstall)",

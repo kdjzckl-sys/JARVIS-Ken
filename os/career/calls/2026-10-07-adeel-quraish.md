@@ -212,9 +212,12 @@ Source: `fomc-engine` `web/data/snapshot.json` on GitHub main, generated 2026-10
   The model leans on the market; say that.
 - **Backtest:** 233 meetings since 1997. On the 73 moves, the model called 65.8% and futures 83.1%,
   with a lower false-alarm rate. **It loses, and that's the story.**
-- **Do not say:** "news sentiment" (that block is built but OFF because it made log loss worse),
-  "back-tested with the CME" (it is scored against a futures strip rebuilt from free sources), or any
-  cut probability.
+- **News block, the true way to say it:** "I built a news-sentiment layer. It got a few more meetings
+  right and cut false alarms, but the probabilities came out worse, so I left it off." (Measured
+  2026-09-30, news plus shock gauges: up to 6 more of 233 meetings right, false alarms 6.3% to 4.4%,
+  log loss 0.491 to 0.517.) Never say the live model "takes in news sentiment"; it doesn't.
+- **Do not say:** "back-tested with the CME" (it is scored against a futures strip rebuilt from free
+  sources), or any cut probability.
 
 ## 6. Thank-you follow-up (DRAFT, not sent)
 
