@@ -1,4 +1,4 @@
-# log-post.ps1 - the ground-truth capture for the self-improving content loop.
+﻿# log-post.ps1 - the ground-truth capture for the self-improving content loop.
 #
 # The eval loop + lessons ledger improve against the JUDGE's taste. This closes the
 # loop against REALITY: it records which posts actually went live and what they
