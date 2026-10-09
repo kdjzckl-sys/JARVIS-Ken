@@ -201,6 +201,21 @@ which read them from the engine's own backtest.** If he asks one technical follo
 the honest answer is in that file: point-in-time ALFRED data, refit at every step, baselines stated
 first. Do not stretch the claim past it.
 
+## 5a. Numbers card: the only model numbers to say on the call (read 2026-10-09)
+
+Source: `fomc-engine` `web/data/snapshot.json` on GitHub main, generated 2026-10-09 02:28 UTC.
+
+- **Oct 28 read:** ~78% hike (76% for 25bp, 2% for 50bp+), ~22% hold, **~0% cut**. This replaces
+  the 85% in §4 Q12, which is the 09-18 read.
+- **What futures price:** ~91% hike, ~2% cut. The model sits *below* the market.
+- **What drives it:** mostly front-end market rates (3m, 1y, 2y) plus the futures pricing itself.
+  The model leans on the market; say that.
+- **Backtest:** 233 meetings since 1997. On the 73 moves, the model called 65.8% and futures 83.1%,
+  with a lower false-alarm rate. **It loses, and that's the story.**
+- **Do not say:** "news sentiment" (that block is built but OFF because it made log loss worse),
+  "back-tested with the CME" (it is scored against a futures strip rebuilt from free sources), or any
+  cut probability.
+
 ## 6. Thank-you follow-up (DRAFT, not sent)
 
 **Channel:** LinkedIn, in the same thread he opened. **Send within 24 hours of the call** (by the same

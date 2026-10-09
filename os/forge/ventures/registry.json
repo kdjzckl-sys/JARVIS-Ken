@@ -487,6 +487,23 @@
         "run": "os/forge/ventures/drone-compliance/council/2026-10-09"
       },
       "parked_reason": "Pitch Council KILL 0-7 on 2026-10-09"
+    },
+    {
+      "id": "ai-trading-firm",
+      "name": "AI-native trading firm",
+      "one_liner": "Systematic macro book (trend, rates carry, news-sentiment regimes) run from pre-registered research; Trading Floor trains the operator; outside capital only on a forward record",
+      "owner": "forge",
+      "stage": "research",
+      "home": [
+        "os/forge/ventures/ai-trading-firm/"
+      ],
+      "status": {
+        "date": "2026-10-09",
+        "fact": "Opened from /scout. 7-trial strategy book pre-registered before any backtest ran; backtest + hash-chained paper ledger lab built in lab/. Zero live capital, zero outside capital, zero forward record",
+        "source": "os/forge/ventures/ai-trading-firm/lab/PREREGISTRATION.md; os/forge/ventures/ai-trading-firm/research/2026-10-09-algo-research-dossier.md"
+      },
+      "kill_check": null,
+      "council": null
     }
   ]
 }
