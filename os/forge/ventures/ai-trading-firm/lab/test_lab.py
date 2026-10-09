@@ -6,6 +6,8 @@ Offline only: uses lab/.cache if it is complete, otherwise a small synthetic fix
 (c) metrics by hand (Sharpe, max drawdown)
 (d) inverse-normal round trip
 (e) ledger chain verify + tamper detection + idempotent signal append
+v2: (a) for S1-U, BOOK-EW, S6; the S6 cycle-day hand example around 2019-07-31; the ledger's
+    prereg record (accepted, tamper rejected) and the v2 `today` path (book_change, idempotent)
 """
 import datetime as dt
 import math
@@ -159,6 +161,131 @@ class TestLookahead(unittest.TestCase):
         i = DATA.n // 2
         bad = first_mismatch(full, leaky(DATA.truncate(DATA.dates[i])), i)
         self.assertIsNotNone(bad, "the truncation check failed to catch a deliberate leak")
+
+
+class TestLookaheadV2(unittest.TestCase):
+    """(a) for the v2 trials S1-U, BOOK-EW, S6: same truncation check, same canary-backed helper."""
+
+    _check = TestLookahead._check
+    _cuts = TestLookahead._cuts
+
+    @classmethod
+    def setUpClass(cls):
+        cls.full, _ = S.build(DATA, which=S.V2_NEW)
+        cls.full_lag, _ = S.build(DATA, lag=1, which=S.V2_NEW)
+
+    def test_v2_three_random_dates(self):
+        rng = random.Random(SEED + 2)
+        for name in S.V2_NEW:
+            W = self.full[name]
+            cuts = self._cuts(W, rng)
+            print("[lookahead] %-7s cuts %s" % (name, ", ".join(str(DATA.dates[c]) for c in cuts)))
+            self._check(name, W, 0, cuts)
+
+    def test_v2_lag_plus_one(self):
+        rng = random.Random(SEED + 3)
+        for name in S.V2_NEW:
+            W = self.full_lag[name]
+            self._check(name, W, 1, self._cuts(W, rng, k=1))
+
+    def test_s6_cut_on_the_closes_before_a_meeting(self):
+        """Cut at the day -2 and day -1 closes of a random in-sample meeting: those weights depend on
+        knowing the NEXT meeting, which only the advance-published calendar may supply."""
+        rng = random.Random(SEED + 4)
+        W = self.full["S6"]
+        lo = DATA.dates[W.start + 260]
+        meetings = [m for m in DATA.fomc if lo < m < DATA.dates[-3] and m in DATA.idx]
+        m = rng.choice(meetings)
+        j = DATA.idx[m]
+        cuts = [j - 2, j - 1, j]
+        self.assertEqual(S.fomc_cycle_day(DATA, j - 2)[0], -1)
+        self.assertEqual(S.fomc_cycle_day(DATA, j - 1)[0], 0)
+        print("[lookahead] S6      meeting %s, cuts %s" % (m, ", ".join(str(DATA.dates[c]) for c in cuts)))
+        self._check("S6", W, 0, cuts)
+
+
+def make_s6_fixture():
+    """Sessions 2019-05-01..2019-10-31 by the NYSE rules, five real 2019 scheduled announcements."""
+    days, x = [], dt.date(2019, 5, 1)
+    while x <= dt.date(2019, 10, 31):
+        days.append(x)
+        x += dt.timedelta(days=1)
+    sessions = [d for d in days if D.is_scheduled_session(d)]
+    rng = random.Random(11)
+    p, spy = 280.0, []
+    for d in sessions:
+        p *= math.exp(rng.gauss(0.0003, 0.01))
+        spy.append((d, p))
+    fomc = [dt.date(2019, 5, 1), dt.date(2019, 6, 19), dt.date(2019, 7, 31), dt.date(2019, 9, 18),
+            dt.date(2019, 10, 30)]
+    raw = {"yahoo": {"SPY": spy}, "fred": {"DTB3": [(d, 2.0) for d in days if d.weekday() < 5]},
+           "dnsi": [], "fomc": fomc}
+    return D.Data(raw, info={"fixture": "s6"})
+
+
+class TestS6DayMapping(unittest.TestCase):
+    """The S6 cycle-day map around the 2019-07-31 announcement, counted by hand.
+
+    Scheduled announcements 2019-06-19, 2019-07-31, 2019-09-18. NYSE closed Mon 2019-09-02 (Labor Day).
+    A return day d is the session whose close-to-close return the weight set at the prior close earns.
+
+      return day   d    week          return day   d    week
+      Thu 07-25   25    3 (cash)      Tue 08-20   14    3 (cash)
+      Fri 07-26   26    3 (cash)      ...08-26    18    3 (cash)
+      Mon 07-29   27    3 (cash)      Tue 08-27   19    4  LONG
+      Tue 07-30   -1    0  LONG       Wed 08-28   20    4  LONG
+      Wed 07-31    0    0  LONG       Thu 08-29   21    4  LONG
+      Thu 08-01    1    0  LONG       Fri 08-30   22    4  LONG
+      Fri 08-02    2    0  LONG       Tue 09-03   23    4  LONG  (09-02 closed)
+      Mon 08-05    3    0  LONG       Wed 09-04   24    5 (cash)
+      Tue 08-06    4    1 (cash)      ...09-10    28    5 (cash)
+      ...08-12     8    1 (cash)      Wed 09-11   29    6  LONG
+      Tue 08-13    9    2  LONG       Thu 09-12   30    6  LONG
+      Wed 08-14   10    2  LONG       Fri 09-13   31    6  LONG
+      Thu 08-15   11    2  LONG       Mon 09-16   32    6  LONG
+      Fri 08-16   12    2  LONG       Tue 09-17   -1    0 of 09-18, LONG (day -1 takes precedence)
+      Mon 08-19   13    2  LONG       Wed 09-18    0    0 of 09-18, LONG
+    """
+    WEEK0 = ["2019-07-30", "2019-07-31", "2019-08-01", "2019-08-02", "2019-08-05"]
+    WEEK2 = ["2019-08-13", "2019-08-14", "2019-08-15", "2019-08-16", "2019-08-19"]
+    WEEK4 = ["2019-08-27", "2019-08-28", "2019-08-29", "2019-08-30", "2019-09-03"]
+    WEEK6 = ["2019-09-11", "2019-09-12", "2019-09-13", "2019-09-16", "2019-09-17"]
+    HAND_D = {"2019-07-29": 27, "2019-07-30": -1, "2019-07-31": 0, "2019-08-05": 3, "2019-08-06": 4,
+              "2019-08-12": 8, "2019-08-13": 9, "2019-08-19": 13, "2019-08-20": 14, "2019-08-26": 18,
+              "2019-08-27": 19, "2019-09-03": 23, "2019-09-04": 24, "2019-09-11": 29, "2019-09-16": 32,
+              "2019-09-17": -1, "2019-09-18": 0}
+
+    def _check_data(self, data):
+        W = S.s6(data)
+        lo, hi = dt.date(2019, 7, 25), dt.date(2019, 9, 18)
+        rows = [i for i in range(data.n - 1) if lo <= data.dates[i + 1] <= hi]
+        long_days = {data.dates[i + 1].isoformat() for i in rows if (W.w[i] or {}).get("SPY") == 1.0}
+        want = set(self.WEEK0 + self.WEEK2 + self.WEEK4 + self.WEEK6 + ["2019-09-18"])
+        self.assertEqual(sorted(long_days), sorted(want))
+        got_d = {data.dates[i + 1].isoformat(): S.fomc_cycle_day(data, i)[0] for i in rows}
+        for day, d in self.HAND_D.items():
+            self.assertEqual(got_d[day], d, "cycle day of %s" % day)
+        self.assertEqual(S.fomc_cycle_day(data, data.idx[dt.date(2019, 7, 29)])[1], dt.date(2019, 7, 31))
+        self.assertEqual(S.fomc_cycle_day(data, data.idx[dt.date(2019, 8, 12)])[1], dt.date(2019, 7, 31))
+
+    def test_hand_example_on_fixture(self):
+        self._check_data(make_s6_fixture())
+
+    def test_hand_example_on_real_calendar(self):
+        if SOURCE != "cache" or dt.date(2019, 7, 31) not in DATA.fomc:
+            self.skipTest("needs the real SPY + FOMC calendars")
+        self._check_data(DATA)
+
+    def test_no_anchor_is_cash_and_d_over_33_is_cash(self):
+        data = make_s6_fixture()
+        data.fomc = [dt.date(2019, 7, 31)]          # no earlier meeting, no later one
+        W = S.s6(data)
+        i = data.idx[dt.date(2019, 7, 26)]           # next session 07-29 = day -2: no anchor
+        self.assertEqual(S.fomc_cycle_day(data, i), (None, None))
+        self.assertEqual(W.w[i], {})
+        k = data.idx[dt.date(2019, 9, 19)]           # next session 09-20: d = 36 > 33, nothing ahead
+        self.assertEqual(S.fomc_cycle_day(data, k)[0], 36)
+        self.assertEqual(W.w[k], {})
 
 
 class FakeData:
@@ -365,6 +492,173 @@ class TestLedger(unittest.TestCase):
             self.assertEqual(len(sig), len(S.PRIMARY))
             self.assertEqual(len({(r["signal_date"], r["strategy"]) for r in sig}), len(S.PRIMARY))
             self.assertEqual(paper.verify(self.ledger, self.prereg)[0], 0)
+        finally:
+            run.LEDGER, run.PREREG, run.PAPER, run.RESULTS, run.D.load = old
+
+
+class TestLedgerV2(unittest.TestCase):
+    """(e) v2: the prereg record is accepted, a tampered one is rejected, and `today` in v2 mode
+    writes one prereg line, one book_change for a v1 GO-PAPER that drops out, and 10 strategies."""
+
+    def setUp(self):
+        import json
+        self.json = json
+        self.tmp = tempfile.mkdtemp()
+        self.ledger = os.path.join(self.tmp, "paper", "ledger.jsonl")
+        self.prereg = os.path.join(self.tmp, "PREREGISTRATION.md")
+        self.prereg2 = os.path.join(self.tmp, "PREREGISTRATION-v2.md")
+        with open(self.prereg, "w", encoding="utf-8") as f:
+            f.write("rules\n")
+        with open(self.prereg2, "w", encoding="utf-8") as f:
+            f.write("rules v2\n")
+        self.h1, self.h2 = paper.sha256_file(self.prereg), paper.sha256_file(self.prereg2)
+        paper.ensure_genesis(self.ledger, self.prereg)
+        paper.append(self.ledger, {"type": "signal", "strategy": "S1-LF", "signal_date": "2026-10-08",
+                                   "target": {"SPY": 1.0}, "prereg_sha256": self.h1})
+
+    def tearDown(self):
+        shutil.rmtree(self.tmp, ignore_errors=True)
+
+    def _lines(self):
+        with open(self.ledger, "r", encoding="utf-8", newline="") as f:
+            return [ln for ln in f.read().split("\n") if ln]
+
+    def _write(self, lines):
+        with open(self.ledger, "w", encoding="utf-8", newline="") as f:
+            f.write("\n".join(lines) + "\n")
+
+    def _register_and_sign(self):
+        p = paper.ensure_prereg(self.ledger, self.prereg2, extra={"cumulative_n_trials": 10})
+        paper.append(self.ledger, {"type": "signal", "strategy": "S6", "signal_date": "2026-10-08",
+                                   "target": {}, "prereg_sha256": self.h1, "prereg_v2_sha256": self.h2})
+        return p
+
+    def test_prereg_record_accepted(self):
+        p = self._register_and_sign()
+        self.assertEqual(p["type"], "prereg")
+        self.assertEqual(p["prereg_sha256"], self.h2)
+        self.assertIsNone(paper.ensure_prereg(self.ledger, self.prereg2))      # one per file
+        code, msgs = paper.verify(self.ledger, self.prereg)
+        self.assertEqual(code, 0, msgs)
+        self.assertTrue(any("prereg record line 3: PREREGISTRATION-v2.md sha256 matches" in m for m in msgs), msgs)
+        self.assertEqual(sum(1 for r in paper.read_records(self.ledger) if r["type"] == "prereg"), 1)
+
+    def test_tampered_prereg_rejected(self):
+        self._register_and_sign()
+        lines = self._lines()
+        self._write(lines[:2] + [lines[2].replace(self.h2, "f" * 64)] + lines[3:])
+        self.assertEqual(paper.verify(self.ledger, self.prereg)[0], 1)
+
+    def test_tampered_and_rehashed_prereg_rejected(self):
+        """Rewriting the prereg hash AND resealing the line still breaks the next line's back-link."""
+        self._register_and_sign()
+        lines = self._lines()
+        rec = self.json.loads(lines[2])
+        rec["prereg_sha256"] = "f" * 64
+        rec.pop("sha256")
+        rec["sha256"] = paper.sha256_text(paper.canonical(rec))
+        self._write(lines[:2] + [paper.canonical(rec)] + lines[3:])
+        code, msgs = paper.verify(self.ledger, self.prereg)
+        self.assertEqual(code, 1)
+        self.assertTrue(any("line 4" in m for m in msgs), msgs)
+
+    def test_resealed_tail_prereg_caught_by_file_hash(self):
+        """A resealed prereg record at the tail keeps the chain intact; its file hash still exposes it."""
+        paper.ensure_prereg(self.ledger, self.prereg2)
+        lines = self._lines()
+        rec = self.json.loads(lines[-1])
+        rec["prereg_sha256"] = "f" * 64
+        rec.pop("sha256")
+        rec["sha256"] = paper.sha256_text(paper.canonical(rec))
+        self._write(lines[:-1] + [paper.canonical(rec)])
+        self.assertEqual(paper.verify(self.ledger, self.prereg)[0], 2)
+
+    def test_v2_file_changed_or_missing(self):
+        self._register_and_sign()
+        with open(self.prereg2, "a", encoding="utf-8") as f:
+            f.write("edited after the clock started\n")
+        self.assertEqual(paper.verify(self.ledger, self.prereg)[0], 2)
+        os.remove(self.prereg2)
+        self.assertEqual(paper.verify(self.ledger, self.prereg)[0], 2)
+
+    def test_v2_signal_before_prereg_rejected(self):
+        paper.append(self.ledger, {"type": "signal", "strategy": "S6", "signal_date": "2026-10-08",
+                                   "target": {}, "prereg_v2_sha256": self.h2})
+        code, msgs = paper.verify(self.ledger, self.prereg)
+        self.assertEqual(code, 1)
+        self.assertTrue(any("referenced before" in m for m in msgs), msgs)
+        with self.assertRaises(RuntimeError):
+            paper.ensure_prereg(self.ledger, self.prereg2)              # refuses to extend a broken chain
+
+    def test_second_prereg_for_same_file_rejected(self):
+        paper.ensure_prereg(self.ledger, self.prereg2)
+        lines = self._lines()
+        dup = {"type": "prereg", "created_at_utc": "2026-10-09T00:00:00Z", "prereg_file": "PREREGISTRATION-v2.md",
+               "prereg_sha256": self.h2}
+        self._write(lines + [paper.seal(dup, lines[-1])])
+        code, msgs = paper.verify(self.ledger, self.prereg)
+        self.assertEqual(code, 1)
+        self.assertTrue(any("second registration" in m for m in msgs), msgs)
+
+    def test_today_v2_prereg_book_change_idempotent(self):
+        """v1 today (7 lines, S1-LF in the book), then v2 registered: one prereg line BEFORE the v2 signal
+        lines, one book_change (S1-LF exit, old and new DSR), 3 new strategies, all idempotent."""
+        import contextlib, io, json
+        import run
+        os.remove(self.prereg2)                      # start in v1 mode
+        open(self.ledger, "w").close()
+        results = os.path.join(self.tmp, "results")
+        os.makedirs(results)
+        v1 = {"deflation": {"n_trials": 7}, "strategies": {
+            k: {"verdict": {"label": "GO-PAPER" if k == "S1-LF" else "WATCH", "inputs": {}},
+                "full": {"dsr": 0.9616 if k == "S1-LF" else 0.5}} for k in S.PRIMARY}}
+        with open(os.path.join(results, "summary.json"), "w", encoding="utf-8") as f:
+            json.dump(v1, f)
+        old = (run.LEDGER, run.PREREG, run.PAPER, run.RESULTS, run.D.load)
+        run.LEDGER, run.PREREG = self.ledger, self.prereg
+        run.PAPER, run.RESULTS = os.path.dirname(self.ledger), results
+        run.D.load = lambda **kw: DATA
+
+        class A:
+            offline, refresh = True, False
+        try:
+            with contextlib.redirect_stdout(io.StringIO()):
+                run.cmd_today(A())
+            recs = paper.read_records(self.ledger)
+            self.assertEqual([r["strategy"] for r in recs if r["type"] == "signal"], S.PRIMARY)
+            self.assertTrue([r for r in recs if r.get("strategy") == "S1-LF"][0]["in_paper_book"])
+
+            with open(self.prereg2, "w", encoding="utf-8") as f:      # v2 registered
+                f.write("rules v2\n")
+            gates = {"full_sample_dsr_gt_0.95": False, "post_publication_sharpe_gt_0.30": True,
+                     "positive_at_10bps_full_and_post": True}
+            v2 = {"meta": {"prereg_v2_sha256": self.h2}, "strategies": {
+                k: {"verdict": {"label": "GO-PAPER" if k == "S6" else "WATCH", "gates": gates},
+                    "full": {"dsr": 0.9301 if k == "S1-LF" else 0.6}} for k in S.ALL_V2}}
+            with open(os.path.join(results, "summary-v2.json"), "w", encoding="utf-8") as f:
+                json.dump(v2, f)
+            with contextlib.redirect_stdout(io.StringIO()):
+                run.cmd_today(A())
+                run.cmd_today(A())                                       # idempotent
+            recs = paper.read_records(self.ledger)
+            types = [(r["type"], r.get("strategy")) for r in recs]
+            pre = [n for n, r in enumerate(recs) if r["type"] == "prereg"]
+            self.assertEqual(len(pre), 1)
+            v2_lines = [n for n, r in enumerate(recs) if "prereg_v2_sha256" in r]
+            self.assertTrue(v2_lines and min(v2_lines) > pre[0], types)
+            bc = [r for r in recs if r["type"] == "book_change"]
+            self.assertEqual(len(bc), 1, types)
+            self.assertEqual((bc[0]["strategy"], bc[0]["action"]), ("S1-LF", "exit"))
+            self.assertEqual((bc[0]["old"]["dsr"], bc[0]["new"]["dsr"]), (0.9616, 0.9301))
+            self.assertEqual((bc[0]["old"]["n_trials"], bc[0]["new"]["n_trials"]), (7, 10))
+            sig = [r for r in recs if r["type"] == "signal"]
+            self.assertEqual([r["strategy"] for r in sig], S.PRIMARY + S.V2_NEW)
+            self.assertEqual({r["strategy"] for r in sig if r["in_paper_book"]}, {"S1-LF", "S6"})
+            self.assertTrue(all(r["prereg_v2_sha256"] == self.h2 for r in sig[7:]))
+            self.assertEqual(paper.verify(self.ledger, self.prereg)[0], 0)
+            snap = os.path.join(run.PAPER, "signals-%s-v2.json" % DATA.dates[-1].isoformat())
+            with open(snap, "r", encoding="utf-8") as f:
+                self.assertEqual(sorted(json.load(f)["strategies"]), sorted(S.ALL_V2))
         finally:
             run.LEDGER, run.PREREG, run.PAPER, run.RESULTS, run.D.load = old
 

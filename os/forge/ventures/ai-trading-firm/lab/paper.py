@@ -4,6 +4,8 @@ Line format: canonical JSON (sorted keys, no spaces, ASCII) of a record that car
   prev_sha256  sha256 of the previous raw line (64 zeros for the genesis line)
   sha256       sha256 of the canonical JSON of the record WITHOUT its own sha256 field
 The first line ever written is a genesis record holding the sha256 of PREREGISTRATION.md.
+A later pre-registration (PREREGISTRATION-v2.md) joins the chain as ONE `prereg` record carrying
+its sha256, appended before any line that references it; nothing earlier changes.
 Hashes are taken over the line text with any CR/LF stripped, so a CRLF checkout does not
 break verification.
 """
@@ -80,11 +82,38 @@ def ensure_genesis(path, prereg_path):
     return append(path, rec)
 
 
+def ensure_prereg(path, prereg_path, extra=None):
+    """Append ONE `prereg` record for an additional pre-registration file. Idempotent per file name.
+
+    The record goes after the genesis line and must precede every line that references its hash
+    (verify_chain enforces that). Returns the sealed record, or None if one already exists.
+    """
+    name = os.path.basename(prereg_path)
+    recs = read_records(path)
+    if not recs:
+        raise RuntimeError("ledger has no genesis record; a prereg record cannot open the chain")
+    if recs[0].get("prereg_file") == name or any(
+            r.get("type") == "prereg" and r.get("prereg_file") == name for r in recs):
+        return None
+    rec = {"type": "prereg", "created_at_utc": utc_now_iso(), "prereg_file": name,
+           "prereg_sha256": sha256_file(prereg_path)}
+    rec.update(extra or {})
+    return append(path, rec)
+
+
+def _prereg_refs(rec):
+    """Fields of a non-registration record that name a pre-registration hash."""
+    return [(k, v) for k, v in rec.items() if k.startswith("prereg") and k.endswith("sha256")]
+
+
 def verify_chain(path):
-    """(ok, problems). Checks every self-hash and every back-link."""
+    """(ok, problems). Checks every self-hash and every back-link, plus the registration order:
+    one genesis line first, at most one `prereg` record per file, and no line that references a
+    pre-registration hash before the genesis/prereg record that registers it."""
     lines = read_lines(path)
     problems = []
     prev = None
+    registered, files = set(), set()
     for k, ln in enumerate(lines, start=1):
         try:
             rec = json.loads(ln)
@@ -99,19 +128,32 @@ def verify_chain(path):
         own = body.pop("sha256", None)
         if own != sha256_text(canonical(body)):
             problems.append("line %d: sha256 does not match its content" % k)
-        if k == 1 and rec.get("type") != "genesis":
+        typ = rec.get("type")
+        if k == 1 and typ != "genesis":
             problems.append("line 1: first record is not the genesis record")
-        if k > 1 and rec.get("type") == "genesis":
+        if k > 1 and typ == "genesis":
             problems.append("line %d: second genesis record" % k)
+        if typ in ("genesis", "prereg"):
+            f = rec.get("prereg_file")
+            if typ == "prereg" and f in files:
+                problems.append("line %d: second registration of %s" % (k, f))
+            files.add(f)
+            registered.add(rec.get("prereg_sha256"))
+        else:
+            for fld, val in _prereg_refs(rec):
+                if val not in registered:
+                    problems.append("line %d: %s %s is referenced before any genesis/prereg record "
+                                    "registers it" % (k, fld, str(val)[:16]))
         prev = ln
     return (not problems), problems
 
 
 def verify(path, prereg_path):
-    """Full check: chain + genesis pre-registration hash. Returns (code, messages).
+    """Full check: chain + every registered pre-registration hash. Returns (code, messages).
 
-    code 0 = intact, 1 = chain broken, 2 = chain intact but PREREGISTRATION.md changed
-    since the genesis record (the rules moved after the clock started).
+    code 0 = intact, 1 = chain broken, 2 = chain intact but a pre-registration file changed (or
+    went missing) since its genesis/prereg record (the rules moved after the clock started).
+    Files named by `prereg` records are resolved next to `prereg_path`.
     """
     ok, problems = verify_chain(path)
     lines = read_lines(path)
@@ -124,4 +166,20 @@ def verify(path, prereg_path):
     if gen.get("prereg_sha256") != cur:
         return 2, ["chain intact (%d lines) but PREREGISTRATION.md sha256 %s != genesis %s"
                    % (len(lines), cur, gen.get("prereg_sha256"))]
-    return 0, ["chain intact: %d lines, genesis prereg sha256 matches" % len(lines)]
+    msgs = ["chain intact: %d lines, genesis prereg sha256 matches" % len(lines)]
+    base = os.path.dirname(os.path.abspath(prereg_path))
+    for k, ln in enumerate(lines, start=1):
+        rec = json.loads(ln)
+        if rec.get("type") != "prereg":
+            continue
+        name = os.path.basename(rec.get("prereg_file") or "")
+        p = os.path.join(base, name)
+        if not name or not os.path.isfile(p):
+            return 2, ["chain intact (%d lines) but %s, registered on line %d, is missing"
+                       % (len(lines), name or "(no file name)", k)]
+        h = sha256_file(p)
+        if h != rec.get("prereg_sha256"):
+            return 2, ["chain intact (%d lines) but %s sha256 %s != its prereg record on line %d (%s)"
+                       % (len(lines), name, h, k, rec.get("prereg_sha256"))]
+        msgs.append("prereg record line %d: %s sha256 matches (%s)" % (k, name, h[:16]))
+    return 0, msgs

@@ -1,4 +1,5 @@
-"""Strategies S1-LS, S1-LF, S2, S3, S4, S5, BOOK + benchmarks, exactly as pre-registered.
+"""Strategies S1-LS, S1-LF, S2, S3, S4, S5, BOOK (v1) and S1-U, BOOK-EW, S6 (v2) + benchmarks,
+exactly as pre-registered in PREREGISTRATION.md and PREREGISTRATION-v2.md.
 
 Each strategy returns a Weights object:
   w[i]      target weights {instrument: weight} decided at the close of row i, or None
@@ -20,11 +21,15 @@ import data as D
 import engine
 
 UNIVERSE = ["SPY", "EFA", "EEM", "IEF", "TLT", "GLD", "DBC", "UUP"]
-PRIMARY = ["S1-LS", "S1-LF", "S2", "S3", "S4", "S5", "BOOK"]
+PRIMARY = ["S1-LS", "S1-LF", "S2", "S3", "S4", "S5", "BOOK"]          # v1 trials (N = 7)
+V2_NEW = ["S1-U", "BOOK-EW", "S6"]                                    # v2 trials
+ALL_V2 = PRIMARY + V2_NEW                                             # cumulative N = 10
 BOOK_SLEEVES = ["S1-LF", "S3", "S4", "S5"]
+BOOK_EW_SLEEVES = ["S1-U", "S3", "S4", "S5"]
 S1_TARGET_VOL = 0.40
 S1_EWMA_COM = 60
 GROSS_CAP = 2.0
+S1U_CAP = 1.0
 BOOK_CAP = 1.0
 
 
@@ -136,9 +141,11 @@ def _bond_ok(data, bond, i):
 # S1 time-series momentum (Moskowitz, Ooi, Pedersen 2012)
 # --------------------------------------------------------------------------------------
 
-def s1(data, long_short=True, lag=0):
-    name = "S1-LS" if long_short else "S1-LF"
-    W = Weights(name, data.n, cap=GROSS_CAP)
+def s1(data, long_short=True, lag=0, cap=GROSS_CAP, name=None):
+    """S1-LS / S1-LF (cap 2.0) and S1-U (v2: S1-LF with cap 1.0). One signal, one sizing rule;
+    only the gross cap differs, applied proportionally at the rebalance and at every close."""
+    name = name or ("S1-LS" if long_short else "S1-LF")
+    W = Weights(name, data.n, cap=cap)
     vol = {s: ewma_vol(data.ret[s]) for s in UNIVERSE}
     cg = cash_growth(data)
     me_row = {}
@@ -170,7 +177,7 @@ def s1(data, long_short=True, lag=0):
                             sgn = 0
                         if sgn:
                             tw[s] = sgn * (S1_TARGET_VOL / sig) / N
-                    cur = engine.cap_gross(tw, GROSS_CAP)
+                    cur = engine.cap_gross(tw, cap)
                     rebalance = True
                     detail[i] = {"lookback_from_row": jb, "lookback_to_row": lb, "N": N,
                                  "excess_12m": {s: ex for s, _, _, ex in elig},
@@ -219,6 +226,79 @@ def s2(data, lag=0):
         d = data.dates[i]
         k = bisect.bisect_right(data.fomc, d)
         return {"next_session": D.next_session(d).isoformat(),
+                "next_scheduled_fomc": data.fomc[k].isoformat() if k < len(data.fomc) else None,
+                "fomc_calendar": "fomc_meetings.json (scheduled: true, >= 1994-02-04)"}
+    W.asof = asof
+    if lag:
+        W.notes.append("lag ignored: the calendar is published in advance")
+    return W
+
+
+# --------------------------------------------------------------------------------------
+# S6 FOMC-cycle even weeks (Cieslak, Morse & Vissing-Jorgensen 2019) -- v2
+# --------------------------------------------------------------------------------------
+
+S6_START = dt.date(1994, 1, 1)
+# Even weeks of FOMC cycle time, in trading days relative to the announcement (day 0).
+S6_EVEN_WEEKS = ((-1, 3), (9, 13), (19, 23), (29, 33))
+
+
+def s6_is_even(d):
+    return d is not None and any(a <= d <= b for a, b in S6_EVEN_WEEKS)
+
+
+def fomc_cycle_day(data, i, fset=None):
+    """FOMC-cycle trading day d of the session AFTER row i, i.e. of the return that the
+    weight set at close i earns. Returns (d, anchor_meeting) or (None, None).
+
+    Inputs are only what is known at close i: the SPY sessions up to row i (past), the NYSE
+    holiday rules for the next two sessions, and the scheduled FOMC calendar (published in
+    advance). Never the next row of data.
+      * day -1 / day 0 are checked first against the NEXT scheduled meeting (NYSE rules);
+        day -1 takes precedence over a late day of the previous cycle.
+      * otherwise d = number of SPY sessions after the latest scheduled meeting on or before
+        close i, through the next session (the meeting's own session is day 0).
+      * no scheduled meeting on or before close i -> (None, None).
+    """
+    fset = fset if fset is not None else set(data.fomc)
+    t = data.dates[i]
+    nxt = D.next_session(t)
+    if D.next_session(nxt) in fset:
+        return -1, D.next_session(nxt)
+    if nxt in fset:
+        return 0, nxt
+    k = bisect.bisect_right(data.fomc, t) - 1
+    if k < 0:
+        return None, None
+    m = data.fomc[k]
+    j = bisect.bisect_left(data.dates, m)
+    return i - j + 1, m
+
+
+def s6(data, lag=0):
+    """Hold SPY for the return of session d when d is in an even FOMC-cycle week, else cash.
+
+    Weight at close i is set for the session after i. The only input is the advance-published
+    FOMC + NYSE calendars, so an extra day of data lag leaves S6 unchanged (as S2).
+    """
+    W = Weights("S6", data.n, cap=1.0)
+    fset = set(data.fomc)
+    cyc = {}
+    for i in range(data.n):
+        if data.dates[i] < S6_START:
+            continue
+        d, m = fomc_cycle_day(data, i, fset)
+        cyc[i] = (d, m)
+        W.set(i, {"SPY": 1.0} if s6_is_even(d) else {}, True)
+
+    def asof(i):
+        d, m = cyc.get(i, (None, None))
+        t = data.dates[i]
+        k = bisect.bisect_right(data.fomc, t)
+        return {"next_session": D.next_session(t).isoformat(),
+                "cycle_day_of_next_session": d,
+                "anchor_meeting": m.isoformat() if m else None,
+                "even_week": s6_is_even(d),
                 "next_scheduled_fomc": data.fomc[k].isoformat() if k < len(data.fomc) else None,
                 "fomc_calendar": "fomc_meetings.json (scheduled: true, >= 1994-02-04)"}
     W.asof = asof
@@ -312,25 +392,38 @@ def s5(data, lag=0):
 
 
 # --------------------------------------------------------------------------------------
-# BOOK: equal-risk blend of S1-LF, S3, S4, S5
+# BOOK (v1): equal-risk blend of S1-LF, S3, S4, S5
+# BOOK-EW (v2): fixed 1/N blend of S1-U, S3, S4, S5
 # --------------------------------------------------------------------------------------
 
-def book(data, sleeves, sleeve_results, lag=0):
-    """Monthly inverse-trailing-252d-vol weights across the four sleeves, gross cap 1.0.
+def book(data, sleeves, sleeve_results, lag=0, name="BOOK", sleeve_names=BOOK_SLEEVES,
+         weighting="inverse_vol"):
+    """Blend of four sleeves, gross cap 1.0. Instrument target = sum_k b_k * sleeve_target_k,
+    re-trued whenever any sleeve trades or on the book's own month-end.
 
-    Sleeve vol = sample stdev of the sleeve's own daily NET returns over the 252 rows
-    ending at close i (minus `lag`). Instrument target = sum_k b_k * sleeve_target_k,
-    re-trued whenever any sleeve trades or on BOOK's own month-end.
+    weighting="inverse_vol" (BOOK, v1): monthly inverse-trailing-252d-vol weights. Sleeve vol =
+      sample stdev of the sleeve's own daily NET returns over the 252 rows ending at close i
+      (minus `lag`). Live once every sleeve has 252 returns.
+    weighting="equal" (BOOK-EW, v2): b_k = 1/4 fixed. Live on the first row where every sleeve
+      has a target. No input of its own, so `lag` reaches it only through its sleeves.
     """
-    W = Weights("BOOK", data.n, cap=BOOK_CAP)
+    W = Weights(name, data.n, cap=BOOK_CAP)
     b = None
     b_at = {}
     for i in range(data.n):
         new_b = False
-        if data.month_end[i]:
+        if weighting == "equal":
+            if b is None and all(sleeves[k].w[i] is not None for k in sleeve_names):
+                b = {k: 1.0 / len(sleeve_names) for k in sleeve_names}
+                b_at[i] = {"sleeve_weight": b}
+                new_b = True
+            elif b is not None and data.month_end[i]:
+                b_at[i] = {"sleeve_weight": b}
+                new_b = True
+        elif data.month_end[i]:
             lb = i - lag
             sig = {}
-            for k in BOOK_SLEEVES:
+            for k in sleeve_names:
                 r = sleeve_results[k].net
                 win = r[lb - 251:lb + 1] if lb - 251 >= 0 else []
                 if len(win) != 252 or any(x is None for x in win):
@@ -340,22 +433,26 @@ def book(data, sleeves, sleeve_results, lag=0):
             if sig:
                 inv = {k: 1.0 / v for k, v in sig.items()}
                 tot = sum(inv.values())
-                b = {k: inv[k] / tot for k in BOOK_SLEEVES}
+                b = {k: inv[k] / tot for k in sleeve_names}
                 b_at[i] = {"sleeve_vol": sig, "sleeve_weight": b}
                 new_b = True
         if b is None:
             continue
         comb = {}
-        for k in BOOK_SLEEVES:
+        for k in sleeve_names:
             for s, w in (sleeves[k].w[i] or {}).items():
                 comb[s] = comb.get(s, 0.0) + b[k] * w
         comb = engine.cap_gross(comb, BOOK_CAP)
-        W.set(i, comb, new_b or any(sleeves[k].rebal[i] for k in BOOK_SLEEVES))
+        W.set(i, comb, new_b or any(sleeves[k].rebal[i] for k in sleeve_names))
 
     def asof(i):
         last = max((k for k in b_at if k <= i), default=None)
         if last is None:
             return {}
+        if weighting == "equal":
+            return {"weighting": "fixed 1/N", "live_since": data.dates[min(b_at)].isoformat(),
+                    "last_month_end_retrue": data.dates[last].isoformat(),
+                    "sleeve_weight": {k: round(v, 6) for k, v in b_at[last]["sleeve_weight"].items()}}
         return {"sleeve_vol_window_end": data.dates[last - lag].isoformat(),
                 "sleeve_vol": {k: round(v, 6) for k, v in b_at[last]["sleeve_vol"].items()},
                 "sleeve_weight": {k: round(v, 6) for k, v in b_at[last]["sleeve_weight"].items()}}
@@ -394,11 +491,15 @@ def build(data, lag=0, cost_bps=5.0, which=None, long_sample=False):
     need = set(which)
     if "BOOK" in need:
         need |= set(BOOK_SLEEVES)
+    if "BOOK-EW" in need:
+        need |= set(BOOK_EW_SLEEVES)
     fns = {"S1-LS": lambda: s1(data, True, lag), "S1-LF": lambda: s1(data, False, lag),
            "S2": lambda: s2(data, lag), "S3": lambda: s3(data, lag), "S4": lambda: s4(data, lag),
            "S5": lambda: s5(data, lag),
            "S3-long": lambda: s3(data, lag, bond="IEF_LONG"),
-           "S4-long": lambda: s4(data, lag, bond="IEF_LONG")}
+           "S4-long": lambda: s4(data, lag, bond="IEF_LONG"),
+           "S1-U": lambda: s1(data, False, lag, cap=S1U_CAP, name="S1-U"),
+           "S6": lambda: s6(data, lag)}
     Ws, Rs = {}, {}
     for k in [x for x in fns if x in need]:
         Ws[k] = fns[k]()
@@ -406,6 +507,10 @@ def build(data, lag=0, cost_bps=5.0, which=None, long_sample=False):
     if "BOOK" in need:
         Ws["BOOK"] = book(data, {k: Ws[k] for k in BOOK_SLEEVES}, {k: Rs[k] for k in BOOK_SLEEVES}, lag)
         Rs["BOOK"] = engine.run(data, Ws["BOOK"], cost_bps)
+    if "BOOK-EW" in need:
+        Ws["BOOK-EW"] = book(data, {k: Ws[k] for k in BOOK_EW_SLEEVES}, {k: Rs[k] for k in BOOK_EW_SLEEVES},
+                             lag, name="BOOK-EW", sleeve_names=BOOK_EW_SLEEVES, weighting="equal")
+        Rs["BOOK-EW"] = engine.run(data, Ws["BOOK-EW"], cost_bps)
     return Ws, Rs
 
 
