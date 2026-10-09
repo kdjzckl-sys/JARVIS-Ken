@@ -98,7 +98,12 @@ _CLAUDE_ONLY_AGENTS = frozenset(
      "inbox-processor", "stark",
      # Added 2026-09-01, caught by test_agent_roster_consistency. bosch is
      # profile-less like the outbound family it feeds.
-     "bosch"}
+     "bosch",
+     # Added 2026-10-09, caught by test_agent_roster_consistency again: the five
+     # OS seats (anvil/ballast/outcry/prism/torque), the sales trainer (maverick)
+     # and the Pitch Council seat (pitch-seat) shipped as agent defs with no
+     # Hermes profile, so a bus dispatch to any of them died "Unknown agent".
+     "anvil", "ballast", "outcry", "prism", "torque", "maverick", "pitch-seat"}
 )
 
 # Per-agent tool grants for the claude engine. Default is read-only — pure

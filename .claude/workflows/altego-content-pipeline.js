@@ -17,7 +17,7 @@
  *   handles the automatic case (pagani wakes when a Midas brief lands). THIS
  *   WORKFLOW is the "run the whole content chain NOW for competitor X" case.
  *
- * FREE STACK (per memory — do NOT change): images = Pollinations / Cloudflare;
+ * FREE STACK (per memory — do NOT change): images = Cloudflare FLUX.1-schnell (Pollinations licence-rejected 2026-08-22);
  *   video = manual Colab-LTX. NO Higgsfield, no paid generators. Faceless,
  *   premium / cinematic / minimal, dark.
  *
@@ -72,7 +72,7 @@ log('Midas: executing Ferrari strategy into posting-ready content (FREE stack)')
 const content = await agent(
   `Read the Ferrari strategy at ${strategy.brief_path}. Execute it into posting-ready content ` +
     `across Instagram / TikTok / YouTube Shorts / X / Reddit, using the approved FREE stack: ` +
-    `Pollinations / Cloudflare for images, manual Colab-LTX for video — NO Higgsfield, no paid ` +
+    `Cloudflare FLUX.1-schnell for images, manual Colab-LTX for video — NO Higgsfield, no paid ` +
     `generators. Faceless, premium / cinematic / minimal, dark. Produce a COMPLETE shot-list per ` +
     `platform with on-screen text and INSERTs — no placeholders, no "TBD", posting-ready in one ` +
     `pass. Draft-only: Kenneth posts manually. Write your brief and return its path.`,

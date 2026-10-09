@@ -19,6 +19,12 @@ try {
     # Run from the repo root (script lives in .claude/hooks/).
     $repo = Resolve-Path (Join-Path $PSScriptRoot '..\..')
     Set-Location $repo
+    # Heal a provably stale .git/index.lock first (0 bytes, >10 min old, no git.exe running).
+    # Four outages of 11h-4d came from a leftover lock (memory project_autocommit_stop_hook).
+    $healer = Join-Path $repo 'bin\agents\git-lock-heal.ps1'
+    if ((Test-Path (Join-Path $repo '.git\index.lock')) -and (Test-Path $healer)) {
+        & powershell.exe -NoProfile -ExecutionPolicy Bypass -File $healer -RepoRoot $repo | Out-Null
+    }
 
     # Must be inside a work tree.
     if ((& git rev-parse --is-inside-work-tree 2>$null) -ne 'true') { exit 0 }

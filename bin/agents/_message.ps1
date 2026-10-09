@@ -44,7 +44,9 @@ $script:_ClaudeOnlyAgents = @(
     # no entry on either claude-only list, so every dispatch was dead on arrival.
     # MUST stay in sync with _CLAUDE_ONLY_AGENTS in subagent_client.py --
     # test_claude_only_lists_agree_across_languages fails this file otherwise.
-    "bosch"
+    "bosch",
+    # Added 2026-10-09: OS seats + maverick + pitch-seat (no Hermes profiles).
+    "anvil", "ballast", "outcry", "prism", "torque", "maverick", "pitch-seat"
 )
 
 function _Get-MsgId {

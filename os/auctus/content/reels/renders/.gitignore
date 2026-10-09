@@ -1,0 +1,5 @@
+# FLUX re-renders of the 12 shortlisted reels (2026-10-09). Binaries stay out of git,
+# same as areas/reels/queue/*/reel.mp4. A repo restore deletes them; re-run the render.
+*.mp4
+*.png
+*.log

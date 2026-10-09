@@ -469,7 +469,7 @@
       "name": "Drone supply-chain compliance (AI-native defense)",
       "one_liner": "LLM-driven supply-chain evidence packs that keep US drone makers paid under the Drone Dominance framework and FCC US-content rules",
       "owner": "forge",
-      "stage": "idea",
+      "stage": "parked",
       "home": [
         "os/forge/ventures/drone-compliance/"
       ],
@@ -479,7 +479,14 @@
         "source": "Kenneth, /greenlight; JARVIS/wiki/raw/agents/berkshire/2026-10-09-ai-native-defense.md"
       },
       "kill_check": null,
-      "council": null
+      "council": {
+        "date": "2026-10-09",
+        "verdict": "KILL",
+        "tally": "0-7",
+        "rounds": 1,
+        "run": "os/forge/ventures/drone-compliance/council/2026-10-09"
+      },
+      "parked_reason": "Pitch Council KILL 0-7 on 2026-10-09"
     }
   ]
 }

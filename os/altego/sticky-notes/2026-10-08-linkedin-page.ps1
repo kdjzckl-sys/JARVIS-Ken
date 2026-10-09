@@ -27,15 +27,15 @@ Also: IG display name (in the app)
 
 3-REEL CADENCE - BLOCKERS (10/08)
 Day 1 can't start until all 3 clear:
-1. Web deploy: fast-forward beta to
-   integ/gtm-2026-10-08, then Render
+1. Web deploy: in Alt.-Ego- run
+   git push origin 3225d8d:refs/heads/
+   beta/friends-2026-10-05 then Render
    Manual Deploy (else ?via= counts 0)
 2. @altdotego -> Professional account
    (IG: Settings > Account type and
    tools). No insights = no stats.
-3. Post-pack folder doesn't exist:
-   Downloads\altego-post-pack\
-   Tell JARVIS: have PRISM export it.
+3. DONE 10/09: post-pack built (12
+   cuts + README.txt)
 
 DONE = LinkedIn page + all 3 above
 Double-click = PAGE.md (all fields)

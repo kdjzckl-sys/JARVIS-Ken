@@ -45,7 +45,7 @@ folder, status — so the output is deterministic, not hand-assembled.
    - `stat` → `stat`: `{ value, label, source? }` — `value` is the big figure/phrase (e.g. `"9 hours"`, `"3×"`); `label` is what it means; `source` is an optional small attribution.
    - `quote` → `quote`: `{ text, attribution? }` — `text` is the line; `attribution` is who/what (e.g. `"Alt. Ego"`).
 
-   `imagePrompt` (on any card / stat / quote) is an optional free background still — cinematic/dark/minimal subject, **no text in the image, no real people's faces**; it's baked to a Pollinations still before render, fail-soft to the brand gradient. Honor the stack rules: faceless, no Higgsfield, commercial-safe. Copy is finance-native and tight — no hype, no emoji-spam. Typography is set by the template (Auctus = Fraunces serif, Alt. Ego = Space Grotesk) — don't fight it in copy.
+   `imagePrompt` (on any card / stat / quote) is an optional free background still — cinematic/dark/minimal subject, **no text in the image, no real people's faces**; it's baked to a Cloudflare FLUX.1-schnell still before render, fail-soft to the brand gradient. Honor the stack rules: faceless, no Higgsfield, commercial-safe. Copy is finance-native and tight — no hype, no emoji-spam. Typography is set by the template (Auctus = Fraunces serif, Alt. Ego = Space Grotesk) — don't fight it in copy.
 3. Save the spec to a temp file and enqueue + render it:
    ```bash
    node jarvis-reels/enqueue.mjs <spec.json> --platforms=linkedin,instagram

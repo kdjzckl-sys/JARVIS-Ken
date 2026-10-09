@@ -2,7 +2,7 @@
 description: Register a piece you just posted by hand into the ground-truth store. One step, at the keyboard, before you forget.
 ---
 
-# /posted [brand] [--id <id>] [--draft <path>] [--platform <p>] [--via <source>-ep<N>]
+# /posted [brand] [--id <id>] [--draft <path>] [--platform <p>] [--via <source>-ep<N>] [--keyword <word>]
 
 Closes the register half of the `[GT]` seam for content Kenneth posts **manually**.
 
@@ -44,6 +44,8 @@ Pass `--platform` through as `-Platform <p>` and `--via` as `-Via <tag>`, only w
 A blank platform is inferred from the store (altego -> instagram); never pass a guess.
 `-Via` is the Alt. Ego `?via=` tag the post links to (e.g. `altdotego-ep3`). Without it
 the post's beta sign-ups cannot be joined back to the row. The script refuses a malformed tag.
+Pass `--keyword` through as `-Keyword <word>`, only when given. It's for copy that coins its CTA
+keyword in a form the extractor doesn't read (it reads `(//word)` and reply/comment/dm "word").
 
 ## Then report, in three lines
 
