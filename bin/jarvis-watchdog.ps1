@@ -516,10 +516,37 @@ function Restore-OrphanedAutostash {
 }
 
 # ---------------------------------------------------------------------------
+# Push the box's committed work to origin when it is ahead. Shared by the clean
+# path (after a pull) and the dirty-tree path (fetch only). A push never touches
+# the working tree, so it is safe while uncommitted edits sit there; a rejected
+# push (origin moved) is logged and left for the next clean tick's pull.
+# ---------------------------------------------------------------------------
+function Invoke-SyncPush {
+    $ahead = (& git -C $RepoRoot rev-list --count origin/main..main 2>$null)
+    if ($ahead -and ([int]$ahead) -gt 0) {
+        $pushOut = (& git -C $RepoRoot push origin main 2>&1)
+        if ($LASTEXITCODE -ne 0) {
+            $msg = ($pushOut -join ' ') -replace '\s+', ' '
+            if ($msg.Length -gt 300) { $msg = $msg.Substring(0, 300) + '...' }
+            Write-Dedup 'git-push' "ERROR git-push - $msg"
+        } else {
+            Clear-Dedup 'git-push'
+            Write-WatchdogLog "SYNC push - $ahead local commit(s) sent to origin"
+        }
+    } else {
+        # Nothing to push is also "not failing". Without this, a past push
+        # error stays pending in the state file until the next commit
+        # happens to land, and then reports a stale repeat count.
+        Clear-Dedup 'git-push'
+    }
+}
+
+# ---------------------------------------------------------------------------
 # Off-box backup git sync.
 #
-# Pull anything new on origin down (rebase --autostash so local auto-commits
-# never block it), then push the box's own auto-committed work back up so origin
+# Pull anything new on origin down (rebase, NEVER --autostash: a tree with
+# uncommitted edits defers the pull to a clean tick - see the dirty-tree branch
+# below), then push the box's own auto-committed work back up so origin
 # stays a current off-box backup of the vault. (This is the delivery side of the
 # auto-commit Stop hook; it is NOT a phone-capture path - there is none.)
 #
@@ -550,10 +577,31 @@ try {
     }
     if (Test-Path (Join-Path $RepoRoot ".git\index.lock")) {
         Write-Dedup 'git-sync' "SKIP git-sync - index.lock present (another git op in flight)"
+    } elseif (& git -C $RepoRoot status --porcelain --untracked-files=no 2>$null) {
+        # Uncommitted edits in the tree (ANVIL, 2026-10-09). Never pull/rebase over
+        # them: `pull --rebase --autostash` stashed the tree every tick, and each
+        # time the pull then failed the stash was orphaned - 65 of them between
+        # 08-02 and 10-09, one of which swallowed an agent's in-progress edits.
+        # Fetch only (it never touches the working tree), keep the off-box backup
+        # current by pushing when we are ahead, and leave the pull for the next
+        # clean tick (the auto-commit Stop hook lands the tree). Origin is a
+        # backup, not a capture path, so a deferred pull costs nothing.
+        & git -C $RepoRoot fetch --quiet origin main 2>&1 | Out-Null
+        if ($LASTEXITCODE -ne 0) {
+            Write-Dedup 'git-sync' "ERROR git-fetch - could not reach origin (tree dirty, pull deferred)"
+        } else {
+            $behind = (& git -C $RepoRoot rev-list --count main..origin/main 2>$null)
+            if ($behind -and ([int]$behind) -gt 0) {
+                Write-Dedup 'git-sync' "SKIP git-pull - uncommitted edits in the tree and origin/main is $behind commit(s) ahead; pulling on the next clean tick, never with autostash"
+            } else {
+                Clear-Dedup 'git-sync'
+                Invoke-SyncPush
+            }
+        }
     } else {
         $before      = (& git -C $RepoRoot rev-parse HEAD 2>$null)
         $stashBefore = Get-StashTop     # so a NEW autostash is distinguishable from an old one
-        $pullOut     = (& git -C $RepoRoot pull --rebase --autostash origin main 2>&1)
+        $pullOut     = (& git -C $RepoRoot pull --rebase --no-autostash origin main 2>&1)
         if ($LASTEXITCODE -ne 0) {
             # Collapse git's multi-line complaint to one line so the log stays readable.
             $msg = ($pullOut -join ' ') -replace '\s+', ' '
@@ -562,7 +610,7 @@ try {
             & git -C $RepoRoot rebase --abort 2>$null   # never leave a half-rebase
             # Abort is a no-op against an incoherent rebase dir - clear it outright.
             if (Clear-StuckRebase) {
-                $retry = (& git -C $RepoRoot pull --rebase --autostash origin main 2>&1)
+                $retry = (& git -C $RepoRoot pull --rebase --no-autostash origin main 2>&1)
                 if ($LASTEXITCODE -eq 0) {
                     Write-WatchdogLog "GIT sync recovered after clearing the stuck rebase"
                     $State['err.msg.git-sync'] = ''
@@ -580,23 +628,7 @@ try {
             if ($before -ne $after) {
                 Write-WatchdogLog "SYNC pull - new commits brought down from origin"
             }
-            $ahead = (& git -C $RepoRoot rev-list --count origin/main..main 2>$null)
-            if ($ahead -and ([int]$ahead) -gt 0) {
-                $pushOut = (& git -C $RepoRoot push origin main 2>&1)
-                if ($LASTEXITCODE -ne 0) {
-                    $msg = ($pushOut -join ' ') -replace '\s+', ' '
-                    if ($msg.Length -gt 300) { $msg = $msg.Substring(0, 300) + '...' }
-                    Write-Dedup 'git-push' "ERROR git-push - $msg"
-                } else {
-                    Clear-Dedup 'git-push'
-                    Write-WatchdogLog "SYNC push - $ahead local commit(s) sent to origin"
-                }
-            } else {
-                # Nothing to push is also "not failing". Without this, a past push
-                # error stays pending in the state file until the next commit
-                # happens to land, and then reports a stale repeat count.
-                Clear-Dedup 'git-push'
-            }
+            Invoke-SyncPush
         }
 
         # Standing visibility. Restore-OrphanedAutostash refuses to pop whenever a
