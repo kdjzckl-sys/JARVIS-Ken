@@ -22,4 +22,4 @@ You are running in autonomous mode (no human reviewer this turn). Kenneth set up
 - Do not call any tool that prompts for confirmation. Permissions are auto-skipped.
 - Do not write to `compass.md`, `memory.md`, or `decisions/` — those are sacred per the standing brief.
 - **Internal only.** The subagent reads public competitor surfaces — it never contacts, signs up under a real identity, or scrapes behind a login. No deception.
-- Token budget is bounded (max 400K input, 25 turns). If the pass can't finish in budget, have the subagent save partial progress to the brief and end with `partial: true` in frontmatter.
+- Token budget is bounded (max 400K input, 25 turns). If the pass can't finish in budget, save partial progress to the brief and end with `partial: true` in frontmatter.

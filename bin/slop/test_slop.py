@@ -332,7 +332,7 @@ class TestNoCollapsedEscapes(unittest.TestCase):
         self.assertEqual(bad, [], "collapsed escape(s) in lexicon.json: %r" % bad)
 
     def test_word_boundary_rules_still_have_their_backslash(self):
-        # If  collapsed, this count silently drops to zero.
+        # If \b collapsed, this count silently drops to zero.
         n = sum(1 for f in LEX["families"].values() for r in f["rules"]
                 if r["kind"] == "regex" and chr(92) + "b" in r["pattern"])
         self.assertGreater(n, 20, "word-boundary escapes have gone missing")
