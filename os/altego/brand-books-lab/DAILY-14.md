@@ -13,7 +13,7 @@ Every card below is shootable in about 15 minutes: one location, one setup, the 
 - **Ep. numbers in captions** count only the Building episodes (S1) actually posted, in posting order.
 - **Morning-slot days** (2, 5, 8, 11, 14): film the evening before.
 - **If a card's gate fails**, swap it with the card named in "If the gate fails". The tag follows the script, not the day.
-- **Register after posting:** `python -I os/altego/cadence/daily.py post --lane founder --account kenneth --via kenneth-ep<N> --hook "<frame-1 text>" --duration <s>`. JARVIS is updating `daily.py` (per-lane account defaults), so `--account kenneth` may become implicit. Passing it explicitly is harmless either way.
+- **Register after posting:** `python -I os/altego/cadence/daily.py post --lane founder --account kenneth --via kenneth-ep<N> --hook "<frame-1 text>" --duration <s>`. As of 10-09, `daily.py` defaults the founder lane to the kenneth account, so `--account kenneth` is redundant but harmless. **Always pass `--via`**: left to itself, `daily.py` numbers founder tags 1, 2, 3 in posting order, not by script number.
 
 Founder numbers live on a different account from D2C and meme, so a founder-vs-meme gap is **an account gap as much as a format gap.** Never read it as a format test.
 

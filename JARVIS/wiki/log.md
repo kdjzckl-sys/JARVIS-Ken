@@ -4,6 +4,17 @@ Chronological, append-only. Ingests, syntheses-filed-back-from-query, and lint p
 
 Entry format — keep the `## [YYYY-MM-DD] <action> | <subject>` prefix consistent so the log stays grep-able: `grep "^## \[" log.md | tail -10`.
 
+## [2026-10-09] ingest | Safety Sentry: Context-Aware Human Intervention via EXECUTE-ASK-REFUSE Routing (arXiv:2607.13594)
+
+- New source page: `pages/sources/2026-10-09-safety-sentry-context-aware-human-intervention-via-execute-a.md` — arXiv:2607.13594v2; three-way routing {EXECUTE, ASK, REFUSE} for LLM agent oversight; load-bearing: binary guards conflate harmfulness and context-appropriateness, produce alert fatigue that defeats the oversight mechanism; single-decoding-call guard with deployment-time threshold; outperforms baselines on accuracy and safety-recall while controlling both error rates; Auctus delivery surface #85; paper #159 in JARVIS multi-agent cluster; D78 in [[agentic-evaluation]]; 36th instance of [[eval-safety-gap]]; twelfth source for [[containment-verification]]; abstract only
+- New concept stub: `pages/concepts/execute-ask-refuse-routing.md` — three-way routing formulation; founding source arXiv:2607.13594; connects to [[auctus-systems-and-ops]], [[containment-verification]], [[jarvis]]
+- Updated [[containment-verification]] — added twelfth source section (human oversight routing failure mode); added row to safety-stack table; updated sources frontmatter + last_updated; updated Connections section with surface #85
+- Updated [[agentic-evaluation]] — added D76 (AI operator governance), D77 (MDLMs), and D78 (Safety Sentry) body entries (D76 and D77 were in frontmatter but body entries were missing from prior ingests); added Safety Sentry to sources frontmatter
+- Updated [[eval-safety-gap]] — added 35th-instance body entries for AI operator governance and 36th-instance entries for Safety Sentry (both were in frontmatter but body was behind); updated last_updated
+- Updated [[auctus-systems-and-ops]], [[jarvis]] — added Safety Sentry source-id to frontmatter of both entity pages
+- Updated `index.md` — added Safety Sentry entry at top of Sources section
+- Note: D76 and D77 body entries were absent from [[agentic-evaluation]] prior to this ingest — added them in this pass to maintain numbering continuity
+
 ## [2026-10-09] ingest | Masked Diffusion Language Models are Strong and Steerable Text-Based World Models for Agentic RL (arXiv:2607.16204)
 
 - New source page: `pages/sources/2026-10-09-masked-diffusion-language-models-are-strong-and-steerable-te.md` — arXiv:2607.16204v2; MDLMs outperform AR LMs 4× parameter size on text-based RL world modeling via bidirectional anchor-aware denoising; AR left-to-right bias structurally cannot condition on globally interdependent anchors (tool schemas, prior turns, expected outcomes); GRPO + deterministic state checks; 47% absolute OOD gains; 239,403 grounded trajectories across 9 environments; load-bearing claim tagged; Auctus delivery surface #84; paper #158 in JARVIS multi-agent cluster; D77 in [[agentic-evaluation]]; 12th axis in [[agentic-rl-training]]; abstract only

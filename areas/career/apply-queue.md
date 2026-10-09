@@ -21,26 +21,37 @@ houlihan-lokey-ib-insight-day-2026
 
 ---
 
-# THE COUNTDOWN - UPDATED 2026-10-09 (ET)
+# THE COUNTDOWN - UPDATED 2026-10-09 ~10:30 ET
 
 **Days left are computed from 2026-10-09 and appear only in this table.** All five close within 10 days.
 
 | # | Item | Closes | Days left | Score | CV | Time to submit |
 |---|---|---|---|---|---|---|
-| **1** | **Blackstone - 2026 US Future Leaders Program** | 2026-10-09 11:59PM EST | **0 (TODAY)** | 86 | S&T | ~15 min form + ~45 min Pymetrics games and digital interview (all must be done BY the deadline) |
+| **1** | **Blackstone - 2026 US Future Leaders Program** | 2026-10-09 11:59PM EST | **0 (TONIGHT)** | 86 | S&T | ~15 min form + ~45 min Pymetrics games and digital interview, all done BY the deadline |
 | **2** | **NEA - Undergraduate Fellowship (Spring 2027)** | 2026-10-16 11:59pm PT | **7** | 82 | AI FOUNDER | ~20 min |
 | **3** | **Bracebridge Capital - 2027 Sophomore Winternship** | 2026-10-16 **12:00 PM EST (noon)** | **7** | 80 | S&T | ~30 min: cover letter PDF, transcript, one short answer in your own words |
 | **4** | **William Blair - Fast Track to Investment Banking (Fall 2026)** | 2026-10-18 EOD | **9** | 77 | IB | ~25 min + pre-interview assessment (unlocks after submit, length unknown) |
-| **5** | **Houlihan Lokey - 2026 Investment Banking Insight Day** | 2026-10-19 | **10** | 82 | IB | ~15 min form + the essay, which is yours to write (~30-45 min; HL asks for no AI) |
+| **5** | **Houlihan Lokey - 2026 Investment Banking Insight Day** | 2026-10-19 (Workday drop: treat **10-18** as the last evening) | **10** (9 to the safe date) | 82 | IB | ~15 min form + the essay, which is yours to write (~30-45 min; HL asks for no AI) |
 
-**Total: ~2.5 hours for all five. Blackstone closes TONIGHT, and the Pymetrics games are the long pole: start them first.**
+**Total: ~2.5 hours for all five. Blackstone closes TONIGHT and the Pymetrics games are the long pole: start them first.**
+The Blackstone packet below says "do the written part this week and the assessments the week after". That line was
+written on 09-19. Today it means: everything, this evening, assessments first.
 Bracebridge closes at **noon** on the 16th, not midnight. Do it before NEA, which closes the same day.
 
-**Re-verified first-party 2026-10-09 01:07 ET:**
-- **Blackstone:** Workday CXS req 45140 shows canApply true.
-- **Piper Sandler Equity S&T (R-100702) is GONE.** Piper's Workday job index returned 48 live postings without it, and the direct requisition URL returned 403. Its endDate was today, and it came down at the start of the day. It has left the queue; see below.
-- **Bracebridge:** Greenhouse 4729561005 states "DEADLINE TO APPLY: October 16, 2026 at 12PM EST".
-- William Blair, Houlihan Lokey and NEA were last read 2026-10-08 (see the role files).
+**Re-verified first-party this pass (2026-10-09 ~10:30 ET), plain HTTP and public JSON only:**
+- **Blackstone:** Workday CXS req 45140, canApply true, no endDate set, eligibility unchanged. **Live.**
+- **Piper Sandler Equity S&T: confirmed gone.** Piper's Workday index lists 15 Summer Internship postings, R-100702 is not
+  one of them, and the direct req returns 403. It stays `closed` with `applied:` empty.
+- **NEA:** neafellowship.com rendered statically today: "Applications are open until Friday, October 16 at 11:59pm PT".
+  This is the first first-party read of the date since 10-07.
+- **Bracebridge:** Greenhouse API, "DEADLINE TO APPLY: October 16, 2026 at 12PM EST".
+- **William Blair:** Greenhouse API (updated 10-08), "Apply Before EOD October 18th".
+- **Houlihan Lokey:** Workday CXS R3628, canApply true, **endDate 2026-10-19, Workday's own counter reads "9 days left"**.
+
+> **The Workday endDate is when the posting disappears.** Piper's endDate was 10-09, and the req was gone by
+> 01:07 ET on 10-09. Houlihan Lokey (endDate 10-19), PGIM (10-21) and TD (10-28) all set the endDate to the stated close
+> day. So the real last evening for each is the day before: **HL 10-18, PGIM 10-20, TD 10-27.** Blackstone has no
+> endDate set, so its posting text ("11:59PM EST") governs.
 
 ---
 
@@ -48,15 +59,27 @@ Bracebridge closes at **noon** on the 16th, not midnight. Do it before NEA, whic
 
 | Role | Closes | Days left | Score | Packet | Why deferred |
 |---|---|---|---|---|---|
-| **PGIM - 2027 Public and Private Credit, Sophomore Externship** | 2026-10-21 | 12 | 87 | drafted, reviewed | Cap. Takes Blackstone's slot after tonight. Newark, NJ. |
-| **Moelis - 2026 Leadership Development Program, New York** | 2026-10-22 11:55pm ET | 13 | 82 | drafted, reviewed | Cap. Suited assessment is his; two sentences need his confirmation. |
-| **Citi - Early Identification (Fall 2026)** | 2026-10-23 11:59 PM ET | 14 | 79 | **none - blocked** | Markets-track req still not posted; Corporate Banking NY is the fallback if it isn't up by ~10-16. 2-application cap. |
-| TD Securities - First Look | 2026-10-28 | 19 | 88 | drafted | Outside 14 days. |
-| Evercore ISI Equities S&T / Evercore SA (2028) | 2026-11-15 | 37 | 90 / 88 | drafted | Outside 14 days. |
+| **PGIM - 2027 Public and Private Credit, Sophomore Externship** | 2026-10-21 (Workday drop: submit by **10-20**) | 12 | 87 | drafted, reviewed | Cap. Takes Blackstone's slot after tonight. Newark, NJ. Re-verified today. |
+| **Moelis - 2026 Leadership Development Program, New York** | 2026-10-22 11:55pm ET | 13 | 82 | drafted, reviewed | Cap. Re-verified today. The Suited assessment is his; two sentences need his confirmation. |
+| **Citi - Early Identification (Fall 2026)** | 2026-10-23 11:59 PM ET | 14 | 79 | **none - blocked** | Markets-track req still not posted. Today's Citi Workday search did not surface ANY Early ID req, including yesterday's Corporate Banking NY req. Close date rests on the 10-08 read. |
+| TD Securities - 2027 Invest in Success (NY) | 2026-10-28 (Workday drop: submit by **10-27**) | 19 | 88 | drafted | Outside 14 days. Re-verified today. |
+| **Morgan Stanley - 2026 Early Insights Program** (NEW TODAY) | **2026-10-30, ESTIMATED** | 21 | 87 | **none** | See below. |
+| Evercore ISI Equities S&T / Evercore SA (2028) | 2026-11-15 | 37 | 90 / 88 | drafted | Outside 14 days. S&T re-verified today. |
 | Kleiner Perkins Fellows | 2027-01-31 | 114 | 72 | drafted | Bay Area summer yes/no still open. |
 
+> **Morgan Stanley posted its US 2026 Early Insights Program on its own board** (tal.net opp 22166): *"open to
+> second-year undergraduate students graduating between December 2028 and June 2029"*, with Sales & Trading named as a
+> track. It runs virtually on **November 2 and November 5, 5:30pm ET**. **The page states no registration deadline.**
+> 10-30 is an aggregator's figure, so it is labelled estimated. Morgan Stanley closed its UK edition early "due to
+> exceptionally high demand". This is the cheapest compass-line action on the board: a registration, not an essay.
+> It has no packet because this pass builds none (see below), and because hunter has not read the form's fields.
+> Apply at: https://morganstanley.tal.net/vx/lang-en-GB/mobile-0/brand-2/candidate/so/pm/1/pl/2/opp/22166-Morgan-Stanley-2026-Early-Insights-Program/en-GB
+> with `Lionel, Kenneth Resume - S&T.pdf`.
+
 **Undated, from the small-firm sweep (see the undated surface at the bottom; no close date, so never auto-queued):**
-- **Graham Capital 2027 Summer Internship, CT/NYC (89).** The single highest-value submit from the sweep. It is a trading firm under 500, eligible as written ("completed at least two (2) years of undergraduate studies"), no essays, ~15 min.
+- **Graham Capital 2027 Summer Internship, CT/NYC (89).** The highest-value submit from the sweep. Eligible as written
+  ("completed at least two (2) years of undergraduate studies"), no essays, ~15 min. Its URL moved hosts today and was
+  re-verified at job-boards.greenhouse.io/grahamcapitalmanagement/jobs/4721074005.
 - **Loop Capital Taxable S&T 2027 Summer Intern, NY (87).** One opening; "rising college Junior or Senior in Summer of 2027".
 - **Five Rings LINK 2027 (83).** "current sophomores", NYC, Jan 11-15 or Aug 9-13 (Jan 4-8 clashes with Bracebridge).
 
@@ -64,22 +87,31 @@ Bracebridge closes at **noon** on the 16th, not midnight. Do it before NEA, whic
 
 # OUT OF THE QUEUE / OFF THE BOARD TODAY
 
-- **Piper Sandler - 2027 Equity Sales & Trading (83)** is off Piper's own Workday board as of 2026-10-09 01:07 ET (48 live postings, this one absent; direct req 403). Its `endDate` was today. **A Workday endDate is the day the posting disappears, not the last evening to apply.** Set to `closed`, with `applied:` empty. If you submitted before it came down, set `applied:` in the role file.
+- **Piper Sandler - 2027 Equity Sales & Trading (83)** has been `closed` since 01:07 ET, and the 10:30 ET re-check
+  confirmed it. If you submitted before it came down, set `applied:` in the role file.
 - Bain (10-05) and Deutsche Bank (10-07) closed earlier this week with `applied:` empty.
 
 ---
 
-# BUILT THIS PASS
+# BUILT THIS PASS: NOTHING, ON PURPOSE
 
-**Four packets, from the OUTCRY small-firm-2027 dispatch.** These are the only eligible-as-written seats in a 70-firm sweep. Each went through draft, ATS, fresh-context reviewer and one revision:
-- Graham (89)
-- Loop Taxable S&T (87)
-- Five Rings LINK (83, file updated from watch)
-- Bracebridge Sophomore Winternship (80), now queue item 3
+**Zero packets built or rebuilt.** les-00015: when the top item closes within 24 hours unsubmitted, the pass builds no
+new packets. Blackstone closes tonight and `applied:` is empty. Inventory is not the constraint: dozens of open roles
+already carry drafted packets, and `applied:` is set on only two files on the whole board, Goldman Emerging Leaders
+(2026-10-04) and the Jane Street Bridge notification signup.
 
-**Lesson conflict, stated rather than ignored:** les-00015 says a pass whose top item closes within 24 hours builds no new packets. This one built four while Blackstone closes tonight. The reasons: the dispatch asked for this search; Bracebridge closes in 7 days and is a sophomore-only program; and Graham, Loop and LINK are undated and stay off the five-item queue. The cost is real all the same: **37 open roles now carry drafted packets.** `applied:` is set on only two files: Goldman Sachs Emerging Leaders (2026-10-04, entered by a one-line edit on 10-05) and the Jane Street Bridge notification signup. If Goldman was a real submission, it is the board's first, and `state.md`'s "0 SUBMITTED" headline is stale.
+What this pass did instead: re-verified the five queue items and four of the next-in items first-party, promoted
+Morgan Stanley Early Insights, and triaged the sweep's 49 net-new postings. 1 entered as `watch` (Bracebridge
+Investment Operations, 61), 2 were already on the board (TransMarket), and **46 were killed with reasons** in
+`state.md`.
 
-**Referral:** none at Graham, Loop, Bracebridge or Five Rings in the CRM.
+**Open roles scoring >=70 with no packet:** Morgan Stanley Early Insights (87; les-00015 hold, form unread), Citi
+Early ID (79; Markets req not posted), DV Trading F&O Analyst (78) and Group One Trading Analyst (72) (les-00015 hold,
+undated). T. Rowe (82) and Verition (82) are `drafted-stale` for the Stillman citation. Rebuild after the first
+submission.
+
+**Referral:** extro is saturated, so there are no new asks. The CRM's only Morgan Stanley name (`cheryl-glory.md`) is a
+cold, sourced registered representative, not a path, and a registration doesn't need one.
 
 ---
 

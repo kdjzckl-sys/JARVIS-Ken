@@ -217,6 +217,29 @@ def claude_tools_for(codename: str) -> str:
     return _CLAUDE_TOOLS_FOR.get(codename, _CLAUDE_READONLY_TOOLS)
 
 
+# Fleet-wide tool denies, shared with the PowerShell dispatch (bin/lib/fleet-deny.json).
+# Kenneth banned Higgsfield for the fleet on 2026-06-20; enforced 2026-10-09. The
+# allowlist above already omits every MCP tool, but a bus message can pass its own
+# allowed_tools, and a deny beats an allow in every permission mode. Fails CLOSED:
+# an unreadable json still denies this floor.
+_FLEET_DENY_FLOOR = ("mcp__claude_ai_Higgsfield", "mcp__claude_ai_Higgsfield__*")
+_FLEET_DENY_RULE = re.compile(r"^[A-Za-z0-9_*().:/ -]+$")
+
+
+def fleet_denied_tools(repo_root: Path) -> list:
+    """Rule names no headless dispatch may call (floor + bin/lib/fleet-deny.json)."""
+    out = list(_FLEET_DENY_FLOOR)
+    try:
+        raw = (Path(repo_root) / "bin" / "lib" / "fleet-deny.json").read_text(encoding="utf-8-sig")
+        for item in json.loads(raw).get("deny", []):
+            s = str(item).strip()
+            if s and "," not in s and _FLEET_DENY_RULE.match(s) and s not in out:
+                out.append(s)
+    except Exception:  # noqa: BLE001 - fail closed to the floor
+        pass
+    return out
+
+
 def claude_timeout_for(codename: str) -> int:
     """Claude-engine subprocess timeout (s). ultron/vision builds get 30 min."""
     return _CLAUDE_TIMEOUT_FOR.get(codename, _CLAUDE_DISPATCH_TIMEOUT_S)
@@ -665,6 +688,7 @@ class SubagentClient:
             claude_exe, "-p", task,
             "--agent", codename,
             "--allowedTools", allowed,
+            "--disallowedTools", ",".join(fleet_denied_tools(self.repo_root)),
             "--model", model,
             "--permission-mode", "dontAsk",
             "--output-format", "json",

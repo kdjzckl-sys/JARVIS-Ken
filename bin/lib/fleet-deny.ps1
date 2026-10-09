@@ -41,7 +41,9 @@ function Get-FleetDeniedTools {
             }
         }
     } catch { }
-    return ,$denyList.ToArray()
+    # Unrolled on purpose: callers wrap with @(). A unary-comma return here plus a
+    # caller's @() double-wraps into [[...]], which a settings deny would not match.
+    return $denyList.ToArray()
 }
 
 function Get-FleetDenyArg {

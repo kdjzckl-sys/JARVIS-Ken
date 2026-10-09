@@ -43,8 +43,10 @@ param(
   [int]$Replies     = -1,
   [int]$Impressions = -1,
   [int]$StaleDays   = 3,
-  [string]$Via        = ""         # Alt. Ego ?via= tag this post links to (e.g. kenneth-ep6). Optional;
+  [string]$Via        = "",        # Alt. Ego ?via= tag this post links to (e.g. kenneth-ep6). Optional;
                                    # it is the join key bin/loops/mkt/gt-adapt.py uses for [GT].
+  [string]$Keyword    = ""         # explicit CTA keyword (wins over extraction). Use it when the copy
+                                   # coins one in a form the extractor does not read.
 )
 $ErrorActionPreference = "Stop"
 $utf8 = New-Object System.Text.UTF8Encoding($false)
@@ -77,6 +79,31 @@ if ($Via) {
   if ($Via -notmatch '^[a-z0-9]{2,16}-ep([1-9][0-9]{0,2})$') { throw ("-Via '{0}' is not <source>-ep<N> (e.g. kenneth-ep6)" -f $Via) }
 }
 
+# CTA KEYWORD = THE ATTRIBUTION KEY (widened 2026-10-09). This used to match only
+# `reply "word"`. The reel generators coin `(//word)` in the caption (141 of 300
+# Auctus queue captions on 2026-10-09; 0 of 300 used `reply "X"`), so every reel
+# registered here logged cta_keyword="" and keyword attribution went dark.
+# Same two forms, same order, as extractCtaKeyword in
+# jarvis-ui/apps/web/lib/performance.ts, so the cockpit and this CLI agree:
+#   1. `//word`  - the reel form. The look-behind refuses `://`, so a URL in the
+#                  copy (https://example.com) never becomes the keyword "example".
+#   2. `reply|comment|dm|text "word"` (straight or curly quotes) - the hand-written
+#                  LinkedIn form, kept so existing drafts still resolve.
+# An explicit -Keyword always wins. No match returns "" - never a guess.
+function Get-CtaKeyword([string]$text, [string]$explicit) {
+  if ($explicit) {
+    $k = $explicit.Trim().TrimStart('/').ToLowerInvariant()
+    if ($k -notmatch '^[a-z0-9][a-z0-9_-]{1,31}$') { throw ("-Keyword '{0}' must be 2-32 chars of a-z 0-9 _ -" -f $explicit) }
+    return $k
+  }
+  $m = [regex]::Match($text, '(?:^|[^:\w/])//([A-Za-z0-9][A-Za-z0-9_-]*)')
+  if ($m.Success) { return $m.Groups[1].Value.ToLowerInvariant() }
+  $q = "[""'" + [char]0x2018 + [char]0x2019 + [char]0x201C + [char]0x201D + "]"
+  $m = [regex]::Match($text, "(?i)\b(?:reply|comment|dm|text)\s+$q([A-Za-z0-9][A-Za-z0-9_-]*)$q")
+  if ($m.Success) { return $m.Groups[1].Value.ToLowerInvariant() }
+  return ""
+}
+
 function Read-Store([string]$path) {
   if (-not (Test-Path -LiteralPath $path)) { return @() }
   $rows = @()
@@ -104,8 +131,7 @@ switch ($Action) {
     $hook = $hook.Replace([char]0x2014,'-').Replace([char]0x2013,'-').Replace([string][char]0x2026,'...')
     $hook = ($hook -replace '[^\x20-\x7E]','')
     if ($hook.Length -gt 140) { $hook = $hook.Substring(0,140) }
-    $kwm = [regex]::Match($raw, "(?i)reply\s+[""']([A-Za-z0-9]+)[""']")
-    $kw  = if ($kwm.Success) { $kwm.Groups[1].Value.ToLower() } else { "" }
+    $kw  = Get-CtaKeyword $raw $Keyword
     $date = if ($Posted) { $Posted } else { Get-Date -Format 'yyyy-MM-dd' }
     if (-not $Id) {
       $slug = if ($kw) { $kw } else { ((($hook -replace '[^A-Za-z0-9 ]','') -split '\s+' | Select-Object -First 4) -join '-') }
@@ -149,8 +175,7 @@ switch ($Action) {
     $hook = $hook.Replace([char]0x2014,'-').Replace([char]0x2013,'-').Replace([string][char]0x2026,'...')
     $hook = ($hook -replace '[^\x20-\x7E]','')
     if ($hook.Length -gt 140) { $hook = $hook.Substring(0,140) }
-    $kwm = [regex]::Match($raw, "(?i)reply\s+[""']([A-Za-z0-9]+)[""']")
-    $kw  = if ($kwm.Success) { $kwm.Groups[1].Value.ToLower() } else { "" }
+    $kw  = Get-CtaKeyword $raw $Keyword
 
     if (-not (Test-Path -LiteralPath $ArchiveDir)) { New-Item -ItemType Directory -Path $ArchiveDir -Force | Out-Null }
     $snap = Join-Path $ArchiveDir "$Id.md"
