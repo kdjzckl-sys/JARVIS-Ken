@@ -1,6 +1,12 @@
 # AI-native trading firm (forge incubation)
 
-Opened 2026-10-09 from `/scout`. Stage: **research**. No live capital, no outside capital, no forward record yet.
+Opened 2026-10-09 from `/scout`. **Stage: parked.** The Pitch Council voted KILL 0-7 on 2026-10-09
+(`council/2026-10-09/VERDICT.md`): no to building a firm or raising outside capital. Every seat left
+the $0 research habit alone: the lab, the paper ledger and the 2027-04-09 gate keep running with no
+build hours. It re-opens only on new evidence: pull from someone other than Kenneth, a lawful written
+capital commitment, or a non-published signal that beats 60/40 (customer-signal window ends 2026-10-23).
+Operating map: https://claude.ai/artifact/4TWiUNQPduQKzsF1Jxnr2t (rebuild with `prototype/build_page.py`).
+No live capital, no outside capital.
 
 **Thesis.** A small account can't out-forecast the Fed; the futures strip already prices it,
 and Kenneth's own FOMC Engine lost to a free curve proxy, 65.3% vs 91.7% on move direction.
