@@ -306,3 +306,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-10-09 11:02] aston ran — JARVIS/wiki/raw/agents/aston/2026-10-09-broker-conditions-asked-twice.md (turns=13, cost=$4.1339)
 [2026-10-09 11:04] hunter ran — JARVIS/wiki/raw/agents/hunter/2026-10-09-hunter-daily.md (turns=9, cost=$6.5674)
 [2026-10-09 11:58] extro FAILED — no deliverable at JARVIS/wiki/raw/agents/extro (cost $5.8, turns=4, see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\extro\2026-10-09T10-46-23.log)
+[2026-10-09 11:59] pirate FAILED — no deliverable at JARVIS/wiki/raw/agents/pirate (cost $2.15, turns=6, see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\pirate\2026-10-09T11-04-27.log)
