@@ -304,3 +304,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-10-09 10:45] extro FAILED — API max_turns: max_turns
 - [2026-10-09 10:44] clipping ingested (auto): **SAFETY SENTRY: Context-Aware Human Intervention via EXECUTE-ASK-REFUSE Routing**
 [2026-10-09 11:02] aston ran — JARVIS/wiki/raw/agents/aston/2026-10-09-broker-conditions-asked-twice.md (turns=13, cost=$4.1339)
+[2026-10-09 11:04] hunter ran — JARVIS/wiki/raw/agents/hunter/2026-10-09-hunter-daily.md (turns=9, cost=$6.5674)

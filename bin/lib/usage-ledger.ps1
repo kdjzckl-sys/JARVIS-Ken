@@ -1,4 +1,4 @@
-# usage-ledger.ps1 -- the shared cost-ledger writer for every `claude -p` call
+﻿# usage-ledger.ps1 -- the shared cost-ledger writer for every `claude -p` call
 # site that is NOT bin/agents/_runner.ps1.
 #
 # WHY THIS EXISTS (2026-08-17):

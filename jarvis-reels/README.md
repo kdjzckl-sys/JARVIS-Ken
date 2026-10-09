@@ -53,7 +53,9 @@ bed file.
 **Transitions**: scenes fade-and-slide through a persistent background (a clean
 dip between cards) rather than hard-cutting. `image`/`imagePrompt` stills crossfade
 with a slow Ken-Burns push. `imagePrompt` on a card / stat / quote is baked to a
-free Pollinations still before render (see `stills.mjs`); fail-soft to the gradient.
+Cloudflare Workers AI FLUX.1-schnell still (Apache-2.0, commercial-safe) before render,
+cached by prompt hash in `%LOCALAPPDATA%\jarvis\reels-stills` (see `stills.mjs`); fail-soft
+to the gradient. Pollinations was rejected on licence grounds (2026-08-22) and is not a fallback.
 
 ## Render one
 

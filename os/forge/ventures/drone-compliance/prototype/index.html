@@ -1,0 +1,1115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Evidence Desk prototype</title>
+<meta name="description" content="Prototype for the Pitch Council: drop a part-number BOM, see each part mapped against illustrative phase levels, Blue, Covered List and US-content exposure, then build an evidence binder with supplier requests drafted. Fictional data; nothing is sent.">
+<!--
+  PROTOTYPE, forge OS Pitch Council (drone-compliance, 2026-10-09).
+  Self-contained: no backend, no storage, no network calls except the pinned CDN
+  scripts below. Every company, part, supplier and cost is fictional. Every figure,
+  threshold and phase rule is illustrative: the real program thresholds are unverified.
+  Type is Bahnschrift (ships with Windows), so no font is fetched.
+-->
+<script src="https://cdn.tailwindcss.com/3.4.16"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          plane: 'var(--plane)', surface: 'var(--surface)', raised: 'var(--raised)',
+          line: 'var(--line)', line2: 'var(--line-strong)',
+          ink: 'var(--ink)', ink2: 'var(--ink-2)', ink3: 'var(--ink-3)',
+          accent: 'var(--accent)'
+        },
+        fontFamily: { sans: ['var(--font)'] }
+      }
+    }
+  };
+</script>
+<style>
+  :root {
+    color-scheme: dark;
+    --plane: #0b1c29;
+    --surface: #102536;
+    --raised: #163045;
+    --line: #21425a;
+    --line-strong: #2f5876;
+    --ink: #eaf2f7;
+    --ink-2: #a9c1d2;
+    --ink-3: #87a1b4;
+    --accent: #bfe3f7;
+    --accent-strong: #e2f3fc;
+    --accent-ink: #0b1c29;
+    /* status: reserved for state, always paired with a glyph + label */
+    --good: #0ca30c;
+    --warn: #fab219;
+    --serious: #ec835a;
+    --crit: #d03b3b;
+    --neutral: #6c8597;
+    --good-bg: rgba(12, 163, 12, .14);   --good-line: rgba(12, 163, 12, .5);
+    --warn-bg: rgba(250, 178, 25, .10);  --warn-line: rgba(250, 178, 25, .5);
+    --serious-bg: rgba(236, 131, 90, .12); --serious-line: rgba(236, 131, 90, .5);
+    --crit-bg: rgba(208, 59, 59, .16);   --crit-line: rgba(208, 59, 59, .65);
+    --font: "Bahnschrift", "DIN Alternate", "D-DIN", "Roboto Condensed", "Segoe UI", system-ui, sans-serif;
+  }
+  html, body { background: var(--plane); color: var(--ink); }
+  body { font-family: var(--font); font-size: 16px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+  .cond { font-stretch: 87.5%; }
+  .tnum { font-variant-numeric: tabular-nums; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+  ::selection { background: var(--accent); color: var(--accent-ink); }
+
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px;
+         padding: 0 20px; border-radius: 6px; font-weight: 600; font-size: 15px; white-space: nowrap;
+         transition: background-color .15s ease, box-shadow .15s ease; cursor: pointer; }
+  .btn-primary { background: var(--accent); color: var(--accent-ink); }
+  .btn-primary:hover { background: var(--accent-strong); }
+  .btn-primary[disabled] { cursor: progress; background: var(--raised); color: var(--ink-2); box-shadow: inset 0 0 0 1px var(--line-strong); }
+  .btn-secondary { color: var(--ink); box-shadow: inset 0 0 0 1px var(--line-strong); }
+  .btn-secondary:hover { background: var(--raised); }
+  .btn-ghost { min-height: 48px; padding: 0 14px; border-radius: 6px; color: var(--ink); font-size: 14px; font-weight: 600; }
+  .btn-ghost:hover { background: var(--raised); }
+  #bomfile:focus-visible + label { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  /* drawing-sheet registration marks on the drop zone */
+  .dropzone { position: relative; border: 1px solid var(--line); background: var(--surface); border-radius: 2px;
+              transition: background-color .15s ease, border-color .15s ease; }
+  .dropzone.is-over { background: var(--raised); border-color: var(--accent); }
+  .cm { position: absolute; width: 22px; height: 22px; border-color: var(--accent); pointer-events: none; }
+  .cm.tl { top: -6px; left: -6px; border-top: 2px solid; border-left: 2px solid; }
+  .cm.tr { top: -6px; right: -6px; border-top: 2px solid; border-right: 2px solid; }
+  .cm.bl { bottom: -6px; left: -6px; border-bottom: 2px solid; border-left: 2px solid; }
+  .cm.br { bottom: -6px; right: -6px; border-bottom: 2px solid; border-right: 2px solid; }
+
+  .chip { display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px 3px 7px; border-radius: 4px;
+          font-size: 13px; line-height: 1.25; color: var(--ink); white-space: nowrap; }
+  .chip-good { background: var(--good-bg); box-shadow: inset 0 0 0 1px var(--good-line); }
+  .chip-warn { background: var(--warn-bg); box-shadow: inset 0 0 0 1px var(--warn-line); }
+  .chip-serious { background: var(--serious-bg); box-shadow: inset 0 0 0 1px var(--serious-line); }
+  .chip-crit { background: var(--crit-bg); box-shadow: inset 0 0 0 1px var(--crit-line); }
+  .chip-neutral { background: transparent; color: var(--ink-2); box-shadow: inset 0 0 0 1px var(--line-strong); }
+
+  .pin { width: 9px; height: 9px; border-radius: 1px; display: inline-block; }
+  .pin-on { background: var(--ink-2); }
+  .pin-off { box-shadow: inset 0 0 0 1.5px var(--warn); }
+
+  .reading { display: inline-flex; gap: 4px; }
+  .reading i { width: 4px; height: 4px; border-radius: 50%; background: var(--ink-3); animation: blink 1s infinite ease-in-out; }
+  .reading i:nth-child(2) { animation-delay: .15s; } .reading i:nth-child(3) { animation-delay: .3s; }
+  @keyframes blink { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+
+  .actionbar { padding-bottom: max(12px, env(safe-area-inset-bottom)); background: rgba(16, 37, 54, .94);
+               backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+  .tip { position: absolute; bottom: calc(100% + 10px); transform: translateX(-50%); white-space: nowrap;
+         background: var(--raised); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line-strong);
+         padding: 6px 10px; border-radius: 4px; font-size: 13px; pointer-events: none; z-index: 5; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reading i { animation: none; opacity: .7; }
+    * { scroll-behavior: auto !important; }
+  }
+</style>
+<script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/framer-motion@10.18.0/dist/framer-motion.js" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.24.7/babel.min.js" crossorigin="anonymous"></script>
+</head>
+<body>
+<div id="root"></div>
+<noscript><p style="padding:24px">This prototype needs JavaScript and the pinned CDN scripts (React, Framer Motion, Babel, Tailwind).</p></noscript>
+<script>
+  Babel.registerPreset('tsx', { presets: [[Babel.availablePresets['typescript'], { allExtensions: true, isTSX: true }]] });
+</script>
+<script type="text/babel" data-presets="tsx,react">
+const { useState, useEffect, useRef } = React;
+const { motion, AnimatePresence, MotionConfig } = (window as any).Motion;
+
+/* ------------------------------------------------------------------ data
+   Everything below is fictional. Names are chosen to read as obviously fake.
+   Phase rules, Blue status, Covered List readings and costs are illustrative. */
+
+type Origin = 'US' | 'Allied' | 'Covered' | 'Unknown';
+type Cell = 'met' | 'gap' | 'fail' | 'na';
+type Fcc = 'us' | 'foreign' | 'covered' | 'unverified' | 'na';
+type Blue = 'listed' | 'not' | 'na';
+type Entity = 'clear' | 'pending' | 'undisclosed';
+type DocKey = 'DS' | 'COO' | 'INV' | 'FCC' | 'MAG' | 'CELL' | 'FAB' | 'REPO';
+type Bucket = 'verified' | 'unverified' | 'foreign' | 'covered' | 'none';
+type Status = 'clear' | 'gap' | 'fail';
+type Stage = 'idle' | 'mapping' | 'mapped' | 'building' | 'ready';
+interface Doc { k: DocKey; on: boolean; }
+interface Part {
+  line: number; pn: string; desc: string; supplier: string; tier: string; sub?: boolean;
+  origin: Origin; qty: number; unit: number; area: string;
+  phase: [Cell, Cell, Cell]; blue: Blue; fcc: Fcc; entity: Entity;
+  docs: Doc[]; bucket: Bucket; why: string;
+  chase?: string; internal?: boolean; decision?: boolean;
+}
+interface Chase { id: string; to: string; via?: string; viaTier?: string; lines: number[]; asks: string[]; blocks: string; subject: string; }
+
+const on = (k: DocKey): Doc => ({ k, on: true });
+const off = (k: DocKey): Doc => ({ k, on: false });
+
+const COMPANY = 'Example Drone Works, Inc.';
+const PRODUCT = 'Example Quad X4';
+const BOM_FILE = 'example-quad-x4_bom_revC.csv';
+
+const DOC_LABEL: Record<DocKey, string> = {
+  DS: 'Datasheet', COO: 'Certificate of origin', INV: 'Invoice', FCC: 'FCC grant record',
+  MAG: 'Magnet site and feedstock disclosure', CELL: 'Cell origin certificate',
+  FAB: 'PCB fab site declaration', REPO: 'Repo host attestation'
+};
+const ORIGIN_LABEL: Record<Origin, string> = {
+  US: 'US', Allied: 'Non-covered country', Covered: 'Covered country', Unknown: 'Origin unknown'
+};
+
+const PARTS: Part[] = [
+  { line: 1, pn: 'EX-AFR-500-01', desc: 'Carbon airframe kit', supplier: 'Specimen Frames LLC', tier: 'Tier 1',
+    origin: 'US', qty: 1, unit: 142, area: 'Airframe', phase: ['na', 'na', 'na'], blue: 'na', fcc: 'na', entity: 'clear',
+    docs: [on('DS'), on('COO'), on('INV')], bucket: 'verified',
+    why: 'US-made frame with a certificate of origin and invoice on file. Not treated as a critical component in this mapping.' },
+  { line: 2, pn: 'EX-MTR-2807-02', desc: 'Brushless motor, 2807', supplier: 'Example Motor Co.', tier: 'Tier 1',
+    origin: 'Allied', qty: 4, unit: 38, area: 'Motors', phase: ['met', 'gap', 'na'], blue: 'not', fcc: 'foreign', entity: 'clear',
+    docs: [on('DS'), on('COO'), on('INV')], bucket: 'foreign', chase: 'motor',
+    why: 'Motor origin is documented and non-covered, so Phase 2 passes. Phase 3 looks inside the motor at the magnets, and the magnet maker has disclosed nothing (line 3).' },
+  { line: 3, pn: 'EX-MAG-N52-07', desc: 'Rotor magnet set', supplier: 'Placeholder Magnetics', tier: 'Tier 3, inside line 2', sub: true,
+    origin: 'Unknown', qty: 4, unit: 0, area: 'Magnets', phase: ['na', 'gap', 'na'], blue: 'na', fcc: 'na', entity: 'pending',
+    docs: [off('MAG')], bucket: 'none', chase: 'motor',
+    why: 'You buy motors, not magnets, so this supplier sits at tier 3 and you have no contact there. Phase 3 asks where the magnets are produced and wound, and where the rare-earth feedstock comes from.' },
+  { line: 4, pn: 'EX-ESC-45A-04', desc: '4-in-1 speed controller, 45 A', supplier: 'Demo Power Electronics', tier: 'Tier 1',
+    origin: 'Covered', qty: 1, unit: 64, area: 'Speed controller', phase: ['na', 'na', 'na'], blue: 'not', fcc: 'covered', entity: 'clear',
+    docs: [on('DS'), on('COO'), on('INV')], bucket: 'covered', decision: true,
+    why: 'The certificate of origin on file names a covered country. More paperwork won’t change that: this part needs a swap, or a decision to carry the risk.' },
+  { line: 5, pn: 'EX-PCK-6S-22', desc: '6S battery pack, housing and BMS', supplier: 'Sample Pack Assembly Co.', tier: 'Tier 1',
+    origin: 'US', qty: 1, unit: 58, area: 'Batteries', phase: ['met', 'gap', 'na'], blue: 'not', fcc: 'us', entity: 'clear',
+    docs: [on('DS'), on('COO'), on('INV')], bucket: 'verified', chase: 'pack',
+    why: 'Pack assembled in the US, so Phase 2 passes. Phase 3 asks about the cells inside it, and the cell maker is undocumented (line 6).' },
+  { line: 6, pn: 'EX-CEL-21700-50', desc: 'Li-ion cell, 21700', supplier: 'Sample Cells Co.', tier: 'Tier 2, inside line 5', sub: true,
+    origin: 'Unknown', qty: 12, unit: 6, area: 'Cells', phase: ['na', 'gap', 'na'], blue: 'na', fcc: 'unverified', entity: 'pending',
+    docs: [on('DS'), off('CELL')], bucket: 'unverified', chase: 'pack',
+    why: 'A datasheet is on file, but nothing says where the cells were made. Phase 3 asks for cell origin, and US content can’t count this line until it’s proven.' },
+  { line: 7, pn: 'EX-FC-H7-11', desc: 'Flight controller, H7', supplier: 'Demo Flight Systems', tier: 'Tier 1',
+    origin: 'US', qty: 1, unit: 118, area: 'Flight controller', phase: ['na', 'na', 'na'], blue: 'not', fcc: 'unverified', entity: 'clear',
+    docs: [on('DS'), on('COO'), on('INV'), off('FAB')], bucket: 'unverified', chase: 'fc',
+    why: 'Assembled in the US, but the bare board comes from a tier-2 fab no one has named. A US-production claim needs the fab site behind it.' },
+  { line: 8, pn: 'EX-FW-FC-3.2', desc: 'Flight controller firmware', supplier: 'Your team (in-house)', tier: 'In-house',
+    origin: 'US', qty: 1, unit: 0, area: 'Firmware', phase: ['na', 'na', 'gap'], blue: 'na', fcc: 'unverified', entity: 'clear',
+    docs: [off('REPO')], bucket: 'none', internal: true,
+    why: 'Phase 4 asks for the firmware repo to be hosted and controlled by a US entity, auditable on request. There’s no attestation from the repo host yet.' },
+  { line: 9, pn: 'EX-RAD-900-03', desc: 'Data-link radio, 900 MHz', supplier: 'Fictional Radio Labs', tier: 'Tier 1',
+    origin: 'Covered', qty: 1, unit: 210, area: 'Data link', phase: ['na', 'na', 'na'], blue: 'not', fcc: 'covered', entity: 'undisclosed',
+    docs: [on('DS'), on('COO'), on('INV'), on('FCC')], bucket: 'covered', decision: true,
+    why: 'Covered-country source, and the parent entity isn’t disclosed, so the entity screen can’t clear it either. It’s also the most expensive part in the build.' },
+  { line: 10, pn: 'EX-GCS-APP-2.4', desc: 'Ground control software', supplier: 'Your team (in-house)', tier: 'In-house',
+    origin: 'US', qty: 1, unit: 0, area: 'Ground control software', phase: ['na', 'met', 'na'], blue: 'na', fcc: 'us', entity: 'clear',
+    docs: [on('REPO')], bucket: 'none',
+    why: 'The repo host attestation is on file and names a US entity, so the Phase 3 software check passes.' },
+  { line: 11, pn: 'EX-CAM-4K-09', desc: 'Gimbal camera, 4K', supplier: 'Example Optics', tier: 'Tier 1',
+    origin: 'US', qty: 1, unit: 164, area: 'Camera', phase: ['na', 'na', 'na'], blue: 'listed', fcc: 'us', entity: 'clear',
+    docs: [on('DS'), on('COO'), on('INV')], bucket: 'verified',
+    why: 'On the Blue Framework list in this mapping, with origin documented.' },
+  { line: 12, pn: 'EX-GNS-M10-05', desc: 'GNSS module', supplier: 'Placeholder Navigation', tier: 'Tier 1',
+    origin: 'Unknown', qty: 1, unit: 42, area: 'Navigation', phase: ['na', 'na', 'na'], blue: 'not', fcc: 'unverified', entity: 'clear',
+    docs: [on('DS'), off('COO'), on('INV')], bucket: 'unverified', chase: 'gnss',
+    why: 'Datasheet and invoice, but no certificate of origin. Until it arrives, neither the Covered List check nor US content can count this part.' },
+  { line: 13, pn: 'EX-PRP-1050-08', desc: 'Propeller, 10.5 in', supplier: 'Example Props Co.', tier: 'Tier 1',
+    origin: 'US', qty: 4, unit: 6, area: 'Propellers', phase: ['na', 'na', 'na'], blue: 'na', fcc: 'na', entity: 'clear',
+    docs: [on('DS'), on('COO'), on('INV')], bucket: 'verified',
+    why: 'US-made and documented. Not a critical component in this mapping.' },
+  { line: 14, pn: 'EX-HRN-MAIN-01', desc: 'Main wiring harness', supplier: 'Test Harness Co.', tier: 'Tier 1',
+    origin: 'Allied', qty: 1, unit: 31, area: 'Wiring', phase: ['na', 'na', 'na'], blue: 'na', fcc: 'na', entity: 'clear',
+    docs: [on('DS'), on('COO'), on('INV')], bucket: 'foreign',
+    why: 'Made in a non-covered country. Not a critical component, but it counts against US content.' },
+];
+
+const CHASES: Chase[] = [
+  { id: 'motor', to: 'Example Motor Co.', via: 'Placeholder Magnetics', viaTier: 'tier 3', lines: [2, 3],
+    asks: ['Where the rotor magnets are produced and wound', 'Where the rare-earth feedstock comes from'],
+    blocks: 'Phase 3 (illustrative), lines 2 and 3', subject: 'Magnet origin evidence for EX-MTR-2807-02' },
+  { id: 'pack', to: 'Sample Pack Assembly Co.', via: 'Sample Cells Co.', viaTier: 'tier 2', lines: [5, 6],
+    asks: ['Who makes the 21700 cells in the pack, and where', 'A certificate of origin for the cells'],
+    blocks: 'Phase 3 (illustrative) and US content, lines 5 and 6', subject: 'Cell origin evidence for EX-PCK-6S-22' },
+  { id: 'fc', to: 'Demo Flight Systems', via: 'Mock PCB Fab', viaTier: 'tier 2', lines: [7],
+    asks: ['The fabrication site for the bare flight-controller board'],
+    blocks: 'The US-production claim and US content, line 7', subject: 'PCB fab site for EX-FC-H7-11' },
+  { id: 'gnss', to: 'Placeholder Navigation', lines: [12],
+    asks: ['A certificate of origin for EX-GNS-M10-05'],
+    blocks: 'Covered List check and US content, line 12', subject: 'Certificate of origin for EX-GNS-M10-05' },
+];
+
+const N = PARTS.length;
+const byLine = (n: number) => PARTS.find(p => p.line === n)!;
+const cost = (p: Part) => p.qty * p.unit;
+const TOTAL_COST = PARTS.reduce((s, p) => s + cost(p), 0);
+const bucketCost = (b: Bucket) => PARTS.filter(p => p.bucket === b).reduce((s, p) => s + cost(p), 0);
+const DOCS_ON = PARTS.reduce((s, p) => s + p.docs.filter(d => d.on).length, 0);
+const DOCS_MISSING = PARTS.reduce((s, p) => s + p.docs.filter(d => !d.on).length, 0);
+
+function statusOf(p: Part): Status {
+  if (p.fcc === 'covered' || p.phase.includes('fail')) return 'fail';
+  if (p.docs.some(d => !d.on) || p.phase.includes('gap') || p.fcc === 'unverified' || p.entity === 'pending') return 'gap';
+  return 'clear';
+}
+const COUNTS = PARTS.reduce((c, p) => { c[statusOf(p)] += 1; return c; }, { clear: 0, gap: 0, fail: 0 } as Record<Status, number>);
+const DECISIONS = PARTS.filter(p => p.decision);
+const INTERNAL = PARTS.filter(p => p.internal);
+const OPEN_ITEMS = CHASES.length + INTERNAL.length + DECISIONS.length;
+
+const money = (n: number) => '$' + n.toLocaleString('en-US');
+const pct = (n: number) => Math.round(n / TOTAL_COST * 100);
+const lineList = (ls: number[]) => ls.length === 1 ? `line ${ls[0]}` : `lines ${ls.slice(0, -1).join(', ')} and ${ls[ls.length - 1]}`;
+
+function draftBody(c: Chase): string {
+  const parts = c.lines.map(byLine);
+  const top = parts[0];
+  const onFile = top.docs.filter(d => d.on).map(d => DOC_LABEL[d.k].toLowerCase());
+  const have = onFile.length ? `we have your ${onFile.join(', ').replace(/, ([^,]*)$/, ' and $1')} on file` : 'we have nothing on file yet';
+  const via = c.via
+    ? `\nThese come from ${c.via}, your supplier. Could you request them on our behalf, or put us in touch?\n`
+    : '';
+  // lowercase only a leading word, never an acronym or model code ("6S", "GNSS", "4-in-1")
+  const desc = /^[A-Z][a-z]/.test(top.desc) ? top.desc.charAt(0).toLowerCase() + top.desc.slice(1) : top.desc;
+  return [
+    'Hello,',
+    '',
+    `We’re putting together supply-chain evidence for the ${PRODUCT} (BOM rev C). For ${top.pn} (${desc}), ${have}. We still need:`,
+    '',
+    ...c.asks.map(a => `- ${a}`),
+    via,
+    'A signed letter or certificate works. Could you send it within 10 business days?',
+    '',
+    'Thanks,',
+    'Supply chain team',
+    COMPANY,
+  ].join('\n');
+}
+
+function downloadCsv() {
+  const head = ['line', 'part_number', 'description', 'supplier', 'tier', 'origin_class', 'qty', 'unit_cost_usd_fictional',
+    'framework_area', 'phase2_illustrative', 'phase3_illustrative', 'phase4_illustrative', 'blue_framework_illustrative',
+    'covered_list_illustrative', 'entity_screen_illustrative', 'evidence_on_file', 'evidence_missing', 'status'];
+  const rows = PARTS.map(p => [p.line, p.pn, p.desc, p.supplier, p.tier, ORIGIN_LABEL[p.origin], p.qty, p.unit, p.area,
+    ...p.phase.map(c => CELL_TEXT[c]), BLUE_TEXT[p.blue], FCC_TEXT[p.fcc], ENTITY_TEXT[p.entity],
+    p.docs.filter(d => d.on).map(d => DOC_LABEL[d.k]).join('; '),
+    p.docs.filter(d => !d.on).map(d => DOC_LABEL[d.k]).join('; '),
+    STATUS_META[statusOf(p)].label]);
+  const esc = (v: unknown) => { const s = String(v); return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
+  const csv = [
+    '# PROTOTYPE. Fictional parts, suppliers and costs. Columns and phase rules are illustrative, not the program template.',
+    head.join(','), ...rows.map(r => r.map(esc).join(','))
+  ].join('\r\n');
+  const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
+  const a = document.createElement('a');
+  a.href = url; a.download = 'example-quad-x4_bom-template_revC_PROTOTYPE.csv';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1500);
+}
+
+/* ------------------------------------------------------------------ vocabulary */
+
+type GlyphKind = 'met' | 'gap' | 'fail' | 'na' | 'foreign';
+const CELL_TEXT: Record<Cell, string> = { met: 'Meets', gap: 'Evidence missing', fail: 'Fails', na: 'Not checked at this phase' };
+const BLUE_TEXT: Record<Blue, string> = { listed: 'Listed', not: 'Not listed', na: 'Not a critical component' };
+const FCC_TEXT: Record<Fcc, string> = {
+  us: 'US-produced', foreign: 'Foreign-produced', covered: 'Covered-country source',
+  unverified: 'Unverified', na: 'Not a critical component'
+};
+const FCC_GLYPH: Record<Fcc, GlyphKind> = { us: 'met', foreign: 'foreign', covered: 'fail', unverified: 'gap', na: 'na' };
+const ENTITY_TEXT: Record<Entity, string> = {
+  clear: 'No match', pending: 'Can’t screen until the maker is named', undisclosed: 'Parent entity undisclosed'
+};
+const BUCKET_TEXT: Record<Bucket, string> = {
+  verified: 'Counts as US', unverified: 'Can’t count until proven', foreign: 'Non-covered foreign',
+  covered: 'Covered-country source', none: 'No separate cost'
+};
+const STATUS_META: Record<Status, { label: string; tone: string; glyph: GlyphKind }> = {
+  clear: { label: 'Clear', tone: 'good', glyph: 'met' },
+  gap: { label: 'Evidence gap', tone: 'warn', glyph: 'gap' },
+  fail: { label: 'Fails', tone: 'crit', glyph: 'fail' },
+};
+
+function Glyph({ kind, size = 14 }: { kind: GlyphKind; size?: number }) {
+  const common = { width: size, height: size, viewBox: '0 0 14 14', 'aria-hidden': true, className: 'shrink-0' } as any;
+  if (kind === 'met') return (
+    <svg {...common}><circle cx="7" cy="7" r="7" style={{ fill: 'var(--good)' }} />
+      <path d="M3.9 7.3l2.1 2.1 4.1-4.6" fill="none" stroke="#03230a" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" /></svg>);
+  if (kind === 'gap') return (
+    <svg {...common}><circle cx="7" cy="7" r="5.7" fill="none" style={{ stroke: 'var(--warn)' }} strokeWidth="2.2" /></svg>);
+  if (kind === 'fail') return (
+    <svg {...common}><circle cx="7" cy="7" r="7" style={{ fill: 'var(--crit)' }} />
+      <path d="M4.6 4.6l4.8 4.8M9.4 4.6l-4.8 4.8" stroke="#fff" strokeWidth="1.8" strokeLinecap="round" /></svg>);
+  if (kind === 'foreign') return (
+    <svg {...common}><rect x="2.6" y="2.6" width="8.8" height="8.8" rx="1.2" transform="rotate(45 7 7)" style={{ fill: 'var(--serious)' }} /></svg>);
+  return (<svg {...common}><path d="M3.5 7h7" style={{ stroke: 'var(--ink-3)' }} strokeWidth="1.6" strokeLinecap="round" /></svg>);
+}
+
+function Chip({ tone, glyph, children }: { tone: string; glyph?: GlyphKind; children: any }) {
+  return <span className={`chip chip-${tone}`}>{glyph && <Glyph kind={glyph} size={12} />}{children}</span>;
+}
+
+function Pins({ docs }: { docs: Doc[] }) {
+  const have = docs.filter(d => d.on).length;
+  return (
+    <span className="inline-flex items-center gap-2" title={docs.map(d => `${DOC_LABEL[d.k]}: ${d.on ? 'on file' : 'missing'}`).join('\n')}>
+      <span className="inline-flex gap-[3px]" aria-hidden="true">
+        {docs.map((d, i) => <span key={i} className={`pin ${d.on ? 'pin-on' : 'pin-off'}`} />)}
+      </span>
+      <span className="text-[13px] text-ink2 tnum">{have} of {docs.length}</span>
+    </span>
+  );
+}
+
+function rowStatus(p: Part, ready: boolean) {
+  const s = statusOf(p);
+  if (!ready || s === 'clear') return <Chip tone={STATUS_META[s].tone} glyph={STATUS_META[s].glyph}>{STATUS_META[s].label}</Chip>;
+  if (p.decision) return <Chip tone="crit" glyph="fail">Decision needed</Chip>;
+  if (p.internal) return <Chip tone="warn" glyph="gap">Your task</Chip>;
+  return <Chip tone="warn" glyph="gap">Request drafted</Chip>;
+}
+
+/* ------------------------------------------------------------------ chrome */
+
+function Mark() {
+  return (
+    <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true">
+      <g fill="none" style={{ stroke: 'var(--accent)' }} strokeWidth="1.6">
+        <circle cx="6" cy="6" r="4" /><circle cx="20" cy="6" r="4" /><circle cx="6" cy="20" r="4" /><circle cx="20" cy="20" r="4" />
+        <path d="M8.8 8.8l8.4 8.4M17.2 8.8l-8.4 8.4" /><rect x="10.5" y="10.5" width="5" height="5" rx="1" />
+      </g>
+    </svg>
+  );
+}
+
+function TopBar() {
+  return (
+    <header className="border-b border-line">
+      <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between gap-4">
+        <div className="flex items-center gap-3 shrink-0"><Mark /><span className="text-[17px] font-semibold tracking-[0.01em] whitespace-nowrap">Evidence Desk</span></div>
+        <div className="hidden sm:block text-[14px] text-ink2 truncate min-w-0">{COMPANY} <span className="text-ink3">(fictional)</span></div>
+      </div>
+    </header>
+  );
+}
+
+function Ribbon() {
+  return (
+    <div className="bg-raised border-b border-line">
+      <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 py-2.5 text-[14px] text-ink2 flex gap-2.5 items-start">
+        <svg width="16" height="16" viewBox="0 0 16 16" className="mt-[3px] shrink-0" aria-hidden="true">
+          <circle cx="8" cy="8" r="7" fill="none" style={{ stroke: 'var(--accent)' }} strokeWidth="1.4" />
+          <path d="M8 7v4.2M8 4.6v.1" style={{ stroke: 'var(--accent)' }} strokeWidth="1.6" strokeLinecap="round" />
+        </svg>
+        <p><span className="text-ink font-semibold">Prototype.</span> The company, parts and suppliers are fictional. Every figure, threshold and phase rule is illustrative; the program&rsquo;s real thresholds are unverified. Nothing is sent or stored.</p>
+      </div>
+    </div>
+  );
+}
+
+/* ------------------------------------------------------------------ first screen */
+
+function SampleFile() {
+  return (
+    <div className="mt-5 border border-line rounded-md bg-surface">
+      <div className="flex justify-between gap-3 px-4 py-2.5 border-b border-line text-[13px]">
+        <span className="cond tnum text-ink">{BOM_FILE}</span>
+        <span className="text-ink3">{N} lines, fictional</span>
+      </div>
+      <table className="w-full text-[13px] cond tnum">
+        <caption className="sr-only">First four lines of the sample BOM</caption>
+        <thead><tr className="text-ink3 text-left">
+          <th className="font-normal px-4 pt-2 pb-1 w-12">Line</th><th className="font-normal pt-2 pb-1">Part number</th>
+          <th className="font-normal pt-2 pb-1 hidden sm:table-cell">Description</th><th className="font-normal pt-2 pb-1 pr-4 text-right">Qty</th>
+        </tr></thead>
+        <tbody>
+          {PARTS.slice(0, 4).map(p => (
+            <tr key={p.line} className="text-ink2">
+              <td className="px-4 py-1">{p.line}</td><td className="py-1 text-ink">{p.pn}</td>
+              <td className="py-1 hidden sm:table-cell">{p.desc}</td><td className="py-1 pr-4 text-right">{p.qty}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <div className="px-4 pt-1 pb-2.5 text-[13px] text-ink3">and {N - 4} more lines</div>
+    </div>
+  );
+}
+
+function Intake({ onStart }: { onStart: (viaFile: boolean) => void }) {
+  const [over, setOver] = useState(false);
+  return (
+    <section className="grid lg:grid-cols-[1.08fr_1fr] gap-10 lg:gap-16 items-center py-10 sm:py-16 lg:py-24">
+      <div>
+        <h1 className="text-[2.15rem] sm:text-[3rem] lg:text-[3.5rem] leading-[1.04] font-semibold tracking-[-0.015em] max-w-[17ch]">
+          Drop in a BOM. See which parts won&rsquo;t pass, and who owes you proof.
+        </h1>
+        <p className="mt-6 text-[18px] leading-[1.55] text-ink2 max-w-[54ch]">
+          Part numbers only, no drawings. Every line is mapped to the program&rsquo;s supply-chain areas and phase levels,
+          checked for Blue status, Covered List exposure and US content, and matched against the supplier evidence you have on file.
+        </p>
+      </div>
+      <div>
+        <div
+          className={`dropzone ${over ? 'is-over' : ''} min-h-[300px] sm:min-h-[340px] flex flex-col items-center justify-center text-center px-6 py-10`}
+          onDragEnter={e => { e.preventDefault(); setOver(true); }}
+          onDragOver={e => { e.preventDefault(); setOver(true); }}
+          onDragLeave={() => setOver(false)}
+          onDrop={e => { e.preventDefault(); setOver(false); onStart(true); }}
+        >
+          <span className="cm tl" /><span className="cm tr" /><span className="cm bl" /><span className="cm br" />
+          <svg width="40" height="48" viewBox="0 0 40 48" aria-hidden="true" className="mb-5">
+            <g fill="none" style={{ stroke: 'var(--accent)' }} strokeWidth="1.6" strokeLinejoin="round">
+              <path d="M4 2h22l10 10v34H4z" /><path d="M26 2v10h10" />
+              <path d="M10 22h20M10 28h20M10 34h14" strokeLinecap="round" />
+            </g>
+          </svg>
+          <p className="text-[21px] font-semibold">{over ? 'Release to map the sample BOM' : 'Drop a part-number BOM'}</p>
+          <p className="mt-1 text-[14px] text-ink3">.csv or .xlsx with part numbers and quantities</p>
+          <div className="mt-7 flex flex-wrap gap-3 justify-center">
+            <button type="button" className="btn btn-primary" onClick={() => onStart(false)}>Use the sample BOM</button>
+            <input id="bomfile" type="file" className="sr-only" onChange={e => { (e.target as HTMLInputElement).value = ''; onStart(true); }} />
+            <label htmlFor="bomfile" className="btn btn-secondary">Choose a file</label>
+          </div>
+          <p className="mt-6 text-[13px] text-ink3 max-w-[42ch]">This prototype never opens your file. Whatever you drop runs the fictional sample BOM below.</p>
+        </div>
+        <SampleFile />
+      </div>
+    </section>
+  );
+}
+
+/* ------------------------------------------------------------------ workspace */
+
+const READ_STEPS = ['Reading datasheets', 'Matching certificates of origin', 'Checking FCC grant records', 'Screening entity lists', 'Working out US content'];
+
+function TitleBlock({ stage, onReset }: { stage: Stage; onReset: () => void }) {
+  const state = stage === 'mapping' ? 'Mapping' : stage === 'ready' ? 'Binder ready' : stage === 'building' ? 'Building binder' : 'Mapped';
+  const cells: [string, string][] = [
+    ['Product', PRODUCT], ['Maker', COMPANY], ['BOM', `Rev C, ${N} lines`], ['Framework', 'Program phase levels 2 to 4 (illustrative)'], ['State', state]
+  ];
+  return (
+    <div className="flex flex-col md:flex-row md:items-stretch gap-3">
+      <dl className="flex-1 grid grid-cols-2 md:grid-cols-[1fr_1.35fr_0.9fr_1.6fr_0.9fr] gap-px bg-line border border-line rounded-md overflow-hidden">
+        {cells.map(([k, v], i) => (
+          <div key={k} className={`bg-surface px-4 py-2.5 ${i === 1 ? 'col-span-1' : ''} ${i === cells.length - 1 ? 'col-span-2 md:col-span-1' : ''}`}>
+            <dt className="text-[12px] text-ink3">{k}</dt>
+            <dd className="text-[15px] leading-snug">{v}</dd>
+          </div>
+        ))}
+      </dl>
+      <button type="button" className="btn btn-secondary self-start md:self-auto" onClick={onReset}>Start over</button>
+    </div>
+  );
+}
+
+function Legend() {
+  const items: [GlyphKind, string][] = [['met', 'Meets'], ['gap', 'Evidence missing'], ['fail', 'Fails'], ['foreign', 'Foreign-produced'], ['na', 'Not checked']];
+  return (
+    <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[13px] text-ink2">
+      {items.map(([g, t]) => <span key={t} className="inline-flex items-center gap-1.5"><Glyph kind={g} />{t}</span>)}
+      <span className="inline-flex items-center gap-1.5"><span className="pin pin-on" aria-hidden="true" />Evidence on file</span>
+      <span className="inline-flex items-center gap-1.5"><span className="pin pin-off" aria-hidden="true" />Evidence missing</span>
+    </div>
+  );
+}
+
+function PhaseCell({ c, n }: { c: Cell; n: number }) {
+  return (
+    <span className="inline-flex justify-center w-full" title={`Phase ${n} (illustrative): ${CELL_TEXT[c]}`}>
+      <Glyph kind={c} /><span className="sr-only">{`Phase ${n}: ${CELL_TEXT[c]}`}</span>
+    </span>
+  );
+}
+
+function FccCell({ p }: { p: Part }) {
+  return (
+    <div>
+      <span className="inline-flex items-center gap-2 text-[14px]"><Glyph kind={FCC_GLYPH[p.fcc]} /><span className={p.fcc === 'na' ? 'text-ink3' : ''}>{FCC_TEXT[p.fcc]}</span></span>
+      {p.entity === 'undisclosed' && <div className="text-[12px] text-ink3 pl-[22px]">Parent entity undisclosed</div>}
+    </div>
+  );
+}
+
+function BlueCell({ b }: { b: Blue }) {
+  if (b === 'listed') return <span className="inline-flex items-center gap-2 text-[14px]"><Glyph kind="met" />Listed</span>;
+  if (b === 'not') return <span className="text-[14px] text-ink2">Not listed</span>;
+  return <span className="inline-flex"><Glyph kind="na" /><span className="sr-only">Not a critical component</span></span>;
+}
+
+function Reading() {
+  return <span className="reading" aria-label="Reading"><i /><i /><i /></span>;
+}
+
+function Detail({ p, ready }: { p: Part; ready: boolean }) {
+  const chase = p.chase ? CHASES.find(c => c.id === p.chase) : undefined;
+  return (
+    <div className="grid md:grid-cols-[1.25fr_1fr_1fr] gap-6 text-[14px]">
+      <div>
+        <h4 className="text-[13px] text-ink3 mb-1">Why</h4>
+        <p className="text-ink leading-relaxed max-w-[60ch]">{p.why}</p>
+        {chase && (
+          <p className="mt-3 text-ink2">
+            {ready ? 'Request drafted to ' : 'Ask '}<span className="text-ink">{chase.to}</span>
+            {chase.via && <> for evidence from <span className="text-ink">{chase.via}</span> ({chase.viaTier})</>}.
+            {ready && ' Not sent.'}
+          </p>
+        )}
+        {p.internal && <p className="mt-3 text-ink2">Owner: your team. No supplier involved.</p>}
+        {p.decision && <p className="mt-3 text-ink2">Needs a design decision. No document clears a covered-country source.</p>}
+      </div>
+      <div>
+        <h4 className="text-[13px] text-ink3 mb-1">Checks (illustrative)</h4>
+        <dl className="space-y-1.5">
+          {p.phase.map((c, i) => (
+            <div key={i} className="flex gap-2 items-center"><Glyph kind={c} /><dt className="text-ink2 w-[92px] shrink-0">Phase {i + 2}</dt><dd>{CELL_TEXT[c]}</dd></div>
+          ))}
+          <div className="flex gap-2 items-center"><Glyph kind={p.blue === 'listed' ? 'met' : 'na'} /><dt className="text-ink2 w-[92px] shrink-0">Blue</dt><dd>{BLUE_TEXT[p.blue]}</dd></div>
+          <div className="flex gap-2 items-center"><Glyph kind={FCC_GLYPH[p.fcc]} /><dt className="text-ink2 w-[92px] shrink-0">FCC list</dt><dd>{FCC_TEXT[p.fcc]}</dd></div>
+          <div className="flex gap-2 items-center"><Glyph kind={p.entity === 'clear' ? 'met' : p.entity === 'pending' ? 'gap' : 'fail'} /><dt className="text-ink2 w-[92px] shrink-0">§889, 1260H</dt><dd>{ENTITY_TEXT[p.entity]}</dd></div>
+          <div className="flex gap-2 items-center"><span className="w-[14px]" /><dt className="text-ink2 w-[92px] shrink-0">US content</dt><dd>{BUCKET_TEXT[p.bucket]}{cost(p) > 0 ? `, ${money(cost(p))}` : ''}</dd></div>
+        </dl>
+      </div>
+      <div>
+        <h4 className="text-[13px] text-ink3 mb-1">Evidence</h4>
+        <ul className="space-y-1.5">
+          {p.docs.map(d => (
+            <li key={d.k} className="flex items-center gap-2">
+              <span className={`pin ${d.on ? 'pin-on' : 'pin-off'}`} aria-hidden="true" />
+              <span>{DOC_LABEL[d.k]}</span><span className="text-ink3">{d.on ? 'on file' : 'missing'}</span>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-2 text-[12px] text-ink3">{ORIGIN_LABEL[p.origin]}. {p.qty} &times; {p.unit ? money(p.unit) : 'cost in parent line'} (fictional).</p>
+      </div>
+    </div>
+  );
+}
+
+const reveal = { initial: { opacity: 0, y: 4 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.28, ease: [0.2, 0.7, 0.2, 1] } };
+
+function Chevron({ open }: { open: boolean }) {
+  return (
+    <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" className="shrink-0 transition-transform duration-200" style={{ transform: open ? 'rotate(90deg)' : 'none' }}>
+      <path d="M4 2.5L7.5 6 4 9.5" fill="none" style={{ stroke: 'var(--ink-2)' }} strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+function MatrixTable({ revealed, ready, expanded, toggle }: { revealed: number; ready: boolean; expanded: Set<number>; toggle: (n: number) => void }) {
+  return (
+    <div className="hidden lg:block border border-line rounded-lg bg-surface overflow-hidden">
+      <div className="overflow-x-auto">
+        <table className="w-full text-left cond">
+          <caption className="sr-only">BOM mapped against illustrative phase levels, Blue Framework, Covered List and evidence on file</caption>
+          <thead>
+            <tr className="text-ink3 text-[13px] border-b border-line">
+              <th scope="col" className="font-normal pl-4 pr-2 py-3 w-[44px]">Line</th>
+              <th scope="col" className="font-normal px-2 py-3">Part</th>
+              <th scope="col" className="font-normal px-2 py-3">Supplier</th>
+              <th scope="col" className="font-normal px-2 py-3">Framework area</th>
+              <th scope="col" className="font-normal px-1 py-3 text-center w-[38px]" title="Phase 2 (illustrative)">P2</th>
+              <th scope="col" className="font-normal px-1 py-3 text-center w-[38px]" title="Phase 3 (illustrative)">P3</th>
+              <th scope="col" className="font-normal px-1 py-3 text-center w-[38px]" title="Phase 4 (illustrative)">P4</th>
+              <th scope="col" className="font-normal px-2 py-3">Blue</th>
+              <th scope="col" className="font-normal px-2 py-3">Covered List</th>
+              <th scope="col" className="font-normal px-2 py-3">Evidence</th>
+              <th scope="col" className="font-normal pl-2 pr-4 py-3">Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            {PARTS.map((p, i) => {
+              const done = i < revealed;
+              const open = expanded.has(p.line);
+              return (
+                <React.Fragment key={p.line}>
+                  <tr className={`border-b border-line align-middle ${open ? 'bg-raised' : 'hover:bg-[rgba(22,48,69,.55)]'} cursor-pointer`} onClick={() => done && toggle(p.line)}>
+                    <td className="pl-4 pr-2 py-2 text-ink3 tnum text-[14px]">{p.line}</td>
+                    <td className="px-2 py-2">
+                      <div className={p.sub ? 'pl-4 relative' : ''}>
+                        {p.sub && <span aria-hidden="true" className="absolute left-0 top-[10px] w-[10px] h-[10px] border-l border-b border-line2" />}
+                        <button type="button" disabled={!done} aria-expanded={open} aria-controls={`d-${p.line}`}
+                          onClick={e => { e.stopPropagation(); toggle(p.line); }}
+                          className="inline-flex items-center gap-1.5 min-h-[32px] text-[15px] tnum font-semibold tracking-[0.01em] hover:text-[var(--accent)] disabled:cursor-default disabled:hover:text-ink">
+                          {p.pn}{done && <Chevron open={open} />}
+                        </button>
+                        <div className="text-[13px] text-ink2 leading-tight">{p.desc}</div>
+                      </div>
+                    </td>
+                    <td className="px-2 py-2">
+                      <div className="text-[14px] leading-tight">{p.supplier}</div>
+                      <div className="text-[12px] text-ink3 leading-tight mt-0.5">{p.tier}, {ORIGIN_LABEL[p.origin].toLowerCase().replace('us', 'US')}</div>
+                    </td>
+                    <td className="px-2 py-2 text-[14px] text-ink2">{p.area}</td>
+                    {done ? (
+                      <>
+                        {p.phase.map((c, k) => <td key={k} className="px-1 py-2"><motion.div {...reveal}><PhaseCell c={c} n={k + 2} /></motion.div></td>)}
+                        <td className="px-2 py-2"><motion.div {...reveal}><BlueCell b={p.blue} /></motion.div></td>
+                        <td className="px-2 py-2"><motion.div {...reveal}><FccCell p={p} /></motion.div></td>
+                        <td className="px-2 py-2"><motion.div {...reveal}><Pins docs={p.docs} /></motion.div></td>
+                        <td className="pl-2 pr-4 py-2"><motion.div {...reveal}>{rowStatus(p, ready)}</motion.div></td>
+                      </>
+                    ) : (
+                      <td colSpan={7} className="px-2 py-2 text-[13px] text-ink3"><span className="inline-flex items-center gap-2"><Reading />{i === revealed ? 'Reading supplier documents' : 'Queued'}</span></td>
+                    )}
+                  </tr>
+                  {open && (
+                    <tr id={`d-${p.line}`} className="border-b border-line bg-raised">
+                      <td colSpan={11} className="p-0">
+                        <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} transition={{ duration: 0.22 }} className="overflow-hidden">
+                          <div className="pl-[60px] pr-6 pt-2 pb-5"><Detail p={p} ready={ready} /></div>
+                        </motion.div>
+                      </td>
+                    </tr>
+                  )}
+                </React.Fragment>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  );
+}
+
+function MatrixCards({ revealed, ready, expanded, toggle }: { revealed: number; ready: boolean; expanded: Set<number>; toggle: (n: number) => void }) {
+  return (
+    <ul className="lg:hidden space-y-3">
+      {PARTS.map((p, i) => {
+        const done = i < revealed;
+        const open = expanded.has(p.line);
+        return (
+          <li key={p.line} className={`border border-line rounded-md bg-surface ${p.sub ? 'ml-4' : ''}`}>
+            <button type="button" disabled={!done} aria-expanded={open} aria-controls={`c-${p.line}`} onClick={() => toggle(p.line)}
+              className="w-full text-left p-4 min-h-[48px] disabled:cursor-default">
+              <div className="flex items-start justify-between gap-3">
+                <div className="min-w-0">
+                  <div className="flex items-center gap-1.5 cond">
+                    <span className="text-ink3 tnum text-[13px] w-5">{p.line}</span>
+                    <span className="font-semibold tnum text-[15px] tracking-[0.01em] break-all">{p.pn}</span>
+                    {done && <Chevron open={open} />}
+                  </div>
+                  <div className="text-[14px] text-ink2 pl-[26px]">{p.desc}</div>
+                  <div className="text-[13px] text-ink3 pl-[26px]">{p.supplier}, {p.tier.toLowerCase()}</div>
+                </div>
+                <div className="shrink-0">{done ? <motion.div {...reveal}>{rowStatus(p, ready)}</motion.div> : <Reading />}</div>
+              </div>
+              {done && (
+                <motion.div {...reveal} className="mt-3 pl-[26px] grid grid-cols-[auto_1fr] gap-x-4 gap-y-1.5 text-[14px] items-center">
+                  <span className="text-ink3 text-[13px]">Area</span><span>{p.area}</span>
+                  <span className="text-ink3 text-[13px]">Phases</span>
+                  <span className="inline-flex items-center gap-4">
+                    {p.phase.map((c, k) => <span key={k} className="inline-flex items-center gap-1.5 text-[13px] text-ink2">P{k + 2}<Glyph kind={c} /><span className="sr-only">{CELL_TEXT[c]}</span></span>)}
+                  </span>
+                  <span className="text-ink3 text-[13px]">FCC list</span><FccCell p={p} />
+                  <span className="text-ink3 text-[13px]">Evidence</span><Pins docs={p.docs} />
+                </motion.div>
+              )}
+            </button>
+            {open && (
+              <motion.div id={`c-${p.line}`} initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} transition={{ duration: 0.22 }} className="overflow-hidden border-t border-line bg-raised">
+                <div className="p-4"><Detail p={p} ready={ready} /></div>
+              </motion.div>
+            )}
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
+/* ------------------------------------------------------------------ US content */
+
+function UsContent() {
+  const segs = [
+    { key: 'verified', label: 'Verified US', color: 'var(--good)', glyph: 'met' as GlyphKind },
+    { key: 'unverified', label: 'Unverified, evidence missing', color: 'var(--warn)', glyph: 'gap' as GlyphKind },
+    { key: 'foreign', label: 'Non-covered foreign', color: 'var(--neutral)', glyph: null },
+    { key: 'covered', label: 'Covered-country source', color: 'var(--crit)', glyph: 'fail' as GlyphKind },
+  ].map(s => { const c = bucketCost(s.key as Bucket); return { ...s, cost: c, share: c / TOTAL_COST * 100 }; });
+  const [tip, setTip] = useState<string | null>(null);
+  const verified = pct(bucketCost('verified'));
+  const best = pct(bucketCost('verified') + bucketCost('unverified'));
+  const coveredShare = pct(bucketCost('covered'));
+  let left = 0;
+  return (
+    <section className="border border-line rounded-lg bg-surface p-5 sm:p-6" aria-labelledby="us-h">
+      <h3 id="us-h" className="text-[19px] font-semibold">US content by cost</h3>
+      <p className="text-[14px] text-ink3">Domestic-content test, illustrative. Costs are fictional.</p>
+      <div className="mt-5 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+        <span className="text-[56px] leading-none font-semibold">{verified}%</span>
+        <span className="text-ink2">verified US, of a {money(TOTAL_COST)} BOM</span>
+      </div>
+      <div className="relative mt-10" role="group" aria-label="BOM cost by origin">
+        <div className="absolute -top-7 bottom-[-8px] z-[2]" style={{ left: '65%' }}>
+          <div className="w-[2px] h-full bg-ink -translate-x-1/2" />
+          <span className="absolute -top-[2px] right-[6px] text-[12px] text-ink2 whitespace-nowrap">65% line (illustrative)</span>
+        </div>
+        <div className="flex h-4 gap-[2px]">
+          {segs.map((s, i) => {
+            const mid = left + s.share / 2; left += s.share;
+            const isLast = i === segs.length - 1;
+            return (
+              <div key={s.key} className="relative h-full py-0 cursor-default" style={{ width: `${s.share}%` }}
+                tabIndex={0} role="img" aria-label={`${s.label}: ${money(s.cost)}, ${Math.round(s.share)}%`}
+                onMouseEnter={() => setTip(s.key)} onMouseLeave={() => setTip(null)} onFocus={() => setTip(s.key)} onBlur={() => setTip(null)}>
+                <div className="h-full" style={{ background: s.color, borderRadius: isLast ? '0 4px 4px 0' : 0 }} />
+                {tip === s.key && <span className="tip" style={{ left: '50%' }}>{s.label}: {money(s.cost)}, {Math.round(s.share)}%</span>}
+              </div>
+            );
+          })}
+        </div>
+        <div className="flex justify-between text-[12px] text-ink3 mt-2 tnum"><span>0%</span><span>100% of BOM cost</span></div>
+      </div>
+      <ul className="mt-4 grid sm:grid-cols-2 gap-x-6 gap-y-2 text-[14px]">
+        {segs.map(s => (
+          <li key={s.key} className="flex items-center gap-2">
+            <span className="w-3 h-3 rounded-[2px] shrink-0" style={{ background: s.color }} aria-hidden="true" />
+            <span className="text-ink2">{s.label}</span>
+            <span className="ml-auto tnum">{Math.round(s.share)}%</span>
+            <span className="tnum text-ink3 w-[48px] text-right">{money(s.cost)}</span>
+          </li>
+        ))}
+      </ul>
+      <p className="mt-5 text-[15px] leading-relaxed text-ink max-w-[62ch]">
+        If every unverified part proves US, this build reaches {best}%, still under the illustrative 65% line.
+        The covered-country radio and ESC are {coveredShare}% of cost, so they decide it, not the paperwork.
+      </p>
+    </section>
+  );
+}
+
+function PhaseRules() {
+  const rules: [string, string][] = [
+    ['Phase 2', 'Motors and batteries come from non-covered sources.'],
+    ['Phase 3', 'Adds cells and magnets (non-covered production, feedstock disclosed) and ground-control software repos controlled by a US entity.'],
+    ['Phase 4', 'Adds flight-controller firmware repos controlled by a US entity, auditable on request.'],
+  ];
+  return (
+    <section className="border border-line rounded-lg bg-surface p-5 sm:p-6" aria-labelledby="pr-h">
+      <h3 id="pr-h" className="text-[19px] font-semibold">Phase rules used here</h3>
+      <p className="text-[14px] text-ink3">Illustrative. Paraphrased from trade press; the program&rsquo;s own schedule hasn&rsquo;t been verified.</p>
+      <dl className="mt-3 divide-y divide-[var(--line)]">
+        {rules.map(([k, v]) => (
+          <div key={k} className="py-3 grid grid-cols-[4.5rem_1fr] gap-3 text-[15px]">
+            <dt className="font-semibold">{k}</dt><dd className="text-ink2 leading-relaxed">{v}</dd>
+          </div>
+        ))}
+      </dl>
+      <p className="mt-2 text-[14px] text-ink3 leading-relaxed">Blue Framework status, the Covered List reading and the §889 and 1260H screens are illustrative too. Treat every output as decision support, not certification.</p>
+    </section>
+  );
+}
+
+/* ------------------------------------------------------------------ result */
+
+function ChaseCard({ c }: { c: Chase }) {
+  const [open, setOpen] = useState(false);
+  const [copied, setCopied] = useState<'idle' | 'ok' | 'fail'>('idle');
+  const text = `Subject: ${c.subject}\n\n${draftBody(c)}`;
+  const copy = async () => {
+    try { await navigator.clipboard.writeText(text); setCopied('ok'); }
+    catch { setOpen(true); setCopied('fail'); }
+    setTimeout(() => setCopied('idle'), 2200);
+  };
+  return (
+    <article className="border border-line rounded-md bg-plane flex flex-col">
+      <div className="p-4 flex-1">
+        <div className="flex justify-between gap-3 items-start">
+          <div>
+            <div className="text-[12px] text-ink3">To</div>
+            <div className="text-[17px] font-semibold leading-snug">{c.to}</div>
+          </div>
+          <span className="chip chip-neutral">Drafted, not sent</span>
+        </div>
+        {c.via && <p className="mt-2 text-[14px] text-ink2">Asks them to get it from {c.via} ({c.viaTier}). You have no direct contact there.</p>}
+        <ul className="mt-3 space-y-1.5 text-[14px]">
+          {c.asks.map(a => <li key={a} className="flex gap-2 items-start"><span className="pin pin-off mt-[6px]" aria-hidden="true" />{a}</li>)}
+        </ul>
+        <p className="mt-3 text-[13px] text-ink3">Unblocks: {c.blocks}</p>
+      </div>
+      <div className="flex gap-1 border-t border-line px-2 py-1">
+        <button type="button" className="btn-ghost" aria-expanded={open} onClick={() => setOpen(o => !o)}>{open ? 'Hide draft' : 'Show draft'}</button>
+        <button type="button" className="btn-ghost" onClick={copy}>{copied === 'ok' ? 'Copied' : 'Copy text'}</button>
+        <span className="sr-only" aria-live="polite">{copied === 'ok' ? 'Draft copied' : copied === 'fail' ? 'Copy blocked, select the draft text to copy' : ''}</span>
+      </div>
+      <AnimatePresence initial={false}>
+        {open && (
+          <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.22 }} className="overflow-hidden">
+            <pre className="whitespace-pre-wrap font-sans text-[14px] leading-relaxed text-ink2 border-t border-line p-4 select-text">{text}</pre>
+            {copied === 'fail' && <p className="px-4 pb-3 text-[13px] text-ink3">Your browser blocked the clipboard. Select the text above to copy it.</p>}
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </article>
+  );
+}
+
+function Binder() {
+  const sections: [string, string][] = [
+    ['BOM template', `${N} lines filled. Columns are illustrative, not the program’s real template.`],
+    ['Supply-chain assertions', 'Draft statements on motor and battery sourcing and BOM accuracy, for you to review and sign.'],
+    ['Evidence index', `${DOCS_ON} documents on file, each tied to a BOM line. ${DOCS_MISSING} missing.`],
+    ['Gap log', `${OPEN_ITEMS} open items, listed under Still open.`],
+  ];
+  return (
+    <motion.section id="binder" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.45, ease: [0.2, 0.7, 0.2, 1] }}
+      className="mt-8 border border-line2 rounded-lg bg-surface scroll-mt-4" aria-labelledby="binder-h">
+      <header className="px-5 sm:px-6 py-5 border-b border-line flex flex-wrap gap-4 justify-between items-start">
+        <div>
+          <h2 id="binder-h" className="text-[26px] font-semibold leading-tight flex items-center gap-3"><Glyph kind="met" size={22} />Evidence binder ready</h2>
+          <p className="text-ink2 mt-1">{PRODUCT}, BOM rev C. A draft for your review. Nothing has been filed or sent.</p>
+        </div>
+        <button type="button" className="btn btn-primary" onClick={downloadCsv}>Download BOM template (.csv)</button>
+      </header>
+
+      <div className="grid lg:grid-cols-2 gap-px bg-line">
+        <div className="bg-surface p-5 sm:p-6">
+          <h3 className="text-[15px] text-ink3 mb-3">Binder contents</h3>
+          <ol className="space-y-4">
+            {sections.map(([t, d], i) => (
+              <li key={t} className="grid grid-cols-[32px_1fr] gap-3">
+                <span className="h-8 w-8 rounded-[3px] bg-raised border border-line2 flex items-center justify-center tnum text-[14px] font-semibold" aria-hidden="true">{i + 1}</span>
+                <div>
+                  <div className="text-[16px] font-semibold">{t}</div>
+                  <p className="text-[14px] text-ink2 leading-relaxed">{d}</p>
+                  {i === 0 && (
+                    <table className="mt-2 w-full text-[12px] cond tnum border border-line">
+                      <caption className="sr-only">BOM template preview</caption>
+                      <thead><tr className="text-ink3 text-left border-b border-line">
+                        <th className="font-normal px-2 py-1">Line</th><th className="font-normal px-2 py-1">Part number</th>
+                        <th className="font-normal px-2 py-1 hidden sm:table-cell">Origin</th><th className="font-normal px-2 py-1">Missing</th>
+                      </tr></thead>
+                      <tbody>
+                        {PARTS.slice(0, 4).map(p => (
+                          <tr key={p.line} className="text-ink2">
+                            <td className="px-2 py-1">{p.line}</td><td className="px-2 py-1 text-ink whitespace-nowrap">{p.pn}</td>
+                            <td className="px-2 py-1 hidden sm:table-cell">{ORIGIN_LABEL[p.origin]}</td>
+                            <td className="px-2 py-1">{p.docs.filter(d => !d.on).map(d => DOC_LABEL[d.k]).join(', ') || 'None'}</td>
+                          </tr>
+                        ))}
+                        <tr><td colSpan={4} className="px-2 py-1 text-ink3">and {N - 4} more lines in the download</td></tr>
+                      </tbody>
+                    </table>
+                  )}
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+
+        <div className="bg-surface p-5 sm:p-6">
+          <h3 className="text-[15px] text-ink3 mb-3">Still open</h3>
+          <div className="space-y-5">
+            <div>
+              <div className="flex items-center gap-2 font-semibold"><Glyph kind="gap" />Supplier evidence, {CHASES.length} requests drafted</div>
+              <ul className="mt-1.5 pl-[22px] space-y-1 text-[14px] text-ink2">
+                {CHASES.map(c => <li key={c.id}>{c.to}, {lineList(c.lines)}</li>)}
+              </ul>
+            </div>
+            <div>
+              <div className="flex items-center gap-2 font-semibold"><Glyph kind="gap" />Your team, {INTERNAL.length} task</div>
+              <ul className="mt-1.5 pl-[22px] space-y-1 text-[14px] text-ink2">
+                {INTERNAL.map(p => <li key={p.line}>Repo host attestation for the flight-controller firmware, line {p.line}</li>)}
+              </ul>
+            </div>
+            <div>
+              <div className="flex items-center gap-2 font-semibold"><Glyph kind="fail" />Design decisions, {DECISIONS.length}</div>
+              <p className="mt-1.5 pl-[22px] text-[14px] text-ink2 leading-relaxed">
+                {DECISIONS.map((p, i) => { const n = p.desc.split(',')[0]; return `${i ? n.charAt(0).toLowerCase() + n.slice(1) : n} (line ${p.line})`; }).join(' and ')} come from a covered country.
+                No document clears that: swap the part, or carry the risk knowingly.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div className="border-t border-line p-5 sm:p-6">
+        <div className="flex flex-wrap items-baseline justify-between gap-3 mb-4">
+          <h3 className="text-[19px] font-semibold">Supplier requests</h3>
+          <span className="text-[14px] text-ink2">{CHASES.length} drafted, 0 sent</span>
+        </div>
+        <div className="grid md:grid-cols-2 gap-4">{CHASES.map(c => <ChaseCard key={c.id} c={c} />)}</div>
+        <p className="mt-4 text-[14px] text-ink3">Sending is off in this prototype. In the product you review each draft and send it from your own mail.</p>
+      </div>
+
+      <div className="border-t border-line px-5 sm:px-6 py-4 text-[14px] text-ink2 flex gap-2.5 items-start">
+        <svg width="16" height="16" viewBox="0 0 16 16" className="mt-[3px] shrink-0" aria-hidden="true">
+          <path d="M13.5 8a5.5 5.5 0 1 1-1.6-3.9M13.5 2.5v3h-3" fill="none" style={{ stroke: 'var(--accent)' }} strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+        <p>Watching the Covered List, the Blue Framework list and the entity lists. When one changes, this BOM is re-checked and the binder is marked stale (simulated here).</p>
+      </div>
+    </motion.section>
+  );
+}
+
+/* ------------------------------------------------------------------ action bar */
+
+const BUILD_STEPS = ['Filling the BOM template', `Indexing ${DOCS_ON} documents to BOM lines`, `Drafting ${CHASES.length} supplier requests`];
+
+function ActionBar({ stage, buildStep, onBuild }: { stage: Stage; buildStep: number; onBuild: () => void }) {
+  if (stage === 'idle' || stage === 'mapping') return null;
+  const ready = stage === 'ready';
+  return (
+    <motion.div initial={{ y: 80 }} animate={{ y: 0 }} transition={{ duration: 0.3, ease: [0.2, 0.7, 0.2, 1] }}
+      className="actionbar fixed inset-x-0 bottom-0 z-20 border-t border-line2">
+      <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 pt-3 flex flex-col sm:flex-row sm:items-center gap-3 sm:justify-between">
+        <p className="text-[14px] sm:text-[15px] text-ink2 leading-snug">
+          {stage === 'mapped' && <><span className="text-ink font-semibold">{DOCS_MISSING} documents missing</span> across {CHASES.length} suppliers and your team. {DECISIONS.length} parts need a design decision.</>}
+          {stage === 'building' && <><span className="text-ink font-semibold">{BUILD_STEPS[Math.min(buildStep, BUILD_STEPS.length - 1)]}</span> ({Math.min(buildStep + 1, 3)} of 3)</>}
+          {ready && <><span className="text-ink font-semibold">Binder ready.</span> {CHASES.length} supplier requests drafted, none sent.</>}
+        </p>
+        {ready ? (
+          <button type="button" className="btn btn-secondary w-full sm:w-auto" onClick={() => document.getElementById('binder')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}>Go to binder</button>
+        ) : (
+          <button type="button" className="btn btn-primary w-full sm:w-auto" disabled={stage === 'building'} onClick={onBuild}>
+            {stage === 'building' ? 'Building binder' : 'Build evidence binder'}
+          </button>
+        )}
+      </div>
+    </motion.div>
+  );
+}
+
+function Footer() {
+  const nots = [
+    'Open your file. Every run uses the fictional sample BOM.',
+    'Read real datasheets, certificates or FCC filings. Document counts are simulated.',
+    'Use the program’s real thresholds. Every figure, threshold and phase rule is illustrative.',
+    'Send anything. Supplier requests stay drafts.',
+    'Store anything. Reload and it’s gone.',
+  ];
+  return (
+    <footer className="mt-14 border-t border-line pt-6 pb-36">
+      <h2 className="text-[15px] text-ink3">This prototype doesn&rsquo;t</h2>
+      <ul className="mt-2 grid sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-1.5 text-[14px] text-ink2">
+        {nots.map(t => <li key={t} className="flex gap-2"><Glyph kind="na" />{t}</li>)}
+      </ul>
+    </footer>
+  );
+}
+
+/* ------------------------------------------------------------------ app */
+
+const reducedMotion = () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function App() {
+  const [stage, setStage] = useState<Stage>('idle');
+  const [revealed, setRevealed] = useState(0);
+  const [buildStep, setBuildStep] = useState(0);
+  const [fileNote, setFileNote] = useState(false);
+  const [expanded, setExpanded] = useState<Set<number>>(new Set());
+  const reduce = reducedMotion();
+
+  const start = (viaFile: boolean) => { setFileNote(viaFile); setExpanded(new Set()); setRevealed(0); setStage('mapping'); window.scrollTo({ top: 0 }); };
+  const reset = () => { setStage('idle'); setRevealed(0); setBuildStep(0); setExpanded(new Set()); setFileNote(false); window.scrollTo({ top: 0 }); };
+  const toggle = (n: number) => setExpanded(s => { const x = new Set(s); x.has(n) ? x.delete(n) : x.add(n); return x; });
+
+  useEffect(() => {
+    if (stage !== 'mapping') return;
+    if (reduce) { setRevealed(N); setStage('mapped'); return; }
+    let cancelled = false; let timer: any; let i = 0;
+    const tick = () => {
+      if (cancelled) return;
+      i += 1; setRevealed(i);
+      timer = i < N ? setTimeout(tick, 150) : setTimeout(() => { if (!cancelled) setStage('mapped'); }, 450);
+    };
+    timer = setTimeout(tick, 380);
+    return () => { cancelled = true; clearTimeout(timer); };
+  }, [stage]);
+
+  useEffect(() => {
+    if (stage !== 'building') return;
+    if (reduce) { setBuildStep(BUILD_STEPS.length); setStage('ready'); return; }
+    let cancelled = false; let timer: any; let i = 0;
+    setBuildStep(0);
+    const tick = () => {
+      if (cancelled) return;
+      i += 1; setBuildStep(i);
+      timer = i < BUILD_STEPS.length ? setTimeout(tick, 520) : setTimeout(() => { if (!cancelled) setStage('ready'); }, 120);
+    };
+    timer = setTimeout(tick, 520);
+    return () => { cancelled = true; clearTimeout(timer); };
+  }, [stage]);
+
+  useEffect(() => {
+    if (stage !== 'ready') return;
+    const t = setTimeout(() => document.getElementById('binder')?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }), 80);
+    return () => clearTimeout(t);
+  }, [stage]);
+
+  const ready = stage === 'ready';
+  const docsRead = Math.round(DOCS_ON * Math.min(revealed, N) / N);
+  const announce =
+    stage === 'mapping' ? `Mapping ${N} BOM lines` :
+    stage === 'mapped' ? `Mapped. ${COUNTS.fail} parts fail, ${COUNTS.gap} are waiting on evidence, ${COUNTS.clear} are clear.` :
+    stage === 'building' ? 'Building evidence binder' :
+    stage === 'ready' ? `Evidence binder ready. ${CHASES.length} supplier requests drafted, none sent.` : '';
+
+  return (
+    <MotionConfig reducedMotion="user">
+      <TopBar />
+      <Ribbon />
+      <p className="sr-only" aria-live="polite">{announce}</p>
+      <main className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
+        <AnimatePresence mode="wait" initial={false}>
+          {stage === 'idle' ? (
+            <motion.div key="intake" exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.2 }}>
+              <Intake onStart={start} />
+            </motion.div>
+          ) : (
+            <motion.div key="work" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.25 }} className="pt-6 sm:pt-8">
+              <TitleBlock stage={stage} onReset={reset} />
+              {fileNote && (
+                <p className="mt-3 text-[14px] text-ink2 flex gap-2 items-center"><Glyph kind="na" />Your file wasn&rsquo;t opened. This run uses the fictional sample BOM.</p>
+              )}
+
+              <div className="mt-8">
+                {stage === 'mapping' ? (
+                  <>
+                    <h2 className="text-[28px] sm:text-[34px] font-semibold leading-tight">Mapping {N} lines</h2>
+                    <p className="mt-1 text-ink2 tnum">{READ_STEPS[Math.min(Math.floor(revealed / N * READ_STEPS.length), READ_STEPS.length - 1)]}: {docsRead} of {DOCS_ON} documents (simulated)</p>
+                    <div className="mt-3 h-[3px] bg-line rounded-full overflow-hidden" aria-hidden="true">
+                      <motion.div className="h-full bg-accent" animate={{ width: `${(revealed / N) * 100}%` }} transition={{ duration: 0.2 }} />
+                    </div>
+                  </>
+                ) : (
+                  <>
+                    <h2 className="text-[28px] sm:text-[34px] font-semibold leading-tight max-w-[30ch]">
+                      {COUNTS.fail} parts fail, {COUNTS.gap} are waiting on evidence, {COUNTS.clear} are clear.
+                    </h2>
+                    <p className="mt-1 text-ink2 max-w-[70ch]">{N} lines mapped against phase levels 2 to 4, Blue Framework, the Covered List, the §889 and 1260H screens, and US content. All rules illustrative.</p>
+                  </>
+                )}
+              </div>
+
+              {ready && <Binder />}
+
+              <div className="mt-8 mb-3 flex flex-wrap items-end justify-between gap-3">
+                <h3 className="text-[19px] font-semibold">Parts</h3>
+                <Legend />
+              </div>
+              <MatrixTable revealed={revealed} ready={ready} expanded={expanded} toggle={toggle} />
+              <MatrixCards revealed={revealed} ready={ready} expanded={expanded} toggle={toggle} />
+              <p className="mt-2 text-[13px] text-ink3">Select a part to see why. P2 to P4 follow the illustrative phase rules below.</p>
+
+              {stage !== 'mapping' && (
+                <div className="mt-8 grid lg:grid-cols-[1.35fr_1fr] gap-6">
+                  <UsContent />
+                  <PhaseRules />
+                </div>
+              )}
+            </motion.div>
+          )}
+        </AnimatePresence>
+        <Footer />
+      </main>
+      <ActionBar stage={stage} buildStep={buildStep} onBuild={() => setStage('building')} />
+    </MotionConfig>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')!).render(<App />);
+</script>
+</body>
+</html>

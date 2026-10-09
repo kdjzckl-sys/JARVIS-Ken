@@ -1,4 +1,4 @@
-<#
+﻿<#
   agent-loop.ps1  —  generic plan -> act -> verify -> repeat harness (Windows PowerShell 5.1).
 
   Ultron's build-loop, generalized: every loopable agent is a *.loop.json describing its gate,

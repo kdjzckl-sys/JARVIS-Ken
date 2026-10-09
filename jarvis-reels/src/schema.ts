@@ -31,7 +31,7 @@ const sceneFields = {
   imagePrompt: z
     .string()
     .optional()
-    .describe("Optional text prompt for a free background still; render.mjs fetches it from Pollinations and bakes it into `image`."),
+    .describe("Optional text prompt for a free background still; render.mjs generates it on Cloudflare Workers AI FLUX.1-schnell (commercial-safe) and bakes it into `image`."),
   video: z
     .string()
     .optional()

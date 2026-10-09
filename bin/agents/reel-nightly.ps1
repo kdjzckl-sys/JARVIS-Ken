@@ -92,6 +92,18 @@ $QueueDir = Join-Path $RepoRoot "areas\reels\queue"
 
 $failures = 0
 foreach ($brand in $Brands) {
+    # Backlog hold (2026-10-09): the same cap the goal loop obeys. When the brand's
+    # posting-ready-but-unposted backlog is over it, content-drop.ps1 prints a
+    # [HOLD] verdict and this lane skips the brand with that reason in its log,
+    # rather than rendering into a pile nobody is posting.
+    $dropGate = Join-Path $RepoRoot "bin\loops\gates\content-drop.ps1"
+    if (Test-Path $dropGate) {
+        $holdOut = (& powershell.exe -NoProfile -ExecutionPolicy Bypass -File $dropGate -Brand $brand 2>&1 | Out-String).Trim()
+        if ($holdOut -match '\[HOLD\]') {
+            Write-Log "  SKIPPED $brand - $holdOut"
+            continue
+        }
+    }
     Write-Log "drafting $brand reel ..."
     $tempSpec = Join-Path ([System.IO.Path]::GetTempPath()) "reel-$brand-$Stamp.json"
 

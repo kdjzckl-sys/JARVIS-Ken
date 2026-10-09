@@ -155,6 +155,15 @@ async function generate(rawPrompt, log, tag) {
   return `data:${t.type};base64,${r.buf.toString("base64")}`;
 }
 
+/**
+ * Public single-still entry (used by still-cli.mjs, the path agents call from Bash
+ * so they never touch credentials). Returns a data: URI or null. Never throws.
+ */
+export async function generateStill(prompt, log = () => {}) {
+  if (!prompt || !String(prompt).trim()) return null;
+  return generate(String(prompt), log, "still");
+}
+
 /** Populate `.image` on any object carrying an `.imagePrompt` (and no image). */
 async function resolveOne(obj, tag, log) {
   if (!obj || obj.image || !obj.imagePrompt) return;

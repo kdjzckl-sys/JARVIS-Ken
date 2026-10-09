@@ -75,7 +75,8 @@ _CHAINS: dict[str, list[dict[str, Any]]] = {
         {"to": "midas",
          "task": "Execute the attached Ferrari strategy into posting-ready content across "
                  "Instagram/TikTok/YouTube Shorts/X/Reddit via the approved FREE stack "
-                 "(Pollinations/Cloudflare images, Colab-LTX video — NO Higgsfield), faceless, "
+                 "(Cloudflare Workers AI FLUX.1-schnell images, Colab-LTX video — NO Higgsfield, "
+                 "NO Pollinations: licence-rejected 2026-08-22), faceless, "
                  "premium/cinematic/minimal dark. Kenneth posts manually. Write your brief."},
         {"to": "pagani",
          "task": "Assist Midas executing the attached Ferrari strategy — design/visual assets "
