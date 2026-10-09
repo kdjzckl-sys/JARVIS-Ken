@@ -15,6 +15,27 @@
 # Counts a queue entry when status.json.brand matches, status is "rendered" (a
 # render_failed entry is not a deliverable reel and must NOT count), AND its
 # createdAt (falling back to the folder's LastWriteTime) is within the window.
+#
+# BACKLOG HOLD (2026-10-09, ANVIL; the 09-29 proposal in memory
+# project_volume_gates_vs_backlog). A volume gate measures PRODUCTION; the
+# bottleneck is CONSUMPTION - Kenneth posting. On 09-29 the Auctus queue held 259
+# rendered reels and 0 posted, and this gate still demanded 5 more a day; by
+# 10-09 it was ~300. Every reel past the backlog is spend nobody consumes, and
+# the loop burns max_turns fighting the AI-tell check to make it.
+#
+# So: when the brand's POSTING-READY backlog (status rendered or approved, i.e.
+# everything a human could post right now and has not) exceeds -MaxBacklog, the
+# gate prints a HOLD verdict with the numbers and exits 0. Exit 0 is deliberate:
+# it is the only signal agent-loop.ps1 stops on, so a loop already in flight
+# ends at its next gate check instead of rendering into the pile. It is NOT
+# reported as green: goals-lib.ps1 Test-Gate reads the [HOLD] token, and
+# goal-runner prints `[hold]` and writes a status=skipped reason=backlog_hold
+# line to runtime/agent-usage.log, so the pause is never a silent no-op.
+# Production resumes on its own once posting brings the backlog under the cap.
+#
+#   -MaxBacklog N   cap on posting-ready-but-unposted reels for the brand.
+#                   -1 (default) = auto: Min x 7, one week of supply at the
+#                   daily bar. 0 = backlog check off (pure volume gate).
 # ASCII-only (PS 5.1 / ANSI).
 [CmdletBinding()]
 param(
@@ -22,6 +43,7 @@ param(
   [string]$Brand = 'both',
   [int]$Min = 5,
   [int]$WindowDays = 1,
+  [int]$MaxBacklog = -1,
   [string]$RepoRoot
 )
 $ErrorActionPreference = "Stop"

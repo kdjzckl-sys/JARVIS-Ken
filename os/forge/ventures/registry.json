@@ -463,6 +463,23 @@
       },
       "kill_check": null,
       "council": null
+    },
+    {
+      "id": "drone-compliance",
+      "name": "Drone supply-chain compliance (AI-native defense)",
+      "one_liner": "LLM-driven supply-chain evidence packs that keep US drone makers paid under the Drone Dominance framework and FCC US-content rules",
+      "owner": "forge",
+      "stage": "idea",
+      "home": [
+        "os/forge/ventures/drone-compliance/"
+      ],
+      "status": {
+        "date": "2026-10-09",
+        "fact": "Idea only. Kenneth: \"ai-native defense company\"; the wedge was originated by the /scout pass, nothing built, nothing contacted",
+        "source": "Kenneth, /greenlight; JARVIS/wiki/raw/agents/berkshire/2026-10-09-ai-native-defense.md"
+      },
+      "kill_check": null,
+      "council": null
     }
   ]
 }

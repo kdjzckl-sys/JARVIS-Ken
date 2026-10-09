@@ -1,0 +1,560 @@
+{
+ "_about": "Alt. Ego three-lane cadence, days 1-14. The plan of record's data: postpack.py turns it into the slate's order block and Downloads/altego-post-pack/. Slots come from os/altego/cadence/daily.py slot_order (not stored here). altdotego tags = what daily.py assigns when d2c/meme reels are posted in slot order (simulated 2026-10-09 in scratch); founder tags = kenneth-ep<script number> (Kenneth, 2026-10-09: founder lane on his personal IG). src null = no finished file (MISSING).",
+ "day1_default": "2026-10-09",
+ "slots": [
+  {
+   "day": 1,
+   "lane": "d2c",
+   "account": "altdotego",
+   "tag": "altdotego-ep1",
+   "slug": "launch-interactive",
+   "src": "os/altego/reels/2026-10-07-launch-interactive/altego-launch-interactive_1080x1920.mp4",
+   "secs": 39.6,
+   "grade": "dark",
+   "cover": "0:01",
+   "caption": [
+    "most people know their personality type. almost nobody does anything with it.",
+    "this one reads who you are, the shadow included, then builds the plan for that person.",
+    "free. link in bio."
+   ],
+   "note": "Pin it to the profile. Outside the grade test. 39.6s is the one D2C exception to the 15s rule.",
+   "hook": "ALT. EGO Know yourself."
+  },
+  {
+   "day": 1,
+   "lane": "meme",
+   "account": "altdotego",
+   "tag": "altdotego-ep2",
+   "slug": "creator-unfinished",
+   "src": "os/altego/reels/2026-10-08-creator-unfinished/creator-unfinished_1080x1920.mp4",
+   "secs": 15.0,
+   "grade": "dark",
+   "cover": "0:00.6",
+   "caption": [
+    "4,000 ideas started. 0 finished.",
+    "you don't have an idea problem. you have a finishing problem.",
+    "find out which archetype does this. link in bio."
+   ],
+   "note": "Grade arm D1.",
+   "hook": "you’re a Creator if your camera roll is 4,000 unfinished ideas and you’re starting a new one tonight."
+  },
+  {
+   "day": 1,
+   "lane": "founder",
+   "account": "kenneth",
+   "tag": "kenneth-ep11",
+   "slug": "s11-my-week-in-receipts",
+   "src": null,
+   "film": "brand-books-lab/DAILY-14.md Day 1 (script 11)",
+   "caption": [
+    "Receipts, week 1. Including the miss."
+   ],
+   "hook": "my week in receipts, for people who keep score on themselves. including the one thing I missed"
+  },
+  {
+   "day": 2,
+   "lane": "d2c",
+   "account": "altdotego",
+   "tag": "altdotego-ep3",
+   "slug": "shadow-pairs",
+   "src": "os/altego/reels/2026-10-08-shadow-pairs/shadow-pairs_1080x1920.mp4",
+   "secs": 15.0,
+   "grade": "dark",
+   "cover": "0:00.6",
+   "caption": [
+    "every archetype has a shadow. it's who you turn into when you're tired, stressed, or losing.",
+    "you already know which one showed up this week.",
+    "the free read names yours. link in bio."
+   ],
+   "note": "List hook, so it stays outside the grade test.",
+   "hook": "every archetype has a shadow. it’s who you become when you’re tired, stressed, or losing. here are four."
+  },
+  {
+   "day": 2,
+   "lane": "meme",
+   "account": "altdotego",
+   "tag": "altdotego-ep4",
+   "slug": "which-one",
+   "src": "os/altego/reels/2026-10-08b-which-one/which-one_1080x1920.mp4",
+   "secs": 18.0,
+   "grade": "light",
+   "cover": "0:00.6",
+   "caption": [
+    "four kinds of people who still haven't started. be honest: which number are you?",
+    "comment it. tag the three friends who are a 4.",
+    "the free read tells you which one you are, not which one you'd pick. link in bio."
+   ],
+   "note": "Grade arm L1.",
+   "hook": "four kinds of people who still haven’t started. which one are you? pick before the last card."
+  },
+  {
+   "day": 2,
+   "lane": "founder",
+   "account": "kenneth",
+   "tag": "kenneth-ep1",
+   "slug": "s01-took-my-own-test",
+   "src": null,
+   "film": "brand-books-lab/DAILY-14.md Day 2 (script 01)",
+   "caption": [
+    "Built it. Took it. The Shadow part stung. What did yours say?"
+   ],
+   "hook": "I built a personality test and it told me my worst trait. this is the part I didn't want to hear"
+  },
+  {
+   "day": 3,
+   "lane": "meme",
+   "account": "altdotego",
+   "tag": "altdotego-ep5",
+   "slug": "jester-quiet-car",
+   "src": "os/altego/reels/2026-10-08-jester-quiet-car/jester-quiet-car_1080x1920.mp4",
+   "secs": 15.0,
+   "grade": "dark",
+   "cover": "0:00.6",
+   "caption": [
+    "funniest in the room, quietest in the car after.",
+    "send this to the one who does this.",
+    "if it's you, there's a name for it. link in bio."
+   ],
+   "note": "Grade arm D2.",
+   "hook": "Jesters: funniest in the room, quietest in the car after. if that’s you, there’s a name for it."
+  },
+  {
+   "day": 3,
+   "lane": "founder",
+   "account": "kenneth",
+   "tag": "kenneth-ep2",
+   "slug": "s02-why-im-building-this",
+   "src": null,
+   "film": "brand-books-lab/DAILY-14.md Day 3 (script 02; swap with Day 11 if the origin moment isn't written)",
+   "caption": [
+    "Ep. 1. Why I'm building Alt. Ego."
+   ],
+   "hook": "every plan I followed was written for somebody else, so I started building the one I wanted"
+  },
+  {
+   "day": 3,
+   "lane": "d2c",
+   "account": "altdotego",
+   "tag": "altdotego-ep6",
+   "slug": "receipts",
+   "src": "os/altego/reels/2026-10-08-receipts/receipts_1080x1920.mp4",
+   "secs": 15.0,
+   "grade": "light",
+   "cover": "0:00.6",
+   "caption": [
+    "\"starting monday\" is free to say in private. in front of your House, it's a debt.",
+    "you don't post highlights. you post receipts.",
+    "take the free read. link in bio."
+   ],
+   "note": "Sells Brotherhood. The app's House cards still show the fabricated '47 active members' (POST-PACK app bug). Fix that before this posts, or swap it later and accept the D2C hole.",
+   "hook": "you’re the friend who says “starting Monday” every Sunday night. this is what happens when your House can see it."
+  },
+  {
+   "day": 4,
+   "lane": "d2c",
+   "account": "altdotego",
+   "tag": "altdotego-ep7",
+   "slug": "the-reveal",
+   "src": null,
+   "plan": "pagani: 15s 1x capture of a real reveal (archetype + Shadow), from the integ/gtm build. Copy base: shortlist D2C #1, with the false '12 questions' / 'Achiever' lines cut."
+  },
+  {
+   "day": 4,
+   "lane": "meme",
+   "account": "altdotego",
+   "tag": "altdotego-ep8",
+   "slug": "sage-and-innocent",
+   "src": "os/altego/reels/2026-10-08b-sage-and-innocent/sage-and-innocent_1080x1920.mp4",
+   "secs": 17.0,
+   "grade": "light",
+   "cover": "0:00.6",
+   "caption": [
+    "one says it won't work. one says it can't fail. you know exactly who they are.",
+    "tag them both.",
+    "find out which one you are. link in bio."
+   ],
+   "note": "Grade arm L2.",
+   "hook": "every group chat has a Sage and an Innocent. one says it won’t work. one says it can’t fail."
+  },
+  {
+   "day": 4,
+   "lane": "founder",
+   "account": "kenneth",
+   "tag": "kenneth-ep6",
+   "slug": "s06-six-of-fifteen-quit",
+   "src": null,
+   "film": "brand-books-lab/DAILY-14.md Day 4 (script 06)",
+   "caption": [
+    "Building in public means posting the bad numbers too. Ep. 2."
+   ],
+   "hook": "[X] of [Y] people quit my app at the exact same question. here's the question, and what I'm changing"
+  },
+  {
+   "day": 5,
+   "lane": "founder",
+   "account": "kenneth",
+   "tag": "kenneth-ep12",
+   "slug": "s12-what-a-shadow-is",
+   "src": null,
+   "film": "brand-books-lab/DAILY-14.md Day 5 (script 12)",
+   "caption": [
+    "What's the bad-week version of you?"
+   ],
+   "hook": "your best trait and your worst trait are usually the same trait. here's mine, and what it turns into"
+  },
+  {
+   "day": 5,
+   "lane": "d2c",
+   "account": "altdotego",
+   "tag": "altdotego-ep9",
+   "slug": "origin-card",
+   "src": null,
+   "plan": "pagani: 15s capture of the Origin Card. Needs the integ/gtm deploy live first, because the card only exists on that build."
+  },
+  {
+   "day": 5,
+   "lane": "meme",
+   "account": "altdotego",
+   "tag": "altdotego-ep10",
+   "slug": "sovereign-plan-changes",
+   "src": "os/altego/reels/2026-10-08-sovereign-plan-changes/sovereign-plan-changes_1080x1920.mp4",
+   "secs": 15.0,
+   "grade": "dark",
+   "cover": "0:00.6",
+   "caption": [
+    "the plan changed at 9:04am. you've already rebuilt the whole week in your head.",
+    "send this to your most organized friend.",
+    "link in bio."
+   ],
+   "note": "Grade arm D3.",
+   "hook": "how it feels to be a Sovereign when the plan changes and nobody asked you first."
+  },
+  {
+   "day": 6,
+   "lane": "meme",
+   "account": "altdotego",
+   "tag": "altdotego-ep11",
+   "slug": "rebel-texts",
+   "src": "os/altego/reels/2026-10-08b-rebel-texts/rebel-texts_1080x1920.mp4",
+   "secs": 17.0,
+   "grade": "light",
+   "cover": "0:00.6",
+   "caption": [
+    "the fastest way to stop a rebel from doing something is to tell them to do it.",
+    "send this to the friend who'd never admit it.",
+    "link in bio."
+   ],
+   "note": "Grade arm L3.",
+   "hook": "you’re a Rebel if “you should really start lifting” is the exact reason you never started lifting."
+  },
+  {
+   "day": 6,
+   "lane": "founder",
+   "account": "kenneth",
+   "tag": "kenneth-ep17",
+   "slug": "s17-how-my-type-trains",
+   "src": null,
+   "film": "brand-books-lab/DAILY-14.md Day 6 (script 17)",
+   "caption": [
+    "Other types: comment yours."
+   ],
+   "hook": "I'm a [YOUR ARCHETYPE]. this is how my type trains, and the part of my shadow that shows up in the gym"
+  },
+  {
+   "day": 6,
+   "lane": "d2c",
+   "account": "altdotego",
+   "tag": "altdotego-ep12",
+   "slug": "the-dilemma",
+   "src": null,
+   "plan": "pagani: 15s capture of one real dilemma card being answered at 1x. Frame 1 is an identity line, and the UI comes in after 5s."
+  },
+  {
+   "day": 7,
+   "lane": "d2c",
+   "account": "altdotego",
+   "tag": "altdotego-ep13",
+   "slug": "saved-47-articles",
+   "src": null,
+   "plan": "Shortlist D2C #3 rewritten ('you've saved 47 articles this month'), cut to 15s, ending on a 1x capture of the Higher-Self week-by-week plan."
+  },
+  {
+   "day": 7,
+   "lane": "meme",
+   "account": "altdotego",
+   "tag": "altdotego-ep14",
+   "slug": "gym-split",
+   "src": "os/altego/reels/2026-10-07-gym-split/out/altego-gym-split_1080x1920.mp4",
+   "secs": 15.0,
+   "grade": "dark",
+   "cover": "0:00.6",
+   "caption": [
+    "every archetype as a gym split. one of these is you, and your training partner already knows which.",
+    "comment yours.",
+    "link in bio."
+   ],
+   "note": "Grade arm D4. Designed headline, not native text (a known confound). Mastered at -15.1 LUFS vs -14 on the rest.",
+   "hook": "EACH ARCHETYPE as a gym split which one are you?"
+  },
+  {
+   "day": 7,
+   "lane": "founder",
+   "account": "kenneth",
+   "tag": "kenneth-ep22",
+   "slug": "s22-build-log-week-1",
+   "src": null,
+   "film": "brand-books-lab/DAILY-14.md Day 7 (script 22)",
+   "caption": [
+    "Build log, week 1. Shipped, broke, next."
+   ],
+   "hook": "[N] people started my personality test this week. here's what I shipped and what broke"
+  },
+  {
+   "day": 8,
+   "lane": "founder",
+   "account": "kenneth",
+   "tag": "kenneth-ep8",
+   "slug": "s08-one-thing-about-sovereigns",
+   "src": null,
+   "film": "brand-books-lab/DAILY-14.md Day 8 (script 08)",
+   "caption": [
+    "One thing about Sovereigns. Which archetype next? Comment it."
+   ],
+   "hook": "if you always end up running the group project, you're probably a Sovereign. here's the part they hate hearing"
+  },
+  {
+   "day": 8,
+   "lane": "d2c",
+   "account": "altdotego",
+   "tag": "altdotego-ep15",
+   "slug": "power-hexagon",
+   "src": null,
+   "plan": "Shortlist D2C #4 rewritten (six dimensions, the Power Hexagon). The soft 'you're not behind' caption is retired."
+  },
+  {
+   "day": 8,
+   "lane": "meme",
+   "account": "altdotego",
+   "tag": "altdotego-ep16",
+   "slug": "sage-research",
+   "src": "os/altego/reels/2026-10-08b-sage-research/sage-research_1080x1920.mp4",
+   "secs": 16.8,
+   "grade": "light",
+   "cover": "0:00.6",
+   "caption": [
+    "41 hours of research. 0 days started.",
+    "what did you understand today that you haven't acted on yet?",
+    "link in bio."
+   ],
+   "note": "Grade arm L4. '41 hours' is an illustrative vignette, not a statistic.",
+   "hook": "you’re a Sage if you’ve watched more videos about starting than days you’ve actually started."
+  },
+  {
+   "day": 9,
+   "lane": "meme",
+   "account": "altdotego",
+   "tag": "altdotego-ep17",
+   "slug": "explorer-stay",
+   "src": "os/altego/reels/2026-10-08b-explorer-stay/explorer-stay_1080x1920.mp4",
+   "secs": 22.0,
+   "grade": "dark",
+   "cover": "0:00.6",
+   "caption": [
+    "three cities in your head this month. unpacked in none.",
+    "leaving was never the hard part for you. staying is.",
+    "link in bio."
+   ],
+   "note": "Grade arm D5. The last finished meme; memes run out after today.",
+   "hook": "you’re an Explorer if you’ve moved to three cities in your head this month and unpacked in none."
+  },
+  {
+   "day": 9,
+   "lane": "founder",
+   "account": "kenneth",
+   "tag": "kenneth-ep21",
+   "slug": "s21-did-we-get-you-right",
+   "src": null,
+   "film": "brand-books-lab/DAILY-14.md Day 9 (script 21; gate: 10+ signed-in fit-check submits)",
+   "caption": [
+    "[F] of [N] said it fits. Here's what I'm doing about the rest."
+   ],
+   "hook": "everyone who finishes my personality test gets asked one question after: did we get you right?"
+  },
+  {
+   "day": 9,
+   "lane": "d2c",
+   "account": "altdotego",
+   "tag": "altdotego-ep18",
+   "slug": "three-worlds-15s",
+   "src": null,
+   "plan": "Shortlist D2C #5 rewritten: the three worlds in 15s, with 'no app does this' cut."
+  },
+  {
+   "day": 10,
+   "lane": "d2c",
+   "account": "altdotego",
+   "tag": "altdotego-ep19",
+   "slug": "origin-report",
+   "src": null,
+   "plan": "Shortlist D2C #6 ('the first thing it does'), rebuilt on a 1x capture of the real Origin Report."
+  },
+  {
+   "day": 10,
+   "lane": "meme",
+   "account": "altdotego",
+   "tag": "altdotego-ep20",
+   "slug": "text-left-on-read",
+   "src": null,
+   "plan": "pagani template family, STRATEGY v2 hook #10 ('what each archetype does with a text left on read', list)."
+  },
+  {
+   "day": 10,
+   "lane": "founder",
+   "account": "kenneth",
+   "tag": "kenneth-ep9",
+   "slug": "s09-sunday-night",
+   "src": null,
+   "film": "brand-books-lab/DAILY-14.md Day 10 (script 09; a real Sunday)",
+   "caption": [
+    "What's yours? Steal mine if it fits."
+   ],
+   "hook": "if Sunday night is when you decide who you're gonna be this week, this is my whole reset"
+  },
+  {
+   "day": 11,
+   "lane": "founder",
+   "account": "kenneth",
+   "tag": "kenneth-ep20",
+   "slug": "s20-you-took-a-test-then-nothing",
+   "src": null,
+   "film": "brand-books-lab/DAILY-14.md Day 11 (script 20)",
+   "caption": [
+    "What's your type? And did it ever change anything?"
+   ],
+   "hook": "if you still remember your personality type from a test you took years ago, what did you do with it?"
+  },
+  {
+   "day": 11,
+   "lane": "d2c",
+   "account": "altdotego",
+   "tag": "altdotego-ep21",
+   "slug": "computed-not-guessed",
+   "src": null,
+   "plan": "Shortlist D2C #8 rewritten. It reads written answers and dilemma choices, not 'behavioral signals'."
+  },
+  {
+   "day": 11,
+   "lane": "meme",
+   "account": "altdotego",
+   "tag": "altdotego-ep22",
+   "slug": "innocent-group-chat",
+   "src": null,
+   "plan": "pagani template family, STRATEGY v2 hook #5 ('Innocent energy: still believes the group chat will make a plan')."
+  },
+  {
+   "day": 12,
+   "lane": "meme",
+   "account": "altdotego",
+   "tag": "altdotego-ep23",
+   "slug": "calendar-does",
+   "src": null,
+   "plan": "Shortlist meme #1 ('you don't know yourself. your calendar does.'), re-rendered at 15s or under with no product claim on the end card."
+  },
+  {
+   "day": 12,
+   "lane": "founder",
+   "account": "kenneth",
+   "tag": "kenneth-ep3",
+   "slug": "s03-plan-for-someone-else",
+   "src": null,
+   "film": "brand-books-lab/DAILY-14.md Day 12 (script 03)",
+   "caption": [
+    "How many have you quit? Be honest."
+   ],
+   "hook": "if you've quit 3 programs this year, this one's for you. I've quit more than that"
+  },
+  {
+   "day": 12,
+   "lane": "d2c",
+   "account": "altdotego",
+   "tag": "altdotego-ep24",
+   "slug": "fit-check",
+   "src": null,
+   "plan": "pagani: 15s capture of the 'Did we get you right?' fit check after a reveal. Frame 1 is an identity line."
+  },
+  {
+   "day": 13,
+   "lane": "d2c",
+   "account": "altdotego",
+   "tag": "altdotego-ep25",
+   "slug": "d2c-repeat-best",
+   "src": null,
+   "plan": "The best D2C reel by the day-7 72h read, re-cut with a new frame 1 (STRATEGY v2: every hook gets a second pass)."
+  },
+  {
+   "day": 13,
+   "lane": "meme",
+   "account": "altdotego",
+   "tag": "altdotego-ep26",
+   "slug": "rebels-read-the-rules",
+   "src": null,
+   "plan": "pagani template family, STRATEGY v2 hook #13 ('Rebels read the rules once, to know which one to break')."
+  },
+  {
+   "day": 13,
+   "lane": "founder",
+   "account": "kenneth",
+   "tag": "kenneth-ep23",
+   "slug": "s23-quit-question-two-weeks-later",
+   "src": null,
+   "film": "brand-books-lab/DAILY-14.md Day 13 (script 23)",
+   "caption": [
+    "Ep. 06 follow-up. Posting the number either way."
+   ],
+   "hook": "two weeks ago [X] of [Y] people quit my app at the same question. here's what happened next"
+  },
+  {
+   "day": 14,
+   "lane": "founder",
+   "account": "kenneth",
+   "tag": "kenneth-ep10",
+   "slug": "s10-what-i-wont-trade",
+   "src": null,
+   "film": "brand-books-lab/DAILY-14.md Day 14 (script 10)",
+   "caption": [
+    "What are your two?"
+   ],
+   "hook": "for the people doing 5 things at once and still sleeping 8 hours, here are the two I don't trade"
+  },
+  {
+   "day": 14,
+   "lane": "d2c",
+   "account": "altdotego",
+   "tag": "altdotego-ep27",
+   "slug": "brotherhood-house",
+   "src": null,
+   "plan": "Shortlist D2C #10 (Council / accountability), only once the '47 active members' bug is fixed. Otherwise a second pass of the day-1-to-7 runner-up."
+  },
+  {
+   "day": 14,
+   "lane": "meme",
+   "account": "altdotego",
+   "tag": "altdotego-ep28",
+   "slug": "never-say-out-loud",
+   "src": null,
+   "plan": "pagani template family, STRATEGY v2 hook #15 ('what your archetype will never say out loud', secret)."
+  }
+ ],
+ "held": [
+  {
+   "slug": "chasing-greatness",
+   "src": "os/altego/reels/2026-10-05-chasing-greatness/pagani/preview/REAL-athlete_cut_v5-fullbleed_pop_1080x1920_30fps.mp4",
+   "why": "L3 brand film, not a cadence lane. Broadcast footage of real athletes, so rights are Kenneth's call (decision page). Caption v2 if it ever posts: 'the highlight lasts 2 seconds. the years behind it never make the reel.' / 'chase your own. link in bio.'"
+  },
+  {
+   "slug": "launch-brag",
+   "src": "os/altego/reels/2026-10-07-launch-brag/altego-launch-brag_1080x1920.mp4",
+   "why": "Do not post. The end card shows the URL, and it claims 'about 10 minutes' against the ~25 measured."
+  }
+ ]
+}
