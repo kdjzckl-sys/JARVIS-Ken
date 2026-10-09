@@ -10,8 +10,9 @@
 # runner start against runtime/agent-usage.log (sum of today's "cost_usd"
 # fields). Skip if exceeded; log the skip.
 #
-# Pagani is intentionally absent — it's event-triggered by Midas's brief
-# landing, not cron. See bin/agents/install-watcher.ps1 (TODO) for that.
+# Pagani has an entry but NO schedule (2026-10-09): it is event-triggered by a
+# Midas brief landing (bin/agents/midas-pagani-watcher.ps1, installed by
+# install-watcher.ps1) and runs on demand. See the midas/pagani block below.
 
 # `Autoresearch` field — opts an agent into the windowed/24-7 improvement
 # loop and sets its cadence mode:
@@ -151,17 +152,66 @@ $global:JarvisAgentRegistry = @(
         Autoresearch   = @{ Mode = "window" }
         Description    = "Alt. Ego marketing — live-ingest next competitor in queue, decode + draft concepts."
     },
+    # ── midas + pagani: the Claude headless lanes. Added 2026-10-09 by ratified
+    #    decision (decisions/2026-10-09-midas-pagani-claude-lane.md; routing/
+    #    policy.json agent:midas + agent:pagani -> claude-sonnet-5, Class A). Both
+    #    left Hermes (Gemini/Mistral), whose runs never wrote this ledger.
+    #
+    #    NO SCHEDULE, ON PURPOSE. Kenneth makes Alt. Ego reels by hand, so neither
+    #    seat runs on a clock. No Daily/DaysOfWeek = install-cron.ps1 registers no
+    #    daytime task for either, and none is needed: _runner.ps1 reads this file
+    #    at run time. Triggers:
+    #      - on demand:  _runner.ps1 -Agent midas   |   _runner.ps1 -Agent pagani
+    #      - midas:      JARVIS-Autoresearch-Midas (existing task). It acts only on
+    #                    a midas brief < 48h old, so it sharpens; it never originates.
+    #      - pagani:     JARVIS-Watcher-MidasPagani (logon task). One pagani run per
+    #                    settled burst of new midas briefs.
+    #    All three read JARVIS/wiki/raw/agents/midas/, which is where midas writes
+    #    on this lane (its agent def + midas-autonomous.md). The bus engine files
+    #    under areas/alt-ego/<agent>/<slug>/brief.md instead, which nothing scans.
+    #
+    #    RunAsAgent = the runner passes `--agent <name>`, so the session IS the
+    #    agent (.claude/agents/<name>.md loads). Without it the session is a plain
+    #    orchestrator, and the runner's Agent(<agent>) self-spawn deny blocks the
+    #    very dispatch a template asks for: the run falls back to a general-purpose
+    #    subagent that never sees the agent definition. That has been true of every
+    #    dispatch-template agent since 2026-10-02 (subagent_stats.by_type in
+    #    runtime/agents/*.json: 0 self-dispatches since, 100+ the two weeks before).
+    #
+    #    Money. On this box Sonnet 5 bills ~$2/Mtok input-equivalent vs Opus 5
+    #    ~$5.3 (fit from runtime/agents/*.json envelopes), so midas's last full run
+    #    (07-28, Opus 5 1M, $2.65) would be ~$1.00 here. MaxBudgetUsd $2.00 per run
+    #    is 2x that. DailyBudgetUsd carves both out of the shared $30 pool. Neither
+    #    holds the decision's kill line (> $10/week combined): a daily cap only
+    #    gates the NEXT run, and _score.ps1 retries + autoresearch pass
+    #    -IgnoreBudget. The rolling 7-day group cap ($JarvisWeeklyBudgetGroups,
+    #    below) is what holds it.
     @{
         Agent          = "midas"
         TaskName       = "JARVIS-Agent-Midas"
         PromptTemplate = "midas-autonomous.md"
-        # Autoresearch-only — no Daily/DaysOfWeek, so no daytime cron task.
-        # The loop sharpens the latest Midas brief (seeded by a Ferrari->Midas
-        # dispatch). It does not bootstrap from an empty briefs dir.
         MaxInputTokens = 400000
         MaxTurns       = 25
+        Model          = "claude-sonnet-5"
+        RunAsAgent     = $true
+        DailyBudgetUsd = 2.00
+        MaxBudgetUsd   = 2.00
         Autoresearch   = @{ Mode = "window" }
-        Description    = "Alt. Ego marketing execution — sharpens latest Midas content brief in the autoresearch loop."
+        Description    = "Alt. Ego marketing execution — Ferrari concept -> 5 platform-native posting-ready cuts. On demand + autoresearch sharpening; no schedule."
+    },
+    @{
+        Agent          = "pagani"
+        TaskName       = "JARVIS-Agent-Pagani"
+        PromptTemplate = "pagani-on-midas.md"
+        MaxInputTokens = 400000
+        # 30, not 25: a start frame (jarvis-reels/still-cli.mjs) is one tool call
+        # per shot. The $2.00 per-run ceiling binds before this on a heavy list.
+        MaxTurns       = 30
+        Model          = "claude-sonnet-5"
+        RunAsAgent     = $true
+        DailyBudgetUsd = 2.00
+        MaxBudgetUsd   = 2.00
+        Description    = "Alt. Ego video production — newest Midas shot list -> free start frames, animate spec, finishing EDL. Watcher-triggered + on demand; no schedule. Never publishes."
     },
     @{
         Agent          = "ford"
@@ -673,6 +723,63 @@ $global:JarvisAgentRegistry = @(
 $global:JarvisDailyBudgetUsd = 30.00
 $global:JarvisRepoRoot = (Resolve-Path "$PSScriptRoot\..\..").Path
 
+# ─── Rolling 7-day budget groups ─────────────────────────────────────────
+#
+# A daily cap cannot hold a WEEKLY line. DailyBudgetUsd is a pre-flight check, so
+# it only ever gates the next run, and every automated re-run path passes
+# -IgnoreBudget (_score.ps1 below-floor retries, _autoresearch.ps1 iterations).
+# A group cap here is checked by _runner.ps1 on EVERY run, -IgnoreBudget or not;
+# only an explicit, manual -IgnoreWeeklyCap passes it. _autoresearch.ps1 checks it
+# too, so an exhausted group doesn't pay to score briefs it can't act on.
+#
+# Spend = every agent-usage.log line in the trailing 7x24h whose agent= OR base=
+# names a group member: runner runs (agent=midas), scoring lanes (agent=midas-score
+# base=midas) and bus dispatches (agent=midas-dispatch base=midas) alike.
+#
+# altego-content-seats: the decision's kill line is > $10/week for midas + pagani
+# combined. The cap is pre-flight too, so worst case = cap + whatever is already
+# in flight when it trips: 5.50 + 2 x 2.00 (MaxBudgetUsd) = $9.50.
+$global:JarvisWeeklyBudgetGroups = @{
+    'altego-content-seats' = @{
+        Agents = @('midas', 'pagani')
+        CapUsd = 5.50
+        Source = 'decisions/2026-10-09-midas-pagani-claude-lane.md'
+    }
+}
+
+# $null when the agent is in no group, else that group's trailing-7-day state.
+# Get-Content (FileShare.ReadWrite) like the daily check in _runner.ps1, because a
+# writer may hold the ledger open. Timestamps compare ORDINALLY: a culture-aware
+# string compare gives '-' special weight.
+function Get-JarvisWeeklyBudgetState {
+    param(
+        [Parameter(Mandatory)][string]$ForAgent,
+        [Parameter(Mandatory)][string]$LedgerPath
+    )
+    foreach ($groupName in $global:JarvisWeeklyBudgetGroups.Keys) {
+        $grp = $global:JarvisWeeklyBudgetGroups[$groupName]
+        if ($grp.Agents -notcontains $ForAgent) { continue }
+        $sinceStamp = (Get-Date).AddDays(-7).ToString('yyyy-MM-ddTHH:mm:ss', [System.Globalization.CultureInfo]::InvariantCulture)
+        $weekSpend = 0.0
+        if (Test-Path $LedgerPath) {
+            foreach ($ledgerLine in (Get-Content $LedgerPath)) {
+                if ($ledgerLine.Length -lt 19) { continue }
+                if ([string]::CompareOrdinal($ledgerLine.Substring(0, 19), $sinceStamp) -lt 0) { continue }
+                $tokAgent = if ($ledgerLine -match 'agent=(\S+)') { $Matches[1] } else { '' }
+                $tokBase  = if ($ledgerLine -match '\sbase=(\S+)') { $Matches[1] } else { '' }
+                if (($grp.Agents -notcontains $tokAgent) -and ($grp.Agents -notcontains $tokBase)) { continue }
+                if ($ledgerLine -match 'cost_usd=([0-9.]+)') { $weekSpend += [double]$Matches[1] }
+            }
+        }
+        return [pscustomobject]@{
+            Group    = $groupName
+            CapUsd   = [double]$grp.CapUsd
+            SpentUsd = $weekSpend
+        }
+    }
+    return $null
+}
+
 # ─── Result-cache freshness windows (minutes) ─────────────────────────────
 #
 # Nothing in the fleet ever asked "have we already done this?", so every trigger
@@ -782,6 +889,13 @@ $global:JarvisAgentRequiresBrief = @(
 # Value = repo-relative path the lane must have written during the run.
 $global:JarvisTemplateDeliverable = @{
     'kenny-podcast.md' = 'areas\personal\kenny\podcast-brief.md'
+    # Lane probes (2026-10-09). A probe proves runner -> claude --agent -> ledger
+    # end to end WITHOUT filing a wiki brief: a probe brief in
+    # JARVIS/wiki/raw/agents/midas/ would wake the pagani watcher and the 00:15
+    # autoresearch fire, and both of those spend. Run as:
+    #   _runner.ps1 -Agent midas -PromptTemplate midas-lane-probe.md -MaxBudgetUsd 0.50 -SkipScoring
+    'midas-lane-probe.md'  = 'os\forge\probes\midas-lane-probe.md'
+    'pagani-lane-probe.md' = 'os\forge\probes\pagani-lane-probe.md'
 }
 
 

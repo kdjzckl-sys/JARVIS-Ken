@@ -1,53 +1,61 @@
-# Midas -> Pagani brief watcher.
+# Midas -> Pagani trigger.
 #
-# Watches JARVIS/wiki/raw/agents/midas/ for a FRESH Midas content brief landing.
-# When a new *.md brief appears, dispatch `pagani` exactly once to produce the
-# design/visual assets for that FINISHED shot-list via the Canva path.
+# Watches JARVIS/wiki/raw/agents/midas/ (where midas writes on its runner lane)
+# and runs pagani ONCE per settled burst of new midas briefs, through the
+# _runner.ps1 registry lane.
 #
-# WHY THIS EXISTS (the registry.ps1 line-13 TODO):
-#   Pagani is intentionally absent from the cron registry — it's event-triggered
-#   by a Midas brief landing, not by a clock. The ferrari->midas+pagani bus chain
-#   fans pagani off ferrari's CONCEPT; this watcher additionally fires pagani off
-#   Midas's FINISHED brief (the higher-value run — assets for a completed
-#   shot-list, not a raw concept). Both fires are intentional.
+# 2026-10-09 rework (ANVIL; decisions/2026-10-09-midas-pagani-claude-lane.md):
+#   1. DISPATCH = THE RUNNER LANE, NOT THE BUS. The old bus line went to
+#      subagent_client's claude engine, which runs ITS default model
+#      (claude-sonnet-4-6, not the ratified claude-sonnet-5 pin), has no per-run
+#      dollar cap, gives pagani no Write tool, and files the brief under
+#      areas/alt-ego/pagani/<slug>/brief.md. The runner lane runs the registry
+#      pin with the per-run, daily and weekly-group caps, the no-brief gate and a
+#      ledger line, and files to JARVIS/wiki/raw/agents/pagani/.
+#   2. ONE RUN PER BURST. One midas trigger can land up to 4 briefs (_score.ps1
+#      re-runs midas up to 3 times below floor 12/20), and autoresearch writes a
+#      candidate brief per iteration, then deletes or folds it. Firing per file
+#      would run pagani once per candidate. So the watcher waits until midas is
+#      idle (no live midas runner lock, no autoresearch .best.bak, no pending
+#      retry hint) AND the newest new brief is $QuietMinutes old, then runs
+#      pagani once and marks the whole burst seen. pagani reads the newest midas
+#      brief itself (pagani-on-midas.md).
 #
-# IDEMPOTENCY (critical):
-#   The bus chain map has NO dedup on chain dispatches. So this watcher keeps its
-#   OWN .seen index (queue/midas-pagani/.seen.log) of midas-brief filenames it has
-#   already dispatched, scoped to brief filenames, so a single brief fires pagani
-#   EXACTLY ONCE no matter how many poll passes see it. Do NOT also add a
-#   midas->pagani bus chain — that would create a THIRD pagani fire per the bus
-#   map's double-fire warning.
+# IDEMPOTENCY: queue/midas-pagani/.seen.log holds every midas brief filename
+# already handled. A brief fires pagani at most once, and a restart never
+# re-fires the backlog: briefs older than watcher start are recorded as seen
+# without a run. Do NOT add a midas->pagani bus chain on top of this.
 #
-# HARD-RULE NOTE: pagani via Canva is fine to headless — no LinkedIn, no send.
-#
-# Polling loop (NOT FileSystemWatcher): Win PS 5.1's Register-ObjectEvent action
-# scriptblock runs in a child runspace that loses access to helper functions
-# defined here and silently swallows errors. A ~5s poll is plenty for agent-pace
-# brief drops and is much harder to break. (Same reason as clipping-watcher.ps1
-# line 382.)
+# Polling loop, NOT FileSystemWatcher: Win PS 5.1's Register-ObjectEvent action
+# scriptblock runs in a child runspace that loses helper functions and swallows
+# errors. A 5s poll is plenty for agent-pace brief drops.
 #
 # Run: powershell -NoProfile -ExecutionPolicy Bypass -File bin/agents/midas-pagani-watcher.ps1
-# Install as logon-trigger Scheduled Task: bin/agents/install-watcher.ps1
+# Installed as a logon-trigger task (JARVIS-Watcher-MidasPagani) by
+# bin/agents/install-watcher.ps1. The task keeps running the code it started
+# with, so restart it after editing this file.
+#
+# Keep this file pure ASCII: it has no BOM, and Windows PowerShell 5.1 reads a
+# BOM-less script as ANSI.
 
 $ErrorActionPreference = "Stop"
 
 # $PSScriptRoot is bin/agents/, so repo root is two levels up.
-$RepoRoot   = (Resolve-Path "$PSScriptRoot\..\..").Path.TrimEnd('\')
-$WatchDir   = Join-Path $RepoRoot "JARVIS\wiki\raw\agents\midas"
-$BusFile    = Join-Path $RepoRoot "runtime\agent-bus.jsonl"
-$StateDir   = Join-Path $RepoRoot "queue\midas-pagani"
-$SeenFile   = Join-Path $StateDir ".seen.log"
-$LogFile    = Join-Path $StateDir ".watcher.log"
-$PollSeconds = 5
+$RepoRoot     = (Resolve-Path "$PSScriptRoot\..\..").Path.TrimEnd('\')
+$WatchDir     = Join-Path $RepoRoot "JARVIS\wiki\raw\agents\midas"
+$Runner       = Join-Path $RepoRoot "bin\agents\_runner.ps1"
+$LockDir      = Join-Path $RepoRoot "runtime\locks"
+$RetryHint    = Join-Path $RepoRoot "runtime\agents\midas\retry-hint.txt"
+$StateDir     = Join-Path $RepoRoot "queue\midas-pagani"
+$SeenFile     = Join-Path $StateDir ".seen.log"
+$LogFile      = Join-Path $StateDir ".watcher.log"
+$PollSeconds  = 5
+$QuietMinutes = 10
 
-# Only brief files modified AT OR AFTER watcher start fire pagani. Pre-existing
-# briefs in the dir are treated as already-handled (the .seen index also covers
-# them on first pass) — we don't want a watcher restart to re-fire the entire
-# backlog of historical Midas briefs.
 $WatcherStart = Get-Date
 
 if (-not (Test-Path $WatchDir)) { throw "Watch dir missing: $WatchDir" }
+if (-not (Test-Path $Runner))   { throw "Runner missing: $Runner" }
 if (-not (Test-Path $StateDir)) { New-Item -ItemType Directory -Path $StateDir -Force | Out-Null }
 
 function Write-Log {
@@ -58,27 +66,8 @@ function Write-Log {
     Add-Content -Path $LogFile -Value $line -Encoding utf8
 }
 
-function Wait-ForStableFile {
-    param([string]$path, [int]$timeoutMs = 15000)
-    $sw = [Diagnostics.Stopwatch]::StartNew()
-    $lastLen = -1
-    while ($sw.ElapsedMilliseconds -lt $timeoutMs) {
-        Start-Sleep -Milliseconds 500
-        try {
-            $len = (Get-Item $path -ErrorAction Stop).Length
-            if ($len -eq $lastLen -and $len -gt 0) { return $true }
-            $lastLen = $len
-        } catch {
-            # file may have been locked or moved mid-read; keep waiting
-        }
-    }
-    return $false
-}
-
 function Get-SeenSet {
-    # The .seen index is the single source of truth for "this brief already fired
-    # pagani". One filename per line. Scoped to midas-brief leaf filenames so a
-    # given brief never re-fires.
+    # One filename per line; the single source of truth for "already handled".
     $set = New-Object System.Collections.Generic.HashSet[string]
     if (Test-Path $SeenFile) {
         foreach ($ln in (Get-Content $SeenFile -ErrorAction SilentlyContinue)) {
@@ -87,15 +76,8 @@ function Get-SeenSet {
         }
     }
     # `,$set` is required. A bare `return $set` hands the HashSet to the pipeline,
-    # which ENUMERATES it, and the caller gets the elements rather than the set:
-    #   0 entries -> $null      -> $seen.Contains() throws "method on a null-valued
-    #                              expression" every poll (this watcher never once
-    #                              worked; it errored every 5s from first start)
-    #   1 entry   -> a [string] -> .Contains() silently becomes SUBSTRING matching,
-    #                              so any brief whose name contains the seen one is
-    #                              wrongly treated as already dispatched
-    #   2+ entries-> [object[]] -> works by accident
-    # The comma wraps it in a one-element array so the set survives intact.
+    # which ENUMERATES it: 0 entries -> $null (.Contains() throws every poll),
+    # 1 entry -> a [string] (.Contains() silently becomes SUBSTRING matching).
     return ,$set
 }
 
@@ -108,76 +90,92 @@ function Mark-Seen {
     [System.IO.File]::WriteAllText($SeenFile, $existing + $leaf + "`r`n", $enc)
 }
 
-function Dispatch-Pagani {
-    # Append ONE agent.dispatch line to runtime/agent-bus.jsonl, matching the
-    # exact JSON shape append_dispatch() in agent_bus.py writes:
-    #   id, ts, from, type='agent.dispatch', to='pagani', task, priority,
-    #   [engine], [context_brief]
-    # context_brief is the repo-relative path of the new Midas brief so pagani
-    # (claude engine has the Read tool) reads the finished shot-list itself.
-    param([string]$contextBriefRel)
-    $ts = Get-Date -Format "yyyy-MM-ddTHH:mm:ss"
-    $obj = [ordered]@{
-        id            = "$ts-watcher-pagani"
-        ts            = $ts
-        from          = "midas-watcher"
-        type          = "agent.dispatch"
-        to            = "pagani"
-        task          = "Assist: produce design/visual assets for the FINISHED Midas shot-list at the attached brief via the Canva path. Faceless, dark, premium. Write your brief."
-        priority      = "normal"
-        engine        = "claude"
-        context_brief = $contextBriefRel
-    }
-    # Compress-Object to single-line JSON; UTF-8 no-BOM append so the Python
-    # watcher (utf-8-sig reader) parses every line cleanly.
-    $json = ($obj | ConvertTo-Json -Compress -Depth 5)
-    $enc = New-Object System.Text.UTF8Encoding($false)
-    $existing = ""
-    if (Test-Path $BusFile) { $existing = [System.IO.File]::ReadAllText($BusFile, $enc) }
-    if ($existing.Length -gt 0 -and -not $existing.EndsWith("`n")) { $existing += "`n" }
-    [System.IO.File]::WriteAllText($BusFile, $existing + $json + "`n", $enc)
-}
-
 function Get-RelativePath {
     param([string]$fullPath)
     $rel = $fullPath.Substring($RepoRoot.Length).TrimStart('\', '/')
     return $rel.Replace('\', '/')
 }
 
+function Get-MidasBusyReason {
+    # A live midas runner. Same self-healing rule as _runner.ps1: a lock whose
+    # PID is gone, or one older than the 4h task cap, is debris, not "busy".
+    foreach ($lk in (Get-ChildItem $LockDir -Filter "midas-*.lock" -File -ErrorAction SilentlyContinue)) {
+        if ($lk.BaseName -notmatch '-(\d+)$') { continue }
+        if ($lk.LastWriteTime -le (Get-Date).AddHours(-4)) { continue }
+        if (Get-Process -Id ([int]$Matches[1]) -ErrorAction SilentlyContinue) {
+            return "midas runner in flight ($($lk.Name))"
+        }
+    }
+    # _autoresearch.ps1 holds <brief>.md.best.bak for its whole per-agent loop,
+    # and writes, then deletes or folds, a candidate brief per iteration.
+    if (Get-ChildItem $WatchDir -Filter "*.best.bak" -File -ErrorAction SilentlyContinue | Select-Object -First 1) {
+        return "autoresearch is sharpening a midas brief"
+    }
+    # _score.ps1 writes the hint, then re-runs midas; the runner consumes it.
+    if (Test-Path $RetryHint) { return "a _score.ps1 retry of midas is pending" }
+    return $null
+}
+
+function Start-PaganiLane {
+    # Detached, so polling continues while pagani runs. The runner owns the rest:
+    # per-agent mutex, fleet concurrency gate, daily + weekly caps, ledger line.
+    # Never -IgnoreBudget / -IgnoreWeeklyCap from here.
+    $argLine = "-NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File `"$Runner`" -Agent pagani"
+    $proc = Start-Process -FilePath "powershell.exe" -ArgumentList $argLine -WindowStyle Hidden -PassThru
+    return $proc.Id
+}
+
 # --- main ---
 Write-Log "midas-pagani watcher starting on $WatchDir"
-Write-Log "bus file: $BusFile"
+Write-Log "dispatch: $Runner -Agent pagani (registry lane, not the bus)"
 Write-Log "seen index: $SeenFile"
-Write-Log "polling every ${PollSeconds}s; only briefs modified at/after $WatcherStart fire"
+Write-Log "polling every ${PollSeconds}s; quiet window ${QuietMinutes}m; only briefs modified at/after $WatcherStart fire"
 
+$lastWait = ""
 while ($true) {
     try {
         $seen = Get-SeenSet
-        Get-ChildItem $WatchDir -Filter "*.md" -File -ErrorAction Stop | ForEach-Object {
-            $leaf = $_.Name
-            if ($leaf.StartsWith(".")) { return }
-            # Already dispatched once -> skip (idempotency).
-            if ($seen.Contains($leaf)) { return }
-            # Only fire on briefs that landed since the watcher started — a
-            # restart must not re-fire the entire historical backlog. Pre-existing
-            # briefs get recorded as seen below without dispatching.
-            if ($_.LastWriteTime -lt $WatcherStart) {
-                Mark-Seen $leaf
-                Write-Log "pre-existing brief recorded as seen (no dispatch): $leaf"
-                return
+        $fresh = @()
+        foreach ($f in (Get-ChildItem $WatchDir -Filter "*.md" -File -ErrorAction Stop)) {
+            if ($f.Name.StartsWith(".")) { continue }
+            if ($seen.Contains($f.Name)) { continue }
+            # A restart must not re-fire the historical backlog.
+            if ($f.LastWriteTime -lt $WatcherStart) {
+                Mark-Seen $f.Name
+                Write-Log "pre-existing brief recorded as seen (no run): $($f.Name)"
+                continue
             }
-            Write-Log "new Midas brief: $leaf"
-            if (-not (Wait-ForStableFile $_.FullName)) {
-                Write-Log "  give up - brief never stabilized: $leaf"
-                return
-            }
-            $rel = Get-RelativePath $_.FullName
-            try {
-                Dispatch-Pagani $rel
-                Mark-Seen $leaf
-                Write-Log "  dispatched pagani (context_brief=$rel)"
-            } catch {
-                Write-Log "  dispatch failed for $leaf : $($_.Exception.Message)"
+            $fresh += $f
+        }
+
+        if ($fresh.Count -eq 0) {
+            $lastWait = ""
+        } else {
+            $newest = $fresh | Sort-Object LastWriteTime -Descending | Select-Object -First 1
+            $busy   = Get-MidasBusyReason
+            $ageMin = ((Get-Date) - $newest.LastWriteTime).TotalMinutes
+            $wait = if ($busy) { "waiting: $busy" }
+                    elseif ($ageMin -lt $QuietMinutes) { "waiting: newest new brief is under the ${QuietMinutes}m quiet window" }
+                    else { "" }
+            if ($wait) {
+                # Log a wait reason once per change, not every 5s.
+                $waitKey = "$($newest.Name)|$wait"
+                if ($waitKey -ne $lastWait) {
+                    Write-Log "$($fresh.Count) new midas brief(s), newest $($newest.Name); $wait"
+                    $lastWait = $waitKey
+                }
+            } else {
+                $rel = Get-RelativePath $newest.FullName
+                # Mark the burst seen BEFORE launching, so a failing launch can
+                # never turn into one launch per poll.
+                foreach ($f in $fresh) { Mark-Seen $f.Name }
+                try {
+                    $runnerPid = Start-PaganiLane
+                    Write-Log "  pagani runner launched pid=$runnerPid for $rel ($($fresh.Count) brief(s) in burst; newest wins)"
+                } catch {
+                    Write-Log "  pagani launch FAILED for $rel : $($_.Exception.Message)"
+                }
+                $lastWait = ""
             }
         }
     } catch {

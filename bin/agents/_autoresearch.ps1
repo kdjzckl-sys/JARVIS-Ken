@@ -268,6 +268,17 @@ foreach ($c in $candidates) {
         continue
     }
 
+    # Rolling 7-day group cap (registry.ps1 $JarvisWeeklyBudgetGroups). The runner
+    # enforces it on every iteration regardless; checking first means an exhausted
+    # group doesn't pay for an initial scoring call it cannot act on.
+    $weekState = if (Get-Command Get-JarvisWeeklyBudgetState -ErrorAction SilentlyContinue) {
+        Get-JarvisWeeklyBudgetState -ForAgent $agentName -LedgerPath $usageLog
+    } else { $null }
+    if ($weekState -and $weekState.SpentUsd -ge $weekState.CapUsd) {
+        Write-LoopLog "agent=$agentName skip reason=weekly_group_budget group=$($weekState.Group) week_spend=$([math]::Round($weekState.SpentUsd,2)) cap=$($weekState.CapUsd)" $nightId
+        continue
+    }
+
     $currentScore = Get-BriefScore -BriefPath $c.BriefPath -RubricPath $c.RubricPath -Agent $agentName
     if (-not $currentScore) {
         Write-LoopLog "skip agent=$agentName reason=initial_score_failed" $nightId
@@ -310,6 +321,13 @@ foreach ($c in $candidates) {
         if ($todaySpendNow -ge $Cfg.PerAgentDailyBudgetUsd) {
             Write-LoopLog "agent=$agentName stop reason=daily_budget today_spend=$([math]::Round($todaySpendNow,2))" $nightId
             break
+        }
+        if ($weekState) {
+            $weekNow = Get-JarvisWeeklyBudgetState -ForAgent $agentName -LedgerPath $usageLog
+            if ($weekNow -and $weekNow.SpentUsd -ge $weekNow.CapUsd) {
+                Write-LoopLog "agent=$agentName stop reason=weekly_group_budget week_spend=$([math]::Round($weekNow.SpentUsd,2)) cap=$($weekNow.CapUsd)" $nightId
+                break
+            }
         }
 
         # Improvement hint for the runner.

@@ -49,7 +49,20 @@ param(
     # says otherwise. Opt-in: no caller passed it before 2026-10-07, so every
     # existing task resolves exactly as before. Pass a FULL model id, never an
     # alias (CLAUDE.md section 8).
-    [string]$Model
+    [string]$Model,
+
+    # Lower the per-run dollar ceiling (--max-budget-usd) for one invocation.
+    # A ceiling on the ceiling: when the registry entry carries MaxBudgetUsd, the
+    # smaller of the two wins, so an override can tighten a run (a lane probe at
+    # $0.50) and can never loosen one. 0 / absent = the registry value alone.
+    [double]$MaxBudgetUsd = 0,
+
+    # Pass the rolling 7-day group cap ($JarvisWeeklyBudgetGroups, registry.ps1).
+    # -IgnoreBudget does NOT pass it, by design: the automated re-run paths
+    # (_score.ps1 retries, _autoresearch.ps1) all use -IgnoreBudget, and the group
+    # cap exists to hold a weekly line those paths would otherwise walk through.
+    # Manual only; no task or script passes this.
+    [switch]$IgnoreWeeklyCap
 )
 
 $ErrorActionPreference = "Stop"
@@ -274,6 +287,23 @@ if (-not $IgnoreBudget -and (Test-Path $UsageLog)) {
     }
 }
 
+# ─── Rolling 7-day group cap ───────────────────────────────────────────────
+# Outside the -IgnoreBudget block on purpose (see the -IgnoreWeeklyCap param).
+# Only agents in $JarvisWeeklyBudgetGroups are affected; for every other agent
+# Get-JarvisWeeklyBudgetState returns $null. Same skip contract as the daily
+# check above: a ledger line, an inbox line, exit 0, before any lock is taken.
+if (-not $IgnoreWeeklyCap -and (Get-Command Get-JarvisWeeklyBudgetState -ErrorAction SilentlyContinue)) {
+    $weekState = Get-JarvisWeeklyBudgetState -ForAgent $Agent -LedgerPath $UsageLog
+    if ($weekState -and $weekState.SpentUsd -ge $weekState.CapUsd) {
+        $weekSpent = [math]::Round($weekState.SpentUsd, 2)
+        $weekMsg = "[$(Get-Date -Format 'yyyy-MM-dd HH:mm')] $Agent SKIPPED — weekly group cap `$$($weekState.CapUsd) hit for $($weekState.Group) (7-day spend: `$$weekSpent)"
+        Add-LineSafe -Path $InboxPath -Value $weekMsg
+        Add-LineSafe -Path $UsageLog  -Value "$(Get-Date -Format 'yyyy-MM-ddTHH:mm:ss') agent=$Agent status=skipped reason=weekly_budget group=$($weekState.Group) week_spend=$weekSpent cap=$($weekState.CapUsd)"
+        Write-Host $weekMsg
+        return
+    }
+}
+
 # ─── Concurrency guard ─────────────────────────────────────────────────────
 # A wake-from-standby batch dump fires every missed trigger in the same second.
 # On 2026-07-29 09:37 that spawned ~20 concurrent `claude -p` processes and nine
@@ -480,6 +510,15 @@ $claudeArgs = @(
 if ($Model) { $claudeArgs += @("--model", $Model) }
 elseif ($entry.Model) { $claudeArgs += @("--model", $entry.Model) }
 
+# Run AS the agent (registry `RunAsAgent`, opt-in, 2026-10-09). `--agent <name>`
+# loads .claude/agents/<name>.md as the session, the same engine subagent_client's
+# claude path uses. Needed because the self-spawn deny below blocks Agent(<agent>):
+# a template that says "dispatch the <agent> subagent" cannot, and the run falls
+# back to a general-purpose subagent that never sees the agent definition. Under
+# --agent that deny is still right; it stops recursion. Entries without the flag
+# run exactly as before.
+if ($entry.RunAsAgent) { $claudeArgs += @("--agent", $Agent) }
+
 # ─── Foreground-only subagents ─────────────────────────────────────────────
 # In print mode the model can launch subagents/shells with run_in_background,
 # end its turn "waiting to be notified", and the CLI then idles up to
@@ -519,7 +558,13 @@ $claudeArgs += @("--disallowedTools", (Get-FleetDenyArg -Also @("Agent($Agent)")
 # already paid. Verified by reading those two paths, NOT by triggering a cap —
 # if a capped run ever shows up as reason=api_unknown, that assumption is what
 # broke.
-if ($entry.MaxBudgetUsd) { $claudeArgs += @("--max-budget-usd", ([double]$entry.MaxBudgetUsd).ToString([System.Globalization.CultureInfo]::InvariantCulture)) }
+#
+# -MaxBudgetUsd (param) can only lower it: the smaller of the two wins.
+$runBudgetUsd = if ($entry.MaxBudgetUsd) { [double]$entry.MaxBudgetUsd } else { 0.0 }
+if ($MaxBudgetUsd -gt 0) {
+    $runBudgetUsd = if ($runBudgetUsd -gt 0) { [math]::Min($runBudgetUsd, $MaxBudgetUsd) } else { $MaxBudgetUsd }
+}
+if ($runBudgetUsd -gt 0) { $claudeArgs += @("--max-budget-usd", $runBudgetUsd.ToString([System.Globalization.CultureInfo]::InvariantCulture)) }
 
 # Invoke with one retry. Concurrent `claude -p` fires (batch triggers, or the
 # autoresearch window stacking) occasionally return EMPTY stdout or non-JSON —

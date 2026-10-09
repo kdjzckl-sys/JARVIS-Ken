@@ -213,7 +213,12 @@ $AgentWikiDir = Join-Path $RepoRoot "JARVIS\wiki\raw\agents\$Agent"
 $newBrief = Get-ChildItem -Path $AgentWikiDir -Filter "*.md" -File |
     Sort-Object LastWriteTime -Descending |
     Select-Object -First 1
-if ($newBrief) {
+# The newest brief must be a NEW one. A retry the runner refused (a budget skip,
+# the weekly group cap) leaves the brief just scored as the newest file, and
+# recursing on it would pay to re-score the same text up to $MaxRetries times.
+$isSameBrief = $newBrief -and
+    ([System.IO.Path]::GetFullPath($newBrief.FullName) -eq [System.IO.Path]::GetFullPath($BriefAbsPath))
+if ($newBrief -and -not $isSameBrief) {
     $newRel = "JARVIS/wiki/raw/agents/$Agent/" + $newBrief.Name
     # Recurse with bumped retry count.
     & $PSCommandPath -Agent $Agent -BriefRelativePath $newRel -RunJsonPath $RunJsonPath -RetryCount ($RetryCount + 1)
