@@ -1,18 +1,18 @@
 {
-  "updated": "2026-10-09T16:44:25.263Z",
+  "updated": "2026-10-09T21:14:24.184Z",
   "window": {
     "stages": [
       "sourced",
       "contacted"
     ],
-    "leads_in_window": 1342
+    "leads_in_window": 1349
   },
-  "verified": 497,
-  "blocked": 845,
+  "verified": 499,
+  "blocked": 850,
   "handed_to_lambo": 0,
   "routed": {
     "cruise": {
-      "count": 354,
+      "count": 356,
       "leads": [
         "bond-new-york",
         "core-real-estate",
@@ -21498,13 +21498,122 @@
       "channels": [],
       "followup": false,
       "blocked_reason": "unreachable"
+    },
+    {
+      "lead_id": "westrock-insurance-agency",
+      "checks": {
+        "icp": "pass",
+        "email": "fail",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "unreachable"
+    },
+    {
+      "lead_id": "waldorf-risk-solutions",
+      "checks": {
+        "icp": "pass",
+        "email": "fail",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "unreachable"
+    },
+    {
+      "lead_id": "blue-lion-insurance-advisors-llc",
+      "checks": {
+        "icp": "pass",
+        "email": "pass",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": true,
+      "channels": [
+        "cruise"
+      ],
+      "followup": false,
+      "blocked_reason": null
+    },
+    {
+      "lead_id": "insurox-group-inc",
+      "checks": {
+        "icp": "pass",
+        "email": "fail",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "unreachable"
+    },
+    {
+      "lead_id": "dc-ranieri-insurance-agency",
+      "checks": {
+        "icp": "pass",
+        "email": "fail",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "unreachable"
+    },
+    {
+      "lead_id": "strategic-insurance-partners-sip",
+      "checks": {
+        "icp": "pass",
+        "email": "fail",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "unreachable"
+    },
+    {
+      "lead_id": "integrated-coverage-group",
+      "checks": {
+        "icp": "pass",
+        "email": "pass",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": true,
+      "channels": [
+        "cruise"
+      ],
+      "followup": false,
+      "blocked_reason": null
     }
   ],
   "_engine": {
     "mode": "heuristic-local",
     "blocked_reasons": {
       "icp": 412,
-      "unreachable": 431,
+      "unreachable": 436,
       "compliance": 2
     },
     "note": "Heuristic gate from deal channels/qual/notes — no live deliverability/identity/consent verification (needs enrichment). Nothing was sent."

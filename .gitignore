@@ -219,3 +219,6 @@ bin/network/.mx-cache.json
 # Held open by the CDP drafter while it runs -> tracking it breaks the watchdog pull
 # (unable to unlink) and orphans an autostash. Rebuildable from the Drafts folder.
 areas/network/outbox/st-emails.receipt.jsonl
+
+# Office owner/lock files (Excel/Word/PowerPoint create these while a file is open)
+~$*
