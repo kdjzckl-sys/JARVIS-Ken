@@ -8,7 +8,8 @@ places no orders, holds no keys and talks to no broker.
 ## Run (from this folder)
 
 ```
-python run.py backtest        # results/summary.json, RESULTS.md, equity_monthly.csv, trials.jsonl
+python run.py backtest        # v1 (N = 7): results/summary.json, RESULTS.md, equity_monthly.csv, trials.jsonl
+python run.py backtest-v2     # v2 (N = 10): results/summary-v2.json, RESULTS-v2.md, equity_monthly-v2.csv, trials.jsonl
 python run.py today           # current targets -> paper/signals-<signal date>.json + paper/ledger.jsonl
 python run.py mark            # mark the paper book to the latest closes -> ledger
 python run.py verify          # check the ledger hash chain; exit 1 broken, 2 pre-registration changed
@@ -65,7 +66,40 @@ The full text is in `run.py` (`INTERPRETATIONS`) and is reprinted in `results/RE
 - **Long sample.** Synthetic 10y bond before IEF, with D_mod = (1-(1+y/2)^-20)/y.
 - **Intraday bar.** Yahoo's unfinished current-session bar is dropped before 16:20 ET.
 
+## v2 (`PREREGISTRATION-v2.md`, sha256 `bceee2a4...1c61`)
+
+v2 adds three trials (S1-U, BOOK-EW, S6) and re-scores all ten at a cumulative N = 10. The v1
+files (`RESULTS.md`, `summary.json`, `equity_monthly.csv`) are the v1 record and only `backtest`
+writes them. `backtest-v2` writes the `-v2` files. Once `PREREGISTRATION-v2.md` sits next to
+`PREREGISTRATION.md`, `today` records all ten strategies, and `in_paper_book` follows the N = 10
+verdicts in `summary-v2.json`. The ledger joins v2 with one `prereg` record, appended after the
+genesis line and before any v2 signal line. `verify` checks that record's hash against the file,
+the same way it checks genesis.
+
+### Interpretations (v2)
+
+The full text is in `run.py` (`INTERPRETATIONS_V2`) and is reprinted in `results/RESULTS-v2.md`.
+
+- **Data vintage.** v2 ran `--offline` on v1's cache bytes (through 2026-10-08), so a v1 trial's re-score differs only through N and the cross-trial variance. The v1 trials' full-sample stats are checked against `summary.json`.
+- **S1-U.** This is `s1()` with `cap=1.0`. The month-end target is scaled down proportionally, and drift is cut back to 1.0x at every close, costed. Signal, sizing and timing are S1-LF's code path.
+- **BOOK-EW.** Weights are a fixed 0.25 on S1-U/S3/S4/S5, applied to each sleeve's current target with v1 BOOK's re-true mechanics. It trades on its first live row, at month-end and whenever a sleeve trades. "Live" = every sleeve has a target (2002-08-02); there is no vol warm-up. Post-publication starts 2022-06-01, the issue date of its last component, as for BOOK.
+- **S6.** The weight at close i is for the next session. Day -1 and day 0 are checked first against the next scheduled meeting, using the NYSE rules for the next one and two sessions. Otherwise d = the number of SPY sessions since the latest scheduled meeting on or before close i, through the next session. Bounds are inclusive: long on d in -1..3, 9..13, 19..23, 29..33, cash otherwise. Unscheduled meetings never anchor a cycle. With no anchor (before 1994-02-04), it is cash. Lag+1 is ignored because a calendar has no data lag (as for S2). Subperiods are <2014 / 2014-01-01 to 2019-09-30 / >=2019-10-01.
+- **DSR at N = 10.** The variance is the sample variance of the 10 base-case daily Sharpes. The v1 N = 7 verdicts are read from `summary.json` and never recomputed.
+- **Not gates.** These use the post-publication window and its session set: SPY and 60/40 Sharpe, and excess return = strategy CAGR minus 60/40 CAGR.
+- **Paper book.** `book_change` (old verdict + N = 7 DSR, new verdict + N = 10 DSR) is written once when a strategy's latest ledger line disagrees with its N = 10 membership. It takes effect from that strategy's next signal line.
+- **Ledger checks.** `verify` fails (1) on a line that references a pre-registration hash before its registration, and on a second registration of one file. It returns 2 when `PREREGISTRATION-v2.md` is missing or changed. `today` refuses a ledger that does not verify, and refuses a `summary-v2.json` computed under a different v2 hash.
+- **Snapshots.** An existing `signals-<date>.json` is never rewritten. If it lacks strategies, the 10-strategy snapshot goes to `signals-<date>-v2.json`.
+- **`trials.jsonl` kinds.** The v2 trials are logged as kind `primary`, and the v1 trials re-scored at N = 10 as `rescore`, so a count of primary trials stays at 10.
+
+### v2 run log
+
+- `bc80dee6a15d` (2026-10-09T20:55:45Z): the first v2 run. A watchdog `git pull --rebase --autostash` fired mid-run and reverted the uncommitted lab sources on disk. The run's numbers came from the v2 modules already in memory, but its `code_sha256` (`597d4660...`) is the hash of the reverted v1 files, not of the code that ran. Its 52 trial lines stay in `trials.jsonl` as written.
+- `5c3b35d91e8d`: the same rules and data on the restored sources (`code_sha256` `69a44732...`). Every logged statistic equals run `bc80dee6a15d`. `RESULTS-v2.md` and `summary-v2.json` come from this run.
+
 ## Known limits
+
+- **The paper fill lags S2 and S6 by one session (v2 finding).** The fill rule fills at the first NYSE close after the record is written, so the forward record runs one session behind the backtest. For S2 and S6 the lag+1 column does not cover that, because a calendar input has no data lag. Their forward record measures the rule shifted by a session. Fixing that is a rule change.
+- **Turnover sums are hash-seed dependent at the last bit.** `engine.run` sums turnover over a `set`, whose order follows Python's per-process hash seed. `summary.json` reproduces to about 1e-16, not bit for bit. `RESULTS.md` and the CSVs reproduce exactly.
 
 See "What this does NOT model" in `results/RESULTS.md`:
 

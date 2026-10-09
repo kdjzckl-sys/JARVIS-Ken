@@ -1,10 +1,10 @@
 {
  "meta": {
-  "generated_at_utc": "2026-10-09T20:55:45Z",
+  "generated_at_utc": "2026-10-09T20:58:38Z",
   "prereg_sha256": "853cb70c026e0c5b3ac40ecb5f7aedf1e3410cd1da70d9c7252be7585ac24c87",
   "prereg_v2_sha256": "bceee2a4fc2a3d7631ce087f07723a8203e3457d43937173bd94bd037e8c1c61",
   "n_trials": 10,
-  "code_sha256": "597d466074523b502c529a4229fe60fe6e752e622724a558cc4d60dfb423ac27",
+  "code_sha256": "69a4473218b92f807c328482564f452e34b972e0348ead4c749d70484e6b34a5",
   "data_last_session": "2026-10-08",
   "base_cost_bps": 5.0,
   "cost_grid_bps": [
@@ -14,8 +14,8 @@
    25.0
   ],
   "runtime_seconds": {
-   "load": 1.0,
-   "total": 15.51
+   "load": 0.92,
+   "total": 11.16
   },
   "sources": {
    "SPY": {
@@ -320,7 +320,7 @@
    "Paper execution delay for the calendar strategies. The v1 fill rule (first NYSE close after the record is written) puts every forward record one session behind the backtest. For S1-S5 the lag+1 column approximates that. For S2 and S6 it does not, because a calendar has no data lag: their forward record measures the rule shifted by one session (S6 would hold days 0..4, 10..14, 20..24, 30..34; S2 would hold the day after the announcement). Fixing that is a rule change, not done here.",
    "S6 counts past trading days on the actual SPY calendar. An unannounced closure (9/11, Sandy) removes sessions from the count, which is what someone counting trading days at the time would have seen."
   ],
-  "run_id": "bc80dee6a15d"
+  "run_id": "5c3b35d91e8d"
  },
  "strategies": {
   "S1-LS": {
@@ -344,7 +344,7 @@
     "kurtosis_daily_excess": 12.933097773631042,
     "sortino": 0.5280724925774227,
     "calmar": 0.18957167495918992,
-    "turnover_per_year": 6.8781983434242,
+    "turnover_per_year": 6.8781983434242004,
     "pct_time_invested": 1.0,
     "best_month": [
      "2000-03",
@@ -508,8 +508,8 @@
      "post_cagr": 0.01968929402103603
     },
     "25": {
-     "full_sharpe": 0.3061880010797689,
-     "post_sharpe": -0.027607526525861275,
+     "full_sharpe": 0.3061880010797688,
+     "post_sharpe": -0.027607526525861487,
      "full_cagr": 0.06947724134348365,
      "post_cagr": 0.008161094001705838
     }
@@ -2075,7 +2075,7 @@
     "kurtosis_daily_excess": 10.686488888567627,
     "sortino": 1.02546104855233,
     "calmar": 0.4461460499024797,
-    "turnover_per_year": 4.626801224883383,
+    "turnover_per_year": 4.626801224883384,
     "pct_time_invested": 1.0,
     "best_month": [
      "2009-03",
@@ -2155,7 +2155,7 @@
      "kurtosis_daily_excess": 9.306578271691725,
      "sortino": 1.1307012845347981,
      "calmar": 0.45229472857204484,
-     "turnover_per_year": 5.387252471442859,
+     "turnover_per_year": 5.38725247144286,
      "pct_time_invested": 1.0,
      "best_month": [
       "2009-03",
@@ -2355,7 +2355,7 @@
     "kurtosis_daily_excess": 14.683403012801453,
     "sortino": 0.8700688968972704,
     "calmar": 0.45537629936104446,
-    "turnover_per_year": 3.0011048128571165,
+    "turnover_per_year": 3.0011048128571174,
     "pct_time_invested": 0.9017748601993678,
     "best_month": [
      "2000-03",
@@ -2435,7 +2435,7 @@
      "kurtosis_daily_excess": 12.62072147816026,
      "sortino": 0.9265479251449831,
      "calmar": 0.5692699569040539,
-     "turnover_per_year": 2.033577527914869,
+     "turnover_per_year": 2.0335775279148693,
      "pct_time_invested": 0.8241566920565833,
      "best_month": [
       "2000-03",
@@ -2670,7 +2670,7 @@
     "kurtosis_daily_excess": 10.130170798091928,
     "sortino": 0.6864242342697361,
     "calmar": 0.793863529817591,
-    "turnover_per_year": 7.20388957121114,
+    "turnover_per_year": 7.203889571211139,
     "pct_time_invested": 1.0,
     "best_month": [
      "2023-11",
@@ -2749,7 +2749,7 @@
      "kurtosis_daily_excess": 10.130170798091928,
      "sortino": 0.6864242342697361,
      "calmar": 0.793863529817591,
-     "turnover_per_year": 7.20388957121114,
+     "turnover_per_year": 7.203889571211139,
      "pct_time_invested": 1.0,
      "best_month": [
       "2023-11",

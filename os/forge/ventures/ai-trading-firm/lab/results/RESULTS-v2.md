@@ -19,7 +19,7 @@
 
 Paper book at N = 10 (GO-PAPER): S1-LF, S1-U, BOOK-EW. v1 paper book at N = 7: S1-LF.
 
-Generated 2026-10-09T20:55:45Z from data through **2026-10-08**. Pre-registration sha256: v1 `853cb70c026e0c5b`, v2 `bceee2a4fc2a3d76`. Code sha256 `597d466074523b50`.
+Generated 2026-10-09T20:58:38Z from data through **2026-10-08**. Pre-registration sha256: v1 `853cb70c026e0c5b`, v2 `bceee2a4fc2a3d76`. Code sha256 `69a4473218b92f80`.
 Base case: 5 bps one-way, pre-registered lags. Verdicts are computed by `run.py backtest-v2` with the v1 rubric at N = 10; none is set by hand. results/RESULTS.md, summary.json and equity_monthly.csv are the v1 record (N = 7) and are not rewritten.
 Regression check against the v1 record: the seven v1 trials' full-sample Sharpe, CAGR, max drawdown, day count and daily Sharpe equal results/summary.json exactly; only DSR moved.
 

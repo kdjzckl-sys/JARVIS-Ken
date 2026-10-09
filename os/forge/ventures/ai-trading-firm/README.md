@@ -41,9 +41,18 @@ that clock starts now.
 1. Run `python run.py today` + `mark` daily after the close. The Class C scheduled task is
    proposed in `os/forge/proposals/2026-10-09-trading-lab-daily-task.md`, not installed
    (installing one needs Kenneth).
-1a. Backtest result (2026-10-09): only S1-LF is GO-PAPER, and nothing beat SPY's Sharpe after
-   publication. See `lab/results/RESULTS.md`. The v2 candidates are the BOOK sizing fix and a
-   1.0x-gross S1-LF. Each one is a new pre-registration and a new trial.
+1a. v1 (2026-10-09): only S1-LF reached GO-PAPER (`lab/results/RESULTS.md`).
+    v2 (same day, `lab/PREREGISTRATION-v2.md`, sealed at ledger line 10): S1-U, the unlevered
+    trend strategy, and BOOK-EW, the equal-weight blend, both reached GO-PAPER. S6 (FOMC even
+    weeks) died after publication. The paper book is now S1-U, BOOK-EW and S1-LF; S1-LF clears
+    at N=10 by 0.0008. Nothing beat SPY's post-publication Sharpe (`lab/results/RESULTS-v2.md`).
+    The real-money candidate at the 2027-04-09 gate is S1-U.
+1b. Open methodology decisions before v3:
+    - Count near-duplicate trials by cluster. Adding S1-U and BOOK-EW LOWERED the cross-trial
+      variance, which softened the DSR bar.
+    - Fix the fill timing for the calendar strategies (S2, S6). The forward record runs one
+      session behind the backtest.
+    - Hash the code at process start.
 2. Month 1 (2026-11-09): first one-page report off the ledger.
 3. Month 6 (2027-04-09): gate review against PREREGISTRATION.md.
 4. Optional: `/greenlight ai-trading-firm` for the Pitch Council's read.

@@ -499,8 +499,8 @@
       ],
       "status": {
         "date": "2026-10-09",
-        "fact": "Backtest scored against the pre-registration: 1 GO-PAPER (S1-LF trend long/flat, DSR 0.962, post-pub Sharpe 0.52 vs SPY 0.80 same window), 5 WATCH, 1 DEAD (pre-FOMC drift, -0.20 since 2016). No trial beat SPY's post-publication Sharpe. Forward paper ledger started 2026-10-09 (genesis = prereg sha256 853cb70c...). Zero live capital, zero outside capital",
-        "source": "os/forge/ventures/ai-trading-firm/lab/results/RESULTS.md; lab/paper/ledger.jsonl; lab/PREREGISTRATION.md"
+        "fact": "10 pre-registered trials (v1 7 + v2 3), DSR at N=10: 3 GO-PAPER (S1-U unlevered trend Sharpe 0.61 maxDD -19%; BOOK-EW equal-weight blend 0.69; S1-LF 0.57, clears by 0.0008), 6 WATCH, 1 DEAD. Both Fed-calendar trades died after publication (pre-FOMC drift, FOMC even weeks 0.63 -> 0.08). No trial beat SPY's post-publication Sharpe. Forward paper ledger running since 2026-10-09. Zero live capital, zero outside capital",
+        "source": "os/forge/ventures/ai-trading-firm/lab/results/RESULTS-v2.md; lab/PREREGISTRATION-v2.md; lab/paper/ledger.jsonl"
       },
       "kill_check": null,
       "council": null
