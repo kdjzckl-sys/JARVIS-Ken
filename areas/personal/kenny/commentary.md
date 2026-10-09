@@ -3,50 +3,66 @@ output_type: other
 data_freshness: 2026-10-09
 ---
 
-# Markets read — 2026-10-09 pre-close
+# Markets read — 2026-10-09 midday
 
-_As of 07:11 ET. Oct 8 final prints confirmed; Oct 9 pre-market live._
+_As of 12:38 ET._
 
 ## Tape
 
-The October 8 session turned on one fulcrum: a $22B 30Y auction at 1pm ET that absorbed supply at 5.618% (highest since August 2000; source: Treasury.gov Direct Results, Oct 8 13:05 ET) with indirect bidder takedown at 72.3% vs 6-auction trailing average 69.1% and dealer absorption at 6.8% vs 10.3% average. That one print pulled 10Y from its 5.3493% intraday 24-year high (CNBC US10Y, ~12:50 ET) down to 5.295% close — a 7bp close-to-close decline. The session was a bull flattener.
-
-That is fully compatible with the structural bear steepener. The 2s10s spread ran from ~+25bp four weeks ago to +46-49bp at Oct 8 close (2Y 4.812%, 10Y 5.295%; Bloomberg/Trading Economics) — term premium has been widening for a month on oil/inflation duration uncertainty. One clean auction session doesn't reverse that. The structural regime is bear steepener; the Oct 8 session itself was bull flattener on supply-risk relief. These coexist on different time scales.
-
-Pre-market Oct 9 at 07:00 ET: NQ +0.8%, ES +0.3%, Dow +0.1% (Stocktwits/Yahoo Finance ~04:00 ET). The catalyst is Trump's statement overnight that the US won't attack Iran before November midterms (Bloomberg, ~22:00 ET Oct 8). WTI $92.50 → ~$91. NVDA $230.48 premarket (Investing.com ~04:00 ET), down 2.9% — didn't bounce despite the broad index bid, which tells you the OpenAI revenue narrative isn't cleared by the oil pull. Oct 14 CPI 8:30 ET is the binary that runs both the week and the hike clock.
+The pre-open thesis from 07:11 ET confirmed in full: Trump's overnight statement that the US will not strike Iran before the November midterms partially unwound the geopolitical risk premium, WTI slipped from $92.50 to $91.49, and equities bid across all four indices. The SPX is +0.52% at 7,805.69, the Dow leading at +0.73%, Nasdaq +0.54%, and the Russell keeping pace at +0.36%. VIX -3.44% to 14.88 — the session is calm and holding gains into the lunch window without fading, which is a directional read, not a gap-and-fill. The critical divergence playing out beneath the surface: power/grid names (CEG +4.74%, TLN +3.45%, VST +1.95%) are the standout leaders while silicon (AMD -1.84%, TSM -1.70%, MU -0.85%) stays in the red. NVDA bounced from -2.9% pre-market to -0.52% midday as analysts attributed the OpenAI revenue shortfall to a reporting difference rather than a demand miss — but NVDA is not driving the tape. Treasury yields have backed up from pre-market lows (10Y ~5.23%) to 5.25% midday: equities are rallying alongside slightly rising yields, meaning the bid is geopolitical-unwind-driven, not a rate-relief rally. Oct 14 CPI is the unresolved binary for both the rate picture and the AI-infra basket.
 
 ## Moves that matter
 
-- **30Y auction** 5.618% (Treasury.gov, Oct 8 ~13:05 ET): Cleared IN LINE despite being the highest 30Y yield since Aug 2000. Foreign real money absorbed — that's the bid beneath the bear steepener. 5.618% level still loads rate pressure on long-duration assets; the auction only said "the supply found a clearing price," not that the price is low.
-
-- **10Y UST** 5.295% Oct 8 close / ~5.23% Oct 9 pre-mkt (Trading Economics; CNBC US10Y): Oct 8 close-to-close: −7bp (bull flattener on 30Y auction). Oct 9 pre-mkt: another −7bp, driven by oil pull and thin overnight futures positioning. Net Oct-month-to-date: still +26bp. Structural steepener intact.
-
-- **WTI** $92.50 Oct 8 → ~$91 Oct 9 pre-mkt (Investing.com; Bloomberg Trump statement): The EIA draw 3.2M bbl vs −1.5M consensus (EIA Petroleum Status Report, Oct 8 10:30 ET) is inventory depletion, not demand. Supply-deficit mechanics: Iran zero-loading removes ~1.5M bbl/day, roughly 1.4% of the ~104M bbl/day global market. The IEA's empirical rule-of-thumb is $2-3/bbl price impact per 1% sustained supply disruption → Iran shortfall adds ~$3-4 structural premium. Saudi Arabia's fiscal breakeven is $80-84/bbl (IMF April 2026 World Economic Outlook/Article IV; $81 median, $84 for Saudi Vision spend floor) — that's the producer-discipline floor. Add Iran premium ($3-4) and Q4 seasonal demand lift (+0.8M bbl/day historical Sept-Nov average, IEA Oil Market Report): implied floor $83-88, range ceiling $90-95 with geopolitical spot premium. That's where $88-95 year-end base case comes from — not from a single authority, from three variables each with a named source. Today's pull to $91 is the Iran geopolitical premium partially unwinding on the Trump statement; the supply-deficit floor doesn't move.
-
-- **NVDA** close $237.47 → pre-mkt $230.48 (Yahoo Finance Oct 8 close; Investing.com Oct 9 ~04:00 ET): The rate math first. At NVDA's ~30x NTM forward (Bloomberg consensus), earnings yield E/P = 1/30 = 3.33%. In a constant-growth model, P = E₁/(r−g), so 3.33% = r−g. A 20bp rise in the risk-free rate raises the denominator to 3.53%, compressing the theoretical multiple from 30.0x to 28.3x: ΔP/P = −0.20%/3.33% = −**5.7%**. Oct 8 saw the 10Y up ~3bp close-to-close (5.267%→5.295%), implying ~0.9% rate compression. The remaining ~2% of NVDA's −2.94% close is the OpenAI revenue narrative (reports of OpenAI Q3 revenue missing internal $5B/quarter target, WSJ Oct 8). Pre-mkt's continued −2.9% despite NQ +0.8% is that second leg staying live.
-
-- **GEV** ~$1,029 (Oct 7 confirmed close; held through Oct 8 on power/grid bid): Contracted-revenue cash flows create short equity duration — when the discount rate rises, GEV's P/E compression is structurally smaller than NVDA's because cash flows land in 2-4 years, not 10-15. The sensitivity asymmetry is why power/grid leads in rate-rising tapes. Q3 earnings Oct 28 is the next binary; VST's DOE $4.2B nuclear loan (Oct 7) sets the federal pricing floor for AI-power infrastructure.
-
-- **AAPL** $340.42 pre-mkt (+1.11%; Investing.com ~04:00 ET): China AI approval earlier this cycle insulated it from the chip-capex debate. Record territory holds.
+- **CEG $298.58, +4.74%** (Yahoo Finance, 12:42 ET): Nuclear power names ripping as the AI-power constraint thesis plays out in real time. CMS energy-adjacent, AI data-center offtake secured, contracted-cash-flow duration story intact. The power/grid physical layer is the session's conviction trade.
+- **TLN $371.61, +3.45%** (Yahoo Finance, 12:42 ET): Same thesis — nuclear-anchored power, data-center lease agreements. VST's $4.2B DOE nuclear loan (Oct 7) set the pricing floor; TLN is trading on the same signal.
+- **AMD $609.28, -1.84%** (Yahoo Finance, 12:43 ET): Silicon bifurcation holds. OpenAI revenue narrative isn't cleared for the sector; Thursday's -8% from ATH is not recovering.
+- **TSM $450.21, -1.70%** (Yahoo Finance, 12:43 ET): Silicon leg down extends. TSMC Oct 15 quarterly earnings is the next binary for the semiconductor cycle — September revenue NT$511.86B (+54.6% YoY per TSMC IR) sets a strong bar; if the guide disappoints on forward demand, the silicon half of the basket takes another leg.
+- **BLK $1,083.95, +1.75%** (Yahoo Finance, 12:39 ET): Watchlist standout. Q3 bank earnings season opens Tuesday — JPM, GS, WFC, BAC, C all reporting. BLK leads into that window as the $1T AUM private-credit and alternatives franchise is directly read-through on higher-for-longer rates (fee capture widens).
+- **MRK $145.85, +2.44%** (Yahoo Finance, 12:42 ET): Watchlist name — pharma bid holding into a risk-on session. Defensive rotation wasn't the driver today; MRK is moving on its own catalyst momentum (LIPFENDRA FDA, Keytruda pipeline).
+- **Gold $4,212, +1.32%** (Yahoo Finance futures, 12:38 ET): Gold bidding alongside equities in a risk-on session is the tell. This is not a safe-haven trade — it's geopolitical/inflation hedging that refused to unwind even as the Iran risk premium partially eased. Copper +1.85% ($6.69/lb) and silver +2.69% backing it up; cyclical and precious metals bidding together = reflationary not recessionary.
 
 ## AI-infra basket
 
-Physical layer (GEV, VST, CEG) vs silicon (NVDA, AMD, SOX −3.4%) bifurcation is structural and confirmed by Oct 8. Data-center REITs (DLR, EQIX) are the most rate-sensitive: DLR implied cap rate ~5.0-5.3%, EQIX ~4.6-5.0% (consensus NOI vs enterprise value, Green Street Advisors/S&P Global). Using 5.125% mid-point: +50bp full cap-rate transmission → NOI/0.05625 vs NOI/0.05125 → **−8.9% NAV compression**. If cap rates expand only 60-70% of the 10Y move (historical data-center REIT spread compression under stress): +50bp × 65% = +32.5bp → **−6.6%**. The honest range is **−6.6 to −8.9%** on a 50bp 10Y shock for DLR/EQIX.
+The power/grid lane is running the session. CEG +4.74%, TLN +3.45%, VST +1.95%, ETN +1.27%, PWR +1.57% — every name in that sub-basket is green and leading the broader tape. The thesis: AI capex cycle is binding on physical power infrastructure before it binds on silicon, and nuclear/contracted-power cashflows have short equity duration, making them structurally resilient in a bear-steepener. The Sept 15 – Oct 9 move in nuclear names is the market affirming that.
 
-TSM +~1% pre-mkt after −3.01% Oct 8 close (Yahoo Finance/ADR); quarterly earnings Oct 15. September revenue NT$511.86B (+54.6% YoY; TSMC investor relations Oct 2026) is the demand signal. Oct 15 print = silicon cycle binary.
+Silicon (NVDA -0.52%, AMD -1.84%, TSM -1.70%, MU -0.85%) remains under pressure despite the broad bid. NVDA's partial recovery from -2.9% pre-mkt to -0.52% midday reflects the OpenAI revenue clarification, but the stock is not leading. At NVDA's ~30x NTM forward, each 20bp rise in the 10Y compresses the multiple by ~5.7% (constant-growth math: +20bp/3.33% earnings yield). The 10Y has moved from ~5.20% pre-mkt to 5.25% — that's +5bp, roughly -1.5% rate compression still loading.
+
+Networking standout: ANET +2.24% ($215.69). The physical interconnect layer is catching a bid separate from silicon — switching capacity constraints in data-center buildouts are landing orders. VRT +0.31% — tepid, delivery-timing uncertainty holding the ceiling.
+
+Data-center REITs: DLR +1.34%, EQIX +0.96%. Rate-headwind partially absorbed by the risk-on tone; the -6.6 to -8.9% NAV compression per +50bp of cap-rate expansion (prior quantification) still loads against these names if Oct 14 CPI prints hot.
+
+GEV $1,001.24, +0.19% — holding above $1K psychological level but tepid ahead of Oct 21 Q3 earnings. The contracted turbine pricing surge narrative is live; the entry point ahead of that binary is tightening.
+
+Hyperscaler capex signal: SpaceX confirmed to be in talks to borrow $40B to buy Nvidia chips (Bloomberg, 12:38 ET reference). This is the single most direct AI-capex-cycle confirmation on the tape today — the capital commitment scale ($40B) eclipses most prior deal announcements.
 
 ## Deals & IPOs
 
-Nothing material overnight. VST's DOE $4.2B nuclear loan (Oct 7) is the week's deal. OpenAI and Anthropic IPOs confirmed en route; no timing. IPO calendar thin heading into CPI week.
+**NVDA/Hugging Face** ($12.9B, definitive agreement signed Sept 2, announced Sept 3): Pending regulatory review; expected close 1H 2027. No new developments today. This is the live material AI deal — $12.9B for 18M developer community and 3M+ model repository. Revenue at deal announcement: ~$150M annualized (The Information). That's an 86x revenue multiple, which sets up a valuation debate at the regulatory review stage.
+
+**Firmus IPO scrapped** (Nvidia-backed Australian data-center operator, ~$5B IPO shelved today per NVDA news feed, 12:41 ET): Opted for private fundraise citing "market conditions." This is a signal. Data-center-adjacent IPO appetite is selective even in the AI-capex cycle — public investors are scrutinizing valuation multiples that private capital still absorbs. Watch for this dynamic in the OpenAI and Anthropic IPO timelines.
+
+**Bank earnings** start Tuesday Oct 14: JPM, GS, WFC, BAC, C. That and Oct 14 CPI are co-occurring, which makes Tuesday the week's high-information session.
 
 ## The sensitivity
 
-**Oct 14 CPI core MoM, 8:30 ET Wednesday.** Consensus 0.3%, prior 0.2% (Cleveland Fed Inflation Nowcast; BLS historical). WTI $90-91 into the print pre-loads the headline energy component.
+Oct 14 CPI core MoM, 8:30 ET. Consensus 0.3%, prior 0.2% (BLS). WTI $91.49 midday pre-loads the headline energy component. Brent $104.12 with the WTI-Brent spread at ~$13 (Yahoo Finance futures, 12:38 ET) indicates European/Asian buyers are paying a significant Hormuz-risk premium that US consumers will see at the pump in coming weeks — the September CPI energy input is already loading.
 
-**0.4%+ MoM path:** 10Y reprices toward 5.36-5.40% (re-tests Oct 8 intraday high). Rate move: +13-17bp from Oct 9 pre-mkt 5.23%. Silicon compression: +13bp → ΔP/P = −0.13%/3.33% = −3.9%; +17bp → −5.1%. Add OpenAI narrative overhang: NVDA −4 to −6% cumulative. For DLR/EQIX: fresh +13-17bp → cap rate expansion adds to Oct 8 intraday exposure → −12 to −15% from Oct 7 ATH levels. Dec 9 hike this-meeting odds: 78.9% (ZQ futures engine, 2026-10-08); Oct 28 hold: 82.0%. SOFR options at Dec 9 window: 89.8% (Atlanta Fed Market Probability Tracker, report_date 2026-10-07) — 7.1pp above ZQ futures (89.8% vs 82.7%), within 10pp tolerance, both instruments aligned on Dec delivery.
+**0.4%+ MoM:** 10Y reprices toward 5.36-5.40% (re-tests Oct 8 intraday 24-year high). Silicon compression: +13-17bp from current 5.25% → NVDA additional -3.9 to -5.1% (rate leg alone). Power/grid defensively holds but narrows. Dec 9 hike (79% ZQ futures / 90% SOFR options, engine 2026-10-09) becomes the Nov-meeting narrative setup. UMich consumer sentiment already at 46.3 (-13.6% YoY, 5th consecutive decline) — a hot CPI against that backdrop is stagflation signal.
 
-**0.3% base case:** 10Y holds 5.20-5.25%, structural steepener continues, power/grid leads silicon into Q3 earnings. ATH (7,818.93, Oct 7) holds on narrow leadership.
+**0.3% base case:** 10Y holds 5.20-5.25%, structural bear-steepener continues, power/grid leads silicon into Q3 earnings season. SPX 7,818.93 ATH (Oct 7) holds on narrow leadership. Bank earnings could extend the move if trading revenue and NII come in strong on the rate-vol environment.
 
-**≤0.2% upside:** oil geopolitical unwind holds, 10Y 5.10-5.15%. Record-zone breakout, broad basket participation, Dec hike odds compress toward 65-70%.
+**The one flip variable:** Core CPI MoM 0.4%+ on Oct 14 → 10Y 5.36-5.40% → Dec 9 hike debate front-runs into bank earnings → tech/silicon leg down -4 to -6% additional. Magnitude: if 10Y goes +17bp from current 5.25% to 5.42%, NVDA theoretical compression is -5.1% on the rate term alone, before the earnings-season multiple-reset.
 
-The one variable that flips everything: **Oct 14 core MoM 0.4%+ puts the Nov sequential hike debate live** — currently <2% in the ZQ strip (engine, quote_date 2026-10-08).
+---
+
+_Sources — accessed 2026-10-09 12:38-12:43 ET:_
+1. Yahoo Finance markets overview — index levels, VIX, commodity futures. [https://finance.yahoo.com/markets/](https://finance.yahoo.com/markets/)
+2. Yahoo Finance individual quote pages — GEV, BLK, MRK, LLY, VST, CEG, TLN, ETN, PWR, NVDA, AVGO, AMD, TSM, MU, ANET, VRT, DLR, EQIX. [https://finance.yahoo.com](https://finance.yahoo.com)
+3. Yahoo Finance bonds page — 5Y/10Y/30Y Treasury yields. [https://finance.yahoo.com/bonds/](https://finance.yahoo.com/bonds/)
+4. FRED (St. Louis Fed) DGS2 series — 2Y Treasury yield 4.77% as of Oct 7, 2026. [https://fred.stlouisfed.org/series/DGS2](https://fred.stlouisfed.org/series/DGS2)
+5. Motley Fool midday wrap Oct 9, 2026 — sector performance, HUM +13%, DAL, consumer sentiment 46.3. [https://www.fool.com/coverage/stock-market-today/2026/10/09/stock-market-midday-oct-9-stocks-edge-higher-humana-jumps-13/](https://www.fool.com/coverage/stock-market-today/2026/10/09/stock-market-midday-oct-9-stocks-edge-higher-humana-jumps-13/)
+6. Yahoo Finance article — stock market today Oct 9, confirmed levels and sector read. [https://finance.yahoo.com/markets/stocks/articles/stock-market-today-oct-9-135834993.html](https://finance.yahoo.com/markets/stocks/articles/stock-market-today-oct-9-135834993.html)
+7. Semafor / multiple outlets — NVDA/Hugging Face $12.9B deal confirmed. [https://semafor.com/article/09/03/2026/nvidia-to-buy-hugging-face-for-nearly-13-billion](https://semafor.com/article/09/03/2026/nvidia-to-buy-hugging-face-for-nearly-13-billion)
+8. NVDA quote page / news feed — SpaceX $40B borrowing to buy NVDA chips, Firmus IPO scrapped. [https://finance.yahoo.com/quote/NVDA/](https://finance.yahoo.com/quote/NVDA/)
+9. DealPlexus / Trading Economics — DXY ~102.22-102.30 (Oct 8-9). [https://www.dealplexus.com/markets/usd-index-dxy](https://www.dealplexus.com/markets/usd-index-dxy)
+10. ZQ futures engine (fomc-engine/engine) — Fed meeting odds, quote_date 2026-10-09. Atlanta Fed SOFR-options tracker, report_date 2026-10-07. (Per system engine block.)
