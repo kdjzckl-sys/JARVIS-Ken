@@ -70,6 +70,8 @@ ASSET_TACTIC = {
     ("instagram", "reel"): "video-short",
     ("newsletter", "web-issue"): "newsletter-capture",
     ("site", "diagnostic"): "paid-diagnostic",
+    ("site", "calculator"): "other:roi-calculator",
+    ("site", "free-call"): "free-audit-offer",
 }
 
 

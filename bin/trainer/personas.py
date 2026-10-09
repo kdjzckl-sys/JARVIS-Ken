@@ -169,6 +169,17 @@ def build():
                 "_derived_from": "cohort statistics only -- no deal row, no name, no number",
             })
 
+    # Designed personas (inbound free call): no tape exists yet, so they are
+    # hand-built from the market corpus and marked as such. Merged here so a
+    # --write regenerate never silently drops them.
+    designed = PERSONAS.with_name("designed.json")
+    if designed.exists():
+        import json as _json
+        for p in _json.loads(designed.read_text(encoding="utf-8")).get("personas", []):
+            p = dict(p, _anonymized=True, _designed=True,
+                     _derived_from="designed from the 2026-10-07 market corpus -- NOT mined tape")
+            personas.append(p)
+
     deck = {
         "generated": TODAY,
         "class": "B",

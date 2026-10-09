@@ -6,7 +6,7 @@ contact_file: areas/network/contacts/sarah-hart.md
 firm: JPMorgan Chase
 lane: s-and-t
 format: 30-min networking call
-time: UNKNOWN (not found on any calendar, see "How this got booked")
+time: 12:20-12:50 ET (Kenneth, 2026-10-07)
 prepared_by: extro
 ---
 

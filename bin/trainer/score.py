@@ -156,6 +156,13 @@ _GK_ASK = re.compile(
 # Objections the PROSPECT can raise, keyed to the mined library so a rep scored
 # here joins cleanly to a real call mined by mine.py. Same vocabulary or no join.
 _OBJECTION_CUES = {
+    # Free-call (inbound) cues, added 2026-10-07. DESIGNED from the market corpus,
+    # not mined: there is no inbound tape yet. Listed first so "send me a proposal"
+    # is not swallowed by send-me-an-email.
+    "send-me-a-proposal": re.compile(r"\bsend (?:me |us )?(?:a |the )?(?:proposal|quote|scope)\b|\bput (?:something|it|that) in writing\b|\bwrite (?:it|that|something) up\b", re.I),
+    "think-it-over": re.compile(r"\bthink (?:it over|about it)\b|\b(?:talk to|run it by|check with) (?:my |our )?(?:partner|team|boss|owner)\b|\bsleep on it\b", re.I),
+    "tried-ai-already": re.compile(r"\btried (?:chatgpt|ai|copilot|that)\b|\b(?:chatgpt|ai) (?:didn'?t|doesn'?t) (?:work|help)\b|\bburned (?:before|already)\b", re.I),
+    "why-pay-for-diagnostic": re.compile(r"\bpay (?:for|just for) (?:a |the )?(?:diagnostic|audit|assessment)\b|\bwhy (?:would i )?pay\b|\bisn'?t (?:that|the (?:diagnostic|audit)) free\b", re.I),
     "send-me-an-email": re.compile(r"\bsend (?:me |us )?(?:an? )?(?:email|info|something)\b|\bemail (?:me|us|it)\b", re.I),
     "not-interested-flat": re.compile(r"\bnot interested\b|\bno thanks\b|\bwe'?re (?:all )?set\b", re.I),
     "not-right-now": re.compile(r"\bnot (?:right now|at the moment)\b|\bbad time\b|\bcall back later\b", re.I),

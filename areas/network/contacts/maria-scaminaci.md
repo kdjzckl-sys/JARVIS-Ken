@@ -39,43 +39,40 @@ source_urls:
 | Field | Value |
 |---|---|
 | Full name | Maria Scaminaci |
-| Current firm | ⚠ **CONTESTED — see below.** Fordham University as of Spring 2026; **BNP Paribas Global Markets** thereafter, per a forward-looking statement |
+| Current firm | **BNP Paribas Securities Corp.**, New York, NY — confirmed current via FINRA BrokerCheck (CRD 8309557, active broker-dealer registration, one current employment, industry calendar date 2026-08-16, checked 2026-10-07). Fordham University (B.S. Finance) as of Spring 2026 prior to that. |
 | Current seat | **"portfolio manager for the Financials sector and the ATW coordinator for the Spring 2026 semester"** — verbatim from the roster. Bio opens: **"Maria Scaminaci is a senior from Buenos Aires, Argentina pursuing a B.S. in Finance with a concentration in Value Investing"** |
 | Why-them | The roster states she interned at **BNP Paribas Global Markets** and **will be returning after graduation as an analyst for the Strategic Equity Solutions team.** If that happened, she is — as of August 2026 — sitting in a **New York sell-side markets seat**, which is precisely the seat Kenneth is recruiting toward, one to three years ahead of him. **She would be the most directly on-target near-peer in this CRM.** |
 | Source URL | `fordhamsmif.com/current-members` (retrieved 2026-08-08) |
 
-## Why there is no draft — two independent failures, either sufficient
+## Why there is still no draft — one failure resolved 2026-10-07, one still open, plus an independent block
 
-**1. The seat is a prediction, not a verified fact.** The roster sentence is
-**forward-looking prose written in Spring 2026** — *will be returning after
-graduation*. It establishes an intention, not an employment status. **No first-party
-page was retrieved that says she currently works at BNP Paribas.** Offers get
-deferred, rescinded, and declined. **Field 3 of the gate asks for a current seat, and
-this is a future one** — the same failure class as `richard-holowczak`'s snippet-only
-directorship and the `patricia-zobel` stale title, differing only in which direction
-the error runs. Writing to someone about a job they did not start is worse than
-writing to no one.
+**1. RESOLVED 2026-10-07 — the seat is no longer a prediction.** `api.brokercheck.finra.org`
+name search for "Maria Scaminaci" returns exactly one record: **CRD 8309557, active
+broker-dealer registration, one current employment, firm BNP Paribas Securities Corp.
+(Firm BD SEC Number 8-32682), New York, NY, industry calendar date 2026-08-16.** This is
+the first-party confirmation the file called for — she is currently employed at BNP
+Paribas, not merely intending to be. BrokerCheck does not carry a job-title field, so
+the roster's specific team name ("Strategic Equity Solutions") stays sourced only to the
+forward-looking Fordham sentence and should be treated as stated-not-verified in any
+draft, the same handling already used for `anthony-rizzo.md`'s LinkedIn-only seat.
 
-**2. The destination is probably dead.** `mscaminaci@fordham.edu` is published in
-readable text on the roster, **but she graduated in May 2026.** Fordham's alumni
-address policy was not retrieved and **must not be assumed.** A LinkedIn fallback was
-proposed on the grounds that "Scaminaci" is a rare surname and "BNP Paribas" an
-unambiguous employer — **that argument is sound on the destination test and unsound on
-the seat**, because it uses the unverified employer to disambiguate the profile. **You
-cannot use a claim you have not verified as the tool for verifying it.**
+**2. STILL OPEN — the destination is still dead.** `mscaminaci@fordham.edu` remains
+unusable (graduated May 2026, no alumni-forwarding policy on file). A 2026-10-07
+`WebSearch` for "Maria Scaminaci" + LinkedIn + BNP Paribas returned zero results naming
+her — no profile URL recovered, nothing to cite. **No `@bnpparibas.com` address may be
+constructed from the now-verified employer** — the same rule as before, now resting on
+a dead search rather than an unverified employer. This dead end is logged so a later
+pass doesn't re-run the identical query.
 
-## What would unblock this file
+**3. INDEPENDENT, UNCHANGED — one-door-per-board.** `tucker-silva.md` still holds the
+Fordham SMIF door: his file carries a complete, gate-ready, unsent first-touch draft
+(send 2026-10-22). Resolving failure #1 above does not reopen this board to a second
+contact — that block is about send volume into one roster, not about any single
+contact's own readiness.
 
-**One first-party retrieval placing her at BNP Paribas today** — a signed piece, a
-firm page, a conference roster, a FINRA BrokerCheck record. **BrokerCheck is the right
-surface and is known to work**: `api.brokercheck.finra.org/search/individual/<CRD>`
-returned clean JSON for Gildea. **A Strategic Equity Solutions analyst is very likely
-registered**, so a BrokerCheck name search is the cheapest available unblock and
-should be tried on the next pass. If it confirms her, the seat *and* a current firm
-affiliation both resolve in one call, and the LinkedIn destination argument then
-becomes valid rather than circular.
-
-**⛔ Until then, no draft, and no `@bnpparibas.com` address may be constructed.**
+**Net: still no draft.** Failure #1 is closed. Failure #2 (no live channel) and the
+one-door-per-board block are both still standing, and either alone is sufficient to
+withhold a draft.
 
 ## Cadence
 
@@ -84,6 +81,7 @@ becomes valid rather than circular.
 ## Touchpoints
 
 - 2026-08-08 — Sourced by extro from the Fordham SMIF member roster. Entered gated on seat currency and destination currency. No contact.
+- 2026-10-07 — Goal-run verified increment (`goals/network-outreach.md`, today's connect-queue item #8). Ran the FINRA BrokerCheck name search this file's own "what would unblock this" section proposed: confirmed CRD 8309557, active, one current employment, BNP Paribas Securities Corp., industry calendar date 2026-08-16 — seat-currency failure closed. Then ran a `WebSearch` for a LinkedIn destination: zero results naming her. No channel recovered, so still no draft; `tucker-silva.md`'s open, unsent, gate-ready draft still holds the one Fordham-SMIF door this pass too. No contact made, nothing sent.
 
 ## Notes
 

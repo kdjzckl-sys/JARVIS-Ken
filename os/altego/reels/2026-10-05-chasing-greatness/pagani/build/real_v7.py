@@ -53,6 +53,8 @@ def segment(i, sport, f0, n, t, speed, box, rect):
     if not usable(sport):
         return _orig_segment(i, sport, f0, n, t, speed, box, rect)
     k = _count.get(sport, 0); _count[sport] = k + 1
+    if hdmap[sport][k] is None:      # null entry = this segment keeps the screen recording (e.g. a shot the HD file lacks)
+        return _orig_segment(i, sport, f0, n, t, speed, box, rect)
     ht, cx, cy, h = hdmap[sport][k]
     src, out = SOURCES[sport], os.path.join(v3.OUT, f"seg_{i:02d}.mp4")
     g = hd_geom(src, cx, cy, h)

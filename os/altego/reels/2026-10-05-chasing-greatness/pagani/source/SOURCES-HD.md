@@ -13,7 +13,7 @@ PRISM doesn't download broadcast footage. You grab the files; the build swaps th
 
 | Slot | File name to save as | Source | Max | Why |
 |---|---|---|---|---|
-| Basketball | `source/hd/bb.mp4` | youtube.com/watch?v=6kARhdu_yqk (PSV4K, "Final minute of Game 6 1998 NBA Finals in 4k HDR", 5:06) | 3840x2160 HDR, 30fps | Same last-shot play, cinematic remaster. HDR is tonemapped automatically |
+| Basketball | `source/hd/bb.mp4` | youtube.com/watch?v=6kARhdu_yqk (PSV4K, "Final minute of Game 6 1998 NBA Finals in 4k HDR", 5:06) | 3840x2160 HDR, 30fps | Same play as the cut (1998 G6 last shot, confirmed by Kenneth 10-07): crossover on Russell, the shot, the swish. The arms-up close-up at F48-59 came from the doc; if this file doesn't have it, that one segment stays on the recording (`null` in hd_map.json). HDR is tonemapped automatically |
 | Tennis | `source/hd/tn.mp4` | youtube.com/watch?v=I-BRgX4oceo (Olympic Games, "Djokovic Completes the Golden Slam", 3:12) | 1920x1080, 50fps | Official, match point + collapse on the clay. Alt: IVDOSe7Hocw (match point only, 1080p60, unofficial uploader) |
 | Sprint | `source/hd/sp.mp4` | youtube.com/watch?v=Q11AxHv5PK8 (Olympic Games, "Full Replay Men's 100m Beijing 2008", 4:03) | 1920x1080, 25fps | Official full race incl. arms-wide finish. Avoid o-urnlaJpOA (240p) |
 

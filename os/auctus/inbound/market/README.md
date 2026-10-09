@@ -32,7 +32,9 @@ Briefs behind the seed: `JARVIS/wiki/raw/agents/spotter/2026-10-07-marketing-mot
 3. **The proven gaps** (market runs them, Auctus runs nothing): free-audit-offer, founder-personal-posting, booking-routing, case-study-number, lead-magnet-download. Every readiness asset is framed as *diagnosis/leakage*, which fits a firm that sells a Diagnostic.
 4. **The strongest effectiveness evidence is speed, not cleverness.** HBR's audit of 2,241 firms found a reply within 1 hour made qualifying ~7x as likely.
 
-## Applying it to Auctus (staged; Kenneth ratifies)
+## Applying it to Auctus
+
+The free call and Calendly reminders were **ratified 2026-10-07** (`../../2026-10-07-free-call-and-reminders.md`); setup steps are in `2026-10-07-free-call-rollout.md`, and the qualifier is `bin/auctus/qualify.py`. Everything else below is still staged.
 
 **Attract: founder-led, LinkedIn first.**
 - Post 3 times a week from Kenneth's personal LinkedIn, by hand. The 6 Bottleneck posts are already drafted for 10-08 to 10-20.

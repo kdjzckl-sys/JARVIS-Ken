@@ -870,3 +870,32 @@ content-drop[auctus]: HOLD - backlog 290 posting-ready reels unposted > cap 35; 
 (exit 0). Mid-run discovery: `bin/loops/gates/content-drop.ps1` was patched **today, 2026-10-09, by ANVIL**, adding a BACKLOG HOLD mechanism — exactly the fix proposed in memory `project_volume_gates_vs_backlog` (09-29: 259 rendered/0 posted and the gate still demanded 5/day; by 10-09 the pile was ~287, now ~290 after this run's 3). The gate now counts the brand's posting-ready backlog (status `rendered` or `approved`, never posted, any age) and HOLDs with exit 0 once it exceeds `-MaxBacklog` (default `Min x 7` = 35 for this goal's params) — read the script directly (`bin/loops/gates/content-drop.ps1` lines 19-38, 61, 77, 83-88) to confirm this is real, not a transcription error.
 
 **What this means for this goal:** the daily-volume checklist item ("≥5 auctus reels in today's render queue") is no longer the thing the gate enforces once backlog is over cap — production is designed to self-pause here, and resumes only once Kenneth posts enough from the existing 290-reel backlog to bring it back under 35. None of the 6 checklist boxes need to flip — they describe ongoing production-quality standards that today's 3 reels still meet, not a daily reset condition. **Blocked on Kenneth:** aston never auto-posts (CLAUDE.md Sec.1a hard rule), so closing the backlog is entirely his action, not aston's. Producing more reels today would only push the backlog further over cap and should not happen until posting brings it back down — stopping here rather than drafting a 4th/5th reel for today's window.
+## 2026-10-07
+
+Gate at start of run: `content-drop[auctus]: 1 reels (<= 1d) / min 5 [SHORT]` (authoritative, per dispatch). Found 5 fresh specs already drafted today (`tmp-spec-2026-10-07-a` through `-e` — fencegap, guttergap, appliancegap, debrisgap, carpetgap; all stat, all compliant with the 4 hard constraints and every active lesson on inspection). Of those, only `a` (fence, `//fencegap`) had actually reached `status: rendered`; `b` (gutter, `//guttergap`) was sitting at `status: render_failed` (0 frames, browser-connect timeout) from an earlier pass; `c`/`d`/`e` had never been run through `enqueue.mjs` at all.
+
+Host headroom checked before retrying: 0.26GB free physical RAM on first read, 0.74GB free physical / 5.66GB free virtual memory on a second read moments later — thin but in the range of prior marginal cases (09-13/09-19/09-21) that rendered clean, well above the 08-25 OOM-crisis floor. Port 3002 confirmed clear (nothing bound). `REMOTION_CHROME_EXECUTABLE_PATH` set to the pinned Chrome path before the render (per les-00001).
+
+Made ONE verified increment this run: retried the failed gutter spec rather than drafting a fresh vertical.
+- `auctus-your-crew-cleared-the-gutters-billing-7e1949` — Commercial gutter-cleaning service, job-completion-to-invoice reconciliation (//guttergap) — second attempt, rendered 441/441 frames clean, `status: rendered` confirmed.
+
+Gate result (verified 2026-10-07, this run): `content-drop[auctus]: 2 reels (<= 1d) / min 5 [SHORT]` — up from 1, still 3 short of the daily bar (fencegap + guttergap in window; appliancegap/debrisgap/carpetgap specs drafted and lesson-compliant but not yet run through `enqueue.mjs`).
+
+**Not done — stopping here per single-increment instruction.** Next run: finish `c`/`d`/`e` (run each through `enqueue.mjs` with the same toolchain prerequisites) to close the remaining 3-reel gap before drafting anything new. Checklist boxes unchanged — all 6 are evergreen format rules already satisfied by every reel produced; this run didn't surface a reason to uncheck or add one.
+
+### 2026-10-07 batch 2 (aston)
+
+Gate at start of this run: `content-drop[auctus]: 2 reels (<= 1d) / min 5 [SHORT]` — fencegap + guttergap in window; appliancegap (`c`), debrisgap (`d`), carpetgap (`e`) specs still drafted but never run through `enqueue.mjs`. Made ONE verified increment: ran spec `c` (appliancegap) through `enqueue.mjs`.
+
+Toolchain prerequisites applied (per les-00001): `REMOTION_CHROME_EXECUTABLE_PATH` set to the pinned Chrome path; port 3002 confirmed clear (nothing bound) before each attempt. Host headroom: 985MB free RAM on first check, 1.4GB free RAM / 14 lingering Chrome processes on second check — thin but in the range of prior marginal cases that rendered clean.
+
+First attempt hit the same transient Chrome browser-connect timeout seen earlier today on guttergap (`TimeoutError: Timed out after 25000ms`, 0 frames, queued `render_failed`) — port was already clear, so treated as a Chrome hiccup, not host exhaustion, per 09-20/10-07-gutter precedent. Retried with no other change; second attempt rendered clean, 441/441 frames.
+
+Rendered queue entry (this run, success on retry):
+- `auctus-your-tech-fixed-the-fridge-billing-753a2a` — Commercial appliance-repair service, repair-completion-to-warranty-claim reconciliation (//appliancegap) — `status: rendered` confirmed via status.json.
+
+Spec was already verified lesson-compliant on drafting (per the batch-1 entry above): HARD CONSTRAINTS 1-4 satisfied (second-person mechanism-claim hook, no fabricated figures; unique CTA keyword `//appliancegap` in both outro and caption, zero collisions; `imagePrompt` present; hook/stat word budgets met), plus les-00008, 00009, 00010, 00013, 00014, 00015, 00016, 00018, 00020, 00021 all applied as documented in the spec's own caption. No re-verification needed — the render step doesn't change the copy.
+
+Gate result (verified 2026-10-07 batch 2): `content-drop[auctus]: 3 reels (<= 1d) / min 5 [SHORT]` — up from 2, still 2 short of the daily bar (fencegap, guttergap, appliancegap in window; debrisgap (`d`) and carpetgap (`e`) specs drafted and lesson-compliant but not yet run through `enqueue.mjs`).
+
+**Not done — stopping here per single-increment instruction.** Next run: finish `d` (debrisgap) and `e` (carpetgap) through `enqueue.mjs` with the same toolchain prerequisites to close the remaining 2-reel gap before drafting anything new. Checklist boxes unchanged — all 6 already satisfied.
