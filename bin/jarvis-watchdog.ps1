@@ -536,6 +536,18 @@ try {
     # index -- the failure mode that both produces "Cannot rebase onto multiple
     # branches" and can leave a stale index.lock that blocks later commits. If a
     # git op is in flight, skip this tick; the next one (<=5 min) retries.
+    #
+    # Stale-lock heal (ANVIL, 2026-10-09). A lock that is NOT a git op in flight
+    # (zero bytes, >10 min old, no git.exe running) is debris from an unclean
+    # death, and it silently killed the auto-commit Stop hook four times
+    # (07-29, 08-30, 09-12, 10-07; up to ~4 days / 756 files). This tick is the
+    # one thing that already sees the lock every 5 min, so it clears it here via
+    # bin\agents\git-lock-heal.ps1 and logs one line; a live lock is left alone.
+    $lockHealer = Join-Path $RepoRoot "bin\agents\git-lock-heal.ps1"
+    if ((Test-Path (Join-Path $RepoRoot ".git\index.lock")) -and (Test-Path $lockHealer)) {
+        $healOut = ((& powershell.exe -NoProfile -ExecutionPolicy Bypass -File $lockHealer -RepoRoot $RepoRoot 2>&1) | Out-String).Trim()
+        if ($healOut -match '^HEALED') { Write-WatchdogLog "GIT $healOut" }
+    }
     if (Test-Path (Join-Path $RepoRoot ".git\index.lock")) {
         Write-Dedup 'git-sync' "SKIP git-sync - index.lock present (another git op in flight)"
     } else {
