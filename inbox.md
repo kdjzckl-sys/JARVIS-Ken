@@ -314,3 +314,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-10-09T12:23:04] [P1] chairman escalation — alt-ego: Alt.Ego raise window opens Oct 12 (3 days) — check Ultron re-gate verdict today, MONDAY-CHECKLIST by Sunday  Brief: JARVIS/wiki/raw/agents/chairman/2026-10-09-executive-brief.md
 [2026-10-09T12:23:04] [P1] chairman escalation — alt-ego: Reel #5 truth-gate + post on @altdotego (20 min, no agents, ends 73d halt)  Brief: JARVIS/wiki/raw/agents/chairman/2026-10-09-executive-brief.md
 [2026-10-09T12:23:05] [P1] chairman escalation — career: Savastano+Stier sends unconfirmed — extro failed twice today, send manually if drafts are staged  Brief: JARVIS/wiki/raw/agents/chairman/2026-10-09-executive-brief.md
+[2026-10-09 12:26] chairman ran — JARVIS/wiki/raw/agents/chairman/2026-10-09-executive-brief.md (turns=28, cost=$1.8618)
