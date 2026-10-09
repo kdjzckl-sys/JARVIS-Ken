@@ -71,6 +71,17 @@
       "provenance": "checkin -- operator self-report, already declared EXTERNAL in os/afferent.py",
       "landed": "2026-09-17",
       "open": "Registered in os/afferent.py EXTRA_STORES (verified 2026-09-29). The gap is now coverage, not wiring: 1 day recorded out of 9 as of 2026-09-29 (`nonneg.py status`)."
+    },
+    {
+      "id": "sticky-todo",
+      "path": "os/self/sticky-todo",
+      "what": "Desktop sticky-note todo lists: small always-on-top notes with checkboxes, one plain markdown file per note. Kenneth's own task surface on the laptop. JARVIS does not read, write or track it (CLAUDE.md rule 8), and it is separate from the JARVIS-Sticky-* reminder notes, which are one-way nudges JARVIS fires.",
+      "class": "A",
+      "class_reason": "Personal tasks. No model and no network calls, so there is no egress surface.",
+      "front_door": "powershell -ExecutionPolicy Bypass -File os/self/sticky-todo/install.ps1 (-NoAutostart, -Uninstall)",
+      "store": "%LOCALAPPDATA%/JARVIS/sticky-todo/notes/*.md -- outside the repo on purpose: the auto-commit Stop hook would commit every checkbox, and a repo restore would wipe the lists.",
+      "runtime": "39 KB exe compiled by the csc.exe that ships with Windows; one process for all notes, ~37 MB RAM; starts at login via HKCU Run 'JARVIS-StickyTodo'.",
+      "landed": "2026-10-09"
     }
   ],
   "loops": [],

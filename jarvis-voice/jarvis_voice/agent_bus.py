@@ -54,6 +54,15 @@ def _status_path() -> Path:
 # auto-selected by dispatch_async. Mirrors Rolls/Maybach's chief-of-staff chains:
 #   mercedes → ultron(build)+vision   |  bmw → dyno → cruise/apex/paddock/spark
 #   ferrari  → midas+pagani
+# Agents that must run ONLY through their bin/agents/_runner.ps1 lane, never a direct
+# `claude -p` from the bus. Their lanes carry the ratified model (claude-sonnet-5), a
+# per-run cap, and a rolling 7-day cap shared by both. A direct bus dispatch runs on
+# _CLAUDE_AGENT_MODEL with none of that, which would void the kill line in
+# decisions/2026-10-09-midas-pagani-claude-lane.md. The bus hands these to the runner
+# instead. The runner reads its own lane template, so the bus task text is logged, not
+# passed through.
+_RUNNER_LANE_AGENTS = frozenset({"midas", "pagani"})
+
 _CHAINS: dict[str, list[dict[str, Any]]] = {
     "mercedes": [
         {"to": "ultron", "engine": "claude",
@@ -78,9 +87,8 @@ _CHAINS: dict[str, list[dict[str, Any]]] = {
                  "(Cloudflare Workers AI FLUX.1-schnell images, Colab-LTX video — NO Higgsfield, "
                  "NO Pollinations: licence-rejected 2026-08-22), faceless, "
                  "premium/cinematic/minimal dark. Kenneth posts manually. Write your brief."},
-        {"to": "pagani",
-         "task": "Assist Midas executing the attached Ferrari strategy — design/visual assets "
-                 "via the Canva path. Write your brief."},
+        # pagani removed 2026-10-09: midas-pagani-watcher.ps1 fires pagani once midas's
+        # brief lands, so a chain entry here would launch it twice.
     ],
     "bmw": [
         {"to": "dyno", "engine": "claude",
@@ -535,6 +543,10 @@ class AgentBusWatcher:
             log.warning("agent-bus dispatch missing 'to' or 'task': %s", msg.get("id"))
             return
 
+        if to in _RUNNER_LANE_AGENTS:
+            self._dispatch_via_runner(msg, to, task, from_)
+            return
+
         # Defense in depth: a profile-less agent (chiefs + outbound team) has no
         # Hermes profile, so an explicit engine="hermes" addressed to one is dead
         # on arrival ("Unknown agent"). The PowerShell helper auto-corrects at the
@@ -754,6 +766,39 @@ class AgentBusWatcher:
                 f.write(prefix + line + "\n")
         except OSError:
             log.warning("agent-bus: failed to append to inbox.md")
+
+    def _dispatch_via_runner(self, msg: dict, to: str, task: str, from_: str) -> None:
+        """Hand a bus dispatch to the agent's runner lane (see _RUNNER_LANE_AGENTS)."""
+        import subprocess
+        runner = self._repo_root / "bin" / "agents" / "_runner.ps1"
+        if not runner.exists():
+            log.error("agent-bus: runner missing for %s: %s", to, runner)
+            self._append_result(msg["id"], to, "error", "runner missing")
+            return
+        flags = 0
+        if os.name == "nt":
+            flags = subprocess.CREATE_NO_WINDOW | subprocess.DETACHED_PROCESS
+        try:
+            subprocess.Popen(
+                ["powershell.exe", "-NoProfile", "-ExecutionPolicy", "Bypass",
+                 "-File", str(runner), "-Agent", to],
+                cwd=str(self._repo_root), creationflags=flags,
+                stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+            )
+        except OSError as exc:
+            log.error("agent-bus: runner launch for %s failed: %s", to, exc)
+            self._append_result(msg["id"], to, "error", f"runner launch failed: {exc}")
+            return
+        log.info("agent-bus: %s handed to its runner lane (bus task not passed through: %.120s)",
+                 to, task)
+        self._append_result(msg["id"], to, "dispatched", "runner lane")
+        self._emit_event({
+            "type": "agent.handoff",
+            "from": from_,
+            "agent": to,
+            "task": "runner lane: " + task[:100],
+            "ts": int(time.time() * 1000),
+        })
 
     def _maybe_chain(self, upstream: str, result: Any) -> None:
         """Fire downstream agents in _CHAINS[upstream], passing the just-written
